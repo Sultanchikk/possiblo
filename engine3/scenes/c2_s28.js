@@ -12,8 +12,8 @@ export async function build(E) {
   return { frames: 72, update(f) { const t = f / 30; G.uTime.value = t; S.R.update(t + 71.2);
     const d = K.ease(Math.min(1, f / 22)), cl = Math.min(1, Math.max(0, (f - 28) / 30)), pr = K.ease(Math.min(1, Math.max(0, (f - 24) / 14)));
     stages.forEach((g, i) => g.visible = i === Math.min(NST - 1, Math.round(K.ease(cl) * (NST - 1))));
-    his.grp.position.set(0.19 - 0.04 * pr, 0.16 - 0.1 * d - 0.035 * pr - 0.01 * cl, 0.05);
+    his.grp.position.set(0.19 - 0.04 * pr, 0.16 - 0.1 * d - 0.01 * pr + 0.012 * cl, 0.05);   // rests on top of her fingers, never through her palm
     if (f < 24) { card.position.set(his.grp.position.x - 0.14, his.grp.position.y - 0.02, 0.05); card.rotation.set(-Math.PI / 2 + 0.3 * (1 - d), 0, Math.PI / 2); }
-    else { card.position.set(0.0, 0.03 - 0.006 * cl, 0.04); card.rotation.set(-Math.PI / 2, 0, Math.PI / 2 - 0.1); }
+    else { card.position.set(0.0, 0.022 - 0.004 * cl, 0.04); card.scale.setScalar(1 - 0.12 * cl); card.rotation.set(-Math.PI / 2, 0, Math.PI / 2 - 0.1); }
     const C = B.localToWorld(V3([-0.42, 0.2, 0.22])), L = B.localToWorld(V3([0.04, 0.0, 0.02])); camera.fov = 30; camera.updateProjectionMatrix(); camera.position.copy(C); camera.lookAt(L); camera.updateMatrixWorld(); } };
 }

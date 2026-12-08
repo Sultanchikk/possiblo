@@ -15,6 +15,7 @@ export function shark(scene, { L = 4.2 } = {}) {
       vec3 q = vLP * 14.0; float sp = sin(q.x * 1.7 + sin(q.z)) * sin(q.z * 1.3 + sin(q.y * 1.9)) * sin(q.y * 2.1 + q.z * 0.7); if (sp > 0.35) col *= 0.72;     // fine mottling
       float sc = abs(sin(vLP.z * 9.0 + vLP.y * 4.0)); if (sc < 0.035 && vLP.y > 0.12 && vLP.y < 0.3 && fract(vLP.z * 0.7) < 0.12) col = mix(col, vec3(0.72, 0.68, 0.64), 0.4);   // a few short old scars
       if (vLP.y < -0.17 && vLP.z > 1.45 && abs(vLP.z - (1.86 - 1.6 * vLP.x * vLP.x)) < 0.014) col *= 0.3;   // wide mouth under the snout
+      for (int i = 0; i < 2; i++) { vec2 nq = vec2(abs(vLP.x) - 0.1, vLP.z - 2.0); if (vLP.y < 0.02 && vLP.y > -0.14 && dot(nq / vec2(0.03, 0.016), nq / vec2(0.03, 0.016)) < 1.0) col *= 0.35; }   // nostrils
       for (int i = 0; i < 5; i++) { float gz = 1.2 - float(i) * 0.07; if (abs(vLP.z - gz) < 0.008 && abs(vLP.y) < 0.13 && abs(vLP.x) > 0.25) col *= 0.45; }           // gill slits
       col = mix(col, col * 1.12, smoothstep(0.0, -0.3, vLP.y)); }   // faint countershading, no hard band` });
   mat.vertexShader = mat.vertexShader.replace('out vec2 vUv;', 'out vec2 vUv; out vec3 vLP;').replace('vUv = uv;', 'vUv = uv; vLP = position;'); mat.fragmentShader = mat.fragmentShader.replace('in vec2 vUv;', 'in vec2 vUv; in vec3 vLP;');
