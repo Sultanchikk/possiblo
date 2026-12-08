@@ -3,6 +3,7 @@ import * as K from '/core/kit.js'; import { caveSet, SPOTS, POSES, KIDP } from '
 export const MAT = SPOTS.mat;
 export function sleepSet(E, sid, o = {}) {
   const S = caveSet(E, sid, Object.assign({ kid: 'lie', toa: 'edge', focus: MAT }, o));
+  { const cover = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.03, 1.2), S.C.M.mat); cover.position.set(MAT[0], 0.05, MAT[2]); cover.rotation.y = 0.2; E.scene.add(cover); }   // hides z-fighting with an overlapping random mat
   S.k.root.rotation.set(-Math.PI / 2, 0, 0); S.k.root.position.set(MAT[0] - 0.22, 0.09, MAT[2] + 0.05); S.k.set(Object.assign({}, KIDP.lie, { head: [0, 0.25, 0] }));
   S.t.root.rotation.set(-Math.PI / 2, 0, 0.4); S.t.root.position.set(MAT[0] + 0.26, 0.1, MAT[2] + 0.12);
   S.t.set(Object.assign({}, POSES.stand, { shL: [0, 0, -1.95], elL: [0, 0, 0], shR: [0, 0, -0.25], head: [0, -0.3, 0], hipL: [0, 0, 0.12] }));
