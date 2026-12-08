@@ -5,7 +5,7 @@ export async function build(E) {
   const A0 = { p: A.root.position.clone(), q: A.root.quaternion.clone() }; const Ap = new THREE.Vector3(), Aq = new THREE.Quaternion();
   const N = 120, F = addParticles(N, { col: '#a2603a', col2: '#4a2a18', soft: 0.2 }), r = K.rnd(35), q = []; for (let i = 0; i < N; i++) q.push([r() - 0.5, r(), r() - 0.5, 0.004 + r() * 0.008, r() * 6.3]);
   const BUCK = { spine: [0.35, 0, 0], neck: [0.3, 0, 0], hipL: [-0.55, 0, -0.12], hipR: [-0.55, 0, 0.12], knL: [0.9, 0, 0], knR: [0.9, 0, 0], anL: [-0.35, 0, 0], anR: [-0.35, 0, 0],
-    shL: [-2.6, 0, -0.55], shR: [-2.6, 0, 0.55], elL: [-1.9, 0, 0], elR: [-1.9, 0, 0] };
+    shL: [-0.9, 0, -1.3], shR: [-0.9, 0, 1.3], elL: [-1.75, 0, 0], elR: [-1.75, 0, 0] };
   const LIFT = Object.assign({}, UP.squat, { shL: [-0.9, 0, -0.1], shR: [-0.9, 0, 0.1], elL: [-0.3, 0, 0], elR: [-0.3, 0, 0] });
   return { frames: 72, update(f) { const t = 3 + f / 30; W.update(t);
     // 0-14 squat and grab, 14-30 heave up (anchor swings onto the shoulders), 30-44 stands, 44-60 buckles, shaking

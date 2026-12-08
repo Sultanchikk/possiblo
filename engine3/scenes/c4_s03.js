@@ -21,6 +21,6 @@ export async function build(E) {
       if (a < 0 || a > 0.9) { SP.alpha[i] = 0; continue; }
       SP.pos[i * 3] = x + Math.cos(q[0]) * q[1] * 0.75 * a; SP.pos[i * 3 + 1] = WY + q[2] * a - 4.9 * a * a; SP.pos[i * 3 + 2] = z + Math.sin(q[0]) * q[1] * 0.75 * a;
       SP.size[i] = q[3]; SP.alpha[i] = SP.pos[i * 3 + 1] > WY ? 0.9 * (1 - a) : 0; }
-    SP.commit();
-    camera.fov = 2 * Math.atan(12 / 35) * 180 / Math.PI; camera.position.set(KID.x - 3.0 - 0.06 * f / 48, 0.55, KID.z + 0.7); camera.lookAt(KID.x + 0.2, 0.3, KID.z + 0.6); camera.updateMatrixWorld(); W.C.update(t, camera); } };
+    SP.commit(); SPL.forEach(([f0, x, z], j) => W.rings[j].set(x, z, f >= f0 ? (f - f0) / 30 : -1));
+    camera.fov = 2 * Math.atan(12 / 35) * 180 / Math.PI; camera.position.set(KID.x - 3.0 - 0.06 * f / 48, 0.55, KID.z + 0.7); camera.lookAt(KID.x + 0.2, 0.3, KID.z + 0.6); camera.updateMatrixWorld(); W.cam(t, camera); } };
 }

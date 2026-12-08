@@ -12,13 +12,13 @@ export function gait(ph, kind = 'run', amt = 1) {
   const P = { spine: [(run ? 0.22 : 0.06) + (load ? 0.12 : 0), 0, 0], chest: [0.04, 0.1 * s * amt, 0], neck: [load ? 0.15 : -0.08, 0, 0], head: [-0.05, 0, 0],
     hipL: [-A * s - 0.05, 0, -0.06], hipR: [A * s - 0.05, 0, 0.06], knL: [kneeL, 0, 0], knR: [kneeR, 0, 0],
     anL: [-0.2 * c * amt, 0, 0], anR: [0.2 * c * amt, 0, 0], toeL: [0, 0, 0], toeR: [0, 0, 0] };
-  if (load) Object.assign(P, { shL: [-2.6, 0, -0.55], shR: [-2.6, 0, 0.55], elL: [-1.9, 0, 0], elR: [-1.9, 0, 0] });   // hands up holding the anchor across the shoulders
+  if (load) Object.assign(P, { shL: [-0.9, 0, -1.3], shR: [-0.9, 0, 1.3], elL: [-1.75, 0, 0], elR: [-1.75, 0, 0] });   // hands up holding the anchor across the shoulders
   else Object.assign(P, { shL: [A * 0.9 * s, 0, -0.12], shR: [-A * 0.9 * s, 0, 0.12], elL: [-(run ? 1.3 : 0.35), 0, 0], elR: [-(run ? 1.3 : 0.35), 0, 0] });
   return P;
 }
 /** carry the anchor across the shoulders: shank along the hero's shoulder line, flukes hanging down on his left, ring on the right */
 const CARRY = new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, -1));
-export function carry(A, k, { up = 0.08, back = 0.17 } = {}) { k.root.updateMatrixWorld(true); const C = k.J.chest, N = new THREE.Vector3(0, up, -back).applyMatrix4(C.matrixWorld);
+export function carry(A, k, { up = 0.08, back = 0.17 } = {}) { const par = k.root.parent; if (par && !par.isScene) par.updateMatrixWorld(true); k.root.updateMatrixWorld(true); const C = k.J.chest, N = new THREE.Vector3(0, up, -back).applyMatrix4(C.matrixWorld);
   const cq = new THREE.Quaternion(); C.getWorldQuaternion(cq); const q = new THREE.Quaternion().setFromRotationMatrix(CARRY).premultiply(cq); A.root.quaternion.copy(q);
   const ax = new THREE.Vector3(0, 1, 0).applyQuaternion(q); A.root.position.copy(N).addScaledVector(ax, -0.62 * A.size / 1.15); }
 /** body bob for the gait (m): two bounces per stride */

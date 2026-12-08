@@ -46,3 +46,18 @@ export function whale(scene, { len = 5.5 } = {}) {
     const e = K.tagMesh(new THREE.Mesh(new THREE.SphereGeometry(len * 0.012, 10, 8), K.flat('#0c0b0a'))); e.position.set(len * 0.43, len * 0.02, s * len * 0.085); g.add(e); }
   return { g, update(t) { tail.rotation.z = Math.sin(t * 2.2) * 0.35; body.rotation.z = Math.sin(t * 2.2 - 1) * 0.03; } };
 }
+
+/** deep-sea crab (~0.35 m across), walks sideways along +x. update(t, walk 0..1) moves the 8 legs in an alternating tripod gait. */
+export function crab(scene, { w = 0.35, col = '#c9714a', shd = '#5a2816', mid = '#9a4f30' } = {}) {
+  const g = new THREE.Group(); scene.add(g); const m = K.toon(col, shd, { mid }); const legs = [];
+  const body = K.tagMesh(new THREE.Mesh(new THREE.SphereGeometry(w * 0.5, 20, 12), m)); body.scale.set(0.62, 0.32, 0.5); body.position.y = w * 0.3; g.add(body);
+  for (const s of [-1, 1]) for (let i = 0; i < 4; i++) { const hip = new THREE.Group(); hip.position.set(s * w * 0.25, w * 0.3, (i - 1.5) * w * 0.12); g.add(hip);
+    const up = K.tagMesh(new THREE.Mesh(new THREE.CylinderGeometry(w * 0.025, w * 0.03, w * 0.32, 6), m)); up.rotation.z = -s * 1.0; up.position.set(s * w * 0.13, w * 0.08, 0); hip.add(up);
+    const lo = K.tagMesh(new THREE.Mesh(new THREE.ConeGeometry(w * 0.025, w * 0.34, 6), m)); lo.rotation.z = Math.PI + s * 0.35; lo.position.set(s * w * 0.3, -w * 0.07, 0); hip.add(lo); legs.push({ hip, s, i }); }
+  const claws = []; for (const z of [-1, 1]) { const c = new THREE.Group(); c.position.set(0, w * 0.3, z * w * 0.28); g.add(c);
+    const arm = K.tagMesh(new THREE.Mesh(new THREE.CylinderGeometry(w * 0.035, w * 0.04, w * 0.22, 6), m)); arm.rotation.x = z * 1.2; arm.position.set(0, 0.02, z * w * 0.08); c.add(arm);
+    const pin = K.tagMesh(new THREE.Mesh(new THREE.SphereGeometry(w * 0.09, 12, 8), m)); pin.scale.set(0.7, 0.55, 1.2); pin.position.set(0, w * 0.06, z * w * 0.2); c.add(pin); claws.push(c); }
+  const eyeB = K.flat('#0a0a0a'); for (const z of [-1, 1]) { const e = K.tagMesh(new THREE.Mesh(new THREE.SphereGeometry(w * 0.03, 8, 6), eyeB)); e.position.set(0, w * 0.47, z * w * 0.08); g.add(e); }
+  return { g, update(t, walk = 1) { for (const L of legs) { const ph = t * 9 + (L.i % 2 ? Math.PI : 0) + (L.s > 0 ? Math.PI / 2 : 0); L.hip.rotation.set(0.3 * Math.sin(ph) * walk, 0, 0.25 * Math.max(0, Math.cos(ph)) * walk * L.s); }
+    claws.forEach((c, i) => { c.rotation.y = 0.15 * Math.sin(t * 2 + i); }); body.position.y = w * 0.3 + 0.01 * Math.sin(t * 18) * walk; } };
+}
