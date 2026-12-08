@@ -5,7 +5,7 @@ export function sleepSet(E, sid, o = {}) {
   const S = caveSet(E, sid, Object.assign({ kid: 'lie', toa: 'edge', focus: MAT }, o));
   S.k.root.rotation.set(-Math.PI / 2, 0, 0); S.k.root.position.set(MAT[0] - 0.22, 0.09, MAT[2] + 0.05); S.k.set(Object.assign({}, KIDP.lie, { head: [0, 0.25, 0] }));
   S.t.root.rotation.set(-Math.PI / 2, 0, 0.4); S.t.root.position.set(MAT[0] + 0.26, 0.1, MAT[2] + 0.12);
-  S.t.set(Object.assign({}, POSES.stand, { shL: [0, 0, -1.75], elL: [0, 0, 0], shR: [0, 0, -0.25], head: [0, -0.3, 0], hipL: [0, 0, 0.12] }));
+  S.t.set(Object.assign({}, POSES.stand, { shL: [0, 0, -1.95], elL: [0, 0, 0], shR: [0, 0, -0.25], head: [0, -0.3, 0], hipL: [0, 0, 0.12] }));
   E.scene.updateMatrixWorld(true); const a = S.head(S.k, 0), b = S.head(S.t, 0); S.k.root.position.z += b.z - a.z - 0.02;
   S.zz = f => ({ k: { open: 0, blink: 1 }, t: { blink: 1, open: 0.15 + 0.15 * Math.max(0, Math.sin(f * 0.11)) } });   // Toa snores
   return S;

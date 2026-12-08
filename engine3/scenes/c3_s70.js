@@ -6,6 +6,6 @@ export async function build(E) {
     S.tick(t, { yellow: 1 }); const up = 3.0 + 5.0 * K.ease(t / 1.6) ; abduct(S, [X - 2.7, Y + up, Z], { claw: 0.05, tcurl: 0.3, kid: false });
     const ky = Y + 0.2 + 2.2 * K.ease(Math.min(1, t / 1.4)); S.k.root.quaternion.setFromEuler(new THREE.Euler(0.1, 0.6, 0, 'YXZ')); S.k.root.position.set(X - 2.75, ky, Z); const kick = Math.sin(t * 14);
     S.k.set(Object.assign({}, KIDHANG, { shL: [-2.9, 0, -0.1], knL: [0.2 + 0.7 * Math.max(0, kick), 0, 0], knR: [0.2 + 0.7 * Math.max(0, -kick), 0, 0] })); S.k.face && S.k.face({ open: 1, mouth: 0.8 });
-    S.cam([X - 1.6, Y - 2.6, Z + 3.0], [X - 2.7, Y + 3.0, Z], 62);
+    S.cam([X - 2.2, Y - 0.6, Z + 1.7], [X - 2.7, Y + 3.0, Z], 64);
   } };
 }

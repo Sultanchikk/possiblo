@@ -8,6 +8,6 @@ export async function build(E) {
     S.swim(S.k, [X - 3.4, Y + 0.2, Z + 0.2], -Math.PI / 2, KSWIM, 0.3); const turn = K.ease(Math.min(1, Math.max(0, (t - 0.8) / 0.6)));
     S.swim(S.t, [X - 2.6, Y + 0.3, Z - 0.1], -Math.PI / 2, Object.assign({}, POSES.swim, { neck: [-0.5 - 0.8 * turn, 0, 0] }), 0.2 + 0.9 * turn, 1.2 * turn);
     S.t.face({ smile: 0.6 * (1 - turn), open: 0.6 * turn, brow: 0.5 * turn });
-    S.cam([X - 2.2, Y - 2.6, Z + 3.2], [X - 2.9, Y + 1.8, Z], 58);
+    S.cam([X - 2.4, Y - 1.3, Z + 2.1], [X - 2.9, Y + 1.6, Z], 60);
   } };
 }

@@ -9,7 +9,7 @@ export async function build(E) {
     const ank = S.k.J.anR.getWorldPosition(new THREE.Vector3()), tgt = ank.clone().add(new THREE.Vector3(0.03, -0.32, 0.03));
     S.cyan([tgt.x - 1.2, tgt.y + 0.3, tgt.z + 1.0], 3.5, 0.9);
     let ph = 1; for (const h of HITS) { const u = (f - h + 8) / 8; if (u > 0 && u < 1.6) ph = u < 1 ? 1 - Math.sin(u * Math.PI / 2) : (u - 1) / 0.6; }   // raise, strike, recover
-    S.n.root.rotation.set(-Math.PI / 2 + 0.3, 2.2, 0); S.n.set({ shR: [-2.0, 0, -0.5], elR: [-0.4, 0, 0], shL: [-1.3 - 0.7 * ph, 0, 0.5], elL: [-1.2 + 0.5 * ph, 0, 0] }); S.n.curl('R', 1); S.n.curl('L', 1);
+    S.n.root.rotation.set(-Math.PI / 2 + 0.3, 2.2, 0); S.n.set({ shR: [-2.0, 0, -0.5], elR: [-0.4, 0, 0], shL: [-1.1 - 1.1 * ph, 0, 0.5], elL: [-1.0 + 0.6 * ph, 0, 0] }); S.n.curl('R', 1); S.n.curl('L', 1);
     S.n.root.position.set(0, 0, 0); S.place('wrR', tgt.clone().add(new THREE.Vector3(-0.1, 0, -0.03)));
     for (const h of HITS) if (f === h) for (let i = 0; i < 30; i++) sp.push([tgt.x + 0.02, tgt.y - 0.12, tgt.z + 0.04, (r() - 0.5) * 1.6, (r() - 0.3) * 1.4, (r() - 0.2) * 1.2, f]);
     for (let i = 0; i < NS; i++) { const q = sp[sp.length - 1 - i]; if (!q) { SP.alpha[i] = 0; continue; } const a = (f - q[6]) / 30; const dmp = 1 - Math.exp(-a * 6);

@@ -10,6 +10,6 @@ export async function build(E) {
     S.n.root.position.set(N0.x + 0.4 * up, 0, N0.z - 0.5 * up); S.n.root.rotation.y = -0.6 * up; S.n.ground(0); E.scene.updateMatrixWorld(true);
     S.n.J.wrL.getWorldPosition(v); S.n.J.wrR.getWorldPosition(w); const m = v.add(w).multiplyScalar(0.5);
     if (up >= 1) st.position.set(m.x, Math.max(0.12, m.y - 0.12), m.z); else st.position.set(...R0); S.update(f, { k: { open: 0.8, lookX: 0.5, lookY: 0.4 } });
-    S.cam([NP[0] - 0.4, 0.12, NP[2] + 3.0], [NP[0] + 0.3, 0.75, NP[2] - 0.3], 56);
+    S.cam([NP[0] - 0.1, 0.12, NP[2] + 1.9], [NP[0] + 0.35, 0.8, NP[2] - 0.4], 60);
   } };
 }

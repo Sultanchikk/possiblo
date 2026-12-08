@@ -5,6 +5,6 @@ export async function build(E) {
   const S = edgeSet(E, 's96');
   return { frames: 30, update(f) { const t = f / 30;
     const a = f < 12 ? K.ease(Math.min(1, f / 9)) * (f < 9 ? 1 : 1 - (f - 9) / 3) : 0; S.fist(a); S.update(f, { k: { open: 0.8, sad: -0.2 } });
-    const sh = f >= 12 && f < 20 ? 0.02 * Math.sin(f * 7) * (20 - f) / 8 : 0; const H = S.HIT; S.cam([H.x - 0.7, 0.08 + sh, H.z + 0.75], [H.x + 0.1, 0.3, H.z], 52, [H.x, 0, H.z]);
+    const sh = f >= 12 && f < 20 ? 0.02 * Math.sin(f * 7) * (20 - f) / 8 : 0; const H = S.HIT; S.cam([H.x - 0.25, 0.1 + sh, H.z + 1.15], [H.x + 0.15, 0.42, H.z], 56, [H.x, 0, H.z]);
   } };
 }

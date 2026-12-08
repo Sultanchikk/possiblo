@@ -140,6 +140,7 @@ S('ship/fs452106_wood_creaks_deep_door_or_ship_hull_quicker2.flac.ogg', T('s108'
 e = np.abs(VOX); w = int(0.03 * SR); e = np.convolve(e, np.ones(w) / w, 'same'); on = (e > 0.015).astype(np.float32)
 a_rel = np.exp(-1 / (0.35 * SR)); g = lfilter([1 - a_rel], [1, -a_rel], on); g = np.maximum(g, np.convolve(on, np.ones(w) / w, 'same'))
 SFX *= ((1 - (1 - 10 ** (-18 / 20)) * np.clip(g, 0, 1)) * 0.6)[:, None]
+for c0, c1 in [(T('s13', 7), T('s13', 32))]: SFX[int(c0 * SR):int(c1 * SR)] *= 0.45          # short lines: an extra dip under them
 mix = SFX + VOX[:, None]; end = int(DUR * SR); fo = int(0.8 * SR); mix = mix[:end]; mix[-fo:] *= np.linspace(1, 0, fo)[:, None]
 pk = np.abs(mix).max(1); need = minimum_filter1d(np.minimum(1, 10 ** (-1 / 20) / np.maximum(pk, 1e-6)), int(0.01 * SR))
 gr = lfilter([1 - np.exp(-1 / (0.08 * SR))], [1, -np.exp(-1 / (0.08 * SR))], 1 - need); mix *= (1 - np.maximum(1 - need, gr))[:, None]

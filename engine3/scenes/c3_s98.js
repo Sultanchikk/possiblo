@@ -6,6 +6,6 @@ export async function build(E) {
   return { frames: 42, update(f) { const t = f / 30;
     const hit = (f0) => { const u = (f - (f0 - 8)) / 8; return u < 0 || u > 1.4 ? 0 : (u < 1 ? Math.sin(u * Math.PI / 2) : 1 - (u - 1) / 0.4); };
     const a = f < 8 ? 1 - f / 8 : (f < 26 ? hit(26) : 0); S.fist(Math.max(0, Math.min(1, a))); S.blood(f >= 26 ? 0.7 : (f >= 8 ? 0.35 : 0.15)); S.update(f, { k: { open: 0.8, sad: -0.3 } });
-    const sh = (f >= 8 && f < 14) || (f >= 26 && f < 32) ? 0.02 * Math.sin(f * 7) : 0; const H = S.HIT; S.cam([H.x - 0.55, 0.1 + sh, H.z + 0.6], [H.x + 0.05, 0.22, H.z], 48, [H.x, 0, H.z]);
+    const sh = (f >= 8 && f < 14) || (f >= 26 && f < 32) ? 0.02 * Math.sin(f * 7) : 0; const H = S.HIT; S.cam([H.x - 0.15, 0.1 + sh, H.z + 1.0], [H.x + 0.12, 0.36, H.z], 56, [H.x, 0, H.z]);
   } };
 }

@@ -4,6 +4,6 @@ import * as K from '/core/kit.js'; import { edgeSet, NP } from '/scenes/lib/c3/n
 export async function build(E) {
   const S = edgeSet(E, 's103');
   return { frames: 48, update(f) { const t = f / 30;
-    S.fist(0); S.blood(0.8); S.update(f); const H = S.HIT; S.cam([H.x - 0.45, 0.07, H.z + 0.2], [H.x, 0.04, H.z], 26, [H.x, 0, H.z]);
+    S.fist(0); S.blood(0.8); S.update(f); const H = S.HIT; S.cam([H.x - 0.3, 0.22, H.z - 0.42], [H.x - 0.03, 0.04, H.z + 0.02], 30, [H.x, 0, H.z]);
   } };
 }
