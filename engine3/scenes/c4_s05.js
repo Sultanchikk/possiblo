@@ -8,7 +8,7 @@ export async function build(E, opts = {}) {
   const M = D4.mats(lv); D4.shelf(M, { seed: 4 + lv }); K.flush(scene);
   D4.lights(E, [[[2.2, 0.6, 1.2], L.glow, 4.5], [[-3.5, 2.5, -2.5], L.glow, 6]]);
   addHalos([[2.2, 0.6, 1.2], [2.6, 1.1, 0.4], [-3.5, 2.5, -2.5], [3.8, 2.0, -4]], { size: 0.25, minPx: 3, col: L.glow, intensity: 0.6 });
-  const k = (opts.hero || kidKirito)(scene); const P = prone(k, { yaw: Math.PI / 2 });
+  const k = (opts.hero || kidKirito)(scene); const P = prone(k, { yaw: Math.PI / 2, arm: opts.arm || {} });
   const sn = D4.snow(E, { c: [0, 1.5, 0], size: [10, 4, 8], col: L.snow });
   const contact = [[-0.55, 0.05, 0], [-0.2, 0.05, 0.05], [0.25, 0.05, 0], [0.5, 0.05, 0.25], [0.5, 0.05, -0.25], [-0.45, 0.05, 0.55], [-0.45, 0.05, -0.55]];
   const pf = D4.puff(E, contact, { f0: HIT, spread: 0.9 * (opts.puff ?? 1), col: '#b5b09a', col2: '#6d6a5e' });
@@ -21,7 +21,7 @@ export async function build(E, opts = {}) {
     P.place(drop, f >= HIT ? Math.min(1, (f - HIT) / 20) : 0, t);
     // camera: low at his side, a 3-frame shake on the hit
     const sh = (f >= HIT && f < HIT + 4) ? (HIT + 4 - f) * 0.008 : 0;
-    const C = opts.cam || [0.6, -0.06, 1.35], T = opts.look || [-0.6, 0.02, 0.0];
+    const C = opts.cam || [1.05, -0.06, 0.95], T = opts.look || [-0.7, 0.02, -0.1];
     camera.fov = 42; camera.position.set(HEAD.x + C[0] + Math.sin(f * 7.1) * sh, Math.max(0.09, HEAD.y + C[1]) + Math.cos(f * 5.3) * sh, HEAD.z + C[2]); camera.lookAt(HEAD.x + T[0], HEAD.y + T[1], HEAD.z + T[2]); camera.updateMatrixWorld();
     sn.update(t); pf.update(f);
   } };
