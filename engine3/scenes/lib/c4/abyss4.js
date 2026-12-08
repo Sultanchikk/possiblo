@@ -10,8 +10,8 @@ export function abyss(E, { hero = adultKirito, cliff = false, arch = null, shark
   if (cliff) {   // a tall rock face along z = CLIFF_Z; a vertical crack at x = CRACK_X goes 0.7 m into it (room for one man)
     wallMat = K.toon('#3e4d63', '#0c1420', { mid: '#25334a', decl: `float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); } float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y); }`,
       surface: `float st = vn(vec2(vWPos.y * 2.0, vWPos.x * 0.4)) * 0.6 + vn(vWPos.xy * 5.0) * 0.4; lit *= 0.7 + 0.45 * st; mid *= 0.75 + 0.4 * st; float dk = smoothstep(0.45, 0.2, abs(vWPos.x - ${CRACK_X.toFixed(2)})) * step(vWPos.y, 3.2); lit = mix(lit, shd, dk * 0.85); mid = mix(mid, shd, dk * 0.85);` });
-    const g = new THREE.PlaneGeometry(24, 14, 200, 120); const p = g.attributes.position;
-    for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i) + 6.6; let z = 0.35 * Math.sin(x * 0.9 + y * 0.3) + 0.15 * Math.sin(x * 3.1 - y * 2.3) + 0.08 * Math.sin(y * 7.0 + x * 5.0);
+    const g = new THREE.PlaneGeometry(64, 30, 420, 220); const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i) + 14.6; let z = 0.35 * Math.sin(x * 0.9 + y * 0.3) + 0.15 * Math.sin(x * 3.1 - y * 2.3) + 0.08 * Math.sin(y * 7.0 + x * 5.0);
       const cr = Math.max(0, 1 - Math.abs(x - CRACK_X) / 0.42) * (y < 3.0 ? 1 : Math.max(0, 1 - (y - 3.0) / 0.8)); z -= 0.9 * Math.pow(cr, 0.6) * (0.85 + 0.15 * Math.sin(y * 3.0));
       p.setXYZ(i, x, y, z - 0.02 * (x * x) * 0.05); }
     g.computeVertexNormals(); K.add(g, wallMat, K.M4([0, 0, CLIFF_Z]));
