@@ -8,8 +8,8 @@ export async function build(E, opts = {}) {
   const { camera } = E; const W = shelfWorld(E, Object.assign({ level: LEVEL }, opts)); const HEAD = W.HEAD;
   const N = opts.frames ?? 72;
   return { frames: N, update(f) {
-    W.update(f, opts.pose ? opts.pose(f) : {});
-    const sh = W.shake(f) * (opts.shake ?? 1);
+    W.update(f + (opts.f0 || 0), opts.pose ? opts.pose(f) : {});
+    const sh = W.shake(f + (opts.f0 || 0)) * (opts.shake ?? 1);
     const C = opts.cam || [1.05, -0.06, 0.95], T = opts.look || [-0.7, 0.02, -0.1];
     camera.fov = 42; camera.position.set(HEAD.x + C[0] + Math.sin(f * 7.1) * sh, Math.max(0.09, HEAD.y + C[1]) + Math.cos(f * 5.3) * sh, HEAD.z + C[2]); camera.lookAt(HEAD.x + T[0], HEAD.y + T[1], HEAD.z + T[2]);
     camera.updateMatrixWorld();
