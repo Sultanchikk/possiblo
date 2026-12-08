@@ -41,7 +41,7 @@ export function sand(scene) {
   const poly = (pts, p) => { const L = []; let tot = 0; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); L.push(d); tot += d; }
     let rem = tot * p; g.beginPath(); g.moveTo(...pts[0]); tip = pts[0]; for (let i = 1; i < pts.length && rem > 0; i++) { const f = Math.min(1, rem / L[i - 1]); tip = [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f]; g.lineTo(...tip); rem -= L[i - 1]; } g.stroke(); };
   const draw = (stage, p) => { g.fillStyle = '#000'; g.fillRect(0, 0, 1024, 1024); g.strokeStyle = '#fff'; g.lineWidth = 16; g.lineCap = g.lineJoin = 'round';
-    for (let s = 0; s <= stage; s++) { const list = strokes[s], n = list.length, q = s < stage ? n : p * n; for (let i = 0; i < n; i++) if (q > i) poly(list[i], Math.min(1, q - i)); }
+    for (let s = 0; s <= stage; s++) { const list = strokes[s], n = list.length, q = s < stage ? n : p * n; for (let i = 0; i < n; i++) if (q > i) poly(list[i], Math.min(1, q - i)); if (s === stage && q <= 0) tip = list[0][0]; }
     tex.needsUpdate = true; return new THREE.Vector3(SAND[0] + (tip[0] / 1024 - 0.5) * S, SAND[1], SAND[2] + (tip[1] / 1024 - 0.5) * S); };
   return { mesh: m, draw, S };
 }
@@ -57,4 +57,19 @@ export function finger(scene) {
   const grit = K.toon('#a89276', '#4a3d30'); for (let i = 0; i < 14; i++) { const m = K.tagMesh(new THREE.Mesh(new THREE.SphereGeometry(0.0018 + (i % 3) * 0.0008, 5, 4), grit));   // sand on the fingers
     m.position.set(-0.02 + ((i * 37) % 9) * 0.006, 0.012 + ((i * 13) % 5) * 0.008, -0.01 - ((i * 7) % 8) * 0.008); g.add(m); }
   return g;
+}
+
+/** Kai himself drawing: c3's 'kai' kneels at the sand's near edge, leans in, right index finger on the tip (CCD IK).
+ *  update(tip, lift): tip = world point of the fingertip. Replaces the insert hand finger(). */
+export function kaiHand(scene, zFix) {   // zFix: kneel at this z (the sand's near edge) instead of following the tip
+  const P = tribesman(scene, 'kai'); P.root.rotation.y = Math.PI;
+  const IK = (chain, tipB, T, n = 12) => { const w = new THREE.Vector3(), b = new THREE.Vector3(), q = new THREE.Quaternion(), pq = new THREE.Quaternion();
+    for (let it = 0; it < n; it++) for (const nm of [...chain].reverse()) { const B = P.J[nm]; P.root.updateMatrixWorld(true); B.getWorldPosition(b); P.J[tipB].getWorldPosition(w);
+      const v1 = w.sub(b).normalize(), v2 = T.clone().sub(b).normalize(); if (v1.dot(v2) > 0.99999) continue; q.setFromUnitVectors(v1, v2); B.parent.getWorldQuaternion(pq); B.quaternion.premultiply(pq.clone().invert().multiply(q).multiply(pq)); }
+    P.root.updateMatrixWorld(true); };
+  const POSE = Object.assign({}, POSES.kneel, { spine: [0.55, 0, 0], chest: [0.25, 0, 0], neck: [0.2, 0, 0], head: [0.35, 0, 0], shL: [0.2, 0, 0.25], elL: [-0.4, 0, 0], shR: [-0.9, 0, -0.1], elR: [-0.3, 0, 0], wrR: [0, 0, 0] });
+  return { P, update(tip, lift = 0) { const T = new THREE.Vector3(tip.x, tip.y + 0.012 + lift, tip.z);
+    P.root.position.set(T.x + 0.2, 0, zFix ?? T.z + 0.5); P.set(POSE); P.ground(0); P.face({ look: [0, -0.6], brow: 0.2 });
+    P.curl('R', 1); for (let k = 0; k < 3; k++) P.J['idx' + k + 'R'].rotation.set(0, 0, k === 0 ? -0.15 : 0);
+    IK(['shR', 'elR'], 'wrR', T.clone().add(new THREE.Vector3(0.02, 0.07, 0.07))); IK(['wrR'], 'idx2R', T, 4); } };   // arm first, then aim the hand: no wrist roll
 }
