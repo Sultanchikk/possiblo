@@ -47,7 +47,7 @@ function prims(J, wd, fem) {
 
 /** build an adult. kind: 'dad'|'mom'|'ceo'|'man1'|'man2'. returns {root, J, set, head (human.js head group), face(E), p (person), setHand(L, opts)} */
 export function adult(scene, kind, opts = {}) {
-  const c = C2CAST[kind], h = c.h, wd = c.wide, J0 = skeleton(h, wd), R = rig(J0); scene.add(R.root);
+  const c = typeof kind === 'string' ? C2CAST[kind] : kind, h = c.h, wd = c.wide, J0 = skeleton(h, wd), R = rig(J0); scene.add(R.root);
   const P = c.pal, pal = [P.top, P.trim, P.pants, P.skin, P.shoe, P.tie || P.trim];
   const y = n => J0[n][1][1].toFixed(4);
   const reg = `float ax = abs(b.x);
