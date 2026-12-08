@@ -3,6 +3,7 @@
 import * as K from '/core/kit.js'; import { castUW, hipsAt, RIDE } from '/scenes/lib/c8/cast_uw.js'; import { DIVE } from '/scenes/c8_s36.js'; import { swimK } from '/scenes/lib/c8/uw.js'; import { POSES } from '/scenes/lib/kirito.js'; const { THREE } = K;
 export async function build(E) {
   const { camera, G } = E; const C = castUW(E); const { U, k, p, b, seat, ry } = C; seat.add(p.root); p.root.position.set(0, 0, 0);
+  U.beams.grp.children[7].visible = false;   // this shaft flashed a 1-frame white line at f12 (depth-discard gap behind the shark tail)
   camera.fov = 70;
   return { frames: 90, update(f) {
     const t = f / 30; G.uTime.value = 250 + t;
