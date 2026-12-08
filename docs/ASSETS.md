@@ -23,5 +23,5 @@ The owner sets the status to **ready** in this table only when the asset is done
 | Cave | `lib/cave.js` | `cave(E, opts)` → `{root, lamps:[points], update(t)}` | c3 | planned |
 | Helix drone | `lib/drone.js` | `drone(scene)` → `{root, claws(open 0..1), lamp, update(t)}` | c3 | planned |
 | Megalodon Biscuit, giant squid | `lib/creatures.js` | `megalodon(scene)` → `{root, jaw(open 0..1), swim(t), tail}`; `squid(scene)` → `{root, arms(t, pose)}` | c4 | planned |
-| Helix fleet | `lib/fleet.js` | `flagship(scene)`, `speedboat(scene)`, `cage(scene)` → `{root, ...}`; `exosuit(scene)` → `{root, J, set}`; guards via `person(scene, 'guard')` | c6 | planned |
+| Helix fleet | `lib/fleet.js` | `flagship(scene)`, `speedboat(scene)`, `cage(scene)` → `{root, ...}`; `exosuit(scene)` → `{root, J, set}`; guards via `person(scene, 'guard')` | c6 | ready (branch c6) |
 | Adult Kirito | `lib/kirito.js` | `kirito(scene)` | lead | ready |
