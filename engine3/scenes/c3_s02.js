@@ -3,8 +3,8 @@
 import * as K from '/core/kit.js'; import { night, DROP } from '/scenes/lib/c3/night.js'; import { guardMats, guard, walk, kiritoKid, KP } from '/scenes/lib/c3/props.js'; const { THREE } = K;
 export async function build(E) {
   const { scene, camera, G } = E; const W = night(E); const M = guardMats(); const DY = DROP[1] + 0.5;
-  const A = guard(scene, M), B = guard(scene, M); const k = kiritoKid(scene); k.set(KP.carried); k.face({ brow: 0.2, open: 0.9 });
-  const kh = new THREE.Group(); A.root.add(kh); kh.position.set(-0.36, 1.02, 0); kh.add(k.root); k.root.rotation.x = Math.PI / 2 - 0.15; k.root.position.set(0, 0, -0.62); k.root.scale.setScalar(0.78 / 1);
+  const A = guard(scene, M), B = guard(scene, M); const k = kiritoKid(scene); k.set(KP.carried); k.face({ open: 0.9, sad: 0.3 });
+  const kh = new THREE.Group(); A.root.add(kh); kh.position.set(-0.36, 1.02, 0); kh.add(k.root); k.root.rotation.x = Math.PI / 2 - 0.15; k.root.position.set(0, 0, -0.62);
   camera.fov = 26; const C0 = new THREE.Vector3(-4, DY + 10, DROP[2] - 9), T0 = new THREE.Vector3(-10, DY + 0.8, DROP[2] - 3.5), T1 = new THREE.Vector3(-15, DY + 0.8, DROP[2] - 2.6);
   return { frames: 60, update(f) { const t = f / 30; G.uTime.value = t + 46;
     const xa = -9.5 - t * 1.4; A.root.position.set(xa, DY, DROP[2] - 3.3); B.root.position.set(xa + 1.4, DY, DROP[2] - 2.4);

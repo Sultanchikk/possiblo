@@ -3,11 +3,11 @@
 // fallSet(E, opts) -> {W, k, an, ch, pose(name|obj), update(t, depth), X, Z, pos}
 import * as K from '/core/kit.js'; import { night, DROP } from '/scenes/lib/c3/night.js'; import { kiritoKid, KP, anchor, chain } from '/scenes/lib/c3/props.js'; const { THREE } = K;
 export const X = DROP[0] + 0.1, Z = DROP[2] + 1.6;
-const PAL = [[0, '#1f5a74', '#4a98b4', '#0e3044', 38], [10, '#16466a', '#2f7096', '#0a2840', 30], [30, '#0c2c63', '#16408a', '#061a3e', 24], [60, '#03070e', '#071022', '#010206', 12], [200, '#010204', '#020408', '#000000', 8]];
+const PAL = [[0, '#17465c', '#2c6680', '#0b2636', 38], [10, '#16466a', '#2f7096', '#0a2840', 30], [30, '#0c2c63', '#16408a', '#061a3e', 24], [60, '#03070e', '#071022', '#010206', 12], [200, '#010204', '#020408', '#000000', 8]];
 export function waterAt(d) { let i = 0; while (i < PAL.length - 2 && d > PAL[i + 1][0]) i++; const a = PAL[i], b = PAL[i + 1], u = Math.min(1, Math.max(0, (d - a[0]) / (b[0] - a[0])));
   const c = j => K.hex(a[j]).lerp(K.hex(b[j]), u); return { fog: c(1), top: c(2), deep: c(3), end: a[4] + (b[4] - a[4]) * u }; }
 export function fallSet(E, opts = {}) {
-  const { scene, G, SKY, GLOW, INK, addParticles } = E; const W = night(E, { amp: 0.25 }); const r = K.rnd(opts.seed || 12);
+  const { scene, G, SKY, GLOW, INK, addParticles } = E; const W = night(E, { amp: 0.25, sea: { under: '#143a4c', glint: '#7fb6c8', glintPos: [X - 6, 36, Z - 8] } }); const r = K.rnd(opts.seed || 12);
   SKY.under = true; SKY.glowA = 0; GLOW.amount = 0.5; GLOW.thresh = 0.55; G.uFogStart.value = 0; G.uFogMax.value = 1.0; G.uFogH.value = 1e9;
   Object.assign(INK, { near: 3, farD: 60 });
   const k = kiritoKid(scene); const an = anchor(scene); const ch = chain(scene, 16); const ank = new THREE.Vector3();
@@ -21,7 +21,7 @@ export function fallSet(E, opts = {}) {
     update(t, d, opts2 = {}) {
       depth = d; const w = waterAt(d); G.uFogCol.value.copy(w.fog); G.uFogEnd.value = w.end; SKY.top = w.top; SKY.deep = w.deep; SKY.hor = w.fog;
       Object.assign(INK, { col: w.deep.clone().multiplyScalar(0.3), far: w.fog });
-      const sway = Math.sin(t * 1.3) * 0.08; k.set(Object.assign({}, pose, opts2.pose || {})); k.root.position.set(X + sway * 0.3, -d, Z); k.root.rotation.set(0.12 + sway * 0.2, t * 0.15, sway);
+      const sway = Math.sin(t * 1.3) * 0.08; k.set(Object.assign({}, pose, opts2.pose || {})); k.root.position.set(X + sway * 0.3, -d, Z); k.root.rotation.set(0.12 + sway * 0.2, opts2.yaw ?? t * 0.15, sway);
       scene.updateMatrixWorld(true); k.J.anR.getWorldPosition(ank); S.pos.copy(k.root.position);
       an.position.set(ank.x, ank.y - 1.05, ank.z); an.rotation.set(0.05, t * 0.3, 0.04); ch.set([ank.x, ank.y, ank.z], [an.position.x, an.position.y, an.position.z], 0.0);
       const hp = new THREE.Vector3(); const src = { head: k.J.head.getWorldPosition(new THREE.Vector3()), chest: k.J.chest.getWorldPosition(new THREE.Vector3()), hips: k.J.hips.getWorldPosition(new THREE.Vector3()) };

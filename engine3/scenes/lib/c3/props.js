@@ -1,7 +1,7 @@
 // Chunk 3 props and stand-ins for the fall (s02-s23): guards in black (people.js capsule men), the 40 kg anchor, a chain of links
-// between two points, poses for the boy (carried, falling), the kid (stub until lib/kirito_kid.js lands).
+// between two points, poses for the boy (carried, falling), the kid (lib/kirito_kid.js, pajamas).
 import * as K from '/core/kit.js'; import * as P from '/scenes/lib/people.js'; const { THREE } = K;
-import { kiritoKid } from '/scenes/lib/stubs/kirito_kid.js';   // PLACEHOLDER: switch to /scenes/lib/kirito_kid.js
+import { kiritoKid } from '/scenes/lib/kirito_kid.js';
 export { kiritoKid };
 export function guardMats() {
   const M = P.crewMats(); M.slicker = K.toon('#23262d', '#0b0c10', { mid: '#16181d', edge: 0.5 }); M.trousers = K.toon('#1b1d22', '#08090b');
@@ -28,11 +28,11 @@ export function chain(scene, n = 14, mat = ironMat(), r = 0.035) {
   return { grp, links, set(a, b, sag = 0) { A.set(...a); B.set(...b); links.forEach((l, i) => { const t = (i + 0.5) / n; at(t, sag, Pp); at(Math.min(1, t + 0.01), sag, Q); l.position.copy(Pp);
       l.lookAt(Q); l.rotateY(Math.PI / 2); if (i % 2) l.rotateX(Math.PI / 2); }); } };
 }
-/** boy poses (kirito.js bone names). Carried: limp under one arm. Fall: feet first, arms up. */
+/** boy poses (kirito.js bone names; for the kid a NEGATIVE shL z raises the left arm outward). Carried: limp under one arm. Fall: feet first, arms up. */
 export const KP = {
   carried: { spine: [0.25, 0, 0], neck: [-0.4, 0, 0], head: [-0.3, 0, 0], shL: [-0.6, 0, 0.25], shR: [-0.4, 0, -0.3], elL: [-0.5, 0, 0], elR: [-0.7, 0, 0],
              hipL: [-0.35, 0, 0.05], hipR: [-0.15, 0, -0.05], knL: [0.6, 0, 0], knR: [0.35, 0, 0] },
-  fall: { shL: [0, 0, 2.7], shR: [0, 0, -2.7], elL: [0, 0, 0.2], elR: [0, 0, -0.2], head: [-0.2, 0, 0], hipL: [-0.1, 0, 0.04], hipR: [0.05, 0, -0.04], knL: [0.25, 0, 0], knR: [0.15, 0, 0] },
-  ears: { shL: [-0.2, 0, 2.2], shR: [-0.2, 0, -2.2], elL: [-2.2, 0, 0], elR: [-2.2, 0, 0], head: [0.15, 0, 0], hipL: [-0.2, 0, 0.04], hipR: [-0.05, 0, -0.04], knL: [0.45, 0, 0], knR: [0.3, 0, 0] },
-  limp: { shL: [0, 0, 1.6], shR: [0, 0, -1.9], elL: [-0.6, 0, 0], elR: [-0.4, 0, 0], neck: [0.2, 0, 0], head: [0.3, 0, 0.2], hipL: [-0.3, 0, 0.1], hipR: [0.1, 0, -0.1], knL: [0.7, 0, 0], knR: [0.4, 0, 0] },
+  fall: { shL: [0, 0, -2.4], shR: [0, 0, 2.4], elL: [0, 0, -0.2], elR: [0, 0, 0.2], head: [-0.2, 0, 0], hipL: [-0.1, 0, 0.04], hipR: [0.05, 0, -0.04], knL: [0.25, 0, 0], knR: [0.15, 0, 0] },
+  ears: { shL: [-0.2, 0, -1.25], shR: [-0.2, 0, 1.25], elL: [0, 0, -2.5], elR: [0, 0, 2.5], head: [0.15, 0, 0] },
+  limp: { shL: [0, 0, -1.1], shR: [0, 0, 1.4], elL: [-0.6, 0, 0], elR: [-0.4, 0, 0], neck: [0.2, 0, 0], head: [0.3, 0, 0.2], hipL: [-0.3, 0, 0.1], hipR: [0.1, 0, -0.1], knL: [0.7, 0, 0], knR: [0.4, 0, 0] },
 };

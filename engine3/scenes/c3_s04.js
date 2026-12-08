@@ -1,7 +1,7 @@
 // c3 s04 (1.6 s): medium, from the deck up at the bridge window, long lens, static with a tiny drift. The CEO behind the glass,
 // coffee in hand, steam fogging the window. The bridge is a glazed bay on the quarters' top floor (built here).
 import * as K from '/core/kit.js'; import { night } from '/scenes/lib/c3/night.js'; const { THREE } = K;
-import { ceo } from '/scenes/lib/stubs/ceo.js';   // PLACEHOLDER: switch to /scenes/lib/ceo.js
+import { ceo, ADULT_POSES } from '/scenes/lib/ceo.js';
 export async function build(E) {
   const { scene, camera, G, addParticles } = E; const W = night(E); const r = K.rnd(4);
   const BX = -24.5, BY = 43.0, BZ = 21.0, BW = 5.0, BH = 3.0, BD = 2.2;                   // bay: floor at BY, glass at BZ + BD
@@ -13,8 +13,11 @@ export async function build(E) {
   K.box([BX, BY + 1.05, BZ + BD + 0.02], [BW, 0.06, 0.08], frameM);
   K.box([BX + 1.3, BY + 0.5, BZ + 0.6], [1.6, 1.0, 0.8], frameM);                                              // a console
   K.flush(scene);
-  const c = ceo(scene, { mug: true }); c.root.position.set(BX - 0.4, BY + 1.47, BZ + BD - 0.55); c.root.rotation.y = 0.15;
-  c.arm.sh.rotation.set(-0.25, 0, 0.1); c.arm.el.rotation.set(-1.95, 0.3, 0); c.head.rotation.set(0.35, 0.1, 0);
+  const c = ceo(scene); c.root.position.set(BX - 0.4, BY, BZ + BD - 0.55); c.root.rotation.y = 0.15;
+  c.set(Object.assign({}, ADULT_POSES.stand, { shR: [-0.35, 0, 0.12], elR: [-1.85, 0.2, 0], neck: [0.25, 0, 0], head: [0.15, 0.1, 0] })); c.ground(BY); c.setHand('R', { curl: [1.2, 1.2, 1.3, 1.3], thumb: 0.8 });
+  c.mug = new THREE.Group(); c.J.wrR.add(c.mug); c.mug.position.set(0, -0.08, 0.05);
+  { const mm = K.toon('#d8d2c8', '#8d8794'), cof = K.toon('#3a2216', '#1c100a'); const a = K.tagMesh(new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.036, 0.1, 20), mm)); c.mug.add(a);
+    const top = K.tagMesh(new THREE.Mesh(new THREE.CircleGeometry(0.035, 20), cof)); top.rotation.x = -Math.PI / 2; top.position.y = 0.045; c.mug.add(top); }
   // fogged glass: canvas blotches of condensation, densest in front of the mug
   const cv = document.createElement('canvas'); cv.width = 512; cv.height = 320; const g = cv.getContext('2d');
   const blob = (x, y, rad, a) => { const gr = g.createRadialGradient(x, y, 0, x, y, rad); gr.addColorStop(0, `rgba(225,232,240,${a})`); gr.addColorStop(1, 'rgba(225,232,240,0)'); g.fillStyle = gr; g.fillRect(0, 0, 512, 320); };

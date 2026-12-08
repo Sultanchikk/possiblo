@@ -11,6 +11,6 @@ export async function build(E) {
   G.uPL.value[6].set(H.x - 1.2, H.y + 2.5, H.z - 1.5); G.uPLc.value[6].set(K.hex('#e6eeff')); G.uPLr.value[6] = 5; G.uPL.value[7].set(H.x + 1.5, H.y + 0.6, H.z + 1.2); G.uPLc.value[7].set(K.hex('#ffd59a')); G.uPLr.value[7] = 3.5; G.uNPL.value = 8;
   camera.fov = 11; const NS = 1, Dp = E.addParticles(1, { col: '#cfe0ff', soft: 0.4 }); const dir = new THREE.Vector3(-1.0, -0.3, -0.25).normalize();
   return { frames: 18, update(f) { const t = f / 30; G.uTime.value = t + 53;
-    k.face({ brow: 0.45, open: 1, lookX: 0.35, lookY: 0.55 });
+    k.face({ open: 1, wide: 0.35, lookX: 0.35, lookY: 0.55 });
     camera.position.copy(H).addScaledVector(dir, 1.0); camera.lookAt(H.x, H.y + 0.09, H.z); const a = f / 18; Dp.pos[0] = H.x - 0.12; Dp.pos[1] = H.y + 0.06 - a * a * 0.12; Dp.pos[2] = H.z - 0.04; Dp.size[0] = 0.012; Dp.alpha[0] = 0.9; Dp.commit(); camera.updateMatrixWorld(); W.sea.follow(camera); } };
 }
