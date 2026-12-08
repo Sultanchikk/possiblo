@@ -3,8 +3,7 @@
 //  T  0-2  pinned (Nalu crouched under the net)      T 2-4   Nalu rises, lifts the edge          T 4-7  warriors roll out, drop over the rail
 //  T 7-10  current hits again, hands shake           T 10-12 he sinks to his knees, still holding T 12-14 hands open, net slaps down
 //  T 14-18 kneeling, eyes find the water, smile       T 18-20 falls forward, face down, arm toward the rail
-// PLACEHOLDER: switch to /scenes/lib/tribe.js when ready (docs/ASSETS.md)
-import * as K from '/core/kit.js'; import { deck } from '/scenes/lib/c6/deck.js'; import * as F from '/scenes/lib/fleet.js'; import { tribesman } from '/scenes/lib/stubs/tribe.js'; import { POSES } from '/scenes/lib/kirito.js'; const { THREE } = K;
+import * as K from '/core/kit.js'; import { deck } from '/scenes/lib/c6/deck.js'; import * as F from '/scenes/lib/fleet.js'; import { tribesman } from '/scenes/lib/tribe.js'; import { POSES } from '/scenes/lib/kirito.js'; const { THREE } = K;
 export const NX = -6;
 const ez = K.ease, cl = x => Math.max(0, Math.min(1, x));
 function mixP(a, b, u) { const P = {}; for (const n of new Set([...Object.keys(a), ...Object.keys(b)])) { const x = a[n] || [0, 0, 0], y = b[n] || [0, 0, 0]; P[n] = x.map((v, i) => K.lerp(v, y[i], u)); } return P; }
@@ -18,7 +17,7 @@ export const POSE = {
 export function netScene(E, opts = {}) {
   const S = deck(E, { guards: opts.guards || [[-14, 24, 1.0], [-16, 25.5, 0.8]], exos: opts.exos || [[-13, 27, 1.2]] }); const DY = S.DY, RZ = S.rail;
   const nalu = tribesman(E.scene, 'nalu'); nalu.vein && nalu.vein(0.9);
-  const W4 = opts.warriors === false ? [] : [-8.2, -7.1, -4.7, -3.6].map((x, i) => { const w = tribesman(E.scene, 'warrior'); w.vein && w.vein(0.6); return { w, x, z0: 27.0 + (i % 2) * 1.3, t0: 4.0 + i * 0.7 }; });
+  const W4 = opts.warriors === false ? [] : [-8.2, -7.1, -4.7, -3.6].map((x, i) => { const w = tribesman(E.scene, 'crowdM'); w.vein && w.vein(0.6); return { w, x, z0: 27.0 + (i % 2) * 1.3, t0: 4.0 + i * 0.7 }; });
   const N = F.net(E.scene, { w: 6.4, d: 5.2, cell: 0.2, seg: 64 });
   const hands = new THREE.Vector3(), hL = new THREE.Vector3(), hR = new THREE.Vector3();
   function state(T, f = 0) {

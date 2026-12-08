@@ -1,7 +1,6 @@
 // c6 s15: close on Kai through the cage bars, eye level, long lens, slow push-in. He grips the bars, blood at his lip,
-// rain running down the steel; deck lamps as bokeh behind. Rain on steel.  (Kai: PLACEHOLDER until lib/tribe.js lands)
-// PLACEHOLDER: switch to /scenes/lib/tribe.js when ready (docs/ASSETS.md)
-import * as K from '/core/kit.js'; import { deck } from '/scenes/lib/c6/deck.js'; import { tribesman } from '/scenes/lib/stubs/tribe.js'; import { POSES } from '/scenes/lib/kirito.js'; const { THREE } = K;
+// rain running down the steel; deck lamps as bokeh behind. Rain on steel.
+import * as K from '/core/kit.js'; import { deck } from '/scenes/lib/c6/deck.js'; import { tribesman } from '/scenes/lib/tribe.js'; import { POSES } from '/scenes/lib/kirito.js'; const { THREE } = K;
 const FPS = 30;
 export const GRIP = Object.assign({}, POSES.stand, { shL: [-1.25, 0, 0.35], shR: [-1.25, 0, -0.35], elL: [-0.9, 0, 0], elR: [-0.9, 0, 0], wrL: [0.2, 0, 0], wrR: [0.2, 0, 0], head: [0.05, 0, 0], neck: [0.05, 0, 0] });
 export async function build(E) {

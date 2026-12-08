@@ -1,7 +1,6 @@
 // test: Nalu stub close-up, smile 0 / 1
 import * as K from '/core/kit.js'; import { world } from '/scenes/lib/hookworld.js';
-// PLACEHOLDER: switch to /scenes/lib/tribe.js when ready (docs/ASSETS.md)
-import { tribesman } from '/scenes/lib/stubs/tribe.js'; import { POSES } from '/scenes/lib/kirito.js'; const { THREE } = K;
+import { tribesman } from '/scenes/lib/tribe.js'; import { POSES } from '/scenes/lib/kirito.js'; const { THREE } = K;
 export async function build(E) {
   const { scene, camera, G } = E; const W = world(E); const DY = W.R.deckY + 0.5; const X = -6, Z = W.R.D / 2 - 3;
   const n = tribesman(scene, 'nalu'); n.root.position.set(X, DY, Z); n.set(POSES.stand); n.ground(DY); const hp = new THREE.Vector3(); n.J.head.getWorldPosition(hp); camera.fov = 30;
