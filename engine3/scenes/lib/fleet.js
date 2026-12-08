@@ -188,9 +188,23 @@ export function speedboat(scene, M, opts = {}) {
 
 /** flagship deck dressing on the hook platform (rig.js). W = world(E). Cages in rows on the -z half (away from the crater),
  *  exosuit bay and the net zone by the +z rail near x = -6. Returns {slots: cage floor centres, netZone, rail} */
-export function deckDressing(W, M, { rows = 2, cols = 6, x0 = 6, z0 = -20 } = {}) {
+export function deckDressing(W, M, { grids = [[2, -29.5, 3, 5], [22, -28.5, 3, 3]] } = {}) {
+  // grids: [x0, z0, cols, rows] at 3.0 m x 3.4 m pitch, placed in the deck areas the rig's containers leave free
   const DY = W.R.deckY + 0.5, slots = [];
-  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) slots.push(cage(M, { pos: [x0 + i * 3.0, DY, z0 + j * 3.4], yaw: 0 }));
-  for (let i = 0; i < 4; i++) cage(M, { pos: [x0 - 6 + i * 3.0, DY, z0 + rows * 3.4 + 3], yaw: Math.PI });            // a third row facing the other way
+  for (const [x0, z0, nc, nr] of grids) for (let j = 0; j < nr; j++) for (let i = 0; i < nc; i++) slots.push(cage(M, { pos: [x0 + i * 3.0, DY, z0 + j * 3.4], yaw: 0 }));
   return { slots, netZone: [-6, DY, W.R.D / 2 - 2.5], rail: W.R.D / 2 + 0.8, deckTop: DY };
+}
+
+/** escort ship (generic Helix support vessel, ~60-90 m): batched hull + superstructure + mast + lamps. Returns lamp points. */
+export function ship(M, { pos = [0, 0, 0], yaw = 0, len = 70 } = {}) {
+  const c = Math.cos(yaw), s = Math.sin(yaw), T = (x, y, z) => [pos[0] + x * c + z * s, pos[1] + y, pos[2] - x * s + z * c], W = len * 0.17, lamps = [];
+  const hull = [[-len / 2, -W / 2], [len * 0.32, -W / 2], [len / 2, 0], [len * 0.32, W / 2], [-len / 2, W / 2]];
+  K.extrude(hull, 9, M.boat, T(0, -5, 0), [Math.PI / 2, -yaw, 0]);
+  K.box(T(0, 4.1, 0), [len * 0.98, 0.4, W * 0.98], M.yellowD, [0, yaw, 0]);                    // yellow sheer line
+  K.box(T(-len * 0.15, 8, 0), [len * 0.28, 7, W * 0.8], M.frame, [0, yaw, 0]); K.box(T(-len * 0.12, 13, 0), [len * 0.16, 3.5, W * 0.7], M.frame, [0, yaw, 0]);
+  K.bar(T(-len * 0.12, 14, 0), T(-len * 0.12, 26, 0), 0.4, M.dark); K.bar(T(-len * 0.12, 22, -3), T(-len * 0.12, 22, 3), 0.25, M.dark);
+  K.cyl(T(len * 0.12, 6, 0), 2.2, 4, M.yellow); K.bar(T(len * 0.12, 8, 0), T(len * 0.4, 18, 0), 0.4, M.yellow);          // deck crane
+  for (let i = 0; i < 5; i++) { const p = T(-len * 0.3 + i * len * 0.15, 5.2, W / 2); K.box(p, [0.8, 0.5, 0.5], M.lamp); lamps.push(p); }
+  const top = T(-len * 0.12, 26.5, 0); K.box(top, [0.6, 0.6, 0.6], M.lamp); lamps.push(top);
+  return lamps;
 }
