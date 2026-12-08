@@ -17,7 +17,7 @@ export function badge(a, { photo = false } = {}) {
   const card = K.tagMesh(new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.08, 0.003), K.toon('#f4f6f8', '#9aa0aa'))); grp.add(card);
   const face = K.tagMesh(new THREE.Mesh(new THREE.PlaneGeometry(0.054, 0.078), K.toon('#000', '#000', { uniforms: { uT: { value: tex } }, decl: 'uniform sampler2D uT;', post: 'col = texture(uT, vUv).rgb * (0.55 + 0.45 * max(dot(N, uSunL), 0.0) + 0.25);' })));
   face.position.z = 0.0018; grp.add(face);
-  const cord = K.toon('#1f5f8a', '#0c2a40'); for (const s of [-1, 1]) { const c = K.tagMesh(new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, 0.2, 5), cord)); c.position.set(-0.05 * s + 0.0, 0.1, -0.02); c.rotation.z = s * 0.45; c.rotation.x = -0.25; grp.add(c); }
+  const cord = K.toon('#1f5f8a', '#0c2a40'); for (const s of [-1, 1]) { const c = K.tagMesh(new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0035, 0.15, 5), cord)); c.position.set(-0.03 * s, 0.075, -0.004); c.rotation.z = s * 0.4; c.rotation.x = -0.45; grp.add(c); }
   return grp;
 }
 

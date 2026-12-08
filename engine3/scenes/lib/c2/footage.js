@@ -1,6 +1,6 @@
 // Drone footage at 8,000 m (c2 s05, s06, s12): black water, the drone's lamp beam, silt, a man swimming with no tank.
 // Rendered clean in 3D; post/c2_footage.py turns it into grainy teal drone video with a HUD.
-import * as K from '/core/kit.js'; import { tribesman } from '/scenes/lib/stubs/tribe.js';   // PLACEHOLDER: switch to /scenes/lib/tribe.js
+import * as K from '/core/kit.js'; import { tribesman } from '/scenes/lib/tribe.js';
 const { THREE } = K;
 export function footage(E, { who = 'kai' } = {}) {
   const { scene, G, SKY, INK, GLOW, RAIN, addParticles, addBeams } = E; RAIN.on = false; const R = K.rnd(17);

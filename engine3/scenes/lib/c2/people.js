@@ -22,7 +22,7 @@ function skeleton(h, wd) {
   const Y = y => y * h, X = x => x * wd;
   const J = { hips: [null, [0, Y(0.98), 0]], spine: ['hips', [0, Y(1.12), 0]], chest: ['spine', [0, Y(1.3), 0]], neck: ['chest', [0, Y(1.48), -0.01]] };
   for (const s of [-1, 1]) { const L = s < 0 ? 'L' : 'R';
-    J['sh' + L] = ['chest', [s * X(0.185), Y(1.42), -0.01]]; J['el' + L] = ['sh' + L, [s * X(0.215), Y(1.14), -0.02]]; J['wr' + L] = ['el' + L, [s * X(0.23), Y(0.89), 0.0]];
+    J['sh' + L] = ['chest', [s * X(0.18), Y(1.395), -0.01]]; J['el' + L] = ['sh' + L, [s * X(0.215), Y(1.14), -0.02]]; J['wr' + L] = ['el' + L, [s * X(0.23), Y(0.89), 0.0]];
     J['hip' + L] = ['hips', [s * X(0.095), Y(0.93), 0]]; J['kn' + L] = ['hip' + L, [s * X(0.1), Y(0.51), 0.01]]; J['an' + L] = ['kn' + L, [s * X(0.105), Y(0.09), -0.01]];
     J['toe' + L] = ['an' + L, [s * X(0.11), Y(0.025), 0.15]]; }
   return J;
@@ -32,13 +32,13 @@ function prims(J, wd, fem) {
   const hy = J.hips[1][1], cy = J.chest[1][1], ny = J.neck[1][1];
   E([0, hy, 0], [0.16 * wd * (fem ? 1.08 : 1), 0.11, 0.11], 'hips', 0.06);
   E([0, J.spine[1][1], 0.005], [0.14 * wd * (fem ? 0.88 : 1), 0.11, 0.1], 'spine', 0.08);
-  E([0, cy, -0.005], [0.175 * wd, 0.15, 0.11], 'chest', 0.08);
+  E([0, cy - 0.01, -0.005], [0.165 * wd, 0.13, 0.11], 'chest', 0.07);
   if (fem) for (const s of [-1, 1]) E([s * 0.06, cy - 0.01, 0.07], [0.06, 0.055, 0.05], 'chest', 0.05);
-  for (const s of [-1, 1]) E([s * 0.11 * wd, ny - 0.07, -0.015], [0.085 * wd, 0.04, 0.07], 'chest', 0.06, [0, 0, s * -0.25]);   // trapezius / shoulder line
+  for (const s of [-1, 1]) C([s * 0.035, ny - 0.035, -0.015], [s * 0.15 * wd, J.shL[1][1] + 0.005, -0.012], 0.042, 0.036, 'chest', 0.04);   // trapezius: one sloped cone neck -> shoulder (no puffed sleeves)
   C([0, ny - 0.08, -0.01], [0, ny + 0.0, -0.005], 0.05, 0.045, 'neck', 0.03);                                                  // collar / neck base
   for (const s of [-1, 1]) { const L = s < 0 ? 'L' : 'R';
-    E(add(w('sh' + L), [s * 0.01, -0.03, 0]), [0.052 * wd, 0.055, 0.056], 'sh' + L, 0.035);
-    C(w('sh' + L), w('el' + L), 0.055 * wd, 0.045 * wd, 'sh' + L, 0.03); C(w('el' + L), w('wr' + L), 0.044 * wd, 0.034 * wd, 'el' + L, 0.025);
+    E(add(w('sh' + L), [s * 0.0, -0.055, 0]), [0.042 * wd, 0.05, 0.046], 'sh' + L, 0.025);
+    C(w('sh' + L), w('el' + L), 0.047 * wd, 0.041 * wd, 'sh' + L, 0.03); C(w('el' + L), w('wr' + L), 0.044 * wd, 0.034 * wd, 'el' + L, 0.025);
     C(w('hip' + L), w('kn' + L), 0.085 * wd, 0.062 * wd, 'hip' + L, 0.04); C(w('kn' + L), w('an' + L), 0.058 * wd, 0.045 * wd, 'kn' + L, 0.03);
     E(add(w('an' + L), [0, -0.035, 0.0]), [0.045, 0.045, 0.06], 'an' + L, 0.03); C(add(w('an' + L), [0, -0.05, 0.02]), add(w('toe' + L), [0, 0.0, -0.02]), 0.042, 0.04, 'an' + L, 0.03);
     E(add(w('toe' + L), [0, 0.0, -0.01]), [0.045, 0.03, 0.05], 'toe' + L, 0.03); }
@@ -74,7 +74,7 @@ export function adult(scene, kind, opts = {}) {
     const br = K.tagMesh(new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.003, 0.003), gm)); br.position.set(0, 0.062, 0.1); head.add(br); }
   // hands
   const skinM = K.toon(c.head.skin, c.head.skinS, { mid: c.head.skinM, edge: 0.42, post: `{ vec3 V = normalize(cameraPosition - vWPos); float fr = 1.0 - max(dot(N, V), 0.0); if (fr > 0.8 && dot(N, uSunL) > -0.1) col = mix(col, vec3(1.0, 0.85, 0.65), 0.25); }` });
-  const mk = (L, o) => { const s = L === 'R' ? 1 : -1; const hh = hand(skinM, Object.assign({ s, sc: 1.0 * wd }, o)); const g = new THREE.Group(); g.add(hh); g.rotation.y = -s * Math.PI / 2; R.bones['wr' + L].add(g); return g; };
+  const mk = (L, o) => { const s = L === 'R' ? 1 : -1; const hh = hand(skinM, Object.assign({ s, sc: 1.0 * wd, curl: [0.35, 0.45, 0.55, 0.6], thumb: 0.25, spread: 0.03 }, o)); const g = new THREE.Group(); g.add(hh); g.rotation.y = -s * Math.PI / 2; R.bones['wr' + L].add(g); return g; };
   const H = { L: mk('L', (opts.hands || {}).L || {}), R: mk('R', (opts.hands || {}).R || {}) };
   const setHand = (L, o) => { H[L].parent.remove(H[L]); H[L] = mk(L, o); return H[L]; };
   const ground = (gy = 0) => { R.root.updateMatrixWorld(true); let lo = 1e9; for (const n of ['anL', 'anR']) { const v = new THREE.Vector3(); R.bones[n].getWorldPosition(v); lo = Math.min(lo, v.y - 0.09 * h); } R.root.position.y += gy - lo; R.root.updateMatrixWorld(true); };

@@ -8,7 +8,7 @@ export async function build(E) {
   return { frames: 96, update(f) {
     const t = f / 30; G.uTime.value = t; const look = K.ease((f - 46) / 30);
     F.swim(Math.min(t, 1.9 + (t - 1.9) * 0.3), { z0: 0.4, speed: 0.6, look: 0 });
-    piv.position.set(-0.1, -0.35 + look * 0.1, F.man.root.position.z); F.man.root.position.set(0, -0.9 * look, 0);
+    piv.position.set(-0.1, -0.35 + look * 0.1, F.man.root.position.z); F.man.root.position.set(0, -0.62 * look, 0);
     piv.rotation.y = look * Math.PI / 2; F.man.root.rotation.x = Math.PI / 2 * (1 - 0.85 * look);
     if (look > 0) F.man.set({ spine: [0, 0, 0], neck: [-0.1 * (1 - look), 0, 0], shL: [-0.35, 0, -0.12], shR: [-0.45, 0, 0.12], elL: [-0.6, 0, 0], elR: [-0.5, 0, 0], hipL: [-0.3, 0, -0.05], hipR: [0.15, 0, 0.05], knL: [0.6, 0, 0], knR: [0.3, 0, 0] });
     F.man.face({ look: [0, 0.1 * look], brow: 0.15 * look, open: 0, blink: f > 86 && f < 89 ? 1 : 0 });

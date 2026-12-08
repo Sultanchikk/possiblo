@@ -1,6 +1,6 @@
 // c2 s07/s08: the trench wall seen from the open water, an animated cross-section: a dark cliff with rows of caves, each with a tiny
 // warm fish-oil lamp; one cave (the hero cave) is built deep, with people moving inside. Wall plane ~ z = 0, facing +z.
-import * as K from '/core/kit.js'; import { tribesman } from '/scenes/lib/stubs/tribe.js';   // PLACEHOLDER: switch to /scenes/lib/tribe.js
+import * as K from '/core/kit.js'; import { tribesman } from '/scenes/lib/tribe.js';
 const { THREE } = K;
 export const HERO = new THREE.Vector3(2.0, -1.0, 0);
 export function trenchWall(E, { people = true } = {}) {

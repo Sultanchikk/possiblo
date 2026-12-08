@@ -8,6 +8,7 @@ export async function build(E) {
   const I0 = G.uSunI.value, A0 = G.uAmb.value;
   return { frames: 72, update(f) { const t = f / 30; G.uTime.value = t; S.H.update(t);
     camMove(camera, [[0.2, 1.3, 1.9], [-0.8, 1.2, -2.2]], [[0.2, 1.3, 1.9], [-0.8, 1.2, -2.2]], 0, 50);
+    men.forEach((d, i) => { d.position.x = -1.9 + i * 1.1 + Math.sin(t * 1.3 + i) * 0.05 + (f > 43 ? (i ? 0.25 : -0.15) * Math.min(1, (f - 43) / 10) : 0); d.scale.set(1.3 + (f > 43 ? 0.15 : 0), 1.1 + 0.03 * Math.sin(t * 2 + i), 1); });
     const c = K.ease(Math.min(1, Math.max(0, (f - 4) / 10))); lid.scale.y = 1 - 0.93 * c; lid.position.y = 1.32 + 0.23 * (1 - c);
     const fl = (f >= 26 && f < 29 ? 1 : 0) + (f >= 40 && f < 43 ? 1 : 0); G.uSunI.value = I0 + fl * 3; G.uAmb.value = A0 + fl * 0.6; E.GLOW.amount = 0.45 + fl * 1.5;
     const gt = Math.max(0, (f - 46) / 30); glass.position.set(g0.x + gt * 0.25, g0.y - 4.9 * gt * gt * (gt > 0 ? 1 : 0), g0.z); glass.rotation.z = -Math.min(1.6, gt * 5); if (glass.position.y < 0.04) glass.visible = false; } };
