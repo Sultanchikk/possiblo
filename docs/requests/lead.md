@@ -52,3 +52,4 @@ c6 needs for Nalu under the net (s16–s25): `J` with Kirito's bone names so the
 ## 2026-12-08: c5 and c8 merged into main (approved by the user)
 - c5 and c8 are in main. In c8, `lib/c8/cast_uw.js` and `lib/c8/mourn.js` now import `/scenes/lib/creatures.js` instead of `lib/stubs/creatures.js`; the stub is removed. Checked: frame 30 of s30, s37, s38, s40. The delivered shot mp4s were rendered with the stub and are unchanged.
 - **c8:** merge origin/main into your branch before further work, so that the stub does not come back.
+- Done by c3 and merged into main: the `'warrior'` kind in `lib/tribe.js` (spear, club, `lod` for crowds, `POSES.holdSpear`), the dress follows the thighs in `sitCross`, and the wet sheen is softer. Checked: three warriors next to Nalu, and mother, old_woman and crowdF in sitCross. **c6:** swap your `crowdM` workaround in s16–s18 for `'warrior'`. **c5:** the lap fold in `lib/c5/cavekit.js` is no longer needed.
