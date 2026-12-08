@@ -22,12 +22,13 @@ def s11(img, f, C):
     if f >= 60: C.lines(img, [[(1380, 200), (1430, 200)], [(1405, 175), (1405, 225)]], E(60, 64, f), width=6); C.text(img, '50', (1450, 165), 62, E(62, 72, f)); C.lines(img, pct(1560, 165, 62), E(68, 76, f), width=6)
     C.lines(img, C.arrow((700, 760), (700, 640), 22), E(80, 90, f), width=5); C.text(img, 'MORE O2', (620, 820), 50, E(82, 96, f))
     C.lines(img, C.arrow((1500, 760), (1500, 640), 22), E(94, 104, f), width=5); C.text(img, 'MORE TIME', (1380, 820), 50, E(96, 112, f))
-def s15(img, f, C):
-    C.lines(img, [[(560 + x, 175 + 12 * math.sin(x / 9.0)) for x in range(0, 70, 4)], [(560 + x, 205 + 12 * math.sin(x / 9.0)) for x in range(0, 70, 4)]], E(2, 8, f), width=6)   # 'about' sign
-    C.text(img, '400 YEARS', (1000, 145), 96, E(6, 30, f), align='center')
-    C.lines(img, [[(560, 290), (1360, 290)]], E(28, 40, f), width=5)
-    ticks = [[(560 + i * 100, 275), (560 + i * 100, 305)] for i in range(9)]; C.lines(img, ticks, E(36, 70, f), width=4)
-    for i, s in enumerate(['0', '100', '200', '300', '400']): C.text(img, s, (560 + i * 200, 330), 30, E(40 + i * 6, 52 + i * 6, f), align='center')
+def s15(img, f, C):   # left half: the shark's head fills the right half
+    x0, w = 150, 640
+    C.lines(img, [[(x0 + x, 175 + 12 * math.sin(x / 9.0)) for x in range(0, 70, 4)], [(x0 + x, 205 + 12 * math.sin(x / 9.0)) for x in range(0, 70, 4)]], E(2, 8, f), width=6)   # 'about' sign
+    C.text(img, '400 YEARS', (x0 + 90, 145), 96, E(6, 30, f))
+    C.lines(img, [[(x0, 290), (x0 + w, 290)]], E(28, 40, f), width=5)
+    ticks = [[(x0 + i * w / 8, 275), (x0 + i * w / 8, 305)] for i in range(9)]; C.lines(img, ticks, E(36, 70, f), width=4)
+    for i, s in enumerate(['0', '100', '200', '300', '400']): C.text(img, s, (x0 + i * w / 4, 330), 30, E(40 + i * 6, 52 + i * 6, f), align='center')
 def s13(img, f, C):
     H, W = img.shape[:2]; yy, xx = np.mgrid[0:H, 0:W]; r = np.hypot(xx - W / 2, yy - H / 2) / (H * 0.52)
     m = np.clip((r - 0.92) / 0.08, 0, 1)[..., None]; img[:] = (img * (1 - m)).astype(np.uint8)          # eyepiece ring

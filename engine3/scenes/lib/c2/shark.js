@@ -8,14 +8,15 @@ export function shark(scene, { L = 4.2 } = {}) {
   E([0, 0.4, 0.1], [0.04, 0.16, 0.22], 0.1, [-0.4, 0, 0]); E([0, 0.3, -1.0], [0.035, 0.13, 0.16], 0.1, [-0.4, 0, 0]);                       // two small dorsal fins
   E([0, 0.28, -2.45], [0.045, 0.42, 0.2], 0.12, [0.75, 0, 0]); E([0, -0.15, -2.3], [0.04, 0.22, 0.14], 0.1, [-0.6, 0, 0]);                      // tail lobes (upper bigger)
   const g = S.build(P, ['b'], { cell: 0.025, pad: 0.1 }); for (const k of ['skinIndex', 'skinWeight']) g.deleteAttribute(k);
-  const mat = K.toon('#7a7068', '#2a2a30', { mid: '#524c4a', edge: 0.38,
+  const mat = K.toon('#7a7068', '#4a4448', { mid: '#625a56', edge: 0.3,
     displace: `{ float z = position.z; float a = smoothstep(1.0, -2.5, z); wp.x += sin(z * 1.4 - uTime * 1.2) * 0.14 * a * a; }`,
     post: `{ vec3 p = vLP * 2.2; float n = sin(p.x * 3.1 + sin(p.z * 2.3)) * sin(p.z * 2.7 + sin(p.y * 3.3)) + 0.5 * sin(p.z * 7.1 + p.y * 5.3);
       if (n > 0.75) col *= 0.78; 
       vec3 q = vLP * 14.0; float sp = sin(q.x * 1.7 + sin(q.z)) * sin(q.z * 1.3 + sin(q.y * 1.9)) * sin(q.y * 2.1 + q.z * 0.7); if (sp > 0.35) col *= 0.72;     // fine mottling
-      float sc = abs(sin(vLP.z * 9.0 + vLP.y * 4.0)); if (sc < 0.035 && vLP.y > -0.05 && fract(vLP.z * 0.7) < 0.3) col = mix(col, vec3(0.82, 0.78, 0.74), 0.55);   // old scars
+      float sc = abs(sin(vLP.z * 9.0 + vLP.y * 4.0)); if (sc < 0.035 && vLP.y > 0.12 && vLP.y < 0.3 && fract(vLP.z * 0.7) < 0.12) col = mix(col, vec3(0.72, 0.68, 0.64), 0.4);   // a few short old scars
+      if (vLP.y < -0.17 && vLP.z > 1.45 && abs(vLP.z - (1.86 - 1.6 * vLP.x * vLP.x)) < 0.014) col *= 0.3;   // wide mouth under the snout
       for (int i = 0; i < 5; i++) { float gz = 1.2 - float(i) * 0.07; if (abs(vLP.z - gz) < 0.008 && abs(vLP.y) < 0.13 && abs(vLP.x) > 0.25) col *= 0.45; }           // gill slits
-      if (vLP.y < -0.15) col = mix(col, vec3(0.55, 0.52, 0.5), 0.25); }` });
+      col = mix(col, col * 1.12, smoothstep(0.0, -0.3, vLP.y)); }   // faint countershading, no hard band` });
   mat.vertexShader = mat.vertexShader.replace('out vec2 vUv;', 'out vec2 vUv; out vec3 vLP;').replace('vUv = uv;', 'vUv = uv; vLP = position;'); mat.fragmentShader = mat.fragmentShader.replace('in vec2 vUv;', 'in vec2 vUv; in vec3 vLP;');
   const root = new THREE.Group(); scene.add(root); const body = K.tagMesh(new THREE.Mesh(g, mat)); root.add(body); root.scale.setScalar(L / 4.2);
   const eyeM = K.toon('#2a3434', '#0a1010', { mid: '#1a2424' }), pupil = K.toon('#9ab8b8', '#4a6060');
@@ -27,11 +28,11 @@ export function shark(scene, { L = 4.2 } = {}) {
 }
 export function underIce(E) {
   const { scene, G, SKY, INK, GLOW, RAIN, addParticles, addBeams } = E; RAIN.on = false; const R = K.rnd(61);
-  Object.assign(SKY, { under: true, top: K.hex('#9fb8b8'), deep: K.hex('#0a1818'), hor: K.hex('#2a4444'), glowA: 0, cover: 0 });
+  Object.assign(SKY, { under: true, top: K.hex('#1a3232'), deep: K.hex('#1a3232'), hor: K.hex('#1a3232'), glowA: 0, cover: 0 });
   G.uSunL.value.set(0.1, 1.0, 0.15).normalize(); G.uSunI.value = 0.9; G.uAmb.value = 0.05; G.uNPL.value = 0;
-  G.uFogCol.value = K.hex('#1a3232'); G.uFogStart.value = 2; G.uFogEnd.value = 30; G.uFogMax.value = 0.93; G.uFogH.value = 1e9;
+  G.uFogCol.value = K.hex('#1a3232'); G.uFogStart.value = 2; G.uFogEnd.value = 30; G.uFogMax.value = 1.0; G.uFogH.value = 1e9;
   Object.assign(INK, { col: K.hex('#081010'), far: K.hex('#1a3232'), near: 4, farD: 25, width: 1.7 }); GLOW.amount = 0.35; GLOW.thresh = 0.8; GLOW.tint = K.hex('#e0f4f0');
-  const ice = K.toon('#dff0ee', '#8ab0b0', { side: THREE.DoubleSide, fog: false, emit: 0.4, emitCol: '#c8e4e0',
+  const ice = K.toon('#dff0ee', '#8ab0b0', { side: THREE.DoubleSide, emit: 0.4, emitCol: '#c8e4e0',
     post: `{ vec2 q = vWPos.xz * 0.5; float c = abs(sin(q.x * 3.1 + sin(q.y * 2.0) * 1.5)) * abs(sin(q.y * 2.7 + sin(q.x * 1.7))); if (c < 0.06) col *= 0.55; col *= 0.85 + 0.15 * sin(q.x * 0.7 + q.y * 0.4); }` });
   const ig = new THREE.PlaneGeometry(200, 200, 60, 60); const P = ig.attributes.position; for (let i = 0; i < P.count; i++) P.setZ(i, 0.3 * Math.sin(P.getX(i) * 0.4) * Math.cos(P.getY(i) * 0.3)); ig.computeVertexNormals();
   const im = K.tagMesh(new THREE.Mesh(ig, ice)); im.rotation.x = Math.PI / 2; im.position.y = 6; scene.add(im);
