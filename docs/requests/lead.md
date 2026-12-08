@@ -47,3 +47,4 @@ c6 needs for Nalu under the net (s16–s25): `J` with Kirito's bone names so the
   - c4: megalodon body faces look inside out from above (c5 s38).
 - Lead queue: a `mouth` (0..1) key in `kirito_face.js` (c7); `fem` in `human.js` (c2); c8's `seaLook` and ripples as shared helpers.
 - Done by c2 and merged into main: `kiritoKid(...).face({smile: 0..1})` (c3 s58), `ceo(scene, {tailored: true})` and `adult(scene, kind, {tailored: true})` (c8). Checked: smile 0 / 0.5 / 1, CEO default vs tailored. **c3, c8:** switch to these and drop your local copies when you next touch those shots.
+- Done by c4 and merged into main: `lib/creatures.js` body tube winding fixed (normals pointed inward). Same API; the squid is fixed too. Checked from above, below and the side. **c5:** s38 can go back to `rotation.x = 0` and show the lower jaw again. **c7, c8:** shots with Biscuit or the squid that were rendered before this fix may show the inner wall; check them when you merge main.

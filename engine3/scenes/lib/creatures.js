@@ -13,7 +13,7 @@ function chain(parent, mat, { n = 8, len = 1, prof, rad = 28, seg = 64, cap = tr
   for (let j = 0; j <= seg; j++) { const s = j / seg, [h, w, yo = 0, bf = 0] = prof(s), x = -s * len, bi = Math.min(n - 1, Math.floor(s * n)), fr = s * n - bi;
     for (let k = 0; k <= rad; k++) { const a = k / rad * Math.PI * 2, cy = Math.cos(a), sz = Math.sin(a); let y = cy * h; if (cy < 0) y *= 1 - bf;
       P.push(x, y + yo, sz * w); SI.push(bi, bi + 1, 0, 0); SW.push(1 - fr, fr, 0, 0); } }
-  for (let j = 0; j < seg; j++) for (let k = 0; k < rad; k++) { const a = j * (rad + 1) + k, b = a + rad + 1; IX.push(a, a + 1, b, a + 1, b + 1, b); }
+  for (let j = 0; j < seg; j++) for (let k = 0; k < rad; k++) { const a = j * (rad + 1) + k, b = a + rad + 1; IX.push(a, b, a + 1, a + 1, b, b + 1); }   // outward-facing winding (was inside out)
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(IX);
   g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(SI, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(SW, 4)); g.computeVertexNormals();
   const m = new THREE.SkinnedMesh(g, mat); m.frustumCulled = false; parent.add(m); parent.updateMatrixWorld(true); m.bind(new THREE.Skeleton(bones)); K.tagMesh(m);
