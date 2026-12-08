@@ -6,7 +6,7 @@ import * as K from '/core/kit.js'; import * as S from '/scenes/lib/sdf.js'; impo
 /** kid face decal. E (keys as kirito()'s face, plus extras): {open 0..1 (eye openness, default 1), mouth 0..1 (speaking), lookX, lookY, blink 0..1, wide 0..1 (fear: rounder eyes), sad 0..1 (outer corners drop), brow 0 = level} */
 export function drawKidFace(c, E = {}) {
   const g = c.getContext('2d'), Sz = c.width; g.clearRect(0, 0, Sz, Sz); g.save(); g.scale(Sz / 2, -Sz / 2); g.translate(1, -1);
-  const W = '#f6f1f8', open = E.mouth ?? 0, eye = E.open ?? 1, lx = E.lookX ?? 0, ly = E.lookY ?? 0, blink = E.blink ?? 0, wide = E.wide ?? 0, sad = E.sad ?? 0;
+  const W = '#f6f1f8', open = E.mouth ?? 0, eye = E.open ?? 1, lx = E.lookX ?? 0, ly = E.lookY ?? 0, blink = E.blink ?? 0, wide = E.wide ?? 0, sad = E.sad ?? 0, smile = E.smile ?? 0;
   // bolt (upper left), same shape as the adult
   g.fillStyle = W; g.beginPath(); [[-.3, .78], [-.58, .5], [-.43, .5], [-.66, .26], [-.32, .58], [-.47, .58], [-.18, .8]].forEach(([x, y], k) => k ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.fill();
   for (const s of [-1, 1]) {
@@ -18,13 +18,17 @@ export function drawKidFace(c, E = {}) {
     // level lid line: a flat cut, the outer corner drops a little when sad (kinder, not angry)
     const yIn = cy + h * 0.92 - sad * 0.03, yOut = cy + h * 0.92 - sad * 0.1;
     g.beginPath(); g.moveTo(cx + inner * w * 1.3, yIn); g.lineTo(cx - inner * w * 1.3, yOut); g.lineTo(cx - inner * w * 1.3, cy + 0.6); g.lineTo(cx + inner * w * 1.3, cy + 0.6); g.closePath();
-    g.globalCompositeOperation = 'destination-out'; g.fill(); g.restore();
+    g.globalCompositeOperation = 'destination-out'; g.fill();
+    // smile: the lower lid bends up into a happy arc (an oval cut from below whose top rises into the eye)
+    if (smile > 0.01) { const ry = h * 0.95, top = cy - h + smile * h * 1.15; g.beginPath(); g.ellipse(cx, top - ry, w * 1.25, ry, 0, 0, 7); g.fill(); }
+    g.restore();
     // level brow: a short soft white dash above the eye (raised when wide)
     g.strokeStyle = W; g.lineWidth = 0.04; g.lineCap = 'round'; g.beginPath();
     const by = cy + 0.23 + wide * 0.06; g.moveTo(cx + inner * w * 0.85, by + sad * 0.03); g.lineTo(cx - inner * w * 0.85, by - sad * 0.035); g.stroke();
   }
   // mouth: a small rounded dash; opens to a dark oval when speaking
   if (open > 0.12) { g.fillStyle = W; g.beginPath(); g.ellipse(0, -0.4, 0.085, 0.02 + open * 0.075, 0, 0, 7); g.fill(); g.fillStyle = '#1a0f22'; g.beginPath(); g.ellipse(0, -0.4, 0.06, 0.008 + open * 0.06, 0, 0, 7); g.fill(); }
+  else if (smile > 0.05) { const m = smile; g.strokeStyle = W; g.lineWidth = 0.042; g.lineCap = 'round'; g.beginPath(); g.moveTo(-0.095 - 0.02 * m, -0.4 + 0.035 * m); g.quadraticCurveTo(0, -0.4 - 0.075 * m, 0.095 + 0.02 * m, -0.4 + 0.035 * m); g.stroke(); }   // dash curves up
   else { g.fillStyle = W; g.beginPath(); g.roundRect ? g.roundRect(-0.085, -0.42, 0.17, 0.04, 0.02) : g.rect(-0.085, -0.42, 0.17, 0.04); g.fill(); }
   g.restore();
 }

@@ -27,8 +27,10 @@ function skeleton(h, wd) {
     J['toe' + L] = ['an' + L, [s * X(0.11), Y(0.025), 0.15]]; }
   return J;
 }
-function prims(J, wd, fem) {
-  const P = [], E = (c, r, b, k = 0.04, rot) => P.push(S.ellipsoid(c, r, b, k, rot)), C = (a, b, r0, r1, bone, k = 0.03) => P.push(S.cone(a, b, r0, r1, bone, k)), w = n => J[n][1];
+function prims(J, wd, fem, tl = false) {
+  const kk = tl ? 0.45 : 1, rr = tl ? 0.88 : 1;   // opts.tailored (from c8): tighter limb joins + slimmer sleeves/trousers, torso blends unchanged
+  const LB = b => /^(sh|el|hip|kn)/.test(b);
+  const P = [], E = (c, r, b, k = 0.04, rot) => P.push(S.ellipsoid(c, r, b, k, rot)), C = (a, b, r0, r1, bone, k = 0.03) => P.push(S.cone(a, b, r0 * (LB(bone) ? rr : 1), r1 * (LB(bone) ? rr : 1), bone, k * (LB(bone) ? kk : 1))), w = n => J[n][1];
   const hy = J.hips[1][1], cy = J.chest[1][1], ny = J.neck[1][1];
   E([0, hy, 0], [0.16 * wd * (fem ? 1.08 : 1), 0.11, 0.11], 'hips', 0.06);
   E([0, J.spine[1][1], 0.005], [0.14 * wd * (fem ? 0.88 : 1), 0.11, 0.1], 'spine', 0.08);
@@ -62,7 +64,7 @@ export function adult(scene, kind, opts = {}) {
     if (b.y > wy - 0.025 && ax < ${(0.19 * wd).toFixed(3)}) return ${c.suit ? 0 : 1};              // belt / hem
     return 2;`;
   const mat = regionMat(pal, reg, '', { rim: '#ffd9b0' }); const ID = 700 + Math.floor(Math.random() * 90);
-  R.skinned(S.build(prims(J0, wd, !!c.bun), R.names, { cell: 0.009, pad: 0.03 }), mat, ID);
+  R.skinned(S.build(prims(J0, wd, !!c.bun, !!opts.tailored), R.names, { cell: 0.009, pad: 0.03 }), mat, ID);
   // head from human.js, moved onto the neck bone
   const p = person(scene, 'operator', Object.assign({}, c.head, { headset: false, boards: false })); const head = p.head;
   p.torso.remove(head); scene.remove(p.root); R.bones.neck.add(head); head.position.set(0, 0.095, 0.012); head.scale.setScalar(opts.headScale || 1);
