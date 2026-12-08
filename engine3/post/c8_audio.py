@@ -1,6 +1,6 @@
 # c8 (Ending) audio mix + chunk preview. Based on post/hook_audio.py: stems VOICE (narration n10_ending + dialogue clips, levelled,
 # presence EQ) and SFX/MUSIC (hand-picked library samples + synth pad/choir), SFX ducked -14 dB under the voice, peak limit, loudnorm -16 LUFS.
-# Picture = deliver/c8/shots/c8_s01..s43.mp4 in order. Output: deliver/c8/c8_preview.mp4 (720p, crf 26) + out/c8_vox.wav (for voicecheck).
+# Picture = deliver/c8/shots/c8_s01..s43.mp4 in order. Output: deliver/c8/c8_preview.mp4 (720p, crf 26), deliver/c8/c8_1080.mp4 (1080p, crf 20) + out/c8_vox.wav (for voicecheck).
 # usage (from engine3/): python3 post/c8_audio.py
 import os, glob, json, subprocess, numpy as np
 from scipy.signal import lfilter, butter, sosfilt
@@ -163,3 +163,7 @@ subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i
                 '-c:v', 'libx264', '-crf', '26', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-shortest', f'{ROOT}/deliver/c8/c8_preview.mp4'], check=True)
 print('library samples used:', sorted(set(USED)))
 print('preview MB', round(os.path.getsize(f'{ROOT}/deliver/c8/c8_preview.mp4') / 1e6, 1))
+# full-quality chunk master: 1080p, the shots' own frames, crf 20, aac 192k
+subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', f'{OUT}/c8_concat.txt', '-i', f'{OUT}/c8_mix.wav',
+                '-c:v', 'libx264', '-crf', '20', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', f'{ROOT}/deliver/c8/c8_1080.mp4'], check=True)
+print('1080 MB', round(os.path.getsize(f'{ROOT}/deliver/c8/c8_1080.mp4') / 1e6, 1))

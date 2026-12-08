@@ -1,6 +1,6 @@
 // c8 s05 (7.8-9.6 s, 54 f): close, low angle (camera at knee height) on Kirito, 50 mm. He says one number: "Thirty-four." (frame 15).
 // Level brows, calm. Dust in the window light, sea water dripping off his chin. Static with a tiny drift.
-import * as K from '/core/kit.js'; import { bridge, BR } from '/scenes/lib/c8/bridge.js'; import { kirito, POSES } from '/scenes/lib/kirito.js'; const { THREE } = K;
+import * as K from '/core/kit.js'; import { kMouth } from '/scenes/lib/c8/kmouth.js'; import { LIPS8 } from '/scenes/lib/c8/lips_c8.js'; import { bridge, BR } from '/scenes/lib/c8/bridge.js'; import { kirito, POSES } from '/scenes/lib/kirito.js'; const { THREE } = K;
 export async function build(E) {
   const { scene, camera, G, addParticles } = E; const B = bridge(E); B.pivot.rotation.x = Math.PI / 2; B.hinges.forEach(h => h.visible = false); const r = K.rnd(85);
   const k = kirito(scene); k.root.position.set(0, 0, -1.9);
@@ -10,7 +10,7 @@ export async function build(E) {
   return { frames: 54, update(f) {
     const t = f / 30; G.uTime.value = 108 + t; B.update(t + 7.8);
     k.set(Object.assign({}, POSES.stand, { neck: [0.12, 0, 0], head: [0.14, 0.05, 0], chest: [-0.03, 0, 0] })); k.curl('L', 0.6); k.curl('R', 0.6); k.ground(0);
-    const b = f >= 38 && f <= 40 ? 0.15 : 1; k.face({ brow: 0.08, open: b, lookY: -0.35, lookX: 0.05 });
+    const b = f >= 38 && f <= 40 ? 0.15 : 1; k.face({ brow: 0.08, open: b, lookY: -0.35, lookX: 0.05 }); { const Lm = LIPS8.kirito_07, im = f - 15; kMouth(k, im >= 0 && im < Lm.length ? Lm[im] : 0); }
     const hp = new THREE.Vector3(); k.J.head.getWorldPosition(hp);
     const d = Math.sin(t * 0.8) * 0.02; camera.position.set(0.25 + d, 0.5, hp.z + 1.05); camera.lookAt(hp.x, hp.y + 0.12, hp.z); camera.updateMatrixWorld();
     for (let i = 0; i < NM; i++) { const q = mp[i]; M.pos[i * 3] = q[0] + Math.sin(t * 0.4 + q[4]) * 0.04; M.pos[i * 3 + 1] = q[1] + Math.sin(t * 0.3 + q[4]) * 0.02; M.pos[i * 3 + 2] = q[2]; M.size[i] = q[3]; M.alpha[i] = 0.4; }
