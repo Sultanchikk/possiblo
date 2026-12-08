@@ -16,8 +16,8 @@ The owner sets the status to **ready** in this table only when the asset is done
 
 | Asset | File | Signature (returns) | Owner | Status |
 |---|---|---|---|---|
-| Kirito age 10 | `lib/kirito_kid.js` | `kiritoKid(scene)` → same object as `kirito()`: `{root, J, set, curl, face, ground, vein}`; height about 1.4 m, level brows | c2 | planned |
-| CEO | `lib/ceo.js` | `ceo(scene)` → same object as `person()`: `{root, head, torso, arm, face(E)}`; age 74, silver suit | c2 | planned |
+| Kirito age 10 | `lib/kirito_kid.js` | `kiritoKid(scene)` → same object as `kirito()`: `{root, J, set, curl, face, ground, vein}`; height about 1.4 m, level brows | c2 | ready (c2 branch) |
+| CEO | `lib/ceo.js` | `ceo(scene)` → same object as `person()`: `{root, head, torso, arm, face(E)}`; age 74, silver suit | c2 | ready (c2 branch; root is at the feet, see the file header) |
 | Parents | `lib/c2/` (c2 only) | — | c2 | planned |
 | Tribe | `lib/tribe.js` | `tribesman(scene, 'nalu'\|'toa'\|'kai'\|'pipi'\|'old_woman')` → `{root, J, set, face(E), ground}` | c3 | planned |
 | Cave | `lib/cave.js` | `cave(E, opts)` → `{root, lamps:[points], update(t)}` | c3 | planned |
