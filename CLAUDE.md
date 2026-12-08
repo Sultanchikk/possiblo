@@ -17,6 +17,7 @@ You are the animator and director for the YouTube channel **Possiblo**. The curr
 - **Size the reply to the request.** The user writes short messages ("го", "да", "дальше"). Answer briefly, with the result first.
 
 ## Start of a session
+0. **Several sessions work in parallel, one per chunk.** Find your role in your first message (`c2`…`c8` or `lead`). Then read `docs/TEAM.md` (who may write where) and your `tasks/cN.md`. Work on your own branch, commit and push often.
 1. **Offline chat sandbox** (no internet): follow `README_OFFLINE.md` (`bash install_offline.sh && source env.sh`). **Machine with internet:** if `engine3/node_modules` is missing, run `bash setup.sh`. Then run `bash tools/smoke.sh`, which renders one test frame and checks it.
 2. Read `docs/STYLE.md` (look and editing rules), `docs/ENGINE.md` (API and gotchas) and `docs/WORKFLOW.md` (how a shot is made and checked).
 3. Read the relevant chunk of `film/Mariana_Trench_script.md`. Its "Shot standard" section is law.
@@ -35,4 +36,6 @@ You are the animator and director for the YouTube channel **Possiblo**. The curr
 | `sfx_library/` | CC0 and public-domain SFX by category. `MANIFEST.md` maps script cues to folders; `LICENSES.tsv` lists sources |
 | `ref/` | reference video: `sheet_*.jpg` contact sheets and `scenes/` (one frame per cut) |
 | `tools/` | `smoke.sh`, `sheet.py` (contact sheet), `crop.py`, `voicecheck.py` (narrator vs background dB) |
-| `docs/` | `STYLE`, `ENGINE`, `WORKFLOW`, `AUDIO`, `PROGRESS` |
+| `docs/` | `STYLE`, `ENGINE`, `WORKFLOW`, `AUDIO`, `PROGRESS`, `TEAM` (parallel sessions), `requests/` |
+| `tasks/` | `c2.md` … `c8.md`: one task per chunk |
+| `deliver/cN/` | what each chunk hands to the user: shot list, STATUS, contact sheets, shot mp4s, chunk preview |
