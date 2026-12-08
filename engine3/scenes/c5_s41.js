@@ -2,7 +2,7 @@
 import * as K from '/core/kit.js'; import * as C5 from '/scenes/lib/c5/cavekit.js'; import * as W from '/scenes/lib/c5/warriors.js'; import { caveShot, reach } from '/scenes/lib/c5/stage.js'; const { THREE } = K;
 let B;
 export const build = caveShot(30, { crowd: false, caveOpts: { lampR: 4.8 }, halo: 0.3, key: { at: [-2.2, 1.6, 1.2], r: 2.5 },
-  cast: { man: { kind: 'crowdM', at: [-2.5, 0, 0], yaw: 0.3, pose: t => Object.assign(W.TIE(t * 0.5, 0), { shR: [-1.15, 0, -0.1], elR: [-0.7, 0, 0], spine: [0.1, 0, 0] }) } },
+  cast: { man: { kind: 'warrior', opts: { weapon: null }, at: [-2.5, 0, 0], yaw: 0.3, pose: t => Object.assign(W.TIE(t * 0.5, 0), { shR: [-1.15, 0, -0.1], elR: [-0.7, 0, 0], spine: [0.1, 0, 0] }) } },
   setup(E, A) { B = W.blade(A.man); B.q0 = B.g.quaternion.clone(); },
   post(t, A) { // roll the blade round the forearm so its flat face is toward the lens (TIE's left hand sits on top of the arm)
     const cp = A.E.camera.position, w = new THREE.Vector3(), qe = new THREE.Quaternion(), rz = new THREE.Quaternion(); let best = -2, ba = 0;

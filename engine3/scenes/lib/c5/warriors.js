@@ -14,7 +14,7 @@ export function blade(P, { cord = true } = {}) {
 export const TIE = (t, ph = 0) => { const w = Math.sin(t * 5 + ph);
   return { spine: [0.2, 0, 0], neck: [0.35, 0, 0], head: [0.2, 0, 0], shR: [-0.75, 0, -0.35], elR: [-1.45, 0, 0], shL: [-0.85 + 0.08 * w, 0, 0.45], elL: [-1.55 - 0.15 * w, 0, 0], wrL: [0.2 * w, 0, 0] }; };
 export function warriors(scene, n, place) {
-  const out = []; for (let i = 0; i < n; i++) { const P = tribesman(scene, 'crowdM', { lod: true }); const q = place(i); P.root.position.set(...q.pos); P.root.rotation.y = q.yaw; P.ph = q.ph || i * 1.7;
+  const out = []; for (let i = 0; i < n; i++) { const P = tribesman(scene, 'warrior', { lod: true }); const q = place(i); P.root.position.set(...q.pos); P.root.rotation.y = q.yaw; P.ph = q.ph || i * 1.7;
     P.set(C3stand()); P.ground(q.pos[1]); P.B = blade(P); out.push(P); } return out;
 }
 const C3stand = () => ({ shL: [0.05, 0, 0.17], shR: [0.05, 0, -0.17], elL: [-0.15, 0, 0], elR: [-0.15, 0, 0] });

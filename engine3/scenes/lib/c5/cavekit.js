@@ -75,6 +75,7 @@ export function kaiHand(scene, zFix) {   // zFix: kneel at this z (the sand's ne
 }
 /** c3's dress is a rigid tube from the hips: sitting cross-legged the knees poke through it. A cloth fold over the lap hides them
  *  (dress wearers only; sized by the cast height). */
-export function lap(P) { if (!P.c || P.c.wrap !== 'dress') return null; const k = P.c.h / 0.96;
+export const LAP = false;   // c3's dress follows the thighs since main 9f15369: the fold is off (kept for reference)
+export function lap(P) { if (!LAP || !P.c || P.c.wrap !== 'dress') return null; const k = P.c.h / 0.96;
   const m = K.tagMesh(new THREE.Mesh(new THREE.SphereGeometry(1, 20, 12), K.toon(P.c.cloth, P.c.clothS, { mid: K.hex(P.c.cloth).lerp(K.hex(P.c.clothS), 0.5).getStyle() })));
   m.scale.set(0.27 * k, 0.11 * k, 0.2 * k); m.position.set(0, 0.14 * k, 0.12 * k); P.root.add(m); return m; }
