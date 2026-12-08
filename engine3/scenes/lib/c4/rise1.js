@@ -2,9 +2,9 @@
 // Sand curtain: grains are born on his back over a frame window and fall off in sheets (deterministic: the
 // birth position is taken from the pose at the birth frame, so single-frame renders match sequences).
 import * as K from '/core/kit.js'; import * as D4 from '/scenes/lib/c4/deep4.js'; import { kidKirito, track } from '/scenes/lib/c4/hero4.js'; const { THREE } = K;
-export function riseWorld(E, { level = 0, hero, keys, curtain = null, lights = [], jelly = null } = {}) {
+export function riseWorld(E, { level = 0, hero, keys, curtain = null, lights = [], jelly = null, clear = [] } = {}) {
   const { scene, G, addHalos, addParticles } = E; const L = D4.look(E, level);
-  const M = D4.mats(level); D4.shelf(M, { seed: 4 + level }); K.flush(scene);
+  const M = D4.mats(level); D4.shelf(M, { seed: 4 + level, clear }); K.flush(scene);
   D4.lights(E, [[[2.2, 0.6, 1.2], L.glow, 4.5], [[-3.5, 2.5, -2.5], L.glow, 6]].concat(lights));
   addHalos([[2.2, 0.6, 1.2], [2.6, 1.1, 0.4], [-3.5, 2.5, -2.5], [3.8, 2.0, -4]], { size: 0.25, minPx: 3, col: L.glow, intensity: 0.6 });
   const k = (hero || kidKirito)(scene); k.curl('L', 0.35); k.curl('R', 0.35);

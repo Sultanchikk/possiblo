@@ -54,7 +54,7 @@ export function mats(lv = 0) {
 
 /** THE LANDING FRAME shelf: flat-topped rock ledge (top at y=0) with sand on top, a drop-off behind (-z), boulders, and a far wall.
  *  ox/oz: hero mark. Returns {top: y of the sand, marks: [[x,z]] for small props} */
-export function shelf(M, { seed = 4, wide = 14 } = {}) {
+export function shelf(M, { seed = 4, wide = 14, clear = [] } = {}) {
   const r = K.rnd(seed);
   // main ledge body: a fat displaced slab
   const slab = new THREE.BoxGeometry(wide, 4, 9, 70, 12, 40); K.add(slab, M.rock, K.M4([0, -2.05, -0.5]));
@@ -64,7 +64,9 @@ export function shelf(M, { seed = 4, wide = 14 } = {}) {
   sb.computeVertexNormals(); K.add(sb, M.sand, K.M4([0, 0, -0.3]));
   // boulders and pebbles scattered around (keep the hero mark x in [-1.5,1.5], z in [-1,1] clear)
   for (let i = 0; i < 26; i++) { let x = (r() - 0.5) * (wide - 2), z = -3.6 + r() * 6.4; if (Math.abs(x) < 1.8 && Math.abs(z) < 1.4) x += Math.sign(x || 1) * 2.2;
-    const s = 0.08 + r() * r() * 0.7; K.add(new THREE.IcosahedronGeometry(s, 2), M.rock, K.M4([x, s * 0.35, z], [r() * 3, r() * 3, r() * 3], [1, 0.6 + r() * 0.5, 1 + r() * 0.4])); }
+    const s = 0.08 + r() * r() * 0.7; const rx = r() * 3, ry = r() * 3, rz = r() * 3, sy = 0.6 + r() * 0.5, sz = 1 + r() * 0.4;
+    if (clear.some(([cx, cz, cr]) => Math.hypot(x - cx, z - cz) < cr + s)) continue;   // keep staging areas free (random sequence unchanged)
+    K.add(new THREE.IcosahedronGeometry(s, 2), M.rock, K.M4([x, s * 0.35, z], [rx, ry, rz], [1, sy, sz])); }
   // far wall rising behind the drop-off, and a lower ledge in front so a low camera sees rock edges
   const wall = new THREE.PlaneGeometry(80, 40, 120, 60); K.add(wall, M.wall, K.M4([0, 4, -18]));
   K.add(new THREE.BoxGeometry(wide + 10, 3, 6, 60, 10, 20), M.rock, K.M4([0, -4.5, 6.5]));
