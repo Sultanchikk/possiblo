@@ -4,7 +4,7 @@ import * as K from '/core/kit.js'; import { castUW, hipsAt, P0, shelf } from '/s
 import { POSES } from '/scenes/lib/kirito.js'; const { THREE } = K;
 export async function build(E) {
   const { scene, camera, G } = E; const C = castUW(E); const { U, k, p, b } = C; shelf(scene); b.root.visible = true; camera.fov = 52;
-  const sunDir = SUN.clone().normalize(); let under = true;
+  const sunDir = SUN.clone().normalize(); C.U.W.sea.mat.uniforms.uFoam.value = K.hex('#565c86');   let under = true;   // uFoam: no beige foam blobs near the platform in the hold
   return { frames: 237, update(f) {
     const t = f / 30; G.uTime.value = 266 + t;
     // the two dive away, side by side, head down-forward

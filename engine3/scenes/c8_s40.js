@@ -8,8 +8,8 @@ export function pair(C, t, o = {}) {   // shared two-shot staging for s40-s42
   hipsAt(k, new THREE.Vector3(P0.x - 0.75, P0.y + Math.sin(t * 2.2) * 0.03, P0.z));
   p.set(treadK(t * 1.3 + 1)); p.curl('L', 0.3); p.curl('R', 0.3); p.root.rotation.set(0, -Math.PI / 2 + 1.0, 0); p.root.position.set(0, 0, 0);
   hipsAt(p, new THREE.Vector3(P0.x + 0.25, P0.y + 0.4 + Math.sin(t * 2.8 + 1) * 0.04, P0.z + 0.15));
-  p.J.neck.rotation.x += o.pn ?? -0.18; p.J.head.rotation.x += (o.pn ?? -0.18) * 0.5;      // looking up at him (tribe: negative x = chin up)
-  k.J.neck.rotation.x += o.kn ?? -0.1;
+  const pn = o.pn ?? -0.18; p.J.neck.rotation.set(pn, 0, 0); p.J.head.rotation.set(pn * 0.5, 0, 0);   // absolute: treadK does not reset these      // looking up at him (tribe: negative x = chin up)
+  k.J.neck.rotation.set(o.kn ?? -0.1, 0, 0); k.J.head.rotation.set(0, 0, 0);
 }
 export const lip = (L, i) => i >= 0 && i < L.length ? L[i] : 0;
 export async function build(E) {

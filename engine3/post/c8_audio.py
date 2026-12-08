@@ -91,10 +91,10 @@ S('alarm/fs532683_police_in_Paris.wav.ogg', T('s18'), 0.2, a=2, d=T('s21') - T('
 S('metal/Rusty_metal_door_clasp_02.ogg', T('s19', 20), 0.6, peak=(0, 2), pre=0.01, d=0.5, hpf=500)
 for i in range(6): S('impact/fs435837_Footstep_Small-Shells-Stones-Steps-Impacts-Scrapes_02_Mono_9.ogg', T('s20', 4 + i * 10), 0.25, peak=(0, 1), lpf=2000, d=0.4)
 # dawn above water (s21-s35): calm sea, lapping, wind on the rail
-S('water/fs517945_Ocean_gentle_waves_on_beach_fizzing_bubbles.wav.ogg', T('s21'), 0.42, a=1, d=T('s36') - T('s21'), fi=1.2, fo=0.2, bed=True)
-S('water/fs574546_Waves_ocean_med_good_distinction_between_cu_Saint_John_19092.ogg', T('s22'), 0.22, a=5, d=T('s27') - T('s22'), fi=0.6, fo=0.8, bed=True, lpf=2500)
+S('water/fs517945_Ocean_gentle_waves_on_beach_fizzing_bubbles.wav.ogg', T('s21'), 0.3, a=1, d=T('s36') - T('s21'), fi=1.2, fo=0.2, bed=True)
+S('water/fs574546_Waves_ocean_med_good_distinction_between_cu_Saint_John_19092.ogg', T('s22'), 0.16, a=5, d=T('s27') - T('s22'), fi=0.6, fo=0.8, bed=True, lpf=2500)
 S('ship/fs452104_wood_creaks_deep_door_or_ship_hull_close_slow.flac.ogg', T('s23', 6), 0.3, peak=(10, 40), pre=0.3, d=1.4, lpf=1500)
-S('wind/fs518090_Strong_Wind_03.wav.ogg', T('s29'), 0.18, a=12, d=T('s36') - T('s29'), fi=1.5, fo=0.1, bed=True, lpf=1800)
+S('wind/fs518090_Strong_Wind_03.wav.ogg', T('s29'), 0.11, a=12, d=T('s36') - T('s29'), fi=1.5, fo=0.1, bed=True, lpf=1800)
 S('whoosh/fs812689_Sound_Design_Elements_Whoosh_SFX_052.ogg', T('s35', 6), 0.6, peak=(0, 3), pre=0.4, d=1.2)
 # s36 splash -> under; under-water bed to the surface break in s43
 S('water/fs666549_Ice_Splash_5.ogg', T('s36', 3), 0.9, peak=(0, 2), pre=0.03)
