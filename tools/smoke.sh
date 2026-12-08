@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Render frame 0 of hook shot 1 and compare with the known-good frame (proves engine + software GL + fonts work here).
 set -e
+[ -f "$(dirname "$0")/../env.sh" ] && source "$(dirname "$0")/../env.sh"   # offline bundle paths
 cd "$(dirname "$0")/../engine3"
 rm -rf out/_smoke && node run.mjs hook_s01 out/_smoke --frames 0:0 | tail -2
 python3 - <<'PY'
