@@ -22,7 +22,7 @@ export function caveShot(frames, cfg) {
     const A = { crowd, C, E };
     for (const [name, c] of Object.entries(cfg.cast || {})) {
       const P = c.kind === 'kirito' ? kirito(scene) : C5.tribesman(scene, c.kind, c.opts); if (c.scale) P.root.scale.setScalar(c.scale);
-      P.cfg = c; P.kind = c.kind; A[name] = P; if (c.rot) P.root.rotation.order = 'YXZ'; if (c.kind === 'kirito') { P.curl('L', c.curl ?? 0.35); P.curl('R', c.curl ?? 0.35); P.face(c.face0 || { brow: 0 }); }
+      P.cfg = c; P.kind = c.kind; A[name] = P; if (c.rot) P.root.rotation.order = 'YXZ'; if (c.lap) C5.lap(P); if (c.kind === 'kirito') { P.curl('L', c.curl ?? 0.35); P.curl('R', c.curl ?? 0.35); P.face(c.face0 || { brow: 0 }); }
     }
     A.head = n => { const v = new THREE.Vector3(); A[n].root.updateMatrixWorld(true); A[n].J.head.getWorldPosition(v); return v; };
     // section G: half the lamps out (c3's cave: lamp.on = false hides the flame and drops its light; halos parked here), the rest a little lower

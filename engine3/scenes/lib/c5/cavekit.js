@@ -21,7 +21,7 @@ export const CROWD = [['crowdM', -6.5, -3.5, 0.5, 1], ['crowdF', -4.5, -4.4, 0.3
   ['crowdF', 0.6, -4.2, 0.1, 1], ['crowdKid', 1.6, -4.6, 0.0, 1], ['crowdM', -3.2, -7.5, 0.3, 1], ['crowdF', 5.6, -6.6, -0.4, 1], ['old_woman', -7.2, -6.2, 0.6, 1], ['crowdM', 4.0, -2.0, -0.3, 1]];
 export function people(scene, { skip = [] } = {}) {
   return CROWD.map((c, i) => { if (skip.includes(i)) return null; const [kind, x, z, yaw, sit] = c; const P = tribesman(scene, kind, { lod: true }); P.root.rotation.y = yaw; P.root.position.set(x, 0, z);
-    if (sit) P.set(SIT); P.ground(0); P.home = { x, z, yaw }; return P; }).filter(Boolean);
+    if (sit) { P.set(SIT); lap(P); } P.ground(0); P.home = { x, z, yaw }; return P; }).filter(Boolean);
 }
 /** turn a person's head/chest toward a world point, amount 0..1 */
 export function lookAt(P, target, a = 1) { const p = new THREE.Vector3(); P.root.getWorldPosition(p); const yaw = Math.atan2(target[0] - p.x, target[2] - p.z) - P.root.rotation.y;
@@ -73,3 +73,8 @@ export function kaiHand(scene, zFix) {   // zFix: kneel at this z (the sand's ne
     P.curl('R', 1); for (let k = 0; k < 3; k++) P.J['idx' + k + 'R'].rotation.set(0, 0, k === 0 ? -0.15 : 0);
     IK(['shR', 'elR'], 'wrR', T.clone().add(new THREE.Vector3(0.02, 0.07, 0.07))); IK(['wrR'], 'idx2R', T, 4); } };   // arm first, then aim the hand: no wrist roll
 }
+/** c3's dress is a rigid tube from the hips: sitting cross-legged the knees poke through it. A cloth fold over the lap hides them
+ *  (dress wearers only; sized by the cast height). */
+export function lap(P) { if (!P.c || P.c.wrap !== 'dress') return null; const k = P.c.h / 0.96;
+  const m = K.tagMesh(new THREE.Mesh(new THREE.SphereGeometry(1, 20, 12), K.toon(P.c.cloth, P.c.clothS, { mid: K.hex(P.c.cloth).lerp(K.hex(P.c.clothS), 0.5).getStyle() })));
+  m.scale.set(0.27 * k, 0.11 * k, 0.2 * k); m.position.set(0, 0.14 * k, 0.12 * k); P.root.add(m); return m; }

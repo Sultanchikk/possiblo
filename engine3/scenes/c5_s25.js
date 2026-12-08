@@ -2,7 +2,7 @@
 import * as K from '/core/kit.js'; import * as C5 from '/scenes/lib/c5/cavekit.js'; import { caveShot, SPOT, KSIT, KYAW } from '/scenes/lib/c5/stage.js'; const { THREE } = K;
 const O = C5.OLDW; let net;
 export const build = caveShot(36, { skip: [3], halo: 0.5,
-  cast: { old: { kind: 'old_woman', at: O, yaw: -0.3, pose: t => { const w = Math.max(0, 1 - t / 0.5), s = Math.sin(t * 14) * w;
+  cast: { old: { lap: true, kind: 'old_woman', at: O, yaw: -0.3, pose: t => { const w = Math.max(0, 1 - t / 0.5), s = Math.sin(t * 14) * w;
     return Object.assign({}, C5.SIT, { spine: [0.45, 0, 0], neck: [0.3, 0, 0], shL: [-0.85 + 0.12 * s, 0, 0.32], shR: [-0.85 - 0.12 * s, 0, -0.32], elL: [-0.9, 0, 0.3 * s], elR: [-0.9, 0, -0.3 * s] }); } } },
   setup(E, A) { const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d'); g.strokeStyle = '#d8c7a0'; g.lineWidth = 5;
     for (let i = 0; i <= 256; i += 32) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i + 128, 256); g.stroke(); g.beginPath(); g.moveTo(i, 0); g.lineTo(i - 128, 256); g.stroke(); }
