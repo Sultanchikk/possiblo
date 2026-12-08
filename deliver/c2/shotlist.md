@@ -7,7 +7,7 @@ Times below are **chunk-local seconds** (0.0 = film 1:00).
 
 ## Voice placement (measured with ffmpeg silencedetect)
 
-All of the Chunk 2 narration is in `n2.mp3` (52.9 s). `n3.mp3` starts with the Chunk 3 lines ("No body means no questions"), so it is not used here. Lines were matched to the text by pause positions and word counts, not by speech recognition: listen once to confirm.
+Narration: all of Chunk 2 is in `n2.mp3` (52.9 s). The script has 13 NARRATOR lines in Chunk 2; silencedetect on `n2.mp3` gives 13 phrases (N-A…N-M; N-C has two inner pauses, N-E, N-G and N-H one each). Dialogue: the pre-cut clips from `film/lines/` (rows of chunk 2 in `film/lines/INDEX.md`); the source range is kept for lip-sync envelopes.
 
 | ID | Clip | Source range (s) | Placed at (s) | Text |
 |---|---|---|---|---|
@@ -20,22 +20,22 @@ All of the Chunk 2 narration is in `n2.mp3` (52.9 s). `n3.mp3` starts with the C
 | N-G | n2 | 30.62–36.30 | 31.3 | The Greenland shark… almost four hundred years. |
 | N-H | n2 | 36.74–41.01 | 38.0 | The CEO of Helix owns half the ocean. His doctors give him three years. |
 | N-I | n2 | 41.35–44.54 | 42.7 | He doesn't want to sell what the tribe has. He wants it for himself. |
-| C1 | ceo | 0.00–5.94 | 46.6 | Three years. That's what they gave me. …Those people down there get three hundred. |
-| C2 | ceo | 8.56–11.93 | 53.4 | I want what they have. Bring them up. All of them. |
+| C1 | lines/ceo_01 | ceo 0.00–5.94 | 46.6 | Three years. That's what they gave me. …Those people down there get three hundred. |
+| C2 | lines/ceo_02 | ceo 8.56–11.97 | 53.4 | I want what they have. Bring them up. All of them. |
 | N-J | n2 | 45.06–46.10 | 57.6 | Your parents say no. |
-| M1 | mom | 0.00–4.24 | 59.1 | They're not lab rats. They're people. They have kids. |
-| C3 | ceo | 13.59–18.43 | 66.0 | Kids. Yes. You have one too, don't you? Ten years old. |
-| C4 | ceo | 19.87–23.33 | 71.6 | Do what you're told. I'd hate for him to grow up without parents. |
-| D1 | dad | 0.00–1.83 | 81.0 | Hey. Why aren't you asleep? |
-| K1 | kirito_kid | 0.00–0.70 | 83.3 | Can't. |
-| M2 | mom | 6.13–8.23 | 84.6 | Go to bed, sweetie. It's late. |
-| K2 | kirito_kid | 2.50–4.08 | 87.3 | Are you guys fighting again? |
-| D2 | dad | 3.74–6.27 | 89.5 | We're not fighting. It's just work. |
-| K3 | kirito_kid | 5.54–7.03 | 92.6 | You always say that. |
-| M3 | mom | 9.75–13.00 | 96.7 | We'll tell you everything tomorrow. Promise. |
+| M1 | lines/mom_01 | mom 0.00–4.28 | 59.1 | They're not lab rats. They're people. They have kids. |
+| C3 | lines/ceo_03 | ceo 13.59–18.43 | 66.0 | Kids. Yes. You have one too, don't you? Ten years old. |
+| C4 | lines/ceo_04 | ceo 19.87–23.34 | 71.6 | Do what you're told. I'd hate for him to grow up without parents. |
+| D1 | lines/dad_01 | dad 0.00–1.88 | 81.0 | Hey. Why aren't you asleep? |
+| K1 | lines/kirito_kid_01 | kirito_kid 0.00–0.76 | 83.3 | Can't. |
+| M2 | lines/mom_02 | mom 6.13–8.30 | 84.6 | Go to bed, sweetie. It's late. |
+| K2 | lines/kirito_kid_02 | kirito_kid 2.50–4.12 | 87.3 | Are you guys fighting again? |
+| D2 | lines/dad_02 | dad 3.74–6.27 | 89.5 | We're not fighting. It's just work. |
+| K3 | lines/kirito_kid_03 | kirito_kid 5.53–7.04 | 92.6 | You always say that. |
+| M3 | lines/mom_03 | mom 9.75–13.01 | 96.7 | We'll tell you everything tomorrow. Promise. |
 | N-K | n2 | 46.55–48.34 | 100.4 | The upload reaches thirty-four percent. |
 | N-L | n2 | 48.80–49.81 | 112.9 | You see their faces. |
-| N-M | n2 | 50.26–52.69 | 115.3 | Which is why you don't get to stay a witness for long. |
+| N-M | n2 | 50.26–52.59 | 115.3 | Which is why you don't get to stay a witness for long. |
 
 `ceo.mp3` 24.8–29.2 s holds later CEO lines (Chunk 8) and is not used here.
 
