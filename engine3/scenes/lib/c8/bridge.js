@@ -30,6 +30,10 @@ export function drawUpload(g, w, h, st) {
   // dead pixels + a crack in the corner (ten years in an evidence locker)
   g.fillStyle = '#ffffff'; for (const [x, y] of [[311, 207], [702, 388], [140, 512]]) g.fillRect(x, y, 4, 4);
   g.strokeStyle = 'rgba(220,230,255,0.55)'; g.lineWidth = 2; g.beginPath(); g.moveTo(w, h * 0.72); g.lineTo(w - 70, h * 0.8); g.lineTo(w - 95, h * 0.9); g.moveTo(w - 70, h * 0.8); g.lineTo(w - 20, h); g.stroke();
+  if (st.refl) { const a = st.refl, cx = w * 0.56, cy = h * 0.42;                          // Kirito's head reflected in the glass (dark ball, two pale eyes)
+    g.fillStyle = `rgba(4,2,8,${0.55 * a})`; g.beginPath(); g.arc(cx, cy, h * 0.36, 0, 7); g.fill(); g.fillRect(cx - h * 0.5, cy + h * 0.3, h, h);
+    g.fillStyle = `rgba(246,241,248,${0.35 * a})`; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(cx + s * h * 0.11, cy - h * 0.02, h * 0.075, h * 0.05, 0, 0, Math.PI); g.fill();   // level-brow almond: flat top
+      g.fillStyle = `rgba(4,2,8,${0.5 * a})`; g.beginPath(); g.arc(cx + s * h * 0.11 - s * h * 0.012, cy + h * 0.005, h * 0.02, 0, 7); g.fill(); g.fillStyle = `rgba(246,241,248,${0.35 * a})`; } }
   g.fillStyle = 'rgba(0,0,0,0.12)'; for (let y = 0; y < h; y += 4) g.fillRect(0, y, w, 1);
 }
 /** lid outside: brushed grey, scratches, the evidence sticker (invented Helix mark) */
@@ -164,9 +168,9 @@ export function bridge(E, opts = {}) {
     ch.update(); mesh(new THREE.PlaneGeometry(1.6, 0.92), screenMat(ch.tex, 0.55), [cx, cy + 0.041, cz], [-Math.PI / 2, 0, 0]); }
   // coffee cup with a saucer on the console
   const cup = new THREE.Group(); cup.position.set(cx + 0.62, cy + 0.04, cz + 0.25); scene.add(cup);
-  const por = K.toon('#f0ece4', '#9a96a8', { mid: '#cfc9c4' }); mesh(new THREE.CylinderGeometry(0.045, 0.036, 0.085, 24), por, [0, 0.05, 0], null, cup);
+  const por = K.toon('#f0ece4', '#9a96a8', { mid: '#cfc9c4' }); mesh(new THREE.CylinderGeometry(0.045, 0.036, 0.085, 48), por, [0, 0.05, 0], null, cup);
   mesh(new THREE.CylinderGeometry(0.075, 0.07, 0.008, 28), por, [0, 0.004, 0], null, cup); mesh(new THREE.TorusGeometry(0.022, 0.006, 6, 14), por, [0.05, 0.05, 0], [0, 0, 0], cup);
-  const cof = mesh(new THREE.CircleGeometry(0.041, 22), K.toon('#4a2a18', '#24120a'), [0, 0.085, 0], [-Math.PI / 2, 0, 0], cup);
+  const cof = mesh(new THREE.CircleGeometry(0.043, 40), K.toon('#4a2a18', '#24120a'), [0, 0.088, 0], [-Math.PI / 2, 0, 0], cup);
   return { lidTip, keyEnter, pivot, slab, dent: dentU.uDent, hinges, lap, hinge, upload: up, glass, cup, scr,
     update(t) { scr.forEach(o => o.update(t)); },
     setLid(a) { hinge.rotation.x = Math.PI / 2 - a; } };   // a = 0 closed .. ~1.85 open
