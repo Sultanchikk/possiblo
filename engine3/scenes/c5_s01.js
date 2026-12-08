@@ -1,6 +1,6 @@
 // c5 s01 (2.0 s, flashback year 4): WS from inside the flooded cave tunnel looking out at the mouth, low, 24 mm, static.
 // A Helix drone (c3 lib/drone.js) hovers in the opening, claws open, its headlight sweeping the tunnel; silt drifts in the beam.
-import * as K from '/core/kit.js'; import * as MO from '/scenes/lib/c5/mouth.js'; import { drone } from '/scenes/lib/stubs/drone.js';   // PLACEHOLDER: switch to /scenes/lib/drone.js
+import * as K from '/core/kit.js'; import * as MO from '/scenes/lib/c5/mouth.js'; import { drone } from '/scenes/lib/drone.js';
  import * as DS from '/scenes/lib/c5/deepsea.js'; const { THREE } = K;
 const FPS = 30;
 export async function build(E) {

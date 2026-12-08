@@ -1,14 +1,14 @@
 // c5 s02 (1.4 s, flashback): MS, low on the tunnel floor, 35 mm, tiny drift. Two tribe hunters kick past the camera, deeper into the
 // tunnel, away from the drone's light at the mouth; bubbles trail. Focus: the nearer hunter.
-import * as K from '/core/kit.js'; import * as MO from '/scenes/lib/c5/mouth.js'; import { drone } from '/scenes/lib/stubs/drone.js';   // PLACEHOLDER: switch to /scenes/lib/drone.js
-import { tribesman } from '/scenes/lib/stubs/tribe.js';   // PLACEHOLDER: switch to /scenes/lib/tribe.js
+import * as K from '/core/kit.js'; import * as MO from '/scenes/lib/c5/mouth.js'; import { drone } from '/scenes/lib/drone.js';
+import { tribesman } from '/scenes/lib/tribe.js';
  import { kick } from '/scenes/lib/c5/swim.js'; import * as DS from '/scenes/lib/c5/deepsea.js'; const { THREE } = K;
 const FPS = 30;
 export async function build(E) {
   const { scene, camera, G, addHalos, addParticles } = E; MO.look(E); const T = MO.mouth(scene); const r = K.rnd(22);
   const D = drone(scene); D.claws(1); D.root.position.set(0.3, 0.2, 2.2); D.root.rotation.set(0.1, Math.PI, 0);
   D.root.updateMatrixWorld(true); const Lw = new THREE.Vector3(); D.lamp.getWorldPosition(Lw); const halo = addHalos([[Lw.x - 0.3, Lw.y, Lw.z], [Lw.x + 0.3, Lw.y, Lw.z]], { size: 0.6, minPx: 10, col: '#ffe27a', intensity: 1.4 });
-  const H = [tribesman(scene, 'man'), tribesman(scene, 'man')];
+  const H = [tribesman(scene, 'crowdM'), tribesman(scene, 'crowdM')];
   const NB = 260, B = addParticles(NB, { col: '#cfe6ee', ring: true }), bq = []; for (let i = 0; i < NB; i++) bq.push([i % 2, r(), (r() - 0.5) * 0.3, (r() - 0.5) * 0.3, 0.01 + r() * 0.025]);
   const SP = DS.specks(E, { n: 700, r: 6, col: '#b9d8e0' });
   camera.fov = 52;

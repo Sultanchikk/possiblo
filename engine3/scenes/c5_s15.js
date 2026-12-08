@@ -3,7 +3,7 @@ import * as K from '/core/kit.js'; import * as C5 from '/scenes/lib/c5/cavekit.j
 export async function build(E) {
   const { scene, camera, G } = E; const C = C5.cave(E);
   const crowd = C5.people(scene);
-  const W = C5.tribesman(scene, 'woman'); W.root.position.set(-2.6, 0, -1.6); W.root.rotation.y = 2.2;
+  const W = C5.tribesman(scene, 'crowdF'); W.root.position.set(-2.6, 0, -1.6); W.root.rotation.y = 2.2;
   W.set({ shL: [-0.7, 0, 0.25], shR: [-0.7, 0, -0.25], elL: [-1.2, 0, 0], elR: [-1.2, 0, 0] }); W.ground(0);
   const bm = K.toon('#8a6a3e', '#2e2010', { mid: '#5a4326' }), basket = new THREE.Group(); scene.add(basket);
   const b = K.tagMesh(new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.18, 0.2, 18, 1, true), bm)); b.material.side = THREE.DoubleSide; basket.add(b);
