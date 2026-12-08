@@ -17,76 +17,74 @@ Chunk 3 runs 2:45 → 6:43. The lead must shift the later chunks.
 - The fist hits (s95–s97) are the chunk's one three-beat moment: heartbeat, impact frames on hit 1, the flame jumps.
 - The fall itself (s09–s11) uses anticipation (s09 stillness), slow-mo on the rail and the splash as the impact.
 
-## Voice cuts (times in seconds inside the TTS file; pad 0.05 s when cutting)
-Matched by silencedetect (-40 dB, 0.15 s) and the script text, by order and word count: n3 has exactly the 10 fall
-lines, n4 exactly the 15 "Why he trains" lines. **Not checked by ear** (no audio playback in the cloud session).
+## Voice cuts
+- **Dialogue:** the pre-cut clips from `film/lines/` (rows of chunk 3 in `film/lines/INDEX.md`), used whole, never re-cut.
+- **Narration:** cut here from `film/Trench_TTS/n3.mp3` and `n4.mp3` (times = speech start/end in the file; pad 0.05 s). Found with silencedetect (-40 dB, 0.15 s) and matched to the script text. The phrase count matches: n3 holds the 10 NARRATOR lines of "The fall", n4 the 15 of "Why he trains". **Not checked by ear.**
 
-| Cue | File | In | Out | Line | Shot | Chunk time |
-|---|---|---|---|---|---|---|
-| N1 | n3 | 0.00 | 2.23 | No body means no questions. | s01 | 0:00.50 |
-| N2 | n3 | 2.54 | 5.65 | And the trench below this rail is eleven kilometers deep. | s05 | 0:08.00 |
-| G1 | guard | 0.00 | 2.35 | Sorry, kid. Boss's orders. | s06 | 0:11.40 |
-| K1 | kirito_kid | 8.14 | 10.53 | You were in my house. I saw you. | s07 | 0:14.00 |
-| G2 | guard | 3.48 | 5.55 | I know. That's why you're here. | s08 | 0:16.80 |
-| N3a | n3 | 6.16 | 6.91 | Ten meters. | s13 | 0:25.90 |
-| N3b | n3 | 7.30 | 10.25 | The pressure has doubled. Your ears scream. | s14 | 0:27.60 |
-| N4 | n3 | 10.57 | 12.89 | Thirty meters. The light turns blue. | s15 | 0:30.90 |
-| N5 | n3 | 13.26 | 15.43 | Sixty meters. It turns black. | s16 | 0:33.50 |
-| N6a | n3 | 15.86 | 18.92 | A normal person blacks out after about two minutes without air. | s17 | 0:36.00 |
-| N6b | n3 | 19.27 | 21.58 | You have used one minute and fifty seconds. | s18 | 0:39.30 |
-| N7 | n3 | 21.93 | 23.32 | You wake up breathing. | s25 | 0:52.00 |
-| N8a | n3 | 23.71 | 27.15 | Air gets trapped in the rock down here, like in an upside-down glass. | s26 | 0:53.70 |
-| N8b | n3 | 27.54 | 29.91 | The tribe has lived in it for eight hundred years. | s28 | 0:58.80 |
-| K2 | kirito_kid | 11.74 | 14.09 | Where am I? Who are you? | s31 | 1:05.40 |
-| L1 | nalu | 0.00 | 4.19 | Easy. You're safe. You were sinking. I pulled you out. | s32 | 1:08.00 |
-| N9 | n3 | 30.31 | 32.48 | His name is Nalu. He is the chief. | s34 | 1:12.40 |
-| N10a | n3 | 32.87 | 34.17 | He's two hundred and eighty. | s35 | 1:14.80 |
-| N10b | n3 | 34.49 | 36.73 | Your father zoomed in on his face six months ago. | s36 | 1:16.40 |
-| K3a | kirito_kid | 15.12 | 15.71 | Mom... | s39 | 1:22.00 |
-| K3b | kirito_kid | 16.52 | 17.11 | Dad... | s39 | 1:23.30 |
-| L2 | nalu | 6.19 | 9.26 | Eat. Then sleep. We'll talk when you're ready. | s41 | 1:26.10 |
-| M1 | n4 | 0.00 | 3.58 | The first friend you make down here is Toa. He's ten, like you. | s43 | 1:31.70 |
-| M2 | n4 | 4.11 | 7.00 | He brings you a fish every morning, because you can't catch your own. | s45 | 1:35.50 |
-| M3 | n4 | 7.52 | 11.77 | Toa starts teaching you the tribe's words. You get every single one wrong. | s47 | 1:38.90 |
-| T1a | toa | 0.00 | 2.95 | No. That's not how you say it. | s51 | 1:44.70 |
-| T1b | toa | 3.48 | 3.89 | Again. | s51 | 1:48.10 |
-| M4a | n4 | 12.29 | 13.85 | Toa has never seen the sun. | s53 | 1:51.50 |
-| M4b | n4 | 14.32 | 15.43 | Nobody down here has. | s54 | 1:53.30 |
-| T2 | toa | 5.20 | 7.30 | Is it hot? Like the lamp? | s55 | 1:54.90 |
-| K4 | kirito_kid | 18.05 | 20.71 | Way hotter. You can't even look at it. | s56 | 1:57.20 |
-| T3 | toa | 8.81 | 10.76 | Then how do you know it's there? | s57 | 2:00.20 |
-| K5 | kirito_kid | 21.81 | 23.60 | I'll show you. Promise. | s58 | 2:02.50 |
-| M5 | n4 | 15.89 | 17.69 | It means: I'll come back for you. | s59 | 2:05.80 |
-| M6a | n4 | 18.23 | 21.03 | For the first time since that night, you sleep until morning. | s60 | 2:07.90 |
-| M6b | n4 | 21.61 | 23.30 | Toa snores. You don't mind. | s61 | 2:11.00 |
-| M7 | n4 | 23.84 | 26.65 | Helix sent a drone to make sure your body was really gone. | s72 | 2:30.10 |
-| M8 | n4 | 27.14 | 28.17 | It found something better. | s73 | 2:33.10 |
-| M9a | n4 | 28.63 | 31.42 | His fingers slid out of yours the way the handshake ends. | s74 | 2:34.50 |
-| M9b | n4 | 31.83 | 32.82 | Fingertips last. | s75 | 2:37.50 |
-| M9c | n4 | 33.27 | 35.34 | You couldn't hold on for three seconds. | s76 | 2:38.80 |
-| M10a | n4 | 35.76 | 37.82 | You lost your mom and dad two weeks ago. | s77 | 2:41.40 |
-| M10b | n4 | 38.41 | 40.47 | You didn't cry then. There wasn't time. | s78 | 2:43.80 |
-| M11 | n4 | 41.00 | 41.76 | Now there is. | s79 | 2:46.50 |
-| M12 | n4 | 42.22 | 46.16 | Under water, nobody can see you cry. The sea takes it all. | s80 | 2:47.70 |
-| M13a | n4 | 46.60 | 48.14 | You couldn't save your mom and dad. | s82 | 2:52.00 |
-| M13b | n4 | 48.47 | 50.12 | And now you couldn't save Toa. | s83 | 2:53.80 |
-| M14 | n4 | 50.46 | 53.10 | And if they come back, you won't be able to save anyone. | s84 | 2:55.70 |
-| L3 | nalu | 10.67 | 13.65 | I've lost people too. More than I can count. | s89 | 3:07.20 |
-| L4 | nalu | 15.09 | 16.76 | It's okay. Cry. | s90 | 3:10.50 |
-| K6 | kirito_kid | 24.67 | 29.38 | I had his hand. I had it. And I let go. | s91 | 3:12.50 |
-| L5 | nalu | 18.36 | 22.17 | You didn't let go. Your hand wasn't strong enough. That's all. | s92 | 3:17.50 |
-| L6 | nalu | 23.74 | 25.32 | A hand can get stronger. | s93 | 3:21.60 |
-| K7 | kirito_kid | 30.22 | 32.00 | I don't want to be weak anymore. | s99 | 3:29.90 |
-| K8 | kirito_kid | 32.55 | 35.80 | I don't want to lose anybody else. Not one more person. | s100 | 3:31.90 |
-| K9 | kirito_kid | 36.34 | 40.56 | I want to be stronger. Stronger than them. Stronger than all of them. | s101 | 3:35.40 |
-| M15a | n4 | 53.66 | 56.65 | Ten minutes ago you were crying. Now you're angry. | s102 | 3:39.90 |
-| M15b | n4 | 57.03 | 60.63 | Nalu has seen that change before. It's the one he was waiting for. | s103 | 3:43.10 |
-| L7 | nalu | 26.84 | 27.97 | Stronger for what? | s105 | 3:47.00 |
-| K10 | kirito_kid | 41.15 | 42.95 | So I never let go again. | s106 | 3:48.60 |
-| L8 | nalu | 29.47 | 31.37 | First, you learn to stand. | s109 | 3:55.10 |
+| Cue | Source | Line | Shot | Chunk time |
+|---|---|---|---|---|
+| N1 | `Trench_TTS/n3.mp3` 0.00–2.23 | No body means no questions. | s01 | 0:00.50 |
+| N2 | `Trench_TTS/n3.mp3` 2.54–5.65 | And the trench below this rail is eleven kilometers deep. | s05 | 0:08.00 |
+| G1 | `lines/guard_01.mp3` (whole clip, 2.46 s) | Sorry, kid. Boss's orders. | s06 | 0:11.40 |
+| K1 | `lines/kirito_kid_04.mp3` (whole clip, 2.56 s) | You were in my house. I saw you. | s07 | 0:14.00 |
+| G2 | `lines/guard_02.mp3` (whole clip, 2.25 s) | I know. That's why you're here. | s08 | 0:16.80 |
+| N3a | `Trench_TTS/n3.mp3` 6.16–6.91 | Ten meters. | s13 | 0:25.90 |
+| N3b | `Trench_TTS/n3.mp3` 7.30–10.25 | The pressure has doubled. Your ears scream. | s14 | 0:27.60 |
+| N4 | `Trench_TTS/n3.mp3` 10.57–12.89 | Thirty meters. The light turns blue. | s15 | 0:30.90 |
+| N5 | `Trench_TTS/n3.mp3` 13.26–15.43 | Sixty meters. It turns black. | s16 | 0:33.50 |
+| N6a | `Trench_TTS/n3.mp3` 15.86–18.92 | A normal person blacks out after about two minutes without air. | s17 | 0:36.00 |
+| N6b | `Trench_TTS/n3.mp3` 19.27–21.58 | You have used one minute and fifty seconds. | s18 | 0:39.30 |
+| N7 | `Trench_TTS/n3.mp3` 21.93–23.32 | You wake up breathing. | s25 | 0:52.00 |
+| N8a | `Trench_TTS/n3.mp3` 23.71–27.15 | Air gets trapped in the rock down here, like in an upside-down glass. | s26 | 0:53.70 |
+| N8b | `Trench_TTS/n3.mp3` 27.54–29.91 | The tribe has lived in it for eight hundred years. | s28 | 0:58.80 |
+| K2 | `lines/kirito_kid_05.mp3` (whole clip, 2.51 s) | Where am I? Who are you? | s31 | 1:05.40 |
+| L1 | `lines/nalu_01.mp3` (whole clip, 4.31 s) | Easy. You're safe. You were sinking. I pulled you out. | s32 | 1:08.00 |
+| N9 | `Trench_TTS/n3.mp3` 30.31–32.48 | His name is Nalu. He is the chief. | s34 | 1:12.40 |
+| N10a | `Trench_TTS/n3.mp3` 32.87–34.17 | He's two hundred and eighty. | s35 | 1:14.80 |
+| N10b | `Trench_TTS/n3.mp3` 34.49–36.73 | Your father zoomed in on his face six months ago. | s36 | 1:16.40 |
+| K3 | `lines/kirito_kid_06.mp3` (whole clip, 2.17 s) | Mom... Dad... | s39 | 1:22.00 |
+| L2 | `lines/nalu_02.mp3` (whole clip, 3.24 s) | Eat. Then sleep. We'll talk when you're ready. | s41 | 1:26.10 |
+| M1 | `Trench_TTS/n4.mp3` 0.00–3.58 | The first friend you make down here is Toa. He's ten, like you. | s43 | 1:31.70 |
+| M2 | `Trench_TTS/n4.mp3` 4.11–7.00 | He brings you a fish every morning, because you can't catch your own. | s45 | 1:35.50 |
+| M3 | `Trench_TTS/n4.mp3` 7.52–11.77 | Toa starts teaching you the tribe's words. You get every single one wrong. | s47 | 1:38.90 |
+| T1 | `lines/toa_01.mp3` (whole clip, 4.00 s) | (laughing) No. That's not how you say it. Again. | s51 | 1:44.70 |
+| M4a | `Trench_TTS/n4.mp3` 12.29–13.85 | Toa has never seen the sun. | s53 | 1:51.50 |
+| M4b | `Trench_TTS/n4.mp3` 14.32–15.43 | Nobody down here has. | s54 | 1:53.30 |
+| T2 | `lines/toa_02.mp3` (whole clip, 2.27 s) | Is it hot? Like the lamp? | s55 | 1:54.90 |
+| K4 | `lines/kirito_kid_07.mp3` (whole clip, 2.82 s) | Way hotter. You can't even look at it. | s56 | 1:57.20 |
+| T3 | `lines/toa_03.mp3` (whole clip, 2.04 s) | Then how do you know it's there? | s57 | 2:00.20 |
+| K5 | `lines/kirito_kid_08.mp3` (whole clip, 1.96 s) | I'll show you. Promise. | s58 | 2:02.50 |
+| M5 | `Trench_TTS/n4.mp3` 15.89–17.69 | It means: I'll come back for you. | s59 | 2:05.80 |
+| M6a | `Trench_TTS/n4.mp3` 18.23–21.03 | For the first time since that night, you sleep until morning. | s60 | 2:07.90 |
+| M6b | `Trench_TTS/n4.mp3` 21.61–23.30 | Toa snores. You don't mind. | s61 | 2:11.00 |
+| M7 | `Trench_TTS/n4.mp3` 23.84–26.65 | Helix sent a drone to make sure your body was really gone. | s72 | 2:30.10 |
+| M8 | `Trench_TTS/n4.mp3` 27.14–28.17 | It found something better. | s73 | 2:33.10 |
+| M9a | `Trench_TTS/n4.mp3` 28.63–31.42 | His fingers slid out of yours the way the handshake ends. | s74 | 2:34.50 |
+| M9b | `Trench_TTS/n4.mp3` 31.83–32.82 | Fingertips last. | s75 | 2:37.50 |
+| M9c | `Trench_TTS/n4.mp3` 33.27–35.34 | You couldn't hold on for three seconds. | s76 | 2:38.80 |
+| M10a | `Trench_TTS/n4.mp3` 35.76–37.82 | You lost your mom and dad two weeks ago. | s77 | 2:41.40 |
+| M10b | `Trench_TTS/n4.mp3` 38.41–40.47 | You didn't cry then. There wasn't time. | s78 | 2:43.80 |
+| M11 | `Trench_TTS/n4.mp3` 41.00–41.76 | Now there is. | s79 | 2:46.50 |
+| M12 | `Trench_TTS/n4.mp3` 42.22–46.16 | Under water, nobody can see you cry. The sea takes it all. | s80 | 2:47.70 |
+| M13a | `Trench_TTS/n4.mp3` 46.60–48.14 | You couldn't save your mom and dad. | s82 | 2:52.00 |
+| M13b | `Trench_TTS/n4.mp3` 48.47–50.12 | And now you couldn't save Toa. | s83 | 2:53.80 |
+| M14 | `Trench_TTS/n4.mp3` 50.46–53.10 | And if they come back, you won't be able to save anyone. | s84 | 2:55.70 |
+| L3 | `lines/nalu_03.mp3` (whole clip, 3.16 s) | I've lost people too. More than I can count. | s89 | 3:07.20 |
+| L4 | `lines/nalu_04.mp3` (whole clip, 1.83 s) | It's okay. Cry. | s90 | 3:10.50 |
+| K6 | `lines/kirito_kid_09.mp3` (whole clip, 4.88 s) | I had his hand. I had it. And I let go. | s91 | 3:12.50 |
+| L5 | `lines/nalu_05.mp3` (whole clip, 3.97 s) | You didn't let go. Your hand wasn't strong enough. That's all. | s92 | 3:17.50 |
+| L6 | `lines/nalu_06.mp3` (whole clip, 1.75 s) | A hand can get stronger. | s93 | 3:21.60 |
+| K7 | `lines/kirito_kid_10.mp3` (whole clip, 1.96 s) | I don't want to be weak anymore. | s99 | 3:29.90 |
+| K8 | `lines/kirito_kid_11.mp3` (whole clip, 3.42 s) | I don't want to lose anybody else. Not one more person. | s100 | 3:31.90 |
+| K9 | `lines/kirito_kid_12.mp3` (whole clip, 4.39 s) | I want to be stronger. Stronger than them. Stronger than all of them. | s101 | 3:35.40 |
+| M15a | `Trench_TTS/n4.mp3` 53.66–56.65 | Ten minutes ago you were crying. Now you're angry. | s102 | 3:39.90 |
+| M15b | `Trench_TTS/n4.mp3` 57.03–60.63 | Nalu has seen that change before. It's the one he was waiting for. | s103 | 3:43.10 |
+| L7 | `lines/nalu_07.mp3` (whole clip, 1.31 s) | Stronger for what? | s105 | 3:47.00 |
+| K10 | `lines/kirito_kid_13.mp3` (whole clip, 1.96 s) | So I never let go again. | s106 | 3:48.60 |
+| L8 | `lines/nalu_08.mp3` (whole clip, 2.06 s) | First, you learn to stand. | s109 | 3:55.10 |
 
-Not in the TTS: Toa's laughter in s50–s51 and the tribe words in s47–s48 (the toa file has only the three lines). For
-now: Toa's mouth moves without a word, and the laugh is a breath and splash layer. Kirito's sobs are muffled breath
+Not in the voices: the tribe words in s47–s48 (the toa clips hold only his three lines). For
+now Toa's mouth moves without a word. Laughter: whatever is in `toa_01` (marked "(laughing)"), plus a splash layer. Kirito's sobs are muffled breath
 from the library. These need a decision (see STATUS).
 
 ## Shots
@@ -156,7 +154,7 @@ from the library. These need a decision (see STATUS).
 | s36 | 1:16.30 | 2.6 | Same close, graded as the grainy drone screen from Chunk 2, crash zoom | Callback: the face Dad zoomed in on (grain, scanlines, the old ESTIMATED AGE 280 card). | Zoom whir, low hit; **N10b** "Your father zoomed in on his face six months ago." |
 | s37 | 1:18.90 | 1.6 | Close on Kirito, low; static | He stares at him; his lip shakes. | — |
 | s38 | 1:20.50 | 1.2 | Insert, floor level, long lens; static | His bare ankle where the chain was: a red ring. | — |
-| s39 | 1:21.70 | 2.6 | Close on Kirito, low, long lens; slow push-in | "Mom... Dad..." He stops. Does not finish. | **K3a** "Mom..."; **K3b** "Dad..." |
+| s39 | 1:21.70 | 2.6 | Close on Kirito, low, long lens; slow push-in | "Mom... Dad..." He stops. Does not finish. | **K3** "Mom... Dad..." |
 | s40 | 1:24.30 | 1.6 | Close on Nalu's hand, long lens; static | He holds out a fish, without a word. | — |
 | s41 | 1:25.90 | 3.4 | Close on Nalu, warm lamp, long lens; static | He speaks softly. | **L2** "Eat. Then sleep. We'll talk when you're ready." |
 
@@ -175,7 +173,7 @@ from the library. These need a decision (see STATUS).
 | s48 | 1:40.10 | 1.4 | Medium, montage; quick drift | Toa points at a rock, then at a lamp. | — |
 | s49 | 1:41.50 | 1.4 | Close on Kirito, montage; static | He repeats it badly, too seriously. | — |
 | s50 | 1:42.90 | 1.6 | Wide, montage; static | Toa laughs so hard he falls backwards into the water. | Splash, laughter |
-| s51 | 1:44.50 | 4.2 | Medium at water level, Toa in the water, normal lens; static | He laughs, splashes water at him. | **T1a** "No. That's not how you say it."; **T1b** "Again." |
+| s51 | 1:44.50 | 4.2 | Medium at water level, Toa in the water, normal lens; static | He laughs, splashes water at him. | **T1** "(laughing) No. That's not how you say it. Again." |
 | s52 | 1:48.70 | 2.6 | Top-down on the wet sand, long lens; static | Kirito's finger draws a sun, a car, an ice cream cone. | Finger on sand |
 | s53 | 1:51.30 | 2.0 | Close on Toa, low; slow push-in | He stares at the sun drawing for a long time. | **M4a** "Toa has never seen the sun." |
 | s54 | 1:53.30 | 1.4 | Insert, long lens; static | His fingertip touches the drawn sun's rays. | **M4b** "Nobody down here has." |

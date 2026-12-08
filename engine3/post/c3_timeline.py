@@ -5,74 +5,74 @@
 #                        python3 post/c3_timeline.py --cues     -> prints the absolute cue sheet
 import sys
 FPS = 30
-TTS = '../film/Trench_TTS'
+FILM = '../film'
+def path(f): return f'{FILM}/{f}.mp3'
 
-# ---------- voice cues: id -> (file, in, out, text). Times are speech start/end in the file (pad 0.05 s when cutting).
+# ---------- voice cues: id -> (file, in, out, text). file is relative to film/ without .mp3.
+# Narration: cut here from Trench_TTS/n3, n4 (speech start/end; pad 0.05 s). Dialogue: pre-cut clips, never re-cut.
 CUES = {
     # narration n3.mp3 (the fall)
-    'N1':  ('n3', 0.00, 2.23, 'No body means no questions.'),
-    'N2':  ('n3', 2.54, 5.65, 'And the trench below this rail is eleven kilometers deep.'),
-    'N3a': ('n3', 6.16, 6.91, 'Ten meters.'),
-    'N3b': ('n3', 7.30, 10.25, 'The pressure has doubled. Your ears scream.'),
-    'N4':  ('n3', 10.57, 12.89, 'Thirty meters. The light turns blue.'),
-    'N5':  ('n3', 13.26, 15.43, 'Sixty meters. It turns black.'),
-    'N6a': ('n3', 15.86, 18.92, 'A normal person blacks out after about two minutes without air.'),
-    'N6b': ('n3', 19.27, 21.58, 'You have used one minute and fifty seconds.'),
-    'N7':  ('n3', 21.93, 23.32, 'You wake up breathing.'),
-    'N8a': ('n3', 23.71, 27.15, 'Air gets trapped in the rock down here, like in an upside-down glass.'),
-    'N8b': ('n3', 27.54, 29.91, 'The tribe has lived in it for eight hundred years.'),
-    'N9':  ('n3', 30.31, 32.48, 'His name is Nalu. He is the chief.'),
-    'N10a': ('n3', 32.87, 34.17, "He's two hundred and eighty."),
-    'N10b': ('n3', 34.49, 36.73, 'Your father zoomed in on his face six months ago.'),
+    'N1':  ('Trench_TTS/n3', 0.00, 2.23, 'No body means no questions.'),
+    'N2':  ('Trench_TTS/n3', 2.54, 5.65, 'And the trench below this rail is eleven kilometers deep.'),
+    'N3a': ('Trench_TTS/n3', 6.16, 6.91, 'Ten meters.'),
+    'N3b': ('Trench_TTS/n3', 7.30, 10.25, 'The pressure has doubled. Your ears scream.'),
+    'N4':  ('Trench_TTS/n3', 10.57, 12.89, 'Thirty meters. The light turns blue.'),
+    'N5':  ('Trench_TTS/n3', 13.26, 15.43, 'Sixty meters. It turns black.'),
+    'N6a': ('Trench_TTS/n3', 15.86, 18.92, 'A normal person blacks out after about two minutes without air.'),
+    'N6b': ('Trench_TTS/n3', 19.27, 21.58, 'You have used one minute and fifty seconds.'),
+    'N7':  ('Trench_TTS/n3', 21.93, 23.32, 'You wake up breathing.'),
+    'N8a': ('Trench_TTS/n3', 23.71, 27.15, 'Air gets trapped in the rock down here, like in an upside-down glass.'),
+    'N8b': ('Trench_TTS/n3', 27.54, 29.91, 'The tribe has lived in it for eight hundred years.'),
+    'N9':  ('Trench_TTS/n3', 30.31, 32.48, 'His name is Nalu. He is the chief.'),
+    'N10a': ('Trench_TTS/n3', 32.87, 34.17, "He's two hundred and eighty."),
+    'N10b': ('Trench_TTS/n3', 34.49, 36.73, 'Your father zoomed in on his face six months ago.'),
     # narration n4.mp3 (why he trains)
-    'M1':  ('n4', 0.00, 3.58, "The first friend you make down here is Toa. He's ten, like you."),
-    'M2':  ('n4', 4.11, 7.00, "He brings you a fish every morning, because you can't catch your own."),
-    'M3':  ('n4', 7.52, 11.77, "Toa starts teaching you the tribe's words. You get every single one wrong."),
-    'M4a': ('n4', 12.29, 13.85, 'Toa has never seen the sun.'),
-    'M4b': ('n4', 14.32, 15.43, 'Nobody down here has.'),
-    'M5':  ('n4', 15.89, 17.69, "It means: I'll come back for you."),
-    'M6a': ('n4', 18.23, 21.03, 'For the first time since that night, you sleep until morning.'),
-    'M6b': ('n4', 21.61, 23.30, "Toa snores. You don't mind."),
-    'M7':  ('n4', 23.84, 26.65, 'Helix sent a drone to make sure your body was really gone.'),
-    'M8':  ('n4', 27.14, 28.17, 'It found something better.'),
-    'M9a': ('n4', 28.63, 31.42, 'His fingers slid out of yours the way the handshake ends.'),
-    'M9b': ('n4', 31.83, 32.82, 'Fingertips last.'),
-    'M9c': ('n4', 33.27, 35.34, "You couldn't hold on for three seconds."),
-    'M10a': ('n4', 35.76, 37.82, 'You lost your mom and dad two weeks ago.'),
-    'M10b': ('n4', 38.41, 40.47, "You didn't cry then. There wasn't time."),
-    'M11': ('n4', 41.00, 41.76, 'Now there is.'),
-    'M12': ('n4', 42.22, 46.16, 'Under water, nobody can see you cry. The sea takes it all.'),
-    'M13a': ('n4', 46.60, 48.14, "You couldn't save your mom and dad."),
-    'M13b': ('n4', 48.47, 50.12, "And now you couldn't save Toa."),
-    'M14': ('n4', 50.46, 53.10, "And if they come back, you won't be able to save anyone."),
-    'M15a': ('n4', 53.66, 56.65, "Ten minutes ago you were crying. Now you're angry."),
-    'M15b': ('n4', 57.03, 60.63, "Nalu has seen that change before. It's the one he was waiting for."),
-    # dialogue
-    'G1':  ('guard', 0.00, 2.35, "Sorry, kid. Boss's orders."),
-    'G2':  ('guard', 3.48, 5.55, "I know. That's why you're here."),
-    'K1':  ('kirito_kid', 8.14, 10.53, 'You were in my house. I saw you.'),
-    'K2':  ('kirito_kid', 11.74, 14.09, 'Where am I? Who are you?'),
-    'K3a': ('kirito_kid', 15.12, 15.71, 'Mom...'),
-    'K3b': ('kirito_kid', 16.52, 17.11, 'Dad...'),
-    'K4':  ('kirito_kid', 18.05, 20.71, "Way hotter. You can't even look at it."),
-    'K5':  ('kirito_kid', 21.81, 23.60, "I'll show you. Promise."),
-    'K6':  ('kirito_kid', 24.67, 29.38, 'I had his hand. I had it. And I let go.'),
-    'K7':  ('kirito_kid', 30.22, 32.00, "I don't want to be weak anymore."),
-    'K8':  ('kirito_kid', 32.55, 35.80, "I don't want to lose anybody else. Not one more person."),
-    'K9':  ('kirito_kid', 36.34, 40.56, 'I want to be stronger. Stronger than them. Stronger than all of them.'),
-    'K10': ('kirito_kid', 41.15, 42.95, 'So I never let go again.'),
-    'T1a': ('toa', 0.00, 2.95, "No. That's not how you say it."),
-    'T1b': ('toa', 3.48, 3.89, 'Again.'),
-    'T2':  ('toa', 5.20, 7.30, 'Is it hot? Like the lamp?'),
-    'T3':  ('toa', 8.81, 10.76, "Then how do you know it's there?"),
-    'L1':  ('nalu', 0.00, 4.19, "Easy. You're safe. You were sinking. I pulled you out."),
-    'L2':  ('nalu', 6.19, 9.26, "Eat. Then sleep. We'll talk when you're ready."),
-    'L3':  ('nalu', 10.67, 13.65, "I've lost people too. More than I can count."),
-    'L4':  ('nalu', 15.09, 16.76, "It's okay. Cry."),
-    'L5':  ('nalu', 18.36, 22.17, "You didn't let go. Your hand wasn't strong enough. That's all."),
-    'L6':  ('nalu', 23.74, 25.32, 'A hand can get stronger.'),
-    'L7':  ('nalu', 26.84, 27.97, 'Stronger for what?'),
-    'L8':  ('nalu', 29.47, 31.37, 'First, you learn to stand.'),
+    'M1':  ('Trench_TTS/n4', 0.00, 3.58, "The first friend you make down here is Toa. He's ten, like you."),
+    'M2':  ('Trench_TTS/n4', 4.11, 7.00, "He brings you a fish every morning, because you can't catch your own."),
+    'M3':  ('Trench_TTS/n4', 7.52, 11.77, "Toa starts teaching you the tribe's words. You get every single one wrong."),
+    'M4a': ('Trench_TTS/n4', 12.29, 13.85, 'Toa has never seen the sun.'),
+    'M4b': ('Trench_TTS/n4', 14.32, 15.43, 'Nobody down here has.'),
+    'M5':  ('Trench_TTS/n4', 15.89, 17.69, "It means: I'll come back for you."),
+    'M6a': ('Trench_TTS/n4', 18.23, 21.03, 'For the first time since that night, you sleep until morning.'),
+    'M6b': ('Trench_TTS/n4', 21.61, 23.30, "Toa snores. You don't mind."),
+    'M7':  ('Trench_TTS/n4', 23.84, 26.65, 'Helix sent a drone to make sure your body was really gone.'),
+    'M8':  ('Trench_TTS/n4', 27.14, 28.17, 'It found something better.'),
+    'M9a': ('Trench_TTS/n4', 28.63, 31.42, 'His fingers slid out of yours the way the handshake ends.'),
+    'M9b': ('Trench_TTS/n4', 31.83, 32.82, 'Fingertips last.'),
+    'M9c': ('Trench_TTS/n4', 33.27, 35.34, "You couldn't hold on for three seconds."),
+    'M10a': ('Trench_TTS/n4', 35.76, 37.82, 'You lost your mom and dad two weeks ago.'),
+    'M10b': ('Trench_TTS/n4', 38.41, 40.47, "You didn't cry then. There wasn't time."),
+    'M11': ('Trench_TTS/n4', 41.00, 41.76, 'Now there is.'),
+    'M12': ('Trench_TTS/n4', 42.22, 46.16, 'Under water, nobody can see you cry. The sea takes it all.'),
+    'M13a': ('Trench_TTS/n4', 46.60, 48.14, "You couldn't save your mom and dad."),
+    'M13b': ('Trench_TTS/n4', 48.47, 50.12, "And now you couldn't save Toa."),
+    'M14': ('Trench_TTS/n4', 50.46, 53.10, "And if they come back, you won't be able to save anyone."),
+    'M15a': ('Trench_TTS/n4', 53.66, 56.65, "Ten minutes ago you were crying. Now you're angry."),
+    'M15b': ('Trench_TTS/n4', 57.03, 60.63, "Nalu has seen that change before. It's the one he was waiting for."),
+    # dialogue: pre-cut clips from film/lines/ (INDEX.md), used whole: in = 0, out = clip length
+    'G1':   ('lines/guard_01', 0.0, 2.46, "Sorry, kid. Boss's orders."),
+    'G2':   ('lines/guard_02', 0.0, 2.25, "I know. That's why you're here."),
+    'K1':   ('lines/kirito_kid_04', 0.0, 2.56, 'You were in my house. I saw you.'),
+    'K2':   ('lines/kirito_kid_05', 0.0, 2.51, 'Where am I? Who are you?'),
+    'K3':   ('lines/kirito_kid_06', 0.0, 2.17, 'Mom... Dad...'),
+    'K4':   ('lines/kirito_kid_07', 0.0, 2.82, "Way hotter. You can't even look at it."),
+    'K5':   ('lines/kirito_kid_08', 0.0, 1.96, "I'll show you. Promise."),
+    'K6':   ('lines/kirito_kid_09', 0.0, 4.88, 'I had his hand. I had it. And I let go.'),
+    'K7':   ('lines/kirito_kid_10', 0.0, 1.96, "I don't want to be weak anymore."),
+    'K8':   ('lines/kirito_kid_11', 0.0, 3.42, "I don't want to lose anybody else. Not one more person."),
+    'K9':   ('lines/kirito_kid_12', 0.0, 4.39, 'I want to be stronger. Stronger than them. Stronger than all of them.'),
+    'K10':  ('lines/kirito_kid_13', 0.0, 1.96, 'So I never let go again.'),
+    'T1':   ('lines/toa_01', 0.0, 4.00, "(laughing) No. That's not how you say it. Again."),
+    'T2':   ('lines/toa_02', 0.0, 2.27, 'Is it hot? Like the lamp?'),
+    'T3':   ('lines/toa_03', 0.0, 2.04, "Then how do you know it's there?"),
+    'L1':   ('lines/nalu_01', 0.0, 4.31, "Easy. You're safe. You were sinking. I pulled you out."),
+    'L2':   ('lines/nalu_02', 0.0, 3.24, "Eat. Then sleep. We'll talk when you're ready."),
+    'L3':   ('lines/nalu_03', 0.0, 3.16, "I've lost people too. More than I can count."),
+    'L4':   ('lines/nalu_04', 0.0, 1.83, "It's okay. Cry."),
+    'L5':   ('lines/nalu_05', 0.0, 3.97, "You didn't let go. Your hand wasn't strong enough. That's all."),
+    'L6':   ('lines/nalu_06', 0.0, 1.75, 'A hand can get stronger.'),
+    'L7':   ('lines/nalu_07', 0.0, 1.31, 'Stronger for what?'),
+    'L8':   ('lines/nalu_08', 0.0, 2.06, 'First, you learn to stand.'),
 }
 
 # ---------- shots (numbered s01.. in order): (seconds, size/camera, action/focus, sound, [(cue, offset s from shot start)])
@@ -128,7 +128,7 @@ SCENES = [
   (2.6, 'Same close, graded as the grainy drone screen from Chunk 2, crash zoom', 'Callback: the face Dad zoomed in on (grain, scanlines, the old ESTIMATED AGE 280 card).', 'Zoom whir, low hit', [('N10b', 0.1)]),
   (1.6, 'Close on Kirito, low; static', 'He stares at him; his lip shakes.', '', []),
   (1.2, 'Insert, floor level, long lens; static', 'His bare ankle where the chain was: a red ring.', '', []),
-  (2.6, 'Close on Kirito, low, long lens; slow push-in', '"Mom... Dad..." He stops. Does not finish.', '', [('K3a', 0.3), ('K3b', 1.6)]),
+  (2.6, 'Close on Kirito, low, long lens; slow push-in', '"Mom... Dad..." He stops. Does not finish.', '', [('K3', 0.3)]),
   (1.6, 'Close on Nalu\'s hand, long lens; static', 'He holds out a fish, without a word.', '', []),
   (3.4, 'Close on Nalu, warm lamp, long lens; static', 'He speaks softly.', '', [('L2', 0.2)]),
  ]),
@@ -143,7 +143,7 @@ SCENES = [
   (1.4, 'Medium, montage; quick drift', 'Toa points at a rock, then at a lamp.', '', []),
   (1.4, 'Close on Kirito, montage; static', 'He repeats it badly, too seriously.', '', []),
   (1.6, 'Wide, montage; static', 'Toa laughs so hard he falls backwards into the water.', 'Splash, laughter', []),
-  (4.2, 'Medium at water level, Toa in the water, normal lens; static', 'He laughs, splashes water at him.', '', [('T1a', 0.2), ('T1b', 3.6)]),
+  (4.2, 'Medium at water level, Toa in the water, normal lens; static', 'He laughs, splashes water at him.', '', [('T1', 0.2)]),
   (2.6, 'Top-down on the wet sand, long lens; static', 'Kirito\'s finger draws a sun, a car, an ice cream cone.', 'Finger on sand', []),
   (2.0, 'Close on Toa, low; slow push-in', 'He stares at the sun drawing for a long time.', '', [('M4a', 0.2)]),
   (1.4, 'Insert, long lens; static', 'His fingertip touches the drawn sun\'s rays.', '', [('M4b', 0.0)]),
@@ -232,9 +232,9 @@ def mmss(x): return f'{int(x // 60)}:{x % 60:05.2f}'
 
 if __name__ == '__main__':
     sheet, total = cue_sheet(); bad = []
-    for i in range(1, len(sheet)):                    # a line must not start before the previous one has ended
+    for i in range(1, len(sheet)):                    # a line must not start before the previous one has ended (clips carry ~0.05-0.1 s of silence at each end)
         p, c = sheet[i - 1], sheet[i]
-        if c[0] < p[0] + (p[4] - p[3]) + 0.15: bad.append(f'{c[1]} starts {p[0] + p[4] - p[3] - c[0]:.2f}s inside {p[1]}')
+        if c[0] < p[0] + (p[4] - p[3]): bad.append(f'{c[1]} starts {p[0] + p[4] - p[3] - c[0]:.2f}s inside {p[1]}')
     used = {c[1] for c in sheet}; bad += [f'unused cue {k}' for k in CUES if k not in used]
     if '--cues' in sys.argv:
         for t, cid, f, a, b, txt, sid in sheet: print(f'{mmss(t)}  {cid:5s} {f}.mp3 {a:.2f}-{b:.2f}  ({sid}) {txt}')
