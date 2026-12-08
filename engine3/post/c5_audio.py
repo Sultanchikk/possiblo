@@ -5,6 +5,8 @@
 # usage (from engine3/): python3 post/c5_audio.py
 import os, sys, glob, subprocess, numpy as np
 from scipy.signal import lfilter, butter, sosfilt
+from scipy.ndimage import maximum_filter1d
+import c5_music
 sys.path.insert(0, 'post'); import c5_timeline as TL
 OUT = 'out'; FPS = 30; SR = 44100; LIB = '../sfx_library'
 SH, TOTAL = TL.timeline(); DUR = TOTAL; L = int((DUR + 0.5) * SR); rng = np.random.default_rng(5)
@@ -157,7 +159,12 @@ depth = np.full(len(g), 14.0, np.float32); depth[int(T(7) * SR):int(T(13) * SR)]
 duck = 1 - (1 - 10 ** (-depth / 20)) * np.clip(g, 0, 1)
 SFX *= (duck * 0.7)[:, None]
 SFX.astype(np.float32).tofile(f'{OUT}/c5_sfx.f32')
-mix = SFX + VOX[:, None]
+MUS = c5_music.score(T, D, L, SR); MUS *= 0.1 / (rms(MUS[np.abs(MUS).max(1) > 1e-4]) + 1e-6)   # synthesised score, own stem
+gm = maximum_filter1d(on, int(0.8 * SR)); gm = lfilter([1 - np.exp(-1 / (0.12 * SR))], [1, -np.exp(-1 / (0.12 * SR))], gm)[:, None]   # hold across word gaps
+MUS = MUS * (1 - (1 - 10 ** (-24 / 20)) * np.clip(gm, 0, 1)) * 0.4                 # music ducks 24 dB under the voice
+a, b = int((T(53) - 0.8) * SR), int(T(54) * SR); MUS[a - int(0.4 * SR):a] *= np.linspace(1, 0, int(0.4 * SR))[:, None]; MUS[a:b] = 0   # the drop: silence before and during s53
+MUS.astype(np.float32).tofile(f'{OUT}/c5_mus.f32')
+mix = SFX + MUS + VOX[:, None]
 # fade out + simple lookahead peak limiter at -1 dBFS (no saturation on the voice)
 end = int(DUR * SR); fo = int(0.8 * SR); mix[end - fo:end] *= np.linspace(1, 0, fo)[:, None]; mix = mix[:end]
 pk = np.abs(mix).max(1); lim = 10 ** (-1 / 20); need = np.minimum(1, lim / np.maximum(pk, 1e-6))
