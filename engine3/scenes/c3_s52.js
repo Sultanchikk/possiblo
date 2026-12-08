@@ -10,6 +10,6 @@ export async function build(E) {
   return { frames: 78, update(f) {
     const g = SD.reveal(Math.min(1, f / 70)), tip = g.getWorldPosition(new THREE.Vector3());
     S.k.set(Object.assign({}, KIDP.sand, { spine: [0.45, 0, 0], shR: [-1.15 + 0.08 * Math.sin(f * 0.5), 0, -0.25 + 0.06 * Math.cos(f * 0.5)], elR: [-0.15, 0, 0] })); sitDown(S.k); S.k.setHand('R', { curl: [0, 1.3, 1.4, 1.4], thumb: 0.9 });
-    S.update(f, { k: { lookY: -0.8 } }); S.cam([BC.x + 0.5, 0.8, BC.z + 0.05], [BC.x - 0.08, 0, BC.z], 34, DC);
+    S.update(f, { k: { lookY: -0.8 } }); S.cam([BC.x + 0.18, 1.05, BC.z + 0.04], [BC.x + 0.02, 0, BC.z + 0.02], 34, DC);
   } };
 }

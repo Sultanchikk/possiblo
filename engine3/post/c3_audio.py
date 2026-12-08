@@ -136,16 +136,25 @@ put(mono(hp(lp(noise(span('s102', 's103'), 'white'), 1500), 250) * (0.5 + 0.5 * 
 S('rock/fs545562_kettlebell_concrete_drag_metal_rock_stone_earth.wav.ogg', T('s107', 30), 0.5, d=1.6, fo=0.4, lpf=3000)
 S('ship/fs452106_wood_creaks_deep_door_or_ship_hull_quicker2.flac.ogg', T('s108', 4), 0.45, peak=(0, 18), pre=0.1, d=1.2, hpf=600)
 
+# ---------- voice peak limiter (plosives like the "T" of "Ten meters" spike; tame them on the stem so the mix limiter never rides a line)
+def plimit(x, ceil, att=0.002, rel=0.06):
+    need = minimum_filter1d(np.minimum(1, ceil / np.maximum(np.abs(x), 1e-6)), int(att * SR) * 2 + 1)
+    gr = lfilter([1 - np.exp(-1 / (rel * SR))], [1, -np.exp(-1 / (rel * SR))], 1 - need); return x * (1 - np.maximum(1 - need, gr))
+VOX = plimit(VOX, np.percentile(np.abs(VOX[np.abs(VOX) > 0.02]), 99.9) * 0.8).astype(np.float32)
 # ---------- duck SFX under the voice (-18 dB), limiter, loudness
 e = np.abs(VOX); w = int(0.03 * SR); e = np.convolve(e, np.ones(w) / w, 'same'); on = (e > 0.015).astype(np.float32)
 a_rel = np.exp(-1 / (0.35 * SR)); g = lfilter([1 - a_rel], [1, -a_rel], on); g = np.maximum(g, np.convolve(on, np.ones(w) / w, 'same'))
 SFX *= ((1 - (1 - 10 ** (-18 / 20)) * np.clip(g, 0, 1)) * 0.6)[:, None]
-for c0, c1 in [(T('s13', 7), T('s13', 32))]: SFX[int(c0 * SR):int(c1 * SR)] *= 0.45          # short lines: an extra dip under them
+for c0, c1 in [(T('s13', 7), T('s13', 32))]: SFX[int(c0 * SR):int(c1 * SR)] *= 0.15          # short lines: an extra dip under them
 mix = SFX + VOX[:, None]; end = int(DUR * SR); fo = int(0.8 * SR); mix = mix[:end]; mix[-fo:] *= np.linspace(1, 0, fo)[:, None]
-pk = np.abs(mix).max(1); need = minimum_filter1d(np.minimum(1, 10 ** (-1 / 20) / np.maximum(pk, 1e-6)), int(0.01 * SR))
+def lufs(x):                                                                                  # integrated loudness (ffmpeg ebur128)
+    x.astype(np.float32).tofile('/tmp/c3_lufs.f32'); o = subprocess.run(['ffmpeg', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '/tmp/c3_lufs.f32', '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', o)[-1])
+mix *= 10 ** ((-16 - lufs(mix)) / 20)                                                         # one static gain to -16 LUFS: the level never rides inside a line
+pk = np.abs(mix).max(1); need = minimum_filter1d(np.minimum(1, 10 ** (-1.8 / 20) / np.maximum(pk, 1e-6)), int(0.01 * SR))
 gr = lfilter([1 - np.exp(-1 / (0.08 * SR))], [1, -np.exp(-1 / (0.08 * SR))], 1 - need); mix *= (1 - np.maximum(1 - need, gr))[:, None]
 os.makedirs(OUT, exist_ok=True); mix.astype(np.float32).tofile(f'{OUT}/c3_mix.f32'); VOX[:end].astype(np.float32).tofile(f'{OUT}/c3_vox.f32')
-subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', f'{OUT}/c3_mix.f32', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', str(SR), f'{OUT}/c3_mix.wav'], check=True)
+subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', f'{OUT}/c3_mix.f32', f'{OUT}/c3_mix.wav'], check=True)
 print(f'mix: {DUR:.1f} s -> {OUT}/c3_mix.wav; library samples used: {len(set(USED))}')
 if '--no-preview' in sys.argv: sys.exit()
 # ---------- preview: shots in order at 720p, black where a shot is missing, + the mix

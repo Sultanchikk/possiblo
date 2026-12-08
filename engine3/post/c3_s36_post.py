@@ -5,7 +5,7 @@ from c3_post import run
 rng = np.random.default_rng(36)
 def draw(img, f):
     g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY).astype(np.float32)
-    g = cv2.GaussianBlur(g, (0, 0), 1.6) * 0.9 + 18; g += rng.normal(0, 14, g.shape).astype(np.float32)
+    g = cv2.GaussianBlur(g, (0, 0), 1.6) * 0.9 + 18; n = rng.normal(0, 9, (g.shape[0] // 3, g.shape[1] // 3)).astype(np.float32); g += cv2.resize(n, (g.shape[1], g.shape[0]), interpolation=cv2.INTER_LINEAR)   # coarse grain: reads as video noise, encodes small
     g[::4] *= 0.72                                                                                       # scanlines
     h, w = g.shape; yy, xx = np.mgrid[0:h, 0:w]; v = 1 - 0.55 * (((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2); g *= np.clip(v, 0.2, 1)
     out = np.stack([g * 0.78, g * 0.95, g * 0.8], 2); img[:] = np.clip(out, 0, 255).astype(np.uint8)

@@ -9,7 +9,7 @@ export function strokes() {
   return S;
 }
 export function sandDrawing(scene, c, scale = 1) {
-  const grp = new THREE.Group(); grp.position.set(c[0], c[1] + 0.004, c[2]); scene.add(grp);
+  const grp = new THREE.Group(); grp.position.set(c[0], c[1] + 0.03, c[2]); scene.add(grp);
   const dark = K.toon('#2a1e15', '#1a120c'), lip = K.toon('#6a553f', '#4a3a2a'); const segs = [];
   for (const st of strokes()) for (let i = 1; i < st.length; i++) {
     const a = st[i - 1], b = st[i], dx = (b[0] - a[0]) * scale, dz = (b[1] - a[1]) * scale, L = Math.hypot(dx, dz);
