@@ -42,7 +42,7 @@ export const RIDE = { spine: [0.2, 0, 0], chest: [0.1, 0, 0], neck: [-0.25, 0, 0
   hipL: [-1.45, 0, -0.75], hipR: [-1.45, 0, 0.75], knL: [0.9, 0, 0], knR: [0.9, 0, 0], anL: [0.3, 0, 0], anR: [0.3, 0, 0] };
 const PV = new THREE.Vector3();
 export function rider(E) { const p = tribe4(E.scene, 'pipi'); p.root.scale.setScalar(0.78); p.curl('L', 0.8); p.curl('R', 0.8);
-  return { p, on(A, t, scream = 1) { const R = A.S.root; R.updateMatrixWorld(true); PV.set(0.27 * 18, 0.104 * 18, 0); R.localToWorld(PV);
+  return { p, on(A, t, scream = 1) { const R = A.S.root; R.updateMatrixWorld(true); PV.set(0.27 * 18, 0.099 * 18, 0); R.localToWorld(PV);
     p.set(Object.assign({}, RIDE, { shL: [-1.6 + 0.4 * Math.sin(t * 9), 0, -0.6], head: [-0.25, 0.2 * Math.sin(t * 2), 0] })); p.root.position.copy(PV); p.root.quaternion.copy(R.quaternion); p.root.rotateY(Math.PI / 2);   // rig faces +z; shark nose +x
     p.face({ open: scream * (0.6 + 0.4 * Math.abs(Math.sin(t * 7))), smile: 1, brow: -0.3, look: [0, 0.2] }); } };
 }

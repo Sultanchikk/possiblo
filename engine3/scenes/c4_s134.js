@@ -8,4 +8,4 @@ export async function build(E) { const { camera, scene } = E; const B = bottom(E
     k.root.updateMatrixWorld(true); k.J.elR.getWorldPosition(EL); k.J.wrR.getWorldPosition(WR); EL.add(WR).multiplyScalar(0.5);
     const fy = f < CATCH ? (1 - f / CATCH) * 2.2 : 0; p.set({ hipL: [-1.3, 0, -0.1], hipR: [-1.3, 0, 0.1], knL: [1.2, 0, 0], knR: [1.2, 0, 0], shL: [-2.8 * (f > CATCH + 6 ? 0.8 : 0.2), 0, -0.4], shR: [-0.6, 0, 0.6], elR: [-1.4, 0, 0], spine: [0.2, 0, 0] });
     p.root.position.set(EL.x, EL.y - 0.3 + fy, EL.z); p.root.rotation.set(0, 0.6 - Math.PI / 2, 0); p.face({ open: f > CATCH + 4 ? 0.5 : 0, smile: 1, brow: -0.2, look: [0.3, 0.3], tense: f < CATCH ? 1 : 0 });
-    k.head.getWorldPosition(H); camera.fov = FOV(35); camera.position.set(H.x + 1.8, H.y - 0.2, H.z + 2.6); camera.lookAt(H.x + 0.1, H.y - 0.45, H.z); camera.updateMatrixWorld(); } }; }
+    k.head.getWorldPosition(H); camera.fov = FOV(35); camera.position.set(H.x - 1.2, H.y - 0.3, H.z + 2.6); camera.lookAt(H.x + 0.1, H.y - 0.45, H.z); camera.updateMatrixWorld(); } }; }
