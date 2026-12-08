@@ -1,9 +1,23 @@
 // c3 s83 (1.9 s): insert on his empty hand lying on the rock, long lens, static. It does not move. M13b "And now you couldn't save Toa."
 import * as K from '/core/kit.js'; import { outSet, onShelf, SHELF, KSIT, KHUG, X, Y, Z } from '/scenes/lib/c3/outside.js'; const { THREE } = K;
 export async function build(E) {
-  const S = outSet(E, { toa: false, bubbles: 10 });
+  const S = outSet(E, { toa: false, bubbles: 10 }); S.tick(0, { grey: 1 });
+  // the right arm has fallen limp beside him: search a pose that lays the wrist on the rock just outside the hip, elbow low
+  onShelf(S, KHUG); const k = S.k, v = new THREE.Vector3(), w = new THREE.Vector3(), e = new THREE.Vector3();
+  const hip = k.J.hips.getWorldPosition(new THREE.Vector3()), out = k.J.shR.getWorldPosition(new THREE.Vector3()).sub(k.J.shL.getWorldPosition(v)).setY(0).normalize();
+  const tgt = hip.clone().addScaledVector(out, 0.22); tgt.y = SHELF[1] + 0.05;
+  let best = null, bc = 1e9;
+  for (let x = -1.6; x <= 1.2; x += 0.1) for (let z = -0.4; z <= 1.6; z += 0.1) for (let el = -1.2; el <= 0.01; el += 0.2) {
+    const P = Object.assign({}, KHUG, { spine: [0.3, 0, -0.7], shR: [x, 0, z], elR: [el, 0, 0], wrR: [0, 0, 0] }); k.set(P); k.root.updateMatrixWorld(true); k.J.wrR.getWorldPosition(w); k.J.elR.getWorldPosition(e);
+    const c = w.distanceTo(tgt) + 0.5 * Math.max(0, e.y - w.y - 0.25); if (c < bc) { bc = c; best = P; } }
+  // bend the wrist so the rigid hand lies flat on the rock (hand centre just above the stone, level with the wrist)
+  k.setHand('R', { curl: [0.35, 0.4, 0.45, 0.5], thumb: 0.25 }); let bw = [0, 0, 0], bh = 1e9;
+  for (let a = -1.5; a <= 1.51; a += 0.1) for (let b = -1.5; b <= 1.51; b += 0.1) { k.set(Object.assign({}, best, { wrR: [a, 0, b] })); k.root.updateMatrixWorld(true);
+    const hc = new THREE.Box3().setFromObject(k.handR).getCenter(v), lo = new THREE.Box3().setFromObject(k.handR).min.y; k.J.wrR.getWorldPosition(w);
+    const c = Math.abs(lo - SHELF[1] - 0.005) * 3 + Math.abs(hc.y - w.y) + 0.3 * Math.max(0, -(hc.clone().sub(w).dot(out))); if (c < bh) { bh = c; bw = [a, 0, b]; } }
+  best.wrR = bw;
   return { frames: 57, update(f) { const t = f / 30;
-    S.tick(t, { grey: 1 }); const P = onShelf(S, Object.assign({}, KHUG, { shR: [-0.2, 0, 0.6], elR: [-0.1, 0, 0] })); S.k.setHand('R', { curl: [0.5, 0.55, 0.6, 0.65], thumb: 0.3 });
-    const h = P.hand; S.cam([h.x + 0.35, h.y + 0.1, h.z + 0.7], [h.x, h.y - 0.02, h.z], 18);
+    S.tick(t, { grey: 1 }); const P = onShelf(S, best); S.k.setHand('R', { curl: [0.35, 0.4, 0.45, 0.5], thumb: 0.25 });
+    const h = P.hand; S.cam([h.x + out.x * 0.55 - out.z * 0.35, h.y + 0.35, h.z + out.z * 0.55 + out.x * 0.35], [h.x, h.y - 0.02, h.z], 22);
   } };
 }

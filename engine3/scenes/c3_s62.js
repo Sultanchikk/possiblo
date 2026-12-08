@@ -5,7 +5,7 @@ export async function build(E) {
   const S = outSet(E, { bubbles: 160 });
   return { frames: 72, update(f) { const t = f / 30, a = t / 2.4;
     S.tick(t); const tx = WX + 1.2 + 2.6 * a; const kick = Math.sin(t * 9);
-    S.swim(S.t, [tx, Y + 0.2, Z + 0.1], -Math.PI / 2, Object.assign({}, POSES.swim, { shR: [0.5, 0, -0.25], elR: [-0.1, 0, 0], knL: [0.3 + 0.4 * kick, 0, 0], knR: [0.3 - 0.4 * kick, 0, 0] }), 0.1);
+    S.swim(S.t, [tx, Y + 0.2, Z + 0.1], -Math.PI / 2, Object.assign({}, POSES.swim, { shR: [1.15, 0, -0.9], elR: [-0.1, 0, 0], knL: [0.3 + 0.4 * kick, 0, 0], knR: [0.3 - 0.4 * kick, 0, 0] }), 0.1);
     E.scene.updateMatrixWorld(true); const h = S.t.J.wrR.getWorldPosition(new THREE.Vector3());
     S.swim(S.k, [h.x - 0.72, h.y - 0.05, h.z - 0.05], -Math.PI / 2, Object.assign({}, KSWIM, { shR: [-2.6, 0, 0.1], shL: [-0.4, 0, -0.4], knL: [0.5 + 0.2 * Math.sin(t * 4), 0, 0], knR: [0.4, 0, 0] }), -0.15);
     E.scene.updateMatrixWorld(true); const kw = S.k.J.wrR.getWorldPosition(new THREE.Vector3()); S.k.root.position.add(h.clone().sub(kw).add(new THREE.Vector3(-0.04, 0, 0))); S.k.face && S.k.face({ open: 0.9, wide: 0.5 }); S.t.face({ smile: 0.9, open: 0.4 });

@@ -4,6 +4,6 @@ import * as K from '/core/kit.js'; import { caveSet, SPOTS, POOL, WATER_Y, POSES
 export async function build(E) {
   const S = caveSet(E, 's32', { kid: 'wall', nalu: 'sit' }); E.scene.updateMatrixWorld(true); const H = S.head(S.n, 0.08);
   return { frames: 78, update(f) {
-    S.update(f, { n: { look: [-0.2, -0.15], smile: 0.15 } }); S.cam([H.x - 2.4, H.y + 0.02, H.z - 0.9], [H.x, H.y, H.z], 13, [H.x - 0.5, 0.5, H.z]);
+    S.update(f, { n: { look: [-0.2, -0.15], smile: 0.15 } }); S.cam([H.x - 1.25, H.y + 0.03, H.z - 0.32], [H.x, H.y - 0.01, H.z], 13, [H.x - 0.1, H.y, H.z]);
   } };
 }
