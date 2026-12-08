@@ -20,7 +20,7 @@ export function tone(E, u) {
 }
 export function setup(E) {
   const { G, INK, RAIN, GLOW } = E; RAIN.on = false;
-  G.uSunL.value.set(0.15, 1, 0.2).normalize(); G.uSunI.value = 0.75; G.uAmb.value = 0.0; G.uNPL.value = 0;
+  G.uSunL.value.set(0.35, 0.8, 0.5).normalize(); G.uSunI.value = 0.8; G.uAmb.value = 0.0; G.uNPL.value = 0;
   Object.assign(INK, { col: K.hex('#000204'), far: K.hex('#0a1a24'), near: 12, farD: 60, width: 1.3 });
   Object.assign(GLOW, { thresh: 0.55, amount: 0.5, radius: 1.2, tint: K.hex('#9fe0ff') });
   tone(E, 0);
@@ -46,14 +46,22 @@ export function mats() {
 /** ledge: a slab sticking out of the trench wall at the cave mouth. Kirito stands at (0, 0, 0) on its top; the cave opens behind (-z).
  *  returns {crack(origin [x,z], dir [x,z], len, prog)} */
 export function ledge(scene, M) {
-  const top = new THREE.BoxGeometry(5, 1.2, 4, 40, 6, 32); top.translate(0, -0.6, 0.6); const m = K.tagMesh(new THREE.Mesh(top, M.ledge)); scene.add(m);
+  const top = rock(2.8, 1.4, 2.3, 7, 0.0); top.translate(0, 0, 0.5); const m = K.tagMesh(new THREE.Mesh(top, M.ledge)); scene.add(m);
   // wall above and below, cave mouth as a dark arch with warm lamp glow deep inside
-  const w = new THREE.PlaneGeometry(80, 120, 120, 160); const wall = K.tagMesh(new THREE.Mesh(w, M.wall)); wall.position.set(0, 20, -1.6); scene.add(wall);
+  const w = new THREE.PlaneGeometry(80, 400, 120, 400); const wall = K.tagMesh(new THREE.Mesh(w, M.wall)); wall.position.set(0, 190, -1.6); scene.add(wall);
   const arch = new THREE.CircleGeometry(2.0, 32); const a = K.tagMesh(new THREE.Mesh(arch, K.flat('#030507'))); a.position.set(0.3, 1.5, -1.55); a.scale.set(1, 1.2, 1); scene.add(a);
   const g = K.tagMesh(new THREE.Mesh(new THREE.CircleGeometry(0.35, 20), M.caveGlow)); g.position.set(0.6, 0.9, -1.54); g.scale.set(1.2, 0.7, 1); scene.add(g);
-  const drop = new THREE.BoxGeometry(5, 30, 3, 10, 40, 6); drop.translate(0, -16, -0.6); const d = K.tagMesh(new THREE.Mesh(drop, M.wall)); scene.add(d);
+  const drop = rock(3.2, 30, 2.2, 9, null); drop.translate(0, -30.8, -0.9); const d = K.tagMesh(new THREE.Mesh(drop, M.wall)); scene.add(d);
   const U = M.ledge.uniforms;
   return { mesh: m, glow: g, crack(o, dir, len, prog) { U.uC0.value.set(o[0], 0, o[1]); U.uCD.value.set(dir[0], dir[1]); U.uCL.value = len; U.uCP.value = prog; } };
+}
+/** irregular rock: ellipsoid (rx, ry, rz) with value noise, top flattened at y = flat (null: no flattening) */
+export function rock(rx, ry, rz, seed = 1, flat = 0) {
+  const g = new THREE.SphereGeometry(1, 72, 48), p = g.attributes.position, r = K.rnd(seed); const ph = Array.from({ length: 9 }, () => r() * 6.28);
+  const n = (x, y, z) => Math.sin(x * 2.1 + ph[0]) * Math.sin(y * 1.7 + ph[1]) * Math.sin(z * 2.3 + ph[2]) * 0.5 + Math.sin(x * 5.3 + ph[3]) * Math.sin(z * 4.7 + ph[4]) * 0.2 + Math.sin(y * 6.1 + ph[5] + x * 3) * 0.12 + Math.sin(x * 13 + z * 11 + ph[6]) * 0.05;
+  for (let i = 0; i < p.count; i++) { let x = p.getX(i), y = p.getY(i), z = p.getZ(i); const k = 1 + 0.35 * n(x, y, z); x *= rx * k; y *= ry * k; z *= rz * k;
+    if (flat !== null && y > flat) y = flat + (y - flat) * 0.02; p.setXYZ(i, x, y, z); }
+  g.computeVertexNormals(); return g;
 }
 /** silt + bio specks around a centre; call update(t, centre, drift) */
 export function motes(E, n = 600, R = 6, seed = 61) {
