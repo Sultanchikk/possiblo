@@ -64,12 +64,12 @@ export function drawFeed(g, w, h, t, { depth = 8000, label = 'HELIX DRONE 7  // 
 /** close-up forearm + hand for inserts (rigid, posed by hand). a: the adult (for skin and sleeve colours). returns {grp, hand}
  *  The group's origin is the wrist; fingers point along -z, the palm faces down (-y). The sleeve runs back towards +z. */
 import { hand as mkHand } from '/scenes/lib/c2/body.js';
-export function insertArm(parent, a, { s = 1, curl = [0.25, 0.35, 0.45, 0.5], thumb = 0.3, sleeve = 0.32, spread = 0.1 } = {}) {
+export function insertArm(parent, a, { s = 1, curl = [0.25, 0.35, 0.45, 0.5], thumb = 0.3, sleeve = 0.32, spread = 0.1, bare = 0.2 } = {}) {   // bare: length of bare forearm before the cuff
   const grp = new THREE.Group(); parent.add(grp);
   const h = mkHand(a.skinM, { s, sc: 1.0, curl, thumb, spread }); const hg = new THREE.Group(); hg.add(h); hg.rotation.x = Math.PI / 2; grp.add(hg);
   const P = a.c.pal; const sm = K.toon(P.top[0], P.top[1], { mid: P.top[0] }), skin = a.skinM;
-  const fa = K.tagMesh(new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.04, 0.2, 16), skin)); fa.rotation.x = Math.PI / 2; fa.position.z = 0.1; grp.add(fa);
-  const sl = K.tagMesh(new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.055, sleeve, 18), sm)); sl.rotation.x = Math.PI / 2; sl.position.z = 0.17 + sleeve / 2; grp.add(sl);
-  const cf = K.tagMesh(new THREE.Mesh(new THREE.TorusGeometry(0.046, 0.008, 8, 20), sm)); cf.position.z = 0.17; grp.add(cf);
+  const fa = K.tagMesh(new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03 + 0.05 * bare, bare, 16), skin)); fa.rotation.x = Math.PI / 2; fa.position.z = bare / 2; grp.add(fa); const c0 = bare - 0.03;
+  const sl = K.tagMesh(new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.055, sleeve, 18), sm)); sl.rotation.x = Math.PI / 2; sl.position.z = c0 + sleeve / 2; grp.add(sl);
+  const cf = K.tagMesh(new THREE.Mesh(new THREE.TorusGeometry(0.046, 0.008, 8, 20), sm)); cf.position.z = c0; grp.add(cf);
   return { grp, hand: hg };
 }

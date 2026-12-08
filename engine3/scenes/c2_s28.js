@@ -5,8 +5,8 @@ export async function build(E) {
   pose(S.mom, ADULT_POSES.stand); S.mom.ground(0); for (const a of [S.mom, S.ceo]) { a.H.L.visible = false; a.H.R.visible = false; } S.badgeM.visible = false;
   const ry = S.mom.root.rotation.y, B = new THREE.Group(); scene.add(B); B.rotation.y = ry; B.position.set(MOM_AT[0], 1.0, MOM_AT[2]).add(V3([Math.sin(ry), 0, Math.cos(ry)]).multiplyScalar(0.32));
   const NST = 16, stages = Array.from({ length: NST }, (_, i) => 0.05 + 0.95 * i / (NST - 1)).map(c =>   // 16 curl stages: one per ~2 frames, reads as a smooth close
-    { const a = insertArm(B, S.mom, { curl: [c, c * 1.1, c * 1.2, c * 1.25], thumb: 0.2 + c * 0.6, sleeve: 0.3, spread: 0.02 }); a.grp.rotation.set(0, Math.PI, Math.PI); a.grp.position.set(0, 0, -0.04); return a.grp; });
-  const his = insertArm(B, S.ceo, { curl: [0.25, 0.3, 0.35, 0.4], thumb: 0.3, sleeve: 0.35, spread: 0.02 }); his.grp.rotation.set(0, Math.PI / 2, 0.15);
+    { const a = insertArm(B, S.mom, { curl: [c, c * 1.1, c * 1.2, c * 1.25], thumb: 0.2 + c * 0.6, sleeve: 0.42, spread: 0.02, bare: 0.075 }); a.grp.rotation.set(0, Math.PI, Math.PI); a.grp.position.set(0, 0, -0.04); return a.grp; });
+  const his = insertArm(B, S.ceo, { curl: [0.25, 0.3, 0.35, 0.4], thumb: 0.3, sleeve: 0.45, spread: 0.02, bare: 0.08 }); his.grp.rotation.set(0, Math.PI / 2, 0.15);
   const card = badgeCard(B); card.children[card.children.length - 1].visible = false;   // no lanyard in this close-up
   matte(E, [B]);
   return { frames: 72, update(f) { const t = f / 30; G.uTime.value = t; S.R.update(t + 71.2);
