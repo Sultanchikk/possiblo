@@ -1,5 +1,5 @@
 // Chunk 4 level-1 ending (s27–s29): the kid stands wobbling near the shelf's back edge; Nalu faces him with the drop behind.
-import * as K from '/core/kit.js'; import { riseWorld } from '/scenes/lib/c4/rise1.js'; import { tribesman } from '/scenes/lib/stubs/tribe.js';   // PLACEHOLDER: switch to /scenes/lib/tribe.js
+import * as K from '/core/kit.js'; import { riseWorld } from '/scenes/lib/c4/rise1.js'; import { tribe4 as tribesman } from '/scenes/lib/c4/cast4.js';
 import { NALU } from '/scenes/lib/c4/nalu1.js'; import { lip } from '/scenes/lib/c4/lips4.js'; const { THREE } = K;
 export const KID = new THREE.Vector3(-0.6, 0, -3.3), NAL = new THREE.Vector3(0.75, 0, -4.15);
 export function edgeScene(E) {

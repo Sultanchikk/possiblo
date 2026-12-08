@@ -1,5 +1,5 @@
 // Chunk 4: Nalu on the level-1 shelf next to the prone kid (dialogue coverage s09–s11).
-import * as K from '/core/kit.js'; import { shelfWorld } from '/scenes/lib/c4/shelf1.js'; import { tribesman } from '/scenes/lib/stubs/tribe.js';   // PLACEHOLDER: switch to /scenes/lib/tribe.js
+import * as K from '/core/kit.js'; import { shelfWorld } from '/scenes/lib/c4/shelf1.js'; import { tribe4 as tribesman } from '/scenes/lib/c4/cast4.js';
 import { POSES } from '/scenes/lib/kirito.js'; import { blendPose } from '/scenes/lib/c4/hero4.js'; import { lip } from '/scenes/lib/c4/lips4.js'; const { THREE } = K;
 export const NALU = {
   folded: { spine: [0.02, 0, 0], chest: [-0.05, 0, 0], neck: [0.25, 0, 0], head: [0.25, 0, 0],

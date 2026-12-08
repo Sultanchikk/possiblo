@@ -1,10 +1,15 @@
 // Chunk 4 hero helpers: Kirito per age, and the poses this chunk repeats (prone landing, push-up, stand).
 // Owner: c4.
 import * as K from '/core/kit.js'; import { kirito } from '/scenes/lib/kirito.js'; const { THREE } = K;
-import { kiritoKid } from '/scenes/lib/stubs/kirito_kid.js';   // PLACEHOLDER: switch to /scenes/lib/kirito_kid.js
+import { kiritoKid } from '/scenes/lib/kirito_kid.js';
 
-// Kirito age 10-15: comes from the kirito_kid asset (stub until c2 delivers, see the import above)
-export function kidKirito(scene) { const k = kiritoKid(scene); k.age = 'kid'; return k; }
+// Kirito age 10-15: the kirito_kid asset (outfit 'day'). Adapter for chunk-4 code written against the adult API:
+// face({open}) means the MOUTH here (adult convention) -> kid {mouth}; eyes via {eyes}; meshes[0] is the ball head.
+export function kidKirito(scene) {
+  const k = kiritoKid(scene, { outfit: 'day' }); const f0 = k.face;
+  k.face = (E = {}) => f0({ mouth: E.open ?? 0, open: E.eyes ?? 1, blink: E.blink ?? 0, wide: E.wide ?? 0, sad: E.sad ?? 0, lookX: E.lookX ?? 0, lookY: E.lookY ?? 0 });
+  const ms = []; k.root.traverse(o => { if (o.isMesh && o !== k.head) ms.push(o); }); k.meshes = [k.head, ...ms];
+  k.face({}); k.age = 'kid'; return k; }
 export function adultKirito(scene) { const k = kirito(scene); k.face({ brow: 0.0 }); k.age = 'adult'; return k; }
 
 const box3 = new THREE.Box3(), tmp = new THREE.Box3();
