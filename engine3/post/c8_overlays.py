@@ -37,3 +37,12 @@ def s17(im, f, T, n):   # chalk price tags: COFFEE $4  >  1 HLX SHARE $3 (right 
     if q > 0:
         C.text(im, '>', (int(x0 + 150), int(y0 + 210)), 90, prog=min(1, q * 2))
         C.text(im, '1 HLX SHARE  $3', (int(x0 - 10), int(y0 + 330)), 52, prog=min(1, max(0, q * 1.5 - 0.2)))
+
+def s19(im, f, T, n):   # "300 YEARS" written, crossed out, then "A FEW MONTHS"
+    x, y = T['head'][f]; C = Chalk(51 + f // 3); x0, y0 = max(40, x - 470), y - 60
+    p = (f - 2) / 14
+    if p > 0: C.text(im, '300 YEARS', (int(x0), int(y0)), 76, prog=min(1, p))
+    q = (f - 22) / 8
+    if q > 0: C.lines(im, [[(x0 - 15, y0 - 20), (x0 + 380, y0 - 45)], [(x0 - 10, y0 - 50), (x0 + 385, y0 - 10)]], prog=min(1, q), width=7)
+    r = (f - 32) / 16
+    if r > 0: C.text(im, 'A FEW MONTHS', (int(x0 - 20), int(y0 + 110)), 70, prog=min(1, r))
