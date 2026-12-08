@@ -4,7 +4,7 @@
 //   Desk lamp, report, pill organizer at the head; his father's photo on the wall z = +4 near x = 3.2.
 import * as K from '/core/kit.js'; import { screen } from '/scenes/lib/human.js'; const { THREE } = K;
 const mesh = (geo, mat, parent, pos, rot, scl) => { const m = K.tagMesh(new THREE.Mesh(geo, mat)); if (pos) m.position.set(...pos); if (rot) m.rotation.set(...rot); if (scl) m.scale.set(...scl); parent.add(m); return m; };
-export const BR = { head: [3.6, 0, 0], lamp: [3.0, 0.78, -0.45], door: [-6, 0, 0], photo: [3.2, 1.55, 3.95], pills: [3.05, 0.765, 0.35], report: [2.95, 0.765, -0.05] };
+export const BR = { head: [3.62, 0, 0], lamp: [2.72, 0.765, -0.52], door: [-6, 0, 0], photo: [3.75, 1.55, 3.95], pills: [2.9, 0.765, 0.5], report: [2.98, 0.765, -0.02] };
 
 function drawCity(g, w, h, t) {
   const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#05070f'); gr.addColorStop(0.55, '#121a33'); gr.addColorStop(1, '#2a2a40'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
@@ -31,7 +31,7 @@ function drawPhoto(g, w, h) {   // his father, a stern old man in an old photo, 
 export function boardroom(E) {
   const { scene, G, SKY, INK, GLOW, RAIN } = E; RAIN.on = false; const grp = new THREE.Group(); scene.add(grp);
   Object.assign(SKY, { under: true, top: K.hex('#0a0d18'), deep: K.hex('#0a0d18'), hor: K.hex('#0a0d18'), glowA: 0, cover: 0 });
-  G.uSunL.value.set(-0.3, 0.45, -0.85).normalize(); G.uSunI.value = 0.55; G.uAmb.value = 0.02; G.uFogMax.value = 0;
+  G.uSunL.value.set(-0.3, 0.45, -0.85).normalize(); G.uSunI.value = 0.6; G.uAmb.value = 0.06; G.uFogMax.value = 0;
   Object.assign(INK, { col: K.hex('#06070c'), far: K.hex('#06070c'), near: 3, farD: 30, width: 1.9 }); GLOW.amount = 0.55; GLOW.thresh = 0.82; GLOW.tint = K.hex('#ffd9a0');
   const M = { floor: K.toon('#2a2e3a', '#0c0e14', { mid: '#1a1d26', post: `{ vec3 V = normalize(cameraPosition - vWPos); vec3 Rf = reflect(-V, N); float c = sin(vWPos.x * 2.0) * 0.5 + 0.5; if (Rf.z < -0.6) col = mix(col, vec3(0.25, 0.28, 0.4), 0.25 * c); }` }),
     wall: K.toon('#3a3e4a', '#14161e', { mid: '#262a34' }), table: K.toon('#1a1414', '#060404', { mid: '#100c0c', post: `{ vec3 V = normalize(cameraPosition - vWPos); float sp = pow(max(dot(reflect(-uSunL, N), V), 0.0), 20.0); col += vec3(0.35, 0.38, 0.5) * sp; }` }),
@@ -54,7 +54,7 @@ export function boardroom(E) {
   mesh(new THREE.BoxGeometry(6.4, 0.07, 1.5), M.table, grp, [0, 0.73, 0]); for (const x of [-2.5, 0, 2.5]) mesh(new THREE.BoxGeometry(0.3, 0.7, 0.8), M.chair, grp, [x, 0.35, 0]);
   const chair = (x, z, ry) => { const c = new THREE.Group(); c.position.set(x, 0, z); c.rotation.y = ry; grp.add(c); mesh(new THREE.BoxGeometry(0.5, 0.08, 0.5), M.chair, c, [0, 0.48, 0]); mesh(new THREE.BoxGeometry(0.5, 0.7, 0.07), M.chair, c, [0, 0.9, -0.25]); mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.45), M.steel, c, [0, 0.23, 0]); mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.03, 10), M.steel, c, [0, 0.02, 0]); return c; };
   for (let x = -2.6; x <= 2.6; x += 1.3) { chair(x, -1.1, 0); chair(x, 1.1, Math.PI); }
-  const headChair = chair(4.1, 0, -Math.PI / 2); headChair.scale.set(1.1, 1.25, 1.1);
+  const headChair = chair(BR.head[0] + 0.05, 0, -Math.PI / 2); headChair.scale.set(1.1, 1.08, 1.1);
   // desk lamp, report, pill organizer, water glass
   const lamp = new THREE.Group(); lamp.position.set(...BR.lamp); grp.add(lamp); mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.03, 16), M.lampM, lamp, [0, 0.015, 0]);
   mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.42), M.lampM, lamp, [0, 0.22, 0]); mesh(new THREE.ConeGeometry(0.14, 0.16, 18, 1, true), Object.assign(M.lampM, { side: THREE.DoubleSide }), lamp, [0.02, 0.44, 0.05], [0.3, 0, 0]); mesh(new THREE.SphereGeometry(0.04, 10, 8), M.lampG, lamp, [0.02, 0.4, 0.06]);
@@ -64,11 +64,17 @@ export function boardroom(E) {
     g.fillStyle = '#333'; g.font = '14px sans-serif'; g.fillText('SUBJECT: TRENCH POPULATION', 20, 80); g.fillText('CELL SENESCENCE: NEGLIGIBLE', 20, 104); for (let i = 0; i < 12; i++) g.fillRect(20, 130 + i * 18, 150 + (i * 37 % 100), 6);
     g.strokeStyle = '#c03030'; g.lineWidth = 3; g.strokeRect(180, 300, 100, 70); g.fillStyle = '#c03030'; g.font = 'bold 22px sans-serif'; g.fillText('280 Y', 195, 345); }
   const ptex = new THREE.CanvasTexture(pc); ptex.colorSpace = THREE.SRGBColorSpace; const pm = K.toon('#000', '#000', { uniforms: { uT: { value: ptex } }, decl: 'uniform sampler2D uT;', post: 'col = texture(uT, vUv).rgb * (0.4 + 0.6 * max(dot(N, uSunL), 0.3));', side: THREE.DoubleSide });
-  const pg = mesh(new THREE.PlaneGeometry(0.29, 0.39), pm, page, [0.145, 0, 0], [-Math.PI / 2, 0, 0]);
+  pm.side = THREE.FrontSide; const pg = mesh(new THREE.PlaneGeometry(0.29, 0.39), pm, page, [0.145, 0, 0], [-Math.PI / 2, 0, 0]);
+  const p2 = document.createElement('canvas'); p2.width = 300; p2.height = 400; { const g = p2.getContext('2d'); g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, 300, 400); g.fillStyle = '#333'; g.font = 'bold 16px sans-serif'; g.fillText('BLOOD PANEL  /  SAMPLE 7', 20, 40);
+    g.strokeStyle = '#1f5f8a'; g.lineWidth = 3; g.beginPath(); for (let i = 0; i <= 30; i++) { const x = 30 + i * 8, y = 200 - 90 * Math.exp(-i / 25) + Math.sin(i) * 4; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.strokeStyle = '#999'; g.lineWidth = 1; g.strokeRect(30, 80, 240, 150);
+    g.fillStyle = '#333'; for (let i = 0; i < 7; i++) g.fillRect(20, 260 + i * 18, 120 + (i * 53 % 130), 6); }
+  const t2 = new THREE.CanvasTexture(p2); t2.colorSpace = THREE.SRGBColorSpace; const pm2 = K.toon('#000', '#000', { uniforms: { uT: { value: t2 } }, decl: 'uniform sampler2D uT;', post: 'col = texture(uT, vUv).rgb * (0.4 + 0.6 * max(dot(N, uSunL), 0.3));' });
+  mesh(new THREE.PlaneGeometry(0.29, 0.39), pm2, page, [0.145, -0.0005, 0], [Math.PI / 2, 0, Math.PI], [-1, 1, 1]);      // back of the turning page (reads correctly once turned)
+  mesh(new THREE.PlaneGeometry(0.29, 0.39), pm2, report, [0, 0.0205, 0], [-Math.PI / 2, 0, 0]);                          // the page underneath
   const pills = new THREE.Group(); pills.position.set(...BR.pills); pills.rotation.y = -Math.PI / 2; grp.add(pills);
   mesh(new THREE.BoxGeometry(0.28, 0.03, 0.07), K.toon('#e8eef4', '#8a92a0'), pills, [0, 0.015, 0]); const pcol = ['#e85a5a', '#f0d050', '#5ab0e8', '#f0f0f0'];
   for (let d = 0; d < 7; d++) { mesh(new THREE.BoxGeometry(0.036, 0.006, 0.06), K.toon('#cfe4f4', '#6a8aa4'), pills, [-0.12 + d * 0.04, 0.034, 0]); for (let k = 0; k < 3; k++) mesh(new THREE.SphereGeometry(0.007, 8, 6), K.toon(pcol[(d + k) % 4], '#555'), pills, [-0.128 + d * 0.04 + (k % 2) * 0.012, 0.038, -0.015 + k * 0.014], null, [1, 0.6, 1.4]); }
-  mesh(new THREE.CylinderGeometry(0.035, 0.03, 0.12, 16), K.toon('#cfe4ee', '#6a8a9a'), grp, [3.15, 0.83, -0.55]);
+  mesh(new THREE.CylinderGeometry(0.035, 0.03, 0.12, 16), K.toon('#cfe4ee', '#6a8a9a'), grp, [2.85, 0.83, -0.25]);
   // the photo of his father on the front wall
   const ph = screen(400, 520, drawPhoto); ph.update(); const phm = K.toon('#000', '#000', { uniforms: { uScr: { value: ph.tex } }, decl: 'uniform sampler2D uScr;', post: 'col = texture(uScr, vUv).rgb * 0.8;' });
   mesh(new THREE.BoxGeometry(0.62, 0.78, 0.04), K.toon('#2a1e14', '#0a0604'), grp, [BR.photo[0], BR.photo[1], BR.photo[2]]); mesh(new THREE.PlaneGeometry(0.5, 0.66), phm, grp, [BR.photo[0], BR.photo[1], BR.photo[2] - 0.025], [0, Math.PI, 0]);
@@ -76,4 +82,19 @@ export function boardroom(E) {
   return { grp, M, city, page, report, pills, lamp, lampW, headChair, update(t) { city.update(t);
     G.uNPL.value = 2; G.uPL.value[0].copy(lampW); G.uPLc.value[0].set(1.0, 0.8, 0.5); G.uPLr.value[0] = 2.6;
     G.uPL.value[1].set(-6.4, 1.6, 0); G.uPLc.value[1].set(0.8, 0.85, 1.0); G.uPLr.value[1] = 2.2; } };
+}
+
+/** the full boardroom setup: room + the CEO seated at the head + (optionally) Mom and Dad standing in the doorway.
+ *  returns {R (room), ceo, mom, dad, badgeM (Mom's badge group)} */
+import { adult, ADULT_POSES } from '/scenes/lib/c2/people.js'; import { seat, badge } from '/scenes/lib/c2/sets.js';
+export function brSetup(E, { parents = true, ceoPose = null } = {}) {
+  const R = boardroom(E); const ceo = adult(E.scene, 'ceo');
+  seat(ceo, BR.head[0], 0, -Math.PI / 2, ceoPose || { ...ADULT_POSES.sit, spine: [0.08, 0, 0], shL: [-0.7, 0, 0.1], shR: [-0.7, 0, -0.1], elL: [-0.8, 0, 0], elR: [-0.8, 0, 0] }, 0.6);
+  for (const L of ['L', 'R']) ceo.setHand(L, { curl: [0.35, 0.45, 0.55, 0.6], thumb: 0.25, spread: 0.02 });
+  let mom = null, dad = null, badgeM = null;
+  if (parents) { dad = adult(E.scene, 'dad'); mom = adult(E.scene, 'mom');
+    for (const [a, z] of [[dad, -0.35], [mom, 0.32]]) { a.set(ADULT_POSES.stand); a.root.position.set(-5.5, 0, z); a.root.rotation.y = Math.PI / 2; a.ground(0); }
+    for (const a of [mom, dad]) for (const L of ['L', 'R']) a.setHand(L, { curl: [0.4, 0.5, 0.6, 0.65], thumb: 0.2, spread: 0.02 });
+    badge(dad); badgeM = badge(mom); }
+  return { R, ceo, mom, dad, badgeM };
 }
