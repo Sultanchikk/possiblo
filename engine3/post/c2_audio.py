@@ -1,10 +1,11 @@
 # Chunk 2 audio (copied from hook_audio.py): VOICE stem (n2 narration + film/lines dialogue clips, levelled, presence EQ), SFX cue sheet
-# hand-picked from ../sfx_library, SFX ducked -14 dB under the voice, peak limiter, loudnorm -16 LUFS. Times are chunk-local seconds
+# hand-picked from ../sfx_library, SFX ducked -14 dB under the voice, MUSIC stem (post/c2_music.py) ducked -24 dB, peak limiter, loudnorm -16 LUFS. Times are chunk-local seconds
 # (deliver/c2/shotlist.md). Also builds the chunk preview: concat of deliver/c2/shots/c2_sNN.mp4 + this mix -> deliver/c2/c2_preview.mp4 (720p, crf 26).
 # usage (from engine3/): python3 post/c2_audio.py
-import os, glob, subprocess, numpy as np
+import os, sys, glob, subprocess, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from scipy.signal import lfilter, butter, sosfilt
-OUT = 'out'; FPS = 30; SR = 44100; TTS = '../film/Trench_TTS'; LINES = '../film/lines'; LIB = '../sfx_library'; NAR = f'{TTS}/n2.mp3'
+OUT = 'out'; MUS_G = 0.4; FPS = 30; SR = 44100; TTS = '../film/Trench_TTS'; LINES = '../film/lines'; LIB = '../sfx_library'; NAR = f'{TTS}/n2.mp3'
 SHOTS = sorted(glob.glob('../deliver/c2/shots/c2_s[0-9][0-9].mp4'))
 def nframes(p): return int(subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout.strip())
 TOTAL = sum(nframes(p) for p in SHOTS); DUR = TOTAL / FPS; L = int((DUR + 0.5) * SR); rng = np.random.default_rng(7)
@@ -136,7 +137,7 @@ for t in [107.8 + 26 / 30, 107.8 + 40 / 30]: S('gun/fs855655_An_automatic_rifle_
 S('glass/fs502999_Wine_bottles_bouncing_and_breaking.wav.ogg', 107.8 + 60 / 30, 0.45, peak=(0, 4), pre=0.02, d=0.8, lpf=3000)
 # s48 (114.8-120): the house in the rain, headlights; rain to the cut, then silence
 S('rain/fs768870_heavy_rain_outside.ogg', 114.8, 0.55, a=80, d=4.2, fi=0.3, fo=0.4, bed=True)
-put(mono(sine(55, 4.2) * 0.15), 114.8, 0.35, 1.0, 0.6)
+# (the low 55 Hz sine pad that was here is now the score's drone, post/c2_music.py)
 # ---------- duck SFX under the voice: -14 dB while speaking (30 ms attack, 350 ms release)
 e = np.abs(VOX); w = int(0.03 * SR); e = np.convolve(e, np.ones(w) / w, 'same'); on = (e > 0.015).astype(np.float32)
 g = np.empty_like(on); a_att = np.exp(-1 / (0.03 * SR)); a_rel = np.exp(-1 / (0.35 * SR)); acc = 0.0
@@ -144,7 +145,12 @@ g = lfilter([1 - a_rel], [1, -a_rel], on)                                       
 g = np.maximum(g, np.convolve(on, np.ones(int(0.03 * SR)) / (0.03 * SR), 'same'))  # fast attack
 duck = 1 - (1 - 10 ** (-14 / 20)) * np.clip(g, 0, 1)
 SFX *= (duck * 0.7)[:, None]
-mix = SFX + VOX[:, None]
+# ---------- MUSIC: the film score (post/c2_music.py on the shared kit), own stem: RMS 0.1, ducked 24 dB under the voice
+import c2_music; from scipy.ndimage import maximum_filter1d
+MUS = c2_music.score(None, None, L, SR); MUS *= 0.1 / (rms(MUS[np.abs(MUS).max(1) > 1e-4]) + 1e-6)
+gm = maximum_filter1d(on, int(0.8 * SR)); gm = lfilter([1 - np.exp(-1 / (0.12 * SR))], [1, -np.exp(-1 / (0.12 * SR))], gm)[:, None]   # hold across word gaps
+MUS = MUS * (1 - (1 - 10 ** (-24 / 20)) * np.clip(gm, 0, 1)) * MUS_G
+mix = SFX + MUS + VOX[:, None]
 # fade out + simple lookahead peak limiter at -1 dBFS (no saturation on the voice)
 end = int(DUR * SR); fo = int(0.8 * SR); mix[end - fo:end] *= np.linspace(1, 0, fo)[:, None]; mix = mix[:end]
 pk = np.abs(mix).max(1); lim = 10 ** (-1 / 20); need = np.minimum(1, lim / np.maximum(pk, 1e-6))
@@ -155,7 +161,7 @@ mix *= (1 - gr)[:, None]
 
 os.makedirs(OUT, exist_ok=True); mix.astype(np.float32).tofile(f'{OUT}/c2_full.f32')
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', f'{OUT}/c2_full.f32', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', str(SR), f'{OUT}/c2_full.wav'], check=True)
-VOX[:end].astype(np.float32).tofile(f'{OUT}/c2_vox.f32')
+VOX[:end].astype(np.float32).tofile(f'{OUT}/c2_vox.f32'); MUS[:end].astype(np.float32).tofile(f'{OUT}/c2_mus.f32')
 open(f'{OUT}/c2_concat.txt', 'w').write(''.join(f"file '{os.path.abspath(p)}'\n" for p in SHOTS))
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', f'{OUT}/c2_concat.txt', '-i', f'{OUT}/c2_full.wav', '-vf', 'scale=1280:720', '-c:v', 'libx264', '-crf', '26', '-preset', 'slow',
                 '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-shortest', '../deliver/c2/c2_preview.mp4'], check=True)
