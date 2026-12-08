@@ -142,7 +142,7 @@ export function bridge(E, opts = {}) {
   // hinges on the frame side (torn off when it falls)
   const hinges = []; for (const y of [0.35, 1.0, 1.75]) hinges.push(mesh(new THREE.BoxGeometry(0.08, 0.18, 0.06), dark, [-(doorW / 2 + 0.03), y, doorZ + 0.06]));
   // ---- the laptop (base + lid on a hinge)
-  const lap = new THREE.Group(); lap.position.set(cx + 0.05, cy + 0.04, cz - 0.05); lap.rotation.y = 0.12; scene.add(lap);
+  const lap = new THREE.Group(); lap.position.set(cx + 0.05, cy + 0.04, cz - 0.05); lap.rotation.y = Math.PI + 0.12; scene.add(lap);   // faces the door side (Kirito)
   const lapM = K.toon('#8a909c', '#3a3e4c', { mid: '#666b7a' }), keyM = K.toon('#2a2d36', '#121318');
   mesh(new THREE.BoxGeometry(0.36, 0.018, 0.25), lapM, [0, 0.009, 0], null, lap);
   mesh(new THREE.BoxGeometry(0.31, 0.003, 0.12), keyM, [0, 0.019, -0.025], null, lap); mesh(new THREE.BoxGeometry(0.1, 0.002, 0.065), K.toon('#6f7480', '#2f323c'), [0, 0.019, 0.075], null, lap);
@@ -151,15 +151,23 @@ export function bridge(E, opts = {}) {
   const lidTex = screen(512, 360, drawLid); lidTex.update();
   const lidOut = K.toon('#8a909c', '#3a3e4c', { uniforms: { uL: { value: lidTex.tex } }, decl: 'uniform sampler2D uL;', surface: '{ vec3 c = texture(uL, vUv).rgb; lit = c; mid = c * 0.75; shd = c * 0.45; }' });
   mesh(new THREE.BoxGeometry(0.36, 0.24, 0.008), lapM, [0, 0.12, -0.004], null, hinge);
-  const lidBack = mesh(new THREE.PlaneGeometry(0.355, 0.235), lidOut, [0, 0.12, -0.0085], [0, Math.PI, 0], hinge);
+  const lidBack = mesh(new THREE.PlaneGeometry(0.355, 0.235), lidOut, [0, 0.12, -0.0085], [0, Math.PI, Math.PI], hinge);
   const up = screen(1024, 640, drawUpload); up.update({ pct: 34, mode: 'paused', t: 0 });
-  const upM = screenMat(up.tex, 1.0); const glass = mesh(new THREE.PlaneGeometry(0.33, 0.206), upM, [0, 0.125, 0.0005], null, hinge);
+  const upM = screenMat(up.tex, 1.0); const glass = mesh(new THREE.PlaneGeometry(0.33, 0.206), upM, [0, 0.125, 0.0005], null, hinge); hinge.rotation.x = Math.PI / 2;   // closed
+  const lidTip = new THREE.Object3D(); lidTip.position.set(0, 0.238, 0.004); hinge.add(lidTip);
+  const keyEnter = new THREE.Object3D(); keyEnter.position.set(0.137, 0.024, -0.023); lap.add(keyEnter);
+  B_chart: { const ch = screen(1024, 600, (g, w, h) => { g.fillStyle = '#0e1a2a'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(255,190,110,0.5)'; g.lineWidth = 2;
+      for (let i = 0; i < 9; i++) { g.beginPath(); for (let x = 0; x <= w; x += 16) { const y = 60 + i * 62 + Math.sin(x * 0.01 + i) * 18 + Math.sin(x * 0.031 + i * 2) * 8; x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); }   // depth contours
+      g.strokeStyle = 'rgba(160,200,255,0.25)'; g.lineWidth = 1; for (let i = 0; i < 12; i++) { g.beginPath(); g.moveTo(i * w / 11, 0); g.lineTo(i * w / 11, h); g.stroke(); }
+      g.strokeStyle = '#ff8a5a'; g.lineWidth = 4; g.setLineDash([14, 10]); g.beginPath(); g.moveTo(80, 520); g.lineTo(420, 330); g.lineTo(700, 300); g.stroke(); g.setLineDash([]);
+      g.fillStyle = '#ffb45a'; g.font = 'bold 30px monospace'; g.fillText('CHALLENGER DEEP', 620, 270); g.font = '22px monospace'; g.fillText('-10,935', 700, 330); g.beginPath(); g.arc(700, 300, 9, 0, 7); g.fill(); });
+    ch.update(); mesh(new THREE.PlaneGeometry(1.6, 0.92), screenMat(ch.tex, 0.55), [cx, cy + 0.041, cz], [-Math.PI / 2, 0, 0]); }
   // coffee cup with a saucer on the console
   const cup = new THREE.Group(); cup.position.set(cx + 0.62, cy + 0.04, cz + 0.25); scene.add(cup);
   const por = K.toon('#f0ece4', '#9a96a8', { mid: '#cfc9c4' }); mesh(new THREE.CylinderGeometry(0.045, 0.036, 0.085, 24), por, [0, 0.05, 0], null, cup);
   mesh(new THREE.CylinderGeometry(0.075, 0.07, 0.008, 28), por, [0, 0.004, 0], null, cup); mesh(new THREE.TorusGeometry(0.022, 0.006, 6, 14), por, [0.05, 0.05, 0], [0, 0, 0], cup);
   const cof = mesh(new THREE.CircleGeometry(0.041, 22), K.toon('#4a2a18', '#24120a'), [0, 0.085, 0], [-Math.PI / 2, 0, 0], cup);
-  return { pivot, slab, dent: dentU.uDent, hinges, lap, hinge, upload: up, glass, cup, scr,
+  return { lidTip, keyEnter, pivot, slab, dent: dentU.uDent, hinges, lap, hinge, upload: up, glass, cup, scr,
     update(t) { scr.forEach(o => o.update(t)); },
     setLid(a) { hinge.rotation.x = Math.PI / 2 - a; } };   // a = 0 closed .. ~1.85 open
 }

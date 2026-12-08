@@ -23,7 +23,7 @@ export async function build(E) {
     B.pivot.rotation.x = a;
     // Kirito: arm out (pushed), lowers it after the slam
     const ul = K.ease((f - F_SLAM - 4) / 16); const P = {}; for (const n of Object.keys(push)) P[n] = push[n].map((v, i) => K.lerp(v, (POSES.stand[n] || [0, 0, 0])[i], ul));
-    k.set(P); k.curl('L', 0.6); k.curl('R', 0.15 + 0.5 * ul); k.ground(0); k.face({ brow: 0.06, open: 0.8 });
+    k.set(P); k.curl('L', 0.6); k.curl('R', 0.15 + 0.5 * ul); k.ground(0); k.face({ brow: 0.08, open: 1.0 });
     // camera: on the floor, static, shake on the slam
     const sh = f >= F_SLAM && f < F_SLAM + 8 ? (1 - (f - F_SLAM) / 8) : 0;
     camera.position.set(0.7 + Math.sin(f * 2.1) * 0.03 * sh, 0.2 + Math.sin(f * 3.7) * 0.04 * sh, -0.95);
