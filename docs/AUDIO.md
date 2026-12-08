@@ -44,3 +44,19 @@
 - Files are in `film/Trench_TTS/`.
 - Narration is `n1_hook.mp3`, etc. Find each line with `silencedetect` and place lines by shot (see the placements in `hook_audio.py`).
 - Dialogue clips are cut by time ranges. Lip-sync envelopes come from the same ranges (`lips.js`).
+
+## Film score (one score for the whole film)
+The library has no music, so the score is synthesised. Chunk 4 wrote the reference score; its instruments, reverb and key are now shared in `engine3/post/music.py` (lead file):
+```python
+import music; S = music.kit(L, SR)          # same L and SR as the chunk's mix
+S.strings(t0, sec, S.ch('D3 A3 F4'), 0.2); S.motif(t0, S.HOME, 0.42, g=0.2); S.taiko(t_hit, 0.6)
+MUS = S.render()                             # stereo, pre-duck
+```
+Each chunk writes its cues in `engine3/post/cN_music.py` (`score(T, D, L, SR)`, like `c4_music.py`) and mixes `MUS` as its own stem in `cN_audio.py`: normalise like c4 (RMS 0.1), duck about 24 dB under the voice, then voicecheck.
+
+**Rules for one sound across chunks**
+- Key D minor. Chords from D minor (Dm, Bb, Gm, F, C, A). The HOME motif `D5 C5 A4 F4 - G4 A4 -` is the tribe / home theme: use it when the tribe or the cave is on screen, never as wallpaper.
+- D major only at the two arrivals: the end of c4 (already done) and the end of c8.
+- Sparse: no music under fast dialogue; silence 0.5–1 s before a big hit; on an impact a stinger (`taiko` + a short `choir` chord).
+- Instruments by mood: tender → `piano`, `mbox`, soft `strings`; dread / depth → `drone` low fifths, dark `strings` (cut 900); action → `ostinato` 100–120 bpm with `taiko` every 4; loss → `choir` and high thin strings.
+- Chunk moods: c2 tender home, then threat (low drone under the CEO); c3 dread and the fall (drone, swell, silence under water), HOME the first time in the cave; c5 curiosity, light ostinato, HOME with the tribe; c6 ascent (rising strings), Nalu's death = choir, then silence; c7 battle (ostinato + taiko), the lab = drone only; c8 aftermath, quiet piano, the final HOME in D major.
