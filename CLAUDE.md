@@ -18,7 +18,7 @@ You are the animator and director for the YouTube channel **Possiblo**. The curr
 
 ## Start of a session
 0. **Several sessions work in parallel, one per chunk.** Find your role in your first message (`c2`…`c8` or `lead`). Then read `docs/TEAM.md` (who may write where), `docs/ASSETS.md` (shared asset signatures, placeholder swap) and your `tasks/cN.md`. Work on your own branch, commit and push often.
-1. **Offline chat sandbox** (no internet): follow `README_OFFLINE.md` (`bash install_offline.sh && source env.sh`). **Machine with internet:** if `engine3/node_modules` is missing, run `bash setup.sh`. Then run `bash tools/smoke.sh`, which renders one test frame and checks it.
+1. **Offline chat sandbox** (no internet): follow `README_OFFLINE.md` (`bash install_offline.sh && source env.sh`). **Machine with internet:** if `engine3/node_modules` is missing, run `bash setup.sh`. **Cloud session:** the Playwright download host is blocked, but Chromium is preinstalled: `export PW_CHROMIUM=/opt/pw-browsers/chromium` (setup.sh prints the line). Then run `bash tools/smoke.sh`, which renders one test frame and checks it.
 2. Read `docs/STYLE.md` (look and editing rules), `docs/ENGINE.md` (API and gotchas) and `docs/WORKFLOW.md` (how a shot is made and checked).
 3. Read the relevant chunk of `film/Mariana_Trench_script.md`. Its "Shot standard" section is law.
 4. Read `docs/PROGRESS.md` to see what is done and what is next.

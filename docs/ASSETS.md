@@ -1,6 +1,6 @@
 # Shared assets: registry and contracts
 
-**Rule 1, the same API.** Every shared asset has a fixed function signature, listed below. The owner builds exactly this signature. Anyone who needs the asset before it exists makes a stub with the SAME signature in `engine3/scenes/lib/stubs/<asset>.js`: rough shapes are fine (capsules, boxes, the right size and colour). Shots always import through the stub path while it is a placeholder:
+**Rule 1, the same API.** Every shared asset has a fixed function signature, listed below. The owner builds exactly this signature. Anyone who needs the asset before it exists makes a stub with the SAME signature in `engine3/scenes/lib/stubs/<asset>.js` (only for assets that are not ready yet; several chunks write the same stub file, so stubs are never merged into main: delete yours once the asset is ready): rough shapes are fine (capsules, boxes, the right size and colour). Shots always import through the stub path while it is a placeholder:
 ```js
 import { kiritoKid } from '/scenes/lib/stubs/kirito_kid.js';   // PLACEHOLDER: switch to /scenes/lib/kirito_kid.js
 ```
@@ -16,12 +16,12 @@ The owner sets the status to **ready** in this table only when the asset is done
 
 | Asset | File | Signature (returns) | Owner | Status |
 |---|---|---|---|---|
-| Kirito age 10 | `lib/kirito_kid.js` | `kiritoKid(scene)` → same object as `kirito()`: `{root, J, set, curl, face, ground, vein}`; height about 1.4 m, level brows | c2 | ready (c2 branch) |
-| CEO | `lib/ceo.js` | `ceo(scene)` → same object as `person()`: `{root, head, torso, arm, face(E)}`; age 74, silver suit | c2 | ready (c2 branch; root is at the feet, see the file header) |
+| Kirito age 10 | `lib/kirito_kid.js` | `kiritoKid(scene, {outfit:'pj'\|'day', hands})` → `{root, J, set, curl, face, ground, vein}`; also `KID_POSES`. Depends on `lib/c2/body.js` | c2 | **ready in main** |
+| CEO | `lib/ceo.js` | `ceo(scene, opts)` → `{root, head, torso, arm, face(E)}`; also `ADULT_POSES`. Depends on `lib/c2/people.js`, `human_c2.js`, `body.js` | c2 | **ready in main** |
 | Parents | `lib/c2/` (c2 only) | — | c2 | planned |
-| Tribe | `lib/tribe.js` | `tribesman(scene, 'nalu'\|'toa'\|'kai'\|'pipi'\|'old_woman')` → `{root, J, set, face(E), ground}` | c3 | planned |
-| Cave | `lib/cave.js` | `cave(E, opts)` → `{root, lamps:[points], update(t)}` | c3 | planned |
-| Helix drone | `lib/drone.js` | `drone(scene)` → `{root, claws(open 0..1), lamp, update(t)}` | c3 | planned |
+| Tribe | `lib/tribe.js` | `tribesman(scene, 'nalu'\|'toa'\|'kai'\|'pipi'\|'old_woman'\|'mother'\|'crowdM'\|'crowdF'\|'crowdKid', opts)` → `{root, J, set, curl, face(E), ground, head, wet}`; also `POSES`, `crowd(scene, n, place)` | c3 | **ready in main** |
+| Cave | `lib/cave.js` | `cave(E, opts)` → `{root, lamps:[points], update(t, camera), focus(p)}`; the cave is static at the world origin; `focus(p)` lights the 7 nearest lamps | c3 | **ready in main** |
+| Helix drone | `lib/drone.js` | `drone(scene)` → `{root, claws(open 0..1), lamp, update(t), reach(0..1)}`; `lamp` = Object3D at the headlights | c3 | **ready in main** |
 | Megalodon Biscuit, giant squid | `lib/creatures.js` | `megalodon(scene)` → `{root, jaw(open 0..1), swim(t), tail}`; `squid(scene)` → `{root, arms(t, pose)}` | c4 | planned |
-| Helix fleet | `lib/fleet.js` | `flagship(scene)`, `speedboat(scene)`, `cage(scene)` → `{root, ...}`; `exosuit(scene)` → `{root, J, set}`; guards via `person(scene, 'guard')` | c6 | planned |
+| Helix fleet | `lib/fleet.js` | `flagship(scene, opts)` → `{root, slots, deckTop, rail, netZone}` (deck dressing on the hook platform: call after `world(E)`); `speedboat(scene)` → `{root}`; `cage(scene, {pos, yaw})` → `{root, floor}`; `exosuit(scene)` → `{root, J, set, lamp}`; guards: `person(scene, 'guard')` (human.js) for close-ups, `guard(scene)` here for wides; extras `net(scene)`, `escort(scene)` | c6 | **ready in main**. A sailing flagship for c7 waits for the user's decision |
 | Adult Kirito | `lib/kirito.js` | `kirito(scene)` | lead | ready |
