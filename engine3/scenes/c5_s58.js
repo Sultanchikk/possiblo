@@ -1,0 +1,6 @@
+// c5 s58 (3.4 s): CU on Kirito, low, 50 mm, slow push-in. His jaw sets (the brows come down, steady eyes). Hold. N12 @+0.5.
+import * as K from '/core/kit.js'; import * as C5 from '/scenes/lib/c5/cavekit.js'; import { caveShot, KW, PIPI_W, OLDL, OLDMAN, GOFF, WATERY, yawTo, reach, KSTAND } from '/scenes/lib/c5/stage.js'; import { stone, inHand } from '/scenes/lib/c5/stone.js'; const { THREE } = K;
+const KWP = t => ({ shL: [-0.9, 0, -0.4], shR: [-0.9, 0, 0.4], elL: [-0.9, 0, 0], elR: [-0.9, 0, 0], hipL: [0.15 * Math.sin(t * 2), 0, -0.05], hipR: [-0.15 * Math.sin(t * 2), 0, 0.05], knL: [0.3, 0, 0], knR: [0.3, 0, 0], anL: [0.8, 0, 0], anR: [0.8, 0, 0] });
+export const build = caveShot(102, { crowd: 'half', skip: [3], dim: 1, lampsOff: GOFF, glow: 0.45, halo: 0.3, focus: [1.5, 0.5, 2.5], key: { at: [KW[0] + 0.25, WATERY + 0.02, KW[2] - 0.45], col: '#6fbde0', r: 2.0 },
+  cast: { kirito: { kind: 'kirito', float: true, yaw: Math.PI, at: KW, pose: KWP, face: t => ({ brow: 0.35 * K.ease(Math.min(1, Math.max(0, (t - 0.8) / 1.2))), lookY: -0.1 }) } },
+  cam(c, t, A) { const h = A.head('kirito'), p = K.ease(t / 3.4); c.fov = 27; c.position.set(h.x - 0.1, h.y - 0.25, h.z - 1.6 + 0.35 * p); c.lookAt(h.x, h.y + 0.04, h.z); } });

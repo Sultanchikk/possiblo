@@ -29,6 +29,10 @@ export const CAST = {
             iris: '#2c1c12', brow: 0.02, browCol: '#17100c', wrap: 'dress', cloth: '#6e5b47', clothS: '#352b20', lod: true },
   crowdKid: { h: 0.72, hs: 0.88, w: 1.0, m: 0.25, hand: 0.78, age: 0, kid: true, skin: '#46302a', skinS: '#201414', skinM: '#332220', hair: '#16100e', hairS: '#050303', hairStyle: 'curls',
               iris: '#2a1a10', brow: 0.02, browCol: '#1a100c', wrap: 'loin', cloth: '#6b5a44', clothS: '#33291d', lod: true },
+  // generic adult fighter (c5 thirty, c6 four under the net): heavier build, war paint, spear. Vary with opts: {weapon: 'club'|null, paint: false, lod: true, skin, hairStyle}
+  warrior: { h: 1.0, hs: 0.98, w: 1.2, m: 0.95, hand: 1.08, age: 1, skin: '#55382a', skinS: '#281917', skinM: '#3e281f', hair: '#17100e', hairS: '#060403', hairStyle: 'crop',
+             iris: '#2c1c12', brow: 0.03, browCol: '#17100c', wrap: 'loin', knife: true, necklace: 'teeth', scars: true, ropes: true, cloth: '#4a3a2c', clothS: '#231a13',
+             paint: '#d9d2c4', weapon: 'spear' },
 };
 
 // ---------- skeleton (bind = relaxed A-pose). A short, wide-chested build: long torso, short strong legs.
@@ -114,19 +118,19 @@ function footPrims(J, s, L, c) {
 const NSEG = 96;
 function skinMat(c) {
   const m = K.toon(c.skin, c.skinS, { mid: c.skinM, edge: 0.42,
-    uniforms: { uWarm: { value: K.hex('#ffb070') }, uLineL: { value: K.hex(c.skinM) }, uLineD: { value: K.hex('#140a0a') }, uScar: { value: K.hex('#8a6052') },
+    uniforms: { uWarm: { value: K.hex('#ffb070') }, uLineL: { value: K.hex(c.skinM) }, uLineD: { value: K.hex('#140a0a') }, uScar: { value: K.hex('#8a6052') }, uPaint: { value: K.hex(c.paint || '#d9d2c4') },
       uSA: { value: Array.from({ length: NSEG }, () => new THREE.Vector3()) }, uSB: { value: Array.from({ length: NSEG }, () => new THREE.Vector3()) },
       uSW: { value: Array.from({ length: NSEG }, () => new THREE.Vector3()) }, uNSeg: { value: 0 }, uWet: { value: 0 } },
-    decl: `uniform vec3 uWarm, uLineL, uLineD, uScar; uniform vec3 uSA[${NSEG}]; uniform vec3 uSB[${NSEG}]; uniform vec3 uSW[${NSEG}]; uniform int uNSeg; uniform float uWet;`,
+    decl: `uniform vec3 uWarm, uLineL, uLineD, uScar, uPaint; uniform vec3 uSA[${NSEG}]; uniform vec3 uSB[${NSEG}]; uniform vec3 uSW[${NSEG}]; uniform int uNSeg; uniform float uWet;`,
     post: `{ vec3 V = normalize(cameraPosition - vWPos); float ndl = dot(N, uSunL); float fr = 1.0 - max(dot(N, V), 0.0);
       col *= mix(0.86, 1.08, smoothstep(-0.2, 0.95, ndl));
       if (fr > 0.78) col = mix(col, uWarm, 0.22);                                                  // warm rim from the lamps
-      vec3 H = normalize(uSunL + V); float sp = pow(max(dot(N, H), 0.0), 40.0); if (sp > 0.93 - 0.2 * uWet) col = mix(col, vec3(1.0, 0.92, 0.82), 0.08 + 0.3 * uWet);   // skin sheen (wet = stronger)
+      vec3 H = normalize(uSunL + V); float sp = pow(max(dot(N, H), 0.0), 40.0); if (sp > 0.93 - 0.06 * uWet) col = mix(col, col * 1.45 + vec3(0.05, 0.04, 0.03), 0.6 + 0.3 * uWet);   // sheen: brighter skin, never a white patch   // skin sheen (wet = stronger)
       float lw = 0.0, kind = 0.0;
       for (int i = 0; i < ${NSEG}; i++) { if (i >= uNSeg) break; vec3 pa = vBind - uSA[i], ba = uSB[i] - uSA[i]; float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
         float w = mix(uSW[i].x, uSW[i].y, h); float d = length(pa - ba * h); if (w > 0.0 && d < w) { float cc = 1.0 - d / w; if (cc > lw) { lw = cc; kind = uSW[i].z; } } }
       float la = smoothstep(0.0, 0.45, lw);
-      if (kind == 3.0) col = mix(col, uScar, la * 0.85); else if (kind == 2.0) col = mix(col, uLineD, la * 0.7); else col = mix(col, mix(uLineD, col, 0.45), la * 0.6); }` });
+      if (kind == 4.0) col = mix(col, uPaint, smoothstep(0.0, 0.2, lw) * 0.9); else if (kind == 3.0) col = mix(col, uScar, la * 0.85); else if (kind == 2.0) col = mix(col, uLineD, la * 0.7); else col = mix(col, mix(uLineD, col, 0.45), la * 0.6); }` });
   m.vertexShader = m.vertexShader.replace('out vec2 vUv;', 'out vec2 vUv; out vec3 vBind;').replace('vUv = uv;', 'vUv = uv; vBind = position;');
   m.fragmentShader = m.fragmentShader.replace('in vec2 vUv;', 'in vec2 vUv; in vec3 vBind;'); return m;
 }
@@ -148,6 +152,10 @@ function bodyLines(J, c, F) {
   }
   if (c.scars) { curve([V(-0.12, yc / h + 0.05, 0.1), V(-0.02, yc / h - 0.04, 0.12), V(0.07, yc / h - 0.12, 0.11)], 0.005, 3);     // old shark-tooth scar across the chest
     curve([V(0.1, yc / h - 0.15, 0.1), V(0.14, yc / h - 0.19, 0.08)], 0.004, 3); }
+  if (c.paint) { for (const dy of [0.0, -0.05])                                                                  // war paint: clay bars across the chest, stripes down the upper arms
+      curve([V(-0.15, yc / h + dy - 0.03, 0.09), V(-0.05, yc / h + dy, 0.13), V(0.05, yc / h + dy, 0.13), V(0.15, yc / h + dy - 0.03, 0.09)], 0.014, 4);
+    for (const s of [-1, 1]) { const L = s < 0 ? 'L' : 'R', sh = p('sh' + L), el = p('el' + L), lp = (a, b, t, o) => add(lerp3(a, b, t), o);
+      for (const dx of [-0.012, 0.012]) curve([lp(sh, el, 0.2, V(dx, 0, 0.06)), lp(sh, el, 0.5, V(dx, 0, 0.05)), lp(sh, el, 0.8, V(dx, 0, 0.045))], 0.008, 4); } }
   return segs;
 }
 
@@ -187,6 +195,9 @@ function faceMat(c, tex) {
 export function drawFace(cv, c, E = {}) {
   const g = cv.getContext('2d'), Sz = cv.width; g.clearRect(0, 0, Sz, Sz); g.save(); g.scale(Sz / 2, -Sz / 2); g.translate(1, -1);
   const INK = '#1a0c0c', open = E.open || 0, smile = E.smile || 0, br = E.brow || 0, [lx, ly] = E.look || [0, 0], blink = Math.min(1, E.blink || 0), tense = E.tense || 0, cry = E.cry || 0, kid = c.kid ? 1 : 0;
+  if (c.paint) { g.strokeStyle = c.paint; g.lineCap = 'round'; g.globalAlpha = 0.9;                                  // war paint: three bars under each eye, a stripe down the brow to the nose
+    for (const sx of [-1, 1]) for (let i = 0; i < 3; i++) { g.lineWidth = 0.035; g.beginPath(); g.moveTo(sx * 0.2, -0.1 - i * 0.075); g.lineTo(sx * 0.48, -0.08 - i * 0.07); g.stroke(); }
+    g.lineWidth = 0.06; g.beginPath(); g.moveTo(0, 0.42); g.lineTo(0, -0.18); g.stroke(); g.globalAlpha = 1; }
   const line = (pts, w, col = INK) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); };
   const taper = (pts, w, col) => { for (let i = 0; i < pts.length - 1; i++) { const t = i / (pts.length - 2 || 1); line([pts[i], pts[i + 1]], w * (0.45 + 0.55 * Math.sin(Math.PI * Math.min(1, t * 0.9 + 0.1))), col); } };
   const eyeH = (kid ? 0.105 : 0.085) * (1 - blink) * (1 - 0.25 * tense) * (1 - 0.35 * smile) * (1 - 0.3 * (E.squint || 0));
@@ -240,6 +251,17 @@ function knife(parent, c) {                                      // stone knife 
   for (let i = 0; i < 5; i++) { const t = K.tagMesh(new THREE.Mesh(new THREE.TorusGeometry(0.0155, 0.003, 5, 12), cord)); t.rotation.x = Math.PI / 2; t.position.y = -0.02 - i * 0.016; g.add(t); }
   parent.add(g); return g;
 }
+function weapon(parent, c, grip) {                                // spear (stone tip lashed to a long shaft) or club (bone-studded knob), held through the fist along local z
+  const g = new THREE.Group(); g.position.set(...grip); const wood = K.toon('#7a5a3a', '#33241a', { mid: '#58402a' }), stone = K.toon('#8f939a', '#3c3f46', { mid: '#666a72' }), cord = K.toon(c.cloth, c.clothS), bone = K.toon('#d8cbb0', '#8a7a62');
+  const along = (geo, z, mat) => { const m = K.tagMesh(new THREE.Mesh(geo, mat)); m.rotation.x = Math.PI / 2; m.position.z = z; return m; };
+  if (c.weapon === 'club') { const sh = along(new THREE.CylinderGeometry(0.016, 0.02, 0.62, 10), 0.14, wood); g.add(sh);
+    const kn = K.tagMesh(new THREE.Mesh(new THREE.SphereGeometry(0.06, 14, 10), wood)); kn.scale.set(1, 1, 1.3); kn.position.z = 0.47; g.add(kn);
+    for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, t = K.tagMesh(new THREE.Mesh(new THREE.ConeGeometry(0.009, 0.045, 6), bone)); t.position.set(Math.cos(a) * 0.058, Math.sin(a) * 0.058, 0.48); t.lookAt(Math.cos(a) * 2, Math.sin(a) * 2, 0.48); t.rotateX(Math.PI / 2); g.add(t); }
+  } else { const L = 1.9, back = 0.6; const sh = along(new THREE.CylinderGeometry(0.013, 0.015, L, 8), L / 2 - back, wood); g.add(sh);
+    const tip = along(new THREE.ConeGeometry(0.028, 0.16, 6), L - back + 0.07, stone); tip.scale.set(1, 1, 0.45); g.add(tip);
+    for (let i = 0; i < 4; i++) { const t = K.tagMesh(new THREE.Mesh(new THREE.TorusGeometry(0.016, 0.004, 5, 10), cord)); t.position.z = L - back - 0.02 - i * 0.014; g.add(t); } }
+  parent.add(g); return g;
+}
 function necklace(parent, c, y, r) {
   const g = new THREE.Group(), cordM = K.toon('#3a2a1e', '#1a120c'), toothM = K.toon('#efe6d4', '#9c8f78'), shellM = K.toon('#e7d6c4', '#9a7f70', { mid: '#c8b2a0' });
   const ring = K.tagMesh(new THREE.Mesh(new THREE.TorusGeometry(r, 0.0025, 5, 40), cordM)); ring.rotation.x = Math.PI / 2 - 0.35; g.add(ring);
@@ -279,7 +301,10 @@ export function person(scene, kind = 'crowdM', opts = {}) {
   } else if (c.wrap === 'dress') { const torso = BP.filter(p => ['hips', 'spine', 'chest', 'hipL', 'hipR'].includes(p.bone) && !(p.bone === 'chest' && p.hi[1] > yc + 0.16 * h && Math.abs(p.lo[0] + p.hi[0]) > 0.1));
     const top = yc + 0.07 * h, bot = yk + 0.06 * h;
     const body = torso.filter(p => p.bone !== 'hipL' && p.bone !== 'hipR'), cx = (x, z) => Math.hypot(x / (0.19 * h * c.w), z / (0.14 * h));
-    body.push(S.cone([0, yh + 0.02 * h, 0], [0, bot, 0.01 * h], 0.15 * h * c.w, 0.2 * h * c.w, 'hips', 0.05 * h));          // skirt: one tube flaring to the knees
+    // skirt: a short hip band plus one flaring panel per thigh (skinned to hipL/hipR), so seated knees stay inside the cloth
+    body.push(S.cone([0, yh + 0.02 * h, 0], [0, yh - 0.07 * h, 0.005 * h], 0.15 * h * c.w, 0.16 * h * c.w, 'hips', 0.05 * h));
+    for (const L of ['L', 'R']) { const hp = J0['hip' + L][1], kp = J0['kn' + L][1];
+      body.push(S.cone([hp[0] * 1.1, hp[1] + 0.02 * h, hp[2]], [kp[0] * 1.5, bot - 0.03 * h, kp[2] + 0.012 * h], 0.095 * h * c.w, 0.115 * h * c.w, 'hip' + L, 0.05 * h)); }
     skinned(S.build(body, names, { cell: cell * 0.9, offset: 0.012, clip: (x, y, z) => Math.max(y - top + Math.max(0, Math.abs(x) - 0.12 * h) * 2, bot - y) }), cloth); }
   // head
   const head = new THREE.Group(); head.position.set(0, 0.0, 0.01 * h); bones.head.add(head); const hsc = c.hs * (c.kid ? 1.45 : 1.32);                                   // stylised: big heads head.scale.setScalar(hsc);
@@ -318,25 +343,29 @@ export function person(scene, kind = 'crowdM', opts = {}) {
     const bmesh = K.tagMesh(new THREE.Mesh(S.build(bp, ['h'], { cell: 0.0026, pad: 0.03, clip }), bm)); head.add(bmesh); meshes.push(bmesh); }
   // props
   let kn = null; if (c.knife) { kn = knife(bones.hips, c); kn.position.set(0.13 * h, 0.03 * h, 0.08 * h); kn.rotation.set(0.15, 0.4, Math.PI - 0.25); }
+  let wp = null; if (c.weapon) { const wr = J0.wrR[1], el = J0.elR[1], d = [wr[0] - el[0], wr[1] - el[1], wr[2] - el[2]], n = Math.hypot(...d);
+    wp = weapon(bones.wrR, c, [d[0] / n * 0.075 * h * c.hand - 0.012 * h, d[1] / n * 0.075 * h * c.hand, d[2] / n * 0.075 * h * c.hand + 0.01 * h]); }
   if (c.necklace && !lod) necklace(bones.chest, c, (J0.neck[1][1] - J0.chest[1][1]) - 0.035 * h, 0.075 * h * c.w);
   // API
   const set = (P = {}) => { for (const [k, v] of Object.entries(P)) if (bones[k]) bones[k].rotation.set(v[0] || 0, v[1] || 0, v[2] || 0); if (P.y !== undefined) bones.hips.position.y = P.y; };
   const curl = (L, a = 1, thumb = a) => { const s = L === 'L' ? -1 : 1; for (const [n] of FING) for (let k = 0; k < 3; k++) bones[n + k + L].rotation.set(0, 0, -s * a * [1.5, 1.45, 0.55][k]);
     bones['th0' + L].rotation.set(thumb * 0.35, 0, -s * thumb * 0.95); bones['th1' + L].rotation.set(thumb * 0.25, 0, -s * thumb * 0.3); bones['th2' + L].rotation.set(thumb * 0.2, 0, -s * thumb * 0.2); };
   let E0 = ''; const face = (E = {}) => { const k = JSON.stringify(E); if (k === E0) return; E0 = k; drawFace(fc, c, E); ft.needsUpdate = true; };
-  face({});
+  face({}); if (wp) curl('R', 1, 0.9);
   const ground = (gy = 0) => { root.updateMatrixWorld(true); let lo = 1e9; for (const n of ['anL', 'anR', 'toeL', 'toeR']) { const p = new THREE.Vector3(); bones[n].getWorldPosition(p); lo = Math.min(lo, p.y - (n.startsWith('toe') ? 0.01 : 0.07 * h)); }
     root.position.y += gy - lo; root.updateMatrixWorld(true); };
   const wet = v => { skin.uniforms.uWet.value = v; };
-  return { root, J: bones, head, set, curl, face, ground, meshes, c, skin, knife: kn, wet, H: 1.45 * h };
+  return { root, J: bones, head, set, curl, face, ground, meshes, c, skin, knife: kn, weapon: wp, wet, H: 1.45 * h };
 }
 
 // ---------- poses (radians per bone; combine with set(), override per shot)
-/** ASSETS.md signature: tribesman(scene, 'nalu'|'toa'|'kai'|'pipi'|'old_woman'|'mother'|'crowdM'|'crowdF'|'crowdKid', opts) -> the person() object */
+/** ASSETS.md signature: tribesman(scene, 'nalu'|'toa'|'kai'|'pipi'|'old_woman'|'mother'|'crowdM'|'crowdF'|'crowdKid'|'warrior', opts) -> the person() object */
 export function tribesman(scene, kind, opts = {}) { return person(scene, kind === 'old_woman' ? 'oldwoman' : kind, opts); }
 
 export const POSES = {
   stand: { shL: [0.05, 0, 0.17], shR: [0.05, 0, -0.17], elL: [-0.15, 0, 0], elR: [-0.15, 0, 0] },
+  // warrior at rest: right forearm forward so the spear (or club) stands upright beside him
+  holdSpear: { shL: [0.05, 0, 0.17], shR: [0.15, 0, -0.12], elL: [-0.15, 0, 0], elR: [-1.45, 0, 0], wrR: [0.1, 0, 0] },
   // sitting on the floor, legs crossed (Nalu sitting down in front of Kirito; the crowd)
   sitCross: { y: 0.16, spine: [0.12, 0, 0], chest: [0.05, 0, 0], neck: [-0.1, 0, 0], shL: [0.35, 0, 0.1], shR: [0.35, 0, -0.1], elL: [-1.1, 0, 0], elR: [-1.1, 0, 0],
               hipL: [-1.45, 0.0, 0.9], hipR: [-1.45, 0.0, -0.9], knL: [2.4, 0, 0], knR: [2.4, 0, 0], anL: [0.2, 0, 0], anR: [0.2, 0, 0] },
