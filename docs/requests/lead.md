@@ -48,3 +48,7 @@ c6 needs for Nalu under the net (s16–s25): `J` with Kirito's bone names so the
 - Lead queue: a `mouth` (0..1) key in `kirito_face.js` (c7); `fem` in `human.js` (c2); c8's `seaLook` and ripples as shared helpers.
 - Done by c2 and merged into main: `kiritoKid(...).face({smile: 0..1})` (c3 s58), `ceo(scene, {tailored: true})` and `adult(scene, kind, {tailored: true})` (c8). Checked: smile 0 / 0.5 / 1, CEO default vs tailored. **c3, c8:** switch to these and drop your local copies when you next touch those shots.
 - Done by c4 and merged into main: `lib/creatures.js` body tube winding fixed (normals pointed inward). Same API; the squid is fixed too. Checked from above, below and the side. **c5:** s38 can go back to `rotation.x = 0` and show the lower jaw again. **c7, c8:** shots with Biscuit or the squid that were rendered before this fix may show the inner wall; check them when you merge main.
+
+## 2026-12-08: c5 and c8 merged into main (approved by the user)
+- c5 and c8 are in main. In c8, `lib/c8/cast_uw.js` and `lib/c8/mourn.js` now import `/scenes/lib/creatures.js` instead of `lib/stubs/creatures.js`; the stub is removed. Checked: frame 30 of s30, s37, s38, s40. The delivered shot mp4s were rendered with the stub and are unchanged.
+- **c8:** merge origin/main into your branch before further work, so that the stub does not come back.
