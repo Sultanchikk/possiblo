@@ -1,10 +1,10 @@
 # c8 (Ending) audio mix + chunk preview. Based on post/hook_audio.py: stems VOICE (narration n10_ending + dialogue clips, levelled,
-# presence EQ) and SFX/MUSIC (hand-picked library samples + synth pad/choir), SFX ducked -14 dB under the voice, peak limit, loudnorm -16 LUFS.
+# presence EQ) SFX (hand-picked library samples, ducked -14 dB under the voice) and MUSIC (shared film score, post/c8_music.py, ducked -24 dB), peak limit, loudnorm -16 LUFS.
 # Picture = deliver/c8/shots/c8_s01..s43.mp4 in order. Output: deliver/c8/c8_preview.mp4 (720p, crf 26), deliver/c8/c8_1080.mp4 (1080p, crf 20) + out/c8_vox.wav (for voicecheck).
 # usage (from engine3/): python3 post/c8_audio.py
 import os, glob, json, subprocess, numpy as np
 from scipy.signal import lfilter, butter, sosfilt
-from scipy.ndimage import minimum_filter1d
+from scipy.ndimage import minimum_filter1d, maximum_filter1d
 ROOT = '..'; OUT = 'out'; FPS = 30; SR = 44100; LIB = f'{ROOT}/sfx_library'; LINES = f'{ROOT}/film/lines'; NAR = f'{ROOT}/film/Trench_TTS/n10_ending.mp3'
 SHOTS = [f'{ROOT}/deliver/c8/shots/c8_s{i:02d}.mp4' for i in range(1, 44)]
 def nframes(p): return int(subprocess.run(['ffprobe', '-v', 'error', '-count_frames', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_frames', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout.strip())
@@ -106,47 +106,19 @@ S('water/fs196717_Sea_Cave_2.ogg', T('s37'), 0.12, a=0, d=SURF - T('s37'), fi=1.
 S('water/Bathtub_water_splashes.ogg', SURF, 0.4, peak=(0, 3), pre=0.05, d=1.0)                               # breaking the surface
 S('water/fs517945_Ocean_gentle_waves_on_beach_fizzing_bubbles.wav.ogg', SURF, 0.25, a=20, d=DUR - SURF, fi=0.3, fo=1.5, bed=True)
 
-# ---------- MUSIC: a soft synth choir/pad from s27 (detuned saw-ish stacks through a low-pass, slow swells), swell into s43
-def pad(t0, t1, chord, g=0.1, att=2.0, rel=2.0, cut=1400):
-    sec = t1 - t0; n = int(sec * SR); tt = np.arange(n) / SR; x = np.zeros(n, np.float32)
-    for f in chord:
-        for d in (-0.35, 0.0, 0.4):                                                     # three detuned voices per note
-            ph = 2 * np.pi * (f * (1 + d / 100)) * tt + rng.uniform(0, 6.28)
-            x += (np.sin(ph) + 0.35 * np.sin(2 * ph) + 0.15 * np.sin(3 * ph)) * (1 + 0.15 * np.sin(2 * np.pi * 0.23 * tt + f))
-    x = lp(x, cut); e = np.minimum(1, tt / att) * np.minimum(1, (sec - tt) / rel); x *= e / (np.abs(x).max() + 1e-6)
-    put(np.stack([x, np.roll(x, 300)], 1), t0, g, 0.01, 0.01, MUS)
-NOTE = lambda s: 440 * 2 ** ((s - 69) / 12)
-Am, F, C, G = [57, 64, 69, 72], [53, 60, 65, 69], [48, 55, 64, 67], [55, 62, 67, 71]
-t = T('s27'); seq = [Am, F, C, G, Am, F, C, G, F, C, G, C]
-lens = [4.4, 4.4, 4.4, 4.4, 3.8, 3.8, 3.8, 3.8]
-for ch, ln in zip(seq[:8], lens): pad(t, t + ln + 1.5, [NOTE(m) for m in ch], 0.11, 1.8, 1.6); t += ln
-# s43 swell: big C major with an octave on top, opening up the filter as the camera breaks the surface
-pad(T('s43'), DUR, [NOTE(m) for m in [48, 55, 60, 64, 67, 72, 76]], 0.12, 3.5, 3.0, cut=2600)
-pad(T('s43', 30), DUR, [NOTE(m) for m in [36, 43]], 0.12, 3.0, 3.0, cut=500)
-# soft "keys" arpeggio over the same chords from s38 (the lesson) to the end: additive piano-ish tone (decaying, slightly inharmonic partials)
-from scipy.signal import fftconvolve
-def keys(f, sec=2.2):
-    tt = np.arange(int(sec * SR)) / SR; x = np.zeros_like(tt)
-    for h in range(1, 9): x += h ** -1.3 * np.sin(2 * np.pi * f * h * np.sqrt(1 + 0.0004 * h * h) * tt) * np.exp(-tt * (0.9 + 0.8 * h))
-    return (x * np.minimum(1, tt / 0.004)).astype(np.float32)
-CH_T = []; t = T('s27')
-for ch, ln in zip(seq[:8], lens): CH_T.append((t, ch)); t += ln
-KEYS = np.zeros_like(MUS); step = 0.36; pat = [0, 1, 2, 3, 2, 1]; t = T('s38'); i = 0
-while t < DUR - 1.5:
-    ch = [c for (t0, c) in CH_T if t0 <= t][-1] if t < T('s43') else [48, 55, 60, 64]
-    m = sorted(ch)[pat[i % 6]] + 12; x = keys(NOTE(m)) * (0.8 + 0.2 * (i % 2 == 0))
-    a = int(t * SR); b = min(len(KEYS), a + len(x)); KEYS[a:b] += np.stack([x[:b - a] * 0.9, x[:b - a]], 1); t += step; i += 1
-# small room: exponential-noise IR, a different one per side
-ir = [(rng.standard_normal(int(1.6 * SR)) * np.exp(-np.arange(int(1.6 * SR)) / SR / 0.45)).astype(np.float32) for _ in range(2)]
-for c in range(2): KEYS[:, c] += 0.35 * fftconvolve(KEYS[:, c], ir[c])[:len(KEYS)] / np.abs(ir[c]).sum() * 40
-MUS += KEYS / (np.abs(KEYS).max() + 1e-6) * 0.09
-MUS[int(T('s36') * SR):int(SURF * SR)] = lp(MUS[int(T('s36') * SR):int(SURF * SR)], 900)                         # muffled under water
+# ---------- MUSIC: the film's shared score kit (post/music.py), c8 cues in post/c8_music.py; own stem, RMS 0.1 like c4
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import c8_music
+def D(shot): k = int(shot[1:]); return ((START[f's{k + 1:02d}'] if k < 43 else TOTAL) - START[shot]) / FPS
+MUS = c8_music.score(T, D, L, SR, SURF=SURF, END=DUR); MUS *= 0.1 / (rms(MUS[np.abs(MUS).max(1) > 1e-4]) + 1e-6)
+# (score is non-diegetic: not muffled under water; the SFX beds carry the underwater sound)
 
 # ---------- ducking, mix, limit, loudnorm
 e = np.abs(VOX); w = int(0.03 * SR); e = np.convolve(e, np.ones(w) / w, 'same'); on = (e > 0.015).astype(np.float32)
 a_rel = np.exp(-1 / (0.35 * SR)); gdk = lfilter([1 - a_rel], [1, -a_rel], on); gdk = np.maximum(gdk, np.convolve(on, np.ones(w) / w, 'same'))
 duck = 1 - (1 - 10 ** (-14 / 20)) * np.clip(gdk, 0, 1)
-BG = (SFX * 0.7 + MUS * 0.8) * duck[:, None]
+gm = maximum_filter1d(on, int(0.8 * SR)); gm = lfilter([1 - np.exp(-1 / (0.12 * SR))], [1, -np.exp(-1 / (0.12 * SR))], gm)   # hold across word gaps
+MUS_G = 0.8
+BG = SFX * 0.7 * duck[:, None] + MUS * (1 - (1 - 10 ** (-24 / 20)) * np.clip(gm, 0, 1))[:, None] * MUS_G   # music ducks 24 dB under the voice
 end = int(DUR * SR); fo = int(1.2 * SR); BG = BG[:end]; BG[end - fo:] *= np.linspace(1, 0, fo)[:, None]   # fade the bed, never the voice
 mix = BG + VOX[:end, None]
 pk = np.abs(mix).max(1); lim = 10 ** (-1 / 20); need = minimum_filter1d(np.minimum(1, lim / np.maximum(pk, 1e-6)), int(0.01 * SR))
