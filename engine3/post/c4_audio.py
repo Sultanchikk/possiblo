@@ -4,9 +4,9 @@
 # writes out/c4_full.wav (mix), out/c4_vox.wav, out/c4_sfx.wav (stems)
 import os, sys, subprocess, numpy as np
 from scipy.signal import lfilter, butter, sosfilt
-from scipy.ndimage import minimum_filter1d
-sys.path.insert(0, os.path.dirname(__file__)); import c4_timeline as TL
-OUT = 'out'; FPS = 30; SR = 44100; LIB = '../sfx_library'
+from scipy.ndimage import minimum_filter1d, maximum_filter1d
+sys.path.insert(0, os.path.dirname(__file__)); import c4_timeline as TL, c4_music
+MUS_G = 0.4; OUT = 'out'; FPS = 30; SR = 44100; LIB = '../sfx_library'
 SH, _, _ = TL.timeline(); BY = {s['id']: s for s in SH}
 DUR = SH[-1]['t0'] + SH[-1]['frames'] / FPS; L = int((DUR + 1.0) * SR); rng = np.random.default_rng(4)
 VOX = np.zeros(L, np.float32); SFX = np.zeros((L, 2), np.float32); USED = []
@@ -120,7 +120,6 @@ S('whale/fs723878_Totally_Unique.ogg', T('19', 10), 0.45, a=0, d=D('19') - 0.4, 
 S(BLOOP, T('20', 20), 0.35, lpf=1500); beat(T('21', 2)); beat(T('22', 4), 0.7); beat(T('22', 30), 0.75)
 S('crowd/fs844843_Rhythmic_Workout_Breathing_Male_Push_Up_Effort_192_kHz_Jeckl.ogg', T('22'), 0.35, a=4, d=D('22'), lpf=UW * 1.4, fo=0.3)
 S('rock/fs144161_Gravel_Pit.wav.ogg', T('23', 8), 0.4, a=5, d=1.0, lpf=1500)
-pad(T('24', 4), D('24') + 1.0, [392.0, 493.9, 587.3], 0.4, 0.05, 1.0)              # tiny triumphant sting
 S(DROP, T('25', 18), 0.3, hpf=900); S(WH, T('29'), 0.5, peak=(0, 2.4), pre=0.5, lpf=UW * 2)
 # ---- level 2 (1,000 m)
 S('ship/fs452106_wood_creaks_deep_door_or_ship_hull_quicker2.flac.ogg', T('32', 20), 0.4, peak=(0, 18), pre=0.2, d=2.0, lpf=UW, fo=0.6)
@@ -162,26 +161,25 @@ beat(T('108', 6), 0.8); beat(T('108', 32), 0.9)
 S('thunder/fs840628_Closeup_Thunder_Strike_01.ogg', T('109', 10), 0.8, peak=(0, 6), pre=0.01, d=3.0, lpf=900, fo=1.0); S(BOOM, T('109', 10), 1.0, peak=(0, 5), pre=0.01, lpf=1500); thump(T('109', 10), 38, 3.0, 0.7)
 S('water/fs675731_S35-12_Volcano_explosion_lava_runs_into_water.wav.ogg', T('110'), 0.6, a=2, d=D('110'), lpf=900, fi=0.1, fo=0.8)
 S(GROAN, T('111', 4), 0.55, a=4, d=D('111') - 0.2, lpf=260, fi=0.5, fo=0.8); S('whale/fs723878_Totally_Unique.ogg', T('111', 10), 0.25, a=6, d=1.4, lpf=900, fo=0.6)
-pad(T('111', 40), D('111') - 40 / FPS + D('112') + D('113'), [196.0, 246.9, 293.7], 0.3, 1.2, 1.5)          # the music comes back
 S('water/fs718503_WATRImpt_Impact12_InMotionAudio_FREESampleSunday.ogg', T('115', 50), 0.35, peak=(0, 2), lpf=700)
 S('crowd/fs613579_3_Year_Old_Girl_Screams_and_Laugh.ogg', T('117', 4), 0.45, a=0, d=D('117') - 0.2, lpf=UW * 2.5, fo=0.5)
 S('water/fs493077_12_Stream_Muddy_Current_Dark_Trickling_Drips_Flowing_Underwa.ogg', T('117'), 0.3, a=10, d=D('117') + D('118') + D('119'), lpf=1200, bed=True, fi=0.3, fo=0.6)
-pad(T('116'), D('116') + D('117') + D('118') + D('119'), [261.6, 329.6, 392.0], 0.22, 0.8, 1.0)
 # ---- level 5 (10,935 m)
 beat(T('122', 2), 0.9)
 S(BOOM, T('123', 6), 1.0, peak=(0, 5), pre=0.01, lpf=700); thump(T('123', 6), 34, 3.0, 0.75); S('rock/fs144161_Gravel_Pit.wav.ogg', T('123', 7), 0.3, a=2, d=1.6, lpf=900, fo=0.8)
 S('metal/fs669692_designed_metal_shearing_ripping.wav.ogg', T('128', 12), 0.45, a=1, d=1.4, lpf=500, fo=0.5)
 S('metal/fs726486_Impact_on_metal.ogg', T('129', 4), 0.5, peak=(0, 2.2), lpf=700); S('impact/fs757146_Riser_Hit_sfx_102.ogg', T('129', 14), 0.5, peak=(0, 4), pre=0.8, lpf=4000)
-pad(T('129', 22), D('129') - 22 / FPS + 0.5, [220.0, 277.2, 329.6, 440.0], 0.45, 0.05, 0.8)                  # choir-like chord
 S(DULL, T('133', 26), 0.9, lpf=500); thump(T('133', 26), 40, 1.5, 0.5); S(RUSH, T('135'), 0.35, peak=(0, 8), pre=0.6, d=D('135'), lpf=UW * 2.5, fo=0.6)
-pad(T('142', 20), D('142') - 20 / FPS + 0.5, [196.0, 246.9, 293.7, 392.0], 0.5, 1.6, 0.8)                     # warm swell
 
 # ---------- duck, limit, normalise
 e = np.convolve(np.abs(VOX), np.ones(int(0.03 * SR)) / (0.03 * SR), 'same'); on = (e > 0.015).astype(np.float32)
 a_rel = np.exp(-1 / (0.35 * SR)); g = lfilter([1 - a_rel], [1, -a_rel], on); g = np.maximum(g, np.convolve(on, np.ones(int(0.03 * SR)) / (0.03 * SR), 'same'))
 gg = np.clip(g, 0, 1)[:, None]; LOW = lp(lp(SFX, 160), 160); HI = SFX - LOW          # two-band duck: the rumble/thump band goes down a further 12 dB under speech
 SFX = (HI * (1 - (1 - 10 ** (-25 / 20)) * gg) + LOW * (1 - (1 - 10 ** (-32 / 20)) * gg)) * 0.55
-end = int(DUR * SR); mix = (SFX + VOX[:, None])[:end] * 0.6
+MUS = c4_music.score(T, D, L, SR); MUS *= 0.1 / (rms(MUS[np.abs(MUS).max(1) > 1e-4]) + 1e-6)   # synthesised score, own stem
+gm = maximum_filter1d(on, int(0.8 * SR)); gm = lfilter([1 - np.exp(-1 / (0.12 * SR))], [1, -np.exp(-1 / (0.12 * SR))], gm)[:, None]   # hold across word gaps
+MUS = MUS * (1 - (1 - 10 ** (-24 / 20)) * np.clip(gm, 0, 1)) * MUS_G             # music ducks 24 dB under the voice
+end = int(DUR * SR); mix = (SFX + MUS + VOX[:, None])[:end] * 0.6
 pk = np.abs(mix).max(1); need = np.minimum(1, 10 ** (-1 / 20) / np.maximum(pk, 1e-6)); need = minimum_filter1d(need, int(0.01 * SR))
 gr = lfilter([1 - np.exp(-1 / (0.08 * SR))], [1, -np.exp(-1 / (0.08 * SR))], 1 - need); gr = np.maximum(1 - need, gr); mix *= (1 - gr)[:, None]
 import json
@@ -193,5 +191,5 @@ def wav(x, name, norm=True):
         m = json.loads(r[r.rindex('{'):r.rindex('}') + 1])
         af = ['-af', f"loudnorm=I=-16:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true"]
     subprocess.run(['ffmpeg', '-y', '-v', 'error'] + inp + af + ['-ar', str(SR), f'{OUT}/{name}'], check=True)
-VOX[:end].astype(np.float32).tofile(f'{OUT}/c4_vox.f32'); wav(mix, 'c4_full.wav'); wav(VOX[:end], 'c4_vox.wav', False); wav(SFX[:end], 'c4_sfx.wav', False); os.remove(f'{OUT}/_c4.f32')
-print('duration', round(DUR, 2), 's; library samples used:', len(set(USED)))
+VOX[:end].astype(np.float32).tofile(f'{OUT}/c4_vox.f32'); wav(mix, 'c4_full.wav'); wav(VOX[:end], 'c4_vox.wav', False); wav(SFX[:end], 'c4_sfx.wav', False); wav(MUS[:end], 'c4_mus.wav', False); os.remove(f'{OUT}/_c4.f32')
+print('rms sfx', round(rms(SFX[:end]), 4), 'mus', round(rms(MUS[:end]), 4)); print('duration', round(DUR, 2), 's; library samples used:', len(set(USED)))
