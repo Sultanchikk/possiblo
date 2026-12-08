@@ -1,6 +1,6 @@
 // c7 s41: wide, slow-mo, lightning behind. Biscuit breaches under the first boat and lifts it 10 m into the air; it flips over,
 // silhouetted against a lightning flash. Impact frames on the hit (post, f10-11). Tilt up. Shark wash, engine chokes, thunder.
-import * as K from '/core/kit.js'; import { sea, FPS, POOL } from '/scenes/lib/c7/sea.js'; import { megalodon } from '/scenes/lib/stubs/creatures.js';   // PLACEHOLDER: creatures
+import * as K from '/core/kit.js'; import { sea, FPS, POOL } from '/scenes/lib/c7/sea.js'; import { megalodon } from '/scenes/lib/c7/beasts.js';   // c4 lib/creatures.js via the c7 axis adapter
 import { riflemen } from '/scenes/lib/c7/riflemen.js'; const { THREE } = K;
 export async function build(E) {
   const { camera, scene, addFluid } = E, N = 75; const BX = POOL[0] + 2, BZ = POOL[1] + 5; const r = K.rnd(41);

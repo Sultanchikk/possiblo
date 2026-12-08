@@ -2,7 +2,7 @@
 // Suit S comes up behind him (-z side), facing the same way, and swings its right fist into his back.
 //   const B = sceneB(E) -> {A, D, k, S, K0, fw, side, DY, say, kStand(extra), suit(p), others}
 // suit(p): p = {wind 0..1, punch 0..1, lean, broken 0..1 (right elbow folded backwards), y}
-import * as K from '/core/kit.js'; import { sceneA } from '/scenes/lib/c7/sceneA.js'; import { exosuit } from '/scenes/lib/stubs/fleet.js';   // PLACEHOLDER: switch to /scenes/lib/fleet.js
+import * as K from '/core/kit.js'; import { sceneA } from '/scenes/lib/c7/sceneA.js'; import { exosuit } from '/scenes/lib/fleet.js';   
 import { EXO, exoWalk } from '/scenes/lib/c7/poses.js'; import { ccd } from '/scenes/lib/c7/ik.js'; import { POSES } from '/scenes/lib/kirito.js';
 const { THREE } = K;
 export { exoWalk };

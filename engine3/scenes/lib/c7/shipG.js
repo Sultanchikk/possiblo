@@ -27,8 +27,7 @@ export function shipG(E, opts = {}) {
   box(100, 0.06, 17.4, deckM, SHIP[0] - 2, DY - 0.03, SHIP[2]);
   for (let x = -45; x < 55; x += 3) box(0.03, 0.065, 17.4, darkM, x, DY - 0.02, SHIP[2]);
   box(100, 0.07, 0.12, yel, SHIP[0] - 2, DY - 0.02, RAILZ + 1.6);
-  for (let x = -40; x <= 52; x += 1.8) box(0.06, 1.1, 0.06, railM, x, DY + 0.55, RAILZ);
-  for (const y of [0.55, 1.1]) box(92, 0.05, 0.05, railM, 6, DY + y, RAILZ);
+  // the rail itself is the flagship's (lib/c7/flagship.js, x = +-8.4 local = world z RAILZ)
   // clutter: bollards, a winch, crates, the hatch to below deck (s74)
   for (const x of [-6, 22, 36]) { const b = K.tagMesh(new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.6, 14), darkM)); b.position.set(x, DY + 0.3, RAILZ + 0.9); scene.add(b); }
   box(2.2, 1.3, 1.6, K.toon('#6b3b2b', '#2a140e'), 24, DY + 0.65, 120.5); box(1.4, 1.0, 1.4, K.toon('#5d6a3e', '#232a14'), 26, DY + 0.5, 121.6);

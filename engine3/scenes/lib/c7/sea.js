@@ -3,7 +3,7 @@
 //   const S = sea(E, opts) -> {W, ship, boats[], men[], bolt(strength), update(t, camera)}
 //   opts: {boats: [[x, z, yaw]], men: n (warriors in the water), ship: bool}
 import * as K from '/core/kit.js'; import { world, FPS } from '/scenes/lib/hookworld.js'; import { waveHeight } from '/scenes/lib/ocean.js';
-import { speedboat, flagship } from '/scenes/lib/stubs/fleet.js';   // PLACEHOLDER: speedboat -> /scenes/lib/fleet.js; flagship waits for the sailing-ship decision
+import { speedboat } from '/scenes/lib/fleet.js'; import { flagship } from '/scenes/lib/c7/flagship.js';   // sailing flagship: c7's own (user's decision)
 import { tribesman } from '/scenes/lib/tribe.js';
 const { THREE } = K;
 export { FPS };

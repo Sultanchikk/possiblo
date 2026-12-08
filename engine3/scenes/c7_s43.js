@@ -1,5 +1,5 @@
 // c7 s43: wide. Biscuit's back and fin slide under the second boat; it is nudged up on one tube and rolls over. Hull bang, yells.
-import * as K from '/core/kit.js'; import { sea, FPS, POOL } from '/scenes/lib/c7/sea.js'; import { megalodon } from '/scenes/lib/stubs/creatures.js';   // PLACEHOLDER: creatures
+import * as K from '/core/kit.js'; import { sea, FPS, POOL } from '/scenes/lib/c7/sea.js'; import { megalodon } from '/scenes/lib/c7/beasts.js';   // c4 lib/creatures.js via the c7 axis adapter
 import { riflemen } from '/scenes/lib/c7/riflemen.js'; const { THREE } = K;
 export async function build(E) {
   const { camera, scene, addFluid } = E, N = 45; const BX = POOL[0] - 6, BZ = POOL[1] + 3; const r = K.rnd(43);

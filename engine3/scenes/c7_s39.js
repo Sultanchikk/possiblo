@@ -1,5 +1,5 @@
 // c7 s39: hold on black water. Far below, two huge eyes open. Silence, one heartbeat.
-import * as K from '/core/kit.js'; import { megalodon } from '/scenes/lib/stubs/creatures.js';   // PLACEHOLDER: switch to /scenes/lib/creatures.js
+import * as K from '/core/kit.js'; import { megalodon } from '/scenes/lib/c7/beasts.js';   // c4 lib/creatures.js via the c7 axis adapter
 const { THREE } = K;
 export async function build(E) {
   const { scene, camera, G, SKY, INK, GLOW, RAIN, addParticles } = E, N = 60; const r = K.rnd(39);

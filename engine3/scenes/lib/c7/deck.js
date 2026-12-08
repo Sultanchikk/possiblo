@@ -2,8 +2,8 @@
 // cages and exosuits from the fleet. Every deck shot of c7 builds this and drives its own camera.
 //   const D = deck(E, opts) -> {W, C, DY (deck top), nalu, net, suits[], cages[], rail, NZ:[x,z], update(t, camera)}
 import * as K from '/core/kit.js'; import { world, FPS } from '/scenes/lib/hookworld.js'; import { crater, CRATER, FLAMES_BACK } from '/scenes/lib/crater.js';
-import { exosuit, cage } from '/scenes/lib/stubs/fleet.js';   // PLACEHOLDER: switch to /scenes/lib/fleet.js
-import { tribesman } from '/scenes/lib/stubs/tribe.js';       // PLACEHOLDER: switch to /scenes/lib/tribe.js
+import { exosuit } from '/scenes/lib/fleet.js'; import { cage } from '/scenes/lib/stubs/fleet.js';   // cage stays mine: c6's cage has no hinged door (s48/s49 rip doors off)
+import { tribesman } from '/scenes/lib/tribe.js';
 import { net as makeNet } from '/scenes/lib/c7/net.js'; import { EXO } from '/scenes/lib/c7/poses.js';
 const { THREE } = K;
 export { FPS, CRATER };
@@ -22,7 +22,7 @@ export function deck(E, opts = {}) {
   // Nalu: lying face down, head toward the rail, the right arm reaching for it
   let nalu = null;
   if (opts.nalu !== false) {
-    nalu = tribesman(scene, 'nalu');
+    nalu = tribesman(scene, 'nalu'); nalu.wet && nalu.wet(1);
     const down = opts.nalu !== 'back';
     nalu.set(down ? NALU.faceDown : NALU.onBack); nalu.root.rotation.set(down ? Math.PI / 2 : -Math.PI / 2, 0, down ? 0 : Math.PI);
     nalu.root.position.set(NZ[0], DY + (down ? 0.13 : 0.12), NZ[1] - (down ? 0.85 : -0.85));

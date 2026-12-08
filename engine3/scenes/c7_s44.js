@@ -1,5 +1,5 @@
 // c7 s44: high angle. Biscuit circles the warriors in the water, a slow living wall, fin out. Slow crane down. N10a at f8, N10b at f62.
-import * as K from '/core/kit.js'; import { sea, FPS, POOL } from '/scenes/lib/c7/sea.js'; import { megalodon } from '/scenes/lib/stubs/creatures.js';   // PLACEHOLDER: creatures
+import * as K from '/core/kit.js'; import { sea, FPS, POOL } from '/scenes/lib/c7/sea.js'; import { megalodon } from '/scenes/lib/c7/beasts.js';   // c4 lib/creatures.js via the c7 axis adapter
 const { THREE } = K;
 export async function build(E) {
   const { camera, scene, addParticles } = E, N = 115; const S = sea(E, { men: 8, amp: 0.7 }); const m = megalodon(scene); const RR = 11.5;

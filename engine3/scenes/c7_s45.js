@@ -1,12 +1,12 @@
 // c7 s45: medium, comic beat. The giant squid's arms wrap a third speedboat, lift it dripping, turn it over and set it down on its roof,
 // politely. Squid "plop" at f22. N11 at f36.
-import * as K from '/core/kit.js'; import { sea, FPS, POOL } from '/scenes/lib/c7/sea.js'; import { squid } from '/scenes/lib/stubs/creatures.js';   // PLACEHOLDER: creatures
+import * as K from '/core/kit.js'; import { sea, FPS, POOL } from '/scenes/lib/c7/sea.js'; import { squid } from '/scenes/lib/c7/beasts.js';   // c4 lib/creatures.js via the c7 axis adapter
 import { riflemen } from '/scenes/lib/c7/riflemen.js'; import { ccd } from '/scenes/lib/c7/ik.js'; const { THREE } = K;
 export async function build(E) {
   const { camera, scene, addParticles } = E, N = 85; const BX = POOL[0] + 9, BZ = POOL[1] - 2;
   const S = sea(E, { men: 0, boats: [[BX, BZ, -0.4]], amp: 0.5 }), b = S.boats[0]; b.free = true;
   const R = riflemen(E, [[0.5, 0.4, 0], [-0.5, -1.6, 0]], 0); R.men.forEach(m => { b.root.add(m.w.root); m.w.root.position.y = 0.35; m.rifle.visible = false; m.w.set({ armL: -2.8, armR: -2.8, elbL: -0.1, elbR: -0.1 }); });
-  const q = squid(scene); q.root.position.set(BX, -8.5, BZ); q.root.rotation.set(0, 0.4, Math.PI);   // upside down: arms up out of the water
+  const q = squid(scene, { len: 6.5 }); q.root.position.set(BX, -8.5, BZ); q.root.rotation.set(0, 0.4, Math.PI);   // upside down: arms up out of the water
   const r = K.rnd(45), ND = 300, DR = addParticles(ND, { col: '#cfe2ee', stretch: 0.5 }), dq = []; for (let i = 0; i < ND; i++) dq.push([(r() - 0.5) * 5, r(), (r() - 0.5) * 2, r()]);
   return { frames: N, update(f) {
     const t = f / FPS; S.update(t, camera);

@@ -1,5 +1,5 @@
 // c7 s40: underwater, wide, looking up. A huge dark shape rises fast at the boat hulls. Rising rumble.
-import * as K from '/core/kit.js'; import { under, FPS } from '/scenes/lib/c7/under.js'; import { megalodon } from '/scenes/lib/stubs/creatures.js';   // PLACEHOLDER: creatures
+import * as K from '/core/kit.js'; import { under, FPS } from '/scenes/lib/c7/under.js'; import { megalodon } from '/scenes/lib/c7/beasts.js';   // c4 lib/creatures.js via the c7 axis adapter
 const { THREE } = K;
 export async function build(E) {
   const { camera, scene } = E, N = 40; const U = under(E, { depth: 4.5, beamI: 0.6 }); U.k.root.visible = false; camera.fov = 62;

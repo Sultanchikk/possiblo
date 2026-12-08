@@ -2,7 +2,7 @@
 //   const U = under(E, opts) -> {W, k, C (his chest point), bullets[], bubbles(step), float(t, extra), boats[], update(t, camera)}
 //   opts: {depth: chest depth (m), boats: bool, beams: bool}
 import * as K from '/core/kit.js'; import { world, FPS } from '/scenes/lib/hookworld.js'; import { kirito, POSES } from '/scenes/lib/kirito.js';
-import { speedboat } from '/scenes/lib/stubs/fleet.js';   // PLACEHOLDER: switch to /scenes/lib/fleet.js
+import { speedboat } from '/scenes/lib/fleet.js';   
 const { THREE } = K;
 export { FPS };
 export const ZERO = Object.fromEntries(['hips', 'spine', 'chest', 'neck', 'head', 'shL', 'shR', 'elL', 'elR', 'wrL', 'wrR', 'hipL', 'hipR', 'knL', 'knR', 'anL', 'anR', 'toeL', 'toeR'].map(n => [n, [0, 0, 0]]));
