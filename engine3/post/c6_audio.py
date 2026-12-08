@@ -1,10 +1,10 @@
 # c6 audio (copied from hook_audio.py): VOICE stem (narration n8 + Nalu's two lines from film/lines), SFX from ../sfx_library chosen by hand
-# per shot (deliver/c6/shotlist.md sound column), a synth music bed (no music folder in the library: pad + underwater drum pulse),
+# per shot (deliver/c6/shotlist.md sound column), the film score from post/c6_music.py (shared kit post/music.py) as its own stem,
 # SFX ducked -14 dB under the voice, peak limit, loudnorm -16. Builds deliver/c6/c6_preview.mp4 (720p, crf 26) from deliver/c6/shots.
 # usage (from engine3/): python3 post/c6_audio.py
 import os, re, glob, subprocess, numpy as np
 from scipy.signal import lfilter, butter, sosfilt
-OUT = 'out'; FPS = 30; SR = 44100; TTS = '../film/Trench_TTS'; LINES = '../film/lines'; LIB = '../sfx_library'; NAR = f'{TTS}/n8.mp3'; DL = '../deliver/c6'
+MUS_G = 0.45; OUT = 'out'; FPS = 30; SR = 44100; TTS = '../film/Trench_TTS'; LINES = '../film/lines'; LIB = '../sfx_library'; NAR = f'{TTS}/n8.mp3'; DL = '../deliver/c6'
 SHOTS = [f's{i:02d}' for i in range(1, 36)]; SHOTS.insert(SHOTS.index('s22') + 1, 's22b')   # s22b: Nalu's point of view (new)
 def nframes(s): return int(re.search(r'frames:\s*(\d+)', open(f'scenes/c6_{s}.js').read()).group(1))
 START = {}; n = 0
@@ -148,7 +148,6 @@ S('water/fs675731_S35-12_Volcano_explosion_lava_runs_into_water.wav.ogg', T('s05
 S('whoosh/fs812685_Sound_Design_Elements_Whoosh_SFX_048.ogg', T('s07', 6), 0.6, peak=(0, 2.4), pre=0.5, lpf=UW * 3)
 S('heartbeat/fs701100_Heartbeat_Loop_73_146_BPM.wav.ogg', T('s08'), 0.5, a=0, d=36 / FPS, fi=0.1, fo=0.1, lpf=300)
 # music: rises from the launch to the surface, drops out at s10
-score_ascent(T('s05', 14), T('s10') - T('s05', 14))
 # s10-s11 50 m below the surface: muffled rain hiss above, a thunk on a hull, bubbles
 S('rain/fs768870_heavy_rain_outside.ogg', T('s10'), 0.3, a=2, d=T('s13') - T('s10'), fi=0.6, fo=0.3, bed=True, lpf=600)
 S('impact/Dull_thud.ogg', T('s11', 6), 0.6, lpf=500)
@@ -171,22 +170,14 @@ S('thunder/fs534023_Thunderclap.ogg', T('s19', 12), 0.2, peak=(0, 4), pre=0.01, 
 S('metal/fs492473_Metal_Chain.wav.ogg', T('s21', 34), 0.35, peak=(0, 3), pre=0.02, d=1.2)                               # net clang, buzz cuts
 S('metal/fs726486_Impact_on_metal.ogg', T('s21', 34), 0.2, peak=(0, 2.2), lpf=1200)
 # tension drone on the deck (quiet, under the beds)
-score_deck(T('s13'), T('s22') - T('s13'))
 # s22-s25 Nalu dies. The ostinato stops; a slow warm pad C -> Am -> F and a few soft plucked notes under 'Then he sees you' and
 # 'Sorry'; three heartbeats, each weaker; the world goes muffled; the music cuts dead on the thud; one thin note rings into the rain.
 TH = T('s24', 50)
-pad(T('s22b'), T('s23') - T('s22b') + 0.6, [130.81, 196.0, 293.66, 329.63], 0.30)
-pad(T('s23'), T('s23', 62) - T('s23') + 0.6, [110.0, 220.0, 261.63, 329.63], 0.32)
-x = np.arange(int((TH - T('s23', 62)) * SR)) / SR; mput(mono(lp(sum(np.sin(2 * np.pi * f0 * x + k) for k, f0 in enumerate([87.31, 174.61, 261.63, 349.23, 440.0])) / 5 * np.minimum(1, x / 1.2), 1600).astype(np.float32)), T('s23', 62), 0.36, 0.4, 0.015)
-for sh, fr, f0 in [('s22b', 20, 392.0), ('s23', 0, 659.25), ('s23', 40, 587.33), ('s23', 78, 523.25), ('s24', 22, 440.0)]:
-    mput(mono(lp(note(f0, 2.6, 3, 0.006, 0.9), 2500)), T(sh, fr), 0.16, 0.003, 0.4)
 for (sh, fr), gg in zip([('s23', 46), ('s23', 80), ('s24', 8), ('s24', 40)], [0.7, 0.5, 0.36, 0.22]):
     S('heartbeat/fs232481_RWHeart.wav.ogg', T(sh, fr), gg, a=0, d=0.75, lpf=380)
 # s26-s29 Kirito in the water: waves at his chin, the rain fades, one heartbeat, a rising tone, then silence
 S('water/fs574546_Waves_ocean_med_good_distinction_between_cu_Saint_John_19092.ogg', T('s26'), 0.45, a=4, d=T('s29', 30) - T('s26'), fi=0.4, fo=1.5, bed=True)
 S('heartbeat/fs232481_RWHeart.wav.ogg', T('s27', 20), 1.0, a=0, d=0.75, lpf=400)
-rl = T('s29') - T('s28'); x = np.arange(int(rl * SR)) / SR; tone = np.sin(2 * np.pi * np.cumsum(70 + 60 * (x / rl) ** 2) / SR) * (x / rl) ** 1.5
-mput(mono(lp(tone.astype(np.float32), 600)), T('s28'), 0.25, 0.05, 0.01)                                                   # low rising tone, cut hard at s29
 # s30-s35 the replay (as the hook): rain stops + rumble, hydraulic whine, burst, rotor, glass + cup, crash + fire
 S('water/fs875512_Ambient_Deep_Bubbly_Rumble_Loop.ogg', T('s30'), 0.5, a=10, d=T('s32', 11) - T('s30'), fi=0.6, fo=0.05, bed=True, lpf=300)
 S('rain/fs592483_Heavy_Rain_to_Lesser.ogg', T('s30'), 0.35, a=0, d=60 / FPS, fi=0.1, fo=0.6, bed=True)
@@ -208,16 +199,18 @@ S('metal/fs669692_designed_metal_shearing_ripping.wav.ogg', T('s35', 2), 0.35, a
 # ---------- the world goes muffled while Nalu dies (s23 -> s25), back to full on the cut to Kirito
 tt = np.arange(L) / SR; m = np.interp(tt, [T('s23', 40), T('s24', 10), T('s25', 60), T('s26', 6)], [1, 0.35, 0.35, 1]).astype(np.float32)
 SFX[:] = SFX * m[:, None] + lp(SFX, 650) * (0.85 * (1 - m))[:, None]
-MUS[int(TH * SR):int(T('s26') * SR)] = 0                                                   # the music cuts dead on the thud
 S('impact/fs346694_Body_fall_02.wav.ogg', TH, 1.0, peak=(0, 2), pre=0.01)                  # heavy thud on steel (not muffled)
 S('metal/fs726486_Impact_on_metal.ogg', TH, 0.3, peak=(0, 2.2), lpf=800)
 put(mono(lp(sine(41, 1.2) * env(int(1.2 * SR), 0.002, 0.25), 120)), TH, 0.5)
-x = np.arange(int((T('s26') - TH + 0.5) * SR)) / SR; ring = (np.sin(2 * np.pi * 1318.5 * x) * 0.6 + np.sin(2 * np.pi * 659.25 * x)) * np.exp(-x / 1.6) * np.minimum(1, x / 0.3)
-mput(mono(ring.astype(np.float32)), TH + 0.25, 0.05, 0.2, 0.4)                               # one thin note rings out into the rain
 # ---------- music bus joins the SFX bus (ducked with it)
 _e = np.convolve(np.abs(VOX), np.ones(1323) / 1323, 'same') > 0.015; _ar = np.exp(-1 / (0.8 * SR))
 _g = np.clip(np.maximum(lfilter([1 - _ar], [1, -_ar], _e.astype(np.float32)), np.convolve(_e, np.ones(4410) / 4410, 'same')), 0, 1)
-SFX += MUS * 0.45 * (1 - 0.6 * _g)[:, None]          # the music dips a further -8 dB under the narration (its peak in s09 sits under N4/N5)
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import c6_music     # the film score (post/music.py kit), own stem
+MUS = c6_music.score(T, DUR, L, SR); MUS *= 0.1 / (rms(MUS[np.abs(MUS).max(1) > 1e-4]) + 1e-6)
+from scipy.ndimage import maximum_filter1d
+gm = maximum_filter1d((np.convolve(np.abs(VOX), np.ones(1323) / 1323, 'same') > 0.015).astype(np.float32), int(0.8 * SR))
+gm = lfilter([1 - np.exp(-1 / (0.12 * SR))], [1, -np.exp(-1 / (0.12 * SR))], gm)
+MUS = (MUS * (1 - (1 - 10 ** (-24 / 20)) * np.clip(gm, 0, 1))[:, None]).astype(np.float32)          # music ducks 24 dB under the voice
 # ---------- duck SFX under the voice: -14 dB while speaking (30 ms attack, 350 ms release)
 e = np.abs(VOX); w = int(0.03 * SR); e = np.convolve(e, np.ones(w) / w, 'same'); on = (e > 0.015).astype(np.float32)
 g = np.empty_like(on); a_att = np.exp(-1 / (0.03 * SR)); a_rel = np.exp(-1 / (0.6 * SR)); acc = 0.0
@@ -225,7 +218,7 @@ g = lfilter([1 - a_rel], [1, -a_rel], on)                                       
 g = np.maximum(g, np.convolve(on, np.ones(int(0.03 * SR)) / (0.03 * SR), 'same'))  # fast attack
 duck = 1 - (1 - 10 ** (-14 / 20)) * np.clip(g, 0, 1)
 SFX *= (duck * 0.42)[:, None]          # c6: quieter SFX bus than the hook (dense beds) and a 600 ms release so word gaps stay ducked
-mix = SFX + VOX[:, None]
+mix = SFX + MUS * MUS_G + VOX[:, None]
 # fade out + simple lookahead peak limiter at -1 dBFS (no saturation on the voice)
 end = int(DUR * SR); fo = int(0.8 * SR); mix[end - fo:end] *= np.linspace(1, 0, fo)[:, None]; mix = mix[:end]
 pk = np.abs(mix).max(1); lim = 10 ** (-1 / 20); need = np.minimum(1, lim / np.maximum(pk, 1e-6))
@@ -237,7 +230,7 @@ os.makedirs(f'{OUT}/c6_audio', exist_ok=True)
 mix.astype(np.float32).tofile(f'{OUT}/c6_audio/full.f32')
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', f'{OUT}/c6_audio/full.f32', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', str(SR), f'{OUT}/c6_audio/full.wav'], check=True)
 # stems for tools/voicecheck.py
-for nm, x in [('vox', np.stack([VOX[:end], VOX[:end]], 1)), ('bg', SFX[:end])]:
+for nm, x in [('vox', np.stack([VOX[:end], VOX[:end]], 1)), ('bg', SFX[:end] + MUS[:end] * MUS_G), ('mus', MUS[:end])]:
     x.astype(np.float32).tofile(f'{OUT}/c6_audio/{nm}.f32')
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', f'{OUT}/c6_audio/{nm}.f32', f'{OUT}/c6_audio/{nm}.wav'], check=True)
 VOX[:end].astype(np.float32).tofile(f'{OUT}/c6_audio/vox_mono.f32')      # for ../tools/voicecheck.py
