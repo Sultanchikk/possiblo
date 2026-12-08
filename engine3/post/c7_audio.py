@@ -1,7 +1,8 @@
 # c7 audio mix (copied from hook_audio.py): VOICE stem = n9/n10_ending narration + the pre-cut dialogue clips (rows parsed from
 # deliver/c7/shotlist.md), SFX stem = library samples per scene, ducked under the voice, limited, loudness-normalised.
 # Then builds ../deliver/c7/c7_preview.mp4 (720p, crf 26) from the shot mp4s.  usage (from engine3/): python3 post/c7_audio.py
-import os, re, glob, subprocess, numpy as np
+import os, re, sys, glob, subprocess, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import c7_music
 from scipy.signal import lfilter, butter, sosfilt
 OUT = 'out/c7'; FPS = 30; SR = 44100; TTS = '../film/Trench_TTS'; LINES = '../film'; LIB = '../sfx_library'; SH = '../deliver/c7/shots'
 def nframes(p): return int(subprocess.run(['ffprobe', '-v', '0', '-count_packets', '-select_streams', 'v', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout)
@@ -146,9 +147,15 @@ e = np.abs(VOX); w = int(0.03 * SR); e = np.convolve(e, np.ones(w) / w, 'same');
 g = np.empty_like(on); a_att = np.exp(-1 / (0.03 * SR)); a_rel = np.exp(-1 / (0.35 * SR)); acc = 0.0
 g = lfilter([1 - a_rel], [1, -a_rel], on)                                         # smooth release
 g = np.maximum(g, np.convolve(on, np.ones(int(0.03 * SR)) / (0.03 * SR), 'same'))  # fast attack
-duck = 1 - (1 - 10 ** (-14 / 20)) * np.clip(g, 0, 1)
-SFX *= (duck * 0.7)[:, None]
-mix = SFX + VOX[:, None]
+from scipy.ndimage import maximum_filter1d as _mx; g = np.maximum(g, lfilter([1 - np.exp(-1 / (0.12 * SR))], [1, -np.exp(-1 / (0.12 * SR))], _mx(on, int(0.6 * SR)))); gg = np.clip(g, 0, 1)[:, None];   # hold across word gaps
+LOW = sosfilt(sos('lowpass', 160), sosfilt(sos('lowpass', 160), SFX, axis=0), axis=0).astype(np.float32); HI = SFX - LOW   # two-band duck (as c4)
+SFX = (HI * (1 - (1 - 10 ** (-22 / 20)) * gg) + LOW * (1 - (1 - 10 ** (-30 / 20)) * gg)) * 0.7
+# ---------- MUSIC stem (c7_music.py on the shared kit): RMS 0.1, ducked 24 dB under the voice (held across word gaps)
+from scipy.ndimage import maximum_filter1d
+MUS = c7_music.score(T, DUR, L, SR); MUS *= 0.1 / (rms(MUS[np.abs(MUS).max(1) > 1e-4]) + 1e-6)
+gm = maximum_filter1d(on, int(0.8 * SR)); gm = lfilter([1 - np.exp(-1 / (0.12 * SR))], [1, -np.exp(-1 / (0.12 * SR))], gm)[:, None]
+MUS = (MUS * (1 - (1 - 10 ** (-24 / 20)) * np.clip(gm, 0, 1)) * 0.7).astype(np.float32)
+mix = SFX + MUS + VOX[:, None]
 # fade out + simple lookahead peak limiter at -1 dBFS (no saturation on the voice)
 end = int(DUR * SR); fo = int(0.8 * SR); mix[end - fo:end] *= np.linspace(1, 0, fo)[:, None]; mix = mix[:end]
 pk = np.abs(mix).max(1); lim = 10 ** (-1 / 20); need = np.minimum(1, lim / np.maximum(pk, 1e-6))
@@ -158,7 +165,7 @@ need = minimum_filter1d(need, la * 2); gr = lfilter([1 - np.exp(-1 / (0.08 * SR)
 mix *= (1 - gr)[:, None]
 mix.astype(np.float32).tofile(f'{OUT}/c7_mix.f32')
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', f'{OUT}/c7_mix.f32', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', str(SR), f'{OUT}/c7_mix.wav'], check=True)
-VOX[:end].astype(np.float32).tofile(f'{OUT}/c7_vox.f32')
+VOX[:end].astype(np.float32).tofile(f'{OUT}/c7_vox.f32'); print('rms sfx', round(rms(SFX[:end]), 4), 'mus', round(rms(MUS[:end]), 4)); SFX[:end].astype(np.float32).tofile(f'{OUT}/c7_sfx.f32'); MUS[:end].astype(np.float32).tofile(f'{OUT}/c7_mus.f32')
 open(f'{OUT}/c7_concat.txt', 'w').write(''.join(f"file '{os.path.abspath(SH)}/c7_s{i:02d}.mp4'\n" for i in range(1, 81)))
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', f'{OUT}/c7_concat.txt', '-i', f'{OUT}/c7_mix.wav', '-vf', 'scale=1280:720', '-c:v', 'libx264', '-crf', '26', '-preset', 'medium',
                 '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-shortest', '../deliver/c7/c7_preview.mp4'], check=True)
