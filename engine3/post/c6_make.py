@@ -1,6 +1,7 @@
 # c6 shot pipeline: full render of c6_sNN -> deliver/c6/shots/c6_sNN.mp4 (1080p, x264 crf 18, no sound) + a 4-frame strip.
 # usage (from engine3/): python3 post/c6_make.py s01 [s02 ...] [--src s05p]   (frames come from the scene's own count)
 import sys, os, re, glob, subprocess, cv2, numpy as np
+sys.path.insert(0, os.path.dirname(__file__)); import c6_post
 os.environ.setdefault('PW_CHROMIUM', '/opt/pw-browsers/chromium')
 DL = '../deliver/c6'; os.makedirs(f'{DL}/shots', exist_ok=True)
 def nframes(s): return int(re.search(r'frames:\s*(\d+)', open(f'scenes/c6_{s}.js').read()).group(1))
@@ -17,5 +18,5 @@ def strip(s, src):
 if __name__ == '__main__':
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     for s in args:
-        src = render(s); p = f'out/c6_{s}p'; src = p if os.path.isdir(p) else src
+        src = render(s); src = c6_post.apply(s, src)          # chalk / impact frames (rebuilt from the fresh render every time)
         encode(s, src); cv2.imwrite(f'out/strip_{s}.jpg', strip(s, src)); print('done', s, src)
