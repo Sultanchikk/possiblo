@@ -29,8 +29,8 @@ export function netScene(E, opts = {}) {
     if (shake) for (const n of ['shL', 'shR', 'elL', 'elR']) P[n] = P[n].map((v, i) => v + (i === 0 ? shake * 0.04 : 0));
     nalu.set(P); nalu.root.position.set(NX, DY, 30.65); nalu.root.rotation.set(0, 0, 0); nalu.curl && nalu.curl('L', K.lerp(0.95, 0.15, open)); nalu.curl && nalu.curl('R', K.lerp(0.95, 0.2, open));
     if (fall > 0) { nalu.root.updateMatrixWorld(true); const kp = new THREE.Vector3(); nalu.J.knL.getWorldPosition(kp);
-      nalu.root.rotation.x = fall * 1.25; nalu.set(Object.assign({}, P, { shL: [-2.6 * fall, 0, 0.2], shR: [0.4, 0, -0.3], hipL: [-0.25 * (1 - fall), 0, -0.1], hipR: [-0.25 * (1 - fall), 0, 0.1], knL: [1.75 * (1 - fall), 0, 0], knR: [1.75 * (1 - fall), 0, 0], spine: [0, 0, 0], head: [-0.3 * fall, 0.5 * fall, 0] })); }
-    nalu.ground(DY); if (fall > 0) nalu.root.position.z = 30.65 + fall * 0.9;
+      nalu.root.rotation.x = fall * 1.5; nalu.set(Object.assign({}, P, { shL: [-2.6 * fall, 0, 0.2], shR: [0.4, 0, -0.3], hipL: [-0.25 * (1 - fall), 0, -0.1], hipR: [-0.25 * (1 - fall), 0, 0.1], knL: [1.75 * (1 - fall), 0, 0], knR: [1.75 * (1 - fall), 0, 0], spine: [0, 0, 0], head: [-0.3 * fall, 0.5 * fall, 0] })); }
+    nalu.ground(DY); if (fall > 0) nalu.root.position.z = 30.65 + fall * 0.15;   // hand ends ~0.5 m short of the rail
     nalu.root.updateMatrixWorld(true); nalu.J.wrL.getWorldPosition(hL); nalu.J.wrR.getWorldPosition(hR); hands.copy(hL).add(hR).multiplyScalar(0.5);
     // ---- net: drape over bodies, edge (v = 1, the +z side) lifted around Nalu's hands until they open, then it slaps down
     const bodies = W4.map(q => q.w.root.position); const lift = open < 1 ? Math.max(0, hands.y - DY) * (1 - open) : 0;
