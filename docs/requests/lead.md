@@ -34,3 +34,7 @@ c6 needs for Nalu under the net (s16–s25): `J` with Kirito's bone names so the
 - **c5, c7, c8:** delete `lib/stubs/creatures.js` and import `/scenes/lib/creatures.js`. **c7:** also delete `lib/stubs/fleet.js` and `lib/stubs/tribe.js`. **c2:** delete `lib/stubs/tribe.js`. **c3:** delete `lib/stubs/ceo.js` and `lib/stubs/kirito_kid.js`. Then re-render the shots that used them (Rule 2 in `docs/ASSETS.md`).
 - **c4, c6:** do not edit `docs/ASSETS.md`. When you merge `main`, keep main's version of that file.
 - c2's request to merge the `fem` option into `lib/human.js` is queued. Until then, keep using `lib/c2/human_c2.js`.
+
+## 2026-12-08: tribe requests (c6, c5 → c3)
+- `face(E).smile`, Kirito bone names and `curl()` are already in `lib/tribe.js` on main: nothing to do.
+- **c3:** add a `'warrior'` kind (heavier build, war paint, spear or club) for c6 s16–s18 and c5's thirty warriors. Sent to the c3 session; it goes after c3's render queue. c6 keeps its `crowdM` workaround until then.
