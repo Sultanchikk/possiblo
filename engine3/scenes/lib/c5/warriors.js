@@ -6,7 +6,7 @@ export function blade(P, { cord = true } = {}) {
   const el = P.J.elR, wr = P.J.wrR, dir = wr.position.clone(), L = dir.length(); dir.normalize();
   const g = new THREE.Group(); g.position.copy(wr.position).multiplyScalar(0.55); g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir); el.add(g);
   const b = new THREE.Shape(); b.moveTo(0, -0.03); b.lineTo(0.05, 0.04); b.lineTo(0, 0.32); b.lineTo(-0.045, 0.05); b.lineTo(0, -0.03);
-  const bg = new THREE.ExtrudeGeometry(b, { depth: 0.014, bevelEnabled: false }); bg.rotateX(-Math.PI / 2); bg.translate(0, 0.05, -0.15); const m = K.tagMesh(new THREE.Mesh(bg, flint())); g.add(m);
+  const bg = new THREE.ExtrudeGeometry(b, { depth: 0.014, bevelEnabled: false }); bg.rotateX(-Math.PI / 2); bg.translate(0, 0.05, 0.15);   /* tip toward the wrist, centred on the cords */ const m = K.tagMesh(new THREE.Mesh(bg, flint())); g.add(m);
   const cords = []; if (cord) for (const z of [-0.07, 0.06]) { const c = K.tagMesh(new THREE.Mesh(new THREE.TorusGeometry(0.052, 0.007, 6, 18), cordM())); c.position.z = z; g.add(c); cords.push(c); }
   return { g, m, cords };
 }

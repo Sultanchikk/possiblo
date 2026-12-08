@@ -40,7 +40,7 @@ export function caveShot(frames, cfg) {
         if (c.pose) P.set(c.pose(t, A)); if (c.float) P.root.position.y = at[1]; else { P.ground(at[1] || 0); if (c.sink) P.root.position.y -= c.sink; }
         const lo = c.line ? lip(c.line[0], t - c.line[1]) : 0, fe = c.face ? c.face(t, A, lo) : null;
         if (P.kind === 'kirito') { if (fe) P.face(fe); } else P.face(Object.assign({ open: lo * 0.9, blink: ((t + name.length * 0.7) % 2.9) > 2.8 }, fe || {})); }
-      const look = cfg.crowdLook; if (look) crowd.forEach((P, i) => { const v = typeof look === 'function' ? look(t, i, A) : [look, 1]; if (v) C5.lookAt(P, v[0], v[1]); });
+      const look = cfg.crowdLook; if (look) crowd.forEach((P, i) => { const v = typeof look === 'function' ? look(t, i, A) : Array.isArray(look[0]) ? look : [look, 1]; /* a point, or [point, amount] */ if (v) C5.lookAt(P, v[0], v[1]); });
       if (cfg.update) cfg.update(t, A);
       cfg.cam(camera, t, A); camera.updateMatrixWorld(); C.update(t, camera); if (cfg.post) cfg.post(t, A);
     } };
