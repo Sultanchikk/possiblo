@@ -45,13 +45,28 @@ def s17(im, f, T, n):   # chalk price tags: COFFEE $4  >  1 HLX SHARE $3 (right 
         money(C, im, '$3', (int(x0 + 150), int(y0 + 520)), 70, min(1, max(0, q * 1.5 - 0.7)))
 
 def s19(im, f, T, n):   # "300 YEARS" written, crossed out, then "A FEW MONTHS"
-    x, y = T['head'][f]; C = Chalk(51 + f // 3); x0, y0 = max(40, x - 470), y - 60
+    x, y = T['head'][f]; C = Chalk(51 + f // 3); x0, y0 = 90, 330   # fixed: the real CEO's head tracks above the frame
     p = (f - 2) / 14
     if p > 0: C.text(im, '300 YEARS', (int(x0), int(y0)), 76, prog=min(1, p))
     q = (f - 22) / 8
     if q > 0: C.lines(im, [[(x0 - 15, y0 - 20), (x0 + 380, y0 - 45)], [(x0 - 10, y0 - 50), (x0 + 385, y0 - 10)]], prog=min(1, q), width=7)
     r = (f - 32) / 16
     if r > 0: C.text(im, 'A FEW MONTHS', (int(x0 - 20), int(y0 + 110)), 70, prog=min(1, r))
+
+def s42(im, f, T, n):   # chalk under the pair, on Kirito's answer: "STAND-UP: 4 MONTHS" (':' drawn as two dots; callback to c4's timer)
+    x, y = T['mid'][f]; C = Chalk(71 + f // 3, width=6.0); p = (f - 74) / 22
+    if p <= 0: return
+    x0, y0 = int(x - 380), int(min(y, 900))
+    C.text(im, 'STAND-UP', (x0, y0), 72, prog=min(1, p * 1.3))
+    if p > 0.5: [C.lines(im, [[(x0 + 548, y0 + dy), (x0 + 552, y0 + dy + 4)]], prog=1, width=9) for dy in (18, 52)]
+    C.text(im, '4 MONTHS', (x0 + 590, y0), 72, prog=min(1, max(0, p * 1.3 - 0.45)))
+    q = (f - 100) / 10
+    if q > 0: C.lines(im, [[(x0 + 580, y0 + 92), (x0 + 1150, y0 + 84)]], prog=min(1, q), width=5)      # underline
+
+def s43(im, f, T, n):   # end card: POSSIBLO drawn on 87.4-89.4 s (f 84-144), then held
+    if f < 84 or f >= 152: return
+    C = Chalk(43, col=(250, 246, 238), width=8.0); p = min(1, (f - 84) / 36); a = 1.0 if f < 144 else 1 - (f - 144) / 8
+    C.text(im, 'POSSIBLO', (im.shape[1] // 2, int(im.shape[0] * 0.34)), 120, prog=p, align='center', alpha=a)
 
 if __name__ == '__main__':
     sh = sys.argv[1]; run(sh, globals()[sh]); print('ok', sh)

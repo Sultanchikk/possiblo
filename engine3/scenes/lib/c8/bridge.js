@@ -80,6 +80,7 @@ export function bridge(E, opts = {}) {
   const red = K.flat('#ff4632'), cor = K.toon('#3a2430', '#1a0d14', { mid: '#2a1820' });
   // deck plates (two materials alternate -> ink seams between plates)
   for (let x = -halfW; x < halfW; x += 1.2) for (let z = doorZ; z < winZ; z += 1.2) K.box([x + 0.6, -0.02, z + 0.6], [1.19, 0.04, 1.19], ((Math.round(x / 1.2) + Math.round(z / 1.2)) & 1) ? deckA : deckB);
+  K.box([0, -0.07, (doorZ + winZ) / 2], [2 * halfW + 0.4, 0.06, winZ - doorZ + 0.4], dark);   // solid sub-floor: the plate seams let the sky pass through (thin orange lines)
   // back wall with the door opening
   K.box([-(halfW + doorW / 2) / 2, H / 2, doorZ - 0.1], [halfW - doorW / 2, H, 0.2], wall); K.box([(halfW + doorW / 2) / 2, H / 2, doorZ - 0.1], [halfW - doorW / 2, H, 0.2], wall);
   K.box([0, (H + doorH) / 2, doorZ - 0.1], [doorW, H - doorH, 0.2], wall);

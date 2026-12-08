@@ -15,7 +15,7 @@ export function knife(parent) {
   return g;
 }
 export function railSet(E, opts = {}) {
-  const { scene } = E; const W = dawn(E, { amp: 0.12 }); const M = mourners(scene); const R = W.R, Y = R.deckY + 1.6, Z = -(R.D / 2 + 0.8), X = 18;   // the -z rail faces the sunrise
+  const { scene } = E; const W = dawn(E, { amp: opts.amp ?? 0.12 }); const M = mourners(scene); const R = W.R, Y = R.deckY + 1.6, Z = -(R.D / 2 + 0.8), X = 18;   // the -z rail faces the sunrise
   const k = kirito(scene); const kn = knife(k.J.wrR); kn.position.set(0.0, -0.1, 0.07); kn.rotation.set(0.2, 0.3, -1.45);
   const kai = tribesman(scene, 'kai'); kai.wet(0.6);
   const sitK = () => { k.set(Object.assign({}, POSES.stand, SIT)); k.curl('L', 0.75); k.curl('R', 0.8); k.root.rotation.y = Math.PI; k.root.position.set(0, 0, 0); placeBone(k, 'hips', new THREE.Vector3(X, Y + 0.22, Z - 0.05)); };
@@ -28,4 +28,14 @@ export function kaiSit(S, u) {
   kai.set(P); kai.root.rotation.set(0, Math.PI - (1 - e) * 1.2, 0); kai.root.position.set(0, 0, 0); kai.root.updateMatrixWorld(true);
   const h = new THREE.Vector3(); kai.J.hips.getWorldPosition(h); const tgt = new THREE.Vector3(K.lerp(X + 1.6, X + 0.8, e), K.lerp(Y - 1.1 + 0.476 * kai.H, Y + 0.16, K.ease((u - 0.4) / 0.6)), K.lerp(Z + 1.3, Z - 0.02, e));
   kai.root.position.add(tgt.sub(h));
+}
+/** Kirito standing on the rail top: u 0 = crouched on the rail .. 1 = upright. yaw: 0 faces the deck (+z), π faces the sea/sun.
+ *  extra: pose overrides (arms etc.). Feet (ankle midpoint) are kept on the rail pipe at x = X + dx. */
+export function railStand(S, u, yaw = Math.PI, extra = {}, dx = 3.5) {   // dx 3.5: clear of the floodlight at x 17.3
+  const { k, X, Y, Z } = S; const e = K.ease(u); const P = {};
+  const A = POSES.crouch, B = { shL: [0.05, 0, 0.05], shR: [0.05, 0, -0.05], elL: [-0.15, 0, 0], elR: [-0.15, 0, 0], hipL: [0, 0, -0.03], hipR: [0, 0, 0.03] };
+  for (const n of new Set([...Object.keys(A), ...Object.keys(B)])) { const a = A[n] || [0, 0, 0], b = B[n] || [0, 0, 0]; P[n] = a.map((v, i) => v + (b[i] - v) * e); }
+  k.set(Object.assign({}, POSES.stand, P, extra)); k.root.rotation.set(0, yaw, 0); k.root.position.set(0, 0, 0); k.root.updateMatrixWorld(true);
+  const a = new THREE.Vector3(), b = new THREE.Vector3(); k.J.anL.getWorldPosition(a); k.J.anR.getWorldPosition(b); a.add(b).multiplyScalar(0.5);
+  k.root.position.set(X + dx - a.x, Y + 0.13 - a.y, Z - a.z); k.root.updateMatrixWorld(true);
 }
