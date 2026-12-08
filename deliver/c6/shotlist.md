@@ -18,10 +18,10 @@ Measured with ffmpeg `silencedetect` (noise −35 dB, d 0.3 s). `n8.mp3` holds e
 | N8 | n8 | 15.28–18.24 | A Helix net carries enough current to stop a bull shark. | s19 f6 |
 | N9 | n8 | 18.54–20.70 | Nalu held it up for forty seconds. | s20 f4 |
 | N10 | n8 | 20.94–23.05 | Long enough for four of his men to get away. | s21 f2 |
-| N11 | n8 | 23.42–24.68 | Then he sees you. | s22 f12 |
+| N11 | n8 | 23.42–24.68 | Then he sees you. | s22b f4 |
 | N12 | n8 | 25.05–26.90 | And this is where you came in. | s29 f22 |
 | D1 | `film/lines/nalu_18.mp3` (whole clip; src nalu 61.2–62.5) | — | Go. Go now. | s17 f12 (lip-sync envelope from this clip) |
-| D2 | `film/lines/nalu_19.mp3` (whole clip; src nalu 63.82–64.5) | — | (quietly) Sorry. | s23 f10 |
+| D2 | `film/lines/nalu_19.mp3` (whole clip; src nalu 63.82–64.5) | — | (quietly) Sorry. | s23 f14 |
 
 Dialogue uses the pre-cut clips from `film/lines/` (rows for chunk 6 in `film/lines/INDEX.md`: script lines 832 and 844); the source files are not re-cut. Narration: only `n8.mp3` (12 NARRATOR phrases in the script = 12 speech runs in the file).
 
@@ -58,10 +58,11 @@ Camera heights: *ground* = lens near the floor; Kirito is always from knee heigh
 | s19 | 96 | Close on his hands in the mesh, long lens; static then shake on the hit | The current hits again: arcs flare, knuckles white, hands shake but hold. Chalk: a bull shark outline drawn beside the net with a lightning arrow into it | Hands sharp: wet skin, burns, mesh welds, screws on the clamp | Electric crack. **N8** |
 | s20 | 72 | Medium, low (knee height), long lens; slow push-in | He sinks to his knees, still holding the edge up. Chalk stopwatch in the frame corner ticks 0 → 40 s | Nalu sharp, rain bouncing off his back | Buzz. **N9** |
 | s21 | 66 | Close on his hands, long lens; static | His hands open on their own; the net slaps down onto the empty deck | Fingers sharp, sparks dying on the mesh | Net clang, buzz cuts. **N10** |
-| s22 | 54 | Close, Nalu on his knees in the rain, slightly low; long lens; slow push-in | His eyes slide toward the water below the rail and stop: he has found something | Eyes sharp, rail and sea soft; rain down his face | Only rain. **N11** |
-| s23 | 45 | Closer on Nalu's face; long lens; very slow push-in | He smiles (the third time in the film) | Face sharp; a blink | **D2** “Sorry.” (quiet) |
-| s24 | 75 | Low on the deck (ground), wide lens; static | His body tips forward and falls flat, face down, one arm still reaching toward the rail; rain hits his back | His back and the reaching arm; rain splashes on steel | Heavy thud on steel, then only rain |
-| s25 | 30 | Insert: his open hand on the wet deck plate, a meter short of the rail; long lens | Rain splashes on the knuckles; the hand stays still | Hand sharp, rail post soft | Rain only |
+| s22 | 66 | Close, Nalu on his knees in the rain, slightly low; long lens; slow push-in | Spent, eyes half shut, heavy breaths; then his eyes open, slide toward the water below the rail and stop; brows lift: he has found something | Eyes sharp, rail and sea soft; rain down his face | Only rain |
+| s22b | 66 | NEW. His point of view: straight down over the rail, very long lens (fov 4.6 → 3.3), handheld sway; edges soft (post) | A small round head in the black swell, 32 m below, looking up at him with wide, scared eyes | Kirito sharp in the centre, rain between | Warm pad starts, one plucked note. **N11** “Then he sees you.” |
+| s23 | 105 | Extreme close from slightly below, long lens; very slow push-in | He smiles (the third time). “Sorry.” Then his eyes fill (tears on the lower lids, a wet track), one slow blink, and the light goes out of him: lids sink, the gaze loses its target, the head sags, the smile stays. Colour starts to drain (post) | Face sharp | **D2** “Sorry.” (quiet). Pad Am → F, soft plucked notes, slow heartbeats getting weaker; the world goes muffled |
+| s24 | 96 | Deck level, close, in front of him where his face will land; the camera follows him down; static after | He sways once, tips forward and falls flat, accelerating, face turned to us on the plate, one arm reaching for the rail; the body settles, rain splashes up; the exosuit stands over him in the background; then nothing moves but the rain | His face on the steel, eyes closed, a trace of the smile | Last heartbeat; the music cuts dead on a heavy thud on steel (f50); one thin note rings out into muffled rain |
+| s25 | 72 | Insert: his open hand on the wet deck plate, a metre short of the rail; long lens, slow creep in | The fingers, still half-curled toward the rail, slowly let go and lie open; single raindrops hit the knuckles | Hand sharp, rail post soft; colour drained, edges dark | Near silence: muffled rain, the ringing note fading |
 | s26 | 60 | Medium close at water level below the rail, looking slightly up at Kirito; long lens; slow push-in | Kirito's head just above the waves, rain on his face; he sees Nalu fall | Face sharp, the hull and rail looming soft above | The rain fades down |
 | s27 | 60 | Extreme close on one eye; macro feel; static | One tear runs down and mixes with the seawater on his cheek | Eye and tear sharp; rain dots | One slow heartbeat |
 | s28 | 45 | Extreme close, crash zoom in over 6 frames, then still | Brows drop, jaw locks, eyes narrow: the hook's angry face appears (the frowning brows return here on purpose: this is the hook's face) | Eyes sharp | Low rising tone |

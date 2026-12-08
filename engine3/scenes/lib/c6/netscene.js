@@ -20,9 +20,9 @@ export function netScene(E, opts = {}) {
   const W4 = opts.warriors === false ? [] : [-8.2, -7.1, -4.7, -3.6].map((x, i) => { const w = tribesman(E.scene, 'crowdM', { m: 0.95, w: 1.15, knife: true, necklace: 'teeth', scars: true, ropes: true, lod: false }); /* warriors: crowd build + Nalu's kit */ w.vein && w.vein(0.6); return { w, x, z0: 27.0 + (i % 2) * 1.3, t0: 4.0 + i * 0.7 }; });
   const N = F.net(E.scene, { w: 6.4, d: 5.2, cell: 0.2, seg: 64 });
   const hands = new THREE.Vector3(), hL = new THREE.Vector3(), hR = new THREE.Vector3();
-  function state(T, f = 0) {
+  function state(T, f = 0, ov = {}) {
     // ---- Nalu
-    const up = ez((T - 2) / 1.6), kneelU = ez((T - 10) / 1.8), open = ez((T - 12.2) / 0.5), fall = ez((T - 18) / 0.9);
+    const up = ez((T - 2) / 1.6), kneelU = ez((T - 10) / 1.8), open = ez((T - 12.2) / 0.5), fall = ov.fall ?? ez((T - 18) / 0.9);
     let P = mixP(POSE.crouch, POSE.lift, up); P = mixP(P, POSE.kneelLift, kneelU); P = mixP(P, POSE.kneel, open);
     const shake = T > 7 && T < 12.3 ? (T < 7.4 ? 1 : 0.45) * Math.sin(T * 90) : 0;                     // current hits at T = 7
     if (shake) for (const n of ['shL', 'shR', 'elL', 'elR']) P[n] = P[n].map((v, i) => v + (i === 0 ? shake * 0.04 : 0));

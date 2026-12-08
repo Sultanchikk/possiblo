@@ -74,7 +74,31 @@ def s05(ims):
 
 def s32(ims): flash(ims, 11, shock=(1000, 760))      # the dome bursts (hook s19 BURST = this shot's f11)
 
-POST = {'s32': s32, 's02': s02, 's03': s03, 's05': s05, 's06': s06, 's09': s09, 's19': s19, 's20': s20}
+_VIG = {}
+def vignette(h, w, k):
+    if (h, w, k) not in _VIG:
+        y, x = np.mgrid[0:h, 0:w]; r = np.sqrt(((x - w / 2) / (w / 2)) ** 2 + ((y - h / 2) / (h / 2)) ** 2) / 1.414
+        _VIG[(h, w, k)] = (1 - k * np.clip((r - 0.35) / 0.65, 0, 1) ** 1.6)[..., None].astype(np.float32)
+    return _VIG[(h, w, k)]
+def grade(ims, sat0, sat1, vig0, vig1, f0=0, blur=0):
+    """the death of Nalu (s23-s25): colour drains, the frame edges close in; s22b: his point of view, soft at the edges"""
+    n = len(ims)
+    for i, im in enumerate(ims):
+        u = ease((i - f0) / max(1, n - 1 - f0)); sat = sat0 + (sat1 - sat0) * u; vg = vig0 + (vig1 - vig0) * u
+        x = im.astype(np.float32); g = x.mean(2, keepdims=True); x = g + (x - g) * sat
+        if blur: b = cv2.GaussianBlur(x, (0, 0), blur); m = 1 - vignette(*im.shape[:2], 1.0); x = x * (1 - m) + b * m
+        ims[i] = np.clip(x * vignette(*im.shape[:2], round(vg, 2)), 0, 255).astype(np.uint8)
+def s30(ims):          # static camera: a rig floodlight box over the deck edge reads as a box floating on the sea; patch it with sea from beside it
+    x0, y0, x1, y1, dx = 706, 360, 918, 520, 230
+    m = np.zeros((1080, 1920), np.float32); m[y0:y1, x0:x1] = 1; m = cv2.GaussianBlur(m, (0, 0), 9)[y0 - 20:y1 + 20, x0 - 20:x1 + 20, None]
+    for im in ims:
+        a = im[y0 - 20:y1 + 20, x0 - 20:x1 + 20].astype(np.float32); b = im[y0 - 20:y1 + 20, x0 - 20 + dx:x1 + 20 + dx].astype(np.float32)
+        im[y0 - 20:y1 + 20, x0 - 20:x1 + 20] = (a * (1 - m) + b * m).astype(np.uint8)
+def s22b(ims): grade(ims, 0.95, 0.9, 0.45, 0.5, blur=5)
+def s23(ims): grade(ims, 1.0, 0.78, 0.15, 0.32, f0=55)
+def s24(ims): grade(ims, 0.78, 0.66, 0.32, 0.4, f0=50)
+def s25(ims): grade(ims, 0.66, 0.6, 0.4, 0.5)
+POST = {'s30': s30, 's22b': s22b, 's23': s23, 's24': s24, 's25': s25, 's32': s32, 's02': s02, 's03': s03, 's05': s05, 's06': s06, 's09': s09, 's19': s19, 's20': s20}
 
 def apply(s, src):
     """build out/c6_<s>p from src; returns the folder to encode (src itself when the shot has no post)"""

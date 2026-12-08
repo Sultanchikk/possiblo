@@ -5,7 +5,7 @@
 import os, re, glob, subprocess, numpy as np
 from scipy.signal import lfilter, butter, sosfilt
 OUT = 'out'; FPS = 30; SR = 44100; TTS = '../film/Trench_TTS'; LINES = '../film/lines'; LIB = '../sfx_library'; NAR = f'{TTS}/n8.mp3'; DL = '../deliver/c6'
-SHOTS = [f's{i:02d}' for i in range(1, 36)]
+SHOTS = [f's{i:02d}' for i in range(1, 36)]; SHOTS.insert(SHOTS.index('s22') + 1, 's22b')   # s22b: Nalu's point of view (new)
 def nframes(s): return int(re.search(r'frames:\s*(\d+)', open(f'scenes/c6_{s}.js').read()).group(1))
 START = {}; n = 0
 for s in SHOTS: START[s] = n; n += nframes(s)
@@ -34,10 +34,10 @@ def voice(path, a, b, t, g=1.0):
 NCUT = {'N1': (0.00, 2.30), 'N2': (2.60, 5.25), 'N3': (5.50, 6.55), 'N4': (6.95, 8.03), 'N5': (8.22, 9.20), 'N6': (9.48, 11.88), 'N7': (12.26, 14.95),
         'N8': (15.28, 18.24), 'N9': (18.54, 20.70), 'N10': (20.94, 23.05), 'N11': (23.42, 24.68), 'N12': (25.05, 26.90)}
 for k, (s, f) in {'N1': ('s01', 6), 'N2': ('s03', 4), 'N3': ('s06', 10), 'N4': ('s09', 6), 'N5': ('s09', 45), 'N6': ('s12', 8), 'N7': ('s13', 6),
-                  'N8': ('s19', 6), 'N9': ('s20', 4), 'N10': ('s21', 2), 'N11': ('s22', 12), 'N12': ('s29', 22)}.items():
+                  'N8': ('s19', 6), 'N9': ('s20', 4), 'N10': ('s21', 2), 'N11': ('s22b', 4), 'N12': ('s29', 22)}.items():
     voice(NAR, *NCUT[k], T(s, f))
 voice(f'{LINES}/nalu_18.mp3', None, None, T('s17', 12))          # D1 "Go. Go now."
-voice(f'{LINES}/nalu_19.mp3', None, None, T('s23', 10), 0.8)     # D2 "Sorry." (quiet)
+voice(f'{LINES}/nalu_19.mp3', None, None, T('s23', 14), 0.9)     # D2 "Sorry." (quiet)
 
 # ---------- SFX helpers: library sample (trimmed to its first loud onset) or synth fallback
 def lib(cat, i=0, dur=None, onset=True, skip=0.0):
@@ -170,10 +170,18 @@ S('electric/fs87976_electric.wav.ogg', T('s19', 12), 0.35, peak=(0, 3), pre=0.01
 S('thunder/fs534023_Thunderclap.ogg', T('s19', 12), 0.2, peak=(0, 4), pre=0.01, d=2, lpf=2000)
 S('metal/fs492473_Metal_Chain.wav.ogg', T('s21', 34), 0.35, peak=(0, 3), pre=0.02, d=1.2)                               # net clang, buzz cuts
 S('metal/fs726486_Impact_on_metal.ogg', T('s21', 34), 0.2, peak=(0, 2.2), lpf=1200)
-S('impact/fs346694_Body_fall_02.wav.ogg', T('s24', 46), 0.9, peak=(0, 2), pre=0.01)                                    # heavy thud on steel
-S('metal/fs726486_Impact_on_metal.ogg', T('s24', 46), 0.25, peak=(0, 2.2), lpf=800)
 # tension drone on the deck (quiet, under the beds)
 score_deck(T('s13'), T('s22') - T('s13'))
+# s22-s25 Nalu dies. The ostinato stops; a slow warm pad C -> Am -> F and a few soft plucked notes under 'Then he sees you' and
+# 'Sorry'; three heartbeats, each weaker; the world goes muffled; the music cuts dead on the thud; one thin note rings into the rain.
+TH = T('s24', 50)
+pad(T('s22b'), T('s23') - T('s22b') + 0.6, [130.81, 196.0, 293.66, 329.63], 0.30)
+pad(T('s23'), T('s23', 62) - T('s23') + 0.6, [110.0, 220.0, 261.63, 329.63], 0.32)
+x = np.arange(int((TH - T('s23', 62)) * SR)) / SR; mput(mono(lp(sum(np.sin(2 * np.pi * f0 * x + k) for k, f0 in enumerate([87.31, 174.61, 261.63, 349.23, 440.0])) / 5 * np.minimum(1, x / 1.2), 1600).astype(np.float32)), T('s23', 62), 0.36, 0.4, 0.015)
+for sh, fr, f0 in [('s22b', 20, 392.0), ('s23', 0, 659.25), ('s23', 40, 587.33), ('s23', 78, 523.25), ('s24', 22, 440.0)]:
+    mput(mono(lp(note(f0, 2.6, 3, 0.006, 0.9), 2500)), T(sh, fr), 0.16, 0.003, 0.4)
+for (sh, fr), gg in zip([('s23', 46), ('s23', 80), ('s24', 8), ('s24', 40)], [0.7, 0.5, 0.36, 0.22]):
+    S('heartbeat/fs232481_RWHeart.wav.ogg', T(sh, fr), gg, a=0, d=0.75, lpf=380)
 # s26-s29 Kirito in the water: waves at his chin, the rain fades, one heartbeat, a rising tone, then silence
 S('water/fs574546_Waves_ocean_med_good_distinction_between_cu_Saint_John_19092.ogg', T('s26'), 0.45, a=4, d=T('s29', 30) - T('s26'), fi=0.4, fo=1.5, bed=True)
 S('heartbeat/fs232481_RWHeart.wav.ogg', T('s27', 20), 1.0, a=0, d=0.75, lpf=400)
@@ -197,6 +205,15 @@ S('rain/fs768870_heavy_rain_outside.ogg', T('s33'), 0.4, a=20, d=DUR - T('s33'),
 S('fire/fs483323_R30-09-Fires_Burns_Wood_and_Metal_Crackling.wav.ogg', T('s34', 10), 0.55, a=5, d=DUR - T('s34', 10), fi=0.8, fo=1.0, bed=True)
 S('metal/fs669692_designed_metal_shearing_ripping.wav.ogg', T('s35', 2), 0.35, a=3, d=2.0, fo=1.0)
 
+# ---------- the world goes muffled while Nalu dies (s23 -> s25), back to full on the cut to Kirito
+tt = np.arange(L) / SR; m = np.interp(tt, [T('s23', 40), T('s24', 10), T('s25', 60), T('s26', 6)], [1, 0.35, 0.35, 1]).astype(np.float32)
+SFX[:] = SFX * m[:, None] + lp(SFX, 650) * (0.85 * (1 - m))[:, None]
+MUS[int(TH * SR):int(T('s26') * SR)] = 0                                                   # the music cuts dead on the thud
+S('impact/fs346694_Body_fall_02.wav.ogg', TH, 1.0, peak=(0, 2), pre=0.01)                  # heavy thud on steel (not muffled)
+S('metal/fs726486_Impact_on_metal.ogg', TH, 0.3, peak=(0, 2.2), lpf=800)
+put(mono(lp(sine(41, 1.2) * env(int(1.2 * SR), 0.002, 0.25), 120)), TH, 0.5)
+x = np.arange(int((T('s26') - TH + 0.5) * SR)) / SR; ring = (np.sin(2 * np.pi * 1318.5 * x) * 0.6 + np.sin(2 * np.pi * 659.25 * x)) * np.exp(-x / 1.6) * np.minimum(1, x / 0.3)
+mput(mono(ring.astype(np.float32)), TH + 0.25, 0.05, 0.2, 0.4)                               # one thin note rings out into the rain
 # ---------- music bus joins the SFX bus (ducked with it)
 _e = np.convolve(np.abs(VOX), np.ones(1323) / 1323, 'same') > 0.015; _ar = np.exp(-1 / (0.8 * SR))
 _g = np.clip(np.maximum(lfilter([1 - _ar], [1, -_ar], _e.astype(np.float32)), np.convolve(_e, np.ones(4410) / 4410, 'same')), 0, 1)
@@ -232,4 +249,7 @@ with open(lst, 'w') as fh:
     for s in SHOTS: fh.write(f"file '{os.path.abspath(f'{DL}/shots/c6_{s}.mp4')}'\n")
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-i', f'{OUT}/c6_audio/full.wav', '-vf', 'scale=1280:720', '-c:v', 'libx264', '-crf', '26', '-preset', 'slow',
                 '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-shortest', f'{DL}/c6_preview.mp4'], check=True)
+# full quality: 1080p straight from the shot masters (crf 18 already), audio AAC 256k; stays out of git if over 95 MB
+subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-i', f'{OUT}/c6_audio/full.wav', '-c:v', 'libx264', '-crf', '19', '-preset', 'slow', '-tune', 'animation',
+                '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-shortest', f'{DL}/c6_full_1080p.mp4'], check=True)
 print('duration', round(DUR, 2), 's; library samples used:', len(set(USED)))
