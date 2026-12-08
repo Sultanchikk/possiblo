@@ -49,7 +49,7 @@ def s19(im, f, T, n):   # "300 YEARS" written, crossed out, then "A FEW MONTHS"
     p = (f - 2) / 14
     if p > 0: C.text(im, '300 YEARS', (int(x0), int(y0)), 76, prog=min(1, p))
     q = (f - 22) / 8
-    if q > 0: C.lines(im, [[(x0 - 15, y0 + 50), (x0 + 380, y0 + 25)], [(x0 - 10, y0 + 20), (x0 + 385, y0 + 58)]], prog=min(1, q), width=7)
+    if q > 0: C.lines(im, [[(x0 - 15, y0 + 52), (x0 + 565, y0 + 22)], [(x0 - 10, y0 + 18), (x0 + 570, y0 + 60)]], prog=min(1, q), width=7)
     r = (f - 32) / 16
     if r > 0: C.text(im, 'A FEW MONTHS', (int(x0 - 20), int(y0 + 110)), 70, prog=min(1, r))
 

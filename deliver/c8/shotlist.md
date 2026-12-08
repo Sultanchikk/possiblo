@@ -25,7 +25,7 @@ Phrase count: **12 narrator lines in the script = 12 phrases in 12.00–54.28** 
 | N9 | It's brighter than you remembered. You promised to show it to Toa. | 40.71–43.93 | 3.22 | 61.5 | s32–s33 |
 | N10 | You could stay. Everyone up here would want a man who can stop a ship with one hand. | 44.39–48.47 | 4.08 | 68.8 | s37–s38 |
 | N11 | But there's a six-year-old down there who still can't punch a rock. | 48.86–51.81 | 2.95 | 73.3 | s38–s39 |
-| N12 | So, would you have gone back down? | 52.26–54.28 | 2.02 | 89.6 | s43 |
+| N12 | So, would you have gone back down? | 52.26–54.28 | 2.02 | 87.5 | s43 |
 
 ### Dialogue: already-cut clips (`film/lines/INDEX.md`, chunk 8 rows)
 | Clip | Who | Source (`Trench_TTS/<who>.mp3`) range (s) | Dur | Text | Placed at | Shot |
@@ -93,7 +93,7 @@ Columns: time (chunk s) / frames · size, height & angle, lens · action · came
 | s40 | 76.4–78.4 · 60 | Two-shot, underwater, warm light from above, 35 mm, Kirito low | Pipi looks up at him. | slow push-in | Pipi | bubbles | Pipi: "Will you teach me the punch?" |
 | s41 | 78.4–80.3 · 57 | Close on Kirito, low, 50 mm | Level brows, half a smile. | static | face | bubbles, silt | Kirito: "First you learn to stand." |
 | s42 | 80.3–84.6 · 129 | Two-shot, slightly closer, 50 mm | Pipi: question; Kirito: answer with a smile. Chalk under them: "STAND-UP: 4 MONTHS" (callback to the c4 timer). | very slow push-in | both | bubbles, Biscuit passes behind | Pipi: "How long does that take?" Kirito: "For me? Four months." |
-| s43 | 84.6–92.5 · 237 | Wide, slow crane up from underwater, through the surface, to the sunrise, 28 mm | They swim down into the blue; the camera rises out of the water to the sun over a calm sea. Hold 2 s, music swells. CARD: possiblo (87.4–89.4). | crane up, then hold | the sun | bubbles, glints | music swell; N12 at 89.6: "So, would you have gone back down?" |
+| s43 | 84.6–90.0 · 162 | Wide, slow crane up from underwater, through the surface, to the sunrise, 28 mm | They swim down into the blue; the camera rises out of the water to the sun over a calm sea. Short hold, music swells. CARD: possiblo from the surface break (86.1) to the end. | crane up, then hold | the sun | bubbles, glints | music swell; N12 at 87.5: "So, would you have gone back down?" |
 
 Script shots → this list: 1→s01–s02, 2→s03–s04, 3→s05, 4→s06–s07, 5→s08–s09 (+s10 for the satellite line), 6→s11, 7→s12, 8→s13, 9→s14–s18, 10→s19–s20, 11→s21, 12→s22–s26, 13→s27–s28, 14→s29–s30, 15→s31–s32, 16→s33, 17→s34–s36, 18→s37–s39, 19→s40–s42, 20→s43.
 

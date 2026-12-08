@@ -47,7 +47,7 @@ def voice(path, a, b, t, g=1.0, under=False):
     f = np.ones(len(x), np.float32); k = int(0.01 * SR); f[:k] = np.linspace(0, 1, k); f[-k:] = np.linspace(1, 0, k)
     s = int(t * SR); e = min(L, s + len(x)); VOX[s:e] += (x * f)[:e - s]
 NARR = [(12.00, 16.25, 10.0), (16.76, 18.16, 14.8), (18.58, 20.60, 19.6), (20.91, 23.29, 22.0), (23.63, 27.09, 24.8), (27.51, 33.03, 28.7),
-        (33.55, 37.85, 54.4), (38.34, 40.25, 59.2), (40.71, 43.93, 61.5), (44.39, 48.47, 68.8), (48.86, 51.81, 73.3), (52.26, 54.28, 87.9)]
+        (33.55, 37.85, 54.4), (38.34, 40.25, 59.2), (40.71, 43.93, 61.5), (44.39, 48.47, 68.8), (48.86, 51.81, 73.3), (52.26, 54.28, 87.5)]
 for a, b, t in NARR: voice(NAR, a, b, t)
 for c, t, uw in [('ceo_05', 3.2, 0), ('kirito_07', 8.3, 0), ('kai_05', 41.6, 0), ('kirito_08', 45.4, 0), ('kai_06', 47.2, 0),
                  ('pipi_03', 76.8, 1), ('kirito_09', 78.6, 1), ('pipi_04', 80.5, 1), ('kirito_10', 82.5, 1)]:
@@ -104,7 +104,7 @@ S('water/fs493077_12_Stream_Muddy_Current_Dark_Trickling_Drips_Flowing_Underwa.o
 S('water/fs631943_Underwater_Drum_Hit_A0.ogg', T('s39', 30), 0.55, peak=(0, 2), pre=0.01, d=1.0, lpf=900)       # Pipi's punch: tiny low thud
 S('water/fs196717_Sea_Cave_2.ogg', T('s37'), 0.12, a=0, d=SURF - T('s37'), fi=1.0, fo=0.2, bed=True, lpf=1200)
 S('water/Bathtub_water_splashes.ogg', SURF, 0.4, peak=(0, 3), pre=0.05, d=1.0)                               # breaking the surface
-S('water/fs517945_Ocean_gentle_waves_on_beach_fizzing_bubbles.wav.ogg', SURF, 0.4, a=20, d=DUR - SURF, fi=0.3, fo=1.5, bed=True)
+S('water/fs517945_Ocean_gentle_waves_on_beach_fizzing_bubbles.wav.ogg', SURF, 0.25, a=20, d=DUR - SURF, fi=0.3, fo=1.5, bed=True)
 
 # ---------- MUSIC: a soft synth choir/pad from s27 (detuned saw-ish stacks through a low-pass, slow swells), swell into s43
 def pad(t0, t1, chord, g=0.1, att=2.0, rel=2.0, cut=1400):
@@ -121,7 +121,7 @@ t = T('s27'); seq = [Am, F, C, G, Am, F, C, G, F, C, G, C]
 lens = [4.4, 4.4, 4.4, 4.4, 3.8, 3.8, 3.8, 3.8]
 for ch, ln in zip(seq[:8], lens): pad(t, t + ln + 1.5, [NOTE(m) for m in ch], 0.11, 1.8, 1.6); t += ln
 # s43 swell: big C major with an octave on top, opening up the filter as the camera breaks the surface
-pad(T('s43'), DUR, [NOTE(m) for m in [48, 55, 60, 64, 67, 72, 76]], 0.2, 3.5, 3.0, cut=2600)
+pad(T('s43'), DUR, [NOTE(m) for m in [48, 55, 60, 64, 67, 72, 76]], 0.12, 3.5, 3.0, cut=2600)
 pad(T('s43', 30), DUR, [NOTE(m) for m in [36, 43]], 0.12, 3.0, 3.0, cut=500)
 # soft "keys" arpeggio over the same chords from s38 (the lesson) to the end: additive piano-ish tone (decaying, slightly inharmonic partials)
 from scipy.signal import fftconvolve
@@ -146,15 +146,16 @@ MUS[int(T('s36') * SR):int(SURF * SR)] = lp(MUS[int(T('s36') * SR):int(SURF * SR
 e = np.abs(VOX); w = int(0.03 * SR); e = np.convolve(e, np.ones(w) / w, 'same'); on = (e > 0.015).astype(np.float32)
 a_rel = np.exp(-1 / (0.35 * SR)); gdk = lfilter([1 - a_rel], [1, -a_rel], on); gdk = np.maximum(gdk, np.convolve(on, np.ones(w) / w, 'same'))
 duck = 1 - (1 - 10 ** (-14 / 20)) * np.clip(gdk, 0, 1)
-mix = (SFX * 0.7 + MUS * 0.8) * duck[:, None] + VOX[:, None]
-end = int(DUR * SR); fo = int(1.2 * SR); mix = mix[:end]; mix[end - fo:] *= np.linspace(1, 0, fo)[:, None]
+BG = (SFX * 0.7 + MUS * 0.8) * duck[:, None]
+end = int(DUR * SR); fo = int(1.2 * SR); BG = BG[:end]; BG[end - fo:] *= np.linspace(1, 0, fo)[:, None]   # fade the bed, never the voice
+mix = BG + VOX[:end, None]
 pk = np.abs(mix).max(1); lim = 10 ** (-1 / 20); need = minimum_filter1d(np.minimum(1, lim / np.maximum(pk, 1e-6)), int(0.01 * SR))
 a8 = np.exp(-1 / (0.08 * SR)); gr = np.maximum(1 - need, lfilter([1 - a8], [1, -a8], 1 - need)); mix *= (1 - gr)[:, None]
 mix.astype(np.float32).tofile(f'{OUT}/c8_mix.f32')
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', f'{OUT}/c8_mix.f32', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', str(SR), f'{OUT}/c8_mix.wav'], check=True)
 VOX[:end].astype(np.float32).tofile(f'{OUT}/c8_vox.f32')
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', f'{OUT}/c8_vox.f32', f'{OUT}/c8_vox.wav'], check=True)
-((SFX * 0.7 + MUS * 0.8) * duck[:, None])[:end].astype(np.float32).tofile(f'{OUT}/c8_bg.f32')
+BG.astype(np.float32).tofile(f'{OUT}/c8_bg.f32')
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', f'{OUT}/c8_bg.f32', f'{OUT}/c8_bg.wav'], check=True)
 # picture: concat the shot mp4s, 720p crf 26, with the mix
 open(f'{OUT}/c8_concat.txt', 'w').write(''.join(f"file '{os.path.abspath(p)}'\n" for p in SHOTS))
