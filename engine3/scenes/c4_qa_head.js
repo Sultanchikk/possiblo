@@ -1,0 +1,2 @@
+import { shelfWorld } from '/scenes/lib/c4/shelf1.js';
+export async function build(E) { const W = shelfWorld(E, { level: 0 }); console.log('HEAD', W.HEAD.toArray().map(v => v.toFixed(3)).join(',')); return { frames: 1, update() { W.update(30); E.camera.position.set(W.HEAD.x + 1.05, Math.max(0.09, W.HEAD.y - 0.06), W.HEAD.z + 0.95); E.camera.lookAt(W.HEAD.x - 0.7, W.HEAD.y + 0.02, W.HEAD.z - 0.1); E.camera.fov = 42; E.camera.updateMatrixWorld(); } }; }

@@ -39,7 +39,26 @@ function fixArmWeights(k) {
 }
 /** Kirito at 13-15 (levels 3): the kid asset scaled up 12% */
 export function teenKirito(scene) { const k = kidKirito(scene); k.root.scale.setScalar(1.12); k.age = 'teen'; return k; }
-export function adultKirito(scene) { const k = kirito(scene); k.face({ brow: 0.0 }); k.age = 'adult'; return k; }
+export function adultKirito(scene) {
+  const k = kirito(scene); const hm = k.J.head.children.find(m => m.isMesh); let tex = null;
+  for (const u of Object.values((hm && hm.material.uniforms) || {})) if (u.value && u.value.isTexture && u.value.image && u.value.image.getContext) tex = u.value;
+  const f0 = k.face; k.face = (E = {}) => { f0(Object.assign({ brow: 0.0 }, E)); if (tex && (E.singe || E.mouth || E.lid)) { faceOverlay(tex.image, E); tex.needsUpdate = true; } };
+  k.head = hm; k.face({ brow: 0.0 }); k.age = 'adult'; return k;
+}
+/** chunk-4 extras drawn over the adult face decal (same coordinates as lib/kirito_face.js):
+ *  mouth 0..1 = open mouth (dark oval, white rim); singe 0..1 = frizzy half eyebrows + soot; lid [L, R] 0..1 = extra eyelid closing per eye (a twitch) */
+function faceOverlay(c, E) {
+  const g = c.getContext('2d'), S = c.width; g.save(); g.scale(S / 2, -S / 2); g.translate(1, -1); const W = '#f6f1f8';
+  if (E.lid) for (const [i, s] of [[0, -1], [1, 1]]) { const a = E.lid[i] || 0; if (a <= 0) continue; const cx = s * 0.3, cy = -0.04, h = 0.17 * (E.open ?? 1);
+    g.save(); g.globalCompositeOperation = 'destination-out'; g.fillRect(cx - 0.3, cy + h - 2 * h * a, 0.6, 2 * h * a + 0.02); g.restore();
+    g.strokeStyle = W; g.lineWidth = 0.03; g.beginPath(); g.moveTo(cx - 0.21, cy + h - 2 * h * a); g.lineTo(cx + 0.21, cy + h - 2 * h * a); g.stroke(); }
+  if (E.singe) { const a = E.singe; g.fillStyle = 'rgba(10,8,12,0.6)';
+    for (const s of [-1, 1]) { g.beginPath(); g.ellipse(s * 0.32, 0.26, 0.2 * a, 0.08 * a, 0, 0, 7); g.fill(); }
+    g.strokeStyle = W; g.lineWidth = 0.028; g.lineCap = 'round';
+    for (const s of [-1, 1]) { g.beginPath(); const x0 = s * 0.42, x1 = s * 0.27; g.moveTo(x0, 0.24); for (let i = 1; i <= 6; i++) { const t = i / 6; g.lineTo(x0 + (x1 - x0) * t, 0.24 + (i % 2 ? 0.035 : -0.01)); } g.stroke(); } }
+  if (E.mouth) { const m = E.mouth; g.fillStyle = W; g.beginPath(); g.ellipse(0, -0.39, 0.075 + 0.02 * m, 0.03 + 0.09 * m, 0, 0, 7); g.fill(); g.fillStyle = '#0b0710'; g.beginPath(); g.ellipse(0, -0.39, 0.055 + 0.015 * m, 0.012 + 0.075 * m, 0, 0, 7); g.fill(); }
+  g.restore();
+}
 
 const box3 = new THREE.Box3(), tmp = new THREE.Box3();
 /** lowest world y of the hero's skin right now */
