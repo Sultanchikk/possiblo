@@ -1,7 +1,7 @@
 // c8 s04 (5.0-7.8 s, 84 f): medium-close, slightly high, on the CEO; the bridge falls off into fog/dark. Forced smile, sweat on the temple,
 // he spreads his hands: "Everyone has a price. Just name it." (ceo_05 from 1.8 s into the clip). Slow push-in.
 
-import * as K from '/core/kit.js'; import { bridge, BR } from '/scenes/lib/c8/bridge.js'; import { ceo as makeCeo } from '/scenes/lib/stubs/ceo.js';   // PLACEHOLDER: switch to /scenes/lib/ceo.js
+import * as K from '/core/kit.js'; import { bridge, BR } from '/scenes/lib/c8/bridge.js'; import { ceo8 as makeCeo } from '/scenes/lib/c8/ceo8.js';   // real CEO (lib/ceo.js) via neck-anchored adapter
 import { LIPS8 } from '/scenes/lib/c8/lips_c8.js'; const { THREE } = K;
 export async function build(E) {
   const { scene, camera, G, addParticles } = E; const B = bridge(E); B.pivot.rotation.x = Math.PI / 2; B.hinges.forEach(h => h.visible = false); const r = K.rnd(84);
@@ -12,7 +12,7 @@ export async function build(E) {
   camera.fov = 30;
   return { frames: 84, update(f) {
     const t = f / 30; G.uTime.value = 105 + t; B.update(t + 5);
-    const sp = K.ease((f - 20) / 18); ceo.arm.sh.rotation.set(-0.9 + 0.3 * sp, 0.3 * sp, 0.25 + 0.35 * sp); ceo.arm.el.rotation.set(-1.2 + 0.2 * sp, 0, 0); ceo.head.rotation.set(0.06, 0.1 * Math.sin(t * 1.3), 0.06 * sp); ceo.torso.rotation.set(0.05, 0, 0);
+    const sp = K.ease((f - 20) / 18); ceo.arm.sh.rotation.set(-0.45 + 0.1 * sp, 0, 0.08 + 0.12 * sp); ceo.arm.el.rotation.set(-1.25 + 0.35 * sp, 0, 0); ceo.J.shL.rotation.set(-0.3, 0, -0.06 - 0.08 * sp); ceo.J.elL.rotation.set(-0.9 + 0.2 * sp, 0, 0); ceo.head.rotation.set(0.06, 0.1 * Math.sin(t * 1.3), 0.06 * sp); ceo.torso.rotation.set(0.05, 0, 0);
     const L = LIPS8.ceo_05, i = f + 54; ceo.face({ open: i >= 0 && i < L.length ? Math.round(L[i] * 8) / 8 : 0, brow: 0.45, look: [0.05, 0.1], tense: 0.3, blink: f == 46 || f == 47 ? 1 : 0 });
     const hp = new THREE.Vector3(); ceo.head.getWorldPosition(hp);
     const u = K.ease(f / 83); camera.position.set(K.lerp(0.75, 0.66, u), hp.y + 0.35, K.lerp(0.15, 0.4, u)); camera.lookAt(hp.x, hp.y - 0.12, hp.z); camera.updateMatrixWorld();

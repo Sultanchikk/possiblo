@@ -1,7 +1,7 @@
 // c8 s03 (3.0-5.0 s, 60 f): wide, high angle (camera under the ceiling, 40° down) on the CEO, small among the consoles. He backs off behind
 // the chart console, hands half up. CEO: "Okay. Okay." (ceo_05 starts at chunk 3.2 s = frame 6). Slow crane down.
 
-import * as K from '/core/kit.js'; import { bridge, BR } from '/scenes/lib/c8/bridge.js'; import { ceo as makeCeo } from '/scenes/lib/stubs/ceo.js';   // PLACEHOLDER: switch to /scenes/lib/ceo.js
+import * as K from '/core/kit.js'; import { bridge, BR } from '/scenes/lib/c8/bridge.js'; import { ceo8 as makeCeo } from '/scenes/lib/c8/ceo8.js';   // real CEO (lib/ceo.js) via neck-anchored adapter
 import { LIPS8 } from '/scenes/lib/c8/lips_c8.js'; const { THREE } = K;
 export async function build(E) {
   const { scene, camera, G, addParticles } = E; const B = bridge(E); B.pivot.rotation.x = Math.PI / 2; B.dent.value = 0.19; B.hinges.forEach(h => h.visible = false); const r = K.rnd(83);

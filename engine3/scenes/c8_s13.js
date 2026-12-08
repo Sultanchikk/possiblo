@@ -1,6 +1,6 @@
 // c8 s13 (19.4-21.8 s, 72 f): close on the CEO, eye level, 85 mm, console lights out of focus. He closes his eyes (f 18-30).
 // The laptop light turns warm-white on his face. Very slow push-in. N3: "Ten years late, the upload finishes."
-import * as K from '/core/kit.js'; import { bridge, BR } from '/scenes/lib/c8/bridge.js'; import { ceo as makeCeo } from '/scenes/lib/stubs/ceo.js';   // PLACEHOLDER: switch to /scenes/lib/ceo.js
+import * as K from '/core/kit.js'; import { bridge, BR } from '/scenes/lib/c8/bridge.js'; import { ceo8 as makeCeo } from '/scenes/lib/c8/ceo8.js';   // real CEO (lib/ceo.js) via neck-anchored adapter
 const { THREE } = K;
 export async function build(E) {
   const { scene, camera, G } = E; const B = bridge(E); B.pivot.rotation.x = Math.PI / 2; B.hinges.forEach(h => h.visible = false); B.setLid(1.85);
