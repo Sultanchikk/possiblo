@@ -63,9 +63,9 @@ def s42(im, f, T, n):   # chalk under the pair, on Kirito's answer: "STAND-UP: 4
     q = (f - 100) / 10
     if q > 0: C.lines(im, [[(x0 + 540, y0 + 92), (x0 + 1110, y0 + 84)]], prog=min(1, q), width=5)      # underline
 
-def s43(im, f, T, n):   # end card: POSSIBLO drawn on 87.4-89.4 s (f 84-144), then held
-    if f < 84 or f >= 152: return
-    C = Chalk(43, col=(250, 246, 238), width=8.0); p = min(1, (f - 84) / 36); a = 1.0 if f < 144 else 1 - (f - 144) / 8
+def s43(im, f, T, n):   # end card: POSSIBLO drawn on as the camera breaks the surface (f 46-82), held to the end, under N12
+    if f < 46: return
+    C = Chalk(43, col=(250, 246, 238), width=8.0); p = min(1, (f - 46) / 36); a = 1.0 if f < 154 else max(0.0, 1 - (f - 154) / 8)
     C.text(im, 'POSSIBLO', (im.shape[1] // 2, int(im.shape[0] * 0.34)), 120, prog=p, align='center', alpha=a)
 
 if __name__ == '__main__':

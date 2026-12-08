@@ -1,11 +1,12 @@
-// c8 s43 (84.6-92.5 s, 237 f): wide, slow crane up. Under water Kirito and Pipi swim down together into the blue; the camera rises
-// through the surface into the sunrise over a calm sea and holds. Card "possiblo" 87.4-89.4 (post, f 84-144); N12 at f 150.
+// c8 s43 (84.6-90.0 s, 162 f; scene time f = output frame + 38): wide, slow crane up. Under water Kirito and Pipi swim down together into the blue; the camera rises
+// through the surface into the sunrise over a calm sea and holds. Card "possiblo" from the surface break to the end (post, output f 46-161); N12 at output f 99.
 import * as K from '/core/kit.js'; import { castUW, hipsAt, P0, shelf } from '/scenes/lib/c8/cast_uw.js'; import { swimK, underLook } from '/scenes/lib/c8/uw.js'; import { SUN } from '/scenes/lib/c8/dawn.js';
 import { POSES } from '/scenes/lib/kirito.js'; const { THREE } = K;
 export async function build(E) {
   const { scene, camera, G } = E; const C = castUW(E); const { U, k, p, b } = C; shelf(scene); b.root.visible = true; camera.fov = 52;
-  const sunDir = SUN.clone().normalize(); C.U.W.sea.mat.uniforms.uFoam.value = K.hex('#565c86');   let under = true;   // uFoam: no beige foam blobs near the platform in the hold
-  return { frames: 237, update(f) {
+  const sunDir = SUN.clone().normalize(); let under = true;
+  return { frames: 162, update(fo) {
+    const f = fo + 38;   // cut to fit the chunk to 90.0 s: starts as they leave the rocks, the end hold is shorter
     const t = f / 30; G.uTime.value = 266 + t;
     // the two dive away, side by side, head down-forward
     const d = K.ease(Math.min(1, f / 150)), g = new THREE.Vector3(P0.x - 0.3, P0.y - 0.5 - 7 * d, P0.z - 1 - 6 * d);

@@ -47,7 +47,7 @@ def voice(path, a, b, t, g=1.0, under=False):
     f = np.ones(len(x), np.float32); k = int(0.01 * SR); f[:k] = np.linspace(0, 1, k); f[-k:] = np.linspace(1, 0, k)
     s = int(t * SR); e = min(L, s + len(x)); VOX[s:e] += (x * f)[:e - s]
 NARR = [(12.00, 16.25, 10.0), (16.76, 18.16, 14.8), (18.58, 20.60, 19.6), (20.91, 23.29, 22.0), (23.63, 27.09, 24.8), (27.51, 33.03, 28.7),
-        (33.55, 37.85, 54.4), (38.34, 40.25, 59.2), (40.71, 43.93, 61.5), (44.39, 48.47, 68.8), (48.86, 51.81, 73.3), (52.26, 54.28, 89.6)]
+        (33.55, 37.85, 54.4), (38.34, 40.25, 59.2), (40.71, 43.93, 61.5), (44.39, 48.47, 68.8), (48.86, 51.81, 73.3), (52.26, 54.28, 87.9)]
 for a, b, t in NARR: voice(NAR, a, b, t)
 for c, t, uw in [('ceo_05', 3.2, 0), ('kirito_07', 8.3, 0), ('kai_05', 41.6, 0), ('kirito_08', 45.4, 0), ('kai_06', 47.2, 0),
                  ('pipi_03', 76.8, 1), ('kirito_09', 78.6, 1), ('pipi_04', 80.5, 1), ('kirito_10', 82.5, 1)]:
@@ -98,7 +98,7 @@ S('wind/fs518090_Strong_Wind_03.wav.ogg', T('s29'), 0.11, a=12, d=T('s36') - T('
 S('whoosh/fs812689_Sound_Design_Elements_Whoosh_SFX_052.ogg', T('s35', 6), 0.6, peak=(0, 3), pre=0.4, d=1.2)
 # s36 splash -> under; under-water bed to the surface break in s43
 S('water/fs666549_Ice_Splash_5.ogg', T('s36', 3), 0.9, peak=(0, 2), pre=0.03)
-SURF = T('s43', 108)
+SURF = T('s43', 70)
 S('water/fs875512_Ambient_Deep_Bubbly_Rumble_Loop.ogg', T('s36', 4), 0.35, a=3, d=SURF - T('s36', 4), fi=0.15, fo=0.15, bed=True, lpf=UW)
 S('water/fs493077_12_Stream_Muddy_Current_Dark_Trickling_Drips_Flowing_Underwa.ogg', T('s36', 3), 0.5, a=1, d=1.2, fo=0.8, lpf=1600)
 S('water/fs631943_Underwater_Drum_Hit_A0.ogg', T('s39', 30), 0.55, peak=(0, 2), pre=0.01, d=1.0, lpf=900)       # Pipi's punch: tiny low thud
@@ -122,7 +122,24 @@ lens = [4.4, 4.4, 4.4, 4.4, 3.8, 3.8, 3.8, 3.8]
 for ch, ln in zip(seq[:8], lens): pad(t, t + ln + 1.5, [NOTE(m) for m in ch], 0.11, 1.8, 1.6); t += ln
 # s43 swell: big C major with an octave on top, opening up the filter as the camera breaks the surface
 pad(T('s43'), DUR, [NOTE(m) for m in [48, 55, 60, 64, 67, 72, 76]], 0.2, 3.5, 3.0, cut=2600)
-pad(T('s43', 60), DUR, [NOTE(m) for m in [36, 43]], 0.12, 3.0, 3.0, cut=500)
+pad(T('s43', 30), DUR, [NOTE(m) for m in [36, 43]], 0.12, 3.0, 3.0, cut=500)
+# soft "keys" arpeggio over the same chords from s38 (the lesson) to the end: additive piano-ish tone (decaying, slightly inharmonic partials)
+from scipy.signal import fftconvolve
+def keys(f, sec=2.2):
+    tt = np.arange(int(sec * SR)) / SR; x = np.zeros_like(tt)
+    for h in range(1, 9): x += h ** -1.3 * np.sin(2 * np.pi * f * h * np.sqrt(1 + 0.0004 * h * h) * tt) * np.exp(-tt * (0.9 + 0.8 * h))
+    return (x * np.minimum(1, tt / 0.004)).astype(np.float32)
+CH_T = []; t = T('s27')
+for ch, ln in zip(seq[:8], lens): CH_T.append((t, ch)); t += ln
+KEYS = np.zeros_like(MUS); step = 0.36; pat = [0, 1, 2, 3, 2, 1]; t = T('s38'); i = 0
+while t < DUR - 1.5:
+    ch = [c for (t0, c) in CH_T if t0 <= t][-1] if t < T('s43') else [48, 55, 60, 64]
+    m = sorted(ch)[pat[i % 6]] + 12; x = keys(NOTE(m)) * (0.8 + 0.2 * (i % 2 == 0))
+    a = int(t * SR); b = min(len(KEYS), a + len(x)); KEYS[a:b] += np.stack([x[:b - a] * 0.9, x[:b - a]], 1); t += step; i += 1
+# small room: exponential-noise IR, a different one per side
+ir = [(rng.standard_normal(int(1.6 * SR)) * np.exp(-np.arange(int(1.6 * SR)) / SR / 0.45)).astype(np.float32) for _ in range(2)]
+for c in range(2): KEYS[:, c] += 0.35 * fftconvolve(KEYS[:, c], ir[c])[:len(KEYS)] / np.abs(ir[c]).sum() * 40
+MUS += KEYS / (np.abs(KEYS).max() + 1e-6) * 0.09
 MUS[int(T('s36') * SR):int(SURF * SR)] = lp(MUS[int(T('s36') * SR):int(SURF * SR)], 900)                         # muffled under water
 
 # ---------- ducking, mix, limit, loudnorm
