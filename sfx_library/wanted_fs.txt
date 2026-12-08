@@ -1,0 +1,96 @@
+# category|query|max   — every cue in the script (see MANIFEST.md)
+rain|heavy rain storm|3
+rain|rain on metal roof|2
+wind|strong wind storm|3
+wind|wind howling|2
+thunder|thunder crack close|3
+ship|foghorn|2
+ship|ship engine room hum|2
+ship|ship creaking hull|2
+water|ocean wave crash|3
+water|splash big|3
+water|underwater ambience deep|3
+water|underwater bubbles|3
+water|water drip cave|2
+water|water explosion|2
+water|underwater muffled|2
+water|plop water|2
+metal|metal groan creak|3
+metal|metal crunch crash|3
+metal|metal squeal bending|3
+metal|metal impact clang|3
+metal|metal tearing rip|2
+metal|chain rattle|2
+metal|chain drag|2
+metal|chain tension groan|2
+metal|knife scrape metal|2
+metal|net metal clatter|1
+glass|glass breaking|2
+glass|glass tick crack|2
+glass|glass clink spoon|2
+heartbeat|heartbeat|3
+heartbeat|heartbeat slow single|2
+impact|boom deep impact|3
+impact|punch body hit|3
+impact|thud stone|3
+impact|body fall thud|2
+impact|cinematic hit|3
+whoosh|whoosh fast|3
+whoosh|whoosh by|2
+sonar|sonar ping|3
+alarm|alarm siren ship|2
+alarm|klaxon alarm|2
+helicopter|helicopter rotor close|3
+helicopter|helicopter engine whine|2
+fire|fire crackling large|3
+fire|oil lamp flame|1
+debris|debris falling rubble|2
+rock|rock crack break|3
+rock|rock crunch|2
+rock|stone scrape|2
+engine|car engine stop|2
+engine|motorboat engine|2
+engine|engine revving struggle|2
+engine|ship propeller|2
+gun|gunshot rifle|3
+gun|gunshot muffled distant|2
+gun|rifle cocking|2
+gun|gun empty click|1
+gun|bullet underwater|2
+electric|electric buzz hum|2
+electric|electric zap crack|2
+hydraulic|hydraulic press|2
+mech|servo robot movement|2
+mech|heavy mechanical footsteps|2
+mech|steam hiss|2
+drone|drone motor whine|2
+drone|electric motor strain|2
+door|front door open close|2
+door|door hiss sci-fi|1
+house|keyboard typing|2
+house|computer fan hum|1
+house|air conditioner hum|1
+house|refrigerator hum|1
+house|paper rustle|1
+house|footsteps glass floor|1
+house|footsteps metal grating|2
+house|generator hum|1
+house|rope creak|2
+nature|birds morning|2
+nature|lawn sprinkler|1
+crowd|children laughing|2
+crowd|toddler giggle|2
+crowd|baby gurgle|1
+crowd|men shouting|2
+crowd|gasp breath|2
+crowd|strained breath effort|2
+drum|tribal drum low|3
+drum|wood percussion hollow|2
+ui|ding notification soft|2
+ui|mouse click|1
+ui|camera zoom lens|1
+news|tv news background|1
+whale|whale groan|2
+creature|shark jaw snap|1
+creature|monster groan low|2
+whistle|whistle fingers|1

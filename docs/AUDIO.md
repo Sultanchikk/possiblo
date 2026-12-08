@@ -1,0 +1,43 @@
+# Sound
+
+**Model:** `engine3/post/hook_audio.py`. Copy it for each chunk.
+
+## Rules
+- **The voice is on top.**
+  - Narration and dialogue go on a separate VOICE stem.
+  - Every line is levelled to the same speech RMS, with a high-pass at 85 Hz, a +3 dB bump at 3.2 kHz and −2 dB at 250 Hz.
+  - The user complained that the narrator was buried and sounded "lowered". The cause was effects masking him and saturation on the master. Never saturate the master: use a peak limiter, then `loudnorm I=-16 TP=-1.5`.
+- **Ducking:** the SFX bus goes down 14 dB while anyone speaks (30 ms attack, 350 ms release). Check with `tools/voicecheck.py` that every line is at least 12 dB above the background.
+- **Hand-pick every cue.** Never pick a sample by folder automatically: folders contain wrong things, for example cymbals in `metal/`. Use `S(file, t, gain, peak=(lo, hi))`, which starts the sample at its loudest point inside that window of the file, so the hit lands on the frame.
+- **Underwater:** low-pass the dry sound at about 700 Hz, plus `water/` bubbles and a deep rumble bed.
+- **Three beats:** before a big hit the sound drops to a single heartbeat (`heartbeat/fs232481_RWHeart`), then the hit (an explosion or impact layered with a 35–42 Hz sine thump), then the bed returns.
+
+## Library (`sfx_library/`)
+- **Licences:** only CC0 or public domain. Sources are in `LICENSES.tsv`. `MANIFEST.md` maps every script cue to its folder.
+- **Missing sounds:** layer them from what is there. For example, a squid "plop" is a water drop pitched down.
+- **Getting more:** `fetch_freesound.py` (needs a Freesound token in `~/.config/possiblo/freesound.json`, which is not shipped) and `fetch_commons.py`. Filter out junk such as pronunciation recordings, speeches and real accidents.
+- **Hook picks (good defaults):**
+
+  | Sound | File |
+  |---|---|
+  | Rain | `rain/fs768870_heavy_rain_outside` |
+  | Wind | `wind/fs518090_Strong_Wind_03` |
+  | Foghorn | `ship/fs507471` |
+  | Waves | `water/fs789510` |
+  | Hull creak | `ship/fs452104`, `ship/fs452106` |
+  | Deep bed | `water/fs875512` |
+  | Sonar | `sonar/fs653896` |
+  | Thunder | `thunder/fs840628` |
+  | Alarm | `alarm/fs584287` |
+  | Whoosh | `whoosh/fs812685`, `whoosh/fs812666` |
+  | Explosion with debris | `debris/fs132929` |
+  | Helicopter | `helicopter/fs546806` |
+  | Metal rip | `metal/fs669692` |
+  | Metal hit | `metal/fs726486` |
+  | Fire | `fire/fs483323` |
+  | Hit stinger | `impact/fs755054` |
+
+## Voices
+- Files are in `film/Trench_TTS/`.
+- Narration is `n1_hook.mp3`, etc. Find each line with `silencedetect` and place lines by shot (see the placements in `hook_audio.py`).
+- Dialogue clips are cut by time ranges. Lip-sync envelopes come from the same ranges (`lips.js`).

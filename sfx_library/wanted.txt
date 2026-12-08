@@ -1,0 +1,64 @@
+# category|search query   (whole film: hook + chunks 2-8)
+heartbeat|heartbeat
+impact|thud
+impact|punch hit
+impact|body fall
+water|splash
+water|underwater bubbles
+water|underwater ambience
+water|waves
+water|water drip
+whoosh|whoosh
+wind|wind
+wind|wind howling
+fire|fire crackling
+fire|campfire
+metal|metal bending
+metal|metal scrape
+metal|metal clang
+metal|creaking metal
+metal|chain
+debris|debris falling
+rock|rock crack
+rock|stone falling
+ship|ship horn
+ship|ship engine
+ship|creaking ship
+engine|car engine
+engine|motorboat
+engine|propeller
+gun|gunshot
+gun|rifle reload
+electric|electric buzz
+electric|electric spark
+hydraulic|hydraulic
+mech|servo motor
+drone|drone flying
+door|door
+door|door slam
+glass|glass breaking
+glass|glass clink
+house|keyboard typing
+house|fan noise
+house|refrigerator hum
+house|spoon cup
+house|footsteps
+house|footsteps metal
+nature|birds
+nature|sprinkler
+nature|cricket
+crowd|children laughing
+crowd|baby
+crowd|people shouting
+drum|drum
+drum|bone percussion
+ui|ding
+ui|click
+ui|camera zoom
+news|radio static
+helicopter|helicopter
+sonar|sonar
+alarm|alarm
+thunder|thunder
+rain|rain
+whale|whale song

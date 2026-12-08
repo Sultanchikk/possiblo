@@ -1,0 +1,4 @@
+engine3/out/
+engine3/node_modules/
+__pycache__/
+*.f32
