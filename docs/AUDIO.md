@@ -38,6 +38,9 @@
   | Hit stinger | `impact/fs755054` |
 
 ## Voices
+- **Character lines are already cut:** `film/lines/<who>_NN.mp3`, one clip per script line, 77 lines in all. `film/lines/INDEX.md` lists the chunk, script line, clip, text and duration for each. **Use these clips; do not re-cut the source files.**
+  - Kirito age 10 is `kirito_kid_*` (script Kirito lines 1–15, chunks 2–4); the adult is `kirito_*`.
+  - Narration per chunk: c2 `n2`, c3 `n3`+`n4`, c4 `n5`+`n6`, c5 `n7`, c6 `n8`, c7 `n9`, c8 `n10_ending`.
 - Files are in `film/Trench_TTS/`.
 - Narration is `n1_hook.mp3`, etc. Find each line with `silencedetect` and place lines by shot (see the placements in `hook_audio.py`).
 - Dialogue clips are cut by time ranges. Lip-sync envelopes come from the same ranges (`lips.js`).
