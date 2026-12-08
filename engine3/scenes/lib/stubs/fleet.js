@@ -45,9 +45,9 @@ export function flagship(scene) {
   const m = mats(), root = new THREE.Group(); scene.add(root);
   const hullM = K.toon('#3b4350', '#141820', { mid: '#262c36' }), redM = K.toon('#8a2f25', '#3a120e'), whiteM = K.toon('#d9d6cf', '#7a7872', { mid: '#aaa79f' });
   const hs = new THREE.Shape(); hs.moveTo(-9, -55); hs.lineTo(9, -55); hs.lineTo(9, 30); hs.quadraticCurveTo(8, 48, 0, 58); hs.quadraticCurveTo(-8, 48, -9, 30); hs.lineTo(-9, -55);
-  const hull = new THREE.ExtrudeGeometry(hs, { depth: 13, bevelEnabled: false }); hull.rotateX(-Math.PI / 2); hull.translate(0, -4, 0);
+  const hull = new THREE.ExtrudeGeometry(hs, { depth: 13, bevelEnabled: false }); hull.rotateX(-Math.PI / 2); hull.rotateY(Math.PI); hull.translate(0, -4, 0);
   root.add(K.tagMesh(new THREE.Mesh(hull, hullM)));
-  const band = new THREE.ExtrudeGeometry(hs, { depth: 3.6, bevelEnabled: false }); band.rotateX(-Math.PI / 2); band.translate(0, -4.2, 0); band.scale(1.01, 1, 1.002); root.add(K.tagMesh(new THREE.Mesh(band, redM)));
+  const band = new THREE.ExtrudeGeometry(hs, { depth: 3.6, bevelEnabled: false }); band.rotateX(-Math.PI / 2); band.rotateY(Math.PI); band.translate(0, -4.2, 0); band.scale(1.01, 1, 1.002); root.add(K.tagMesh(new THREE.Mesh(band, redM)));
   const bridge = new THREE.Group(); bridge.position.set(0, 9, -30); root.add(bridge);
   bridge.add(K.tagMesh(new THREE.Mesh(new THREE.BoxGeometry(16, 9, 14), whiteM))); const br2 = K.tagMesh(new THREE.Mesh(new THREE.BoxGeometry(18, 3.5, 8), whiteM)); br2.position.set(0, 6.2, 2); bridge.add(br2);
   const win = K.tagMesh(new THREE.Mesh(new THREE.BoxGeometry(16.5, 1.4, 0.2), m.glass)); win.position.set(0, 6.6, 6.05); bridge.add(win);
