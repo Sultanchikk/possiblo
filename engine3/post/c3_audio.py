@@ -5,7 +5,8 @@
 # usage (from engine3/): python3 post/c3_audio.py [--no-preview]
 import os, re, sys, json, glob, subprocess, numpy as np
 from scipy.signal import lfilter, butter, sosfilt
-from scipy.ndimage import minimum_filter1d
+from scipy.ndimage import minimum_filter1d, maximum_filter1d
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import c3_music
 FPS = 30; SR = 44100; FILM = '../film'; LIB = '../sfx_library'; DEL = '../deliver/c3'; OUT = 'out'
 FR = json.loads(re.search(r'FRAMES = (\{.*?\})', open('post/c3_frames.mjs').read()).group(1)); SH = sorted(FR, key=lambda s: int(s[1:]))
 START = {}; n = 0
@@ -146,14 +147,17 @@ e = np.abs(VOX); w = int(0.03 * SR); e = np.convolve(e, np.ones(w) / w, 'same');
 a_rel = np.exp(-1 / (0.35 * SR)); g = lfilter([1 - a_rel], [1, -a_rel], on); g = np.maximum(g, np.convolve(on, np.ones(w) / w, 'same'))
 SFX *= ((1 - (1 - 10 ** (-18 / 20)) * np.clip(g, 0, 1)) * 0.6)[:, None]
 for c0, c1 in [(T('s13', 7), T('s13', 32))]: SFX[int(c0 * SR):int(c1 * SR)] *= 0.15          # short lines: an extra dip under them
-mix = SFX + VOX[:, None]; end = int(DUR * SR); fo = int(0.8 * SR); mix = mix[:end]; mix[-fo:] *= np.linspace(1, 0, fo)[:, None]
+MUS = c3_music.score(T, None, L, SR); MUS *= 0.1 / (rms(MUS[np.abs(MUS).max(1) > 1e-4]) + 1e-6)   # synthesised score, own stem
+gm = maximum_filter1d(on, int(0.8 * SR)); gm = lfilter([1 - np.exp(-1 / (0.12 * SR))], [1, -np.exp(-1 / (0.12 * SR))], gm)[:, None]   # hold across word gaps
+MUS = (MUS * (1 - (1 - 10 ** (-24 / 20)) * np.clip(gm, 0, 1)) * 0.4).astype(np.float32)   # music ducks 24 dB under the voice
+mix = SFX + MUS + VOX[:, None]; end = int(DUR * SR); fo = int(0.8 * SR); mix = mix[:end]; mix[-fo:] *= np.linspace(1, 0, fo)[:, None]
 def lufs(x):                                                                                  # integrated loudness (ffmpeg ebur128)
     x.astype(np.float32).tofile('/tmp/c3_lufs.f32'); o = subprocess.run(['ffmpeg', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '/tmp/c3_lufs.f32', '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
     return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', o)[-1])
 mix *= 10 ** ((-16 - lufs(mix)) / 20)                                                         # one static gain to -16 LUFS: the level never rides inside a line
 pk = np.abs(mix).max(1); need = minimum_filter1d(np.minimum(1, 10 ** (-1.8 / 20) / np.maximum(pk, 1e-6)), int(0.01 * SR))
 gr = lfilter([1 - np.exp(-1 / (0.08 * SR))], [1, -np.exp(-1 / (0.08 * SR))], 1 - need); mix *= (1 - np.maximum(1 - need, gr))[:, None]
-os.makedirs(OUT, exist_ok=True); mix.astype(np.float32).tofile(f'{OUT}/c3_mix.f32'); VOX[:end].astype(np.float32).tofile(f'{OUT}/c3_vox.f32')
+os.makedirs(OUT, exist_ok=True); mix.astype(np.float32).tofile(f'{OUT}/c3_mix.f32'); VOX[:end].astype(np.float32).tofile(f'{OUT}/c3_vox.f32'); MUS[:end].astype(np.float32).tofile(f'{OUT}/c3_mus.f32')
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', f'{OUT}/c3_mix.f32', f'{OUT}/c3_mix.wav'], check=True)
 print(f'mix: {DUR:.1f} s -> {OUT}/c3_mix.wav; library samples used: {len(set(USED))}')
 if '--no-preview' in sys.argv: sys.exit()
