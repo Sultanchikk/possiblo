@@ -4,13 +4,13 @@ Teal monochrome grade, grain, scanlines, vignette, slight frame jitter, HUD (cam
 import sys, os, glob, cv2, numpy as np
 A = sys.argv; raw, out = A[1], A[2]; os.makedirs(out, exist_ok=True)
 opt = lambda k, d=None: A[A.index(k) + 1] if k in A else d
-depth = int(opt('--depth', 8000)); bezel = '--bezel' in A; zoom = opt('--zoom'); card = opt('--card'); cardf = int(opt('--cardfrom', 0))
+depth = int(opt('--depth', 8000)); card0 = opt('--card');  bezel = '--bezel' in A; zoom = opt('--zoom'); card = (opt('--card') or '').replace('_', ' ') or None; cardf = int(opt('--cardfrom', 0)); zc = [float(v) for v in opt('--zc', '0.5:0.45').split(':')]
 FONT = cv2.FONT_HERSHEY_SIMPLEX
 for i, f in enumerate(sorted(glob.glob(os.path.join(raw, 'f_*.png')))):
     im = cv2.imread(f).astype(np.float32) / 255.0; H, W = im.shape[:2]; rng = np.random.default_rng(i * 7 + 1)
     if zoom:
         a, b = map(float, zoom.split(':')); s = a + (b - a) * min(1.0, i / 6.0) ** 0.5
-        M = cv2.getRotationMatrix2D((W * 0.5, H * 0.45), 0, s); im = cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        M = cv2.getRotationMatrix2D((W * zc[0], H * zc[1]), 0, s); im = cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     l = im @ np.array([0.11, 0.59, 0.3], np.float32); l = np.clip(l * 1.25 + 0.03, 0, 1)
     col = np.stack([l * 1.0 + 0.05, l * 0.95 + 0.04, l * 0.6 + 0.01], -1)         # BGR teal
     col = cv2.GaussianBlur(col, (0, 0), 1.2)
