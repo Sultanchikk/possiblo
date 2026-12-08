@@ -1,14 +1,15 @@
-// Helix fleet (owner: chunk 6; used by c6, c7, c8). Everything invented: no real brands.
-//   mats()                      shared materials
-//   exosuit(scene, M, opts)     3 m yellow hydraulic suit, posable: {root, J, set(pose), lamp}
-//   cage(M, {pos, yaw, n, door}) static batched cage (bars, welded frame, padlock, number tag); call K.flush after
-//   guard(scene, M, opts)       guard in dark kit with helmet and rifle (people.js worker + rifle): {root, set(pose), rifle}
-//   net(scene, opts)            steel electric net: deformable mesh + crawling arcs: {mesh, setShape(fn), arcs(t, I), grid}
-//   speedboat(scene, M, opts)   rigid inflatable with console and outboard: {root}
-//   deckDressing(W, M, opts)    flagship = the hook platform's deck (rig.js) + cage rows, exosuit bay lamps; returns cage slots
+// Helix fleet (owner: chunk 6; used by c6, c7, c8). Contract (docs/ASSETS.md):
+//   flagship(scene, opts)  -> {root, slots, deckTop, rail, netZone}  deck dressing of the flagship = the hook platform (rig.js via
+//                             hookworld world(E)); the hull itself is the rig. opts.grids = cage blocks [x0, z0, cols, rows]
+//   speedboat(scene, opts) -> {root}                                rigid inflatable, ~9 m, bow +z, root at the waterline
+//   cage(scene, opts)      -> {root, floor}                         opts {pos, yaw, w, h, d, door}; floor = inner floor centre
+//   exosuit(scene, opts)   -> {root, J, set(pose), lamp}            3 m yellow hydraulic suit; EXO.idle, exoWalk(phase, amp)
+//   guards: person(scene, 'guard') from human.js for close-ups; guard(scene) here = full-body guard with rifle for wides
+// extras: net(scene, opts) electric net, escort(scene, opts) support ship silhouette, mats()
 import * as K from '/core/kit.js'; import * as P from '/scenes/lib/people.js'; const { THREE } = K;
 
 const HAZ = `float haz(vec3 p){ return step(0.5, fract((p.x + p.y + p.z) * 2.2)); }`;
+let _M = null; const MM = () => _M || (_M = mats());
 export function mats() {
   return {
     yellow: K.toon('#e2b234', '#7d5a1c', { mid: '#b7892a', edge: 0.45 }),
@@ -40,7 +41,8 @@ function piston(parent, M, r = 0.05) {
 }
 
 /** 3 m exosuit. pose: {hip:[x,y,z] per side as hipL/hipR, knL/knR, shL/shR, elL/elR, waist, head, claw (0 open..1 closed), y} */
-export function exosuit(scene, M, opts = {}) {
+export function exosuit(scene, opts = {}) {
+  const M = opts.M || MM();
   const root = new THREE.Group(); scene.add(root); const J = {}; const anchors = [];
   const pelvis = J.pelvis = G(root, [0, 1.75, 0]);
   mesh(BOX(0.9, 0.35, 0.6), M.dark, pelvis);
@@ -113,8 +115,8 @@ export function exoWalk(ph, amp = 1) {
   P.shL = [0.1 + 0.18 * s * amp, 0, -0.12]; P.shR = [0.1 - 0.18 * s * amp, 0, 0.12]; P.waist = [0, 0.06 * s * amp, 0]; P.y = -0.03 - 0.05 * Math.abs(c) * amp; return P;
 }
 
-/** static cage. pos = floor centre. returns inner floor centre. Batched: K.flush afterwards. */
-export function cage(M, { pos = [0, 0, 0], yaw = 0, n = 1, w = 2.2, h = 2.1, d = 2.2, door = true } = {}) {
+/** cage geometry into the batch (world coords) */
+function cageGeo(M, { pos = [0, 0, 0], yaw = 0, n = 1, w = 2.2, h = 2.1, d = 2.2, door = true } = {}) {
   const c = Math.cos(yaw), s = Math.sin(yaw), T = (x, y, z) => [pos[0] + x * c + z * s, pos[1] + y, pos[2] - x * s + z * c];
   const hw = w / 2, hd = d / 2;
   K.box(T(0, 0.06, 0), [w + 0.1, 0.12, d + 0.1], M.frame, [0, yaw, 0]); K.box(T(0, h, 0), [w + 0.1, 0.1, d + 0.1], M.frame, [0, yaw, 0]);
@@ -174,7 +176,8 @@ export function net(scene, { w = 6, d = 5, cell = 0.18, seg = 60, seed = 3 } = {
 }
 
 /** rigid inflatable speedboat (about 9 m). root at waterline centre, bow +z */
-export function speedboat(scene, M, opts = {}) {
+export function speedboat(scene, opts = {}) {
+  const M = opts.M || MM();
   const root = new THREE.Group(); scene.add(root);
   const hull = new THREE.Shape(); hull.moveTo(-1.3, 0); hull.lineTo(1.3, 0); hull.lineTo(1.3, 3.2); hull.quadraticCurveTo(1.1, 4.6, 0, 5.2); hull.quadraticCurveTo(-1.1, 4.6, -1.3, 3.2); hull.lineTo(-1.3, 0);
   const hg = new THREE.ExtrudeGeometry(hull, { depth: 0.9, bevelEnabled: false }); hg.rotateX(-Math.PI / 2); hg.translate(0, -0.5, -4.0);
@@ -186,17 +189,18 @@ export function speedboat(scene, M, opts = {}) {
   root.scale.setScalar(opts.scale || 1); return { root };
 }
 
-/** flagship deck dressing on the hook platform (rig.js). W = world(E). Cages in rows on the -z half (away from the crater),
- *  exosuit bay and the net zone by the +z rail near x = -6. Returns {slots: cage floor centres, netZone, rail} */
-export function deckDressing(W, M, { grids = [[2, -29.5, 3, 5], [22, -28.5, 3, 3]] } = {}) {
-  // grids: [x0, z0, cols, rows] at 3.0 m x 3.4 m pitch, placed in the deck areas the rig's containers leave free
-  const DY = W.R.deckY + 0.5, slots = [];
-  for (const [x0, z0, nc, nr] of grids) for (let j = 0; j < nr; j++) for (let i = 0; i < nc; i++) slots.push(cage(M, { pos: [x0 + i * 3.0, DY, z0 + j * 3.4], yaw: 0 }));
-  return { slots, netZone: [-6, DY, W.R.D / 2 - 2.5], rail: W.R.D / 2 + 0.8, deckTop: DY };
+/** static cage: {root, floor}. Builds its own merged meshes (flushes the batch: call after world(E) has flushed). */
+export function cage(scene, opts = {}) { const root = new THREE.Group(); scene.add(root); const floor = cageGeo(opts.M || MM(), opts); K.flush(root); return { root, floor }; }
+
+/** flagship deck dressing on the hook platform (rig.js, deck top 32.5 m, D 64). Cage blocks in the deck areas the rig's containers
+ *  leave free (-z half); the net zone is by the +z rail at x = -6. */
+export function flagship(scene, { grids = [[2, -29.5, 3, 5], [22, -28.5, 3, 3]], deckY = 32, D = 64 } = {}) {
+  const root = new THREE.Group(); scene.add(root); const M = MM(); const DY = deckY + 0.5, slots = [];
+  for (const [x0, z0, nc, nr] of grids) for (let j = 0; j < nr; j++) for (let i = 0; i < nc; i++) slots.push(cageGeo(M, { pos: [x0 + i * 3.0, DY, z0 + j * 3.4], yaw: 0 }));
+  K.flush(root); return { root, slots, netZone: [-6, DY, D / 2 - 2.5], rail: D / 2 + 0.8, deckTop: DY };
 }
 
-/** escort ship (generic Helix support vessel, ~60-90 m): batched hull + superstructure + mast + lamps. Returns lamp points. */
-export function ship(M, { pos = [0, 0, 0], yaw = 0, len = 70 } = {}) {
+function shipGeo(M, { pos = [0, 0, 0], yaw = 0, len = 70 } = {}) {
   const c = Math.cos(yaw), s = Math.sin(yaw), T = (x, y, z) => [pos[0] + x * c + z * s, pos[1] + y, pos[2] - x * s + z * c], W = len * 0.17, lamps = [];
   const hull = [[-len / 2, -W / 2], [len * 0.32, -W / 2], [len / 2, 0], [len * 0.32, W / 2], [-len / 2, W / 2]];
   K.extrude(hull, 9, M.boat, T(0, -5, 0), [Math.PI / 2, -yaw, 0]);
@@ -208,3 +212,6 @@ export function ship(M, { pos = [0, 0, 0], yaw = 0, len = 70 } = {}) {
   const top = T(-len * 0.12, 26.5, 0); K.box(top, [0.6, 0.6, 0.6], M.lamp); lamps.push(top);
   return lamps;
 }
+
+/** escort ship (generic Helix support vessel, 60-90 m): {root, lamps} */
+export function escort(scene, opts = {}) { const root = new THREE.Group(); scene.add(root); const lamps = shipGeo(opts.M || MM(), opts); K.flush(root); return { root, lamps }; }
