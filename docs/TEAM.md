@@ -29,10 +29,13 @@ If you need a change in a shared file, copy it into `lib/cN/` and use the copy. 
 | Kirito, adult: the existing `lib/kirito.js` | lead | c4 (late years), c5–c8 |
 | Helix fleet: flagship, cages, speedboats, exosuit, guards with rifles (`lib/fleet.js`) | c6 | c6, c7, c8 |
 
+**Asset signatures and the swap procedure are in `docs/ASSETS.md`: follow them exactly.**
+
 If your chunk needs an asset whose owner has not merged it yet:
 1. build your shot list first;
 2. then make the shots that do not need the asset;
-3. for the rest use a clearly marked placeholder, `// PLACEHOLDER until lib/<asset>.js lands`, and list it in `deliver/cN/STATUS.md`.
+3. for the rest, use a stub with the same signature, `lib/stubs/<asset>.js`, imported with a `// PLACEHOLDER` comment (see `docs/ASSETS.md`), and list it in `deliver/cN/STATUS.md`.
+4. Lead: when you merge an asset, set its row in `docs/ASSETS.md` to **ready in main** in the same commit.
 
 ## What a chunk delivers (`deliver/cN/`)
 - `shotlist.md`: every shot to the shot standard. **The user approves this before you build.**
