@@ -7,6 +7,6 @@ export async function build(E) {
     const st = S.update(136 + t, { head: [-0.25, 0, 0], yaw: Math.PI - 0.3, tear: 1 });
     S.k.face({ brow: 0.6, open: 0.7, lookX: 0, lookY: 0.6 });
     if (!H) H = st.head.clone(); H.y = st.head.y;                                        // camera rides the swell with him
-    camera.position.set(H.x + 0.6, H.y - 0.15, H.z - 1.9); camera.lookAt(H.x, H.y - 0.06, H.z); camera.updateMatrixWorld(); S.place(camera); S.W.sea.follow(camera);
+    const cx = H.x + 0.6, cz = H.z - 1.9; camera.position.set(cx, Math.max(H.y - 0.15, seaY(cx, cz, 136 + t) + 0.3), cz);   /* a passing crest must not cover his face */ camera.lookAt(H.x, H.y - 0.06, H.z); camera.updateMatrixWorld(); S.place(camera); S.W.sea.follow(camera);
   } };
 }

@@ -9,6 +9,6 @@ export async function build(E) {
     S.k.face({ brow: K.lerp(0, 0.6, a), open: K.lerp(1.1, 0.7, a), lookX: 0, lookY: K.lerp(1, 0.6, a) });
     camera.fov = K.lerp(42, 15, z); camera.updateProjectionMatrix();
     n.copy(st.head).sub(new THREE.Vector3(st.head.x, st.head.y, st.head.z + 1)).normalize();
-    camera.position.set(st.head.x + 0.55, st.head.y - 0.12, st.head.z - 1.45); camera.lookAt(st.head.x, st.head.y - 0.01, st.head.z); camera.updateMatrixWorld(); S.place(camera); S.W.sea.follow(camera);
+    const cx = st.head.x + 0.55, cz = st.head.z - 1.45; camera.position.set(cx, Math.max(st.head.y - 0.12, seaY(cx, cz, 134 + t) + 0.3), cz);   /* never under a wave */ camera.lookAt(st.head.x, st.head.y - 0.01, st.head.z); camera.updateMatrixWorld(); S.place(camera); S.W.sea.follow(camera);
   } };
 }
