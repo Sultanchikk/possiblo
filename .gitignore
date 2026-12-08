@@ -2,3 +2,4 @@ engine3/out/
 engine3/node_modules/
 __pycache__/
 *.f32
+film/renders/film_rough_*.mp4
