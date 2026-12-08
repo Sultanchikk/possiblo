@@ -1,0 +1,7 @@
+// c5 s52 (2.6 s): CU on Kirito, from Pipi's height looking up, 50 mm, static. He can't answer. (PIPI ends over it.)
+import * as K from '/core/kit.js'; import * as C5 from '/scenes/lib/c5/cavekit.js'; import { caveShot, KW, PIPI_W, OLDL, OLDMAN, GOFF, WATERY, yawTo, reach, KSTAND } from '/scenes/lib/c5/stage.js'; import { stone, inHand } from '/scenes/lib/c5/stone.js'; const { THREE } = K;
+const KWP = t => ({ shL: [-0.9, 0, -0.4], shR: [-0.9, 0, 0.4], elL: [-0.9, 0, 0], elR: [-0.9, 0, 0], hipL: [0.15 * Math.sin(t * 2), 0, -0.05], hipR: [-0.15 * Math.sin(t * 2), 0, 0.05], knL: [0.3, 0, 0], knR: [0.3, 0, 0], anL: [0.8, 0, 0], anR: [0.8, 0, 0] });
+export const build = caveShot(78, { crowd: 'half', skip: [3], dim: 1, lampsOff: GOFF, glow: 0.45, halo: 0.3, focus: [1.5, 0.5, 3], key: { at: [KW[0] + 0.5, WATERY + 0.05, KW[2] - 0.5], col: '#7fc6e6', r: 2.2 },
+  cast: { kirito: { kind: 'kirito', float: true, yaw: Math.PI + 0.5, at: KW, pose: t => Object.assign(KWP(t), { neck: [0.25, 0, 0], head: [0.15, 0, 0] }), face: t => ({ brow: 0.05, lookX: 0.2, lookY: -0.6 + 0.1 * Math.sin(t * 2) }) },
+    pipi: { kind: 'pipi', float: true, yaw: -2.1, at: PIPI_W, pose: () => ({}) } },
+  cam(c, t, A) { const h = A.head('kirito'), f = [Math.sin(Math.PI + 0.5), Math.cos(Math.PI + 0.5)]; c.fov = 27; c.position.set(h.x + f[0] * 1.3 + 0.25, h.y - 0.42, h.z + f[1] * 1.3); c.lookAt(h.x, h.y + 0.04, h.z); } });
