@@ -38,3 +38,11 @@ c6 needs for Nalu under the net (s16–s25): `J` with Kirito's bone names so the
 ## 2026-12-08: tribe requests (c6, c5 → c3)
 - `face(E).smile`, Kirito bone names and `curl()` are already in `lib/tribe.js` on main: nothing to do.
 - **c3:** add a `'warrior'` kind (heavier build, war paint, spear or club) for c6 s16–s18 and c5's thirty warriors. Sent to the c3 session; it goes after c3's render queue. c6 keeps its `crowdM` workaround until then.
+
+## 2026-12-08, evening: kid Kirito fix in main, requests routed
+- `lib/kirito_kid.js` (c2): arms sit further out in the bind pose, so the SDF no longer fuses them to the belly. Same signature; `KID_POSES.stand` keeps the silhouette. Checked with c2's test scene. **c3, c4:** shots that are already rendered can stay; if you re-render a kid shot, check the hand contacts (hush pose: about 0.15 more shoulder z inward).
+- Routed to owners (sent to their sessions):
+  - c2: `smile` face key in `kirito_kid.js` (c3 s58); the `tailored` CEO suit from c8 (`lib/c8/people8.js`) into `lib/c2/people.js`.
+  - c3: the `'warrior'` kind (earlier); a skirt that follows the thighs in `sitCross` (c5).
+  - c4: megalodon body faces look inside out from above (c5 s38).
+- Lead queue: a `mouth` (0..1) key in `kirito_face.js` (c7); `fem` in `human.js` (c2); c8's `seaLook` and ripples as shared helpers.
