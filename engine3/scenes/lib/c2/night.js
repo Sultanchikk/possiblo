@@ -45,7 +45,7 @@ export function nightExt(E, { car = false } = {}) {
   Object.assign(INK, { col: K.hex('#05060c'), far: K.hex('#141a28'), near: 4, farD: 50, width: 1.7 }); GLOW.amount = 0.6; GLOW.thresh = 0.8; GLOW.tint = K.hex('#ffd9a0');
   Object.assign(RAIN, { on: true, angle: 0.15, density: 1.2, len: 0.4, speed: 3.2, alpha: 0.4 });
   const X = exterior(E, { night: true }); X.car.visible = car; X.car.rotation.y = 0;
-  G.uNPL.value = car ? 3 : 1; G.uPL.value[0].set(2.2, 1.6, 4.2); G.uPLc.value[0].set(1, 0.75, 0.4); G.uPLr.value[0] = 3.5;
+  G.uNPL.value = car ? 3 : 1; G.uPL.value[0].set(0, -50, 0); G.uPLr.value[0] = 0.1;   // slot 0 parked: a window "spill" light near the front wall (z 3.5) drew a hard toon disc on it; the lit window itself carries the shot
   let beams = null; if (car) { for (const [i, x] of [[1, 5.6], [2, 6.8]]) { G.uPL.value[i].set(x, 0.8, 7.0); G.uPLc.value[i].set(1, 0.95, 0.8); G.uPLr.value[i] = 6; }
     beams = E.addBeams([5.6, 6.8].map(x => ({ from: [x, 0.72, 8.25], to: [x - 0.6, 0.1, 1.5], r0: 0.15, r1: 1.6 })), { col: '#fff2d0', intensity: 0.35 });
     E.addHalos([[5.6, 0.72, 8.26], [6.8, 0.72, 8.26]], { col: '#fff4dc', size: 0.5, intensity: 1.2 }); }
