@@ -120,7 +120,7 @@ S('house/fs272015_Crumpling_Paper.ogg', 44.2, 0.3, peak=(2, 4), d=0.5, fo=0.2)
 for k in range(4): S('house/fs696595_footsteps_on_concrete_with_glass.ogg', 63.9 + k * 0.52, 0.35, peak=(k * 1.0, k * 1.0 + 1.0), d=0.35, fo=0.1)
 # s30-s41 (75.8-102.4): rain; inside the kitchen the rain is muffled; keyboard, laptop fan, the lid shuts
 S('rain/fs768870_heavy_rain_outside.ogg', 75.8, 0.55, a=10, d=1.9, fi=0.3, fo=0.2, bed=True)
-S('rain/fs768870_heavy_rain_outside.ogg', 77.6, 0.4, a=12, d=24.8, fi=0.1, fo=0.3, bed=True, lpf=1200)
+S('rain/fs768870_heavy_rain_outside.ogg', 77.6, 0.3, a=12, d=24.8, fi=0.1, fo=0.3, bed=True, lpf=1200)
 S('house/fs200979_Refridgerator_hum.wav.ogg', 77.6, 0.18, a=1, d=24.8, fi=0.2, fo=0.3, bed=True)
 S('house/fs815793_typing_noises_mechanical_blue_switches.ogg', 77.7, 0.25, a=1, d=2.1, fi=0.05, fo=0.2, lpf=4000)
 S('house/fs328725_PC_fans_and_hard_drive_closeup.ogg', 79.8, 0.12, a=1, d=5.1, fi=0.2, fo=0.3, bed=True)
