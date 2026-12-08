@@ -7,6 +7,6 @@ export async function build(E) {
     const st = S.update(132 + t, { head: [-0.35, 0, 0], yaw: Math.PI - 0.45, tear: Math.min(1, Math.max(0, (f - 10) / 42)) });
     S.k.face({ brow: 0, open: 1.1, lookX: 0, lookY: 1 });
     n.copy(st.eye).sub(st.head).normalize();
-    camera.position.copy(st.eye).addScaledVector(n, 0.32).add(new THREE.Vector3(0, -0.03, 0)); camera.lookAt(st.eye.x, st.eye.y - 0.035, st.eye.z); camera.updateMatrixWorld(); S.place(camera); S.W.sea.follow(camera);
+    camera.position.copy(st.eye).addScaledVector(n, 0.32).add(new THREE.Vector3(0, -0.03, 0)); camera.lookAt(st.eye.x, st.eye.y - 0.055, st.eye.z); camera.updateMatrixWorld(); S.place(camera); S.W.sea.follow(camera);
   } };
 }

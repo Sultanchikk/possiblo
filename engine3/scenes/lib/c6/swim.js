@@ -9,10 +9,13 @@ export function swimScene(E, opts = {}) {
   const W = world(E, { sea: { amp: AMP } }); Object.assign(E.GLOW, { amount: 0.35, thresh: 0.8 }); const F = flagship(E.scene); const k = kirito(E.scene); k.curl('L', 0.4); k.curl('R', 0.4);
   const u = 0.42, R = 0.5 * u, C = new THREE.Vector3(0, 0.47 * u, 0.04 * u);
   const tm = K.toon('#e4f2ff', '#8fb3cf', { emit: 0.35, emitCol: '#cfe6ff' });
-  const tear = new THREE.Mesh(new THREE.SphereGeometry(0.009, 16, 12), tm); tear.scale.set(1, 1.5, 0.55); k.J.head.add(tear); K.tagMesh(tear); tear.visible = false;
-  const streak = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0035, 1, 8, 1), K.toon('#9ec0da', '#6d8fa9', { emit: 0.2, emitCol: '#b8d6ee', ink: false })); k.J.head.add(streak); K.tagMesh(streak); streak.visible = false;
-  const fitStreak = s => { const a = tearAt(0), b = tearAt(Math.max(0, s - 0.05)), d = b.clone().sub(a), L = d.length(); streak.visible = L > 0.004; if (!streak.visible) return;
-    streak.position.copy(a).add(b).multiplyScalar(0.5); streak.scale.set(1, L, 0.5); streak.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); };
+  const tear = new THREE.Mesh(new THREE.SphereGeometry(0.009, 16, 12), tm); tear.scale.set(1, 1.5, 0.55); k.J.head.add(tear); K.tagMesh(tear);
+  const glint = new THREE.Mesh(new THREE.SphereGeometry(0.0028, 10, 8), K.flat('#ffffff', { ink: false })); glint.position.set(-0.003, 0.004, 0.0135); tear.add(glint); K.tagMesh(glint);   // wet highlight tear.visible = false;
+  // wet track: 8 short segments that follow the curve of the head (one straight chord would sink into the sphere)
+  const smat = K.toon('#9ec0da', '#6d8fa9', { emit: 0.2, emitCol: '#b8d6ee', ink: false }), sgeo = new THREE.CylinderGeometry(0.0022, 0.0028, 1, 8, 1), UPV = new THREE.Vector3(0, 1, 0);
+  const segs = Array.from({ length: 8 }, () => { const m = new THREE.Mesh(sgeo, smat); k.J.head.add(m); K.tagMesh(m); m.visible = false; return m; });
+  const fitStreak = s => { const e = Math.max(0, s - 0.05); segs.forEach((m, i) => { const a = tearAt(e * i / 8), b = tearAt(e * (i + 1) / 8), d = b.clone().sub(a), L = d.length(); m.visible = L > 0.0005;
+    if (!m.visible) return; m.position.copy(a).add(b).multiplyScalar(0.5); m.scale.set(1, L * 1.15, 0.5); m.quaternion.setFromUnitVectors(UPV, d.normalize()); }); };
   const hm = k.J.head.children.find(m => m.isMesh && m.geometry.parameters && Math.abs(m.geometry.parameters.radius - R) < 1e-4);
   const fw = new THREE.Vector3(0, 0, 1), rt = new THREE.Vector3(1, 0, 0), up2 = new THREE.Vector3(0, 1, 0), cl = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0);
   const frame = cam => { if (!cam) return; hm.updateMatrixWorld(true); cl.copy(cam.position); hm.worldToLocal(cl); cl.normalize(); if (cl.z < 0) cl.z = 0; if (cl.lengthSq() === 0) cl.set(0, 0, 1); cl.normalize();

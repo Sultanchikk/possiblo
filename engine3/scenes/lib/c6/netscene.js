@@ -17,7 +17,7 @@ export const POSE = {
 export function netScene(E, opts = {}) {
   const S = deck(E, { guards: opts.guards || [[-14, 24, 1.0], [-16, 25.5, 0.8]], exos: opts.exos || [[-13, 27, 1.2]] }); const DY = S.DY, RZ = S.rail;
   const nalu = tribesman(E.scene, 'nalu'); nalu.vein && nalu.vein(0.9);
-  const W4 = opts.warriors === false ? [] : [-8.2, -7.1, -4.7, -3.6].map((x, i) => { const w = tribesman(E.scene, 'crowdM'); w.vein && w.vein(0.6); return { w, x, z0: 27.0 + (i % 2) * 1.3, t0: 4.0 + i * 0.7 }; });
+  const W4 = opts.warriors === false ? [] : [-8.2, -7.1, -4.7, -3.6].map((x, i) => { const w = tribesman(E.scene, 'crowdM', { m: 0.95, w: 1.15, knife: true, necklace: 'teeth', scars: true, ropes: true, lod: false }); /* warriors: crowd build + Nalu's kit */ w.vein && w.vein(0.6); return { w, x, z0: 27.0 + (i % 2) * 1.3, t0: 4.0 + i * 0.7 }; });
   const N = F.net(E.scene, { w: 6.4, d: 5.2, cell: 0.2, seg: 64 });
   const hands = new THREE.Vector3(), hL = new THREE.Vector3(), hR = new THREE.Vector3();
   function state(T, f = 0) {
