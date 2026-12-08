@@ -16,8 +16,8 @@ export function sea(E, opts = {}) {
   let ship = null; if (opts.ship !== false) { ship = flagship(scene); ship.root.position.set(...SHIP); ship.root.rotation.y = Math.PI / 2; }
   const boats = (opts.boats || []).map(([x, z, yaw]) => { const b = speedboat(scene); b.root.position.set(x, 0, z); b.root.rotation.y = yaw; b.base = [x, z, yaw]; return b; });
   // warriors in the water: heads and shoulders out, arms over a bit of floating wreckage
-  const kinds = ['crowdM', 'kai', 'crowdM', 'crowdF', 'crowdM', 'crowdM', 'crowdF', 'crowdM'];
-  const men = []; for (let i = 0; i < (opts.men ?? 0); i++) { const m = tribesman(scene, kinds[i % kinds.length]); const a = r() * 6.28, d = 1.5 + r() * 5;
+  const kinds = ['warrior', 'kai', 'warrior', 'crowdF', 'warrior', 'crowdM', 'crowdF', 'warrior'];
+  const men = []; for (let i = 0; i < (opts.men ?? 0); i++) { const m = tribesman(scene, kinds[i % kinds.length], { weapon: null }); const a = r() * 6.28, d = 1.5 + r() * 5;
     m.x = POOL[0] + Math.cos(a) * d * 1.4; m.z = POOL[1] + Math.sin(a) * d; m.ph = r() * 6; m.root.rotation.y = r() * 6.28;
     m.set({ shL: [-1.2, 0, 0.6], shR: [-1.1, 0, -0.5], elL: [-0.6, 0, 0], elR: [-0.7, 0, 0] }); m.face && m.face({ open: 0.3, brow: 0.2 }); men.push(m); }
   // lightning: a jagged bolt (thin additive beams) far behind, plus a sky flash

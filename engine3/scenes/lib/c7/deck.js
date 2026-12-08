@@ -2,7 +2,7 @@
 // cages and exosuits from the fleet. Every deck shot of c7 builds this and drives its own camera.
 //   const D = deck(E, opts) -> {W, C, DY (deck top), nalu, net, suits[], cages[], rail, NZ:[x,z], update(t, camera)}
 import * as K from '/core/kit.js'; import { world, FPS } from '/scenes/lib/hookworld.js'; import { crater, CRATER, FLAMES_BACK } from '/scenes/lib/crater.js';
-import { exosuit } from '/scenes/lib/fleet.js'; import { cage } from '/scenes/lib/stubs/fleet.js';   // cage stays mine: c6's cage has no hinged door (s48/s49 rip doors off)
+import { exosuit } from '/scenes/lib/fleet.js'; import { cage } from '/scenes/lib/c7/cage.js';   // mine: c6's cage has no hinged door (s48/s49 rip doors off)
 import { tribesman } from '/scenes/lib/tribe.js';
 import { net as makeNet } from '/scenes/lib/c7/net.js'; import { EXO } from '/scenes/lib/c7/poses.js';
 const { THREE } = K;

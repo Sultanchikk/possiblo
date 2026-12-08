@@ -8,8 +8,8 @@ export async function build(E) {
   const { camera, scene } = E, N = 150; const D = deck(E, { nalu: false, net: false, crater: false }), DY = D.DY; const k = kirito(scene);
   D.cages.forEach(c => { if (Math.abs(c.root.position.z + 10.2) < 0.1) c.root.visible = false; });
   const row = D.cages.filter(c => Math.abs(c.root.position.z - ROWZ) < 0.1).sort((a, b) => a.root.position.x - b.root.position.x);
-  const kinds = ['crowdM', 'kai', 'crowdF', 'crowdM', 'crowdM', 'crowdF'];
-  const men = row.map((c, i) => { const m = tribesman(scene, kinds[i]); m.root.position.set(c.root.position.x, DY, ROWZ); m.root.rotation.y = 0; m.set({ shL: [0.1, 0, 0.2], shR: [0.1, 0, -0.2] }); m.ground && m.ground(DY); return m; });
+  const kinds = ['warrior', 'kai', 'crowdF', 'warrior', 'crowdM', 'crowdF'];
+  const men = row.map((c, i) => { const m = tribesman(scene, kinds[i], { weapon: null }); m.root.position.set(c.root.position.x, DY, ROWZ); m.root.rotation.y = 0; m.set({ shL: [0.1, 0, 0.2], shR: [0.1, 0, -0.2] }); m.ground && m.ground(DY); return m; });
   const V = 3.2, X0 = 2.6, tOf = x => (x - X0) / V;                                                        // he reaches each door 0.25 m before its handle
   const rips = row.map(c => ({ c, t: tOf(c.root.position.x + 0.55), fly: null }));
   const hand = new THREE.Vector3();
