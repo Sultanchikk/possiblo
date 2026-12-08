@@ -17,7 +17,7 @@ export function guards(scene, list, DY = 32) {
 export const yawTo = (x, z, tx, tz) => Math.atan2(tx - x, tz - z);
 /** the CEO on the bridge balcony cantilevered off the top floor of the quarters (rig.js: quarters x -41..-21, z -9..21, top floor at deck + 10.6;
  *  the roof is covered by a slab), with a mug in his right hand */
-export const WING = { x: -27, y: 32 + 10.6, z: 22.6 };
+export const WING = { x: -27, y: 32 + 3.75, z: 22.6 };   // second-floor balcony: low enough that the dome stands up against the horizon
 export function bridge(E) {
   const { scene } = E; const M = { deck: K.toon('#4a505c', '#1d2129'), rail: K.toon('#d6dbe3', '#6a707c'), mug: K.toon('#cfc8bd', '#7d776d'), coffee: K.toon('#4a2c1a', '#24140c') };
   const g = new THREE.Group(); scene.add(g); const { x, y, z } = WING;

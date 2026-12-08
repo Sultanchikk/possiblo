@@ -108,6 +108,27 @@ def pulse(t0, sec, bpm, g, grow=0.0):
     k = 0
     while k * 60 / bpm < sec: tt = k * 60 / bpm; mput(hit[:int(0.6 * SR)], t0 + tt, g * (0.6 + grow * tt / sec) * (1.0 if k % 2 == 0 else 0.7), 0.002, 0.05); k += 1
 
+# ---------- music (synth, no music library): chords + bass + kick for the ascent, a two-note ostinato for the deck
+A1 = 55.0
+def note(f, sec, harm=4, a=0.01, d=None):
+    tt = np.arange(int(sec * SR)) / SR; x = sum(np.sin(2 * np.pi * f * h * tt) / h ** 1.3 for h in range(1, harm + 1))
+    e = np.minimum(1, tt / a) * (np.exp(-tt / d) if d else np.minimum(1, (sec - tt) / 0.08)); return (x * e).astype(np.float32)
+def score_ascent(t0, sec, bpm=120):
+    beat = 60 / bpm; prog = [(0, 3, 7), (-4, 0, 3), (3, 7, 10), (-2, 2, 5)]          # Am  F  C  G  (semitones from A)
+    hit = load(f'{LIB}/water/fs631943_Underwater_Drum_Hit_A0.ogg'); hit = hit / (np.abs(hit).max() + 1e-6); USED.append('water/fs631943')
+    nb = int(sec / beat)
+    for b in range(nb):
+        t = t0 + b * beat; u = b / max(1, nb - 1); ch = prog[(b // 4) % 4]
+        if b % 4 == 0:                                                                  # chord: 4 beats, low-passed, opening up as we rise
+            x = sum(note(A1 * 4 * 2 ** (k / 12), beat * 4, 3, 0.2) for k in ch) / 3; mput(mono(lp(x, 500 + 2500 * u)), t, 0.10 + 0.10 * u, 0.1, 0.2)
+        for e8 in range(2):                                                             # bass: eighths on the chord root
+            mput(mono(lp(note(A1 * 2 ** (ch[0] / 12), beat / 2, 3, 0.005, 0.12), 300)), t + e8 * beat / 2, 0.22 + 0.12 * u, 0.002, 0.02)
+        if b % 2 == 0 or u > 0.5: mput(hit[:int(0.5 * SR)], t, 0.10 + 0.14 * u, 0.002, 0.05)
+def score_deck(t0, sec, bpm=80):
+    beat = 60 / bpm
+    for b in range(int(sec / beat)):
+        f = A1 * (1 if b % 2 == 0 else 2 ** (1 / 12)); mput(mono(lp(note(f, beat * 0.9, 5, 0.02, 0.5), 400)), t0 + b * beat, 0.09, 0.005, 0.05)
+
 # ---------- cue sheet, by shot
 # s01-s04 the trench floor: deep bed under water, rock creak -> crack, torpedo, one heartbeat
 S('water/fs875512_Ambient_Deep_Bubbly_Rumble_Loop.ogg', 0, 0.5, a=3, d=T('s05', 10), fi=0.5, fo=0.2, bed=True, lpf=900)
@@ -123,12 +144,11 @@ S('heartbeat/fs232481_RWHeart.wav.ogg', T('s05', 0), 0.9, a=0, d=0.33, lpf=400)
 S('impact/fs749465_Sound_Design_Elements_Impact_SFX_PS_001.ogg', T('s05', 10), 1.0, peak=(0, 5), pre=0.01, lpf=1400)
 S('debris/fs132929_Explosion_and_Rubble_Debris.ogg', T('s05', 10), 0.7, peak=(0, 7.5), pre=0.01, d=3.0, fo=1.2, lpf=1200)
 put(mono(sine(38, 2.5) * env(int(2.5 * SR), 0.003, 0.6)), T('s05', 10), 0.7)
-S('water/fs675731_S35-12_Volcano_explosion_lava_runs_into_water.wav.ogg', T('s05', 14), 0.35, a=2, d=T('s10') - T('s05', 14), fi=0.3, fo=0.6, bed=True, lpf=2200)
+S('water/fs675731_S35-12_Volcano_explosion_lava_runs_into_water.wav.ogg', T('s05', 14), 0.25, a=2, d=T('s10') - T('s05', 14), fi=0.3, fo=0.6, bed=True, lpf=2200)
 S('whoosh/fs812685_Sound_Design_Elements_Whoosh_SFX_048.ogg', T('s07', 6), 0.6, peak=(0, 2.4), pre=0.5, lpf=UW * 3)
 S('heartbeat/fs701100_Heartbeat_Loop_73_146_BPM.wav.ogg', T('s08'), 0.5, a=0, d=36 / FPS, fi=0.1, fo=0.1, lpf=300)
 # music: rises from the launch to the surface, drops out at s10
-pad(T('s05', 14), T('s10') - T('s05', 14), [55, 82.4, 110, 164.8], 0.1, rise=0.25)
-pulse(T('s06'), T('s10') - T('s06'), 120, 0.14, grow=0.8)
+score_ascent(T('s05', 14), T('s10') - T('s05', 14))
 # s10-s11 50 m below the surface: muffled rain hiss above, a thunk on a hull, bubbles
 S('rain/fs768870_heavy_rain_outside.ogg', T('s10'), 0.3, a=2, d=T('s13') - T('s10'), fi=0.6, fo=0.3, bed=True, lpf=600)
 S('impact/Dull_thud.ogg', T('s11', 6), 0.6, lpf=500)
@@ -153,7 +173,7 @@ S('metal/fs726486_Impact_on_metal.ogg', T('s21', 34), 0.2, peak=(0, 2.2), lpf=12
 S('impact/fs346694_Body_fall_02.wav.ogg', T('s24', 46), 0.9, peak=(0, 2), pre=0.01)                                    # heavy thud on steel
 S('metal/fs726486_Impact_on_metal.ogg', T('s24', 46), 0.25, peak=(0, 2.2), lpf=800)
 # tension drone on the deck (quiet, under the beds)
-pad(T('s13'), T('s22') - T('s13'), [41.2, 61.7, 82.4], 0.07)
+score_deck(T('s13'), T('s22') - T('s13'))
 # s26-s29 Kirito in the water: waves at his chin, the rain fades, one heartbeat, a rising tone, then silence
 S('water/fs574546_Waves_ocean_med_good_distinction_between_cu_Saint_John_19092.ogg', T('s26'), 0.45, a=4, d=T('s29', 30) - T('s26'), fi=0.4, fo=1.5, bed=True)
 S('heartbeat/fs232481_RWHeart.wav.ogg', T('s27', 20), 1.0, a=0, d=0.75, lpf=400)
@@ -178,7 +198,9 @@ S('fire/fs483323_R30-09-Fires_Burns_Wood_and_Metal_Crackling.wav.ogg', T('s34', 
 S('metal/fs669692_designed_metal_shearing_ripping.wav.ogg', T('s35', 2), 0.35, a=3, d=2.0, fo=1.0)
 
 # ---------- music bus joins the SFX bus (ducked with it)
-SFX += MUS * 0.8
+_e = np.convolve(np.abs(VOX), np.ones(1323) / 1323, 'same') > 0.015; _ar = np.exp(-1 / (0.8 * SR))
+_g = np.clip(np.maximum(lfilter([1 - _ar], [1, -_ar], _e.astype(np.float32)), np.convolve(_e, np.ones(4410) / 4410, 'same')), 0, 1)
+SFX += MUS * 0.45 * (1 - 0.6 * _g)[:, None]          # the music dips a further -8 dB under the narration (its peak in s09 sits under N4/N5)
 # ---------- duck SFX under the voice: -14 dB while speaking (30 ms attack, 350 ms release)
 e = np.abs(VOX); w = int(0.03 * SR); e = np.convolve(e, np.ones(w) / w, 'same'); on = (e > 0.015).astype(np.float32)
 g = np.empty_like(on); a_att = np.exp(-1 / (0.03 * SR)); a_rel = np.exp(-1 / (0.6 * SR)); acc = 0.0

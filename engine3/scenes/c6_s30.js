@@ -6,7 +6,7 @@ export async function build(E) {
   return { frames: 60, update(f) {
     R.H.update(f * (HS.BURST - 1) / 59);
     B.c.face({ open: 0, brow: 0.1, look: [0.1, -0.2], blink: f > 40 && f < 44 ? 1 : 0, tense: 0.2 });
-    camera.fov = 44; camera.updateProjectionMatrix();
-    camera.position.set(WING.x - 1.25, WING.y + 1.9, WING.z - 0.3); camera.lookAt(DOME[0] + 6, 7, DOME[1]); camera.updateMatrixWorld(); R.follow(camera);
+    camera.fov = 32; camera.updateProjectionMatrix();
+    camera.position.set(WING.x - 1.05, WING.y + 2.0, WING.z - 0.45); camera.lookAt(DOME[0] + 1, 15, DOME[1]);   /* long lens on the dome; his shoulder soft at the left edge */ camera.updateMatrixWorld(); R.follow(camera);
   } };
 }
