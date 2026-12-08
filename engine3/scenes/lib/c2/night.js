@@ -16,7 +16,7 @@ export function drawUpload(g, w, h, t, pct = 34) {
 export const KID_DOOR = [1.32, 0, -2.3];
 export function nightKitchen(E, { kid = true, doorA = 1.75 } = {}) {
   const S = kitchen(E, { night: true, kid, screenDraw: (g, w, h, t) => drawUpload(g, w, h, t) });
-  E.G.uPLr.value[0] = 1.85;   // < distance to the back wall: a bigger radius drew a hard-edged light disc on the wall E.G.uPL.value[0].y = 1.45; S.H.door.rotation.y = doorA;
+  E.G.uPLr.value[0] = 1.85; E.G.uPL.value[0].y = 1.45; S.H.door.rotation.y = doorA;   // lamp radius < distance to the back wall: a bigger radius drew a hard-edged light disc on the wall
   if (S.kid) { S.kid.set(KID_POSES.stand); S.kid.root.position.set(KID_DOOR[0] + 0.13, 0, KID_DOOR[2]); S.kid.ground(0); }
   return S;
 }
