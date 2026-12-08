@@ -20,10 +20,10 @@ Measured with ffmpeg `silencedetect` (noise −35 dB, d 0.3 s). `n8.mp3` holds e
 | N10 | n8 | 20.94–23.05 | Long enough for four of his men to get away. | s21 f2 |
 | N11 | n8 | 23.42–24.68 | Then he sees you. | s22 f12 |
 | N12 | n8 | 25.05–26.90 | And this is where you came in. | s29 f22 |
-| D1 | nalu | 61.10–62.60 | Go. Go now. | s17 f12 (lip-sync envelope from this range) |
-| D2 | nalu | 63.75–64.55 | (quietly) Sorry. | s23 f10 |
+| D1 | `film/lines/nalu_18.mp3` (whole clip; src nalu 61.2–62.5) | — | Go. Go now. | s17 f12 (lip-sync envelope from this clip) |
+| D2 | `film/lines/nalu_19.mp3` (whole clip; src nalu 63.82–64.5) | — | (quietly) Sorry. | s23 f10 |
 
-(Nalu's file in order ends: “Not yet. One last dive…” 52.8–57.8, “Then hurry.” 59.3–59.8, **Go. Go now. 61.2–62.5**, **Sorry. 63.8–64.5**, then the chunk 7 lines from 66.0.)
+Dialogue uses the pre-cut clips from `film/lines/` (rows for chunk 6 in `film/lines/INDEX.md`: script lines 832 and 844); the source files are not re-cut. Narration: only `n8.mp3` (12 NARRATOR phrases in the script = 12 speech runs in the file).
 
 ## Light per scene
 - **Ascent (s01–s09):** cool. The only source is a faint blue from above; Kirito is rim-lit from above, the rest is black with silt and bioluminescent specks. The grade moves black → deep blue → grey-green on s09.
