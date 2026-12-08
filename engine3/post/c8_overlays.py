@@ -15,28 +15,34 @@ def run(sh, fn):
 def s10(im, f, T, n):   # dashed chalk line from the radome up into the sky + "SAT LINK"
     x, y = T['dome'][f]; C = Chalk(31 + f // 3); p = (f - 8) / 30
     if p <= 0: return
-    top = (x + 260, y - 520); segs = []
+    top = (x + 380, y - 330); segs = []
     for k in range(9):
         a, b = k / 9, (k + 0.55) / 9; segs.append([(x + 20 + (top[0] - x) * a, y - 70 + (top[1] - y + 70) * a), (x + 20 + (top[0] - x) * b, y - 70 + (top[1] - y + 70) * b)])
     C.lines(im, segs[:max(1, int(len(segs) * min(1, p * 1.4)))], prog=1, width=5)
     for r in (40, 75):                                                                    # signal arcs at the top
         arc = [(top[0] + r * np.cos(t), top[1] + r * np.sin(t)) for t in np.linspace(-2.6, -0.5, 12)]; C.lines(im, [arc], prog=min(1, max(0, p * 1.5 - 0.7)), width=4)
-    C.text(im, 'SAT LINK', (int(x + 90), int(y - 300)), 64, prog=min(1, max(0, p - 0.35)))
+    C.text(im, 'SAT LINK', (int(x - 520), int(y - 300)), 70, prog=min(1, max(0, p - 0.35)))
 
-if __name__ == '__main__':
-    sh = sys.argv[1]; run(sh, globals()[sh]); print('ok', sh)
+
+def money(C, im, s, pos, size, prog):   # chalk text where '$' is drawn as S + a vertical stroke (the glyph set has no '$')
+    x, y = pos; C.text(im, s.replace('$', 'S'), pos, size, prog=prog)
+    if '$' in s and prog > 0.2:
+        i = s.index('$'); w = size * 0.84; cx = x + i * w + size * 0.36
+        C.lines(im, [[(cx, y - size * 0.15), (cx, y + size * 1.25)]], prog=min(1, (prog - 0.2) * 2), width=4)
 
 def s17(im, f, T, n):   # chalk price tags: COFFEE $4  >  1 HLX SHARE $3 (right of the cup)
     x, y = T['cup'][f]; C = Chalk(41 + f // 3); p = (f - 6) / 24
     if p <= 0: return
-    x0, y0 = x + 260, y - 260
-    tag = [[(x0, y0), (x0 + 330, y0), (x0 + 380, y0 + 50), (x0 + 330, y0 + 100), (x0, y0 + 100), (x0, y0)]]
-    C.lines(im, tag, prog=min(1, p * 1.6), width=5); C.lines(im, [[(x0, y0 + 50), (x + 120, y - 60)]], prog=min(1, max(0, p * 1.6 - 0.3)), width=4)
-    C.text(im, 'COFFEE $4', (int(x0 + 25), int(y0 + 68)), 52, prog=min(1, max(0, p * 1.4 - 0.4)))
-    q = (f - 24) / 22
+    x0, y0 = x + 250, y - 330
+    tag = [[(x0, y0), (x0 + 420, y0), (x0 + 490, y0 + 130), (x0 + 420, y0 + 260), (x0, y0 + 260), (x0, y0)]]
+    C.lines(im, tag, prog=min(1, p * 1.6), width=5); C.lines(im, [[(x0, y0 + 150), (x + 110, y - 90)]], prog=min(1, max(0, p * 1.6 - 0.3)), width=4)
+    C.text(im, 'COFFEE', (int(x0 + 40), int(y0 + 30)), 62, prog=min(1, max(0, p * 1.4 - 0.4)))
+    money(C, im, '$4', (int(x0 + 150), int(y0 + 135)), 70, min(1, max(0, p * 1.4 - 0.7)))
+    q = (f - 26) / 22
     if q > 0:
-        C.text(im, '>', (int(x0 + 150), int(y0 + 210)), 90, prog=min(1, q * 2))
-        C.text(im, '1 HLX SHARE  $3', (int(x0 - 10), int(y0 + 330)), 52, prog=min(1, max(0, q * 1.5 - 0.2)))
+        gx, gy = x0 + 190, y0 + 300; C.lines(im, [[(gx, gy), (gx + 60, gy + 40), (gx, gy + 80)]], prog=min(1, q * 2.5), width=7)       # '>' drawn
+        C.text(im, '1 HLX SHARE', (int(x0 - 20), int(y0 + 420)), 58, prog=min(1, max(0, q * 1.5 - 0.3)))
+        money(C, im, '$3', (int(x0 + 150), int(y0 + 520)), 70, min(1, max(0, q * 1.5 - 0.7)))
 
 def s19(im, f, T, n):   # "300 YEARS" written, crossed out, then "A FEW MONTHS"
     x, y = T['head'][f]; C = Chalk(51 + f // 3); x0, y0 = max(40, x - 470), y - 60
@@ -46,3 +52,6 @@ def s19(im, f, T, n):   # "300 YEARS" written, crossed out, then "A FEW MONTHS"
     if q > 0: C.lines(im, [[(x0 - 15, y0 - 20), (x0 + 380, y0 - 45)], [(x0 - 10, y0 - 50), (x0 + 385, y0 - 10)]], prog=min(1, q), width=7)
     r = (f - 32) / 16
     if r > 0: C.text(im, 'A FEW MONTHS', (int(x0 - 20), int(y0 + 110)), 70, prog=min(1, r))
+
+if __name__ == '__main__':
+    sh = sys.argv[1]; run(sh, globals()[sh]); print('ok', sh)
