@@ -16,12 +16,12 @@ The owner sets the status to **ready** in this table only when the asset is done
 
 | Asset | File | Signature (returns) | Owner | Status |
 |---|---|---|---|---|
-| Kirito age 10 | `lib/kirito_kid.js` | `kiritoKid(scene)` → same object as `kirito()`: `{root, J, set, curl, face, ground, vein}`; height about 1.4 m, level brows | c2 | planned |
-| CEO | `lib/ceo.js` | `ceo(scene)` → same object as `person()`: `{root, head, torso, arm, face(E)}`; age 74, silver suit | c2 | planned |
+| Kirito age 10 | `lib/kirito_kid.js` | `kiritoKid(scene, {outfit:'pj'\|'day', hands})` → `{root, J, set, curl, face, ground, vein}`; also `KID_POSES`. Depends on `lib/c2/body.js` | c2 | **ready in main** |
+| CEO | `lib/ceo.js` | `ceo(scene, opts)` → `{root, head, torso, arm, face(E)}`; also `ADULT_POSES`. Depends on `lib/c2/people.js`, `human_c2.js`, `body.js` | c2 | **ready in main** |
 | Parents | `lib/c2/` (c2 only) | — | c2 | planned |
-| Tribe | `lib/tribe.js` | `tribesman(scene, 'nalu'\|'toa'\|'kai'\|'pipi'\|'old_woman')` → `{root, J, set, face(E), ground}` | c3 | planned |
-| Cave | `lib/cave.js` | `cave(E, opts)` → `{root, lamps:[points], update(t)}` | c3 | planned |
-| Helix drone | `lib/drone.js` | `drone(scene)` → `{root, claws(open 0..1), lamp, update(t)}` | c3 | planned |
+| Tribe | `lib/tribe.js` | **differs from plan:** `person(scene, 'nalu'\|'toa'\|'kai'\|'pipi'\|'old_woman'\|'crowdM'…, opts)` → `{root, J, set, face(E), ground}`; also `CAST`, `POSES`, `crowd(scene, n, place)`. Import as `import { person as tribesman } from '/scenes/lib/tribe.js'` | c3 | **ready in main** |
+| Cave | `lib/cave.js` | `cave(E, opts)` → `{root, lamps:[points], update(t)}`; also `SPOTS`, `POOL`, `WATER_Y` | c3 | **ready in main** |
+| Helix drone | `lib/drone.js` | `drone(scene, opts)` → `{root, claws(open 0..1), lamp, update(t)}` | c3 | **ready in main** |
 | Megalodon Biscuit, giant squid | `lib/creatures.js` | `megalodon(scene)` → `{root, jaw(open 0..1), swim(t), tail}`; `squid(scene)` → `{root, arms(t, pose)}` | c4 | planned |
-| Helix fleet | `lib/fleet.js` | `flagship(scene)`, `speedboat(scene)`, `cage(scene)` → `{root, ...}`; `exosuit(scene)` → `{root, J, set}`; guards via `person(scene, 'guard')` | c6 | planned |
+| Helix fleet | `lib/fleet.js` | **differs from plan:** `M = mats()` first; `exosuit(scene, M)` → `{root, J, set, lamp}`; `guard(scene, M)` → `{root, set, rifle}`; `cage(M, opts)`; `speedboat(scene, M)`; `net(scene)`; `ship(M, opts)`; `deckDressing(W, M)`. No `flagship()` yet: the deck is the hook platform (see `docs/requests/c7.md` #2, waiting for the user) | c6 | **ready in main** (flagship pending) |
 | Adult Kirito | `lib/kirito.js` | `kirito(scene)` | lead | ready |

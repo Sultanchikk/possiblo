@@ -15,6 +15,10 @@ fi
 python3 -m pip install --quiet numpy scipy opencv-python-headless certifi 2>/dev/null || python3 -m pip install --quiet --break-system-packages numpy scipy opencv-python-headless certifi
 cd engine3
 npm ci --silent || npm install --silent
-npx playwright install --with-deps chromium 2>/dev/null || npx playwright install chromium
+if [ -x /opt/pw-browsers/chromium ] || ls /opt/pw-browsers/chromium-*/chrome-linux64/chrome >/dev/null 2>&1; then
+  echo "Chromium is preinstalled: run  export PW_CHROMIUM=/opt/pw-browsers/chromium"
+else
+  npx playwright install --with-deps chromium 2>/dev/null || npx playwright install chromium
+fi
 cd ..
 echo "setup OK -> now run: bash tools/smoke.sh"
