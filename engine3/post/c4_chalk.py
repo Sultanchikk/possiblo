@@ -1,6 +1,9 @@
 """Chunk 4 chalk overlays on rendered plates. Usage: python3 post/c4_chalk.py 07 [26 ...]
 Reads out/sNN/f_*.png (full 1920x1080 render), draws the chalk, writes out/sNN_chalk and encodes deliver/c4/shots/c4_sNN.mp4."""
 import sys, os, glob, subprocess, math, cv2; sys.path.insert(0, os.path.dirname(__file__)); from chalk import Chalk
+import chalk as CH
+CH.G['≈'] = [[(0.1,0.55),(0.3,0.45),(0.5,0.55),(0.7,0.65),(0.9,0.55)],[(0.1,0.9),(0.3,0.8),(0.5,0.9),(0.7,1.0),(0.9,0.9)]]
+CH.G['×'] = [[(0.2,0.45),(0.8,1.05)],[(0.8,0.45),(0.2,1.05)]]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def s07(im, f, C):
@@ -24,7 +27,28 @@ def s26(im, f, C):
     p = (f - 28) / 8
     if p > 0: C.lines(im, [[(100, 590), (640, 580)]], prog=min(1, p), width=5)
 
-FX = {'07': s07, '26': s26}
+def s33(im, f, C):
+    p = (f - 3) / 12
+    if p > 0: C.text(im, 'STAND-UP TIME', (1250, 300), 56, prog=min(1, p))
+    p = (f - 14) / 12
+    if p > 0: C.text(im, '2 MONTHS', (1260, 410), 92, prog=min(1, p))
+    p = (f - 26) / 8
+    if p > 0: C.lines(im, [[(1250, 560), (1840, 552)]], prog=min(1, p), width=5)
+
+def s36(im, f, C):
+    p = (f - 4) / 24
+    if p > 0: C.text(im, 'WATER ≈ 800 × AIR', (170, 120), 86, prog=min(1, p))
+    p = (f - 38) / 10                       # a tiny balloon (air) ...
+    if p > 0:
+        ball = [(470 + 42 * math.cos(a), 420 + 50 * math.sin(a)) for a in [i / 24 * 6.2832 for i in range(25)]]
+        C.lines(im, [ball, [(470, 470), (462, 520), (478, 560), (468, 600)]], prog=min(1, p), width=4.5)
+    p = (f - 48) / 10                       # ... and the same space filled with water: a heavy block
+    if p > 0:
+        C.lines(im, [[(1000, 300), (1300, 300), (1300, 600), (1000, 600), (1000, 300)], [(1000, 300), (1060, 250), (1360, 250), (1300, 300)], [(1360, 250), (1360, 550), (1300, 600)]], prog=min(1, p), width=5)
+    p = (f - 58) / 10
+    if p > 0: C.text(im, 'AIR', (420, 650), 50, prog=min(1, p)); C.text(im, 'WATER', (1050, 650), 50, prog=min(1, p))
+
+FX = {'07': s07, '26': s26, '33': s33, '36': s36}
 for sid in sys.argv[1:]:
     src, dst = f'{ROOT}/out/s{sid}', f'{ROOT}/out/s{sid}_chalk'; os.makedirs(dst, exist_ok=True)
     fs = sorted(glob.glob(f'{src}/f_*.png'))

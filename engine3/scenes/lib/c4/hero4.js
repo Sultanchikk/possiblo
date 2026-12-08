@@ -9,7 +9,36 @@ export function kidKirito(scene) {
   const k = kiritoKid(scene, { outfit: 'day' }); const f0 = k.face;
   k.face = (E = {}) => f0({ mouth: E.open ?? 0, open: E.eyes ?? 1, blink: E.blink ?? 0, wide: E.wide ?? 0, sad: E.sad ?? 0, lookX: E.lookX ?? 0, lookY: E.lookY ?? 0 });
   const ms = []; k.root.traverse(o => { if (o.isMesh && o !== k.head) ms.push(o); }); k.meshes = [k.head, ...ms];
-  k.face({}); k.age = 'kid'; return k; }
+  fixArmWeights(k); k.face({}); k.age = 'kid'; return k; }
+/** the kid asset binds with the arms hanging against the thighs, so forearm/wrist vertices also follow the hip/knee bones; with a raised,
+ *  bent arm that skin stretches into a long "rod" down to the thigh. Arm vertices (|x| > 0.13, 0.5 < y < 0.97 in bind space) keep only
+ *  the arm chain of their own side (sh/el/wr, plus chest near the shoulder). */
+function fixArmWeights(k) {
+  // bind joints of the kid skeleton (lib/kirito_kid.js), right side (+x); mirrored for the left
+  const sh = [0.125, 0.97, -0.005], el = [0.15, 0.775, -0.01], wr = [0.162, 0.6, 0.005], hd = [0.165, 0.5, 0.01], hp = [0.07, 0.63, 0], kn = [0.075, 0.35, 0.01];
+  const seg = (p, a, b) => { const ab = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], ap = [p[0] - a[0], p[1] - a[1], p[2] - a[2]]; const t = Math.max(0, Math.min(1, (ap[0] * ab[0] + ap[1] * ab[1] + ap[2] * ab[2]) / (ab[0] ** 2 + ab[1] ** 2 + ab[2] ** 2)));
+    return Math.hypot(ap[0] - ab[0] * t, ap[1] - ab[1] * t, ap[2] - ab[2] * t); };
+  k.root.traverse(m => { if (!m.isSkinnedMesh) return; const B = m.skeleton.bones.map(b => b.name), P = m.geometry.attributes.position, SI = m.geometry.attributes.skinIndex, SW = m.geometry.attributes.skinWeight;
+    const cls = new Int8Array(P.count);
+    const idx = n => B.indexOf(n); const arm = { L: new Set(['shL', 'elL', 'wrL'].map(idx)), R: new Set(['shR', 'elR', 'wrR'].map(idx)) };
+    for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i); if (y > 1.0 || y < 0.3) continue;
+      const L = x < 0 ? 'L' : 'R', q = [Math.abs(x), y, z];
+      const dA = y < 0.55 ? 9 : Math.min(seg(q, sh, el), seg(q, el, wr)) - 0.035, dL = seg(q, hp, kn) - 0.07, dT = (y > 0.6 ? Math.max(0, Math.hypot(q[0], z) - 0.1) : 9);
+      const isArm = dA < dL && dA < dT && y < 0.97; if (isArm && y < 0.74) cls[i] = 1; else if (!isArm) cls[i] = 2; let sum = 0; const w = [];
+      for (let j = 0; j < 4; j++) { const bi = SI.getComponent(i, j), v = SW.getComponent(i, j), inArm = arm.L.has(bi) || arm.R.has(bi);
+        const keep = isArm ? arm[L].has(bi) || (bi === idx('chest') && y > 0.85) : (!inArm || (y > 0.85 && (bi === idx('shL') || bi === idx('shR')))); w.push(keep ? v : 0); sum += keep ? v : 0; }
+      if (sum < 1e-4) { if (isArm) { SI.setXYZW(i, idx(y > 0.69 ? 'el' + L : 'wr' + L), 0, 0, 0); SW.setXYZW(i, 1, 0, 0, 0); } continue; }
+      SW.setXYZW(i, w[0] / sum, w[1] / sum, w[2] / sum, w[3] / sum); }
+    SI.needsUpdate = true; SW.needsUpdate = true;
+    // the SDF skin welds the hanging arm to the flank/thigh: triangles that bridge arm and body vertices stretch into a rod when the arm lifts
+    const I = m.geometry.index; let cut = 0;
+    if (I) { for (let t = 0; t < I.count; t += 3) { const a = I.getX(t), b = I.getX(t + 1), c = I.getX(t + 2), ca = cls[a], cb = cls[b], cc = cls[c];
+      const has1 = ca === 1 || cb === 1 || cc === 1, has2 = ca === 2 || cb === 2 || cc === 2;
+      if (has1 && has2) { I.setX(t + 1, a); I.setX(t + 2, a); cut++; } } I.needsUpdate = true; if (cut) for (const mm of [].concat(m.material)) mm.side = THREE.DoubleSide; }
+  });
+}
+/** Kirito at 13-15 (levels 3): the kid asset scaled up 12% */
+export function teenKirito(scene) { const k = kidKirito(scene); k.root.scale.setScalar(1.12); k.age = 'teen'; return k; }
 export function adultKirito(scene) { const k = kirito(scene); k.face({ brow: 0.0 }); k.age = 'adult'; return k; }
 
 const box3 = new THREE.Box3(), tmp = new THREE.Box3();

@@ -61,3 +61,33 @@ export function crab(scene, { w = 0.35, col = '#c9714a', shd = '#5a2816', mid = 
   return { g, update(t, walk = 1) { for (const L of legs) { const ph = t * 9 + (L.i % 2 ? Math.PI : 0) + (L.s > 0 ? Math.PI / 2 : 0); L.hip.rotation.set(0.3 * Math.sin(ph) * walk, 0, 0.25 * Math.max(0, Math.cos(ph)) * walk * L.s); }
     claws.forEach((c, i) => { c.rotation.y = 0.15 * Math.sin(t * 2 + i); }); body.position.y = w * 0.3 + 0.01 * Math.sin(t * 18) * walk; } };
 }
+
+/** peacock mantis shrimp (~0.16 m), head along +x, belly down. Stalked eyes swivel; raptorial club folded under the head.
+ *  update(t, look) ; snap(u 0..1): the club strikes forward (u ~ 1 = fully extended) */
+export function mantis(scene, { len = 0.16 } = {}) {
+  const g = new THREE.Group(); scene.add(g); const S = new THREE.Group(); S.scale.setScalar(len / 0.16); g.add(S);
+  const cols = [['#3fae6a', '#124a2b'], ['#56c07a', '#17552f'], ['#7ccf6b', '#2a5a1a'], ['#c9b23d', '#5c4c10'], ['#e08a3a', '#6a3510'], ['#d9573a', '#5e1c10'], ['#3a7fd9', '#10305e']];
+  const seg = []; for (let i = 0; i < 7; i++) { const [c, d] = cols[i]; const m = K.toon(c, d, { mid: K.hex(c).lerp(K.hex(d), 0.5).getStyle() });
+    const s = K.tagMesh(new THREE.Mesh(new THREE.SphereGeometry(0.014 - i * 0.0007, 16, 10), m)); s.scale.set(1.25, 0.75, 1); s.position.set(0.02 - i * 0.019, 0.012, 0); S.add(s); seg.push(s); }
+  // tail fan
+  const tm = K.toon('#3a7fd9', '#10305e'); for (const z of [-1, 0, 1]) { const f = K.tagMesh(new THREE.Mesh(new THREE.SphereGeometry(0.009, 10, 6), tm)); f.scale.set(1.6, 0.25, 0.8); f.position.set(-0.122, 0.01, z * 0.009); f.rotation.y = z * 0.4; S.add(f); }
+  // head + eyes on stalks (the famous pseudo-pupil band)
+  const hm = K.toon('#4fb878', '#164a2c'); const hd = K.tagMesh(new THREE.Mesh(new THREE.SphereGeometry(0.013, 16, 10), hm)); hd.scale.set(1.3, 0.8, 0.9); hd.position.set(0.042, 0.014, 0); S.add(hd);
+  const eyes = []; const em = K.toon('#7fd8c8', '#1c5a50', { mid: '#45a091' }), band = K.flat('#141414'), sm = K.toon('#d97a3a', '#6a3510');
+  for (const z of [-1, 1]) { const st = new THREE.Group(); st.position.set(0.054, 0.02, z * 0.005); S.add(st);
+    const stalk = K.tagMesh(new THREE.Mesh(new THREE.CylinderGeometry(0.0018, 0.0022, 0.014, 6), sm)); stalk.position.y = 0.007; st.add(stalk);
+    const e = K.tagMesh(new THREE.Mesh(new THREE.SphereGeometry(0.0045, 14, 10), em)); e.scale.set(1, 1.35, 1); e.position.y = 0.016; st.add(e);
+    const b = K.tagMesh(new THREE.Mesh(new THREE.TorusGeometry(0.0045, 0.0009, 6, 16), band)); b.rotation.x = Math.PI / 2; b.position.y = 0.016; st.add(b); eyes.push(st); }
+  // antennae
+  const am = K.toon('#e0a04a', '#6a4510'); for (const z of [-1, 1]) { const a = K.tagMesh(new THREE.Mesh(new THREE.CylinderGeometry(0.0006, 0.0009, 0.05, 4), am)); a.position.set(0.075, 0.03, z * 0.006); a.rotation.set(z * 0.3, 0, -1.1); S.add(a); }
+  // raptorial appendages: upper arm + club (dactyl club, pink-red), pivot under the head
+  const cm = K.toon('#e2576a', '#6a1424', { mid: '#a83347' }); const clubs = [];
+  for (const z of [-1, 1]) { const sh = new THREE.Group(); sh.position.set(0.05, 0.004, z * 0.008); S.add(sh);
+    const up = K.tagMesh(new THREE.Mesh(new THREE.CylinderGeometry(0.0028, 0.0035, 0.02, 8), cm)); up.position.y = -0.008; sh.add(up);
+    const el = new THREE.Group(); el.position.y = -0.018; sh.add(el); const club = K.tagMesh(new THREE.Mesh(new THREE.SphereGeometry(0.005, 12, 8), cm)); club.scale.set(1.0, 1.9, 1.0); club.position.y = 0.008; el.add(club);
+    clubs.push({ sh, el }); }
+  const M = { g, clubs, eyes,
+    snap(u) { const e = Math.min(1, Math.max(0, u)); for (const c of clubs) { c.sh.rotation.z = -0.4 + 1.8 * e; c.el.rotation.z = 2.6 - 2.2 * e; } },
+    update(t, look = 1) { eyes.forEach((e, i) => { e.rotation.set(0.35 * Math.sin(t * 1.3 + i * 2) * look, 0, 0.3 * Math.sin(t * 0.9 + i) * look); }); seg.forEach((s, i) => { s.position.y = 0.012 + 0.0008 * Math.sin(t * 3 - i); }); } };
+  M.snap(0); return M;
+}
