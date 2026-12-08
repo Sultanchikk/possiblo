@@ -12,12 +12,12 @@ def flash(ims, F, shock=None):
         im = ims[F + k].astype(np.float32)
         im = 255 - im if k < 2 else im * (1 - [0.75, 0.45, 0.2, 0.08][k - 2]) + 255 * [0.75, 0.45, 0.2, 0.08][k - 2]
         ims[F + k] = im.clip(0, 255).astype(np.uint8)
-    if shock:
-        for k in range(2, 14):
+    if shock:                                      # chalk shockwave ring: starts once the flash has faded enough to read, expands through the silt
+        for k in range(3, 22):
             if F + k >= len(ims): break
-            r = 60 + (k - 2) * 70; C = Chalk(90 + k)
-            ring = [(shock[0] + r * math.cos(a), shock[1] + 0.35 * r * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 64)]
-            C.lines(ims[F + k], [ring], prog=1, width=5, alpha=max(0, 1 - (k - 2) / 12))
+            r = 90 + (k - 3) * 55; C = Chalk(90 + k)
+            ring = [(shock[0] + r * math.cos(a), shock[1] + 0.32 * r * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 72)]
+            C.lines(ims[F + k], [ring, [(x, y + 14) for x, y in ring]], prog=1, width=7, alpha=max(0, 1 - (k - 3) / 19))
 
 def kn(ims, f0, f1, top, pos, size, align='left', fmt='{} KN'):
     for f, im in enumerate(ims):
@@ -44,17 +44,21 @@ def s09(ims):          # depth counter races 10 935 -> 50 m (fast at first, sett
         u = 1 - (1 - cl((f - 4) / 80)) ** 2.4; d = int(10935 + (50 - 10935) * u); d = d // 5 * 5 if d > 60 else 50
         C = Chalk(31 + f // 3); C.text(im, '-{:,} M'.format(d).replace(',', ' '), (1820, 900), 96, prog=cl(f / 6), align='right')
 
-# bull shark outline (side view, nose to the left, stocky and blunt), unit box 0..1 x 0..0.45
-SHARK = [[(0.0, 0.2), (0.06, 0.12), (0.2, 0.08), (0.34, 0.07), (0.4, 0.0), (0.47, 0.07), (0.7, 0.11), (0.82, 0.15), (0.94, 0.03), (0.92, 0.2), (1.0, 0.42), (0.83, 0.26),
-          (0.62, 0.31), (0.52, 0.3), (0.47, 0.42), (0.38, 0.3), (0.16, 0.29), (0.04, 0.26), (0.0, 0.2)], [(0.1, 0.15), (0.11, 0.155)], [(0.2, 0.17), (0.21, 0.26)], [(0.23, 0.17), (0.24, 0.26)]]
+# bull shark outline (side view, nose to the left): blunt rounded snout, tall first dorsal, broad pectoral, heterocercal tail. unit box ~0..1 x -0.1..0.46
+SHARK = [[(0.0, 0.22), (0.03, 0.14), (0.12, 0.09), (0.3, 0.07), (0.34, 0.065), (0.42, -0.08), (0.47, 0.07), (0.62, 0.1), (0.68, 0.1), (0.7, 0.06), (0.72, 0.11),
+          (0.82, 0.16), (1.0, -0.02), (0.9, 0.2), (0.97, 0.36), (0.84, 0.23), (0.72, 0.25), (0.7, 0.3), (0.66, 0.26), (0.58, 0.28), (0.55, 0.34), (0.52, 0.28),
+          (0.35, 0.3), (0.27, 0.29), (0.36, 0.46), (0.22, 0.3), (0.08, 0.28), (0.0, 0.22)],
+         [(0.075, 0.165), (0.09, 0.16), (0.09, 0.175), (0.075, 0.175), (0.075, 0.165)],                       # eye
+         [(0.04, 0.255), (0.11, 0.27)],                                                                     # mouth
+         [(0.18, 0.15), (0.17, 0.25)], [(0.205, 0.15), (0.195, 0.25)], [(0.23, 0.15), (0.22, 0.25)]]        # gill slits
 def s19(ims):          # bull shark drawn beside the net + a lightning arrow from it into the mesh
-    X, Y, S = 1330, 130, 520
+    X, Y, S = 1320, 150, 540
     sh = [[(X + S * a, Y + S * b) for a, b in pl] for pl in SHARK]
     bolt = [(1340, 300), (1250, 340), (1290, 360), (1170, 420)]
     for f, im in enumerate(ims):
         C = Chalk(41 + f // 3); C.lines(im, sh, prog=cl((f - 4) / 18), width=5)
         if f > 22: C.lines(im, [bolt, [(1170, 420), (1205, 392)], [(1170, 420), (1210, 425)]], prog=cl((f - 22) / 6), width=6)
-        C.text(im, 'BULL SHARK', (X + 40, Y + 270), 54, prog=cl((f - 30) / 10))
+        C.text(im, 'BULL SHARK', (X + 60, Y + 290), 54, prog=cl((f - 30) / 10))
 
 def s20(ims):          # chalk stopwatch ticks 0 -> 40 s
     cx, cy, R = 760, 210, 95
@@ -68,7 +72,9 @@ def s20(ims):          # chalk stopwatch ticks 0 -> 40 s
 def s05(ims):
     flash(ims, 10, shock=(960, 700))
 
-POST = {'s02': s02, 's03': s03, 's05': s05, 's06': s06, 's09': s09, 's19': s19, 's20': s20}
+def s32(ims): flash(ims, 11, shock=(1000, 760))      # the dome bursts (hook s19 BURST = this shot's f11)
+
+POST = {'s32': s32, 's02': s02, 's03': s03, 's05': s05, 's06': s06, 's09': s09, 's19': s19, 's20': s20}
 
 def apply(s, src):
     """build out/c6_<s>p from src; returns the folder to encode (src itself when the shot has no post)"""

@@ -65,6 +65,14 @@ export function exosuit(scene, opts = {}) {
   // pilot in the cockpit: helmet + visor (seen from the front)
   mesh(new THREE.SphereGeometry(0.15, 16, 12), M.dark, torso, [0, 1.12, 0.1]);
   mesh(new THREE.SphereGeometry(0.152, 16, 8, -1.0, 2.0, 1.1, 0.7), M.glass, torso, [0, 1.12, 0.1]);
+  // mechanics: hydraulic hoses from the back pack over the shoulders, side vents, bolt heads on the chest shell, exhaust stubs
+  for (const s of [-1, 1]) {
+    const hose = new THREE.CatmullRomCurve3([new THREE.Vector3(s * 0.42, 0.72, -0.72), new THREE.Vector3(s * 0.62, 1.02, -0.45), new THREE.Vector3(s * 0.86, 0.98, -0.12), new THREE.Vector3(s * 0.95, 0.82, 0.05)]);
+    mesh(new THREE.TubeGeometry(hose, 16, 0.035, 8), M.dark, torso);
+    for (let i = 0; i < 4; i++) mesh(RB(0.04, 0.42, 0.16, 0.3), M.dark, torso, [s * 0.74, 0.42 + i * 0.0, 0.28 - i * 0.14]);              // vent fins
+    for (const [x, y] of [[0.55, 0.88], [0.55, 0.22], [0.2, 0.88]]) mesh(CYL(0.025, 0.025, null, 8), M.chrome, torso, [s * x, y, 0.43], [Math.PI / 2, 0, 0]);   // bolts
+    mesh(CYL(0.055, 0.22, 0.045, 10), M.dark, torso, [s * 0.38, 0.95, -0.88], [-0.3, 0, 0]);                                       // exhaust stubs
+  }
   // head unit: sensor block + lamp + red tally
   const head = J.head = G(torso, [0, 1.0, 0.38]);
   mesh(RB(0.42, 0.22, 0.26), M.dark, head, [0, 0.0, 0.08]);
