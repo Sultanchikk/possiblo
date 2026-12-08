@@ -21,7 +21,7 @@ export function caveShot(frames, cfg) {
     const crowd = cfg.crowd === false ? [] : C5.people(scene, { skip: cfg.crowd === 'half' ? [0, 5, 6, 9, 12, 15, ...(cfg.skip || [])] : (cfg.skip || []) });
     const A = { crowd, C, E };
     for (const [name, c] of Object.entries(cfg.cast || {})) {
-      const P = c.kind === 'kirito' ? kirito(scene) : C5.tribesman(scene, c.kind); if (c.scale) P.root.scale.setScalar(c.scale);
+      const P = c.kind === 'kirito' ? kirito(scene) : C5.tribesman(scene, c.kind, c.opts); if (c.scale) P.root.scale.setScalar(c.scale);
       P.cfg = c; P.kind = c.kind; A[name] = P; if (c.rot) P.root.rotation.order = 'YXZ'; if (c.kind === 'kirito') { P.curl('L', c.curl ?? 0.35); P.curl('R', c.curl ?? 0.35); P.face(c.face0 || { brow: 0 }); }
     }
     A.head = n => { const v = new THREE.Vector3(); A[n].root.updateMatrixWorld(true); A[n].J.head.getWorldPosition(v); return v; };
@@ -60,3 +60,8 @@ export function reach(P, chain, tip, target, iters = 10) {
     q.setFromUnitVectors(v1, v2); B.parent.getWorldQuaternion(pq); const local = pq.clone().invert().multiply(q).multiply(pq); B.quaternion.premultiply(local); }
   P.root.updateMatrixWorld(true);
 }
+
+// section G: Kirito back in the pool, chest-deep at the rim, facing the cave (-Z); the black stone (c5 asset, lib/c5/stone.js)
+export const KW = [1.5, -1.52, 4.9], PIPI_W = [2.3, -0.98, 4.75], OLDL = [3.55, 0, -1.55], OLDMAN = [-1.6, 0, -2.6];
+export const GOFF = [1, 3, 5, 7, 9, 12, 13, 15];   // lamps out in G (keeps the pool-edge lamp 4 and the old woman's lamp 11)
+export const WATERY = -0.38;
