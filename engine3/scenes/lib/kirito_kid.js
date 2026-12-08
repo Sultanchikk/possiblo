@@ -3,14 +3,14 @@
 // Brows are LEVEL from chunk 2 on (no angry cut). Clothes: pajamas (chunk 2 night) or a t-shirt and shorts (day), socks.
 import * as K from '/core/kit.js'; import * as S from '/scenes/lib/sdf.js'; import { rig, regionMat, hand, add, lerp3 } from '/scenes/lib/c2/body.js'; const { THREE } = K;
 
-/** kid face decal. E: {open 0..1 (mouth), lookX, lookY, blink 0..1, wide 0..1 (fear: rounder eyes), sad 0..1 (outer corners drop), brow 0 = level} */
+/** kid face decal. E (keys as kirito()'s face, plus extras): {open 0..1 (eye openness, default 1), mouth 0..1 (speaking), lookX, lookY, blink 0..1, wide 0..1 (fear: rounder eyes), sad 0..1 (outer corners drop), brow 0 = level} */
 export function drawKidFace(c, E = {}) {
   const g = c.getContext('2d'), Sz = c.width; g.clearRect(0, 0, Sz, Sz); g.save(); g.scale(Sz / 2, -Sz / 2); g.translate(1, -1);
-  const W = '#f6f1f8', open = E.open ?? 0, lx = E.lookX ?? 0, ly = E.lookY ?? 0, blink = E.blink ?? 0, wide = E.wide ?? 0, sad = E.sad ?? 0;
+  const W = '#f6f1f8', open = E.mouth ?? 0, eye = E.open ?? 1, lx = E.lookX ?? 0, ly = E.lookY ?? 0, blink = E.blink ?? 0, wide = E.wide ?? 0, sad = E.sad ?? 0;
   // bolt (upper left), same shape as the adult
   g.fillStyle = W; g.beginPath(); [[-.3, .78], [-.58, .5], [-.43, .5], [-.66, .26], [-.32, .58], [-.47, .58], [-.18, .8]].forEach(([x, y], k) => k ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.fill();
   for (const s of [-1, 1]) {
-    const cx = s * 0.29, cy = -0.03, w = 0.21 - wide * 0.02, h = (0.155 + wide * 0.05) * (1 - blink); const inner = -s;
+    const cx = s * 0.29, cy = -0.03, w = 0.21 - wide * 0.02, h = (0.155 + wide * 0.05) * (1 - blink) * eye; const inner = -s;
     g.save(); g.beginPath(); g.ellipse(cx, cy, w, Math.max(h, 0.008), 0, 0, 7); g.closePath(); g.clip();
     g.fillStyle = W; g.fillRect(cx - w, cy - 0.3, 2 * w, 0.6);
     const pr = 0.072 - wide * 0.018; g.fillStyle = '#0b0710'; g.beginPath(); g.arc(cx + lx * 0.12 + inner * 0.02, cy + 0.005 + ly * 0.08, pr, 0, 7); g.fill();
@@ -68,7 +68,9 @@ function prims(J) {
 export const KID_PJ = { top: ['#7fa6d6', '#3c5a8a'], trim: ['#e9eef5', '#8e9ab4'], pants: ['#7fa6d6', '#3c5a8a'], skin: ['#3a2f47', '#16111c'], sock: ['#d9dde4', '#7a8396'] };
 export const KID_DAY = { top: ['#e0a63a', '#8c5a1e'], trim: ['#f3e3c0', '#a48c6a'], pants: ['#4b5a70', '#222a3a'], skin: ['#3a2f47', '#16111c'], sock: ['#e6e6e6', '#8b8f9a'] };
 
-/** build Kirito (10). opts: {outfit: 'pj'|'day', faceRes}. returns {root, J, set(pose), face(E), handL, handR, ground(), meshes} */
+/** Kirito (10). Contract (docs/ASSETS.md): kiritoKid(scene) -> {root, J, set, curl, face, ground, vein}, like kirito(); ~1.37 m, level brows.
+ *  Extra optional opts: {outfit: 'pj'|'day'}; extra fields: head, handL, handR, setHand(L, opts). Bone names as kirito() (no finger bones: hands are rigid, curl() rebuilds them).
+ *  NOTE (same as kirito.js): bones named 'R' sit on +x = the character's anatomical LEFT. */
 export function kiritoKid(scene, { outfit = 'pj', hands = {} } = {}) {
   const O = outfit === 'day' ? KID_DAY : KID_PJ, J0 = skeleton(), R = rig(J0); scene.add(R.root);
   // regions: 0 top, 1 trim (collar, cuffs, piping), 2 pants, 3 skin (neck), 4 sock. pajama stars printed on the top and pants
@@ -102,7 +104,8 @@ export function kiritoKid(scene, { outfit = 'pj', hands = {} } = {}) {
   let F0 = ''; const face = E => { const k = JSON.stringify(E); if (k === F0) return; F0 = k; drawKidFace(fc, E); ft.needsUpdate = true; };
   const ground = (gy = 0) => { R.root.updateMatrixWorld(true); let lo = 1e9; for (const n of ['anL', 'anR', 'toeL', 'toeR']) { const p = new THREE.Vector3(); R.bones[n].getWorldPosition(p); lo = Math.min(lo, p.y - (n.startsWith('toe') ? 0.02 : 0.06)); }
     R.root.position.y += gy - lo; R.root.updateMatrixWorld(true); };
-  return { root: R.root, J: R.bones, set: R.set, face, head: hm, setHand, get handL() { return handL; }, get handR() { return handR; }, ground, mat, skinM };
+  const curl = (L, a = 1, thumb = a) => setHand(L, { curl: [a * 1.3, a * 1.35, a * 1.4, a * 1.4], thumb: thumb * 0.9 });
+  return { root: R.root, J: R.bones, set: R.set, curl, vein: () => {}, face, head: hm, setHand, get handL() { return handL; }, get handR() { return handR; }, ground, mat, skinM };
 }
 
 export const KID_POSES = {
