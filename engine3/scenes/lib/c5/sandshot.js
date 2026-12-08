@@ -3,7 +3,7 @@
 import * as K from '/core/kit.js'; import * as C5 from '/scenes/lib/c5/cavekit.js'; const { THREE } = K; const FPS = 30;
 export function sandShot(frames, stage, p0, p1, { push = 0, stopAt = 1, h = 1.75, cz = -0.45, kai = true } = {}) {
   return async function build(E) {
-    const { scene, camera, G } = E; const C = C5.cave(E); const S = C5.sand(scene); const KH = kai ? C5.kaiHand(scene, C5.SAND[2] + 0.85) : null, F = kai ? null : C5.finger(scene); if (F) F.rotation.y = Math.PI;   // s19 spans the far row: Kai's body would cover the drawing
+    const { scene, camera, G } = E; const C = C5.cave(E); const S = C5.sand(scene); const KH = kai ? C5.kaiHand(scene, C5.SAND[2] + 0.78) : null, F = kai ? null : C5.finger(scene); if (F) F.rotation.y = Math.PI;   // s19 spans the far row: Kai's body would cover the drawing
     C.setKey({ at: [C5.SAND[0] - 1.2, 0.6, C5.SAND[2] - 0.6], r: 4 });
     camera.fov = 38; camera.up.set(0, 0, -1);
     return { frames, update(f) {

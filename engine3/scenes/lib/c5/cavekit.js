@@ -36,11 +36,14 @@ export function sand(scene) {
   const hull = i => { const r = i < 6 ? 0 : 1, c = i % 6; const x = 110 + c * 140, y = 170 + r * 230; return [[x, y], [x + 110, y], [x + 95, y + 40], [x + 15, y + 40], [x, y]]; };
   const cage = i => { const [[x, y]] = hull(i); return [[x + 25, y], [x + 25, y - 45], [x + 80, y - 45], [x + 80, y], [x + 52, y], [x + 52, y - 45]]; };
   const suit = i => { const x = 180 + i * 190, y = 820; return [[x - 30, y], [x - 20, y - 70], [x - 35, y - 140], [x + 35, y - 140], [x + 20, y - 70], [x + 30, y], [x, y - 70], [x, y - 140], [x - 20, y - 175], [x + 20, y - 175], [x, y - 140]]; };
-  const strokes = [Array.from({ length: 12 }, (_, i) => hull(i)), Array.from({ length: 12 }, (_, i) => cage(i)), [[[90, 840], [930, 840]], ...Array.from({ length: 4 }, (_, i) => suit(i))]];
+  // the whole drawing sits in the half of the square nearest Kai (he kneels at the near edge and must reach every stroke)
+  const near = ([x, y]) => [512 + (x - 512) * 0.55, 520 + (y - 100) * 0.55];
+  const strokes = [Array.from({ length: 12 }, (_, i) => hull(i)), Array.from({ length: 12 }, (_, i) => cage(i)), [[[90, 840], [930, 840]], ...Array.from({ length: 4 }, (_, i) => suit(i))]]
+    .map(st => st.map(pts => pts.map(near)));
   let tip = [0, 0];
   const poly = (pts, p) => { const L = []; let tot = 0; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); L.push(d); tot += d; }
     let rem = tot * p; g.beginPath(); g.moveTo(...pts[0]); tip = pts[0]; for (let i = 1; i < pts.length && rem > 0; i++) { const f = Math.min(1, rem / L[i - 1]); tip = [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f]; g.lineTo(...tip); rem -= L[i - 1]; } g.stroke(); };
-  const draw = (stage, p) => { g.fillStyle = '#000'; g.fillRect(0, 0, 1024, 1024); g.strokeStyle = '#fff'; g.lineWidth = 16; g.lineCap = g.lineJoin = 'round';
+  const draw = (stage, p) => { g.fillStyle = '#000'; g.fillRect(0, 0, 1024, 1024); g.strokeStyle = '#fff'; g.lineWidth = 11; g.lineCap = g.lineJoin = 'round';
     for (let s = 0; s <= stage; s++) { const list = strokes[s], n = list.length, q = s < stage ? n : p * n; for (let i = 0; i < n; i++) if (q > i) poly(list[i], Math.min(1, q - i)); if (s === stage && q <= 0) tip = list[0][0]; }
     tex.needsUpdate = true; return new THREE.Vector3(SAND[0] + (tip[0] / 1024 - 0.5) * S, SAND[1], SAND[2] + (tip[1] / 1024 - 0.5) * S); };
   return { mesh: m, draw, S };
