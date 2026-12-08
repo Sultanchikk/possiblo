@@ -14,7 +14,7 @@ export async function build(E) {
     const t = f / FPS, flick = K.ease((f - 14) / 4), bend = K.ease((f - 17) / 16) * 1.0;
     k.set(Object.assign({}, ZERO, POSES.stand, { shL: [0.05, 0, 0.1], elL: [-0.1, 0, 0], neck: [0.2, 0, 0], head: [0.32, 0, 0] }));
     k.root.position.copy(K1); k.root.rotation.y = yawTo(K1, G0); k.ground(DY); k.curl('L', 0.6); k.curl('R', 0.85 - 0.45 * flick * (1 - K.ease((f - 22) / 8)));
-    D.say({ brow: 0.85, open: 0, lookX: 0, lookY: -0.45 }, 0);
+    D.say({ brow: 0.62, open: 0.65, lookX: 0, lookY: -0.15 }, 0);
     R.set(bend); holder.updateMatrixWorld(true); const tip = R.root.localToWorld(R.at(0.5, 0).clone());
     const tgt = tip.clone().addScaledVector(side, 0.09 - 0.12 * flick).add(new THREE.Vector3(0, 0.02, 0)).addScaledVector(dir, 0.05);
     k.root.updateMatrixWorld(true); if (chainR.length === 3) ccd(chainR.slice(0, 2), chainR[2], tgt, 10, 1);

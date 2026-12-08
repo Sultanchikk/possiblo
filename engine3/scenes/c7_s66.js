@@ -7,7 +7,7 @@ export async function build(E) {
   return { frames: N, update(f) {
     const t = f / FPS, fire = f >= 6, kp = KS.clone().addScaledVector(dir, -0.9 * t);
     k.set(Object.assign({}, ZERO, kWalk(Object.assign({}, POSES.stand), t * 5.2, 0.8), { head: [-0.05, 0, 0] })); k.root.position.copy(kp); k.root.rotation.y = yawTo(kp, G0); k.ground(DY);
-    D.say({ brow: 0.75, open: 0, lookX: 0, lookY: 0 }, 0); D.drip(t, 0);
+    D.say({ brow: 0.62, open: 0.65, lookX: 0, lookY: -0.15 }, 0); D.drip(t, 0);
     const kick = fire ? Math.max(0, Math.sin(f * 2.3)) * 0.06 : 0; g.w.set(Object.assign({}, AIM, { lean: AIM.lean - kick, headX: AIM.headX + kick }));
     g.w.root.rotation.y = yawTo(G0, kp); g.w.root.updateMatrixWorld(true);
     const T = g.R.flash(t, fire ? 1 : 0); D.muzzle(T[0], fire && K.rnd(f * 7)() < 0.6 ? 1 : 0); g.R.tracers(t, kp.clone().setY(DY + 1.4), fire ? 1 : 0, 0.5); D.casings(t, fire);

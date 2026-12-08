@@ -13,7 +13,7 @@ export async function build(E) {
     g.w.root.position.set(G0.x, DY - 0.74 * s, G0.z); g.w.root.rotation.y = yawTo(G0, K1);
     const kp = K1.clone().addScaledVector(away, Math.max(0, walk) * 0.95);
     k.set(Object.assign({}, ZERO, walk > 0 ? kWalk(Object.assign({}, POSES.stand), walk * 5.2, 0.75) : POSES.stand)); k.root.position.copy(kp);
-    k.root.rotation.y = yawTo(K1, G0) * (1 - turn) + Math.atan2(away.x, away.z) * turn; k.ground(DY); D.say({ brow: 0.8, open: 0, lookX: 0, lookY: 0 }, 0); D.drip(t, 0);
+    k.root.rotation.y = yawTo(K1, G0) * (1 - turn) + Math.atan2(away.x, away.z) * turn; k.ground(DY); D.say({ brow: 0.62, open: 0.65, lookX: 0, lookY: -0.15 }, 0); D.drip(t, 0);
     D.muzzle(null, 0);
     camera.fov = 40; camera.position.copy(G0).addScaledVector(side, 5.6).addScaledVector(dir, -3.2).add(new THREE.Vector3(0, 2.1, 0)); camera.lookAt(G0.x - 2.2, DY + 0.8, G0.z + 0.6); camera.updateProjectionMatrix();
     D.update(t, camera);

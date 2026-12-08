@@ -9,7 +9,7 @@ export async function build(E) {
   return { frames: N, update(f) {
     const t = f / FPS, tr = (K.rnd(f * 5)() - 0.5), m = Math.min(1, (env[f - 6] || 0) * 1.15);
     k.set(Object.assign({}, ZERO, POSES.stand, { shL: [0.05, 0, 0.1], shR: [0.05, 0, -0.1], elL: [-0.1, 0, 0], elR: [-0.1, 0, 0], neck: [0.2, 0, 0], head: [0.32, 0, 0] }));
-    k.root.position.copy(K1); k.root.rotation.y = yawTo(K1, G0); k.ground(DY); k.curl('L', 0.6); k.curl('R', 0.6); D.say({ brow: 0.85, open: 0, lookX: 0, lookY: -0.45 }, 0); D.drip(t, 0.08);
+    k.root.position.copy(K1); k.root.rotation.y = yawTo(K1, G0); k.ground(DY); k.curl('L', 0.6); k.curl('R', 0.6); D.say({ brow: 0.62, open: 0.65, lookX: 0, lookY: -0.15 }, 0); D.drip(t, 0.08);
     g.arm.sh.rotation.set(-1.1 + tr * 0.03, 0, 0.35); g.arm.el.rotation.set(-1.2 + tr * 0.04, 0, 0); g.torso.rotation.set(-0.05 + tr * 0.01, 0, tr * 0.01);
     g.head.rotation.set(-0.35 + m * 0.04, Math.sin(t * 7) * 0.04 * (m > 0.1 ? 1 : 0), 0);
     g.face({ open: 0.05 + m * 0.6, brow: 0.95, tense: 0.5, look: [0, 0.6], blink: (f % 47) < 2 ? 1 : 0 });

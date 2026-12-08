@@ -12,7 +12,7 @@ export async function build(E) {
       hipL: [-1.5 * tuck - 0.9 * land * (1 - rise), 0, -0.05], hipR: [-1.2 * tuck - 0.6 * land * (1 - rise), 0, 0.05], knL: [1.8 * tuck + 1.2 * land * (1 - rise), 0, 0], knR: [1.5 * tuck + 0.9 * land * (1 - rise), 0, 0] }));
     k.curl('L', 0.8 * (1 - land)); k.curl('R', 0.8 * (1 - land));
     const y = DY - 1.75 * (1 - up) + 0.55 * tuck, z = RAILZ - 0.35 * (1 - over) + 0.75 * over; k.root.position.set(K0.x, y, z); k.root.rotation.y = 0.15;
-    if (land > 0.5) k.ground(DY); D.say({ brow: 0.6, open: 0, lookX: 0, lookY: 0.05 }, 0); k.vein(0.3);
+    if (land > 0.5) k.ground(DY); D.say({ brow: 0.62, open: 0.65, lookX: 0, lookY: -0.15 }, 0); k.vein(0.3);
     D.drip(t, 1); camera.fov = 44; camera.position.set(K0.x + 1.7, DY + 0.3, RAILZ + 3.4); camera.lookAt(K0.x - 0.1, DY + 1.0 + 0.5 * up, RAILZ); camera.updateProjectionMatrix();
     D.update(t, camera); rain(t, camera);
   } };

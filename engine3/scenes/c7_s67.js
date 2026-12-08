@@ -9,7 +9,7 @@ export async function build(E) {
   return { frames: N, update(f) {
     const t = f / FPS, kp = KS.clone().addScaledVector(dir, -0.85 * t);
     k.set(Object.assign({}, ZERO, kWalk(Object.assign({}, POSES.stand), t * 5.2, 0.75), { head: [-0.08, 0, 0], neck: [-0.04, 0, 0] })); k.root.position.copy(kp); k.root.rotation.y = yawTo(kp, G0); k.ground(DY);
-    D.say({ brow: 0.8, open: 0, lookX: 0, lookY: -0.05 }, 0); k.vein(0.35); D.drip(t, 0.25);
+    D.say({ brow: 0.62, open: 0.65, lookX: 0, lookY: -0.15 }, 0); k.vein(0.35); D.drip(t, 0.25);
     const on = K.rnd(f * 13)() < 0.55; D.muzzle(MZ, on ? 1.9 : 0);
     k.root.updateMatrixWorld(true); const ch = k.J.chest.getWorldPosition(new THREE.Vector3());
     const side0 = new THREE.Vector3(dir.z, 0, -dir.x);
