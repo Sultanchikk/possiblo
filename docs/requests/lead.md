@@ -27,3 +27,10 @@ Merged into `main` first, before any chunk work. Each one renders its owner's te
 
 ## Relayed: c6 → c3 (`lib/tribe.js`)
 c6 needs for Nalu under the net (s16–s25): `J` with Kirito's bone names so the same pose objects work; `face(E)` with `E.smile`; a `'warrior'` kind (also for c5's thirty warriors); nice to have `curl(L, a)` (already present). Details: `docs/requests/c6.md`.
+
+## 2026-12-08, third check: creatures in main, so every asset is ready
+- `lib/creatures.js` (c4): `megalodon()` and `squid()`, see `docs/ASSETS.md`. Checked with c4's QA turnaround (90 frames, both creatures, all arm poses).
+- `lib/fleet.js` (c6) v2: the exosuit has a bevelled shell, hoses and vents. The API is unchanged; checked with c6's turnaround (4 frames).
+- **c5, c7, c8:** delete `lib/stubs/creatures.js` and import `/scenes/lib/creatures.js`. **c7:** also delete `lib/stubs/fleet.js` and `lib/stubs/tribe.js`. **c2:** delete `lib/stubs/tribe.js`. **c3:** delete `lib/stubs/ceo.js` and `lib/stubs/kirito_kid.js`. Then re-render the shots that used them (Rule 2 in `docs/ASSETS.md`).
+- **c4, c6:** do not edit `docs/ASSETS.md`. When you merge `main`, keep main's version of that file.
+- c2's request to merge the `fem` option into `lib/human.js` is queued. Until then, keep using `lib/c2/human_c2.js`.
