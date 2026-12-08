@@ -44,7 +44,7 @@ function headMat(faceTex) {
 function skeleton() {
   const J = { hips: [null, [0, 0.66, 0]], spine: ['hips', [0, 0.77, 0]], chest: ['spine', [0, 0.9, 0]], neck: ['chest', [0, 1.02, -0.005]], head: ['neck', [0, 1.07, 0]] };
   for (const s of [-1, 1]) { const L = s < 0 ? 'L' : 'R';
-    J['sh' + L] = ['chest', [s * 0.125, 0.97, -0.005]]; J['el' + L] = ['sh' + L, [s * 0.15, 0.775, -0.01]]; J['wr' + L] = ['el' + L, [s * 0.162, 0.6, 0.005]];
+    J['sh' + L] = ['chest', [s * 0.125, 0.97, -0.005]]; J['el' + L] = ['sh' + L, [s * 0.175, 0.775, -0.01]]; J['wr' + L] = ['el' + L, [s * 0.205, 0.6, 0.005]];   // arms angled out in the bind pose so the SDF does not fuse them to the belly/hips
     J['hip' + L] = ['hips', [s * 0.07, 0.63, 0]]; J['kn' + L] = ['hip' + L, [s * 0.075, 0.35, 0.01]]; J['an' + L] = ['kn' + L, [s * 0.078, 0.065, -0.005]];
     J['toe' + L] = ['an' + L, [s * 0.08, 0.02, 0.11]]; }
   return J;
@@ -109,7 +109,7 @@ export function kiritoKid(scene, { outfit = 'pj', hands = {} } = {}) {
 }
 
 export const KID_POSES = {
-  stand: { shL: [0, 0, -0.08], shR: [0, 0, 0.08], elL: [0.15, 0, 0], elR: [0.15, 0, 0] },
+  stand: { shL: [0, 0, 0.02], shR: [0, 0, -0.02], elL: [0.15, 0, 0], elR: [0.15, 0, 0] },
   // both hands over the mouth, back to the door
   sit: { hipL: [-1.45, 0, -0.05], hipR: [-1.45, 0, 0.05], knL: [1.45, 0, 0], knR: [1.45, 0, 0], shL: [-0.3, 0, -0.05], shR: [-0.3, 0, 0.05], elL: [-0.9, 0, 0], elR: [-0.9, 0, 0] },
   eat: { spine: [0.12, 0, 0], neck: [0.05, 0, 0], hipL: [-1.45, 0, -0.05], hipR: [-1.45, 0, 0.05], knL: [1.45, 0, 0], knR: [1.45, 0, 0], shL: [-0.75, 0, 0.12], shR: [-0.85, 0, -0.12], elL: [-0.75, 0, 0], elR: [-1.05, 0, 0] },

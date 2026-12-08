@@ -16,12 +16,12 @@ export function drawUpload(g, w, h, t, pct = 34) {
 export const KID_DOOR = [1.32, 0, -2.3];
 export function nightKitchen(E, { kid = true, doorA = 1.75 } = {}) {
   const S = kitchen(E, { night: true, kid, screenDraw: (g, w, h, t) => drawUpload(g, w, h, t) });
-  E.G.uPLr.value[0] = 2.3; E.G.uPL.value[0].y = 1.45; S.H.door.rotation.y = doorA;
+  E.G.uPLr.value[0] = 1.85;   // < distance to the back wall: a bigger radius drew a hard-edged light disc on the wall E.G.uPL.value[0].y = 1.45; S.H.door.rotation.y = doorA;
   if (S.kid) { S.kid.set(KID_POSES.stand); S.kid.root.position.set(KID_DOOR[0] + 0.13, 0, KID_DOOR[2]); S.kid.ground(0); }
   return S;
 }
 /** kid holding the door frame (frame at x = 1.7, on his left = +x) */
-export const KID_FRAME = { ...KID_POSES.stand, shR: [-0.35, 0, 0.95], elR: [-0.9, 0, 0], neck: [-0.08, 0, 0] };
+export const KID_FRAME = { ...KID_POSES.stand, shR: [-0.12, 0, 0.1], elR: [-0.35, 0, 0], neck: [-0.08, 0, 0] };   // arms close to the body: a raised arm stretches the pajama mesh into a web between arm and hip
 export const zeroPose = (a, P) => { for (const b of Object.values(a.J)) b.rotation.set(0, 0, 0); a.set(P); };
 
 /** a flat decal on a wall: a soft-edged silhouette (dark, multiply-like) or a light patch (additive). draw(g, w, h) paints white on black. */
