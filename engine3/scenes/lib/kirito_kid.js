@@ -13,8 +13,8 @@ export function drawKidFace(c, E = {}) {
     const cx = s * 0.29, cy = -0.03, w = 0.21 - wide * 0.02, h = (0.155 + wide * 0.05) * (1 - blink); const inner = -s;
     g.save(); g.beginPath(); g.ellipse(cx, cy, w, Math.max(h, 0.008), 0, 0, 7); g.closePath(); g.clip();
     g.fillStyle = W; g.fillRect(cx - w, cy - 0.3, 2 * w, 0.6);
-    const pr = 0.072 - wide * 0.018; g.fillStyle = '#0b0710'; g.beginPath(); g.arc(cx + lx * 0.08 + inner * 0.02, cy + 0.005 + ly * 0.06, pr, 0, 7); g.fill();
-    g.fillStyle = W; g.beginPath(); g.arc(cx + lx * 0.08 + inner * 0.02 + 0.025, cy + 0.005 + ly * 0.06 + 0.025, 0.017, 0, 7); g.fill();   // catchlight
+    const pr = 0.072 - wide * 0.018; g.fillStyle = '#0b0710'; g.beginPath(); g.arc(cx + lx * 0.12 + inner * 0.02, cy + 0.005 + ly * 0.08, pr, 0, 7); g.fill();
+    g.fillStyle = W; g.beginPath(); g.arc(cx + lx * 0.12 + inner * 0.02 + 0.025, cy + 0.005 + ly * 0.08 + 0.025, 0.017, 0, 7); g.fill();   // catchlight
     // level lid line: a flat cut, the outer corner drops a little when sad (kinder, not angry)
     const yIn = cy + h * 0.92 - sad * 0.03, yOut = cy + h * 0.92 - sad * 0.1;
     g.beginPath(); g.moveTo(cx + inner * w * 1.3, yIn); g.lineTo(cx - inner * w * 1.3, yOut); g.lineTo(cx - inner * w * 1.3, cy + 0.6); g.lineTo(cx + inner * w * 1.3, cy + 0.6); g.closePath();
@@ -108,5 +108,7 @@ export function kiritoKid(scene, { outfit = 'pj', hands = {} } = {}) {
 export const KID_POSES = {
   stand: { shL: [0, 0, -0.08], shR: [0, 0, 0.08], elL: [0.15, 0, 0], elR: [0.15, 0, 0] },
   // both hands over the mouth, back to the door
+  sit: { hipL: [-1.45, 0, -0.05], hipR: [-1.45, 0, 0.05], knL: [1.45, 0, 0], knR: [1.45, 0, 0], shL: [-0.3, 0, -0.05], shR: [-0.3, 0, 0.05], elL: [-0.9, 0, 0], elR: [-0.9, 0, 0] },
+  eat: { spine: [0.12, 0, 0], neck: [0.05, 0, 0], hipL: [-1.45, 0, -0.05], hipR: [-1.45, 0, 0.05], knL: [1.45, 0, 0], knR: [1.45, 0, 0], shL: [-0.75, 0, 0.12], shR: [-0.85, 0, -0.12], elL: [-0.75, 0, 0], elR: [-1.05, 0, 0] },
   hush: { neck: [0.12, 0, 0], head: [0.08, 0, 0], shL: [-0.75, 0.0, 0.42], shR: [-0.75, 0, -0.42], elL: [-2.25, 0.5, 0], elR: [-2.25, -0.5, 0] },
 };
