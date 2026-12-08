@@ -6,7 +6,7 @@
 //   exosuit(scene, opts)   -> {root, J, set(pose), lamp}            3 m yellow hydraulic suit; EXO.idle, exoWalk(phase, amp)
 //   guards: person(scene, 'guard') from human.js for close-ups; guard(scene) here = full-body guard with rifle for wides
 // extras: net(scene, opts) electric net, escort(scene, opts) support ship silhouette, mats()
-import * as K from '/core/kit.js'; import * as P from '/scenes/lib/people.js'; const { THREE } = K;
+import * as K from '/core/kit.js'; import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'; import * as P from '/scenes/lib/people.js'; const { THREE } = K;
 
 const HAZ = `float haz(vec3 p){ return step(0.5, fract((p.x + p.y + p.z) * 2.2)); }`;
 let _M = null; const MM = () => _M || (_M = mats());
@@ -29,7 +29,8 @@ export function mats() {
 
 const mesh = (geo, mat, parent, pos = [0, 0, 0], rot = [0, 0, 0]) => { const m = K.tagMesh(new THREE.Mesh(geo, mat)); m.position.set(...pos); m.rotation.set(...rot); parent.add(m); return m; };
 const G = (parent, pos = [0, 0, 0]) => { const g = new THREE.Group(); g.position.set(...pos); parent.add(g); return g; };
-const BOX = (w, h, d) => new THREE.BoxGeometry(w, h, d), CYL = (r, h, r2, s = 16) => new THREE.CylinderGeometry(r2 ?? r, r, h, s);
+const BOX = (w, h, d) => new THREE.BoxGeometry(w, h, d), RB = (w, h, d, k = 0.22) => new RoundedBoxGeometry(w, h, d, 3, Math.min(w, h, d) * k),   // RB: bevelled shell parts (exosuit)
+  CYL = (r, h, r2, s = 16) => new THREE.CylinderGeometry(r2 ?? r, r, h, s);
 // a piston between two groups: re-aimed every set()
 function piston(parent, M, r = 0.05) {
   const g = G(parent), outer = mesh(CYL(r * 1.5, 1, null, 10), M.dark, g), inner = mesh(CYL(r, 1, null, 10), M.chrome, g);
@@ -45,40 +46,41 @@ export function exosuit(scene, opts = {}) {
   const M = opts.M || MM();
   const root = new THREE.Group(); scene.add(root); const J = {}; const anchors = [];
   const pelvis = J.pelvis = G(root, [0, 1.75, 0]);
-  mesh(BOX(0.9, 0.35, 0.6), M.dark, pelvis);
+  mesh(RB(0.9, 0.35, 0.6), M.dark, pelvis);
   const waist = J.waist = G(pelvis, [0, 0.2, 0]);
   mesh(CYL(0.28, 0.3, 0.32, 14), M.dark, waist, [0, 0.12, 0]);
   const torso = J.torso = G(waist, [0, 0.3, 0]);
   // chest shell: wide yellow box with chamfer plates, hazard band, roll cage over an open cockpit, back pack with radiator
-  mesh(BOX(1.45, 0.9, 0.95), M.yellow, torso, [0, 0.5, -0.05]);
-  mesh(BOX(1.25, 0.18, 1.0), M.hazard, torso, [0, 0.02, -0.05]);
-  mesh(BOX(1.1, 0.55, 0.55), M.yellowD, torso, [0, 0.55, -0.72]);
-  for (let i = 0; i < 6; i++) mesh(BOX(0.9, 0.03, 0.05), M.dark, torso, [0, 0.35 + i * 0.07, -1.0]);
-  for (const s of [-1, 1]) { mesh(BOX(0.12, 0.7, 0.14), M.yellowD, torso, [s * 0.6, 0.55, 0.45], [0.25, 0, 0]);
+  mesh(RB(1.45, 0.9, 0.95), M.yellow, torso, [0, 0.5, -0.05]);
+  mesh(RB(1.25, 0.18, 1.0), M.hazard, torso, [0, 0.02, -0.05]);
+  mesh(RB(1.2, 0.5, 0.18, 0.3), M.yellowD, torso, [0, 0.42, 0.42], [-0.35, 0, 0]);   // sloped front plate under the cockpit
+  mesh(RB(1.1, 0.55, 0.55), M.yellowD, torso, [0, 0.55, -0.72]);
+  for (let i = 0; i < 6; i++) mesh(RB(0.9, 0.03, 0.05), M.dark, torso, [0, 0.35 + i * 0.07, -1.0]);
+  for (const s of [-1, 1]) { mesh(RB(0.12, 0.7, 0.14), M.yellowD, torso, [s * 0.6, 0.55, 0.45], [0.25, 0, 0]);
     mesh(CYL(0.035, 0.6, null, 8), M.dark, torso, [s * 0.3, 1.12, 0.12], [0, 0, 0.5 * s]); }
-  mesh(BOX(0.75, 0.05, 0.05), M.dark, torso, [0, 1.3, 0.18]); mesh(BOX(0.05, 0.05, 0.75), M.dark, torso, [0, 1.3, -0.15]);
+  mesh(RB(0.75, 0.05, 0.05), M.dark, torso, [0, 1.3, 0.18]); mesh(RB(0.05, 0.05, 0.75), M.dark, torso, [0, 1.3, -0.15]);
   for (const s of [-1, 1]) mesh(CYL(0.03, 0.85, null, 8), M.dark, torso, [s * 0.36, 1.05, 0.42], [0.35, 0, 0]);
   // stencil: plain blocks spelling nothing, a serial plate
-  mesh(BOX(0.36, 0.14, 0.02), M.tag, torso, [0.38, 0.72, 0.435]);
+  mesh(RB(0.36, 0.14, 0.02), M.tag, torso, [0.38, 0.72, 0.435]);
   // pilot in the cockpit: helmet + visor (seen from the front)
   mesh(new THREE.SphereGeometry(0.15, 16, 12), M.dark, torso, [0, 1.12, 0.1]);
   mesh(new THREE.SphereGeometry(0.152, 16, 8, -1.0, 2.0, 1.1, 0.7), M.glass, torso, [0, 1.12, 0.1]);
   // head unit: sensor block + lamp + red tally
   const head = J.head = G(torso, [0, 1.0, 0.38]);
-  mesh(BOX(0.42, 0.22, 0.26), M.dark, head, [0, 0.0, 0.08]);
+  mesh(RB(0.42, 0.22, 0.26), M.dark, head, [0, 0.0, 0.08]);
   const lamp = mesh(CYL(0.08, 0.06, null, 16), M.lamp, head, [0.1, 0.0, 0.22], [Math.PI / 2, 0, 0]); mesh(new THREE.SphereGeometry(0.03, 8, 6), M.red, head, [-0.12, 0.05, 0.2]);
   // arms
   for (const [s, L] of [[-1, 'L'], [1, 'R']]) {
     const sh = J['sh' + L] = G(torso, [s * 0.92, 0.75, -0.05]);
-    mesh(new THREE.SphereGeometry(0.3, 16, 12), M.yellow, sh); mesh(BOX(0.5, 0.18, 0.62), M.yellowD, sh, [s * 0.05, 0.25, 0]);
+    mesh(new THREE.SphereGeometry(0.3, 16, 12), M.yellow, sh); mesh(RB(0.5, 0.18, 0.62), M.yellowD, sh, [s * 0.05, 0.25, 0]);
     mesh(CYL(0.13, 0.75, 0.11, 12), M.dark, sh, [0, -0.45, 0]);
     const el = J['el' + L] = G(sh, [0, -0.85, 0]);
     mesh(new THREE.SphereGeometry(0.15, 12, 10), M.dark, el);
-    mesh(BOX(0.34, 0.85, 0.36), M.yellow, el, [0, -0.45, 0.02]); mesh(BOX(0.36, 0.12, 0.38), M.hazard, el, [0, -0.12, 0.02]);
+    mesh(RB(0.34, 0.85, 0.36), M.yellow, el, [0, -0.45, 0.02]); mesh(RB(0.36, 0.12, 0.38), M.hazard, el, [0, -0.12, 0.02]);
     const wr = J['wr' + L] = G(el, [0, -0.92, 0.02]);
     mesh(CYL(0.13, 0.14, null, 12), M.dark, wr);
     const claws = []; for (let k = 0; k < 3; k++) { const a = k / 3 * Math.PI * 2 + 0.5; const c = G(wr, [Math.cos(a) * 0.1, -0.05, Math.sin(a) * 0.1]); c.rotation.y = -a + Math.PI / 2;
-      mesh(BOX(0.07, 0.32, 0.08), M.chrome, c, [0, -0.16, 0]); const c2 = G(c, [0, -0.32, 0]); mesh(BOX(0.06, 0.22, 0.07), M.chrome, c2, [0, -0.1, 0]); claws.push([c, c2]); }
+      mesh(RB(0.07, 0.32, 0.08), M.chrome, c, [0, -0.16, 0]); const c2 = G(c, [0, -0.32, 0]); mesh(RB(0.06, 0.22, 0.07), M.chrome, c2, [0, -0.1, 0]); claws.push([c, c2]); }
     J['claw' + L] = claws;
     const pa = G(sh, [0, -0.1, 0.18]), pb = G(el, [0, -0.35, 0.2]); anchors.push([piston(torso, M, 0.035), pa, pb]);
   }
@@ -86,12 +88,12 @@ export function exosuit(scene, opts = {}) {
   for (const [s, L] of [[-1, 'L'], [1, 'R']]) {
     const hip = J['hip' + L] = G(pelvis, [s * 0.42, -0.05, 0]);
     mesh(new THREE.SphereGeometry(0.2, 12, 10), M.dark, hip);
-    mesh(BOX(0.34, 0.75, 0.42), M.yellow, hip, [0, -0.42, 0]);
+    mesh(RB(0.34, 0.75, 0.42), M.yellow, hip, [0, -0.42, 0]);
     const kn = J['kn' + L] = G(hip, [0, -0.82, 0]);
-    mesh(new THREE.SphereGeometry(0.17, 12, 10), M.dark, kn); mesh(BOX(0.3, 0.12, 0.2), M.yellowD, kn, [0, 0.0, 0.17]);
-    mesh(BOX(0.3, 0.72, 0.34), M.yellow, kn, [0, -0.38, -0.02]); mesh(BOX(0.32, 0.1, 0.36), M.hazard, kn, [0, -0.7, -0.02]);
+    mesh(new THREE.SphereGeometry(0.17, 12, 10), M.dark, kn); mesh(RB(0.3, 0.12, 0.2), M.yellowD, kn, [0, 0.0, 0.17]);
+    mesh(RB(0.3, 0.72, 0.34), M.yellow, kn, [0, -0.38, -0.02]); mesh(RB(0.32, 0.1, 0.36), M.hazard, kn, [0, -0.7, -0.02]);
     const an = J['an' + L] = G(kn, [0, -0.78, 0]);
-    mesh(BOX(0.46, 0.16, 0.78), M.dark, an, [0, -0.06, 0.1]); mesh(BOX(0.44, 0.06, 0.2), M.rubber, an, [0, -0.13, 0.42]);
+    mesh(RB(0.46, 0.16, 0.78), M.dark, an, [0, -0.06, 0.1]); mesh(RB(0.44, 0.06, 0.2), M.rubber, an, [0, -0.13, 0.42]);
     const pa = G(hip, [0, -0.15, -0.24]), pb = G(kn, [0, -0.45, -0.22]); anchors.push([piston(hip, M, 0.03), pa, pb]);
   }
   root.scale.setScalar(opts.scale || 1);

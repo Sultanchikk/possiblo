@@ -10,5 +10,5 @@ export async function build(E) {
   const b = F.speedboat(scene); b.root.position.set(X - 6, 0.3, W.R.D / 2 + 14); b.root.rotation.y = 1.2;
   const V = [[X + 3, DY + 2.2, Z + 9, X, DY + 1.5, Z + 1], [X - 3, DY + 1.8, Z + 3.5, X, DY + 2.6, Z], [X + 1, DY + 1.4, Z + 8, X - 1, DY + 0.3, Z + 4], [X + 6, DY + 12, Z + 26, X - 6, 0, W.R.D / 2 + 14]];
   camera.fov = 45;
-  return { frames: 4, update(f) { const v = V[f]; G.uTime.value = 40; camera.position.set(v[0], v[1], v[2]); camera.lookAt(v[3], v[4], v[5]); camera.updateMatrixWorld(); W.sea.follow(camera); } };
+  return { frames: 4, update(f) { const v = V[f === 0 ? 1 : f]; G.uTime.value = 40; camera.position.set(v[0], v[1], v[2]); camera.lookAt(v[3], v[4], v[5]); camera.updateMatrixWorld(); W.sea.follow(camera); } };
 }
