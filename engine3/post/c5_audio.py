@@ -98,27 +98,27 @@ bed('water/fs875512_Ambient_Deep_Bubbly_Rumble_Loop.ogg', 0, T(7), 0.25, a=3, lp
 bed('drone/fs822500_Drone_taking_off_and_landing.ogg', T(1), T(5), 0.2, a=4, lpf=1400, hpf=150)
 S('sonar/fs653896_Submarine_sonar_ping.ogg', T(1, 10), 0.3, peak=(0, 3.7), pre=0.02, lpf=2500)
 S('hydraulic/fs468094_Hydraulic_press.wav.ogg', T(3, 6), 0.55, peak=(0, 4), pre=0.05, d=0.8, lpf=1800)          # the claw closes
-S('crowd/fs480802_R15-70-Males_Shouting.wav.ogg', T(4, 8), 0.35, peak=(0, 6), pre=0.05, d=1.2, lpf=500)        # muffled shout
-S('water/fs493077_12_Stream_Muddy_Current_Dark_Trickling_Drips_Flowing_Underwa.ogg', T(5), 0.2, a=2, d=D(5) + D(6), bed=True, lpf=1200)
+S('crowd/fs480802_R15-70-Males_Shouting.wav.ogg', T(4, 8), 0.25, peak=(0, 6), pre=0.05, d=1.2, lpf=500)        # muffled shout
+S('water/fs493077_12_Stream_Muddy_Current_Dark_Trickling_Drips_Flowing_Underwa.ogg', T(5), 0.12, a=2, d=D(5) + D(6), bed=True, lpf=1200)
 # ---- B. montage: one drum per cut, water thump, footfalls, rush; shipyard rain, welding, crane hum, hull groan, splash
-for n in (7, 8, 9): drum(T(n), 0.3)
-S('impact/Dull_thud.ogg', T(7, 6), 0.35, peak=(0, 2), pre=0.01, lpf=600)
-for k in range(3): S('impact/fs435837_Footstep_Small-Shells-Stones-Steps-Impacts-Scrapes_02_Mono_9.ogg', T(8, 4 + k * 8), 0.45, peak=(0, 1), lpf=700)
-S('whoosh/fs812689_Sound_Design_Elements_Whoosh_SFX_052.ogg', T(9), 0.5, peak=(0, 2.5), pre=0.5, lpf=UW * 2)
-drum(T(10), 0.3)
-bed('rain/fs768870_heavy_rain_outside.ogg', T(10), T(13), 0.2, a=4)
-bed('electric/fs87976_electric.wav.ogg', T(10), T(12), 0.12, a=0, hpf=800)
-S('electric/fs222679_AC-buzz_02.ogg', T(11), 0.16, a=0, d=D(11), fi=0.05, fo=0.2, hpf=1200)                # arc crackle, close
+for n in (7, 8, 9): drum(T(n), 0.14)
+S('impact/Dull_thud.ogg', T(7, 6), 0.2, peak=(0, 2), pre=0.01, lpf=600)
+for k in range(3): S('impact/fs435837_Footstep_Small-Shells-Stones-Steps-Impacts-Scrapes_02_Mono_9.ogg', T(8, 4 + k * 8), 0.25, peak=(0, 1), lpf=700)
+S('whoosh/fs812689_Sound_Design_Elements_Whoosh_SFX_052.ogg', T(9), 0.3, peak=(0, 2.5), pre=0.5, lpf=UW * 2)
+drum(T(10), 0.14)
+bed('rain/fs768870_heavy_rain_outside.ogg', T(10), T(13), 0.12, a=4)
+bed('electric/fs87976_electric.wav.ogg', T(10), T(12), 0.06, a=0, hpf=800)
+S('electric/fs222679_AC-buzz_02.ogg', T(11), 0.08, a=0, d=D(11), fi=0.05, fo=0.2, hpf=1200)                # arc crackle, close
 bed('ship/fs883848_Spaceship_Engine_Room_Loop.ogg', T(10), T(13), 0.15, a=5, lpf=300)                        # crane hum
-S('ship/fs452104_wood_creaks_deep_door_or_ship_hull_close_slow.flac.ogg', T(12), 0.6, peak=(10, 40), pre=0.3, d=1.6, lpf=900)
-S('water/Monplaisir_-_16_-_Splash_of_crash_of_smash_of_dash.ogg', T(12, 30), 0.45, peak=(0, 4), pre=0.05, d=2.0)
+S('ship/fs452104_wood_creaks_deep_door_or_ship_hull_close_slow.flac.ogg', T(12), 0.3, peak=(10, 40), pre=0.3, d=1.6, lpf=900)
+S('water/Monplaisir_-_16_-_Splash_of_crash_of_smash_of_dash.ogg', T(12, 30), 0.25, peak=(0, 4), pre=0.05, d=2.0)
 # ---- C-E. the cave: drips + lamp crackle beds, quiet murmur; it all cuts to silence when Kai surfaces
 bed('water/fs464251_Synthetic_Cave_Drips.wav.ogg', T(13), T(37), 0.25)
 bed('fire/fs734665_Candle_oil_lamps_-_Lighting.ogg', T(13), T(14), 0.2, a=2)
 put(np.stack([lp(noise(D(13) + 0.3), 500)] * 2, 1) * 0.06, T(13), 1.0, 0.3, 0.05)                             # murmur bed (filtered noise)
 S('water/Bathtub_water_splashes.ogg', T(14, 2), 0.8, peak=(0, 3), pre=0.03, d=1.4)
 put(mono(hp(lp(noise(0.4, 'white'), 2500), 500) * env(int(0.4 * SR), 0.02, 0.15)), T(14, 14), 0.35)          # gasp (breath noise)
-S('water/fs792927_Fine_Water_Drop.ogg', T(15, 14), 0.35, hpf=1500)
+S('water/fs792927_Fine_Water_Drop.ogg', T(15, 14), 0.2, hpf=1500)
 for n in (17, 19, 21): S('rock/fs144161_Gravel_Pit.wav.ogg', T(n, 2), 0.18, a=3, d=D(n) * (0.8 if n == 21 else 1) - 0.1, fi=0.05, fo=0.1, hpf=1500, bed=True)
 bed('fire/fs734665_Candle_oil_lamps_-_Lighting.ogg', T(23), T(29), 0.25, a=4)
 S('water/fs792927_Fine_Water_Drop.ogg', T(28, 20), 0.3, hpf=1500)
@@ -153,7 +153,8 @@ e = np.abs(VOX); w = int(0.03 * SR); e = np.convolve(e, np.ones(w) / w, 'same');
 g = np.empty_like(on); a_att = np.exp(-1 / (0.03 * SR)); a_rel = np.exp(-1 / (0.35 * SR)); acc = 0.0
 g = lfilter([1 - a_rel], [1, -a_rel], on)                                         # smooth release
 g = np.maximum(g, np.convolve(on, np.ones(int(0.03 * SR)) / (0.03 * SR), 'same'))  # fast attack
-duck = 1 - (1 - 10 ** (-14 / 20)) * np.clip(g, 0, 1)
+depth = np.full(len(g), 14.0, np.float32); depth[int(T(7) * SR):int(T(13) * SR)] = 20.0   # the montage beds (rain, arc, crane, drums) sit under the voice harder
+duck = 1 - (1 - 10 ** (-depth / 20)) * np.clip(g, 0, 1)
 SFX *= (duck * 0.7)[:, None]
 SFX.astype(np.float32).tofile(f'{OUT}/c5_sfx.f32')
 mix = SFX + VOX[:, None]
