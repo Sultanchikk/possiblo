@@ -8,6 +8,6 @@ export async function build(E) {
   S.k.set(Object.assign({}, KIDP.sand, { spine: [0.45, 0, 0], shR: [-1.15, 0, -0.25], elR: [-0.15, 0, 0] })); sitDown(S.k); E.scene.updateMatrixWorld(true); const w = S.k.J.wrR.getWorldPosition(new THREE.Vector3()); const DC = [w.x + 0.12, 0, w.z], SD = sandDrawing(E.scene, DC, 1.0); S.k.set(KIDP.sand); sitDown(S.k); SD.reveal(1);
   const H = S.head(S.k, 0.02);
   return { frames: 63, update(f) {
-    const z = 1.0 - 0.15 * K.ease(f / 62); S.update(f, { k: { sad: 0, lookX: 0.5, open: 0.9 - 0.4 * K.ease(Math.min(1, f / 20)) } }); S.cam([H.x + z * 0.8, H.y - 0.12, H.z + z * 0.6], [H.x, H.y, H.z], 30, D);
+    const z = 1.0 - 0.15 * K.ease(f / 62); S.update(f, { k: { lookX: 0.5, smile: K.ease(Math.min(1, f / 18)) } }); S.cam([H.x + z * 0.8, H.y - 0.12, H.z + z * 0.6], [H.x, H.y, H.z], 30, D);
   } };
 }
