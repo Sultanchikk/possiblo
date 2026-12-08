@@ -5,8 +5,9 @@ Used by:
   c4_audio.py / c4_full.py (later) -> import SHOTS, VOICE, timeline()
 
 Times: seconds. Chunk-local t=0 is film time 4:15. 30 fps.
-Voice ranges were measured with ffmpeg silencedetect (-35 dB, d=0.35) and matched to the
+Narration (n5, n6) ranges were measured with ffmpeg silencedetect (-35 dB, d=0.35) and matched to the
 script text by an offline recogniser (pocketsphinx); boundaries are padded by PAD.
+Character lines are the pre-cut clips in film/lines/ (see film/lines/INDEX.md), used whole.
 """
 import sys, os
 
@@ -14,7 +15,14 @@ FPS = 30
 FILM_T0 = 4 * 60 + 15
 PAD = 0.06
 
-# key -> (file in film/Trench_TTS, start, end, text)
+# key -> (file, start, end, text). 'n5'/'n6' = film/Trench_TTS/<f>.mp3 cut by range (+PAD);
+# 'lines/<clip>' = film/lines/<clip>.mp3 used whole (already cut and padded): start 0, end = clip length.
+def src(key):
+    f = VOICE[key][0]
+    return f'../film/{f}.mp3' if f.startswith('lines/') else f'../film/Trench_TTS/{f}.mp3'
+def vlen(key):
+    f, a, b, _ = VOICE[key]
+    return (b - a) if f.startswith('lines/') else (b - a) + 2 * PAD
 VOICE = {
     # ---- n5.mp3: levels 1-3
     'L01': ('n5', 0.00, 3.98, "Nalu's rule is simple. Every time you can stand, you go deeper."),
@@ -63,18 +71,18 @@ VOICE = {
     'M18': ('n6', 60.13, 64.84, "Pipi swam after you. He made it about halfway on his own. Biscuit carried him the rest."),
     'M19': ('n6', 65.29, 69.93, "For six years this kid beat you at everything. Today you carry him home."),
     'M20': ('n6', 70.43, 74.27, "He's smiling. In nine years, you've seen that maybe twice."),
-    # ---- dialogue
-    'D01': ('nalu', 32.68, 33.35, "Nalu: Stand up."),
-    'D02': ('kirito_kid', 43.86, 44.57, "Kirito (10): I can't."),
-    'D03': ('nalu', 34.78, 36.69, "Nalu: Not today. Try anyway."),
-    'D04': ('nalu', 38.05, 40.12, "Nalu: Good. Tomorrow we go deeper."),
-    'D05': ('kirito_kid', 45.66, 46.60, "Kirito (10): How deep?"),
-    'D06': ('nalu', 41.59, 42.09, "Nalu: Deeper."),
-    'D07': ('pipi', 0.00, 4.37, "Pipi (4): Dad says if a shark comes, you hit it on the nose. Hard."),
-    'D08': ('nalu', 43.61, 44.49, "Nalu: Where have you been?"),
-    'D09': ('kirito', 0.00, 0.73, "Kirito (20): At the bottom.  [CHECK BY EAR: only 0.7 s voiced]"),
-    'D10': ('nalu', 45.96, 47.05, "Nalu: ...All the way down?"),
-    'D11': ('nalu', 48.40, 51.36, "Nalu: Nobody's ever gone that far. Not even me."),
+    # ---- dialogue: pre-cut clips from film/lines/ (rows of chunk 4 in film/lines/INDEX.md); never re-cut
+    'D01': ('lines/nalu_09', 0.0, 0.862, 'Nalu: Stand up.'),
+    'D02': ('lines/kirito_kid_14', 0.0, 0.914, "Kirito (10): (into the rock) I can't."),
+    'D03': ('lines/nalu_10', 0.0, 2.090, 'Nalu: Not today. Try anyway.'),
+    'D04': ('lines/nalu_11', 0.0, 2.273, 'Nalu: Good. Tomorrow we go deeper.'),
+    'D05': ('lines/kirito_kid_15', 0.0, 1.045, 'Kirito (10): How deep?'),
+    'D06': ('lines/nalu_12', 0.0, 0.705, 'Nalu: Deeper.'),
+    'D07': ('lines/pipi_01', 0.0, 4.519, 'Pipi (4): Dad says if a shark comes, you hit it on the nose. Hard.'),
+    'D08': ('lines/nalu_13', 0.0, 1.071, 'Nalu: Where have you been?  [⚠ in INDEX.md]'),
+    'D09': ('lines/kirito_01', 0.0, 0.784, 'Kirito (20): At the bottom.'),
+    'D10': ('lines/nalu_14', 0.0, 1.280, 'Nalu: ...All the way down?'),
+    'D11': ('lines/nalu_15', 0.0, 3.161, "Nalu: Nobody's ever gone that far. Not even me."),
 }
 
 # Kirito model per level: kid = lib/kirito_kid.js (c2), adult = lib/kirito.js
@@ -337,7 +345,7 @@ def fit():
         for i, s in enumerate(flat):
             for k, off in s['v']:
                 f, a, b, _ = VOICE[k]
-                pos.append((t + off, t + off + (b - a) + 2 * PAD, i))
+                pos.append((t + off, t + off + vlen(k), i))
             t += round(s['dur'] * FPS) / FPS
         pos.sort()
         bad = next(((p, q) for p, q in zip(pos, pos[1:]) if p[1] + GAP > q[0] + 1e-6), None)
@@ -361,7 +369,7 @@ def timeline():
     for s in out:
         for k, off in s['v']:
             f, a, b, txt = VOICE[k]
-            cues.append((s['t0'] + off, s['t0'] + off + (b - a) + 2 * PAD, k, s['id']))
+            cues.append((s['t0'] + off, s['t0'] + off + vlen(k), k, s['id']))
     cues.sort()
     errs = [f'voice overlap: {p[2]} (s{p[3]}) runs into {q[2]} (s{q[3]})' for p, q in zip(cues, cues[1:]) if p[1] + GAP > q[0] + 1e-3]
     # a line must not run past the end of the chunk
@@ -408,13 +416,17 @@ def markdown():
             tags = f' **[{s["tags"]}]**' if s['tags'] else ''
             L.append(f'| {s["id"]} | {fmt(s["t0"])} | {s["dur"]:.1f} | {s["cam"]} | {s["act"]}{tags} | {s["sfx"]} | {vv} |')
         L.append('')
-    L.append('## Voice cut table (source ranges in `film/Trench_TTS/`)\n')
-    L.append(f'Ranges are padded by {PAD} s on each side when cut. Chunk time is where the line starts in this chunk.\n')
+    L.append('## Voice table\n')
+    L.append(f'Narration: ranges in `film/Trench_TTS/n5.mp3`, `n6.mp3`, padded by {PAD} s on each side when cut. '
+             'Character lines: whole pre-cut clips from `film/lines/` (rows of chunk 4 in `film/lines/INDEX.md`), never re-cut. '
+             'Chunk time is where the line starts in this chunk.\n')
     L.append('| Key | File | From | To | Len | Shot | Chunk time | Line |')
     L.append('|---|---|---|---|---|---|---|---|')
     for t0, t1, k, sid in cues:
         f, a, b, txt = VOICE[k]
-        L.append(f'| {k} | {f}.mp3 | {a:.2f} | {b:.2f} | {b-a:.2f} | s{sid} | {fmt(t0)} | {txt} |')
+        fn = f'film/{f}.mp3' if f.startswith('lines/') else f'Trench_TTS/{f}.mp3'
+        rng = ('whole clip', '') if f.startswith('lines/') else (f'{a:.2f}', f'{b:.2f}')
+        L.append(f'| {k} | {fn} | {rng[0]} | {rng[1]} | {vlen(k):.2f} | s{sid} | {fmt(t0)} | {txt} |')
     L.append('')
     return '\n'.join(L), errs, total, len(shots)
 
