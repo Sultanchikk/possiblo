@@ -52,11 +52,13 @@ export function drone(scene, opts = {}) {
     mesh(new THREE.BoxGeometry(0.035, 0.03, 0.17), M.metal, [0, 0, 0.085], [0, 0, 0], j); const tip = new THREE.Group(); tip.position.z = 0.17; j.add(tip);
     mesh(new THREE.BoxGeometry(0.03, 0.026, 0.12), M.metal, [0, -0.012, 0.06], [0.0, 0, 0], tip); mesh(new THREE.BoxGeometry(0.03, 0.03, 0.03), M.dark, [0, -0.03, 0.115], [0, 0, 0], tip);   // rubber pad
     jaws.push({ j, tip }); }
-  const D = { root, M, arm, fore, wrist, jaws, LAMPS,
+  const lamp = new THREE.Object3D(); lamp.position.set((LAMPS[0][0] + LAMPS[1][0]) / 2, (LAMPS[0][1] + LAMPS[1][1]) / 2, (LAMPS[0][2] + LAMPS[1][2]) / 2 + 0.1); root.add(lamp);   // ASSETS.md: Object3D at the headlights
+  const D = { root, lamp, M, arm, fore, wrist, jaws, LAMPS,
     claw(open = 1) { for (const { j, tip } of jaws) { j.rotation.x = -0.15 - 0.75 * open; tip.rotation.x = 0.55 + 0.6 * (1 - open) * 0.6 - 0.2 * open; } },
     reach(a = 0) { arm.rotation.x = 0.35 - a * 0.9; },                                    // 0 = folded under the nose, 1 = reaching forward and down
     lightPos(i = -1) { root.updateMatrixWorld(true); const pts = LAMPS.map(l => new THREE.Vector3(l[0], l[1], l[2] + 0.1).applyMatrix4(root.matrixWorld));
       return i < 0 ? pts[0].clone().add(pts[1]).multiplyScalar(0.5) : pts[i]; },
+    claws(open = 1) { D.claw(open); },                                                   // ASSETS.md name
     update(t) { props.forEach((p, i) => p.rotation.y = t * 40 + i); },
   };
   D.claw(1); D.reach(0.5); if (opts.scale) root.scale.setScalar(opts.scale);

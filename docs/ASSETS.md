@@ -19,9 +19,9 @@ The owner sets the status to **ready** in this table only when the asset is done
 | Kirito age 10 | `lib/kirito_kid.js` | `kiritoKid(scene)` → same object as `kirito()`: `{root, J, set, curl, face, ground, vein}`; height about 1.4 m, level brows | c2 | planned |
 | CEO | `lib/ceo.js` | `ceo(scene)` → same object as `person()`: `{root, head, torso, arm, face(E)}`; age 74, silver suit | c2 | planned |
 | Parents | `lib/c2/` (c2 only) | — | c2 | planned |
-| Tribe | `lib/tribe.js` | `tribesman(scene, 'nalu'\|'toa'\|'kai'\|'pipi'\|'old_woman')` → `{root, J, set, face(E), ground}` | c3 | planned |
-| Cave | `lib/cave.js` | `cave(E, opts)` → `{root, lamps:[points], update(t)}` | c3 | planned |
-| Helix drone | `lib/drone.js` | `drone(scene)` → `{root, claws(open 0..1), lamp, update(t)}` | c3 | planned |
+| Tribe | `lib/tribe.js` | `tribesman(scene, 'nalu'\|'toa'\|'kai'\|'pipi'\|'old_woman')` → `{root, J, set, face(E), ground}` (also `curl`, `head`, `wet`; extra kinds 'mother', 'crowdM', 'crowdF', 'crowdKid'; `POSES` exported) | c3 | ready (branch c3) |
+| Cave | `lib/cave.js` | `cave(E, opts)` → `{root, lamps:[points], update(t)}` (`update(t, camera)` turns the flames; `focus(p)` picks the 7 nearest lamps as lights; the cave is static at the world origin) | c3 | ready (branch c3) |
+| Helix drone | `lib/drone.js` | `drone(scene)` → `{root, claws(open 0..1), lamp, update(t)}` (`lamp` = Object3D at the headlights; also `reach(0..1)`) | c3 | ready (branch c3) |
 | Megalodon Biscuit, giant squid | `lib/creatures.js` | `megalodon(scene)` → `{root, jaw(open 0..1), swim(t), tail}`; `squid(scene)` → `{root, arms(t, pose)}` | c4 | planned |
 | Helix fleet | `lib/fleet.js` | `flagship(scene)`, `speedboat(scene)`, `cage(scene)` → `{root, ...}`; `exosuit(scene)` → `{root, J, set}`; guards via `person(scene, 'guard')` | c6 | planned |
 | Adult Kirito | `lib/kirito.js` | `kirito(scene)` | lead | ready |

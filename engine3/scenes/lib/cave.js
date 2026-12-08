@@ -117,13 +117,13 @@ export function cave(E, opts = {}) {
   // lamps: stone bowl with a pool of fish oil and a wick; flame billboard; halo; a real light when in focus
   const LP = opts.lampsAt || [[SPOTS.wake[0] + 1.2, 0, SPOTS.wake[2] - 1.0], [SPOTS.wake[0] + 2.4, 0, SPOTS.wake[2] + 1.4], [SPOTS.mat[0] - 0.9, 0, SPOTS.mat[2] + 0.4], [SPOTS.mother[0] + 0.6, 0, SPOTS.mother[2] - 0.5],
     [SPOTS.edge[0] - 1.3, 0, SPOTS.edge[2] - 0.6], [-4.5, 0.55, -7.0], [3.5, 0.55, -7.2], [0, 1.15, -8.5], [-7.5, 1.15, -8.3], [7.8, 1.15, -8.4], [-2.5, 0, -3.0], [3.0, 0, -2.0], [-8.0, 0, -2.5], [12.0, 0, -4.0], [-5.0, 1.8, -9.6], [5.5, 1.8, -9.6]];
-  const lamps = [];
+  const lamps = [];   // each lamp is a point [x,y,z] (ASSETS.md) that also carries its state (p, pl, on, ...)
   LP.forEach(([x, y, z], i) => { const T = K.M4([x, y, z]);
     const lathe = new THREE.LatheGeometry([[0.0, 0], [0.16, 0.0], [0.2, 0.05], [0.21, 0.12], [0.18, 0.13], [0.15, 0.08], [0.0, 0.07]].map(([a, b]) => new THREE.Vector2(a, b)), 14);
     K.add(lathe, M.bowl, T); K.add(new THREE.CircleGeometry(0.15, 14).rotateX(-Math.PI / 2), M.oil, K.M4([x, y + 0.09, z]));
     K.add(new THREE.CylinderGeometry(0.008, 0.01, 0.05, 5), M.wick, K.M4([x + 0.04, y + 0.11, z]));
     const fm = flameMat(i * 1.37), pl = K.tagMesh(new THREE.Mesh(new THREE.PlaneGeometry(0.11, 0.24).translate(0, 0.12, 0), fm.m)); pl.position.set(x + 0.04, y + 0.12, z); scene.add(pl);
-    lamps.push({ p: [x + 0.04, y + 0.25, z], pl, uT: fm.uT, uF: fm.uF, ph: i * 0.61, on: true }); });
+    lamps.push(Object.assign([x + 0.04, y + 0.25, z], { p: [x + 0.04, y + 0.25, z], pl, uT: fm.uT, uF: fm.uF, ph: i * 0.61, on: true })); });
   K.flush(scene);
   // water in the pool: dark glassy blue, lit from below (the open sea), slow ripples; it is the cool source in every cave shot
   const wm = K.toon('#2a6f8f', '#0a2433', { emit: 1, emitCol: '#2b6e8c', fog: false, decl: NOISE + 'uniform float uRip;', uniforms: { uRip: { value: 0 } },
@@ -145,7 +145,8 @@ export function cave(E, opts = {}) {
   const NM = 500, MO = addParticles(NM, { col: '#ffcf96', soft: 0.7 }), mo = []; for (let i = 0; i < NM; i++) mo.push([(r() - 0.5) * RX * 1.6, r() * 5, (r() - 0.5) * RZ * 1.6, 0.008 + r() * 0.012, r() * 6]);
   let FOC = [0, 1, 0], NL = 7;
   const lampLight = (l, i, t) => { const fl = 0.92 + 0.08 * Math.sin(t * 13 + l.ph * 7) * Math.sin(t * 7.3 + l.ph); G.uPL.value[i].set(...l.p); G.uPLc.value[i].set(K.hex('#ffb35c')); G.uPLr.value[i] = (opts.lampR || 6.5) * fl; };
-  const C = { M, lamps, water, halos, POOL, POOL_R, WATER_Y, SPOTS, RX, RY, RZ,
+  const root = new THREE.Group(); root.name = 'cave'; scene.add(root);    // ASSETS.md handle; the cave itself is batched static geometry at the world origin
+  const C = { root, M, lamps, water, halos, POOL, POOL_R, WATER_Y, SPOTS, RX, RY, RZ,
     /** choose which lamps light the scene (the 7 nearest to p, or an explicit list of lamp indices) */
     focus(p, n = 7) { FOC = p; NL = n; },
     update(t, cam) {

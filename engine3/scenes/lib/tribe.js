@@ -332,6 +332,9 @@ export function person(scene, kind = 'crowdM', opts = {}) {
 }
 
 // ---------- poses (radians per bone; combine with set(), override per shot)
+/** ASSETS.md signature: tribesman(scene, 'nalu'|'toa'|'kai'|'pipi'|'old_woman'|'mother'|'crowdM'|'crowdF'|'crowdKid', opts) -> the person() object */
+export function tribesman(scene, kind, opts = {}) { return person(scene, kind === 'old_woman' ? 'oldwoman' : kind, opts); }
+
 export const POSES = {
   stand: { shL: [0.05, 0, 0.17], shR: [0.05, 0, -0.17], elL: [-0.15, 0, 0], elR: [-0.15, 0, 0] },
   // sitting on the floor, legs crossed (Nalu sitting down in front of Kirito; the crowd)
