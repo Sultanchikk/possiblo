@@ -108,6 +108,10 @@ characters:      # drawn and rigged
 sets:            # built and lit
   - street_bluehour   # European street at blue hour, café, bikes (scenes/lib/set_bluehour.js)
   - kitchen           # scenes/study_kitchen.js
+  # film sets (bx-sets). Shared kit: scenes/lib/set_kit.js (lit person cards, top views, billboards, crossed cards, glows, dust, crisp look)
+  - arena_ring        # title-fight ring: white canvas, 4 white ropes, blue/red/white posts, steps, truss lamps, centre screen, bell (scenes/lib/set_arena.js arenaRing; test study_arena_ring)
+  - arena_corner      # Kirito's blue corner: stool, bucket, towel, steel steps with coins, Nana's spot on the step (set_arena.js arenaCorner; test study_arena_corner)
+  - arena_wide        # the bowl: 8,000 seats on 4 tiered banks, phones as cold dots, flashes, roof rig (set_arena.js arenaWide; test study_arena_wide)
 
 props: [bike]
 
