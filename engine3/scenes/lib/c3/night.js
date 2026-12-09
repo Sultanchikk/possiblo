@@ -5,7 +5,7 @@ export const DROP = [-19, 32.5, 32.8];       // the rail point where he goes ove
 export function night(E, opts = {}) {
   const { scene, SKY, G, INK, RAIN, GLOW, addHalos } = E;
   const M = Rig.mats(); M.lamp.uniforms.uEmitCol.value = K.hex('#fff1d0'); const R = Rig.rig(M, opts); if (opts.extra) opts.extra(M, R); K.flush(scene);
-  const sea = ocean(scene, { lit: '#15223a', mid: '#0f192b', shadow: '#070c17', foam: '#3a4a63', glint: '#ffe2a8', glintPos: [-20, 36, 30], amp: opts.amp ?? 0.32, under: '#2c5f78', ...(opts.sea || {}) });
+  const sea = ocean(scene, { lit: '#15223a', mid: '#0f192b', shadow: '#070c17', foam: '#3a4a63', glint: '#ffe2a8', glintPos: [-20, 36, 30], amp: opts.amp ?? 0.32, under: '#2c5f78', lod: true, ...(opts.sea || {}) });
   Object.assign(SKY, { top: K.hex('#05070d'), hor: K.hex('#161c2b'), cloud: K.hex('#121827'), cloudShd: K.hex('#06080e'), cover: 0.45, soft: 0.2, scale: 0.3, speed: 0.01, horSharp: 0.25,
     glowPos: new THREE.Vector3(0, 40, 0), glowCol: K.hex('#5f6f96'), glowA: 0.18, glowW: 60, under: false });
   G.uSunL.value.set(-0.3, 0.55, -0.75).normalize(); G.uSunI.value = 0.55; G.uAmb.value = 0.0;
