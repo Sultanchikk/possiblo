@@ -10,6 +10,7 @@
 // World: ring centre at the origin, canvas top at y = 0, arena floor at y = -1. Kirito's corner is (-x, +z), Dex's (+x, -z).
 import * as K from '/core/kit.js'; import { card, vgrad, rgrad } from '/scenes/lib/flat2d.js';
 import { person as litPerson, RIM, billboards, cross, glow, dust, crispLook, FONT, scaleHex } from '/scenes/lib/set_kit.js'; const { THREE } = K;
+import * as MT from '/scenes/lib/mat2d.js';
 
 export const RING = { RH: 2.8, AH: 3.25, FY: -1.0, ROPES: [0.38, 0.64, 0.9, 1.15], POST: 1.32, TRUSS: 6.2, STEP_R: 0.25, STEP_D: 0.28, STEP_W: 0.72 };
 const { RH, AH, FY, ROPES, POST, TRUSS } = RING;
@@ -46,6 +47,16 @@ function drawCanvas(g, W, H, m) {
   for (let i = 0; i < 40; i++) { const x = P((r() - 0.5) * 5), y = P((r() - 0.5) * 5), a = r() * 6.28; g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = 'rgba(150,140,150,0.16)'; g.beginPath(); g.ellipse(0, 0, 0.13 * m, 0.045 * m, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(0.17 * m, 0, 0.05 * m, 0.04 * m, 0, 0, 7); g.fill(); g.restore(); }
   for (let i = 0; i < 14; i++) { const x = P((r() - 0.5) * 4.4), y = P((r() - 0.5) * 4.4); g.fillStyle = 'rgba(150,145,165,0.18)'; g.beginPath(); g.ellipse(x, y, (0.08 + r() * 0.14) * m, (0.05 + r() * 0.1) * m, r() * 3, 0, 7); g.fill(); }
   for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) for (let i = 0; i < 160; i++) { const a = r() * 1.57, d = Math.pow(r(), 1.6) * 1.1 * m; g.fillStyle = `rgba(255,255,255,${0.35 + r() * 0.5})`; g.fillRect(P(sx * RH) - sx * Math.cos(a) * d, P(sy * RH) - sy * Math.sin(a) * d, 2 + r() * 5, 2 + r() * 5); }
+  // real canvas (STYLE.md maximum detail): weave, sweat blotches, rosin sole prints, black rubber scuffs, a taped repair, spill rings
+  { const cx0 = c0, cw0 = cw; g.save(); g.globalCompositeOperation = 'multiply'; MT.fabric(g, cx0, cx0, cw0, cw0, m, { col: '#ffffff', weave: 0.0045, seed: 33, stains: 0.9, dust: 0.6 }); g.restore();
+    for (let i = 0; i < 160; i++) { const a = r() * 6.28, d = Math.sqrt(r()) * 2.4; MT.shoePrint(g, P(Math.cos(a) * d), P(Math.sin(a) * d), m, r() * 6.28, { col: `rgba(255,255,255,${0.25 + r() * 0.3})`, seed: i, size: 0.24 }); }
+    for (let i = 0; i < 90; i++) { const a = r() * 6.28, d = Math.sqrt(r()) * 2.3; MT.shoePrint(g, P(Math.cos(a) * d), P(Math.sin(a) * d), m, r() * 6.28, { col: `rgba(70,64,80,${0.08 + r() * 0.12})`, seed: 500 + i, size: 0.25 }); }
+    MT.scuffs(g, cx0, cx0, cw0, cw0, m, { n: 260, seed: 41, black: 0.75 });
+    for (let i = 0; i < 26; i++) MT.blotch(g, P((r() - 0.5) * 4), P((r() - 0.5) * 4), (0.03 + r() * 0.07) * m, (0.02 + r() * 0.05) * m, '#9a9284', 0.14, 300 + i);   // sweat drips
+    MT.tape(g, P(1.1), P(-0.9), 0.5 * m, 0.05 * m, 0.4, { col: '#d9d6cc', sheen: 0.5, seed: 4 }); MT.tape(g, P(-1.6), P(1.3), 0.35 * m, 0.05 * m, -0.2, { col: '#d9d6cc', sheen: 0.5, seed: 5 });
+    for (const [sx, sy] of [[-1, 1], [1, -1]]) { g.strokeStyle = 'rgba(120,110,95,0.18)'; g.lineWidth = 0.006 * m; g.beginPath(); g.ellipse(P(sx * (RH - 0.4)), P(sy * (RH - 0.4)), 0.22 * m, 0.16 * m, 0.4, 0, 7); g.stroke(); MT.blotch(g, P(sx * (RH - 0.4)), P(sy * (RH - 0.4)), 0.2 * m, 0.14 * m, '#8a8478', 0.12, sx + 9); }
+    for (let i = 0; i < 40; i++) { const e = r() < 0.5 ? -1 : 1, along = (r() - 0.5) * 5.4, x = r() < 0.5 ? P(along) : P(e * (RH - 0.02 - r() * 0.25)), y = r() < 0.5 ? P(e * (RH - 0.02 - r() * 0.25)) : P(along);   // canvas creases near the edges
+      g.strokeStyle = `rgba(80,76,96,${0.1 + r() * 0.1})`; g.lineWidth = (0.004 + r() * 0.006) * m; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 0.3 * m, y + (r() - 0.5) * 0.3 * m); g.stroke(); } }
   // the top light: brightest in the middle, falling off to the ropes (cool in the shadow)
   g.fillStyle = rgrad(g, cx, cy, cw * 0.72, 'rgba(255,252,246,0.0)', 'rgba(70,72,110,0.38)'); g.fillRect(c0, c0, cw, cw);
   g.restore();
@@ -61,31 +72,45 @@ function drawSkirt(g, W, H, m, side) {
   g.fillStyle = COL.kirito; g.fillRect(0, 0.16 * m, W, 0.035 * m); g.fillStyle = COL.dex; g.fillRect(0, 0.21 * m, W, 0.035 * m);
   g.font = FONT(0.3 * m); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(240,238,246,0.92)'; g.fillText(side % 2 ? 'EIGHT THOUSAND' : 'TITLE NIGHT', W / 2, 0.52 * m);
   g.font = FONT(0.09 * m, 700); g.fillStyle = 'rgba(180,182,200,0.7)'; g.fillText('★  CHAMPIONSHIP  BOXING  ★', W / 2, 0.75 * m);
+  const rr = R(70 + side); for (let i = 0; i < 1800; i++) { g.fillStyle = 'rgba(7,7,11,0.8)'; g.fillRect(rr() * W, 0.35 * m + rr() * 0.5 * m, 1 + rr() * 3, 1); }   // cracked print
+  MT.scuffs(g, 0, H * 0.55, W, H * 0.45, m, { n: 70, seed: 80 + side, black: 0.85 }); MT.grime(g, 0, 0, W, H, m, { amt: 0.8, edge: 'bottom', col: '60,55,50', seed: side + 3, specks: 0.5 });
+  MT.tape(g, W * 0.31, H * 0.62, 0.22 * m, 0.05 * m, 0.1, { col: '#2a2a32', seed: side }); MT.tape(g, W * 0.72, H * 0.4, 0.16 * m, 0.05 * m, -0.2, { col: '#d9d6cc', seed: side + 4 });
 }
 
 /** a white rope seen from the side (flat = false: top light highlight, cool underside) or from above (flat = true) */
 function drawRope(g, W, H, flat) {
-  g.fillStyle = flat ? vgrad(g, 0, H, COL.ropeS, COL.ropeS) : vgrad(g, 0, H, '#ffffff', COL.ropeS); g.fillRect(0, 0, W, H);
-  if (flat) { g.fillStyle = 'rgba(255,255,255,0.95)'; g.fillRect(0, H * 0.25, W, H * 0.5); }
-  else { g.fillStyle = 'rgba(255,255,255,0.9)'; g.fillRect(0, H * 0.08, W, H * 0.22); g.fillStyle = 'rgba(40,40,70,0.35)'; g.fillRect(0, H * 0.72, W, H * 0.28); }
-  const r = R(W | 0); for (let x = 0; x < W; x += 6 + r() * 30) { g.fillStyle = 'rgba(120,115,130,0.18)'; g.fillRect(x, 0, 2, H); }            // sleeve creases and scuffs
+  MT.tube(g, W, H, { col: '#eeebe4', chips: 0, rust: 0, flat, seed: W | 0 });
+  const r = R(W | 0), m = W / 5.6;
+  for (let x = 0; x < W; x += 0.9 * m) { g.fillStyle = 'rgba(60,58,70,0.35)'; g.fillRect(x, 0, 2, H); g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillRect(x + 2, 0, 1, H); }   // vinyl sleeve seams
+  for (let i = 0; i < W / 40; i++) { const x = r() * W, w = (0.02 + r() * 0.12) * m; g.fillStyle = `rgba(110,100,95,${0.1 + r() * 0.2})`; g.fillRect(x, H * 0.4, w, H * 0.6); }   // sweat and rosin smudges where gloves and backs hit
+  for (let i = 0; i < W / 60; i++) { const x = r() * W; g.fillStyle = 'rgba(20,18,24,0.35)'; g.fillRect(x, H * (0.3 + r() * 0.4), (0.01 + r() * 0.03) * m, 1 + r() * 2); }
+  for (const u of [1 / 3, 2 / 3]) { const x = u * W, w = 0.07 * m; g.fillStyle = MT.rgba('#f8f6ef', 1); g.fillRect(x - w / 2, 0, w, H); g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = 1; for (let k = -w / 2; k < w / 2; k += 3) { g.beginPath(); g.moveTo(x + k, 0); g.lineTo(x + k + H * 0.5, H); g.stroke(); } }   // white athletic tape at the tie points
   g.fillStyle = 'rgba(10,10,14,0.85)'; g.fillRect(0, 0, H * 0.4, H); g.fillRect(W - H * 0.4, 0, H * 0.4, H);
 }
 
 /** corner post with its padded cover (front view; the card turns to the camera) */
 function drawPost(g, W, H, m, col) {
-  const X = W / 2, Y = y => H - (y - FY) * m;   // y in world metres
-  g.fillStyle = vgrad(g, 0, H, COL.steel, COL.steelD); g.fillRect(X - 0.035 * m, Y(POST + 0.02), 0.07 * m, Y(FY) - Y(POST + 0.02));   // steel post
-  g.fillStyle = 'rgba(255,255,255,0.6)'; g.fillRect(X - 0.025 * m, Y(POST), 0.012 * m, (POST - 0) * m);
-  const pw = 0.2 * m, top = Y(POST - 0.04), bot = Y(0.24);    // the pad: one long cushion over the turnbuckles
-  g.fillStyle = col; g.beginPath(); g.roundRect(X - pw / 2, top, pw, bot - top, pw * 0.35); g.fill();
-  g.save(); g.beginPath(); g.roundRect(X - pw / 2, top, pw, bot - top, pw * 0.35); g.clip();
-  g.fillStyle = 'rgba(255,255,255,0.55)'; g.fillRect(X - pw * 0.32, top, pw * 0.14, bot - top);                                                    // hard top light: specular strip down the cushion
+  const X = W / 2, Y = y => H - (y - FY) * m, r = R(col.length * 7 + (col.charCodeAt(1) | 0));
+  MT.steel(g, X - 0.035 * m, Y(POST + 0.02), 0.07 * m, Y(FY) - Y(POST + 0.02), m, { paint: '#3a3d46', wear: 0.9, rust: 0.7, seed: 5, brushed: 'v' });   // painted steel post, chipped, rust at the foot
+  for (const y of [-0.12, -0.55]) MT.bolt(g, X, Y(y), m, { size: 0.02, rust: 0.6 });
+  const pw = 0.2 * m, top = Y(POST - 0.04), bot = Y(0.24), path = () => { g.beginPath(); g.roundRect(X - pw / 2, top, pw, bot - top, pw * 0.35); };
+  path(); g.fillStyle = col; g.fill(); g.save(); path(); g.clip();
+  // vinyl: soft vertical folds, a specular strip from the hard top light, the far side in shade
+  for (let i = 0; i < 9; i++) { const x = X - pw / 2 + r() * pw, w = (0.01 + r() * 0.03) * m; g.fillStyle = `rgba(0,0,0,${0.08 + r() * 0.1})`; g.fillRect(x, top, w, bot - top); g.fillStyle = `rgba(255,255,255,${0.05 + r() * 0.08})`; g.fillRect(x + w, top, w * 0.5, bot - top); }
+  g.fillStyle = 'rgba(255,255,255,0.55)'; g.fillRect(X - pw * 0.32, top, pw * 0.12, bot - top);
   g.fillStyle = rgrad(g, X, top, pw * 0.9, 'rgba(255,255,255,0.55)', 'rgba(255,255,255,0)'); g.fillRect(X - pw, top, pw * 2, pw);
   g.fillStyle = vgrad(g, top, bot, 'rgba(0,0,0,0)', 'rgba(0,0,30,0.45)'); g.fillRect(X - pw, top, pw * 2, bot - top);
   g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(X + pw * 0.26, top, pw * 0.24, bot - top);
-  for (const y of ROPES) { const yy = Y(y); g.fillStyle = 'rgba(0,0,0,0.4)'; g.fillRect(X - pw / 2, yy - 0.012 * m, pw, 0.024 * m); g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 1.5; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(X - pw / 2, yy + 0.016 * m); g.lineTo(X + pw / 2, yy + 0.016 * m); g.stroke(); g.setLineDash([]); }
-  g.restore(); g.strokeStyle = 'rgba(0,0,0,0.7)'; g.lineWidth = 2; g.beginPath(); g.roundRect(X - pw / 2, top, pw, bot - top, pw * 0.35); g.stroke();
+  // printed star badge, worn; stitched seams down both sides; black velcro straps where the ropes tie in, the vinyl pinched around them
+  g.fillStyle = 'rgba(255,255,255,0.75)'; g.beginPath(); const sy = Y(1.0); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = (i % 2 ? 0.028 : 0.065) * m; g.lineTo(X + Math.cos(a) * q, sy + Math.sin(a) * q); } g.fill();
+  for (let i = 0; i < 120; i++) { g.fillStyle = MT.rgba(col, 1); g.fillRect(X - 0.06 * m + r() * 0.12 * m, sy - 0.06 * m + r() * 0.12 * m, 1 + r() * 3, 1); }
+  g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = Math.max(1, 0.002 * m); g.setLineDash([0.008 * m, 0.006 * m]); for (const dx of [-0.42, 0.42]) { g.beginPath(); g.moveTo(X + dx * pw, top + pw * 0.2); g.lineTo(X + dx * pw, bot - pw * 0.2); g.stroke(); } g.setLineDash([]);
+  for (const y of ROPES) { const yy = Y(y); g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(X - pw / 2, yy - 0.02 * m, pw, 0.04 * m); g.fillStyle = '#141418'; g.fillRect(X - pw / 2, yy - 0.014 * m, pw, 0.028 * m);
+    for (let k = 0; k < 40; k++) { g.fillStyle = 'rgba(90,90,100,0.5)'; g.fillRect(X - pw / 2 + r() * pw, yy - 0.012 * m + r() * 0.024 * m, 1, 1); }
+    g.fillStyle = 'rgba(255,255,255,0.25)'; g.fillRect(X - pw / 2, yy - 0.014 * m, pw, 1.5); g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(X - pw / 2, yy + 0.02 * m, pw, 0.006 * m); }
+  MT.scuffs(g, X - pw / 2, top, pw, bot - top, m, { n: 30, seed: 9, black: 0.5 }); MT.grime(g, X - pw / 2, top, pw, bot - top, m, { amt: 0.4, edge: 'bottom', seed: 3, specks: 1.5 });
+  MT.tape(g, X - pw * 0.2, Y(0.52), 0.07 * m, 0.035 * m, 0.25, { col: '#d9d6cc', seed: 2 });
+  g.restore(); g.strokeStyle = 'rgba(0,0,0,0.7)'; g.lineWidth = 2; path(); g.stroke();
 }
 
 /** steel diamond plate (treads of the ring steps): raised lozenges catching the top light, grime in the low spots */
@@ -96,8 +121,15 @@ function diamondPlate(g, x, y, w, h, m, seed, scuff = 1) {
     g.save(); g.translate(xx, yy); g.rotate(a); g.fillStyle = '#5f6470'; g.beginPath(); g.ellipse(0, 1, s * 0.34, s * 0.09, 0, 0, 7); g.fill(); g.fillStyle = '#d9dee8'; g.beginPath(); g.ellipse(0, -0.5, s * 0.3, s * 0.065, 0, 0, 7); g.fill(); g.restore(); }
   for (let i = 0; i < 40 * scuff; i++) { g.fillStyle = `rgba(40,38,50,${0.05 + r() * 0.12})`; g.beginPath(); g.ellipse(x + r() * w, y + r() * h, (0.02 + r() * 0.08) * m, (0.01 + r() * 0.03) * m, r() * 3, 0, 7); g.fill(); }
   for (let i = 0; i < 25 * scuff; i++) { g.strokeStyle = `rgba(255,255,255,${0.15 + r() * 0.3})`; g.lineWidth = 1; const x0 = x + r() * w, y0 = y + r() * h; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + (r() - 0.5) * 0.1 * m, y0 + (r() - 0.5) * 0.03 * m); g.stroke(); }
+  g.fillStyle = rgrad(g, x + w * 0.5, y + h * 0.55, w * 0.4, 'rgba(255,255,255,0.28)', 'rgba(255,255,255,0)'); g.fillRect(x, y, w, h);   // the worn shiny path down the middle
+  for (let i = 0; i < 5 * scuff; i++) MT.shoePrint(g, x + w * (0.25 + r() * 0.5), y + h * (0.3 + r() * 0.5), m, -1.57 + (r() - 0.5) * 0.6, { col: `rgba(250,250,245,${0.18 + r() * 0.2})`, seed: seed + i, size: 0.26 });   // rosin off the shoes
+  MT.grime(g, x, y, w, h, m, { amt: 0.7, edge: 'bottom', seed, specks: 2 }); MT.grime(g, x, y, w, h, m, { amt: 0.4, edge: 'left', seed: seed + 1, specks: 0 }); MT.grime(g, x, y, w, h, m, { amt: 0.4, edge: 'right', seed: seed + 2, specks: 0 });
+  for (let i = 0; i < 4; i++) MT.rustStreak(g, x + (r() < 0.5 ? 0.02 + r() * 0.05 : w / m - 0.07 + r() * 0.05) * m, y + r() * h * 0.8, 0.04 * m, m, seed + i, 0.6);
+  // anti-slip nosing: yellow and black hazard tape along the front edge, worn through in the middle
+  { const th = 0.035 * m; g.save(); g.beginPath(); g.rect(x, y, w, th); g.clip(); g.fillStyle = '#e8c21a'; g.fillRect(x, y, w, th); g.fillStyle = '#16161a'; for (let xx = x - th; xx < x + w; xx += th * 1.4) { g.beginPath(); g.moveTo(xx, y + th); g.lineTo(xx + th * 0.7, y + th); g.lineTo(xx + th * 1.4, y); g.lineTo(xx + th * 0.7, y); g.fill(); }
+    for (let i = 0; i < 300; i++) { g.fillStyle = 'rgba(150,155,165,0.9)'; g.fillRect(x + w * (0.3 + r() * 0.4), y + r() * th, 2 + r() * 5, 1 + r() * 2); } g.restore(); }
   g.restore(); g.strokeStyle = '#3d414c'; g.lineWidth = Math.max(2, 0.006 * m); g.strokeRect(x + 1, y + 1, w - 2, h - 2);
-  g.fillStyle = '#c8ccd6'; for (const [u, v] of [[0.04, 0.2], [0.96, 0.2], [0.04, 0.8], [0.96, 0.8]]) { g.beginPath(); g.arc(x + u * w, y + v * h, 0.008 * m, 0, 7); g.fill(); }   // bolts
+  for (const [u, v] of [[0.04, 0.25], [0.96, 0.25], [0.04, 0.8], [0.96, 0.8]]) MT.bolt(g, x + u * w, y + v * h, m, { size: 0.014, kind: 'screw', rust: 0.5, washer: false });
 }
 
 /** a coin lying flat (seen from above): worn silver-gold disc with a rim, a relief and a glint */
@@ -160,8 +192,21 @@ export function arena(E, o = {}) {
     g.strokeStyle = 'rgba(120,120,150,0.25)'; g.lineWidth = 2; for (let d = 4.7; d < 13; d += 0.9) { const p = d * W / 90; g.strokeRect(W / 2 - p, H / 2 - p, p * 2, p * 2); } },   // seat-row lines on the floor
     { pos: [0, FY, 0], rot: [-Math.PI / 2, 0, 0], ppm: 22 });
 
+  // ---- ringside floor: sealed concrete with seams, cable runs taped down with gaffer, spike tape, scuffs and spills (drawn only around the ring)
+  card(scene, 17, 17, (g, W, H) => { const m = W / 17, r = R(61), P = v => (v + 8.5) * m;
+    g.fillStyle = '#16171c'; g.fillRect(0, 0, W, H); MT.grime(g, 0, 0, W, H, m, { amt: 0.3, edge: 'top', col: '0,0,0', seed: 2, specks: 0.4 });
+    for (let i = 0; i < 9000; i++) { g.fillStyle = r() < 0.5 ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.25)'; g.fillRect(r() * W, r() * H, 1 + r() * 3, 1 + r() * 2); }
+    g.strokeStyle = 'rgba(0,0,0,0.55)'; g.lineWidth = 3; for (let v = -8.5; v < 8.5; v += 3) { g.beginPath(); g.moveTo(P(v), 0); g.lineTo(P(v), H); g.moveTo(0, P(v)); g.lineTo(W, P(v)); g.stroke(); }   // slab joints
+    for (let i = 0; i < 18; i++) MT.blotch(g, r() * W, r() * H, (0.2 + r() * 0.6) * m, (0.1 + r() * 0.3) * m, '#000000', 0.25, 100 + i);
+    MT.scuffs(g, 0, 0, W, H, m, { n: 260, seed: 7, black: 0.92 });
+    const run = (pts, w) => { MT.cable(g, pts.map(([x, z]) => [P(x), P(z)]), w * m, { seed: pts.length }); for (let k = 0; k < pts.length - 1; k++) { const [x0, z0] = pts[k], [x1, z1] = pts[k + 1], n = Math.floor(Math.hypot(x1 - x0, z1 - z0) / 1.2);
+      for (let q = 1; q <= n; q++) { const u = q / (n + 1); MT.tape(g, P(x0 + (x1 - x0) * u) - 0.09 * m, P(z0 + (z1 - z0) * u) - 0.025 * m, 0.18 * m, 0.05 * m, Math.atan2(z1 - z0, x1 - x0) + Math.PI / 2, { col: '#1d1d22', seed: q + k * 9 }); } } };
+    run([[-4.5, -1.2], [-3.4, -1.0], [-3.4, 3.5], [-0.8, 3.5]], 0.03); run([[-4.5, -0.9], [-3.55, -0.6], [-3.55, -3.5], [3.5, -3.5], [3.5, 0.5]], 0.025); run([[4.6, 2.2], [3.6, 2.2], [3.6, 3.6]], 0.03);
+    for (const [x, z] of [[-3.25, 3.25], [3.25, -3.25], [3.25, 3.25], [-3.25, -3.25]]) for (const [dx, dz] of [[1, 0], [0, 1]]) { g.fillStyle = '#e8c21a'; g.save(); g.translate(P(x), P(z)); g.rotate(dx ? 0 : Math.PI / 2); g.fillRect(-0.15 * m, -0.02 * m, 0.3 * m, 0.04 * m); g.restore(); }   // spike marks
+  }, { pos: [0, FY + 0.003, 0], rot: [-Math.PI / 2, 0, 0], ppm: 110 });
+
   // ---- the ring
-  const cvPPM = focus === 'wide' ? 220 : 380;
+  const cvPPM = focus === 'wide' ? 300 : 560;
   card(scene, 2 * AH, 2 * AH, (g, W, H) => drawCanvas(g, W, H, W / (2 * AH)), { pos: [0, 0, 0], rot: [-Math.PI / 2, 0, 0], ppm: cvPPM });
   SIDES.forEach((a, i) => { const grp = new THREE.Group(); grp.rotation.y = a; scene.add(grp);
     const sk = card(scene, 2 * AH, -FY, (g, W, H) => drawSkirt(g, W, H, W / (2 * AH), i), { pos: [0, FY / 2, AH], rot: [0, 0, 0], ppm: 160 }); grp.add(sk);
@@ -181,13 +226,21 @@ export function arena(E, o = {}) {
       const tp = hi && k === 1 ? 3200 : hi ? 1400 : 500;
       treads.push(card(scene, SW, SD, (g, W, H) => diamondPlate(g, 0, 0, W, H, W / SW, 70 + k + sx * 3, 1), { pos: [0, y, z], rot: [-Math.PI / 2, 0, 0], ppm: tp }));
       grp.add(treads[k - 1]);
-      grp.add(card(scene, SW, SR, (g, W, H) => { g.fillStyle = vgrad(g, 0, H, '#8b909c', '#3c404a'); g.fillRect(0, 0, W, H); g.fillStyle = '#c9ced8'; g.fillRect(0, 0, W, H * 0.07); g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(0, H * 0.07, W, H * 0.05); }, { pos: [0, y + SR / 2, z - SD / 2], ppm: 500 })); }
+      grp.add(card(scene, SW, SR, (g, W, H) => { const m = W / SW; MT.steel(g, 0, 0, W, H, m, { base: '#8e939e', brushed: 'h', wear: 0.9, rust: 0.6, seed: 20 + k, dents: 1.2 });
+        MT.scuffs(g, 0, H * 0.3, W, H * 0.7, m, { n: 26, seed: k, black: 0.85 }); g.fillStyle = vgrad(g, 0, H * 0.1, '#e9ecf2', '#6a6f7a'); g.fillRect(0, 0, W, H * 0.09);   // kick marks; the bent nosing lip
+        for (const u of [0.06, 0.5, 0.94]) MT.bolt(g, u * W, H * 0.3, m, { size: 0.016, rust: 0.4 }); if (k === 2) { g.font = FONT(0.05 * m, 800); g.fillStyle = 'rgba(240,240,245,0.55)'; g.textAlign = 'center'; g.fillText(sx < 0 ? 'BLUE CORNER' : 'RED CORNER', W / 2, H * 0.78); } },
+        { pos: [0, y + SR / 2, z - SD / 2], ppm: hi ? 1400 : 500 })); }
     for (const s of [-1, 1]) {   // side stringers (stair profile) and the steel handrails
-      grp.add(card(scene, SD * 3 + 0.04, SR * 4, (g, W, H) => { const m = W / (SD * 3 + 0.04); g.fillStyle = vgrad(g, 0, H, '#7e8390', '#2a2d35'); g.beginPath(); g.moveTo(0, 0); g.lineTo(0.04 * m, 0);
-        for (let k = 1; k <= 3; k++) { g.lineTo((0.04 + SD * (k - 1)) * m, (SR * k) * m); g.lineTo((0.04 + SD * k) * m, (SR * k) * m); } g.lineTo(W, H); g.lineTo(0, H); g.closePath(); g.fill();
-        g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, 2); for (let k = 1; k <= 3; k++) { g.lineTo((0.04 + SD * (k - 1)) * m, (SR * k) * m + 2); g.lineTo((0.04 + SD * k) * m, (SR * k) * m + 2); } g.stroke(); },
-        { pos: [s * SW / 2, -SR * 2, (SD * 3 + 0.04) / 2 - 0.04], rot: [0, -Math.PI / 2, 0], ppm: 400 }));
-      const tube = (g, W, H, flat) => { g.fillStyle = vgrad(g, 0, H, '#f4f6fa', '#4c505c'); g.fillRect(0, 0, W, H); if (flat) { g.fillStyle = 'rgba(255,255,255,0.8)'; g.fillRect(0, H * 0.3, W, H * 0.3); } };
+      grp.add(card(scene, SD * 3 + 0.04, SR * 4, (g, W, H) => { const m = W / (SD * 3 + 0.04), prof = [[0, 0], [0.04 * m, 0]];
+        for (let k = 1; k <= 3; k++) { prof.push([(0.04 + SD * (k - 1)) * m, (SR * k) * m], [(0.04 + SD * k) * m, (SR * k) * m]); }
+        g.save(); g.beginPath(); prof.forEach(([a, b], i) => i ? g.lineTo(a, b) : g.moveTo(a, b)); g.lineTo(W, H); g.lineTo(0, H); g.closePath(); g.clip();
+        MT.steel(g, 0, 0, W, H, m, { paint: '#2e3038', wear: 1, rust: 0.8, seed: 40 + s, dents: 0.8 });   // powder-coated stringer plate, chipped, rusting from the floor up
+        MT.weld(g, prof.slice(1).map(([a, b]) => [a + 0.012 * m, b + 0.012 * m]), m, { w: 0.007, seed: 3 + s });   // weld seam under each tread
+        for (let k = 1; k <= 3; k++) for (const u of [0.25, 0.75]) MT.bolt(g, (0.04 + SD * (k - 1 + u)) * m, (SR * k + 0.05) * m, m, { size: 0.018, rust: 0.5 });
+        MT.tape(g, W * 0.55, H * 0.72, 0.12 * m, 0.04 * m, -0.1, { col: '#e8c21a', seed: 7 }); g.restore();
+        g.strokeStyle = 'rgba(255,255,255,0.55)'; g.lineWidth = 3; g.beginPath(); prof.forEach(([a, b], i) => i ? g.lineTo(a, b + 2) : g.moveTo(a, b + 2)); g.stroke(); },
+        { pos: [s * SW / 2, -SR * 2, (SD * 3 + 0.04) / 2 - 0.04], rot: [0, -Math.PI / 2, 0], ppm: hi ? 1200 : 400 }));
+      const tube = (g, W, H, flat) => MT.tube(g, W, H, { col: '#c3c8d2', chips: 0.6, rust: 0.35, tapes: [[0.42, 0.47, '#1c1c22'], [0.9, 0.93, '#e8c21a']], seed: (W | 0) + s, flat });
       grp.add(cross(scene, [s * (SW / 2 + 0.02), -SR * 3 - 0.25 + 0.95, SD * 3], [s * (SW / 2 + 0.02), 0.85, 0.02], 0.035, tube, { ppm: 300 }));
       grp.add(cross(scene, [s * (SW / 2 + 0.02), FY, SD * 3], [s * (SW / 2 + 0.02), -SR * 3 - 0.25 + 0.95, SD * 3], 0.035, tube, { ppm: 300 }));
       grp.add(cross(scene, [s * (SW / 2 + 0.02), 0, 0.02], [s * (SW / 2 + 0.02), 0.85, 0.02], 0.035, tube, { ppm: 300 })); }
@@ -203,17 +256,28 @@ export function arena(E, o = {}) {
 
   // ---- Kirito's corner dressing: stool, bucket, towel on the top rope, water bottle; Dex's rosin box on the floor
   const kc = CORNER.kirito, prop = (w, h, pos, fn, ppm = 600) => bb.add(card(scene, w, h, (g, W, H) => fn(g, W, H, W / w), { pos: [pos[0], pos[1] + h / 2, pos[2]], ppm }));
-  const stool = prop(0.5, 0.62, [kc[0] + 0.42, 0, kc[1] - 0.42], (g, W, H, m) => {   // corner stool: wooden seat, steel legs, rubber feet, scuffed
-    g.strokeStyle = '#7d828f'; g.lineWidth = 0.03 * m; g.lineCap = 'round'; for (const [a, b] of [[0.1, 0.06], [0.4, 0.44], [0.17, 0.12], [0.33, 0.38]]) { g.beginPath(); g.moveTo(a * m, 0.1 * m); g.lineTo(b * m, H - 0.02 * m); g.stroke(); }
-    g.strokeStyle = '#b9bfcc'; g.lineWidth = 0.012 * m; g.beginPath(); g.moveTo(0.12 * m, 0.1 * m); g.lineTo(0.08 * m, H - 0.05 * m); g.moveTo(0.38 * m, 0.1 * m); g.lineTo(0.42 * m, H - 0.05 * m); g.stroke();
-    g.strokeStyle = '#6a6f7c'; g.lineWidth = 0.02 * m; g.beginPath(); g.moveTo(0.08 * m, 0.38 * m); g.lineTo(0.42 * m, 0.38 * m); g.stroke();
-    g.fillStyle = '#5a3a24'; g.beginPath(); g.roundRect(0.02 * m, 0.04 * m, 0.46 * m, 0.08 * m, 0.02 * m); g.fill(); g.fillStyle = '#9a6a42'; g.fillRect(0.04 * m, 0.04 * m, 0.42 * m, 0.025 * m);
-    g.fillStyle = '#ffffff'; g.globalAlpha = 0.75; g.fillRect(0.06 * m, 0.045 * m, 0.25 * m, 0.008 * m); g.globalAlpha = 1; g.fillStyle = '#16161c'; for (const x of [0.06, 0.44]) g.fillRect(x * m - 0.025 * m, H - 0.03 * m, 0.05 * m, 0.03 * m); });
+  const stool = prop(0.5, 0.62, [kc[0] + 0.42, 0, kc[1] - 0.42], (g, W, H, m) => {   // corner stool: worn oak seat, steel tube legs welded to a ring, rubber feet, scuffs
+    const leg = (a, b) => { g.save(); const L = Math.hypot(b[0] - a[0], b[1] - a[1]); g.translate(a[0], a[1]); g.rotate(Math.atan2(b[1] - a[1], b[0] - a[0])); const c = new OffscreenCanvas(Math.max(2, L | 0), Math.max(2, 0.026 * m | 0)); MT.tube(c.getContext('2d'), c.width, c.height, { col: '#9ea4b0', chips: 0.8, rust: 0.5, seed: (a[0] | 0) }); g.drawImage(c, 0, -c.height / 2); g.restore(); };
+    for (const [a, b] of [[[0.17, 0.12], [0.12, 0.6]], [[0.33, 0.12], [0.38, 0.6]], [[0.1, 0.12], [0.05, 0.6]], [[0.4, 0.12], [0.45, 0.6]]]) leg([a[0] * m, a[1] * m], [b[0] * m, b[1] * m]);
+    leg([0.07 * m, 0.4 * m], [0.43 * m, 0.4 * m]); MT.weld(g, [[0.08 * m, 0.39 * m], [0.1 * m, 0.41 * m]], m, { w: 0.006 }); MT.weld(g, [[0.4 * m, 0.39 * m], [0.42 * m, 0.41 * m]], m, { w: 0.006 });
+    for (const x of [0.06, 0.12, 0.38, 0.45]) { g.fillStyle = '#121214'; g.beginPath(); g.roundRect(x * m - 0.022 * m, H - 0.035 * m, 0.044 * m, 0.035 * m, 0.008 * m); g.fill(); g.fillStyle = 'rgba(255,255,255,0.2)'; g.fillRect(x * m - 0.018 * m, H - 0.033 * m, 0.03 * m, 2); }
+    g.save(); g.beginPath(); g.roundRect(0.02 * m, 0.04 * m, 0.46 * m, 0.085 * m, 0.02 * m); g.clip(); MT.wood(g, 0.02 * m, 0.04 * m, 0.46 * m, 0.085 * m, m, { col: '#7a4e2c', seed: 14, worn: 0.8 }); g.restore();
+    g.strokeStyle = 'rgba(30,15,5,0.8)'; g.lineWidth = 2; g.beginPath(); g.roundRect(0.02 * m, 0.04 * m, 0.46 * m, 0.085 * m, 0.02 * m); g.stroke();
+    g.fillStyle = 'rgba(255,236,200,0.55)'; g.fillRect(0.05 * m, 0.045 * m, 0.3 * m, 0.006 * m); MT.bolt(g, 0.1 * m, 0.1 * m, m, { size: 0.01, kind: 'screw', washer: false }); MT.bolt(g, 0.4 * m, 0.1 * m, m, { size: 0.01, kind: 'screw', washer: false }); }, 1200);
   stool.visible = o.stool !== false;
-  prop(0.36, 0.4, [kc[0] - 0.22, 0, kc[1] + 0.2], (g, W, H, m) => {   // spit bucket (white plastic, a sponge on the rim) on the apron outside the ropes
-    g.fillStyle = vgrad(g, 0, H, '#f6f6fa', '#8f93a3'); g.beginPath(); g.moveTo(0.03 * m, 0.08 * m); g.lineTo(0.33 * m, 0.08 * m); g.lineTo(0.3 * m, H - 0.01 * m); g.lineTo(0.06 * m, H - 0.01 * m); g.closePath(); g.fill();
-    g.fillStyle = 'rgba(255,255,255,0.9)'; g.fillRect(0.06 * m, 0.1 * m, 0.035 * m, H - 0.14 * m); g.fillStyle = '#d8d9e2'; g.beginPath(); g.ellipse(W / 2, 0.08 * m, 0.155 * m, 0.035 * m, 0, 0, 7); g.fill(); g.fillStyle = '#2a2a35'; g.beginPath(); g.ellipse(W / 2, 0.085 * m, 0.13 * m, 0.022 * m, 0, 0, 7); g.fill();
-    g.fillStyle = '#e8c84a'; g.beginPath(); g.roundRect(0.2 * m, 0.03 * m, 0.11 * m, 0.07 * m, 0.02 * m); g.fill(); g.strokeStyle = '#6a6e7c'; g.lineWidth = 0.008 * m; g.beginPath(); g.arc(W / 2, 0.12 * m, 0.16 * m, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); });
+  prop(0.36, 0.42, [kc[0] - 0.22, 0, kc[1] + 0.2], (g, W, H, m) => {   // spit bucket: scuffed white plastic, a strip of tape with a marker 'K', a funnel, a yellow sponge, water inside
+    const body = () => { g.beginPath(); g.moveTo(0.03 * m, 0.1 * m); g.lineTo(0.33 * m, 0.1 * m); g.lineTo(0.3 * m, H - 0.01 * m); g.lineTo(0.06 * m, H - 0.01 * m); g.closePath(); };
+    body(); g.fillStyle = 'linear'; g.fillStyle = vgrad(g, 0.1 * m, H, '#f4f4f8', '#9a9eac'); g.fill(); g.save(); body(); g.clip();
+    const hg = g.createLinearGradient(0.03 * m, 0, 0.33 * m, 0); hg.addColorStop(0, 'rgba(0,0,0,0.25)'); hg.addColorStop(0.25, 'rgba(255,255,255,0.5)'); hg.addColorStop(0.45, 'rgba(255,255,255,0)'); hg.addColorStop(1, 'rgba(0,0,20,0.35)'); g.fillStyle = hg; g.fillRect(0, 0, W, H);
+    for (const y of [0.16, 0.3]) { g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(0, y * m, W, 0.008 * m); g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillRect(0, y * m + 0.008 * m, W, 0.003 * m); }   // moulded ribs
+    MT.scuffs(g, 0, 0.1 * m, W, H, m, { n: 40, seed: 3, black: 0.7 }); MT.grime(g, 0, 0, W, H, m, { amt: 0.7, edge: 'bottom', seed: 5, specks: 2 });
+    MT.tape(g, 0.1 * m, 0.19 * m, 0.13 * m, 0.045 * m, -0.05, { col: '#ece6d2', seed: 3 }); g.font = `800 ${0.035 * m}px "Liberation Sans", sans-serif`; g.fillStyle = '#1f4fd1'; g.fillText('K', 0.15 * m, 0.225 * m); g.restore();
+    g.strokeStyle = 'rgba(30,30,40,0.6)'; g.lineWidth = 2; body(); g.stroke();
+    g.fillStyle = '#d8d9e2'; g.beginPath(); g.ellipse(W / 2, 0.1 * m, 0.155 * m, 0.035 * m, 0, 0, 7); g.fill(); g.fillStyle = vgrad(g, 0.075 * m, 0.125 * m, '#3a4a5c', '#1a2230'); g.beginPath(); g.ellipse(W / 2, 0.102 * m, 0.13 * m, 0.026 * m, 0, 0, 7); g.fill();
+    g.fillStyle = 'rgba(200,230,255,0.6)'; g.beginPath(); g.ellipse(W * 0.42, 0.098 * m, 0.05 * m, 0.006 * m, 0, 0, 7); g.fill();   // water glint
+    g.fillStyle = '#e8c84a'; g.beginPath(); g.roundRect(0.2 * m, 0.045 * m, 0.11 * m, 0.065 * m, 0.02 * m); g.fill(); const rs = R(17); for (let i = 0; i < 120; i++) { g.fillStyle = rs() < 0.5 ? 'rgba(150,110,20,0.6)' : 'rgba(255,240,170,0.6)'; g.fillRect(0.2 * m + rs() * 0.11 * m, 0.045 * m + rs() * 0.065 * m, 2, 2); }
+    g.strokeStyle = '#6a6e7c'; g.lineWidth = 0.008 * m; g.beginPath(); g.arc(W / 2, 0.13 * m, 0.16 * m, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); g.strokeStyle = 'rgba(255,255,255,0.6)'; g.lineWidth = 0.002 * m; g.stroke();
+    g.fillStyle = '#2a2a33'; g.beginPath(); g.roundRect(W / 2 - 0.04 * m, -0.0 * m + 0.006 * m, 0.08 * m, 0.03 * m, 0.01 * m); g.fill(); }, 1000);
   prop(0.1, 0.26, [kc[0] - 0.12, 0, kc[1] + 0.36], (g, W, H, m) => { g.fillStyle = 'rgba(170,205,245,1)'; g.beginPath(); g.roundRect(0.01 * m, 0.06 * m, 0.08 * m, 0.2 * m, 0.02 * m); g.fill(); g.fillStyle = '#ffffff'; g.fillRect(0.02 * m, 0.08 * m, 0.015 * m, 0.16 * m); g.fillStyle = '#1f4fd1'; g.fillRect(0.025 * m, 0.0, 0.05 * m, 0.065 * m); g.fillStyle = '#e8eef8'; g.fillRect(0.01 * m, 0.14 * m, 0.08 * m, 0.04 * m); });
   card(scene, 0.4, 0.5, (g, W, H) => { const m = W / 0.4, r = R(12);   // terry towel thrown over the top rope (fixed along the rope, not turned to camera)
     const edge = (x0, x1) => { g.beginPath(); g.moveTo(0.04 * m, 0.05 * m); g.bezierCurveTo(0.03 * m, 0.2 * m, 0.02 * m, 0.35 * m, x0 * m, H - 0.01 * m); g.quadraticCurveTo(0.12 * m, H - 0.05 * m, 0.2 * m, H - 0.02 * m); g.quadraticCurveTo(0.29 * m, H - 0.06 * m, x1 * m, H - 0.03 * m); g.bezierCurveTo(0.37 * m, 0.35 * m, 0.36 * m, 0.2 * m, 0.36 * m, 0.05 * m); g.closePath(); };
@@ -284,19 +348,39 @@ export function arena(E, o = {}) {
   const ROOF = 24;
   card(scene, 90, 90, (g, W, H) => { const m = W / 90; g.fillStyle = '#030305'; g.fillRect(0, 0, W, H); g.strokeStyle = 'rgba(80,80,100,0.4)'; g.lineWidth = 3; for (let x = 0; x < 90; x += 6) { g.beginPath(); g.moveTo(x * m, 0); g.lineTo(x * m, H); g.stroke(); }
     g.lineWidth = 1.5; for (let x = 0; x < 90; x += 6) for (let y = 0; y < 90; y += 3) { g.beginPath(); g.moveTo(x * m, y * m); g.lineTo((x + 6) * m, (y + 3) * m); g.stroke(); } }, { pos: [0, ROOF, 0], rot: [Math.PI / 2, 0, 0], ppm: 12 });
-  const truss = (g, W, H, flat) => { g.fillStyle = '#16161c'; g.fillRect(0, 0, W, H); g.strokeStyle = '#8a8e9c'; g.lineWidth = Math.max(2, H * 0.08); g.strokeRect(0, H * 0.05, W, H * 0.9); g.lineWidth = Math.max(1.5, H * 0.05); g.beginPath();
-    for (let x = 0; x < W; x += H) { g.moveTo(x, H * 0.05); g.lineTo(x + H / 2, H * 0.95); g.lineTo(x + H, H * 0.05); } g.stroke(); g.fillStyle = 'rgba(255,255,255,0.4)'; g.fillRect(0, H * 0.05, W, H * 0.05); };
+  // box truss (aluminium, 30 cm): two chords per face, welded zigzag braces, conical couplers with pins every 2 m, safety cables, labels, gaffer tape
+  const truss = (g, W, H, flat) => { const m = H / 0.3, r = R(W | 0), ch = 0.05 * m;
+    const tubeAt = (x0, y0, x1, y1, d, col = '#c9ced6') => { const L = Math.hypot(x1 - x0, y1 - y0); if (L < 2) return; g.save(); g.translate(x0, y0); g.rotate(Math.atan2(y1 - y0, x1 - x0));
+      g.fillStyle = vgrad(g, -d / 2, d / 2, '#f4f6fa', '#3e424c'); g.fillRect(0, -d / 2, L, d); g.fillStyle = 'rgba(255,255,255,0.8)'; g.fillRect(0, -d * 0.32, L, Math.max(1, d * 0.12)); g.restore(); };
+    for (let x = 0; x < W; x += 0.25 * m) { tubeAt(x, ch * 0.8, x + 0.125 * m, H - ch * 0.8, 0.018 * m); tubeAt(x + 0.125 * m, H - ch * 0.8, x + 0.25 * m, ch * 0.8, 0.018 * m);
+      for (const y of [ch * 0.9, H - ch * 0.9]) { g.fillStyle = 'rgba(70,74,86,0.9)'; g.beginPath(); g.arc(x, y, 0.012 * m, 0, 7); g.fill(); } }   // weld nodes
+    for (const y of [ch / 2, H - ch / 2]) { tubeAt(0, y, W, y, ch); }
+    for (let x = 0; x < W; x += 1 / 3 * W) { for (const y of [ch / 2, H - ch / 2]) { g.fillStyle = vgrad(g, y - ch * 0.8, y + ch * 0.8, '#e8ebf0', '#50545e'); g.beginPath(); g.moveTo(x - 0.06 * m, y - ch * 0.5); g.lineTo(x - 0.02 * m, y - ch * 0.8); g.lineTo(x + 0.02 * m, y - ch * 0.8); g.lineTo(x + 0.06 * m, y - ch * 0.5); g.lineTo(x + 0.06 * m, y + ch * 0.5); g.lineTo(x + 0.02 * m, y + ch * 0.8); g.lineTo(x - 0.02 * m, y + ch * 0.8); g.lineTo(x - 0.06 * m, y + ch * 0.5); g.closePath(); g.fill();
+        g.fillStyle = '#2a2c32'; g.beginPath(); g.arc(x, y, ch * 0.18, 0, 7); g.fill(); g.strokeStyle = '#c81e2a'; g.lineWidth = Math.max(1, 0.004 * m); g.beginPath(); g.arc(x + 0.03 * m, y + ch * 0.6, ch * 0.3, 0, 4); g.stroke(); }   // couplers, pins, red R-clips
+      g.fillStyle = '#f2f2f2'; g.fillRect(x + 0.12 * m, H * 0.42, 0.08 * m, 0.035 * m); g.fillStyle = '#c81e2a'; g.fillRect(x + 0.12 * m, H * 0.42, 0.08 * m, 0.008 * m);   // load label
+      MT.tape(g, x + 0.45 * m, ch * 0.05, 0.06 * m, ch * 0.9, 0, { col: '#18181c', seed: x | 0 }); }
+    for (let i = 0; i < W / (1.7 * m); i++) { const x = r() * W; g.strokeStyle = 'rgba(200,205,215,0.85)'; g.lineWidth = Math.max(1, 0.003 * m); g.beginPath(); g.moveTo(x, ch); g.bezierCurveTo(x - 0.06 * m, H * 0.6, x + 0.08 * m, H * 0.9, x + 0.03 * m, H - ch); g.stroke(); }   // steel safety cables
+    MT.scratches(g, 0, 0, W, H, m, { n: W / 6, seed: 3, ang: 0, len: 0.08, a: 0.5 });
+    if (flat) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(0,0,0,0.2)'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; } };
   const TS = 3.7;
-  for (const [a, b] of [[[-TS, TS], [TS, TS]], [[TS, TS], [TS, -TS]], [[TS, -TS], [-TS, -TS]], [[-TS, -TS], [-TS, TS]], [[-TS, 0], [TS, 0]], [[0, -TS], [0, TS]]]) cross(scene, [a[0], TRUSS, a[1]], [b[0], TRUSS, b[1]], 0.3, truss, { ppm: 120 });
-  for (const [x, z] of [[-TS, TS], [TS, TS], [TS, -TS], [-TS, -TS]]) cross(scene, [x, TRUSS, z], [x, ROOF, z], 0.04, (g, W, H) => { g.fillStyle = '#5a5e6a'; g.fillRect(0, 0, W, H); }, { ppm: 60 });   // hoist chains
+  for (const [a, b] of [[[-TS, TS], [TS, TS]], [[TS, TS], [TS, -TS]], [[TS, -TS], [-TS, -TS]], [[-TS, -TS], [-TS, TS]], [[-TS, 0], [TS, 0]], [[0, -TS], [0, TS]]]) cross(scene, [a[0], TRUSS, a[1]], [b[0], TRUSS, b[1]], 0.3, truss, { ppm: 260 });
+  for (const [x, z] of [[-TS, TS], [TS, TS], [TS, -TS], [-TS, -TS]]) cross(scene, [x, TRUSS, z], [x, ROOF, z], 0.06, (g, W, H) => { const L = H * 0.9; for (let u = 0, k = 0; u < W; u += L, k++) { g.strokeStyle = '#7a7e8a'; g.lineWidth = Math.max(2, H * 0.18); g.beginPath(); k % 2 ? g.ellipse(u + L * 0.7, H / 2, L * 0.7, H * 0.12, 0, 0, 7) : g.ellipse(u + L * 0.7, H / 2, L * 0.7, H * 0.35, 0, 0, 7); g.stroke(); g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 1; g.stroke(); } }, { ppm: 160 });   // hoist chains: links
   // lamps: 5 per truss side + 4 on the cross, each a black can with a white-hot lens facing down, and a glow
   const lamps = [];
   for (let i = 0; i < 5; i++) { const u = -TS + 0.6 + i * (2 * TS - 1.2) / 4; for (const [x, z] of [[u, TS], [u, -TS], [TS, u], [-TS, u]]) lamps.push([x * 0.92, z * 0.92]); }
   for (const [x, z] of [[-1.6, 0], [1.6, 0], [0, -1.6], [0, 1.6]]) lamps.push([x, z]);
   const lampGlows = [];
   for (const [x, z] of lamps) { const ly = TRUSS - 0.45;
-    bb.add(card(scene, 0.32, 0.4, (g, W, H) => { const m = W / 0.32; g.fillStyle = '#121216'; g.beginPath(); g.moveTo(0.05 * m, 0.04 * m); g.lineTo(0.27 * m, 0.04 * m); g.lineTo(0.3 * m, H); g.lineTo(0.02 * m, H); g.closePath(); g.fill(); g.fillStyle = 'rgba(255,255,255,0.25)'; g.fillRect(0.06 * m, 0.06 * m, 0.02 * m, H - 0.08 * m);
-      g.strokeStyle = '#2a2a32'; g.lineWidth = 0.02 * m; g.beginPath(); g.arc(W / 2, 0.08 * m, 0.14 * m, Math.PI, 0); g.stroke(); g.fillStyle = '#fffaf0'; g.fillRect(0.03 * m, H - 0.025 * m, 0.26 * m, 0.025 * m); }, { pos: [x, ly + 0.2, z], ppm: 300 }));
+    bb.add(card(scene, 0.36, 0.46, (g, W, H) => { const m = W / 0.36, r = R((x * 10 + z) | 0);   // a PAR/profile fixture: C-clamp on the truss, yoke, finned can, safety cable, barn doors, gaffer label
+      g.fillStyle = '#26272d'; g.fillRect(0.15 * m, 0, 0.06 * m, 0.05 * m); MT.bolt(g, 0.18 * m, 0.03 * m, m, { size: 0.02, washer: false });
+      g.strokeStyle = '#3a3c44'; g.lineWidth = 0.018 * m; g.beginPath(); g.moveTo(0.04 * m, 0.24 * m); g.lineTo(0.04 * m, 0.06 * m); g.lineTo(0.32 * m, 0.06 * m); g.lineTo(0.32 * m, 0.24 * m); g.stroke(); g.strokeStyle = 'rgba(255,255,255,0.3)'; g.lineWidth = 2; g.stroke();
+      g.fillStyle = vgrad(g, 0.08 * m, H, '#2c2d34', '#0c0c10'); g.beginPath(); g.moveTo(0.07 * m, 0.1 * m); g.lineTo(0.29 * m, 0.1 * m); g.lineTo(0.31 * m, H - 0.06 * m); g.lineTo(0.05 * m, H - 0.06 * m); g.closePath(); g.fill();
+      for (let k = 0; k < 7; k++) { const y = (0.13 + k * 0.03) * m; g.fillStyle = 'rgba(255,255,255,0.16)'; g.fillRect(0.075 * m, y, 0.21 * m, 0.006 * m); g.fillStyle = 'rgba(0,0,0,0.5)'; g.fillRect(0.075 * m, y + 0.006 * m, 0.21 * m, 0.006 * m); }   // cooling fins
+      g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(0.08 * m, 0.1 * m, 0.012 * m, H - 0.18 * m); MT.scratches(g, 0.06 * m, 0.1 * m, 0.24 * m, H - 0.16 * m, m, { n: 12, seed: 4, len: 0.03, a: 0.6 });
+      MT.tape(g, 0.12 * m, 0.33 * m, 0.1 * m, 0.03 * m, 0, { col: '#e9e6dc', seed: 2 }); g.fillStyle = '#222'; g.font = `700 ${0.018 * m}px sans-serif`; g.fillText('#' + (10 + ((x * 3 + z * 7) & 31)), 0.135 * m, 0.352 * m);
+      for (const sd of [-1, 1]) { g.fillStyle = '#18181c'; g.beginPath(); g.moveTo(W / 2 + sd * 0.13 * m, H - 0.06 * m); g.lineTo(W / 2 + sd * 0.17 * m, H - 0.01 * m); g.lineTo(W / 2 + sd * 0.15 * m, H - 0.005 * m); g.lineTo(W / 2 + sd * 0.12 * m, H - 0.055 * m); g.fill(); }   // barn doors
+      g.strokeStyle = 'rgba(210,215,225,0.8)'; g.lineWidth = Math.max(1, 0.003 * m); g.beginPath(); g.moveTo(0.3 * m, 0.08 * m); g.bezierCurveTo(0.36 * m, 0.0, 0.34 * m, 0.2 * m, 0.3 * m, 0.22 * m); g.stroke();   // safety cable
+      g.fillStyle = '#fffaf0'; g.fillRect(0.06 * m, H - 0.07 * m, 0.24 * m, 0.02 * m); }, { pos: [x, ly + 0.23, z], ppm: 420 }));
     card(scene, 0.28, 0.28, (g, W, H) => { g.fillStyle = '#fffdf6'; g.beginPath(); g.arc(W / 2, H / 2, W / 2 - 1, 0, 7); g.fill(); g.fillStyle = '#ffffff'; g.beginPath(); g.arc(W / 2, H / 2, W * 0.3, 0, 7); g.fill(); g.strokeStyle = 'rgba(200,190,170,0.9)'; g.lineWidth = 2; for (let k = 1; k < 4; k++) { g.beginPath(); g.arc(W / 2, H / 2, W * 0.12 * k, 0, 7); g.stroke(); } }, { pos: [x, ly - 0.001, z], rot: [Math.PI / 2, 0, 0], ppm: 300 });
     lampGlows.push(glow(E, [x, ly - 0.08, z], 1.1, { core: 1, opacity: 0.55, rays: true })); }
   E.addBeams(lamps.filter((_, i) => i % 2 === 0).map(([x, z]) => ({ from: [x, TRUSS - 0.5, z], to: [x * 0.5, -0.3, z * 0.5], r0: 0.14, r1: 1.4 })), { col: '#fff6ea', intensity: 0.035 });

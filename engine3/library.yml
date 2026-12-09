@@ -112,6 +112,9 @@ sets:            # built and lit
   - arena_ring        # title-fight ring: white canvas, 4 white ropes, blue/red/white posts, steps, truss lamps, centre screen, bell (scenes/lib/set_arena.js arenaRing; test study_arena_ring)
   - arena_corner      # Kirito's blue corner: stool, bucket, towel, steel steps with coins, Nana's spot on the step (set_arena.js arenaCorner; test study_arena_corner)
   - arena_wide        # the bowl: 8,000 seats on 4 tiered banks, phones as cold dots, flashes, roof rig (set_arena.js arenaWide; test study_arena_wide)
+  - doctor_office     # eye-clinic exam room: lightbox Snellen chart, plant, red extinguisher, window + blinds, desk, calendar, doorway to a bright corridor; saturate() per part (scenes/lib/set_doctor_office.js; test study_doctor_office)
+  - gym_nana          # Nana's old gym above a laundromat: low ring with taped ropes, heavy bag on a chain, windowsill radio, posters, dusty photo, calendar; setTime evening/dusk/night/day (scenes/lib/set_gym_nana.js; test study_gym_nana)
+  - gym_exterior      # the narrow brick building from the street: glowing laundromat with spinning dryers, the gym windows upstairs, the hand-painted NANA'S BOXING sign with lamps, steam vent, kerb with the landlord's car (scenes/lib/set_gym_exterior.js; test study_gym_exterior)
 
 props:          # hand props: scenes/lib/cast_props.js drawProp(g, name, x, y, s, o); in a hand: drawCast(..., {hold: {R: 'coin', L: ['envelope', {open: true}]}}); sheet_cast_props.js
   - bike
