@@ -15,8 +15,14 @@ const R = K.rnd;
 function drawGlove(g, x, y, s, o = {}) {
   const P = (u, v) => [x + u * s, y + v * s];
   g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
-  g.fillStyle = '#17121f'; g.beginPath(); g.moveTo(...P(0.95, -0.15)); g.lineTo(...P(3.8, -0.3)); g.lineTo(...P(3.8, 0.15)); g.lineTo(...P(0.95, 0.16)); g.closePath(); g.fill();
-  g.fillStyle = 'rgba(255,240,225,0.45)'; g.beginPath(); g.moveTo(...P(0.95, -0.15)); g.lineTo(...P(3.8, -0.3)); g.lineTo(...P(3.8, -0.275)); g.lineTo(...P(0.95, -0.13)); g.closePath(); g.fill();
+  // forearm (Dex is a black stickman): lit like the glove so it reads against the dark crowd: warm top rim, cool underside rim
+  const arm = () => { g.beginPath(); g.moveTo(...P(0.95, -0.15)); g.lineTo(...P(6.2, -0.38)); g.lineTo(...P(6.2, 0.2)); g.lineTo(...P(0.95, 0.16)); g.closePath(); };
+  arm(); g.fillStyle = vgrad(g, y - 0.3 * s, y + 0.2 * s, '#3a2f52', '#14101e'); g.fill();
+  g.save(); arm(); g.clip();
+  g.strokeStyle = 'rgba(255,236,214,0.95)'; g.lineWidth = s * 0.03; g.beginPath(); g.moveTo(...P(0.95, -0.15)); g.lineTo(...P(6.2, -0.38)); g.stroke();
+  g.strokeStyle = 'rgba(140,165,255,0.7)'; g.lineWidth = s * 0.02; g.beginPath(); g.moveTo(...P(0.95, 0.16)); g.lineTo(...P(6.2, 0.2)); g.stroke();
+  g.strokeStyle = 'rgba(200,185,255,0.35)'; g.lineWidth = s * 0.01; g.beginPath(); g.moveTo(...P(1.2, -0.12)); g.quadraticCurveTo(...P(2.0, -0.16), ...P(2.6, -0.2)); g.stroke();   // muscle line
+  g.restore(); arm(); g.strokeStyle = '#0b0710'; g.lineWidth = s * 0.012; g.stroke();
   const tape = () => { g.beginPath(); g.moveTo(...P(0.88, -0.17)); g.lineTo(...P(1.08, -0.18)); g.lineTo(...P(1.08, 0.165)); g.lineTo(...P(0.88, 0.18)); g.closePath(); };
   tape(); g.fillStyle = vgrad(g, y - 0.18 * s, y + 0.18 * s, '#fbf6ee', '#a9a0b8'); g.fill();
   g.save(); tape(); g.clip(); g.strokeStyle = 'rgba(120,105,140,0.4)'; g.lineWidth = s * 0.004; for (let k = 0; k < 6; k++) { g.beginPath(); g.moveTo(...P(0.88 + k * 0.04, -0.19)); g.lineTo(...P(0.84 + k * 0.04, 0.19)); g.stroke(); }
@@ -115,8 +121,8 @@ export async function build(E) {
   const ropesBack = card(scene, 9, 3.2, (g, W, H) => drawRopes(g, W, H), { pos: [0.3, 0.1, -3.2], ppm: 140 });
   const HEAD = [-0.32, 0.08], head = card(scene, 1.4, 1.8, drawKiritoHero, { pos: [HEAD[0], HEAD[1] - 0.36, 0], ppm: 1000 });
   const FACE_X = HEAD[0] + HR;      // front of his face (3/4 view)
-  const GL = 0.62, GY = 0.05, glove = card(scene, 2.4, 1.0, (g, W, H, ppm) => drawGlove(g, W * 0.08, H * 0.5, GL * ppm), { pos: [0, GY, 0.02], ppm: 1000 });
-  const placeGlove = (fx, fy) => glove.position.set(fx + 1.2 - 0.192, fy, 0.02);   // fx = world x of the knuckle front
+  const GL = 0.62, GY = 0.05, glove = card(scene, 4.0, 1.0, (g, W, H, ppm) => drawGlove(g, W * 0.048, H * 0.5, GL * ppm), { pos: [0, GY, 0.02], ppm: 1000 });
+  const placeGlove = (fx, fy) => glove.position.set(fx + 2.0 - 0.192, fy, 0.02);   // the card is 4 m wide so the arm always runs off screen to the shoulder   // fx = world x of the knuckle front
   const ropeFront = card(scene, 6, 0.6, (g, W, H) => { drawRopes(g, W, H * 3, ['#c81e2a']); }, { pos: [0, -0.43, 0.6], rot: [0, 0, 0.05], ppm: 160 });
   const drops = DROPS.map(([x, y, z, s]) => card(scene, s * 2, s * 2.4, drawDrop, { pos: [x, y, z], ppm: 3000 }));
   // top light: a hard white cone onto the ring, dust floating in it
@@ -143,7 +149,7 @@ export async function build(E) {
   return { frames: FR, update(f) {
     const t = f / 30, snap = Math.max(0, t - T_SNAP);
     // freeze: tiny drift (0.6 % speed); snap: the glove tears left through the air, Kirito slips under and right
-    const gx = FACE_X + 0.025 + 0.004 * Math.sin(t * 0.7) - (snap > 0 ? 3.2 * (1 - Math.exp(-snap / 0.3)) : 0);
+    const gx = FACE_X + 0.025 + 0.004 * Math.sin(t * 0.7) - (snap > 0 ? num([[0, 0], [0.12, 0.42, 'out'], [0.22, 0.44], [0.7, 0.05, 'io'], [2, 0]], snap) : 0);   // follow-through, then retract
     placeGlove(gx, GY - (snap > 0 ? 0.04 * Math.min(1, snap / 0.2) : 0));
     const slip = snap > 0 ? 1 - Math.exp(-snap / 0.09) : 0;
     head.position.set(HEAD[0] - 0.05 * slip, HEAD[1] - 0.36 - 0.4 * slip, 0); head.rotation.z = num([[0, 0], [T_SNAP, 0.03, 'io']], t) + 0.25 * slip;
