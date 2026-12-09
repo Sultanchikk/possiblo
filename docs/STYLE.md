@@ -1,63 +1,25 @@
-# Look and editing rules
+# Look and editing rules (2.5D)
 
-The quality bar is the hook (`film/renders/hook_full.mp4`). It should look like the reference (`ref/`): a cel-shaded 3D cartoon with ink lines, a cinematic camera, and explanations drawn in chalk inside the shot.
+The style is **2.5D, like the reference channel**: every character, prop and background is flat vector art drawn in Canvas 2D, placed as cards in a real 3D scene. 3D gives only depth: parallax from a real camera move, floors and walls in perspective, depth of field, distance haze, glows, light beams and dust. Details: `docs/HANDOFF.md` §1. Motion rules measured from the reference: `docs/ANIMATION_STYLE.md`.
 
-## Shot standard
-This is from the script and is binding.
-- **Pace:** a new shot about every 1.5–2.5 s, with one action and one eased camera move per shot. A SILENT SCENE is broken into shots.
-- **Plan each shot first:** before coding, state its size, camera height and angle, lens, what moves, what is in focus, and what is heard.
-- **Camera on Kirito:** he is filmed from below, with the camera at knee height or lower. Enemies and crowds are filmed from above and look small.
-- **Big moment = 3 beats:**
-  1. Anticipation: 6–10 frames of stillness. Rain hangs and the sound drops to a heartbeat.
-  2. Impact: 2 inverted frames, a white flash and a shockwave ring (`post/impact.py dir frame`).
-  3. Aftermath: slow-mo at 10% for 0.5 s, then a snap to 150%. Remap time with `tl(f)` and lower `RAIN.speed`.
-- **Close-ups are built for the close-up:** real hands, knuckles, wet skin, screws, seams, lettering. The background goes out of focus.
-- **Something small always moves:** rain, drips, steam, sparks, silt, a blink.
-- **Light:** state the light per scene (warm vs cool source).
-- **No eye glow** (`GLOW` off on the eyes). From Chunk 2 on, Kirito's brows are level (kinder). The frowning brows are only for the hook.
+**Quality bar:** the approved tests `look_test/31` (blue-hour street), `33` (crisp rim light) and `34` (push-ups and bike); scenes `engine3/scenes/study_bluehour.js`, `style_acting.js`, `style_bike.js`. Draw every detail as realistically as you can from real-world references found on the internet, not copied from the reference channel. Reference photos never go into the repo.
 
-## Editing (measured from the reference; details in `engine3/EDIT_STYLE.md`)
-- **Shot length:** median 1.2 s, inserts 0.5–0.8 s.
-- **Camera moves:**
-  - slow push-in in 43% of shots (about +4% magnification per second, eased);
-  - static or a tiny drift in 33%;
-  - shake 9%, only on impacts;
-  - pan or track 7.5%;
-  - crane 4.5%;
-  - pull-out 3.7%.
-- **Explanations happen inside the shot:** white chalk lines drawn on over 3D (`post/chalk.py`: `Chalk.text`, `lines`, `arrow` with `prog` 0..1). Also diegetic counters and signs. There are never separate infographic screens.
-- **Stress** is a tunnel vignette. **Speed** is speed lines and whip-pan blur.
+## Kirito (the hero; the user's own design: ask before changing anything)
+Approved 2026-12-08, drawn by `engine3/scenes/lib/kirito2d_hoodie.js` (body) and `kirito2d.js` (head and faces):
+- black stickman with a round head and the white lightning bolt; **plain purple hoodie** (no muscles), clean flat style with minimal fold lines; dark joggers; white sneakers;
+- **slim** build, not bulky; the neck is thin, short, barely visible, centred in the hood opening;
+- face: white brows fused to the eyes; eyes = style D (round eyes cut by the brow); mouth = style B (wide line); rage = variant D (zigzag clenched mouth plus anime vein);
+- options and poses: `docs/HANDOFF.md` §3 and `docs/ANIMATION_STYLE.md` §7.
+The user rejected: "too simple", muscles, a bulky body, a thick neck, the earlier rage face.
 
-## Kirito (the hero; the user's own design)
-- **Look:** glossy black ball head with a white lightning bolt (upper left) and J3 angry almond eyes. Dark-violet muscular body, purple belt with a gold ring buckle, brown shorts, barefoot.
-- **Build:** `kirito(scene, {D})` from `scenes/lib/kirito.js`, returns `{root, J, set(pose), curl(L, a), face(E), ground(), vein(v)}`.
-  - `J` holds the bones by name: `hips spine chest neck head shL/R elL/R wrL/R hipL/R knL/R anL/R toeL/R`, plus finger bones.
-  - `set(pose)` sets Euler rotations per bone; see `POSES`.
-  - `curl(L, a)` curls the fingers of hand `L`.
-  - `ground()` puts the feet on the ground.
-- **Skin:** anatomy is drawn by the shader as line segments on the bind-space surface (muscles, veins, creases). `vein(0..1)` makes the veins swell. Pores and lines must read as muscle, not as a doll.
-- **Face decal:** blends toward the camera (`uCamL`), so the profile view keeps the eyes.
-- **Hero rule (user decision):** backgrounds match the reference; the hero stays ours.
-- **Approach:** 3D Kirito is used in close-ups. Full-body shots may be the 2D drawing (not built yet in engine3). So far everything is 3D.
+## Other characters
+Same stick-figure rig with other clothes and faces (`people.js`, passers-by in `study_bluehour.js`). A film's characters are listed in `film/<slug>/shots/BIBLE.md`. They must read at a glance by silhouette and one colour accent.
 
-## People (`scenes/lib/human.js`)
-- `person(scene, 'operator'|'commander'|'guard', {mug})` returns `{root, head, torso, arm:{sh, el}, mug, face(E)}`.
-  - `E = {open, brow, look:[x,y], blink, tense}`.
-  - Lip-sync: `open` comes from `LIPS` envelopes in `lips.js` (RMS of the dialogue clip at 30 fps).
-- **The user found the first faces creepy.** Keep the fixes:
-  - the upper lid relaxed over a big iris, with 2 catchlights;
-  - no white showing all around the iris;
-  - the nose is one soft curve;
-  - no teeth unless the mouth is clearly open;
-  - warm, light shadow colours (not purple);
-  - two-tone skin;
-  - a short lower face;
-  - hair as swept locks, not a helmet;
-  - stubble drawn as dots.
-- **Check faces** in a crop at full resolution and from the real shot camera, which is often low.
-
-## Recurring sets
-- **Hook world:** `hookworld.js` `world(E, {hole})` builds the night storm, the Helix platform (`rig.js`), the Gerstner ocean, rain and lamps. `air()` and `water()` switch between above and below the surface.
-- **Crater:** `crater.js` needs `world(E, {hole: [x, z, r]})`. Use `FLAMES_BACK` when the hero stands in front.
-- **Control room:** `control.js` `controlRoom(E)` returns the sonar, window and depth screens as canvas textures, plus the operator and commander.
-- **Deep:** `deep.js` (trench walls, submersible).
+## Shot standard (measured on the reference)
+- **Pace:** about 180 spoken words per film minute; median shot 2.0–2.2 s, mean 2.8 s; about 7 % of shots over 6 s. `shot_table.py timing` and `merge` enforce this.
+- **Plan each shot first:** size, camera height and angle, what moves, what is in focus, what is heard. The shot tables hold this.
+- **The camera always drifts;** animate on ones. Every frame moves.
+- **Big moment = 3 beats:** anticipation (6–10 frames of stillness, sound drops), impact (white flash, ring), aftermath (slow motion, then snap back).
+- **Something small always moves:** dust, steam, a blink, breathing.
+- **Light:** state it per set. Characters get a crisp rim light from the main source (`docs/ANIMATION_STYLE.md` §7).
+- **Explanations happen inside the shot:** chalk lines, rings, pop text, diegetic counters and signs. Never separate infographic screens.
