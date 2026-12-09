@@ -103,6 +103,7 @@ characters:      # drawn and rigged
   - dex_father     # the landlord: long camel overcoat, dark suit, red tie, slicked salt-and-pepper hair, a phone always in one hand (opts.phoneHand: false to drop it)
   - dex_friend     # opts.n 1..2: 1 lime windbreaker + navy cap; 2 mustard t-shirt, curly hair. age 13 or older
   - sparring_partner  # 20, the city gym: royal-blue headgear and gloves, grey tank, black shorts; outfit street: blue jacket, buzz cut
+  # detail layer (STYLE 'Maximum detail'): scenes/lib/rig_detail.js, on by default in the rig; costume keys fabric/pantsFabric/shortsFabric/piping/crease/pantsStripe/shoe; refs film/blindfold_boxing/cast_refs.md
   - fan            # one crowd member as a full figure for ringside rows: drawCast(..., {who: 'fan', seed}); t-shirts, seeded clothes and hair; never purple, red or teal
 
 sets:            # built and lit

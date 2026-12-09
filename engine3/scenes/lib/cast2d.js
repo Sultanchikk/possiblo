@@ -10,7 +10,7 @@
 //   groundY(y, s) = the sole line of a standard adult drawn at (y, s): use it to stand characters of any age on one floor.
 //   CAST[who] = { name, accent, height, outfits, ... } for scenes and QA.
 import { drawKiritoHoodie } from '/scenes/lib/kirito2d_hoodie.js'; import { FACES } from '/scenes/lib/kirito2d.js';
-import { PROPS } from '/scenes/lib/cast_props.js';
+import { PROPS } from '/scenes/lib/cast_props.js'; import * as DET from '/scenes/lib/rig_detail.js';
 
 // ---------------------------------------------------------------- colour helpers
 const hx2 = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
@@ -76,6 +76,10 @@ export function hairShape(g, H, { front, side, col = '#120d18', sheen = 'rgba(25
   pts.forEach(p => { if (!p[2]) return; const mx = cx + (p[0] - cx) * 0.45, my = cy + (p[1] - cy) * 0.45;
     g.strokeStyle = sheen; g.lineWidth = hr * 0.06; g.beginPath(); g.moveTo(mx, my); g.quadraticCurveTo(mx + (p[0] - mx) * 0.5 - d * hr * 0.06, my + (p[1] - my) * 0.5, p[0] - (p[0] - mx) * 0.18, p[1] - (p[1] - my) * 0.18); g.stroke();
     g.strokeStyle = 'rgba(0,0,0,0.55)'; g.lineWidth = hr * 0.022; g.beginPath(); g.moveTo(mx + d * hr * 0.12, my + hr * 0.1); g.lineTo(p[0] + d * hr * 0.04, p[1] + hr * 0.12); g.stroke(); });
+  // strands: fine lines from the crown out to the outline (light and dark), a soft top light, a darker hairline
+  for (let i = 0; i < pts.length - 1; i++) for (const t of [0, 0.33, 0.66]) { const a = pts[i], b = pts[i + 1], ex = a[0] + (b[0] - a[0]) * t, ey = a[1] + (b[1] - a[1]) * t, j = i * 3 + t * 3;
+    g.strokeStyle = j % 2 ? 'rgba(255,255,255,0.13)' : 'rgba(0,0,0,0.3)'; g.lineWidth = hr * 0.014; g.beginPath(); g.moveTo(cx + (ex - cx) * 0.25, cy + (ey - cy) * 0.25 + hr * 0.1); g.quadraticCurveTo(cx + (ex - cx) * 0.6 - d * hr * 0.05, cy + (ey - cy) * 0.6, cx + (ex - cx) * 0.95, cy + (ey - cy) * 0.95); g.stroke(); }
+  { const rg = g.createRadialGradient(hx - hr * 0.3, hy - hr * 1.1, 0, hx - hr * 0.3, hy - hr * 1.1, hr * 1.3); rg.addColorStop(0, 'rgba(255,255,255,0.16)'); rg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = rg; g.fillRect(hx - hr * 2, hy - hr * 2.5, hr * 4, hr * 3); }
   g.restore(); g.restore();
 }
 
@@ -115,6 +119,33 @@ function trunksBand(g, C, band, stripe) {
   pathPts([[-sw + 0.04 + tw, 2.98], [sw - 0.04 - tw, 2.98], [sw - 0.0 - tw, 3.3], [-sw + tw, 3.3]], false); g.fillStyle = band; g.fill(); out();
   if (stripe) { C.map('XF'); for (const k of [3.04, 3.14]) C.stroke([[-sw + 0.1, k], [sw - 0.1, k]], C.IL * 1.1, stripe); }
 }
+
+
+// ---------------------------------------------------------------- costume detail helpers (STYLE "Maximum detail"; references: film/blindfold_boxing/cast_refs.md)
+// all take the rig's costume ctx C and front-surface coords (u across the chest, v down the body, head radii)
+const stF = (g, C, pts, col = 'rgba(255,255,255,0.3)', smooth = true) => { C.map('XF'); if (pts.every(p => C.VIS(p[0]))) DET.stitch(g, pts.map(p => C.P(...p)), C.s, col, smooth); };
+/** a sewn button: rim, 2 or 4 thread holes, a glint */
+function button(g, C, u, v, r = 0.045, col = '#e8dcc4', holes = 2) { C.map('XF'); if (!C.VIS(u)) return; const [bx, by] = C.P(u, v), R = r * C.s;
+  g.beginPath(); g.arc(bx, by, R, 0, 7); g.fillStyle = col; g.fill(); C.out(C.IL * 0.7);
+  g.beginPath(); g.arc(bx, by, R * 0.72, 0, 7); g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = R * 0.12; g.stroke();
+  g.fillStyle = 'rgba(0,0,0,0.55)'; const o = R * 0.3; for (const [dx, dy] of holes === 4 ? [[-o, -o], [o, -o], [-o, o], [o, o]] : [[-o, 0], [o, 0]]) { g.beginPath(); g.arc(bx + dx, by + dy, R * 0.14, 0, 7); g.fill(); }
+  g.fillStyle = 'rgba(255,255,255,0.55)'; g.beginPath(); g.arc(bx - R * 0.42, by - R * 0.45, R * 0.2, 0, 7); g.fill(); }
+/** a front zip: dark tape, interlocking metal teeth, the pull near the top */
+function zipper(g, C, u, v0, v1, metal = '#cfcbd4') { if (C.back || !C.VIS(u)) return; C.map('XF'); C.stroke([[u, v0], [u, v1]], C.IL * 2.6, 'rgba(0,0,0,0.55)');
+  const n = Math.max(4, Math.round((v1 - v0) / 0.05)); g.save(); g.strokeStyle = metal; g.lineWidth = C.IL * 0.75; g.lineCap = 'butt';
+  for (let i = 0; i < n; i++) { const [a, b] = C.P(u, v0 + (i + 0.5) * (v1 - v0) / n), w = 0.032 * C.s * (i % 2 ? 1 : -1); g.beginPath(); g.moveTo(a, b); g.lineTo(a + w, b); g.stroke(); } g.restore();
+  const [px, py] = C.P(u, v0 + 0.06); g.beginPath(); g.roundRect(px - 0.032 * C.s, py, 0.064 * C.s, 0.17 * C.s, 0.02 * C.s); g.fillStyle = metal; g.fill(); C.out(C.IL * 0.6);
+  g.fillStyle = 'rgba(0,0,0,0.5)'; g.fillRect(px - 0.012 * C.s, py + 0.08 * C.s, 0.024 * C.s, 0.06 * C.s); }
+/** a patch pocket with topstitching, optional flap + button */
+function patchPocket(g, C, u0, u1, v0, v1, col, { flap = false, btn = null, stitch = 'rgba(255,255,255,0.3)' } = {}) { C.map('XF'); if (!C.VIS((u0 + u1) / 2)) return;
+  C.pathPts([[u0, v0], [u1, v0], [u1 - 0.01, v1], [u0 + 0.01, v1]], false); g.fillStyle = col; g.fill(); C.out(C.IL * 0.9);
+  DET.stitch(g, [C.P(u0 + 0.04, v0 + 0.05), C.P(u0 + 0.04, v1 - 0.04), C.P(u1 - 0.04, v1 - 0.04), C.P(u1 - 0.04, v0 + 0.05)], C.s, stitch, false);
+  if (flap) { C.map('XF'); C.pathPts([[u0 - 0.02, v0 - 0.04], [u1 + 0.02, v0 - 0.04], [u1, v0 + 0.1], [(u0 + u1) / 2, v0 + 0.14], [u0, v0 + 0.1]], false); g.fillStyle = shade(col, -0.06); g.fill(); C.out(C.IL * 0.9);
+    if (btn) button(g, C, (u0 + u1) / 2, v0 + 0.08, 0.03, btn); } }
+/** texture + shading on a garment part the costume draws itself (coat skirts): call right after filling its path */
+const texPart = (g, C, kind) => DET.tex(g, kind, C.x, C.y, C.s);
+/** cable-knit twists down a sweater front */
+function cables(g, C, col) { C.map('XF'); for (const u of [-0.42, 0.42]) { if (!C.VIS(u)) continue; for (let v = 1.6; v < C.hemTop - 0.1; v += 0.16) { C.stroke([[u - 0.07, v], [u + 0.07, v + 0.16]], C.IL * 1.1, col); C.stroke([[u + 0.07, v], [u - 0.07, v + 0.16]], C.IL * 0.6, 'rgba(255,255,255,0.12)'); } C.stroke([[u - 0.1, 1.55], [u - 0.1, C.hemTop]], C.IL * 0.7, col); C.stroke([[u + 0.1, 1.55], [u + 0.1, C.hemTop]], C.IL * 0.7, col); } C.map('XK'); }
 
 // ---------------------------------------------------------------- the cast
 // DEX: the rival. Silhouette = a sharp swept-back quiff (the only spiky head in the film) and a broader, regular build.
@@ -256,10 +287,10 @@ function headgear(g, H, col) { const { hx, hy, hr, T, back } = H, at = Math.abs(
   g.fillStyle = '#f4f0ea'; g.beginPath(); g.roundRect(hx - hr * 0.25 - d * at * hr * 0.3, hy - hr * 0.98, hr * 0.5, hr * 0.14, hr * 0.03); g.fill(); g.restore(); }
 
 const OLD = [   // the four old members of Nana's gym (74-79): different hats / hair / clothes, faded colours, a slight stoop
-  { top: '#b08a3a', pants: '#4a4238', head: H => { capHat(_g, H, '#4a5a7a'); } },                                  // 1 mustard sweater, navy cap
-  { top: '#e8e2d6', pants: '#3a3c48', sleeve: 'none', head: H => { refHeadHair(_g, H); beard(_g, H); } },           // 2 white vest, bald, white beard
-  { top: '#6a3a32', pants: '#2c2c34', head: H => { refHeadHair(_g, H); headband(_g, H, '#e8e2d6'); } },   // 3 maroon tracksuit, bald, white side tufts, white headband
-  { top: '#4a6a4a', pants: '#3a3530', head: H => { flatCap(_g, H, '#5a4a3a'); } },                                // 4 olive cardigan, tweed flat cap
+  { top: '#b08a3a', pants: '#4a4238', head: H => { capHat(_g, H, '#4a5a7a'); }, cs: { fabric: 'knit', pantsFabric: 'twill', pantsCuff: false, crease: true, body: (g, C) => { if (!C.back) cables(g, C, 'rgba(60,40,10,0.45)'); } } },                                  // 1 mustard sweater, navy cap
+  { top: '#e8e2d6', pants: '#3a3c48', sleeve: 'none', head: H => { refHeadHair(_g, H); beard(_g, H); }, cs: { fabric: 'jersey', pantsFabric: 'jersey', body: (g, C) => { if (C.back) return; C.map('XF'); C.stroke([[-0.42, 1.25], [0, 1.62], [0.42, 1.25]], C.IL * 2.4, 'rgba(120,110,100,0.4)'); for (const sd of [-1, 1]) stF(g, C, [[sd * 0.55, 1.3], [sd * 0.72, 1.85], [sd * (C.sw - 0.02), 2.25]], 'rgba(120,110,100,0.5)'); C.map('XK'); } } },           // 2 white vest, bald, white beard
+  { top: '#6a3a32', pants: '#2c2c34', head: H => { refHeadHair(_g, H); headband(_g, H, '#e8e2d6'); }, cs: { fabric: 'nylon', pantsFabric: 'nylon', pantsStripe: '#e8e2d6', sleeveStripe: true, body: (g, C) => { if (C.back) return; zipper(g, C, 0, 1.3, C.hemTop); C.map('XF'); for (const sd of [-1, 1]) if (C.VIS(sd * 0.4)) C.stroke([[sd * 0.25, 2.55], [sd * 0.42, 2.95]], C.IL * 1.4, 'rgba(0,0,0,0.5)'); C.map('XK'); } } },   // 3 maroon tracksuit, bald, white side tufts, white headband
+  { top: '#4a6a4a', pants: '#3a3530', head: H => { flatCap(_g, H, '#5a4a3a'); }, cs: { fabric: 'knit', pantsFabric: 'wool', pantsCuff: false, crease: true, shoe: 'dress', body: (g, C) => { if (C.back) return; C.map('XF'); C.stroke([[0, 1.35], [0, C.hemTop]], C.IL * 3, 'rgba(20,35,20,0.5)'); for (let k = 0; k < 5; k++) button(g, C, 0.06, 1.7 + k * 0.3, 0.04, '#6a4a2a', 4); for (const sd of [-1, 1]) patchPocket(g, C, Math.min(sd * 0.32, sd * 0.7), Math.max(sd * 0.32, sd * 0.7), 2.6, 2.98, '#45644a', { stitch: 'rgba(220,240,200,0.25)' }); C.map('XK'); } } },                                // 4 olive cardigan, tweed flat cap
 ];
 function refHeadHair(g, H) { const { hx, hy, hr, back } = H; if (back) return; g.save(); g.strokeStyle = '#cfcad3'; g.lineWidth = hr * 0.16; for (const sd of [-1, 1]) { g.beginPath(); g.arc(hx, hy, hr * 0.95, sd < 0 ? Math.PI - 0.4 : 0.4 - 0.6, sd < 0 ? Math.PI + 0.2 : 0.4); g.stroke(); } g.restore(); }
 function flatCap(g, H, col) { const { hx, hy, hr, T } = H, at = Math.abs(T), d = T >= 0 ? 1 : -1;
@@ -274,22 +305,24 @@ export const CAST = {
     face: { cut: 0.3, squint: 0.12, mouth: 'smirk' },
     outfit: {
       fight: { bottom: 'shorts', col: Object.assign(cloth('#2f2643'), SKIN, { h: '#2f2643', hL: '#4a3f66', hS: '#1d1729', hD: '#160f22', cel: 'rgba(10,4,20,0.45)', sh: DEX_RED, shL: '#e0303a', shS: '#7d0a12', shoe: '#1a1620', shoeS: '#0c0a10', accent: DEX_RED }),
-        costume: { sleeve: 'none', armW: 0.82, hood: false, pocket: false, hem: false, gloves: true,
+        costume: { sleeve: 'none', armW: 0.82, hood: false, pocket: false, hem: false, gloves: true, fabric: 'skin', shortsFabric: 'satin', piping: '#f2ede6', shoe: 'boot',
           body: (g, C) => { // bare chest: pecs + abs lines, gloss; trunks waistband with the white stripe
             C.map('XF'); const L = 'rgba(150,130,220,0.4)';
             if (!C.back) { C.stroke([[-0.62, 1.95], [-0.3, 2.12], [-0.02, 1.98]], C.IL, L); C.stroke([[0.02, 1.98], [0.3, 2.12], [0.62, 1.95]], C.IL, L); C.stroke([[0, 1.6], [0, 2.85]], C.IL * 0.8, L);
               for (const yy of [2.35, 2.62]) { C.stroke([[-0.26, yy], [-0.04, yy + 0.02]], C.IL * 0.8, L); C.stroke([[0.04, yy + 0.02], [0.26, yy]], C.IL * 0.8, L); } }
             trunksBand(g, C, '#f2ede6', DEX_RED); } } },
       street: { col: cloth(DEX_RED, '#1f2230', { shoe: '#f2eef4', shoeS: '#bdb6c6', accent: '#1f2230', cel: 'rgba(40,0,10,0.35)' }),
-        costume: { hood: false, pocket: false,
-          body: (g, C) => { C.map('XF'); if (!C.back) { C.stroke([[0, 1.32], [0, C.hemTop]], C.IL * 1.4, '#2a0509'); for (const sd of [-1, 1]) if (C.VIS(sd * 0.5)) C.stroke([[sd * 0.45, 2.55], [sd * 0.58, 2.95]], C.IL * 1.4, 'rgba(40,0,8,0.7)'); }
-            C.map('XK'); C.pathPts([[-C.sw + 0.06 + C.tw, C.hemTop - 0.02], [C.sw - 0.06 - C.tw, C.hemTop - 0.02], [C.sw - 0.1 - C.tw, C.hem], [-C.sw + 0.1 + C.tw, C.hem]], false); g.fillStyle = '#1f2230'; g.fill(); C.out(); },
+        costume: { hood: false, pocket: false, fabric: 'nylon', pantsFabric: 'jersey', pantsStripe: '#f2eef4',
+          body: (g, C) => { C.map('XF'); if (!C.back) { zipper(g, C, 0, 1.32, C.hemTop); for (const sd of [-1, 1]) if (C.VIS(sd * 0.5)) C.stroke([[sd * 0.45, 2.55], [sd * 0.58, 2.95]], C.IL * 1.4, 'rgba(40,0,8,0.7)'); }
+            C.map('XK'); C.pathPts([[-C.sw + 0.06 + C.tw, C.hemTop - 0.02], [C.sw - 0.06 - C.tw, C.hemTop - 0.02], [C.sw - 0.1 - C.tw, C.hem], [-C.sw + 0.1 + C.tw, C.hem]], false); g.fillStyle = '#1f2230'; g.fill(); C.out();
+            g.save(); g.clip(); C.map('XF'); for (let u = -C.sw + 0.1; u < C.sw - 0.05; u += 0.065) if (C.VIS(u)) C.stroke([[u, C.hemTop], [u, C.hem]], C.IL * 0.6, 'rgba(255,255,255,0.12)'); g.restore(); C.map('XK');
+            if (!C.back) for (const sd of [-1, 1]) stF(g, C, [[sd * 0.5, 1.42], [sd * 0.72, 1.6], [sd * (C.sw - 0.04), 1.85]], 'rgba(255,255,255,0.25)'); },
           collar: (g, C) => { const { P, out } = C; C.map('XF'); for (const sd of [-1, 1]) { if (C.as > 0.8 && sd === C.dir) continue; C.pathPts([[sd * 0.04, 1.02], [sd * 0.42, 1.08], [sd * 0.5, 1.38], [sd * 0.06, 1.42]], false); g.fillStyle = sd < 0 ? '#2a2e40' : '#1f2230'; g.fill(); out(C.IL * 1.4); }
             C.map('XK'); },
           sleeveStripe: true } },
       gym: { bottom: 'shorts', col: Object.assign(cloth('#22242e'), { sh: '#22242e', shL: '#34374a', shS: '#14151c', accent: DEX_RED, shoe: '#f2eef4', shoeS: '#bdb6c6' }),
-        costume: { sleeve: 'none', armW: 0.82, hood: false, pocket: false, gloves: true,
-          body: (g, C) => { C.map('XF'); if (!C.back) for (const sd of [-1, 1]) C.stroke([[sd * 0.5, 1.3], [sd * 0.62, 1.75]], C.IL * 2.2, DEX_RED); C.map('XK'); } } },
+        costume: { sleeve: 'none', armW: 0.82, hood: false, pocket: false, gloves: true, fabric: 'jersey', shortsFabric: 'satin', piping: DEX_RED,
+          body: (g, C) => { C.map('XF'); if (!C.back) { for (const sd of [-1, 1]) C.stroke([[sd * 0.5, 1.3], [sd * 0.62, 1.75]], C.IL * 2.2, DEX_RED); C.stroke([[-0.4, 1.28], [0, 1.5], [0.4, 1.28]], C.IL * 2, 'rgba(255,255,255,0.1)'); for (const sd of [-1, 1]) stF(g, C, [[sd * 0.62, 1.8], [sd * (C.sw - 0.02), 2.3]], 'rgba(255,255,255,0.18)'); } C.map('XK'); } } },
     },
     head: H => dexHair(H),
   },
@@ -299,17 +332,19 @@ export const CAST = {
     base: { noBolt: true, badge: false, eyeStyle: 'dot', bottom: 'pants', lean: 0.1, neck: 0.1 },
     face: { cut: 0.0, squint: 0.08, mouth: 'dash' },
     outfit: { cardigan: { col: cloth(NANA_TEAL, '#5b5048', { shoe: '#3a2c26', shoeS: '#231a16', accent: '#3a2c26', cel: 'rgba(10,30,35,0.38)', fold: 'rgba(5,30,30,0.5)' }),
-      costume: { hood: false, pocket: false, neckW: 0.9,
+      costume: { hood: false, pocket: false, neckW: 0.9, fabric: 'knit', pantsFabric: 'wool', pantsCuff: false, crease: true, shoe: 'dress',
         body: (g, C) => { if (C.back) { knitRibs(g, C); return; } C.map('XF');
           // V neck with the blouse inside, button band, four buttons, two patch pockets, knit texture
           C.pathPts([[-0.42, 1.3], [0.42, 1.3], [0.06, 2.1], [-0.06, 2.1]], false); g.fillStyle = '#efe9df'; g.fill(); C.out(C.IL * 1.2);
           for (const sd of [-1, 1]) C.stroke([[sd * 0.45, 1.3], [sd * 0.2, 1.75], [sd * 0.05, 2.12]], C.IL * 3.2, shade(NANA_TEAL, -0.2));
           C.stroke([[0, 2.1], [0, C.hem]], C.IL * 1.3, 'rgba(5,30,30,0.6)');
-          for (let k = 0; k < 4; k++) { const [bx, by] = C.P(0.07, 2.25 + k * 0.28); g.beginPath(); g.arc(bx, by, 0.045 * C.s, 0, 7); g.fillStyle = '#e8dcc4'; g.fill(); C.out(C.IL * 0.8); }
-          for (const sd of [-1, 1]) if (C.VIS(sd * 0.5)) { C.pathPts([[sd * 0.3, 2.62], [sd * 0.68, 2.62], [sd * 0.66, 3.0], [sd * 0.32, 3.0]], false); g.fillStyle = shade(NANA_TEAL, -0.08); g.fill(); C.out(C.IL * 1.1); }
+          for (let k = 0; k < 4; k++) button(g, C, 0.07, 2.25 + k * 0.28, 0.05, '#e8dcc4', 4);
+          for (const sd of [-1, 1]) patchPocket(g, C, Math.min(sd * 0.3, sd * 0.68), Math.max(sd * 0.3, sd * 0.68), 2.62, 3.0, shade(NANA_TEAL, -0.08), { stitch: 'rgba(220,255,250,0.3)' });
+          C.pathPts([[-0.42, 1.3], [0.42, 1.3], [0.06, 2.1], [-0.06, 2.1]], false); DET.tex(g, 'cotton', C.x, C.y, C.s);
           knitRibs(g, C);
           C.map('XF'); C.stroke([[-0.36, 1.2], [0, 2.0], [0.36, 1.2]], C.IL * 0.9, '#b89a5a'); C.map('XK'); },   // glasses cord hanging on the chest
-        collar: (g, C) => { C.map('XF'); for (const sd of [-1, 1]) { if (C.as > 0.8 && sd === C.dir) continue; C.pathPts([[sd * 0.03, 1.16], [sd * 0.3, 1.2], [sd * 0.24, 1.42], [sd * 0.04, 1.32]], false); g.fillStyle = '#f6f1e8'; g.fill(); C.out(C.IL * 1.1); } },
+        collar: (g, C) => { C.map('XF'); for (const sd of [-1, 1]) { if (C.as > 0.8 && sd === C.dir) continue; C.pathPts([[sd * 0.03, 1.16], [sd * 0.3, 1.2], [sd * 0.24, 1.42], [sd * 0.04, 1.32]], false); g.fillStyle = '#f6f1e8'; g.fill(); C.out(C.IL * 1.1); stF(g, C, [[sd * 0.07, 1.21], [sd * 0.26, 1.24], [sd * 0.21, 1.37]], 'rgba(120,110,100,0.45)'); }
+          if (!C.back) { const [bx, by] = C.P(-0.36, 1.62); g.beginPath(); g.arc(bx, by, 0.06 * C.s, 0, 7); g.fillStyle = '#d7b46a'; g.fill(); C.out(C.IL * 0.7); g.fillStyle = '#7a2a3a'; g.beginPath(); g.arc(bx, by, 0.032 * C.s, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,0.7)'; g.beginPath(); g.arc(bx - 0.015 * C.s, by - 0.015 * C.s, 0.012 * C.s, 0, 7); g.fill(); } },   // a small garnet brooch
       } } },
     head: H => nanaHead(_g, H),
     headBack: H => nanaBun(_g, H),
@@ -322,14 +357,17 @@ export const CAST = {
     base: { noBolt: true, badge: false, eyeStyle: 'dot', bottom: 'pants', build: 'regular' },
     face: { cut: 0.1, squint: 0.1, mouth: 'grim' },
     outfit: { shirt: { col: cloth(REF_BLUE, '#16161c', { shoe: '#141318', shoeS: '#08080b', accent: '#141318', cel: 'rgba(30,50,90,0.3)', fold: 'rgba(30,50,90,0.45)' }),
-      costume: { hood: false, pocket: false, sleeve: 'short', sleeveLen: 0.7, armW: 0.85,
+      costume: { hood: false, pocket: false, sleeve: 'short', sleeveLen: 0.7, armW: 0.85, fabric: 'cotton', pantsFabric: 'twill', pantsCuff: false, crease: true, shoe: 'dress',
         body: (g, C) => { if (C.back) { C.map('XK'); C.pathPts([[-C.sw + 0.06 + C.tw, C.hemTop - 0.1], [C.sw - 0.06 - C.tw, C.hemTop - 0.1], [C.sw - 0.1 - C.tw, C.hem], [-C.sw + 0.1 + C.tw, C.hem]], false); g.fillStyle = '#16161c'; g.fill(); C.out(); return; }
           C.map('XF'); C.stroke([[0, 1.35], [0, C.hemTop - 0.1]], C.IL * 1.2, 'rgba(30,50,90,0.55)');   // button placket
-          for (let k = 0; k < 4; k++) { const [bx, by] = C.P(0.06, 1.7 + k * 0.33); g.beginPath(); g.arc(bx, by, 0.035 * C.s, 0, 7); g.fillStyle = '#f4f6fa'; g.fill(); C.out(C.IL * 0.6); }
-          for (const sd of [-1, 1]) if (C.VIS(sd * 0.45)) { C.pathPts([[sd * 0.25, 1.75], [sd * 0.6, 1.75], [sd * 0.6, 2.05], [sd * 0.25, 2.05]], false); g.fillStyle = shade(REF_BLUE, -0.06); g.fill(); C.out(C.IL * 0.9); }   // chest pockets
+          for (const u of [-0.06, 0.06]) stF(g, C, [[u, 1.42], [u, C.hemTop - 0.12]], 'rgba(30,50,90,0.4)', false);
+          for (let k = 0; k < 4; k++) button(g, C, 0, 1.7 + k * 0.33, 0.035, '#f4f6fa', 2);
+          for (const sd of [-1, 1]) patchPocket(g, C, Math.min(sd * 0.25, sd * 0.6), Math.max(sd * 0.25, sd * 0.6), 1.78, 2.12, shade(REF_BLUE, -0.04), { flap: true, btn: '#f4f6fa', stitch: 'rgba(30,50,90,0.4)' });   // chest pockets with button flaps
           C.map('XK'); C.pathPts([[-C.sw + 0.06 + C.tw, C.hemTop - 0.1], [C.sw - 0.06 - C.tw, C.hemTop - 0.1], [C.sw - 0.1 - C.tw, C.hem], [-C.sw + 0.1 + C.tw, C.hem]], false); g.fillStyle = '#16161c'; g.fill(); C.out();   // tucked in: trouser waistband + belt
-          C.map('XF'); const [bx, by] = C.P(0, C.hemTop + 0.03); g.fillStyle = '#b9b2a2'; g.fillRect(bx - 0.08 * C.s, by - 0.05 * C.s, 0.16 * C.s, 0.1 * C.s); C.map('XK'); },
-        collar: (g, C) => { C.map('XF'); for (const sd of [-1, 1]) { if (C.as > 0.8 && sd === C.dir) continue; C.pathPts([[sd * 0.04, 1.12], [sd * 0.36, 1.14], [sd * 0.28, 1.44], [sd * 0.05, 1.3]], false); g.fillStyle = sd < 0 ? shade(REF_BLUE, 0.25) : REF_BLUE; g.fill(); C.out(C.IL * 1.2); }
+          C.map('XF'); const [bx, by] = C.P(0, C.hemTop + 0.03); C.stroke([[-C.sw, C.hemTop + 0.03], [C.sw, C.hemTop + 0.03]], C.IL * 3.2, '#08080b');   // belt, loops, a brass buckle with its prong
+          for (const u of [-0.55, 0.55]) if (C.VIS(u)) C.stroke([[u, C.hemTop - 0.04], [u, C.hemTop + 0.1]], C.IL * 1.6, '#202028');
+          g.beginPath(); g.roundRect(bx - 0.1 * C.s, by - 0.06 * C.s, 0.2 * C.s, 0.12 * C.s, 0.02 * C.s); g.strokeStyle = '#c9a85a'; g.lineWidth = 0.03 * C.s; g.stroke(); g.strokeStyle = '#f2dca0'; g.lineWidth = 0.012 * C.s; g.beginPath(); g.moveTo(bx - 0.02 * C.s, by); g.lineTo(bx + 0.08 * C.s, by); g.stroke(); C.map('XK'); },
+        collar: (g, C) => { C.map('XF'); for (const sd of [-1, 1]) { if (C.as > 0.8 && sd === C.dir) continue; C.pathPts([[sd * 0.04, 1.12], [sd * 0.36, 1.14], [sd * 0.28, 1.44], [sd * 0.05, 1.3]], false); g.fillStyle = sd < 0 ? shade(REF_BLUE, 0.25) : REF_BLUE; g.fill(); C.out(C.IL * 1.2); stF(g, C, [[sd * 0.08, 1.17], [sd * 0.31, 1.19], [sd * 0.25, 1.38]], 'rgba(30,50,90,0.45)'); }
           if (!C.back) { const [bx, by] = C.P(0, 1.36), w = 0.34 * C.s * Math.max(0.35, C.c), h = 0.17 * C.s;   // black bow tie
             g.beginPath(); g.moveTo(bx, by); g.lineTo(bx - w, by - h); g.lineTo(bx - w * 0.9, by + h); g.closePath(); g.moveTo(bx, by); g.lineTo(bx + w, by - h); g.lineTo(bx + w * 0.9, by + h); g.closePath(); g.fillStyle = '#0e0d12'; g.fill(); C.out(C.IL);
             g.beginPath(); g.ellipse(bx, by, 0.05 * C.s, 0.07 * C.s, 0, 0, 7); g.fill(); C.out(C.IL); g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = C.IL; g.beginPath(); g.moveTo(bx - w * 0.8, by - h * 0.6); g.lineTo(bx - w * 0.3, by - h * 0.25); g.stroke(); }
@@ -339,7 +377,7 @@ export const CAST = {
 
   // FAN: one member of the arena crowd as a full figure, for the near rows (ringside). opts.seed picks clothes; use drawCrowd for the mass.
   fan: { name: 'Fan', accent: '#8a8f9c', height: 1.0, outfits: ['seat'], base: { noBolt: true, badge: false, eyeStyle: 'dot', bottom: 'pants' },
-    face: { cut: 0.02, squint: 0.04, mouth: 'smirk' }, outfit: { seat: { costume: { hood: false, pocket: false, sleeve: 'short', sleeveLen: 0.55, collar: (g, C) => { if (C.back) return; C.map('XF'); C.stroke([[-0.28, 1.2], [0, 1.36], [0.28, 1.2]], C.IL * 2.2, 'rgba(0,0,0,0.35)'); C.map('XK'); } } } },
+    face: { cut: 0.02, squint: 0.04, mouth: 'smirk' }, outfit: { seat: { costume: { hood: false, pocket: false, sleeve: 'short', sleeveLen: 0.55, fabric: 'jersey', pantsFabric: 'twill', pantsCuff: false, collar: (g, C) => { if (C.back) return; C.map('XF'); C.stroke([[-0.28, 1.2], [0, 1.36], [0.28, 1.2]], C.IL * 2.2, 'rgba(0,0,0,0.35)'); C.map('XK'); } } } },
     dyn: o => { const r = rnd(o.seed || 1); const tops = ['#3a4a7a', '#5a4a3a', '#3f5a3a', '#8a6a3a', '#5a5a66', '#2c2c36', '#c8c2b8', '#2a4a6a'], pants = ['#2a2c36', '#3a3530', '#252a3c', '#3c3a44'];
       return { col: cloth(tops[Math.floor(r() * tops.length)], pants[Math.floor(r() * pants.length)]), build: r() > 0.5 ? 'regular' : 'slim', scale: 0.94 + r() * 0.1, hair: Math.floor(r() * 4) }; },
     head: H => fanHair(_g, H) },
@@ -350,17 +388,21 @@ export const CAST = {
     face: { cut: 0.05, squint: 0.06, mouth: 'dash' },
     outfit: {
       coat: { col: cloth('#eceef0', '#3a3c46', { hL: '#ffffff', hS: '#b9c0c9', hD: '#99a1ab', cel: 'rgba(60,80,110,0.25)', fold: 'rgba(60,70,90,0.4)', shoe: '#2a1e18', shoeS: '#160f0c', accent: '#2a1e18' }),
-        costume: { hood: false, pocket: false, hem: false,
+        costume: { hood: false, pocket: false, hem: false, fabric: 'cotton', pantsFabric: 'twill', pantsCuff: false, crease: true, shoe: 'dress', cuffRib: false,
           body: (g, C) => { C.map('XK'); const kn = 4.95, sw = C.sw;
             // the coat skirt hangs over the legs to the knee, split at the front
-            C.pathPts([[-sw + 0.02, C.hemTop - 0.3], [sw - 0.02, C.hemTop - 0.3], [sw + 0.12, kn], [-sw - 0.12, kn]], false); g.fillStyle = C.grad(-sw, 3, sw, 3, [[0, '#ffffff'], [0.5, '#e6e9ec'], [1, '#aeb6c0']]); g.fill(); C.out();
-            if (!C.back) { C.map('XF'); C.stroke([[0.02, C.hemTop - 0.2], [0.04, kn]], C.IL * 1.3, 'rgba(40,50,70,0.55)');
-              for (const sd of [-1, 1]) if (C.VIS(sd * 0.55)) { C.pathPts([[sd * 0.35, 3.35], [sd * 0.75, 3.35], [sd * 0.78, 3.75], [sd * 0.37, 3.75]], false); g.fillStyle = '#e1e5e9'; g.fill(); C.out(C.IL); }
+            C.pathPts([[-sw + 0.02, C.hemTop - 0.3], [sw - 0.02, C.hemTop - 0.3], [sw + 0.12, kn], [-sw - 0.12, kn]], false); g.fillStyle = C.grad(-sw, 3, sw, 3, [[0, '#ffffff'], [0.5, '#e6e9ec'], [1, '#aeb6c0']]); g.fill(); C.out(); texPart(g, C, 'cotton');
+            if (C.back) { C.map('XB'); C.stroke([[0, 4.2], [0, kn]], C.IL * 1.3, 'rgba(40,50,70,0.55)'); C.stroke([[-0.05, 1.5], [0, 2.6], [0.05, 3.1]], C.IL * 0.8, 'rgba(40,50,70,0.3)'); }   // back vent
+            if (!C.back) { C.map('XF'); C.stroke([[0.02, C.hemTop - 0.2], [0.04, kn]], C.IL * 1.3, 'rgba(40,50,70,0.55)'); stF(g, C, [[0.08, C.hemTop - 0.2], [0.1, kn - 0.06]], 'rgba(60,70,90,0.35)', false);
+              for (const sd of [-1, 1]) patchPocket(g, C, Math.min(sd * 0.35, sd * 0.75), Math.max(sd * 0.35, sd * 0.75), 3.35, 3.78, '#e1e5e9', { stitch: 'rgba(60,70,90,0.4)' });
               // shirt + tie in the V of the open coat, lapels over it
               C.pathPts([[-0.4, 1.3], [0.4, 1.3], [0.08, 2.45], [-0.08, 2.45]], false); g.fillStyle = '#cfe0f0'; g.fill(); C.out(C.IL);
               C.pathPts([[-0.07, 1.42], [0.07, 1.42], [0.1, 2.2], [0, 2.35], [-0.1, 2.2]], false); g.fillStyle = '#3a2f5a'; g.fill(); C.out(C.IL * 0.8);
               for (const sd of [-1, 1]) { C.pathPts([[sd * 0.42, 1.28], [sd * 0.6, 1.6], [sd * 0.3, 1.9], [sd * 0.1, 2.5], [sd * 0.05, 2.5], [sd * 0.38, 1.3]], false); g.fillStyle = sd < 0 ? '#ffffff' : '#dde2e7'; g.fill(); C.out(C.IL * 1.1); }
-              for (let k = 0; k < 3; k++) { const [bx, by] = C.P(-0.12, 2.7 + k * 0.4); g.beginPath(); g.arc(bx, by, 0.04 * C.s, 0, 7); g.fillStyle = '#c9ced6'; g.fill(); C.out(C.IL * 0.6); }
+              for (let k = 0; k < 3; k++) button(g, C, -0.12, 2.7 + k * 0.4, 0.045, '#f4f6f8', 4);
+              C.map('XF'); C.pathPts([[-0.07, 1.42], [0.07, 1.42], [0.1, 2.2], [0, 2.35], [-0.1, 2.2]], false); g.save(); g.clip(); for (let k = 0; k < 9; k++) C.stroke([[-0.12, 1.4 + k * 0.11], [0.12, 1.5 + k * 0.11]], C.IL * 1.2, 'rgba(200,190,240,0.35)'); g.restore();   // striped tie
+              C.map('XF'); if (C.VIS(0.5)) { const [cx, cy] = C.P(0.5, 1.9); g.fillStyle = '#9aa2ac'; g.fillRect(cx - 0.03 * C.s, cy - 0.05 * C.s, 0.06 * C.s, 0.1 * C.s); g.beginPath(); g.roundRect(cx - 0.13 * C.s, cy + 0.04 * C.s, 0.26 * C.s, 0.36 * C.s, 0.03 * C.s); g.fillStyle = '#f8f8fa'; g.fill(); C.out(C.IL * 0.6);   // ID badge on a clip
+                g.fillStyle = '#2a5aa0'; g.fillRect(cx - 0.13 * C.s, cy + 0.04 * C.s, 0.26 * C.s, 0.07 * C.s); g.fillStyle = '#8a8f9c'; g.fillRect(cx - 0.09 * C.s, cy + 0.14 * C.s, 0.09 * C.s, 0.11 * C.s); g.fillStyle = '#5a606c'; for (const k of [0.15, 0.2, 0.3]) g.fillRect(cx + 0.02 * C.s, cy + k * C.s, 0.08 * C.s, 0.02 * C.s); }
               // a pen in the breast pocket
               if (C.VIS(-0.5)) { C.pathPts([[-0.62, 1.85], [-0.3, 1.85], [-0.3, 2.1], [-0.62, 2.1]], false); g.fillStyle = '#e4e8ec'; g.fill(); C.out(C.IL * 0.8); C.stroke([[-0.4, 1.7], [-0.4, 1.95]], C.IL * 1.6, '#2a4a9a'); } }
             C.map('XK'); },
@@ -370,8 +412,8 @@ export const CAST = {
             if (C.VIS(-0.3)) { const [ex, ey] = C.P(-0.3, 2.18); g.beginPath(); g.arc(ex, ey, 0.04 * C.s, 0, 7); g.fillStyle = '#c8ccd4'; g.fill(); C.out(C.IL * 0.7); }
             C.map('XK'); } } },
       surgery: { col: cloth('#4f8f6a', '#4f8f6a', { cel: 'rgba(10,40,25,0.35)', shoe: '#e8ece8', shoeS: '#b0b8b0', accent: '#4f8f6a' }),
-        costume: { hood: false, pocket: false, sleeve: 'short', sleeveLen: 0.6,
-          body: (g, C) => { if (C.back) return; C.map('XF'); C.pathPts([[-0.32, 1.28], [0.32, 1.28], [0, 1.85]], false); g.fillStyle = '#3d7556'; g.fill(); C.out(C.IL); C.map('XK'); } } } },
+        costume: { hood: false, pocket: false, sleeve: 'short', sleeveLen: 0.6, fabric: 'cotton', pantsFabric: 'cotton', pantsCuff: false, shoe: 'dress',
+          body: (g, C) => { if (C.back) return; C.map('XF'); C.pathPts([[-0.32, 1.28], [0.32, 1.28], [0, 1.85]], false); g.fillStyle = '#3d7556'; g.fill(); C.out(C.IL); stF(g, C, [[-0.38, 1.3], [0, 1.95], [0.38, 1.3]], 'rgba(200,240,220,0.3)', false); patchPocket(g, C, -0.65, -0.3, 1.85, 2.2, '#4a8864', { stitch: 'rgba(200,240,220,0.3)' }); C.map('XK'); } } } },
     head: H => doctorHead(_g, H),
     // surgery gloves: the hands stay the rig's (the surgeon is mostly shown from the chest up)
   },
@@ -379,31 +421,40 @@ export const CAST = {
   old_boxer: { name: 'Old boxers', accent: '#b08a3a', height: 0.95, age: 76, outfits: ['gym'],
     base: { noBolt: true, badge: false, eyeStyle: 'dot', bottom: 'pants', lean: 0.08 }, face: { cut: 0.05, squint: 0.15, mouth: 'smirk' },
     outfit: { gym: {} },
-    dyn: o => { const M = OLD[((o.n || 1) - 1) % 4]; return { col: cloth(M.top, M.pants, { shoe: '#e8e4ea', shoeS: '#b0aab8', accent: '#8a8490' }), build: (o.n || 1) % 2 ? 'regular' : 'slim', scale: [1, 1.04, 0.96, 0.98][((o.n || 1) - 1) % 4], costume: { hood: false, pocket: false, sleeve: M.sleeve || 'long', hem: M.sleeve === 'none' ? false : undefined } }; },
+    dyn: o => { const M = OLD[((o.n || 1) - 1) % 4]; return { col: cloth(M.top, M.pants, { shoe: '#e8e4ea', shoeS: '#b0aab8', accent: '#8a8490' }), build: (o.n || 1) % 2 ? 'regular' : 'slim', scale: [1, 1.04, 0.96, 0.98][((o.n || 1) - 1) % 4], costume: Object.assign({ hood: false, pocket: false, sleeve: M.sleeve || 'long', hem: M.sleeve === 'none' ? false : undefined }, M.cs || {}) }; },
     head: H => OLD[(((H.opts && H.opts.n) || 1) - 1) % 4].head(H) },
 
   // CORNERMAN (Dex's): black zip polo with a red stripe, a red towel over the shoulder, a backward cap. Holds pads, rosins gloves.
   cornerman: { name: 'Cornerman', accent: '#2a2a32', height: 1.0, age: 40, outfits: ['corner'],
     base: { noBolt: true, badge: false, eyeStyle: 'dot', bottom: 'pants', build: 'regular' }, face: { cut: 0.15, squint: 0.1, mouth: 'grim' },
     outfit: { corner: { col: cloth('#26262e', '#3a3c46', { shoe: '#e8e4ea', shoeS: '#b0aab8', accent: DEX_RED }),
-      costume: { hood: false, pocket: false, sleeve: 'short',
-        body: (g, C) => { if (C.back) return; C.map('XF'); C.stroke([[-0.9, 1.75], [0.9, 1.75]], C.IL * 2, DEX_RED); C.stroke([[0, 1.3], [0, 1.9]], C.IL * 1.3, '#9a9aa6'); C.map('XK'); },
+      costume: { hood: false, pocket: false, sleeve: 'short', fabric: 'jersey', pantsFabric: 'twill', pantsCuff: false,
+        body: (g, C) => { if (C.back) return; C.map('XF'); C.stroke([[-0.9, 1.75], [0.9, 1.75]], C.IL * 2, DEX_RED); zipper(g, C, 0, 1.3, 1.95, '#b8b8c2');
+          for (const sd of [-1, 1]) { if (C.as > 0.8 && sd === C.dir) continue; C.pathPts([[sd * 0.03, 1.14], [sd * 0.38, 1.18], [sd * 0.34, 1.42], [sd * 0.05, 1.3]], false); g.fillStyle = '#1c1c22'; g.fill(); C.out(C.IL); stF(g, C, [[sd * 0.07, 1.2], [sd * 0.32, 1.23]], 'rgba(255,255,255,0.2)', false); }   // polo collar
+          C.map('XK'); },
         collar: (g, C) => { C.map('XK'); const sd = C.T === 0 ? -1 : -C.dir; C.pathPts([[sd * 0.35, 1.15], [sd * 0.95, 1.4], [sd * 1.05, 2.4], [sd * 0.8, 2.45], [sd * 0.7, 1.6], [sd * 0.25, 1.35]], false);   // the red towel over one shoulder
-          g.fillStyle = '#b81822'; g.fill(); C.out(C.IL * 1.4); C.stroke([[sd * 0.88, 2.3], [sd * 0.98, 2.3]], C.IL * 2, '#f1ecf4'); C.map('XK'); } } } },
+          g.fillStyle = '#b81822'; g.fill(); C.out(C.IL * 1.4); DET.tex(g, 'terry', C.x, C.y, C.s); for (const v of [2.15, 2.22]) C.stroke([[sd * 0.74, v], [sd * 1.04, v]], C.IL * 1.6, '#f1ecf4');
+          for (let k = 0; k < 6; k++) C.stroke([[sd * (0.82 + k * 0.035), 2.44], [sd * (0.82 + k * 0.035), 2.52]], C.IL * 0.8, '#b81822'); C.map('XK'); } } } },
     head: H => capHat(_g, H, '#1c1c22', { backwards: true }) },
 
   // DEX_FATHER, the landlord: long camel overcoat over a dark suit, a red tie (Dex's red, quietly), slicked-back grey hair; a phone always in hand.
   dex_father: { name: "Dex's father", accent: '#b98a52', height: 1.04, age: 48, outfits: ['coat'],
     base: { noBolt: true, badge: false, eyeStyle: 'blade', bottom: 'pants', build: 'regular' }, face: { cut: 0.28, squint: 0.18, mouth: 'smirk' },
     outfit: { coat: { col: cloth('#b98a52', '#26262e', { shoe: '#1a1210', shoeS: '#0a0806', accent: '#1a1210', cel: 'rgba(60,30,10,0.35)' }),
-      costume: { hood: false, pocket: false, hem: false,
+      costume: { hood: false, pocket: false, hem: false, fabric: 'wool', pantsFabric: 'wool', pantsCuff: false, crease: true, shoe: 'dress', cuffRib: false,
         body: (g, C) => { C.map('XK'); const kn = 5.05, sw = C.sw; C.pathPts([[-sw + 0.02, C.hemTop - 0.3], [sw - 0.02, C.hemTop - 0.3], [sw + 0.14, kn], [-sw - 0.14, kn]], false);
-          g.fillStyle = C.grad(-sw, 3, sw, 3, [[0, '#d0a06a'], [0.5, '#b98a52'], [1, '#7a5530']]); g.fill(); C.out();
+          g.fillStyle = C.grad(-sw, 3, sw, 3, [[0, '#d0a06a'], [0.5, '#b98a52'], [1, '#7a5530']]); g.fill(); C.out(); texPart(g, C, 'wool');
+          if (C.back) { C.map('XB'); C.stroke([[0, 4.1], [0, kn]], C.IL * 1.3, 'rgba(60,30,10,0.6)'); C.stroke([[-C.sw + 0.1, 2.0], [C.sw - 0.1, 2.0]], C.IL * 0.8, 'rgba(60,30,10,0.35)'); }   // back vent, yoke seam
           if (!C.back) { C.map('XF'); C.pathPts([[-0.4, 1.3], [0.4, 1.3], [0.1, 2.6], [-0.1, 2.6]], false); g.fillStyle = '#26262e'; g.fill(); C.out(C.IL);
             C.pathPts([[-0.16, 1.3], [0.16, 1.3], [0.04, 1.8], [-0.04, 1.8]], false); g.fillStyle = '#f2eee6'; g.fill();
             C.pathPts([[-0.06, 1.38], [0.06, 1.38], [0.09, 2.15], [0, 2.3], [-0.09, 2.15]], false); g.fillStyle = '#b3121c'; g.fill(); C.out(C.IL * 0.7);
+            C.pathPts([[-0.08, 1.3], [0.08, 1.3], [0.06, 1.42], [-0.06, 1.42]], false); g.fillStyle = '#8a0c14'; g.fill(); C.out(C.IL * 0.6); C.stroke([[0, 1.45], [0.01, 1.6]], C.IL * 0.8, 'rgba(0,0,0,0.45)');   // knot + dimple
+            for (const sd of [-1, 1]) { C.pathPts([[sd * 0.16, 1.28], [sd * 0.05, 1.3], [sd * 0.12, 1.48]], false); g.fillStyle = '#ffffff'; g.fill(); C.out(C.IL * 0.6); }   // shirt collar points
             for (const sd of [-1, 1]) { C.pathPts([[sd * 0.45, 1.25], [sd * 0.68, 1.55], [sd * 0.4, 1.85], [sd * 0.12, 2.65], [sd * 0.06, 2.65], [sd * 0.42, 1.3]], false); g.fillStyle = sd < 0 ? '#d0a06a' : '#a77a46'; g.fill(); C.out(C.IL * 1.1); }
-            C.stroke([[0.1, 2.6], [0.12, kn]], C.IL * 1.3, 'rgba(60,30,10,0.6)'); for (let k = 0; k < 2; k++) { const [bx, by] = C.P(-0.16, 2.9 + k * 0.5); g.beginPath(); g.arc(bx, by, 0.05 * C.s, 0, 7); g.fillStyle = '#3a2614'; g.fill(); } }
+            C.stroke([[0.1, 2.6], [0.12, kn]], C.IL * 1.3, 'rgba(60,30,10,0.6)'); for (let k = 0; k < 2; k++) button(g, C, -0.16, 2.9 + k * 0.5, 0.06, '#3a2614', 4);
+            for (const sd of [-1, 1]) stF(g, C, [[sd * 0.4, 1.35], [sd * 0.58, 1.58], [sd * 0.36, 1.83]], 'rgba(255,230,190,0.35)');   // lapel pick stitch
+            for (const sd of [-1, 1]) { if (!C.VIS(sd * 0.55)) continue; C.pathPts([[sd * 0.32, 3.6], [sd * 0.8, 3.58], [sd * 0.82, 3.74], [sd * 0.33, 3.76]], false); g.fillStyle = '#a77a46'; g.fill(); C.out(C.IL * 0.9); stF(g, C, [[sd * 0.36, 3.7], [sd * 0.78, 3.69]], 'rgba(255,230,190,0.3)', false); }   // flap pockets
+            if (C.VIS(-0.55)) C.stroke([[-0.6, 1.95], [-0.32, 1.93]], C.IL * 1.4, 'rgba(60,30,10,0.55)'); }   // breast welt pocket
           C.map('XK'); } } } },
     head: H => hairShape(_g, H, { col: '#4e4a56', sheen: 'rgba(230,230,240,0.6)', hairY: 0.6, k: 1,
       front: [[1.35, 0.97], [1.05, 1.12], [0.5, 1.2, 1], [0, 1.22], [-0.5, 1.2, 1], [-1.05, 1.12], [-1.35, 0.97]],
@@ -414,8 +465,8 @@ export const CAST = {
   // DEX_FRIEND n 1..2 (13; c08 older): 1 = lime windbreaker and a flat-brim cap; 2 = mustard t-shirt, curly hair. They laugh, point, run.
   dex_friend: { name: "Dex's friends", accent: '#9ac43a', height: 1.0, outfits: ['street'],
     base: { noBolt: true, badge: false, eyeStyle: 'dot', bottom: 'pants' }, face: { cut: 0.12, squint: 0.1, mouth: 'smirk' }, outfit: { street: {} },
-    dyn: o => (o.n || 1) % 2 ? { col: cloth('#9ac43a', '#2c3040', { shoe: '#f0eef2', shoeS: '#b8b2c2', accent: '#2c3040' }), costume: { hood: false, pocket: false, body: (g, C) => { if (C.back) return; C.map('XF'); C.stroke([[0, 1.32], [0, C.hemTop]], C.IL * 1.3, 'rgba(30,50,10,0.6)'); C.stroke([[-0.9, 2.1], [0.9, 2.1]], C.IL * 2.4, '#2c3040'); C.map('XK'); } } }
-      : { col: cloth('#d8a838', '#3a4a6a', { shoe: '#e05030', shoeS: '#902a18', accent: '#f0eef2' }), costume: { hood: false, pocket: false, sleeve: 'short' }, scale: 0.97 },
+    dyn: o => (o.n || 1) % 2 ? { col: cloth('#9ac43a', '#2c3040', { shoe: '#f0eef2', shoeS: '#b8b2c2', accent: '#2c3040' }), costume: { hood: false, pocket: false, fabric: 'nylon', pantsFabric: 'twill', pantsCuff: false, body: (g, C) => { if (C.back) return; C.map('XF'); C.stroke([[-0.9, 2.1], [0.9, 2.1]], C.IL * 2.4, '#2c3040'); zipper(g, C, 0, 1.32, C.hemTop, '#2c3040'); for (const sd of [-1, 1]) if (C.VIS(sd * 0.5)) { C.stroke([[sd * 0.3, 2.5], [sd * 0.45, 2.95]], C.IL * 1.4, 'rgba(0,0,0,0.5)'); stF(g, C, [[sd * 0.36, 2.48], [sd * 0.51, 2.93]], 'rgba(255,255,255,0.25)', false); } C.stroke([[-0.5, 1.2], [-0.2, 1.75], [0, 1.8]], C.IL * 0.7, 'rgba(255,255,255,0.18)'); C.map('XK'); } } }
+      : { col: cloth('#d8a838', '#3a4a6a', { shoe: '#e05030', shoeS: '#902a18', accent: '#f0eef2' }), costume: { hood: false, pocket: false, sleeve: 'short', fabric: 'jersey', pantsFabric: 'twill', pantsCuff: false, collar: (g, C) => { if (C.back) return; C.map('XF'); C.stroke([[-0.3, 1.18], [0, 1.36], [0.3, 1.18]], C.IL * 2.6, '#c89428'); stF(g, C, [[-0.3, 1.24], [0, 1.42], [0.3, 1.24]], 'rgba(80,50,0,0.4)', false); C.map('XK'); } }, scale: 0.97 },
     head: H => ((H.opts && H.opts.n) || 1) % 2 ? capHat(_g, H, '#1e2a40', { logo: '#9ac43a' }) : hairShape(_g, H, { col: '#1e1418', sheen: 'rgba(255,200,150,0.35)', hairY: 0.62, k: 1,
       front: [[1.35, 0.97], [1.2, 1.2, 1], [0.9, 1.25], [0.6, 1.38, 1], [0.3, 1.3], [0, 1.42, 1], [-0.3, 1.3], [-0.6, 1.38, 1], [-0.9, 1.25], [-1.2, 1.2, 1], [-1.35, 0.97]],
       side: [[1.1, 0.97], [0.9, 1.25, 1], [0.6, 1.3], [0.3, 1.4, 1], [0, 1.32], [-0.4, 1.42, 1], [-0.8, 1.32], [-1.2, 1.38, 1], [-1.6, 1.25], [-1.9, 1.15, 1], [-2.1, 0.95]],
@@ -425,9 +476,9 @@ export const CAST = {
   sparring_partner: { name: 'Sparring partner', accent: '#2a55d0', height: 1.02, age: 20, outfits: ['spar', 'street'],
     base: { noBolt: true, badge: false, eyeStyle: 'blade', bottom: 'shorts', build: 'regular' }, face: { cut: 0.3, squint: 0.15, mouth: 'smirk' },
     outfit: { spar: { col: Object.assign(cloth('#8a8c96', '#1c1c24'), { sh: '#1c1c24', shL: '#2e2e3a', shS: '#0e0e14', shoe: '#1c1c24', shoeS: '#0a0a0e', accent: '#2a55d0' }),
-        costume: { sleeve: 'none', armW: 0.85, hood: false, pocket: false, gloves: true, gloveCol: '#2a55d0',
+        costume: { sleeve: 'none', armW: 0.85, hood: false, pocket: false, gloves: true, gloveCol: '#2a55d0', fabric: 'jersey', shortsFabric: 'satin', piping: '#2a55d0',
           body: (g, C) => { C.map('XF'); if (!C.back) C.stroke([[-0.45, 1.3], [0, 1.6], [0.45, 1.3]], C.IL * 1.8, 'rgba(0,0,0,0.3)'); C.map('XK'); } } },
-      street: { col: cloth('#2a55d0', '#2c2c34'), costume: { hood: false, pocket: false } } },
+      street: { col: cloth('#2a55d0', '#2c2c34'), costume: { hood: false, pocket: false, fabric: 'nylon', pantsFabric: 'jersey', body: (g, C) => { if (!C.back) zipper(g, C, 0, 1.32, C.hemTop); } } } },
     head: H => { if (!H.opts || H.opts.outfit !== 'street') headgear(_g, H, '#2a55d0'); else hairShape(_g, H, { col: '#16101c', hairY: 0.68, k: 1, front: [[1.3, 0.97], [0.6, 1.08], [0, 1.1], [-0.6, 1.08], [-1.3, 0.97]], side: [[1.0, 0.97], [0.4, 1.08], [-0.4, 1.1], [-1.2, 1.06], [-2.0, 0.96]] }); } },
 };
 

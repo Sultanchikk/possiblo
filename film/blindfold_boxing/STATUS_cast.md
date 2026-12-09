@@ -44,6 +44,7 @@ In a hand: `drawCast(..., { hold: { R: 'coin', L: ['envelope', { open: true, at:
 Set pieces (heavy bag, stool, bell, eye chart, line cart, sign) belong to bx-sets.
 
 ## Notes for chunk sessions
+- **Maximum detail** (docs/STYLE.md): every costume has real-garment details (references: `cast_refs.md`); the rig's detail layer `lib/rig_detail.js` is on by default (`detail: false` turns it off, e.g. for tiny far figures if they shimmer).
 - **Anger = a clean zigzag mouth on every character** (user's rule, docs/STYLE.md): `parseFace` turns `rage` eyes and any `teeth` / `snarl` into `zigzag` (kirito2d draws teeth/snarl as the zigzag too). New characters keep their angry face on `zigzag`. Sheet: `sheet_cast_angry.js`.
 - **Overhead shots** (c01_s020, c11_s014, c11_s015, c12_s023, c12_s026f–g, c12_s029–031): never tilt the camera over standing cards past 45° (docs/STYLE.md). For a true top-down view draw the characters with `lib/cast_top.js` `drawCastTop` on the floor art (lying: `lie_back`, `lie_front`; standing tiny in `arena_wide`: `stand`, `guard`, `punch`, `walk`).
 - `lib/cast_card.js` `castCard(E, opts, {sM, ppm, pos, rim})`: a cast member as a lit card (rim presets `RIM.top` for the arena) with a contact shadow; `P.set(opts)` redraws.

@@ -6,7 +6,7 @@
 //        kid, face, lookX, bottom: 'shorts'|'pants', tilt, badge}
 // Turning uses a cylinder torso model: front-surface details slide toward the facing side and foreshorten,
 // the far arm/leg go behind the body, the hood bunches behind the neck, the head's face slides with drawHead({turn}).
-import { drawHead, FACES } from '/scenes/lib/kirito2d.js'; import { BIKE, pedalAt } from '/scenes/lib/bike2d.js';
+import { drawHead, FACES } from '/scenes/lib/kirito2d.js'; import * as DET from '/scenes/lib/rig_detail.js'; import { BIKE, pedalAt } from '/scenes/lib/bike2d.js';
 
 const COL0 = { h: '#7748cc', hL: '#9a72ea', hS: '#5532a0', hD: '#3f2380', lining: '#2c1858', fold: 'rgba(40,16,90,0.55)', rib: 'rgba(40,16,90,0.45)',
   str: '#f1eaff', aglet: '#c9c3d6', skin: '#2f2643', skinL: '#4a3f66', skinS: '#1d1729', sh: '#4a3a28', shL: '#5e4a34', shS: '#33281b',
@@ -64,7 +64,7 @@ function drawFigure(g, x, y, s, opts = {}) {
   const M0i = g.getTransform().inverse(), HANDS = {};   // hand centres / wrists in the caller's coords, for props (opts.over)
   const GA = GAITS[opts.gait || 'normal'] || GAITS.normal;
   const COL = opts.col ? Object.assign({}, COL0, opts.col) : COL0;   // recolour for other stick-figure characters (passers-by)
-  const CS = opts.costume || {};   // other characters (lib/cast2d.js): clothes hooks; Kirito passes none, so nothing below changes for him
+  const CS = opts.costume || {}, DT = opts.detail !== false, FAB = CS.fabric || 'fleece', FABP = CS.pantsFabric || 'jersey';   // DT: the detail layer (rig_detail.js, STYLE 'Maximum detail'); other characters (lib/cast2d.js): clothes hooks; Kirito passes none, so nothing below changes for him
   const kid = !!opts.kid, poseA = opts.pose || 'relaxed', pose2 = opts.pose2 || null, mix = pose2 ? Math.max(0, Math.min(1, opts.mix ?? 0)) : 0, b = opts.bodyK ?? (kid ? 0.66 : 0.95), OL = 0.075 * s, IL = 0.032 * s;
   const F = Object.assign({}, FACES[opts.face || 'level'], opts.faceOver || {});
   const back = !!opts.back, T = Math.max(-1, Math.min(1, opts.turn || 0)), th = T * Math.PI / 2, c = Math.cos(th), sn = Math.sin(th), as = Math.abs(sn), dir = T >= 0 ? 1 : -1;
@@ -142,8 +142,15 @@ function drawFigure(g, x, y, s, opts = {}) {
     if (shoe) { // sneaker: chunky sole, toe cap, laces, a purple side stripe
       g.save(); g.beginPath(); g.moveTo(-hw * (as > 0.3 ? 0.8 : 1), 0); g.quadraticCurveTo(-hw, -h, -0.02 * s, -h); g.quadraticCurveTo(hw * L, -h * 0.7, hw * L, 0); g.closePath(); g.clip();
       g.fillStyle = COL.shoeS; g.fillRect(-hw * 1.2, -0.085 * s, hw * (1.3 + L), 0.09 * s);
-      g.fillStyle = COL.accent; g.fillRect(-hw * 1.2, -0.13 * s, hw * (1.3 + L), 0.035 * s); g.restore();
-      g.beginPath(); g.moveTo(-hw * 1.0, -0.085 * s); g.lineTo(hw * L, -0.085 * s); out(IL);
+      g.fillStyle = COL.accent; g.fillRect(-hw * 1.2, -0.13 * s, hw * (1.3 + L), 0.035 * s);
+      if (DT && CS.shoe === 'dress') { g.fillStyle = 'rgba(255,255,255,0.28)'; g.beginPath(); g.ellipse(hw * L * 0.55, -h * 0.55, hw * 0.3, h * 0.13, -0.3, 0, 7); g.fill(); }   // polished toe
+      if (DT && CS.shoe !== 'dress') { g.strokeStyle = 'rgba(40,30,60,0.45)'; g.lineWidth = IL * 0.5; for (let q = -hw * 1.1; q < hw * L; q += 0.05 * s) { g.beginPath(); g.moveTo(q, -0.025 * s); g.lineTo(q + 0.015 * s, 0); g.stroke(); }   // sole tread
+        g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillRect(-hw * 1.2, -0.08 * s, hw * (1.3 + L), 0.012 * s); }   // sole top edge catching the light
+      g.restore();
+      if (DT && CS.shoe === 'dress') DET.stitch(g, [[-hw * 0.8, -0.1 * s], [hw * L * 0.95, -0.1 * s]], s * 0.7, 'rgba(200,180,150,0.45)', false);   // welt stitch
+      if (DT && CS.shoe !== 'dress') { DET.stitch(g, [[-hw * 0.85, -0.16 * s], [hw * L * 0.4, -0.17 * s], [hw * L * 0.9, -0.12 * s]], s * 0.8, 'rgba(120,110,140,0.6)');   // upper stitching
+        if (as > 0.3) { g.beginPath(); g.roundRect(-hw * 0.82, -h * 0.98, 0.06 * s, 0.12 * s, 0.02 * s); g.fillStyle = COL.accent; g.fill(); out(IL * 0.6); } }   // heel pull tab (seen from the side)
+      g.beginPath(); g.moveTo(-hw * (as > 0.3 ? 0.8 : 1.0), -0.085 * s); g.lineTo(hw * L, -0.085 * s); out(IL);
       g.beginPath(); g.moveTo(hw * L * (as > 0.3 ? 0.45 : 0.5), -0.085 * s); g.quadraticCurveTo(hw * L * 0.72, -h * 0.55, hw * L * 0.95, -0.09 * s); out(IL * 0.8, 'rgba(30,20,50,0.5)');   // toe cap
       for (let q = 0; q < 3; q++) { const lxp = (as > 0.3 ? -0.02 + q * 0.06 : -0.08 + q * 0.08) * s; g.beginPath(); g.moveTo(lxp - 0.03 * s, -h * 0.92 + q * 0.015 * s); g.lineTo(lxp + 0.04 * s, -h * 0.82 + q * 0.015 * s); out(IL * 0.9, COL.in2); } }
     else for (let i = 0; i < 3; i++) { const tx = as > 0.3 ? hw * L - (0.05 + i * 0.07) * s : (-0.08 + i * 0.08) * s; g.beginPath(); g.moveTo(tx, -0.09 * s); g.lineTo(tx + 0.01 * s, -0.005 * s); out(IL * 0.9); }
@@ -165,11 +172,14 @@ function drawFigure(g, x, y, s, opts = {}) {
     if (opts.bottom === 'pants') {
       tube([[...H0, 0.38 * W1], [...mid(H0, K0, 0.45), 0.33 * W1], [...K0, 0.255 * W1], [...mid(K0, A0, 0.55), 0.22 * W1], [...A0, 0.215 * W1]],
         far ? COL.pantsD : grad(-0.6, 4, 0.7, 4, [[0, COL.pantsL], [0.4, COL.pants], [1, COL.pantsS]]));
+      if (CS.pantsStripe) { g.save(); g.lineCap = 'butt'; g.strokeStyle = far ? shadeHex(CS.pantsStripe, -0.4) : CS.pantsStripe; g.lineWidth = 0.07 * s; const ox = sd * c * 0.17; g.beginPath(); g.moveTo(x + (H0[0] + ox) * s, y + (H0[1] + 0.1) * s); g.lineTo(x + (K0[0] + ox * 0.85) * s, y + K0[1] * s); g.lineTo(x + (A0[0] + ox * 0.8) * s, y + (A0[1] - 0.02) * s); g.stroke(); g.restore(); }   // track-pant side stripe
+      if (DT && CS.crease && !far) { const cx0 = sd * c * 0.02 + dir * as * 0.08; g.beginPath(); g.moveTo(x + (H0[0] + cx0) * s, y + (H0[1] + 0.35) * s); g.lineTo(x + (K0[0] + cx0) * s, y + K0[1] * s); g.lineTo(x + (A0[0] + cx0) * s, y + (A0[1] - 0.05) * s); out(IL * 0.6, 'rgba(255,255,255,0.16)'); }   // pressed trouser crease
+      if (DT) { DET.tex(g, FABP, x, y, s, far ? 0.6 : 1); if (!far && as > 0.3) DET.stitch(g, [[x + (H0[0] - dir * 0.06) * s, y + (H0[1] + 0.25) * s], [x + (K0[0] - dir * 0.05) * s, y + K0[1] * s], [x + (A0[0] - dir * 0.05) * s, y + (A0[1] - 0.08) * s]], s, 'rgba(255,255,255,0.18)', false); }
       if (!far) { const n = [-Math.sin(shinDir), Math.cos(shinDir)];
         L2([K0[0] - 0.13, K0[1] - 0.05], [K0[0], K0[1] + 0.03], [K0[0] + 0.11, K0[1] - 0.07], IL * 0.9);                                        // knee fold
         const bpt = mid(K0, A0, 0.8); L2([bpt[0] - n[0] * 0.18, bpt[1] - n[1] * 0.18], [bpt[0] + 0.02, bpt[1] + 0.06], [bpt[0] + n[0] * 0.18, bpt[1] + n[1] * 0.18], IL * 0.9, 'rgba(8,10,20,0.55)'); }
       { g.save(); g.translate(x + A0[0] * s, y + A0[1] * s); g.rotate(shinDir - Math.PI / 2); const cw = 0.2 * W1 * s, ch = (Y(6.3) - Y(6.1)) * s;
-        g.beginPath(); g.roundRect(-cw, -ch * 0.15, cw * 2, ch, 0.05 * s); g.fillStyle = far ? COL.pantsD : COL.pantsS; g.fill(); out(); g.restore(); }
+        g.beginPath(); g.roundRect(-cw, -ch * 0.15, cw * 2, ch, 0.05 * s); g.fillStyle = far ? COL.pantsD : COL.pantsS; g.fill(); out(); if (DT && CS.pantsCuff !== false) DET.ribs(g, [-cw, -ch * 0.1], [cw, -ch * 0.1], [0, ch * 0.88], 7, 'rgba(0,0,0,0.35)', IL * 0.6); g.restore(); }
       foot(x + (A0[0] + 0.03 * sd * c) * s, y + (A0[1] + SOLE) * s, true, far, footRot);
     } else {
       tube([[...H0, 0.22], [...mid(H0, K0, 0.5), 0.2], [...K0, 0.165], [...mid(K0, A0, 0.3), 0.2], [...mid(K0, A0, 0.85), 0.12], [...A0, 0.13]],
@@ -182,7 +192,10 @@ function drawFigure(g, x, y, s, opts = {}) {
   MAP = XK;
   if (opts.bottom !== 'pants') {
     { const nY = 4.42 - 0.42 * c; pathPts([[-0.8, 3.15], [0.8, 3.15], [0.86, 3.8], [0.9, 4.42], [0.08, 4.42], [0.02, nY], [-0.02, nY], [-0.08, 4.42], [-0.9, 4.42], [-0.86, 3.8]], false); }
-    g.fillStyle = grad(-0.9, 3.2, 0.9, 4.4, [[0, COL.shL], [0.5, COL.sh], [1, COL.shS]]); g.fill(); out();
+    g.fillStyle = grad(-0.9, 3.2, 0.9, 4.4, [[0, COL.shL], [0.5, COL.sh], [1, COL.shS]]); g.fill(); out(); if (DT) DET.tex(g, CS.shortsFabric || FABP, x, y, s);
+    if (DT && CS.shortsFabric === 'satin') { g.save(); g.clip(); for (const [u, a] of [[-0.55, 0.32], [-0.38, 0.16], [0.4, 0.14], [0.62, 0.22]]) stroke([[u, 3.25], [u + 0.06, 3.85], [u - 0.02, 4.4]], IL * (a > 0.2 ? 2.6 : 1.6), `rgba(255,255,255,${a})`); g.restore();   // satin sheen
+      if (CS.piping) for (const sd of [-1, 1]) { if (as > 0.8 && sd === dir) continue; stroke([[sd * 0.82, 3.2], [sd * 0.86, 3.8], [sd * 0.88, 4.2]], IL * 1.6, CS.piping); }   // contrast piping on the side seams
+      for (const sd of [-1, 1]) { if (as > 0.8 && sd === dir) continue; stroke([[sd * 0.88, 4.42], [sd * 0.8, 4.18]], IL * 1.2, 'rgba(0,0,0,0.6)'); } }   // side splits
     stroke([[-0.86, 4.3], [-0.1, 4.3]], IL, 'rgba(0,0,0,0.35)'); stroke([[0.1, 4.3], [0.88, 4.3]], IL, 'rgba(0,0,0,0.35)');
     stroke([[0.55, 3.45], [0.62, 3.9], [0.58, 4.25]], IL, 'rgba(0,0,0,0.4)'); stroke([[-0.5, 3.5], [-0.42, 3.75], [-0.48, 4.1]], IL, 'rgba(0,0,0,0.3)');
     MAP = XF; if (as < 0.8) stroke([[0.02, 3.6], [0.02, 3.98]], IL, 'rgba(0,0,0,0.4)'); MAP = XK;
@@ -288,10 +301,10 @@ function drawFigure(g, x, y, s, opts = {}) {
     const tp = [[S[0], S[1], up + 0.02], [(S[0] + E[0]) / 2, (S[1] + E[1]) / 2, up + 0.01], [E[0], E[1], up - 0.02], [(E[0] + W[0]) / 2, (E[1] + W[1]) / 2, lo + 0.02], [W[0], W[1], lo - 0.02]];
     MAP = XS; const fill = A.far ? COL.hS : sd > 0 ? grad(sd * sw, 1.5, sd * (sw + 0.3), 1.5, [[0, COL.h], [1, COL.hS]]) : grad(sd * (sw + 0.3), 1.5, sd * sw, 1.5, [[0, COL.hL], [1, COL.h]]);
     const slv = CS.sleeve || 'long';
-    if (slv === 'long') tube(tp, fill);
+    if (slv === 'long') { tube(tp, fill); if (DT) DET.tex(g, FAB, x, y, s, A.far ? 0.6 : 1); }
     else { const skinF = A.far ? COL.skinS : grad(sd * (sw + 0.3), 1.5, sd * sw, 1.5, [[0, COL.skinL], [1, COL.skin]]), aw = CS.armW ?? 0.8;   // bare arm, then a short sleeve over the shoulder
       tube(tp.map(q => [q[0], q[1], q[2] * aw]), skinF);
-      if (slv === 'short') { const m2 = (a, c2, t) => [a[0] + (c2[0] - a[0]) * t, a[1] + (c2[1] - a[1]) * t], e2 = m2(S, E, CS.sleeveLen ?? 0.62); tube([[S[0], S[1], up + 0.05], [...m2(S, e2, 0.5), up + 0.04], [...e2, up + 0.03]], fill); } }
+      if (slv === 'short') { const m2 = (a, c2, t) => [a[0] + (c2[0] - a[0]) * t, a[1] + (c2[1] - a[1]) * t], e2 = m2(S, E, CS.sleeveLen ?? 0.62); tube([[S[0], S[1], up + 0.05], [...m2(S, e2, 0.5), up + 0.04], [...e2, up + 0.03]], fill); if (DT) DET.tex(g, FAB, x, y, s, A.far ? 0.6 : 1); } }
     const [sx, sy] = [x + S[0] * s, y + S[1] * s], [ex, ey] = [x + E[0] * s, y + E[1] * s], [wx, wy] = [x + W[0] * s, y + W[1] * s];
     // elbow folds on the inner side of the bend
     { const bx = (sx + wx) / 2 - ex, by = (sy + wy) / 2 - ey, bn = Math.hypot(bx, by) || 1, a0 = Math.atan2(by, bx);
@@ -305,7 +318,7 @@ function drawFigure(g, x, y, s, opts = {}) {
     if (A.hand === 'pocket') return;
     const ang = Math.atan2(wy - ey, wx - ex) - Math.PI / 2;
     g.save(); g.translate(wx, wy); g.rotate(ang);
-    if (slv === 'long') { g.beginPath(); g.rect(-0.19 * s, -0.16 * s, 0.38 * s, 0.2 * s); g.fillStyle = A.far ? COL.hD : COL.hS; g.fill(); out(); }
+    if (slv === 'long') { g.beginPath(); g.rect(-0.19 * s, -0.16 * s, 0.38 * s, 0.2 * s); g.fillStyle = A.far ? COL.hD : COL.hS; g.fill(); out(); if (DT && CS.cuffRib !== false) DET.ribs(g, [-0.19 * s, -0.15 * s], [0.19 * s, -0.15 * s], [0, 0.18 * s], 8, COL.rib, IL * 0.6); }
     g.translate(0, 0.02 * s); if (!(CS.hand && CS.hand(g, s * 1.35, sd, A.hand, A.far, { s, OL, IL, COL, ang }))) hand(s * 1.35, sd, A.hand, A.far); g.restore(); };
 
   g.save(); applyLean();
@@ -320,12 +333,22 @@ function drawFigure(g, x, y, s, opts = {}) {
   g.save(); pathPts(bodyPts); g.clip();
   pathPts([[sw * 0.35, 1.1], [sw * 0.2, 2.0], [sw * 0.42, 3.5], [sw + 0.5, 3.5], [sw + 0.5, 1.1]], false); g.fillStyle = COL.cel || 'rgba(55,25,120,0.42)'; g.fill();          // cel shadow side
   { const [cx, cy] = P(0, 1.42); g.beginPath(); g.ellipse(cx + XF(0) * s * 0.3, cy, 0.85 * k * s, 0.32 * s, 0, 0, 7); g.fillStyle = 'rgba(30,10,70,0.38)'; g.fill(); }   // head cast shadow
+  if (DT) { pathPts(bodyPts); DET.tex(g, FAB, x, y, s);
+    if (CS.hood !== false && !back) { MAP = XF;   // raglan seams from the neckline to the underarm, a soft drape fold over the hem rib, underarm folds
+      for (const sd of [-1, 1]) { if (VIS(sd * 0.7)) DET.stitch(g, [P(sd * 0.42, 1.27), P(sd * 0.68, 1.45), P(sd * (sw - 0.03), 1.8)], s, 'rgba(255,255,255,0.22)');
+        if (VIS(sd * 0.45)) stroke([[sd * 0.28, 2.98], [sd * 0.42, 3.1], [sd * 0.58, 3.0]], IL * 0.8, COL.fold);
+        if (VIS(sd * (sw - 0.15))) stroke([[sd * (sw - 0.06), 1.88], [sd * (sw - 0.2), 2.02], [sd * (sw - 0.24), 2.2]], IL * 0.7, COL.fold); }
+      MAP = XK; } }
   g.restore(); pathPts(bodyPts); out();
-  if (CS.hem !== false) pathPts([[-sw + 0.06 + tw, hemTop - 0.02], [sw - 0.06 - tw, hemTop - 0.02], [sw - 0.1 - tw, hem], [-sw + 0.1 + tw, hem]], false); if (CS.hem !== false) { g.fillStyle = grad(-sw, hem, sw, hem, [[0, COL.h], [1, COL.hD]]); g.fill(); out(); }
+  if (CS.hem !== false) pathPts([[-sw + 0.06 + tw, hemTop - 0.02], [sw - 0.06 - tw, hemTop - 0.02], [sw - 0.1 - tw, hem], [-sw + 0.1 + tw, hem]], false); if (CS.hem !== false) { g.fillStyle = grad(-sw, hem, sw, hem, [[0, COL.h], [1, COL.hD]]); g.fill(); out();
+    if (DT) { g.save(); g.clip(); MAP = XF; for (let u = -sw + 0.1; u < sw - 0.05; u += 0.065) if (VIS(u)) stroke([[u, hemTop], [u, hem]], IL * 0.6, COL.rib); MAP = XK; g.restore(); } }
   // kangaroo pocket (front surface)
   const drawPocket = () => { MAP = XF;
     pathPts([[-pw, pt], [pw, pt], [pw + 0.04, pt + 0.05], [pw + 0.24, pb - 0.12], [pw + 0.2, pb], [-pw - 0.2, pb], [-pw - 0.24, pb - 0.12], [-pw - 0.04, pt + 0.05]], false);
     g.fillStyle = grad(-pw, pt, pw, pb, [[0, COL.h], [1, COL.hS]]); g.fill(); out(IL * 1.6);
+    if (DT) { DET.tex(g, FAB, x, y, s); DET.stitch(g, [P(-pw + 0.02, pt + 0.07), P(pw - 0.02, pt + 0.07)], s, 'rgba(255,255,255,0.25)', false);
+      for (const sd of [-1, 1]) if (VIS(sd * (pw + 0.12))) DET.stitch(g, [P(sd * (pw + 0.08), pt + 0.12), P(sd * (pw + 0.18), (pt + pb) / 2), P(sd * (pw + 0.12), pb - 0.06)], s, 'rgba(255,255,255,0.2)');
+      DET.stitch(g, [P(-pw - 0.14, pb - 0.06), P(pw + 0.14, pb - 0.06)], s, 'rgba(255,255,255,0.2)', false); }
     for (const sd of [-1, 1]) if (VIS(sd * (pw + 0.1))) stroke([[sd * (pw + 0.02), pt + 0.06], [sd * (pw + 0.05), (pt + pb) / 2], [sd * (pw + 0.2), pb - 0.1]], IL * 1.4, COL.in2);
     }; 
   if (!back && CS.pocket !== false) drawPocket();
@@ -345,25 +368,27 @@ function drawFigure(g, x, y, s, opts = {}) {
     g.beginPath(); g.rect(nx - nw, nt, 2 * nw, nb - nt); g.fillStyle = COL.skinS; g.fill(); out(IL * 1.4);
     if (CS.collar) { CS.collar(g, ctx); MAP = XK; } }
   else if (back) { const cy = y + Y(1.12) * s, nw = (kid ? 0.09 : 0.105) * s, nt = y - NL * s + hr0 * 0.8;   // seen from behind: hood hangs on the back
-    MAP = XB; pathPts([[-0.66, 1.1], [-0.6, 1.7], [-0.3, 2.25], [0, 2.42], [0.3, 2.25], [0.6, 1.7], [0.66, 1.1]]); g.fillStyle = grad(-0.6, 1.2, 0.6, 2.4, [[0, COL.hL], [0.45, COL.h], [1, COL.hS]]); g.fill(); out(IL * 1.6);
+    MAP = XB; pathPts([[-0.66, 1.1], [-0.6, 1.7], [-0.3, 2.25], [0, 2.42], [0.3, 2.25], [0.6, 1.7], [0.66, 1.1]]); g.fillStyle = grad(-0.6, 1.2, 0.6, 2.4, [[0, COL.hL], [0.45, COL.h], [1, COL.hS]]); g.fill(); out(IL * 1.6); if (DT) DET.tex(g, FAB, x, y, s);
     stroke([[0, 1.3], [0.02, 1.9], [0, 2.36]], IL * 1.2, COL.fold); stroke([[-0.45, 1.35], [-0.38, 1.8], [-0.15, 2.15]], IL, COL.fold); stroke([[0.45, 1.35], [0.4, 1.75], [0.2, 2.1]], IL, COL.fold);
     g.beginPath(); g.ellipse(x - dir * 0.12 * as * s, cy, 0.64 * (1 - 0.25 * as) * s, 0.26 * s, 0, 0, 7); g.fillStyle = grad(-0.6, 1, 0.6, 1.3, [[0, COL.hL], [1, COL.hS]]); g.fill(); out();
     g.beginPath(); g.rect(x + NX * s - nw, nt, 2 * nw, cy - nt); g.fillStyle = COL.skinS; g.fill(); out(IL * 1.4); }
   else { const cy = y + Y(1.12) * s, cx = x - dir * 0.18 * as * s, lx = x + NX * s;
-    g.beginPath(); g.ellipse(cx, cy, 0.7 * (slim ? 0.9 : 1) * (1 - 0.3 * as) * s, (0.34 - 0.04 * as) * s, 0, 0, 7); g.fillStyle = grad(-0.7, 1, 0.7, 1.3, [[0, COL.h], [1, COL.hS]]); g.fill(); out();
+    g.beginPath(); g.ellipse(cx, cy, 0.7 * (slim ? 0.9 : 1) * (1 - 0.3 * as) * s, (0.34 - 0.04 * as) * s, 0, 0, 7); g.fillStyle = grad(-0.7, 1, 0.7, 1.3, [[0, COL.h], [1, COL.hS]]); g.fill(); out(); if (DT) DET.tex(g, FAB, x, y, s);
     g.beginPath(); g.ellipse(lx, cy + 0.02 * s, 0.4 * Math.max(0.45, c) * s, 0.19 * s, 0, 0, 7); g.fillStyle = COL.lining; g.fill(); out(IL);
+    if (DT) { g.save(); g.setLineDash([0.05 * s, 0.035 * s]); g.beginPath(); g.ellipse(lx, cy + 0.02 * s, 0.4 * Math.max(0.45, c) * s + 0.07 * s, 0.26 * s, 0, 0.15, Math.PI - 0.15); g.strokeStyle = 'rgba(255,255,255,0.22)'; g.lineWidth = 0.014 * s; g.stroke(); g.restore(); }
   { const nx = x + NX * s, nb = y + Y(1.14) * s, nt = y - NL * s + hr0 * 0.8, nw = (kid ? 0.09 : 0.105) * s;
     g.save(); g.lineJoin = 'round'; g.beginPath(); g.moveTo(nx - nw, nt); g.lineTo(nx - nw, nb); g.lineTo(nx + nw, nb); g.lineTo(nx + nw, nt); g.closePath();
     g.fillStyle = COL.skinS; g.fill(); out(IL * 1.4); g.restore(); }
     for (const sd of [-1, 1]) { const fx = v => x + XF(sd * v) * s; if (as > 0.8 && sd === dir) continue;
       g.beginPath(); g.moveTo(fx(0.46), cy); g.quadraticCurveTo(fx(0.4), cy + 0.32 * s, fx(0.02), cy + 0.42 * s); g.lineTo(fx(0.3), cy + 0.33 * s); g.quadraticCurveTo(fx(0.6), cy + 0.2 * s, fx(0.66), cy + 0.02 * s); g.closePath();
-      g.fillStyle = sd < 0 ? COL.hL : COL.h; g.fill(); out(IL * 1.6); }
+      g.fillStyle = sd < 0 ? COL.hL : COL.h; g.fill(); out(IL * 1.6); if (DT) DET.tex(g, FAB, x, y, s); }
   }
   if (!back && CS.hood !== false) for (const sd of [-1, 1]) { MAP = XF; const [ax, ay] = P(sd * 0.17, 1.5); const L = (kid ? 0.55 : 0.75) * s; const sway = (pose === 'wave' ? 0.06 : 0.02) * s * sd + dir * as * 0.05 * s;
     g.strokeStyle = COL.ink; g.lineWidth = 0.085 * s; g.beginPath(); g.moveTo(ax, ay); g.bezierCurveTo(ax + sway, ay + L * 0.4, ax - sway, ay + L * 0.7, ax + sway, ay + L); g.stroke();
     g.strokeStyle = COL.str; g.lineWidth = 0.05 * s; g.stroke();
     g.beginPath(); g.ellipse(ax + sway, ay + L + 0.06 * s, 0.035 * s, 0.07 * s, 0, 0, 7); g.fillStyle = COL.aglet; g.fill(); out(IL);
-    g.beginPath(); g.ellipse(ax, ay - 0.01 * s, 0.045 * s, 0.035 * s, 0, 0, 7); g.fillStyle = COL.in2; g.fill(); }
+    if (DT) { g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineWidth = 0.012 * s; g.beginPath(); g.moveTo(ax + sway - 0.012 * s, ay + L + 0.02 * s); g.lineTo(ax + sway - 0.012 * s, ay + L + 0.09 * s); g.stroke(); DET.grommet(g, ax, ay - 0.01 * s, 0.05 * s, 0.04 * s, COL.ink); }
+    else { g.beginPath(); g.ellipse(ax, ay - 0.01 * s, 0.045 * s, 0.035 * s, 0, 0, 7); g.fillStyle = COL.in2; g.fill(); } }
   if (!back && opts.badge !== false && VIS(-sw * 0.52)) { MAP = XF; const [rx, ry] = P(-sw * 0.52, 1.9); g.beginPath(); g.ellipse(rx, ry, 0.085 * s * Math.max(0.45, c + 0.3 * sn * dir), 0.085 * s, 0, 0, 7); g.strokeStyle = COL.ink; g.lineWidth = 0.075 * s; g.stroke(); g.strokeStyle = '#e8c86c'; g.lineWidth = 0.04 * s; g.stroke(); }
   g.restore(); g.restore();
   // head on top, with a slight tilt

@@ -11,3 +11,10 @@ If bx-moves edits the same lines, keep both: the hooks only wrap existing drawin
 
 ## Anger = zigzag mouth for everyone
 Done in main by lead (8d28d97); bx-cast took main's parseFace rule.
+
+
+## Detail layer in the rig (user's rule "Maximum detail, everywhere", 2026-12-09)
+`kirito2d_hoodie.js` now imports `lib/rig_detail.js` and, unless `opts.detail === false`, adds: fabric texture anchored to the figure (no swimming),
+raglan seams, rib cuffs/hem, pocket topstitch, metal grommets, aglet glints, jogger rib cuffs, sneaker tread / sole edge / upper stitching / side heel tab.
+Kirito's design is unchanged (the user asked to raise his finish). Costume keys for the cast: `fabric`, `pantsFabric`, `shortsFabric` ('satin' = sheen + side splits), `piping`,
+`pantsCuff:false` (slacks), `cuffRib:false`, `crease:true`, `pantsStripe:'#hex'`, `shoe:'dress'`. Sheet: `sheet_detail_kirito.js`. Lead: please keep these lines when you edit the rig.
