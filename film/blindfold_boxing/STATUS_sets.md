@@ -2,6 +2,7 @@
 
 Built in chapter order (`shot_table.py lint`, type `set`). Each set: `engine3/scenes/lib/`, a test scene, an entry in `engine3/library.yml`.
 All sets follow `docs/STYLE.md`: crisp look (`set_kit.crispLook`), cards never seen edge-on (camera look-down ≤ 45° with standing cards; steeper shots swap to `topView()` drawings from `topview2d.js`), no orbits around cards.
+**Look:** every set applies its own look when built (`set_kit.crispLook` with per-set overrides: arena = dark, hard top light; doctor_office = soft daylight; gym_nana = warm, set by `setTime`). Do not call `applyLook` after building a set unless the shot needs a change; then pass overrides to `crispLook(E, {...})`. Every set exposes `person()`, `lightAt(x, z)` (for `shotkit.actor`), `update(t)`, `anchors`; floor y: arena −1 outside the ring (canvas 0), others 0.
 **No clipping:** a character never cuts through a wall or prop. Props a character touches (chair, stool) turn to the camera with him and keep depth order (`set_kit.layer(camera, [x, z], [[card, d], ...])`; e.g. `A.seat(P)` in doctor_office). Test scenes call `set_kit.clipCheck(E.scene, [{P, name}])` every frame; it prints `[clip]` warnings into the render log. Chunk scenes should do the same.
 
 | Chapter | Set | File / API | Test scene | State |
