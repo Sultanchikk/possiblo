@@ -4,6 +4,14 @@ The style is **2.5D, like the reference channel**: every character, prop and bac
 
 **Quality bar:** the approved tests `look_test/31` (blue-hour street), `33` (crisp rim light) and `34` (push-ups and bike); scenes `engine3/scenes/study_bluehour.js`, `style_acting.js`, `style_bike.js`. Draw every detail as realistically as you can from real-world references found on the internet, not copied from the reference channel. Reference photos never go into the repo.
 
+## Maximum detail, everywhere (user, 2026-12-09: "максимально детально, близко к реализму, абсолютно все, без упрощений")
+- **No plain primitives on screen.** A box, cylinder or flat-shaded plane is only a base. Every visible surface is **painted** (Canvas 2D art on cards, or a painted canvas texture on the 3D plane) with its real construction: seams, bolts, welds, stitching, edges, wear, scuffs, dirt, dust, stains, chipped paint, tape, labels, fingerprints. The look of `film/<slug>` test frames like plain grey steps, white plastic rails, a cube bucket or untextured trusses is **rejected**.
+- **Study real photos first** for every set, prop and costume (search the internet, write 3–5 details you will draw), then draw at that level. Example of the bar: the glove in `engine3/scenes/hero_one_inch.js`.
+- **Materials read as materials:** steel has brushed highlights, rust at joints and scratches; canvas has weave, sweat stains and rosin; rope has twist and fuzz; leather creases; old wood has grain, dents and a darker worn path.
+- **Light like a film set:** one motivated key per set, hard rim on characters, bounce, falloff into darkness, haze only far away, glints on metal. No flat even light.
+- **Characters:** every costume and face at the same finish as `kirito2d_hoodie.js` or better (folds, seams, cuffs, accessories). Kirito's own design stays as approved; his finish can only go up.
+- Before showing anything, compare the frame side by side with the reference sheets and the hero test; if anything on screen looks simpler, fix it first.
+
 ## Kirito (the hero; the user's own design: ask before changing anything)
 Approved 2026-12-08, drawn by `engine3/scenes/lib/kirito2d_hoodie.js` (body) and `kirito2d.js` (head and faces):
 - black stickman with a round head and the white lightning bolt; **plain purple hoodie** (no muscles), clean flat style with minimal fold lines; dark joggers; white sneakers;
