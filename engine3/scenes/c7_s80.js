@@ -1,8 +1,8 @@
 // c7 s80: extreme close. Kirito's fingers rest on Toa's photo, then slide off slowly, fingertips last. Ship creaking, nothing else.
-import * as K from '/core/kit.js'; import { lab, PHOTOY, PHOTOZ, WALLX } from '/scenes/lib/c7/lab.js'; import { kirito, POSES } from '/scenes/lib/kirito.js'; import { kface } from '/scenes/lib/c7/kface.js';
+import * as K from '/core/kit.js'; import { lab, PHOTOY, PHOTOZ, WALLX } from '/scenes/lib/c7/lab.js'; import { kirito, POSES } from '/scenes/lib/kirito.js';
 import { ZERO } from '/scenes/lib/c7/under.js'; import { ccd } from '/scenes/lib/c7/ik.js'; const { THREE } = K;
 export async function build(E) {
-  const { camera, scene } = E, N = 90; const L = lab(E), k = kirito(scene), say = kface(k); E.GLOW.thresh = 0.97;
+  const { camera, scene } = E, N = 90; const L = lab(E), k = kirito(scene), say = ((E, mo = 0) => k.face(Object.assign({}, E, { mouth: mo }))); E.GLOW.thresh = 0.97;
   const pz = PHOTOZ[0], KP = new THREE.Vector3(WALLX + 0.62, 0, pz - 0.32);
   return { frames: N, update(f) {
     const t = f / 30 + 9, s = K.ease((f - 25) / 55); E.G.uTime.value = t; L.update(t); L.lift(0, 0.3 + 0.3 * Math.sin(t * 2.3));
