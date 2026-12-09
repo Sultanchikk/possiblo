@@ -213,6 +213,9 @@ mix = mix[:int(TOTAL * SR)]
 # voice-over-background check (every spoken second must be >= 12 dB above the bed)
 bg = env((FX + MUS)[:len(mix)] * (1 - d[:len(mix)] * (1 - db(-14))), 0.4); vv = env(VOX[:len(mix)], 0.4); m = vv > 0.02
 if m.any(): print(f'voice over bed: median {20 * np.log10(np.median(vv[m]) / (np.median(bg[m]) + 1e-9)):.1f} dB, worst 5% {20 * np.log10(np.percentile(vv[m] / (bg[m] + 1e-9), 5)):.1f} dB')
+if m.any():
+    r = 20 * np.log10(vv / (bg + 1e-9)); bad = m & (r < 12); secs = sorted(set((np.nonzero(bad)[0] // SR).tolist()))
+    if secs: print('voice < 12 dB over bed at seconds:', secs[:40], f'({bad.sum() / m.sum() * 100:.1f}% of speech)')
 if unknown: print('cues with no sound yet:', ', '.join(sorted(unknown)))
 raw = np.clip(mix, -4, 4).astype(np.float32).tobytes()
 me = subprocess.run(['ffmpeg', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'ebur128', '-f', 'null', '-'], input=raw, capture_output=True).stderr.decode()
