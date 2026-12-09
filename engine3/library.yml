@@ -98,6 +98,11 @@ characters:      # drawn and rigged
   - crowd          # the arena mass: scenes/lib/crowd2d.js drawCrowd(g, W, H, {t, mode: cheer|frozen|shock|stand|seated, rows, near, phones, flashes, light}) or crowdCard(scene, w, h, opts).update(t)
   # top views for true overhead shots (STYLE: cards never seen edge-on): scenes/lib/cast_top.js drawCastTop(g, x, y, s, {who, pose: stand|guard|punch|walk|lie_back|lie_front, rot}); sheet_cast_top.js
   - doctor         # long white coat to the knee, stethoscope, shirt and tie, side-parted hair, rectangular glasses; outfit surgery: green scrubs, cap, mask
+  - old_boxer      # Nana's four old members, opts.n 1..4: 1 mustard sweater + navy cap; 2 white vest, bald, white beard; 3 maroon tracksuit, white headband; 4 olive cardigan + tweed flat cap
+  - cornerman      # Dex's cornerman: black polo with a red stripe, red towel over the shoulder, backward black cap
+  - dex_father     # the landlord: long camel overcoat, dark suit, red tie, slicked salt-and-pepper hair, a phone always in one hand (opts.phoneHand: false to drop it)
+  - dex_friend     # opts.n 1..2: 1 lime windbreaker + navy cap; 2 mustard t-shirt, curly hair. age 13 or older
+  - sparring_partner  # 20, the city gym: royal-blue headgear and gloves, grey tank, black shorts; outfit street: blue jacket, buzz cut
   - fan            # one crowd member as a full figure for ringside rows: drawCast(..., {who: 'fan', seed}); t-shirts, seeded clothes and hair; never purple, red or teal
 
 sets:            # built and lit
