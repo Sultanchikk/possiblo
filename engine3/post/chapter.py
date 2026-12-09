@@ -202,16 +202,19 @@ for name, a, b in runs:
     y, g = music(name, b - a + 0.6); put(MUS, fade(y, 0.4, 0.6), a, db(g))
 # ducking: FX and music drop under the voice (30 ms attack, 350 ms release)
 ve = env(VOX, 0.02); speak = (ve > 0.01).astype(np.float32)
+from scipy.ndimage import maximum_filter1d
+speak = maximum_filter1d(speak, int(0.3 * SR))   # hold the duck through the short gaps between words (no pumping mid-phrase)
 from scipy.signal import lfilter
 att, rel = np.exp(-1 / (0.03 * SR)), np.exp(-1 / (0.35 * SR))
 d = np.zeros_like(speak); st = 0.0
 step = 64
 for i in range(0, len(speak), step):
     v = speak[i:i + step].max(); co = att if v > st else rel; st = co ** step * st + (1 - co ** step) * v; d[i:i + step] = st
-mix = VOX + (FX + MUS) * (1 - d * (1 - db(-14)))
+DUCK = db(-20)
+mix = VOX + (FX + MUS) * (1 - d * (1 - DUCK))
 mix = mix[:int(TOTAL * SR)]
 # voice-over-background check (every spoken second must be >= 12 dB above the bed)
-bg = env((FX + MUS)[:len(mix)] * (1 - d[:len(mix)] * (1 - db(-14))), 0.4); vv = env(VOX[:len(mix)], 0.4); m = vv > 0.02
+bg = env((FX + MUS)[:len(mix)] * (1 - d[:len(mix)] * (1 - DUCK)), 0.4); vv = env(VOX[:len(mix)], 0.4); m = (vv > 0.02) & (ve[:len(mix)] > 0.03)   # only where a word is actually sounding (not the decay into a pause)
 if m.any(): print(f'voice over bed: median {20 * np.log10(np.median(vv[m]) / (np.median(bg[m]) + 1e-9)):.1f} dB, worst 5% {20 * np.log10(np.percentile(vv[m] / (bg[m] + 1e-9), 5)):.1f} dB')
 if m.any():
     r = 20 * np.log10(vv / (bg + 1e-9)); bad = m & (r < 12); secs = sorted(set((np.nonzero(bad)[0] // SR).tolist()))
