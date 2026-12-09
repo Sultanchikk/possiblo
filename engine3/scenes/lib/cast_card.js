@@ -11,7 +11,7 @@ export const RIM = {
   none:  [],
 };
 export function castCard(E, opts, { sM = 0.235, ppm = 420, pos = [0, 0], rim = RIM.top, sh = 1.1, mul = 1 } = {}) {
-  const { scene } = E, KW = 2.8, KH = 2.6, sP = sM * ppm, y0 = 1.6 * sP, soleY = groundY(y0, sP);
+  const { scene } = E, KW = 2.8, KH = 3.0, sP = sM * ppm, y0 = 2.0 * sP, soleY = groundY(y0, sP);
   const P = { opts: Object.assign({}, opts), rim }; let oc, tc;
   P.draw = (g, W, H) => { oc = oc || new OffscreenCanvas(W, H); tc = tc || new OffscreenCanvas(W, H); const og = oc.getContext('2d'), tg = tc.getContext('2d');
     og.clearRect(0, 0, W, H); drawCast(og, W / 2, y0, sP, Object.assign({ sM }, P.opts)); g.clearRect(0, 0, W, H); g.drawImage(oc, 0, 0);
