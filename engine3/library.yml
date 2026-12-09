@@ -86,7 +86,7 @@ faces:
   brows: [level, frown, raised, sad]
   mouths: [none, dash, smile, smirk, frown, grim, o, shout, snarl, teeth, zigzag]
   speech: [mm, eh, ah, o, oo]                       # lip-sync visemes, driven by tools/lips.py, not written per shot
-  specials: [wrap, bandaged, tears]   # anger = zigzag mouth for everyone (cast2d parseFace; tag keepmouth to opt out)                 # any character, after the three face words (scenes/lib/cast2d.js faceSpecials): black blindfold wrap, eye bandages, tears; anger = zigzag mouth for everyone (parseFace; tag keepmouth to opt out)
+  specials: [wrap, bandaged, tears]                 # any character, after the three face words (scenes/lib/cast2d.js faceSpecials): black blindfold wrap, eye bandages, tears; anger = zigzag mouth for everyone (parseFace; tag keepmouth to opt out)
 
 characters:      # drawn and rigged
   - kirito         # hero, purple hoodie (approved design, do not change)
