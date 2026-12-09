@@ -1,4 +1,10 @@
-# Editing & camera rules measured from the reference (work/edit/analyze.py, 15 min, 539 shots)
+# Editing & camera rules measured from the reference
+
+Two references by the same author: `ref/` ("1,000-pound weights", 15 min, 539 shots, action-heavy) and `ref2/` ("Infinite Cortisol", 13 min, 282 shots, story-heavy).
+- **Pace differs by content:** action stretches cut fast (ref: median 1.2 s); story and explanation stretches breathe (ref2: median 2.0–2.2 s, mean 2.8 s, 7 % over 6 s, about 180 spoken words per minute). `shot_table.py timing` uses the ref2 pace; inside fights and chases, split shots toward the ref pace.
+- Hero moments: `docs/STYLE.md`.
+
+## Measured on ref/ (work/edit/analyze.py)
 - Shot length: median 1.2 s, mean 1.65 s; 10 % <= 0.5 s, 90 % <= 3.3 s. Long shots only for wides/establishers; inserts 0.5-0.8 s.
 - Camera move per shot (share of shots):
   - slow push-in 43 % (≈ +4 % magnification per second, eased): the default move;

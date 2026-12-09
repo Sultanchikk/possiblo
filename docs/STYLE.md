@@ -23,3 +23,13 @@ Same stick-figure rig with other clothes and faces (`people.js`, passers-by in `
 - **Something small always moves:** dust, steam, a blink, breathing.
 - **Light:** state it per set. Characters get a crisp rim light from the main source (`docs/ANIMATION_STYLE.md` §7).
 - **Explanations happen inside the shot:** chalk lines, rings, pop text, diegetic counters and signs. Never separate infographic screens.
+
+## Hero moments (the anime / feature-film trick from the reference)
+Both references (`ref/`, `ref2/`, same author) keep the characters simple, but **the key moment of a scene is drawn at a much higher level**: an eye reflecting fire, scarred hands on the ground, a pistol, a boot crushing a shell. Use it for the 1–3 biggest beats of every chunk (the shot table marks them with `fx: freeze` or a sound-beat extreme close-up).
+- **Detail goes to the object, not to the hero.** Kirito stays the approved simple design; what he touches or faces gets the real-world construction: seams, stitching, creases, scuffs, dust, sweat, tape, materials. Study it from real photos first.
+- **Light it like a film:** one hard key (here a top light), a crisp warm rim on the lit edge, a cool bounce on the shadow side, specular glints, bloom only on the brightest points.
+- **Time:** anticipation as a near-freeze (0.5 % speed drift, sweat hanging, dust floating), then a snap back to full speed (flash 1 frame, one ring, speed lines, 0.3 s of camera shake).
+- **Camera:** extreme close-up from a low, unusual position (under the rope, below the chin); then an insert on the one detail that matters with a slow push-in; then back out for the payoff.
+- **Explain inside the shot:** a chalk ruler or arrow drawn on, one short label.
+- **Sound:** the world cuts to silence; one heartbeat; the voice; at the snap a whoosh and the world roars back.
+- **Example:** `engine3/scenes/hero_one_inch.js` + `post/hero_one_inch_mix.py` (`look_test/36_hero_moment_one_inch.mp4`): the glove is built like a real glove (knuckle pad, thumb along the top, palm seam, hook-and-loop cuff, wrist tape with 21 tally marks).
