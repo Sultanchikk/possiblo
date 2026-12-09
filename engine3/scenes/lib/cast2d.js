@@ -1,0 +1,200 @@
+// The film cast on the approved stick-figure rig (kirito2d_hoodie.js): same body, same head, other clothes, hair and faces.
+// Each character reads at a glance by SILHOUETTE (hair / build / outline of the clothes) and ONE colour ACCENT.
+//
+//   drawCast(g, x, y, s, opts)   same call as drawKiritoHoodie: x,y = head centre of a standard adult (px), s = px per head radius.
+//     opts.who:    'kirito' | 'dex' | 'nana' | 'referee' | ...  (CAST below)
+//     opts.age:    years (sets proportions and height; feet stay on the same ground line as a standard adult)
+//     opts.outfit: per character (CAST[who].outfits); default = the first one
+//     opts.face:   a shot-table face string ("rage, frown, teeth") or a FACES key; opts.faceOver still wins
+//     everything else goes to the rig unchanged (pose, pose2, mix, turn, back, gait, phase, gest, tilt, lean, out, ...)
+//   groundY(y, s) = the sole line of a standard adult drawn at (y, s): use it to stand characters of any age on one floor.
+//   CAST[who] = { name, accent, height, outfits, ... } for scenes and QA.
+import { drawKiritoHoodie } from '/scenes/lib/kirito2d_hoodie.js'; import { FACES } from '/scenes/lib/kirito2d.js';
+
+// ---------------------------------------------------------------- colour helpers
+const hx2 = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+export const shade = (h, f) => { const c = hx2(h).map(v => Math.round(f >= 0 ? v + (255 - v) * f : v * (1 + f))); return '#' + c.map(v => v.toString(16).padStart(2, '0')).join(''); };
+export const rgba = (h, a) => `rgba(${hx2(h).join(',')},${a})`;
+/** clothes colours for the rig: top colour h, trousers p */
+export const cloth = (h, p = '#2c3040', extra = {}) => Object.assign({ h, hL: shade(h, 0.2), hS: shade(h, -0.28), hD: shade(h, -0.45), lining: shade(h, -0.62), accent: h,
+  fold: 'rgba(20,10,30,0.42)', rib: 'rgba(20,10,30,0.35)', pants: p, pantsL: shade(p, 0.16), pantsS: shade(p, -0.25), pantsD: shade(p, -0.42), cel: 'rgba(25,10,40,0.34)' }, extra);
+const SKIN = { skin: '#2f2643', skinL: '#4a3f66', skinS: '#1d1729' };   // every character is the same black stickman
+const INK = '#0d0814';
+
+// ---------------------------------------------------------------- ages: proportions of the same rig
+// total height in head radii = 1 + (footY-1)*bodyK + 0.06 + headK; a standard adult (bodyK 0.95, headK 1) is 7.33
+const GG0 = 1 + 5.55 * 0.95 + 0.06;
+export function ageRig(age) {
+  if (age == null || age >= 17) return { kid: false, bodyK: 0.95, headK: 1, f: 1 };
+  if (age >= 15) return { kid: false, bodyK: 0.9, headK: 1.02, f: 0.985 };          // 15-16: the 18 rig, slightly smaller
+  if (age >= 12) return { kid: false, bodyK: 0.8, headK: 1.07, f: 0.965 };          // 12-14: shorter body, bigger head, rounder
+  return { kid: true, bodyK: 0.66, headK: 1.1, f: 1 };                              // child
+}
+const groundOf = R => 1 + ((R.kid ? 6.45 : 6.55) - 1) * R.bodyK + 0.06;
+export const groundY = (y, s) => y + GG0 * s;
+
+// ---------------------------------------------------------------- faces: shot-table strings -> head params
+// "eyes, brows, mouth" e.g. "rage, frown, teeth"; specials handled by costumes: wrap, bandaged, tears
+const EYES = { normal: {}, happy: { eyes: 'happy' }, blink: { blink: true }, closed: { blink: true }, rage: { cut: 0.5, squint: 0.3, vein: true } };
+const BROWS = { level: { cut: 0.22 }, frown: { cut: 0.42, squint: 0.15 }, raised: { cut: -0.04, browLift: 0.07 }, sad: { cut: -0.22 } };
+const MOUTHS = ['none', 'dash', 'smile', 'smirk', 'frown', 'grim', 'o', 'shout', 'snarl', 'teeth', 'zigzag'];
+export function parseFace(str, base = {}) {
+  if (!str) return { F: Object.assign({}, base), tags: [] };
+  if (FACES[str]) return { F: Object.assign({}, base, FACES[str]), tags: [] };
+  // positional like the shot tables: eyes, brows, mouth, then specials (wrap, bandaged, tears, ...); a lone special is fine too
+  const parts = String(str).split(',').map(t => t.trim()).filter(Boolean), F = Object.assign({}, base), tags = [];
+  const [e, b, m] = parts; let i = 0;
+  if (EYES[e]) { i = 1; } if (i === 1 && BROWS[b]) { Object.assign(F, BROWS[b]); i = 2; } if (i === 2 && MOUTHS.includes(m)) { F.mouth = m; i = 3; }
+  if (EYES[e]) { if (e === 'rage') Object.assign(F, { cut: Math.max(F.cut ?? 0, 0.5), squint: 0.3, vein: true }); else Object.assign(F, EYES[e]); }
+  for (const p of parts.slice(i)) { if (BROWS[p] && i < 2) Object.assign(F, BROWS[p]); else if (MOUTHS.includes(p)) F.mouth = p; else tags.push(p); }
+  if (F.mouth === undefined) F.mouth = 'grim';
+  return { F, tags };
+}
+
+// ---------------------------------------------------------------- shared drawing bits
+/** hair as one shape on the ball head, drawn over it. front / side = outlines in polar points [angle, radius, sharp]
+ *  (angle 0 = straight up, + = toward the face side; radius in head radii; sharp = a tip, else a smooth valley).
+ *  The two outlines are blended by the head turn and mirrored to the facing side. Both must have the same number of points.
+ *  The hairline (bottom edge across the forehead) is the last closing curve, at hairY (head radii above the centre). */
+export function hairShape(g, H, { front, side, col = '#120d18', sheen = 'rgba(255,255,255,0.25)', hairY = 0.62, back, k = 1 }) {
+  const { hx, hy, hr, T } = H, d = T >= 0 ? 1 : -1, at = Math.min(1, Math.abs(T) * 1.25);
+  const src = H.back && back ? back : null;
+  const pts = (src || front).map((p, i) => { const q = src ? p : side[i]; const a = src ? p[0] : p[0] + (q[0] - p[0]) * at, r = src ? p[1] : p[1] + (q[1] - p[1]) * at;
+    const aa = H.back ? -a * d : a * d; const rr = r > 1 ? 1 + (r - 1) * k : r; return [hx + Math.sin(aa) * rr * hr, hy - Math.cos(aa) * rr * hr, p[2]]; });
+  const path = () => { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) { const p = pts[i]; if (p[2] || i === pts.length - 1) g.lineTo(p[0], p[1]); else { const n = pts[i + 1]; g.quadraticCurveTo(p[0], p[1], (p[0] + n[0]) / 2, (p[1] + n[1]) / 2); } }
+    const L = pts[pts.length - 1], F0 = pts[0], pk = hx + d * at * 0.45 * hr;
+    if (H.back) g.quadraticCurveTo(hx, hy + 0.2 * hr, F0[0], F0[1]);
+    else { g.quadraticCurveTo((L[0] + pk) / 2, hy - (hairY + 0.12) * hr, pk, hy - (hairY - 0.1) * hr); g.quadraticCurveTo((pk + F0[0]) / 2, hy - (hairY + 0.12) * hr, F0[0], F0[1]); }
+    g.closePath(); };
+  g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+  path(); g.fillStyle = col; g.fill(); g.strokeStyle = INK; g.lineWidth = H.OL; g.stroke();
+  g.save(); path(); g.clip();   // a highlight streak along every blade (from its root toward the tip) and a dark parting line
+  const cx = hx, cy = hy - hr * 0.2;
+  pts.forEach(p => { if (!p[2]) return; const mx = cx + (p[0] - cx) * 0.45, my = cy + (p[1] - cy) * 0.45;
+    g.strokeStyle = sheen; g.lineWidth = hr * 0.06; g.beginPath(); g.moveTo(mx, my); g.quadraticCurveTo(mx + (p[0] - mx) * 0.5 - d * hr * 0.06, my + (p[1] - my) * 0.5, p[0] - (p[0] - mx) * 0.18, p[1] - (p[1] - my) * 0.18); g.stroke();
+    g.strokeStyle = 'rgba(0,0,0,0.55)'; g.lineWidth = hr * 0.022; g.beginPath(); g.moveTo(mx + d * hr * 0.12, my + hr * 0.1); g.lineTo(p[0] + d * hr * 0.04, p[1] + hr * 0.12); g.stroke(); });
+  g.restore(); g.restore();
+}
+
+/** a boxing glove in the rig's hand frame (+y out of the cuff, hs = hand scale). Built like the hero glove (hero_one_inch.js):
+ *  padded fist dome, thumb along the side, palm seam, long cuff with a hook-and-loop strap, white wrist tape under it. */
+export function drawGloveHand(g, hs, side, far, col = '#c0141f', o = {}) {
+  const dk = shade(col, -0.45), lt = shade(col, 0.3), tape = o.tape ?? '#f3efe6', u = hs;
+  g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+  const OLw = u * 0.055;
+  // wrist tape (shows between the bare forearm and the cuff)
+  g.beginPath(); g.roundRect(-0.19 * u, -0.12 * u, 0.38 * u, 0.16 * u, 0.04 * u); g.fillStyle = far ? '#a9a3ae' : tape; g.fill(); g.strokeStyle = INK; g.lineWidth = OLw * 0.7; g.stroke();
+  g.strokeStyle = 'rgba(90,80,100,0.45)'; g.lineWidth = u * 0.012; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(-0.18 * u, (-0.08 + k * 0.05) * u); g.lineTo(0.18 * u, (-0.06 + k * 0.05) * u); g.stroke(); }
+  // cuff + fist
+  const body = () => { g.beginPath(); g.moveTo(-0.24 * u, 0.02 * u); g.lineTo(0.24 * u, 0.02 * u); g.lineTo(0.27 * u, 0.3 * u);
+    g.bezierCurveTo(0.36 * u, 0.36 * u, 0.38 * u, 0.62 * u, 0.3 * u, 0.78 * u); g.bezierCurveTo(0.2 * u, 0.92 * u, -0.2 * u, 0.92 * u, -0.3 * u, 0.78 * u);
+    g.bezierCurveTo(-0.38 * u, 0.62 * u, -0.36 * u, 0.36 * u, -0.27 * u, 0.3 * u); g.closePath(); };
+  body(); const gr = g.createLinearGradient(-0.35 * u * side, 0, 0.35 * u * side, 0); gr.addColorStop(0, far ? dk : lt); gr.addColorStop(0.45, far ? shade(col, -0.3) : col); gr.addColorStop(1, dk); g.fillStyle = gr; g.fill();
+  g.save(); body(); g.clip();
+  g.fillStyle = 'rgba(0,0,0,0.22)'; g.fillRect(-0.4 * u, 0.02 * u, 0.8 * u, 0.06 * u);                                   // cuff edge shadow
+  // hook-and-loop strap with a white label
+  g.beginPath(); g.roundRect(-0.3 * u, 0.1 * u, 0.6 * u, 0.15 * u, 0.03 * u); g.fillStyle = shade(col, -0.15); g.fill(); g.strokeStyle = rgba(dk, 0.9); g.lineWidth = u * 0.015; g.stroke();
+  g.fillStyle = far ? '#b9b3bd' : '#f4efe8'; g.fillRect(-0.09 * u, 0.13 * u, 0.18 * u, 0.09 * u);
+  // thumb along the side, palm seam (stitches)
+  g.beginPath(); g.moveTo(side * 0.32 * u, 0.36 * u); g.bezierCurveTo(side * 0.4 * u, 0.5 * u, side * 0.34 * u, 0.66 * u, side * 0.16 * u, 0.64 * u); g.bezierCurveTo(side * 0.08 * u, 0.6 * u, side * 0.12 * u, 0.45 * u, side * 0.2 * u, 0.34 * u);
+  g.fillStyle = rgba(lt, far ? 0.15 : 0.35); g.fill(); g.strokeStyle = rgba(dk, 0.95); g.lineWidth = u * 0.018; g.stroke();
+  g.strokeStyle = 'rgba(255,220,205,0.55)'; g.lineWidth = u * 0.008; g.setLineDash([u * 0.025, u * 0.02]); g.beginPath(); g.moveTo(-side * 0.28 * u, 0.4 * u); g.bezierCurveTo(-side * 0.3 * u, 0.6 * u, -side * 0.2 * u, 0.8 * u, 0, 0.85 * u); g.stroke(); g.setLineDash([]);
+  // top light: specular band on the knuckle dome
+  if (!far) { g.strokeStyle = 'rgba(255,240,235,0.75)'; g.lineWidth = u * 0.035; g.beginPath(); g.moveTo(-side * 0.26 * u, 0.5 * u); g.quadraticCurveTo(-side * 0.24 * u, 0.78 * u, -side * 0.05 * u, 0.84 * u); g.stroke();
+    g.fillStyle = 'rgba(255,255,255,0.8)'; g.beginPath(); g.ellipse(-side * 0.2 * u, 0.7 * u, 0.025 * u, 0.06 * u, side * 0.4, 0, 7); g.fill(); }
+  g.restore(); body(); g.strokeStyle = INK; g.lineWidth = OLw; g.stroke();
+  g.restore();
+}
+
+/** short trunks drawn on the body hook (boxers): waistband over the hem line + side stripe; rig shorts colours come from col.sh* */
+function trunksBand(g, C, band, stripe) {
+  const { pathPts, sw, tw, out } = C; C.map('XK');
+  pathPts([[-sw + 0.04 + tw, 2.98], [sw - 0.04 - tw, 2.98], [sw - 0.0 - tw, 3.3], [-sw + tw, 3.3]], false); g.fillStyle = band; g.fill(); out();
+  if (stripe) { C.map('XF'); for (const k of [3.04, 3.14]) C.stroke([[-sw + 0.1, k], [sw - 0.1, k]], C.IL * 1.1, stripe); }
+}
+
+// ---------------------------------------------------------------- the cast
+// DEX: the rival. Silhouette = a sharp swept-back quiff (the only spiky head in the film) and a broader, regular build.
+// Accent = RED: red gloves at every age, red trunks, a red track jacket outside the ring.
+const DEX_RED = '#c0141f';
+// sharp swept-back quiff: a tall blade off the forehead, two smaller blades behind it (front view: a crest with points to both sides)
+const dexHair = H => hairShape(_g, H, { col: '#1a1220', sheen: 'rgba(255,70,70,0.55)', hairY: 0.5, k: 0.82,
+  front: [[1.3, 0.97], [1.05, 1.12], [0.85, 1.62, 1], [0.6, 1.25], [0.3, 1.86, 1], [0.08, 1.3], [-0.25, 1.78, 1], [-0.48, 1.25], [-0.8, 1.55, 1], [-1.05, 1.12], [-1.3, 0.97]],
+  side:  [[1.05, 0.97], [0.8, 1.2], [0.35, 1.95, 1], [0.15, 1.35], [-0.35, 1.9, 1], [-0.55, 1.3], [-0.95, 1.7, 1], [-1.15, 1.25], [-1.45, 1.42, 1], [-1.7, 1.1], [-2.0, 0.96]],
+  back:  [[-1.3, 0.97], [-1.05, 1.12], [-0.8, 1.5, 1], [-0.55, 1.22], [-0.25, 1.65, 1], [0.0, 1.25], [0.3, 1.7, 1], [0.5, 1.22], [0.8, 1.5, 1], [1.05, 1.12], [1.3, 0.97]] });
+let _g = null;   // the current canvas for head helpers that take (H) only
+
+export const CAST = {
+  kirito: { name: 'Kirito', accent: '#7748cc', height: 1, outfits: ['hoodie'], note: 'approved design; drawn by kirito2d_hoodie.js unchanged; cast2d only sets age and face specials (wrap, bandaged, tears)' },
+  dex: { name: 'Dex', accent: DEX_RED, height: 1.03, outfits: ['fight', 'street', 'gym'],
+    base: { noBolt: true, badge: false, build: 'regular', eyeStyle: 'blade', bottom: 'pants' },
+    face: { cut: 0.3, squint: 0.12, mouth: 'smirk' },
+    outfit: {
+      fight: { bottom: 'shorts', col: Object.assign(cloth('#2f2643'), SKIN, { h: '#2f2643', hL: '#4a3f66', hS: '#1d1729', hD: '#160f22', cel: 'rgba(10,4,20,0.45)', sh: DEX_RED, shL: '#e0303a', shS: '#7d0a12', shoe: '#1a1620', shoeS: '#0c0a10', accent: DEX_RED }),
+        costume: { sleeve: 'none', armW: 0.82, hood: false, pocket: false, hem: false, gloves: true,
+          body: (g, C) => { // bare chest: pecs + abs lines, gloss; trunks waistband with the white stripe
+            C.map('XF'); const L = 'rgba(150,130,220,0.4)';
+            if (!C.back) { C.stroke([[-0.62, 1.95], [-0.3, 2.12], [-0.02, 1.98]], C.IL, L); C.stroke([[0.02, 1.98], [0.3, 2.12], [0.62, 1.95]], C.IL, L); C.stroke([[0, 1.6], [0, 2.85]], C.IL * 0.8, L);
+              for (const yy of [2.35, 2.62]) { C.stroke([[-0.26, yy], [-0.04, yy + 0.02]], C.IL * 0.8, L); C.stroke([[0.04, yy + 0.02], [0.26, yy]], C.IL * 0.8, L); } }
+            trunksBand(g, C, '#f2ede6', DEX_RED); } } },
+      street: { col: cloth(DEX_RED, '#1f2230', { shoe: '#f2eef4', shoeS: '#bdb6c6', accent: '#1f2230', cel: 'rgba(40,0,10,0.35)' }),
+        costume: { hood: false, pocket: false,
+          body: (g, C) => { C.map('XF'); if (!C.back) { C.stroke([[0, 1.32], [0, C.hemTop]], C.IL * 1.4, '#2a0509'); for (const sd of [-1, 1]) if (C.VIS(sd * 0.5)) C.stroke([[sd * 0.45, 2.55], [sd * 0.58, 2.95]], C.IL * 1.4, 'rgba(40,0,8,0.7)'); }
+            C.map('XK'); C.pathPts([[-C.sw + 0.06 + C.tw, C.hemTop - 0.02], [C.sw - 0.06 - C.tw, C.hemTop - 0.02], [C.sw - 0.1 - C.tw, C.hem], [-C.sw + 0.1 + C.tw, C.hem]], false); g.fillStyle = '#1f2230'; g.fill(); C.out(); },
+          collar: (g, C) => { const { P, out } = C; C.map('XF'); for (const sd of [-1, 1]) { if (C.as > 0.8 && sd === C.dir) continue; C.pathPts([[sd * 0.04, 1.02], [sd * 0.42, 1.08], [sd * 0.5, 1.38], [sd * 0.06, 1.42]], false); g.fillStyle = sd < 0 ? '#2a2e40' : '#1f2230'; g.fill(); out(C.IL * 1.4); }
+            C.map('XK'); },
+          sleeveStripe: true } },
+      gym: { bottom: 'shorts', col: Object.assign(cloth('#22242e'), { sh: '#22242e', shL: '#34374a', shS: '#14151c', accent: DEX_RED, shoe: '#f2eef4', shoeS: '#bdb6c6' }),
+        costume: { sleeve: 'none', armW: 0.82, hood: false, pocket: false, gloves: true,
+          body: (g, C) => { C.map('XF'); if (!C.back) for (const sd of [-1, 1]) C.stroke([[sd * 0.5, 1.3], [sd * 0.62, 1.75]], C.IL * 2.2, DEX_RED); C.map('XK'); } } },
+    },
+    head: H => dexHair(H),
+  },
+};
+
+// sleeve stripes and other per-arm extras are drawn by the hand hook (it runs in the arm's frame)
+function makeCostume(spec, out, F, tags, opts) {
+  const c = Object.assign({}, out.costume || {});
+  const head = spec.head, wantHead = !!head || tags.length;
+  if (wantHead) { const prev = c.head; c.head = (g, H) => { _g = g; if (head && !(H.back && spec.noHairBack)) head(H); if (prev) prev(g, H); faceSpecials(g, H, tags); }; }
+  if (c.gloves) { const gc = c.gloveCol || spec.accent; c.hand = (g, hs, side, kind, far) => { drawGloveHand(g, hs, side, far, gc); return true; }; }
+  return c;
+}
+
+// ---------------------------------------------------------------- face specials on any head: the black wrap, bandages, tears
+function faceSpecials(g, H, tags) {
+  if (!tags.length || H.back && !tags.includes('wrap')) return;
+  const { hx, hy, hr, T } = H, d = T >= 0 ? 1 : -1, at = Math.abs(T);
+  if (tags.includes('wrap') || tags.includes('bandaged')) { const band = tags.includes('bandaged'), y0 = hy - hr * 0.2, y1 = hy + hr * 0.26;
+    g.save(); g.beginPath(); g.arc(hx, hy, hr * 1.01, 0, 7); g.clip();
+    g.fillStyle = band ? '#ece6dc' : '#0b0a0e'; g.fillRect(hx - hr * 1.1, y0, hr * 2.2, y1 - y0);
+    if (band) { g.strokeStyle = 'rgba(150,135,120,0.6)'; g.lineWidth = hr * 0.02; for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(hx - hr, y0 + (k + 0.6) * (y1 - y0) / 4.2 - hr * 0.04); g.lineTo(hx + hr, y0 + (k + 0.6) * (y1 - y0) / 4.2 + hr * 0.04); g.stroke(); } }
+    else { g.strokeStyle = 'rgba(120,120,140,0.35)'; g.lineWidth = hr * 0.025; g.beginPath(); g.moveTo(hx - hr, y0 + hr * 0.05); g.lineTo(hx + hr, y0 + hr * 0.07); g.stroke();
+      g.strokeStyle = 'rgba(255,255,255,0.16)'; g.lineWidth = hr * 0.04; g.beginPath(); g.moveTo(hx - hr * 0.8, y0 + hr * 0.12); g.quadraticCurveTo(hx, y0 + hr * 0.06, hx + hr * 0.8, y0 + hr * 0.12); g.stroke(); }
+    g.strokeStyle = INK; g.lineWidth = H.OL * 0.8; g.beginPath(); g.moveTo(hx - hr, y0); g.lineTo(hx + hr, y0); g.moveTo(hx - hr, y1); g.lineTo(hx + hr, y1); g.stroke(); g.restore();
+    // the knot and two tails at the back of the head
+    const kx = hx - d * hr * (at > 0.3 ? 0.98 : 0) , ky = (y0 + y1) / 2; if (at > 0.3 || H.back) { const bx = H.back ? hx : kx;
+      g.fillStyle = band ? '#e0d9cf' : '#121016'; g.strokeStyle = INK; g.lineWidth = H.OL * 0.7;
+      for (const [a, L] of [[0.35, 0.55], [0.75, 0.45]]) { g.beginPath(); g.moveTo(bx, ky - hr * 0.05); g.quadraticCurveTo(bx - d * hr * 0.3, ky + hr * L * 0.5, bx - d * hr * (0.15 + a * 0.3), ky + hr * L); g.lineTo(bx - d * hr * (0.05 + a * 0.3), ky + hr * L * 0.95); g.quadraticCurveTo(bx - d * hr * 0.12, ky + hr * L * 0.4, bx, ky + hr * 0.06); g.closePath(); g.fill(); g.stroke(); }
+      g.beginPath(); g.ellipse(bx, ky, hr * 0.1, hr * 0.13, 0, 0, 7); g.fill(); g.stroke(); } }
+  if (tags.includes('tears')) { g.save(); g.fillStyle = 'rgba(200,225,255,0.9)'; for (const sd of [-1, 1]) { if (at > 0.8 && sd * T < 0) continue; const ex = hx + (sd * 0.33 + T * 0.4) * hr, ey = hy + hr * 0.25;
+    g.beginPath(); g.moveTo(ex, ey); g.quadraticCurveTo(ex + hr * 0.07, ey + hr * 0.2, ex, ey + hr * 0.24); g.quadraticCurveTo(ex - hr * 0.07, ey + hr * 0.2, ex, ey); g.fill(); } g.restore(); }
+}
+
+// ---------------------------------------------------------------- entry point
+export function drawCast(g, x, y, s, opts = {}) {
+  const who = opts.who || 'kirito', spec = CAST[who]; if (!spec) throw new Error('cast2d: unknown character ' + who);
+  const R = ageRig(opts.age ?? spec.age), f = R.f * (spec.height || 1) * (opts.scale || 1);
+  const gy = groundY(y, s), s2 = s * f, y2 = gy - groundOf(R) * s2;
+  const outfit = opts.outfit || spec.outfits[0], O = (spec.outfit && spec.outfit[outfit]) || {};
+  const { F, tags } = parseFace(opts.face, spec.face || {});
+  const o = Object.assign({}, spec.base || {}, O, opts, { kid: R.kid, bodyK: R.bodyK, headK: R.headK, face: undefined, faceOver: Object.assign(F, opts.faceOver || {}) });
+  if (O.bottom && !opts.bottom) o.bottom = O.bottom;
+  if (who === 'kirito') { if (!o.bottom) o.bottom = 'pants'; if (tags.length) o.costume = { head: (gg, H) => faceSpecials(gg, H, tags) }; return drawKiritoHoodie(g, x, y2, s2, o); }
+  o.costume = makeCostume(spec, O, F, tags, opts);
+  if (O.costume && O.costume.sleeveStripe) { const prev = o.costume.hand; o.costume.hand = (gg, hs, side, kind, far, A) => { stripeCuff(gg, hs, side, far); return prev ? prev(gg, hs, side, kind, far, A) : false; }; }
+  return drawKiritoHoodie(g, x, y2, s2, o);
+}
+// the track jacket's two white cuff stripes (in the hand frame, just above the cuff)
+function stripeCuff(g, hs, side, far) { g.save(); g.fillStyle = far ? '#b8b2bc' : '#f4f0ea'; for (const k of [-0.2, -0.27]) g.fillRect(-0.14 * hs, k * hs, 0.28 * hs, 0.03 * hs); g.restore(); }

@@ -35,10 +35,13 @@ faces:
   brows: [level, frown, raised, sad]
   mouths: [none, dash, smile, smirk, frown, grim, o, shout, snarl, teeth, zigzag]
   speech: [mm, eh, ah, o, oo]                       # lip-sync visemes, driven by tools/lips.py, not written per shot
+  specials: [wrap, bandaged, tears]                 # any character, after the three face words (scenes/lib/cast2d.js faceSpecials): black blindfold wrap, eye bandages, tears
 
 characters:      # drawn and rigged
   - kirito         # hero, purple hoodie (approved design, do not change)
   - passer         # generic background people (scenes/lib/people.js)
+  # film cast on the same rig: scenes/lib/cast2d.js drawCast(g, x, y, s, {who, age, outfit, face, ...rig opts}); design sheets scenes/sheet_cast_<who>.js
+  - dex            # rival; sharp swept-back quiff, broader build; accent red. outfits: fight (bare chest, red trunks, red gloves), street (red track jacket), gym (black tank, red gloves). age 13 or 18
 
 sets:            # built and lit
   - street_bluehour   # European street at blue hour, café, bikes (scenes/lib/set_bluehour.js)
