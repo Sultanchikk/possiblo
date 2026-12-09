@@ -7,6 +7,9 @@ New exports at the end of the file, used by the reworked sets (doctor_office, gy
 - `ceilingTiles(g, x, y, w, h, m, o)`: fissured mineral tiles in a T-bar grid, a water stain.
 - `lightPatch(g, polys, m, o)`: a soft-edged patch of sun (screen blend) with cut-outs for shadows: sun through a window, blind stripes.
 - `brick(g, x, y, w, h, m, o)`: brickwork, bare or painted over: irregular bricks, joints with depth, chipped arrises, pitting, paint peeling in clusters, brush laps, runs, damp.
+- `paving(g, x, y, w, h, m, o)`: concrete paving slabs: cracks, chipped corners, gum, stains, moss in the joints.
+- `asphalt(g, x, y, w, h, m, o)`: asphalt: aggregate, tar-sealed cracks, patch repairs, oil drips, tyre tracks.
+- `runs(g, spots, m, o)`: soot and rain streaks below sills, ledges and fixtures.
 Please keep them when you edit mat2d.
 
 ## 2. `engine3/scenes/lib/set_kit.js`: `registry().mk` saturation is applied once per card (changed)
