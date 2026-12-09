@@ -1,8 +1,8 @@
 // c7 s74: below deck, close, low. Kirito pushes open a steel door stencilled PROJECT 300; cold white light and mist spill from the gap. Door hiss. Level brows.
-import * as K from '/core/kit.js'; import { lab, DOORX, DOORW } from '/scenes/lib/c7/lab.js'; import { kirito, POSES } from '/scenes/lib/kirito.js'; import { kface } from '/scenes/lib/c7/kface.js';
+import * as K from '/core/kit.js'; import { lab, DOORX, DOORW } from '/scenes/lib/c7/lab.js'; import { kirito, POSES } from '/scenes/lib/kirito.js';
 import { ZERO } from '/scenes/lib/c7/under.js'; import { ccd } from '/scenes/lib/c7/ik.js'; const { THREE } = K;
 export async function build(E) {
-  const { camera, scene, addParticles } = E, N = 50; const L = lab(E), k = kirito(scene), say = kface(k); E.GLOW.thresh = 0.97;
+  const { camera, scene, addParticles } = E, N = 50; const L = lab(E), k = kirito(scene), say = ((E, mo = 0) => k.face(Object.assign({}, E, { mouth: mo }))); E.GLOW.thresh = 0.97;
   const dl = DOORX - DOORW / 2, KP = new THREE.Vector3(DOORX + 0.55, 0, 4.85);
   const NM = 500, MI = addParticles(NM, { col: '#dfeaf6', soft: 0.25 }), mq = []; { const r = K.rnd(74); for (let i = 0; i < NM; i++) mq.push([r(), r(), r(), r()]); }
   return { frames: N, update(f) {

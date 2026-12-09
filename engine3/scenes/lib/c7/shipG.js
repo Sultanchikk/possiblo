@@ -2,7 +2,7 @@
 // Deck lamps on posts by the bridge (-x) are behind Kirito as the guard sees him: Kirito reads as a silhouette with a warm rim.
 //   const D = shipG(E, {guard, kirito}) -> {S, DY, k, say, guard{w, rifle, tip}, muzzle(on), drip(t, amount), casings(t, fired), update(t, camera)}
 import * as K from '/core/kit.js'; import { sea, FPS, SHIP } from '/scenes/lib/c7/sea.js'; import { riflemen } from '/scenes/lib/c7/riflemen.js';
-import { kirito } from '/scenes/lib/kirito.js'; import { kface } from '/scenes/lib/c7/kface.js'; import { person } from '/scenes/lib/human.js'; import * as P from '/scenes/lib/people.js'; const { THREE } = K;
+import { kirito } from '/scenes/lib/kirito.js'; import { person } from '/scenes/lib/human.js'; import * as P from '/scenes/lib/people.js'; const { THREE } = K;
 export { FPS };
 export const DY = 9.06, RAILZ = 109.6;
 export const G0 = new THREE.Vector3(14.5, DY, 113.8);          // where the guard stands
@@ -41,7 +41,7 @@ export function shipG(E, opts = {}) {
   // the guard (wide body)
   let guard = null; if (opts.guard !== false) { const R = riflemen(E, [[G0.x, G0.z, yawTo(G0, K1)]], DY); guard = R.men[0]; guard.R = R; }
   // Kirito
-  let k = null, say = null; if (opts.kirito !== false) { k = kirito(scene); say = kface(k); }
+  let k = null, say = null; if (opts.kirito !== false) { k = kirito(scene); say = ((E, mo = 0) => k.face(Object.assign({}, E, { mouth: mo }))); }
   // water pouring off Kirito: drops born on his body, falling
   const ND = 320, DR = addParticles(ND, { col: '#cfe0f0', stretch: 1, soft: 0.2 }), dq = []; { const r = K.rnd(72); for (let i = 0; i < ND; i++) dq.push([r(), r(), r(), r()]); }
   const jn = k ? ['chest', 'spine', 'shL', 'shR', 'elL', 'elR', 'hipL', 'hipR', 'knL', 'knR'].filter(n => k.J[n]) : [], tmp = new THREE.Vector3();

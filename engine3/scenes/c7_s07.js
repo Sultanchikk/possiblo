@@ -3,7 +3,7 @@
 import * as K from '/core/kit.js'; import { sceneA } from '/scenes/lib/c7/sceneA.js'; import { LIPS7 } from '/scenes/lib/c7/lips.js'; import { lensRain, FPS } from '/scenes/lib/c7/deck.js';
 const { THREE } = K;
 export async function build(E) {
-  const A = sceneA(E), { camera } = E, HP = A.HP, rain = lensRain(E, 50, 5); const N = 120, env = LIPS7.kirito_04;
+  const A = sceneA(E), { camera } = E; E.GLOW.thresh = 0.97; const HP = A.HP, rain = lensRain(E, 50, 5); const N = 120, env = LIPS7.kirito_04;
   const kh = A.wp(A.k, 'head'); camera.fov = 30;
   return { frames: N, update(f) {
     const t = f / FPS; A.nPose({ chest: [-0.02 * Math.sin(t * 2), 0, 0] }); A.n.face({ open: 0.05, blink: 0.3, look: [0.35, 0.45], sad: 0.3 });

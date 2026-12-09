@@ -1,8 +1,8 @@
 // c7 s77: close on Kirito, low, cold light from above; level brows. He looks at the syringe tray and understands. A blink. N18 at f6.
-import * as K from '/core/kit.js'; import { lab, TRAY } from '/scenes/lib/c7/lab.js'; import { kirito, POSES } from '/scenes/lib/kirito.js'; import { kface } from '/scenes/lib/c7/kface.js';
+import * as K from '/core/kit.js'; import { lab, TRAY } from '/scenes/lib/c7/lab.js'; import { kirito, POSES } from '/scenes/lib/kirito.js';
 import { ZERO } from '/scenes/lib/c7/under.js'; const { THREE } = K;
 export async function build(E) {
-  const { camera, scene } = E, N = 45; const L = lab(E), k = kirito(scene), say = kface(k); E.GLOW.thresh = 0.97; L.doorPivot.rotation.y = 1.2;
+  const { camera, scene } = E, N = 45; const L = lab(E), k = kirito(scene), say = ((E, mo = 0) => k.face(Object.assign({}, E, { mouth: mo }))); E.GLOW.thresh = 0.97; L.doorPivot.rotation.y = 1.2;
   const KP = new THREE.Vector3(TRAY.x + 0.15, 0, TRAY.z + 0.75);
   return { frames: N, update(f) {
     const t = f / 30 + 3, bl = f >= 24 && f < 28 ? 1 : 0; E.G.uTime.value = t; L.update(t);
