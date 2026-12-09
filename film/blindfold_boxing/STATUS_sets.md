@@ -12,9 +12,10 @@ All sets follow `docs/STYLE.md`: crisp look (`set_kit.crispLook`), cards never s
 | c01 | `arena_wide` | `set_arena.js` → `arenaWide(E, o)` | `study_arena_wide` | done |
 | c01 | `doctor_office` | `set_doctor_office.js` → `doctorOffice(E, o)` | `study_doctor_office` | done |
 | c02 | `gym_nana` | `set_gym_nana.js` → `gymNana(E, o)` | `study_gym_nana` | done |
-| c02 | `gym_exterior` | | | next |
+| c02 | `gym_exterior` | `set_gym_exterior.js` → `gymExterior(E, o)` | `study_gym_exterior` | done |
+| c02 | `school_field` | | | next |
 
-**Chapters whose sets are all ready:** c01 (arena_ring, arena_corner, arena_wide, doctor_office). c02: gym_nana done, gym_exterior and school_field next.
+**Chapters whose sets are all ready:** c01 (arena_ring, arena_corner, arena_wide, doctor_office). c02: gym_nana and gym_exterior done, school_field next.
 
 ## How to use a set in a chunk scene (arena example)
 ```js
@@ -55,3 +56,14 @@ A.bag.set(swingX, swingZ);  A.radio({ needle, glow, knob });  A.photo({ dust: 0.
 A.anchors: centre, coin, ring, apron, bag, bagHook, stool (Nana's), bench, radio, window, photo, calendar, notice, door, doorCrack, posters
 ```
 Looking down more than 50°, the bag, bulbs, stool and broom switch to drawings from above by themselves. The photo of young Nana is small and grainy on purpose (no readable face).
+
+## gym_exterior
+```js
+import { gymExterior } from '/scenes/lib/set_gym_exterior.js';
+const A = gymExterior(E, { time: 'evening', car: true, sign: 1 });   // facade z = 0 facing +z; pavement z 0 … 3.2 (kerb), road to 11, far shops at 13; floors y 0 / 3.3 / 6.6
+A.setTime('evening' | 'morning' | 'night');   A.sign({ lit: 0..1 }) (flicker by calling it per frame);   A.car(false) (the empty kerb, c13_s003);   A.steam(0..1)
+const P = A.person({ opts, pos: [x, z] });                      // on the pavement: cool sky rim + warm laundromat rim near the window
+const K = A.person({ opts, pos: [x, z], floorY: A.anchors.gymFloorY });   // inside the gym, seen through its windows (no floor shadow)
+A.anchors: pavement, laundryWindow, dryers, gymDoor, plaque, sign, gymWindowL, gymWindowR, sweep, kerb, car, landlord, vent, lamp, gymFloorY
+```
+Matches gym_nana: seen from the street, the gym's door and stairs are on the right, the ring is behind the left window, and the radio sits on the right window's sill.
