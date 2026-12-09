@@ -32,7 +32,7 @@ The repo is the only shared state between the Mac and the cloud: anything not pu
 ## The pipeline (every film, in this order)
 | Step | Tool | Output in `film/<slug>/` |
 |---|---|---|
-| 0. New film | `python3 tools/new_film.py <slug> "<Title>" <genre>`, which also rewrites `film/CURRENT.md` | folder and script header |
+| 0. New film | `python3 tools/new_film.py <slug> "<Title>" <genre>`, which also rewrites `film/CURRENT.md`. **While another film is in production, use `--next`**: it creates the folder and lists it under "Next films" without changing the current film; write only inside `film/<slug>/`. When production of the current film ends, `--promote <slug>` makes it current | folder and script header |
 | 1–6. Script | skill **possiblo-script-style** (`skills/possiblo-script-style/`). The user approves the premise card and the beat outline; then facts are verified, the script is written, linted, and critiqued in two rounds by a separate agent | `script.md` |
 | 7. TTS sheets | `skills/possiblo-script-style/scripts/tts_sheets.py`, then `script_lint.py --tts` (human-readable copy of every line) | `tts.md` |
 | 7b. Voices | `python3 tools/voice_gen.py film/<slug>` (ElevenLabs API: voices from `voices.yml`; key in `~/.config/possiblo/elevenlabs_key`, never in the repo). Run `--dry-run` first: it shows the character count, which is the credit cost. Only changed lines are re-voiced | `lines/*.mp3`, `lines/timing.json` (exact start and end of every sentence) |
