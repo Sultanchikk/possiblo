@@ -1,6 +1,6 @@
-// QA / design sheet: the film's hand props (lib/props2d.js) and the cast holding them (drawCast opts.hold / pads / gloves).
+// QA / design sheet: the film's hand props (lib/cast_props.js) and the cast holding them (drawCast opts.hold / pads / gloves).
 // node run.mjs sheet_cast_props out/sheet_props --frames 0:0
-import { card } from '/scenes/lib/flat2d.js'; import { drawCast, groundY } from '/scenes/lib/cast2d.js'; import { drawProp, skipRope, skipRopeFront } from '/scenes/lib/props2d.js';
+import { card } from '/scenes/lib/flat2d.js'; import { drawCast, groundY } from '/scenes/lib/cast2d.js'; import { drawProp, skipRope, skipRopeFront } from '/scenes/lib/cast_props.js';
 export async function build(E) {
   const { scene, camera, INK, GLOW } = E; INK.on = false; GLOW.on = false; const HM = 9;
   card(scene, 16, HM, (g, W, H) => {

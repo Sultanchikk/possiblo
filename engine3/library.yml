@@ -55,6 +55,31 @@ verbs:          # body actions (a verb may take an object: "reach:coin")
   - knockdown
   - fall_flat
   - get_up
+  - sweep          # with props2d.broom()
+  - skip_rope      # with props2d.rope(); phase drives the loop
+  - hold_pads
+  - hit_bag
+  - wind_wrap_hand
+  - tie_wrap
+  - untie_wrap
+  - drop_coin
+  - tap_palm
+  - hold_envelope  # with props2d.envelope()
+  - pocket_coin
+  - throw_powder
+  - cry            # kneeling, hands over the eyes ({kneel: false} standing)
+  - kneel
+  - laugh
+  - smile
+  - nod
+  - run_away       # gait 'run'
+  - walk_cane      # with props2d.cane()
+  - sit_stool
+  - lie_in_bed
+  - pull_blanket
+  - stop_coin_foot
+  - drag_chair
+  # top views (scenes/lib/topview2d.js drawTop): relaxed, guard, jab, cross, hook, walk, sweep, skip, lie, lie_down — for shots looking down more than 45° (docs/STYLE.md)
 
 faces:
   eyes: [normal, happy, blink, rage, closed]       # "closed" = blink held
@@ -83,8 +108,12 @@ characters:      # drawn and rigged
 sets:            # built and lit
   - street_bluehour   # European street at blue hour, café, bikes (scenes/lib/set_bluehour.js)
   - kitchen           # scenes/study_kitchen.js
+  # film sets (bx-sets). Shared kit: scenes/lib/set_kit.js (lit person cards, top views, billboards, crossed cards, glows, dust, crisp look)
+  - arena_ring        # title-fight ring: white canvas, 4 white ropes, blue/red/white posts, steps, truss lamps, centre screen, bell (scenes/lib/set_arena.js arenaRing; test study_arena_ring)
+  - arena_corner      # Kirito's blue corner: stool, bucket, towel, steel steps with coins, Nana's spot on the step (set_arena.js arenaCorner; test study_arena_corner)
+  - arena_wide        # the bowl: 8,000 seats on 4 tiered banks, phones as cold dots, flashes, roof rig (set_arena.js arenaWide; test study_arena_wide)
 
-props:          # hand props: scenes/lib/props2d.js drawProp(g, name, x, y, s, o); in a hand: drawCast(..., {hold: {R: 'coin', L: ['envelope', {open: true}]}}); sheet_cast_props.js
+props:          # hand props: scenes/lib/cast_props.js drawProp(g, name, x, y, s, o); in a hand: drawCast(..., {hold: {R: 'coin', L: ['envelope', {open: true}]}}); sheet_cast_props.js
   - bike
   - coin           # the old worn coin; o.view face|tilt|edge, o.spin, o.glint
   - wrap           # the black hand wrap used as a blindfold; o.form strip|roll|knot, o.len, o.sway

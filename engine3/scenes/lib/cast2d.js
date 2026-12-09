@@ -10,7 +10,7 @@
 //   groundY(y, s) = the sole line of a standard adult drawn at (y, s): use it to stand characters of any age on one floor.
 //   CAST[who] = { name, accent, height, outfits, ... } for scenes and QA.
 import { drawKiritoHoodie } from '/scenes/lib/kirito2d_hoodie.js'; import { FACES } from '/scenes/lib/kirito2d.js';
-import { PROPS } from '/scenes/lib/props2d.js';
+import { PROPS } from '/scenes/lib/cast_props.js';
 
 // ---------------------------------------------------------------- colour helpers
 const hx2 = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
@@ -432,7 +432,7 @@ export const CAST = {
 
 
 // ---------------------------------------------------------------- hand extras for every character (Kirito included):
-// opts.hold = { R: 'coin', L: ['envelope', {open: true}] } draws a props2d prop in that hand, upright on screen, under the fingers;
+// opts.hold = { R: 'coin', L: ['envelope', {open: true}] } draws a cast_props.js prop in that hand, upright on screen, under the fingers;
 // opts.pads = true (or 'L'/'R') puts a focus pad on the hands, face toward the camera (hold_pads; the cornerman, Nana).
 // Kirito: opts.gloves = true gives him boxing gloves in his own purple (the fight, sparring); opts.wristWrap = 'L'|'R'|true a black band.
 export const KIRITO_GLOVE = '#7748cc';
@@ -504,7 +504,7 @@ export function drawCast(g, x, y, s, opts = {}) {
   const o = Object.assign({}, spec.base || {}, O, opts, { kid: R.kid, bodyK: R.bodyK, headK: R.headK, face: undefined, faceOver: Object.assign(F, opts.faceOver || {}) });
   if (O.bottom && !opts.bottom) o.bottom = O.bottom;
   if (who === 'kirito') { if (!o.bottom) o.bottom = 'pants'; const c = {}; if (tags.length) c.head = (gg, H) => faceSpecials(gg, H, tags);
-    if (opts.gloves) c.hand = (gg, hs, side, kind, far) => { drawGloveHand(gg, hs, side, far, KIRITO_GLOVE); return true; };
+    if (opts.gloves && !o.glove) o.glove = KIRITO_GLOVE;   // the rig's own glove (drawGlove2d), so the moves2d verbs see it
     if (opts.wristWrap) { const prev = c.hand; c.hand = (gg, hs, side, kind, far, A) => { if (!opts.gloves) wristBand(gg, hs, side < 0 ? 'L' : 'R', opts.wristWrap); return prev ? prev(gg, hs, side, kind, far, A) : false; }; }
     if (handExtras(c, opts) || Object.keys(c).length) o.costume = c; return drawKiritoHoodie(g, x, y2, s2, o); }
   o.costume = makeCostume(spec, O, F, tags, opts);

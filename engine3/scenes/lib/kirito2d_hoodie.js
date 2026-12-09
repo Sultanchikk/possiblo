@@ -15,6 +15,7 @@ const COL0 = { h: '#7748cc', hL: '#9a72ea', hS: '#5532a0', hD: '#3f2380', lining
 // walk styles: stride (leg swing), knee lift, arm swing, lean, head tilt, bounce, cycles per second (rate)
 export const GAITS = {
   normal: { stride: 1, knee: 1, arm: 1, lean: 0.07, head: 0, bounce: 0, rate: 1 },
+  run:    { stride: 1.55, knee: 1.7, arm: 1.7, lean: 0.24, head: 0.06, bounce: 0.12, rate: 2.1 },
   brisk:  { stride: 1.18, knee: 1.1, arm: 1.35, lean: 0.12, head: 0.04, bounce: 0.02, rate: 1.25 },
   stroll: { stride: 0.75, knee: 0.8, arm: 0.55, lean: 0.03, head: -0.03, bounce: 0, rate: 0.8 },
   tired:  { stride: 0.62, knee: 0.65, arm: 0.3, lean: 0.16, head: 0.22, bounce: 0, rate: 0.72 },
@@ -30,6 +31,8 @@ export function drawKiritoHoodie(g, x, y, s, opts = {}) {
   g.save(); g.translate(px, py - lift * s); g.rotate(opts.bodyRot * dir); g.translate(-px, -py); drawFigure(g, x, y, s, opts); g.restore();
 }
 const BOX = new Set(['guard', 'jab', 'cross', 'hook', 'cover']);
+const KNEEL = new Set(['kneel', 'kneelCry']);
+const STANCE = new Set(['sweep', 'throw', 'windup']);   // feet apart in a working stance (same legs as the boxing guard)   // knees on the floor, shins flat behind
 const BOXLEAN = { guard: 0.07, jab: 0.12, cross: 0.2, hook: 0.1, cover: 0.1 };
 const shadeHex = (h, k) => { const n = parseInt(h.slice(1), 16), f = c => Math.round(k >= 0 ? c + (255 - c) * k : c * (1 + k)); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; };
 /** a boxing glove in the hand's local frame (+y = out of the cuff), hs = hand scale. glove = '#hex' or {c, cuff, tape}.
@@ -58,6 +61,7 @@ export function drawGlove2d(g, hs, side, far, glove, out, OL) {
 const GG = 6.3325;   // head centre -> ground (sole line), head radii
 const plankPivot = (x, y, s, opts, dir) => [x + dir * 0.32 * s, y + GG * s];
 function drawFigure(g, x, y, s, opts = {}) {
+  const M0i = g.getTransform().inverse(), HANDS = {};   // hand centres / wrists in the caller's coords, for props (opts.over)
   const GA = GAITS[opts.gait || 'normal'] || GAITS.normal;
   const COL = opts.col ? Object.assign({}, COL0, opts.col) : COL0;   // recolour for other stick-figure characters (passers-by)
   const CS = opts.costume || {};   // other characters (lib/cast2d.js): clothes hooks; Kirito passes none, so nothing below changes for him
@@ -86,7 +90,8 @@ function drawFigure(g, x, y, s, opts = {}) {
       const kb = 0.08 + 1.05 * GA.knee * swing * swing * (0.6 + 0.4 * Math.max(0, -Math.sin(p) + 0.5)); return { a, kb, swing, p }; }
     if (pose === 'ride') { const near = sd === -dir, pp = pedalAt((opts.crank || 0) + (near ? 0 : Math.PI)), Tt = [(pp[0] + hipF - 0.035) / sM, HA('ride') - (pp[1] + 0.075) / sM];
       const K = ikKnee([0, HIP], Tt), a = Math.atan2(K[0], K[1] - HIP), sa = Math.atan2(Tt[0] - K[0], Tt[1] - K[1]); return { a, kb: a - sa, swing: 0, p: 0 }; }
-    if (BOX.has(pose)) { const cr = opts.crouch || 0, st = opts.stance ?? 1;   // boxing stance: lead leg forward, rear leg back, knees soft; crouch 0..1 bends both (duck, slip, roll)
+    if (KNEEL.has(pose)) return { a: 0.15 + (sd > 0 ? 0.05 : -0.05), kb: 1.72, swing: 0, p: 0 };
+    if (BOX.has(pose) || STANCE.has(pose)) { const cr = opts.crouch || 0, st = opts.stance ?? 1;   // boxing stance: lead leg forward, rear leg back, knees soft; crouch 0..1 bends both (duck, slip, roll)
       return sd === LEAD ? { a: (0.3 + 0.28 * cr) * st, kb: 0.24 + 0.85 * cr, swing: 0, p: 0 } : { a: (-0.3 + 0.24 * cr) * st, kb: 0.14 + 0.7 * cr, swing: 0, p: 0 }; }
     if (pose === 'sit' || pose === 'sitRelax') return { a: 1.48 + (sd > 0 ? 0.04 : -0.04), kb: 1.4 + (sd > 0 ? 0.12 : -0.08), swing: 0, p: 0 };
     return { a: 0, kb: 0, swing: 0, p: 0 }; };
@@ -102,7 +107,7 @@ function drawFigure(g, x, y, s, opts = {}) {
   const legB = sd => { const A = withPose(poseA, () => legK(sd)); if (!pose2) return A; const B = withPose(pose2, () => legK(sd)); const o = {};
     for (const k2 in A) o[k2] = lerpN(A[k2], B[k2], mix); return o; };
   const LEG = { '-1': legB(-1), '1': legB(1) };
-  const wBox = (BOX.has(poseA) ? 1 - mix : 0) + (pose2 && BOX.has(pose2) ? mix : 0);
+  const GF = p => BOX.has(p) || KNEEL.has(p) || STANCE.has(p), wBox = (GF(poseA) ? 1 - mix : 0) + (pose2 && GF(pose2) ? mix : 0);
   if (wWalk === 0 && wBox > 0) y += (HIP + LT + LS - Math.max(LEG[-1].ay, LEG[1].ay)) * s;   // bent knees lower the hips, the soles stay planted
   if (wWalk > 0) y += ((HIP + LT + LS - Math.max(LEG[-1].ay, LEG[1].ay)) * s - GA.bounce * Math.abs(Math.sin(TAU * phase)) * s) * (pose2 ? wWalk : 1);
   if (poseA === 'ride' || pose2 === 'ride') y = gyC - lerpN(HA(poseA), pose2 ? HA(pose2) : HA(poseA), mix) * s;   // rise onto the saddle
@@ -205,6 +210,19 @@ function drawFigure(g, x, y, s, opts = {}) {
     hook:    sd => sd === LEAD ? ({ e: [sd * (sw + 0.38), 1.56], fe: 0.62, w: [sd * 0.06, 1.44], f: 1.12, hand: GL }) : ARM.guard(sd),
     film:    sd => sd === (T === 0 ? 1 : -dir) ? ({ e: [sd * (sw + 0.1), 1.95], fe: 0.5, w: [sd * 0.25, 0.95], f: 1.15, hand: 'phone' }) : ARM.relaxed(sd),   // phone held up at eye level, filming
     penlight: sd => sd === (T === 0 ? 1 : -dir) ? ({ e: [sd * (sw + 0.1), 2.0], fe: 0.5, w: [sd * (sw - 0.1), 1.6], f: 1.3, hand: 'penlight' }) : ARM.relaxed(sd),
+    // everyday work poses (gest animates them: sweep swing, skip circle, wrap winding, tap)
+    sweep:   sd => { const g2 = opts.gest || 0; return sd === -dir || T === 0 && sd < 0 ? ({ e: [sd * (sw + 0.05), 2.3], fe: 0.35 + 0.25 * g2, w: [sd * 0.1, 2.05], f: 0.75 + 0.35 * g2, hand: 'fist' }) : ({ e: [sd * (sw + 0.05), 2.65], fe: 0.5 + 0.3 * g2, w: [sd * 0.15, 3.05], f: 1.2 + 0.4 * g2, hand: 'fist' }); },
+    skip:    sd => { const a = 2 * Math.PI * (opts.phase || 0); return { e: [sd * (sw + 0.05), 2.55], fe: 0.05, w: [sd * (sw + 0.4 + 0.06 * Math.cos(a)), 2.9 + 0.08 * Math.sin(a)], f: 0.25 + 0.08 * Math.cos(a), hand: 'fist' }; },
+    pads:    sd => ({ e: [sd * (sw + 0.15), 2.15], fe: 0.5, w: [sd * 0.5, 1.15], f: 1.05, hand: 'pad' }),
+    wrap:    sd => { const g2 = opts.gest || 0, a = 2 * Math.PI * g2; return sd === (T === 0 ? 1 : -dir) ? ({ e: [sd * (sw + 0.1), 2.55], fe: 0.4, w: [sd * (0.15 + 0.12 * Math.cos(a)), 2.15 + 0.1 * Math.sin(a)], f: 0.95, hand: 'fist' }) : ({ e: [sd * (sw + 0.05), 2.6], fe: 0.35, w: [sd * 0.1, 2.25], f: 0.9, hand: 'relax' }); },
+    tie:     sd => { const a = 2 * Math.PI * (opts.gest || 0); return { e: [sd * (sw + 0.2), 1.95], fe: 0.55, w: [sd * (0.25 + 0.05 * Math.cos(a)), 1.05 + 0.06 * Math.sin(a)], f: 1.25, hand: 'fist' }; },
+    offer:   sd => sd === (T === 0 ? 1 : -dir) ? ({ e: [sd * (sw + 0.1), 2.15], fe: 0.55, w: [sd * (sw - 0.1), 1.95 - 0.12 * (opts.gest || 0)], f: 1.3, hand: opts.hand || 'pinch' }) : ARM.relaxed(sd),
+    windup:  sd => sd === (T === 0 ? 1 : -dir) ? ({ e: [sd * (sw + 0.15), 2.3], fe: -0.45, w: [sd * (sw + 0.1), 3.1], f: -0.9, hand: 'fist' }) : ARM.relaxed(sd),
+    throw:   sd => sd === (T === 0 ? 1 : -dir) ? ({ e: [sd * (sw + 0.05), 1.75], fe: 0.8, w: [sd * (sw - 0.15), 1.3], f: 1.55, hand: 'open' }) : ARM.relaxed(sd),
+    eyes:    sd => ({ e: [sd * (sw + 0.25), 2.2], fe: 0.45, w: [sd * 0.38, 0.35], f: 0.9, hand: 'open' }),   // both hands over the eyes
+    kneel:   sd => ARM.relaxed(sd),
+    kneelCry: sd => ARM.eyes(sd),
+    cane:    sd => sd === (T === 0 ? 1 : -dir) ? ({ e: [sd * (sw + 0.12), 2.45], fe: 0.25, w: [sd * (sw + 0.05), 3.05], f: 0.55, hand: 'fist' }) : ARM.relaxed(sd),
     cover:   sd => ({ e: [sd * (sw - 0.12), 2.0], fe: 0.45, w: [sd * 0.46, 0.92], f: 0.56, hand: GL }),
     wave:    sd => sd > 0 ? ({ e: [sd * (sw + 0.7), 1.8], w: [sd * (sw + 0.92), 0.72], hand: 'open' }) : ARM.relaxed(sd),
   };
@@ -233,6 +251,11 @@ function drawFigure(g, x, y, s, opts = {}) {
     return { S: lerpP(A.S, B.S, mix), E: lerpP(A.E, B.E, mix), W: lerpP(A.W, B.W, mix), hand: mix < 0.5 ? A.hand : B.hand, far: A.far }; };
   const hand = (hs, side, kind, far) => { // local frame: +y out of the cuff; hs = local scale
     const skin = far ? COL.skinS : COL.skin, sk = () => { g.fillStyle = skin; g.fill(); out(OL * 0.85); };
+    if (kind === 'pad') { g.save(); g.translate(0, 0.42 * hs); g.beginPath(); g.ellipse(0, 0, 0.36 * hs, 0.42 * hs, 0, 0, 7); g.fillStyle = far ? '#7a1c22' : '#c2303a'; g.fill(); out(OL * 0.85);
+      g.beginPath(); g.ellipse(0, 0.02 * hs, 0.2 * hs, 0.25 * hs, 0, 0, 7); g.fillStyle = far ? '#c9c2b0' : '#f2ecdc'; g.fill(); out(OL * 0.5); g.restore(); return; }
+    if (kind === 'pinch') { g.beginPath(); g.roundRect(-0.15 * hs, 0.04 * hs, 0.3 * hs, 0.28 * hs, 0.1 * hs); g.fillStyle = far ? COL.skinS : COL.skin; g.fill(); out(OL * 0.85);
+      g.save(); g.translate(0, 0.38 * hs); g.beginPath(); g.ellipse(0, 0, 0.1 * hs, 0.1 * hs, 0, 0, 7); g.fillStyle = '#d9b45a'; g.fill(); out(OL * 0.5); g.fillStyle = '#fff4c8'; g.beginPath(); g.arc(-0.03 * hs, -0.03 * hs, 0.03 * hs, 0, 7); g.fill(); g.restore();
+      g.beginPath(); g.ellipse(-side * 0.1 * hs, 0.33 * hs, 0.05 * hs, 0.1 * hs, side * 0.3, 0, 7); g.fillStyle = far ? COL.skinS : COL.skin; g.fill(); out(OL * 0.85); return; }
     if (kind === 'penlight') { g.beginPath(); g.roundRect(-0.045 * hs, 0.05 * hs, 0.09 * hs, 0.62 * hs, 0.03 * hs); g.fillStyle = '#c9ccd6'; g.fill(); out(OL * 0.6);
       g.fillStyle = '#fffbe8'; g.beginPath(); g.arc(0, 0.68 * hs, 0.05 * hs, 0, 7); g.fill();
       g.beginPath(); g.roundRect(-0.15 * hs, 0.1 * hs, 0.3 * hs, 0.26 * hs, 0.1 * hs); g.fillStyle = far ? COL.skinS : COL.skin; g.fill(); out(OL * 0.85); return; }
@@ -257,7 +280,7 @@ function drawFigure(g, x, y, s, opts = {}) {
     for (const fy of [0.27, 0.34]) { g.beginPath(); g.moveTo(-i * 0.08 * hs, fy * hs); g.quadraticCurveTo(0, (fy + 0.03) * hs, i * 0.08 * hs, fy * hs); out(IL * 0.9, 'rgba(10,6,20,0.8)'); }
     g.save(); g.translate(i * 0.07 * hs, 0.12 * hs); g.rotate(-i * 0.25); g.beginPath(); g.ellipse(0, 0.06 * hs, 0.055 * hs, 0.12 * hs, 0, 0, 7); sk(); g.restore();   // thumb
     g.beginPath(); g.moveTo(side * 0.08 * hs, 0.05 * hs); g.lineTo(side * 0.1 * hs, 0.22 * hs); out(IL * 1.2, 'rgba(170,150,230,0.45)'); };       // edge highlight
-  const drawArm = sd => { const A = armGeoB(sd); if (opts.handOver) A.hand = opts.handOver[sd] || A.hand; const _u = 0, S = A.S, E = A.E, W = A.W, up = 0.215, lo = A.hand === 'pocket' ? 0.165 : 0.185;
+  const drawArm = sd => { const A = armGeoB(sd); if (opts.handOver) A.hand = opts.handOver[sd] || A.hand; if (opts.glove && (A.hand === 'relax' || A.hand === 'fist' || A.hand === 'open')) A.hand = 'glove'; const _u = 0, S = A.S, E = A.E, W = A.W, up = 0.215, lo = A.hand === 'pocket' ? 0.165 : 0.185;
     const tp = [[S[0], S[1], up + 0.02], [(S[0] + E[0]) / 2, (S[1] + E[1]) / 2, up + 0.01], [E[0], E[1], up - 0.02], [(E[0] + W[0]) / 2, (E[1] + W[1]) / 2, lo + 0.02], [W[0], W[1], lo - 0.02]];
     MAP = XS; const fill = A.far ? COL.hS : sd > 0 ? grad(sd * sw, 1.5, sd * (sw + 0.3), 1.5, [[0, COL.h], [1, COL.hS]]) : grad(sd * (sw + 0.3), 1.5, sd * sw, 1.5, [[0, COL.hL], [1, COL.h]]);
     const slv = CS.sleeve || 'long';
@@ -273,6 +296,8 @@ function drawFigure(g, x, y, s, opts = {}) {
     if (!A.far) { let nx = -(ey - sy), ny = ex - sx; const nn = Math.hypot(nx, ny) || 1; nx /= nn; ny /= nn; if (nx > 0) { nx = -nx; ny = -ny; }
       g.strokeStyle = 'rgba(215,195,255,0.4)'; g.lineWidth = IL * 1.8; g.beginPath(); const o = 0.12 * s; g.moveTo(sx + (ex - sx) * 0.15 + nx * o, sy + (ey - sy) * 0.15 + ny * o); g.lineTo(sx + (ex - sx) * 0.8 + nx * o, sy + (ey - sy) * 0.8 + ny * o); g.stroke(); }
     if (opts.out) { const ang0 = Math.atan2(wy - ey, wx - ex), hx0 = wx + Math.cos(ang0) * 0.35 * s, hy0 = wy + Math.sin(ang0) * 0.35 * s, q = g.getTransform().transformPoint(new DOMPoint(hx0, hy0)); opts.out[sd] = [q.x, q.y]; }   // hand centre in canvas px (for FX anchoring)
+    { const ang0 = Math.atan2(wy - ey, wx - ex), T0 = g.getTransform(), bp = p => { const q = M0i.transformPoint(T0.transformPoint(new DOMPoint(...p))); return [q.x, q.y]; };
+      HANDS[sd] = { c: bp([wx + Math.cos(ang0) * 0.35 * s, wy + Math.sin(ang0) * 0.35 * s]), w: bp([wx, wy]), e: bp([ex, ey]) }; }
     if (A.hand === 'pocket') return;
     const ang = Math.atan2(wy - ey, wx - ex) - Math.PI / 2;
     g.save(); g.translate(wx, wy); g.rotate(ang);
@@ -344,4 +369,6 @@ function drawFigure(g, x, y, s, opts = {}) {
   drawHead(g, hx, hy, hr0, F, Object.assign({}, opts, { turn: T }), OL);
   if (CS.head) CS.head(g, hctx);
   g.restore();
+  if (opts.over) opts.over(g, { hands: HANDS, gy: gyC, s, dir, near: T === 0 ? 1 : -dir, far: T === 0 ? -1 : dir, x, ppm: ppmC, phase });
+  if (opts.handsOut) Object.assign(opts.handsOut, HANDS, { gy: gyC });
 }
