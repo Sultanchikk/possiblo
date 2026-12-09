@@ -55,6 +55,30 @@ verbs:          # body actions (a verb may take an object: "reach:coin")
   - knockdown
   - fall_flat
   - get_up
+  - sweep          # with props2d.broom()
+  - skip_rope      # with props2d.rope(); phase drives the loop
+  - hold_pads
+  - hit_bag
+  - wind_wrap_hand
+  - tie_wrap
+  - untie_wrap
+  - drop_coin
+  - tap_palm
+  - hold_envelope  # with props2d.envelope()
+  - pocket_coin
+  - throw_powder
+  - cry            # kneeling, hands over the eyes ({kneel: false} standing)
+  - kneel
+  - laugh
+  - smile
+  - nod
+  - run_away       # gait 'run'
+  - walk_cane      # with props2d.cane()
+  - sit_stool
+  - lie_in_bed
+  - pull_blanket
+  - stop_coin_foot
+  - drag_chair
   # top views (scenes/lib/topview2d.js drawTop): relaxed, guard, jab, cross, hook, walk, sweep, skip, lie, lie_down — for shots looking down more than 45° (docs/STYLE.md)
 
 faces:
