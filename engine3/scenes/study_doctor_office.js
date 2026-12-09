@@ -4,14 +4,14 @@
 // B: over Kirito's shoulder toward the chart wall, slow push (c10_s016, c10_s017).
 // C: his POV pans from the plant to the red extinguisher; the room is grey, the plant floods green, then the extinguisher pops red (c10_s014c-d).
 // D: wide from the door corner: chart, window, desk, calendar (c10_s002, c09_s031).
-import * as K from '/core/kit.js'; import { doctorOffice } from '/scenes/lib/set_doctor_office.js'; import { focusOn } from '/scenes/lib/set_kit.js';
+import * as K from '/core/kit.js'; import { doctorOffice } from '/scenes/lib/set_doctor_office.js'; import { focusOn, clipCheck } from '/scenes/lib/set_kit.js';
 export const SHOTS = 4, SEG = 75;
 
 export async function build(E) {
   const { camera } = E, A = doctorOffice(E), ch = A.anchors.chair, dw = A.anchors.doorway;
   const kir = A.person({ opts: { pose: 'sit', turn: -0.45, back: false, bottom: 'pants', face: 'level', faceOver: { blink: true, mouth: 'grim' } }, pos: [ch[0], ch[2] + 0.02] });
   const nana = A.person({ opts: { pose: 'relaxed', kid: true, noBolt: true, badge: false, col: { h: '#7a6a5a', hL: '#9a8a78', hS: '#5a4a3e', hD: '#40352c', lining: '#30261f', accent: '#7a6a5a', pants: '#3a3440', pantsL: '#4a4450', pantsS: '#2a2430', pantsD: '#1c1820' } }, pos: [dw[0], dw[2] + 0.5], sM: 0.2, tint: [0.75, 0.78, 0.85] });
-  let satState = -1;
+  A.seat(kir); let satState = -1;
   return { frames: SHOTS * SEG, update(f) {
     const s = Math.floor(f / SEG), u = (f % SEG) / (SEG - 1), t = f / 30, e = K.ease(u);
     let tgt = [ch[0], 1.1, ch[2]];
@@ -25,6 +25,6 @@ export async function build(E) {
     kir.card.visible = s !== 2;
     camera.updateProjectionMatrix(); camera.updateMatrixWorld();
     if (back !== kir._back) { kir._back = back; kir.redraw(); }
-    kir.face(camera); nana.face(camera); A.update(t); focusOn(E, ...tgt);
+    kir.face(camera); nana.face(camera); A.update(t); clipCheck(E.scene, [{ P: kir, name: 'kirito' }, { P: nana, name: 'nana' }], { skip: A.chairCards, label: 'f' + f }); focusOn(E, ...tgt);
   } };
 }

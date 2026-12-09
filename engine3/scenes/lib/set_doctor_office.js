@@ -7,7 +7,7 @@
 // a hydraulic exam chair with a headrest, an ophthalmic stand arm, a wheeled stool, a cotton-wool jar, a sharps box, a sink.
 // A.saturate({ plant: 1, extinguisher: 1, '*': 0 }) repaints parts in colour or grey: the colours return one by one in c10_s014.
 import * as K from '/core/kit.js'; import { card, vgrad, rgrad } from '/scenes/lib/flat2d.js';
-import { person as litPerson, RIM, billboards, glow, dust, crispLook, FONT, scaleHex } from '/scenes/lib/set_kit.js'; const { THREE } = K;
+import { layer, person as litPerson, RIM, billboards, glow, dust, crispLook, FONT, scaleHex } from '/scenes/lib/set_kit.js'; const { THREE } = K;
 
 export const ROOM = { X: 2.1, Z0: -2.5, Z1: 2.5, H: 2.7, DOOR: [0.25, 1.25], DOOR_H: 2.1, WIN: [-1.1, 1.0, 0.85, 2.25] };   // WIN: z0, z1, y0, y1 on the -x wall
 const { X, Z0, Z1, H } = ROOM, R = K.rnd;
@@ -189,10 +189,15 @@ export function doctorOffice(E, o = {}) {
   const person = (po = {}) => { const P = litPerson(E, Object.assign({ rim: RIM.window(-1), tint: [1, 1, 1], shadow: '#a4a8b2' }, po)); people.push(P); return P; };
 
   const anchors = { chair: [CHAIR[0], 0, CHAIR[1]], chartWall: [0, CH[1], Z0], chartLine5: [0, CH[1] - 0.02, Z0 + 0.05], doorway: [(dx0 + dx1) / 2, 0, Z1 + 0.4], window: [-X, 1.5, 0], plant: [-X + 0.45, 0.9, Z0 + 0.45], extinguisher: [X - 0.09, 1.0, -1.45], calendar: [X - 0.015, 1.55, 1.25], desk: [X - 0.33, 0.75, 1.0], stool: [1.1, 0, 0.9] };
-  return { ROOM, anchors, person, parts, bb,
+  const lightAt = (x, z) => ({ rim: RIM.window(-1), tint: [1, 1, 1], shadow: '#a4a8b2' });   // shotkit.actor(E, A, ...) reads this; relight(P, camera) flips the rim side
+  let seated = null;
+  return { ROOM, anchors, person, parts, bb, lightAt, relight, chairCards: [chF, chB],
+    seat(P) { seated = P; },
     saturate(map) { Object.assign(sat, map); for (const name in parts) for (const [c, fn] of parts[name]) c.userData.redraw(fn); },
     calendar(day) { cal.userData.redraw((g, W, Hh) => { const k = sat.calendar ?? sat['*']; g.filter = k >= 0.999 ? 'none' : `saturate(${k})`; calDraw(g, W, Hh, W / 0.36, day); g.filter = 'none'; }); },
     update(t) { E.G.uTime.value = t; bb.face(camera); chartGlow.face(camera);
-      const front = camera.position.z < CHAIR[1]; chF.visible = front; chB.visible = !front; chF.rotation.y = chB.rotation.y = 0;
+      const front = camera.position.z < CHAIR[1]; chF.visible = front; chB.visible = !front;
+      // the sitter and the chair turn to the camera together and stay in depth order: chair behind the sitter from the front, its back in front of him from behind
+      layer(camera, CHAIR, [[front ? chF : chB, front ? -0.1 : 0.14], ...(seated ? [[seated.card, 0]] : [])]); if (seated?.shadow) seated.place(seated.card.position.x, seated.card.position.z);
       people.forEach(P => relight(P, camera)); dustUp(t); } };
 }

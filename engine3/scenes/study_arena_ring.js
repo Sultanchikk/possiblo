@@ -5,7 +5,7 @@
 // C: under the bottom rope from outside the ring, looking in (c01_s001 lens position).
 // D: Dex shot level, from slightly above, the stands behind (c01_s004, c11_s004).
 // E: straight down onto the canvas (c11_s014): top-view drawings replace the standing cards (topview2d.js). F: from the apron edge, down onto the ringside rows (c01_s021).
-import * as K from '/core/kit.js'; import { arenaRing } from '/scenes/lib/set_arena.js'; import { focusOn, topView } from '/scenes/lib/set_kit.js';
+import * as K from '/core/kit.js'; import { arenaRing } from '/scenes/lib/set_arena.js'; import { clipCheck, focusOn, topView } from '/scenes/lib/set_kit.js';
 export const SHOTS = 6, SEG = 75;
 const stand = (h, pants = '#22222a') => { const sh = (c, f) => { const n = parseInt(c.slice(1), 16), k = v => Math.max(0, Math.min(255, Math.round(v * f))); return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(v => k(v).toString(16).padStart(2, '0')).join(''); };
   return { h, hL: sh(h, 1.3), hS: sh(h, 0.75), hD: sh(h, 0.55), lining: sh(h, 0.4), accent: h, fold: 'rgba(20,10,30,0.4)', rib: 'rgba(20,10,30,0.35)', pants, pantsL: sh(pants, 1.3), pantsS: sh(pants, 0.75), pantsD: sh(pants, 0.55) }; };
@@ -27,6 +27,6 @@ export async function build(E) {
     else { camera.fov = 38; camera.position.set(1.0 + 0.3 * u, 0.9, 2.9); camera.lookAt(1.4 + 0.3 * u, -0.6, 7.5); tgt = [1.5, -0.3, 6.2]; }
     if (s !== 4) camera.up.set(0, 1, 0);
     camera.updateProjectionMatrix(); camera.updateMatrixWorld();
-    kT.show(camera, kir); dT.show(camera, dex); kir.face(camera); dex.face(camera); A.update(t); focusOn(E, ...tgt);
+    kT.show(camera, kir); dT.show(camera, dex); kir.face(camera); dex.face(camera); A.update(t); clipCheck(E.scene, [{ P: kir, name: 'kirito' }, { P: typeof dex !== 'undefined' ? dex : nana, name: 'other' }], { label: 'f' + f }); focusOn(E, ...tgt);
   } };
 }
