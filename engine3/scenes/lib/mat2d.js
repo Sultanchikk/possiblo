@@ -213,3 +213,31 @@ export function brick(g, x, y, w, h, m, { col = '#9a4a32', mortar = '#b8ac98', p
   for (let i = 0; i < 10; i++) blotch(g, x + r() * w, y + h * (0.6 + r() * 0.4), (0.05 + r() * 0.15) * m, (0.03 + r() * 0.08) * m, '#e8e4d8', paint ? 0.05 : 0.12, seed + 300 + i);   // efflorescence / damp
   g.restore(); }
 function rrectP(g, x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+
+// ---- exterior painters (bx-sets): street surfaces and weathering ----
+/** paving slabs (concrete flags): per-slab tone, chamfered joints with dirt and moss, cracks, chipped corners, gum spots, stains. Canvas y = depth. */
+export function paving(g, x, y, w, h, m, { slab = 0.6, col = '#a9a49b', seed = 61, gum = 1, stains = 1, moss = 0.5 } = {}) {
+  const r = R(seed), S = slab * m; g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.fillStyle = shade(col, -0.45); g.fillRect(x, y, w, h);
+  for (let row = 0, yy = y; yy < y + h; row++, yy += S) for (let xx = x - (row % 2) * S / 2; xx < x + w; xx += S) { const k = (r() - 0.5) * 0.14;
+    g.fillStyle = shade(col, k); g.fillRect(xx + 2, yy + 2, S - 4, S - 4);
+    for (let i = 0; i < S * S / 900; i++) { g.fillStyle = r() < 0.5 ? 'rgba(0,0,0,0.12)' : 'rgba(255,255,255,0.1)'; g.fillRect(xx + r() * S, yy + r() * S, 1 + r() * 2, 1 + r() * 2); }   // aggregate
+    g.fillStyle = 'rgba(255,255,255,0.1)'; g.fillRect(xx + 2, yy + 2, S - 4, 1.5); g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(xx + 2, yy + S - 3.5, S - 4, 1.5);   // chamfer light / shadow
+    if (r() < 0.18) { g.strokeStyle = 'rgba(20,18,16,0.55)'; g.lineWidth = 1.2; g.beginPath(); let cx = xx + r() * S, cy = yy + 2; g.moveTo(cx, cy); for (let i = 0; i < 8; i++) { cx += (r() - 0.5) * S * 0.25; cy += S / 8; g.lineTo(cx, cy); } g.stroke(); }   // crack
+    if (r() < 0.12) blotch(g, xx + (r() < 0.5 ? 3 : S - 3), yy + (r() < 0.5 ? 3 : S - 3), 0.03 * m, 0.025 * m, shade(col, -0.35), 0.8, seed + row * 13 + (xx | 0));   // chipped corner
+    if (moss > 0 && r() < 0.25 * moss) { g.fillStyle = `rgba(70,80,40,${0.25 + r() * 0.2})`; g.fillRect(xx, yy + r() * S, 3, (0.05 + r() * 0.2) * m); } }
+  for (let i = 0; i < w * h / (m * m) * 2.5 * gum; i++) { const gx = x + r() * w, gy = y + r() * h, s = (0.008 + r() * 0.012) * m; g.fillStyle = `rgba(${r() < 0.7 ? '40,38,36' : '200,196,186'},${0.35 + r() * 0.35})`; g.beginPath(); g.ellipse(gx, gy, s, s * (0.7 + r() * 0.3), r() * 3, 0, 7); g.fill(); }   // chewing gum: black and pale
+  for (let i = 0; i < w * h / (m * m) * 0.25 * stains; i++) blotch(g, x + r() * w, y + r() * h, (0.1 + r() * 0.4) * m, (0.06 + r() * 0.25) * m, r() < 0.5 ? '#3a3226' : '#4a3a2a', 0.06 + r() * 0.08, seed + 500 + i);   // spills, rain stains
+  g.restore(); }
+/** asphalt: aggregate, tar-sealed cracks, a darker patch repair, oil drips, worn tyre tracks. Canvas y = depth across the road. */
+export function asphalt(g, x, y, w, h, m, { col = '#3c3c42', seed = 71, cracks = 1, patches = 1, tracks = [] } = {}) {
+  const r = R(seed); g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.fillStyle = col; g.fillRect(x, y, w, h);
+  for (let i = 0; i < w * h / (m * m) * 900; i++) { const v = r(); g.fillStyle = v < 0.45 ? `rgba(0,0,0,${0.1 + r() * 0.2})` : `rgba(${v < 0.9 ? '200,200,205' : '220,200,170'},${0.05 + r() * 0.12})`; g.fillRect(x + r() * w, y + r() * h, 1 + r() * 2.5, 1 + r() * 2); }   // stones in the binder
+  for (const [ty, tw] of tracks) { g.fillStyle = lin(g, 0, y + (ty - tw / 2) * m, 0, y + (ty + tw / 2) * m, [[0, 'rgba(0,0,0,0)'], [0.5, 'rgba(10,10,14,0.22)'], [1, 'rgba(0,0,0,0)']]); g.fillRect(x, y + (ty - tw / 2) * m, w, tw * m); }   // polished tyre tracks
+  for (let i = 0; i < w / m * 0.25 * patches; i++) { const px = x + r() * w, py = y + r() * h, pw = (0.6 + r() * 1.6) * m, ph = (0.4 + r()) * m; g.fillStyle = rgba(shade(col, -0.2), 0.55); g.fillRect(px, py, pw, ph); g.strokeStyle = 'rgba(10,10,12,0.35)'; g.lineWidth = 2; g.strokeRect(px, py, pw, ph); for (let j = 0; j < pw * ph / 60; j++) { g.fillStyle = `rgba(200,200,205,${r() * 0.1})`; g.fillRect(px + r() * pw, py + r() * ph, 1.5, 1.5); } }   // patch repairs: newer, smoother, a little darker
+  g.strokeStyle = 'rgba(8,8,10,0.8)'; for (let i = 0; i < w / m * 0.6 * cracks; i++) { g.lineWidth = 1.5 + r() * 2.5; g.beginPath(); let cx = x + r() * w, cy = y + r() * h; g.moveTo(cx, cy); const a0 = r() * 6.28; for (let j = 0; j < 10; j++) { const a = a0 + (r() - 0.5) * 1.4; cx += Math.cos(a) * 0.12 * m; cy += Math.sin(a) * 0.12 * m; g.lineTo(cx, cy); } g.stroke(); }   // tar-sealed cracks
+  for (let i = 0; i < w / m * 0.4; i++) blotch(g, x + r() * w, y + r() * h, (0.05 + r() * 0.2) * m, (0.04 + r() * 0.12) * m, '#101014', 0.2 + r() * 0.2, seed + 700 + i);   // oil drips
+  g.restore(); }
+/** weathering runs on a facade: soot and rain streaks below sills, ledges and fixtures. spots = [[x, y, width_px]] (canvas px, top of the run). */
+export function runs(g, spots, m, { len = 0.8, col = '20,16,14', a = 0.3, seed = 81 } = {}) { const r = R(seed);
+  for (const [sx, sy, sw] of spots) for (let i = 0; i < Math.max(2, sw / (0.06 * m)); i++) { const x = sx + r() * sw, L = len * m * (0.3 + r()), lw = (0.01 + r() * 0.04) * m;
+    g.fillStyle = lin(g, 0, sy, 0, sy + L, [[0, `rgba(${col},${a * (0.5 + r() * 0.5)})`], [1, `rgba(${col},0)`]]); g.fillRect(x, sy, lw, L); } }
