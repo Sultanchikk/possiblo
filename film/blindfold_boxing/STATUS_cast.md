@@ -7,9 +7,21 @@ Design sheet per character: `node run.mjs sheet_cast_<who> out/sheet_<who> --fra
 ## Chunk readiness (characters and props this chunk needs)
 | Chunk | Needs | State |
 |---|---|---|
-| c01 | dex, nana, referee, crowd, doctor | **ready** (+ top views for the overhead shots) |
-| c02–c09 | + old_boxer ×4, cornerman, dex_father, dex_friend ×2, sparring_partner | **ready** (props: next) |
-| c10–c13 | nobody new | **ready** |
+| c01 | dex, nana, referee, crowd, doctor; coin, mouthguard, Kirito's gloves | **ready** (+ top views for the overhead shots) |
+| c02–c09 | + old_boxer ×4, cornerman, dex_father, dex_friend ×2, sparring_partner + broom, wrap, radio, envelope, penlight, clipboard, rope, pads, bandage, earbud, powder | **ready** |
+| c10–c13 | nobody new; clearance form, rosin, belt | **ready** |
+
+## Interface for moves2d verbs
+Every character is drawn by ONE function with the rig's interface: `drawCast(g, x, y, s, opts)` from `lib/cast2d.js`, where opts = `{ who, ...moves2d act(...).at(t) }` (pose, pose2, mix, lean, dy, tilt, crouch, turn, gest, bodyRot, stance, lookX, faceOver, glove, over all pass through to `drawKiritoHoodie`).
+Defaults per `who` (set by cast2d, override with opts):
+| who | default outfit | gloves | other defaults |
+|---|---|---|---|
+| kirito | hoodie (as approved) | none; `gloves: true` → `glove: '#7748cc'` (the rig's drawGlove2d) | `bottom: 'pants'` |
+| dex | `fight` | red `#c0141f` (fight, gym), drawn by cast2d in place of the hand | `build: 'regular'`, height 1.03 |
+| sparring_partner | `spar` | royal blue `#2a55d0` | `outfit: 'street'` = no gloves |
+| nana | cardigan | none | height 0.76, `lean: 0.1`; `hearingAids`, `wristWrap` |
+| referee, doctor, cornerman, dex_father, dex_friend (n), old_boxer (n), fan (seed) | their one outfit | none | `dex_father`: phone in hand (`phoneHand: false` to drop it) |
+Moving hand props: `opts.over = props2d.broom() / rope() / cane() / envelope()` (lead's `props2d.js`). Still props, close-ups: `cast_props.js` `drawProp` or `opts.hold`.
 
 ## Characters
 | who | silhouette + accent | outfits | ages | state |
@@ -26,7 +38,13 @@ Design sheet per character: `node run.mjs sheet_cast_<who> out/sheet_<who> --fra
 | sparring_partner | padded headgear; ROYAL BLUE headgear and gloves | spar, street | 20 | done |
 | crowd | a dark mass of stick fans, phones up, flashes; palette avoids the hero accents | `lib/crowd2d.js` modes cheer, frozen, shock, stand, seated; `fan` = one fan as a full figure | — | done |
 
+## Props (`lib/cast_props.js`, sheet `sheet_cast_props.js`)
+`drawProp(g, name, x, y, s, o)`: coin (face / tilt / edge), wrap (strip / roll / knot), rope_handle + `skipRope(g, handA, handB, phase, s)` with `skipRopeFront(phase)` for layering, belt, radio, cane, broom, envelope (`open`), penlight (`on`), clipboard (`form`: 20/40 CLEARED), rosin_box (`dust`), powder_packet (`pour`), mouthguard, bandage_roll, earbud, pad.
+In a hand: `drawCast(..., { hold: { R: 'coin', L: ['envelope', { open: true, at: [0, 0.48], scale: 1 }] } })` — drawn upright on screen, under the fingers. Focus pads: `pads: true` (or 'L' / 'R'). Kirito's boxing gloves: `{ who: 'kirito', gloves: true }` (purple #7748cc, his accent — approved by the user); `wristWrap` for a black band.
+Set pieces (heavy bag, stool, bell, eye chart, line cart, sign) belong to bx-sets.
+
 ## Notes for chunk sessions
+- **Anger = a clean zigzag mouth on every character** (user's rule, docs/STYLE.md): `parseFace` turns `rage` eyes and any `teeth` / `snarl` into `zigzag` (kirito2d draws teeth/snarl as the zigzag too). New characters keep their angry face on `zigzag`. Sheet: `sheet_cast_angry.js`.
 - **Overhead shots** (c01_s020, c11_s014, c11_s015, c12_s023, c12_s026f–g, c12_s029–031): never tilt the camera over standing cards past 45° (docs/STYLE.md). For a true top-down view draw the characters with `lib/cast_top.js` `drawCastTop` on the floor art (lying: `lie_back`, `lie_front`; standing tiny in `arena_wide`: `stand`, `guard`, `punch`, `walk`).
 - `lib/cast_card.js` `castCard(E, opts, {sM, ppm, pos, rim})`: a cast member as a lit card (rim presets `RIM.top` for the arena) with a contact shadow; `P.set(opts)` redraws.
 - Crowd: `drawCrowd` draws the whole stand on one canvas (rows far to near); for parallax put 2–3 `crowdCard`s at different depths with different seeds. `mode: 'frozen'` for the c01 freeze, `'shock'` for c12_s026g, `'stand'` for c12_s030. Phone flashes are seeded by time, so a re-render is identical.

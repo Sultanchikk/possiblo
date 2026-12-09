@@ -86,7 +86,7 @@ faces:
   brows: [level, frown, raised, sad]
   mouths: [none, dash, smile, smirk, frown, grim, o, shout, snarl, teeth, zigzag]
   speech: [mm, eh, ah, o, oo]                       # lip-sync visemes, driven by tools/lips.py, not written per shot
-  specials: [wrap, bandaged, tears]                 # any character, after the three face words (scenes/lib/cast2d.js faceSpecials): black blindfold wrap, eye bandages, tears
+  specials: [wrap, bandaged, tears]                 # any character, after the three face words (scenes/lib/cast2d.js faceSpecials): black blindfold wrap, eye bandages, tears; anger = zigzag mouth for everyone (parseFace)
 
 characters:      # drawn and rigged
   - kirito         # hero, purple hoodie (approved design, do not change)
@@ -116,7 +116,24 @@ sets:            # built and lit
   - gym_nana          # Nana's old gym above a laundromat: low ring with taped ropes, heavy bag on a chain, windowsill radio, posters, dusty photo, calendar; setTime evening/dusk/night/day (scenes/lib/set_gym_nana.js; test study_gym_nana)
   - gym_exterior      # the narrow brick building from the street: glowing laundromat with spinning dryers, the gym windows upstairs, the hand-painted NANA'S BOXING sign with lamps, steam vent, kerb with the landlord's car (scenes/lib/set_gym_exterior.js; test study_gym_exterior)
 
-props: [bike]
+props:          # hand props: scenes/lib/cast_props.js drawProp(g, name, x, y, s, o); in a hand: drawCast(..., {hold: {R: 'coin', L: ['envelope', {open: true}]}}); sheet_cast_props.js
+  - bike
+  - coin           # the old worn coin; o.view face|tilt|edge, o.spin, o.glint
+  - wrap           # the black hand wrap used as a blindfold; o.form strip|roll|knot, o.len, o.sway
+  - rope_handle    # skip-rope handle; the rope: skipRope(g, handA, handB, phase, s), skipRopeFront(phase) for layering
+  - belt           # the title belt, gold plate on black leather
+  - radio          # Nana's old wooden radio; o.on, o.tune
+  - cane           # dark wood crook cane
+  - broom          # Kirito sweeps the gym (c02)
+  - envelope       # the landlord's letter; o.open shows the letter
+  - penlight       # the doctor's; o.on throws a light cone
+  - clipboard      # the doctor's eye sketch; o.form: the 20/40 CLEARED fight clearance
+  - rosin_box      # o.dust
+  - powder_packet  # line-marking lime; o.pour
+  - mouthguard     # Kirito's, lilac
+  - bandage_roll   # gauze; o.len trailing tail
+  - earbud         # white bud + cable
+  - pad            # focus pad; on both hands: drawCast(..., {pads: true}); Kirito's own boxing gloves: {who: 'kirito', gloves: true}
 
 sizes: [extreme_wide, wide, medium, close, extreme_close, insert]
 cameras: [static, push_in, pull_out, pan, track, tilt, crane, orbit, handheld, snap_zoom]

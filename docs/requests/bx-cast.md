@@ -7,3 +7,7 @@ To dress them, the rig got additive options. **With none of them set, the output
    body(g, ctx), collar(g, ctx), hand(g, hs, side, kind, far, A) -> true to replace the hand, headBack(g, H), head(g, H) }`
 - `opts.bodyK` (body length factor, default 0.95 / kid 0.66), `opts.headK` (head size, default 1 / kid 1.1): for ages.
 If bx-moves edits the same lines, keep both: the hooks only wrap existing drawing calls.
+
+
+## Anger = zigzag mouth for everyone
+Done in main by lead (8d28d97); bx-cast took main's parseFace rule.
