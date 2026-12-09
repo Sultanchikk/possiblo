@@ -106,3 +106,34 @@ export function topView(E, { sM = 0.235, ppm = 500, opts = {}, pos = [0, 0], flo
   T.show = (cam, P, deg = 50) => { const top = lookDownDeg(cam) > deg; T.card.visible = top; if (P) { P.card.visible = !top; if (P.shadow) P.shadow.visible = !top; } return top; };
   return T;
 }
+
+/** a registry of named cards that can all be repainted later (time of day, greyscale): mk(name, w, h, draw, opts) -> card.
+ *  R.redraw(names?) repaints; R.k holds shared state the draw functions read (e.g. R.k.time, R.k.sat). */
+export function registry(E) {
+  const parts = {}, R = { parts, k: { sat: { '*': 1 } } };
+  R.mk = (name, w, h, draw, opts) => { const fn = (g, W, H, ppm) => { const k = R.k.sat[name] ?? R.k.sat['*']; g.filter = k >= 0.999 ? 'none' : `saturate(${k})`; draw(g, W, H, ppm); g.filter = 'none'; };
+    const c = card(E.scene, w, h, fn, opts); c.userData.part = name; (parts[name] = parts[name] || []).push([c, fn]); return c; };
+  R.redraw = names => { for (const n in parts) if (!names || names.includes(n)) for (const [c, fn] of parts[n]) c.userData.redraw(fn); };
+  R.tint = (rgb, skip = []) => { for (const n in parts) if (!skip.includes(n)) for (const [c] of parts[n]) c.material.uniforms.uTint.value.setRGB(...rgb); };
+  return R;
+}
+
+/** keep a character and the props it touches from crossing: every item turns to the camera and sits on the camera->anchor line,
+ *  d metres toward the camera (d > 0: in front of the anchor, d < 0: behind). items: [[card, d], ...]; anchor [x, z]. */
+export function layer(cam, at, items) { const dx = cam.position.x - at[0], dz = cam.position.z - at[1], n = Math.hypot(dx, dz) || 1, ry = Math.atan2(dx, dz);
+  for (const [c, d] of items) { c.position.x = at[0] + dx / n * d; c.position.z = at[1] + dz / n * d; c.rotation.y = ry - (c.parent && c.parent.isGroup ? c.parent.rotation.y : 0); } }
+
+/** QA: does a character card cut through an upright card (wall, chair, bag, door ...)? Checks the body footprint (not the empty card margin)
+ *  against the bottom edge of every visible upright card in the scene; returns [{who, part, at}] and prints a warning. Call after the camera
+ *  and the characters are placed. people: [{P, name}] from person(); skip: cards to ignore (cards that are layered with layer()). */
+export function clipCheck(scene, people, { skip = [], label = '' } = {}) { const out = [], V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const seg = (a, b, c, d) => { const cr = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]); return cr(a, b, c) * cr(a, b, d) < 0 && cr(c, d, a) * cr(c, d, b) < 0; };
+  scene.updateMatrixWorld(true);
+  for (const { P, name } of people) { if (!P.card.visible) continue; const c = P.card, hw = 0.24 * P.sM / 0.235, y0 = P.floorY, y1 = y0 + 1.45 * P.sM / 0.235;
+    const r = V(1, 0, 0).applyQuaternion(c.getWorldQuaternion(new THREE.Quaternion())), cp = c.getWorldPosition(V()), A = [cp.x - r.x * hw, cp.z - r.z * hw], B = [cp.x + r.x * hw, cp.z + r.z * hw];
+    scene.traverse(o => { if (!o.isMesh || o === c || o === P.shadow || skip.includes(o) || !o.geometry?.parameters?.width) return; let vis = true; for (let q = o; q; q = q.parent) if (!q.visible) vis = false; if (!vis) return;
+      const { width: w, height: h } = o.geometry.parameters, m = o.matrixWorld, p = [V(-w / 2, -h / 2, 0), V(w / 2, -h / 2, 0), V(w / 2, h / 2, 0)].map(v => v.applyMatrix4(m));
+      if (Math.abs(p[2].y - p[1].y) < 0.2 * h) return;   // flat (floor, ceiling, tread): not a wall to walk through
+      const ylo = Math.min(p[0].y, p[2].y), yhi = Math.max(p[0].y, p[2].y); if (yhi < y0 + 0.05 || ylo > y1) return;
+      if (seg(A, B, [p[0].x, p[0].z], [p[1].x, p[1].z])) out.push({ who: name, part: o.userData.part || o.name || 'card', at: [+cp.x.toFixed(2), +cp.z.toFixed(2)] }); }); }
+  if (out.length) console.warn('[clip]', label, JSON.stringify(out)); return out; }

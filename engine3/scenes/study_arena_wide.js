@@ -3,7 +3,7 @@
 // B: straight down from the rafters: the pair small in the light as top-view drawings (c11_s015; docs/STYLE.md).
 // C: Kirito's eyeline from the ring, low: pan across the stands as the flashes cascade (c11_s019).
 // D: insert on the timekeeper's brass bell (c11_s009f). E: the centre-hung screen (c11_s006). F: Dex's corner and the rosin box (c11_s021).
-import * as K from '/core/kit.js'; import { arenaWide } from '/scenes/lib/set_arena.js'; import { focusOn, topView } from '/scenes/lib/set_kit.js';
+import * as K from '/core/kit.js'; import { arenaWide } from '/scenes/lib/set_arena.js'; import { clipCheck, focusOn, topView } from '/scenes/lib/set_kit.js';
 export const SHOTS = 6, SEG = 90;
 
 export async function build(E) {
@@ -22,6 +22,6 @@ export async function build(E) {
     else if (s === 5) { const rz = A.anchors.rosin; camera.fov = 36; camera.position.set(rz[0] + 1.0, rz[1] + 1.4, rz[2] - 1.2 + 0.2 * e); camera.lookAt(rz[0], rz[1], rz[2]); tgt = rz; LOOK.dofAmt = 6; }
     else { camera.fov = 52; const a = K.lerp(-0.7, 0.5, e); camera.position.set(-0.3, 1.4, 0.4); camera.lookAt(-0.3 + Math.sin(a) * 10, 4.2, 0.4 + Math.cos(a) * 10); tgt = [Math.sin(a) * 16, 4, Math.cos(a) * 16]; LOOK.dofAmt = 4; }
     camera.updateProjectionMatrix(); camera.updateMatrixWorld();
-    kT.show(camera, kir); dT.show(camera, dex); kir.face(camera); dex.face(camera); A.update(t); focusOn(E, ...tgt);
+    kT.show(camera, kir); dT.show(camera, dex); kir.face(camera); dex.face(camera); A.update(t); clipCheck(E.scene, [{ P: kir, name: 'kirito' }, { P: typeof dex !== 'undefined' ? dex : nana, name: 'other' }], { label: 'f' + f }); focusOn(E, ...tgt);
   } };
 }
