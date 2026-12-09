@@ -3,7 +3,7 @@
 import { stage, ease, chalk, popText } from '/scenes/c01/_c01.js';
 export const SFX = [[0.0, "low_drone", -6], [0.5, "chalk_scratch", -6]];
 export async function build(E) {
-  const S = await stage(E, { close: false, chalkC: [0.2, 1.35], chalkW: 1.8, chalkH: 1.0, chalkPPM: 1800 }); S.phase(1.85, {}, { dx: -0.25 }); S.hair = 1.2; S.kir.set({}, true); S.drops.at(0.3);
+  const S = await stage(E, { close: false, chalkC: [0.2, 1.35], chalkW: 1.8, chalkH: 1.0, chalkPPM: 1800 }); S.phase(1.85, {}, { dx: -0.1 }); S.hair = 1.2; S.kir.set({}, true); S.drops.at(0.3);
   const P = S.pts(), sh = P.dHands[-1].e, gl = P.glove, ear = S.headPt('kir', -0.05, 0.05);
   const sho = [sh[0] + 0.18, sh[1] + 0.08];
   return { frames: 63, update(f) { const t = f / 30, u = t / 2.1, e = ease(u);

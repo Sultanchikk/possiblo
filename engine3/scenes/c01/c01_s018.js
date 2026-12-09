@@ -18,7 +18,7 @@ function hand(g, W, H, t) { const m = W, r = K.rnd(3); g.clearRect(0, 0, W, H);
   g.strokeStyle = 'rgba(255,250,240,0.9)'; g.lineWidth = m * 0.006; g.beginPath(); g.moveTo(-m * 0.08, -m * 0.135); g.quadraticCurveTo(m * 0.06, -m * 0.17, m * 0.115, -m * 0.07); g.stroke();
   g.restore(); }
 export async function build(E) {
-  const S = await stage(E, { set: 'corner', close: false, nana: true }); S.phase(1.85, {}, { dx: -0.25 }); S.hair = 1; S.kir.set({}, true); S.drops.at(0.3);
+  const S = await stage(E, { set: 'corner', close: false, nana: true }); S.phase(1.85, {}, { dx: -0.1 }); S.hair = 1; S.kir.set({}, true); S.drops.at(0.3);
   const HP = [-1.32, 0.47, 2.86], h = card(E.scene, 0.26, 0.2, (g, W, H) => hand(g, W, H, 0), { pos: HP, ppm: 2400 });
   return { frames: 42, update(f) { const t = f / 30, cam = [-1.5 + 0.015 * t, 0.56, 3.36];
     S.cam(cam, [-0.75, 0.25, 1.6], 32); h.quaternion.copy(E.camera.quaternion); h.userData.redraw((g, W, H) => hand(g, W, H, t));

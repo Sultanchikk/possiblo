@@ -82,6 +82,9 @@ function drawSkirt(g, W, H, m, side) {
 function drawRope(g, W, H, flat) {
   MT.tube(g, W, H, { col: '#eeebe4', chips: 0, rust: 0, flat, seed: W | 0 });
   const r = R(W | 0), m = W / 5.6;
+  if (H >= 6) { const p = Math.max(4, H * 0.9); for (let x = -H; x < W; x += p) { g.strokeStyle = 'rgba(70,66,80,0.28)'; g.lineWidth = Math.max(1, p * 0.22); g.beginPath(); g.moveTo(x, H); g.lineTo(x + H * 0.7, 0); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = Math.max(0.6, p * 0.1); g.beginPath(); g.moveTo(x + p * 0.3, H); g.lineTo(x + p * 0.3 + H * 0.7, 0); g.stroke(); } }   // twisted strands showing through the sleeve
+  for (let i = 0; i < W / 25; i++) { const x = r() * W; g.strokeStyle = 'rgba(255,255,255,0.4)'; g.lineWidth = 0.7; g.beginPath(); g.moveTo(x, H * 0.1); g.lineTo(x + 1 + r() * 3, H * 0.1 - 1 - r() * 2); g.stroke(); }   // fuzz on the top edge
   for (let x = 0; x < W; x += 0.9 * m) { g.fillStyle = 'rgba(60,58,70,0.35)'; g.fillRect(x, 0, 2, H); g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillRect(x + 2, 0, 1, H); }   // vinyl sleeve seams
   for (let i = 0; i < W / 40; i++) { const x = r() * W, w = (0.02 + r() * 0.12) * m; g.fillStyle = `rgba(110,100,95,${0.1 + r() * 0.2})`; g.fillRect(x, H * 0.4, w, H * 0.6); }   // sweat and rosin smudges where gloves and backs hit
   for (let i = 0; i < W / 60; i++) { const x = r() * W; g.fillStyle = 'rgba(20,18,24,0.35)'; g.fillRect(x, H * (0.3 + r() * 0.4), (0.01 + r() * 0.03) * m, 1 + r() * 2); }
@@ -365,7 +368,8 @@ export function arena(E, o = {}) {
     for (let a = -d + 4.5; a < d - 1; a += 9) aisles.push([a + d - 0.45, a + d + 0.45]);
     const lit = (near ? 0.75 : 0.55) * Math.exp(-(d - 5) / 6);
     let pts;
-    const c = card(scene, L, 1.45, (g, W, H) => { pts = drawCrowdRow(g, W, H, W / L, { seed: 100 + i * 50 + k, lit, eyes: false, aisles, phones: 0.1 + (d > 20 ? 0.05 : 0) }); }, { pos: [0, y + 0.725, d + 0.25], rot: [0, Math.PI, 0], ppm });
+    const c = card(scene, L, 1.45, (g, W, H) => { pts = drawCrowdRow(g, W, H, W / L, { seed: 100 + i * 50 + k, lit, eyes: false, aisles, phones: 0.1 + (d > 20 ? 0.05 : 0) });
+      const bl = near ? 1.3 : 1.1 + Math.min(1, k / 20); const c2 = document.createElement('canvas'); c2.width = W; c2.height = H; const q = c2.getContext('2d'); q.filter = `blur(${bl}px)`; q.drawImage(g.canvas, 0, 0); g.clearRect(0, 0, W, H); g.drawImage(c2, 0, 0); }, { pos: [0, y + 0.725, d + 0.25], rot: [0, Math.PI, 0], ppm });
     grp.add(c); crowd.push({ c, y0: y + 0.725, k, d, side: i });
     pts.forEach(([u, v]) => { const p = new THREE.Vector3(d - u, y + v, d + 0.2).applyAxisAngle(new THREE.Vector3(0, 1, 0), SIDES[i]); phonePts.push(p); });   // canvas u runs from +x to -x after the pi turn
     return { grp, aisles, L };
@@ -397,6 +401,11 @@ export function arena(E, o = {}) {
     }
   }
 
+  // ---- air: an additive haze veil in front of each bank (cards are cut-outs, so haze is never a low-alpha card), warm spill near the ring
+  if (o.crowd !== false) SIDES.forEach((a, i) => { const d = BANK0 - 0.4, L = 2 * d + 2, p = new THREE.Vector3(0, FY + 4, d).applyAxisAngle(new THREE.Vector3(0, 1, 0), a);
+    card(E.overlay, L, 9, (g, W, H) => { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(70,80,140,0)'); gr.addColorStop(0.55, 'rgba(70,80,140,0.10)'); gr.addColorStop(1, 'rgba(80,90,150,0.18)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      const rg = g.createRadialGradient(W / 2, H * 0.75, 0, W / 2, H * 0.75, W * 0.3); rg.addColorStop(0, 'rgba(255,205,155,0.28)'); rg.addColorStop(1, 'rgba(255,205,155,0)'); g.fillStyle = rg; g.fillRect(0, 0, W, H); },
+      { pos: [p.x, p.y, p.z], rot: [0, a + Math.PI, 0], ppm: 10, overlay: true, depth: true, opacity: 0.5 }); });
   // ---- the roof rig: black roof with lit girders, the square lighting truss over the ring, lamps, the centre-hung screen
   const ROOF = 24;
   card(scene, 90, 90, (g, W, H) => { const m = W / 90; g.fillStyle = '#030305'; g.fillRect(0, 0, W, H); g.strokeStyle = 'rgba(80,80,100,0.4)'; g.lineWidth = 3; for (let x = 0; x < 90; x += 6) { g.beginPath(); g.moveTo(x * m, 0); g.lineTo(x * m, H); g.stroke(); }

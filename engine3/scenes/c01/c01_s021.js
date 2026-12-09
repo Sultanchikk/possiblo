@@ -8,7 +8,7 @@ export const SFX = [[0.0, "crowd_roar_muffled", -4], [1.0, "sharp_breath_in_clos
 const CUTS = [0, 1.0, 2.1, 3.0, 3.9];
 export async function build(E) {
   const S = await stage(E, {}); S.phase(0); S.hair = 1; S.kirC.set({}, true); S.drops.at(0);
-  const row = crowdCard(E.scene, 3.4, 1.1, { mode: 'frozen', seed: 21, rows: 3, near: 120, far: 85, light: 0.9, dim: 0.4, phones: 0.6, pos: [0.3, -0.35, 4.9], rot: [0, Math.PI, 0], ppm: 700 });
+  const row = crowdCard(E.scene, 3.4, 1.5, { mode: 'frozen', seed: 21, rows: 4, near: 120, far: 85, light: 0.9, dim: 0.4, phones: 0.6, pos: [0.3, -0.15, 4.9], rot: [0, Math.PI, 0], ppm: 700 });
   // the ghost: Kirito at 13, the black wrap over his eyes, drawn pale and added over the 18-year-old face
   const gh = fxCard(E, [0, 0, 0], 1.0, 0.95, 1400);
   const paintGhost = a => gh.paint((g, W, H) => { const h18 = S.headPx.kirC; if (!h18 || !h18.M) return; const oc = new OffscreenCanvas(W, H), og = oc.getContext('2d'), s = 0.235 * 1400;
