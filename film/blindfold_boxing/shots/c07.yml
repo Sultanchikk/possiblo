@@ -452,7 +452,7 @@
   - who: sparring_partner
     do:
     - right_hand
-    face: normal, frown, teeth
+    face: normal, frown, zigzag
   - who: kirito
     age: 17
     do:
@@ -501,7 +501,7 @@
   - who: sparring_partner
     do:
     - hook
-    face: normal, frown, teeth
+    face: normal, frown, zigzag
   - who: kirito
     age: 17
     do:
@@ -548,7 +548,7 @@
   - who: sparring_partner
     do:
     - right_hand
-    face: normal, frown, teeth
+    face: normal, frown, zigzag
   - who: kirito
     age: 17
     do:

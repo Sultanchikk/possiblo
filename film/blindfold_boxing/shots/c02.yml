@@ -441,7 +441,7 @@
     do:
     - phone
     - laugh
-    face: happy, raised, teeth
+    face: happy, raised, zigzag
   fx: []
   text: null
   sfx:
@@ -502,7 +502,7 @@
     do:
     - laugh
     - phone
-    face: happy, raised, teeth
+    face: happy, raised, zigzag
   fx: []
   text: null
   sfx:
@@ -665,13 +665,13 @@
     age: 13
     do:
     - throw_powder
-    face: rage, frown, snarl
+    face: rage, frown, zigzag
   - who: dex_friend
     n: 2
     age: 13
     do:
     - laugh
-    face: happy, level, teeth
+    face: happy, level, zigzag
   fx:
   - slowmo
   text: null

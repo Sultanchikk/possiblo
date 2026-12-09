@@ -43,7 +43,7 @@ Every shot designer uses these names so the whole film fits together. A name not
 - **Plain:** `cry`, `smile`, `stare`, `breathe_in`, `still` (for a person who holds still on purpose: it is still an action)
 
 ## Faces (`face:`)
-Use library names: `normal`, `happy`, `blink`, `rage`, `closed` for eyes; `level`, `frown`, `raised`, `sad` for brows; and the mouths. Add the film's specials only when needed: `wrap` (eyes covered), `bandaged`, `tears`.
+**Anger is a clean zigzag mouth on every character (user rule, docs/STYLE.md): write `rage, frown, zigzag`; never `teeth` or `snarl`.** Use library names: `normal`, `happy`, `blink`, `rage`, `closed` for eyes; `level`, `frown`, `raised`, `sad` for brows; and the mouths. Add the film's specials only when needed: `wrap` (eyes covered), `bandaged`, `tears`.
 
 ## Look rules for this film
 - **Kirito from below:** camera at knee height or lower in the fight and on his big beats. Dex and the landlord are shot level or from above.
