@@ -8,6 +8,7 @@
 // Mapping to set_gym_nana: from the street the gym's −x wall (its door, the stairs) is on the right; gym window [−3.5, −2] → x [2, 3.5], [0.5, 2] → x [−2, −0.5].
 import * as K from '/core/kit.js'; import { card, vgrad, rgrad } from '/scenes/lib/flat2d.js';
 import { lookDownDeg, person as litPerson, billboards, cross, glow, crispLook, FONT, scaleHex, registry } from '/scenes/lib/set_kit.js'; const { THREE } = K;
+import { scratches, grime, bolt, rust, paintedSteel, tape as gaffer } from '/scenes/lib/set_detail.js';
 
 export const EXT = { W: 4.8, F1: 3.3, F2: 6.6, ROOF: 9.9, KERB: 3.2, ROAD: 11, FAR: 13, LAUNDRY: [-4.3, 0.6, 0.45, 2.75], LDOOR: [0.9, 1.9], GDOOR: [2.2, 3.15], UPWIN: [[-2.0, -0.5], [2.0, 3.5]], UPWIN_Y: [4.25, 5.85], SIGN: [-2.9, 1.9, 3.45, 4.12], CAR: [3.9, 4.25] };
 const { W, F1, KERB, ROAD, FAR } = EXT, R = K.rnd;
@@ -99,7 +100,7 @@ export function gymExterior(E, o = {}) {
   // ------------------------------------------------ the laundromat inside (seen through the window): tiled floor, a wall of dryers with round doors, tube lights
   const LZ = -3.2;
   mk('laundry', lx1 - lx0 + 2, F1, (g, Wd, Hh) => { const m = Wd / (lx1 - lx0 + 2); g.fillStyle = vgrad(g, 0, Hh, '#f4ead8', '#d8c8a8'); g.fillRect(0, 0, Wd, Hh); g.fillStyle = '#8ab0c0'; for (let x = 0; x < Wd; x += 0.15 * m) g.fillRect(x, Hh - 1.0 * m, 0.14 * m, 0.14 * m);
-    g.fillStyle = '#6a5a8a'; g.fillRect(4.6 * m, 1.2 * m, 1.3 * m, 0.4 * m); g.fillStyle = '#fff'; g.font = FONT(0.12 * m); g.fillText('NO DYEING', 4.7 * m, 1.45 * m); },
+    g.fillStyle = '#6a5a8a'; g.fillRect(0.5 * m, 0.62 * m, 1.1 * m, 0.3 * m); g.fillStyle = '#fff'; g.font = FONT(0.11 * m); g.fillText('NO DYEING', 0.6 * m, 0.81 * m); },
     { pos: [(lx0 + lx1) / 2, F1 / 2, LZ - 0.4], ppm: 120 });
   mk('laundry', lx1 - lx0 + 2, -LZ + 0.4, (g, Wd, Hh) => { const m = Wd / (lx1 - lx0 + 2); for (let z = 0; z < Hh; z += 0.3 * m) for (let x = 0; x < Wd; x += 0.3 * m) { g.fillStyle = ((x + z) / (0.3 * m)) % 2 < 1 ? '#e8e0d0' : '#4a6a7a'; g.fillRect(x, z, 0.3 * m, 0.3 * m); } g.fillStyle = 'rgba(255,240,210,0.25)'; g.fillRect(0, 0, Wd, Hh); },
     { pos: [(lx0 + lx1) / 2, 0.005, (LZ - 0.4) / 2], rot: [-Math.PI / 2, 0, 0], ppm: 80 });
@@ -131,7 +132,11 @@ export function gymExterior(E, o = {}) {
   const gd = EXT.GDOOR, gw = gd[1] - gd[0];
   mk('doors', gw, 2.35, (g, Wd, Hh) => { const m = Wd / gw; g.fillStyle = vgrad(g, 0, Hh, '#3e5a4a', '#24382c'); g.fillRect(0, 0, Wd, Hh); g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 4; g.strokeRect(0.1 * m, 0.25 * m, Wd - 0.2 * m, 0.9 * m); g.strokeRect(0.1 * m, 1.3 * m, Wd - 0.2 * m, 0.9 * m);
     g.fillStyle = '#c8b070'; g.beginPath(); g.arc(Wd - 0.12 * m, 1.2 * m, 0.035 * m, 0, 7); g.fill(); g.fillStyle = '#d8c070'; g.fillRect(Wd / 2 - 0.16 * m, 0.55 * m, 0.32 * m, 0.04 * m);   // letter slot
-    g.fillStyle = 'rgba(255,230,180,0.25)'; g.fillRect(0, Hh - 0.02 * m, Wd, 0.02 * m); }, { pos: [(gd[0] + gd[1]) / 2, 1.175, -0.22], ppm: 220 });
+    g.fillStyle = 'rgba(255,230,180,0.25)'; g.fillRect(0, Hh - 0.02 * m, Wd, 0.02 * m);
+    const r = R(61); for (let i = 0; i < 40; i++) { const cx = r() < 0.6 ? (r() < 0.5 ? r() * 0.03 * m : Wd - r() * 0.03 * m) : r() * Wd, cy = r() * Hh, sz = (0.004 + r() * 0.015) * m; g.fillStyle = r() < 0.5 ? '#8a7a62' : '#c8b8a0'; g.beginPath(); for (let j = 0; j < 7; j++) { const a = j / 7 * 6.28, rr = sz * (0.5 + r()); g.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * 1.6); } g.fill(); }   // chipped green paint, older coats under it
+    g.fillStyle = vgrad(g, Hh - 0.25 * m, Hh, '#e0c070', '#8a6a28'); g.fillRect(0.02 * m, Hh - 0.25 * m, Wd - 0.04 * m, 0.22 * m); scratches(g, 0.02 * m, Hh - 0.25 * m, Wd - 0.04 * m, 0.22 * m, 40, 3, { m, len: 0.06, dir: 0.1 }); for (const [u, v] of [[0.06, 0.04], [0.94, 0.04], [0.06, 0.2], [0.94, 0.2]]) bolt(g, u * Wd, Hh - 0.25 * m + v * m, 0.006 * m, { col: '#c8a850' });   // brass kick plate
+    g.fillStyle = 'rgba(30,20,10,0.3)'; g.beginPath(); g.ellipse(Wd - 0.12 * m, 1.2 * m, 0.1 * m, 0.14 * m, 0, 0, 7); g.fill();   // hand grime around the knob
+    grime(g, 0, 0, Wd, Hh, 7, 0.6, { bottom: 0.3, specks: 0.5 }); }, { pos: [(gd[0] + gd[1]) / 2, 1.175, -0.22], ppm: 400 });
   mk('doors', gw, 0.22, (g, Wd, Hh) => { g.fillStyle = '#b8b0a0'; g.fillRect(0, 0, Wd, Hh); }, { pos: [(gd[0] + gd[1]) / 2, 0.11, 0], rot: [-Math.PI / 2, 0, 0], ppm: 200 });   // step
   for (const s of [0, 1]) mk('doors', 0.22, 2.35, (g, Wd, Hh) => { g.fillStyle = '#d8ccb4'; g.fillRect(0, 0, Wd, Hh); }, { pos: [gd[s], 1.175, -0.11], rot: [0, Math.PI / 2, 0], ppm: 120 });   // reveals
   mk('doors', 0.3, 0.2, (g, Wd, Hh) => { const m = Wd / 0.3; g.fillStyle = '#c8a050'; g.fillRect(0, 0, Wd, Hh); g.fillStyle = '#2a1a10'; g.font = FONT(0.032 * m); g.textAlign = 'center'; g.fillText("NANA'S", Wd / 2, 0.06 * m); g.fillText('BOXING', Wd / 2, 0.1 * m); g.font = FONT(0.022 * m, 700); g.fillText('1ST FLOOR', Wd / 2, 0.15 * m); }, { pos: [gd[1] + 0.32, 1.5, 0.02], ppm: 1200 });   // brass plaque
@@ -180,7 +185,16 @@ export function gymExterior(E, o = {}) {
     g.fillStyle = vgrad(g, Y(1.0), Y(0.2), '#5a6a8a', '#2a3248'); g.beginPath(); g.moveTo(X(0.05), Y(0.35)); g.lineTo(X(0.05), Y(0.85)); g.lineTo(X(1.0), Y(0.95)); g.lineTo(X(1.5), Y(1.38)); g.lineTo(X(3.0), Y(1.4)); g.lineTo(X(3.55), Y(0.98)); g.lineTo(X(4.25), Y(0.9)); g.lineTo(X(4.25), Y(0.35)); g.closePath(); g.fill();
     g.fillStyle = '#1a2a3a'; g.beginPath(); g.moveTo(X(1.15), Y(0.98)); g.lineTo(X(1.58), Y(1.32)); g.lineTo(X(2.95), Y(1.33)); g.lineTo(X(3.38), Y(0.98)); g.closePath(); g.fill(); g.fillStyle = 'rgba(255,230,200,0.25)'; g.fillRect(X(1.7), Y(1.3), 0.25 * m * sd, 0.3 * m);
     g.fillStyle = '#4a5a7a'; g.fillRect(Math.min(X(2.25), X(2.3)), Y(1.33), 0.05 * m, 0.36 * m); g.fillStyle = 'rgba(255,255,255,0.3)'; g.fillRect(Math.min(X(0.1), X(4.2)), Y(0.88), 4.1 * m, 3);
-    for (const wx of [0.85, 3.45]) { g.fillStyle = '#141418'; g.beginPath(); g.arc(X(wx), Y(0.33), 0.33 * m, 0, 7); g.fill(); g.fillStyle = '#9a9aa4'; g.beginPath(); g.arc(X(wx), Y(0.33), 0.17 * m, 0, 7); g.fill(); }
+    g.strokeStyle = 'rgba(10,14,24,0.7)'; g.lineWidth = 2; for (const x of [1.25, 2.28, 3.3]) { g.beginPath(); g.moveTo(X(x), Y(0.95)); g.lineTo(X(x - 0.03), Y(0.38)); g.stroke(); }   // door shut lines
+    g.beginPath(); g.moveTo(X(0.1), Y(0.62)); g.lineTo(X(4.2), Y(0.62)); g.strokeStyle = 'rgba(255,255,255,0.25)'; g.stroke();   // body crease catching the light
+    for (const x of [1.45, 2.5]) { g.fillStyle = '#c8ccd6'; g.beginPath(); g.roundRect(Math.min(X(x), X(x + 0.16)), Y(0.83), 0.16 * m, 0.035 * m, 0.01 * m); g.fill(); g.fillStyle = 'rgba(0,0,0,0.5)'; g.fillRect(Math.min(X(x), X(x + 0.16)), Y(0.8), 0.16 * m, 2); }   // door handles
+    g.fillStyle = '#2a3248'; g.beginPath(); g.ellipse(X(1.2), Y(1.02), 0.08 * m, 0.05 * m, 0, 0, 7); g.fill();   // wing mirror
+    { const rr = R(31 + sd); for (let i = 0; i < 300; i++) { g.fillStyle = `rgba(70,60,45,${rr() * 0.25})`; g.fillRect(X(0.1 + rr() * 4.1), Y(0.35 + Math.pow(rr(), 2) * 0.25), 2, 2); } scratches(g, Math.min(X(0.1), X(4.2)), Y(0.9), 4.1 * m, 0.5 * m, 30, 5 + sd, { m, len: 0.15, dir: 0.02, bright: 0.3 });
+      g.fillStyle = 'rgba(200,215,240,0.18)'; g.beginPath(); g.moveTo(X(0.5), Y(0.85)); g.lineTo(X(3.9), Y(0.82)); g.lineTo(X(3.9), Y(0.72)); g.lineTo(X(0.5), Y(0.76)); g.fill(); rust(g, X(3.7), Y(0.42), 0.04 * m, 8 + sd, 0.6); }   // reflection band of the street, dirt sprayed up, a rust spot over the arch
+    for (const wx of [0.85, 3.45]) { g.fillStyle = '#0c0c10'; g.beginPath(); g.arc(X(wx), Y(0.33), 0.36 * m, Math.PI, 0); g.fill();   // wheel arch shadow
+      g.fillStyle = '#141418'; g.beginPath(); g.arc(X(wx), Y(0.33), 0.33 * m, 0, 7); g.fill(); g.strokeStyle = 'rgba(60,60,66,0.9)'; g.lineWidth = 0.02 * m; for (let a = 0; a < 6.28; a += 0.26) { g.beginPath(); g.moveTo(X(wx) + Math.cos(a) * 0.3 * m, Y(0.33) + Math.sin(a) * 0.3 * m); g.lineTo(X(wx) + Math.cos(a) * 0.33 * m, Y(0.33) + Math.sin(a) * 0.33 * m); g.stroke(); }   // tread blocks
+      g.fillStyle = vgrad(g, Y(0.5), Y(0.16), '#d8dce6', '#5a5e6a'); g.beginPath(); g.arc(X(wx), Y(0.33), 0.18 * m, 0, 7); g.fill(); g.strokeStyle = '#3a3e48'; g.lineWidth = 0.025 * m; for (let a = 0; a < 6.28; a += 1.2566) { g.beginPath(); g.moveTo(X(wx), Y(0.33)); g.lineTo(X(wx) + Math.cos(a) * 0.16 * m, Y(0.33) + Math.sin(a) * 0.16 * m); g.stroke(); }   // alloy spokes
+      for (let a = 0; a < 6.28; a += 1.2566) bolt(g, X(wx) + Math.cos(a + 0.6) * 0.06 * m, Y(0.33) + Math.sin(a + 0.6) * 0.06 * m, 0.012 * m); g.fillStyle = 'rgba(90,70,50,0.4)'; g.beginPath(); g.arc(X(wx), Y(0.33), 0.18 * m, 0.2, 2.9); g.fill(); }   // brake dust
     g.fillStyle = '#ffeeb0'; g.fillRect(Math.min(X(0.05), X(0.2)), Y(0.8), 0.15 * m, 0.1 * m); g.fillStyle = '#c81e1e'; g.fillRect(Math.min(X(4.1), X(4.25)), Y(0.85), 0.15 * m, 0.12 * m); };
   for (const sd of [1, -1]) { const c = mk('car', CL, CH, carSide(sd), { ppm: 160 }); c.position.set(0, CH / 2, sd * CW / 2); c.rotation.y = sd > 0 ? 0 : Math.PI; car.add(c); }
   for (const sd of [1, -1]) { const c = mk('car', CW, 1.0, (g, Wd, Hh) => { const m = Wd / CW; g.fillStyle = vgrad(g, 0, Hh, '#5a6a8a', '#2a3248'); g.fillRect(0, 0.2 * m, Wd, 0.6 * m); g.fillStyle = '#141418'; g.fillRect(0.1 * m, 0.75 * m, Wd - 0.2 * m, 0.25 * m);

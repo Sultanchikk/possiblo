@@ -8,6 +8,7 @@
 // A.saturate({ plant: 1, extinguisher: 1, '*': 0 }) repaints parts in colour or grey: the colours return one by one in c10_s014.
 import * as K from '/core/kit.js'; import { card, vgrad, rgrad } from '/scenes/lib/flat2d.js';
 import { layer, person as litPerson, RIM, billboards, glow, dust, crispLook, FONT, scaleHex } from '/scenes/lib/set_kit.js'; const { THREE } = K;
+import { scratches, grime, bolt, tape as gaffer } from '/scenes/lib/set_detail.js';
 
 export const ROOM = { X: 2.1, Z0: -2.5, Z1: 2.5, H: 2.7, DOOR: [0.25, 1.25], DOOR_H: 2.1, WIN: [-1.1, 1.0, 0.85, 2.25] };   // WIN: z0, z1, y0, y1 on the -x wall
 const { X, Z0, Z1, H } = ROOM, R = K.rnd;
@@ -51,7 +52,11 @@ export function doctorOffice(E, o = {}) {
     for (let x = 0; x < 2 * X; x += 0.3) for (let z = 0; z < Z1 - Z0; z += 0.3) { g.fillStyle = scaleHex((x / 0.3 + z / 0.3) % 2 < 1 ? '#cfd3d8' : '#c3c8ce', 0.97 + r() * 0.06); g.fillRect(x * m + 1, z * m + 1, 0.3 * m - 2, 0.3 * m - 2); }
     for (let i = 0; i < W * Hh / 60; i++) { g.fillStyle = ['rgba(80,90,110,0.35)', 'rgba(255,255,255,0.5)', 'rgba(120,130,90,0.3)'][i % 3]; g.fillRect(r() * W, r() * Hh, 2, 2); }
     g.fillStyle = rgrad(g, 0.5 * m, (0 - Z0) * m, 2.4 * m, 'rgba(255,255,255,0.45)', 'rgba(255,255,255,0)'); g.fillRect(0, 0, W, Hh);
-    g.fillStyle = 'rgba(30,40,60,0.18)'; g.beginPath(); g.ellipse((X + 0.05) * m, (0.35 - Z0) * m, 0.45 * m, 0.3 * m, 0, 0, 7); g.fill(); },   // worn spot under the chair
+    g.fillStyle = 'rgba(30,40,60,0.18)'; g.beginPath(); g.ellipse((X + 0.05) * m, (0.35 - Z0) * m, 0.45 * m, 0.3 * m, 0, 0, 7); g.fill();   // worn spot under the chair
+    for (let i = 0; i < 40; i++) { g.strokeStyle = `rgba(20,20,28,${0.15 + r() * 0.3})`; g.lineWidth = (0.004 + r() * 0.008) * m; const cx = (X + 0.6 + (r() - 0.5) * 1.2) * m, cz = (0.9 - Z0 + (r() - 0.5) * 1.0) * m, a = r() * 6.28; g.beginPath(); g.arc(cx, cz, (0.05 + r() * 0.25) * m, a, a + 0.5 + r()); g.stroke(); }   // caster arcs from the stool, heel marks
+    g.strokeStyle = 'rgba(0,0,0,0.18)'; g.lineWidth = 1.5; for (let x = 0; x < 2 * X; x += 0.3) { g.beginPath(); g.moveTo(x * m, 0); g.lineTo(x * m, Hh); g.stroke(); } for (let z = 0; z < Z1 - Z0; z += 0.3) { g.beginPath(); g.moveTo(0, z * m); g.lineTo(W, z * m); g.stroke(); }   // tile joints, dirt in them
+    for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { g.fillStyle = rgrad(g, a * W, b * Hh, 0.6 * m, 'rgba(90,85,70,0.35)', 'rgba(90,85,70,0)'); g.fillRect(0, 0, W, Hh); }   // dust in the corners
+    g.fillStyle = 'rgba(255,255,255,0.18)'; for (let i = 0; i < 12; i++) { g.beginPath(); g.ellipse(r() * W, r() * Hh, (0.2 + r() * 0.5) * m, (0.05 + r() * 0.1) * m, r() * 3, 0, 7); g.fill(); } },   // wax sheen
     { pos: [0, 0, (Z0 + Z1) / 2], rot: [-Math.PI / 2, 0, 0], ppm: 180 });
   // ---- ceiling with two flat LED panels (off in daylight scenes, the window does the work) and a smoke detector
   mk('ceiling', 2 * X, Z1 - Z0, (g, W, Hh) => { const m = W / (2 * X); g.fillStyle = '#e6e8ea'; g.fillRect(0, 0, W, Hh); g.strokeStyle = 'rgba(120,130,140,0.4)'; g.lineWidth = 2; for (let x = 0; x < 2 * X; x += 0.6) { g.beginPath(); g.moveTo(x * m, 0); g.lineTo(x * m, Hh); g.stroke(); } for (let z = 0; z < Z1 - Z0; z += 0.6) { g.beginPath(); g.moveTo(0, z * m); g.lineTo(W, z * m); g.stroke(); }
@@ -139,7 +144,13 @@ export function doctorOffice(E, o = {}) {
       for (const y of [0.08, 0.28, 0.48]) { g.strokeStyle = 'rgba(90,80,70,0.5)'; g.lineWidth = 2; g.strokeRect(0.05 * m, y * m, 0.4 * m, 0.17 * m); g.fillStyle = '#8a8a8a'; g.fillRect(0.2 * m, (y + 0.07) * m, 0.1 * m, 0.02 * m); }
       g.fillStyle = 'rgba(40,40,40,0.55)'; g.fillRect(0.55 * m, 0.05 * m, W - 0.6 * m, Hh - 0.05 * m); },
       { pos: [X - dw, dh / 2, (dz0 + dz1) / 2], rot: [0, -Math.PI / 2, 0], ppm: 300 });
-    mk('desk', dw, dh, (g, W, Hh) => { g.fillStyle = vgrad(g, 0, Hh, '#cfc8ba', '#9a9488'); g.fillRect(0, 0, W, Hh); }, { pos: [cx, dh / 2, dz0], ppm: 300 });
+    mk('desk', dw, dh, (g, W, Hh) => { const m = W / dw, r = R(8); g.fillStyle = vgrad(g, 0, Hh, '#d4cdbf', '#9a9488'); g.fillRect(0, 0, W, Hh);
+      g.strokeStyle = 'rgba(140,120,90,0.12)'; g.lineWidth = 1; for (let y = 0; y < Hh; y += 3 + r() * 5) { g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= W; x += W / 10) g.lineTo(x, y + Math.sin(x * 0.02 + y) * 2); g.stroke(); }   // laminate grain
+      for (let k = 0; k < 3; k++) { const y0 = (0.04 + k * 0.22) * m; g.strokeStyle = 'rgba(60,50,40,0.5)'; g.lineWidth = 2; g.strokeRect(0.04 * m, y0, W - 0.08 * m, 0.2 * m); g.fillStyle = 'rgba(255,255,255,0.4)'; g.fillRect(0.04 * m, y0 + 1, W - 0.08 * m, 2);
+        g.fillStyle = vgrad(g, y0 + 0.08 * m, y0 + 0.11 * m, '#e8eaee', '#6a6e78'); g.beginPath(); g.roundRect(W / 2 - 0.06 * m, y0 + 0.08 * m, 0.12 * m, 0.022 * m, 0.01 * m); g.fill(); bolt(g, W / 2 - 0.05 * m, y0 + 0.091 * m, 0.004 * m); bolt(g, W / 2 + 0.05 * m, y0 + 0.091 * m, 0.004 * m); }   // drawers, pulls
+      g.fillStyle = 'rgba(60,50,40,0.15)'; g.beginPath(); g.ellipse(W / 2, Hh - 0.05 * m, W * 0.4, 0.06 * m, 0, 0, 7); g.fill(); scratches(g, 0, Hh - 0.2 * m, W, 0.2 * m, 30, 4, { m, len: 0.04, bright: 0.1 });   // shoe scuffs at the kick zone
+      g.fillStyle = '#b8ae9c'; g.fillRect(0, 0, W, 0.012 * m); for (let i = 0; i < 5; i++) { g.fillStyle = '#8a7a62'; g.fillRect(r() * W, 0, (0.01 + r() * 0.03) * m, 0.01 * m); }   // edge banding, chipped
+      gaffer(g, W - 0.18 * m, 0.1 * m, 0.12 * m, 0.03 * m, 0.04, '#f0e8c8', 6); g.fillStyle = '#222'; g.font = `600 ${0.014 * m}px "Liberation Sans", sans-serif`; g.fillText('FORMS', W - 0.16 * m, 0.122 * m); }, { pos: [cx, dh / 2, dz0], ppm: 500 });
     bb.add(mk('desk', 0.6, 0.48, (g, W, Hh) => { const m = W / 0.6; g.fillStyle = '#1e2026'; g.fillRect(0.02 * m, 0, 0.56 * m, 0.36 * m); g.fillStyle = vgrad(g, 0, 0.36 * m, '#2c4a7a', '#14203a'); g.fillRect(0.04 * m, 0.02 * m, 0.52 * m, 0.31 * m);   // monitor showing an eye scan
       g.fillStyle = '#d8c8a0'; g.beginPath(); g.arc(0.2 * m, 0.17 * m, 0.08 * m, 0, 7); g.fill(); g.fillStyle = '#c84a2a'; g.beginPath(); g.arc(0.2 * m, 0.17 * m, 0.03 * m, 0, 7); g.fill(); g.fillStyle = '#9fc0ff'; for (let i = 0; i < 6; i++) g.fillRect(0.34 * m, (0.06 + i * 0.035) * m, (0.1 + (i % 3) * 0.04) * m, 0.012 * m);
       g.fillStyle = '#2a2c32'; g.fillRect(0.27 * m, 0.36 * m, 0.06 * m, 0.09 * m); g.fillRect(0.18 * m, 0.45 * m, 0.24 * m, 0.03 * m); }, { pos: [X - 0.3, dh + 0.24, 1.25], ppm: 700 }));
@@ -171,7 +182,13 @@ export function doctorOffice(E, o = {}) {
     g.fillStyle = vgrad(g, 0, Hh, '#3a5a8a', '#1a2a46'); g.beginPath(); g.roundRect(W / 2 - 0.27 * m, 0.08 * m, 0.54 * m, 0.72 * m, 0.08 * m); g.fill(); g.beginPath(); g.roundRect(W / 2 - 0.16 * m, 0.0, 0.32 * m, 0.14 * m, 0.06 * m); g.fill();   // back + headrest
     g.fillStyle = 'rgba(255,255,255,0.25)'; g.fillRect(W / 2 - 0.23 * m, 0.12 * m, 0.04 * m, 0.6 * m); g.fillStyle = vgrad(g, 0, 0.2 * m, '#4a6a9a', '#2a3a5a');
     g.beginPath(); g.roundRect(W / 2 - 0.3 * m, 0.66 * m, 0.6 * m, 0.16 * m, 0.05 * m); g.fill(); for (const s of [-1, 1]) { g.fillStyle = '#26364e'; g.beginPath(); g.roundRect(W / 2 + s * 0.33 * m - 0.05 * m, 0.42 * m, 0.1 * m, 0.08 * m, 0.03 * m); g.fill(); g.fillStyle = '#8a909c'; g.fillRect(W / 2 + s * 0.33 * m - 0.01 * m, 0.5 * m, 0.02 * m, 0.22 * m); }
-    g.fillStyle = '#8a909c'; g.fillRect(W / 2 - 0.2 * m, Hh - 0.2 * m, 0.4 * m, 0.03 * m); };
+    g.fillStyle = '#8a909c'; g.fillRect(W / 2 - 0.2 * m, Hh - 0.2 * m, 0.4 * m, 0.03 * m);
+    // vinyl detail: tufted seams with stitching, creases where the patient leans, scuffed headrest; a chrome pump column with its foot pedal
+    const r = R(17); g.strokeStyle = 'rgba(10,20,40,0.55)'; g.lineWidth = 0.006 * m; for (const y of [0.3, 0.52]) { g.beginPath(); g.moveTo(W / 2 - 0.25 * m, y * m); g.lineTo(W / 2 + 0.25 * m, y * m); g.stroke(); }
+    g.strokeStyle = 'rgba(170,200,240,0.45)'; g.lineWidth = 1.5; g.setLineDash([0.008 * m, 0.006 * m]); for (const y of [0.31, 0.53]) { g.beginPath(); g.moveTo(W / 2 - 0.24 * m, y * m); g.lineTo(W / 2 + 0.24 * m, y * m); g.stroke(); } g.beginPath(); g.roundRect(W / 2 - 0.25 * m, 0.1 * m, 0.5 * m, 0.68 * m, 0.07 * m); g.stroke(); g.setLineDash([]);
+    for (let i = 0; i < 9; i++) { g.strokeStyle = `rgba(${r() > 0.5 ? '200,220,255' : '5,10,25'},${0.15 + r() * 0.2})`; g.lineWidth = 1.5; const x0 = W / 2 + (r() - 0.5) * 0.4 * m, y0 = (0.15 + r() * 0.55) * m; g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(x0 + 0.03 * m, y0 + 0.02 * m, x0 + (r() - 0.5) * 0.08 * m, y0 + 0.05 * m); g.stroke(); }
+    g.fillStyle = '#2a2c34'; g.beginPath(); g.roundRect(W / 2 + 0.08 * m, Hh - 0.1 * m, 0.16 * m, 0.05 * m, 0.02 * m); g.fill(); g.fillStyle = 'rgba(255,255,255,0.3)'; g.fillRect(W / 2 + 0.09 * m, Hh - 0.098 * m, 0.14 * m, 0.008 * m);   // pedal
+    scratches(g, W / 2 - 0.3 * m, Hh - 0.08 * m, 0.6 * m, 0.08 * m, 12, 9, { m, len: 0.04 }); };
   const chairBack = (g, W, Hh, m) => { chairFront(g, W, Hh, m); g.fillStyle = vgrad(g, 0, 0.8 * m, '#2a3a5a', '#141c2c'); g.beginPath(); g.roundRect(W / 2 - 0.27 * m, 0.08 * m, 0.54 * m, 0.72 * m, 0.08 * m); g.fill(); g.strokeStyle = 'rgba(255,255,255,0.15)'; g.lineWidth = 3; for (const y of [0.25, 0.45, 0.65]) { g.beginPath(); g.moveTo(W / 2 - 0.2 * m, y * m); g.lineTo(W / 2 + 0.2 * m, y * m); g.stroke(); } };
   const chF = mk('chair', 0.8, 1.22, (g, W, Hh) => chairFront(g, W, Hh, W / 0.8), { pos: [CHAIR[0], 0.61, CHAIR[1] + 0.12], ppm: 500 });
   const chB = mk('chair', 0.8, 1.22, (g, W, Hh) => chairBack(g, W, Hh, W / 0.8), { pos: [CHAIR[0], 0.61, CHAIR[1] + 0.12], ppm: 500 });
