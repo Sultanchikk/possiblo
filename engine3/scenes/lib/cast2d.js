@@ -204,6 +204,27 @@ function fanHair(g, H) { const k = (H.opts && H.opts._dyn && H.opts._dyn.hair) |
   else { g.beginPath(); g.arc(hx, hy, hr * 1.05, Math.PI + 0.5, -0.5); g.quadraticCurveTo(hx, hy - hr * 0.7, hx - hr * 0.92, hy - hr * 0.5); g.closePath(); g.fillStyle = '#2a201c'; g.fill(); g.strokeStyle = INK; g.lineWidth = H.OL; g.stroke(); }   // short crop
   g.restore(); }
 
+// neat side-parted grey-brown hair, thin dark rectangular glasses; in surgery: a green cap and a mask
+function doctorHead(g, H) { const { hx, hy, hr, T, back } = H, d = T >= 0 ? 1 : -1, at = Math.abs(T), surg = H.opts && H.opts.outfit === 'surgery';
+  if (surg) { g.save(); const sh = -T * 0.5; g.beginPath(); g.arc(hx, hy, hr * 1.06, Math.PI + 0.45 + sh * 0.3, -0.45 + sh * 0.3); g.quadraticCurveTo(hx, hy - hr * 0.52, hx - hr * 0.95, hy - hr * 0.42); g.closePath(); g.fillStyle = '#5fa07a'; g.fill(); g.strokeStyle = INK; g.lineWidth = H.OL; g.stroke();
+    if (!back) { const mx = hx + (at > 0.8 ? T * 0.5 : Math.sin(T * 0.9) * 0.6) * hr, mw = hr * 0.55 * (1 - 0.35 * at); g.beginPath(); g.roundRect(mx - mw, hy + hr * 0.2, mw * 2, hr * 0.52, hr * 0.12); g.fillStyle = '#a8d0e6'; g.fill(); g.strokeStyle = INK; g.lineWidth = H.OL * 0.8; g.stroke();
+      g.strokeStyle = 'rgba(60,90,110,0.5)'; g.lineWidth = hr * 0.02; for (const k of [0.32, 0.45, 0.58]) { g.beginPath(); g.moveTo(mx - mw * 0.9, hy + hr * k); g.lineTo(mx + mw * 0.9, hy + hr * k); g.stroke(); }
+      g.strokeStyle = '#e8eef2'; g.lineWidth = hr * 0.025; g.beginPath(); g.moveTo(mx - mw, hy + hr * 0.25); g.lineTo(hx - d * hr * 0.9, hy - hr * 0.05); g.stroke(); }
+    g.restore(); return; }
+  hairShape(g, H, { col: '#4a3a32', sheen: 'rgba(255,240,220,0.35)', hairY: 0.55, k: 1,
+    front: [[1.35, 0.97], [1.1, 1.1], [0.6, 1.17], [0.25, 1.2, 1], [-0.2, 1.16], [-0.7, 1.13], [-1.1, 1.08], [-1.35, 0.97]],
+    side: [[1.1, 0.97], [0.85, 1.12], [0.4, 1.2], [0.0, 1.2, 1], [-0.6, 1.15], [-1.2, 1.1], [-1.7, 1.03], [-2.1, 0.95]],
+    back: [[-1.45, 0.97], [-1.1, 1.1], [-0.5, 1.15], [0, 1.16, 1], [0.5, 1.15], [1.0, 1.1], [1.3, 1.05], [1.6, 0.95]] });
+  if (back) return;
+  g.save(); const eyeX = sd => at > 0.8 ? T * 0.55 : Math.sin(sd * 0.38 + T * 0.9) * 0.83, ey = hy + hr * 0.07;
+  g.strokeStyle = '#1a1a22'; g.lineWidth = hr * 0.05;
+  for (const sd of [-1, 1]) { if (at > 0.8 && sd * T < 0) continue; const ex = hx + eyeX(sd) * hr, fs = at > 0.8 ? 0.55 : Math.max(0.45, Math.cos(sd * 0.38 + T * 0.9)), w = hr * 0.26 * fs, h = hr * 0.17;
+    g.beginPath(); g.roundRect(ex - w, ey - h, w * 2, h * 2, hr * 0.04); g.fillStyle = 'rgba(200,225,255,0.12)'; g.fill(); g.strokeStyle = '#d8dce6'; g.lineWidth = hr * 0.045; g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,0.7)'; g.lineWidth = hr * 0.025; g.beginPath(); g.moveTo(ex - w * 0.6, ey - h * 0.5); g.lineTo(ex - w * 0.1, ey - h * 0.8); g.stroke(); }
+  if (at <= 0.8) { g.strokeStyle = '#d8dce6'; g.lineWidth = hr * 0.04; g.beginPath(); g.moveTo(hx + eyeX(-1) * hr + hr * 0.2, ey - hr * 0.05); g.lineTo(hx + eyeX(1) * hr - hr * 0.2, ey - hr * 0.05); g.stroke(); }
+  if (at > 0.2) { g.strokeStyle = '#d8dce6'; g.lineWidth = hr * 0.035; g.beginPath(); g.moveTo(hx + eyeX(-d) * hr - d * hr * 0.22, ey - hr * 0.08); g.lineTo(hx - d * hr * 0.62, ey - hr * 0.05); g.stroke(); }
+  g.restore(); }
+
 export const CAST = {
   kirito: { name: 'Kirito', accent: '#7748cc', height: 1, outfits: ['hoodie'], note: 'approved design; drawn by kirito2d_hoodie.js unchanged; cast2d only sets age and face specials (wrap, bandaged, tears)' },
   dex: { name: 'Dex', accent: DEX_RED, height: 1.03, outfits: ['fight', 'street', 'gym'],
@@ -280,6 +301,38 @@ export const CAST = {
     dyn: o => { const r = rnd(o.seed || 1); const tops = ['#3a4a7a', '#5a4a3a', '#3f5a3a', '#8a6a3a', '#5a5a66', '#2c2c36', '#c8c2b8', '#2a4a6a'], pants = ['#2a2c36', '#3a3530', '#252a3c', '#3c3a44'];
       return { col: cloth(tops[Math.floor(r() * tops.length)], pants[Math.floor(r() * pants.length)]), build: r() > 0.5 ? 'regular' : 'slim', scale: 0.94 + r() * 0.1, hair: Math.floor(r() * 4) }; },
     head: H => fanHair(_g, H) },
+  // DOCTOR: a long white coat to the knee (open, lapels), shirt and tie under it, a stethoscope round the neck; neat side-parted grey-brown hair,
+  // thin rectangular glasses. Silhouette = the long coat; accent = WHITE. outfit 'surgery': green scrubs, cap and mask (operating room).
+  doctor: { name: 'Doctor', accent: '#eef0f2', height: 1.0, age: 50, outfits: ['coat', 'surgery'],
+    base: { noBolt: true, badge: false, eyeStyle: 'dot', bottom: 'pants' },
+    face: { cut: 0.05, squint: 0.06, mouth: 'dash' },
+    outfit: {
+      coat: { col: cloth('#eceef0', '#3a3c46', { hL: '#ffffff', hS: '#b9c0c9', hD: '#99a1ab', cel: 'rgba(60,80,110,0.25)', fold: 'rgba(60,70,90,0.4)', shoe: '#2a1e18', shoeS: '#160f0c', accent: '#2a1e18' }),
+        costume: { hood: false, pocket: false, hem: false,
+          body: (g, C) => { C.map('XK'); const kn = 4.95, sw = C.sw;
+            // the coat skirt hangs over the legs to the knee, split at the front
+            C.pathPts([[-sw + 0.02, C.hemTop - 0.3], [sw - 0.02, C.hemTop - 0.3], [sw + 0.12, kn], [-sw - 0.12, kn]], false); g.fillStyle = C.grad(-sw, 3, sw, 3, [[0, '#ffffff'], [0.5, '#e6e9ec'], [1, '#aeb6c0']]); g.fill(); C.out();
+            if (!C.back) { C.map('XF'); C.stroke([[0.02, C.hemTop - 0.2], [0.04, kn]], C.IL * 1.3, 'rgba(40,50,70,0.55)');
+              for (const sd of [-1, 1]) if (C.VIS(sd * 0.55)) { C.pathPts([[sd * 0.35, 3.35], [sd * 0.75, 3.35], [sd * 0.78, 3.75], [sd * 0.37, 3.75]], false); g.fillStyle = '#e1e5e9'; g.fill(); C.out(C.IL); }
+              // shirt + tie in the V of the open coat, lapels over it
+              C.pathPts([[-0.4, 1.3], [0.4, 1.3], [0.08, 2.45], [-0.08, 2.45]], false); g.fillStyle = '#cfe0f0'; g.fill(); C.out(C.IL);
+              C.pathPts([[-0.07, 1.42], [0.07, 1.42], [0.1, 2.2], [0, 2.35], [-0.1, 2.2]], false); g.fillStyle = '#3a2f5a'; g.fill(); C.out(C.IL * 0.8);
+              for (const sd of [-1, 1]) { C.pathPts([[sd * 0.42, 1.28], [sd * 0.6, 1.6], [sd * 0.3, 1.9], [sd * 0.1, 2.5], [sd * 0.05, 2.5], [sd * 0.38, 1.3]], false); g.fillStyle = sd < 0 ? '#ffffff' : '#dde2e7'; g.fill(); C.out(C.IL * 1.1); }
+              for (let k = 0; k < 3; k++) { const [bx, by] = C.P(-0.12, 2.7 + k * 0.4); g.beginPath(); g.arc(bx, by, 0.04 * C.s, 0, 7); g.fillStyle = '#c9ced6'; g.fill(); C.out(C.IL * 0.6); }
+              // a pen in the breast pocket
+              if (C.VIS(-0.5)) { C.pathPts([[-0.62, 1.85], [-0.3, 1.85], [-0.3, 2.1], [-0.62, 2.1]], false); g.fillStyle = '#e4e8ec'; g.fill(); C.out(C.IL * 0.8); C.stroke([[-0.4, 1.7], [-0.4, 1.95]], C.IL * 1.6, '#2a4a9a'); } }
+            C.map('XK'); },
+          collar: (g, C) => { C.map('XF'); if (C.back) { C.map('XK'); return; }   // stethoscope: grey tube round the neck, the chest piece hangs on the right
+            C.stroke([[-0.32, 1.15], [-0.42, 1.7], [-0.3, 2.15]], C.IL * 2.4, '#3a3e48'); C.stroke([[0.32, 1.15], [0.42, 1.7], [0.36, 2.3]], C.IL * 2.4, '#3a3e48');
+            if (C.VIS(0.36)) { const [cx, cy] = C.P(0.36, 2.38); g.beginPath(); g.arc(cx, cy, 0.09 * C.s, 0, 7); g.fillStyle = '#c8ccd4'; g.fill(); C.out(C.IL); g.fillStyle = 'rgba(255,255,255,0.7)'; g.beginPath(); g.arc(cx - 0.03 * C.s, cy - 0.03 * C.s, 0.03 * C.s, 0, 7); g.fill(); }
+            if (C.VIS(-0.3)) { const [ex, ey] = C.P(-0.3, 2.18); g.beginPath(); g.arc(ex, ey, 0.04 * C.s, 0, 7); g.fillStyle = '#c8ccd4'; g.fill(); C.out(C.IL * 0.7); }
+            C.map('XK'); } } },
+      surgery: { col: cloth('#4f8f6a', '#4f8f6a', { cel: 'rgba(10,40,25,0.35)', shoe: '#e8ece8', shoeS: '#b0b8b0', accent: '#4f8f6a' }),
+        costume: { hood: false, pocket: false, sleeve: 'short', sleeveLen: 0.6,
+          body: (g, C) => { if (C.back) return; C.map('XF'); C.pathPts([[-0.32, 1.28], [0.32, 1.28], [0, 1.85]], false); g.fillStyle = '#3d7556'; g.fill(); C.out(C.IL); C.map('XK'); } } } },
+    head: H => doctorHead(_g, H),
+    // surgery gloves: the hands stay the rig's (the surgeon is mostly shown from the chest up)
+  },
 };
 
 // sleeve stripes and other per-arm extras are drawn by the hand hook (it runs in the arm's frame)
@@ -344,3 +397,12 @@ export function drawCast(g, x, y, s, opts = {}) {
 }
 // the track jacket's two white cuff stripes (in the hand frame, just above the cuff)
 function stripeCuff(g, hs, side, far) { g.save(); g.fillStyle = far ? '#b8b2bc' : '#f4f0ea'; for (const k of [-0.2, -0.27]) g.fillRect(-0.14 * hs, k * hs, 0.28 * hs, 0.03 * hs); g.restore(); }
+
+/** the clothes colours drawCast would use for opts (for top-view drawings and props): {top, topS, bottom, shoe, glove|null, shorts|null} */
+export function castColors(opts = {}) {
+  const who = opts.who || 'kirito', spec = CAST[who], outfit = opts.outfit || spec.outfits[0];
+  if (who === 'kirito') return { top: '#7748cc', topS: '#5532a0', bottom: '#363b52', shoe: '#f1edf6', glove: opts.gloves ? '#7748cc' : null, shorts: null };
+  const dyn = spec.dyn ? spec.dyn(opts) : null, O = (spec.outfit && spec.outfit[outfit]) || {}, c = (dyn && dyn.col) || O.col || cloth('#5a5a66');
+  const cs = O.costume || {}, bare = cs.sleeve === 'none' && cs.hem === false;
+  return { top: bare ? '#2f2643' : c.h, topS: bare ? '#1d1729' : c.hS, bottom: (O.bottom || spec.base?.bottom) === 'shorts' ? c.sh || c.pants : c.pants, shoe: c.shoe || '#eeeaf2', glove: cs.gloves ? (cs.gloveCol || spec.accent) : null, shorts: (O.bottom === 'shorts') ? c.sh : null, bare };
+}

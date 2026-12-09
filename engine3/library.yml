@@ -71,6 +71,8 @@ characters:      # drawn and rigged
   - nana           # tiny grandmother (76-81); grey perm + bun, round gold glasses on a cord; accent teal cardigan over a white blouse. opts: hearingAids (ch. 1, 9+), wristWrap (ch. 10+)
   - referee        # pale-blue short-sleeve shirt, black bow tie, black trousers; bald dome, grey horseshoe hair, grey moustache. opts.fingers: count (number = right hand, or [left, right])
   - crowd          # the arena mass: scenes/lib/crowd2d.js drawCrowd(g, W, H, {t, mode: cheer|frozen|shock|stand|seated, rows, near, phones, flashes, light}) or crowdCard(scene, w, h, opts).update(t)
+  # top views for true overhead shots (STYLE: cards never seen edge-on): scenes/lib/cast_top.js drawCastTop(g, x, y, s, {who, pose: stand|guard|punch|walk|lie_back|lie_front, rot}); sheet_cast_top.js
+  - doctor         # long white coat to the knee, stethoscope, shirt and tie, side-parted hair, rectangular glasses; outfit surgery: green scrubs, cap, mask
   - fan            # one crowd member as a full figure for ringside rows: drawCast(..., {who: 'fan', seed}); t-shirts, seeded clothes and hair; never purple, red or teal
 
 sets:            # built and lit
