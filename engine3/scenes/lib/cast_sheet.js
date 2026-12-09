@@ -1,5 +1,5 @@
 // QA / design sheet for one character of lib/cast2d.js: outfits x turns, ages next to Kirito for scale, faces. One frame.
-import { card } from '/scenes/lib/flat2d.js'; import { drawCast, CAST, groundY } from '/scenes/lib/cast2d.js';
+import { card } from '/scenes/lib/flat2d.js'; import { drawCast, CAST, groundY, castHead } from '/scenes/lib/cast2d.js';
 /** rows: [{label, items: [[caption, opts], ...]}] ; heads: [[caption, opts], ...] big head close-ups */
 export function castSheet(E, who, rows, heads = []) {
   const { scene, camera, INK, GLOW } = E; INK.on = false; GLOW.on = false; const HM = 9;
@@ -16,7 +16,7 @@ export function castSheet(E, who, rows, heads = []) {
     if (heads.length) { const n = heads.length; heads.forEach(([cap, o], i) => { const cx = W * (0.08 + 0.84 * (i + 0.5) / n), cy = H * 0.9, s = H * 0.055, dark = o.dark;
       g.save(); g.beginPath(); g.rect(cx - W * 0.05, H * 0.82, W * 0.1, H * 0.155); g.clip();
       if (dark) { g.fillStyle = '#0c0a12'; g.fillRect(cx - W * 0.05, H * 0.82, W * 0.1, H * 0.16); for (let k = 0; k < 14; k++) { g.fillStyle = 'rgba(255,225,180,0.25)'; g.beginPath(); g.arc(cx - W * 0.045 + (k * 37 % 100) / 100 * W * 0.09, H * (0.83 + (k * 53 % 100) / 100 * 0.14), 3 + k % 4, 0, 7); g.fill(); } }
-      const oc = new OffscreenCanvas(W, H), og = oc.getContext('2d'); drawCast(og, cx, cy, s, Object.assign({ who }, o));
+      const oc = new OffscreenCanvas(W, H), og = oc.getContext('2d'), O = Object.assign({ who }, o), hd = castHead(cx, cy, s, O), k = s / hd.r; drawCast(og, cx, cy + (cy - hd.y) * k, s * k, O);
       g.drawImage(oc, 0, 0); if (dark) litRim(g, oc, W, H, s); g.restore();
       g.textAlign = 'center'; g.fillStyle = '#2a2236'; g.font = `${H * 0.016}px Helvetica, Arial, sans-serif`; g.fillText(cap, cx, H * 0.99); }); }
   }, { pos: [0, 0, 0], ppm: 2560 / 16 });

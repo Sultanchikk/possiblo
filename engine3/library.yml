@@ -42,6 +42,7 @@ characters:      # drawn and rigged
   - passer         # generic background people (scenes/lib/people.js)
   # film cast on the same rig: scenes/lib/cast2d.js drawCast(g, x, y, s, {who, age, outfit, face, ...rig opts}); design sheets scenes/sheet_cast_<who>.js
   - dex            # rival; sharp swept-back quiff, broader build; accent red. outfits: fight (bare chest, red trunks, red gloves), street (red track jacket), gym (black tank, red gloves). age 13 or 18
+  - nana           # tiny grandmother (76-81); grey perm + bun, round gold glasses on a cord; accent teal cardigan over a white blouse. opts: hearingAids (ch. 1, 9+), wristWrap (ch. 10+)
 
 sets:            # built and lit
   - street_bluehour   # European street at blue hour, café, bikes (scenes/lib/set_bluehour.js)

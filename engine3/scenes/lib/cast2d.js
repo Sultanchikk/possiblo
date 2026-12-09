@@ -125,6 +125,56 @@ const dexHair = H => hairShape(_g, H, { col: '#1a1220', sheen: 'rgba(255,70,70,0
   back:  [[-1.3, 0.97], [-1.05, 1.12], [-0.8, 1.5, 1], [-0.55, 1.22], [-0.25, 1.65, 1], [0.0, 1.25], [0.3, 1.7, 1], [0.5, 1.22], [0.8, 1.5, 1], [1.05, 1.12], [1.3, 0.97]] });
 let _g = null;   // the current canvas for head helpers that take (H) only
 
+const NANA_TEAL = '#2b8a83';
+// cardigan knit: faint vertical ribs on the front panels and a ribbed hem
+function knitRibs(g, C) { C.map('XF'); for (let k = -5; k <= 5; k++) { if (k === 0) continue; const u = k * 0.14; if (!C.VIS(u)) continue; C.stroke([[u, 2.15], [u, C.hemTop]], C.IL * 0.6, 'rgba(5,30,30,0.18)'); } C.map('XK'); }
+function nanaBun(g, H, onTop) { const { hx, hy, hr, T, back } = H; if (back && !onTop) return; const d = T >= 0 ? 1 : -1, at = Math.abs(T), bx = hx - (back ? -d : d) * at * hr * 0.3, by = hy - hr * (back ? 0.55 : 0.88 - at * 0.1), br = hr * 0.38;
+  g.save(); g.beginPath(); g.arc(bx, by, br, 0, 7); g.fillStyle = '#bdb7c4'; g.fill(); g.strokeStyle = INK; g.lineWidth = H.OL; g.stroke();
+  g.strokeStyle = '#8e8899'; g.lineWidth = hr * 0.03; for (const a of [-0.4, 0.5, 1.5, 2.6]) { g.beginPath(); g.arc(bx, by, br * 0.62, a, a + 1.5); g.stroke(); }
+  g.strokeStyle = '#d7b46a'; g.lineWidth = hr * 0.03; g.beginPath(); g.moveTo(bx - br * 0.8, by - br * 0.6); g.lineTo(bx + br * 0.5, by + br * 0.2); g.stroke(); g.restore(); }   // a hairpin
+// grey hair pulled into a round bun on top, round glasses on a cord, optional hearing aids
+function nanaHead(g, H) { const { hx, hy, hr, T, back } = H, d = T >= 0 ? 1 : -1, at = Math.abs(T), o = H.opts || {};
+  const HAIR = '#c9c4cf', HAIRS = '#8e8899', HAIRL = '#ece8f0';
+  g.save(); g.lineJoin = 'round';
+  // soft perm: hair hugs the skull, puffs out over the ears, parted on one side and swept back; the bun sits behind (headBack)
+  const sh = -T * 0.5, P = (a, r) => [hx + Math.sin(a + sh) * r * hr, hy - Math.cos(a + sh) * r * hr];
+  const hairPath = () => { g.beginPath(); const a0 = back ? -2.3 : -1.95, a1 = back ? 2.3 : 1.95; g.moveTo(...P(a0, 0.96));
+    for (let i = 0; i <= 30; i++) { const a = a0 + (a1 - a0) * i / 30, side = Math.abs(Math.abs(a) - 1.45) < 0.45 ? 0.1 * Math.cos((Math.abs(a) - 1.45) / 0.45 * Math.PI / 2) : 0;
+      g.lineTo(...P(a, 1.05 + side + 0.015 * Math.sin(i * 2.1))); }
+    if (back) g.quadraticCurveTo(hx, hy + hr * 0.45, ...P(a0, 0.96));
+    else { const px = hx + (0.25 + d * at * 0.35) * hr, py = hy - hr * 0.72; g.quadraticCurveTo(hx + (0.75 + d * at * 0.3) * hr, hy - hr * 0.4, px, py); g.quadraticCurveTo(hx - (0.35 - d * at * 0.3) * hr, hy - hr * 0.42, ...P(a0, 0.96)); }
+    g.closePath(); };
+  hairPath(); g.fillStyle = HAIR; g.fill(); g.strokeStyle = INK; g.lineWidth = H.OL; g.stroke();
+  g.save(); hairPath(); g.clip(); const px = hx + (0.25 + d * at * 0.35) * hr, py = hy - hr * 0.72;
+  g.fillStyle = 'rgba(110,100,125,0.35)'; g.beginPath(); g.ellipse(hx - d * hr * 0.2, hy + hr * 0.35, hr * 1.1, hr * 0.7, 0, 0, 7); g.fill();          // shade low on the sides
+  g.strokeStyle = HAIRS; g.lineWidth = hr * 0.03;
+  for (let k = 0; k < 6; k++) { const sx = back ? hx + (k - 2.5) * 0.3 * hr : px + (k - 2.5) * 0.12 * hr, sy = back ? hy - hr * 0.95 : py - hr * 0.02;   // strands swept from the part to the back
+    g.beginPath(); g.moveTo(sx, sy); g.quadraticCurveTo(sx - (k - 2.5) * 0.22 * hr - d * at * 0.3 * hr, hy - hr * 0.85, hx + (k - 2.5) * 0.38 * hr - d * at * 0.5 * hr, hy + (back ? 0.4 : -0.05) * hr + Math.abs(k - 2.5) * 0.15 * hr); g.stroke(); }
+  g.strokeStyle = HAIRL; g.lineWidth = hr * 0.06; g.beginPath(); g.moveTo(px - hr * 0.1, py - hr * 0.12); g.quadraticCurveTo(hx - hr * 0.35, hy - hr * 1.0, hx - hr * 0.7, hy - hr * 0.55); g.stroke();
+  g.restore();
+  // hearing aids: beige, behind the ear, a thin clear tube over the top of it
+  const drawAids = () => { if (o.hearingAids) for (const sd of [-1, 1]) { const lon = sd * Math.PI / 2 + T * Math.PI / 2, vis = back ? Math.cos(lon) < 0.15 : Math.cos(lon) > -0.15; if (!vis) continue;
+    const ex = hx + Math.sin(lon) * hr * 0.97, ey = hy + hr * 0.02, fw = Math.max(0.35, Math.abs(Math.sin(lon)) < 0.5 ? 1 : 0.6);
+    g.fillStyle = '#e2b386'; g.beginPath(); g.ellipse(ex - Math.sign(Math.sin(lon) || sd) * hr * 0.04, ey, hr * 0.1 * fw, hr * 0.19, -sd * 0.25, 0, 7); g.fill(); g.strokeStyle = INK; g.lineWidth = H.OL * 0.75; g.stroke();
+    g.fillStyle = 'rgba(255,255,255,0.6)'; g.beginPath(); g.ellipse(ex - hr * 0.02, ey - hr * 0.07, hr * 0.02, hr * 0.04, 0, 0, 7); g.fill();
+    g.strokeStyle = 'rgba(230,240,255,0.85)'; g.lineWidth = hr * 0.022; g.beginPath(); g.moveTo(ex, ey - hr * 0.14); g.quadraticCurveTo(ex + Math.cos(lon) * hr * 0.12 * (back ? -1 : 1), ey - hr * 0.2, ex + Math.cos(lon) * hr * 0.1 * (back ? -1 : 1), ey - hr * 0.02); g.stroke(); }
+  };
+  if (back) { // glasses cord across the back of the neck
+    g.strokeStyle = '#b89a5a'; g.lineWidth = hr * 0.025; g.beginPath(); g.moveTo(hx - hr * 0.9, hy + hr * 0.1); g.quadraticCurveTo(hx, hy + hr * 1.25, hx + hr * 0.9, hy + hr * 0.1); g.stroke(); drawAids(); nanaBun(g, H, true); g.restore(); return; }
+  // glasses: two round lenses on the eye line, gold rims, a glint; temples run back to the cord
+  const eyeX = sd => { if (at > 0.8) return T * 0.55; const lon = sd * 0.38 + T * 0.9; return Math.sin(lon) * 0.83; };
+  const ey = hy + hr * 0.06, lr = hr * 0.21;
+  for (const sd of [-1, 1]) { if (at > 0.8 && sd * T < 0) continue; const ex = hx + eyeX(sd) * hr, fs = at > 0.8 ? 0.55 : Math.max(0.45, Math.cos(sd * 0.38 + T * 0.9));
+    g.beginPath(); g.ellipse(ex, ey, lr * fs, lr, 0, 0, 7); g.fillStyle = 'rgba(200,225,255,0.14)'; g.fill(); g.strokeStyle = INK; g.lineWidth = hr * 0.075; g.stroke(); g.strokeStyle = '#d7b46a'; g.lineWidth = hr * 0.035; g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,0.75)'; g.lineWidth = hr * 0.03; g.beginPath(); g.ellipse(ex, ey, lr * fs * 0.7, lr * 0.7, 0, -2.4, -1.7); g.stroke(); }
+  if (at <= 0.8) { const l = hx + eyeX(-1) * hr, r = hx + eyeX(1) * hr; g.strokeStyle = '#d7b46a'; g.lineWidth = hr * 0.035; g.beginPath(); g.moveTo(l + lr * 0.6, ey - lr * 0.3); g.quadraticCurveTo((l + r) / 2, ey - lr * 0.6, r - lr * 0.6, ey - lr * 0.3); g.stroke(); }
+  if (at > 0.2) { g.strokeStyle = '#d7b46a'; g.lineWidth = hr * 0.03; g.beginPath(); g.moveTo(hx + (at > 0.8 ? T * 0.55 * hr - d * lr * 0.55 : eyeX(-d) * hr - d * lr * 0.5), ey - lr * 0.2); g.lineTo(hx - d * hr * 0.6, ey - hr * 0.06); g.stroke(); }   // temple arm
+  g.strokeStyle = '#b89a5a'; g.lineWidth = hr * 0.022; for (const sd of [-1, 1]) { if (at > 0.8 && sd === d) continue; const cx = at > 0.8 ? hx - d * hr * 0.6 : hx + sd * hr * (0.93 - at * 0.3) - d * at * hr * 0.3;   // cord drops behind the jaw
+    g.beginPath(); g.moveTo(cx, ey - hr * 0.04); g.quadraticCurveTo(cx - sd * hr * 0.06, hy + hr * 0.6, cx - sd * hr * 0.15, hy + hr * 0.95); g.stroke(); }
+  drawAids();
+  g.restore();
+}
+
 export const CAST = {
   kirito: { name: 'Kirito', accent: '#7748cc', height: 1, outfits: ['hoodie'], note: 'approved design; drawn by kirito2d_hoodie.js unchanged; cast2d only sets age and face specials (wrap, bandaged, tears)' },
   dex: { name: 'Dex', accent: DEX_RED, height: 1.03, outfits: ['fight', 'street', 'gym'],
@@ -151,13 +201,38 @@ export const CAST = {
     },
     head: H => dexHair(H),
   },
+  // NANA: tiny grandmother (76-81). Silhouette = small, slightly hunched, a round grey bun on top, round glasses.
+  // Accent = TEAL knit cardigan over a white blouse. Options: hearingAids (Chunk 1, Chunks 9+), wristWrap (Chunk 10+: the black wrap on her left wrist).
+  nana: { name: 'Nana', accent: NANA_TEAL, height: 0.76, age: 76, outfits: ['cardigan'],
+    base: { noBolt: true, badge: false, eyeStyle: 'dot', bottom: 'pants', lean: 0.1, neck: 0.1 },
+    face: { cut: 0.0, squint: 0.08, mouth: 'dash' },
+    outfit: { cardigan: { col: cloth(NANA_TEAL, '#5b5048', { shoe: '#3a2c26', shoeS: '#231a16', accent: '#3a2c26', cel: 'rgba(10,30,35,0.38)', fold: 'rgba(5,30,30,0.5)' }),
+      costume: { hood: false, pocket: false, neckW: 0.9,
+        body: (g, C) => { if (C.back) { knitRibs(g, C); return; } C.map('XF');
+          // V neck with the blouse inside, button band, four buttons, two patch pockets, knit texture
+          C.pathPts([[-0.42, 1.3], [0.42, 1.3], [0.06, 2.1], [-0.06, 2.1]], false); g.fillStyle = '#efe9df'; g.fill(); C.out(C.IL * 1.2);
+          for (const sd of [-1, 1]) C.stroke([[sd * 0.45, 1.3], [sd * 0.2, 1.75], [sd * 0.05, 2.12]], C.IL * 3.2, shade(NANA_TEAL, -0.2));
+          C.stroke([[0, 2.1], [0, C.hem]], C.IL * 1.3, 'rgba(5,30,30,0.6)');
+          for (let k = 0; k < 4; k++) { const [bx, by] = C.P(0.07, 2.25 + k * 0.28); g.beginPath(); g.arc(bx, by, 0.045 * C.s, 0, 7); g.fillStyle = '#e8dcc4'; g.fill(); C.out(C.IL * 0.8); }
+          for (const sd of [-1, 1]) if (C.VIS(sd * 0.5)) { C.pathPts([[sd * 0.3, 2.62], [sd * 0.68, 2.62], [sd * 0.66, 3.0], [sd * 0.32, 3.0]], false); g.fillStyle = shade(NANA_TEAL, -0.08); g.fill(); C.out(C.IL * 1.1); }
+          knitRibs(g, C);
+          C.map('XF'); C.stroke([[-0.36, 1.2], [0, 2.0], [0.36, 1.2]], C.IL * 0.9, '#b89a5a'); C.map('XK'); },   // glasses cord hanging on the chest
+        collar: (g, C) => { C.map('XF'); for (const sd of [-1, 1]) { if (C.as > 0.8 && sd === C.dir) continue; C.pathPts([[sd * 0.03, 1.16], [sd * 0.3, 1.2], [sd * 0.24, 1.42], [sd * 0.04, 1.32]], false); g.fillStyle = '#f6f1e8'; g.fill(); C.out(C.IL * 1.1); } },
+      } } },
+    head: H => nanaHead(_g, H),
+    headBack: H => nanaBun(_g, H),
+    hand: (g, hs, side, kind, far, A, opts) => { if (opts.wristWrap && side < 0) { g.save(); g.fillStyle = '#0c0b10'; g.beginPath(); g.roundRect(-0.19 * hs / 1.35 * 1.05, -0.28 * hs / 1.35, 0.4 * hs / 1.35, 0.2 * hs / 1.35, 0.04 * hs); g.fill(); g.strokeStyle = 'rgba(120,120,140,0.5)'; g.lineWidth = hs * 0.012; g.stroke();
+      g.beginPath(); g.moveTo(0.12 * hs, -0.2 * hs / 1.35); g.quadraticCurveTo(0.3 * hs, -0.15 * hs, 0.26 * hs, 0.05 * hs); g.lineWidth = hs * 0.05; g.strokeStyle = '#0c0b10'; g.stroke(); g.restore(); } return false; },
+  },
 };
 
 // sleeve stripes and other per-arm extras are drawn by the hand hook (it runs in the arm's frame)
 function makeCostume(spec, out, F, tags, opts) {
   const c = Object.assign({}, out.costume || {});
   const head = spec.head, wantHead = !!head || tags.length;
-  if (wantHead) { const prev = c.head; c.head = (g, H) => { _g = g; if (head && !(H.back && spec.noHairBack)) head(H); if (prev) prev(g, H); faceSpecials(g, H, tags); }; }
+  if (wantHead) { const prev = c.head; c.head = (g, H) => { _g = g; H.opts = opts; if (head && !(H.back && spec.noHairBack)) head(H); if (prev) prev(g, H); faceSpecials(g, H, tags); }; }
+  if (spec.headBack) c.headBack = (g, H) => { _g = g; H.opts = opts; spec.headBack(H); };
+  if (spec.hand) { const prev = c.hand; c.hand = (g, hs, side, kind, far, A) => spec.hand(g, hs, side, kind, far, A, opts) || (prev ? prev(g, hs, side, kind, far, A) : false); }
   if (c.gloves) { const gc = c.gloveCol || spec.accent; c.hand = (g, hs, side, kind, far) => { drawGloveHand(g, hs, side, far, gc); return true; }; }
   return c;
 }
@@ -183,6 +258,9 @@ function faceSpecials(g, H, tags) {
 }
 
 // ---------------------------------------------------------------- entry point
+/** where drawCast puts the head of a character standing straight: {x, y, r} in px (for framing close-ups and anchoring FX) */
+export function castHead(x, y, s, opts = {}) { const spec = CAST[opts.who || 'kirito'], R = ageRig(opts.age ?? spec.age), f = R.f * (spec.height || 1) * (opts.scale || 1), s2 = s * f;
+  return { x, y: groundY(y, s) - groundOf(R) * s2, r: s2 * R.headK }; }
 export function drawCast(g, x, y, s, opts = {}) {
   const who = opts.who || 'kirito', spec = CAST[who]; if (!spec) throw new Error('cast2d: unknown character ' + who);
   const R = ageRig(opts.age ?? spec.age), f = R.f * (spec.height || 1) * (opts.scale || 1);
