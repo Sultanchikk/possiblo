@@ -1,7 +1,7 @@
-# Freesound: CC0-only search + download of the HQ preview (ogg). Key in ~/.config/possiblo/freesound.json (never in this folder).
-# usage: python3 fetch_freesound.py [list file]   (lines: category|query|max)
+# Freesound: CC0-only search + download of the HQ preview (ogg). Token: env var FREESOUND_TOKEN (cloud) or ~/.config/possiblo/freesound.json (Mac); never in the repo.
+# usage (from sfx_library/): python3 fetch_freesound.py [list file]   (lines: category|query|max). Then commit the new files and LICENSES.tsv
 import sys, json, os, re, ssl, time, urllib.request, urllib.parse, certifi
-K = json.load(open(os.path.expanduser('~/.config/possiblo/freesound.json')))['token']; CTX = ssl.create_default_context(cafile=certifi.where())
+K = os.environ.get('FREESOUND_TOKEN') or json.load(open(os.path.expanduser('~/.config/possiblo/freesound.json')))['token']; CTX = ssl.create_default_context(cafile=certifi.where())
 H = {'Authorization': 'Token ' + K}
 def get(url, auth=True):
     for k in range(5):

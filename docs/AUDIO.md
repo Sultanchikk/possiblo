@@ -15,7 +15,7 @@
 ## Library (`sfx_library/`)
 - **Licences:** only CC0 or public domain. Sources are in `LICENSES.tsv`. `MANIFEST.md` maps every script cue to its folder.
 - **Missing sounds:** layer them from what is there. For example, a squid "plop" is a water drop pitched down.
-- **Getting more:** `fetch_freesound.py` (needs a Freesound token in `~/.config/possiblo/freesound.json`, which is not shipped) and `fetch_commons.py`. Filter out junk such as pronunciation recordings, speeches and real accidents.
+- **Getting more:** `fetch_freesound.py` (needs a Freesound token: env var `FREESOUND_TOKEN` in the cloud, `~/.config/possiblo/freesound.json` on the Mac; never in the repo). Only CC0 is downloaded; every file is logged in `LICENSES.tsv`. Commit new sounds with it, or the next session will not have them and `fetch_commons.py`. Filter out junk such as pronunciation recordings, speeches and real accidents.
 - **Hook picks (good defaults):**
 
   | Sound | File |
