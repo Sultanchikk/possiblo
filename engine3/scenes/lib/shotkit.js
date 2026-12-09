@@ -11,35 +11,47 @@ import * as K from '/core/kit.js'; import { card } from '/scenes/lib/flat2d.js';
 const { THREE } = K;
 export { RIM };
 
-/** cast member as a lit card. set: the set object (for lightAt); light can be forced with {rim, tint, shadow}. Soles on y = floorY. */
-export function actor(E, set, { who = 'kirito', age, outfit, pos = [0, 0], sM = 0.235, ppm = 420, opts = {}, rim, tint, shadow, floorY = 0, KW = 2.8, KH = 2.6 } = {}) {
+/** cast member as a lit card. set: the set object (for lightAt); light can be forced with {rim, tint, shadow}. Soles on y = floorY.
+ *  view: {w, h, cx, cy} crops the card to a window w x h metres whose centre is cx (card-local x) and cy (height above the soles):
+ *  close-ups then use a high ppm on a small texture. P.probe(opts) -> {hands: {1: {c, w, e}, -1: ...} world, head: world} without drawing. */
+export function actor(E, set, { who = 'kirito', age, outfit, pos = [0, 0], sM = 0.235, ppm = 420, opts = {}, rim, tint, shadow, floorY = 0, KW = 2.8, KH = 2.6, view } = {}) {
   const L0 = set && set.lightAt ? set.lightAt(pos[0], pos[1]) : { rim: RIM.top, tint: [1, 1, 1], shadow: '#2a2830' };
   const P = { opts: Object.assign({ who, age, outfit }, opts), rim: rim ?? L0.rim, sM, ppm };
-  const sP = sM * ppm, y0 = 1.6 * sP, soleY = groundY(y0, sP); let oc, tc;
-  P.draw = (g, W, H) => { oc = oc || new OffscreenCanvas(W, H); const og = oc.getContext('2d'); og.clearRect(0, 0, W, H);
-    drawCast(og, W / 2 + (P.offX || 0) * sP, y0, sP, Object.assign({ sM }, P.opts)); g.clearRect(0, 0, W, H); g.drawImage(oc, 0, 0);
-    if (!P.rim || !P.rim.length) return; tc = tc || new OffscreenCanvas(W, H); const tg = tc.getContext('2d'), ins = 0.075 * sP * 0.55;
-    for (const { dir, col, a = 1, w = 0.06 } of P.rim) { const n = Math.hypot(...dir) || 1, lx = dir[0] / n, ly = dir[1] / n, bw = w * sP;
-      for (const [k0, k1, aa] of [[ins, ins + bw, a], [ins + bw, ins + bw * 3.2, a * 0.22]]) {
-        tg.globalCompositeOperation = 'source-over'; tg.clearRect(0, 0, W, H); tg.drawImage(oc, -lx * k0, -ly * k0);
-        tg.globalCompositeOperation = 'destination-out'; tg.drawImage(oc, -lx * k1, -ly * k1);
-        tg.globalCompositeOperation = 'destination-in'; tg.drawImage(oc, 0, 0);
-        tg.globalCompositeOperation = 'source-in'; tg.fillStyle = col; tg.globalAlpha = aa; tg.fillRect(0, 0, W, H); tg.globalAlpha = 1; g.drawImage(tc, 0, 0); } }
-    if (P.after) P.after(g, W, H, { sP, y0, x0: W / 2 }); };
-  P.card = card(E.scene, KW, KH, P.draw, { pos: [pos[0], floorY + KH / 2 - (KH - soleY / ppm), pos[1]], ppm });
+  const V = view || (() => { const sP0 = sM * ppm; return { w: KW, h: KH, cx: 0, cy: groundY(1.6 * sP0, sP0) / ppm - KH / 2 }; })();
+  const sP = sM * ppm, W0 = V.w * ppm, H0 = V.h * ppm, soleY = H0 / 2 + V.cy * ppm, y0 = soleY - groundY(0, sP), xF = W0 / 2 - V.cx * ppm;
+  P.base = [pos[0], floorY, pos[1]]; P.V = V; let oc, tc, last = '';
+  const paint = (g, W, H) => { oc = oc || new OffscreenCanvas(W, H); const og = oc.getContext('2d'); og.clearRect(0, 0, W, H);
+    drawCast(og, xF + (P.offX || 0) * sP, y0, sP, Object.assign({ sM }, P.opts)); g.clearRect(0, 0, W, H); g.drawImage(oc, 0, 0);
+    if (P.rim && P.rim.length) { tc = tc || new OffscreenCanvas(W, H); const tg = tc.getContext('2d'), ins = 0.075 * sP * 0.55;
+      for (const { dir, col, a = 1, w = 0.06 } of P.rim) { const n = Math.hypot(...dir) || 1, lx = dir[0] / n, ly = dir[1] / n, bw = w * sP;
+        for (const [k0, k1, aa] of [[ins, ins + bw, a], [ins + bw, ins + bw * 3.2, a * 0.22]]) {
+          tg.globalCompositeOperation = 'source-over'; tg.clearRect(0, 0, W, H); tg.drawImage(oc, -lx * k0, -ly * k0);
+          tg.globalCompositeOperation = 'destination-out'; tg.drawImage(oc, -lx * k1, -ly * k1);
+          tg.globalCompositeOperation = 'destination-in'; tg.drawImage(oc, 0, 0);
+          tg.globalCompositeOperation = 'source-in'; tg.fillStyle = col; tg.globalAlpha = aa; tg.fillRect(0, 0, W, H); tg.globalAlpha = 1; g.drawImage(tc, 0, 0); } } }
+    if (P.after) P.after(g, W, H, { sP, y0, x0: xF, ppm }); };
+  P.draw = paint;
+  P.card = card(E.scene, V.w, V.h, paint, { pos: [pos[0] + V.cx, floorY + V.cy, pos[1]], ppm });
   P.card.material.uniforms.uTint.value.setRGB(...(tint ?? L0.tint));
   const shc = shadow ?? L0.shadow;
   P.shadow = shc ? card(E.scene, 1.1 * sM / 0.235, 0.34 * sM / 0.235, (g, W, H) => { g.fillStyle = shc; g.beginPath(); g.ellipse(W / 2, H / 2, W / 2 - 2, H / 2 - 2, 0, 0, 7); g.fill(); },
     { pos: [pos[0], floorY + 0.004, pos[1]], rot: [-Math.PI / 2, 0, 0], ppm: 100 }) : null;
-  P.set = (o = {}) => { Object.assign(P.opts, o); P.card.userData.redraw(P.draw); return P; };
-  P.place = (x, z) => { P.card.position.x = x; P.card.position.z = z; if (P.shadow) { P.shadow.position.x = x; P.shadow.position.z = z; } return P; };
-  P.face = cam => { P.card.rotation.y = Math.atan2(cam.position.x - P.card.position.x, cam.position.z - P.card.position.z); return P; };
+  const sync = () => { const a = P.card.rotation.y; P.card.position.set(P.base[0] + Math.cos(a) * V.cx, P.base[1] + V.cy, P.base[2] - Math.sin(a) * V.cx); if (P.shadow) { P.shadow.position.x = P.base[0]; P.shadow.position.z = P.base[2]; } };
+  /** opts change -> redraw only if something changed (frozen shots stay cheap) */
+  P.set = (o = {}, force) => { Object.assign(P.opts, o); const k = JSON.stringify(P.opts, (kk, v) => kk === 'headOut' ? undefined : typeof v === 'function' ? String(v).length : v) + (P.offX || 0) + (P.key || '');
+    if (force || k !== last) { last = k; P.card.userData.redraw(paint); } return P; };
+  P.place = (x, z) => { P.base[0] = x; P.base[2] = z; sync(); return P; };
+  P.face = cam => { P.card.rotation.y = Math.atan2(cam.position.x - P.base[0], cam.position.z - P.base[2]); sync(); return P; };
+  P.turnTo = a => { P.card.rotation.y = a; sync(); return P; };
   P.show = v => { P.card.visible = v; if (P.shadow) P.shadow.visible = v; return P; };
   /** canvas px -> world */
-  P.toWorld = ([px, py]) => { const v = new THREE.Vector3(px / ppm - KW / 2, KH / 2 - py / ppm, 0); P.card.updateMatrixWorld(); return P.card.localToWorld(v).toArray(); };
+  P.toWorld = ([px, py]) => { const v = new THREE.Vector3(px / ppm - V.w / 2, V.h / 2 - py / ppm, 0); P.card.updateMatrixWorld(); return P.card.localToWorld(v).toArray(); };
   /** the head centre (world) of this character standing straight; dy in head radii */
-  P.head = (dy = 0) => { const h = castHead(KW * ppm / 2, y0, sP, P.opts); return P.toWorld([h.x, h.y + dy * h.r]); };
+  P.head = (dy = 0) => { const h = castHead(xF, y0, sP, P.opts); return P.toWorld([h.x, h.y + dy * h.r]); };
   P.headR = () => castHead(0, y0, sP, P.opts).r / ppm;   // head radius in metres
+  P.probe = (o = {}) => { const g = new OffscreenCanvas(4, 4).getContext('2d'), out = {}; drawCast(g, xF + (P.offX || 0) * sP, y0, sP, Object.assign({ sM }, P.opts, o, { handsOut: out }));
+    const W = p => P.toWorld(p), hands = {}; for (const sd of [1, -1]) if (out[sd]) hands[sd] = { c: W(out[sd].c), w: W(out[sd].w), e: W(out[sd].e), px: out[sd].c };
+    return { hands, head: P.head(), px: { x0: xF, y0, sP } }; };
   return P;
 }
 
