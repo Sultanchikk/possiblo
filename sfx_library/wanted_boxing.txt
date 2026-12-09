@@ -1,0 +1,47 @@
+# Blindfold boxing film (category|query|max)
+arena|boxing arena crowd cheering|3
+arena|stadium crowd roar|2
+arena|crowd gasp|2
+arena|boxing bell ring|2
+arena|camera flash|2
+arena|referee counting|1
+boxing|boxing glove punch|3
+boxing|punching bag hit|3
+boxing|boxing pad hit|2
+boxing|glove leather creak|2
+boxing|skipping rope|2
+boxing|velcro rip|1
+boxing|body fall floor|2
+boxing|swish punch air|2
+coin|coin drop wood floor|3
+coin|coin spinning|2
+coin|coin drop metal|2
+coin|coins pocket|1
+gym|gym ambience|2
+gym|sneaker squeak|2
+gym|broom sweeping|2
+gym|chain creak|2
+gym|old radio static|2
+gym|clock ticking|2
+gym|rope creak|1
+room|room tone quiet|2
+room|hospital heart monitor beep|2
+room|hospital ambience|1
+room|fluorescent hum|1
+room|chalk writing blackboard|2
+room|paper rustle|1
+room|door open creak|1
+room|light switch click|1
+room|penlight click|1
+outdoor|crickets night|2
+outdoor|rain on window|2
+outdoor|city street rain night|2
+outdoor|laundromat dryer|2
+outdoor|distant traffic|1
+outdoor|ambulance siren distant|1
+body|breath in sharp|2
+body|heavy breathing exhausted|1
+body|tongue click|2
+body|laugh group boys|2
+body|footsteps wood floor|2
+body|cane tap|1

@@ -29,6 +29,32 @@ verbs:          # body actions (a verb may take an object: "reach:coin")
   - pocket         # hands in hoodie pocket
   - phone          # hold and look at a phone
   - blink
+  # boxing and the film's verbs (scenes/lib/moves2d.js: act([[t, verb, params]]) -> rig opts; poses in kirito2d_hoodie.js)
+  - guard          # boxing stance, gloves up (opts.glove = colour); crouch 0..1 bends the knees
+  - bounce
+  - jab
+  - right_hand     # the cross: dip, rear hand out, settle; {stay, hold}
+  - hook
+  - counter
+  - slip
+  - duck
+  - roll_under
+  - cover
+  - flinch
+  - tilt_head
+  - listen
+  - breathe_in
+  - shut_eyes
+  - open_eyes
+  - squint
+  - stare
+  - still
+  - film_phone
+  - shine_penlight
+  - point_at_sound
+  - knockdown
+  - fall_flat
+  - get_up
 
 faces:
   eyes: [normal, happy, blink, rage, closed]       # "closed" = blink held
