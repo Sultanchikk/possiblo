@@ -1,3 +1,4 @@
+// opts.fem: softer female face (lashes, lip colour, blush, softer jaw; from c2). opts.softCheeks: no shadow spot on the cheek (c3 guard).
 // Close-up humans for the film (operator, commander, guards): implicit-modelled head + shirt torso + posable arm, cel skin with a
 // violet-shifted shadow and a warm edge, face drawn as a decal (eyes, brows, nose lines, mouth with lip-sync), hair as a clipped shell.
 import * as K from '/core/kit.js'; import * as S from '/scenes/lib/sdf.js'; const { THREE } = K;
@@ -30,7 +31,7 @@ function drawFace(cv, c, E = {}) {
   const line = (pts, w, col = INK) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); };
   const taper = (pts, w) => { for (let i = 0; i < pts.length - 1; i++) { const t = i / (pts.length - 2 || 1); line([pts[i], pts[i + 1]], w * (0.45 + 0.55 * Math.sin(Math.PI * Math.min(1, t * 0.9 + 0.1)))); } };
   for (const s of [-1, 1]) {
-    const cx = s * 0.3, cy = 0.02, w = 0.16, h = 0.085 * (1 - blink) * (1 - 0.25 * tense);
+    const cx = s * 0.3, cy = 0.02, w = 0.16, h = 0.085 * (c.fem ? 1.18 : 1) * (1 - blink) * (1 - 0.25 * tense);
     // eye white (almond), iris, pupil, highlight
     g.save(); g.beginPath(); g.moveTo(cx - w, cy); g.quadraticCurveTo(cx - s * 0.02, cy + h * 2.0, cx + w, cy + 0.01); g.quadraticCurveTo(cx, cy - h * 1.5, cx - w, cy); g.closePath();
     g.fillStyle = '#efe4df'; g.fill(); g.clip();
@@ -38,18 +39,21 @@ function drawFace(cv, c, E = {}) {
     g.fillStyle = '#0b0608'; g.beginPath(); g.arc(ix, iy, 0.038, 0, 7); g.fill(); g.fillStyle = '#ffffff'; g.beginPath(); g.arc(ix + 0.028, iy + 0.028, 0.02, 0, 7); g.fill(); g.beginPath(); g.arc(ix - 0.025, iy - 0.03, 0.008, 0, 7); g.fill();
     g.fillStyle = 'rgba(80,40,60,0.35)'; g.fillRect(cx - w, cy + h * 0.65, 2 * w, 0.2); g.restore();                                     // lid shadow on the eyeball
     taper([[cx - w * 1.05, cy - 0.005], [cx - w * 0.4, cy + h * 1.35], [cx + w * 0.4, cy + h * 1.3], [cx + w * 1.05, cy + 0.015]], 0.035);   // upper lid (thick)
+    if (c.fem && blink < 0.9) { for (let q = 0; q < 4; q++) { const t = 0.45 + q * 0.18; const lx0 = cx + s * w * t, ly0 = cy + h * (1.38 - (t - 0.4) * 1.0); line([[lx0, ly0], [lx0 + s * 0.05, ly0 + 0.045 - q * 0.008]], 0.018); } }
     line([[cx - w * 0.6, cy - h * 0.75], [cx + w * 0.2, cy - h * 0.85], [cx + w * 0.8, cy - h * 0.4]], 0.012);                       // lower lid
     line([[cx - w * 0.75, cy + h * 1.55 + 0.03], [cx + w * 0.6, cy + h * 1.55 + 0.035]], 0.01, 'rgba(43,24,48,0.6)');                  // lid crease
     if (c.age) line([[cx + s * w * 1.1, cy - 0.01], [cx + s * w * 1.35, cy - 0.05]], 0.01, 'rgba(43,24,48,0.5)');                    // crow's foot
     // brow: inner end drops with frown, rises with surprise
     const bi = cy + 0.2 + br * 0.07 - tense * 0.05, bo = cy + 0.23 + br * 0.03;
+    if (c.fem) { taper([[s * 0.13, bi + 0.005], [s * 0.3, bi + 0.065], [s * 0.45, bo + 0.02], [s * 0.55, bo - 0.03]], 0.04); if (tense > 0.2) line([[s * 0.09, cy + 0.17], [s * 0.07, cy + 0.11]], 0.01, 'rgba(43,24,48,0.4)'); continue; }
     g.fillStyle = c.hair === '#8f8a86' ? '#5e5856' : '#22160f'; g.beginPath(); const x0 = s * 0.12, x1 = s * 0.56;
     g.moveTo(x0, bi); g.quadraticCurveTo((x0 + x1) / 2, (bi + bo) / 2 + 0.05, x1, bo - 0.02); g.lineTo(x1, bo - 0.045); g.quadraticCurveTo((x0 + x1) / 2, (bi + bo) / 2 + 0.0, x0, bi - c.brow * 2.4); g.closePath(); g.fill();
     if (tense > 0.2) line([[s * 0.09, cy + 0.17], [s * 0.06, cy + 0.08]], 0.012, 'rgba(43,24,48,0.55)');                             // frown crease
   }
   // painted shadow shapes, violet-shifted, like the cel shading in the design
   g.fillStyle = 'rgba(90,40,80,0.22)';
-  for (const s of [-1, 1]) { g.beginPath(); g.ellipse(s * 0.33, 0.13, 0.2, 0.045, 0, 0, 7); g.fill(); }
+  if (c.fem) { g.fillStyle = 'rgba(210,95,95,0.2)'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(s * 0.4, -0.2, 0.14, 0.08, 0, 0, 7); g.fill(); } g.fillStyle = 'rgba(90,40,80,0.22)'; }
+  else for (const s of [-1, 1]) { g.beginPath(); g.ellipse(s * 0.33, 0.13, 0.2, 0.045, 0, 0, 7); g.fill(); }
     g.beginPath(); g.ellipse(0, -0.66, 0.12, 0.035, 0, 0, 7); g.fill();
   g.fillStyle = 'rgba(160,80,80,0.35)'; g.beginPath(); g.ellipse(0, -0.585, 0.12, 0.03, 0, 0, 7); g.fill();
   // nose: side line + nostril
@@ -65,6 +69,7 @@ function drawFace(cv, c, E = {}) {
   const my = -0.53, mw = 0.17 - open * 0.03;
   if (open > 0.15) { g.fillStyle = '#3a1520'; g.beginPath(); g.moveTo(-mw, my); g.quadraticCurveTo(0, my + 0.02 + open * 0.03, mw, my); g.quadraticCurveTo(0, my - open * 0.16, -mw, my); g.fill();
     if (open > 0.3) { g.fillStyle = '#efe6e0'; g.fillRect(-mw * 0.55, my - 0.012, mw * 1.1, 0.02); } }
+  if (c.fem) { g.fillStyle = 'rgba(150,50,60,0.55)'; g.beginPath(); g.ellipse(0, my - 0.03 - open * 0.05, mw * 0.95, 0.05 + open * 0.05, 0, 0, 7); g.fill(); }
   taper([[-mw - 0.02, my - 0.01 - tense * 0.01], [-mw * 0.3, my + 0.006], [mw * 0.3, my + 0.006], [mw + 0.02, my - 0.01 - tense * 0.01]], 0.026);
   line([[-0.06, my - 0.09 - open * 0.14], [0.06, my - 0.09 - open * 0.14]], 0.012, 'rgba(43,24,48,0.5)');                           // lower lip shadow
   g.restore();
@@ -73,19 +78,21 @@ function drawFace(cv, c, E = {}) {
 function headPrims(c) {
   const P = [], E = (ce, r, k = 0.02, rot) => P.push(S.ellipsoid(ce, r, 'h', k, rot)), C = (a, b, r0, r1, k = 0.02) => P.push(S.cone(a, b, r0, r1, 'h', k));
   E([0, 0.1, -0.012], [0.077, 0.093, 0.098]);                                   // cranium
-  E([0, 0.04, 0.02], [0.055, 0.068, 0.074], 0.03);                             // face mass (narrower)
+  E([0, 0.04, 0.02], c.fem ? [0.052, 0.066, 0.072] : [0.055, 0.068, 0.074], 0.03);   // face mass (narrower)
   E([0, -0.025, 0.04], [0.035, 0.026, 0.042], 0.045);                           // mouth / jaw front
+  if (c.fem) E([0, -0.03, 0.055], [0.02, 0.014, 0.016], 0.03); else
   E([0, -0.037, 0.06], [0.024, 0.017, 0.018], 0.03);                           // chin
   for (const s of [-1, 1]) {
-    E([s * 0.04, 0.052, 0.044], [0.026, 0.019, 0.028], 0.05);                 // cheekbone
-    E([s * 0.045, 0.0, -0.004], [0.016, 0.03, 0.028], 0.045);                    // jaw angle
+    E([s * 0.04, c.fem ? 0.048 : 0.052, 0.044], c.fem ? [0.024, 0.02, 0.026] : [0.026, 0.019, 0.028], 0.05);   // cheekbone
+    if (c.softCheeks) E([s * 0.043, 0.022, 0.03], [0.03, 0.034, 0.034], 0.05);   // opts.softCheeks: fills the hollow under the cheekbone (no toon-shadow spot)
+    E([s * (c.fem ? 0.04 : 0.045), c.fem ? 0.008 : 0.0, -0.004], [0.016, 0.03, 0.028], 0.045);                    // jaw angle
     C([s * 0.043, -0.016, 0.004], [s * 0.017, -0.04, 0.055], 0.014, 0.013, 0.04);  // jawline to the chin
     E([s * 0.078, 0.058, -0.006], [0.01, 0.025, 0.017], 0.008, [0, s * 0.45, 0]);  // ears
     E([s * 0.012, 0.031, 0.088], [0.01, 0.009, 0.009], 0.008);                  // nostril wings
-    E([s * 0.03, 0.074, 0.075], [0.02, 0.009, 0.012], 0.012); }                // brow arch
-  E([0, 0.099, 0.067], [0.05, 0.014, 0.02], 0.02);                              // brow ridge
+    if (!c.fem) E([s * 0.03, 0.074, 0.075], [0.02, 0.009, 0.012], 0.012); }   // brow arch (not on the softer face)
+  E([0, 0.099, 0.067], c.fem ? [0.045, 0.01, 0.014] : [0.05, 0.014, 0.02], 0.02);  // brow ridge
   C([0, 0.084, 0.082], [0, 0.04, 0.1], 0.009, 0.012, 0.012);                    // nose bridge -> tip
-  E([0, 0.036, 0.097], [0.013, 0.012, 0.012], 0.01);                            // nose ball
+  E([0, 0.036, 0.097], c.fem ? [0.011, 0.01, 0.01] : [0.013, 0.012, 0.012], 0.01);  // nose ball
   E([0, 0.003, 0.074], [0.026, 0.011, 0.016], 0.012);                           // lips
   C([0, 0.0, -0.02], [0, -0.1, -0.02], 0.041, 0.054, 0.025);                    // neck (thinner: shadow under the jaw)
   return P;

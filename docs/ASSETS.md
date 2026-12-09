@@ -25,3 +25,11 @@ The owner sets the status to **ready** in this table only when the asset is done
 | Megalodon Biscuit, giant squid | `lib/creatures.js` | `megalodon(scene, {len=18})` → `{root, jaw(open 0..1), swim(t), tail, eye}`, nose along +x, belly down, centre at the origin; `squid(scene, {len=2.4})` → `{root, arms(t, 'trail'\|'spread'\|'curl'), eye}`, mantle along +x. Depends on `lib/c2/body.js` | c4 | **ready in main** |
 | Helix fleet | `lib/fleet.js` | `flagship(scene, opts)` → `{root, slots, deckTop, rail, netZone}` (deck dressing on the hook platform: call after `world(E)`); `speedboat(scene)` → `{root}`; `cage(scene, {pos, yaw})` → `{root, floor}`; `exosuit(scene)` → `{root, J, set, lamp}` (bevelled shell, hoses, vents since v2); guards: `person(scene, 'guard')` (human.js) for close-ups, `guard(scene)` here for wides; extras `net(scene)`, `escort(scene)` | c6 | **ready in main**. A sailing flagship for c7 waits for the user's decision |
 | Adult Kirito | `lib/kirito.js` | `kirito(scene)` | lead | ready |
+
+## Base-lib options added by the lead (2026-12-09, opt-in)
+| Lib | Option | Effect |
+|---|---|---|
+| `lib/ocean.js` | `lod: true` | distant waves fade, foam broken up: no grid at the horizon |
+| `lib/human.js` | `fem: true` | softer female face (from c2's `human_c2.js`) |
+| `lib/human.js` | `softCheeks: true` | no dark shadow spot under the cheekbone |
+| `lib/kirito_face.js` | `E.mouth` 0..1 | talking mouth (c8 design); below 0.08 the stock dash |

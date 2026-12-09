@@ -1,5 +1,6 @@
 // J3 face decal for Kirito's head (canvas). Shared by kirito.js.
 // ---- face canvas (J3 style): white almond eyes, angled brow cut, black pupils, small mouth, white bolt upper-left
+// E: {brow, open (eye openness), lookX, lookY, mouth (0..1 talking mouth, default 0)}
 export function drawFace(c, E = {}) {
   const g = c.getContext('2d'), S = c.width; g.clearRect(0, 0, S, S); g.save(); g.scale(S / 2, -S / 2); g.translate(1, -1);   // coords: -1..1, y up = sphere xy
   const brow = E.brow ?? 0.32, open = E.open ?? 1, lx = E.lookX ?? 0, ly = E.lookY ?? 0, W = '#f6f1f8';
@@ -18,6 +19,12 @@ export function drawFace(c, E = {}) {
     if (brow > 0.05) { g.strokeStyle = W; g.lineWidth = 0.045; g.lineCap = 'round'; g.beginPath();
       g.moveTo(cx + inner * w * 1.1, yIn + 0.075); g.lineTo(cx - inner * w * 1.1, yOut + 0.075); g.stroke(); }
   }
-  g.fillStyle = W; g.beginPath(); g.roundRect ? g.roundRect(-0.1, -0.4, 0.2, 0.05, 0.025) : g.rect(-0.1, -0.4, 0.2, 0.05); g.fill();
+  const a = Math.max(0, Math.min(1, E.mouth ?? 0));                                  // E.mouth 0..1: talking mouth (design from c8, user-approved); 0 = the stock dash
+  const rr = (x, y, ww, hh, r) => { g.beginPath(); g.roundRect ? g.roundRect(x, y, ww, hh, r) : g.rect(x, y, ww, hh); };
+  if (a < 0.08) { g.fillStyle = W; rr(-0.1, -0.4, 0.2, 0.05, 0.025); g.fill(); }
+  else { const w = 0.09 + 0.025 * a, h = 0.035 + 0.11 * a, cy = -0.375 - h * 0.35, t = 0.022;     // opens mostly downward, a little wider
+    g.fillStyle = W; rr(-w, cy - h / 2, 2 * w, h, Math.min(w, h / 2)); g.fill();
+    g.fillStyle = '#3a1020'; rr(-w + t, cy - h / 2 + t, 2 * (w - t), Math.max(0.004, h - 2 * t), Math.min(w - t, (h - 2 * t) / 2)); g.fill();
+    if (a > 0.5) { g.fillStyle = '#7a2a3a'; g.beginPath(); g.ellipse(0, cy - h / 2 + t + (h - 2 * t) * 0.22, (w - t) * 0.6, (h - 2 * t) * 0.22, 0, 0, 7); g.fill(); } }   // tongue hint
   g.restore();
 }
