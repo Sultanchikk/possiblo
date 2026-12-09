@@ -280,7 +280,7 @@ function drawFigure(g, x, y, s, opts = {}) {
     for (const fy of [0.27, 0.34]) { g.beginPath(); g.moveTo(-i * 0.08 * hs, fy * hs); g.quadraticCurveTo(0, (fy + 0.03) * hs, i * 0.08 * hs, fy * hs); out(IL * 0.9, 'rgba(10,6,20,0.8)'); }
     g.save(); g.translate(i * 0.07 * hs, 0.12 * hs); g.rotate(-i * 0.25); g.beginPath(); g.ellipse(0, 0.06 * hs, 0.055 * hs, 0.12 * hs, 0, 0, 7); sk(); g.restore();   // thumb
     g.beginPath(); g.moveTo(side * 0.08 * hs, 0.05 * hs); g.lineTo(side * 0.1 * hs, 0.22 * hs); out(IL * 1.2, 'rgba(170,150,230,0.45)'); };       // edge highlight
-  const drawArm = sd => { const A = armGeoB(sd); if (opts.handOver) A.hand = opts.handOver[sd] || A.hand; const _u = 0, S = A.S, E = A.E, W = A.W, up = 0.215, lo = A.hand === 'pocket' ? 0.165 : 0.185;
+  const drawArm = sd => { const A = armGeoB(sd); if (opts.handOver) A.hand = opts.handOver[sd] || A.hand; if (opts.glove && (A.hand === 'relax' || A.hand === 'fist' || A.hand === 'open')) A.hand = 'glove'; const _u = 0, S = A.S, E = A.E, W = A.W, up = 0.215, lo = A.hand === 'pocket' ? 0.165 : 0.185;
     const tp = [[S[0], S[1], up + 0.02], [(S[0] + E[0]) / 2, (S[1] + E[1]) / 2, up + 0.01], [E[0], E[1], up - 0.02], [(E[0] + W[0]) / 2, (E[1] + W[1]) / 2, lo + 0.02], [W[0], W[1], lo - 0.02]];
     MAP = XS; const fill = A.far ? COL.hS : sd > 0 ? grad(sd * sw, 1.5, sd * (sw + 0.3), 1.5, [[0, COL.h], [1, COL.hS]]) : grad(sd * (sw + 0.3), 1.5, sd * sw, 1.5, [[0, COL.hL], [1, COL.h]]);
     const slv = CS.sleeve || 'long';
