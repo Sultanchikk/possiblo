@@ -55,6 +55,30 @@ verbs:          # body actions (a verb may take an object: "reach:coin")
   - knockdown
   - fall_flat
   - get_up
+  - sweep          # with props2d.broom()
+  - skip_rope      # with props2d.rope(); phase drives the loop
+  - hold_pads
+  - hit_bag
+  - wind_wrap_hand
+  - tie_wrap
+  - untie_wrap
+  - drop_coin
+  - tap_palm
+  - hold_envelope  # with props2d.envelope()
+  - pocket_coin
+  - throw_powder
+  - cry            # kneeling, hands over the eyes ({kneel: false} standing)
+  - kneel
+  - laugh
+  - smile
+  - nod
+  - run_away       # gait 'run'
+  - walk_cane      # with props2d.cane()
+  - sit_stool
+  - lie_in_bed
+  - pull_blanket
+  - stop_coin_foot
+  - drag_chair
   # top views (scenes/lib/topview2d.js drawTop): relaxed, guard, jab, cross, hook, walk, sweep, skip, lie, lie_down — for shots looking down more than 45° (docs/STYLE.md)
 
 faces:
@@ -62,10 +86,24 @@ faces:
   brows: [level, frown, raised, sad]
   mouths: [none, dash, smile, smirk, frown, grim, o, shout, snarl, teeth, zigzag]
   speech: [mm, eh, ah, o, oo]                       # lip-sync visemes, driven by tools/lips.py, not written per shot
+  specials: [wrap, bandaged, tears]                 # any character, after the three face words (scenes/lib/cast2d.js faceSpecials): black blindfold wrap, eye bandages, tears
 
 characters:      # drawn and rigged
   - kirito         # hero, purple hoodie (approved design, do not change)
   - passer         # generic background people (scenes/lib/people.js)
+  # film cast on the same rig: scenes/lib/cast2d.js drawCast(g, x, y, s, {who, age, outfit, face, ...rig opts}); design sheets scenes/sheet_cast_<who>.js
+  - dex            # rival; sharp swept-back quiff, broader build; accent red. outfits: fight (bare chest, red trunks, red gloves), street (red track jacket), gym (black tank, red gloves). age 13 or 18
+  - nana           # tiny grandmother (76-81); grey perm + bun, round gold glasses on a cord; accent teal cardigan over a white blouse. opts: hearingAids (ch. 1, 9+), wristWrap (ch. 10+)
+  - referee        # pale-blue short-sleeve shirt, black bow tie, black trousers; bald dome, grey horseshoe hair, grey moustache. opts.fingers: count (number = right hand, or [left, right])
+  - crowd          # the arena mass: scenes/lib/crowd2d.js drawCrowd(g, W, H, {t, mode: cheer|frozen|shock|stand|seated, rows, near, phones, flashes, light}) or crowdCard(scene, w, h, opts).update(t)
+  # top views for true overhead shots (STYLE: cards never seen edge-on): scenes/lib/cast_top.js drawCastTop(g, x, y, s, {who, pose: stand|guard|punch|walk|lie_back|lie_front, rot}); sheet_cast_top.js
+  - doctor         # long white coat to the knee, stethoscope, shirt and tie, side-parted hair, rectangular glasses; outfit surgery: green scrubs, cap, mask
+  - old_boxer      # Nana's four old members, opts.n 1..4: 1 mustard sweater + navy cap; 2 white vest, bald, white beard; 3 maroon tracksuit, white headband; 4 olive cardigan + tweed flat cap
+  - cornerman      # Dex's cornerman: black polo with a red stripe, red towel over the shoulder, backward black cap
+  - dex_father     # the landlord: long camel overcoat, dark suit, red tie, slicked salt-and-pepper hair, a phone always in one hand (opts.phoneHand: false to drop it)
+  - dex_friend     # opts.n 1..2: 1 lime windbreaker + navy cap; 2 mustard t-shirt, curly hair. age 13 or older
+  - sparring_partner  # 20, the city gym: royal-blue headgear and gloves, grey tank, black shorts; outfit street: blue jacket, buzz cut
+  - fan            # one crowd member as a full figure for ringside rows: drawCast(..., {who: 'fan', seed}); t-shirts, seeded clothes and hair; never purple, red or teal
 
 sets:            # built and lit
   - street_bluehour   # European street at blue hour, café, bikes (scenes/lib/set_bluehour.js)
