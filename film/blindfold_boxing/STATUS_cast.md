@@ -40,7 +40,7 @@ Moving hand props: `opts.over = props2d.broom() / rope() / cane() / envelope()` 
 
 ## Props (`lib/cast_props.js`, sheet `sheet_cast_props.js`)
 `drawProp(g, name, x, y, s, o)`: coin (face / tilt / edge), wrap (strip / roll / knot), rope_handle + `skipRope(g, handA, handB, phase, s)` with `skipRopeFront(phase)` for layering, belt, radio, cane, broom, envelope (`open`), penlight (`on`), clipboard (`form`: 20/40 CLEARED), rosin_box (`dust`), powder_packet (`pour`), mouthguard, bandage_roll, earbud, pad.
-In a hand: `drawCast(..., { hold: { R: 'coin', L: ['envelope', { open: true, at: [0, 0.48], scale: 1 }] } })` — drawn upright on screen, under the fingers. Focus pads: `pads: true` (or 'L' / 'R'). Kirito's boxing gloves: `{ who: 'kirito', gloves: true }` (purple #7748cc, his accent — **waiting for the user's OK**); `wristWrap` for a black band.
+In a hand: `drawCast(..., { hold: { R: 'coin', L: ['envelope', { open: true, at: [0, 0.48], scale: 1 }] } })` — drawn upright on screen, under the fingers. Focus pads: `pads: true` (or 'L' / 'R'). Kirito's boxing gloves: `{ who: 'kirito', gloves: true }` (purple #7748cc, his accent — approved by the user); `wristWrap` for a black band.
 Set pieces (heavy bag, stool, bell, eye chart, line cart, sign) belong to bx-sets.
 
 ## Notes for chunk sessions
