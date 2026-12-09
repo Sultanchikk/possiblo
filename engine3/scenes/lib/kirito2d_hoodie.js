@@ -26,7 +26,8 @@ export const strideLen = (sM, opts = {}) => 4.5 * sM * (opts.kid ? 0.66 / 0.95 :
 export function drawKiritoHoodie(g, x, y, s, opts = {}) {
   if (!opts.bodyRot) return drawFigure(g, x, y, s, opts);
   const dir = (opts.turn || 0) >= 0 ? 1 : -1, [px, py] = plankPivot(x, y, s, opts, dir);
-  g.save(); g.translate(px, py); g.rotate(opts.bodyRot * dir); g.translate(-px, -py); drawFigure(g, x, y, s, opts); g.restore();
+  const lift = opts.bodyRot < 0 ? 0.95 * Math.min(1, -opts.bodyRot / 1.5) ** 2 : 0;   // falling backward: the back lands on the floor, not through it
+  g.save(); g.translate(px, py - lift * s); g.rotate(opts.bodyRot * dir); g.translate(-px, -py); drawFigure(g, x, y, s, opts); g.restore();
 }
 const BOX = new Set(['guard', 'jab', 'cross', 'hook', 'cover']);
 const BOXLEAN = { guard: 0.07, jab: 0.12, cross: 0.2, hook: 0.1, cover: 0.1 };
@@ -201,6 +202,8 @@ function drawFigure(g, x, y, s, opts = {}) {
     jab:     sd => sd === LEAD ? ({ e: [sd * (sw - 0.1), 1.64], fe: 0.86, w: [sd * 0.16, 1.5], f: 1.62, hand: GL }) : ARM.guard(sd),
     cross:   sd => sd === LEAD ? ({ e: [sd * (sw - 0.05), 2.2], fe: 0.3, w: [sd * 0.34, 1.42], f: 0.5, hand: GL }) : ({ e: [sd * (sw - 0.2), 1.64], fe: 0.88, w: [sd * 0.04, 1.48], f: 1.68, hand: GL }),
     hook:    sd => sd === LEAD ? ({ e: [sd * (sw + 0.38), 1.56], fe: 0.62, w: [sd * 0.06, 1.44], f: 1.12, hand: GL }) : ARM.guard(sd),
+    film:    sd => sd === (T === 0 ? 1 : -dir) ? ({ e: [sd * (sw + 0.1), 1.95], fe: 0.5, w: [sd * 0.25, 0.95], f: 1.15, hand: 'phone' }) : ARM.relaxed(sd),   // phone held up at eye level, filming
+    penlight: sd => sd === (T === 0 ? 1 : -dir) ? ({ e: [sd * (sw + 0.1), 2.0], fe: 0.5, w: [sd * (sw - 0.1), 1.6], f: 1.3, hand: 'penlight' }) : ARM.relaxed(sd),
     cover:   sd => ({ e: [sd * (sw - 0.12), 2.0], fe: 0.45, w: [sd * 0.46, 0.92], f: 0.56, hand: GL }),
     wave:    sd => sd > 0 ? ({ e: [sd * (sw + 0.7), 1.8], w: [sd * (sw + 0.92), 0.72], hand: 'open' }) : ARM.relaxed(sd),
   };
@@ -229,6 +232,9 @@ function drawFigure(g, x, y, s, opts = {}) {
     return { S: lerpP(A.S, B.S, mix), E: lerpP(A.E, B.E, mix), W: lerpP(A.W, B.W, mix), hand: mix < 0.5 ? A.hand : B.hand, far: A.far }; };
   const hand = (hs, side, kind, far) => { // local frame: +y out of the cuff; hs = local scale
     const skin = far ? COL.skinS : COL.skin, sk = () => { g.fillStyle = skin; g.fill(); out(OL * 0.85); };
+    if (kind === 'penlight') { g.beginPath(); g.roundRect(-0.045 * hs, 0.05 * hs, 0.09 * hs, 0.62 * hs, 0.03 * hs); g.fillStyle = '#c9ccd6'; g.fill(); out(OL * 0.6);
+      g.fillStyle = '#fffbe8'; g.beginPath(); g.arc(0, 0.68 * hs, 0.05 * hs, 0, 7); g.fill();
+      g.beginPath(); g.roundRect(-0.15 * hs, 0.1 * hs, 0.3 * hs, 0.26 * hs, 0.1 * hs); g.fillStyle = far ? COL.skinS : COL.skin; g.fill(); out(OL * 0.85); return; }
     if (kind === 'glove') { drawGlove2d(g, hs, side, far, opts.glove, out, OL); return; }
     if (kind === 'phone') { g.save(); g.translate(0, 0.5 * hs); g.rotate(Math.PI / 2 * -side * 0.0); g.beginPath(); g.roundRect(-0.17 * hs, -0.3 * hs, 0.34 * hs, 0.6 * hs, 0.05 * hs); g.fillStyle = '#1b1b22'; g.fill(); out(OL * 0.7);
       g.beginPath(); g.roundRect(-0.13 * hs, -0.25 * hs, 0.26 * hs, 0.5 * hs, 0.03 * hs); g.fillStyle = '#bfe6ff'; g.fill(); g.fillStyle = 'rgba(80,140,220,0.6)'; g.fillRect(-0.1 * hs, -0.2 * hs, 0.2 * hs, 0.06 * hs); g.fillRect(-0.1 * hs, -0.08 * hs, 0.14 * hs, 0.04 * hs); g.restore(); }
