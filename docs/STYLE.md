@@ -22,6 +22,7 @@ Same stick-figure rig with other clothes and faces (`people.js`, passers-by in `
 - **Big moment = 3 beats:** anticipation (6–10 frames of stillness, sound drops), impact (white flash, ring), aftermath (slow motion, then snap back).
 - **Something small always moves:** dust, steam, a blink, breathing.
 - **Light:** state it per set. Characters get a crisp rim light from the main source (`docs/ANIMATION_STYLE.md` §7).
+- **Crisp, not milky (user, 2026-12-09):** keep true blacks (`lift: '#000000'`), no haze wash over the subject, bloom only on the hottest points (`bloomWide` ≤ 0.1), light beams faint, grain ≤ 0.02, depth of field only on the background. The `LOOKS` presets in `core/engine.js` lift the blacks: override them like `scenes/hero_one_inch.js` does.
 - **Explanations happen inside the shot:** chalk lines, rings, pop text, diegetic counters and signs. Never separate infographic screens.
 
 ## Hero moments (the anime / feature-film trick from the reference)
