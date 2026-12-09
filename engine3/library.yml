@@ -84,7 +84,24 @@ sets:            # built and lit
   - street_bluehour   # European street at blue hour, café, bikes (scenes/lib/set_bluehour.js)
   - kitchen           # scenes/study_kitchen.js
 
-props: [bike]
+props:          # hand props: scenes/lib/props2d.js drawProp(g, name, x, y, s, o); in a hand: drawCast(..., {hold: {R: 'coin', L: ['envelope', {open: true}]}}); sheet_cast_props.js
+  - bike
+  - coin           # the old worn coin; o.view face|tilt|edge, o.spin, o.glint
+  - wrap           # the black hand wrap used as a blindfold; o.form strip|roll|knot, o.len, o.sway
+  - rope_handle    # skip-rope handle; the rope: skipRope(g, handA, handB, phase, s), skipRopeFront(phase) for layering
+  - belt           # the title belt, gold plate on black leather
+  - radio          # Nana's old wooden radio; o.on, o.tune
+  - cane           # dark wood crook cane
+  - broom          # Kirito sweeps the gym (c02)
+  - envelope       # the landlord's letter; o.open shows the letter
+  - penlight       # the doctor's; o.on throws a light cone
+  - clipboard      # the doctor's eye sketch; o.form: the 20/40 CLEARED fight clearance
+  - rosin_box      # o.dust
+  - powder_packet  # line-marking lime; o.pour
+  - mouthguard     # Kirito's, lilac
+  - bandage_roll   # gauze; o.len trailing tail
+  - earbud         # white bud + cable
+  - pad            # focus pad; on both hands: drawCast(..., {pads: true}); Kirito's own boxing gloves: {who: 'kirito', gloves: true}
 
 sizes: [extreme_wide, wide, medium, close, extreme_close, insert]
 cameras: [static, push_in, pull_out, pan, track, tilt, crane, orbit, handheld, snap_zoom]

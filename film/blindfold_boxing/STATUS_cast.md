@@ -7,9 +7,9 @@ Design sheet per character: `node run.mjs sheet_cast_<who> out/sheet_<who> --fra
 ## Chunk readiness (characters and props this chunk needs)
 | Chunk | Needs | State |
 |---|---|---|
-| c01 | dex, nana, referee, crowd, doctor | **ready** (+ top views for the overhead shots) |
-| c02–c09 | + old_boxer ×4, cornerman, dex_father, dex_friend ×2, sparring_partner | **ready** (props: next) |
-| c10–c13 | nobody new | **ready** |
+| c01 | dex, nana, referee, crowd, doctor; coin, mouthguard, Kirito's gloves | **ready** (+ top views for the overhead shots) |
+| c02–c09 | + old_boxer ×4, cornerman, dex_father, dex_friend ×2, sparring_partner + broom, wrap, radio, envelope, penlight, clipboard, rope, pads, bandage, earbud, powder | **ready** |
+| c10–c13 | nobody new; clearance form, rosin, belt | **ready** |
 
 ## Characters
 | who | silhouette + accent | outfits | ages | state |
@@ -25,6 +25,11 @@ Design sheet per character: `node run.mjs sheet_cast_<who> out/sheet_<who> --fra
 | dex_friend n1–2 | 1 cap + LIME windbreaker; 2 curly hair + MUSTARD tee | street | 13, older | done |
 | sparring_partner | padded headgear; ROYAL BLUE headgear and gloves | spar, street | 20 | done |
 | crowd | a dark mass of stick fans, phones up, flashes; palette avoids the hero accents | `lib/crowd2d.js` modes cheer, frozen, shock, stand, seated; `fan` = one fan as a full figure | — | done |
+
+## Props (`lib/props2d.js`, sheet `sheet_cast_props.js`)
+`drawProp(g, name, x, y, s, o)`: coin (face / tilt / edge), wrap (strip / roll / knot), rope_handle + `skipRope(g, handA, handB, phase, s)` with `skipRopeFront(phase)` for layering, belt, radio, cane, broom, envelope (`open`), penlight (`on`), clipboard (`form`: 20/40 CLEARED), rosin_box (`dust`), powder_packet (`pour`), mouthguard, bandage_roll, earbud, pad.
+In a hand: `drawCast(..., { hold: { R: 'coin', L: ['envelope', { open: true, at: [0, 0.48], scale: 1 }] } })` — drawn upright on screen, under the fingers. Focus pads: `pads: true` (or 'L' / 'R'). Kirito's boxing gloves: `{ who: 'kirito', gloves: true }` (purple #7748cc, his accent — **waiting for the user's OK**); `wristWrap` for a black band.
+Set pieces (heavy bag, stool, bell, eye chart, line cart, sign) belong to bx-sets.
 
 ## Notes for chunk sessions
 - **Overhead shots** (c01_s020, c11_s014, c11_s015, c12_s023, c12_s026f–g, c12_s029–031): never tilt the camera over standing cards past 45° (docs/STYLE.md). For a true top-down view draw the characters with `lib/cast_top.js` `drawCastTop` on the floor art (lying: `lie_back`, `lie_front`; standing tiny in `arena_wide`: `stand`, `guard`, `punch`, `walk`).

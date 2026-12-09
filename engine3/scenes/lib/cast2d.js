@@ -10,6 +10,7 @@
 //   groundY(y, s) = the sole line of a standard adult drawn at (y, s): use it to stand characters of any age on one floor.
 //   CAST[who] = { name, accent, height, outfits, ... } for scenes and QA.
 import { drawKiritoHoodie } from '/scenes/lib/kirito2d_hoodie.js'; import { FACES } from '/scenes/lib/kirito2d.js';
+import { PROPS } from '/scenes/lib/props2d.js';
 
 // ---------------------------------------------------------------- colour helpers
 const hx2 = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
@@ -429,6 +430,24 @@ export const CAST = {
     head: H => { if (!H.opts || H.opts.outfit !== 'street') headgear(_g, H, '#2a55d0'); else hairShape(_g, H, { col: '#16101c', hairY: 0.68, k: 1, front: [[1.3, 0.97], [0.6, 1.08], [0, 1.1], [-0.6, 1.08], [-1.3, 0.97]], side: [[1.0, 0.97], [0.4, 1.08], [-0.4, 1.1], [-1.2, 1.06], [-2.0, 0.96]] }); } },
 };
 
+
+// ---------------------------------------------------------------- hand extras for every character (Kirito included):
+// opts.hold = { R: 'coin', L: ['envelope', {open: true}] } draws a props2d prop in that hand, upright on screen, under the fingers;
+// opts.pads = true (or 'L'/'R') puts a focus pad on the hands, face toward the camera (hold_pads; the cornerman, Nana).
+// Kirito: opts.gloves = true gives him boxing gloves in his own purple (the fight, sparring); opts.wristWrap = 'L'|'R'|true a black band.
+export const KIRITO_GLOVE = '#7748cc';
+function handExtras(c, opts) { if (!opts.hold && !opts.pads) return false; const prev = c.hand;
+  c.hand = (g, hs, side, kind, far, A) => { const k = side < 0 ? 'L' : 'R', pad = opts.pads === true || opts.pads === k, it = opts.hold && opts.hold[k];
+    if (pad) { g.save(); g.rotate(-(A.ang || 0)); PROPS.pad(g, 0, 0.42 * hs, A.s * 0.95, { rot: -side * 0.15 }); g.restore(); return true; }
+    if (!it) return prev ? prev(g, hs, side, kind, far, A) : false;
+    const [name, po] = Array.isArray(it) ? it : [it, {}], at = po.at || [0, 0.48];
+    g.save(); g.rotate(-(A.ang || 0)); PROPS[name](g, at[0] * hs * side, at[1] * hs, A.s * (po.scale || 1), po); g.restore();
+    if (prev && prev(g, hs, side, kind, far, A)) return true;
+    if (po.over) { g.save(); g.rotate(-(A.ang || 0)); PROPS[name](g, at[0] * hs * side, at[1] * hs, A.s * (po.scale || 1), po); g.restore(); return true; }
+    return false; };
+  return true; }
+function wristBand(g, hs, k, w) { if (w !== true && w !== k) return; g.save(); g.fillStyle = '#0c0b10'; g.beginPath(); g.roundRect(-0.2 * hs, -0.2 * hs, 0.4 * hs, 0.17 * hs, 0.04 * hs); g.fill(); g.strokeStyle = 'rgba(120,120,140,0.5)'; g.lineWidth = hs * 0.012; g.stroke(); g.restore(); }
+
 // sleeve stripes and other per-arm extras are drawn by the hand hook (it runs in the arm's frame)
 function makeCostume(spec, out, F, tags, opts) {
   const c = Object.assign({}, out.costume || {});
@@ -484,9 +503,13 @@ export function drawCast(g, x, y, s, opts = {}) {
   const { F, tags } = parseFace(opts.face, spec.face || {});
   const o = Object.assign({}, spec.base || {}, O, opts, { kid: R.kid, bodyK: R.bodyK, headK: R.headK, face: undefined, faceOver: Object.assign(F, opts.faceOver || {}) });
   if (O.bottom && !opts.bottom) o.bottom = O.bottom;
-  if (who === 'kirito') { if (!o.bottom) o.bottom = 'pants'; if (tags.length) o.costume = { head: (gg, H) => faceSpecials(gg, H, tags) }; return drawKiritoHoodie(g, x, y2, s2, o); }
+  if (who === 'kirito') { if (!o.bottom) o.bottom = 'pants'; const c = {}; if (tags.length) c.head = (gg, H) => faceSpecials(gg, H, tags);
+    if (opts.gloves) c.hand = (gg, hs, side, kind, far) => { drawGloveHand(gg, hs, side, far, KIRITO_GLOVE); return true; };
+    if (opts.wristWrap) { const prev = c.hand; c.hand = (gg, hs, side, kind, far, A) => { if (!opts.gloves) wristBand(gg, hs, side < 0 ? 'L' : 'R', opts.wristWrap); return prev ? prev(gg, hs, side, kind, far, A) : false; }; }
+    if (handExtras(c, opts) || Object.keys(c).length) o.costume = c; return drawKiritoHoodie(g, x, y2, s2, o); }
   o.costume = makeCostume(spec, O, F, tags, opts);
   if (O.costume && O.costume.sleeveStripe) { const prev = o.costume.hand; o.costume.hand = (gg, hs, side, kind, far, A) => { stripeCuff(gg, hs, side, far); return prev ? prev(gg, hs, side, kind, far, A) : false; }; }
+  handExtras(o.costume, opts);
   return drawKiritoHoodie(g, x, y2, s2, o);
 }
 // the track jacket's two white cuff stripes (in the hand frame, just above the cuff)
@@ -495,7 +518,7 @@ function stripeCuff(g, hs, side, far) { g.save(); g.fillStyle = far ? '#b8b2bc' 
 /** the clothes colours drawCast would use for opts (for top-view drawings and props): {top, topS, bottom, shoe, glove|null, shorts|null} */
 export function castColors(opts = {}) {
   const who = opts.who || 'kirito', spec = CAST[who], outfit = opts.outfit || spec.outfits[0];
-  if (who === 'kirito') return { top: '#7748cc', topS: '#5532a0', bottom: '#363b52', shoe: '#f1edf6', glove: opts.gloves ? '#7748cc' : null, shorts: null };
+  if (who === 'kirito') return { top: '#7748cc', topS: '#5532a0', bottom: '#363b52', shoe: '#f1edf6', glove: opts.gloves ? KIRITO_GLOVE : null, shorts: null };
   const dyn = spec.dyn ? spec.dyn(opts) : null, O = (spec.outfit && spec.outfit[outfit]) || {}, c = (dyn && dyn.col) || O.col || cloth('#5a5a66');
   const cs = O.costume || {}, bare = cs.sleeve === 'none' && cs.hem === false;
   return { top: bare ? '#2f2643' : c.h, topS: bare ? '#1d1729' : c.hS, bottom: (O.bottom || spec.base?.bottom) === 'shorts' ? c.sh || c.pants : c.pants, shoe: c.shoe || '#eeeaf2', glove: cs.gloves ? (cs.gloveCol || spec.accent) : null, shorts: (O.bottom === 'shorts') ? c.sh : null, bare };
