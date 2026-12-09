@@ -13,6 +13,7 @@ elif [ "$(uname)" = "Darwin" ]; then
   command -v brew >/dev/null && brew install ffmpeg node python || echo "install ffmpeg, node>=18, python3 manually"
 fi
 python3 -m pip install --quiet numpy scipy opencv-python-headless certifi 2>/dev/null || python3 -m pip install --quiet --break-system-packages numpy scipy opencv-python-headless certifi
+python3 -m pip install --quiet faster-whisper 2>/dev/null || python3 -m pip install --quiet --break-system-packages faster-whisper || echo "faster-whisper not installed: tools/voice_check.py will not run"
 cd engine3
 npm ci --silent || npm install --silent
 npx playwright install --with-deps chromium 2>/dev/null || npx playwright install chromium

@@ -1,0 +1,922 @@
+- id: c02_s001
+  kind: action
+  lines:
+  - Five years earlier.
+  src: 'establishing shot, five years earlier, a summer evening. A narrow brick building; a laundromat glows on the ground floor; a hand-painted
+    sign upstairs says "NANA''S BOXING". Steam drifts from a vent. SFX: dryers thumping, distant traffic.'
+  dur: 2.1
+  set: gym_exterior
+  size: wide
+  camera: tilt
+  light: warm laundromat glow on the pavement, cool evening sky, steam lit orange from below
+  cast:
+  - who: passer
+    n: 2
+    do:
+    - walk
+    face: normal, level, dash
+  fx: []
+  text: FIVE YEARS EARLIER
+  sfx:
+  - dryers_thump
+  - distant_traffic
+  - vent_hiss
+  music: flashback_warm_theme
+  note: tilt up from the glowing laundromat window to the hand-painted NANA'S BOXING sign; one passer carries a laundry bag in
+  dur_plan: 3.0
+  t0: 0.0
+  audio:
+  - file: n02.mp3
+    start: 0.0
+    end: 1.2
+    at: 0.0
+- id: c02_s003
+  kind: narrator
+  lines:
+  - You are thirteen, and you sweep a boxing gym above a laundromat.
+  dur: 3.18
+  set: gym_exterior
+  size: medium
+  camera: crane
+  light: warm laundromat glow below, a warm bulb in the upstairs window
+  cast:
+  - who: kirito
+    age: 13
+    do:
+    - sweep
+    face: normal, level, dash
+  - who: passer
+    do:
+    - walk
+    face: normal, level, dash
+  fx: []
+  text: null
+  sfx:
+  - dryers_thump
+  - broom_swish
+  music: flashback_warm_theme
+  note: crane up past the dryers in the laundromat window to the gym window above, where 13-year-old Kirito sweeps; both floors in one frame
+  dur_plan: 5.4
+  t0: 2.1
+  audio:
+  - file: n02.mp3
+    start: 1.52
+    end: 5.2
+    at: -0.7
+- id: c02_s004
+  kind: narrator
+  lines:
+  - The gym is your grandmother's.
+  - It has six members, and four of them are over seventy.
+  - The fifth is you, with a broom.
+  dur: 7.2
+  set: gym_nana
+  size: medium
+  camera: static
+  light: evening warm bulbs, Nana's back against the warm window
+  cast:
+  - who: nana
+    do:
+    - sit_stool
+    - wind_wrap_hand
+    face: normal, level, dash
+  - who: kirito
+    age: 13
+    do:
+    - sweep
+    face: normal, level, dash
+  - who: old_boxer
+    n: 4
+    do:
+    - bounce
+    - guard
+    face: normal, level, smile
+  fx:
+  - pop_text
+  text: null
+  sfx:
+  - radio_commentator_low
+  - broom_swish
+  - shuffle_feet
+  music: flashback_warm_theme
+  note: 'Nana from behind on a stool by the ring, rolling old hand wraps; Kirito sweeping soft in the background. Dusty framed photo on the wall,
+    unremarked. | then (c02_s005, medium, pan): pan along four old men warming up very slowly; a small pop_text number 1, 2, 3, 4 above each as
+    the pan reaches him | then (c02_s006, medium, pan): the pan continues off the old men and lands on Kirito; pop_text 5 above him'
+  dur_plan: 10.8
+  t0: 5.28
+  merged:
+  - c02_s005
+  - c02_s006
+  audio:
+  - file: n02.mp3
+    start: 5.6
+    end: 7.16
+    at: 0.0
+  - file: n02.mp3
+    start: 7.36
+    end: 10.4
+    at: 1.76
+  - file: n02.mp3
+    start: 10.48
+    end: 12.48
+    at: 5.0
+- id: c02_s007
+  kind: action
+  lines: []
+  src: 'inside the gym, top-down. Kirito with a broom; four old men skipping rope very slowly; a radio on the windowsill. SFX: rope taps, a radio
+    commentator.'
+  dur: 1.4
+  set: gym_nana
+  size: wide
+  camera: static
+  light: evening warm bulbs, pools of light on the floor
+  cast:
+  - who: kirito
+    age: 13
+    do:
+    - sweep
+    face: normal, level, dash
+  - who: old_boxer
+    n: 4
+    do:
+    - skip_rope
+    face: normal, level, smile
+  fx: []
+  text: null
+  sfx:
+  - rope_taps_slow
+  - radio_commentator
+  music: flashback_warm_theme
+  note: top-down; radio on the windowsill visible at frame edge
+  dur_plan: 2.0
+  t0: 12.48
+- id: c02_s008
+  kind: narrator
+  lines:
+  - The sixth is the landlord's son.
+  dur: 1.5
+  set: gym_nana
+  size: wide
+  camera: static
+  light: evening warm bulbs, cooler corridor light spilling through the opening door
+  cast:
+  - who: dex
+    age: 13
+    do:
+    - walk
+    face: normal, level, smirk
+  - who: dex_father
+    do:
+    - walk
+    - phone
+    face: normal, level, dash
+  - who: old_boxer
+    n: 4
+    do:
+    - skip_rope
+    - stop
+    face: normal, raised, dash
+  fx:
+  - pop_text
+  text: null
+  sfx:
+  - door_open
+  - rope_taps_slow
+  music: flashback_warm_theme
+  note: the door swings open; Dex walks in with a brand-new kit bag, his father behind him on the phone; pop_text 6 over Dex; the old men stop
+    skipping
+  dur_plan: 2.9
+  t0: 13.88
+  audio:
+  - file: n02.mp3
+    start: 12.88
+    end: 14.8
+    at: -1.4
+- id: c02_s009
+  kind: action
+  lines:
+  - Dex.
+  src: 'Dex, thirteen, in brand-new gloves, hits the heavy bag while his father films him on a phone. SFX: thuds, a phone camera beep.'
+  dur: 1.4
+  set: gym_nana
+  size: medium
+  camera: static
+  light: evening warm bulbs, phone screen light on the father's face
+  cast:
+  - who: dex
+    age: 13
+    do:
+    - hit_bag
+    face: normal, frown, grim
+  - who: dex_father
+    do:
+    - film_phone
+    face: normal, level, smile
+  fx: []
+  text: null
+  sfx:
+  - bag_thud
+  - phone_camera_beep
+  music: flashback_warm_theme
+  note: level camera on Dex (bible)
+  dur_plan: 2.0
+  t0: 15.38
+  audio:
+  - file: n02.mp3
+    start: 15.28
+    end: 15.92
+    at: -0.78
+- id: c02_s011
+  kind: narrator
+  lines:
+  - Red gloves, a coach his father pays for, and eleven wins in eleven fights.
+  - One Saturday his sparring partner doesn't show up.
+  dur: 5.86
+  set: gym_nana
+  size: medium
+  camera: track
+  light: evening warm bulbs, gold glove leather catching the light
+  cast:
+  - who: dex
+    age: 13
+    do:
+    - jab
+    - hook
+    face: normal, frown, grim
+  - who: cornerman
+    do:
+    - hold_pads
+    face: normal, level, dash
+  - who: dex_father
+    do:
+    - film_phone
+    face: normal, level, smile
+  fx:
+  - pop_text
+  text: 11 – 0
+  sfx:
+  - pad_smack
+  - pad_smack
+  - phone_camera_beep
+  - wall_clock_tick
+  - radio_commentator_low
+  music: flashback_warm_theme
+  note: 'track from the gold gloves to the paid coach on pads (same cornerman as in Chunk 11) to the father filming; 11 – 0 pops up at the end.
+    Gloves are gold at 13 per the script; red from the fight on (bible). | then (c02_s012, wide, static): Dex alone in the ring, bouncing, staring
+    at the closed door; coach and father checking phones'
+  dur_plan: 9.9
+  t0: 16.78
+  merged:
+  - c02_s012
+  audio:
+  - file: n02.mp3
+    start: 16.16
+    end: 20.56
+    at: -1.34
+  - file: n02.mp3
+    start: 21.12
+    end: 23.52
+    at: 3.26
+- id: c02_s013
+  kind: narrator
+  lines:
+  - Somebody has to hold the pads.
+  - You have never been in the ring.
+  - You step in with the broom still in your hand.
+  dur: 5.64
+  set: gym_nana
+  size: medium
+  camera: pan
+  light: day, cool window light
+  cast:
+  - who: cornerman
+    do:
+    - hold_pads
+    - point
+    face: normal, raised, dash
+  - who: dex
+    age: 13
+    do:
+    - turn
+    face: normal, raised, smirk
+  - who: kirito
+    age: 13
+    do:
+    - sweep
+    - stop
+    face: normal, raised, o
+  - who: old_boxer
+    n: 4
+    do:
+    - stop
+    - stare
+    face: normal, raised, o
+  fx: []
+  text: null
+  sfx:
+  - broom_stop
+  - floor_creak
+  - rope_creak
+  - broom_knock
+  music: null
+  note: 'the coach holds up the pads, then points them across the gym; pan follows to Kirito frozen mid-sweep | then (c02_s014, medium, tilt):
+    big beat, camera below knee height at the ring steps; tilt up the ropes so the ring looks huge over him | then (c02_s015, wide, static): Kirito
+    ducks through the ropes and the broom handle knocks on the top rope; the old men drop their ropes to watch'
+  dur_plan: 10.7
+  t0: 22.64
+  merged:
+  - c02_s014
+  - c02_s015
+  audio:
+  - file: n02.mp3
+    start: 24.0
+    end: 25.6
+    at: -0.0
+  - file: n02.mp3
+    start: 25.84
+    end: 27.2
+    at: 1.8
+  - file: n02.mp3
+    start: 27.6
+    end: 29.68
+    at: 3.36
+- id: c02_s016a
+  kind: silent
+  lines: []
+  src: 'Kirito in oversized gloves. Dex throws three lazy jabs; Kirito ducks all three by accident. Dex throws a big right; Kirito flinches forward,
+    and his glove pops Dex on the nose. A tiny drop of blood. Dex''s father lowers his phone and laughs out loud. Dex stares at his father. SFX/MUSIC:
+    three swishes, one pop, one laugh, silence.'
+  dur: 0.6
+  set: gym_nana
+  size: medium
+  camera: static
+  light: day, cool window light
+  cast:
+  - who: old_boxer
+    n: 1
+    do:
+    - reach:broom
+    face: normal, level, smile
+  - who: kirito
+    age: 13
+    do:
+    - guard
+    face: normal, raised, o
+  fx: []
+  text: null
+  sfx:
+  - velcro_rip
+  music: null
+  note: an old man takes the broom over the rope and shoves huge old gloves on him; Kirito raises a clumsy guard (bridges broom -> gloves)
+  dur_plan: 1.0
+  t0: 28.28
+- id: c02_s016b
+  kind: silent
+  lines: []
+  dur: 1.2
+  set: gym_nana
+  size: medium
+  camera: static
+  light: day, cool window light
+  cast:
+  - who: dex
+    age: 13
+    do:
+    - jab
+    face: normal, level, smirk
+  - who: kirito
+    age: 13
+    do:
+    - flinch
+    - duck
+    face: closed, raised, o
+  fx: []
+  text: null
+  sfx:
+  - swish
+  - swish
+  - swish
+  music: null
+  note: three lazy jabs; Kirito ducks each one by flinching, eyes squeezed shut, by accident
+  dur_plan: 2.0
+  t0: 28.88
+- id: c02_s016c
+  kind: silent
+  lines: []
+  dur: 0.6
+  set: gym_nana
+  size: close
+  camera: snap_zoom
+  light: day, cool window light, one red drop catching it
+  cast:
+  - who: dex
+    age: 13
+    do:
+    - right_hand
+    face: normal, raised, o
+  - who: kirito
+    age: 13
+    do:
+    - flinch
+    face: closed, raised, o
+  fx:
+  - slowmo
+  text: null
+  sfx:
+  - glove_pop
+  music: null
+  note: Dex's big right; Kirito flinches forward and his oversized glove pops Dex's nose; a tiny drop of blood
+  dur_plan: 1.0
+  t0: 30.08
+- id: c02_s016d
+  kind: silent
+  lines: []
+  dur: 0.6
+  set: gym_nana
+  size: medium
+  camera: static
+  light: day, cool window light
+  cast:
+  - who: dex_father
+    do:
+    - phone
+    - laugh
+    face: happy, raised, teeth
+  fx: []
+  text: null
+  sfx:
+  - laugh_loud
+  music: null
+  note: he lowers the phone and laughs out loud
+  dur_plan: 1.0
+  t0: 30.68
+- id: c02_s016e
+  kind: silent
+  lines: []
+  dur: 0.6
+  set: gym_nana
+  size: close
+  camera: static
+  light: day, cool window light, Dex's face half in shadow
+  cast:
+  - who: dex
+    age: 13
+    do:
+    - stare
+    face: normal, frown, grim
+  fx: []
+  text: null
+  sfx:
+  - silence
+  music: null
+  note: slightly above Dex; he stares at his father, blood on his lip
+  dur_plan: 1.0
+  t0: 31.28
+- id: c02_s017
+  kind: narrator
+  lines:
+  - Nobody remembers the punch.
+  - Dex remembers the laugh.
+  dur: 3.68
+  set: gym_nana
+  size: wide
+  camera: static
+  light: day, cool window light
+  cast:
+  - who: old_boxer
+    n: 4
+    do:
+    - skip_rope
+    face: normal, level, smile
+  - who: kirito
+    age: 13
+    do:
+    - sweep
+    face: normal, level, dash
+  - who: dex
+    age: 13
+    do:
+    - stare
+    face: rage, frown, grim
+  - who: dex_father
+    do:
+    - laugh
+    - phone
+    face: happy, raised, teeth
+  fx: []
+  text: null
+  sfx:
+  - rope_taps_slow
+  - broom_swish
+  - laugh_echo
+  music: flashback_warm_theme
+  note: 'life already back to normal; the old men skip, Kirito sweeps | then (c02_s018, extreme_close, push_in): ECU Dex''s eyes; father out of
+    focus behind, still laughing; the laugh echoes'
+  dur_plan: 4.2
+  t0: 31.88
+  merged:
+  - c02_s018
+  audio:
+  - file: n02.mp3
+    start: 30.16
+    end: 31.72
+    at: 0.0
+  - file: n02.mp3
+    start: 32.0
+    end: 33.72
+    at: 1.76
+- id: c02_s019
+  kind: action
+  lines: []
+  src: 'the next day, a school sports field at dusk. A line-marking cart full of white powder. Dex and two friends stand by it. Kirito walks past
+    with earphones in, then pulls one out when someone calls his name. SFX: crickets, the cart''s wheel squeaking.'
+  dur: 2.1
+  set: school_field
+  size: wide
+  camera: pan
+  light: low orange sun, long shadows across the white lines
+  cast:
+  - who: dex
+    age: 13
+    do:
+    - stand
+    - talk
+    face: normal, frown, smirk
+  - who: dex_friend
+    n: 2
+    age: 13
+    do:
+    - laugh
+    face: happy, level, smile
+  - who: kirito
+    age: 13
+    do:
+    - walk
+    - reach:earphone
+    face: normal, level, dash
+  fx: []
+  text: null
+  sfx:
+  - crickets
+  - cart_wheel_squeak
+  - name_call
+  music: tension_low
+  dur_plan: 3.0
+  t0: 35.56
+- id: c02_s020
+  kind: narrator
+  lines:
+  - The next day, the field behind the school is being lined for a track meet.
+  - The white powder in the cart is lime.
+  dur: 4.12
+  set: school_field
+  size: wide
+  camera: track
+  light: low orange sun, long shadows, white lines glowing
+  cast:
+  - who: passer
+    do:
+    - walk
+    face: normal, level, dash
+  - who: passer
+    n: 3
+    do:
+    - bounce
+    face: normal, level, smile
+  fx: []
+  text: null
+  sfx:
+  - cart_wheel_squeak
+  - crickets
+  music: tension_low
+  note: 'a groundskeeper pushes the line cart, laying a fresh white lane line; three runners stretch at the start line; he parks the cart near
+    the bleachers and walks off | then (c02_s021, insert, push_in): into the cart hopper; a torn paper sack beside it labelled LIME with a hand-drawn
+    hazard sign (invented, no brand)'
+  dur_plan: 10.3
+  t0: 37.66
+  merged:
+  - c02_s021
+  audio:
+  - file: n02.mp3
+    start: 34.0
+    end: 37.44
+    at: -2.0
+  - file: n02.mp3
+    start: 37.84
+    end: 40.12
+    at: 1.64
+- id: c02_s022
+  kind: action
+  lines: []
+  src: 'extreme close-up, Dex''s hand sinking into the powder. SFX: a dry crunch.'
+  dur: 0.7
+  set: school_field
+  size: extreme_close
+  camera: static
+  light: low orange sun, the hand in shadow
+  cast:
+  - who: dex
+    age: 13
+    do:
+    - reach:lime
+    face: rage, frown, grim
+  fx: []
+  text: null
+  sfx:
+  - dry_crunch
+  music: null
+  dur_plan: 1.0
+  t0: 41.78
+- id: c02_s023a
+  kind: silent
+  lines: []
+  src: 'Kirito turns at the sound of his name. A white cloud fills the frame. Cut to black. SFX/MUSIC: a whoosh, a scream cut short, then ringing
+    silence.'
+  dur: 0.9
+  set: school_field
+  size: medium
+  camera: static
+  light: low orange sun behind Kirito, face in shade
+  cast:
+  - who: kirito
+    age: 13
+    do:
+    - turn
+    face: normal, raised, o
+  fx: []
+  text: null
+  sfx:
+  - name_call
+  - earphone_tinny
+  music: null
+  note: Kirito turns at his name, one earphone dangling
+  dur_plan: 1.5
+  t0: 42.48
+- id: c02_s023b
+  kind: silent
+  lines: []
+  dur: 0.6
+  set: school_field
+  size: medium
+  camera: static
+  light: low orange sun, white powder lit gold mid-air
+  cast:
+  - who: dex
+    age: 13
+    do:
+    - throw_powder
+    face: rage, frown, snarl
+  - who: dex_friend
+    n: 2
+    age: 13
+    do:
+    - laugh
+    face: happy, level, teeth
+  fx:
+  - slowmo
+  text: null
+  sfx:
+  - whoosh
+  music: null
+  note: shot from slightly above Dex
+  dur_plan: 1.0
+  t0: 43.38
+- id: c02_s023c
+  kind: silent
+  lines: []
+  dur: 0.6
+  set: school_field
+  size: close
+  camera: handheld
+  light: white cloud swallowing the orange sun
+  cast:
+  - who: kirito
+    age: 13
+    do:
+    - flinch
+    face: closed, sad, shout
+  fx:
+  - flash
+  text: null
+  sfx:
+  - scream_cut_short
+  music: null
+  note: the white cloud fills the frame; the scream is cut at the hard cut
+  dur_plan: 1.0
+  t0: 43.98
+- id: c02_s023d
+  kind: silent
+  lines: []
+  dur: 0.9
+  set: school_field
+  size: extreme_wide
+  camera: static
+  light: total black
+  cast: []
+  fx: []
+  text: null
+  sfx:
+  - ringing_silence
+  music: null
+  note: black frame
+  dur_plan: 1.5
+  t0: 44.58
+- id: c02_s024
+  kind: narrator
+  lines:
+  - Lime is an alkali.
+  - Alkali burns to the eye are more common than acid burns.
+  - And it doesn't stop at the surface.
+  - Alkalis go through the front of the eye.
+  dur: 8.76
+  set: school_field
+  size: insert
+  camera: static
+  light: black, a few lime grains glowing in a single orange shaft of sun
+  cast: []
+  fx:
+  - slowmo
+  - chalk_line:label
+  - pop_text
+  - chalk_line:bar_chart
+  - chalk_line:eye_section
+  - glow
+  text: LIME = ALKALI
+  sfx:
+  - chalk_scratch
+  - low_hiss
+  music: explainer_low
+  note: 'grains drift in slow motion out of the black; chalk label hooks onto them | then (c02_s025, insert, static): two chalk bars, ALKALI taller
+    than ACID; no numbers (the source gives none) | then (c02_s026, insert, push_in): chalk cross-section of an eye; white grains settle on the
+    surface | then (c02_s027, insert, push_in): the grains sink through the clear front layer (cornea) instead of staying on top'
+  dur_plan: 14.099999999999998
+  t0: 45.48
+  merged:
+  - c02_s025
+  - c02_s026
+  - c02_s027
+  audio:
+  - file: n02.mp3
+    start: 40.4
+    end: 41.6
+    at: 0.0
+  - file: n02.mp3
+    start: 42.0
+    end: 44.96
+    at: 1.4
+  - file: n02.mp3
+    start: 45.28
+    end: 47.0
+    at: 4.56
+  - file: n02.mp3
+    start: 47.2
+    end: 49.28
+    at: 6.48
+- id: c02_s028
+  kind: narrator
+  lines:
+  - Yours took the whole front of both.
+  dur: 2.76
+  set: school_field
+  size: medium
+  camera: static
+  light: low orange sun gone grey, white dust still hanging
+  cast:
+  - who: kirito
+    age: 13
+    do:
+    - flinch
+    - cry
+    face: closed, sad, shout
+  - who: dex_friend
+    n: 2
+    age: 13
+    do:
+    - run_away
+    face: normal, raised, o
+  fx: []
+  text: null
+  sfx:
+  - ringing_silence
+  - crickets_far
+  music: null
+  note: Kirito on his knees in the white lane line, both hands over both eyes, powder on his face; the two friends running off in the background
+  dur_plan: 3.3
+  t0: 54.24
+  audio:
+  - file: n02.mp3
+    start: 49.52
+    end: 52.08
+    at: 0.0
+- id: c02_s029
+  kind: dialogue
+  lines:
+  - 'Dex: It was a joke. I didn''t think it would do anything.'
+  dur: 3.72
+  set: school_field
+  size: medium
+  camera: static
+  light: dusk turning blue, a flashing ambulance light at frame edge
+  cast:
+  - who: dex
+    age: 13
+    do:
+    - talk
+    - shrug
+    face: normal, sad, dash
+  - who: passer
+    do:
+    - stand
+    - think
+    face: normal, frown, dash
+  - who: dex_father
+    do:
+    - walk
+    - phone
+    face: normal, level, dash
+  fx: []
+  text: null
+  sfx:
+  - ambulance_far
+  - crickets
+  music: tension_low
+  note: shot level/above on Dex, explaining to a teacher; his father arrives behind him, still on the phone
+  dur_plan: 5.0
+  t0: 57.0
+  audio:
+  - file: dex_01.mp3
+    start: 0.0
+    end: 1.32
+    at: 0.0
+  - file: dex_01.mp3
+    start: 1.52
+    end: 3.52
+    at: 1.52
+- id: c02_s030
+  kind: narrator
+  lines:
+  - Everyone believes him.
+  dur: 1.5
+  set: school_field
+  size: medium
+  camera: static
+  light: dusk blue, ambulance light pulsing red on faces
+  cast:
+  - who: passer
+    n: 2
+    do:
+    - nod
+    face: normal, level, dash
+  - who: dex_friend
+    n: 2
+    age: 13
+    do:
+    - nod
+    face: normal, level, dash
+  - who: dex
+    age: 13
+    do:
+    - stand
+    face: normal, level, dash
+  fx: []
+  text: null
+  sfx:
+  - ambulance_far
+  music: tension_low
+  note: the teacher and the friends nod together
+  dur_plan: 1.6
+  t0: 60.72
+  audio:
+  - file: n02.mp3
+    start: 52.4
+    end: 53.36
+    at: 0.0
+- id: c02_s031
+  kind: narrator
+  lines:
+  - His father owns the building.
+  dur: 1.5
+  set: gym_exterior
+  size: wide
+  camera: static
+  light: warm laundromat light, cool evening sky, steam from the vent
+  cast:
+  - who: dex_father
+    do:
+    - phone
+    - stare
+    face: normal, level, smirk
+  fx: []
+  text: null
+  sfx:
+  - dryers_thump
+  - distant_traffic
+  music: tension_low
+  note: from above, out of the gym window; the landlord on the pavement looks up at the NANA'S BOXING sign, phone in hand
+  dur_plan: 2.5
+  t0: 62.22
+  audio:
+  - file: n02.mp3
+    start: 53.76
+    end: 55.36
+    at: -0.34

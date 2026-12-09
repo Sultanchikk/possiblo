@@ -2,3 +2,9 @@ engine3/out/
 engine3/node_modules/
 __pycache__/
 *.f32
+engine3/node_modules
+.DS_Store
+film/*/animatic/
+refs_web/
+*.key
+.env

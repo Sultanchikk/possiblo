@@ -1,0 +1,965 @@
+- id: c11_s001
+  kind: action
+  lines:
+  - Eight thousand people.
+  src: 'the arena, wide from above. Eight thousand people, lights, phones, the ring burning white in the middle. SFX: a huge crowd, a ring announcer.'
+  dur: 2.1
+  set: arena_wide
+  size: extreme_wide
+  camera: crane
+  light: the ring a hard white island under the top light; seats black, speckled with thousands of phone screens
+  cast:
+  - who: crowd
+    do:
+    - film_phone
+    - wave
+    face: happy, raised, shout
+  - who: referee
+    do:
+    - stand
+    - point
+    face: normal, level, dash
+  fx:
+  - flash
+  text: null
+  sfx:
+  - crowd_roar_huge
+  - ring_announcer
+  - camera_flash_pops
+  music: fight_drums_build
+  note: Crane down from the roof rigging toward the ring. Random phone flashes pop across the stands all through the chunk's open-eye section.
+  dur_plan: 3.0
+  t0: 0.0
+  audio:
+  - file: n11.mp3
+    start: 0.0
+    end: 1.44
+    at: 0.0
+- id: c11_s003
+  kind: narrator
+  lines:
+  - You have never seen so much of anything.
+  dur: 2.54
+  set: arena_ring
+  size: medium
+  camera: orbit
+  light: hard white top light; flashes strobing on his face from every side
+  cast:
+  - who: kirito
+    age: 18
+    do:
+    - bounce
+    - squint
+    face: normal, raised, o
+  - who: crowd
+    do:
+    - film_phone
+    - wave
+    face: happy, raised, shout
+  fx:
+  - flash
+  - glow
+  text: null
+  sfx:
+  - crowd_roar_muffled
+  - camera_flash_pops
+  music: fight_drums_build
+  note: Camera below knee height, orbiting him in his corner. His eyes dart up to the lights, the stands, the banners. Too much colour; let the
+    background bloom.
+  dur_plan: 3.7
+  t0: 2.1
+  audio:
+  - file: n11.mp3
+    start: 1.84
+    end: 4.64
+    at: -0.46
+- id: c11_s004
+  kind: action
+  lines:
+  - Dex.
+  src: 'Dex across the ring, eighteen now, taller, with a red glove raised to the crowd. SFX: the crowd cheering him.'
+  dur: 1.4
+  set: arena_ring
+  size: medium
+  camera: static
+  light: hard white top light; red gloves the only saturated colour in frame
+  cast:
+  - who: dex
+    do:
+    - fist
+    - bounce
+    face: normal, level, smirk
+  - who: cornerman
+    do:
+    - stand
+    - talk
+    face: normal, frown, dash
+  - who: crowd
+    do:
+    - wave
+    - film_phone
+    face: happy, raised, shout
+  fx: []
+  text: null
+  sfx:
+  - crowd_cheer_dex
+  music: fight_drums_build
+  note: Level, slightly above Dex. His cornerman (Dex's, the rosin man of c11_s021) at his shoulder.
+  dur_plan: 2.0
+  t0: 4.64
+  audio:
+  - file: n11.mp3
+    start: 4.96
+    end: 5.44
+    at: 0.0
+- id: c11_s006
+  kind: narrator
+  lines:
+  - Twenty-one fights.
+  - Nobody has ever seen his right hand coming.
+  - With your eyes open, you don't hear it coming either.
+  dur: 6.32
+  set: arena_ring
+  size: insert
+  camera: snap_zoom
+  light: the arena big screen glowing blue-white in the dark
+  cast:
+  - who: dex
+    do:
+    - fist
+    face: normal, level, smirk
+  - who: sparring_partner
+    do:
+    - guard
+    - knockdown
+    face: normal, raised, o
+  - who: kirito
+    age: 18
+    do:
+    - guard
+    - squint
+    face: normal, raised, dash
+  fx:
+  - pop_text
+  - slowmo
+  - flash
+  text: DEX · 21 FIGHTS
+  sfx:
+  - screen_whoosh
+  - crowd_cheer_dex
+  - replay_impact
+  - crowd_gasp
+  - crowd_roar_wall
+  music: fight_drums_build
+  note: 'Dex''s stat card on the hanging big screen. | then (c11_s007, medium, pan): A big-screen replay of an earlier Dex win. The replay camera
+    follows the jab and the right hand comes in from outside the frame, a smear; the opponent is already falling when the camera finds him. Opponent
+    is a generic boxer (recolour sparring_partner, other trunks). | then (c11_s008, close, static): Rack focus from Dex''s nostril flaring sharp
+    in the foreground (no breath sound; the crowd buries it) to Kirito''s open eyes behind, low, chasing the flashes instead.'
+  dur_plan: 9.7
+  t0: 6.04
+  merged:
+  - c11_s007
+  - c11_s008
+  audio:
+  - file: n11.mp3
+    start: 5.84
+    end: 7.2
+    at: -0.72
+  - file: n11.mp3
+    start: 7.44
+    end: 10.0
+    at: 0.84
+  - file: n11.mp3
+    start: 10.08
+    end: 12.6
+    at: 3.6
+- id: c11_s009a
+  kind: silent
+  lines: []
+  src: 'round one with open eyes. Camera flashes go off. Dex''s gloves are everywhere. Kirito''s eyes jump from flash to flash. The red glove
+    lands. Kirito is down. He gets up at eight. Round two: the same, faster. Down again. The bell. SFX/MUSIC: muffled sound, a wall of flashes,
+    two heavy impacts, a referee counting, a bell.'
+  dur: 0.9
+  set: arena_ring
+  size: medium
+  camera: handheld
+  light: hard white top light broken by a wall of flashes, each one a white frame
+  cast:
+  - who: dex
+    do:
+    - jab
+    - hook
+    - bounce
+    face: normal, frown, grim
+  - who: kirito
+    age: 18
+    do:
+    - guard
+    - flinch
+    face: normal, raised, frown
+  - who: crowd
+    do:
+    - film_phone
+    face: happy, raised, shout
+  fx:
+  - flash
+  - timelapse_ghost
+  text: null
+  sfx:
+  - crowd_muffled
+  - flash_pop_wall
+  - glove_swish
+  music: underwater_drone
+  note: Kirito's POV-ish over his shoulder. Dex's gloves multiply into ghost trails; every flash wipes the frame white for a frame.
+  dur_plan: 1.5
+  t0: 12.36
+- id: c11_s009b
+  kind: silent
+  lines: []
+  src: Kirito's eyes jump from flash to flash.
+  dur: 0.72
+  set: arena_ring
+  size: extreme_close
+  camera: static
+  light: flashes reflected as white sparks in his pupils
+  cast:
+  - who: kirito
+    age: 18
+    do:
+    - squint
+    - flinch
+    face: normal, raised, dash
+  fx:
+  - flash
+  text: null
+  sfx:
+  - crowd_muffled
+  - flash_pop_wall
+  music: underwater_drone
+  note: Both eyes. Pupils jerk left, right, up, to each pop.
+  dur_plan: 1.2
+  t0: 13.26
+- id: c11_s009c
+  kind: silent
+  lines: []
+  src: The red glove lands. Kirito is down.
+  dur: 0.9
+  set: arena_ring
+  size: medium
+  camera: static
+  light: hard white top light, one flash going off as the glove lands
+  cast:
+  - who: dex
+    do:
+    - right_hand
+    face: normal, frown, teeth
+  - who: kirito
+    age: 18
+    do:
+    - knockdown
+    face: blink, raised, o
+  fx:
+  - slowmo
+  - flash
+  text: null
+  sfx:
+  - heavy_impact
+  - crowd_muffled
+  music: underwater_drone
+  note: Dex shot level; the red glove lands on Kirito's jaw, he drops out of the bottom of frame.
+  dur_plan: 1.5
+  t0: 13.98
+- id: c11_s009d
+  kind: silent
+  lines: []
+  src: He gets up at eight.
+  dur: 0.9
+  set: arena_ring
+  size: medium
+  camera: static
+  light: hard white top light glaring straight into the lens over the referee
+  cast:
+  - who: referee
+    do:
+    - count
+    face: normal, frown, shout
+  - who: kirito
+    age: 18
+    do:
+    - get_up
+    face: normal, frown, grim
+  fx: []
+  text: null
+  sfx:
+  - referee_count_muffled
+  music: underwater_drone
+  note: Canvas level, looking up past Kirito at the referee holding up eight fingers against the lights. Kirito pushes up into frame.
+  dur_plan: 1.5
+  t0: 14.88
+- id: c11_s009e
+  kind: silent
+  lines: []
+  src: 'Round two: the same, faster. Down again.'
+  dur: 0.78
+  set: arena_ring
+  size: wide
+  camera: handheld
+  light: hard white top light, a rapid strobe of flashes
+  cast:
+  - who: dex
+    do:
+    - jab
+    - hook
+    - right_hand
+    face: normal, frown, grim
+  - who: kirito
+    age: 18
+    do:
+    - guard
+    - knockdown
+    face: blink, raised, o
+  - who: referee
+    do:
+    - point
+    face: normal, raised, shout
+  - who: crowd
+    do:
+    - film_phone
+    - wave
+    face: happy, raised, shout
+  fx:
+  - flash
+  text: null
+  sfx:
+  - glove_swish
+  - heavy_impact
+  - crowd_muffled
+  music: underwater_drone
+  note: Same combination as round one, cut twice as fast. Second heavy impact; he hits the canvas.
+  dur_plan: 1.3
+  t0: 15.78
+- id: c11_s009f
+  kind: silent
+  lines: []
+  src: The bell.
+  dur: 0.6
+  set: arena_ring
+  size: insert
+  camera: static
+  light: hard white top light on the brass ring bell
+  cast:
+  - who: passer
+    do:
+    - reach
+    face: normal, level, dash
+  fx: []
+  text: null
+  sfx:
+  - ring_bell
+  music: underwater_drone_cut
+  note: The timekeeper's hand (passer, only the hand and sleeve) strikes the bell with the hammer.
+  dur_plan: 1.0
+  t0: 16.56
+- id: c11_s010
+  kind: action
+  lines: []
+  src: 'the end of round one. Nana, behind the ropes at his back, drops a coin on the steel ring step. SFX: a bright metallic ring.'
+  dur: 1.4
+  set: arena_corner
+  size: extreme_close
+  camera: static
+  light: top light spilling over the ring apron onto the steel step; Nana's hand half in shadow
+  cast:
+  - who: nana
+    do:
+    - drop_coin
+    face: normal, level, dash
+  - who: kirito
+    age: 18
+    do:
+    - sit_stool
+    face: normal, frown, grim
+  fx: []
+  text: ROUND 1
+  sfx:
+  - coin_on_steel_ring
+  music: null
+  note: Back to the end of round one. Camera at step level. Nana's hand with the black wrap on the wrist drops a coin; it rings on the steel ring
+    step and stays there. Above the ropes, the back of Kirito on his stool, soft. Sound clears for this one bright ring.
+  dur_plan: 2.0
+  t0: 17.16
+- id: c11_s011
+  kind: narrator
+  lines:
+  - A coin every round.
+  - It's how she counts them now.
+  - She can't hear the bell.
+  dur: 3.68
+  set: arena_corner
+  size: insert
+  camera: static
+  light: top light on the steel step
+  cast:
+  - who: nana
+    do:
+    - reach:coin
+    - still
+    face: normal, level, dash
+  - who: passer
+    do:
+    - reach
+    face: normal, level, dash
+  fx:
+  - chalk_line
+  text: null
+  sfx:
+  - coin_settle
+  - coins_in_pocket
+  - ring_bell_muffled_to_hiss
+  music: null
+  note: 'The coin settles on the steel step. Chalk draws two more empty coin circles beside it, the rounds still to come. | then (c11_s012, close,
+    static): From behind Nana. Her fingers take the next coin from her cardigan pocket and hold it ready between thumb and finger. Face out of
+    frame. | then (c11_s013, extreme_close, static): Rack focus from the timekeeper striking the bell (background) to Nana''s ear and hearing
+    aid (foreground, cropped to the ear). The bell drops to a dull hiss as focus lands on her ear.'
+  dur_plan: 7.5
+  t0: 18.56
+  merged:
+  - c11_s012
+  - c11_s013
+  audio:
+  - file: n11.mp3
+    start: 12.88
+    end: 14.64
+    at: -1.4
+  - file: n11.mp3
+    start: 14.68
+    end: 16.16
+    at: 0.56
+  - file: n11.mp3
+    start: 16.28
+    end: 17.52
+    at: 2.24
+- id: c11_s014
+  kind: narrator
+  lines:
+  - Down at the end of round one.
+  dur: 1.88
+  set: arena_ring
+  size: close
+  camera: static
+  light: hard white top light straight into his open eyes; flashes popping at the edges
+  cast:
+  - who: kirito
+    age: 18
+    do:
+    - fall_flat
+    - squint
+    face: normal, sad, o
+  - who: referee
+    do:
+    - count
+    face: normal, frown, shout
+  fx:
+  - glow
+  - flash
+  text: null
+  sfx:
+  - crowd_muffled
+  - referee_count_muffled
+  music: low_drone
+  note: Overhead, close on Kirito flat on his back, eyes open into the white lights; the referee's counting hand cuts across the frame.
+  dur_plan: 3.3
+  t0: 22.24
+  audio:
+  - file: n11.mp3
+    start: 17.84
+    end: 19.52
+    at: 0.0
+- id: c11_s015
+  kind: narrator
+  lines:
+  - Down again in round two.
+  dur: 1.88
+  set: arena_wide
+  size: wide
+  camera: crane
+  light: the ring a white island; a wall of phone flashes all around
+  cast:
+  - who: kirito
+    age: 18
+    do:
+    - fall_flat
+    face: normal, sad, dash
+  - who: dex
+    do:
+    - walk
+    - fist
+    face: normal, level, smirk
+  - who: referee
+    do:
+    - count
+    face: normal, frown, shout
+  - who: crowd
+    do:
+    - film_phone
+    - wave
+    face: happy, raised, shout
+  fx:
+  - flash
+  text: ROUND 2
+  sfx:
+  - crowd_roar_muffled
+  - camera_flash_pops
+  music: low_drone
+  note: From above. Kirito face down; Dex walks to a neutral corner raising a glove.
+  dur_plan: 2.5
+  t0: 24.12
+  audio:
+  - file: n11.mp3
+    start: 19.6
+    end: 21.28
+    at: -0.0
+- id: c11_s016
+  kind: narrator
+  lines:
+  - In nineteen seventy-four, a scientist flashed a light and played a tone at the same time.
+  - Most of the time, people pressed only the light button.
+  dur: 8.0
+  set: arena_ring
+  size: wide
+  camera: push_in
+  light: frozen ring frame dimmed to grey; white chalk lines glow over the black seats
+  cast:
+  - who: passer
+    do:
+    - sit
+    - reach
+    face: normal, level, dash
+  fx:
+  - freeze
+  - chalk_line
+  - flash
+  - glow
+  text: '1974'
+  sfx:
+  - chalk_scratch
+  - lamp_click
+  - test_tone_beep
+  - button_click
+  - button_click
+  - button_click
+  music: low_drone
+  note: 'Freeze the overhead knockdown frame and drop it to grey. Over the dark stands, chalk draws a 1974 lab desk; a chalk volunteer (passer)
+    sits facing a lamp and a speaker. On "flashed" the chalk lamp flares, on "tone" the speaker throws chalk sound rings, together. | then (c11_s017,
+    insert, static): Chalk insert. Two buttons drawn with a lamp icon and a note icon. The chalk hand presses the lamp button three times; chalk
+    dust gathers on the untouched tone button.'
+  dur_plan: 11.5
+  t0: 26.0
+  merged:
+  - c11_s017
+  audio:
+  - file: n11.mp3
+    start: 21.32
+    end: 26.16
+    at: -0.0
+  - file: n11.mp3
+    start: 26.28
+    end: 29.04
+    at: 5.04
+- id: c11_s018
+  kind: narrator
+  lines:
+  - When the eyes have something to look at, the ears get pushed aside.
+  dur: 3.72
+  set: arena_ring
+  size: close
+  camera: pull_out
+  light: hard white top light on his profile; chalk lines glowing over it
+  cast:
+  - who: kirito
+    age: 18
+    do:
+    - stand
+    - squint
+    face: normal, frown, dash
+  fx:
+  - chalk_line
+  text: null
+  sfx:
+  - chalk_scratch
+  - crowd_muffled
+  music: low_drone
+  note: Chalk eye drawn over Kirito's real eye swells up and shoves a chalk ear sideways out of frame. Pull out to his whole profile, still squinting
+    at the lights.
+  dur_plan: 5.8
+  t0: 34.0
+  audio:
+  - file: n11.mp3
+    start: 29.12
+    end: 32.64
+    at: -0.0
+- id: c11_s019
+  kind: narrator
+  lines:
+  - Eight thousand camera flashes.
+  dur: 2.28
+  set: arena_wide
+  size: extreme_wide
+  camera: pan
+  light: black stands exploding with white flashes, one after another, then many at once
+  cast:
+  - who: crowd
+    do:
+    - film_phone
+    face: happy, raised, shout
+  fx:
+  - flash
+  text: null
+  sfx:
+  - flash_pop_wall
+  music: low_drone
+  note: Kirito's eyeline from the ring, low; pan across the stands as the flashes cascade.
+  dur_plan: 2.1
+  t0: 37.72
+  audio:
+  - file: n11.mp3
+    start: 32.72
+    end: 34.8
+    at: -0.0
+- id: c11_s020
+  kind: narrator
+  lines:
+  - You can't hear a single breath.
+  dur: 2.36
+  set: arena_ring
+  size: extreme_close
+  camera: static
+  light: hard white top light, a flash bleaching half the frame
+  cast:
+  - who: dex
+    do:
+    - breathe_in
+    face: normal, frown, dash
+  fx:
+  - flash
+  text: null
+  sfx:
+  - crowd_roar_wall
+  music: low_drone
+  note: Dex's nostril flares, the same tell as Chunk 1, but with NO breath sound; only the crowd. Contrast with c01 and c12.
+  dur_plan: 2.9
+  t0: 40.0
+  audio:
+  - file: n11.mp3
+    start: 34.88
+    end: 37.04
+    at: -0.0
+- id: c11_s021
+  kind: action
+  lines: []
+  src: 'across the ring, Dex''s cornerman pushes Dex''s gloves into the rosin box. Nobody stops him. SFX: a crunch of rosin.'
+  dur: 1.4
+  set: arena_ring
+  size: medium
+  camera: static
+  light: hard white top light; white rosin dust catching the light
+  cast:
+  - who: cornerman
+    do:
+    - rosin_gloves
+    face: normal, frown, smirk
+  - who: dex
+    do:
+    - sit_stool
+    - reach
+    face: normal, level, smirk
+  - who: referee
+    do:
+    - stand
+    - talk
+    face: normal, level, dash
+  fx: []
+  text: null
+  sfx:
+  - rosin_crunch
+  - crowd_roar_muffled
+  music: low_drone
+  note: Slightly above, Dex's corner. The cornerman holds Dex's red gloves and pushes them deep into the rosin box; they come out white. The referee
+    stands with his back to them, talking to the ringside judge. Kirito sees it with his own eyes from across the ring.
+  dur_plan: 2.0
+  t0: 42.36
+- id: c11_s022
+  kind: action
+  lines: []
+  src: 'the corner after round two. Kirito on the stool, bleeding over one eye, facing the ring. Nana stands behind the ropes at his back. A second
+    coin rings on the steel step. SFX: the crowd, a spit bucket, a coin.'
+  dur: 2.1
+  set: arena_corner
+  size: medium
+  camera: static
+  light: top light on Kirito; Nana half in shadow behind the ropes, soft
+  cast:
+  - who: kirito
+    age: 18
+    do:
+    - sit_stool
+    - breathe_in
+    face: normal, frown, grim
+  - who: nana
+    do:
+    - drop_coin
+    face: normal, level, dash
+  - who: old_boxer
+    n: 1
+    do:
+    - reach:bucket
+    face: normal, frown, dash
+  fx: []
+  text: null
+  sfx:
+  - crowd_roar_muffled
+  - spit_bucket
+  - coin_on_steel_ring
+  music: null
+  note: Camera on the canvas, low, facing Kirito; blood over one eyebrow. Nana behind the ropes at his back, out of focus, drops the second coin;
+    it rings next to the first on the steel step. One of the two old men is his second, holding the spit bucket.
+  dur_plan: 3.0
+  t0: 43.76
+- id: c11_s023
+  kind: narrator
+  lines:
+  - Between rounds, she talks to the back of your head.
+  - You keep your eyes on Dex.
+  dur: 2.72
+  set: arena_corner
+  size: medium
+  camera: static
+  light: top light on the back of his head; Nana's face lost in the shadow of the ring post
+  cast:
+  - who: nana
+    do:
+    - talk
+    face: normal, level, dash
+  - who: kirito
+    age: 18
+    do:
+    - sit_stool
+    - stare
+    face: normal, frown, grim
+  - who: dex
+    do:
+    - sit_stool
+    face: normal, level, smirk
+  - who: cornerman
+    do:
+    - talk
+    - point
+    face: normal, frown, dash
+  fx:
+  - flash
+  text: null
+  sfx:
+  - crowd_roar_muffled
+  music: null
+  note: 'From behind Nana, low over the ring apron. Her shoulder and hearing aid in the foreground, her mouth at his ear but out of frame; the
+    back of Kirito''s head in the middle; Dex sharp across the ring with his cornerman. | then (c11_s024, close, push_in): Low, facing Kirito.
+    Eyes locked forward, blood over one eye. Nana a dark blur behind his shoulder.'
+  dur_plan: 7.4
+  t0: 45.86
+  merged:
+  - c11_s024
+  audio:
+  - file: n11.mp3
+    start: 37.2
+    end: 39.84
+    at: -2.0
+  - file: n11.mp3
+    start: 39.92
+    end: 41.6
+    at: 0.84
+- id: c11_s025
+  kind: dialogue
+  lines:
+  - 'Kirito: I can see him. I just can''t find him.'
+  dur: 3.52
+  set: arena_ring
+  size: wide
+  camera: handheld
+  light: hard white top light, flashes chopping the frame
+  cast:
+  - who: dex
+    do:
+    - sit_stool
+    - bounce
+    face: normal, level, smirk
+  - who: cornerman
+    do:
+    - talk
+    face: normal, frown, dash
+  - who: crowd
+    do:
+    - film_phone
+    face: happy, raised, shout
+  fx:
+  - flash
+  - timelapse_ghost
+  text: null
+  sfx:
+  - flash_pop_wall
+  - crowd_roar_muffled
+  music: null
+  note: Kirito's POV across the ring. Dex is plainly there, but every flash breaks him into ghosts in a slightly different place. Kirito's voice
+    over.
+  dur_plan: 4.1
+  t0: 48.58
+  audio:
+  - file: kirito_08.mp3
+    start: 0.0
+    end: 1.44
+    at: 0.0
+  - file: kirito_08.mp3
+    start: 1.52
+    end: 3.2
+    at: 1.64
+- id: c11_s026
+  kind: dialogue
+  lines:
+  - 'Nana: You''ve seen him. Now listen to him.'
+  dur: 2.96
+  set: arena_corner
+  size: extreme_close
+  camera: static
+  light: top light on his ear and shoulder; Nana's hand coming out of shadow
+  cast:
+  - who: kirito
+    age: 18
+    do:
+    - sit_stool
+    - listen
+    face: normal, level, dash
+  - who: nana
+    do:
+    - tap_palm
+    - talk
+    face: normal, level, dash
+  fx: []
+  text: null
+  sfx:
+  - shoulder_tap
+  - shoulder_tap
+  music: heartbeat_low_in
+  note: Close on the back of Kirito's ear. Her wrapped hand taps his shoulder twice (their palm code). Her mouth stays out of frame.
+  dur_plan: 3.3
+  t0: 52.1
+  audio:
+  - file: nana_16.mp3
+    start: 0.0
+    end: 1.04
+    at: 0.0
+  - file: nana_16.mp3
+    start: 1.44
+    end: 2.96
+    at: 1.24
+- id: c11_s027
+  kind: action
+  lines: []
+  src: 'close on Kirito''s eyes. He shuts them. The crowd noise drops away. SFX: the crowd fading to a heartbeat.'
+  dur: 1.4
+  set: arena_corner
+  size: extreme_close
+  camera: push_in
+  light: flashes on his face fading out; the frame drops toward darkness as the lids close
+  cast:
+  - who: kirito
+    age: 18
+    do:
+    - shut_eyes
+    face: closed, level, dash
+  fx: []
+  text: null
+  sfx:
+  - crowd_fade_out
+  - heartbeat
+  music: heartbeat_low
+  note: Knee-height push in. Flashes keep firing behind him but stop reaching the image once his eyes close.
+  dur_plan: 2.0
+  t0: 55.06
+- id: c11_s028
+  kind: dialogue
+  lines:
+  - 'Referee: Son, open your eyes.'
+  dur: 2.28
+  set: arena_ring
+  size: medium
+  camera: static
+  light: hard white top light behind the referee's head
+  cast:
+  - who: referee
+    do:
+    - talk
+    - point
+    face: normal, frown, dash
+  - who: kirito
+    age: 18
+    do:
+    - guard
+    - still
+    face: closed, level, dash
+  fx: []
+  text: null
+  sfx:
+  - heartbeat
+  - crowd_far
+  music: heartbeat_low
+  note: Centre ring before round three. Low on Kirito, eyes shut, guard up; the referee leans down into frame from above.
+  dur_plan: 2.1
+  t0: 56.46
+  audio:
+  - file: referee_01.mp3
+    start: 0.0
+    end: 2.08
+    at: 0.0
+- id: c11_s029
+  kind: narrator
+  lines:
+  - There is no rule against closing them.
+  dur: 2.2
+  set: arena_ring
+  size: wide
+  camera: static
+  light: hard white top light on the ring, the stands black
+  cast:
+  - who: referee
+    do:
+    - shrug
+    - wave
+    face: normal, raised, dash
+  - who: kirito
+    age: 18
+    do:
+    - guard
+    - still
+    face: closed, level, dash
+  - who: dex
+    do:
+    - guard
+    - bounce
+    face: normal, raised, frown
+  - who: crowd
+    do:
+    - film_phone
+    face: normal, raised, o
+  fx: []
+  text: null
+  sfx:
+  - heartbeat
+  - ring_bell_far
+  music: heartbeat_low
+  note: Low wide. The referee shrugs, steps back and waves them on. Kirito, eyes shut, guard up; Dex frowns at him. Into Chunk 12.
+  dur_plan: 3.3
+  t0: 58.74
+  audio:
+  - file: n11.mp3
+    start: 41.68
+    end: 43.68
+    at: 0.0

@@ -8,6 +8,26 @@ export { THREE };
 
 let gBlurQ, rtFT2, fluidDS, fluidTS, rtFD, rtFD2, rtFT, fBlurQ, FLUID_ON = false, haloScene, haloMat, R, W, H, SS, rt, rtInk, rtB1, rtB2, brightQ, blurQ, scene, camera, sky, skyScene, inkQuad, downQuad, orthoCam, shot;
 export const INK = { col: hex('#2a2236'), far: hex('#7a6a76'), near: 15, farD: 500, width: 1.5, depthT: 0.03, normT: 0.72, on: true };
+/** LOOK: the finishing pass (grade, depth of field, haze, vignette, grain). Scenes call applyLook('night') etc. or set fields directly.
+ *  dof: focus distance in metres (0 = off), dofRange: in-focus depth band as a ratio, dofAmt: max blur radius in px (1080p). */
+export const LOOK = { on: false, vig: 0.22, grain: 0.035, sat: 1.0, contrast: 1.0, lift: hex('#000000'), gain: hex('#ffffff'), shdTint: hex('#808080'), hiTint: hex('#808080'), split: 0.0,
+  haze: 0.0, hazeCol: hex('#b9b3d6'), hazeNear: 20, hazeFar: 200, dof: 0, dofRange: 0.25, dofAmt: 6, focusUV: null, bloomWide: 0.0, bars: 0.0, ca: 0.0 };   // bars: letterbox height (fraction, each side); ca: chromatic aberration px at the frame edge   // focusUV [x,y] (0..1, y up): autofocus on whatever is at that screen point
+export const LOOKS = {
+  night:  { sat: 1.08, contrast: 1.04, lift: '#0c0a1e', gain: '#fff8f0', shdTint: '#5a5cff', hiTint: '#ffb070', split: 0.16, haze: 0.15, hazeCol: '#3b3f78', vig: 0.32, soft: 0.018, rim: 0.35, rimCol: '#9fb4ff', bloomWide: 0.35 },
+  storm:  { sat: 1.05, contrast: 1.06, lift: '#0d1024', gain: '#f4f6ff', shdTint: '#4c66ff', hiTint: '#ffcf8a', split: 0.14, haze: 0.18, hazeCol: '#4a5577', vig: 0.34, soft: 0.018, rim: 0.3, rimCol: '#cfe0ff', bloomWide: 0.3 },
+  deep:   { sat: 1.05, contrast: 1.02, lift: '#03121c', gain: '#e8fbff', shdTint: '#2a70ff', hiTint: '#7fffe0', split: 0.18, haze: 0.3, hazeCol: '#0d3a55', vig: 0.4, soft: 0.018, rim: 0.4, rimCol: '#7fe6ff', bloomWide: 0.45 },
+  warm:   { sat: 1.06, contrast: 1.0, lift: '#1a0f18', gain: '#fff3e6', shdTint: '#9a6cff', hiTint: '#ffc07a', split: 0.14, haze: 0.15, hazeCol: '#d8b4c8', vig: 0.22, soft: 0.018, rim: 0.25, rimCol: '#ffe3c0', bloomWide: 0.3 },
+  day:    { sat: 1.04, contrast: 1.0, lift: '#14121c', gain: '#ffffff', shdTint: '#7a7cff', hiTint: '#ffd8a0', split: 0.1, haze: 0.2, hazeCol: '#cfd6ee', vig: 0.18, soft: 0.018, rim: 0.2, rimCol: '#ffffff', bloomWide: 0.2 },
+  cave:   { sat: 1.1, contrast: 1.05, lift: '#120c1e', gain: '#fff6ec', shdTint: '#4a5cff', hiTint: '#ffb060', split: 0.14, haze: 0.12, hazeCol: '#2a2550', hazeNear: 4, hazeFar: 20, vig: 0.3, soft: 0.018, rim: 0.45, rimCol: '#7fe6ff', bloomWide: 0.4 },
+  past:   { sat: 0.25, contrast: 1.05, lift: '#2a1d10', gain: '#fff0d0', shdTint: '#6b4a2a', hiTint: '#ffe0a8', split: 0.3, haze: 0.2, hazeCol: '#c8a878', vig: 0.42, grain: 0.07, soft: 0.018, rim: 0.2, rimCol: '#ffe7b8', bloomWide: 0.35 },
+};
+export function applyLook(name, over = {}) {
+  const p = Object.assign({}, LOOKS[name] || {}, over); LOOK.on = true;
+  for (const [k, v] of Object.entries(p)) {
+    if (k === 'soft') G.uLkSoft.value = v; else if (k === 'rim') G.uLkRim.value = v; else if (k === 'rimCol') G.uLkRimCol.value = hex(v); else if (k === 'rimW') G.uLkRimW.value = v;
+    else LOOK[k] = typeof v === 'string' ? hex(v) : v;
+  }
+}
 export const GLOW = { on: true, thresh: 0.62, amount: 0.9, radius: 1.0, tint: hex('#ffe2b0') };
 // light halos: soft additive discs drawn after the ink pass, hidden when something is in front (depth test against the G-buffer)
 export function addHalos(points, opts = {}) {
@@ -207,12 +227,39 @@ function makeGBlur() {
   { tSrc: { value: null }, uDir: { value: new THREE.Vector2() }, uR: { value: 8 } });
 }
 function makeDown() {
-  return quad(`precision highp float; in vec2 vUv; layout(location = 0) out vec4 pc_fragColor; uniform sampler2D tSrc, tGlow; uniform vec2 uPx; uniform float uGlow; uniform vec3 uTint;
+  return quad(`precision highp float; in vec2 vUv; layout(location = 0) out vec4 pc_fragColor; uniform sampler2D tSrc, tGlow, tInfo; uniform vec2 uPx; uniform float uGlow; uniform vec3 uTint;
+  uniform vec2 uFUV; uniform float uAF, uBars, uCA; uniform float uLook, uVig, uGrain, uSat, uCon, uSplit, uHaze, uHazeN, uHazeF, uDof, uDofR, uDofA, uWide, uSeed, uAsp; uniform vec3 uLift, uGain, uShdT, uHiT, uHazeC;
   vec3 srgb(vec3 c){ return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
-  void main(){ vec3 s = vec3(0.0);
-    for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) { float w = (i == 0 ? 2.0 : 1.0) * (j == 0 ? 2.0 : 1.0); s += w * texture(tSrc, vUv + vec2(i, j) * uPx * 0.75).rgb; }
-    vec3 g = texture(tGlow, vUv).rgb * uTint * uGlow; s = s / 16.0; s = s + g - s * g * 0.5;
-    pc_fragColor = vec4(srgb(clamp(s, 0.0, 1.0)), 1.0); }`, { tSrc: { value: null }, tGlow: { value: null }, uGlow: { value: 0 }, uTint: { value: new THREE.Color(1, 1, 1) }, uPx: { value: new THREE.Vector2() } });
+  vec3 tap(vec2 uv){ vec3 s = vec3(0.0);
+    for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) { float w = (i == 0 ? 2.0 : 1.0) * (j == 0 ? 2.0 : 1.0); s += w * texture(tSrc, uv + vec2(i, j) * uPx * 0.75).rgb; } return s / 16.0; }
+  float fz(){ if (uAF > 0.5) { float z = texture(tInfo, uFUV).z; return z == 0.0 ? 11.5 : z; } return log(max(uDof, 1e-3)); }
+  float coc(float lz){ if (uDof <= 0.0) return 0.0; if (lz > 11.0) return uDofA; float d = abs(lz - fz()); return clamp((d - uDofR) * 3.0, 0.0, 1.0) * uDofA; }
+  float hsh(vec2 p){ p = fract(p * vec2(443.897, 441.423)); p += dot(p, p.yx + 19.19); return fract((p.x + p.y) * p.x); }
+  void main(){ vec3 s = tap(vUv); float lz = texture(tInfo, vUv).z; if (texture(tInfo, vUv).w == 0.0 && lz == 0.0) lz = 11.5;
+    if (uLook > 0.5 && uDof > 0.0) { float r = coc(lz);
+      if (r > 0.4) { vec3 acc = s; float ws = 1.0; vec2 px = uPx * 2.0;   // golden-angle gather; skip sharper foreground samples so edges stay clean
+        for (int i = 1; i < 24; i++) { float fi = float(i); float rr = sqrt(fi / 24.0) * r; float a = fi * 2.39996;
+          vec2 uv = vUv + vec2(cos(a), sin(a)) * rr * px / 2.0 * vec2(1.0, 1.0); float lz2 = texture(tInfo, uv).z; if (lz2 == 0.0) lz2 = 11.5;
+          float r2 = coc(lz2); float w = lz2 < lz - 0.05 ? clamp(r2 / max(r, 1e-3), 0.0, 1.0) : 1.0; acc += tap(uv) * w; ws += w; }
+        s = acc / ws; } }
+    if (uLook > 0.5 && uCA > 0.0) { vec2 d = (vUv - 0.5) * length(vUv - 0.5) * 2.0 * uCA * uPx * 2.0; s.r = tap(vUv + d).r; s.b = tap(vUv - d).b; }
+    vec3 g = texture(tGlow, vUv).rgb * uTint * uGlow; s = s + g - s * g * 0.5;
+    if (uLook > 0.5) {
+      if (uWide > 0.0) { vec3 b = textureLod(tGlow, vUv, 0.0).rgb; s += b * uTint * uWide * 0.5; }
+      if (uHaze > 0.0) { float hz = smoothstep(log(uHazeN), log(uHazeF), lz) * uHaze; s = mix(s, uHazeC, hz); }
+      float l = dot(s, vec3(0.2126, 0.7152, 0.0722));
+      s = mix(vec3(l), s, uSat);
+      s = (s - 0.18) * uCon + 0.18;
+      s = s * (uGain - uLift) + uLift;
+      vec3 tint = mix(uShdT, uHiT, smoothstep(0.02, 0.5, l)) * 2.0; s = mix(s, s * tint, uSplit);
+      vec2 q = (vUv - 0.5) * vec2(uAsp, 1.0); s *= 1.0 - uVig * smoothstep(0.35, 1.05, length(q));
+    }
+    vec3 o = srgb(clamp(s, 0.0, 1.0));
+    if (uLook > 0.5 && uBars > 0.0 && (vUv.y < uBars || vUv.y > 1.0 - uBars)) { pc_fragColor = vec4(0.0, 0.0, 0.0, 1.0); return; }
+    if (uLook > 0.5 && uGrain > 0.0) { float n = hsh(gl_FragCoord.xy + uSeed * 17.3) + hsh(gl_FragCoord.xy * 1.37 - uSeed * 5.1) - 1.0; o += n * uGrain * (0.6 + 0.4 * (1.0 - dot(o, vec3(0.33)))); }
+    pc_fragColor = vec4(clamp(o, 0.0, 1.0), 1.0); }`, { tSrc: { value: null }, tGlow: { value: null }, tInfo: { value: null }, uGlow: { value: 0 }, uTint: { value: new THREE.Color(1, 1, 1) }, uPx: { value: new THREE.Vector2() },
+    uLook: { value: 0 }, uVig: { value: 0 }, uGrain: { value: 0 }, uSat: { value: 1 }, uCon: { value: 1 }, uSplit: { value: 0 }, uHaze: { value: 0 }, uHazeN: { value: 20 }, uHazeF: { value: 200 }, uDof: { value: 0 }, uDofR: { value: 0.25 }, uDofA: { value: 6 }, uWide: { value: 0 }, uFUV: { value: new THREE.Vector2(0.5, 0.5) }, uAF: { value: 0 }, uBars: { value: 0 }, uCA: { value: 0 }, uSeed: { value: 0 }, uAsp: { value: 1.78 },
+    uLift: { value: new THREE.Color() }, uGain: { value: new THREE.Color(1, 1, 1) }, uShdT: { value: new THREE.Color(0.5, 0.5, 0.5) }, uHiT: { value: new THREE.Color(0.5, 0.5, 0.5) }, uHazeC: { value: new THREE.Color() } });
 }
 
 export async function load(name, w, h, ss) {
@@ -229,7 +276,7 @@ export async function load(name, w, h, ss) {
   sky = makeSky(); skyScene = new THREE.Scene(); skyScene.add(sky); inkQuad = makeInk(); downQuad = makeDown(); orthoCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(40, W / H, 0.05, 5000);
   const mod = await import(`/scenes/${name}.js?v=${Date.now()}`);
-  shot = await mod.build({ scene, camera, W, H, SS, INK, SKY, G, RAIN, GLOW, addHalos, addParticles, addBeams, addFluid, FLUID });
+  shot = await mod.build({ scene, camera, W, H, SS, INK, SKY, G, RAIN, GLOW, LOOK, applyLook, overlay: haloScene, addHalos, addParticles, addBeams, addFluid, FLUID });
   let tris = 0, meshes = 0; scene.traverse(o => { if (o.isMesh) { meshes++; tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3 * (o.count || 1); } });
   return { meshes, tris: Math.round(tris), frames: shot.frames ?? 1, float: ftype === THREE.FloatType };
 }
@@ -273,6 +320,9 @@ export function frame(f) {
       blurQ.material.uniforms.tSrc.value = rtB2.texture; blurQ.material.uniforms.uDir.value.set(0, s / (H >> 2)); R.setRenderTarget(rtB1); R.render(blurQ, orthoCam); }
     du.tGlow.value = rtB1.texture; du.uGlow.value = GLOW.amount; du.uTint.value = GLOW.tint;
   }
+  { const u = du; u.tInfo.value = rt.textures[1]; u.uLook.value = LOOK.on ? 1 : 0; u.uVig.value = LOOK.vig; u.uGrain.value = LOOK.grain; u.uSat.value = LOOK.sat; u.uCon.value = LOOK.contrast; u.uSplit.value = LOOK.split;
+    u.uHaze.value = LOOK.haze; u.uHazeN.value = LOOK.hazeNear; u.uHazeF.value = LOOK.hazeFar; u.uDof.value = LOOK.focusUV ? 1 : LOOK.dof; u.uAF.value = LOOK.focusUV ? 1 : 0; u.uBars.value = LOOK.bars; u.uCA.value = LOOK.ca * SS; if (LOOK.focusUV) u.uFUV.value.set(LOOK.focusUV[0], LOOK.focusUV[1]); u.uDofR.value = LOOK.dofRange; u.uDofA.value = LOOK.dofAmt * SS; u.uWide.value = GLOW.on ? LOOK.bloomWide : 0; u.uSeed.value = f % 97; u.uAsp.value = W / H;
+    u.uLift.value = LOOK.lift; u.uGain.value = LOOK.gain; u.uShdT.value = LOOK.shdTint; u.uHiT.value = LOOK.hiTint; u.uHazeC.value = LOOK.hazeCol; }
   downQuad.material.uniforms.tSrc.value = rtInk.texture; downQuad.material.uniforms.uPx.value.set(1 / (W * SS), 1 / (H * SS));
   R.setRenderTarget(null); R.clear(); R.render(downQuad, orthoCam);
   return R.domElement.toDataURL('image/png');

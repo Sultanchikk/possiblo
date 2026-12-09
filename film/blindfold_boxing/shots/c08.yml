@@ -1,0 +1,703 @@
+- id: c08_s001
+  kind: action
+  lines: []
+  src: 'a street at night, rain. Kirito walks home with his white cane, wrap on. Laughter ahead. SFX: rain, a passing car, laughter.'
+  dur: 2.1
+  set: street_rain
+  size: wide
+  camera: track
+  light: sodium orange street lamps, wet reflections on the asphalt, a car's headlights sweep across the wall
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - walk_cane
+    face: wrap, level, dash
+  - who: passer
+    n: 1
+    do:
+    - walk
+    face: normal, level, dash
+  fx: []
+  text: null
+  sfx:
+  - rain
+  - car_pass_wet
+  - laughter_distant
+  music: rain_bed
+  note: Hood up, cane tapping. One passer hurries the other way under an umbrella. Dex's group is three dark shapes under an awning far ahead.
+  dur_plan: 3.0
+  t0: 0.0
+- id: c08_s002
+  kind: narrator
+  lines:
+  - Three months before the fight, you hear a voice you have not heard in almost five years.
+  dur: 2.92
+  set: street_rain
+  size: medium
+  camera: push_in
+  light: sodium orange from above, rain streaks backlit, the wrap wet and shining
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - walk_cane
+    - stop
+    - tilt_head
+    face: wrap, frown, dash
+  fx:
+  - ring
+  text: THREE MONTHS BEFORE THE FIGHT
+  sfx:
+  - rain
+  - cane_tap
+  - voice_ahead_muffled
+  music: rain_bed_tense
+  note: Slow push from medium to an extreme close-up of his ear under the hood. He stops mid-step; a faint ring arrives from ahead at the word
+    "voice".
+  dur_plan: 7.4
+  t0: 2.1
+  audio:
+  - file: n08.mp3
+    start: 0.0
+    end: 4.72
+    at: -2.0
+- id: c08_s003
+  kind: dialogue
+  lines:
+  - 'Dex: Look who''s out. Careful, there''s a step.'
+  dur: 3.12
+  set: street_rain
+  size: medium
+  camera: static
+  light: sodium orange; under the shop awning a dry patch, rain falling as a curtain in front
+  cast:
+  - who: dex
+    do:
+    - pocket
+    - talk
+    face: normal, raised, smirk
+  - who: dex_friend
+    n: 2
+    do:
+    - stand
+    - smile
+    face: normal, level, smirk
+  fx: []
+  text: null
+  sfx:
+  - rain
+  - awning_drips
+  music: rain_bed_tense
+  note: Dex, 17, under an awning, hands in his jacket pockets. Camera level with him.
+  dur_plan: 3.3
+  t0: 5.02
+  audio:
+  - file: dex_02.mp3
+    start: 0.0
+    end: 1.04
+    at: 0.0
+  - file: dex_02.mp3
+    start: 1.44
+    end: 3.12
+    at: 1.24
+- id: c08_s004
+  kind: narrator
+  lines:
+  - There is no step.
+  - His two friends laugh anyway.
+  dur: 2.88
+  set: street_rain
+  size: insert
+  camera: static
+  light: sodium orange in a puddle on flat pavement
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - walk_cane
+    face: wrap, level, dash
+  - who: dex_friend
+    n: 2
+    do:
+    - laugh
+    - point
+    face: happy, raised, teeth
+  - who: dex
+    do:
+    - pocket
+    - smile
+    face: normal, level, smirk
+  fx: []
+  text: null
+  sfx:
+  - cane_tap_flat
+  - rain
+  - laughter_close
+  music: rain_bed_tense
+  note: 'Ground level. The cane tip searches for the step, taps flat wet pavement twice. Only the cane and his shoe in frame. | then (c08_s005,
+    medium, static): '
+  dur_plan: 4.6
+  t0: 8.14
+  merged:
+  - c08_s005
+  audio:
+  - file: n08.mp3
+    start: 5.2
+    end: 6.16
+    at: 0.0
+  - file: n08.mp3
+    start: 6.56
+    end: 8.08
+    at: 1.16
+- id: c08_s006
+  kind: dialogue
+  lines:
+  - 'Dex''s friend: Hey, blind boy. Want some sugar? It''s white.'
+  dur: 3.24
+  set: street_rain
+  size: close
+  camera: static
+  light: sodium orange, the white sugar packet catching the lamp
+  cast:
+  - who: dex_friend
+    n: 1
+    do:
+    - talk
+    - shake_packet
+    face: normal, raised, smirk
+  - who: kirito
+    age: 17
+    do:
+    - stand
+    - flinch
+    face: wrap, frown, grim
+  fx: []
+  text: null
+  sfx:
+  - sugar_rattle_amplified
+  - rain
+  music: rain_bed_tense
+  note: The friend shakes a paper sugar packet right next to Kirito's ear (the rattle is what he hears; a nod to the lime). Kirito flinches at
+    the sound. Friend shot level.
+  dur_plan: 3.7
+  t0: 11.02
+  audio:
+  - file: dex_friend_01.mp3
+    start: 0.0
+    end: 0.8
+    at: 0.0
+  - file: dex_friend_01.mp3
+    start: 1.12
+    end: 2.08
+    at: 1.0
+  - file: dex_friend_01.mp3
+    start: 2.32
+    end: 3.2
+    at: 2.16
+- id: c08_s007
+  kind: action
+  lines: []
+  src: 'close on Kirito''s hand tightening on the cane. SFX: the cane''s grip creaking.'
+  dur: 1.4
+  set: street_rain
+  size: extreme_close
+  camera: push_in
+  light: sodium orange rim on wet knuckles, rain beads on the cane
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - fist:cane
+    face: wrap, frown, grim
+  fx: []
+  text: null
+  sfx:
+  - grip_creak
+  - rain
+  music: rain_bed_swell
+  note: The fist closes on the cane handle; do not raise the arm.
+  dur_plan: 2.0
+  t0: 14.26
+- id: c08_s008
+  kind: narrator
+  lines:
+  - You drop the cane.
+  dur: 1.5
+  set: street_rain
+  size: insert
+  camera: static
+  light: sodium orange on the puddle; the falling cane splits the reflection
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - drop:cane
+    - guard
+    face: wrap, frown, grim
+  fx:
+  - slowmo
+  text: null
+  sfx:
+  - cane_clatter_wet
+  - rain_drops_out
+  music: null
+  note: Ground level. The white cane bounces in the puddle in slow motion; behind it his feet slide into a boxing stance. The rain sound thins
+    to single drops.
+  dur_plan: 2.1
+  t0: 15.66
+  audio:
+  - file: n08.mp3
+    start: 8.56
+    end: 9.52
+    at: -1.4
+- id: c08_s009a
+  kind: silent
+  lines: []
+  src: the alley. The friend swings;
+  dur: 0.72
+  set: street_rain
+  size: extreme_close
+  camera: static
+  light: sodium orange through the alley mouth, the back of the alley black
+  cast:
+  - who: dex_friend
+    n: 1
+    do:
+    - right_hand
+    face: rage, frown, teeth
+  fx: []
+  text: null
+  sfx:
+  - wet_sleeve_swish_amplified
+  music: null
+  note: Sound beat. Only the wet sleeve, throwing off a spray of drops.
+  dur_plan: 1.2
+  t0: 17.16
+- id: c08_s009b
+  kind: silent
+  lines: []
+  src: Kirito hears it and slips it.
+  dur: 0.72
+  set: street_rain
+  size: medium
+  camera: static
+  light: sodium orange, backlit rain
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - slip
+    face: wrap, level, grim
+  - who: dex_friend
+    n: 1
+    do:
+    - right_hand
+    face: rage, frown, teeth
+  fx:
+  - slowmo
+  text: null
+  sfx:
+  - whoosh
+  music: null
+  note: Knee-height camera. The fist passes through the rain where his head was; the drops part around it.
+  dur_plan: 1.2
+  t0: 17.88
+- id: c08_s009c
+  kind: silent
+  lines: []
+  src: A second swing; Kirito counters once.
+  dur: 0.6
+  set: street_rain
+  size: medium
+  camera: static
+  light: sodium orange; one white flash on impact
+  cast:
+  - who: dex_friend
+    n: 1
+    do:
+    - hook
+    face: rage, frown, teeth
+  - who: kirito
+    age: 17
+    do:
+    - counter
+    face: wrap, frown, grim
+  fx:
+  - flash
+  text: null
+  sfx:
+  - whoosh
+  - jaw_crack
+  music: null
+  dur_plan: 1.0
+  t0: 18.6
+- id: c08_s009d
+  kind: silent
+  lines: []
+  src: The friend hits a wet wall and slides down, holding his jaw.
+  dur: 0.84
+  set: street_rain
+  size: wide
+  camera: static
+  light: sodium orange smeared on the wet brick
+  cast:
+  - who: dex_friend
+    n: 1
+    do:
+    - slide_down_wall
+    - hold_jaw
+    face: closed, sad, zigzag
+  - who: kirito
+    age: 17
+    do:
+    - guard
+    - still
+    face: wrap, frown, grim
+  fx: []
+  text: null
+  sfx:
+  - body_on_wet_brick
+  - groan
+  music: null
+  dur_plan: 1.4
+  t0: 19.2
+- id: c08_s009e
+  kind: silent
+  lines: []
+  src: 'Dex is already running away. SFX/MUSIC: rain, one swing, one crack, footsteps fading.'
+  dur: 0.72
+  set: street_rain
+  size: wide
+  camera: static
+  light: sodium orange; Dex runs out of the lamp light into black
+  cast:
+  - who: dex
+    do:
+    - run_away
+    face: normal, raised, o
+  - who: dex_friend
+    n: 1
+    do:
+    - run_away
+    face: normal, raised, o
+  - who: kirito
+    age: 17
+    do:
+    - guard
+    - listen
+    face: wrap, level, dash
+  fx: []
+  text: null
+  sfx:
+  - footsteps_splashing_fade
+  - rain
+  music: null
+  note: Kirito's back in the foreground, still in guard; Dex and the second friend splash off down the street.
+  dur_plan: 1.2
+  t0: 20.04
+- id: c08_s010
+  kind: narrator
+  lines:
+  - One punch.
+  - His jaw breaks in two places.
+  dur: 3.48
+  set: street_rain
+  size: medium
+  camera: static
+  light: sodium orange frozen; the rain hangs as still streaks
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - counter
+    face: wrap, frown, grim
+  - who: dex_friend
+    n: 1
+    do:
+    - hook
+    face: closed, frown, zigzag
+  fx:
+  - freeze
+  - flash
+  - chalk_line
+  text: null
+  sfx:
+  - impact_echo
+  - chalk_scratch
+  - two_crack_ticks
+  music: null
+  note: 'Replay of the impact from s009c, frozen. | then (c08_s011, close, push_in): A chalk jaw outline draws over his face; two jagged crack
+    marks appear, one on each tick.'
+  dur_plan: 4.1
+  t0: 20.76
+  merged:
+  - c08_s011
+  audio:
+  - file: n08.mp3
+    start: 10.0
+    end: 10.92
+    at: 0.0
+  - file: n08.mp3
+    start: 11.12
+    end: 13.28
+    at: 1.12
+- id: c08_s012
+  kind: action
+  lines: []
+  src: 'the gym, later that night. Kirito sits dripping on a bench, his hands shaking. Nana stands in front of him, the radio silent. SFX: rain
+    on the window, a dripping sleeve.'
+  dur: 2.1
+  set: gym_nana
+  size: wide
+  camera: static
+  light: 'night: one bare bulb plus orange street light through the rain-streaked window; the radio dark on the sill'
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - sit_relax
+    - tremble
+    face: wrap, sad, frown
+  - who: nana
+    do:
+    - stand
+    - still
+    face: normal, frown, dash
+  fx: []
+  text: null
+  sfx:
+  - rain_on_window
+  - drip_from_sleeve
+  music: null
+  note: Nana from behind in the foreground, small and out of focus; Kirito on the bench beyond her. A puddle grows under his sleeve.
+  dur_plan: 3.0
+  t0: 24.24
+- id: c08_s013
+  kind: dialogue
+  lines:
+  - 'Kirito: He said it first. I heard him.'
+  dur: 2.64
+  set: gym_nana
+  size: close
+  camera: static
+  light: 'night: the bulb above, street-light orange on the wet wrap'
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - sit_relax
+    - tremble
+    - talk
+    face: wrap, sad, frown
+  fx: []
+  text: null
+  sfx:
+  - rain_on_window
+  - drip
+  music: null
+  note: Camera below him. His shaking hands in the foreground.
+  dur_plan: 3.3
+  t0: 26.34
+  audio:
+  - file: kirito_05.mp3
+    start: 0.0
+    end: 1.36
+    at: 0.0
+  - file: kirito_05.mp3
+    start: 1.44
+    end: 2.32
+    at: 1.56
+- id: c08_s014
+  kind: dialogue
+  lines:
+  - 'Nana: You heard him. You didn''t listen.'
+  dur: 2.8
+  set: gym_nana
+  size: medium
+  camera: static
+  light: 'night: Nana a backlit silhouette against the bulb'
+  cast:
+  - who: nana
+    do:
+    - stand
+    - point
+    face: normal, frown, grim
+  - who: kirito
+    age: 17
+    do:
+    - sit_relax
+    - still
+    face: wrap, sad, dash
+  fx: []
+  text: null
+  sfx:
+  - rain_on_window
+  music: null
+  note: Over Nana's shoulder, from behind. She taps a finger against her own ear on "listen".
+  dur_plan: 2.9
+  t0: 28.98
+  audio:
+  - file: nana_13.mp3
+    start: 0.0
+    end: 1.04
+    at: 0.0
+  - file: nana_13.mp3
+    start: 1.44
+    end: 2.8
+    at: 1.24
+- id: c08_s015
+  kind: narrator
+  lines:
+  - The friend doesn't press charges.
+  - Dex's father makes sure of that.
+  dur: 3.72
+  set: hospital_room
+  size: medium
+  camera: static
+  light: flat cool daylight from the window
+  cast:
+  - who: dex_friend
+    n: 1
+    do:
+    - lie_in_bed
+    - wave
+    face: normal, frown, grim
+  - who: passer
+    n: 1
+    do:
+    - present
+    face: normal, level, dash
+  - who: dex_father
+    do:
+    - hold_envelope
+    - phone
+    face: normal, level, smirk
+  fx: []
+  text: null
+  sfx:
+  - heart_monitor
+  - paper_rustle
+  - envelope_on_blanket
+  - phone_buzz
+  music: low_drone
+  note: 'Jaw wired, a bandage round his head. A police officer (passer in uniform) holds out a complaint form and a pen; the friend waves it away.
+    | then (c08_s016, medium, pan): Pan to the bedside. The father sets a thick envelope on the blanket without looking up from his phone. Level
+    camera.'
+  dur_plan: 5.4
+  t0: 31.78
+  merged:
+  - c08_s016
+  audio:
+  - file: n08.mp3
+    start: 13.52
+    end: 15.12
+    at: -0.0
+  - file: n08.mp3
+    start: 15.28
+    end: 17.0
+    at: 1.8
+- id: c08_s017
+  kind: narrator
+  lines:
+  - He doesn't want a court asking what happened on a school field almost five years ago.
+  dur: 4.36
+  set: school_field
+  size: wide
+  camera: push_in
+  light: low orange dusk sun, long shadows, warm soft flashback grade; ghosts and chalk in pale white
+  cast:
+  - who: dex
+    age: 13
+    do:
+    - reach:powder
+    face: rage, frown, grim
+  - who: dex_friend
+    n: 2
+    age: 13
+    do:
+    - stand
+    - stare
+    face: normal, raised, o
+  - who: kirito
+    age: 13
+    do:
+    - walk
+    - turn
+    face: normal, raised, o
+  fx:
+  - timelapse_ghost
+  - chalk_line
+  text: null
+  sfx:
+  - crickets
+  - cart_wheel_squeak
+  - gavel_tap
+  music: low_drone_memory
+  note: Slow push toward the line-marking cart. The kids from Chunk 2 replay as faint ghosts; on "court" a chalk judge's bench and gavel draw
+    themselves over the field, the gavel taps once on "asking", then the chalk and the ghosts blow away with the powder.
+  dur_plan: 7.0
+  t0: 35.5
+  audio:
+  - file: n08.mp3
+    start: 17.2
+    end: 21.36
+    at: 0.0
+- id: c08_s018
+  kind: narrator
+  lines:
+  - Nana doesn't speak to you for a week.
+  - The radio stays off.
+  - It is the quietest week of your life, and you can hear everything.
+  dur: 8.16
+  set: gym_nana
+  size: wide
+  camera: static
+  light: 'day: cool window light, shifting across the floor as days pass'
+  cast:
+  - who: nana
+    do:
+    - sweep
+    - walk
+    face: normal, frown, dash
+  - who: kirito
+    age: 17
+    do:
+    - hit_bag
+    face: wrap, sad, grim
+  fx:
+  - timelapse_ghost
+  - ring
+  text: null
+  sfx:
+  - broom_strokes
+  - bag_thuds_sparse
+  - room_tone
+  - tap_drip
+  - dryer_thump_below
+  - moth_on_bulb
+  - chain_creak
+  - distant_siren
+  music: null
+  note: 'Locked-off wide, a week of days. Nana, far and small, sweeps past him again and again without turning her head. Window light jumps between
+    days. | then (c08_s019, insert, static):  | then (c08_s020, wide, pull_out): Start close on Kirito alone on the ring apron, pull out to the
+    whole dark gym. Each small sound gets its own soft ring at its source as it plays (dripping tap, dryer thump through the floor, moth on the
+    bulb, the bag chain, a siren outside), and his head turns to each.'
+  dur_plan: 11.600000000000001
+  t0: 39.86
+  merged:
+  - c08_s019
+  - c08_s020
+  audio:
+  - file: n08.mp3
+    start: 21.68
+    end: 23.84
+    at: 0.0
+  - file: n08.mp3
+    start: 23.88
+    end: 25.52
+    at: 2.36
+  - file: n08.mp3
+    start: 25.6
+    end: 29.36
+    at: 4.2

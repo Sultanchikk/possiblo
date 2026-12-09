@@ -1,0 +1,708 @@
+- id: c06_s001
+  kind: action
+  lines: []
+  src: 'the gym. Kirito skips rope, the wrap on his eyes, and the rope never touches his feet. SFX: the rope tapping the floor in a perfect rhythm.'
+  dur: 2.1
+  set: gym_nana
+  size: wide
+  camera: static
+  light: day, cool window light in long beams, dust in the air
+  cast:
+  - who: kirito
+    age: 13
+    do:
+    - skip_rope
+    face: wrap, level, dash
+  - who: old_boxer
+    n: 2
+    do:
+    - skip_rope
+    face: normal, level, grim
+  fx: []
+  text: null
+  sfx:
+  - rope_tap_rhythm
+  - radio_music_low
+  music: rhythm_light
+  note: Floor-level camera. Two old men in the background skip very slowly, out of time with him (a callback to Chunk 2).
+  dur_plan: 3.0
+  t0: 0.0
+- id: c06_s002
+  kind: narrator
+  lines:
+  - Skipping rope is easy.
+  - The rope tells you where it is every time it hits the floor.
+  dur: 2.64
+  set: gym_nana
+  size: medium
+  camera: static
+  light: day, cool window light from the side
+  cast:
+  - who: kirito
+    age: 13
+    do:
+    - skip_rope
+    face: wrap, level, smile
+  fx:
+  - ring
+  - slowmo
+  text: null
+  sfx:
+  - rope_tap_rhythm
+  - rope_tap_rhythm_close
+  music: rhythm_light
+  dur_plan: 7.9
+  t0: 2.1
+  note: ' | then (c06_s003, extreme_close, tilt): Start on the rope slapping the floor (a sound ring at every hit, in slow motion), then tilt
+    up to the wrap and his ear. The ring reaches the ear on the beat.'
+  merged:
+  - c06_s003
+  audio:
+  - file: n06.mp3
+    start: 0.0
+    end: 1.52
+    at: -2.0
+  - file: n06.mp3
+    start: 1.68
+    end: 4.4
+    at: -0.28
+- id: c06_s004
+  kind: action
+  lines: []
+  src: 'the heavy bag is set swinging. Kirito stands still in its path and clicks his tongue twice. SFX: two tongue clicks, a faint echo off the
+    bag.'
+  dur: 1.4
+  set: gym_nana
+  size: wide
+  camera: static
+  light: day, cool window light, the bag's shadow swinging across the floor
+  cast:
+  - who: nana
+    do:
+    - reach:heavy_bag
+    face: normal, level, dash
+  - who: kirito
+    age: 13
+    do:
+    - still
+    - click_tongue
+    face: wrap, level, dash
+  fx:
+  - ring
+  text: null
+  sfx:
+  - chain_creak
+  - tongue_click
+  - tongue_click
+  - echo_faint
+  music: null
+  note: Nana's arm and back on the edge of the frame shove the bag. Kirito stands square in its arc.
+  dur_plan: 2.0
+  t0: 4.74
+- id: c06_s005
+  kind: narrator
+  lines:
+  - The heavy bag is harder.
+  - It doesn't make a sound until it hits you.
+  - So you make the sound.
+  - Two clicks of the tongue, and you listen for the echo.
+  dur: 7.24
+  set: gym_nana
+  size: medium
+  camera: static
+  light: day, cool window light
+  cast:
+  - who: kirito
+    age: 13
+    do:
+    - still
+    - tilt_head
+    - listen
+    face: wrap, frown, dash
+  fx:
+  - freeze
+  - ring
+  - chalk_line
+  text: null
+  sfx:
+  - chain_creak_faint
+  - silence
+  - bag_thud_heavy
+  - body_on_wood
+  - tongue_click
+  - echo_return
+  music: null
+  note: 'The bag swings in and out of frame silently behind him; he turns his head the wrong way. | then (c06_s006, medium, handheld): Two seconds
+    of real silence as the bag swings in, then the thud and he goes flat on his back. Freeze-frame on the fall for a beat. | then (c06_s007, extreme_close,
+    static): Sound-source ECU of the mouth, the wrap edge at the top of the frame. | then (c06_s008, wide, pan): Side view. Two rings leave his
+    mouth, travel to the swinging bag, and a fainter ring bounces back to his ear. The camera pans with the ring out and back.'
+  dur_plan: 14.1
+  t0: 6.14
+  merged:
+  - c06_s006
+  - c06_s007
+  - c06_s008
+  audio:
+  - file: n06.mp3
+    start: 4.64
+    end: 6.16
+    at: -1.4
+  - file: n06.mp3
+    start: 6.32
+    end: 8.48
+    at: 0.32
+  - file: n06.mp3
+    start: 8.6
+    end: 10.04
+    at: 2.68
+  - file: n06.mp3
+    start: 10.24
+    end: 12.96
+    at: 4.32
+- id: c06_s009
+  kind: narrator
+  lines:
+  - Some blind people find their way around with tongue clicks.
+  dur: 2.84
+  set: street_bluehour
+  size: wide
+  camera: track
+  light: blue hour, warm café windows, wet pavement
+  cast:
+  - who: passer
+    do:
+    - walk_cane
+    - click_tongue
+    face: closed, level, dash
+  - who: passer
+    n: 3
+    do:
+    - walk
+    face: normal, level, dash
+  fx:
+  - ring
+  text: null
+  sfx:
+  - tongue_click
+  - echo_off_wall
+  - street_ambience
+  - cane_tap
+  music: fact_pulse
+  note: A blind passer walks confidently past parked bikes, clicking; rings bounce back from a lamp post and a café table and he steps around
+    them. Background passers walk by and pay no attention.
+  dur_plan: 4.5
+  t0: 13.38
+  audio:
+  - file: n06.mp3
+    start: 13.28
+    end: 15.92
+    at: 0.0
+- id: c06_s010
+  kind: narrator
+  lines:
+  - In two thousand eleven, scientists scanned two of the best.
+  - The echoes lit up the part of their brain made for seeing.
+  dur: 6.44
+  set: chalk_board
+  size: insert
+  camera: static
+  light: chalk white on a matte black board, soft warm vignette
+  cast: []
+  fx:
+  - chalk_line
+  - ring
+  - glow
+  text: 2011 · BRAIN SCAN
+  sfx:
+  - chalk_scratch
+  - scanner_hum
+  - echo_return
+  - soft_chime
+  music: fact_pulse
+  note: 'Chalk draws a scanner tube and slides two chalk stick figures into it one after the other. | then (c06_s011, insert, push_in): The same
+    chalk brain as c04_s017. Echo rings come in at the ear and the visual area at the back lights up.'
+  dur_plan: 9.9
+  t0: 16.22
+  merged:
+  - c06_s011
+  audio:
+  - file: n06.mp3
+    start: 16.08
+    end: 19.28
+    at: 0.0
+  - file: n06.mp3
+    start: 19.44
+    end: 22.28
+    at: 3.4
+- id: c06_s012
+  kind: narrator
+  lines:
+  - One of the two went blind at fourteen.
+  dur: 2.36
+  set: chalk_board
+  size: insert
+  camera: static
+  light: chalk on black
+  cast: []
+  fx:
+  - chalk_line
+  - pop_text
+  text: BLIND AT 14
+  sfx:
+  - chalk_scratch
+  music: fact_pulse
+  note: One of the two chalk figures is circled; a chalk band appears over its eyes.
+  dur_plan: 3.7
+  t0: 22.66
+  audio:
+  - file: n06.mp3
+    start: 22.48
+    end: 24.64
+    at: 0.0
+- id: c06_s013
+  kind: narrator
+  lines:
+  - Older than you.
+  dur: 1.5
+  set: gym_nana
+  size: close
+  camera: static
+  light: day, cool window light, half his face in shadow
+  cast:
+  - who: kirito
+    age: 13
+    do:
+    - still
+    - click_tongue
+    face: wrap, frown, grim
+  fx: []
+  text: null
+  sfx:
+  - tongue_click
+  - chain_creak
+  music: null
+  note: Knee-height camera. Back from the chalk to the 13-year-old in the bag's path, jaw set.
+  dur_plan: 1.6
+  t0: 25.02
+  audio:
+  - file: n06.mp3
+    start: 25.04
+    end: 26.04
+    at: 0.0
+- id: c06_s014a
+  kind: silent
+  part: 1
+  lines: []
+  src: the bag swings at Kirito.
+  dur: 0.84
+  set: gym_nana
+  size: wide
+  camera: static
+  light: day, cool window light, the bag a dark mass against the window
+  cast:
+  - who: kirito
+    age: 13
+    do:
+    - guard
+    - still
+    face: wrap, level, grim
+  fx: []
+  text: null
+  sfx:
+  - whoosh_low
+  - chain_creak
+  music: null
+  note: Low angle from behind the bag as it swings towards him.
+  dur_plan: 1.4
+  t0: 26.52
+- id: c06_s014b
+  kind: silent
+  part: 2
+  lines: []
+  src: He clicks, leans, and the bag misses him by a finger.
+  dur: 0.96
+  set: gym_nana
+  size: close
+  camera: static
+  light: day, cool window light
+  cast:
+  - who: kirito
+    age: 13
+    do:
+    - click_tongue
+    - slip
+    face: wrap, level, dash
+  fx:
+  - ring
+  - slowmo
+  text: null
+  sfx:
+  - tongue_click
+  - whoosh
+  music: null
+  note: Slow motion. The bag's leather passes a finger's width from his nose.
+  dur_plan: 1.6
+  t0: 27.36
+- id: c06_s014c
+  kind: silent
+  part: 3
+  lines: []
+  src: It swings back; he clicks, slips, hooks it as it passes.
+  dur: 1.08
+  set: gym_nana
+  size: medium
+  camera: snap_zoom
+  light: day, cool window light, dust shaken off the bag
+  cast:
+  - who: kirito
+    age: 13
+    do:
+    - click_tongue
+    - slip
+    - hook
+    face: wrap, frown, teeth
+  fx:
+  - ring
+  - flash
+  text: null
+  sfx:
+  - tongue_click
+  - whoosh
+  - bag_thud_heavy
+  music: null
+  note: A snap zoom on the hook's impact; dust bursts off the bag.
+  dur_plan: 1.8
+  t0: 28.32
+- id: c06_s014d
+  kind: silent
+  part: 4
+  lines: []
+  src: 'The bag spins on its chain. SFX/MUSIC: clicks, a whoosh, one heavy thud, the chain rattling.'
+  dur: 0.72
+  set: gym_nana
+  size: insert
+  camera: tilt
+  light: day, cool window light flickering through the spinning chain
+  cast: []
+  fx: []
+  text: null
+  sfx:
+  - chain_rattle
+  music: null
+  note: Tilt up from the spinning bag to the ceiling hook and the rattling chain.
+  dur_plan: 1.2
+  t0: 29.4
+- id: c06_s015
+  kind: narrator
+  lines:
+  - Some people blind since early childhood can place a sound with one ear blocked.
+  - Most sighted people can't.
+  - In a quiet room, straight ahead, your ears notice a sound move by one degree.
+  dur: 10.84
+  set: chalk_board
+  size: insert
+  camera: static
+  light: chalk white on a matte black board, soft warm vignette
+  cast: []
+  fx:
+  - chalk_line
+  - ring
+  text: 1998
+  sfx:
+  - chalk_scratch
+  - beep_soft
+  - buzzer_soft
+  music: fact_pulse
+  note: 'A chalk head seen from above with one ear plugged (a chalk cross over it). A sound dot pings at the side, and a chalk arrow from the
+    head swings round and hits it exactly. | then (c06_s016, insert, static): A second chalk head beside it, the same ear plugged; its arrow wobbles
+    and misses, and a chalk question mark pops up. | then (c06_s017, insert, push_in): A top-down chalk head with a dot straight ahead. The dot
+    shifts a hair to one side; two thin lines from the head open a tiny wedge, labelled 1°. Push in on the wedge.'
+  dur_plan: 14.9
+  t0: 30.12
+  merged:
+  - c06_s016
+  - c06_s017
+  audio:
+  - file: n06.mp3
+    start: 26.32
+    end: 30.72
+    at: 0.0
+  - file: n06.mp3
+    start: 30.88
+    end: 32.4
+    at: 4.6
+  - file: n06.mp3
+    start: 32.64
+    end: 36.96
+    at: 6.32
+- id: c06_s018
+  kind: narrator
+  lines:
+  - At arm's length, one degree is about half an inch.
+  - You know which side a glove is on before it leaves.
+  - So there is a way in.
+  dur: 7.28
+  set: gym_nana
+  size: close
+  camera: static
+  light: day, cool window light; the chalk overlay bright white
+  cast:
+  - who: kirito
+    age: 13
+    do:
+    - reach
+    - still
+    face: wrap, level, dash
+  - who: old_boxer
+    do:
+    - guard
+    - jab
+    face: normal, frown, grim
+  fx:
+  - chalk_line
+  - ring
+  text: ½ INCH
+  sfx:
+  - chalk_scratch
+  - glove_creak
+  - whoosh
+  - shoe_squeak
+  - breath_out
+  music: fact_pulse
+  note: 'Hybrid shot. Kirito''s arm is straight out; the chalk 1° wedge from c06_s017 is laid over the real picture from his head to his gloved
+    fist, with a tiny ½-inch bracket at the end. | then (c06_s019, extreme_close, static): Sound-source ECU. The old boxer''s left glove creases
+    and creaks, giving off a small ring; rack focus to Kirito behind it, whose head is already tipping to that side as the jab leaves. | then
+    (c06_s020, medium, push_in): Floor-level camera, pushing in. The first time he looks dangerous.'
+  dur_plan: 12.4
+  t0: 40.96
+  merged:
+  - c06_s019
+  - c06_s020
+  audio:
+  - file: n06.mp3
+    start: 37.12
+    end: 39.92
+    at: 0.0
+  - file: n06.mp3
+    start: 40.08
+    end: 42.52
+    at: 3.0
+  - file: n06.mp3
+    start: 42.72
+    end: 44.16
+    at: 5.64
+- id: c06_s021
+  kind: narrator
+  lines:
+  - It just takes the gym radio, on full, every single day.
+  dur: 3.8
+  set: gym_nana
+  size: insert
+  camera: static
+  light: window light cycling day to night to day through the shot
+  cast:
+  - who: nana
+    do:
+    - reach:radio_knob
+    face: normal, level, dash
+  fx:
+  - timelapse_ghost
+  - ring
+  text: null
+  sfx:
+  - knob_click
+  - radio_crowd_roar
+  - radio_commentator
+  music: rhythm_build
+  note: The radio and Nana's hand, the same move each day. Time-lapse as the window light cycles, the radio is cranked to full again and again,
+    and ghosted sparring silhouettes flicker past behind it.
+  dur_plan: 5.0
+  t0: 48.24
+  audio:
+  - file: n06.mp3
+    start: 44.32
+    end: 47.92
+    at: 0.0
+- id: c06_s022
+  kind: action
+  lines: []
+  src: 'sparring. Kirito, wrap on, against one of the old men in headgear. The radio blares a crowd. SFX: the radio crowd, gloves on gloves.'
+  dur: 2.1
+  set: gym_nana
+  size: wide
+  camera: handheld
+  light: evening, warm bulbs over the ring, the radio's window dark
+  cast:
+  - who: kirito
+    age: 14
+    do:
+    - spar
+    - guard
+    - slip
+    face: wrap, level, grim
+  - who: old_boxer
+    do:
+    - spar
+    - jab
+    face: normal, frown, grim
+  - who: old_boxer
+    n: 2
+    do:
+    - sit
+    - stare
+    face: normal, level, dash
+  fx: []
+  text: null
+  sfx:
+  - radio_crowd_roar
+  - glove_on_glove
+  - shoe_squeak
+  music: rhythm_build
+  note: The old man wears headgear. The other two old men watch from the bench by the ropes.
+  dur_plan: 3.0
+  t0: 52.04
+- id: c06_s023
+  kind: narrator
+  lines:
+  - Your first sparring partners are seventy-four, seventy-six and seventy-nine.
+  - They are slow, and they are proud.
+  dur: 4.76
+  set: gym_nana
+  size: wide
+  camera: pan
+  light: evening, warm bulbs
+  cast:
+  - who: old_boxer
+    n: 3
+    do:
+    - bounce
+    - guard
+    face: normal, level, grim
+  - who: kirito
+    age: 14
+    do:
+    - slip
+    - guard
+    face: wrap, level, dash
+  fx:
+  - pop_text
+  text: 74 · 76 · 79
+  sfx:
+  - knee_creak
+  - radio_crowd
+  - whoosh_slow
+  music: rhythm_build
+  note: 'A pan along three old men in headgear, bouncing very slowly in place; each number pops above its owner as the pan passes. | then (c06_s024,
+    medium, static): A very slow jab; Kirito slips it with plenty of time. The old man raises his glove as if he had landed it, chest out.'
+  dur_plan: 7.3999999999999995
+  t0: 54.14
+  merged:
+  - c06_s024
+  audio:
+  - file: n06.mp3
+    start: 48.16
+    end: 52.4
+    at: -2.0
+  - file: n06.mp3
+    start: 52.44
+    end: 54.56
+    at: 2.44
+- id: c06_s025
+  kind: narrator
+  lines:
+  - At fifteen, one of them lands a hook and sits down to breathe.
+  - He doesn't spar again.
+  - Now you have two sparring partners left.
+  dur: 7.8
+  set: gym_nana
+  size: medium
+  camera: static
+  light: evening, warm bulbs
+  cast:
+  - who: old_boxer
+    do:
+    - hook
+    - sit_stool
+    - breathe_in
+    face: normal, raised, o
+  - who: kirito
+    age: 15
+    do:
+    - guard
+    - flinch
+    face: wrap, raised, o
+  fx:
+  - pop_text
+  text: '15'
+  sfx:
+  - glove_hit_head
+  - radio_crowd_cheer
+  - stool_scrape
+  - heavy_breathing
+  - headgear_on_nail
+  - radio_low
+  - radio_crowd
+  music: null
+  note: 'Two beats: the hook lands clean on Kirito''s jaw (2 s), then the old man lowers himself onto the corner stool, wheezing and proud (3.8
+    s). | then (c06_s026, insert, static): His hand hangs his headgear on a nail; it swings and stops. | then (c06_s027, wide, static): Low angle
+    into the ring. Kirito between two old men; the retired one sits on the bench outside the ropes, his headgear on the nail above him.'
+  dur_plan: 11.2
+  t0: 58.9
+  merged:
+  - c06_s026
+  - c06_s027
+  audio:
+  - file: n06.mp3
+    start: 54.64
+    end: 58.0
+    at: 0.0
+  - file: n06.mp3
+    start: 58.04
+    end: 59.44
+    at: 3.56
+  - file: n06.mp3
+    start: 59.56
+    end: 62.0
+    at: 5.16
+- id: c06_s028
+  kind: narrator
+  lines:
+  - Subscribe.
+  - You don't have to look.
+  dur: 2.04
+  set: gym_nana
+  size: close
+  camera: snap_zoom
+  light: evening, warm bulbs
+  cast:
+  - who: kirito
+    age: 15
+    do:
+    - guard
+    face: wrap, level, dash
+  fx:
+  - pop_text
+  - ring
+  - flash
+  text: SUBSCRIBE
+  sfx:
+  - pop
+  - tongue_click
+  - glove_hit_button
+  - ui_click
+  music: null
+  note: 'An on-screen subscribe button pops up beside his head. It is a generic button, not a platform logo. | then (c06_s029, close, static):
+    Without turning his head, he clicks once, then jabs the button dead centre. It flips to "subscribed".'
+  dur_plan: 3.3
+  t0: 66.7
+  merged:
+  - c06_s029
+  audio:
+  - file: n06.mp3
+    start: 62.28
+    end: 62.88
+    at: 0.0
+  - file: n06.mp3
+    start: 62.96
+    end: 64.0
+    at: 0.8

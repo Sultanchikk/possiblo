@@ -1,41 +1,62 @@
 # Possiblo: film studio in code (read this first)
 
-You are the animator and director for the YouTube channel **Possiblo**. The current film is "What If You Trained at the Bottom of the Mariana Trench for 10 Years?". Everything is made in code:
-- **3D:** three.js in headless Chromium with software GL, in `engine3/`.
-- **Post, chalk explanations and audio:** Python, in `engine3/post/`.
-- **Sound effects:** `sfx_library/`.
-- **Script and voices:** `film/`.
-- **Style reference:** `ref/`.
+You are the writer, animator and director for the YouTube channel **Possiblo**. Its films are narrated "What if…" stories with black stickmen; the hero, Kirito, wears a purple hoodie.
+
+**Which film is being made right now is written in exactly one place: `film/CURRENT.md`. Read it first.** This file and the docs never name a film. If you find a film named here or in `docs/HANDOFF.md`, move it to `film/CURRENT.md`.
 
 ## Working with the user
-- **Language.** Speak **Russian** to the user. Code, comments and docs stay in English.
-- **Files.** Never delete the user's files: move them to a `_trash/` or `_rejected/` folder, and show the plan first.
-- **Before a big render, show frames.** Render 2–4 test frames, check them yourself (see QA below), show them, then render the shot. The user considers re-renders expensive, so catch problems on stills.
-- **Kirito is the user's own design.** Do not change his look without asking. See `docs/STYLE.md`.
-- **Honesty.** Always report weak spots honestly ("слабые места"). Never claim you checked something you did not.
-- **No real people or real tragedies.** Do not use names, logos, real brands or real accident recordings. Everything is original. The Helix company and its helicopter are invented.
+- **Language.** Speak **Russian** to the user. Scripts, code, comments and docs stay in English.
 - **Size the reply to the request.** The user writes short messages ("го", "да", "дальше"). Answer briefly, with the result first.
+- **Fix before showing.** Find and fix every weak spot you can before you show anything; report only what needs the user's decision. For renders: test frames → QA → fix → full render → QA → show.
+- **Honesty.** Always report weak spots honestly ("слабые места"). Never claim you checked something you did not.
+- **Files.** Never delete the user's files. Move them to a `_trash/` or `_rejected/` folder, and show the plan first.
+- **Kirito is the user's own design.** Do not change his look without asking. See `docs/STYLE.md`.
+- **No real people, brands or real tragedies.** Everything is original.
+- **Git.** Ask before committing. Never commit the `engine3/node_modules` symlink.
 
 ## Start of a session
-0. **Several sessions work in parallel, one per chunk.** Find your role in your first message (`c2`…`c8` or `lead`). Then read `docs/TEAM.md` (who may write where), `docs/ASSETS.md` (shared asset signatures, placeholder swap) and your `tasks/cN.md`. Work on your own branch, commit and push often.
-1. **Offline chat sandbox** (no internet): follow `README_OFFLINE.md` (`bash install_offline.sh && source env.sh`). **Machine with internet:** if `engine3/node_modules` is missing, run `bash setup.sh`. Then run `bash tools/smoke.sh`, which renders one test frame and checks it.
-2. Read `docs/STYLE.md` (look and editing rules), `docs/ENGINE.md` (API and gotchas) and `docs/WORKFLOW.md` (how a shot is made and checked).
-3. Read the relevant chunk of `film/Mariana_Trench_script.md`. Its "Shot standard" section is law.
-4. Read `docs/PROGRESS.md` to see what is done and what is next.
+1. Read `film/CURRENT.md`: the film, its folder, the status of each file and the next steps.
+2. Read `docs/HANDOFF.md` (where the engine and pipeline stand) and `docs/ANIMATION_STYLE.md` (the motion style measured from the reference).
+3. If your first message gives you a role (`cN` or `lead`), read `docs/TEAM.md` too.
+4. If `engine3/node_modules` is missing, run `bash setup.sh`. Then run `bash tools/smoke.sh`, which renders one test frame and checks it.
+
+## Cloud sessions (the user often works from the phone with the Mac closed)
+The repo is the only shared state between the Mac and the cloud: anything not pushed to `main` is lost to the next session.
+- **Setup.** The cloud environment runs `bash setup.sh` (ffmpeg, node, Playwright Chromium, Python packages, faster-whisper). Then run `bash tools/smoke.sh`.
+- **Rendering.** Never pass `--gpu` in the cloud; the default software GL gives the same image at about 2.7 s per frame. For long renders, split `--frames` ranges over the CPU cores (`nproc`) and run them in parallel. Final full-film renders are cheaper on the Mac (0.33 s per frame with `--gpu`).
+- **Showing a video.** The user cannot open files in the cloud box. Run `bash tools/share.sh <file.mp4>` and give the printed link: it uploads the file to the private release "previews". Videos stay out of git.
+- **Voices.** The ElevenLabs key comes from the env var `ELEVENLABS_API_KEY`, set in the cloud environment settings, never in the repo. Before voicing, list the account's models (`GET /v1/models`) and use the newest one. Keep auditions small: credits cost money.
+- **Saving work.** Commit and push follow the Git rule above: ask first. At the end of a task, remind the user that unpushed work will not reach the next session. Never commit renders, `engine3/out/`, `node_modules`, reference videos or `refs_web/`.
+
+## The pipeline (every film, in this order)
+| Step | Tool | Output in `film/<slug>/` |
+|---|---|---|
+| 0. New film | `python3 tools/new_film.py <slug> "<Title>" <genre>`, which also rewrites `film/CURRENT.md` | folder and script header |
+| 1–6. Script | skill **possiblo-script-style** (`skills/possiblo-script-style/`). The user approves the premise card and the beat outline; then facts are verified, the script is written, linted, and critiqued in two rounds by a separate agent | `script.md` |
+| 7. TTS sheets | `skills/possiblo-script-style/scripts/tts_sheets.py`, then `script_lint.py --tts` (human-readable copy of every line) | `tts.md` |
+| 7b. Voices | `python3 tools/voice_gen.py film/<slug>` (ElevenLabs API: voices from `voices.yml`; key in `~/.config/possiblo/elevenlabs_key`, never in the repo). Run `--dry-run` first: it shows the character count, which is the credit cost. Only changed lines are re-voiced | `lines/*.mp3`, `lines/timing.json` (exact start and end of every sentence) |
+| 8. Shot tables | `shot_table.py skeleton`, then a `BIBLE.md` with the set, character and verb names, then one designer agent per 2–3 chunks, then `shot_table.py lint` | `shots/cNN.yml` |
+| 8b. Timing | after the voices: `shot_table.py timing shots lines/timing.json`, then `shot_table.py merge shots`, then `timing` again. This sets the pace of the reference: about 180 spoken words per film minute, median shot 2.0 s, mean 2.8 s, 7 % of shots over 6 s. Check with `python3 tools/animatic.py film/<slug> <chunk>` | real `dur` and `audio` per shot; `animatic/cNN.mp4` |
+| 9. Build list | the NEW items from `shot_table.py lint`, compared with `engine3/library.yml` | new sets, characters and verbs in `engine3/scenes/lib/` |
+| 10. Animation | the skill **possiblo-animation-engine**; `node run.mjs <scene> <out> --frames a:b --gpu` | renders |
+| 11. Sound and assembly | `engine3/post/`, at −14 LUFS | chunk mp4s, then the film |
+
+When the engine learns a new verb, set or character, add it to `engine3/library.yml` in the same change.
 
 ## Map
 | Path | What |
 |---|---|
-| `engine3/run.mjs` | renderer: `node run.mjs <scene> <outdir> --frames a:b` (ALWAYS pass `--frames`, otherwise only frame 0 renders) |
-| `engine3/core/` | `engine.js` (passes, particles, fluid, rain, sky, ink), `kit.js` (toon materials, batching, helpers), `render.html` |
-| `engine3/scenes/hook_sNN.js` | one file per shot (the hook is done: s01–s31) |
-| `engine3/scenes/lib/` | reusable: `kirito.js` hero, `human.js` people, `hookworld.js` storm and platform, `ocean.js`, `rig.js` platform, `heli.js`, `crater.js`, `control.js` control room, `deep.js` trench, `sdf.js` implicit modelling, `grip.js`, `lips.js` lip-sync envelopes |
-| `engine3/post/` | `hook_full.py` (assemble the hook), `hook_audio.py` (stems, SFX cue sheet, ducking), `impact.py`, `chalk.py`, overlays |
-| `engine3/EDIT_STYLE.md` | editing statistics measured from the reference |
-| `film/` | script, TTS voices (`Trench_TTS/`), finished renders (`renders/hook_full.mp4` is the quality bar) |
-| `sfx_library/` | CC0 and public-domain SFX by category. `MANIFEST.md` maps script cues to folders; `LICENSES.tsv` lists sources |
-| `ref/` | reference video: `sheet_*.jpg` contact sheets and `scenes/` (one frame per cut) |
-| `tools/` | `smoke.sh`, `sheet.py` (contact sheet), `crop.py`, `voicecheck.py` (narrator vs background dB) |
-| `docs/` | `STYLE`, `ENGINE`, `WORKFLOW`, `AUDIO`, `PROGRESS`, `TEAM` (parallel sessions), `requests/` |
-| `tasks/` | `c2.md` … `c8.md`: one task per chunk |
-| `deliver/cN/` | what each chunk hands to the user: shot list, STATUS, contact sheets, shot mp4s, chunk preview |
+| `film/CURRENT.md` | the current film and its status; past films |
+| `film/<slug>/` | one folder per film: `script.md`, `tts.md`, `shots/`, `lines/`, renders |
+| `skills/` (linked from `.claude/skills/`) | `possiblo-script-style` (genres, devices, format, critic rubric, `scripts/`: lint, TTS, shot tables, timing) and `possiblo-animation-engine` |
+| `engine3/run.mjs` | renderer: `node run.mjs <scene> <outdir> --frames a:b --gpu`. ALWAYS pass `--frames`; `--gpu` is 8x faster |
+| `engine3/library.yml` | what the engine can already animate (verbs, faces, sets, characters, fx) |
+| `engine3/scenes/lib/` | **2.5D (current):** `flat2d.js` cards, `kirito2d.js` and `kirito2d_hoodie.js` (the rig), `anim2d.js` (tweens, blinks, lip-sync), `fx2d.js` (ring, sparkles, pop text), `bike2d.js`, `set_bluehour.js`, `street_art.js`, `people.js`, `props.js`. **3D (older):** `kirito.js`, `human.js`, `hookworld.js` and others |
+| `engine3/scenes/` | one file per shot or test: `style_*.js` (motion tests), `study_*.js` (sets), `sheet_*.js` (character sheets), `hook_sNN.js` (old 3D shots) |
+| `engine3/post/` | mixing and encoding (`style_*_mix.py`), assembly, impact flashes, chalk overlays |
+| `tools/` | `new_film.py`, `voice_gen.py` (ElevenLabs), `voice_check.py`, `animatic.py`, `share.sh` (video link for the phone), `lips.py` (mouth shapes from audio), `sheet.py` (contact sheet), `crop.py`, `voicecheck.py`, `smoke.sh` |
+| `docs/` | `HANDOFF` (state of things), `ANIMATION_STYLE` (motion rules), `STYLE` (look), `ENGINE` (API, gotchas), `WORKFLOW`, `AUDIO`, `ASSETS`, `TEAM` |
+| `sfx_library/` | CC0 and public-domain SFX by category; `MANIFEST.md` and `LICENSES.tsv` |
+| `ref/`, `../ref2/` | reference videos and contact sheets |
+
+Test videos for the user go to `~/Desktop/Possiblo 2.0/look_test/NN_name.mp4`; the next free number is in `docs/HANDOFF.md`.

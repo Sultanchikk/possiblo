@@ -1,0 +1,51 @@
+# What the 2D engine can already animate. The shot table (skills/possiblo-script-style/references/format.md) uses these names.
+# Anything else is allowed in a shot table but is reported by tools/shot_lint.py as NEW, so it can be built before animation starts.
+# Keep this file in step with scenes/lib/kirito2d_hoodie.js, kirito2d.js, fx2d.js and the set files.
+
+verbs:          # body actions (a verb may take an object: "reach:coin")
+  # legs and whole body
+  - stand          # relaxed stance (ARM relaxed)
+  - walk           # walk cycle, any speed
+  - stop           # walk → stand with settle
+  - turn           # turn on the spot (turn -1..1)
+  - sit            # on a chair / stool
+  - sit_relax      # slumped sit
+  - plank          # push-up plank; with reps → push_up
+  - push_up
+  - grip_bike      # standing astride a bike, hands on the bar
+  - mount_bike
+  - ride_bike
+  - dip            # anticipation dip before an action
+  # arms
+  - talk           # talking gesture
+  - shrug
+  - point
+  - present        # open-palm presenting gesture
+  - reach
+  - fist           # raise a clenched fist
+  - hips           # hands on hips
+  - think          # hand to chin
+  - wave
+  - pocket         # hands in hoodie pocket
+  - phone          # hold and look at a phone
+  - blink
+
+faces:
+  eyes: [normal, happy, blink, rage, closed]       # "closed" = blink held
+  brows: [level, frown, raised, sad]
+  mouths: [none, dash, smile, smirk, frown, grim, o, shout, snarl, teeth, zigzag]
+  speech: [mm, eh, ah, o, oo]                       # lip-sync visemes, driven by tools/lips.py, not written per shot
+
+characters:      # drawn and rigged
+  - kirito         # hero, purple hoodie (approved design, do not change)
+  - passer         # generic background people (scenes/lib/people.js)
+
+sets:            # built and lit
+  - street_bluehour   # European street at blue hour, café, bikes (scenes/lib/set_bluehour.js)
+  - kitchen           # scenes/study_kitchen.js
+
+props: [bike]
+
+sizes: [extreme_wide, wide, medium, close, extreme_close, insert]
+cameras: [static, push_in, pull_out, pan, track, tilt, crane, orbit, handheld, snap_zoom]
+fx: [ring, sparkles, pop_text, glow, slowmo, freeze, flash, chalk_line, timelapse_ghost]

@@ -1,0 +1,748 @@
+- id: c07_s001a
+  kind: action
+  lines: []
+  src: 'extreme close-ups in a row: a shoulder rolling inside a sweatshirt'
+  dur: 0.7
+  set: gym_nana
+  size: extreme_close
+  camera: static
+  light: 'evening: one warm bulb raking across grey sweatshirt cotton, deep shadow in the folds'
+  cast:
+  - who: old_boxer
+    n: 1
+    do:
+    - guard
+    - roll_shoulder
+    face: normal, level, dash
+  fx: []
+  text: null
+  sfx:
+  - cloth_rub_amplified
+  music: low_pulse_in
+  note: Only the shoulder in frame. Cloth sound mixed far too loud and close.
+  dur_plan: 1.0
+  t0: 0.0
+- id: c07_s001b
+  kind: action
+  lines: []
+  src: a shoe twisting on canvas
+  dur: 0.7
+  set: gym_nana
+  size: extreme_close
+  camera: static
+  light: 'evening: warm bulb from above, the canvas grain lit, the shoe edge in rim light'
+  cast:
+  - who: old_boxer
+    n: 1
+    do:
+    - pivot_foot
+    face: normal, level, dash
+  fx: []
+  text: null
+  sfx:
+  - rubber_squeak_amplified
+  music: low_pulse
+  dur_plan: 1.0
+  t0: 0.7
+- id: c07_s001c
+  kind: action
+  lines: []
+  src: 'a nostril flaring. SFX: each one amplified: cloth, rubber, breath.'
+  dur: 0.7
+  set: gym_nana
+  size: extreme_close
+  camera: static
+  light: 'evening: warm bulb, side-lit nose and grey stubble, black background'
+  cast:
+  - who: old_boxer
+    n: 1
+    do:
+    - breathe_in
+    face: normal, frown, grim
+  fx: []
+  text: null
+  sfx:
+  - nose_breath_in_amplified
+  music: low_pulse
+  dur_plan: 1.0
+  t0: 1.4
+- id: c07_s002
+  kind: narrator
+  lines:
+  - At sixteen, you notice something.
+  - Every punch makes a noise before it is a punch.
+  - A shoulder rubs a shirt.
+  dur: 5.64
+  set: gym_nana
+  size: medium
+  camera: static
+  light: 'evening: warm bulbs over the ring, radio glow on the windowsill, soft flashback grade'
+  cast:
+  - who: kirito
+    age: 16
+    do:
+    - guard
+    - still
+    - tilt_head
+    face: wrap, raised, o
+  - who: old_boxer
+    n: 1
+    do:
+    - spar
+    - jab
+    face: normal, frown, grim
+  - who: old_boxer
+    n: 1
+    do:
+    - sit_relax
+    - stare
+    face: normal, level, dash
+  fx:
+  - freeze
+  - chalk_line
+  - slowmo
+  - ring
+  text: null
+  sfx:
+  - radio_crowd_low
+  - glove_on_glove
+  - chalk_scratch
+  - soft_tick
+  - cloth_rub_amplified
+  music: low_pulse
+  note: 'Camera at knee height on Kirito. He stops mid-guard as the old man''s jab is still loading; the second old man watches from the bench.
+    | then (c07_s003, wide, push_in): Chalk diagram over the frozen jab. A small chalk sound wave leaves the old man''s body and reaches Kirito''s
+    ear first; only then does a chalk arrow trace the glove''s path. | then (c07_s004, medium, static): Same angle as s003. A chalk ring pulses
+    on the shoulder.'
+  dur_plan: 9.5
+  t0: 2.1
+  merged:
+  - c07_s003
+  - c07_s004
+  audio:
+  - file: n07.mp3
+    start: 0.0
+    end: 2.28
+    at: -2.0
+  - file: n07.mp3
+    start: 2.56
+    end: 5.56
+    at: 0.48
+  - file: n07.mp3
+    start: 5.76
+    end: 7.52
+    at: 3.68
+- id: c07_s005
+  kind: narrator
+  lines:
+  - A front foot twists.
+  - A man breathes in through his nose.
+  - Coaches tell boxers to watch the head.
+  dur: 6.96
+  set: gym_nana
+  size: medium
+  camera: tilt
+  light: 'evening: warm bulb, cool grade'
+  cast:
+  - who: old_boxer
+    n: 1
+    do:
+    - guard
+    - pivot_foot
+    face: normal, frown, grim
+  - who: kirito
+    age: 16
+    do:
+    - guard
+    - listen
+    face: wrap, level, dash
+  - who: cornerman
+    do:
+    - point
+    - talk
+    face: normal, frown, shout
+  - who: passer
+    do:
+    - guard
+    - stare
+    face: normal, frown, grim
+  fx:
+  - slowmo
+  - ring
+  - chalk_line
+  text: null
+  sfx:
+  - rubber_squeak_amplified
+  - nose_breath_in_amplified
+  - chalk_scratch
+  - radio_low
+  music: low_pulse
+  note: 'Tilt down from the shoulder to the front foot; the ring pulses on the shoe. | then (c07_s006, close, tilt): Tilt up to the face; the
+    ring pulses on the nostril. Three rings now glow at once (shoulder, foot, nose). | then (c07_s007, medium, push_in): An old training poster
+    comes alive in chalk (both figures are chalk drawings). The cornerman points two fingers at his own eyes, then at the opponent''s head; a
+    dotted chalk eye-line runs from the boxer''s eyes to the opponent''s head.'
+  dur_plan: 8.7
+  t0: 7.74
+  merged:
+  - c07_s006
+  - c07_s007
+  audio:
+  - file: n07.mp3
+    start: 7.6
+    end: 9.28
+    at: -0.0
+  - file: n07.mp3
+    start: 9.36
+    end: 11.68
+    at: 1.88
+  - file: n07.mp3
+    start: 11.72
+    end: 14.08
+    at: 4.4
+- id: c07_s008
+  kind: narrator
+  lines:
+  - The head moves first.
+  - You can't watch a head.
+  - But a head breathes.
+  dur: 5.44
+  set: gym_nana
+  size: medium
+  camera: static
+  light: 'evening: warm bulb on the poster, chalk glowing'
+  cast:
+  - who: passer
+    do:
+    - dip
+    - jab
+    face: normal, frown, grim
+  - who: kirito
+    age: 16
+    do:
+    - guard
+    - still
+    face: wrap, sad, dash
+  - who: old_boxer
+    n: 1
+    do:
+    - breathe_in
+    face: normal, frown, grim
+  fx:
+  - chalk_line
+  - timelapse_ghost
+  - ring
+  text: null
+  sfx:
+  - chalk_scratch
+  - whoosh_small
+  - radio_low
+  - room_tone
+  - nose_breath_in_amplified
+  music: low_pulse
+  note: 'Chalk figure. The head dips a beat before the arm leaves; leave ghost frames of the head so the order is visible. | then (c07_s009, close,
+    static): Camera below his chin. The old man''s head bobs out of focus behind him. | then (c07_s010, extreme_close, push_in): Old man''s nostril
+    sharp in the foreground; Kirito''s ear soft in the background turns toward it as the ring reaches him.'
+  dur_plan: 6.699999999999999
+  t0: 14.7
+  merged:
+  - c07_s009
+  - c07_s010
+  audio:
+  - file: n07.mp3
+    start: 14.16
+    end: 15.68
+    at: 0.0
+  - file: n07.mp3
+    start: 15.76
+    end: 17.36
+    at: 1.72
+  - file: n07.mp3
+    start: 17.4
+    end: 19.12
+    at: 3.52
+- id: c07_s011
+  kind: action
+  lines: []
+  src: 'a real gym across town, bright and loud. A young sparring partner, twenty years old, sneers at Kirito''s wrap. SFX: a busy gym, a bell.'
+  dur: 2.1
+  set: gym_city
+  size: wide
+  camera: pan
+  light: cold, even white panels overhead; no shadows; glossy floor
+  cast:
+  - who: passer
+    n: 6
+    do:
+    - hit_bag
+    - skip_rope
+    - stare
+    face: normal, level, dash
+  - who: sparring_partner
+    do:
+    - bounce
+    - stop
+    - stare
+    face: normal, raised, smirk
+  - who: kirito
+    age: 17
+    do:
+    - walk
+    face: wrap, level, dash
+  fx: []
+  text: null
+  sfx:
+  - busy_gym
+  - bag_thuds
+  - round_bell
+  music: gym_city_beat
+  note: Pan across the busy floor to the ring. The partner stops bouncing when he sees the wrap. Hard contrast with the warm flashback gym.
+  dur_plan: 3.0
+  t0: 20.14
+- id: c07_s012
+  kind: narrator
+  lines:
+  - At seventeen, Nana finds you a sparring partner who is not retired.
+  dur: 2.2
+  set: gym_city
+  size: wide
+  camera: track
+  light: cold, even white; Nana a small dark cardigan shape against the bright floor
+  cast:
+  - who: nana
+    do:
+    - walk
+    face: normal, level, dash
+  - who: kirito
+    age: 17
+    do:
+    - walk
+    face: wrap, level, grim
+  - who: sparring_partner
+    do:
+    - skip_rope
+    - stop
+    face: normal, raised, smirk
+  - who: passer
+    n: 3
+    do:
+    - stop
+    - stare
+    face: normal, raised, o
+  fx: []
+  text: null
+  sfx:
+  - busy_gym
+  - footsteps
+  - rope_taps
+  music: gym_city_beat
+  note: Track behind Nana and Kirito as they cross the floor; she leads him by the elbow. Nana from behind only. Gym members stop to stare. The
+    partner, twenty, big, in the ring.
+  dur_plan: 5.4
+  t0: 22.24
+  audio:
+  - file: n07.mp3
+    start: 19.2
+    end: 23.2
+    at: -2.0
+- id: c07_s013
+  kind: dialogue
+  lines:
+  - 'Sparring partner: Is this a joke?'
+  dur: 1.64
+  set: gym_city
+  size: medium
+  camera: static
+  light: cold, even white
+  cast:
+  - who: sparring_partner
+    do:
+    - talk
+    - point
+    face: normal, raised, smirk
+  - who: kirito
+    age: 17
+    do:
+    - stand
+    - still
+    face: wrap, level, dash
+  fx: []
+  text: null
+  sfx:
+  - busy_gym
+  music: gym_city_beat
+  note: Level camera on the partner, over Kirito's shoulder. He points a glove at the wrap.
+  dur_plan: 2.1
+  t0: 24.44
+  audio:
+  - file: sparring_partner_01.mp3
+    start: 0.0
+    end: 1.44
+    at: 0.0
+- id: c07_s014
+  kind: dialogue
+  lines:
+  - 'Nana: Hit him and find out.'
+  dur: 2.04
+  set: gym_city
+  size: medium
+  camera: static
+  light: cold, even white
+  cast:
+  - who: nana
+    do:
+    - point
+    face: normal, level, dash
+  - who: kirito
+    age: 17
+    do:
+    - guard
+    - bounce
+    face: wrap, level, grim
+  - who: sparring_partner
+    do:
+    - shrug
+    - guard
+    face: normal, frown, smirk
+  fx: []
+  text: null
+  sfx:
+  - busy_gym
+  - rope_creak
+  music: gym_city_beat_stop
+  note: Nana from behind at the ring apron, out of focus in the foreground, pointing into the ring. Kirito lifts his guard and starts to bounce.
+  dur_plan: 2.5
+  t0: 26.08
+  audio:
+  - file: nana_11.mp3
+    start: 0.0
+    end: 1.84
+    at: 0.0
+- id: c07_s015a
+  kind: silent
+  lines: []
+  src: the partner breathes in
+  dur: 0.72
+  set: gym_city
+  size: extreme_close
+  camera: static
+  light: cold, even white; the nostril flat-lit, gym blurred behind
+  cast:
+  - who: sparring_partner
+    do:
+    - breathe_in
+    face: normal, frown, grim
+  fx: []
+  text: null
+  sfx:
+  - nose_breath_in_amplified
+  music: null
+  note: The gym noise drops out under the breath.
+  dur_plan: 1.2
+  t0: 28.12
+- id: c07_s015b
+  kind: silent
+  lines: []
+  src: Kirito is already gone.
+  dur: 0.78
+  set: gym_city
+  size: medium
+  camera: static
+  light: cold, even white
+  cast:
+  - who: sparring_partner
+    do:
+    - right_hand
+    face: normal, frown, teeth
+  - who: kirito
+    age: 17
+    do:
+    - slip
+    face: wrap, level, dash
+  fx:
+  - slowmo
+  text: null
+  sfx:
+  - whoosh
+  music: null
+  note: Knee-height camera. The right hand punches empty air where Kirito's head was a beat ago.
+  dur_plan: 1.3
+  t0: 28.84
+- id: c07_s015c
+  kind: silent
+  lines: []
+  src: The partner's foot twists
+  dur: 0.6
+  set: gym_city
+  size: extreme_close
+  camera: static
+  light: cold, even white on the canvas
+  cast:
+  - who: sparring_partner
+    do:
+    - pivot_foot
+    face: normal, frown, grim
+  fx: []
+  text: null
+  sfx:
+  - rubber_squeak_amplified
+  music: null
+  dur_plan: 1.0
+  t0: 29.62
+- id: c07_s015d
+  kind: silent
+  lines: []
+  src: Kirito slips left.
+  dur: 0.72
+  set: gym_city
+  size: medium
+  camera: handheld
+  light: cold, even white
+  cast:
+  - who: sparring_partner
+    do:
+    - hook
+    face: normal, frown, teeth
+  - who: kirito
+    age: 17
+    do:
+    - slip
+    face: wrap, level, dash
+  fx: []
+  text: null
+  sfx:
+  - whoosh
+  music: null
+  dur_plan: 1.2
+  t0: 30.22
+- id: c07_s015e
+  kind: silent
+  lines: []
+  src: The partner's shoulder rolls
+  dur: 0.6
+  set: gym_city
+  size: extreme_close
+  camera: static
+  light: cold, even white on a grey sweatshirt
+  cast:
+  - who: sparring_partner
+    do:
+    - roll_shoulder
+    face: normal, frown, grim
+  fx: []
+  text: null
+  sfx:
+  - cloth_rub_amplified
+  music: null
+  dur_plan: 1.0
+  t0: 30.94
+- id: c07_s015f
+  kind: silent
+  lines: []
+  src: Kirito ducks and lands a short hook to the body.
+  dur: 0.78
+  set: gym_city
+  size: medium
+  camera: static
+  light: cold, even white
+  cast:
+  - who: sparring_partner
+    do:
+    - right_hand
+    face: normal, frown, teeth
+  - who: kirito
+    age: 17
+    do:
+    - duck
+    - hook
+    face: wrap, frown, grim
+  fx:
+  - slowmo
+  text: null
+  sfx:
+  - whoosh
+  - deep_body_thud
+  music: null
+  note: Camera on the canvas. The partner's punch passes over Kirito's head as his hook sinks into the ribs.
+  dur_plan: 1.3
+  t0: 31.54
+- id: c07_s015g
+  kind: silent
+  lines: []
+  src: 'The partner sits down on the canvas, surprised. SFX/MUSIC: one breath, one squeak, one shirt rustle, one deep thud.'
+  dur: 0.6
+  set: gym_city
+  size: wide
+  camera: static
+  light: cold, even white
+  cast:
+  - who: sparring_partner
+    do:
+    - sit
+    - stare
+    face: normal, raised, o
+  - who: kirito
+    age: 17
+    do:
+    - guard
+    - still
+    face: wrap, level, dash
+  - who: passer
+    n: 4
+    do:
+    - stop
+    - stare
+    face: normal, raised, o
+  fx: []
+  text: null
+  sfx:
+  - canvas_thump
+  - gym_falls_silent
+  music: null
+  note: The whole gym has stopped. The ropes are still swaying.
+  dur_plan: 1.0
+  t0: 32.32
+- id: c07_s016
+  kind: narrator
+  lines:
+  - He breathed in.
+  - His foot twisted.
+  - His shoulder rolled.
+  - You heard three punches before he threw them.
+  dur: 7.08
+  set: gym_city
+  size: extreme_close
+  camera: static
+  light: cold white, frozen frame washed toward blue-grey
+  cast:
+  - who: sparring_partner
+    do:
+    - breathe_in
+    face: normal, frown, grim
+  - who: kirito
+    age: 17
+    do:
+    - guard
+    - still
+    face: wrap, level, dash
+  fx:
+  - freeze
+  - ring
+  - chalk_line
+  text: '1'
+  sfx:
+  - nose_breath_in_amplified
+  - tape_stop
+  - rubber_squeak_amplified
+  - cloth_rub_amplified
+  - chalk_scratch
+  music: replay_tick
+  note: 'Replay of s015a frozen, a chalk ring on the nostril, a small chalk "1". | then (c07_s017, extreme_close, static):  | then (c07_s018,
+    extreme_close, static):  | then (c07_s019, wide, pull_out): Chalk timeline across the frozen frame. Three sound marks (breath, squeak, rustle)
+    each sit well to the left of their punch arcs (right, hook, body shot), so you can see the sound came first.'
+  dur_plan: 8.5
+  t0: 32.92
+  merged:
+  - c07_s017
+  - c07_s018
+  - c07_s019
+  audio:
+  - file: n07.mp3
+    start: 23.32
+    end: 24.4
+    at: 0.0
+  - file: n07.mp3
+    start: 24.52
+    end: 25.76
+    at: 1.28
+  - file: n07.mp3
+    start: 25.88
+    end: 27.2
+    at: 2.72
+  - file: n07.mp3
+    start: 27.28
+    end: 29.92
+    at: 4.24
+- id: c07_s020
+  kind: dialogue
+  lines:
+  - 'Nana: Late.'
+  dur: 1.5
+  set: gym_city
+  size: wide
+  camera: static
+  light: cold, even white; Nana a dark small shape at the ring apron
+  cast:
+  - who: nana
+    do:
+    - stand
+    - still
+    face: normal, level, dash
+  - who: kirito
+    age: 17
+    do:
+    - guard
+    - tilt_head
+    face: wrap, level, dash
+  - who: sparring_partner
+    do:
+    - sit
+    - stare
+    face: normal, raised, o
+  fx: []
+  text: null
+  sfx:
+  - gym_silent
+  - rope_creak
+  music: null
+  note: Nana from behind, out of focus, at the apron. The partner gapes up at her from the canvas.
+  dur_plan: 1.2
+  t0: 40.0
+  audio:
+  - file: nana_12.mp3
+    start: 0.0
+    end: 1.04
+    at: 0.0
+- id: c07_s021
+  kind: narrator
+  lines:
+  - She is smiling.
+  - You can hear it.
+  dur: 2.26
+  set: gym_city
+  size: medium
+  camera: static
+  light: cold, even white; Nana in profile far back, soft focus
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - stand
+    - listen
+    face: wrap, level, dash
+  - who: nana
+    do:
+    - stand
+    - smile
+    face: happy, level, smile
+  fx:
+  - ring
+  text: null
+  sfx:
+  - tiny_exhale_laugh
+  - tiny_exhale_laugh_amplified
+  music: warm_motif_in
+  note: 'Kirito sharp in the foreground. Nana in soft profile behind; only the shape of her cheek lifting reads. Never sharp. | then (c07_s022,
+    extreme_close, push_in): Ear and the corner of his mouth. A soft ring arrives from screen left (Nana''s side), and his mouth lifts too.'
+  dur_plan: 3.7
+  t0: 41.5
+  merged:
+  - c07_s022
+  audio:
+  - file: n07.mp3
+    start: 30.0
+    end: 31.2
+    at: -0.26
+  - file: n07.mp3
+    start: 31.24
+    end: 32.16
+    at: 1.14

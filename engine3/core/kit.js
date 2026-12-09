@@ -10,6 +10,7 @@ export const G = {
   uFogCol: { value: hex('#c8cad6') }, uFogStart: { value: 30 }, uFogEnd: { value: 300 }, uFogMax: { value: 0.8 }, uFogH: { value: 1e9 },
   uPL: { value: Array.from({ length: 8 }, () => new THREE.Vector3()) }, uPLc: { value: Array.from({ length: 8 }, () => new THREE.Color(0, 0, 0)) },
   uPLr: { value: new Array(8).fill(1) }, uNPL: { value: 0 }, uTime: { value: 0 },
+  uLkSoft: { value: 0.0 }, uLkRim: { value: 0.0 }, uLkRimCol: { value: hex('#fff1d6') }, uLkRimW: { value: 3.0 },   // soft terminator width, rim light amount/colour/tightness (LOOK presets set these)
 };
 
 const VERT = /* glsl */`
@@ -38,7 +39,7 @@ precision highp float;
 layout(location = 0) out vec4 pc_fragColor; layout(location = 1) out vec4 gInfo;
 in vec3 vWPos; in vec3 vWNrm; in vec3 vVNrm; in float vVDepth; in vec2 vUv;
 uniform vec3 uLit, uShd, uMid; uniform float uEdge, uHasMid, uId, uEmit, uFogOn, uAlpha; uniform vec3 uEmitCol;
-uniform vec3 uSunL; uniform float uSunI, uAmb, uTime;
+uniform vec3 uSunL; uniform float uSunI, uAmb, uTime; uniform float uLkSoft, uLkRim, uLkRimW; uniform vec3 uLkRimCol;
 uniform vec3 uFogCol; uniform float uFogStart, uFogEnd, uFogMax, uFogH;
 uniform vec3 uPL[8]; uniform vec3 uPLc[8]; uniform float uPLr[8]; uniform int uNPL;
 //DECL
@@ -48,9 +49,14 @@ void main(){
   //SURFACE
   float lum = max(dot(N, uSunL), 0.0) * uSunI + uAmb;
   vec3 col = lum > uEdge ? lit : ((uHasMid > 0.5 && lum > uEdge * 0.5) ? mid : shd);
+  if (uLkSoft > 0.0) { vec3 lo = uHasMid > 0.5 ? mix(shd, mid, smoothstep(uEdge * 0.5 - uLkSoft, uEdge * 0.5 + uLkSoft, lum)) : shd;
+    col = mix(lo, lit, smoothstep(uEdge - uLkSoft, uEdge + uLkSoft, lum)); }
   for (int i = 0; i < 8; i++) { if (i >= uNPL) break;
     vec3 Ld = uPL[i] - vWPos; float dist = length(Ld); float a = max(dot(N, Ld / dist), 0.0) * clamp(1.0 - dist / uPLr[i], 0.0, 1.0);
-    vec3 tint = mix(vec3(1.0), uPLc[i], 0.4); if (a > 0.32) col = max(col, lit * tint); else if (a > 0.1) col = max(col, mix(shd, lit, 0.45) * tint); }
+    vec3 tint = mix(vec3(1.0), uPLc[i], 0.4);
+    if (uLkSoft > 0.0) { float s = uLkSoft * 4.0; col = max(col, mix(col, mix(shd, lit, 0.45) * tint, smoothstep(0.1 - s, 0.1 + s, a))); col = max(col, mix(col, lit * tint, smoothstep(0.32 - s, 0.32 + s, a))); }
+    else if (a > 0.32) col = max(col, lit * tint); else if (a > 0.1) col = max(col, mix(shd, lit, 0.45) * tint); }
+  if (uLkRim > 0.0) { float fr = pow(1.0 - clamp(abs(normalize(vVNrm).z), 0.0, 1.0), uLkRimW); fr *= 1.0 - smoothstep(0.45, 0.8, abs(N.y)); col += uLkRimCol * fr * uLkRim * (1.0 - uEmit); }   // silhouettes only: not on floors, water, ceilings
   col = mix(col, uEmitCol, uEmit);
   //POST
   if (uFogOn > 0.5) { float f = clamp((vVDepth - uFogStart) / (uFogEnd - uFogStart), 0.0, 1.0) * uFogMax; f *= clamp(1.0 - vWPos.y / uFogH, 0.0, 1.0); col = mix(col, uFogCol, f); }
