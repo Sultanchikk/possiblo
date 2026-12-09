@@ -55,6 +55,7 @@ verbs:          # body actions (a verb may take an object: "reach:coin")
   - knockdown
   - fall_flat
   - get_up
+  # top views (scenes/lib/topview2d.js drawTop): relaxed, guard, jab, cross, hook, walk, sweep, skip, lie, lie_down — for shots looking down more than 45° (docs/STYLE.md)
 
 faces:
   eyes: [normal, happy, blink, rage, closed]       # "closed" = blink held
