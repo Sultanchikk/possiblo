@@ -27,6 +27,7 @@ Same stick-figure rig with other clothes and faces (`people.js`, passers-by in `
   - keep the camera's look-down angle at **45° or less** on any shot with standing cards (an "overhead" shot is a steep high angle, not straight down);
   - a true top-down shot (e.g. `arena_wide` from the rafters) uses a **separate top-view drawing** of each character lying on the floor plane (head disc, shoulders, arms, gloves, a cast shadow), never the standing card;
   - check every high-angle test frame for this before showing it.
+  - how the reference does it: **every character is drawn for the camera's angle** (a climber fallen on a slope or a boy in bed seen from above is a top-view drawing; people walking up a slope stand on a slope drawn tilted toward us), and **the camera hardly rotates around people**: push-ins, drifts, sideways moves, with depth from layers moving at different speeds. Do not orbit the camera around standing cards.
 - **Explanations happen inside the shot:** chalk lines, rings, pop text, diegetic counters and signs. Never separate infographic screens.
 
 ## Hero moments (the anime / feature-film trick from the reference)
