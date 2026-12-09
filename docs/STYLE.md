@@ -23,6 +23,11 @@ Same stick-figure rig with other clothes and faces (`people.js`, passers-by in `
 - **Something small always moves:** dust, steam, a blink, breathing.
 - **Light:** state it per set. Characters get a crisp rim light from the main source (`docs/ANIMATION_STYLE.md` §7).
 - **Crisp, not milky (user, 2026-12-09):** keep true blacks (`lift: '#000000'`), no haze wash over the subject, bloom only on the hottest points (`bloomWide` ≤ 0.1), light beams faint, grain ≤ 0.02, depth of field only on the background. The `LOOKS` presets in `core/engine.js` lift the blacks: override them like `scenes/hero_one_inch.js` does.
+- **Cards never show their edge (user, 2026-12-09).** Characters and props are flat cards standing upright; seen from high above they turn into paper strips. The reference never shows that:
+  - keep the camera's look-down angle at **45° or less** on any shot with standing cards (an "overhead" shot is a steep high angle, not straight down);
+  - a true top-down shot (e.g. `arena_wide` from the rafters) uses a **separate top-view drawing** of each character lying on the floor plane (head disc, shoulders, arms, gloves, a cast shadow), never the standing card;
+  - check every high-angle test frame for this before showing it.
+  - how the reference does it: **every character is drawn for the camera's angle** (a climber fallen on a slope or a boy in bed seen from above is a top-view drawing; people walking up a slope stand on a slope drawn tilted toward us), and **the camera hardly rotates around people**: push-ins, drifts, sideways moves, with depth from layers moving at different speeds. Do not orbit the camera around standing cards.
 - **Explanations happen inside the shot:** chalk lines, rings, pop text, diegetic counters and signs. Never separate infographic screens.
 
 ## Hero moments (the anime / feature-film trick from the reference)
