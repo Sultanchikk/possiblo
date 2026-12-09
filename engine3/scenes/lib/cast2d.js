@@ -49,10 +49,7 @@ export function parseFace(str, base = {}) {
   if (EYES[e]) { if (e === 'rage') Object.assign(F, { cut: Math.max(F.cut ?? 0, 0.5), squint: 0.3, vein: true }); else Object.assign(F, EYES[e]); }
   for (const p of parts.slice(i)) { if (BROWS[p] && i < 2) Object.assign(F, BROWS[p]); else if (MOUTHS.includes(p)) F.mouth = p; else tags.push(p); }
   if (F.mouth === undefined) F.mouth = 'grim';
-  // ANGER = the zigzag mouth, for everyone (the user's rule): rage eyes with a closed mouth, or a frown with teeth / snarl.
-  // Shouting stays 'shout'. A face string can keep the old mouth with the tag 'keepmouth'.
-  const ki = tags.indexOf('keepmouth'); if (ki >= 0) tags.splice(ki, 1);
-  else if ((e === 'rage' && ['grim', 'dash', 'teeth', 'snarl', 'frown'].includes(F.mouth)) || (b === 'frown' && ['teeth', 'snarl'].includes(F.mouth))) F.mouth = 'zigzag';
+  if (e === 'rage' || F.mouth === 'teeth' || F.mouth === 'snarl') F.mouth = 'zigzag';   // anger = a clean zigzag mouth on every character (user rule, docs/STYLE.md)
   return { F, tags };
 }
 

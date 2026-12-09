@@ -360,7 +360,7 @@
     - click_tongue
     - slip
     - hook
-    face: wrap, frown, teeth
+    face: wrap, frown, zigzag
   fx:
   - ring
   - flash

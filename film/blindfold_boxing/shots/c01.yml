@@ -18,7 +18,7 @@
   - who: dex
     do:
     - right_hand
-    face: rage, frown, teeth
+    face: rage, frown, zigzag
   fx:
   - freeze
   text: null
@@ -52,7 +52,7 @@
   - who: dex
     do:
     - right_hand
-    face: rage, frown, teeth
+    face: rage, frown, zigzag
   - who: referee
     do:
     - still
@@ -205,7 +205,7 @@
     age: 18
     do:
     - breathe_in
-    face: rage, frown, teeth
+    face: rage, frown, zigzag
   fx: []
   text: null
   sfx:
@@ -231,7 +231,7 @@
     do:
     - breathe_in
     - right_hand
-    face: rage, frown, teeth
+    face: rage, frown, zigzag
   - who: kirito
     age: 18
     do:
@@ -323,7 +323,7 @@
     age: 18
     do:
     - right_hand
-    face: rage, frown, teeth
+    face: rage, frown, zigzag
   fx:
   - slowmo
   text: null
@@ -351,7 +351,7 @@
     age: 18
     do:
     - right_hand
-    face: rage, frown, teeth
+    face: rage, frown, zigzag
   fx:
   - slowmo
   text: null
@@ -380,7 +380,7 @@
     age: 18
     do:
     - right_hand
-    face: rage, frown, teeth
+    face: rage, frown, zigzag
   fx:
   - slowmo
   - freeze
@@ -411,7 +411,7 @@
     age: 18
     do:
     - right_hand
-    face: rage, frown, teeth
+    face: rage, frown, zigzag
   fx:
   - freeze
   - chalk_line:angle_arc
@@ -440,7 +440,7 @@
     age: 18
     do:
     - breathe_in
-    face: rage, frown, teeth
+    face: rage, frown, zigzag
   fx:
   - freeze
   - chalk_line:reaction_race
@@ -545,7 +545,7 @@
     age: 18
     do:
     - right_hand
-    face: rage, frown, teeth
+    face: rage, frown, zigzag
   - who: referee
     do:
     - still
@@ -585,7 +585,7 @@
     age: 18
     do:
     - right_hand
-    face: rage, frown, snarl
+    face: rage, frown, zigzag
   fx:
   - freeze
   - ring
@@ -791,7 +791,7 @@
     age: 18
     do:
     - right_hand
-    face: rage, frown, teeth
+    face: rage, frown, zigzag
   fx:
   - freeze
   - timelapse_ghost
@@ -827,7 +827,7 @@
     age: 18
     do:
     - right_hand
-    face: rage, frown, teeth
+    face: rage, frown, zigzag
   fx:
   - flash
   text: null
@@ -852,7 +852,7 @@
     age: 18
     do:
     - right_hand
-    face: rage, frown, snarl
+    face: rage, frown, zigzag
   fx:
   - freeze
   - timelapse_ghost

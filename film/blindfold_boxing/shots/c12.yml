@@ -148,7 +148,7 @@
   - who: dex
     do:
     - throw_powder
-    face: normal, frown, snarl
+    face: normal, frown, zigzag
   - who: kirito
     do:
     - guard
@@ -436,7 +436,7 @@
     do:
     - dip
     - right_hand
-    face: normal, frown, snarl
+    face: normal, frown, zigzag
   - who: kirito
     do:
     - guard
@@ -491,7 +491,7 @@
   - who: dex
     do:
     - right_hand
-    face: normal, frown, snarl
+    face: normal, frown, zigzag
   - who: kirito
     do:
     - tilt_head
@@ -562,7 +562,7 @@
   - who: dex
     do:
     - right_hand
-    face: normal, frown, snarl
+    face: normal, frown, zigzag
   fx:
   - freeze
   text: null
@@ -654,7 +654,7 @@
   - who: dex
     do:
     - right_hand
-    face: normal, frown, snarl
+    face: normal, frown, zigzag
   - who: kirito
     do:
     - tilt_head
@@ -681,7 +681,7 @@
   - who: dex
     do:
     - right_hand
-    face: normal, frown, snarl
+    face: normal, frown, zigzag
   - who: kirito
     do:
     - slip

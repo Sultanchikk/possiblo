@@ -44,7 +44,7 @@ In a hand: `drawCast(..., { hold: { R: 'coin', L: ['envelope', { open: true, at:
 Set pieces (heavy bag, stool, bell, eye chart, line cart, sign) belong to bx-sets.
 
 ## Notes for chunk sessions
-- **Anger = zigzag mouth, for everyone** (user's rule, 2026-12-09). `parseFace` turns `rage` eyes with a closed mouth (grim, dash, teeth, snarl, frown) and `frown` brows with teeth / snarl into `zigzag`; `shout` stays. Add the tag `keepmouth` to the face string to keep the written mouth. Sheet: `sheet_cast_angry.js`.
+- **Anger = a clean zigzag mouth on every character** (user's rule, docs/STYLE.md): `parseFace` turns `rage` eyes and any `teeth` / `snarl` into `zigzag` (kirito2d draws teeth/snarl as the zigzag too). New characters keep their angry face on `zigzag`. Sheet: `sheet_cast_angry.js`.
 - **Overhead shots** (c01_s020, c11_s014, c11_s015, c12_s023, c12_s026f–g, c12_s029–031): never tilt the camera over standing cards past 45° (docs/STYLE.md). For a true top-down view draw the characters with `lib/cast_top.js` `drawCastTop` on the floor art (lying: `lie_back`, `lie_front`; standing tiny in `arena_wide`: `stand`, `guard`, `punch`, `walk`).
 - `lib/cast_card.js` `castCard(E, opts, {sM, ppm, pos, rim})`: a cast member as a lit card (rim presets `RIM.top` for the arena) with a contact shadow; `P.set(opts)` redraws.
 - Crowd: `drawCrowd` draws the whole stand on one canvas (rows far to near); for parallax put 2–3 `crowdCard`s at different depths with different seeds. `mode: 'frozen'` for the c01 freeze, `'shock'` for c12_s026g, `'stand'` for c12_s030. Phone flashes are seeded by time, so a re-render is identical.

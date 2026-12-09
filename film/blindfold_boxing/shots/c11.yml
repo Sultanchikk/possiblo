@@ -252,7 +252,7 @@
   - who: dex
     do:
     - right_hand
-    face: normal, frown, teeth
+    face: normal, frown, zigzag
   - who: kirito
     age: 18
     do:
