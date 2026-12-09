@@ -86,10 +86,19 @@ faces:
   brows: [level, frown, raised, sad]
   mouths: [none, dash, smile, smirk, frown, grim, o, shout, snarl, teeth, zigzag]
   speech: [mm, eh, ah, o, oo]                       # lip-sync visemes, driven by tools/lips.py, not written per shot
+  specials: [wrap, bandaged, tears]                 # any character, after the three face words (scenes/lib/cast2d.js faceSpecials): black blindfold wrap, eye bandages, tears
 
 characters:      # drawn and rigged
   - kirito         # hero, purple hoodie (approved design, do not change)
   - passer         # generic background people (scenes/lib/people.js)
+  # film cast on the same rig: scenes/lib/cast2d.js drawCast(g, x, y, s, {who, age, outfit, face, ...rig opts}); design sheets scenes/sheet_cast_<who>.js
+  - dex            # rival; sharp swept-back quiff, broader build; accent red. outfits: fight (bare chest, red trunks, red gloves), street (red track jacket), gym (black tank, red gloves). age 13 or 18
+  - nana           # tiny grandmother (76-81); grey perm + bun, round gold glasses on a cord; accent teal cardigan over a white blouse. opts: hearingAids (ch. 1, 9+), wristWrap (ch. 10+)
+  - referee        # pale-blue short-sleeve shirt, black bow tie, black trousers; bald dome, grey horseshoe hair, grey moustache. opts.fingers: count (number = right hand, or [left, right])
+  - crowd          # the arena mass: scenes/lib/crowd2d.js drawCrowd(g, W, H, {t, mode: cheer|frozen|shock|stand|seated, rows, near, phones, flashes, light}) or crowdCard(scene, w, h, opts).update(t)
+  # top views for true overhead shots (STYLE: cards never seen edge-on): scenes/lib/cast_top.js drawCastTop(g, x, y, s, {who, pose: stand|guard|punch|walk|lie_back|lie_front, rot}); sheet_cast_top.js
+  - doctor         # long white coat to the knee, stethoscope, shirt and tie, side-parted hair, rectangular glasses; outfit surgery: green scrubs, cap, mask
+  - fan            # one crowd member as a full figure for ringside rows: drawCast(..., {who: 'fan', seed}); t-shirts, seeded clothes and hair; never purple, red or teal
 
 sets:            # built and lit
   - street_bluehour   # European street at blue hour, café, bikes (scenes/lib/set_bluehour.js)

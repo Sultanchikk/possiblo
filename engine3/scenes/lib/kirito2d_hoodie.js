@@ -64,7 +64,8 @@ function drawFigure(g, x, y, s, opts = {}) {
   const M0i = g.getTransform().inverse(), HANDS = {};   // hand centres / wrists in the caller's coords, for props (opts.over)
   const GA = GAITS[opts.gait || 'normal'] || GAITS.normal;
   const COL = opts.col ? Object.assign({}, COL0, opts.col) : COL0;   // recolour for other stick-figure characters (passers-by)
-  const kid = !!opts.kid, poseA = opts.pose || 'relaxed', pose2 = opts.pose2 || null, mix = pose2 ? Math.max(0, Math.min(1, opts.mix ?? 0)) : 0, b = kid ? 0.66 : 0.95, OL = 0.075 * s, IL = 0.032 * s;
+  const CS = opts.costume || {};   // other characters (lib/cast2d.js): clothes hooks; Kirito passes none, so nothing below changes for him
+  const kid = !!opts.kid, poseA = opts.pose || 'relaxed', pose2 = opts.pose2 || null, mix = pose2 ? Math.max(0, Math.min(1, opts.mix ?? 0)) : 0, b = opts.bodyK ?? (kid ? 0.66 : 0.95), OL = 0.075 * s, IL = 0.032 * s;
   const F = Object.assign({}, FACES[opts.face || 'level'], opts.faceOver || {});
   const back = !!opts.back, T = Math.max(-1, Math.min(1, opts.turn || 0)), th = T * Math.PI / 2, c = Math.cos(th), sn = Math.sin(th), as = Math.abs(sn), dir = T >= 0 ? 1 : -1;
   const slim = opts.build !== 'regular', W1 = slim ? 0.86 : 1;                // slim (default) vs the earlier bulkier build
@@ -282,7 +283,11 @@ function drawFigure(g, x, y, s, opts = {}) {
   const drawArm = sd => { const A = armGeoB(sd); if (opts.handOver) A.hand = opts.handOver[sd] || A.hand; const _u = 0, S = A.S, E = A.E, W = A.W, up = 0.215, lo = A.hand === 'pocket' ? 0.165 : 0.185;
     const tp = [[S[0], S[1], up + 0.02], [(S[0] + E[0]) / 2, (S[1] + E[1]) / 2, up + 0.01], [E[0], E[1], up - 0.02], [(E[0] + W[0]) / 2, (E[1] + W[1]) / 2, lo + 0.02], [W[0], W[1], lo - 0.02]];
     MAP = XS; const fill = A.far ? COL.hS : sd > 0 ? grad(sd * sw, 1.5, sd * (sw + 0.3), 1.5, [[0, COL.h], [1, COL.hS]]) : grad(sd * (sw + 0.3), 1.5, sd * sw, 1.5, [[0, COL.hL], [1, COL.h]]);
-    tube(tp, fill);
+    const slv = CS.sleeve || 'long';
+    if (slv === 'long') tube(tp, fill);
+    else { const skinF = A.far ? COL.skinS : grad(sd * (sw + 0.3), 1.5, sd * sw, 1.5, [[0, COL.skinL], [1, COL.skin]]), aw = CS.armW ?? 0.8;   // bare arm, then a short sleeve over the shoulder
+      tube(tp.map(q => [q[0], q[1], q[2] * aw]), skinF);
+      if (slv === 'short') { const m2 = (a, c2, t) => [a[0] + (c2[0] - a[0]) * t, a[1] + (c2[1] - a[1]) * t], e2 = m2(S, E, CS.sleeveLen ?? 0.62); tube([[S[0], S[1], up + 0.05], [...m2(S, e2, 0.5), up + 0.04], [...e2, up + 0.03]], fill); } }
     const [sx, sy] = [x + S[0] * s, y + S[1] * s], [ex, ey] = [x + E[0] * s, y + E[1] * s], [wx, wy] = [x + W[0] * s, y + W[1] * s];
     // elbow folds on the inner side of the bend
     { const bx = (sx + wx) / 2 - ex, by = (sy + wy) / 2 - ey, bn = Math.hypot(bx, by) || 1, a0 = Math.atan2(by, bx);
@@ -296,8 +301,8 @@ function drawFigure(g, x, y, s, opts = {}) {
     if (A.hand === 'pocket') return;
     const ang = Math.atan2(wy - ey, wx - ex) - Math.PI / 2;
     g.save(); g.translate(wx, wy); g.rotate(ang);
-    g.beginPath(); g.rect(-0.19 * s, -0.16 * s, 0.38 * s, 0.2 * s); g.fillStyle = A.far ? COL.hD : COL.hS; g.fill(); out();
-    g.translate(0, 0.02 * s); hand(s * 1.35, sd, A.hand, A.far); g.restore(); };
+    if (slv === 'long') { g.beginPath(); g.rect(-0.19 * s, -0.16 * s, 0.38 * s, 0.2 * s); g.fillStyle = A.far ? COL.hD : COL.hS; g.fill(); out(); }
+    g.translate(0, 0.02 * s); if (!(CS.hand && CS.hand(g, s * 1.35, sd, A.hand, A.far, { s, OL, IL, COL, ang }))) hand(s * 1.35, sd, A.hand, A.far); g.restore(); };
 
   g.save(); applyLean();
   const farArmBehind = Math.abs(T) > 0.2, raised = pose === 'wave' ? 1 : 0;
@@ -312,24 +317,30 @@ function drawFigure(g, x, y, s, opts = {}) {
   pathPts([[sw * 0.35, 1.1], [sw * 0.2, 2.0], [sw * 0.42, 3.5], [sw + 0.5, 3.5], [sw + 0.5, 1.1]], false); g.fillStyle = COL.cel || 'rgba(55,25,120,0.42)'; g.fill();          // cel shadow side
   { const [cx, cy] = P(0, 1.42); g.beginPath(); g.ellipse(cx + XF(0) * s * 0.3, cy, 0.85 * k * s, 0.32 * s, 0, 0, 7); g.fillStyle = 'rgba(30,10,70,0.38)'; g.fill(); }   // head cast shadow
   g.restore(); pathPts(bodyPts); out();
-  pathPts([[-sw + 0.06 + tw, hemTop - 0.02], [sw - 0.06 - tw, hemTop - 0.02], [sw - 0.1 - tw, hem], [-sw + 0.1 + tw, hem]], false); g.fillStyle = grad(-sw, hem, sw, hem, [[0, COL.h], [1, COL.hD]]); g.fill(); out();
+  if (CS.hem !== false) pathPts([[-sw + 0.06 + tw, hemTop - 0.02], [sw - 0.06 - tw, hemTop - 0.02], [sw - 0.1 - tw, hem], [-sw + 0.1 + tw, hem]], false); if (CS.hem !== false) { g.fillStyle = grad(-sw, hem, sw, hem, [[0, COL.h], [1, COL.hD]]); g.fill(); out(); }
   // kangaroo pocket (front surface)
   const drawPocket = () => { MAP = XF;
     pathPts([[-pw, pt], [pw, pt], [pw + 0.04, pt + 0.05], [pw + 0.24, pb - 0.12], [pw + 0.2, pb], [-pw - 0.2, pb], [-pw - 0.24, pb - 0.12], [-pw - 0.04, pt + 0.05]], false);
     g.fillStyle = grad(-pw, pt, pw, pb, [[0, COL.h], [1, COL.hS]]); g.fill(); out(IL * 1.6);
     for (const sd of [-1, 1]) if (VIS(sd * (pw + 0.1))) stroke([[sd * (pw + 0.02), pt + 0.06], [sd * (pw + 0.05), (pt + pb) / 2], [sd * (pw + 0.2), pb - 0.1]], IL * 1.4, COL.in2);
     }; 
-  if (!back) drawPocket();
+  if (!back && CS.pocket !== false) drawPocket();
+  const ctx = { x, y, s, Y, sw, tw, hemTop, hem, T, dir, as, c, sn, k, OL, IL, COL, pose, back, kid, b, R, bodyPts, XF, XK, XS, XB, VIS, P, pathPts, stroke, grad, out, tube,
+    map: m => { MAP = { XF, XK, XS, XB }[m]; } };
+  if (CS.body) { CS.body(g, ctx); MAP = XK; }
 
   // ---------------- near arms over the body
   for (const sd of [-1, 1]) { if (farArmBehind && sd === dir) continue; if (raised && sd === 1) continue; drawArm(sd); }
-  if (pose === 'pocket') { drawPocket();                       // wrists disappear into the pocket; a little bulge of knuckles
+  if (pose === 'pocket' && CS.pocket !== false) { drawPocket();                       // wrists disappear into the pocket; a little bulge of knuckles
     MAP = XF; for (const sd of [-1, 1]) if (VIS(sd * 0.3)) stroke([[sd * 0.12, pt + 0.25], [sd * 0.3, pt + 0.2], [sd * (pw - 0.02), pt + 0.3]], IL, COL.fold); }
 
-  const NL = (opts.neck ?? (kid ? 0.12 : 0.13)), hr0 = s * (kid ? 1.1 : 1.0);
+  const NL = (opts.neck ?? (kid ? 0.12 : 0.13)), hr0 = s * (opts.headK ?? (kid ? 1.1 : 1.0));
   const NX = XF(0) * 0.45;   // neck/head centre: slightly forward of the torso centre when turned; the hood opening is centred on it
   // ---------------- hood: roll bunched behind the neck when turned, lining opening slides to the front
-  if (back) { const cy = y + Y(1.12) * s, nw = (kid ? 0.09 : 0.105) * s, nt = y - NL * s + hr0 * 0.8;   // seen from behind: hood hangs on the back
+  if (CS.hood === false) { const nx = x + NX * s, nb = y + Y(1.3) * s, nt = y - NL * s + hr0 * 0.8, nw = (kid ? 0.09 : 0.105) * s * (CS.neckW ?? 1);   // no hood: the neck, then the collar hook
+    g.beginPath(); g.rect(nx - nw, nt, 2 * nw, nb - nt); g.fillStyle = COL.skinS; g.fill(); out(IL * 1.4);
+    if (CS.collar) { CS.collar(g, ctx); MAP = XK; } }
+  else if (back) { const cy = y + Y(1.12) * s, nw = (kid ? 0.09 : 0.105) * s, nt = y - NL * s + hr0 * 0.8;   // seen from behind: hood hangs on the back
     MAP = XB; pathPts([[-0.66, 1.1], [-0.6, 1.7], [-0.3, 2.25], [0, 2.42], [0.3, 2.25], [0.6, 1.7], [0.66, 1.1]]); g.fillStyle = grad(-0.6, 1.2, 0.6, 2.4, [[0, COL.hL], [0.45, COL.h], [1, COL.hS]]); g.fill(); out(IL * 1.6);
     stroke([[0, 1.3], [0.02, 1.9], [0, 2.36]], IL * 1.2, COL.fold); stroke([[-0.45, 1.35], [-0.38, 1.8], [-0.15, 2.15]], IL, COL.fold); stroke([[0.45, 1.35], [0.4, 1.75], [0.2, 2.1]], IL, COL.fold);
     g.beginPath(); g.ellipse(x - dir * 0.12 * as * s, cy, 0.64 * (1 - 0.25 * as) * s, 0.26 * s, 0, 0, 7); g.fillStyle = grad(-0.6, 1, 0.6, 1.3, [[0, COL.hL], [1, COL.hS]]); g.fill(); out();
@@ -344,7 +355,7 @@ function drawFigure(g, x, y, s, opts = {}) {
       g.beginPath(); g.moveTo(fx(0.46), cy); g.quadraticCurveTo(fx(0.4), cy + 0.32 * s, fx(0.02), cy + 0.42 * s); g.lineTo(fx(0.3), cy + 0.33 * s); g.quadraticCurveTo(fx(0.6), cy + 0.2 * s, fx(0.66), cy + 0.02 * s); g.closePath();
       g.fillStyle = sd < 0 ? COL.hL : COL.h; g.fill(); out(IL * 1.6); }
   }
-  if (!back) for (const sd of [-1, 1]) { MAP = XF; const [ax, ay] = P(sd * 0.17, 1.5); const L = (kid ? 0.55 : 0.75) * s; const sway = (pose === 'wave' ? 0.06 : 0.02) * s * sd + dir * as * 0.05 * s;
+  if (!back && CS.hood !== false) for (const sd of [-1, 1]) { MAP = XF; const [ax, ay] = P(sd * 0.17, 1.5); const L = (kid ? 0.55 : 0.75) * s; const sway = (pose === 'wave' ? 0.06 : 0.02) * s * sd + dir * as * 0.05 * s;
     g.strokeStyle = COL.ink; g.lineWidth = 0.085 * s; g.beginPath(); g.moveTo(ax, ay); g.bezierCurveTo(ax + sway, ay + L * 0.4, ax - sway, ay + L * 0.7, ax + sway, ay + L); g.stroke();
     g.strokeStyle = COL.str; g.lineWidth = 0.05 * s; g.stroke();
     g.beginPath(); g.ellipse(ax + sway, ay + L + 0.06 * s, 0.035 * s, 0.07 * s, 0, 0, 7); g.fillStyle = COL.aglet; g.fill(); out(IL);
@@ -353,7 +364,11 @@ function drawFigure(g, x, y, s, opts = {}) {
   g.restore(); g.restore();
   // head on top, with a slight tilt
   g.save(); applyLean(); const hx = x + NX * s, hy = y - NL * s; g.translate(hx, hy + 0.9 * s); g.rotate((opts.tilt || 0) + ((pose === 'walk' ? GA.head : 0) + (pose === 'phone' ? 0.25 : 0)) * (T === 0 ? 0 : dir) - R * (pose === 'sitRelax' ? 0.6 : 0.3)); g.translate(-hx, -hy - 0.9 * s);
-  drawHead(g, hx, hy, hr0, F, Object.assign({}, opts, { turn: T }), OL); g.restore();
+  const hctx = { hx, hy, hr: hr0, T, dir, as, back, F, OL, IL, COL, kid, tilt: opts.tilt || 0 };
+  if (CS.headBack) CS.headBack(g, hctx);
+  drawHead(g, hx, hy, hr0, F, Object.assign({}, opts, { turn: T }), OL);
+  if (CS.head) CS.head(g, hctx);
+  g.restore();
   if (opts.over) opts.over(g, { hands: HANDS, gy: gyC, s, dir, near: T === 0 ? 1 : -dir, far: T === 0 ? -1 : dir, x, ppm: ppmC, phase });
   if (opts.handsOut) Object.assign(opts.handsOut, HANDS, { gy: gyC });
 }
