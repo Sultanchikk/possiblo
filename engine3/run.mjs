@@ -10,7 +10,10 @@ const srv = http.createServer((q, r) => { const p = path.join(ROOT, decodeURICom
 await new Promise(res => srv.listen(0, res)); const port = srv.address().port;
 const args = opt('gpu', false) ? ['--ignore-gpu-blocklist', '--enable-gpu'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--use-gl=angle'];
 const exe = process.env.PW_CHROMIUM;   // offline bundle: path to the shipped chrome-headless-shell
-const br = await chromium.launch({ args, ...(exe ? { executablePath: exe } : {}) }); const pg = await br.newPage({ viewport: { width: W, height: H } });
+const SYS_CHROME = '/opt/pw-browsers/chromium';   // cloud box: Chromium preinstalled for an older Playwright; used when this Playwright's own browser is not downloaded
+const br = await chromium.launch({ args, ...(exe ? { executablePath: exe } : {}) }).catch(e => {
+  if (exe || !/Executable doesn't exist/.test(e.message) || !fs.existsSync(SYS_CHROME)) throw e;
+  console.log('[run] Playwright browser not installed; using ' + SYS_CHROME); return chromium.launch({ args, executablePath: SYS_CHROME }); }); const pg = await br.newPage({ viewport: { width: W, height: H } });
 pg.on('console', m => { const t = m.text(); if (!t.includes('GPU stall')) console.log('[page]', t); }); pg.on('pageerror', e => console.log('[pageerror]', e.message));
 await pg.goto(`http://localhost:${port}/core/render.html${opt("dbg", false) ? "?dbg" : ""}`); await pg.waitForFunction('window.ENGINE_READY === true');
 const info = await pg.evaluate(async ([s, W, H, SS]) => window.E.load(s, W, H, SS), [scene, W, H, SS]); console.log('scene', scene, JSON.stringify(info));
