@@ -546,7 +546,18 @@ function faceSpecials(g, H, tags) {
 /** where drawCast puts the head of a character standing straight: {x, y, r} in px (for framing close-ups and anchoring FX) */
 export function castHead(x, y, s, opts = {}) { const spec = CAST[opts.who || 'kirito'], R = ageRig(opts.age ?? spec.age), f = R.f * (spec.height || 1) * (opts.scale || 1), s2 = s * f;
   return { x, y: groundY(y, s) - groundOf(R) * s2, r: s2 * R.headK }; }
+// Light (STYLE "light like the reference"): opts.light = true | {ang, warm, cool, rim, k, fall} | false; or once per scene setCastLight({...}).
+// Warm hard rim toward the key, cool bounce on the far side, key falloff (rig_detail.lit). Off unless asked, so older shots stay pixel-identical.
+let CAST_LIGHT = null;
+export function setCastLight(L) { CAST_LIGHT = L || null; }
 export function drawCast(g, x, y, s, opts = {}) {
+  const L = opts.light === undefined ? CAST_LIGHT : opts.light;
+  if (!L) return drawCastRaw(g, x, y, s, opts);
+  const gy = groundY(y, s), f = 1.25 * (opts.scale || 1) * ((CAST[opts.who || 'kirito'] || {}).height || 1);
+  let out; DET.lit(g, [x - s * 4.2 * f, y - s * 2.6 * f, x + s * 4.2 * f, gy + s * 0.6], gg => { out = drawCastRaw(gg, x, y, s, opts); }, L === true ? { rim: s * 0.07 } : Object.assign({ rim: s * 0.07 }, L));
+  return out;
+}
+function drawCastRaw(g, x, y, s, opts = {}) {
   const who = opts.who || 'kirito', spec = CAST[who]; if (!spec) throw new Error('cast2d: unknown character ' + who);
   let R = ageRig(opts.age ?? spec.age), f;
   const outfit = opts.outfit || spec.outfits[0], dyn = spec.dyn ? spec.dyn(opts) : null, O = Object.assign({}, (spec.outfit && spec.outfit[outfit]) || {}, dyn ? { col: dyn.col, build: dyn.build } : {}, dyn && dyn.costume ? { costume: dyn.costume } : {});

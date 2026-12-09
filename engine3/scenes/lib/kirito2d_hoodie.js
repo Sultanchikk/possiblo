@@ -185,7 +185,13 @@ function drawFigure(g, x, y, s, opts = {}) {
       tube([[...H0, 0.22], [...mid(H0, K0, 0.5), 0.2], [...K0, 0.165], [...mid(K0, A0, 0.3), 0.2], [...mid(K0, A0, 0.85), 0.12], [...A0, 0.13]],
         far ? COL.skinS : grad(-0.5, 4, 0.6, 4, [[0, COL.skinL], [0.35, COL.skin], [1, COL.skinS]]));
       L2([K0[0] - 0.07, K0[1] - 0.01], [K0[0], K0[1] + 0.05], [K0[0] + 0.07, K0[1] - 0.01], IL, 'rgba(160,140,220,0.45)');
-      foot(x + A0[0] * s, y + (A0[1] + SOLE) * s, false, far, footRot);
+      if (CS.shoe === 'boot') {   // boxing boots (costume hook, bx-cast): a high-top shaft up the shin, lace eyelets, a padded collar; the sole comes from foot(shoe)
+        const B0 = mid(K0, A0, 0.42), Af = [A0[0], A0[1] + SOLE * 0.6];
+        tube([[...B0, 0.2], [...mid(B0, Af, 0.5), 0.185], [...Af, 0.19]], far ? shadeHex(COL.shoe, -0.3) : grad(-0.5, 5, 0.6, 5, [[0, shadeHex(COL.shoe, 0.5)], [0.4, COL.shoe], [1, COL.shoeS]]));
+        if (DT && !far) { g.save(); g.strokeStyle = 'rgba(235,228,240,0.75)'; g.lineWidth = IL * 0.6; for (let q = 0.12; q < 0.95; q += 0.17) { const p = mid(B0, Af, q), w2 = 0.07; g.beginPath(); g.moveTo(x + (p[0] - w2 + dir * as * 0.05) * s, y + p[1] * s); g.lineTo(x + (p[0] + w2 + dir * as * 0.05) * s, y + (p[1] + 0.07) * s); g.stroke(); } g.restore();   // laces
+          g.strokeStyle = 'rgba(255,240,225,0.35)'; g.lineWidth = IL * 0.8; g.beginPath(); g.moveTo(x + (B0[0] - 0.2) * s, y + (B0[1] + 0.04) * s); g.lineTo(x + (B0[0] + 0.2) * s, y + (B0[1] + 0.04) * s); g.stroke(); }   // collar edge
+        foot(x + A0[0] * s, y + (A0[1] + SOLE) * s, true, far, footRot);
+      } else foot(x + A0[0] * s, y + (A0[1] + SOLE) * s, false, far, footRot);
     } }
 
   // ---------------- shorts / pants top

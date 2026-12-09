@@ -35,11 +35,16 @@ function fan(g, x, y, r, st, o) {
   else if (A === 'fist') arm(st.side, 0.25 + st.sway * 0.15, r * 3.3, 'fist');
   else if (A === 'wave') arm(st.side, 0.4 + st.sway * 0.5, r * 3.0, 'open');
   else if (A === 'phone') arm(st.side, 0.18 + st.sway * 0.05, r * 2.9, 'phone');
+  const phoneLit = A === 'phone';
   // head: black ball with gloss, a lit edge toward the ring
   g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = '#16121e'; g.fill(); if (r > 4) { g.strokeStyle = ink; g.lineWidth = OL; g.stroke(); }
   if (r > 3) { g.fillStyle = 'rgba(255,255,255,0.18)'; g.beginPath(); g.ellipse(x - r * 0.35, y - r * 0.45, r * 0.25, r * 0.14, -0.6, 0, 7); g.fill(); }
+  if (lit > 0 && r > 2) { g.strokeStyle = `rgba(255,236,215,${0.4 * lit})`; g.lineWidth = Math.max(1, r * 0.1); g.beginPath(); g.arc(x, y, r * 0.9, -2.6, -0.7); g.stroke();   // rim from the lights overhead
+    g.beginPath(); g.moveTo(x - sw * 0.95, sy + r * 0.45); g.quadraticCurveTo(x - sw * 0.95, sy + r * 0.05, x - sw * 0.55, sy + r * 0.02); g.lineTo(x + sw * 0.3, sy + r * 0.02); g.stroke(); }
   if (lit > 0) { const a0 = { bottom: Math.PI / 2, top: -Math.PI / 2, left: Math.PI, right: 0 }[o.ringSide || 'bottom']; g.strokeStyle = `rgba(255,236,210,${0.55 * lit})`; g.lineWidth = Math.max(1, r * 0.14); g.beginPath(); g.arc(x, y, r * 0.86, a0 - 0.9, a0 + 0.9); g.stroke(); }
   if (st.hair) { g.fillStyle = st.hair; g.beginPath(); g.arc(x, y, r * 1.03, Math.PI + 0.35, -0.35); g.quadraticCurveTo(x, y - r * 0.55, x - r * 0.97, y - r * 0.35); g.fill(); }
+  if (phoneLit && r > 3) { g.save(); g.beginPath(); g.arc(x, y, r * 0.98, 0, 7); g.clip(); const pg = g.createRadialGradient(x + st.side * r * 0.6, y - r * 0.6, 0, x + st.side * r * 0.6, y - r * 0.6, r * 1.6);
+    pg.addColorStop(0, 'rgba(170,205,255,0.25)'); pg.addColorStop(1, 'rgba(170,205,255,0)'); g.fillStyle = pg; g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
   // face (only when big enough to read)
   if (r > 6 && !st.back) { const wh = '#f4f0f6'; g.fillStyle = wh; for (const sd of [-1, 1]) { g.beginPath(); g.ellipse(x + sd * r * 0.32 + st.look * r * 0.15, y - r * 0.02, r * 0.11, r * (st.mouth === 'o' ? 0.17 : 0.13), 0, 0, 7); g.fill(); }
     const my = y + r * 0.45, mx = x + st.look * r * 0.12;
@@ -48,15 +53,17 @@ function fan(g, x, y, r, st, o) {
     else if (st.mouth === 'line') { g.strokeStyle = wh; g.lineWidth = r * 0.07; g.beginPath(); g.moveTo(mx - r * 0.18, my); g.lineTo(mx + r * 0.18, my); g.stroke(); } }
 }
 
-export function drawCrowd(g, W, H, o = {}) {
+export function drawCrowd(g, W, H, o = {}) {   // o.soft false: no depth blur; o.haze false: no haze between rows; o.spill false: no warm ring spill
   const t = o.t || 0, mode = o.mode || 'cheer', rows = o.rows || 8, near = o.near || H / 28, far = o.far || near * 0.32, sp = o.spacing || 1.0, bg = o.bg || '#0a0814';
-  const phones = o.phones ?? (mode === 'seated' ? 0.15 : 0.45), flashes = o.flashes ?? (mode === 'cheer' ? 15 : mode === 'stand' ? 8 : 0), light = o.light ?? 0.6, dim = o.dim ?? 0.7, frozen = mode === 'frozen' || mode === 'shock';
+  const phones = o.phones ?? (mode === 'seated' ? 0.12 : 0.3), flashes = o.flashes ?? (mode === 'cheer' ? 15 : mode === 'stand' ? 8 : 0), light = o.light ?? 0.6, dim = o.dim ?? 0.7, frozen = mode === 'frozen' || mode === 'shock';
   const O = { light, ringSide: o.ringSide };
   if (!o.noBg) { g.fillStyle = bg; g.fillRect(0, 0, W, H); }
-  for (let ri = 0; ri < rows; ri++) {   // back to front
+  const RC = (drawCrowd.rc && drawCrowd.rc.width === W && drawCrowd.rc.height === H) ? drawCrowd.rc : (drawCrowd.rc = new OffscreenCanvas(W, H)), rg = RC.getContext('2d'), G0 = g;
+  for (let ri = 0; ri < rows; ri++) {   // back to front; far rows are painted soft (blurred inside the painting, docs/ENGINE.md) and veiled by haze
     const u = rows === 1 ? 1 : ri / (rows - 1), r = far + (near - far) * u * u * 0.6 + (near - far) * u * 0.4, y = H * 0.04 + (H - near * 3.2) * (rows === 1 ? 1 : Math.pow(u, 0.85)) + r * 1.2;
     const R = rnd((o.seed || 1) * 1000 + ri), step = r * 2.9 * sp, n = Math.ceil(W / step) + 2, x0 = -step * 0.5 + (ri % 2) * step * 0.5;
-    const dark = (1 - u) * dim;
+    const dark = (1 - u) * dim, soft = o.soft === false ? 0 : (1 - u) * Math.max(0.6, r * 0.12);
+    if (soft > 0.35) { rg.setTransform(1, 0, 0, 1, 0, 0); rg.clearRect(0, 0, W, H); g = rg; } else g = G0;
     for (let i = 0; i < n; i++) { const pr = rnd((o.seed || 1) * 7919 + ri * 131 + i), q = () => pr();
       const col = mix(shade(TOPS[Math.floor(q() * TOPS.length)], -0.25), bg, 0.35 + dark * 0.55), ph = q(), side = q() > 0.5 ? 1 : -1, beat = q() * 6.28, rate = 1.4 + q() * 1.6;
       const sway = frozen ? 0 : Math.sin(t * rate * 3.4 + beat), bob = mode === 'cheer' || mode === 'stand' ? Math.abs(Math.sin(t * rate * 3.4 + beat)) * r * 0.35 : Math.sin(t * 0.8 + beat) * r * 0.05;
@@ -74,7 +81,10 @@ export function drawCrowd(g, W, H, o = {}) {
     }
     // a seat-back rail in front of each row, catching a little ring light
     g.fillStyle = mix('#1c1826', bg, dark * 0.6); g.fillRect(0, y + r * 2.6, W, r * 0.9); g.fillStyle = `rgba(255,236,210,${0.12 * light * u})`; g.fillRect(0, y + r * 2.6, W, Math.max(1, r * 0.12));
+    if (g !== G0) { G0.save(); G0.filter = `blur(${soft.toFixed(2)}px)`; G0.drawImage(RC, 0, 0); G0.restore(); g = G0; }
+    if (ri < rows - 1 && o.haze !== false) { const hz = g.createLinearGradient(0, y - r * 1.5, 0, y + r * 3.5), a = 0.32 * (1 - u); hz.addColorStop(0, 'rgba(14,12,20,0)'); hz.addColorStop(0.6, `rgba(14,12,20,${a})`); hz.addColorStop(1, `rgba(14,12,20,${a * 0.6})`); g.fillStyle = hz; g.fillRect(0, y - r * 1.5, W, r * 5); }
   }
+  if (light > 0 && o.spill !== false) { const sp = g.createRadialGradient(W * 0.5, H * 1.05, 0, W * 0.5, H * 1.05, Math.max(W, H) * 0.7); sp.addColorStop(0, `rgba(255,225,190,${0.12 * light})`); sp.addColorStop(1, 'rgba(255,225,190,0)'); g.fillStyle = sp; g.fillRect(0, 0, W, H); }
 }
 
 export function crowdCard(scene, w, h, opts = {}) {

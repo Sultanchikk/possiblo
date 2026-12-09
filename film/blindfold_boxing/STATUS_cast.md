@@ -43,11 +43,15 @@ Moving hand props: `opts.over = props2d.broom() / rope() / cane() / envelope()` 
 In a hand: `drawCast(..., { hold: { R: 'coin', L: ['envelope', { open: true, at: [0, 0.48], scale: 1 }] } })` — drawn upright on screen, under the fingers. Focus pads: `pads: true` (or 'L' / 'R'). Kirito's boxing gloves: `{ who: 'kirito', gloves: true }` (purple #7748cc, his accent — approved by the user); `wristWrap` for a black band.
 Set pieces (heavy bag, stool, bell, eye chart, line cart, sign) belong to bx-sets.
 
+Props are built to the hero-glove bar (`hero_one_inch.js`): real construction (`cast_refs.md`), warm key, cool bounce, rim pass (`rig_detail.lit`, `o.light:false` turns it off), glints, wear. On a cut-out card leave out painted cones and clouds (`penlight beam:false`, `rosin_box dust:0`) and put them on an overlay card.
+
 ## Notes for chunk sessions
+- **Light like the reference**: `drawCast(..., { light: true })` or `setCastLight(true)` once per scene: warm hard rim toward the key (upper left by default, `ang`), cool bounce, falloff. Off by default. Do not stack it with `castCard`/`set_kit.person` rims. Contact shadows: `rig_detail.contact`. Sheets are now on a dark lit stage (`cast_sheet.stageBg`).
+- Dex (fight) and anyone with `costume.shoe: 'boot'` wear high-top boxing boots.
 - **Maximum detail** (docs/STYLE.md): every costume has real-garment details (references: `cast_refs.md`); the rig's detail layer `lib/rig_detail.js` is on by default (`detail: false` turns it off, e.g. for tiny far figures if they shimmer).
 - **Anger = a clean zigzag mouth on every character** (user's rule, docs/STYLE.md): `parseFace` turns `rage` eyes and any `teeth` / `snarl` into `zigzag` (kirito2d draws teeth/snarl as the zigzag too). New characters keep their angry face on `zigzag`. Sheet: `sheet_cast_angry.js`.
 - **Overhead shots** (c01_s020, c11_s014, c11_s015, c12_s023, c12_s026f–g, c12_s029–031): never tilt the camera over standing cards past 45° (docs/STYLE.md). For a true top-down view draw the characters with `lib/cast_top.js` `drawCastTop` on the floor art (lying: `lie_back`, `lie_front`; standing tiny in `arena_wide`: `stand`, `guard`, `punch`, `walk`).
 - `lib/cast_card.js` `castCard(E, opts, {sM, ppm, pos, rim})`: a cast member as a lit card (rim presets `RIM.top` for the arena) with a contact shadow; `P.set(opts)` redraws.
-- Crowd: `drawCrowd` draws the whole stand on one canvas (rows far to near); for parallax put 2–3 `crowdCard`s at different depths with different seeds. `mode: 'frozen'` for the c01 freeze, `'shock'` for c12_s026g, `'stand'` for c12_s030. Phone flashes are seeded by time, so a re-render is identical.
+- Crowd: far rows are painted soft (depth blur) and veiled by haze, with a warm rim from the ring lights and phone light on faces (`soft:false`, `haze:false`, `spill:false`). `drawCrowd` draws the whole stand on one canvas (rows far to near); for parallax put 2–3 `crowdCard`s at different depths with different seeds. `mode: 'frozen'` for the c01 freeze, `'shock'` for c12_s026g, `'stand'` for c12_s030. Phone flashes are seeded by time, so a re-render is identical.
 - Poses come from the rig (`pose`), so the boxing verbs from bx-moves apply to every character once merged.
 - Gloves: characters with a `gloves` outfit draw boxing gloves in place of hands automatically.
