@@ -107,13 +107,14 @@ function mouthguard(g, H) { g.save(); const x = H.hx + H.dir * H.hr * 0.46, y = 
 /** an additive FX card that faces the camera (rings, glints, text near a point); .paint(fn), .at(pos), .face(camera) */
 export function fxCard(E, pos, w, h, ppm = 1200) { const c = overlayCard(E, w, h, ppm, pos); c.at = p => { c.position.set(...p); return c; }; return c; }
 /** screen text glued in front of the camera (additive white, crisp): .paint(fn(g, W, H)), .follow(camera) */
-export function screenText(E) { const c = card(E.overlay, 0.72, 0.405, () => {}, { ppm: 1920 / 0.72, overlay: true }); const v = new THREE.Vector3();
+export function screenText(E, o = {}) { const c = o.solid ? card(E.scene, 0.72, 0.405, () => {}, { ppm: 1920 / 0.72 }) : card(E.overlay, 0.72, 0.405, () => {}, { ppm: 1920 / 0.72, overlay: true }); const v = new THREE.Vector3();   // solid: opaque cut-out title (additive text washes out over the white canvas)
   c.paint = fn => c.userData.redraw((g, W, H) => { g.clearRect(0, 0, W, H); fn(g, W, H); });
-  c.follow = cam => { cam.getWorldDirection(v); c.position.copy(cam.position).addScaledVector(v, 0.2025 / Math.tan(cam.fov * Math.PI / 360)); c.quaternion.copy(cam.quaternion); }; return c; }
+  c.follow = (cam, dist) => { cam.getWorldDirection(v); const d0 = 0.2025 / Math.tan(cam.fov * Math.PI / 360), k = dist ? dist / d0 : 1; c.scale.setScalar(k); c.position.copy(cam.position).addScaledVector(v, d0 * k); c.quaternion.copy(cam.quaternion); }; return c; }   // dist: put the frame at the focus depth (a solid card near the lens is blurred by DOF)
 /** pop text: scale overshoot in 0.18 s */
 export const popK = u => u <= 0 ? 0 : u < 1 ? 1 + 0.25 * Math.sin(u * Math.PI) * (1 - u) + (u < 0.4 ? -0.6 * (1 - u / 0.4) : 0) : 1;
-export function popText(g, W, H, txt, x, y, px, u, col = '#ffffff') { if (u <= 0) return; const k = popK(Math.min(1, u)); g.save(); g.translate(x, y); g.scale(k, k);
+export function popText(g, W, H, txt, x, y, px, u, col = '#ffffff', outline = null) { if (u <= 0) return; const k = popK(Math.min(1, u)); g.save(); g.translate(x, y); g.scale(k, k);
   g.font = `900 ${px}px "Liberation Sans", Helvetica, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  if (outline) { g.strokeStyle = outline; g.lineWidth = px * 0.16; g.strokeText(txt, 0, 0); }
   g.fillStyle = col; g.fillText(txt, 0, 0); g.restore(); }
 export const LIPMAP = { mm: 'grim', eh: 'dash', ah: 'o', o: 'o', oo: 'o' };   // use as faceOver: {mouth} (visemes bypass the anger rule)
 
