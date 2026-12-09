@@ -136,3 +136,80 @@ export function cable(g, pts, w, { col = '#121216', seed = 1 } = {}) { g.save();
 export function shoePrint(g, x, y, m, ang = 0, { col = 'rgba(255,255,255,0.35)', seed = 1, size = 0.27 } = {}) { const r = R(seed), L = size * m, Wd = L * 0.36; g.save(); g.translate(x, y); g.rotate(ang); g.fillStyle = col;
   for (let i = 0; i < 9; i++) { const u = -L / 2 + (i + 0.5) * L * 0.62 / 9, ww = Wd * (0.75 + 0.25 * Math.sin(i / 9 * Math.PI)); if (r() < 0.85) g.fillRect(u, -ww / 2, L * 0.035, ww); }   // forefoot ribs
   g.strokeStyle = col; g.lineWidth = L * 0.05; g.beginPath(); g.ellipse(L * 0.32, 0, L * 0.12, Wd * 0.33, 0, 0, 7); g.stroke(); g.restore(); }
+
+// ---------- interiors (bx-sets): painted plaster walls, vinyl floor tiles, mineral ceiling tiles, sunlight through a window
+//   plaster(g, x, y, w, h, m, o)    emulsion on plaster: roller laps, stipple, filler patches, nail holes, ghost frames, cracks, scuffs, AO at the junctions
+//   vinyl(g, x, y, w, h, m, o)      speckled vinyl tiles: chips, seams with dirt, traffic wear, wax sheen, grime along the walls
+//   ceilingTiles(g, x, y, w, h, m, o) fissured mineral tiles in a white T-bar grid, a water stain
+//   lightPatch(g, polys, m, o)      a soft-edged patch of sun (screen blend) with optional cut-outs for shadows
+export function plaster(g, x, y, w, h, m, { col = '#d9dfdb', seed = 21, ao = 1, scuff = 1, patches = 1, light = [0, 0] } = {}) {
+  const r = R(seed); g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+  g.fillStyle = lin(g, 0, y, 0, y + h, [[0, shade(col, -0.1)], [0.3, col], [1, shade(col, -0.06)]]); g.fillRect(x, y, w, h);
+  for (let xx = x; xx < x + w; xx += 0.23 * m) { g.fillStyle = r() < 0.5 ? `rgba(255,255,255,${0.02 + r() * 0.03})` : `rgba(50,60,60,${0.015 + r() * 0.025})`; g.fillRect(xx + (r() - 0.5) * 0.04 * m, y, 0.23 * m, h); }   // roller laps
+  for (let i = 0, n = Math.min(70000, w * h / 26); i < n; i++) { g.fillStyle = r() < 0.5 ? 'rgba(255,255,255,0.07)' : 'rgba(30,40,40,0.055)'; g.fillRect(x + r() * w, y + r() * h, 1.3, 1.3); }   // stipple
+  const A = w * h / (m * m);
+  for (let i = 0; i < patches * A * 0.7; i++) { const px = x + r() * w, py = y + r() * h, s = (0.02 + r() * 0.06) * m; blotch(g, px, py, s, s * (0.5 + r() * 0.5), shade(col, 0.06), 0.55, seed + i); blotch(g, px + s * 0.2, py + s * 0.1, s * 0.6, s * 0.3, shade(col, -0.05), 0.25, seed + i + 9); }   // sanded filler
+  for (let i = 0; i < patches * 3; i++) { const fw = (0.25 + r() * 0.4) * m, fh = (0.2 + r() * 0.35) * m, fx = x + r() * (w - fw), fy = y + (0.25 + r() * 0.35) * h;   // where a frame once hung: cleaner paint, a nail hole
+    g.fillStyle = 'rgba(255,255,255,0.045)'; g.fillRect(fx, fy, fw, fh); g.strokeStyle = 'rgba(60,60,50,0.06)'; g.lineWidth = Math.max(1, 0.004 * m); g.strokeRect(fx, fy, fw, fh);
+    g.fillStyle = 'rgba(40,36,32,0.7)'; g.beginPath(); g.arc(fx + fw / 2, fy - 0.03 * m, Math.max(1.2, 0.0025 * m), 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,0.4)'; g.fillRect(fx + fw / 2 - 1, fy - 0.03 * m + 2, 2, 1); }
+  for (let i = 0; i < patches * A * 0.4; i++) { const px = x + r() * w, py = y + r() * h * 0.8; g.fillStyle = 'rgba(40,36,32,0.6)'; g.beginPath(); g.arc(px, py, Math.max(1, 0.0018 * m), 0, 7); g.fill(); }   // old nail and plug holes
+  g.lineCap = 'round'; for (let i = 0; i < 4 * patches; i++) { let px = x + (r() < 0.5 ? r() * 0.3 * w : w - r() * 0.3 * w), py = y + r() * 0.25 * h, a = 1.2 + (r() - 0.5) * 1.2;   // hairline cracks
+    g.strokeStyle = 'rgba(60,60,55,0.22)'; g.lineWidth = Math.max(0.8, 0.0012 * m); g.beginPath(); g.moveTo(px, py); for (let k = 0; k < 9; k++) { a += (r() - 0.5) * 0.9; px += Math.cos(a) * 0.02 * m; py += Math.sin(a) * 0.02 * m; g.lineTo(px, py); } g.stroke(); }
+  if (scuff) { scuffs(g, x, y + h - 1.05 * m, w, 0.4 * m, m, { n: Math.round(3 * scuff * w / m), seed: seed + 3, black: 0.5 }); scuffs(g, x, y + h - 0.25 * m, w, 0.22 * m, m, { n: Math.round(5 * scuff * w / m), seed: seed + 4, black: 0.85 }); }
+  g.fillStyle = lin(g, 0, y, 0, y + 0.4 * m, [[0, `rgba(25,30,40,${0.32 * ao})`], [1, 'rgba(25,30,40,0)']]); g.fillRect(x, y, w, 0.4 * m);   // AO: ceiling junction
+  g.fillStyle = lin(g, 0, y + h, 0, y + h - 0.3 * m, [[0, `rgba(25,30,40,${0.3 * ao})`], [1, 'rgba(25,30,40,0)']]); g.fillRect(x, y + h - 0.3 * m, w, 0.3 * m);   // floor junction
+  g.fillStyle = lin(g, x, 0, x + 0.45 * m, 0, [[0, `rgba(25,30,40,${0.3 * ao})`], [1, 'rgba(25,30,40,0)']]); g.fillRect(x, y, 0.45 * m, h);
+  g.fillStyle = lin(g, x + w, 0, x + w - 0.45 * m, 0, [[0, `rgba(25,30,40,${0.3 * ao})`], [1, 'rgba(25,30,40,0)']]); g.fillRect(x + w - 0.45 * m, y, 0.45 * m, h);
+  if (light[0] || light[1]) { const c = a => a >= 0 ? `rgba(255,250,238,${a})` : `rgba(20,28,45,${-a})`; g.fillStyle = lin(g, x, 0, x + w, 0, [[0, c(light[0])], [1, c(light[1])]]); g.fillRect(x, y, w, h); }
+  g.restore(); }
+
+export function vinyl(g, x, y, w, h, m, { tile = 0.3, cols = ['#c4c9ce', '#bac0c6'], chips = ['#7c8698', '#f2f2ee', '#94a08a', '#5e626c', '#b8a890'], seed = 31, wear = 1, path = null } = {}) {
+  const r = R(seed), T = tile * m; g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+  for (let tx = x; tx < x + w; tx += T) for (let ty = y; ty < y + h; ty += T) { const odd = (Math.round((tx - x) / T) + Math.round((ty - y) / T)) % 2;
+    g.fillStyle = shade(cols[odd], (r() - 0.5) * 0.05); g.fillRect(tx, ty, T, T);
+    for (let k = 0; k < 70; k++) { const cx = tx + r() * T, cy = ty + r() * T, s = (0.0015 + r() * 0.004) * m; g.fillStyle = rgba(chips[r() * chips.length | 0], 0.35 + r() * 0.45); g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + s, cy + s * (r() - 0.5)); g.lineTo(cx + s * r(), cy + s); g.closePath(); g.fill(); } }
+  for (let tx = x; tx <= x + w; tx += T) { g.fillStyle = 'rgba(40,38,36,0.35)'; g.fillRect(tx - 1, y, 2, h); g.fillStyle = 'rgba(255,255,255,0.18)'; g.fillRect(tx + 1, y, 1, h); }   // seams, a dirt line and a lit lip
+  for (let ty = y; ty <= y + h; ty += T) { g.fillStyle = 'rgba(40,38,36,0.35)'; g.fillRect(x, ty - 1, w, 2); g.fillStyle = 'rgba(255,255,255,0.18)'; g.fillRect(x, ty + 1, w, 1); }
+  if (path) { const [px, py, rx, ry] = path; g.fillStyle = rad(g, px, py, Math.max(rx, ry), `rgba(70,66,60,${0.16 * wear})`, 'rgba(70,66,60,0)'); g.save(); g.translate(px, py); g.scale(rx / Math.max(rx, ry), ry / Math.max(rx, ry)); g.translate(-px, -py); g.fillRect(px - Math.max(rx, ry), py - Math.max(rx, ry), 2 * Math.max(rx, ry), 2 * Math.max(rx, ry)); g.restore(); }   // traffic path: duller, greyer
+  for (let i = 0; i < 26 * wear * w * h / (m * m); i++) blotch(g, x + r() * w, y + r() * h, (0.08 + r() * 0.3) * m, (0.03 + r() * 0.1) * m, 'rgba(255,255,255,1)', 0.035 + r() * 0.05, seed + 40 + i);   // wax build-up sheen
+  scuffs(g, x, y, w, h, m, { n: Math.round(10 * wear * w * h / (m * m)), seed: seed + 5, black: 0.8 });
+  for (const e of ['top', 'bottom', 'left', 'right']) grime(g, x, y, w, h, m, { amt: 0.18 * wear, edge: e, col: '60,56,48', seed: seed + e.length, specks: 0.3 });
+  g.restore(); }
+
+export function ceilingTiles(g, x, y, w, h, m, { tile = 0.6, col = '#e4e5e2', seed = 41, stain = 1 } = {}) {
+  const r = R(seed), T = tile * m; g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.fillStyle = col; g.fillRect(x, y, w, h);
+  for (let tx = x; tx < x + w; tx += T) for (let ty = y; ty < y + h; ty += T) { g.fillStyle = `rgba(${r() < 0.5 ? '255,255,255' : '40,40,30'},${0.03 + r() * 0.04})`; g.fillRect(tx, ty, T, T);
+    g.lineCap = 'round'; for (let k = 0; k < 55; k++) { const cx = tx + r() * T, cy = ty + r() * T, L = (0.004 + r() * 0.014) * m, a = r() * 6.28; g.strokeStyle = `rgba(80,80,72,${0.25 + r() * 0.3})`; g.lineWidth = Math.max(0.8, 0.0018 * m); g.beginPath(); g.moveTo(cx, cy); g.quadraticCurveTo(cx + Math.cos(a + 1) * L * 0.5, cy + Math.sin(a + 1) * L * 0.5, cx + Math.cos(a) * L, cy + Math.sin(a) * L); g.stroke(); }   // fissures
+    for (let k = 0; k < 120; k++) { g.fillStyle = 'rgba(90,90,80,0.35)'; g.fillRect(tx + r() * T, ty + r() * T, 1.2, 1.2); } }
+  if (stain) { const sx = x + w * (0.2 + r() * 0.6), sy = y + h * (0.2 + r() * 0.6), s = 0.18 * m; blotch(g, sx, sy, s, s * 0.8, '#b89a68', 0.22, seed); g.strokeStyle = 'rgba(130,95,50,0.35)'; g.lineWidth = Math.max(1, 0.004 * m); g.beginPath(); g.ellipse(sx, sy, s * 0.95, s * 0.78, 0.3, 0, 7); g.stroke(); }
+  for (let tx = x; tx <= x + w; tx += T) { g.fillStyle = 'rgba(60,60,60,0.35)'; g.fillRect(tx - 0.014 * m, y, 0.028 * m, h); g.fillStyle = '#f2f2ef'; g.fillRect(tx - 0.012 * m, y, 0.024 * m, h); }   // T-bar grid
+  for (let ty = y; ty <= y + h; ty += T) { g.fillStyle = 'rgba(60,60,60,0.35)'; g.fillRect(x, ty - 0.014 * m, w, 0.028 * m); g.fillStyle = '#f2f2ef'; g.fillRect(x, ty - 0.012 * m, w, 0.024 * m); }
+  g.restore(); }
+
+export function lightPatch(g, polys, m, { col = '255,238,205', a = 0.6, soft = 0.012, cut = [], blend = 'screen' } = {}) {
+  const W = g.canvas.width, H = g.canvas.height, c = document.createElement('canvas'); c.width = W; c.height = H; const q = c.getContext('2d'), b = `blur(${Math.max(1, soft * m)}px)`;
+  const fill = ps => { for (const p of ps) { q.beginPath(); p.forEach(([px, py], i) => i ? q.lineTo(px, py) : q.moveTo(px, py)); q.closePath(); q.fill(); } };
+  q.filter = b; q.fillStyle = `rgba(${col},${a})`; fill(polys); if (cut.length) { q.globalCompositeOperation = 'destination-out'; q.fillStyle = '#000'; fill(cut); }
+  g.save(); g.globalCompositeOperation = blend; g.drawImage(c, 0, 0); g.restore(); }
+
+//   brick(g, x, y, w, h, m, o)      brickwork (optionally painted over): stretcher bond, mortar joints with depth, per-brick tone, chipped
+//                                   arrises, pitting, paint peeling to the brick below, efflorescence; o.base = y of the course line in px
+export function brick(g, x, y, w, h, m, { col = '#9a4a32', mortar = '#b8ac98', paint = null, peel = 0.3, seed = 51, bw = 0.215, bh = 0.065, joint = 0.01, base = null } = {}) {
+  const r = R(seed), BW = bw * m, BH = bh * m, J = Math.max(1, joint * m), y0 = base ?? (y + h); g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+  const face = paint || col; g.fillStyle = paint ? shade(paint, -0.14) : mortar; g.fillRect(x, y, w, h);
+  const spots = []; for (let i = 0; i < 2 + w / m * 0.7; i++) spots.push([x + r() * w, y + h * (0.3 + r() * 0.7), (0.15 + r() * 0.45) * m]);   // peeling clusters (damp, knocks)
+  for (let row = 0, yy = y0 - BH; yy > y - BH; row++, yy -= BH) { const off = row % 2 ? BW / 2 : 0, dy = (r() - 0.5) * 1.5;
+    for (let xx = x - off - BW * 0.3 * r(); xx < x + w; ) { const bwi = BW * (0.93 + r() * 0.14), bx = xx + J / 2, by = yy + J / 2 + dy, ww = bwi - J, hh = BH - J, k = (r() - 0.5) * (paint ? 0.1 : 0.25);
+      g.fillStyle = lin(g, 0, by, 0, by + hh, [[0, shade(face, k + 0.09)], [0.45, shade(face, k)], [1, shade(face, k - 0.1)]]); rrectP(g, bx, by, ww, hh, Math.min(2.5, J * 0.5)); g.fill();
+      for (let i = 0; i < (paint ? 3 : 7); i++) { g.fillStyle = r() < 0.5 ? `rgba(0,0,0,${paint ? 0.08 : 0.18})` : 'rgba(255,230,200,0.1)'; g.fillRect(bx + r() * ww, by + r() * hh, 1 + r() * 2, 1 + r() * 2); }   // pits, fire spots
+      g.fillStyle = 'rgba(255,255,255,0.12)'; g.fillRect(bx + 1, by, ww - 2, 1); g.fillStyle = 'rgba(0,0,0,0.2)'; g.fillRect(bx + 1, by + hh - 1, ww - 2, 1);
+      if (r() < 0.08) blotch(g, bx + (r() < 0.5 ? 0 : ww), by + r() * hh, (0.006 + r() * 0.012) * m, (0.004 + r() * 0.008) * m, shade(paint ? mortar : col, -0.3), 0.6, seed + row * 31 + (xx | 0));   // chipped arris
+      if (paint) { let pp = peel * 0.015; for (const [sx, sy, sr] of spots) { const d = Math.hypot(bx + ww / 2 - sx, by - sy) / sr; if (d < 1) pp += peel * 0.5 * (1 - d); }
+        if (r() < pp) { const px = bx + r() * ww, py = by + r() * hh, s = (0.008 + r() * 0.03) * m; blotch(g, px, py, s, s * 0.55, shade(col, (r() - 0.5) * 0.2), 0.95, seed + (xx | 0) + row);
+          g.strokeStyle = 'rgba(255,255,255,0.3)'; g.lineWidth = 1; g.beginPath(); g.ellipse(px, py, s * 1.05, s * 0.6, 0, 3.6, 5.6); g.stroke(); g.strokeStyle = 'rgba(0,0,0,0.25)'; g.beginPath(); g.ellipse(px, py, s * 1.05, s * 0.6, 0, 0.4, 2.6); g.stroke(); } }   // paint flaking to the brick
+      xx += bwi; } }
+  if (paint) { g.globalAlpha = 0.05; for (let i = 0; i < w / m * 8; i++) { g.fillStyle = r() < 0.5 ? '#ffffff' : '#000000'; g.fillRect(x + r() * w, y, (0.02 + r() * 0.08) * m, h); } g.globalAlpha = 1;   // brush laps of the paint
+    for (let i = 0; i < w / m * 0.6; i++) { const dx = x + r() * w, dy = y + r() * h * 0.6, L = (0.05 + r() * 0.2) * m; g.fillStyle = lin(g, 0, dy, 0, dy + L, [[0, rgba(shade(face, -0.08), 0.5)], [1, rgba(shade(face, -0.08), 0)]]); g.fillRect(dx, dy, Math.max(2, 0.005 * m), L); } }   // runs
+  for (let i = 0; i < 10; i++) blotch(g, x + r() * w, y + h * (0.6 + r() * 0.4), (0.05 + r() * 0.15) * m, (0.03 + r() * 0.08) * m, '#e8e4d8', paint ? 0.05 : 0.12, seed + 300 + i);   // efflorescence / damp
+  g.restore(); }
+function rrectP(g, x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
