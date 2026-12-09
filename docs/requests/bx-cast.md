@@ -7,3 +7,7 @@ To dress them, the rig got additive options. **With none of them set, the output
    body(g, ctx), collar(g, ctx), hand(g, hs, side, kind, far, A) -> true to replace the hand, headBack(g, H), head(g, H) }`
 - `opts.bodyK` (body length factor, default 0.95 / kid 0.66), `opts.headK` (head size, default 1 / kid 1.1): for ages.
 If bx-moves edits the same lines, keep both: the hooks only wrap existing drawing calls.
+
+
+## Anger = zigzag mouth for everyone (user, 2026-12-09)
+The user asked: when anyone is angry the mouth is the zigzag (down-up-down-up). cast2d's `parseFace` now maps angry face strings to `zigzag` (see STATUS_cast.md). Faces that bypass cast2d (moves2d `faceOver`, direct `drawKiritoHoodie` calls with `mouth: 'teeth'`/'snarl'` on rage) are not changed by this: lead, please apply the same rule there.

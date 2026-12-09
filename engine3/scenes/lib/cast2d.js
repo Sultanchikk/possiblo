@@ -35,7 +35,7 @@ const groundOf = R => 1 + ((R.kid ? 6.45 : 6.55) - 1) * R.bodyK + 0.06;
 export const groundY = (y, s) => y + GG0 * s;
 
 // ---------------------------------------------------------------- faces: shot-table strings -> head params
-// "eyes, brows, mouth" e.g. "rage, frown, teeth"; specials handled by costumes: wrap, bandaged, tears
+// "eyes, brows, mouth" e.g. "rage, frown, teeth" (angry faces draw the zigzag mouth, see parseFace); specials handled by costumes: wrap, bandaged, tears
 const EYES = { normal: {}, happy: { eyes: 'happy' }, blink: { blink: true }, closed: { blink: true }, rage: { cut: 0.5, squint: 0.3, vein: true } };
 const BROWS = { level: { cut: 0.22 }, frown: { cut: 0.42, squint: 0.15 }, raised: { cut: -0.04, browLift: 0.07 }, sad: { cut: -0.22 } };
 const MOUTHS = ['none', 'dash', 'smile', 'smirk', 'frown', 'grim', 'o', 'shout', 'snarl', 'teeth', 'zigzag'];
@@ -49,6 +49,10 @@ export function parseFace(str, base = {}) {
   if (EYES[e]) { if (e === 'rage') Object.assign(F, { cut: Math.max(F.cut ?? 0, 0.5), squint: 0.3, vein: true }); else Object.assign(F, EYES[e]); }
   for (const p of parts.slice(i)) { if (BROWS[p] && i < 2) Object.assign(F, BROWS[p]); else if (MOUTHS.includes(p)) F.mouth = p; else tags.push(p); }
   if (F.mouth === undefined) F.mouth = 'grim';
+  // ANGER = the zigzag mouth, for everyone (the user's rule): rage eyes with a closed mouth, or a frown with teeth / snarl.
+  // Shouting stays 'shout'. A face string can keep the old mouth with the tag 'keepmouth'.
+  const ki = tags.indexOf('keepmouth'); if (ki >= 0) tags.splice(ki, 1);
+  else if ((e === 'rage' && ['grim', 'dash', 'teeth', 'snarl', 'frown'].includes(F.mouth)) || (b === 'frown' && ['teeth', 'snarl'].includes(F.mouth))) F.mouth = 'zigzag';
   return { F, tags };
 }
 
