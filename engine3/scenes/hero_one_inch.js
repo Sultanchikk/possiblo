@@ -114,7 +114,7 @@ function chalkLine(g, pts, p, w, seed) { const r = R(seed); g.strokeStyle = 'rgb
 
 export async function build(E) {
   const { scene, camera, overlay, LOOK, applyLook, addBeams } = E;
-  applyLook('night', { haze: 0.08, hazeCol: '#1a1430', vig: 0.42, split: 0.12, hiTint: '#fff0dc', shdTint: '#5a60ff', bloomWide: 0.22, sat: 1.1, contrast: 1.08, grain: 0.04, dofAmt: 9, dofRange: 0.18 });
+  applyLook('night', { lift: '#000000', haze: 0, vig: 0.3, split: 0.08, hiTint: '#fff0dc', shdTint: '#5a60ff', bloomWide: 0.08, sat: 1.12, contrast: 1.16, grain: 0.015, soft: 0, dofAmt: 9, dofRange: 0.3 });   // crisp: true blacks, no haze wash, bloom only on hot points
   E.GLOW.on = true;
   // layers, back to front (camera looks along -z, subject plane z = 0)
   card(scene, 26, 14, drawArena, { pos: [0, 1.0, -11], ppm: 90 });
@@ -126,7 +126,7 @@ export async function build(E) {
   const ropeFront = card(scene, 6, 0.6, (g, W, H) => { drawRopes(g, W, H * 3, ['#c81e2a']); }, { pos: [0, -0.43, 0.6], rot: [0, 0, 0.05], ppm: 160 });
   const drops = DROPS.map(([x, y, z, s]) => card(scene, s * 2, s * 2.4, drawDrop, { pos: [x, y, z], ppm: 3000 }));
   // top light: a hard white cone onto the ring, dust floating in it
-  addBeams([{ from: [-0.1, 3.4, -0.3], to: [-0.1, -1.2, -0.3], r0: 0.25, r1: 1.7 }], { col: '#fff3e2', intensity: 0.22 });
+  addBeams([{ from: [-0.1, 3.4, -0.3], to: [-0.1, -1.2, -0.3], r0: 0.25, r1: 1.7 }], { col: '#fff3e2', intensity: 0.09 });
   const dust = card(overlay, 4, 3, () => {}, { pos: [-0.1, 0.4, -0.6], ppm: 300, overlay: true, opacity: 0.8 });
   const dustDraw = t => (g, W, H) => { g.clearRect(0, 0, W, H); const r = R(5); for (let k = 0; k < 70; k++) { const x = (r() * W + t * 8 * (r() - 0.3)) % W, y = (r() * H + t * 6) % H, a = 0.25 + 0.5 * r(), s = 1 + r() * 2.5;
     g.fillStyle = `rgba(255,240,220,${a * (0.6 + 0.4 * Math.sin(t * 2 + k))})`; g.beginPath(); g.arc(x, y, s, 0, 7); g.fill(); } };
