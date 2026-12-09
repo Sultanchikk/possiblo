@@ -405,6 +405,6 @@ function drawFigure(g, x, y, s, opts = {}) {
   drawHead(g, hx, hy, hr0, F, Object.assign({}, opts, { turn: T }), OL);
   if (CS.head) CS.head(g, hctx);
   g.restore();
-  if (opts.over) opts.over(g, { hands: HANDS, gy: gyC, s, dir, near: T === 0 ? 1 : -dir, far: T === 0 ? -1 : dir, x, ppm: ppmC, phase });
+  if (typeof opts.over === 'function') opts.over(g, { hands: HANDS, gy: gyC, s, dir, near: T === 0 ? 1 : -dir, far: T === 0 ? -1 : dir, x, ppm: ppmC, phase });
   if (opts.handsOut) Object.assign(opts.handsOut, HANDS, { gy: gyC });
 }

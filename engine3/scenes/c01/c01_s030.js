@@ -3,7 +3,7 @@
 import { stage, ease, chalk, popText, screenText } from '/scenes/c01/_c01.js';
 export const SFX = [[0.0, "low_drone", -8], [1.0, "whoosh_short", -6], [1.85, "title_hit", -2]];
 export async function build(E) {
-  const S = await stage(E, { chalkPPM: 1600, chalkC: [0.1, 1.35], chalkW: 1.6, chalkH: 1.1 }); S.close(false); S.phase(1.85, {}, { dx: -0.25 }); S.hair = 1; S.kir.set({}, true); S.drops.at(0.3);
+  const S = await stage(E, { chalkPPM: 1600, chalkC: [0.1, 1.35], chalkW: 1.6, chalkH: 1.1 }); S.close(false); S.phase(1.85, {}, { dx: -0.1 }); S.hair = 1; S.kir.set({}, true); S.drops.at(0.3);
   const TX = screenText(E);
   return { frames: 95, update(f) { const t = f / 30, e = ease(Math.min(1, t / 2.6)), wrap = Math.max(0, Math.min(1, (t - 0.9) / 0.6));
     S.cam([0.15, 0.15 + 2.1 * e, 2.5 - 0.2 * e], [0.12, 1.05 - 0.1 * e, 0], 38); S.focus([0.0, 1.3, 0]);

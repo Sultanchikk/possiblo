@@ -22,7 +22,9 @@ for s in shots:
 def run(w):
     sid, fr, out = w; t = time.time()
     r = subprocess.run(['node', 'run.mjs', f'{CH}/{sid}', out, '--frames', fr], cwd=ENG, capture_output=True, text=True)
-    errs = [l for l in r.stdout.splitlines() if 'pageerror' in l or 'Error' in l]
+    errs = [l for l in (r.stdout + r.stderr).splitlines() if 'pageerror' in l or 'Error' in l]
+    a, b = map(int, fr.split(':')); miss = [f for f in range(a, b + 1) if not os.path.exists(f'{ENG}/{out}/f_{f:05d}.png' if not os.path.isabs(out) else f'{out}/f_{f:05d}.png')]
+    if r.returncode or miss: errs.append(f'exit {r.returncode}, {len(miss)} frames missing')
     print(f'{sid} {fr} {time.time() - t:.0f}s' + (' ERR ' + errs[0][:200] if errs else ''), flush=True); return not errs
 t0 = time.time()
 with ThreadPoolExecutor(jobs) as ex: ok = list(ex.map(run, work))
