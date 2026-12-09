@@ -54,3 +54,10 @@ export async function build(E) {   // E = {scene, camera, W, H, SS, INK, SKY, G,
 8. Hands on props: use `grip.js` `hangFrom(k, P, yaw, 'R')` and the tube radius 0.055; then check a close crop.
 9. Faces: render a crop from the real shot camera. Low cameras exaggerate the jaw and chin.
 10. Eyes must not glow before an impact (`GLOW`).
+
+## Gotcha: cards are cut-outs, never semi-transparent
+A normal `card()` discards pixels with alpha < 0.5 and draws the rest fully opaque (un-premultiplied). A soft veil, haze or shadow painted with low alpha on a normal card either vanishes or turns into a solid pale shape with stair-stepped edges. Use instead:
+- light veils, haze, glows: `card(E.overlay, ..., { overlay: true, depth: true, opacity })` (additive, hidden behind nearer cards);
+- soft shadows and dirt: paint them into the card that receives them;
+- a soft far background: blur it inside the painting (`ctx.filter = 'blur(2px)'`), because screen DOF steps at the edges of transparent card areas.
+Also make far cards big enough to cover the frame for the whole camera move: the clear colour behind them is pale.
