@@ -247,7 +247,11 @@ function drawFigure(g, x, y, s, opts = {}) {
     const A = ARM[pose](sd), fwd = dir * as;
     return { S: [XS(sd * (sw - 0.14)), Y(1.55)], E: [XS(A.e[0]) + fwd * (A.fe ?? 0.06), Y(A.e[1])],
       W: [A.hand === 'pocket' ? XF(A.w[0]) : XS(A.w[0]) + fwd * (A.f ?? 0.2), Y(A.w[1])], hand: A.hand, far: T !== 0 && sd === dir }; };
-  const armGeoB = sd => { const A = withPose(poseA, () => armGeo(sd)); if (!pose2) return A; const B = withPose(pose2, () => armGeo(sd));
+  // opts.aim = {1: rad, -1: rad}: swing that arm up (+) or down (-) about the shoulder, length kept (punch at a taller/shorter head)
+  const armGeoB = sd => { const A = armGeoB0(sd), a = opts.aim && opts.aim[sd]; if (!a) return A;
+    const rot = (p, k) => { const dx = p[0] - A.S[0], dy = p[1] - A.S[1], th = -Math.sign(A.W[0] - A.S[0] || 1) * a * k, c2 = Math.cos(th), s2 = Math.sin(th); return [A.S[0] + dx * c2 - dy * s2, A.S[1] + dx * s2 + dy * c2]; };
+    return Object.assign({}, A, { E: rot(A.E, 1), W: rot(A.W, 1) }); };
+  const armGeoB0 = sd => { const A = withPose(poseA, () => armGeo(sd)); if (!pose2) return A; const B = withPose(pose2, () => armGeo(sd));
     return { S: lerpP(A.S, B.S, mix), E: lerpP(A.E, B.E, mix), W: lerpP(A.W, B.W, mix), hand: mix < 0.5 ? A.hand : B.hand, far: A.far }; };
   const hand = (hs, side, kind, far) => { // local frame: +y out of the cuff; hs = local scale
     const skin = far ? COL.skinS : COL.skin, sk = () => { g.fillStyle = skin; g.fill(); out(OL * 0.85); };
@@ -365,6 +369,7 @@ function drawFigure(g, x, y, s, opts = {}) {
   // head on top, with a slight tilt
   g.save(); applyLean(); const hx = x + NX * s, hy = y - NL * s; g.translate(hx, hy + 0.9 * s); g.rotate((opts.tilt || 0) + ((pose === 'walk' ? GA.head : 0) + (pose === 'phone' ? 0.25 : 0)) * (T === 0 ? 0 : dir) - R * (pose === 'sitRelax' ? 0.6 : 0.3)); g.translate(-hx, -hy - 0.9 * s);
   const hctx = { hx, hy, hr: hr0, T, dir, as, back, F, OL, IL, COL, kid, tilt: opts.tilt || 0 };
+  if (opts.headOut) Object.assign(opts.headOut, { M: g.getTransform(), hx, hy, hr: hr0, dir });
   if (CS.headBack) CS.headBack(g, hctx);
   drawHead(g, hx, hy, hr0, F, Object.assign({}, opts, { turn: T }), OL);
   if (CS.head) CS.head(g, hctx);
