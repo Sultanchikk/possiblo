@@ -44,3 +44,7 @@
 - Files are in `film/Trench_TTS/`.
 - Narration is `n1_hook.mp3`, etc. Find each line with `silencedetect` and place lines by shot (see the placements in `hook_audio.py`).
 - Dialogue clips are cut by time ranges. Lip-sync envelopes come from the same ranges (`lips.js`).
+
+## Master level (updated)
+- Master at **LUFS -14** (`loudnorm I=-14:TP=-1.5`): the reference channel measures -14.1 LUFS with LRA 2.4.
+- **No silent holes:** a music or ambience bed runs under everything. Every narrator line must still be at least 12 dB above the background (`tools/voicecheck.py`).
