@@ -7,7 +7,9 @@ Design sheet per character: `node run.mjs sheet_cast_<who> out/sheet_<who> --fra
 ## Chunk readiness (characters and props this chunk needs)
 | Chunk | Needs | State |
 |---|---|---|
-| c01 | dex, nana, referee, crowd, doctor | **ready**: dex, nana, referee, crowd, doctor; top views for the overhead shots |
+| c01 | dex, nana, referee, crowd, doctor | **ready** (+ top views for the overhead shots) |
+| c02–c09 | + old_boxer ×4, cornerman, dex_father, dex_friend ×2, sparring_partner | **ready** (props: next) |
+| c10–c13 | nobody new | **ready** |
 
 ## Characters
 | who | silhouette + accent | outfits | ages | state |
@@ -17,6 +19,11 @@ Design sheet per character: `node run.mjs sheet_cast_<who> out/sheet_<who> --fra
 | nana | tiny (0.76 of an adult), slight stoop, grey perm with a bun, round gold glasses on a cord; TEAL cardigan | cardigan; `hearingAids: true` (ch. 1, 9+), `wristWrap: true` (ch. 10+) | 76–81 (one look) | done |
 | referee | bald dome with a grey horseshoe, big grey moustache, black bow tie; PALE BLUE shirt | shirt; `fingers` for the count | ~50 | done |
 | doctor | long white coat to the knee, stethoscope, glasses; WHITE | coat, surgery (green scrubs, cap, mask) | ~50 | done |
+| old_boxer n1–4 | one hat/hair each (navy cap, bald + white beard, white headband, tweed flat cap); faded mustard / white / maroon / olive | gym | ~76 | done |
+| cornerman | backward black cap, red towel on the shoulder; BLACK with a red stripe | corner | ~40 | done |
+| dex_father | long camel overcoat, red tie, slicked hair, phone in hand; CAMEL | coat | ~48 | done |
+| dex_friend n1–2 | 1 cap + LIME windbreaker; 2 curly hair + MUSTARD tee | street | 13, older | done |
+| sparring_partner | padded headgear; ROYAL BLUE headgear and gloves | spar, street | 20 | done |
 | crowd | a dark mass of stick fans, phones up, flashes; palette avoids the hero accents | `lib/crowd2d.js` modes cheer, frozen, shock, stand, seated; `fan` = one fan as a full figure | — | done |
 
 ## Notes for chunk sessions

@@ -225,6 +225,46 @@ function doctorHead(g, H) { const { hx, hy, hr, T, back } = H, d = T >= 0 ? 1 : 
   if (at > 0.2) { g.strokeStyle = '#d8dce6'; g.lineWidth = hr * 0.035; g.beginPath(); g.moveTo(hx + eyeX(-d) * hr - d * hr * 0.22, ey - hr * 0.08); g.lineTo(hx - d * hr * 0.62, ey - hr * 0.05); g.stroke(); }
   g.restore(); }
 
+// ---------------- shared head items for the supporting cast
+/** baseball cap: crown over the top of the head, a brim toward the face (or backward) */
+function capHat(g, H, col, { backwards = false, logo = null } = {}) { const { hx, hy, hr, T, back } = H, d = T >= 0 ? 1 : -1, at = Math.abs(T), sh = -T * 0.45;
+  g.save(); g.beginPath(); g.arc(hx, hy, hr * 1.05, Math.PI + 0.38 + sh * 0.2, -0.38 + sh * 0.2); g.quadraticCurveTo(hx, hy - hr * 0.5, hx - hr * 0.98, hy - hr * 0.38); g.closePath();
+  g.fillStyle = col; g.fill(); g.strokeStyle = INK; g.lineWidth = H.OL; g.stroke();
+  g.strokeStyle = shade(col, -0.35); g.lineWidth = hr * 0.025; g.beginPath(); g.moveTo(hx + sh * hr * 0.4, hy - hr * 1.04); g.quadraticCurveTo(hx + sh * hr * 0.2 + d * at * hr * 0.2, hy - hr * 0.7, hx + d * at * hr * 0.3, hy - hr * 0.45); g.stroke();
+  g.fillStyle = shade(col, 0.3); g.beginPath(); g.arc(hx + sh * hr * 0.4, hy - hr * 1.04, hr * 0.06, 0, 7); g.fill();
+  const fwd = (backwards ? -1 : 1) * (back ? -1 : 1), bx = hx + (at > 0.15 ? d * fwd * hr * (0.55 + at * 0.45) : 0), bw = hr * (at > 0.15 ? 0.35 + 0.25 * at : 0.75);
+  if (!(back && !backwards) && !(at < 0.15 && backwards && !back)) { g.beginPath(); g.ellipse(bx, hy - hr * 0.42, bw, hr * 0.12, at > 0.15 ? d * fwd * 0.12 : 0, 0, 7); g.fillStyle = shade(col, -0.15); g.fill(); g.strokeStyle = INK; g.lineWidth = H.OL * 0.8; g.stroke(); }
+  else if (backwards && at < 0.15 && !back) { g.beginPath(); g.roundRect(hx - hr * 0.22, hy - hr * 0.62, hr * 0.44, hr * 0.12, hr * 0.04); g.fillStyle = shade(col, -0.3); g.fill(); }   // strap of a backward cap
+  if (logo && !back && !backwards) { g.fillStyle = logo; g.beginPath(); g.arc(hx + d * at * hr * 0.4, hy - hr * 0.72, hr * 0.12, 0, 7); g.fill(); }
+  g.restore(); }
+/** full white/grey beard round the jaw */
+function beard(g, H, col = '#d9d4dc') { if (H.back) return; const { hx, hy, hr, T } = H, at = Math.abs(T), mx = hx + (at > 0.8 ? T * 0.5 : Math.sin(T * 0.9) * 0.55) * hr, w = hr * (0.72 - 0.25 * at);
+  g.save(); g.beginPath(); g.arc(hx, hy, hr, 0, 7); g.clip(); g.beginPath(); g.moveTo(mx - w, hy + hr * 0.4); g.quadraticCurveTo(mx - w * 0.85, hy + hr * 1.05, mx, hy + hr * 1.15); g.quadraticCurveTo(mx + w * 0.85, hy + hr * 1.05, mx + w, hy + hr * 0.4);
+  g.quadraticCurveTo(mx + w * 0.5, hy + hr * 0.62, mx, hy + hr * 0.58); g.quadraticCurveTo(mx - w * 0.5, hy + hr * 0.62, mx - w, hy + hr * 0.4); g.closePath(); g.fillStyle = col; g.fill(); g.strokeStyle = INK; g.lineWidth = H.OL * 0.7; g.stroke();
+  g.strokeStyle = 'rgba(120,110,130,0.6)'; g.lineWidth = hr * 0.02; for (let k = -2; k <= 2; k++) { g.beginPath(); g.moveTo(mx + k * w * 0.3, hy + hr * 0.7); g.lineTo(mx + k * w * 0.25, hy + hr * 0.95); g.stroke(); } g.restore(); }
+/** a towelling headband round the forehead */
+function headband(g, H, col) { const { hx, hy, hr } = H; g.save(); g.beginPath(); g.arc(hx, hy, hr * 1.01, 0, 7); g.clip(); g.fillStyle = col; g.fillRect(hx - hr * 1.1, hy - hr * 0.62, hr * 2.2, hr * 0.26);
+  g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = hr * 0.015; for (let k = -10; k <= 10; k++) { g.beginPath(); g.moveTo(hx + k * hr * 0.1, hy - hr * 0.62); g.lineTo(hx + k * hr * 0.1, hy - hr * 0.36); g.stroke(); }
+  g.strokeStyle = INK; g.lineWidth = H.OL * 0.7; g.strokeRect(hx - hr * 1.1, hy - hr * 0.62, hr * 2.2, hr * 0.26); g.restore(); }
+/** amateur sparring headgear: padded crown, cheek guards; the face opening stays clear */
+function headgear(g, H, col) { const { hx, hy, hr, T, back } = H, at = Math.abs(T), d = T >= 0 ? 1 : -1, fx = hx + (at > 0.8 ? T * 0.45 : Math.sin(T * 0.9) * 0.5) * hr;
+  g.save(); g.beginPath(); g.arc(hx, hy, hr * 1.1, 0, 7); if (!back) g.ellipse(fx, hy + hr * 0.12, hr * (0.62 - 0.25 * at), hr * 0.62, 0, 0, 7, true);
+  const gr = g.createLinearGradient(hx - hr, hy - hr, hx + hr, hy + hr); gr.addColorStop(0, shade(col, 0.25)); gr.addColorStop(1, shade(col, -0.35)); g.fillStyle = gr; g.fill('evenodd'); g.strokeStyle = INK; g.lineWidth = H.OL; g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = hr * 0.025; g.setLineDash([hr * 0.05, hr * 0.04]); g.beginPath(); g.arc(hx, hy, hr * 0.98, Math.PI + 0.3, -0.3); g.stroke(); g.setLineDash([]);
+  g.fillStyle = '#f4f0ea'; g.beginPath(); g.roundRect(hx - hr * 0.25 - d * at * hr * 0.3, hy - hr * 0.98, hr * 0.5, hr * 0.14, hr * 0.03); g.fill(); g.restore(); }
+
+const OLD = [   // the four old members of Nana's gym (74-79): different hats / hair / clothes, faded colours, a slight stoop
+  { top: '#b08a3a', pants: '#4a4238', head: H => { capHat(_g, H, '#4a5a7a'); } },                                  // 1 mustard sweater, navy cap
+  { top: '#e8e2d6', pants: '#3a3c48', sleeve: 'none', head: H => { refHeadHair(_g, H); beard(_g, H); } },           // 2 white vest, bald, white beard
+  { top: '#6a3a32', pants: '#2c2c34', head: H => { refHeadHair(_g, H); headband(_g, H, '#e8e2d6'); } },   // 3 maroon tracksuit, bald, white side tufts, white headband
+  { top: '#4a6a4a', pants: '#3a3530', head: H => { flatCap(_g, H, '#5a4a3a'); } },                                // 4 olive cardigan, tweed flat cap
+];
+function refHeadHair(g, H) { const { hx, hy, hr, back } = H; if (back) return; g.save(); g.strokeStyle = '#cfcad3'; g.lineWidth = hr * 0.16; for (const sd of [-1, 1]) { g.beginPath(); g.arc(hx, hy, hr * 0.95, sd < 0 ? Math.PI - 0.4 : 0.4 - 0.6, sd < 0 ? Math.PI + 0.2 : 0.4); g.stroke(); } g.restore(); }
+function flatCap(g, H, col) { const { hx, hy, hr, T } = H, at = Math.abs(T), d = T >= 0 ? 1 : -1;
+  g.save(); g.beginPath(); g.moveTo(hx - hr * 1.02, hy - hr * 0.38); g.quadraticCurveTo(hx - hr * 0.9, hy - hr * 1.12, hx - d * at * hr * 0.1, hy - hr * 1.08); g.quadraticCurveTo(hx + hr * 0.95 + d * at * hr * 0.25, hy - hr * 0.95, hx + hr * (1.02 + d * at * 0.3), hy - hr * 0.42);
+  g.quadraticCurveTo(hx, hy - hr * 0.3, hx - hr * 1.02, hy - hr * 0.38); g.closePath(); g.fillStyle = col; g.fill(); g.strokeStyle = INK; g.lineWidth = H.OL; g.stroke();
+  g.strokeStyle = 'rgba(255,240,220,0.18)'; g.lineWidth = hr * 0.02; for (let k = 0; k < 9; k++) { g.beginPath(); g.moveTo(hx - hr * 0.9 + k * hr * 0.22, hy - hr * 0.95); g.lineTo(hx - hr * 0.8 + k * hr * 0.22, hy - hr * 0.45); g.stroke(); } g.restore(); }
+
 export const CAST = {
   kirito: { name: 'Kirito', accent: '#7748cc', height: 1, outfits: ['hoodie'], note: 'approved design; drawn by kirito2d_hoodie.js unchanged; cast2d only sets age and face specials (wrap, bandaged, tears)' },
   dex: { name: 'Dex', accent: DEX_RED, height: 1.03, outfits: ['fight', 'street', 'gym'],
@@ -333,6 +373,60 @@ export const CAST = {
     head: H => doctorHead(_g, H),
     // surgery gloves: the hands stay the rig's (the surgeon is mostly shown from the chest up)
   },
+  // OLD_BOXER n 1..4 (opts.n): Nana's four old members. One faded colour each, a hat or hair each, all slightly stooped.
+  old_boxer: { name: 'Old boxers', accent: '#b08a3a', height: 0.95, age: 76, outfits: ['gym'],
+    base: { noBolt: true, badge: false, eyeStyle: 'dot', bottom: 'pants', lean: 0.08 }, face: { cut: 0.05, squint: 0.15, mouth: 'smirk' },
+    outfit: { gym: {} },
+    dyn: o => { const M = OLD[((o.n || 1) - 1) % 4]; return { col: cloth(M.top, M.pants, { shoe: '#e8e4ea', shoeS: '#b0aab8', accent: '#8a8490' }), build: (o.n || 1) % 2 ? 'regular' : 'slim', scale: [1, 1.04, 0.96, 0.98][((o.n || 1) - 1) % 4], costume: { hood: false, pocket: false, sleeve: M.sleeve || 'long', hem: M.sleeve === 'none' ? false : undefined } }; },
+    head: H => OLD[(((H.opts && H.opts.n) || 1) - 1) % 4].head(H) },
+
+  // CORNERMAN (Dex's): black zip polo with a red stripe, a red towel over the shoulder, a backward cap. Holds pads, rosins gloves.
+  cornerman: { name: 'Cornerman', accent: '#2a2a32', height: 1.0, age: 40, outfits: ['corner'],
+    base: { noBolt: true, badge: false, eyeStyle: 'dot', bottom: 'pants', build: 'regular' }, face: { cut: 0.15, squint: 0.1, mouth: 'grim' },
+    outfit: { corner: { col: cloth('#26262e', '#3a3c46', { shoe: '#e8e4ea', shoeS: '#b0aab8', accent: DEX_RED }),
+      costume: { hood: false, pocket: false, sleeve: 'short',
+        body: (g, C) => { if (C.back) return; C.map('XF'); C.stroke([[-0.9, 1.75], [0.9, 1.75]], C.IL * 2, DEX_RED); C.stroke([[0, 1.3], [0, 1.9]], C.IL * 1.3, '#9a9aa6'); C.map('XK'); },
+        collar: (g, C) => { C.map('XK'); const sd = C.T === 0 ? -1 : -C.dir; C.pathPts([[sd * 0.35, 1.15], [sd * 0.95, 1.4], [sd * 1.05, 2.4], [sd * 0.8, 2.45], [sd * 0.7, 1.6], [sd * 0.25, 1.35]], false);   // the red towel over one shoulder
+          g.fillStyle = '#b81822'; g.fill(); C.out(C.IL * 1.4); C.stroke([[sd * 0.88, 2.3], [sd * 0.98, 2.3]], C.IL * 2, '#f1ecf4'); C.map('XK'); } } } },
+    head: H => capHat(_g, H, '#1c1c22', { backwards: true }) },
+
+  // DEX_FATHER, the landlord: long camel overcoat over a dark suit, a red tie (Dex's red, quietly), slicked-back grey hair; a phone always in hand.
+  dex_father: { name: "Dex's father", accent: '#b98a52', height: 1.04, age: 48, outfits: ['coat'],
+    base: { noBolt: true, badge: false, eyeStyle: 'blade', bottom: 'pants', build: 'regular' }, face: { cut: 0.28, squint: 0.18, mouth: 'smirk' },
+    outfit: { coat: { col: cloth('#b98a52', '#26262e', { shoe: '#1a1210', shoeS: '#0a0806', accent: '#1a1210', cel: 'rgba(60,30,10,0.35)' }),
+      costume: { hood: false, pocket: false, hem: false,
+        body: (g, C) => { C.map('XK'); const kn = 5.05, sw = C.sw; C.pathPts([[-sw + 0.02, C.hemTop - 0.3], [sw - 0.02, C.hemTop - 0.3], [sw + 0.14, kn], [-sw - 0.14, kn]], false);
+          g.fillStyle = C.grad(-sw, 3, sw, 3, [[0, '#d0a06a'], [0.5, '#b98a52'], [1, '#7a5530']]); g.fill(); C.out();
+          if (!C.back) { C.map('XF'); C.pathPts([[-0.4, 1.3], [0.4, 1.3], [0.1, 2.6], [-0.1, 2.6]], false); g.fillStyle = '#26262e'; g.fill(); C.out(C.IL);
+            C.pathPts([[-0.16, 1.3], [0.16, 1.3], [0.04, 1.8], [-0.04, 1.8]], false); g.fillStyle = '#f2eee6'; g.fill();
+            C.pathPts([[-0.06, 1.38], [0.06, 1.38], [0.09, 2.15], [0, 2.3], [-0.09, 2.15]], false); g.fillStyle = '#b3121c'; g.fill(); C.out(C.IL * 0.7);
+            for (const sd of [-1, 1]) { C.pathPts([[sd * 0.45, 1.25], [sd * 0.68, 1.55], [sd * 0.4, 1.85], [sd * 0.12, 2.65], [sd * 0.06, 2.65], [sd * 0.42, 1.3]], false); g.fillStyle = sd < 0 ? '#d0a06a' : '#a77a46'; g.fill(); C.out(C.IL * 1.1); }
+            C.stroke([[0.1, 2.6], [0.12, kn]], C.IL * 1.3, 'rgba(60,30,10,0.6)'); for (let k = 0; k < 2; k++) { const [bx, by] = C.P(-0.16, 2.9 + k * 0.5); g.beginPath(); g.arc(bx, by, 0.05 * C.s, 0, 7); g.fillStyle = '#3a2614'; g.fill(); } }
+          C.map('XK'); } } } },
+    head: H => hairShape(_g, H, { col: '#4e4a56', sheen: 'rgba(230,230,240,0.6)', hairY: 0.6, k: 1,
+      front: [[1.35, 0.97], [1.05, 1.12], [0.5, 1.2, 1], [0, 1.22], [-0.5, 1.2, 1], [-1.05, 1.12], [-1.35, 0.97]],
+      side: [[1.0, 0.97], [0.7, 1.18, 1], [0.2, 1.22], [-0.4, 1.2, 1], [-1.0, 1.14, 1], [-1.6, 1.06], [-2.1, 0.95]],
+      back: [[-1.4, 0.97], [-1.0, 1.1], [-0.5, 1.16], [0, 1.18], [0.5, 1.16], [1.0, 1.1], [1.4, 0.97]] }),
+    hand: (g, hs, side, kind, far, A, opts) => { if (opts.phoneHand !== false && kind !== 'phone' && side === (opts.phoneSide || 1)) { g.save(); g.translate(0, 0.42 * hs); g.rotate(0.3 * side); g.fillStyle = '#16161c'; g.beginPath(); g.roundRect(-0.13 * hs, -0.25 * hs, 0.26 * hs, 0.5 * hs, 0.04 * hs); g.fill(); g.strokeStyle = INK; g.lineWidth = A.OL * 0.7; g.stroke(); g.fillStyle = 'rgba(120,180,255,0.6)'; g.fillRect(-0.1 * hs, -0.21 * hs, 0.2 * hs, 0.42 * hs); g.restore(); } return false; } },
+
+  // DEX_FRIEND n 1..2 (13; c08 older): 1 = lime windbreaker and a flat-brim cap; 2 = mustard t-shirt, curly hair. They laugh, point, run.
+  dex_friend: { name: "Dex's friends", accent: '#9ac43a', height: 1.0, outfits: ['street'],
+    base: { noBolt: true, badge: false, eyeStyle: 'dot', bottom: 'pants' }, face: { cut: 0.12, squint: 0.1, mouth: 'smirk' }, outfit: { street: {} },
+    dyn: o => (o.n || 1) % 2 ? { col: cloth('#9ac43a', '#2c3040', { shoe: '#f0eef2', shoeS: '#b8b2c2', accent: '#2c3040' }), costume: { hood: false, pocket: false, body: (g, C) => { if (C.back) return; C.map('XF'); C.stroke([[0, 1.32], [0, C.hemTop]], C.IL * 1.3, 'rgba(30,50,10,0.6)'); C.stroke([[-0.9, 2.1], [0.9, 2.1]], C.IL * 2.4, '#2c3040'); C.map('XK'); } } }
+      : { col: cloth('#d8a838', '#3a4a6a', { shoe: '#e05030', shoeS: '#902a18', accent: '#f0eef2' }), costume: { hood: false, pocket: false, sleeve: 'short' }, scale: 0.97 },
+    head: H => ((H.opts && H.opts.n) || 1) % 2 ? capHat(_g, H, '#1e2a40', { logo: '#9ac43a' }) : hairShape(_g, H, { col: '#1e1418', sheen: 'rgba(255,200,150,0.35)', hairY: 0.62, k: 1,
+      front: [[1.35, 0.97], [1.2, 1.2, 1], [0.9, 1.25], [0.6, 1.38, 1], [0.3, 1.3], [0, 1.42, 1], [-0.3, 1.3], [-0.6, 1.38, 1], [-0.9, 1.25], [-1.2, 1.2, 1], [-1.35, 0.97]],
+      side: [[1.1, 0.97], [0.9, 1.25, 1], [0.6, 1.3], [0.3, 1.4, 1], [0, 1.32], [-0.4, 1.42, 1], [-0.8, 1.32], [-1.2, 1.38, 1], [-1.6, 1.25], [-1.9, 1.15, 1], [-2.1, 0.95]],
+      back: [[-1.35, 0.97], [-1.2, 1.2, 1], [-0.9, 1.25], [-0.6, 1.38, 1], [-0.3, 1.3], [0, 1.42, 1], [0.3, 1.3], [0.6, 1.38, 1], [0.9, 1.25], [1.2, 1.2, 1], [1.35, 0.97]] }) },
+
+  // SPARRING_PARTNER (20, the city gym): royal-blue headgear and gloves, grey sleeveless top, black shorts. Silhouette = the padded headgear.
+  sparring_partner: { name: 'Sparring partner', accent: '#2a55d0', height: 1.02, age: 20, outfits: ['spar', 'street'],
+    base: { noBolt: true, badge: false, eyeStyle: 'blade', bottom: 'shorts', build: 'regular' }, face: { cut: 0.3, squint: 0.15, mouth: 'smirk' },
+    outfit: { spar: { col: Object.assign(cloth('#8a8c96', '#1c1c24'), { sh: '#1c1c24', shL: '#2e2e3a', shS: '#0e0e14', shoe: '#1c1c24', shoeS: '#0a0a0e', accent: '#2a55d0' }),
+        costume: { sleeve: 'none', armW: 0.85, hood: false, pocket: false, gloves: true, gloveCol: '#2a55d0',
+          body: (g, C) => { C.map('XF'); if (!C.back) C.stroke([[-0.45, 1.3], [0, 1.6], [0.45, 1.3]], C.IL * 1.8, 'rgba(0,0,0,0.3)'); C.map('XK'); } } },
+      street: { col: cloth('#2a55d0', '#2c2c34'), costume: { hood: false, pocket: false } } },
+    head: H => { if (!H.opts || H.opts.outfit !== 'street') headgear(_g, H, '#2a55d0'); else hairShape(_g, H, { col: '#16101c', hairY: 0.68, k: 1, front: [[1.3, 0.97], [0.6, 1.08], [0, 1.1], [-0.6, 1.08], [-1.3, 0.97]], side: [[1.0, 0.97], [0.4, 1.08], [-0.4, 1.1], [-1.2, 1.06], [-2.0, 0.96]] }); } },
 };
 
 // sleeve stripes and other per-arm extras are drawn by the hand hook (it runs in the arm's frame)
@@ -384,7 +478,7 @@ export function castHead(x, y, s, opts = {}) { const spec = CAST[opts.who || 'ki
 export function drawCast(g, x, y, s, opts = {}) {
   const who = opts.who || 'kirito', spec = CAST[who]; if (!spec) throw new Error('cast2d: unknown character ' + who);
   let R = ageRig(opts.age ?? spec.age), f;
-  const outfit = opts.outfit || spec.outfits[0], dyn = spec.dyn ? spec.dyn(opts) : null, O = Object.assign({}, (spec.outfit && spec.outfit[outfit]) || {}, dyn ? { col: dyn.col, build: dyn.build } : {});
+  const outfit = opts.outfit || spec.outfits[0], dyn = spec.dyn ? spec.dyn(opts) : null, O = Object.assign({}, (spec.outfit && spec.outfit[outfit]) || {}, dyn ? { col: dyn.col, build: dyn.build } : {}, dyn && dyn.costume ? { costume: dyn.costume } : {});
   if (dyn) opts = Object.assign({}, opts, { _dyn: dyn, scale: (opts.scale || 1) * (dyn.scale || 1) });
   f = R.f * (spec.height || 1) * (opts.scale || 1); const gy = groundY(y, s), s2 = s * f, y2 = gy - groundOf(R) * s2;
   const { F, tags } = parseFace(opts.face, spec.face || {});
