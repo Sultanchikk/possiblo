@@ -254,7 +254,7 @@
     - sit
     - talk
     - fist
-    face: bandaged, frown, teeth
+    face: bandaged, frown, zigzag
   fx: []
   text: null
   sfx:

@@ -8,7 +8,7 @@ The style is **2.5D, like the reference channel**: every character, prop and bac
 Approved 2026-12-08, drawn by `engine3/scenes/lib/kirito2d_hoodie.js` (body) and `kirito2d.js` (head and faces):
 - black stickman with a round head and the white lightning bolt; **plain purple hoodie** (no muscles), clean flat style with minimal fold lines; dark joggers; white sneakers;
 - **slim** build, not bulky; the neck is thin, short, barely visible, centred in the hood opening;
-- face: white brows fused to the eyes; eyes = style D (round eyes cut by the brow); mouth = style B (wide line); rage = variant D (zigzag clenched mouth plus anime vein);
+- face: white brows fused to the eyes; eyes = style D (round eyes cut by the brow); mouth = style B (wide line); rage = a clean zigzag mouth plus the anime vein (no teeth; see the anger rule below);
 - options and poses: `docs/HANDOFF.md` §3 and `docs/ANIMATION_STYLE.md` §7.
 The user rejected: "too simple", muscles, a bulky body, a thick neck, the earlier rage face.
 
@@ -23,6 +23,7 @@ Same stick-figure rig with other clothes and faces (`people.js`, passers-by in `
 - **Something small always moves:** dust, steam, a blink, breathing.
 - **Light:** state it per set. Characters get a crisp rim light from the main source (`docs/ANIMATION_STYLE.md` §7).
 - **Crisp, not milky (user, 2026-12-09):** keep true blacks (`lift: '#000000'`), no haze wash over the subject, bloom only on the hottest points (`bloomWide` ≤ 0.1), light beams faint, grain ≤ 0.02, depth of field only on the background. The `LOOKS` presets in `core/engine.js` lift the blacks: override them like `scenes/hero_one_inch.js` does.
+- **Anger = a clean zigzag mouth, on every character (user, 2026-12-09).** Rage faces show only a white zigzag line for the mouth: no teeth, no clenched-teeth block, no snarl. `cast2d.js parseFace` turns `rage` eyes and the mouths `teeth` / `snarl` into `zigzag`; `kirito2d.js` draws `zigzag`, `teeth` and `snarl` as the same clean zigzag. In shot tables write `rage, frown, zigzag`. (Screaming crowds may still open their mouths.)
 - **Cards never show their edge (user, 2026-12-09).** Characters and props are flat cards standing upright; seen from high above they turn into paper strips. The reference never shows that:
   - keep the camera's look-down angle at **45° or less** on any shot with standing cards (an "overhead" shot is a steep high angle, not straight down);
   - a true top-down shot (e.g. `arena_wide` from the rafters) uses a **separate top-view drawing** of each character lying on the floor plane (head disc, shoulders, arms, gloves, a cast shadow), never the standing card;

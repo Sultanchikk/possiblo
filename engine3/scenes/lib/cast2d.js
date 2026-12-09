@@ -48,6 +48,7 @@ export function parseFace(str, base = {}) {
   if (EYES[e]) { if (e === 'rage') Object.assign(F, { cut: Math.max(F.cut ?? 0, 0.5), squint: 0.3, vein: true }); else Object.assign(F, EYES[e]); }
   for (const p of parts.slice(i)) { if (BROWS[p] && i < 2) Object.assign(F, BROWS[p]); else if (MOUTHS.includes(p)) F.mouth = p; else tags.push(p); }
   if (F.mouth === undefined) F.mouth = 'grim';
+  if (e === 'rage' || F.mouth === 'teeth' || F.mouth === 'snarl') F.mouth = 'zigzag';   // anger = a clean zigzag mouth on every character (user rule, docs/STYLE.md)
   return { F, tags };
 }
 

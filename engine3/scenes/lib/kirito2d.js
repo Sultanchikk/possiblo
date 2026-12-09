@@ -173,7 +173,10 @@ function drawMouthShape(g, hx, my, hr, kind, ms) {
     mp(); g.fillStyle = DK; g.fill(); g.save(); mp(); g.clip(); g.fillStyle = Wt; g.fillRect(hx - ww, my - hr * 0.08, ww * 2, hr * 0.075);
     g.fillStyle = TG; g.beginPath(); g.ellipse(hx, my + dd, ww * 0.55, dd * 0.42, 0, 0, 7); g.fill(); g.restore(); mp(); rim(); return; }
   if (kind === 'oo') { g.ellipse(hx, my + hr * 0.03, hr * 0.065, hr * 0.085, 0, 0, 7); g.fillStyle = DK; g.fill(); rim(); return; }
-  // rage (zigzag / teeth / shout): clenched teeth block
+  // anger (user rule, docs/STYLE.md): a clean white zigzag line on every character; no teeth, no blocks
+  if (kind === 'zigzag' || kind === 'teeth' || kind === 'snarl') { const zw = hr * 0.26, za = hr * 0.05, n = 6; g.beginPath(); g.moveTo(hx - zw, my);
+    for (let q = 1; q <= n; q++) g.lineTo(hx - zw + q * 2 * zw / n, my + (q % 2 ? -1 : 1) * za); g.lineJoin = 'miter'; g.lineCap = 'round'; g.strokeStyle = Wt; g.lineWidth = hr * 0.05; g.stroke(); return; }
+  // rage (shout): clenched teeth block
   const tw = hr * 0.3, th2 = ms === 'open' ? hr * 0.2 : hr * 0.13, top = my - th2 * 0.45;
   const mp = () => { g.beginPath(); g.roundRect(hx - tw, top, tw * 2, th2, hr * 0.04); };
   mp(); g.fillStyle = Wt; g.fill(); g.save(); mp(); g.clip(); g.strokeStyle = DK; g.lineWidth = hr * 0.03; g.lineJoin = 'miter'; g.beginPath(); const n = 8;
