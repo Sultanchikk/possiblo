@@ -70,9 +70,9 @@ SHOT.c03_s018 = (tl, sh, T) => {
   const K0 = hmLying(tl, { face, yaw: lerp(0.32, 0.12, flinch), q: { tilt: 0.04 - 0.34 * flinch + Math.sin(tl * 2.1) * 0.006, lean: 0.3 - 0.06 * curl } });
   // the hand follows the quilt edge (local y from the edge's world x), capped within reach
   const eL = hmLocal(K0, homePlace, edgeX, HM_BED.z, HM_BED.hipY - 40), hy = Math.max(-0.98, eL.x - 0.45);   // rotated rig: world x -> local y
-  const K = hmLying(tl, { face, yaw: lerp(0.32, 0.12, flinch), q: { tilt: 0.04 - 0.34 * flinch + Math.sin(tl * 2.1) * 0.006, lean: 0.3 - 0.06 * curl, hFx: 0.13 + 0.03 * ant * (1 - pull) - 0.05 * pull, hFy: hy, fFx: 0.04 + 0.1 * curl, fBx: -0.02 + 0.08 * curl } });
+  const K = hmLying(tl, { face, yaw: lerp(0.32, 0.12, flinch), q: { tilt: 0.04 - 0.34 * flinch + Math.sin(tl * 2.1) * 0.006, lean: 0.3 - 0.06 * curl, hFx: 0.13 + 0.03 * ant * (1 - pull) - 0.05 * pull, hFy: hy, fFx: 0.02 - 0.03 * curl, fBx: -0.03 - 0.02 * curl } });
   const head = homePlace(HM_BED.hipX - 330, HM_BED.z, HM_BED.hipY - 64);
-  const qo = { door: on, edge: edgeX, head: pull, headAt: { x: HM_BED.hipX - 330, y: HM_BED.hipY - 70 }, top: 600, hip: HM_BED.hipX + 10, chest: HM_BED.hipX - 150, knee: HM_BED.hipX + 200 - 30 * curl, x1: B.x1 + 6 };
+  const qo = { door: on, edge: edgeX, head: pull, headAt: { x: HM_BED.hipX - 330, y: HM_BED.hipY - 70 }, top: 588, toe: 12 + 4 * curl, toeX: B.x1 - 150, shoulder: 18 * pull, shoulderX: HM_BED.hipX - 250, hip: HM_BED.hipX + 10, chest: HM_BED.hipX - 150, knee: HM_BED.hipX + 200 - 30 * curl, x1: B.x1 + 6 };
   K.after = c => { homeQuilt(c, T, qo);
     if (pull < 0.97) { const h = figWorld(K, realHand(K.pose, 'handF')); const hp = hmRotWorld(K, h); c.setTransform(1, 0, 0, 1, 0, 0); const sc = worldToScreen(hp.x, hp.y, K.par), k = K.s * CAM.z * K.par / 400;   // fingers curled over the quilt edge
       c.fillStyle = '#16141c'; c.strokeStyle = C.line; c.lineWidth = 3 * k; for (let i = 0; i < 4; i++) { c.beginPath(); c.ellipse(sc.x - 8 * k + i * 7 * k, sc.y - 4 * k + Math.abs(i - 1.5) * 2 * k, 5 * k, 8 * k, 0.2, 0, 7); c.fill(); c.stroke(); } } };

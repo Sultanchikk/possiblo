@@ -174,9 +174,9 @@ function h3Chair(ctx, back) { const { x, z, seat } = H3.chair, y = 900 - seat, w
 }
 // Nana on the chair, in profile facing the bed (left), feet dangling; o.hands: grip on the handbag strap; o.look head turn
 function h3Nana(t, o = {}) {
-  const { x, z, seat } = H3.chair, p = hpPlace(x + 34, z, 900 - seat), sw = Math.sin(t * 2.1) * 0.025, br = Math.sin(t * 2 * Math.PI / 3.8);
+  const { x, z, seat } = H3.chair, p = hpPlace(x + 40, z, 900 - seat), sw = Math.sin(t * 2.1) * 0.025, br = Math.sin(t * 2 * Math.PI / 3.8);
   const grip = o.grip ?? 0;
-  const q = { hx: 0, hy: -0.04, lean: 0.1 + 0.006 * br, fFx: 0.255 + sw, fFy: 0.165, fBx: 0.265 - sw * 0.7, fBy: 0.16, angF: 0.15, angB: 0.2,
+  const q = { hx: 0, hy: -0.04, lean: 0.05 + 0.006 * br, fFx: 0.255 + sw, fFy: 0.165, fBx: 0.265 - sw * 0.7, fBy: 0.16, angF: 0.15, angB: 0.2,
     hFx: 0.19 - grip * 0.01, hFy: -0.14 - grip * 0.012, hBx: 0.24, hBy: -0.15 - grip * 0.012, tilt: (o.tilt ?? 0.04) };
   const N = nanaFig(p.x, p.y, SA * p.k, { back: !!o.back, mir: true, q, head: { aid: false } });
   N.par = p.par; N.pose.armFOver = true; N.pose.armBOver = false; N.noBalance = true; N.noFoot = true; N.wk = p.k;
@@ -351,7 +351,7 @@ function h3BlindLight(ctx, a = 1) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.save
   ctx.restore(); }
 // Kirito's head + the pillow in screen space (s006/s009): lying back, face turned up toward the wall at his side
 function h3KirScreen(t, hx, hy, S, o = {}) {
-  const br = h3Br(t), q = Object.assign({}, H3_LIE, { lean: H3_LIE.lean + 0.02 * br, tilt: o.tilt ?? 0.3 });
+  const br = h3Br(t), q = Object.assign({}, H3_LIE, { lean: H3_LIE.lean + 0.02 * br, tilt: o.tilt ?? 0.3, fFy: -0.02, fBy: -0.02 });   // feet (off screen, under the blanket) not planted: the whole body turns
   const F = townFig('kirito13', 0, 0, S / 0.82, q, { yaw: o.yaw ?? 0.5, pose: { faceFn: h3BandFace(o.emo || 'h3bFlat', o), headFx: h3Bandage({ emo: o.emo, swallow: o.swallow }), noHood: true, noPocket: true, armFOver: false, armBOver: false, sway: 0 } });
   F.pal = H3_GOWN; F.screen = true; F.rot = -Math.PI / 2 + (o.rot ?? 0.25); F.px = 0; F.py = -0.46; F.noFoot = true; F.noBalance = true;
   const hc = h3W(F, rigHead(F.pose)); F.x += hx - hc.x; F.y += hy - hc.y; return F;
@@ -395,14 +395,17 @@ SHOT.c03_s009 = (tl, sh, T) => {   // ECU: the bandages; the calendar a white bl
   h3PillowS(g, K); drawFigs(g, [K], T); h3BlanketS(g, K, T);
   hospFG(g, T); finish(tl, T);
 };
-SHOT.c03_s005 = (tl, sh, T) => {   // close: he turns his bandaged head toward the voice; the doctor soft behind, at the foot of the bed
+SHOT.c03_s005 = (tl, sh, T) => {   // close on the pillow: he turns his bandaged face toward the voice, brows up, mouth open; the doctor soft behind
   const f = Math.round(tl * 30), lip = h3Lip('c03_s005', 'doctor', tl), turn = ss(seg(tl, 0.12, 0.5));
   const emo = tl > 1.05 && tl < 2.6 ? 'h3bRaise' : 'h3bFlat', sw = ss(seg(tl, 2.95, 3.1)) * (1 - ss(seg(tl, 3.2, 3.4)));
-  const K = h3Kir(T, { yaw: lerp(0.42, 0.3, turn), tilt: lerp(0.05, 0.72, turn) + 0.03 * Math.sin(tl * 1.3), emo, swallow: sw > 0.05 ? sw : 0 });
   const D = h3Doc(T, { at: { x: 1230, z: 430 }, q: Object.assign({}, H3_DOCQ, { tilt: 0.12 }), faceFn: h3Face('h3Doc', { v: h3Vis(lip, f), blink: h3Blink(tl, [1.6]) }) });   // stepped along the far side of the bed toward him
-  D.blur = 6; D.behind = true;
-  const hd = h3W(K, rigHead(K.pose)); h3CamOn(hd, K.par, 4.3 + tl * 0.04, 560, 600);
-  if (reg('s005', [['kirito', K], ['doctor', D]], { noClash: true })) return;
-  h3Room(T, { K, D }, { farBlur: 5 });
-  finish(tl, T);
+  D.blur = 7; D.behind = true;
+  // the room framed from the head of the bed toward the doctor (heavily soft); the boy in screen space, big, in the foreground
+  const K0 = h3Kir(T, { yaw: 0.42 }), hd = h3W(K0, rigHead(K0.pose)); h3CamOn(hd, K0.par, 2.6 + tl * 0.03, 330, 640);
+  const K = h3KirScreen(T, 640 - tl * 6, 640, 1450, { tilt: lerp(0.3, 0.42, turn) + 0.02 * Math.sin(tl * 1.3), yaw: lerp(0.55, 0.18, turn), rot: lerp(0.35, 0.85, turn), emo, swallow: sw > 0.05 ? sw : 0 });
+  if (reg('s005', [['kirito', K], ['doctor', D]], { noClash: true, noBalance: true })) return;
+  hospLight(); hospBG(g, T); h3Calendar(g, T); drawFigs(g, [D], T); blurCopy(6); h3BedAgain(g); h3Backrest(g, K0); blurCopy(5);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = 'rgba(40,45,50,.12)'; g.fillRect(0, 0, W, H);   // the near room a touch darker than the far wall
+  h3BlindLight(g, 0.6); h3PillowS(g, K); drawFigs(g, [K], T); h3BlanketS(g, K, T);
+  hospFG(g, T); finish(tl, T);
 };
