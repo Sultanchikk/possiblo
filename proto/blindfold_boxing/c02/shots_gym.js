@@ -55,7 +55,7 @@ function sgPop(ctx, txt, x, y, age, size = 96, col = ['#fff6d8', '#ffc65a']) {
 }
 // focus mitt in the hand (handFx): black leather oval facing the puncher, a red target ring
 function sgPadFx(ctx, fc, fu, o, back) {
-  ctx.save(); ctx.translate(fc.x + fu.x * 0.01, fc.y + fu.y * 0.01); ctx.rotate(Math.atan2(fu.y, fu.x));
+  ctx.save(); ctx.translate(fc.x + 0.012, fc.y - 0.01); ctx.rotate(-0.08);   // palm out: the mitt always stands upright facing forward (toward the puncher), never flat like a tray
   const pad = c => c.ellipse(0.022, 0, 0.022, 0.075, 0, 0, 7);   // a flat focus mitt, palm out: red leather with a white target
   part(ctx, pad, o, back ? '#a8282a' : '#c8382e', '#5a0e10', '#ffb0a0', 0.016, 0.006);
   ctx.beginPath(); ctx.ellipse(0.042, 0, 0.007, 0.03, 0, 0, 7); ctx.fillStyle = '#f2ece0'; ctx.fill(); wl(ctx, 0.003, '#140c10'); ctx.stroke();
@@ -68,14 +68,13 @@ function sgPhoneGlow(c, F, which, a = 1) { const h = figWorld(F, realHand(F.pose
   c.save(); c.globalCompositeOperation = 'lighter'; const r = 0.22 * F.s, gr = c.createRadialGradient(h.x, h.y, 2, lerp(h.x, hd.x, 0.5), lerp(h.y, hd.y, 0.5), r);
   gr.addColorStop(0, `rgba(170,200,255,${0.35 * a})`); gr.addColorStop(1, 'rgba(170,200,255,0)'); c.fillStyle = gr; c.fillRect(h.x - r * 1.5, h.y - r * 1.5, r * 3, r * 3); c.restore(); }
 // Dex's face with a nosebleed: a thin red line from under the nose to the lip and a bead on the lip (amt 0..1)
-function sgBloodFace(amt) { return (c, R, emo, t) => { faceRubber(c, R, emo, t); if (amt <= 0) return;
-  const k = clamp(amt, 0, 1), x = 0.004, y0 = 0.03, y1 = lerp(y0 + 0.004, MY - 0.004, k);
+function sgBloodFace(amt) { return (c, R, emo, t) => { faceRubber(c, R, emo, t); if (amt <= 0) return;   // a short wavy trickle from the nostril to the lip, tapering, no bead
+  const k = clamp(amt, 0, 1), x = 0.004, y0 = 0.03, y1 = lerp(y0 + 0.004, MY - 0.006, k), n = 10;
   c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
-  const drip = (dx, yb, w) => { c.beginPath(); c.moveTo(x + dx, y0); c.bezierCurveTo(x + dx + 0.004, lerp(y0, yb, 0.35), x + dx - 0.004, lerp(y0, yb, 0.7), x + dx - 0.001, yb);
-    wl(c, w + 0.003, 'rgba(70,6,14,.85)'); c.stroke(); wl(c, w, '#c8142a'); c.stroke(); };
-  drip(0, y1, 0.0045);
-  c.beginPath(); c.ellipse(x - 0.001, y1 + 0.003, 0.0055 * clamp(k * 1.5, 0, 1), 0.0045 * clamp(k * 1.5, 0, 1), 0, 0, 7); c.fillStyle = '#c8142a'; c.fill(); wl(c, 0.002, 'rgba(70,6,14,.85)'); c.stroke();
-  c.beginPath(); c.arc(x - 0.003, y1 + 0.0015, 0.0015, 0, 7); c.fillStyle = 'rgba(255,225,225,.9)'; c.fill(); c.restore(); }; }
+  const pt = u => P(x + Math.sin(u * 7.5) * 0.0035 * u, lerp(y0, y1, u));
+  for (const [dw, col] of [[0.003, 'rgba(70,6,14,.8)'], [0, '#c8142a']]) for (let i2 = 0; i2 < n; i2++) { const a = pt(i2 / n), b = pt((i2 + 1) / n);
+    c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); wl(c, lerp(0.0055, 0.0025, i2 / n) + dw, col); c.stroke(); }
+  c.restore(); }; }
 // a kit bag in the near hand (new: shiny black with a red stripe)
 function sgKitBag(F) { return c => { const h = figWorld(F, realHand(F.pose, 'handF')), s = F.s, sw = Math.sin(((F.x + F.y) * 0.013)) * 0.02;
   c.save(); c.translate(h.x, h.y + 0.02 * s); c.rotate(sw);
@@ -85,23 +84,23 @@ function sgKitBag(F) { return c => { const h = figWorld(F, realHand(F.pose, 'han
   c.fillStyle = '#d8283a'; c.fillRect(-0.13 * s, 0.05 * s, 0.26 * s, 0.022 * s);
   c.beginPath(); c.ellipse(-0.04 * s, 0.025 * s, 0.06 * s, 0.012 * s, 0, 0, 7); c.fillStyle = 'rgba(255,255,255,.3)'; c.fill();
   wl(c, 0.004 * s, '#c8c0b0'); line2(c, -0.09 * s, 0.012 * s, 0.09 * s, 0.012 * s); c.restore(); }; }
-// Nana's wrap: a rolled cylinder between her hands, the loose faded-red strip hanging to a coil on her knee
-function sgWrapRoll(F, t) { return c => { const a = figWorld(F, realHand(F.pose, 'handF')), b = figWorld(F, realHand(F.pose, 'handB')), m = lerpP(a, b, 0.5), s = F.s, r = (0.03 + t * 0.002) * s;
-  const lap = figWorld(F, P(0.27, -0.43)), tip = figWorld(F, P(0.2, -0.445 + Math.sin(t * 2.1) * 0.004));
+// Nana's wrap: she tapes her own near hand: off-white bands around the palm and wrist, a short strip up to the roll in her other hand (no loose coil)
+function sgWrapRoll(F, t, stand = false) { return c => { const a = figWorld(F, realHand(F.pose, 'handF')), b = figWorld(F, realHand(F.pose, 'handB')), s = F.s, r = (0.026 + 0.003 * Math.sin(t)) * s;
   c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
-  // the unrolled tail: a flat cotton ribbon (twists show as a narrow band), from the roll over her knee and hanging down
-  const pts = []; for (let k = 0; k <= 16; k++) { const u = k / 16, p = u < 0.5 ? lerpP(m, lap, ss(u * 2)) : lerpP(lap, tip, (u - 0.5) * 2);
-    pts.push(P(p.x + Math.sin(u * 9 + t * 2) * 0.006 * s, p.y + (u < 0.5 ? Math.sin(u * 2 * Math.PI) * 0.03 * s : 0))); }
-  const wid = k => (0.016 + 0.01 * Math.abs(Math.cos(k * 0.55 + t))) * s;
-  for (const [w0, col] of [[0.008 * s, '#5e5442'], [0, null]]) { for (let k = 0; k < 16; k++) { const p = pts[k], q = pts[k + 1], w = wid(k) + w0;
-    c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(q.x, q.y); wl(c, w, col || (k % 2 ? '#d6ccb4' : '#ece4d0')); c.stroke(); } }
-  wl(c, 0.003 * s, 'rgba(255,252,240,.6)'); c.beginPath(); pts.forEach((p, k) => k ? c.lineTo(p.x, p.y - 0.004 * s) : c.moveTo(p.x, p.y - 0.004 * s)); c.stroke();
-  // the loose end lies coiled on her lap (flat cotton loops)
-  for (let k = 0; k < 3; k++) { c.beginPath(); c.ellipse(tip.x + k * 0.008 * s, tip.y - k * 0.004 * s, (0.05 - k * 0.012) * s, (0.016 - k * 0.003) * s, -0.15, 0, 7);
-    wl(c, 0.02 * s, '#5e5442'); c.stroke(); wl(c, 0.012 * s, k % 2 ? '#d6ccb4' : '#ece4d0'); c.stroke(); }
-  // the roll, turning
-  c.translate(m.x, m.y); c.rotate(t * 5); c.beginPath(); c.arc(0, 0, r, 0, 7); c.fillStyle = '#e4dcc6'; c.fill(); wl(c, 0.007 * s, '#5e5442'); c.stroke();
-  wl(c, 0.003 * s, 'rgba(110,96,70,.6)'); for (let k = 1; k < 4; k++) { c.beginPath(); c.arc(0, 0, r * k / 4, k, k + 4); c.stroke(); }
+  // bands already wound round the hand and wrist (slightly slanted), drawn over the hand
+  const d = dist(a, b) || 1, u = P((b.x - a.x) / d, (b.y - a.y) / d), n = P(-u.y, u.x);
+  for (let k = 0; k < 4; k++) { const cx = a.x - u.x * (k - 1) * 0.011 * s, cy = a.y - u.y * (k - 1) * 0.011 * s;
+    c.beginPath(); c.ellipse(cx, cy, 0.03 * s, 0.009 * s, Math.atan2(n.y, n.x) + 0.25, 0, 7); wl(c, 0.011 * s, '#5e5442'); c.stroke(); wl(c, 0.006 * s, k % 2 ? '#e2d9c2' : '#efe8d6'); c.stroke(); }
+  // the strip being pulled from the roll onto the hand: a flat ribbon, taut
+  const p0 = P(a.x + n.x * 0.02 * s, a.y + n.y * 0.02 * s), p1 = P(b.x + n.x * r * 0.8, b.y + n.y * r * 0.8);
+  c.beginPath(); c.moveTo(p0.x, p0.y); c.lineTo(p1.x, p1.y); wl(c, 0.016 * s, '#5e5442'); c.stroke(); wl(c, 0.01 * s, '#ece4d0'); c.stroke();
+  // a short loose end flicking off the wrist
+  const le = P(a.x - u.x * 0.03 * s + n.x * 0.01 * s, a.y - u.y * 0.03 * s + 0.035 * s + Math.sin(t * 6) * 0.004 * s);
+  c.beginPath(); c.moveTo(a.x - u.x * 0.02 * s, a.y - u.y * 0.02 * s); c.quadraticCurveTo(a.x - u.x * 0.04 * s, a.y + 0.01 * s, le.x, le.y); wl(c, 0.014 * s, '#5e5442'); c.stroke(); wl(c, 0.008 * s, '#e8e0cc'); c.stroke();
+  // the roll in the far hand, turning as she pulls
+  c.translate(b.x, b.y); c.rotate(t * 5); c.beginPath(); c.arc(0, 0, r, 0, 7); c.fillStyle = '#e4dcc6'; c.fill(); wl(c, 0.007 * s, '#5e5442'); c.stroke();
+  c.beginPath(); c.arc(0, 0, r * 0.35, 0, 7); c.fillStyle = '#8a7e66'; c.fill();
+  wl(c, 0.003 * s, 'rgba(110,96,70,.6)'); for (let k = 1; k < 3; k++) { c.beginPath(); c.arc(0, 0, r * (0.35 + k * 0.2), k, k + 4); c.stroke(); }
   c.restore(); }; }
 // old man warm-ups, VERY slow: guard sway (mocap), arm swings, knee bends, slow-motion jabs (mocap)
 function sgOldWarm(i, x, z, t, o = {}) {   // hand-keyed, upright, slow: every pose stands on its feet (no deep squats, no zombie arms)
@@ -118,9 +117,10 @@ function sgOldWarm(i, x, z, t, o = {}) {   // hand-keyed, upright, slow: every p
 const OLD_POS = [[-190, 280], [70, 150], [300, 310], [540, 170]];   // the warm-up / skipping spots (x, z), on and by the mat
 const KIR_SWEEP = [830, 440];                                        // where Kirito sweeps in the evening shots
 // Nana on the stool, from behind, rolling a wrap (feet on the stool's rung)
-function sgNana(t) { const p = gymInPlace(GYM_IN.stool.x - 8, GYM_IN.stool.z, false), w = t * 4.2;
-  const q = { hy: -0.455, lean: 0.16, fFx: 0.05, fFy: -0.12, fBx: 0.1, fBy: -0.12, hFx: 0.2 + Math.cos(w) * 0.025, hFy: -0.6 + Math.sin(w) * 0.02, hBx: 0.25 - Math.cos(w) * 0.025, hBy: -0.6 - Math.sin(w) * 0.02, tilt: 0.16 };
-  const N = nanaFig(p.x, p.y, SA * p.k, { back: true, q }); N.par = p.par; N.pose.armFOver = true; N.pose.armBOver = true; N.after = sgWrapRoll(N, t); N.noBalance = true; return N; }
+function sgNana(t, o = {}) { const p = o.at ? gymInPlace(o.at[0], o.at[1], false) : gymInPlace(GYM_IN.stool.x - 8, GYM_IN.stool.z, false), w = t * 4.2;   // o.at: standing at (x, z) instead of sitting   // o.front: seen from the front in the wides (facing the room)
+  const q = { hy: -0.455, lean: 0.07, fFx: 0.07, fFy: -0.12, fBx: 0.11, fBy: -0.12, hFx: 0.15 + Math.cos(w) * 0.018, hFy: -0.52 + Math.sin(w) * 0.012, hBx: 0.19 - Math.cos(w) * 0.018, hBy: -0.5 - Math.sin(w) * 0.012, tilt: 0.3 };   // sits upright, forearms low over the lap, head bowed to the hands she wraps
+  if (o.at) Object.assign(q, { hy: -0.445, lean: 0.07, fFx: -0.06, fFy: 0, fBx: 0.07, fBy: 0, tilt: 0.1 });
+  const N = nanaFig(p.x, p.y, SA * p.k, { back: false, mir: !!o.front, q }); if (o.front) { N.pose.emo = 'sgEasy'; N.pose.gaze = [0.3, 0.6]; } else { N.pose.emo = 'calm'; N.pose.gaze = [0.55, 0.9]; N.pose.yaw = 0.3; /* in profile, face on the wrap: from behind, her hair hid the face */ } N.par = p.par; N.pose.armFOver = true; N.pose.armBOver = true; N.after = sgWrapRoll(N, t, !!o.at); N.noBalance = true; return N; }
 
 // ---------------------------------------------------------------- s004 (merged s004..s006): Nana from behind | pan the four old men 1..4 | land on Kirito, 5
 SHOT.c02_s004 = (tl, sh, T) => {
@@ -140,7 +140,7 @@ SHOT.c02_s004 = (tl, sh, T) => {
   if (i === 0) { for (const F of O) F.blur = 5; K.blur = 3.2; } else { N.blur = 0; }
   gymInBG(g, T, { mood });
   drawFigs(g, i === 0 ? [O[0], O[1], O[2], O[3], K, N] : [O[0], O[2], O[1], O[3], K, N], T);
-  gymInFG(g, T, { mood });
+  gymInFG(g, T, { mood, fgProps: false });
   // pop numbers: each man gets his number as the pan reaches him, Kirito gets the 5
   if (i === 1) O.forEach((F, k) => { const tp = 0.34 + k * 0.76, hs = sgHeadS(F, -0.27); sgPop(g, String(k + 1), hs.x, hs.y, lt - tp, 96); });
   if (i === 2) { const hs = sgHeadS(K, -0.3); sgPop(g, '5', hs.x, hs.y, tl - stopA, 118, ['#f2e6ff', '#b48cff']);
@@ -185,9 +185,14 @@ const SG_TOPHEAD = {
   kirito: () => {},
   nana: (c, hc, R) => { c.beginPath(); c.arc(hc.x, hc.y, R * 0.9, 0, 7); c.fillStyle = '#b8b4c2'; c.fill(); const r = rng(8); for (let k = 0; k < 14; k++) { const a = k / 14 * 7, rr = R * (0.6 + r() * 0.3); c.beginPath(); c.arc(hc.x + Math.cos(a) * rr, hc.y + Math.sin(a) * rr, R * 0.2, 0, 7); c.fillStyle = '#d8d4de'; c.fill(); } c.beginPath(); c.arc(hc.x - R * 0.3, hc.y, R * 0.3, 0, 7); c.fillStyle = '#e8e4ee'; c.fill(); wl(c, R * 0.06, 'rgba(0,0,0,.4)'); c.stroke(); },
 };
+function sgTopGlow(ctx, t, mood) { const M = GYMIN_MOOD[mood], k = 1 + (CAM.z - 1) * 1.45;
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 5; i++) { const L = GYM_IN.bulbs[i], p = worldToScreen(L.x, 900 - L.z, 1.45), on = M.bulbs[i] * gymInBulbFlicker(i, t); if (on <= 0.05) continue; const gr = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 200 * k);
+    gr.addColorStop(0, `rgba(255,205,140,${0.22 * on})`); gr.addColorStop(1, 'rgba(255,170,100,0)'); ctx.fillStyle = gr; ctx.fillRect(p.x - 200 * k, p.y - 200 * k, 400 * k, 400 * k); }
+  ctx.restore(); }
 SHOT.c02_s007 = (tl, sh, T) => {
   const mood = 'evening'; gymInLight({ mood, top: true });
-  camTo({ x: 430 + tl * 14, y: 548 - tl * 6, z: 1.08 + tl * 0.015, rot: -0.02 + tl * 0.01 });
+  camTo({ x: 450 + tl * 14, y: 592 - tl * 6, z: 1.08 + tl * 0.015, rot: -0.02 + tl * 0.01 });   // Nana on her stool stays fully in frame
   if (reg('s007', [])) return;
   gymInBG(g, T, { mood, top: true });
   const S = 300, figs = [];
@@ -202,16 +207,16 @@ SHOT.c02_s007 = (tl, sh, T) => {
   litFigures(g, figs.map(o => ({ draw: c => { camSet(c, 1); sgTop(c, o); }, z: CAM.z * o.s / 400, foot: null, k: 0.8 })), { rays: false });
   // dust from the broom
   { const r = rng(17); camSet(g, 1); g.save(); g.globalCompositeOperation = 'lighter'; for (let k = 0; k < 16; k++) { const a = (tl * 1.5 + r()) % 1, x = KIR_SWEEP[0] + 0.62 * 246 + r() * 40 + a * 60, y = 900 - KIR_SWEEP[1] + (r() - 0.5) * 70 - a * 10; g.beginPath(); g.arc(x, y, 3 + a * 9, 0, 7); g.fillStyle = `rgba(255,225,185,${0.18 * (1 - a)})`; g.fill(); } g.restore(); }
-  gymInFG(g, T, { mood, top: true });
+  sgTopGlow(g, T, mood);   // only the bulbs' warm glow: the out-of-focus shades read as dirt on the floor
   finish(tl, T);
 };
 
 // ---------------------------------------------------------------- old men skipping that can stop: the rope goes slack on the floor, heads up
 const SG_STAND = [   // four different "stopped, watching" poses (weight shift, arms) so the old men don't stand like clones
-  { hx: -0.03, hy: -0.45, lean: 0.03, fFx: -0.11, fBx: 0.06, hFx: -0.04, hFy: -0.42, hBx: 0.08, hBy: -0.44, tilt: 0.0 },     // weight on the back leg, handles hanging
-  { hx: 0.0, hy: -0.448, lean: 0.05, fFx: -0.06, fBx: 0.11, hFx: -0.1, hFy: -0.5, hBx: 0.13, hBy: -0.6, tilt: 0.04 },        // near hand on the hip, handles up at the chest
-  { hx: 0.03, hy: -0.445, lean: 0.11, fFx: -0.09, fBx: 0.07, hFx: 0.06, hFy: -0.5, hBx: 0.14, hBy: -0.52, tilt: 0.08 },      // leaning in, curious
-  { hx: 0.02, hy: -0.45, lean: 0.04, fFx: -0.05, fBx: 0.11, hFx: -0.02, hFy: -0.42, hBx: 0.14, hBy: -0.6, tilt: -0.04 } ];  // weight on the front leg, chin up
+  { hx: -0.03, hy: -0.45, lean: 0.03, fFx: -0.06, fBx: 0.06, hFx: -0.04, hFy: -0.42, hBx: 0.08, hBy: -0.44, tilt: 0.0 },     // weight on the back leg, handles hanging
+  { hx: 0.0, hy: -0.448, lean: 0.05, fFx: -0.05, fBx: 0.07, hFx: -0.1, hFy: -0.5, hBx: 0.13, hBy: -0.6, tilt: 0.04 },        // near hand on the hip, handles up at the chest
+  { hx: 0.03, hy: -0.445, lean: 0.11, fFx: -0.07, fBx: 0.05, hFx: 0.06, hFy: -0.5, hBx: 0.14, hBy: -0.52, tilt: 0.08 },      // leaning in, curious
+  { hx: 0.02, hy: -0.45, lean: 0.04, fFx: -0.06, fBx: 0.07, hFx: -0.02, hFy: -0.42, hBx: 0.14, hBy: -0.6, tilt: -0.04 } ];  // weight on the front leg, chin up
 function sgSkipStop(k, t, tStop, o = {}) {
   const x = o.pos ? o.pos[0] : OLD_POS[k][0] + (o.dx || 0), z = o.pos ? o.pos[1] : OLD_POS[k][1], rate = [0.62, 0.55, 0.68, 0.5][k];
   if (t < tStop) return sgSkip(OLD[k], x, z, t, Object.assign({ rate, ph: k * 1.9, emo: 'sgEasy', yaw: 0.35, k }, o));
@@ -223,19 +228,28 @@ function sgSkipStop(k, t, tStop, o = {}) {
   return F;
 }
 // ---------------------------------------------------------------- s008: the door swings open; Dex walks in with a new kit bag, his father behind filming; 6 pops; the old men stop
+// a hand-keyed upright walk along a floor path: feet plant on fixed floor spots (no sliding), the body glides between them
+// pathFn(d) -> { x, z } for d world px walked; D = distance walked now; scale: 0.82 for the kids
+function sgStroll(who, pathFn, D, o = {}) {
+  const Lw = o.step ?? 70, hp = pathFn(Math.max(0, D)), ph = gymInPlace(hp.x, hp.z, false), S0 = SA * ph.k, S = S0 * (/13/.test(who) ? 0.82 : 1);   // S: the drawn scale (kids are 0.82)
+  const footAt = (par) => { const m = Math.floor((D - par * Lw) / (2 * Lw)), a = (2 * m + par) * Lw, st = a + 0.6 * Lw, u = clamp((D - st) / (0.8 * Lw), 0, 1);
+    const d0 = Math.max(0, D <= 0 ? par * Lw - 2 * Lw * 0 : a), d1 = a + 2 * Lw, dd = D < Lw * 0.6 && m < 0 ? 0 : lerp(d0, d1, ss(u)), fp = pathFn(Math.max(0, Math.min(dd, D + 1.4 * Lw))), w = gymInPlace(fp.x, fp.z, false);
+    return { p: P((w.x - ph.x) / S, (w.y - ph.y) / S), lift: Math.sin(Math.PI * u) * 0.04, u }; };
+  const fA = footAt(0), fB = footAt(1), sw = Math.sin(D / Lw * Math.PI), bob = Math.abs(Math.cos(D / Lw * Math.PI)) * 0.008;
+  const q = Object.assign({ hx: 0, hy: -0.445 + bob, lean: 0.06, fFx: fA.p.x, fFy: fA.p.y - fA.lift - (fA.lift > 0 ? 0 : 0.0005), fBx: fB.p.x, fBy: fB.p.y - fB.lift - 0.0005,
+    hFx: 0.03, hFy: -0.42, hBx: 0.08 + 0.05 * sw, hBy: -0.47, tilt: 0.04 }, o.q || {});
+  const F = townFig(who, ph.x, ph.y, S0, q, o); F.pose = fitLegs(F.pose, 0.98, false); F.par = ph.par; F.wz = hp.z; return F;
+}
 SHOT.c02_s008 = (tl, sh, T) => {
   const mood = 'evening'; gymInLight({ mood });
   camTo({ x: 60 + tl * 12, y: 585, z: 1.1 + tl * 0.01 });
   const door = ss(seg(tl, 0.0, 0.32)), D0 = GYM_IN.door;
-  // Dex: out of the stairwell, diagonally over the threshold into the room (walk cycle from mocap, path in the floor plane)
-  const tw = Math.max(0, tl - 0.12), W0 = sgWalk('dex13', 0, 0, 'walk', tw, { emo: 'smug', yaw: 0.5, gaze: [0.7, 0.2] }), p0 = gymInPlace(0, 0, false);
-  const along = (W0.x - p0.x) / p0.k, path = u => ({ x: -580 + u * 0.82, z: 860 - u * 0.55 });   // world px walked -> (x, z)
-  const dp = path(along), pd = gymInPlace(dp.x, dp.z, false), D = W0; Object.assign(D, { x: pd.x, y: pd.y, s: SA * pd.k * 0.82, par: pd.par, wz: dp.z }); D.after = sgKitBag(D);
-  // the father: a step behind, phone up, filming
-  const tf = Math.max(0, tl - 0.75), F0 = sgWalk('dex_father', 0, 0, 'walk_slow', tf, { emo: 'smug', yaw: 0.45, gaze: [0.6, 0.1], phone: 'B', film: false, fix: q => { const n = rigNeck(q); q.handB = P(n.x + 0.035, n.y - 0.1); } });
-  const fa = (F0.x - p0.x) / p0.k, fp = { x: -700 + fa * 0.82, z: 900 - fa * 0.55 }, pf = gymInPlace(fp.x, fp.z, false), Fa = F0; Object.assign(Fa, { x: pf.x, y: pf.y, s: SA * pf.k, par: pf.par, wz: fp.z });
-  Fa.pose.armBOver = true;   // phone at the ear (talking), a step behind and to the left of Dex
-  const O = [0, 1, 2, 3].map(k => sgSkipStop(k, tl, 0.6 + k * 0.05, { mir: true, dx: 260, yawStop: 0.62, gazeStop: [0.85, 0.05] }));
+  // Dex: out of the stairwell, straight through the doorway, then diagonally into the room; upright, the new kit bag hanging from a straight arm
+  const path = (u, dx = 0, z0 = 880) => { const u1 = (z0 - 700) / 0.85; return u < u1 ? { x: -545 + dx + u * 0.2, z: z0 - u * 0.85 } : { x: -545 + dx + u1 * 0.2 + (u - u1) * 0.8, z: 700 - (u - u1) * 0.58 }; };
+  const D = sgStroll('dex13', u => path(u, 40), 330 * Math.max(0, tl - 0.08), { step: 62, emo: 'smug', yaw: 0.5, gaze: [0.7, 0.2], q: { hBx: 0.06, hBy: -0.48 } }); D.after = sgKitBag(D);
+  // the father: comes along the stairwell from the left (hidden by the wall) and turns through the door well after Dex, phone at his ear
+  const Fa = sgStroll('dex_father', u => u < 300 ? { x: -920 + u, z: 900 } : path(u - 300, -75, 900), 330 * Math.max(0, tl - 0.2), { step: 80, emo: 'smug', yaw: 0.45, gaze: [0.6, 0.1], phone: 'B', film: false, armBOver: true, q: { hBx: 0.07, hBy: -0.84 } });
+  const O = [0, 1, 2, 3].map(k => sgSkipStop(k, tl, 0.6 + k * 0.05, { mir: true, pos: [[70, 380], [330, 110], [560, 330], [800, 60]][k], yawStop: 0.62, gazeStop: [0.85, 0.05] }));
   if (reg('s008', [['dex13', D], ['dex_father', Fa], ...O.map((F, k) => [OLD[k], F])], { noClash: true })) return;
   gymInBG(g, T, { mood, door });
   // figures still inside the stairwell are seen only through the doorway
@@ -243,7 +257,7 @@ SHOT.c02_s008 = (tl, sh, T) => {
   const inside = [Fa, D].filter(F => F.wz > GYM_IN.zW), room = [Fa, D].filter(F => F.wz <= GYM_IN.zW);
   if (inside.length && door > 0.05) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.beginPath(); g.rect(dA.x + (dB.x - dA.x) * 0.0, dA.y, dB.x - dA.x, dB.y - dA.y); g.clip(); drawFigs(g, inside, T, { rays: false }); g.restore(); }
   drawFigs(g, [...room, ...O.slice().sort((a, b) => b.wz - a.wz)], T);
-  gymInFG(g, T, { mood });
+  gymInFG(g, T, { mood, fgProps: false });
   if (D.wz < GYM_IN.zW + 60) { const hs = sgHeadS(D, -0.3); sgPop(g, '6', hs.x, hs.y, tl - 0.78, 104, ['#ffe0e0', '#ff5a5a']); }
   finish(tl, T);
 };
@@ -258,23 +272,22 @@ SHOT.c02_s009 = (tl, sh, T) => {
   const mood = 'evening'; gymInLight({ mood });
   camTo({ x: 215 + tl * 6, y: 700, z: 2.05 + tl * 0.03 });
   const hit = sgStrikeK(tl, SG_BAG_HITS), last = SG_BAG_HITS.filter(([th]) => th <= tl).at(-1), bo = { mood, bagHit: last ? T - tl + last[0] : null, bagDir: 1, bagAmp: 0.03 };
-  let bagPt = null; const Dx = 98, bag = GYM_IN.bagAt(T, bo), bob = Math.sin(tl * 9) * 0.008;
-  const q = { hx: 0.02, hy: -0.42 + bob, lean: 0.12, fFx: -0.13, fBx: 0.13, hFx: 0.1, hFy: -0.77, hBx: 0.2, hBy: -0.76, tilt: 0.03 };
+  let bagPt = null; const Dx = 56, bag = GYM_IN.bagAt(T, bo), bob = Math.sin(tl * 9) * 0.008;
+  const q = { hx: -0.01, hy: -0.42 + bob, lean: 0.24, fFx: -0.13, fBx: 0.13, hFx: 0.05, hFy: -0.8, hBx: 0.2, hBy: -0.73, tilt: 0.03 };   // rear glove by the cheek, lead glove out at chin height
   const D = sgFig('dex13', Dx, 0, q, { emo: 'sgGrim', yaw: 0.2, gaze: [0.6, 0.1], pose: { gloves: 'dex', armFOver: true, armBOver: true } });
   if (hit.hand) {   // aim at the bag's surface at shoulder height
     const yW = D.y - 0.66 * D.s, B = GYM_IN.bag, p1 = gymInP(B.x, GYM_IN.FL, B.z), ySet = GYM_IN.FL - (p1.y - yW) / p1.s, xs = B.x + Math.sin(bag.a) * (ySet - GYM_IN.CEIL) - B.r * 0.92;
     bagPt = P(gymInP(xs, ySet, B.z).x, yW); const tl0 = sgLocal(D, P(bagPt.x - 0.04 * D.s, yW)), tgt = P(tl0.x * 1.1, tl0.y);   // the slight yaw foreshortens the arm's screen reach
-    const pq = toPose(Object.assign({}, q, { lean: q.lean + 0.14 * hit.k, hx: q.hx + 0.04 * hit.k }), {}), a = sgAim(pq, hit.hand, tgt);
-    q.lean += 0.14 * hit.k; q.hx += 0.04 * hit.k; const hk = hit.hand === 'handB' ? ['hBx', 'hBy'] : ['hFx', 'hFy']; q[hk[0]] = lerp(q[hk[0]], a.x, hit.k); q[hk[1]] = lerp(q[hk[1]], a.y + (hit.hand === 'handF' ? 0.04 : 0), hit.k);
+    const pq = toPose(Object.assign({}, q, { lean: q.lean + 0.3 * hit.k, hx: q.hx }), {}), shp = rigShoulder(pq, hit.hand), a = P(shp.x + 0.33, shp.y + 0.015);   // a straight arm; Dx puts the glove on the bag (tgt only for reference)
+    q.lean += 0.3 * hit.k; q.hx += 0.0 * hit.k; const hk = hit.hand === 'handB' ? ['hBx', 'hBy'] : ['hFx', 'hFy']; q[hk[0]] = lerp(q[hk[0]], a.x, hit.k); q[hk[1]] = lerp(q[hk[1]], a.y + (hit.hand === 'handF' ? 0.04 : 0), hit.k);
     }
   const D2 = sgFig('dex13', Dx, 0, q, { emo: hit.k > 0.5 ? 'angry' : 'sgGrim', yaw: 0.2, gaze: [0.6, 0.1], pose: { gloves: 'dex', armFOver: true, armBOver: true } });
-  const Fa = sgFig('dex_father', 560, 90, { hy: -0.462, lean: 0.04, fFx: -0.08, fBx: 0.08, hFx: 0.08, hFy: -0.6, hBx: 0.2, hBy: -0.86, tilt: -0.02 + Math.sin(tl * 2) * 0.01 }, { mir: true, emo: 'smug', yaw: 0.45, phone: 'B', film: true, armBOver: true });
-  Fa.after = c => sgPhoneGlow(c, Fa, 'handB', 1);
+  const Fa = sgFig('dex_father', 560, 90, { hy: -0.462, lean: 0.05, fFx: -0.08, fBx: 0.08, hFx: -0.02, hFy: -0.44, hBx: 0.27, hBy: -0.84, tilt: 0.04 + Math.sin(tl * 2) * 0.01 }, { mir: true, emo: 'smug', yaw: 0.3, gaze: [0.95, 0.15], phone: 'B', film: false, armBOver: true });
   const O = [0, 2].map(k => sgSkip(OLD[k], OLD_POS[k][0] - 120 + k * 260, 520, tl + k, { rate: 0.55, ph: k, emo: 'sgEasy' }));
   if (reg('s009', [['dex13', D2], ['dex_father', Fa]], { noClash: true, hit: hit.k > 0.9 })) return;
   for (const F of O) F.blur = 6;
   gymInBG(g, T, bo); drawFigs(g, [...O, Fa, D2], T);
-  if (hit.hand && hit.d >= 0 && hit.d < 0.2) { const at = W2S(figWorld(D2, realHand(D2.pose, hit.hand))); const bp = bagPt ? W2S(bagPt) : P(at.x + 16, at.y); pulseRing(g, bp.x, bp.y, hit.d, 20, 150, '255,230,200', 2, 0.25); dustPuff(g, bp.x + 6, bp.y + 10, hit.d * 2, 0.5); }
+  if (hit.hand && hit.d >= 0 && hit.d < 0.09) { const at = W2S(figWorld(D2, realHand(D2.pose, hit.hand))), bp = P(at.x + 14, at.y); pulseRing(g, bp.x, bp.y, hit.d * 2, 20, 150, '255,230,200', 2, 0.25); dustPuff(g, bp.x + 6, bp.y + 10, hit.d * 3, 0.5); }   // only while the glove is in contact (the hold), at the glove
   if (hit.hand && hit.d > -0.07 && hit.d < 0.3) { const tr = arcPts(qq => { const h = figWorld(D2, P(lerp(0.12, realHand(D2.pose, hit.hand).x, qq), lerp(-0.72, realHand(D2.pose, hit.hand).y, qq))); return W2S(h); }, 0, 1, 6); swoosh(g, tr, Math.max(0, hit.d), '255,215,200', 0.3); }
   gymInFG(g, T, { mood, fgProps: false });
   // phone: a tiny REC glint + beep flash at the start
@@ -303,10 +316,9 @@ SHOT.c02_s011 = (tl, sh, T) => {
   if (i === 0) {
     const mood = 'evening'; gymInLight({ mood });
     const { D, Cm, hit } = sgPadScene(tl);
-    const Fa = sgFig('dex_father', 1010, -60, { hy: -0.462, lean: 0.03, fFx: -0.08, fBx: 0.08, hFx: 0.06, hFy: -0.6, hBx: 0.2, hBy: -0.86, tilt: -0.03 }, { mir: true, emo: 'smug', yaw: 0.5, gaze: [0.6, 0.3], phone: 'B', film: true, armBOver: true });
-    Fa.after = c => sgPhoneGlow(c, Fa, 'handB', 1);
+    const Fa = sgFig('dex_father', 950, -60, { hy: -0.462, lean: 0.05, fFx: -0.08, fBx: 0.08, hFx: -0.02, hFy: -0.44, hBx: 0.27, hBy: -0.84, tilt: 0.04 }, { mir: true, emo: 'smug', yaw: 0.3, gaze: [0.95, 0.15], phone: 'B', film: false, armBOver: true });   // phone out in front of his eyes, its back to Dex; he watches the screen; free arm hangs
     const gl = W2S(figWorld(Cm, realHand(Cm.pose, 'handB'))), u = eio(seg(lt, 0.15, 2.55));
-    const path = [P(SG_PADS.dx + 0.42 * KID_S, 590), P(SG_PADS.cx - 30, 520), P(1010 - 60, 520)];
+    const path = [P(SG_PADS.dx + 0.42 * KID_S, 590), P(SG_PADS.cx + 10, 520), P(950 - 60, 520)];
     const cp = u < 0.5 ? lerpP(path[0], path[1], eio(u * 2)) : lerpP(path[1], path[2], eio(u * 2 - 1));
     camTo({ x: cp.x, y: cp.y + 30, z: lerp(3.0, 2.35, u) });
     if (reg('s011', [['dex13', D], ['cornerman', Cm], ['dex_father', Fa]], { noClash: true, hit: hit.k > 0.9 })) return;
@@ -316,7 +328,7 @@ SHOT.c02_s011 = (tl, sh, T) => {
     if (hit.hand && hit.d > -0.07 && hit.d < 0.3) { const e = realHand(D.pose, hit.hand), tr = arcPts(qq => W2S(figWorld(D, P(lerp(0.14, e.x, qq), lerp(-0.74, e.y, qq) - Math.sin(qq * Math.PI) * 0.02))), 0, 1, 6); swoosh(g, tr, Math.max(0, hit.d), '255,200,190', 0.3); }
     gymInFG(g, T, { mood, fgProps: false });
     finish(tl, T);
-    const ps = W2S(P(1010 - 170, 400)); sgPop(g, '11 – 0', ps.x, ps.y, lt - 2.8, 120, ['#ffe8e8', '#ff4a4a']);
+    const ps = W2S(P(950 - 170, 400)); sgPop(g, '11 – 0', ps.x, ps.y, lt - 2.8, 120, ['#ffe8e8', '#ff4a4a']);
     return;
   }
   // ONE SATURDAY: day light; Dex alone in the ring, bouncing, staring at the closed door; coach and father on their phones
@@ -327,8 +339,9 @@ SHOT.c02_s011 = (tl, sh, T) => {
   Cm.after = c => sgPhoneGlow(c, Cm, 'handB', 0.5);
   const Fa = sgFig('dex_father', SAT_FA[0], SAT_FA[1], { hy: -0.462, lean: 0.04, fFx: -0.08, fBx: 0.08, hFx: 0.0, hFy: -0.48, hBx: 0.18, hBy: -0.62, tilt: 0.2 }, { emo: 'sgPhone', yaw: 0.35, phone: 'B', armBOver: true });
   Fa.after = c => sgPhoneGlow(c, Fa, 'handB', 0.5);
-  if (reg('s012', [['dex13', D], ['cornerman', Cm], ['dex_father', Fa]], { noClash: true })) return;
-  gymInBG(g, T, { mood, door: 0 }); drawFigs(g, [D, Fa, Cm], T); gymInFG(g, T, { mood });
+  const N = sgNana(lt + 2, { front: true });
+  if (reg('s012', [['dex13', D], ['cornerman', Cm], ['dex_father', Fa], ['nana', N]], { noClash: true })) return;
+  gymInBG(g, T, { mood, door: 0 }); drawFigs(g, [D, N, Fa, Cm], T); gymInFG(g, T, { mood, fgProps: false });
   finish(tl, T);
 };
 
@@ -339,8 +352,8 @@ const RG = { z: 100, xK: 1640, xD: 1640 + 0.8 * KID_S };   // fighters on the ca
 // ---------------------------------------------------------------- s013 (merged s013..s015): the coach points the pads at Kirito | the ring looks huge | through the ropes
 // Kirito's climb, keyed in world px at depth z = 220: feet plant on the three treads and the apron, he ducks under the top rope
 const CLB_Z = 220;
-const CLB_FB = [[0, 955, 900], [0.15, 955, 900], [0.35, 1024, 877], [0.55, 1024, 877], [0.75, 1084, 831], [1.0, 1084, 831], [1.22, 1112, 810]];
-const CLB_FF = [[0, 905, 900], [0.35, 905, 900], [0.55, 1050, 854], [0.75, 1050, 854], [0.95, 1136, 810]];
+const CLB_FB = [[0, 955, 900], [0.15, 955, 900], [0.35, 1024, 877], [0.55, 1024, 877], [0.75, 1084, 831], [1.0, 1084, 831]];
+const CLB_FF = [[0, 905, 900], [0.35, 905, 900], [0.55, 1050, 854], [0.75, 1050, 854], [0.95, 1102, 831]];   // ends with both feet on the top tread, left of the corner post, clear of the ropes
 function sgFootAt(K, t) { if (t <= K[0][0]) return { p: P(K[0][1], K[0][2]), air: false };
   for (let i = 1; i < K.length; i++) if (t < K[i][0]) { const [a, ax, ay] = K[i - 1], [b, bx, by] = K[i]; if (ax === bx && ay === by) return { p: P(ax, ay), air: false };
     const u = eio((t - a) / (b - a)); return { p: P(lerp(ax, bx, u), lerp(ay, by, u) - Math.sin(u * Math.PI) * 0.07 * KID_S), air: true }; }
@@ -354,6 +367,7 @@ function sgClimber(lt, o = {}) {
   const lean = 0.12 + crouch * 0.42, hy = -0.44 + crouch * 0.24 + (flinch ? 0.02 : 0);
   const q = { hx: 0, hy, lean, fFx: loc(ff.p).x, fFy: (y => ff.air && Math.abs(y) < 0.004 ? -0.004 : y)(loc(ff.p).y), fBx: loc(fb.p).x, fBy: (y => fb.air && Math.abs(y) < 0.004 ? -0.004 : y)(loc(fb.p).y), tilt: 0.05 + crouch * 0.55 + (flinch ? 0.12 : 0),
     hFx: lean * 0.29 + 0.13, hFy: hy - 0.2 + crouch * 0.04, hBx: lean * 0.29 + 0.2, hBy: hy - 0.3 + crouch * 0.06 };
+  if (o.q) { Object.assign(q, o.q); o = Object.assign({}, o); delete o.q; }
   const emo = flinch ? 'closed' : lt > 1.9 ? 'sgScared' : crouch > 0.3 ? 'sgScared' : 'sgScared';
   const F = townFig('kirito13', p.x, p.y, SA * k, q, Object.assign({ emo, yaw: 0.35, gaze: lt > 1.95 ? [-0.6 + Math.sin(lt * 7) * 0.5, -0.2] : [0.6, -0.15], armFOver: true, armBOver: true }, o));
   F.pose = fitLegs(F.pose, 0.97, false); F.par = k; F.wz = CLB_Z; F.noBalance = true;
@@ -374,8 +388,9 @@ SHOT.c02_s013 = (tl, sh, T) => {
     const Fa = sgFig('dex_father', 1040, -50, { hy: -0.462, lean: 0.04, fFx: -0.08, fBx: 0.08, hFx: 0.0, hFy: -0.48, hBx: 0.18, hBy: -0.62, tilt: 0.2 - ss(seg(lt, 0.5, 0.7)) * 0.2 }, { emo: lt > 0.6 ? 'smug' : 'sgPhone', yaw: 0.35, gaze: lt > 0.6 ? [-0.8, 0] : undefined, phone: 'B', armBOver: true });
     const wp = eio(seg(lt, 0.72, 1.05)), cx = lerp(SAT_CM[0] + 30, SAT_KIR[0] + 60, wp);
     camTo({ x: cx, y: lerp(600, 630, wp), z: lerp(1.55, 1.75, wp) + (lt > 1.05 ? (lt - 1.05) * 0.12 : 0) });
-    if (reg('s013a', [['cornerman', Cm], ['kirito13', K], ['dex_father', Fa]], { noClash: true })) return;
-    gymInBG(g, T, { mood }); drawFigs(g, [...O, K, Fa, Cm], T); gymInFG(g, T, { mood });
+    const N = sgNana(lt + 1, { front: true });
+    if (reg('s013a', [['cornerman', Cm], ['kirito13', K], ['dex_father', Fa], ['nana', N]], { noClash: true })) return;
+    gymInBG(g, T, { mood }); drawFigs(g, [...O, N, K, Fa, Cm], T); gymInFG(g, T, { mood, fgProps: false });
     if (lt > 0.72 && lt < 1.05) streaks(g, lt, 1, 0.55 * Math.sin(Math.PI * seg(lt, 0.72, 1.05)), 7, 40);
     if (lt > 0.5 && lt < 0.85) { const h = W2S(figWorld(Cm, realHand(Cm.pose, 'handB'))); swoosh(g, arcPts(u => W2S(figWorld(Cm, P(lerp(0.22, 0.42, u), lerp(-0.72, -0.76, u)))), 0, 1, 6), lt - 0.57, '255,230,210', 0.3); }
     if (lt > 1.13) { const hs = sgHeadS(K, -0.08); g.setTransform(1, 0, 0, 1, 0, 0); for (let k = 0; k < 3; k++) { const a = -0.9 + k * 0.45, r0 = 150, gr = ss(seg(lt, 1.13, 1.22)) * (1 - ss(seg(lt, 1.45, 1.7)));
@@ -384,8 +399,8 @@ SHOT.c02_s013 = (tl, sh, T) => {
   }
   if (i === 1) {   // knee height at the ring steps: tilt up the ropes, the ring towers over him
     const u = eio(seg(lt, 0.05, 1.5));
-    camTo({ x: lerp(1000, 1060, u), y: lerp(600, 545, u), z: lerp(2.05, 1.95, u) });
-    const K = sgClimber(0, { emo: 'sgScared', gaze: [0.5, -0.75] }); K.pose.headTilt = -0.15;
+    camTo({ x: lerp(1000, 1030, u), y: lerp(645, 660, u), z: lerp(2.9, 3.0, u) });   // medium shot: head on the upper third, the corner post and ropes tower at the right
+    const K = sgClimber(0, { emo: 'sgScared', gaze: [0.5, -0.75], q: { hBx: 0.15, hBy: -0.58, hFx: 0.25, hFy: -0.44 } });   // clutches the broom low in front of his belly, slanted forward (not a staff) K.pose.headTilt = -0.15;
     if (reg('s014', [['kirito13', K]])) return;
     gymInBG(g, T, { mood, low: true }); drawFigs(g, [K], T); gymInFG(g, T, { mood, low: true, fgProps: false });
     const hs = sgHeadS(K, 0); sweatBeads(g, hs.x - 30, hs.y - 20, 60, 5, lt * 0.4, 0.9 * ss(seg(lt, 0.6, 0.9)));
@@ -393,39 +408,41 @@ SHOT.c02_s013 = (tl, sh, T) => {
   }
   // wide: up the steps, under the top rope; the broom handle knocks the rope; the old men drop their ropes to watch
   camTo({ x: 905 + lt * 6, y: 615, z: 1.2 });
-  const K = sgClimber(lt), O = [0, 1, 2, 3].map(k => sgSkipStop(k, lt + 6, 6.55 + k * 0.08, { pos: [[80, 150], [225, 150], [370, 150], [505, 150]][k] }));
-  const Fa = sgFig('dex_father', SAT_FA[0], SAT_FA[1], { hy: -0.462, lean: 0.04, fFx: -0.08, fBx: 0.08, hFx: 0.0, hFy: -0.48, hBx: 0.2, hBy: -0.74, tilt: 0.0 }, { emo: 'smug', yaw: 0.35, gaze: [0.6, -0.2], phone: 'B', film: true, armBOver: true });
-  const Cm = sgFig('cornerman', 815, 0, { hy: -0.455, lean: 0.06, fFx: -0.08, fBx: 0.1, hFx: 0.1, hFy: -0.55, hBx: 0.14, hBy: -0.56, tilt: 0.02 }, { emo: 'smug', yaw: 0.35, gaze: [0.6, -0.2], pose: { handFx: sgPadFx } });
+  const K = sgClimber(lt), O = [0, 1, 2, 3].map(k => sgSkipStop(k, lt + 6, 6.55 + k * 0.08, { pos: [[0, 230], [270, 70], [290, 280], [520, 120]][k] }));
+  const Fa = sgFig('dex_father', 705, -90, { hy: -0.462, lean: 0.04, fFx: -0.08, fBx: 0.08, hFx: 0.0, hFy: -0.48, hBx: 0.2, hBy: -0.74, tilt: 0.0 }, { emo: 'smug', yaw: 0.35, gaze: [0.6, -0.2], phone: 'B', film: true, armBOver: true });
+  const Cm = sgFig('cornerman', 870, 10, { hy: -0.455, lean: 0.06, fFx: -0.08, fBx: 0.1, hFx: 0.1, hFy: -0.55, hBx: 0.14, hBy: -0.56, tilt: 0.02 }, { emo: 'smug', yaw: 0.35, gaze: [0.6, -0.2], pose: { handFx: sgPadFx } });
   const D = sgMc('dex13', RG.xD, RG.z, 'kirito_guard', mcLoop('kirito_guard', lt * 0.8 + 1.5, 0.1, 3.8), { mir: true, emo: 'smug', yaw: 0.4, gaze: [0.6, 0.1], pose: { gloves: 'dex' }, armFOver: true, armBOver: true }, true);
   if (reg('s015', [['kirito13', K], ['dex13', D], ['dex_father', Fa], ['cornerman', Cm], ...O.map((F, k) => [OLD[k], F])], { noClash: true })) return;
   const S = gymInBuild(mood); gymInBG(g, T, { mood });
-  drawFigs(g, [...O, D, K, Cm, Fa], T);
+  drawFigs(g, [...O, D, Cm, Fa], T);
   // the near half of the left-side ropes passes in front of him; the top rope jiggles after the broom knocks it
   const tb = 1.26, wob = lt > tb ? Math.exp(-(lt - tb) * 5) * Math.sin((lt - tb) * 38) : 0, R = GYM_IN.ring;
   R.ropes.forEach((h, j) => { const pts = []; for (let n = 0; n <= 14; n++) { const u = n / 14, z = lerp(CLB_Z - 10, R.z0, u), sag = Math.sin(lerp(0.33, 1, u) * Math.PI) * 9 + (j === 2 ? wob * 14 * Math.sin(lerp(0.33, 1, u) * Math.PI) : 0); pts.push(gymInScr(R.x0, GYM_IN.FL - GYM_IN.RH - h + sag, z)); }
     gymInRope(g, pts, 11, S.pr.ropeL, 20 + j); });
+  drawFigs(g, [K], T);   // he stands outside the ropes: they pass behind his head, not across his face
   if (lt > tb - 0.02 && lt < tb + 0.4) { const bt = W2S(sgBroomTop(K), K.par); pulseRing(g, bt.x, bt.y, lt - tb, 10, 90, '255,245,225', 2, 0.35); star4(g, bt.x, bt.y, 34 * (1 - seg(lt, tb, tb + 0.15)), 'rgba(255,250,235,.9)'); }
-  gymInFG(g, T, { mood });
+  gymInFG(g, T, { mood, fgProps: false });
   finish(tl, T);
 };
 
 // ---------------------------------------------------------------- the spar (s016a..e): Kirito (left, huge old gloves) vs Dex (right, red gloves)
 const KG = { hx: 0, hy: -0.43, lean: 0.06, fFx: -0.13, fBx: 0.12, hFx: 0.13, hFy: -0.76, hBx: 0.21, hBy: -0.8, tilt: 0.04 };          // clumsy guard: gloves too low, elbows out
-const KDUCK = { hx: -0.05, hy: -0.34, lean: 0.18, fFx: -0.15, fBx: 0.13, hFx: 0.04, hFy: -0.58, hBx: 0.12, hBy: -0.74, tilt: 0.12 };   // flinch: knees fold, chin down, eyes shut
+const KDUCK = { hx: 0.0, hy: -0.27, lean: 0.34, fFx: -0.15, fBx: 0.14, hFx: 0.1, hFy: -0.56, hBx: 0.2, hBy: -0.66, tilt: 0.16 };   // flinch: knees fold, chin down, eyes shut
 const DG = { hx: 0.0, hy: -0.43, lean: 0.1, fFx: -0.13, fBx: 0.15, hFx: 0.12, hFy: -0.7, hBx: 0.22, hBy: -0.72, tilt: -0.02 };       // cocky low guard
 const KPOSE = { gloves: 'old', gloveZF: 0.55, gloveZB: 0.55, armFOver: true, armBOver: true };
 function sgKir(q, o = {}) { const F = sgFig('kirito13', RG.xK, RG.z, q, Object.assign({ yaw: 0.4, emo: 'sgScared', gaze: [0.7, 0] }, o, { pose: Object.assign({}, KPOSE, o.faceFn ? { faceFn: o.faceFn } : {}, o.pose || {}) }), true); return F; }
-function sgDex(q, o = {}) { const F = sgFig('dex13', RG.xD, RG.z, q, Object.assign({ mir: true, yaw: 0.45, emo: 'smug', gaze: [0.7, 0.1] }, o, { pose: Object.assign({ gloves: 'dex', armFOver: true, armBOver: true }, o.faceFn ? { faceFn: o.faceFn } : {}, o.pitch ? { pitch: o.pitch } : {}, o.pose || {}) }), true); return F; }
+function sgDex(q, o = {}) { const F = sgFig('dex13', RG.xD + (o.dx || 0), RG.z, q, Object.assign({ mir: true, yaw: 0.45, emo: 'smug', gaze: [0.7, 0.1] }, o, { pose: Object.assign({ gloves: 'dex', armFOver: true, armBOver: true }, o.faceFn ? { faceFn: o.faceFn } : {}, o.pitch ? { pitch: o.pitch } : {}, o.pose || {}) }), true); return F; }
 const sgKirFace = () => figWorld(sgKir(KG), add(rigHead(sgKir(KG).pose), P(0.1, 0.0)));   // where his face is when he stands in guard
 // Dex's jab: the far arm (shoulder in front of the neck) straight at the standing face
-function sgDexJab(k, q0 = DG) { const q = Object.assign({}, q0, { lean: q0.lean + 0.25 * k, hx: q0.hx + 0.06 * k });
-  const D0 = sgDex(q), tg = sgLocal(D0, sgKirFace()), a = sgAim(D0.pose, 'handB', P(tg.x, tg.y - 0.08)); q.hBx = lerp(q0.hBx, a.x, k); q.hBy = lerp(q0.hBy, a.y, k); return q; }
+const SG16B_DX = -0.09 * KID_S;   // s016b: Dex presses in, so the jabs really sail over the ducked head
+function sgDexJab(k, q0 = DG, dx = 0) { const q = Object.assign({}, q0, { lean: q0.lean + 0.42 * k, hx: q0.hx });   // the torso goes forward over the front knee: the gap is wide
+  const D0 = sgDex(q, { dx }), tg = sgLocal(D0, sgKirFace()), a = sgReach(D0.pose, 'handB', sgAim(D0.pose, 'handB', P(tg.x, tg.y - 0.1)), 1.2); q.hBx = lerp(q0.hBx, a.x, k); q.hBy = lerp(q0.hBy, a.y, k); return q; }
 // Dex's big right: chambered beside his own ear (wind-up past the ear), it fires over the top where Kirito's head used to be
 const DEX_SH = [-0.035, 0.03];
 function sgDexRight(wk, k) {   // wk: wind-up 0..1, k: the throw 0..1
   const q = Object.assign({}, DG); q.lean += -0.1 * wk + 0.3 * k; q.hx += -0.03 * wk + 0.08 * k; q.tilt = -0.02 + 0.05 * wk - 0.04 * k; q.hy += 0.02 * k;
-  const D0 = sgDex(q, { pose: { shBOff: DEX_SH } }), hd = rigHead(D0.pose), ch = add(hd, P(-0.01, 0.15));   // chambered at the jaw, under the cheek
-  const end = add(sgLocal(D0, sgKirFace()), P(0.0, -0.42)), mid = P(hd.x + 0.26, hd.y + 0.02);   // out under his own chin first, then up and over   // over the top of his head
+  const D0 = sgDex(q, { pose: { shBOff: DEX_SH } }), hd = rigHead(D0.pose), ch = add(hd, P(-0.07, 0.13));   // chambered low at the cheek / jaw, elbow down
+  const end = add(sgLocal(D0, sgKirFace()), P(0.0, -0.42)), mid = P(hd.x + 0.32, hd.y + 0.2);   // out under his own chin first, then up and over   // over the top of his head
   const tg = k <= 0 ? lerpP(P(q.hBx, q.hBy), ch, wk) : (u => P(lerp(lerp(ch.x, mid.x, u), lerp(mid.x, end.x, u), u), lerp(lerp(ch.y, mid.y, u), lerp(mid.y, end.y, u), u)))(k);
   const a = sgReach(D0.pose, 'handB', sgAim(D0.pose, 'handB', tg), 1.18); q.hBx = a.x; q.hBy = a.y;
   q.hFx = q.hx + q.lean * 0.29 + 0.06 + 0.06 * (1 - k); q.hFy = q.hy - 0.28 + 0.06 * k;   // the near glove stays at his chin, drops as he commits
@@ -442,23 +459,23 @@ function sgRingBG(T, o = {}) { gymInBG(g, T, Object.assign({ mood: 'day' }, o));
 function sgOldWatch(lt) { return [0, 1, 2, 3].map(k => { const F = sgFig(OLD[k], 1000 - k * 120, -260 + k * 40, { hy: -0.45, lean: 0.06, fFx: -0.05, fBx: 0.06, hFx: 0.12 + k * 0.02, hFy: -0.6, hBx: 0.18, hBy: -0.62, tilt: -0.06 }, { emo: 'sgLook', yaw: 0.3, gaze: [0.6, -0.3] }); F.blur = 6; return F; }); }
 
 // s016a: an old man takes the broom over the rope and slaps the huge old gloves shut; Kirito turns to Dex with a clumsy guard
+const SG16A = { cam: 900, kx: 1250, ox: 1050, z: 300 };   // along the left side ropes, deeper than the corner post (the post stays out from between them)
 SHOT.c02_s016a = (tl, sh, T) => {
   gymInLight({ mood: 'day' });
-  camTo({ x: 1180, y: 600, z: 1.95 + tl * 0.05 });
+  camTo({ x: SG16A.cam + 60, y: 610, z: 2.25 + tl * 0.05 });
   const turn = tl >= 0.3, rise = ss(seg(tl, 0.32, 0.55));
-  const qk = turn ? mixQ({ hx: 0, hy: -0.44, lean: 0.04, fFx: -0.12, fBx: 0.1, hFx: 0.1, hFy: -0.56, hBx: 0.16, hBy: -0.58, tilt: 0.02 }, KG, rise)
+  const qk = turn ? mixQ({ hx: 0, hy: -0.44, lean: 0.04, fFx: -0.12, fBx: 0.1, hFx: 0.1, hFy: -0.56, hBx: 0.16, hBy: -0.58, tilt: 0.02 }, Object.assign({}, KG, { hFx: 0.07, hBx: 0.13, hBy: -0.82 }), rise)   // scared guard tucked close (clear of the corner post)
                   : { hx: 0, hy: -0.44, lean: 0.12, fFx: -0.1, fBx: 0.12, hFx: 0.3, hFy: -0.62, hBx: 0.34, hBy: -0.64, tilt: 0.12 };
-  const K = sgFig('kirito13', 1205, 150, qk, { mir: !turn, yaw: 0.4, emo: turn ? 'sgScared' : 'sgLook', gaze: turn ? [0.8, 0] : [0.6, 0.4], pose: KPOSE }, true);
+  const K = sgFig('kirito13', SG16A.kx, SG16A.z, qk, { mir: !turn, yaw: 0.4, emo: turn ? 'sgScared' : 'sgLook', gaze: turn ? [0.8, 0] : [0.6, 0.4], pose: KPOSE }, true);
   // the old man (bald, white beard) outside the ropes: one hand on the glove's strap, the other carries the broom away
-  const gW = figWorld(K, realHand(K.pose, 'handB')), O2 = sgFig('old2', 1000, 150, {}, {});
+  const gW = figWorld(K, realHand(K.pose, 'handB')), O2 = sgFig('old2', SG16A.ox, SG16A.z, {}, {});
   const tgt = turn ? P(0.24, -0.62) : add(sgLocal(O2, gW), P(-0.04, 0.02)), pat = !turn && tl > 0.12 ? Math.abs(Math.sin((tl - 0.12) * 26)) * 0.03 : 0;
   const bro = ss(seg(tl, 0, 0.35));
-  const qo = { hy: -0.45, lean: 0.14, fFx: -0.08, fBx: 0.1, hBx: tgt.x, hBy: tgt.y - pat, hFx: lerp(0.2, -0.02, bro), hFy: lerp(-0.64, -0.56, bro), tilt: 0.05 };
-  const O = sgFig('old2', 1000, 150, qo, { emo: 'joy', yaw: 0.35, gaze: [0.5, -0.3], armFOver: true, armBOver: true });
-  O.after = c => { const h = figWorld(O, realHand(O.pose, 'handF')), ang = lerp(-1.25, -1.75, bro), L = 1.05 * O.s * 0.82;   // the broom, held near its middle, swinging out of the ring
-    const a = P(h.x + Math.cos(ang) * L * 0.45, h.y + Math.sin(ang) * L * 0.45), b = P(h.x - Math.cos(ang) * L * 0.55, h.y - Math.sin(ang) * L * 0.55); broomAt(c, a, h, (L * 0.55 + 0.18 * O.s) / O.s, O.s); };
+  const qo = { hy: -0.45, lean: 0.14, fFx: -0.08, fBx: 0.1, hBx: tgt.x, hBy: tgt.y - pat, hFx: 0.0, hFy: -0.5, tilt: 0.05 };   // broom tucked under the near arm, the free (far) hand holds the glove's strap out over the top rope
+  const O = sgFig('old2', SG16A.ox, SG16A.z, qo, { emo: 'joy', yaw: 0.35, gaze: [0.5, -0.3], armFOver: true, armBOver: true });
+  O.after = c => { const h = figWorld(O, realHand(O.pose, 'handF')), pit = figWorld(O, P(0.08, -0.68)); broomAt(c, pit, h, 0.95, O.s * 0.82); };   // shaft under the armpit, head down behind him
   if (reg('s016a', [['kirito13', K], ['old2', O]], { noClash: true, snap: tl > 0.28 && tl < 0.36 })) return;
-  sgRingBG(T); drawFigs(g, [O, K], T); gymInFG(g, T, { mood: 'day' });
+  sgRingBG(T); drawFigs(g, [O, K], T); gymInFG(g, T, { mood: 'day', fgProps: false });
   if (tl < 0.2) { const p = W2S(gW); pulseRing(g, p.x, p.y, tl, 16, 110, '255,240,220', 2, 0.25); }
   if (turn && tl < 0.42) swoosh(g, arcPts(u => W2S(figWorld(K, P(0.2 - 0.4 * u, -0.7))), 0, 1, 6), tl - 0.3, '230,215,255', 0.2);
   finish(tl, T);
@@ -470,11 +487,11 @@ SHOT.c02_s016b = (tl, sh, T) => {
   gymInLight({ mood: 'day' });
   const mid = (RG.xK + RG.xD) / 2; camTo({ x: mid + 10, y: 585, z: 2.15 + tl * 0.04 });
   const j = sgStrikeK(tl, SG_JABS, 0.1, 0.22), wk = ss(seg(tl, 1.0, 1.2)), bob = Math.sin(tl * 11) * 0.01 * (1 - wk);
-  let qd = Object.assign({}, DG, { hy: DG.hy + bob }); qd = wk > 0 ? sgDexRight(wk, 0) : sgDexJab(j.k, qd);
-  const D = sgDex(qd, { emo: tl > 0.97 ? 'angry' : 'smug', gaze: [0.7, 0.15], pose: wk > 0 ? { shBOff: DEX_SH, armBOver: true, armBendB: -1 } : {} });
+  let qd = Object.assign({}, DG, { hy: DG.hy + bob }); qd = wk > 0 ? sgDexRight(wk, 0) : sgDexJab(j.k, qd, SG16B_DX);
+  const D = sgDex(qd, { dx: SG16B_DX, emo: tl > 0.97 ? 'angry' : 'smug', gaze: [0.7, 0.15], pose: wk > 0 ? { shBOff: DEX_SH, armBOver: true, armBendB: -1 } : {} });
   const dk = sgDuck(tl), K = sgKir(mixQ(KG, KDUCK, dk), dk > 0.25 ? { faceFn: faceHit } : { emo: 'sgScared', gaze: [0.75, 0.05] });
   if (reg('s016b', [['kirito', K], ['dex', D]])) return;
-  sgRingBG(T); drawFigs(g, [...sgOldWatch(tl), D, K], T); gymInFG(g, T, { mood: 'day' });
+  sgRingBG(T); drawFigs(g, [...sgOldWatch(tl), D, K], T); gymInFG(g, T, { mood: 'day', fgProps: false });
   if (j.hand && j.d > -0.07 && j.d < 0.3) { const e = realHand(D.pose, 'handB'); swoosh(g, arcPts(u => W2S(figWorld(D, P(lerp(0.24, e.x + 0.06, u), lerp(-0.74, e.y, u))), D.par), 0, 1, 6), Math.max(0, j.d), '255,210,200', 0.3); }
   if (dk > 0.6) { const hs = sgHeadS(K, -0.05); g.setTransform(1, 0, 0, 1, 0, 0); for (const s of [-1, 1]) { wl(g, 5, 'rgba(255,255,255,.8)'); line2(g, hs.x + s * 70, hs.y - 70, hs.x + s * 95, hs.y - 100); } }   // flinch ticks
   finish(tl, T);
@@ -495,8 +512,9 @@ SHOT.c02_s016c = (tl, sh, T) => {
   if (reg('s016c', [['kirito', K], ['dex', D]], { hit: tl > SG_HIT - 0.12, noClash: true })) return;
   sgRingBG(T, { dof: 9 }); drawFigs(g, [D, K], T);
   const at = W2S(nose, D.par);
-  if (k > 0.15) swoosh(g, arcPts(u => { const Du = sgDex(sgDexRight(1 - u, u * 0.85), { pose: { shBOff: DEX_SH, armBendB: -1 } }); return W2S(figWorld(Du, realHand(Du.pose, 'handB')), D.par); }, Math.max(0, k - 0.45), k, 8), Math.max(0, tl - SG_HIT) * 0.5, '255,200,200', 0.45);
-  if (tl >= SG_HIT) { impactFX(g, after * 0.6, at, 0.45); pulseRing(g, at.x, at.y, after * 0.7, 20, 260, '255,245,230', 3, 0.5);
+  if (k > 0.5) swoosh(g, arcPts(u => { const Du = sgDex(sgDexRight(1 - u, u * 0.85), { pose: { shBOff: DEX_SH, armBendB: -1 } }); return W2S(figWorld(Du, realHand(Du.pose, 'handB')), D.par); }, Math.max(0.4, k - 0.45), k, 8), Math.max(0, tl - SG_HIT) * 0.5, '255,200,200', 0.45);
+  if (tl >= SG_HIT) { const nn = W2S(sgDexNose(D), D.par);   // the burst rides on his nose as the head snaps back, and is gone after 2 frames
+    if (after < 0.07) impactFX(g, after * 0.6, nn, 0.45); if (after < 0.2) pulseRing(g, nn.x, nn.y, after * 0.7, 20, 260, '255,245,230', 3, 0.5);
     // the drop of blood: leaves the nose, turns slowly in the air (slow motion), with two specks
     for (const [vx, vy, r, dl] of [[260, -320, 11, 0], [180, -420, 5, 0.03], [320, -230, 4, 0.05]]) { const tt = Math.max(0, after - dl), x = at.x + vx * tt, y = at.y + vy * tt + 600 * tt * tt;
       g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.translate(x, y); g.rotate(Math.atan2(vy + 1200 * tt, vx) + Math.PI / 2); g.beginPath(); g.moveTo(0, -r * 1.8); g.quadraticCurveTo(r, -r * 0.2, r * 0.9, r * 0.3); g.arc(0, r * 0.3, r * 0.9, 0, Math.PI); g.quadraticCurveTo(-r, -r * 0.2, 0, -r * 1.8);
@@ -506,22 +524,22 @@ SHOT.c02_s016c = (tl, sh, T) => {
   const f = Math.round((tl - SG_HIT) * 30); if (f === 0 || f === 1) { impactFrame(g, f, at.x, at.y, tl); letterbox(); }
 };
 // s016d: the father lowers the phone and laughs out loud (mocap laugh: he doubles over)
-function sgFatherLaugh(t, x, z, o = {}) {   // hand-keyed laugh (the mocap one squatted): upright, shoulders shake, torso pumps forward, free hand on the belly, phone lowered
+function sgFatherLaugh(t, x, z, o = {}) {   // hand-keyed laugh (the mocap one squatted): upright, shoulders shake, torso pumps forward, free arm hanging, phone lowered
   const low = ss(seg(t, 0.0, 0.2)), pump = 0.5 - 0.5 * Math.cos(t * 2 * Math.PI * 2.6), shake = Math.sin(t * 2 * Math.PI * 7.5) * 0.006;
   const q = { hx: 0.01 * pump, hy: -0.45 + shake, lean: 0.04 + 0.1 * pump * low, fFx: -0.06, fBx: 0.06, tilt: lerp(0.0, -0.14 + 0.2 * pump, low),
-    hFx: lerp(0.08, 0.1, low), hFy: lerp(-0.6, -0.46, low), hBx: lerp(0.2, 0.2, low), hBy: lerp(-0.86, -0.55, low) + shake };
-  return sgFig('dex_father', x, z, q, Object.assign({ emo: 'joy', yaw: 0.4, phone: 'B', armBOver: true, armFOver: true }, o));
+    hFx: lerp(0.06, -0.02, low), hFy: lerp(-0.56, -0.43, low),   /* the free arm hangs at his side */ hBx: lerp(0.2, 0.2, low), hBy: lerp(-0.86, -0.55, low) + shake };
+  return sgFig('dex_father', x, z, q, Object.assign({ emo: 'joy', yaw: 0.4, phone: 'B', armBOver: true }, o));
 }
 SHOT.c02_s016d = (tl, sh, T) => {
   gymInLight({ mood: 'day' });
   camTo({ x: SAT_FA[0] + 60, y: 600, z: 2.35 + tl * 0.08 });
   const Fa = sgFatherLaugh(tl, SAT_FA[0], SAT_FA[1], { emo: tl < 0.07 ? 'shocked' : 'joy' });
-  const Cm = sgFig('cornerman', 590, 10, { hy: -0.455, lean: 0.06, fFx: -0.08, fBx: 0.1, hFx: 0.12, hFy: -0.56, hBx: 0.16, hBy: -0.6, tilt: 0.0 }, { emo: 'shocked', yaw: 0.35, gaze: [0.7, -0.3], pose: { handFx: sgPadFx } }); Cm.blur = 3;
+  const Cm = sgFig('cornerman', 515, 10, { hy: -0.455, lean: 0.06, fFx: -0.08, fBx: 0.1, hFx: 0.12, hFy: -0.56, hBx: 0.16, hBy: -0.6, tilt: 0.0 }, { emo: 'shocked', yaw: 0.35, gaze: [0.7, -0.3], pose: { handFx: sgPadFx } }); Cm.blur = 3;
   if (reg('s016d', [['dex_father', Fa]])) return;
-  sgRingBG(T); drawFigs(g, [Cm, Fa], T); gymInFG(g, T, { mood: 'day' });
+  sgRingBG(T); drawFigs(g, [Cm, Fa], T); gymInFG(g, T, { mood: 'day', fgProps: false });
   // the laugh shakes out of him: little "HA" ticks off the mouth
   const hs = sgHeadS(Fa, 0.05); g.setTransform(1, 0, 0, 1, 0, 0);
-  for (let n = 0; n < 3; n++) { const a = seg(tl, 0.08 + n * 0.14, 0.4 + n * 0.14); if (a <= 0 || a >= 1) continue; const x = hs.x + 120 + a * 130, y = hs.y - 40 - n * 50 - a * 40;
+  for (let n = 0; n < 3; n++) { const a = seg(tl, 0.08 + n * 0.14, 0.4 + n * 0.14); if (a <= 0 || a >= 1) continue; const x = hs.x + 190 + a * 130, y = hs.y - 60 - n * 50 - a * 40;   // clear of his eyes
     g.save(); g.translate(x, y); g.rotate(-0.2 + n * 0.15); g.font = '900 64px "Helvetica Neue", Helvetica, Inter, sans-serif'; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 12; g.strokeStyle = `rgba(20,10,14,${1 - a})`; g.strokeText('HA', 0, 0); g.fillStyle = `rgba(255,240,215,${1 - a})`; g.fillText('HA', 0, 0); g.restore(); }
   finish(tl, T);
 };
@@ -537,6 +555,10 @@ SHOT.c02_s016e = (tl, sh, T) => {
   // half the face in shadow (the light comes from the windows behind him)
   const c = W2S(hd, D.par); g.setTransform(1, 0, 0, 1, 0, 0); g.save(); const gr = g.createLinearGradient(c.x - 260, 0, c.x + 120, 0);
   gr.addColorStop(0, 'rgba(10,6,14,0)'); gr.addColorStop(0.55, 'rgba(10,6,14,0)'); gr.addColorStop(1, 'rgba(10,6,14,.62)'); g.fillStyle = gr; g.globalCompositeOperation = 'multiply'; g.fillRect(0, 0, W, H); g.restore();
+  { const e = W2S(P(hd.x + 0.14 * D.s, hd.y), D.par), R = Math.abs(e.x - c.x);   // a hard terminator across the face: the far half really in shadow (eyes included)
+    g.save(); g.beginPath(); g.arc(c.x, c.y, R, 0, 7); g.clip(); const t2 = g.createLinearGradient(c.x - R, 0, c.x + R, 0);
+    t2.addColorStop(0, 'rgba(6,4,10,0)'); t2.addColorStop(0.42, 'rgba(6,4,10,0)'); t2.addColorStop(0.52, 'rgba(6,4,10,.8)'); t2.addColorStop(1, 'rgba(6,4,10,.88)'); g.fillStyle = t2; g.fillRect(c.x - R, c.y - R, 2 * R, 2 * R);
+    g.restore(); }
   finish(tl, T);
 };
 // s017 (merged s017..s018): life back to normal | ECU Dex's eyes, the father laughing out of focus behind; the laugh echoes
@@ -544,13 +566,14 @@ SHOT.c02_s017 = (tl, sh, T) => {
   gymInLight({ mood: 'day' }); const i = tl < 1.76 ? 0 : 1, lt = tl - (i ? 1.76 : 0);
   if (i === 0) {
     camTo({ x: 900 + tl * 10, y: 575, z: 1.02 });
-    const O = [0, 1, 2, 3].map(k => sgSkip(OLD[k], OLD_POS[k][0], OLD_POS[k][1], tl + k, { rate: [0.62, 0.55, 0.68, 0.5][k], ph: k * 1.9, emo: 'sgEasy', yaw: 0.35 }));
-    const K = sgSweep('kirito13', 1020, -40, tl + 1.0, { emo: 'calm', yaw: 0.35 });
-    const D = sgDex(Object.assign({}, DG, { hy: -0.43, lean: 0.02, hFx: 0.1, hFy: -0.5, hBx: 0.14, hBy: -0.52, tilt: 0.1 }), { emo: 'sgRage', faceFn: sgBloodFace(1), gaze: [0.8, 0.5] });
+    const O = [0, 1, 2, 3].map(k => sgSkip(OLD[k], [180, 60, 290, 455][k], [240, 170, 310, 260][k], tl + k, { rate: [1.5, 1.7, 1.4, 1.8][k], amp: [1.6, 1.4, 1.7, 1.5][k], ph: k * 1.9, emo: 'sgEasy', yaw: 0.35, k }));   // back to normal: real skipping
+    const K = sgSweep('kirito13', 300, -200, tl + 1.0, { emo: 'calm', yaw: 0.35, mir: true });   // back to sweeping, front left on the open floor, in front of (not between) the old men
+    const D = sgDex(Object.assign({}, DG, { hy: -0.43, lean: 0.02, hFx: 0.1, hFy: -0.5, hBx: 0.14, hBy: -0.52, tilt: 0.1 }), { emo: 'sgRage', faceFn: sgBloodFace(1), gaze: [0.8, 0.5], dx: -190 });
     const Fa = sgFatherLaugh(tl + 0.6, SAT_FA[0], SAT_FA[1], { emo: 'joy' });
     const Cm = sgFig('cornerman', SAT_CM[0], SAT_CM[1], { hy: -0.462, lean: 0.06, fFx: -0.06, fBx: 0.08, hFx: 0.14, hFy: -0.62, hBx: 0.2, hBy: -0.6, tilt: 0.22 }, { emo: 'sgPhone', yaw: 0.3, phone: 'B', armBOver: true, armFOver: true });
-    if (reg('s017', [['kirito13', K], ['dex13', D], ['dex_father', Fa], ['cornerman', Cm], ...O.map((F, k) => [OLD[k], F])], { noClash: true })) return;
-    sgRingBG(T); drawFigs(g, [...O, D, K, Cm, Fa], T); gymInFG(g, T, { mood: 'day' }); finish(tl, T); return;
+    const N = sgNana(tl + 4, { front: true });
+    if (reg('s017', [['kirito13', K], ['dex13', D], ['dex_father', Fa], ['cornerman', Cm], ['nana', N], ...O.map((F, k) => [OLD[k], F])], { noClash: true })) return;
+    sgRingBG(T); drawFigs(g, [...O, D, N, K, Cm, Fa], T); gymInFG(g, T, { mood: 'day', fgProps: false }); finish(tl, T); return;
   }
   if (QA_MODE) return;
   // ECU: Dex's eyes fill the right of the frame; far behind, out of focus, the father still laughing; the laugh rings out and fades
@@ -559,11 +582,11 @@ SHOT.c02_s017 = (tl, sh, T) => {
   const Fa = sgFatherLaugh(lt + 1.2, SAT_FA[0], SAT_FA[1], { emo: 'joy' }); Fa.blur = 12;
   drawFigs(g, [Fa], T, { rays: false });
   const hs = sgHeadS(Fa, 0.05); for (let n = 0; n < 3; n++) pulseRing(g, hs.x, hs.y, ((lt + n * 0.6) % 1.8) * 0.5, 40, 700, '255,240,220', 1, 0.9);
-  const Sx = 3300 * (1 + 0.06 * eio(lt / 1.9)), q = Object.assign({}, DG, { lean: 0.02, tilt: 0.06 + Math.sin(lt * 31) * 0.003 });
+  const Sx = 2600 * (1 + 0.06 * eio(lt / 1.9)), q = Object.assign({}, DG, { hFy: -0.46, hBy: -0.46, hFx: 0.06, hBx: 0.1, lean: 0.02, tilt: 0.06 + Math.sin(lt * 31) * 0.003 });
   const D = sgDex(q, { emo: 'sgRage', faceFn: sgBloodFace(1), gaze: [0.85, 0.2] }); const hc = rigHead(D.pose);
-  Object.assign(D, { screen: true, s: Sx, x: 1300 + hc.x * Sx, y: 600 - hc.y * Sx, par: 1 }); D.pose.legs = false;
+  Object.assign(D, { screen: true, s: Sx, x: 1420 + hc.x * Sx, y: 600 - hc.y * Sx, par: 1 }); D.pose.legs = false;
   drawFigs(g, [D], T, { rays: false });
-  g.setTransform(1, 0, 0, 1, 0, 0); g.save(); const gr = g.createLinearGradient(1330 - 700, 0, 1330 + 700, 0); gr.addColorStop(0, 'rgba(10,6,14,0)'); gr.addColorStop(0.6, 'rgba(10,6,14,0)'); gr.addColorStop(1, 'rgba(10,6,14,.55)');
+  g.setTransform(1, 0, 0, 1, 0, 0); g.save(); const gr = g.createLinearGradient(1450 - 700, 0, 1450 + 700, 0); gr.addColorStop(0, 'rgba(10,6,14,0)'); gr.addColorStop(0.6, 'rgba(10,6,14,0)'); gr.addColorStop(1, 'rgba(10,6,14,.55)');
   g.globalCompositeOperation = 'multiply'; g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore();
   finish(tl, T);
 };

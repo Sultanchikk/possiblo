@@ -1,6 +1,6 @@
 // =================== proto/lib/cast_town.js: the film's everyday cast (designs from film/<slug>/STATUS_cast.md) ===================
 // One call per person: townFig(who, x, y, s, q, o) -> a figure {x, y, s, mir, pal, pose} for drawFigs/drawFig.
-//   who: 'kirito13' | 'dex13' | 'old1'..'old4' | 'cornerman' | 'dex_father' | 'friend1' | 'friend2' | 'teacher' | 'passer:<seed>' | 'groundskeeper'
+//   who: 'kirito13' | 'dex13' | 'old1'..'old4' | 'cornerman' | 'dex_father' | 'friend1' | 'friend2' | 'teacher' | 'passer:<seed>' | 'groundskeeper' | 'doctor'
 //   q: pose keys (hx, hy, lean, fFx, fBx, hFx, hFy, hBx, hBy, tilt, dy, ...), merged over a relaxed standing default
 //   o: { mir, emo, gaze, yaw, faceFn, gloves, phone: 'F'|'B'|false, broom, extra pose opts... }
 // Ages: a 13-year-old is s * 0.82 of an adult (Kirito 13 keeps the approved hoodie, face and star plaster).
@@ -19,6 +19,7 @@ const TOWN_PAL = {
   friend2: TPAL('#d8a22c', '#a3721d', '#ffd27a', { jean: '#3a3540', jeanSh: '#222028' }),
   teacher: TPAL('#5a6a8a', '#3a4660', '#d0e0ff', { jean: '#3a3a40', jeanSh: '#222228' }),
   groundskeeper: TPAL('#3f6a3a', '#284526', '#d8ffb0', { jean: '#4a4a3a', jeanSh: '#2e2e22' }),
+  doctor: TPAL('#eef0f3', '#b9c0cb', '#ffffff', { jean: '#4a5260', jeanSh: '#2e3440', jeanRim: '#c8d0e0', shoe: '#2a2220', shoeSh: '#141010', sole: '#3a302a' }),
   dex13: TPAL('#2a2733', '#16141c', '#ff8a6a', { hoodRib: '#d8283a' }),
 };
 // ---- Nana's hand, Nana, fans (from c01) ----
@@ -147,6 +148,11 @@ const TOWN_HEAD = {
   teacher: (ctx, R) => { wl(ctx, 0.005, '#1a1a20'); for (const ex of EX) { ctx.beginPath(); ctx.roundRect(ex - 0.03, EY - 0.022, 0.06, 0.044, 0.01); ctx.stroke(); } line2(ctx, EX[0] + 0.03, EY, EX[1] - 0.03, EY);
     TOWN_HEAD.dex_father(ctx, R); },
   groundskeeper: (ctx, R) => capPart(ctx, R, '#3f6a3a', '#22401e'),
+  doctor: (ctx, R) => {   // short salt-and-pepper hair, thin wire glasses
+    const hair = c => { c.moveTo(-R * 1.02, R * 0.05); c.quadraticCurveTo(-R * 1.08, -R * 1.0, R * 0.1, -R * 1.04); c.quadraticCurveTo(R * 0.9, -R * 0.96, R * 0.98, -R * 0.42); c.quadraticCurveTo(R * 0.4, -R * 0.7, -R * 0.35, -R * 0.62); c.quadraticCurveTo(-R * 0.66, -R * 0.4, -R * 0.68, R * 0.05); c.closePath(); };
+    part(ctx, hair, 0.008, '#6a6670', '#3a3640', 'rgba(255,255,255,.45)', 0.02, 0.006);
+    const r = rng(31); wl(ctx, 0.003, 'rgba(230,230,240,.5)'); for (let i = 0; i < 10; i++) { const a = Math.PI * (1.05 + r() * 0.8), rr = R * (0.75 + r() * 0.2); line2(ctx, Math.cos(a) * rr, Math.sin(a) * rr, Math.cos(a) * rr + 0.02, Math.sin(a) * rr + 0.004); }
+    wl(ctx, 0.004, '#c8ccd4'); for (const ex of EX) { ctx.beginPath(); ctx.ellipse(ex, EY, 0.03, 0.022, 0, 0, 7); ctx.stroke(); } line2(ctx, EX[0] + 0.03, EY, EX[1] - 0.03, EY); },
   dex13: (ctx, R) => {   // spiky swept-back quiff
     const quiff = c => { c.moveTo(-R * 1.04, R * 0.0); c.quadraticCurveTo(-R * 1.15, -R * 0.9, -R * 0.4, -R * 1.12);
       for (let i = 0; i < 5; i++) { const a = -0.4 + i * 0.32; c.lineTo(-R * 0.4 + i * R * 0.3 + R * 0.25, -R * (1.25 + 0.12 * Math.sin(i * 1.7)) - (i === 4 ? R * 0.12 : 0)); c.lineTo(-R * 0.25 + i * R * 0.3 + R * 0.25, -R * (1.02 - a * 0.05)); }
@@ -166,6 +172,15 @@ const TOWN_BODY = {
     wl(ctx, 0.004, 'rgba(60,40,20,.7)'); line2(ctx, h.x + 0.005, h.y - 0.02, h.x + 0.006, h.y + 0.17);
     ctx.fillStyle = '#3a2a18'; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(n.x + 0.03 + (h.x - n.x) * (0.3 + i * 0.25), n.y + (h.y - n.y) * (0.3 + i * 0.25), 0.008, 0, 7); ctx.fill(); }
   },
+  doctor: (ctx, n, h, o) => {   // knee-length white coat with a back vent, chest pocket with two pens, an ID badge on a clip
+    const hem = c => { c.moveTo(h.x - 0.075, h.y - 0.02); c.lineTo(h.x - 0.1, h.y + 0.25); c.lineTo(h.x - 0.004, h.y + 0.25); c.lineTo(h.x + 0.006, h.y + 0.16); c.lineTo(h.x + 0.016, h.y + 0.25); c.lineTo(h.x + 0.1, h.y + 0.25); c.lineTo(h.x + 0.075, h.y - 0.02); c.closePath(); };
+    part(ctx, hem, o, '#eef0f3', '#b9c0cb', '#ffffff', 0.02, 0.006);
+    wl(ctx, 0.004, 'rgba(90,100,120,.6)'); line2(ctx, h.x + 0.005, h.y - 0.02, h.x + 0.006, h.y + 0.16);
+    const px = n.x + (h.x - n.x) * 0.3 + 0.035, py = n.y + (h.y - n.y) * 0.3;
+    wl(ctx, 0.005, '#1a3a8a'); line2(ctx, px - 0.008, py - 0.012, px - 0.008, py + 0.02); wl(ctx, 0.005, '#c0141f'); line2(ctx, px + 0.004, py - 0.01, px + 0.004, py + 0.02);
+    wl(ctx, 0.003, 'rgba(90,100,120,.7)'); ctx.strokeRect(px - 0.018, py + 0.004, 0.036, 0.03);
+    ctx.fillStyle = '#e8f0ff'; ctx.fillRect(px - 0.06, py + 0.02, 0.026, 0.036); wl(ctx, 0.003, '#3a4a6a'); ctx.strokeRect(px - 0.06, py + 0.02, 0.026, 0.036); ctx.fillStyle = '#3a6ab0'; ctx.fillRect(px - 0.058, py + 0.022, 0.022, 0.008);
+  },
   friend1: (ctx, n, h, o) => { wl(ctx, 0.004, 'rgba(40,60,10,.7)'); line2(ctx, n.x + 0.02, n.y + 0.02, h.x + 0.02, h.y); },   // windbreaker zip
 };
 const TOWN_NECK = {
@@ -175,6 +190,14 @@ const TOWN_NECK = {
     part(ctx, tie, 0.008, '#c0141f', '#7a0a12', '#ff8a8a', 0.01, 0.004);
   },
   teacher: (ctx, n) => TOWN_NECK.dex_father(ctx, n),
+  doctor: (ctx, n) => {   // collar, a blue tie, the stethoscope slung round the neck
+    TOWN_NECK.dex_father(ctx, n);
+    const tie = c => { c.moveTo(n.x - 0.008, n.y + 0.01); c.lineTo(n.x + 0.018, n.y + 0.01); c.lineTo(n.x + 0.026, n.y + 0.12); c.lineTo(n.x + 0.006, n.y + 0.15); c.lineTo(n.x - 0.006, n.y + 0.12); c.closePath(); };
+    part(ctx, tie, 0.008, '#2a4a8a', '#16284e', '#9ab8ff', 0.01, 0.004);
+    wl(ctx, 0.016, C.line); ctx.beginPath(); ctx.moveTo(n.x - 0.045, n.y + 0.13); ctx.quadraticCurveTo(n.x - 0.06, n.y - 0.02, n.x + 0.005, n.y - 0.012); ctx.quadraticCurveTo(n.x + 0.07, n.y - 0.02, n.x + 0.055, n.y + 0.12); ctx.stroke();
+    wl(ctx, 0.009, '#3a3e48'); ctx.stroke();
+    for (const [x, y] of [[n.x - 0.045, n.y + 0.135], [n.x + 0.055, n.y + 0.125]]) { ctx.beginPath(); ctx.arc(x, y, 0.014, 0, 7); ctx.fillStyle = '#c8ccd4'; ctx.fill(); wl(ctx, 0.005, C.line); ctx.stroke(); }
+  },
 };
 // a phone in the hand, screen towards the holder (film: o.film turns the screen out with a red REC dot)
 function phoneFx(which, film = false) {
