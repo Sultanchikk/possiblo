@@ -106,7 +106,7 @@ SHOT.c07_s011 = (tl, sh, T) => {   // wide pan across the busy floor to the ring
 };
 SHOT.c07_s012 = (tl, sh, T) => {   // track behind Nana and Kirito crossing the floor; she leads him by the elbow; members stop to stare
   cityAt(); camTo({ x: 900 + tl * 120, y: 520, z: 1.25 });
-  const N = walkFig('nana', 820, FL, SA * 0.76, 'walk', tl, {}); const nf = nanaF(N.x, N.y, SA, { back: true }); Object.assign(nf.pose, N.pose, { headFx: nf.pose.headFx, faceFn: nf.pose.faceFn, headUnder: nanaUnder, bodyFx: nanaBody, neckFx: nanaNeckBack }); nf.x = N.x;
+  const N = walkFig('nana', 820, FL, SA * 0.76, 'walk', tl, {}); const nf = nanaF(N.x, N.y, SA, { emo: 'nanaShut' }); Object.assign(nf.pose, N.pose, { headFx: nf.pose.headFx, faceFn: nf.pose.faceFn, headUnder: nanaUnder, bodyFx: nanaBody, neckFx: nanaNeck, emo: 'nanaShut' }); nf.x = N.x;
   const K = walkFig('kirito13', 520, FL, SA, 'walk', tl, { h: AGEH(17), yaw: 0.3, pose: KFACE('bandFlat'), speed: 0.76 / AGEH(17) / 0.82 });
   const stare = seg(tl, 0.8, 1.1), M = [0, 1, 2].map(k => { const F = kirAt(17, 1500 + k * 380, 500 + k * 120, { hy: -0.45, fFx: -0.07, fBx: 0.08, hFx: -0.05, hFy: -0.44, hBx: 0.06, hBy: -0.44, tilt: -0.05 * stare }, { mir: true, yaw: 0.2 }); const T2 = townFig('passer:' + (40 + k), F.x, F.y, F.s / AGEH(17) / 0.82, { hy: -0.46, tilt: -0.05 * stare }, { mir: true, yaw: lerp(0.3, 0.6, stare), emo: stare > 0.5 ? 'shocked' : 'look' }); T2.par = F.par; return T2; });
   const Pt = partner(SPC.xP + 200, SPC.z, Object.assign({}, GUARD), { mir: true, emo: 'look' });

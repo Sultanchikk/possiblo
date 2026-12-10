@@ -161,7 +161,7 @@ SHOT.c05_s014 = (tl, sh, T) => {   // knee height: "Quarter." then the sense vie
 SHOT.c05_s015 = (tl, sh, T) => {   // from behind Nana as she bends, picks the coin up and pockets it; Kirito soft beyond, waiting
   eve(1); gymLight(); const NST = { hx: 0, hy: -0.41, lean: 0.08, fFx: -0.07, fBx: 0.08, hFx: 0.03, hFy: -0.42, hBx: 0.12, hBy: -0.44, tilt: 0.06 };
   const nq = keyed(tl, [[0.05, NST], [0.5, NSQUAT], [0.65, NSQUAT], [1.1, Object.assign({}, NST, { hBx: 0.04, hBy: -0.4 })]]);
-  const N = nanaStand(nq, { back: true }, 860), K = kirAge(17, { tilt: 0.06 }, {}, 1330);
+  const N = nanaStand(nq, { emo: 'nanaShut' }, 860), K = kirAge(17, { tilt: 0.06 }, {}, 1330);
   cam5({ x: 1050, y: 900, z: 1.7 });
   if (reg('s015', [['kirito', K], ['nana', N]], { noFacing: true, noBalance: true })) return;
   gymBG(g, T, { kit: false }); tint(K, EVE_K, 0.15); tint(N, EVE_N, 0.2); drawFigs(g, [K, N], T);

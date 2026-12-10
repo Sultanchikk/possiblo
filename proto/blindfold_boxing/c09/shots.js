@@ -62,11 +62,31 @@ SHOT.c09_s003 = (tl, sh, T) => {
   gymBG(g, T, { kit: false, gin: { low: true }, dof: 14 }); drawFigs(g, [K], T); finish(tl, T); GYM_IN.Ey = 540;
 };
 // ---------------------------------------------------------------- s004: ECU pan behind her head from one ear (aid) to the other (aid), rim-lit, a thin whistle
-function drawAid(ctx, x, y, R, dir = 1, a = 1) {   // a beige behind-the-ear hearing aid + clear tube curling forward into the ear
-  if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.scale(dir, 1);
-  ctx.fillStyle = '#e2c7a4'; ctx.beginPath(); ctx.ellipse(R * 0.02, -R * 0.08, R * 0.11, R * 0.26, 0.25, 0, 7); ctx.fill(); wl(ctx, R * 0.03, C.line); ctx.stroke();
-  ctx.fillStyle = 'rgba(255,245,230,.7)'; ctx.beginPath(); ctx.ellipse(R * 0.05, -R * 0.16, R * 0.03, R * 0.12, 0.25, 0, 7); ctx.fill();
-  ctx.strokeStyle = 'rgba(235,240,245,.85)'; ctx.lineWidth = R * 0.035; ctx.beginPath(); ctx.moveTo(R * 0.0, -R * 0.33); ctx.quadraticCurveTo(-R * 0.2, -R * 0.42, -R * 0.22, -R * 0.15); ctx.quadraticCurveTo(-R * 0.22, R * 0.0, -R * 0.12, R * 0.02); ctx.stroke();
+// A behind-the-ear hearing aid as it really sits, seen from behind: the ear pokes out from under the curls at the edge of the
+// head; the beige shell lies in the fold between ear and skull, its top tucked over the ear; a thin clear tube arcs over the
+// top of the ear to the canal; a few curls fall over the shell. (cx, cy) = head centre on screen, R = head radius, dir = +1 right ear.
+function drawAid(ctx, cx, cy, R, dir = 1, a = 1, o = {}) {
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(dir, 1);
+  const ex = R * 1.4, ey = R * 0.16;   // the ear's root at the silhouette edge
+  // the ear (dark skin like the head), slightly cupped outward, with a warm rim light on its outer edge
+  ctx.beginPath(); ctx.moveTo(ex - R * 0.06, ey - R * 0.2); ctx.bezierCurveTo(ex + R * 0.16, ey - R * 0.3, ex + R * 0.24, ey - R * 0.05, ex + R * 0.17, ey + R * 0.12);
+  ctx.bezierCurveTo(ex + R * 0.13, ey + R * 0.24, ex + R * 0.02, ey + R * 0.28, ex - R * 0.05, ey + R * 0.2); ctx.closePath();
+  ctx.fillStyle = '#18141c'; ctx.fill(); wl(ctx, R * 0.04, C.line); ctx.stroke();
+  wl(ctx, R * 0.03, 'rgba(255,180,120,.55)'); ctx.beginPath(); ctx.moveTo(ex + R * 0.08, ey - R * 0.24); ctx.bezierCurveTo(ex + R * 0.2, ey - R * 0.18, ex + R * 0.21, ey, ex + R * 0.15, ey + R * 0.12); ctx.stroke();
+  if (a > 0) { ctx.globalAlpha = a;
+    // the shell: a curved bean in the fold behind the ear, top end hooked over the ear
+    ctx.beginPath(); ctx.moveTo(ex - R * 0.02, ey - R * 0.27); ctx.bezierCurveTo(ex + R * 0.07, ey - R * 0.3, ex + R * 0.08, ey - R * 0.2, ex + R * 0.03, ey - R * 0.12);
+    ctx.bezierCurveTo(ex - R * 0.01, ey - R * 0.02, ex - R * 0.02, ey + R * 0.08, ex - R * 0.06, ey + R * 0.1); ctx.bezierCurveTo(ex - R * 0.11, ey + R * 0.08, ex - R * 0.1, ey - R * 0.05, ex - R * 0.08, ey - R * 0.15);
+    ctx.bezierCurveTo(ex - R * 0.07, ey - R * 0.23, ex - R * 0.05, ey - R * 0.26, ex - R * 0.02, ey - R * 0.27); ctx.closePath();
+    const gr = ctx.createLinearGradient(ex - R * 0.1, 0, ex + R * 0.06, 0); gr.addColorStop(0, '#b89870'); gr.addColorStop(0.55, '#dcc29c'); gr.addColorStop(1, '#f0dcbc'); ctx.fillStyle = gr; ctx.fill(); wl(ctx, R * 0.022, 'rgba(30,20,14,.85)'); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,248,235,.75)'; ctx.beginPath(); ctx.ellipse(ex + R * 0.0, ey - R * 0.17, R * 0.014, R * 0.06, 0.35, 0, 7); ctx.fill();   // specular
+    ctx.fillStyle = 'rgba(60,40,28,.6)'; ctx.beginPath(); ctx.arc(ex - R * 0.045, ey - R * 0.1, R * 0.012, 0, 7); ctx.fill();   // the button
+    // the clear tube over the top of the ear, into the canal
+    ctx.strokeStyle = 'rgba(230,238,245,.9)'; ctx.lineWidth = R * 0.022; ctx.beginPath(); ctx.moveTo(ex + R * 0.02, ey - R * 0.29); ctx.bezierCurveTo(ex + R * 0.12, ey - R * 0.36, ex + R * 0.22, ey - R * 0.22, ex + R * 0.14, ey - R * 0.08); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = R * 0.008; ctx.stroke();
+    ctx.globalAlpha = 1; }
+  // curls fall over the root of the ear and the lower half of the shell
+  const r = rng(77); ctx.fillStyle = '#b9b3bf'; for (let k = 0; k < 5; k++) { const yy = ey - R * 0.05 + k * R * 0.07, xx = ex - R * 0.1 - r() * R * 0.05; ctx.beginPath(); ctx.arc(xx, yy, R * (0.07 + r() * 0.03), 0, 7); ctx.fill(); wl(ctx, R * 0.015, 'rgba(70,64,80,.6)'); ctx.stroke(); }
   ctx.restore();
 }
 function earClose(tl, T, side, o = {}) {   // side 0 = near ear (left of frame), 1 = far ear; Nana from behind, big, rim-lit
@@ -76,7 +96,7 @@ function earClose(tl, T, side, o = {}) {   // side 0 = near ear (left of frame),
   drawFigs(g, [F], T, { rays: false });
   // rim light around the hair silhouette
   const hs = P(F.x + (F.mir ? -hc.x : hc.x) * S, F.y + hc.y * S); g.save(); g.globalCompositeOperation = 'lighter'; const rg = g.createRadialGradient(hs.x, hs.y, S * 0.15, hs.x, hs.y, S * 0.24); rg.addColorStop(0, 'rgba(255,190,120,0)'); rg.addColorStop(0.7, 'rgba(255,180,110,.25)'); rg.addColorStop(1, 'rgba(255,180,110,0)'); g.fillStyle = rg; g.fillRect(0, 0, W, H); g.restore();
-  const HR = S * 0.105; drawAid(g, hs.x + HR * 0.93, hs.y + HR * 0.12, HR, 1, o.aidR ?? 1); drawAid(g, hs.x - HR * 0.93, hs.y + HR * 0.12, HR, -1, o.aidL ?? 1);
+  const HR = S * 0.105; drawAid(g, hs.x, hs.y, HR, 1, o.aidR ?? 1); drawAid(g, hs.x, hs.y, HR, -1, o.aidL ?? 1);
   return { F, hs, S, HR };
 }
 SHOT.c09_s004 = (tl, sh, T) => {
@@ -94,15 +114,15 @@ SHOT.c09_s005 = (tl, sh, T) => {
     if (reg('s005', [['kirito', K]], { noFacing: true })) return;
     gymBG(g, T, { kit: false, dof: 12 }); drawFigs(g, [K], T); const e = W2S(figWorld(K, add(rigHead(K.pose), P(0.04, 0.01))));
     pulseRing(g, e.x - 700, e.y, lt - 0.05, 30, 740, '255,236,210', 2, 0.6); finish(lt, T); return; }
-  if (i === 1) { if (reg('s006', [], {})) return; const { hs, S, HR } = earClose(lt, T, 0, { sx: 1100, aidL: 0, aidR: 0 }); const ex = hs.x - HR * 0.93; for (let k = 0; k < 3; k++) pulseRing(g, ex, hs.y + 0.02 * S, lt - k * 0.15, 6, 220, '255,240,220', 1, 0.5); finish(lt, T); return; }
+  if (i === 1) { if (reg('s006', [], {})) return; const { hs, S, HR } = earClose(lt, T, 0, { sx: 1100, aidL: 0, aidR: 0 }); const ex = hs.x - HR * 1.5; for (let k = 0; k < 3; k++) pulseRing(g, ex, hs.y + 0.02 * S, lt - k * 0.15, 6, 220, '255,240,220', 1, 0.5); finish(lt, T); return; }
   if (i === 2) {   // insert: wrinkled fingers tuck the hair back and reveal the beige aid
     if (reg('s007', [], {})) return; const tk = EASE.io(seg(lt, 0.1, 0.6)); const { hs, S, HR } = earClose(lt, T, 0, { sx: 1150, S: 3400, aidL: tk, aidR: 0 });
-    const ex = hs.x - HR * 0.93, ey = hs.y + HR * 0.1; g.setTransform(1, 0, 0, 1, 0, 0);
+    const ex = hs.x - HR * 1.5, ey = hs.y + HR * 0.1; g.setTransform(1, 0, 0, 1, 0, 0);
     nanaHand(g, lerp(ex - 120, ex - 40, tk), lerp(ey + 300, ey - 60, tk), 2.4, lerp(-1.0, -1.9, tk), {});
     if (lt > 0.6) pulseRing(g, ex, ey, lt - 0.6, 6, 160, '255,240,220', 1, 0.5); finish(lt, T); return; }
   if (i === 3) {   // snap zoom to the other ear: a matching aid
     if (reg('s008', [], {})) return; const z = EASE.out(seg(lt, 0, 0.12)); const { hs, S, HR } = earClose(lt, T, 1, { sx: 760, S: lerp(2200, 3200, z), aidL: 1, aidR: 1 });
-    if (lt > 0.15) pulseRing(g, hs.x + HR * 0.93, hs.y + HR * 0.1, lt - 0.15, 6, 160, '255,240,220', 1, 0.5); finish(lt, T); return; }
+    if (lt > 0.15) pulseRing(g, hs.x + HR * 1.5, hs.y + HR * 0.1, lt - 0.15, 6, 160, '255,240,220', 1, 0.5); finish(lt, T); return; }
   // callback to c04: the 13-year-old and Nana on the apron by the radio; she lifts one finger; a beat later the radio crowd erupts
   G4.mood = 'evening'; gymLight(); const fing = EASE.io(seg(lt, 0.6, 0.9)), roar = lt > 1.6;
   const K = kirSit({}), N = nanaSit({ q: { hBx: lerp(0.08, 0.2, fing), hBy: lerp(-0.075, -0.5, fing) }, emo: 'nanaShut' }); N.blur = 2.5;
@@ -178,7 +198,7 @@ SHOT.c09_s016 = (tl, sh, T) => {
     gymBG(g, T, { kit: false, dof: 8 }); drawFigs(g, [K], T);
     const N = nanaF(0, 0, 1, { back: true, aid: false, q: { hx: 0, hy: -0.4, lean: 0.08, fFx: -0.08, fBx: 0.08, hFx: 0.02, hFy: -0.42, hBx: 0.06, hBy: -0.43, tilt: 0.1 } }); N.pose.legs = false;
     Object.assign(N, { x: 520, y: 1900, s: 1700 * 0.76, screen: true, blur: 8, lk: 0.45 }); drawFigs(g, [N], T, { rays: false });
-    const hc = rigHead(N.pose), hs = P(N.x + hc.x * N.s, N.y + hc.y * N.s), HR = N.s * 0.105; g.save(); g.filter = 'blur(5px)'; drawAid(g, hs.x + HR * 0.93, hs.y + HR * 0.12, HR, 1, 1); g.restore();
+    const hc = rigHead(N.pose), hs = P(N.x + hc.x * N.s, N.y + hc.y * N.s), HR = N.s * 0.105; g.save(); g.filter = 'blur(5px)'; drawAid(g, hs.x, hs.y, HR, 1, 1); g.restore();
     finish(lt, T); return; }
   if (i === 1) {   // high wide: several evenings overlap; the coin lands somewhere new, he points, she walks straight to it
     eve(1); gymLight(); cam5({ x: 980, y: 760, z: 1.0 }); const figs = []; const ev = [[900, 0.0], [1320, 0.7], [640, 1.4]];
@@ -195,7 +215,7 @@ SHOT.c09_s016 = (tl, sh, T) => {
   gymBG(g, T, { kit: false, dof: 8 }); drawFigs(g, [K], T);
   const N = nanaF(0, 0, 1, { back: true, aid: false, q: { hx: 0, hy: -0.4, lean: 0.08, fFx: -0.08, fBx: 0.08, hFx: lerp(lerp(0.02, 0.08, tap), 0.4, pt), hFy: lerp(lerp(-0.42, -0.86, tap), -0.72, pt), hBx: 0.06, hBy: -0.43, tilt: 0.06 } }); N.pose.legs = false;
   Object.assign(N, { x: 430, y: 1850, s: 1600 * 0.76, screen: true, blur: 7, lk: 0.45 }); drawFigs(g, [N], T, { rays: false });
-  const hc = rigHead(N.pose), hs = P(N.x + hc.x * N.s, N.y + hc.y * N.s), HR = N.s * 0.105; drawAid(g, hs.x + HR * 0.93, hs.y + HR * 0.12, HR, 1, 1); if (tap > 0.8) pulseRing(g, hs.x + HR, hs.y, (lt - 0.3) % 0.6, 8, 100, '255,236,210', 1, 0.5);
+  const hc = rigHead(N.pose), hs = P(N.x + hc.x * N.s, N.y + hc.y * N.s), HR = N.s * 0.105; drawAid(g, hs.x, hs.y, HR, 1, 1); if (tap > 0.8) pulseRing(g, hs.x + HR, hs.y, (lt - 0.3) % 0.6, 8, 100, '255,236,210', 1, 0.5);
   finish(lt, T);
 };
 EMO_G.bandSmile = EMO_G.bandSmile || { shut: 1, brow: { y: -0.056, inner: -0.004, outer: 0.002, arch: 0.008 }, mouth: 'smirkBig' };

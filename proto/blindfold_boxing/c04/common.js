@@ -85,9 +85,19 @@ function kidPose(q, o = {}) { return toPose(q, Object.assign({ faceFn: faceBand(
 // sitting on a ledge: figure origin = the seat edge under the hips; feet hang (y > 0 = below the seat)
 const SITQ = { hx: 0.0, hy: -0.035, lean: 0.07, fFx: 0.2, fFy: 0.33, fBx: 0.24, fBy: 0.34, hFx: 0.2, hFy: -0.11, hBx: 0.25, hBy: -0.1, tilt: 0.04, dy: 0, angF: 0.25, angB: 0.3 };
 // Nana (0.76 of an adult): front (profile, soft only before c13) or back view. No hearing aid before c09, no wrist wrap before c10.
+// the back of Nana's cardigan (no button band or pockets): centre-back seam, shoulder seams, knit ribs, ribbed hem, soft folds at the waist
+function nanaBodyBack(ctx, n, h, o, shF, shB) {
+  wl(ctx, 0.003, 'rgba(8,40,40,.6)'); ctx.beginPath(); ctx.moveTo(n.x, n.y + 0.03); ctx.quadraticCurveTo((n.x + h.x) / 2 + 0.003, (n.y + h.y) / 2, h.x, h.y - 0.01); ctx.stroke();
+  for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(n.x + sd * 0.03, n.y + 0.025); ctx.quadraticCurveTo(n.x + sd * 0.06, n.y + 0.03, n.x + sd * 0.085, n.y + 0.05); ctx.stroke(); }
+  wl(ctx, 0.0015, 'rgba(255,255,255,.08)'); for (let k = -6; k <= 6; k++) line2(ctx, n.x + k * 0.012, n.y + 0.05, h.x + k * 0.012, h.y - 0.03);
+  ctx.fillStyle = 'rgba(8,40,40,.35)'; ctx.fillRect(h.x - 0.075, h.y - 0.035, 0.15, 0.02); wl(ctx, 0.0015, 'rgba(255,255,255,.1)'); for (let k = -7; k <= 7; k++) line2(ctx, h.x + k * 0.01, h.y - 0.035, h.x + k * 0.01, h.y - 0.015);
+  wl(ctx, 0.0025, 'rgba(8,40,40,.4)'); for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(h.x + sd * 0.05, h.y - 0.09); ctx.quadraticCurveTo(h.x + sd * 0.035, h.y - 0.06, h.x + sd * 0.045, h.y - 0.04); ctx.stroke(); }
+}
 function nanaF(x, y, s, o = {}) {
-  const f = nanaFig(0, 0, 1, { back: !!o.back, q: o.q, head: Object.assign({ aid: o.aid ?? false }, o.head || {}) });
+  const q0 = o.back ? Object.assign({}, o.q || {}, { lean: Math.min((o.q || {}).lean ?? 0.03, 0.03), fFx: -0.06, fBx: 0.06, hx: 0 }) : o.q;   // from behind: square to camera, weight even
+  const f = nanaFig(0, 0, 1, { back: !!o.back, q: q0, head: Object.assign({ aid: o.aid ?? false }, o.head || {}) });
   Object.assign(f, { x, y, s: s * 0.76, mir: !!o.mir }); f.pose.headFx = nanaHead(Object.assign({ back: !!o.back, aid: o.aid ?? false }, o.head || {}));
+  if (o.back) { f.pose.bodyFx = nanaBodyBack; f.pose.headUnder = () => {}; f.pose.yaw = 0; }   // seen from behind: the back of the cardigan too, not just the head
   if (o.faceFn) f.pose.faceFn = o.faceFn; if (o.emo) f.pose.emo = o.emo; if (o.yaw != null) f.pose.yaw = o.yaw; if (o.gaze) f.pose.gaze = o.gaze;
   Object.assign(f.pose, o.pose || {}); return f;
 }
