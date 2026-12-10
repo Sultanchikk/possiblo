@@ -14,7 +14,7 @@ const TOWN_PAL = {
   old3: TPAL('#8a2a36', '#5a1a22', '#ffb0a0', { jean: '#2a2a30', jeanSh: '#18181c' }),
   old4: TPAL('#6a7040', '#454a28', '#e8f0b0', { jean: '#4a3e32', jeanSh: '#2e261e' }),
   cornerman: TPAL('#1e1d24', '#0f0e13', '#ff6a6a', { hoodRib: '#d8283a', jean: '#1a1a20', jeanSh: '#0e0e12' }),
-  dex_father: TPAL('#b08452', '#7a5732', '#ffe0b0', { jean: '#2a2a32', jeanSh: '#18181e', shoe: '#2a1e18', shoeSh: '#140e0a', sole: '#3a2a20' }),
+  dex_father: TPAL('#b08452', '#7a5732', '#ffe0b0', { jean: '#6a6470', jeanSh: '#46414c', jeanRim: '#c8c0d0', shoe: '#2a1e18', shoeSh: '#140e0a', sole: '#3a2a20' }),
   friend1: TPAL('#9ccf2a', '#64891a', '#f0ffb0', { jean: '#2d3d6c', jeanSh: '#1c2647' }),
   friend2: TPAL('#d8a22c', '#a3721d', '#ffd27a', { jean: '#3a3540', jeanSh: '#222028' }),
   teacher: TPAL('#5a6a8a', '#3a4660', '#d0e0ff', { jean: '#3a3a40', jeanSh: '#222228' }),
@@ -161,9 +161,9 @@ const TOWN_BODY = {
     part(ctx, tw, o, '#d8283a', '#8e1420', '#ffb0a0', 0.015, 0.005);
   },
   dex_father: (ctx, n, h, o) => {   // overcoat: lapels, buttons and a long hem below the hips
-    const hem = c => { c.moveTo(h.x - 0.075, h.y - 0.02); c.lineTo(h.x - 0.09, h.y + 0.17); c.lineTo(h.x + 0.09, h.y + 0.17); c.lineTo(h.x + 0.075, h.y - 0.02); c.closePath(); };
+    const hem = c => { c.moveTo(h.x - 0.075, h.y - 0.02); c.lineTo(h.x - 0.1, h.y + 0.27); c.lineTo(h.x - 0.004, h.y + 0.27); c.lineTo(h.x + 0.006, h.y + 0.17); c.lineTo(h.x + 0.016, h.y + 0.27); c.lineTo(h.x + 0.1, h.y + 0.27); c.lineTo(h.x + 0.075, h.y - 0.02); c.closePath(); };   // the back vent splits the hem: a coat, not a skirt
     part(ctx, hem, o, '#b08452', '#7a5732', '#ffe0b0', 0.02, 0.006);
-    wl(ctx, 0.004, 'rgba(60,40,20,.7)'); line2(ctx, h.x + 0.005, h.y - 0.02, h.x + 0.01, h.y + 0.17);
+    wl(ctx, 0.004, 'rgba(60,40,20,.7)'); line2(ctx, h.x + 0.005, h.y - 0.02, h.x + 0.006, h.y + 0.17);
     ctx.fillStyle = '#3a2a18'; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(n.x + 0.03 + (h.x - n.x) * (0.3 + i * 0.25), n.y + (h.y - n.y) * (0.3 + i * 0.25), 0.008, 0, 7); ctx.fill(); }
   },
   friend1: (ctx, n, h, o) => { wl(ctx, 0.004, 'rgba(40,60,10,.7)'); line2(ctx, n.x + 0.02, n.y + 0.02, h.x + 0.02, h.y); },   // windbreaker zip

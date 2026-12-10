@@ -37,14 +37,15 @@ function grain(ctx, x, y, s, a = 1) {   // a lime grain: a lit, slightly angular
   ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(x, y, s * 5, 0, 7); ctx.fill(); ctx.restore();
   ctx.beginPath(); ctx.moveTo(x - s, y - s * 0.6); ctx.lineTo(x + s * 0.8, y - s); ctx.lineTo(x + s * 1.1, y + s * 0.5); ctx.lineTo(x - s * 0.4, y + s); ctx.closePath(); ctx.fillStyle = `rgba(250,250,244,${a})`; ctx.fill();
 }
-function eyeSection(ctx, cx, cy, R, u, lt) {   // side cross-section, front (cornea) to the right
-  const pts = chalkArc(cx, cy, R, -Math.PI * 0.82, Math.PI * 0.82, 50);
-  chalk(ctx, pts, u, 7, 41);                                                                       // sclera
-  chalk(ctx, chalkArc(cx + R * 0.62, cy, R * 0.56, -Math.PI * 0.42, Math.PI * 0.42, 24), seg(u, 0.3, 0.7), 6, 42);   // cornea bulge
-  chalk(ctx, [P(cx + R * 0.82, cy - R * 0.52), P(cx + R * 0.74, cy - R * 0.2)], seg(u, 0.5, 0.75), 5, 43);          // iris top
-  chalk(ctx, [P(cx + R * 0.82, cy + R * 0.52), P(cx + R * 0.74, cy + R * 0.2)], seg(u, 0.5, 0.75), 5, 44);          // iris bottom
-  chalk(ctx, chalkArc(cx + R * 0.55, cy, R * 0.22, 0, Math.PI * 2, 30), seg(u, 0.6, 0.9), 5, 45);                     // lens
-  chalk(ctx, [P(cx - R, cy), P(cx - R * 1.45, cy + R * 0.12)], seg(u, 0.7, 0.95), 9, 46);                             // optic nerve
+function eyeSection(ctx, cx, cy, R, u, lt) {   // side cross-section, front (cornea) to the right: the white wall opens at the back for the nerve and at the front for the clear cornea
+  const A0 = Math.PI * 0.28, A1 = Math.PI * 0.84;
+  chalk(ctx, chalkArc(cx, cy, R, -A1, -A0, 26), u, 7, 41); chalk(ctx, chalkArc(cx, cy, R, A0, A1, 26), u, 7, 47);   // sclera, two walls
+  chalk(ctx, chalkArc(cx + R * 0.3145, cy, R * 0.8355, -1.174, 1.174, 26), seg(u, 0.3, 0.7), 6, 42);                 // cornea: one clear bulge joining the walls
+  chalk(ctx, [P(cx + R * 0.7, cy - R * 0.58), P(cx + R * 0.7, cy - R * 0.22)], seg(u, 0.5, 0.75), 5, 43);            // iris top
+  chalk(ctx, [P(cx + R * 0.7, cy + R * 0.58), P(cx + R * 0.7, cy + R * 0.22)], seg(u, 0.5, 0.75), 5, 44);            // iris bottom
+  chalk(ctx, chalkArc(cx + R * 0.5, cy, R * 0.2, 0, Math.PI * 2, 30), seg(u, 0.6, 0.9), 5, 45);                       // lens
+  const nT = P(cx + R * Math.cos(A1), cy - R * Math.sin(A1)), nB = P(cx + R * Math.cos(A1), cy + R * Math.sin(A1));    // optic nerve: a tube from the back opening
+  chalk(ctx, [nT, P(nT.x - R * 0.5, nT.y + R * 0.12)], seg(u, 0.7, 0.95), 6, 46); chalk(ctx, [nB, P(nB.x - R * 0.5, nB.y - R * 0.06)], seg(u, 0.7, 0.95), 6, 48);
 }
 SHOT.c02_s024 = (tl, sh, T) => {
   camTo({}); if (reg('s024', [])) return;
@@ -61,29 +62,29 @@ SHOT.c02_s024 = (tl, sh, T) => {
   if (i === 1) {   // two bars: alkali burns are more common than acid burns (no numbers: the source gives none)
     const base = 820, a = seg(lt, 0, 0.25);
     chalk(g, [P(560, base), P(1360, base)], seg(lt, 0, 0.3), 6, 11);
-    const hA = 430 * ss(seg(lt, 0.35, 1.2)), hC = 190 * ss(seg(lt, 0.6, 1.3));
+    const hA = 430 * ss(seg(lt, 0.12, 0.75)), hC = 190 * ss(seg(lt, 0.3, 0.85));
     for (const [x, h, sd, lab] of [[740, hA, 12, 'ALKALI'], [1120, hC, 13, 'ACID']]) {
       if (h > 2) { chalk(g, [P(x - 95, base), P(x - 95, base - h), P(x + 95, base - h), P(x + 95, base)], 1, 7, sd);
         g.save(); g.beginPath(); g.rect(x - 95, base - h, 190, h); g.clip(); wl(g, 4, 'rgba(245,243,236,.22)'); for (let k = -24; k < 12; k++) line2(g, x - 95 + k * 26, base, x - 95 + k * 26 + 500, base - 500); g.restore(); }
       chalkText(g, lab, x, base + 70, 52, a); }
-    chalkText(g, 'eye burns', 960, 250, 50, seg(lt, 1.4, 1.8));
+    chalkText(g, 'EYE BURNS', 960, 250, 56, seg(lt, 0.8, 1.2));
     // a few grains drift down past the alkali bar
     for (let k = 0; k < 14; k++) { const p = GRAINS[k]; grain(g, 640 + p.x * 200, (p.y * 900 + lt * 40 * p.v) % 900 + 60, p.s * 2, 0.6); }
   }
   if (i >= 2) {   // the eye; grains settle on the front, then sink through the clear front layer
     const push = i === 2 ? 1 + lt * 0.03 : 1.06 + lt * 0.05; g.save(); g.translate(ex, ey); g.scale(push, push); g.translate(-ex, -ey);
-    eyeSection(g, ex, ey, ER, i === 2 ? seg(lt, 0, 1.0) : 1, tl);
-    chalkText(g, 'cornea', ex + ER * 1.45, ey - ER * 0.95, 46, i === 2 ? seg(lt, 0.9, 1.2) : 1, 'left');
-    if (i === 2 || i === 3) chalk(g, [P(ex + ER * 1.42, ey - ER * 0.9), P(ex + ER * 1.12, ey - ER * 0.55)], i === 2 ? seg(lt, 1.0, 1.3) : 1, 5, 51, 1, true);
-    const settle = i === 2 ? ss(seg(lt, 0.6, 1.8)) : 1, sink = i === 3 ? ss(seg(lt, 0.3, 2.0)) : 0;
-    for (let k = 0; k < 26; k++) { const p = GRAINS[k], a = (p.y - 0.5) * 1.3, surf = P(ex + ER * 0.62 + Math.cos(a) * ER * 0.56 + 8, ey + Math.sin(a) * ER * 0.56);
+    eyeSection(g, ex, ey, ER, i === 2 ? seg(lt, 0, 0.65) : 1, tl);
+    chalkText(g, 'cornea', ex + ER * 1.45, ey - ER * 0.95, 46, i === 2 ? seg(lt, 0.6, 0.9) : 1, 'left');
+    if (i === 2 || i === 3) chalk(g, [P(ex + ER * 1.42, ey - ER * 0.9), P(ex + ER * 1.12, ey - ER * 0.55)], i === 2 ? seg(lt, 0.7, 1.0) : 1, 5, 51, 1, true);
+    const settle = i === 2 ? ss(seg(lt, 0.4, 1.5)) : 1, sink = i === 3 ? ss(seg(lt, 0.3, 2.0)) : 0;
+    for (let k = 0; k < 26; k++) { const p = GRAINS[k], a = (p.y - 0.5) * 1.3, surf = P(ex + ER * 0.3145 + Math.cos(a) * ER * 0.8355 + 8, ey + Math.sin(a) * ER * 0.8355);
       const from = P(surf.x + 420 + p.x * 200, surf.y - 300 + p.x * 200), deep = P(surf.x - ER * (0.35 + p.v * 0.5), surf.y + (p.x - 0.5) * 40);
       const q = sink > 0 ? lerpP(surf, deep, sink * (0.5 + 0.5 * p.v)) : lerpP(from, surf, settle);
       grain(g, q.x, q.y, p.s * 2.4, 1 - sink * 0.35); }
     if (i === 3) {   // the damage spreads behind the cornea: a faint glow trail
       g.save(); g.globalCompositeOperation = 'lighter'; const rg = g.createRadialGradient(ex + ER * 0.45, ey, 10, ex + ER * 0.45, ey, ER * 0.9 * sink + 1); rg.addColorStop(0, `rgba(255,250,235,${0.25 * sink})`); rg.addColorStop(1, 'rgba(255,250,235,0)');
       g.fillStyle = rg; g.beginPath(); g.arc(ex + ER * 0.45, ey, ER, 0, 7); g.fill(); g.restore();
-      chalkText(g, 'goes through', ex - ER * 0.2, ey + ER * 1.38, 50, seg(lt, 0.9, 1.3)); }
+      chalkText(g, 'ALKALI GOES THROUGH', ex, ey + ER * 1.38, 54, seg(lt, 0.7, 1.1)); }
     g.restore();
   }
   finish(tl, T, { flash: false });
@@ -110,20 +111,24 @@ function laundryBag(F) {   // a stuffed blue laundry bag hanging from the far ha
 }
 SHOT.c02_s001 = (tl, sh, T) => {   // establishing: tilt up from the glowing laundromat to the hand-painted NANA'S BOXING sign
   const u = eio(clamp((tl - 0.25) / 1.8, 0, 1)); camTo({ x: 960, y: lerp(560, 60, u), z: 1 });
-  const P1 = walkFig('passer:3', 260, FL, SA, 'walk', tl + 0.4, { yaw: 0.2 }); P1.after = laundryBag(P1);
-  const P2 = walkFig('passer:8', 1760, FL + 30, SA * 1.04, 'walk_slow', tl + 1.1, { mir: true, yaw: 0.2 });
+  const P1 = walkFig('passer:3', 260, FL + 120, SA * 1.1, 'walk', tl + 0.4, { yaw: 0.2 }); P1.after = laundryBag(P1);
+  const P2 = walkFig('passer:8', 1760, FL + 140, SA * 1.12, 'walk_slow', tl + 1.1, { mir: true, yaw: 0.2 });
   if (reg('s001', [['passer', P1], ['passer', P2]], { noClash: true })) return;
   gymExtLight({}); gymExtBG(g, tl + 3, {}); drawFigs(g, [P2, P1], tl); gymExtFG(g, tl + 3, {});
   finish(tl, T); capText(g, 'FIVE YEARS EARLIER', seg(tl, 0.15, 1.1));
 };
 SHOT.c02_s003 = (tl, sh, T) => {   // crane up past the dryers to the gym window: 13-year-old Kirito sweeping upstairs; both floors in one frame
   const u = eio(clamp(tl / 2.7, 0, 1)); camTo({ x: lerp(900, 1040, u), y: lerp(640, -330, u), z: 1.6 });
-  const w = gymExtWindow(), K = withBroom(sweepFig('kirito13', 1010, w.floorY, SA, tl + 2.2, { yaw: 0.25 }));
+  const w = gymExtWindow(), K = withBroom(sweepFig('kirito13', 1080, w.floorY, SA, tl + 2.2, { yaw: 0.25 }));
   K.par = w.par ?? 0.95; K.ao = 0;
   const P1 = walkFig('passer:5', 640, FL, SA, 'walk', tl, { yaw: 0.2 });
   if (reg('s003', [['kirito', K], ['passer', P1]], { noClash: true })) return;
   gymExtLight({}); gymExtBG(g, tl + 6, { noWinFrame: true }); drawFigs(g, [P1], tl);
-  g.save(); w.clip(g); gymExtLight({ inside: true }); drawFigs(g, [K], tl); g.restore();
+  g.save(); w.clip(g);   // the room inside reads as a room, not the street wall: a warm, dim plastered interior under the lamp
+  { const sc = w.screen; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = 'rgba(52,30,22,.5)'; g.fillRect(sc.x, sc.y, sc.w, sc.h);
+    const lc = worldToScreen(1060, w.world.y + 40, w.par), rg = g.createRadialGradient(lc.x, lc.y, 10, lc.x, lc.y, sc.w * 0.6); rg.addColorStop(0, 'rgba(255,205,140,.32)'); rg.addColorStop(1, 'rgba(255,205,140,0)');
+    g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = rg; g.fillRect(sc.x, sc.y, sc.w, sc.h); g.restore(); }
+  gymExtLight({ inside: true }); drawFigs(g, [K], tl); g.restore();
   gymExtLight({}); gymExtWindowFrame(g, tl + 6); gymExtFG(g, tl + 6, { noWires: true });
   finish(tl, T);
 };
