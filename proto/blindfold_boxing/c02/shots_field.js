@@ -362,10 +362,13 @@ function runFix(p) { const d = clamp((p.footB.x - p.footF.x) / 0.45, -1, 1), fly
   const nk = P(p.hip.x + p.lean * 0.29, p.hip.y - 0.29); p.handF = P(nk.x + 0.03 + 0.15 * d, nk.y + 0.17 - 0.05 * Math.max(0, d)); p.handB = P(nk.x + 0.03 - 0.15 * d, nk.y + 0.17 - 0.05 * Math.max(0, -d));
   p.hip = P(p.hip.x, p.hip.y - fly); p.footF = P(p.footF.x, p.footF.y - fly); p.footB = P(p.footB.x, p.footB.y - fly); p.headTilt = (p.headTilt || 0) + 0.1; }
 SHOT.c02_s028 = (tl, sh, T) => {
-  const dusk = 0.45, rock = Math.sin(tl * 2.2) * 0.012, sob = Math.max(0, Math.sin(tl * 7.5)) ** 3 * 0.008 * (tl > 1.2 ? 1 : 0.5);
-  const q = { hx: 0.03, hy: -0.25 + sob, lean: 0.24 + rock, fFx: -0.19, fBx: -0.15, fFy: 0, fBy: 0, hFx: 0, hFy: -0.5, hBx: 0, hBy: -0.5, tilt: 0.55 + rock * 2, angF: 1.3, angB: 1.3 };
-  const K = fFig('kirito13', 1520, 905, q, { mir: true, pose: { yaw: 0.2, faceFn: sfPain(0), armFOver: true, armBOver: true, handFx: palmFx } });
-  const hc = rigHead(K.pose); K.pose.handF = P(hc.x + 0.02, hc.y + 0.005); K.pose.handB = P(hc.x + 0.075, hc.y - 0.012);
+  /* folded over on his heels: hips back over the heels, knees forward on the ground, feet flat behind (shoes upside down, soles up),
+     torso bent forward, head bowed toward the knees, both palms pressed to the eyes; a slow rock plus sob shudders */
+  const dusk = 0.45, rock = Math.sin(tl * 2.4) * 0.05, sob = Math.max(0, Math.sin(tl * 7.5)) ** 4 * (tl > 0.6 ? 1 : 0.6), shk = Math.sin(tl * 41) * 0.004 * sob;
+  const q = { hx: -0.01, hy: -0.115 - 0.006 * sob, lean: 0.62 + rock + 0.04 * sob, fFx: -0.025, fBx: 0.02, fFy: 0.152, fBy: 0.152, angF: -3.1, angB: -3.1, hFx: 0, hFy: -0.3, hBx: 0, hBy: -0.3, tilt: 0.9 + rock * 1.5 + 0.08 * sob };
+  const K = fFig('kirito13', 1520, 905, q, { mir: true, pose: { yaw: 0.25, faceFn: sfPain(0), armFOver: true, armBOver: true, handFx: palmFx } });
+  const hc = rigHead(K.pose), fd = P(Math.cos(q.tilt * 0.8), Math.sin(q.tilt * 0.8));
+  K.pose.handF = P(hc.x + fd.x * 0.045 + shk, hc.y + fd.y * 0.045 + 0.01); K.pose.handB = P(hc.x + fd.x * 0.075 + shk, hc.y + fd.y * 0.075 - 0.02);
   K.after = chainAfter(earbuds(K, { out: 1, sw: 0.05 + Math.sin(tl * 2.2) * 0.04 }), powderOn(K, 1, 9));
   K.hit = true; K.noBalance = true;
   // the friends: running, far, out past the bleachers (+x), getting away

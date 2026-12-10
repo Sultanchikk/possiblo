@@ -448,21 +448,21 @@ function sgRingBG(T, o = {}) { gymInBG(g, T, Object.assign({ mood: 'day' }, o));
 function sgOldWatch(lt) { return [0, 1, 2, 3].map(k => { const F = sgFig(OLD[k], 1000 - k * 120, -260 + k * 40, { hy: -0.45, lean: 0.06, fFx: -0.05, fBx: 0.06, hFx: 0.12 + k * 0.02, hFy: -0.6, hBx: 0.18, hBy: -0.62, tilt: -0.06 }, { emo: 'sgLook', yaw: 0.3, gaze: [0.6, -0.3] }); F.blur = 6; return F; }); }
 
 // s016a: an old man takes the broom over the rope and slaps the huge old gloves shut; Kirito turns to Dex with a clumsy guard
+const SG16A = { cam: 900, kx: 1250, ox: 1050, z: 300 };   // along the left side ropes, deeper than the corner post (the post stays out from between them)
 SHOT.c02_s016a = (tl, sh, T) => {
   gymInLight({ mood: 'day' });
-  camTo({ x: 1180, y: 600, z: 1.95 + tl * 0.05 });
+  camTo({ x: SG16A.cam + 60, y: 610, z: 2.25 + tl * 0.05 });
   const turn = tl >= 0.3, rise = ss(seg(tl, 0.32, 0.55));
   const qk = turn ? mixQ({ hx: 0, hy: -0.44, lean: 0.04, fFx: -0.12, fBx: 0.1, hFx: 0.1, hFy: -0.56, hBx: 0.16, hBy: -0.58, tilt: 0.02 }, KG, rise)
                   : { hx: 0, hy: -0.44, lean: 0.12, fFx: -0.1, fBx: 0.12, hFx: 0.3, hFy: -0.62, hBx: 0.34, hBy: -0.64, tilt: 0.12 };
-  const K = sgFig('kirito13', 1205, 150, qk, { mir: !turn, yaw: 0.4, emo: turn ? 'sgScared' : 'sgLook', gaze: turn ? [0.8, 0] : [0.6, 0.4], pose: KPOSE }, true);
+  const K = sgFig('kirito13', SG16A.kx, SG16A.z, qk, { mir: !turn, yaw: 0.4, emo: turn ? 'sgScared' : 'sgLook', gaze: turn ? [0.8, 0] : [0.6, 0.4], pose: KPOSE }, true);
   // the old man (bald, white beard) outside the ropes: one hand on the glove's strap, the other carries the broom away
-  const gW = figWorld(K, realHand(K.pose, 'handB')), O2 = sgFig('old2', 1000, 150, {}, {});
+  const gW = figWorld(K, realHand(K.pose, 'handB')), O2 = sgFig('old2', SG16A.ox, SG16A.z, {}, {});
   const tgt = turn ? P(0.24, -0.62) : add(sgLocal(O2, gW), P(-0.04, 0.02)), pat = !turn && tl > 0.12 ? Math.abs(Math.sin((tl - 0.12) * 26)) * 0.03 : 0;
   const bro = ss(seg(tl, 0, 0.35));
-  const qo = { hy: -0.45, lean: 0.14, fFx: -0.08, fBx: 0.1, hBx: tgt.x, hBy: tgt.y - pat, hFx: lerp(0.2, -0.02, bro), hFy: lerp(-0.64, -0.56, bro), tilt: 0.05 };
-  const O = sgFig('old2', 1000, 150, qo, { emo: 'joy', yaw: 0.35, gaze: [0.5, -0.3], armFOver: true, armBOver: true });
-  O.after = c => { const h = figWorld(O, realHand(O.pose, 'handF')), ang = lerp(-1.25, -1.75, bro), L = 1.05 * O.s * 0.82;   // the broom, held near its middle, swinging out of the ring
-    const a = P(h.x + Math.cos(ang) * L * 0.45, h.y + Math.sin(ang) * L * 0.45), b = P(h.x - Math.cos(ang) * L * 0.55, h.y - Math.sin(ang) * L * 0.55); broomAt(c, a, h, (L * 0.55 + 0.18 * O.s) / O.s, O.s); };
+  const qo = { hy: -0.45, lean: 0.14, fFx: -0.08, fBx: 0.1, hBx: tgt.x, hBy: tgt.y - pat, hFx: 0.0, hFy: -0.5, tilt: 0.05 };   // broom tucked under the near arm, the free (far) hand holds the glove's strap out over the top rope
+  const O = sgFig('old2', SG16A.ox, SG16A.z, qo, { emo: 'joy', yaw: 0.35, gaze: [0.5, -0.3], armFOver: true, armBOver: true });
+  O.after = c => { const h = figWorld(O, realHand(O.pose, 'handF')), pit = figWorld(O, P(0.08, -0.68)); broomAt(c, pit, h, 0.95, O.s * 0.82); };   // shaft under the armpit, head down behind him
   if (reg('s016a', [['kirito13', K], ['old2', O]], { noClash: true, snap: tl > 0.28 && tl < 0.36 })) return;
   sgRingBG(T); drawFigs(g, [O, K], T); gymInFG(g, T, { mood: 'day', fgProps: false });
   if (tl < 0.2) { const p = W2S(gW); pulseRing(g, p.x, p.y, tl, 16, 110, '255,240,220', 2, 0.25); }
