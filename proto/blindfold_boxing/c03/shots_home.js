@@ -75,9 +75,9 @@ SHOT.c03_s018 = (tl, sh, T) => {
   const K0 = hmLying(tl, { face, yaw: lerp(0.32, 0.12, flinch), q: { tilt: 0.04 - 0.34 * flinch + Math.sin(tl * 2.1) * 0.006, lean: 0.3 - 0.06 * curl } });
   // the hand follows the quilt edge (local y from the edge's world x), capped within reach
   const eL = hmLocal(K0, homePlace, edgeX, HM_BED.z, HM_BED.hipY - 40), hy = Math.max(-0.98, eL.x - 0.45);   // rotated rig: world x -> local y
-  const K = hmLying(tl, { face, yaw: lerp(0.32, 0.12, flinch), q: { tilt: 0.04 - 0.34 * flinch + Math.sin(tl * 2.1) * 0.006, lean: 0.3 - 0.06 * curl, hFx: lerp(Math.min(0.13 + 0.03 * ant * (1 - pull), rigHead(K0.pose).x + 0.02 + 0.4 * clamp((hy + 0.7) / 0.3, 0, 1)), 0.17, hmSmooth(tl, 1.32, 1.55)), hFy: lerp(hy, -0.6, hmSmooth(tl, 1.12, 1.4)), fFx: 0.02 - 0.03 * curl, fBx: -0.03 - 0.02 * curl } });
+  const K = hmLying(tl, { face, yaw: lerp(0.32, 0.12, flinch), q: { tilt: 0.04 - 0.34 * flinch + Math.sin(tl * 2.1) * 0.006, lean: 0.3 - 0.06 * curl, hFx: lerp(Math.min(0.13 + 0.03 * ant * (1 - pull), rigHead(K0.pose).x + 0.02 + 0.4 * clamp((hy + 0.7) / 0.3, 0, 1)), 0.06, hmSmooth(tl, 1.32, 1.55)), hFy: lerp(hy, -0.6, hmSmooth(tl, 1.12, 1.4)), fFx: 0.02 - 0.03 * curl, fBx: -0.03 - 0.02 * curl } });
   const head = homePlace(HM_BED.hipX - 330, HM_BED.z, HM_BED.hipY - 64);
-  const qo = { door: on, edge: edgeX, head: pull, headAt: { x: HM_BED.hipX - 330, y: HM_BED.hipY - 70 }, top: 588, toe: 12 + 4 * curl, toeX: B.x1 - 150, shoulder: 30 * pull, shoulderX: HM_BED.hipX - 250, hip: HM_BED.hipX + 10, chest: HM_BED.hipX - 150, knee: HM_BED.hipX + 200 - 30 * curl, x1: B.x1 + 6 };
+  const qo = { door: on, edge: edgeX, head: pull, headAt: { x: HM_BED.hipX - 330, y: HM_BED.hipY - 70 }, top: 588, toe: 12 + 4 * curl, toeX: B.x1 - 150, shoulder: 44 * pull, shoulderX: HM_BED.hipX - 270, hip: HM_BED.hipX + 10, chest: HM_BED.hipX - 150, knee: HM_BED.hipX + 200 - 30 * curl, x1: B.x1 + 6 };
   K.after = c => { homeQuilt(c, T, qo);
     if (pull < 0.97) { const h = figWorld(K, realHand(K.pose, 'handF')); const hp = hmRotWorld(K, h); c.setTransform(1, 0, 0, 1, 0, 0); const sc = worldToScreen(hp.x, hp.y, K.par), k = K.s * CAM.z * K.par / 400;   // fingers curled over the quilt edge
       c.fillStyle = '#16141c'; c.strokeStyle = C.line; c.lineWidth = 3 * k; for (let i = 0; i < 4; i++) { c.beginPath(); c.ellipse(sc.x - 8 * k + i * 7 * k, sc.y - 4 * k + Math.abs(i - 1.5) * 2 * k, 5 * k, 8 * k, 0.2, 0, 7); c.fill(); c.stroke(); } } };
@@ -120,10 +120,10 @@ function hm21Bed(lt, T) {   // he sits on the bed edge; timelapse: the door ligh
   const K = hmKid(p.x, p.y, SA * p.k, q, { yaw: 0.28, face: 'hmSad', armFOver: true, armBOver: false }); K.par = p.par; K.noFoot = true; K.shadow = false;
   // ghosts (timelapse): lying curled, standing at the window, sitting on the floor against the bed
   const ghosts = [];
-  const gA = homeSm(0.05, 0.2, u) * (1 - homeSm(0.35, 0.5, u)), gB = homeSm(0.3, 0.45, u) * (1 - homeSm(0.62, 0.78, u)), gC = homeSm(0.58, 0.72, u) * (1 - homeSm(0.88, 1, u));
-  if (gA > 0.01) { const G = hmLying(lt + 1, { face: 'hmSad', q: { fFx: 0.16, fBx: 0.12, lean: 0.24, hFx: 0.14, hFy: -0.55 } }); G.alpha = 0.32 * gA; G.after = c => homeQuilt(c, T, { door: 1, edge: 760, top: 600, hip: 990, chest: 830, knee: 1150, breath: 0 }); ghosts.push(G); }
-  if (gB > 0.01) { const gp = homePlace(1180, 430), G = hmKid(gp.x, gp.y, SA * gp.k, { hx: 0, hy: -0.46, lean: 0.06, fFx: -0.06, fBx: 0.07, hFx: 0.22, hFy: -0.62, hBx: 0.1, hBy: -0.44, tilt: -0.05 }, { mir: true, yaw: 0.3, face: 'hmLevel', armFOver: true }); G.par = gp.par; G.alpha = 0.3 * gB; ghosts.push(G); }
-  if (gC > 0.01) { const gp = homePlace(1300, 120), G = hmKid(gp.x, gp.y, SA * gp.k, { hx: 0, hy: -0.13, lean: 0.12, fFx: 0.34, fFy: 0, fBx: 0.3, fBy: -0.08, hFx: 0.28, hFy: -0.2, hBx: 0.3, hBy: -0.22, tilt: 0.25 }, { yaw: 0.3, face: 'hmSad', armFOver: true }); G.par = gp.par; G.alpha = 0.3 * gC; G.noFoot = true; ghosts.push(G); }
+  const gA = homeSm(0.05, 0.2, u) * (1 - homeSm(0.35, 0.5, u)), gB = homeSm(0.3, 0.45, u) * (1 - homeSm(0.58, 0.68, u)), gC = homeSm(0.68, 0.8, u) * (1 - homeSm(0.88, 1, u));
+  if (gA > 0.01) { const G = hmLying(lt + 1, { face: 'hmSad', q: { fFx: 0.03, fBx: 0.0, lean: 0.24, hFx: 0.1, hFy: -0.55 } }); G.alpha = 0.32 * gA; G.after = c => homeQuilt(c, T, { door: 1, edge: 760, top: 600, hip: 990, chest: 830, knee: 1150, breath: 0 }); ghosts.push(G); }
+  if (gB > 0.01) { const gp = homePlace(1490, 420), G = hmKid(gp.x, gp.y, SA * gp.k, { hx: 0, hy: -0.46, lean: 0.04, fFx: -0.05, fBx: 0.06, hFx: 0.05, hFy: -0.42, hBx: -0.02, hBy: -0.42, tilt: -0.12 }, { mir: true, yaw: 0.3, face: 'hmLevel', armFOver: true }); G.par = gp.par; G.alpha = 0.3 * gB; ghosts.push(G); }
+  if (gC > 0.01) { const gp = homePlace(1420, 140), G = hmKid(gp.x, gp.y, SA * gp.k, { hx: 0, hy: -0.13, lean: 0.12, fFx: 0.34, fFy: 0, fBx: 0.3, fBy: -0.08, hFx: 0.28, hFy: -0.2, hBx: 0.3, hBy: -0.22, tilt: 0.25 }, { yaw: 0.3, face: 'hmSad', armFOver: true }); G.par = gp.par; G.alpha = 0.3 * gC; G.noFoot = true; ghosts.push(G); }
   camTo({ x: 1130, y: 560, z: lerp(1.42, 1.5, u) });
   if (reg('s021', [['kirito', K]], { noBalance: true, noClash: true })) return;
   const o = { door: doorBlink, dust01: homeSm(0.1, 0.95, u), carPh: 3.5 };
@@ -166,7 +166,7 @@ function hm22Plates(lt, T) {   // outside his closed door: Nana's hands set a pl
   if (down < 1) { const c = homeRScr(R, px, hy, pz), k = c.k; homeRRot(g); g.save(); g.translate(0, 0); g.restore(); hmPlateAir(g, px, hy, pz, 0); }
   else hmPlate(g, px, pz, 0, 1, 0, T);
   // plate 2 (soup): set down in the timelapse by ghost hands, steaming
-  const p2 = seg(lt, 1.28, 1.55); if (p2 > 0) { const y2 = lerp(700, 897, EASE.out(p2)); if (p2 < 1) hmPlateAir(g, 1080, y2, 250, 1, 0.55); else hmPlate(g, 1080, 250, 1, 1, 1, T); }
+  const p2 = seg(lt, 1.28, 1.55); if (p2 > 0) hmPlate(g, 1080, 250, 1, EASE.out(p2), p2, T);   // timelapse: it is simply there (no hands)
   // Nana's hands (teal cardigan, no wrap yet): two hands at the plate rim from above-right; then one knocks low on the door
   // hands come down from above (Nana kneels out of frame): sleeves run up and out, fingertips grip the plate rim from each side
   const hs = 105 * homeRScr(R, px, 800, pz).k, lc = homeRScr(R, px - 104, hy - 4, pz), rc = homeRScr(R, px + 104, hy - 4, pz);
