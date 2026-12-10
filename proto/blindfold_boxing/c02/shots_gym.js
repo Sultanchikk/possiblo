@@ -120,7 +120,7 @@ const KIR_SWEEP = [830, 440];                                        // where Ki
 function sgNana(t, o = {}) { const p = o.at ? gymInPlace(o.at[0], o.at[1], false) : gymInPlace(GYM_IN.stool.x - 8, GYM_IN.stool.z, false), w = t * 4.2;   // o.at: standing at (x, z) instead of sitting   // o.front: seen from the front in the wides (facing the room)
   const q = { hy: -0.455, lean: 0.16, fFx: 0.05, fFy: -0.12, fBx: 0.1, fBy: -0.12, hFx: 0.2 + Math.cos(w) * 0.025, hFy: -0.6 + Math.sin(w) * 0.02, hBx: 0.25 - Math.cos(w) * 0.025, hBy: -0.6 - Math.sin(w) * 0.02, tilt: 0.16 };
   if (o.at) Object.assign(q, { hy: -0.445, lean: 0.07, fFx: -0.06, fFy: 0, fBx: 0.07, fBy: 0, tilt: 0.1 });
-  const N = nanaFig(p.x, p.y, SA * p.k, { back: !o.front, mir: !!o.front, q }); if (o.front) { N.pose.emo = 'sgEasy'; N.pose.gaze = [0.3, 0.6]; } N.par = p.par; N.pose.armFOver = true; N.pose.armBOver = true; N.after = sgWrapRoll(N, t, !!o.at); N.noBalance = true; return N; }
+  const N = nanaFig(p.x, p.y, SA * p.k, { back: false, mir: !!o.front, q }); if (o.front) { N.pose.emo = 'sgEasy'; N.pose.gaze = [0.3, 0.6]; } else { N.pose.emo = 'calm'; N.pose.gaze = [0.7, 0.6]; N.pose.yaw = 0.45; /* in profile, face on the wrap: from behind, her hair hid the face */ } N.par = p.par; N.pose.armFOver = true; N.pose.armBOver = true; N.after = sgWrapRoll(N, t, !!o.at); N.noBalance = true; return N; }
 
 // ---------------------------------------------------------------- s004 (merged s004..s006): Nana from behind | pan the four old men 1..4 | land on Kirito, 5
 SHOT.c02_s004 = (tl, sh, T) => {
