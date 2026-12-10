@@ -16,7 +16,8 @@ You are the writer, animator and director for the YouTube channel **Possiblo**. 
 
 ## Quality bar: always high (user, 2026-12-09: "пусть теперь они всегда будут делать в высоком качестве")
 Every shot of every film is made at the level of `proto/boxing/` (`look_test/59_boks_arena_real.mp4`), never lower, never "simplified for now":
-- **Engine:** the Canvas2D page engine in `proto/boxing/` (rig and faces in `scene.html`, Kirito's approved look `LOOK` = face `faceRubber` + star plaster `cheekStars`; build `build_box.py`, render `render.mjs`). New films and chunks are built on it; `engine3` is the old engine (its chunk-1 output was rejected by the user as "полный ужас").
+- **Engine (new, user 2026-12-10): the 3D cel engine `proto/web3d/`** (three.js page: real 3D sets and characters, cel shading, ink outlines, reflections, light shafts; read its `README.md`). Every new chunk and test is a scene file `proto/web3d/scenes/<name>.js` on the shared `core/engine.js`. The rules below (motion, light, sets, editing, QA) apply to it unchanged.
+- **Engine (previous):** the Canvas2D page engine in `proto/boxing/` (rig and faces in `scene.html`, Kirito's approved look `LOOK` = face `faceRubber` + star plaster `cheekStars`; build `build_box.py`, render `render.mjs`). It was the film engine until 2026-12-10 and stays the quality reference; `engine3` is the old engine (its chunk-1 output was rejected by the user as "полный ужас").
 - **Motion:** pose-to-pose, 2-frame strikes, holds, real contact and physics; every rule and the motion QA in `docs/MOTION_RULES.md`. Render nothing with QA errors.
 - **Light:** `light3d.js` on every character (light inside the outline, form light, back lights, contact occlusion, shadows, god rays).
 - **Sets:** at the reference's realism (`docs/MOTION_RULES.md` §7, example `arena2.js`): clutter list first, ≥ 5 parallax layers, live details, depth of field.
@@ -51,7 +52,7 @@ The repo is the only shared state between the Mac and the cloud: anything not pu
 | 8. Shot tables | `shot_table.py skeleton`, then a `BIBLE.md` with the set, character and verb names, then one designer agent per 2–3 chunks, then `shot_table.py lint` | `shots/cNN.yml` |
 | 8b. Timing | after the voices: `shot_table.py timing shots lines/timing.json`, then `shot_table.py merge shots`, then `timing` again. This sets the pace of the reference: about 180 spoken words per film minute, median shot 2.0 s, mean 2.8 s, 7 % of shots over 6 s. Check with `python3 tools/animatic.py film/<slug> <chunk>` | real `dur` and `audio` per shot; `animatic/cNN.mp4` |
 | 9. Build list | the NEW items from `shot_table.py lint`, compared with `engine3/library.yml` | new sets, characters and verbs in `engine3/scenes/lib/` |
-| 10. Animation | the skill **possiblo-animation-engine**; `node run.mjs <scene> <out> --frames a:b --gpu` | renders |
+| 10. Animation | `proto/web3d/` (see its `README.md`): one scene file per chunk `scenes/cNN.js`; stills `node render3d.mjs cNN --stills dir t…`, video `bash render_par.sh cNN out.mp4` | renders |
 | 11. Sound and assembly | `engine3/post/`, at −14 LUFS | chunk mp4s, then the film |
 
 When the engine learns a new verb, set or character, add it to `engine3/library.yml` in the same change.
@@ -70,6 +71,7 @@ When the engine learns a new verb, set or character, add it to `engine3/library.
 | `tools/` | `new_film.py`, `voice_gen.py` (ElevenLabs), `voice_check.py`, `animatic.py`, `share.sh` (video link for the phone), `lips.py` (mouth shapes from audio), `sheet.py` (contact sheet), `crop.py`, `voicecheck.py`, `smoke.sh` |
 | `docs/` | `HANDOFF` (state of things), `ANIMATION_STYLE` (motion rules), `STYLE` (look), `ENGINE` (API, gotchas), `WORKFLOW`, `AUDIO`, `ASSETS`, `TEAM` |
 | `sfx_library/` | CC0 and public-domain SFX by category; `MANIFEST.md` and `LICENSES.tsv` |
+| `proto/web3d/` | **current engine**: 3D cel engine. `core/engine.js` (shared, lead only), `scenes/*.js` (one per scene or chunk), `render3d.mjs`, `render_par.sh`, `README.md` (how to build a scene, gotchas) |
 | `proto/boxing/` | approved fight prototype (`look_test/56`): pose-to-pose keys, inserts, impact frames, motion QA `qa_box.mjs` |
 | `ref/`, `../ref2/` | reference videos and contact sheets |
 

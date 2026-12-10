@@ -12,7 +12,8 @@ The GitHub repo is the **only shared state**: anything not pushed is lost. Every
 |---|---|
 | `engine3/scenes/lib/<new asset>.js` | the build session that creates it |
 | `engine3/scenes/cNN_*.js`, `engine3/post/cNN_*.py` | chunk NN |
-| `engine3/core/`, existing shared `lib/` files, `docs/`, `CLAUDE.md`, `film/CURRENT.md` | lead only; others write requests to `docs/requests/<branch>.md` |
+| `proto/web3d/scenes/cNN.js` (one scene file per chunk), new scene files of a build session | that session |
+| `proto/web3d/core/engine.js`, `proto/web3d/render3d.mjs`, `engine3/core/`, existing shared `lib/` files, `docs/`, `CLAUDE.md`, `film/CURRENT.md` | lead only; others write requests to `docs/requests/<branch>.md` |
 | `engine3/library.yml` | everyone adds their own new items; lead resolves conflicts |
 
 Never change Kirito's look. Match sizes and scale to `film/<slug>/shots/BIBLE.md`.
