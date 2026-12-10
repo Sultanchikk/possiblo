@@ -23,7 +23,17 @@ for s in S:
             if 0 <= i < len(x): seg = x[i:i + 533]; env[f] = max(env[f], float(np.sqrt(np.mean(seg ** 2)) if len(seg) else 0))
 for sid in LIPS:
     for k, v in LIPS[sid].items(): m = max(v) or 1; LIPS[sid][k] = [round(min(1, x / m * 1.3), 3) for x in v]
-js = ''.join(open(f'{LIB}/{f}').read() + '\n' for f in ['rig.js', 'cast.js', 'light3d.js', 'arena.js', 'fx.js', 'sonar.js', 'cast_town.js'])
+MC_JS = r'''
+// mocap clips of this chapter (mocap/*.json): mcPose(name, t) -> our rig pose (retarget), t in seconds of the clip
+const MC = (() => { const o = {}; for (const [k, M] of Object.entries(window.MOCAP)) o[k] = { F: M.frames, sides: mocapSides(M.frames), k: mocapScale(M.frames) }; return o; })();
+function mcFrame(c, t) { const F = MC[c].F, x = Math.max(0, Math.min(F.length - 1.001, t * 30)), i = Math.floor(x), u = x - i, a = F[i], b = F[i + 1], o = {};
+  for (const key in a) o[key] = Array.isArray(a[key]) ? [a[key][0] + (b[key][0] - a[key][0]) * u, a[key][1] + (b[key][1] - a[key][1]) * u] : a[key] + (b[key] - a[key]) * u; return o; }
+function mcPose(c, t, opt) { return retarget(mcFrame(c, t), MC[c].sides, MC[c].k, opt); }
+const mcLen = c => MC[c].F.length / 30;
+'''
+js = ''.join(open(f'{LIB}/{f}').read() + '\n' for f in ['rig.js', 'cast.js', 'light3d.js', 'arena.js', 'fx.js', 'sonar.js', 'cast_town.js', 'retarget.js'])
+MC = {os.path.basename(f)[:-5]: json.load(open(f)) for f in sorted(__import__('glob').glob(f'{D}/mocap/*.json'))}
+js += f'window.MOCAP = {json.dumps(MC)};\n' + MC_JS
 js += f'const SHOTS = {json.dumps(S)};\nconst LIPS = {json.dumps(LIPS)};\nwindow.DUR = {t:.6f};\n'
 js += ''.join(open(f'{D}/{f}').read() + '\n' for f in cfg['files'])
 html = ('<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c"></canvas><script>\n'
