@@ -26,7 +26,8 @@ The script and voice half is finished. Chunk 1 was built in `engine3` (`engine3/
 1. (done for c01) Rebuild chunk 1 on `proto/boxing/`: one page per chunk (`proto/<slug>/cNN/`), sets from the shot table at the realism of `arena2.js`, cast from `BIBLE.md` (Dex = `DEX_PAL`, others as palettes + accessories), timed to `lines/timing.json`, cut to `shots/c01.yml`. Motion QA clean, full-size frames checked, render in parallel parts (`nproc`), mix (voice, SFX, music, ducking, −14 LUFS), share a link (`tools/share.sh`), wait for the user's notes.
 2. Chunks 2–13 the same way, reusing every set, character and move already built (put shared code in `proto/lib/`).
 3. Assemble the film.
-The fact device is still open (`docs/FACT_DEVICE.md`): ask the user before the first fact shot.
+**Signature device of this film (user choice 2026-12-10): the sonar** (`docs/INNER_VIEW.md`): every time Kirito reads a punch, the world goes black and purple sound rings reveal it; it grows from blurry and short (early chunks, he still gets hit) to sharp and arena-wide (finale). Plan the sonar beats and their growth in the shot tables before animating. **Explanations of reflexes and the brain: the control room in Kirito's head.** Blueprint, thermal and paper flap only once or twice each.
+The number-stamp variant for facts is still open (`docs/FACT_DEVICE.md`): ask the user before the first fact shot.
 
 ## Past films
 | Title | Where | State |

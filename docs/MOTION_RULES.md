@@ -16,17 +16,32 @@ Learned on the boxing test (`proto/boxing/`, `look_test/54` → `56`). The user 
 | A punch at head height drawn with the near arm crosses the puncher's own face ("бьёт сам себя") | **Know the rig's shoulders.** In our 3/4 rig the near arm's shoulder sits *behind* the neck and the far arm's shoulder *in front* of it. Forward punches at head height use the arm whose shoulder is in front; the other arm stays in guard at the chin. Pulled-back wind-ups use the arm whose shoulder is behind. Never let an arm cross its own face unless the move really does that |
 | After the hit the head spun on its own centre like a ball on a stick ("крипово") | **Heads turn on the neck**, never about their centre (`headTilt` now pivots at the top of the neck). A hit moves the whole chain: chin up, head back, torso arches, knees soften, arms go limp; the face shows pain (squeezed eyes with creases, mouth open and dragged down). `> <` eyes and an open D-shaped mouth read as laughing: never use them for pain |
 | Glove insert, face close-up, then back to the wide shot | Inserts are allowed; they must show the same moment (continuity of pose and direction). |
+| An automatic fix (lowering the hips so the legs reach) also moved the hand-keyed gloves: the hook landed on the opponent's head, the uppercut stopped short (caught by the frame critic) | Automatic body fixes never move animator targets: `fitLegs(pose, 0.97, false)` for hand keys. After any engine-wide change, compare key frames with the last approved video before showing. |
 
 ## 2. Automatic motion QA (mandatory before every render)
 `node proto/boxing/qa_box.mjs` walks every frame and prints `NO PROBLEMS FOUND` or the frames to fix:
 - `HIDDEN_HAND`: a glove inside its own head disc while that arm is drawn under the head;
 - `OVERREACH`: a hand target > 1.25 × arm length from its shoulder;
 - `FOOT_SLIDE`: a planted foot moves > 4 px in one frame outside a snap;
-- `HEAD_CLASH`: two heads overlap > 15 % of a radius when nobody is being hit.
+- `HEAD_CLASH`: two heads overlap > 15 % of a radius when nobody is being hit;
+- `OFF_BALANCE`: the centre of mass (hips 50 %, chest 30 %, head 10 %, hands 10 %) is outside the feet (+ 6 %) for more than 4 frames while both feet are planted and nobody is hit;
+- `LEG_STRETCH`: a foot is further from its hip joint than the leg is long (a locked or detached leg). `fitLegs()` in `proto/lib/retarget.js` lowers the hips automatically; `toPose` already calls it;
+- `FACING`: the fighters stop facing each other before the knockout;
+- `NO_REACTION`: the hit does not move the victim's head within 3 frames.
 
-Every new scene with fighting or contact gets the same four checks (copy the walker, point it at your pose functions). When the user flags a new kind of blunder, **add a check for it here and in the QA script in the same change**, so it can never come back. Never render a video with QA errors.
+Every new scene with fighting or contact gets the same checks (copy the walker, point it at your pose functions). When the user flags a new kind of blunder, **add a check for it here and in the QA script in the same change**, so it can never come back. Never render a video with QA errors.
 
 Then look at frames yourself: one full-size frame at every key and every snap, and a 3 fps contact strip of the whole clip.
+
+Then run the **frame critic** (`docs/CRITIC.md`): a fresh subagent with no context looks at the full-size frames and answers "would a living person or a good cartoon character do this?". Fix what it finds before the user sees anything; every new kind of mistake goes into §1 and, if measurable, into the QA.
+
+## 2b. Real human motion from motion capture (`proto/lib/mocap.mjs`, `proto/lib/retarget.js`)
+Do not invent idle bounces, guards, steps and jabs: take them from real people. `assets3d/mocap_cmu/` holds CMU motion capture (free for any use): 13_17, 13_18, 14_01, 14_02, 14_03 = boxing (guard, footwork, jabs, crosses, hooks, ducks).
+- `node proto/lib/mocap.mjs <file.bvh> <out.json>` → 2D profile joints at 30 fps (height 1, floor 0, facing +x).
+- `retarget(frame, mocapSides(frames), mocapScale(frames))` → our rig's pose (`hip, lean, footF/B, handF/B, headTilt`); limb ANGLES come from the person, lengths from our rig; legs are fitted automatically.
+- Cut the seconds you need into a small JSON next to the scene (`proto/boxing/mocap/*.json`), drive the body with `mcPose(clip, t)` and **blend into hand keys** (`mixPose`) for the cartoon beats: the anticipation, the 2-frame strike, the hold and the impact stay hand-keyed and exaggerated. Example: `proto/boxing/mocap_drive.js` (Dex's bounce and double jab, Kirito's live guard at 45 %).
+- Mocap that touches the other fighter must make contact: a blocked jab pushes the glove it hits (`blockContact`).
+- To find moves in a take: detect punches as peaks of wrist reach, ducks as dips of the head; then look at a strip of the mocap skeleton next to our rig before using it.
 
 ## 3. "Alive" (по живому)
 - **Pose to pose, never a slide.** Long, slow anticipation with drift (1–1.5 s), the strike itself in **2 frames**, then a **hold** of 1–1.5 s. During the hold only secondary things move: dust, debris, cloth tails, the crowd, things thrown from the stands, the camera drift.
@@ -49,7 +64,7 @@ Then look at frames yourself: one full-size frame at every key and every snap, a
 | **Static camera** | each shot one framing with a slight drift; no shaky cam except the 0.3 s after impact | always |
 
 ## 5. Our fact device
-See `docs/FACT_DEVICE.md` (the user chooses the variant; until then use chalk lines from `engine3/EDIT_STYLE.md`).
+Inner views (what happens inside a character): `docs/INNER_VIEW.md` (chosen: sense view as the signature + control room for explanations). Number stamps for facts: `docs/FACT_DEVICE.md` (variant still open).
 
 ## 6. Light "like 3D" (`proto/boxing/light3d.js`, `look_test/58_boks_svet3d.mp4`)
 Flat characters get 3D-looking light from their own silhouette. Every fighter is drawn into its own layer, then relit:

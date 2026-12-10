@@ -5,6 +5,11 @@
 //   FOOT_SLIDE   a planted foot (y=0) moves > 4 px in one frame outside a declared snap frame
 //   OVERREACH    a hand target is > 1.25 x arm length from the shoulder (the arm will look broken)
 //   HEAD_CLASH   the two heads overlap by > 15 % of a radius while nobody is being hit
+//   OFF_BALANCE  the centre of mass (hips 50 %, chest 30 %, head 10 %, hands 10 %) is outside the feet + 6 % for > 4 frames
+//                while both feet are planted and the body is not being hit or thrown
+//   LEG_STRETCH  a foot is further from the hip than the leg is long (the leg would detach or lock straight)
+//   FACING       the fighters stop facing each other (Kirito must be left of Dex while they fight)
+//   NO_REACTION  the hit does not move the victim's head within 3 frames
 import { createRequire } from 'module'; import path from 'path'; import { fileURLToPath } from 'url';
 const require = createRequire(import.meta.url);
 const { chromium } = (() => { for (const p of ['playwright', '../../engine3/node_modules/playwright', '/Users/sultan/Desktop/Possiblo 2.0/possiblo_engine/node_modules/playwright']) { try { return require(p); } catch (e) {} } throw new Error('playwright not found: run bash setup.sh'); })();
@@ -22,7 +27,8 @@ const res = await p.evaluate(() => {
       reachF: dist(shF, pose.handF) / (UA + FA), reachB: dist(shB, pose.handB) / (UA + FA),
       fF: w(pose.footF), fB: w(pose.footB), fFy: pose.footF.y, fBy: pose.footB.y, gl: GL * S };
   };
-  let prev = null;
+  let prev = null; const bal = {};
+  { const a0 = poseD(T_HIT - 0.04).headTilt, a3 = poseD(T_HIT + 0.1).headTilt; if (Math.abs(a3 - a0) < 0.2) out.push([T_HIT.toFixed(2), 'dex', 'NO_REACTION', '', `head tilt ${a0.toFixed(2)} -> ${a3.toFixed(2)} in 3 frames`]); }
   for (let f = 0; f < Math.round(window.DUR * FPS); f++) {
     const t = f / FPS, inserts = (t >= 3.0 && t < T_HOOK) || (t >= 5.0 && t < 5.55);
     if (inserts) { prev = null; continue; }
@@ -43,6 +49,17 @@ const res = await p.evaluate(() => {
           if (planted && !snap && mv > 4) out.push([t.toFixed(2), who, 'FOOT_SLIDE', k, mv.toFixed(1) + ' px/frame']); }
       }
     }
+    for (const [who, [pose]] of Object.entries(F)) {
+      if (who === 'dex' && (flying || t >= T_HIT - 0.05)) { bal[who] = 0; continue; }
+      const n = P(pose.hip.x + pose.lean * 0.29, pose.hip.y - 0.29);
+      const com = pose.hip.x * 0.5 + n.x * 0.3 + (n.x + 0.008) * 0.1 + (pose.handF.x + pose.handB.x) * 0.05;
+      const lo = Math.min(pose.footF.x, pose.footB.x) - 0.06, hi = Math.max(pose.footF.x, pose.footB.x) + 0.06;
+      const planted = pose.footF.y === 0 && pose.footB.y === 0, snapNear = [T_HOOK, T_HIT].some(x => Math.abs(t - x) < 0.1);
+      bal[who] = planted && !snapNear && (com < lo || com > hi) ? (bal[who] || 0) + 1 : 0;
+      if (bal[who] === 5) out.push([t.toFixed(2), who, 'OFF_BALANCE', '', `centre of mass ${com.toFixed(2)} outside feet ${lo.toFixed(2)}..${hi.toFixed(2)}`]);
+      for (const k of ['footF', 'footB']) { const hj = k === 'footF' ? P(pose.hip.x - 0.03, pose.hip.y) : P(pose.hip.x + 0.026, pose.hip.y - 0.004), d = dist(hj, P(pose[k].x, pose[k].y - 0.028)); if (d > (TH + SH) * 1.02) out.push([t.toFixed(2), who, 'LEG_STRETCH', k, `${d.toFixed(3)} > leg ${(TH + SH).toFixed(3)}`]); }
+    }
+    if (!flying && t < T_HIT && F.kirito[1].head.x > F.dex[1].head.x) out.push([t.toFixed(2), 'both', 'FACING', '', 'Kirito is right of Dex']);
     const hk = F.kirito[1], hd = F.dex[1], ov = (hk.r + hd.r - dist(hk.head, hd.head)) / hk.r;
     if (!flying && ov > 0.15 && Math.abs(t - T_HIT) > 0.1) out.push([t.toFixed(2), 'both', 'HEAD_CLASH', '', `heads overlap ${(ov * 100) | 0}% of r`]);
     prev = { kirito: hk, dex: flying ? null : hd };

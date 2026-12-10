@@ -15,5 +15,5 @@ r("  const hc = P(n.x + 0.008 + (p.headDx ?? 0), n.y - R - 0.072 + (p.headDy ?? 
   "  const hc0 = P(n.x + 0.008 + (p.headDx ?? 0), n.y - R - 0.072 + (p.headDy ?? 0)), _ta = p.headTilt ?? 0, _pv = P(n.x, n.y - 0.03);\n  const hc = P(_pv.x + (hc0.x - _pv.x) * Math.cos(_ta) - (hc0.y - _pv.y) * Math.sin(_ta), _pv.y + (hc0.x - _pv.x) * Math.sin(_ta) + (hc0.y - _pv.y) * Math.cos(_ta));")
 i = s.index("window.renderFrame = function (t) {")
 j = s.index("document.fonts.load")
-s = s[:i] + open('box.js').read() + '\n' + open('light3d.js').read() + '\n' + open('arena2.js').read() + "\nwindow.renderFrame = function (t) {\n  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.filter = 'none'; g.globalCompositeOperation = 'source-over';\n  boxFrame(t);\n};\n" + s[j:]
+s = s[:i] + open('box.js').read() + '\n' + open('light3d.js').read() + '\n' + open('arena2.js').read() + '\n' + open('../lib/retarget.js').read() + '\nwindow.MOCAP = ' + __import__('json').dumps({k: __import__('json').load(open(f'mocap/{k}.json')) for k in ['dex_jabs', 'kirito_guard']}) + ';\n' + open('mocap_drive.js').read() + "\nwindow.renderFrame = function (t) {\n  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.filter = 'none'; g.globalCompositeOperation = 'source-over';\n  boxFrame(t);\n};\n" + s[j:]
 open('box.html', 'w').write(s)
