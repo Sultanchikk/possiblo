@@ -1,3 +1,4 @@
+window.NOHALO = true;
 // =================== gym_city: a big bright modern gym across town (c07, c09) ===================
 // Clutter list (a modern commercial boxing gym in a converted warehouse):
 //  room: ~22 m deep, 6 m high, white-painted brick walls, black steel roof trusses, long LED tube fixtures in rows (cold white),
@@ -25,7 +26,7 @@ function cityBuildWall() {
     x.fillStyle = 'rgba(40,46,60,.25)'; for (let k = 0; k < 9; k++) x.fillRect(-640 + k * 210, 560 + (k % 3) * 20, 34, 280);   // reflected people, soft
     x.strokeStyle = '#2a2e36'; x.lineWidth = 8; x.strokeRect(-700, 360, 1900, 500); for (let k = 1; k < 5; k++) { x.lineWidth = 3; x.beginPath(); x.moveTo(-700 + k * 380, 360); x.lineTo(-700 + k * 380, 860); x.stroke(); }
     // painted logo + banner
-    x.font = '900 120px "Inter Display", Inter, sans-serif'; x.fillStyle = '#16181e'; x.fillText('CITY BOXING', 1500, 250); x.fillStyle = '#d8283a'; x.fillRect(1500, 270, 760, 14);
+    x.font = '800 120px Inter, sans-serif'; x.fillStyle = '#16181e'; x.fillText('CITY  GYM', 1500, 250); x.fillStyle = '#d8283a'; x.fillRect(1500, 270, 760, 14);
     x.font = '700 34px Inter, sans-serif'; x.fillStyle = '#5a5e68'; x.fillText('TRAIN HARD · STAY HUMBLE', 1510, 330);
     // digital timer, TV, glove rack, fountain, kettlebells, plyo boxes
     x.fillStyle = '#121418'; x.fillRect(2500, 120, 260, 110); x.fillStyle = '#ff3030'; x.font = '700 70px "JetBrains Mono", monospace'; x.fillText('2:41', 2525, 200);
@@ -57,8 +58,8 @@ function cityBG(ctx, t, o = {}) {
   camSet(ctx, sW); ctx.save(); ctx.translate(960 * (1 - sW), GYM_IN.Ey * (1 - sW)); ctx.scale(sW, sW); putLayer(ctx, CITY.wall); ctx.restore();
   gymInRot(ctx);
   for (let z = 0; z <= zW; z += 300) { const a = gymInScr(CITY.xL, CITY.CEIL + 40, z), b = gymInScr(CITY.xR, CITY.CEIL + 40, z); ctx.lineWidth = 14 * a.k; ctx.strokeStyle = '#121318'; line2(ctx, a.x, a.y, b.x, b.y); ctx.lineWidth = 3 * a.k; ctx.strokeStyle = 'rgba(255,255,255,.18)'; line2(ctx, a.x, a.y - 5 * a.k, b.x, b.y - 5 * a.k); }
-  { const a = gymInScr(300, CITY.CEIL + 110, -150), b = gymInScr(300, CITY.CEIL + 110, zW); ctx.lineWidth = 70 * a.k; ctx.strokeStyle = '#9aa0aa'; line2(ctx, a.x, a.y, b.x, b.y); ctx.lineWidth = 20 * a.k; ctx.strokeStyle = 'rgba(255,255,255,.35)'; line2(ctx, a.x, a.y - 18 * a.k, b.x, b.y - 18 * b.k); }   // spiral duct
-  for (const x of [-700, 600, 1900]) for (let z = 0; z <= zW; z += 300) { const a = gymInScr(x - 160, CITY.CEIL + 160, z), b = gymInScr(x + 160, CITY.CEIL + 160, z); ctx.lineWidth = 10 * a.k; ctx.strokeStyle = '#f4f8ff'; line2(ctx, a.x, a.y, b.x, b.y);
+  // (spiral duct removed: at this camera height it read as a tilted slab)
+  for (const x of [-700, 600, 1900]) for (let z = 0; z <= zW; z += 300) { const a = gymInScr(x - 160, CITY.CEIL + 160, z), b = gymInScr(x + 160, CITY.CEIL + 160, z); ctx.lineWidth = 10 * a.k; ctx.strokeStyle = '#f4f8ff'; line2(ctx, a.x, a.y, b.x, b.y); if (window.NOHALO || z > 1000) continue;
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g2 = ctx.createRadialGradient((a.x + b.x) / 2, a.y, 0, (a.x + b.x) / 2, a.y, 160 * a.k); g2.addColorStop(0, 'rgba(230,240,255,.35)'); g2.addColorStop(1, 'rgba(230,240,255,0)'); ctx.fillStyle = g2; ctx.fillRect(a.x - 200 * a.k, a.y - 160 * a.k, (b.x - a.x) + 400 * a.k, 320 * a.k); ctx.restore(); }
   // heavy bags along the left (far to near), with chains and short shadows
   for (let k = 0; k < 5; k++) { const z = 1200 - k * 240, x = -900 + (k % 2) * 60, sw = Math.sin(t * 1.3 + k * 2) * 0.05 + (o.bagHit && k === 2 ? 0.2 * Math.sin(t * 6) * Math.exp(-((t % 2) * 2)) : 0);
@@ -68,11 +69,11 @@ function cityBG(ctx, t, o = {}) {
     ctx.save(); ctx.translate(bot.x, bot.y); ctx.rotate(-sw); ctx.fillStyle = grad(ctx, -55 * s, 0, 55 * s, 0, [[0, '#0c0c10'], [0.4, '#2e3038'], [1, '#08080a']]); ctx.beginPath(); ctx.roundRect(-55 * s, -260 * s, 110 * s, 290 * s, 30 * s); ctx.fill(); ctx.strokeStyle = '#000'; ctx.lineWidth = 3 * s; ctx.stroke();
     ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.fillRect(-35 * s, -250 * s, 12 * s, 270 * s); ctx.fillStyle = '#d8283a'; ctx.fillRect(-55 * s, -150 * s, 110 * s, 16 * s); ctx.restore(); }
   // the ring (high platform): back posts + ropes, canvas, apron
-  const R = CITY.ring, cy = 900 - R.RH;
+  gymInRot(ctx); const R = CITY.ring, cy = 900 - R.RH;
   cityQuad(ctx, [[R.x0 - 40, cy, R.z0 - 40], [R.x1 + 40, cy, R.z0 - 40], [R.x1 + 40, cy, R.z1 + 40], [R.x0 - 40, cy, R.z1 + 40]], '#2a58b8');
   cityQuad(ctx, [[R.x0 - 40, cy, R.z0 - 40], [R.x1 + 40, cy, R.z0 - 40], [R.x1 + 40, 900, R.z0 - 40], [R.x0 - 40, 900, R.z0 - 40]], '#121318');
   cityQuad(ctx, [[R.x0 - 40, cy, R.z0 - 40], [R.x0 - 40, cy, R.z1 + 40], [R.x0 - 40, 900, R.z1 + 40], [R.x0 - 40, 900, R.z0 - 40]], '#1a1c22');
-  { const a = gymInScr(R.x0, cy, R.z0), b = gymInScr(R.x1, cy, R.z0); ctx.font = `900 ${40 * a.k}px Inter, sans-serif`; ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.textAlign = 'center'; const m = gymInScr((R.x0 + R.x1) / 2, cy + 70, R.z0 - 40); ctx.fillText('CITY BOXING', m.x, m.y); }
+  { const a = gymInScr(R.x0, cy, R.z0), b = gymInScr(R.x1, cy, R.z0); ctx.font = `800 ${40 * a.k}px Inter, sans-serif`; ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.textAlign = 'center'; const m = gymInScr((R.x0 + R.x1) / 2, cy + 70, R.z0 - 40); ctx.fillText('CITY BOXING', m.x, m.y); }
   cityRingSide(ctx, 'back'); cityRingSide(ctx, 'left'); cityRingSide(ctx, 'right');
   // depth of field
   const bl = o.dof ?? (0.6 + Math.max(0, CAM.z - 1) * 4);
