@@ -23,11 +23,16 @@ function dexPose(k, o = {}) {
   const q = { ...DQ }, F = FIG_D();
   // glove centre: one inch (≈7 px at this scale) + glove radius in front of the nose at k=0; through to where the ear was at k=1
   const g0 = add(NOSE0(), P(0.046 * SD + 7, -2)), g1 = add(HEAD0(), P(10, -0.07 * SK)), kk = clamp(k, -0.6, 1);
-  const gw = kk < 0 ? add(g0, P(-kk * 0.45 * SD, -kk * 0.32 * SD)) : lerpP(g0, g1, eio(kk));
+  // k<0: an overhand right. Chamber: glove cocked beside his own ear, elbow up and back, shoulders turned away;
+  // it fires over the top in an arc (slightly above the straight line) and lands one inch from the nose at k=0.
+  const ch = figWorld(F, add(rigHead(toPose({ ...DQ, lean: DQ.lean - 0.13, hx: DQ.hx - 0.05 })), P(-0.14, 0.08)));
+  const gw = kk < 0 ? (() => { const u = 1 + kk / 0.6, l = lerpP(ch, g0, u); return add(l, P(0, -Math.sin(u * Math.PI) * 0.1 * SD)); })() : lerpP(g0, g1, eio(kk));
+  const wk = kk < 0 ? -kk / 0.6 : 0;   // 1 = fully chambered
+  q.lean -= 0.13 * wk; q.hx -= 0.05 * wk;
   const hl = figLocal(F, gw), sh = rigShoulder(toPose(q), 'handB'), d = dist(sh, hl), u = d > 0 ? P((hl.x - sh.x) / d, (hl.y - sh.y) / d) : P(1, 0);
   const hand = P(hl.x - u.x * 0.03, hl.y - u.y * 0.03);   // realHand() adds 0.03 along the arm: aim the wrist so the glove centre lands on gw
-  q.hBx = hand.x; q.hBy = hand.y; q.lean += 0.08 * eio(clamp(k, 0, 1)); q.hx += 0.04 * eio(clamp(k, 0, 1)); { const nx = q.hx + q.lean * 0.29; q.hFx = nx + 0.075; q.hFy = q.hy - 0.3; } q.tilt = -0.04 - 0.03 * clamp(k, 0, 1);
-  return toPose(q, Object.assign({ faceFn: faceRubber, yaw: 0.55, pitch: 0.12, gaze: [0.75, 0.3], gazeSeed: 2, emo: 'angry', acc: 'band', gloves: 'dex', noContact: true, armFOver: true, armBOver: false, sway: 0, headFx: dexNose(0) }, o));
+  q.hBx = hand.x; q.hBy = hand.y; q.lean += 0.08 * eio(clamp(k, 0, 1)); q.hx += 0.04 * eio(clamp(k, 0, 1)); { const nx = q.hx + q.lean * 0.29; q.hFx = nx + 0.075; q.hFy = q.hy - 0.3; } q.tilt = -0.04 - 0.03 * clamp(k, 0, 1) + 0.05 * wk;
+  return toPose(q, Object.assign({ faceFn: faceRubber, yaw: 0.55, pitch: 0.12, gaze: [0.75, 0.3], gazeSeed: 2, emo: 'angry', acc: 'band', gloves: 'dex', noContact: true, armFOver: true, armBOver: wk > 0.3 ? 'mid' : false, sway: 0, headFx: dexNose(0), armBendB: 1 }, o));
 }
 function dexJaw() { const hc = rigHead(toPose({ ...DQ, lean: DQ.lean + 0.08, hx: DQ.hx + 0.04 })); return add(figWorld(FIG_D(), P(hc.x + 0.06, hc.y + 0.13)), P(-6, 40)); }
 // Dex's nose: a thin white hook with a nostril that flares on the breath in

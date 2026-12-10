@@ -176,11 +176,11 @@ function nanaHand(ctx, x, y, s, ang, o = {}) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   if (o.fingersOnly) { nanaFingers(ctx, o); ctx.restore(); return; }
   // knit sleeve: tapered tube with a soft fold, ribbed cuff band at the wrist
-  const sleeve = c => { c.moveTo(-1.7, -0.42); c.quadraticCurveTo(-1.1, -0.4, -0.58, -0.32); c.quadraticCurveTo(-0.52, 0, -0.58, 0.32); c.quadraticCurveTo(-1.1, 0.42, -1.7, 0.45); c.closePath(); };
+  const SLL = o.sleeveLen || 1.7, sleeve = c => { c.moveTo(-SLL, -0.44 - (SLL - 1.7) * 0.03); c.quadraticCurveTo(-1.1, -0.4, -0.58, -0.32); c.quadraticCurveTo(-0.52, 0, -0.58, 0.32); c.quadraticCurveTo(-1.1, 0.42, -SLL, 0.47 + (SLL - 1.7) * 0.03); c.closePath(); };   // sleeveLen: run the arm out of frame
   const SL = o.sleeve || ['#4bb3ac', '#2f8a86', '#1c5856', '#3c9f99', '#1d5a58', 'rgba(8,46,46,.35)', 'rgba(210,255,245,.12)', 'rgba(6,36,36,.6)'];
   ctx.beginPath(); sleeve(ctx); ctx.fillStyle = grad(ctx, 0, -0.6, 0, 0.6, [[0, SL[0]], [0.45, SL[1]], [1, SL[2]]]); ctx.fill();
   ctx.save(); ctx.clip();
-  ctx.lineWidth = 0.022; for (let k = -6; k <= 6; k++) { ctx.strokeStyle = k % 2 ? SL[5] : SL[6]; ctx.beginPath(); ctx.moveTo(-1.9, k * 0.1); ctx.quadraticCurveTo(-1.2, k * 0.085 - 0.02, -0.6, k * 0.07); ctx.stroke(); }
+  ctx.lineWidth = 0.022; for (let k = -6; k <= 6; k++) { ctx.strokeStyle = k % 2 ? SL[5] : SL[6]; ctx.beginPath(); ctx.moveTo(-SLL - 0.2, k * 0.1); ctx.quadraticCurveTo(-1.2, k * 0.085 - 0.02, -0.6, k * 0.07); ctx.stroke(); }
   ctx.beginPath(); ctx.moveTo(-1.35, -0.5); ctx.quadraticCurveTo(-1.15, -0.1, -1.3, 0.5); ctx.lineWidth = 0.06; ctx.strokeStyle = 'rgba(8,40,40,.35)'; ctx.stroke();
   const cuff = grad(ctx, 0, -0.5, 0, 0.5, [[0, SL[3]], [1, SL[4]]]); ctx.fillStyle = cuff; ctx.fillRect(-0.8, -0.6, 0.3, 1.2);
   ctx.lineWidth = 0.02; ctx.strokeStyle = SL[7]; for (let k = 0; k < 7; k++) { const yy = -0.33 + k * 0.11; ctx.beginPath(); ctx.moveTo(-0.79, yy); ctx.lineTo(-0.56, yy * 0.95); ctx.stroke(); }

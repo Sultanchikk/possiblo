@@ -27,12 +27,12 @@ function kidHead(F, scale = 0.84) { return Object.assign({}, F, { s: F.s * scale
 // ---------------------------------------------------------------- the shots
 const SHOT = {};
 SHOT.c01_s001 = (tl, sh, T) => {   // ECU under the rope: the glove arrives at real speed and freezes one inch from the nose
-  frozenArena(); const live = tl < 0.36, k = live ? lerp(-0.6, 0, EASE.out(tl / 0.36)) : 0, st = live ? ST0 - 0.36 + tl : ST0;
+  frozenArena(); const live = tl < 0.36, KF = q => q < 0.14 ? -0.6 : lerp(-0.6, 0, EASE.out(clamp((q - 0.14) / 0.22, 0, 1))), k = live ? KF(tl) : 0, st = live ? ST0 - 0.36 + tl : ST0;
   if (live) ARENA.flashRate = 1;
-  camTo({ x: 872, y: 560, z: 3.25 + tl * 0.04 }); handheld(tl, live ? 3 : 0);
+  const wp = EASE.out(clamp((tl - 0.12) / 0.2, 0, 1)); camTo({ x: lerp(990, 872, wp), y: lerp(520, 560, wp), z: 3.25 + tl * 0.04 }); handheld(tl, live ? 3 : 0);   // open on the cocked arm, whip with the glove
   const S = tableau(k, { hair: live ? 0.2 + tl : 0.55, st: live ? tl : 0.4 }); if (reg('s001', [['kirito', S.K], ['dex', S.D]], { noClash: true })) return;
   stageBG(g, st, { motes: ST0 + tl * 0.08 }); drawFigs(g, [S.Rf, S.D, S.K], st);
-  if (live) { swoosh(g, arcPts(q => W2S(figWorld(FIG_D(), realHand(dexPose(lerp(-0.6, 0, EASE.out(q / 0.36))), 'handB'))), Math.max(0, tl - 0.12), tl), 0, '255,200,200', 0.2); streaks(g, tl, -1, 0.35, 11, 30); }
+  if (live) { swoosh(g, arcPts(q => W2S(figWorld(FIG_D(), realHand(dexPose(KF(q)), 'handB'))), Math.max(0, tl - 0.12), tl), 0, '255,200,200', 0.2); streaks(g, tl, -1, 0.35, 11, 30); }
   const c = W2S(P(900, 548)); sweatBeads(g, c.x, c.y, 260, 7, live ? (tl - 0.36) * 2.5 : 0, 0.95);
   frontRope(g, 120, 150, 16, '#d8283a', 60);
   finish(tl, T); if (tl >= 0.36 && tl < 0.46) flashWhite(g, 0.5 * (1 - (tl - 0.36) / 0.1));
@@ -299,7 +299,7 @@ SHOT.c01_s027 = (tl, sh, T) => {   // hands only: the coin trembles a hair; tilt
   camTo({ x: 250, y: 900, z: 2.2 }); stageBG(g, ST0, { blur: 8, dim: 0.35 });
   g.setTransform(1, 0, 0, 1, 0, 0); g.save(); g.translate(0, dy);
   const tr = Math.sin(tl * 37) * 0.012 + Math.sin(tl * 23) * 0.008;
-  nanaHand(g, 900, 430, 260, -1.05 + tr, { pinch: true, coinAt: true, t: tl });
+  nanaHand(g, 900, 430, 260, -1.05 + tr, { pinch: true, coinAt: true, t: tl, sleeveLen: 4 });
   g.save(); g.globalCompositeOperation = 'lighter'; const cx = 900 + Math.cos(-1.05 + tr) * 0.9 * 260 + Math.sin(-1.05 + tr) * 0.62 * 260, cy = 430 + Math.sin(-1.05 + tr) * 0.9 * 260 - Math.cos(-1.05 + tr) * 0.62 * 260;
   star4(g, cx - 10, cy - 12, 30 + 10 * Math.sin(tl * 9), 'rgba(255,250,225,.85)'); g.restore();
   steelSteps(g, 700, 1560, 300, 2, tl);
@@ -325,7 +325,7 @@ SHOT.c01_s029 = (tl, sh, T) => {   // behind her ear: the whisper ring fades out
 SHOT.c01_s030 = (tl, sh, T) => {   // crane up from canvas height; a ghost wrap draws across his shut eyes; the title
   frozenArena(); const u = eio(tl / 3.16), wipe = ss(seg(tl, 0.35, 1.0)), hairs = kiritoHairs(1, 1.8);
   const S = tableau(2, { hair: 1, st: 1.8, kir: { headFx: (ctx, R, t, o) => { hairs(ctx, R); if (wipe <= 0) return; ctx.save(); ctx.globalAlpha = 0.7; ctx.beginPath(); ctx.rect(-R * 1.3, -R * 2, R * 2.6 * wipe, R * 4); ctx.clip(); blindfold(ctx, R, t, o, 0.2); ctx.restore(); } } });
-  camTo({ x: lerp(930, 975, u), y: lerp(780, 570, u), z: lerp(1.4, 1.02, u) }); if (reg('s030', [['kirito', S.K], ['dex', S.D]], { noClash: true })) return;
+  camTo({ x: lerp(930, 975, u), y: lerp(780, 450, u), z: lerp(1.4, 1.02, u) }); if (reg('s030', [['kirito', S.K], ['dex', S.D]], { noClash: true })) return;
   stageBG(g, ST0, { motes: ST0 + tl * 0.08 }); drawFigs(g, [S.Rf, S.D, S.K], ST0);
   finish(tl, T); titleCard(g, ['WHAT IF YOU BOXED', 'BLINDFOLDED FOR 5 YEARS?'], seg(tl, 0.9, 2.2) * 1.0 + (tl > 0.9 ? 0.01 : 0), 270); letterbox();
 };

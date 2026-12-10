@@ -149,7 +149,7 @@ function hero(ctx, X, Y, S, p, t) {
   }
   // ---- arms ----
   function arm(sh, hand, back) {
-    const { j: el, e: wr } = ik(sh, hand, UA, FA, p.armBend ?? -1);
+    const { j: el, e: wr } = ik(sh, hand, UA, FA, (back ? p.armBendB : p.armBendF) ?? p.armBend ?? -1);
     const hc0 = back ? C.hoodSh : C.hood, DK = back ? DEPTH_FAR : DEPTH_NEAR;
     const a = c => { limb(c, sh, el, 0.03 * DK, 0.03 * DK, 0.027 * DK, 0.4); limb(c, el, wr, 0.027 * DK, 0.027 * DK, 0.024 * DK, 0.4); };
     part(ctx, a, o, hc0, C.hoodSh, C.hoodRim, 0.024, 0.009 * RK);
@@ -275,6 +275,7 @@ function hero(ctx, X, Y, S, p, t) {
   if (!p.armFOver) out.armF = arm(shF, p.handF, false);
   if (p.acc) accNeck(ctx, n, t, p.acc, o);
   if (p.neckFx) p.neckFx(ctx, n, t, o);
+  if (p.armBOver === 'mid') out.armB = arm(shB, p.handB, true);   // over the body, under the head (a fist cocked behind the ear)
 
   // ---- head ----
   const R = 0.135;
@@ -303,7 +304,7 @@ function hero(ctx, X, Y, S, p, t) {
   if (p.blindfold) blindfold(ctx, R, t, o);
   if (p.headFx) p.headFx(ctx, R, t, o);
   ctx.restore();
-  if (p.armBOver) out.armB = arm(shB, p.handB, true);
+  if (p.armBOver && p.armBOver !== 'mid') out.armB = arm(shB, p.handB, true);
   if (p.armFOver) out.armF = arm(shF, p.handF, false);
   out.head = P(X + hc.x * S, Y + hc.y * S); out.R = R * S; out.hcL = hc;
   ctx.restore();
