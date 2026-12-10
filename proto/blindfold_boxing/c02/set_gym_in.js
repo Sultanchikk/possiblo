@@ -49,7 +49,7 @@ const GYM_IN = {
   steps: { x0: 1010, x1: 1115, z0: 150, z1: 290 },
   win: [{ x0: -170, x1: 170, y0: 430, y1: 700 }, { x0: 860, x1: 1220, y0: 430, y1: 700 }],
   radio: { x: 930, y: 700 },
-  bulbs: [{ x: -430, y: 430, z: 520 }, { x: 300, y: 440, z: 260 }, { x: 860, y: 420, z: 60 }, { x: 1500, y: 400, z: 200 }, { x: 2050, y: 400, z: 200 }, { x: 560, y: 360, z: -330, fg: true }],
+  bulbs: [{ x: -430, y: 430, z: 520 }, { x: 300, y: 440, z: 260 }, { x: 860, y: 420, z: 60 }, { x: 1480, y: 330, z: 260 }, { x: 2080, y: 330, z: 260 }, { x: 560, y: 360, z: -330, fg: true }],
   M: {}, mood: null,
 };
 const GYMIN_MOOD = {
@@ -254,9 +254,12 @@ function gymPoster(x, x0, y0, w, h, seed, top, names, sub, bg, acc) {
   x.fillStyle = acc; x.fillRect(0, h * 0.18, w, h * 0.34);
   x.fillStyle = 'rgba(20,14,12,.85)'; [[0.3, 0.46], [0.7, 0.46]].forEach(([u, v], i) => { x.beginPath(); x.arc(w * u, h * v - 34, 15, 0, 7); x.fill(); x.fillRect(w * u - 12, h * v - 18, 24, 46);
     x.beginPath(); x.arc(w * u + (i ? -20 : 20), h * v - 18, 10, 0, 7); x.fill(); });
-  gymTextBlock(x, [top], w / 2, 26, ['bold 19px Helvetica'], '#2a1a12', 22);
-  gymTextBlock(x, names, w / 2, h * 0.62, ['bold 21px Impact, Helvetica', '15px Helvetica', 'bold 21px Impact, Helvetica'], '#1a1210', 22);
-  gymTextBlock(x, [sub], w / 2, h - 30, ['13px Helvetica'], '#3a2a20', 16);
+  const fit = (txt, px, wt, fam, maxW) => { let f = px; do { x.font = `${wt} ${f}px ${fam}`; if (x.measureText(txt).width <= maxW) break; f -= 0.5; } while (f > 6); return f; };
+  const line = (txt, cy, px, wt, fam, col) => { const f = fit(txt, px, wt, fam, w - 16); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = col; x.font = `${wt} ${f}px ${fam}`; x.fillText(txt, w / 2, cy); x.textBaseline = 'alphabetic'; };
+  line(top, h * 0.09, 19, 'bold', 'Helvetica', '#2a1a12');
+  const n0 = h * 0.58, n1 = h * 0.86, lh = (n1 - n0) / names.length;   // names block between the picture band and the footer
+  names.forEach((nm, i) => line(nm, n0 + lh * (i + 0.5), Math.min(i === 1 && names.length === 3 && nm.length < 4 ? 14 : 21, lh * 0.9), i === 1 && nm.length < 4 ? '' : 'bold', i === 1 && nm.length < 4 ? 'Helvetica' : 'Impact, Helvetica', '#1a1210'));
+  line(sub, h * 0.93, Math.min(13, h * 0.07), '', 'Helvetica', '#3a2a20');
   const fade = x.createLinearGradient(0, 0, w, h); fade.addColorStop(0, 'rgba(255,245,220,.35)'); fade.addColorStop(1, 'rgba(255,235,200,.15)'); x.fillStyle = fade; x.fillRect(0, 0, w, h);   // sun-bleached
   for (let i = 0; i < 40; i++) { x.fillStyle = `rgba(120,90,50,${r() * 0.12})`; x.beginPath(); x.arc(r() * w, r() * h, 2 + r() * 10, 0, 7); x.fill(); }
   x.strokeStyle = 'rgba(255,250,235,.4)'; x.lineWidth = 1; for (let i = 0; i < 4; i++) { x.beginPath(); x.moveTo(r() * w, 0); x.lineTo(r() * w, h); x.stroke(); }   // fold creases
@@ -373,7 +376,7 @@ function gymPaintBackWall(x) {
   // ---- posters, dusty photo, chalkboard, round timer
   gymPoster(x, 1250, 360, 170, 240, 11, 'HARBOR HALL', ['KID VARGO', 'vs', 'IRONSIDE PELL'], 'SAT  8 PM  10 ROUNDS', '#e8d8b0', '#b84a32');
   gymPoster(x, 1460, 330, 180, 260, 12, 'FRIDAY FIGHTS', ['LOTTIE CRANE', 'vs', 'MAE DORSEY'], 'CITY ARMORY  ADM 2', '#e0d6c0', '#3a5a8a');
-  gymPoster(x, 1800, 470, 120, 160, 13, 'GOLDEN GLOVES', ['NOVICE', 'OPEN', 'BOUTS'], 'SIGN UP INSIDE', '#efe2c0', '#c89a30');
+  gymPoster(x, 1790, 450, 150, 200, 13, 'GOLDEN GLOVES', ['NOVICE', 'OPEN BOUTS'], 'SIGN UP INSIDE', '#efe2c0', '#c89a30');
   x.save(); x.translate(1690, 420); x.rotate(0.02); x.fillStyle = 'rgba(15,8,5,.4)'; x.fillRect(4, 6, 80, 100);
   x.fillStyle = grad(x, 0, 0, 80, 100, [[0, '#4a3020'], [1, '#2a1a10']]); x.fillRect(0, 0, 80, 100); x.fillStyle = '#d8c8a8'; x.fillRect(8, 8, 64, 84);
   x.fillStyle = grad(x, 0, 12, 0, 88, [[0, '#a89070'], [1, '#6a5640']]); x.fillRect(12, 12, 56, 76);
@@ -565,18 +568,25 @@ function gymInBag(ctx, t, o = {}) {   // leather heavy bag on a chain: form shad
   ctx.beginPath(); ctx.moveTo(r - 4, top + 14); ctx.lineTo(r - 4, top + h - 20); ctx.lineWidth = 3; ctx.strokeStyle = gymRGBA([255, 210, 160], P.r, 0.55); ctx.stroke();   // rim from the bulb on the right
   ctx.beginPath(); ctx.ellipse(0, top + 2, r - 3, 6, 0, Math.PI, 0); ctx.strokeStyle = gymRGBA([255, 220, 180], P.u, 0.7); ctx.lineWidth = 2.5; ctx.stroke();
 }
-function gymInPost(ctx, x, z, pad, P, front) {   // steel post with a padded corner cover (form-shaded cylinder)
+function gymInPost(ctx, x, z, pad, P, front) {   // thin steel post; a short rectangular turnbuckle pad at each rope, the ropes run into them
   const R = GYM_IN.ring, cy = GYM_IN.FL - GYM_IN.RH; gymInAt(ctx, x, cy, z);
-  const cyl = (al, w, k = 1) => { const g = ctx.createLinearGradient(-w, 0, w, 0); g.addColorStop(0, gymRGB(al, P.l, 0.8 * k)); g.addColorStop(0.45, gymRGB(al, P.f, k)); g.addColorStop(0.8, gymRGB(al, P.r, 1.15 * k)); g.addColorStop(1, gymRGB(al, P.r, 0.55 * k)); return g; };
-  ctx.fillStyle = cyl([150, 150, 155], 13); ctx.fillRect(-13, -R.post, 26, R.post); ctx.strokeStyle = GL; ctx.lineWidth = 2.5; ctx.strokeRect(-13, -R.post, 26, R.post);
-  ctx.fillStyle = 'rgba(110,60,30,.45)'; ctx.fillRect(-12, -24, 24, 10);
-  const pt = -R.post + 8, ph = R.post - 50; ctx.beginPath(); ctx.roundRect(-24, pt, 48, ph, 14); ctx.fillStyle = cyl(pad, 24); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = GL; ctx.stroke();
-  ctx.fillStyle = grad(ctx, 0, pt, 0, pt + 30, [[0, gymRGBA([255, 230, 200], P.u, 0.35)], [1, 'rgba(0,0,0,0)']]); ctx.beginPath(); ctx.roundRect(-24, pt, 48, 30, 14); ctx.fill();
-  ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(255,255,255,.3)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.roundRect(-19, pt + 5, 38, ph - 10, 10); ctx.stroke(); ctx.setLineDash([]);
-  ctx.fillStyle = gymRGB([140, 142, 145], P.f); ctx.fillRect(-25, pt + ph * 0.42, 50, 18); ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(-25, pt + ph * 0.42, 50, 3);   // duct tape round the pad
-  for (const k of [0.25, 0.75]) { ctx.fillStyle = 'rgba(15,10,10,.75)'; ctx.fillRect(-25, pt + ph * k - 5, 50, 10); }
-  ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(0, 0, 30, 6, 0, 0, 7); ctx.fill();
+  const cyl = (al, w, k = 1) => { const g = ctx.createLinearGradient(-w, 0, w, 0); g.addColorStop(0, gymRGB(al, P.l, 0.8 * k)); g.addColorStop(0.45, gymRGB(al, P.f, k)); g.addColorStop(0.8, gymRGB(al, P.r, 1.2 * k)); g.addColorStop(1, gymRGB(al, P.r, 0.55 * k)); return g; };
+  ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(0, 0, 22, 5, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = cyl([170, 172, 178], 8); ctx.fillRect(-8, -R.post, 16, R.post); ctx.strokeStyle = GL; ctx.lineWidth = 2; ctx.strokeRect(-8, -R.post, 16, R.post);   // steel post
+  ctx.fillStyle = gymRGB([150, 150, 155], P.u); ctx.beginPath(); ctx.ellipse(0, -R.post, 8, 3, 0, 0, 7); ctx.fill(); ctx.stroke();   // cap
+  ctx.fillStyle = 'rgba(110,60,30,.45)'; ctx.fillRect(-8, -20, 16, 8);   // rust at the base clamp
+  for (const h of R.ropes) {   // turnbuckle cover: a padded box wrapped round the post at the rope
+    const y0 = -h - 22, ph = 44, pw = 40;
+    ctx.fillStyle = cyl([60, 55, 55], 5); ctx.fillRect(-pw / 2 - 10, -h - 4, 10, 8); ctx.fillRect(pw / 2, -h - 4, 10, 8);   // eye bolts where the ropes attach
+    ctx.beginPath(); ctx.roundRect(-pw / 2, y0, pw, ph, 7); ctx.fillStyle = cyl(pad, pw / 2); ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = GL; ctx.stroke();
+    ctx.fillStyle = gymRGBA([255, 235, 210], P.u, 0.35); ctx.fillRect(-pw / 2 + 3, y0 + 2, pw - 6, 6);   // top catches the bulb
+    ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fillRect(-pw / 2 + 2, y0 + ph - 9, pw - 4, 7);
+    ctx.setLineDash([3, 3]); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1; ctx.strokeRect(-pw / 2 + 4, y0 + 4, pw - 8, ph - 8); ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(15,10,10,.7)'; ctx.fillRect(-pw / 2, -h - 3, pw, 6);   // velcro strap
+  }
+  ctx.fillStyle = gymRGB([140, 142, 145], P.f); ctx.fillRect(-pw0(), -R.ropes[1] - 14, 2 * pw0(), 9);   // duct tape on the middle pad
 }
+const pw0 = () => 20;
 function gymInRope(ctx, pts, w, P, seed) {   // taped rope through projected screen points
   gymInRot(ctx); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   const path = (dy = 0) => { ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y + dy * p.k) : ctx.moveTo(p.x, p.y + dy * p.k)); };
@@ -594,9 +604,11 @@ function gymInRopeLine(ctx, ax, az, bx, bz, h, P, seed, w = 11) {
 }
 function gymInRingSide(ctx, which, S) {   // posts + ropes along one side: 'back', 'left', 'right', 'front'
   const R = GYM_IN.ring, pr = S.pr;
-  if (which === 'back') { gymInPost(ctx, R.x0, R.z1, [60, 80, 170], pr.pBL); gymInPost(ctx, R.x1, R.z1, [230, 225, 215], pr.pBR); R.ropes.forEach((h, i) => gymInRopeLine(ctx, R.x0, R.z1, R.x1, R.z1, h, pr.ropeB, 10 + i)); }
+  if (which === 'back') R.ropes.forEach((h, i) => gymInRopeLine(ctx, R.x0, R.z1, R.x1, R.z1, h, pr.ropeB, 10 + i));
+  if (which === 'backPosts') { gymInPost(ctx, R.x0, R.z1, [60, 80, 170], pr.pBL); gymInPost(ctx, R.x1, R.z1, [230, 225, 215], pr.pBR); }
   if (which === 'left') R.ropes.forEach((h, i) => gymInRopeLine(ctx, R.x0, R.z1, R.x0, R.z0, h, pr.ropeL, 20 + i));
   if (which === 'right') R.ropes.forEach((h, i) => gymInRopeLine(ctx, R.x1, R.z1, R.x1, R.z0, h, pr.ropeR, 30 + i));
+  if (which === 'sides') { const near = CAM.x < (R.x0 + R.x1) / 2 ? 'left' : 'right'; gymInRingSide(ctx, near === 'left' ? 'right' : 'left', S); gymInRingSide(ctx, near, S); }
   if (which === 'front') { R.ropes.forEach((h, i) => gymInRopeLine(ctx, R.x0, R.z0, R.x1, R.z0, h, pr.ropeF, 40 + i, 12));
     for (const tx of [1550, 1950]) { const a = gymInScr(tx, GYM_IN.FL - GYM_IN.RH - R.ropes[2] - 4, R.z0), b = gymInScr(tx, GYM_IN.FL - GYM_IN.RH - R.ropes[0] + 14, R.z0);
       gymInRot(ctx); ctx.lineCap = 'butt'; ctx.lineWidth = 8 * a.k; ctx.strokeStyle = GL; line2(ctx, a.x, a.y, b.x, b.y); ctx.lineWidth = 5 * a.k; ctx.strokeStyle = gymRGB([225, 220, 205], pr.ropeF.f); line2(ctx, a.x, a.y, b.x, b.y); }
@@ -794,7 +806,6 @@ function gymInBG(ctx, t, o = {}) {
   gymInFurniture(ctx, t, S);
   if (Yc < cy) gymInSurf(ctx, S.canvas, { a0: 545, n: 2 });
   gymInRingSide(ctx, 'back', S);
-  if (camX > GYM_IN.ring.x1) gymInRingSide(ctx, 'right', S);
   for (const i of [0]) { gymInBulb(ctx, t, i, S, 'shade'); }
   gymInRot(ctx); ctx.fillStyle = GYMIN_MOOD[mood].haze || 'rgba(120,80,60,.07)'; ctx.fillRect(-100, -100, W + 200, H + 200);   // air between us and the far wall
   // depth of field: the closer the shot, the softer the room behind the figures
@@ -813,8 +824,8 @@ function gymInBG(ctx, t, o = {}) {
   if (camX > 2385) gymInSurf(ctx, S.apR);
   gymInSurf(ctx, S.apF);
   if (Yc < cy) gymInSurf(ctx, S.canvas, { a1: 547, n: 24 });
-  if (camX > GYM_IN.ring.x1) {} else gymInRingSide(ctx, 'left', S);
-  if (camX > GYM_IN.ring.x1) gymInRingSide(ctx, 'right', S);
+  gymInRingSide(ctx, 'sides', S);
+  gymInRingSide(ctx, 'backPosts', S);   // side ropes run into the back posts' pads
   { const St = GYM_IN.steps; [[1062, 831, 1115], [1036, 854, 1062], [1010, 877, 1036]].forEach(([sx, sy, ex], i) => gymInBox(ctx, [sx, ex, sy, 900, St.z0, St.z1], { f: [95, 62, 36], t: [175, 125, 80], s: [120, 80, 48] }, S, 'step' + i, { lw: 1.4 })); }
   { const St = GYM_IN.steps; for (const [sx, sy] of [[1010, 877], [1036, 854], [1062, 831]]) { const a = gymInScr(sx + 6, sy, St.z0 + 20), b = gymInScr(sx + 6, sy, St.z1 - 20);   // worn tread centres
     gymInRot(ctx); ctx.strokeStyle = 'rgba(255,225,185,.18)'; ctx.lineWidth = 10 * a.k; line2(ctx, a.x + 8 * a.k, a.y, b.x + 8 * b.k, b.y); } }
