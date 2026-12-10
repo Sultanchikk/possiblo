@@ -65,9 +65,19 @@ function chalk(ctx, pts, upto, w = 6, seed = 1, a = 1, arrow = false) {
   ctx.restore();
 }
 function chalkArc(cx, cy, r, a0, a1, n = 30) { return Array.from({ length: n + 1 }, (_, i) => { const a = lerp(a0, a1, i / n); return P(cx + Math.cos(a) * r, cy + Math.sin(a) * r); }); }
+let CHALK_GRIT = null;   // a tiled speckle mask: chalk letters are rough, with gaps where the stick skipped
 function chalkText(ctx, txt, x, y, size, a = 1, align = 'center') {
-  if (a <= 0) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.font = `${size}px "Marker Felt", "Comic Sans MS", "DejaVu Sans", sans-serif`; ctx.textAlign = align;
-  ctx.globalAlpha = a * 0.9; ctx.fillStyle = 'rgba(245,243,236,1)'; ctx.fillText(txt, x, y); ctx.restore();
+  if (a <= 0) return;
+  if (!CHALK_GRIT) { const c = document.createElement('canvas'); c.width = c.height = 256; const k = c.getContext('2d'), r = rng(777);
+    for (let i = 0; i < 2600; i++) { k.fillStyle = `rgba(0,0,0,${0.35 + r() * 0.65})`; k.fillRect(r() * 256, r() * 256, 1 + r() * 2.5, 1 + r() * 1.5); } CHALK_GRIT = c; }
+  const font = `${Math.round(size * 1.05)}px "Marker Felt", "Comic Sans MS", "DejaVu Sans Condensed", "DejaVu Sans", sans-serif`;
+  const m = (() => { ctx.save(); ctx.font = font; const w = ctx.measureText(txt).width; ctx.restore(); return w; })();
+  const pad = size, cw = Math.ceil(m + pad * 2), ch = Math.ceil(size * 2), c = document.createElement('canvas'); c.width = cw; c.height = ch; const k = c.getContext('2d');
+  k.font = font; k.textAlign = 'left'; k.textBaseline = 'alphabetic'; k.fillStyle = 'rgba(245,243,236,1)'; k.strokeStyle = 'rgba(245,243,236,.55)'; k.lineWidth = size * 0.035;
+  k.fillText(txt, pad, size * 1.35); k.strokeText(txt, pad + 1, size * 1.35 - 1);
+  k.globalCompositeOperation = 'destination-out'; k.fillStyle = k.createPattern(CHALK_GRIT, 'repeat'); k.fillRect(0, 0, cw, ch);
+  const x0 = align === 'center' ? x - m / 2 - pad : align === 'right' ? x - m - pad : x - pad;
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = a * 0.92; ctx.drawImage(c, x0, y - size * 1.35); ctx.restore();
 }
 // ---- pulse ring (sound arriving, a nostril breath): thin rings expanding from a point ----
 function pulseRing(ctx, x, y, age, r0, r1, col = '255,255,255', n = 2, life = 0.9, sq = 1) {
