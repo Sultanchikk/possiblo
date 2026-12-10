@@ -3,12 +3,12 @@ window.NO_EMO_DECOR = true;   // style: anger = clean zigzag mouth, no steam das
 // Kirito (18, hoodie, white gloves, eyes shut) faces +x at KX; Dex (black hoodie, red band, red gloves) faces -x at DX0.
 // Phase k: 0 = Dex's right glove frozen one inch from Kirito's nose; 0..1 = the slip finishing (glove slides past the ear, behind
 // the head); 1..2 = Kirito's right hand rising to Dex's jaw (2 = one frame before it lands). Feet stay planted at every k.
-const SK = 400, SD = 460, FL = 900, KX = 820, DX0 = KX + 0.87 * SK;
+const SK = 400, SD = 460, FL = 900, KX = 820, DX0 = KX + 0.76 * SK;
 const FIG_K = () => ({ x: KX, y: FL, s: SK, mir: false }), FIG_D = () => ({ x: DX0, y: FL, s: SD, mir: true, pal: DEX_PAL });
 // Kirito keys (figure units)
-const KQ0 = { hx: 0.0, hy: -0.38, lean: 0.07, fFx: -0.18, fBx: 0.19, hFx: 0.14, hFy: -0.7, hBx: 0.22, hBy: -0.76, tilt: -0.06, dy: 0 };
+const KQ0 = { hx: 0.0, hy: -0.39, lean: 0.07, fFx: -0.13, fBx: 0.15, hFx: 0.14, hFy: -0.7, hBx: 0.22, hBy: -0.76, tilt: -0.06, dy: 0 };
 const KQ1 = { ...KQ0, hx: 0.03, hy: -0.31, lean: 0.16, tilt: 0.06, dy: 0.02, hFx: 0.16, hFy: -0.62, hBx: 0.22, hBy: -0.64 };   // slips in and down: the glove rides over the back of his head
-const KQ2 = { ...KQ1, hx: 0.1, hy: -0.34, lean: 0.24, tilt: -0.1, hFx: 0.16, hFy: -0.66 };
+const KQ2 = { ...KQ1, hx: 0.06, hy: -0.34, lean: 0.22, tilt: -0.1, hFx: 0.16, hFy: -0.66 };
 function kirPose(k, o = {}) {
   const q = k <= 1 ? mixQ(KQ0, KQ1, eio(clamp(k, 0, 1))) : mixQ(KQ1, KQ2, eio(clamp(k - 1, 0, 1)));
   if (k > 1) { const tgt = figLocal(FIG_K(), dexJaw()), u = 1 - (1 - clamp(k - 1, 0, 1)) ** 2, st = P(0.2, -0.6);   // rising from the chest to the jaw
@@ -16,7 +16,7 @@ function kirPose(k, o = {}) {
   return toPose(q, Object.assign({ faceFn: faceRubber, emo: k > 1.3 ? 'closedGrim' : 'closed', plaster: 'cheekStars', gloves: 'kirito', noContact: true, armFOver: true, armBOver: true, sway: 0 }, o));
 }
 // Dex keys: his cross goes with the far arm (shoulder in front of the neck); near hand guards the chin
-const DQ = { hx: 0.2, hy: -0.4, lean: 0.3, fFx: -0.14, fBx: 0.34, hFx: 0.27, hFy: -0.7, tilt: -0.04, dy: 0 };
+const DQ = { hx: 0.1, hy: -0.4, lean: 0.18, fFx: -0.07, fBx: 0.24, hFx: 0.27, hFy: -0.7, tilt: -0.04, dy: 0 };
 function kirNoseW(k) { const p = kirPose(Math.min(k, 1), {}), hc = rigHead(p); return figWorld(FIG_K(), P(hc.x + 0.135 * 0.98, hc.y + 0.02)); }
 const NOSE0 = () => kirNoseW(0), HEAD0 = () => figWorld(FIG_K(), rigHead(kirPose(0)));
 function dexPose(k, o = {}) {
@@ -26,10 +26,10 @@ function dexPose(k, o = {}) {
   const gw = kk < 0 ? add(g0, P(-kk * 0.45 * SD, -kk * 0.32 * SD)) : lerpP(g0, g1, eio(kk));
   const hl = figLocal(F, gw), sh = rigShoulder(toPose(q), 'handB'), d = dist(sh, hl), u = d > 0 ? P((hl.x - sh.x) / d, (hl.y - sh.y) / d) : P(1, 0);
   const hand = P(hl.x - u.x * 0.03, hl.y - u.y * 0.03);   // realHand() adds 0.03 along the arm: aim the wrist so the glove centre lands on gw
-  q.hBx = hand.x; q.hBy = hand.y; q.lean += 0.12 * eio(clamp(k, 0, 1)); q.hx += 0.06 * eio(clamp(k, 0, 1)); { const nx = q.hx + q.lean * 0.29; q.hFx = nx + 0.075; q.hFy = q.hy - 0.3; } q.tilt = -0.04 - 0.03 * clamp(k, 0, 1);
+  q.hBx = hand.x; q.hBy = hand.y; q.lean += 0.08 * eio(clamp(k, 0, 1)); q.hx += 0.04 * eio(clamp(k, 0, 1)); { const nx = q.hx + q.lean * 0.29; q.hFx = nx + 0.075; q.hFy = q.hy - 0.3; } q.tilt = -0.04 - 0.03 * clamp(k, 0, 1);
   return toPose(q, Object.assign({ faceFn: faceRubber, emo: 'angry', acc: 'band', gloves: 'dex', noContact: true, armFOver: true, armBOver: false, sway: 0, headFx: dexNose(0) }, o));
 }
-function dexJaw() { const hc = rigHead(toPose({ ...DQ, lean: DQ.lean + 0.12, hx: DQ.hx + 0.06 })); return add(figWorld(FIG_D(), P(hc.x + 0.06, hc.y + 0.13)), P(-6, 40)); }
+function dexJaw() { const hc = rigHead(toPose({ ...DQ, lean: DQ.lean + 0.08, hx: DQ.hx + 0.04 })); return add(figWorld(FIG_D(), P(hc.x + 0.06, hc.y + 0.13)), P(-6, 40)); }
 // Dex's nose: a thin white hook with a nostril that flares on the breath in
 function dexNose(flare) { return (ctx, R) => {
   // a short boxer's nose: a bump on the facing edge of the head, ridge highlight, nostril that flares on the breath in

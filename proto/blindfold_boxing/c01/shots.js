@@ -258,7 +258,7 @@ SHOT.c01_s021 = (tl, sh, T) => {   // merged s021..s024
   let kq = { ...KQ0, tilt: 0.02 }, kemo = { faceFn: faceDart(dartX, dartY, 'look') }, snap = false;
   if (k0 >= 0) { const h = EASE.out(clamp(k0 / 0.12, 0, 1)); kq = mixQ(kq, { ...KQ0, hx: -0.05, lean: -0.12, tilt: -0.42, dy: 0.02, hFx: 0.08, hFy: -0.58, hBx: 0.14, hBy: -0.6 }, h); kemo = { faceFn: faceHit }; }
   if (r2 && k0 > 0.12) { const f = EASE.in(clamp((k0 - 0.12) / 0.32, 0, 1)); snap = k0 < 0.5;   // folds down onto one knee
-    kq = mixQ(kq, { hx: -0.06, hy: -0.2, lean: 0.34, fFx: -0.18, fBx: 0.3, fBy: 0, hFx: 0.12, hFy: -0.22, hBx: 0.2, hBy: -0.26, tilt: 0.45, dy: 0.03, angB: 0.9 }, f); }
+    kq = mixQ(kq, { hx: -0.06, hy: -0.2, lean: 0.34, fFx: -0.13, fBx: 0.3, fBy: 0, hFx: 0.12, hFy: -0.22, hBx: 0.2, hBy: -0.26, tilt: 0.45, dy: 0.03, angB: 0.9 }, f); }
   const Kp = toPose(kq, Object.assign({ faceFn: faceRubber, emo: 'look', plaster: 'cheekStars', gloves: 'kirito', noContact: true, armFOver: true, armBOver: true }, kemo));
   const K = Object.assign(FIG_K(), { pose: Kp }), D = Object.assign(FIG_D(), { pose: dexPose(dk, { dex: {} }) }), Rf = Object.assign(FIG_R(), { pose: refPose(0) });
   camTo({ x: 960, y: 560, z: 1.55 }); handheld(tl, 6, r2 ? 9 : 4);
