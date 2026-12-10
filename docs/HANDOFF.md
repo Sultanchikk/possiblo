@@ -2,6 +2,8 @@
 
 The project changed direction. This note says where things stand and what comes next. Read it after `CLAUDE.md`.
 
+> **2026-12-10, current: animation is made on the 3D cel engine `proto/web3d/`** (read `proto/web3d/README.md` and the skill `skills/possiblo-animation-engine/SKILL.md`). The 2.5D Canvas direction below is history: keep it for context, do not build new chunks on it.
+
 ## 1. Style direction: 2.5D (decided with the user)
 The film moves from full 3D toon to **2.5D**, like the reference channel:
 - every character, prop and background is **flat vector art drawn in Canvas 2D**;
