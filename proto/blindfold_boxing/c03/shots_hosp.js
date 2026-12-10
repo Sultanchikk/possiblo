@@ -27,15 +27,32 @@ function h3Face(emo, o = {}) { return (ctx, R, e, t) => { const G = EMO_G[emo], 
   EX.forEach((ex, i) => { const s = i ? 1 : -1; browV2(ctx, ex, s, G, RUBBER); eyeV2(ctx, ex, EY, s, Ge, RUBBER); });
   if (o.v) mouthTalk(ctx, o.v, RUBBER); else mouthV2(ctx, G, RUBBER); }; }
 // the bandaged boy: brows above the gauze + the mouth (no eyes: they are under the pads)
-function h3BandFace(emo, o = {}) { return (ctx, R, e, t) => { const G = EMO_G[emo], b = G.brow;
-  EX.forEach((ex, i) => { const s = i ? 1 : -1, xi = ex - s * 0.022, xo = ex + s * 0.026, yi = b.y + b.inner, yo = b.y + b.outer;   // bold brows above the gauze (the only 'eyes' he has now)
-    brush(ctx, xi, yi, (xi + xo) / 2, Math.min(yi, yo) - b.arch - 0.006, xo, yo, 0.016, 0.009); });
-  if (o.swallow) { brush(ctx, -0.03, MY + 0.004, 0.004, MY - 0.004 + o.swallow * 0.004, 0.036, MY + 0.004, 0.011, 0.011); }
-  else if (G.mouth === 'line') { const dn = emo === 'h3bSad' ? 0.009 : 0.002; brush(ctx, -0.032, MY + dn, 0.004, MY - 0.004 - dn * 0.4, 0.038, MY + dn, 0.011, 0.011); }
-  else mouthV2(ctx, G, RUBBER); }; }
+function h3BandFace(emo, o = {}) { return () => {}; }   // the bandaged face: brows, creases and mouth are drawn by h3Bandage (aligned with the pads)
+// his expression around the gauze, drawn after it (x follows the head turn like the pads): white brows on the skin just above the
+// band, dark creases in the gauze over each pad that follow the brows, and a big brush mouth below. emo: h3bFlat / h3bRaise / h3bSad
+function h3BandExpr(ctx, R, fx, sqf, y0, y1, emo, swallow) {
+  const G = EMO_G[emo] || EMO_G.h3bFlat, raise = emo === 'h3bRaise' ? 1 : 0, sad = emo === 'h3bSad' ? 1 : 0;
+  const top = x => y0 + 0.004 - 0.018 * (1 - (x / (R * 1.1)) ** 2) * 0.5 - 0.009 * 0;   // the band's upper edge at face x (approx.)
+  EX.forEach((ex, i) => { const s = i ? 1 : -1, sq = sqf(ex); if (sq < 0.2) return;
+    const xc = fx(ex), xi = xc - s * 0.026 * sq, xo = xc + s * 0.036 * sq, yb = top(xc) - 0.009 - raise * 0.014;
+    const yi = yb - sad * 0.014, yo = yb + sad * 0.008 + raise * 0.008, arch = 0.003 + raise * 0.014;
+    brush(ctx, xi, yi, (xi + xo) / 2, Math.min(yi, yo) - arch, xo, yo, 0.026, 0.014);   // brow on the skin
+    // crease in the gauze over the pad: the frown / lift shows through the dressing
+    ctx.save(); ctx.lineCap = 'round'; wl(ctx, 0.0065, 'rgba(85,70,62,.8)'); const cy = top(xc) + 0.012;
+    ctx.beginPath(); ctx.moveTo(xc - s * 0.018 * sq, cy + (sad ? -0.004 : 0.002) - raise * 0.004); ctx.quadraticCurveTo(xc, cy - 0.006 - raise * 0.006, xc + s * 0.022 * sq, cy + (sad ? 0.005 : 0.001)); ctx.stroke();
+    if (sad) { wl(ctx, 0.0035, 'rgba(95,80,70,.55)'); ctx.beginPath(); ctx.moveTo(xc - s * 0.03 * sq, cy - 0.004); ctx.lineTo(xc - s * 0.022 * sq, cy + 0.008); ctx.stroke(); }
+    ctx.restore(); });
+  const m = fx(0), sm = sqf(0), my = MY + 0.004;
+  if (swallow) { brush(ctx, m - 0.044 * sm, my + 0.012 - swallow * 0.004, m, my - 0.01 + swallow * 0.006, m + 0.044 * sm, my + 0.012 - swallow * 0.004, 0.021, 0.021); return; }
+  if (raise) { ctx.save(); ctx.beginPath(); ctx.ellipse(m, my + 0.008, 0.023 * sm, 0.028, 0, 0, 7); ctx.fillStyle = '#2a0f18'; ctx.fill(); wl(ctx, 0.01, WH); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(m, my + 0.022, 0.012 * sm, 0.008, 0, 0, 7); ctx.fillStyle = '#e0607a'; ctx.fill(); ctx.restore(); return; }
+  if (sad) { brush(ctx, m - 0.054 * sm, my + 0.026, m, my - 0.022, m + 0.054 * sm, my + 0.026, 0.024, 0.024);   // a strong frown
+    wl(ctx, 0.005, 'rgba(255,255,255,.55)'); ctx.beginPath(); ctx.moveTo(m - 0.012 * sm, my + 0.038); ctx.quadraticCurveTo(m, my + 0.032, m + 0.012 * sm, my + 0.038); ctx.stroke(); return; }   // chin crease
+  brush(ctx, m - 0.036 * sm, my + 0.004, m, my - 0.004, m + 0.036 * sm, my + 0.004, 0.015, 0.015);
+}
 // thick gauze over both eyes: a wide wrap round the head, a padded dressing over each eye (follows the head turn), two crossing
 // turns, white tape in an X over each pad, a tucked end at the back
-function h3Bandage() { return (ctx, R, t, oo) => {
+function h3Bandage(eo = {}) { return (ctx, R, t, oo) => {
   const yaw = window._YAW || 0, y0 = EY - 0.05, y1 = EY + 0.042, lw = (oo || 0.0105);
   const fx = x => R * Math.sin(clamp(Math.asin(clamp(x / R, -1, 1)) + yaw, -1.5, 1.5));   // a face point turned by the yaw
   ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R * 1.03, 0, 7); ctx.clip();
@@ -60,6 +77,7 @@ function h3Bandage() { return (ctx, R, t, oo) => {
   // gauze bulges a little past the skull at the sides + the tucked end at the back
   for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(s * R * 0.99, (y0 + y1) / 2, 0.012, (y1 - y0) * 0.52, 0, 0, 7); ctx.fillStyle = '#e9e3d9'; ctx.fill(); wl(ctx, lw * 0.6, C.line); ctx.stroke(); }
   ctx.beginPath(); ctx.moveTo(-R * 0.98, y0 + 0.012); ctx.lineTo(-R * 1.16, y0 + 0.036); ctx.lineTo(-R * 1.1, y1 - 0.004); ctx.lineTo(-R * 0.97, y1 - 0.012); ctx.closePath(); ctx.fillStyle = '#e4ddd2'; ctx.fill(); wl(ctx, 0.0045, C.line); ctx.stroke();
+  { const sqf = x => Math.cos(clamp(Math.asin(clamp(x / R, -1, 1)) + yaw, -1.5, 1.5)); h3BandExpr(ctx, R, fx, sqf, y0, y1, eo.emo || 'h3bFlat', eo.swallow || 0); }
   // his star plaster stays on the cheek, stuck over the gauze edge (his approved look)
   if (Math.abs(yaw) > 0.01) faceYaw(ctx, R, yaw, c => facePlaster(c, R, 'cheekStars', oo || 0.0105)); else facePlaster(ctx, R, 'cheekStars', oo || 0.0105);
 }; }
@@ -72,7 +90,7 @@ function h3Br(t) { return 0.5 + 0.5 * Math.sin(t * 2 * Math.PI / 3.4 - 1.2); }  
 function h3Kir(t, o = {}) {
   const B = HOSP.bed, k = hpS(H3.kir.z), p = hpPlace(H3.kir.x, H3.kir.z, B.top - 24), br = h3Br(t);
   const q = Object.assign({}, H3_LIE, { lean: H3_LIE.lean + 0.02 * br, tilt: o.tilt ?? 0, hBx: H3_LIE.hBx + 0.008 * br });
-  const F = townFig('kirito13', p.x, p.y, SA * k, q, { yaw: o.yaw ?? 0.42, pose: { faceFn: h3BandFace(o.emo || 'h3bFlat', o), headFx: h3Bandage(), noHood: true, noPocket: true, armFOver: false, armBOver: false, sway: 0 } });
+  const F = townFig('kirito13', p.x, p.y, SA * k, q, { yaw: o.yaw ?? 0.42, pose: { faceFn: h3BandFace(o.emo || 'h3bFlat', o), headFx: h3Bandage({ emo: o.emo, swallow: o.swallow }), noHood: true, noPocket: true, armFOver: false, armBOver: false, sway: 0 } });
   F.y += 0.46 * F.s; F.pal = H3_GOWN; F.par = p.par; F.rot = -Math.PI / 2; F.px = 0; F.py = -0.46; F.noFoot = true; F.noBalance = true; F.wk = k; return F;
 }
 // a local figure point of a rotated figure -> its par-space point
@@ -271,17 +289,18 @@ const H3_DOCQ = { hx: 0, hy: -0.462, lean: 0.05, fFx: -0.08, fBx: 0.08, hFx: 0.1
 // ======================================================================= the shots
 SHOT.c03_s001 = (tl, sh, T) => {   // wide: daylight ward, the boy in bed under the blanket, bandages over both eyes; Nana tiny on the big chair, from behind
   camTo({ x: 1075 - tl * 5, y: 612, z: 1.34 + tl * 0.01 });
-  const K = h3Kir(T, { yaw: 0.42 }), N = h3Nana(T, { back: true, grip: ss(seg(tl, 1.1, 1.4)) });
+  const K = h3Kir(T, { yaw: 0.42 }), N = h3Nana(T, { grip: ss(seg(tl, 1.1, 1.4)), tilt: 0.1, yaw: 0.55, gaze: [0.55, 0.35], faceFn: h3Face('h3NanaFr', { blink: h3Blink(tl, [0.7]) }) });
   if (reg('s001', [['kirito', K], ['nana', N]], { noClash: true })) return;
   h3Room(T, { K, N });
   finish(tl, T);
 };
+const H3_S2YAW = -0.3;
 SHOT.c03_s002 = (tl, sh, T) => {   // medium: the doctor behind the foot of the bed with the chart; the back of Nana's head soft in the foreground
   const f = Math.round(tl * 30), lip = h3Lip('c03_s002', 'doctor', tl), up = ss(seg(tl, 0.35, 0.65));
   camTo({ x: 1500 + tl * 4, y: 570, z: 2.3 });
   const D = h3Doc(T, { q: Object.assign({}, H3_DOCQ, { tilt: lerp(0.2, 0.05, up), hFy: -0.6 + 0.02 * Math.sin(tl * 3) }), faceFn: h3Face(up < 0.5 ? 'h3DocDown' : 'h3Doc', { v: h3Vis(lip, f), blink: h3Blink(tl, [1.9]) }) });
-  const K = h3Kir(T, { yaw: 0.42 }), N = h3Nana(T, { back: true, tilt: 0.0 });
-  N.blur = 7;
+  const K = h3Kir(T, { yaw: 0.42 }), N = h3Nana(T, { tilt: -0.04, yaw: H3_S2YAW, gaze: [-0.6, -0.2], faceFn: h3Face('h3Nana', { blink: h3Blink(tl, [1.2]) }) });
+  N.blur = 3;
   if (reg('s002', [['doctor', D], ['kirito', K], ['nana', N]], { noClash: true })) return;
   h3Room(T, { K, N, D }, { bgBlur: 1.5 });
   finish(tl, T);
@@ -333,7 +352,7 @@ function h3BlindLight(ctx, a = 1) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.save
 // Kirito's head + the pillow in screen space (s006/s009): lying back, face turned up toward the wall at his side
 function h3KirScreen(t, hx, hy, S, o = {}) {
   const br = h3Br(t), q = Object.assign({}, H3_LIE, { lean: H3_LIE.lean + 0.02 * br, tilt: o.tilt ?? 0.3 });
-  const F = townFig('kirito13', 0, 0, S / 0.82, q, { yaw: o.yaw ?? 0.5, pose: { faceFn: h3BandFace(o.emo || 'h3bFlat', o), headFx: h3Bandage(), noHood: true, noPocket: true, armFOver: false, armBOver: false, sway: 0 } });
+  const F = townFig('kirito13', 0, 0, S / 0.82, q, { yaw: o.yaw ?? 0.5, pose: { faceFn: h3BandFace(o.emo || 'h3bFlat', o), headFx: h3Bandage({ emo: o.emo, swallow: o.swallow }), noHood: true, noPocket: true, armFOver: false, armBOver: false, sway: 0 } });
   F.pal = H3_GOWN; F.screen = true; F.rot = -Math.PI / 2 + (o.rot ?? 0.25); F.px = 0; F.py = -0.46; F.noFoot = true; F.noBalance = true;
   const hc = h3W(F, rigHead(F.pose)); F.x += hx - hc.x; F.y += hy - hc.y; return F;
 }
@@ -370,7 +389,7 @@ SHOT.c03_s009 = (tl, sh, T) => {   // ECU: the bandages; the calendar a white bl
   const fp = ss(seg(tl, 0.1, 0.65));
   { const f = hpS(HOSP.zW), p = P(960 + (1745 - 960) * f, HOSP.Ey + (392 - HOSP.Ey) * f); h3CamOn(p, f, 7.6, 1450, 330); }
   const sw = ss(seg(tl, 0.95, 1.15)) * (1 - ss(seg(tl, 1.3, 1.45)));
-  const K = h3KirScreen(T, 860, 600, 1900, { tilt: 0.36, yaw: 0.12, rot: 0.5, emo: 'h3bSad', swallow: sw > 0.05 ? sw : 0 }); K.blur = lerp(6, 0, fp);
+  const K = h3KirScreen(T, 860, 560, 1900, { tilt: 0.36, yaw: 0.12, rot: 0.95, emo: 'h3bSad', swallow: sw > 0.05 ? sw : 0 }); K.blur = lerp(6, 0, fp);
   if (reg('s009', [['kirito', K]], { noClash: true, noBalance: true })) return;
   hospLight(); hospBG(g, T); h3BlindLight(g); h3Calendar(g, T); blurCopy(lerp(0.6, 14, fp));
   h3PillowS(g, K); drawFigs(g, [K], T); h3BlanketS(g, K, T);
@@ -379,10 +398,10 @@ SHOT.c03_s009 = (tl, sh, T) => {   // ECU: the bandages; the calendar a white bl
 SHOT.c03_s005 = (tl, sh, T) => {   // close: he turns his bandaged head toward the voice; the doctor soft behind, at the foot of the bed
   const f = Math.round(tl * 30), lip = h3Lip('c03_s005', 'doctor', tl), turn = ss(seg(tl, 0.12, 0.5));
   const emo = tl > 1.05 && tl < 2.6 ? 'h3bRaise' : 'h3bFlat', sw = ss(seg(tl, 2.95, 3.1)) * (1 - ss(seg(tl, 3.2, 3.4)));
-  const K = h3Kir(T, { yaw: lerp(0.42, 0.3, turn), tilt: lerp(0, 0.36, turn) + 0.03 * Math.sin(tl * 1.3), emo, swallow: sw > 0.05 ? sw : 0 });
+  const K = h3Kir(T, { yaw: lerp(0.42, 0.3, turn), tilt: lerp(0.05, 0.72, turn) + 0.03 * Math.sin(tl * 1.3), emo, swallow: sw > 0.05 ? sw : 0 });
   const D = h3Doc(T, { at: { x: 1230, z: 430 }, q: Object.assign({}, H3_DOCQ, { tilt: 0.12 }), faceFn: h3Face('h3Doc', { v: h3Vis(lip, f), blink: h3Blink(tl, [1.6]) }) });   // stepped along the far side of the bed toward him
   D.blur = 6; D.behind = true;
-  const hd = h3W(K, rigHead(K.pose)); h3CamOn(hd, K.par, 3.3 + tl * 0.03, 700, 560);
+  const hd = h3W(K, rigHead(K.pose)); h3CamOn(hd, K.par, 4.3 + tl * 0.04, 560, 600);
   if (reg('s005', [['kirito', K], ['doctor', D]], { noClash: true })) return;
   h3Room(T, { K, D }, { farBlur: 5 });
   finish(tl, T);

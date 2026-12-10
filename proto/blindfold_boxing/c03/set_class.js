@@ -28,9 +28,10 @@
 //  clsBG(ctx, t, o)   room, windows, walls, ceiling (NO desks: draw them with clsDesk / clsChair in depth order with the people).
 //  clsFG(ctx, t, o)   blurred near desk corner + chair back, dust in the shafts.
 //  clsLight(o) sets LIT. clsPlace(x, z, y = 900). clsDesk(ctx, t, x, z, o) (o.items false = bare top; o.id for the light cache).
-//  clsChair(ctx, t, x, z, o) (o.col 0..2, o.face -1 = seat opens to -x, o.tilt = drag tilt 0..0.2 lifts the front legs).
+//  clsChair(ctx, t, x, z, o) (o.col 0..2, o.tilt = drag tilt 0..0.2 lifts the front legs; back rail top y 702 = 0.86 m).
 //  clsFurniture(ctx, t, zMin, zMax, o) draws the default grid desks + chairs whose depth is in [zMin, zMax) back to front
-//    (o.skip = ids to leave out, o.chairs = { id: {dx, tilt} } overrides).  options o: flick (tube flicker, default 1), dof px.
+//    (o.skip = desk ids to leave out, o.skipChair = ids whose chair is left out, o.chairs = { id: {dx, dz, tilt, bag} } overrides).
+//  clsItems(ctx, t, o) -> the same furniture as depth items [{ z, draw }] to merge with people (see shots_home.js hmClsDraw).  options o: flick (tube flicker, default 1), dof px.
 const CLS = {
   room: { Dc: 900, Ey: 540, FL: 900, CEIL: 210, xL: -200, xR: 2150, zW: 760, zN: -520, U: 1 },
   door: { x0: -40, x1: 180, y0: 420 },
@@ -45,7 +46,7 @@ function clsOcc() {
   const B = [], D = CLS.desk;
   const desk = (x, z) => { B.push([x - D.w / 2, x + D.w / 2, D.top, D.top + 12, z - D.d / 2, z + D.d / 2], [x - D.w / 2 + 6, x + D.w / 2 - 6, D.top + 12, D.top + 50, z - D.d / 2 + 10, z + D.d / 2 - 6]);
     for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) B.push([x + a * (D.w / 2 - 8) - 4, x + a * (D.w / 2 - 8) + 4, D.top, 900, z + b * (D.d / 2 - 8) - 4, z + b * (D.d / 2 - 8) + 4]); };
-  const chair = (x, z) => { B.push([x - 45, x + 45, 795, 805, z - 42, z + 42], [x + 40, x + 50, 650, 800, z - 40, z + 40]); };
+  const chair = (x, z) => { B.push([x - 45, x + 45, 795, 805, z - 42, z + 42], [x + 40, x + 50, 702, 800, z - 38, z + 38]); };
   for (const d of CLS.desks) { desk(d.x, d.z); chair(d.x + 105, d.z); }
   desk(CLS.lone.x, CLS.lone.z); chair(CLS.lone.x + 130, CLS.lone.z);
   B.push([-200, 160, 690, 900, 160, 380]);   // teacher's desk
@@ -220,14 +221,17 @@ function clsChair(ctx, t, x, z, o = {}) {   // shell chair; the back is on the +
   const yS = 800 - lift * 0.5;
   for (const [a, b] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) { const xx = x + a * 36, zz = z + b * 34, top = yS + 6, bot = 900 - (a < 0 ? lift : 0); homeRBox(ctx, R, S, [xx - 3, xx + 3, top, bot, zz - 3, zz + 3], metal, id + 'cl', { lw: 0.8, edge: false }); }
   homeRBox(ctx, R, S, [x - 44, x + 44, yS - 2, yS + 8, z - 40, z + 40], { f: C[0], t: C[1], s: C[2] }, id + 'cs' + (o.col ?? 0), { lw: 1.2 });
-  homeRBox(ctx, R, S, [x + 38, x + 48, yS - 150, yS - 60, z - 36, z + 36], { f: C[0], t: C[1], s: C[2] }, id + 'cb' + (o.col ?? 0), { lw: 1.2 });
-  for (const zz of [z - 26, z + 26]) homeRBox(ctx, R, S, [x + 40, x + 46, yS - 60, yS, zz - 3, zz + 3], metal, id + 'cbp', { lw: 0.8, edge: false });
-  for (const zz of [z - 30, z + 30]) homeRBox(ctx, R, S, [x + 40, x + 46, yS - 20, yS + 2, zz - 3, zz + 3], metal, id + 'cbr', { lw: 0.8, edge: false });
-  if (o.bag) { const p = homeRScr(R, x + 52, yS - 110, z), k = p.k; homeRRot(ctx); ctx.fillStyle = o.bag; ctx.beginPath(); ctx.roundRect(p.x - 4 * k, p.y, 34 * k, 90 * k, 10 * k); ctx.fill(); ctx.strokeStyle = HOME_LINE; ctx.lineWidth = 1.6 * k; ctx.stroke(); }
+  homeRBox(ctx, R, S, [x + 38, x + 48, yS - 98, yS - 34, z - 36, z + 36], { f: C[0], t: C[1], s: C[2] }, id + 'cb' + (o.col ?? 0), { lw: 1.2 });
+  for (const zz of [z - 26, z + 26]) homeRBox(ctx, R, S, [x + 40, x + 46, yS - 34, yS, zz - 3, zz + 3], metal, id + 'cbp', { lw: 0.8, edge: false });
+    if (o.bag) { const p = homeRScr(R, x + 52, yS - 90, z), k = p.k; homeRRot(ctx); ctx.fillStyle = o.bag; ctx.beginPath(); ctx.roundRect(p.x - 4 * k, p.y, 34 * k, 90 * k, 10 * k); ctx.fill(); ctx.strokeStyle = HOME_LINE; ctx.lineWidth = 1.6 * k; ctx.stroke(); }
 }
 function clsFurniture(ctx, t, zMin, zMax, o = {}) {
   const L = CLS.desks.filter(d => d.z >= zMin && d.z < zMax && !(o.skip || []).includes(d.id)).sort((a, b) => b.z - a.z || a.x - b.x);
-  for (const d of L) { const c = (o.chairs || {})[d.id] || {}; clsChair(ctx, t, d.x + 105 + (c.dx || 0), d.z + (c.dz || 0), { col: d.col, tilt: c.tilt, bag: c.bag, id: 'c' + d.id }); clsDesk(ctx, t, d.x, d.z, { id: d.id }); }
+  for (const d of L) { const c = (o.chairs || {})[d.id] || {}; if (!(o.skipChair || []).includes(d.id)) clsChair(ctx, t, d.x + 105 + (c.dx || 0), d.z + (c.dz || 0), { col: d.col, tilt: c.tilt, bag: c.bag, id: 'c' + d.id }); clsDesk(ctx, t, d.x, d.z, { id: d.id }); }
+}
+function clsItems(ctx, t, o = {}) {   // default grid as depth-sorted items: each desk with its chair (chair first, the pupil faces -x away from the back)
+  return CLS.desks.filter(d => !(o.skip || []).includes(d.id)).map(d => ({ z: d.z, draw: () => { const c = (o.chairs || {})[d.id] || {};
+    if (!(o.skipChair || []).includes(d.id)) clsChair(ctx, t, d.x + 105 + (c.dx || 0), d.z + (c.dz || 0), { col: d.col, tilt: c.tilt, bag: c.bag, id: 'c' + d.id }); clsDesk(ctx, t, d.x, d.z, { id: d.id }); } }));
 }
 function clsBG(ctx, t, o = {}) {
   const R = CLS.room, S = clsBuild(); R.Ey = o.horizon ?? 540; const Yc = homeRCamY(R);
