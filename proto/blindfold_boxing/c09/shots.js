@@ -47,19 +47,19 @@ SHOT.c09_s001c = (tl, sh, T) => {   // over her shoulder (her back, big and soft
 };
 // ---------------------------------------------------------------- s002: knee height; Kirito sharp in front; Nana soft in profile behind: "Did it land?"
 SHOT.c09_s002 = (tl, sh, T) => {
-  eve(1); gymLight(); lowCam(); const v = lipAt('c09_s002', 'nana', tl), tt = EASE.io(seg(tl, 0.6, 1.0));
-  const K = k17({ tilt: 0.08 + 0.1 * tt }, { faceFn: faceWrap('bandRaise') }, KX5 - 60);
-  const N = nanaStandA({ tilt: 0.1 + 0.03 * v }, { emo: 'nanaShut' }); N.blur = 7;
+  eve(1); gymLight(); const v = lipAt('c09_s002', 'nana', tl), tt = EASE.io(seg(tl, 0.6, 1.0));
+  const K = k17({ tilt: 0.08 + 0.1 * tt }, { faceFn: faceWrap('bandFlat') }, KX5 - 60);
+  const N = nanaStandA({ tilt: 0.1 + 0.03 * v }, { emo: 'nanaShut' }); N.blur = 3;
   const hd = figWorld(K, rigHead(K.pose)); camTo({ x: hd.x - 220, y: hd.y + 250, z: 1.9 });
   if (reg('s002', [['kirito', K], ['nana', N]], { noFacing: true })) return;
-  gymBG(g, T, { kit: false, gin: { low: true }, dof: 8 }); drawFigs(g, [N, K], T); camSet(g, 1); floorCoin(g, P(DROP9.rest, FLY), T, { flat: true }); finish(tl, T); GYM_IN.Ey = 540;
+  gymBG(g, T, { kit: false, dof: 8 }); drawFigs(g, [N, K], T); camSet(g, 1); floorCoin(g, P(DROP9.rest, FLY), T, { flat: true }); finish(tl, T); GYM_IN.Ey = 540;
 };
 // ---------------------------------------------------------------- s003: below his chin, slow push; the coin out of focus behind him
 SHOT.c09_s003 = (tl, sh, T) => {
-  eve(1); gymLight(); lowCam(); const K = k17({ tilt: 0.14 }, { faceFn: faceWrap('bandFlat') }, KX5 - 60);
+  eve(1); gymLight(); const K = k17({ tilt: 0.14 }, { faceFn: faceWrap('bandFlat') }, KX5 - 60);
   const hd = figWorld(K, rigHead(K.pose)); camTo({ x: hd.x + 40, y: hd.y + 120, z: lerp(2.6, 3.0, EASE.io(tl / 2.28)) });
   if (reg('s003', [['kirito', K]], { noFacing: true })) return;
-  gymBG(g, T, { kit: false, gin: { low: true }, dof: 14 }); drawFigs(g, [K], T); finish(tl, T); GYM_IN.Ey = 540;
+  gymBG(g, T, { kit: false, dof: 14 }); drawFigs(g, [K], T); finish(tl, T); GYM_IN.Ey = 540;
 };
 // ---------------------------------------------------------------- s004: ECU pan behind her head from one ear (aid) to the other (aid), rim-lit, a thin whistle
 // A behind-the-ear hearing aid as it really sits, seen from behind: the ear pokes out from under the curls at the edge of the
@@ -118,7 +118,7 @@ SHOT.c09_s005 = (tl, sh, T) => {
   if (i === 2) {   // insert: wrinkled fingers tuck the hair back and reveal the beige aid
     if (reg('s007', [], {})) return; const tk = EASE.io(seg(lt, 0.1, 0.6)); const { hs, S, HR } = earClose(lt, T, 0, { sx: 1150, S: 3400, aidL: tk, aidR: 0 });
     const ex = hs.x - HR * 1.5, ey = hs.y + HR * 0.1; g.setTransform(1, 0, 0, 1, 0, 0);
-    nanaHand(g, lerp(ex - 120, ex - 40, tk), lerp(ey + 300, ey - 60, tk), 2.4, lerp(-1.0, -1.9, tk), {});
+    nanaHand(g, lerp(ex - 60, ex + 10, tk), lerp(ey + 420, ey + 40, tk), 360, lerp(-1.3, -1.75, tk), {});
     if (lt > 0.6) pulseRing(g, ex, ey, lt - 0.6, 6, 160, '255,240,220', 1, 0.5); finish(lt, T); return; }
   if (i === 3) {   // snap zoom to the other ear: a matching aid
     if (reg('s008', [], {})) return; const z = EASE.out(seg(lt, 0, 0.12)); const { hs, S, HR } = earClose(lt, T, 1, { sx: 760, S: lerp(2200, 3200, z), aidL: 1, aidR: 1 });
@@ -128,7 +128,7 @@ SHOT.c09_s005 = (tl, sh, T) => {
   const K = kirSit({}), N = nanaSit({ q: { hBx: lerp(0.08, 0.2, fing), hBy: lerp(-0.075, -0.5, fing) }, emo: 'nanaShut' }); N.blur = 2.5;
   camOn(lerpP(headOf(K), headOf(N), 0.5), K.par, lerp(1.8, 2.0, EASE.io(lt / 3.7)), 960, 520);
   if (reg('s009', [['kirito', K], ['nana', N]], { noClash: true, noBalance: true })) return;
-  gymBG(g, T, { kit: false, radioSharp: false }); drawFigs(g, [K, N], T); gymFore(g, T, {});
+  gymBG(g, T, { kit: false, radioSharp: true, gin: { ropesFG: false } }); drawFigs(g, [K, N], T);
   const R = gymInScr(G4.RADIO.x, G4.RADIO.y - 30, G4.RADIO.z); if (roar) for (let k = 0; k < 3; k++) pulseRing(g, R.x, R.y, lt - 1.6 - k * 0.2, 10, 300, '255,200,140', 1, 0.8);
   if (lt > 0.9) { const f = W2S(figWorld(N, realHand(N.pose, 'handB'))); pulseRing(g, f.x, f.y, lt - 0.9, 6, 120, '255,255,255', 1, 0.5); }
   finish(lt, T, 0.45);
@@ -136,7 +136,7 @@ SHOT.c09_s005 = (tl, sh, T) => {
 
 // ---------------------------------------------------------------- s010-s012: match cut to the present on the apron; the coin unclaimed; then the bench of old members with chalk statistics
 const OLDB = [{ x: 480, i: 0 }, { x: 760, i: 2 }];   // two old members on the wooden bench under window 2 (seat y 798, z 680)
-function oldBench(o = {}) { return OLDB.map(({ x, i }, k) => { const F = oldAt(i, x, 680, Object.assign({}, KSIT, { lean: 0.12, hFx: 0.14, hFy: -0.08, hBx: 0.2, hBy: -0.06, tilt: 0.04 }, (o.q || [])[k] || {}), Object.assign({ yaw: 0.35, mir: false, emo: 'look' }, (o.o || [])[k] || {})); const p = spot(x, 680, 798); Object.assign(F, { x: p.x, y: p.y }); return F; }); }
+function oldBench(o = {}) { return OLDB.map(({ x, i }, k) => { const F = oldAt(i, x, 680, Object.assign({}, KSIT, { lean: 0.12, hFx: 0.14, hFy: -0.08, hBx: 0.2, hBy: -0.06, tilt: 0.04 }, (o.q || [])[k] || {}), Object.assign({ yaw: 0.35, mir: false, emo: 'look' }, (o.o || [])[k] || {})); const p = spot(x, 680, 798); Object.assign(F, { x: p.x, y: p.y, shadow: false, ao: 0 }); return F; }); }
 function chalkRow(ctx, cx, cy, n, filled, t0, lt) {   // n chalk stick figures in a row; one figure's ear fills and pulses
   const gap = 120; for (let k = 0; k < n; k++) { const x = cx + (k - (n - 1) / 2) * gap, u = seg(lt, t0 + k * 0.12, t0 + k * 0.12 + 0.3);
     chalk(ctx, chalkArc(x, cy, 26, 0, 7, 20), u, 7, 900 + k); chalk(ctx, [P(x, cy + 26), P(x, cy + 110)], u, 7, 910 + k); chalk(ctx, [P(x - 36, cy + 60), P(x, cy + 46), P(x + 36, cy + 60)], u, 7, 920 + k); chalk(ctx, [P(x - 26, cy + 170), P(x, cy + 110), P(x + 26, cy + 170)], u, 7, 930 + k);
@@ -174,18 +174,18 @@ SHOT.c09_s013 = (tl, sh, T) => {
   const c = coinAt(u, 0.1, P(NX5 + 92, FLY - 150), P([1300, 900, 1080, 1010, 1180][yr], FLY)), pr = EASE.io(seg(u, 0.55 - yr * 0.09, 0.68 - yr * 0.09));
   const tilt = 0.06 + yr * 0.04, cup = yr === 4 ? EASE.io(seg(u, 0.2, 0.45)) : 0;
   const N = nanaStand({ tilt, hFx: lerp(0.03, 0.12, cup), hFy: lerp(-0.42, -0.76, cup) }, { aid: yr >= 2, back: false, emo: 'nanaShut' }); N.blur = 1.2;
-  const K = kirAge(age, Object.assign(PT(pr, 0.3, -0.56), { tilt: 0.1 }), { handFx: pointFx(pr), faceFn: faceWrap('bandFlat') });
+  const K = kirAge(age, Object.assign(PT(pr, 0.27, -0.4), { tilt: 0.16 }), { handFx: pointFx(pr), faceFn: faceWrap('bandFlat') });
   if (reg('s014', [['kirito', K], ['nana', N]], { noFacing: true })) return;
   gymBG(g, T, { kit: false }); tint(N, EVE_N, 0.2); drawFigs(g, [N, K], T); camSet(g, 1); floorCoin(g, c.p, T, { spin: c.spin }); finish(lt, T); popText(g, String(age), 160, 180, seg(u, 0, 0.1) + 0.01, 90, '#ffd27a');
 };
 // ---------------------------------------------------------------- s015: knee height: "Quarter. Heads." Kirito points straight at the coin; Nana (back, soft) bends toward it
 SHOT.c09_s015 = (tl, sh, T) => {
-  eve(1); gymLight(); lowCam(); const v = lipAt('c09_s015', 'kirito', tl), f = Math.round(tl * 30), pr = EASE.io(seg(tl, 0.05, 0.3)), bend = EASE.io(seg(tl, 0.8, 1.5));
-  const K = k17(Object.assign(PT(pr, 0.3, -0.5), { tilt: 0.12 }), { handFx: pointFx(pr), faceFn: faceBand('bandFlat', v, f, true) }, KX5 - 60);
+  eve(1); gymLight(); const v = lipAt('c09_s015', 'kirito', tl), f = Math.round(tl * 30), pr = EASE.io(seg(tl, 0.05, 0.3)), bend = EASE.io(seg(tl, 0.8, 1.5));
+  const K = k17(Object.assign(PT(pr, 0.27, -0.4), { tilt: 0.18 }), { handFx: pointFx(pr), faceFn: faceBand('bandFlat', v, f, true) }, KX5 - 60);
   const N = nanaStandA(mixQ({}, NSQUAT, bend * 0.5), { emo: 'nanaShut' }); N.blur = 6;
-  const hd = figWorld(K, rigHead(K.pose)); camTo({ x: hd.x - 260, y: hd.y + 280, z: 1.75 });
+  const hd = figWorld(K, rigHead(K.pose)); camTo({ x: hd.x - 260, y: hd.y + 170, z: 1.6 });
   if (reg('s015', [['kirito', K], ['nana', N]], { noFacing: true })) return;
-  gymBG(g, T, { kit: false, gin: { low: true }, dof: 8 }); drawFigs(g, [K], T); camSet(g, 1); floorCoin(g, P(DROP9.rest, FLY), T, { flat: true, k: 1.3 }); drawFigs(g, [N], T); finish(tl, T); GYM_IN.Ey = 540;
+  gymBG(g, T, { kit: false, dof: 8 }); drawFigs(g, [K], T); camSet(g, 1); floorCoin(g, P(DROP9.rest, FLY), T, { flat: true, k: 1.3 }); drawFigs(g, [N], T); finish(tl, T); GYM_IN.Ey = 540;
 };
 // ---------------------------------------------------------------- s016-s018: he becomes her ears
 SHOT.c09_s016 = (tl, sh, T) => {
@@ -203,7 +203,7 @@ SHOT.c09_s016 = (tl, sh, T) => {
   if (i === 1) {   // high wide: several evenings overlap; the coin lands somewhere new, he points, she walks straight to it
     eve(1); gymLight(); cam5({ x: 980, y: 760, z: 1.0 }); const figs = []; const ev = [[900, 0.0], [1320, 0.7], [640, 1.4]];
     for (const [rx, t0] of ev) { const u = lt - t0; if (u < -0.2) continue; const a = clamp(u < 0 ? 0 : 1 - Math.max(0, u - 0.9) / 0.4, 0, 1) * 0.75; if (a <= 0) continue;
-      const pr = EASE.io(seg(u, 0.25, 0.4)), K = kirAge(17, Object.assign(PT(pr, 0.3, -0.56), { tilt: 0.1 }), { handFx: pointFx(pr), faceFn: faceWrap('bandFlat') }); K.pose.plaster = 'cheekStars'; K.alpha = a;
+      const pr = EASE.io(seg(u, 0.25, 0.4)), K = kirAge(17, Object.assign(PT(pr, 0.27, -0.4), { tilt: 0.16 }), { handFx: pointFx(pr), faceFn: faceWrap('bandFlat') }); K.pose.plaster = 'cheekStars'; K.alpha = a;
       const walk = EASE.io(seg(u, 0.4, 1.1)), N = nanaStandA({}, { back: false, emo: 'nanaShut' }, lerp(NX5, rx - 120, walk)); N.alpha = a; N.blur = 0.8; figs.push(N, K);
       const c = coinAt(u, 0.0, P(NX5 + 92, FLY - 150), P(rx, FLY)); figs.push({ coin: c, a }); }
     if (reg('s017', [], {})) return;
@@ -242,7 +242,7 @@ SHOT.c09_s020 = (tl, sh, T) => {
   if (i === 0) { G4.mood = 'evening'; gymLight(); const K = kirBench17({ tilt: 0.1 }, { emo8: 'bandFlat', v: Math.abs(Math.sin(lt * 10)) * 0.5, f: Math.round(lt * 30) }), N = nanaSit({ emo: 'nanaShut', aid: true }); N.blur = 2;
     camOn(lerpP(headOf(K), headOf(N), 0.5), K.par, lerp(1.7, 2.2, EASE.io(lt / 1.5)), 960, 520);
     if (reg('s020', [['kirito', K], ['nana', N]], { noClash: true, noBalance: true })) return;
-    gymBG(g, T, { kit: false, gin: { ropesFG: false } }); drawFigs(g, [K, N], T); const R = gymInScr(G4.RADIO.x, G4.RADIO.y - 30, G4.RADIO.z); for (let k = 0; k < 3; k++) pulseRing(g, R.x, R.y, ((lt * 2 + k / 3) % 1) * 0.8, 10, 340, '255,200,140', 1, 0.8); finish(lt, T, 0.45); return; }
+    gymBG(g, T, { kit: false, radioSharp: true, gin: { ropesFG: false } }); drawFigs(g, [K, N], T); const R = gymInScr(G4.RADIO.x, G4.RADIO.y - 30, G4.RADIO.z); for (let k = 0; k < 3; k++) pulseRing(g, R.x, R.y, ((lt * 2 + k / 3) % 1) * 0.8, 10, 340, '255,200,140', 1, 0.8); finish(lt, T, 0.45); return; }
   if (reg('s021', [], {})) return; G4.mood = 'evening'; gymLight(); camTo({ x: 960, y: 540, z: 1 }); gymBG(g, T, { kit: false, dof: 30 });
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = 'rgba(20,10,8,.35)'; g.fillRect(0, 0, W, H); palmTap(g, 900, 640, 3.4, 2, [0.55, 0.95], lt); finish(lt, T, 0.45);
 };
@@ -276,13 +276,16 @@ SHOT.c09_s024 = (tl, sh, T) => {   // floor level at the door: a stripe of stair
   finish(tl, T, 0.4);
 };
 // ---------------------------------------------------------------- s026 + s027: Dex, city champion, belt overhead, his father filming; then the promoter picks from a list
-function beltAfter(F, k) { return c => { const a = figWorld(F, realHand(F.pose, 'handF')), b = figWorld(F, realHand(F.pose, 'handB')), s = F.s; c.save(); wl(c, 0.05 * s, '#141418'); c.beginPath(); c.moveTo(a.x, a.y); c.quadraticCurveTo((a.x + b.x) / 2, Math.min(a.y, b.y) - 0.06 * s, b.x, b.y); c.stroke();
-  const m = P((a.x + b.x) / 2, Math.min(a.y, b.y) - 0.03 * s); c.fillStyle = '#e8c14a'; c.beginPath(); c.ellipse(m.x, m.y, 0.11 * s, 0.075 * s, 0, 0, 7); c.fill(); wl(c, 0.008 * s, C.line); c.stroke(); c.fillStyle = '#c23a3a'; c.beginPath(); c.arc(m.x, m.y, 0.035 * s, 0, 7); c.fill(); c.fillStyle = 'rgba(255,255,230,.7)'; c.beginPath(); c.ellipse(m.x - 0.04 * s, m.y - 0.03 * s, 0.03 * s, 0.012 * s, -0.4, 0, 7); c.fill(); c.restore(); }; }
+function beltAfter(F, k) { return c => { const a = figWorld(F, realHand(F.pose, 'handF')), b = figWorld(F, realHand(F.pose, 'handB')), s = F.s, y = Math.min(a.y, b.y) - 0.01 * s, x0 = Math.min(a.x, b.x) - 0.04 * s, x1 = Math.max(a.x, b.x) + 0.04 * s, m = (x0 + x1) / 2;
+  c.save(); c.fillStyle = '#18181e'; c.beginPath(); c.roundRect(x0, y - 0.025 * s, x1 - x0, 0.05 * s, 0.01 * s); c.fill(); wl(c, 0.006 * s, C.line); c.stroke();
+  c.fillStyle = '#e8c14a'; c.beginPath(); c.roundRect(m - 0.09 * s, y - 0.05 * s, 0.18 * s, 0.1 * s, 0.02 * s); c.fill(); wl(c, 0.007 * s, C.line); c.stroke();
+  c.fillStyle = '#c23a3a'; c.beginPath(); c.roundRect(m - 0.045 * s, y - 0.025 * s, 0.09 * s, 0.05 * s, 0.01 * s); c.fill(); c.fillStyle = '#f6e6a8'; for (const d of [-0.065, 0.065]) { c.beginPath(); c.arc(m + d * s, y, 0.012 * s, 0, 7); c.fill(); }
+  c.fillStyle = 'rgba(255,255,230,.7)'; c.fillRect(m - 0.08 * s, y - 0.045 * s, 0.05 * s, 0.01 * s); c.restore(); }; }
 SHOT.c09_s026 = (tl, sh, T) => {
   const [i, lt] = cutIdx(tl, [0, 2.04]); cityLight(); GYM_IN.Ey = 540;
   if (i === 0) {
     const up = EASE.out(seg(lt, 0.0, 0.3)), pD = cityPlace(1900, 250, true);
-    const D = townFig('dex13', pD.x, pD.y, SA * pD.k, Object.assign({}, TOWN_Q, { hFx: lerp(0.1, 0.24, up), hFy: lerp(-0.6, -0.92, up), hBx: lerp(0.0, -0.18, up), hBy: lerp(-0.6, -0.92, up), tilt: -0.08 }), { h: KS, yaw: 0.45, emo: 'joy', pose: { gloves: 'dex' } }); D.after = beltAfter(D, up);
+    const D = townFig('dex13', pD.x, pD.y, SA * pD.k, Object.assign({}, TOWN_Q, { hFx: lerp(0.1, 0.2, up), hFy: lerp(-0.6, -0.98, up), hBx: lerp(0.0, -0.16, up), hBy: lerp(-0.6, -0.98, up), tilt: -0.08 }), { h: KS, yaw: 0.45, emo: 'joy', pose: { gloves: 'dex' } }); D.after = beltAfter(D, up);
     const pF = cityPlace(1350, 80), Fa = townFig('dex_father', pF.x, pF.y, SA * pF.k, Object.assign({}, TOWN_Q, { hFx: 0.2, hFy: -0.82, hBx: 0.18, hBy: -0.8, tilt: 0.04 }), { yaw: 0.4, emo: 'joy', phone: 'F' });
     const pP = cityPlace(2500, 120), Ps = townFig('passer:21', pP.x, pP.y, SA * pP.k, Object.assign({}, TOWN_Q, { hFx: 0.12, hFy: -0.62 + 0.04 * Math.abs(Math.sin(lt * 14)), hBx: 0.14, hBy: -0.62 }), { mir: true, yaw: 0.4, emo: 'joy' });
     camTo({ x: 1720, y: 420, z: 1.35 });
@@ -290,10 +293,10 @@ SHOT.c09_s026 = (tl, sh, T) => {
     cityBG(g, T); drawFigs(g, [D, Ps], T); cityFG(g, T, { ropes: true }); drawFigs(g, [Fa], T);
     for (const t0 of [0.3, 0.9, 1.5]) flashWhite(g, 0.5 * Math.max(0, 1 - (lt - t0) / 0.08) * (lt > t0 ? 1 : 0)); finish(lt, T, 0); return; }
   // the promoter (a passer in a suit, clipboard) runs a finger down a list; the father on the phone over his shoulder; slightly above
-  const pP = cityPlace(900, 100), Pr = townFig('passer:33', pP.x, pP.y, SA * pP.k, Object.assign({}, TOWN_Q, { lean: 0.1, hFx: 0.22, hFy: -0.6, hBx: 0.24, hBy: -0.62 - 0.08 * seg(lt, 0.3, 1.8), tilt: 0.18 }), { yaw: 0.45, emo: 'look' });
+  const pP = cityPlace(800, 100), Pr = townFig('passer:33', pP.x, pP.y, SA * pP.k, Object.assign({}, TOWN_Q, { lean: 0.1, hFx: 0.22, hFy: -0.6, hBx: 0.24, hBy: -0.62 - 0.08 * seg(lt, 0.3, 1.8), tilt: 0.18 }), { yaw: 0.45, emo: 'look' });
   Pr.pal = TPAL('#2a2e3a', '#1a1d26', '#a0a8c0'); Pr.after = c => { const h = figWorld(Pr, realHand(Pr.pose, 'handF')), s = Pr.s; c.save(); c.translate(h.x, h.y); c.rotate(-0.3); c.fillStyle = '#8a6a44'; c.fillRect(-0.06 * s, -0.12 * s, 0.13 * s, 0.17 * s); c.fillStyle = '#f4f2ea'; c.fillRect(-0.05 * s, -0.1 * s, 0.11 * s, 0.14 * s); c.fillStyle = 'rgba(40,40,60,.6)'; for (let k = 0; k < 7; k++) c.fillRect(-0.04 * s, -0.085 * s + k * 0.018 * s, 0.08 * s, 0.005 * s); c.restore(); };
-  const pF = cityPlace(1060, 160), Fa = townFig('dex_father', pF.x, pF.y, SA * pF.k, Object.assign({}, TOWN_Q, { hFx: 0.1, hFy: -0.8, hBx: 0.05, hBy: -0.45, tilt: 0.06 }), { mir: true, yaw: 0.35, emo: 'look', phone: 'F', pose: { faceFn: faceTalk('smug', Math.abs(Math.sin(lt * 9)) * 0.5, Math.round(lt * 30)) } });
-  camTo({ x: 980, y: 380, z: 1.9 });
+  const pF = cityPlace(1160, 160), Fa = townFig('dex_father', pF.x, pF.y, SA * pF.k, Object.assign({}, TOWN_Q, { hFx: 0.1, hFy: -0.8, hBx: 0.05, hBy: -0.45, tilt: 0.06 }), { mir: true, yaw: 0.35, emo: 'look', phone: 'F', pose: { faceFn: faceTalk('smug', Math.abs(Math.sin(lt * 9)) * 0.5, Math.round(lt * 30)) } });
+  camTo({ x: 980, y: 470, z: 1.7 });
   if (reg('s027', [['promoter', Pr], ['father', Fa]], { noClash: true, noBalance: true })) return;
   cityBG(g, T); drawFigs(g, [Fa, Pr], T); cityFG(g, T, { ropes: false }); finish(lt, T, 0);
 };
@@ -304,7 +307,7 @@ SHOT.c09_s028 = (tl, sh, T) => {
   g.save(); g.translate(960, 560); g.rotate(-0.04); g.fillStyle = '#f4efe2'; g.fillRect(-520, -300, 1040, 600); g.strokeStyle = C.line; g.lineWidth = 5; g.strokeRect(-520, -300, 1040, 600);
   g.fillStyle = 'rgba(60,50,40,.35)'; for (let k = 0; k < 8; k++) g.fillRect(-440, 40 + k * 30, 880 - (k % 3) * 120, 8); g.restore();
   nanaHand(g, 460, 800, 300, 0.25, {}); nanaHand(g, 1460, 800, 300, -0.25, {}); g.setTransform(1, 0, 0, 1, 0, 0);
-  popText(g, 'CITY TITLE FIGHT', 960, 380, seg(tl, 0.12, 0.3) + 0.001, 96, '#1a1414'); popText(g, 'IN THREE WEEKS', 960, 470, seg(tl, 0.35, 0.5) + 0.001, 60, '#5a3a2a'); popText(g, 'DEX VS. KIRITO', 960, 570, seg(tl, 0.6, 0.8) + 0.001, 90, '#c23a3a');
+  popText(g, 'CITY TITLE FIGHT', 960, 380, seg(tl, 0.06, 0.2) + 0.001, 96, '#1a1414'); popText(g, 'IN THREE WEEKS', 960, 470, seg(tl, 0.2, 0.32) + 0.001, 64, '#2a1a14'); popText(g, 'DEX VS. KIRITO', 960, 570, seg(tl, 0.32, 0.46) + 0.001, 92, '#b0201c');
   finish(tl, T, 0.45);
 };
 // ---------------------------------------------------------------- s029: the doctor's office: the eye chart; a chalk boxer's head, one eye crossed out; a chalk licence card stamped DENIED
@@ -327,7 +330,7 @@ SHOT.c09_s030 = (tl, sh, T) => {
   eve(2); gymLight(); lowCam(); const K = k17({ tilt: 0.04 }, { faceFn: faceWrap('bandGrim') }, KX5 - 60); const hd = figWorld(K, rigHead(K.pose));
   camTo({ x: hd.x, y: hd.y + 140, z: 2.8 });
   if (reg('s030', [['kirito', K]], { noFacing: true })) return;
-  gymBG(g, T, { kit: false, gin: { low: true }, dof: 14 }); drawFigs(g, [K], T); g.setTransform(1, 0, 0, 1, 0, 0);
+  gymBG(g, T, { kit: false, dof: 14 }); drawFigs(g, [K], T); g.setTransform(1, 0, 0, 1, 0, 0);
   const e1 = W2S(figWorld(K, add(rigHead(K.pose), P(0.0, -0.01)))), e2 = W2S(figWorld(K, add(rigHead(K.pose), P(0.065, -0.01)))), r = 26;
   for (const [e, t0, sd] of [[e1, 0.3, 400], [e2, 0.75, 410]]) { chalk(g, [P(e.x - r, e.y - r), P(e.x + r, e.y + r)], seg(tl, t0, t0 + 0.12), 9, sd); chalk(g, [P(e.x + r, e.y - r), P(e.x - r, e.y + r)], seg(tl, t0 + 0.12, t0 + 0.24), 9, sd + 1); }
   finish(tl, T); GYM_IN.Ey = 540;
@@ -338,7 +341,7 @@ SHOT.c09_s031 = (tl, sh, T) => {
   camTo({ x: 1000, y: 470, z: 1.35 });
   if (reg('s031', [['doctor', D]], { noBalance: true })) return;
   docBG(g, T); drawFigs(g, [D], T); const h = W2S(figWorld(D, realHand(D.pose, 'handF')), D.par);
-  g.setTransform(1, 0, 0, 1, 0, 0); g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgba(255,250,220,.35)'; g.beginPath(); g.moveTo(h.x, h.y); g.lineTo(h.x + 320, h.y - 60); g.lineTo(h.x + 320, h.y + 40); g.closePath(); g.fill(); g.restore();
+  g.setTransform(1, 0, 0, 1, 0, 0); g.save(); g.translate(h.x, h.y); g.rotate(-0.1); g.fillStyle = '#c8ccd4'; g.fillRect(-10, -6, 60, 12); g.strokeStyle = C.line; g.lineWidth = 3; g.strokeRect(-10, -6, 60, 12); g.fillStyle = '#fffbe0'; g.fillRect(46, -5, 6, 10); g.restore(); g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgba(255,250,220,.35)'; g.beginPath(); g.moveTo(h.x + 50, h.y - 5); g.lineTo(h.x + 340, h.y - 70); g.lineTo(h.x + 340, h.y + 40); g.closePath(); g.fill(); g.restore();
   const cx = h.x + 400, cy = h.y - 20; chalkHead(g, cx, cy, 90, seg(tl, 0, 0.4), 500); chalk(g, [P(cx - 60, cy + 150), P(cx - 90, cy + 380)], seg(tl, 0.2, 0.5), 8, 510); chalk(g, [P(cx + 60, cy + 150), P(cx + 90, cy + 380)], seg(tl, 0.2, 0.5), 8, 511);
   docFG(g, T); chalkStamp(g, 'FORFEIT', 960, 300, seg(tl, 1.05, 1.4), -0.08); finish(tl, T, 0.2);
 };
@@ -369,8 +372,8 @@ SHOT.c09_s034 = (tl, sh, T) => {
   camTo({ x: 1020, y: 520, z: 1.35 });
   if (reg('s034', [['kirito', K], ['doctor', D]], { noClash: true, noBalance: true })) return;
   hospBG(g, T); drawFigs(g, [K], T); g.setTransform(1, 0, 0, 1, 0, 0); hospBlanket(g, T, 900); drawFigs(g, [D], T);
-  const N = nanaF(0, 0, 1, { back: true, aid: false, q: Object.assign({}, NSIT, { lean: 0.05, tilt: 0.04 }) }); N.pose.legs = false; Object.assign(N, { x: 520, y: 1380, s: 900 * 0.76, screen: true, blur: 6, lk: 0.5 });
-  g.save(); g.filter = 'blur(6px)'; g.fillStyle = '#e07a2a'; g.fillRect(250, 1060, 560, 60); g.fillRect(260, 760, 60, 320); g.restore(); drawFigs(g, [N], T, { rays: false }); hospFG(g, T); finish(tl, T, 0.2);
+  const N = nanaF(0, 0, 1, { back: true, aid: false, q: Object.assign({}, NSIT, { lean: 0.05, tilt: 0.04 }) }); N.pose.legs = false; Object.assign(N, { x: 470, y: 1330, s: 1000 * 0.76, screen: true, blur: 6, lk: 0.5 });
+  g.save(); g.filter = 'blur(6px)'; g.fillStyle = '#e07a2a'; g.beginPath(); g.roundRect(230, 860, 480, 260, 30); g.fill(); g.restore(); drawFigs(g, [N], T, { rays: false }); hospFG(g, T); finish(tl, T, 0.2);
 };
 // ---------------------------------------------------------------- s035: the gym's wall calendar flips its months, each crossed out except the last; Kirito skips out of focus behind
 SHOT.c09_s035 = (tl, sh, T) => {
@@ -379,10 +382,10 @@ SHOT.c09_s035 = (tl, sh, T) => {
   if (reg('s035', [['kirito', K]], { noBalance: true })) return;
   gymBG(g, T, { kit: false, dof: 8 }); drawFigs(g, [K], T); g.setTransform(1, 0, 0, 1, 0, 0);
   const n = Math.min(11, Math.floor(seg(tl, 0.1, 2.0) * 11.99)), MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'], last = n >= 11;
-  const cx = 1380, cy = 520; g.save(); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 30; g.fillStyle = '#f4efe2'; g.fillRect(cx - 260, cy - 300, 520, 620); g.restore();
+  const cx = 1380, cy = 520; wl(g, 3, 'rgba(40,30,20,.8)'); line2(g, cx - 80, cy - 300, cx, cy - 380); line2(g, cx + 80, cy - 300, cx, cy - 380); g.fillStyle = '#8a8a90'; g.beginPath(); g.arc(cx, cy - 380, 8, 0, 7); g.fill(); g.save(); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 30; g.fillStyle = '#f4efe2'; g.fillRect(cx - 260, cy - 300, 520, 620); g.restore();
   g.fillStyle = '#b8342e'; g.fillRect(cx - 260, cy - 300, 520, 110); g.fillStyle = '#fff'; g.font = '800 80px Inter, sans-serif'; g.textAlign = 'center'; g.fillText(MON[(n + 1) % 12], cx, cy - 212);
-  g.fillStyle = '#2a2420'; g.font = '600 28px Inter, sans-serif'; for (let d = 0; d < 30; d++) g.fillText(String(d + 1), cx - 210 + (d % 7) * 70, cy - 130 + Math.floor(d / 7) * 82);
-  if (!last) { chalk(g, [P(cx - 230, cy - 170), P(cx + 230, cy + 300)], 1, 10, 700 + n); chalk(g, [P(cx + 230, cy - 170), P(cx - 230, cy + 300)], 1, 10, 720 + n); }
+  g.fillStyle = '#2a2420'; g.font = '600 28px Inter, sans-serif'; for (let d = 0; d < 31; d++) g.fillText(String(d + 1), cx - 210 + (d % 7) * 70, cy - 130 + Math.floor(d / 7) * 82);
+  if (!last) { wl(g, 16, 'rgba(200,30,30,.9)'); line2(g, cx - 230, cy - 170, cx + 230, cy + 300); line2(g, cx + 230, cy - 170, cx - 230, cy + 300); }
   else { chalk(g, chalkArc(cx - 210 + 6 * 70, cy - 140 + 4 * 82, 40, 0, 7, 20), seg(tl, 2.1, 2.5), 7, 760); }
   const fp = (seg(tl, 0.1, 2.0) * 11.99) % 1; if (!last && fp < 0.5) { g.save(); g.translate(cx, cy - 300); g.scale(1, 1 - fp * 2); g.fillStyle = '#e8e2d2'; g.fillRect(-260, 0, 520, 620); g.restore(); }
   finish(tl, T, 0.45);

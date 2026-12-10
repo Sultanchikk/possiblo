@@ -9,7 +9,7 @@ const eve = (k = 0) => gymMood(['evening', 'evening', 'night', 'day', 'evening']
   { win: [170, 190, 220], sky: ['#2a3448', '#8a9ab0'] },    // winter
   { win: [220, 230, 170], sky: ['#4a5a6a', '#d8dcb0'] },    // spring
   { win: [255, 130, 60], sky: ['#5a2a3a', '#ff9a40'] }][k] || { win: [255, 160, 90], sky: ['#3a3058', '#e08a50'] });
-function kirAge(age, q, o = {}, x = KX5, y = FLY) { const s = 400 * AGE_S[age]; return { x: x + OX, y: y + OY, s, mir: true, pose: toPose(Object.assign({}, STANDQ, { hy: -0.44, fFx: -0.07, fBx: 0.08, hFx: -0.04, hBx: 0.07 }, q), Object.assign({ faceFn: faceWrap('bandFlat'), yaw: 0.25, headFx: wrapFx(), noContact: false, armFOver: true, armBOver: true }, o)) }; }
+function kirAge(age, q, o = {}, x = KX5, y = FLY) { const s = 400 * AGE_S[age]; return { x: x + OX, y: y + OY, s, mir: true, pose: toPose(Object.assign({}, STANDQ, { hy: -0.45, lean: 0.02, fFx: -0.07, fBx: 0.08, hFx: -0.1, hFy: -0.44, hBx: 0.12, hBy: -0.44 }, q), Object.assign({ faceFn: faceWrap('bandFlat'), yaw: 0.25, headFx: wrapFx(), noContact: false, armFOver: true, armBOver: true }, o)) }; }
 function nanaStand(q = {}, o = {}, x = NX5, y = FLY) { return nanaF(x + OX, y + OY, 400, Object.assign({ q: Object.assign({ hx: 0, hy: -0.41, lean: 0.08, fFx: -0.07, fBx: 0.08, hFx: 0.03, hFy: -0.42, hBx: 0.12, hBy: -0.44, tilt: 0.06 }, q), emo: 'nanaLook' }, o)); }
 // Nana's arm out, coin pinched, then released (handB = far arm, in front)
 const NDROP = { hBx: 0.3, hBy: -0.55, lean: 0.1 };
