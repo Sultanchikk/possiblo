@@ -238,7 +238,7 @@ const HM_CUT24 = 1.56;
 function hmClassKids(T, whisper) {   // the class on the far side: columns x 1560 and 1960, three rows; whispering pairs lean together
   const L = [], seeds = [[51, 52, 53], [54, 55, 56]];
   // two whispering pairs (same row, across the aisle) + one turned round in the middle row; no two heads stacked on screen
-  [[1560, 40, 51, 0], [1960, 40, 54, 1], [1560, 540, 53, 2], [1960, 290, 55, 3]].forEach(([x, z, sd, j]) => { const i = x > 1700 ? 1 : 0, ph = Math.floor(j / 2) * 2.1, w = whisper ? Math.max(0, Math.sin(T * 1.3 + ph)) : 0;
+  [[1560, 40, 51, 0], [1960, 40, 54, 1], [1560, 540, 58, 2], [1960, 290, 55, 3]].forEach(([x, z, sd, j]) => { const i = x > 1700 ? 1 : 0, ph = Math.floor(j / 2) * 2.1, w = whisper ? Math.max(0, Math.sin(T * 1.3 + ph)) : 0;
     const talk = w > 0.3 && Math.floor(T * 7 + sd) % 2 === 0, lean = (i ? 1 : -1) * 0.05 * w;
     const F = hmPupil(sd, x + 105, z, { emo: j === 2 ? 'hmSide' : talk ? 'hmWhisA' : 'hmWhisB', yaw: 0.3 + 0.1 * w, q: { lean: 0.1 + 0.05 * w, tilt: 0.05 + lean * 2 } }); F.wz = z; hmReach(F); L.push(F); });
   return L;
