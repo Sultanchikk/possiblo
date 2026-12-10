@@ -30,6 +30,12 @@ The script and voice half is finished. Chunk 1 was built in `engine3` (`engine3/
 **Signature device of this film (user choice 2026-12-10): the sonar** (`docs/INNER_VIEW.md`): every time Kirito reads a punch, the world goes black and purple sound rings reveal it; it grows from blurry and short (early chunks, he still gets hit) to sharp and arena-wide (finale). Plan the sonar beats and their growth in the shot tables before animating. **Explanations of reflexes and the brain: the control room in Kirito's head.** Blueprint, thermal and paper flap only once or twice each.
 The number-stamp variant for facts is still open (`docs/FACT_DEVICE.md`): ask the user before the first fact shot.
 
+## Next films (pre-production; production sessions ignore these)
+| Title | Folder | Genre | State |
+|---|---|---|---|
+| What If You Were the Strongest but Pretended to Be the Weakest? | `film/hidden_strength/` | action_saga | pre-production: script and voices (started 2026-12-10) |
+| What If You Could Absorb Any Material You Touch? | `film/absorb_touch/` | science_power | pre-production: script and voices (started 2026-12-10) |
+
 ## Past films
 | Title | Where | State |
 |---|---|---|
