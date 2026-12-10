@@ -219,8 +219,18 @@ function nanaFingers(ctx, o) {   // index finger + thumb drawn again over whatev
 // a full Nana (0.76 of an adult); back = seen from behind (no face)
 function nanaFig(x, y, s, o = {}) {
   const pose = toPose(Object.assign({ hx: 0.0, hy: -0.4, lean: 0.12, fFx: -0.08, fBx: 0.08, hFx: 0.2, hFy: -0.52, hBx: 0.24, hBy: -0.5, tilt: 0.06 }, o.q || {}),
-    { faceFn: o.back ? () => {} : faceRubber, emo: 'look', noContact: true, noHood: true, noPocket: true, headUnder: nanaUnder, headFx: nanaHead(Object.assign({ back: !!o.back }, o.head || {})), bodyFx: nanaBody, neckFx: nanaNeck });
+    { faceFn: o.back ? () => {} : faceRubber, emo: 'look', noContact: true, noHood: true, noPocket: true, headUnder: nanaUnder, headFx: nanaHead(Object.assign({ back: !!o.back }, o.head || {})), bodyFx: nanaBody, neckFx: o.back ? nanaNeckBack : nanaNeck });
   return { x, y, s: s * 0.76, mir: !!o.mir, pal: NANA_PAL, pose };
+}
+// fan hair: short crop, curls, a bun or a buzz, in dark browns and black, drawn on the skull behind the face
+function fanHair(seed) { const r = rng(seed * 7 + 3), kind = Math.floor(r() * 4), col = ['#16121a', '#2a1c16', '#3a2a1e', '#1c1a22'][Math.floor(r() * 4)];
+  return (ctx, R) => { ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R * 1.0, 0, 7); ctx.clip(); ctx.fillStyle = col;
+    if (kind === 0) { ctx.beginPath(); ctx.moveTo(-R * 1.05, -R * 0.1); ctx.quadraticCurveTo(-R * 0.9, -R * 1.15, R * 0.3, -R * 1.05); ctx.quadraticCurveTo(R * 0.9, -R * 0.85, R * 0.95, -R * 0.45); ctx.quadraticCurveTo(R * 0.3, -R * 0.62, -R * 0.4, -R * 0.55); ctx.quadraticCurveTo(-R * 0.7, -R * 0.3, -R * 0.75, 0); ctx.closePath(); ctx.fill(); }
+    else if (kind === 1) { for (let i = 0; i < 16; i++) { const a = Math.PI * (1.0 + i / 15), rr = R * 0.9; ctx.beginPath(); ctx.arc(Math.cos(a) * rr, Math.sin(a) * rr * 0.95, R * 0.2, 0, 7); ctx.fill(); } }
+    else if (kind === 2) { ctx.fillRect(-R, -R, R * 2, R * 0.45); }
+    ctx.restore();
+    if (kind === 3) { ctx.beginPath(); ctx.arc(-R * 0.7, -R * 0.78, R * 0.28, 0, 7); ctx.fillStyle = col; ctx.fill(); wl(ctx, R * 0.05, C.line); ctx.stroke(); }
+    ctx.beginPath(); ctx.arc(0, 0, R, Math.PI * 1.15, Math.PI * 1.7); wl(ctx, R * 0.03, 'rgba(255,220,190,.35)'); ctx.stroke(); };
 }
 // a fan as a full figure (crowd close-up): palette per seed, scream face, fist or phone up
 const FAN_COLS = [['#3a4a7a', '#26314f'], ['#7a2f3a', '#4f1e26'], ['#2f5a4a', '#1e3b30'], ['#8a5a2a', '#5a3a1a'], ['#4a3a6a', '#2f2545'], ['#22262e', '#121418'], ['#6a6a72', '#45454b'], ['#2a4a6a', '#1a3045']];
@@ -232,5 +242,5 @@ function fanFig(x, y, s, seed, o = {}) {
   const handFx = (ctx, fc, fu, oo, back) => { if (back !== ph) return; ctx.save(); ctx.translate(fc.x, fc.y - 0.02); ctx.rotate(-0.1);
     ctx.beginPath(); ctx.roundRect(-0.022, -0.05, 0.044, 0.08, 0.008); ctx.fillStyle = '#16151c'; ctx.fill(); wl(ctx, 0.004, '#000'); ctx.stroke();
     ctx.fillStyle = 'rgba(215,235,255,.95)'; ctx.fillRect(-0.017, -0.044, 0.034, 0.066); ctx.restore(); };
-  return { x, y, s, mir, pal, pose: toPose(q, { faceFn: faceRubber, emo: r() < 0.5 ? 'scream' : 'open', legs: false, noContact: true, acc: null, armFOver: !ph, armBOver: ph, handFx }) };
+  return { x, y, s, mir, pal, pose: toPose(q, { faceFn: faceRubber, yaw: (r() - 0.5) * 0.7, gaze: [(r() - 0.5) * 1.2, 0.5 + r() * 0.3], gazeSeed: seed, emo: ['scream', 'open', 'look', 'open'][Math.floor(r() * 4)], legs: false, noContact: true, acc: null, headBack: fanHair(seed), armFOver: !ph, armBOver: ph, handFx }) };
 }

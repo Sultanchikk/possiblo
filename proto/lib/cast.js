@@ -143,6 +143,12 @@ function nanaBody(ctx, n, h, o, shF, shB) {   // cardigan: button band, two pock
   // knit texture: fine vertical ribs
   wl(ctx, 0.0015, 'rgba(255,255,255,.08)'); for (let k = -5; k <= 5; k++) line2(ctx, n.x + k * 0.012, n.y + 0.05, h.x + k * 0.012, h.y - 0.01);
 }
+function nanaNeckBack(ctx, n) {   // seen from behind: the cardigan's knit collar stands up round the neck
+  const col = cc => { cc.moveTo(n.x - 0.052, n.y + 0.03); cc.quadraticCurveTo(n.x - 0.056, n.y - 0.03, n.x - 0.032, n.y - 0.062); cc.quadraticCurveTo(n.x, n.y - 0.072, n.x + 0.034, n.y - 0.06); cc.quadraticCurveTo(n.x + 0.058, n.y - 0.028, n.x + 0.054, n.y + 0.03); cc.closePath(); };
+  ctx.beginPath(); col(ctx); ctx.fillStyle = '#2b827e'; ctx.fill(); wl(ctx, 0.008, C.line); ctx.stroke();
+  ctx.save(); ctx.beginPath(); col(ctx); ctx.clip(); wl(ctx, 0.0035, 'rgba(8,46,46,.55)'); for (let k = -5; k <= 5; k++) line2(ctx, n.x + k * 0.01, n.y - 0.07, n.x + k * 0.011, n.y + 0.03);
+  ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(n.x - 0.06, n.y - 0.08, 0.12, 0.03); ctx.restore();
+}
 function nanaNeck(ctx, n) {   // blouse collar points over the cardigan
   for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(n.x, n.y + 0.012); ctx.lineTo(n.x + s * 0.04, n.y + 0.004); ctx.lineTo(n.x + s * 0.026, n.y + 0.042); ctx.closePath(); ctx.fillStyle = '#efe8f2'; ctx.fill(); wl(ctx, 0.0035, C.line); ctx.stroke(); }
 }
@@ -237,7 +243,7 @@ function realHand(p, which) {
 function figWorld(F, q) { const x = F.mir ? -q.x : q.x; return P(F.x + x * F.s, F.y + q.y * F.s); }
 function figLocal(F, w) { return P((w.x - F.x) / F.s * (F.mir ? -1 : 1), (w.y - F.y) / F.s); }
 function drawFig(ctx, F, t) {
-  ctx.save(); ctx.translate(F.x, F.y); if (F.mir) ctx.scale(-1, 1);
+  ctx.save(); ctx.translate(F.x, F.y); if (F.sx) ctx.scale(F.sx, 1); if (F.mir) ctx.scale(-1, 1);   // sx: orbit squash
   if (F.rot) { ctx.translate(F.px * F.s, F.py * F.s); ctx.rotate(F.rot); ctx.translate(-F.px * F.s, -F.py * F.s); }
   const go = () => hero(ctx, 0, 0, F.s, F.pose, t);
   F.out = F.pal ? withPalette(F.pal, go) : go();

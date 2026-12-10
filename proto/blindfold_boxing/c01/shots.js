@@ -69,7 +69,7 @@ SHOT.c01_s007 = (tl, sh, T) => {   // ECU shut lids, slow push, lids glow under 
 SHOT.c01_s008 = (tl, sh, T) => {   // flash insert: this morning, the doctor's penlight, eyes open for the first time
   if (QA_MODE) return; officeBG(g);
   const keep = { ...LIT }; Object.assign(LIT, { key: [255, 250, 240], rim: [255, 255, 250], backK: 0.25, rays: 0, falloff: 0 });
-  const Sx = 2300, F = { x: 760, y: 560 + 0.92 * Sx, s: Sx, mir: false, screen: true, pose: toPose({ hx: 0, hy: -0.4, lean: 0.04, fFx: -0.17, fBx: 0.17, hFx: 0.14, hFy: -0.5, hBx: 0.2, hBy: -0.5, tilt: 0.03 }, { faceFn: faceRubber, emo: tl < 0.12 ? 'look' : 'dazzled', plaster: 'cheekStars', legs: false, noContact: true }) };
+  const Sx = 2300, F = { x: 760, y: 560 + 0.92 * Sx, s: Sx, mir: false, screen: true, pose: toPose({ hx: 0, hy: -0.4, lean: 0.04, fFx: -0.17, fBx: 0.17, hFx: 0.14, hFy: -0.5, hBx: 0.2, hBy: -0.5, tilt: 0.03 }, { faceFn: faceRubber, gaze: [0.55, -0.1], emo: tl < 0.12 ? 'look' : 'dazzled', plaster: 'cheekStars', legs: false, noContact: true }) };
   drawFigs(g, [F], 0, { rays: false });
   Object.assign(LIT, keep);
   // doctor's white-coat sleeve and hand from the right, pinching a steel penlight
@@ -154,10 +154,14 @@ SHOT.c01_s015c = (tl, sh, T) => {   // knee height: his right hand already risin
   finish(tl, T); if (Math.round(tl * 30) === 14) flashWhite(g, 0.25);
 };
 SHOT.c01_s016 = (tl, sh, T) => {   // slow drift round the frozen dodge (parallax) + a chalk arc measuring the angle
-  frozenArena(); const S = tableau(2, { hair: 1, st: 1.8 }), u = eio(tl / 2.1);
-  camTo({ x: lerp(880, 975, u), y: lerp(585, 560, u), z: lerp(1.9, 2.05, u), rot: lerp(-0.03, 0.025, u) });
+  // 2D orbit: the camera swings round the pair. Spacing compresses by cos, the nearer fighter grows and is drawn last,
+  // faces and chests turn against the camera (Kirito more frontal as Dex turns away), the arena slides behind (parallax).
+  frozenArena(); const u = eio(tl / 2.1), th = lerp(-0.3, 0.3, u);
+  const S = tableau(2, { hair: 1, st: 1.8, kir: { yaw: 0.5 - th }, dex: { yaw: 0.55 + th } }), m = (KX + DX0) / 2;
+  for (const F of [S.K, S.D]) { const dx = F.x - m, z = dx * Math.sin(th); F.x = m + dx * Math.cos(th); F.s *= 1 - z * 0.0006; }
+  camTo({ x: lerp(840, 1010, u), y: lerp(585, 560, u), z: lerp(1.9, 2.05, u), rot: lerp(-0.03, 0.025, u) });
   if (reg('s016', [['kirito', S.K], ['dex', S.D]], { noClash: true })) return;
-  stageBG(g, ST0, { motes: ST0 + tl * 0.1 }); drawFigs(g, [S.Rf, S.D, S.K], ST0);
+  stageBG(g, ST0, { motes: ST0 + tl * 0.1 }); drawFigs(g, th > 0 ? [S.Rf, S.K, S.D] : [S.Rf, S.D, S.K], ST0);
   const sh0 = figWorld(S.D, rigShoulder(S.D.pose, 'handB')), gl = figWorld(S.D, realHand(S.D.pose, 'handB')), ear = figWorld(S.K, add(rigHead(S.K.pose), P(-0.04, -0.02)));
   const o = W2S(sh0), a = W2S(gl), b = W2S(ear), A = Math.atan2(a.y - o.y, a.x - o.x), B = Math.atan2(b.y - o.y, b.x - o.x), R = dist(o, a) * 1.25;
   chalk(g, [o, P(o.x + Math.cos(A) * R * 1.15, o.y + Math.sin(A) * R * 1.15)], seg(tl, 0.2, 0.6), 4, 31);

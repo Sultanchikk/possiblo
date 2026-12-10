@@ -13,7 +13,7 @@ function kirPose(k, o = {}) {
   const q = k <= 1 ? mixQ(KQ0, KQ1, eio(clamp(k, 0, 1))) : mixQ(KQ1, KQ2, eio(clamp(k - 1, 0, 1)));
   if (k > 1) { const tgt = figLocal(FIG_K(), dexJaw()), u = 1 - (1 - clamp(k - 1, 0, 1)) ** 2, st = P(0.2, -0.6);   // rising from the chest to the jaw
     q.hBx = lerp(st.x, tgt.x, u); q.hBy = lerp(st.y, tgt.y, u) + Math.sin(u * Math.PI) * 0.05; }
-  return toPose(q, Object.assign({ faceFn: faceRubber, yaw: 0.5, emo: k > 1.3 ? 'closedGrim' : 'closed', plaster: 'cheekStars', gloves: 'kirito', noContact: true, armFOver: true, armBOver: true, sway: 0 }, o));
+  return toPose(q, Object.assign({ faceFn: faceRubber, yaw: 0.5, pitch: -0.06, emo: k > 1.3 ? 'closedGrim' : 'closed', plaster: 'cheekStars', gloves: 'kirito', noContact: true, armFOver: true, armBOver: true, sway: 0 }, o));
 }
 // Dex keys: his cross goes with the far arm (shoulder in front of the neck); near hand guards the chin
 const DQ = { hx: 0.1, hy: -0.4, lean: 0.18, fFx: -0.07, fBx: 0.24, hFx: 0.27, hFy: -0.7, tilt: -0.04, dy: 0 };
@@ -27,7 +27,7 @@ function dexPose(k, o = {}) {
   const hl = figLocal(F, gw), sh = rigShoulder(toPose(q), 'handB'), d = dist(sh, hl), u = d > 0 ? P((hl.x - sh.x) / d, (hl.y - sh.y) / d) : P(1, 0);
   const hand = P(hl.x - u.x * 0.03, hl.y - u.y * 0.03);   // realHand() adds 0.03 along the arm: aim the wrist so the glove centre lands on gw
   q.hBx = hand.x; q.hBy = hand.y; q.lean += 0.08 * eio(clamp(k, 0, 1)); q.hx += 0.04 * eio(clamp(k, 0, 1)); { const nx = q.hx + q.lean * 0.29; q.hFx = nx + 0.075; q.hFy = q.hy - 0.3; } q.tilt = -0.04 - 0.03 * clamp(k, 0, 1);
-  return toPose(q, Object.assign({ faceFn: faceRubber, yaw: 0.55, emo: 'angry', acc: 'band', gloves: 'dex', noContact: true, armFOver: true, armBOver: false, sway: 0, headFx: dexNose(0) }, o));
+  return toPose(q, Object.assign({ faceFn: faceRubber, yaw: 0.55, pitch: 0.12, gaze: [0.75, 0.3], gazeSeed: 2, emo: 'angry', acc: 'band', gloves: 'dex', noContact: true, armFOver: true, armBOver: false, sway: 0, headFx: dexNose(0) }, o));
 }
 function dexJaw() { const hc = rigHead(toPose({ ...DQ, lean: DQ.lean + 0.08, hx: DQ.hx + 0.04 })); return add(figWorld(FIG_D(), P(hc.x + 0.06, hc.y + 0.13)), P(-6, 40)); }
 // Dex's nose: a thin white hook with a nostril that flares on the breath in
@@ -42,7 +42,7 @@ function dexNose(flare) { return (ctx, R) => {
 }; }
 // referee: stands deep in the ring, hands open, watching
 function refPose(t) { const b = 0; return toPose({ hx: 0.02, hy: -0.39, lean: 0.12, fFx: -0.14, fBx: 0.16, hFx: 0.22, hFy: -0.52, hBx: 0.28, hBy: -0.5, tilt: 0.05 },
-  { faceFn: faceRubber, yaw: 0.3, emo: 'look', noContact: true, noHood: true, noPocket: true, headFx: refHead, neckFx: bowTie, bodyFx: refBody, armFOver: false, armBOver: false }); }
+  { faceFn: faceRubber, yaw: 0.3, gaze: [0.7, 0.4], gazeSeed: 3, emo: 'look', noContact: true, noHood: true, noPocket: true, headFx: refHead, neckFx: bowTie, bodyFx: refBody, armFOver: false, armBOver: false }); }
 const FIG_R = () => ({ x: 1470, y: FL - 46, s: 0.86 * SK, mir: true, pal: REF_PAL });
 // fighters for one frame: k phase, extra opts per figure, kirito hairs amount
 function tableau(k, o = {}) {

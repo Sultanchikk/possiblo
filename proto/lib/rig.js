@@ -102,7 +102,7 @@ function hero(ctx, X, Y, S, p, t) {
 
   // ---- legs ----
   function leg(hp, foot, back, fang) {
-    fang = fang || 0;
+    fang = fang || 0; const DK = back ? DEPTH_FAR : DEPTH_NEAR;
     const ankle = P(foot.x - (fang > 0 ? fang * 0.05 : 0), foot.y - 0.028 - Math.abs(fang) * 0.05);
     const { j: knee } = ik(hp, ankle, TH, SH, 1);
     const jc = back ? C.jeanSh : C.jean;
@@ -125,7 +125,7 @@ function hero(ctx, X, Y, S, p, t) {
     for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(ankle.x + 0.008 + k * 0.012, ankle.y - 0.012 + k * 0.004); ctx.lineTo(ankle.x + 0.018 + k * 0.012, ankle.y - 0.004 + k * 0.004); ctx.stroke(); }
     ctx.restore();
     // jeans
-    const jeans = c => { limb(c, hp, knee, 0.031, 0.03, 0.027, 0.5); limb(c, knee, ankle, 0.027, 0.026, 0.024, 0.5); };
+    const jeans = c => { limb(c, hp, knee, 0.031 * DK, 0.03 * DK, 0.027 * DK, 0.5); limb(c, knee, ankle, 0.027 * DK, 0.026 * DK, 0.024 * DK, 0.5); };
     part(ctx, jeans, o, jc, C.jeanSh, C.jeanRim, 0.022, 0.008 * RK);
     // seams / folds
     ctx.lineWidth = 0.004; ctx.strokeStyle = 'rgba(10,14,35,.55)'; ctx.lineCap = 'round';
@@ -150,8 +150,8 @@ function hero(ctx, X, Y, S, p, t) {
   // ---- arms ----
   function arm(sh, hand, back) {
     const { j: el, e: wr } = ik(sh, hand, UA, FA, p.armBend ?? -1);
-    const hc0 = back ? C.hoodSh : C.hood;
-    const a = c => { limb(c, sh, el, 0.03, 0.03, 0.027, 0.4); limb(c, el, wr, 0.027, 0.027, 0.024, 0.4); };
+    const hc0 = back ? C.hoodSh : C.hood, DK = back ? DEPTH_FAR : DEPTH_NEAR;
+    const a = c => { limb(c, sh, el, 0.03 * DK, 0.03 * DK, 0.027 * DK, 0.4); limb(c, el, wr, 0.027 * DK, 0.027 * DK, 0.024 * DK, 0.4); };
     part(ctx, a, o, hc0, C.hoodSh, C.hoodRim, 0.024, 0.009 * RK);
     const L = dist(sh, el), u = P((el.x - sh.x) / L, (el.y - sh.y) / L), n = P(-u.y, u.x);
     const fu0 = P((wr.x - el.x) / dist(el, wr), (wr.y - el.y) / dist(el, wr)), fn = P(-fu0.y, fu0.x);
@@ -175,7 +175,8 @@ function hero(ctx, X, Y, S, p, t) {
     part(ctx, fist, o, back ? '#1f1c25' : '#25222c', C.skinSh, C.skinRim, 0.016, 0.007 * RK);
     ctx.lineWidth = 0.004; ctx.strokeStyle = C.skinLine;
     ctx.beginPath(); ctx.arc(fc.x, fc.y, 0.013, Math.atan2(fu.y, fu.x) - 0.9, Math.atan2(fu.y, fu.x) + 0.9); ctx.stroke();
-    if (p.gloves) glove(ctx, fc, fu, o, back, p.gloves); else if (p.handFx) p.handFx(ctx, fc, fu, o, back);
+    { const gz = 1 + (back ? (p.gloveZB || 0) : (p.gloveZF || 0)), gk = DK * gz; ctx.save(); ctx.translate(fc.x, fc.y); ctx.scale(gk, gk); ctx.translate(-fc.x, -fc.y);
+    if (p.gloves) glove(ctx, fc, fu, o / gk, back, p.gloves); else if (p.handFx) p.handFx(ctx, fc, fu, o, back); ctx.restore(); }
     // wrist cuff
     const cc = lerpP(el, wr, 0.82); const ang = Math.atan2(wr.y - el.y, wr.x - el.x);
     if (SHOW_CUFFS) {
@@ -213,11 +214,18 @@ function hero(ctx, X, Y, S, p, t) {
     c.closePath();
   };
   part(ctx, body, o, C.hood, C.hoodSh, C.hoodRim, 0.04, 0.011 * RK);
+  const BY = p.bodyYaw ?? (p.yaw || 0) * 0.7, BDX = Math.sin(BY) * 0.042;
+  if (Math.abs(BY) > 0.01) {   // side plane of the torso: a darker band on the trailing edge, a seam where front meets side
+    ctx.save(); ctx.beginPath(); body(ctx); ctx.clip(); const sx = BY > 0 ? shF.x - 0.03 : shB.x + 0.03, w = Math.abs(Math.sin(BY)) * 0.075, dir = BY > 0 ? 1 : -1;
+    const sg = ctx.createLinearGradient(sx, 0, sx + dir * (w + 0.02), 0); sg.addColorStop(0, 'rgba(10,6,24,.45)'); sg.addColorStop(w / (w + 0.02), 'rgba(10,6,24,.3)'); sg.addColorStop(1, 'rgba(10,6,24,0)');
+    ctx.fillStyle = sg; ctx.fillRect(Math.min(sx, sx + dir * (w + 0.02)), n.y - 0.05, w + 0.02, h.y - n.y + 0.1);
+    ctx.lineWidth = 0.003; ctx.strokeStyle = C.hoodLine; ctx.beginPath(); ctx.moveTo(sx + dir * w, n.y + 0.06); ctx.quadraticCurveTo(sx + dir * (w + 0.008), (n.y + h.y) / 2, sx + dir * w * 0.9, h.y - 0.01); ctx.stroke(); ctx.restore(); }
   // ribbed hem band
   const hem = c => { c.moveTo(h.x - 0.074, h.y - 0.014); c.quadraticCurveTo(h.x - 0.006, h.y - 0.002, h.x + 0.068, h.y - 0.016); c.lineTo(h.x + 0.068, h.y + 0.01); c.quadraticCurveTo(h.x - 0.006, h.y + 0.024, h.x - 0.074, h.y + 0.012); c.closePath(); };
   part(ctx, hem, o * 0.8, C.hoodRib, C.hoodSh, C.hoodRim, 0.02, 0.008 * RK);
   ctx.lineWidth = 0.0026; ctx.strokeStyle = C.hoodLine;
   for (let k = 1; k < 14; k++) { const xx = lerp(h.x - 0.07, h.x + 0.064, k / 14); ctx.beginPath(); ctx.moveTo(xx, h.y - 0.008 - Math.sin(k / 14 * Math.PI) * 0.008); ctx.lineTo(xx, h.y + 0.012 + Math.sin(k / 14 * Math.PI) * 0.006); ctx.stroke(); }
+  ctx.save(); ctx.translate(BDX, 0); ctx.translate(h.x, 0); ctx.scale(Math.cos(BY), 1); ctx.translate(-h.x, 0);
   if (p.bodyFx) p.bodyFx(ctx, n, h, o, shF, shB);
   // kangaroo pocket
   if (!p.noPocket) {
@@ -234,7 +242,7 @@ function hero(ctx, X, Y, S, p, t) {
   const hg = ctx.createRadialGradient(n.x + 0.04, n.y + 0.07, 0.005, n.x + 0.04, n.y + 0.07, 0.11);
   hg.addColorStop(0, 'rgba(200,170,255,.28)'); hg.addColorStop(1, 'rgba(200,170,255,0)'); ctx.fillStyle = hg; ctx.fillRect(n.x - 0.2, n.y - 0.1, 0.4, 0.4);
   ctx.restore();
-  // badge: small yellow ring on the chest
+  // badge: small yellow ring on the chest (still in the turned-chest frame)
   ctx.beginPath(); ctx.arc(n.x - 0.045, n.y + 0.065, 0.009, 0, 7); ctx.lineWidth = 0.0065; ctx.strokeStyle = C.line; ctx.stroke();
   ctx.lineWidth = 0.004; ctx.strokeStyle = '#f2c531'; ctx.stroke();
   // hood bunched around the neck (sits behind the head)
@@ -263,6 +271,7 @@ function hero(ctx, X, Y, S, p, t) {
     ctx.beginPath(); ctx.roundRect(bot.x - 0.004, bot.y - 0.002, 0.008, 0.014, 0.003); ctx.fillStyle = '#cfc6d8'; ctx.fill(); ctx.lineWidth = 0.003; ctx.strokeStyle = C.line; ctx.stroke();
   }
 
+  ctx.restore();   // end of the turned-chest frame
   if (!p.armFOver) out.armF = arm(shF, p.handF, false);
   if (p.acc) accNeck(ctx, n, t, p.acc, o);
   if (p.neckFx) p.neckFx(ctx, n, t, o);
@@ -287,7 +296,9 @@ function hero(ctx, X, Y, S, p, t) {
   if (p.headBack) p.headBack(ctx, R, t, o);
   const faceLayer = c => { if (p.faceFn) p.faceFn(c, R, p.emo || 'calm', t); else face(c, R, p.face || {}, t);
     if (p.glasses) glasses(c, R, p.glasses, t); if (p.plaster) facePlaster(c, R, p.plaster, o); };
-  if (Math.abs(p.yaw || 0) > 0.01) faceYaw(ctx, R, p.yaw, faceLayer); else faceLayer(ctx);
+  window._GAZE = p.gaze ? gazeAt(p.gaze, t, p.gazeSeed || 0) : null; window._YAW = p.yaw || 0;
+  if (Math.abs(p.yaw || 0) > 0.01 || Math.abs(p.pitch || 0) > 0.01) faceYaw(ctx, R, p.yaw || 0, faceLayer, p.pitch || 0); else faceLayer(ctx);
+  window._GAZE = null;
   if (p.acc) accHead(ctx, R, t, p.acc, o * 1.0);
   if (p.blindfold) blindfold(ctx, R, t, o);
   if (p.headFx) p.headFx(ctx, R, t, o);
@@ -302,23 +313,34 @@ function hero(ctx, X, Y, S, p, t) {
   return out;
 }
 
+const DEPTH_NEAR = 1.06, DEPTH_FAR = 0.9;   // limb thickness by depth (near arm/leg vs far)
+// gaze: pupils aim where the character looks (face units, x + = the way the figure faces, y + = down), with small
+// saccades: a hold of 0.5-1.3 s, then a 2-frame jump to a new point near the target. Frozen time = frozen eyes.
+function gazeAt(gz, t, seed) {
+  const r = rng(Math.floor(seed * 977) + 11); let T = -r() * 1.3, k = 0; while (T + 0.5 + r() * 0.8 < t && k < 400) { T += 0.5 + r() * 0.8; k++; }
+  const off = k2 => { const q = rng(k2 * 131 + Math.floor(seed * 977) + 7); return [(q() - 0.5) * 0.36, (q() - 0.5) * 0.24]; };
+  const a = off(k - 1), b = off(k), u = clamp((t - T) / 0.066, 0, 1);
+  return [gz[0] + lerp(a[0], b[0], u), gz[1] + lerp(a[1], b[1], u)];
+}
 // head turn: the face (eyes, brows, mouth, glasses, plaster) is drawn flat to a layer, then wrapped round the head as a
 // cylinder turned by yaw (rad; + = towards the way the figure faces). Features slide towards the near edge and squeeze;
 // past the edge they vanish behind the head. Vertical strips, sampled at the layer's pixel scale.
 let _yawC = null;
-function faceYaw(ctx, R, yaw, draw) {
+function faceYaw(ctx, R, yaw, draw, pitch = 0) {
   const m = ctx.getTransform(), sc = Math.hypot(m.a, m.b) || 1, half = R * 1.3, px = Math.ceil(2 * half * sc);
   if (px < 4) return draw(ctx);
   if (!_yawC) _yawC = document.createElement('canvas'); const c = _yawC; if (c.width < px || c.height < px) { c.width = Math.max(c.width, px); c.height = Math.max(c.height, px); }
-  const x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, px, px); x.setTransform(sc, 0, 0, sc, half * sc, half * sc); draw(x);
+  const x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, px, px); x.setTransform(sc, 0, 0, sc, half * sc, half * sc); x.translate(0, R * Math.sin(pitch) * 0.85); x.scale(1, Math.cos(pitch)); draw(x);   // pitch: + = looking down (features slide down and squeeze)
   ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R * 1.0, 0, 7); ctx.clip();
-  const N = Math.max(24, Math.min(160, Math.round(px / 4)));
+  const N = Math.max(24, Math.min(160, Math.round(px / 4))), GA0 = ctx.globalAlpha;
   for (let i = 0; i < N; i++) {
     const xo0 = -R + 2 * R * i / N, xo1 = -R + 2 * R * (i + 1) / N, a0 = Math.asin(clamp(xo0 / R, -1, 1)) - yaw, a1 = Math.asin(clamp(xo1 / R, -1, 1)) - yaw;
     if (a1 <= -Math.PI / 2 || a0 >= Math.PI / 2) continue;
     const xs0 = R * Math.sin(clamp(a0, -Math.PI / 2, Math.PI / 2)), xs1 = R * Math.sin(clamp(a1, -Math.PI / 2, Math.PI / 2)); if (xs1 - xs0 < 1e-5) continue;
     const sx = (xs0 + half) * sc, sw = (xs1 - xs0) * sc;
-    ctx.drawImage(c, sx, 0, Math.max(sw, 0.5), px, xo0, -half, (xo1 - xo0) + 1.6 / sc, 2 * half);   // 1.6 px overlap: no seams between strips
+    const sq = (xs1 - xs0) / (xo1 - xo0); if (sq > 4) continue; ctx.globalAlpha = GA0 * clamp((1 / sq - 0.25) * 2.2, 0, 1);   // features squeezed at the rim fade out instead of turning into slivers
+    ctx.drawImage(c, sx, 0, Math.max(sw, 0.5), px, xo0, -half, (xo1 - xo0) + 1.6 / sc, 2 * half);
+    ctx.globalAlpha = GA0;   // 1.6 px overlap between strips: no seams
   }
   ctx.restore();
 }
@@ -484,7 +506,8 @@ function accHead(ctx, R, t, kind, o) {
     part(ctx, tl(0.0, 1), o, '#e8283a', '#9c1424', '#ffb0a0', 0.012, 0.006);
     part(ctx, tl(0.045, -1), o, '#e8283a', '#9c1424', '#ffb0a0', 0.012, 0.006);
     ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R * 1.02, 0, 7); ctx.clip();
-    const band = c => { c.moveTo(-R * 1.1, -R * 0.62); c.quadraticCurveTo(0, -R * 0.8, R * 1.1, -R * 0.6); c.lineTo(R * 1.1, -R * 0.36); c.quadraticCurveTo(0, -R * 0.56, -R * 1.1, -R * 0.38); c.closePath(); };
+    const bx = R * 0.95 * Math.sin(window._YAW || 0);   // the front of the band follows the turned face
+    const band = c => { c.moveTo(-R * 1.1, -R * 0.62); c.quadraticCurveTo(bx, -R * 0.8, R * 1.1, -R * 0.6); c.lineTo(R * 1.1, -R * 0.36); c.quadraticCurveTo(bx, -R * 0.56, -R * 1.1, -R * 0.38); c.closePath(); };
     part(ctx, band, o, '#e8283a', '#9c1424', '#ffb0a0', 0.02, 0.007);
     ctx.restore();
     const knot = c => c.ellipse(-R * 0.95, -R * 0.4, 0.022, 0.026, 0.3, 0, 7);
@@ -585,7 +608,8 @@ function eyeV2(ctx, ex, ey, s, G, st) {
   }
   ctx.save(); ctx.beginPath(); shape(ctx); ctx.fillStyle = WH; ctx.fill(); ctx.clip();
   const pr = st.pr * (G.pupil || 1);
-  PUPILS[st.pupil](ctx, ex + (G.look?.[0] || 0) * rx * 0.5 + s * -rx * 0.08, ey + (G.look?.[1] || 0) * ry * 0.4 + ry * 0.08, pr);
+  const gz = window._GAZE, lkx = clamp((G.look?.[0] || 0) + (gz ? gz[0] : 0), -1.1, 1.1), lky = clamp((G.look?.[1] || 0) + (gz ? gz[1] : 0), -1, 1);
+  PUPILS[st.pupil](ctx, ex + lkx * rx * 0.5 + s * -rx * 0.08, ey + lky * ry * 0.4 + ry * 0.08, pr);
   let lidPts = null;
   if (G.lid) {
     const yi = ey + G.lid[0] * ry, yo = ey + G.lid[1] * ry; const xi = ex - s * rx * 1.4, xo = ex + s * rx * 1.4;
