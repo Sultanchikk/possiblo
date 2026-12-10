@@ -334,8 +334,8 @@ SHOT.c02_s023b = (tl, sh, T) => {
 // scream | 0.3-0.6 the cloud swallows the face, the sun, the frame (the lead's hard cut to black follows)
 SHOT.c02_s023c = (tl, sh, T) => {
   const hit = 0.1, k = tl - hit, fl = ss(seg(tl, hit, hit + 0.12));
-  const q = keyed(tl, [[0, { hy: -0.45, lean: 0.03, fFx: -0.09, fBx: 0.07, hFx: -0.03, hFy: -0.47, hBx: 0.06, hBy: -0.43, tilt: -0.02 }],
-    [hit, { hy: -0.45, lean: 0.0, fFx: -0.09, fBx: 0.07, hFx: -0.03, hFy: -0.47, hBx: 0.06, hBy: -0.43, tilt: -0.05 }],
+  const q = keyed(tl, [[0, { hx: 0, hy: -0.45, lean: 0.03, fFx: -0.09, fBx: 0.07, hFx: -0.03, hFy: -0.47, hBx: 0.06, hBy: -0.43, tilt: -0.02 }],
+    [hit, { hx: 0, hy: -0.45, lean: 0.0, fFx: -0.09, fBx: 0.07, hFx: -0.03, hFy: -0.47, hBx: 0.06, hBy: -0.43, tilt: -0.05 }],
     [hit + 0.067, { hx: -0.03, hy: -0.415, lean: -0.2, fFx: -0.09, fBx: 0.07, hFx: 0.0, hFy: -0.6, hBx: 0.1, hBy: -0.6, tilt: -0.3 }, 'snap'],
     [0.6, { hx: -0.04, hy: -0.41, lean: -0.08, fFx: -0.09, fBx: 0.07, hFx: 0.1, hFy: -0.8, hBx: 0.15, hBy: -0.79, tilt: 0.12 }, 'out']]);
   const face = tl < hit ? sfFace('fld_alert', { mouth: 'o' }) : sfPain(ss(seg(tl, hit + 0.08, hit + 0.2)));
