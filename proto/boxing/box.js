@@ -173,7 +173,8 @@ function keyed(t, K) {
   }
   return { ...K.at(-1)[1] };
 }
-const toPose = (q, extra) => Object.assign({
+const toPose = (q, extra) => fitLegs(toPose0(q, extra), 0.97, false);
+const toPose0 = (q, extra) => Object.assign({
   hip: P(q.hx, q.hy), lean: q.lean, footF: P(q.fFx, q.fFy ?? 0), footB: P(q.fBx, q.fBy ?? 0),
   handF: P(q.hFx, q.hFy), handB: P(q.hBx, q.hBy), headTilt: q.tilt ?? 0, headDy: q.dy ?? 0, angF: q.angF ?? 0, angB: q.angB ?? 0 }, extra);
 
@@ -181,14 +182,14 @@ const toPose = (q, extra) => Object.assign({
 const KG = { hx: 0, hy: -0.4, lean: 0.05, fFx: -0.17, fBx: 0.17, hFx: 0.15, hFy: -0.79, hBx: 0.24, hBy: -0.88, tilt: 0, dy: 0, angF: 0 };
 const KD = { hx: -0.03, hy: -0.25, lean: 0.3, fFx: -0.2, fBx: 0.17, hFx: 0.17, hFy: -0.6, hBx: 0.23, hBy: -0.69, tilt: 0.1, dy: 0.05, angF: 0 };
 const KC = { ...KD, hy: -0.25, hFx: 0.04, hFy: -0.36, tilt: 0.06 };
-const KU = { hx: 0.14, hy: -0.46, lean: 0.18, fFx: -0.2, fBx: 0.28, hFx: 0.38, hFy: -0.97, hBx: 0.22, hBy: -0.72, tilt: -0.12, dy: 0, angF: -0.4 };
+const KU = { hx: 0.14, hy: -0.46, lean: 0.18, fFx: -0.04, fBx: 0.12, hFx: 0.38, hFy: -0.97, hBx: 0.22, hBy: -0.72, tilt: -0.12, dy: 0, angF: -0.4 };
 const KR = { ...KU, hFx: 0.12, hFy: -0.46, hBx: 0.2, hBy: -0.5, tilt: 0.02, angF: 0, lean: 0.08, hy: -0.44 };
-const K_KEYS = [[0, KG], [T_HOOK - F1, KG], [T_HOOK + F1, KD, 'out'], [4.4, KD], [4.75, KC, 'io'], [5.55, KC], [T_HIT, KU, 'out'], [8.9, KU], [9.5, KR, 'io']];
-function poseK(t) {
+const K_KEYS = [[0, KG], [T_HOOK - F1, KG], [T_HOOK + F1, KD, 'out'], [4.4, KD], [4.75, KC, 'io'], [5.55, KC], [T_HIT, KU, 'out'], [6.4, KU], [7.0, KR, 'io']];
+function poseKkeys(t) {
   const q = keyed(t, K_KEYS);
   const br = Math.sin(t * 2.2) * 0.004 * (t < T_HOOK ? 1 : 0.5); q.hy += br; q.hFy += br; q.hBy += br;
   const up = t >= T_HIT - F1;
-  const emo = t < T_HOOK ? 'calm' : t < 5.0 ? 'angry' : 'smug';
+  const emo = t < 5.0 ? 'calm' : 'smug';   // stoic: no anger even while ducking
   return toPose(q, { faceFn: faceRubber, emo, plaster: 'cheekStars', gloves: 'kirito', blindfold: true, noContact: true,
     armFOver: t < 9.3, armBOver: t < 9.3, sway: Math.sin(t * 3) * 0.2 });
 }
@@ -204,14 +205,14 @@ const DF = { hx: 0.0, hy: -0.45, lean: -0.12, fFx: 0.06, fFy: -0.02, fBx: 0.16, 
 const DL = { hx: 0.0, hy: -0.45, lean: 0.12, fFx: -0.04, fBx: 0.08, hFx: 0.3, hFy: -0.6, hBx: 0.36, hBy: -0.55, tilt: 0.25 };
 const D_KEYS = [[0, DG], [0.9, DG], [1.0, DJ, 'out'], [1.25, DJ], [1.45, DG, 'io'], [1.7, DW0, 'io'], [2.95, DW, 'io'], [T_HOOK - F1, DW, 'lin'],
   [T_HOOK + F1, DH, 'out'], [T_HIT - F1, DH], [T_HIT + F1, DX, 'out'], [T_FLY, DX], [T_FLY + 0.15, DF, 'out'], [T_ROPE + 0.12, DF], [T_ROPE + 0.3, DL, 'io']];
-function poseD(t) {
+function poseDkeys(t) {
   const q = keyed(t, D_KEYS);
   const b = Math.abs(Math.sin(t * Math.PI * 1.6)) * 0.018 * (1 - ss(seg(t, 1.5, 1.8))); q.hy -= b; q.hFy -= b; q.hBy -= b;
   const emo = t < 1.7 ? 'smug' : t < T_HIT ? 'angry' : t < T_FLOOR + 0.4 ? 'hit' : 'sad';
   return toPose(q, { armBOver: t < 1.62, armFOver: t < T_HIT, faceFn: (t >= T_HIT && t < T_FLOOR + 0.4) ? faceHit : faceRubber, emo, acc: 'band', gloves: 'dex', noContact: true, sway: Math.sin(t * 3 + 1) * 0.3 });
 }
 // Dex body in world: x, lift, rotation about a local pivot (units)
-function dexXform(t) {
+function dexXformKeys(t) {
   const out = { x: DX0, y: FL, rot: 0, px: 0, py: 0 };
   if (t < T_HIT) return out;
   // hit: head snaps, body lifts a hair and drifts back during the hold
