@@ -8,6 +8,7 @@ description: "Animate a Possiblo film chunk, scene or test with the 3D cel engin
 Every chunk, scene and test is animated on **`proto/web3d/`**. Do not use `engine3`, `proto/boxing` or the old Canvas2D engines for new work (`proto/boxing/` stays the quality reference; the old Engine 8 notes are in `OLD_engine8_canvas.md`, history only). Speak Russian to the user, keep code and docs in English.
 
 ## Before the first frame
+0. **`proto/web3d/LESSONS.md`**: what earlier sessions learned. You add to it (see the loop below).
 1. `CLAUDE.md`, `film/CURRENT.md` (film, chunk status), `docs/TEAM.md` if you have a role (`cNN` or `lead`).
 2. **`proto/web3d/README.md`**: layout, how a page is built (`core/engine.js` + `scenes/<name>.js`), render commands, how to make a scene, gotchas.
 3. Read two finished scenes as templates: `proto/web3d/scenes/metro.js` (built from scratch: textures in code, light shaft, flooded track, three cameras) and `scenes/street.js` (rainy neon street, car, umbrella, colour matched to a reference).
@@ -21,3 +22,9 @@ Every chunk, scene and test is animated on **`proto/web3d/`**. Do not use `engin
 5. **Sound:** voice lines from `film/<slug>/lines/`, SFX from `sfx_library/` placed on the motion events, music under the narrator with ducking, ffmpeg `amix` + `alimiter` + `loudnorm I=-14` (tools in `engine3/post/`, e.g. `chapter.py`).
 6. **Show:** `bash tools/share.sh <file.mp4>` and give the link; renders never go into git (`proto/web3d/out/` is ignored). Report the time taken and the weak spots honestly.
 7. **Save:** commit your own files on your branch (`cNN: <what>`) and push, as `docs/TEAM.md` says.
+
+## Self-improvement loop (user, 2026-12-10: the engine must get better with every chunk)
+- Every user note → fix it, then one line in `proto/web3d/LESSONS.md` (problem → rule → where it lives). Measure instead of adjectives.
+- A fix that helps every scene (a better pose, ease, material, prop, face, light) → request with code in `docs/requests/<branch>.md`; the lead moves it into `core/engine.js`.
+- End of every chunk: self-review against `docs/CRITIC.md` and the reference; the 3 biggest unfixed weak spots → lessons + requests.
+- Lead, after every core change: `bash proto/web3d/check_core.sh` (re-renders the golden stills of all scenes). A `CHANGED` result is shown to the user as before/after; only after a yes, `--update`. Add golden stills for every newly approved scene to `golden/LIST.txt`.

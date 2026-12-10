@@ -18,6 +18,9 @@ The GitHub repo is the **only shared state**: anything not pushed is lost. Every
 
 Never change Kirito's look. Match sizes and scale to `film/<slug>/shots/BIBLE.md`.
 
+## Getting better every chunk
+Read and extend `proto/web3d/LESSONS.md`: every user note becomes a lesson; general fixes go to the lead as requests (`docs/requests/<branch>.md`); the lead merges them into `proto/web3d/core/engine.js` and runs `bash proto/web3d/check_core.sh` before committing (a changed look of old scenes is shown to the user first).
+
 ## Delivering
 - Show test frames and tests as links (`tools/share.sh`); renders and `engine3/out/` never go into git.
 - Commit and push after every finished item, message `<branch>: <what>`.

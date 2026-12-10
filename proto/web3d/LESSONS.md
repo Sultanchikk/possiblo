@@ -1,0 +1,30 @@
+# web3d lessons: the engine gets better with every chunk
+
+Every session adds what it learned here, so the next session starts smarter. Newest at the top of each section. One line per lesson: **what went wrong or worked → the rule → where it lives now** (file and function, or "README gotcha").
+
+## How the loop works
+1. **Before work:** read this file and `README.md`.
+2. **During work, every time the user gives a note** ("руки как у робота", "слишком тёмно", "он скользит"): fix it in your scene, then write the lesson below the same day. If the fix is general (it would help every scene), write it as a request in `docs/requests/<branch>.md` with the code, for the lead to move into `core/engine.js`.
+3. **At the end of a chunk:** a short self-review of your own frames against `docs/CRITIC.md` and the reference: the 3 biggest weak spots you could not fix → lessons + requests.
+4. **Lead, after merging branches:** moves accepted general fixes into `core/engine.js` (a new pose, a better ease, a material, a prop builder, a new face), then runs `bash check_core.sh`:
+   - `same` everywhere → commit;
+   - `CHANGED` → the look of old scenes changed: on purpose (a style upgrade) → show the user before/after and, after a yes, `bash check_core.sh --update`; by accident → fix the core.
+5. **Measure, don't guess:** colour by region (hue / saturation / value), timing from the reference at 10 fps (frames per move, hold length), foot slip and hand-to-target distance in metres. A lesson with a number beats a lesson with an adjective.
+6. Golden stills (`golden/`, list in `golden/LIST.txt`): add 1–3 stills of every new approved scene, so later core changes are checked against it too.
+
+## Style (look, light, colour, sets)
+- Ambient light flattens the cel shading → light only with spot/point/directional lights → README gotcha.
+- Plain additive light cones wash out low cameras → fresnel cone shader → `scenes/metro.js` (shaft), candidate for the core.
+- Neon street was too purple and too saturated vs the reference (sat 0.43–0.60 vs 0.30–0.43) → measure thirds of the frame and grade to match → `scenes/street.js` `grade()`.
+- Signs looked mirrored at a steep angle but were correct → check text head-on with a test camera → README gotcha.
+
+## Motion (poses, timing, contact)
+- A character on a raised floor had hands at floor-0 height → hands relative to `home.z` → `core/engine.js` `rig()`.
+- Character faced away from the main camera → choose yaw so the main camera sees him 3/4 front → README gotcha.
+
+## Faces
+- At wide and mid distance Kirito's face does not read (small mouth, black head) → for important beats cut to a close-up; open question: bigger features at distance.
+- Eyes without the blindfold: `K_BLIND = false` draws the coach's eye and brow set on Kirito → user approved the look 2026-12-10.
+
+## Pipeline and tools
+- Software GL in the cloud: ~4 s per frame, same image as Metal (diff 0.1/255) → `render_par.sh` with `nproc` jobs.

@@ -14,6 +14,9 @@ A page is built in memory: `core/engine.js` + `scenes/<name>.js`. A scene **assi
 `story`, `bagSurface`, `T_BIG/T_CATCH/T_PUSH`, `KEYS`, `K_BLIND` (true = blindfold, the film default), `K_FACE` (`[[t, emotion, blend]...], [blink times], [[t, lx, ly] eye darts]`), `HOME.K`.
 Every scene ends with `window.renderFrame = renderFrame; window.DUR = DUR; window.READY = true;`.
 
+## Getting better
+`LESSONS.md` is the engine's memory: read it first, add a line for every user note. Core changes are checked with `bash check_core.sh` against the golden stills in `golden/`.
+
 ## Render
 ```
 node render3d.mjs metro --stills out/m 0 1 2      # PNG stills at t = 0, 1, 2 s
