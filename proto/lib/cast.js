@@ -17,9 +17,14 @@ function glove(ctx, fc, fu, o, back, kind) {
   part(ctx, thumb, o * 0.8, back ? G.sh : G.base, G.sh, G.rim, 0.01, 0.004);
   ctx.beginPath(); ctx.ellipse(0.022, -0.03, 0.018, 0.007, 0.2, 0, 7); ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.fill();
   wl(ctx, 0.004, 'rgba(0,0,0,.35)'); ctx.beginPath(); ctx.arc(0.012, 0.0, 0.03, -1.0, 0.9); ctx.stroke();
-  if (kind === 'dex' && CAST.tally) {   // 21 tally marks inked on the white wrist tape under the cuff
-    ctx.fillStyle = '#f1ece4'; ctx.fillRect(-0.098, -0.026, 0.036, 0.052); wl(ctx, 0.0012, '#1a1420');
-    for (let i = 0; i < 21; i++) { const gI = Math.floor(i / 5), k = i % 5, x = -0.095 + gI * 0.0068 + k * 0.0011; if (k === 4) line2(ctx, x - 0.0046, -0.012, x + 0.0008, 0.012); else line2(ctx, x, -0.014, x, 0.01); }
+  if (kind === 'dex' && CAST.tally && back) {   // 21 tally marks in black marker on the white wrist tape wrapped above the cuff
+    const tape = cc => { cc.moveTo(-0.2, -0.03); cc.lineTo(-0.062, -0.032); cc.lineTo(-0.06, 0.03); cc.lineTo(-0.198, 0.031); cc.lineTo(-0.195, 0.012); cc.lineTo(-0.201, 0.0); cc.closePath(); };
+    ctx.beginPath(); tape(ctx); ctx.fillStyle = '#efe9df'; ctx.fill(); wl(ctx, 0.003, C.line); ctx.stroke();
+    ctx.save(); ctx.beginPath(); tape(ctx); ctx.clip(); wl(ctx, 0.0012, 'rgba(120,110,100,.35)'); for (const yy of [-0.012, 0.01]) line2(ctx, -0.155, yy, -0.06, yy + 0.002);
+    ctx.lineCap = 'round'; wl(ctx, 0.0028, '#16121c');
+    for (let i = 0; i < 21; i++) { const gI = Math.floor(i / 5), k = i % 5, x0 = -0.188 + gI * 0.027, x = x0 + k * 0.0045, j = Math.sin(i * 7.3) * 0.0012;
+      if (k === 4) line2(ctx, x0 - 0.003, 0.016, x0 + 0.017, -0.018); else line2(ctx, x + j, -0.019, x - j, 0.017); }
+    ctx.restore();
   }
   ctx.restore();
 }
@@ -89,7 +94,18 @@ function nanaUnder(ctx, R) {   // the bun at the back of the head + curls framin
 }
 function nanaHead(o = {}) {
   return (ctx, R, t, oo) => {
-    if (o.only !== 'aid') {
+    if (o.back) {   // seen from behind: the whole head is a soft grey perm, a darker nape, no face, no glasses
+      ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R * 1.0, 0, 7); ctx.clip();
+      ctx.fillStyle = grad(ctx, -R * 0.4, -R, R * 0.3, R, [[0, '#cfcad6'], [0.55, '#a29dac'], [1, '#56515f']]); ctx.fillRect(-R * 1.1, -R * 1.1, R * 2.2, R * 2.2);
+      const r = rng(23); ctx.lineCap = 'round';
+      for (let row = 0; row < 9; row++) { const yy = -R * 0.95 + row * R * 0.2;
+        for (let k = 0; k < 11; k++) { const xx = -R * 1.05 + k * R * 0.21 + (row % 2) * R * 0.1 + (r() - 0.5) * R * 0.05, cr = R * (0.075 + r() * 0.025), dk = yy > R * 0.5;
+          ctx.beginPath(); ctx.arc(xx, yy, cr, 3.3, 6.0); wl(ctx, R * 0.028, dk ? 'rgba(60,55,70,.4)' : 'rgba(110,104,122,.38)'); ctx.stroke();
+          ctx.beginPath(); ctx.arc(xx, yy, cr, 3.7, 4.9); wl(ctx, R * 0.018, dk ? 'rgba(160,150,170,.2)' : 'rgba(245,240,250,.32)'); ctx.stroke(); } }
+      ctx.fillStyle = grad(ctx, 0, R * 0.55, 0, R, [[0, 'rgba(40,36,48,0)'], [1, 'rgba(40,36,48,.7)']]); ctx.fillRect(-R * 1.1, R * 0.5, R * 2.2, R * 0.6);
+      ctx.restore();
+      ctx.beginPath(); ctx.arc(0, 0, R * 1.0, Math.PI * 1.1, Math.PI * 1.75); wl(ctx, R * 0.03, 'rgba(255,244,225,.6)'); ctx.stroke();
+    } else if (o.only !== 'aid') {
     // perm: a cap of grey curls over the top and back of the head
     ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R * 1.0, 0, 7); ctx.clip();
     ctx.beginPath(); ctx.moveTo(-R * 1.1, R * 0.15); ctx.quadraticCurveTo(-R * 1.05, -R * 1.2, R * 0.2, -R * 1.08); ctx.quadraticCurveTo(R * 0.75, -R * 0.95, R * 0.9, -R * 0.52);
@@ -108,7 +124,7 @@ function nanaHead(o = {}) {
     }
     // hearing aid: beige behind-the-ear shell, clear tube curling into the ear
     if (o.aid !== false) {
-      const ax = -R * 0.5, ay = -R * 0.12, k = o.aidK ?? 1;
+      const ax = o.back ? R * 0.9 : -R * 0.5, ay = -R * 0.12, k = o.aidK ?? 1;
       ctx.save(); ctx.translate(ax, ay); ctx.scale(k, k);
       const shell = c => { c.moveTo(-0.012, -0.03); c.quadraticCurveTo(-0.03, -0.006, -0.02, 0.03); c.quadraticCurveTo(-0.012, 0.04, -0.004, 0.03); c.quadraticCurveTo(-0.012, 0.0, 0.002, -0.026); c.closePath(); };
       part(ctx, shell, 0.003, '#e8cdb0', '#b8946e', '#fff4e4', 0.006, 0.003);

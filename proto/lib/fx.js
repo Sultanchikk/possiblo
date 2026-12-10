@@ -79,10 +79,17 @@ function pulseRing(ctx, x, y, age, r0, r1, col = '255,255,255', n = 2, life = 0.
 // ---- sweat beads hanging in the frozen air (lit as white beads) ----
 const SWEAT = (() => { const r = rng(808); return Array.from({ length: 26 }, () => ({ x: (r() - 0.5) * 2, y: (r() - 0.5) * 2, s: 0.4 + r() * 1, vx: (r() - 0.3) * 0.6, vy: r() * 0.3 })); })();
 function sweatBeads(ctx, cx, cy, spread, size, drift = 0, a = 1) {
-  for (const d of SWEAT) { const x = cx + (d.x + d.vx * drift) * spread, y = cy + (d.y * 0.6 + d.vy * drift + drift * drift * 0.4) * spread, r = size * d.s;
-    ctx.beginPath(); ctx.ellipse(x, y, r, r * 1.12, 0, 0, 7); ctx.fillStyle = `rgba(170,200,230,${0.55 * a})`; ctx.fill(); ctx.lineWidth = Math.max(1, r * 0.18); ctx.strokeStyle = `rgba(20,25,45,${0.7 * a})`; ctx.stroke();
-    ctx.beginPath(); ctx.arc(x - r * 0.3, y - r * 0.35, r * 0.32, 0, 7); ctx.fillStyle = `rgba(255,255,255,${0.95 * a})`; ctx.fill();
-    ctx.beginPath(); ctx.arc(x + r * 0.25, y + r * 0.4, r * 0.5, 0.2, 2.4); ctx.lineWidth = Math.max(1, r * 0.12); ctx.strokeStyle = `rgba(255,255,255,${0.4 * a})`; ctx.stroke(); }
+  // frozen sweat: clear teardrops that refract the light (bright rim below, specular dot above), never opaque bubbles
+  ctx.save(); ctx.lineCap = 'round';
+  for (const d of SWEAT) { const x = cx + (d.x + d.vx * drift) * spread, y = cy + (d.y * 0.6 + d.vy * drift + drift * drift * 0.4) * spread, r = size * d.s * 0.8, ang = Math.atan2(d.vy + 0.3, d.vx) - Math.PI / 2;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+    const drop = () => { ctx.beginPath(); ctx.moveTo(0, -r * 1.9); ctx.quadraticCurveTo(r * 1.05, -r * 0.2, r, r * 0.25); ctx.arc(0, r * 0.25, r, 0, Math.PI); ctx.quadraticCurveTo(-r * 1.05, -r * 0.2, 0, -r * 1.9); ctx.closePath(); };
+    drop(); ctx.fillStyle = `rgba(190,215,255,${0.16 * a})`; ctx.fill();
+    ctx.lineWidth = Math.max(0.8, r * 0.14); ctx.strokeStyle = `rgba(30,34,60,${0.35 * a})`; ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, r * 0.25, r * 0.78, 0.35, Math.PI - 0.35); ctx.lineWidth = Math.max(0.8, r * 0.2); ctx.strokeStyle = `rgba(255,250,240,${0.7 * a})`; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(-r * 0.32, -r * 0.35, r * 0.18, r * 0.3, -0.3, 0, 7); ctx.fillStyle = `rgba(255,255,255,${0.95 * a})`; ctx.fill();
+    ctx.restore(); }
+  ctx.restore();
 }
 // ---- bokeh: out-of-focus lights over a blurred background ----
 function bokeh(ctx, seed, n, a = 1, cols = ['255,226,180', '200,225,255', '255,120,190', '143,91,255']) {

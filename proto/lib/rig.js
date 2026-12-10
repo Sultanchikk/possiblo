@@ -479,7 +479,7 @@ function fxOnly(ctx, R, emo, t) {
     for (const [x, y, r] of [[-R * 1.15, -R * 0.7, 0.022], [R * 1.12, -R * 0.85, 0.028], [R * 1.25, -R * 0.35, 0.014]]) star4(ctx, x, y, r, '#ffd85a');
     wl(ctx, 0.004, '#ff8fb8'); for (const cx of [-0.07, 0.074]) for (let k = 0; k < 3; k++) line2(ctx, cx - 0.012 + k * 0.009, 0.026, cx - 0.018 + k * 0.009, 0.038);
   }
-  if (emo === 'angry') {
+  if (emo === 'angry' && !window.NO_EMO_DECOR) {
     ctx.save(); ctx.translate(R * 0.62, -R * 0.62); wl(ctx, 0.0085, '#ff3b4d');
     for (let k = 0; k < 4; k++) { ctx.rotate(Math.PI / 2); ctx.beginPath(); ctx.moveTo(0.006, 0.006); ctx.quadraticCurveTo(0.018, 0.004, 0.02, 0.018); ctx.stroke(); }
     ctx.restore();

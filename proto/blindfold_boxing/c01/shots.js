@@ -44,7 +44,7 @@ SHOT.c01_s002 = (tl, sh, T) => {   // merged s002..s006
   if (i === 0) camTo({ x: 893, y: 552, z: 5.0 + 0.35 * u });                                              // s002 insert: the gap
   if (i === 1) camLerp({ x: 905, y: 556, z: 3.2 }, { x: 990, y: 600, z: 1.55 }, EASE.out(u));             // s003 pull out
   if (i === 2) { const sn = EASE.out(clamp(lt / 0.13, 0, 1)); camTo({ x: 1030, y: 505, z: lerp(1.9, 2.9, sn) + lt * 0.04 }); }  // s004 snap zoom on Dex, level
-  if (i === 3) { const cf = W2S(P(0, 0)); camTo({ x: 944 - u * 6, y: 568, z: 6.6 + u * 0.4 }); }          // s005 tally insert
+  if (i === 3) { const gl = figWorld(S.D, realHand(S.D.pose, 'handB')), sh = figWorld(S.D, rigShoulder(S.D.pose, 'handB')), tp = lerpP(gl, sh, 0.1 * SD / dist(gl, sh)); camTo({ x: tp.x - u * 6, y: tp.y + 4, z: 6.4 + u * 0.4 }); }          // s005 tally insert
   if (i === 4) camLerp({ x: 1015, y: 585, z: 2.35 }, { x: 905, y: 560, z: 2.45 }, eio(u));               // s006 track along the arm
   if (reg('s002', [['kirito', S.K], ['dex', S.D]], { noClash: true })) return;
   stageBG(g, st, { motes: ST0 + tl * 0.08 }); drawFigs(g, [S.Rf, S.D, S.K], st);
@@ -53,10 +53,9 @@ SHOT.c01_s002 = (tl, sh, T) => {   // merged s002..s006
     chalk(g, [P(a.x, y), P(b.x, y)], seg(lt, 0.15, 0.55), 5, 3);
     for (let k = 0; k <= 4; k++) chalk(g, [P(lerp(a.x, b.x, k / 4), y - (k % 4 ? 14 : 26)), P(lerp(a.x, b.x, k / 4), y + (k % 4 ? 2 : 10))], seg(lt, 0.4 + k * 0.08, 0.5 + k * 0.08), 4, 10 + k);
     chalkText(g, '1 inch', (a.x + b.x) / 2, y + 70, 44, seg(lt, 0.85, 1.05));
-    sweatBeads(g, a.x, a.y - 40, 420, 12, 0, 0.9);
+    sweatBeads(g, a.x, a.y - 40, 420, 9, 0, 0.85);
   }
   if (i === 1) { const c = W2S(P(900, 548)); sweatBeads(g, c.x, c.y, 180 * CAM.z / 3, 2.5 * CAM.z, 0, 0.9); }
-  if (i === 3) { const tp = W2S(P(944, 569)); pulseRing(g, tp.x, tp.y, lt - 0.25, 60, 140, '255,255,255', 1, 0.6); }
   if (i === 2 && lt < 0.13) speedLines(g, 960, 520, 0.5 * (1 - lt / 0.13), 7, tl, 300);
   finish(tl, T);
 };
@@ -97,7 +96,7 @@ SHOT.c01_s009 = (tl, sh, T) => {   // back in the ring: eyes shut again, one bea
 };
 SHOT.c01_s010 = (tl, sh, T) => {   // ECU Dex's nose: one nostril flares (the tell)
   frozenArena(); const fl = ss(seg(tl, 0.42, 0.56)) * (1 - 0.3 * ss(seg(tl, 0.9, 1.3)));
-  const S = tableau(0, { dex: { headFx: dexNose(fl) } }); const nose = figWorld(S.D, add(rigHead(S.D.pose), P(0.11, 0.035)));
+  const S = tableau(0, { dex: { headFx: dexNose(fl) } }); const nose = figWorld(S.D, add(rigHead(S.D.pose), P(0.14, 0.03)));
   camTo({ x: nose.x + 10, y: nose.y - 6, z: 5.6 + tl * 0.06 }); if (reg('s010', [['dex', S.D]])) return;
   stageBG(g, ST0, { motes: ST0 + tl * 0.08 }); drawFigs(g, [S.Rf, S.D, S.K], ST0);
   // air pulled in: specks streak into the nostril
@@ -128,7 +127,7 @@ SHOT.c01_s014 = (tl, sh, T) => {   // Nana: "Listen." from behind her head, out 
   stageBG(g, ST0, { motes: ST0 + tl * 0.08, blur: 1.5 }); drawFigs(g, [S.Rf, S.D, S.K], ST0);
   frontRope(g, 690, 700, 4, '#3d5bd8', 26); frontRope(g, 860, 874, 5, '#f3f0f7', 28);
   const talk = (LIPS.c01_s014?.nana || [])[Math.round(tl * 30)] || 0;
-  const N = nanaFig(0, 0, 1, { back: true, q: { tilt: 0.05 + talk * 0.03 } }); Object.assign(N, { x: 340, y: 560 + 0.94 * 1700 * 0.76, s: 1700 * 0.76, screen: true, blur: 11, lk: 0.5 });
+  const N = nanaFig(0, 0, 1, { back: true, q: { tilt: 0.05 + talk * 0.03 } }); Object.assign(N, { x: 230, y: 330 + 0.93 * 3000 * 0.76, s: 3000 * 0.76, screen: true, blur: 16, lk: 0.45 });
   drawFigs(g, [N], ST0, { rays: false }); finish(tl, T);
 };
 SHOT.c01_s015a = (tl, sh, T) => {   // the frame unfreezes: the head finishes its tilt (slow motion)
@@ -142,7 +141,7 @@ SHOT.c01_s015b = (tl, sh, T) => {   // ECU riding with the glove as it slides pa
   const gl = figWorld(S.D, realHand(S.D.pose, 'handB')); camTo({ x: gl.x - 30, y: gl.y + 20, z: 3.9 });
   if (reg('s015b', [['kirito', S.K], ['dex', S.D]], { noClash: true })) return;
   stageBG(g, ST0, { motes: ST0 + tl * 0.3 }); drawFigs(g, [S.Rf, S.D, S.K], ST0);
-  const c = W2S(P(880, 548)); sweatBeads(g, c.x, c.y, 900, 10, 0.45 + tl * 0.5, 0.85); streaks(g, tl * 0.2, -1, 0.18, 61, 24); finish(tl, T);
+  const c = W2S(P(880, 548)); sweatBeads(g, c.x, c.y, 900, 10, 0.45 + tl * 0.5, 0.85); finish(tl, T);
 };
 SHOT.c01_s015c = (tl, sh, T) => {   // knee height: his right hand already rising; freeze one frame before it lands
   frozenArena(); const k = 1 + EASE.out(clamp(tl / 0.44, 0, 1)); const S = tableau(k, { hair: 1, st: 1.8 });
@@ -183,19 +182,19 @@ SHOT.c01_s017 = (tl, sh, T) => {   // the race inside his head: the ear line rea
 };
 SHOT.c01_s018 = (tl, sh, T) => {   // her tiny hand with the black wrap on the bottom rope; his feet sharp beyond; her eyes a glint in the dark
   frozenArena(); const S = tableau(0.15, { hair: 0.6, st: 0.6 });
-  camTo({ x: 900, y: 845, z: 2.3 + tl * 0.03 }); if (reg('s018', [['kirito', S.K], ['dex', S.D]], { noClash: true })) return;
+  camTo({ x: 930, y: 860, z: 2.0 + tl * 0.03 }); if (reg('s018', [['kirito', S.K], ['dex', S.D]], { noClash: true })) return;
   stageBG(g, ST0, { motes: ST0 + tl * 0.08 }); drawFigs(g, [S.Rf, S.D, S.K], ST0, { rays: false });
-  g.setTransform(1, 0, 0, 1, 0, 0); g.save(); g.filter = 'blur(30px)'; g.fillStyle = 'rgba(4,3,8,.92)'; g.beginPath(); g.ellipse(250, 150, 560, 330, 0.2, 0, 7); g.fill(); g.restore();
-  g.save(); g.globalCompositeOperation = 'lighter'; for (const x of [300, 395]) { star4(g, x, 205, 9, 'rgba(255,255,255,.75)'); g.beginPath(); g.arc(x, 205, 3, 0, 7); g.fillStyle = 'rgba(255,255,255,.9)'; g.fill(); } g.restore();
-  frontRope(g, 640, 600, 1.2, '#d8283a', 54);
-  nanaHand(g, 620, 590, 170, -0.25, { t: tl });
+  g.setTransform(1, 0, 0, 1, 0, 0); g.save(); g.filter = 'blur(30px)'; g.fillStyle = 'rgba(4,3,8,.92)'; g.beginPath(); g.ellipse(230, 90, 620, 300, 0.12, 0, 7); g.fill(); g.filter = 'blur(14px)'; g.fillStyle = 'rgba(14,12,20,.95)'; g.beginPath(); g.arc(300, 40, 330, 0, 7); g.fill(); g.restore();
+  g.save(); g.globalCompositeOperation = 'lighter'; for (const x of [250, 360]) { const gl = 0.6 + 0.3 * Math.sin(tl * 2 + x); star4(g, x, 150, 12 * gl, `rgba(255,255,255,${0.8 * gl})`); g.beginPath(); g.arc(x, 150, 3.5, 0, 7); g.fillStyle = 'rgba(255,255,255,.9)'; g.fill(); } g.restore();
+  frontRope(g, 705, 665, 1.0, '#d8283a', 60);
+  nanaHand(g, 250, 600, 330, 0.3, { t: tl });
   finish(tl, T);
 };
 SHOT.c01_s019 = (tl, sh, T) => {   // tilt down: three hairs drift from his ear past the red glove's laces
   frozenArena(); const S = tableau(1, { hair: 1, st: 1.2 + tl * 0.3 }); const gl = figWorld(S.D, realHand(S.D.pose, 'handB'));
   camTo({ x: gl.x + 6, y: gl.y + 10 + 46 * eio(tl / 1.5), z: 4.6 }); if (reg('s019', [['kirito', S.K], ['dex', S.D]], { noClash: true })) return;
   stageBG(g, ST0, { motes: ST0 + tl * 0.1 }); drawFigs(g, [S.Rf, S.D, S.K], ST0);
-  const o = W2S(add(gl, P(-24, -6)));
+  const o = W2S(add(gl, P(-24, -6))); g.setTransform(1, 0, 0, 1, 0, 0);
   for (let i = 0; i < 3; i++) { const k = tl + i * 0.12, x = o.x - 40 + i * 50 + Math.sin(k * 3 + i) * 30, y = o.y + 40 + k * (160 + i * 40), a = 0.6 + Math.sin(k * 2 + i * 2) * 0.6;
     g.save(); g.translate(x, y); g.rotate(a); g.lineCap = 'round'; g.beginPath(); g.moveTo(-60, 0); g.quadraticCurveTo(0, -22, 62, 6); wl(g, 7, '#0a0810'); g.stroke(); wl(g, 2.6, 'rgba(255,240,220,.95)'); g.stroke();
     g.globalCompositeOperation = 'lighter'; star4(g, 50, 4, 12, 'rgba(255,240,210,.7)'); g.restore(); }
@@ -220,7 +219,7 @@ SHOT.c01_s020 = (tl, sh, T) => {   // wide from the upper bowl: the frozen arena
   // fans' heads in the foreground rows, phones up, soft
   g.setTransform(1, 0, 0, 1, 0, 0); g.save(); g.filter = 'blur(7px)'; const r = rng(88);
   for (let i = 0; i < 16; i++) { const x = -40 + i * 130 + r() * 50, y = 1000 + r() * 40 + crane * 1.4; g.beginPath(); g.ellipse(x, y + 120, 90, 120, 0, 0, 7); g.fillStyle = `hsl(${r() * 360},15%,10%)`; g.fill(); g.beginPath(); g.arc(x, y, 52, 0, 7); g.fillStyle = '#0b0910'; g.fill();
-    if (r() < 0.5) { g.fillStyle = 'rgba(210,230,255,.9)'; g.fillRect(x + 40, y - 140 - r() * 40, 34, 58); } }
+    if (r() < 0.5) { const px = x + 40, py = y - 140 - r() * 40; g.save(); g.translate(px, py); g.rotate((r() - 0.5) * 0.4); g.fillStyle = '#111018'; g.beginPath(); g.roundRect(-16, -26, 32, 52, 6); g.fill(); g.fillStyle = 'rgba(150,190,240,.55)'; g.fillRect(-12, -21, 24, 40); g.restore(); } }
   g.restore(); finish(tl, T);
 };
 SHOT.c01_s021 = (tl, sh, T) => {   // merged s021..s024
@@ -229,8 +228,8 @@ SHOT.c01_s021 = (tl, sh, T) => {   // merged s021..s024
     if (QA_MODE) return; frozenArena(); camTo({ x: 1150, y: 330, z: 2.6 }); handheld(tl, 4);
     stageBG(g, ST0, { motes: ST0, blur: 4 });
     const fans = [[200, 1060, 11], [560, 1010, 12], [930, 1070, 13], [1290, 1020, 14], [1660, 1060, 15], [2000, 1000, 16]].map(([x, y, sd]) => Object.assign(fanFig(x, y + 0.6 * 900, 900, sd), { screen: true, lk: 0.8,
-      after: c => { c.setTransform(1, 0, 0, 1, 0, 0); c.save(); c.globalCompositeOperation = 'source-atop'; c.fillStyle = grad(c, 0, 380, 0, 900, [[0, 'rgba(120,170,255,0)'], [1, 'rgba(150,200,255,.35)']]); c.fillRect(0, 0, W, H); c.restore(); } }));
-    const keep = { ...LIT }; Object.assign(LIT, { rays: 0.6 }); drawFigs(g, fans, ST0); Object.assign(LIT, keep);
+      after: c => { c.setTransform(1, 0, 0, 1, 0, 0); c.save(); c.globalCompositeOperation = 'source-atop'; c.fillStyle = grad(c, 0, 380, 0, 900, [[0, 'rgba(120,170,255,0)'], [1, 'rgba(150,200,255,.18)']]); c.fillRect(0, 0, W, H); c.restore(); } }));
+    const keep = { ...LIT }; Object.assign(LIT, { rays: 0.25 }); drawFigs(g, fans, ST0); Object.assign(LIT, keep);
     finish(tl, T); return;
   }
   if (i === 1) {   // one thin ring arrives at his ear; the crowd drops out
@@ -244,8 +243,9 @@ SHOT.c01_s021 = (tl, sh, T) => {   // merged s021..s024
     camTo({ x: hd.x + 30, y: hd.y + 30, z: 3.6 + 0.4 * eio(u) }); if (reg('s023', [['kirito', S.K]])) return;
     stageBG(g, ST0, { dim: 0.85 }); const a = Math.sin(Math.PI * clamp(u * 1.05, 0, 1)) * 0.62;
     const kid = Object.assign({}, S.K, { s: S.K.s * 0.84, x: S.K.x + 8, y: S.K.y - (S.K.s * 0.16) * 0.93 + 4, alpha: a, lk: 0.6,
+      after: c => { c.setTransform(1, 0, 0, 1, 0, 0); c.save(); c.globalCompositeOperation = 'source-atop'; c.fillStyle = 'rgba(175,200,255,.5)'; c.fillRect(0, 0, W, H); c.restore(); },
       pose: Object.assign({}, S.K.pose, { blindfold: true, emo: 'closed', plaster: null, headFx: null }) });
-    drawFigs(g, [S.K, kid], ST0, { rays: false }); finish(tl, T); return;
+    drawFigs(g, [S.K, kid], ST0, { rays: false }); const hc = W2S(hd); g.setTransform(1, 0, 0, 1, 0, 0); g.save(); g.globalCompositeOperation = 'lighter'; const rg = g.createRadialGradient(hc.x, hc.y, 0, hc.x, hc.y, 420); rg.addColorStop(0, `rgba(150,180,255,${0.25 * a})`); rg.addColorStop(1, 'rgba(150,180,255,0)'); g.fillStyle = rg; g.fillRect(0, 0, W, H); g.restore(); finish(tl, T); return;
   }
   // rounds 1 and 2: eyes open, jumping from flash to flash; the red glove lands; he goes down
   const r2 = i === 4, tH = r2 ? 0.3 : 0.49, k0 = lt - tH; Object.assign(ARENA, { clock: r2 ? 131 : 104, round: r2 ? 2 : 1, stand: 0.4, phones: 0.5, flashRate: 1, hypeT: 1e9, dof: null });
@@ -255,7 +255,7 @@ SHOT.c01_s021 = (tl, sh, T) => {   // merged s021..s024
   let kq = { ...KQ0, tilt: 0.02 }, kemo = { faceFn: faceDart(dartX, dartY, 'look') }, snap = false;
   if (k0 >= 0) { const h = EASE.out(clamp(k0 / 0.12, 0, 1)); kq = mixQ(kq, { ...KQ0, hx: -0.05, lean: -0.12, tilt: -0.42, dy: 0.02, hFx: 0.08, hFy: -0.58, hBx: 0.14, hBy: -0.6 }, h); kemo = { faceFn: faceHit }; }
   if (r2 && k0 > 0.12) { const f = EASE.in(clamp((k0 - 0.12) / 0.32, 0, 1)); snap = k0 < 0.5;   // folds down onto one knee
-    kq = mixQ(kq, { hx: -0.06, hy: -0.2, lean: 0.34, fFx: -0.18, fBx: 0.3, fBy: 0, hFx: 0.2, hFy: -0.05, hBx: 0.3, hBy: -0.07, tilt: 0.45, dy: 0.03, angB: 0.9 }, f); }
+    kq = mixQ(kq, { hx: -0.06, hy: -0.2, lean: 0.34, fFx: -0.18, fBx: 0.3, fBy: 0, hFx: 0.12, hFy: -0.22, hBx: 0.2, hBy: -0.26, tilt: 0.45, dy: 0.03, angB: 0.9 }, f); }
   const Kp = toPose(kq, Object.assign({ faceFn: faceRubber, emo: 'look', plaster: 'cheekStars', gloves: 'kirito', noContact: true, armFOver: true, armBOver: true }, kemo));
   const K = Object.assign(FIG_K(), { pose: Kp }), D = Object.assign(FIG_D(), { pose: dexPose(dk, { dex: {} }) }), Rf = Object.assign(FIG_R(), { pose: refPose(0) });
   camTo({ x: 960, y: 560, z: 1.55 }); handheld(tl, 6, r2 ? 9 : 4);
@@ -265,25 +265,26 @@ SHOT.c01_s021 = (tl, sh, T) => {   // merged s021..s024
   const at = W2S(figWorld(D, realHand(D.pose, 'handB')));
   impactFX(g, k0, at, 0.6); spray(g, k0, at, -1, 0.6); if (r2) dustPuff(g, W2S(P(KX - 30, FL)).x, W2S(P(KX, FL)).y, k0 - 0.44, 1.1);
   grade(g, T); g.setTransform(1, 0, 0, 1, 0, 0); g.save(); g.globalCompositeOperation = 'saturation'; g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(0, 0, W, H); g.restore();   // earlier rounds: drained
-  impactFrame(g, Math.round(k0 * 30), at.x, at.y, tl); flashWhite(g, 1 - seg(lt, 0, 0.1)); letterbox();
+  impactFrame(g, Math.round(k0 * 30), at.x, at.y, tl); flashWhite(g, 0.45 * (1 - seg(lt, 0, 0.1))); letterbox();
 };
 SHOT.c01_s025 = (tl, sh, T) => {   // knee height: his back to Nana, a dark soft shape behind the ropes of his corner
   frozenArena(); const S = tableau(2, { hair: 1, st: 1.8 });
-  camTo({ x: 700 + tl * 8, y: 700, z: 1.5 }); if (reg('s025', [['kirito', S.K], ['dex', S.D]], { noClash: true })) return;
+  camTo({ x: 700 + tl * 8, y: 790, z: 1.5 }); if (reg('s025', [['kirito', S.K], ['dex', S.D]], { noClash: true })) return;
   stageBG(g, ST0, { motes: ST0 + tl * 0.08 });
-  const N = Object.assign(nanaFig(150, 790, 0.85 * SK, { q: { hy: -0.38 } }), { par: 0.85, blur: 7, lk: 0.35 });
-  drawFigs(g, [N], ST0, { rays: false });
-  camSet(g, 0.85); ringPost(g, 180, 790, 330, '#2f5ad8');
-  drawFigs(g, [S.Rf, S.D, S.K], ST0); finish(tl, T);
+  camSet(g, 0.85); ringPost(g, 170, 790, 330, '#2f5ad8');
+  drawFigs(g, [S.Rf, S.D, S.K], ST0);
+  const N = nanaFig(0, 0, 1, { back: true, q: { hy: -0.4, tilt: 0.06 } }); Object.assign(N, { x: 250, y: 380 + 0.93 * 1900 * 0.76, s: 1900 * 0.76, screen: true, blur: 12, lk: 0.22 });
+  drawFigs(g, [N], ST0, { rays: false }); frontRope(g, 800, 770, 9, '#d8283a', 40); frontRope(g, 560, 530, 9, '#f3f0f7', 36);
+  finish(tl, T);
 };
 SHOT.c01_s026 = (tl, sh, T) => {   // Nana in profile, face soft; the hearing aid and the coin in her fingers sharp
   if (QA_MODE) return; frozenArena(); camTo({ x: 330, y: 470, z: 2.6 }); stageBG(g, ST0, { blur: 5 });
-  const Sx = 2500, N = nanaFig(0, 0, 1, { head: { aidLed: 0 } }); Object.assign(N, { x: 820, y: 520 + 0.93 * Sx * 0.76, s: Sx * 0.76, screen: true, blur: 5, lk: 0.55 });
+  const Sx = 2500, N = nanaFig(0, 0, 1, { head: { aidLed: 0 } }); Object.assign(N, { x: 820, y: 520 + 0.93 * Sx * 0.76, s: Sx * 0.76, screen: true, blur: 22, lk: 0.32 });
   N.pose.legs = false; const L = drawFigs(g, [N], ST0, { rays: false });
   // the hearing aid again, sharp (same transform as the head)
   const hc = rigHead(N.pose), R = 0.135; g.setTransform(1, 0, 0, 1, 0, 0); g.save(); g.translate(N.x + hc.x * N.s, N.y + hc.y * N.s); g.scale(N.s, N.s); g.rotate(N.pose.headTilt || 0);
   nanaHead({ only: 'aid', aidLed: 0.6 })(g, R, tl, 0.0105); g.restore();
-  nanaHand(g, 1380, 960, 200, -1.1, { pinch: true, coinAt: true, t: tl });
+  nanaHand(g, 1450, 1000, 300, -1.1, { pinch: true, coinAt: true, t: tl });
   finish(tl, T);
 };
 SHOT.c01_s027 = (tl, sh, T) => {   // hands only: the coin trembles a hair; tilt down to the two coins on the steel step
@@ -299,16 +300,16 @@ SHOT.c01_s027 = (tl, sh, T) => {   // hands only: the coin trembles a hair; tilt
 };
 SHOT.c01_s028 = (tl, sh, T) => {   // "I hear you, Nana." Low angle on his lips behind the mouthguard; only the lips move
   if (QA_MODE) return; frozenArena(); camTo({ x: 1000, y: 230, z: 2.2 }); stageBG(g, ST0, { blur: 10 }); bokeh(g, 28, 22, 0.8);
-  const op = (LIPS.c01_s028?.kirito || [])[Math.round(tl * 30)] || 0, Sx = 3500;
+  const op = (LIPS.c01_s028?.kirito || [])[Math.round(tl * 30)] || 0, Sx = 2500;
   const q = toPose({ hx: 0, hy: -0.4, lean: 0.05, fFx: -0.17, fBx: 0.17, hFx: 0.14, hFy: -0.62, hBx: 0.22, hBy: -0.64, tilt: -0.12 }, { faceFn: mouthguardFace(op), emo: 'closedGrim', plaster: 'cheekStars', gloves: 'kirito', legs: false, noContact: true, armFOver: true, armBOver: true });
-  const hc = rigHead(q); const F = { x: 900 - hc.x * Sx, y: 470 - (hc.y + 0.06) * Sx, s: Sx, mir: false, screen: true, pose: q };
+  const hc = rigHead(q); const F = { x: 900 - hc.x * Sx, y: 560 - (hc.y + 0.06) * Sx, s: Sx, mir: false, screen: true, pose: q };
   drawFigs(g, [F], ST0, { rays: false }); finish(tl, T);
 };
 SHOT.c01_s029 = (tl, sh, T) => {   // behind her ear: the whisper ring fades out before it reaches her
   if (QA_MODE) return; frozenArena(); camTo({ x: 820, y: 560, z: 2.4 }); stageBG(g, ST0, { blur: 6 });
-  const Sx = 2900, N = nanaFig(0, 0, 1, { back: true, head: { aidLed: 0.4 + 0.4 * Math.sin(tl * 6) } }); Object.assign(N, { x: 520, y: 600 + 0.93 * Sx * 0.76, s: Sx * 0.76, screen: true, lk: 0.6 });
+  const Sx = 2900, N = nanaFig(0, 0, 1, { back: true, head: { aidLed: 0.4 + 0.4 * Math.sin(tl * 6) } }); Object.assign(N, { x: 520, y: 470 + 0.93 * Sx * 0.76, s: Sx * 0.76, screen: true, lk: 0.6 });
   N.pose.legs = false; drawFigs(g, [N], ST0, { rays: false });
-  const hc = rigHead(N.pose), ax = N.x + (hc.x - 0.135 * 0.5) * N.s, ay = N.y + (hc.y - 0.135 * 0.12) * N.s;
+  const hc = rigHead(N.pose), ax = N.x + (hc.x + 0.135 * 0.9) * N.s, ay = N.y + (hc.y - 0.135 * 0.12) * N.s;
   g.setTransform(1, 0, 0, 1, 0, 0); g.save(); g.globalCompositeOperation = 'lighter';
   for (let k = 0; k < 2; k++) { const v = seg(tl, 0.15 + k * 0.35, 1.2 + k * 0.35); if (v <= 0 || v >= 1) continue; const R = lerp(1100, 330, v), a = 0.7 * (1 - v) ** 1.6 * Math.min(1, v * 6);
     g.beginPath(); g.arc(ax + 1400, ay, R + 1100 - 1400 + 300, Math.PI * 0.86, Math.PI * 1.14); wl(g, 5, `rgba(230,236,255,${a})`); g.stroke(); }
@@ -334,15 +335,17 @@ SHOT.c01_s032 = (tl, sh, T) => {   // out of black: Dex alone under the top ligh
   frozenArena(); const S = tableau(0, {}); const hd = figWorld(S.D, rigHead(S.D.pose));
   camTo({ x: hd.x - 60, y: hd.y + 120, z: 2.3 + 0.35 * eio(tl / 1.76) }); if (reg('s032', [['dex', S.D]])) return;
   stageBG(g, ST0, { motes: ST0 + tl * 0.2, dim: 0.55 });
-  const a = ss(seg(tl, 1.05, 1.7));
+  const a = ss(seg(tl, 1.3, 1.35)), bloom = Math.exp(-(((tl - 1.32) / 0.12) ** 2));   // match-dissolve hidden inside a bloom of the top light
   const kid = Object.assign({}, S.D, { s: S.D.s * 0.8, y: S.D.y, x: S.D.x - 10, alpha: a, pal: Object.assign({}, DEX_PAL, { hood: '#3a2a30', hoodRib: '#8e1022' }),
     pose: Object.assign({}, S.D.pose, { emo: 'smug', acc: null, gloves: null, headFx: dexNose(0) }) });
-  const adult = Object.assign({}, S.D, { alpha: 1 - a * 0.9 });
+  const adult = Object.assign({}, S.D, { alpha: 1 - a });
   drawFigs(g, [adult, kid], ST0);
   // lime dust drifting in the beam
   g.setTransform(1, 0, 0, 1, 0, 0); g.save(); g.globalCompositeOperation = 'lighter'; const r = rng(71);
   for (let i = 0; i < 120; i++) { const x = (r() * 2200 + tl * (30 + r() * 60)) % 2200 - 140, y = (r() * 1100 + tl * (14 + r() * 20)) % 1100, s = 1 + r() * 4; g.beginPath(); g.arc(x, y, s, 0, 7); g.fillStyle = `rgba(255,255,250,${0.15 + r() * 0.35})`; g.fill(); }
-  g.restore(); finish(tl, T); fadeBlack(g, 1 - seg(tl, 0, 0.4));
+  g.restore(); finish(tl, T);
+  if (bloom > 0.01) { g.setTransform(1, 0, 0, 1, 0, 0); g.save(); g.globalCompositeOperation = 'lighter'; const c = W2S(hd), rg = g.createRadialGradient(c.x, c.y - 200, 0, c.x, c.y - 200, 900); rg.addColorStop(0, `rgba(255,250,235,${0.95 * bloom})`); rg.addColorStop(1, 'rgba(255,250,235,0)'); g.fillStyle = rg; g.fillRect(0, 0, W, H); g.restore(); }
+  fadeBlack(g, 1 - seg(tl, 0, 0.4));
 };
 
 // ---------------------------------------------------------------- dispatcher + QA hook

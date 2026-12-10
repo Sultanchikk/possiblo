@@ -31,7 +31,7 @@ function buildHigh() {
     for (let row = 0; row < 16; row++) { const rx = 1180 + row * 46, ry = rx * 0.4, cy = CY - 120 - row * 10;
       for (let i = 0; i < 260; i++) { const a = Math.PI * (1.02 + i / 260 * 0.96); if (Math.abs(((a * 18) % 1)) < 0.06) continue;
         const px = CX + Math.cos(a) * rx, py = cy + Math.sin(a) * ry; if (py > CY - 40) continue; const d = 0.5 + row / 32;
-        x.beginPath(); x.arc(px, py, 2.4 + r() * 1.4, 0, 7); x.fillStyle = `hsl(${240 + r() * 60},12%,${(5 + r() * 9) * d}%)`; x.fill(); } }
+        x.beginPath(); x.arc(px, py, 2.4 + r() * 1.4, 0, 7); x.fillStyle = `hsl(${r() * 360},16%,${(10 + r() * 12) * d}%)`; x.fill(); } }
     x.fillStyle = '#07060b'; x.beginPath(); x.ellipse(CX, CY - 118, 1175, 470, 0, Math.PI, 0); x.lineTo(CX + 1175, CY - 90); x.ellipse(CX, CY - 90, 1175, 470, 0, 0, Math.PI, true); x.fill();
   });
   // mid: lower bowl rows (parallax 0.8)
@@ -40,7 +40,7 @@ function buildHigh() {
       x.beginPath(); x.ellipse(CX, cy, rx + 14, ry + 6, 0, 0, 7); wl(x, 5, `rgba(40,28,58,${0.5 - row * 0.015})`); x.stroke();
       for (let i = 0; i < 150 + row * 8; i++) { const a = i / (150 + row * 8) * Math.PI * 2; if (Math.abs(Math.sin(a * 4)) < 0.05) continue;
         const px = CX + Math.cos(a) * rx, py = cy + Math.sin(a) * ry, near = Math.sin(a) > 0 ? 1.25 : 1, lit = 1 - row / 22;
-        x.beginPath(); x.arc(px, py - 4 * near, (3.4 + r() * 1.6) * near, 0, 7); x.fillStyle = `hsl(${r() * 360},${15 + r() * 20}%,${(10 + r() * 14) * lit}%)`; x.fill();
+        x.beginPath(); x.arc(px, py - 4 * near, (3.4 + r() * 1.6) * near, 0, 7); x.fillStyle = `hsl(${r() * 360},${22 + r() * 22}%,${(18 + r() * 18) * lit}%)`; x.fill();
         x.beginPath(); x.arc(px, py - 9 * near, (2.6 + r() * 0.8) * near, 0, 7); x.fillStyle = '#100d16'; x.fill();
         x.beginPath(); x.arc(px - 0.6, py - 10 * near, (2.4) * near, -2.6, -0.6); wl(x, 1, `rgba(255,190,140,${0.4 * lit})`); x.stroke(); } }
     for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2 + 0.2; wl(x, 9, '#120e19'); line2(x, CX + Math.cos(a) * 590, CY + 10 + Math.sin(a) * 260, CX + Math.cos(a) * 1230, CY - 60 + Math.sin(a) * 540);
@@ -48,9 +48,15 @@ function buildHigh() {
   });
   // floor: seats, press tables, boards, the ring (parallax 1.0)
   HIGH.floor = mk(0, x => {
-    x.fillStyle = '#0d0a14'; x.beginPath(); x.ellipse(CX, CY + 10, 600, 264, 0, 0, 7); x.fill();
-    for (let row = 0; row < 6; row++) for (let i = 0; i < 60; i++) { const a = i / 60 * Math.PI * 2, rx = 330 + row * 42, ry = rx * 0.45; const px = CX + Math.cos(a) * rx, py = CY + 14 + Math.sin(a) * ry;
-      if (Math.abs(Math.cos(a)) < 0.55 && row < 2) continue; x.beginPath(); x.arc(px, py - 4, 3.2, 0, 7); x.fillStyle = `hsl(${r() * 360},20%,${16 + r() * 16}%)`; x.fill(); x.beginPath(); x.arc(px, py - 9, 2.6, 0, 7); x.fillStyle = '#100d16'; x.fill(); }
+    // arena floor: lit by the spill off the ring, falling to dark at the barrier; aisles; floor seats in straight blocks
+    { const fg = x.createRadialGradient(CX, CY + 10, 60, CX, CY + 10, 620); fg.addColorStop(0, '#4a3c5c'); fg.addColorStop(0.55, '#2a2136'); fg.addColorStop(1, '#120e1a');
+      x.save(); x.scale(1, 0.44); x.fillStyle = fg; x.beginPath(); x.arc(CX, (CY + 10) / 0.44, 600, 0, 7); x.fill(); x.restore(); }
+    x.beginPath(); x.ellipse(CX, CY + 10, 600, 264, 0, 0, 7); wl(x, 6, '#0a0810'); x.stroke(); wl(x, 2, 'rgba(255,200,150,.25)'); x.stroke();
+    for (const [bx, by, cols, rows, sx, sy] of [[CX - 330, CY - 190, 22, 3, 30, 18], [CX - 400, CY + 190, 27, 4, 30, 20], [CX - 560, CY - 70, 4, 9, 34, 22], [CX + 430, CY - 70, 4, 9, 34, 22]])
+      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { if (i === Math.floor(cols / 2) && cols > 10) continue; const px = bx + i * sx + (cols < 6 ? (j - rows / 2) * -6 * Math.sign(bx - CX) : 0), py = by + j * sy;
+        x.fillStyle = '#0c0a12'; x.fillRect(px - 9, py - 2, 18, 10); x.beginPath(); x.arc(px, py - 4, 6, 0, 7); x.fillStyle = `hsl(${r() * 360},22%,${18 + r() * 18}%)`; x.fill();
+        x.beginPath(); x.arc(px, py - 11, 4.6, 0, 7); x.fillStyle = '#100d16'; x.fill(); x.beginPath(); x.arc(px - 0.5, py - 12, 4.2, -2.6, -0.6); wl(x, 1.2, 'rgba(255,200,150,.55)'); x.stroke();
+        if (r() < 0.12) { x.fillStyle = 'rgba(190,220,255,.75)'; x.fillRect(px + 4, py - 22, 5, 8); } }
     // press tables with laptop glow + LED boards round the apron
     for (const [y0, w0] of [[CY - 120, 300], [CY + 150, 380]]) { x.fillStyle = '#16121e'; x.fillRect(CX - w0, y0, w0 * 2, 14); for (let i = 0; i < 12; i++) { x.fillStyle = 'rgba(150,190,255,.6)'; x.fillRect(CX - w0 + 20 + i * w0 / 6.2, y0 + 2, 14, 5); } }
     const ring = [[CX - 230, CY - 100], [CX + 230, CY - 100], [CX + 300, CY + 120], [CX - 300, CY + 120]];
@@ -129,13 +135,33 @@ function coin(ctx, x, y, r, tilt = 1, glint = 0.6, rot = 0) {
 }
 // three steel ring steps seen from the side-front; coins on the top tread
 function steelSteps(ctx, x, y, s, coins = 2, t = 0) {
-  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-  for (let i = 0; i < 3; i++) { const yy = -i * 0.42, xx = i * 0.5;
-    ctx.beginPath(); ctx.moveTo(xx - 1.6, yy); ctx.lineTo(xx + 1.6, yy); ctx.lineTo(xx + 1.9, yy - 0.16); ctx.lineTo(xx - 1.3, yy - 0.16); ctx.closePath();
-    ctx.fillStyle = grad(ctx, 0, yy - 0.16, 0, yy, [[0, '#d9dce4'], [1, '#7c808c']]); ctx.fill(); ctx.lineWidth = 0.03; ctx.strokeStyle = C.line; ctx.stroke();
-    ctx.fillStyle = '#2a2a32'; ctx.fillRect(xx - 1.6, yy, 3.2, 0.26); ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fillRect(xx - 1.6, yy, 3.2, 0.03);
-    ctx.fillStyle = '#1a1a20'; for (let k = 0; k < 14; k++) ctx.fillRect(xx - 1.4 + k * 0.22, yy - 0.13, 0.12, 0.1);
-    for (const bx of [-1.45, 1.45]) { ctx.beginPath(); ctx.arc(xx + bx, yy + 0.13, 0.04, 0, 7); ctx.fillStyle = '#b9bcc6'; ctx.fill(); } }
+  // corner steps: three diamond-plate treads on two bolted steel stringers, a padded handrail post, scuffed tape on the nosing
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round';
+  // floor shadow
+  ctx.save(); ctx.filter = `blur(${0.12 * s}px)`; ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.beginPath(); ctx.ellipse(0.4, 0.3, 2.4, 0.22, 0, 0, 7); ctx.fill(); ctx.restore();
+  const tread = (xx, yy, dp) => {
+    // top face (perspective trapezoid), diamond plate
+    const top = c => { c.beginPath(); c.moveTo(xx - 1.6, yy); c.lineTo(xx + 1.6, yy); c.lineTo(xx + 1.85, yy - dp); c.lineTo(xx - 1.35, yy - dp); c.closePath(); };
+    top(ctx); ctx.fillStyle = grad(ctx, 0, yy - dp, 0, yy, [[0, '#9aa0ac'], [1, '#d6dae2']]); ctx.fill();
+    ctx.save(); top(ctx); ctx.clip(); ctx.fillStyle = 'rgba(40,44,54,.45)';
+    for (let r = 0; r < 4; r++) for (let k = 0; k < 18; k++) { const u = (r + 0.5) / 4, px = xx - 1.55 + k * 0.19 + u * 0.25 + (r % 2) * 0.09, py = yy - u * dp;
+      ctx.save(); ctx.translate(px, py); ctx.rotate(r % 2 ? 0.5 : -0.5); ctx.fillRect(-0.045, -0.009, 0.09, 0.018); ctx.restore(); }
+    ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(xx - 1.6, yy - 0.012, 3.2, 0.012); ctx.restore();
+    ctx.lineWidth = 0.025; ctx.strokeStyle = C.line; top(ctx); ctx.stroke();
+    // nosing: thick front edge with yellow-black safety tape, scuffed
+    ctx.fillStyle = grad(ctx, 0, yy, 0, yy + 0.2, [[0, '#5a5f6c'], [1, '#22242c']]); ctx.fillRect(xx - 1.6, yy, 3.2, 0.2);
+    ctx.save(); ctx.beginPath(); ctx.rect(xx - 1.6, yy + 0.03, 3.2, 0.07); ctx.clip(); ctx.fillStyle = '#e8b62a'; ctx.fillRect(xx - 1.6, yy + 0.03, 3.2, 0.07);
+    ctx.fillStyle = '#16161a'; for (let k = 0; k < 24; k++) { ctx.beginPath(); ctx.moveTo(xx - 1.6 + k * 0.15, yy + 0.1); ctx.lineTo(xx - 1.53 + k * 0.15, yy + 0.03); ctx.lineTo(xx - 1.46 + k * 0.15, yy + 0.03); ctx.lineTo(xx - 1.53 + k * 0.15, yy + 0.1); ctx.fill(); }
+    const rs = rng(Math.round(xx * 100 + 7)); ctx.fillStyle = 'rgba(40,40,46,.7)'; for (let k = 0; k < 9; k++) ctx.fillRect(xx - 1.6 + rs() * 3.2, yy + 0.03, 0.05 + rs() * 0.12, 0.07); ctx.restore();
+    ctx.strokeStyle = C.line; ctx.lineWidth = 0.025; ctx.strokeRect(xx - 1.6, yy, 3.2, 0.2);
+  };
+  // stringers (left and right): a bolted channel running down the flight
+  const stringer = (sx, shade) => { ctx.beginPath(); ctx.moveTo(sx - 0.1, 0.25); ctx.lineTo(sx + 1.1, -1.2); ctx.lineTo(sx + 1.3, -1.2); ctx.lineTo(sx + 1.3, -0.95); ctx.lineTo(sx + 0.25, 0.25); ctx.closePath();
+    ctx.fillStyle = shade; ctx.fill(); ctx.lineWidth = 0.025; ctx.strokeStyle = C.line; ctx.stroke();
+    for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.arc(sx + 0.15 + k * 0.3, 0.05 - k * 0.36, 0.028, 0, 7); ctx.fillStyle = '#c9ccd4'; ctx.fill(); ctx.stroke(); } };
+  stringer(1.5, '#3a3d47');
+  for (let i = 2; i >= 0; i--) tread(i * 0.5, -i * 0.42, 0.2);
+  stringer(-1.75, '#4a4e5a');
   ctx.restore();
   const top = P(x + 1.0 * s, y - 0.84 * s - 0.12 * s);
   [[-0.5, -0.02, 0.4], [0.35, 0.03, -0.7]].slice(0, coins).forEach(([dx, dy, rt]) => coin(ctx, top.x + dx * s, top.y + dy * s, 0.13 * s, 0.38, 0.35 + 0.25 * Math.sin(t * 2 + dx * 5), rt * 0.2));
@@ -145,31 +171,44 @@ function steelSteps(ctx, x, y, s, coins = 2, t = 0) {
 // (local units: 1 ≈ hand length; x points from wrist to fingertips)
 function nanaHand(ctx, x, y, s, ang, o = {}) {
   const t = o.t ?? 0;
-  ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s);
-  // sleeve cuff
-  ctx.beginPath(); ctx.roundRect(-1.5, -0.5, 1.0, 1.0, 0.2); ctx.fillStyle = '#2f8a86'; ctx.fill(); ctx.lineWidth = 0.05; ctx.strokeStyle = C.line; ctx.stroke();
-  ctx.save(); ctx.clip(); for (let k = 0; k < 12; k++) { ctx.fillStyle = k % 2 ? 'rgba(10,60,58,.45)' : 'rgba(200,255,240,.12)'; ctx.fillRect(-1.5 + k * 0.09, -0.5, 0.045, 1.0); } ctx.restore();
-  ctx.beginPath(); ctx.roundRect(-0.62, -0.42, 0.16, 0.84, 0.06); ctx.fillStyle = '#277572'; ctx.fill(); ctx.stroke();
-  // wrist + palm + fingers (black, ink line, faint wrinkles)
-  const skin = '#2b2834', rim = 'rgba(255,170,120,.55)';
-  ctx.beginPath(); ctx.roundRect(-0.5, -0.24, 0.5, 0.48, 0.12); ctx.fillStyle = skin; ctx.fill(); ctx.strokeStyle = C.line; ctx.stroke();
-  ctx.beginPath(); ctx.ellipse(0.22, 0.0, 0.34, 0.27, 0, 0, 7); ctx.fillStyle = skin; ctx.fill(); ctx.stroke();
-  const fingers = o.pinch ? [[0.5, -0.2, 0.36, -0.5], [0.52, -0.06, 0.3, 0.6], [0.5, 0.08, 0.26, 1.2], [0.44, 0.2, 0.22, 1.7]] : [[0.5, -0.18, 0.44, 0.05], [0.55, -0.05, 0.48, 0.12], [0.54, 0.08, 0.44, 0.2], [0.48, 0.2, 0.36, 0.3]];
-  for (const [fx, fy, L, a] of fingers) { ctx.save(); ctx.translate(fx, fy); ctx.rotate(a); ctx.beginPath(); ctx.roundRect(-0.06, -0.055, L, 0.11, 0.055); ctx.fillStyle = skin; ctx.fill(); ctx.stroke();
-    ctx.lineWidth = 0.012; ctx.strokeStyle = 'rgba(160,145,185,.55)'; for (const k of [0.3, 0.62]) { ctx.beginPath(); ctx.moveTo(L * k - 0.01, -0.04); ctx.quadraticCurveTo(L * k + 0.01, 0, L * k - 0.01, 0.04); ctx.stroke(); } ctx.restore(); }
-  // thumb
-  ctx.save(); ctx.translate(0.2, -0.22); ctx.rotate(o.pinch ? -0.25 : -0.6); ctx.beginPath(); ctx.roundRect(-0.04, -0.06, 0.4, 0.12, 0.06); ctx.fillStyle = skin; ctx.fill(); ctx.lineWidth = 0.05; ctx.strokeStyle = C.line; ctx.stroke(); ctx.restore();
-  // wrinkles + knuckle highlights + rim from the top light
-  ctx.lineWidth = 0.014; ctx.strokeStyle = 'rgba(160,145,185,.5)'; for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.moveTo(0.0 + k * 0.08, -0.16); ctx.quadraticCurveTo(0.05 + k * 0.08, 0, 0.0 + k * 0.08, 0.15); ctx.stroke(); }
-  ctx.beginPath(); ctx.ellipse(0.22, -0.05, 0.3, 0.2, 0, Math.PI * 1.1, Math.PI * 1.85); ctx.lineWidth = 0.03; ctx.strokeStyle = rim; ctx.stroke();
-  if (o.coinAt) coin(ctx, 0.9, -0.62, 0.17, 0.92, 0.0, 0.3);
+  ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  // knit sleeve: tapered tube with a soft fold, ribbed cuff band at the wrist
+  const sleeve = c => { c.moveTo(-1.7, -0.42); c.quadraticCurveTo(-1.1, -0.4, -0.58, -0.32); c.quadraticCurveTo(-0.52, 0, -0.58, 0.32); c.quadraticCurveTo(-1.1, 0.42, -1.7, 0.45); c.closePath(); };
+  ctx.beginPath(); sleeve(ctx); ctx.fillStyle = grad(ctx, 0, -0.6, 0, 0.6, [[0, '#4bb3ac'], [0.45, '#2f8a86'], [1, '#1c5856']]); ctx.fill();
+  ctx.save(); ctx.clip();
+  ctx.lineWidth = 0.022; for (let k = -6; k <= 6; k++) { ctx.strokeStyle = k % 2 ? 'rgba(8,46,46,.35)' : 'rgba(210,255,245,.12)'; ctx.beginPath(); ctx.moveTo(-1.9, k * 0.1); ctx.quadraticCurveTo(-1.2, k * 0.085 - 0.02, -0.6, k * 0.07); ctx.stroke(); }
+  ctx.beginPath(); ctx.moveTo(-1.35, -0.5); ctx.quadraticCurveTo(-1.15, -0.1, -1.3, 0.5); ctx.lineWidth = 0.06; ctx.strokeStyle = 'rgba(8,40,40,.35)'; ctx.stroke();
+  const cuff = grad(ctx, 0, -0.5, 0, 0.5, [[0, '#3c9f99'], [1, '#1d5a58']]); ctx.fillStyle = cuff; ctx.fillRect(-0.8, -0.6, 0.3, 1.2);
+  ctx.lineWidth = 0.02; ctx.strokeStyle = 'rgba(6,36,36,.6)'; for (let k = 0; k < 7; k++) { const yy = -0.33 + k * 0.11; ctx.beginPath(); ctx.moveTo(-0.79, yy); ctx.lineTo(-0.56, yy * 0.95); ctx.stroke(); }
   ctx.restore();
-  wristWrap(ctx, x + Math.cos(ang) * -0.34 * s, y + Math.sin(ang) * -0.34 * s, s * 0.36, ang + Math.PI / 2 - Math.PI / 2, t);
+  ctx.beginPath(); sleeve(ctx); ctx.lineWidth = 0.05; ctx.strokeStyle = C.line; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-0.8, -0.37); ctx.quadraticCurveTo(-0.74, 0, -0.8, 0.39); ctx.lineWidth = 0.03; ctx.stroke();
+  // hand as one silhouette: thick ink pass under, skin pass over (no seams between palm and fingers)
+  const fingers = o.pinch ? [[0.46, -0.16, 0.34, -0.9, 0.12], [0.5, -0.04, 0.3, 0.55, 0.115], [0.47, 0.08, 0.26, 1.15, 0.11], [0.4, 0.18, 0.22, 1.6, 0.1]]
+                          : [[0.46, -0.17, 0.42, 0.18, 0.12], [0.5, -0.05, 0.46, 0.3, 0.12], [0.49, 0.07, 0.42, 0.42, 0.115], [0.43, 0.18, 0.34, 0.55, 0.105]];
+  const thumbA = o.pinch ? -0.55 : -0.75;
+  if (o.coinAt) coin(ctx, 0.6, -0.56, 0.14, 0.92, 0.0, 0.3);
+  const shapes = c => {
+    c.beginPath(); c.moveTo(-0.62, -0.19); c.quadraticCurveTo(-0.2, -0.24, 0.1, -0.26); c.quadraticCurveTo(0.5, -0.26, 0.55, -0.02); c.quadraticCurveTo(0.52, 0.26, 0.15, 0.27); c.quadraticCurveTo(-0.2, 0.24, -0.62, 0.2); c.closePath(); c.fill(); c.stroke();
+    for (const [fx, fy, L, a, w] of fingers) { c.save(); c.translate(fx, fy); c.rotate(a); c.beginPath(); c.roundRect(-0.06, -w / 2, L, w, w / 2); c.fill(); c.stroke(); c.restore(); }
+    c.save(); c.translate(0.12, -0.2); c.rotate(thumbA); c.beginPath(); c.roundRect(-0.05, -0.065, 0.42, 0.13, 0.065); c.fill(); c.stroke(); c.restore();
+  };
+  ctx.fillStyle = C.line; ctx.strokeStyle = C.line; ctx.lineWidth = 0.09; shapes(ctx);
+  ctx.fillStyle = grad(ctx, 0, -0.3, 0, 0.3, [[0, '#3a3644'], [1, '#1d1b24']]); ctx.strokeStyle = 'rgba(0,0,0,0)'; ctx.lineWidth = 0.001; shapes(ctx);
+  // finger separations, knuckle creases, veins, rim light from the top
+  ctx.lineWidth = 0.016; ctx.strokeStyle = 'rgba(8,6,12,.9)';
+  for (const [fx, fy, L, a] of fingers.slice(1)) { ctx.save(); ctx.translate(fx, fy); ctx.rotate(a); ctx.beginPath(); ctx.moveTo(-0.02, -0.058); ctx.lineTo(L * 0.55, -0.058); ctx.stroke(); ctx.restore(); }
+  ctx.strokeStyle = 'rgba(170,150,195,.5)'; ctx.lineWidth = 0.012;
+  for (const [fx, fy, L, a] of fingers) { ctx.save(); ctx.translate(fx, fy); ctx.rotate(a); for (const k of [0.38, 0.7]) { ctx.beginPath(); ctx.moveTo(L * k - 0.012, -0.035); ctx.quadraticCurveTo(L * k + 0.012, 0, L * k - 0.012, 0.035); ctx.stroke(); } ctx.restore(); }
+  ctx.beginPath(); ctx.moveTo(-0.3, -0.1); ctx.quadraticCurveTo(-0.05, -0.13, 0.25, -0.08); ctx.moveTo(-0.25, 0.02); ctx.quadraticCurveTo(0, 0.0, 0.3, 0.06); ctx.lineWidth = 0.014; ctx.strokeStyle = 'rgba(150,135,175,.35)'; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-0.5, -0.2); ctx.quadraticCurveTo(0.1, -0.27, 0.46, -0.2); ctx.lineWidth = 0.03; ctx.strokeStyle = 'rgba(255,180,130,.55)'; ctx.stroke();
+  ctx.restore();
+  wristWrap(ctx, x + Math.cos(ang) * -0.34 * s, y + Math.sin(ang) * -0.34 * s, s * 0.36, ang, t);
 }
 // a full Nana (0.76 of an adult); back = seen from behind (no face)
 function nanaFig(x, y, s, o = {}) {
   const pose = toPose(Object.assign({ hx: 0.0, hy: -0.4, lean: 0.12, fFx: -0.08, fBx: 0.08, hFx: 0.2, hFy: -0.52, hBx: 0.24, hBy: -0.5, tilt: 0.06 }, o.q || {}),
-    { faceFn: o.back ? () => {} : faceRubber, emo: 'look', noContact: true, noHood: true, noPocket: true, headUnder: nanaUnder, headFx: nanaHead(o.head || {}), bodyFx: nanaBody, neckFx: nanaNeck });
+    { faceFn: o.back ? () => {} : faceRubber, emo: 'look', noContact: true, noHood: true, noPocket: true, headUnder: nanaUnder, headFx: nanaHead(Object.assign({ back: !!o.back }, o.head || {})), bodyFx: nanaBody, neckFx: nanaNeck });
   return { x, y, s: s * 0.76, mir: !!o.mir, pal: NANA_PAL, pose };
 }
 // a fan as a full figure (crowd close-up): palette per seed, scream face, fist or phone up
