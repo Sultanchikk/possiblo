@@ -40,14 +40,19 @@ function hmBandage() { return (ctx, R, t, oo) => {
 function hmKid(x, y, s, q, o = {}) { const F = townFig('kirito13', x, y, s, q, Object.assign({ yaw: 0.3 }, o)); F.pose.headFx = hmBandage(); F.pose.faceFn = hmFace(o.face || 'hmLevel'); return F; }
 // a world point (x, y, z) of a set -> the figure's local units (for hand / foot targets); place = homePlace / clsPlace / hallPlace
 function hmLocal(F, place, x, z, y) { const p = place(x, z, y); return P((p.x - F.x) / F.s * (F.mir ? -1 : 1), (p.y - F.y) / F.s); }
-// steps along x (design px at the figure's depth): hip glides, the feet plant and lift one at a time (no sliding)
-function hmGait(u, X0, X1, n, s, lead = 0.06) {
-  const d = Math.sign(X1 - X0) || 1, L = (X1 - X0) / n, hip = X0 + (X1 - X0) * EASE.io(clamp(u, 0, 1));
-  const f = [X0 + d * lead * s, X0 - d * lead * s], lift = [0, 0];   // [leading foot, trailing foot] start positions
-  for (let i = 0; i < n; i++) { const a = i / n, b = (i + 1) / n, w = i % 2 ? 0 : 1, to = X0 + L * (i + 1) + d * lead * s * (w ? 1 : -1) * (i === n - 1 ? 1 : 1);
-    const k = clamp((u - a) / (b - a), 0, 1), e = EASE.io(k); const from = f[w]; f[w] = lerp(from, to, e); if (k > 0 && k < 1) lift[w] = -Math.sin(k * Math.PI) * 0.045; }
-  return { hip, fF: f[0], fB: f[1], lF: lift[0], lB: lift[1] };
+// steps along x in WORLD units: n strides + a closing step; one foot moves at a time (eased, lifted), the other stays planted;
+// the hip rides at the midpoint of the feet, so it never outruns them. lead = half the stance width (world px). Returns world x.
+function hmGait(u, X0, X1, n, lead = 12) {
+  const d = Math.sign(X1 - X0) || 1, L = (X1 - X0) / n, f = [X0 + d * lead, X0 - d * lead], lift = [0, 0], N = n + 1;
+  u = clamp(u, 0, 1);
+  for (let i = 0; i < N; i++) { const w = i % 2 ? 0 : 1, to = (i < n ? X0 + L * (i + 1) : X1) + d * lead * (w ? -1 : 1) * (i < n ? -1 : 1) * (i < n ? 1 : (n % 2 ? -1 : 1));
+    const k = clamp((u - i / N) * N, 0, 1); if (k <= 0) continue; f[w] = lerp(f[w], to, EASE.io(k)); if (k < 1) lift[w] = -Math.sin(k * Math.PI) * 0.04; }
+  return { hip: (f[0] + f[1]) / 2, fF: f[0], fB: f[1], lF: lift[0], lB: lift[1] };
 }
+// gait feet (world x) -> pose keys for figure F standing at depth z of a set
+function hmFeet(F, gt, place, z) { const sg = F.mir ? -1 : 1, x = wx => (place(wx, z).x - F.x) / F.s * sg; return { fFx: x(gt.fF), fFy: gt.lF, fBx: x(gt.fB), fBy: gt.lB }; }
+// keep every hand within reach (the motion QA flags > 1.25 x arm): pull the target toward the shoulder
+function hmReach(F, max = 1.15) { const q = F.pose; for (const h of ['handF', 'handB']) { if (!q[h]) continue; const sh = rigShoulder(q, h), v = q[h], d = dist(sh, v), m = max * (UA + FA); if (d > m) { q[h] = P(sh.x + (v.x - sh.x) * m / d, sh.y + (v.y - sh.y) * m / d); } } return F; }
 const hmSmooth = (t, a, b) => EASE.io(seg(t, a, b));
 
 // ---------------------------------------------------------------- s018: in bed, the hall light comes on, the quilt goes over his head
