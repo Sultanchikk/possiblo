@@ -658,6 +658,9 @@ function mouthV2(ctx, G, st) {
     case 'scream': fillOpen(c => { c.moveTo(mx - W2 * 0.8, my - 0.01); c.quadraticCurveTo(mx, my - 0.02, mx + W2 * 0.8, my - 0.01); c.quadraticCurveTo(mx + W2 * 0.7, my + 0.06, mx, my + 0.064); c.quadraticCurveTo(mx - W2 * 0.7, my + 0.06, mx - W2 * 0.8, my - 0.01); c.closePath(); }, my + 0.06); break;
     case 'o': fillOpen(c => c.ellipse(mx, my + 0.01, W2 * 0.45, 0.026, 0, 0, 7), my + 0.03); break;
     case 'wobble': { wl(ctx, 0.0065); ctx.beginPath(); ctx.moveTo(mx - W2 * 0.75, my + 0.01); for (let k = 1; k <= 6; k++) ctx.quadraticCurveTo(mx - W2 * 0.75 + (k - 0.5) * W2 * 0.25, my + (k % 2 ? -0.006 : 0.006) - Math.sin(k / 6 * Math.PI) * 0.006, mx - W2 * 0.75 + k * W2 * 0.25, my + 0.002 - Math.sin(k / 6 * Math.PI) * 0.008); ctx.stroke(); break; }
+    case 'smirkBig': {   // a wide lopsided grin: flat on one side, the far corner hooked up, a dimple tick beside it
+      brush(ctx, mx - W2 * 0.85, my + 0.006, mx + W2 * 0.15, my + 0.02, mx + W2 * 1.0, my - 0.02, 0.006, 0.011);
+      wl(ctx, 0.005); ctx.beginPath(); ctx.moveTo(mx + W2 * 1.08, my - 0.03); ctx.quadraticCurveTo(mx + W2 * 1.2, my - 0.016, mx + W2 * 1.12, my - 0.002); ctx.stroke(); break; }
     case 'smirk':
       brush(ctx, mx - W2 * 0.7, my + 0.004, mx + W2 * 0.1, my + 0.012, mx + W2 * 0.85, my - 0.012, 0.005, 0.009);
       ctx.beginPath(); ctx.moveTo(mx + W2 * 0.3, my + 0.006); ctx.lineTo(mx + W2 * 0.42, my + 0.022); ctx.lineTo(mx + W2 * 0.52, my + 0.002); ctx.closePath(); ctx.fillStyle = WH; ctx.fill(); break;

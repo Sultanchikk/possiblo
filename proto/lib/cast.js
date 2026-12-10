@@ -193,6 +193,8 @@ function refBody(ctx, n, h) {   // shirt placket + buttons, black belt
 Object.assign(EMO_G, {
   closed:     { shut: 1, brow: { y: -0.05, inner: 0.002, outer: 0, arch: 0.004 }, mouth: 'line' },
   closedGrim: { shut: 1, brow: { y: -0.044, inner: 0.012, outer: -0.006, arch: 0.0 }, mouth: 'grim' },
+  closedSmirk:{ shut: 1, brow: { y: -0.05, inner: 0.004, outer: 0.0, arch: 0.004, raiseR: 0.016 }, mouth: 'smirkBig' },   // eyes still shut, one corner up
+  shocked:    { lid: [-0.05, -0.05], open: 1.12, pupil: 0.55, look: [0, 0], brow: { y: -0.068, inner: -0.012, outer: 0.0, arch: 0.012 }, mouth: 'o' },
   closedGlow: { shut: 1, lidGlow: 1, seam: true, brow: { y: -0.05, inner: 0.004, outer: 0, arch: 0.004 }, mouth: 'line' },
   open:       { lid: [-0.35, -0.35], open: 1.05, pupil: 0.8, look: [0, 0], brow: { y: -0.06, inner: -0.006, outer: 0.0, arch: 0.008 }, mouth: 'o' },
   dazzled:    { lid: [-0.1, -0.1], open: 1.0, pupil: 0.45, look: [0, 0], brow: { y: -0.064, inner: -0.01, outer: 0.0, arch: 0.01 }, mouth: 'o' },
