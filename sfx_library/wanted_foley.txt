@@ -1,0 +1,30 @@
+# cartoon foley: every hit and movement has a sound (user, 2026-12-10)
+cartoon|cartoon whoosh short|4
+cartoon|cartoon punch|4
+cartoon|cartoon bonk|3
+cartoon|cartoon boing|2
+cartoon|cartoon pop|3
+cartoon|cartoon zip quick|3
+cartoon|cartoon slip|2
+cartoon|cartoon step|3
+cartoon|cartoon hop jump|3
+cartoon|cartoon swish arm|3
+foley|cloth rustle movement|4
+foley|jacket movement foley|3
+foley|sneaker footsteps wooden floor|3
+foley|footsteps pavement shoes|3
+foley|footsteps grass|3
+foley|running footsteps grass|2
+foley|body turn cloth whoosh|2
+foley|hand grab cloth|2
+foley|kneel down on ground|2
+foley|powder puff|3
+foley|dust cloud whoosh|2
+foley|phone camera shutter|2
+foley|metal cart wheel squeak|2
+foley|paper bag tear|2
+foley|door open wooden creak short|2
+foley|wood stick knock|2
+boxing|glove punch light|3
+boxing|boxing gloves hit pads|2
+boxing|punch nose|2

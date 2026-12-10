@@ -7,7 +7,7 @@ CTX = ssl.create_default_context(cafile=os.environ.get('SSL_CERT_FILE') or certi
 H = {'Authorization': 'Token ' + K}
 def get(url, auth=True):
     for k in range(5):
-        try: time.sleep(1.1); return urllib.request.urlopen(urllib.request.Request(url, headers=H if auth else {}), context=CTX, timeout=60)
+        try: time.sleep(2.5); return urllib.request.urlopen(urllib.request.Request(url, headers=H if auth else {}), context=CTX, timeout=60)
         except urllib.error.HTTPError as e:
             if e.code != 429: raise
             time.sleep(30 * (k + 1))

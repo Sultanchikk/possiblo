@@ -99,7 +99,29 @@ def S(p, a=0, b=None, peak=False):
     x = load(F(p)); x = x[int(a * SR):int(b * SR) if b else None]
     if peak: p0 = peak_at(x); x = x[max(0, p0 - int(0.03 * SR)):]
     return norm(x)
-RULES = [   # first match wins: (regex, maker, kind, gain dB)
+
+import glob as _glob, zlib as _zlib
+def OS(prefix, n=12):   # one-shot variants cut by tools/slice_oneshots.py: a list; each cue picks one by (shot, time)
+    fs = sorted(_glob.glob(f'{LIB}/oneshots/{prefix}_*.ogg'))[:n]; return [fade(load(f), 0.001, 0.03) for f in fs]
+RULES = [
+    # cartoon foley (user 2026-12-10: every hit and every movement has a sound)
+    (r'^step_run|run_steps', lambda: OS('step_wood_run'), 'hit', -14),
+    (r'^step_toon|^hop', lambda: OS('step_cartoon'), 'hit', -14),
+    (r'^step', lambda: OS('step_wood'), 'hit', -16),
+    (r'^swish_big|^swing', lambda: OS('swish'), 'hit', -10),
+    (r'^swish|^arm_swish|^move_swish', lambda: OS('swish_vocal'), 'hit', -14),
+    (r'^punch_toon|^bop', lambda: OS('punch_cartoon'), 'hit', -8),
+    (r'^punch_light|^jab_hit', lambda: OS('punch_woop'), 'hit', -10),
+    (r'^cloth|^rustle|^grab', lambda: OS('cloth'), 'hit', -16),
+    (r'^leather|^glove_up', lambda: OS('cloth_leather'), 'hit', -16),
+    (r'^pat\b|^pat_', lambda: OS('pat'), 'hit', -14),
+    (r'^bonk', lambda: S('cartoon/fs882289_Cartoon_Bonk_Head_Hit.ogg', peak=True), 'hit', -10),
+    (r'^boing', lambda: S('cartoon/fs882272_Cartoon_Boing.ogg', peak=True), 'hit', -12),
+    (r'^zip|^snap_move', lambda: [S('cartoon/fs541506_Cartoon_Quick_Zip.ogg', peak=True), S('cartoon/fs541507_Cartoon_Quick_Zip_02.ogg', peak=True)], 'hit', -6),
+    (r'^pop_in|^pop\b', lambda: S('cartoon/fs824189_Pop_in_sfx.ogg', peak=True), 'hit', -14),
+    (r'^fist_hit|^nose_pop', lambda: S('cartoon/fs817287_FistHit.ogg', peak=True), 'hit', -8),
+    (r'^slip', lambda: S('cartoon/fs495646_Retro_Slipping.ogg', peak=True), 'hit', -14),
+   # first match wins: (regex, maker, kind, gain dB)
     (r'silence|hard_cut|tape_stop|gym_falls_silent|gym_silent', lambda: None, 'cut', 0),
     (r'heartbeat|heart_?beat', heartbeat, 'beat', -6),
     (r'sonar_ping|sonar', lambda: lp(S('sonar/fs653896_Submarine_sonar_ping.ogg', peak=True), 4000), 'hit', -14),
@@ -185,7 +207,9 @@ for s in shots:
             for k in range(max(1, int((D - tt) / 1.15))): evs.append((tt + 0.15 + k * 1.15, x, db(g0 + g)))
         elif kind == 'tick':
             for k in range(int((D - tt) / 0.5) + 1): evs.append((tt + k * 0.5, x, db(g0 + g)))
-        else: evs.append((tt, fade(x[:int(4 * SR)], 0.002, 0.2), db(g0 + g)))
+        else:
+            if isinstance(x, list): x = x[_zlib.crc32(f"{s['id']}{tt:.3f}{cue}".encode()) % len(x)]
+            evs.append((tt, fade(x[:int(4 * SR)], 0.002, 0.2), db(g0 + g)))
     for st0, y, gg in evs:   # a hard cut ends (12 ms ramp) every sound of this shot that started before it
         c = min([c for c in scuts if c > st0] or [None]) if scuts else None
         if c is not None:
