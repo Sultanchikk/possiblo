@@ -294,11 +294,11 @@ SHOT.c12_s037 = (tl, sh, T) => {   // over the back of her head (soft): her smal
   const Sx = 2600, N = nanaFig(0, 0, 1, { back: true }); Object.assign(N, { x: 300, y: 460 + 0.93 * Sx * 0.76, s: Sx * 0.76, screen: true, blur: 14, lk: 0.3 }); N.pose.legs = false; drawFigs(g, [N], T, { rays: false }); finish(tl, T);
 };
 SHOT.c12_s038 = (tl, sh, T) => {   // knee height, pull out: the referee raises Kirito's glove, the belt is carried in; his head stays tilted back toward his corner, toward her
-  const up = ss(seg(tl, 0.0, 0.4)), K = Object.assign(FIG_K(), { x: 900, pose: kirShut({ ...KQ0, hFx: 0.14, hFy: -0.5, hBx: lerp(0.22, 0.2, up), hBy: lerp(-0.6, -0.96, up), tilt: -0.22, lean: 0.0 }, { yaw: -0.3, armBOver: true }) });
-  const Rf = Object.assign(FIG_R(), { x: 1080, y: 880, s: 380, mir: true, pose: refQ({ hFx: 0.1, hFy: -0.46, hBx: 0.24, hBy: -0.94, lean: 0.02 }, { emo: 'joy', armBOver: true }) });
-  const B = townFig('passer:7', 1560 - tl * 60, 860, 360, { hFx: 0.2, hFy: -0.55, hBx: 0.28, hBy: -0.55 }, { mir: true, emo: 'joy' });
+  const up = ss(seg(tl, 0.0, 0.4)), K = Object.assign(FIG_K(), { x: 900, pose: kirShut({ ...KQ0, hFx: 0.14, hFy: -0.5, hBx: lerp(0.22, 0.25, up), hBy: lerp(-0.6, -0.96, up), tilt: -0.22, lean: 0.0 }, { yaw: -0.3, armBOver: true }) });
+  const Rf = Object.assign(FIG_R(), { x: 1120, y: 880, s: 380, mir: true, pose: refQ({ hFx: 0.1, hFy: -0.46, hBx: lerp(0.3, 0.32, up), hBy: lerp(-0.6, -0.92, up), lean: 0.06 }, { emo: 'joy', armBOver: true }) });
+  const B = townFig('passer:7', 1560 - tl * 60, 860, 360, { hFx: 0.02, hFy: -0.52, hBx: 0.5, hBy: -0.54 }, { mir: true, emo: 'joy' });
   camTo({ x: 980, y: 640 - tl * 40, z: 1.6 - tl * 0.2, rot: -0.03 }); if (reg('s038', [['kirito', K], ['referee', Rf]], { noClash: true })) return;
   liveArena(T, { stand: 1, flash: 2.5, blur: 3 }); drawFigs(g, [B, Rf, K], T);
-  const bh = figWorld(B, realHand(B.pose, 'handF')); camSet(g, 1); g.fillStyle = '#c9a03a'; g.beginPath(); g.roundRect(bh.x - 120, bh.y - 26, 200, 52, 20); g.fill(); wl(g, 4, C.line); g.stroke(); g.beginPath(); g.ellipse(bh.x - 20, bh.y, 44, 34, 0, 0, 7); g.fillStyle = '#ffe08a'; g.fill(); g.stroke();
+  const b1 = figWorld(B, realHand(B.pose, 'handF')), b2 = figWorld(B, realHand(B.pose, 'handB')), bh = P((b1.x + b2.x) / 2 + 20, (b1.y + b2.y) / 2), bw = Math.abs(b1.x - b2.x) + 50; camSet(g, 1); g.fillStyle = '#c9a03a'; g.beginPath(); g.roundRect(bh.x - 20 - bw / 2, bh.y - 26, bw, 52, 20); g.fill(); wl(g, 4, C.line); g.stroke(); g.beginPath(); g.ellipse(bh.x - 20, bh.y, 44, 34, 0, 0, 7); g.fillStyle = '#ffe08a'; g.fill(); g.stroke();
   flashPops(T, 30, 2.2, 37, 0.06); finish(tl, T);
 };

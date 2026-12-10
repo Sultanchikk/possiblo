@@ -212,11 +212,11 @@ SHOT.c11_s020 = (tl, sh, T) => {   // Dex's nostril flares, the same tell as chu
   liveArena(T, { blur: 14 }); drawFigs(g, [D], T); flashPops(T, 16, 2, 23, 0.06); finish(tl, T);
 };
 SHOT.c11_s021 = (tl, sh, T) => {   // slightly above, Dex's corner: the cornerman pushes Dex's red gloves deep into the rosin box; they come out white. The referee has his back turned
-  const dip = tl < 0.3 ? eio(tl / 0.3) : tl < 0.75 ? 1 : 1 - eio(seg(tl, 0.75, 1.1)), white = tl > 0.6, BX = P(860, 905);
-  const D = Object.assign(FIG_D(), { x: 985, y: 900 }); { const t = figLocal(D, P(BX.x + 20, BX.y - 70 - (1 - dip) * 120));
-    D.pose = dexG({ lean: 0.2 + 0.45 * dip, hy: -0.4 + 0.19 * dip, fFx: -0.14, fBx: 0.26, hFx: t.x - 0.02, hFy: t.y, hBx: t.x + 0.04, hBy: t.y + 0.01 }, { gloves: white ? 'dexRosin' : 'dex', emo: 'smug', yaw: 0.6 }); }
-  const Cm = townFig('cornerman', 735, 900, 400, {}, { emo: 'look', yaw: 0.4, armFOver: true, armBOver: true }); { const w = figLocal(Cm, P(BX.x + 10, BX.y - 110 - (1 - dip) * 110));
-    Cm.pose = townFig('cornerman', 735, 900, 400, { lean: 0.2 + 0.35 * dip, hy: -0.44 + 0.17 * dip, fFx: -0.12, fBx: 0.14, hFx: w.x - 0.03, hFy: w.y, hBx: w.x + 0.02, hBy: w.y - 0.01 }, { emo: 'look', yaw: 0.4, armFOver: true, armBOver: true }).pose; }
+  const dip = tl < 0.3 ? eio(tl / 0.3) : tl < 0.75 ? 1 : 1 - eio(seg(tl, 0.75, 1.1)), white = tl > 0.6, BX = P(840, 905);
+  const D = Object.assign(FIG_D(), { x: 1025, y: 900 }); { const t = figLocal(D, P(BX.x + 20, BX.y - 70 - (1 - dip) * 120));
+    D.pose = dexG({ lean: 0.2 + 0.28 * dip, hy: -0.4 + 0.27 * dip, fFx: -0.14, fBx: 0.26, hFx: t.x - 0.02, hFy: t.y, hBx: t.x + 0.04, hBy: t.y + 0.01 }, { gloves: white ? 'dexRosin' : 'dex', emo: 'smug', yaw: 0.6 }); }
+  const Cm = townFig('cornerman', 705, 900, 400, {}, { emo: 'look', yaw: 0.4, armFOver: true, armBOver: true }); { const w = figLocal(Cm, P(BX.x - 15, BX.y - 100 - (1 - dip) * 110));
+    Cm.pose = townFig('cornerman', 705, 900, 400, { lean: 0.15 + 0.26 * dip, hy: -0.44 + 0.27 * dip, fFx: -0.12, fBx: 0.14, hFx: w.x - 0.03, hFy: w.y, hBx: w.x + 0.02, hBy: w.y - 0.01 }, { emo: 'look', yaw: 0.4, armFOver: true, armBOver: true }).pose; }
   const Rf = Object.assign(FIG_R(), { x: 1500, y: 820, s: 300, mir: false, pose: refQ({ hBx: 0.3, hBy: -0.62 }, { faceFn: () => {}, yaw: 0 }) });
   camTo({ x: 900, y: 600, z: 1.5 }); if (reg('s021', [['dex', D], ['cornerman', Cm]], { noClash: true, noBalance: true })) return;
   liveArena(T, { blur: 2 }); drawFigs(g, [Rf], T, { rays: false }); camSet(g, 1); rosinBox(g, BX.x, BX.y, 1.4, 0); drawFigs(g, [Cm, D], T);
@@ -279,8 +279,8 @@ SHOT.c11_s028 = (tl, sh, T) => {   // centre ring before round three: low on Kir
 };
 SHOT.c11_s029 = (tl, sh, T) => {   // low wide: the referee shrugs, steps back and waves them on; Kirito eyes shut, guard up; Dex frowns at him
   const shr = Math.sin(Math.PI * seg(tl, 0.1, 0.6)), back = eio(seg(tl, 0.5, 1.2)), wave = Math.sin(Math.PI * seg(tl, 1.1, 1.7));
-  const K = Object.assign(FIG_K(), { pose: kirOpen({ ...KQ0 }, { emo: 'closedGrim', faceFn: faceRubber, headFx: browCut(1) }) }), D = Object.assign(FIG_D(), { x: DX0 + 60, pose: dexG({}, { emo: 'angry', faceFn: faceDart(-0.3, 0.1, 'angry'), gloves: 'dexRosin' }) });
-  const Rf = Object.assign(FIG_R(), { x: 1000 + back * 380, y: FL - 70 - back * 40, s: 0.8 * SK * (1 - back * 0.08), pose: refQ({ hFx: 0.2 - shr * 0.15, hFy: -0.52 - shr * 0.08, hBx: 0.26 + shr * 0.12, hBy: -0.5 - shr * 0.08 - wave * 0.4, tilt: 0.05 + shr * 0.08 }, { emo: 'look', yaw: 0.2 }) });
+  const K = Object.assign(FIG_K(), { pose: kirOpen({ ...KQ0 }, { emo: 'closedGrim', faceFn: faceRubber, headFx: browCut(1) }) }), D = Object.assign(FIG_D(), { x: DX0 + 150, pose: dexG({}, { emo: 'angry', faceFn: faceDart(-0.3, 0.1, 'angry'), gloves: 'dexRosin' }) });
+  const Rf = Object.assign(FIG_R(), { x: 1045 + back * 15, y: FL - 70 - back * 70, s: 0.8 * SK * (1 - back * 0.14), pose: refQ({ hFx: 0.2 - shr * 0.15, hFy: -0.52 - shr * 0.08, hBx: 0.26 + shr * 0.12, hBy: -0.5 - shr * 0.08 - wave * 0.4, tilt: 0.05 + shr * 0.08 }, { emo: 'look', yaw: 0.2 }) });
   camTo({ x: 970, y: 560, z: 1.3, rot: 0 }); if (reg('s029', [['kirito', K], ['dex', D], ['referee', Rf]], { noClash: true, snap: tl > 0.5 && tl < 1.2 })) return;
   liveArena(T, { blur: 1, flash: 0.4, phones: 0.6 }); drawFigs(g, [Rf, D, K], T); finish(tl, T);
 };
