@@ -328,7 +328,7 @@ SHOT.c02_s028 = (tl, sh, T) => {
   K.hit = true; K.noBalance = true;
   // the friends: running, far, out past the bleachers (+x), getting away
   const rd = 19, RD = fdep(rd);
-  const R1 = fWalk('friend1', 1330, RD.y, 'run', tl + 0.3, { pose: { faceFn: sfFace('fld_alert'), yaw: 0.3 } }), R2 = fWalk('friend2', 1190, RD.y + 6, 'run', tl, { pose: { faceFn: sfFace('fld_alert'), yaw: 0.3 } });
+  const R1 = fWalk('friend1', 1600, RD.y, 'run', tl + 0.3, { pose: { faceFn: sfFace('fld_alert'), yaw: 0.3 } }), R2 = fWalk('friend2', 1460, RD.y + 6, 'run', tl, { pose: { faceFn: sfFace('fld_alert'), yaw: 0.3 } });
   [R1, R2].forEach(F => F.blur = 2.2);
   camOn(figWorld(K, P(0, -0.45)), K.par, 1.7, -120, 40); CAM.x += tl * 3;
   if (reg('s028', [['kirito', K], ['friend1', R1], ['friend2', R2]], { noClash: true })) return;

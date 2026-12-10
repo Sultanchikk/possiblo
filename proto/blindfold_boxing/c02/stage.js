@@ -19,13 +19,19 @@ function walkFig(who, x0, y, s, clip, t, o = {}) {
   const dx = (n * per + mcRootX(clip, u) - mcRootX(clip, a)) * (s * (/13/.test(who) ? 0.82 : 1)) * (o.speed ?? 1);
   return mcFig(who, x0 + (o.mir ? -dx : dx), y, s, clip, u, o);
 }
-// sweeping: the CMU take 13_23 (1.5..13.5 s), a gentle push-push rhythm; broom between the hands
-function sweepFig(who, x, y, s, t, o = {}) {   // the take's head hangs low: keep the face up and readable (head tilt x0.35)
-  return mcFig(who, x, y, s, 'sweep', mcLoop('sweep', t + (o.ph ?? 0), 0.3, 11.5), Object.assign({ fix: p => { p.headTilt = (p.headTilt || 0) * 0.35; } }, o)); }
-function withBroom(F, len = 1.05) {
+// sweeping, hand-keyed (the CMU take bent the body 90 deg with the hips thrust back: the user called it ugly and illogical).
+// A real sweeper stands almost upright, knees soft, top hand at the chest, low hand reaching forward on the shaft;
+// the stroke is a short push-pull from the arms and a small weight shift, the feet stay planted.
+function sweepFig(who, x, y, s, t, o = {}) {
+  const T = 1.25, u = ((t + (o.ph ?? 0)) / T) % 1, sw = 0.5 - 0.5 * Math.cos(u * Math.PI * 2), pull = Math.sin(u * Math.PI * 2);
+  const q = { hx: 0.015 * sw, hy: -0.43, lean: 0.12 + 0.05 * sw, fFx: 0.09, fBx: -0.08, tilt: 0.12 + 0.03 * sw,
+    hBx: 0.05 + 0.03 * sw, hBy: -0.635 + 0.01 * pull, hFx: 0.14 + 0.06 * sw, hFy: -0.475 + 0.012 * sw };
+  const F = townFig(who, x, y, s, q, Object.assign({ armBOver: true, armFOver: true }, o)); if (o.fix) o.fix(F.pose); return F;
+}
+function withBroom(F) {   // the shaft runs from the top hand through the low hand down to the floor ahead
   F.after = c => { const a = figWorld(F, realHand(F.pose, 'handB')), b = figWorld(F, realHand(F.pose, 'handF')); const top = a.y < b.y ? a : b, low = a.y < b.y ? b : a;
-    const foot = P(low.x + (F.mir ? -1 : 1) * 0.12 * F.s, F.y - 0.02 * F.s), d = dist(top, foot);
-    broomAt(c, top, lerpP(top, foot, 0.25), (d / F.s) * 0.97, F.s); };
+    const dy = Math.max(1, low.y - top.y), k = (F.y - 0.035 * F.s - top.y) / dy, foot = P(top.x + (low.x - top.x) * k, F.y - 0.035 * F.s);
+    broomAt(c, top, low, dist(top, foot) / F.s, F.s); };
   return F;
 }
 // skipping rope, the old men's way: a small slow hop, wrists turning small circles at the hips, the rope sweeping round
