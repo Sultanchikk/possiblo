@@ -222,7 +222,7 @@ SHOT.c03_s023 = (tl, sh, T) => {
                 { seed: 43, col: 'teal', cx0: 560, cz: 330, dx: 240, a: 0.45, b: 1.4, n: 3, sit: null }];
   const figs = [], chairs = [];
   for (const k of kids) {
-    const u = seg(tl, k.a, k.b), gt = hmGait(u, k.cx0 - 30, k.cx0 - 30 + k.dx, k.n, 11), cx = gt.hip + 30;
+    const u = seg(tl, k.a, k.b), gt = hmGait(u, k.cx0 - 40, k.cx0 - 40 + k.dx, k.n, 11), cx = gt.hip + 40;   // hip level with the backrest: the arm hangs straight down to it
     const sd = k.sit ? hmSmooth(tl, k.sit[0], k.sit[1]) : 0, moving = u > 0 && u < 1, tilt = moving ? 0.06 * Math.sin(Math.PI * u) : 0;
     const hx = lerp(gt.hip, cx, sd), hz = lerp(k.cz + 50, k.cz, sd), pw = clsPlace(hx, hz);   // he walks just behind his chair (the chair is on the camera side)
     const F0 = townFig('passer:' + k.seed, pw.x, pw.y, SA * pw.k, {}, { kid: true }); F0.par = pw.par;
