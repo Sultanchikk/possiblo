@@ -8,7 +8,7 @@ const FIG_K = () => ({ x: KX, y: FL, s: SK, mir: false }), FIG_D = () => ({ x: D
 // Kirito keys (figure units)
 const KQ0 = { hx: 0.0, hy: -0.39, lean: 0.07, fFx: -0.13, fBx: 0.15, hFx: 0.14, hFy: -0.66, hBx: 0.21, hBy: -0.7, tilt: -0.06, dy: 0 };
 const KQ1 = { ...KQ0, hx: 0.03, hy: -0.3, lean: 0.2, tilt: 0.06, dy: 0.03, hFx: 0.16, hFy: -0.6, hBx: 0.21, hBy: -0.62 };   // slips in and down: the glove rides over the back of his head
-const KQ2 = { ...KQ1, hx: 0.06, hy: -0.34, lean: 0.22, tilt: -0.1, hFx: 0.16, hFy: -0.66 };
+const KQ2 = { ...KQ1, hx: 0.11, hy: -0.31, lean: 0.3, tilt: -0.1, hFx: 0.16, hFy: -0.66 };
 function kirPose(k, o = {}) {
   const q = k <= 1 ? mixQ(KQ0, KQ1, eio(clamp(k, 0, 1))) : mixQ(KQ1, KQ2, eio(clamp(k - 1, 0, 1)));
   if (k > 1) { const tgt = figLocal(FIG_K(), dexJaw()), u = 1 - (1 - clamp(k - 1, 0, 1)) ** 2, st = P(0.2, -0.6);   // rising from the chest to the jaw
@@ -22,19 +22,20 @@ const NOSE0 = () => kirNoseW(0), HEAD0 = () => figWorld(FIG_K(), rigHead(kirPose
 function dexPose(k, o = {}) {
   const q = { ...DQ }, F = FIG_D();
   // glove centre: one inch (≈7 px at this scale) + glove radius in front of the nose at k=0; through to where the ear was at k=1
-  const g0 = add(NOSE0(), P(0.046 * SD + 7, -0.035 * SK)), g1 = add(HEAD1(), P(-6, -0.235 * SK)), kk = clamp(k, -0.6, 1);
+  const g0 = add(NOSE0(), P(0.046 * SD + 13, -0.035 * SK)), g1 = add(HEAD1(), P(-6, -0.235 * SK)), kk = clamp(k, -0.6, 1);
   // k<0: an overhand right. Chamber: glove cocked beside his own ear, elbow up and back, shoulders turned away;
   // it fires over the top in an arc (slightly above the straight line) and lands one inch from the nose at k=0.
   const ch = figWorld(F, add(rigHead(toPose({ ...DQ, lean: DQ.lean - 0.13, hx: DQ.hx - 0.05 })), P(-0.14, 0.08)));
   const gw = kk < 0 ? (() => { const u = 1 + kk / 0.6, l = lerpP(ch, g0, u); return add(l, P(0, -Math.sin(u * Math.PI) * 0.1 * SD)); })() : lerpP(g0, g1, eio(kk));
   const wk = kk < 0 ? -kk / 0.6 : 0;   // 1 = fully chambered
   q.lean -= 0.13 * wk; q.hx -= 0.05 * wk;
-  const hl = figLocal(F, gw), sh = rigShoulder(toPose(q), 'handB'), d = dist(sh, hl), u = d > 0 ? P((hl.x - sh.x) / d, (hl.y - sh.y) / d) : P(1, 0);
+  const hl = figLocal(F, gw), sh = rigShoulder(toPose(q, { shBOff: [-0.035, 0.03] }), 'handB'), d = dist(sh, hl), u = d > 0 ? P((hl.x - sh.x) / d, (hl.y - sh.y) / d) : P(1, 0);
   const hand = P(hl.x - u.x * 0.03, hl.y - u.y * 0.03);   // realHand() adds 0.03 along the arm: aim the wrist so the glove centre lands on gw
-  q.hBx = hand.x; q.hBy = hand.y; q.lean += 0.08 * eio(clamp(k, 0, 1)); q.hx += 0.04 * eio(clamp(k, 0, 1)); { const nx = q.hx + q.lean * 0.29, dr = 1 - wk; q.hFx = nx + 0.075 + 0.03 * dr; q.hFy = q.hy - 0.3 + 0.07 * dr; }   // lead hand drops as he commits: the opening q.tilt = -0.04 - 0.03 * clamp(k, 0, 1) + 0.05 * wk;
-  return toPose(q, Object.assign({ faceFn: faceRubber, yaw: 0.55, pitch: 0.12, gaze: [0.75, 0.3], gazeSeed: 2, emo: k >= 1.15 ? 'shocked' : 'angry', acc: 'band', gloves: 'dex', noContact: true, armFOver: true, armBOver: 'mid', sway: 0, headFx: dexNose(0), armBendB: 1 }, o));
+  q.hBx = hand.x; q.hBy = hand.y; q.lean += 0.08 * eio(clamp(k, 0, 1)); q.hx += 0.04 * eio(clamp(k, 0, 1)); { const nx = q.hx + q.lean * 0.29, dr = 1 - wk; q.hFx = nx + 0.075 + 0.08 * dr; q.hFy = q.hy - 0.3 + 0.15 * dr; }   // lead hand drops as he commits: the opening
+  q.tilt = -0.04 - 0.03 * clamp(k, 0, 1) + 0.05 * wk;
+  return toPose(q, Object.assign({ faceFn: faceRubber, yaw: 0.55, pitch: 0.12, gaze: [0.75, 0.3], gazeSeed: 2, emo: k >= 1.15 ? 'shocked' : 'angry', acc: 'band', gloves: 'dex', noContact: true, armFOver: true, armBOver: 'mid', shBOff: [-0.035, 0.03], sway: 0, headFx: dexNose(0), armBendB: 1 }, o));
 }
-function dexJaw() { const hc = rigHead(toPose({ ...DQ, lean: DQ.lean + 0.08, hx: DQ.hx + 0.04 })); return add(figWorld(FIG_D(), P(hc.x + 0.06, hc.y + 0.13)), P(-6, 40)); }
+function dexJaw() { const hc = rigHead(toPose({ ...DQ, lean: DQ.lean + 0.08, hx: DQ.hx + 0.04 })); return add(figWorld(FIG_D(), P(hc.x + 0.06, hc.y + 0.13)), P(-6, 0)); }
 // Dex's nose: a thin white hook with a nostril that flares on the breath in
 function dexNose(flare) { return (ctx, R) => {
   // a short boxer's nose: a bump on the facing edge of the head, ridge highlight, nostril that flares on the breath in

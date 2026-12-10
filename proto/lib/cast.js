@@ -233,7 +233,7 @@ const toPose = (q, extra) => Object.assign({
   handF: P(q.hFx, q.hFy), handB: P(q.hBx, q.hBy), headTilt: q.tilt ?? 0, headDy: q.dy ?? 0, angF: q.angF ?? 0, angB: q.angB ?? 0 }, extra);
 // rig geometry in figure units (matches hero())
 const rigNeck = p => P(p.hip.x + p.lean * 0.29, p.hip.y - 0.29);
-const rigShoulder = (p, w) => { const n = rigNeck(p); return w === 'handF' ? P(n.x - 0.07, n.y + 0.028) : P(n.x + 0.064, n.y + 0.032); };
+const rigShoulder = (p, w) => { const n = rigNeck(p); return w === 'handF' ? P(n.x - 0.07, n.y + 0.028) : P(n.x + 0.064 + (p.shBOff ? p.shBOff[0] : 0), n.y + 0.032 + (p.shBOff ? p.shBOff[1] : 0)); };
 function rigHead(p) { const n = rigNeck(p), R = 0.135, hc0 = P(n.x + 0.008, n.y - R - 0.072 + (p.headDy || 0)), a = p.headTilt || 0, pv = P(n.x, n.y - 0.03);
   return P(pv.x + (hc0.x - pv.x) * Math.cos(a) - (hc0.y - pv.y) * Math.sin(a), pv.y + (hc0.x - pv.x) * Math.sin(a) + (hc0.y - pv.y) * Math.cos(a)); }
 function realHand(p, which) {

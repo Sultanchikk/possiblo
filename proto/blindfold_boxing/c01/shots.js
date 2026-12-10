@@ -73,13 +73,13 @@ SHOT.c01_s008 = (tl, sh, T) => {   // flash insert: this morning, the doctor's p
   drawFigs(g, [F], 0, { rays: false });
   Object.assign(LIT, keep);
   // doctor's white-coat sleeve and hand from the right, pinching a steel penlight
-  const on = tl > 0.07, hx = 1600 - tl * 30, hy = 700, ha = Math.PI + 0.3, hs = 330;
+  const on = tl > 0.07, hx = 1690 - tl * 30, hy = 700, ha = Math.PI + 0.3, hs = 330;
   g.setTransform(1, 0, 0, 1, 0, 0);
   const DOC_SL = ['#ffffff', '#e8eaf0', '#aeb3c0', '#f4f5f8', '#c9ccd6', 'rgba(120,128,150,.25)', 'rgba(255,255,255,.3)', 'rgba(110,118,140,.5)'];
   const pl = (u, v) => P(hx + Math.cos(ha) * u * hs - Math.sin(ha) * v * hs, hy + Math.sin(ha) * u * hs + Math.cos(ha) * v * hs);
   const pa = pl(0.62, -0.5), pb = pl(1.55, -0.62), ang = Math.atan2(pb.y - pa.y, pb.x - pa.x);
   nanaHand(g, hx, hy, hs, ha, { pinch: true, wrap: false, sleeve: DOC_SL, t: tl });
-  g.save(); g.translate(pa.x, pa.y); g.rotate(ang); const L = dist(pa, pb) + 120;
+  g.save(); g.translate(pa.x, pa.y); g.rotate(ang); const L = dist(pa, pb) + 40;
   g.beginPath(); g.roundRect(-120, -15, L, 30, 14); g.fillStyle = grad(g, 0, -15, 0, 15, [[0, '#f4f6fa'], [0.45, '#9aa3b3'], [1, '#e1e5ec']]); g.fill(); wl(g, 6, C.line); g.stroke();
   g.fillStyle = '#c4202e'; g.fillRect(-60, -17, 16, 34); g.beginPath(); g.roundRect(L - 140, -18, 26, 36, 6); g.fillStyle = '#d8dde6'; g.fill(); wl(g, 5, C.line); g.stroke(); g.restore();
   nanaHand(g, hx, hy, hs, ha, { pinch: true, wrap: false, sleeve: DOC_SL, t: tl, fingersOnly: true });
@@ -270,7 +270,7 @@ SHOT.c01_s021 = (tl, sh, T) => {   // merged s021..s024
     kq = mixQ(kq, { hx: -0.06, hy: -0.2, lean: 0.34, fFx: -0.13, fBx: 0.3, fBy: 0, hFx: 0.12, hFy: -0.22, hBx: 0.2, hBy: -0.26, tilt: 0.45, dy: 0.03, angB: 0.9 }, f); }
   const Kp = toPose(kq, Object.assign({ faceFn: faceRubber, yaw: 0.5, emo: 'look', plaster: 'cheekStars', gloves: 'kirito', noContact: true, armFOver: true, armBOver: true }, kemo));
   const K = Object.assign(FIG_K(), { pose: Kp }), D = Object.assign(FIG_D(), { pose: dexPose(dk, { dex: {} }) }), Rf = Object.assign(FIG_R(), { pose: refPose(0) });
-  camTo({ x: 960, y: 560, z: 1.55 }); handheld(tl, 6, r2 ? 9 : 4);
+  camTo({ x: 960, y: 510, z: 1.55 }); handheld(tl, 6, r2 ? 9 : 4);
   const hitK = Math.abs(k0) < 0.07; if (k0 >= 0 && k0 < 0.3) { const a = 22 * Math.exp(-k0 * 9), rr = rng(Math.floor(tl * 30)); CAM.sx += (rr() - 0.5) * 2 * a; CAM.sy += (rr() - 0.5) * 2 * a; }
   if (reg(r2 ? 's024b' : 's024a', [['kirito', K], ['dex', D]], { hit: k0 > -0.1 && k0 < 0.25, snap })) return;
   stageBG(g, st, { motes: st }); drawFigs(g, [Rf, D, K], st);

@@ -97,7 +97,7 @@ function hero(ctx, X, Y, S, p, t) {
   const neck = P(hip.x + p.lean * 0.29, hip.y - 0.29 - breathe);
   const RK = p.rimK ?? 1;
   const sw = p.sway ?? 0;
-  const shF = P(neck.x - 0.07, neck.y + 0.028 - sw * 0.01), shB = P(neck.x + 0.064, neck.y + 0.032 + sw * 0.01);
+  const shF = P(neck.x - 0.07, neck.y + 0.028 - sw * 0.01), shB = P(neck.x + 0.064 + (p.shBOff ? p.shBOff[0] : 0), neck.y + 0.032 + sw * 0.01 + (p.shBOff ? p.shBOff[1] : 0));   // shBOff: move the back shoulder (e.g. a cocked overhand rooted behind the neck)
   const hipF = P(hip.x - 0.03, hip.y + sw * 0.012), hipB = P(hip.x + 0.026, hip.y - 0.004 - sw * 0.012);
 
   // ---- legs ----
