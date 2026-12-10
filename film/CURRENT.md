@@ -22,7 +22,7 @@ This file is the only place that names the film being made now. `CLAUDE.md` and 
 
 ## Next steps
 The script and voice half is finished. Chunk 1 was built in `engine3` (`engine3/scenes/c01/`, 23 shots); the user rejected that look. **The film is now made on the `proto/boxing/` engine at the quality bar in `CLAUDE.md`.** The approved fight test is `proto/boxing/` (`look_test/59`).
-0. **Chunk 1 is rebuilt** on the shared engine `proto/lib/` (README there): page `proto/blindfold_boxing/c01/` (25 shots incl. merged ones, 52 s), motion QA clean, mixed with `proto/lib/mix.py`. Waiting for the user's notes.
+0. **Chunk 1 is rebuilt** on the shared engine `proto/lib/` (README there): page `proto/blindfold_boxing/c01/` (25 shots incl. merged ones, 52 s), motion QA clean, mixed with `proto/lib/mix.py`. **Approved by the user on 2026-12-10 (v5: overhand, smirk, sonar, two critic passes).** Open: the s017 fact device variant and Dex's nose wait for the user's choice. Next: chunk 2 (`proto/blindfold_boxing/c02/`).
 1. (done for c01) Rebuild chunk 1 on `proto/boxing/`: one page per chunk (`proto/<slug>/cNN/`), sets from the shot table at the realism of `arena2.js`, cast from `BIBLE.md` (Dex = `DEX_PAL`, others as palettes + accessories), timed to `lines/timing.json`, cut to `shots/c01.yml`. Motion QA clean, full-size frames checked, render in parallel parts (`nproc`), mix (voice, SFX, music, ducking, −14 LUFS), share a link (`tools/share.sh`), wait for the user's notes.
 2. Chunks 2–13 the same way, reusing every set, character and move already built (put shared code in `proto/lib/`).
 3. Assemble the film.
