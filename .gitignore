@@ -8,3 +8,4 @@ film/*/animatic/
 refs_web/
 *.key
 .env
+proto/blindfold_boxing/*/c*.html
