@@ -188,7 +188,7 @@ SHOT.c01_s017 = (tl, sh, T) => {   // the race inside his head: the ear line rea
   finish(tl, T);
 };
 SHOT.c01_s018 = (tl, sh, T) => {   // her tiny hand with the black wrap on the bottom rope; his feet sharp beyond; her eyes a glint in the dark
-  frozenArena(); const S = tableau(0.15, { hair: 0.6, st: 0.6 });
+  frozenArena(); const S = tableau(2, { hair: 1, st: 1.8 });
   camTo({ x: 930, y: 860, z: 2.0 + tl * 0.03 }); if (reg('s018', [['kirito', S.K], ['dex', S.D]], { noClash: true })) return;
   stageBG(g, ST0, { motes: ST0 + tl * 0.08 }); drawFigs(g, [S.Rf, S.D, S.K], ST0, { rays: false });
   g.setTransform(1, 0, 0, 1, 0, 0); g.save(); g.filter = 'blur(30px)'; g.fillStyle = 'rgba(4,3,8,.92)'; g.beginPath(); g.ellipse(230, 90, 620, 300, 0.12, 0, 7); g.fill(); g.filter = 'blur(14px)'; g.fillStyle = 'rgba(14,12,20,.95)'; g.beginPath(); g.arc(300, 40, 330, 0, 7); g.fill(); g.restore();
@@ -198,11 +198,11 @@ SHOT.c01_s018 = (tl, sh, T) => {   // her tiny hand with the black wrap on the b
   finish(tl, T);
 };
 SHOT.c01_s019 = (tl, sh, T) => {   // tilt down: three hairs drift from his ear past the red glove's laces
-  frozenArena(); const S = tableau(1, { hair: 1, st: 1.2 + tl * 0.3 }); const gl = figWorld(S.D, realHand(S.D.pose, 'handB'));
+  frozenArena(); const S = tableau(2, { hair: 1, st: 1.8 + tl * 0.3 }); const gl = figWorld(S.D, realHand(S.D.pose, 'handB'));
   camTo({ x: gl.x + 6, y: gl.y + 10 + 46 * eio(tl / 1.5), z: 4.6 }); if (reg('s019', [['kirito', S.K], ['dex', S.D]], { noClash: true })) return;
   stageBG(g, ST0, { motes: ST0 + tl * 0.1 }); drawFigs(g, [S.Rf, S.D, S.K], ST0);
   const o = W2S(add(gl, P(-24, -6))); g.setTransform(1, 0, 0, 1, 0, 0);
-  for (let i = 0; i < 3; i++) { const k = tl + i * 0.12, x = o.x - 40 + i * 50 + Math.sin(k * 3 + i) * 30, y = o.y + 40 + k * (160 + i * 40), a = 0.6 + Math.sin(k * 2 + i * 2) * 0.6;
+  for (let i = 0; i < 3; i++) { const k = tl + i * 0.12, x = o.x - 90 - i * 60 - k * (70 + i * 20) + Math.sin(k * 3 + i) * 30, y = o.y - 30 - i * 30 - k * (90 + i * 30), a = 0.6 + Math.sin(k * 2 + i * 2) * 0.6;   // drift up and back in the glove's wake, off his face
     g.save(); g.translate(x, y); g.rotate(a); g.lineCap = 'round'; g.beginPath(); g.moveTo(-60, 0); g.quadraticCurveTo(0, -22, 62, 6); wl(g, 7, '#0a0810'); g.stroke(); wl(g, 2.6, 'rgba(255,240,220,.95)'); g.stroke();
     g.globalCompositeOperation = 'lighter'; star4(g, 50, 4, 12, 'rgba(255,240,210,.7)'); g.restore(); }
   finish(tl, T);
@@ -211,7 +211,7 @@ SHOT.c01_s020 = (tl, sh, T) => {   // wide from the upper bowl: the frozen arena
   if (QA_MODE) return;
   frozenArena(); camTo({ x: 960, y: 540, z: 1.0 + tl * 0.02 }); const crane = lerp(30, -10, eio(tl / 1.4));
   arenaHigh(g, ST0, crane);
-  const sc = 64 / SK, Xk = 935, Y = 664 + crane, S = tableau(1, { hair: 1, st: 1 });
+  const sc = 64 / SK, Xk = 935, Y = 664 + crane, S = tableau(2, { hair: 1, st: 1.8 });
   const small = (F, dx) => Object.assign({}, F, { x: Xk + (F.x - KX) * sc + dx, y: Y + (F.y - FL) * sc, s: F.s * sc, screen: true });
   const figs = [small(S.Rf, 0), small(S.D, 0), small(S.K, 0)];
   g.setTransform(1, 0, 0, 1, 0, 0); for (const F of figs) { g.beginPath(); g.ellipse(F.x + 4, F.y + 1, 0.18 * F.s, 0.035 * F.s, 0, 0, 7); g.fillStyle = 'rgba(10,5,20,.55)'; g.fill(); }
@@ -240,7 +240,7 @@ SHOT.c01_s021 = (tl, sh, T) => {   // merged s021..s024
     finish(tl, T); return;
   }
   if (i === 1) {   // SONAR (film signature, chapter 1 = early: two short, blurry rings): "you hear one breath ... five years in the dark"
-    frozenArena(); const S = tableau(0, { hair: 0.6, st: 0.5 }), ear = figWorld(S.K, add(rigHead(S.K.pose), P(-0.07, 0.01)));
+    frozenArena(); const S = tableau(2, { hair: 1, st: 1.8 }), ear = figWorld(S.K, add(rigHead(S.K.pose), P(-0.07, 0.01)));
     const dx = figWorld(S.D, add(rigHead(S.D.pose), P(0.1, 0.07)));   // Dex's mouth: the breath
     camTo({ x: 1010 + lt * 10, y: 600, z: 1.5 + lt * 0.04 }); if (reg('s022', [['kirito', S.K], ['dex', S.D]], { noClash: true })) return;
     if (lt < 0.08) { stageBG(g, ST0, { dim: 0.9 }); drawFigs(g, [S.Rf, S.D, S.K], ST0, { rays: false }); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(5,3,10,${lt / 0.08})`; g.fillRect(0, 0, W, H); finish(tl, T); return; }   // the world goes black
@@ -251,7 +251,7 @@ SHOT.c01_s021 = (tl, sh, T) => {   // merged s021..s024
     letterbox(); return;
   }
   if (i === 2) {   // the 13-year-old with the wrap over his eyes, a ghost over the 18-year-old face
-    frozenArena(); const S = tableau(1, { hair: 1, st: 1 }); const hd = figWorld(S.K, rigHead(S.K.pose));
+    frozenArena(); const S = tableau(2, { hair: 1, st: 1.8 }); const hd = figWorld(S.K, rigHead(S.K.pose));
     camTo({ x: hd.x + 30, y: hd.y + 30, z: 3.6 + 0.4 * eio(u) }); if (reg('s023', [['kirito', S.K]])) return;
     stageBG(g, ST0, { dim: 0.85 }); const a = Math.sin(Math.PI * clamp(u * 1.05, 0, 1)) * 0.62;
     const kid = Object.assign({}, S.K, { s: S.K.s * 0.84, x: S.K.x + 8, y: S.K.y - (S.K.s * 0.16) * 0.93 + 4, alpha: a, lk: 0.6,
@@ -281,7 +281,7 @@ SHOT.c01_s021 = (tl, sh, T) => {   // merged s021..s024
 };
 SHOT.c01_s025 = (tl, sh, T) => {   // knee height: his back to Nana, a dark soft shape behind the ropes of his corner
   frozenArena(); const S = tableau(2, { hair: 1, st: 1.8 });
-  camTo({ x: 700 + tl * 8, y: 790, z: 1.5 }); if (reg('s025', [['kirito', S.K], ['dex', S.D]], { noClash: true })) return;
+  camTo({ x: 700 + tl * 8, y: 745, z: 1.5 }); if (reg('s025', [['kirito', S.K], ['dex', S.D]], { noClash: true })) return;
   stageBG(g, ST0, { motes: ST0 + tl * 0.08 });
   camSet(g, 0.85); ringPost(g, 170, 790, 330, '#2f5ad8');
   drawFigs(g, [S.Rf, S.D, S.K], ST0);
@@ -304,8 +304,8 @@ SHOT.c01_s027 = (tl, sh, T) => {   // hands only: the coin trembles a hair; tilt
   camTo({ x: 250, y: 900, z: 2.2 }); stageBG(g, ST0, { blur: 8, dim: 0.35 });
   g.setTransform(1, 0, 0, 1, 0, 0); g.save(); g.translate(0, dy);
   const tr = Math.sin(tl * 37) * 0.012 + Math.sin(tl * 23) * 0.008;
-  nanaHand(g, 900, 430, 260, -1.05 + tr, { pinch: true, coinAt: true, t: tl, sleeveLen: 4 });
-  g.save(); g.globalCompositeOperation = 'lighter'; const cx = 900 + Math.cos(-1.05 + tr) * 0.9 * 260 + Math.sin(-1.05 + tr) * 0.62 * 260, cy = 430 + Math.sin(-1.05 + tr) * 0.9 * 260 - Math.cos(-1.05 + tr) * 0.62 * 260;
+  const na = 0.55 + tr; nanaHand(g, 900, 430, 260, na, { pinch: true, coinAt: true, t: tl, sleeveLen: 4 });
+  g.save(); g.globalCompositeOperation = 'lighter'; const cx = 900 + Math.cos(na) * 0.6 * 260 + Math.sin(na) * 0.56 * 260, cy = 430 + Math.sin(na) * 0.6 * 260 - Math.cos(na) * 0.56 * 260;
   star4(g, cx - 10, cy - 12, 30 + 10 * Math.sin(tl * 9), 'rgba(255,250,225,.85)'); g.restore();
   steelSteps(g, 700, 1560, 300, 2, tl);
   g.restore(); finish(tl, T);
@@ -330,7 +330,7 @@ SHOT.c01_s029 = (tl, sh, T) => {   // behind her ear: the whisper ring fades out
 SHOT.c01_s030 = (tl, sh, T) => {   // crane up from canvas height; a ghost wrap draws across his shut eyes; the title
   frozenArena(); const u = eio(tl / 3.16), wipe = ss(seg(tl, 0.35, 1.0)), hairs = kiritoHairs(1, 1.8);
   const S = tableau(2, { hair: 1, st: 1.8, kir: { headFx: (ctx, R, t, o) => { hairs(ctx, R); if (wipe <= 0) return; ctx.save(); ctx.globalAlpha = 0.7; ctx.beginPath(); ctx.rect(-R * 1.3, -R * 2, R * 2.6 * wipe, R * 4); ctx.clip(); blindfold(ctx, R, t, o, 0.2); ctx.restore(); } } });
-  camTo({ x: lerp(930, 975, u), y: lerp(780, 450, u), z: lerp(1.4, 1.02, u) }); if (reg('s030', [['kirito', S.K], ['dex', S.D]], { noClash: true })) return;
+  const uc = eio(clamp(tl / 1.2, 0, 1)); camTo({ x: lerp(930, 975, uc), y: lerp(780, 450, uc), z: lerp(1.4, 1.02, uc) }); if (reg('s030', [['kirito', S.K], ['dex', S.D]], { noClash: true })) return;
   stageBG(g, ST0, { motes: ST0 + tl * 0.08 }); drawFigs(g, [S.Rf, S.D, S.K], ST0);
   finish(tl, T); titleCard(g, ['WHAT IF YOU BOXED', 'BLINDFOLDED FOR 5 YEARS?'], seg(tl, 0.9, 2.2) * 1.0 + (tl > 0.9 ? 0.01 : 0), 270); letterbox();
 };

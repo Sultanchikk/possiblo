@@ -594,7 +594,7 @@ const PUPILS = {
 function eyeV2(ctx, ex, ey, s, G, st) {
   if (G.shut) {   // eyes shut: a heavy lid curve with a lash tick (eyelids glow faintly under hard top light)
     const rx = st.rx * 1.15, ry = st.ry, k = G.shut;
-    if (G.lidGlow) { ctx.beginPath(); ctx.ellipse(ex, ey + ry * 0.1, rx * 1.05, ry * 0.75, 0, 0, 7); ctx.fillStyle = `rgba(255,170,190,${0.22 * G.lidGlow})`; ctx.fill(); }
+    if (G.lidGlow) { ctx.beginPath(); ctx.ellipse(ex, ey - ry * 0.05, rx * 1.0, ry * 0.32, 0, 0, 7); ctx.fillStyle = `rgba(255,170,190,${0.1 * G.lidGlow})`; ctx.fill(); }
     brush(ctx, ex - s * rx * 1.1, ey + ry * 0.05, ex, ey + ry * (0.55 + 0.25 * k), ex + s * rx * 1.15, ey - ry * 0.05, st.lidW * 1.5, st.lidW * 1.2);
     wl(ctx, st.lidW * 0.6); line2(ctx, ex + s * rx * 1.05, ey - ry * 0.0, ex + s * rx * 1.45, ey - ry * 0.25);
     if (G.seam) { wl(ctx, 0.0022, 'rgba(255,215,225,.75)'); ctx.beginPath(); ctx.moveTo(ex - s * rx * 0.9, ey + ry * 0.45); ctx.quadraticCurveTo(ex, ey + ry * 1.0, ex + s * rx * 0.9, ey + ry * 0.35); ctx.stroke(); }
