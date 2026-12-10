@@ -7,7 +7,7 @@
 //  back wall, left to right: a desk in the corner (schoolbooks in a stack, exercise books, a pencil mug, a desk lamp - off, an
 //    alarm clock with red LED digits, a glass of water, eye drops and a pill bottle from the hospital), a cork board with photos
 //    and a timetable over the desk; the bed along the wall under the window (pine frame, headboard, mattress, a creased sheet,
-//    a pillow with a dent, a dark-blue quilt with a faded star pattern, a hoodie at the foot); the window with drawn curtains
+//    a pillow with a dent, a dark-blue quilt with a faded star pattern); the window with drawn curtains
 //    (thin fabric glowing cold from the streetlamp outside, a gap in the middle, the rod, a radiator pipe); a fictional boxing
 //    poster ("KID ROCKET vs THE MILLER"), the door (panelled, painted, a brass handle, old boxing gloves hanging from a hook by
 //    their laces, a dressing gown on a second hook), the STRIP OF WARM LIGHT under the door, a keyhole glint.
@@ -401,8 +401,6 @@ function homeBedBG(ctx, t, R, S, o, I) {   // frame, headboard, mattress, sheet,
     ctx.beginPath(); ctx.moveTo(-70, 20); ctx.bezierCurveTo(-82, -30, -60, -40, -20, -36); ctx.bezierCurveTo(20, -30, 60, -42, 78, -26); ctx.bezierCurveTo(92, 0, 84, 22, 66, 30); ctx.bezierCurveTo(20, 36, -30, 40, -70, 20); ctx.closePath();
     ctx.fillStyle = grad(ctx, 0, -40, 0, 34, [[0, col(0)], [1, col(1)]]); ctx.fill(); ctx.strokeStyle = HOME_LINE; ctx.lineWidth = 2.6; ctx.stroke();
     ctx.strokeStyle = 'rgba(40,50,80,.35)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-20, -8); ctx.quadraticCurveTo(4, 6, 30, -6); ctx.stroke(); ctx.restore(); }
-  // a hoodie at the foot of the bed
-  { const c = homeRScr(R, 1360, B.top - 8, 420), k = c.k * 2; homeRRot(ctx); ctx.save(); ctx.translate(c.x, c.y); ctx.scale(k, k); ctx.fillStyle = '#3a2a52'; ctx.beginPath(); ctx.moveTo(-70, 10); ctx.quadraticCurveTo(-40, -26, 10, -20); ctx.quadraticCurveTo(60, -24, 76, 4); ctx.quadraticCurveTo(20, 22, -70, 10); ctx.fill(); ctx.strokeStyle = HOME_LINE; ctx.lineWidth = 2.5; ctx.stroke(); ctx.restore(); }
 }
 function homeDesk(ctx, t, R, S, o, I) {
   const D = HOME.desk, C = HOME.chair, ex = [[HOME_M.door, I.warm]], wood = { f: [120, 84, 56], t: [150, 110, 76], s: [100, 70, 46] };
@@ -508,13 +506,14 @@ function homeQuilt(ctx, t, o = {}) {
   const breath = Math.sin(t * 2.1) * 3 * (o.breath ?? 1);
   // the body lump: hips/shoulder mound along x; over the head when pulled
   const hx = o.headAt ? o.headAt.x : null, mound = x => { let y = top; y -= 22 * Math.exp(-(((x - (o.hip ?? 1000)) / 160) ** 2)) + (breath) * Math.exp(-(((x - (o.chest ?? 820)) / 120) ** 2));
-    y -= 14 * Math.exp(-(((x - (o.knee ?? 1210)) / 90) ** 2)) + (o.toe ?? 0) * Math.exp(-(((x - (o.toeX ?? 1290)) / 45) ** 2)) + (o.shoulder ?? 0) * Math.exp(-(((x - (o.shoulderX ?? 720)) / 90) ** 2)); return y; };
+    y -= 14 * Math.exp(-(((x - (o.knee ?? 1210)) / 90) ** 2)) + (o.toe ?? 0) * Math.exp(-(((x - (o.toeX ?? 1290)) / 45) ** 2)) + (o.shoulder ?? 0) * Math.exp(-(((x - (o.shoulderX ?? 720)) / 90) ** 2));
+    if (hd > 0 && hx != null) { const a = homeSm(0.1, 1, hd); y -= a * (o.lumpH ?? 62) * Math.exp(-(Math.abs((x - hx) / (o.lumpW ?? 78)) ** 2.6)); } return y; };
   const eX = lerp(edge, x0, hd);
   const pts = []; for (let x = eX; x <= x1; x += 20) pts.push([x, mound(x)]);
   homeRRot(ctx);
   // top surface (front edge z0 -> back z1)
   ctx.beginPath(); pts.forEach(([x, y], i) => { const p = homeRScr(R, x, y, zf); i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); });
-  for (let i = pts.length - 1; i >= 0; i--) { const [x, y] = pts[i], p = homeRScr(R, x, y + 10, zb); ctx.lineTo(p.x, p.y); }
+  for (let i = pts.length - 1; i >= 0; i--) { const [x, y] = pts[i], yb = top + (y - top) * (o.headAt && Math.abs(x - o.headAt.x) < 200 ? 0.45 : 1), p = homeRScr(R, x, yb + 10, zb); ctx.lineTo(p.x, p.y); }
   ctx.closePath(); { const a = homeRScr(R, 1000, top, zb), b = homeRScr(R, 1000, top, zf); ctx.fillStyle = grad(ctx, 0, a.y, 0, b.y, [[0, col([46, 62, 120], 0)], [1, col([60, 80, 150], 0)]]); } ctx.fill(); ctx.lineWidth = 2.4 * homeRScr(R, 1000, top, zf).k * 2; ctx.strokeStyle = HOME_LINE; ctx.stroke();
   // front drop to below the mattress
   ctx.beginPath(); pts.forEach(([x, y], i) => { const p = homeRScr(R, x, y, zf); i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); });
@@ -526,10 +525,7 @@ function homeQuilt(ctx, t, o = {}) {
   ctx.restore();
   // the turned-down edge (a white sheet band) at eX: a lighter lip
   { const a = homeRScr(R, eX, mound(eX), zf), b = homeRScr(R, eX + 6, B.top + 52, zf - 4), c = homeRScr(R, eX + 4, mound(eX) + 8, zb); const bb = homeRScr(R, eX + 3, mound(eX) + 26, zf - 2); homeRRot(ctx); wl(ctx, 9 * a.k * 2, HOME_LINE); ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(a.x, a.y); ctx.lineTo(bb.x, bb.y); ctx.stroke(); wl(ctx, 6 * a.k * 2, col([170, 176, 196], 0)); ctx.stroke(); }
-  if (hd > 0 && hx != null) {   // the quilt over the head: a rounded lump where the head is
-    const c = homeRScr(R, hx, o.headAt.y, 380), k = c.k * 2 * (o.lumpK ?? 0.66), a = homeSm(0.15, 1, hd); ctx.save(); ctx.globalAlpha = a; ctx.translate(c.x, c.y); ctx.scale(k, k);
-    ctx.beginPath(); ctx.moveTo(-90, 30); ctx.bezierCurveTo(-96, -40, -40, -70, 10, -62); ctx.bezierCurveTo(60, -56, 96, -20, 110, 30); ctx.closePath(); ctx.fillStyle = grad(ctx, 0, -70, 0, 30, [[0, col([60, 80, 150], 0)], [1, col([40, 54, 104], 1)]]); ctx.fill(); ctx.strokeStyle = HOME_LINE; ctx.lineWidth = 2.6; ctx.stroke();
-    ctx.strokeStyle = 'rgba(0,0,20,.4)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-50, -30); ctx.quadraticCurveTo(-10, -10, 20, 24); ctx.moveTo(30, -50); ctx.quadraticCurveTo(50, -10, 60, 20); ctx.stroke(); ctx.restore(); }
+  // (the head under the quilt is part of mound(): one outline, no pasted shape)
 }
 
 function homeBG(ctx, t, o = {}) {

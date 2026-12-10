@@ -216,13 +216,14 @@ function clsDesk(ctx, t, x, z, o = {}) {
   if (kind === 1 || kind === 2) homeRBox(ctx, R, S, [x + 30, x + 66, D.top - 12, D.top, z - 10, z + 6], { f: [60, 60, 140], t: [80, 80, 160], s: [40, 40, 100] }, id + 'pcase', { lw: 0.8 });
   if (kind === 2 || kind === 0) { const p = homeRScr(R, x - 66, D.top, z + 20), b = homeRScr(R, x - 66, D.top - 46, z + 20), k = p.k; homeRRot(ctx); ctx.fillStyle = 'rgba(120,180,230,.75)'; ctx.fillRect(p.x - 7 * k, b.y, 14 * k, p.y - b.y); ctx.fillStyle = '#2a6ab0'; ctx.fillRect(p.x - 6 * k, b.y - 6 * k, 12 * k, 7 * k); ctx.strokeStyle = HOME_LINE; ctx.lineWidth = 1; ctx.strokeRect(p.x - 7 * k, b.y, 14 * k, p.y - b.y); }
 }
-function clsChair(ctx, t, x, z, o = {}) {   // shell chair; the back is on the +x side (the pupil faces -x); o.tilt lifts the front (-x) legs when dragged
+function clsChair(ctx, t, x, z, o = {}) {   // shell chair; the back is on the +x side (the pupil faces -x; o.flip: back on -x, faces +x); o.tilt lifts the front (-x) legs when dragged
   const R = CLS.room, S = clsBuild(), C = CLS_CHAIR[o.col ?? 0], tl = o.tilt || 0, lift = tl * 120, metal = [100, 104, 110], id = o.id || 'ch';
   const yS = 800 - lift * 0.5;
-  for (const [a, b] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) { const xx = x + a * 36, zz = z + b * 34, top = yS + 6, bot = 900 - (a < 0 ? lift : 0); homeRBox(ctx, R, S, [xx - 3, xx + 3, top, bot, zz - 3, zz + 3], metal, id + 'cl', { lw: 0.8, edge: false }); }
+  for (const [a, b] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) { const xx = x + a * 36, zz = z + b * 34, top = yS + 6, bot = 900 - ((o.flip ? a > 0 : a < 0) ? lift : 0); homeRBox(ctx, R, S, [xx - 3, xx + 3, top, bot, zz - 3, zz + 3], metal, id + 'cl', { lw: 0.8, edge: false }); }
   homeRBox(ctx, R, S, [x - 44, x + 44, yS - 2, yS + 8, z - 40, z + 40], { f: C[0], t: C[1], s: C[2] }, id + 'cs' + (o.col ?? 0), { lw: 1.2 });
-  homeRBox(ctx, R, S, [x + 38, x + 48, yS - 98, yS - 34, z - 36, z + 36], { f: C[0], t: C[1], s: C[2] }, id + 'cb' + (o.col ?? 0), { lw: 1.2 });
-  for (const zz of [z - 26, z + 26]) homeRBox(ctx, R, S, [x + 40, x + 46, yS - 34, yS, zz - 3, zz + 3], metal, id + 'cbp', { lw: 0.8, edge: false });
+  const fx = o.flip ? -1 : 1, bx0 = o.flip ? x - 48 : x + 38;
+  homeRBox(ctx, R, S, [bx0, bx0 + 10, yS - 98, yS - 34, z - 36, z + 36], { f: C[0], t: C[1], s: C[2] }, id + 'cb' + (o.col ?? 0), { lw: 1.2 });
+  for (const zz of [z - 26, z + 26]) homeRBox(ctx, R, S, [x + 43 * fx - 3, x + 43 * fx + 3, yS - 34, yS, zz - 3, zz + 3], metal, id + 'cbp', { lw: 0.8, edge: false });
     if (o.bag) { const p = homeRScr(R, x + 52, yS - 90, z), k = p.k; homeRRot(ctx); ctx.fillStyle = o.bag; ctx.beginPath(); ctx.roundRect(p.x - 4 * k, p.y, 34 * k, 90 * k, 10 * k); ctx.fill(); ctx.strokeStyle = HOME_LINE; ctx.lineWidth = 1.6 * k; ctx.stroke(); }
 }
 function clsFurniture(ctx, t, zMin, zMax, o = {}) {
@@ -264,5 +265,5 @@ function clsFG(ctx, t, o = {}) {
   ctx.restore(); ctx.setTransform(1, 0, 0, 1, 0, 0);
 }
 function clsLight(o = {}) {   // daylight key from the right windows, cool fluorescent top, warm bounce
-  Object.assign(LIT, { lamp: { x: 2300, y: 200 }, rays: 0.3, key: [255, 236, 200], rim: [255, 246, 225], backL: [190, 215, 255], backR: [255, 225, 180], backK: 0.45, falloff: 0.5 });
+  Object.assign(LIT, { lamp: { x: 2300, y: 200 }, rays: 0, key: [255, 236, 200], rim: [255, 246, 225], backL: [190, 215, 255], backR: [255, 225, 180], backK: 0.45, falloff: 0.5 });
 }

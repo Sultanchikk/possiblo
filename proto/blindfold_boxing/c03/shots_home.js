@@ -77,7 +77,7 @@ SHOT.c03_s018 = (tl, sh, T) => {
   const eL = hmLocal(K0, homePlace, edgeX, HM_BED.z, HM_BED.hipY - 40), hy = Math.max(-0.98, eL.x - 0.45);   // rotated rig: world x -> local y
   const K = hmLying(tl, { face, yaw: lerp(0.32, 0.12, flinch), q: { tilt: 0.04 - 0.34 * flinch + Math.sin(tl * 2.1) * 0.006, lean: 0.3 - 0.06 * curl, hFx: lerp(Math.min(0.13 + 0.03 * ant * (1 - pull), rigHead(K0.pose).x + 0.02 + 0.4 * clamp((hy + 0.7) / 0.3, 0, 1)), 0.06, hmSmooth(tl, 1.32, 1.55)), hFy: lerp(hy, -0.6, hmSmooth(tl, 1.12, 1.4)), fFx: 0.02 - 0.03 * curl, fBx: -0.03 - 0.02 * curl } });
   const head = homePlace(HM_BED.hipX - 330, HM_BED.z, HM_BED.hipY - 64);
-  const qo = { door: on, edge: edgeX, head: pull, headAt: { x: HM_BED.hipX - 330, y: HM_BED.hipY - 70 }, top: 588, toe: 12 + 4 * curl, toeX: B.x1 - 150, shoulder: 44 * pull, shoulderX: HM_BED.hipX - 270, hip: HM_BED.hipX + 10, chest: HM_BED.hipX - 150, knee: HM_BED.hipX + 200 - 30 * curl, x1: B.x1 + 6 };
+  const qo = { door: on, x0: 548, edge: edgeX, head: pull, headAt: { x: HM_BED.hipX - 330, y: HM_BED.hipY - 70 }, top: 588, toe: 12 + 4 * curl, toeX: B.x1 - 150, shoulder: 44 * pull, shoulderX: HM_BED.hipX - 270, hip: HM_BED.hipX + 10, chest: HM_BED.hipX - 150, knee: HM_BED.hipX + 200 - 30 * curl, x1: B.x1 + 6 };
   K.after = c => { homeQuilt(c, T, qo);
     if (pull < 0.97) { const h = figWorld(K, realHand(K.pose, 'handF')); const hp = hmRotWorld(K, h); c.setTransform(1, 0, 0, 1, 0, 0); const sc = worldToScreen(hp.x, hp.y, K.par), k = K.s * CAM.z * K.par / 400;   // fingers curled over the quilt edge
       c.fillStyle = '#16141c'; c.strokeStyle = C.line; c.lineWidth = 3 * k; for (let i = 0; i < 4; i++) { c.beginPath(); c.ellipse(sc.x - 8 * k + i * 7 * k, sc.y - 4 * k + Math.abs(i - 1.5) * 2 * k, 5 * k, 8 * k, 0.2, 0, 7); c.fill(); c.stroke(); } } };
@@ -120,13 +120,12 @@ function hm21Bed(lt, T) {   // he sits on the bed edge; timelapse: the door ligh
   const K = hmKid(p.x, p.y, SA * p.k, q, { yaw: 0.28, face: 'hmSad', armFOver: true, armBOver: false }); K.par = p.par; K.noFoot = true; K.shadow = false;
   // ghosts (timelapse): lying curled, standing at the window, sitting on the floor against the bed
   const ghosts = [];
-  const gA = homeSm(0.05, 0.2, u) * (1 - homeSm(0.35, 0.5, u)), gB = homeSm(0.3, 0.45, u) * (1 - homeSm(0.58, 0.68, u)), gC = homeSm(0.68, 0.8, u) * (1 - homeSm(0.88, 1, u));
-  if (gA > 0.01) { const G = hmLying(lt + 1, { face: 'hmSad', q: { fFx: 0.03, fBx: 0.0, lean: 0.24, hFx: 0.1, hFy: -0.55 } }); G.alpha = 0.32 * gA; G.after = c => homeQuilt(c, T, { door: 1, edge: 760, top: 600, hip: 990, chest: 830, knee: 1150, breath: 0 }); ghosts.push(G); }
+  const gB = homeSm(0.3, 0.45, u) * (1 - homeSm(0.58, 0.68, u)), gC = homeSm(0.68, 0.8, u) * (1 - homeSm(0.88, 1, u));
   if (gB > 0.01) { const gp = homePlace(1490, 420), G = hmKid(gp.x, gp.y, SA * gp.k, { hx: 0, hy: -0.46, lean: 0.04, fFx: -0.05, fBx: 0.06, hFx: 0.05, hFy: -0.42, hBx: -0.02, hBy: -0.42, tilt: -0.12 }, { mir: true, yaw: 0.3, face: 'hmLevel', armFOver: true }); G.par = gp.par; G.alpha = 0.3 * gB; ghosts.push(G); }
   if (gC > 0.01) { const gp = homePlace(1420, 140), G = hmKid(gp.x, gp.y, SA * gp.k, { hx: 0, hy: -0.13, lean: 0.12, fFx: 0.34, fFy: 0, fBx: 0.3, fBy: -0.08, hFx: 0.28, hFy: -0.2, hBx: 0.3, hBy: -0.22, tilt: 0.25 }, { yaw: 0.3, face: 'hmSad', armFOver: true }); G.par = gp.par; G.alpha = 0.3 * gC; G.noFoot = true; ghosts.push(G); }
   camTo({ x: 1130, y: 560, z: lerp(1.42, 1.5, u) });
   if (reg('s021', [['kirito', K]], { noBalance: true, noClash: true })) return;
-  const o = { door: doorBlink, dust01: homeSm(0.1, 0.95, u), carPh: 3.5 };
+  const o = { door: doorBlink, dust01: homeSm(0.1, 0.95, u), carPh: 3.5, bedMade: true, edge: 700 };
   homeLight(); homeBG(g, T, o);
   // daylight through the curtains in the timelapse (cool, soft, over the far half of the room)
   if (day > 0.01) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'screen'; const c = homeRScr(HOME.room, 905, 200, 600); homeRad(g, c.x, c.y, 1300, [[0, `rgba(150,175,220,${0.42 * day})`], [1, 'rgba(150,175,220,0)']], 0.8); g.restore(); }
@@ -161,12 +160,12 @@ function hm22Plates(lt, T) {   // outside his closed door: Nana's hands set a pl
   homeLight({ hall: true }); homeBG(g, T, { hall: true, tv: 1 });
   const down = EASE.io(seg(lt, 0, 0.42)), back = EASE.io(seg(lt, 0.6, 0.85)), knockA = seg(lt, 0.78, 0.86), knockB = seg(lt, 0.96, 1.04), out = EASE.in(seg(lt, 1.06, 1.25));
   // plate 1 (sandwich): from Nana's hands to the floor at (900, 240)
-  const pz = 240, px = 890, hy = lerp(560, 897, down);
+  const pz = 240, px = 870, hy = lerp(690, 897, down);
   const plateAt = (y) => { const c = homeRScr(R, px, y, pz); return c; };
   if (down < 1) { const c = homeRScr(R, px, hy, pz), k = c.k; homeRRot(g); g.save(); g.translate(0, 0); g.restore(); hmPlateAir(g, px, hy, pz, 0); }
   else hmPlate(g, px, pz, 0, 1, 0, T);
   // plate 2 (soup): set down in the timelapse by ghost hands, steaming
-  const p2 = seg(lt, 1.28, 1.55); if (p2 > 0) hmPlate(g, 1080, 250, 1, EASE.out(p2), p2, T);   // timelapse: it is simply there (no hands)
+  const p2 = seg(lt, 1.28, 1.55); if (p2 > 0) hmPlate(g, 1110, 175, 1, EASE.out(p2), p2, T);   // timelapse: it is simply there (no hands)
   // Nana's hands (teal cardigan, no wrap yet): two hands at the plate rim from above-right; then one knocks low on the door
   // hands come down from above (Nana kneels out of frame): sleeves run up and out, fingertips grip the plate rim from each side
   const hs = 105 * homeRScr(R, px, 800, pz).k, lc = homeRScr(R, px - 104, hy - 4, pz), rc = homeRScr(R, px + 104, hy - 4, pz);
@@ -194,40 +193,52 @@ function hmPlateAir(ctx, x, y, z, kind, a = 1) {   // a plate held above the flo
 // a pupil on a chair facing -x (mir): origin = feet on the floor; hips over the seat (local y from the seat height), feet under the desk
 function hmSitQ(F, place, chairX, z, o = {}) {   // pose keys for sitting on the chair at chairX (world), hands on the desk top
   const seat = hmLocal(F, place, chairX, z, 806), top = hmLocal(F, place, chairX - 72, z, CLS.desk.top - 6);
-  return Object.assign({ hx: seat.x, hy: seat.y - 0.035, lean: 0.08, fFx: seat.x + 0.22, fFy: 0, fBx: seat.x + 0.17, fBy: 0, hFx: top.x + 0.02, hFy: top.y, hBx: top.x + 0.07, hBy: top.y + 0.005, tilt: 0.05, dy: 0 }, o);
+  const q = Object.assign({ hx: seat.x, hy: seat.y - 0.035, lean: 0.08, fFx: seat.x + 0.22, fFy: 0, fBx: seat.x + 0.17, fBy: 0, hFx: top.x + 0.02, hFy: top.y, hBx: top.x + 0.07, hBy: top.y + 0.005, tilt: 0.05, dy: 0 }, o);
+  if (o.lap) Object.assign(q, { hFx: seat.x + 0.16, hFy: seat.y - 0.03, hBx: seat.x + 0.2, hBy: seat.y - 0.025 }); delete q.lap; return q;
 }
+// classroom kids: explicit sweater colours (never Kirito's purple), hair from the seed
+const HM_PAL = { green: ['#2f6a52', '#1e4535'], navy: ['#34477e', '#212d52'], mustard: ['#a8782a', '#6e4e18'], grey: ['#8a8a92', '#5a5a62'], teal: ['#2a7a86', '#1a4e56'], red: ['#8a2f3a', '#5a1e26'], white: ['#d8d8dc', '#a0a0aa'], orange: ['#b0602a', '#743e1a'] };
+function hmPal(F, c) { if (c) F.pal = TPAL(HM_PAL[c][0], HM_PAL[c][1]); return F; }
 function hmPupil(seed, chairX, z, o = {}) {
   const p = clsPlace(chairX, z), F = townFig('passer:' + seed, p.x, p.y, SA * p.k, {}, { mir: true, kid: true, yaw: 0.3, emo: o.emo || 'look', armFOver: true, armBOver: false }); F.par = p.par;
-  const q = hmSitQ(F, clsPlace, chairX, z, o.q || {}); const F2 = townFig('passer:' + seed, p.x, p.y, SA * p.k, q, { mir: true, kid: true, yaw: o.yaw ?? 0.3, emo: o.emo || 'look', armFOver: true, armBOver: false }); F2.par = p.par; F2.noFoot = true; return F2;
+  const q = hmSitQ(F, clsPlace, chairX, z, o.q || {}); const F2 = townFig('passer:' + seed, p.x, p.y, SA * p.k, q, { mir: true, kid: true, yaw: o.yaw ?? 0.3, emo: o.emo || 'look', armFOver: true, armBOver: false }); F2.par = p.par; F2.noFoot = true; hmPal(F2, o.col); return F2;
 }
 // depth-sorted drawing: furniture items and people (consecutive people go into one lit pass)
 function hmClsDraw(items) {
   items.sort((a, b) => b.z - a.z); let batch = [];
-  const flush = () => { if (batch.length) drawFigs(g, batch, batch.T); batch = []; };
+  const flush = () => { if (!batch.length) return; for (const F of batch) { F.shadow = false; const fp = F.foot0 || (F.noFoot ? null : worldToScreen(F.x, F.y, F.par ?? 1)); if (!fp) continue; const k = CAM.z * F.s / 400;
+      g.setTransform(1, 0, 0, 1, 0, 0); const sg = g.createRadialGradient(fp.x, fp.y, 0, fp.x, fp.y, 70 * k); sg.addColorStop(0, 'rgba(20,22,30,.45)'); sg.addColorStop(1, 'rgba(20,22,30,0)'); g.save(); g.translate(fp.x, fp.y); g.scale(1, 0.18); g.translate(-fp.x, -fp.y); g.fillStyle = sg; g.fillRect(fp.x - 80 * k, fp.y - 80 * k, 160 * k, 160 * k); g.restore(); }
+    drawFigs(g, batch, batch.T); batch = []; };
   for (const it of items) { if (it.fig) { batch.push(it.fig); batch.T = it.T; } else { flush(); it.draw(); } }
   flush();
 }
 // s023: three classmates drag their chairs away from the empty desk (it stands a little off the door); scraping
 SHOT.c03_s023 = (tl, sh, T) => {
   const dX = 520;   // the lone desk before the teacher slides it to the wall (s024)
-  const kids = [{ seed: 31, x0: dX + 130, z: 610, dx: 260, a: 0.05, b: 1.3, n: 3, col: 1 }, { seed: 37, x0: dX + 330, z: 470, dx: 280, a: 0.0, b: 1.2, n: 3, col: 0 }, { seed: 43, x0: dX - 60, z: 330, dx: 240, a: 0.35, b: 1.38, n: 3, col: 2 }];
+  // each kid has turned his chair away (back toward the lone desk) and walks upright beside it, pushing it off by the backrest with
+  // the far hand at hip height; then sits on it facing away. Different timing per kid; the last one is still moving at the cut.
+  const kids = [{ seed: 31, col: 'white', cx0: 650, cz: 610, dx: 230, a: 0.0, b: 0.75, n: 3, sit: [0.78, 1.15] },
+                { seed: 37, col: 'orange', cx0: 850, cz: 470, dx: 250, a: 0.2, b: 1.0, n: 3, sit: [1.02, 1.38] },
+                { seed: 43, col: 'teal', cx0: 560, cz: 330, dx: 240, a: 0.45, b: 1.4, n: 3, sit: null }];
   const figs = [], chairs = [];
-  for (const k of kids) {   // walking backwards (+x), both hands on the top rail of the chair back, the chair scrapes after them tilted back
-    const u = seg(tl, k.a, k.b), gt = hmGait(u, k.x0 + 122, k.x0 + 122 + k.dx, k.n, 11), cx = gt.hip - 122, tilt = Math.sin(Math.PI * clamp(u * 1.1, 0, 1)) * 0.12;
-    const pk = clsPlace(gt.hip, k.z);
-    const F0 = townFig('passer:' + k.seed, pk.x, pk.y, SA * pk.k, {}, { mir: true, kid: true }); F0.par = pk.par;
-    const rail = hmLocal(F0, clsPlace, cx + 46, k.z, 800 - tilt * 60 - 100);
-    const q = { hx: 0, hy: -0.42, lean: 0.06, ...hmFeet(F0, gt, clsPlace, k.z), hFx: rail.x, hFy: rail.y, hBx: rail.x + 0.015, hBy: rail.y + 0.01, tilt: 0.06 };
-    // they back away facing the desk (facing -x), eyes down, not looking at it
-    const F = townFig('passer:' + k.seed, pk.x, pk.y, SA * pk.k, q, { mir: true, kid: true, yaw: 0.3, emo: k.seed === 37 ? 'hmSide' : 'hmAvert', armFOver: true, armBOver: false }); F.par = pk.par; F.wz = k.z; hmReach(F);
-    figs.push(F); chairs.push({ x: cx, z: k.z, tilt, col: k.col, id: 'drag' + k.seed });
+  for (const k of kids) {
+    const u = seg(tl, k.a, k.b), gt = hmGait(u, k.cx0 - 30, k.cx0 - 30 + k.dx, k.n, 11), cx = gt.hip + 30;
+    const sd = k.sit ? hmSmooth(tl, k.sit[0], k.sit[1]) : 0, moving = u > 0 && u < 1, tilt = moving ? 0.06 * Math.sin(Math.PI * u) : 0;
+    const hx = lerp(gt.hip, cx, sd), hz = lerp(k.cz - 52, k.cz, sd), pw = clsPlace(hx, hz);
+    const F0 = townFig('passer:' + k.seed, pw.x, pw.y, SA * pw.k, {}, { kid: true }); F0.par = pw.par;
+    const rail = hmLocal(F0, clsPlace, cx - 43, k.cz - 30, 800 - tilt * 60 - 98), swing = moving ? Math.sin(u * Math.PI * k.n) * 0.05 : 0;
+    const stand = { hx: 0, hy: -0.435, lean: 0.03, ...hmFeet(F0, gt, clsPlace, k.cz - 52), hFx: 0.01 + swing, hFy: -0.43, hBx: rail.x, hBy: rail.y, tilt: 0.02 };
+    const q = sd > 0 ? mixQ(stand, hmSitQ(F0, clsPlace, cx, k.cz, { lap: true, lean: 0.06, tilt: 0.05 }), sd) : stand;
+    const F = hmPal(townFig('passer:' + k.seed, pw.x, pw.y, SA * pw.k, q, { kid: true, yaw: 0.3, emo: k.seed === 37 ? 'hmSide' : 'hmAvert', armFOver: false, armBOver: false }), k.col);
+    F.par = pw.par; F.wz = hz; F.noFoot = sd > 0.3; F.snap = sd > 0 && sd < 1; F.noBalance = sd > 0; hmReach(F);
+    figs.push(F); chairs.push({ x: cx, z: k.cz, tilt, id: 'drag' + k.seed });
   }
-  camTo({ x: 640, y: 570, z: lerp(1.55, 1.6, tl / sh.dur) });
-  if (reg('s023', figs.map((F, i) => ['kid' + i, Object.assign({}, F, { who: 'passer' + i })]))) return;
+  camTo({ x: 760, y: 570, z: lerp(1.5, 1.55, tl / sh.dur) });
+  if (reg('s023', figs.map((F, i) => ['kid' + i, Object.assign({}, F, { who: 'passer' + i })]), w => ({ noBalance: figs[+w.slice(3)].noBalance, snap: figs[+w.slice(3)].snap }))) return;
   clsLight(); clsBG(g, T, {});
   const items = clsItems(g, T, { skipChair: ['d01', 'd02'] });
   items.push({ z: 611, draw: () => clsDesk(g, T, dX, 610, { id: 'lone', items: false }) });
-  kids.forEach((k, i) => { const c = chairs[i]; items.push({ z: k.z + 1, draw: () => clsChair(g, T, c.x, c.z, { col: c.col, tilt: c.tilt, id: c.id }) }, { z: k.z - 1, fig: figs[i], T }); });
+  kids.forEach((k, i) => { const c = chairs[i]; items.push({ z: c.z + 1, draw: () => clsChair(g, T, c.x, c.z, { col: i, tilt: c.tilt, id: c.id, flip: true }) }, { z: figs[i].wz - 1, fig: figs[i], T }); });
   hmClsDraw(items);
   clsFG(g, T, {});
   finish(tl, T, { flash: false });
@@ -238,9 +249,14 @@ const HM_CUT24 = 1.56;
 function hmClassKids(T, whisper) {   // the class on the far side: columns x 1560 and 1960, three rows; whispering pairs lean together
   const L = [], seeds = [[51, 52, 53], [54, 55, 56]];
   // two whispering pairs (same row, across the aisle) + one turned round in the middle row; no two heads stacked on screen
-  [[1560, 40, 51, 0], [1960, 40, 54, 1], [1560, 540, 58, 2], [1960, 290, 55, 3]].forEach(([x, z, sd, j]) => { const i = x > 1700 ? 1 : 0, ph = Math.floor(j / 2) * 2.1, w = whisper ? Math.max(0, Math.sin(T * 1.3 + ph)) : 0;
-    const talk = w > 0.3 && Math.floor(T * 7 + sd) % 2 === 0, lean = (i ? 1 : -1) * 0.05 * w;
-    const F = hmPupil(sd, x + 105, z, { emo: j === 2 ? 'hmSide' : talk ? 'hmWhisA' : 'hmWhisB', yaw: 0.3 + 0.1 * w, q: { lean: 0.1 + 0.05 * w, tilt: 0.05 + lean * 2 } }); F.wz = z; hmReach(F); L.push(F); });
+  // each kid different: colour, hair (seed), pose. j0/j1 whisper across the aisle, j2 turns to stare at Kirito, j3 slumps back, hands in lap
+  [[1560, 40, 45, 0, 'green'], [1960, 40, 33, 1, 'mustard'], [1560, 540, 39, 2, 'navy'], [1960, 290, 40, 3, 'grey']].forEach(([x, z, sd, j, col]) => { const ph = j * 1.3, w = whisper ? Math.max(0, Math.sin(T * 1.3 + ph)) : 0;
+    const talk = w > 0.3 && Math.floor(T * 7 + sd) % 2 === 0;
+    const q = j === 0 ? { lean: 0.06, tilt: -0.1 - 0.08 * w }                       // turned back toward the kid behind
+            : j === 1 ? { lean: 0.22 + 0.06 * w, tilt: 0.14 + 0.04 * w }           // leaning far over the desk to whisper
+            : j === 2 ? { lean: 0.04, tilt: 0.02, lap: true }                        // sits back, stares at him
+            : { lean: -0.02, tilt: 0.1 + 0.02 * Math.sin(T * 0.9), lap: true };      // slumped, half listening
+    const F = hmPupil(sd, x + 105, z, { col, emo: j === 2 ? 'hmSide' : j === 3 ? 'hmAvert' : talk ? 'hmWhisA' : 'hmWhisB', yaw: j === 0 ? 0.42 : 0.3, q }); F.wz = z; hmReach(F); L.push(F); });
   return L;
 }
 SHOT.c03_s024 = (tl, sh, T) => {
@@ -251,12 +267,12 @@ SHOT.c03_s024 = (tl, sh, T) => {
   let Te = null;
   if (!wide) {   // the teacher stands at the desk's door end (left), facing +x, and walks backwards pulling it; lets go, steps back toward the door
     const tx0 = 520 - 150, tx1 = 330 - 150, away = seg(tl, 0.62, 1.0), tz = 600;
-    const gt = away <= 0 ? hmGait(seg(tl, 0, 0.5), tx0, tx1, 2, 14) : hmGait(away, tx1, tx1 - 90, 1, 14), pt = clsPlace(gt.hip, tz), s = SA * pt.k;
+    const gt = away <= 0 ? hmGait(seg(tl, 0, 0.5), tx0, tx1, 4, 12) : hmGait(away, tx1, tx1 - 90, 2, 12), pt = clsPlace(gt.hip, tz), s = SA * pt.k;
     const T0 = townFig('teacher', pt.x, pt.y, s, {}, {}); T0.par = pt.par;
-    const endA = hmLocal(T0, clsPlace, dX - 80, 570, CLS.desk.top - 2), endB = hmLocal(T0, clsPlace, dX - 80, 650, CLS.desk.top - 2);
+    const endA = hmLocal(T0, clsPlace, dX - 78, 590, CLS.desk.top - 2);
     const reachOut = 1 - EASE.io(away);
-    const q = { hx: 0, hy: -0.43, lean: 0.16 * reachOut + 0.03, ...hmFeet(T0, gt, clsPlace, tz),
-      hFx: lerp(0.02, endA.x, reachOut), hFy: lerp(-0.42, endA.y, reachOut), hBx: lerp(-0.06, endB.x, reachOut), hBy: lerp(-0.44, endB.y, reachOut), tilt: 0.1 * reachOut };
+    const q = { hx: 0, hy: -0.44, lean: 0.03 + 0.03 * reachOut, ...hmFeet(T0, gt, clsPlace, tz),
+      hFx: lerp(0.0, endA.x, reachOut), hFy: lerp(-0.43, endA.y, reachOut), hBx: -0.05, hBy: -0.43, tilt: 0.04 * reachOut };
     Te = townFig('teacher', pt.x, pt.y, s, q, { yaw: 0.3, emo: 'hmAvert', armFOver: true, armBOver: false }); Te.par = pt.par; hmReach(Te); figs.push(['teacher', Te]);
   }
   // Kirito: stands at the right (x 760), hand out; 0.5-1.0 two careful steps to the chair, the near hand slides along the desk top; 1.05-1.45 sits

@@ -8,7 +8,7 @@ const SFX_HOSP = {"c03_s001": [[0, "heart_monitor", -4], [0, "room_tone", -2], [
 
 // set_hosp.js calls gxRad (defined in ../c02/set_gym_ext.js, which this chapter does not load): same helper, only if missing
 if (typeof window.gxRad !== 'function') window.gxRad = function (x, cx, cy, r, stops, sy = 1) { x.save(); x.translate(cx, cy); x.scale(1, sy); const rg = x.createRadialGradient(0, 0, 0, 0, 0, r); stops.forEach(([o, c]) => rg.addColorStop(o, c)); x.fillStyle = rg; x.fillRect(-r, -r, r * 2, r * 2); x.restore(); };
-const H3 = { kir: { x: 980, z: 175 }, chair: { x: 1250, z: -60, seat: 116 }, doc: { x: 1525, z: 200 } };
+const H3 = { kir: { x: 980, z: 175 }, chair: { x: 1250, z: -60, seat: 72 }, doc: { x: 1525, z: 200 } };
 const H3_GOWN = TPAL('#cfe3d8', '#93b5a4', '#ffffff', { hoodRib: '#b5d0c2', hoodPocket: '#b5d0c2', hoodLine: 'rgba(30,70,60,.55)', hoodHi: 'rgba(255,255,255,.45)' });
 Object.assign(EMO_G, {
   h3Doc:     { lid: [-0.62, -0.5], open: 0.92, pupil: 0.95, look: [0.35, 0.2], brow: { y: -0.054, inner: -0.014, outer: 0.006, arch: 0.004 }, mouth: 'line' },
@@ -74,9 +74,11 @@ function h3Bandage(eo = {}) { return (ctx, R, t, oo) => {
   ctx.restore();
   ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R * 1.03, 0, 7); ctx.clip(); wl(ctx, lw * 0.85, C.line);
   ctx.beginPath(); ctx.moveTo(-R * 1.1, y0 + 0.004); ctx.quadraticCurveTo(0, y0 - 0.018, R * 1.1, y0 + 0.002); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-R * 1.1, y1 + 0.004); ctx.quadraticCurveTo(0, y1 + 0.018, R * 1.1, y1 + 0.002); ctx.stroke(); ctx.restore();
-  // gauze bulges a little past the skull at the sides + the tucked end at the back
+  // gauze bulges at the sides + the tucked end, kept inside the head silhouette
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R * 1.0, 0, 7); ctx.clip();
   for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(s * R * 0.99, (y0 + y1) / 2, 0.012, (y1 - y0) * 0.52, 0, 0, 7); ctx.fillStyle = '#e9e3d9'; ctx.fill(); wl(ctx, lw * 0.6, C.line); ctx.stroke(); }
   ctx.beginPath(); ctx.moveTo(-R * 0.98, y0 + 0.012); ctx.lineTo(-R * 1.16, y0 + 0.036); ctx.lineTo(-R * 1.1, y1 - 0.004); ctx.lineTo(-R * 0.97, y1 - 0.012); ctx.closePath(); ctx.fillStyle = '#e4ddd2'; ctx.fill(); wl(ctx, 0.0045, C.line); ctx.stroke();
+  ctx.restore();
   { const sqf = x => Math.cos(clamp(Math.asin(clamp(x / R, -1, 1)) + yaw, -1.5, 1.5)); h3BandExpr(ctx, R, fx, sqf, y0, y1, eo.emo || 'h3bFlat', eo.swallow || 0); }
   // his star plaster stays on the cheek, stuck over the gauze edge (his approved look)
   if (Math.abs(yaw) > 0.01) faceYaw(ctx, R, yaw, c => facePlaster(c, R, 'cheekStars', oo || 0.0105)); else facePlaster(ctx, R, 'cheekStars', oo || 0.0105);
@@ -174,15 +176,20 @@ function h3Chair(ctx, back) { const { x, z, seat } = H3.chair, y = 900 - seat, w
 }
 // Nana on the chair, in profile facing the bed (left), feet dangling; o.hands: grip on the handbag strap; o.look head turn
 function h3Nana(t, o = {}) {
-  const { x, z, seat } = H3.chair, p = hpPlace(x + 40, z, 900 - seat), sw = Math.sin(t * 2.1) * 0.025, br = Math.sin(t * 2 * Math.PI / 3.8);
+  const { x, z, seat } = H3.chair, p = hpPlace(x + 14, z, 900 - seat), sw = Math.sin(t * 2.1) * 0.025, br = Math.sin(t * 2 * Math.PI / 3.8);
   const grip = o.grip ?? 0;
-  const q = { hx: 0, hy: -0.04, lean: 0.05 + 0.006 * br, fFx: 0.255 + sw, fFy: 0.165, fBx: 0.265 - sw * 0.7, fBy: 0.16, angF: 0.15, angB: 0.2,
+  const fl = seat / (SA * 0.76);   // the floor below the seat, in her figure units: both feet flat on it, just in front of the chair
+  const q = { hx: 0, hy: -0.04, lean: -0.06 + 0.006 * br, fFx: 0.25 + sw * 0.2, fFy: fl, fBx: 0.27, fBy: fl, angF: 0, angB: 0,
     hFx: 0.19 - grip * 0.01, hFy: -0.14 - grip * 0.012, hBx: 0.24, hBy: -0.15 - grip * 0.012, tilt: (o.tilt ?? 0.04) };
   const N = nanaFig(p.x, p.y, SA * p.k, { back: !!o.back, mir: true, q, head: { aid: false } });
   N.par = p.par; N.pose.armFOver = true; N.pose.armBOver = false; N.noBalance = true; N.noFoot = true; N.wk = p.k;
   if (o.faceFn) N.pose.faceFn = o.faceFn; N.pose.emo = o.emo || 'h3Nana'; N.pose.yaw = o.yaw ?? 0.8; N.pose.gaze = o.gaze || [0.5, 0.25];
   N.after = c => h3Bag(c, N, grip); return N;
 }
+function h3FeetShadow(ctx, N) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  for (const f of [N.pose.footF, N.pose.footB]) { const p = W2S(figWorld(N, P(f.x + 0.02, f.y)), N.par), r = 0.07 * N.s * (N.screen ? 1 : CAM.z);
+    ctx.fillStyle = 'rgba(20,30,30,.32)'; ctx.beginPath(); ctx.ellipse(p.x, p.y, r, r * 0.22, 0, 0, 7); ctx.fill(); }
+  ctx.restore(); }
 // her handbag on the lap: a small brown leather bag, both hands on the strap
 function h3Bag(c, N, grip) { const a = figWorld(N, realHand(N.pose, 'handF')), b = figWorld(N, realHand(N.pose, 'handB')), s = N.s, m = lerpP(a, b, 0.5);
   c.save(); c.translate(m.x, m.y + 0.07 * s); const w = 0.2 * s, h = 0.12 * s;
@@ -198,8 +205,8 @@ function h3Bag(c, N, grip) { const a = figWorld(N, realHand(N.pose, 'handF')), b
 }
 // the doctor: white coat, a clipboard in the far hand (in front of his chest), a pen in the near hand. Both are drawn with the
 // rig's hand hook, so the near arm (pen) is drawn over the clipboard. All in the figure's own units (x + = the way he faces).
-const H3_CLIP = { dx: 0.05, dy: -0.07, rot: -0.1 };
-function h3ClipC(D, big) { const h = realHand(D.pose, 'handB'); return P(h.x + H3_CLIP.dx + (big ? 0.03 : 0), h.y + H3_CLIP.dy - (big ? 0.03 : 0)); }
+const H3_CLIP = { dx: 0.075, dy: -0.06, rot: -0.1 };
+function h3ClipC(D, big) { const h = realHand(D.pose, 'handB'); return big ? P(h.x + 0.015, h.y - 0.14) : P(h.x + H3_CLIP.dx, h.y + H3_CLIP.dy); }   // big: held by its bottom edge (the hand shows below the pen arm)
 const h3Rot = (p, a) => P(p.x * Math.cos(a) - p.y * Math.sin(a), p.x * Math.sin(a) + p.y * Math.cos(a));
 function h3ClipEye(D, big) { const c = h3ClipC(D, big), e = h3Rot(P(0.02, 0.0), H3_CLIP.rot); return P(c.x + e.x, c.y + e.y); }   // the eye sketch centre (local)
 function h3DocHands(D, o = {}) { return (ctx, fc, fu, oo, back) => {
@@ -217,7 +224,13 @@ function h3DocHands(D, o = {}) { return (ctx, fc, fu, oo, back) => {
       ctx.beginPath(); ctx.arc(0, ey, r * 0.85, -Math.PI * 0.28, Math.PI * 0.28); ctx.stroke();
       ctx.setLineDash([0.006, 0.005]); ctx.beginPath(); ctx.moveTo(r * 0.85, ey - r * 0.6); ctx.lineTo(r * 1.5, ey - r * 1.2); ctx.stroke(); ctx.setLineDash([]);
     }
-    ctx.restore(); return;
+    ctx.restore();
+    // his hand grips the near edge: fingers behind, the thumb and knuckles over the front of the board
+    ctx.save(); ctx.translate(fc.x, fc.y); ctx.rotate(H3_CLIP.rot); ctx.fillStyle = '#25222c'; wl(ctx, 0.006, C.line);
+    ctx.beginPath(); ctx.ellipse(-0.004, 0.004, 0.022, 0.026, 0, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(0.004, -0.03, 0.028, 0.016, 0.008); ctx.fill(); ctx.stroke();   // thumb along the board
+    wl(ctx, 0.003, 'rgba(255,255,255,.25)'); ctx.beginPath(); ctx.arc(-0.008, -0.004, 0.014, -2.4, -1.2); ctx.stroke(); ctx.restore();
+    return;
   }
   // the pen: from the fist to the tip (o.tip local) or simply up and forward
   const tip = o.tip || P(fc.x + 0.03, fc.y - 0.07), d = dist(fc, tip) || 1, u = P((tip.x - fc.x) / d, (tip.y - fc.y) / d), st = P(fc.x - u.x * 0.02, fc.y - u.y * 0.02);
@@ -237,7 +250,11 @@ function h3BedAgain(ctx) { const B = HOSP.bed; ctx.setTransform(1, 0, 0, 1, 0, 0
   hpBox(ctx, B.x0, B.x1, B.top, B.top + 30, B.z0, B.z1, '#f4f6f6', '#e2e7ea', '#c8ced2');
 }
 function h3FootBoard(ctx) { const B = HOSP.bed; ctx.setTransform(1, 0, 0, 1, 0, 0); hpBox(ctx, B.x1, B.x1 + 26, B.top - 110, B.top + 70, B.z0, B.z1, '#d6dbde', '#c7cdd1', '#aab1b6');
-  const a = hpP(B.x1 + 13, B.top - 100, B.z0 + 30); ctx.fillStyle = '#f6f6f0'; ctx.fillRect(a.x - 2, a.y + 6, 18 * hpS(B.z0), 26 * hpS(B.z0)); }   // a chart slot
+  const a = hpP(B.x1 + 13, B.top - 100, B.z0 + 30), sc = hpS(B.z0) * CAM.z;   // the patient chart on a clipboard, hooked over the footboard
+  ctx.fillStyle = 'rgba(20,30,30,.25)'; ctx.fillRect(a.x - 2 * sc, a.y + 4 * sc, 26 * sc, 36 * sc);
+  ctx.fillStyle = '#8a6a44'; ctx.fillRect(a.x - 4 * sc, a.y + 2 * sc, 26 * sc, 36 * sc); ctx.strokeStyle = 'rgba(20,20,24,.85)'; ctx.lineWidth = 1.2 * sc; ctx.strokeRect(a.x - 4 * sc, a.y + 2 * sc, 26 * sc, 36 * sc);
+  ctx.fillStyle = '#fbfaf4'; ctx.fillRect(a.x - 2 * sc, a.y + 7 * sc, 22 * sc, 29 * sc); ctx.fillStyle = 'rgba(60,60,80,.45)'; for (let k = 0; k < 6; k++) ctx.fillRect(a.x, a.y + (11 + k * 4) * sc, (k % 2 ? 12 : 17) * sc, 0.9 * sc);
+  ctx.fillStyle = '#b8bcc4'; ctx.fillRect(a.x + 3 * sc, a.y, 12 * sc, 5 * sc); ctx.strokeRect(a.x + 3 * sc, a.y, 12 * sc, 5 * sc); }
 // a detailed paper wall calendar over the set's one (same spot): spiral binding, a photo of a sunny field, the month grid
 const H3_CAL = { x0: 1692, x1: 1798, y0: 318, y1: 462 };
 const H3_MON = ['MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER', 'JANUARY', 'FEBRUARY'];
@@ -260,11 +277,17 @@ function h3CalPage(ctx, m, a = 1, k = 1) {   // one page in world units at the b
 }
 function h3Calendar(ctx, T, o = {}) { ctx.setTransform(1, 0, 0, 1, 0, 0); const { x0, x1, y0 } = H3_CAL, z = HOSP.zW - 2, sc = hpS(z) * CAM.z;
   { const a = hpP(x0 + 3, y0 + 13, z), b = hpP(x1 + 3, H3_CAL.y1 + 4, z); ctx.fillStyle = 'rgba(40,50,50,.22)'; ctx.fillRect(a.x, a.y, b.x - a.x, b.y - a.y); }   // its shadow on the wall
-  h3CalPage(ctx, 0, 1, 1);
-  // ghost pages flipping up over the binding (on "Five years")
-  if (o.flip > 0 && o.flip < 1) { const n = 40, f = o.flip * n; for (let i = Math.max(0, Math.floor(f) - 3); i <= Math.floor(f); i++) { const u = f - i; if (u < 0 || u > 1.0) continue; const k = Math.max(0.03, Math.cos((0.3 + u * 0.7) * Math.PI / 2));
-    h3CalPage(ctx, i + 1, 0.6 * (1 - u) * o.ghostA, k);
-    const A = hpP(H3_CAL.x0, H3_CAL.y0 + 10 + (H3_CAL.y1 - H3_CAL.y0 - 10) * k, HOSP.zW - 2), Bq = hpP(H3_CAL.x1, H3_CAL.y0 + 10 + (H3_CAL.y1 - H3_CAL.y0 - 10) * k, HOSP.zW - 2); ctx.fillStyle = `rgba(255,255,255,${0.5 * (1 - u) * o.ghostA})`; ctx.fillRect(A.x, A.y - 2, Bq.x - A.x, 5); } }
+  const n = 60, fl = clamp(o.flip ?? 0, 0, 1), f = n * (fl < 0.5 ? 2 * fl * fl : 1 - 2 * (1 - fl) * (1 - fl));   // eased: the first and last flips are readable
+  const pi = Math.min(n, Math.floor(f)), u = f - pi;
+  if (pi >= n || u < 0.001) h3CalPage(ctx, pi, 1, 1);
+  else {   // the next month lies under; this month's page swings up over the binding (foreshortened), its underside darker
+    h3CalPage(ctx, pi + 1, 1, 1);
+    const k = Math.cos(u * Math.PI / 2);
+    if (k > 0.04) { h3CalPage(ctx, pi, 1, k); const A = hpP(x0, y0 + 10 + (H3_CAL.y1 - y0 - 10) * k, z), Bq = hpP(x1, y0 + 10 + (H3_CAL.y1 - y0 - 10) * k, z);
+      ctx.fillStyle = 'rgba(30,35,40,.18)'; ctx.fillRect(A.x, A.y, Bq.x - A.x, 4 * sc); }   // its shadow on the page below
+    if (u > 0.55) { const kb = Math.sin((u - 0.55) / 0.45 * Math.PI / 2) * 0.35, A = hpP(x0, y0 + 10, z), Bq = hpP(x1, y0 + 10 - (H3_CAL.y1 - y0 - 10) * kb, z);   // the page's back, rising above the binding
+      ctx.fillStyle = '#e6e3da'; ctx.fillRect(A.x, Bq.y, Bq.x - A.x, A.y - Bq.y); ctx.strokeStyle = 'rgba(60,60,70,.6)'; ctx.lineWidth = sc; ctx.strokeRect(A.x, Bq.y, Bq.x - A.x, A.y - Bq.y); }
+  }
   // the wire binding + the nail
   const bA = hpP(x0 + 6, y0 + 10, z), bB = hpP(x1 - 6, y0 + 10, z); ctx.strokeStyle = '#3a3c44'; ctx.lineWidth = 1.6 * sc; for (let i = 0; i <= 16; i++) { const x = lerp(bA.x, bB.x, i / 16); ctx.beginPath(); ctx.ellipse(x, bA.y, 1.4 * sc, 3.4 * sc, 0, 0, 7); ctx.stroke(); }
   const nl = hpP((x0 + x1) / 2, y0 + 2, z); ctx.strokeStyle = '#3a3c44'; ctx.lineWidth = 1 * sc; line2(ctx, nl.x, nl.y, bA.x + (bB.x - bA.x) * 0.3, bA.y); line2(ctx, nl.x, nl.y, bA.x + (bB.x - bA.x) * 0.7, bA.y); ctx.fillStyle = '#8a8c94'; ctx.beginPath(); ctx.arc(nl.x, nl.y, 1.8 * sc, 0, 7); ctx.fill();
@@ -281,7 +304,7 @@ function h3Room(T, figs, o = {}) {
   drawFigs(g, [figs.K], T); h3Blanket(g, figs.K, T); h3FootBoard(g);
   if (figs.D && !Db) drawFigs(g, [figs.D], T);
   if (o.bgBlur) blurCopy(o.bgBlur);
-  if (figs.N) { g.setTransform(1, 0, 0, 1, 0, 0); h3Chair(g, true); h3Chair(g); drawFigs(g, [figs.N], T); }
+  if (figs.N) { g.setTransform(1, 0, 0, 1, 0, 0); h3Chair(g, true); h3Chair(g); h3FeetShadow(g, figs.N); drawFigs(g, [figs.N], T); }
   hospFG(g, T);
 }
 const H3_DOCQ = { hx: 0, hy: -0.462, lean: 0.05, fFx: -0.08, fBx: 0.08, hFx: 0.12, hFy: -0.6, hBx: 0.17, hBy: -0.63, tilt: 0.06 };
@@ -294,13 +317,12 @@ SHOT.c03_s001 = (tl, sh, T) => {   // wide: daylight ward, the boy in bed under 
   h3Room(T, { K, N });
   finish(tl, T);
 };
-const H3_S2YAW = -0.3;
+const H3_S2YAW = -0.7;
 SHOT.c03_s002 = (tl, sh, T) => {   // medium: the doctor behind the foot of the bed with the chart; the back of Nana's head soft in the foreground
   const f = Math.round(tl * 30), lip = h3Lip('c03_s002', 'doctor', tl), up = ss(seg(tl, 0.35, 0.65));
   camTo({ x: 1500 + tl * 4, y: 570, z: 2.3 });
   const D = h3Doc(T, { q: Object.assign({}, H3_DOCQ, { tilt: lerp(0.2, 0.05, up), hFy: -0.6 + 0.02 * Math.sin(tl * 3) }), faceFn: h3Face(up < 0.5 ? 'h3DocDown' : 'h3Doc', { v: h3Vis(lip, f), blink: h3Blink(tl, [1.9]) }) });
-  const K = h3Kir(T, { yaw: 0.42 }), N = h3Nana(T, { tilt: -0.04, yaw: H3_S2YAW, gaze: [-0.6, -0.2], faceFn: h3Face('h3Nana', { blink: h3Blink(tl, [1.2]) }) });
-  N.blur = 3;
+  const K = h3Kir(T, { yaw: 0.42 }), N = h3Nana(T, { tilt: -0.04, yaw: H3_S2YAW, gaze: [-0.7, -0.3], faceFn: h3Face('h3Nana', { blink: h3Blink(tl, [1.2]) }) });
   if (reg('s002', [['doctor', D], ['kirito', K], ['nana', N]], { noClash: true })) return;
   h3Room(T, { K, N, D }, { bgBlur: 1.5 });
   finish(tl, T);
@@ -341,8 +363,7 @@ SHOT.c03_s004 = (tl, sh, T) => {   // close: her small hands wring the handbag s
   const keep = Object.assign({}, CAM); camTo({ x: CAM.x - 610, y: CAM.y - 40, z: CAM.z }); hospLight(); hospBG(g, T); blurCopy(10); Object.assign(CAM, keep);
   g.setTransform(1, 0, 0, 1, 0, 0); h3Chair(g, true); h3Chair(g);
   // the figure soft (focus on the hands): drawn blurred, then again sharp only below the chest
-  const Nb = Object.assign({}, N, { blur: 7, after: null }); drawFigs(g, [Nb], T);
-  const cut = W2S(figWorld(N, P(0, -0.375)), N.par).y; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.beginPath(); g.rect(0, cut, W, H - cut); g.clip(); drawFigs(g, [N], T); g.restore();
+  h3FeetShadow(g, N); drawFigs(g, [N], T);   // all of her in focus: the reaction is in her face
   hospFG(g, T); finish(tl, T);
 };
 // soft stripes of daylight through the blinds, slanting across the wall (screen space, for the close shots on the wall)
@@ -381,15 +402,15 @@ SHOT.c03_s006 = (tl, sh, T) => {   // over his bandaged profile to the wall cale
   camTo({ x: 1745, y: 392, z: 1 }); { const f = hpS(HOSP.zW), p = P(960 + (1745 - 960) * f, HOSP.Ey + (392 - HOSP.Ey) * f); h3CamOn(p, f, 7.2 + tl * 0.06, 1250, 400); }
   const K = h3KirScreen(T, 470, 800, 980, { tilt: 0.42, yaw: 0.55, rot: 0.3, emo: 'h3bFlat' }); K.blur = 2.5;
   if (reg('s006', [['kirito', K]], { noClash: true, noBalance: true })) return;
-  hospLight(); hospBG(g, T); h3BlindLight(g); h3Calendar(g, T, { flip: seg(tl, 0.05, 0.95), ghostA: 1 - ss(seg(tl, 0.85, 1.05)) }); blurCopy(1.2);
+  hospLight(); hospBG(g, T); h3BlindLight(g); h3Calendar(g, T, { flip: seg(tl, 0.05, 0.95) }); blurCopy(1.2);
   h3PillowS(g, K); drawFigs(g, [K], T); h3BlanketS(g, K, T);
   hospFG(g, T); finish(tl, T);
 };
 SHOT.c03_s009 = (tl, sh, T) => {   // ECU: the bandages; the calendar a white blur behind; focus pulls from the calendar to the gauze
-  const fp = ss(seg(tl, 0.1, 0.65));
+  const fp = ss(seg(tl, 0.0, 0.35));
   { const f = hpS(HOSP.zW), p = P(960 + (1745 - 960) * f, HOSP.Ey + (392 - HOSP.Ey) * f); h3CamOn(p, f, 7.6, 1450, 330); }
   const sw = ss(seg(tl, 0.95, 1.15)) * (1 - ss(seg(tl, 1.3, 1.45)));
-  const K = h3KirScreen(T, 860, 560, 1900, { tilt: 0.36, yaw: 0.12, rot: 0.95, emo: 'h3bSad', swallow: sw > 0.05 ? sw : 0 }); K.blur = lerp(6, 0, fp);
+  const K = h3KirScreen(T, 860, 560, 1900, { tilt: 0.36, yaw: 0.12, rot: 0.95, emo: 'h3bSad', swallow: sw > 0.05 ? sw : 0 }); K.blur = lerp(2, 0, fp);
   if (reg('s009', [['kirito', K]], { noClash: true, noBalance: true })) return;
   hospLight(); hospBG(g, T); h3BlindLight(g); h3Calendar(g, T); blurCopy(lerp(0.6, 14, fp));
   h3PillowS(g, K); drawFigs(g, [K], T); h3BlanketS(g, K, T);
