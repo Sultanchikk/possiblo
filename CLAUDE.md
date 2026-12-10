@@ -21,6 +21,7 @@ Every shot of every film is made at the level of `proto/boxing/` (`look_test/59_
 - **Light:** `light3d.js` on every character (light inside the outline, form light, back lights, contact occlusion, shadows, god rays).
 - **Sets:** at the reference's realism (`docs/MOTION_RULES.md` §7, example `arena2.js`): clutter list first, ≥ 5 parallax layers, live details, depth of field.
 - **Editing:** the devices in `docs/MOTION_RULES.md` §4 (inserts, reaction close-ups, swooshes, impact frames, holds).
+- **Inner views:** `docs/INNER_VIEW.md` (sense view = the film's signature, control room = explanations; never an X-ray copy of the reference).
 - **Check before showing:** full-size frames of every shot + a 3 fps strip of the chunk; fix every weak spot first; report the rest honestly.
 
 ## Start of a session
