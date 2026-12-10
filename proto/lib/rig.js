@@ -285,10 +285,10 @@ function hero(ctx, X, Y, S, p, t) {
   ctx.beginPath(); ctx.arc(-R * 0.05, R * 0.05, R * 0.86, Math.PI * 0.55, Math.PI * 1.05); ctx.lineWidth = 0.004; ctx.strokeStyle = 'rgba(140,120,170,.35)'; ctx.stroke();
   ctx.restore();
   if (p.headBack) p.headBack(ctx, R, t, o);
-  if (p.faceFn) p.faceFn(ctx, R, p.emo || 'calm', t); else face(ctx, R, p.face || {}, t);
+  const faceLayer = c => { if (p.faceFn) p.faceFn(c, R, p.emo || 'calm', t); else face(c, R, p.face || {}, t);
+    if (p.glasses) glasses(c, R, p.glasses, t); if (p.plaster) facePlaster(c, R, p.plaster, o); };
+  if (Math.abs(p.yaw || 0) > 0.01) faceYaw(ctx, R, p.yaw, faceLayer); else faceLayer(ctx);
   if (p.acc) accHead(ctx, R, t, p.acc, o * 1.0);
-  if (p.glasses) glasses(ctx, R, p.glasses, t);
-  if (p.plaster) facePlaster(ctx, R, p.plaster, o);
   if (p.blindfold) blindfold(ctx, R, t, o);
   if (p.headFx) p.headFx(ctx, R, t, o);
   ctx.restore();
@@ -302,6 +302,26 @@ function hero(ctx, X, Y, S, p, t) {
   return out;
 }
 
+// head turn: the face (eyes, brows, mouth, glasses, plaster) is drawn flat to a layer, then wrapped round the head as a
+// cylinder turned by yaw (rad; + = towards the way the figure faces). Features slide towards the near edge and squeeze;
+// past the edge they vanish behind the head. Vertical strips, sampled at the layer's pixel scale.
+let _yawC = null;
+function faceYaw(ctx, R, yaw, draw) {
+  const m = ctx.getTransform(), sc = Math.hypot(m.a, m.b) || 1, half = R * 1.3, px = Math.ceil(2 * half * sc);
+  if (px < 4) return draw(ctx);
+  if (!_yawC) _yawC = document.createElement('canvas'); const c = _yawC; if (c.width < px || c.height < px) { c.width = Math.max(c.width, px); c.height = Math.max(c.height, px); }
+  const x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, px, px); x.setTransform(sc, 0, 0, sc, half * sc, half * sc); draw(x);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R * 1.0, 0, 7); ctx.clip();
+  const N = Math.max(24, Math.min(160, Math.round(px / 4)));
+  for (let i = 0; i < N; i++) {
+    const xo0 = -R + 2 * R * i / N, xo1 = -R + 2 * R * (i + 1) / N, a0 = Math.asin(clamp(xo0 / R, -1, 1)) - yaw, a1 = Math.asin(clamp(xo1 / R, -1, 1)) - yaw;
+    if (a1 <= -Math.PI / 2 || a0 >= Math.PI / 2) continue;
+    const xs0 = R * Math.sin(clamp(a0, -Math.PI / 2, Math.PI / 2)), xs1 = R * Math.sin(clamp(a1, -Math.PI / 2, Math.PI / 2)); if (xs1 - xs0 < 1e-5) continue;
+    const sx = (xs0 + half) * sc, sw = (xs1 - xs0) * sc;
+    ctx.drawImage(c, sx, 0, Math.max(sw, 0.5), px, xo0, -half, (xo1 - xo0) + 1.6 / sc, 2 * half);   // 1.6 px overlap: no seams between strips
+  }
+  ctx.restore();
+}
 // face drawn on a black head: white eyes, white brows and mouth
 function face(ctx, R, f, t) {
   const turn = f.turn ?? 0.35;
