@@ -493,9 +493,11 @@ SHOT.c02_s016c = (tl, sh, T) => {
   const f = Math.round((tl - SG_HIT) * 30); if (f === 0 || f === 1) { impactFrame(g, f, at.x, at.y, tl); letterbox(); }
 };
 // s016d: the father lowers the phone and laughs out loud (mocap laugh: he doubles over)
-function sgFatherLaugh(t, x, z, o = {}) {
-  const low = ss(seg(t, 0.0, 0.2));
-  return sgMc('dex_father', x, z, 'laugh', 0.4 + t, Object.assign({ emo: 'joy', yaw: 0.4, phone: 'B', armBOver: true, fix: q => { const n = rigNeck(q); q.handB = lerpP(P(n.x + 0.18, n.y - 0.1), P(n.x + 0.16, n.y + 0.2), low); } }, o));
+function sgFatherLaugh(t, x, z, o = {}) {   // hand-keyed laugh (the mocap one squatted): upright, shoulders shake, torso pumps forward, free hand on the belly, phone lowered
+  const low = ss(seg(t, 0.0, 0.2)), pump = 0.5 - 0.5 * Math.cos(t * 2 * Math.PI * 2.6), shake = Math.sin(t * 2 * Math.PI * 7.5) * 0.006;
+  const q = { hx: 0.01 * pump, hy: -0.45 + shake, lean: 0.04 + 0.1 * pump * low, fFx: -0.06, fBx: 0.06, tilt: lerp(0.0, -0.14 + 0.2 * pump, low),
+    hFx: lerp(0.08, 0.1, low), hFy: lerp(-0.6, -0.46, low), hBx: lerp(0.2, 0.2, low), hBy: lerp(-0.86, -0.55, low) + shake };
+  return sgFig('dex_father', x, z, q, Object.assign({ emo: 'joy', yaw: 0.4, phone: 'B', armBOver: true, armFOver: true }, o));
 }
 SHOT.c02_s016d = (tl, sh, T) => {
   gymInLight({ mood: 'day' });
