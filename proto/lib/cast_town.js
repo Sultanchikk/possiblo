@@ -19,7 +19,7 @@ const TOWN_PAL = {
   friend2: TPAL('#d8a22c', '#a3721d', '#ffd27a', { jean: '#3a3540', jeanSh: '#222028' }),
   teacher: TPAL('#5a6a8a', '#3a4660', '#d0e0ff', { jean: '#3a3a40', jeanSh: '#222228' }),
   groundskeeper: TPAL('#3f6a3a', '#284526', '#d8ffb0', { jean: '#4a4a3a', jeanSh: '#2e2e22' }),
-  doctor: TPAL('#eef0f3', '#b9c0cb', '#ffffff', { jean: '#4a5260', jeanSh: '#2e3440', jeanRim: '#c8d0e0', shoe: '#2a2220', shoeSh: '#141010', sole: '#3a302a' }),
+  doctor: TPAL('#eef0f3', '#b9c0cb', '#ffffff', { jean: '#5a6474', jeanSh: '#3a4250', jeanRim: '#d0d8e8', shoe: '#2a2220', shoeSh: '#141010', sole: '#3a302a' }),
   dex13: TPAL('#2a2733', '#16141c', '#ff8a6a', { hoodRib: '#d8283a' }),
 };
 // ---- Nana's hand, Nana, fans (from c01) ----
@@ -173,9 +173,9 @@ const TOWN_BODY = {
     ctx.fillStyle = '#3a2a18'; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(n.x + 0.03 + (h.x - n.x) * (0.3 + i * 0.25), n.y + (h.y - n.y) * (0.3 + i * 0.25), 0.008, 0, 7); ctx.fill(); }
   },
   doctor: (ctx, n, h, o) => {   // knee-length white coat with a back vent, chest pocket with two pens, an ID badge on a clip
-    const hem = c => { c.moveTo(h.x - 0.075, h.y - 0.02); c.lineTo(h.x - 0.1, h.y + 0.25); c.lineTo(h.x - 0.004, h.y + 0.25); c.lineTo(h.x + 0.006, h.y + 0.16); c.lineTo(h.x + 0.016, h.y + 0.25); c.lineTo(h.x + 0.1, h.y + 0.25); c.lineTo(h.x + 0.075, h.y - 0.02); c.closePath(); };
+    const hem = c => { c.moveTo(h.x - 0.075, h.y - 0.02); c.lineTo(h.x - 0.1, h.y + 0.31); c.lineTo(h.x - 0.004, h.y + 0.31); c.lineTo(h.x + 0.006, h.y + 0.2); c.lineTo(h.x + 0.016, h.y + 0.31); c.lineTo(h.x + 0.1, h.y + 0.31); c.lineTo(h.x + 0.075, h.y - 0.02); c.closePath(); };
     part(ctx, hem, o, '#eef0f3', '#b9c0cb', '#ffffff', 0.02, 0.006);
-    wl(ctx, 0.004, 'rgba(90,100,120,.6)'); line2(ctx, h.x + 0.005, h.y - 0.02, h.x + 0.006, h.y + 0.16);
+    wl(ctx, 0.004, 'rgba(90,100,120,.6)'); line2(ctx, h.x + 0.005, h.y - 0.02, h.x + 0.006, h.y + 0.2);
     const px = n.x + (h.x - n.x) * 0.3 + 0.035, py = n.y + (h.y - n.y) * 0.3;
     wl(ctx, 0.005, '#1a3a8a'); line2(ctx, px - 0.008, py - 0.012, px - 0.008, py + 0.02); wl(ctx, 0.005, '#c0141f'); line2(ctx, px + 0.004, py - 0.01, px + 0.004, py + 0.02);
     wl(ctx, 0.003, 'rgba(90,100,120,.7)'); ctx.strokeRect(px - 0.018, py + 0.004, 0.036, 0.03);
