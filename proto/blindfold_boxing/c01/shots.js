@@ -170,7 +170,7 @@ SHOT.c01_s017 = (tl, sh, T) => {   // the race inside his head: the ear line rea
   camTo({ x: hd.x + 40, y: hd.y + 70, z: 2.55 + 0.3 * eio(tl / 2.84) }); if (reg('s017', [['kirito', S.K], ['dex', S.D]], { noClash: true })) return;
   stageBG(g, ST0, { motes: ST0 + tl * 0.08 }); drawFigs(g, [S.Rf, S.D, S.K], ST0);
   g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = 'rgba(10,8,20,.42)'; g.fillRect(0, 0, W, H);
-  const ear = W2S(figWorld(S.K, add(rigHead(S.K.pose), P(-0.07, 0.01)))), eye = W2S(figWorld(S.K, add(rigHead(S.K.pose), P(0.05, -0.012)))), nk = W2S(figWorld(S.K, rigNeck(S.K.pose)));
+  const ear = W2S(figWorld(S.K, add(rigHead(S.K.pose), P(-0.07, 0.01)))), eye = W2S(figWorld(S.K, add(rigHead(S.K.pose), P(0.06, -0.012)))), nk = W2S(figWorld(S.K, rigNeck(S.K.pose)));
   const shB = W2S(figWorld(S.K, rigShoulder(S.K.pose, 'handB'))), gl = W2S(figWorld(S.K, realHand(S.K.pose, 'handB'))), mid = W2S(figWorld(S.K, lerpP(rigShoulder(S.K.pose, 'handB'), realHand(S.K.pose, 'handB'), 0.5)));
   const fl = P(1720, 190);   // one camera flash frozen in the crowd
   g.save(); g.globalCompositeOperation = 'lighter'; const rg = g.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, 90); rg.addColorStop(0, 'rgba(255,255,255,.95)'); rg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = rg; g.fillRect(fl.x - 100, fl.y - 100, 200, 200); star4(g, fl.x, fl.y, 60, 'rgba(255,255,255,.9)'); g.restore();
@@ -259,7 +259,7 @@ SHOT.c01_s021 = (tl, sh, T) => {   // merged s021..s024
   if (k0 >= 0) { const h = EASE.out(clamp(k0 / 0.12, 0, 1)); kq = mixQ(kq, { ...KQ0, hx: -0.05, lean: -0.12, tilt: -0.42, dy: 0.02, hFx: 0.08, hFy: -0.58, hBx: 0.14, hBy: -0.6 }, h); kemo = { faceFn: faceHit }; }
   if (r2 && k0 > 0.12) { const f = EASE.in(clamp((k0 - 0.12) / 0.32, 0, 1)); snap = k0 < 0.5;   // folds down onto one knee
     kq = mixQ(kq, { hx: -0.06, hy: -0.2, lean: 0.34, fFx: -0.13, fBx: 0.3, fBy: 0, hFx: 0.12, hFy: -0.22, hBx: 0.2, hBy: -0.26, tilt: 0.45, dy: 0.03, angB: 0.9 }, f); }
-  const Kp = toPose(kq, Object.assign({ faceFn: faceRubber, emo: 'look', plaster: 'cheekStars', gloves: 'kirito', noContact: true, armFOver: true, armBOver: true }, kemo));
+  const Kp = toPose(kq, Object.assign({ faceFn: faceRubber, yaw: 0.5, emo: 'look', plaster: 'cheekStars', gloves: 'kirito', noContact: true, armFOver: true, armBOver: true }, kemo));
   const K = Object.assign(FIG_K(), { pose: Kp }), D = Object.assign(FIG_D(), { pose: dexPose(dk, { dex: {} }) }), Rf = Object.assign(FIG_R(), { pose: refPose(0) });
   camTo({ x: 960, y: 560, z: 1.55 }); handheld(tl, 6, r2 ? 9 : 4);
   const hitK = Math.abs(k0) < 0.07; if (k0 >= 0 && k0 < 0.3) { const a = 22 * Math.exp(-k0 * 9), rr = rng(Math.floor(tl * 30)); CAM.sx += (rr() - 0.5) * 2 * a; CAM.sy += (rr() - 0.5) * 2 * a; }
