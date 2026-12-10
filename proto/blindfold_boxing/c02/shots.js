@@ -111,8 +111,8 @@ function laundryBag(F) {   // a stuffed blue laundry bag hanging from the far ha
 }
 SHOT.c02_s001 = (tl, sh, T) => {   // establishing: tilt up from the glowing laundromat to the hand-painted NANA'S BOXING sign
   const u = eio(clamp((tl - 0.25) / 1.8, 0, 1)); camTo({ x: 960, y: lerp(560, 60, u), z: 1 });
-  const P1 = walkFig('passer:3', 260, FL + 120, SA * 1.1, 'walk', tl + 0.4, { yaw: 0.2 }); P1.after = laundryBag(P1);
-  const P2 = walkFig('passer:8', 1760, FL + 140, SA * 1.12, 'walk_slow', tl + 1.1, { mir: true, yaw: 0.2 });
+  const P1 = walkFig('passer:3', 260, FL + 120, SA * 1.1, 'walk', tl + 0.4, { yaw: 0.2, gaze: [1, 0.1] }); P1.after = laundryBag(P1);
+  const P2 = walkFig('passer:8', 1760, FL + 140, SA * 1.12, 'walk_slow', tl + 1.1, { mir: true, yaw: 0.2, gaze: [1, 0.1] });
   if (reg('s001', [['passer', P1], ['passer', P2]], { noClash: true })) return;
   gymExtLight({}); gymExtBG(g, tl + 3, {}); drawFigs(g, [P2, P1], tl); gymExtFG(g, tl + 3, {});
   finish(tl, T); capText(g, 'FIVE YEARS EARLIER', seg(tl, 0.15, 1.1));
@@ -132,14 +132,14 @@ SHOT.c02_s003 = (tl, sh, T) => {   // crane up past the dryers to the gym window
   gymExtLight({}); gymExtWindowFrame(g, tl + 6); gymExtFG(g, tl + 6, { noWires: true });
   finish(tl, T);
 };
-SHOT.c02_s031 = (tl, sh, T) => {   // from the gym window, looking down: the landlord on the pavement looks up at the sign, phone in hand
-  camTo({ x: 960, y: 640 - tl * 8, z: 1.7 + tl * 0.04 });
-  const F = townFig('dex_father', 960, 700, 300, { hFx: 0.12, hFy: -0.6, hBx: 0.06, hBy: -0.44, tilt: -0.35, lean: -0.04 }, { phone: 'F', emo: 'look', yaw: 0, gaze: [0.1, -1], pose: { pitch: -0.35 } });
-  F.sq = 0.72;   // seen from above: squash the body, keep the head round
-  if (reg('s031', [['dex_father', F]])) return;
-  gymExtLight({ top: true }); gymExtBG(g, tl + 9, { top: true });
-  litFigures(g, [{ draw: c => { camSet(c, 1); c.translate(F.x, F.y); c.scale(1, F.sq); c.translate(-F.x, -F.y); drawFig(c, F, tl); }, z: CAM.z * F.s / 400, foot: worldToScreen(F.x, F.y, 1) }]);
-  gymExtFG(g, tl + 9, { top: true }); finish(tl, T);
+SHOT.c02_s031 = (tl, sh, T) => {   // wide on the street: the landlord stops under the sign, looks up at it, phone in hand, a small owner's smirk
+  camTo({ x: 1060, y: 500, z: 0.86 + tl * 0.025 });
+  const F = townFig('dex_father', 1300, FL + 110, SA * 1.15, { lean: -0.03, hFx: 0.1, hFy: -0.56, hBx: 0.04, hBy: -0.45, tilt: -0.22 },
+    { phone: 'F', emo: tl > 0.5 ? 'smug' : 'calm', yaw: 0.35, gaze: [0.35, -1], mir: true });
+  const P1 = walkFig('passer:11', 300, FL + 10, SA, 'walk_slow', tl + 0.7, { yaw: 0.2 });
+  if (reg('s031', [['dex_father', F], ['passer', P1]], { noClash: true })) return;
+  gymExtLight({}); gymExtBG(g, tl + 9, {}); drawFigs(g, [P1, F], tl); gymExtFG(g, tl + 9, {});
+  finish(tl, T);
 };
 // ---------------------------------------------------------------- dispatcher + QA hook
 function shotAt(t) { const f = Math.round(t * 30); for (const s of SHOTS) { const a = Math.round(s.T0 * 30); if (f >= a && f < a + s.n) return [s, (f - a) / 30]; } const s = SHOTS.at(-1); return [s, (s.n - 1) / 30]; }
