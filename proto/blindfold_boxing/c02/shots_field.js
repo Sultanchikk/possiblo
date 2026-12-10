@@ -116,7 +116,7 @@ function letterboxAgain() { letterbox(); }
 // cart chute at x 1250 on the fresh line (y 905), hopper spans x ~1166..1320. Dex stands just in front of its right end, the two friends
 // in front of its left end (all nearer than the cart, so drawn over it correctly); Kirito walks nearer still (y 1010).
 const DEXP = { x: 1345, y: 925 }, FR1 = { x: 1085, y: 918 }, FR2 = { x: 960, y: 912 }, KWY = 1010, KX23 = 1960;
-const DEX_Q = { hx: 0.0, hy: -0.462, lean: 0.04, fFx: -0.08, fBx: 0.09, hFx: -0.16, hFy: -0.47, hBx: 0.05, hBy: -0.42, tilt: 0.02 };   // the near hand resting back on the hopper rim
+const DEX_Q = { hx: 0.0, hy: -0.445, lean: 0.04, fFx: -0.08, fBx: 0.09, hFx: -0.16, hFy: -0.47, hBx: 0.05, hBy: -0.42, tilt: 0.02 };   // the near hand resting back on the hopper rim
 function dexIdle(t, o = {}) {   // Dex by the hopper: weight on the back hand, a small bounce of self-satisfaction
   const b = Math.sin(t * 2.4) * 0.006, q = Object.assign({}, DEX_Q, { hy: DEX_Q.hy + b, hBy: DEX_Q.hBy + b * 0.3, tilt: 0.02 + Math.sin(t * 1.3) * 0.02 }, o.q || {});
   return fFig('dex13', DEXP.x, DEXP.y, q, { mir: o.mir ?? true, pose: Object.assign({ faceFn: o.face || sfFace('fld_smug'), yaw: 0.45, armFOver: false, armBOver: false }, o.pose || {}) });
@@ -154,12 +154,12 @@ SHOT.c02_s019 = (tl, sh, T) => {
 // ---------------------------------------------------------------- s020: track with the line cart (the narrator: the field is being lined)
 // 0..1.64 the groundskeeper pushes the cart along the lane, a fresh white line behind it; three kids stretch at the start line;
 //          Dex and his friends loiter by the fence, watching | 1.64 (s021) insert: down into the hopper; the torn LIME sack
-const GK_OFF = 0.36;   // the grip in front of the walker (figure units)
+const GK_OFF = 0.3;   // the grip in front of the walker (figure units)
 function gkCart(t) {   // groundskeeper + cart: the cart follows his hands
   const F = fWalk('groundskeeper', 300, 905, 'walk_slow', t, { pose: { yaw: 0.25, faceFn: sfFace('fld_blank', { blink: blinkOn(t, [2.9]) }) } });
   const f = 12 / FLD_LANES[1], grip = P(F.x + GK_OFF * F.s, 905 - 0.98 * 230 * f), cartX = grip.x + 0.92 * 230 * f;
   const gl = fLocal(F, grip); F.pose.handF = P(gl.x - 0.02, gl.y + 0.01); F.pose.handB = P(gl.x + 0.02, gl.y - 0.005); F.pose.armBOver = false; F.pose.armFOver = true;
-  F.pose.lean = Math.max(F.pose.lean, 0.1); return { F, cartX };
+  F.pose.lean = Math.max(F.pose.lean, 0.16); return { F, cartX };
 }
 SHOT.c02_s020 = (tl, sh, T) => {
   if (tl >= 1.64) return sfHopper(tl - 1.64, T);
@@ -245,7 +245,7 @@ SHOT.c02_s022 = (tl, sh, T) => {
 function kirTurn(tl) { const a = ss(seg(tl, 0.05, 0.2)), b = ss(seg(tl, 0.2, 0.42)); return tl < 0.2 ? { yaw: lerp(0.3, 0.0, a), mir: false } : { yaw: lerp(0.0, 0.4, b), mir: true }; }
 SHOT.c02_s023a = (tl, sh, T) => {
   const tr = kirTurn(tl), mid = tl > 0.12 && tl < 0.3;
-  const q = { hx: 0, hy: -0.462 + (mid ? 0.008 : 0), lean: 0.03, fFx: mid ? -0.08 : -0.09, fBx: mid ? 0.08 : 0.07, hFx: -0.03, hFy: -0.47, hBx: 0.06, hBy: -0.43, tilt: tl > 0.3 ? -0.05 : 0.0 };
+  const q = { hx: 0, hy: -0.455 + (mid ? 0.006 : 0), lean: 0.03, fFx: -0.09, fBx: 0.07, hFx: -0.03, hFy: -0.47, hBx: 0.06, hBy: -0.43, tilt: tl > 0.3 ? -0.05 : 0.0 };
   const K = fFig('kirito13', KX23, KWY, q, { mir: tr.mir, pose: { yaw: tr.yaw, faceFn: sfFace(tl < 0.1 ? 'fld_blank' : 'fld_alert', { blink: tl > 0.5 && tl < 0.56 }) } });
   K.snap = Math.abs(tl - 0.2) < 0.02;
   const sw = tl < 0.2 ? -0.35 * ss(seg(tl, 0.05, 0.2)) : 0.55 * Math.exp(-(tl - 0.2) * 3) * Math.cos((tl - 0.2) * 11);   // the bud lags the turn, then swings and settles
@@ -260,10 +260,10 @@ SHOT.c02_s023a = (tl, sh, T) => {
 // slow motion of an underarm fling with the near arm: 0 cocked (fist low behind the hip) | 0.16-0.3 the arm sweeps through (x3 slow) |
 // 0.3 release: the hand opens, the cloud leaves gold-lit toward Kirito (right) | 0.3-0.6 follow-through hold, the cloud spreads
 const DEX_THROW = [
-  [0.0, { hx: -0.04, hy: -0.44, lean: -0.05, fFx: -0.16, fBx: 0.16, hFx: -0.3, hFy: -0.34, hBx: 0.2, hBy: -0.58, tilt: -0.05 }],
-  [0.14, { hx: -0.06, hy: -0.43, lean: -0.08, fFx: -0.16, fBx: 0.16, hFx: -0.34, hFy: -0.32, hBx: 0.22, hBy: -0.6, tilt: -0.06 }],
-  [0.3, { hx: 0.05, hy: -0.44, lean: 0.16, fFx: -0.16, fBx: 0.16, hFx: 0.36, hFy: -0.72, hBx: -0.1, hBy: -0.42, tilt: 0.06 }, 'in'],
-  [0.6, { hx: 0.07, hy: -0.44, lean: 0.2, fFx: -0.16, fBx: 0.16, hFx: 0.4, hFy: -0.78, hBx: -0.14, hBy: -0.4, tilt: 0.08 }, 'out'],
+  [0.0, { hx: -0.04, hy: -0.4, lean: -0.05, fFx: -0.13, fBx: 0.11, hFx: -0.24, hFy: -0.4, hBx: 0.2, hBy: -0.58, tilt: -0.05 }],
+  [0.14, { hx: -0.05, hy: -0.4, lean: -0.08, fFx: -0.13, fBx: 0.11, hFx: -0.27, hFy: -0.38, hBx: 0.22, hBy: -0.6, tilt: -0.06 }],
+  [0.3, { hx: 0.03, hy: -0.4, lean: 0.16, fFx: -0.13, fBx: 0.11, hFx: 0.3, hFy: -0.7, hBx: -0.06, hBy: -0.45, tilt: 0.06 }, 'in'],
+  [0.6, { hx: 0.04, hy: -0.4, lean: 0.2, fFx: -0.13, fBx: 0.11, hFx: 0.32, hFy: -0.74, hBx: -0.08, hBy: -0.45, tilt: 0.08 }, 'out'],
 ];
 const dexThrowFig = (tl, face) => { const q = keyed(tl, DEX_THROW); return fFig('dex13', DEXP.x, DEXP.y, q, { pose: { yaw: 0.5, faceFn: face, armFOver: q.hFx > -0.12, armBOver: false } }); };
 SHOT.c02_s023b = (tl, sh, T) => {
@@ -286,10 +286,10 @@ SHOT.c02_s023b = (tl, sh, T) => {
 // scream | 0.3-0.6 the cloud swallows the face, the sun, the frame (the lead's hard cut to black follows)
 SHOT.c02_s023c = (tl, sh, T) => {
   const hit = 0.1, k = tl - hit, fl = ss(seg(tl, hit, hit + 0.12));
-  const q = keyed(tl, [[0, { hy: -0.462, lean: 0.03, fFx: -0.09, fBx: 0.07, hFx: -0.03, hFy: -0.47, hBx: 0.06, hBy: -0.43, tilt: -0.02 }],
-    [hit, { hy: -0.462, lean: 0.0, fFx: -0.09, fBx: 0.07, hFx: -0.03, hFy: -0.47, hBx: 0.06, hBy: -0.43, tilt: -0.05 }],
-    [hit + 0.067, { hx: -0.05, hy: -0.44, lean: -0.2, fFx: -0.09, fBx: 0.07, hFx: 0.0, hFy: -0.6, hBx: 0.1, hBy: -0.6, tilt: -0.3 }, 'snap'],
-    [0.6, { hx: -0.06, hy: -0.42, lean: -0.08, fFx: -0.09, fBx: 0.07, hFx: 0.1, hFy: -0.8, hBx: 0.15, hBy: -0.79, tilt: 0.12 }, 'out']]);
+  const q = keyed(tl, [[0, { hy: -0.45, lean: 0.03, fFx: -0.09, fBx: 0.07, hFx: -0.03, hFy: -0.47, hBx: 0.06, hBy: -0.43, tilt: -0.02 }],
+    [hit, { hy: -0.45, lean: 0.0, fFx: -0.09, fBx: 0.07, hFx: -0.03, hFy: -0.47, hBx: 0.06, hBy: -0.43, tilt: -0.05 }],
+    [hit + 0.067, { hx: -0.03, hy: -0.415, lean: -0.2, fFx: -0.09, fBx: 0.07, hFx: 0.0, hFy: -0.6, hBx: 0.1, hBy: -0.6, tilt: -0.3 }, 'snap'],
+    [0.6, { hx: -0.04, hy: -0.41, lean: -0.08, fFx: -0.09, fBx: 0.07, hFx: 0.1, hFy: -0.8, hBx: 0.15, hBy: -0.79, tilt: 0.12 }, 'out']]);
   const face = tl < hit ? sfFace('fld_alert', { mouth: 'o' }) : sfPain(ss(seg(tl, hit + 0.08, hit + 0.2)));
   const K = fFig('kirito13', KX23, KWY, q, { mir: true, pose: { yaw: 0.35, faceFn: face, armFOver: tl > hit + 0.12, armBOver: tl > hit + 0.12 } });
   K.after = chainAfter(earbuds(K, { out: 1, sw: Math.sin(tl * 14) * 0.6 }), tl > hit ? powderOn(K, ss(seg(tl, hit, hit + 0.2)), 9) : null);
@@ -328,7 +328,7 @@ SHOT.c02_s028 = (tl, sh, T) => {
   K.hit = true; K.noBalance = true;
   // the friends: running, far, out past the bleachers (+x), getting away
   const rd = 19, RD = fdep(rd);
-  const R1 = fWalk('friend1', 1150, RD.y, 'run', tl + 0.3, { pose: { faceFn: sfFace('fld_alert'), yaw: 0.3 } }), R2 = fWalk('friend2', 1010, RD.y + 6, 'run', tl, { pose: { faceFn: sfFace('fld_alert'), yaw: 0.3 } });
+  const R1 = fWalk('friend1', 1330, RD.y, 'run', tl + 0.3, { pose: { faceFn: sfFace('fld_alert'), yaw: 0.3 } }), R2 = fWalk('friend2', 1190, RD.y + 6, 'run', tl, { pose: { faceFn: sfFace('fld_alert'), yaw: 0.3 } });
   [R1, R2].forEach(F => F.blur = 2.2);
   camOn(figWorld(K, P(0, -0.45)), K.par, 1.7, -120, 40); CAM.x += tl * 3;
   if (reg('s028', [['kirito', K], ['friend1', R1], ['friend2', R2]], { noClash: true })) return;
@@ -359,9 +359,9 @@ SHOT.c02_s029 = (tl, sh, T) => {
   const dusk = 0.72, f = Math.round(tl * 30), lip = (LIPS.c02_s029?.dex || [])[f] || 0, gap = tl > 1.34 && tl < 1.5;
   const D = fMc('dex13', 930, 915, 'explain', 1.2 + tl, { w: 0.8, q: keyed(tl, DEX_EXPLAIN), pose: { yaw: 0.4, armFOver: false, armBOver: tl > 1.7 && tl < 3.0, faceFn: sfFace(gap ? 'fld_smug' : 'fld_innocent', { v: gap ? null : sfViseme(lip, f), blink: blinkOn(tl, [0.9, 3.25]) }) } });
   const nod = Math.sin((tl - 2.0) * 7) * 0.04 * ss(seg(tl, 2.0, 2.3)) * (1 - ss(seg(tl, 3.0, 3.4)));
-  const Te = fFig('teacher', 1235, 918, { hx: 0, hy: -0.462, lean: 0.1, fFx: -0.07, fBx: 0.09, hFx: 0.02, hFy: -0.5, hBx: 0.1, hBy: -0.55, tilt: 0.14 + nod }, { mir: true, pose: { yaw: 0.35, faceFn: sfFace(tl > 1.3 && tl < 1.55 ? 'fld_listen' : 'fld_credulous', { blink: blinkOn(tl, [1.4]) }) } });
+  const Te = fFig('teacher', 1235, 918, { hx: 0, hy: -0.448, lean: 0.1, fFx: -0.07, fBx: 0.09, hFx: 0.02, hFy: -0.5, hBx: 0.1, hBy: -0.55, tilt: 0.14 + nod }, { mir: true, pose: { yaw: 0.35, faceFn: sfFace(tl > 1.3 && tl < 1.55 ? 'fld_listen' : 'fld_credulous', { blink: blinkOn(tl, [1.4]) }) } });
   // the father: walks in from the left behind, slows, stops behind his son with the phone at his ear
-  const arrive = 2.5, wt = Math.min(tl, arrive) + 0.6, Fa = fWalk('dex_father', 280, 858, 'walk_slow', wt, { phone: 'F', pose: { yaw: 0.25, faceFn: sfFace('fld_blank', { v: sfViseme(Math.max(0, Math.sin(tl * 13)) * 0.6, f) }) } });
+  const arrive = 2.5, wt = Math.min(tl, arrive) + 0.6, Fa = fWalk('dex_father', 140, 858, 'walk_slow', wt, { phone: 'F', pose: { yaw: 0.25, faceFn: sfFace('fld_blank', { v: sfViseme(Math.max(0, Math.sin(tl * 13)) * 0.6, f) }) } });
   const stopK = ss(seg(tl, arrive - 0.3, arrive + 0.2));
   if (stopK > 0) Fa.pose = Object.assign(Fa.pose, mixPose(Fa.pose, toPose({ hx: 0, hy: -0.462, lean: 0.02, fFx: -0.08, fBx: 0.08, hFx: 0, hFy: 0, hBx: 0.05, hBy: -0.44, tilt: 0.0 }, {}), stopK));
   { const p = Fa.pose, hc = rigHead(p); p.handF = P(hc.x - 0.03, hc.y + 0.06); p.armFOver = true; }
@@ -394,4 +394,4 @@ SHOT.c02_s030 = (tl, sh, T) => {
   fieldFG(g, T, { dusk }); ambulance(g, T, 0.7); finish(tl, T);
 };
 
-const SFX_FIELD = {};
+const SFX_FIELD = {"c02_s019": [[0, "crickets", -14], [0, "radio_tinny_earbud", -16], [0.08, "step", -10], [0.3, "laugh", -12], [0.5, "step", -10], [0.92, "step", -10], [1.0, "cloth", -10], [1.05, "swish", -14], [1.12, "step_toon", -14], [1.34, "step", -10], [1.4, "cloth", -12], [1.72, "pop_in", -10], [1.76, "step", -10]], "c02_s020": [[0, "crickets", -14], [0, "wind_dust", -16], [0.1, "step", -12], [0.2, "grip_creak", -12], [0.7, "step", -12], [1.1, "cloth", -14], [1.3, "step", -12], [1.64, "dust", -10], [1.9, "grip_creak", -14], [2.4, "cloth", -14], [3.2, "dust", -12]], "c02_s022": [[0, "swish", -12], [0.12, "cloth", -10], [0.2, "pat", -8], [0.22, "dust", -6], [0.36, "leather", -12], [0.5, "swish", -12], [0.55, "dust", -8]], "c02_s023a": [[0, "swish", -10], [0.05, "cloth", -10], [0.2, "step_toon", -12], [0.24, "zip", -14], [0.55, "step", -12]], "c02_s023b": [[0, "cloth", -8], [0.14, "swish_big", -4], [0.3, "whoosh", -2], [0.32, "dust", -4], [0.35, "laugh", -8], [0.45, "step", -10]], "c02_s023c": [[0, "whoosh", -4], [0.1, "pat", -2], [0.1, "wind_dust", 0], [0.12, "cloth", -8], [0.18, "swish", -10], [0.59, "hard_cut", 0]], "c02_s028": [[0, "heartbeat", -8], [0, "crickets", -18], [0.1, "step_run", -14], [0.5, "cloth", -12], [0.9, "step_run", -16], [1.6, "cloth", -12], [1.8, "step_run", -18], [2.4, "cloth", -14]], "c02_s029": [[0, "siren_far", -18], [0, "crickets", -16], [0.3, "step", -12], [0.35, "cloth", -12], [0.9, "step", -12], [1.4, "cloth", -14], [1.5, "step", -12], [1.9, "swish", -16], [2.1, "step", -12], [2.5, "cloth", -12], [2.9, "cloth", -14], [3.2, "cloth", -12]], "c02_s030": [[0, "siren_far", -16], [0, "crickets", -16], [0.15, "cloth", -12], [0.55, "cloth", -14], [1.05, "cloth", -14]]};
