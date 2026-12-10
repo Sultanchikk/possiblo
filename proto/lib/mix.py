@@ -185,7 +185,9 @@ def resolve(cue):
 
 # ---------------------------------------------------------------- buses
 VOX, FX, MUS = (np.zeros(NS, np.float32) for _ in range(3))
-_m = re.search(r'^const SFX = (\{.*\});\s*$', open(f'{CDIR}/shots.js').read(), re.M); PAGE_SFX = json.loads(_m.group(1)) if _m else {}
+PAGE_SFX = {}
+for _f in BJ['files']:   # every chapter file may hold one line `const SFX... = {...};` (merged)
+    for _m in re.finditer(r'^const SFX\w* = (\{.*\});\s*$', open(f'{CDIR}/{_f}').read(), re.M): PAGE_SFX.update(json.loads(_m.group(1)))
 VFILT = 'highpass=f=85,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=3'
 unknown, cuts = set(), []
 for s in shots:

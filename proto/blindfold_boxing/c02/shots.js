@@ -2,7 +2,7 @@
 // Five years earlier: Nana's gym above the laundromat, the accidental punch, the laugh; the school field and the lime.
 // Each shot: SHOT[id](tl, sh, T) with tl = local seconds. Merged rows are cut inside at the narration's sentence starts.
 // Sound per shot (local time, cue, dB) for proto/lib/mix.py: keep SFX on ONE line, valid JSON.
-const SFX = {"c02_s024": [[0, "low_hiss", -10], [0.35, "chalk_scratch", -4], [1.55, "chalk_scratch", -4], [4.7, "chalk_scratch", -4], [6.6, "low_hiss", -6]]};
+const SFX = {"c02_s001": [[0, "dryer", 0], [0, "traffic", 0], [0, "drone", -6], [0.15, "pop_in", -6], [0.5, "step", -6], [1.05, "step", -6], [1.6, "step", -6], [0.9, "cloth", -4]], "c02_s003": [[0, "dryer", 0], [0, "traffic", -2], [0.4, "broom", 2], [0.3, "step", -8], [0.85, "step", -8], [1.4, "step", -8]], "c02_s031": [[0, "traffic", 0], [0.2, "cloth", -6], [0.6, "click", -8]], "c02_s024": [[0, "low_hiss", -10], [0.35, "chalk_scratch", -4], [1.55, "chalk_scratch", -4], [4.7, "chalk_scratch", -4], [6.6, "low_hiss", -6]]};
 
 let QA_MODE = false, QA_REG = [];
 function reg(shot, list, o = {}) { if (!QA_MODE) return false; for (const [who, F] of list) QA_REG.push(Object.assign({ who, shot, X: F.x, Y: F.y, S: F.s }, F, typeof o === 'function' ? o(who) : o)); return true; }
@@ -91,6 +91,51 @@ SHOT.c02_s024 = (tl, sh, T) => {
 // ---------------------------------------------------------------- s023d: black frame (the scream cut at the hard cut)
 SHOT.c02_s023d = (tl, sh, T) => { camTo({}); if (reg('s023d', [])) return; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, W, H); };
 
+
+// ---------------------------------------------------------------- the street (gym_exterior)
+function capText(ctx, txt, k, x = 140, y = 930) {   // a quiet lower caption, typed on letter by letter (FIVE YEARS EARLIER)
+  if (k <= 0) return; const n = Math.ceil(txt.length * clamp(k * 1.6, 0, 1)), a = clamp(k * 5, 0, 1);
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.font = '700 54px "Helvetica Neue", Helvetica, "DejaVu Sans", Arial, sans-serif'; ctx.textAlign = 'left';
+  ctx.globalAlpha = a; ctx.fillStyle = '#7b4ae0'; ctx.fillRect(x - 24, y - 50, 8, 62);
+  ctx.lineJoin = 'round'; ctx.lineWidth = 10; ctx.strokeStyle = 'rgba(8,6,14,.85)'; ctx.strokeText(txt.slice(0, n), x, y); ctx.fillStyle = '#f4efe6'; ctx.fillText(txt.slice(0, n), x, y);
+  ctx.restore();
+}
+function laundryBag(F) {   // a stuffed blue laundry bag hanging from the far hand
+  return c => { const h = figWorld(F, realHand(F.pose, 'handB')), s = F.s;
+    const bag = x => { x.moveTo(h.x - 0.02 * s, h.y); x.quadraticCurveTo(h.x - 0.13 * s, h.y + 0.08 * s, h.x - 0.11 * s, h.y + 0.24 * s); x.quadraticCurveTo(h.x, h.y + 0.3 * s, h.x + 0.11 * s, h.y + 0.23 * s); x.quadraticCurveTo(h.x + 0.13 * s, h.y + 0.08 * s, h.x + 0.02 * s, h.y); x.closePath(); };
+    c.save(); c.scale(1 / s, 1 / s); c.restore();
+    c.beginPath(); bag(c); c.fillStyle = '#3a5aa8'; c.fill(); wl(c, 0.012 * s, C.line); c.stroke();
+    c.save(); c.beginPath(); bag(c); c.clip(); c.fillStyle = 'rgba(0,0,0,.28)'; c.fillRect(h.x - 0.2 * s, h.y, 0.08 * s, 0.4 * s); c.fillStyle = 'rgba(255,220,180,.25)'; c.fillRect(h.x + 0.06 * s, h.y, 0.1 * s, 0.4 * s);
+    wl(c, 0.004 * s, 'rgba(10,20,50,.5)'); for (let k = 0; k < 3; k++) { c.beginPath(); c.moveTo(h.x - 0.08 * s + k * 0.05 * s, h.y + 0.05 * s); c.quadraticCurveTo(h.x - 0.06 * s + k * 0.05 * s, h.y + 0.15 * s, h.x - 0.09 * s + k * 0.06 * s, h.y + 0.25 * s); c.stroke(); } c.restore(); };
+}
+SHOT.c02_s001 = (tl, sh, T) => {   // establishing: tilt up from the glowing laundromat to the hand-painted NANA'S BOXING sign
+  const u = eio(clamp((tl - 0.25) / 1.8, 0, 1)); camTo({ x: 960, y: lerp(560, 60, u), z: 1 });
+  const P1 = walkFig('passer:3', 260, FL, SA, 'walk', tl + 0.4, { yaw: 0.2 }); P1.after = laundryBag(P1);
+  const P2 = walkFig('passer:8', 1760, FL + 30, SA * 1.04, 'walk_slow', tl + 1.1, { mir: true, yaw: 0.2 });
+  if (reg('s001', [['passer', P1], ['passer', P2]], { noClash: true })) return;
+  gymExtLight({}); gymExtBG(g, tl + 3, {}); drawFigs(g, [P2, P1], tl); gymExtFG(g, tl + 3, {});
+  finish(tl, T); capText(g, 'FIVE YEARS EARLIER', seg(tl, 0.15, 1.1));
+};
+SHOT.c02_s003 = (tl, sh, T) => {   // crane up past the dryers to the gym window: 13-year-old Kirito sweeping upstairs; both floors in one frame
+  const u = eio(clamp(tl / 2.7, 0, 1)); camTo({ x: lerp(900, 1040, u), y: lerp(640, -330, u), z: 1.6 });
+  const w = gymExtWindow(), K = withBroom(sweepFig('kirito13', 1010, w.floorY, SA, tl + 2.2, { yaw: 0.25 }));
+  K.par = w.par ?? 0.95; K.ao = 0;
+  const P1 = walkFig('passer:5', 640, FL, SA, 'walk', tl, { yaw: 0.2 });
+  if (reg('s003', [['kirito', K], ['passer', P1]], { noClash: true })) return;
+  gymExtLight({}); gymExtBG(g, tl + 6, { noWinFrame: true }); drawFigs(g, [P1], tl);
+  g.save(); w.clip(g); gymExtLight({ inside: true }); drawFigs(g, [K], tl); g.restore();
+  gymExtLight({}); gymExtWindowFrame(g, tl + 6); gymExtFG(g, tl + 6, { noWires: true });
+  finish(tl, T);
+};
+SHOT.c02_s031 = (tl, sh, T) => {   // from the gym window, looking down: the landlord on the pavement looks up at the sign, phone in hand
+  camTo({ x: 960, y: 640 - tl * 8, z: 1.7 + tl * 0.04 });
+  const F = townFig('dex_father', 960, 700, 300, { hFx: 0.12, hFy: -0.6, hBx: 0.06, hBy: -0.44, tilt: -0.35, lean: -0.04 }, { phone: 'F', emo: 'look', yaw: 0, gaze: [0.1, -1], pose: { pitch: -0.35 } });
+  F.sq = 0.72;   // seen from above: squash the body, keep the head round
+  if (reg('s031', [['dex_father', F]])) return;
+  gymExtLight({ top: true }); gymExtBG(g, tl + 9, { top: true });
+  litFigures(g, [{ draw: c => { camSet(c, 1); c.translate(F.x, F.y); c.scale(1, F.sq); c.translate(-F.x, -F.y); drawFig(c, F, tl); }, z: CAM.z * F.s / 400, foot: worldToScreen(F.x, F.y, 1) }]);
+  gymExtFG(g, tl + 9, { top: true }); finish(tl, T);
+};
 // ---------------------------------------------------------------- dispatcher + QA hook
 function shotAt(t) { const f = Math.round(t * 30); for (const s of SHOTS) { const a = Math.round(s.T0 * 30); if (f >= a && f < a + s.n) return [s, (f - a) / 30]; } const s = SHOTS.at(-1); return [s, (s.n - 1) / 30]; }
 function chapterFrame(t) {
