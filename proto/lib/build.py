@@ -23,7 +23,7 @@ for s in S:
             if 0 <= i < len(x): seg = x[i:i + 533]; env[f] = max(env[f], float(np.sqrt(np.mean(seg ** 2)) if len(seg) else 0))
 for sid in LIPS:
     for k, v in LIPS[sid].items(): m = max(v) or 1; LIPS[sid][k] = [round(min(1, x / m * 1.3), 3) for x in v]
-js = ''.join(open(f'{LIB}/{f}').read() + '\n' for f in ['rig.js', 'cast.js', 'light3d.js', 'arena.js', 'fx.js'])
+js = ''.join(open(f'{LIB}/{f}').read() + '\n' for f in ['rig.js', 'cast.js', 'light3d.js', 'arena.js', 'fx.js', 'sonar.js'])
 js += f'const SHOTS = {json.dumps(S)};\nconst LIPS = {json.dumps(LIPS)};\nwindow.DUR = {t:.6f};\n'
 js += ''.join(open(f'{D}/{f}').read() + '\n' for f in cfg['files'])
 html = ('<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c"></canvas><script>\n'

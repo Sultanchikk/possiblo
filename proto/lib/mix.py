@@ -102,6 +102,7 @@ def S(p, a=0, b=None, peak=False):
 RULES = [   # first match wins: (regex, maker, kind, gain dB)
     (r'silence|hard_cut|tape_stop|gym_falls_silent|gym_silent', lambda: None, 'cut', 0),
     (r'heartbeat|heart_?beat', heartbeat, 'beat', -6),
+    (r'sonar_ping|sonar', lambda: lp(S('sonar/fs653896_Submarine_sonar_ping.ogg', peak=True), 4000), 'hit', -14),
     (r'heart_monitor|beep|buzzer', lambda: S('room/fs148897_Heart_Monitor_Beep.ogg', 0, 3), 'bed', -22),
     (r'crowd_roar_huge|crowd_explode|crowd_roar_wall|crowd_cheer', lambda: S('arena/fs829453_CRWDReac-SOCCER_Millerntor_Stadium_Crowd_Reaction_Excited_01.ogg', 2, 14), 'bed', -8),
     (r'crowd_gasp', lambda: S('arena/fs763993_CRWDReac_Crowd_Gasping_In_Surprise_Voiced_02_ShaneVincent_GS.ogg', peak=True), 'hit', -8),

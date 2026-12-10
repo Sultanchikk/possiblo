@@ -27,6 +27,7 @@ The script and voice half is finished. Chunk 1 was built in `engine3` (`engine3/
 2. Chunks 2–13 the same way, reusing every set, character and move already built (put shared code in `proto/lib/`).
 3. Assemble the film.
 **Signature device of this film (user choice 2026-12-10): the sonar** (`docs/INNER_VIEW.md`): every time Kirito reads a punch, the world goes black and purple sound rings reveal it; it grows from blurry and short (early chunks, he still gets hit) to sharp and arena-wide (finale). Plan the sonar beats and their growth in the shot tables before animating. **Explanations of reflexes and the brain: the control room in Kirito's head.** Blueprint, thermal and paper flap only once or twice each.
+   Sonar curve: c01 s022 = first use, grow 0 (two short blurry rings, the referee is missed, one label: BREATH). Raise `grow` chunk by chunk toward 1 in the finale.
 The number-stamp variant for facts is still open (`docs/FACT_DEVICE.md`): ask the user before the first fact shot.
 
 ## Past films

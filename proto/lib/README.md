@@ -19,3 +19,6 @@ The look, rig and light are the approved `proto/boxing/` engine (`look_test/59`)
 Chapter dir (`proto/<film>/cNN/`): `build.json`, `stage.js` (figures and keys), `sets.js` (sets with clutter list in the header), `shots.js` (`SHOT[id](tl, sh, T)`, `SFX`). The built `.html` is not committed.
 
 Cloud speed (software GL, 4 cores): about 0.7 s per calm frame and 1.4 s per hit frame per core.
+
+## sonar.js: the sense view (docs/INNER_VIEW.md)
+`sonarView(ctx, tl, { ear, figs, threat: { at, r, label }, lines, grow })`. Each figure is drawn alone, turned into an outline of its own silhouette and revealed only where a ring from the ear passes. `grow` follows the film's curve: 0 for early chapters (two short, blurry rings that miss things), 1 for the finale (three sharp rings across the whole arena). Pair it with the `sonar_ping` SFX cue (mix.py). Used first in c01 s022 ("you hear one breath").

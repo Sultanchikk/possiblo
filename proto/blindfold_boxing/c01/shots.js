@@ -1,7 +1,7 @@
 // =================== c01 shots: cut to film/blindfold_boxing/shots/c01.yml, timed to lines/timing.json ===================
 // Each shot: SHOT[id](tl, sh) with tl = local seconds. Merged rows are cut inside at the narration's sentence starts.
 // Sound per shot (local time, cue, dB) for proto/lib/mix.py: keep SFX on ONE line, valid JSON.
-const SFX = {"c01_s001": [[0, "glove_swish", -2], [0, "crowd_roar", 2], [0.36, "hard_cut_silence"], [0.8, "heartbeat", 0]], "c01_s002": [[0, "heartbeat", -9], [0, "low_room_tone", 0], [0.25, "chalk_scratch", -2], [2.24, "whoosh_short", -8], [4.48, "crowd_roar_muffled", -6]], "c01_s007": [[0, "heartbeat", -4]], "c01_s008": [[0.04, "penlight_click", 2], [0.5, "soft_whoosh", -10]], "c01_s009": [[0.1, "heartbeat", -4]], "c01_s010": [[0.42, "sharp_breath_in_close", 3]], "c01_s011": [[0, "low_room_tone", 0], [0.08, "sharp_breath_in_close", -6], [0.32, "chalk_scratch", 0], [2.48, "heartbeat", -4]], "c01_s014": [[0, "crowd_through_water", 0]], "c01_s015a": [[0, "slowmo_whoosh", 0]], "c01_s015b": [[0.05, "slowmo_whoosh", -3]], "c01_s015c": [[0.0, "whoosh", -6], [0.46, "total_silence"]], "c01_s016": [[0, "low_drone", 0], [0.3, "chalk_scratch", -2]], "c01_s017": [[0.25, "sharp_breath_in_close", -5], [0.3, "flash_pop_muffled", -10], [0.35, "chalk_scratch", 0]], "c01_s018": [[0, "crowd_through_water", 0]], "c01_s019": [[0, "soft_whoosh_tail", -6]], "c01_s020": [[0, "crowd_roar_muffled", 0]], "c01_s021": [[0, "crowd_roar_muffled", 0], [0.55, "hard_cut_silence"], [0.58, "sharp_breath_in_close", 0], [2.96, "crowd_cheer", -10], [2.96, "flash_pop", -2], [3.45, "heavy_impact", -6], [3.82, "flash_pop", -2], [4.12, "heavy_impact", -6], [4.48, "body_fall", -4]], "c01_s025": [[0, "low_drone", 0]], "c01_s026": [[0, "crowd_through_water", -4], [0.2, "hearing_aid_hiss", 0]], "c01_s027": [[0, "low_drone", 0], [0.5, "coin_ring", -10]], "c01_s028": [[0, "whisper_through_mouthguard", -8]], "c01_s029": [[0, "hearing_aid_hiss", 0]], "c01_s030": [[0, "low_drone", 0], [0.9, "title_hit", -10]], "c01_s031": [[0, "crowd_roar", 0], [0.3, "flash_pop", 0], [0.31, "hard_cut_silence"]], "c01_s032": [[0, "wind_dust", 0]]};
+const SFX = {"c01_s001": [[0, "glove_swish", -2], [0, "crowd_roar", 2], [0.36, "hard_cut_silence"], [0.8, "heartbeat", 0]], "c01_s002": [[0, "heartbeat", -9], [0, "low_room_tone", 0], [0.25, "chalk_scratch", -2], [2.24, "whoosh_short", -8], [4.48, "crowd_roar_muffled", -6]], "c01_s007": [[0, "heartbeat", -4]], "c01_s008": [[0.04, "penlight_click", 2], [0.5, "soft_whoosh", -10]], "c01_s009": [[0.1, "heartbeat", -4]], "c01_s010": [[0.42, "sharp_breath_in_close", 3]], "c01_s011": [[0, "low_room_tone", 0], [0.08, "sharp_breath_in_close", -6], [0.32, "chalk_scratch", 0], [2.48, "heartbeat", -4]], "c01_s014": [[0, "crowd_through_water", 0]], "c01_s015a": [[0, "slowmo_whoosh", 0]], "c01_s015b": [[0.05, "slowmo_whoosh", -3]], "c01_s015c": [[0.0, "whoosh", -6], [0.46, "total_silence"]], "c01_s016": [[0, "low_drone", 0], [0.3, "chalk_scratch", -2]], "c01_s017": [[0.25, "sharp_breath_in_close", -5], [0.3, "flash_pop_muffled", -10], [0.35, "chalk_scratch", 0]], "c01_s018": [[0, "crowd_through_water", 0]], "c01_s019": [[0, "soft_whoosh_tail", -6]], "c01_s020": [[0, "crowd_roar_muffled", 0]], "c01_s021": [[0, "crowd_roar_muffled", 0], [0.55, "hard_cut_silence"], [0.6, "sonar_ping", 0], [0.62, "sharp_breath_in_close", 0], [1.0, "sonar_ping", -4], [2.96, "crowd_cheer", -10], [2.96, "flash_pop", -2], [3.45, "heavy_impact", -6], [3.82, "flash_pop", -2], [4.12, "heavy_impact", -6], [4.48, "body_fall", -4]], "c01_s025": [[0, "low_drone", 0]], "c01_s026": [[0, "crowd_through_water", -4], [0.2, "hearing_aid_hiss", 0]], "c01_s027": [[0, "low_drone", 0], [0.5, "coin_ring", -10]], "c01_s028": [[0, "whisper_through_mouthguard", -8]], "c01_s029": [[0, "hearing_aid_hiss", 0]], "c01_s030": [[0, "low_drone", 0], [0.9, "title_hit", -10]], "c01_s031": [[0, "crowd_roar", 0], [0.3, "flash_pop", 0], [0.31, "hard_cut_silence"]], "c01_s032": [[0, "wind_dust", 0]]};
 
 let QA_MODE = false, QA_REG = [];
 function reg(shot, list, o = {}) { if (!QA_MODE) return false; for (const [who, F] of list) QA_REG.push(Object.assign({ who, shot, X: F.x, Y: F.y, S: F.s }, F, typeof o === 'function' ? o(who) : o)); return true; }
@@ -230,7 +230,7 @@ SHOT.c01_s020 = (tl, sh, T) => {   // wide from the upper bowl: the frozen arena
   g.restore(); finish(tl, T);
 };
 SHOT.c01_s021 = (tl, sh, T) => {   // merged s021..s024
-  const cuts = [0, 0.55, 1.16, 2.96, 3.82, 4.95], i = cuts.findIndex((c, j) => tl >= c && tl < cuts[j + 1]), lt = tl - cuts[i], u = seg(tl, cuts[i], cuts[i + 1]);
+  const cuts = [0, 0.55, 1.95, 2.96, 3.82, 4.95], i = cuts.findIndex((c, j) => tl >= c && tl < cuts[j + 1]), lt = tl - cuts[i], u = seg(tl, cuts[i], cuts[i + 1]);
   if (i === 0) {   // a row of frozen screaming mouths at ringside, lit from below by their phones
     if (QA_MODE) return; frozenArena(); camTo({ x: 1150, y: 330, z: 2.6 }); handheld(tl, 4);
     stageBG(g, ST0, { motes: ST0, blur: 4 });
@@ -239,11 +239,16 @@ SHOT.c01_s021 = (tl, sh, T) => {   // merged s021..s024
     const keep = { ...LIT }; Object.assign(LIT, { rays: 0.25 }); drawFigs(g, fans, ST0); Object.assign(LIT, keep);
     finish(tl, T); return;
   }
-  if (i === 1) {   // one thin ring arrives at his ear; the crowd drops out
-    frozenArena(); const S = tableau(1, { hair: 1, st: 1 }); const ear = figWorld(S.K, add(rigHead(S.K.pose), P(-0.07, 0.01)));
-    camTo({ x: ear.x + 40, y: ear.y + 30, z: 4.2 + lt * 0.3 }); if (reg('s022', [['kirito', S.K]])) return;
-    stageBG(g, ST0, { dim: 0.85 * ss(seg(lt, 0.0, 0.4)) }); drawFigs(g, [S.D, S.K], ST0, { rays: false });
-    const e = W2S(ear); pulseRing(g, e.x, e.y, 0.5 - lt, 20, 900, '235,240,255', 1, 0.55); finish(tl, T); return;
+  if (i === 1) {   // SONAR (film signature, chapter 1 = early: two short, blurry rings): "you hear one breath ... five years in the dark"
+    frozenArena(); const S = tableau(0, { hair: 0.6, st: 0.5 }), ear = figWorld(S.K, add(rigHead(S.K.pose), P(-0.07, 0.01)));
+    const dx = figWorld(S.D, add(rigHead(S.D.pose), P(0.1, 0.07)));   // Dex's mouth: the breath
+    camTo({ x: 1010 + lt * 10, y: 600, z: 1.5 + lt * 0.04 }); if (reg('s022', [['kirito', S.K], ['dex', S.D]], { noClash: true })) return;
+    if (lt < 0.08) { stageBG(g, ST0, { dim: 0.9 }); drawFigs(g, [S.Rf, S.D, S.K], ST0, { rays: false }); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(5,3,10,${lt / 0.08})`; g.fillRect(0, 0, W, H); finish(tl, T); return; }   // the world goes black
+    const lines = [[180, 676], [180, 612], [180, 548]].map(([x, y]) => { const a = W2S(P(x, y)), b = W2S(P(1700, y)); return [a.x, a.y, b.x, b.y]; });
+    { const a = W2S(P(0, FL)), b = W2S(P(1900, FL)); lines.push([a.x, a.y, b.x, b.y]); }
+    sonarView(g, lt - 0.08, { ear: W2S(ear), grow: 0, figs: [Object.assign({}, S.Rf, { sonCol: 'rgba(186,140,255,.55)' }), S.D, Object.assign({}, S.K, { sonCol: 'rgba(186,140,255,.35)' })],
+      threat: { at: W2S(dx), r: 34, label: 'BREATH' }, lines });
+    letterbox(); return;
   }
   if (i === 2) {   // the 13-year-old with the wrap over his eyes, a ghost over the 18-year-old face
     frozenArena(); const S = tableau(1, { hair: 1, st: 1 }); const hd = figWorld(S.K, rigHead(S.K.pose));
