@@ -30,7 +30,9 @@ function h3Face(emo, o = {}) { return (ctx, R, e, t) => { const G = EMO_G[emo], 
 function h3BandFace(emo, o = {}) { return (ctx, R, e, t) => { const G = EMO_G[emo], b = G.brow;
   EX.forEach((ex, i) => { const s = i ? 1 : -1, xi = ex - s * 0.022, xo = ex + s * 0.026, yi = b.y + b.inner, yo = b.y + b.outer;   // bold brows above the gauze (the only 'eyes' he has now)
     brush(ctx, xi, yi, (xi + xo) / 2, Math.min(yi, yo) - b.arch - 0.006, xo, yo, 0.016, 0.009); });
-  if (o.swallow) { brush(ctx, -0.03, MY + 0.004, 0.004, MY - 0.004 + o.swallow * 0.004, 0.036, MY + 0.004, 0.008, 0.008); } else mouthV2(ctx, G, RUBBER); }; }
+  if (o.swallow) { brush(ctx, -0.03, MY + 0.004, 0.004, MY - 0.004 + o.swallow * 0.004, 0.036, MY + 0.004, 0.011, 0.011); }
+  else if (G.mouth === 'line') { const dn = emo === 'h3bSad' ? 0.009 : 0.002; brush(ctx, -0.032, MY + dn, 0.004, MY - 0.004 - dn * 0.4, 0.038, MY + dn, 0.011, 0.011); }
+  else mouthV2(ctx, G, RUBBER); }; }
 // thick gauze over both eyes: a wide wrap round the head, a padded dressing over each eye (follows the head turn), two crossing
 // turns, white tape in an X over each pad, a tucked end at the back
 function h3Bandage() { return (ctx, R, t, oo) => {
@@ -65,7 +67,7 @@ function h3Bandage() { return (ctx, R, t, oo) => {
 // ---------------------------------------------------------------- Kirito in the bed
 // lies on his back: figure rotated -90 deg about the hip (head to the left, legs to the right, face up); `lean` props the torso up
 // (the raised backrest); yaw 1.05 = face to the ceiling, smaller = turned toward the camera side; tilt = chin toward the feet.
-const H3_LIE = { hx: 0, hy: -0.46, lean: 0.4, fFx: 0.0, fBx: 0.04, hFx: 0.05, hFy: -0.27, hBx: 0.08, hBy: -0.29, tilt: 0, dy: 0 };
+const H3_LIE = { hx: 0, hy: -0.46, lean: 0.4, fFx: 0.0, fBx: 0.04, hFx: 0.07, hFy: -0.46, hBx: 0.1, hBy: -0.47, tilt: 0, dy: 0 };
 function h3Br(t) { return 0.5 + 0.5 * Math.sin(t * 2 * Math.PI / 3.4 - 1.2); }   // breath 0..1 (about 18 a minute)
 function h3Kir(t, o = {}) {
   const B = HOSP.bed, k = hpS(H3.kir.z), p = hpPlace(H3.kir.x, H3.kir.z, B.top - 24), br = h3Br(t);
@@ -242,7 +244,9 @@ function h3Calendar(ctx, T, o = {}) { ctx.setTransform(1, 0, 0, 1, 0, 0); const 
   { const a = hpP(x0 + 3, y0 + 13, z), b = hpP(x1 + 3, H3_CAL.y1 + 4, z); ctx.fillStyle = 'rgba(40,50,50,.22)'; ctx.fillRect(a.x, a.y, b.x - a.x, b.y - a.y); }   // its shadow on the wall
   h3CalPage(ctx, 0, 1, 1);
   // ghost pages flipping up over the binding (on "Five years")
-  if (o.flip > 0 && o.flip < 1) { const n = 60, f = o.flip * n; for (let i = Math.max(0, Math.floor(f) - 4); i <= Math.floor(f); i++) { const u = f - i; if (u < 0 || u > 1.2) continue; h3CalPage(ctx, i + 1, 0.42 * (1 - u / 1.2) * o.ghostA, Math.max(0.02, Math.cos(u * Math.PI / 2))); } }
+  if (o.flip > 0 && o.flip < 1) { const n = 40, f = o.flip * n; for (let i = Math.max(0, Math.floor(f) - 3); i <= Math.floor(f); i++) { const u = f - i; if (u < 0 || u > 1.0) continue; const k = Math.max(0.03, Math.cos((0.3 + u * 0.7) * Math.PI / 2));
+    h3CalPage(ctx, i + 1, 0.6 * (1 - u) * o.ghostA, k);
+    const A = hpP(H3_CAL.x0, H3_CAL.y0 + 10 + (H3_CAL.y1 - H3_CAL.y0 - 10) * k, HOSP.zW - 2), Bq = hpP(H3_CAL.x1, H3_CAL.y0 + 10 + (H3_CAL.y1 - H3_CAL.y0 - 10) * k, HOSP.zW - 2); ctx.fillStyle = `rgba(255,255,255,${0.5 * (1 - u) * o.ghostA})`; ctx.fillRect(A.x, A.y - 2, Bq.x - A.x, 5); } }
   // the wire binding + the nail
   const bA = hpP(x0 + 6, y0 + 10, z), bB = hpP(x1 - 6, y0 + 10, z); ctx.strokeStyle = '#3a3c44'; ctx.lineWidth = 1.6 * sc; for (let i = 0; i <= 16; i++) { const x = lerp(bA.x, bB.x, i / 16); ctx.beginPath(); ctx.ellipse(x, bA.y, 1.4 * sc, 3.4 * sc, 0, 0, 7); ctx.stroke(); }
   const nl = hpP((x0 + x1) / 2, y0 + 2, z); ctx.strokeStyle = '#3a3c44'; ctx.lineWidth = 1 * sc; line2(ctx, nl.x, nl.y, bA.x + (bB.x - bA.x) * 0.3, bA.y); line2(ctx, nl.x, nl.y, bA.x + (bB.x - bA.x) * 0.7, bA.y); ctx.fillStyle = '#8a8c94'; ctx.beginPath(); ctx.arc(nl.x, nl.y, 1.8 * sc, 0, 7); ctx.fill();
@@ -274,7 +278,7 @@ SHOT.c03_s001 = (tl, sh, T) => {   // wide: daylight ward, the boy in bed under 
 };
 SHOT.c03_s002 = (tl, sh, T) => {   // medium: the doctor behind the foot of the bed with the chart; the back of Nana's head soft in the foreground
   const f = Math.round(tl * 30), lip = h3Lip('c03_s002', 'doctor', tl), up = ss(seg(tl, 0.35, 0.65));
-  camTo({ x: 1490 + tl * 4, y: 585, z: 2.05 });
+  camTo({ x: 1500 + tl * 4, y: 570, z: 2.3 });
   const D = h3Doc(T, { q: Object.assign({}, H3_DOCQ, { tilt: lerp(0.2, 0.05, up), hFy: -0.6 + 0.02 * Math.sin(tl * 3) }), faceFn: h3Face(up < 0.5 ? 'h3DocDown' : 'h3Doc', { v: h3Vis(lip, f), blink: h3Blink(tl, [1.9]) }) });
   const K = h3Kir(T, { yaw: 0.42 }), N = h3Nana(T, { back: true, tilt: 0.0 });
   N.blur = 7;
@@ -286,13 +290,13 @@ SHOT.c03_s002 = (tl, sh, T) => {   // medium: the doctor behind the foot of the 
 function h3CamOn(p, f, z, tx, ty, o = {}) { const ze = 1 + (z - 1) * f, cx = p.x - (tx - 960) / ze, cy = p.y - (ty - 540) / ze; camTo(Object.assign({ x: 960 + (cx - 960) / f, y: 540 + (cy - 540) / f, z }, o)); }
 SHOT.c03_s003 = (tl, sh, T) => {   // close, push in: the doctor taps the eye sketch on his clipboard (turned to Nana); chalk: the inflamed eye calms
   const f = Math.round(tl * 30), lip = h3Lip('c03_s003', 'doctor', tl), TAPS = [0.62, 0.92, 1.75];
-  const q = Object.assign({}, H3_DOCQ, { hBx: 0.2, hBy: -0.6, tilt: 0.14, lean: 0.07 });
+  const q = Object.assign({}, H3_DOCQ, { hBx: 0.17, hBy: -0.6, tilt: 0.14, lean: 0.07 });
   const D = h3Doc(T, { q, yaw: 0.35, faceFn: h3Face(tl < 0.45 || (tl > 0.55 && tl < 2.0) ? 'h3DocDown' : 'h3Doc', { v: h3Vis(lip, f), blink: h3Blink(tl, [2.15]) }) });
   // the pen hand: hovers over the sketch, taps the cornea three times (2-frame down, short hold, lift)
   let tap = 0; for (const t0 of TAPS) tap = Math.max(tap, ss(seg(tl, t0 - 0.07, t0)) * (1 - ss(seg(tl, t0 + 0.08, t0 + 0.2))));
   const E = h3ClipEye(D, true), ra = H3_CLIP.rot, corn = h3Rot(P(0.045 * 0.85, 0), ra), lift = 0.03 * (1 - tap) + 0.03 * (1 - ss(seg(tl, 0.25, 0.5)));
   const tip = P(E.x + corn.x, E.y + corn.y - lift);
-  D.pose.handF = P(tip.x - 0.045, tip.y + 0.15); D.pose.handFx = h3DocHands(D, { big: true, tip: P(tip.x, tip.y) });
+  D.pose.handF = P(tip.x - 0.08, tip.y + 0.12); D.pose.handFx = h3DocHands(D, { big: true, tip: P(tip.x, tip.y) });
   const hd = figWorld(D, P(0.02, -0.74)); h3CamOn(hd, D.par, 3.2 + tl * 0.09, 900, 520);
   if (reg('s003', [['doctor', D]], { noClash: true })) return;
   const K = h3Kir(T, { yaw: 0.42 }); hospLight(); hospBG(g, T); h3Calendar(g, T); h3Backrest(g, K); drawFigs(g, [K], T); h3Blanket(g, K, T); h3FootBoard(g); blurCopy(7);
@@ -322,6 +326,10 @@ SHOT.c03_s004 = (tl, sh, T) => {   // close: her small hands wring the handbag s
   const cut = W2S(figWorld(N, P(0, -0.375)), N.par).y; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.beginPath(); g.rect(0, cut, W, H - cut); g.clip(); drawFigs(g, [N], T); g.restore();
   hospFG(g, T); finish(tl, T);
 };
+// soft stripes of daylight through the blinds, slanting across the wall (screen space, for the close shots on the wall)
+function h3BlindLight(ctx, a = 1) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.filter = 'blur(18px)';
+  for (let k = 0; k < 7; k++) { const x = -300 + k * 150; ctx.fillStyle = `rgba(215,232,250,${0.09 * a})`; ctx.beginPath(); ctx.moveTo(x, 80); ctx.lineTo(x + 70, 80); ctx.lineTo(x + 640, 1000); ctx.lineTo(x + 570, 1000); ctx.closePath(); ctx.fill(); }
+  ctx.restore(); }
 // Kirito's head + the pillow in screen space (s006/s009): lying back, face turned up toward the wall at his side
 function h3KirScreen(t, hx, hy, S, o = {}) {
   const br = h3Br(t), q = Object.assign({}, H3_LIE, { lean: H3_LIE.lean + 0.02 * br, tilt: o.tilt ?? 0.3 });
@@ -329,29 +337,32 @@ function h3KirScreen(t, hx, hy, S, o = {}) {
   F.pal = H3_GOWN; F.screen = true; F.rot = -Math.PI / 2 + (o.rot ?? 0.25); F.px = 0; F.py = -0.46; F.noFoot = true; F.noBalance = true;
   const hc = h3W(F, rigHead(F.pose)); F.x += hx - hc.x; F.y += hy - hc.y; return F;
 }
-function h3PillowS(ctx, F, k = 1) {   // the pillow under his head, screen space
-  const hc = h3W(F, rigHead(F.pose)), R = 0.135 * F.s; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.save(); ctx.translate(hc.x - R * 0.9, hc.y + R * 0.55); ctx.rotate(-0.25);
-  const w = R * 3.0, h = R * 1.1; ctx.beginPath(); ctx.moveTo(-w, -h * 0.5); ctx.quadraticCurveTo(0, -h * 0.95, w, -h * 0.55); ctx.quadraticCurveTo(w * 1.1, 0, w, h * 0.6); ctx.quadraticCurveTo(0, h * 0.9, -w, h * 0.6); ctx.quadraticCurveTo(-w * 1.1, 0, -w, -h * 0.5); ctx.closePath();
-  ctx.fillStyle = grad(ctx, 0, -h, 0, h, [[0, '#ffffff'], [0.55, '#eef1f3'], [1, '#bdc6cc']]); ctx.fill(); wl(ctx, Math.max(2.5, R * 0.03), 'rgba(20,24,30,.85)'); ctx.stroke();
-  ctx.fillStyle = 'rgba(140,155,170,.35)'; ctx.beginPath(); ctx.ellipse(R * 0.9, -h * 0.1, R * 1.2, h * 0.35, 0, 0, 7); ctx.fill();
-  wl(ctx, Math.max(1.5, R * 0.015), 'rgba(120,135,150,.45)'); for (const s2 of [-0.6, 0.3]) { ctx.beginPath(); ctx.moveTo(s2 * w, -h * 0.5); ctx.quadraticCurveTo(s2 * w + R * 0.3, 0, s2 * w, h * 0.5); ctx.stroke(); }
-  ctx.restore();
+function h3PillowS(ctx, F, k = 1) {   // the pillow under his head, screen space: puffy, pinched corners, a dent where the head lies
+  const hc = h3W(F, rigHead(F.pose)), R = 0.135 * F.s, a = -0.22, c = P(hc.x - R * 0.35, hc.y + R * 0.62), w = R * 2.3, h = R * 0.95, M = (x, y) => P(c.x + x * Math.cos(a) - y * Math.sin(a), c.y + x * Math.sin(a) + y * Math.cos(a));
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.save(); ctx.filter = `blur(${Math.max(2, R * 0.08)}px)`; h3PillowPath(ctx, (x, y) => M(x + R * 0.1, y + R * 0.25), w, h); ctx.fillStyle = 'rgba(40,50,60,.25)'; ctx.fill(); ctx.restore();
+  h3PillowPath(ctx, M, w, h); ctx.fillStyle = grad(ctx, 0, M(0, -h).y, 0, M(0, h).y, [[0, '#ffffff'], [0.55, '#eef1f3'], [1, '#bfc8ce']]); ctx.fill(); wl(ctx, Math.max(2.5, R * 0.028), 'rgba(20,24,30,.85)'); ctx.stroke();
+  const d = M(R * 0.35, -h * 0.2); ctx.fillStyle = 'rgba(130,145,160,.35)'; ctx.beginPath(); ctx.ellipse(d.x, d.y, R * 1.3, h * 0.45, a, 0, 7); ctx.fill();
+  wl(ctx, Math.max(1.5, R * 0.014), 'rgba(120,135,150,.45)'); for (const s2 of [-0.75, -0.3, 0.8]) { const p1 = M(s2 * w, -h * 0.75), p2 = M(s2 * w + R * 0.25, 0), p3 = M(s2 * w - R * 0.05, h * 0.75); ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.quadraticCurveTo(p2.x, p2.y, p3.x, p3.y); ctx.stroke(); }
 }
-function h3BlanketS(ctx, F, t) {   // gown shoulder + the blanket edge over his chest, screen space (the body runs off the bottom right)
+function h3BlanketS(ctx, F, t) {   // the blanket over his shoulder and chest, screen space (the body runs off the bottom right); white sheet cuff
   const R = 0.135 * F.s, nk = h3W(F, P(F.pose.lean * 0.29, -0.75)), br = h3Br(t); ctx.setTransform(1, 0, 0, 1, 0, 0);
-  const x0 = nk.x + R * 0.55, y0 = nk.y - R * (0.85 + 0.04 * br);
-  ctx.beginPath(); ctx.moveTo(x0, H + 20); ctx.lineTo(x0 - R * 0.15, y0 + R * 0.5); ctx.quadraticCurveTo(x0 + R * 0.2, y0, x0 + R * 1.4, y0 - R * 0.05); ctx.quadraticCurveTo(x0 + R * 4, y0 + R * 0.1, W + 40, y0 + R * 0.6); ctx.lineTo(W + 40, H + 20); ctx.closePath();
-  ctx.fillStyle = grad(ctx, 0, y0, 0, y0 + R * 3, [[0, '#a8cbe2'], [1, '#7ea4c0']]); ctx.fill(); wl(ctx, Math.max(2.5, R * 0.03), 'rgba(20,30,40,.85)'); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(x0 - R * 0.15, y0 + R * 0.5); ctx.quadraticCurveTo(x0 + R * 0.2, y0, x0 + R * 1.4, y0 - R * 0.05); ctx.quadraticCurveTo(x0 + R * 4, y0 + R * 0.1, W + 40, y0 + R * 0.6); ctx.lineTo(W + 40, y0 + R * 0.95); ctx.quadraticCurveTo(x0 + R * 4, y0 + R * 0.45, x0 + R * 1.4, y0 + R * 0.3); ctx.quadraticCurveTo(x0 + R * 0.4, y0 + R * 0.35, x0 + R * 0.05, y0 + R * 0.75); ctx.closePath();
-  ctx.fillStyle = '#f3f5f5'; ctx.fill(); wl(ctx, Math.max(2, R * 0.025), 'rgba(20,24,30,.8)'); ctx.stroke();
-  wl(ctx, Math.max(2, R * 0.03), 'rgba(50,80,110,.3)'); for (let i = 0; i < 4; i++) { const x = x0 + R * (1.2 + i * 1.6); ctx.beginPath(); ctx.moveTo(x, y0 + R * 1.0); ctx.quadraticCurveTo(x + R * 0.4, y0 + R * 1.8, x + R * 0.2, H); ctx.stroke(); }
+  const x0 = nk.x + R * 0.35, y0 = nk.y - R * (0.55 + 0.05 * br), lw = Math.max(2.5, R * 0.028);
+  const top = [P(x0 - R * 0.2, y0 + R * 0.7), P(x0 + R * 0.25, y0 - R * 0.05), P(x0 + R * 1.3, y0 - R * 0.25), P(x0 + R * 2.6, y0 - R * (0.05 + 0.06 * br)), P(x0 + R * 4.2, y0 + R * 0.15), P(x0 + R * 6, y0 + R * 0.05), P(W + 60, y0 + R * 0.4)];
+  const curve = (pts, first) => pts.forEach((p, i) => { if (i === 0) { first ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y); return; } if (i === pts.length - 1) { ctx.lineTo(p.x, p.y); return; } const m = lerpP(p, pts[i + 1], 0.5); ctx.quadraticCurveTo(p.x, p.y, m.x, m.y); });
+  ctx.beginPath(); curve(top, true); ctx.lineTo(W + 60, H + 40); ctx.lineTo(x0 - R * 0.3, H + 40); ctx.closePath();
+  ctx.fillStyle = grad(ctx, 0, y0 - R * 0.3, 0, y0 + R * 2.5, [[0, '#acd0e6'], [1, '#7aa0bc']]); ctx.fill(); wl(ctx, lw, 'rgba(20,30,40,.85)'); ctx.stroke();
+  // the folded white sheet along the top edge
+  const low = top.map((p, i) => P(p.x + (i === 0 ? R * 0.05 : 0), p.y + R * (0.32 + 0.04 * Math.sin(i * 1.7))));
+  ctx.beginPath(); curve(top, true); curve(low.slice().reverse(), false); ctx.closePath(); ctx.fillStyle = grad(ctx, 0, y0 - R * 0.3, 0, y0 + R * 0.4, [[0, '#ffffff'], [1, '#dfe5e8']]); ctx.fill(); wl(ctx, lw * 0.8, 'rgba(20,24,30,.8)'); ctx.stroke();
+  wl(ctx, Math.max(2, R * 0.03), 'rgba(50,80,110,.28)'); for (let i = 0; i < 5; i++) { const x = x0 + R * (0.8 + i * 1.4); ctx.beginPath(); ctx.moveTo(x, y0 + R * 0.55); ctx.quadraticCurveTo(x + R * 0.5, y0 + R * 1.4, x + R * 0.3, H); ctx.stroke(); }
 }
 SHOT.c03_s006 = (tl, sh, T) => {   // over his bandaged profile to the wall calendar: ghost pages flip forward on "Five years"
   const cc = hpP((H3_CAL.x0 + H3_CAL.x1) / 2, (H3_CAL.y0 + H3_CAL.y1) / 2, HOSP.zW); // just for the shape of the call
   camTo({ x: 1745, y: 392, z: 1 }); { const f = hpS(HOSP.zW), p = P(960 + (1745 - 960) * f, HOSP.Ey + (392 - HOSP.Ey) * f); h3CamOn(p, f, 7.2 + tl * 0.06, 1250, 400); }
   const K = h3KirScreen(T, 470, 800, 980, { tilt: 0.42, yaw: 0.55, rot: 0.3, emo: 'h3bFlat' }); K.blur = 2.5;
   if (reg('s006', [['kirito', K]], { noClash: true, noBalance: true })) return;
-  hospLight(); hospBG(g, T); h3Calendar(g, T, { flip: seg(tl, 0.05, 0.95), ghostA: 1 - ss(seg(tl, 0.85, 1.05)) }); blurCopy(1.2);
+  hospLight(); hospBG(g, T); h3BlindLight(g); h3Calendar(g, T, { flip: seg(tl, 0.05, 0.95), ghostA: 1 - ss(seg(tl, 0.85, 1.05)) }); blurCopy(1.2);
   h3PillowS(g, K); drawFigs(g, [K], T); h3BlanketS(g, K, T);
   hospFG(g, T); finish(tl, T);
 };
@@ -361,7 +372,7 @@ SHOT.c03_s009 = (tl, sh, T) => {   // ECU: the bandages; the calendar a white bl
   const sw = ss(seg(tl, 0.95, 1.15)) * (1 - ss(seg(tl, 1.3, 1.45)));
   const K = h3KirScreen(T, 860, 600, 1900, { tilt: 0.36, yaw: 0.12, rot: 0.5, emo: 'h3bSad', swallow: sw > 0.05 ? sw : 0 }); K.blur = lerp(6, 0, fp);
   if (reg('s009', [['kirito', K]], { noClash: true, noBalance: true })) return;
-  hospLight(); hospBG(g, T); h3Calendar(g, T); blurCopy(lerp(0.6, 14, fp));
+  hospLight(); hospBG(g, T); h3BlindLight(g); h3Calendar(g, T); blurCopy(lerp(0.6, 14, fp));
   h3PillowS(g, K); drawFigs(g, [K], T); h3BlanketS(g, K, T);
   hospFG(g, T); finish(tl, T);
 };
@@ -371,7 +382,7 @@ SHOT.c03_s005 = (tl, sh, T) => {   // close: he turns his bandaged head toward t
   const K = h3Kir(T, { yaw: lerp(0.42, 0.3, turn), tilt: lerp(0, 0.36, turn) + 0.03 * Math.sin(tl * 1.3), emo, swallow: sw > 0.05 ? sw : 0 });
   const D = h3Doc(T, { at: { x: 1230, z: 430 }, q: Object.assign({}, H3_DOCQ, { tilt: 0.12 }), faceFn: h3Face('h3Doc', { v: h3Vis(lip, f), blink: h3Blink(tl, [1.6]) }) });   // stepped along the far side of the bed toward him
   D.blur = 6; D.behind = true;
-  const hd = h3W(K, rigHead(K.pose)); h3CamOn(hd, K.par, 2.7, 640, 600);
+  const hd = h3W(K, rigHead(K.pose)); h3CamOn(hd, K.par, 3.3 + tl * 0.03, 700, 560);
   if (reg('s005', [['kirito', K], ['doctor', D]], { noClash: true })) return;
   h3Room(T, { K, D }, { farBlur: 5 });
   finish(tl, T);

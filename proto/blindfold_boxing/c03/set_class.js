@@ -152,8 +152,9 @@ function clsOutside(ctx, t, R, S) {   // through the window wall: the outside pl
 }
 function clsShafts(ctx, t, R) {   // sun shafts through the windows: soft quads from the window into the room, dust in them
   homeRRot(ctx); ctx.save(); ctx.globalCompositeOperation = 'lighter'; const D = [-1, 0.5, 0.18];
-  for (const [a, b, c, d] of clsWinRects) { const L = 1700, pts = [[2150, c, a], [2150, c, b], [2150 + D[0] * L, d + D[1] * L * 0.2, b + D[2] * L], [2150 + D[0] * L, d + D[1] * L * 0.2, a + D[2] * L]].map(q => homeRScr(R, ...q));
-    const g2 = ctx.createLinearGradient(pts[0].x, 0, pts[3].x, 0); g2.addColorStop(0, 'rgba(255,240,200,.10)'); g2.addColorStop(1, 'rgba(255,240,200,0)'); ctx.fillStyle = g2; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.closePath(); ctx.fill(); }
+  const hit = (y, z) => { const L = (900 - y) / D[1]; return [2150 + D[0] * L, 900, z + D[2] * L]; };
+  for (const [a, b, c, d] of clsWinRects) { const pts = [[2150, c, a], [2150, c, b], hit(c, b), hit(c, a)].map(q => homeRScr(R, ...q));
+    const g2 = ctx.createLinearGradient(pts[0].x, pts[0].y, pts[3].x, pts[3].y); g2.addColorStop(0, 'rgba(255,240,200,.13)'); g2.addColorStop(1, 'rgba(255,240,200,.02)'); ctx.fillStyle = g2; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.closePath(); ctx.filter = 'blur(6px)'; ctx.fill(); ctx.filter = 'none'; }
   const r = rng(97); for (let i = 0; i < 90; i++) { const v = (r() + t * (0.006 + r() * 0.01)) % 1, z = 30 + r() * 600, x = 2100 - v * 1300, y = 320 + v * 500 + Math.sin(t * 0.7 + i) * 10, p = homeRScr(R, x, y, z);
     ctx.fillStyle = `rgba(255,240,210,${0.25 + r() * 0.4})`; ctx.beginPath(); ctx.arc(p.x, p.y, (0.8 + r() * 1.4) * p.k, 0, 7); ctx.fill(); }
   ctx.restore();
@@ -219,7 +220,8 @@ function clsChair(ctx, t, x, z, o = {}) {   // shell chair; the back is on the +
   const yS = 800 - lift * 0.5;
   for (const [a, b] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) { const xx = x + a * 36, zz = z + b * 34, top = yS + 6, bot = 900 - (a < 0 ? lift : 0); homeRBox(ctx, R, S, [xx - 3, xx + 3, top, bot, zz - 3, zz + 3], metal, id + 'cl', { lw: 0.8, edge: false }); }
   homeRBox(ctx, R, S, [x - 44, x + 44, yS - 2, yS + 8, z - 40, z + 40], { f: C[0], t: C[1], s: C[2] }, id + 'cs' + (o.col ?? 0), { lw: 1.2 });
-  homeRBox(ctx, R, S, [x + 38, x + 48, yS - 150, yS - 10, z - 40, z + 40], { f: C[0], t: C[1], s: C[2] }, id + 'cb' + (o.col ?? 0), { lw: 1.2 });
+  homeRBox(ctx, R, S, [x + 38, x + 48, yS - 150, yS - 60, z - 36, z + 36], { f: C[0], t: C[1], s: C[2] }, id + 'cb' + (o.col ?? 0), { lw: 1.2 });
+  for (const zz of [z - 26, z + 26]) homeRBox(ctx, R, S, [x + 40, x + 46, yS - 60, yS, zz - 3, zz + 3], metal, id + 'cbp', { lw: 0.8, edge: false });
   for (const zz of [z - 30, z + 30]) homeRBox(ctx, R, S, [x + 40, x + 46, yS - 20, yS + 2, zz - 3, zz + 3], metal, id + 'cbr', { lw: 0.8, edge: false });
   if (o.bag) { const p = homeRScr(R, x + 52, yS - 110, z), k = p.k; homeRRot(ctx); ctx.fillStyle = o.bag; ctx.beginPath(); ctx.roundRect(p.x - 4 * k, p.y, 34 * k, 90 * k, 10 * k); ctx.fill(); ctx.strokeStyle = HOME_LINE; ctx.lineWidth = 1.6 * k; ctx.stroke(); }
 }

@@ -249,7 +249,7 @@ function g3TopRainLight(x, t) {
 }
 
 // ---------------------------------------------------------------- shared positions (world): the talk happens by the ring's front-left corner
-const G3_FA = [1430, -235], G3_NA = [1240, -300];   // the landlord in front of the apron, the dusty photo behind him; Nana nearer the camera, by the corner post
+const G3_FA = [1430, -235], G3_NA = [1240, -210];   // the landlord in front of the apron, the dusty photo behind him; Nana nearer the camera, by the corner post
 const G3_DOOR_FA = [-525, 712], G3_DOOR_NA = [-40, 230];
 // a one-point camera: put design point (dx, dy) at parallax f on screen point (sx, sy), at zoom z
 function g3Aim(dx, dy, f, sx, sy, z) { const k = 1 + (z - 1) * f, cx = dx - (sx - 960) / k, cy = dy - (sy - 540) / k; return { x: 960 + (cx - 960) / f, y: 540 + (cy - 540) / f, z }; }
@@ -401,7 +401,7 @@ function g3Grip(ctx, x, y, s, k, dir = -1) {   // her hand over a rope seen from
 }
 SHOT.c03_s017 = (tl, sh, T) => {
   const mood = 'g3rain'; g3Light(mood); const v = g3Lip('c03_s017', 'nana', tl), f = Math.round(tl * 30), grip = ss(seg(tl, 0.3, 0.55)), squeeze = ss(seg(tl, 1.85, 2.05)) * (1 - ss(seg(tl, 2.3, 2.6)));
-  const R = GYM_IN.ring, nx = 1240, nz = -195, look = tl > 2.35;
+  const R = GYM_IN.ring, nx = G3_NA[0], nz = G3_NA[1], look = tl > 2.35;
   const rp = gymInP(nx + 38, GYM_IN.FL - GYM_IN.RH - R.ropes[0] + 1, R.z0);   // the bottom rope just in front of her, at hip height
   const N = g3Nana(nx, nz, { hy: -0.445 + g3Breath(tl, 2), lean: 0.02, tilt: -0.04 - 0.02 * squeeze, hBx: 0.08, hBy: -0.41 },
     { yaw: 0.45, gaze: look ? [-0.1, -0.85] : [0.9, -0.55], armFOver: false, faceFn: g3Face(look ? 'g3SteelUp' : 'g3Steel', v, f, { grim: true, blink: g3Blink(tl, [1.5]) }) });
@@ -417,30 +417,44 @@ SHOT.c03_s017 = (tl, sh, T) => {
   finish(tl, T);
 };
 
-// ---------------------------------------------------------------- s026: after closing, dark. The door opens; the bandaged boy feels his way in; Nana turns the bulb off for him.
+// ---------------------------------------------------------------- s026: after closing. One lamp still burns by the door; the bandaged boy feels his way in; Nana, at the switch, turns it off for him and turns to him.
+Object.assign(GYMIN_MOOD, { g3one: Object.assign({}, GYMIN_MOOD.night, { bulbs: [1.35, 0, 0, 0, 0, 0], amb: [0.07, 0.06, 0.08] }) });
+Object.assign(GYMIN_MOOD.g3dark, { amb: [0.05, 0.075, 0.17], sun: { D: [-0.25, 0.5, -1], c: [0.45, 0.6, 1.0], I: 0.6 } });
+Object.assign(EMO_G, {
+  g3NanaSw:   { lid: [-0.35, -0.35], open: 0.95, pupil: 0.9, look: [0.6, -0.55], brow: { y: -0.05, inner: -0.004, outer: 0.002, arch: 0.004 }, mouth: 'line' },
+  g3NanaSoft: { lid: [-0.5, -0.5], open: 0.95, pupil: 1.05, look: [0.75, 0.05], brow: { y: -0.054, inner: -0.016, outer: 0.006, arch: 0.004 }, mouth: 'none' },   // soft, sad, a small welcome
+});
+function g3SoftSmile(base) { return (ctx, R, e, t) => { base(ctx, R, e, t); brush(ctx, 0.004 - 0.016, MY - 0.002, 0.004, MY + 0.007, 0.004 + 0.016, MY - 0.002, 0.006, 0.006); }; }
 SHOT.c03_s026 = (tl, sh, T) => {
-  const click = 2.62, off = tl >= click, mood = off ? 'g3dark' : 'night'; g3Light(mood);
+  const click = 2.62, off = tl >= click, mood = off ? 'g3dark' : 'g3one';
+  if (off) g3Light('g3dark'); else { gymInLight({ mood: 'night' }); Object.assign(LIT, { lamp: { x: -430, y: 430 }, rays: 0.7, key: [255, 175, 110], rim: [255, 205, 150], backL: [255, 140, 90], backR: [110, 150, 255], backK: 0.6, falloff: 1.0 }); }
   const door = ss(seg(tl, 0.15, 0.6));
-  // Kirito: out of the stairwell, through the door, a few short careful steps into the room; near hand out ahead, far hand trailing on the jamb / wall
+  // Kirito: out of the stairwell, through the door, a few short careful steps along the wall toward her; near hand out ahead
   const path = d => d < 110 ? { x: -525, z: 800 - d } : { x: -525 + (d - 110), z: 690 };
   const walkT = clamp(tl - 0.45, 0, 2.1), wu = walkT / 2.1, D = 245 * (wu - 0.15 * wu * wu) / 0.85, stop = tl > 2.55;
-  const K = sgStroll('kirito13', path, D, { step: 46, emo: 'g3BandFlat', yaw: 0.25, armFOver: true, armBOver: false,
+  const K = sgStroll('kirito13', path, D, { step: 46, emo: 'g3BandFlat', yaw: 0.3, armFOver: true, armBOver: false,
     q: { lean: 0.03, tilt: stop ? -0.06 * ss(seg(tl, 2.7, 3.1)) : 0.05, hFx: 0.2, hFy: -0.6, hBx: -0.02, hBy: -0.52 },
-    pose: { faceFn: g3Face(tl > 2.9 ? 'g3BandEase' : 'g3BandFlat', 0, 0, { noEyes: true }), headFx: g3BandFx } });
+    pose: { faceFn: g3Face(tl > 3.3 ? 'g3BandEase' : 'g3BandFlat', 0, 0, { noEyes: true }), headFx: g3BandFx } });
   K.noBalance = true;
-  // Nana at the switch from behind: a small silhouette, her hand up at the plate; she flicks it, then turns her head to him
-  const reach = ss(seg(tl, 1.75, 2.3)) * (1 - ss(seg(tl, 3.1, 3.6))), flickD = tl > click - 0.05 && tl < click + 0.1 ? 0.035 : 0, N = g3Nana(-225, 705, { hy: -0.445 + g3Breath(tl, 3), lean: 0.03, hBx: lerp(0.08, 0.1, reach), hBy: lerp(-0.41, -0.84, reach) + flickD * reach, tilt: 0.02 + (tl > 3.1 ? -0.05 * ss(seg(tl, 3.1, 3.5)) : 0) },
-    { back: true, mir: true, yaw: 0, armBOver: true });
+  // Nana at the switch, three-quarter front, facing the door (left); lit by the last lamp; her near hand goes up to the plate, clicks, comes down; she turns to him
+  const nx = -195, nz = 700, reach = ss(seg(tl, 1.7, 2.3)) * (1 - ss(seg(tl, 2.9, 3.4))), turn = ss(seg(tl, 2.8, 3.3));
+  const soft = tl > 3.0, nf = g3Face(soft ? 'g3NanaSoft' : 'g3NanaSw', 0, 0, { blink: g3Blink(tl, [0.9, 3.05]) });
+  const N = g3Nana(nx, nz, { hy: -0.445 + g3Breath(tl, 3), lean: 0.03, tilt: 0.02 - 0.05 * turn, hBx: 0.08, hBy: -0.41 },
+    { mir: true, yaw: lerp(0.6, 0.4, turn), gaze: tl < 1.4 ? [0.5, 0.0] : turn > 0.5 ? [0.85, 0.05] : [0.55, -0.6], armFOver: true, faceFn: soft ? g3SoftSmile(nf) : nf });
+  const sp = gymInP(-262, 642 + 6, GYM_IN.zW), rest = P(0.02, -0.41), tgt = P((sp.x - N.x) / N.s * (N.mir ? -1 : 1) + 0.15, (sp.y - N.y) / N.s), flickD = tl > click - 0.06 && tl < click + 0.1 ? 0.03 : 0;
+  N.pose.handF = P(lerp(rest.x, tgt.x, reach), lerp(rest.y, tgt.y, reach) + flickD * reach);
   N.noBalance = true;
-  const u = eio(seg(tl, 0, 4.84)), cA = g3Aim(300, 600, 0.57, 960, 540, 1.35), cB = g3Aim(225, 640, 0.57, 960, 590, 2.3); camTo({ x: lerp(cA.x, cB.x, u), y: lerp(cA.y, cB.y, u), z: lerp(cA.z, cB.z, u) });
+  // camera: close on the two of them, a slow push in
+  const u = eio(seg(tl, 0, 4.84)), hd = g3HeadD(N), cA = g3Aim(hd.x, hd.y, N.par, 1330, 400, 4.6), cB = g3Aim(hd.x, hd.y, N.par, 1260, 420, 5.3);
+  camTo({ x: lerp(cA.x, cB.x, u), y: lerp(cA.y, cB.y, u), z: lerp(cA.z, cB.z, u) });
   if (reg('s026', [['kirito13', K], ['nana', N]])) return;
   gymInBG(g, T, { mood, door }); g3Rain(g, T, { night: true }); g3Switch(g, !off);
-  // inside the stairwell he is seen only through the doorway
   const D0 = GYM_IN.door, dA = gymInScr(D0.x0, D0.y0, GYM_IN.zW), dB = gymInScr(D0.x1, D0.y1, GYM_IN.zW);
-  g3Tint(K, off ? 'rgba(14,18,40,.38)' : 'rgba(20,12,30,.22)'); g3Tint(N, off ? 'rgba(10,14,34,.45)' : 'rgba(16,10,26,.3)');
+  if (off) { g3Tint(K, 'rgba(40,60,130,.3)'); g3Tint(N, 'rgba(40,60,130,.28)'); } else { g3Tint(K, 'rgba(40,20,10,.08)'); g3Tint(N, 'rgba(40,20,10,.06)'); }
   if (K.wz > GYM_IN.zW - 10) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.beginPath(); g.rect(dA.x, dA.y, dB.x - dA.x, dB.y - dA.y); g.clip(); drawFigs(g, [K], T, { rays: false }); g.restore(); drawFigs(g, [N], T); }
   else drawFigs(g, [K, N], T);
   gymInFG(g, T, { mood, fgProps: false });
-  if (tl > click && tl < click + 0.12) { g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(0,0,0,${0.25 * (1 - (tl - click) / 0.12)})`; g.fillRect(0, 0, W, H); }
+  if (off) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgba(70,95,170,1)'; g.globalAlpha = 0.35; g.fillRect(0, 0, W, H); g.restore(); }   // deep blue after the click
+  if (tl > click && tl < click + 0.12) { g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(0,0,0,${0.3 * (1 - (tl - click) / 0.12)})`; g.fillRect(0, 0, W, H); }
   finish(tl, T);
 };
