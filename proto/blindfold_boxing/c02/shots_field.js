@@ -427,11 +427,11 @@ SHOT.c02_s030 = (tl, sh, T) => {
   const Te = fFig('teacher', 1180, 915, { lean: 0.1, hFx: 0.02, hFy: -0.5, hBx: 0.1, hBy: -0.52, tilt: 0.3 + nod(tl) }, { mir: true, pose: { yaw: 0.5, faceFn: sfFace('fld_credulous', { blink: blinkOn(tl, [1.25]) }) } });
   const F1 = fFig('friend1', 1395, 890, { lean: 0.04, hFx: -0.04, hFy: -0.44, hBx: 0.06, hBy: -0.45, tilt: 0.04 + nod(tl) }, { mir: true, pose: { yaw: 0.35, faceFn: sfFace('fld_innocent', { blink: blinkOn(tl, [1.2]) }) } });
   const F2 = fFig('friend2', 1545, 880, { lean: 0.05, hFx: -0.06, hFy: -0.43, hBx: 0.06, hBy: -0.44, tilt: 0.04 + nod(tl) }, { mir: true, pose: { yaw: 0.35, faceFn: sfFace('fld_innocent') } });
-  const Fa = fFig('dex_father', 980, 850, { lean: 0.02, hFx: 0, hFy: 0, hBx: 0.05, hBy: -0.44 }, { phone: 'F', pose: { yaw: 0.2, faceFn: sfFace('fld_blank') } }); fatherTrousers(Fa);
+  const Fa = fFig('dex_father', 905, 850, { lean: 0.02, hFx: 0, hFy: 0, hBx: 0.05, hBy: -0.44 }, { phone: 'F', pose: { yaw: 0.2, faceFn: sfFace('fld_blank') } }); fatherTrousers(Fa);
   { const p = Fa.pose, hc = rigHead(p); p.handF = P(hc.x - 0.03, hc.y + 0.06); p.armFOver = true; } Fa.blur = 1.8;
   camTo({ x: 1150, y: 660, z: 1.45 + tl * 0.04 });
   if (reg('s030', [['dex', D], ['teacher', Te], ['friend1', F1], ['friend2', F2], ['dex_father', Fa]], { noClash: true })) return;
-  fieldShot(T, { dusk, dust: 0.15, floods: 1, sack: { x: 1290, y: 940 } });
+  fieldShot(T, { dusk, dust: 0.15, floods: 1, sack: { x: 1720, y: 965 } });
   drawFigs(g, [Fa, F2, F1, Te], T); drawFigs(g, [D], T);
   fieldFG(g, T, { dusk }); finish(tl, T);
 };
