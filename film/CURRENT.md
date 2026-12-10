@@ -21,15 +21,11 @@ This file is the only place that names the film being made now. `CLAUDE.md` and 
 | `film/blindfold_boxing/animatic/` | card animatics (not in git: rebuild with `tools/animatic.py`) | chunk 1 approved for pace |
 
 ## Next steps
-The script and voice half is finished. **Nothing of this film is drawn yet: the engine lacks its sets, characters and verbs. That is expected; building them is the next step.**
-1. Build what chunk 1 needs. `python3 skills/possiblo-script-style/scripts/shot_table.py lint film/blindfold_boxing/script.md film/blindfold_boxing/shots` lists every NEW item with the first shot that uses it (96 for the film). For chunk 1:
-   - sets: `arena_ring`, `arena_corner`, `arena_wide` (and a `doctor_office` insert);
-   - characters: `dex`, `nana`, `referee`, `crowd`;
-   - verbs on the Kirito rig: guard, slip, right hand, breathe in; fx: slow motion, freeze.
-   Match the approved 2.5D look: `kirito2d_hoodie.js`, `set_bluehour.js`, `docs/ANIMATION_STYLE.md`. Add each new item to `engine3/library.yml`.
-   This work can run in parallel sessions on branches `bx-sets`, `bx-cast`, `bx-moves`; a `lead` session merges them (see `docs/TEAM.md`).
-2. Render chunk 1 from `shots/c01.yml` with the voice from `lines/`, QA, mix at −14 LUFS, show the user a link (`tools/share.sh`).
-3. Then chunks 2–13 the same way; then assemble the film.
+The script and voice half is finished. Chunk 1 was built in `engine3` (`engine3/scenes/c01/`, 23 shots); the user rejected that look. **The film is now made on the `proto/boxing/` engine at the quality bar in `CLAUDE.md`.** The approved fight test is `proto/boxing/` (`look_test/59`).
+1. Rebuild chunk 1 on `proto/boxing/`: one page per chunk (`proto/<slug>/cNN/`), sets from the shot table at the realism of `arena2.js`, cast from `BIBLE.md` (Dex = `DEX_PAL`, others as palettes + accessories), timed to `lines/timing.json`, cut to `shots/c01.yml`. Motion QA clean, full-size frames checked, render in parallel parts (`nproc`), mix (voice, SFX, music, ducking, −14 LUFS), share a link (`tools/share.sh`), wait for the user's notes.
+2. Chunks 2–13 the same way, reusing every set, character and move already built (put shared code in `proto/lib/`).
+3. Assemble the film.
+The fact device is still open (`docs/FACT_DEVICE.md`): ask the user before the first fact shot.
 
 ## Past films
 | Title | Where | State |

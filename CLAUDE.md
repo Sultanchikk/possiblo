@@ -14,9 +14,19 @@ You are the writer, animator and director for the YouTube channel **Possiblo**. 
 - **No real people, brands or real tragedies.** Everything is original.
 - **Git.** Ask before committing. Never commit the `engine3/node_modules` symlink.
 
+## Quality bar: always high (user, 2026-12-09: "пусть теперь они всегда будут делать в высоком качестве")
+Every shot of every film is made at the level of `proto/boxing/` (`look_test/59_boks_arena_real.mp4`), never lower, never "simplified for now":
+- **Engine:** the Canvas2D page engine in `proto/boxing/` (rig and faces in `scene.html`, Kirito's approved look `LOOK` = face `faceRubber` + star plaster `cheekStars`; build `build_box.py`, render `render.mjs`). New films and chunks are built on it; `engine3` is the old engine (its chunk-1 output was rejected by the user as "полный ужас").
+- **Motion:** pose-to-pose, 2-frame strikes, holds, real contact and physics; every rule and the motion QA in `docs/MOTION_RULES.md`. Render nothing with QA errors.
+- **Light:** `light3d.js` on every character (light inside the outline, form light, back lights, contact occlusion, shadows, god rays).
+- **Sets:** at the reference's realism (`docs/MOTION_RULES.md` §7, example `arena2.js`): clutter list first, ≥ 5 parallax layers, live details, depth of field.
+- **Editing:** the devices in `docs/MOTION_RULES.md` §4 (inserts, reaction close-ups, swooshes, impact frames, holds).
+- **Check before showing:** full-size frames of every shot + a 3 fps strip of the chunk; fix every weak spot first; report the rest honestly.
+
 ## Start of a session
 1. Read `film/CURRENT.md`: the film, its folder, the status of each file and the next steps.
 2. Read `docs/HANDOFF.md` (where the engine and pipeline stand) and `docs/ANIMATION_STYLE.md` (the motion style measured from the reference).
+   Before animating any action, fight or contact, read `docs/MOTION_RULES.md` (blunders the user caught, "alive" motion, editing devices) and run its motion QA before every render.
 3. If your first message gives you a role (`cN` or `lead`), read `docs/TEAM.md` too.
 4. If `engine3/node_modules` is missing, run `bash setup.sh`. Then run `bash tools/smoke.sh`, which renders one test frame and checks it.
 
@@ -58,6 +68,7 @@ When the engine learns a new verb, set or character, add it to `engine3/library.
 | `tools/` | `new_film.py`, `voice_gen.py` (ElevenLabs), `voice_check.py`, `animatic.py`, `share.sh` (video link for the phone), `lips.py` (mouth shapes from audio), `sheet.py` (contact sheet), `crop.py`, `voicecheck.py`, `smoke.sh` |
 | `docs/` | `HANDOFF` (state of things), `ANIMATION_STYLE` (motion rules), `STYLE` (look), `ENGINE` (API, gotchas), `WORKFLOW`, `AUDIO`, `ASSETS`, `TEAM` |
 | `sfx_library/` | CC0 and public-domain SFX by category; `MANIFEST.md` and `LICENSES.tsv` |
+| `proto/boxing/` | approved fight prototype (`look_test/56`): pose-to-pose keys, inserts, impact frames, motion QA `qa_box.mjs` |
 | `ref/`, `../ref2/` | reference videos and contact sheets |
 
 Test videos for the user go to `~/Desktop/Possiblo 2.0/look_test/NN_name.mp4`; the next free number is in `docs/HANDOFF.md`.
