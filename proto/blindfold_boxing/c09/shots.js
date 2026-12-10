@@ -25,7 +25,7 @@ const DROP9 = { td: 0.25, rest: 1060 };
 SHOT.c09_s001a = (tl, sh, T) => {
   eve(1); gymLight(); cam5({ x: 960, y: 930, z: 1.45 });
   const c = coinAt(tl, DROP9.td, P(NX5 + 92, FLY - 150), P(DROP9.rest, FLY));
-  const N = nanaStandA(tl < DROP9.td ? NDROP : {}, { back: true }); N.blur = 0;
+  const N = nanaStandA(tl < DROP9.td ? NDROP : {}, { emo: 'nanaShut' }); N.blur = 1.2;
   const K = k17({ tilt: 0.05 }, {}); K.blur = 1.5;
   if (reg('s001a', [['kirito', K], ['nana', N]], { noFacing: true })) return;
   gymBG(g, T, { kit: false }); tint(K, EVE_K, 0.12); drawFigs(g, [K, N], T); camSet(g, 1); floorCoin(g, c.p, T, { spin: c.spin }); finish(tl, T);
@@ -37,12 +37,13 @@ SHOT.c09_s001b = (tl, sh, T) => {   // ECU tracking the coin: it rolls, wobbles 
   gymBG(g, T, { kit: false, dof: 22 }); camSet(g, 1); floorCoin(g, c.p, T, { spin: c.spin * (1 - seg(tl, 0.3, 0.6)), k: 1.2 });
   const s = W2S(P(c.p.x + OX, c.p.y + OY)); if (tl > 0.45) pulseRing(g, s.x, s.y - 10, tl - 0.45, 10, 200, '255,220,170', 1, 0.5, 0.3); finish(tl, T);
 };
-SHOT.c09_s001c = (tl, sh, T) => {   // from behind her shoulder: still, head tilted toward the wrong side (away from the coin)
+SHOT.c09_s001c = (tl, sh, T) => {   // over her shoulder (her back, big and soft in front): still, head tilted toward the wrong side; the coin lies sharp beyond
   eve(1); gymLight(); const tt = EASE.io(seg(tl, 0.05, 0.4));
-  const N = nanaStandA({ tilt: 0.06 - 0.1 * tt }, { back: true }); const hd = ear9(N); camTo({ x: hd.x + 160, y: hd.y + 140, z: 2.6 });
-  const K = k17({}, {}); K.blur = 5;
-  if (reg('s001c', [['nana', N]], { noFacing: true })) return;
-  gymBG(g, T, { kit: false, dof: 10 }); drawFigs(g, [K, N], T); camSet(g, 1); floorCoin(g, P(DROP9.rest, FLY), T, { flat: true }); finish(tl, T);
+  const K = k17({}, {}); K.blur = 3; camTo({ x: DROP9.rest + OX - 60, y: FLY + OY - 260, z: 1.6 });
+  if (reg('s001c', [['kirito', K]], { noFacing: true })) return;
+  gymBG(g, T, { kit: false, dof: 8 }); drawFigs(g, [K], T); camSet(g, 1); floorCoin(g, P(DROP9.rest, FLY), T, { flat: true, k: 1.3 });
+  const N = nanaF(0, 0, 1, { back: true, aid: false, q: { hx: 0, hy: -0.4, lean: 0.08, fFx: -0.08, fBx: 0.08, hFx: 0.02, hFy: -0.42, hBx: 0.06, hBy: -0.43, tilt: 0.06 - 0.12 * tt } }); N.pose.legs = false;
+  Object.assign(N, { x: 470, y: 1900, s: 1700 * 0.76, screen: true, blur: 7, lk: 0.45 }); drawFigs(g, [N], T, { rays: false }); finish(tl, T);
 };
 // ---------------------------------------------------------------- s002: knee height; Kirito sharp in front; Nana soft in profile behind: "Did it land?"
 SHOT.c09_s002 = (tl, sh, T) => {
@@ -143,7 +144,7 @@ function kirBench17(q = {}, o = {}) { const F = townFig('kirito13', 0, 0, 1, Obj
 SHOT.c09_s013 = (tl, sh, T) => {
   const [i, lt] = cutIdx(tl, [0, 1.88]);
   if (i === 0) { G4.mood = 'evening'; gymLight(); const p = spot(1070, 0, 762);
-    const N = nanaF(p.x, p.y, 400 * p.k, { back: true, aid: true, q: Object.assign({}, NSIT, { lean: 0.08, tilt: 0.06 }) }); N.par = p.par;
+    const N = nanaF(p.x, p.y, 400 * p.k, { aid: true, emo: 'nanaShut', mir: true, q: Object.assign({}, NSIT, { lean: 0.08, tilt: 0.06 }) }); N.par = p.par;
     camTo({ x: 1000, y: 520, z: 1.05 });
     if (reg('s013', [['nana', N]], { noBalance: true })) return;
     gymBG(g, T, { kit: false, gin: { ropesFG: false } }); drawFigs(g, [N], T); gymFore(g, T, {}); finish(lt, T, 0.45);
@@ -161,7 +162,7 @@ SHOT.c09_s013 = (tl, sh, T) => {
 SHOT.c09_s015 = (tl, sh, T) => {
   eve(1); gymLight(); lowCam(); const v = lipAt('c09_s015', 'kirito', tl), f = Math.round(tl * 30), pr = EASE.io(seg(tl, 0.05, 0.3)), bend = EASE.io(seg(tl, 0.8, 1.5));
   const K = k17(Object.assign(PT(pr, 0.3, -0.5), { tilt: 0.12 }), { handFx: pointFx(pr), faceFn: faceBand('bandFlat', v, f, true) }, KX5 - 60);
-  const N = nanaStandA(mixQ({}, NSQUAT, bend * 0.5), { back: true }); N.blur = 6;
+  const N = nanaStandA(mixQ({}, NSQUAT, bend * 0.5), { emo: 'nanaShut' }); N.blur = 6;
   const hd = figWorld(K, rigHead(K.pose)); camTo({ x: hd.x - 260, y: hd.y + 280, z: 1.75 });
   if (reg('s015', [['kirito', K], ['nana', N]], { noFacing: true })) return;
   gymBG(g, T, { kit: false, gin: { low: true }, dof: 8 }); drawFigs(g, [K], T); camSet(g, 1); floorCoin(g, P(DROP9.rest, FLY), T, { flat: true, k: 1.3 }); drawFigs(g, [N], T); finish(tl, T); GYM_IN.Ey = 540;
@@ -348,7 +349,7 @@ SHOT.c09_s034 = (tl, sh, T) => {
   camTo({ x: 1020, y: 520, z: 1.35 });
   if (reg('s034', [['kirito', K], ['doctor', D]], { noClash: true, noBalance: true })) return;
   hospBG(g, T); drawFigs(g, [K], T); g.setTransform(1, 0, 0, 1, 0, 0); hospBlanket(g, T, 900); drawFigs(g, [D], T);
-  const N = nanaF(0, 0, 1, { back: true, aid: false, q: Object.assign({}, NSIT, { lean: 0.05, tilt: 0.04 }) }); Object.assign(N, { x: 520, y: 1380, s: 900 * 0.76, screen: true, blur: 6, lk: 0.5 });
+  const N = nanaF(0, 0, 1, { back: true, aid: false, q: Object.assign({}, NSIT, { lean: 0.05, tilt: 0.04 }) }); N.pose.legs = false; Object.assign(N, { x: 520, y: 1380, s: 900 * 0.76, screen: true, blur: 6, lk: 0.5 });
   g.save(); g.filter = 'blur(6px)'; g.fillStyle = '#e07a2a'; g.fillRect(250, 1060, 560, 60); g.fillRect(260, 760, 60, 320); g.restore(); drawFigs(g, [N], T, { rays: false }); hospFG(g, T); finish(tl, T, 0.2);
 };
 // ---------------------------------------------------------------- s035: the gym's wall calendar flips its months, each crossed out except the last; Kirito skips out of focus behind
