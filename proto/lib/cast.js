@@ -94,17 +94,17 @@ function nanaUnder(ctx, R) {   // the bun at the back of the head + curls framin
 }
 function nanaHead(o = {}) {
   return (ctx, R, t, oo) => {
-    if (o.back) {   // seen from behind: the whole head is a soft grey perm, a darker nape, no face, no glasses
-      ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R * 1.0, 0, 7); ctx.clip();
-      ctx.fillStyle = grad(ctx, -R * 0.4, -R, R * 0.3, R, [[0, '#cfcad6'], [0.55, '#a29dac'], [1, '#56515f']]); ctx.fillRect(-R * 1.1, -R * 1.1, R * 2.2, R * 2.2);
-      const r = rng(23); ctx.lineCap = 'round';
-      for (let row = 0; row < 9; row++) { const yy = -R * 0.95 + row * R * 0.2;
-        for (let k = 0; k < 11; k++) { const xx = -R * 1.05 + k * R * 0.21 + (row % 2) * R * 0.1 + (r() - 0.5) * R * 0.05, cr = R * (0.075 + r() * 0.025), dk = yy > R * 0.5;
-          ctx.beginPath(); ctx.arc(xx, yy, cr, 3.3, 6.0); wl(ctx, R * 0.028, dk ? 'rgba(60,55,70,.4)' : 'rgba(110,104,122,.38)'); ctx.stroke();
-          ctx.beginPath(); ctx.arc(xx, yy, cr, 3.7, 4.9); wl(ctx, R * 0.018, dk ? 'rgba(160,150,170,.2)' : 'rgba(245,240,250,.32)'); ctx.stroke(); } }
-      ctx.fillStyle = grad(ctx, 0, R * 0.55, 0, R, [[0, 'rgba(40,36,48,0)'], [1, 'rgba(40,36,48,.7)']]); ctx.fillRect(-R * 1.1, R * 0.5, R * 2.2, R * 0.6);
-      ctx.restore();
-      ctx.beginPath(); ctx.arc(0, 0, R * 1.0, Math.PI * 1.1, Math.PI * 1.75); wl(ctx, R * 0.03, 'rgba(255,244,225,.6)'); ctx.stroke();
+    if (o.back) {   // seen from behind: a soft grey perm, a bumpy curl silhouette spilling past the skull and over the nape
+      const r = rng(23), bumps = []; for (let i = 0; i < 22; i++) { const a = i / 22 * Math.PI * 2 + 0.1; bumps.push([Math.cos(a) * R * 0.9, Math.sin(a) * R * 0.9 + (Math.sin(a) > 0.3 ? R * 0.08 : 0), R * (0.2 + r() * 0.05)]); }
+      const inner = []; for (let i = 0; i < 26; i++) { const a = r() * Math.PI * 2, rr = R * Math.sqrt(r()) * 0.72; inner.push([Math.cos(a) * rr, Math.sin(a) * rr, R * (0.17 + r() * 0.06)]); }
+      ctx.fillStyle = C.line; for (const [x, y, q] of bumps) { ctx.beginPath(); ctx.arc(x, y, q + R * 0.05, 0, 7); ctx.fill(); } ctx.beginPath(); ctx.arc(0, 0, R * 0.95, 0, 7); ctx.fill();
+      const base = grad(ctx, -R * 0.5, -R, R * 0.4, R * 1.1, [[0, '#c9c4d0'], [0.6, '#9a95a4'], [1, '#625d6c']]);
+      ctx.fillStyle = base; for (const [x, y, q] of bumps) { ctx.beginPath(); ctx.arc(x, y, q, 0, 7); ctx.fill(); } ctx.beginPath(); ctx.arc(0, 0, R * 0.95, 0, 7); ctx.fill();
+      // each curl: soft shadow under, light cap on top (light from above-left)
+      for (const [x, y, q] of [...bumps, ...inner]) { const lit = 1 - (y / R + 1) / 2.4;
+        ctx.beginPath(); ctx.arc(x + q * 0.12, y + q * 0.18, q * 0.95, 0.2, Math.PI - 0.2); wl(ctx, R * 0.035, `rgba(60,54,72,${0.22 + 0.2 * (1 - lit)})`); ctx.stroke();
+        ctx.beginPath(); ctx.arc(x - q * 0.1, y - q * 0.12, q * 0.6, 3.5, 5.3); wl(ctx, R * 0.03, `rgba(250,246,252,${0.15 + 0.35 * lit})`); ctx.stroke(); }
+      ctx.beginPath(); ctx.arc(0, 0, R * 1.05, Math.PI * 1.1, Math.PI * 1.7); wl(ctx, R * 0.03, 'rgba(255,244,225,.45)'); ctx.stroke();
     } else if (o.only !== 'aid') {
     // perm: a cap of grey curls over the top and back of the head
     ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R * 1.0, 0, 7); ctx.clip();
