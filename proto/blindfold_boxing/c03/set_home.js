@@ -524,7 +524,7 @@ function homeQuilt(ctx, t, o = {}) {
   ctx.strokeStyle = 'rgba(0,0,20,.4)'; ctx.lineWidth = 3 * homeRScr(R, 1000, top, zf).k; for (let i = 0; i < 9; i++) { const xx = eX + 40 + i * (x1 - eX - 60) / 8, p = homeRScr(R, xx, mound(xx) + 4, zf), q = homeRScr(R, xx + 14, B.top + 48, zf - 4); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.quadraticCurveTo(p.x + 10, (p.y + q.y) / 2, q.x, q.y); ctx.stroke(); }
   ctx.restore();
   // the turned-down edge (a white sheet band) at eX: a lighter lip
-  { const a = homeRScr(R, eX, mound(eX), zf), b = homeRScr(R, eX + 6, B.top + 52, zf - 4), c = homeRScr(R, eX + 4, mound(eX) + 8, zb); const bb = homeRScr(R, eX + 3, mound(eX) + 26, zf - 2); homeRRot(ctx); wl(ctx, 9 * a.k * 2, HOME_LINE); ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(a.x, a.y); ctx.lineTo(bb.x, bb.y); ctx.stroke(); wl(ctx, 6 * a.k * 2, col([170, 176, 196], 0)); ctx.stroke(); }
+  { const a = homeRScr(R, eX, mound(eX), zf), b = homeRScr(R, eX + 6, B.top + 52, zf - 4), c = homeRScr(R, eX + 4, mound(eX) + 8, zb); const bb = homeRScr(R, eX + 3, mound(eX) + 26, zf - 2); homeRRot(ctx); ctx.save(); ctx.globalAlpha = 1 - homeSm(0.3, 0.9, hd); wl(ctx, 9 * a.k * 2, HOME_LINE); ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(a.x, a.y); ctx.lineTo(bb.x, bb.y); ctx.stroke(); wl(ctx, 6 * a.k * 2, col([170, 176, 196], 0)); ctx.stroke(); ctx.restore(); }
   // (the head under the quilt is part of mound(): one outline, no pasted shape)
 }
 

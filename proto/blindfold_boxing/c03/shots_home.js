@@ -224,12 +224,12 @@ SHOT.c03_s023 = (tl, sh, T) => {
   for (const k of kids) {
     const u = seg(tl, k.a, k.b), gt = hmGait(u, k.cx0 - 30, k.cx0 - 30 + k.dx, k.n, 11), cx = gt.hip + 30;
     const sd = k.sit ? hmSmooth(tl, k.sit[0], k.sit[1]) : 0, moving = u > 0 && u < 1, tilt = moving ? 0.06 * Math.sin(Math.PI * u) : 0;
-    const hx = lerp(gt.hip, cx, sd), hz = lerp(k.cz - 52, k.cz, sd), pw = clsPlace(hx, hz);
+    const hx = lerp(gt.hip, cx, sd), hz = lerp(k.cz + 50, k.cz, sd), pw = clsPlace(hx, hz);   // he walks just behind his chair (the chair is on the camera side)
     const F0 = townFig('passer:' + k.seed, pw.x, pw.y, SA * pw.k, {}, { kid: true }); F0.par = pw.par;
-    const rail = hmLocal(F0, clsPlace, cx - 43, k.cz - 30, 800 - tilt * 60 - 98), swing = moving ? Math.sin(u * Math.PI * k.n) * 0.05 : 0;
-    const stand = { hx: 0, hy: -0.435, lean: 0.03, ...hmFeet(F0, gt, clsPlace, k.cz - 52), hFx: 0.01 + swing, hFy: -0.43, hBx: rail.x, hBy: rail.y, tilt: 0.02 };
+    const rail = hmLocal(F0, clsPlace, cx - 43, k.cz + 30, 800 - tilt * 60 - 106), swing = moving ? Math.sin(u * Math.PI * k.n) * 0.05 : 0;
+    const stand = { hx: 0, hy: -0.435, lean: 0.03, ...hmFeet(F0, gt, clsPlace, k.cz + 50), hFx: rail.x, hFy: rail.y, hBx: -0.02 + swing, hBy: -0.43, tilt: 0.02 };
     const q = sd > 0 ? mixQ(stand, hmSitQ(F0, clsPlace, cx, k.cz, { lap: true, lean: 0.06, tilt: 0.05 }), sd) : stand;
-    const F = hmPal(townFig('passer:' + k.seed, pw.x, pw.y, SA * pw.k, q, { kid: true, yaw: 0.3, emo: k.seed === 37 ? 'hmSide' : 'hmAvert', armFOver: false, armBOver: false }), k.col);
+    const F = hmPal(townFig('passer:' + k.seed, pw.x, pw.y, SA * pw.k, q, { kid: true, yaw: 0.3, emo: k.seed === 37 ? 'hmSide' : 'hmAvert', armFOver: true, armBOver: false }), k.col);
     F.par = pw.par; F.wz = hz; F.noFoot = sd > 0.3; F.snap = sd > 0 && sd < 1; F.noBalance = sd > 0; hmReach(F);
     figs.push(F); chairs.push({ x: cx, z: k.cz, tilt, id: 'drag' + k.seed });
   }
@@ -299,6 +299,6 @@ SHOT.c03_s024 = (tl, sh, T) => {
   if (Te) items.push({ z: 599, fig: Te, T });
   kids.forEach(F => items.push({ z: F.wz - 1, fig: F, T }));
   hmClsDraw(items);
-  clsFG(g, T, {});
+  clsFG(g, T, { fg: !wide });   // the blurred near-desk corner would read as a glow on the floor in the wide
   finish(tl, T, { flash: false });
 };

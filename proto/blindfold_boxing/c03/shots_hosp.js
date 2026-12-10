@@ -206,7 +206,7 @@ function h3Bag(c, N, grip) { const a = figWorld(N, realHand(N.pose, 'handF')), b
 // the doctor: white coat, a clipboard in the far hand (in front of his chest), a pen in the near hand. Both are drawn with the
 // rig's hand hook, so the near arm (pen) is drawn over the clipboard. All in the figure's own units (x + = the way he faces).
 const H3_CLIP = { dx: 0.075, dy: -0.06, rot: -0.1 };
-function h3ClipC(D, big) { const h = realHand(D.pose, 'handB'); return big ? P(h.x + 0.015, h.y - 0.14) : P(h.x + H3_CLIP.dx, h.y + H3_CLIP.dy); }   // big: held by its bottom edge (the hand shows below the pen arm)
+function h3ClipC(D, big) { const h = realHand(D.pose, 'handB'); return big ? P(h.x + 0.112, h.y + 0.05) : P(h.x + H3_CLIP.dx, h.y + H3_CLIP.dy); }   // big: held up by its near edge, above where the pen arm crosses
 const h3Rot = (p, a) => P(p.x * Math.cos(a) - p.y * Math.sin(a), p.x * Math.sin(a) + p.y * Math.cos(a));
 function h3ClipEye(D, big) { const c = h3ClipC(D, big), e = h3Rot(P(0.02, 0.0), H3_CLIP.rot); return P(c.x + e.x, c.y + e.y); }   // the eye sketch centre (local)
 function h3DocHands(D, o = {}) { return (ctx, fc, fu, oo, back) => {
@@ -331,7 +331,7 @@ SHOT.c03_s002 = (tl, sh, T) => {   // medium: the doctor behind the foot of the 
 function h3CamOn(p, f, z, tx, ty, o = {}) { const ze = 1 + (z - 1) * f, cx = p.x - (tx - 960) / ze, cy = p.y - (ty - 540) / ze; camTo(Object.assign({ x: 960 + (cx - 960) / f, y: 540 + (cy - 540) / f, z }, o)); }
 SHOT.c03_s003 = (tl, sh, T) => {   // close, push in: the doctor taps the eye sketch on his clipboard (turned to Nana); chalk: the inflamed eye calms
   const f = Math.round(tl * 30), lip = h3Lip('c03_s003', 'doctor', tl), TAPS = [0.62, 0.92, 1.75];
-  const q = Object.assign({}, H3_DOCQ, { hBx: 0.17, hBy: -0.6, tilt: 0.14, lean: 0.07 });
+  const q = Object.assign({}, H3_DOCQ, { hBx: 0.14, hBy: -0.72, tilt: 0.14, lean: 0.07 });
   const D = h3Doc(T, { q, yaw: 0.35, faceFn: h3Face(tl < 0.45 || (tl > 0.55 && tl < 2.0) ? 'h3DocDown' : 'h3Doc', { v: h3Vis(lip, f), blink: h3Blink(tl, [2.15]) }) });
   // the pen hand: hovers over the sketch, taps the cornea three times (2-frame down, short hold, lift)
   let tap = 0; for (const t0 of TAPS) tap = Math.max(tap, ss(seg(tl, t0 - 0.07, t0)) * (1 - ss(seg(tl, t0 + 0.08, t0 + 0.2))));
