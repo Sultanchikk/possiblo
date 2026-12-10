@@ -81,7 +81,7 @@ function bandageFx(o = {}) { return (ctx, R, t, oo) => {
 }; }
 // ---- Kirito at 13: the approved hoodie rig at 0.84 of his 18-year-old size (as c01's ghost) ----
 const KIDS = 0.84;
-function kidPose(q, o = {}) { return toPose(q, Object.assign({ faceFn: faceBand('bandGrim'), yaw: 0.3, plaster: null, noContact: true, armFOver: true, armBOver: false, headFx: bandageFx({}) }, o)); }
+function kidPose(q, o = {}) { return toPose(q, Object.assign({ faceFn: faceBand('bandGrim'), yaw: 0.3, plaster: 'cheekStars', noContact: true, armFOver: true, armBOver: false, headFx: bandageFx({}) }, o)); }
 // sitting on a ledge: figure origin = the seat edge under the hips; feet hang (y > 0 = below the seat)
 const SITQ = { hx: 0.0, hy: -0.035, lean: 0.07, fFx: 0.2, fFy: 0.33, fBx: 0.24, fBy: 0.34, hFx: 0.2, hFy: -0.11, hBx: 0.25, hBy: -0.1, tilt: 0.04, dy: 0, angF: 0.25, angB: 0.3 };
 // Nana (0.76 of an adult): front (profile, soft only before c13) or back view. No hearing aid before c09, no wrist wrap before c10.
