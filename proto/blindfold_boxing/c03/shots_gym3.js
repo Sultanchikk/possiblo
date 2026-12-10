@@ -28,14 +28,14 @@ const g3Lip = (id, who, tl) => (LIPS[id]?.[who] || [])[Math.round(tl * 30)] || 0
 function g3Face(emo, v = 0, f = 0, o = {}) {
   return (ctx, R, e, t) => { const G0 = EMO_G[emo], G = o.blink ? Object.assign({}, G0, { shut: 1 }) : G0;
     EX.forEach((ex, i) => { const s = i ? 1 : -1; browV2(ctx, ex, s, G, RUBBER); if (!o.noEyes) eyeV2(ctx, ex, EY, s, G, RUBBER); });
-    const vis = g3Vis(v, f); if (vis) mouthTalk(ctx, vis, RUBBER); else mouthV2(ctx, G, RUBBER); };
+    const vis = o.grim ? (v > 0.5 ? 'O' : v > 0.2 ? ['U', 'O'][(f >> 1) % 2] : v > 0.08 ? 'M' : null) : g3Vis(v, f); if (vis) mouthTalk(ctx, vis, RUBBER); else mouthV2(ctx, G, RUBBER); };
 }
 Object.assign(EMO_G, {
   g3Steel:   { lid: [-0.42, -0.42], open: 0.95, pupil: 0.9, look: [0.5, -0.2], brow: { y: -0.046, inner: 0.008, outer: -0.002, arch: 0.0 }, mouth: 'line' },   // quiet steel: level lids, brows low and straight
   g3SteelUp: { lid: [-0.38, -0.38], open: 0.98, pupil: 0.9, look: [0.5, -0.45], brow: { y: -0.048, inner: 0.01, outer: -0.002, arch: 0.0 }, mouth: 'grim' },
-  g3Smug:    { lid: [-0.5, -0.5], open: 0.95, pupil: 0.9, look: [0.55, 0.35], brow: { y: -0.052, inner: -0.002, outer: 0.002, arch: 0.006, raiseR: 0.014 }, mouth: 'smirk' },   // smug politeness: soft lids, one brow up, a small closed smirk
+  g3Smug:    { lid: [-0.72, -0.72], open: 1.0, pupil: 0.9, look: [0.55, 0.35], brow: { y: -0.052, inner: -0.002, outer: 0.002, arch: 0.006, raiseR: 0.014 }, mouth: 'smirk' },   // smug politeness: soft lids, one brow up, a small closed smirk
   g3Polite:  { lid: [-0.55, -0.55], open: 0.9, pupil: 0.95, look: [0.55, 0.4], brow: { y: -0.056, inner: -0.004, outer: 0.002, arch: 0.008 }, mouth: 'smirk' },
-  g3Stung:   { lid: [-0.1, -0.35], open: 1.0, pupil: 0.8, look: [0.6, 0.35], brow: { y: -0.042, inner: 0.014, outer: -0.006, arch: 0.0 }, mouth: 'line' },   // the smirk drops: flat mouth, brows pinch
+  g3Stung:   { lid: [-0.1, -0.35], open: 1.0, pupil: 0.8, look: [0.6, 0.35], brow: { y: -0.042, inner: 0.014, outer: -0.006, arch: 0.0 }, mouth: 'grim' },   // the smirk drops: flat mouth, brows pinch
   g3Old:     { lid: [-0.65, -0.65], open: 0.9, pupil: 1, look: [0.6, 0.1], brow: { y: -0.054, inner: -0.006, outer: 0.004, arch: 0.006 }, mouth: 'line' },
   g3BandFlat: { shut: 1, brow: { y: -0.064, inner: 0.002, outer: 0, arch: 0.004 }, mouth: 'line' },
   g3BandEase: { shut: 1, brow: { y: -0.07, inner: -0.01, outer: 0.004, arch: 0.01 }, mouth: 'line' },
@@ -99,7 +99,7 @@ function g3Envelope(F, which, o = {}) { return c => { const h = figWorld(F, real
   c.beginPath(); c.ellipse(0.012 * s, -0.004 * s, 0.022 * s, 0.015 * s, -0.3, 0, 7); c.fillStyle = '#1d1b24'; c.fill(); wl(c, 0.006 * s, C.line); c.stroke();   // the thumb over the edge
   c.restore(); }; }
 // a light switch plate by the door (world, back wall) + the toggle (up = on)
-function g3Switch(ctx, on) { const p = gymInScr(-370, 642, GYM_IN.zW), k = p.k; gymInRot(ctx);
+function g3Switch(ctx, on) { const p = gymInScr(-262, 642, GYM_IN.zW), k = p.k; gymInRot(ctx);
   ctx.fillStyle = 'rgba(10,6,4,.35)'; ctx.fillRect(p.x - 12 * k, p.y - 18 * k, 26 * k, 38 * k);
   ctx.beginPath(); ctx.roundRect(p.x - 13 * k, p.y - 20 * k, 26 * k, 38 * k, 3 * k); ctx.fillStyle = '#d8d0bc'; ctx.fill(); ctx.strokeStyle = GL; ctx.lineWidth = 1.5 * k; ctx.stroke();
   ctx.fillStyle = '#efe8d6'; ctx.fillRect(p.x - 4 * k, p.y + (on ? -10 : 0) * k, 8 * k, 10 * k); ctx.strokeRect(p.x - 4 * k, p.y + (on ? -10 : 0) * k, 8 * k, 10 * k);
@@ -196,7 +196,6 @@ function g3Sheet(x, t, o = {}) {   // drawn in paper space: shadow, paper with t
     x.quadraticCurveTo(px + 60, y + 6, px + 120, y - 18); x.stroke(); }
   x.lineWidth = 1.5; x.strokeStyle = 'rgba(60,50,50,.6)'; line2(x, L, y + 14, L + 360, y + 14); g3Typed(x, 'Owner', L, y + 42, 20, 41, { col: '70,60,60' });
   // a paper-clip-free corner curl: a soft highlight + shadow on the lower right
-  x.fillStyle = grad(x, w / 2 - 120, h / 2 - 120, w / 2, h / 2, [[0, 'rgba(255,255,255,0)'], [0.7, 'rgba(255,255,255,.35)'], [1, 'rgba(120,100,70,.35)']]); x.fillRect(w / 2 - 120, h / 2 - 120, 120, 120);
   x.restore();
 }
 // his hand from the top of the frame: camel sleeve, white cuff, a black hand holding the phone; the corner taps the paper (paper space)
@@ -279,7 +278,7 @@ SHOT.c03_s010 = (tl, sh, T) => {
     { mir: true, yaw: 0.4, gaze: down ? [0.8, 0.55] : [0.8, -0.5], faceFn: g3Face('g3Steel', 0, 0, { blink: g3Blink(tl, [0.9, 2.7]) }) });
   const c0 = g3Frame2(Fa, N, P(700, 430), P(1330, 600)); camTo({ x: c0.x + tl * 3, y: c0.y, z: c0.z + tl * 0.015 });
   if (reg('s010', [['dex_father', Fa], ['nana', N]])) return;
-  gymInBG(g, T, { mood, door: 1 }); g3DoorDim(g); g3Rain(g, T); g3Switch(g, false);
+  gymInBG(g, T, { mood, door: 1 }); g3DoorDim(g); g3Rain(g, T);
   N.blur = 1.5; drawFigs(g, [Fa, N], T);
   gymInFG(g, T, { mood, fgProps: false });
   finish(tl, T);
@@ -293,7 +292,7 @@ SHOT.c03_s012 = (tl, sh, T) => {
     g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
     const land = 1 - EASE.out(clamp(tl / 0.28, 0, 1)), rot = -0.05 + land * 0.05;
     let cam;
-    const chx = 105, chy = 150;   // the middle of CITY CHAMPION on the sheet (paper space, before the sheet's small turn)
+    const chx = 124, chy = 100;   // the middle of CITY CHAMPION on the sheet (paper space, before the sheet's small turn)
     if (i === 0) cam = { x: lerp(20, 30, eio(lt / 1.2)), y: lerp(-60, -20, eio(lt / 1.2)), z: lerp(0.8, 0.86, eio(lt / 1.2)) };
     else { const u = EASE.out(clamp(lt / 0.45, 0, 1)); cam = { x: lerp(30, chx + 40, u), y: lerp(-20, chy - 40, u), z: lerp(0.86, 1.45, u) + lt * 0.025 }; }
     // canvas + light
@@ -306,9 +305,9 @@ SHOT.c03_s012 = (tl, sh, T) => {
     if (i === 1) {   // the ring circles CITY CHAMPION after the second tap; the phone corner taps it twice
       const cx = G3_SHEET.champX + G3_SHEET.champW / 2, cy = G3_SHEET.champY - 18;
       g3Ring(g, cx, cy, G3_SHEET.champW * 0.62, 56, ss(seg(lt, 0.82, 1.35)));
-      const inK = EASE.out(clamp((lt - 0.12) / 0.32, 0, 1)), hov = lt > 0.45 ? (1 - tapK) * 22 : 0, tip = P(cx + 120 + (1 - inK) * 500 + hov * 0.4, cy - 34 - (1 - inK) * 700 - hov);
+      const inK = EASE.out(clamp((lt - 0.12) / 0.32, 0, 1)), hov = lt > 0.45 ? (1 - tapK) * 22 : 0, tip = P(cx + 40 + (1 - inK) * 500 + hov * 0.4, cy - 6 - (1 - inK) * 700 - hov);
       if (lt > 0.12) g3PhoneHand(g, tip, -0.35, tapK);
-      for (const a of taps) { const d = lt - a; if (d >= 0 && d < 0.5) { const p = tip; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.restore(); pulseRingTop(g, p.x, p.y, d); } }
+      for (const a of taps) { const d = lt - a; if (d >= 0 && d < 0.5) { const p = tip; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.restore(); g3PulseTop(g, p.x, p.y, d); } }
     }
     finish(tl, T);
     return;
@@ -317,10 +316,10 @@ SHOT.c03_s012 = (tl, sh, T) => {
   const mood = 'g3rain'; g3Light(mood); const u = eio(seg(lt, 0.1, 2.9));
   camTo({ x: lerp(-40, 900, u), y: 470, z: 1.45 });
   const O = OLD.map((w, k) => k === 1 ? sgSkipStop(1, lt + 3, 3.9, { gazeStop: [0.6, -0.1], yawStop: 0.45 }) : sgSkip(w, OLD_POS[k][0], OLD_POS[k][1], lt + k * 0.7, { rate: [0.62, 0.55, 0.68, 0.5][k], ph: k * 1.9, emo: 'g3Old', yaw: 0.35, k }));
-  const FaP = gymInPlace(-150 + u * 900, -470, false), Fa = townFig('dex_father', FaP.x, FaP.y, SA * FaP.k, { hy: -0.462, lean: 0.03, fFx: -0.08, fBx: 0.08, hFx: -0.02, hFy: -0.44, hBx: 0.06, hBy: -0.45, tilt: 0.04 },
+  const FaP = gymInPlace(0, -470, false), Fa = townFig('dex_father', FaP.x, FaP.y, SA * FaP.k, { hy: -0.462, lean: 0.03, fFx: -0.08, fBx: 0.08, hFx: -0.02, hFy: -0.44, hBx: 0.06, hBy: -0.45, tilt: 0.04 },
     { yaw: 0, pose: { faceFn: () => {}, neckFx: undefined, headFx: g3HairBack, bodyFx: g3CoatBack } });
-  Fa.par = FaP.par; Fa.blur = 9; Fa.noFoot = true; Fa.pal = Object.assign({}, Fa.pal, { jean: '#5a5258', jeanSh: '#3a3438' });
-  const gh = ss(seg(lt, 1.6, 2.4)) * 0.32, GK = sgFig('kirito13', 1010, -235, { hy: -0.452, lean: 0.04, hFx: -0.03, hFy: -0.43, hBx: 0.06, hBy: -0.44, tilt: 0.08 }, { emo: 'g3BandFlat', yaw: 0.25, pose: { faceFn: g3Face('g3BandFlat', 0, 0, { noEyes: true }), headFx: g3BandFx } });
+  Fa.par = FaP.par; Fa.blur = 9; Fa.noFoot = true; g3PinHead(Fa, 150, 330); Fa.pal = Object.assign({}, Fa.pal, { jean: '#5a5258', jeanSh: '#3a3438' });
+  const gh = ss(seg(lt, 1.6, 2.4)) * 0.4, GK = sgFig('kirito13', 985, 230, { hy: -0.452, lean: 0.04, hFx: -0.03, hFy: -0.43, hBx: 0.06, hBy: -0.44, tilt: 0.08 }, { emo: 'g3BandFlat', yaw: 0.25, pose: { faceFn: g3Face('g3BandFlat', 0, 0, { noEyes: true }), headFx: g3BandFx } });
   GK.alpha = gh; GK.blur = 1.2; g3Tint(GK, 'rgba(150,180,255,.35)');
   if (reg('s014', O.map((F, k) => [OLD[k], F]))) return;
   gymInBG(g, T, { mood }); g3Rain(g, T);
@@ -331,7 +330,7 @@ SHOT.c03_s012 = (tl, sh, T) => {
   drawFigs(g, [Fa], T, { rays: false });
   finish(tl, T);
 };
-function pulseRingTop(x, px, py, d) { x.save(); x.lineWidth = 6 * (1 - d / 0.5); x.strokeStyle = `rgba(200,170,255,${0.8 * (1 - d / 0.5)})`; x.beginPath(); x.ellipse(px, py, 20 + d * 260, 12 + d * 150, 0, 0, 7); x.stroke(); x.restore(); }
+function g3PulseTop(x, px, py, d) { x.save(); x.lineWidth = 6 * (1 - d / 0.5); x.strokeStyle = `rgba(200,170,255,${0.8 * (1 - d / 0.5)})`; x.beginPath(); x.ellipse(px, py, 20 + d * 260, 12 + d * 150, 0, 0, 7); x.stroke(); x.restore(); }
 // the landlord seen from behind: slicked hair over the whole skull; the coat's back with its vent (no lapels, no buttons)
 function g3HairBack(ctx, R) { ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R * 1.0, 0, 7); ctx.clip(); ctx.fillStyle = grad(ctx, -R, -R, R, R, [[0, '#2a2018'], [1, '#0a0806']]); ctx.fillRect(-R, -R * 1.1, R * 2, R * 1.75);
   wl(ctx, 0.004, 'rgba(255,240,215,.3)'); for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(R * (0.8 - i * 0.05), -R * (0.8 - i * 0.12)); ctx.quadraticCurveTo(0, -R * (0.9 - i * 0.1), -R * 0.9, -R * (0.3 - i * 0.1)); ctx.stroke(); } ctx.restore(); }
@@ -346,78 +345,75 @@ function g3BroomOnPost(ctx) { const R = GYM_IN.ring, a = gymInP(R.x0 - 14, 575, 
 function g3TalkFigs(tl, o) {
   const fv = o.fv || 0, f = Math.round(tl * 30);
   const Fa = g3Father(G3_FA[0], G3_FA[1], Object.assign({ lean: 0.03 + g3Breath(tl), tilt: 0.06, hFx: 0.12, hFy: -0.6, hBx: 0.06, hBy: -0.45 }, o.fq || {}),
-    { mir: true, emo: 'g3Smug', yaw: 0.4, gaze: o.fgaze || [0.85, 0.42], phone: 'F', armFOver: true, pose: { faceFn: g3Face(o.femo || 'g3Smug', fv, f, { blink: g3Blink(tl, o.fblink || []) }) } });
+    { mir: true, yaw: 0.4, gaze: o.fgaze || [0.85, 0.42], phone: 'F', armFOver: true, pose: { faceFn: g3Face(o.femo || 'g3Smug', fv, f, { blink: g3Blink(tl, o.fblink || []) }) } });
   const N = g3Nana(G3_NA[0], G3_NA[1], Object.assign({ hy: -0.445 + g3Breath(tl, 1), tilt: -0.04 }, o.nq || {}),
-    { yaw: 0.4, gaze: o.ngaze || [0.85, -0.6], faceFn: g3Face(o.nemo || 'g3Steel', o.nv || 0, f, { blink: g3Blink(tl, o.nblink || []) }) });
+    { yaw: 0.4, gaze: o.ngaze || [0.85, -0.6], faceFn: g3Face(o.nemo || 'g3Steel', o.nv || 0, f, { grim: true, blink: g3Blink(tl, o.nblink || []) }) });
   return { Fa, N };
 }
 SHOT.c03_s015 = (tl, sh, T) => {   // "A champion that year, Nana. | Not a photograph. | I'm being generous."
   const mood = 'g3rain'; g3Light(mood); const v = g3Lip('c03_s015', 'dex', tl);
-  // gestures: small beats with the phone hand at the chest; on "photograph" a backhand flick of the phone over his shoulder at the frame; on "generous" a hand to the chest, a little bow
+  // gestures: small beats with the phone hand at the chest; on "photograph" a backhand flick of the phone out past his shoulder toward the frame behind him; on "generous" a hand to the chest, a little bow
   const K = [[0, { hFx: 0.12, hFy: -0.6, tilt: 0.06, lean: 0.03 }], [0.5, { hFx: 0.15, hFy: -0.62, tilt: 0.05, lean: 0.04 }], [1.0, { hFx: 0.11, hFy: -0.58, tilt: 0.07, lean: 0.03 }], [1.6, { hFx: 0.15, hFy: -0.63, tilt: 0.05, lean: 0.04 }],
-    [2.55, { hFx: 0.12, hFy: -0.6, tilt: 0.06, lean: 0.03 }], [2.78, { hFx: -0.16, hFy: -0.78, tilt: -0.02, lean: 0.0 }, 'out'], [3.6, { hFx: -0.15, hFy: -0.77, tilt: -0.02, lean: 0.0 }],
+    [2.55, { hFx: 0.12, hFy: -0.6, tilt: 0.06, lean: 0.03 }], [2.62, { hFx: 0.14, hFy: -0.64, tilt: 0.07, lean: 0.04 }], [2.7, { hFx: -0.4, hFy: -0.66, tilt: 0.0, lean: 0.0 }, 'out'], [3.55, { hFx: -0.39, hFy: -0.65, tilt: 0.0, lean: 0.0 }],
     [3.95, { hFx: 0.06, hFy: -0.52, tilt: 0.06, lean: 0.03 }], [4.3, { hFx: 0.04, hFy: -0.62, tilt: 0.12, lean: 0.07 }], [5.76, { hFx: 0.04, hFy: -0.62, tilt: 0.1, lean: 0.06 }]];
-  const q = keyed(tl, K), flick = tl > 2.7 && tl < 3.7;
-  const { Fa, N } = g3TalkFigs(tl, { fv: v, fq: q, femo: tl > 4.25 ? 'g3Polite' : 'g3Smug', fgaze: flick ? [0.3, 0.2] : [0.85, 0.42], fblink: [1.9, 4.0], nblink: [1.3, 3.3, 5.2] });
+  const q = keyed(tl, K), flick = tl > 2.64 && tl < 3.8;
+  const { Fa, N } = g3TalkFigs(tl, { fv: v, fq: q, femo: tl > 4.25 ? 'g3Polite' : 'g3Smug', fblink: [1.9, 4.0], nblink: [1.3, 3.3, 5.2] });
   if (flick) Fa.pose.armFOver = false;
-  const a = gymInP(1290, 560, -320), c0 = g3Aim(a.x, a.y, a.s, 900, 520, 1.55); camTo({ x: c0.x - tl * 3, y: c0.y, z: c0.z + tl * 0.012 });
+  const c0 = g3Frame2(N, Fa, P(400, 640), P(880, 390)); camTo({ x: c0.x - tl * 3, y: c0.y, z: c0.z + tl * 0.01 });
   if (reg('s015', [['dex_father', Fa], ['nana', N]])) return;
-  gymInBG(g, T, { mood }); g3Rain(g, T); g3PhotoGlint(g, T, flick ? ss(seg(tl, 2.8, 3.0)) * (1 - ss(seg(tl, 3.4, 3.8))) : 0.25);
+  gymInBG(g, T, { mood, ropesFG: false }); g3Rain(g, T); g3PhotoGlint(g, T, flick ? 0.25 + 0.75 * ss(seg(tl, 2.72, 2.9)) * (1 - ss(seg(tl, 3.4, 3.8))) : 0.25);
   N.blur = 4.5; drawFigs(g, [Fa, N], T);
-  gymInFG(g, T, { mood, fgProps: false });
-  if (tl > 2.72 && tl < 3.1) { const p = W2S(figWorld(Fa, realHand(Fa.pose, 'handF')), Fa.par); swoosh(g, arcPts(uu => W2S(figWorld(Fa, P(lerp(0.12, -0.16, uu), lerp(-0.6, -0.78, uu) - Math.sin(uu * Math.PI) * 0.05)), Fa.par), 0, 1, 6), tl - 2.78, '255,240,220', 0.3); }
+  gymInFG(g, T, { mood, fgProps: false, ropesFG: false });
+  if (tl > 2.64 && tl < 3.05) swoosh(g, arcPts(uu => W2S(figWorld(Fa, P(lerp(0.13, -0.4, uu), lerp(-0.62, -0.66, uu) - Math.sin(uu * Math.PI) * 0.06)), Fa.par), 0, 1, 6), tl - 2.7, '255,240,220', 0.3);
   finish(tl, T);
 };
 // a soft glint on the dusty frame's glass (back wall above the ring)
-function g3PhotoGlint(ctx, t, k) { if (k <= 0.01) return; const p = gymInScr(1710, 440, GYM_IN.zW); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'lighter'; ctx.filter = 'blur(2px)';
-  const g2 = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 70 * p.k); g2.addColorStop(0, `rgba(230,240,255,${0.5 * k})`); g2.addColorStop(1, 'rgba(230,240,255,0)'); ctx.fillStyle = g2; ctx.fillRect(p.x - 80 * p.k, p.y - 80 * p.k, 160 * p.k, 160 * p.k);
-  ctx.filter = 'none'; star4(ctx, p.x, p.y, 22 * p.k * k, `rgba(255,255,255,${0.8 * k})`); ctx.restore(); }
+function g3PhotoGlint(ctx, t, k) { if (k <= 0.01) return; const p = gymInScr(1712, 446, GYM_IN.zW); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'lighter'; ctx.filter = 'blur(2px)';
+  const g2 = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 60 * p.k); g2.addColorStop(0, `rgba(230,240,255,${0.45 * k})`); g2.addColorStop(1, 'rgba(230,240,255,0)'); ctx.fillStyle = g2; ctx.fillRect(p.x - 80 * p.k, p.y - 80 * p.k, 160 * p.k, 160 * p.k);
+  ctx.filter = 'none'; star4(ctx, p.x, p.y, 18 * p.k * k, `rgba(255,255,255,${0.8 * k})`); ctx.restore(); }
 SHOT.c03_s016 = (tl, sh, T) => {   // "You're being a landlord." Nana sharp against the rainy window; his smirk drops behind her
   const mood = 'g3rain'; g3Light(mood); const v = g3Lip('c03_s016', 'nana', tl), drop = tl > 1.2;
   const { Fa, N } = g3TalkFigs(tl + 6, { nv: v, nemo: tl > 1.0 ? 'g3SteelUp' : 'g3Steel', nq: { tilt: -0.04 - 0.04 * ss(seg(tl, 0.9, 1.2)) }, ngaze: [0.85, -0.65],
     femo: drop ? 'g3Stung' : 'g3Smug', fq: { hFx: 0.06, hFy: -0.52, tilt: drop ? 0.02 : 0.06, lean: drop ? 0.0 : 0.03 }, fblink: [1.32], nblink: [1.8] });
-  const a = gymInP(1240, 540, -380), c0 = g3Aim(a.x, a.y, a.s, 760, 560, 1.9); camTo({ x: c0.x + tl * 4, y: c0.y, z: c0.z + tl * 0.02 });
+  const c0 = g3Frame2(N, Fa, P(780, 640), P(1310, 380)); camTo({ x: c0.x + tl * 4, y: c0.y, z: c0.z + tl * 0.02 });
   if (reg('s016', [['dex_father', Fa], ['nana', N]])) return;
-  gymInBG(g, T, { mood }); g3Rain(g, T);
+  gymInBG(g, T, { mood, ropesFG: false }); g3Rain(g, T);
   Fa.blur = 3.5; drawFigs(g, [Fa, N], T);
-  gymInFG(g, T, { mood, fgProps: false });
+  gymInFG(g, T, { mood, fgProps: false, ropesFG: false });
   finish(tl, T);
 };
 
-// ---------------------------------------------------------------- s017: her hand closes on the bottom rope; "I know what a city title costs."
-function g3Grip(ctx, x, y, s, k, ang = 0) {   // Nana's hand on a rope, close: knit teal cuff, a small dark hand; k 0 = resting open on the rope .. 1 = fingers wrapped tight
-  ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-  const fing = c => { for (let i = 0; i < 4; i++) { const fx = -0.28 + i * 0.17, L = 0.42 - Math.abs(i - 1.3) * 0.06; c.save(); c.translate(fx, -0.05); c.rotate(lerp(-0.1, 0.45, k) + i * 0.04);
-      c.beginPath(); c.roundRect(-0.075, 0, 0.15, L * lerp(1, 0.78, k), 0.075); c.fill(); c.stroke(); c.restore(); } };
-  const palm = c => { c.beginPath(); c.ellipse(-0.02, -0.2, 0.36, 0.22, 0.0, 0, 7); c.fill(); c.stroke(); c.beginPath(); c.roundRect(0.22, -0.28, 0.3, 0.13, 0.065); c.fill(); c.stroke(); };
-  for (const [fill, lw] of [[C.line, 0.09], [null, 0]]) { ctx.fillStyle = fill || grad(ctx, 0, -0.4, 0, 0.4, [[0, '#3c3846'], [1, '#1d1b24']]); ctx.strokeStyle = fill ? C.line : 'rgba(0,0,0,0)'; ctx.lineWidth = lw || 0.001; palm(ctx); fing(ctx); }
-  // knuckle creases and the old veins on the back of the hand, a rim light from the window
-  ctx.strokeStyle = 'rgba(170,150,195,.45)'; ctx.lineWidth = 0.016; for (let i = 0; i < 4; i++) { const fx = -0.28 + i * 0.17; ctx.beginPath(); ctx.moveTo(fx - 0.05, -0.04); ctx.quadraticCurveTo(fx, -0.02, fx + 0.05, -0.04); ctx.stroke(); }
-  ctx.beginPath(); ctx.moveTo(-0.3, -0.3); ctx.quadraticCurveTo(-0.1, -0.24, 0.12, -0.3); ctx.moveTo(-0.22, -0.18); ctx.quadraticCurveTo(0.0, -0.14, 0.2, -0.2); ctx.lineWidth = 0.014; ctx.strokeStyle = 'rgba(150,135,175,.35)'; ctx.stroke();
-  ctx.beginPath(); ctx.ellipse(-0.02, -0.2, 0.36, 0.22, 0, Math.PI * 1.1, Math.PI * 1.75); ctx.lineWidth = 0.03; ctx.strokeStyle = 'rgba(200,215,255,.5)'; ctx.stroke();
-  // the cardigan cuff (teal knit) running up out of frame
-  ctx.beginPath(); ctx.moveTo(-0.42, -0.3); ctx.lineTo(-0.75, -1.6); ctx.lineTo(0.15, -1.6); ctx.lineTo(0.3, -0.36); ctx.quadraticCurveTo(-0.05, -0.46, -0.42, -0.3); ctx.closePath();
-  ctx.fillStyle = grad(ctx, -0.6, 0, 0.3, 0, [[0, '#1c5856'], [0.5, '#2f8a86'], [1, '#4bb3ac']]); ctx.fill(); ctx.lineWidth = 0.05; ctx.strokeStyle = C.line; ctx.stroke();
-  ctx.save(); ctx.clip(); ctx.strokeStyle = 'rgba(8,40,40,.45)'; ctx.lineWidth = 0.02; for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.moveTo(-0.5 + i * 0.1, -0.35); ctx.lineTo(-0.8 + i * 0.12, -1.6); ctx.stroke(); }
-  ctx.fillStyle = 'rgba(8,40,40,.35)'; ctx.fillRect(-0.8, -0.5, 1.2, 0.12); ctx.restore();
+// ---------------------------------------------------------------- s017: her hand closes on the bottom rope behind her; "I know what a city title costs."
+// she has stepped back against the ring's front ropes (facing him, right); her near hand reaches back to the bottom rope beside her hip
+function g3Grip(ctx, x, y, s, k, dir = -1) {   // her hand over a rope seen from the side, close: a small dark old hand; k 0 = resting open on top .. 1 = fingers wrapped round
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * dir, s); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  const shape = c => {
+    c.beginPath(); c.moveTo(-0.55, -0.3); c.quadraticCurveTo(-0.1, -0.42, 0.28, -0.3); c.quadraticCurveTo(0.42, -0.2, 0.36, -0.06); c.lineTo(-0.5, 0.0); c.closePath(); c.fill(); c.stroke();   // back of the hand on top of the rope
+    for (let i = 0; i < 4; i++) { const fx = 0.3 - i * 0.2, a = lerp(0.15, 1.35, k); c.save(); c.translate(fx, -0.12); c.rotate(a + i * 0.05);   // fingers curl over the far side and down
+      c.beginPath(); c.roundRect(-0.07, -0.07, 0.34 - i * 0.02, 0.14, 0.07); c.fill(); c.stroke(); c.restore(); }
+    c.save(); c.translate(-0.42, -0.08); c.rotate(lerp(0.3, 0.9, k)); c.beginPath(); c.roundRect(-0.06, -0.06, 0.3, 0.12, 0.06); c.fill(); c.stroke(); c.restore(); };   // thumb under, toward us
+  ctx.fillStyle = C.line; ctx.strokeStyle = C.line; ctx.lineWidth = 0.08; shape(ctx);
+  ctx.fillStyle = grad(ctx, 0, -0.45, 0, 0.3, [[0, '#34303e'], [1, '#18161e']]); ctx.strokeStyle = 'rgba(0,0,0,0)'; ctx.lineWidth = 0.001; shape(ctx);
+  ctx.strokeStyle = 'rgba(170,150,195,.5)'; ctx.lineWidth = 0.018; for (let i = 0; i < 4; i++) { const fx = 0.3 - i * 0.2; ctx.beginPath(); ctx.arc(fx, -0.12, 0.05, Math.PI * 1.1, Math.PI * 1.7); ctx.stroke(); }   // knuckles
+  ctx.beginPath(); ctx.moveTo(-0.45, -0.24); ctx.quadraticCurveTo(-0.15, -0.3, 0.15, -0.26); ctx.lineWidth = 0.014; ctx.strokeStyle = 'rgba(150,135,175,.4)'; ctx.stroke();   // an old vein
+  ctx.beginPath(); ctx.moveTo(-0.5, -0.31); ctx.quadraticCurveTo(-0.1, -0.43, 0.26, -0.31); ctx.lineWidth = 0.03; ctx.strokeStyle = 'rgba(205,220,255,.55)'; ctx.stroke();   // window rim on top
   ctx.restore();
 }
 SHOT.c03_s017 = (tl, sh, T) => {
-  const mood = 'g3rain'; g3Light(mood); const v = g3Lip('c03_s017', 'nana', tl), f = Math.round(tl * 30), grip = ss(seg(tl, 0.35, 0.6)) * (1 + 0.1 * ss(seg(tl, 1.85, 2.05)));
-  const R = GYM_IN.ring, nx = 1215, nz = -215, look = tl > 2.4;
-  // her hand: rests on the bottom rope beside her hip, then closes; she faces the landlord (right), chin level
-  const p = gymInPlace(nx, nz, false), rp = gymInP(nx + 50, GYM_IN.FL - GYM_IN.RH - R.ropes[0] + 2, R.z0);
-  const N = g3Nana(nx, nz, { hy: -0.445 + g3Breath(tl, 2), tilt: -0.03, hFx: -0.02, hFy: -0.42, hBx: 0.1, hBy: -0.5 },
-    { yaw: 0.45, gaze: look ? [-0.2, -0.7] : [0.9, -0.55], faceFn: g3Face(look ? 'g3SteelUp' : 'g3Steel', v, f, { blink: g3Blink(tl, [1.55]) }) });
-  { const hl = P((rp.x - N.x) / N.s, (rp.y - N.y) / N.s); N.pose.handB = hl; }   // the far hand lands on the rope's screen point
-  const a = gymInP(nx + 10, 700, nz), c0 = g3Aim(a.x, a.y, a.s, 820, 520, 3.4); camTo({ x: c0.x + tl * 2, y: c0.y + tl * 2, z: c0.z + tl * 0.03 });
+  const mood = 'g3rain'; g3Light(mood); const v = g3Lip('c03_s017', 'nana', tl), f = Math.round(tl * 30), grip = ss(seg(tl, 0.3, 0.55)), squeeze = ss(seg(tl, 1.85, 2.05)) * (1 - ss(seg(tl, 2.3, 2.6)));
+  const R = GYM_IN.ring, nx = 1240, nz = -195, look = tl > 2.35;
+  const rp = gymInP(nx + 38, GYM_IN.FL - GYM_IN.RH - R.ropes[0] + 1, R.z0);   // the bottom rope just in front of her, at hip height
+  const N = g3Nana(nx, nz, { hy: -0.445 + g3Breath(tl, 2), lean: 0.02, tilt: -0.04 - 0.02 * squeeze, hBx: 0.08, hBy: -0.41 },
+    { yaw: 0.45, gaze: look ? [-0.1, -0.85] : [0.9, -0.55], armFOver: false, faceFn: g3Face(look ? 'g3SteelUp' : 'g3Steel', v, f, { grim: true, blink: g3Blink(tl, [1.5]) }) });
+  N.pose.handF = P((rp.x - N.x) / N.s * (N.mir ? -1 : 1), (rp.y - N.y) / N.s - 0.012 * grip);
+  const hd = g3HeadD(N), c0 = g3Aim(hd.x, hd.y, N.par, 1010, 360, 3.1); camTo({ x: c0.x + tl * 2, y: c0.y + tl * 1.5, z: c0.z + tl * 0.03 });
   if (reg('s017', [['nana', N]])) return;
-  gymInBG(g, T, { mood, dof: 12 }); g3Rain(g, T, { dof: 12 }); g3PhotoGlint(g, T, 0.35 + 0.25 * Math.sin(tl * 1.3) ** 2);
+  gymInBG(g, T, { mood, dof: 11, ropesFG: false }); g3Rain(g, T, { dof: 11 }); g3PhotoGlint(g, T, 0.35 + 0.3 * Math.sin(tl * 1.3) ** 2);
   drawFigs(g, [N], T);
-  gymInFG(g, T, { mood, fgProps: false });
-  // the close hand over the rope (screen): the rope runs under the palm, the fingers wrap over it
-  const hs = W2S(realHand(N.pose, 'handB').x !== undefined ? figWorld(N, realHand(N.pose, 'handB')) : rp, N.par);
-  g3Grip(g, hs.x + 6, hs.y - 4, 0.11 * N.s * (1 + (CAM.z - 1) * N.par), grip, -0.15);
+  gymInFG(g, T, { mood, fgProps: false, ropesFG: false });
+  // the close hand over the rope: the rope runs under the palm, the fingers wrap over it
+  const hs = W2S(figWorld(N, realHand(N.pose, 'handF')), N.par), hk = 0.12 * N.s * (1 + (CAM.z - 1) * N.par);
+  g3Grip(g, hs.x, hs.y + hk * 0.12, hk, grip * (0.85 + 0.15 * squeeze), -1);
   finish(tl, T);
 };
 
@@ -426,17 +422,17 @@ SHOT.c03_s026 = (tl, sh, T) => {
   const click = 2.62, off = tl >= click, mood = off ? 'g3dark' : 'night'; g3Light(mood);
   const door = ss(seg(tl, 0.15, 0.6));
   // Kirito: out of the stairwell, through the door, a few short careful steps into the room; near hand out ahead, far hand trailing on the jamb / wall
-  const path = d => d < 120 ? { x: -525, z: 800 - d } : { x: -525 + (d - 120) * 0.55, z: 680 - (d - 120) * 0.8 };
-  const walkT = clamp(tl - 0.45, 0, 2.1), D = 140 * walkT * (1 - 0.15 * walkT / 2.1), stop = tl > 2.55;
+  const path = d => d < 110 ? { x: -525, z: 800 - d } : { x: -525 + (d - 110), z: 690 };
+  const walkT = clamp(tl - 0.45, 0, 2.1), wu = walkT / 2.1, D = 245 * (wu - 0.15 * wu * wu) / 0.85, stop = tl > 2.55;
   const K = sgStroll('kirito13', path, D, { step: 46, emo: 'g3BandFlat', yaw: 0.25, armFOver: true, armBOver: false,
     q: { lean: 0.03, tilt: stop ? -0.06 * ss(seg(tl, 2.7, 3.1)) : 0.05, hFx: 0.2, hFy: -0.6, hBx: -0.02, hBy: -0.52 },
     pose: { faceFn: g3Face(tl > 2.9 ? 'g3BandEase' : 'g3BandFlat', 0, 0, { noEyes: true }), headFx: g3BandFx } });
   K.noBalance = true;
   // Nana at the switch from behind: a small silhouette, her hand up at the plate; she flicks it, then turns her head to him
-  const reach = ss(seg(tl, 1.9, 2.4)) * (1 - ss(seg(tl, 3.0, 3.5))), N = g3Nana(-300, 640, { hy: -0.445 + g3Breath(tl, 3), lean: 0.03, hBx: lerp(0.08, 0.16, reach), hBy: lerp(-0.41, -0.82, reach) - (tl > click - 0.04 && tl < click + 0.08 ? 0.03 : 0), tilt: 0.02 },
+  const reach = ss(seg(tl, 1.75, 2.3)) * (1 - ss(seg(tl, 3.1, 3.6))), flickD = tl > click - 0.05 && tl < click + 0.1 ? 0.035 : 0, N = g3Nana(-225, 705, { hy: -0.445 + g3Breath(tl, 3), lean: 0.03, hBx: lerp(0.08, 0.1, reach), hBy: lerp(-0.41, -0.84, reach) + flickD * reach, tilt: 0.02 + (tl > 3.1 ? -0.05 * ss(seg(tl, 3.1, 3.5)) : 0) },
     { back: true, mir: true, yaw: 0, armBOver: true });
   N.noBalance = true;
-  const u = eio(seg(tl, 0, 4.84)); camTo({ x: lerp(250, 60, u), y: lerp(560, 600, u), z: lerp(1.25, 1.55, u) });
+  const u = eio(seg(tl, 0, 4.84)), cA = g3Aim(300, 600, 0.57, 960, 540, 1.35), cB = g3Aim(225, 640, 0.57, 960, 590, 2.3); camTo({ x: lerp(cA.x, cB.x, u), y: lerp(cA.y, cB.y, u), z: lerp(cA.z, cB.z, u) });
   if (reg('s026', [['kirito13', K], ['nana', N]])) return;
   gymInBG(g, T, { mood, door }); g3Rain(g, T, { night: true }); g3Switch(g, !off);
   // inside the stairwell he is seen only through the doorway

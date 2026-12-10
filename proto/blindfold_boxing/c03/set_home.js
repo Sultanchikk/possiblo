@@ -137,14 +137,14 @@ function homeRSurf(ctx, R, S, o = {}) {
     const toS = p => { let a = sF, b = sN; for (let k = 0; k < 40; k++) { const m = (a + b) / 2; ((scr(sZ(m)) - p) * dir < 0) ? (a = m) : (b = m); } return (a + b) / 2; };
     let s0 = sF, s1 = sN; const e0 = dir > 0 ? -2 : lim + 2, e1 = dir > 0 ? lim + 2 : -2;
     if ((pF - e0) * dir < 0) s0 = toS(e0); if ((pN - e1) * dir > 0) s1 = toS(e1); if (s1 <= s0) return;
-    const span = Math.abs(scr(sZ(s1)) - scr(sZ(s0))), n = Math.min(900, Math.max(3, Math.ceil(span / 1.6)));
+    const span = Math.abs(scr(sZ(s1)) - scr(sZ(s0))), n = Math.min(900, Math.max(3, Math.ceil(span / 1.6))), ov = o.mode === 'lighter' ? 0 : 0.7;
     for (let i = 0; i < n; i++) {
       const za = sZ(s0 + (s1 - s0) * i / n), zb = sZ(s0 + (s1 - s0) * (i + 1) / n), zm = sZ(s0 + (s1 - s0) * (i + 0.5) / n);
       if (H_) { const A = homeRScr(R, S.u0, S.c, za), Bq = homeRScr(R, S.u0, S.c, zb), Mm = homeRScr(R, S.u0, S.c, zm);
-        const y0 = Math.min(A.y, Bq.y), hh = Math.abs(Bq.y - A.y) + 0.7, v0 = (Math.min(za, zb) - S.v0) * S.k, vh = Math.max(0.5, Math.abs(za - zb) * S.k);
+        const y0 = Math.min(A.y, Bq.y), hh = Math.abs(Bq.y - A.y) + ov, v0 = (Math.min(za, zb) - S.v0) * S.k, vh = Math.max(0.5, Math.abs(za - zb) * S.k);
         ctx.drawImage(S.img, 0, Math.max(0, v0), S.img.width, Math.min(vh, S.img.height - Math.max(0, v0)), Mm.x, y0, S.img.width / S.k * Mm.k, hh);
       } else { const A = homeRScr(R, S.c, S.v0, za), Bq = homeRScr(R, S.c, S.v0, zb), T = homeRScr(R, S.c, S.v0, zm), Bt = homeRScr(R, S.c, S.v1, zm);
-        const x0 = Math.min(A.x, Bq.x), ww = Math.abs(Bq.x - A.x) + 0.7, u0 = (Math.min(za, zb) - S.u0) * S.k, uw = Math.max(0.5, Math.abs(za - zb) * S.k);
+        const x0 = Math.min(A.x, Bq.x), ww = Math.abs(Bq.x - A.x) + ov, u0 = (Math.min(za, zb) - S.u0) * S.k, uw = Math.max(0.5, Math.abs(za - zb) * S.k);
         ctx.drawImage(S.img, Math.max(0, u0), 0, Math.min(uw, S.img.width - Math.max(0, u0)), S.img.height, x0, T.y, ww, Bt.y - T.y); }
     }
   } finally { ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; }
@@ -222,15 +222,15 @@ const HOME_M = {
 };
 // ---- albedo painting (surface units) ----
 function homePaintFloor(x) {   // u = x, v = z: laminate boards running toward the window wall
-  x.fillStyle = '#8a6a4c'; x.fillRect(-100, -500, 2200, 1200);
+  x.fillStyle = '#8a6a4c'; x.fillRect(-100, -800, 2200, 1500);
   const r = rng(11);
-  for (let bx = -100; bx < 2100; bx += 64) { let z = -500 - r() * 300;
+  for (let bx = -100; bx < 2100; bx += 64) { let z = -800 - r() * 300;
     while (z < 700) { const L = 260 + r() * 360, tone = 0.82 + r() * 0.3;
       x.fillStyle = `rgb(${138 * tone | 0},${104 * tone | 0},${74 * tone | 0})`; x.fillRect(bx + 1, z + 1, 62, L - 2);
       x.strokeStyle = 'rgba(70,45,28,.18)'; x.lineWidth = 1.2; for (let k = 0; k < 4; k++) { const xx = bx + 8 + r() * 48; x.beginPath(); x.moveTo(xx, z + 6); x.bezierCurveTo(xx + 6, z + L * 0.3, xx - 6, z + L * 0.6, xx + 2, z + L - 6); x.stroke(); }
       x.fillStyle = 'rgba(40,24,14,.7)'; x.fillRect(bx, z, 64, 2.2);
       z += L; }
-    x.fillStyle = 'rgba(40,24,14,.55)'; x.fillRect(bx, -500, 2, 1200); }
+    x.fillStyle = 'rgba(40,24,14,.55)'; x.fillRect(bx, -800, 2, 1500); }
   // worn path door -> bed -> desk, scuffs, dust along the skirting
   x.save(); x.globalCompositeOperation = 'soft-light'; homeRad(x, 1200, 360, 520, [[0, 'rgba(255,230,190,.35)'], [1, 'rgba(255,230,190,0)']], 0.45); x.restore();
   for (let i = 0; i < 70; i++) { x.strokeStyle = `rgba(30,18,10,${0.08 + r() * 0.14})`; x.lineWidth = 1 + r() * 2; const sx = r() * 1900, sz = -380 + r() * 950; x.beginPath(); x.moveTo(sx, sz); x.lineTo(sx + 10 + r() * 30, sz + (r() - 0.5) * 8); x.stroke(); }
@@ -282,7 +282,7 @@ function homeWallCut(x) {   // after light: the window and door openings stay pa
 }
 function homePaintSide(x, right) {   // u = z, v = y
   x.fillStyle = '#3a6468'; x.fillRect(-420, -320, 1040, 1240);
-  for (let u = -420; u < 620; u += 46) { x.fillStyle = (u / 46) % 2 ? 'rgba(220,240,230,.08)' : 'rgba(0,30,40,.06)'; x.fillRect(u, -320, 23, 1240); }
+  for (let u = -420; u < 620; u += 46) { x.fillStyle = (u / 46) % 2 ? 'rgba(220,240,230,.035)' : 'rgba(0,30,40,.03)'; x.fillRect(u, -320, 23, 1240); }
   const r = rng(right ? 33 : 34); for (let i = 0; i < 160; i++) { x.fillStyle = r() < 0.5 ? 'rgba(10,20,25,.08)' : 'rgba(255,255,240,.05)'; x.fillRect(-400 + r() * 1000, -300 + r() * 1200, 10 + r() * 40, 2 + r() * 4); }
   x.fillStyle = '#d8d4c4'; x.fillRect(-420, 852, 1040, 48);
   if (!right) {   // world map and a shelf with comics + a small trophy
@@ -310,7 +310,7 @@ function homeBuild() {
   if (HOME.S) return HOME.S;
   const R = HOME.room; R.occ = homeOcc(); const M = HOME_M.night, Md = HOME_M.door, S = { M, fl: {} };
   const sp = (o) => Object.assign({ k: 0.6 }, o);
-  S.floor = homeRBake(R, sp({ kind: 'H', c: 900, n: [0, -1, 0], ao: 'floor', u0: 0, u1: 1960, v0: -400, v1: 600, k: 0.7, res: 7 }), M, homePaintFloor);
+  S.floor = homeRBake(R, sp({ kind: 'H', c: 900, n: [0, -1, 0], ao: 'floor', u0: 0, u1: 1960, v0: -720, v1: 600, k: 0.7, res: 7 }), M, homePaintFloor);
   S.back = homeRBake(R, sp({ kind: 'Z', c: 600, n: [0, 0, -1], ao: 'back', u0: 0, u1: 1960, v0: -296, v1: 900, k: 0.8, res: 6 }), M, homePaintBackWall);
   S.left = homeRBake(R, sp({ kind: 'X', c: 0, n: [1, 0, 0], ao: 'left', u0: -400, u1: 600, v0: -296, v1: 900, k: 0.6, res: 9 }), M, x => homePaintSide(x, false));
   S.right = homeRBake(R, sp({ kind: 'X', c: 1960, n: [-1, 0, 0], ao: 'right', u0: -400, u1: 600, v0: -296, v1: 900, k: 0.6, res: 9 }), M, x => homePaintSide(x, true));
@@ -396,7 +396,7 @@ function homeBedBG(ctx, t, R, S, o, I) {   // frame, headboard, mattress, sheet,
   { homeRRot(ctx); ctx.strokeStyle = 'rgba(60,70,100,.35)'; for (let i = 0; i < 6; i++) { const a = homeRScr(R, B.x0 + 80 + i * 140, B.top - 1, B.z0 + 30), b = homeRScr(R, B.x0 + 140 + i * 140, B.top - 1, B.z1 - 40); ctx.lineWidth = 1.5 * a.k * 2; line2(ctx, a.x, a.y, b.x, b.y); } }
   // pillow, with a dent
   { const L = homeRFaceL(R, S, 'pil', [[650, 620, 300], [650, 660, 300]], [0, -0.6, -0.8], S.M), Ld = homeRFaceL(R, S, 'pild', [[650, 620, 300], [650, 660, 300]], [0, -0.6, -0.8], HOME_M.door);
-    const col = i => homeRGB([215, 220, 232], [L[i][0] + Ld[i][0] * I.warm, L[i][1] + Ld[i][1] * I.warm, L[i][2] + Ld[i][2] * I.warm]);
+    const col = i => homeRGB([215, 220, 232], [0.08 + L[i][0] + Ld[i][0] * I.warm, 0.09 + L[i][1] + Ld[i][1] * I.warm, 0.13 + L[i][2] + Ld[i][2] * I.warm]);
     const c = homeRScr(R, 650, B.top - 34, 390), k = c.k * 2; homeRRot(ctx); ctx.save(); ctx.translate(c.x, c.y); ctx.scale(k, k);
     ctx.beginPath(); ctx.moveTo(-70, 20); ctx.bezierCurveTo(-82, -30, -60, -40, -20, -36); ctx.bezierCurveTo(20, -30, 60, -42, 78, -26); ctx.bezierCurveTo(92, 0, 84, 22, 66, 30); ctx.bezierCurveTo(20, 36, -30, 40, -70, 20); ctx.closePath();
     ctx.fillStyle = grad(ctx, 0, -40, 0, 34, [[0, col(0)], [1, col(1)]]); ctx.fill(); ctx.strokeStyle = HOME_LINE; ctx.lineWidth = 2.6; ctx.stroke();
@@ -420,7 +420,7 @@ function homeDesk(ctx, t, R, S, o, I) {
     ctx.fillStyle = '#2a2a30'; ctx.beginPath(); ctx.ellipse(a.x, a.y, 34 * a.k * 2, 8 * a.k * 2, 0, 0, 7); ctx.fill(); }
   homeRBox(ctx, R, S, [370, 460, D.top - 50, D.top, D.z0 + 30, D.z0 + 70], { f: [30, 30, 34], t: [50, 50, 56], s: [20, 20, 24] }, 'clk', { lw: 0.8, extra: ex });
   { const a = homeRScr(R, 378, D.top - 44, D.z0 + 29), b = homeRScr(R, 452, D.top - 8, D.z0 + 29); homeRRot(ctx); ctx.fillStyle = '#100404'; ctx.fillRect(a.x, a.y, b.x - a.x, b.y - a.y);
-    const mm = 23 + Math.floor(t / 60) % 60, s = `0${(2 + Math.floor((t + 47) / 3600))}`.slice(-1) + ':' + `${mm}`.padStart(2, '0'); ctx.fillStyle = '#ff2a1a'; ctx.font = `700 ${(b.y - a.y) * 0.85}px monospace`; ctx.textAlign = 'center'; ctx.fillText((Math.floor(t * 1) % 2 ? '2' : '2') + s.slice(1).replace(':', Math.floor(t) % 2 ? ':' : ' '), (a.x + b.x) / 2, b.y - (b.y - a.y) * 0.12);
+    ctx.fillStyle = '#ff2a1a'; ctx.font = `700 ${(b.y - a.y) * 0.8}px monospace`; ctx.textAlign = 'center'; ctx.fillText(Math.floor(t * 2) % 2 ? '2:47' : '2 47', (a.x + b.x) / 2, b.y - (b.y - a.y) * 0.14);
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; homeRad(ctx, (a.x + b.x) / 2, (a.y + b.y) / 2, (b.x - a.x) * 1.4, [[0, 'rgba(255,40,20,.35)'], [1, 'rgba(255,40,20,0)']], 0.7); ctx.restore(); }
   { const a = homeRScr(R, 330, D.top - 70, D.z0 + 50), b = homeRScr(R, 352, D.top, D.z0 + 50); homeRRot(ctx); ctx.fillStyle = 'rgba(160,190,220,.35)'; ctx.fillRect(a.x, a.y, b.x - a.x, b.y - a.y); ctx.strokeStyle = 'rgba(200,220,255,.6)'; ctx.lineWidth = 1.2; ctx.strokeRect(a.x, a.y, b.x - a.x, b.y - a.y); ctx.fillStyle = 'rgba(120,150,200,.3)'; ctx.fillRect(a.x, a.y + (b.y - a.y) * 0.35, b.x - a.x, (b.y - a.y) * 0.65); }
   homeRBox(ctx, R, S, [300, 318, D.top - 36, D.top, D.z0 + 20, D.z0 + 36], { f: [235, 235, 240], t: [250, 250, 255], s: [190, 190, 200] }, 'drops', { lw: 0.7, extra: ex });
@@ -431,9 +431,13 @@ function homeDesk(ctx, t, R, S, o, I) {
   homeRBox(ctx, R, S, [C.x0, C.x1, C.back, C.back + 60, C.z0, C.z0 + 12], { f: [70, 70, 78], t: [90, 90, 100], s: [50, 50, 56] }, 'cb', { extra: ex });
   for (const xx of [C.x0 + 4, C.x1 - 18]) homeRBox(ctx, R, S, [xx, xx + 14, C.back + 60, C.seat, C.z0, C.z0 + 12], [60, 60, 66], 'cbl' + xx, { lw: 1, extra: ex });
   { const a = homeRScr(R, C.x0 - 10, C.back - 6, C.z0 - 4), k = a.k; homeRRot(ctx); ctx.save(); ctx.translate(a.x, a.y); ctx.scale(k, k);   // grey school hoodie over the back, jeans on the seat hanging down
-    ctx.fillStyle = '#6a6a72'; ctx.beginPath(); ctx.moveTo(-6, 0); ctx.quadraticCurveTo(120, -18, 236, 4); ctx.lineTo(240, 70); ctx.quadraticCurveTo(200, 120, 176, 190); ctx.lineTo(150, 186); ctx.quadraticCurveTo(140, 110, 120, 80); ctx.quadraticCurveTo(60, 110, 30, 210); ctx.lineTo(6, 204); ctx.quadraticCurveTo(0, 120, -6, 0); ctx.closePath(); ctx.fill(); ctx.strokeStyle = HOME_LINE; ctx.lineWidth = 2.6; ctx.stroke();
-    ctx.strokeStyle = 'rgba(0,0,0,.3)'; ctx.lineWidth = 2; for (const xx of [40, 90, 170]) { ctx.beginPath(); ctx.moveTo(xx, 8); ctx.quadraticCurveTo(xx + 10, 60, xx - 6, 120); ctx.stroke(); }
-    ctx.fillStyle = '#2a3a5a'; ctx.beginPath(); ctx.moveTo(200, 230); ctx.lineTo(250, 226); ctx.lineTo(262, 380); ctx.lineTo(226, 384); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
+    const Lc = homeRFaceL(R, S, 'hood', [[300, 480, 190], [300, 620, 190]], [0, -0.3, -1], S.M), hc = (al, i) => homeRGB(al, [0.05 + Lc[i][0], 0.05 + Lc[i][1], 0.07 + Lc[i][2]]);
+    ctx.fillStyle = grad(ctx, 0, 0, 0, 160, [[0, hc([120, 120, 130], 0)], [1, hc([90, 90, 100], 1)]]); ctx.beginPath(); ctx.moveTo(-4, 14); ctx.quadraticCurveTo(10, -14, 60, -10); ctx.quadraticCurveTo(140, -16, 226, -6); ctx.quadraticCurveTo(246, 4, 240, 30);
+    ctx.quadraticCurveTo(236, 90, 222, 140); ctx.quadraticCurveTo(160, 156, 110, 146); ctx.quadraticCurveTo(50, 150, 8, 140); ctx.quadraticCurveTo(-8, 80, -4, 14); ctx.closePath(); ctx.fill(); ctx.strokeStyle = HOME_LINE; ctx.lineWidth = 2.6; ctx.stroke();
+    ctx.strokeStyle = 'rgba(0,0,0,.3)'; ctx.lineWidth = 2; for (const xx of [50, 110, 180]) { ctx.beginPath(); ctx.moveTo(xx, 0); ctx.quadraticCurveTo(xx + 12, 70, xx - 4, 140); ctx.stroke(); }
+    ctx.fillStyle = hc([100, 100, 110], 1); ctx.beginPath(); ctx.moveTo(196, 120); ctx.quadraticCurveTo(222, 200, 214, 300); ctx.lineTo(186, 302); ctx.quadraticCurveTo(190, 210, 168, 140); ctx.closePath(); ctx.fill(); ctx.strokeStyle = HOME_LINE; ctx.lineWidth = 2.6; ctx.stroke();
+    ctx.fillStyle = hc([80, 80, 90], 1); ctx.fillRect(184, 288, 32, 18); ctx.strokeRect(184, 288, 32, 18);
+    ctx.restore(); }
 }
 function homeFloorStuff(ctx, t, R, S, o, I) {   // sneakers by the door (dust in timelapse via o.dust01), backpack, laundry basket, wardrobe edge
   const ex = [[HOME_M.door, I.warm]], Sh = HOME.shoes;
@@ -449,7 +453,7 @@ function homeFloorStuff(ctx, t, R, S, o, I) {   // sneakers by the door (dust in
     homeRBox(ctx, R, S, [x0, x1, 868, 900, z0, z1], { f: [235, 235, 230], t: [240, 240, 236], s: [200, 200, 196] }, 'so' + a, { lw: 1, extra: ex });
     homeRBox(ctx, R, S, [x0 + 3, x1 - 3, 850, 868, z0 + 20, z1], { f: [40, 40, 50], t: [60, 60, 72], s: [30, 30, 38] }, 'up' + a, { lw: 1, extra: ex });
     homeRBox(ctx, R, S, [x0 + 3, x1 - 3, 856, 868, z0, z0 + 22], { f: [40, 40, 50], t: [60, 60, 72], s: [30, 30, 38] }, 'toe' + a, { lw: 1, extra: ex });
-    { const p = homeRScr(R, (x0 + x1) / 2, 852, z0 + 40), k = p.k * 2; homeRRot(ctx); ctx.strokeStyle = '#e8e8e8'; ctx.lineWidth = 1.6 * k; for (let i = 0; i < 3; i++) line2(ctx, p.x - 9 * k, p.y + i * 4 * k, p.x + 9 * k, p.y + i * 4 * k + 2 * k); } }
+    { const p = homeRScr(R, (x0 + x1) / 2, 851, z0 + 50), k = p.k; homeRRot(ctx); ctx.strokeStyle = 'rgba(220,220,220,.8)'; ctx.lineWidth = 1.6 * k; for (let i = 0; i < 3; i++) line2(ctx, p.x - 7 * k, p.y + i * 5 * k, p.x + 7 * k, p.y + i * 5 * k + 2 * k); } }
   if (o.dust01) { const a = homeRScr(R, Sh.x0 - 10, 848, Sh.z0), b = homeRScr(R, Sh.x1 + 10, 870, Sh.z1); homeRRot(ctx); const r = rng(9); ctx.fillStyle = `rgba(170,160,150,${0.5 * o.dust01})`; for (let i = 0; i < 120 * o.dust01; i++) ctx.fillRect(a.x + r() * (b.x - a.x), a.y + r() * (b.y - a.y), 1.5 + r() * 2, 1.2); }
   // laundry basket in the right front corner
   homeRBox(ctx, R, S, [100, 300, 800, 900, -60, 120], { f: [200, 200, 210], t: [210, 210, 220], s: [160, 160, 170] }, 'bask', { extra: ex });
@@ -470,11 +474,23 @@ function homeCeilLive(ctx, t, R, S, o) {   // pendant (off), a car's headlights 
 }
 function homeDoorLightLive(ctx, t, R, S, o, I) {   // the fan of hall light on the floor (+ walls), and its blue TV flicker
   homeRSurf(ctx, R, S.floorD, { alpha: Math.min(1, I.warm), mode: 'lighter' }); if (I.warm > 1) homeRSurf(ctx, R, S.floorD, { alpha: I.warm - 1, mode: 'lighter' });
-  homeRSurf(ctx, R, S.backD, { alpha: Math.min(1, I.warm * 0.8), mode: 'lighter' }); if (CAM.x < R.xR) homeRSurf(ctx, R, S.rightD, { alpha: Math.min(1, I.warm), mode: 'lighter' });
+  homeRSurf(ctx, R, S.backD, { alpha: Math.min(1, I.warm * 0.8), mode: 'lighter' }); if (CAM.x < R.xR) homeRSurf(ctx, R, S.rightD, { alpha: Math.min(1, I.warm) * 0.55, mode: 'lighter' });
   // blue TV flicker: a cool tint over the brightest part of the fan
   const D = HOME.door, c = homeRScr(R, (D.x0 + D.x1) / 2, 900, R.zW - 20), e = homeRScr(R, (D.x0 + D.x1) / 2, 900, R.zW - 420); homeRRot(ctx);
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.translate(c.x, c.y); ctx.scale(1, Math.max(0.05, Math.abs(e.y - c.y) / (400 * c.k)));
   const r = 480 * c.k, g2 = ctx.createRadialGradient(0, 0, 0, 0, 0, r); g2.addColorStop(0, `rgba(70,110,255,${0.22 * I.blue})`); g2.addColorStop(1, 'rgba(70,110,255,0)'); ctx.fillStyle = g2; ctx.fillRect(-r, -r, 2 * r, r); ctx.restore();
+  homeSlit(ctx, t, R, I);
+}
+function homeSlit(ctx, t, R, I) {   // the slit itself, sharp and blooming, drawn after the DOF; a glossy reflection on the laminate below it
+  const D = HOME.door, a = homeRScr(R, D.x0 + 4, 893, R.zW - 2), b = homeRScr(R, D.x1 - 4, 900, R.zW - 2), w = Math.min(1.3, I.warm), bl = I.blue, k = a.k, hh = Math.max(1.6, b.y - a.y);
+  homeRRot(ctx); ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  const cr = 255, cg = Math.min(255, 200 * w + 50 * bl) | 0, cb = Math.min(255, 120 * w + 150 * bl) | 0;
+  // reflection: soft columns under the slit fading toward us
+  { const cx = (a.x + b.x) / 2, rx = (b.x - a.x) * 0.55, ry = 150 * k; ctx.save(); ctx.translate(cx, b.y); ctx.scale(1, ry / rx); const rf = ctx.createRadialGradient(0, 0, 0, 0, 0, rx); rf.addColorStop(0, `rgba(${cr},${cg},${cb},${0.3 * w})`); rf.addColorStop(0.4, `rgba(${cr},${cg},${cb},${0.1 * w})`); rf.addColorStop(1, `rgba(${cr},${cg},${cb},0)`); ctx.fillStyle = rf; ctx.fillRect(-rx, 0, 2 * rx, rx); ctx.restore(); }
+  // bloom
+  for (const [sp, al] of [[60, 0.18], [22, 0.35], [7, 0.6]]) { const gg = ctx.createLinearGradient(0, a.y - sp * k, 0, b.y + sp * k); gg.addColorStop(0, `rgba(${cr},${cg},${cb},0)`); gg.addColorStop(0.5, `rgba(${cr},${cg},${cb},${al * w})`); gg.addColorStop(1, `rgba(${cr},${cg},${cb},0)`); ctx.fillStyle = gg; ctx.fillRect(a.x - sp * k * 0.5, a.y - sp * k, b.x - a.x + sp * k, hh + 2 * sp * k); }
+  ctx.fillStyle = `rgba(255,${Math.min(255, 235 * w + 20 * bl) | 0},${Math.min(255, 190 * w + 60 * bl) | 0},1)`; ctx.fillRect(a.x, a.y, b.x - a.x, hh);
+  ctx.restore();
 }
 function homeDust(ctx, t, R, o) {   // dust in the cold sliver from the curtain gap and in the door light
   if ((o.dust ?? 1) <= 0) return; homeRRot(ctx); ctx.save(); ctx.globalCompositeOperation = 'lighter'; const r = rng(31);
@@ -519,7 +535,7 @@ function homeQuilt(ctx, t, o = {}) {
 function homeBG(ctx, t, o = {}) {
   if (o.hall) return homeHallBG(ctx, t, o);
   const R = HOME.room, S = homeBuild(), I = homeDoorI(t, o);
-  R.Ey = o.horizon ?? (o.low ? 830 : 540);
+  R.Ey = o.horizon ?? 540;
   const Yc = homeRCamY(R);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#05060a'; ctx.fillRect(0, 0, W, H);
   if (Yc > R.CEIL) homeRSurf(ctx, R, S.ceil);
@@ -579,7 +595,7 @@ function hallPaintFloor(x) {   // herringbone parquet, worn, a runner rug
   x.fillStyle = '#6a4a30'; x.fillRect(200, -560, 1600, 920); const r = rng(81);
   for (let i = -20; i < 40; i++) for (let j = -40; j < 30; j++) { const cx = 200 + i * 60, cz = -560 + j * 30 + (i % 2) * 15, tone = 0.8 + r() * 0.35; x.save(); x.translate(cx, cz); x.rotate((i + j) % 2 ? 0.785 : -0.785);
     x.fillStyle = `rgb(${130 * tone | 0},${92 * tone | 0},${58 * tone | 0})`; x.fillRect(-40, -10, 80, 20); x.strokeStyle = 'rgba(40,22,10,.6)'; x.lineWidth = 1.5; x.strokeRect(-40, -10, 80, 20); x.restore(); }
-  x.fillStyle = '#7a2a24'; x.fillRect(200, -380, 1600, 300); x.strokeStyle = '#c8a060'; x.lineWidth = 10; x.strokeRect(190, -360, 1640, 260); x.fillStyle = 'rgba(30,10,10,.35)'; for (let i = 0; i < 40; i++) x.fillRect(220 + i * 40, -340, 16, 220);
+  x.fillStyle = '#7a2a24'; x.fillRect(200, -380, 1600, 300); x.strokeStyle = '#c8a060'; x.lineWidth = 10; x.strokeRect(190, -360, 1640, 260); x.fillStyle = 'rgba(30,10,10,.35)'; for (let i = 0; i < 40; i++) x.fillRect(220 + i * 40, -340, 16, 220); x.fillStyle = '#5a3c26'; x.fillRect(200, -760, 1600, 380);
 }
 function hallPaintWall(x) {   // u = x, v = y: old striped wallpaper, a dado rail, skirting, a framed photo, coat hooks
   x.fillStyle = '#a88f62'; x.fillRect(200, -320, 1600, 1240);
@@ -593,7 +609,7 @@ function hallPaintWall(x) {   // u = x, v = y: old striped wallpaper, a dado rai
 function homeHallBuild() {
   if (HALL.S) return HALL.S;
   const R = HALL.room; R.occ = [[260, 400, 700, 900, 100, 300]]; const S = { M: HALL_M, fl: {} };
-  S.floor = homeRBake(R, { kind: 'H', c: 900, n: [0, -1, 0], ao: 'floor', u0: 260, u1: 1700, v0: -500, v1: 300, k: 0.7, res: 8 }, HALL_M, hallPaintFloor);
+  S.floor = homeRBake(R, { kind: 'H', c: 900, n: [0, -1, 0], ao: 'floor', u0: 260, u1: 1700, v0: -720, v1: 300, k: 0.7, res: 8 }, HALL_M, hallPaintFloor);
   S.back = homeRBake(R, { kind: 'Z', c: 300, n: [0, 0, -1], ao: 'back', u0: 260, u1: 1700, v0: -296, v1: 900, k: 0.8, res: 8 }, HALL_M, hallPaintWall);
   S.left = homeRBake(R, { kind: 'X', c: 260, n: [1, 0, 0], ao: 'left', u0: -500, u1: 300, v0: -296, v1: 900, k: 0.6, res: 10 }, HALL_M, x => { x.fillStyle = '#a88f62'; x.fillRect(-520, -320, 840, 1240); x.fillStyle = '#6a4a2c'; x.fillRect(-520, 480, 840, 420); x.fillStyle = '#e0d4b8'; x.fillRect(-520, 852, 840, 48); });
   S.right = homeRBake(R, { kind: 'X', c: 1700, n: [-1, 0, 0], ao: 'right', u0: -500, u1: 300, v0: -296, v1: 900, k: 0.6, res: 10 }, HALL_M, x => { x.fillStyle = '#a88f62'; x.fillRect(-520, -320, 840, 1240); x.fillStyle = '#6a4a2c'; x.fillRect(-520, 480, 840, 420); x.fillStyle = '#e0d4b8'; x.fillRect(-520, 852, 840, 48); x.fillStyle = '#0a0c18'; x.fillRect(-300, 0, 300, 900); });
@@ -601,7 +617,7 @@ function homeHallBuild() {
   HALL.S = S; return S;
 }
 function homeHallBG(ctx, t, o = {}) {
-  const R = HALL.room, S = homeHallBuild(), D = HALL.door, I = homeDoorI(t, o); R.Ey = o.horizon ?? (o.low ? 860 : 540); const Yc = homeRCamY(R);
+  const R = HALL.room, S = homeHallBuild(), D = HALL.door, I = homeDoorI(t, o); R.Ey = o.horizon ?? 540; const Yc = homeRCamY(R);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#0a0806'; ctx.fillRect(0, 0, W, H);
   if (Yc > R.CEIL) homeRSurf(ctx, R, S.ceil);
   homeRSurf(ctx, R, S.back); if (CAM.x > R.xL) homeRSurf(ctx, R, S.left); if (CAM.x < R.xR) homeRSurf(ctx, R, S.right);
@@ -609,7 +625,7 @@ function homeHallBG(ctx, t, o = {}) {
   const zW = R.zW;
   for (const [a, b, c, d] of [[D.x0 - 34, D.x0, D.y0 - 34, 900], [D.x1, D.x1 + 34, D.y0 - 34, 900], [D.x0 - 34, D.x1 + 34, D.y0 - 34, D.y0]]) homeRBox(ctx, R, S, [a, b, c, d, zW - 8, zW], { f: [210, 200, 180], t: [225, 215, 195], s: [160, 150, 130] }, 'hc' + a + c, { lw: 1 });
   { const L = homeRFaceL(R, S, 'hd', [[960, 100, zW - 5], [960, 860, zW - 5]], [0, 0, -1], HALL_M); homeRQuad(ctx, R, [[D.x0, D.y0, zW - 4], [D.x1, D.y0, zW - 4], [D.x1, 893, zW - 4], [D.x0, 893, zW - 4]]);
-    const a = homeRScr(R, 960, D.y0, zW), b = homeRScr(R, 960, 893, zW); ctx.fillStyle = grad(ctx, 0, a.y, 0, b.y, [[0, homeRGB([200, 186, 160], L[0])], [1, homeRGB([200, 186, 160], L[1])]]); ctx.fill(); ctx.lineWidth = 2.6 * a.k; ctx.strokeStyle = HOME_LINE; ctx.stroke();
+    const a = homeRScr(R, 960, D.y0, zW), b = homeRScr(R, 960, 893, zW); ctx.fillStyle = grad(ctx, 0, a.y, 0, b.y, [[0, homeRGB([205, 196, 200], L[0])], [1, homeRGB([205, 196, 200], L[1])]]); ctx.fill(); ctx.lineWidth = 2.6 * a.k; ctx.strokeStyle = HOME_LINE; ctx.stroke();
     for (const [ya, yb] of [[60, 420], [490, 840]]) { homeRQuad(ctx, R, [[D.x0 + 50, ya, zW - 6], [D.x1 - 50, ya, zW - 6], [D.x1 - 50, yb, zW - 6], [D.x0 + 50, yb, zW - 6]]); ctx.lineWidth = 2 * a.k; ctx.strokeStyle = 'rgba(40,20,10,.45)'; ctx.stroke(); }
     const h = homeRScr(R, D.x1 - 50, 470, zW - 14), k = h.k * 2; homeRRot(ctx); ctx.fillStyle = '#2a2218'; ctx.fillRect(h.x - 9 * k, h.y - 30 * k, 18 * k, 70 * k); ctx.fillStyle = '#c8a04a'; ctx.beginPath(); ctx.roundRect(h.x - 41 * k, h.y - 6 * k, 44 * k, 11 * k, 5 * k); ctx.fill(); ctx.strokeStyle = HOME_LINE; ctx.lineWidth = 1.5 * k; ctx.stroke();
     const np = homeRScr(R, 880, 230, zW - 6), q = np.k * 2; ctx.save(); ctx.translate(np.x, np.y); ctx.scale(q, q); ctx.rotate(-0.03); ctx.fillStyle = '#e8dcc0'; ctx.beginPath(); ctx.roundRect(0, 0, 160, 60, 8); ctx.fill(); ctx.strokeStyle = HOME_LINE; ctx.lineWidth = 2; ctx.stroke();
