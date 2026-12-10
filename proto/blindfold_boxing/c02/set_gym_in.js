@@ -65,7 +65,16 @@ function gymInP(x, y, z) { const s = gymS(z); return { x: 960 + (x - 960) * s, y
 function gymInPlace(x, z, onRing) { const p = gymInP(x, onRing ? GYM_IN.FL - GYM_IN.RH : GYM_IN.FL, z); return { x: p.x, y: p.y, k: p.s, par: p.s }; }
 function gymInScr(x, y, z) { const s = gymS(z), zf = 1 + (CAM.z - 1) * s, d = gymInP(x, y, z);
   return { x: 960 + (CAM.sx || 0) * s + (d.x - 960 - (CAM.x - 960) * s) * zf, y: 540 + (CAM.sy || 0) * s + (d.y - 540 - (CAM.y - 540) * s) * zf, k: s * zf }; }
-function gymInRot(ctx) { ctx.setTransform(1, 0, 0, 1, 0, 0); if (CAM.rot) { ctx.translate(960, 540); ctx.rotate(CAM.rot); ctx.translate(-960, -540); } }
+function gymInRot(ctx) { const b = GYM_IN.base || 1; ctx.setTransform(b, 0, 0, b, 0, 0); if (CAM.rot) { ctx.translate(960, 540); ctx.rotate(CAM.rot); ctx.translate(-960, -540); } }
+// soft layer: draw at quarter resolution, blur there (cheap), composite back upscaled
+function gymInSoft(ctx, blur, mode, fn) {
+  const mk = () => { const c = document.createElement('canvas'); c.width = W / 4; c.height = H / 4; return c; };
+  const A = GYM_IN.qa ||= mk(), B = GYM_IN.qb ||= mk(), a = A.getContext('2d'), b = B.getContext('2d');
+  a.setTransform(1, 0, 0, 1, 0, 0); a.globalCompositeOperation = 'source-over'; a.filter = 'none'; a.clearRect(0, 0, A.width, A.height);
+  GYM_IN.base = 0.25; try { fn(a); } finally { GYM_IN.base = 1; }
+  b.setTransform(1, 0, 0, 1, 0, 0); b.clearRect(0, 0, B.width, B.height); b.filter = `blur(${Math.max(0.3, blur / 4)}px)`; b.drawImage(A, 0, 0); b.filter = 'none';
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = mode; ctx.drawImage(B, 0, 0, W, H); ctx.restore();
+}
 function gymInAt(ctx, x, y, z) { const p = gymInP(x, y, z); camSet(ctx, p.s); ctx.translate(p.x, p.y); ctx.scale(p.s, p.s); return p.s; }
 const gymCamY = () => CAM.y + GYM_IN.Ey - 540;   // camera height in world y
 const gymRGB = (a, L, m = 1) => `rgb(${Math.min(255, a[0] * L[0] * m) | 0},${Math.min(255, a[1] * L[1] * m) | 0},${Math.min(255, a[2] * L[2] * m) | 0})`;
@@ -77,7 +86,7 @@ function gymInOcc() {   // boxes [x0,x1,y0,y1,z0,z1] (y down) that cast shadows
   const R = GYM_IN.ring, cy = GYM_IN.FL - GYM_IN.RH, B = [[1115, 2385, cy, 900, -185, 595]];
   for (const [x, z] of [[R.x0, R.z0], [R.x1, R.z0], [R.x0, R.z1], [R.x1, R.z1]]) B.push([x - 17, x + 17, cy - R.post, cy, z - 17, z + 17]);
   for (const h of R.ropes) { const y = cy - h; B.push([R.x0, R.x1, y - 6, y + 6, R.z1 - 6, R.z1 + 6], [R.x0, R.x1, y - 6, y + 6, R.z0 - 6, R.z0 + 6], [R.x0 - 6, R.x0 + 6, y - 6, y + 6, R.z0, R.z1], [R.x1 - 6, R.x1 + 6, y - 6, y + 6, R.z0, R.z1]); }
-  const S = GYM_IN.steps; [[1010, 877], [1036, 854], [1062, 831]].forEach(([x, y]) => B.push([x, S.x1, y, 900, S.z0, S.z1]));
+  const S = GYM_IN.steps; [[1010, 877, 1036], [1036, 854, 1062], [1062, 831, 1115]].forEach(([x, y, e]) => B.push([x, e, y, 900, S.z0, S.z1]));
   B.push([440, 820, 798, 814, 650, 720], [452, 470, 814, 900, 655, 672], [790, 808, 814, 900, 655, 672]);   // bench seat + legs
   B.push([-150, 150, 740, 862, 712, 736], [880, 1200, 740, 862, 712, 736]);   // radiators
   B.push([2440, 2560, 600, 900, 650, 736], [-385, -300, 835, 900, 640, 720], [230, 430, 538, 556, 650, 736]);   // cooler, bucket, speed-bag board
@@ -491,14 +500,6 @@ function gymInBuild(mood) {
   S.apF = gymInBake({ kind: 'Z', c: -185, n: [0, 0, -1], ao: 'x', u0: 1115, u1: 2385, v0: cy - 2, v1: 900, k: 0.9, res: 8 }, M, x => gymPaintSkirt(x, 1115, 2385, 31));
   S.apL = gymInBake({ kind: 'X', c: 1115, n: [-1, 0, 0], ao: 'x', u0: -185, u1: 595, v0: cy - 2, v1: 900, k: 0.9, res: 8, strips: 30 }, M, x => gymPaintSkirt(x, -185, 595, 32));
   S.apR = gymInBake({ kind: 'X', c: 2385, n: [1, 0, 0], ao: 'x', u0: -185, u1: 595, v0: cy - 2, v1: 900, k: 0.9, res: 8, strips: 30 }, M, x => gymPaintSkirt(x, -185, 595, 33));
-  // steps: 3 wooden boxes (top, front riser, left side)
-  const St = GYM_IN.steps; S.steps = [[1010, 877], [1036, 854], [1062, 831]].map(([sx, sy], i) => ({
-    top: gymInBake({ kind: 'H', c: sy, n: [0, -1, 0], ao: 'x', u0: sx, u1: St.x1, v0: St.z0, v1: St.z1, k: 1, res: 5, strips: 10 }, M, x => { const r = rng(40 + i); x.fillStyle = '#a07048'; x.fillRect(sx, St.z0, 120, 150);
-      for (let k = 0; k < 14; k++) { x.strokeStyle = `rgba(60,30,12,${0.2 + r() * 0.2})`; x.lineWidth = 1; x.beginPath(); x.moveTo(sx, St.z0 + k * 10 + r() * 4); x.lineTo(St.x1, St.z0 + k * 10 + r() * 4); x.stroke(); }
-      const g = x.createRadialGradient(sx + 40, 220, 5, sx + 40, 220, 60); g.addColorStop(0, 'rgba(200,180,150,.45)'); g.addColorStop(1, 'rgba(200,180,150,0)'); x.fillStyle = g; x.fillRect(sx, St.z0, 120, 150); x.fillStyle = 'rgba(30,15,5,.6)'; x.fillRect(sx, St.z0, 3, 150); }),
-    left: gymInBake({ kind: 'X', c: sx, n: [-1, 0, 0], ao: 'x', u0: St.z0, u1: St.z1, v0: sy, v1: 900, k: 1, res: 5, strips: 8 }, M, x => { x.fillStyle = '#6a4428'; x.fillRect(St.z0, sy, 140, 100); x.fillStyle = 'rgba(255,220,180,.25)'; x.fillRect(St.z0, sy, 140, 3); x.fillStyle = 'rgba(20,10,5,.4)'; x.fillRect(St.z0, sy + 10, 140, 2); }),
-    front: gymInBake({ kind: 'Z', c: St.z0, n: [0, 0, -1], ao: 'x', u0: sx, u1: St.x1, v0: sy, v1: 900, k: 1, res: 5 }, M, x => { x.fillStyle = '#5a3a22'; x.fillRect(sx, sy, 120, 100); x.fillStyle = 'rgba(255,220,180,.3)'; x.fillRect(sx, sy, 120, 3); for (let k = 0; k < 5; k++) { x.fillStyle = 'rgba(20,10,5,.5)'; x.fillRect(sx + 8 + k * 20, sy + 10 + (k % 2) * 6, 10, 2); } }),
-    sx, sy }));
   // live-object shading probes (light arriving from the room at their positions)
   const probe = (x, y, z) => ({ f: gymInLightAt(x, y, z - 30, [0, 0, -1], M), l: gymInLightAt(x - 30, y, z, [-1, 0, 0], M), r: gymInLightAt(x + 30, y, z, [1, 0, 0], M), u: gymInLightAt(x, y - 30, z, [0, -1, 0], M), d: gymInLightAt(x, y + 30, z, [0, 1, 0], M) });
   S.pr = { bag: probe(GYM_IN.bag.x, 600, GYM_IN.bag.z), stool: probe(1070, 800, 0) };
@@ -531,7 +532,7 @@ function gymInBagAngle(t, o = {}) {
 GYM_IN.bagAt = (t, o = {}) => { const a = gymInBagAngle(t, o), B = GYM_IN.bag, L = (B.top + B.bot) / 2 - GYM_IN.CEIL; return { x: B.x + Math.sin(a) * L, y: GYM_IN.CEIL + Math.cos(a) * L, z: B.z, r: B.r, a }; };
 function gymInBagShadow(ctx, t, o, S) {   // the bag's shadow on the floor from the two nearest bulbs (projected, soft)
   const a = gymInBagAngle(t, o), B = GYM_IN.bag, M = GYMIN_MOOD[S.mood];
-  gymInRot(ctx); ctx.save(); ctx.filter = `blur(${6 * gymInScr(B.x, 900, 0).k}px)`;
+  gymInSoft(ctx, 6 * gymInScr(B.x, 900, 0).k, 'source-over', ctx => { gymInRot(ctx);
   for (const i of [1, 2, 0]) { if (!M.bulbs[i]) continue; const Lb = GYM_IN.bulbs[i];
     const pt = y => { const L = y - GYM_IN.CEIL, px = B.x + Math.sin(a) * L, py = GYM_IN.CEIL + Math.cos(a) * L, k = (900 - (Lb.y - 14)) / (py - (Lb.y - 14)); return [Lb.x + (px - Lb.x) * k, Lb.z + (B.z - Lb.z) * k]; };
     const p0 = pt(B.top), p1 = pt(B.bot), d = Math.hypot(Lb.x - B.x, Lb.z - B.z), al = (i === 0 ? 0.18 : 0.42) * clamp(320 / d, 0.3, 1);
@@ -539,7 +540,7 @@ function gymInBagShadow(ctx, t, o, S) {   // the bag's shadow on the floor from 
     for (const [xx, zz] of [[p0[0] + nx / nl * w, p0[1] + nz / nl * w], [p1[0] + nx / nl * w * 1.3, p1[1] + nz / nl * w * 1.3], [p1[0] - nx / nl * w * 1.3, p1[1] - nz / nl * w * 1.3], [p0[0] - nx / nl * w, p0[1] - nz / nl * w]]) { const s = gymInScr(xx, 900, zz); ctx.lineTo(s.x, s.y); }
     ctx.closePath(); ctx.fillStyle = `rgba(20,8,10,${al})`; ctx.fill(); }
   const c = gymInScr(B.x + Math.sin(a) * 300, 900, B.z), cr = gymInScr(B.x, 900, B.z + 40); ctx.beginPath(); ctx.ellipse(c.x, c.y, 70 * c.k, Math.abs(cr.y - c.y) * 1.2 + 2, 0, 0, 7); ctx.fillStyle = 'rgba(20,8,10,.25)'; ctx.fill();
-  ctx.restore();
+  });
 }
 function gymInBag(ctx, t, o = {}) {   // leather heavy bag on a chain: form shading, worn leather, duct tape, rim from the bulbs
   const S = gymInBuild(o.mood || GYM_IN.mood || 'evening'), P = S.pr.bag, B = GYM_IN.bag, a = gymInBagAngle(t, o), top = B.top - GYM_IN.CEIL, h = B.bot - B.top, r = B.r;
@@ -640,9 +641,9 @@ function gymInDoor(ctx, t, open01 = 0, S = null) {   // door leaf (hinge left), 
   S = S || gymInBuild(GYM_IN.mood || 'evening'); const D = GYM_IN.door, zW = GYM_IN.zW, w = D.x1 - D.x0, a = clamp(open01, 0, 1) * 1.45, P = S.pr.door;
   const E = (u, y) => [D.x0 + w * u * Math.cos(a), y, zW - w * u * Math.sin(a)];
   if (open01 > 0.01) {   // cool spill on the floor through the opening
-    gymInRot(ctx); ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.filter = 'blur(10px)'; const k = Math.sin(a) ** 0.7;
+    gymInSoft(ctx, 10, 'lighter', ctx => { const k = Math.sin(a) ** 0.7;
     gymInQuad(ctx, [[D.x0 + 10, 900, zW], [D.x1, 900, zW], [D.x1 + 160, 900, zW - 520 * k], [D.x0 + 60, 900, zW - 520 * k]]);
-    const p0 = gymInScr(D.x0, 900, zW), p1 = gymInScr(D.x0, 900, zW - 520); const g = ctx.createLinearGradient(0, p0.y, 0, p1.y); g.addColorStop(0, `rgba(150,190,230,${0.35 * k})`); g.addColorStop(1, 'rgba(150,190,230,0)'); ctx.fillStyle = g; ctx.fill(); ctx.restore();
+    const p0 = gymInScr(D.x0, 900, zW), p1 = gymInScr(D.x0, 900, zW - 520); const g = ctx.createLinearGradient(0, p0.y, 0, p1.y); g.addColorStop(0, `rgba(150,190,230,${0.35 * k})`); g.addColorStop(1, 'rgba(150,190,230,0)'); ctx.fillStyle = g; ctx.fill(); });
   }
   const quad = (pts, fill) => { gymInQuad(ctx, pts); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = 2 * gymInScr(D.x0, 600, zW).k; ctx.strokeStyle = GL; ctx.stroke(); };
   const shade = 0.75 + 0.35 * Math.sin(a);   // the leaf turns toward the room light as it opens
@@ -759,16 +760,15 @@ function gymInCity(ctx, t, S) {
     ctx.save(); ctx.font = 'bold 120px Helvetica'; ctx.textAlign = 'center'; ctx.lineWidth = 8; ctx.strokeStyle = on ? '#ff5aa0' : '#5a2a3a'; if (on) { ctx.shadowColor = '#ff3a8a'; ctx.shadowBlur = 40; } ctx.strokeText('DINER', 1250, 700); ctx.restore(); }
   if (S.mood === 'evening') { gymInRot(ctx); ctx.fillStyle = 'rgba(255,140,90,.12)'; ctx.fillRect(0, 0, W, H); }
 }
-function gymInShafts(ctx, t, S, inAir) {   // volumetric sun / street-light shafts through the windows, with dust
+function gymInShafts(ctx, t, S) {   // volumetric sun / street-light shafts through the windows, with dust
   const M = GYMIN_MOOD[S.mood], Sn = M.sun; if (!Sn) return; const D = Sn.D, dl = Math.hypot(...D), d = D.map(v => v / dl), zW = GYM_IN.zW;
-  gymInRot(ctx); ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.filter = 'blur(8px)';
-  for (const w of GYM_IN.win) { const hit = (x, y) => { const tt = (900 - y) / d[1]; return [x + d[0] * tt, 900, zW + d[2] * tt]; };
-    const c = [[w.x0, w.y0], [w.x1, w.y0], [w.x1, w.y1], [w.x0, w.y1]].map(([x, y]) => [x, y, zW]), f = c.map(([x, y]) => hit(x, y));
-    const col = Sn.c.map(v => Math.min(255, v * 255) | 0), a = 0.05 * Sn.I;
-    for (const [i, j] of [[0, 1], [1, 2], [2, 3], [3, 0]]) { gymInQuad(ctx, [c[i], c[j], f[j], f[i]]); ctx.fillStyle = `rgba(${col},${a})`; ctx.fill(); }
-    const r = rng(7 + w.x0);
+  const col = Sn.c.map(v => Math.min(255, v * 255) | 0), a = 0.05 * Sn.I, hit = (x, y) => { const tt = (900 - y) / d[1]; return [x + d[0] * tt, 900, zW + d[2] * tt]; };
+  gymInSoft(ctx, 8, 'lighter', c => { for (const w of GYM_IN.win) { const q = [[w.x0, w.y0], [w.x1, w.y0], [w.x1, w.y1], [w.x0, w.y1]].map(([x, y]) => [x, y, zW]), f = q.map(([x, y]) => hit(x, y));
+    for (const [i, j] of [[0, 1], [1, 2], [2, 3], [3, 0]]) { gymInQuad(c, [q[i], q[j], f[j], f[i]]); c.fillStyle = `rgba(${col},${a})`; c.fill(); } } });
+  gymInRot(ctx); ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (const w of GYM_IN.win) { const r = rng(7 + w.x0);
     for (let k = 0; k < 60; k++) { const u = r(), v = (r() + t * 0.01 * (0.5 + r())) % 1, x = lerp(w.x0, w.x1, u), y = lerp(w.y0, w.y1, r()), p = [x + d[0] * v * 700, y + d[1] * v * 700, zW + d[2] * v * 700]; if (p[1] > 900) continue;
-      const s = gymInScr(...p); ctx.beginPath(); ctx.arc(s.x, s.y, (1 + r() * 1.5) * s.k, 0, 7); ctx.fillStyle = `rgba(${col},${0.4 * (0.4 + 0.6 * Math.sin(t + k) ** 2)})`; ctx.fill(); } }
+      const sc = gymInScr(...p); ctx.beginPath(); ctx.arc(sc.x, sc.y, (1 + r() * 1.5) * sc.k, 0, 7); ctx.fillStyle = `rgba(${col},${0.4 * (0.4 + 0.6 * Math.sin(t + k) ** 2)})`; ctx.fill(); } }
   ctx.restore();
 }
 
@@ -815,7 +815,9 @@ function gymInBG(ctx, t, o = {}) {
   if (Yc < cy) gymInSurf(ctx, S.canvas, { a1: 547, n: 24 });
   if (camX > GYM_IN.ring.x1) {} else gymInRingSide(ctx, 'left', S);
   if (camX > GYM_IN.ring.x1) gymInRingSide(ctx, 'right', S);
-  for (let i = 2; i >= 0; i--) { const s = S.steps[i]; if (camX < s.sx) gymInSurf(ctx, s.left); if (Yc < s.sy) gymInSurf(ctx, s.top); gymInSurf(ctx, s.front); }
+  { const St = GYM_IN.steps; [[1062, 831, 1115], [1036, 854, 1062], [1010, 877, 1036]].forEach(([sx, sy, ex], i) => gymInBox(ctx, [sx, ex, sy, 900, St.z0, St.z1], { f: [95, 62, 36], t: [175, 125, 80], s: [120, 80, 48] }, S, 'step' + i, { lw: 1.4 })); }
+  { const St = GYM_IN.steps; for (const [sx, sy] of [[1010, 877], [1036, 854], [1062, 831]]) { const a = gymInScr(sx + 6, sy, St.z0 + 20), b = gymInScr(sx + 6, sy, St.z1 - 20);   // worn tread centres
+    gymInRot(ctx); ctx.strokeStyle = 'rgba(255,225,185,.18)'; ctx.lineWidth = 10 * a.k; line2(ctx, a.x + 8 * a.k, a.y, b.x + 8 * b.k, b.y); } }
   gymInStool(ctx, S);
   gymInShafts(ctx, t, S);
   for (const i of [1, 3, 4, 2]) gymInBulb(ctx, t, i, S, 'shade');
@@ -831,9 +833,8 @@ function gymInFG(ctx, t, o = {}) {
   if (o.fgProps !== false) { gymInAt(ctx, 650, 900, -430); ctx.drawImage(S.fgProps.c, -600, -320, 1200, 360); gymInAt(ctx, -1500, 900, -470); ctx.drawImage(S.fgProps.c, -600, -320, 1200, 360); }
   // the near bulb, out of focus, with its glow
   const i = 5, L = GYM_IN.bulbs[i], on = GYMIN_MOOD[S.mood].bulbs[i] * gymInBulbFlicker(i, t), p = gymInScr(L.x, L.y, L.z);
-  if (p.y > -250 && p.x > -400 && p.x < W + 400) { gymInRot(ctx); ctx.save(); ctx.filter = `blur(${7 * p.k}px)`;
-    ctx.beginPath(); ctx.moveTo(p.x - 12 * p.k, p.y - 60 * p.k); ctx.quadraticCurveTo(p.x - 16 * p.k, p.y - 32 * p.k, p.x - 54 * p.k, p.y); ctx.lineTo(p.x + 54 * p.k, p.y); ctx.quadraticCurveTo(p.x + 16 * p.k, p.y - 32 * p.k, p.x + 12 * p.k, p.y - 60 * p.k); ctx.closePath(); ctx.fillStyle = '#1e2a24'; ctx.fill();
-    ctx.fillRect(p.x - 2 * p.k, p.y - 600 * p.k, 4 * p.k, 545 * p.k); ctx.restore();
+  if (p.y > -250 && p.x > -400 && p.x < W + 400) { gymInSoft(ctx, 7 * p.k, 'source-over', ctx => { gymInRot(ctx); const b = GYM_IN.base; ctx.beginPath(); ctx.moveTo(p.x - 12 * p.k, p.y - 60 * p.k); ctx.quadraticCurveTo(p.x - 16 * p.k, p.y - 32 * p.k, p.x - 54 * p.k, p.y); ctx.lineTo(p.x + 54 * p.k, p.y); ctx.quadraticCurveTo(p.x + 16 * p.k, p.y - 32 * p.k, p.x + 12 * p.k, p.y - 60 * p.k); ctx.closePath(); ctx.fillStyle = '#1e2a24'; ctx.fill();
+    ctx.fillRect(p.x - 2 * p.k, p.y - 600 * p.k, 4 * p.k, 545 * p.k); });
     if (on > 0.05) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(p.x, p.y + 6 * p.k, 4, p.x, p.y + 6 * p.k, 260 * p.k); g.addColorStop(0, `rgba(255,235,190,${0.8 * on})`); g.addColorStop(0.2, `rgba(255,190,120,${0.25 * on})`); g.addColorStop(1, 'rgba(255,170,100,0)'); ctx.fillStyle = g; ctx.fillRect(p.x - 300 * p.k, p.y - 300 * p.k, 600 * p.k, 600 * p.k); ctx.restore(); } }
   // near dust, big and soft
   gymInRot(ctx); ctx.save(); ctx.globalCompositeOperation = 'lighter'; const r = rng(66);
@@ -897,12 +898,16 @@ function gymInTopBG(ctx, t, o, S) {
   const f0 = gymInBulbFlicker(0, t); if (f0 < 0.98) { const b = GYM_IN.bulbs[0]; const g2 = ctx.createRadialGradient(b.x, 900 - b.z, 0, b.x, 900 - b.z, 400); g2.addColorStop(0, `rgba(8,4,4,${(1 - f0) * 0.7})`); g2.addColorStop(1, 'rgba(8,4,4,0)'); ctx.fillStyle = g2; ctx.fillRect(b.x - 400, 500 - b.z, 800, 800); }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
 }
-function gymInTopFG(ctx, t, o, S) {   // pendant shades between the camera and the floor: out of focus, glowing
-  const M = GYMIN_MOOD[S.mood];
-  for (let i = 0; i < 5; i++) { const L = GYM_IN.bulbs[i], on = M.bulbs[i] * gymInBulbFlicker(i, t); camSet(ctx, 1.45); const x = 960 + (L.x - 960), y = 900 - L.z;
-    ctx.save(); ctx.filter = 'blur(10px)'; ctx.beginPath(); ctx.arc(x, y, 50, 0, 7); ctx.fillStyle = '#24362c'; ctx.fill(); ctx.beginPath(); ctx.arc(x - 10, y - 10, 30, 0, 7); ctx.fillStyle = '#4a6a58'; ctx.fill(); ctx.beginPath(); ctx.arc(x, y, 12, 0, 7); ctx.fillStyle = '#2a2a2a'; ctx.fill(); ctx.restore();
-    if (on > 0.05) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(x, y, 40, x, y, 120); g.addColorStop(0, `rgba(255,200,130,${0.35 * on})`); g.addColorStop(1, 'rgba(255,170,100,0)'); ctx.fillStyle = g; ctx.fillRect(x - 120, y - 120, 240, 240); ctx.restore(); } }
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
+function gymInTopFG(ctx, t, o, S) {   // pendant shades between the camera and the floor: out of focus, glowing at the rim
+  const M = GYMIN_MOOD[S.mood], P = i => { const L = GYM_IN.bulbs[i]; return worldToScreen(L.x, 900 - L.z, 1.45); }, k = 1 + (CAM.z - 1) * 1.45;
+  gymInSoft(ctx, 12 * k, 'source-over', c => { for (let i = 0; i < 5; i++) { const p = P(i), on = M.bulbs[i] * gymInBulbFlicker(i, t); c.setTransform(0.25, 0, 0, 0.25, 0, 0);
+    c.beginPath(); c.arc(p.x, p.y, 58 * k, 0, 7); c.fillStyle = on > 0.05 ? `rgba(255,205,140,${0.8 * on})` : '#3a3a36'; c.fill();
+    c.beginPath(); c.arc(p.x, p.y, 50 * k, 0, 7); c.fillStyle = grad(c, p.x - 50 * k, p.y - 50 * k, p.x + 50 * k, p.y + 50 * k, [[0, '#5a7a66'], [0.5, '#2c4236'], [1, '#121c16']]); c.fill();
+    c.beginPath(); c.arc(p.x, p.y, 11 * k, 0, 7); c.fillStyle = '#1a1a1a'; c.fill(); } });
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 5; i++) { const p = P(i), on = M.bulbs[i] * gymInBulbFlicker(i, t); if (on <= 0.05) continue; const g = ctx.createRadialGradient(p.x, p.y, 45 * k, p.x, p.y, 140 * k);
+    g.addColorStop(0, `rgba(255,200,130,${0.3 * on})`); g.addColorStop(1, 'rgba(255,170,100,0)'); ctx.fillStyle = g; ctx.fillRect(p.x - 140 * k, p.y - 140 * k, 280 * k, 280 * k); }
+  ctx.restore();
 }
 function gymInLight(o = {}) {
   const mood = o.mood || 'evening';
