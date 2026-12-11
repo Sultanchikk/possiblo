@@ -315,10 +315,11 @@ bram.keys = [
   [60.95, BK({ lean: 0.06, hp: 0.06, RH: [0.4, -0.08, 1.06], RHc: CK.CURL.pinch, roll: -0.18, hy: 0.1 }), 'io'], [61.25, BK({ lean: 0.06, RH: [0.4, -0.08, 1.06], RHc: CK.CURL.pinch, roll: -0.18, hy: 0.1 })],
   [61.45, BK({ lean: 0.06, RH: [0.4, -0.08, 1.06], RHc: CK.CURL.pinch, roll: 0.18, hy: -0.1 }), 'io'], [61.7, BK({ lean: 0.06, RH: [0.4, -0.08, 1.06], RHc: CK.CURL.pinch, roll: 0.18, hy: -0.1 })],
   [61.85, BK({ lean: 0.1, RH: [0.12, -0.22, 0.7], RHc: CK.CURL.open, RHr: 1.4 }), 'io'], [61.95, BK({ lean: 0.1, RH: [0.12, -0.22, 0.62], RHc: CK.CURL.open, RHr: 1.4 }), 'io'], [62.4, BK({})], [68, BK({ hp: 0.1 })]];
-bram.face = [[[0, 'normal, level, dash'], [9.4, 'normal, raised, dash'], [10.6, 'normal, level, dash'], [15.3, 'normal, sad, dash'], [17.3, 'normal, level, dash'], [18.3, 'normal, raised, o'], [18.9, 'normal, level, dash'], [19.5, 'normal, frown, grim'], [20.4, 'normal, level, dash'], [33.9, 'normal, level, dash'], [42.0, 'normal, frown, dash'], [45.2, 'normal, level, dash'], [61.0, 'normal, frown, dash'], [62.3, 'normal, level, dash']], [2.2, 9.8, 16.1, 23.7, 26.4, 31.8, 40.1, 44.0, 60.3, 64.6, 67.0], [[0, 0.3, -0.7], [5.5, 0.6, 0.0], [7.6, 0.2, -0.2], [15.4, 0.0, -0.9], [17.4, 0.2, -0.2], [19.4, 0.3, 0.0], [22.9, 0.0, 0.0], [25.2, 0.2, -0.8], [29.3, 0.2, -0.3], [33.9, 0.0, -1.0], [58.8, 0.0, -0.2], [60.9, -0.5, 0], [61.3, 0.5, 0], [62.4, 0.2, -0.3], [64.0, 0.3, -0.5]]];
+bram.face = [[[0, 'normal, level, dash'], [9.4, 'normal, raised, dash'], [10.6, 'normal, level, dash'], [15.3, 'normal, sad, dash'], [17.3, 'normal, level, dash'], [18.3, 'normal, raised, o'], [18.9, 'normal, level, dash'], [19.5, 'normal, frown, grim'], [20.4, 'normal, level, dash'], [22.9, 'sleepy, level, dash'], [25.2, 'normal, level, dash'], [33.9, 'normal, level, dash'], [42.0, 'normal, frown, dash'], [45.2, 'normal, level, dash'], [61.0, 'normal, frown, dash'], [62.3, 'normal, level, dash']], [2.2, 9.8, 16.1, 23.7, 26.4, 31.8, 40.1, 44.0, 60.3, 64.6, 67.0], [[0, 0.3, -0.7], [5.5, 0.6, 0.0], [7.6, 0.2, -0.2], [15.4, 0.0, -0.9], [17.4, 0.2, -0.2], [19.4, 0.3, 0.0], [22.9, 0.0, 0.0], [25.2, 0.2, -0.8], [29.3, 0.2, -0.3], [33.9, 0.0, -1.0], [58.8, 0.0, -0.2], [60.9, -0.5, 0], [61.3, 0.5, 0], [62.4, 0.2, -0.3], [64.0, 0.3, -0.5]]];
 const BLINE = [22.94, 0.005, [0.01, 0.05, 0.11, 0.14, 0.64, 1.0, 1.0, 1.0, 1.0, 0.95, 0.9, 0.73, 0.66, 0.89, 0.73, 0.41, 0.07, 0.16, 0.03, 0.0, 0.0, 0.02, 0.66, 0.68, 0.24, 0.13, 0.1, 0.07, 0.3, 0.31, 0.32, 0.29, 0.37, 0.84, 0.79, 0.91, 0.84, 0.67, 0.12, 0.01, 0.01, 0.0, 0.01, 0.18, 0.21, 0.1, 0.67, 0.6, 0.55, 0.68, 0.49, 0.4, 0.24, 0.02, 0.02, 0.02, 0.02, 0.02, 0.01, 0.01, 0.0, 0.0, 0.0]];
 const LLINE = [48.42, 0.01, [0.06, 0.44, 0.74, 1.0, 1.0, 1.0, 0.96, 0.67, 0.62, 0.7, 0.6, 0.44, 0.27, 0.17, 0.08, 0.03, 0.02, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.1, 0.23, 0.23, 0.14, 0.76, 0.84, 0.81, 0.76, 0.73, 0.66, 0.57, 0.47, 0.32, 0.29, 0.19, 0.07, 0.02, 0.02, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.02, 0.03, 0.08, 0.53, 0.73, 1.0, 0.65, 0.28, 0.18, 0.13, 0.12, 0.13, 0.08, 0.03, 0.02, 0.01, 0.0, 0.0, 0.0, 0.0]];
 function lipWord(L, t) { const i = Math.round((t - L[0] + L[1]) * 30); if (i < 0 || i >= L[2].length) return null; const v = L[2][i]; return v > 0.62 ? 'shout' : v > 0.22 ? 'o' : 'dash'; }
+const lipWordCalm = (L, t) => { const w = lipWord(L, t); return w === 'shout' ? 'o' : w; };   // Bram's flat verdict: small mouth shapes only
 
 // ================================================================ Lilia (cast kit): stool by the door, the rim of the hole, the cellar
 const LST = CK.P0({ hz: 0.63, lean: 0.12, hp: 0.0, LF: [0.34, 0.12], RF: [0.36, -0.1], LH: [0.28, 0.14, 0.86], RH: [0.3, -0.12, 0.86], LHc: CK.CURL.relax, RHc: CK.CURL.relax, poleL: [-0.3, 0.6, -1], poleR: [-0.3, -0.6, -1] });
@@ -701,7 +702,7 @@ function frameC05(tIn) {
   // Kirito
   const night = st >= 58.81; setBare(KC, 'L', !night || st >= 64.95); setBare(KC, 'R', !night);
   for (const k in KC.o) { const m = KC.o[k]; if (m && m.isObject3D && !/^(nl|gcf|band|tail|smear|face)/.test(k)) m.visible = true; }
-  poseK(st); const J = rig('K', st); curST = st;
+  poseK(st); const J = rig('K', st); curST = st; if (Sh.id === 'c05_s001') for (const m of K_ALL()) m.visible = false;   /* the top-down bench insert: his head from above read as a giant face */
   KRH.copy(KC.o.glR.position); KCHEST.copy(J.elL.clone().lerp(J.wrL, 0.55).add(V3(0, 0, 0.045)));   // the hit lands on the bare LEFT forearm, the one lying in front (the right one is hidden behind it against the belly)
   sleevesUp(st >= 18.75 && st < 30.3);
   const mat = applyMat(st);
@@ -722,7 +723,7 @@ function frameC05(tIn) {
   // Bram: the held prop, contact fits (taps, the hit, the file, the coal)
   const heldB = st >= 42.0 && st < 45.16 ? tongs : st >= 25.2 && st < 27.0 && Sh.id !== 'c05_s017' ? fileP : st < 58.81 ? hammer : null;
   for (const p of [hammer, fileP, tongs]) p.visible = p === heldB; bram.held.R = heldB; bram.grip = { R: !!heldB };
-  const bf = bram.face; const lw = lipWord(BLINE, t); const fw = faceAtWords(bf, st); bram.face = [[[0, lw ? fw.replace(/,[^,]*$/, ', ' + lw) : fw]], bf[1], bf[2]];
+  const bf = bram.face; const lw = lipWordCalm(BLINE, t); const fw = faceAtWords(bf, st); bram.face = [[[0, lw ? fw.replace(/,[^,]*$/, ', ' + lw) : fw]], bf[1], bf[2]];
   const tapT = [4.6, 4.9, 5.2], tapI = ['steel', 'diamond', 'tungsten'];
   let bfit = null;
   for (let i = 0; i < 3; i++) { const k = st - tapT[i]; if (k > -0.16 && k < 0.14) bfit = [ITEM[tapI[i]].clone().add(V3(0, 0, 0.06 + 0.09 * Math.min(1, Math.abs(k) / 0.12) ** 2)), hammer.userData.face, 1]; }
