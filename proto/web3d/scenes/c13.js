@@ -124,6 +124,7 @@ const GLOVE = new THREE.Group(); scene.add(GLOVE); { const gm = toon('#d8d2cc', 
   const cf = M(geo(...capsuleGeo(0.035, 0.06, 0.066)), gm, 0.008); GLOVE.add(cf); cf.position.set(-0.05, 0, 0); cf.quaternion.setFromUnitVectors(ZUP, V3(-1, 0, 0.05).normalize()); cf.scale.set(1, 0.55, 1);
   const loop = M(geo(...tubeGeo(Array.from({ length: 13 }, (_, i) => V3(-0.08 - 0.03 * Math.sin(i / 12 * Math.PI), 0.0, 0.03 * Math.cos(i / 12 * Math.PI) - 0.0)), 0.003, 5)), toon('#6a5a4a', '#2a2018'), 0.001); GLOVE.add(loop); }
 GLOVE.position.copy(FORGE_NAIL).add(V3(-0.05, -0.05, -0.12)); GLOVE.rotation.set(Math.PI / 2, 0, -Math.PI / 2 + 0.15);
+{ GLOVE.updateMatrixWorld(true); const c = GLOVE.localToWorld(V3(-0.1, 0, 0.0)); const n = M(new THREE.CylinderGeometry(0.006, 0.006, 0.12, 6).rotateX(Math.PI / 2), toon('#3a3a40', '#0a0a0c', { rim: '#ffffff' }), 0.002); n.rotation.set(0, 0, 0); n.quaternion.setFromUnitVectors(V3(0, 0, 1), V3(0, 1, 0)); n.position.set(c.x, FORGE_Y1 - 0.06, c.z + 0.01); SETS.forge.push(n); }   // the nail through the glove's cuff loop
 const SOFT = plane(0.5, 0.22, new THREE.MeshBasicMaterial({ map: texCanvas(512, 224, (c, w, h) => { c.clearRect(0, 0, w, h); c.font = 'bold 120px "Comic Sans MS", "Chalkboard", cursive'; c.textAlign = 'center'; c.fillStyle = 'rgba(240,236,226,.9)'; c.fillText('SOFT.', w / 2, 160);
   c.globalCompositeOperation = 'destination-out'; const r = rng(3); for (let i = 0; i < 1400; i++) { c.fillStyle = `rgba(0,0,0,${r() * 0.6})`; c.fillRect(r() * w, r() * h, 1 + r() * 3, 1 + r() * 2); } }), transparent: true, depthWrite: false }), V3(FORGE_NAIL.x + 0.02, FORGE_Y1 - 0.013, 1.72), V3(0, -1, 0));
 SETS.forge.push(SOFT, GLOVE, PR.button, PR.stool);
@@ -201,7 +202,7 @@ const LS = P0({ hz: 0.53, lean: 0.25, hp: 0.45, LF: [0.38, 0.12], RF: [0.4, -0.1
 const wr = (t, a, b) => { const u = tr(t, a, b); return [0.44 + 0.0 * u, -0.14 + 0.18 * u + 0.008 * Math.sin(t * 40), 0.955 + 0.006 * Math.abs(Math.sin(t * 22))]; };
 LIL.keys = t => {
   if (t < 26) { const look = env(t, 20.45, 21.75, 0.25); let RH = t < 18.9 ? wr(t, 17.6, 18.85) : t < 19.6 ? [0.44 + 0.0, -0.14 + 0.18 * tr(t, 19.0, 19.45), 0.952] : [0.4, -0.06, 0.96];
-    return PK(LS, { RH, hp: 0.45 - 0.55 * look, hyw: 1.0 * look, twist: 0.2 * look, lean: 0.25 - 0.12 * look }); }
+    const wr2 = env(t, 17.4, 19.55, 0.3); return PK(LS, { RH, hp: 0.45 - 0.55 * look, hyw: 1.0 * look, twist: 0.2 * look, lean: 0.25 - 0.12 * look }); }
   if (t < 41) { const up = ss((t - 38.6) / 0.35); return PK(LS, { hz: lerp(0.53, 0.82, up), lean: lerp(0.25, 0.05, up), hp: lerp(0.3, -0.05, up), yaw: -1.5 * up, LF: [lerp(0.38, 0.04, up), 0.12], RF: [lerp(0.4, -0.04, up), -0.12], LFz: 0.06 * Math.sin(Math.PI * up), RFz: 0.06 * Math.sin(Math.PI * up), ...(up > 0.001 && up < 0.999 ? { _stepL: [[0, 0], [1, 0], 0], _stepR: [[0, 0], [1, 0], 0] } : {}),   /* QA: a step, not a slide */   /* the feet step off the rung (no slide) */
     LH: [lerp(0.42, 0.34, up), lerp(0.14, 0.15, up), lerp(0.95, 1.32, up)], RH: [lerp(0.44, 0.34, up), lerp(-0.08, -0.15, up), lerp(0.96, 1.32, up)], RHc: up > 0.5 ? CURL.hold : CURL.pinch, LHc: up > 0.5 ? CURL.hold : CURL.relax }); }
   const lau = Math.max(0, Math.sin((t - 44.1) * 18)) * env(t, 44.0, 45.0, 0.1); return PK(LS, { hp: 0.1 - 0.15 * lau, hyw: -0.8, twist: -0.3, lean: 0.12 - 0.05 * lau, RH: [0.3, -0.2, 0.85], RHc: CURL.relax, LH: [0.1, 0.32, 1.12], LHc: CURL.relax }); };
@@ -272,7 +273,7 @@ const SHOTS = [
   { id: 's012', a: 17.52, b: 18.92, set: 'forge', v: 'day', who: ['LIL'], dof: 1, cam: u => [BOOK.clone().add(V3(0.2, 0.0, 0.46)), BOOK.clone().add(V3(0.035, 0.0, 0)), 34] },
   { id: 's013', a: 18.92, b: 20.4, set: 'forge', v: 'day', who: ['LIL'], cam: u => [LB.clone().add(V3(-0.25, -1.55, 1.2)), LB.clone().add(V3(0.3, 0.05, 0.92)), 28] },
   { id: 's014', a: 20.4, b: 21.8, set: 'forge', v: 'day', who: ['LIL'], dof: 1, cam: u => { const h = CK.rigC(LIL, 21.1).hc; return [h.clone().add(V3(-0.45, 0.95, 0.04)), h.clone().add(V3(0, 0, -0.02)), 36]; } },
-  { id: 's015', a: 21.8, b: 23.25, set: 'forge', v: 'day', who: ['K', 'VH', 'LILH'], cam: u => [LB.clone().add(V3(-0.15, 0, 1.22)), V3(-1.6, 4.1, 1.0), 24] },
+  { id: 's015', a: 21.8, b: 23.25, set: 'forge', v: 'day', who: ['K', 'VH', 'LILH'], cam: u => [LB.clone().add(V3(-0.15, -0.75, 1.22)), V3(-1.6, 4.1, 1.0), 24] },
   { id: 's016', a: 23.25, b: 25.35, set: 'forge', v: 'day', who: ['K', 'VH'], shake: 1, cam: u => [KF.clone().add(V3(1.45, 1.35, 1.25)), FORGE_ANVIL.clone().add(V3(-0.15, 0, 1.0)), 28] },
   { id: 's017', a: 25.35, b: 26.1, set: 'forge', v: 'day', who: ['K'], dof: 1, cam: u => [FORGE_BARREL.clone().add(V3(-0.25, -0.8, 1.05)), FORGE_BARREL.clone().add(V3(0, 0, 0.7)), 40] },
   { id: 's018', a: 26.1, b: 26.85, set: 'forge', v: 'day', who: ['K'], dof: 1, cam: u => { const p = PR.tongs.userData.tip(); return [p.clone().add(V3(0.42, -0.42, 0.12)), p, 40 + 8 * EASE.io(u)]; } },
