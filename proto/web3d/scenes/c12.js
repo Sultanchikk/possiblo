@@ -85,7 +85,7 @@ const VHC = VB.o.head.position.clone();                                   // the
 const cheek = () => { const J = CK.rigC(VB, 0); return J.hc.clone().add(ap(J.Mh, 0.045 * VB_S, 0.185 * VB_S, -0.05 * VB_S)); };
 // Kirito and Lilia on the summit: Kirito faces the stone face, a step from it; Lilia a step behind him
 const KC_AT = VHC.clone().addScaledVector(VL, 0.64).addScaledVector(VF, 0.12); KC_AT.z = Math.max(topAt(KC_AT.x, KC_AT.y), cheek().z - 1.42);
-const LC_AT = KC_AT.clone().addScaledVector(VL, 0.92).addScaledVector(VF, -0.1); LC_AT.z = topAt(LC_AT.x, LC_AT.y) + 0.02;
+const LC_AT = KC_AT.clone().addScaledVector(VL, 0.82).addScaledVector(VF, -0.1); LC_AT.z = Math.max(topAt(LC_AT.x, LC_AT.y) + 0.02, KC_AT.z - 0.22);   // on a ledge level with him, so the held hands meet
 console.log('summit', SUM.toArray().map(v => v.toFixed(2)), 'rockK', topAt(KC_AT.x, KC_AT.y).toFixed(2), 'rockL', topAt(LC_AT.x, LC_AT.y).toFixed(2), VHC.toArray().map(v => v.toFixed(2)), 'K', KC_AT.toArray().map(v => v.toFixed(2)), 'L', LC_AT.toArray().map(v => v.toFixed(2)));
 // ================================================================ Kirito: world targets for hands, foot heights (scene extension of the core rig; request ch-f #1)
 // KX.ht.L / KX.ht.R: t => [world wrist target, weight]; pose fields LFz / RFz lift a foot (m) so he can stand and climb on uneven rock.
@@ -217,7 +217,7 @@ for (let i = 0; i < 11; i++) { const y = 9.6 + i * 0.85 + (i % 3) * 0.25, x = -2
 // ================================================================ rock: ledges for the summit, the empty hollow, slabs and seats in the shallows
 const BAS = CK.toonT('#2a2c34', '#060608', { map: CK.TX.crust, ts: 2.2, rim: '#7a88b8', rimAmt: 0.6, mid: '#15161c', spec: 0.25, specCol: '#9aaad0' });
 function slab(at, a, b, c, seed, rot = 0) { const m = M(CK.lumpGeo(a, b, c, seed, 0.22, 16, 10), BAS, 0.012); m.position.copy(at).add(V3(0, 0, -c * 0.92)); m.rotation.z = rot; return m; }
-const LEDGE = [slab(KC_AT, 0.7, 0.55, 0.6, 11, YAW_C), slab(LC_AT, 0.65, 0.5, 0.55, 12, YAW_C),
+const LEDGE = [slab(KC_AT, 0.7, 0.55, 0.6, 11, YAW_C), slab(LC_AT, 0.65, 0.55, 0.55 + Math.max(0, LC_AT.z - topAt(LC_AT.x, LC_AT.y)), 12, YAW_C),
   slab(KC_AT.clone().addScaledVector(VF, -0.15).addScaledVector(VL, -0.5).add(V3(0, 0, -0.1)), 0.5, 0.45, 0.5, 13)];
 // a collar of basalt round Vey's chest: he is still half inside the hill
 const COLLAR = []; { const c0 = VNECK.clone().add(V3(0, 0, -0.32 * VB_S)); for (let i = 0; i < 7; i++) { const a = VYAW + i / 7 * 6.283 + 0.3, rr = 0.34 + (i % 2) * 0.06;
