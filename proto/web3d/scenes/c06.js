@@ -56,7 +56,7 @@ const vey = CK.person('vey', { home: [VS.clone(), VYAW], keys: [[0, P0()]] });
 // the coat closes over dark trousers (the open coat over bare stone hips read as a crotch in the inserts): stone stays in the hands, face and chest
 { vey.skirts[0].o.open = 0.22; const TROU = toon('#26242c', '#0c0b10', { rim: '#c8d0ff', rimAmt: 0.7, mid: '#1a181f' }); for (const k of ['pelvis', 'tgL', 'tgR', 'shL', 'shR']) if (vey.o[k]) vey.o[k].material = TROU; }
 vey.s = t => vScale(t);
-const vey13 = CK.person('vey13', { home: [V3(2.0, 1.55, 0), Math.PI / 2], keys: [[0, P0()]] });
+const vey13 = CK.person('vey13', { home: [V3(2.0, 1.55, 0.22), Math.PI / 2], keys: [[0, P0()]] });
 const vmom = CK.person('vey_mother', { home: [V3(2.0, 2.25, 0), -Math.PI / 2], keys: [[0, P0()]] });
 const lil = CK.person('lilia14', { home: [LSTALL.clone(), 1.9], keys: [[0, P0()]] });
 const bram = CK.person('bram', { home: [V3(3.75, 1.8, 0), 0], keys: [[0, P0()]] });
@@ -182,7 +182,7 @@ bram.keys = [[0, BB], [52.3, CK.PK(BB, { hp: -0.18 })], [52.75, CK.PK(BB, { hp: 
 bram.face = [[[0, 'normal, frown, dash'], [52.85, 'normal, frown, o'], [53.0, 'normal, frown, dash']], [50.6, 53.6], [[49.5, 0.3, 0.3]]];
 vey13.keys = [[0, P0({ hz: 0.52, lean: 0.1, LF: [0.38, 0.12], RF: [0.36, -0.12], RH: [0.4, -0.06, 1.09], RHc: CURL.open, RHr: 0.5, LH: [0.3, 0.2, 0.95], hp: 0.1 })],
   [15.2, P0({ hz: 0.52, lean: 0.12, LF: [0.38, 0.12], RF: [0.36, -0.12], RH: [0.4, -0.06, 1.09], RHc: CURL.open, RHr: 0.5, LH: [0.3, 0.2, 0.95], hp: 0.15 })], [15.7, P0({ hz: 0.52, lean: 0.1, LF: [0.38, 0.12], RF: [0.36, -0.12], RH: [0.3, -0.1, 1.07], RHc: CURL.relax, LH: [0.3, 0.2, 0.95], hp: 0.3 }), 'io'], [60, P0({ hz: 0.52, lean: 0.1, LF: [0.38, 0.12], RF: [0.36, -0.12], RH: [0.3, -0.1, 1.07], LH: [0.3, 0.2, 0.95], hp: 0.3 })]];
-CK.hold(vey13, 'R', tt => [V3(2.04, 1.95 - 0.22 * ss((tt - 15.3) / 0.6), 0.81), 1]);   /* after she lets go his hand slides back along the tabletop; lifting it off showed a hand floating over the table with the arm hidden behind it */   /* his open hand lies on the tabletop (the 13-year-old's scale put the keyed hand under it); it drifts back to his lap after she lets go */
+CK.hold(vey13, 'R', tt => [V3(2.1, 1.84 - 0.12 * ss((tt - 15.8) / 0.6), 0.8), 1]);   /* round 16: closer so the forearm lies on the table in view; after she lets go the hand stays out 0.5 s, then slides back */   /* after she lets go his hand slides back along the tabletop; lifting it off showed a hand floating over the table with the arm hidden behind it */   /* his open hand lies on the tabletop (the 13-year-old's scale put the keyed hand under it); it drifts back to his lap after she lets go */
 vey13.face = [[[0, 'normal, sad, dash'], [15.3, 'closed, sad, dash'], [15.8, 'normal, sad, dash']], [14.0, 17.6], [[13.1, 0.0, 0.5], [15.6, -0.4, -0.4]]];
 vmom.keys = [[0, P0({ lean: 0.2, hp: 0.25, RH: [0.45, -0.1, 0.95], RHc: CURL.hold, LH: [0.3, 0.2, 0.9] })], [14.9, P0({ lean: 0.2, hp: 0.25, RH: [0.45, -0.1, 0.95], RHc: CURL.hold, LH: [0.3, 0.2, 0.9] })],
   [15.3, P0({ lean: 0.1, hp: 0.1, RH: [0.2, -0.2, 0.8], RHc: CURL.relax })], [15.9, P0({ yaw: 2.6, lean: 0.05, hp: 0.3, RH: [0.1, -0.2, 0.8] }), 'io'], [60, P0({ yaw: 2.6, lean: 0.08, hp: 0.35, RH: [0.25, -0.15, 0.9], LH: [0.25, 0.15, 0.9] })]];
@@ -225,7 +225,7 @@ const PARTS = {};
   // s006 near misses: five passers-by hands reach toward his stone hand and snap away a few cm short (people out of frame)
   PARTS.miss = [['#f0c8a0', '#3a6a9a'], ['#c89068', '#7a3a2a'], ['#e8b890', '#4a4a4a'], ['#a87050', '#2a6a4a'], ['#f4d0b0', '#8a6a2a']].map(([sk, cl]) => {
     const sm = toon(sk, '#6a4030', { rim: '#ffffff' }), slm = toon(cl, '#101820', { rim: '#ffffff' });
-    const sl = M(geo(...capsuleGeo(0.5, 0.042, 0.046, 12, 4)), slm, 0.004); sl.visible = false;
+    const sl = M(geo(...capsuleGeo(3.0, 0.042, 0.05, 12, 4)), slm, 0.004); sl.visible = false;
     const H = CK.makeHand([], sm, null, 0.003); CK.handVisible(H, false); return { sl, H }; });
   // stone flowing up Vey's arm while he takes the fountain; the new crack on his jaw; grit and soot
   const cm2 = CK.CONC(); PARTS.flow = Array.from({ length: 26 }, () => { const m = M(CK.lumpGeo(0.05, 0.045, 0.04, Math.floor(r() * 999), 0.3, 10, 7), cm2, 0.003); m.visible = false; return { m, ph: r(), k: 0.6 + r() * 0.8 }; });
@@ -261,13 +261,13 @@ S(5.7, 7.3, 'c06_s004', 'square', { cam: (t, u) => { const J = vAt(t), sd = V3(-
 S(7.3, 8.4, 'c06_s005', 'square', { cam: (t, u) => { const J = vAt(t), sd = V3(-VDIR.y, VDIR.x, 0); const pc = vey.hands.R.frame.Wr.clone().add(V3(0, 0, -0.07)); look(pc.clone().addScaledVector(sd, -0.95).addScaledVector(VDIR, 0.35).add(V3(0, 0, -0.25)), pc.clone().add(V3(0, 0, -0.14)), 32); }, dof: 6, fg: () => C_ALL(vey),
   ov: (t) => popText(t, 7.45, '19', [W * 0.72, H * 0.3], 150) });
 // s006 track at hand height: every hand that comes near curves away; odometer "6 YEARS"
-S(8.4, 10.78, 'c06_s006', 'square', { cam: (t, u) => { const J = vAt(t), sd = V3(-VDIR.y, VDIR.x, 0); look(J.wrR.clone().addScaledVector(sd, -1.6).add(V3(0, 0, 0.15)), J.wrR.clone().addScaledVector(VDIR, 0.5), 26); }, dof: 3, fg: () => C_ALL(vey),
+S(8.4, 10.78, 'c06_s006', 'square', { cam: (t, u) => { const J = vAt(t), sd = V3(-VDIR.y, VDIR.x, 0); look(J.wrR.clone().addScaledVector(sd, -1.6).add(V3(0, 0, 0.15)), J.wrR.clone().addScaledVector(VDIR, 0.5), 26); }, dof: 3, fg: () => C_ALL(vey).concat(PARTS.miss ? PARTS.miss.flatMap(({ sl, H }) => [sl, H.palm, ...H.f.flat(), ...H.th]) : []),
   ov: (t) => FX.odometer(t, { t0: 9.0, value: 6, suffix: ' YEARS', at: [W * 0.6, H * 0.22], anchor: vAt(t).wrR.clone(), size: 100, dur: 0.9, hold: 0.8 }) });
 // s007 TOUCH COUNT, inverted: his open stone palm, a cold grey ring ticks once and waits
 S(10.78, 13.07, 'c06_s007', 'square', { cam: (t, u) => { const h = vey.hands.R.frame, J = vAt(t), pc = h.Wr.clone().addScaledVector(h.d, 0.08); look(pc.clone().add(ap(J.Y, 0.45, -0.55, 0.42 - 0.05 * u)), pc, 36 + 4 * u); }, dof: 7, fg: () => C_ALL(vey),
   ov: (t) => { const h = vey.hands.R.frame; FX.touchCount(t, { t0: 11.6, at: h.Wr.clone().addScaledVector(h.d, 0.08), r: 190, color: 'grey', mode: 'empty', ticks: [0.45, 9, 9], fadeAt: 1.55 }); } });
 // s008 flashback, desaturated, low from under the kitchen table: Vey at 13 holds out his hand; his mother holds it; the count fails; she lets go and turns to the sink
-S(13.07, 15.95, 'c06_s008', 'home', { cam: (t, u) => look(V3(2.8 - 0.04 * u, 2.2, 0.86), V3(2.0, 1.62, 1.0), 24)   /* low, from under the table edge on the mother's side: the boy's face, his held-out hand, her hands over it */, dof: 1, ov: (t) => flashTint(t, 0) });
+S(13.07, 15.95, 'c06_s008', 'home', { cam: (t, u) => look(V3(2.95 - 0.04 * u, 2.1, 1.28), V3(2.02, 1.66, 1.08), 22)   /* low, from under the table edge on the mother's side: the boy's face, his held-out hand, her hands over it */, dof: 1, ov: (t) => flashTint(t, 0) });
 // s009 timelapse on the young face: warm ghost hand-prints glow one by one and the concrete crawls over each
 S(15.95, 19.34, 'c06_s009', 'home', { cam: (t, u) => { const J = CK.rigC(vey13, t); look(J.hc.clone().add(ap(J.Mh, 0.95 - 0.3 * EASE.io(u), 0.1, 0.02)), J.hc.clone(), 34); }, dof: 4, fg: () => C_ALL(vey13), ov: (t) => { ghostPrints(t); flashTint(t, 1); } });
 // s010 low at the child's height: she toddles to him and reaches; her mother snatches her up; the balloon floats away
@@ -442,11 +442,11 @@ function ghostAt(t, st) {
   const gOn = t >= 30.1 && t < 30.7; show(PARTS.ghost, gOn);
   if (gOn) { const h = vey.hands.R.frame, k = EASE.out(clamp((t - 30.1) / 0.35, 0, 1)); CK.poseHand(PARTS.ghost, h.Wr.clone().add(V3(0, 0, 0.35 * k)), h.d, h.n.clone().negate(), -1, { RHc: CURL.open }, 'R', vScale(st) * 1.25);
     const c = clamp((t - 30.35) / 0.25, 0, 1); PARTS.ghostM.color.copy(hex('#e8eef8').lerp(hex('#a8a49a'), c)); PARTS.ghostM.opacity = 0.55 + 0.4 * c; }
-  { const on6 = Sh.id === 'c06_s006', TI = [8.62, 9.05, 9.5, 9.92, 10.32], wr = vey.hands.R.frame.Wr.clone(), sd = V3(-VDIR.y, VDIR.x, 0);
-    const DIRS = [[0.6, 0.8, 0.1], [0.9, -0.3, 0.3], [0.55, 0.55, -0.25], [0.35, -0.9, 0.05], [0.8, 0.25, 0.45]];
+  { const on6 = t >= 8.4 && t < 10.78, TI = [8.62, 9.05, 9.5, 9.92, 10.32], wr = vAt(t).wrR.clone().add(V3(0, 0, -0.11)),   /* aim at the hanging hand's middle, not the wrist */ sd = V3(-VDIR.y, VDIR.x, 0);
+    const DIRS = [[0, 0.97, 0.1], [0, -0.9, 0.35], [0, -0.75, 0.6], [0, -0.97, -0.1], [0, 0.6, 0.75]];   /* mostly across the frame: arms aimed at the lens overlapped his hand on screen */   /* from the camera side: from behind him they hid behind the coat */
     PARTS.miss.forEach(({ sl, H }, i) => { const p = (t - TI[i]) / 0.5, vis = on6 && p > 0 && p < 1; sl.visible = vis; CK.handVisible(H, vis); if (!vis) return;
-      const [a1, b1, c1] = DIRS[i], dir = sd.clone().multiplyScalar(a1).addScaledVector(VDIR, b1).add(V3(0, 0, c1)).normalize();
-      const gap = p < 0.62 ? 0.05 + 0.55 * (1 - EASE.out(p / 0.62)) : 0.05 + 0.8 * EASE.out(clamp((p - 0.62) / 0.14, 0, 1));   // slow reach, 2-frame snap back
+      const [a1, b1, c1] = DIRS[i], toC = sd.clone().negate(),   /* from the s006 camera formula (cam.position is stale on a shot's first frame) */ rt = V3(-toC.y, toC.x, 0), dir = toC.clone().multiplyScalar(-a1).addScaledVector(rt, b1).add(V3(0, 0, c1)).normalize();   /* camera-relative: toward the lens and across the frame */
+      const gap = p < 0.62 ? 0.14 + 0.75 * (1 - ss(p / 0.62)) : 0.14 + 0.8 * EASE.out(clamp((p - 0.62) / 0.14, 0, 1));   // slow reach, 2-frame snap back
       const tip = wr.clone().addScaledVector(dir, gap), wrst = tip.clone().addScaledVector(dir, 0.16);
       sl.position.copy(wrst); sl.quaternion.setFromUnitVectors(V3(0, 0, 1), dir);
       const side = i % 2 ? 'L' : 'R'; CK.poseHand(H, wrst, dir.clone().negate(), V3(0, 0, -1).addScaledVector(dir, -dir.z).normalize(), 1, { [side + 'Hc']: p < 0.62 ? CURL.relax : CURL.fist }, side, 1.0); }); }
