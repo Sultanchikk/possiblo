@@ -316,7 +316,7 @@ SHOT.s019 = (t, tl) => { kUse('s019'); useGiant('river'); const p = PHIT || KP; 
     for (let i = 0; i < 12 * k; i++) { px -= 40 + r() * 30; py += (r() - 0.4) * 30; g.lineTo(px, py); } g.stroke(); g.restore(); }] }; };
 SHOT.s020 = (t, tl) => { kUse('s020'); useGiant('river'); KXF = FLIGHT; BCROWD_ON = true; LIL_ON = true; LIL.home = [LILB, Math.PI]; LIL.keys = [[0, LILPOSE], [42.7, LILPOSE], [43.0, PK(LILPOSE, { LH: [0.1, 0.25, 1.55], RH: [0.1, -0.25, 1.55] }), 'out']];
   if (t > 42.35) { steamUp(V3(-14, 2, 0), 42.35, 42.9, { n: 60, size: 6, spread: 14, rise: 12, grow: 2.5, op: 0.6, life: 2.0, col: '#f4ecea' }); }
-  const u = EASE.io(tl / 1.03); return { cam: [V3(14 + 8 * u, -28 - 10 * u, 13 + 5 * u), V3(-12, 4, 5), 22], giantXF: giantLie,
+  const u = EASE.io(tl / 1.03); return { noClear: true, cam: [V3(8 + 4 * u, -22 - 6 * u, 10 + 4 * u), V3(-12, 4, 5), 26], giantXF: giantLie,
     over: [t2 => { const k = t2 - 42.45; if (k > 0 && k < 0.5) { g.save(); g.globalAlpha = 0.7 * (1 - k / 0.5); g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); g.restore(); } }] }; };
 // ---- s021: flash: steel leaned on him (chunk 10); then back: he stares from the far bank
 SHOT.s021a = (t, tl) => { kUse('s021a'); GIANT_ON = true; GIANT.home = [V3(0, 37, townZ(37) - 0.4), -Math.PI / 2]; GIANT.keys = [[0, PK(gBase, { LF: [0.303, 0.14], RF: [-0.303, -0.14] })]]; TOFF = () => ss((t - 43.1) / 0.6);
