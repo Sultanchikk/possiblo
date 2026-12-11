@@ -3,6 +3,7 @@
 // SPREAD.uSeam = 1 while spreading; faceMaterial(ch, u, name) turns the eyes. prev = the material he already is (or null = his own colours).
 // Back to skin (Lilia's touch): setMat('skin', 'brass') and grow uRadius from her touch: inside the front he is himself again, outside still brass.
 // One SPREAD per scene: one transforming character at a time. Materials: steel brass glass diamond tungsten meteor rubber ice wood concrete.
+// Clothes keep their own colour under a flood (user 2026-12-11: "the hoodie stays purple, the body takes the colour of what he turns into"): uCloth 0. Only skin (head, neck, bare hands, bare forearms) turns.
 // ---------------------------------------------------------------- KMAT: material palettes (cel base / mid / shade, spec, spec size, pattern)
 const KMAT = {
   skin:     null,
@@ -19,7 +20,7 @@ const KMAT = {
 };
 // shared uniforms of one transformation (every part of the character reads the same objects)
 const SPREAD = { uOrigin: { value: V3(0, 0, -9) }, uRadius: { value: 0 }, uPat: { value: 1 }, uMB: { value: hex('#ffffff') }, uMM: { value: hex('#ffffff') }, uMS: { value: hex('#ffffff') },
-  uSpec: { value: hex('#ffffff') }, uSpecK: { value: 0.1 }, uEnv: { value: 0.5 }, uPEnv: { value: 0 }, uSeam: { value: 1 }, uCloth: { value: 0.88 }, uPrev: { value: 0 } ,
+  uSpec: { value: hex('#ffffff') }, uSpecK: { value: 0.1 }, uEnv: { value: 0.5 }, uPEnv: { value: 0 }, uSeam: { value: 1 }, uCloth: { value: 0 }, uPrev: { value: 0 } ,
   uPB: { value: hex('#ffffff') }, uPM: { value: hex('#ffffff') }, uPS: { value: hex('#ffffff') }, uPSpec: { value: hex('#ffffff') }, uPSpecK: { value: 0 }, uPPat: { value: -1 },
   uArmA: { value: V3() }, uArmB: { value: V3() }, uArmC: { value: V3() }, uArmR: { value: 0 } };   // uArmR > 0: the front only takes inside the capsule shoulder A - elbow B - fingertip C (an arm turning, not the hip beside it)
 const NOISE_GLSL = `
