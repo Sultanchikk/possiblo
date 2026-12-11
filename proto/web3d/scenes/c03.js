@@ -762,7 +762,7 @@ shot(41.82, 43.92, 'garage', (k, d) => {
   L(k, [V3(0.8, 5.07, 0), Math.PI - 0.25], [[0, P0({ lean: 0.18, hp: 0.25, RHc: CURL.hold })]], [[[0, 'normal, level, dash']], [], [[0, 0, -0.5]]], { bareR: true, ht: { R: () => [KC.o.glR.position.clone().add(V3(0.01, 0.0, 0.04)), 1] } });   /* her hand lies over his (not inside it) */
   const marks = [MARK.freckle.position, KC.o.nl0L.position, MARK.knuckle.position, J.elL];
   const c = HOLD_AT.clone().lerp(i === 3 ? J.hc : marks[i], 0.25 * clamp(kk / 0.5, 0, 1));
-  const HP = KC.o.glR.position.clone(); look(HP.clone().add(V3(0.32, -0.62, 0.5)), HP.clone().add(V3(0.02, 0.02, 0.06)), 32);   /* side-on, perpendicular to the line between them: two arms meeting in a clasp */   /* tight on the real clasp */
+  const HP = KC.o.glR.position.clone(); look(HP.clone().add(V3(0.05, 0.55, 0.5)), HP.clone().add(V3(0.0, 0.0, 0.03)), 30);   /* from over the bench: his sleeve, her sleeve, the clasp, his material hand flooding back to black */   /* low and to the side: his purple sleeve in from the left, her yellow sleeve from the right, the clasp in the middle */   /* side-on, perpendicular to the line between them: two arms meeting in a clasp */   /* tight on the real clasp */
   CLASPL.position.copy(HOLD_AT.clone().add(V3(0.15, -0.25, 0.25))); CLASPL.visible = true; POST.push(() => { CLASPL.visible = false; });
   over(() => FXC.touchCount(kk, { t0: 0, at: HP, r: 120, color: 'yellow', ticks: [0.07, 0.17, 0.27], pace: 'snap', tint: '#fff2b8' }));
   // ghost of the previous material on the frame edge (time-lapse look)
