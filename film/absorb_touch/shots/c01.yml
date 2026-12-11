@@ -185,7 +185,7 @@
     face: normal, level, grim
     note: 'marks (flash-forward, ch10-11 state, NO forearm crack yet): steel left shoulder, left index+middle fingers glass, grey tungsten stripe
       down the ribs, brass freckle left wrist, rubber knuckle, bark patch left elbow; left hand BARE (left glove hung on Bram''s nail), right
-      hand in worn leather glove'
+      hand in worn white glove'
   fx:
   - glow
   text: null
@@ -217,7 +217,7 @@
     face: normal, level, grim
     note: 'marks (flash-forward, ch10-11 state, NO forearm crack yet): steel left shoulder, left index+middle fingers glass, grey tungsten stripe
       down the ribs, brass freckle left wrist, rubber knuckle, bark patch left elbow; left hand BARE (left glove hung on Bram''s nail), right
-      hand in worn leather glove'
+      hand in worn white glove'
   fx: []
   text: null
   sfx:
@@ -267,7 +267,7 @@
     face: normal, level, grim
     note: 'marks (flash-forward, ch10-11 state, NO forearm crack yet): steel left shoulder, left index+middle fingers glass, grey tungsten stripe
       down the ribs, brass freckle left wrist, rubber knuckle, bark patch left elbow; left hand BARE (left glove hung on Bram''s nail), right
-      hand in worn leather glove'
+      hand in worn white glove'
   fx: []
   text: null
   sfx:
@@ -284,8 +284,8 @@
 - id: c01_s012
   kind: action
   lines: []
-  src: 'insert. His right hand in a worn leather glove. He flexes it. Under the leather is the only part of him still plain skin. SFX: leather
-    creak.'
+  src: 'insert. His right hand in a worn white glove. He flexes it. Under the glove is the only part of him still plain skin. SFX: glove
+      creak.'
   dur: 1.4
   set: mountain_town_night
   size: insert
@@ -300,13 +300,13 @@
     face: normal, level, grim
     note: 'marks (flash-forward, ch10-11 state, NO forearm crack yet): steel left shoulder, left index+middle fingers glass, grey tungsten stripe
       down the ribs, brass freckle left wrist, rubber knuckle, bark patch left elbow; left hand BARE (left glove hung on Bram''s nail), right
-      hand in worn leather glove'
+      hand in worn white glove'
   fx: []
   text: null
   sfx:
   - leather_creak
   music: drone_lava_low
-  note: right hand in the worn leather glove, palm side up, flexing into a fist; seams cracked, leather darkened by rain
+  note: right hand in the worn white glove, palm side up, flexing into a fist; seams frayed, white gone grey with rain
   dur_plan: 2.0
   t0: 26.4
 - id: c01_s013
@@ -327,7 +327,7 @@
     face: normal, sad, dash
     note: 'marks (flash-forward, ch10-11 state, NO forearm crack yet): steel left shoulder, left index+middle fingers glass, grey tungsten stripe
       down the ribs, brass freckle left wrist, rubber knuckle, bark patch left elbow; left hand BARE (left glove hung on Bram''s nail), right
-      hand in worn leather glove'
+      hand in worn white glove'
   fx: []
   text: null
   sfx:
@@ -387,7 +387,7 @@
   size: insert
   camera: static
   light: lava giant is the brightest thing in frame; red-orange glow from above, rain in every frame, steam where rain hits hot stone, wet asphalt
-    mirrors the glow; rain running off the leather
+    mirrors the glow; rain running off the white glove
   cast:
   - who: kirito
     age: 17
@@ -396,7 +396,7 @@
     face: normal, level, grim
     note: 'marks (flash-forward, ch10-11 state, NO forearm crack yet): steel left shoulder, left index+middle fingers glass, grey tungsten stripe
       down the ribs, brass freckle left wrist, rubber knuckle, bark patch left elbow; left hand BARE (left glove hung on Bram''s nail), right
-      hand in worn leather glove'
+      hand in worn white glove'
   fx: []
   text: null
   sfx:
@@ -461,7 +461,7 @@
     face: normal, frown, grim
     note: 'marks (flash-forward, ch10-11 state, NO forearm crack yet): steel left shoulder, left index+middle fingers glass, grey tungsten stripe
       down the ribs, brass freckle left wrist, rubber knuckle, bark patch left elbow; left hand BARE (left glove hung on Bram''s nail), right
-      hand in worn leather glove'
+      hand in worn white glove'
   - who: lava_giant
     do:
     - walk
@@ -522,7 +522,7 @@
     face: normal, level, grim
     note: 'marks (flash-forward, ch10-11 state, NO forearm crack yet): steel left shoulder, left index+middle fingers glass, grey tungsten stripe
       down the ribs, brass freckle left wrist, rubber knuckle, bark patch left elbow; left hand BARE (left glove hung on Bram''s nail), right
-      hand in worn leather glove'
+      hand in worn white glove'
   fx: []
   text: null
   sfx:
@@ -560,7 +560,7 @@
     face: normal, frown, grim
     note: 'marks (flash-forward, ch10-11 state, NO forearm crack yet): steel left shoulder, left index+middle fingers glass, grey tungsten stripe
       down the ribs, brass freckle left wrist, rubber knuckle, bark patch left elbow; left hand BARE (left glove hung on Bram''s nail), right
-      hand in worn leather glove'
+      hand in worn white glove'
   - who: lava_giant
     do:
     - step_over
@@ -593,7 +593,7 @@
     face: normal, frown, grim
     note: 'marks (flash-forward, ch10-11 state, NO forearm crack yet): steel left shoulder, left index+middle fingers glass, grey tungsten stripe
       down the ribs, brass freckle left wrist, rubber knuckle, bark patch left elbow; left hand BARE (left glove hung on Bram''s nail), right
-      hand in worn leather glove'
+      hand in worn white glove'
   - who: lava_giant
     do:
     - still

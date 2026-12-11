@@ -1,7 +1,8 @@
 // web3d core: renderer, cel materials, ink outlines, geometry, characters (makeChar), IK, rig, faces, posing, camera, post canvases.
 // Built into every scene page by render3d.mjs (core + scenes/<name>.js). Scenes ASSIGN the defaults below, they never redeclare them.
 
-const W = 1920, H = 1080, FPS = 30, DUR = 10.0;
+const W = 1920, H = 1080, FPS = 30;
+let DUR = 10.0;   // a scene sets its own length: DUR = 42.5;
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const clamp = (x, a, b) => x < a ? a : x > b ? b : x, lerp = (a, b, u) => a + (b - a) * u;
 const ss = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
@@ -34,6 +35,7 @@ function toon(base, shade, o = {}) {
       #include <opaque_fragment>`);
   };
   m.customProgramCacheKey = () => 'toon';
+  m.userData.U = U;   // palette, readable by scenes (e.g. material swaps)
   return m;
 }
 const flatM = (c, k = 1) => new THREE.MeshBasicMaterial({ color: hex(c).multiplyScalar(k) });
@@ -118,6 +120,49 @@ const ap = (R, x, y, z) => V3(x, y, z).applyMatrix4(R);
 const R_HEAD = 0.215;
 const DIM = { torso: 0.5, neck: 0.07, shW: 0.15, hipW: 0.085, ua: 0.29, fa: 0.28, th: 0.4, sh: 0.4, ank: 0.075 };
 const FACE_MATS = [flatM('#f6f1ea'), flatM('#07040a'), flatM('#3d0f1d'), flatM('#ff7896'), flatM('#8fd4ff'), flatM('#f39ab8'), flatM('#ffd23f'), flatM('#ff3a4a'), flatM('#6a5a86'), flatM('#cfc6bc')];
+// Kirito's hands (absorb_touch, user 2026-12-11): a real hand under his white glove. Palm, 4 fingers of 2 bones, a thumb of 2, nails (bare only), a glove cuff (gloved only).
+// Every part lives in ch.o (gl = palm, th/th2 = thumb, f<i>a/f<i>b = fingers, nl<i> = nails, gcf = cuff) so material swaps reach it. setBare(ch, 'L'|'R', bool).
+const FING = [[0.037, 0.05, 0.036, 0.0165], [0.0125, 0.055, 0.04, 0.0175], [-0.0125, 0.051, 0.037, 0.0168], [-0.036, 0.04, 0.03, 0.015]];   // [across, bone 1, bone 2, radius]
+function buildHand(o, s, GL, SKIN, C, E) {
+  const keep = (k, m) => { o[k] = m; m.userData.mats = { glove: m.material, bare: SKIN }; };
+  keep('gl' + s, E(0.06, 0.064, 0.03, GL, 0.009, (x, y, z) => [x, y, z * (x < 0 ? 1 : 0.85)], [0, 0, 0]));
+  FING.forEach(([, a, b, r], i) => { keep('f' + i + 'a' + s, C(a, r, r * 0.95, GL, 0.007)); keep('f' + i + 'b' + s, C(b, r * 0.95, r * 0.88, GL, 0.007)); });
+  keep('th' + s, C(0.036, 0.019, 0.018, GL, 0.007)); keep('th2' + s, C(0.032, 0.018, 0.016, GL, 0.007));
+  const NAIL = toon('#6a5a86', '#2a2238', { rim: '#e8dcff', rimAmt: 0.8 });
+  FING.forEach(([, , , r], i) => { o['nl' + i + s] = E(r * 0.72, r * 0.62, r * 0.25, NAIL, 0.002, null, [0, 0, 0], 14, 8); o['nl' + i + s].visible = false; });
+  o['gcf' + s] = C(0.03, 0.068, 0.062, GL, 0.008);
+}
+function setBare(ch, s, bare) {
+  const o = ch.o; o['gl' + s].userData.bare = bare;
+  for (const k in o) { const m = o[k]; if (m && m.userData && m.userData.mats && k.endsWith(s) && /^(gl|th|th2|f\da|f\db)[LR]$/.test(k)) m.material = m.userData.mats[bare ? 'bare' : 'glove']; }
+  for (let i = 0; i < 4; i++) if (o['nl' + i + s]) o['nl' + i + s].visible = bare;
+  if (o['gcf' + s]) o['gcf' + s].visible = !bare;
+}
+function poseHand(o, s, sd, J, d) {
+  const p = J.p, curl = p['c' + s], ix = p['ix' + s], pr = p['pr' + s] || 0, wr = J['wr' + s];
+  // basis: X along the forearm, Z = back of the hand (out from the body), Y = thumb side; pronation turns the palm about X
+  const X = d.clone(); let Z = ap(J.Mc, 0, sd, 0); Z.addScaledVector(X, -Z.dot(X)); if (Z.lengthSq() < 1e-4) Z = ap(J.Mc, 0, 0, 1).addScaledVector(X, -ap(J.Mc, 0, 0, 1).dot(X)); Z.normalize();
+  Z.applyAxisAngle(X, -pr * sd); let Y = Z.clone().cross(X).multiplyScalar(-sd).normalize();
+  const wf = p['wf' + s] || 0; if (wf) { const X2 = X.clone().multiplyScalar(Math.cos(wf)).addScaledVector(Z, -Math.sin(wf)); Z.copy(Z.clone().multiplyScalar(Math.cos(wf)).addScaledVector(X, Math.sin(wf))); X.copy(X2); }
+  const pc = wr.clone().addScaledVector(X, 0.045);
+  o['gl' + s].position.copy(pc); o['gl' + s].quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z));
+  const bare = !!o['gl' + s].userData.bare, g = bare ? 1 : 1.06;
+  FING.forEach(([y0, a, b, r], i) => {
+    const c = i === 0 ? curl * (1 - ix) : curl, k1 = c * 1.15, k2 = c * 2.0;
+    const p0 = pc.clone().addScaledVector(X, 0.046).addScaledVector(Y, y0 * g * (1 + 0.15 * (1 - curl))).addScaledVector(Z, 0.004);
+    const d1 = X.clone().multiplyScalar(Math.cos(k1)).addScaledVector(Z, -Math.sin(k1)).addScaledVector(Y, y0 * (1 - curl) * 1.2).normalize();
+    const p1 = p0.clone().addScaledVector(d1, a * g); segPlace(o['f' + i + 'a' + s], p0, p1);
+    const d2 = X.clone().multiplyScalar(Math.cos(k1 + k2)).addScaledVector(Z, -Math.sin(k1 + k2)).addScaledVector(Y, y0 * (1 - curl) * 1.2).normalize();
+    const p2 = p1.clone().addScaledVector(d2, b * g); segPlace(o['f' + i + 'b' + s], p1, p2);
+    const nl = o['nl' + i + s]; if (nl) { const nz = Z.clone().multiplyScalar(Math.cos(k1 + k2)).addScaledVector(X, Math.sin(k1 + k2)).normalize();
+      nl.position.copy(p2.clone().addScaledVector(d2, -r * 0.55).addScaledVector(nz, r * 0.78)); nl.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(d2, nz.clone().cross(d2).normalize(), nz)); }
+  });
+  const tb = pc.clone().addScaledVector(Y, 0.042).addScaledVector(X, -0.012).addScaledVector(Z, -0.012);
+  const t1d = X.clone().multiplyScalar(0.55).addScaledVector(Y, 0.75 - 0.35 * curl).addScaledVector(Z, -0.2 - 0.55 * curl).normalize(), t1 = tb.clone().addScaledVector(t1d, 0.036);
+  segPlace(o['th' + s], tb, t1);
+  const t2d = X.clone().multiplyScalar(0.85).addScaledVector(Y, 0.3 - 0.45 * curl).addScaledVector(Z, -0.25 - 0.5 * curl).normalize(); segPlace(o['th2' + s], t1, t1.clone().addScaledVector(t2d, 0.032));
+  segPlace(o['gcf' + s], wr.clone().addScaledVector(X, -0.035), wr.clone().addScaledVector(X, -0.005));
+}
 function makeChar(who) {
   const o = {};
   const HEAD = toon('#1d1628', '#0b0810', { rim: '#d8c8ff', rimAmt: 0.9 }), SKIN = toon('#1d1628', '#0b0810', { rim: '#c9b8ff', rimAmt: 0.9 });
@@ -148,6 +193,7 @@ function makeChar(who) {
     o['ua' + s] = C(DIM.ua, rA * 1.05, rA, TOP); o['fa' + s] = C(DIM.fa - 0.05, rA * 0.95, rA * 0.88, TOP);
     o['cuff' + s] = C(0.03, rA * 0.98, rA * 0.98, CUFF, 0.006);
     if (who === 'R' || who === 'C') { o['gl' + s] = E(0.045, 0.04, 0.05, GL, 0.008, null, [0, 0, 0.03]); o['th' + s] = E(0.015, 0.015, 0.02, GL, 0.004); }
+    else if (who === 'K') buildHand(o, s, GL, SKIN, C, E);
     else { o['gl' + s] = E(0.082, 0.075, 0.09, GL, 0.011, null, [0, 0, 0.075]); o['th' + s] = E(0.03, 0.03, 0.045, GL, 0.007); }
     o['sole' + s] = E(0.135, 0.062, 0.017, who === 'D' ? toon('#e8283a', '#7a0a14', { rimAmt: 0.3 }) : toon('#f6f4fa', '#a9a2bb', { rimAmt: 0.2 }), 0.006, null, [0.05, 0, -0.078]);
     o['tg' + s] = C(DIM.th, rL * 1.08, rL, PANT); o['sh' + s] = C(DIM.sh, rL, rL * 0.85, PANT);
@@ -197,13 +243,16 @@ let story = t => t, bagSurface = (t, h) => h.clone();      // time warp (slow-mo
 let T_BIG = 99, T_CATCH = 99, T_PUSH = 99;                  // story times some faces react to
 let KEYS = {};                                              // per character: [[t, pose, ease], ...]
 let K_BLIND = true;                                         // Kirito's blindfold; false = real eyes and brows
+let CALM = 0;                                               // default stance: 0 = fighter's knee bounce (old films), 1 = calm (absorb_touch and later: docs/MOTION_RULES.md §2c)
+let K_BAND = true;                                          // Kirito's head band with tails; false = no band (absorb_touch, user 2026-12-11)
 let K_FACE = [[[0, 'calm']], [], []];                       // [emotion keys, blink times, eye darts]
 
 
 const HOME = { K: [V3(-0.62, 0, 0), 0], C: [V3(0.82, 0, 0), Math.PI] };
 const BASE = { hx: 0, hy: 0, hz: 0.8, yaw: 0, pitch: 0, lean: 0.12, twist: -0.32, roll: 0, hp: 0.04, hyw: 0, hr: 0,
   LH: [0.30, 0.085, 1.37], RH: [0.19, -0.075, 1.33], LF: [0.17, 0.12], RF: [-0.21, -0.12],
-  air: 0, LFa: [0.06, 0.1, -0.84], RFa: [-0.04, -0.1, -0.84], idle: 1, aL: 0, aR: 0, poleL: [-0.25, 0.4, -1.0], poleR: [-0.25, -0.4, -1.0] };
+  air: 0, LFa: [0.06, 0.1, -0.84], RFa: [-0.04, -0.1, -0.84], idle: 1, aL: 0, aR: 0, poleL: [-0.25, 0.4, -1.0], poleR: [-0.25, -0.4, -1.0],
+  cL: 0.35, cR: 0.35, ixL: 0, ixR: 0, prL: 0, prR: 0, wfL: 0, wfR: 0 };   // Kirito's hands: finger curl 0 open .. 1 fist, index straight 0..1 (point/touch), pronation (rad, palm turns down), wrist flex (rad, toward the palm)
 const P = kw => Object.assign({}, BASE, kw), add = (p, kw) => Object.assign({}, p, kw);
 const back = u => 1 + 2.70158 * (u - 1) ** 3 + 1.70158 * (u - 1) ** 2;
 const EASE = { io: ss, out: u => 1 - (1 - u) ** 3, in: u => u ** 2.4, lin: u => u, back, snap: u => 1 - (1 - u) ** 5 };
@@ -228,14 +277,16 @@ function rig(who, t) {
   const key = who + t.toFixed(5); if (cache.has(key)) return cache.get(key);
   const p = keyed(KEYS[who], t);
   const [home, yaw0] = HOME[who], yaw = yaw0 + p.yaw, Y = Rz(yaw), idle = p.idle;
-  const bob = (who === 'C' ? 0.008 : 0.022) * Math.sin(t * 2 * Math.PI * (who === 'C' ? 0.8 : 1.7) + (who === 'K' ? 0 : 1.3)) * idle;
-  const hip = home.clone().add(ap(Y, p.hx, p.hy, 0)).add(V3(0, 0, p.hz + bob));
+  const calm = p.calm ?? CALM;   // 0 = fighter's bounce on the knees, 1 = calm standing: slow breath and a weight shift (user 2026-12-11: no bouncing outside fights)
+  const bob = (1 - calm) * (who === 'C' ? 0.008 : 0.022) * Math.sin(t * 2 * Math.PI * (who === 'C' ? 0.8 : 1.7) + (who === 'K' ? 0 : 1.3)) * idle
+    + calm * 0.0035 * Math.sin(t * 2 * Math.PI * 0.24) * idle, sway = calm * 0.012 * Math.sin(t * 2 * Math.PI * 0.11 + 0.7) * idle;
+  const hip = home.clone().add(ap(Y, p.hx, p.hy + sway, 0)).add(V3(0, 0, p.hz + bob));
   const Mp = mul(Y, Ry(p.pitch + p.lean * 0.25), Rx(p.roll * 0.5));
   const Mc = mul(Y, Ry(p.pitch), Rz(p.twist), Ry(p.lean), Rx(p.roll));
   const breath = 0.006 * Math.sin(t * 2 * Math.PI * 0.6);
   const neck = hip.clone().add(ap(Mc, 0, 0, DIM.torso + breath));
   const J = { hip, neck, Mp, Mc, Y, p };
-  const hp = p.hp + 0.02 * Math.sin(t * 1.7) + 0.01 * Math.sin(t * 3.1 + 1) * idle;
+  const hp = p.hp + 0.02 * Math.sin(t * 1.7) + 0.01 * (1 - calm) * Math.sin(t * 3.1 + 1) * idle;
   const Mh = mul(Mc, Rz(p.hyw - p.twist * 0.6), Ry(hp - p.lean * 0.45), Rx(p.hr));
   J.Mh = Mh; J.hc = neck.clone().add(ap(Mc, 0.015, 0, DIM.neck)).add(ap(Mh, 0, 0, R_HEAD * 0.93));
   for (const [s, sd] of [['L', 1], ['R', -1]]) {
@@ -385,8 +436,9 @@ function poseChar(ch, t) {
   for (const [s, sd] of [['L', 1], ['R', -1]]) {
     segPlace(o['ua' + s], J['sh' + s], J['el' + s]); segPlace(o['fa' + s], J['el' + s], J['wr' + s]);
     const d = J['wr' + s].clone().sub(J['el' + s]).normalize(); segPlace(o['cuff' + s], J['wr' + s].clone().addScaledVector(d, -0.05), J['wr' + s]);
-    o['gl' + s].position.copy(J['wr' + s].clone().addScaledVector(d, -0.02)); o['gl' + s].quaternion.setFromUnitVectors(ZUP, d);
-    o['th' + s].position.copy(J['wr' + s].clone().addScaledVector(d, 0.06).add(ap(J.Mc, 0, sd * 0.06, 0.02))); o['th' + s].quaternion.setFromUnitVectors(ZUP, d);
+    if (o['f0a' + s]) poseHand(o, s, sd, J, d);
+    else { o['gl' + s].position.copy(J['wr' + s].clone().addScaledVector(d, -0.02)); o['gl' + s].quaternion.setFromUnitVectors(ZUP, d);
+    o['th' + s].position.copy(J['wr' + s].clone().addScaledVector(d, 0.06).add(ap(J.Mc, 0, sd * 0.06, 0.02))); o['th' + s].quaternion.setFromUnitVectors(ZUP, d); }
     segPlace(o['tg' + s], J['hj' + s], J['kn' + s]); segPlace(o['sh' + s], J['kn' + s], J['an' + s]);
     const air = J.p.air; let fd = J.fdir.clone(); fd.z *= air; fd.normalize();
     let up = V3(0, 0, 1).lerp(ap(J.Mp, 1, 0, 0), air); const side = up.clone().cross(fd).normalize(); up = fd.clone().cross(side).normalize();
@@ -408,6 +460,7 @@ function poseChar(ch, t) {
     const [vs, fs] = tubeGeo(pts, 0.022, 8, u => 1 - 0.35 * u); setGeo(o[n], vs, fs);
   });
   if (o.smear) smear(ch, t);
+  if (who === 'K' && !K_BAND) for (const n of ['band', 'tail1', 'tail2']) if (o[n]) o[n].visible = false;
 }
 // ---------------------------------------------------------------- camera + post canvases
 function look(pos, tgt, lens, roll = 0) { cam.position.copy(pos); cam.up.set(0, 0, 1); cam.lookAt(tgt); cam.rotateZ(roll); cam.fov = 2 * Math.atan(18 / lens / (W / H)) * 180 / Math.PI; cam.updateProjectionMatrix(); }

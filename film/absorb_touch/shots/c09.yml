@@ -43,7 +43,7 @@
   set: forge
   size: insert
   camera: push_in
-  light: moonlight raking across the hammer head so the silvery crosshatch grain sparkles; leather glove in warm dim ember light
+  light: moonlight raking across the hammer head so the silvery crosshatch grain sparkles; white glove in warm dim ember light
   cast:
   - who: kirito
     age: 17

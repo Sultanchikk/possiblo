@@ -34,3 +34,11 @@ Every session adds what it learned here, so the next session starts smarter. New
 
 ## Pipeline and tools
 - Software GL in the cloud: ~4 s per frame, same image as Metal (diff 0.1/255) → `render_par.sh` with `nproc` jobs.
+
+## Cast (bx-cast, 2026-12-11)
+- Characters of any size: one rig with a scale and per-character dims, pose keys in Kirito's units (`P0()` hands hang at z 0.72, not 0.42: lower targets lock the arms straight) → `scenes/lib/cast.js rigC`.
+- A hair fringe built as a tube ring reads as a horn/bar from the side (an arc in a horizontal plane seen edge-on is a line) → hair is a band of the head shell (`hairBand`, `hairCap`).
+- Held tools: orient the fist from the tool (handle = thumb axis), not the tool from the fist; tool pitch in the body frame (`<side>Ha`) is easy to key → `cast.js` grip mode.
+- Steam as spheres looks like white balls → soft sprites with a radial gradient; create sprites hidden (`visible = false`), or unused ones sit at the origin as a white dome.
+- Contact shots: measure reach before rendering (`CK.qa`); a catch 1.3x out of reach looks like a miss in the insert → the catcher steps in (hips + front foot), the target moves along the forearm.
+- A 30 m character: thin ink (`ol` 0.003 × scale), magma = emissive layer + glowing joint spheres + a point light on the set; scale reads only with people and roofs in frame and a low camera.
