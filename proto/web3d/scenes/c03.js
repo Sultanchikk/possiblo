@@ -128,12 +128,12 @@ function buildProps() {
     const leaf = box(0.035, 1.0, 2.1, toon('#ffffff', '#4a2a10', { map: dT, rimAmt: 0.3, mid: '#7a5028' }), [-0.03, 0.5, 1.05], 0.004); PROP.door.add(leaf);
     const bar = box(0.04, 0.75, 0.04, mat('#d0d6dc', '#4a5058', { rim: '#ffffff', rimAmt: 0.9 }), [-0.075, 0.55, 1.0], 0.002); PROP.door.add(bar);
     const dark = plane(0.98, 2.08, flatM('#1e252e'), V3(1.596, 10.0, 1.05), V3(-1, 0, 0)); SETG.school.add(dark); PROP.doorHole = dark;
-    SETG.school.traverse(o => { if (o.isMesh && o.geometry && o.geometry.type === 'PlaneGeometry' && Math.abs(o.position.x - 1.58) < 0.01 && Math.abs(o.position.y - 10) < 0.01) o.visible = false; }); }
+    SCHOOL_ROOT.traverse(o => { if (o.isMesh && o.geometry && o.geometry.type === 'PlaneGeometry' && Math.abs(o.position.x - 1.58) < 0.01 && Math.abs(o.position.y - 10) < 0.01) o.visible = false; }); }
   // garage: stool, workbench props, the light cord, calendar, roof slab, a second (day) sun for the driveway
   const G0 = SETG.garage;
-  for (const ob of [findMesh(G0, V3(-0.45, 5.35, 1.05), 0.05), findMesh(G0, V3(0.35, 5.4, 0.945), 0.05)]) if (ob) ob.visible = false;   // the set's ball and notebook: ours are animated
-  G0.traverse(o => { if (o.isMesh && o.geometry && o.geometry.type === 'PlaneGeometry' && Math.abs(o.position.x - 0.35) < 0.01 && Math.abs(o.position.y - 5.4) < 0.01) o.visible = false; });
-  G0.traverse(o => { if (o.isMesh && o.geometry && o.geometry.type === 'PlaneGeometry' && Math.abs(o.position.x + 1.35) < 0.01 && Math.abs(o.position.y - 5.2) < 0.01) o.visible = false; });
+  for (const ob of [findMesh(GARAGE_ROOT, V3(-0.45, 5.35, 1.05), 0.05), findMesh(GARAGE_ROOT, V3(0.35, 5.4, 0.945), 0.05)]) if (ob) ob.visible = false;   // the set's ball and notebook: ours are animated
+  GARAGE_ROOT.traverse(o => { if (o.isMesh && o.geometry && o.geometry.type === 'PlaneGeometry' && Math.abs(o.position.x - 0.35) < 0.01 && Math.abs(o.position.y - 5.4) < 0.01) o.visible = false; });
+  GARAGE_ROOT.traverse(o => { if (o.isMesh && o.geometry && o.geometry.type === 'PlaneGeometry' && Math.abs(o.position.x + 1.35) < 0.01 && Math.abs(o.position.y - 5.2) < 0.01) o.visible = false; });
   PROP.stool = new THREE.Group(); G0.add(PROP.stool); PROP.stool.position.set(0.3, 4.72, 0);
   { const wd = mat('#9a6a3a', '#3a2410', { mid: '#6a4424' }); const seat = M(new THREE.CylinderGeometry(0.19, 0.19, 0.045, 20), wd, 0.004); seat.rotation.x = Math.PI / 2; seat.position.z = 0.5; PROP.stool.add(seat);
     for (let i = 0; i < 3; i++) { const a = i * 2.094 + 0.3, lg = M(geo(...capsuleGeo(0.5, 0.017, 0.015)), wd, 0.003); segPlace(lg, V3(Math.cos(a) * 0.17, Math.sin(a) * 0.17, 0), V3(Math.cos(a) * 0.1, Math.sin(a) * 0.1, 0.49)); PROP.stool.add(lg); } }
@@ -228,7 +228,9 @@ capture('sun', () => { const sun = new THREE.DirectionalLight(hex('#fff0d0'), 3.
   const fill = new THREE.DirectionalLight(hex('#9ac8f0'), 0.7); fill.position.set(8, 4, 6); scene.add(fill); });
 buildProps();
 const SETS = { garage: ['garage'], driveway: ['garage', 'sun'], school: ['school'], lake: ['lake'] };
-function showSet(name) { for (const n in SETG) SETG[n].visible = SETS[name].includes(n);
+const ROOTS = { garage: GARAGE_ROOT, school: SCHOOL_ROOT, lake: LAKE_ROOT };
+if (typeof GARAGE_GLASS !== 'undefined') GARAGE_GLASS.visible = false;
+function showSet(name) { for (const n in SETG) SETG[n].visible = SETS[name].includes(n); for (const n in ROOTS) ROOTS[n].visible = SETS[name].includes(n);
   const S = name === 'school' ? SCHOOL : name === 'lake' ? LAKE : GARAGE; scene.background = S.bg; scene.fog = S.fog;
   if (name === 'driveway') { scene.background = hex('#9cd0f4'); scene.fog = new THREE.FogExp2(hex('#cfe6f4'), 0.012); } }
 const GROUND_TINT = {};

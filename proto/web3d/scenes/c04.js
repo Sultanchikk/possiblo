@@ -289,7 +289,8 @@ capture('tomb', buildTomb); ENV.tomb = [hex('#140a04'), new THREE.FogExp2(hex('#
 ENV.blue = [hex('#153a7a'), null];
 buildC04Props();
 let CURSET = '';
-function showSet(spec) { const [n, v] = spec.split(':'); for (const s in SETG) SETG[s].visible = s === n;
+const ROOTS = { forge: FORGE_ROOT, school: SCHOOL_ROOT, home: HOME_ROOT };
+function showSet(spec) { const [n, v] = spec.split(':'); for (const s in SETG) SETG[s].visible = s === n; for (const s in ROOTS) ROOTS[s].visible = s === n;
   if (n === 'forge') { if (spec !== CURSET) { scene.fog = FORGE_FOG; forgeSetVariant(v || 'fire'); } } else { scene.background = ENV[n][0]; scene.fog = ENV[n][1]; }
   CURSET = spec; return n; }
 // tiny helpers for this chunk
