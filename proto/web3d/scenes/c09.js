@@ -218,22 +218,24 @@ shot('s005', 0, (t, k) => {
   const cyc = 1.02, i0 = Math.min(2, Math.floor(k / cyc)), kk = k - i0 * cyc; FORGE_LIVE.doorG.rotation.z = 1.1 * (kk < 0.5 ? ss((kk - 0.02) / 0.16) : 1 - ss((kk - 0.52) / 0.12));   /* the door swings open for him and bangs shut behind */
   const TC = 60 + i0 * 70, TGI = Math.floor((TC - 1) / 5), TSK = clamp((kk - 0.75) / 0.2, 0, 1), TPX = 40 + (TGI % 19) * 52 + 22, TPY = 432 + Math.floor(TGI / 19) * 56 + 6 + 34 * TSK, TG = V3(CHALK_C.x + (TPX / 1100 - 0.5) * 1.9, FORGE_Y1 - 0.06, CHALK_C.z + (0.5 - TPY / 640) * 1.1);
   if (kk < 0.6) look(V3(1.0, 4.9, 1.65), V3(3.7, 1.9, 1.15), 22);   /* from Bram's corner: the ghost Kirito sulks out through the door */
-  else look(TG.clone().add(V3(-0.85, -1.25, 0.05)), TG.clone().add(V3(0.0, 0, -0.1)), 30);   /* cut in: his hand and chalk on the new stroke */
+  else look(TG.clone().add(V3(-1.05, -1.0, 0.1)), TG.clone().add(V3(0.05, 0, -0.1)), 30);   /* cut in: his hand and chalk on the new stroke */
   if (!FORGE_LIVE.views[EVE[i0]]) FORGE_LIVE.views[EVE[i0]] = forgeWindowView(EVE[i0]); FORGE_LIVE.view.map = FORGE_LIVE.views[EVE[i0]];
   const nk = 'm' + i0 + (kk > 0.82 ? '' : 'a'), tex = CH_TEX[nk] || (CH_TEX[nk] = chalkTex(60 + i0 * 70 - (kk > 0.82 ? 0 : 1), '', { dy: 410 })); FORGE_LIVE.chalkM.map = tex;   /* the new stroke lands as the chalk passes */
   // Kirito walks out (0 .. 0.5), the door closes (0.5 .. 0.6), Bram turns to the wall and strokes (0.6 .. 1.0)
+  const GH5 = [];
   chdGhosts(2, i => {
     if (i === 0) { chdVisK(KC, false); showMarks(KC, false); chdVis(BR, false); HAM.visible = false; return; }
     const kx = kk < 0.5 ? EASE.io(kk / 0.5) : 1; const kp = V3(lerp(2.2, 4.8, kx), lerp(2.8, 1.8, kx), 0);   /* out through the doorway and gone */
-    if (kk < 0.47) { chdVisK(KC, true); setK([kp, Math.atan2(1.85 - 2.8, 3.9 - 2.2)], [[0, add(KST, { lean: 0.18, hp: 0.3, LH: [0.0, 0.22, 0.75], RH: [0.0, -0.22, 0.75], cL: 0.9, cR: 0.9 })]]); if (KC.o.bareL) setBare(KC, 'L', false); kArmOnly(true); SPREAD.uRadius.value = 0; poseChar(KC, t); }
+    if (kk < 0.47) { chdVisK(KC, true); setK([kp, Math.atan2(1.85 - 2.8, 3.9 - 2.2)], [[0, add(KST, { lean: 0.18, hp: 0.3, LH: [0.0, 0.22, 0.75], RH: [0.0, -0.22, 0.75], cL: 0.9, cR: 0.9 })]]); if (KC.o.bareL) setBare(KC, 'L', false); kArmOnly(false); SPREAD.uRadius.value = 0; poseChar(KC, t); { const Jg = rig('K', story(t)); GH5.push([Jg.hc.clone(), 0.2]); } }
     else { chdVisK(KC, false); showMarks(KC, false); }
     chdVis(BR, true); BR.held.R = null; BR.held.L = null; HAM.visible = TONGS.visible = false; const st = kk > 0.6 ? ss((kk - 0.6) / 0.15) : 0, stroke = kk > 0.75 ? Math.sin(Math.PI * clamp((kk - 0.75) / 0.2, 0, 1)) : 0;
     BR.home = [V3(TG.x + 0.2, CHALK_C.y - 0.5, 0), lerp(-0.95, Math.PI / 2, st)]; BR.keys = [[0, P0({ lean: 0.05, LH: [0.34 * st, 0.18, 0.75 + 0.45 * st + 0.08 * stroke], LHc: CURL.pinch, LHr: 1.2 * st, hp: -0.15 * st, poleL: [-0.4, 1, -0.3] })]];
-    castFace(BR, [[[0, 'normal, level, dash']], [], [[0, 0.3, 0.2]]], [], t); BR._c.clear(); CK.pose(BR, t);
+    castFace(BR, [[[0, 'normal, level, dash']], [], [[0, 0.3, 0.2]]], [], t); BR._c.clear(); CK.pose(BR, t); { const Jb = CK.rigC(BR, t); GH5.push([Jb.hc.clone(), ((BR.D && BR.D.headR) || 0.13) * Jb.s]); }
     if (st > 0.3) { const c = 60 + i0 * 70, gi = Math.floor((c - 1) / 5), col = gi % 19, row = Math.floor(gi / 19), sk = clamp((kk - 0.75) / 0.2, 0, 1);   /* chalk on the newest stroke: top of the stroke down to its foot */
       const tg = TG;
       CK.fit(BR, 'L', t, tg, CK.fistAt(BR, 'L'), ss((st - 0.3) / 0.5)); }
-  }, [1, 0.7]);
+  }, [1, 2.4]);
+  for (const [hp, r3] of GH5) { const [hx, hy] = chdXY(hp), [, hy2] = chdXY(hp.clone().add(V3(0, 0, r3))); let R = Math.abs(hy - hy2); if (!(R > 2)) continue; if (R > H) R = H; g.save(); g.globalAlpha = 0.7; g.fillStyle = '#0d0c14'; g.beginPath(); g.arc(hx, hy, R * 0.97, 0, 7); g.fill(); g.restore(); }   /* chdGhosts renders only the GL pass: fill the ghost heads the 2D head pass would have drawn */   /* the memory layer at about 70 %: heads read as heads, not empty rings */
   BR.home = B_HOME; BR.held.R = HAM; BR.held.L = TONGS; FORGE_LIVE.chalkM.map = CH_TEX.full; FORGE_LIVE.view.map = FORGE_LIVE.views.red || FORGE_LIVE.view.map;
   forgeGrade(5); g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(255,190,110,.4)'; g.fillRect(0, 0, W, H); g.restore();
   const gr = g.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 1.0); gr.addColorStop(0, 'rgba(40,60,140,0)'); gr.addColorStop(1, 'rgba(40,60,140,.55)'); g.save(); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore();
