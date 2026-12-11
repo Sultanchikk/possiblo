@@ -393,6 +393,17 @@ function buildForge() {
     for (const [x, y, sc, rz] of [[3.2, 5.5, 1, 0.2], [3.55, 5.35, 0.85, -0.3], [3.35, 5.0, 0.9, 0.9]]) { const m = M(geo(...ellipGeo(0.24 * sc, 0.2 * sc, 0.32 * sc, 18, 10, (x2, y2, z2) => [x2 * (1 - 0.2 * Math.max(0, z2) / 0.3), y2, z2])), sack, 0.007); m.position.set(x, y, 0.3 * sc); m.rotation.z = rz; }
     for (let k = 0; k < 14; k++) { const m = M(new THREE.BoxGeometry(0.05 + r() * 0.5, 0.03 + r() * 0.06, 0.02 + r() * 0.04), iron, 0.003); m.position.set(-3.5 + r() * 0.5, FORGE_Y1 - 0.4 - r() * 0.4, 0.03 + r() * 0.2); m.rotation.set(r() * 0.5, r() * 0.5, r() * 3); }
     const bk = new THREE.CylinderGeometry(0.17, 0.14, 0.3, 16, 1, true).rotateX(Math.PI / 2); const bm2 = forgeDark('#4a4642', '#121110', { rim: '#ffb070', rimAmt: 1 }); bm2.side = THREE.DoubleSide; M(bk, bm2, 0.005).position.set(-0.75, 4.75, 0.15); }
+  // ---- more working clutter on the bare stretch of back wall right of the tally: a cart wheel waiting for a new tyre, a bow saw, a coil of wire, a bundle of hoops
+  { const r2 = rng(121), wood = forgeDark('#6a4a30', '#1e1208', { mid: '#4a3220' }), iron = forgeDark('#3a3632', '#0e0c0a', { rim: '#ffb070', rimAmt: 1 });
+    const wx = 3.25, wy = FORGE_Y1 - 0.25; const rim = M(new THREE.TorusGeometry(0.55, 0.035, 6, 36), wood, 0.005); rim.position.set(wx, wy, 0.58); rim.rotation.set(Math.PI / 2 - 0.18, 0, 0);
+    const hub = M(new THREE.CylinderGeometry(0.09, 0.09, 0.18, 12), wood, 0.004); hub.position.set(wx, wy, 0.58); hub.rotation.set(-0.18, 0, 0);
+    for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5; forgeRod(V3(wx, wy + 0.0, 0.58), V3(wx + Math.cos(a) * 0.52, wy - Math.sin(a) * 0.52 * Math.sin(0.18), 0.58 + Math.sin(a) * 0.52 * Math.cos(0.18)), 0.016, wood, 0.003); }
+    const tyre = M(new THREE.TorusGeometry(0.57, 0.012, 4, 36), iron, 0.003); tyre.position.set(wx + 0.25, wy + 0.05, 1.05); tyre.rotation.set(Math.PI / 2 - 0.25, 0, 0.2);
+    // bow saw on two nails
+    forgeRod(V3(2.75, FORGE_Y1 - 0.04, 2.0), V3(3.75, FORGE_Y1 - 0.04, 2.0), 0.012, iron, 0.002);
+    forgeRod(V3(2.75, FORGE_Y1 - 0.05, 2.0), V3(2.82, FORGE_Y1 - 0.05, 2.45), 0.02, wood, 0.003); forgeRod(V3(3.75, FORGE_Y1 - 0.05, 2.0), V3(3.68, FORGE_Y1 - 0.05, 2.45), 0.02, wood, 0.003); forgeRod(V3(2.8, FORGE_Y1 - 0.05, 2.3), V3(3.7, FORGE_Y1 - 0.05, 2.3), 0.016, wood, 0.003);
+    for (let k = 0; k < 3; k++) { const c = M(new THREE.TorusGeometry(0.16 - k * 0.012, 0.006, 4, 24), iron, 0.002); c.position.set(3.55, FORGE_Y1 - 0.05, 1.45 - k * 0.01); c.rotation.set(Math.PI / 2 + 0.1 * k, 0, 0); }
+    for (let k = 0; k < 4; k++) forgeRod(V3(2.6 + k * 0.05, FORGE_Y1 - 0.08, 0.02), V3(2.55 + k * 0.07, FORGE_Y1 - 0.04, 1.3 + r2() * 0.3), 0.01, iron, 0.002); }
   // ---- the hanging lantern on a chain from the centre beam (swings a little so shadows breathe)
   { const G2 = new THREE.Group(); G2.position.set(-1.0, 2.6, FORGE_H - 0.46); scene.add(G2); FORGE_LIVE.lantern = G2;
     const iron = forgeDark('#2a2624', '#0a0908', { rim: '#ffb070', rimAmt: 1 });
