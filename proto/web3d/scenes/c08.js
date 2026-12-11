@@ -137,11 +137,12 @@ CHD.kFace = [[[0, 'normal, raised, o'], [at('s014', 1.2), 'normal, raised, dash'
   [at('s018a'), 'normal, sad, dash'], [at('s018c'), 'normal, sad, frown', 0.2], [T.lilia + 0.05, 'wide, sad, o', 0.05], [at('s018e'), 'closed, sad, frown', 0.3]],
   [at('s014', 1.6), at('s015', 0.7), at('s017', 1.2), at('s018b', 0.6)], [[0, 0, 0.1], [at('s014', 0.9), -0.5, -0.3], [at('s015', 0.2), 0.6, 0], [at('s015', 0.8), -0.6, 0.1], [at('s015', 1.3), 0, 0], [at('s018a'), 0.2, -0.7], [T.lilia, -0.6, -0.4]]];
 // Lilia kneels at his left, her bare right hand on his left wrist (glove gripped in her other hand)
-const L_POS = V3(K_KNEEL.x - 0.15, K_KNEEL.y - 0.62, 0), L_YAW = Math.atan2(K_KNEEL.y - L_POS.y, K_KNEEL.x - L_POS.x) + 0.2;
-const LKN = P0({ hz: 0.4, lean: 0.25, hp: 0.25, LF: [0.3, 0.12], RF: [-0.4, -0.12], LH: [0.3, 0.2, 0.55], RH: [0.4, -0.1, 0.62], LHc: CURL.grip, RHc: CURL.hold });
+const L_POS = V3(K_KNEEL.x - 0.05, K_KNEEL.y - 0.42, 0),   /* kneeling close enough that her right hand reaches his wrist on the floor (was 0.77 m shoulder-to-wrist) */
+  L_POS_OLD = 0, L_YAW = Math.atan2(K_KNEEL.y - L_POS.y, K_KNEEL.x - L_POS.x) + 0.2;
+const LKN = P0({ hz: 0.4, lean: 0.25, hp: 0.25, LF: [0.3, 0.12], RF: [-0.4, -0.12], LH: [0.3, 0.2, 0.55], RH: [0.4, -0.1, 0.62], LHc: CURL.grip, RHc: CURL.grip });   /* her right hand closes round his wrist: thumb under, four fingers over */
 LI.keys = [[0, LKN], [99, LKN]]; LI.home = [L_POS, L_YAW]; LI.gl.R = { on: 0 }; LI.gl.L = { on: 1 };
 LI.face = [[[0, 'normal, sad, frown']], [at('s018e', 0.6), at('s019', 2.0)], [[0, 0.5, -0.4]]];
-const kWrist = t => { const J = rig('K', story(t)); const d = J.wrL.clone().sub(J.elL).normalize(); return J.wrL.clone().addScaledVector(d, -0.04); };
+const kWrist = t => { const J = rig('K', story(t)); const d = J.wrL.clone().sub(J.elL).normalize(); return J.wrL.clone().addScaledVector(d, 0.005); };   /* on the bare wrist just past the cuff, not on the sleeve */
 
 // ================================================================ per-frame helpers
 function setVey(t, on) { chdVis(VY, on); if (!on) return; castFace(VY, V_FACE, [], t); VY._c.clear();
@@ -349,11 +350,11 @@ shot('s012', 0, (t, k) => {
   const c = V3(0.6, 5.1, 0.09), d = V3(1, 0.25, 0).normalize();
   SKY.visible = true; SKY.position.copy(c).add(V3(0, 0, -0.02)); SKY.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0, 0, 1).cross(d).normalize(), d, V3(0, 0, 1)));
   SKY.updateMatrixWorld(true); const hp = SKY.userData.inner.children[0].getWorldPosition(V3()), hdir = c.clone().sub(hp).setZ(0).normalize();   /* along the real handle: head -> grip end */
-  for (const [s, off, sd] of [['L', 0.3, 1], ['R', 0.18, -1]]) { const H2 = OLD_BRAM_HANDS[s]; const wr = hp.clone().addScaledVector(hdir, off).add(V3(0, 0, 0.012)); { const ad = V3(0.25 * sd, -0.96, 0.08).normalize(); OLD_ARMS[s].visible = OLD_CUFFS[s].visible = true; segPlace(OLD_ARMS[s], wr.clone().addScaledVector(ad, 0.36), wr.clone().addScaledVector(ad, 0.02)); segPlace(OLD_CUFFS[s], wr.clone().addScaledVector(ad, 0.44), wr.clone().addScaledVector(ad, 0.3)); } CK.poseHand(H2, wr, V3(-0.1 * sd, 1, 0.15).normalize(), V3(0, 0.2, -1).normalize(), sd, { [s + 'Hc']: CURL.fist, [s + 'Hr']: 0 }, s, 1.12);   /* fists locked round the handle */ CK.handVisible(H2, true); }
+  for (const [s, off, sd] of [['L', 0.42, 1], ['R', 0.27, -1]]) { const H2 = OLD_BRAM_HANDS[s]; const wr = hp.clone().addScaledVector(hdir, off).add(V3(0, 0, 0.012)); { const ad = V3(0.25 * sd, -0.96, 0.08).normalize(); OLD_ARMS[s].visible = OLD_CUFFS[s].visible = true; segPlace(OLD_ARMS[s], wr.clone().addScaledVector(ad, 0.36), wr.clone().addScaledVector(ad, 0.02)); segPlace(OLD_CUFFS[s], wr.clone().addScaledVector(ad, 0.44), wr.clone().addScaledVector(ad, 0.3)); } CK.poseHand(H2, wr, V3(-0.1 * sd, 1, 0.15).normalize(), V3(0, 0.2, -1).normalize(), sd, { [s + 'Hc']: CURL.fist, [s + 'Hr']: 0 }, s, 1.12);   /* fists locked round the handle */ CK.handVisible(H2, true); }
   const down = k < 1.4 ? EASE.io(k / 1.4) : k < 2.3 ? 1 : 1 - EASE.io((k - 2.3) / 0.8);
-  const tip = c.clone().add(V3(0.0, -0.085, lerp(0.75, 0.15, down))), hd = V3(-0.2, 0.15, -1).normalize();   /* stops an inch above Bram's knuckles, not on the hammer */
+  const kn = hp.clone().addScaledVector(hdir, 0.33), tip = kn.clone().add(V3(0.0, -0.02, lerp(0.75, 0.13, down))), hd = V3(-0.2, 0.15, -1).normalize();   /* stops an inch above Bram's knuckles, not on the hammer */
   CK.poseHand(VEY_HAND, tip.clone().addScaledVector(hd, -0.2 * 1.9), hd, V3(0, -1, 0), -1, { RHc: [0.3, 0.2, 0.25, 0.3, 0.35], RHr: 0 }, 'R', 1.9); CK.handVisible(VEY_HAND, true); VEY_ARM.visible = true; segPlace(VEY_ARM, tip.clone().addScaledVector(hd, -0.2 * 1.9 - 1.05), tip.clone().addScaledVector(hd, -0.2 * 1.9 + 0.02));
-  look(c.clone().add(V3(0.1, -0.85, 0.42)), c.clone().add(V3(0, 0, 0.12)), 34);
+  look(kn.clone().add(V3(0.15, -0.95, 0.3)), kn.clone().add(V3(0, 0, 0.12)), 32);   /* side-on, level with the gap: the dark inch between his fingertips and Bram's knuckles must show */
   forgeOut(t, 18, { nailEmpty: true });
   FX.touchCount(k, { t0: 1.4, at: tip, r: 120, color: 'grey', mode: 'empty', pace: 'slow', fadeAt: 1.3 });
   if (k > 2.1 && k < 2.6) { const [x, y] = chdXY(tip); g.save(); g.strokeStyle = '#eef2f6'; g.lineWidth = 4; g.globalAlpha = 1 - (k - 2.1) / 0.5; g.beginPath(); g.moveTo(x + 120, y - 20); g.lineTo(x + 95, y + 5); g.lineTo(x + 112, y + 22); g.lineTo(x + 90, y + 50); g.stroke(); g.restore(); }
@@ -452,7 +453,7 @@ shot('s018d', 0, (t, k) => {
   if (t > T.lilia - 0.05) CK.fit(LI, 'R', t, w.clone().add(V3(0, 0, 0.035)), CK.palmAt(LI, 'R'));
   { const tf = Math.max(t, T.lilia + 0.15), L = CK.rigC(LI, tf), K = rig('K', story(tf)), d = L.hip.clone().sub(kWrist(tf)); d.z = 0; d.normalize(); const pp = V3(-d.y, d.x, 0);
     const cand = [1, -1].map(sd => w.clone().addScaledVector(pp, 0.32 * sd).addScaledVector(d, -0.05).add(V3(0, 0, 0.42))); const sc = c => Math.min(c.distanceTo(K.hip), c.distanceTo(L.hip), c.distanceTo(K.hc), c.distanceTo(L.hc));
-    const lw = L.wrR.clone(); LIW.copy(lw); const c2 = [1, -1].map(sd => lw.clone().addScaledVector(pp, 0.4 * sd).addScaledVector(d, 0.25).add(V3(0, 0, 0.3))); look(sc(c2[0]) > sc(c2[1]) ? c2[0] : c2[1], lw.clone().addScaledVector(d, -0.04), 36); }
+    const lw = L.wrR.clone(); LIW.copy(w); const fa = K.wrL.clone().sub(K.elL).setZ(0).normalize(), fp = V3(-fa.y, fa.x, 0); const c2 = [1, -1].map(sd => w.clone().addScaledVector(fp, 0.42 * sd).addScaledVector(fa, 0.05).add(V3(0, 0, 0.36))); look(sc(c2[0]) > sc(c2[1]) ? c2[0] : c2[1], w.clone().addScaledVector(fa, 0.04), 34); }   /* side-on to HIS forearm: the bare black wrist across the frame, her fingers closing over it */
   forgeOut(t, 26, { nailEmpty: true });
   const tc = k < 0.25 ? 'purple' : 'yellow'; FX.touchCount(k + 1.1, { t0: 0.2 + (k < 0.25 ? 0 : 0.0), at: LIW, r: 150, color: tc, pace: 'slow', fadeAt: 99, labels: k < 0.25 });
 });
