@@ -101,7 +101,7 @@ const GARAGE_SET = await (async () => {
     const nb = box(0.34, 0.25, 0.015, MT.blue, [0.35, 5.4, 0.945], 0.002); void nb; const pg = plane(0.32, 0.23, tmat(TX.note, '#8a8270'), V3(0.35, 5.4, 0.954), V3(0, 0, 1), V3(0, 1, 0)); pg.rotation.z += 0.1;
     const bag = M(new RoundedBoxGeometry(0.25, 0.16, 0.32, 2, 0.02), MT.card, 0.002); bag.position.set(0.95, 5.55, 1.1); plane(0.24, 0.3, tmat(TX.bag, '#6a4a24'), V3(0.95, 5.468, 1.1), V3(0, -1, 0));
     const ball = M(new THREE.SphereGeometry(0.11, 24, 16), MT.red, 0.003); ball.position.set(-0.45, 5.35, 1.05);
-    const glass = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.8), new THREE.MeshBasicMaterial({ color: hex('#bfe0ff'), transparent: true, opacity: 0.18, side: THREE.DoubleSide })); glass.position.set(-0.75, 5.72, 1.33); glass.rotation.set(Math.PI / 2 - 0.22, 0, 0.0);   // stands on the bench, leaning back against the pegboard scene.add(glass);
+    const glass = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.8), new THREE.MeshBasicMaterial({ color: hex('#bfe0ff'), transparent: true, opacity: 0.18, side: THREE.DoubleSide })); glass.position.set(-0.75, 5.72, 1.33); glass.rotation.set(Math.PI / 2 - 0.22, 0, 0.0); scene.add(glass);   // stands on the bench, leaning back against the pegboard
     const gEdge = new THREE.LineSegments(new THREE.EdgesGeometry(glass.geometry), new THREE.LineBasicMaterial({ color: hex('#e8f6ff') })); glass.add(gEdge);
     const cooler = M(new RoundedBoxGeometry(0.6, 0.4, 0.4, 3, 0.03), toon('#2a8ad8', '#0a2a50', { rim: '#d0f0ff', rimAmt: 0.7 }), 0.003); cooler.position.set(-2.2, 4.6, 0.2);
     const ice = M(new RoundedBoxGeometry(0.4, 0.28, 0.22, 2, 0.03), toon('#e0f6ff', '#7ab0d0', { rim: '#ffffff', rimAmt: 1 }), 0.002); ice.position.set(-2.2, 4.6, 0.48);

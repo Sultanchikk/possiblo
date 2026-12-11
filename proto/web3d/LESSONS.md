@@ -24,6 +24,8 @@ Every session adds what it learned here, so the next session starts smarter. New
 - Kirito's band tails came back in one shot: `poseChar()` → `setGeo()` sets `visible = true` on every rebuilt mesh → hide band/tails after EVERY `poseChar` call (or use the core `K_BAND` flag) → `scenes/fx_devices.js` (bx-fx).
 - A `//` comment pasted mid-line swallowed a locker's `position.set` and every locker sat at the origin, invisible → comments only at the end of a line → `scenes/set_school.js` (bx-fx).
 
+- Four bugs in one day came from a `//` comment written in the middle of a code line: it hid the code after it (a light never added, a hull never built, a glass never added, lockers never placed) → scan before pushing: `grep -nE '\s// .*[A-Za-z_][\w.]*\(.*\);\s*$'` on changed files; comments go only at the end of a line → bx-fx.
+
 ## Motion (poses, timing, contact)
 - A character on a raised floor had hands at floor-0 height → hands relative to `home.z` → `core/engine.js` `rig()`.
 - Character faced away from the main camera → choose yaw so the main camera sees him 3/4 front → README gotcha.

@@ -145,7 +145,7 @@ const SQUARE_SET = await (async () => {
   function lighting() {
     const sky = new THREE.DirectionalLight(hex('#e8ecf0'), 1.5); sky.position.set(-6, -10, 20); sky.castShadow = true; sky.shadow.mapSize.set(4096, 4096); const sc = sky.shadow.camera; sc.left = sc.bottom = -20; sc.right = sc.top = 20; sc.far = 60; sky.shadow.bias = -0.0004; scene.add(sky);
     const fill = new THREE.HemisphereLight(hex('#c8d0d8'), hex('#4a4640'), 0.0); scene.add(fill);
-    const bounce = new THREE.DirectionalLight(hex('#b8c0c8'), 1.25); bounce.position.set(4, 3, 12);   // overcast: strong soft top fill so cast shadows read as mid tones, not black scene.add(bounce);
+    const bounce = new THREE.DirectionalLight(hex('#b8c0c8'), 1.25); bounce.position.set(4, 3, 12); scene.add(bounce);   // overcast: strong soft top fill so cast shadows read as mid tones, not black
     for (let i = 0; i < 7; i++) { const a = -0.4 + i * 0.75; const b = new THREE.PointLight(hex('#ffc070'), 1.6, 3, 1.5); b.position.set(Math.cos(a) * 7.2, Math.sin(a) * 7.2, 1.9); scene.add(b); }
   }
   // ---------------------------------------------------------------- live: spray, awnings, flags, pigeons, fish-ice steam
