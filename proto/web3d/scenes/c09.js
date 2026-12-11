@@ -280,7 +280,7 @@ shot('s012', 0, (t, k) => {
   const tw = k > 1.6 && k < 1.75; castFace(BR, [[[0, tw ? 'normal, level, smirk' : 'normal, level, dash']], [], [[0, 0.5, 0]]], [], t); BR._c.clear(); CK.pose(BR, t);
   LI.home = [L_BENCH, L_YAW - 0.6]; LI.keys = [[0, LSIT]]; lilia(t);
   FORGE_LIVE.chalkM.map = CH_TEX.week || (CH_TEX.week = chalkTex(4, '', {})); GHOSTMARK.visible = false;
-  if (k < 2.8) look(V3(2.25, 2.15, 1.45), V3(0.55, 4.3, 1.0), 24);
+  if (k < 2.8) { const L = CK.rigC(LI, t), tg = V3(ANV.x * 0.5 - 0.35, (ANV.y + 2.9) * 0.5, 1.05); const d = tg.clone().sub(L.hc); d.z = 0; d.normalize(); look(L.hc.clone().addScaledVector(d, -0.8).add(V3(-d.y * 0.45, d.x * 0.45, 0.1)), tg, 28); }
   else { const L = CK.rigC(LI, t), u = EASE.io((k - 2.8) / 3.03); look(L.hc.clone().add(ap(L.Y, 1.3 - 0.3 * u, 0.5, 0.05)), L.hc.clone().add(V3(0, 0, -0.05)), 34 + 10 * u); }
   forgeOut(t, 12, { memory: true });
   if (k > 4.3) { const p = Math.sin(Math.PI * clamp((k - 4.3) / 0.6, 0, 1)); g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = `rgba(255,60,20,${0.18 * p})`; g.fillRect(0, 0, W, H); g.restore(); }
