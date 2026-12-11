@@ -377,7 +377,7 @@ const gFollow = t => { const k = (t - 35.95) / 1.3; return keyed0(CK.walkKeys(35
 SHOT.s020 = (t, tl) => { kUse('s020'); GIANT_ON = true; GIANT.home = [V3(-0.6, KSTAG.y + 11, townZ(KSTAG.y + 11) - 0.4), -Math.PI / 2]; GIANT.keys = gFollow;
   const J = kJ(t), u = EASE.io(tl / 1.3), c = J.hip.clone(); return { cam: [c.clone().add(V3(0.4, -5 - 5 * u, 12 + 14 * u)), c.clone().add(V3(0, 4.5 + 2 * u, 0)), 28], flames: bodyFlames(J, 1, t), crack: 1 }; };
 const DRIPP = V3(-1.7, 17.4, 0), SPLP = V3(-2.4, 18.5, 0), FOOTP = V3(-1.6, 21.8, 0);
-SHOT.s021 = (t, tl) => { const u = EASE.io(tl / 2.16); DRIP.visible = true; DRIP.scale.setScalar(0.55); DRIP.position.set(DRIPP.x, DRIPP.y, GZ(DRIPP.x, DRIPP.y) + 0.005); DRIP.rotation.set(Math.atan(TOWN_SLOPE), 0, 0.7);
+SHOT.s021 = (t, tl) => { const u = EASE.io(tl / 2.16); DRIP.visible = true; DRIP.scale.set(0.85, 0.55, 0.55); DRIP.position.set(DRIPP.x, DRIPP.y, GZ(DRIPP.x, DRIPP.y) + 0.005); DRIP.rotation.set(Math.atan(TOWN_SLOPE), 0, 0.7);
   SPLINT.visible = true; SPLINT.position.set(SPLP.x, SPLP.y, GZ(SPLP.x, SPLP.y) + 0.03); SPLINT.rotation.set(0.2, 0.1, 0.5);
   FOOTPRINT.visible = true; FOOTPRINT.position.set(FOOTP.x, FOOTP.y, GZ(FOOTP.x, FOOTP.y) + 0.01); FOOTPRINT.rotation.x = Math.atan(TOWN_SLOPE); FOOTPRINT.scale.set(1.8, 2.6, 1); FOOTPRINT.material.opacity = 0.32 + 0.08 * Math.sin(t * 5);
   const fo = clamp((t - 38.3) / 0.6, 0, 1), sp = SPLINT.position.clone();
