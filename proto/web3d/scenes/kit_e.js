@@ -330,8 +330,8 @@ function renderFrame(t0) {
   // camera, set life, render
   if (globalThis.DBGCAM) res.cam = globalThis.DBGCAM(t, res.cam);
   // never film from inside the 30 m giant: if a giant mesh lies between the target and the camera, pull the camera in front of it
-  if (GIANT_ON && !res.noClear) { const tg = res.cam[1], cp = res.cam[0], d = cp.clone().sub(tg), L = d.length(); if (L > 0.05) { d.divideScalar(L);
-    CLEARRC.set(tg, d); CLEARRC.far = L; for (const m of GIANT.all) m.updateMatrixWorld(); const h = CLEARRC.intersectObjects(GIANT.all.filter(m => m.isMesh && m.visible), false)[0];
+  if (GIANT_ON && !res.noClear && res.k !== false) {   /* only shots aimed at Kirito: a target inside the giant (its overlapping lumps) would drag the camera in */ const tg = res.cam[1], cp = res.cam[0], d = cp.clone().sub(tg), L = d.length(); if (L > 0.05) { d.divideScalar(L);
+    CLEARRC.set(tg, d); CLEARRC.far = L; for (const m of GIANT.all) m.updateMatrixWorld(); const h = CLEARRC.intersectObjects(GIANT.all.filter(m => m.isMesh && m.visible), false).find(x => x.face && x.face.normal.clone().transformDirection(x.object.matrixWorld).dot(d) < 0);   /* only a surface facing the target occludes it (a target inside the head exits through back faces) */
     if (h && h.distance > 0.2) res.cam = [tg.clone().addScaledVector(d, h.distance - 0.25), tg, ...res.cam.slice(2)]; } }
   look(...res.cam);
   const shake = res.shake || 0; if (shake > 0) { cam.updateMatrixWorld(); const r2 = V3().setFromMatrixColumn(cam.matrixWorld, 0), u2 = V3().setFromMatrixColumn(cam.matrixWorld, 1); cam.position.addScaledVector(r2, Math.sin(t0 * 97) * shake).addScaledVector(u2, Math.cos(t0 * 83) * shake * 0.7); }
