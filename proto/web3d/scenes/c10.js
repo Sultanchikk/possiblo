@@ -317,7 +317,7 @@ const GH15 = V3(-1.2, KHIT.y + 9.5, townZ(KHIT.y + 9.5) - 0.4);
 const gPunch0 = PK(gStand, { LF: [0.15, G_SW], RF: [-0.2, -G_SW], hz: 0.5, lean: 0.55, hp: 0.4, RH: [-0.25, -0.5, 1.4], RHc: CURL.fist, LH: [0.3, 0.45, 0.55] });
 const gPunch1 = PK(gStand, { LF: [0.15, G_SW], RF: [-0.2, -G_SW], hz: 0.42, lean: 0.9, hp: 0.6, RH: [0.55, -0.12, 0.05], RHc: CURL.fist, LH: [0.3, 0.45, 0.35] });
 const gPunch = t => keyed0([[26.3, gPunch0], [T_FIST - 0.07, gPunch0], [T_FIST, gPunch1, 'snap'], [27.8, gPunch1], [28.7, PK(gPunch1, { RH: [0.4, -0.3, 0.7], lean: 0.7, hz: 0.48 }), 'io']], t);
-function fistOnChest(t) { if (t < T_FIST - 0.07) return; const J = kJ(Math.min(t, 27.8)), tgt = J.hip.clone().add(ap(J.Mc, 0.14, 0, 0.32)).add(V3(0, 2.0, 1.0)); const w = t < T_FIST ? ss((t - T_FIST + 0.07) / 0.07) : t < 27.8 ? 1 : 1 - ss((t - 27.8) / 0.5); fitGiant('R', t, tgt, w); }
+function fistOnChest(t) { if (t < T_FIST - 0.07) return; const J = kJ(Math.min(t, 27.8)), tgt = J.hip.clone().add(ap(J.Mc, 0.14, 0, 0.32)).add(V3(0, 1.95, 1.5));   /* lead: the knuckles land on his head, where the cracks appear */ const w = t < T_FIST ? ss((t - T_FIST + 0.07) / 0.07) : t < 27.8 ? 1 : 1 - ss((t - 27.8) / 0.5); fitGiant('R', t, tgt, w); }
 const G_FIST = { R: GIANT.lumps.find(L => L.bn === 'fistR'), L: GIANT.lumps.find(L => L.bn === 'fistL') };
 function fitGiant(sn, t, target, w = 1) { GIANT.hoffV = GIANT.hoffV || {}; const acc = V3(); for (let i = 0; i < 3; i++) { GIANT.hoffV[sn] = acc.clone(); GIANT._c.clear(); CK.poseGiant(GIANT, t); acc.add(target.clone().sub(G_FIST[sn].m.position)); } GIANT.hoffV[sn] = acc.multiplyScalar(w); GIANT._c.clear(); }
 SHOT.s015a = (t, tl) => { kUse('s015a'); GIANT_ON = true; GIANT.home = [GH15, -Math.PI / 2]; GIANT.keys = gPunch; GIANT.hoffV = {};
@@ -325,7 +325,7 @@ SHOT.s015a = (t, tl) => { kUse('s015a'); GIANT_ON = true; GIANT.home = [GH15, -M
   return { cam: [fist.clone().addScaledVector(side, 9).add(V3(0, 0, 1.5)).addScaledVector(d, -2), fist.clone().addScaledVector(d, 2), 26], k: false,
     render: t2 => FX.split(GIANT.lumps.filter(L => /R/.test(L.bn) && /fa|fist|fing/.test(L.bn)).map(L => L.m), () => FX.speedBG(t2, { dir: -0.9, dark: 0.5 })) }; };
 SHOT.s015b = (t, tl) => { kUse('s015b'); GIANT_ON = true; GIANT.home = [GH15, -Math.PI / 2]; GIANT.keys = gPunch; GIANT.hoffV = {}; fistOnChest(t);
-  const c = KHIT.clone().add(V3(0, 0, 0.1)), hitC = kJ(Math.min(t, 27.8)).hip.clone().add(V3(0, 0.25, 0.45)); if (t > T_FIST) { CRATER.visible = true; CRATER.position.set(c.x, c.y, GZ(c.x, c.y) + 0.015); CRATER.rotation.x = Math.atan(TOWN_SLOPE); CRATER.scale.setScalar(1);
+  const c = KHIT.clone().add(V3(0, 0, 0.1)), hitC = kJ(Math.min(t, 27.8)).hc.clone().add(V3(0, 0.15, 0.05)); if (t > T_FIST) { CRATER.visible = true; CRATER.position.set(c.x, c.y, GZ(c.x, c.y) + 0.015); CRATER.rotation.x = Math.atan(TOWN_SLOPE); CRATER.scale.setScalar(1);
     EMIT.push({ at: () => c.clone(), t0: T_FIST, t1: T_FIST + 0.2, n: 26, life: 1.3, rise: 1.5, spread: 3.0, size: 0.8, grow: 2, op: 0.45, col: '#f0e0dc', seed: 51 }); }
   ripples(t, c, T_FIST + 0.01, 9);
   const J = kJ(t), cp = J.hip.clone();
@@ -350,7 +350,7 @@ function ghostRender(t) { // normal render without Bram, then Bram alone (screen
   const a = Math.sin(Math.PI * clamp((t - 28.75) / 1.6, 0, 1)) ** 0.7;
   g.save(); g.globalCompositeOperation = 'screen'; g.globalAlpha = 0.75 * a; g.filter = 'sepia(1) saturate(2.2) hue-rotate(-12deg) brightness(1.25) blur(1.5px)'; g.drawImage(gl.domElement, 0, 0); g.restore(); }
 SHOT.s016 = (t, tl) => { kUse('s016'); const J = kJ(t), f = facing(J), right = V3(f.y, -f.x, 0), tg = J.hip.clone().add(ap(J.Mc, 0.1, 0, 0.34)), u = EASE.io(tl / 1.74);
-  BRAM.home = [J.hip.clone().addScaledVector(f, 0.3).addScaledVector(right, 0.72).setZ(GZ(J.hip.x, J.hip.y)), Math.atan2(-right.y, -right.x) - 0.42]; BRAM.keys = bramKeys;
+  BRAM.home = [J.hip.clone().addScaledVector(f, -0.3).addScaledVector(right, 0.62).setZ(GZ(J.hip.x, J.hip.y)), Math.atan2(-right.y + 0.4 * f.y, -right.x + 0.4 * f.x)];   /* lead: the ghost just behind him, its hammer tap over his cracked head from the lens */ BRAM.keys = bramKeys;
   EMIT.push({ at: () => J.hc.clone().add(ap(J.Mh, 0.2, 0, 0.05)), t0: 28.7, t1: 30.5, n: 10, life: 1.2, rise: 0.6, spread: 0.08, size: 0.08, grow: 4, op: 0.4, col: '#9a9aa4', seed: 57 });
   return { cam: [tg.clone().addScaledVector(f, 2.1 - 0.7 * u).addScaledVector(right, 0.35).add(V3(0, 0, 0.2)), tg.clone().addScaledVector(right, 0.28).add(V3(0, 0, 0.12)), 30], crack: 1, render: ghostRender,
     post: [t2 => { const k = t2 - 29.3; if (k > 0 && k < 0.35) { const [x, y] = prj(crackWorld(kJ(t2), 0, 0)); g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 1 - k / 0.35; FX.star4(g, x, y, 60 + 200 * k, '#ffe0b0'); g.restore(); } }] }; };
@@ -411,6 +411,7 @@ SHOT.s023 = (t, tl) => { kUse('s023'); HOME.K = [BR.k.clone(), BR.kyaw]; KGROUND
   LIL.face = [[[0, 'normal, frown, dash']], [], []];
   CK.fit(LIL, 'R', t, KC.o.glL.position.clone().lerp(rig('K', t).wrL, 0.12), CK.palmAt(LIL, 'R'), 1);
   const J = kJ(t), hp = KC.o.glL.position.clone().lerp(J.wrL, 0.5);
+  FLAMEL.intensity = 3.5; FLAMEL.color.set('#ffe2b0'); FLAMEL.position.copy(hp).add(V3(-0.05, -0.35, -0.1));   /* warm key on the two cuffs: her yellow sleeve into her hand, his purple cuff into his */
   return { krim: 2.5, cam: [hp.clone().add(V3(-0.06, -0.42, -0.3)), hp.clone().add(V3(0.02, 0.02, 0.02)), 40],   /* tighter: the clasp fills the frame, the heads out of it */ crack: t < 42.7 ? 1 : 0,
     post: [t2 => FX.touchCount(t2, Object.assign({ at: hp }, TC3))] }; };
 
