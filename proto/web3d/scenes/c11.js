@@ -228,7 +228,7 @@ SHOT.s002 = (t, tl) => { kUse('s002'); useGiant('town'); return { cam: [V3(-0.3,
 SHOT.s003 = (t, tl) => { kUse('s003'); useGiant('town'); const J = kJ(t), f = facing(J), tg = J.hc.clone().add(V3(0, 0, -0.25));
   return { cam: [tg.clone().addScaledVector(f, 1.1 - 0.15 * tl).add(V3(0, 0, -0.12)), tg.clone().add(V3(0, 0, 0.22)), 38], rod: 1 }; };
 POPS = [{ t0: 1.37, t1: 2.7, text: 'ROUND 3', x: 110, y: H - 230, size: 130 }, { t0: 2.25, t1: 2.9, text: 'TUNGSTEN', x: 128, y: H - 95, size: 92, col: '#c8ccd4', shadow: '#3a3c44' },
-  { t0: 37.63, t1: 38.9, text: 'ROUND 4', x: 110, y: 150, size: 130 }, { t0: 39.2, t1: 40.15, text: 'METEORITE IRON', x: 128, y: H - 110, size: 84, col: '#dfe6f0', shadow: '#24282e' }];
+  { t0: 37.63, t1: 38.38, text: 'ROUND 4', x: 110, y: 150, size: 130 }, { t0: 39.2, t1: 40.15, text: 'METEORITE IRON', x: 128, y: H - 110, size: 84, col: '#dfe6f0', shadow: '#24282e' }];
 // ---- s004a-c: the sole comes down; impact; the planted foot pouring fire
 SHOT.s004a = (t, tl) => { kUse('s004a'); useGiant('town'); return { cam: [V3(KT.x + 0.9, KT.y - 2.2, townZ(KT.y - 2.2) + 0.15), V3(KT.x, KT.y + 1, townZ(KT.y) + 6), 15] }; };
 SHOT.s004b = (t, tl) => { kUse('s004b'); useGiant('town'); const J = kJ(t), f = facing(J), tg = J.hc.clone();
@@ -325,7 +325,13 @@ SHOT.s015 = (t, tl) => { kUse('s015'); useGiant('river'); const J = kJ(t), f = f
 SHOT.s016 = (t, tl) => { kUse('s016'); useGiant('river'); BCROWD_ON = true; LIL_ON = true; LIL.home = [LILB, Math.PI]; LIL.keys = [[0, LILPOSE]]; LIL.face = [[[0, 'normal, raised, dash'], [38.2, 'normal, raised, o', 0.1]], [37.9], []];
   return { cam: [V3(0.4, 14.6, RIVER_DECK + 1.75), V3(-16, 23.5, 4.2), 26 + 3 * tl] }; };
 SHOT.s017 = (t, tl) => { kUse('s017'); const hd = HAMMER.children.find(c => c.geometry && c.geometry.type === 'BoxGeometry' && c.geometry.parameters.width > 0.1); const p = hd.getWorldPosition(V3()); const J = kJ(t), f = facing(J);
-  return { cam: [p.clone().addScaledVector(f, 0.24).add(V3(0, 0, 0.05)), p, 40 + 10 * tl], render: t2 => FX.split([...KPARTS, HAMMER], () => FX.bokehBG(t2, { blur: 20, dark: 0.5 })), over: [t2 => planetGhost(t2, 38.45)] }; };
+  return { cam: [p.clone().addScaledVector(f, 0.24).add(V3(0, 0, 0.05)), p, 40 + 10 * tl], render: t2 => FX.split([...KPARTS, HAMMER], () => FX.bokehBG(t2, { blur: 20, dark: 0.5 })), over: [t2 => widman(t2), t2 => planetGhost(t2, 38.45)] }; };
+function widman(t) { const k = t - 38.4, r = rng(11); g.save();   /* macro of the hammer face: polished meteorite iron, the Widmanstätten crosshatch, a slow light sweep */
+  const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#5a606a'); gr.addColorStop(0.5, '#b8c0cc'); gr.addColorStop(1, '#4a505a'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  for (const [ang, col] of [[0.0, 'rgba(40,44,52,0.55)'], [1.047, 'rgba(230,236,245,0.45)'], [2.094, 'rgba(40,44,52,0.45)']]) { g.save(); g.translate(W / 2, H / 2); g.rotate(ang); g.strokeStyle = col;
+    for (let i = -40; i < 40; i++) { const x = i * 46 + (r() - 0.5) * 18; g.lineWidth = 3 + r() * 9; g.beginPath(); g.moveTo(x, -H); g.lineTo(x + (r() - 0.5) * 30, H); g.stroke(); } g.restore(); }
+  const sx = W * (-0.3 + 1.6 * clamp(k / 0.73, 0, 1)), sw = g.createLinearGradient(sx - 260, 0, sx + 260, 0); sw.addColorStop(0, 'rgba(255,255,255,0)'); sw.addColorStop(0.5, 'rgba(255,255,255,0.35)'); sw.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = sw; g.fillRect(0, 0, W, H);
+  const vg = g.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, W * 0.7); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.6)'); g.fillStyle = vg; g.fillRect(0, 0, W, H); g.restore(); }
 function planetGhost(t, t0) { const k = clamp((t - t0) / 0.7, 0, 1); g.save(); g.globalCompositeOperation = 'screen'; g.globalAlpha = 0.55 * Math.sin(Math.PI * clamp((t - t0) / 0.75, 0, 1)); const cx = W * 0.5, cy = H * 0.48, R = 190, r = rng(4);
   for (let i = 0; i < 12; i++) { const a0 = i / 12 * 6.283, a1 = a0 + 6.283 / 12, d = 40 + 260 * k * (0.5 + r()); const ox = Math.cos(a0 + 0.26) * d, oy = Math.sin(a0 + 0.26) * d; g.fillStyle = i % 2 ? '#c89070' : '#a87058'; g.beginPath(); g.moveTo(cx + ox, cy + oy);
     g.arc(cx + ox, cy + oy, R, a0, a1); g.closePath(); g.fill(); }
