@@ -110,3 +110,31 @@ function faceMaterial(ch, u, name) {
 }
 
 function handTip(ch) { const f = ch.o.f0bR; return f.position.clone().add(V3(0, 0, 1).applyQuaternion(f.quaternion).multiplyScalar(0.04)); }   // tip of the right index finger
+
+// ---------------------------------------------------------------- KIRITO'S MARKS (shots/BIBLE.md "The marks"): the pieces every material leaves on him for good
+// const MK = kmatMarks(KC, ['freckle', 'glassNail', 'knuckle', 'bark']);   once, after kmatChar(KC)
+// per frame, after poseChar(KC, t):  MK.update(rig('K', story(t)), { sleevesUp, show })
+//   freckle  brass freckle on the back of the left wrist (age 6 on); glassNail  clear left index nail; knuckle  red rubber knuckle (left ring finger);
+//   bark  bark patch outside the left elbow (only seen with sleevesUp: forearms bare, a hoodie roll at each elbow); MK.moss: 9 sprouts for the rain time-lapse (scene animates them).
+// Marks only show on a bare hand (setBare). MK.meshes lists every mesh (add them to a group if the scene squashes Kirito). Later marks (steel shoulder, diamond chip, tungsten stripe) go here too.
+function kmatMarks(ch, list) {
+  const o = ch.o, has = n => list.includes(n), MK = { meshes: [] }, add = m => { MK.meshes.push(m); return m; };
+  const tm = (b, s, x = {}) => toon(b, s, Object.assign({ rim: '#ffe2c0', rimAmt: 0.6 }, x));
+  const SKINM = o.neck.material, FAM = { L: o.faL.material, R: o.faR.material };
+  if (has('glassNail')) { o.nl0L.material = toon('#d8f4ff', '#6ab0cc', { rim: '#ffffff', rimAmt: 1.0, mid: '#a8dcef' }); o.nl0L.scale.set(1.15, 1.15, 1.4); }
+  if (has('knuckle')) MK.knuckle = add(M(geo(...ellipGeo(0.019, 0.019, 0.016, 16, 10)), tm('#e0503e', '#6e1810', { rim: '#ffd0c4', rimAmt: 0.9, mid: '#ac2e24' }), 0.003));
+  if (has('freckle')) MK.freckle = add(M(geo(...ellipGeo(0.014, 0.011, 0.004, 14, 8)), tm('#ffd060', '#8a5a10', { rim: '#fff3c4', rimAmt: 1 }), 0.002));
+  if (has('bark')) { const barkT = texCanvas(128, 128, (c, w, h) => { c.fillStyle = '#7a5232'; c.fillRect(0, 0, w, h); const r = rng(8); for (let i = 0; i < 26; i++) { c.strokeStyle = `rgba(30,16,6,${0.5 + r() * 0.4})`; c.lineWidth = 2 + r() * 3; c.beginPath(); const x = r() * w; c.moveTo(x, 0); c.bezierCurveTo(x + (r() - 0.5) * 30, h * 0.3, x + (r() - 0.5) * 30, h * 0.7, x + (r() - 0.5) * 20, h); c.stroke(); } });
+    MK.bark = add(M(geo(...ellipGeo(0.055, 0.045, 0.012, 18, 10, (x, y, z) => [x, y, z * (1 + 0.6 * Math.sin(x * 120) * Math.sin(y * 90))])), toon('#ffffff', '#3a2414', { map: barkT, rimAmt: 0.4, mid: '#8a6a4a' }), 0.003));
+    MK.moss = []; for (let i = 0; i < 9; i++) MK.moss.push(add(M(geo(...ellipGeo(0.007, 0.007, 0.011, 8, 6)), tm('#7ac04a', '#2a5a14', { rim: '#e8ffc0' }), 0.0015))); }
+  MK.roll = add(M(new THREE.TorusGeometry(0.068, 0.03, 10, 24), o.cuffL.material, 0.006)); MK.rollR = add(M(new THREE.TorusGeometry(0.068, 0.03, 10, 24), o.cuffL.material, 0.006));
+  MK.update = (J, opt = {}) => { const bareL = o.bareL, show = opt.show !== false, up = !!opt.sleevesUp, bz = V3(0, 0, 1).applyQuaternion(o.glL.quaternion), d = J.wrL.clone().sub(J.elL).normalize();
+    if (MK.knuckle) { MK.knuckle.position.copy(o.f2bL.position.clone().addScaledVector(bz, 0.008)); MK.knuckle.quaternion.copy(o.glL.quaternion); MK.knuckle.visible = bareL && show; }
+    if (MK.freckle) { MK.freckle.position.copy(J.wrL.clone().addScaledVector(d, 0.004).addScaledVector(bz, 0.034)); MK.freckle.quaternion.copy(o.glL.quaternion); MK.freckle.visible = bareL && show; }
+    for (const [s, roll] of [['L', MK.roll], ['R', MK.rollR]]) { o['fa' + s].material = up ? SKINM : FAM[s]; if (up) o['cuff' + s].visible = false;
+      roll.visible = up; if (up) { const e = J['el' + s], dd = J['wr' + s].clone().sub(e).normalize(); roll.position.copy(e.clone().addScaledVector(dd, 0.03)); roll.quaternion.setFromUnitVectors(ZUP, dd); } }
+    if (MK.bark) { const side = ap(J.Mc, 0, 1, 0), n = side.clone().addScaledVector(d, -side.dot(d)).normalize(); MK.bark.position.copy(J.elL.clone().addScaledVector(d, 0.075).addScaledVector(n, 0.05)); MK.bark.quaternion.setFromUnitVectors(ZUP, n); MK.bark.visible = up && show; }
+    return J; };
+  MK.hide = () => { for (const m of MK.meshes) m.visible = false; };
+  return MK;
+}

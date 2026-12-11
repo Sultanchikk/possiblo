@@ -47,31 +47,9 @@ const KC = makeChar('K'); kmatChar(KC);
 const KALL = Object.values(KC.o).filter(o => o && o.isObject3D);
 const SKINM = KC.o.neck.material, CLOTHM = KC.o.uaL.material, FAM = KC.o.faL.material;
 // the marks (shots/BIBLE.md): brass freckle left wrist, glass nail left index, rubber knuckle left ring finger, bark patch left elbow; right palm plain
-const MARK = {};
-{ const glassN = toon('#d8f4ff', '#6ab0cc', { rim: '#ffffff', rimAmt: 1.0, mid: '#a8dcef' }); KC.o.nl0L.material = glassN; KC.o.nl0L.scale.set(1.15, 1.15, 1.4);
-  MARK.knuckle = M(geo(...ellipGeo(0.019, 0.019, 0.016, 16, 10)), mat('#e0503e', '#6e1810', { rim: '#ffd0c4', rimAmt: 0.9, mid: '#ac2e24' }), 0.003);
-  MARK.freckle = M(geo(...ellipGeo(0.014, 0.011, 0.004, 14, 8)), mat('#ffd060', '#8a5a10', { rim: '#fff3c4', rimAmt: 1 }), 0.002);
-  const barkT = texCanvas(128, 128, (c, w, h) => { c.fillStyle = '#7a5232'; c.fillRect(0, 0, w, h); const r = rng(8); for (let i = 0; i < 26; i++) { c.strokeStyle = `rgba(30,16,6,${0.5 + r() * 0.4})`; c.lineWidth = 2 + r() * 3; c.beginPath(); const x = r() * w; c.moveTo(x, 0); c.bezierCurveTo(x + (r() - 0.5) * 30, h * 0.3, x + (r() - 0.5) * 30, h * 0.7, x + (r() - 0.5) * 20, h); c.stroke(); } });
-  MARK.bark = M(geo(...ellipGeo(0.055, 0.045, 0.012, 18, 10, (x, y, z) => [x, y, z * (1 + 0.6 * Math.sin(x * 120) * Math.sin(y * 90))])), toon('#ffffff', '#3a2414', { map: barkT, rimAmt: 0.4, mid: '#8a6a4a' }), 0.003);
-  MARK.moss = []; for (let i = 0; i < 9; i++) MARK.moss.push(M(geo(...ellipGeo(0.007, 0.007, 0.011, 8, 6)), mat('#7ac04a', '#2a5a14', { rim: '#e8ffc0' }), 0.0015));
-  MARK.roll = M(new THREE.TorusGeometry(0.068, 0.03, 10, 24), KC.o.cuffL.material, 0.006);   // pushed-up sleeve roll at the elbow
-  MARK.rollR = M(new THREE.TorusGeometry(0.068, 0.03, 10, 24), KC.o.cuffL.material, 0.006); }
+const MARK = kmatMarks(KC, ['freckle', 'glassNail', 'knuckle', 'bark']);   // lib/kmat.js
 let SLEEVES_UP = false, SHOW_MARKS = true;
-function kMarks() {
-  const o = KC.o, bareL = o.bareL;
-  // knuckle: on the joint between the two bones of the ring finger (i = 2), on the back of the hand
-  const jt = o.f2bL.position.clone(); const bz = V3(0, 0, 1).applyQuaternion(o.glL.quaternion);
-  MARK.knuckle.position.copy(jt.addScaledVector(bz, 0.008)); MARK.knuckle.quaternion.copy(o.glL.quaternion); MARK.knuckle.visible = bareL && SHOW_MARKS;
-  const J = rig('K', story(KT)); const d = J.wrL.clone().sub(J.elL).normalize();
-  MARK.freckle.position.copy(J.wrL.clone().addScaledVector(d, 0.004).addScaledVector(bz, 0.034)); MARK.freckle.quaternion.copy(o.glL.quaternion); MARK.freckle.visible = bareL && SHOW_MARKS;
-  // sleeves pushed up: forearms bare skin, a roll of hoodie at the elbow; the bark patch sits on the outside of the left elbow
-  for (const [s, roll] of [['L', MARK.roll], ['R', MARK.rollR]]) { o['fa' + s].material = SLEEVES_UP ? SKINM : FAM; o['cuff' + s].visible = !SLEEVES_UP && o['cuff' + s].visible;
-    roll.visible = SLEEVES_UP; if (SLEEVES_UP) { const e = J['el' + s], dd = J['wr' + s].clone().sub(e).normalize(); roll.position.copy(e.clone().addScaledVector(dd, 0.03)); roll.quaternion.setFromUnitVectors(ZUP, dd); } }
-  const out = J.elL.clone().sub(J.shL).cross(d).normalize(); const side = ap(J.Mc, 0, 1, 0);
-  const n = side.clone().addScaledVector(d, -side.dot(d)).normalize();
-  MARK.bark.position.copy(J.elL.clone().addScaledVector(d, 0.075).addScaledVector(n, 0.05)); MARK.bark.quaternion.setFromUnitVectors(ZUP, n); MARK.bark.visible = SLEEVES_UP && SHOW_MARKS;
-  void out; return J;
-}
+function kMarks() { return MARK.update(rig('K', story(KT)), { sleevesUp: SLEEVES_UP, show: SHOW_MARKS }); }
 function kTip(s = 'L') { const f = KC.o['f0b' + s]; return f.position.clone().add(V3(0, 0, 1).applyQuaternion(f.quaternion).multiplyScalar(0.04)); }
 let KT = 0;   // Kirito's local time this frame
 // pose Kirito: home, keys (local time), face track, material state
@@ -89,7 +67,7 @@ function K(k, home, keys, face, o = {}) {
   glassMode(window.NOGLASS ? 0 : (o.glass || 0)); SPREAD.uCloth.value = o.cloth ?? 0.88;
   return J;
 }
-function hideK() { VIS(KALL, false); for (const m of Object.values(MARK)) if (m.isObject3D) m.visible = false; for (const m of MARK.moss) m.visible = false; }
+function hideK() { VIS(KALL, false); MARK.hide(); }
 // glass Kirito: every kmat material goes see-through, the ink hulls fade to a thin edge
 const KMATS = new Set(); for (const o of KALL) if (o.isMesh) { if (o.userData.mats) { KMATS.add(o.userData.mats.glove); KMATS.add(o.userData.mats.bare); } else KMATS.add(o.material); }
 const KHULLS = []; for (const o of KALL) if (o.isMesh) for (const c of o.children) if (c.material && c.material.uniforms && c.material.uniforms.ink) KHULLS.push(c);
@@ -269,7 +247,7 @@ const LST = P0({ LH: [0.04, 0.2, 0.72], RH: [0.04, -0.2, 0.72] });
 
 // ---------------------------------------------------------------- camera + shot plumbing
 function camL(k, d, a, b, la = 30, lb = la, e = 'io') { const u = EASE[e](clamp(k / d, 0, 1)); look(a[0].clone().lerp(b[0], u), a[1].clone().lerp(b[1], u), lerp(la, lb, u)); }
-const KG = new THREE.Group(); scene.add(KG); for (const o of KALL) KG.add(o); for (const m of Object.values(MARK)) if (m.isObject3D) KG.add(m); for (const m of MARK.moss) KG.add(m);
+const KG = new THREE.Group(); scene.add(KG); for (const o of KALL) KG.add(o); for (const m of MARK.meshes) KG.add(m);
 function squash(c, sx, sy, sz) { KG.scale.set(sx, sy, sz); KG.position.set(c.x - sx * c.x, c.y - sy * c.y, c.z - sz * c.z); }
 // fit a hand target so the bare index tip of side s rests on a world point (a few rounds of measure + move)
 function fitTip(keys, idx, s, home, pt, o = {}) { for (let it = 0; it < 6; it++) { cache.clear(); HOME.K = home; KEYS.K = keys; setBare(KC, s, true); poseChar(KC, keys[idx][0]); const tip = kTip(s), dd = pt.clone().sub(tip);
@@ -280,19 +258,10 @@ const SH = [];
 const shot = (a, b, set, fn) => SH.push({ a, b, set, fn });
 let POST = [];   // overlay callbacks for this frame
 // glass Kirito (see-through): render the world without him and his visible mask, then lay the world back over his body (cel materials stay opaque)
-let GLASS2D = 0; const GBG = document.createElement('canvas'), GMK = document.createElement('canvas'); GBG.width = GMK.width = W; GBG.height = GMK.height = H;
-const BLACKM = new THREE.MeshBasicMaterial({ color: 0x000000 }), WHITEM = new THREE.MeshBasicMaterial({ color: 0xffffff });
-function glassPass() { KG.visible = false; gl.render(scene, cam); GBG.getContext('2d').drawImage(gl.domElement, 0, 0); KG.visible = true;
-  const bg0 = scene.background, fog0 = scene.fog; scene.background = hex('#000000'); scene.fog = null; scene.overrideMaterial = BLACKM; gl.render(scene, cam);
-  const vis = scene.children.map(o => o.visible); scene.children.forEach(o => { if (o !== KG) o.visible = false; }); scene.overrideMaterial = WHITEM; gl.autoClear = false; gl.clearColor; gl.render(scene, cam); gl.autoClear = true;
-  scene.children.forEach((o, i) => o.visible = vis[i]); scene.overrideMaterial = null; scene.background = bg0; scene.fog = fog0;
-  const m = GMK.getContext('2d'); m.globalCompositeOperation = 'copy'; m.drawImage(gl.domElement, 0, 0); m.globalCompositeOperation = 'source-over'; }
-const GTMP = document.createElement('canvas'); GTMP.width = W; GTMP.height = H;
-function glassComposite() { const t2 = GTMP.getContext('2d'); t2.globalCompositeOperation = 'copy'; t2.filter = 'blur(1.5px)'; t2.drawImage(GBG, 0, 0); t2.filter = 'none';
-  // mask: luminance -> alpha
-  const mk = GMK.getContext('2d'), id = mk.getImageData(0, 0, W, H), d = id.data; for (let i = 0; i < d.length; i += 4) { d[i + 3] = d[i]; } mk.putImageData(id, 0, 0);
-  t2.globalCompositeOperation = 'destination-in'; t2.drawImage(GMK, 0, 0); t2.globalCompositeOperation = 'source-over';
-  g.save(); g.globalAlpha = GLASS2D; g.drawImage(GTMP, 0, 0); g.globalCompositeOperation = 'soft-light'; g.globalAlpha = 0.35 * GLASS2D; g.drawImage(GTMP, 0, 0); g.restore(); }
+let GLASS2D = 0;
+//#include lib/glass.js
+const GLS2 = glassSee(KG);
+const glassPass = () => GLS2.pass(), glassComposite = () => GLS2.composite(GLASS2D);
 function renderFrame(t) {
   cache.clear(); const S = SH.find(s => t >= s.a && t < s.b) || SH[SH.length - 1], k = t - S.a;
   showSet(S.set); hideK(); showP(LIL, false); for (const c of PROP.kids) showP(c, false); VIS(PROP.extra, false); noSteam(); squash(V3(), 1, 1, 1);
