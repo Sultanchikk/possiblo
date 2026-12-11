@@ -128,12 +128,16 @@ function buildProps() {
   { const dT = texCanvas(256, 512, (c, w, h) => { c.fillStyle = '#b07a48'; c.fillRect(0, 0, w, h); const r = rng(5); for (let i = 0; i < 60; i++) { c.strokeStyle = `rgba(80,40,10,${0.1 + r() * 0.1})`; c.lineWidth = 1 + r() * 2; c.beginPath(); const x = r() * w; c.moveTo(x, 0); c.lineTo(x + (r() - 0.5) * 20, h); c.stroke(); }
       c.fillStyle = '#9ab0c0'; c.fillRect(w * 0.25, 60, w * 0.5, 150); c.strokeStyle = 'rgba(60,70,80,0.6)'; for (let x = 0; x < w * 0.5; x += 12) for (let y = 0; y < 150; y += 12) c.strokeRect(w * 0.25 + x, 60 + y, 12, 12); c.fillStyle = '#c8ccd0'; c.fillRect(0, h - 60, w, 60); });
     const leaf = box(0.035, 1.0, 2.1, toon('#ffffff', '#4a2a10', { map: dT, rimAmt: 0.3, mid: '#7a5028' }), [-0.03, 0.5, 1.05], 0.004); PROP.door.add(leaf);
-    const bar = box(0.04, 0.75, 0.04, mat('#d0d6dc', '#4a5058', { rim: '#ffffff', rimAmt: 0.9 }), [-0.075, 0.55, 1.0], 0.002); PROP.door.add(bar);
+    const bar = box(0.04, 0.75, 0.04, mat('#d0d6dc', '#4a5058', { rim: '#ffffff', rimAmt: 0.9 }), [0.02, 0.55, 1.0], 0.002); PROP.door.add(bar);   /* push bar on the classroom side: the door swings out into the corridor */
     const dark = plane(2.4, 2.9, toon('#9aa6b0', '#4a5660', { rimAmt: 0, mid: '#76828c' }), V3(3.1, 10.0, 1.45), V3(-1, 0, 0)); SETG.school.add(dark); PROP.doorHole = dark;   /* the classroom's back wall, seen through the doorway */
+    { const rw = toon('#c8ccbc', '#6a6e60', { rimAmt: 0, mid: '#9a9e8e' }), rf = toon('#a89a80', '#4a4030', { rimAmt: 0, mid: '#7a6e58' });   /* a little classroom behind the door: floor, side walls, a desk */
+      SETG.school.add(plane(1.6, 3.0, rf, V3(2.4, 10.0, 0.002), V3(0, 0, 1), V3(0, 1, 0))); SETG.school.add(plane(1.6, 3.0, rw, V3(2.4, 11.5, 1.5), V3(0, -1, 0))); SETG.school.add(plane(1.6, 3.0, rw, V3(2.4, 8.5, 1.5), V3(0, 1, 0)));
+      for (const [ya, yb] of [[8.5, 9.5], [10.5, 11.5]]) SETG.school.add(plane(yb - ya, 3.0, rw, V3(1.62, (ya + yb) / 2, 1.5), V3(1, 0, 0))); SETG.school.add(plane(1.0, 0.9, rw, V3(1.62, 10.0, 2.55), V3(1, 0, 0)));   /* the wall's classroom face around the door */
+      const desk = box(0.6, 0.45, 0.04, rf, [2.7, 10.9, 0.74], 0.003); SETG.school.add(desk); for (const [dx, dy] of [[-0.27, -0.2], [0.27, -0.2], [-0.27, 0.2], [0.27, 0.2]]) SETG.school.add(box(0.03, 0.03, 0.72, MT_JAMB, [2.7 + dx, 10.9 + dy, 0.36], 0.002)); }
     { const cut = []; scene.updateMatrixWorld(true); scene.traverse(o => { if (o.isMesh && o.geometry && o.geometry.type === 'PlaneGeometry' && o.geometry.parameters.width > 20 && Math.abs(o.getWorldPosition(V3()).y - 12) < 0.5) { const w = o.getWorldPosition(V3()); if (Math.abs(w.x - 1.6) < 0.01) cut.push(o); } });
       for (const o of cut) { const h = o.geometry.parameters.height, w = o.getWorldPosition(V3()), z0 = w.z - h / 2, z1 = w.z + h / 2; o.visible = false; o.userData.cutForDoor = true;   /* a real doorway in the right wall at y 9.5..10.5 (people step through it) */
-        for (const [ya, yb] of [[0, 9.5], [10.5, 24]]) SETG.school.add(plane(yb - ya, h, o.material, V3(1.6, (ya + yb) / 2, w.z), V3(-1, 0, 0)));
-        if (z1 > 2.1) { const za = Math.max(z0, 2.1); SETG.school.add(plane(1.0, z1 - za, o.material, V3(1.6, 10.0, (za + z1) / 2), V3(-1, 0, 0))); } }
+        const m2 = o.material.clone(); m2.side = THREE.DoubleSide; for (const [ya, yb] of [[0, 9.5], [10.5, 24]]) SETG.school.add(plane(yb - ya, h, m2, V3(1.6, (ya + yb) / 2, w.z), V3(-1, 0, 0)));
+        if (z1 > 2.1) { const za = Math.max(z0, 2.1); SETG.school.add(plane(1.0, z1 - za, m2, V3(1.6, 10.0, (za + z1) / 2), V3(-1, 0, 0))); } }
       for (const sy of [9.5, 10.5]) SETG.school.add(plane(0.4, 2.1, MT_JAMB, V3(1.8, sy, 1.05), V3(0, sy < 10 ? 1 : -1, 0))); }
     SCHOOL_ROOT.traverse(o => { if (o.isMesh && o.geometry && o.geometry.type === 'PlaneGeometry' && Math.abs(o.position.x - 1.58) < 0.01 && Math.abs(o.position.y - 10) < 0.01) o.visible = false; }); }
   // garage: stool, workbench props, the light cord, calendar, roof slab, a second (day) sun for the driveway
@@ -355,9 +359,9 @@ shot(1.4, 3.83, 'school', (k, d) => {
   girl.face = [[[0, 'normal, level, dash'], [1.75, 'normal, raised, smile', 0.15]], [0.6, 2.1], [[0, 0, 0], [1.6, 0.3, 0.2]]]; showP(girl, true); CK.pose(girl, k);
   if (!window.SETDOOR10) { window.SETDOOR10 = []; scene.updateMatrixWorld(true); SETG.school.traverse(m => { if (m.isMesh && m.geometry && m.geometry.type === 'PlaneGeometry' && m !== PROP.doorHole) { const w = m.getWorldPosition(V3()); if (Math.abs(w.x - 1.58) < 0.03 && Math.abs(w.y - 10) < 0.05 && Math.abs(w.z - 1.05) < 0.05) window.SETDOOR10.push(m); } }); }
   window.SETDOOR10.forEach(m => m.visible = false);   /* the set's painted door at (1.58, 10): our hinged leaf replaces it (bodies poked through it) */
-  if (k < 0.58) hideK();
   students(k, [2]);   /* no.7 walked through the door */
-  camL(k, d, [V3(-0.95, 11.9, 0.32), V3(1.3, 9.9, 1.2)], [V3(-0.92, 11.8, 0.3), V3(1.0, 9.6, 1.25)], 19);
+  if (k > 0.36 && k < 0.7) look(V3(2.35, 11.35, 1.3), V3(1.8, 9.9, 1.1), 20);   /* reverse from inside the classroom: his elbow hits the push bar, the door swings out into the corridor */
+  else camL(k, d, [V3(-0.95, 11.9, 0.32), V3(1.3, 9.9, 1.2)], [V3(-0.92, 11.8, 0.3), V3(1.0, 9.6, 1.25)], 19);
 });
 // ---------------------------------------------------------------- garage staging (shared by s003-s034)
 const KSEAT = [V3(0.3, 4.72, 0), Math.PI / 2];            // Kirito on the stool facing the bench (+y)
@@ -631,7 +635,7 @@ shot(25.01, 26.41, 'driveway', (k, d) => {
     camL(k, 0.75, [ICE_TOUCH.clone().add(V3(-0.05, -0.45, 0.12)), ICE_TOUCH.clone().add(V3(0.02, 0, -0.02))], [ICE_TOUCH.clone().add(V3(-0.05, -0.42, 0.11)), ICE_TOUCH.clone().add(V3(0.02, 0, -0.02))], 40);
     over(() => FXC.touchCount(k, { t0: 0, at: ICE_TOUCH, r: 140, ticks: [0.15, 0.33, 0.52], tint: '#e8f8ff' })); steam(k, ICE_AT.clone().add(V3(0, 0, 0.12)), [0.3, 0.2], 6, { size: 0.12, rise: 0.25, op: 0.3 }); }
   else { const u = clamp((k - 0.75) / 0.35, 0, 1), fall = EASE.in(u); K(k, [DRV_K[0].clone().add(V3(-0.2 * fall, 0, 0)), DRV_K[1] + Math.PI], [[0, add(LIE_UP, { pitch: -Math.PI / 2 * fall, hz: lerp(0.8, 0.2, fall), air: fall, LH: [lerp(0.1, -0.35, u), 0.62, lerp(1.2, 0.95, u)], RH: [lerp(0.1, -0.35, u), -0.62, lerp(1.2, 0.95, u)] })]],
-      [[[0, 'bliss']], [], []], { bareL: true, mat: ['ice', null, 60, V3(0, 0, -9)] }); if (u >= 1) squash(DRV_K[0].clone().add(V3(-0.2, 0, 0)), 1.03, 1.03, 0.96);
+      [[[0, 'bliss']], [], []], { bareL: true, mat: ['ice', null, 0.5 + 0.6 * clamp((k - 0.75) / 0.65, 0, 1), 'tipL'] }); if (u >= 1) squash(   /* the ice is still climbing from the hand: his head stays black until the frost insert */DRV_K[0].clone().add(V3(-0.2, 0, 0)), 1.03, 1.03, 0.96);
     const J = L(k, [V3(2.45, -0.75, 0.0), Math.PI + 0.3], [[0, P0({ hz: 0.48, hx: -0.05, lean: -0.05, LF: [0.38, 0.12], RF: [0.36, -0.14], RH: [0.3, -0.12, 1.25], RHc: CURL.hold, LH: [0.2, 0.22, 0.9], LHc: CURL.relax, poleR: [-0.3, -1, -0.6] })]], [[[0, 'happy, level, smile']], [], []]);
     NBC.visible = true; NBC.position.copy(LIL.hands.R.palm.position); NBC.quaternion.setFromEuler(new THREE.Euler(Math.sin(k * 18) * 0.5, 0.2, 0)); void J;
     look(V3(0.6, -3.4, 5.2), V3(0.6, -1.4, 0.0), 24); steam(k, DRV_K[0].clone().add(V3(-0.9, 0, 0.2)), [1.2, 0.4], 12, { size: 0.3, rise: 0.6, op: 0.4 }); over(() => sprinkler(k)); }
@@ -643,7 +647,7 @@ function frostFerns(cx, cy, u, seed) { const r = rng(seed); g.save(); g.strokeSt
     for (let i = 1; i < 4; i++) { const px = x + Math.cos(a) * L * i / 4, py = y + Math.sin(a) * L * i / 4; fern(px, py, a + 0.9, L * 0.4, dpt + 1); fern(px, py, a - 0.9, L * 0.4, dpt + 1); } };
   for (let i = 0; i < 9; i++) { const a = -Math.PI * 0.9 + r() * Math.PI * 0.8; fern(cx, cy, a, 260 * u * (0.6 + r() * 0.6), 0); } g.restore(); }
 shot(26.41, 27.36, 'driveway', (k, d) => {
-  const J = K(k, LIE_H, [[0, LIE_UP]], [[[0, 'bliss']], [], []], { bareL: true, mat: ['ice', null, 0.25 + 1.6 * EASE.out(clamp(k / 0.9, 0, 1)), 'tipL'] });
+  const J = K(k, LIE_H, [[0, LIE_UP]], [[[0, 'bliss']], [], []], { bareL: true, mat: ['ice', null, 1.1 + 1.2 * EASE.out(clamp(k / 0.9, 0, 1)), 'tipL'] });   /* continues from where the crane left it */
   const tip = kTip('L'); look(tip.clone().add(V3(0.15, -0.5, 0.55)), tip.clone().add(V3(0.25, 0.05, 0.05)), 34);
   over(() => { const [x, y] = P2(tip); frostFerns(x, y, EASE.out(clamp(k / 0.8, 0, 1)), 7); });
 });
