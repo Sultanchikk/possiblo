@@ -106,7 +106,7 @@ const KST = P({ twist: 0, lean: 0.05, hz: 0.8, hp: 0, LF: [0.04, 0.13], RF: [-0.
 // Kirito holds the snapped sky-iron hammer in his gloved right fist (head up), the left glove until s014
 const T = { look: at('s002', 2.6), brush: at('s005', 6.2), step: at('s008', 0.15), turn: at('s011', 0.1), glOff: at('s014', 0.25), hang: at('s014', 0.75), out: at('s014', 1.1), quake: at('s014', 1.25) };
 const KH = add(KST, { RH: [0.25, -0.2, 0.95], cR: 0.9, prR: 0.3, poleR: [-0.4, -1, -0.6] });
-const KUP = add(KST, { RH: [0.42, -0.14, 1.18], cR: 0.9, prR: 0.1, hp: 0.0, hyw: -0.12, poleR: [-0.5, -1, -0.2] });
+const KUP = add(KST, { RH: [0.36, -0.04, 1.4], cR: 0.9, prR: 0.1, hp: 0.12, hyw: -0.12, poleR: [-0.5, -1, -0.2] });
 const KBR = add(KH, { LH: [0.42, 0.22, 1.35], cL: 0.1, prL: 1.2, lean: 0.12, hp: 0.15, hyw: 0.1 });
 const kKeys = [[0, KH], [at('s002', 0.4), KH], [at('s002', 1.6), add(KH, { cR: 0.82 }), 'io'], [at('s002', 1.75), add(KH, { cR: 0.92 }), 'snap'],
   [T.look - 0.45, add(KH, { cR: 0.92 })], [T.look - 0.02, KUP, 'io'], [at('s004') - 0.01, KUP], [at('s004'), add(KH, { hyw: 0.9, hp: -0.15 })], [at('s005', 4.4), add(KH, { hyw: 0.5, hp: -0.1 }), 'io'],
@@ -167,7 +167,7 @@ shot('s002', 0, (t, k) => {
 shot('s002', 2.6, (t, k) => {
   useSet('forge', 'moon'); hideAll(); kPose(t); lilia(t, false); FORGE_LIVE.doorG.rotation.z = 1.4;
   const J = rig('K', story(t)); const u = EASE.io(k / 2.49);
-  const hh = SNAP.localToWorld(V3(0, 0.3, 0)); look(hh.clone().add(ap(J.Y, 0.55, -0.6, 0.12)), hh.clone().lerp(J.hc, 0.35 + 0.3 * u), 30 + 4 * u);
+  const hh = SNAP.localToWorld(V3(0, 0.3, 0)); look(J.hc.clone().add(ap(J.Y, 0.45, -0.95, -0.02)), hh.clone().lerp(J.hc, 0.45).add(V3(0, 0, -0.06)), 28 + 6 * u);
   forgeLive(t); FORGE_LIVE.hammer.visible = false; FORGE_LIVE.front.visible = true;
   // the ghost: Kirito as black meteorite iron standing on the floor; the boards splinter in a slow ring around him (two passes, the second at 35 %)
   const g0 = ss((k - 0.6) / 0.6) * 0.4;
