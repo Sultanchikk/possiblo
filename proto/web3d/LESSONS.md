@@ -217,3 +217,9 @@ Every session adds what it learned here, so the next session starts smarter. New
 - mix_chunk.py in a fresh cloud box needs `pip install pyloudnorm soundfile`.
 - ch-e: drive count ticks from the spoken words (timing.json) and frame the ring's anchor in the shot where the word falls; moving a tick to dodge a cut desyncs it from the voice.
 - ch-e: segPlace sets position/rotation only; scaling a limb after the pose multiplies every frame → keep the base scale in userData and re-apply from it.
+
+## ch-e (c11/c12, round 13)
+- **A raised hand behind a wall is no hand.** s023's "water on the red-hot arm" put the arm at chest height behind a parapet. Before you frame an action, check that the acting limb is above every foreground edge from the camera.
+- **Stone faces: ink goes dark.** White face strokes (brows, lids, mouth) on a stone or grey face read as stickers or second brows. Swap face material index 0 to a near-black groove colour while the face is stone (`VB.FACE_STONE`), and keep the rim on stone matte. A bright fresnel rim reads as a glass helmet.
+- **The arm makes the contact, not the head.** For a palm on someone's cheek, stand far enough away that the arm is nearly straight and lean the torso back slightly. If the heads overlap, the hand reads as a stub coming out of a face.
+- **Two black hands need a colour split.** When one hand covers another and both are black, give the covering hand the material of its arm (stone grey), or nobody can tell whose hand is on top.
