@@ -147,7 +147,7 @@ function bramTrack() {
   const wipe = (k) => PK(BRAM0, { lean: 0.08, hp: -0.18, LH: [0.3, 0.08, 1.0], RH: [0.3, -0.06, 1.02 + 0.03 * Math.sin(k)], LHc: CURL.hold, RHc: CURL.hold, LHr: 0.6, RHr: 0.6, poleL: [-0.4, 0.8, -0.6], poleR: [-0.4, -0.8, -0.6] });
   keys.push([at('s009'), wipe(0)], [at('s009', 0.5), wipe(2)], [at('s009', 1.0), wipe(4)], [at('s009', 1.5), wipe(6)], [at('s011') - 0.01, wipe(7)]);
   const free = PK(BRAM0, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip, RHa: 0.1, LH: [0.1, 0.22, 0.78], LHc: CURL.relax });
-  const reach = PK(BRAM0, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip, hyw: 0.45, twist: 0.35, lean: 0.3, hz: 0.66, hx: 0.84, hy: 1.0, LF: [1.06, 1.17], RF: [0.5, 0.69], LH: [0.46, 0.42, 1.36], LHc: CURL.open, LHr: 1.4, hp: -0.25, poleL: [-0.5, 1, -0.2] });
+  const reach = PK(BRAM0, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip, hyw: 0.45, twist: 0.35, lean: 0.36, hz: 0.6, hx: 0.84, hy: 1.0, LF: [1.06, 1.17], RF: [0.5, 0.69], LH: [0.46, 0.42, 1.36], LHc: CURL.open, LHr: 1.4, hp: -0.25, poleL: [-0.5, 1, -0.2] });
   const settle = PK(reach, { hx: 0.5, hy: 0.42, LF: [0.72, 0.62], RF: [0.2, 0.14], hyw: 0.75, twist: 0.08, lean: 0.1, hp: -0.12, LH: [0.45, 0.1, 1.1], poleL: [-0.5, 1, -0.4], RH: [0.16, -0.34, 0.8], RHa: 0.05, poleR: [-0.3, -1, -0.3] });
   keys.push([at('s011'), free], [T.reach - 0.1, free], [T.catch - 0.04, reach, 'out'], [T.catch, PK(reach, { LHc: CURL.grip }), 'snap'],
     [at('s012', 1.8), PK(settle, { LHc: CURL.grip }), 'io'], [T.letgo - 0.2, PK(settle, { LHc: CURL.grip, LH: [0.44, 0.1, 1.08] })],
@@ -203,7 +203,7 @@ function bramPose(t) {
   if (hammering) { CK.fit(BR, 'L', t, BAR_ON, () => TONGS.userData.tip());
     const tb = BT.blows.reduce((a, b) => Math.abs(b - t) < Math.abs(a - t) ? b : a), w = ss(1 - Math.abs(t - tb) / 0.14);
     if (w > 0) CK.fit(BR, 'R', t, BAR_ON.clone().add(V3(0, 0, 0.02)), () => HAM.userData.face(), w); }
-  if (t >= T.catch - 0.01 && t < T.letgo) { const J = rig('K', story(t)); const d = J.wrL.clone().sub(J.elL).normalize(); CK.fit(BR, 'L', t, J.elL.clone().lerp(J.wrL, 0.28), CK.fistAt(BR, 'L')); }   /* Bram catches the forearm just below the elbow (his reach ends there) */
+  if (t >= T.catch - 0.01 && t < T.letgo) { const J = rig('K', story(t)); const d = J.wrL.clone().sub(J.elL).normalize(); CK.fit(BR, 'L', t, J.elL.clone().lerp(J.wrL, 0.28).add(V3(0, 0, 0.055)), CK.fistAt(BR, 'L')); GRIPKEY.intensity = 1.6; GRIPKEY.position.copy(J.elL.clone().lerp(J.wrL, 0.28)).add(V3(-0.15, -0.3, 0.3)); }   /* the hand closes on TOP of the forearm, knuckles lit warm */   /* Bram catches the forearm just below the elbow (his reach ends there) */
   TONGS.userData.heat(t < at('s005') ? 0.85 : clamp(0.85 - (t - at('s005')) * 0.25, 0.25, 1));
   FORGE_LIVE.bar.visible = false;
 }
@@ -216,7 +216,7 @@ function forgeFrame(t, v, seed, opts = {}) {
   variant(v); forgeLive(t); FORGE_LIVE.front.visible = cam.position.y > FORGE_Y0 + 0.05; FORGE_LIVE.bar.visible = false;
   chdOut(); if (opts.rain) chdRain(t, opts.rain, seed, 0.22); forgeGrade(seed);
 }
-function common(t, kOn, bOn) { IRONKEY.intensity = 0;
+function common(t, kOn, bOn) { IRONKEY.intensity = 0; GRIPKEY.intensity = 0;
   chdVisK(KC, kOn); if (kOn) { kBare(t); kMaterial(t); poseChar(KC, t); kMarks(t); } else { showMarks(KC, false); }
   chdVis(BR, bOn); HAM.visible = bOn; TONGS.visible = true; if (bOn) bramPose(t);
   gloves(t);
@@ -336,7 +336,7 @@ shot(at('s009', 2.42), 's010', (t, k) => {
   g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(255,190,110,.35)'; g.fillRect(0, 0, W, H); g.restore();   // memory: warm
 });
 // ---------------------------------------------------------------- s011: touch count (0.6 s) on the fist, then medium handheld: the iron arm swings up, Bram's grip
-const IRONKEY = new THREE.PointLight(hex('#dfe6f2'), 0, 1.6, 1.4); scene.add(IRONKEY);   /* a cool key on the iron fist in the touch insert, so grey iron never reads as black skin */
+const IRONKEY = new THREE.PointLight(hex('#dfe6f2'), 0, 1.6, 1.4); scene.add(IRONKEY); const GRIPKEY = new THREE.PointLight(hex('#ffb070'), 0, 1.4, 1.4); scene.add(GRIPKEY);   /* a cool key on the iron fist in the touch insert, so grey iron never reads as black skin */
 shot(at('s011'), 's011', (t, k) => {
   const kc = T.catch - at('s011'), frz = k >= kc && k < kc + 0.17; if (frz) t = T.catch + 0.01;   /* a 5-frame freeze on the grip */
   setK([K_ANV, K_ANV_YAW], KT.fistK); common(t, true, true); CK.handVisible(OLDH, false); for (const [m] of TROPHY.pieces) m.visible = true; sparks(t, [[T.fist, ANV.clone().add(V3(0.15, 0.1, ANV_TOP)), 40, 2.0]]);
@@ -349,7 +349,7 @@ shot(at('s011'), 's011', (t, k) => {
   } else {
     const hh = chdHand(t, 1.4), w = J.wrL.clone(), B = CK.rigC(BR, t);
     { const u = clamp((k - 0.5) / 1.6, 0, 1);   /* profile at chest height from the door end, tilted up: the hammer, the inch of gap under its handle, Bram's grip on the forearm */
-      look(V3(-1.2 + 0.1 * u, 5.84, 2.15).add(hh), V3(0.32, 5.58, 1.58), 21);   /* from the window end, above Bram's head: hammer, gap, Bram's arm clamping the forearm, Kirito's face in profile */
+      look(V3(-1.0 + 0.1 * u, 4.55, 2.2).add(hh), V3(0.3, 5.6, 1.6), 21);   /* swung toward Bram's open side: his hand on the forearm, the whole hammer in frame */   /* from the window end, above Bram's head: hammer, gap, Bram's arm clamping the forearm, Kirito's face in profile */
       if (frz) { g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = 'rgba(255,240,220,.08)'; g.fillRect(0, 0, W, H); g.restore(); } }
     forgeFrame(t, 'night_rain', 12);
   }
@@ -370,15 +370,15 @@ shot(at('s012'), 's012', (t, k) => {
       let pp = V3(-bd.y, bd.x, 0); if (gp.clone().addScaledVector(pp, 0.4).distanceTo(J.hc) < gp.clone().addScaledVector(pp, -0.4).distanceTo(J.hc)) pp.negate();   /* the side away from Kirito's head */
       const tg = gp.clone().lerp(tip, 0.45), f = lerp(2.3, 1, EASE.out(clamp(k / 0.95, 0, 1))); look(gp.clone().addScaledVector(bd, 0.22 * f).addScaledVector(pp, 0.42 * f).add(V3(0, 0, -0.1 + 0.25 * (f - 1))).add(chdHand(t, 0.5)), tg, 30); }   /* opens wide and pushes in to the grip */   /* from slightly below: Bram's fingers wrap the forearm in view */   /* Bram's hand on the forearm and the iron hand beyond it in one frame */
     forgeFrame(t, 'night_rain', 13);
-    FX.touchCount(k + 0.15, { t0: 0.15, at: J.elL.clone().lerp(J.wrL, 0.28), r: 170, color: 'orange', pace: 'mid', tint: '#ffd7a8' });
+    FX.touchCount(k + 0.15, { t0: 0.15, at: J.elL.clone().lerp(J.wrL, 0.28).add(V3(0, 0, 0.055)), r: 170, color: 'orange', pace: 'mid', tint: '#ffd7a8' });
   } else {   // profile two-shot across the anvil, still holding; a ghost of a little girl's hand flickers over the grip
     if (KC.marks && KC.marks.parts) for (const n of ['bark', 'barkRip', 'barkFray', 'tung', 'tungRip']) if (KC.marks.parts[n]) KC.marks.parts[n].visible = false;   // the elbow and rib marks read as stickers at this size
     const u = EASE.io((k - 1.9) / 1.48);
     { const B = CK.rigC(BR, t), mid = J.hc.clone().add(B.hc).multiplyScalar(0.5), tg = mid.clone().lerp(J.elL.clone().lerp(J.wrL, 0.28), 0.4);   /* same side as the s011 catch (window end, wall on screen left): no 180-degree jump */
-      look(V3(-0.85 + 0.15 * u, 5.55, 1.75), tg.clone().add(V3(0, 0, 0.02)), 26 + 6 * u); }
+      look(V3(-0.85 + 0.15 * u, 5.4, 1.22), tg.clone().add(V3(0, 0, 0.04)), 26 + 6 * u); }   /* low enough to see Bram's arm rise to the hand on top of the forearm */
     forgeFrame(t, 'night_rain', 14);
     const fl = 0.6 * Math.exp(-(((k - 2.7) / 0.45) ** 2)) * (0.8 + 0.2 * Math.sin(k * 40));   /* Lilia's ghost: clearly there for ~0.5 s */
-    if (fl > 0.02) { const [x, y] = chdXY(wr); g.save(); g.globalAlpha = fl; g.globalCompositeOperation = 'screen'; const gr = g.createRadialGradient(x, y, 0, x, y, 70); gr.addColorStop(0, 'rgba(255,220,120,.9)'); gr.addColorStop(1, 'rgba(255,200,60,0)'); g.fillStyle = gr; g.fillRect(x - 80, y - 80, 160, 160); g.restore();
+    if (fl > 0.02) { const [x, y] = chdXY(J.elL.clone().lerp(J.wrL, 0.28).add(V3(0, 0, 0.055))); g.save(); g.globalAlpha = fl; g.globalCompositeOperation = 'screen'; const gr = g.createRadialGradient(x, y, 0, x, y, 70); gr.addColorStop(0, 'rgba(255,220,120,.9)'); gr.addColorStop(1, 'rgba(255,200,60,0)'); g.fillStyle = gr; g.fillRect(x - 80, y - 80, 160, 160); g.restore();
       g.save(); g.globalAlpha = fl * 2; g.strokeStyle = '#ffc93a'; g.lineWidth = 6; g.shadowColor = '#ffc93a'; g.shadowBlur = 20; g.beginPath(); g.arc(x, y, 62, -1.57, -1.57 + 6.283 * clamp((k - 2.2) / 0.5, 0, 1)); g.stroke(); g.restore(); }
   }
 });
