@@ -254,10 +254,12 @@ SHOT.s009d = (t, tl) => { kUse('s009d'); TOFF = () => 1; const J = kJ(t); HEATU.
       for (let i = 0; i < 7; i++) { const a = -Math.PI * (0.1 + 0.8 * i / 6); g.beginPath(); g.moveTo(x + Math.cos(a) * 10, y + Math.sin(a) * 10); g.lineTo(x + Math.cos(a) * (14 + 70 * k), y + Math.sin(a) * (14 + 70 * k) + 200 * k * k); g.stroke(); } g.restore(); }] }; };
 // ---------------------------------------------------------------- s010-s011: thermal (the film's single use)
 const KHOT = new Set(['uaL', 'faL', 'cuffL', 'glL', 'thL', 'th2L', 'f0aL', 'f0bL', 'f1aL', 'f1bL', 'f2aL', 'f2bL', 'f3aL', 'f3bL'].map(k => KC.o[k]));
-const KALL = new Set(KPARTS), GALL = new Set(GIANT.all);
-function heatOf(m) { if (KHOT.has(m) || m === TOFFEE) return m === KC.o.uaL ? 0.5 : 0.66; if (KALL.has(m) || m.parent && KALL.has(m.parent)) return 0.17; if (GALL.has(m)) return 1; if (m === HAMMER || HAMMER.children.includes(m)) return 0.2;
+const KALL = new Set([...KPARTS, ...Object.values(KC.o).filter(o => o && o.isObject3D)]), GALL = new Set(GIANT.all);   /* every Kirito mesh, not only the KPARTS list (his body rendered as background) */
+function heatOf(m) { if (KHOT.has(m) || m === TOFFEE) return m === KC.o.uaL ? 0.5 : 0.66; if (KALL.has(m) || m.parent && KALL.has(m.parent)) return 0.3;   /* a readable cool-violet body, not a ghost on the background */ if (GALL.has(m)) return 1; if (m === HAMMER || HAMMER.children.includes(m)) return 0.2;
   if (m.material && m.material.isMeshBasicMaterial && m.material.color && m.material.color.r > 0.8 && m.material.color.g < 0.7) return 0.9; return 0.07; }
-function thermalRender(spot) { return t2 => { for (const s of STEAM) s.visible = false; if (TOWN_LIVE.rain) TOWN_LIVE.rain.visible = false; FX.thermal(heatOf, { spot, max: 1200, min: 0, seed: t2 }); if (TOWN_LIVE.rain) TOWN_LIVE.rain.visible = true; }; }
+const KHULLS = []; scene.traverse(o => { if (o.isMesh && o.material && o.material.isShaderMaterial && o.material.side === THREE.BackSide && (KALL.has(o.parent) || KALL.has(o) || o.parent === TOFFEE)) KHULLS.push(o); });
+function thermalRender(spot) { return t2 => { for (const s of STEAM) s.visible = false; if (TOWN_LIVE.rain) TOWN_LIVE.rain.visible = false; const hv = KHULLS.map(h => h.visible); KHULLS.forEach(h => { h.visible = false; });   /* his ink hulls, flattened to cold, covered his body */
+    FX.thermal(heatOf, { spot, max: 1200, min: 0, seed: t2 }); KHULLS.forEach((h, i) => { h.visible = hv[i]; }); if (TOWN_LIVE.rain) TOWN_LIVE.rain.visible = true; }; }
 KDEF.s010 = { home: [KDROP, KDYAW], ground: true, pose: tl => add(DROOP, { hp: 0.18 + 0.05 * Math.sin(tl * 1.3), hyw: 0.12 - 0.15 * ss((tl - 1.5) / 0.8), hx: 0.03 * Math.sin(tl * 0.9), roll: 0.04 * Math.sin(tl * 0.9), LH: [0.52, 0.2, 1.24 - 0.04 * ss(tl / 3)] }) };
 SHOT.s010 = (t, tl) => { kUse('s010'); TOFF = () => 1; GIANT_ON = true; GIANT.home = [GH1, -Math.PI / 2]; GIANT.keys = gAfter;
   const J = kJ(t), f = facing(J), right = V3(f.y, -f.x, 0), tg = J.hip.clone().add(V3(0, 0, 0.35)), arm = J.elL.clone().lerp(J.wrL, 0.6);
@@ -267,8 +269,8 @@ SHOT.s010 = (t, tl) => { kUse('s010'); TOFF = () => 1; GIANT_ON = true; GIANT.ho
 KDEF.s011 = KDEF.s010;
 SHOT.s011 = (t, tl) => { kUse('s011'); TOFF = () => 1; GIANT_ON = true; GIANT.home = [GH1, -Math.PI / 2]; GIANT.keys = gAfter;
   const J = kJ(t), GJ = CK.rigC(GIANT, t), u = EASE.io(clamp((tl - 0.1) / 1.4, 0, 1));
-  const tg = J.hip.clone().add(V3(0, 0, 0.5)).lerp(GJ.neck.clone().add(V3(0, 0, -2)), u);
-  return { cam: [V3(-3.2, 1.5, townZ(1.5) + 1.0), tg, 26 - 9 * u], toffee: 1, noRain: true, noGrade: true, render: thermalRender(J.wrL),
+  const tg = J.hip.clone().add(V3(0, 0, 0.5)).lerp(GJ.neck.clone().add(V3(0, 0, -2)), 0.62 * u);   /* tiny red Kirito stays in the bottom of frame for scale */
+  return { cam: [V3(-3.2, 1.5, townZ(1.5) + 1.0), tg, 26 - 4 * u], toffee: 1, noRain: true, noGrade: true, render: thermalRender(J.wrL),
     over: [t2 => FX.odometer(t2, { t0: 21.62, dur: 1.1, value: 1200, from: 600, suffix: '°C', sep: ',', at: (() => { const [x, y] = prj(CK.rigC(GIANT, t2).neck); return [Math.min(x + 260, W - 640), Math.max(140, y)]; })(), size: 110, hold: 0.95 })] }; };
 // ---------------------------------------------------------------- s012: the foot comes down, he rolls clear; the hand dives into the pocket; touch count: diamond
 const KROLL = V3(-3.55, 19.4, townZ(19.4));
