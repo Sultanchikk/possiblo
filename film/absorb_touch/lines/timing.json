@@ -1,0 +1,2801 @@
+[
+ {
+  "chunk": 1,
+  "line": 4,
+  "speaker": "narrator",
+  "text": "The thing walking toward the town is twelve hundred degrees.",
+  "file": "n01.mp3",
+  "start": 0.0,
+  "end": 3.68
+ },
+ {
+  "chunk": 1,
+  "line": 6,
+  "speaker": "narrator",
+  "text": "It used to be a boy called Vey.",
+  "file": "n01.mp3",
+  "start": 3.76,
+  "end": 5.92
+ },
+ {
+  "chunk": 1,
+  "line": 7,
+  "speaker": "narrator",
+  "text": "Last week he was a boy made of stone, standing in the town square.",
+  "file": "n01.mp3",
+  "start": 6.0,
+  "end": 10.24
+ },
+ {
+  "chunk": 1,
+  "line": 7,
+  "speaker": "narrator",
+  "text": "Now he carries the inside of a mountain.",
+  "file": "n01.mp3",
+  "start": 10.32,
+  "end": 13.12
+ },
+ {
+  "chunk": 1,
+  "line": 7,
+  "speaker": "narrator",
+  "text": "Four thousand people are asleep below him.",
+  "file": "n01.mp3",
+  "start": 13.2,
+  "end": 16.24
+ },
+ {
+  "chunk": 1,
+  "line": 9,
+  "speaker": "narrator",
+  "text": "You are not entirely a boy either.",
+  "file": "n01.mp3",
+  "start": 16.4,
+  "end": 18.8
+ },
+ {
+  "chunk": 1,
+  "line": 10,
+  "speaker": "narrator",
+  "text": "Your shoulder is steel.",
+  "file": "n01.mp3",
+  "start": 18.92,
+  "end": 20.64
+ },
+ {
+  "chunk": 1,
+  "line": 10,
+  "speaker": "narrator",
+  "text": "Two fingers are glass.",
+  "file": "n01.mp3",
+  "start": 20.72,
+  "end": 22.48
+ },
+ {
+  "chunk": 1,
+  "line": 10,
+  "speaker": "narrator",
+  "text": "Your ribs are tungsten.",
+  "file": "n01.mp3",
+  "start": 22.56,
+  "end": 24.48
+ },
+ {
+  "chunk": 1,
+  "line": 12,
+  "speaker": "narrator",
+  "text": "One part of you is still yours.",
+  "file": "n01.mp3",
+  "start": 24.56,
+  "end": 26.64
+ },
+ {
+  "chunk": 1,
+  "line": 12,
+  "speaker": "narrator",
+  "text": "Your right palm.",
+  "file": "n01.mp3",
+  "start": 26.72,
+  "end": 28.0
+ },
+ {
+  "chunk": 1,
+  "line": 14,
+  "speaker": "narrator",
+  "text": "Everything you touch, you become.",
+  "file": "n01.mp3",
+  "start": 28.08,
+  "end": 30.48
+ },
+ {
+  "chunk": 1,
+  "line": 15,
+  "speaker": "narrator",
+  "text": "So why are you walking toward it?",
+  "file": "n01.mp3",
+  "start": 30.6,
+  "end": 32.64
+ },
+ {
+  "chunk": 1,
+  "line": 16,
+  "speaker": "narrator",
+  "text": "Because there is one thing nobody has ever given him.",
+  "file": "n01.mp3",
+  "start": 32.72,
+  "end": 36.08
+ },
+ {
+  "chunk": 1,
+  "line": 16,
+  "speaker": "narrator",
+  "text": "And you have exactly one hand left to give it with.",
+  "file": "n01.mp3",
+  "start": 36.16,
+  "end": 39.52
+ },
+ {
+  "chunk": 1,
+  "line": 17,
+  "speaker": "lilia",
+  "text": "One, two, three.",
+  "file": "lilia_01.mp3",
+  "start": 0.0,
+  "end": 1.92
+ },
+ {
+  "chunk": 1,
+  "line": 17,
+  "speaker": "lilia",
+  "text": "Remember.",
+  "file": "lilia_01.mp3",
+  "start": 2.48,
+  "end": 3.36
+ },
+ {
+  "chunk": 1,
+  "line": 19,
+  "speaker": "narrator",
+  "text": "What if you could absorb any material you touch?",
+  "file": "n01.mp3",
+  "start": 39.56,
+  "end": 42.56
+ },
+ {
+  "chunk": 1,
+  "line": 21,
+  "speaker": "narrator",
+  "text": "It started with a door handle.",
+  "file": "n01.mp3",
+  "start": 42.64,
+  "end": 44.48
+ },
+ {
+  "chunk": 2,
+  "line": 4,
+  "speaker": "narrator",
+  "text": "You are six.",
+  "file": "n02.mp3",
+  "start": 0.0,
+  "end": 0.88
+ },
+ {
+  "chunk": 2,
+  "line": 4,
+  "speaker": "narrator",
+  "text": "You want to go outside.",
+  "file": "n02.mp3",
+  "start": 1.08,
+  "end": 2.64
+ },
+ {
+  "chunk": 2,
+  "line": 5,
+  "speaker": "narrator",
+  "text": "One second.",
+  "file": "n02.mp3",
+  "start": 2.68,
+  "end": 3.68
+ },
+ {
+  "chunk": 2,
+  "line": 5,
+  "speaker": "narrator",
+  "text": "Two.",
+  "file": "n02.mp3",
+  "start": 3.76,
+  "end": 4.72
+ },
+ {
+  "chunk": 2,
+  "line": 5,
+  "speaker": "narrator",
+  "text": "Three.",
+  "file": "n02.mp3",
+  "start": 4.92,
+  "end": 5.52
+ },
+ {
+  "chunk": 2,
+  "line": 7,
+  "speaker": "narrator",
+  "text": "A hundred and eighty kilograms of brass, in the shape of a little boy.",
+  "file": "n02.mp3",
+  "start": 5.6,
+  "end": 9.76
+ },
+ {
+  "chunk": 2,
+  "line": 8,
+  "speaker": "narrator",
+  "text": "You can still hear everything.",
+  "file": "n02.mp3",
+  "start": 9.84,
+  "end": 11.68
+ },
+ {
+  "chunk": 2,
+  "line": 8,
+  "speaker": "narrator",
+  "text": "The kettle, your mother, the cartoon dog on the TV.",
+  "file": "n02.mp3",
+  "start": 11.76,
+  "end": 15.28
+ },
+ {
+  "chunk": 2,
+  "line": 8,
+  "speaker": "narrator",
+  "text": "You just can't move a single finger.",
+  "file": "n02.mp3",
+  "start": 15.36,
+  "end": 17.76
+ },
+ {
+  "chunk": 2,
+  "line": 10,
+  "speaker": "narrator",
+  "text": "Your parents try a doctor, a plumber and a priest.",
+  "file": "n02.mp3",
+  "start": 17.84,
+  "end": 20.88
+ },
+ {
+  "chunk": 2,
+  "line": 11,
+  "speaker": "narrator",
+  "text": "The doctor taps you with a pen.",
+  "file": "n02.mp3",
+  "start": 20.96,
+  "end": 22.72
+ },
+ {
+  "chunk": 2,
+  "line": 11,
+  "speaker": "narrator",
+  "text": "You ring like a bell.",
+  "file": "n02.mp3",
+  "start": 22.8,
+  "end": 24.16
+ },
+ {
+  "chunk": 2,
+  "line": 11,
+  "speaker": "narrator",
+  "text": "The priest tries holy water.",
+  "file": "n02.mp3",
+  "start": 24.24,
+  "end": 26.0
+ },
+ {
+  "chunk": 2,
+  "line": 11,
+  "speaker": "narrator",
+  "text": "You get a small green spot.",
+  "file": "n02.mp3",
+  "start": 26.04,
+  "end": 27.92
+ },
+ {
+  "chunk": 2,
+  "line": 13,
+  "speaker": "narrator",
+  "text": "Lilia is three.",
+  "file": "n02.mp3",
+  "start": 28.0,
+  "end": 29.44
+ },
+ {
+  "chunk": 2,
+  "line": 13,
+  "speaker": "narrator",
+  "text": "She just wants to hold your hand.",
+  "file": "n02.mp3",
+  "start": 29.52,
+  "end": 31.36
+ },
+ {
+  "chunk": 2,
+  "line": 14,
+  "speaker": "lilia",
+  "text": "One.",
+  "file": "lilia_02.mp3",
+  "start": 0.0,
+  "end": 0.76
+ },
+ {
+  "chunk": 2,
+  "line": 14,
+  "speaker": "lilia",
+  "text": "Two.",
+  "file": "lilia_02.mp3",
+  "start": 1.04,
+  "end": 1.52
+ },
+ {
+  "chunk": 2,
+  "line": 14,
+  "speaker": "lilia",
+  "text": "Three.",
+  "file": "lilia_02.mp3",
+  "start": 2.0,
+  "end": 2.64
+ },
+ {
+  "chunk": 2,
+  "line": 16,
+  "speaker": "narrator",
+  "text": "Skin turns you back.",
+  "file": "n02.mp3",
+  "start": 31.44,
+  "end": 33.12
+ },
+ {
+  "chunk": 2,
+  "line": 16,
+  "speaker": "narrator",
+  "text": "Hers does.",
+  "file": "n02.mp3",
+  "start": 33.16,
+  "end": 34.16
+ },
+ {
+  "chunk": 2,
+  "line": 17,
+  "speaker": "narrator",
+  "text": "Any human skin works, if it holds on for three seconds.",
+  "file": "n02.mp3",
+  "start": 34.28,
+  "end": 37.44
+ },
+ {
+  "chunk": 2,
+  "line": 17,
+  "speaker": "narrator",
+  "text": "But nobody else in your family ever grabs first.",
+  "file": "n02.mp3",
+  "start": 37.52,
+  "end": 40.4
+ },
+ {
+  "chunk": 2,
+  "line": 18,
+  "speaker": "narrator",
+  "text": "The freckle never leaves.",
+  "file": "n02.mp3",
+  "start": 40.48,
+  "end": 42.08
+ },
+ {
+  "chunk": 2,
+  "line": 19,
+  "speaker": "narrator",
+  "text": "The piece always stays somewhere else.",
+  "file": "n02.mp3",
+  "start": 42.12,
+  "end": 44.32
+ },
+ {
+  "chunk": 2,
+  "line": 19,
+  "speaker": "narrator",
+  "text": "Never the spot she held.",
+  "file": "n02.mp3",
+  "start": 44.4,
+  "end": 46.0
+ },
+ {
+  "chunk": 2,
+  "line": 20,
+  "speaker": "narrator",
+  "text": "She always takes your right hand.",
+  "file": "n02.mp3",
+  "start": 46.08,
+  "end": 48.0
+ },
+ {
+  "chunk": 2,
+  "line": 20,
+  "speaker": "narrator",
+  "text": "She still does.",
+  "file": "n02.mp3",
+  "start": 48.08,
+  "end": 49.2
+ },
+ {
+  "chunk": 2,
+  "line": 21,
+  "speaker": "narrator",
+  "text": "The power only works through bare skin.",
+  "file": "n02.mp3",
+  "start": 49.24,
+  "end": 51.6
+ },
+ {
+  "chunk": 2,
+  "line": 21,
+  "speaker": "narrator",
+  "text": "A glove is a wall.",
+  "file": "n02.mp3",
+  "start": 51.68,
+  "end": 53.28
+ },
+ {
+  "chunk": 2,
+  "line": 23,
+  "speaker": "narrator",
+  "text": "From that day you wear gloves.",
+  "file": "n02.mp3",
+  "start": 53.36,
+  "end": 55.24
+ },
+ {
+  "chunk": 2,
+  "line": 25,
+  "speaker": "narrator",
+  "text": "So does she.",
+  "file": "n02.mp3",
+  "start": 55.28,
+  "end": 56.24
+ },
+ {
+  "chunk": 2,
+  "line": 25,
+  "speaker": "narrator",
+  "text": "Nobody asks her to.",
+  "file": "n02.mp3",
+  "start": 56.4,
+  "end": 57.52
+ },
+ {
+  "chunk": 3,
+  "line": 5,
+  "speaker": "narrator",
+  "text": "Eleven years later you can open a door with your elbow.",
+  "file": "n03.mp3",
+  "start": 0.0,
+  "end": 3.4
+ },
+ {
+  "chunk": 3,
+  "line": 6,
+  "speaker": "narrator",
+  "text": "You also have a hobby.",
+  "file": "n03.mp3",
+  "start": 3.68,
+  "end": 4.8
+ },
+ {
+  "chunk": 3,
+  "line": 7,
+  "speaker": "narrator",
+  "text": "Every Friday, Lilia picks one thing from the hardware store.",
+  "file": "n03.mp3",
+  "start": 5.2,
+  "end": 8.32
+ },
+ {
+  "chunk": 3,
+  "line": 7,
+  "speaker": "narrator",
+  "text": "You touch it.",
+  "file": "n03.mp3",
+  "start": 8.64,
+  "end": 9.28
+ },
+ {
+  "chunk": 3,
+  "line": 7,
+  "speaker": "narrator",
+  "text": "She writes down what happens.",
+  "file": "n03.mp3",
+  "start": 9.6,
+  "end": 10.96
+ },
+ {
+  "chunk": 3,
+  "line": 9,
+  "speaker": "narrator",
+  "text": "Rubber.",
+  "file": "n03.mp3",
+  "start": 11.44,
+  "end": 11.84
+ },
+ {
+  "chunk": 3,
+  "line": 9,
+  "speaker": "narrator",
+  "text": "You drop off the garage roof and bounce twice.",
+  "file": "n03.mp3",
+  "start": 12.32,
+  "end": 14.8
+ },
+ {
+  "chunk": 3,
+  "line": 11,
+  "speaker": "narrator",
+  "text": "Your arm stretches seven times its length.",
+  "file": "n03.mp3",
+  "start": 15.12,
+  "end": 17.44
+ },
+ {
+  "chunk": 3,
+  "line": 11,
+  "speaker": "narrator",
+  "text": "Your shirt does not.",
+  "file": "n03.mp3",
+  "start": 17.76,
+  "end": 19.2
+ },
+ {
+  "chunk": 3,
+  "line": 13,
+  "speaker": "narrator",
+  "text": "Glass.",
+  "file": "n03.mp3",
+  "start": 19.44,
+  "end": 20.2
+ },
+ {
+  "chunk": 3,
+  "line": 13,
+  "speaker": "narrator",
+  "text": "Lilia reads the calendar through your chest.",
+  "file": "n03.mp3",
+  "start": 20.4,
+  "end": 22.64
+ },
+ {
+  "chunk": 3,
+  "line": 15,
+  "speaker": "narrator",
+  "text": "Ice.",
+  "file": "n03.mp3",
+  "start": 23.12,
+  "end": 23.72
+ },
+ {
+  "chunk": 3,
+  "line": 15,
+  "speaker": "narrator",
+  "text": "The best July of your life.",
+  "file": "n03.mp3",
+  "start": 23.92,
+  "end": 25.88
+ },
+ {
+  "chunk": 3,
+  "line": 15,
+  "speaker": "narrator",
+  "text": "For eleven minutes.",
+  "file": "n03.mp3",
+  "start": 26.08,
+  "end": 27.28
+ },
+ {
+  "chunk": 3,
+  "line": 17,
+  "speaker": "narrator",
+  "text": "Wood.",
+  "file": "n03.mp3",
+  "start": 27.52,
+  "end": 27.92
+ },
+ {
+  "chunk": 3,
+  "line": 17,
+  "speaker": "narrator",
+  "text": "You float.",
+  "file": "n03.mp3",
+  "start": 28.32,
+  "end": 29.04
+ },
+ {
+  "chunk": 3,
+  "line": 17,
+  "speaker": "narrator",
+  "text": "A duck lands on you and stays.",
+  "file": "n03.mp3",
+  "start": 29.36,
+  "end": 31.2
+ },
+ {
+  "chunk": 3,
+  "line": 18,
+  "speaker": "narrator",
+  "text": "At school you are the quiet boy with gloves in June.",
+  "file": "n03.mp3",
+  "start": 31.6,
+  "end": 34.96
+ },
+ {
+  "chunk": 3,
+  "line": 18,
+  "speaker": "narrator",
+  "text": "Nobody knows you spent last Friday as a radiator.",
+  "file": "n03.mp3",
+  "start": 35.04,
+  "end": 37.6
+ },
+ {
+  "chunk": 3,
+  "line": 20,
+  "speaker": "narrator",
+  "text": "Every time, something stays.",
+  "file": "n03.mp3",
+  "start": 38.0,
+  "end": 40.08
+ },
+ {
+  "chunk": 3,
+  "line": 21,
+  "speaker": "narrator",
+  "text": "A glass nail.",
+  "file": "n03.mp3",
+  "start": 40.24,
+  "end": 41.28
+ },
+ {
+  "chunk": 3,
+  "line": 21,
+  "speaker": "narrator",
+  "text": "A knuckle that squeaks.",
+  "file": "n03.mp3",
+  "start": 41.44,
+  "end": 42.64
+ },
+ {
+  "chunk": 3,
+  "line": 21,
+  "speaker": "narrator",
+  "text": "A patch of bark that grows moss in the rain.",
+  "file": "n03.mp3",
+  "start": 42.96,
+  "end": 45.28
+ },
+ {
+  "chunk": 3,
+  "line": 23,
+  "speaker": "narrator",
+  "text": "Lilia keeps the list.",
+  "file": "n03.mp3",
+  "start": 45.68,
+  "end": 47.16
+ },
+ {
+  "chunk": 3,
+  "line": 23,
+  "speaker": "narrator",
+  "text": "One hundred and forty-seven.",
+  "file": "n03.mp3",
+  "start": 47.36,
+  "end": 49.0
+ },
+ {
+  "chunk": 3,
+  "line": 24,
+  "speaker": "narrator",
+  "text": "And every one has left a piece of itself on you.",
+  "file": "n03.mp3",
+  "start": 49.2,
+  "end": 52.16
+ },
+ {
+  "chunk": 3,
+  "line": 25,
+  "speaker": "narrator",
+  "text": "A normal boy loses about a hundred hairs a day.",
+  "file": "n03.mp3",
+  "start": 52.4,
+  "end": 55.16
+ },
+ {
+  "chunk": 3,
+  "line": 25,
+  "speaker": "narrator",
+  "text": "You lose a little of yourself every Friday.",
+  "file": "n03.mp3",
+  "start": 55.44,
+  "end": 57.8
+ },
+ {
+  "chunk": 3,
+  "line": 26,
+  "speaker": "narrator",
+  "text": "How many pieces can you give away before there is no you left?",
+  "file": "n03.mp3",
+  "start": 58.08,
+  "end": 61.6
+ },
+ {
+  "chunk": 4,
+  "line": 4,
+  "speaker": "narrator",
+  "text": "The only person in town who isn't afraid of you is a blacksmith.",
+  "file": "n04.mp3",
+  "start": 0.0,
+  "end": 3.88
+ },
+ {
+  "chunk": 4,
+  "line": 6,
+  "speaker": "narrator",
+  "text": "Bram is seventy-four.",
+  "file": "n04.mp3",
+  "start": 4.24,
+  "end": 6.08
+ },
+ {
+  "chunk": 4,
+  "line": 6,
+  "speaker": "narrator",
+  "text": "He has made knives for forty years.",
+  "file": "n04.mp3",
+  "start": 6.16,
+  "end": 8.64
+ },
+ {
+  "chunk": 4,
+  "line": 7,
+  "speaker": "narrator",
+  "text": "He has never said a single thing was good.",
+  "file": "n04.mp3",
+  "start": 8.68,
+  "end": 11.52
+ },
+ {
+  "chunk": 4,
+  "line": 8,
+  "speaker": "narrator",
+  "text": "He sharpens the town's knives and mends its gates.",
+  "file": "n04.mp3",
+  "start": 11.6,
+  "end": 14.64
+ },
+ {
+  "chunk": 4,
+  "line": 8,
+  "speaker": "narrator",
+  "text": "People say he once hammered a dent out of a truck with his bare fist.",
+  "file": "n04.mp3",
+  "start": 14.76,
+  "end": 18.8
+ },
+ {
+  "chunk": 4,
+  "line": 9,
+  "speaker": "bram",
+  "text": "Gloves off.",
+  "file": "bram_01.mp3",
+  "start": 0.0,
+  "end": 1.12
+ },
+ {
+  "chunk": 4,
+  "line": 9,
+  "speaker": "bram",
+  "text": "Touch the anvil.",
+  "file": "bram_01.mp3",
+  "start": 1.36,
+  "end": 2.72
+ },
+ {
+  "chunk": 4,
+  "line": 11,
+  "speaker": "bram",
+  "text": "Soft.",
+  "file": "bram_02.mp3",
+  "start": 0.0,
+  "end": 0.72
+ },
+ {
+  "chunk": 4,
+  "line": 11,
+  "speaker": "bram",
+  "text": "Again.",
+  "file": "bram_02.mp3",
+  "start": 1.28,
+  "end": 2.08
+ },
+ {
+  "chunk": 4,
+  "line": 12,
+  "speaker": "narrator",
+  "text": "You hear: weak.",
+  "file": "n04.mp3",
+  "start": 18.88,
+  "end": 20.8
+ },
+ {
+  "chunk": 4,
+  "line": 13,
+  "speaker": "narrator",
+  "text": "He doesn't want a weapon.",
+  "file": "n04.mp3",
+  "start": 20.84,
+  "end": 22.32
+ },
+ {
+  "chunk": 4,
+  "line": 13,
+  "speaker": "narrator",
+  "text": "He wants a boy who can be iron for an hour and still come home for dinner.",
+  "file": "n04.mp3",
+  "start": 22.4,
+  "end": 26.56
+ },
+ {
+  "chunk": 4,
+  "line": 15,
+  "speaker": "narrator",
+  "text": "Bram heats you.",
+  "file": "n04.mp3",
+  "start": 26.64,
+  "end": 28.16
+ },
+ {
+  "chunk": 4,
+  "line": 15,
+  "speaker": "narrator",
+  "text": "Then he cools you slowly.",
+  "file": "n04.mp3",
+  "start": 28.36,
+  "end": 30.4
+ },
+ {
+  "chunk": 4,
+  "line": 16,
+  "speaker": "bram",
+  "text": "Angry metal cracks.",
+  "file": "bram_03.mp3",
+  "start": 0.0,
+  "end": 2.4
+ },
+ {
+  "chunk": 4,
+  "line": 17,
+  "speaker": "narrator",
+  "text": "It is real.",
+  "file": "n04.mp3",
+  "start": 30.44,
+  "end": 31.52
+ },
+ {
+  "chunk": 4,
+  "line": 17,
+  "speaker": "narrator",
+  "text": "Steel cooled too fast tears itself apart from the inside.",
+  "file": "n04.mp3",
+  "start": 31.6,
+  "end": 35.52
+ },
+ {
+  "chunk": 4,
+  "line": 19,
+  "speaker": "narrator",
+  "text": "Bram is not talking about steel.",
+  "file": "n04.mp3",
+  "start": 35.6,
+  "end": 37.84
+ },
+ {
+  "chunk": 4,
+  "line": 20,
+  "speaker": "narrator",
+  "text": "He is talking about the boy who kicks the bin every time he fails a test.",
+  "file": "n04.mp3",
+  "start": 37.88,
+  "end": 42.08
+ },
+ {
+  "chunk": 4,
+  "line": 22,
+  "speaker": "narrator",
+  "text": "His hammer head is iron that fell from the sky.",
+  "file": "n04.mp3",
+  "start": 42.2,
+  "end": 45.173
+ },
+ {
+  "chunk": 4,
+  "line": 24,
+  "speaker": "narrator",
+  "text": "The core of a small planet that broke apart four billion years ago.",
+  "file": "n04.mp3",
+  "start": 45.227,
+  "end": 49.56
+ },
+ {
+  "chunk": 4,
+  "line": 25,
+  "speaker": "narrator",
+  "text": "Three thousand three hundred years ago, people buried a young king with a dagger made of it.",
+  "file": "n04.mp3",
+  "start": 49.6,
+  "end": 54.587
+ },
+ {
+  "chunk": 4,
+  "line": 27,
+  "speaker": "narrator",
+  "text": "It was worth more than gold.",
+  "file": "n04.mp3",
+  "start": 54.613,
+  "end": 56.56
+ },
+ {
+  "chunk": 4,
+  "line": 27,
+  "speaker": "narrator",
+  "text": "Bram keeps his on a nail.",
+  "file": "n04.mp3",
+  "start": 56.667,
+  "end": 58.4
+ },
+ {
+  "chunk": 4,
+  "line": 28,
+  "speaker": "bram",
+  "text": "Don't touch it.",
+  "file": "bram_04.mp3",
+  "start": 0.0,
+  "end": 1.68
+ },
+ {
+  "chunk": 5,
+  "line": 4,
+  "speaker": "narrator",
+  "text": "Bram lays out three things.",
+  "file": "n05.mp3",
+  "start": 0.0,
+  "end": 1.88
+ },
+ {
+  "chunk": 5,
+  "line": 4,
+  "speaker": "narrator",
+  "text": "A ladder.",
+  "file": "n05.mp3",
+  "start": 2.08,
+  "end": 2.76
+ },
+ {
+  "chunk": 5,
+  "line": 5,
+  "speaker": "narrator",
+  "text": "You don't need skin to change.",
+  "file": "n05.mp3",
+  "start": 2.96,
+  "end": 4.64
+ },
+ {
+  "chunk": 5,
+  "line": 5,
+  "speaker": "narrator",
+  "text": "You need skin to come back.",
+  "file": "n05.mp3",
+  "start": 4.88,
+  "end": 6.6
+ },
+ {
+  "chunk": 5,
+  "line": 7,
+  "speaker": "narrator",
+  "text": "Steel.",
+  "file": "n05.mp3",
+  "start": 6.88,
+  "end": 7.56
+ },
+ {
+  "chunk": 5,
+  "line": 7,
+  "speaker": "narrator",
+  "text": "A body your size weighs about five hundred and forty kilograms in steel.",
+  "file": "n05.mp3",
+  "start": 7.76,
+  "end": 11.72
+ },
+ {
+  "chunk": 5,
+  "line": 8,
+  "speaker": "narrator",
+  "text": "You sink into the floor.",
+  "file": "n05.mp3",
+  "start": 11.92,
+  "end": 13.52
+ },
+ {
+  "chunk": 5,
+  "line": 8,
+  "speaker": "narrator",
+  "text": "Bram sighs about the floor.",
+  "file": "n05.mp3",
+  "start": 13.76,
+  "end": 15.56
+ },
+ {
+  "chunk": 5,
+  "line": 10,
+  "speaker": "narrator",
+  "text": "Diamond.",
+  "file": "n05.mp3",
+  "start": 15.84,
+  "end": 16.52
+ },
+ {
+  "chunk": 5,
+  "line": 10,
+  "speaker": "narrator",
+  "text": "The hardest thing nature makes.",
+  "file": "n05.mp3",
+  "start": 16.72,
+  "end": 18.56
+ },
+ {
+  "chunk": 5,
+  "line": 11,
+  "speaker": "narrator",
+  "text": "Only another diamond can scratch you.",
+  "file": "n05.mp3",
+  "start": 18.72,
+  "end": 20.48
+ },
+ {
+  "chunk": 5,
+  "line": 13,
+  "speaker": "bram",
+  "text": "Hard is not tough.",
+  "file": "bram_05.mp3",
+  "start": 0.0,
+  "end": 2.08
+ },
+ {
+  "chunk": 5,
+  "line": 14,
+  "speaker": "narrator",
+  "text": "Nothing scratches you.",
+  "file": "n05.mp3",
+  "start": 20.88,
+  "end": 22.24
+ },
+ {
+  "chunk": 5,
+  "line": 14,
+  "speaker": "narrator",
+  "text": "One good hit breaks you.",
+  "file": "n05.mp3",
+  "start": 22.48,
+  "end": 24.28
+ },
+ {
+  "chunk": 5,
+  "line": 16,
+  "speaker": "narrator",
+  "text": "Tungsten.",
+  "file": "n05.mp3",
+  "start": 24.56,
+  "end": 25.32
+ },
+ {
+  "chunk": 5,
+  "line": 16,
+  "speaker": "narrator",
+  "text": "It is as heavy as gold.",
+  "file": "n05.mp3",
+  "start": 25.52,
+  "end": 27.12
+ },
+ {
+  "chunk": 5,
+  "line": 18,
+  "speaker": "narrator",
+  "text": "You now weigh about one thousand three hundred kilograms.",
+  "file": "n05.mp3",
+  "start": 27.28,
+  "end": 30.4
+ },
+ {
+  "chunk": 5,
+  "line": 18,
+  "speaker": "narrator",
+  "text": "You are in the cellar.",
+  "file": "n05.mp3",
+  "start": 30.64,
+  "end": 31.72
+ },
+ {
+  "chunk": 5,
+  "line": 19,
+  "speaker": "narrator",
+  "text": "The cellar is where Bram keeps his pickles.",
+  "file": "n05.mp3",
+  "start": 31.92,
+  "end": 34.2
+ },
+ {
+  "chunk": 5,
+  "line": 19,
+  "speaker": "narrator",
+  "text": "Two jars survive.",
+  "file": "n05.mp3",
+  "start": 34.4,
+  "end": 35.8
+ },
+ {
+  "chunk": 5,
+  "line": 20,
+  "speaker": "narrator",
+  "text": "It melts at three thousand four hundred degrees.",
+  "file": "n05.mp3",
+  "start": 36.0,
+  "end": 38.84
+ },
+ {
+  "chunk": 5,
+  "line": 20,
+  "speaker": "narrator",
+  "text": "Fire can't melt you.",
+  "file": "n05.mp3",
+  "start": 39.04,
+  "end": 40.32
+ },
+ {
+  "chunk": 5,
+  "line": 22,
+  "speaker": "lilia",
+  "text": "One, two, three.",
+  "file": "lilia_03.mp3",
+  "start": 0.0,
+  "end": 2.4
+ },
+ {
+  "chunk": 5,
+  "line": 23,
+  "speaker": "narrator",
+  "text": "Every rung leaves a piece.",
+  "file": "n05.mp3",
+  "start": 40.56,
+  "end": 42.4
+ },
+ {
+  "chunk": 5,
+  "line": 23,
+  "speaker": "narrator",
+  "text": "Your ribs are grey for good.",
+  "file": "n05.mp3",
+  "start": 42.56,
+  "end": 44.48
+ },
+ {
+  "chunk": 5,
+  "line": 24,
+  "speaker": "narrator",
+  "text": "Three rungs.",
+  "file": "n05.mp3",
+  "start": 44.72,
+  "end": 45.68
+ },
+ {
+  "chunk": 5,
+  "line": 24,
+  "speaker": "narrator",
+  "text": "Three pieces of you gone.",
+  "file": "n05.mp3",
+  "start": 45.84,
+  "end": 47.44
+ },
+ {
+  "chunk": 5,
+  "line": 24,
+  "speaker": "narrator",
+  "text": "Bram writes something in chalk on the wall and doesn't let you read it.",
+  "file": "n05.mp3",
+  "start": 47.68,
+  "end": 50.92
+ },
+ {
+  "chunk": 5,
+  "line": 25,
+  "speaker": "narrator",
+  "text": "Subscribe.",
+  "file": "n05.mp3",
+  "start": 51.2,
+  "end": 52.2
+ },
+ {
+  "chunk": 5,
+  "line": 25,
+  "speaker": "narrator",
+  "text": "It is a plastic button.",
+  "file": "n05.mp3",
+  "start": 52.24,
+  "end": 53.653
+ },
+ {
+  "chunk": 5,
+  "line": 25,
+  "speaker": "narrator",
+  "text": "You only have to touch it for one second.",
+  "file": "n05.mp3",
+  "start": 53.707,
+  "end": 55.84
+ },
+ {
+  "chunk": 6,
+  "line": 4,
+  "speaker": "narrator",
+  "text": "You are not the only one.",
+  "file": "n06.mp3",
+  "start": 0.0,
+  "end": 1.52
+ },
+ {
+  "chunk": 6,
+  "line": 6,
+  "speaker": "narrator",
+  "text": "His name is Vey.",
+  "file": "n06.mp3",
+  "start": 1.92,
+  "end": 3.28
+ },
+ {
+  "chunk": 6,
+  "line": 6,
+  "speaker": "narrator",
+  "text": "He is nineteen.",
+  "file": "n06.mp3",
+  "start": 3.32,
+  "end": 4.64
+ },
+ {
+  "chunk": 6,
+  "line": 7,
+  "speaker": "narrator",
+  "text": "He has not been touched by a human hand in six years.",
+  "file": "n06.mp3",
+  "start": 4.72,
+  "end": 8.4
+ },
+ {
+  "chunk": 6,
+  "line": 8,
+  "speaker": "narrator",
+  "text": "So he never came back.",
+  "file": "n06.mp3",
+  "start": 8.56,
+  "end": 10.48
+ },
+ {
+  "chunk": 6,
+  "line": 9,
+  "speaker": "narrator",
+  "text": "His mother stopped trying when he was thirteen.",
+  "file": "n06.mp3",
+  "start": 10.56,
+  "end": 13.12
+ },
+ {
+  "chunk": 6,
+  "line": 9,
+  "speaker": "narrator",
+  "text": "The stone grew over every place she used to hold.",
+  "file": "n06.mp3",
+  "start": 13.2,
+  "end": 16.32
+ },
+ {
+  "chunk": 6,
+  "line": 11,
+  "speaker": "narrator",
+  "text": "People think he is dangerous.",
+  "file": "n06.mp3",
+  "start": 16.48,
+  "end": 18.4
+ },
+ {
+  "chunk": 6,
+  "line": 11,
+  "speaker": "narrator",
+  "text": "Then he decides to be.",
+  "file": "n06.mp3",
+  "start": 18.56,
+  "end": 20.32
+ },
+ {
+  "chunk": 6,
+  "line": 12,
+  "speaker": "vey",
+  "text": "Nobody touches me.",
+  "file": "vey_01.mp3",
+  "start": 0.0,
+  "end": 1.44
+ },
+ {
+  "chunk": 6,
+  "line": 12,
+  "speaker": "vey",
+  "text": "So I touch everything.",
+  "file": "vey_01.mp3",
+  "start": 1.68,
+  "end": 3.36
+ },
+ {
+  "chunk": 6,
+  "line": 14,
+  "speaker": "narrator",
+  "text": "Let go after three seconds and you become it.",
+  "file": "n06.mp3",
+  "start": 20.4,
+  "end": 23.36
+ },
+ {
+  "chunk": 6,
+  "line": 14,
+  "speaker": "narrator",
+  "text": "Don't let go, and you take all of it.",
+  "file": "n06.mp3",
+  "start": 23.44,
+  "end": 25.92
+ },
+ {
+  "chunk": 6,
+  "line": 15,
+  "speaker": "narrator",
+  "text": "By the time he lets go of the fountain, he is three meters tall and the square is empty.",
+  "file": "n06.mp3",
+  "start": 26.0,
+  "end": 31.12
+ },
+ {
+  "chunk": 6,
+  "line": 17,
+  "speaker": "vey",
+  "text": "You're like me.",
+  "file": "vey_02.mp3",
+  "start": 0.0,
+  "end": 1.12
+ },
+ {
+  "chunk": 6,
+  "line": 18,
+  "speaker": "kirito",
+  "text": "I have a sister.",
+  "file": "kirito_01.mp3",
+  "start": 0.0,
+  "end": 1.28
+ },
+ {
+  "chunk": 6,
+  "line": 19,
+  "speaker": "narrator",
+  "text": "It is not a threat.",
+  "file": "n06.mp3",
+  "start": 31.16,
+  "end": 32.4
+ },
+ {
+  "chunk": 6,
+  "line": 19,
+  "speaker": "narrator",
+  "text": "It is the only difference between you, and both of you know it.",
+  "file": "n06.mp3",
+  "start": 32.48,
+  "end": 36.08
+ },
+ {
+  "chunk": 6,
+  "line": 21,
+  "speaker": "narrator",
+  "text": "He asks Bram about the iron from the sky.",
+  "file": "n06.mp3",
+  "start": 36.16,
+  "end": 38.88
+ },
+ {
+  "chunk": 6,
+  "line": 21,
+  "speaker": "narrator",
+  "text": "Bram says no.",
+  "file": "n06.mp3",
+  "start": 38.96,
+  "end": 40.32
+ },
+ {
+  "chunk": 6,
+  "line": 23,
+  "speaker": "narrator",
+  "text": "The mountain above the town is a volcano.",
+  "file": "n06.mp3",
+  "start": 40.36,
+  "end": 42.8
+ },
+ {
+  "chunk": 6,
+  "line": 23,
+  "speaker": "narrator",
+  "text": "Nobody has called it that for two hundred years.",
+  "file": "n06.mp3",
+  "start": 42.96,
+  "end": 45.28
+ },
+ {
+  "chunk": 7,
+  "line": 4,
+  "speaker": "kirito",
+  "text": "He's going for the volcano.",
+  "file": "kirito_02.mp3",
+  "start": 0.0,
+  "end": 1.44
+ },
+ {
+  "chunk": 7,
+  "line": 4,
+  "speaker": "kirito",
+  "text": "I can stop him.",
+  "file": "kirito_02.mp3",
+  "start": 1.76,
+  "end": 2.96
+ },
+ {
+  "chunk": 7,
+  "line": 5,
+  "speaker": "bram",
+  "text": "You're angry.",
+  "file": "bram_06.mp3",
+  "start": 0.0,
+  "end": 1.6
+ },
+ {
+  "chunk": 7,
+  "line": 6,
+  "speaker": "kirito",
+  "text": "I'm tungsten.",
+  "file": "kirito_03.mp3",
+  "start": 0.0,
+  "end": 0.96
+ },
+ {
+  "chunk": 7,
+  "line": 6,
+  "speaker": "kirito",
+  "text": "I'm diamond.",
+  "file": "kirito_03.mp3",
+  "start": 1.44,
+  "end": 2.8
+ },
+ {
+  "chunk": 7,
+  "line": 6,
+  "speaker": "kirito",
+  "text": "I'm ready.",
+  "file": "kirito_03.mp3",
+  "start": 2.88,
+  "end": 3.84
+ },
+ {
+  "chunk": 7,
+  "line": 7,
+  "speaker": "bram",
+  "text": "Angry metal cracks.",
+  "file": "bram_07.mp3",
+  "start": 0.0,
+  "end": 2.32
+ },
+ {
+  "chunk": 7,
+  "line": 8,
+  "speaker": "narrator",
+  "text": "You have heard that line two hundred times.",
+  "file": "n07.mp3",
+  "start": 0.0,
+  "end": 2.92
+ },
+ {
+  "chunk": 7,
+  "line": 8,
+  "speaker": "narrator",
+  "text": "Tonight it sounds like an insult.",
+  "file": "n07.mp3",
+  "start": 3.12,
+  "end": 5.28
+ },
+ {
+  "chunk": 7,
+  "line": 9,
+  "speaker": "narrator",
+  "text": "You have beaten every material in this forge.",
+  "file": "n07.mp3",
+  "start": 5.52,
+  "end": 8.2
+ },
+ {
+  "chunk": 7,
+  "line": 9,
+  "speaker": "narrator",
+  "text": "You have never beaten Bram at anything.",
+  "file": "n07.mp3",
+  "start": 8.4,
+  "end": 10.64
+ },
+ {
+  "chunk": 7,
+  "line": 9,
+  "speaker": "narrator",
+  "text": "Not even checkers.",
+  "file": "n07.mp3",
+  "start": 10.8,
+  "end": 12.0
+ },
+ {
+  "chunk": 7,
+  "line": 11,
+  "speaker": "narrator",
+  "text": "Bram's hand turns you back.",
+  "file": "n07.mp3",
+  "start": 12.24,
+  "end": 14.16
+ },
+ {
+  "chunk": 7,
+  "line": 12,
+  "speaker": "narrator",
+  "text": "Nobody but Lilia had ever held on that long.",
+  "file": "n07.mp3",
+  "start": 14.4,
+  "end": 16.96
+ },
+ {
+  "chunk": 7,
+  "line": 13,
+  "speaker": "kirito",
+  "text": "You never said one thing I did was good.",
+  "file": "kirito_04.mp3",
+  "start": 0.0,
+  "end": 2.8
+ },
+ {
+  "chunk": 7,
+  "line": 14,
+  "speaker": "bram",
+  "text": "Not yet.",
+  "file": "bram_08.mp3",
+  "start": 0.0,
+  "end": 1.28
+ },
+ {
+  "chunk": 7,
+  "line": 16,
+  "speaker": "kirito",
+  "text": "Then don't wait for me.",
+  "file": "kirito_05.mp3",
+  "start": 0.0,
+  "end": 1.52
+ },
+ {
+  "chunk": 7,
+  "line": 18,
+  "speaker": "narrator",
+  "text": "Those are the last words you will say to him.",
+  "file": "n07.mp3",
+  "start": 17.2,
+  "end": 19.48
+ },
+ {
+  "chunk": 7,
+  "line": 19,
+  "speaker": "narrator",
+  "text": "You go home, lie on your bed in your gloves, and decide to apologize tomorrow.",
+  "file": "n07.mp3",
+  "start": 19.76,
+  "end": 24.32
+ },
+ {
+  "chunk": 7,
+  "line": 19,
+  "speaker": "narrator",
+  "text": "You set an alarm for six.",
+  "file": "n07.mp3",
+  "start": 24.56,
+  "end": 26.16
+ },
+ {
+  "chunk": 8,
+  "line": 5,
+  "speaker": "narrator",
+  "text": "Iron beats an old man.",
+  "file": "n08.mp3",
+  "start": 0.0,
+  "end": 1.52
+ },
+ {
+  "chunk": 8,
+  "line": 5,
+  "speaker": "narrator",
+  "text": "He knew.",
+  "file": "n08.mp3",
+  "start": 1.6,
+  "end": 2.08
+ },
+ {
+  "chunk": 8,
+  "line": 5,
+  "speaker": "narrator",
+  "text": "He stayed.",
+  "file": "n08.mp3",
+  "start": 2.08,
+  "end": 3.44
+ },
+ {
+  "chunk": 8,
+  "line": 6,
+  "speaker": "narrator",
+  "text": "In the morning, the town will say the old man was too slow.",
+  "file": "n08.mp3",
+  "start": 3.52,
+  "end": 7.12
+ },
+ {
+  "chunk": 8,
+  "line": 6,
+  "speaker": "narrator",
+  "text": "He was seventy-four.",
+  "file": "n08.mp3",
+  "start": 7.2,
+  "end": 8.816
+ },
+ {
+  "chunk": 8,
+  "line": 6,
+  "speaker": "narrator",
+  "text": "He was not slow.",
+  "file": "n08.mp3",
+  "start": 8.864,
+  "end": 10.1
+ },
+ {
+  "chunk": 8,
+  "line": 8,
+  "speaker": "narrator",
+  "text": "The truck story was true.",
+  "file": "n08.mp3",
+  "start": 10.2,
+  "end": 12.02
+ },
+ {
+  "chunk": 8,
+  "line": 9,
+  "speaker": "narrator",
+  "text": "Vey did not get the sky iron.",
+  "file": "n08.mp3",
+  "start": 12.12,
+  "end": 14.48
+ },
+ {
+  "chunk": 8,
+  "line": 9,
+  "speaker": "narrator",
+  "text": "To take it, he would have to touch skin for three seconds.",
+  "file": "n08.mp3",
+  "start": 14.56,
+  "end": 18.44
+ },
+ {
+  "chunk": 8,
+  "line": 10,
+  "speaker": "narrator",
+  "text": "That is the one thing he is more afraid of than losing.",
+  "file": "n08.mp3",
+  "start": 18.64,
+  "end": 21.6
+ },
+ {
+  "chunk": 8,
+  "line": 12,
+  "speaker": "narrator",
+  "text": "You come at dawn to say sorry.",
+  "file": "n08.mp3",
+  "start": 22.08,
+  "end": 24.16
+ },
+ {
+  "chunk": 8,
+  "line": 13,
+  "speaker": "narrator",
+  "text": "You have the sentence ready.",
+  "file": "n08.mp3",
+  "start": 24.2,
+  "end": 25.6
+ },
+ {
+  "chunk": 8,
+  "line": 13,
+  "speaker": "narrator",
+  "text": "You practiced it on the way, eleven times.",
+  "file": "n08.mp3",
+  "start": 25.68,
+  "end": 28.56
+ },
+ {
+  "chunk": 8,
+  "line": 15,
+  "speaker": "narrator",
+  "text": "The hammer was in his hand when they found him.",
+  "file": "n08.mp3",
+  "start": 28.64,
+  "end": 31.12
+ },
+ {
+  "chunk": 8,
+  "line": 16,
+  "speaker": "narrator",
+  "text": "He was not waiting for you.",
+  "file": "n08.mp3",
+  "start": 31.16,
+  "end": 32.64
+ },
+ {
+  "chunk": 8,
+  "line": 16,
+  "speaker": "narrator",
+  "text": "He was guarding it for you.",
+  "file": "n08.mp3",
+  "start": 32.68,
+  "end": 34.16
+ },
+ {
+  "chunk": 9,
+  "line": 4,
+  "speaker": "narrator",
+  "text": "You could touch the sky iron right now.",
+  "file": "n09.mp3",
+  "start": 0.0,
+  "end": 2.44
+ },
+ {
+  "chunk": 9,
+  "line": 5,
+  "speaker": "narrator",
+  "text": "You would be the heaviest, hardest thing in town by morning.",
+  "file": "n09.mp3",
+  "start": 2.64,
+  "end": 5.92
+ },
+ {
+  "chunk": 9,
+  "line": 7,
+  "speaker": "narrator",
+  "text": "Bram counted every time you came to the forge.",
+  "file": "n09.mp3",
+  "start": 6.24,
+  "end": 8.92
+ },
+ {
+  "chunk": 9,
+  "line": 7,
+  "speaker": "narrator",
+  "text": "Two hundred and fourteen evenings.",
+  "file": "n09.mp3",
+  "start": 9.12,
+  "end": 11.48
+ },
+ {
+  "chunk": 9,
+  "line": 8,
+  "speaker": "narrator",
+  "text": "Next to the number he wrote one word.",
+  "file": "n09.mp3",
+  "start": 11.76,
+  "end": 14.0
+ },
+ {
+  "chunk": 9,
+  "line": 10,
+  "speaker": "narrator",
+  "text": "You always heard it as weak.",
+  "file": "n09.mp3",
+  "start": 14.24,
+  "end": 15.84
+ },
+ {
+  "chunk": 9,
+  "line": 11,
+  "speaker": "narrator",
+  "text": "To a smith, soft means it bends and doesn't break.",
+  "file": "n09.mp3",
+  "start": 16.08,
+  "end": 19.6
+ },
+ {
+  "chunk": 9,
+  "line": 12,
+  "speaker": "lilia",
+  "text": "He liked you.",
+  "file": "lilia_04.mp3",
+  "start": 0.0,
+  "end": 1.04
+ },
+ {
+  "chunk": 9,
+  "line": 12,
+  "speaker": "lilia",
+  "text": "He just said it in metal.",
+  "file": "lilia_04.mp3",
+  "start": 1.2,
+  "end": 2.72
+ },
+ {
+  "chunk": 9,
+  "line": 13,
+  "speaker": "narrator",
+  "text": "Lilia has known that since your first week here.",
+  "file": "n09.mp3",
+  "start": 19.84,
+  "end": 22.08
+ },
+ {
+  "chunk": 9,
+  "line": 13,
+  "speaker": "narrator",
+  "text": "She never told you, because you never asked.",
+  "file": "n09.mp3",
+  "start": 22.48,
+  "end": 24.72
+ },
+ {
+  "chunk": 9,
+  "line": 15,
+  "speaker": "narrator",
+  "text": "Then the mountain answers.",
+  "file": "n09.mp3",
+  "start": 25.36,
+  "end": 27.16
+ },
+ {
+  "chunk": 9,
+  "line": 16,
+  "speaker": "narrator",
+  "text": "The town has four thousand people, one bridge and one road.",
+  "file": "n09.mp3",
+  "start": 27.44,
+  "end": 31.2
+ },
+ {
+  "chunk": 9,
+  "line": 16,
+  "speaker": "narrator",
+  "text": "The road runs straight down from the crater.",
+  "file": "n09.mp3",
+  "start": 31.6,
+  "end": 34.0
+ },
+ {
+  "chunk": 9,
+  "line": 18,
+  "speaker": "narrator",
+  "text": "Vey has gone down into the crater and touched the magma.",
+  "file": "n09.mp3",
+  "start": 34.32,
+  "end": 37.36
+ },
+ {
+  "chunk": 9,
+  "line": 19,
+  "speaker": "narrator",
+  "text": "Now he is thirty meters of it.",
+  "file": "n09.mp3",
+  "start": 37.6,
+  "end": 39.44
+ },
+ {
+  "chunk": 9,
+  "line": 20,
+  "speaker": "narrator",
+  "text": "And he is walking downhill.",
+  "file": "n09.mp3",
+  "start": 39.76,
+  "end": 41.52
+ },
+ {
+  "chunk": 9,
+  "line": 21,
+  "speaker": "narrator",
+  "text": "He is not even angry anymore.",
+  "file": "n09.mp3",
+  "start": 41.76,
+  "end": 43.44
+ },
+ {
+  "chunk": 9,
+  "line": 21,
+  "speaker": "narrator",
+  "text": "Magma doesn't get angry.",
+  "file": "n09.mp3",
+  "start": 43.68,
+  "end": 45.24
+ },
+ {
+  "chunk": 9,
+  "line": 21,
+  "speaker": "narrator",
+  "text": "It just goes down.",
+  "file": "n09.mp3",
+  "start": 45.44,
+  "end": 46.8
+ },
+ {
+  "chunk": 10,
+  "line": 4,
+  "speaker": "kirito",
+  "text": "Get everyone to the river.",
+  "file": "kirito_06.mp3",
+  "start": 0.0,
+  "end": 1.76
+ },
+ {
+  "chunk": 10,
+  "line": 5,
+  "speaker": "lilia",
+  "text": "I'll be on the bridge.",
+  "file": "lilia_05.mp3",
+  "start": 0.0,
+  "end": 1.04
+ },
+ {
+  "chunk": 10,
+  "line": 5,
+  "speaker": "lilia",
+  "text": "Don't make me count from far.",
+  "file": "lilia_05.mp3",
+  "start": 1.44,
+  "end": 3.2
+ },
+ {
+  "chunk": 10,
+  "line": 7,
+  "speaker": "narrator",
+  "text": "Round one.",
+  "file": "n10.mp3",
+  "start": 0.0,
+  "end": 0.72
+ },
+ {
+  "chunk": 10,
+  "line": 7,
+  "speaker": "narrator",
+  "text": "Steel.",
+  "file": "n10.mp3",
+  "start": 0.92,
+  "end": 1.6
+ },
+ {
+  "chunk": 10,
+  "line": 8,
+  "speaker": "narrator",
+  "text": "Five hundred and forty kilograms of you hit him at a full run.",
+  "file": "n10.mp3",
+  "start": 1.84,
+  "end": 5.48
+ },
+ {
+  "chunk": 10,
+  "line": 8,
+  "speaker": "narrator",
+  "text": "He doesn't notice.",
+  "file": "n10.mp3",
+  "start": 5.68,
+  "end": 6.68
+ },
+ {
+  "chunk": 10,
+  "line": 10,
+  "speaker": "narrator",
+  "text": "At six hundred degrees, steel keeps only about half its strength.",
+  "file": "n10.mp3",
+  "start": 6.88,
+  "end": 10.52
+ },
+ {
+  "chunk": 10,
+  "line": 10,
+  "speaker": "narrator",
+  "text": "Lava is twice that.",
+  "file": "n10.mp3",
+  "start": 10.72,
+  "end": 12.44
+ },
+ {
+  "chunk": 10,
+  "line": 13,
+  "speaker": "narrator",
+  "text": "Round two.",
+  "file": "n10.mp3",
+  "start": 12.72,
+  "end": 13.6
+ },
+ {
+  "chunk": 10,
+  "line": 13,
+  "speaker": "narrator",
+  "text": "Diamond.",
+  "file": "n10.mp3",
+  "start": 13.84,
+  "end": 14.56
+ },
+ {
+  "chunk": 10,
+  "line": 15,
+  "speaker": "narrator",
+  "text": "Hard is not tough.",
+  "file": "n10.mp3",
+  "start": 14.8,
+  "end": 16.32
+ },
+ {
+  "chunk": 10,
+  "line": 15,
+  "speaker": "narrator",
+  "text": "And in air, diamond starts to burn at about nine hundred degrees.",
+  "file": "n10.mp3",
+  "start": 16.48,
+  "end": 20.32
+ },
+ {
+  "chunk": 10,
+  "line": 17,
+  "speaker": "narrator",
+  "text": "You are on fire.",
+  "file": "n10.mp3",
+  "start": 20.48,
+  "end": 21.92
+ },
+ {
+  "chunk": 10,
+  "line": 17,
+  "speaker": "narrator",
+  "text": "That is new.",
+  "file": "n10.mp3",
+  "start": 22.08,
+  "end": 23.0
+ },
+ {
+  "chunk": 10,
+  "line": 18,
+  "speaker": "narrator",
+  "text": "Two rounds.",
+  "file": "n10.mp3",
+  "start": 23.28,
+  "end": 24.16
+ },
+ {
+  "chunk": 10,
+  "line": 18,
+  "speaker": "narrator",
+  "text": "Two more pieces of you left in the road.",
+  "file": "n10.mp3",
+  "start": 24.24,
+  "end": 26.24
+ },
+ {
+  "chunk": 10,
+  "line": 20,
+  "speaker": "lilia",
+  "text": "One, two, three.",
+  "file": "lilia_06.mp3",
+  "start": 0.0,
+  "end": 2.32
+ },
+ {
+  "chunk": 11,
+  "line": 4,
+  "speaker": "narrator",
+  "text": "Round three.",
+  "file": "n11.mp3",
+  "start": 0.0,
+  "end": 0.8
+ },
+ {
+  "chunk": 11,
+  "line": 4,
+  "speaker": "narrator",
+  "text": "Tungsten.",
+  "file": "n11.mp3",
+  "start": 0.88,
+  "end": 1.84
+ },
+ {
+  "chunk": 11,
+  "line": 6,
+  "speaker": "narrator",
+  "text": "Twelve hundred degrees.",
+  "file": "n11.mp3",
+  "start": 1.92,
+  "end": 3.6
+ },
+ {
+  "chunk": 11,
+  "line": 6,
+  "speaker": "narrator",
+  "text": "Your melting point is almost three times that.",
+  "file": "n11.mp3",
+  "start": 4.08,
+  "end": 6.56
+ },
+ {
+  "chunk": 11,
+  "line": 7,
+  "speaker": "narrator",
+  "text": "You don't melt.",
+  "file": "n11.mp3",
+  "start": 6.88,
+  "end": 7.68
+ },
+ {
+  "chunk": 11,
+  "line": 7,
+  "speaker": "narrator",
+  "text": "But hot tungsten rusts away in air, slowly, from the outside in.",
+  "file": "n11.mp3",
+  "start": 8.16,
+  "end": 12.64
+ },
+ {
+  "chunk": 11,
+  "line": 8,
+  "speaker": "narrator",
+  "text": "You won't last long.",
+  "file": "n11.mp3",
+  "start": 13.12,
+  "end": 14.16
+ },
+ {
+  "chunk": 11,
+  "line": 8,
+  "speaker": "narrator",
+  "text": "And you weigh as much as a small car, and he is thirty meters tall.",
+  "file": "n11.mp3",
+  "start": 14.56,
+  "end": 18.64
+ },
+ {
+  "chunk": 11,
+  "line": 10,
+  "speaker": "narrator",
+  "text": "You can survive him.",
+  "file": "n11.mp3",
+  "start": 19.12,
+  "end": 20.2
+ },
+ {
+  "chunk": 11,
+  "line": 10,
+  "speaker": "narrator",
+  "text": "You can't stop him.",
+  "file": "n11.mp3",
+  "start": 20.4,
+  "end": 21.44
+ },
+ {
+  "chunk": 11,
+  "line": 11,
+  "speaker": "narrator",
+  "text": "Being unbreakable is useless if the thing you need to protect is made of wood and glass and people.",
+  "file": "n11.mp3",
+  "start": 21.92,
+  "end": 27.6
+ },
+ {
+  "chunk": 11,
+  "line": 13,
+  "speaker": "narrator",
+  "text": "Round four.",
+  "file": "n11.mp3",
+  "start": 28.24,
+  "end": 28.96
+ },
+ {
+  "chunk": 11,
+  "line": 13,
+  "speaker": "narrator",
+  "text": "The core of a dead planet.",
+  "file": "n11.mp3",
+  "start": 29.36,
+  "end": 31.04
+ },
+ {
+  "chunk": 11,
+  "line": 15,
+  "speaker": "narrator",
+  "text": "You don't hit him.",
+  "file": "n11.mp3",
+  "start": 31.52,
+  "end": 32.4
+ },
+ {
+  "chunk": 11,
+  "line": 15,
+  "speaker": "narrator",
+  "text": "You hit the ground he stands on.",
+  "file": "n11.mp3",
+  "start": 32.8,
+  "end": 34.32
+ },
+ {
+  "chunk": 11,
+  "line": 16,
+  "speaker": "narrator",
+  "text": "Steel lost because you leaned on him.",
+  "file": "n11.mp3",
+  "start": 34.8,
+  "end": 36.96
+ },
+ {
+  "chunk": 11,
+  "line": 16,
+  "speaker": "narrator",
+  "text": "Iron hits once and is gone before the heat gets in.",
+  "file": "n11.mp3",
+  "start": 37.44,
+  "end": 40.16
+ },
+ {
+  "chunk": 11,
+  "line": 18,
+  "speaker": "narrator",
+  "text": "Lava that falls into cold water grows a skin of glassy rock.",
+  "file": "n11.mp3",
+  "start": 40.72,
+  "end": 44.24
+ },
+ {
+  "chunk": 11,
+  "line": 18,
+  "speaker": "narrator",
+  "text": "So does he.",
+  "file": "n11.mp3",
+  "start": 44.64,
+  "end": 45.36
+ },
+ {
+  "chunk": 11,
+  "line": 20,
+  "speaker": "narrator",
+  "text": "Hot iron.",
+  "file": "n11.mp3",
+  "start": 45.84,
+  "end": 46.56
+ },
+ {
+  "chunk": 11,
+  "line": 20,
+  "speaker": "narrator",
+  "text": "Cold water.",
+  "file": "n11.mp3",
+  "start": 46.8,
+  "end": 47.52
+ },
+ {
+  "chunk": 11,
+  "line": 20,
+  "speaker": "narrator",
+  "text": "Your arm.",
+  "file": "n11.mp3",
+  "start": 47.84,
+  "end": 48.48
+ },
+ {
+  "chunk": 11,
+  "line": 22,
+  "speaker": "narrator",
+  "text": "Angry metal cracks.",
+  "file": "n11.mp3",
+  "start": 48.96,
+  "end": 50.32
+ },
+ {
+  "chunk": 11,
+  "line": 23,
+  "speaker": "narrator",
+  "text": "Bram was talking about you.",
+  "file": "n11.mp3",
+  "start": 50.88,
+  "end": 52.32
+ },
+ {
+  "chunk": 11,
+  "line": 24,
+  "speaker": "narrator",
+  "text": "Not about the bin.",
+  "file": "n11.mp3",
+  "start": 52.64,
+  "end": 53.6
+ },
+ {
+  "chunk": 11,
+  "line": 24,
+  "speaker": "narrator",
+  "text": "About this.",
+  "file": "n11.mp3",
+  "start": 53.76,
+  "end": 54.56
+ },
+ {
+  "chunk": 11,
+  "line": 24,
+  "speaker": "narrator",
+  "text": "The moment you are hot enough to win, and you are about to hit someone who is already down.",
+  "file": "n11.mp3",
+  "start": 54.96,
+  "end": 59.52
+ },
+ {
+  "chunk": 12,
+  "line": 4,
+  "speaker": "narrator",
+  "text": "Vey is stone again.",
+  "file": "n12.mp3",
+  "start": 0.0,
+  "end": 1.6
+ },
+ {
+  "chunk": 12,
+  "line": 4,
+  "speaker": "narrator",
+  "text": "Cooling.",
+  "file": "n12.mp3",
+  "start": 1.84,
+  "end": 2.56
+ },
+ {
+  "chunk": 12,
+  "line": 4,
+  "speaker": "narrator",
+  "text": "Stuck.",
+  "file": "n12.mp3",
+  "start": 2.8,
+  "end": 3.48
+ },
+ {
+  "chunk": 12,
+  "line": 5,
+  "speaker": "narrator",
+  "text": "In an hour he will be part of the riverbank.",
+  "file": "n12.mp3",
+  "start": 3.68,
+  "end": 6.0
+ },
+ {
+  "chunk": 12,
+  "line": 5,
+  "speaker": "narrator",
+  "text": "For good.",
+  "file": "n12.mp3",
+  "start": 6.32,
+  "end": 7.12
+ },
+ {
+  "chunk": 12,
+  "line": 6,
+  "speaker": "narrator",
+  "text": "Nobody is going to climb a hill of lava rock in the rain to hold his hand.",
+  "file": "n12.mp3",
+  "start": 7.36,
+  "end": 11.52
+ },
+ {
+  "chunk": 12,
+  "line": 6,
+  "speaker": "narrator",
+  "text": "Nobody ever has.",
+  "file": "n12.mp3",
+  "start": 11.6,
+  "end": 12.8
+ },
+ {
+  "chunk": 12,
+  "line": 7,
+  "speaker": "vey",
+  "text": "Finish it.",
+  "file": "vey_03.mp3",
+  "start": 0.0,
+  "end": 0.88
+ },
+ {
+  "chunk": 12,
+  "line": 9,
+  "speaker": "narrator",
+  "text": "You could.",
+  "file": "n12.mp3",
+  "start": 13.04,
+  "end": 13.64
+ },
+ {
+  "chunk": 12,
+  "line": 9,
+  "speaker": "narrator",
+  "text": "The hammer is in your gloved right hand.",
+  "file": "n12.mp3",
+  "start": 13.84,
+  "end": 16.24
+ },
+ {
+  "chunk": 12,
+  "line": 11,
+  "speaker": "narrator",
+  "text": "There is one thing Vey has never been.",
+  "file": "n12.mp3",
+  "start": 16.32,
+  "end": 18.6
+ },
+ {
+  "chunk": 12,
+  "line": 11,
+  "speaker": "narrator",
+  "text": "A thing everyone refused him.",
+  "file": "n12.mp3",
+  "start": 18.8,
+  "end": 20.64
+ },
+ {
+  "chunk": 12,
+  "line": 13,
+  "speaker": "vey",
+  "text": "Don't.",
+  "file": "vey_04.mp3",
+  "start": 0.0,
+  "end": 0.8
+ },
+ {
+  "chunk": 12,
+  "line": 14,
+  "speaker": "narrator",
+  "text": "He is afraid of it.",
+  "file": "n12.mp3",
+  "start": 20.88,
+  "end": 21.76
+ },
+ {
+  "chunk": 12,
+  "line": 14,
+  "speaker": "narrator",
+  "text": "He lets you anyway.",
+  "file": "n12.mp3",
+  "start": 22.16,
+  "end": 23.04
+ },
+ {
+  "chunk": 12,
+  "line": 15,
+  "speaker": "narrator",
+  "text": "You touch stone, you become stone.",
+  "file": "n12.mp3",
+  "start": 23.44,
+  "end": 25.88
+ },
+ {
+  "chunk": 12,
+  "line": 15,
+  "speaker": "narrator",
+  "text": "Unless someone is holding you.",
+  "file": "n12.mp3",
+  "start": 26.08,
+  "end": 27.36
+ },
+ {
+  "chunk": 12,
+  "line": 16,
+  "speaker": "lilia",
+  "text": "One.",
+  "file": "lilia_07.mp3",
+  "start": 0.0,
+  "end": 0.8
+ },
+ {
+  "chunk": 12,
+  "line": 18,
+  "speaker": "narrator",
+  "text": "Your hand goes grey.",
+  "file": "n12.mp3",
+  "start": 27.76,
+  "end": 29.04
+ },
+ {
+  "chunk": 12,
+  "line": 18,
+  "speaker": "narrator",
+  "text": "Lilia's keeps pulling it back.",
+  "file": "n12.mp3",
+  "start": 29.44,
+  "end": 30.96
+ },
+ {
+  "chunk": 12,
+  "line": 19,
+  "speaker": "narrator",
+  "text": "Every time your hand comes back, the count goes on.",
+  "file": "n12.mp3",
+  "start": 31.36,
+  "end": 34.08
+ },
+ {
+  "chunk": 12,
+  "line": 20,
+  "speaker": "lilia",
+  "text": "Two.",
+  "file": "lilia_08.mp3",
+  "start": 0.0,
+  "end": 1.04
+ },
+ {
+  "chunk": 12,
+  "line": 20,
+  "speaker": "lilia",
+  "text": "Three.",
+  "file": "lilia_08.mp3",
+  "start": 1.2,
+  "end": 1.92
+ },
+ {
+  "chunk": 12,
+  "line": 21,
+  "speaker": "narrator",
+  "text": "Three hands.",
+  "file": "n12.mp3",
+  "start": 34.48,
+  "end": 35.44
+ },
+ {
+  "chunk": 12,
+  "line": 21,
+  "speaker": "narrator",
+  "text": "Three seconds.",
+  "file": "n12.mp3",
+  "start": 35.6,
+  "end": 36.4
+ },
+ {
+  "chunk": 12,
+  "line": 21,
+  "speaker": "narrator",
+  "text": "For six years nobody touched him for even one.",
+  "file": "n12.mp3",
+  "start": 36.8,
+  "end": 40.0
+ },
+ {
+  "chunk": 12,
+  "line": 23,
+  "speaker": "vey",
+  "text": "Why?",
+  "file": "vey_05.mp3",
+  "start": 0.0,
+  "end": 0.72
+ },
+ {
+  "chunk": 12,
+  "line": 24,
+  "speaker": "kirito",
+  "text": "Soft.",
+  "file": "kirito_07.mp3",
+  "start": 0.0,
+  "end": 0.96
+ },
+ {
+  "chunk": 13,
+  "line": 4,
+  "speaker": "narrator",
+  "text": "The town rebuilds eleven houses.",
+  "file": "n13.mp3",
+  "start": 0.0,
+  "end": 2.28
+ },
+ {
+  "chunk": 13,
+  "line": 4,
+  "speaker": "narrator",
+  "text": "Some things it keeps.",
+  "file": "n13.mp3",
+  "start": 2.48,
+  "end": 3.76
+ },
+ {
+  "chunk": 13,
+  "line": 5,
+  "speaker": "narrator",
+  "text": "The black stone hill in the river stays.",
+  "file": "n13.mp3",
+  "start": 4.16,
+  "end": 6.48
+ },
+ {
+  "chunk": 13,
+  "line": 5,
+  "speaker": "narrator",
+  "text": "Children climb it now.",
+  "file": "n13.mp3",
+  "start": 6.64,
+  "end": 7.76
+ },
+ {
+  "chunk": 13,
+  "line": 7,
+  "speaker": "narrator",
+  "text": "The crack in your arm is iron that fell from the sky.",
+  "file": "n13.mp3",
+  "start": 8.24,
+  "end": 11.36
+ },
+ {
+  "chunk": 13,
+  "line": 7,
+  "speaker": "narrator",
+  "text": "You keep it.",
+  "file": "n13.mp3",
+  "start": 11.6,
+  "end": 12.4
+ },
+ {
+  "chunk": 13,
+  "line": 9,
+  "speaker": "narrator",
+  "text": "Vey works the bellows.",
+  "file": "n13.mp3",
+  "start": 12.64,
+  "end": 14.0
+ },
+ {
+  "chunk": 13,
+  "line": 9,
+  "speaker": "narrator",
+  "text": "People hand him things now.",
+  "file": "n13.mp3",
+  "start": 14.32,
+  "end": 15.6
+ },
+ {
+  "chunk": 13,
+  "line": 12,
+  "speaker": "narrator",
+  "text": "Lilia adds one to the list.",
+  "file": "n13.mp3",
+  "start": 16.0,
+  "end": 17.6
+ },
+ {
+  "chunk": 13,
+  "line": 13,
+  "speaker": "narrator",
+  "text": "She doesn't write whose hand.",
+  "file": "n13.mp3",
+  "start": 17.92,
+  "end": 19.68
+ },
+ {
+  "chunk": 13,
+  "line": 13,
+  "speaker": "narrator",
+  "text": "She doesn't have to.",
+  "file": "n13.mp3",
+  "start": 19.72,
+  "end": 20.56
+ },
+ {
+  "chunk": 13,
+  "line": 15,
+  "speaker": "narrator",
+  "text": "You cool it slowly.",
+  "file": "n13.mp3",
+  "start": 20.96,
+  "end": 22.32
+ },
+ {
+  "chunk": 13,
+  "line": 15,
+  "speaker": "narrator",
+  "text": "It doesn't crack.",
+  "file": "n13.mp3",
+  "start": 22.64,
+  "end": 23.52
+ },
+ {
+  "chunk": 13,
+  "line": 17,
+  "speaker": "narrator",
+  "text": "You haven't worn a glove since.",
+  "file": "n13.mp3",
+  "start": 23.84,
+  "end": 25.48
+ },
+ {
+  "chunk": 13,
+  "line": 18,
+  "speaker": "narrator",
+  "text": "Bram never said one thing you made was good.",
+  "file": "n13.mp3",
+  "start": 25.68,
+  "end": 28.4
+ },
+ {
+  "chunk": 13,
+  "line": 20,
+  "speaker": "narrator",
+  "text": "He would have said not yet.",
+  "file": "n13.mp3",
+  "start": 28.44,
+  "end": 29.92
+ },
+ {
+  "chunk": 13,
+  "line": 20,
+  "speaker": "narrator",
+  "text": "And he would have kept it.",
+  "file": "n13.mp3",
+  "start": 30.32,
+  "end": 31.6
+ },
+ {
+  "chunk": 13,
+  "line": 21,
+  "speaker": "narrator",
+  "text": "So, what would you touch first?",
+  "file": "n13.mp3",
+  "start": 32.08,
+  "end": 33.92
+ },
+ {
+  "chunk": 13,
+  "line": 21,
+  "speaker": "narrator",
+  "text": "Tell us in the comments.",
+  "file": "n13.mp3",
+  "start": 34.0,
+  "end": 35.04
+ },
+ {
+  "chunk": 13,
+  "line": 22,
+  "speaker": "narrator",
+  "text": "And subscribe.",
+  "file": "n13.mp3",
+  "start": 35.2,
+  "end": 36.08
+ },
+ {
+  "chunk": 13,
+  "line": 22,
+  "speaker": "narrator",
+  "text": "Still plastic.",
+  "file": "n13.mp3",
+  "start": 36.48,
+  "end": 37.56
+ },
+ {
+  "chunk": 13,
+  "line": 22,
+  "speaker": "narrator",
+  "text": "Still one second.",
+  "file": "n13.mp3",
+  "start": 37.76,
+  "end": 39.28
+ }
+]
