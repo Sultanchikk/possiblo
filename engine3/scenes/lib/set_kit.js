@@ -111,7 +111,7 @@ export function topView(E, { sM = 0.235, ppm = 500, opts = {}, pos = [0, 0], flo
  *  R.redraw(names?) repaints; R.k holds shared state the draw functions read (e.g. R.k.time, R.k.sat). */
 export function registry(E) {
   const parts = {}, R = { parts, k: { sat: { '*': 1 } } };
-  R.mk = (name, w, h, draw, opts) => { const fn = (g, W, H, ppm) => { const k = R.k.sat[name] ?? R.k.sat['*']; g.filter = k >= 0.999 ? 'none' : `saturate(${k})`; draw(g, W, H, ppm); g.filter = 'none'; };
+  R.mk = (name, w, h, draw, opts) => { const fn = (g, W, H, ppm) => { const k = R.k.sat[name] ?? R.k.sat['*']; g.clearRect(0, 0, W, H); draw(g, W, H, ppm); if (k < 0.999) { const c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').drawImage(g.canvas, 0, 0); g.clearRect(0, 0, W, H); g.filter = `saturate(${k})`; g.drawImage(c, 0, 0); g.filter = 'none'; } };   // one filtered copy: a filter on every draw call is very slow
     const c = card(E.scene, w, h, fn, opts); c.userData.part = name; (parts[name] = parts[name] || []).push([c, fn]); return c; };
   R.redraw = names => { for (const n in parts) if (!names || names.includes(n)) for (const [c, fn] of parts[n]) c.userData.redraw(fn); };
   R.tint = (rgb, skip = []) => { for (const n in parts) if (!skip.includes(n)) for (const [c] of parts[n]) c.material.uniforms.uTint.value.setRGB(...rgb); };

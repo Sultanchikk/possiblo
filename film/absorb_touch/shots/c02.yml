@@ -883,7 +883,7 @@
   - thud
   music: music_box_warm
   note: 'he pushes the brass handle through his hoodie sleeve: nothing happens, the door opens | then (c02_s033, insert, static): gloved fingertip
-    on the handle: the purple ring tries to fill, hits the leather and stops like a wall'
+    on the handle: the purple ring tries to fill, hits the glove and stops like a wall'
   dur_plan: 5.8
   t0: 64.21
   merged:
@@ -900,7 +900,7 @@
 - id: c02_s034
   kind: action
   lines: []
-  src: 'his father kneels and pulls a pair of small leather gloves onto his hands. SFX: leather.'
+  src: 'his father kneels and pulls a pair of small white gloves onto his hands. SFX: glove rustle.'
   dur: 1.4
   set: apartment_home
   size: medium
@@ -923,7 +923,7 @@
   sfx:
   - leather_stretch
   music: music_box_warm
-  note: father kneels at the door and works small leather gloves onto the boy's hands, finger by finger
+  note: father kneels at the door and works small white gloves onto the boy's hands, finger by finger
   dur_plan: 2.0
   t0: 68.58
 - id: c02_s035
@@ -942,7 +942,7 @@
     - pick_up
     - touch
     face: normal, level, dash
-    note: small leather gloves
+    note: small white gloves
   fx:
   - timelapse_ghost
   text: null

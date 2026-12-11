@@ -20,7 +20,8 @@ if (!sceneArg) { console.log('usage: node render3d.mjs <scene> (out.mp4 [f0] [f1
 
 export function buildPage(name) {
   const core = fs.readFileSync(path.join(here, 'core/engine.js'), 'utf8');
-  const sc = fs.readFileSync(path.join(here, 'scenes', name + '.js'), 'utf8');
+  const expand = (src) => src.replace(/^\/\/#include (\S+)\s*$/gm, (_, f) => expand(fs.readFileSync(path.join(here, f), 'utf8')));   // '//#include sets/forge.js' pulls a shared file into the page
+  const sc = expand(fs.readFileSync(path.join(here, 'scenes', name + '.js'), 'utf8'));
   return `<!doctype html>
 <html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
 <body><canvas id="c" width="1920" height="1080"></canvas>
@@ -45,7 +46,8 @@ const srv = http.createServer((req, res) => {
 }).listen(0);
 const port = srv.address().port;
 const gpu = process.platform === 'darwin' && process.env.GL !== 'soft' ? ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] : ['--use-gl=angle', '--use-angle=swiftshader'];
-const browser = await chromium.launch({ args: [...gpu, '--enable-unsafe-swiftshader'] });
+const exe = fs.existsSync(chromium.executablePath()) ? undefined : (fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined);   // cloud box: preinstalled browser when the npm playwright is a newer build
+const browser = await chromium.launch({ executablePath: exe, args: [...gpu, '--enable-unsafe-swiftshader'] });
 const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
 page.on('console', m => console.log('[page]', m.text()));
 page.on('pageerror', e => console.log('[pageerror]', e.message));

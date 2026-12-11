@@ -43,6 +43,13 @@ Do not invent idle bounces, guards, steps and jabs: take them from real people. 
 - Mocap that touches the other fighter must make contact: a blocked jab pushes the glove it hits (`blockContact`).
 - To find moves in a take: detect punches as peaks of wrist reach, ducks as dips of the head; then look at a strip of the mocap skeleton next to our rig before using it.
 
+## 2c. Logic first (user, 2026-12-11, every film)
+"Всё должно быть логично, физически логично, близко к реальности … покачиваний не должно быть … эмоции реагируют на каждое сказанное слово, действие … если надо прыгать, пусть прыгают; лежать, сидеть — всё логично."
+- **No idle bounce outside a fight.** The fighter's knee bounce (web3d `calm: 0`) is only for a guard in a real fight. Everyone else stands still: slow breath, a weight shift, blinks (web3d: `CALM = 1` at the top of the scene, the default for absorb_touch).
+- **The body does what the situation needs, with real physics:** a jump has a crouch, push-off, a ballistic arc and a landing that bends the knees; sitting puts the pelvis on the seat with the feet on the floor; lying puts the whole back on the ground; carrying something heavy leans the body against the weight. No pose without a reason; no "floating" stand-in when the script says sit, lie, kneel, climb or run.
+- **Faces react to every line and every action:** each spoken sentence and each event in the shot (a sound, a touch, a hit, a reveal) gets its emotion key and an eye dart toward the cause, 0.1–0.2 s ahead of the body. A face that stays the same through a line is a blunder. Listeners react too.
+- **Check against the reference** (`ref/`, `../ref2/`, real motion capture in `proto/lib/mocap.mjs`): if a move does not look like the reference or a real person, redo it.
+
 ## 3. "Alive" (по живому)
 - **Pose to pose, never a slide.** Long, slow anticipation with drift (1–1.5 s), the strike itself in **2 frames**, then a **hold** of 1–1.5 s. During the hold only secondary things move: dust, debris, cloth tails, the crowd, things thrown from the stands, the camera drift.
 - **Every body breathes.** Held poses keep a small breath loop, blinks and cloth sway. The cocky opponent bounces; the stoic hero hardly moves (stillness = power).

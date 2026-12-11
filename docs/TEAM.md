@@ -18,6 +18,13 @@ The GitHub repo is the **only shared state**: anything not pushed is lost. Every
 
 Never change Kirito's look. Match sizes and scale to `film/<slug>/shots/BIBLE.md`.
 
+## Always to the reference level, without being asked (user, 2026-12-11)
+"Пусть они автоматически доводят всё до эталона, чтобы я им не говорил, не напоминал."
+- "Done" means **at the reference level** (`CLAUDE.md` quality bar: `proto/boxing/`, `look_test/59`; sets: `docs/MOTION_RULES.md` §7; motion: §2c), not "a first pass".
+- After every build, run your own critic (`docs/CRITIC.md`) on full-size stills, list the weak spots, **fix them yourself**, and repeat until the critic finds nothing you could still fix. Do not ask the user for permission to polish and do not wait for a reminder; report only what truly needs the user's decision.
+- Each weak spot you leave must be named in your report with the reason it is left (e.g. needs a core change: then file it in `docs/requests/<branch>.md`).
+- The lead checks every delivery against the reference before merging and sends it back with the weak spots if it falls short.
+
 ## Getting better every chunk
 Read and extend `proto/web3d/LESSONS.md`: every user note becomes a lesson; general fixes go to the lead as requests (`docs/requests/<branch>.md`); the lead merges them into `proto/web3d/core/engine.js` and runs `bash proto/web3d/check_core.sh` before committing (a changed look of old scenes is shown to the user first).
 
