@@ -310,8 +310,9 @@ function buildTomb() {
   PROP.kingHead = M(new THREE.SphereGeometry(0.16, 24, 16), toon('#1c1622', '#06040a', { rim: '#9a8cc8', rimAmt: 0.6 }), 0.008);   // a stickman's black head (reads as a person, not a mummy) with a gold crown
   { const ci = M(new THREE.TorusGeometry(0.155, 0.016, 8, 32), toon('#e8c060', '#6a4a10', { rim: '#fff4c0', rimAmt: 1 }), 0.003); ci.rotation.y = Math.PI / 2; ci.position.x = 0.04; PROP.kingHead.add(ci);
     for (let i = 0; i < 6; i++) { const sp = M(new THREE.ConeGeometry(0.022, 0.07, 6), toon('#e8c060', '#6a4a10', { rim: '#fff4c0', rimAmt: 1 }), 0.002); const an = (i / 6) * Math.PI * 2; sp.position.set(0.04 + 0.0, Math.cos(an) * 0.155, Math.sin(an) * 0.155); sp.rotation.x = an - Math.PI / 2; PROP.kingHead.add(sp); }   /* crown points */
-    for (const sd of [-1, 1]) { const arm = M(new THREE.CapsuleGeometry(0.05, 0.3, 4, 10), toon('#f0e6d0', '#8a7a5a', { rim: '#ffffff', mid: '#c8b890' }), 0.004); arm.position.set(-0.32, sd * 0.03, 0.15); arm.rotation.set(0, 0, sd * 0.75); arm.scale.set(1, 1, 0.6); PROP.king.add(arm);
-      const hand = M(new THREE.SphereGeometry(0.045, 12, 10), toon('#1c1622', '#06040a', { rim: '#9a8cc8', rimAmt: 0.5 }), 0.003); hand.position.set(-0.3 + 0.12, -sd * 0.12, 0.2); PROP.king.add(hand); } }   /* robe with the arms folded across the chest, black hands: a young king at rest */ PROP.kingHead.position.set(-0.85, 0.2, 0.95);
+    for (const sd of [-1, 1]) { const A = V3(-0.62, sd * 0.17, 0.15), Bp = V3(-0.17, sd * 0.05, 0.2), arm = M(new THREE.CapsuleGeometry(0.045, A.distanceTo(Bp), 4, 10), toon('#f0e6d0', '#8a7a5a', { rim: '#ffffff', mid: '#c8b890' }), 0.004);
+      arm.position.copy(A.clone().lerp(Bp, 0.5)); arm.quaternion.setFromUnitVectors(V3(0, 1, 0), Bp.clone().sub(A).normalize()); PROP.king.add(arm);
+      const hand = M(new THREE.SphereGeometry(0.042, 12, 10), toon('#1c1622', '#06040a', { rim: '#9a8cc8', rimAmt: 0.5 }), 0.003); hand.position.set(-0.13, sd * 0.035, 0.22); PROP.king.add(hand); } }   /* robed arms run from the shoulders to the chest; both hands rest on the dagger's hilt */ PROP.kingHead.position.set(-0.85, 0.2, 0.95);
   PROP.dagger = daggerMesh(0.32); scene.add(PROP.dagger); PROP.dagger.position.set(-0.1, 0.2, 1.13); PROP.dagger.rotation.set(0, 0, 0);
   PROP.torches = []; for (const [x, y] of [[-3.3, 2.0], [3.3, 2.0], [-3.3, -1.6], [3.3, -1.6]]) { box(0.1, 0.1, 0.4, mat('#5a3a1a', '#1a0a04'), [x, y, 1.9], 0.003); const L = new THREE.PointLight(hex('#ffa040'), 6, 7, 1.6); L.position.set(x * 0.95, y, 2.25); L.castShadow = x < 0 && y > 0; scene.add(L); PROP.torches.push(L); }
   const key = new THREE.SpotLight(hex('#ffd090'), 30, 12, 0.5, 0.6, 1.3); key.position.set(0, -1.5, 3.4); key.target.position.set(0, 0.2, 0.9); scene.add(key, key.target);
@@ -728,7 +729,7 @@ shot(64.01, 67.31, 'space', (k, d) => {
     FXC.sticker(k, { t0: 1.4, t1: 3.05, big: '4 BILLION YEARS', cap: 'iron from a broken planet core', src: 'Britannica, iron meteorites', at: [W * 0.7, H * 0.8], ang: -0.08, w: 720 }); });
 });
 // ---- s026 (67.31-74.75) a torchlit stone tomb (generic, invented): mourners kneel around a young king | the dagger of sky iron laid on his chest, the lid slides over | the scale gag: the plain dagger outweighs a heap of gold
-function mourners(k) { PROP.mourners.forEach((ch, i) => { const a = [-0.3, -1.15, -1.95, -2.85][i]; ch._c.clear(); ch.home = [V3(Math.cos(a) * 1.75, 0.2 + Math.sin(a) * 1.25, 0), a + Math.PI];   /* all on the near side and ends, a head apart: none hides behind the slab */
+function mourners(k) { PROP.mourners.forEach((ch, i) => { const a = [-0.3, -0.95, -1.6, -2.2][i]; ch._c.clear(); ch.home = [V3(Math.cos(a) * 1.75, 0.2 + Math.sin(a) * 1.25, 0), a + Math.PI];   /* all on the near side and ends, a head apart: none hides behind the slab */
   ch.keys = [[0, P0({ hz: 0.36, lean: 0.35, hp: 0.75, LF: [0.25, 0.13], RF: [-0.3, -0.13], LH: [0.25, 0.1, 0.95], RH: [0.25, -0.1, 0.95], LHc: CURL.hold, RHc: CURL.hold })]]; ch.face = [[[0, 'closed, sad, dash']], [], []]; showP(ch, true); CK.pose(ch, k + i); }); }
 function tombLive(k) { PROP.torches.forEach((L2, i) => L2.intensity = 6 * (0.8 + 0.25 * Math.sin(k * 11 + i * 2) + 0.1 * Math.sin(k * 23 + i))); }
 shot(67.31, 70.6, 'tomb', (k, d) => {
@@ -740,7 +741,7 @@ shot(67.31, 70.6, 'tomb', (k, d) => {
 shot(70.6, 72.55, 'tomb', (k, d) => {
   tombLive(k); PROP.scale.visible = false; PROP.coins.forEach(c => c.visible = false); PROP.cup.visible = PROP.dagger2.visible = false;
   const sl = EASE.io(clamp((k - 0.9) / 0.9, 0, 1)); PROP.lid.position.set(0, 0.2 - 1.6 * (1 - sl), 0.82 + 0.12 * (1 - sl) * 0);
-  const D0 = PROP.dagger.position.clone(); mourners(k); camL(k, 1.0, [D0.clone().add(V3(0.15, -0.6, 1.1)), D0.clone().add(V3(0.15, 0.02, 0))], [D0.clone().add(V3(0.12, -0.5, 0.95)), D0.clone().add(V3(0.15, 0.02, 0))], 28, 32);
+  const D0 = PROP.dagger.position.clone(); mourners(k); camL(k, 1.0, [D0.clone().add(V3(-0.2, -0.75, 1.1)), D0.clone().add(V3(-0.3, 0.02, 0))], [D0.clone().add(V3(-0.22, -0.65, 0.95)), D0.clone().add(V3(-0.3, 0.02, 0))], 28, 30);   /* the crowned head at frame left: the hands on the hilt are his */
   over(() => { const [x, y] = P2(D0); g.save(); g.globalCompositeOperation = 'lighter'; FXC.star4(g, x + 60, y - 10, 30 * Math.max(0, Math.sin(k * 3)), '#ffffff'); g.restore(); });
 });
 shot(72.55, 74.75, 'tomb', (k, d) => {
