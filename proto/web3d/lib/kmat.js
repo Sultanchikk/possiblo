@@ -7,11 +7,11 @@
 // ---------------------------------------------------------------- KMAT: material palettes (cel base / mid / shade, spec, spec size, pattern)
 const KMAT = {
   skin:     null,
-  steel:    { b: '#aeb8c6', m: '#6e7888', s: '#2e3440', sp: '#ffffff', k: 0.10, pat: 1, e: 0.6 },
+  steel:    { b: '#aeb8c6', m: '#7a8494', s: '#4c5462', sp: '#ffffff', k: 0.10, pat: 1, e: 0.6 },
   brass:    { b: '#e0a63c', m: '#a56e1e', s: '#55320c', sp: '#fff3c4', k: 0.12, pat: 0, e: 0.55 },
   glass:    { b: '#a8e2ee', m: '#6cb2c6', s: '#2c6278', sp: '#ffffff', k: 0.16, pat: 2, e: 0.3 },
   diamond:  { b: '#e4f4ff', m: '#9cbcdc', s: '#50709c', sp: '#ffffff', k: 0.22, pat: 3, e: 0.25 },
-  tungsten: { b: '#7c7e86', m: '#55575f', s: '#26272d', sp: '#d8dbe4', k: 0.05, pat: 4, e: 0.35 },
+  tungsten: { b: '#8a8c94', m: '#72747c', s: '#5e6068', sp: '#d8dbe4', k: 0.03, pat: 4, e: 0.08 },
   meteor:   { b: '#33363c', m: '#1e2024', s: '#0b0c0e', sp: '#dfe6f0', k: 0.07, pat: 5, e: 0.25 },   // black iron, the silver comes from the crosshatch (bible)
   rubber:   { b: '#e0503e', m: '#ac2e24', s: '#5e1410', sp: '#ffd0c4', k: 0.28, pat: 6, e: 0.0 },
   ice:      { b: '#d2eefc', m: '#94c6e6', s: '#4a84b8', sp: '#ffffff', k: 0.18, pat: 7, e: 0.2 },
@@ -62,7 +62,7 @@ varying vec3 vWPos;\n${NOISE_GLSL}
 vec3 kshade(vec3 B, vec3 Mi, vec3 S, vec3 SP, float SK, int P, float lf, vec3 n, vec3 v, float fr, float EV){
   vec2 pt = kpat(P, vWPos, n); float aa = fwidth(lf) * 1.5; vec3 c = mix(mix(S, Mi, smoothstep(uStep * 0.4 - aa, uStep * 0.4 + aa, lf)), B, smoothstep(uStep - aa, uStep + aa, lf)); c *= pt.x;
   vec3 rv = reflect(-v, n); float hz = vn(vWPos * 3.0) * 0.12;
-  c = mix(c, S * 0.8, EV * step(-0.08 + hz, rv.y) * step(rv.y, 0.22 + hz));            // dark horizon band: reads as polished metal
+  c = mix(c, S * 0.8, EV * 0.8 * step(0.02 + hz, rv.y) * step(rv.y, 0.12 + hz));       // thin dark horizon band: polished metal (a wide band read as a dark visor across the head: ch-C c05)
   c = mix(c, mix(B, SP, 0.5), EV * 0.6 * step(0.55 + hz, rv.y) * step(uStep * 0.5, lf));   // bright sky band
   vec3 L = normalize(vec3(-0.45, 0.6, 0.66)); float sp = dot(reflect(-v, n), L);
   c = mix(c, SP, step(1.0 - SK, sp) * step(0.001, SK) * step(uStep * 0.5, lf));
