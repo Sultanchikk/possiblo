@@ -336,6 +336,14 @@ lil.keys = [[0, LK({})], [5.9, LK({})], [6.1, LK({ RH: [0.34, -0.05, 0.96], LH: 
   [33.9, CK.P0({ lean: 0.4, hp: 0.75, hz: 0.72, LH: [0.22, 0.2, 0.7], RH: [0.22, -0.2, 0.7], LHc: CK.CURL.hold, RHc: CK.CURL.hold })], [35.98, CK.P0({ lean: 0.42, hp: 0.8, hz: 0.71, LH: [0.22, 0.2, 0.7], RH: [0.22, -0.2, 0.7] })],
   [36.0, LKNEEL], [47.1, LKNEEL], [47.5, CK.PK(LKNEEL, { RH: [0.36, -0.2, 0.86], RHc: CK.CURL.cup, RHr: 0.6 }), 'io'], [47.62, CK.PK(LKNEEL, { RH: [0.36, -0.2, 0.84], RHc: CK.CURL.hold, RHr: 0.6 }), 'out'],
   [50.9, CK.PK(LKNEEL, { RH: [0.36, -0.2, 0.84], RHc: CK.CURL.hold, RHr: 0.6 })], [50.94, LCSTAND], [58.8, LCSTAND], [58.81, LK({ LH: [0.28, 0.14, 0.86], RH: [0.3, -0.12, 0.86] })], [68, LK({})]];
+// s008b: her pencil hand rides the page while STEEL - 540 KG is written and underlined (it hovered 30 cm above the book)
+const PEN_OFF = V3(0.015, -0.045, 0.075);
+function penTip(st) { const w = clamp((st - 12.55) / 0.5, 0, 1), ul = clamp((st - 13.05) / 0.28, 0, 1); let px, py;
+  if (ul <= 0) { px = 410 + Math.min(300 * w, 235); py = 92; } else { const k = ul < 0.5 ? ul * 2 : 2 - ul * 2; px = 410 + 235 * k; py = 108 + (ul < 0.5 ? 0 : 6); }
+  return V3((px / 700 - 0.5) * 0.3, (0.5 - py / 480) * 0.205, 0); }
+let penBusy = false;
+function bookMatrix(J) { const kn = J.knL.clone().lerp(J.knR, 0.5), pos = kn.lerp(J.hip, 0.35).add(V3(0, 0, 0.07)), q = new THREE.Quaternion().setFromRotationMatrix(mul(J.Y, Rz(-Math.PI / 2), Rx(0.25))); return new THREE.Matrix4().compose(pos, q, V3(1, 1, 1)); }   // same pose as the seated book2 placement in the update
+CK.hold(lil, 'R', (t) => { const w = env(t, 12.42, 13.37, 0.12, 0.1); if (w <= 0.001 || penBusy) return [V3(), 0]; penBusy = true; const J = CK.rigC(lil, t); penBusy = false; return [penTip(t).add(PEN_OFF).applyMatrix4(bookMatrix(J)), w]; });   /* the book pose comes from this frame's rig (a stale book2 matrix sent the hand 2.8 arm lengths away) */
 // counting with the free (left, gloved) hand on "one, two, three"
 { const ck = CK.countKeys(CK.PK(LKNEEL, { RH: [0.36, -0.2, 0.84], RHc: CK.CURL.hold, RHr: 0.6 }), 'L', [48.45, 49.4, 50.2], { down: 50.85, dz: -0.32 });
   const i0 = lil.keys.findIndex(k => k[0] >= 47.62), i1 = lil.keys.findIndex(k => k[0] >= 50.9); lil.keys.splice(i0 + 1, i1 - i0 - 1, ...ck.filter(k => k[0] > 47.65 && k[0] < 50.9)); }
@@ -506,7 +514,7 @@ S(9.45, 10.2, 'c05_s006b', { cam: (t, u) => look(V3(1.35, 0.7, 0.4), V3(2.2, 1.8
 S(10.2, 12.45, 'c05_s008', { cam: (t, u) => look(V3(3.2 - 0.12 * u, -0.45 + 0.12 * u, 1.6), V3(2.2, 1.88, 1.2), 27 + 3 * EASE.io(u)), dof: 2, fg: () => K_ALL(),
   ov: (t, st) => FX.odometer(t, { t0: 10.75, value: 540, suffix: ' kg', at: [W * 0.62, H * 0.34], anchor: V3(KX + 0.05, KY - 0.15, 1.15), size: 104, dur: 1.1, hold: 0.7 }) });
 // s008b insert: Lilia's notebook, STEEL - 540 KG, underlined twice
-S(12.45, 13.35, 'c05_s008b', { cam: (t, u) => { const J = CK.rigC(lil, t); look(book2.position.clone().add(ap(J.Y, 0.1, -0.32, 0.34)), book2.position.clone(), 30); }, dof: 6, fg: () => [book2, pencil].concat(C_ALL(lil)) });
+S(12.45, 13.35, 'c05_s008b', { cam: (t, u) => { const J = CK.rigC(lil, t); look(book2.position.clone().add(ap(J.Y, 0.1, -0.32, 0.34)), book2.position.clone(), 30, -Math.PI / 2); }   /* round 14: rolled so STEEL - 540 KG reads upright */   /* round 14: from the page's foot, looking down: the line reads upright and her arm comes in from the top, not across the text */, dof: 6, fg: () => [book2, pencil].concat(C_ALL(lil)) });
 // s009 floor-level insert: steel sneakers slide down through the split boards; splinters; a mouse pops out
 S(13.35, 15.14, 'c05_s009', { cam: (t, u) => look(V3(1.6, 1.3, 0.85), V3(2.2, 1.88, -0.04), 34), dof: 4, fg: () => K_ALL().concat(PARTS.planks.map(p => p.m), [PARTS.mouse]) });
 // s010 Bram, level close: looks down at the floor, one long sigh, the shoulders drop
