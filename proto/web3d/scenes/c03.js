@@ -121,14 +121,24 @@ function student(seed, female) {
 }
 // ---------------------------------------------------------------- props of this chunk
 const PROP = {};
+const MT_JAMB = toon('#d8d4c4', '#7a7668', { rimAmt: 0, mid: '#b0ac9c' });
 function buildProps() {
   // school: a hinged classroom door (over the painted one at (1.6, 10)), a locker door that swings open, a ball, a girl
   PROP.door = new THREE.Group(); SETG.school.add(PROP.door); PROP.door.position.set(1.585, 9.5, 0);
   { const dT = texCanvas(256, 512, (c, w, h) => { c.fillStyle = '#b07a48'; c.fillRect(0, 0, w, h); const r = rng(5); for (let i = 0; i < 60; i++) { c.strokeStyle = `rgba(80,40,10,${0.1 + r() * 0.1})`; c.lineWidth = 1 + r() * 2; c.beginPath(); const x = r() * w; c.moveTo(x, 0); c.lineTo(x + (r() - 0.5) * 20, h); c.stroke(); }
       c.fillStyle = '#9ab0c0'; c.fillRect(w * 0.25, 60, w * 0.5, 150); c.strokeStyle = 'rgba(60,70,80,0.6)'; for (let x = 0; x < w * 0.5; x += 12) for (let y = 0; y < 150; y += 12) c.strokeRect(w * 0.25 + x, 60 + y, 12, 12); c.fillStyle = '#c8ccd0'; c.fillRect(0, h - 60, w, 60); });
     const leaf = box(0.035, 1.0, 2.1, toon('#ffffff', '#4a2a10', { map: dT, rimAmt: 0.3, mid: '#7a5028' }), [-0.03, 0.5, 1.05], 0.004); PROP.door.add(leaf);
-    const bar = box(0.04, 0.75, 0.04, mat('#d0d6dc', '#4a5058', { rim: '#ffffff', rimAmt: 0.9 }), [-0.075, 0.55, 1.0], 0.002); PROP.door.add(bar);
-    const dark = plane(0.98, 2.08, flatM('#1e252e'), V3(1.596, 10.0, 1.05), V3(-1, 0, 0)); SETG.school.add(dark); PROP.doorHole = dark;
+    const bar = box(0.04, 0.75, 0.04, mat('#d0d6dc', '#4a5058', { rim: '#ffffff', rimAmt: 0.9 }), [0.02, 0.55, 1.0], 0.002); PROP.door.add(bar);   /* push bar on the classroom side: the door swings out into the corridor */
+    const dark = plane(2.4, 2.9, toon('#9aa6b0', '#4a5660', { rimAmt: 0, mid: '#76828c' }), V3(3.1, 10.0, 1.45), V3(-1, 0, 0)); SETG.school.add(dark); PROP.doorHole = dark;   /* the classroom's back wall, seen through the doorway */
+    { const rw = toon('#c8ccbc', '#6a6e60', { rimAmt: 0, mid: '#9a9e8e' }), rf = toon('#a89a80', '#4a4030', { rimAmt: 0, mid: '#7a6e58' });   /* a little classroom behind the door: floor, side walls, a desk */
+      SETG.school.add(plane(1.6, 3.0, rf, V3(2.4, 10.0, 0.002), V3(0, 0, 1), V3(0, 1, 0))); SETG.school.add(plane(1.6, 3.0, rw, V3(2.4, 11.5, 1.5), V3(0, -1, 0))); SETG.school.add(plane(1.6, 3.0, rw, V3(2.4, 8.5, 1.5), V3(0, 1, 0)));
+      for (const [ya, yb] of [[8.5, 9.5], [10.5, 11.5]]) SETG.school.add(plane(yb - ya, 3.0, rw, V3(1.62, (ya + yb) / 2, 1.5), V3(1, 0, 0))); SETG.school.add(plane(1.0, 0.9, rw, V3(1.62, 10.0, 2.55), V3(1, 0, 0)));   /* the wall's classroom face around the door */
+      const desk = box(0.6, 0.45, 0.04, rf, [2.7, 10.9, 0.74], 0.003); SETG.school.add(desk); for (const [dx, dy] of [[-0.27, -0.2], [0.27, -0.2], [-0.27, 0.2], [0.27, 0.2]]) SETG.school.add(box(0.03, 0.03, 0.72, MT_JAMB, [2.7 + dx, 10.9 + dy, 0.36], 0.002)); }
+    { const cut = []; scene.updateMatrixWorld(true); scene.traverse(o => { if (o.isMesh && o.geometry && o.geometry.type === 'PlaneGeometry' && o.geometry.parameters.width > 20 && Math.abs(o.getWorldPosition(V3()).y - 12) < 0.5) { const w = o.getWorldPosition(V3()); if (Math.abs(w.x - 1.6) < 0.01) cut.push(o); } });
+      for (const o of cut) { const h = o.geometry.parameters.height, w = o.getWorldPosition(V3()), z0 = w.z - h / 2, z1 = w.z + h / 2; o.visible = false; o.userData.cutForDoor = true;   /* a real doorway in the right wall at y 9.5..10.5 (people step through it) */
+        const m2 = o.material.clone(); m2.side = THREE.DoubleSide; for (const [ya, yb] of [[0, 9.5], [10.5, 24]]) SETG.school.add(plane(yb - ya, h, m2, V3(1.6, (ya + yb) / 2, w.z), V3(-1, 0, 0)));
+        if (z1 > 2.1) { const za = Math.max(z0, 2.1); SETG.school.add(plane(1.0, z1 - za, m2, V3(1.6, 10.0, (za + z1) / 2), V3(-1, 0, 0))); } }
+      for (const sy of [9.5, 10.5]) SETG.school.add(plane(0.4, 2.1, MT_JAMB, V3(1.8, sy, 1.05), V3(0, sy < 10 ? 1 : -1, 0))); }
     SCHOOL_ROOT.traverse(o => { if (o.isMesh && o.geometry && o.geometry.type === 'PlaneGeometry' && Math.abs(o.position.x - 1.58) < 0.01 && Math.abs(o.position.y - 10) < 0.01) o.visible = false; }); }
   // garage: stool, workbench props, the light cord, calendar, roof slab, a second (day) sun for the driveway
   const G0 = SETG.garage;
@@ -339,15 +349,19 @@ shot(1.4, 3.83, 'school', (k, d) => {
   const base = add(POCKET, { lean: 0.06 });
   const keys = kWalk(0, 5, { T: 0.4, L: 0.58, base });
   // elbow bump: the torso twists so the right elbow leads into the push bar (k 0.3-0.5)
-  const bump = (tt, tw) => { const p0 = kAt(keys, tt); return [tt, add(p0, { twist: tw, RH: [0.12, -0.13, 0.88], poleR: [-0.7, -1.4, 0.3] }), 'io']; };
-  const kk = keys.filter(([tt]) => tt < 0.3 || tt > 0.9).concat([bump(0.42, -0.5), bump(0.62, -0.6), bump(0.86, -0.15)]).sort((x, y) => x[0] - y[0]);
+  const bump = (tt, tw, o = {}) => { const p0 = kAt(keys, tt); return [tt, add(p0, Object.assign({ twist: tw, RH: [0.06, -0.02, 1.18], RHc: CURL.fist, poleR: [1.4, -0.9, 0.25] }, o)), 'io']; };   /* forearm folded across the chest, the right elbow out front: it leads into the bar */
+  const kk = keys.filter(([tt]) => tt < 0.3 || tt > 0.9).concat([bump(0.4, -0.2), bump(0.52, -0.65), bump(0.58, -0.7, { lean: 0.15 }), bump(0.8, -0.3)]).sort((x, y) => x[0] - y[0]);
   K(k, [V3(2.12, 10.0, 0), Math.PI], kk, [[[0, 'calm'], [0.25, 'focus', 0.15], [0.8, 'calm', 0.3]], [1.4], [[0, 0, -0.3], [0.9, 0.5, -0.2]]]);
-  PROP.door.rotation.z = 1.6 * EASE.out(clamp((k - 0.56) / 0.25, 0, 1))   /* opens when his elbow reaches the bar: the elbow leads out through the gap */ - 0.95 * ss((k - 1.2) / 0.45) + 0.8 * EASE.back(clamp((k - 1.75) / 0.2, 0, 1));
+  PROP.door.rotation.z = 1.6 * EASE.out(clamp((k - 0.58) / 0.22, 0, 1))   /* opens when his elbow reaches the bar: the elbow leads out through the gap */ - 0.95 * ss((k - 1.2) / 0.45) + 0.8 * EASE.back(clamp((k - 1.75) / 0.2, 0, 1));
   const girl = PROP.kids[0]; girl._c.clear(); girl.home = [V3(2.85, 10.05, 0), Math.PI];   /* in the doorway behind him, not behind the leaf */
   const gw = CK.walkKeys(0.35, 0, 6, { L: 0.5, T: 0.42, base: P0({ LH: [0.05, 0.2, 0.9], LHc: CURL.hold }), arm: 0.6 });
   girl.keys = gw.filter(([tt]) => tt <= 1.55).concat([[1.8, PK(kAt(gw, 1.8), { RH: [0.5, -0.12, 1.12], RHc: CURL.open, RHr: 1.4, twist: -0.1 }), 'out'], [2.43, PK(kAt(gw, 2.4), { RH: [0.52, -0.1, 1.12], RHc: CURL.open, RHr: 1.4 })]]);
-  girl.face = [[[0, 'normal, level, dash'], [1.75, 'normal, raised, smile', 0.15]], [0.6, 2.1], [[0, 0, 0], [1.6, 0.3, 0.2]]]; showP(girl, true); CK.pose(girl, k); students(k, [2]);   /* no.7 walked through the door */
-  camL(k, d, [V3(-0.95, 11.9, 0.32), V3(1.3, 9.9, 1.2)], [V3(-0.92, 11.8, 0.3), V3(1.0, 9.6, 1.25)], 19);
+  girl.face = [[[0, 'normal, level, dash'], [1.75, 'normal, raised, smile', 0.15]], [0.6, 2.1], [[0, 0, 0], [1.6, 0.3, 0.2]]]; showP(girl, true); CK.pose(girl, k); if (k > 0.36 && k < 0.7) showP(girl, false);   /* out of the inside reverse */
+  if (!window.SETDOOR10) { window.SETDOOR10 = []; scene.updateMatrixWorld(true); SETG.school.traverse(m => { if (m.isMesh && m.geometry && m.geometry.type === 'PlaneGeometry' && m !== PROP.doorHole) { const w = m.getWorldPosition(V3()); if (Math.abs(w.x - 1.58) < 0.03 && Math.abs(w.y - 10) < 0.05 && Math.abs(w.z - 1.05) < 0.05) window.SETDOOR10.push(m); } }); }
+  window.SETDOOR10.forEach(m => m.visible = false);   /* the set's painted door at (1.58, 10): our hinged leaf replaces it (bodies poked through it) */
+  students(k, [2]);   /* no.7 walked through the door */
+  if (k > 0.36 && k < 0.7) look(V3(2.35, 11.35, 1.3), V3(1.8, 9.9, 1.1), 20);   /* reverse from inside the classroom: his elbow hits the push bar, the door swings out into the corridor */
+  else camL(k, d, [V3(-0.95, 11.9, 0.32), V3(1.3, 9.9, 1.2)], [V3(-0.92, 11.8, 0.3), V3(1.0, 9.6, 1.25)], 19);
 });
 // ---------------------------------------------------------------- garage staging (shared by s003-s034)
 const KSEAT = [V3(0.3, 4.72, 0), Math.PI / 2];            // Kirito on the stool facing the bench (+y)
@@ -572,10 +586,12 @@ function refract(cx, cy, r, mag) { const c2 = document.createElement('canvas'); 
   g.save(); g.beginPath(); g.ellipse(cx, cy, r, r * 1.15, 0, 0, 7); g.clip(); g.globalAlpha = 0.85; g.drawImage(c2, cx - r, cy - r * 1.15, 2 * r, 2.3 * r); g.restore(); }
 // ---- s012 (21.24-22.64) touch_count on the pane of glass, then he goes clear from the fingertips up; Lilia leans in
 shot(21.24, 22.64, 'garage', (k, d) => {
-  paneOn(); const xcu = k < 0.95, rad = k < 0.85 ? 0 : 2.1 * EASE.io(clamp((k - 0.85) / 0.55, 0, 1));
+  paneOn(); const xcu = k < 0.95, rad = k < 0.62 ? 0 : 2.1 * EASE.io(clamp((k - 0.62) / 0.6, 0, 1));   /* the clear runs up from the fingertip before the cut */
   K(k, KGLASS_H, KGT, [[[0, 'focus'], [0.86, 'shock', 0.06], [1.1, 'awe', 0.15]], [], [[0, 0.1, -0.3], [0.9, -0.3, -0.5]]], { bareL: true, mat: ['glass', null, rad, 'tipL'] }); GLASS2D = 0.55 * clamp(rad / 2.1, 0, 1);
-  if (xcu) { camL(k, 0.95, [PANE_TOUCH.clone().add(V3(0.38, 0.12, 0.05)), PANE_TOUCH.clone().add(V3(0, -0.04, -0.02))], [PANE_TOUCH.clone().add(V3(0.34, 0.1, 0.05)), PANE_TOUCH.clone().add(V3(0, -0.04, -0.02))], 40, 44);
-    over(() => FXC.touchCount(k, { t0: 0, at: PANE_TOUCH, r: 150, ticks: [0.25, 0.5, 0.75], tint: '#d8f4ff' })); }
+  if (xcu) { camL(k, 0.95, [PANE_TOUCH.clone().add(V3(0.46, -0.2, 0.06)), PANE_TOUCH.clone().add(V3(0, -0.09, -0.01))], [PANE_TOUCH.clone().add(V3(0.42, -0.19, 0.06)), PANE_TOUCH.clone().add(V3(0, -0.09, -0.01))], 36, 40);   /* from beside the pane: its lit sheet, the fingertip pressed on it with a flare */
+    over(() => { PROP.pane.updateMatrixWorld(true); const up = V3(0, 1, 0).applyQuaternion(PROP.pane.quaternion), a = P2(PANE_TOUCH.clone().addScaledVector(up, 0.5)), b = P2(PANE_TOUCH.clone().addScaledVector(up, -0.5)), [x, y] = P2(PANE_TOUCH);
+      void a; void b; g.save(); g.globalCompositeOperation = 'lighter'; softDot(x, y, 70, 'rgba(220,245,255,A)', 0.8); g.restore();   /* a flare where the fingertip meets the glass */
+      FXC.touchCount(k, { t0: 0, at: PANE_TOUCH, r: 150, ticks: [0.25, 0.5, 0.75], tint: '#d8f4ff' }); }); }
   else { const J = L(k, [V3(0.45, 4.55, 0), Math.PI - 0.35], [[0, add(LREAD, { lean: 0.1 })], [0.45, add(LREAD, { lean: 0.32, hp: 0.25, hz: 0.76 }), 'out']], [[[0, 'normal, raised, o']], [], [[0, 0.2, 0.1]]], { ht: holdBook() }); placeBook(J);
     camL(k - 0.95, 0.45, [V3(0.75, 6.0, 1.75), V3(-0.25, 4.85, 1.2)], [V3(0.72, 5.98, 1.73), V3(-0.25, 4.85, 1.22)], 22); over(() => GARAGE.moths(21.24 + k)); }
 });
@@ -619,7 +635,7 @@ shot(25.01, 26.41, 'driveway', (k, d) => {
     camL(k, 0.75, [ICE_TOUCH.clone().add(V3(-0.05, -0.45, 0.12)), ICE_TOUCH.clone().add(V3(0.02, 0, -0.02))], [ICE_TOUCH.clone().add(V3(-0.05, -0.42, 0.11)), ICE_TOUCH.clone().add(V3(0.02, 0, -0.02))], 40);
     over(() => FXC.touchCount(k, { t0: 0, at: ICE_TOUCH, r: 140, ticks: [0.15, 0.33, 0.52], tint: '#e8f8ff' })); steam(k, ICE_AT.clone().add(V3(0, 0, 0.12)), [0.3, 0.2], 6, { size: 0.12, rise: 0.25, op: 0.3 }); }
   else { const u = clamp((k - 0.75) / 0.35, 0, 1), fall = EASE.in(u); K(k, [DRV_K[0].clone().add(V3(-0.2 * fall, 0, 0)), DRV_K[1] + Math.PI], [[0, add(LIE_UP, { pitch: -Math.PI / 2 * fall, hz: lerp(0.8, 0.2, fall), air: fall, LH: [lerp(0.1, -0.35, u), 0.62, lerp(1.2, 0.95, u)], RH: [lerp(0.1, -0.35, u), -0.62, lerp(1.2, 0.95, u)] })]],
-      [[[0, 'bliss']], [], []], { bareL: true, mat: ['ice', null, 60, V3(0, 0, -9)] }); if (u >= 1) squash(DRV_K[0].clone().add(V3(-0.2, 0, 0)), 1.03, 1.03, 0.96);
+      [[[0, 'bliss']], [], []], { bareL: true, mat: ['ice', null, 0.5 + 0.6 * clamp((k - 0.75) / 0.65, 0, 1), 'tipL'] }); if (u >= 1) squash(   /* the ice is still climbing from the hand: his head stays black until the frost insert */DRV_K[0].clone().add(V3(-0.2, 0, 0)), 1.03, 1.03, 0.96);
     const J = L(k, [V3(2.45, -0.75, 0.0), Math.PI + 0.3], [[0, P0({ hz: 0.48, hx: -0.05, lean: -0.05, LF: [0.38, 0.12], RF: [0.36, -0.14], RH: [0.3, -0.12, 1.25], RHc: CURL.hold, LH: [0.2, 0.22, 0.9], LHc: CURL.relax, poleR: [-0.3, -1, -0.6] })]], [[[0, 'happy, level, smile']], [], []]);
     NBC.visible = true; NBC.position.copy(LIL.hands.R.palm.position); NBC.quaternion.setFromEuler(new THREE.Euler(Math.sin(k * 18) * 0.5, 0.2, 0)); void J;
     look(V3(0.6, -3.4, 5.2), V3(0.6, -1.4, 0.0), 24); steam(k, DRV_K[0].clone().add(V3(-0.9, 0, 0.2)), [1.2, 0.4], 12, { size: 0.3, rise: 0.6, op: 0.4 }); over(() => sprinkler(k)); }
@@ -631,7 +647,7 @@ function frostFerns(cx, cy, u, seed) { const r = rng(seed); g.save(); g.strokeSt
     for (let i = 1; i < 4; i++) { const px = x + Math.cos(a) * L * i / 4, py = y + Math.sin(a) * L * i / 4; fern(px, py, a + 0.9, L * 0.4, dpt + 1); fern(px, py, a - 0.9, L * 0.4, dpt + 1); } };
   for (let i = 0; i < 9; i++) { const a = -Math.PI * 0.9 + r() * Math.PI * 0.8; fern(cx, cy, a, 260 * u * (0.6 + r() * 0.6), 0); } g.restore(); }
 shot(26.41, 27.36, 'driveway', (k, d) => {
-  const J = K(k, LIE_H, [[0, LIE_UP]], [[[0, 'bliss']], [], []], { bareL: true, mat: ['ice', null, 0.25 + 1.6 * EASE.out(clamp(k / 0.9, 0, 1)), 'tipL'] });
+  const J = K(k, LIE_H, [[0, LIE_UP]], [[[0, 'bliss']], [], []], { bareL: true, mat: ['ice', null, 1.1 + 1.2 * EASE.out(clamp(k / 0.9, 0, 1)), 'tipL'] });   /* continues from where the crane left it */
   const tip = kTip('L'); look(tip.clone().add(V3(0.15, -0.5, 0.55)), tip.clone().add(V3(0.25, 0.05, 0.05)), 34);
   over(() => { const [x, y] = P2(tip); frostFerns(x, y, EASE.out(clamp(k / 0.8, 0, 1)), 7); });
 });
@@ -648,7 +664,8 @@ shot(28.76, 30.27, 'driveway', (k, d) => {
   PROP.puddle.visible = true; PROP.puddle.position.set(J.hip.x + 0.5, J.hip.y, 0.012); PROP.puddle.scale.set(0.6 + 0.9 * m, 0.45 + 0.5 * m, 1);
   steam(k, J.hip.clone().add(V3(0.3, 0, 0.1)), [1.3, 0.5], 18, { size: 0.35, rise: 0.6, op: 0.5 });
   // Lilia sprints in from the lawn pulling her right glove off
-  const run = CK.walkKeys(0.35, 0, 5, { L: 0.85, T: 0.2, base: P0({ lean: 0.25, LH: [0.3, 0.05, 1.05], LHc: CURL.pinch, RH: [0.3, -0.12, 1.0], RHc: CURL.open }), arm: 0 });
+  const run = CK.walkKeys(0.35, 0, 3, { L: 0.8, T: 0.2, base: P0({ lean: 0.25, LH: [0.3, 0.05, 1.05], LHc: CURL.pinch, RH: [0.3, -0.12, 1.0], RHc: CURL.open }), arm: 0 });
+  { const e = run[run.length - 1]; run.push([e[0] + 0.3, P0({ hx: e[1].hx, LF: e[1].LF, RF: e[1].RF, hz: 0.72, lean: 0.35, hp: 0.3, LH: [0.3, 0.05, 1.0], LHc: CURL.pinch, RH: [0.3, -0.12, 0.95], RHc: CURL.open }), 'out']); }   /* she stops at the puddle's edge beside his shoulder and drops to a crouch (no running through him) */
   L(k, [V3(2.9, -0.1, 0), Math.PI + 0.75], run, [[[0, 'normal, raised, o']], [], [[0, 0, 0]]], { bareR: k > 0.9 });
   look(J.hc.clone().add(V3(1.4, -1.3, 0.9)), J.hc.clone().add(V3(0.5, 0, -0.1)), 26);
   over(() => popText(k, { t0: 0.2, dur: 1.2, text: '11:00', at: [W * 0.27, H * 0.24], px: 130, col: '#c8f0ff', ang: -0.08 }));
@@ -746,7 +763,7 @@ shot(41.82, 43.92, 'garage', (k, d) => {
   L(k, [V3(0.8, 5.07, 0), Math.PI - 0.25], [[0, P0({ lean: 0.18, hp: 0.25, RHc: CURL.hold })]], [[[0, 'normal, level, dash']], [], [[0, 0, -0.5]]], { bareR: true, ht: { R: () => [KC.o.glR.position.clone().add(V3(0.01, 0.0, 0.04)), 1] } });   /* her hand lies over his (not inside it) */
   const marks = [MARK.freckle.position, KC.o.nl0L.position, MARK.knuckle.position, J.elL];
   const c = HOLD_AT.clone().lerp(i === 3 ? J.hc : marks[i], 0.25 * clamp(kk / 0.5, 0, 1));
-  const HP = KC.o.glR.position.clone(); look(HP.clone().add(V3(0.32, -0.62, 0.5)), HP.clone().add(V3(0.02, 0.02, 0.06)), 32);   /* side-on, perpendicular to the line between them: two arms meeting in a clasp */   /* tight on the real clasp */
+  const HP = KC.o.glR.position.clone(); look(HP.clone().add(V3(0.05, 0.55, 0.5)), HP.clone().add(V3(0.0, 0.0, 0.03)), 30);   /* from over the bench: his sleeve, her sleeve, the clasp, his material hand flooding back to black */   /* low and to the side: his purple sleeve in from the left, her yellow sleeve from the right, the clasp in the middle */   /* side-on, perpendicular to the line between them: two arms meeting in a clasp */   /* tight on the real clasp */
   CLASPL.position.copy(HOLD_AT.clone().add(V3(0.15, -0.25, 0.25))); CLASPL.visible = true; POST.push(() => { CLASPL.visible = false; });
   over(() => FXC.touchCount(kk, { t0: 0, at: HP, r: 120, color: 'yellow', ticks: [0.07, 0.17, 0.27], pace: 'snap', tint: '#fff2b8' }));
   // ghost of the previous material on the frame edge (time-lapse look)
@@ -760,10 +777,14 @@ shot(43.92, 44.55, 'garage', (k, d) => {
 });
 const NAILPOSE = sitFace({ LH: [0.4, 0.1, hz2(1.18)], RH: [0.36, -0.2, hz2(0.97)], cL: 0.35, ixL: 1, prL: 2.4, hp: 0.2 });
 shot(44.55, 45.6, 'garage', (k, d) => {
-  K(k, KSEAT, [[0, NAILPOSE]], [[[0, 'sadK']], [], []], { bareL: true }); const n = KC.o.nl0L, nz = V3(0, 0, 1).applyQuaternion(n.quaternion);
-  look(n.position.clone().addScaledVector(nz, 0.2).add(V3(0.03, 0, 0.03)), n.position, 50 + 6 * k);
-  over(() => { const [x, y] = P2(n.position); g.save(); g.globalCompositeOperation = 'lighter'; softDot(x, y, 90, 'rgba(255,210,140,A)', 0.55); g.strokeStyle = 'rgba(255,240,190,0.95)'; g.lineWidth = 4; g.beginPath();
-    for (let i = 0; i <= 12; i++) { const u = i / 12; g.lineTo(x - 30 + u * 60, y + 6 * Math.sin(u * Math.PI * 4)); } g.stroke(); g.restore(); });
+  K(k, KSEAT, [[0, NAILPOSE]], [[[0, 'sadK']], [], []], { bareL: true }); const n = KC.o.nl0L, nz = V3(0, 0, 1).applyQuaternion(n.quaternion), fx = V3(1, 0, 0).applyQuaternion(n.quaternion);
+  look(n.position.clone().addScaledVector(nz, 0.32).addScaledVector(fx, -0.06).add(V3(0, 0, 0.04)), n.position.clone().addScaledVector(fx, -0.03), 40 + 4 * k);   /* the whole index finger, nail up, the bulb glow behind */
+  KNL.visible = true; KNL.position.copy(n.position).addScaledVector(nz, 0.15).add(V3(0, 0, 0.12)); POST.push(() => { KNL.visible = false; });
+  pre(() => { const [x, y] = P2(n.position.clone().addScaledVector(nz, -0.3)); g.save(); g.globalCompositeOperation = 'lighter'; softDot(x, y, 320, 'rgba(255,200,120,A)', 0.5); g.restore(); });   /* the bulb's glow behind the finger */
+  over(() => { const [x, y] = P2(n.position), [xa, ya] = P2(n.position.clone().addScaledVector(fx, 0.011)), r = Math.max(26, Math.hypot(xa - x, ya - y)), an = Math.atan2(ya - y, xa - x);
+    g.save(); g.translate(x, y); g.rotate(an); g.globalCompositeOperation = 'lighter'; softDot(0, 0, r * 2.2, 'rgba(255,210,140,A)', 0.5); g.globalCompositeOperation = 'source-over';
+    g.strokeStyle = 'rgba(230,250,255,0.95)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-r, -r * 0.62); g.lineTo(r * 0.55, -r * 0.62); g.quadraticCurveTo(r * 1.05, 0, r * 0.55, r * 0.62); g.lineTo(-r, r * 0.62); g.stroke();   /* the nail's edge: a rounded plate */
+    g.strokeStyle = 'rgba(255,236,170,1)'; g.shadowColor = '#ffb040'; g.shadowBlur = 12; g.lineWidth = 4; g.beginPath(); for (let i = 0; i <= 16; i++) { const u = i / 16; g.lineTo(-r * 0.7 + u * r * 1.3, r * 0.22 * Math.sin(u * Math.PI * 5)); } g.stroke(); g.restore(); });   /* the filament seen through it */
 });
 const KNL = new THREE.PointLight(0xfff0d8, 2.5, 0.6, 2); KNL.visible = false; scene.add(KNL);   // key light on the rubber knuckle (s026c)
 shot(45.6, 47.5, 'garage', (k, d) => {
@@ -807,12 +828,12 @@ shot(50.38, 52.1, 'garage', (k, d) => {
 });
 shot(52.1, 54.3, 'garage', (k, d) => {
   BOOK2.visible = true; BOOK2.position.set(-0.2, 5.42, BENCH_Z + 0.006); BOOK2.rotation.set(0, 0, 0.0); BOOK2.updateMatrixWorld(true);
-  const n147 = BOOK2.localToWorld(V3(0.078 - 0.075 + (14 + 250 + 30) / 512 * 0.15, 0.1025 - (26 + 14 * 15.4) / 700 * 0.205, 0.004));
+  const n147 = BOOK2.localToWorld(V3(0.078 - 0.075 + (14 + 250 + 30) / 512 * 0.15 - 0.0065, 0.1025 - (26 + 14 * 15.4) / 700 * 0.205 - 0.003, 0.004));   /* measured on the frame: the '147.' entry */
   const u = EASE.io(clamp(k / 1.2, 0, 1)); look(V3(-0.2, 5.1, 1.32), V3(-0.2, lerp(5.52, 5.4, u), BENCH_Z), 30);
   const circ = clamp((k - 1.25) / 0.6, 0, 1); const tip = n147.clone().add(V3(0.028 * Math.cos(circ * 6.6), 0.012 * Math.sin(circ * 6.6), 0.003));
-  L(k, [V3(-0.5, 4.95, 0), Math.PI / 2 - 0.15], [[0, P0({ lean: 0.3, hp: 0.4, hz: 0.76, RHc: CURL.pinch, LH: [0.3, 0.25, 0.97], LHc: CURL.open, LHr: 1.5 })]], [[[0, 'normal, level, dash']], [], []], { ht: { R: () => [tip.clone().add(V3(0.02, -0.12, 0.1)), k > 1.0 ? 1 : 0] } });
+  L(k, [V3(0.32, 5.62, 0), Math.PI + 0.25], [[0, P0({ lean: 0.3, hp: 0.4, hz: 0.76, RHc: CURL.pinch, LH: [0.3, 0.25, 0.97], LHc: CURL.open, LHr: 1.5 })]], [[[0, 'normal, level, dash']], [], []], { ht: { R: () => [tip.clone().add(V3(0.11, 0.03, 0.09)), k > 1.0 ? 1 : 0] } });   /* she stands at the right of the bench: her arm comes in from the right edge, the list stays clear */
   if (k > 1.0) { PENCIL.visible = true; const f = LIL.hands.R.palm.position.clone(), pd = f.clone().sub(tip).normalize(); PENCIL.position.copy(tip.clone().addScaledVector(pd, 0.07)); PENCIL.quaternion.setFromUnitVectors(V3(1, 0, 0), pd.clone().multiplyScalar(-1)); }
-  over(() => { const [x, y] = P2(n147); if (circ > 0) { g.save(); g.strokeStyle = 'rgba(160,40,180,0.9)'; g.lineWidth = 5; g.beginPath(); g.ellipse(x + 10, y - 4, 92, 30, -0.05, 0, circ * 6.6); g.stroke(); g.restore(); }
+  over(() => { const [x, y] = P2(n147); if (circ > 0) { g.save(); g.strokeStyle = 'rgba(160,40,180,0.9)'; g.lineWidth = 5; g.beginPath(); g.ellipse(x + 4, y - 2, 56, 22, -0.05, 0, circ * 6.6); g.stroke(); g.restore(); }
     FXC.odometer(k, { t0: 0.25, value: 147, at: [x + 150, y - 140], anchor: [x + 60, y - 10], size: 120, dur: 1.2, hold: 1.0 }); });
 });
 // orbit: Kirito stands under the swinging bulb, sleeves pushed up, gloves off; a small ring pings on each mark in turn
