@@ -27,7 +27,8 @@ function toon(base, shade, o = {}) {
     sh.fragmentShader = 'uniform vec3 uBase, uShade, uMid, uRim; uniform float uHasMid, uRimAmt, uStep;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', `
       float lum0 = max(dot(diffuseColor.rgb, vec3(0.3333)), 0.04);
       float lf = dot(outgoingLight, vec3(0.3333)) * 3.14159 / lum0;
-      vec3 cc = lf > uStep ? uBase : ((uHasMid > 0.5 && lf > uStep * 0.4) ? uMid : uShade);
+      float aa = fwidth(lf) * 1.5, kB = smoothstep(uStep - aa, uStep + aa, lf), kM = smoothstep(uStep * 0.4 - aa, uStep * 0.4 + aa, lf);   // 1-2 px anti-aliased cel steps (bx-fx request 5)
+      vec3 cc = mix(uHasMid > 0.5 ? mix(uShade, uMid, kM) : uShade, uBase, kB);
       cc *= diffuseColor.rgb;
       float fr = 1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition)));
       cc = mix(cc, uRim, step(0.62, fr) * step(uStep * 0.8, lf) * uRimAmt);
