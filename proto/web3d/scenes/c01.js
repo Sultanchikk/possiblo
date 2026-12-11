@@ -212,10 +212,10 @@ shot(2.1, 4.5, 's002a', (k, t) => {
 shot(4.5, 6.41, 's003', (k, t) => {
   setLook('town'); show('town', 'giant');
   const gt = S2.fl + 0.9 + k * 0.4, J = poseG(gt, S2.gh); giantDrips(t, J);
-  const u = EASE.io(clamp(k / 1.55, 0, 1)), f = ap(J.Mh, 1, 0, 0), hc = J.hc;
+  const u = EASE.io(clamp(k / 1.05, 0, 1)), f = ap(J.Mh, 1, 0, 0), hc = J.hc;
   const p0 = J.knR.clone().add(V3(7.5, -16, -3.5)), p1 = hc.clone().addScaledVector(f, 13).add(ap(J.Mh, 0, 1.0, -0.4));
   const t0 = J.knR.clone().add(V3(0, 0, 1.5)), t1 = hc.clone().add(ap(J.Mh, 0, 0, 1.25));
-  look(p0.clone().lerp(p1, u), t0.clone().lerp(t1, EASE.io(clamp(k / 1.3, 0, 1))), lerp(26, 52, u));
+  look(p0.clone().lerp(p1, u), t0.clone().lerp(t1, EASE.io(clamp(k / 0.9, 0, 1))), lerp(26, 52, u));
   TOWN.live(t); out3d(); steamAt(t, hc.clone().add(ap(J.Mh, 2.5, 0, 2.2)), 18, 3.5, 5, 0.22 * u, 6); TOWN.rain2d(Math.floor(t * 30)); TOWN.grade(3); rainFG(t, 50, 0.3);
 });
 // ---- c01_s004 (6.41-10.95) town square, flashback: match cut on the eyes, pull back to Vey (3 m concrete) by the fountain, people keep their distance, pigeons lift; push back in
@@ -288,7 +288,7 @@ shot(20.15, 22.15, 's009', (k, t) => {
   setLook('town'); show('town', 'K', 'giant');
   poseK(t, KH, KREV); poseG(10.5 + k * 0.3, gHome(10.5, 120, -4));
   const sp = KC.marks.parts.shoulder.position, J = rig('K', t), out = ap(J.Mc, -0.1, 1, 0.5).normalize();
-  look(sp.clone().add(ap(J.Mc, 0.75, 0.45, 0.02)).add(V3(0, 0, k * 0.015)), sp.clone().add(ap(J.Mc, 0.0, -0.05, -0.12)), 36, 0.0);
+  look(sp.clone().add(ap(J.Mc, 0.75 + 0.25 * k, 0.45 + 0.25 * k, 0.02)).add(V3(0, 0, k * 0.015)), sp.clone().add(ap(J.Mc, 0.0, -0.05, -0.12)), 36, 0.0);   // eases back so the rising arm never crosses the lens
   TOWN.live(t); out3d();
   // drops land on the steel and flash to steam; a few bounce off as beads
   const r = rng(Math.floor(t * 12)); g.save(); g.globalCompositeOperation = 'screen'; const [sx, sy] = FX.project(sp);
@@ -348,7 +348,7 @@ shot(30.8, 31.7, 's015', (k, t) => {
   setLook('town'); show('town', 'K', 'giant');
   poseK(t, KH, KREV); const J = poseG(12.5 + k * 0.2, gHome(12.5, 64, -2)); giantDrips(t, J);
   const hp = KC.o.glR.position.clone(), Jk = rig('K', t);
-  look(hp.clone().add(ap(Jk.Y, 0.12, -0.5, 0.02)), hp.clone().add(ap(Jk.Y, 0.14, 0.4, 0.05)), 40);
+  look(hp.clone().add(ap(Jk.Y, 0.36, -0.42, 0.08)), hp.clone().add(ap(Jk.Y, 0.0, 0.04, 0.0)), 42);   // 3/4 on the knuckles, the street (bokeh) behind
   FX.split(GRP.K.concat(KC.marks.all), () => FX.bokehBG(t, { thr: 120, blur: 26, dark: 0.9 }));
   // rain streams off the knuckles
   const [x, y] = FX.project(hp.clone().add(V3(0, 0, -0.04))); g.save(); g.strokeStyle = 'rgba(230,230,255,.55)'; g.lineWidth = 3; for (let i = 0; i < 5; i++) { const ph = (t * 3 + i * 0.21) % 1; g.beginPath(); g.moveTo(x - 60 + i * 30, y + 20 + ph * 200); g.lineTo(x - 60 + i * 30, y + 40 + ph * 200); g.stroke(); } g.restore();
@@ -387,9 +387,9 @@ for (const [i, M2] of MONT.entries()) shot(M2.t0, M2.t1, 's016' + 'abc'[i], (k, 
 const WALK = CK.walkKeys(34.0, 0, 18, { L: 0.62, T: 0.6, sw: 0.1, base: PK(KS, { hp: 0.06 }) });
 shot(34.32, 36.79, 's017a', (k, t) => {
   setLook('town'); show('town', 'K', 'giant');
-  const home = [V3(1.0, 14.5, zr(14.5)), YAWK + 0.05]; poseK(t, home, WALK); const J = poseG(15 + k * 0.6, gHome(15, 80, -1)); giantDrips(t, J);
-  const Jk = rig('K', t), hip = Jk.hip;
-  look(V3(hip.x + 0.35, hip.y - 2.4, zr(hip.y - 2.4) + 0.3), V3(hip.x - 0.1, hip.y + 8, zr(hip.y + 8) + 3.2), 22, 0.0);
+  const home = [V3(1.0, 14.5, zr(14.5)), YAWK + 0.05]; poseK(t, home, WALK); const J = poseG(15 + k * 0.6, gHome(15, 68, -1)); giantDrips(t, J);
+  const Jk = rig('K', t), hip = Jk.hip;   // long lens from far behind: the giant towers over him (lens compression)
+  look(V3(hip.x + 0.5, hip.y - 9 + k * 0.6, zr(hip.y - 9) + 0.9), V3(hip.x - 0.1, hip.y + 30, zr(hip.y + 30) + 9.5), 40, 0.0);
   TOWN.live(t); out3d(); steamAt(t, V3(0.5, hip.y + 4, zr(hip.y + 4)), 22, 6, 2.2, 0.18, 14); TOWN.rain2d(Math.floor(t * 30)); TOWN.grade(20); rainFG(t, 40, 0.26);
 });
 // ---- c01_s018 (36.79-40.35) the giant's small human eyes, lonely; rain evaporating off the brow; low angle from the road
@@ -412,7 +412,7 @@ shot(40.35, 43.96, 's019', (k, t) => {
 });
 // ---- c01_s020 (43.96-45.5) reverse: Kirito walks toward us, lit by the lava ahead of him; Lilia small and far behind on the road, the only warm colour
 const WALK3 = CK.walkKeys(43.5, 0, 8, { L: 0.5, T: 0.7, sw: 0.1, base: PK(KS, { hp: 0.04 }) });
-const LIL_FAR = [V3(-0.4, 4.0, zr(4)), YAWK];
+const LIL_FAR = [V3(-0.4, 10.0, zr(10)), YAWK];
 const lilMouth = [[0, 0.32], [0.48, 0.72], [1.01, 1.12], [1.68, 1.92], [2.55, 2.62], [2.69, 2.76], [2.97, 3.04]].map(([a, b]) => [43.96 + a, 43.96 + b]);
 function lilFace(t) { const open = lilMouth.some(([a, b]) => t >= a - 0.03 && t <= b + 0.03); return open ? 'normal, sad, shout' : 'normal, sad, o'; }
 shot(43.96, 45.5, 's020a', (k, t) => {
@@ -427,10 +427,10 @@ shot(43.96, 45.5, 's020a', (k, t) => {
 shot(45.5, 47.71, 's020b', (k, t) => {
   setLook('town'); show('town', 'lilia');
   const cup = t < 46.35; LIL.home = LIL_FAR;
-  LIL.keys = [[0, P0({ LH: [0.2, 0.12, 1.36], RH: [0.2, -0.12, 1.36], hp: 0.08, lean: 0.06 })], [47.0, P0({ LH: [0.2, 0.12, 1.36], RH: [0.2, -0.12, 1.36], hp: 0.08, lean: 0.06 })], [47.35, P0({ LH: [0.12, 0.2, 0.8], RH: [0.12, -0.2, 0.8], LHc: CURL.fist, RHc: CURL.fist, hp: 0.12, lean: 0.12, hx: 0.06 }), 'out']];
+  LIL.keys = [[0, P0({ LH: [0.3, 0.13, 1.36], RH: [0.3, -0.13, 1.36], hp: 0.08, lean: 0.06 })], [47.0, P0({ LH: [0.3, 0.13, 1.36], RH: [0.3, -0.13, 1.36], hp: 0.08, lean: 0.06 })], [47.35, P0({ LH: [0.12, 0.2, 0.8], RH: [0.12, -0.2, 0.8], LHc: CURL.fist, RHc: CURL.fist, hp: 0.12, lean: 0.12, hx: 0.06 }), 'out']];
   LIL.face = [[[0, lilFace(t)]], [46.1], [[45.5, 0.1, 0.25]]]; LIL._c.clear(); CK.pose(LIL, t); void cup;
   const J = CK.rigC(LIL, t), f = ap(J.Y, 1, 0, 0);
-  look(J.hc.clone().addScaledVector(f, 2.6).add(ap(J.Y, 0, 0.55, -0.25)), J.hc.clone().add(V3(0, 0, -0.25)), 42);
+  look(J.hc.clone().addScaledVector(f, 2.4).add(ap(J.Y, 0, 1.7, 0.05)), J.hc.clone().add(ap(J.Y, 0, 0.35, -0.22)), 42);   // from the side, so the houses (not the end of the road) fill the background
   TOWN.live(t); out3d(); TOWN.rain2d(Math.floor(t * 30)); TOWN.grade(24); rainFG(t, 50, 0.3, '220,225,255');
 });
 // ---- c01_s021 (47.71-49.11) camera on the asphalt: Kirito steps forward as the giant's burning foot comes down over him; impact frame, then FREEZE
