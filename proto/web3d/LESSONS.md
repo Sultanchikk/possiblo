@@ -163,6 +163,11 @@ Every session adds what it learned here, so the next session starts smarter. New
 - **The forge exterior has no real volcano.** It is a painted band at r = 150. For "tilt up to the peak", cut to the town set.
 - **The tongs are longer than Bram's reach to the anvil.** With a level grip the handles go through his chest. `BR.gripDir = { L: () => dir }` brings them in from his side.
 - **Accumulated ghosts are 1/n opaque each.** Use 3 passes, not 4, when they must read.
+- (c04 s016, s015) Two black heads one behind the other merge into a two-headed blob; a helper standing between the lens and the hero hides the beat. → Place the second figure BESIDE the hero along the camera's right vector (not along its view line), 3/4 to the lens, and reach from there.
+- (c04 s007) A grindstone filmed along its axle is a flat blob, a blade seen edge-on is a skewer. → Film a wheel face-on to its disc, lay props so their wide side faces the lens, scale small props up for inserts, and put the hand in frame ON the handle (aim the wrist behind and below the grip point).
+- (c04 s019, s008) An object that "breaks" or "pops flat" must show it as geometry or a clear drawn state: two pieces with a gap, a crumpled bowl with lit rim and creases. A hairline or a dark disc reads as nothing (or as a wheel).
+- (c04 s028) A small prop that is the punchline gets lost in wall clutter → a hard light slit on it, the rest darkened, and ~25 % frame height. In `look()` the 3rd argument behaves like focal length: larger = tighter.
+
 ## Chunks c10–c12 (ch-e, 2026-12-11)
 - **Set bleed via include-time adopt:** a set file that adds its root to the scene when it is *included* makes every "grab what the build added" diff empty → the school/square showed in every street/river shot of c11/c12 (two critic rounds blamed "wrong set" before the cause was found) → register the set root explicitly (`SCHOOL_ROOT`, `SQUARE_SET.root`), and check one still per set after any set-file change.
 - **Hands are hip-relative, feet home-relative:** `RH: [RAM.x - 0.5, …]` put the ram hands 11 m ahead → a "two-arm push" instead of a shoulder ram for three rounds (c10 s007) → never put a travel distance into LH/RH.
@@ -220,3 +225,16 @@ Every session adds what it learned here, so the next session starts smarter. New
 - (c07 s011–s013) A grip reads only if the gripping hand is ON TOP of the held limb, in light, with its own arm visibly leading to it: a hand under the limb disappears, a hand on top whose arm is hidden reads as a loose claw. → Fit the grip target above the limb surface, add a small warm key on the knuckles, and choose a camera height that shows the gripping arm rising to the hand.
 - Fresh critics always find new things; a chunk converges when blockers stop REPEATING across rounds (lead rule) — fix repeats and clear contact/story failures first, log one-offs as MINOR.
 - mix_chunk.py in a fresh cloud box needs `pip install pyloudnorm soundfile`.
+- ch-e: drive count ticks from the spoken words (timing.json) and frame the ring's anchor in the shot where the word falls; moving a tick to dodge a cut desyncs it from the voice.
+- ch-e: segPlace sets position/rotation only; scaling a limb after the pose multiplies every frame → keep the base scale in userData and re-apply from it.
+- Two bodies in a punch, camera "side-on to the forearm" still put one body in front of the contact (c08 s002d, three rounds) → for any contact between two characters, frame the true profile: camera perpendicular to the line hip A → hip B, at the contact height.
+- A spotlight target moved but the lit patch stayed put (c09 s004): the patch was the door opening's shadow, not the cone → when a moon/door beam must land on a word, add a small dedicated spot for it (CHALKSPOT) instead of steering the occluded key.
+- A "memory" beat staged in one fixed camera lost both halves (exit and stroke off-screen) → split it: a wide cut for the exit, a cut-in on the hand at the contact; IK the hand (CK.fit) to the exact texel of the new mark.
+- Same-colour props on the same-colour anvil vanish (c09 bars) → props that carry the story get a value/temperature that contrasts with what they lie on (hot glow vs cold dark), and nothing that matters leaves frame before the cut.
+- A line names a place ("one bridge") that the set does not have → build the cheapest real object (river ribbon + deck box) in the scene file and frame it in the bottom third under the chalk circle.
+
+## ch-e (c11/c12, round 13)
+- **A raised hand behind a wall is no hand.** s023's "water on the red-hot arm" put the arm at chest height behind a parapet. Before you frame an action, check that the acting limb is above every foreground edge from the camera.
+- **Stone faces: ink goes dark.** White face strokes (brows, lids, mouth) on a stone or grey face read as stickers or second brows. Swap face material index 0 to a near-black groove colour while the face is stone (`VB.FACE_STONE`), and keep the rim on stone matte. A bright fresnel rim reads as a glass helmet.
+- **The arm makes the contact, not the head.** For a palm on someone's cheek, stand far enough away that the arm is nearly straight and lean the torso back slightly. If the heads overlap, the hand reads as a stub coming out of a face.
+- **Two black hands need a colour split.** When one hand covers another and both are black, give the covering hand the material of its arm (stone grey), or nobody can tell whose hand is on top.

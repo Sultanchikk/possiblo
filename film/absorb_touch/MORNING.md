@@ -2,23 +2,23 @@
 
 Status per chunk (updated by the lead through the night):
 
-| Chunk | Session | State (07:40) | Motion QA | Critic (BLOCKER = visible at normal speed) | Video |
+| Chunk | Session | State (09:05) | Motion QA | Critic (BLOCKER = visible at normal speed) | Video |
 |---|---|---|---|---|---|
 | c01 | ch-B | round-4 list in progress (crater, roofs, memory, giant feet) | clean | 11 blockers | not yet |
 | c02 | ch-B | next: priest flick, father heave, cup, hand inserts | clean | 14 blockers | old preview only |
-| c03 | ch-B | dark garage after the yank, kids, radiator fixed; BOING, notebook next | clean | 17 blockers, several closed | not yet |
-| c04 | ch-B | most blockers closed (hammer hand, glowing bar, split blade, finger press) | clean | 8 blockers, ~6 closed | not yet |
-| c05 | ch-C | round 12: steel sinking, hammer on bare forearm, knock all read | clean | 1 blocker (fixed), round 13 running | not yet |
-| c06 | ch-C | take, fountain shrink, flashback, palm on the lip fixed | clean | 3 → 2 blockers (s022 insert, s024 doorway) | not yet |
-| c07 | ch-D | all blockers closed but the hammer-reach beat (decision: Bram catches the forearm) | clean | 1 blocker (rounds 8–11) | not yet |
-| c08 | ch-D | dawn fixed; working blockers | clean | not at reference | not yet |
-| c09 | ch-D | iron hand, tap insert | clean | not at reference | not yet |
-| c10 | ch-E | steel "fishbowl" head fixed (lead), ram restaged | clean | round 8: 6 blockers | old preview only |
-| c11 | ch-E | crack payoff, dented bin | clean | 10 blockers | not yet |
-| c12 | ch-E | joined hands fixed | clean | 10 blockers | not yet |
+| c03 | ch-B | round-5 repeats fixed (radiator, bark/moss, rip) | clean | round 6 running | not yet |
+| c04 | ch-B | **AT REFERENCE** | clean | 0 blockers (round 10) | **sent to you (78.6 s)** |
+| c05 | ch-C | **AT REFERENCE** | clean | 0 blockers (round 15) | **sent to you (67.7 s)** |
+| c06 | ch-C | s016 palm, near-miss hands | clean | round 15: 2 blockers | not yet |
+| c07 | ch-D | **AT REFERENCE** (forearm catch) | clean | 0 repeat blockers | **sent to you (49.9 s, −14 LUFS)** |
+| c08 | ch-D | round-13 repeats fixed | clean | round 14 running | not yet |
+| c09 | ch-D | round-13 repeats fixed (moon count, bridge, giant) | **2 OVERREACH (8.75, 24.0)** | round 14 running | not yet |
+| c10 | ch-E | **AT REFERENCE** | clean | 0 repeat blockers | **sent to you (43.2 s)** |
+| c11 | ch-E | cold water, roof step, bank punch | clean | ~6 blockers | not yet |
+| c12 | ch-E | open palm, count pulses, Vey face | clean | 7 → fixing repeats | not yet |
 | c13 | ch-D after c09 | rework done earlier | clean | round 2: not at reference | not yet |
 
-All 13 chunks load and render stills with no page errors and no shader errors (lead check, 07:40). Closest to reference: c07 (one beat left), then c05, c06, c04.
+All 13 chunks load and render stills with no page errors and no shader errors (lead check, 09:05). At reference and sent to you: c04, c05, c07, c10. Next: c03, c06, c12, c08.
 Rule (you, 03:42): a chunk gets its 30 fps video only once a fresh critic finds no weak spots and the motion QA is clean.
 
 ## Needs you first thing
