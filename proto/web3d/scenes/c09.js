@@ -171,13 +171,21 @@ shot('s002', 0, (t, k) => {
 shot('s002', 2.6, (t, k) => {
   useSet('forge', 'moon'); hideAll(); kPose(t); lilia(t, false); FORGE_LIVE.doorG.rotation.z = 1.4;
   const J = rig('K', story(t)); const u = EASE.io(k / 2.49);
-  const hh = SNAP.localToWorld(V3(0, 0.3, 0)); look(J.hc.clone().add(ap(J.Y, 0.45, -0.95, -0.02)), hh.clone().lerp(J.hc, 0.45).add(V3(0, 0, -0.06)), 28 + 6 * u);
+  const hh = SNAP.localToWorld(V3(0, 0.3, 0)), hw = SNAP.localToWorld(V3(0, 0.13, 0)), ins = k > 1.0 && k < 1.7;   /* 1.0-1.7: insert on the polished face of the head: the reflection */
+  if (ins) look(hw.clone().add(ap(J.Y, 0.08, -0.3, 0.05)), hw, 44); else look(J.hc.clone().add(ap(J.Y, 0.45, -0.95, -0.02)), hh.clone().lerp(J.hc, 0.45).add(V3(0, 0, -0.06)), 28 + 6 * u);
   forgeLive(t); FORGE_LIVE.hammer.visible = false; FORGE_LIVE.front.visible = true;
   // the ghost: Kirito as black meteorite iron standing on the floor; the boards splinter in a slow ring around him (two passes, the second at 35 %)
-  const g0 = ss((k - 0.6) / 0.6) * 0.4;
+  const g0 = ss((k - 0.6) / 0.6) * 0.62;
   chdGhosts(2, i => { if (i === 0) { kArmOnly(true); SPREAD.uRadius.value = 0; return; } kArmOnly(false); setMat('meteor', null); SPREAD.uOrigin.value.copy(J.hip); SPREAD.uRadius.value = 3; SPREAD.uSeam.value = 0; faceMaterial(KC, 1, 'meteor'); }, [1, g0 + 0.0001]);
   kArmOnly(true); SPREAD.uRadius.value = 0; faceMaterial(KC, 0, null);
   forgeGrade(3);
+  { const rf = ss((k - 0.45) / 0.4); if (rf > 0) { const [fx, fy] = chdXY(hw), sc = 1; g.save(); g.globalAlpha = rf; g.translate(fx, fy); g.scale(ins ? 3.4 : 0.8, ins ? 3.4 : 0.8);   /* the reflection card: in the polished striking face, Kirito stands as black meteorite iron */
+      g.beginPath(); g.ellipse(0, 0, 46 * sc, 40 * sc, 0, 0, Math.PI * 2); g.clip(); const bg = g.createLinearGradient(-46, -40, 46, 40); bg.addColorStop(0, 'rgba(70,80,96,.85)'); bg.addColorStop(1, 'rgba(18,20,28,.9)'); g.fillStyle = bg; g.fillRect(-50, -45, 100, 90);
+      g.fillStyle = '#0c0d12'; g.beginPath(); g.arc(0, -14, 15, 0, Math.PI * 2); g.fill(); g.beginPath(); g.moveTo(-8, 0); g.lineTo(8, 0); g.lineTo(7, 20); g.lineTo(-7, 20); g.closePath(); g.fill();   /* Kirito's shape: the big round head, a small body, arms out */
+      g.lineCap = 'round'; g.strokeStyle = '#0c0d12'; g.lineWidth = 3.5; g.beginPath(); g.moveTo(-7, 4); g.lineTo(-17, 16); g.moveTo(7, 4); g.lineTo(17, 14); g.moveTo(-4, 20); g.lineTo(-6, 34); g.moveTo(4, 20); g.lineTo(6, 34); g.stroke();
+      g.strokeStyle = 'rgba(200,215,240,.8)'; g.lineWidth = 2; g.beginPath(); g.arc(0, -14, 15, -2.5, -1.0); g.stroke();   /* a cold metal sheen */
+      const sw = ((k * 0.7) % 1) * 140 - 70; const sg = g.createLinearGradient(sw - 20, -40, sw + 20, 40); sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(0.5, 'rgba(230,240,255,.35)'); sg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = sg; g.fillRect(-50, -45, 100, 90);
+      g.restore(); } }
   if (k > 1.0) { const [x, y] = chdXY(K_ANV.clone()); const rr = (k - 1.0) * 260, r = rng(3); g.save(); g.globalAlpha = g0 * 1.6; g.strokeStyle = '#e8eef8'; g.lineWidth = 3; for (let i = 0; i < 18; i++) { const a = r() * 6.28; g.beginPath(); g.moveTo(x + Math.cos(a) * rr * 0.4, y + Math.sin(a) * rr * 0.15); g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr * 0.35); g.stroke(); } g.restore(); }
 });
 // s004: the swinging door sweeps the moonbeam across the dark wall; the tally appears, "TOUCHES: 214"; "SOFT." stays in shadow; chalk dust slides off the ledge
@@ -334,7 +342,7 @@ shot('s014', 0, (t, k) => {
 // s015: outside the broken door, crane up from the two of them to the peak behind the roofs: it flares red; the street flushes from blue to deep red; first drops
 shot('s015', 0, (t, k) => {
   if (k >= 0.8) {   // the tilt ends on the mountain: cut to the town side, the peak flares red over the roofs
-    useSet('town', 'lava'); hideAll(); const u = EASE.out(clamp((k - 0.8) / 0.7, 0, 1));
+    useSet('town', 'lava'); hideAll(); noLavaYet(); const u = EASE.out(clamp((k - 0.8) / 0.7, 0, 1));
     look(V3(1.2, -8, townZ(-8) + 2.5 + 2 * u), V3(0, 300, lerp(140, 230, u)), 24 - 3 * u); townOut(t, 16);
     const c = chdXY(TOWN_VOLC.peak.clone().add(V3(0, 0, 6))), f = 0.5 + 0.5 * Math.sin(Math.min(1, (k - 0.8) / 0.25) * Math.PI / 2);
     g.save(); g.globalCompositeOperation = 'lighter'; const gr = g.createRadialGradient(c[0], c[1], 0, c[0], c[1], 260); gr.addColorStop(0, `rgba(255,120,50,${0.75 * f})`); gr.addColorStop(1, 'rgba(255,60,20,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore();
