@@ -153,7 +153,7 @@ KDEF.s001 = { home: [KT, Math.PI / 2], ground: true, pose: tl => add(GRIP, { LH:
 KDEF.s002 = { home: [KT, Math.PI / 2], ground: true, pose: tl => add(STANDK, { LH: [0.12, 0.27, 0.86] }) };
 KDEF.s003 = KDEF.s002; KDEF.s004a = { home: [KT, Math.PI / 2], ground: true, pose: tl => add(LOOKUP, { LH: [0.12, 0.27, 0.86] }) }; KDEF.s004b = KDEF.s004a; KDEF.s004c = KDEF.s004a;
 // out of the foot: hand first (5.6), then the shoulder, then he walks out (south)
-KDEF.s004d = { home: [V3(KT.x, KT.y - 2.15, KT.z), -Math.PI / 2], ground: true, abs: true, pose: t => { const w = kWalk(Math.max(0, t - 5.75), { v: 0.95, Tc: 1.15 }); return add(w, { LH: [0.55, 0.42, 1.05], cL: 0.0, lean: 0.22, hp: 0.05, twist: 0.25 }); } };
+KDEF.s004d = { home: [V3(KT.x, KT.y - 2.75, KT.z), -Math.PI / 2], ground: true, abs: true, pose: t => { const w = kWalk(Math.max(0, t - 5.75), { v: 0.95, Tc: 1.15 }); return add(w, { LH: [0.55, 0.42, 1.05], cL: 0.0, lean: 0.22, hp: 0.05, twist: 0.25 }); } };
 KDEF.s004e = { home: KDEF.s004d.home, ground: true, abs: true, pose: t => { const w = kWalk(Math.max(0, t - 5.75), { v: 0.95, Tc: 1.15 }); return add(w, { lean: 0.12, hp: 0.06 }); } };
 const KOD = [KO, -Math.PI / 2 + 0.35];
 KDEF.s005 = { home: KOD, ground: true, pose: tl => add(STANDK, { LH: [0.3, 0.3, 1.0], cL: 0.3, prL: -0.6, hp: 0.3, hyw: 0.15 }) };
@@ -342,7 +342,7 @@ SHOT.s020 = (t, tl) => { MUD.visible = true; { const Jm = rig("K", story(t)); MU
 // ---- s021: flash: steel leaned on him (chunk 10); then back: he stares from the far bank
 SHOT.s021a = (t, tl) => { kUse('s021a'); GIANT_ON = true; GIANT.home = [V3(0, 37, townZ(37) - 0.4), -Math.PI / 2]; GIANT.keys = [[0, PK(gBase, { LF: [0.303, 0.14], RF: [-0.303, -0.14] })]]; TOFF = () => ss((t - 43.1) / 0.6);
   const J = kJ(t); HEATU.uO.value.copy(J.shL); HEATU.uR.value = 2; HEATU.uK.value = 0.8; KM = { name: 'steel', prev: null, r: 9, seam: 0, org: 'palmL' };
-  return { cam: [J.hip.clone().add(V3(2.6, -1.8, 0.6)), J.hip.clone().add(V3(0, 0.6, 0.6)), 28], heat: 1, over: [t2 => flashLook(t2, 42.93)] }; };
+  return { cam: [J.hip.clone().add(V3(-2.3, -0.9, 0.75)), KC.o.glL.position.clone().lerp(J.shL, 0.5), 28], noClear: true, heat: 1, over: [t2 => flashLook(t2, 42.93)] }; };   /* his left side: the steel arm bends in profile against the shin */
 SHOT.s021b = (t, tl) => { kUse('s021b'); useGiant('river'); const J = kJ(t), f = facing(J); return { cam: [J.hip.clone().addScaledVector(f, 2.4).add(V3(0.6, 0, 0.6)), J.hip.clone().add(V3(0, 0, 0.5)), 30], giantXF: giantLie }; };
 // ---- s022: slow-motion replay of the punch: in and out; a thin heat line only on the knuckles
 SHOT.s022 = (t, tl) => { MUD.visible = true; { const Jm = rig("K", story(t)); MUD.position.set(KP.x, KP.y, Math.min(Jm.anL.z, Jm.anR.z) - 0.07); MUD.rotation.x = 0; } kUse('s022'); GT = T_PUNCH; useGiant('river'); GIANT.keys = [[0, gRiverKeys[3][1]]]; const J = kJ(t), w = KC.o.glR.position.clone(); HEATUR.uO.value.copy(w); HEATUR.uR.value = 0.07; HEATUR.uK.value = 0.9;
