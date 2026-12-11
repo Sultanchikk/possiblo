@@ -200,7 +200,7 @@ const LC0 = P0({ lean: 0.14, hp: 0.12, LHc: CURL.hold, LH: [0.42, 0.15, 1.02], p
 const LKEYS_C = [[24.08, PK(LC0, { hx: -0.9, hz: 0.42, lean: 0.75, hp: -0.3, LFz: -0.42, RFz: -0.3, LF: [-0.8, 0.11], RF: [-0.55, -0.11], RH: [0.4, -0.2, 0.75], RHc: CURL.grip })],
   [24.7, PK(LC0, { hx: -0.6, hz: 0.5, lean: 0.6, hp: -0.25, LFz: -0.38, RFz: -0.2, LF: [-0.8, 0.11], RF: [-0.3, -0.11], RH: [0.4, -0.2, 0.9], RHc: CURL.grip }), 'io'],
   [25.25, PK(LC0, { hx: -0.25, hz: 0.7, lean: 0.35, hp: -0.1, LFz: 0, RFz: -0.25, LF: [0.0, 0.11], RF: [-0.3, -0.11], RH: [0.25, -0.2, 0.85], RHc: CURL.grip }), 'io'],
-  [25.6, PK(LC0, {}), 'io']].concat(CK.countKeys(LC0, 'R', [34.62, 48.98, 50.2], { down: 51.6 }).filter(k => k[0] > 25.6).map(k => [k[0], k[1].RHr === 1.5 ? PK(k[1], { RH: [0.2, -0.36, 1.52], RHr: 1.5, poleR: [-0.2, -1, -0.7] }) : k[1], k[2]]));
+  [25.6, PK(LC0, {}), 'io']].concat(CK.countKeys(LC0, 'R', [34.62, 48.98, 50.2], { down: 51.6 }).filter(k => k[0] > 25.6).map(k => [k[0], k[1].RHr === 1.5 ? PK(k[1], { RH: [0.2, -0.36, 1.52], RHr: 2.8, poleR: [-0.2, -1, -0.7] }) : k[1], k[2]]));
 // ---- Vey, human again (s031-s033): thin, shaking, the long dark coat over bare skin, the concrete patch on his collarbone
 const COAT = CK.toonT('#3a3640', '#141218', { map: CK.TX.leather, ts: 3, rim: '#c8d0ff', rimAmt: 0.85, mid: '#26232c' }); COAT.side = THREE.DoubleSide;
 const VH = CK.person('vey_human', { id: 'H' });
@@ -394,7 +394,7 @@ function rings(t, S) {
   if (S.id === 's010') { const r = FX.touchCount(t, { t0: T_LGRAB, pace: 'snap', color: 'yellow', at: KC.o.glL.position.clone(), r: 120, tint: '#ffe9b0' }); shake = r.shake; }
   for (const k of S.ring || []) { const R = RING[k], tt = S.id === 's029' ? R.t0 + R.ticks[2] + 0.55 : t, pr = FX.project(R.at());
     const rad = { s020: 150, s022: 110, s023b: 160, s024: 140, s025: 160, s026: 95, s027: 120, s029: 120 }[S.id] || 120;
-    const r = FX.touchCount(tt, { t0: R.t0, ticks: R.ticks, color: R.color, fadeAt: S.id === 's029' ? 9 : R.fadeAt, at: [pr[0], pr[1]], r: rad, labels: R.labels, tint: k === 'Y' ? '#fff2b8' : '#e6d8ff' }); shake = r.shake; }
+    const r = FX.touchCount(tt, { t0: R.t0, ticks: R.ticks, color: R.color, fadeAt: S.id === 's029' ? 99 : R.fadeAt, at: [pr[0], pr[1]], r: rad, labels: R.labels, tint: k === 'Y' ? '#fff2b8' : '#e6d8ff' }); shake = r.shake; }
   // "three": a soft warm-yellow flare over the whole frame
   const fl = Math.exp(-Math.max(0, t - COUNT[2]) * 3.2) * (t >= COUNT[2] && t < 51.13 ? 1 : 0);
   if (fl > 0.01) { g.save(); g.globalCompositeOperation = 'screen'; const p = FX.project(RING.Y.at()), gr = g.createRadialGradient(p[0], p[1], 10, p[0], p[1], W * 0.8); gr.addColorStop(0, `rgba(255,230,150,${0.75 * fl})`); gr.addColorStop(1, 'rgba(255,200,90,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore(); }
