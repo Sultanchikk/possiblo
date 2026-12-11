@@ -232,8 +232,8 @@ shot('s002d', 0, (t, k) => {
     const p = DENT.position.clone(), nz = V3(0, 0, 1).applyQuaternion(DENT.quaternion), dx = V3(1, 0, 0).applyQuaternion(DENT.quaternion), u = (k - 0.64) / 0.36;
     DENT.children[0].material.depthTest = false; look(p.clone().addScaledVector(nz, 0.95 - 0.12 * u).addScaledVector(dx, 0.3).add(V3(0, 0, 0.12)), p.clone(), 40); forgeOut(t, 6, { nailEmpty: true });
     const [x, y] = chdXY(p); g.save(); g.globalCompositeOperation = 'screen'; const gr = g.createRadialGradient(x, y, 0, x, y, H * 0.45); gr.addColorStop(0, 'rgba(255,170,90,.32)'); gr.addColorStop(1, 'rgba(255,140,60,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore(); return; }
-  { const fa = J.wrR.clone().sub(J.elR); fa.z = 0; fa.normalize(); let pp = V3(-fa.y, fa.x, 0); const B = CK.rigC(BR, t); if (pp.dot(B.hip.clone().sub(hit)) < 0) pp.negate();   // side-on to Vey's forearm, from the side away from Bram's body
-    const Vh = CK.rigC(VY, t).hip, bv = Vh.clone().sub(B.hip); bv.z = 0; bv.normalize(); const sd = V3(-bv.y, bv.x, 0); if (sd.dot(pp) < 0) sd.negate(); CK.rigC(VY, t);   /* true profile across the Bram-Vey line: both bodies side-on, contact mid-frame */
+  { const fa = J.wrR.clone().sub(J.elR); fa.z = 0; fa.normalize(); let pp = V3(-fa.y, fa.x, 0); const B = CK.rigC(BR, T.punch); if (pp.dot(B.hip.clone().sub(hit)) < 0) pp.negate();   /* sides fixed from the contact frame: no line cross inside the shot */   // side-on to Vey's forearm, from the side away from Bram's body
+    const Vh = CK.rigC(VY, T.punch).hip, bv = Vh.clone().sub(B.hip); bv.z = 0; bv.normalize(); const sd = V3(-bv.y, bv.x, 0); if (sd.dot(pp) < 0) sd.negate(); setBram(t, true); setVey(t, true);   /* true profile across the Bram-Vey line: both bodies side-on, contact mid-frame */
     look(hit.clone().addScaledVector(sd, 2.5).addScaledVector(bv, -0.25).add(V3(0, 0, 0.25)), hit.clone().addScaledVector(bv, -0.2).add(V3(0, 0, -0.1)), 24); }
   forgeOut(t, 6, { nailEmpty: true });
   FX.impactFrame(k, { t0: T.punch - at('s002d'), at: hit, sparkColor: '#ffd8a0' });
@@ -272,7 +272,7 @@ shot('s002g', 0, (t, k) => {
 shot('s003', 0, (t, k) => {
   useSet('forge', 'embers'); hideAll(); anvil(1, true); setVey(t, true);
   const J = CK.rigC(VY, t), fist = J.wrR.clone().addScaledVector(J.wrR.clone().sub(J.elR).normalize(), 0.12 * J.s);
-  const fa = fist.clone().sub(J.elR); fa.z = 0; fa.normalize(); const out = V3(-fa.y, fa.x, 0); if (out.dot(fist.clone().sub(J.hip)) > 0) out.negate(); look(fist.clone().addScaledVector(fa, 1.3 * J.s).addScaledVector(out, 2.2 * J.s).add(V3(0, 0, 0.5 * J.s)), fist.clone().lerp(J.elR, 0.45).add(V3(0, 0, 0.1 * J.s)), 28);   /* side-on to the forearm, away from his body */   /* back far enough for the whole fist and the forearm: knuckles, not a slab */
+  const fa = fist.clone().sub(J.elR); fa.z = 0; fa.normalize(); const out = V3(-fa.y, fa.x, 0); if (out.dot(fist.clone().sub(J.hip)) > 0) out.negate(); look(fist.clone().addScaledVector(fa, 0.45 * J.s).addScaledVector(out, 0.55 * J.s).add(V3(0, 0, 0.12 * J.s)), fist.clone().lerp(J.elR, 0.3).add(V3(0, 0, 0.02)), 30);   /* the planned insert: the hanging iron fist, steaming, the floor out of frame */   /* side-on to the forearm, away from his body */   /* back far enough for the whole fist and the forearm: knuckles, not a slab */
   chdSteam(t, [{ p: fist, n: 18, life: 1.6, rise: 0.8, spread: 0.18, size: 0.38, op: 0.42, jit: 0.25, seed: 6 }]);
   forgeOut(t, 10, { nailEmpty: true });
   const r = rng(3); g.save(); g.fillStyle = 'rgba(200,220,255,.85)'; for (let i = 0; i < 3; i++) { const ph = (k * 0.8 + i / 3) % 1, [x, y] = chdXY(fist.clone().add(V3((r() - 0.5) * 0.08, 0, -0.08))); g.beginPath(); g.ellipse(x, y + ph * 300, 5, 8, 0, 0, 7); g.fill(); } g.restore();
@@ -310,8 +310,8 @@ shot('s007', 0, (t, k) => {
 shot('s007', 2.1, (t, k) => {
   useSet('forge', 'embers'); hideAll(); anvil(1, true); const tf = T.punch - 0.12 + k * 0.12; setBram(tf, true); setVey(tf, true);
   const J = CK.rigC(VY, T.punch), hit = J.elR.clone().lerp(J.wrR, 0.35);
-  { const fa = J.wrR.clone().sub(J.elR); fa.z = 0; fa.normalize(); let pp = V3(-fa.y, fa.x, 0); const B = CK.rigC(BR, tf); if (pp.dot(B.hip.clone().sub(hit)) < 0) pp.negate();   /* side-on to the forearm from beyond it: fist and forearm only, Bram's head behind the arm */
-    const Vh = CK.rigC(VY, tf).hip, bv = Vh.clone().sub(B.hip); bv.z = 0; bv.normalize(); const sd = V3(-bv.y, bv.x, 0); if (sd.dot(pp) < 0) sd.negate(); CK.rigC(VY, tf);   /* same true profile as s002d, closer */
+  { const fa = J.wrR.clone().sub(J.elR); fa.z = 0; fa.normalize(); let pp = V3(-fa.y, fa.x, 0); const B = CK.rigC(BR, T.punch); if (pp.dot(B.hip.clone().sub(hit)) < 0) pp.negate();   /* side-on to the forearm from beyond it: fist and forearm only, Bram's head behind the arm */
+    const Vh = CK.rigC(VY, T.punch).hip, bv = Vh.clone().sub(B.hip); bv.z = 0; bv.normalize(); const sd = V3(-bv.y, bv.x, 0); if (sd.dot(pp) < 0) sd.negate(); setBram(tf, true); setVey(tf, true);   /* same true profile as s002d, closer */
     look(hit.clone().addScaledVector(sd, 1.7).addScaledVector(bv, -0.2).add(V3(0, 0, 0.2)), hit.clone().addScaledVector(bv, -0.15).add(V3(0, 0, -0.12)), 28); }
   forgeOut(tf, 14, { nailEmpty: true }); g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(255,200,120,.35)'; g.fillRect(0, 0, W, H); g.restore();
   if (k > 1.0) FX.impactFrame(k, { t0: 1.0, at: hit, sparkColor: '#ffd8a0' });
@@ -424,7 +424,8 @@ function snapInHand(t) { const J = rig('K', story(t)); const held = t >= T.grab 
   SNAP.quaternion.copy(qF).slerp(qH, u); SNAP.position.copy(HAM_FLOOR).lerp(pH, u); }
 shot('s018a', 0, (t, k) => {
   useSet('forge', 'dawn'); hideAll(); dawnRoom(t); kitiro(t, true, [K_KNEEL, K_KNEEL_YAW], kKneel); snapInHand(t);
-  look(V3(-2.2, 1.6, 3.1), V3(0.9, 4.6, 0.3), 22);
+  { const K = rig('K', story(t)), L = CK.rigC(LI, t), mid = K.hip.clone().lerp(L.hip, 0.5).setZ(0), ln = L.hip.clone().sub(K.hip).setZ(0).normalize(); let pr = V3(-ln.y, ln.x, 0); if (pr.dot(V3(-2.2, 1.6, 0).sub(mid)) < 0) pr.negate();
+    look(mid.clone().addScaledVector(pr, 2.3).add(V3(0, 0, 1.7)), mid.clone().add(V3(0, 0, 0.4)), 24); }   /* high, but square to the line between them: side by side, never one behind the other */
   forgeOut(t, 23, { nailEmpty: true });
 });
 // s018b: insert on his hands: both gloves come off and drop; marks: brass freckle, glass nail, rubber knuckle; the right palm plain, turned up
@@ -453,7 +454,8 @@ shot('s018d', 0, (t, k) => {
   if (t > T.lilia - 0.05) CK.fit(LI, 'R', t, w.clone().add(V3(0, 0, 0.035)), CK.palmAt(LI, 'R'));
   { const tf = Math.max(t, T.lilia + 0.15), L = CK.rigC(LI, tf), K = rig('K', story(tf)), d = L.hip.clone().sub(kWrist(tf)); d.z = 0; d.normalize(); const pp = V3(-d.y, d.x, 0);
     const cand = [1, -1].map(sd => w.clone().addScaledVector(pp, 0.32 * sd).addScaledVector(d, -0.05).add(V3(0, 0, 0.42))); const sc = c => Math.min(c.distanceTo(K.hip), c.distanceTo(L.hip), c.distanceTo(K.hc), c.distanceTo(L.hc));
-    const lw = L.wrR.clone(); LIW.copy(w); const fa = K.wrL.clone().sub(K.elL).setZ(0).normalize(), fp = V3(-fa.y, fa.x, 0); const c2 = [1, -1].map(sd => w.clone().addScaledVector(fp, 0.42 * sd).addScaledVector(fa, 0.05).add(V3(0, 0, 0.36))); look(sc(c2[0]) > sc(c2[1]) ? c2[0] : c2[1], w.clone().addScaledVector(fa, 0.04), 34); }   /* side-on to HIS forearm: the bare black wrist across the frame, her fingers closing over it */
+    LIW.copy(w); const mid = K.hip.clone().lerp(L.hip, 0.5).setZ(0), ln = L.hip.clone().sub(K.hip).setZ(0).normalize(); let pr = V3(-ln.y, ln.x, 0); if (pr.dot(V3(-2.2, 1.6, 0).sub(mid)) > 0) pr.negate();   /* a medium two-shot across the line between them: her arm reaching from her body to his bare wrist, both faces in view */
+    look(mid.clone().addScaledVector(pr, 2.1).add(V3(0, 0, 1.25)), w.clone().lerp(mid.clone().setZ(0.6), 0.5), 28); }
   forgeOut(t, 26, { nailEmpty: true });
   const tc = k < 0.25 ? 'purple' : 'yellow'; FX.touchCount(k + 1.1, { t0: 0.2 + (k < 0.25 ? 0 : 0.0), at: LIW, r: 150, color: tc, pace: 'slow', fadeAt: 99, labels: k < 0.25 });
 });
@@ -462,7 +464,8 @@ LI.face0 = [[[0, 'normal, sad, frown']], [at('s018e', 0.6)], [[0, 0.5, -0.3]]];
 shot('s018e', 0, (t, k) => {
   useSet('forge', 'dawn'); hideAll(); dawnRoom(t); kitiro(t, true, [K_KNEEL, K_KNEEL_YAW], kKneel); snapInHand(t);
   chdVis(LI, true); LI._c.clear(); castFace(LI, LI.face0, [], t); CK.pose(LI, t); CK.fit(LI, 'R', t, kWrist(t).add(V3(0, 0, 0.035)), CK.palmAt(LI, 'R'));
-  look(V3(-2.2, 1.6, 3.1), V3(0.9, 4.6, 0.3), 22);
+  { const K = rig('K', story(t)), L = CK.rigC(LI, t), mid = K.hip.clone().lerp(L.hip, 0.5).setZ(0), ln = L.hip.clone().sub(K.hip).setZ(0).normalize(); let pr = V3(-ln.y, ln.x, 0); if (pr.dot(V3(-2.2, 1.6, 0).sub(mid)) > 0) pr.negate();
+    look(mid.clone().addScaledVector(pr, 2.3).add(V3(0, 0, 1.7)), mid.clone().add(V3(0, 0, 0.4)), 24); }   /* high, but square to the line between them: side by side, never one behind the other */
   forgeOut(t, 27, { nailEmpty: true });
 });
 // s019: insert: the snapped handle against the purple hoodie, the leather wrap worn in Bram's grip, his fingers in the grooves | tilt up the wall to the empty nail | pull out through the door
