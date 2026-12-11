@@ -16,8 +16,8 @@
 // Live: fountain spray, flags and awnings flapping, pigeons, fish-ice steam. Plan (m, Z up): fountain at the origin (basin r 2.4);
 // stalls on a ring r 6..8; houses on a ring r 12..14; the road leaves north (+Y) up toward the volcano.
 const SQUARE_SET = await (async () => {
-  const ROOT = new THREE.Group(); ROOT.name = 'square'; scene.add(ROOT); let BG = null, FOG = null;
-  const adopt = n => { for (const o of scene.children.slice(n)) if (o !== ROOT) ROOT.add(o); };   // everything this set adds goes under ROOT
+  const ROOT = new THREE.Group(); ROOT.name = 'square'; let BG = null, FOG = null;
+  const adopt = n => { for (const o of scene.children.slice(n)) if (o !== ROOT) ROOT.add(o); if (!ROOT.parent) scene.add(ROOT); };   // everything this set adds goes under ROOT
   const n00 = scene.children.length;
   const FOUNTAIN = new THREE.Group(); FOUNTAIN.name = 'fountain';   // basin, water, column, bowls, lion spouts (Vey takes the fountain in c06)
   const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;

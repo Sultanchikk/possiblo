@@ -18,8 +18,8 @@
 // Plan (metres, Z up): front door in the wall y = 0 facing +Y; hall x -0.75..0.75, y 0..5.2, ceiling 2.6;
 // kitchen doorway in the right wall (x = 0.75) at y 1.7..2.6, kitchen x 0.75..3.6; living room opening at y = 5.2.
 const HOME_SET = await (async () => {
-  const ROOT = new THREE.Group(); ROOT.name = 'home'; scene.add(ROOT); let BG = null, FOG = null;
-  const adopt = n => { for (const o of scene.children.slice(n)) if (o !== ROOT) ROOT.add(o); };   // everything this set adds goes under ROOT
+  const ROOT = new THREE.Group(); ROOT.name = 'home'; let BG = null, FOG = null;
+  const adopt = n => { for (const o of scene.children.slice(n)) if (o !== ROOT) ROOT.add(o); if (!ROOT.parent) scene.add(ROOT); };   // everything this set adds goes under ROOT
   const n00 = scene.children.length;
   const KITCHEN = new THREE.Group(); KITCHEN.name = 'kitchen_table';
   const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;

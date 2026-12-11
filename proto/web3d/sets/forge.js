@@ -10,9 +10,9 @@
 //   the hammer on the nail above it (FORGE_NAIL); door in the right wall x = 4, y 1.2..2.4 (FORGE_DOOR); barrel (-1.35, 3.85); trapdoor/cellar under (1.7, 1.8).
 // Where Kirito stands: in front of the anvil HOME.K = [V3(1.2, 3.6, 0), yaw]; in the doorway V3(3.5, 1.8, 0); Bram works the anvil from V3(-0.3, 4.3, 0) facing +x.
 //   Outside in the lane: x 5..9, z 0. In the cellar: floor z = -2.6 (HOME.K z = -2.6), under the hole at (1.7, 1.8).
-const FORGE_ROOT = new THREE.Group(); scene.add(FORGE_ROOT);   // everything the set builds (lights included); forgeShow(bool) toggles it
+const FORGE_ROOT = new THREE.Group();   // added to the scene on the first build (so chunk-side grabs of "what the build added" catch the root)   // everything the set builds (lights included); forgeShow(bool) toggles it
 let FORGE_BG = hex('#050307'); const FORGE_FOG = new THREE.FogExp2(hex('#120a08'), 0.03);   // this set's own background and fog; forgeShow(true) puts them on the scene
-function forgeAdopt(n0) { for (const o of scene.children.slice(n0)) if (o !== FORGE_ROOT) FORGE_ROOT.add(o); }
+function forgeAdopt(n0) { for (const o of scene.children.slice(n0)) if (o !== FORGE_ROOT) FORGE_ROOT.add(o); if (!FORGE_ROOT.parent) scene.add(FORGE_ROOT); }
 // forgeShow(v): show or hide the whole set (meshes, lights, live parts) together; showing also sets scene.background/fog to this set's.
 //   Use it when a chunk includes several sets (they are built in the same space): hide the others per shot. Without any forgeShow call the set behaves as before.
 function forgeShow(v) { FORGE_ROOT.visible = v; if (v) { scene.background = FORGE_BG; scene.fog = FORGE_FOG; } }

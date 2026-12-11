@@ -10,9 +10,9 @@
 //   Nightstand at o + (0.48, 1.3), alarm clock BEDROOM.clock (dial BEDROOM.dial faces -y, hands BEDROOM.hand = [[mesh, len] min, hour, alarm(red)],
 //   knob BEDROOM.knob). Kirito lying on the bed: [BEDROOM.bed + (0.05, 0.25, 0.42), -PI/2].
 // Cameras used in c07: top-down on the bed  look(bed + (1.0, -1.25, 2.0), bed + (0, 0.35, 0.5), 30);  clock insert  look(clock + (0.16, -0.34, 0.2), clock + (0, 0, 0.09), 50).
-const BEDROOM_ROOT = new THREE.Group(); BEDROOM_ROOT.visible = false; scene.add(BEDROOM_ROOT);
+const BEDROOM_ROOT = new THREE.Group(); BEDROOM_ROOT.visible = false;   // added to the scene on the first build
 const BEDROOM = { o: V3(30, 0, 0), hand: [] };
-function bedroomAdopt(n0) { for (const o of scene.children.slice(n0)) if (o !== BEDROOM_ROOT) BEDROOM_ROOT.add(o); }
+function bedroomAdopt(n0) { for (const o of scene.children.slice(n0)) if (o !== BEDROOM_ROOT) BEDROOM_ROOT.add(o); if (!BEDROOM_ROOT.parent) scene.add(BEDROOM_ROOT); }
 function bedroomPlankTex(wm, hm, seed, base) {
   const PX = 160, w = Math.round(wm * PX), h = Math.round(hm * PX), pw = 0.16 * PX;
   return texCanvas(w, h, (c) => {

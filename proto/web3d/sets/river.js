@@ -7,9 +7,9 @@
 //   deck z = RIVER_DECK 5.6, width RIVER_BW 7.2, length RIVER_BL 44, three arches (centres y -10, 0, 10), parapets 1.05 m, four lamps; the carved plaque on the west
 //   parapet at (-3.63, 17.5). The basalt hill at RIVER_HILL (-20, 1), about 30 m wide, 14 m high (RIVER_LIVE.hill meshes; hide for a live giant).
 // Where Kirito stands: on the deck z = RIVER_DECK (e.g. V3(1, 8, 5.6)); on the south bank z = riverGroundH(x, y) (e.g. (1.2, -22)); in the shallows z ~ -0.3.
-const RIVER_ROOT = new THREE.Group(); scene.add(RIVER_ROOT);   // everything the set builds (lights included); riverShow(bool) toggles it
+const RIVER_ROOT = new THREE.Group();   // added to the scene on the first build (so chunk-side grabs of "what the build added" catch the root)   // everything the set builds (lights included); riverShow(bool) toggles it
 let RIVER_BG = hex('#100810'); const RIVER_FOG = new THREE.FogExp2(hex('#2a1418'), 0.016);   // this set's own background and fog; riverShow(true) puts them on the scene
-function riverAdopt(n0) { for (const o of scene.children.slice(n0)) if (o !== RIVER_ROOT) RIVER_ROOT.add(o); }
+function riverAdopt(n0) { for (const o of scene.children.slice(n0)) if (o !== RIVER_ROOT) RIVER_ROOT.add(o); if (!RIVER_ROOT.parent) scene.add(RIVER_ROOT); }
 // riverShow(v): show or hide the whole set (meshes, lights, live parts) together; showing also sets scene.background/fog and cam.far to this set's.
 //   Use it when a chunk includes several sets (they are built in the same space): hide the others per shot. Without any riverShow call the set behaves as before.
 function riverShow(v) { RIVER_ROOT.visible = v; if (v) { scene.background = RIVER_BG; scene.fog = RIVER_FOG; cam.far = 900; cam.updateProjectionMatrix(); } }

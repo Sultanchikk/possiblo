@@ -13,8 +13,8 @@
 // lily pads at the bank, pine forest and hills across the water, a far mountain (the volcano, quiet in summer), dragonflies, a duck.
 // Plan (m, Z up): water plane z = 0; jetty from the bank (y = -6) out to y = 4 along x = 0, deck z = 0.6; far shore at y = 60.
 const LAKE_SET = await (async () => {
-  const ROOT = new THREE.Group(); ROOT.name = 'lake'; scene.add(ROOT); let BG = null, FOG = null;
-  const adopt = n => { for (const o of scene.children.slice(n)) if (o !== ROOT) ROOT.add(o); };   // everything this set adds goes under ROOT
+  const ROOT = new THREE.Group(); ROOT.name = 'lake'; let BG = null, FOG = null;
+  const adopt = n => { for (const o of scene.children.slice(n)) if (o !== ROOT) ROOT.add(o); if (!ROOT.parent) scene.add(ROOT); };   // everything this set adds goes under ROOT
   const n00 = scene.children.length;
   const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;
   function env() { scene.background = hex('#8ec8f0'); scene.fog = new THREE.FogExp2(hex('#b8dcf0'), 0.006); BG = scene.background; FOG = scene.fog; }

@@ -17,8 +17,8 @@
 // moths circling, dust, the cord. Plan (m, Z up): garage x -3..3, y 0..6, ceiling 2.7; door in the wall y = 0 (x -1.3..1.3), up to z 1.3;
 // bench along the back wall y = 5.4; bulb at (0, 3.2, 2.35).
 const GARAGE_SET = await (async () => {
-  const ROOT = new THREE.Group(); ROOT.name = 'garage'; scene.add(ROOT); let BG = null, FOG = null;
-  const adopt = n => { for (const o of scene.children.slice(n)) if (o !== ROOT) ROOT.add(o); };   // everything this set adds goes under ROOT
+  const ROOT = new THREE.Group(); ROOT.name = 'garage'; let BG = null, FOG = null;
+  const adopt = n => { for (const o of scene.children.slice(n)) if (o !== ROOT) ROOT.add(o); if (!ROOT.parent) scene.add(ROOT); };   // everything this set adds goes under ROOT
   const n00 = scene.children.length;
   const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;
   function env() { scene.background = hex('#060812'); scene.fog = new THREE.FogExp2(hex('#0a0c16'), 0.03); BG = scene.background; FOG = scene.fog; }

@@ -14,8 +14,8 @@
 // a steel bin (dented), a bench, fire extinguisher, ceiling tiles + tube fittings, a ball on the floor. Plan (m, Z up): corridor x -1.6..1.6,
 // y 0..24, ceiling 3.0; windows in the end wall y = 24; lockers on both walls; doors at y 6, 14 (left) and 10 (right).
 const SCHOOL_SET = await (async () => {
-  const ROOT = new THREE.Group(); ROOT.name = 'school'; scene.add(ROOT); let BG = null, FOG = null;
-  const adopt = n => { for (const o of scene.children.slice(n)) if (o !== ROOT) ROOT.add(o); };   // everything this set adds goes under ROOT
+  const ROOT = new THREE.Group(); ROOT.name = 'school'; let BG = null, FOG = null;
+  const adopt = n => { for (const o of scene.children.slice(n)) if (o !== ROOT) ROOT.add(o); if (!ROOT.parent) scene.add(ROOT); };   // everything this set adds goes under ROOT
   const n00 = scene.children.length;
   const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;
   function env() { scene.background = hex('#cfe0ea'); scene.fog = new THREE.FogExp2(hex('#cbd8de'), 0.025); BG = scene.background; FOG = scene.fog; }
