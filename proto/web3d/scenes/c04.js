@@ -176,7 +176,9 @@ function B(k, home, keys, face, o = {}) { BRAM.home = home; BRAM.keys = keys; fa
   BRAM.lips = o.lips ? [{ t0: o.lips[1], fps: 30, mouth: LIPS[o.lips[0]] }] : null;
   showP(BRAM, true); HAM.visible = o.hammer !== false; TONGS.visible = !!o.tongs; if (TONGS.userData.heat) TONGS.userData.heat(o.heat ?? 1); return CK.pose(BRAM, k); }
 // B() with the hammer face landing on a world point: pose once, measure the face, shift the hand by the miss, pose again
-function Bhit(k, home, keys, face, o, target, w) { if (w <= 0.001) return B(k, home, keys, face, o); let guess = target.clone();
+function Bhit(k, home, keys, face, o, target, w) { let guess = target.clone();
+  { const J0 = B(k, home, keys, face, o), arm = (BRAM.D.ua + BRAM.D.fa) * J0.s + 0.25, d = target.clone().sub(J0.shR); d.z = 0; const L0 = Math.hypot(d.length(), target.z - J0.shR.z); if (L0 > arm * 0.95) home = [home[0].clone().addScaledVector(d.normalize(), (L0 - arm * 0.95)), home[1]]; }   /* step in so the hammer reaches (QA OVERREACH) */
+  if (w <= 0.001) return B(k, home, keys, face, o);
   for (let it = 0; it < 3; it++) { B(k, home, keys, face, Object.assign({}, o, { ht: Object.assign({}, o.ht || {}, { R: () => [guess, w] }) })); HAM.updateMatrixWorld(true); const f = HAM.userData.face(); guess = guess.add(target.clone().sub(f).multiplyScalar(w)); }
   return B(k, home, keys, face, Object.assign({}, o, { ht: Object.assign({}, o.ht || {}, { R: () => [guess, w] }) })); }
 const blowsKeys = (blows, o = {}) => CK.hammerKeys(o.base || TONGSHOLD, blows, { up: [-0.04, -0.38, 1.56] });
@@ -346,14 +348,20 @@ function stdGrade(seed) { bg2.filter = 'brightness(0.6) contrast(2.6) blur(8px)'
   g.save(); g.globalCompositeOperation = 'screen'; g.globalAlpha = 0.45; g.drawImage(bloomC, 0, 0, W, H); g.restore(); vign(0.55); const r = rng(seed); g.save(); g.globalCompositeOperation = 'overlay'; g.globalAlpha = 0.05; g.drawImage(grainC, -r() * 300, -r() * 300, W + 600, W + 600); g.restore(); }
 
 let BLUE = false;
+// motion QA (lead rule): node render3d.mjs c04 --stills /tmp/qa -77 prints CK.qa for every cast character in every shot it is visible in
+let QA_RUN = false;
+function runQA(fps = 10) { const CAST = [BRAM, LIL, ...PROP.kids, ...PROP.town, ...PROP.mourners].filter(Boolean), list = [];
+  QA_RUN = true; for (const S of SH) { renderFrame(S.a + 0.02); for (const ch of CAST) if (ch.all && ch.all.some(m => m.visible)) list.push([ch, S.a + 0.02, S.b - 0.02]); }
+  const r = CK.qa(list, 0, 0, t => renderFrame(t), fps); QA_RUN = false; return r; }
 function renderFrame(t) {
+  if (t === -77) { runQA(); return; }
   cache.clear(); const S = SH.find(s => t >= s.a && t < s.b) || SH[SH.length - 1], k = t - S.a; const n = showSet(S.set);
   hideK(); showP(LIL, false); showP(BRAM, false); HAM.visible = TONGS.visible = false; for (const c of PROP.kids) showP(c, false); for (const c of PROP.mourners) showP(c, false); for (const c of PROP.town) showP(c, false); VIS(PROP.extra, false); noSteam(); squash(V3(), 1, 1, 1);
   COALL.visible = false; story = u => u; POST = []; GLASS2D = 0; BLUE = false; FORGE.fireK = 1; PROP.truck.visible = PROP.gate.visible = false; PROP.dinner.visible = false; if (n === 'forge') FORGE_LIVE.bar.visible = FORGE_VAR.bar > 0;
   if (n === 'school') schoolLive(t); if (n === 'home') homeLive(t);
   S.fn(k, S.b - S.a);
   if (n === 'forge') forgeLive(t);
-  if (!BLUE) gl.render(scene, cam);
+  if (!BLUE && !QA_RUN) gl.render(scene, cam);
   g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.filter = 'none'; if (!BLUE) g.drawImage(gl.domElement, 0, 0);
   for (const f of POST) f(0);
   const seed = Math.floor(t * 30);
@@ -514,7 +522,8 @@ shot(29.2, 31.0, 'forge:fire', (k, d) => {
   const up = add(KHANG, { LH: [0.42, 0.2, 1.28], cL: 1, poleL: [-0.3, 1, -0.6] });   // the iron fist rises like a club, chest high
   const J = K(k, KANV, [[0, KHANG], [0.55, up, 'in'], [0.9, up], [1.6, add(up, { LH: [0.42, 0.2, 0.7] }), 'io']], [[[0, 'irrit']], [], []], { bareL: true, bareR: true, mat: IRONL(), clipShoulder: true });
   const fist = J.wrL.clone().add(J.wrL.clone().sub(J.elL).normalize().multiplyScalar(0.07)); const pr = clamp((k - 0.9) / 0.7, 0, 1);
-  B(k, [fist.clone().add(V3(-0.62, 0.32, 0)).setZ(0), -0.45], [[0, P0({ lean: 0.2, hp: 0.25, RHc: CURL.open, RHr: 1.4 })]], [[[0, 'normal, level, dash']], [], [[0, 0.3, -0.6]]], { ht: { R: () => [fist.clone().add(V3(-0.02, 0, 0.065)), clamp((k - 0.75) / 0.2, 0, 1)] }, hammer: false });
+  const fist0 = (() => { const Jx = rig('K', story(0.9)); return Jx.wrL.clone().add(Jx.wrL.clone().sub(Jx.elL).normalize().multiplyScalar(0.07)); })(); K(k, KANV, [[0, KHANG], [0.55, up, 'in'], [0.9, up], [1.6, add(up, { LH: [0.42, 0.2, 0.7] }), 'io']], [[[0, 'irrit']], [], []], { bareL: true, bareR: true, mat: IRONL(), clipShoulder: true });
+  B(k, [fist0.clone().add(V3(-0.62, 0.32, 0)).setZ(0), -0.45], [[0, P0({ lean: 0.2, hp: 0.25, RHc: CURL.open, RHr: 1.4 })]], [[[0, 'normal, level, dash']], [], [[0, 0.3, -0.6]]], { ht: { R: () => [fist.clone().add(V3(-0.02, 0, 0.065)), clamp((k - 0.75) / 0.2, 0, 1)] }, hammer: false });
   look(fist.clone().add(V3(-0.5, -0.45, 0.25)), fist.clone().add(V3(0, 0, 0.05)), 34); void pr;
 });
 shot(31.0, 33.4, 'forge:fire', (k, d) => {

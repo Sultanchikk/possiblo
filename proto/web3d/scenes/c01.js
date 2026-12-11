@@ -149,7 +149,7 @@ const ALL = () => Object.keys(GRP);
 for (const n in GRP) GRP[n] = GRP[n].filter(Boolean);
 function show(...names) { const on = new Set(names); for (const n of ALL()) for (const o of GRP[n]) o.visible = on.has(n); showMarks(KC, on.has('K')); noElbowFray(); if (!on.has('fx3d')) for (const o of GRP.fx3d) o.visible = false; }
 function setLook(name, fogMul = 1) { const L = LOOKS[name]; scene.background = L.bg; scene.fog = L.fog ? L.fog.clone() : null; if (scene.fog && scene.fog.density) scene.fog.density *= fogMul; }
-const out3d = () => { gl.render(scene, cam); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.filter = 'none'; g.drawImage(gl.domElement, 0, 0); };
+const out3d = () => { if (QA_RUN) return; gl.render(scene, cam); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.filter = 'none'; g.drawImage(gl.domElement, 0, 0); };
 const tipR = () => { const f = KC.o.f0bR, d = V3(0, 0, 1).applyQuaternion(f.quaternion); return f.position.clone().addScaledVector(d, 0.04); };
 const tipL = () => { const f = KC.o.f0bL, d = V3(0, 0, 1).applyQuaternion(f.quaternion); return f.position.clone().addScaledVector(d, 0.04); };
 // Kirito: one global face track over chunk time (reacts to every line and event), keys per shot set HOME.K / KEYS.K
@@ -484,7 +484,13 @@ function footFx(kl, foot, t) {   // kl = time since the foot landed
 
 // ================================================================ frame
 let lastId = '';
+// motion QA (lead rule): node render3d.mjs c01 --stills /tmp/qa -77 prints CK.qa for every cast character in every shot it is visible in
+let QA_RUN = false;
+function runQA(fps = 10) { const CAST = [VEY, LIL, LIM, ...FOLK].filter(Boolean), list = [];
+  QA_RUN = true; for (const S of SHOTS) { renderFrame(S.t0 + 0.02); for (const ch of CAST) if (ch.all && ch.all.some(m => m.visible)) list.push([ch, S.t0 + 0.02, S.t1 - 0.02]); }
+  const r = CK.qa(list, 0, 0, t => renderFrame(t), fps); QA_RUN = false; return r; }
 function renderFrame(t) {
+  if (t === -77) { runQA(); return; }
   t = clamp(t, 0, DUR - 1e-4);
   cache.clear(); for (const c of [G1, VEY, LIL, LIM, ...FOLK]) c._c.clear();
   story = tt => tt; bagSurface = (t2, h) => h.clone(); SPREAD.uRadius.value = 0; adultScale(KC);

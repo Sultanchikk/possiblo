@@ -274,14 +274,20 @@ let GLASS2D = 0;
 //#include lib/glass.js
 const GLS2 = glassSee(KG);
 const glassPass = () => GLS2.pass(), glassComposite = () => GLS2.composite(GLASS2D);
+// motion QA (lead rule): node render3d.mjs c03 --stills /tmp/qa -77 prints CK.qa for every cast character in every shot it is visible in
+let QA_RUN = false;
+function runQA(fps = 10) { const CAST = [LIL, ...PROP.kids].filter(Boolean), list = [];
+  QA_RUN = true; for (const S of SH) { renderFrame(S.a + 0.02); for (const ch of CAST) if (ch.all && ch.all.some(m => m.visible)) list.push([ch, S.a + 0.02, S.b - 0.02]); }
+  const r = CK.qa(list, 0, 0, t => renderFrame(t), fps); QA_RUN = false; return r; }
 function renderFrame(t) {
+  if (t === -77) { runQA(); return; }
   cache.clear(); const S = SH.find(s => t >= s.a && t < s.b) || SH[SH.length - 1], k = t - S.a;
   showSet(S.set); if (!SETBALL.length) { scene.updateMatrixWorld(true); scene.traverse(m => { if (m.isMesh && m.geometry && m.geometry.type === 'SphereGeometry' && m.getWorldPosition(V3()).distanceTo(V3(-0.45, 5.35, 1.05)) < 0.06) SETBALL.push(m); }); } SETBALL.forEach(m => m.visible = false); hideK(); showP(LIL, false); for (const c of PROP.kids) showP(c, false); VIS(PROP.extra, false); noSteam(); squash(V3(), 1, 1, 1);
   PROP.door.rotation.z = 0; story = u => u; POST = []; resetProps();
   if (SETG.garage.visible) GARAGE.live(t); if (SETG.school.visible) SCHOOL.live(t); if (SETG.lake.visible) LAKE.live(t);
   GLASS2D = 0; S.fn(k, S.b - S.a);
   if (GLASS2D > 0) glassPass();
-  gl.render(scene, cam);
+  if (!QA_RUN) gl.render(scene, cam);
   g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.filter = 'none'; g.drawImage(gl.domElement, 0, 0);
   if (GLASS2D > 0) glassComposite();
   for (const f of POST) f(0);
@@ -362,7 +368,7 @@ shot(3.83, 6.7, 'garage', (k, d) => {
     [1.95, sitFace({ LH: [0.34, 0.2, hz2(0.97)], RH: [0.36, -0.18, hz2(0.99)], lean: 0.02, hp: -0.12, hyw: 0.45, cL: 0.4, cR: 0.4 }), 'out']];
   K(k, KSEAT, kk, [[[0, 'calm'], [1.82, 'shock', 0.06], [2.25, 'calm', 0.3]], [0.6, 2.4], [[0, 0.1, -0.6], [1.5, 0.6, -0.2], [1.85, 0.9, 0.1]]]);
   // Lilia: walks in from the door (4 steps), turns to the bench, slaps the closed notebook down (2 frames), grins
-  const walk = CK.walkKeys(0, 0, 4, { L: 0.57, T: 0.38, base: P0({ RH: [0.12, -0.18, 0.98], RHc: CURL.hold }), arm: 0.5 });
+  const walk = CK.walkKeys(0, 0, 6, { L: 0.38, T: 0.253, base: P0({ RH: [0.12, -0.18, 0.98], RHc: CURL.hold }), arm: 0.5 });   /* her stride fits her legs (QA LEG_STRETCH) */
   const end = kAt(walk, 1.52);
   const up = PK(end, { yaw: 0.84, RH: [0.32, -0.22, 1.3], RHc: CURL.hold, twist: -0.15, lean: 0.06, hp: -0.1, RF: [end.RF[0] + 0.12, -0.16] });
   const hit = PK(up, { RH: [0.46, -0.15, 0.96], lean: 0.22, twist: 0.05, hz: 0.76, hp: 0.15 });
@@ -794,7 +800,7 @@ const COMB = box(0.15, 0.03, 0.008, mat('#2a2a34', '#0a0a10', { rim: '#ffffff' }
 const MIRROR = plane(0.22, 0.3, new THREE.MeshBasicMaterial({ color: hex('#cfe6f4') }), V3(1.38, 12.0, 1.55), V3(-1, 0, 0)); SETG.school.add(MIRROR);
 shot(57.63, 60.9, 'school', (k, d) => {
   const ch = PROP.kids[3]; ch._c.clear(); ch.home = [V3(0.95, 12.0, 0), -1.15];   /* turned 3/4 to us, combing */ const cb = Math.sin(k * 5);
-  ch.keys = [[0, P0({ RH: [0.1, -0.1, 1.68 + 0.04 * cb], RHc: CURL.grip, RHr: 0.3, poleR: [0.2, -1, 0.6], LH: [0.05, 0.22, 0.72], hp: -0.08 })]]; ch.face = [[[0, 'normal, level, smile']], [1.4], [[0, 0, 0.1]]]; showP(ch, true); const Jb = CK.pose(ch, k);
+  ch.keys = [[0, P0({ RH: [0.16, -0.16, 1.8 + 0.04 * cb], RHc: CURL.grip, RHr: 0.3, poleR: [0.2, -1, 0.6], LH: [0.05, 0.22, 0.72], hp: -0.08 })]]; ch.face = [[[0, 'normal, level, smile']], [1.4], [[0, 0, 0.1]]]; showP(ch, true); const Jb = CK.pose(ch, k);
   COMB.visible = true; COMB.position.copy(ch.hands.R.palm.position.clone().add(V3(0.0, 0, 0.06))); COMB.rotation.set(0, 0.3, 0.2);
   const kw = kWalk(0, 6, { T: 0.48, L: 0.55 }); K(k, [V3(-1.5, 15.3, 0), 0.0], kw, [[[0, 'calm']], [1.0], [[0, 0, -0.3]]]);   /* small, crossing the corridor behind the boy */
   look(V3(0.5, 11.2, 1.75), V3(0.95, 12.15, 1.55), 30);   /* 3/4 on his face, the corridor behind */
