@@ -100,21 +100,25 @@ function build() {
   for (let i = 0; i < 7; i++) { const lk = M(new THREE.TorusGeometry(0.011, 0.0028, 6, 12), MT.brass, 0.001); lk.position.set(0.3 + 0.012 * i, 0.04, 1.72 - Math.sin(i / 6 * Math.PI) * 0.06); lk.rotation.set(Math.PI / 2, i % 2 ? Math.PI / 2 : 0, 0); }
   // doormat + shoes (adult, child), umbrella stand
   box(0.7, 0.45, 0.015, toon('#8a6a3a', '#3a2a10', { rimAmt: 0.2 }), [0, 0.35, 0.008], 0.003);
-  const shoe = (x, y, l, mat, a) => { const s2 = M(new RoundedBoxGeometry(l, l * 0.38, l * 0.32, 3, l * 0.12), mat, 0.003); s2.position.set(x, y, l * 0.16 + 0.016); s2.rotation.z = a; };
+  const shoe = (x, y, l, mat, a) => { const sole = M(new RoundedBoxGeometry(l * 1.02, l * 0.4, l * 0.07, 2, l * 0.03), toon('#e8e2d6', '#7a7468', { rimAmt: 0.3 }), 0.002); sole.position.set(x, y, 0.016 + l * 0.035); sole.rotation.z = a; const hole = M(geo(...ellipGeo(l * 0.18, l * 0.12, l * 0.03)), toon('#1a1418', '#0a080a'), 0.001); hole.position.set(x - Math.cos(a) * l * 0.18, y - Math.sin(a) * l * 0.18, 0.016 + l * 0.33); hole.rotation.z = a;
+  const s2 = M(new RoundedBoxGeometry(l, l * 0.38, l * 0.32, 3, l * 0.12), mat, 0.003); s2.position.set(x, y, l * 0.16 + 0.016); s2.rotation.z = a; };
   shoe(-0.25, 0.3, 0.29, MT.black, 0.3); shoe(-0.13, 0.32, 0.29, MT.black, 0.15); shoe(0.08, 0.42, 0.17, MT.red, -0.4); shoe(0.18, 0.38, 0.17, MT.red, -0.2); shoe(0.32, 0.28, 0.26, MT.coatB, 0.1);
   cyl(0.11, 0.45, toon('#2a4a5a', '#0e1a20', { rim: '#ffd8a0', rimAmt: 0.6 }), [-0.58, 0.25, 0.225], 0.004, 24);
   for (const [a, col] of [[0.1, MT.black], [-0.12, MT.coatY]]) { const u = M(geo(...capsuleGeo(0.8, 0.02, 0.012)), col, 0.003); u.position.set(-0.58 + a * 0.3, 0.25, 0.1); u.rotation.x = a; }
   // coat hooks on the left wall with coats (dad's blue, mum's green, a tiny yellow raincoat for the 3-year-old)
   box(0.03, 0.9, 0.08, MT.wood, [-HW + 0.015, 0.9, 1.75], 0.003);
-  [[0.55, MT.coatB, 1], [0.85, MT.coatG, 0.95], [1.15, MT.coatY, 0.5]].forEach(([y, mat, s]) => { cyl(0.008, 0.06, MT.brass, [-HW + 0.05, y, 1.78], 0.001, 8).rotation.y = 0;
+  [[0.55, MT.coatB, 1], [0.85, MT.coatG, 0.95], [1.15, MT.coatY, 0.5]].forEach(([y, mat, s]) => { for (const sd of [-1, 1]) { const sl = M(geo(...capsuleGeo(0.55 * s, 0.045 * s, 0.038 * s)), mat, 0.003); segPlace(sl, V3(-HW + 0.12, y + sd * 0.16 * s, 1.68 - 0.02), V3(-HW + 0.14, y + sd * 0.19 * s, 1.68 - 0.55 * s)); } cyl(0.008, 0.06, MT.brass, [-HW + 0.05, y, 1.78], 0.001, 8).rotation.y = 0;
     const coat = M(geo(...ellipGeo(0.09 * s, 0.18 * s, 0.42 * s, 20, 12, (x2, y2, z2) => [x2 * (0.6 + 0.4 * (0.42 * s - z2) / (0.84 * s)), y2 * (0.75 + 0.35 * (0.42 * s - z2) / (0.84 * s)), z2])), mat, 0.004); coat.position.set(-HW + 0.11, y, 1.76 - 0.42 * s);
     const hood = M(geo(...ellipGeo(0.06 * s, 0.11 * s, 0.07 * s)), mat, 0.003); hood.position.set(-HW + 0.09, y, 1.72); });
   // dresser with a drawer (the drawer the gloves live in), mirror, bowl of keys, light switch
   const dr = M(new RoundedBoxGeometry(0.42, 0.9, 0.85, 3, 0.012), MT.wood, 0.004); dr.position.set(-HW + 0.22, 2.4, 0.425);
   for (const z of [0.2, 0.45, 0.7]) { const d2 = M(new RoundedBoxGeometry(0.02, 0.82, 0.2, 2, 0.005), toon('#9a6a3e', '#40220e', { rim: '#ffd8a0', rimAmt: 0.5 }), 0.002); d2.position.set(-HW + 0.435, 2.4, z); const kn = cyl(0.014, 0.025, MT.brass, [-HW + 0.45, 2.4, z], 0.001, 12); kn.rotation.y = Math.PI / 2; }
   const bowl = M(geo(...ellipGeo(0.09, 0.09, 0.035, 20, 10, (x2, y2, z2) => [x2, y2, Math.min(z2, 0.01)])), toon('#5a8ab0', '#1a3a5a', { rim: '#ffffff', rimAmt: 0.6 }), 0.002); bowl.position.set(-HW + 0.22, 2.25, 0.87);
-  const mirror = box(0.02, 0.6, 0.8, MT.wood, [-HW + 0.01, 2.4, 1.5], 0.003); void mirror; { const mg = new Reflector(new THREE.PlaneGeometry(0.52, 0.72), { textureWidth: 512, textureHeight: 720, color: 0xd8d0c4, clipBias: 0.003 }); mg.position.set(-HW + 0.025, 2.4, 1.5); mg.up.set(0, 0, 1); mg.lookAt(V3(1, 2.4, 1.5)); scene.add(mg); }
-  box(0.012, 0.07, 0.11, MT.enamelW, [HW - 0.006, 0.25, 1.15], 0.002);
+  const mirror = box(0.02, 0.6, 0.8, MT.wood, [-HW + 0.01, 2.4, 1.5], 0.003); void mirror; { const mt = texCanvas(256, 360, (c, w, h) => { let gr = c.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#e8d6b4'); gr.addColorStop(0.5, '#c8b08a'); gr.addColorStop(1, '#8a7458'); c.fillStyle = gr; c.fillRect(0, 0, w, h);
+      c.fillStyle = 'rgba(240,232,214,0.8)'; c.fillRect(w * 0.55, h * 0.18, w * 0.3, h * 0.7); c.fillStyle = 'rgba(200,150,90,0.6)'; c.fillRect(w * 0.6, h * 0.5, 10, 14);   // the front door, reflected, blurred
+      c.fillStyle = 'rgba(120,50,40,0.5)'; c.fillRect(0, h * 0.9, w, h * 0.1); gr = c.createLinearGradient(0, 0, w, 0); gr.addColorStop(0.15, 'rgba(255,255,255,0)'); gr.addColorStop(0.25, 'rgba(255,255,255,0.45)'); gr.addColorStop(0.32, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h); });
+    plane(0.52, 0.72, new THREE.MeshBasicMaterial({ map: mt }), V3(-HW + 0.025, 2.4, 1.5), V3(1, 0, 0)); }
+  box(0.006, 0.075, 0.115, MT.enamelW, [HW - 0.003, 0.25, 1.15], 0.001); box(0.006, 0.02, 0.035, toon('#d8d2c4', '#8a8478'), [HW - 0.008, 0.25, 1.15], 0.0008);
   // family photos (invented stickmen family) on the right wall
   TX.frames.forEach((tx, i) => { const y = 3.3 + i * 0.45, z = 1.45 + (i % 2) * 0.18; box(0.02, 0.3, 0.38, MT.wood, [HW - 0.01, y, z], 0.003); plane(0.24, 0.31, new THREE.MeshBasicMaterial({ map: tx }), V3(HW - 0.022, y, z), V3(-1, 0, 0)); });
   // ceiling lamp (off, morning), radiator under the kitchen window
