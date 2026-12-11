@@ -202,7 +202,7 @@ const LC0 = P0({ lean: 0.14, hp: 0.12, LHc: CURL.hold, LH: [0.42, 0.15, 1.02], p
 const LKEYS_C = [[24.08, PK(LC0, { hx: -0.9, hz: 0.42, lean: 0.75, hp: -0.3, LFz: -0.42, RFz: -0.3, LF: [-0.8, 0.11], RF: [-0.55, -0.11], RH: [0.4, -0.2, 0.75], RHc: CURL.grip })],
   [24.7, PK(LC0, { hx: -0.6, hz: 0.5, lean: 0.6, hp: -0.25, LFz: -0.38, RFz: -0.2, LF: [-0.8, 0.11], RF: [-0.3, -0.11], RH: [0.4, -0.2, 0.9], RHc: CURL.grip }), 'io'],
   [25.25, PK(LC0, { hx: -0.25, hz: 0.7, lean: 0.35, hp: -0.1, LFz: 0, RFz: -0.25, LF: [0.0, 0.11], RF: [-0.3, -0.11], RH: [0.25, -0.2, 0.85], RHc: CURL.grip }), 'io'],
-  [25.6, PK(LC0, {}), 'io']].concat(CK.countKeys(LC0, 'R', [34.62, 46.6, 50.2], { down: 51.6 }).filter(k => k[0] > 25.6).map(k => [k[0], k[1].RHr === 1.5 ? PK(k[1], { RH: [0.2, -0.36, 1.52], RHr: 2.8, poleR: [-0.2, -1, -0.7] }) : k[1], k[2]]));
+  [25.6, PK(LC0, {}), 'io']].concat(CK.countKeys(LC0, 'R', [34.62, 46.6, 50.2], { down: 51.6 }).filter(k => k[0] > 25.6).map(k => [k[0], k[1].RHr === 1.5 ? PK(k[1], { RH: [0.42, -0.4, 1.4], RHr: 2.8, poleR: [-0.2, -1, -0.5] }) : k[1], k[2]]));
 // ---- Vey, human again (s031-s033): thin, shaking, the long dark coat over bare skin, the concrete patch on his collarbone
 const COAT = CK.toonT('#3a3640', '#141218', { map: CK.TX.leather, ts: 3, rim: '#c8d0ff', rimAmt: 0.85, mid: '#26232c' }); COAT.side = THREE.DoubleSide;
 const VH = CK.person('vey_human', { id: 'H' });
@@ -307,7 +307,7 @@ const SHOTS = [
   { id: 's023e', a: 40.52, b: 41.42, v: 'cooling', dof: 1, cam: u => { const m = mouthAt(); return [m.clone().addScaledVector(VF, 0.75).addScaledVector(VL, -0.18).add(V3(0, 0, 0.02)), m.clone().add(V3(0, 0, -0.01)), 34]; } },
   { id: 's024', a: 41.42, b: 43.4, v: 'cooling', dof: 1, ring: ['P'], cam: u => [CHEEK.clone().addScaledVector(VF, 0.55).addScaledVector(VL, -0.45).add(V3(0, 0, 0.02)), CHEEK.clone().addScaledVector(VL, 0.08), 30] },
   { id: 's025', a: 43.4, b: 45.64, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const p = JOIN(44.5); return JOINCAM(p, 0.45, 38); } },
-  { id: 's026', a: 45.64, b: 48.9, v: 'cooling', ring: ['Y', 'P'], cam: u => [MIDC().addScaledVector(VF, 2.3 - 0.3 * EASE.io(u)).add(V3(0, 0, 0.45)), MIDC().add(V3(0, 0, -0.15)), 30] },   // medium on the chain: grey climbs his right arm, her grip pushes it back
+  { id: 's026', a: 45.64, b: 48.9, v: 'cooling', ring: ['Y', 'P'], cam: u => [MIDC().addScaledVector(VF, 2.3 - 0.3 * EASE.io(u)).addScaledVector(VL, -1.3).add(V3(0, 0, 0.45)), MIDC().add(V3(0, 0, -0.15)), 30]   /* from the side of his reaching right arm: all three links in the clear */ },   // medium on the chain: grey climbs his right arm, her grip pushes it back
   { id: 's027', a: 48.9, b: 51.13, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const h = LC_AT.clone().add(V3(0, 0, 1.38)); return [h.clone().addScaledVector(VF, 0.7).addScaledVector(VL, -0.85).add(V3(0, 0, -0.02)), h.clone().add(V3(0, 0, -0.1)), 36]; } },
   { id: 's028', a: 51.13, b: 53.0, v: 'dawn', cam: u => [MIDC().addScaledVector(VF, 1.9).addScaledVector(VL, -0.5).add(V3(0, 0, 4.6 + 0.8 * EASE.io(u))), MIDC().add(V3(0, 0, -0.5)), 34] },   /* tilted toward Vey's face: his head no longer covers the palm on the cheek */
   { id: 's029', a: 53.0, b: 54.0, v: 'dawn', ring: ['Y', 'P'], cam: u => [MIDC().addScaledVector(VF, 0.6).add(V3(0, 0, 2.4)), MIDC().add(V3(0, 0, -0.3)), 32] },
