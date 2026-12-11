@@ -73,7 +73,7 @@ const gKeys = CK.walkKeys(0.2, 0, 4, { L: 0.62, T: 1.05, sw: 0.14, base: gBase, 
 for (const i of [5, 6]) gKeys[i][1] = PK(gKeys[i][1], { stepH: 0.1, lean: 0.26 });
 gKeys[5][1] = PK(gKeys[5][1], { hz: 0.66, LFz: 0.44, LH: [0.05, 0.5, 0.95], RH: [0.3, -0.45, 0.9] });   // step 3 is the left foot: knee high over the roof
 const G1 = CK.lavaGiant({ home: [V3(0, GY0, 0), Math.PI / 2], keys: gKeys.concat([[6.4, PK(gBase, { hx: gKeys[gKeys.length - 1][1].hx, LF: gKeys[gKeys.length - 1][1].LF, RF: gKeys[gKeys.length - 1][1].RF })]]),
-  cool: t => clamp((t - 6.6) / 2.2, 0, 1), face: [[[0, 'normal, frown, grim'], [5.2, 'normal, sad, o', 0.3], [6.4, 'normal, sad, dash']], [5.0, 8.2], [[4.8, -0.3, 0.2]]] });
+  cool: t => clamp((t - 6.6) / 2.2, 0, 1), face: [[[0, 'normal, frown, grim'], [5.2, 'normal, sad, o', 0.3], [6.4, 'normal, sad, dash'], [6.7, 'closed, sad, grim', 0.25], [8.3, 'normal, sad, dash', 0.4]], [5.0, 8.2], [[4.8, -0.3, 0.2]]] });
 // where is the over-step? put the house under the middle of that foot path
 const stepFrom = gKeys[4][1].RF[0] ?? gKeys[4][1].RF[0], stepFoot = gKeys[6][1].LF[0] !== gKeys[4][1].LF[0] ? 'L' : 'R';
 const p4 = gKeys[4][1][stepFoot + 'F'][0], p6 = gKeys[6][1][stepFoot + 'F'][0], hy = GY0 + (p4 + p6) / 2 * GS, hxw = (stepFoot === 'L' ? -1 : 1) * 0.14 * GS;
@@ -91,11 +91,11 @@ const VEY = CK.person('vey', { home: [V3(VX + 0.72, VYp - 0.1, 0), -Math.PI / 2 
   face: [[[0, 'normal, sad, dash'], [10.2, 'rage, frown, zigzag', 0.15], [12.3, 'normal, level, dash', 0.4]], [9.4], [[9.6, 0.4, 0]]] });
 const POST_AT = t => V3(VX, VYp, 1.55 + (VEY.s(t) - 1.62) * 0.5);
 CK.hold(VEY, 'R', t => { const w = ss((t - 9.9) / 0.3); return [POST_AT(t).add(V3(0.2, -0.05, -0.05)), w]; }); VEY.gripDir = { R: t => t > 9.9 ? V3(0, 0, 1) : null };
-HOME.K = [V3(VX + 2.5, VYp - 1.5, 0), 2.55];
+HOME.K = [V3(VX + 2.7, VYp + 2.2, 0), -2.35];   // behind Vey, facing him and three-quarter to the camera
 KEYS = { K: [[0, P({ twist: 0, lean: 0.02, hz: 0.8, hp: -0.2, LF: [0.02, 0.12], RF: [-0.04, -0.12], LH: [0.04, 0.21, 0.72], RH: [0.04, -0.21, 0.72], idle: 1, poleL: [-0.3, 0.3, -1], poleR: [-0.3, -0.3, -1] })],
   [10.95, P({ twist: 0, lean: 0.02, hz: 0.8, hp: -0.2, LF: [0.02, 0.12], RF: [-0.04, -0.12], LH: [0.04, 0.21, 0.72], RH: [0.04, -0.21, 0.72], idle: 1, poleL: [-0.3, 0.3, -1], poleR: [-0.3, -0.3, -1] })],
-  [11.08, P({ twist: 0.15, lean: -0.22, hz: 0.76, hp: -0.4, hx: -0.12, LF: [-0.2, 0.13], RF: [-0.04, -0.12], LH: [0.3, 0.2, 1.4], RH: [0.32, -0.16, 1.32], idle: 1, poleL: [-0.3, 0.6, -0.5], poleR: [-0.3, -0.6, -0.5] }), 'snap'],
-  [12.4, P({ twist: 0.1, lean: -0.1, hz: 0.78, hp: -0.35, hx: -0.12, LF: [-0.2, 0.13], RF: [-0.04, -0.12], LH: [0.25, 0.22, 1.25], RH: [0.26, -0.18, 1.2], idle: 1, poleL: [-0.3, 0.6, -0.5], poleR: [-0.3, -0.6, -0.5] }), 'out']] };
+  [11.1, P({ twist: 0.1, lean: -0.2, hz: 0.76, hp: -0.35, hx: -0.14, LF: [0.02, 0.12], RF: [-0.32, -0.13], LH: [0.16, 0.2, 1.08], RH: [0.18, -0.18, 1.05], idle: 1, poleL: [-0.3, 0.6, -0.8], poleR: [-0.3, -0.6, -0.8] }), 'out'],
+  [12.4, P({ twist: 0.05, lean: -0.1, hz: 0.78, hp: -0.4, hx: -0.16, LF: [0.02, 0.12], RF: [-0.32, -0.13], LH: [0.1, 0.22, 0.95], RH: [0.12, -0.2, 0.92], idle: 1, poleL: [-0.3, 0.6, -0.8], poleR: [-0.3, -0.6, -0.8] }), 'out']] };
 
 // ---------------------------------------------------------------- fx: steam from hot rock in the rain, lava drips
 const PUFF = texCanvas(128, 128, (c, w, h) => { const gg = c.createRadialGradient(64, 64, 0, 64, 64, 64); gg.addColorStop(0, 'rgba(255,255,255,.85)'); gg.addColorStop(0.5, 'rgba(255,255,255,.3)'); gg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gg; c.fillRect(0, 0, w, h); });
@@ -103,7 +103,7 @@ const STEAM = Array.from({ length: 70 }, () => { const m = new THREE.Sprite(new 
 const DRIPS = Array.from({ length: 24 }, () => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 8, 6), flatM('#ffb040', 2)); m.visible = false; scene.add(m); return m; });
 function giantFx(t) {
   const c = G1.cool(t), r = rng(3), amt = c < 1 ? 0.35 + 0.65 * Math.sin(Math.PI * clamp(c, 0, 1)) : 0.1;
-  STEAM.forEach((m, i) => { const L = G1.lumps[Math.floor(r() * G1.lumps.length)], ph = (t * (0.25 + r() * 0.2) + r()) % 1; m.position.copy(L.m.position).add(V3((r() - 0.5) * 5, (r() - 0.5) * 5, 2 + ph * 20)); m.scale.setScalar(1.2 + ph * 5);
+  const UP = G1.lumps.filter(L => ['head', 'brow', 'padL', 'padR', 'chest', 'uaL', 'uaR'].includes(L.bn)); STEAM.forEach((m, i) => { const L = UP[Math.floor(r() * UP.length)], ph = (t * (0.25 + r() * 0.2) + r()) % 1; m.position.copy(L.m.position).add(V3((r() - 0.5) * 4, (r() - 0.5) * 4, 3 + ph * 16)); m.scale.setScalar(1.5 + ph * 5);
     m.material.opacity = amt * 0.17 * Math.sin(Math.PI * ph); m.visible = true; });
   DRIPS.forEach((m, i) => { const sd = i % 2 ? 'L' : 'R', J = rigC2(t), ph = (t * 0.7 + i * 0.137) % 1, base = J['wr' + sd]; m.position.copy(base).add(V3((r() - 0.5) * 1.5, (r() - 0.5) * 1.5, -ph * ph * base.z)); m.scale.setScalar(0.18 * (1 - ph * 0.5)); m.visible = c < 0.4; });
 }

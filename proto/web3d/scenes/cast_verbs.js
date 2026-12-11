@@ -38,7 +38,8 @@ function buildSet() {
   BELLOWS.leather = M(G2(ellipGeo(0.55, 0.36, 0.16, 24, 10, (x, y, z) => [x, y * (1 + 0.04 * Math.sin(z * 120)), z])), LEA, 0.008); BELLOWS.leather.position.set(BEL.x, BEL.y, 0.78);
   cyl(0.04, 0.6, STEEL, [BEL.x + 0.8, BEL.y, 0.78], 0.006).rotation.set(0, Math.PI / 2, 0);
   cyl(0.05, 1.3, WOOD, [BEL.x - 0.85, BEL.y, 0.65], 0.006);
-  BELLOWS.lever = M(G2(capsuleGeo(2.16, 0.03, 0.025, 10, 3)), WOOD, 0.006);
+  BELLOWS.lever = M(G2(capsuleGeo(1.62, 0.03, 0.025, 10, 3)), WOOD, 0.006);
+  for (const [dx, dy] of [[-0.5, -0.3], [0.5, -0.3], [-0.5, 0.3], [0.5, 0.3]]) box(0.06, 0.06, 0.55, WOOD, [BEL.x + dx, BEL.y + dy, 0.3], 0.004);   // stand
   BELLOWS.chain = M(G2(capsuleGeo(0.3, 0.012, 0.012, 6, 2)), STEEL, 0.003); BELLOWS.chain.userData.L = 0.3;
   const pin = M(G2(capsuleGeo(0.16, 0.02, 0.02, 8, 2)), STEEL, 0.003); segPlace(pin, V3(BEL.x - 0.85, BEL.y - 0.08, 1.15), V3(BEL.x - 0.85, BEL.y + 0.08, 1.15));
   // hearth with the fire (glow + flicker light)
@@ -86,7 +87,7 @@ const HAM = CK.hammerProp(), TONGS = CK.tongsProp(); bramA.held.R = HAM; bramA.h
 HOME.K = [V3(0.62, -0.62, 0), 2.3];
 const KST = P({ twist: 0, lean: 0.04, hz: 0.8, hp: 0, LF: [0.02, 0.12], RF: [-0.04, -0.12], LH: [0.04, 0.21, 0.72], RH: [0.04, -0.21, 0.72], idle: 1, poleL: [-0.3, 0.3, -1], poleR: [-0.3, -0.3, -1] });
 const KREACH = add(KST, { lean: 0.3, RH: [0.66, -0.1, 0.96], hp: 0.2, LF: [0.14, 0.12], poleR: [-0.3, -1, -0.3] });
-KEYS = { K: [[0, KST], [7.95, KST], [8.5, KREACH, 'io'], [8.55, add(KREACH, { RH: [0.63, -0.1, 0.97] }), 'snap'], [9.0, add(KREACH, { lean: 0.22, RH: [0.6, -0.1, 0.98], hp: 0.0 }), 'out']] };
+KEYS = { K: [[0, KST], [7.95, KST], [8.5, KREACH, 'io'], [8.55, add(KREACH, { RH: [0.63, -0.1, 0.97] }), 'snap'], [9.2, add(KREACH, { lean: 0.12, hx: -0.05, RH: [0.6, -0.1, 0.98], hp: 0.0 }), 'out']] };
 K_FACE = [[[0, 'calm'], [8.52, 'shock', 0.05]], [8.0], [[8.53, -0.7, 0.1]]];
 const kArm = t => { const J = rig('K', story(t)); const d = J.wrR.clone().sub(J.elR).normalize(); return [J.wrR.clone().addScaledVector(d, -0.1), d]; };
 CK.hold(bramA, 'L', (t) => { const w = clamp((t - 8.45) / 0.07, 0, 1); if (w <= 0) return [V3(), 0]; return [kArm(t)[0].add(V3(-0.04, 0, 0.05)), w]; });
@@ -94,7 +95,7 @@ bramA.gripDir = { L: (t) => t >= 8.5 ? kArm(t)[1] : null };
 
 // B: pump the bellows lever (both hands on the lever end, the lever pivots on the post)
 const LEV = { pivot: V3(BEL.x - 0.85, BEL.y, 1.15), len: 1.2 };
-const levA = t => -0.16 + 0.2 * Math.sin((t - 3.4) * Math.PI * 2 / 1.0 + Math.PI / 2);   // lever angle (rad), one pump per second
+const levA = t => -0.3 + 0.2 * Math.sin((t - 3.4) * Math.PI * 2 / 1.0 + Math.PI / 2);   // lever angle (rad), one pump per second
 const levEnd = (t, k = 1) => LEV.pivot.clone().add(V3(-Math.cos(levA(t)) * LEV.len * k, 0, Math.sin(levA(t)) * LEV.len * k));
 const bramB = CK.person('bram', { id: 'B', home: [V3(BEL.x - 2.32, BEL.y - 0.2, 0), 0.0],
   keys: t => PK(BRAM0, { hz: 0.76 + 0.035 * Math.sin((t - 3.4) * Math.PI * 2), lean: 0.2 - 0.06 * Math.sin((t - 3.4) * Math.PI * 2), LHc: CURL.grip, RHc: CURL.grip, LF: [0.12, 0.14], RF: [-0.2, -0.12] }),
@@ -120,18 +121,18 @@ const LIL = CK.person('lilia14', { home: [V3(4.84, 1.62, 0), -Math.PI / 2 + 0.12
 // Kirito for this shot stands at Lilia's right, his left hand down to hers
 const K_HANDS = { home: [V3(4.2, 1.6, 0), -Math.PI / 2 - 0.12], keys: [[9.9, add(KST, { LH: [0.1, 0.33, 0.74], poleL: [-0.3, 0.6, -1] })], [16, add(KST, { LH: [0.1, 0.33, 0.74], poleL: [-0.3, 0.6, -1] })]] };
 const kHand = t => { const J = rig('K', story(t)); const d = J.wrL.clone().sub(J.elL).normalize(); return J.wrL.clone().addScaledVector(d, 0.055); };
-CK.hold(LIL, 'R', t => [kHand(t).add(V3(0.08, 0, 0.1)), 1]); LIL.gripDir = { R: () => V3(0, -1, 0) };
+CK.hold(LIL, 'R', t => [kHand(t).add(V3(0.1, 0, 0.06)), 1]); LIL.gripDir = { R: () => V3(0, -1, -0.5).normalize() };
 
 // E: stagger: a townsman is shoved (from the front) and stumbles back three steps, arms flung, catches himself
-const TF = CK.townsfolk(4, { umbrella: false, female: false, home: [V3(4.6, -2.0, 0), -0.35] });
-const PUSH = CK.townsfolk(9, { umbrella: false, female: false, home: [V3(4.6 + 0.95 * Math.cos(-0.35), -2.0 + 0.95 * Math.sin(-0.35), 0), Math.PI - 0.35] });
+const TF = CK.townsfolk(4, { umbrella: false, female: false, col: 2, home: [V3(4.6, -2.0, 0), -0.35] });
+const PUSH = CK.townsfolk(12, { umbrella: false, female: false, col: 3, home: [V3(4.6 + 0.78 * Math.cos(-0.35), -2.0 + 0.78 * Math.sin(-0.35), 0), Math.PI - 0.35] });
 { const B0 = P0({ lean: 0.08 }); PUSH.keys = [[0, B0], [12.62, PK(B0, { LH: [0.18, 0.2, 1.12], RH: [0.18, -0.2, 1.12], LHc: CURL.open, RHc: CURL.open, LHr: 1.5, RHr: 1.5, lean: -0.02, hx: -0.06 })],
   [12.95, PK(B0, { LH: [0.48, 0.17, 1.12], RH: [0.48, -0.17, 1.12], LHc: CURL.open, RHc: CURL.open, LHr: 1.5, RHr: 1.5, lean: 0.26, hx: 0.08, LF: [0.25, 0.12] }), 'snap'],
   [13.6, PK(B0, { LH: [0.3, 0.22, 0.95], RH: [0.3, -0.22, 0.95], lean: 0.16, hx: 0.1, LF: [0.3, 0.12] }), 'out']];
   PUSH.face = [[[0, 'rage, frown, zigzag']], [13.8], []]; }
 const ST0 = P0(), T0s = 12.95;
-TF.keys = [[0, ST0], [T0s, ST0], [T0s + 0.07, PK(ST0, { lean: -0.32, hp: -0.35, hx: -0.05, LH: [0.32, 0.32, 1.25], RH: [0.28, -0.36, 1.2], LHc: CURL.open, RHc: CURL.open }), 'snap'],
-  [T0s + 0.32, PK(ST0, { lean: -0.26, hp: -0.25, hx: -0.2, RF: [-0.36, -0.13], LH: [0.2, 0.42, 1.4], RH: [0.1, -0.45, 1.1], LHc: CURL.open, RHc: CURL.open }), 'out'],
+TF.keys = [[0, ST0], [T0s, ST0], [T0s + 0.07, PK(ST0, { lean: -0.32, hp: -0.35, hx: -0.05, LH: [-0.12, 0.4, 1.3], RH: [-0.08, -0.42, 1.25], LHc: CURL.open, RHc: CURL.open }), 'snap'],
+  [T0s + 0.32, PK(ST0, { lean: -0.26, hp: -0.25, hx: -0.2, RF: [-0.36, -0.13], LH: [-0.05, 0.48, 1.42], RH: [-0.1, -0.46, 1.2], LHc: CURL.open, RHc: CURL.open }), 'out'],
   [T0s + 0.58, PK(ST0, { lean: -0.14, hp: -0.1, hx: -0.44, RF: [-0.36, -0.13], LF: [-0.6, 0.15], LH: [-0.05, 0.5, 1.3], RH: [0.25, -0.42, 1.35], LHc: CURL.open, RHc: CURL.wave, twist: 0.2 }), 'io'],
   [T0s + 0.86, PK(ST0, { lean: 0.12, hp: 0.12, hx: -0.66, hz: 0.72, RF: [-0.78, -0.12], LF: [-0.6, 0.15], LH: [0.18, 0.24, 1.02], RH: [0.14, -0.24, 1.02], twist: -0.1 }), 'io'],
   [T0s + 1.3, PK(ST0, { lean: 0.06, hx: -0.69, hz: 0.77, RF: [-0.78, -0.12], LF: [-0.6, 0.15], LH: [0.05, 0.21, 0.74], RH: [0.05, -0.21, 0.74] }), 'out']];
@@ -143,7 +144,7 @@ const HOLDS = { L: [], R: [] }, FH = { L: [], R: [] };
 for (let i = 0; i < 6; i++) { HOLDS.L.push(V3(WALL.x - 0.1, WALL.y + 0.2, 1.32 + i * 0.34)); HOLDS.R.push(V3(WALL.x - 0.14, WALL.y - 0.34, 1.33 + i * 0.34)); FH.L.push(V3(WALL.x - 0.14, WALL.y + 0.04, 0.3 + i * 0.34)); FH.R.push(V3(WALL.x - 0.14, WALL.y - 0.22, 0.45 + i * 0.34)); }
 const CT0 = 14.5, CTM = 0.42;
 const HOLD_M = toon('#d8d0c4', '#6a6058', { rim: '#ffffff', rimAmt: 0.6 });
-for (const arr of [HOLDS.L, HOLDS.R, FH.L, FH.R]) for (const p of arr) { const m = M(CK.lumpGeo(0.06, 0.07, 0.04, Math.round(p.z * 100 + p.y * 10), 0.3, 10, 7), HOLD_M, 0.004); m.position.copy(p).add(V3(0.06, 0, -0.03)); }   // a move every 0.42 s: R hand, L foot, L hand, R foot
+for (const arr of [HOLDS.L, HOLDS.R, FH.L, FH.R]) for (const p of arr) { const m = M(CK.lumpGeo(0.06, 0.07, 0.04, Math.round(p.z * 100 + p.y * 10), 0.3, 10, 7), HOLD_M, 0.004); m.position.copy(p).add(V3(0.035, 0, -0.045)); }   // a move every 0.42 s: R hand, L foot, L hand, R foot
 const climbIdx = (t, limb) => { const ph = { RH: 0, LF: 1, LH: 2, RF: 3 }[limb], n = Math.max(0, (t - CT0) / CTM - ph); const k = Math.floor(n / 4), u = clamp((n - 4 * k) / 0.85, 0, 1); return [k, n < 0 ? 0 : u]; };
 const limbAt = (arr, t, limb, away) => { const [k, u] = climbIdx(t, limb); const a = arr[Math.min(k, arr.length - 1)], b = arr[Math.min(k + 1, arr.length - 1)]; return a.clone().lerp(b, ss(u)).add(V3(-away * Math.sin(Math.PI * u), 0, 0)); };
 CL.keys = t => { const rise = clamp((t - CT0) / (CTM * 4), 0, 3) * 0.34; return P0({ hz: 0.84 + rise, hx: 0.0, lean: 0.12, hp: 0.35, LHc: CURL.grip, RHc: CURL.grip, LHr: -0.4, RHr: -0.4, LH: [0.4, 0.2, 1.6], RH: [0.4, -0.2, 1.7], poleL: [-0.2, 1, -1], poleR: [-0.2, -1, -1] }); };
@@ -177,9 +178,9 @@ const CAMS = {
   hammer: t => [V3(0.85, -1.05, 1.32), V3(-0.55, 0.15, 1.05), 30],
   bellows: t => [V3(BEL.x - 0.9, BEL.y - 2.6, 1.35), V3(BEL.x - 1.25, BEL.y, 0.95), 28],
   quench: t => [V3(BAR.x + 0.6, BAR.y - 1.9, 1.35), V3(BAR.x - 0.3, BAR.y + 0.2, 0.95), 30],
-  catch: t => t < 8.75 ? [V3(-0.05, -3.5, 1.6), V3(0.0, -0.2, 1.1), 28 + (t - 7.8) * 1.5] : [V3(0.15, -1.0, 1.25), V3(0.25, -0.12, 0.98), 40],
+  catch: t => t < 8.75 ? [V3(1.1, 1.6, 1.5), V3(-0.05, -0.25, 1.05), 28 + (t - 7.8) * 1.5] : [V3(0.75, 0.55, 1.3), V3(0.2, -0.2, 0.98), 42 + (t - 8.75) * 3],
   hands: t => t < 10.45 ? [V3(4.5, 0.85, 0.82), V3(4.52, 1.62, 0.76), 45] : [V3(4.8, 0.0, 1.35), V3(5.05, 1.6, 1.25), 38],
-  stagger: t => [V3(4.3, -6.0, 1.3), V3(4.5, -2.0, 1.0), 28],
+  stagger: t => [V3(4.4, -5.6, 1.55), V3(4.5, -2.0, 1.0), 28],
   climb: t => { const z = 1.1 + clamp((t - 14.5) / 2, 0, 1) * 0.6; return [V3(WALL.x - 3.4, WALL.y - 2.6, z), V3(WALL.x - 0.3, WALL.y - 0.1, z + 0.1), 26]; },
 };
 function grade(seed) {
@@ -200,13 +201,13 @@ function renderFrame(t) {
     if (w > 0) CK.fit(bramA, 'R', t, top, () => HAM.userData.face(), w); else { bramA.hoffV.R = V3(); bramA._c.clear(); CK.pose(bramA, t); } }
   if (sh === 'catch' && t >= 8.5) CK.fit(bramA, 'L', t, kArm(t)[0], CK.fistAt(bramA, 'L')); else if (bramA.hoffV && sh === 'catch') { bramA.hoffV.L = V3(); bramA._c.clear(); CK.pose(bramA, t); }
   if (sh === 'bellows') { CK.fit(bramB, 'L', t, levEnd(t, 0.97), CK.fistAt(bramB, 'L')); CK.fit(bramB, 'R', t, levEnd(t, 0.84), CK.fistAt(bramB, 'R')); }
-  if (sh === 'hands') CK.fit(LIL, 'R', t, kHand(t).add(V3(0.0, 0, 0.085)), CK.palmAt(LIL, 'R'));
+  if (sh === 'hands') CK.fit(LIL, 'R', t, kHand(t).add(V3(0.05, -0.01, 0.06)), CK.palmAt(LIL, 'R'));
   // bellows lever + board, fire flicker
-  { const a = LEV.pivot, b = levEnd(t), far = a.clone().add(a.clone().sub(b).multiplyScalar(0.8)); segPlace(BELLOWS.lever, b, far); const open = 0.5 + 0.5 * Math.sin((t - 3.4) * Math.PI * 2 + Math.PI / 2); { const bot = V3(far.x, far.y, 0.95 + open * 0.12); segPlace(BELLOWS.chain, far, bot); BELLOWS.chain.scale.z = far.distanceTo(bot) / 0.3; } BELLOWS.top.position.z = 0.9 + open * 0.12; BELLOWS.leather.scale.z = 0.75 + open * 0.55; BELLOWS.leather.position.z = 0.78 + open * 0.06;
+  { const a = LEV.pivot, b = levEnd(t), far = a.clone().add(a.clone().sub(b).multiplyScalar(0.35)); segPlace(BELLOWS.lever, b, far); const bz = far.z - 0.3, open = clamp((bz - 0.87) / 0.17, 0, 1); { const bot = V3(far.x, far.y, bz + 0.05); segPlace(BELLOWS.chain, far, bot); BELLOWS.chain.scale.z = far.distanceTo(bot) / 0.3; } BELLOWS.top.position.z = bz; BELLOWS.leather.scale.z = 0.75 + open * 0.55; BELLOWS.leather.position.z = 0.78 + open * 0.06;
     const pump = sh === 'bellows' ? 1 - open : 0.3; FIRE_L.intensity = 10 + 6 * pump + 2 * Math.sin(t * 23) + 1.5 * Math.sin(t * 37); for (const [i, m] of FIRE.entries()) m.material.userData.U.uEAmt.value = 0.6 + 0.5 * pump + 0.2 * Math.sin(t * 9 + i); }
   if (t >= 7.8) { bramA.held.L = null; bramA.grip.L = false; TONGS.position.set(ANV.x - 0.38, ANV.y + 0.05, ANV_TOP + 0.02); TONGS.quaternion.setFromEuler(new THREE.Euler(Math.PI / 2, 0, -1.45)); TONGS.scale.setScalar(1); }
   else { bramA.held.L = TONGS; bramA.grip.L = true; }
-  TONGS.userData.heat(sh === 'hammer' || sh === 'catch' ? 0.85 - t * 0.04 : 0.8);
+  TONGS.userData.heat(sh === 'hammer' ? 0.85 - t * 0.04 : 0.9);
   TONGS2.userData.heat(t < 6.62 ? 1 : clamp(1 - (t - 6.62) * 3, 0, 1));
   if (sh === 'quench' && !STEAM_AT) { const keep = t; bramC._c.clear(); CK.pose(bramC, 6.64); STEAM_AT = TONGS2.userData.tip(); bramC._c.clear(); CK.pose(bramC, keep); }
   HAM.userData.hitPos = BAR_ON.clone().add(V3(0, 0, 0.03));
