@@ -246,11 +246,11 @@ function kHome(t) {
 // how deep the steel (and later the tungsten) feet have sunk into the planks
 function sinkZ(t) {
   let z = 0;
-  if (t >= 9.62) z = 0.04 * EASE.snap(clamp((t - 9.62) / 0.06, 0, 1));
-  if (t >= 9.98) z = 0.04 + 0.03 * EASE.snap(clamp((t - 9.98) / 0.06, 0, 1));
-  if (t >= 10.1) z = 0.07 + 0.005 * clamp((t - 10.1) / 3.0, 0, 1);
-  if (t >= 13.4) z = 0.075 + 0.015 * EASE.io(clamp((t - 13.4) / 1.5, 0, 1));   // ankle deep: the sneakers stay readable in the dented boards
-  if (t >= 18.8) z = 0.09 * (1 - EASE.io(clamp((t - 18.8) / 0.45, 0, 1)));   // diamond: light again, he steps up out of the holes
+  if (t >= 9.62) z = 0.06 * EASE.snap(clamp((t - 9.62) / 0.06, 0, 1));
+  if (t >= 9.98) z = 0.06 + 0.06 * EASE.snap(clamp((t - 9.98) / 0.06, 0, 1));   // two 2-frame drops: ankle, then shin
+  if (t >= 10.1) z = 0.12 + 0.01 * clamp((t - 10.1) / 3.0, 0, 1);
+  if (t >= 13.4) z = 0.13 + 0.04 * EASE.io(clamp((t - 13.4) / 1.5, 0, 1));   // the insert: he keeps sliding down into the bowed boards
+  if (t >= 18.8) z = 0.17 * (1 - EASE.io(clamp((t - 18.8) / 0.45, 0, 1)));   // diamond: light again, he steps up out of the holes
   if (t >= 30.85 && t < TCUT) z = 0.03 * EASE.in(clamp((t - 30.85) / 0.45, 0, 1));
   return z;
 }
@@ -500,7 +500,7 @@ S(5.45, 7.54, 'c05_s005', { cam: (t, u) => look(V3(2.42, 1.62, 1.25), V3(3.52, 0
 S(7.54, 9.45, 'c05_s006', { cam: (t, u) => look(C_STEEL.clone().add(V3(0.06, 0.3, 0.17)), C_STEEL.clone().add(V3(-0.02, 0.0, 0.0)), 40), dof: 7, fg: () => K_ALL().concat(ITEMS()),
   ov: (t, st) => FX.touchCount(t, { t0: 7.6, at: C_STEEL, r: 170, pace: 'slow', tint: '#e4eef8' }) });
 // s006b wide, low at floor level: the whole body steel, the boards bow and split, two sharp drops
-S(9.45, 10.2, 'c05_s006b', { cam: (t, u) => look(V3(2.6, 0.3, 0.22), V3(2.2, 1.85, 0.75), 20), dof: 0 });
+S(9.45, 10.2, 'c05_s006b', { cam: (t, u) => look(V3(1.35, 0.7, 0.4), V3(2.2, 1.85, 0.42), 20), dof: 0 });   /* feet and a metre of boards in the lower third: the two drops read */
 // s008 medium push in: odometer 540 kg
 S(10.2, 12.45, 'c05_s008', { cam: (t, u) => look(V3(3.2 - 0.12 * u, -0.45 + 0.12 * u, 1.6), V3(2.2, 1.88, 1.2), 27 + 3 * EASE.io(u)), dof: 2, fg: () => K_ALL(),
   ov: (t, st) => FX.odometer(t, { t0: 10.75, value: 540, suffix: ' kg', at: [W * 0.62, H * 0.34], anchor: V3(KX + 0.05, KY - 0.15, 1.15), size: 104, dur: 1.1, hold: 0.7 }) });
