@@ -303,7 +303,7 @@ function buildForge() { const n0__ = scene.children.length; try {
     forgeRod(V3(ax - 0.26, ay - 0.17, 0.5), V3(ax - 0.44, ay - 0.47, 0.04), 0.01, forgeDark('#4a4440', '#141210', { rim: '#ffc080' }), 0.003);
     // the bar being worked: glowing at the tip
     const barT = texCanvas(256, 8, (c, w, h) => { const g2 = c.createLinearGradient(0, 0, w, 0); g2.addColorStop(0, '#2a2422'); g2.addColorStop(0.5, '#3a2a22'); g2.addColorStop(0.7, '#c83a10'); g2.addColorStop(0.85, '#ff9a30'); g2.addColorStop(1, '#fff0a0'); c.fillStyle = g2; c.fillRect(0, 0, w, h); });
-    const bar = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.035, 0.035), new THREE.MeshBasicMaterial({ map: barT })); bar.position.set(ax - 0.05, ay - 0.04, 0.855); bar.rotation.z = 0.12 + Math.PI; scene.add(bar); FORGE_LIVE.bar = bar; }
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.035, 0.035), new THREE.MeshBasicMaterial({ map: barT })); bar.position.set(ax - 0.05, ay - 0.04, 0.855); bar.userData.x0 = ax - 0.05; bar.userData.y0 = ay - 0.04; bar.rotation.z = 0.12 + Math.PI; scene.add(bar); FORGE_LIVE.bar = bar; }
 
   // ---- the sky-iron hammer on a bent rusty nail above the anvil (swings a little on each strike)
   { const G2 = new THREE.Group(); G2.position.copy(FORGE_NAIL); scene.add(G2); FORGE_LIVE.hammer = G2;
