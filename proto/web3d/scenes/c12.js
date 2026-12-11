@@ -311,7 +311,10 @@ const SHOTS = [
   { id: 's027', a: 48.9, b: 51.13, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const h = LC_AT.clone().add(V3(0, 0, 1.38)); return [h.clone().addScaledVector(VF, 0.7).addScaledVector(VL, -0.85).add(V3(0, 0, -0.02)), h.clone().add(V3(0, 0, -0.1)), 36]; } },
   { id: 's028', a: 51.13, b: 53.0, v: 'dawn', cam: u => [MIDC().addScaledVector(VF, 1.9).addScaledVector(VL, -0.5).add(V3(0, 0, 4.6 + 0.8 * EASE.io(u))), MIDC().add(V3(0, 0, -0.5)), 34] },   /* tilted toward Vey's face: his head no longer covers the palm on the cheek */
   { id: 's029', a: 53.0, b: 54.0, v: 'dawn', ring: ['Y', 'P'], cam: u => [MIDC().addScaledVector(VF, 0.6).add(V3(0, 0, 2.4)), MIDC().add(V3(0, 0, -0.3)), 32] },
-  { id: 's030', a: 54.0, b: 57.34, v: 'dawn', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 1.9 - 0.25 * EASE.io(u)).addScaledVector(VL, 0.1).add(V3(0, 0, -0.05)), VHC.clone().addScaledVector(VL, 0.22).add(V3(0, 0, -0.18)), 30] },
+  { id: 's030', a: 54.0, b: 57.34, v: 'dawn', dof: 1, cam: u => { const t = 54.0 + 3.34 * u;
+    /* lead: a hands-only insert (his palm on the cheek, Vey's hand closing over it) from below and to the side, then the two-shot */
+    if (t < 56.6) { const hp = KC.o.glR.position.clone(), k = EASE.io(clamp((t - 54.0) / 2.6, 0, 1)); for (const m of HOOD) m.visible = false; return [hp.clone().addScaledVector(VF, 0.52 - 0.06 * k).addScaledVector(VL, -0.04).add(V3(0, 0, -0.12)), hp.clone().add(V3(0, 0, -0.04)), 40]; }
+    for (const m of HOOD) m.visible = true; return [VHC.clone().addScaledVector(VF, 1.9 - 0.25 * EASE.io(u)).addScaledVector(VL, 0.1).add(V3(0, 0, -0.05)), VHC.clone().addScaledVector(VL, 0.22).add(V3(0, 0, -0.18)), 30]; } },
   { id: 's031', a: 57.34, b: 59.44, v: 'dawn', cam: u => [DK.clone().addScaledVector(DFWD, 3.0).addScaledVector(DLFT, 3.0).add(V3(0, 0, 0.55 - 0.05 * u)), DK.clone().addScaledVector(DLFT, -0.35).add(V3(0, 0, 0.75)), 26] },
   { id: 's032', a: 59.44, b: 60.94, v: 'dawn', dof: 1, cam: u => { const h = CK.rigC(VH, 59.6).hc; return [h.clone().addScaledVector(DFWD, 1.05).addScaledVector(DLFT, 0.3).add(V3(0, 0, -0.05)), h.clone().add(V3(0, 0, -0.06)), 38]; } },
   { id: 's033', a: 60.94, b: 62.44, v: 'dawn', dof: 1, cam: u => { HOME.K = [DK, YAW_D]; KEYS.K = KEYS_D; cache.clear(); const h = rig('K', 61.2).hc; return [h.clone().addScaledVector(DFWD, 1.0).addScaledVector(DLFT, -0.35).add(V3(0, 0, -0.04)), h.clone().add(V3(0, 0, -0.06)), 38]; } },
@@ -342,7 +345,7 @@ function poseAll(t) {
   else if (ph === 'C') CK.fit(LIL, 'L', t, pL.clone().add(V3(0, 0, -0.035)).addScaledVector(VF, -CLASP_X), CK.palmAt(LIL, 'L'));   /* palm to palm beside his hand: inside it her black hand vanished */
   else CK.fit(LIL, 'R', t, pL.clone().add(V3(0, 0, 0.045)), CK.palmAt(LIL, 'R'));
   // Vey's stone face; at s030 his own (human) hand rises out of the rock and covers Kirito's
-  if (ph !== 'D') { const w = ss((t - 54.6) / 1.3); if (w > 0) CK.hold(VB, 'L', () => [KC.o.glR.position.clone().addScaledVector(CN, 0.05).add(V3(0, 0, 0.02)), w]); CK.pose(VB, t); veyStone(t);
+  if (ph !== 'D') { const w = ss((t - 54.7) / 0.9); if (w > 0) CK.hold(VB, 'L', () => [KC.o.glR.position.clone().addScaledVector(CN, 0.05).add(V3(0, 0, 0.02)), w]); CK.pose(VB, t); veyStone(t);
     const armOut = t > 54.4; for (const k of ['uaL', 'faL']) VB.o[k].visible = armOut; CK.handVisible(VB.hands.L, armOut);
     for (const k of ['uaR', 'faR', 'tgL', 'tgR', 'shL', 'shR', 'ftL', 'ftR', 'soL', 'soR', 'pelvis']) if (VB.o[k]) VB.o[k].visible = false; CK.handVisible(VB.hands.R, false); }
   else { CK.pose(VH, t); }
@@ -420,7 +423,7 @@ function renderFrame(t) {
   if (ph !== 'D') { CK.pose(VB, t); for (const k of ['uaR', 'faR', 'tgL', 'tgR', 'ftL', 'ftR', 'soL', 'soR', 'pelvis']) if (VB.o[k]) VB.o[k].visible = false; CK.handVisible(VB.hands.R, false); const armOut = t > 54.4; for (const k of ['uaL', 'faL']) VB.o[k].visible = armOut; CK.handVisible(VB.hands.L, armOut); for (const sk of VB.skirts) sk.mesh.visible = false; }
   giantLive(t, S); moss(t); puffs(t);
   const cm = S.cam(u); look(cm[0], cm[1], cm[2], cm[3] || 0); cam.updateMatrixWorld();
-  const INS = { s001: 260, s003: 40, s004: 40, s012: 6, s019: 5, s020: 5, s023a: 5, s023b: 5, s024: 5, s025: 5, s029: 4, s022: 22, s027: 22 }; INS_L.intensity = INS[S.id] || 0; INS_L.distance = S.id === 's001' ? 45 : S.id < 's005' ? 12 : 3; if (S.id === 's001') INS_L.color.set('#9fb4ff'); else INS_L.color.set('#ffc890'); INS_L.position.copy(cm[0]).add(V3(0, 0, S.id < 's005' ? 2.5 : 0.6));
+  const INS = { s001: 260, s003: 40, s004: 40, s012: 6, s019: 5, s020: 5, s023a: 5, s023b: 5, s024: 5, s025: 5, s029: 4, s022: 22, s027: 22, s030: 6 }; INS_L.intensity = INS[S.id] || 0; INS_L.distance = S.id === 's001' ? 45 : S.id < 's005' ? 12 : 3; if (S.id === 's001') INS_L.color.set('#9fb4ff'); else INS_L.color.set('#ffc890'); INS_L.position.copy(cm[0]).add(V3(0, 0, S.id < 's005' ? 2.5 : 0.6));
   if (CRACKG) { CRACKG.visible = S.id === 's003'; if (CRACKG.visible) { const k = clamp((t - 3.25) / 0.45, 0, 1); CRACKG.material.color.set('#ffb050').lerp(new THREE.Color('#140806'), k); } }
   riverLive(t);
   g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.filter = 'none';
