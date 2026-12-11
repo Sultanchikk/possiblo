@@ -21,7 +21,7 @@ const GARAGE = Object.assign({ build: GARAGE_SET.build, lighting: GARAGE_SET.lig
 const SCHOOL = Object.assign({ build: SCHOOL_SET.build, lighting: SCHOOL_SET.lighting, live: schoolLive, grade: schoolGrade }, envOf(SCHOOL_SET));
 const LAKE = Object.assign({ build: LAKE_SET.build, lighting: LAKE_SET.lighting, live: lakeLive, glitter: () => {}, dragonflies: t => lakeOverlay(t, { dragonflies: true }), grade: lakeGrade }, envOf(LAKE_SET));
 //#include lib/kmat.js
-KMAT.iron = { b: '#8a8690', m: '#55525a', s: '#242228', sp: '#c8c0b8', k: 0.05, pat: 4, e: 0.25 };   // cast iron (the radiator Friday)
+KMAT.iron = { b: '#6e6a72', m: '#46434a', s: '#1c1a20', sp: '#e8b890', k: 0.05, pat: 4, e: 0.12 };   // cast iron (the radiator Friday)
 
 // ---------------------------------------------------------------- small helpers
 const R = rng(303);
@@ -695,11 +695,11 @@ shot(38.62, 41.82, 'garage', (k, d) => {
   CRATE.visible = true; CRATE.position.set(-0.42, 4.48, 0.2);
   const J = K(k, [KSEAT[0], KSEAT[1] + 0.25], [[0, sitFace({ LH: [0.32, 0.22, hz2(0.62)], RH: [0.32, -0.22, hz2(0.62)], hp: 0.08, cL: 0.5, cR: 0.5 })]], [[[0, 'bliss']], [2.2], [[0, -0.6, -0.2]]], { bareL: true, bareR: true, mat: ['iron', null, 60, V3(0, 0, -9)] });
   const wh = J.hip.clone().add(V3(0, 0, 0.3));
-  L(k, [V3(-0.42, 4.48, 0.4), 0.15], [[0, P0({ hz: 0.12, hx: -0.06, lean: 0.25, LF: [0.38, 0.13], RF: [0.36, -0.13], LFz: -0.38, RFz: -0.38, hp: 0.12, LHc: CURL.open, RHc: CURL.open })]], [[[0, 'happy, level, smile']], [1.6], []],
-    { ht: { L: () => [wh.clone().add(V3(-0.2, -0.12, 0.1 + 0.02 * Math.sin(k * 3))), 1], R: () => [wh.clone().add(V3(-0.22, 0.08, 0.05 + 0.02 * Math.sin(k * 3 + 1))), 1] } });
+  L(k, [V3(-0.42, 4.48, 0.4), 0.75], [[0, P0({ hz: 0.12, hx: -0.06, lean: 0.25, LF: [0.38, 0.13], RF: [0.36, -0.13], LFz: -0.38, RFz: -0.38, hp: 0.12, LHc: CURL.open, RHc: CURL.open })]], [[[0, 'happy, level, smile']], [1.6], []],
+    { ht: { L: () => [wh.clone().add(V3(-0.36, -0.12, 0.2 + 0.02 * Math.sin(k * 3))), 1], R: () => [wh.clone().add(V3(-0.38, 0.1, 0.16 + 0.02 * Math.sin(k * 3 + 1))), 1] } });   // palms held up to the warmth, not touching
   PROP.socks.visible = true; PROP.socks.position.copy(J.shL.clone().add(V3(0, 0, 0.06))); PROP.socks.rotation.z = KSEAT[1];
   steam(k, J.shL.clone().add(V3(0, 0, 0.0)), [0.15, 0.15], 8, { size: 0.12, rise: 0.4, op: 0.35, rate: 0.7 });
-  camL(k, d, [V3(-1.0, 5.6, 1.25), V3(-0.05, 4.62, 0.95)], [V3(-0.92, 5.5, 1.22), V3(-0.05, 4.62, 0.97)], 26);
+  PROP.ball.visible = false; camL(k, d, [V3(-0.3, 5.75, 1.55), V3(-0.05, 4.6, 0.95)], [V3(-0.27, 5.68, 1.52), V3(-0.05, 4.6, 0.96)], 26);   // 3/4 front across the bench
   pre(() => { const [x, y] = P2(J.hc.clone().add(V3(0, 0, 0.3))); const c2 = document.createElement('canvas'); c2.width = 520; c2.height = 380; c2.getContext('2d').drawImage(cv, x - 260, y - 300, 520, 380, 0, 0, 520, 380);
     g.save(); for (let yy = 0; yy < 380; yy += 4) g.drawImage(c2, 0, yy, 520, 4, x - 260 + Math.sin(yy * 0.09 + k * 9) * 4 * (1 - yy / 380), y - 300 + yy, 520, 4); g.restore(); });
   over(() => GARAGE.moths(38.62 + k));
