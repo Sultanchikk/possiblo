@@ -1,0 +1,937 @@
+- id: c04_s001
+  kind: action
+  lines: []
+  src: 'a narrow street at dusk. A stone forge with an orange door, sparks spitting out of the chimney. A hand-painted sign: "BRAM. IRON." SFX:
+    rhythmic hammering.'
+  dur: 2.1
+  set: forge_exterior
+  size: wide
+  camera: crane
+  light: dusk blue street, the open orange door the brightest thing in frame, chimney sparks lit orange against the blue sky
+  cast:
+  - who: townsfolk
+    n: 2
+    do:
+    - walk
+    face: normal, level, dash
+  fx:
+  - sparkles
+  text: BRAM. IRON.
+  sfx:
+  - hammer_on_iron_rhythm
+  - chimney_sparks_crackle
+  - street_wind
+  music: forge_theme_low
+  note: 'crane down from roof level past the spitting chimney (sparks drift through frame, a pigeon lifts off the gutter at every hammer blow)
+    to the hand-painted sign swinging on its bracket; each hammer beat pulses the door light on the wet cobbles; two townsfolk walk past in the
+    far background; 5 layers: chimney sparks fg, sign, forge front, street, mountain and the thin volcano smoke far back'
+  dur_plan: 3.0
+  t0: 0.0
+- id: c04_s002
+  kind: narrator
+  lines:
+  - The only person in town who isn't afraid of you is a blacksmith.
+  dur: 2.33
+  set: forge_exterior
+  size: wide
+  camera: track
+  light: dusk blue, lit shop windows, the forge door orange at the end of the street
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - walk
+    - stop
+    face: normal, level, dash
+  - who: townsfolk
+    n: 4
+    do:
+    - walk
+    - flinch
+    - turn
+    face: normal, raised, o
+  - who: bram
+    do:
+    - stand
+    - nod
+    face: normal, level, dash
+  fx: []
+  text: null
+  sfx:
+  - footsteps_cobble
+  - shutter_slam
+  - hammer_on_iron_rhythm
+  music: forge_theme_low
+  note: 'low track behind Kirito (gloves on, hood up) down the street; a woman pulls her washing in, a shopkeeper drops his shutter, a man crosses
+    to the other side, a cat bolts | then (medium, static) at "blacksmith": reverse from inside the forge door, over Bram''s bald shoulder: the
+    only one who does not move, he just jerks his chin at the anvil; marks hidden by gloves and sleeves'
+  dur_plan: 5.8
+  t0: 2.1
+  audio:
+  - file: n04.mp3
+    start: 0.005
+    end: 4.139
+    at: -2.0
+- id: c04_s003
+  kind: action
+  lines: []
+  src: 'inside. Bram, small, old, bald, forearms like ropes, hammers a glowing bar on the anvil without looking up. SFX: hammer on hot iron, a
+    bellows breathing.'
+  dur: 2.1
+  set: forge
+  size: close
+  camera: static
+  light: orange forge fire from the left, deep black shadows, the glowing bar lights Bram's face from below
+  cast:
+  - who: bram
+    do:
+    - hammer
+    face: normal, level, grim
+  fx:
+  - sparkles
+  - flash
+  text: null
+  sfx:
+  - hammer_on_hot_iron
+  - bellows_breathing
+  - spark_scatter
+  music: null
+  note: camera at anvil height, the glowing bar filling the bottom of frame; each 2-frame strike throws a fan of sparks across the lens and a
+    1-frame flash; rope-like forearm tendons flex on impact; he never looks up; bellows heave by themselves in the background, a kettle on the
+    forge edge rattles; burn-scarred left hand holds the tongs
+  dur_plan: 3.0
+  t0: 4.43
+- id: c04_s004
+  kind: narrator
+  lines:
+  - Bram is seventy-four.
+  - He has made knives for forty years.
+  - He has never said a single thing was good.
+  dur: 5.94
+  set: forge
+  size: extreme_close
+  camera: push_in
+  light: forge fire raking across the wrinkles, sweat beads lit orange
+  cast:
+  - who: bram
+    do:
+    - hammer
+    face: normal, level, grim
+  fx:
+  - pop_text
+  - sparkles
+  text: '74'
+  sfx:
+  - hammer_on_hot_iron
+  - blade_shing
+  - fire_crackle
+  - metal_clang_bucket
+  music: null
+  note: 'level, square on Bram''s face (bible: never from below); deep wrinkles, white stubble, one eyebrow singed; "74" pops in chalk style beside
+    his head on the strike | then (c04_s005, medium, track): track along a long wall rack of knives, hundreds of them, each catching a moving
+    glint of fire as the camera passes; Bram soft in the background at the anvil; ends on a row of faded chalk tally marks counting years | then
+    (c04_s006, medium, static): comedy beat: Bram lifts a perfect, mirror-bright knife, a sparkle glints along its edge, he squints at it for
+    one beat and drops it into a scrap bucket already full of equally perfect knives; clang; he does not even watch it land'
+  dur_plan: 9.0
+  t0: 6.53
+  merged:
+  - c04_s005
+  - c04_s006
+  audio:
+  - file: n04.mp3
+    start: 4.139
+    end: 6.045
+    at: -2.0
+  - file: n04.mp3
+    start: 6.045
+    end: 8.625
+    at: 0.11
+  - file: n04.mp3
+    start: 8.625
+    end: 11.475
+    at: 2.89
+- id: c04_s007
+  kind: narrator
+  lines:
+  - He sharpens the town's knives and mends its gates.
+  dur: 3.32
+  set: forge
+  size: insert
+  camera: static
+  light: grindstone sparks the only light, then dusk blue outside
+  cast:
+  - who: bram
+    do:
+    - grind_knife
+    face: normal, level, grim
+  fx:
+  - sparkles
+  text: null
+  sfx:
+  - grindstone_whine
+  - gate_creak
+  - hammer_tap
+  music: null
+  note: 'insert: a kitchen knife on the spinning grindstone, a comet tail of sparks across frame | then (wide, static) at "gates": forge_exterior,
+    Bram knocks a bent iron garden gate straight with three taps; it swings shut and latches by itself'
+  dur_plan: 4.1
+  t0: 12.47
+  audio:
+  - file: n04.mp3
+    start: 11.475
+    end: 14.6
+    at: -0.0
+- id: c04_s008
+  kind: narrator
+  lines:
+  - People say he once hammered a dent out of a truck with his bare fist.
+  dur: 4.38
+  set: forge_exterior
+  size: medium
+  camera: snap_zoom
+  light: 'rumour look: hot noon, sun-bleached, slightly grainy and warm, like a told story'
+  cast:
+  - who: townsfolk
+    n: 3
+    do:
+    - talk
+    - point
+    face: normal, raised, o
+  - who: bram
+    do:
+    - punch_ground
+    - stand
+    face: normal, level, grim
+  fx:
+  - flash
+  - slowmo
+  text: null
+  sfx:
+  - gossip_murmur
+  - fist_on_steel_boom
+  - truck_door_rattle
+  music: null
+  note: 'three townsfolk whisper behind their hands, pointing | then (medium, static) the told story: an unbranded old pickup with a huge dent
+    in its door; younger Bram (same apron, still bald) walks up and punches the dent from inside the cab door with his bare fist; boom, 1-frame
+    white impact frame; the door pops flat and the wing mirror falls off | then (insert, snap_zoom): the door now perfectly smooth, with a dent
+    the shape of a fist on the other side; verb punch_ground used as a straight downward/forward punch'
+  dur_plan: 6.6
+  t0: 15.79
+  audio:
+  - file: n04.mp3
+    start: 14.6
+    end: 18.775
+    at: 0.0
+- id: c04_s009
+  kind: dialogue
+  lines:
+  - 'Bram: Gloves off. Touch the anvil.'
+  dur: 3.02
+  set: forge
+  size: medium
+  camera: static
+  light: orange fire between them, Kirito's face half in shadow
+  cast:
+  - who: bram
+    do:
+    - talk
+    - point
+    face: normal, level, dash
+  - who: kirito
+    age: 17
+    do:
+    - pull_glove_off
+    face: normal, raised, dash
+  fx: []
+  text: null
+  sfx:
+  - leather_creak
+  - fire_crackle
+  music: null
+  note: 'over Bram''s shoulder (anvil between them); Bram points with the hammer without looking; Kirito pulls both gloves off, left then right,
+    and tucks them in his pocket; marks visible now: brass freckle left wrist, glass nail left index, rubber knuckle; bark patch on left elbow
+    hidden by sleeve; right palm plain'
+  dur_plan: 2.5
+  t0: 20.17
+  audio:
+  - file: bram_01.mp3
+    start: 0.015
+    end: 1.26
+    at: 0.0
+  - file: bram_01.mp3
+    start: 1.26
+    end: 2.64
+    at: 1.45
+- id: c04_s010
+  kind: action
+  lines: []
+  src: 'Kirito touches the anvil; his arm turns dark iron to the shoulder. Bram taps it with the hammer. SFX: a deep bell tone.'
+  dur: 1.4
+  set: forge
+  size: extreme_close
+  camera: static
+  light: forge fire; the purple ring is the only cool colour
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - touch
+    - transform
+    face: normal, raised, o
+  - who: bram
+    do:
+    - hammer
+    face: normal, level, dash
+  fx:
+  - touch_count
+  - flash
+  text: null
+  sfx:
+  - tick_1
+  - tick_2
+  - tick_3
+  - hum_drop
+  - deep_bell_tone
+  music: null
+  note: 'touch_count (still slow and clumsy here, 3 distinct ticks): hard cut to bare LEFT fingertips on the anvil face (glass nail on the index
+    catches the fire), purple ring fills 1-2-3, sound drops to a hum; on 3 dark iron grain floods up the left arm | then (medium, static): the
+    iron stops exactly at the shoulder, the rest of him stays skin, eyes stay human; Bram taps the iron forearm, a deep bell tone, ripple of light
+    down the arm'
+  dur_plan: 2.0
+  t0: 23.19
+- id: c04_s011
+  kind: dialogue
+  lines:
+  - 'Bram: Soft. Again.'
+  dur: 2.47
+  set: forge
+  size: close
+  camera: static
+  light: fire key from below the anvil, level camera
+  cast:
+  - who: bram
+    do:
+    - talk
+    - turn
+    face: normal, level, dash
+  fx: []
+  text: null
+  sfx:
+  - bell_tone_decay
+  music: null
+  note: level close, Bram already turning back to his bar as he says it; not even a glance
+  dur_plan: 1.2
+  t0: 24.59
+  audio:
+  - file: bram_02.mp3
+    start: 0.005
+    end: 1.269
+    at: 0.0
+  - file: bram_02.mp3
+    start: 1.269
+    end: 2.08
+    at: 1.46
+- id: c04_s012
+  kind: narrator
+  lines:
+  - 'You hear: weak.'
+  - He doesn't want a weapon.
+  - He wants a boy who can be iron for an hour and still come home for dinner.
+  dur: 8.36
+  set: forge
+  size: close
+  camera: push_in
+  light: firelight, his face half in shadow
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - stare
+    face: normal, sad, frown
+  - who: bram
+    do:
+    - reach
+    face: normal, level, dash
+  - who: lilia
+    age: 14
+    do:
+    - smile
+    face: happy, level, smile
+  fx:
+  - pop_text
+  - timelapse_ghost
+  text: SOFT → WEAK
+  sfx:
+  - whoosh_short
+  - metal_creak
+  - finger_tap
+  - clock_tick
+  - kettle_whistle
+  - cutlery
+  music: null
+  note: 'reaction close-up; the chalk word SOFT floats by his ear and its letters snap into WEAK; his iron arm hangs heavy at his side, knuckles
+    grinding on the floor | then (c04_s013, insert, static): insert: Kirito''s iron fist rises like a club, creaking; Bram''s burn-scarred finger
+    enters frame and presses it back down, slowly, with no effort | then (c04_s014, medium, push_in): Kirito stands fully iron by the forge wall
+    clock; the minute hand sweeps a full hour in fast motion while he holds still, fire shrinks to embers, Bram dozes upright on his stool | then
+    (medium, static) at "come home": apartment_home at night, Kirito, skin again and gloves on, drops into his chair at a steaming dinner; Lilia
+    shoves the salt across; the TV flickers cartoons behind'
+  dur_plan: 11.5
+  t0: 27.06
+  merged:
+  - c04_s013
+  - c04_s014
+  audio:
+  - file: n04.mp3
+    start: 18.775
+    end: 20.77
+    at: 0.0
+  - file: n04.mp3
+    start: 20.77
+    end: 22.28
+    at: 2.2
+  - file: n04.mp3
+    start: 22.28
+    end: 26.535
+    at: 3.91
+- id: c04_s015a
+  part: 1
+  kind: silent
+  lines: []
+  src: 'time-lapse, a year of evenings in one shot, the seasons changing in the window. Kirito becomes iron, Bram heats him at the forge, hammers
+    his arm, and dunks it in a water barrel. The first time, the arm cracks with a pop and Kirito yelps. The third time, it rings clean. SFX/MUSIC:
+    hammer, hiss of steam, a crack, then a clean ring.'
+  dur: 0.96
+  set: forge
+  size: wide
+  camera: static
+  light: fire orange; window behind shows autumn, yellow leaves blowing past
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - transform
+    - heat_in_forge
+    face: closed, frown, grim
+  - who: bram
+    do:
+    - pump_bellows
+    face: normal, level, dash
+  - who: lilia
+    age: 14
+    do:
+    - write_notebook
+    face: normal, level, dash
+  fx:
+  - timelapse_ghost
+  text: null
+  sfx:
+  - bellows_breathing
+  - fire_roar
+  music: timelapse_pulse
+  note: locked-off wide, the window always in frame top right (the clock of the scene); Kirito's iron arm in the coals glowing red, Bram pumping;
+    Lilia on a stool by the door with the notebook MATERIALS TRIED; motion ghosts of evenings stack and vanish
+  dur_plan: 1.6
+  t0: 35.42
+- id: c04_s015b
+  part: 2
+  kind: silent
+  lines: []
+  src: time-lapse part 2
+  dur: 0.84
+  set: forge
+  size: wide
+  camera: static
+  light: fire orange; window now first snow
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - kneel
+    face: closed, frown, grim
+  - who: bram
+    do:
+    - hammer
+    face: normal, level, dash
+  fx:
+  - timelapse_ghost
+  - sparkles
+  text: null
+  sfx:
+  - hammer_on_hot_iron
+  music: timelapse_pulse
+  note: same locked-off frame; Bram hammers the glowing arm on the anvil, sparks; snow piles on the window sill in fast motion
+  dur_plan: 1.4
+  t0: 36.38
+- id: c04_s015c
+  part: 3
+  kind: silent
+  lines: []
+  src: time-lapse part 3
+  dur: 0.84
+  set: forge
+  size: close
+  camera: snap_zoom
+  light: steam lit orange from the fire
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - quench
+    - flinch
+    face: closed, raised, shout
+  - who: bram
+    do:
+    - quench
+    face: normal, level, dash
+  fx:
+  - flash
+  - freeze
+  text: null
+  sfx:
+  - steam_hiss
+  - crack_pop
+  - yelp
+  music: null
+  note: 'impact insert: snap zoom as the glowing arm plunges into the water barrel; steam column; a bright crack line pops open across the forearm
+    with a 1-frame white impact frame; Kirito yelps and hops; the crack heals when he reverts (no new mark)'
+  dur_plan: 1.4
+  t0: 37.22
+- id: c04_s015d
+  part: 4
+  kind: silent
+  lines: []
+  src: time-lapse part 4
+  dur: 0.96
+  set: forge
+  size: wide
+  camera: static
+  light: fire orange; window spring, blossom petals blowing
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - revert
+    - sit
+    face: normal, sad, dash
+  - who: lilia
+    age: 14
+    do:
+    - hold_hands
+    - count
+    face: normal, level, dash
+  - who: bram
+    do:
+    - quench
+    face: normal, level, dash
+  fx:
+  - timelapse_ghost
+  - touch_count
+  text: null
+  sfx:
+  - steam_hiss
+  - lilia_counting_whisper
+  music: timelapse_pulse
+  note: back to the locked-off wide; ghosted evenings end with Lilia (her right glove off) holding his right hand, a small yellow ring filling
+    around the joined hands, skin flowing back
+  dur_plan: 1.6
+  t0: 38.06
+- id: c04_s015e
+  part: 5
+  kind: silent
+  lines: []
+  src: time-lapse part 5
+  dur: 1.2
+  set: forge
+  size: medium
+  camera: push_in
+  light: fire orange; window full summer, a moth circling the lamp
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - quench
+    - stare
+    face: normal, raised, dash
+  - who: bram
+    do:
+    - hammer
+    - nod
+    face: normal, level, dash
+  fx:
+  - glow
+  text: null
+  sfx:
+  - steam_hiss
+  - clean_ring
+  music: timelapse_pulse
+  note: the third quench, real speed; the arm comes out of the barrel steaming and whole; Bram taps it and it rings clean and long; the ring visibly
+    shivers the water in the barrel; Bram gives the smallest nod (never a smile); Kirito stares at his arm
+  dur_plan: 2.0
+  t0: 39.02
+- id: c04_s016
+  kind: narrator
+  lines:
+  - Bram heats you.
+  - Then he cools you slowly.
+  dur: 4.22
+  set: forge
+  size: insert
+  camera: static
+  light: coal glow, white-yellow core
+  cast:
+  - who: bram
+    do:
+    - heat_in_forge
+    face: normal, level, dash
+  - who: kirito
+    age: 17
+    do:
+    - still
+    face: closed, level, dash
+  fx:
+  - glow
+  text: null
+  sfx:
+  - fire_roar
+  - bellows_breathing
+  - soft_steam_hiss
+  - water_drip
+  music: null
+  note: 'top-down into the forge bed; Kirito''s iron hand in the coals going dull red to orange from the fingertips; heat shimmer warps the frame
+    | then (c04_s017, close, static): Bram lowers the glowing arm into the barrel a finger''s width at a time, lifting it out between dips; soft
+    lazy steam curls, not a column'
+  dur_plan: 4.1
+  t0: 40.22
+  merged:
+  - c04_s017
+  audio:
+  - file: n04.mp3
+    start: 26.535
+    end: 28.105
+    at: 0.0
+  - file: n04.mp3
+    start: 28.105
+    end: 30.355
+    at: 1.77
+- id: c04_s018
+  kind: dialogue
+  lines:
+  - 'Bram: Angry metal cracks.'
+  dur: 2.52
+  set: forge
+  size: close
+  camera: static
+  light: steam drifting through firelight across his face
+  cast:
+  - who: bram
+    do:
+    - talk
+    face: normal, level, grim
+  fx: []
+  text: null
+  sfx:
+  - steam_hiss
+  music: null
+  note: level close through drifting steam; the film's motif line, give it a beat of stillness after
+  dur_plan: 1.6
+  t0: 44.44
+  audio:
+  - file: bram_03.mp3
+    start: 0.005
+    end: 2.32
+    at: 0.0
+- id: c04_s019
+  kind: narrator
+  lines:
+  - It is real.
+  dur: 1.5
+  set: forge
+  size: insert
+  camera: push_in
+  light: fire glint
+  cast: []
+  fx: []
+  text: null
+  sfx:
+  - metal_clink
+  music: null
+  note: push in on a rejected steel blade in the scrap bucket, split clean across the middle
+  dur_plan: 1.6
+  t0: 46.96
+  audio:
+  - file: n04.mp3
+    start: 30.355
+    end: 31.505
+    at: -0.0
+- id: c04_s020
+  kind: narrator
+  lines:
+  - Steel cooled too fast tears itself apart from the inside.
+  dur: 4.01
+  set: blueprint
+  size: medium
+  camera: static
+  light: 'flat blueprint: white lines on blue grid'
+  cast: []
+  fx:
+  - blueprint
+  - slowmo
+  - sticker_fact
+  text: 'STICKER: "TOO FAST = CRACK" / surface hardens before the core'
+  sfx:
+  - steam_blast
+  - crack_pop
+  - crack_pop
+  music: null
+  note: 'the film''s one blueprint in chunks 4-5: white-line cutaway of a hot steel bar dunked fast; the shell lines go dark and squeeze while
+    the core stays drawn hot; cracks run open from the inside out in slow motion | freeze 0.6 s, the sticker_fact plaster slaps on at an angle
+    (>= 1.5 s), source caption bottom-left; then cut back to the real forge'
+  dur_plan: 4.5
+  t0: 48.46
+  audio:
+  - file: n04.mp3
+    start: 31.505
+    end: 35.465
+    at: -0.15
+- id: c04_s021
+  kind: narrator
+  lines:
+  - Bram is not talking about steel.
+  dur: 2.57
+  set: forge
+  size: medium
+  camera: static
+  light: fire between them
+  cast:
+  - who: bram
+    do:
+    - stare
+    face: normal, level, dash
+  - who: kirito
+    age: 17
+    do:
+    - stare
+    face: normal, raised, dash
+  fx: []
+  text: null
+  sfx:
+  - fire_crackle
+  music: null
+  note: Bram drops the cracked blade back in the bucket without looking at it; he is looking at Kirito; over-the-shoulder from behind Kirito,
+    Bram's eyes level and steady
+  dur_plan: 2.9
+  t0: 52.47
+  audio:
+  - file: n04.mp3
+    start: 35.465
+    end: 37.84
+    at: -0.0
+- id: c04_s022
+  kind: narrator
+  lines:
+  - He is talking about the boy who kicks the bin every time he fails a test.
+  dur: 4.42
+  set: school_corridor
+  size: medium
+  camera: handheld
+  light: cool fluorescent, one tube flickering
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - stare
+    - kick_bin
+    face: rage, frown, zigzag
+  - who: passer
+    n: 3
+    do:
+    - flinch
+    - walk
+    face: normal, raised, o
+  fx:
+  - flash
+  text: D−
+  sfx:
+  - paper_crumple
+  - metal_bin_bang
+  - bin_rolling
+  - locker_chatter
+  music: null
+  note: 'flash cut: insert of a test sheet in his gloved hand, a red "D−" | then low angle on the steel bin: Kirito kicks it, it dents, flies,
+    rolls down the corridor spilling paper; students flinch | then (close, static) back in the forge: Kirito''s face, he looks away from Bram''s
+    stare'
+  dur_plan: 7.0
+  t0: 55.04
+  audio:
+  - file: n04.mp3
+    start: 37.84
+    end: 42.055
+    at: 0.0
+- id: c04_s023
+  kind: action
+  lines:
+  - His hammer head is iron that fell from the sky.
+  src: 'on the wall above the anvil hangs a black hammer with a strange silvery grain on its head. SFX: the forge fire crackling.'
+  dur: 4.55
+  set: forge
+  size: close
+  camera: tilt
+  light: a single slit of firelight on the hammer head, the rest of the wall black
+  cast: []
+  fx:
+  - glow
+  text: null
+  sfx:
+  - fire_crackle
+  - deep_hum
+  music: sky_iron_motif
+  note: 'reveal: tilt up from the anvil, past the chalk tally on the wall, to the sky-iron hammer on its rusty nail; push to the head: a silvery
+    crosshatch grain (meteorite pattern) catches the light and seems to shimmer | then (extreme_close, push_in) at "fell from the sky": the grain
+    dissolves into a streak of fire falling through night sky over the mountains'
+  merged:
+  - c04_s024
+  dur_plan: 6.5
+  t0: 59.46
+  audio:
+  - file: n04.mp3
+    start: 42.055
+    end: 45.148
+    at: -0.0
+- id: c04_s025
+  kind: narrator
+  lines:
+  - The core of a small planet that broke apart four billion years ago.
+  dur: 3.3
+  set: early_solar_system
+  size: extreme_wide
+  camera: pull_out
+  light: young sun hard white, glowing dust
+  cast: []
+  fx:
+  - flash
+  - slowmo
+  - sticker_fact
+  text: 'STICKER: "4 BILLION YEARS" / iron from a broken planet core'
+  sfx:
+  - deep_impact_boom
+  - rumble_low
+  music: sky_iron_motif
+  note: 'cutaway: two small planets collide in slow motion; the crust of one peels away and its shining iron core splits into chunks that tumble
+    at the lens | then (close, track): one chunk tumbling, its broken face showing the same silvery crosshatch as Bram''s hammer; number pops
+    on impact'
+  dur_plan: 5.8
+  t0: 64.01
+  audio:
+  - file: n04.mp3
+    start: 45.148
+    end: 49.505
+    at: -1.26
+- id: c04_s026
+  kind: narrator
+  lines:
+  - Three thousand three hundred years ago, people buried a young king with a dagger made of it.
+  - It was worth more than gold.
+  dur: 7.44
+  set: kings_tomb
+  size: wide
+  camera: crane
+  light: torchlight flickering on painted stone, dust motes in the beams
+  cast:
+  - who: townsfolk
+    n: 4
+    do:
+    - kneel
+    face: closed, sad, dash
+  fx:
+  - sticker_fact
+  - sparkles
+  - pop_text
+  text: 'STICKER: "3,300 YEARS" / king''s dagger of sky iron'
+  sfx:
+  - torch_flutter
+  - stone_lid_grind
+  - wind_desert
+  - scale_clunk
+  - coins_spill
+  music: sky_iron_motif
+  note: 'crane down into a torchlit stone tomb (generic, no famous mask or real likeness): mourners in plain robes kneel around a wrapped young
+    stickman king | then (insert, push_in) at "dagger": a dagger laid on the chest, its blade the same silvery crosshatch; match-cut the grain
+    to the hammer head; the stone lid slides over | then (c04_s027, insert, static): comic scale gag: a balance scale, the plain grey dagger alone
+    on one pan slams down, the pan heaped with gold coins and a gold cup flies up and spills'
+  dur_plan: 10.3
+  t0: 67.31
+  merged:
+  - c04_s027
+  audio:
+  - file: n04.mp3
+    start: 49.505
+    end: 54.552
+    at: -0.0
+  - file: n04.mp3
+    start: 54.552
+    end: 56.545
+    at: 5.24
+- id: c04_s028
+  kind: narrator
+  lines:
+  - Bram keeps his on a nail.
+  dur: 1.97
+  set: forge
+  size: medium
+  camera: static
+  light: forge fire, the hammer in a slit of light
+  cast:
+  - who: bram
+    do:
+    - hammer
+    face: normal, level, dash
+  fx: []
+  text: null
+  sfx:
+  - nail_creak
+  - fire_crackle
+  music: null
+  note: 'hard cut from the treasure: a bent rusty nail, the priceless hammer swaying slightly on it each time Bram strikes the anvil below; a
+    spider web strand from the handle to the wall; Bram cares nothing'
+  dur_plan: 2.9
+  t0: 74.75
+  audio:
+  - file: n04.mp3
+    start: 56.545
+    end: 58.32
+    at: -0.0
+- id: c04_s029
+  kind: dialogue
+  lines:
+  - 'Bram: Don''t touch it.'
+  dur: 1.86
+  set: forge
+  size: close
+  camera: static
+  light: fire key, hammer above in silhouette
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - reach
+    - still
+    face: normal, raised, o
+  - who: bram
+    do:
+    - talk
+    - hammer
+    face: normal, level, dash
+  fx: []
+  text: null
+  sfx:
+  - hammer_on_hot_iron
+  music: forge_theme_low
+  note: over-the-shoulder from behind Bram, Kirito's bare left hand (glass nail, brass freckle) drifting up toward the hammer; Bram says it without
+    looking up, mid-strike; Kirito's hand freezes an inch away
+  dur_plan: 1.6
+  t0: 76.72
+  audio:
+  - file: bram_04.mp3
+    start: 0.025
+    end: 1.68
+    at: 0.0

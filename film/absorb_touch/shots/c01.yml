@@ -1,0 +1,645 @@
+- id: c01_s001
+  kind: action
+  lines: []
+  src: 'night, a mountain town under red light. Extreme wide: a giant of molten rock, thirty meters tall, steps over a road. Below it a teenager
+    in a purple hoodie stands alone on the asphalt. SFX: a deep rumble, rain hissing on hot stone.'
+  dur: 2.1
+  set: mountain_town_night
+  size: extreme_wide
+  camera: crane
+  light: lava giant is the brightest thing in frame; red-orange glow from above, rain in every frame, steam where rain hits hot stone, wet asphalt
+    mirrors the glow
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - stand
+    - still
+    face: normal, level, dash
+    note: tiny, dead centre on the road, back to camera
+  - who: lava_giant
+    do:
+    - walk
+    - step_over
+    face: normal, level, none
+  fx: []
+  text: null
+  sfx:
+  - deep_rumble
+  - rain_hiss_hot_stone
+  - lava_drip_sizzle
+  music: drone_lava_low
+  note: 'camera low on the wet asphalt behind Kirito, cranes up as the 30 m giant steps over the road; a roof and a lamp post in frame for scale;
+    live: rain streaks, steam sheets off the giant''s legs, a power line sparking, drips of fire falling onto the road'
+  dur_plan: 3.0
+  t0: 0.0
+- id: c01_s002
+  kind: narrator
+  lines:
+  - The thing walking toward the town is twelve hundred degrees.
+  - It used to be a boy called Vey.
+  dur: 4.31
+  set: mountain_town_night
+  size: close
+  camera: tilt
+  light: lava giant is the brightest thing in frame; red-orange glow from above, rain in every frame, steam where rain hits hot stone, wet asphalt
+    mirrors the glow
+  cast:
+  - who: lava_giant
+    do:
+    - walk
+    face: normal, level, none
+  fx:
+  - odometer
+  - sticker_fact
+  - glow
+  text: 1,200 °C — lava, at the vent
+  sfx:
+  - lava_foot_crunch
+  - asphalt_bubble
+  - steam_burst
+  - odometer_tick
+  - sticker_slap
+  - crust_crack
+  - rain_hiss_hot_stone
+  music: drone_lava_low
+  note: 'camera at curb height: the giant''s foot lands on asphalt, the road blisters and bubbles, rain flashes to steam before it touches; odometer
+    rolls up "1,200°" in purple beside the foot; then freeze 0.6 s and the star-print plaster sticker slaps on at an angle (≥1.5 s, source caption
+    USGS bottom-left), peels off on exit | then tilt up the leg to the cracking black crust | then (c01_s003, close, push_in): reveal: push in
+    up the molten head to two SMALL human brown eyes, wet, blinking against rain; steam rising off the brow'
+  dur_plan: 8.2
+  t0: 2.1
+  merged:
+  - c01_s003
+  audio:
+  - file: n01.mp3
+    start: 0.025
+    end: 3.695
+    at: -2.0
+  - file: n01.mp3
+    start: 3.695
+    end: 5.935
+    at: 1.87
+- id: c01_s004
+  kind: narrator
+  lines:
+  - Last week he was a boy made of stone, standing in the town square.
+  dur: 4.54
+  set: town_square
+  size: wide
+  camera: push_in
+  light: grey daylight, flat and cold; flashback slightly desaturated
+  cast:
+  - who: vey
+    do:
+    - stand
+    - still
+    face: normal, sad, none
+    note: 3 m concrete, patched with steel and glass, long dark coat
+  - who: townsfolk
+    do:
+    - walk
+    face: normal, level, dash
+    n: 6
+  fx:
+  - glow
+  text: null
+  sfx:
+  - market_murmur
+  - pigeons_wings
+  - stone_grind
+  music: drone_lava_low
+  note: 'match cut on the eyes: from the giant''s eyes to Vey''s identical brown eyes in a stone face; pull back to him standing still by the
+    fountain, townsfolk making a wide circle around him, pigeons lifting off | then push back in on his eyes and cut'
+  dur_plan: 6.2
+  t0: 6.41
+  audio:
+  - file: n01.mp3
+    start: 5.935
+    end: 10.27
+    at: 0.0
+- id: c01_s005
+  kind: narrator
+  lines:
+  - Now he carries the inside of a mountain.
+  - Four thousand people are asleep below him.
+  dur: 6.31
+  set: mountain_town_night
+  size: extreme_wide
+  camera: tilt
+  light: lava giant is the brightest thing in frame; red-orange glow from above, rain in every frame, steam where rain hits hot stone, wet asphalt
+    mirrors the glow
+  cast:
+  - who: lava_giant
+    do:
+    - walk
+    face: normal, level, none
+  - who: townsfolk
+    do:
+    - lie_in_bed
+    face: closed, level, dash
+    n: 1
+  fx:
+  - glow
+  text: null
+  sfx:
+  - volcano_rumble
+  - rain
+  - rain_on_roofs
+  - distant_rumble
+  - dog_bark_far
+  music: drone_lava_low
+  note: 'tilt down from the glowing crater mouth, along a fresh river of lava down the slope, to the giant at its end: he IS the mountain''s inside
+    walking; smoke column lit red from below | then (c01_s006, wide, crane): top-down crane over the roofs; the giant''s glow creeps across the
+    tiles toward one lit window where a child sleeps; a cat runs along a gutter; chimneys steaming'
+  dur_plan: 7.0
+  t0: 10.95
+  merged:
+  - c01_s006
+  audio:
+  - file: n01.mp3
+    start: 10.27
+    end: 13.065
+    at: -0.0
+  - file: n01.mp3
+    start: 13.065
+    end: 16.185
+    at: 2.99
+- id: c01_s007
+  kind: action
+  lines: []
+  src: 'slow tilt up Kirito''s body in the lava light. His left shoulder is steel. Two fingers are glass. Ribs of dull grey metal show through
+    a torn hoodie. One brass freckle on his wrist. SFX: metal ticking as it cools.'
+  dur: 2.1
+  set: mountain_town_night
+  size: medium
+  camera: tilt
+  light: lava giant is the brightest thing in frame; red-orange glow from above, rain in every frame, steam where rain hits hot stone, wet asphalt
+    mirrors the glow; rim light on every metal mark
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - stand
+    - breathe_in
+    face: normal, level, grim
+    note: 'marks (flash-forward, ch10-11 state, NO forearm crack yet): steel left shoulder, left index+middle fingers glass, grey tungsten stripe
+      down the ribs, brass freckle left wrist, rubber knuckle, bark patch left elbow; left hand BARE (left glove hung on Bram''s nail), right
+      hand in worn leather glove'
+  fx:
+  - glow
+  text: null
+  sfx:
+  - metal_ticking_cooling
+  - rain
+  music: drone_lava_low
+  note: 'low angle, slow tilt from wet sneakers up the torn hoodie: brass freckle catches light, tungsten stripe through the rip, glass fingers
+    glowing orange with refracted lava, steel shoulder steaming in the rain'
+  dur_plan: 3.0
+  t0: 17.26
+- id: c01_s008
+  kind: narrator
+  lines:
+  - You are not entirely a boy either.
+  - Your shoulder is steel.
+  - Two fingers are glass.
+  dur: 4.88
+  set: mountain_town_night
+  size: close
+  camera: push_in
+  light: lava giant is the brightest thing in frame; red-orange glow from above, rain in every frame, steam where rain hits hot stone, wet asphalt
+    mirrors the glow
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - stare
+    face: normal, level, grim
+    note: 'marks (flash-forward, ch10-11 state, NO forearm crack yet): steel left shoulder, left index+middle fingers glass, grey tungsten stripe
+      down the ribs, brass freckle left wrist, rubber knuckle, bark patch left elbow; left hand BARE (left glove hung on Bram''s nail), right
+      hand in worn leather glove'
+  fx: []
+  text: null
+  sfx:
+  - rain
+  - heartbeat
+  - rain_on_metal
+  - metal_ticking_cooling
+  - glass_tink
+  music: drone_lava_low
+  note: 'three-quarter close, lava glow on one side of the face, cold rain light on the other; rain drips off the hood; eyes human | then (c01_s009,
+    insert, static): left shoulder through the torn hoodie: brushed-steel grain, rain beads bouncing off it, a ring of steam where the drops land
+    | then (c01_s010, insert, static): left hand raised in front of the lens: index and middle finger clear glass, the giant seen upside down
+    and orange through them'
+  dur_plan: 7.5
+  t0: 19.36
+  merged:
+  - c01_s009
+  - c01_s010
+  audio:
+  - file: n01.mp3
+    start: 16.185
+    end: 18.775
+    at: -2.0
+  - file: n01.mp3
+    start: 18.775
+    end: 20.585
+    at: 0.79
+  - file: n01.mp3
+    start: 20.585
+    end: 22.47
+    at: 2.8
+- id: c01_s011
+  kind: narrator
+  lines:
+  - Your ribs are tungsten.
+  dur: 2.16
+  set: mountain_town_night
+  size: insert
+  camera: pan
+  light: lava giant is the brightest thing in frame; red-orange glow from above, rain in every frame, steam where rain hits hot stone, wet asphalt
+    mirrors the glow
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - breathe_in
+    face: normal, level, grim
+    note: 'marks (flash-forward, ch10-11 state, NO forearm crack yet): steel left shoulder, left index+middle fingers glass, grey tungsten stripe
+      down the ribs, brass freckle left wrist, rubber knuckle, bark patch left elbow; left hand BARE (left glove hung on Bram''s nail), right
+      hand in worn leather glove'
+  fx: []
+  text: null
+  sfx:
+  - dull_metal_creak
+  music: drone_lava_low
+  note: 'pan along the rip in the hoodie side: dull grey tungsten stripe down the ribs, flat, takes no shine; it moves heavily as he breathes'
+  dur_plan: 2.1
+  t0: 24.24
+  audio:
+  - file: n01.mp3
+    start: 22.47
+    end: 24.43
+    at: 0.0
+- id: c01_s012
+  kind: action
+  lines: []
+  src: 'insert. His right hand in a worn leather glove. He flexes it. Under the leather is the only part of him still plain skin. SFX: leather
+    creak.'
+  dur: 1.4
+  set: mountain_town_night
+  size: insert
+  camera: static
+  light: lava giant is the brightest thing in frame; red-orange glow from above, rain in every frame, steam where rain hits hot stone, wet asphalt
+    mirrors the glow
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - fist
+    face: normal, level, grim
+    note: 'marks (flash-forward, ch10-11 state, NO forearm crack yet): steel left shoulder, left index+middle fingers glass, grey tungsten stripe
+      down the ribs, brass freckle left wrist, rubber knuckle, bark patch left elbow; left hand BARE (left glove hung on Bram''s nail), right
+      hand in worn leather glove'
+  fx: []
+  text: null
+  sfx:
+  - leather_creak
+  music: drone_lava_low
+  note: right hand in the worn leather glove, palm side up, flexing into a fist; seams cracked, leather darkened by rain
+  dur_plan: 2.0
+  t0: 26.4
+- id: c01_s013
+  kind: narrator
+  lines:
+  - One part of you is still yours.
+  dur: 1.5
+  set: mountain_town_night
+  size: close
+  camera: static
+  light: lava giant is the brightest thing in frame; red-orange glow from above, rain in every frame, steam where rain hits hot stone, wet asphalt
+    mirrors the glow
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - still
+    face: normal, sad, dash
+    note: 'marks (flash-forward, ch10-11 state, NO forearm crack yet): steel left shoulder, left index+middle fingers glass, grey tungsten stripe
+      down the ribs, brass freckle left wrist, rubber knuckle, bark patch left elbow; left hand BARE (left glove hung on Bram''s nail), right
+      hand in worn leather glove'
+  fx: []
+  text: null
+  sfx:
+  - rain
+  - heartbeat
+  music: drone_lava_low
+  note: over-the-shoulder looking down at his gloved right hand; the patchwork left hand out of focus beside it
+  dur_plan: 3.3
+  t0: 27.8
+  audio:
+  - file: n01.mp3
+    start: 24.43
+    end: 26.63
+    at: -1.4
+- id: c01_s014
+  kind: narrator
+  lines:
+  - Your right palm.
+  dur: 1.5
+  set: garage_night
+  size: insert
+  camera: static
+  light: 'warm yellow flash: the garage bulb, soft; memory'
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - hold_hands
+    face: normal, level, dash
+    note: right palm plain skin
+  - who: lilia
+    do:
+    - hold_hands
+    age: 14
+    note: her bare right hand
+  fx:
+  - flash
+  - glow
+  text: null
+  sfx:
+  - soft_chime
+  music: drone_lava_low
+  note: '0.6 s memory flash: his bare right palm held in Lilia''s bare hand, warm yellow; then back to the gloved fist'
+  dur_plan: 1.6
+  t0: 29.3
+  audio:
+  - file: n01.mp3
+    start: 26.63
+    end: 28.01
+    at: -0.5
+- id: c01_s015
+  kind: hold
+  lines: []
+  src: the gloved fist, rain running off it, lava glow behind.
+  dur: 0.9
+  set: mountain_town_night
+  size: insert
+  camera: static
+  light: lava giant is the brightest thing in frame; red-orange glow from above, rain in every frame, steam where rain hits hot stone, wet asphalt
+    mirrors the glow; rain running off the leather
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - fist
+    face: normal, level, grim
+    note: 'marks (flash-forward, ch10-11 state, NO forearm crack yet): steel left shoulder, left index+middle fingers glass, grey tungsten stripe
+      down the ribs, brass freckle left wrist, rubber knuckle, bark patch left elbow; left hand BARE (left glove hung on Bram''s nail), right
+      hand in worn leather glove'
+  fx: []
+  text: null
+  sfx:
+  - rain_on_leather
+  - distant_rumble
+  music: drone_lava_low
+  note: 'hold: gloved fist in the foreground, rain streams off the knuckles; out of focus behind, the giant''s orange glow'
+  dur_plan: 1.5
+  t0: 30.8
+- id: c01_s016
+  kind: narrator
+  lines:
+  - Everything you touch, you become.
+  dur: 2.62
+  set: forge
+  size: insert
+  camera: static
+  light: each flash takes the material's own light
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - touch
+    - transform
+    face: metal_eyes, level, dash
+  fx:
+  - touch_count
+  - timelapse_ghost
+  - flash
+  text: null
+  sfx:
+  - tick
+  - metal_ring
+  - glass_chime
+  music: drone_lava_low
+  note: 'machine-gun montage of 3 fingertip contacts, 0.5 s each, touch_count as a single snap each: brass handle (age 6 hand, apartment) → steel
+    bar → diamond; the grain floods up the hand each time'
+  dur_plan: 2.5
+  t0: 31.7
+  audio:
+  - file: n01.mp3
+    start: 28.01
+    end: 30.43
+    at: 0.0
+- id: c01_s017
+  kind: narrator
+  lines:
+  - So why are you walking toward it?
+  - Because there is one thing nobody has ever given him.
+  - And you have exactly one hand left to give it with.
+  dur: 9.64
+  set: mountain_town_night
+  size: wide
+  camera: track
+  light: lava giant is the brightest thing in frame; red-orange glow from above, rain in every frame, steam where rain hits hot stone, wet asphalt
+    mirrors the glow
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - walk
+    face: normal, frown, grim
+    note: 'marks (flash-forward, ch10-11 state, NO forearm crack yet): steel left shoulder, left index+middle fingers glass, grey tungsten stripe
+      down the ribs, brass freckle left wrist, rubber knuckle, bark patch left elbow; left hand BARE (left glove hung on Bram''s nail), right
+      hand in worn leather glove'
+  - who: lava_giant
+    do:
+    - walk
+    face: normal, level, none
+  fx: []
+  text: null
+  sfx:
+  - footsteps_wet
+  - deep_rumble
+  - rain_hiss_hot_stone
+  - low_heartbeat
+  - leather_creak
+  - rain
+  music: drone_lava_low
+  note: 'low track behind his heels walking up the middle of the road toward the giant; steam rising from the asphalt ahead, a fallen bicycle
+    he steps around | then (c01_s018, close, push_in): the giant''s small human eyes, lonely, rain evaporating off the brow; low angle from the
+    road | then (c01_s019, medium, static): over-the-shoulder from behind his right side: the gloved right hand opens and closes at his hip, the
+    giant filling the frame ahead'
+  dur_plan: 12.8
+  t0: 34.32
+  merged:
+  - c01_s018
+  - c01_s019
+  audio:
+  - file: n01.mp3
+    start: 30.43
+    end: 32.7
+    at: 0.0
+  - file: n01.mp3
+    start: 32.7
+    end: 36.055
+    at: 2.47
+  - file: n01.mp3
+    start: 36.055
+    end: 39.47
+    at: 6.03
+- id: c01_s020
+  kind: dialogue
+  lines:
+  - 'Lilia: One, two, three. Remember.'
+  dur: 3.75
+  set: mountain_town_night
+  size: wide
+  camera: static
+  light: lava giant is the brightest thing in frame; red-orange glow from above, rain in every frame, steam where rain hits hot stone, wet asphalt
+    mirrors the glow
+  cast:
+  - who: lilia
+    do:
+    - talk
+    face: normal, sad, shout
+    age: 14
+    note: yellow raincoat, both gloves on, hands cupped; tiny far up the road behind him
+  - who: kirito
+    age: 17
+    do:
+    - walk
+    face: normal, level, grim
+    note: 'marks (flash-forward, ch10-11 state, NO forearm crack yet): steel left shoulder, left index+middle fingers glass, grey tungsten stripe
+      down the ribs, brass freckle left wrist, rubber knuckle, bark patch left elbow; left hand BARE (left glove hung on Bram''s nail), right
+      hand in worn leather glove'
+  fx: []
+  text: null
+  sfx:
+  - rain
+  - sirens_far
+  music: drone_lava_low
+  note: 'reverse angle: Kirito sharp in the foreground walking away from camera, Lilia small and far behind on the road, yellow raincoat the only
+    warm colour'
+  dur_plan: 2.1
+  t0: 43.96
+  audio:
+  - file: lilia_01.mp3
+    start: 0.01
+    end: 2.454
+    at: 0.0
+  - file: lilia_01.mp3
+    start: 2.454
+    end: 3.36
+    at: 2.64
+- id: c01_s021
+  kind: action
+  lines: []
+  src: 'Kirito steps forward. The giant''s foot comes down. Freeze frame. SFX: a roar cut to silence.'
+  dur: 1.4
+  set: mountain_town_night
+  size: wide
+  camera: static
+  light: lava giant is the brightest thing in frame; red-orange glow from above, rain in every frame, steam where rain hits hot stone, wet asphalt
+    mirrors the glow
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - walk
+    face: normal, frown, grim
+    note: 'marks (flash-forward, ch10-11 state, NO forearm crack yet): steel left shoulder, left index+middle fingers glass, grey tungsten stripe
+      down the ribs, brass freckle left wrist, rubber knuckle, bark patch left elbow; left hand BARE (left glove hung on Bram''s nail), right
+      hand in worn leather glove'
+  - who: lava_giant
+    do:
+    - step_over
+    face: normal, level, none
+  fx:
+  - freeze
+  - flash
+  text: null
+  sfx:
+  - roar
+  - hard_cut_silence
+  music: null
+  note: 'camera on the asphalt: Kirito steps forward as the giant''s burning foot comes down over him; impact frame then FREEZE, roar cut dead'
+  dur_plan: 2.0
+  t0: 47.71
+- id: c01_s022
+  kind: narrator
+  lines:
+  - What if you could absorb any material you touch?
+  dur: 1.9
+  set: mountain_town_night
+  size: wide
+  camera: push_in
+  light: frozen frame, colour drains to grey except the lava and the purple hoodie
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - still
+    face: normal, frown, grim
+    note: 'marks (flash-forward, ch10-11 state, NO forearm crack yet): steel left shoulder, left index+middle fingers glass, grey tungsten stripe
+      down the ribs, brass freckle left wrist, rubber knuckle, bark patch left elbow; left hand BARE (left glove hung on Bram''s nail), right
+      hand in worn leather glove'
+  - who: lava_giant
+    do:
+    - still
+    face: normal, level, none
+  fx:
+  - freeze
+  - title_stamp
+  text: WHAT IF…
+  sfx:
+  - low_tone
+  - title_stamp_slam
+  music: title_sting
+  note: cold-open freeze holds while the narrator asks the title question; the "WHAT IF…" title slams in with a stamp
+  dur_plan: 4.1
+  t0: 49.11
+  audio:
+  - file: n01.mp3
+    start: 39.47
+    end: 42.57
+    at: -1.4
+- id: c01_s023
+  kind: narrator
+  lines:
+  - It started with a door handle.
+  dur: 2.03
+  set: apartment_home
+  size: insert
+  camera: push_in
+  light: warm morning sun through the window; dust in the beam
+  cast: []
+  fx:
+  - rewind
+  - glow
+  text: ELEVEN YEARS EARLIER
+  sfx:
+  - tape_whirr_rewind
+  - clock_tick
+  - kettle_far
+  - tv_cartoon_muffled
+  music: music_box_warm
+  note: 'first ~1 s: VHS rewind (scan lines, frames of chunk 1 run backwards, tape whirr) | then the card over a brass door handle shining in
+    morning sun'
+  dur_plan: 2.9
+  t0: 51.01
+  audio:
+  - file: n01.mp3
+    start: 42.57
+    end: 44.4
+    at: 0.0

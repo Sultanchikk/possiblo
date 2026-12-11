@@ -138,5 +138,6 @@ def main():
     T.sort(key=lambda t: (t['chunk'], t['line'], t['start']))
     json.dump(T, open(f'{ldir}/timing.json', 'w'), indent=1)
     print(f"timing.json: {len(T)} sentences, {sum(t['end'] - t['start'] for t in T) / 60:.1f} min of speech")
+    import subprocess; subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'refine_cuts.py'), os.path.dirname(ldir)], check=True)
 
 if __name__ == '__main__': main()

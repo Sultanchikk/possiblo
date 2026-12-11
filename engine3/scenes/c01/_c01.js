@@ -19,7 +19,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, u) => a + (
 /** Kirito's / Dex's rig opts at phase k (see header) */
 export function kiritoAt(k, o = {}) {
   const s = clamp(k, 0, 1), c = clamp(k - 1, 0, 1);
-  return Object.assign({ pose: 'guard', turn: 1, glove: KGLOVE, face: 'closed, level, grim', crouch: mix(0.22, 0.4, ease(s)), tilt: mix(0.12, 0.3, ease(s)), lean: 0,
+  return Object.assign({ pose: 'guard', turn: 1, glove: KGLOVE, face: 'closed, level, grim', crouch: mix(0.22, 0.4, ease(s)) + 0.1 * c, tilt: mix(0.12, 0.3, ease(s)), lean: 0,
     pose2: c > 0 ? 'cross' : undefined, mix: c, aim: c > 0 ? { 1: 0.55 * c } : undefined }, c > 0.3 ? { face: 'closed, frown, grim' } : {}, o);
 }
 export function dexAt(k, o = {}) { return Object.assign({ pose: 'cross', turn: -1, aim: { '-1': 0.72 - 0.06 * clamp(k, 0, 1) }, face: 'rage, frown, zigzag' }, o); }
@@ -46,12 +46,12 @@ export async function stage(E, o = {}) {
     S.dexC = mk('dex', { pos: [DX, DZ], ppm: cp, view: { w: 1.3, h: 1.1, cx: -0.3, cy: 1.42 }, shadow: null, opts: dexAt(0) }); S.dexC.key = 'dexC'; S.dexC.after = dexAfter(S, 'dexC');
     S.kirC.show(false); S.dexC.show(false);
   }
-  if (o.ref !== false) S.ref = actor(E, A, { who: 'referee', pos: [0.25, -1.5], opts: { pose: 'relaxed', turn: 0.2, face: 'normal, raised, o' } });
+  if (o.ref !== false) S.ref = actor(E, A, { who: 'referee', pos: [1.55, -1.7], opts: { pose: 'relaxed', turn: 0.2, face: 'normal, raised, o' } });
   if (o.nana) { const a = A.anchors.nana; S.nana = actor(E, A, { who: 'nana', pos: [a[0], a[2]], floorY: a[1], ppm: o.nppm ?? 600, rim: o.nanaRim, tint: [0.62, 0.62, 0.68],
     opts: { pose: 'relaxed', turn: 0.4, hearingAids: true, wristWrap: true, face: 'normal, level, dash' } }); }
   S.close = on => { if (!S.kirC) return; S.kirC.show(on); S.dexC.show(on); S.kir.show(!on); S.dex.show(!on); S.isClose = on; };
   S.phase = (k, ko = {}, dox = {}) => { const kk = kiritoAt(k, ko), dd = dexAt(k, dox), dxo = dox.dx ?? 0;
-    for (const P of [S.kir, S.kirC]) if (P) P.set(kk); for (const P of [S.dex, S.dexC]) if (P) { P.place(DX + dxo, dox.dz ?? DZ); P.set(dd); } };
+    for (const P of [S.kir, S.kirC]) if (P) P.set(kk); for (const P of [S.dex, S.dexC]) if (P) { P.place(DX + dxo, dox.dz ?? (k > 0.5 ? -0.06 : DZ)); P.set(dd); } };
   // world points of the frozen inch (Kirito's nose and Dex's glove), from the drawings themselves
   S.kir.set(); S.dex.set();
   S.pts = () => { const pk = S.kir.probe(), pd = S.dex.probe(), hr = S.kir.headR();
@@ -107,13 +107,14 @@ function mouthguard(g, H) { g.save(); const x = H.hx + H.dir * H.hr * 0.46, y = 
 /** an additive FX card that faces the camera (rings, glints, text near a point); .paint(fn), .at(pos), .face(camera) */
 export function fxCard(E, pos, w, h, ppm = 1200) { const c = overlayCard(E, w, h, ppm, pos); c.at = p => { c.position.set(...p); return c; }; return c; }
 /** screen text glued in front of the camera (additive white, crisp): .paint(fn(g, W, H)), .follow(camera) */
-export function screenText(E) { const c = card(E.overlay, 0.72, 0.405, () => {}, { ppm: 1920 / 0.72, overlay: true }); const v = new THREE.Vector3();
+export function screenText(E, o = {}) { const c = o.solid ? card(E.scene, 0.72, 0.405, () => {}, { ppm: 1920 / 0.72 }) : card(E.overlay, 0.72, 0.405, () => {}, { ppm: 1920 / 0.72, overlay: true }); const v = new THREE.Vector3();   // solid: opaque cut-out title (additive text washes out over the white canvas)
   c.paint = fn => c.userData.redraw((g, W, H) => { g.clearRect(0, 0, W, H); fn(g, W, H); });
-  c.follow = cam => { cam.getWorldDirection(v); c.position.copy(cam.position).addScaledVector(v, 0.2025 / Math.tan(cam.fov * Math.PI / 360)); c.quaternion.copy(cam.quaternion); }; return c; }
+  c.follow = (cam, dist) => { cam.getWorldDirection(v); const d0 = 0.2025 / Math.tan(cam.fov * Math.PI / 360), k = dist ? dist / d0 : 1; c.scale.setScalar(k); c.position.copy(cam.position).addScaledVector(v, d0 * k); c.quaternion.copy(cam.quaternion); }; return c; }   // dist: put the frame at the focus depth (a solid card near the lens is blurred by DOF)
 /** pop text: scale overshoot in 0.18 s */
 export const popK = u => u <= 0 ? 0 : u < 1 ? 1 + 0.25 * Math.sin(u * Math.PI) * (1 - u) + (u < 0.4 ? -0.6 * (1 - u / 0.4) : 0) : 1;
-export function popText(g, W, H, txt, x, y, px, u, col = '#ffffff') { if (u <= 0) return; const k = popK(Math.min(1, u)); g.save(); g.translate(x, y); g.scale(k, k);
+export function popText(g, W, H, txt, x, y, px, u, col = '#ffffff', outline = null) { if (u <= 0) return; const k = popK(Math.min(1, u)); g.save(); g.translate(x, y); g.scale(k, k);
   g.font = `900 ${px}px "Liberation Sans", Helvetica, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  if (outline) { g.strokeStyle = outline; g.lineWidth = px * 0.16; g.strokeText(txt, 0, 0); }
   g.fillStyle = col; g.fillText(txt, 0, 0); g.restore(); }
 export const LIPMAP = { mm: 'grim', eh: 'dash', ah: 'o', o: 'o', oo: 'o' };   // use as faceOver: {mouth} (visemes bypass the anger rule)
 

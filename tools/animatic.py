@@ -36,7 +36,7 @@ t0 = 0.0
 for sh in shots:
     d = float(sh['dur'])
     for au in sh.get('audio') or []:
-        x = pcm(f"{fdir}/lines/{au['file']}"); seg = x[int(au['start'] * SR):int(au['end'] * SR) + int(0.05 * SR)]
+        x = pcm(f"{fdir}/lines/{au['file']}"); seg = x[int(au['start'] * SR):int(au['end'] * SR)].copy(); n = min(len(seg) // 2, int(0.008 * SR)); seg[:n] *= np.linspace(0, 1, n); seg[len(seg) - n:] *= np.linspace(1, 0, n)  # exact cut + 8 ms fades (tools/refine_cuts.py)
         i = int((t0 + au['at']) * SR); audio[i:i + len(seg)] += seg[:len(audio) - i]
     base = np.zeros((H, W, 3), np.uint8); base[:] = KIND.get(sh.get('kind'), (50, 50, 50))
     cv2.putText(base, f"{sh['id']}   {sh.get('kind')}   {d:.1f}s", (40, 60), F, 1.0, (255, 255, 255), 2, cv2.LINE_AA)

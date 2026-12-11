@@ -2,6 +2,8 @@
 
 The project changed direction. This note says where things stand and what comes next. Read it after `CLAUDE.md`.
 
+> **2026-12-10, current: animation is made on the 3D cel engine `proto/web3d/`** (read `proto/web3d/README.md` and the skill `skills/possiblo-animation-engine/SKILL.md`). The 2.5D Canvas direction below is history: keep it for context, do not build new chunks on it.
+
 ## 1. Style direction: 2.5D (decided with the user)
 The film moves from full 3D toon to **2.5D**, like the reference channel:
 - every character, prop and background is **flat vector art drawn in Canvas 2D**;
@@ -77,4 +79,4 @@ Start by proving it on one chapter. **Ask the user before stopping or merging ot
 ## 7. Working rules learned in this stretch
 - **Fix every weak spot you can find BEFORE showing a render.** Report only what needs the user's decision. Loop: test frames → QA → fix → re-QA → full render → QA → show.
 - Answer in Russian, briefly, result first.
-- Outputs go to `~/Desktop/Possiblo 2.0/look_test/NN_name.mp4|png` on the Mac; in a cloud session, render inside the repo and show the user a link from `bash tools/share.sh`. The next free number is 37 (36 is the hero-moment test, 35 the chunk-1 animatic; 32–34 are the style tests: acting, crisp rim light, push-ups and bike).
+- Outputs go to `~/Desktop/Possiblo 2.0/look_test/NN_name.mp4|png` on the Mac; in a cloud session, render inside the repo and show the user a link from `bash tools/share.sh`. The next free number is 62 (61 is the boxing fight with mocap and the frame critic; 36 is the hero-moment test, 35 the chunk-1 animatic; 32–34 are the style tests: acting, crisp rim light, push-ups and bike).

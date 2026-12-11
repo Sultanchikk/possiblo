@@ -1,0 +1,597 @@
+- id: c09_s001
+  kind: action
+  lines: []
+  src: 'the forge, the next night. Kirito stands at the cold anvil, the sky-iron hammer in his gloved fist. SFX: wind through the broken door.'
+  dur: 1.4
+  set: forge
+  size: wide
+  camera: push_in
+  light: 'night, fire dead: cold blue moonlight through the broken door in a long slab across the floor; one last ember pulsing in the forge;
+    a faint red throb from the volcano in the window'
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - stand
+    - still
+    face: normal, level, grim
+  - who: lilia
+    do:
+    - sit
+    - still
+    face: normal, sad, dash
+  fx: []
+  text: null
+  sfx:
+  - wind_broken_door
+  - door_hinge_creak
+  - ember_tick
+  music: grief_low_drone
+  note: low camera from behind the anvil horn, the anvil a black mass in the foreground, Kirito small in the moonlight slab beyond it. The broken
+    door swings and knocks in the wind; dust and ash drift through the moonbeam; the bellows sag. Hammer = black head with silvery crosshatch,
+    handle snapped (chunk 8), held by the stub in his gloved right fist. Both gloves on. Lilia (14, ponytail, gloves, notebook on her knees) sits
+    on the bench far back in shadow, only her outline. The empty nail above the anvil is in frame, catching light. The chalk wall is in darkness
+    (revealed in c09_s004).
+  dur_plan: 2.0
+  t0: 0.0
+- id: c09_s002
+  kind: narrator
+  lines:
+  - You could touch the sky iron right now.
+  - You would be the heaviest, hardest thing in town by morning.
+  dur: 5.09
+  set: forge
+  size: insert
+  camera: push_in
+  light: moonlight raking across the hammer head so the silvery crosshatch grain sparkles; leather glove in warm dim ember light
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - fist
+    - still
+  fx:
+  - glow
+  - timelapse_ghost
+  text: null
+  sfx:
+  - leather_creak
+  - low_hum
+  - deep_metal_resonance
+  - floor_crack
+  music: grief_low_drone
+  note: 'insert of his gloved right hand on the snapped handle; slow push toward the gap of bare metal one centimetre from the glove''s edge.
+    The grain on the head glimmers faintly as if it is waiting (soft glow pulse). His thumb twitches toward the metal, then stops. Leather creaks.
+    | then (c09_s003, close, push_in): over-the-shoulder onto the hammer head held up near his face: in its polished striking face his reflection
+    is a ghost of himself as black meteorite iron (silvery crosshatch grain, metal_eyes). Rack focus to the real face, then the ghost overlay:
+    the iron Kirito standing on the forge floor, the floorboards splintering under his weight in a slow ring, a pickle jar on the shelf trembling.
+    Marks (close): brass freckle left wrist (under glove cuff), tungsten stripe on ribs not visible; gloves on both hands.'
+  dur_plan: 8.7
+  t0: 1.4
+  merged:
+  - c09_s003
+  audio:
+  - file: n09.mp3
+    start: 0.015
+    end: 2.535
+    at: -1.4
+  - file: n09.mp3
+    start: 2.535
+    end: 6.104
+    at: 1.32
+- id: c09_s004
+  kind: action
+  lines: []
+  src: 'a crude tally on the wall in Bram''s chalk: "TOUCHES: 214". Below it, newer: "SOFT." SFX: chalk dust falling.'
+  dur: 1.4
+  set: forge
+  size: medium
+  camera: pan
+  light: a gust swings the broken door and the moonlight slab sweeps across the wall, revealing the chalk as it passes
+  cast: []
+  fx: []
+  text: 'TOUCHES: 214'
+  sfx:
+  - chalk_dust_trickle
+  - wind_broken_door
+  music: grief_low_drone
+  note: 'reveal: the wall is dark, the swinging door throws the moonbeam across it like a searchlight and the tally appears: rows of chalk strokes
+    in fives, then "TOUCHES: 214" in Bram''s heavy capitals. Below it, newer chalk, half in shadow ("SOFT." stays unreadable until c09_s008).
+    A pinch of chalk dust slides off the ledge and sparkles in the beam. Hand-written in the world, not overlay text.'
+  dur_plan: 2.0
+  t0: 6.49
+- id: c09_s005
+  kind: narrator
+  lines:
+  - Bram counted every time you came to the forge.
+  - Two hundred and fourteen evenings.
+  - Next to the number he wrote one word.
+  dur: 7.21
+  set: forge
+  size: medium
+  camera: static
+  light: memory in warm forge orange, fire alive; the present cold blue bleeds in at the frame edges
+  cast:
+  - who: bram
+    do:
+    - write_chalk
+    face: normal, level, dash
+  - who: kirito
+    age: 17
+    do:
+    - walk
+    face: normal, frown, grim
+  fx:
+  - timelapse_ghost
+  - chalk_line
+  - odometer
+  text: null
+  sfx:
+  - chalk_scratch
+  - door_close_soft
+  - forge_fire_crackle
+  - tick
+  - leather_creak
+  - wind_broken_door
+  music: grief_low_drone
+  note: 'memory ghost over the wall: Kirito (gloves on) leaves through the intact orange door, sulking; the door closes; only then Bram turns
+    and adds one chalk stroke, without any expression. Repeat three times fast (different evenings: snow in the window, rain, leaves); each time
+    one more stroke. Bram shot level, his burn-scarred left hand holding the chalk. | then (c09_s006, insert, track): fast lateral track along
+    the tally strokes, each group of five ticking softly as it passes (chalk_line glows white for a frame as the camera crosses it), ending on
+    the number 214; the odometer rolls up "214" in purple beside the chalk number, ticking. Live detail: a moth crawling on the wall in the moonlight.
+    | then (c09_s007, medium, tilt): over Kirito''s shoulder, tilt down from 214 to the word below; his own shadow hides it. His gloved left hand
+    reaches and brushes the dust from the chalk; it is still unreadable as the shot cuts (hold the reveal for c09_s008).'
+  dur_plan: 10.3
+  t0: 7.89
+  merged:
+  - c09_s006
+  - c09_s007
+  audio:
+  - file: n09.mp3
+    start: 6.104
+    end: 8.95
+    at: -1.4
+  - file: n09.mp3
+    start: 8.95
+    end: 11.694
+    at: 1.65
+  - file: n09.mp3
+    start: 11.694
+    end: 14.11
+    at: 4.59
+- id: c09_s008
+  kind: hold
+  lines: []
+  src: the word "SOFT." in chalk.
+  dur: 1.2
+  set: forge
+  size: insert
+  camera: static
+  light: Kirito steps aside and the moonlight falls straight on the word
+  cast: []
+  fx: []
+  text: SOFT.
+  sfx:
+  - room_tone_wind
+  music: null
+  note: 'flat-on insert, centred: "SOFT." in Bram''s heavy chalk capitals, the full stop pressed so hard the chalk broke. Music drops out; only
+    wind. A last few chalk grains drift down past it.'
+  dur_plan: 2.0
+  t0: 15.1
+- id: c09_s009
+  kind: narrator
+  lines:
+  - You always heard it as weak.
+  - To a smith, soft means it bends and doesn't break.
+  dur: 6.07
+  set: forge
+  size: close
+  camera: snap_zoom
+  light: memory in warm orange (chunk 4), Kirito's face lit hot from the forge
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - stare
+    - fist
+    face: rage, frown, zigzag
+  - who: bram
+    do:
+    - talk
+    face: normal, level, dash
+  fx:
+  - timelapse_ghost
+  - chalk_line
+  - sparkles
+  text: WEAK
+  sfx:
+  - deep_bell_tone
+  - chalk_scratch
+  - hammer_on_hot_iron
+  - metal_groan_soft
+  - quench_hiss
+  music: grief_low_drone
+  note: 'memory of chunk 4: Bram taps Kirito''s iron arm and says "Soft." Snap-zoom onto memory-Kirito''s jaw clenching. Over his face the word
+    SOFT in chalk scribbles itself out and rewrites as WEAK (chalk_line). Bram level and close at frame left, unimpressed. | then (c09_s010, insert,
+    static): insert on the anvil horn: Bram''s burned left hand in tongs holds a cooled bar; one hammer blow bends it round the horn in a smooth
+    curve, sparks skipping; it does NOT crack (hold a beat on the clean bend). Then a second, quenched bar beside it snaps with a ping (the contrast,
+    one beat). Camera at anvil height.'
+  dur_plan: 7.4
+  t0: 16.3
+  merged:
+  - c09_s010
+  audio:
+  - file: n09.mp3
+    start: 14.11
+    end: 16.069
+    at: 0.0
+  - file: n09.mp3
+    start: 16.069
+    end: 19.779
+    at: 2.16
+- id: c09_s011
+  kind: dialogue
+  lines:
+  - 'Lilia: He liked you. He just said it in metal.'
+  dur: 3.04
+  set: forge
+  size: medium
+  camera: static
+  light: cold moonlight on Lilia from the door, faint ember on her cheek
+  cast:
+  - who: lilia
+    do:
+    - walk
+    - point
+    - talk
+    face: normal, sad, smile
+  - who: kirito
+    age: 17
+    do:
+    - turn
+    - listen
+    face: normal, raised, dash
+  fx: []
+  text: null
+  sfx:
+  - footsteps_wood
+  - wind_broken_door
+  music: grief_strings_warm
+  note: 'Lilia steps out of the shadow of the bench into the moonlight (14, ponytail, gloves, the notebook "MATERIALS TRIED" under her arm, no
+    raincoat yet). Two-shot across the cold anvil. On "metal" she points around the forge: a small kid-size apron on a hook, a stool cut lower
+    for a boy, tongs with leather-wrapped handles (things Bram made for him). Lip-sync.'
+  dur_plan: 4.1
+  t0: 22.37
+  audio:
+  - file: lilia_04.mp3
+    start: 0.005
+    end: 1.095
+    at: 0.0
+  - file: lilia_04.mp3
+    start: 1.095
+    end: 2.64
+    at: 1.29
+- id: c09_s012
+  kind: narrator
+  lines:
+  - Lilia has known that since your first week here.
+  - She never told you, because you never asked.
+  dur: 5.83
+  set: forge
+  size: wide
+  camera: static
+  light: memory, warm orange forge light, snow outside the window
+  cast:
+  - who: lilia
+    do:
+    - sit
+    - write_notebook
+    - look_up
+    face: normal, raised, o
+  - who: bram
+    do:
+    - stare
+    - still
+    face: normal, level, dash
+  - who: kirito
+    age: 17
+    do:
+    - hammer
+    face: normal, frown, grim
+  fx:
+  - timelapse_ghost
+  text: null
+  sfx:
+  - hammer_on_hot_iron
+  - pencil_scratch
+  - distant_rumble_faint
+  - wind_broken_door
+  music: grief_strings_warm
+  note: 'memory of the first week: Kirito hammers badly at the anvil, back to camera. Behind him Bram, arms crossed, watches him; for one frame
+    the corner of Bram''s mouth twitches (not a smile). Only Lilia on the bench sees it; she looks up from the notebook. Camera low behind Lilia''s
+    shoulder so we see what she sees. | then (c09_s013, close, push_in): close on Lilia, Kirito soft-focus in the foreground looking at the wall,
+    not at her. She opens her mouth to speak, then closes the notebook instead. The window behind her pulses red once (the volcano, foreshadow).'
+  dur_plan: 7.8
+  t0: 25.41
+  merged:
+  - c09_s013
+  audio:
+  - file: n09.mp3
+    start: 19.779
+    end: 22.404
+    at: -0.0
+  - file: n09.mp3
+    start: 22.404
+    end: 25.214
+    at: 2.82
+- id: c09_s014
+  kind: action
+  lines: []
+  src: 'Kirito pulls off his left glove, hangs it on Bram''s nail above the anvil and walks out with the hammer. Lilia follows. The ground shakes;
+    jars fall off a shelf. SFX: a deep rumble, glass rattling.'
+  dur: 2.1
+  set: forge
+  size: insert
+  camera: static
+  light: moonlight on the nail; the window behind turns red and the whole room takes a red throb as the ground shakes
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - pull_glove_off
+    - reach
+    - walk
+    face: normal, level, grim
+  - who: lilia
+    do:
+    - walk
+    face: normal, sad, dash
+  fx: []
+  text: null
+  sfx:
+  - leather_slide
+  - glove_on_nail
+  - footsteps_wood
+  - deep_rumble
+  - glass_rattle
+  - jar_smash
+  music: null
+  note: 'insert, camera fixed on the empty nail above the anvil: Kirito''s gloved right hand pulls the LEFT glove off (bare left hand shows the
+    glass nail on the index and the brass freckle on the wrist), hangs the glove on Bram''s nail; it swings. Out of focus behind, he and Lilia
+    walk out of the broken door with the hammer. Then the rumble: the glove keeps swinging harder, chalk dust rains off the wall, and the two
+    pickle jars that survived chunk 5 walk off the shelf and smash. From now on: left hand bare, right glove only.'
+  dur_plan: 3.0
+  t0: 31.24
+- id: c09_s015
+  kind: narrator
+  lines:
+  - Then the mountain answers.
+  dur: 1.5
+  set: forge_exterior
+  size: medium
+  camera: crane
+  light: night; the street flushes from blue to deep red as the volcano glows; first rain drops
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - walk
+    - look_up
+    face: normal, raised, o
+  - who: lilia
+    do:
+    - walk
+    - look_up
+    face: normal, raised, o
+  fx:
+  - glow
+  text: null
+  sfx:
+  - deep_rumble
+  - roof_tiles_rattle
+  - dog_barking_distant
+  music: dread_drone_rising
+  note: 'top-down crane rising from the two of them stepping out of the broken door, tilting up to the volcano peak behind the roofs: the peak
+    flares red. Live: roof tiles chattering, a cat bolting off a wall, sparks of the forge chimney cold now, first rain drops on the cobbles.
+    Lava is the brightest thing in frame.'
+  dur_plan: 2.1
+  t0: 33.34
+  audio:
+  - file: n09.mp3
+    start: 25.214
+    end: 27.369
+    at: -2.0
+- id: c09_s016
+  kind: narrator
+  lines:
+  - The town has four thousand people, one bridge and one road.
+  - The road runs straight down from the crater.
+  dur: 6.06
+  set: mountain_town_night
+  size: extreme_wide
+  camera: crane
+  light: red lava glow from the peak, rain starting, wet roofs catching red; window lights flicking on one by one
+  cast:
+  - who: townsfolk
+    n: 30
+    do:
+    - look_up
+    face: normal, raised, o
+  fx:
+  - chalk_line
+  - odometer
+  text: 4,000
+  sfx:
+  - rain_starting
+  - windows_opening
+  - dog_barking_distant
+  - rain_on_roofs
+  - deep_rumble
+  music: dread_drone_rising
+  note: 'high top-down over the town, almost a map: windows light up one after another (people waking). Chalk lines label it as the narrator says
+    it: odometer "4,000" rolling up over the roofs, then a chalk circle on the single stone bridge over the river, then a chalk line along the
+    one road. Tiny silhouettes step onto balconies and look up. | then (c09_s017, extreme_wide, tilt): from the bridge, tilt up the whole road
+    in one move as a chalk line races up it, past the forge, the last houses, the switchbacks, to the crater rim pulsing red. Smoke column above
+    the crater. Ends with the crater framed as a target at the top of the line.'
+  dur_plan: 8.7
+  t0: 34.84
+  merged:
+  - c09_s017
+  audio:
+  - file: n09.mp3
+    start: 27.369
+    end: 31.449
+    at: -1.14
+  - file: n09.mp3
+    start: 31.449
+    end: 34.174
+    at: 3.14
+- id: c09_s018
+  kind: action
+  lines: []
+  src: 'above the town, the volcano''s peak glows red. A shape rises out of the crater, dripping fire. SFX: sirens starting all over town.'
+  dur: 2.1
+  set: volcano_crater
+  size: extreme_wide
+  camera: static
+  light: orange from below, black sky; fire drips glow brighter than everything
+  cast:
+  - who: lava_giant
+    do:
+    - climb
+    face: normal, level, dash
+  fx:
+  - glow
+  - sparkles
+  text: null
+  sfx:
+  - siren_start
+  - magma_bubbling
+  - rock_crack_deep
+  music: dread_drone_rising
+  note: 'very low camera on the crater rim, a burnt tree in the foreground for scale: a black-crusted head and shoulders rise out of the magma,
+    orange pouring off them in sheets; drips fall and splash as sparks. Only silhouette and glowing cracks; the face is not readable yet. Sirens
+    start, one after another, from far below.'
+  dur_plan: 3.0
+  t0: 40.9
+- id: c09_s019
+  kind: narrator
+  lines:
+  - Vey has gone down into the crater and touched the magma.
+  - Now he is thirty meters of it.
+  dur: 3.79
+  set: volcano_crater
+  size: insert
+  camera: push_in
+  light: magma orange from below on the grey concrete hand; heat shimmer
+  cast:
+  - who: vey
+    do:
+    - touch
+    - take
+    face: normal, level, dash
+  - who: lava_giant
+    do:
+    - stand
+    face: normal, level, dash
+  fx:
+  - touch_count
+  - glow
+  - chalk_line
+  - odometer
+  text: null
+  sfx:
+  - magma_bubbling
+  - low_hum
+  - stone_grinding
+  - steam_hiss
+  - rock_crack_deep
+  music: dread_drone_rising
+  note: 'insert (a few minutes earlier): Vey''s cracked concrete palm, patched with scrap steel, presses flat on the magma crust. The touch count
+    ring fills in his cold grey, 1, 2, 3, and does not stop: it keeps spinning round past 3 (he holds on = take). Orange floods up his wrist and
+    the concrete flakes away. Cut to a medium of his human brown eyes, wet, calm, as the orange reaches his chin. | then (c09_s020, extreme_wide,
+    tilt): camera at ground level on the slope, a power-line pylon in the foreground for scale; slow tilt up his full height from the feet to
+    the tiny human eyes near the top. A chalk scale bar rises beside him and lands on "30 m", the odometer rolling the number up beside it in
+    purple. Rain steams off every crack.'
+  dur_plan: 8.3
+  t0: 43.0
+  merged:
+  - c09_s020
+  audio:
+  - file: n09.mp3
+    start: 34.174
+    end: 37.335
+    at: -2.0
+  - file: n09.mp3
+    start: 37.335
+    end: 39.56
+    at: 1.36
+- id: c09_s021
+  kind: narrator
+  lines:
+  - And he is walking downhill.
+  - He is not even angry anymore.
+  - Magma doesn't get angry.
+  - It just goes down.
+  dur: 7.96
+  set: mountain_town_night
+  size: wide
+  camera: static
+  light: lava giant lights the upper road orange; rain; trees catching fire along the road
+  cast:
+  - who: lava_giant
+    do:
+    - walk
+    face: normal, level, dash
+  - who: kirito
+    age: 17
+    do:
+    - stand
+    - stare
+    face: normal, level, grim
+  - who: lilia
+    do:
+    - stand
+    - stare
+    face: normal, sad, dash
+  fx: []
+  text: null
+  sfx:
+  - giant_footstep
+  - trees_igniting
+  - siren_loop
+  - steam_hiss
+  - magma_bubbling
+  - magma_ooze
+  - rain_on_roofs
+  music: dread_drone_rising
+  note: 'low camera on the road at the top switchback: the giant''s foot lands on the asphalt in the foreground, the road melts into a glowing
+    footprint, a road sign bends and droops. Pines on both sides flare up as he passes. | then (c09_s022, close, static): close and level on the
+    small human eyes near the top of the giant head (brown, wet, calm, almost sleepy), surrounded by black crust and orange cracks. No zigzag
+    mouth: the mouth is a flat dash. He blinks slowly. | then (c09_s023, insert, static): insert: magma oozes off his heel onto the road and swallows
+    a parked bicycle, calmly, without hurry. Crust forms and breaks again. | then (c09_s024, extreme_wide, pull_out): over-the-shoulder from behind
+    Kirito and Lilia at the bottom of the road (small silhouettes, hammer in his right gloved hand, left hand bare), pull out: the glowing giant
+    comes down the road toward the town, each step lighting a new stretch of road. Hold to the cut.'
+  dur_plan: 9.6
+  t0: 46.79
+  merged:
+  - c09_s022
+  - c09_s023
+  - c09_s024
+  audio:
+  - file: n09.mp3
+    start: 39.56
+    end: 41.704
+    at: -0.0
+  - file: n09.mp3
+    start: 41.704
+    end: 43.53
+    at: 2.34
+  - file: n09.mp3
+    start: 43.53
+    end: 45.19
+    at: 4.37
+  - file: n09.mp3
+    start: 45.19
+    end: 46.72
+    at: 6.23

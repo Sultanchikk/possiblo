@@ -1,0 +1,1072 @@
+- id: c11_s001
+  kind: action
+  lines: []
+  src: 'Kirito grips the tungsten rod in his teeth-bared fist. He turns dull grey and stands in the lava''s path. SFX: a heavy metallic thunk.'
+  dur: 1.4
+  set: mountain_town_night
+  size: extreme_close
+  camera: snap_zoom
+  light: orange lava light raking across the bare left fist; rain beads on the rod
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - fist
+    - touch
+    - transform
+    face: metal_eyes, frown, grim
+    state: tungsten (dull grey, metal eyes)
+  fx:
+  - touch_count
+  text: null
+  sfx:
+  - rain
+  - tick_snap
+  - heavy_metal_thunk
+  music: round_drums
+  note: 'touch_count as a single 0.5 s snap (purple ring 1-2-3 in one beat) around the bare LEFT fist clenched white on the grey rod; the right
+    glove stays on; dull grey floods knuckles-to-wrist in 0.5 s, then cut wide. marks: brass freckle L wrist, glass nail L index, rubber knuckle,
+    bark patch L elbow, tungsten stripe down the ribs, steel L shoulder, two glass fingers L hand'
+  dur_plan: 2.0
+  t0: 0.0
+- id: c11_s002
+  kind: narrator
+  lines:
+  - Round three.
+  - Tungsten.
+  dur: 1.5
+  set: mountain_town_night
+  size: wide
+  camera: static
+  light: lava giant the brightest thing, orange from above; rain streaks lit orange, wet asphalt mirrors the lava
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - stand
+    - still
+    face: metal_eyes, frown, grim
+    state: tungsten (dull grey, metal eyes)
+  - who: lava_giant
+    do:
+    - walk
+    face: normal, frown, grim
+  fx:
+  - pop_text
+  text: ROUND 3
+  sfx:
+  - rain
+  - giant_footstep_far
+  - steam_hiss
+  - heavy_metal_thunk
+  music: round_drums
+  note: 'worm-eye angle from the asphalt: tiny grey Kirito square in the middle of the main road, the giant''s glowing leg filling the top half,
+    a roof edge in frame for scale; rain hits him and turns to steam; a loose sign swings; stamp "ROUND 3" lower third | then (c11_s003, close,
+    push_in): face-on close, low; his eyes already dull grey metal; the rod still in his fist at frame bottom; "TUNGSTEN" stamped beside him.
+    marks: brass freckle L wrist, glass nail L index, rubber knuckle, bark patch L elbow, tungsten stripe down the ribs, steel L shoulder, two
+    glass fingers L hand'
+  dur_plan: 2.0
+  t0: 1.4
+  merged:
+  - c11_s003
+  audio:
+  - file: n11.mp3
+    start: 0.025
+    end: 1.084
+    at: -1.4
+  - file: n11.mp3
+    start: 1.084
+    end: 2.109
+    at: -0.14
+- id: c11_s004a
+  kind: silent
+  part: 1
+  lines: []
+  src: the lava giant's foot comes down on him.
+  dur: 0.9
+  set: mountain_town_night
+  size: extreme_wide
+  camera: static
+  light: lava giant the brightest thing, orange from above; rain streaks lit orange, wet asphalt mirrors the lava
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - look_up
+    - still
+    face: metal_eyes, raised, grim
+    state: tungsten (dull grey, metal eyes)
+  - who: lava_giant
+    do:
+    - walk
+    face: normal, frown, grim
+  fx:
+  - slowmo
+  text: null
+  sfx:
+  - giant_roar
+  - rain
+  music: drone_heat
+  note: 'worm-eye from the road: the glowing sole blots out the sky over tiny Kirito, a roof in frame for scale; rain falling into it flashes
+    to steam'
+  dur_plan: 1.5
+  t0: 2.9
+- id: c11_s004b
+  kind: silent
+  part: 2
+  lines: []
+  src: Kirito vanishes under it.
+  dur: 0.6
+  set: mountain_town_night
+  size: close
+  camera: snap_zoom
+  light: orange flooding the frame
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - look_up
+    - still
+    face: metal_eyes, level, grim
+    state: tungsten (dull grey, metal eyes)
+  fx:
+  - reaction_insert
+  - impact_frame
+  text: null
+  sfx:
+  - colossal_impact
+  music: null
+  note: 'reaction close-up: he does not move, does not blink; the orange sole fills the frame, white impact frame, cut'
+  dur_plan: 1.0
+  t0: 3.8
+- id: c11_s004c
+  kind: silent
+  part: 3
+  lines: []
+  src: Fire pours over and around. Long beat.
+  dur: 1.2
+  set: mountain_town_night
+  size: wide
+  camera: static
+  light: lava giant the brightest thing, orange from above; rain streaks lit orange, wet asphalt mirrors the lava
+  cast:
+  - who: lava_giant
+    do:
+    - stand
+    face: normal, frown, grim
+  fx:
+  - hold_after_impact
+  text: null
+  sfx:
+  - lava_bubble
+  - fire_roar_low
+  music: drone_heat
+  note: the foot planted in the road, fire pouring off it and around it in sheets; bubbles, sparks hiss in the rain; hold the long beat; nothing
+    comes out
+  dur_plan: 2.0
+  t0: 4.4
+- id: c11_s004d
+  kind: silent
+  part: 4
+  lines: []
+  src: Then a grey hand pushes out of the glowing rock, then a shoulder.
+  dur: 0.9
+  set: mountain_town_night
+  size: insert
+  camera: push_in
+  light: glowing rock, cold grey hand
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - reach
+    - climb
+    face: metal_eyes, frown, grim
+    state: tungsten (dull grey, metal eyes)
+  fx:
+  - glow
+  text: null
+  sfx:
+  - rock_crack
+  - lava_bubble
+  music: drone_heat
+  note: 'insert: a grey hand pushes out of the glowing rock, fingers spread, fire running off them; then the steel-mark shoulder shoulders through'
+  dur_plan: 1.5
+  t0: 5.6
+- id: c11_s004e
+  kind: silent
+  part: 5
+  lines: []
+  src: He walks out of the foot, untouched, dripping fire.
+  dur: 1.2
+  set: mountain_town_night
+  size: medium
+  camera: track
+  light: lava giant the brightest thing, orange from above; rain streaks lit orange, wet asphalt mirrors the lava
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - walk
+    face: metal_eyes, frown, grim
+    state: tungsten (dull grey, metal eyes)
+  - who: lava_giant
+    do:
+    - stand
+    face: normal, frown, grim
+  fx: []
+  text: null
+  sfx:
+  - heavy_step
+  - drip_sizzle
+  music: drone_heat
+  note: 'low track beside him: he walks out of the foot, dripping fire like water, one heavy footstep cracking the asphalt; the glove on his right
+    hand smoking. marks: brass freckle L wrist, glass nail L index, rubber knuckle, bark patch L elbow, tungsten stripe down the ribs, steel L
+    shoulder, two glass fingers L hand'
+  dur_plan: 2.0
+  t0: 6.5
+- id: c11_s005
+  kind: narrator
+  lines:
+  - Twelve hundred degrees.
+  - Your melting point is almost three times that.
+  - You don't melt.
+  dur: 6.64
+  set: mountain_town_night
+  size: insert
+  camera: static
+  light: molten orange sliding over cold grey, steam
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - still
+    face: metal_eyes, level, grim
+    state: tungsten (dull grey, metal eyes)
+  fx:
+  - odometer
+  text: 1,200 °C
+  sfx:
+  - lava_bubble
+  - drip_sizzle
+  - odometer_tick
+  - rain
+  - steam_hiss
+  music: drone_heat
+  note: 'gobs of lava slide down his grey forearm and drip off the fingertips without marking him; odometer rolls up "1,200 °C" in purple beside
+    the drip | then (c11_s006, medium, orbit): half orbit around him standing knee-deep in a cooling puddle of lava; the 1,200 odometer shrinks
+    to the corner while a second purple odometer rolls past it up to "3,422 °C" over his shoulder (no blueprint card here) | then (c11_s007, close,
+    static): tight on his grey head: each raindrop hits and pops into a tiny white puff; he blinks, a little surprised he is fine. marks: brass
+    freckle L wrist, glass nail L index, rubber knuckle, bark patch L elbow, tungsten stripe down the ribs, steel L shoulder, two glass fingers
+    L hand'
+  dur_plan: 6.9
+  t0: 7.7
+  merged:
+  - c11_s006
+  - c11_s007
+  audio:
+  - file: n11.mp3
+    start: 2.109
+    end: 4.029
+    at: 0.0
+  - file: n11.mp3
+    start: 4.029
+    end: 6.844
+    at: 2.12
+  - file: n11.mp3
+    start: 6.844
+    end: 8.149
+    at: 5.14
+- id: c11_s008
+  kind: narrator
+  lines:
+  - But hot tungsten rusts away in air, slowly, from the outside in.
+  - You won't last long.
+  dur: 6.84
+  set: mountain_town_night
+  size: extreme_close
+  camera: push_in
+  light: the glowing grey skin goes pale yellow where it oxidises; white smoke wisps
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - still
+    face: metal_eyes, frown, grim
+    state: tungsten (dull grey, metal eyes)
+  fx:
+  - glow
+  text: null
+  sfx:
+  - crackle_flake
+  - rain
+  music: drone_heat
+  note: 'macro on the steel-grey left shoulder blade: a pale yellow-white crust forms, flakes peel off and blow away in the rain, the surface
+    underneath a hair thinner; second half: pull back to show the whole outer layer of his arm smoking, from the outside in | then (c11_s009,
+    insert, static): his grey fingertips: a flake lifts off a knuckle like ash off a cigarette end; the purple glove on the right hand is scorched
+    and smoking'
+  dur_plan: 7.5
+  t0: 14.34
+  merged:
+  - c11_s009
+  audio:
+  - file: n11.mp3
+    start: 8.149
+    end: 12.685
+    at: 0.0
+  - file: n11.mp3
+    start: 12.685
+    end: 14.589
+    at: 4.74
+- id: c11_s010
+  kind: narrator
+  lines:
+  - And you weigh as much as a small car, and he is thirty meters tall.
+  dur: 4.38
+  set: mountain_town_night
+  size: wide
+  camera: static -> tilt
+  light: lava giant the brightest thing, orange from above; rain streaks lit orange, wet asphalt mirrors the lava
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - walk
+    - stop
+    face: metal_eyes, raised, grim
+    state: tungsten (dull grey, metal eyes)
+  - who: lava_giant
+    do:
+    - walk
+    face: normal, frown, grim
+  - who: townsfolk
+    do:
+    - run_away
+    face: normal, raised, o
+    n: 6
+  fx: []
+  text: null
+  sfx:
+  - asphalt_crack
+  - car_creak
+  - giant_footstep
+  - rain
+  - odometer_tick
+  music: drone_heat
+  note: 'physical comedy beat: he takes one step and sinks ankle-deep into the asphalt, cracks spidering; beside him a small parked hatchback
+    (no brand) for scale, its suspension creaking in sympathy, odometer "1,300 kg" rolls up between him and the car; then a second odometer "30
+    m" climbs with the tilt; then a slow tilt up the giant 30 m: shin, knee, molten belly, to his tiny wet human eyes near the top, townsfolk
+    running between his feet'
+  dur_plan: 6.6
+  t0: 21.18
+  audio:
+  - file: n11.mp3
+    start: 14.589
+    end: 18.765
+    at: 0.0
+- id: c11_s011
+  kind: action
+  lines: []
+  src: 'the giant just steps over him toward the houses. SFX: a house roof crumpling.'
+  dur: 1.4
+  set: mountain_town_night
+  size: extreme_wide
+  camera: crane
+  light: lava giant the brightest thing, orange from above; rain streaks lit orange, wet asphalt mirrors the lava
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - look_up
+    - turn
+    face: metal_eyes, raised, o
+    state: tungsten (dull grey, metal eyes)
+  - who: lava_giant
+    do:
+    - step_over
+    face: normal, frown, grim
+  - who: townsfolk
+    do:
+    - run_away
+    n: 4
+  fx:
+  - slowmo
+  text: null
+  sfx:
+  - giant_footstep
+  - roof_crumple
+  - tiles_rain
+  music: drone_heat
+  note: 'crane from behind Kirito''s heels: the giant''s foot passes over him like a weather front, ignores him, and comes down on a house roof
+    down the road; tiles burst, the chimney folds; Kirito turns to follow it'
+  dur_plan: 2.0
+  t0: 25.56
+- id: c11_s012
+  kind: narrator
+  lines:
+  - You can survive him.
+  - You can't stop him.
+  - Being unbreakable is useless if the thing you need to protect is made of wood and glass and people.
+  dur: 8.57
+  set: mountain_town_night
+  size: medium
+  camera: static
+  light: orange spill from the giant's footprint, his figure steaming
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - stand
+    - still
+    face: metal_eyes, level, grim
+    state: tungsten (dull grey, metal eyes)
+  - who: lava_giant
+    do:
+    - walk
+    face: normal, frown, grim
+  - who: townsfolk
+    do:
+    - run_away
+    face: normal, raised, o
+    n: 12
+  - who: child
+    do:
+    - run_away
+    face: normal, raised, o
+  fx:
+  - slowmo
+  text: null
+  sfx:
+  - steam_hiss
+  - rain
+  - giant_footstep
+  - heavy_step
+  - wood_fire
+  - glass_burst
+  - crowd_panic
+  music: drone_heat
+  note: 'top-down: Kirito standing at the bottom of the glowing footprint he was crushed in, intact, the footprint''s toes around him like a pit
+    | then (c11_s013, wide, track): over-the-shoulder from behind him: the giant walks away down the road toward the roofs and the river; Kirito
+    tries to run after it but every heavy step sinks and he falls behind; the gap grows | then (c11_s014, wide, track): three pictures on the
+    three nouns: (0-3 s) a wooden porch under the giant''s heel catches, the rail curling into flame; (3-5.5 s) a row of windows bursts outward
+    from the heat, glass glittering in the rain, slow motion; (5.5-8.3 s) people carrying children and a dog run down to the bridge, low angle,
+    the giant''s glow behind them'
+  dur_plan: 12.5
+  t0: 26.96
+  merged:
+  - c11_s013
+  - c11_s014
+  audio:
+  - file: n11.mp3
+    start: 18.765
+    end: 20.28
+    at: -1.4
+  - file: n11.mp3
+    start: 20.28
+    end: 21.884
+    at: 0.31
+  - file: n11.mp3
+    start: 21.884
+    end: 28.144
+    at: 2.11
+- id: c11_s015
+  kind: action
+  lines: []
+  src: 'Kirito looks at the sky-iron hammer on his belt. He pulls it free with his grey tungsten left hand and holds it for three seconds. On
+    the bridge, the whole town is watching. SFX: a deep, ancient ring, like a bell under water.'
+  dur: 2.1
+  set: river_bridge
+  size: medium
+  camera: push_in
+  light: 'riverbank under the giant: lava-red from above, river steaming, rain; the hammer head catches a cold silver glint'
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - pick_up
+    - touch
+    - transform
+    face: metal_eyes, frown, grim
+    state: tungsten (dull grey, metal eyes) -> meteorite iron (black, silvery crosshatch grain, metal eyes)
+  fx:
+  - touch_count
+  text: null
+  sfx:
+  - bell_underwater
+  - tick_snap
+  - rain
+  music: round_drums
+  note: 'low angle on the riverbank: he looks down at the sky-iron hammer on his belt, pulls it free with his grey LEFT hand and holds it; insert-cut
+    to the touch_count snap on the grip (purple ring, 1-2-3 slower here: the full 3 s ring, the deep bell under it); the right glove still on.
+    marks: brass freckle L wrist, glass nail L index, rubber knuckle, bark patch L elbow, tungsten stripe down the ribs, steel L shoulder, two
+    glass fingers L hand'
+  dur_plan: 3.0
+  t0: 35.53
+- id: c11_s016
+  kind: narrator
+  lines:
+  - Round four.
+  - The core of a dead planet.
+  dur: 1.5
+  set: river_bridge
+  size: extreme_wide
+  camera: static
+  light: lava-red over the river, steam columns glowing orange; rain; bridge lamps flicker
+  cast:
+  - who: townsfolk
+    do:
+    - stare
+    - point
+    face: normal, raised, o
+    n: 40
+  - who: lilia
+    do:
+    - stare
+    - still
+    face: normal, raised, dash
+  - who: kirito
+    age: 17
+    do:
+    - stand
+    face: metal_eyes, frown, grim
+    state: meteorite iron (black, silvery crosshatch grain, metal eyes)
+  - who: lava_giant
+    do:
+    - walk
+    face: normal, frown, grim
+  fx:
+  - pop_text
+  - glow
+  - timelapse_ghost
+  text: ROUND 4
+  sfx:
+  - rain
+  - crowd_murmur
+  - bell_underwater
+  - low_choir_hum
+  music: round_drums
+  note: 'reverse from behind the bridge railing: the whole town packed on the stone bridge watching, umbrellas, phones held up (no brands); Lilia
+    in her yellow raincoat front and centre; far below, tiny Kirito on the bank turns black as the giant''s foot lands beside him; "ROUND 4" Lilia
+    has both leather gloves ON (public). | then (c11_s017, insert, push_in): macro on the hammer head: the silvery crosshatch (Widmanstatten)
+    grain; inside the grain a faint ghost of a small planet breaking apart in space, its iron core tumbling free (one beat, 2D overlay)'
+  dur_plan: 4.1
+  t0: 37.63
+  merged:
+  - c11_s017
+  audio:
+  - file: n11.mp3
+    start: 28.144
+    end: 29.159
+    at: -2.0
+  - file: n11.mp3
+    start: 29.159
+    end: 31.055
+    at: -0.78
+- id: c11_s018
+  kind: action
+  lines: []
+  src: 'his whole body turns black iron with silvery planet grain. He does not hit the giant. He drives his fist into the riverbank under its
+    foot. The bank collapses and the giant tips sideways into the river. SFX: a colossal impact, earth sliding, a steam explosion.'
+  dur: 2.1
+  set: river_bridge
+  size: medium
+  camera: handheld
+  light: lava-red over the river, steam columns glowing orange; rain; bridge lamps flicker
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - transform
+    - charge
+    - punch_ground
+    face: metal_eyes, frown, grim
+    state: meteorite iron (black, silvery crosshatch grain, metal eyes)
+  - who: lava_giant
+    do:
+    - walk
+    - stagger
+    face: normal, frown, grim
+  fx:
+  - touch_count
+  - speed_insert
+  - swoosh
+  - impact_frame
+  text: null
+  sfx:
+  - grain_flood_ring
+  - whoosh_short
+  - colossal_impact
+  - earth_slide
+  music: round_drums
+  note: 'grain floods from the left hand over the whole body in 0.5 s (end of the ring), then a 0.5 s speed insert of his black fist cocked back
+    over wind streaks, he sprints under the giant, skids, and drives his RIGHT fist (still gloved, leather smoking) into the riverbank right under
+    the planted foot: 2-frame strike, white impact frame, mud and stones jump; he does NOT hit the giant. The tip-over pays off in c11_s020. marks:
+    brass freckle L wrist, glass nail L index, rubber knuckle, bark patch L elbow, tungsten stripe down the ribs, steel L shoulder, two glass
+    fingers L hand'
+  dur_plan: 3.0
+  t0: 39.13
+- id: c11_s019
+  kind: narrator
+  lines:
+  - You don't hit him.
+  - You hit the ground he stands on.
+  dur: 1.7
+  set: river_bridge
+  size: medium
+  camera: static
+  light: lava-red from above, mud and steam
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - punch_ground
+    - still
+    face: metal_eyes, frown, grim
+    state: meteorite iron (black, silvery crosshatch grain, metal eyes)
+  - who: lava_giant
+    do:
+    - stand
+    face: normal, frown, grim
+  - who: townsfolk
+    do:
+    - stare
+    face: normal, raised, o
+    n: 40
+  fx:
+  - hold_after_impact
+  - plank_flight
+  - crowd_payoff
+  text: null
+  sfx:
+  - impact_ring_tail
+  - rain
+  - earth_slide
+  - steam_explosion
+  - crowd_gasp
+  music: round_drums
+  note: 'low side angle, hold after impact (1 s, debris and mud still flying): the giant''s glowing foot above, Kirito''s fist buried to the wrist
+    in the bank beneath it; a hairline crack runs out of the bank from his fist | then (c11_s020, extreme_wide, pull_out): reveal: the whole bank
+    slides out under the foot, the giant tips sideways like a felled tower into the river; a white steam explosion swallows the bridge for a beat;
+    the crowd on the bridge in frame for scale (crowd payoff: arms up, phone flashes, slow push); the blast throws Kirito rigid and flat across
+    the bank (plank flight), he lands and rolls clear'
+  dur_plan: 5.4
+  t0: 41.23
+  merged:
+  - c11_s020
+  audio:
+  - file: n11.mp3
+    start: 31.055
+    end: 32.759
+    at: -2.0
+  - file: n11.mp3
+    start: 32.759
+    end: 34.35
+    at: -0.1
+- id: c11_s021
+  kind: narrator
+  lines:
+  - Steel lost because you leaned on him.
+  dur: 2.83
+  set: mountain_town_night
+  size: insert
+  camera: static
+  light: warm faded memory tint, round-one orange
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - shoulder_ram
+    - stare
+    face: metal_eyes, raised, o
+    state: steel (memory)
+  fx:
+  - flash
+  - timelapse_ghost
+  text: null
+  sfx:
+  - metal_groan_short
+  music: round_drums
+  note: 'flash callback to chunk 10: his steel arm bending like toffee against the giant''s shin while he leans on it; 1 s, then back'
+  dur_plan: 3.3
+  t0: 42.93
+  audio:
+  - file: n11.mp3
+    start: 34.35
+    end: 36.98
+    at: -0.0
+- id: c11_s022
+  kind: narrator
+  lines:
+  - Iron hits once and is gone before the heat gets in.
+  dur: 3.81
+  set: river_bridge
+  size: close
+  camera: static
+  light: lava-red, impact dust frozen in the air
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - punch_ground
+    face: metal_eyes, frown, grim
+    state: meteorite iron (black, silvery crosshatch grain, metal eyes)
+  fx:
+  - slowmo
+  text: null
+  sfx:
+  - whoosh_short
+  - thud_short
+  music: round_drums
+  note: 'slow-motion replay of the punch from beside the fist: in-out in a few frames; a thin orange heat line only reaches the knuckle surface
+    before the fist is already out of the mud'
+  dur_plan: 5.0
+  t0: 45.76
+  audio:
+  - file: n11.mp3
+    start: 36.98
+    end: 40.594
+    at: -0.0
+- id: c11_s023
+  kind: action
+  lines: []
+  src: 'rain and river water slam into Kirito''s red-hot iron arm. SFX: a shriek of steam.'
+  dur: 1.4
+  set: river_bridge
+  size: close
+  camera: handheld
+  light: red-hot glow from the arm, white steam lit orange
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - flinch
+    - stand
+    face: metal_eyes, frown, grim
+    state: meteorite iron (black, silvery crosshatch grain, metal eyes), right arm red-hot
+  fx:
+  - reaction_insert
+  text: null
+  sfx:
+  - steam_shriek
+  - water_slap
+  music: round_drums
+  note: 'a wave of river water and sheets of rain slam into his red-hot right iron arm; a shriek of steam blows out sideways; reaction close-up:
+    he flinches'
+  dur_plan: 2.0
+  t0: 49.57
+- id: c11_s024
+  kind: narrator
+  lines:
+  - Lava that falls into cold water grows a skin of glassy rock.
+  - So does he.
+  - Hot iron.
+  dur: 5.31
+  set: river_bridge
+  size: wide
+  camera: push_in
+  light: orange skin of the giant darkening to black glass, steam everywhere
+  cast:
+  - who: lava_giant
+    do:
+    - still
+    - breathe_in
+    face: normal, raised, o
+  - who: kirito
+    age: 17
+    do:
+    - fist
+    face: metal_eyes, frown, grim
+    state: meteorite iron (black, silvery crosshatch grain, metal eyes)
+  fx:
+  - sticker_fact
+  text: LAVA + COLD WATER = GLASS SKIN
+  sfx:
+  - water_boil
+  - rock_ticking
+  - sticker_slap
+  - heat_hum
+  music: drone_cooling
+  note: 'the giant half-sunk in the river: water boils around him; push in to his flank where a black glassy crust grows over the orange in plates,
+    cracks of light between them closing; sticker_fact slaps on at an angle (FACT line, source USGS bottom-left) | then (c11_s025, close, static):
+    level on the giant''s face crusting over; only his small wet human eyes stay alive and blink against the rain | then (c11_s026, insert, static):
+    his right forearm glowing red-hot, silver grain swimming in it, glove cuff scorched'
+  dur_plan: 8.2
+  t0: 50.97
+  merged:
+  - c11_s025
+  - c11_s026
+  audio:
+  - file: n11.mp3
+    start: 40.594
+    end: 44.514
+    at: -1.4
+  - file: n11.mp3
+    start: 44.514
+    end: 45.709
+    at: 2.72
+  - file: n11.mp3
+    start: 45.709
+    end: 46.705
+    at: 4.11
+- id: c11_s027
+  kind: narrator
+  lines:
+  - Cold water.
+  - Your arm.
+  dur: 2.49
+  set: river_bridge
+  size: insert
+  camera: static
+  light: cold blue-grey water drops lit orange
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - fist
+    face: metal_eyes, frown, grim
+    state: meteorite iron (black, silvery crosshatch grain, metal eyes)
+  fx: []
+  text: null
+  sfx:
+  - drip_sizzle
+  - rain
+  music: drone_cooling
+  note: 'macro: cold raindrops land on the same red-hot forearm and skitter away as steam beads | then (c11_s028, close, tilt): tilt from his
+    face down to his own arm as he looks at it; nothing has happened yet'
+  dur_plan: 2.4
+  t0: 56.28
+  merged:
+  - c11_s028
+  audio:
+  - file: n11.mp3
+    start: 46.705
+    end: 47.719
+    at: 0.0
+  - file: n11.mp3
+    start: 47.719
+    end: 48.794
+    at: 1.21
+- id: c11_s029a
+  kind: silent
+  part: 1
+  lines: []
+  src: close-up. A crack runs from his knuckle to his elbow with a dry pop.
+  dur: 0.9
+  set: river_bridge
+  size: extreme_close
+  camera: static
+  light: cooling iron, steam
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - fist
+    face: metal_eyes, raised, o
+    state: meteorite iron (black, silvery crosshatch grain, metal eyes)
+  fx:
+  - flash
+  text: null
+  sfx:
+  - sharp_crack
+  music: null
+  note: the glove's knuckle seam split open at the impact; from that iron knuckle a silver-black crack runs up the RIGHT forearm to the elbow
+    with a dry pop; small white impact frame
+  dur_plan: 1.5
+  t0: 58.77
+- id: c11_s029b
+  kind: silent
+  part: 2
+  lines: []
+  src: He looks at it.
+  dur: 0.9
+  set: river_bridge
+  size: close
+  camera: static
+  light: cooling iron, rain
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - stare
+    face: metal_eyes, sad, dash
+    state: meteorite iron (black, silvery crosshatch grain, metal eyes)
+  fx: []
+  text: null
+  sfx:
+  - rain
+  music: null
+  note: 'reaction close-up: he looks down at it, rain steaming on his face. marks: brass freckle L wrist, glass nail L index, rubber knuckle,
+    bark patch L elbow, tungsten stripe down the ribs, steel L shoulder, two glass fingers L hand, silver-black crack line down the R forearm
+    (knuckle to elbow)'
+  dur_plan: 1.5
+  t0: 59.67
+- id: c11_s029c
+  kind: silent
+  part: 3
+  lines: []
+  src: He looks up at the giant, steaming, turning to black stone in the river. His fist is still raised.
+  dur: 1.2
+  set: river_bridge
+  size: wide
+  camera: static
+  light: lava-red over the river, steam columns glowing orange; rain; bridge lamps flicker
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - look_up
+    - fist
+    face: metal_eyes, frown, grim
+    state: meteorite iron (black, silvery crosshatch grain, metal eyes)
+  - who: lava_giant
+    do:
+    - still
+    face: normal, sad, dash
+  fx: []
+  text: null
+  sfx:
+  - rain
+  - rock_ticking
+  music: null
+  note: 'over-the-shoulder: his raised cracked fist in the foreground, the giant in the river steaming, cooling, turning to black stone, too heavy
+    to move; silence but rain'
+  dur_plan: 2.0
+  t0: 60.57
+- id: c11_s030
+  kind: narrator
+  lines:
+  - Angry metal cracks.
+  dur: 2.26
+  set: forge
+  size: close
+  camera: static
+  light: warm faded memory, forge orange
+  cast:
+  - who: bram
+    do:
+    - stare
+    face: normal, frown, dash
+  fx:
+  - flash
+  text: null
+  sfx:
+  - forge_fire_low
+  music: drone_cooling
+  note: 'memory flash: Bram''s face level and close at the anvil, unimpressed, as when he said it in chunk 9; his lips do not move (the narrator
+    speaks)'
+  dur_plan: 1.6
+  t0: 61.77
+  audio:
+  - file: n11.mp3
+    start: 48.794
+    end: 50.854
+    at: 0.0
+- id: c11_s031
+  kind: narrator
+  lines:
+  - Bram was talking about you.
+  dur: 1.8
+  set: river_bridge
+  size: close
+  camera: push_in
+  light: lava-red dimming, rain
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - fist
+    - still
+    face: metal_eyes, frown, grim
+    state: meteorite iron (black, silvery crosshatch grain, metal eyes)
+  fx: []
+  text: null
+  sfx:
+  - rain
+  - heartbeat
+  music: drone_cooling
+  note: 'his raised cracked fist trembling in the foreground, his face behind it in focus. marks: brass freckle L wrist, glass nail L index, rubber
+    knuckle, bark patch L elbow, tungsten stripe down the ribs, steel L shoulder, two glass fingers L hand, silver-black crack line down the R
+    forearm (knuckle to elbow)'
+  dur_plan: 2.5
+  t0: 64.03
+  audio:
+  - file: n11.mp3
+    start: 50.854
+    end: 52.455
+    at: 0.0
+- id: c11_s032
+  kind: narrator
+  lines:
+  - Not about the bin.
+  dur: 1.5
+  set: school_corridor
+  size: insert
+  camera: static
+  light: cool fluorescent, memory tint
+  cast: []
+  fx:
+  - flash
+  text: null
+  sfx:
+  - bin_clang_memory
+  music: drone_cooling
+  note: 'flash: the school corridor bin, dented all over from kicks, one more dent popping in as a ghost sneaker leaves frame'
+  dur_plan: 2.1
+  t0: 65.83
+  audio:
+  - file: n11.mp3
+    start: 52.455
+    end: 53.61
+    at: 0.0
+- id: c11_s033
+  kind: narrator
+  lines:
+  - About this.
+  - The moment you are hot enough to win, and you are about to hit someone who is already down.
+  dur: 6.09
+  set: river_bridge
+  size: medium
+  camera: static
+  light: black glass and dying orange seams, rain
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - fist
+    face: metal_eyes, frown, grim
+    state: meteorite iron (black, silvery crosshatch grain, metal eyes)
+  - who: lava_giant
+    do:
+    - still
+    - blink
+    face: normal, sad, dash
+  - who: lilia
+    do:
+    - stare
+    face: normal, sad, dash
+  fx:
+  - slowmo
+  text: null
+  sfx:
+  - rain
+  - rock_ticking
+  - heartbeat
+  music: drone_cooling
+  note: 'over-the-shoulder from behind Kirito: his cracked fist raised over the giant''s head lying at the bank, the small human eyes looking
+    up at it | then (c11_s034, wide, push_in): beats: (0-3 s) high top-down: Kirito on the bank, fist up, the downed giant steaming below him,
+    the bridge with tiny Lilia at the top of frame; (3-6 s) reverse close on the giant''s wet human eyes; (6-8.3 s) back on the fist: it hesitates,
+    rain steaming off the crack. marks: brass freckle L wrist, glass nail L index, rubber knuckle, bark patch L elbow, tungsten stripe down the
+    ribs, steel L shoulder, two glass fingers L hand, silver-black crack line down the R forearm (knuckle to elbow) Lilia gloves on.'
+  dur_plan: 9.5
+  t0: 67.33
+  merged:
+  - c11_s034
+  audio:
+  - file: n11.mp3
+    start: 53.61
+    end: 54.924
+    at: -0.14
+  - file: n11.mp3
+    start: 54.924
+    end: 59.44
+    at: 1.37

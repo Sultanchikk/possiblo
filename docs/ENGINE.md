@@ -1,3 +1,5 @@
+> **2026-12-10: the current engine is `proto/web3d/` (see its `README.md`). This file documents the older `engine3`.**
+
 # engine3: API and hard-won gotchas
 
 ## Running

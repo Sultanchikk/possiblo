@@ -12,10 +12,14 @@ The GitHub repo is the **only shared state**: anything not pushed is lost. Every
 |---|---|
 | `engine3/scenes/lib/<new asset>.js` | the build session that creates it |
 | `engine3/scenes/cNN_*.js`, `engine3/post/cNN_*.py` | chunk NN |
-| `engine3/core/`, existing shared `lib/` files, `docs/`, `CLAUDE.md`, `film/CURRENT.md` | lead only; others write requests to `docs/requests/<branch>.md` |
+| `proto/web3d/scenes/cNN.js` (one scene file per chunk), new scene files of a build session | that session |
+| `proto/web3d/core/engine.js`, `proto/web3d/render3d.mjs`, `engine3/core/`, existing shared `lib/` files, `docs/`, `CLAUDE.md`, `film/CURRENT.md` | lead only; others write requests to `docs/requests/<branch>.md` |
 | `engine3/library.yml` | everyone adds their own new items; lead resolves conflicts |
 
 Never change Kirito's look. Match sizes and scale to `film/<slug>/shots/BIBLE.md`.
+
+## Getting better every chunk
+Read and extend `proto/web3d/LESSONS.md`: every user note becomes a lesson; general fixes go to the lead as requests (`docs/requests/<branch>.md`); the lead merges them into `proto/web3d/core/engine.js` and runs `bash proto/web3d/check_core.sh` before committing (a changed look of old scenes is shown to the user first).
 
 ## Delivering
 - Show test frames and tests as links (`tools/share.sh`); renders and `engine3/out/` never go into git.
