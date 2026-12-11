@@ -131,10 +131,9 @@ function buildHand(o, s, GL, SKIN, C, E) {
   const NAIL = toon('#6a5a86', '#2a2238', { rim: '#e8dcff', rimAmt: 0.8 });
   FING.forEach(([, , , r], i) => { o['nl' + i + s] = E(r * 0.72, r * 0.62, r * 0.25, NAIL, 0.002, null, [0, 0, 0], 14, 8); o['nl' + i + s].visible = false; });
   o['gcf' + s] = C(0.03, 0.068, 0.062, GL, 0.008);
-  o['bare' + s] = false;
 }
 function setBare(ch, s, bare) {
-  const o = ch.o; o['bare' + s] = bare;
+  const o = ch.o; o['gl' + s].userData.bare = bare;
   for (const k in o) { const m = o[k]; if (m && m.userData && m.userData.mats && k.endsWith(s) && /^(gl|th|th2|f\da|f\db)[LR]$/.test(k)) m.material = m.userData.mats[bare ? 'bare' : 'glove']; }
   for (let i = 0; i < 4; i++) if (o['nl' + i + s]) o['nl' + i + s].visible = bare;
   if (o['gcf' + s]) o['gcf' + s].visible = !bare;
@@ -147,7 +146,7 @@ function poseHand(o, s, sd, J, d) {
   const wf = p['wf' + s] || 0; if (wf) { const X2 = X.clone().multiplyScalar(Math.cos(wf)).addScaledVector(Z, -Math.sin(wf)); Z.copy(Z.clone().multiplyScalar(Math.cos(wf)).addScaledVector(X, Math.sin(wf))); X.copy(X2); }
   const pc = wr.clone().addScaledVector(X, 0.045);
   o['gl' + s].position.copy(pc); o['gl' + s].quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z));
-  const bare = o['bare' + s], g = bare ? 1 : 1.06;
+  const bare = !!o['gl' + s].userData.bare, g = bare ? 1 : 1.06;
   FING.forEach(([y0, a, b, r], i) => {
     const c = i === 0 ? curl * (1 - ix) : curl, k1 = c * 1.15, k2 = c * 2.0;
     const p0 = pc.clone().addScaledVector(X, 0.046).addScaledVector(Y, y0 * g * (1 + 0.15 * (1 - curl))).addScaledVector(Z, 0.004);

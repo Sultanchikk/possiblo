@@ -12,6 +12,9 @@ The user is asleep and approved: commit, push, merge to `main` and new sessions 
 | ch-E | `ch-e` | c10, c11 | 43 s + 73 s |
 | ch-F | `ch-f` | c12, c13 | 62 s + 45 s |
 
+## Sound
+`bx-sound` (branch `bx-sound`): `sound/map.yml` (every sfx and music name -> CC0 file), `tools/mix_chunk.py` (voice + sfx + music, ducking, -14 LUFS), `tools/mix_film.py`. A chunk session may write exact sfx times to `film/absorb_touch/sound/cNN_cues.yml` (`- {t: 12.4, sfx: anvil_ring}`); otherwise each shot's sfx start at the shot's start.
+
 ## What a chunk session does
 1. Read: `CLAUDE.md`, `film/CURRENT.md`, `docs/TEAM.md`, `docs/MOTION_RULES.md` (§2c logic first, §3 alive, §4 editing), `docs/SIGNATURES.md`, `docs/CRITIC.md`, `film/absorb_touch/shots/BIBLE.md`, your `shots/cNN.yml`, `film/absorb_touch/script.md` (your chunk), `proto/web3d/README.md` and `LESSONS.md`.
 2. Build `proto/web3d/scenes/cNN.js`: one scene per chunk, `DUR =` the chunk's length, every shot of `cNN.yml` in order at its `dur` (cuts on the frame), cameras, poses, faces and the devices the shot asks for. Timing comes from `film/absorb_touch/lines/timing.json` (`audio` per shot): mouths move only on the speaker's lines, faces react to every line and every event.

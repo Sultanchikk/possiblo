@@ -46,6 +46,8 @@ for (const [kind, x] of LINE) if (kind !== 'K') {
   const base = kind === 'bram' ? CK.P0({ lean: 0.12, hp: -0.12, hz: 0.77, LH: [0.06, 0.26, 0.44], RH: [0.06, -0.26, 0.44] }) : CK.P0();
   CAST.push(CK.person(kind, { home: [V3(x, 0, 0), FACE_CAM], keys: [[0, base]], face: [[[0, KFACE[kind]]], [1.5 + x * 0.1, 4 + x * 0.2], []] }));
 }
+// lip-sync test: Lilia (14) says her first line in the face close-up (shot 3 starts at t=3)
+{ const L = CAST.find(c => c.kind === 'lilia14'); const js = await (await fetch('/scenes/data/lips_lilia_test.json')).json(); L.lips = [{ t0: 3.0, fps: js.fps, mouth: js.mouth }]; }
 let KC;
 const SHOTS = [
   [V3(0.9, -13.5, 2.2), V3(0.9, 0, 1.35), 30],      // 0 lineup wide
