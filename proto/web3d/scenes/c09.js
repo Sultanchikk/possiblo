@@ -268,13 +268,13 @@ shot('s009', 2.16, (t, k) => {
   // anvil-local frame (this memory's anvil is the 0.67-scale copy: yaw 0.12, horn tip at local x -0.39 z 0.69, face z 0.728); bar A lies on the face and runs out over the horn,
   // one blow at 0.6 bends its outer end down round the horn in a smooth three-segment arc; bar B (quenched, brittle) lies on the face and snaps at 2.7
   const AY = 0.12, aw = (lx, ly, z) => V3(ANV.x + lx * Math.cos(AY) - ly * Math.sin(AY), ANV.y + lx * Math.sin(AY) + ly * Math.cos(AY), z);
-  const horn = aw(-0.3, 0, 0.7); BAR_A.visible = true; BAR_B.visible = k > 2.0;
+  const horn = aw(-0.3, 0, 0.7); BAR_A.visible = true; BAR_B.visible = k > 1.3;
   BARS.visible = true; const bend = EASE.snap(clamp((k - 0.6) / 0.1, 0, 1)), tip = aw(-0.27, 0, 0.742);
   BA1.position.copy(tip); BA1.rotation.set(0, 0, AY, 'ZYX'); BA1.scale.set(1.2, 0.8, 0.8);
-  { let p0 = tip.clone(), ang = 0; for (const [m, frac] of [[BA2, 0.34], [BA2b, 0.33], [BA2c, 0.33]]) { ang += 1.45 * bend * frac * 1.0; m.visible = true; m.position.copy(p0); m.rotation.set(0, ang, Math.PI + AY, 'ZYX'); m.scale.set(0.3, 0.8, 0.8);
+  { let p0 = tip.clone(), ang = 0; for (const [m, frac] of [[BA2, 0.34], [BA2b, 0.33], [BA2c, 0.33]]) { ang += 2.3 * bend * frac; m.visible = true; m.position.copy(p0); m.rotation.set(0, ang, Math.PI + AY, 'ZYX'); m.scale.set(0.3, 0.8, 0.8);
       p0 = p0.clone().add(V3(-Math.cos(AY) * Math.cos(ang), -Math.sin(AY) * Math.cos(ang), -Math.sin(ang)).multiplyScalar(0.06)); } }
-  const snp = clamp((k - 2.7) / 0.5, 0, 1), on = k > 1.9; BB1.visible = BB2.visible = on; const tb = aw(0.02, -0.03, 0.742);
-  BB1.position.copy(tb); BB1.rotation.set(0, 0, AY + 0.1 * snp, 'ZYX'); BB1.scale.set(0.6, 0.7, 0.7); BB2.scale.set(0.6, 0.7, 0.7); BB2.position.copy(tb).add(V3(0.004 + 0.25 * snp, -0.3 * snp, 0.12 * Math.sin(Math.PI * snp) - 0.07 * snp * snp)); BB2.rotation.set(2.5 * snp, 0.4 * snp, AY + Math.PI);
+  const snp = clamp((k - 2.0) / 0.45, 0, 1), on = k > 1.3; BB1.visible = BB2.visible = on; const tb = aw(0.02, -0.03, 0.742);
+  BB1.position.copy(tb); BB1.rotation.set(0, 0, AY + 0.1 * snp, 'ZYX'); BB1.scale.set(0.6, 0.7, 0.7); BB2.scale.set(0.6, 0.7, 0.7); BB2.position.copy(tb).add(V3(0.004 + 0.22 * snp, -0.34 * snp, 0.12 * Math.sin(Math.PI * snp) - 0.72 * snp * snp));   /* the broken end jumps off and drops to the floor */ BB2.rotation.set(2.5 * snp, 0.4 * snp, AY + Math.PI);
   // Bram's tongs hold the inner end of bar A; one hammer blow comes down on the outer half at 0.6 and lifts away
   TONGS.visible = false; { BA1.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(BA1); let far = tip.clone(), dm = 0;
     for (const x of [bb.min.x, bb.max.x]) for (const y of [bb.min.y, bb.max.y]) { const q = V3(x, y, tip.z); const dd = q.distanceTo(tip); if (dd > dm) { dm = dd; far = q; } }
@@ -289,7 +289,7 @@ shot('s009', 2.16, (t, k) => {
   look(aw(-0.02, -0.8, 1.0), aw(-0.18, 0, 0.7), 30);
   forgeOut(t, 10, { memory: true });
   if (k > 0.6 && k < 1.0) { const [x, y] = chdXY(horn.clone().add(V3(0, 0, 0.08))); const r = rng(4); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 28; i++) { const a = r() * 6.28, d = (k - 0.6) * (400 + r() * 500); g.fillStyle = '#ffd070'; g.fillRect(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.6 + 300 * (k - 0.6) ** 2, 5, 3); } g.restore(); }
-  if (k > 2.7 && k < 3.0) { const [x, y] = chdXY(tb.clone().add(V3(0.05, 0, 0.02))); const r = rng(8); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 24; i++) { const a = r() * 6.28, d = (k - 2.7) * (300 + r() * 400); g.fillStyle = '#ffe0a0'; g.fillRect(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.6, 4, 3); } g.restore(); }
+  if (k > 2.0 && k < 2.3) { const [x, y] = chdXY(tb.clone().add(V3(0.05, 0, 0.02))); const r = rng(8); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 24; i++) { const a = r() * 6.28, d = (k - 2.0) * (300 + r() * 400); g.fillStyle = '#ffe0a0'; g.fillRect(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.6, 4, 3); } g.restore(); }
 });
 // s011: Lilia steps out of the shadow into the moonlight, the notebook under her arm: "He liked you. He just said it in metal."; on "metal" she points round: kid apron, low stool, wrapped tongs
 shot('s011', 0, (t, k) => {
