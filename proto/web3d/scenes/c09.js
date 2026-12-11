@@ -143,7 +143,7 @@ function kPose(t, home = [K_ANV, K_ANV_YAW], keys = kKeys) { chdVisK(KC, true); 
   kArmOnly(true); SPREAD.uRadius.value = 0; poseChar(KC, t); kMarks(t); holdSnap(t); }
 function holdSnap(t) { const J = rig('K', story(t)); const d = J.wrR.clone().sub(J.elR).normalize(); const y = ap(J.Mc, 0.15, 0.1, 1).normalize(); const z = d.clone().addScaledVector(y, -d.dot(y)).normalize(), x = y.clone().cross(z);
   SNAP.visible = true; SNAP.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); SNAP.position.copy(J.wrR).addScaledVector(d, 0.075); }
-function hideAll() { chdVisK(KC, false); showMarks(KC, false); chdVis(BR, false); chdVis(LI, false); chdVis(VEYP, false); visG(GIANT, false); for (const f of FOLK) chdVis(f, false);
+function hideAll() { if (typeof RIVER !== "undefined") RIVER.visible = false; chdVisK(KC, false); showMarks(KC, false); chdVis(BR, false); chdVis(LI, false); chdVis(VEYP, false); visG(GIANT, false); for (const f of FOLK) chdVis(f, false);
   SNAP.visible = false; HAM.visible = TONGS.visible = false; BAR_A.visible = BAR_B.visible = false; gloveHide(GLV.L); gloveHide(GLV.R); for (const s of SHARDS) s.visible = false; }
 function lilia(t, on = true) { chdVis(LI, on); if (!on) return; castFace(LI, LI_FACE, LI_TALK, t); LI._c.clear(); CK.pose(LI, t); }
 function forgeOut(t, seed, o = {}) { NAILSPOT.visible = FORGE_VAR === FORGE_VARIANTS.moon; forgeLive(t); FORGE_LIVE.hammer.visible = false; FORGE_LIVE.front.visible = cam.position.y > FORGE_Y0 + 0.05 || !!o.front; FORGE_LIVE.bar.visible = false;
@@ -345,9 +345,9 @@ shot('s014', 0, (t, k) => {
     poseGlove(GLV.L, nailP.clone().addScaledVector(d, 0.065), d, V3(0, -1, 0.1).normalize(), 0.75); }   /* hangs limp by the cuff, fingers folded: an empty glove, not a hand */
   jars(t);
   const sh = k > 1.25 ? 0.012 * Math.sin(k * 55) * Math.min(1, (k - 1.25) * 3) : 0;
-  look(nailP.clone().add(V3(-0.6 + sh, -1.15, -0.12 + sh)), nailP.clone().add(V3(0.18, 0, -0.28)), 30);
+  look(V3(-0.15 + sh, 3.25, 1.55 + sh), V3(0.1, 5.7, 1.62), 26);   /* wide enough for all three: his hands stripping the glove, the nail, and the jar shelf that walks off in the quake */
   forgeOut(t, 13, { moon: V3(0.9, 5.2, 0.9) });   // the moon patch below the nail: the hung glove must not glow like a lamp
-  chdDOF(W * 0.52, H * 0.45, W * 0.34, H * 0.42, 5);
+  chdDOF(W * 0.5, H * 0.45, W * 0.45, H * 0.45, 4);
   if (t >= T.glOff) { const [gx, gy] = chdXY(GLV.L.position || nailP); g.save(); g.globalCompositeOperation = 'multiply'; const gr = g.createRadialGradient(gx, gy, 0, gx, gy, H * 0.16); gr.addColorStop(0, 'rgb(150,146,160)'); gr.addColorStop(1, 'rgb(255,255,255)'); g.fillStyle = gr; g.fillRect(gx - H * 0.2, gy - H * 0.2, H * 0.4, H * 0.4); g.restore(); }   // the white glove blooms in the moon patch: bring it down to the wall's value
   if (k > 1.25) { const r = rng(Math.floor(k * 20)); g.save(); g.fillStyle = 'rgba(240,236,226,.7)'; for (let i = 0; i < 40; i++) g.fillRect(W * (0.55 + r() * 0.45), H * r(), 2, 3); g.restore();
     g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = `rgba(255,50,20,${0.15 + 0.12 * Math.sin(k * 9)})`; g.fillRect(0, 0, W, H); g.restore(); }
@@ -375,12 +375,12 @@ function noLavaYet() { for (const m of TOWN_LIVE.flows || []) m.visible = false;
 shot('s016', 0, (t, k) => {
   useSet('town', 'lava'); hideAll();
   noLavaYet(); TOWN_FOG.density = 0.0032;   /* before the giant rises: no lava on the slope yet; thin fog so the roofs sit on the ground from 120 m */
-  const u = EASE.io(k / 4.0); look(V3(-55 + 6 * u, -30 + 4 * u, 150 - 10 * u), V3(0, 50, townZ(50)), 50, 0);   /* long lens, slightly oblique: a map, not a fisheye */
+  RIVER.visible = true; const u = EASE.io(k / 4.0); look(V3(-55 + 6 * u, -75 + 4 * u, 150 - 10 * u), V3(0, 4, townZ(4)), 40, 0);   /* the river and its one bridge sit in the bottom third */   /* long lens, slightly oblique: a map, not a fisheye */
   for (const gm of TOWN_LIVE.glowMats) gm.opacity = clamp(k / 2.5, 0.15, 1);
   townOut(t, 16);
   FX.odometer(k, { t0: 0.3, value: 4000, suffix: '', at: [W * 0.5, H * 0.2], size: 140, dur: 1.4, hold: 3 });
-  const B = chdXY(V3(0, -10, townZ(-10))); if (k > 1.6) { const s = clamp((k - 1.6) / 0.6, 0, 1); g.save(); g.strokeStyle = 'rgba(245,240,230,.9)'; g.lineWidth = 9; g.beginPath(); g.ellipse(B[0], B[1], 120, 70, 0.1, -1.6, -1.6 + 6.4 * s); g.stroke(); g.font = `900 46px ${FX.FONT.big}`; g.fillStyle = 'rgba(245,240,230,.9)'; if (s > 0.9) g.fillText('ONE BRIDGE', B[0] + 140, B[1] + 20); g.restore(); }
-  const road = Array.from({ length: 60 }, (_, i) => chdXY(V3(0, -10 + i * 3, townZ(-10 + i * 3) + 0.2))); chalkStroke(road, clamp((k - 2.6) / 1.2, 0, 1));
+  const B = chdXY(V3(0, -26, townZ(-19) + 0.5)); if (k > 1.6) { const s = clamp((k - 1.6) / 0.6, 0, 1); g.save(); g.strokeStyle = 'rgba(245,240,230,.9)'; g.lineWidth = 9; g.beginPath(); g.ellipse(B[0], B[1], 150, 90, 0.1, -1.6, -1.6 + 6.4 * s); g.stroke(); g.font = `900 46px ${FX.FONT.big}`; g.fillStyle = 'rgba(245,240,230,.9)'; if (s > 0.9) g.fillText('ONE BRIDGE', B[0] + 140, B[1] + 20); g.restore(); }
+  const road = Array.from({ length: 66 }, (_, i) => chdXY(V3(0, -16 + i * 3, townZ(-16 + i * 3) + 0.2))); chalkStroke(road, clamp((k - 2.6) / 1.2, 0, 1));
 });
 shot('s016', 4.0, (t, k) => {
   useSet('town', 'lava'); hideAll();
@@ -391,6 +391,17 @@ shot('s016', 4.0, (t, k) => {
   chalkStroke(road, clamp(k / 1.6, 0, 1), 8);
   if (k > 1.5) { const c = chdXY(TOWN_VOLC.peak.clone().add(V3(0, 0, 6))); const s = clamp((k - 1.5) / 0.4, 0, 1); g.save(); g.strokeStyle = 'rgba(255,90,60,.95)'; g.lineWidth = 8; for (const rr of [50, 80]) { g.beginPath(); g.arc(c[0], c[1], rr * (2 - s), 0, 7); g.stroke(); } g.restore(); }
 });
+// the river below the town and its one bridge (the town set has neither): a dark water ribbon across the valley floor at y -26, the road crossing it on a stone bridge
+const RIVER = new THREE.Group(); { const ry = -26, wz = Math.max(townTerrainH(0, ry), townTerrainH(-60, ry), townTerrainH(60, ry)) + 0.3;
+  const wt = texCanvas(512, 64, (c, w, h) => { const rr = rng(31); c.fillStyle = '#1a2840'; c.fillRect(0, 0, w, h); for (let i = 0; i < 300; i++) { c.fillStyle = `rgba(${rr() < 0.5 ? '120,150,200' : '255,120,70'},${rr() * 0.35})`; c.fillRect(rr() * w, rr() * h, 6 + rr() * 30, 1); } });
+  wt.wrapS = THREE.RepeatWrapping; wt.repeat.set(8, 1);
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(420, 9), new THREE.MeshBasicMaterial({ map: wt, color: hex('#ffffff') })); water.position.set(0, ry, wz); RIVER.add(water);
+  for (const sd of [-1, 1]) { const bank = new THREE.Mesh(new THREE.PlaneGeometry(420, 1.2), new THREE.MeshBasicMaterial({ color: hex('#0c0e12') })); bank.position.set(0, ry + sd * 5.0, wz + 0.02); RIVER.add(bank); }
+  const stone = toon('#8a8078', '#2a2420', { rim: '#ff9060', rimAmt: 0.6, mid: '#5a524c' }), dz = wz + 0.8;
+  const deck = M(new THREE.BoxGeometry(7.4, 15, 0.7), stone, 0.04); scene.remove(deck); deck.position.set(0, ry, dz + 0.2); RIVER.add(deck);
+  for (const sx of [-1, 1]) { const par = M(new THREE.BoxGeometry(0.5, 15, 1.0), stone, 0.03); scene.remove(par); par.position.set(sx * 3.5, ry, dz + 0.9); RIVER.add(par); }
+  const arch = M(new THREE.CylinderGeometry(3.2, 3.2, 7.2, 20, 1, true, 0, Math.PI), stone, 0.03); scene.remove(arch); arch.rotation.set(0, 0, Math.PI / 2); arch.position.set(0, ry, wz); RIVER.add(arch);
+  scene.add(RIVER); RIVER.visible = false; }
 // s018: very low on the crater rim, the burnt tree for scale: black-crusted head and shoulders rise out of the magma, orange pouring off in sheets; sirens far below
 function crust(t) { }
 const BURNT = new THREE.Group(); { const bm = toon('#1a1210', '#050302', { rim: '#ff7a30', rimAmt: 1 }); const tr = M(geo(...capsuleGeo(3.2, 0.16, 0.09, 8, 3)), bm, 0.02); tr.position.z = 1.6; BURNT.add(tr);   /* a burnt tree on the crater rim, for scale */
@@ -399,13 +410,16 @@ const BURNT = new THREE.Group(); { const bm = toon('#1a1210', '#050302', { rim: 
 shot('s018', 0, (t, k) => {
   useSet('town', 'lava'); hideAll(); visG(GIANT, true);
   const P0c = TOWN_VOLC.peak, rise = EASE.out(clamp(k / 2.1, 0, 1));
-  GIANT.home = [V3(P0c.x - 4, P0c.y + 2, P0c.z - 12 - 24 - 7 + 11 * rise), -0.4];   /* sunk to the chest: only head and shoulders clear the magma */ GIANT.keys = [[0, P0({ hz: 0.72, lean: 0.25, hp: 0.25, LH: [0.3, 0.4, 0.9], RH: [0.3, -0.4, 0.9], LHc: CURL.fist, RHc: CURL.fist })]]; GIANT.face = [[[0, 'closed, level, dash']], [], []];
+  GIANT.home = [V3(P0c.x - 4, P0c.y + 2, P0c.z - 12 - 24 - 2 + 11 * rise), -0.4];   /* sunk to the chest: only head and shoulders clear the magma */ GIANT.keys = [[0, P0({ hz: 0.72, lean: 0.25, hp: 0.25, LH: [0.3, 0.4, 0.9], RH: [0.3, -0.4, 0.9], LHc: CURL.fist, RHc: CURL.fist })]]; GIANT.face = [[[0, 'closed, level, dash']], [], []];
   GIANT._c.clear(); CK.poseGiant(GIANT, t); GIANT.faceM.visible = false; /* silhouette only: head and shoulders out of the magma, no face yet */ GIANT.light.position.copy(P0c).add(V3(0, 0, 6)); GIANT.light2.position.copy(P0c).add(V3(10, -10, 4));
-  const R0 = TOWN_LIVE.rim, GJ = CK.rigC(GIANT, t), gh = GJ.hc.clone().add(V3(0, 0, 11 * (1 - rise))), dc = V3(0.55, -0.83, 0), cp = gh.clone().addScaledVector(dc, 24).add(V3(0, 0, -1.5));   /* low on the magma shore, looking up at the head as it rises; the burnt tree in the near ground */
-  BURNT.visible = true; BURNT.position.copy(cp).addScaledVector(dc, -4.5).add(V3(-2.2, 0, -3.2)); BURNT.scale.setScalar(1.6);
+  const R0 = TOWN_LIVE.rim, GJ = CK.rigC(GIANT, t), gh = GJ.hc.clone().add(V3(0, 0, 11 * (1 - rise))), dc = V3(0.55, -0.83, 0), cp = gh.clone().addScaledVector(dc, 34).add(V3(0, 0, -5));   /* low on the magma shore, looking up at the head as it rises; the burnt tree in the near ground */
+  BURNT.visible = true; BURNT.position.copy(cp).addScaledVector(dc, -7).add(V3(-4.2, -1.5, -2.4)); BURNT.scale.setScalar(1.1);
   GIANT._c.clear(); CK.poseGiant(GIANT, t); GIANT.faceM.visible = false;   /* rigC at the end time re-posed him: pose him at t again */
-  look(cp, gh.clone().add(V3(0, 0, -6 + 2 * rise)), 30);   /* gh is the head's final height: the camera holds still while he rises into frame */
+  look(cp, gh.clone().add(V3(0, 0, -9 + 2 * rise)), 28);   /* gh is the head's final height: the camera holds still while he rises into frame */
   townOut(t, 18);
+  { const GJ2 = CK.rigC(GIANT, t); GIANT._c.clear(); CK.poseGiant(GIANT, t); const [hx, hy] = chdXY(GJ2.hc), [, hy2] = chdXY(GJ2.hc.clone().add(V3(0, 0, 3))), rr = Math.abs(hy - hy2), mag = chdXY(GJ2.hc.clone().add(V3(0, 0, -14)))[1], r2 = rng(12);   /* magma pouring off the head and shoulders in sheets */
+    g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 11; i++) { const x = hx + (r2() - 0.5) * rr * 3.4, y0 = hy + rr * (0.3 + Math.abs(x - hx) / rr * 0.35) + r2() * rr * 0.3, w = 4 + r2() * 10, sp = (k * (0.6 + r2()) + r2()) % 1;
+      const y1 = y0 + rr * (1.0 + r2() * 1.1), gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, 'rgba(255,170,60,0)'); gr.addColorStop(Math.min(0.9, 0.2 + 0.7 * sp), 'rgba(255,140,40,.55)'); gr.addColorStop(1, 'rgba(255,90,20,0)'); g.fillStyle = gr; g.beginPath(); g.moveTo(x - w / 2, y0); g.quadraticCurveTo(x, y0 - 4, x + w / 2, y0); g.lineTo(x + w * 0.2, y1); g.lineTo(x - w * 0.2, y1); g.fill(); }   /* tapered drips that die before the shore, never bars */ g.restore(); }
   const r = rng(7); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 40; i++) { const ph = (k * 0.8 + r()) % 1; const x = W * (0.35 + r() * 0.3), y = H * (0.35 + r() * 0.2) + ph * ph * H * 0.5; g.fillStyle = `rgba(255,${120 + r() * 80},40,${1 - ph})`; g.beginPath(); g.arc(x, y, 3 + r() * 5, 0, 7); g.fill(); } g.restore();
 });
 // s019: insert (minutes earlier): Vey's concrete palm flat on the magma crust; the grey ring spins past 3 and keeps going; orange floods up his wrist, the concrete flakes | his human eyes, wet, calm, as the orange reaches his chin | ground level on the slope, a pylon for scale, tilt up his full height, chalk scale bar 30 m + odometer
