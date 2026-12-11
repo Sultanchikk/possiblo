@@ -15,7 +15,7 @@ chdInit(CK, FX);
 //#include lib/kmarks.js
 //#include scenes/chd/kirito.js
 const { P0, PK, CURL } = CK;
-K_BLIND = false; K_BAND = false; CALM = 1;
+K_BLIND = false; K_BAND = false; CALM = 1; SMEAR_MIN = 9;   // no strikes by Kirito here: the smear would read as a blade
 const S8 = CHD_SHOTS.c08;
 const at = (id, k = 0) => S8[id].t0 + k;
 
