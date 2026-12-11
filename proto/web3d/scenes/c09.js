@@ -388,6 +388,14 @@ const VPALM = CK.makeHand([], CK.CONC(), null, 0.008); for (const m of [VPALM.pa
 const VARM = M(geo(...capsuleGeo(0.9, 0.1, 0.09, 16, 4)), CK.CONC(), 0.008);
 const MAGPOOL = new THREE.Mesh(new THREE.CircleGeometry(3.2, 40), new THREE.MeshBasicMaterial({ map: (() => { const tx = texCanvas(512, 512, (c, w, h) => { const r = rng(4); c.fillStyle = '#ff8a2a'; c.fillRect(0, 0, w, h); for (let i = 0; i < 60; i++) { c.fillStyle = r() < 0.5 ? '#1a0c08' : '#ffd070'; c.beginPath(); const x = r() * w, y = r() * h; c.moveTo(x, y); for (let k = 0; k < 6; k++) c.lineTo(x + (r() - 0.5) * 90, y + (r() - 0.5) * 90); c.fill(); } }); return tx; })(), fog: false })); scene.add(MAGPOOL); MAGPOOL.visible = false;
 const LAVAM = CK.toonT('#ff8a30', '#c0300a', { map: CK.TX.crust, ts: 6, emap: CK.TX.cracks, ecol: '#ffd070', eAmt: 1.2, rim: '#ffd0a0' });
+const PYLON = new THREE.Group(); {   /* a 20 m lattice power pylon: a known size beside the 30 m giant */
+  const pm = toon('#4a4a52', '#121216', { rim: '#ff9a60', rimAmt: 1 }), H2 = 20, b0 = 3.0, b1 = 0.8;
+  const pt = (sx, sy, h) => { const w = lerp(b0, b1, h / H2); return V3(sx * w, sy * w, h); };
+  const bar = (a2, b2, r) => { const m = M(geo(...capsuleGeo(a2.distanceTo(b2), r, r, 5, 1)), pm, 0.02); scene.remove(m); segPlace(m, a2, b2); PYLON.add(m); };
+  for (const [sx, sy] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) bar(pt(sx, sy, 0), pt(sx, sy, H2), 0.09);
+  for (let h = 0; h < H2; h += 2.5) for (const [s1, s2] of [[[1, 1], [1, -1]], [[1, -1], [-1, -1]], [[-1, -1], [-1, 1]], [[-1, 1], [1, 1]]]) { bar(pt(...s1, h), pt(...s2, h + 2.5), 0.04); bar(pt(...s2, h), pt(...s1, h + 2.5), 0.04); }
+  for (const h of [H2 - 1, H2 - 4]) bar(V3(-4.5, 0, h), V3(4.5, 0, h), 0.08);
+  scene.add(PYLON); PYLON.visible = false; }
 shot('s019', 0, (t, k) => {
   useSet('town', 'lava'); hideAll(); visG(GIANT, false);
   const P0c = TOWN_VOLC.peak, spot = P0c.clone().add(V3(cr2(), 0, -11.95));
@@ -408,6 +416,7 @@ shot('s019', 0, (t, k) => {
     CK.handVisible(VPALM, false); VARM.visible = false; visG(GIANT, true);
     const gy = 215; GIANT.home = [V3(0, gy, townTerrainH(0, gy) - 0.6), -Math.PI / 2]; GIANT.keys = [[0, P0({ hz: 0.72, lean: 0.12, LH: [0.1, 0.36, 0.66], RH: [0.1, -0.36, 0.66], LHc: CURL.fist, RHc: CURL.fist })]]; GIANT.face = [[[0, 'normal, level, dash']], [], []];
     GIANT._c.clear(); CK.poseGiant(GIANT, t); const J = CK.rigC(GIANT, t); GIANT.light.position.copy(J.neck).add(V3(0, -8, 0)); GIANT.light2.position.copy(J.hip).add(V3(0, -6, 0));
+    PYLON.visible = true; PYLON.position.set(-13, gy + 1, townTerrainH(-13, gy + 1) - 0.2); PYLON.rotation.z = 0.3;
     const u = EASE.io((k - 2.0) / 1.79); look(V3(3, gy - 27, townTerrainH(3, gy - 27) + 1.4), V3(-1, gy, townTerrainH(0, gy) + lerp(5, 24, u)), 22);
     townOut(t, 21);
     const base = chdXY(V3(-9, gy, townTerrainH(0, gy))), top = chdXY(V3(-9, gy, townTerrainH(0, gy) + 30)); const s = clamp((k - 2.1) / 0.8, 0, 1); const yTop = lerp(base[1], top[1], s);
@@ -451,7 +460,7 @@ SH.sort((a, b) => a[0] - b[0]);
 function renderFrame(t) {
   cache.clear(); for (const c of [BR, LI, VEYP, GIANT, ...FOLK]) c._c.clear();
   const [i, k] = chdShot(SH, t); const [, , fn] = SH[i];
-  CK.handVisible(VPALM, false); VARM.visible = false; MAGPOOL.visible = false; TROD1.visible = TROD2.visible = BRARM.visible = false; CK.handVisible(BRH, false); BIKE.visible = GLOWPRINT.visible = OOZE.visible = BURNT.visible = false; FORGE.fireK = 1;
+  CK.handVisible(VPALM, false); VARM.visible = false; MAGPOOL.visible = false; TROD1.visible = TROD2.visible = BRARM.visible = false; CK.handVisible(BRH, false); BIKE.visible = GLOWPRINT.visible = OOZE.visible = BURNT.visible = PYLON.visible = false; FORGE.fireK = 1;
   for (const j of JARS) { j.visible = true; } FORGE_LIVE.chalkM.map = CH_TEX.full; GHOSTMARK.visible = true; BARS.visible = false; for (const s of SHARDS) s.visible = false;
   fn(t, k);
 }
