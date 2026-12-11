@@ -11,7 +11,7 @@ const KMAT = {
   glass:    { b: '#a8e2ee', m: '#6cb2c6', s: '#2c6278', sp: '#ffffff', k: 0.16, pat: 2, e: 0.3 },
   diamond:  { b: '#e4f4ff', m: '#9cbcdc', s: '#50709c', sp: '#ffffff', k: 0.22, pat: 3, e: 0.25 },
   tungsten: { b: '#7c7e86', m: '#55575f', s: '#26272d', sp: '#d8dbe4', k: 0.05, pat: 4, e: 0.35 },
-  meteor:   { b: '#98a0aa', m: '#5e656e', s: '#24282e', sp: '#f4f8ff', k: 0.09, pat: 5, e: 0.5 },
+  meteor:   { b: '#33363c', m: '#1e2024', s: '#0b0c0e', sp: '#dfe6f0', k: 0.07, pat: 5, e: 0.25 },   // black iron, the silver comes from the crosshatch (bible)
   rubber:   { b: '#e0503e', m: '#ac2e24', s: '#5e1410', sp: '#ffd0c4', k: 0.28, pat: 6, e: 0.0 },
   ice:      { b: '#d2eefc', m: '#94c6e6', s: '#4a84b8', sp: '#ffffff', k: 0.18, pat: 7, e: 0.2 },
   wood:     { b: '#c48a52', m: '#93603a', s: '#55331a', sp: '#f4d0a0', k: 0.0, pat: 8, e: 0 },
