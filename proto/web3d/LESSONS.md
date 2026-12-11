@@ -45,3 +45,9 @@ Every session adds what it learned here, so the next session starts smarter. New
 - Steam as spheres looks like white balls → soft sprites with a radial gradient; create sprites hidden (`visible = false`), or unused ones sit at the origin as a white dome.
 - Contact shots: measure reach before rendering (`CK.qa`); a catch 1.3x out of reach looks like a miss in the insert → the catcher steps in (hips + front foot), the target moves along the forearm.
 - A 30 m character: thin ink (`ol` 0.003 × scale), magma = emissive layer + glowing joint spheres + a point light on the set; scale reads only with people and roofs in frame and a low camera.
+
+## Chunk sessions (ch-c, c05/c06, 2026-12-11)
+- Insert cameras with offsets < 0.3 m kept ending up inside a hand, a head or a barrel (black or purple frames) → inserts stand 0.35–0.6 m off the subject with a 30–40 lens, and every shot gets a full-size still before the video → `scenes/c05.js` SH list.
+- A material flood with a fixed origin stays "outside" when the character later moves far (he fell 2.6 m into the cellar and turned back into diamond) → once a flood is complete set `uRadius` to 99 → `c05.js applyMat`.
+- Character scale as a function of time (Vey growing) also scales the keyed hip/feet offsets → walk with home = start, then switch home to the arrival point and key hx = 0 before the growth → `c06.js vey.home`.
+- Hand targets in core/kit keys are relative to the ground under the hip, not to the home point (feet are relative to home) → never add the walk distance to LH/RH.
