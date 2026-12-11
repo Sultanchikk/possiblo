@@ -66,3 +66,15 @@ Every session adds what it learned here, so the next session starts smarter. New
 - The `embers` forge variant reads black in a chunk → `FORGE.fireK = 2.6` for those shots; the `dawn` interior needs a dim directional fill to read walls → c08 `forgeOut`.
 - Hiding text in a texture with a 2D black box after the render misses (projection) → make a second texture without the word → c09 `CH_TEX.hid`.
 
+
+## Lead, night of 2026-12-11 (absorb_touch): mistakes that cost rounds
+- **Materials vs skin:** clothes keep their colour under a material flood; only skin (head, neck, bare hands) takes the material (user). A material must read LIGHTER than black skin (cast iron, wood, brass in shade read as "normal black Kirito").
+- **Mouths:** the 'line' mouth curves up and reads as smug in every critic report. Neutral = 'flat', sad/worried = 'down'.
+- **Marks on clothed parts** read as stickers unless the torn edge reads; hide them per shot when it doesn't.
+- **Set props under cameras:** a decorative prop on a work surface (the garage red ball) shows up as a "red disc" in every close shot there. Keep set clutter off the surfaces where the action happens.
+- **Shared sets:** add a set's root to the scene only on its first build, or chunk "grab what the build added" diffs come back empty and sets bleed into other chunks.
+- **Arm targets:** a world hand target beyond arm length (about 0.55 m from the shoulder) leaves the hand at full reach, short of the target. Move the body in.
+- **Motion QA must see the shot setup:** pass the per-frame setup as `pre` to CK.qa, or homes, kid scale and hold targets are stale and QA reports false OVERREACH. Wire QA into every chunk from day one (c01–c04, c09, c12, c13 went without it for a whole night).
+- **Cast design flaws show up in every chunk:** Bram's fringe read as a mouth on the back of his skull (now bald); the lava giant read as a blob with one eye; the whole steel upper arm read as a plank (now the deltoid cap only). Run a critic on the cast sheet before the chunks.
+- **Renders:** no 30 fps video until a chunk is at reference (clean critic + clean QA, user 03:42). Polish from stills and 3 fps still strips.
+- **Parallel renders:** a crashed job left a silent hole. render_par.sh now fails loudly; `node` in a loop needs `< /dev/null`.
