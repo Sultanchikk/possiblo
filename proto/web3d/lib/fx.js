@@ -206,7 +206,8 @@ export function makeFX(E) {
       for (let j = 0; j < 10; j++) { const an = rr() * 6.283, ex = Math.cos(an) * (w * 0.55 + 30 * (1 - a)), ey = Math.sin(an) * (h * 0.7 + 30 * (1 - a)); g.beginPath(); g.moveTo(ex, ey); g.lineTo(ex * 1.08, ey * 1.12); g.stroke(); } }
     g.restore();
     if (o.src) { const [sx, sy] = o.srcAt || [50, H - 46], a = clamp(k / 0.2, 0, 1) * (1 - clamp((k - t1) / 0.3, 0, 1)); g.save(); g.globalAlpha = a * 0.92; g.font = `700 26px ${FONT.ui}`; g.textAlign = 'left'; g.textBaseline = 'bottom';
-      g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillText('Source: ' + o.src, sx + 2, sy + 2); g.fillStyle = '#f4eefa'; g.fillText('Source: ' + o.src, sx, sy); g.restore(); }
+      const st = /^source:/i.test(o.src) ? o.src : 'Source: ' + o.src;   // never 'Source: Source: …'
+      g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillText(st, sx + 2, sy + 2); g.fillStyle = '#f4eefa'; g.fillText(st, sx, sy); g.restore(); }
     return { on: true, landed: land };
   }
 
@@ -429,7 +430,7 @@ export function makeFX(E) {
     const sx = 1800, sy0 = 250, sh = 580; for (let i = 0; i < sh; i++) { const v = Math.round(255 * (1 - i / sh)); g.fillStyle = `rgb(${LUT[v * 3]},${LUT[v * 3 + 1]},${LUT[v * 3 + 2]})`; g.fillRect(sx, sy0 + i, 36, 1); }
     g.strokeStyle = '#f4f4f4'; g.lineWidth = 3; g.strokeRect(sx, sy0, 36, sh); g.font = `700 28px ${FONT.mono}`; g.fillStyle = '#f4f4f4'; g.textAlign = 'right'; g.textBaseline = 'middle';
     g.fillText((o.max ?? 1200) + '°', sx - 12, sy0); g.fillText((o.min ?? 0) + '°', sx - 12, sy0 + sh);
-    g.textAlign = 'left'; g.textBaseline = 'top'; g.font = `700 34px ${FONT.mono}`; g.fillText('● IR  ' + (o.mode || 'IRONBOW'), 100, 90);
+    g.textAlign = 'left'; g.textBaseline = 'top'; g.font = `700 34px ${FONT.mono}`; g.fillText('● IR' + (o.mode ? '  ' + o.mode : ''), 100, 90);   // no jargon label unless asked
     if (o.spot) { const [x, y] = toXY(o.spot); g.lineWidth = 4; g.beginPath(); g.moveTo(x - 46, y); g.lineTo(x - 14, y); g.moveTo(x + 14, y); g.lineTo(x + 46, y); g.moveTo(x, y - 46); g.lineTo(x, y - 14); g.moveTo(x, y + 14); g.lineTo(x, y + 46); g.stroke(); }
     g.restore();
   }
