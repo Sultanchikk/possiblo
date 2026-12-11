@@ -276,7 +276,7 @@ function veyStone(t) { VS.uO.value.copy(CHEEK); VS.uR.value = t < 39.32 ? 0.0 : 
 const MIDC = () => KC_AT.clone().lerp(LC_AT, 0.3).lerp(VHC, 0.2).add(V3(0, 0, 0.9)), MID = KC_AT.clone().lerp(LC_AT, 0.35).lerp(VHC, 0.25), CAMSIDE = VF.clone();
 const lerpV = (a, b, u) => a.clone().lerp(b, u);
 const SHOTS = [
-  { id: 's001', a: 0, b: 2.1, v: 'cooling', cam: u => [lerpV(V3(1.5, 12, 24), V3(0.5, 11, 13.5), EASE.io(u)), lerpV(V3(-13, 2, 2), V3(-12, 2.5, 6.5), EASE.io(u)), 24] },
+  { id: 's001', a: 0, b: 2.1, v: 'cooling', cam: u => [lerpV(V3(1.5, 12, 24), VHC.clone().addScaledVector(VF, 10).addScaledVector(VL, -4).add(V3(0, 0, 5)), EASE.io(u)), lerpV(V3(-13, 2, 2), VHC.clone().add(V3(0, 0, -4.5)), EASE.io(u)), 26] },
   { id: 's002', a: 2.1, b: 3.05, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 1.55).add(V3(0, 0, 0.02)), VHC.clone().add(V3(0, 0, 0.03)), 42] },
   { id: 's003', a: 3.05, b: 3.9, v: 'cooling', cam: u => [CRACK_CAM[0], CRACK_CAM[1], 30] },
   { id: 's004', a: 3.9, b: 4.9, v: 'cooling', cam: u => [HAND_CAM[0], HAND_CAM[1], 28] },
@@ -368,12 +368,12 @@ function giantLive(t, S = {}) {
   RIP.forEach((m, i) => { const k = t - (i ? 4.62 : 4.25); m.visible = k > 0 && k < 0.9; if (m.visible) { m.position.copy(SHAND.fingers[1].tip).setZ(0.03); m.scale.setScalar(0.6 + k * 4); m.material.opacity = 0.6 * (1 - k / 0.9); } });
 }
 // moss: a ghost timelapse (s005) crawls from the water up over the hill
-const MOSS = [], MOSSM = new THREE.MeshBasicMaterial({ color: hex('#5a8a3a'), transparent: true, opacity: 0.0, depthWrite: false, side: THREE.DoubleSide });
+const MOSS = [], MOSSM = new THREE.MeshBasicMaterial({ color: hex('#3a5a2a'), transparent: true, opacity: 0.0, depthWrite: false, side: THREE.DoubleSide });
 function buildMoss() { const r = rng(77), pos = new THREE.Vector3(), n = new THREE.Vector3();
   for (const L of GI.lumps) { if (!L.m.visible) continue; L.m.updateMatrixWorld(); const P2 = L.m.geometry.attributes.position, N2 = L.m.geometry.attributes.normal, nm = new THREE.Matrix3().getNormalMatrix(L.m.matrixWorld);
     for (let k = 0; k < 14; k++) { const i = Math.floor(r() * P2.count); pos.fromBufferAttribute(P2, i).applyMatrix4(L.m.matrixWorld); n.fromBufferAttribute(N2, i).applyMatrix3(nm).normalize(); if (n.z < 0.15 || pos.z < -0.2) continue;
       const m = new THREE.Mesh(new THREE.CircleGeometry(0.25 + r() * 0.7, 7), MOSSM); m.position.copy(pos).addScaledVector(n, 0.04); m.lookAt(pos.clone().add(n)); scene.add(m); m.visible = false; MOSS.push([m, pos.z]); } } }
-function moss(t) { const on = t >= 4.9 && t < 7.1, front = on ? lerp(-0.5, 15, EASE.io(tr(t, 5.0, 6.9))) : -9; MOSSM.opacity = on ? 0.55 : 0;
+function moss(t) { const on = t >= 4.9 && t < 7.1, front = on ? lerp(-0.5, 15, EASE.io(tr(t, 5.0, 6.9))) : -9; MOSSM.opacity = on ? 0.42 : 0;
   for (const [m, z] of MOSS) m.visible = on && z < front; }
 // breath fog at the human lips (s023e) and basalt flakes sliding off the softening face (s023d)
 const PUFF = texCanvas(128, 128, (c, w, h) => { const gg = c.createRadialGradient(64, 64, 0, 64, 64, 64); gg.addColorStop(0, 'rgba(255,255,255,.85)'); gg.addColorStop(0.5, 'rgba(255,255,255,.3)'); gg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gg; c.fillRect(0, 0, w, h); });
