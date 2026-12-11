@@ -1,5 +1,7 @@
 // sets/lake.js: set `lake_day` (film absorb_touch; helper bx-fx). Built in code, all names invented.
-// Include in a chunk scene:  //#include sets/lake.js   then call once:  lakeBuild();   (sets background + fog, builds the set and its lights)
+// Include in a chunk scene:  //#include sets/lake.js   then call once:  lakeBuild();
+// Several sets in one chunk: every object of this set (lights too) lives under LAKE_ROOT; per shot call lakeShow(true|false):
+//   it toggles the whole set and, when shown, puts this set's background and fog back on the scene. lakeOverlay draws nothing while hidden.   (sets background + fog, builds the set and its lights)
 // Every frame:  lakeLive(t)  before gl.render (animated parts);  after drawing the render to the canvas:  lakeOverlay(t, {dragonflies  then  lakeGrade(seed).
 //   lakeOverlay(t, {dragonflies: true}): dragonflies over the reeds (2D, after the render; the water glints are 3D and run in lakeLive)
 // Plan (metres, Z up): water plane z = 0; jetty along x = 0 from the bank (y = -6) to y = 4, deck z 0.6; rowboat moored at (2.1, 3.2); reeds and lily pads on the bank to the left (x -2.5..-10, y -5..-2); far shore cards at y ~70.
@@ -11,8 +13,11 @@
 // lily pads at the bank, pine forest and hills across the water, a far mountain (the volcano, quiet in summer), dragonflies, a duck.
 // Plan (m, Z up): water plane z = 0; jetty from the bank (y = -6) out to y = 4 along x = 0, deck z = 0.6; far shore at y = 60.
 const LAKE_SET = await (async () => {
+  const ROOT = new THREE.Group(); ROOT.name = 'lake'; scene.add(ROOT); let BG = null, FOG = null;
+  const adopt = n => { for (const o of scene.children.slice(n)) if (o !== ROOT) ROOT.add(o); };   // everything this set adds goes under ROOT
+  const n00 = scene.children.length;
   const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;
-  function env() { scene.background = hex('#8ec8f0'); scene.fog = new THREE.FogExp2(hex('#b8dcf0'), 0.006); }
+  function env() { scene.background = hex('#8ec8f0'); scene.fog = new THREE.FogExp2(hex('#b8dcf0'), 0.006); BG = scene.background; FOG = scene.fog; }
   const R0 = rng(505);
   const rep = (t, x, y) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(x, y); return t; };
   const TX = {
@@ -87,9 +92,13 @@ const LAKE_SET = await (async () => {
     g.save(); const vg = g.createRadialGradient(W / 2, H / 2, H * 0.5, W / 2, H / 2, H * 1.1); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(10,20,30,.35)'); g.fillStyle = vg; g.fillRect(0, 0, W, H); g.restore();
     const r = rng(seed); g.save(); g.globalCompositeOperation = 'overlay'; g.globalAlpha = 0.05; g.drawImage(grainC, -r() * 300, -r() * 300, W + 600, W + 600); g.restore();
   }
-  return { env, build, lighting, live: t => { glitter(t); live(t); }, overlay: (t, o = {}) => { if (o.dragonflies) dragonflies(t); }, grade };
+  adopt(n00);   // objects made when the file was included (spray, glints...)
+  const show = v => { ROOT.visible = v; if (v && BG) { scene.background = BG; scene.fog = FOG; } };
+  return { root: ROOT, show, adopt, env, build, lighting, live: t => { glitter(t); live(t); }, overlay: (t, o = {}) => { if (!ROOT.visible) return; if (o.dragonflies) dragonflies(t); }, grade };
 })();
-function lakeBuild() { LAKE_SET.env(); LAKE_SET.build(); LAKE_SET.lighting(); }
+function lakeBuild() { const n = scene.children.length; LAKE_SET.env(); LAKE_SET.build(); LAKE_SET.lighting(); LAKE_SET.adopt(n); }
+function lakeShow(v) { LAKE_SET.show(v); }   // hide/show the whole set (lights included) and put its background + fog on the scene
+const LAKE_ROOT = LAKE_SET.root;
 function lakeLive(t) { LAKE_SET.live(t); }
 function lakeOverlay(t, o) { LAKE_SET.overlay(t, o); }
 function lakeGrade(seed) { LAKE_SET.grade(seed); }
