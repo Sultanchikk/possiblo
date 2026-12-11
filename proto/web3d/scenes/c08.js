@@ -79,8 +79,9 @@ const VY = CK.person('vey', { home: [V_POS, V_YAW], keys: [[0, P0()]] }); castFa
 setupBram(); BR.held.R = SKY; BR.held.L = null; BR.grip = { R: true, L: false }; SKY.userData.gz = 0.03;
 const FOLK = Array.from({ length: 7 }, (_, i) => { const f = CK.townsfolk(11 + i * 3, { umbrella: i % 3 === 0, home: [V3(0, 0, 0), 0] }); castFaceSetup(f); return f; });
 const VEY_CONC = VY.all.filter(m => m.material === CK.MATS.conc);
-const OLD_BRAM_HANDS = { L: CK.makeHand([], CK.SKIN(), null, 0.006), R: CK.makeHand([], CK.SKIN(), null, 0.006) };
-const OLD_ARMS = { L: M(geo(...capsuleGeo(0.34, 0.034, 0.03, 12, 3)), CK.SKIN(), 0.005), R: M(geo(...capsuleGeo(0.34, 0.034, 0.03, 12, 3)), CK.SKIN(), 0.005) }, OLD_CUFFS = { L: M(geo(...capsuleGeo(0.1, 0.042, 0.042, 12, 3)), toon('#c9b79a', '#6e5a40', { rim: '#ffcf9a' }), 0.005), R: M(geo(...capsuleGeo(0.1, 0.042, 0.042, 12, 3)), toon('#c9b79a', '#6e5a40', { rim: '#ffcf9a' }), 0.005) };; /* forearms and rolled plaid sleeves so the hands on the floor are not severed */ for (const H2 of Object.values(OLD_BRAM_HANDS)) for (const m of [H2.palm, ...H2.f.flat(), ...H2.th]) m.scale.setScalar(1.12);
+const OLD_SKIN = toon('#2c2226', '#0c080a', { rim: '#ffb070', rimAmt: 0.35, mid: '#1a1214' });   /* Bram's old hands: warm ember rim, not Kirito's purple */
+const OLD_BRAM_HANDS = { L: CK.makeHand([], OLD_SKIN, null, 0.006), R: CK.makeHand([], OLD_SKIN, null, 0.006) };
+const OLD_ARMS = { L: M(geo(...capsuleGeo(0.34, 0.034, 0.03, 12, 3)), OLD_SKIN, 0.005), R: M(geo(...capsuleGeo(0.34, 0.034, 0.03, 12, 3)), OLD_SKIN, 0.005) }, OLD_CUFFS = { L: M(geo(...capsuleGeo(0.1, 0.042, 0.042, 12, 3)), toon('#c9b79a', '#6e5a40', { rim: '#ffcf9a' }), 0.005), R: M(geo(...capsuleGeo(0.1, 0.042, 0.042, 12, 3)), toon('#c9b79a', '#6e5a40', { rim: '#ffcf9a' }), 0.005) };; /* forearms and rolled plaid sleeves so the hands on the floor are not severed */ for (const H2 of Object.values(OLD_BRAM_HANDS)) for (const m of [H2.palm, ...H2.f.flat(), ...H2.th]) m.scale.setScalar(1.12);
 
 // ================================================================ timing
 const T = {
@@ -249,7 +250,7 @@ shot('s002f', 0, (t, k) => {
   const fall = EASE.in(clamp(k / 0.28, 0, 1)), z = lerp(0.6, 0.09, fall), c = V3(0.6, 5.1, z), d = V3(1, 0.25, 0).normalize();
   SKY.visible = true; SKY.position.copy(c).add(V3(0, 0, -0.02)); SKY.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0, 0, 1).cross(d).normalize(), d, V3(0, 0, 1)));
   for (const [s, off, sd] of [['L', -0.1, 1], ['R', 0.09, -1]]) { const H2 = OLD_BRAM_HANDS[s]; const wr = c.clone().addScaledVector(d, off).add(V3(0, -0.075, 0.05)); { const ad = V3(0.25 * sd, -0.96, 0.08).normalize(); OLD_ARMS[s].visible = OLD_CUFFS[s].visible = true; segPlace(OLD_ARMS[s], wr.clone().addScaledVector(ad, 0.36), wr.clone().addScaledVector(ad, 0.02)); segPlace(OLD_CUFFS[s], wr.clone().addScaledVector(ad, 0.44), wr.clone().addScaledVector(ad, 0.3)); } CK.poseHand(H2, wr, V3(-0.2 * sd, 0.75, -0.65).normalize(), V3(0, 0.45, -0.9).normalize(), sd, { [s + 'Hc']: CURL.grip, [s + 'Hr']: 0 }, s, 1.12); CK.handVisible(H2, true); }
-  look(c.clone().add(V3(-0.15, -0.65, 0.32)), V3(0.6, 5.1, 0.08), 36);
+  look(V3(0.6, 5.1, 0.09).add(V3(0.95, -0.45, 0.55)), V3(0.6, 5.1, 0.12), 34);   /* fixed: the hands drop into frame; clear of the anvil stump at -y */
   forgeOut(t, 8, { nailEmpty: true });
   if (k > 0.28) { const r = rng(5); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 26; i++) { const kk = k - 0.28, x = W * 0.5 + (r() - 0.5) * 300 + (r() - 0.5) * 900 * kk, y = H * 0.75 - 200 * kk + 500 * kk * kk * r(); g.fillStyle = r() > 0.5 ? '#ffb050' : '#ff6a20'; g.globalAlpha = 1 - kk * 2; g.fillRect(x, y, 4, 4); } g.restore(); }
 
