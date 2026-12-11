@@ -202,3 +202,4 @@ Every session adds what it learned here, so the next session starts smarter. New
 - ch-e: FX.thermal flattens ink hulls to cold; a hull with its inflation shader replaced by a flat material z-fights the body and wins → hide the character's hulls (and those of add-on meshes like the toffee arm) during the heat pass.
 - ch-e: FX.split keeps the full scene's depth: a mesh that swallows the lens (a descending sole) masks the character and the frame goes black → hide that mesh for those frames and paint its glow in 2D.
 - ch-e: drive count ticks from the spoken words (timing.json) and frame the ring's anchor in the shot where the word falls; moving a tick to dodge a cut desyncs it from the voice.
+- ch-e: segPlace sets position/rotation only; scaling a limb after the pose multiplies every frame → keep the base scale in userData and re-apply from it.
