@@ -56,7 +56,7 @@ function buildC05() {
     const xc = PATCH.x0 + (i + 0.5) * 0.155, L = PATCH.y1 - PATCH.y0;
     const tx = plT.clone(); tx.needsUpdate = true; tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(0.155 / 1.6, 1); tx.offset.set(i * 0.155 / 1.6, 0);
     const mat = toon('#ffffff', '#170d06', { map: tx, rimAmt: 0.25, rim: '#ffb070', mid: '#5a3a24', step: 0.4 });
-    const gB = new THREE.BoxGeometry(0.15, L, 0.04, 2, 34, 1); gB.translate(0, 0, -0.02);
+    const gB = new THREE.BoxGeometry(0.15, L, 0.04, 6, 60, 1); gB.translate(0, 0, -0.02);
     const m = M(gB, mat, 0.004); m.position.set(xc, (PATCH.y0 + PATCH.y1) / 2, 0); m.castShadow = true;
     const base = Float32Array.from(gB.attributes.position.array);
     PARTS.planks.push({ m, mat, base, xc, L, pieces: [] });
@@ -247,9 +247,9 @@ function sinkZ(t) {
   let z = 0;
   if (t >= 9.62) z = 0.04 * EASE.snap(clamp((t - 9.62) / 0.06, 0, 1));
   if (t >= 9.98) z = 0.04 + 0.03 * EASE.snap(clamp((t - 9.98) / 0.06, 0, 1));
-  if (t >= 10.1) z = 0.07 + 0.018 * clamp((t - 10.1) / 3.0, 0, 1);
-  if (t >= 13.4) z = 0.088 + 0.042 * EASE.io(clamp((t - 13.4) / 1.5, 0, 1));
-  if (t >= 18.8) z = 0.13 * (1 - EASE.io(clamp((t - 18.8) / 0.45, 0, 1)));   // diamond: light again, he steps up out of the holes
+  if (t >= 10.1) z = 0.07 + 0.005 * clamp((t - 10.1) / 3.0, 0, 1);
+  if (t >= 13.4) z = 0.075 + 0.015 * EASE.io(clamp((t - 13.4) / 1.5, 0, 1));   // ankle deep: the sneakers stay readable in the dented boards
+  if (t >= 18.8) z = 0.09 * (1 - EASE.io(clamp((t - 18.8) / 0.45, 0, 1)));   // diamond: light again, he steps up out of the holes
   if (t >= 30.85 && t < TCUT) z = 0.03 * EASE.in(clamp((t - 30.85) / 0.45, 0, 1));
   return z;
 }
@@ -413,7 +413,7 @@ function planksAt(t, st) {
     if (!whole) continue;
     const pa = pl.m.geometry.attributes.position, b = pl.base; let any = false;
     for (let k = 0; k < pa.count; k++) { const x = b[3 * k] + pl.xc, y = b[3 * k + 1] + (PATCH.y0 + PATCH.y1) / 2; let dz = 0;
-      if (D > 0) for (const f of feet) { const dx = (x - f.x) / 0.16, dy = (y - f.y) / 0.32; dz -= D * Math.exp(-(dx * dx + dy * dy)); }
+      if (D > 0) for (const f of feet) { const dx = (x - f.x) / 0.24, dy = (y - f.y) / 0.42; dz -= D * Math.exp(-(dx * dx + dy * dy)); }
       if (groan) dz += groan * Math.exp(-(((x - KX) / 0.4) ** 2 + ((y - KY) / 0.6) ** 2));
       if (Math.abs(pa.getZ(k) - (b[3 * k + 2] + dz)) > 1e-5) any = true; pa.setZ(k, b[3 * k + 2] + dz); }
     if (any) { pa.needsUpdate = true; pl.m.geometry.computeVertexNormals(); }
@@ -500,12 +500,12 @@ S(7.54, 9.45, 'c05_s006', { cam: (t, u) => look(C_STEEL.clone().add(V3(0.06, 0.3
 // s006b wide, low at floor level: the whole body steel, the boards bow and split, two sharp drops
 S(9.45, 10.2, 'c05_s006b', { cam: (t, u) => look(V3(2.6, 0.3, 0.22), V3(2.2, 1.85, 0.75), 20), dof: 0 });
 // s008 medium push in: odometer 540 kg
-S(10.2, 12.45, 'c05_s008', { cam: (t, u) => look(V3(3.25 - 0.2 * u, 0.3 + 0.18 * u, 1.3), V3(2.2, 1.88, 0.98), 24 + 6 * EASE.io(u)), dof: 2, fg: () => K_ALL(),
+S(10.2, 12.45, 'c05_s008', { cam: (t, u) => look(V3(3.4 - 0.2 * u, 0.2 + 0.18 * u, 1.2), V3(2.2, 1.88, 0.75), 34 + 4 * EASE.io(u)), dof: 2, fg: () => K_ALL(),
   ov: (t, st) => FX.odometer(t, { t0: 10.75, value: 540, suffix: ' kg', at: [W * 0.62, H * 0.34], anchor: V3(KX + 0.05, KY - 0.15, 1.15), size: 104, dur: 1.1, hold: 0.7 }) });
 // s008b insert: Lilia's notebook, STEEL - 540 KG, underlined twice
 S(12.45, 13.35, 'c05_s008b', { cam: (t, u) => { const J = CK.rigC(lil, t); look(book2.position.clone().add(ap(J.Y, 0.1, -0.32, 0.34)), book2.position.clone(), 30); }, dof: 6, fg: () => [book2, pencil].concat(C_ALL(lil)) });
 // s009 floor-level insert: steel sneakers slide down through the split boards; splinters; a mouse pops out
-S(13.35, 15.14, 'c05_s009', { cam: (t, u) => look(V3(2.72, 1.3, 0.38), V3(2.2, 1.88, -0.06), 32), dof: 4, fg: () => K_ALL().concat(PARTS.planks.map(p => p.m), [PARTS.mouse]) });
+S(13.35, 15.14, 'c05_s009', { cam: (t, u) => look(V3(1.55, 1.25, 0.45), V3(2.18, 1.88, -0.02), 34), dof: 4, fg: () => K_ALL().concat(PARTS.planks.map(p => p.m), [PARTS.mouse]) });
 // s010 Bram, level close: looks down at the floor, one long sigh, the shoulders drop
 S(15.14, 17.35, 'c05_s010', { cam: (t, u) => look(V3(2.95, 1.5, 1.45), V3(2.6, 2.62, 1.22), 30), dof: 4, fg: () => C_ALL(bram) });
 // s011 touch count, diamond (steel fingertip)
