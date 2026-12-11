@@ -417,7 +417,7 @@ shot('s018b', 0, (t, k) => {
   const J = rig('K', story(t)); const c = J.wrL.clone().lerp(J.wrR, 0.5);
   for (const s of ['L', 'R']) { const H2 = GLV[s], u = clamp((t - T.glOff) / 0.35, 0, 1); if (u <= 0) continue; const d = J['wr' + s].clone().sub(J['el' + s]).normalize();
     const p = J['wr' + s].clone().addScaledVector(d, 0.08 + 0.1 * u).add(V3(0, 0, -0.5 * u * u)); p.z = Math.max(p.z, 0.03); poseGlove(H2, p, d.clone().lerp(V3(0, 0, -1), u).normalize(), V3(0, 0, -1), 0.25); }
-  look(c.clone().add(ap(J.Y, 0.55, -0.35, 0.35)), c.clone().add(V3(0, 0, -0.05)), 40);
+  look(c.clone().add(ap(J.Y, 0.85, -0.5, 0.5)), c.clone().add(V3(0, 0, -0.1)), 34);
   forgeOut(t, 24, { nailEmpty: true }); g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgb(186,182,196)'; g.fillRect(0, 0, W, H); g.restore();   // the close white gloves bloom flat: bring them down
 });
 // s018c: extreme close: bare right fingers close on the snapped handle; the purple ring ticks 1, 2..., the crosshatch begins to shimmer
@@ -454,8 +454,8 @@ shot('s019', 0, (t, k) => {
   useSet('forge', 'dawn'); hideAll(); dawnRoom(t); kitiro(t, true, [K_KNEEL, K_KNEEL_YAW], kKneel); snapInHand(t);
   chdVis(LI, true); LI._c.clear(); castFace(LI, LI.face0, [], t); CK.pose(LI, t); CK.fit(LI, 'R', t, kWrist(t).add(V3(0, 0, 0.035)), CK.palmAt(LI, 'R'));
   const J = rig('K', story(t)), p = J.wrR.clone();
-  if (k < 2.6) { const u = EASE.io(k / 2.6); look(p.clone().add(ap(J.Y, 0.85 - 0.15 * u, -0.45, 0.12)), p.clone().add(V3(0, 0, 0.08)), 32 + 4 * u); forgeOut(t, 28, { nailEmpty: true }); }
-  else if (k < 4.4) { const u = EASE.io((k - 2.6) / 1.8); look(V3(1.7, 2.9, 1.25), V3(NAIL.x, NAIL.y, lerp(0.7, NAIL.z, u)), 26); forgeOut(t, 29, { nailEmpty: true }); }
+  if (k < 2.6) { const u = EASE.io(k / 2.6); look(p.clone().add(ap(J.Y, 0.62 - 0.1 * u, -0.34, -0.02)), p.clone().add(V3(0, 0, 0.03)), 40 + 6 * u); forgeOut(t, 28, { nailEmpty: true }); }
+  else if (k < 4.4) { const u = EASE.io((k - 2.6) / 1.8); look(V3(1.7, 2.9, 1.25 + 0.25 * u), V3(NAIL.x, NAIL.y, lerp(0.7, NAIL.z - 0.05, u)), 26 + 12 * u); forgeOut(t, 29, { nailEmpty: true }); }
   else { const u = EASE.io((k - 4.4) / 1.75); look(V3(2.2 + 1.2 * u, 3.4 - 1.6 * u, 1.3 + 1.2 * u), K_KNEEL.clone().add(V3(-0.1, 0, 0.5)), 30 - 8 * u); forgeOut(t, 30, { nailEmpty: true, front: true });
     if (k > 5.0) { const b = clamp((k - 5.0) / 1.1, 0, 1), [x, y] = [W * 0.86 - 900 * b * b, H * 0.25 - 300 * b + 40 * Math.sin(b * 40)]; g.save(); g.fillStyle = '#141018'; g.beginPath(); g.ellipse(x, y, 16, 10, 0, 0, 7); g.fill(); g.beginPath(); g.moveTo(x - 4, y); g.lineTo(x - 30, y - 22 * Math.sin(k * 30)); g.lineTo(x + 6, y - 4); g.fill(); g.beginPath(); g.moveTo(x + 4, y); g.lineTo(x + 28, y - 22 * Math.sin(k * 30 + 1)); g.lineTo(x - 2, y - 4); g.fill(); g.restore(); } }
 });
