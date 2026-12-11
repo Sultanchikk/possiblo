@@ -11,6 +11,7 @@
 //#include sets/school.js
 //#include scenes/kit_e.js
 DUR = 73.42;
+useKmarks({ freckle: true, rubber: true, bark: true, tungsten: true, steelShoulder: true, glassFingers: true });
 registerSet('town', grabNew(() => { buildTown(); buildVolcano(); townLights(); }), { def: 'lava', variant: townSetVariant, live: townLive, rain: townRain2d, grade: townGrade });
 registerSet('river', grabNew(() => { buildRiver(); riverLights(); }), { def: 'lava', variant: riverSetVariant, live: riverLive, rain: riverRain2d, grade: riverGrade });
 registerSet('forge', grabNew(() => { buildForge(); buildForgeExterior(); buildForgeCellar(); forgeLights(); }), { def: 'fire', variant: forgeSetVariant, live: forgeLive, grade: forgeGrade });

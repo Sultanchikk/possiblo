@@ -8,6 +8,7 @@ const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene,
 const { P0, PK, CURL } = CK;
 K_BLIND = false; K_BAND = false; CALM = 1;
 //#include lib/kmat.js
+//#include lib/kmarks.js
 
 // ================================================================ engine hooks (scene-local): function keys, post-rig fixes for Kirito
 const keyed0 = keyed;
@@ -77,17 +78,28 @@ const MARKS = {
   steelSh: M(geo(...ellipGeo(0.085, 0.09, 0.075, 20, 12)), toon('#b4bec8', '#3a424c', { rim: '#ffffff', rimAmt: 1, mid: '#78828e' }), 0.006),
 };
 const GLASSF = toon('#c4eef8', '#5aa0b8', { rim: '#ffffff', rimAmt: 1, mid: '#90cce0' });
+// ---- marks: the shared library lib/kmarks.js (ch-A). useKmarks(st) once in the scene; marks after a revert (shoulder + glass fingers) can be switched on with
+// marksAfter. Mark materials on Kirito's own parts (upper arm, two glass fingers) give way to the flood while he is fully another material.
+const KMK = { swap: [] };
+function useKmarks(st) { const before = {}; for (const k of ['uaL', 'f0aL', 'f0bL', 'f1aL', 'f1bL']) before[k] = { m: KC.o[k].material, mats: Object.assign({}, KC.o[k].userData.mats || {}) };
+  kmarks(KC, CK, st); KMK.st = st; KMK.before = before; for (const m of Object.values(MARKS)) m.visible = false; }
 function placeMarks(t) {
-  const o = KC.o, J = rig('K', story(t));
+  const o = KC.o, vis = o.head.visible;
+  if (KC.marks) { poseMarks(KC, t); showMarks(KC, vis); for (const m of Object.values(MARKS)) m.visible = false;
+    const flooded = KM.name && KM.r >= 2.0, B = KMK.before, MT = KC.marks.mats;
+    const sh = KMK.st.steelShoulder || marksAfter, gf = KMK.st.glassFingers || marksAfter;
+    o.uaL.material = sh && !flooded ? MT.STEEL : B.uaL.m;
+    for (const k of ['f0aL', 'f0bL', 'f1aL', 'f1bL']) o[k].material = gf && !flooded ? MT.GLASS : (o.glL.userData.bare ? B[k].mats.bare : B[k].mats.glove);
+    if (gf) { o.nl0L.visible = false; o.nl1L.visible = false; }
+    MARKS.steelSh.visible = vis && marksAfter && !KMK.st.steelShoulder; if (MARKS.steelSh.visible) { const J = rig('K', story(t)); MARKS.steelSh.material = MT.STEEL; MARKS.steelSh.position.copy(J.shL).add(ap(J.Mc, -0.005, 0.03, 0.03)); MARKS.steelSh.quaternion.setFromRotationMatrix(J.Mc); }
+    return; }
+  const J = rig('K', story(t));
   const fa = J.wrL.clone().sub(J.elL).normalize(), side = ap(J.Mc, 0, 1, 0), up = fa.clone().cross(side).normalize();
-  // freckle on the back of the left wrist, knuckle on the back of the hand, bark on the elbow
   const back = V3(0, 0, 1).applyQuaternion(o.glL.quaternion);
   MARKS.freckle.position.copy(J.wrL).addScaledVector(fa, -0.035).addScaledVector(back, 0.05); MARKS.freckle.quaternion.setFromUnitVectors(ZUP, back);
   MARKS.knuckle.position.copy(o.glL.position).addScaledVector(V3(1, 0, 0).applyQuaternion(o.glL.quaternion), 0.04).addScaledVector(back, 0.03); MARKS.knuckle.quaternion.setFromUnitVectors(ZUP, back);
-  MARKS.bark.position.copy(J.elL).addScaledVector(up, -0.05); MARKS.bark.quaternion.setFromUnitVectors(ZUP, up.clone().negate());
   MARKS.steelSh.position.copy(J.shL).add(ap(J.Mc, -0.005, 0.02, 0.03)); MARKS.steelSh.quaternion.setFromRotationMatrix(J.Mc);
-  const vis = o.glL.visible; MARKS.freckle.visible = MARKS.knuckle.visible = vis && !!o.glL.userData.bare; MARKS.bark.visible = false; MARKS.steelSh.visible = vis && marksAfter;
-  for (const k of ['f2aL', 'f2bL', 'f3aL', 'f3bL']) o[k].material = marksAfter ? GLASSF : o[k].userData.mats.bare;
+  MARKS.freckle.visible = MARKS.knuckle.visible = vis && !!o.glL.userData.bare; MARKS.bark.visible = false; MARKS.steelSh.visible = vis && marksAfter;
 }
 // the sky-iron hammer on his belt (right hip)
 const HAMMER = CK.hammerProp({ len: 0.36 });
@@ -114,7 +126,7 @@ const HEATSR = HEAT_PARTS.map(k => k.replace(/L$/, 'R')).map(k => { const m = ne
 function placeHeatR(on) { for (const [k, m] of HEATSR) { const o = KC.o[k]; m.visible = on && o.visible; if (m.visible) { m.position.copy(o.position); m.quaternion.copy(o.quaternion); m.scale.copy(o.scale); } } }
 function placeHeat(on) { for (const [k, m] of HEATS) { const o = KC.o[k]; m.visible = on && o.visible; if (m.visible) { m.position.copy(o.position); m.quaternion.copy(o.quaternion); m.scale.copy(o.scale); } }
   HEATT.visible = on && TOFFEE.visible; if (HEATT.visible) { HEATT.position.copy(TOFFEE.position); HEATT.quaternion.copy(TOFFEE.quaternion); } }
-function setKVis(v) { for (const o of KPARTS) o.visible = v; HAMMER.visible = v; if (v) { setBare(KC, 'L', true); setBare(KC, 'R', false); KC.o.nl0L.material = GLASSM; for (const n of ['band', 'tail1', 'tail2']) if (KC.o[n]) KC.o[n].visible = false; } if (!v) { for (const m of Object.values(MARKS)) m.visible = false; TOFFEE.visible = false; } }
+function setKVis(v) { for (const o of KPARTS) o.visible = v; HAMMER.visible = v; if (v) { setBare(KC, 'L', true); setBare(KC, 'R', false); KC.o.nl0L.material = GLASSM; for (const n of ['band', 'tail1', 'tail2']) if (KC.o[n]) KC.o[n].visible = false; } if (!v) { for (const m of Object.values(MARKS)) m.visible = false; if (KC.marks) showMarks(KC, false); TOFFEE.visible = false; } }
 
 // Lilia (14, yellow raincoat), the crowd, the giant
 const LIL = CK.person('lilia14_rain', { id: 'L', home: [V3(), 0], keys: [[0, P0()]] });
