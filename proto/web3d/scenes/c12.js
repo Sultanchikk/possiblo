@@ -349,6 +349,7 @@ function poseAll(t) {
   GLOVE.userData.p0 = GLOVE.userData.p0 || V3(); glove(t);
 }
 // giant details: ember seams, a crack going dark (s003), a finger that tries to move (s004)
+let CRACKG = null;
 const INS_L = new THREE.PointLight(hex('#ffc890'), 0, 12, 1.4); scene.add(INS_L);
 // his open right hand lying palm-up in the water: real stone fingers (the cast giant's hand is a fist of lumps)
 const SHAND = (() => { const fwd = V3(Math.cos(GYAW), Math.sin(GYAW), 0), side = V3(-fwd.y, fwd.x, 0), P = GJ.wrR.clone().addScaledVector(fwd, 1.8).setZ(-0.35), M2 = GI.mats.CR, out = { fingers: [] };
@@ -420,6 +421,7 @@ function renderFrame(t) {
   giantLive(t, S); moss(t); puffs(t);
   const cm = S.cam(u); look(cm[0], cm[1], cm[2], cm[3] || 0); cam.updateMatrixWorld();
   const INS = { s001: 260, s003: 40, s004: 40, s012: 6, s019: 5, s020: 5, s023a: 5, s023b: 5, s024: 5, s025: 5, s029: 4, s022: 22, s027: 22 }; INS_L.intensity = INS[S.id] || 0; INS_L.distance = S.id === 's001' ? 45 : S.id < 's005' ? 12 : 3; if (S.id === 's001') INS_L.color.set('#9fb4ff'); else INS_L.color.set('#ffc890'); INS_L.position.copy(cm[0]).add(V3(0, 0, S.id < 's005' ? 2.5 : 0.6));
+  if (CRACKG) { CRACKG.visible = S.id === 's003'; if (CRACKG.visible) { const k = clamp((t - 3.25) / 0.45, 0, 1); CRACKG.material.color.set('#ffb050').lerp(new THREE.Color('#140806'), k); } }
   riverLive(t);
   g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.filter = 'none';
   if (S.dof) FX.split(FG(), () => FX.bokehBG(t, { blur: 10, dark: 0.85, thr: 170 }));
@@ -463,6 +465,12 @@ mouthAt = () => { const J = CK.rigC(VB, 41); return J.hc.clone().add(ap(J.Mh, 0.
 JOIN = () => KC.o.glL.position.clone();
 { const rc = new THREE.Raycaster(), pad = GI.lumps.find(L => L.bn === 'padR').m.position, dir = V3(0.85, -0.3, 0.42).normalize(), from = pad.clone().addScaledVector(dir, 12);
   rc.set(from, dir.clone().negate()); const hit = rc.intersectObjects(GI.lumps.map(L => L.m), false)[0]; const Hp = hit ? hit.point : pad; CRACK_CAM = [SUM.clone().addScaledVector(VF, 2.4).addScaledVector(VL, -1.2).add(V3(0, 0, 0.3)), SUM.clone().addScaledVector(VF, 0.9).addScaledVector(VL, -0.8).add(V3(0, 0, -0.9))];
+  /* s003: an explicit glowing seam on the crust (the shader seam read as faint lines on a grey polygon); it fades to black across the shot */
+  { const rc2 = new THREE.Raycaster(), d0 = CRACK_CAM[1].clone().sub(CRACK_CAM[0]).normalize(); rc2.set(CRACK_CAM[0], d0); const h2 = rc2.intersectObjects(GI.lumps.map(L => L.m), false)[0];
+    if (h2) { const n = h2.face.normal.clone().transformDirection(h2.object.matrixWorld).normalize(), t1 = n.clone().cross(V3(0, 0, 1)).normalize(), t2 = n.clone().cross(t1).normalize(), r = rng(303), pts = [];
+      for (let i = 0; i <= 16; i++) { const u2 = i / 16 - 0.5; pts.push(h2.point.clone().addScaledVector(t1, u2 * 1.5).addScaledVector(t2, Math.sin(u2 * 9) * 0.12 + (r() - 0.5) * 0.1).addScaledVector(n, 0.03)); }
+      const [vs, fs] = tubeGeo(pts, 0.035, 6); CRACKG = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: hex('#ffb050') })); setGeo(CRACKG, vs, fs); CRACKG.visible = false; scene.add(CRACKG);
+      CRACK_CAM = [h2.point.clone().addScaledVector(n, 1.7).add(V3(0, 0, 0.35)), h2.point.clone()]; } }
   const wr = GJ.wrR, fwd = V3(Math.cos(GYAW), Math.sin(GYAW), 0); HAND_CAM = [wr.clone().add(V3(-2.0, -6.4, 4.6)), wr.clone().addScaledVector(fwd, 3.0).add(V3(0, 0, 0.1))]; }
 { const o = KC.o; console.log('bareL', o.bareL, 'glL mat', o.glL.material === o.glL.userData.mats.bare, o.glL.userData.mats.bare === o.head.material, 'scale', o.glL.scale.x, 'children', o.glL.children.length); }
 { MAIN = scene.children.filter(o => o !== SQUARE_SET.root); const before = new Set(scene.children); squareBuild(); SQ = [...new Set([SQUARE_SET.root, ...scene.children.filter(o => !before.has(o))])]; for (const o of SQ) o.visible = false;
