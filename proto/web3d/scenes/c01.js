@@ -43,16 +43,17 @@ const zr = TOWN.zr;
 
 // ================================================================ characters
 const KC = makeChar('K'); kmatChar(KC);
+Object.assign(EMO.calm, { mouth: 'flat' });   // neutral, not smug (README: Neutral mouths)
 kmarks(KC, CK, { freckle: true, rubber: true, bark: true, tungsten: true, steelShoulder: true, glassFingers: true, wornGlove: true });
 // critic: a whole steel upper arm read as a plank he carries; keep the steel to the deltoid cap (the patch + ragged rip), the sleeve stays on the arm
 KC.o.uaL.material = KC.o.uaR.material; if (KC.marks.partMats) KC.marks.partMats = KC.marks.partMats.filter(([o]) => o !== KC.o.uaL);
 const noElbowFray = () => { if (KC.marks.parts.elbowFray) KC.marks.parts.elbowFray.visible = false; };
 setBare(KC, 'L', true);
 GRP.K = Object.values(KC.o).filter(m => m && m.isObject3D);
-EMO.grim = { lid: 0.3, tilt: 0.32, lidB: 0.1, open: 1, pup: 0.85, lx: 0, ly: 0, by: 0.095, bin: -0.022, bout: 0.008, arch: 0, mouth: 'line' };
-EMO.sadK = { lid: 0.34, tilt: -0.5, lidB: 0.06, open: 0.96, pup: 1, lx: 0, ly: 0, by: 0.106, bin: 0.024, bout: -0.012, arch: 0.004, mouth: 'line' };
-EMO.soft = { lid: 0.18, tilt: -0.2, lidB: 0.04, open: 1.02, pup: 1, lx: 0, ly: 0, by: 0.11, bin: 0.012, bout: -0.004, arch: 0.01, mouth: 'line' };
-EMO.breath = { lid: 0.32, tilt: 0.25, lidB: 0.1, open: 1, pup: 0.85, lx: 0, ly: 0, by: 0.097, bin: -0.016, bout: 0.006, arch: 0, mouth: 'line' };
+EMO.grim = { lid: 0.3, tilt: 0.32, lidB: 0.1, open: 1, pup: 0.85, lx: 0, ly: 0, by: 0.095, bin: -0.022, bout: 0.008, arch: 0, mouth: 'flat' };
+EMO.sadK = { lid: 0.34, tilt: -0.5, lidB: 0.06, open: 0.96, pup: 1, lx: 0, ly: 0, by: 0.106, bin: 0.024, bout: -0.012, arch: 0.004, mouth: 'down' };
+EMO.soft = { lid: 0.18, tilt: -0.2, lidB: 0.04, open: 1.02, pup: 1, lx: 0, ly: 0, by: 0.11, bin: 0.012, bout: -0.004, arch: 0.01, mouth: 'down' };
+EMO.breath = { lid: 0.32, tilt: 0.25, lidB: 0.1, open: 1, pup: 0.85, lx: 0, ly: 0, by: 0.097, bin: -0.016, bout: 0.006, arch: 0, mouth: 'flat' };
 
 // the lava giant: 30 m, walks down the road (-y); slow heavy steps (one every 1.5 s)
 const gBase = P0({ hz: 0.7, lean: 0.14, hp: 0.12, stepH: 0.2, LH: [0.1, 0.36, 0.66], RH: [0.1, -0.36, 0.66], LHc: CURL.fist, RHc: CURL.fist });

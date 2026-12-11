@@ -40,6 +40,7 @@ function card(k, text, t0, dur = 1.25) { FXC.timeCard(k, { t0, text, dur, play: 
 
 // ---------------------------------------------------------------- Kirito
 const KC = makeChar('K'); kmatChar(KC);
+Object.assign(EMO.calm, { mouth: 'flat' });   // neutral, not smug (README: Neutral mouths)
 const KALL = Object.values(KC.o).filter(o => o && o.isObject3D);
 const SKINM = KC.o.neck.material, CLOTHM = KC.o.uaL.material, FAM = KC.o.faL.material;
 // the marks (shots/BIBLE.md): brass freckle left wrist, glass nail left index, rubber knuckle left ring finger, bark patch left elbow; right palm plain
@@ -129,13 +130,13 @@ const SIT = P({ cL: 0.4, cR: 0.4, hz: 0.55, hx: -0.04, lean: 0.12, twist: 0, hp:
 function kWalk(t0, n, o = {}) { const b = o.base || POCKET; return CK.walkKeys(t0, o.x0 ?? 0, n, { L: o.L ?? 0.62, T: o.T ?? 0.42, base: b, arm: o.arm ?? 0.3, sw: 0.11 }).map(([tt, p, e]) => [tt, o.swing ? p : Object.assign(p, { LH: b.LH, RH: b.RH }), e]); }
 // faces: extra emotions for Kirito
 Object.assign(EMO, {
-  sadK: { lid: 0.4, tilt: -0.55, lidB: 0.05, open: 0.95, pup: 1, lx: 0, ly: -0.2, by: 0.104, bin: 0.024, bout: -0.012, arch: 0.004, mouth: 'line' },
+  sadK: { lid: 0.4, tilt: -0.55, lidB: 0.05, open: 0.95, pup: 1, lx: 0, ly: -0.2, by: 0.104, bin: 0.024, bout: -0.012, arch: 0.004, mouth: 'down' },
   awe: { lid: 0, tilt: 0, lidB: 0, open: 1.12, pup: 0.75, lx: 0, ly: 0, by: 0.128, bin: 0.01, bout: 0.004, arch: 0.016, mouth: 'o' },
   bliss: { lid: 0.7, tilt: -0.2, lidB: 0.2, open: 1, pup: 1, lx: 0, ly: 0.3, by: 0.118, bin: 0.01, bout: 0, arch: 0.012, mouth: 'smirk' },
-  focus: { lid: 0.3, tilt: 0.15, lidB: 0.1, open: 1, pup: 0.9, lx: 0, ly: -0.3, by: 0.1, bin: -0.008, bout: 0.004, arch: 0.004, mouth: 'line' },
+  focus: { lid: 0.3, tilt: 0.15, lidB: 0.1, open: 1, pup: 0.9, lx: 0, ly: -0.3, by: 0.1, bin: -0.008, bout: 0.004, arch: 0.004, mouth: 'flat' },
   oops: { lid: 0.05, tilt: -0.3, lidB: 0, open: 1.1, pup: 0.7, lx: 0, ly: 0, by: 0.13, bin: 0.018, bout: -0.004, arch: 0.016, mouth: 'wobble' },
 });
-EMO.restK = Object.assign({}, EMO.calm, { lid: 0.97, lidB: 0.1, mouth: 'line' });   // the slow cooling: eyes closed, still
+EMO.restK = Object.assign({}, EMO.calm, { lid: 0.97, lidB: 0.1, mouth: 'flat' });   // the slow cooling: eyes closed, still
 EMO.angryZ = Object.assign({}, EMO.angry, { mouth: 'zigzag' }); EMO.gritZ = Object.assign({}, EMO.grit, { mouth: 'zigzag' });   // anger = zigzag mouth, never teeth (docs/STYLE.md)
 const hz2 = z => z + 0.25;
 const kAt = (keys, t) => { const p = keyed(keys, t); delete p._stepL; delete p._stepR; return p; };

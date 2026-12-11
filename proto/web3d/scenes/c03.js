@@ -21,7 +21,7 @@ const GARAGE = Object.assign({ build: GARAGE_SET.build, lighting: GARAGE_SET.lig
 const SCHOOL = Object.assign({ build: SCHOOL_SET.build, lighting: SCHOOL_SET.lighting, live: schoolLive, grade: schoolGrade }, envOf(SCHOOL_SET));
 const LAKE = Object.assign({ build: LAKE_SET.build, lighting: LAKE_SET.lighting, live: lakeLive, glitter: () => {}, dragonflies: t => lakeOverlay(t, { dragonflies: true }), grade: lakeGrade }, envOf(LAKE_SET));
 //#include lib/kmat.js
-KMAT.iron = { b: '#6e6a72', m: '#46434a', s: '#1c1a20', sp: '#e8b890', k: 0.05, pat: 4, e: 0.12 };   // cast iron (the radiator Friday)
+KMAT.iron = { b: '#a8a4ae', m: '#7a7680', s: '#46424c', sp: '#dff0ff', k: 0.06, pat: 8, e: 0.2 };   // cast iron: mid-grey, ribbed (pattern 8 = rings), cool sheen; always lighter than his skin   // cast iron (the radiator Friday)
 
 // ---------------------------------------------------------------- small helpers
 const R = rng(303);
@@ -44,6 +44,7 @@ function card(k, text, t0, dur = 1.25) { FXC.timeCard(k, { t0, text, dur, play: 
 
 // ---------------------------------------------------------------- Kirito
 const KC = makeChar('K'); kmatChar(KC);
+Object.assign(EMO.calm, { mouth: 'flat' });   // neutral, not smug (README: Neutral mouths)
 const KALL = Object.values(KC.o).filter(o => o && o.isObject3D);
 const SKINM = KC.o.neck.material, CLOTHM = KC.o.uaL.material, FAM = KC.o.faL.material;
 // the marks (shots/BIBLE.md): brass freckle left wrist, glass nail left index, rubber knuckle left ring finger, bark patch left elbow; right palm plain
@@ -247,10 +248,10 @@ const SIT = P({ cL: 0.4, cR: 0.4, hz: 0.55, hx: -0.04, lean: 0.12, twist: 0, hp:
 function kWalk(t0, n, o = {}) { const b = o.base || POCKET; return CK.walkKeys(t0, o.x0 ?? 0, n, { L: o.L ?? 0.62, T: o.T ?? 0.42, base: b, arm: o.arm ?? 0.3, sw: 0.11 }).map(([tt, p, e]) => [tt, o.swing ? p : Object.assign(p, { LH: b.LH, RH: b.RH }), e]); }
 // faces: extra emotions for Kirito
 Object.assign(EMO, {
-  sadK: { lid: 0.4, tilt: -0.55, lidB: 0.05, open: 0.95, pup: 1, lx: 0, ly: -0.2, by: 0.104, bin: 0.024, bout: -0.012, arch: 0.004, mouth: 'line' },
+  sadK: { lid: 0.4, tilt: -0.55, lidB: 0.05, open: 0.95, pup: 1, lx: 0, ly: -0.2, by: 0.104, bin: 0.024, bout: -0.012, arch: 0.004, mouth: 'down' },
   awe: { lid: 0, tilt: 0, lidB: 0, open: 1.12, pup: 0.75, lx: 0, ly: 0, by: 0.128, bin: 0.01, bout: 0.004, arch: 0.016, mouth: 'o' },
   bliss: { lid: 0.7, tilt: -0.2, lidB: 0.2, open: 1, pup: 1, lx: 0, ly: 0.3, by: 0.118, bin: 0.01, bout: 0, arch: 0.012, mouth: 'smirk' },
-  focus: { lid: 0.3, tilt: 0.15, lidB: 0.1, open: 1, pup: 0.9, lx: 0, ly: -0.3, by: 0.1, bin: -0.008, bout: 0.004, arch: 0.004, mouth: 'line' },
+  focus: { lid: 0.3, tilt: 0.15, lidB: 0.1, open: 1, pup: 0.9, lx: 0, ly: -0.3, by: 0.1, bin: -0.008, bout: 0.004, arch: 0.004, mouth: 'flat' },
   oops: { lid: 0.05, tilt: -0.3, lidB: 0, open: 1.1, pup: 0.7, lx: 0, ly: 0, by: 0.13, bin: 0.018, bout: -0.004, arch: 0.016, mouth: 'wobble' },
 });
 const kAt = (keys, t) => { const p = keyed(keys, t); delete p._stepL; delete p._stepR; return p; };

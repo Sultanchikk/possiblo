@@ -48,6 +48,7 @@ grab('home', () => { const T = texCanvas(1024, 768, (c, w, h) => { const gr = c.
 
 // ================================================================ characters
 const KC = makeChar('K'); kmatChar(KC);
+Object.assign(EMO.calm, { mouth: 'flat' });   // neutral, not smug (README: Neutral mouths)
 kmarks(KC, CK, { freckle: true });
 setBare(KC, 'L', true); setBare(KC, 'R', true);
 GRP.K = Object.values(KC.o).filter(m => m && m.isObject3D);
