@@ -558,7 +558,7 @@ S(47.02, 48.42, 'c05_s027', { v: 'cellar', cel: true, cam: (t, u) => look(KRH.cl
 S(48.42, 50.93, 'c05_s028', { v: 'cellar', cel: true, cam: (t, u) => look(V3(3.4, 2.4, CEL_Z + 1.12), V3(2.3, 1.62, CEL_Z + 0.8), 30), dof: 2, fg: () => K_ALL().concat(C_ALL(lil)),
   ov: (t, st) => { liliaRing(t); chipGlint(t, 50.6); } });
 // s029 medium: the chalk ladder draws itself up the cellar wall beside him; under each rung a small chip breaks off and falls
-S(50.93, 53.0, 'c05_s029', { v: 'cellar', cel: true, cam: (t, u) => look(V3(1.45, 0.85, CEL_Z + 1.3), V3(2.5, 2.0, CEL_Z + 1.05), 30), dof: 0, ov: (t, st) => chalkWall(t) });
+S(50.93, 53.0, 'c05_s029', { v: 'cellar', cel: true, cam: (t, u) => look(V3(1.35, 0.45, CEL_Z + 1.55), V3(2.95, 1.35, CEL_Z + 1.45), 22), dof: 0, ov: (t, st) => chalkWall(t) });
 // s030 insert tilt: he lifts the hoodie, a dull grey stripe down the left ribs; knocks it with a knuckle
 S(53.0, 55.3, 'c05_s030', { v: 'cellar', cel: true, cam: (t, u) => look(V3(2.75 - 0.08 * u, 3.3, CEL_Z + 1.55), V3(2.4, 1.7, CEL_Z + 1.12), 21 + 2 * EASE.io(u)), dof: 2, fg: () => K_ALL().concat(C_ALL(lil)) });   /* two-shot: he knocks his side through the hoodie (TUNK), her eyes drop to the spot, he nods */
 // s031 over Lilia's shoulder onto the notebook: she ticks the three new names
@@ -638,9 +638,9 @@ function chalkArrows(t) {   // s004: arrows hop rung to rung with each tap (no s
     chalkPath(pts, u, 40 + i, 7); if (u >= 1) { const e = pts[16], d = pts[13], an = Math.atan2(e[1] - d[1], e[0] - d[0]); chalkPath([[e[0] - 34 * Math.cos(an - 0.5), e[1] - 34 * Math.sin(an - 0.5)], e, [e[0] - 34 * Math.cos(an + 0.5), e[1] - 34 * Math.sin(an + 0.5)]], 1, 50 + i, 7); } }
 }
 function chalkWall(t) {   // s029: the ladder up the cellar wall (x = 3.29); under each rung a chip breaks off and falls
-  const X = 3.28, Z0 = CEL_Z + 0.55, Z1 = CEL_Z + 2.05, ya = 1.42, yb = 1.98, k = t - 51.0, P3 = (y, z) => P2D(V3(X, y, z));
+  const X = 3.28, Z0 = CEL_Z + 1.0, Z1 = CEL_Z + 2.3, ya = 0.62, yb = 1.18,   /* on a clear patch of wall right of the two (it overlapped Lilia from the camera); the overlay always draws on top, so nothing may stand in front of it */ k = t - 51.0, P3 = (y, z) => P2D(V3(X, y, z));
   chalkPath([P3(ya, Z0), P3(ya, Z1)].map(q => [q[0], q[1]]), clamp(k / 0.5, 0, 1), 61, 9); chalkPath([P3(yb, Z0), P3(yb, Z1)].map(q => [q[0], q[1]]), clamp((k - 0.1) / 0.5, 0, 1), 62, 9);
-  ['STEEL', 'DIAMOND', 'TUNGSTEN'].forEach((nm, i) => { const z = CEL_Z + 0.85 + i * 0.4, a = P3(ya - 0.03, z), b = P3(yb + 0.03, z), u = clamp((k - 0.45 - i * 0.18) / 0.15, 0, 1);
+  ['STEEL', 'DIAMOND', 'TUNGSTEN'].forEach((nm, i) => { const z = CEL_Z + 1.2 + i * 0.36, a = P3(ya - 0.03, z), b = P3(yb + 0.03, z), u = clamp((k - 0.45 - i * 0.18) / 0.15, 0, 1);
     chalkPath([[a[0], a[1]], [b[0], b[1]]], u, 63 + i, 10); const lb = P3(ya - 0.3, z); chalkText(nm, lb[0], lb[1], 40, clamp((k - 0.6 - i * 0.18) / 0.25, 0, 1), 0, 70 + i);
     // the chip: a short piece of the rung's underside breaks off and falls
     const kc = t - (51.95 + i * 0.32); if (kc > 0) { const m = P3((ya + yb) / 2 + 0.06, z - 0.03), fall = 900 * kc * kc, sp = kc * 2.5; g.save(); g.translate(m[0] + 8 * kc * 30 * 0.1, m[1] + fall); g.rotate(sp); g.fillStyle = '#f4f0e6'; g.globalAlpha = clamp(1 - kc / 0.9, 0, 1); g.fillRect(-12, -4, 24, 8); g.restore();
