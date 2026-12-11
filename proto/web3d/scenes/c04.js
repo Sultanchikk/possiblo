@@ -456,12 +456,17 @@ shot(10.4, 12.47, 'forge:fire', (k, d) => {
 });
 // ---- s007 (12.47-15.79) insert: a kitchen knife on the spinning grindstone, a comet tail of sparks | outside: three taps straighten a bent garden gate, it swings shut and latches
 shot(12.47, 14.3, 'forge:fire', (k, d) => {
-  PROP.wheel.rotation.y = k * 18; const W0 = PROP.grind.position.clone().add(V3(0, 0, 0.95)), touch = W0.clone().add(V3(0.0, 0.0, 0.305));   /* the blade's edge on the wheel's rim (top) */
-  B(k, [V3(-2.2, 1.6, 0), Math.PI / 2], [[0, P0({ lean: 0.35, hp: 0.3, hz: 0.74, RHc: CURL.grip, LHc: CURL.grip })]], [[[0, 'normal, level, grim']], [0.9], [[0, 0, -0.8]]],
-    { hammer: false, ht: { R: () => [touch.clone().add(V3(0.1, -0.2, -0.02)), 1], L: () => [touch.clone().add(V3(-0.1, -0.2, -0.03)), 1] } });
-  PROP.shiny.visible = true; PROP.shiny.position.copy(touch.clone().add(V3(0.0, -0.16, 0.004))); PROP.shiny.rotation.set(0, 0, Math.PI / 2);
-  showP(BRAM, false); look(W0.clone().add(V3(0.7, 0.3, 0.36)), W0.clone().add(V3(0, 0.2, 0.24)), 42);   /* tight: blade tip on the rim, the handle out of frame (held off-screen) */   /* side-on to the wheel: the round rim, the blade across it, sparks off the rim */   /* tight on the blade at the wheel: the handle runs out of frame (held off-screen) */   /* a pure prop insert (handle runs out of frame, as if held): the knife on the wheel and its sparks (Bram's body kept skewering the frame) */   /* side insert at blade height: both hands, the knife flat on the wheel, his head out of frame */
-  over(() => { const [x, y] = P2(touch); const r = rng(Math.floor(k * 30)); g.save(); g.lineCap = 'round'; for (let i = 0; i < 70; i++) { const u = r(), an = -0.15 + (r() - 0.5) * 0.5, L2 = 120 + u * 900; g.strokeStyle = `rgba(255,${180 + r() * 70},90,${1 - u})`; g.lineWidth = 2 + r() * 3;
+  PROP.wheel.rotation.y = k * 18; const W0 = PROP.grind.position.clone().add(V3(0, 0, 0.95)), touch = W0.clone().add(V3(0.04, 0.0, 0.3));   /* the blade's edge on the wheel's rim (top) */
+  const KO = touch.clone().add(V3(-0.24, 0, 0.012)), sx = 0.012 * Math.sin(k * 9);   /* the knife lies across the top of the wheel, edge down; small strokes along the rim */
+  PROP.shiny.visible = true; PROP.shiny.position.copy(KO).add(V3(sx, 0, 0)); PROP.shiny.rotation.set(Math.PI / 2, 0, Math.PI); PROP.shiny.scale.setScalar(1.6); POST.push(() => PROP.shiny.scale.setScalar(1));
+  PROP.shiny.rotation.set(-Math.PI / 2, 0, 0); PROP.shiny.position.add(V3(0, 0, 0)); PROP.shiny.updateMatrixWorld(true);
+  const HND = PROP.shiny.localToWorld(V3(-0.06, 0.016, 0)), SPN = PROP.shiny.localToWorld(V3(0.12, 0.03, 0));
+  B(k, [V3(W0.x - 0.78, W0.y + 0.05, 0), 0], [[0, P0({ lean: 0.3, hp: 0.35, hz: 0.74, RHc: CURL.grip, LHc: CURL.one })]], [[[0, 'normal, level, grim']], [0.9], [[0, 0, -0.8]]],
+    { hammer: false, ht: { R: () => [HND.clone().add(V3(-0.05, 0.0, -0.065)), 1] } }); void SPN;   /* his fist round the handle */
+  look(W0.clone().add(V3(0.02, 1.2, 0.42)), W0.clone().add(V3(0.0, 0, 0.12)), 38);   /* face-on to the disc: the round stone, its axle, the knife across the top, his hands on it */
+  over(() => { const [cx, cy] = P2(W0), [ex] = P2(W0.clone().add(V3(0.3, 0, 0))), R = Math.abs(ex - cx); g.save(); g.lineCap = 'round';   /* spin streaks on the stone face */
+    for (let i = 0; i < 7; i++) { const rr = R * (0.35 + i * 0.09), a0 = -k * 18 + i * 1.3; g.strokeStyle = `rgba(255,240,215,${0.35 - i * 0.03})`; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, rr, a0, a0 + 0.9); g.stroke(); } g.restore(); });
+  over(() => { const [x, y] = P2(touch); const r = rng(Math.floor(k * 30)); g.save(); g.lineCap = 'round'; for (let i = 0; i < 70; i++) { const u = r(), an = Math.PI - 0.3 + (r() - 0.5) * 0.5, L2 = 120 + u * 900; g.strokeStyle = `rgba(255,${180 + r() * 70},90,${1 - u})`; g.lineWidth = 2 + r() * 3;
     g.beginPath(); g.moveTo(x + Math.cos(an) * L2 * 0.9, y + Math.sin(an) * L2 * 0.9 + u * u * 200); g.lineTo(x + Math.cos(an) * L2, y + Math.sin(an) * L2 + u * u * 220); g.stroke(); } g.restore(); });
 });
 shot(14.3, 15.79, 'forge:ext_dusk', (k, d) => {
