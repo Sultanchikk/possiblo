@@ -49,7 +49,7 @@ vec2 kpat(int P, vec3 w, vec3 n){
 // a toon material that can turn into the spread material. U0 = the original palette (toon's userData.U), coat = how much the material takes (skin 1, cloth uCloth)
 function kmatMaterial(U0, isCloth) {
   const m = new THREE.MeshLambertMaterial({ color: 0xffffff });
-  const U = {}; for (const k in U0) U[k] = { value: U0[k].value.clone ? U0[k].value.clone() : U0[k].value };
+  const U = {}; for (const k in U0) U[k] = { value: U0[k].value && U0[k].value.clone ? U0[k].value.clone() : U0[k].value };
   Object.assign(U, SPREAD); U.uCoat = isCloth ? SPREAD.uCloth : { value: 1 };
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U);
