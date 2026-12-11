@@ -227,7 +227,7 @@ const KSIT_HOLD = add(KSIT, { RH: [0.34, -0.36, 1.14], cR: 0.4, prR: 0.3, hp: 0.
 const KSIT_GASP = add(KSIT_HOLD, { lean: -0.2, hp: -0.12, hyw: -0.45 });
 const KCST = add(KST, { hp: -0.25, hyw: 0.35 });   // cellar: standing, looking up at the chalk ladder on the wall to his left
 const KLIFT = add(KST, { hp: 0.35, hyw: 0.3, LH: [0.08, 0.24, 0.9], cL: 0.4, poleL: [-0.3, 1, -0.6], RH: [0.06, -0.3, 0.82], twist: -0.15, lean: 0.06 });   // lifts the hoodie on the left
-const KKNOCK0 = add(KLIFT, { RH: [0.24, 0.02, 0.96], cR: 1.0, prR: 0.4, poleR: [-0.3, -1, -0.3], LH: [0.04, 0.2, 0.74], cL: 0.5, poleL: [-0.4, 0.3, -1] }), KKNOCK1 = add(KKNOCK0, { RH: [0.16, 0.1, 0.95] });
+const KKNOCK0 = add(KLIFT, { RH: [0.14, 0.08, 1.02], cR: 1.0, prR: 0.4, poleR: [-0.3, -1, -0.3], LH: [-0.05, 0.36, 1.2], cL: 0.4, poleL: [-0.3, 1, 0.2], twist: 0.25 }), KKNOCK1 = add(KKNOCK0, { RH: [0.05, 0.15, 1.0] });   /* left elbow up, right knuckles on his own left ribs (it read as touching Lilia) */
 const KPEEK = add(KST, { hp: 0.05 }), KPEEK_L = add(KPEEK, { roll: -0.22, hx: 0.0, hy: 0.12, hyw: -0.15 }), KPEEK_R = add(KPEEK, { roll: 0.22, hy: -0.12, hyw: 0.15 });
 const KWARY = add(KST, { hp: 0.42, lean: 0.1, cL: 0.5, cR: 0.5 });
 const KGLANCE = add(KWARY, { hyw: -0.75, hp: 0.15 });
@@ -325,7 +325,7 @@ const LST = CK.P0({ hz: 0.63, lean: 0.12, hp: 0.0, LF: [0.34, 0.12], RF: [0.36, 
 const LK = kw => CK.PK(LST, kw);
 const LKNEEL = CK.P0({ hz: 0.47, lean: 0.3, hp: 0.25, LF: [-0.34, 0.12], RF: [-0.34, -0.12], LH: [0.25, 0.18, 0.8], RH: [0.3, -0.12, 0.8] });
 const LCSTAND = CK.P0({ lean: 0.08, hp: 0.3, LH: [0.24, 0.12, 0.98], RH: [0.28, -0.08, 0.98], LHc: CK.CURL.hold, RHc: CK.CURL.pinch, LHr: 1.2, poleL: [-0.3, 0.8, -0.6], poleR: [-0.3, -0.8, -0.6] });
-lil.home = t => t < 33.9 ? LIL_AT : t < 35.98 ? [V3(1.42, 1.85, 0), 0.05] : t < 58.81 ? (t < 46.9 ? [V3(1.7, 1.82, 0), 0.05] : t < 50.93 ? [V3(2.45, 1.22, CEL_Z), 1.75] : [V3(2.6, 1.55, CEL_Z), 2.3]) : LIL_AT;
+lil.home = t => t < 33.9 ? LIL_AT : t < 35.98 ? [V3(1.42, 1.85, 0), 0.05] : t < 58.81 ? (t < 46.9 ? [V3(1.7, 1.82, 0), 0.05] : [V3(2.45, 1.22, CEL_Z), 1.75]) : LIL_AT;
 lil.keys = [[0, LK({})], [5.9, LK({})], [6.1, LK({ RH: [0.34, -0.05, 0.96], LH: [0.34, 0.02, 0.96], LHc: CK.CURL.pinch, hp: 0.15 }), 'io'], [6.45, LK({ RH: [0.3, -0.12, 0.96], LH: [0.36, 0.14, 0.94], LHc: CK.CURL.pinch, hp: 0.1 }), 'out'],
   [6.7, LK({ RH: [0.36, -0.16, 1.12], RHc: CK.CURL.wave, RHr: -0.4, LH: [0.3, 0.14, 0.86], LHc: CK.CURL.pinch, hp: -0.05, hyw: 0.2 }), 'io'], [7.54, LK({ RH: [0.36, -0.14, 1.14], RHc: CK.CURL.wave, RHr: -0.2, LH: [0.3, 0.14, 0.86], LHc: CK.CURL.pinch, hp: -0.05, hyw: 0.2 })],
   [7.6, LK({ RH: [0.3, -0.06, 0.88], RHc: CK.CURL.pinch, LH: [0.3, 0.12, 0.86], LHc: CK.CURL.hold, hp: 0.3 })], [31.3, LK({ RH: [0.3, -0.06, 0.88], RHc: CK.CURL.pinch, LH: [0.3, 0.12, 0.86], LHc: CK.CURL.hold, hp: 0.2 })],
@@ -560,7 +560,7 @@ S(48.42, 50.93, 'c05_s028', { v: 'cellar', cel: true, cam: (t, u) => look(V3(3.4
 // s029 medium: the chalk ladder draws itself up the cellar wall beside him; under each rung a small chip breaks off and falls
 S(50.93, 53.0, 'c05_s029', { v: 'cellar', cel: true, cam: (t, u) => look(V3(1.35, 0.45, CEL_Z + 1.55), V3(2.95, 1.35, CEL_Z + 1.45), 22), dof: 0, ov: (t, st) => chalkWall(t) });
 // s030 insert tilt: he lifts the hoodie, a dull grey stripe down the left ribs; knocks it with a knuckle
-S(53.0, 55.3, 'c05_s030', { v: 'cellar', cel: true, cam: (t, u) => look(V3(2.75 - 0.08 * u, 3.3, CEL_Z + 1.55), V3(2.4, 1.7, CEL_Z + 1.12), 21 + 2 * EASE.io(u)), dof: 2, fg: () => K_ALL().concat(C_ALL(lil)) });   /* two-shot: he knocks his side through the hoodie (TUNK), her eyes drop to the spot, he nods */
+S(53.0, 55.3, 'c05_s030', { v: 'cellar', cel: true, cam: (t, u) => look(V3(3.25 - 0.08 * u, 2.75, CEL_Z + 1.5), V3(2.32, 1.55, CEL_Z + 1.12), 21 + 2 * EASE.io(u)), dof: 2, fg: () => K_ALL().concat(C_ALL(lil)) });   /* two-shot: he knocks his side through the hoodie (TUNK), her eyes drop to the spot, he nods */
 // s031 over Lilia's shoulder onto the notebook: she ticks the three new names
 S(55.3, 56.6, 'c05_s031', { v: 'cellar', cel: true, cam: (t, u) => { const J = CK.rigC(lil, t); look(book2.position.clone().add(ap(J.Y, 0.05, -0.34, 0.3)), book2.position.clone(), 32); }, dof: 6, fg: () => [book2, pencil].concat(C_ALL(lil)) });
 // s032 triptych: steel patch on the shoulder / the diamond chip in the eyebrow / the tungsten stripe on the ribs
