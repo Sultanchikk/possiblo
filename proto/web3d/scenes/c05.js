@@ -270,7 +270,7 @@ KEYS = { K: [
   [66.6, KGRIN, 'io'], [68, KGRIN]] };
 // faces (core EMO: calm smug joy irrit shock pain dizzy; never angry/grit: teeth), blinks, eye darts toward the cause
 K_FACE = [[[0, 'calm'], [7.0, 'irrit', 0.2], [9.3, 'shock', 0.08], [10.6, 'calm', 0.5], [13.3, 'shock', 0.1], [14.5, 'irrit', 0.3], [18.3, 'shock', 0.08], [18.9, 'joy', 0.2],
-  [19.66, 'shock', 0.04], [19.74, 'pain', 0.04], [20.3, 'shock', 0.2], [21.95, 'calm', 0.3], [22.3, 'smug', 0.3], [24.8, 'calm', 0.3], [25.4, 'smug', 0.2], [26.9, 'calm', 0.3],
+  [19.5, 'shock', 0.04], [19.66, 'shock', 0.04],   /* he sees the hammer coming (also the replay's face) */ [19.74, 'pain', 0.04], [20.3, 'shock', 0.2], [21.95, 'calm', 0.3], [22.3, 'smug', 0.3], [24.8, 'calm', 0.3], [25.4, 'smug', 0.2], [26.9, 'calm', 0.3],
   [29.25, 'irrit', 0.2], [30.25, 'calm', 0.2], [30.95, 'shock', 0.06], [32.0, 'dizzy', 0.1], [36.6, 'pain', 0.2], [37.25, 'shock', 0.15], [38.2, 'calm', 0.3], [40.3, 'irrit', 0.3],
   [42.3, 'calm', 0.3], [43.4, 'shock', 0.06], [43.9, 'calm', 0.4], [45.4, 'smug', 0.3], [46.2, 'calm', 0.2], [47.4, 'calm', 0.2], [50.25, 'shock', 0.05], [50.7, 'joy', 0.3],
   [51.0, 'calm', 0.3], [52.6, 'irrit', 0.3], [54.4, 'calm', 0.2], [56.6, 'calm'], [58.82, 'calm'], [60.9, 'smug', 0.15], [61.9, 'irrit', 0.2], [62.46, 'irrit'], [64.0, 'calm', 0.15],
