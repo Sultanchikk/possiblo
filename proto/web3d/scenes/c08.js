@@ -204,7 +204,7 @@ shot('s002c', 0, (t, k) => {
   const J = CK.rigC(VY, t);
   if (k < 0.72) { const pa = ANV.clone().add(V3(0, 0, ANV_TOP)); look(pa.clone().add(V3(-0.55, -0.85, 0.65)), pa.clone().add(V3(0.05, 0.05, 0.1)), 28);
     forgeOut(t, 4, { nailEmpty: true }); FX.touchCount(k, { t0: 0.12, at: pa, r: 150, color: 'grey', mode: 'spin', pace: 'snap', fadeAt: 0.7, labels: false }); }
-  else { look(V3(3.4, 1.4, 1.2), V3(0.6, 4.4, 1.9), 20); chdSteam(t, [{ p: () => J.neck.clone(), n: 14, life: 1.2, rise: 0.8, spread: 0.2, size: 0.35, op: 0.3, jit: 0.8, seed: 4 }]); forgeOut(t, 5, { nailEmpty: true }); }
+  else { look(J.hip.clone().add(V3(-2.3, -1.6, 0.5)), J.hip.clone().add(V3(0, 0, 0.75)), 22); chdSteam(t, [{ p: () => J.neck.clone(), n: 14, life: 1.2, rise: 0.8, spread: 0.2, size: 0.35, op: 0.3, jit: 0.8, seed: 4 }]); forgeOut(t, 5, { nailEmpty: true }); }
 });
 // s002d: Bram shifts the hammer to his left hand, a short right into the iron forearm: impact frame, the dent; 4-frame cut on Vey's eyes going wide
 shot('s002d', 0, (t, k) => {
@@ -254,7 +254,7 @@ shot('s003', 0, (t, k) => {
 });
 function freeze(fn, tf) { fn(tf); g.save(); g.filter = 'saturate(0.35) contrast(1.05) brightness(1.9)'; satC.getContext('2d').drawImage(cv, 0, 0); g.drawImage(satC, 0, 0); g.restore(); g.save(); g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 10; g.strokeRect(30, 30, W - 60, H - 60); g.restore(); }
 shot('s003', 1.8, (t, k) => freeze(tf => { const fn = SH.find(s => s[1] === 's002a')[2]; fn(tf, 0.45); }, at('s002a', 0.45)));
-shot('s003', 2.35, (t, k) => freeze(tf => { const fn = SH.find(s => s[1] === 's002d')[2]; fn(tf, 0.42); }, at('s002d', 0.42)));
+shot('s003', 2.35, (t, k) => freeze(tf => { const fn = SH.find(s => s[1] === 's002e')[2]; fn(tf, 0.2); }, at('s002e', 0.2)));
 // s006: the morning after, outside: townsfolk behind a rope at the broken door, whispering, a shrug, a slow swing mimed; crows on the gutter. Push in.
 const FOLK_AT = [[5.6, -0.4, 2.2], [6.1, 0.4, 2.5], [6.4, 1.4, 2.9], [5.8, 2.6, 3.0], [6.6, 3.3, 3.2], [7.2, 0.0, 2.6], [7.0, 2.2, 3.0]];
 FOLK.forEach((f, i) => { const [x, y, yaw] = FOLK_AT[i]; f.home = [V3(x, y, 0), yaw]; const b = P0({ lean: 0.06 });
