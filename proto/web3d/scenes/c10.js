@@ -220,7 +220,7 @@ KDEF.s008 = { home: KDEF.s005.home, ground: false, abs: true, pose: t => { const
   return add(h, { air: 0.9 * k, LFa: [0.1, 0.12, -0.74], RFa: [-0.12, -0.12, -0.72], lean: h.lean + 0.05 * k, hp: h.hp + 0.2 * k * Math.sin((t - 12.6) * 3) }); } };
 function rideXF(t) { if (!RIDE0) return null; const F = shinFrame(t); const dq = F.q.clone().multiply(RIDE0.q.clone().invert()); return { pivot: RIDE0.a, q: dq, off: F.a.clone().sub(RIDE0.a) }; }
 SHOT.s008 = (t, tl) => { kUse('s008'); GIANT_ON = true; GIANT.home = [GH0, -Math.PI / 2]; GIANT.keys = gStep; KXF = rideXF;
-  const J = kJ(t), u = EASE.io(tl / 1.89); return { cam: [J.hip.clone().add(V3(4.2 - 0.8 * u, -5.5, -0.2 + 0.6 * u)), J.hip.clone().add(V3(0, 0, 0.8)), 22], krim: 60 }; };
+  const J = kJ(t), u = EASE.io(tl / 1.89); return { cam: [J.hip.clone().add(V3(4.6 - 0.8 * u, -6.0, 0.6 + 0.4 * u)), J.hip.clone().add(V3(0, 0, 0.8)), 22], krim: 60 }; };
 // ---------------------------------------------------------------- s009a-d: heat climbs the steel arm, the arm sags like toffee
 KDEF.s009a = KDEF.s008;
 SHOT.s009a = (t, tl) => { kUse('s009a'); GIANT_ON = true; GIANT.home = [GH0, -Math.PI / 2]; GIANT.keys = gStep; KXF = rideXF;

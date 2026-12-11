@@ -293,7 +293,7 @@ function burst(t, p, t0) { const k = t - t0; if (k < 0 || k > 0.6) return; const
   g.restore(); }
 function shockRing(t, c, t0) { const k = (t - t0) / 0.5; if (k < 0 || k > 1) return; const [x, y] = prj(c); g.save(); g.globalAlpha = 1 - k; g.strokeStyle = '#d8ecff'; g.lineWidth = 30 * (1 - k) + 2; g.beginPath(); g.ellipse(x, y, 80 + 900 * EASE.out(k), 80 + 900 * EASE.out(k), 0, 0, 7); g.stroke();
   const r = rng(9); g.fillStyle = 'rgba(220,235,255,0.8)'; for (let i = 0; i < 60; i++) { const a = r() * 6.283, d = 100 + 950 * EASE.out(k) * (0.6 + 0.4 * r()); g.beginPath(); g.ellipse(x + Math.cos(a) * d, y + Math.sin(a) * d, 6, 3, a, 0, 7); g.fill(); } g.restore(); }
-let LIL_ON = false, GIANT_ON = false, CROWD_ON = null;
+let LIL_ON = false, GIANT_ON = false, CROWD_ON = null; const CLEARRC = new THREE.Raycaster();
 // scene hooks (a chunk overrides what it needs): FRAME.set(sh, t) -> [set, variant]; FRAME.pre(t, sh) before the shot setup (materials, marks);
 // FRAME.crowd(t) poses background people; FRAME.live(t) after the set's live step; FRAME.over(t0) last overlays (stickers)
 const FRAME = { set: () => ['town'], pre: () => {}, crowd: () => {}, post3d: () => {}, live: () => {}, over: () => {} };
@@ -329,6 +329,10 @@ function renderFrame(t0) {
   steamFx(t); flameFx(t, res.flames || []);
   // camera, set life, render
   if (globalThis.DBGCAM) res.cam = globalThis.DBGCAM(t, res.cam);
+  // never film from inside the 30 m giant: if a giant mesh lies between the target and the camera, pull the camera in front of it
+  if (GIANT_ON && !res.noClear) { const tg = res.cam[1], cp = res.cam[0], d = cp.clone().sub(tg), L = d.length(); if (L > 0.05) { d.divideScalar(L);
+    CLEARRC.set(tg, d); CLEARRC.far = L; for (const m of GIANT.all) m.updateMatrixWorld(); const h = CLEARRC.intersectObjects(GIANT.all.filter(m => m.isMesh && m.visible), false)[0];
+    if (h && h.distance > 0.2) res.cam = [tg.clone().addScaledVector(d, h.distance - 0.25), tg, ...res.cam.slice(2)]; } }
   look(...res.cam);
   const shake = res.shake || 0; if (shake > 0) { cam.updateMatrixWorld(); const r2 = V3().setFromMatrixColumn(cam.matrixWorld, 0), u2 = V3().setFromMatrixColumn(cam.matrixWorld, 1); cam.position.addScaledVector(r2, Math.sin(t0 * 97) * shake).addScaledVector(u2, Math.cos(t0 * 83) * shake * 0.7); }
   cam.updateMatrixWorld();
