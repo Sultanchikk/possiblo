@@ -153,9 +153,9 @@ function brassAt(t) {
     SPREAD.uRadius.value = r; faceMaterial(KC, ss((t - 8.45) / 0.35), 'brass'); return; }
   // back to skin from Lilia's grip on the right hand
   setMat('skin', 'brass'); SPREAD.uOrigin.value.copy(HOLD_AT || TOUCH); SPREAD.uSeam.value = 1;
-  const r = t < 40.62 ? 0 : t < 42.38 ? lerp(0, 0.2, ss((t - 40.62) / 1.76)) : lerp(0.2, 1.4, ss((t - 42.38) / 0.45)); SPREAD.uRadius.value = r;
+  const r = t < 40.62 ? 0 : t < 41.9 ? lerp(0, 0.2, ss((t - 40.62) / 1.28)) : lerp(0.2, 1.4, ss((t - 41.9) / 0.45));   /* human again by the start of s022b (42.38) */ SPREAD.uRadius.value = r;
   if (r >= 1.39) { SPREAD.uRadius.value = 0; SPREAD.uPPat.value = -1; }
-  faceMaterial(KC, 1 - ss((t - 42.4) / 0.25), 'brass');
+  faceMaterial(KC, 1 - ss((t - 42.05) / 0.25), 'brass');
 }
 let HOLD_AT = null;
 const freckleOn = t => t >= 43.0;
