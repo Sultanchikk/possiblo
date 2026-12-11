@@ -251,7 +251,7 @@ function buildForge() {
       fs.push([0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]); const hg = geo(vs, fs); const hood = M(hg, hoodM, 0.012); hood.material.side = THREE.DoubleSide;
       box(0.62, 0.78, FORGE_H - z1, hoodM, [hx - 0.15, hy, (FORGE_H + z1) / 2], 0.01);
       box(bw * 1.3, bd * 1.24, 0.06, hoodM, [hx - 0.15, hy, z0 - 0.02], 0.006);
-      const riv = flatM('#6a5a4a'); for (let k = 0; k < 14; k++) { const u = k / 13, m = new THREE.Mesh(new THREE.SphereGeometry(0.014, 6, 4), riv); m.position.set(hx - 0.15 + bw * 0.62 + 0.01, hy - bd * 0.6 + u * bd * 1.2, z0 + 0.06); scene.add(m); } }
+      const riv = forgeDark('#4a3e36', '#120c0a', { rim: '#ffb070', rimAmt: 0.6 }); for (let k = 0; k < 14; k++) { const u = k / 13, m = new THREE.Mesh(new THREE.SphereGeometry(0.014, 6, 4), riv); m.position.set(hx - 0.15 + bw * 0.62 + 0.01, hy - bd * 0.6 + u * bd * 1.2, z0 + 0.06); scene.add(m); } }
     // tuyere pipe from the bellows into the pot, the bellows (leather wedge between boards) on a frame, the lever pole and chain
     const leather = forgeDark('#5a3424', '#1e0e08', { mid: '#3e2216', rimAmt: 0.7 });
     forgeRod(V3(hx - 0.2, hy + 0.85, 0.62), V3(hx + 0.02, hy + 0.35, 0.72), 0.045, hoodM, 0.005);
@@ -430,7 +430,7 @@ function buildForgeExterior() {
   const st2 = toon('#a08a78', '#1c1418', { map: forgeStoneTex(9, FORGE_H, 16, { sootTop: 0.35 }), rimAmt: 0, mid: '#4e3a34', step: 0.4 });
   reg(forgeWallFace(V3(FORGE_X0 - 0.5, FORGE_Y0 - 0.5, 0), V3(0, -1, 0), 8.95, FORGE_H, [[2.4, 1.2, 3.4, 2.3]], st2));
   // the window in the front wall glows (warm square seen from the street at night)
-  FORGE_LIVE.extWin = reg(plane(1.0, 1.1, new THREE.MeshBasicMaterial({ color: hex('#ffb060') }), V3(FORGE_X0 - 0.5 + 8.95 - 2.9, FORGE_Y0 - 0.52, 1.75), V3(0, -1, 0)));
+  FORGE_LIVE.extWin = reg(plane(1.0, 1.1, new THREE.MeshBasicMaterial({ color: hex('#ffb060'), map: texCanvas(64, 72, (c, w, h) => { const g3 = c.createLinearGradient(0, 0, 0, h); g3.addColorStop(0, '#ffd8a0'); g3.addColorStop(1, '#c86a30'); c.fillStyle = g3; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(60,30,14,.5)'; c.fillRect(0, h * 0.55, w, h * 0.45); c.fillStyle = '#1a120c'; c.fillRect(w / 2 - 2, 0, 4, h); c.fillRect(0, h / 2 - 2, w, 4); c.strokeStyle = '#1a120c'; c.lineWidth = 6; c.strokeRect(0, 0, w, h); }) }), V3(FORGE_X0 - 0.5 + 8.95 - 2.9, FORGE_Y0 - 0.52, 1.75), V3(0, -1, 0)));
   // reveal of the door opening (the wall's thickness), a step, the sign board
   const rev = toon('#6a5848', '#1a1210', { rimAmt: 0 }); for (const y of [FORGE_DOOR.y0, FORGE_DOOR.y1]) reg(box(0.48, 0.02, FORGE_DOOR.h, rev, [FORGE_X1 + 0.22, y, FORGE_DOOR.h / 2], 0));
   reg(box(0.48, FORGE_DOOR.y1 - FORGE_DOOR.y0, 0.02, rev, [FORGE_X1 + 0.22, (FORGE_DOOR.y0 + FORGE_DOOR.y1) / 2, FORGE_DOOR.h], 0));
@@ -639,7 +639,7 @@ function forgeLive(t) {
       if (i < n * 0.45 && FORGE_VAR.win > 0) { p = wc.clone().lerp(wt, u); p.x += Math.cos(ang) * rad * (0.4 + 0.5 * u); p.y += 0.0; p.z += Math.sin(ang) * rad * 0.35 + 0.15; }
       else if (i < n * 0.8 && (FORGE_VAR.moon > 0 || FORGE_VAR.door > 0.5)) { p = dc.clone().lerp(dt, u); p.y += Math.cos(ang) * rad * (0.5 + 0.6 * u); p.z += Math.sin(ang) * rad * 0.5 + 0.2; }
       else { p = V3(FORGE_X0 + 0.5 + a * 7, FORGE_Y0 + 0.5 + d * 5, 0.3 + ((b + t * 0.03) % 1) * 2.8); if (i % 3) p.set(0, 0, -50); }
-      p.set(p.x + 0.03 * Math.sin(t * 0.7 + i), p.y + 0.03 * Math.cos(t * 0.5 + i), p.z + 0.02 * Math.sin(t * 0.9 + i * 1.3)); if (p.distanceTo(cam.position) < 0.9) p.set(0, 0, -50); P2.setXYZ(i, p.x, p.y, p.z); }
+      p.set(p.x + 0.03 * Math.sin(t * 0.7 + i), p.y + 0.03 * Math.cos(t * 0.5 + i), p.z + 0.02 * Math.sin(t * 0.9 + i * 1.3)); if (p.distanceTo(cam.position) < 2.5) p.set(0, 0, -50); P2.setXYZ(i, p.x, p.y, p.z); }
     P2.needsUpdate = true; FORGE_LIVE.dustPts.material.opacity = 0.75 * FORGE_VAR.dust; FORGE_LIVE.dustPts.material.color = hex(FORGE_VAR.grade === 'warm' || FORGE_VAR.grade === 'night' ? '#ffb070' : '#f0f4ff'); }
   // rain beyond the door
   { const P2 = FORGE_LIVE.rain.geometry.attributes.position, n = FORGE_LIVE.rainSeeds.length;

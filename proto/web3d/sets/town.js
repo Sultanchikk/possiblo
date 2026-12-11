@@ -43,7 +43,7 @@ function townHouseTex(w, h, seed, o) {
       if (f === 0 && shop) continue;
       const ww = 0.85 * PX, wh = 1.35 * PX, wx = (k + 0.5) * cw / cols - ww / 2, wy = ch - (0.9 + f * 2.9 + 1.55) * PX - (f === 0 ? -0.2 * PX : 0);
       if (f === 0 && !shop && Math.abs(wx + ww / 2 - (cw * 0.5)) < 0.1) continue;
-      c.fillStyle = 'rgba(30,24,18,.6)'; c.fillRect(wx - 5, wy - 5, ww + 10, wh + 10); c.fillStyle = '#1a1e28'; c.fillRect(wx, wy, ww, wh);
+      c.fillStyle = 'rgba(30,24,18,.6)'; c.fillRect(wx - 5, wy - 5, ww + 10, wh + 10); { const gg2 = c.createLinearGradient(wx, wy, wx + ww, wy + wh); gg2.addColorStop(0, '#3a4258'); gg2.addColorStop(0.45, '#1a1e2a'); gg2.addColorStop(1, '#2a2836'); c.fillStyle = gg2; c.fillRect(wx, wy, ww, wh); c.fillStyle = 'rgba(200,210,230,.18)'; c.beginPath(); c.moveTo(wx + ww * 0.15, wy); c.lineTo(wx + ww * 0.45, wy); c.lineTo(wx + ww * 0.1, wy + wh * 0.6); c.lineTo(wx, wy + wh * 0.6); c.closePath(); c.fill(); c.fillStyle = 'rgba(0,0,0,.55)'; c.fillRect(wx + ww / 2 - 1.5, wy, 3, wh); c.fillRect(wx, wy + wh * 0.42, ww, 3); if ((wx * 7 + wy) % 3 < 1.4) { c.fillStyle = 'rgba(210,200,180,.35)'; c.fillRect(wx, wy, ww * 0.25, wh); } }
       c.fillStyle = 'rgba(240,232,215,.75)'; c.fillRect(wx - 7, wy + wh + 3, ww + 14, 5);
       c.fillStyle = 'rgba(30,24,20,.25)'; c.fillRect(wx + 2, wy + wh + 8, ww - 4, 14 + r() * 20);
       if (r() < 0.7) { c.fillStyle = sh; c.fillRect(wx - ww * 0.48 - 4, wy - 2, ww * 0.46, wh + 4); c.fillRect(wx + ww + 4, wy - 2, ww * 0.46, wh + 4); c.fillStyle = 'rgba(0,0,0,.3)'; for (let q = 0; q < 6; q++) { const yy = wy + q * wh / 6; c.fillRect(wx - ww * 0.48 - 4, yy, ww * 0.46, 2); c.fillRect(wx + ww + 4, yy, ww * 0.46, 2); } }
@@ -244,7 +244,7 @@ function buildVolcano() {
   // the rim point where the crater camera stands (south side, facing north into the crater): small rocks, ash, the burnt tree
   const RIM = V3(P0.x + cr + 1.5, P0.y + 3, 0); RIM.z = townTerrainH(RIM.x, RIM.y) + 0.5; TOWN_LIVE.rim = RIM;
   { const wT = texCanvas(512, 128, (c, w, h) => { c.fillStyle = '#5a4a48'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 4 + r() * 10) { c.fillStyle = ['#4a3a3a', '#6a5650', '#3a2e30', '#7a6458', '#2e2426'][Math.floor(r() * 5)]; c.globalAlpha = 0.6; c.fillRect(0, y, w, 3 + r() * 8); } c.globalAlpha = 1; for (let i = 0; i < 900; i++) { c.fillStyle = `rgba(${r() < 0.5 ? '10,6,6' : '140,110,100'},${r() * 0.35})`; c.fillRect(r() * w, r() * h, 2 + r() * 10, 2 + r() * 30); } const g2 = c.createLinearGradient(0, 0, 0, h); g2.addColorStop(0, 'rgba(0,0,0,0)'); g2.addColorStop(1, 'rgba(255,90,20,.6)'); c.fillStyle = g2; c.fillRect(0, 0, w, h); });
-    wT.wrapS = THREE.RepeatWrapping; wT.repeat.set(5, 1); const wm = toon('#ffffff', '#2a1a1a', { map: wT, rim: '#ff7a3a', rimAmt: 0.6, mid: '#5a3a34' }); wm.side = THREE.BackSide; wm.fog = false;
+    wT.wrapS = wT.wrapT = THREE.RepeatWrapping; wT.repeat.set(12, 3); const wm = toon('#ffffff', '#2a1a1a', { map: wT, rim: '#ff7a3a', rimAmt: 0.6, mid: '#5a3a34' }); wm.side = THREE.BackSide; wm.fog = false;
     const wg = new THREE.CylinderGeometry(cr + 3.5, cr - 5, 34, 120, 24, true).rotateX(Math.PI / 2); { const wp = wg.attributes.position; for (let i = 0; i < wp.count; i++) { const x = wp.getX(i), y = wp.getY(i), z = wp.getZ(i), a = Math.atan2(y, x), rr = Math.hypot(x, y);
       const k = 1 + 0.05 * Math.sin(a * 9 + z * 0.3) + 0.035 * Math.sin(a * 23 - z * 0.7) + 0.02 * Math.sin(a * 51 + z * 1.9) + 0.03 * Math.round(Math.sin(z * 0.9 + a * 2)) ; wp.setX(i, x * k); wp.setY(i, y * k); if (z > 16) wp.setZ(i, z + 1.2 * Math.sin(a * 7) + 0.8 * Math.sin(a * 19 + 1) - 0.6); } wg.computeVertexNormals(); }
     const wall = new THREE.Mesh(wg, wm); wall.position.set(P0.x, P0.y, P0.z - 15.5); wall.receiveShadow = true; scene.add(wall); }
@@ -288,7 +288,7 @@ function townLights() {
   const glow = new THREE.PointLight(hex('#ff4a1a'), 0, 220, 1.0); glow.position.set(0, 120, 60); scene.add(glow); L.glow = glow;
   // cold rain/moon fill from behind the camera (rims on the wet figures), sunrise key low from the right
   const fill = new THREE.DirectionalLight(hex('#6a7aff'), 0.25); fill.position.set(-20, -60, 30); scene.add(fill); L.fill = fill;
-  const sun = new THREE.DirectionalLight(hex('#ffd8a0'), 0); sun.position.set(80, 10, 18); sun.target.position.set(0, 30, 0); scene.add(sun); scene.add(sun.target); L.sun = sun;
+  const sun = new THREE.DirectionalLight(hex('#ffd8a0'), 0); sun.position.set(30, -90, 16); sun.target.position.set(0, 30, 0); scene.add(sun); scene.add(sun.target); L.sun = sun;
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 50, bottom: -50, near: 10, far: 300 });
   const crater = new THREE.PointLight(hex('#ff7a2a'), 0, 48, 1.2); crater.position.copy(TOWN_VOLC.peak).add(V3(0, 0, 2)); scene.add(crater); L.crater = crater;
 }
