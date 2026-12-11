@@ -53,3 +53,10 @@ Every session adds what it learned here, so the next session starts smarter. New
 - A material flood with a fixed origin stays "outside" when the character later moves far (he fell 2.6 m into the cellar and turned back into diamond) → once a flood is complete set `uRadius` to 99 → `c05.js applyMat`.
 - Character scale as a function of time (Vey growing) also scales the keyed hip/feet offsets → walk with home = start, then switch home to the arrival point and key hx = 0 before the growth → `c06.js vey.home`.
 - Hand targets in core/kit keys are relative to the ground under the hip, not to the home point (feet are relative to home) → never add the walk distance to LH/RH.
+## Chunks c07-c09 (ch-d, 2026-12-11)
+- A giant (Vey, 3 m) in a 3.6 m room blocks every camera placed "in front of the action" → put the camera behind the small character (Bram) and shoot past him at the giant; check each still for a foreground body filling the frame → `scenes/c08.js` s002b/s002d.
+- A dent/normal built from `armDir × up` breaks when the arm hangs straight down (zero cross product) → build normals from the body frame (`ap(J.Mc, 1, 0, 0)`) projected off the bone → c08 `DENT`.
+- Stand-alone `CK.makeHand` with `k != 1` shows floating finger pills: poseHand scales positions, not meshes → scale the meshes once → c08 `VEY_HAND`.
+- The `embers` forge variant reads black in a chunk → `FORGE.fireK = 2.6` for those shots; the `dawn` interior needs a dim directional fill to read walls → c08 `forgeOut`.
+- Hiding text in a texture with a 2D black box after the render misses (projection) → make a second texture without the word → c09 `CH_TEX.hid`.
+
