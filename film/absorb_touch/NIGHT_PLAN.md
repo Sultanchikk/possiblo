@@ -29,3 +29,7 @@ The user is asleep and approved: commit, push, merge to `main` and new sessions 
 
 ## Lead tonight
 Merge branches into `main` as they land; move requests into the core (`check_core.sh`); render and review every chunk; sound mix (−14 LUFS, `engine3/post/`); assemble the film; write a morning report for the user in `film/absorb_touch/MORNING.md` (what is done, what still falls short, honest weak spots).
+
+
+## Rule (user, 2026-12-11 03:03): no full video renders during polish
+Check with full-size stills per shot, a 3 fps strip rendered as stills and the motion QA. A full 30 fps video only at the final pass of a chunk.
