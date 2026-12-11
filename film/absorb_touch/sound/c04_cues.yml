@@ -1,0 +1,4 @@
+# Hand-written cues for c04 (tools/mix_chunk.py format). Generated scene cues, if any, go under the marker line below.
+c04_s015d:
+  lilia_counting_whisper: 0.0   # 1.54 s (sped up 1.6x): the tail runs under the silent c04_s015e
+  steam_hiss: 0.0

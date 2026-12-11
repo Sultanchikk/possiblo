@@ -15,7 +15,7 @@ chdInit(CK, FX);
 //#include lib/kmarks.js
 //#include scenes/chd/kirito.js
 const { P0, PK, CURL } = CK;
-K_BLIND = false; K_BAND = false; CALM = 1;
+K_BLIND = false; K_BAND = false; CALM = 1; SMEAR_MIN = 9;   // no strikes by Kirito here: the smear would read as a blade
 const S8 = CHD_SHOTS.c08;
 const at = (id, k = 0) => S8[id].t0 + k;
 
@@ -360,15 +360,15 @@ shot('s015', 0, (t, k) => {
   forgeOut(t, 21, { nailEmpty: true });
 });
 // s017: memory of the walk over, side track: ghost Kiritos along the road, each mouthing the sentence with a different gesture; odometer 1..11
-const GH_GEST = [{ RH: [0.3, -0.15, 1.15], cR: 0.2 }, { LH: [0.3, 0.2, 1.1], cL: 0.1, prL: 1.2 }, { RH: [0.25, -0.05, 1.3], cR: 0.8, ixR: 1 }, { LH: [0.2, 0.1, 1.45], cL: 0.9 }, { RH: [0.35, -0.3, 1.0], LH: [0.35, 0.3, 1.0], cL: 0.1, cR: 0.1 }, { RH: [0.1, -0.05, 1.12], cR: 0.95 }];
+const GH_GEST = [{ RH: [0.3, -0.15, 1.15], cR: 0.2 }, { LH: [0.3, 0.2, 1.1], cL: 0.1, prL: 1.2 }, { RH: [0.25, -0.05, 1.3], cR: 0.8, ixR: 1 }, { RH: [0.35, -0.3, 1.0], LH: [0.35, 0.3, 1.0], cL: 0.1, cR: 0.1 }];
 shot('s017', 0, (t, k) => {
   useSet('town', 'dawn'); hideAll(); const y0 = 12, sp = 1.35;
   look(V3(-3.0, y0 + 4 + k * sp, townZ(y0 + 4) + 1.35), V3(0.3, y0 + 4.6 + k * sp, townZ(y0 + 5) + 1.2), 24);
   townLive(t);
   CHD.kFace = [[[0, 'normal, level, dash']], [], [[0, 0.4, 0]]];
   CHD.kTalk = [talk('kirito_04', 0, 0, 2.7)].map(w => Object.assign({}, w));
-  chdGhosts(GH_GEST.length, i => { const ph = (k + i * 0.37) * 2.6 * Math.PI, y = y0 + 1.2 + i * 1.05 + k * sp;
-    setK([V3(0.0, y, townZ(y)), Math.PI / 2], [[0, add(KST, Object.assign({ lean: 0.08, hz: 0.78 + 0.015 * Math.cos(2 * ph), LF: [0.2 * Math.sin(ph), 0.12], RF: [-0.2 * Math.sin(ph), -0.12], LFz: 0.06 * Math.max(0, Math.sin(ph)), RFz: 0.06 * Math.max(0, -Math.sin(ph)) }, GH_GEST[i]))]]);
+  chdGhosts(GH_GEST.length, i => { const ph = (k + i * 0.37) * 2.6 * Math.PI, y = y0 + 1.6 + i * 1.0 + k * sp;
+    setK([V3(0.0, y, townZ(y)), Math.PI / 2], [[0, add(KST, Object.assign({ lean: 0.05, hz: 0.86 + 0.015 * Math.cos(2 * ph), LF: [0.2 * Math.sin(ph), 0.12], RF: [-0.2 * Math.sin(ph), -0.12], LFz: 0.06 * Math.max(0, Math.sin(ph)), RFz: 0.06 * Math.max(0, -Math.sin(ph)) }, GH_GEST[i]))]]);
     CHD.kTalk = [talk('kirito_04', t - (k + i * 0.45) % 2.6, 0, 2.7)]; chdVisK(KC, true); setBare(KC, 'L', false); setBare(KC, 'R', false); kArmOnly(true); poseChar(KC, t + i); }, GH_GEST.map((_, i) => i === GH_GEST.length - 1 ? 1.4 : 1));
   CHD.kTalk = []; CHD.kFace = KF8;
   townRain2d(22); townGrade(22);
