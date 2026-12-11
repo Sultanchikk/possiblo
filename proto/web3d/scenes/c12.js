@@ -86,9 +86,9 @@ const VB = CK.person('vey_human', { id: 'B', s: VB_S, home: [vbHome(), VYAW], ke
 CK.pose(VB, 0);
 { const fm = VB.o.face.material.slice(); VB.FACE_STONE = fm.map((m, i) => i === 0 ? flatM('#1e1e24') : m); VB.FACE_SKIN = fm; }   /* stone phase: brows, lids and mouth as dark grooves, not white bars (critic: read as stickers / second brows) */
 const VHC = VB.o.head.position.clone();                                   // the stone head centre
-const cheek = () => { const J = CK.rigC(VB, 0); return J.hc.clone().add(ap(J.Mh, 0.045 * VB_S, 0.185 * VB_S, -0.05 * VB_S)); };
+const cheek = () => { const J = CK.rigC(VB, 0); return J.hc.clone().add(ap(J.Mh, 0.06 * VB_S, 0.18 * VB_S, -0.1 * VB_S)); };   /* the cheek, not the temple */
 // Kirito and Lilia on the summit: Kirito faces the stone face, a step from it; Lilia a step behind him
-const KC_AT = VHC.clone().addScaledVector(VL, 0.76).addScaledVector(VF, 0.14); KC_AT.z = Math.max(topAt(KC_AT.x, KC_AT.y), cheek().z - 1.42);
+const KC_AT = VHC.clone().addScaledVector(VL, 0.9).addScaledVector(VF, 0.14); KC_AT.z = Math.max(topAt(KC_AT.x, KC_AT.y), cheek().z - 1.42);
 const LC_AT = KC_AT.clone().addScaledVector(VL, 0.82).addScaledVector(VF, -0.1); LC_AT.z = Math.max(topAt(LC_AT.x, LC_AT.y) + 0.02, KC_AT.z - 0.22);   // on a ledge level with him, so the held hands meet
 console.log('summit', SUM.toArray().map(v => v.toFixed(2)), 'rockK', topAt(KC_AT.x, KC_AT.y).toFixed(2), 'rockL', topAt(LC_AT.x, LC_AT.y).toFixed(2), VHC.toArray().map(v => v.toFixed(2)), 'K', KC_AT.toArray().map(v => v.toFixed(2)), 'L', LC_AT.toArray().map(v => v.toFixed(2)));
 // ================================================================ Kirito: world targets for hands, foot heights (scene extension of the core rig; request ch-f #1)
@@ -130,9 +130,9 @@ const KEYS_C = [
   [25.5, KP({ lean: 0.1, hp: 0.12, hyw: -0.15, RH: [0.22, -0.02, 1.47], cR: 0.7, prR: 1.2, LH: [-0.33, 0.33, 0.88], cL: 0.55, poleL: [-0.2, 0.9, -0.6], poleR: [-0.3, -1, -0.2] }), 'out'],
   [25.62, KP({ lean: 0.08, hp: -0.12, hyw: -0.32, RH: [0.32, -0.3, 1.38], cR: 0.3, prR: 1.0, LH: [-0.33, 0.33, 0.88], cL: 0.55, poleL: [-0.2, 0.9, -0.6], poleR: [-0.3, -1, -0.2] }), 'snap'],
   [25.95, KP({ lean: 0.1, hp: 0.05, hyw: 0, RH: [0.3, -0.18, 1.2], cR: 0.2, prR: 0.2, LH: [-0.3, 0.32, 0.9], cL: 0.55, poleL: [-0.2, 0.9, -0.6] }), 'io'],
-  [27.0, add(C0, { cR: 0.0 }), 'io'], [28.3, add(C0, { lean: 0.14, cR: 0.0 }), 'io'], [28.6, add(C0, { lean: 0.16, cR: 0.0, hp: 0.08 }), 'out'],
-  [36.0, add(C0, { lean: 0.15, cR: 0.0, hp: 0.12, hz: 0.78 })], [41.0, add(C0, { lean: 0.18, cR: 0.0, hp: 0.15, hz: 0.77 })], [50.4, add(C0, { lean: 0.16, cR: 0.0, hp: 0.12, hz: 0.78 })],
-  [53.0, add(C0, { lean: 0.1, cR: 0.0, hp: 0.04 }), 'io'], [58, add(C0, { lean: 0.1, cR: 0.0, hp: 0.04 })]];
+  [27.0, add(C0, { cR: 0.0, lean: -0.02 }), 'io'], [28.3, add(C0, { lean: -0.04, cR: 0.0 }), 'io'], [28.6, add(C0, { lean: -0.04, cR: 0.0, hp: 0.08 }), 'out'],
+  [36.0, add(C0, { lean: -0.04, cR: 0.0, hp: 0.12, hz: 0.78 })], [41.0, add(C0, { lean: -0.04, cR: 0.0, hp: 0.15, hz: 0.77 })], [50.4, add(C0, { lean: -0.04, cR: 0.0, hp: 0.12, hz: 0.78 })],
+  [53.0, add(C0, { lean: -0.04, cR: 0.0, hp: 0.04 }), 'io'], [58, add(C0, { lean: -0.04, cR: 0.0, hp: 0.04 })]];
 // right palm on the stone cheek: approach 25.95 -> 28.6 (hesitant: stops, then goes), held after
 const CHEEK = cheek(), CN = CHEEK.clone().sub(VHC).normalize();
 const PALM_AT = t => { const near = CHEEK.clone().addScaledVector(CN, 0.03), far = CHEEK.clone().addScaledVector(CN, 0.34).add(V3(0, 0, -0.04)), mid = CHEEK.clone().addScaledVector(CN, 0.14);
@@ -302,7 +302,7 @@ const SHOTS = [
   { id: 's018', a: 27.68, b: 28.6, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 0.62).addScaledVector(VL, 0.08).add(V3(0, 0, 0.04)), VHC.clone().add(V3(0, 0, 0.04)), 44] },
   { id: 's019', a: 28.6, b: 30.0, v: 'cooling', dof: 1, cam: u => [CHEEK.clone().addScaledVector(VF, 0.62).addScaledVector(VL, -0.3).add(V3(0, 0, -0.08)), CHEEK.clone().addScaledVector(VL, 0.04), 34] },
   { id: 's020', a: 30.0, b: 32.6, v: 'cooling', dof: 1, cam: u => [CHEEK.clone().addScaledVector(VF, 0.52).addScaledVector(VL, -0.22).add(V3(0, 0, -0.06 + 0.02 * u)), CHEEK.clone().addScaledVector(VL, 0.03), 38] },
-  { id: 's021', a: 32.6, b: 34.52, v: 'cooling', cam: u => [MIDC().addScaledVector(VF, 3.8).add(V3(0, 0, 1.0)), MIDC().add(V3(0, 0, -0.3)), 28] },
+  { id: 's021', a: 32.6, b: 34.52, v: 'cooling', cam: u => [MIDC().addScaledVector(VF, 3.8).add(V3(0, 0, 0.3)), MIDC().add(V3(0, 0, -0.2)), 28] },   /* strict profile, three in a line */
   { id: 's022', a: 34.52, b: 36.02, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const h = LC_AT.clone().add(V3(0, 0, 1.38)), m = h.clone().lerp(JOIN(), 0.5); return [m.clone().addScaledVector(VF, 1.15).addScaledVector(VL, -1.2).add(V3(0, 0, 0.05)), m, 32]; } },   /* her face and the clasp: the ring's 'One' on screen */
   { id: 's023a', a: 36.02, b: 37.22, v: 'cooling', dof: 1, cam: u => { const J = rig('K', 36.5), p = J.wrR.clone().lerp(J.elR, EASE.io(u)); return [p.clone().addScaledVector(VF, 0.78).add(V3(0, 0, 0.12)), p, 34]; } },
   { id: 's023b', a: 37.22, b: 38.12, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const p = JOIN(37.6); return JOINCAM(p, 0.55, 40); }   /* two black hands read only as a silhouette on her yellow coat */ },
@@ -334,7 +334,7 @@ function setPhase(t) {
   if (ph === 'A') { HOME.K = [KA, YAW_A]; KEYS.K = KEYS_A; LIL.home = [LA, LYAW_A]; LIL.keys = LKEYS_A;
     KX.ht.L = (tt) => [MEET_A.clone().add(V3(0.06, 0.08, -0.02)), env(tt, 16.0, 17.45, 0.16)]; }
   else if (ph === 'C') { HOME.K = [KC_AT, YAW_C]; KEYS.K = KEYS_C; LIL.home = [LC_AT, LYAW_C]; LIL.keys = LKEYS_C;
-    KX.ht.L = (tt, J) => [J.hip.clone().lerp(lHipAt(tt), 0.5).addScaledVector(CAMSIDE, -0.2).add(V3(0, 0, 0.02)), 1];
+    KX.ht.L = (tt, J) => [J.hip.clone().lerp(lHipAt(tt), 0.5).addScaledVector(CAMSIDE, 0.22).add(V3(0, 0, 0.1)), 1];   /* joined hands in front of his hip, toward camera (critic: hidden behind the hip) */
     KX.ht.R = (tt, J) => { const pt = PALM_AT(tt); return [pt.clone().addScaledVector(pt.clone().sub(J.shR).normalize(), -0.06), tr(tt, 25.88, 26.35)]; }; }
   else { HOME.K = [DK, YAW_D]; KEYS.K = KEYS_D; LIL.home = [DL, YAW_D]; LIL.keys = [[0, LD0]];
     KX.ht.L = (tt, J) => [J.hip.clone().lerp(lHipAt(tt), 0.5).add(V3(0, 0, 0.12)).addScaledVector(DFWD, 0.2), 1]; }
@@ -349,8 +349,8 @@ function poseAll(t) {
   else if (ph === 'C') CK.fit(LIL, 'L', t, pL.clone().add(V3(0, 0, -0.035)).addScaledVector(VF, -CLASP_X), CK.palmAt(LIL, 'L'));   /* palm to palm beside his hand: inside it her black hand vanished */
   else CK.fit(LIL, 'R', t, pL.clone().add(V3(0, 0, 0.045)), CK.palmAt(LIL, 'R'));
   // Vey's stone face; at s030 his own (human) hand rises out of the rock and covers Kirito's
-  if (ph !== 'D') { const w = ss((t - 54.7) / 0.9); if (w > 0) CK.hold(VB, 'L', () => [KC.o.glR.position.clone().addScaledVector(CN, 0.05).add(V3(0, 0, 0.02)), w]); CK.pose(VB, t); veyStone(t); VB.o.face.material = VS.uR.value < 0.15 ? VB.FACE_STONE : VB.FACE_SKIN;
-    const armOut = t > 54.4; for (const k of ['uaL', 'faL']) VB.o[k].visible = armOut; CK.handVisible(VB.hands.L, armOut);
+  if (ph !== 'D') { const w = ss((t - 54.7) / 0.9); if (w > 0) CK.hold(VB, 'L', () => [KC.o.glR.position.clone().addScaledVector(CN, 0.09).add(V3(0, 0, 0.03)), w]); CK.pose(VB, t); veyStone(t); VB.o.face.material = VS.uR.value < 0.15 ? VB.FACE_STONE : VB.FACE_SKIN;
+    const armOut = t > 54.4; for (const k of ['uaL', 'faL']) VB.o[k].visible = armOut; CK.handVisible(VB.hands.L, armOut); { const H = VB.hands.L; for (const m of [H.palm, ...H.f.flat(), ...H.th]) if (m) { m.userData.m0 = m.userData.m0 || m.material; m.material = armOut ? VEYARM : m.userData.m0; } }   /* his stone hand reads grey over Kirito's black one */
     for (const k of ['uaR', 'faR', 'tgL', 'tgR', 'shL', 'shR', 'ftL', 'ftR', 'soL', 'soR', 'pelvis']) if (VB.o[k]) VB.o[k].visible = false; CK.handVisible(VB.hands.R, false); }
   else { CK.pose(VH, t); }
   GLOVE.userData.p0 = GLOVE.userData.p0 || V3(); glove(t);
@@ -428,7 +428,7 @@ function renderFrame(t) {
   for (const c of FOLK) { c._c.clear(); CK.pose(c, t); }
   poseAll(t);
   const ph = PHASE(t); setVis(VB, ph !== 'D'); if (ph !== 'D') poseAll.vb = 1; setVis(VH, ph === 'D'); HOLLOW.visible = ph === 'D';
-  if (ph !== 'D') { CK.pose(VB, t); for (const k of ['uaR', 'faR', 'tgL', 'tgR', 'ftL', 'ftR', 'soL', 'soR', 'pelvis']) if (VB.o[k]) VB.o[k].visible = false; CK.handVisible(VB.hands.R, false); const armOut = t > 54.4; for (const k of ['uaL', 'faL']) { VB.o[k].visible = armOut; { const o = VB.o[k]; o.userData.s0 = o.userData.s0 || o.scale.clone(); o.userData.m0 = o.userData.m0 || o.material; o.scale.copy(o.userData.s0); o.material = o.userData.m0; if (armOut) { o.scale.x *= 1.45; o.scale.y *= 1.45; o.material = VEYARM; } } } CK.handVisible(VB.hands.L, armOut); for (const sk of VB.skirts) sk.mesh.visible = false; }   /* lead: his stone arm thicker and lighter (it read as a pipe) */
+  if (ph !== 'D') { CK.pose(VB, t); for (const k of ['uaR', 'faR', 'tgL', 'tgR', 'ftL', 'ftR', 'soL', 'soR', 'pelvis']) if (VB.o[k]) VB.o[k].visible = false; CK.handVisible(VB.hands.R, false); const armOut = t > 54.4; for (const k of ['uaL', 'faL']) { VB.o[k].visible = armOut; { const o = VB.o[k]; o.userData.s0 = o.userData.s0 || o.scale.clone(); o.userData.m0 = o.userData.m0 || o.material; o.scale.copy(o.userData.s0); o.material = o.userData.m0; if (armOut) { o.scale.x *= 1.45; o.scale.y *= 1.45; o.material = VEYARM; } } } CK.handVisible(VB.hands.L, armOut); { const H = VB.hands.L; for (const m of [H.palm, ...H.f.flat(), ...H.th]) if (m) { m.userData.m0 = m.userData.m0 || m.material; m.material = armOut ? VEYARM : m.userData.m0; } }   /* his stone hand reads grey over Kirito's black one */ for (const sk of VB.skirts) sk.mesh.visible = false; }   /* lead: his stone arm thicker and lighter (it read as a pipe) */
   giantLive(t, S); moss(t); puffs(t);
   const cm = S.cam(u); look(cm[0], cm[1], cm[2], cm[3] || 0); cam.updateMatrixWorld();
   const INS = { s001: 260, s003: 40, s004: 40, s012: 6, s019: 5, s020: 5, s023a: 5, s023b: 5, s024: 5, s025: 5, s029: 4, s022: 22, s027: 22, s030: 28, s007: 90 * EASE.io(tr(u, 0.6, 1)) }; INS_L.intensity = INS[S.id] || 0; INS_L.distance = S.id === 's001' ? 45 : S.id < 's005' ? 12 : 3; if (S.id === 's001') INS_L.color.set('#9fb4ff'); else INS_L.color.set('#ffc890'); INS_L.position.copy(cm[0]).add(V3(0, 0, S.id < 's005' ? 2.5 : 0.6));
