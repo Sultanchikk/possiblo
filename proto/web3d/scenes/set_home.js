@@ -8,7 +8,7 @@
 // kitchen doorway in the right wall (x = 0.75) at y 1.7..2.6, kitchen x 0.75..3.6; living room opening at y = 5.2.
 const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;
 scene.background = hex('#2a1c14'); scene.fog = new THREE.FogExp2(hex('#c79a6a'), 0.012);
-K_BLIND = false; try { K_BAND = false; } catch (e) { }   // no head band in this film (core flag K_BAND; the try keeps older cores working)
+K_BLIND = false; try { K_BAND = false; } catch (e) { } try { CALM = 1; } catch (e) { }   // CALM: no idle fighter bounce (MOTION_RULES §2c)   // no head band in this film (core flag K_BAND; the try keeps older cores working)
 const HW = 0.75, HL = 5.2, CH_ = 2.6;
 const R0 = rng(101);
 const wrap = (t, rx, ry) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); return t; };
