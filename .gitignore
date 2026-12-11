@@ -12,3 +12,4 @@ proto/web3d/out/
 
 # renders and previews stay out of git
 *.mp4
+_previews/

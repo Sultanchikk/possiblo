@@ -91,6 +91,12 @@ Every session adds what it learned here, so the next session starts smarter. New
 - **Hit the limb the camera can see:** the hammer, its target and the crack were all on the right forearm, which lay behind the left one against the belly, so four critic rounds read "hammer on the hoodie" whatever the camera did → before staging a contact, check which side of the body faces the lens (render the target in red once) and put the contact on the visible limb.
 - **A screen-space overlay draws over everyone:** the chalk ladder (2D) crossed Lilia → put such overlays only on a patch of wall nobody stands in front of, or make them 3D.
 - **A face against a door frame:** decals are depth-tested, so an eye "on the jamb" means the head really is in front of the jamb plane → stage the character on the opening's axis, don't fight it with the camera.
+- Pointing hand aimed at the camera reads as a fist → for a side-on point keep the forearm across the body and turn the finger with wrist deviation (`RHu` ±1.4); `RHa` only acts on gripped tools.
+- A screen-edge prop was missed by a probe on the wrong geometry type → probe by screen position (project to NDC) and list every mesh there, then hide by world position.
+
+- A scratch insert where both hands met in front of the belly fused into one lump → hold the scratched forearm out level, shoot it side-on, and end the scratch line at the hand's projection on the forearm axis; a white line on a white highlight needs a dark edge.
+- A strip script given a relative output dir after a `cd` writes nowhere → pass absolute paths to render scripts.
+
 ## Chunks c07-c09 (ch-d, 2026-12-11)
 - A giant (Vey, 3 m) in a 3.6 m room blocks every camera placed "in front of the action" → put the camera behind the small character (Bram) and shoot past him at the giant; check each still for a foreground body filling the frame → `scenes/c08.js` s002b/s002d.
 - A dent/normal built from `armDir × up` breaks when the arm hangs straight down (zero cross product) → build normals from the body frame (`ap(J.Mc, 1, 0, 0)`) projected off the bone → c08 `DENT`.
@@ -147,6 +153,11 @@ Every session adds what it learned here, so the next session starts smarter. New
 - **The forge exterior has no real volcano.** It is a painted band at r = 150. For "tilt up to the peak", cut to the town set.
 - **The tongs are longer than Bram's reach to the anvil.** With a level grip the handles go through his chest. `BR.gripDir = { L: () => dir }` brings them in from his side.
 - **Accumulated ghosts are 1/n opaque each.** Use 3 passes, not 4, when they must read.
+- (c04 s016, s015) Two black heads one behind the other merge into a two-headed blob; a helper standing between the lens and the hero hides the beat. → Place the second figure BESIDE the hero along the camera's right vector (not along its view line), 3/4 to the lens, and reach from there.
+- (c04 s007) A grindstone filmed along its axle is a flat blob, a blade seen edge-on is a skewer. → Film a wheel face-on to its disc, lay props so their wide side faces the lens, scale small props up for inserts, and put the hand in frame ON the handle (aim the wrist behind and below the grip point).
+- (c04 s019, s008) An object that "breaks" or "pops flat" must show it as geometry or a clear drawn state: two pieces with a gap, a crumpled bowl with lit rim and creases. A hairline or a dark disc reads as nothing (or as a wheel).
+- (c04 s028) A small prop that is the punchline gets lost in wall clutter → a hard light slit on it, the rest darkened, and ~25 % frame height. In `look()` the 3rd argument behaves like focal length: larger = tighter.
+
 ## Chunks c10–c12 (ch-e, 2026-12-11)
 - **Set bleed via include-time adopt:** a set file that adds its root to the scene when it is *included* makes every "grab what the build added" diff empty → the school/square showed in every street/river shot of c11/c12 (two critic rounds blamed "wrong set" before the cause was found) → register the set root explicitly (`SCHOOL_ROOT`, `SQUARE_SET.root`), and check one still per set after any set-file change.
 - **Hands are hip-relative, feet home-relative:** `RH: [RAM.x - 0.5, …]` put the ram hands 11 m ahead → a "two-arm push" instead of a shoulder ram for three rounds (c10 s007) → never put a travel distance into LH/RH.
@@ -201,5 +212,8 @@ Every session adds what it learned here, so the next session starts smarter. New
 - ch-e: the camera auto-clear snaps onto any giant lump near the TARGET → pass noClear on shots whose path is already outside the giant.
 - ch-e: FX.thermal flattens ink hulls to cold; a hull with its inflation shader replaced by a flat material z-fights the body and wins → hide the character's hulls (and those of add-on meshes like the toffee arm) during the heat pass.
 - ch-e: FX.split keeps the full scene's depth: a mesh that swallows the lens (a descending sole) masks the character and the frame goes black → hide that mesh for those frames and paint its glow in 2D.
+- (c07 s011–s013) A grip reads only if the gripping hand is ON TOP of the held limb, in light, with its own arm visibly leading to it: a hand under the limb disappears, a hand on top whose arm is hidden reads as a loose claw. → Fit the grip target above the limb surface, add a small warm key on the knuckles, and choose a camera height that shows the gripping arm rising to the hand.
+- Fresh critics always find new things; a chunk converges when blockers stop REPEATING across rounds (lead rule) — fix repeats and clear contact/story failures first, log one-offs as MINOR.
+- mix_chunk.py in a fresh cloud box needs `pip install pyloudnorm soundfile`.
 - ch-e: drive count ticks from the spoken words (timing.json) and frame the ring's anchor in the shot where the word falls; moving a tick to dodge a cut desyncs it from the voice.
 - ch-e: segPlace sets position/rotation only; scaling a limb after the pose multiplies every frame → keep the base scale in userData and re-apply from it.
