@@ -426,7 +426,7 @@ shot(at('s019'), 's019', (t, k) => {
   const ph = k * 2.4 * Math.PI, walk = add(KST, { lean: 0.12, hz: 0.78 + 0.015 * Math.cos(ph * 2), LF: [0.2 * Math.sin(ph), 0.12], RF: [-0.2 * Math.sin(ph), -0.12], LFz: 0.06 * Math.max(0, Math.sin(ph)), RFz: 0.06 * Math.max(0, -Math.sin(ph)), LH: [0.05 - 0.1 * Math.sin(ph), 0.22, 0.75], RH: [0.05 + 0.1 * Math.sin(ph), -0.22, 0.75], cL: 0.9, cR: 0.9 });
   setK([V3(FORGE_X1 + 2.4, -2.2 - 1.15 * k, 0), -Math.PI / 2], [[0, walk]]); common(t, true, false); sparks(t, []);
   const u = EASE.io(k / 2.53);
-  look(V3(FORGE_X1 + 3.7, 1.6 + 2.5 * u, 1.8 + 0.5 * u), V3(FORGE_X1 + 1.7, -5.5, 0.9), 26 - 4 * u);
+  look(V3(4.4 + 0.3 * u, -10.5 + 0.8 * u, 1.45), V3(3.6, -0.5, 1.55), 30);   /* up the street looking back: he walks toward us, the forge's warm window square behind him the whole time (pays off in chunk 8) */
   forgeFrame(t, 'ext_night', 20, { rain: 170 }); g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = 'rgb(34,30,44)'; g.fillRect(0, 0, W, H); { const gr = g.createRadialGradient(W * 0.95, H * 0.85, 0, W * 0.95, H * 0.85, H * 0.9); gr.addColorStop(0, 'rgba(255,150,60,.35)'); gr.addColorStop(1, 'rgba(255,150,60,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); } g.restore();   // lift the night a little; warm forge spill from frame right
 });
 // ---------------------------------------------------------------- s020/s021: home: TOP-DOWN on the bed, gloves on; then the alarm clock insert (two tries at the knob, set to six)
