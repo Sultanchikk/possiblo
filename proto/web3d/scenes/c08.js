@@ -159,7 +159,7 @@ function setVey(t, on) { chdVis(VY, on); if (!on) return; castFace(VY, V_FACE, [
 function setBram(t, on) { chdVis(BR, on); if (!on) return; castFace(BR, B_FACE, [], t); BR._c.clear();
   const pun = t >= T.punch - 0.35; BR.held.R = pun || t < at('s002a') ? null : SKY; SKY.visible = t >= at('s002a'); BR.held.L = pun ? SKY : null; BR.grip = { R: !pun, L: pun };
   CK.pose(BR, t);
-  if (t >= T.strike - 0.01 && t < T.strike + 0.45) { const J = CK.rigC(VY, T.strike); CK.fit(BR, 'R', t, J.elR.clone().lerp(J.wrR, 0.5).add(V3(0, 0, 0.12)), () => SKY.userData.inner.children[0].getWorldPosition(V3())); }
+  if (t >= T.strike - 0.01 && t < T.strike + 0.45) { const J = CK.rigC(VY, T.strike); CK.fit(BR, 'R', t, J.elR.clone().lerp(J.wrR, 0.3).add(V3(0, 0, 0.12)), () => SKY.userData.inner.children[0].getWorldPosition(V3())); }
   if (t >= T.punch - 0.01 && t < T.punch + 0.5) { const J = CK.rigC(VY, T.punch); CK.fit(BR, 'R', t, J.elR.clone().lerp(J.wrR, 0.35).add(V3(0, 0, 0.1)), CK.fistAt(BR, 'R')); }
 }
 function kitiro(t, on, home, keys) { chdVisK(KC, on); if (!on) { showMarks(KC, false); return; } setK(home, keys);
@@ -205,10 +205,10 @@ shot('s002a', 0, (t, k) => {
 // s002b: close: the one clean ring: 2-frame strike + swoosh + impact frame on the forearm; a slab shears off and slams down
 shot('s002b', 0, (t, k) => {
   useSet('forge', 'embers'); hideAll(); setBram(t, true); setVey(t, true); slab(t);
-  const J = CK.rigC(VY, T.strike), hit = J.elR.clone().lerp(J.wrR, 0.5);
+  const J = CK.rigC(VY, T.strike), hit = J.elR.clone().lerp(J.wrR, 0.3);
   const imp = FX.impactFrame(k, { t0: T.strike - at('s002b'), at: hit, sparkColor: '#ffffff' }) || { shake: [0, 0] };
   { const sh = V3((imp.shake || [0, 0])[0] * 0.002, 0, (imp.shake || [0, 0])[1] * 0.002);   // along the wall from the window end: Bram's back and swing in front, the hammer meets the iron forearm, Vey's face beyond
-    look(V3(-1.15, hit.y - 0.2, 1.55).add(sh), hit.clone().add(V3(0.25, 0.05, -0.2)), 24); }
+    look(V3(-1.0, hit.y - 0.85, 1.5).add(sh), hit.clone().add(V3(0.2, 0.15, -0.25)), 24); }   /* diagonal: Bram's face clear of his own swing */
   forgeOut(t, 3, { nailEmpty: true });
   FX.swoosh(k, { t0: T.strike - 0.09 - at('s002b'), t1: T.strike - at('s002b'), path: s => { BR._c.clear(); CK.pose(BR, lerp(T.strike - 0.09, T.strike, s)); const p = SKY.userData.inner.children[0].getWorldPosition(V3()); BR._c.clear(); return p; }, w: 70 });
   BR._c.clear(); CK.pose(BR, t);
