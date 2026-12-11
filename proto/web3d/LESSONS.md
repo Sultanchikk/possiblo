@@ -73,6 +73,9 @@ Every session adds what it learned here, so the next session starts smarter. New
 - `// comment` pasted into the middle of a one-line statement commented out the rest of the line; the page never became READY and the still render hung 5 min → inside code lines use `/* */`, and run the syntax check (built page) before a render.
 - Cameras guessed from memory failed 3–4 times in a row on the same shot → probe positions first (console.log of rig points in a temp copy), then place the camera from the subject's facing (ap(J.Y, …)).
 - Critics sampled at 0.67 s miss fast beats (the 2-frame hammer hit) and then report them missing → for fast beats check the exact frames yourself before acting on "the beat is missing".
+- After the clothes-keep-colour rule, every material test aimed at a sleeve or the chest (scratch, file, hammer crack) showed cloth, not the material → contact tests and damage marks go on skin: bare hands, face, neck (c05 scratch/file on the back of the hand, crack on the face).
+- Critics repeatedly reported Kirito's yellow hoodie star (engine `o.emblem`) as a stray FX → tell critics in the brief that the chest star is part of his look.
+- A bigger-but-crouching giant never reads as growing → keep a reference (Kirito, a stall) in the same frame and grow past it; scale relative keys again when the end scale changes (rim z / scale).
 - The same issues came back across rounds when a fix was framing-only: two-shots with merging heads, hands hidden behind props, faces turned away → for every story beat check: both faces visible, the contact point in frame, nothing between the lens and the hands.
 ## Chunks c07-c09 (ch-d, 2026-12-11)
 - A giant (Vey, 3 m) in a 3.6 m room blocks every camera placed "in front of the action" → put the camera behind the small character (Bram) and shoot past him at the giant; check each still for a foreground body filling the frame → `scenes/c08.js` s002b/s002d.

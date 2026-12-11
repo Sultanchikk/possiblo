@@ -212,8 +212,8 @@ const KSTIFF = add(KST, { hp: 0.32, hyw: 0.0, lean: 0.06, LH: [0.1, 0.3, 0.86], 
 const KADMIRE = add(KST, { hp: 0.3, lean: 0.08, LH: [0.3, 0.12, 1.12], RH: [0.3, -0.14, 1.1], cL: 0.15, cR: 0.15, prL: -0.9, prR: -0.9, poleL: [-0.4, 0.8, -0.6], poleR: [-0.4, -0.8, -0.6] });
 const KHIT = add(KST, { lean: -0.32, hp: -0.3, twist: 0.12, hz: 0.82, LH: [-0.08, 0.36, 0.95], RH: [-0.1, -0.36, 0.92], cL: 0.2, cR: 0.2, LF: [0.02, 0.14], RF: [-0.14, -0.14] });
 const KCRACK = add(KST, { lean: 0.12, hp: 0.45, twist: 0.05, LH: [0.18, 0.2, 1.0], RH: [0.12, -0.25, 0.86], cL: 0.3, cR: 0.4, prL: -0.6 });   // looks down at the crack
-const KSCRATCH0 = add(KST, { hp: 0.42, lean: 0.12, LH: [0.3, 0.05, 1.05], cL: 0.35, prL: 0.2, poleL: [-0.2, 1, -0.4], RH: [0.32, -0.02, 1.12], cR: 0.85, ixR: 1, prR: 1.2, wfR: 0.4, poleR: [-0.3, -1, -0.3] });
-const KSCRATCH1 = add(KSCRATCH0, { RH: [0.2, 0.18, 1.1] });
+const KSCRATCH0 = add(KST, { hp: 0.42, lean: 0.12, LH: [0.3, 0.05, 1.05], cL: 0.35, prL: 0.2, poleL: [-0.2, 1, -0.4], RH: [0.36, -0.01, 1.12], cR: 0.85, ixR: 1, prR: 1.2, wfR: 0.4, poleR: [-0.3, -1, -0.3] });
+const KSCRATCH1 = add(KSCRATCH0, { RH: [0.3, 0.13, 1.11] });   // the nail drags across the back of the bare diamond hand (skin), not the sleeve
 const KFILE = add(KST, { lean: 0.3, hp: 0.4, twist: -0.12, hz: 0.83, LH: [0.5, 0.06, 0.88], cL: 0.4, prL: 0.25, poleL: [-0.2, 1, -0.2], RH: [0.12, -0.28, 0.84], LF: [0.1, 0.13] });
 const KDROP = add(KST, { hp: 0.25, LH: [0.05, 0.3, 0.95], RH: [0.05, -0.3, 0.95], cL: 0.2, cR: 0.2, idle: 0 });
 const KLIE = P({ hz: 0.13, lean: -1.25, hp: -0.15, hyw: 0.2, twist: 0.05, LF: [0.62, 0.17], RF: [0.55, -0.2], LH: [-0.05, 0.42, 0.72], RH: [0.0, -0.42, 0.72], cL: 0.3, cR: 0.3, idle: 1, poleL: [-0.5, 0.6, -0.4], poleR: [-0.5, -0.6, -0.4] });
@@ -518,7 +518,7 @@ S(19.45, 20.01, 'c05_s011c', { cam: (t, u) => look(V3(3.0, 1.3, 1.95), V3(2.35, 
 S(20.01, 21.95, 'c05_s013', { cam: (t, u) => look(V3(2.95, 0.95, 0.85), V3(2.2, 1.86, 1.35), 24), dof: 1,
   ov: (t, st) => FX.sticker(t, { t0: 20.15, t1: 21.75, big: '10 / 10', cap: 'hardest natural substance', src: 'Encyclopaedia Britannica (Mohs scale)', at: [W * 0.73, H * 0.74], ang: -0.12 }) });
 // s014 insert: his own diamond fingertip draws across the diamond forearm; a thin white scratch follows the nail
-S(21.95, 22.94, 'c05_s014', { cam: (t, u) => { const J = rig('K', storyT(t)); const m = J.elL.clone().lerp(J.wrL, 0.5); look(m.clone().add(V3(0.55, -0.25, 0.3)), m, 32); }, dof: 6, fg: () => K_ALL(), ov: (t, st) => scratchLine(t) });
+S(21.95, 22.94, 'c05_s014', { cam: (t, u) => { const m = KC.o.glL.position.clone(); look(m.clone().add(V3(0.45, -0.2, 0.32)), m, 32); }, dof: 6, fg: () => K_ALL(), ov: (t, st) => scratchLine(t) });
 // s015 Bram close, hammer on the shoulder: "Hard is not tough." The clear figure soft in the foreground
 S(22.94, 25.22, 'c05_s015', { cam: (t, u) => look(V3(2.62, 1.6, 1.42), V3(2.64, 2.66, 1.24), 32), dof: 4, fg: () => C_ALL(bram) });
 // s016 insert: the file rasps across the diamond forearm; sparks; the arm stays perfect
@@ -636,7 +636,7 @@ function chalkWall(t) {   // s029: the ladder up the cellar wall (x = 3.29); und
     const kc = t - (51.95 + i * 0.32); if (kc > 0) { const m = P3((ya + yb) / 2 + 0.06, z - 0.03), fall = 900 * kc * kc, sp = kc * 2.5; g.save(); g.translate(m[0] + 8 * kc * 30 * 0.1, m[1] + fall); g.rotate(sp); g.fillStyle = '#f4f0e6'; g.globalAlpha = clamp(1 - kc / 0.9, 0, 1); g.fillRect(-12, -4, 24, 8); g.restore();
       g.save(); g.globalCompositeOperation = 'source-over'; g.fillStyle = 'rgba(30,22,18,0.9)'; g.fillRect(m[0] - 13, m[1] - 5, 26, 10); g.restore(); } });
 }
-function scratchLine(t) { const J = rig('K', t), u = clamp((t - 22.15) / 0.6, 0, 1); if (u <= 0) return; const up = V3(0, 0, 1), a = J.elL.clone().lerp(J.wrL, 0.82).addScaledVector(up, 0.052), b = J.elL.clone().lerp(J.wrL, 0.2).addScaledVector(up, 0.054);
+function scratchLine(t) { const u = clamp((t - 22.15) / 0.6, 0, 1); if (u <= 0) return; const gl = KC.o.glL, Z = V3(0, 0, 1).applyQuaternion(gl.quaternion), X = V3(1, 0, 0).applyQuaternion(gl.quaternion), Y = V3(0, 1, 0).applyQuaternion(gl.quaternion); const a = gl.position.clone().addScaledVector(Z, 0.04).addScaledVector(Y, 0.04), b = gl.position.clone().addScaledVector(Z, 0.04).addScaledVector(Y, -0.045).addScaledVector(X, 0.02);
   const pts = []; for (let i = 0; i <= 12; i++) { const q = P2D(a.clone().lerp(b, u * i / 12)); pts.push([q[0], q[1]]); } g.save(); g.strokeStyle = '#ffffff'; g.lineWidth = 3; g.globalAlpha = 0.95; g.shadowColor = '#bfe8ff'; g.shadowBlur = 8; g.beginPath(); pts.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.stroke(); g.restore(); }
 function replayTag(t) { if (t < 27.07) { g.save(); g.fillStyle = `rgba(255,255,255,${0.7 * (1 - (t - 27.0) / 0.07)})`; g.fillRect(0, 0, W, H); g.restore(); }
   // slow-motion frame: thin white border and soft desaturation of the edges
@@ -710,7 +710,7 @@ function frameC05(tIn) {
   let bfit = null;
   for (let i = 0; i < 3; i++) { const k = st - tapT[i]; if (k > -0.16 && k < 0.14) bfit = [ITEM[tapI[i]].clone().add(V3(0, 0, 0.06 + 0.09 * Math.min(1, Math.abs(k) / 0.12) ** 2)), hammer.userData.face, 1]; }
   if (st >= 19.5 && st < 20.4) { const Jk = rig('K', Math.min(st, RT - 0.005)); const tgt = Jk.hip.clone().add(ap(Jk.Mc, 0.15, 0.05, 0.33)); bfit = [st <= RT ? tgt : KCHEST.clone().add(V3(0.04, 0.03, 0)), hammer.userData.face, env(st, 19.6, 20.15, 0.1, 0.2)]; }
-  if (heldB === fileP) { const ph = (st - 25.35) / 0.48, s = 0.5 - 0.5 * Math.cos(ph * Math.PI), a = J.elL.clone().lerp(J.wrL, 0.25), b = J.elL.clone().lerp(J.wrL, 0.85); bfit = [a.lerp(b, s).add(V3(0, 0, 0.055)), fileP.userData.tip, env(st, 25.3, 26.95)]; }
+  if (heldB === fileP) { const ph = (st - 25.35) / 0.48, s = 0.5 - 0.5 * Math.cos(ph * Math.PI), a = J.wrL.clone().lerp(KC.o.glL.position, 0.1), b = KC.o.glL.position.clone(); bfit = [a.lerp(b, s).add(V3(0, 0, 0.045)),   /* the file rasps the back of the bare hand */ fileP.userData.tip, env(st, 25.3, 26.95)]; }
   if (heldB === tongs) bfit = [V3(2.22, 2.02, -0.3 + 0.06 * Math.sin(st * 1.3)), tongs.userData.tip, 0.85];
   bram.ht = null; if (bfit && bfit[2] > 0.001) CK.fit(bram, 'R', st, bfit[0], bfit[1], bfit[2]); else { bram.hoffV = null; CK.pose(bram, st); }
   bram.face = bf;
