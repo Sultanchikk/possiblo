@@ -291,7 +291,7 @@ function buildSpace() {
   const stars = new THREE.BufferGeometry(), r = rng(5), n = 2500, pos = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const a = r() * 6.283, b = Math.acos(2 * r() - 1), R2 = 300; pos.set([R2 * Math.sin(b) * Math.cos(a), R2 * Math.sin(b) * Math.sin(a), R2 * Math.cos(b)], i * 3); }
   stars.setAttribute('position', new THREE.BufferAttribute(pos, 3)); scene.add(new THREE.Points(stars, new THREE.PointsMaterial({ color: 0xffffff, size: 1.6, sizeAttenuation: false, fog: false })));
   const crust = t => toon('#8a6a5a', '#2a1a14', { rim: '#fff0d0', rimAmt: 0.9, mid: '#5a4038' });
-  PROP.planetA = M(CK.lumpGeo(6, 6, 6, 11, 0.08, 48, 32), crust(), 0.08); PROP.planetB = M(CK.lumpGeo(4.5, 4.5, 4.5, 12, 0.1, 40, 28), toon('#6a7a8a', '#1a2028', { rim: '#e0f0ff', rimAmt: 0.9 }), 0.06);
+  PROP.planetA = M(CK.lumpGeo(6, 6, 6, 11, 0.08, 48, 32), crust(), 0.08); PROP.planetB = M(CK.lumpGeo(4.5, 4.5, 4.5, 12, 0.025, 40, 28), toon('#6a7a8a', '#1a2028', { rim: '#e0f0ff', rimAmt: 0.9 }), 0.06);
   PROP.core = M(new THREE.SphereGeometry(3.2, 40, 28), toon('#c8ccd4', '#4a5058', { rim: '#ffffff', rimAmt: 1, mid: '#8a9098' }), 0.05);
   PROP.chunks = []; for (let i = 0; i < 18; i++) { const c2 = M(CK.lumpGeo(0.4 + r() * 0.7, 0.35 + r() * 0.5, 0.3 + r() * 0.5, 30 + i, 0.3, 14, 10), i % 3 ? toon('#b8bec8', '#3a4048', { rim: '#ffffff', mid: '#7a828c' }) : crust(), 0.02); c2.userData.v = V3(r() - 0.5, r() - 0.5, r() - 0.5).normalize(); c2.userData.s = 0.5 + r(); PROP.chunks.push(c2); }
   const sun = new THREE.DirectionalLight(hex('#ffffff'), 3.0); sun.position.set(-40, -30, 20); scene.add(sun); const amb = new THREE.DirectionalLight(hex('#6a5aff'), 0.4); amb.position.set(30, 20, -10); scene.add(amb);
@@ -716,10 +716,10 @@ shot(62.3, 64.01, 'forge:fire', (k, d) => {
 // ---- s025 (64.01-67.31) cutaway: two small planets collide in slow motion; the crust peels, the shining iron core splits into chunks that tumble at the lens | one chunk with the same crosshatch; sticker (FACT)
 shot(64.01, 67.31, 'space', (k, d) => {
   const hit = 0.9, u = clamp((k - hit) / 2.4, 0, 1);
-  PROP.planetA.position.set(lerp(-14, -6.2, clamp(k / hit, 0, 1)), 0, 0); PROP.planetB.position.set(lerp(12, 4.6, clamp(k / hit, 0, 1)), 0.5, 0.3);
+  PROP.planetA.position.set(lerp(-14, -6.2, clamp(k / hit, 0, 1)), 0, 0); PROP.planetB.position.set(lerp(12, -1.4, EASE.in(clamp(k / hit, 0, 1))) + (k > hit ? 1.2 * u : 0), 0.5, 0.3);   /* they actually meet: rims overlap at the hit */
   PROP.planetA.visible = k < hit + 0.1; PROP.core.visible = k >= hit; PROP.core.position.set(-6.2 + 2 * u, 0, 0); PROP.core.scale.setScalar(1 - 0.6 * u);
   PROP.chunks.forEach((c2, i) => { c2.visible = k >= hit; c2.position.copy(V3(-4, 0, 0).addScaledVector(c2.userData.v, 3 + 9 * u * c2.userData.s)).add(V3(-14 * u * (i % 3 === 0 ? 1 : 0), 0, 0)); c2.rotation.set(k * c2.userData.s, k * 0.7, k * 0.3 * i); });
-  PROP.planetB.visible = true; PROP.planetB.scale.setScalar(k < hit ? 1 : 1 - 0.3 * u);
+  PROP.planetB.visible = true; PROP.planetB.scale.set(k < hit ? 1 : 1 - 0.55 * u, k < hit ? 1 : 1 + 0.2 * u * (1 - u), k < hit ? 1 : 1 - 0.4 * u);   /* the grey planet crumples too */
   look(V3(-2 - 6 * u, -34 + 14 * u, 6 - 3 * u), V3(-3 - 4 * u, 0, 0), 30);
   over(() => { if (k > hit && k < hit + 0.06) { g.fillStyle = 'rgba(255,240,220,0.8)'; g.fillRect(0, 0, W, H); } const [x, y] = P2(V3(-4, 0, 0)); if (k > hit) softDot(x, y, 500 * (1 - u * 0.6), 'rgba(255,170,80,A)', 0.55 * (1 - u));
     FXC.sticker(k, { t0: 1.4, t1: 3.05, big: '4 BILLION YEARS', cap: 'iron from a broken planet core', src: 'Britannica, iron meteorites', at: [W * 0.7, H * 0.8], ang: -0.08, w: 720 }); });
