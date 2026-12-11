@@ -59,7 +59,7 @@ const vey13 = CK.person('vey13', { home: [V3(2.0, 1.55, 0), Math.PI / 2], keys: 
 const vmom = CK.person('vey_mother', { home: [V3(2.0, 2.25, 0), -Math.PI / 2], keys: [[0, P0()]] });
 const lil = CK.person('lilia14', { home: [LSTALL.clone(), 1.9], keys: [[0, P0()]] });
 const bram = CK.person('bram', { home: [V3(3.75, 1.8, 0), 0], keys: [[0, P0()]] });
-const kid = CK.person('child', { home: [V3(-2.2, -2.45, 0), 1.9], keys: [[0, P0()]] });
+const kid = CK.person('child', { home: [V3(-2.2, -2.45, 0), 1.9], keys: [[0, P0({ hz: 0.7 })]] });
 const kmom = CK.townsfolk(3, { female: true, umbrella: false, home: [V3(-2.55, -3.25, 0), 1.6], keys: [[0, P0()]] });
 const book = CK.notebookProp();
 const balloon = (() => { const G2 = new THREE.Group(); scene.add(G2); const b = M(geo(...ellipGeo(0.16, 0.16, 0.19)), toon('#e8302a', '#6a0a08', { rim: '#ffffff', rimAmt: 1 }), 0.006); scene.remove(b); b.position.z = 0.9; G2.add(b);
@@ -145,13 +145,13 @@ lil.keys = [[0, P0({ LH: [0.22, 0.12, 0.98], RH: [0.26, -0.06, 0.98], LHc: CURL.
 lil.home = t => t < 30 ? [LSTALL.clone(), 1.9] : [V3(-7.6, -6.9, 0), 0.75];
 lil.face = [[[0, 'normal, level, dash'], [2.3, 'normal, raised, o'], [3.3, 'normal, level, dash'], [30, 'normal, sad, dash']], [1.8, 5.5, 41.2, 45.0], [[2.3, 0.6, 0.0]]];
 // the child and her mother (s010), Bram (forge door), Vey at 13 and his mother (flashback)
-kid.keys = [[0, P0()], [19.4, P0({ RH: [0.3, -0.1, 0.95], RHc: CURL.open, lean: 0.2, hp: -0.3, LH: [0.0, 0.2, 0.9], LHc: CURL.grip })], [19.75, P0({ RH: [0.42, -0.06, 1.12], RHc: CURL.open, lean: 0.28, hp: -0.35, LH: [0.0, 0.2, 0.95], LHc: CURL.grip }), 'io'],
-  [19.95, P0({ RH: [0.2, -0.1, 1.2], RHc: CURL.open, lean: -0.2, hp: 0.1, air: 0.7, LH: [0.0, 0.3, 1.1], LHc: CURL.open }), 'out'], [21, P0({ air: 0.7, lean: -0.2 })]];
+kid.keys = [[0, P0({ hz: 0.7 })], [19.4, P0({ hz: 0.7, RH: [0.3, -0.1, 0.95], RHc: CURL.open, lean: 0.2, hp: -0.3, LH: [0.0, 0.2, 0.9], LHc: CURL.grip })], [19.75, P0({ hz: 0.7, RH: [0.42, -0.06, 1.12], RHc: CURL.open, lean: 0.28, hp: -0.35, LH: [0.0, 0.2, 0.95], LHc: CURL.grip }), 'io'],
+  [19.95, P0({ hz: 0.7, RH: [0.2, -0.1, 1.2], RHc: CURL.open, lean: -0.2, hp: 0.1, air: 0.7, LFa: [0.05, 0.1, -0.55], RFa: [0.05, -0.1, -0.55], LH: [0.0, 0.3, 1.1], LHc: CURL.open }), 'out'], [21, P0({ hz: 0.7, air: 0.7, lean: -0.2, LFa: [0.05, 0.1, -0.55], RFa: [0.05, -0.1, -0.55] })]];
 kid.face = [[[0, 'happy, raised, smile'], [19.9, 'wide, raised, o']], [19.5], [[19.4, 0.3, 0.3]]];
 kid.home = t => { const k = EASE.out(clamp((t - 19.9) / 0.35, 0, 1)); return [V3(-2.2 - 0.3 * k, -2.45 - 0.4 * k, 1.3 * k), 1.9]; };
 kmom.keys = [[0, P0()], [19.7, P0({ hp: 0.2 })], [19.9, P0({ lean: 0.5, hp: 0.3, LH: [0.55, 0.15, 0.6], RH: [0.55, -0.15, 0.6], LHc: CURL.grip, RHc: CURL.grip }), 'snap'], [20.2, P0({ lean: -0.1, hp: -0.1, LH: [0.25, 0.15, 1.2], RH: [0.25, -0.15, 1.2] }), 'out'], [21, P0({ lean: -0.1, LH: [0.25, 0.15, 1.2], RH: [0.25, -0.15, 1.2] })]];
 kmom.face = [[[0, 'normal, level, dash'], [19.7, 'wide, raised, o']], [], []];
-const BB = CK.P0({ lean: 0.12, hp: -0.12, hz: 0.77, LH: [0.06, 0.26, 0.44], RH: [0.06, -0.26, 0.44] });
+const BB = CK.P0({ lean: 0.12, hp: -0.12, hz: 0.77, LH: [0.06, 0.26, 0.72], RH: [0.06, -0.26, 0.72] });
 bram.keys = [[0, BB], [52.3, CK.PK(BB, { hp: -0.18 })], [52.75, CK.PK(BB, { hp: -0.18, RH: [0.25, -0.45, 1.0], RHc: CURL.grip, twist: -0.3 }), 'io'], [53.05, CK.PK(BB, { hp: -0.1, RH: [0.35, 0.1, 1.0], RHc: CURL.grip, twist: 0.3 }), 'snap'], [60, CK.PK(BB, { RH: [0.35, 0.1, 1.0] })]];
 bram.face = [[[0, 'normal, frown, dash'], [52.85, 'normal, frown, o'], [53.0, 'normal, frown, dash']], [50.6, 53.6], [[49.5, 0.3, 0.3]]];
 vey13.keys = [[0, P0({ hz: 0.52, lean: 0.1, LF: [0.38, 0.12], RF: [0.36, -0.12], RH: [0.42, -0.1, 0.98], RHc: CURL.open, RHr: 0.5, LH: [0.3, 0.2, 0.95], hp: 0.1 })],
@@ -401,6 +401,6 @@ const CUES = [];
   a(FX.cues('touch_count', { t0: 27.4, pace: 'snap', mode: 'spin' })); a([[27.6, 'rock_grinding'], [27.8, 'water_spray'], [29.49, 'hum_drop'], [30.0, 'tick'], [30.25, 'tick'], [30.45, 'stone_set'], [30.7, 'tick_fast'], [31.0, 'rock_grinding'], [32.5, 'pipe_burst'], [33.0, 'water_gush'], [34.0, 'fountain_gurgle'], [35.0, 'wind_empty_square'], [36.5, 'distant_dog']]);
   a(FX.cues('odometer', { t0: 37.3, value: 3, dur: 0.8 })); a([[38.9, 'footsteps_wet'], [39.0, 'fountain_gurgle'], [40.3, 'stone_grinding_soft'], [43.3, 'water_drip'], [44.5, 'heartbeat_soft'], [48.53, 'room_tone'], [49.43, 'chimney_crackle'], [49.6, 'wind'], [52.2, 'stone_creak'], [53.05, 'door_slam'], [53.3, 'sparks_burst'], [54.05, 'distant_rumble'], [54.2, 'stone_footsteps_far'], [54.8, 'dog_bark_far'], [55.44, 'wind_high'], [55.8, 'stones_clatter'], [56.94, 'river_flow'], [57.0, 'street_lamp_buzz']]);
   CUES.sort((x, y) => x[0] - y[0]); }
-CK.qa([[vey, 0, 49.4], [lil, 0, 59], [kid, 0, 21], [vey13, 13, 19.3], [vmom, 13, 19.3]], 0, 0);
+CK.qa([[vey, 0, 10.94], [vey, 10.96, 49.42], [lil, 0, 29.99], [lil, 30.01, 59], [kid, 0, 21], [vey13, 13, 19.3], [vmom, 13, 19.3]], 0, 0);
 frameC06(0);
 window.renderFrame = frameC06; window.DUR = DUR; window.CUES = CUES; window.READY = true;
