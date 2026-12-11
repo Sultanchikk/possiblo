@@ -343,12 +343,12 @@ SHOT.s026 = (t, tl) => { kUse('s026'); const J = kJ(t), w = J.wrR.clone().lerp(J
 // ---- s027-s028: cold raindrops skitter off the hot arm; tilt from his face down to the arm
 SHOT.s027 = (t, tl) => { kUse('s027'); const J = kJ(t), w = J.wrR.clone().lerp(J.elR, 0.4); HEATUR.uO.value.copy(J.shR); HEATUR.uR.value = 1; HEATUR.uK.value = 0.65;
   for (let i = 0; i < 6; i++) EMIT.push({ at: () => w.clone().add(V3(0, 0, 0.06)), t0: 56.28 + i * 0.18, t1: 56.36 + i * 0.18, n: 3, life: 0.5, rise: 0.15, spread: 0.08, size: 0.035, grow: 2, op: 0.8, col: '#ffffff', seed: 200 + i, drift: V3(0.2 * (i % 2 ? 1 : -1), 0.1, 0) });
-  return { cam: [w.clone().add(V3(0.22, -0.16, 0.12)), w, 40], heatR: 1 }; };
+  const f = facing(J); return { cam: [w.clone().addScaledVector(f, 0.3).add(V3(0, 0, 0.14)), w, 40], heatR: 1 }; };
 SHOT.s028 = (t, tl) => { kUse('s028'); const J = kJ(t), f = facing(J), u = EASE.io(tl / 1.27), tg = J.hc.clone().lerp(J.wrR.clone().lerp(J.elR, 0.4), u); HEATUR.uO.value.copy(J.shR); HEATUR.uR.value = 1; HEATUR.uK.value = 0.6;
   return { cam: [J.hc.clone().addScaledVector(f, 1.25).add(V3(0, 0, -0.1 - 0.3 * u)), tg, 36], heatR: 1 }; };
 // ---- s029a-c: the crack runs up the right forearm; he looks at it; the giant cools to stone
 SHOT.s029a = (t, tl) => { kUse('s029a'); const J = kJ(t), w = J.wrR.clone().lerp(J.elR, 0.45); HEATUR.uO.value.copy(J.shR); HEATUR.uR.value = 1; HEATUR.uK.value = 0.55;
-  return { cam: [w.clone().add(V3(0.3, -0.32, 0.18)), w, 36], heatR: 1, crackR: EASE.out(clamp((t - 58.82) / 0.12, 0, 1)), post: [t2 => FX.impactFrame(t2, { t0: 58.84, at: FX.project(KC.o.glR.position), shake: 6 })] }; };
+  const f = facing(J), rt = V3(f.y, -f.x, 0); return { cam: [w.clone().addScaledVector(f, 0.38).addScaledVector(rt, 0.12).add(V3(0, 0, 0.16)), w, 36], heatR: 1, crackR: EASE.out(clamp((t - 58.82) / 0.12, 0, 1)), post: [t2 => FX.impactFrame(t2, { t0: 58.84, at: FX.project(KC.o.glR.position), shake: 6 })] }; };
 SHOT.s029b = (t, tl) => { kUse('s029b'); const J = kJ(t), f = facing(J), tg = J.hc.clone().add(V3(0, 0, -0.05)); HEATUR.uO.value.copy(J.shR); HEATUR.uR.value = 1; HEATUR.uK.value = 0.5;
   steamUp(() => kJ(t).hc.clone().add(V3(0, 0, 0.2)), 59.67, 60.57, { n: 8, size: 0.08, spread: 0.12, rise: 0.4, op: 0.35 });
   return { cam: [tg.clone().addScaledVector(f, 0.95).add(V3(0, 0, -0.15)), tg, 42], heatR: 1, crackR: 1, render: t2 => FX.split([...KPARTS, HAMMER, ...Object.values(MARKS), CRACKR, ...HEATSR.map(h => h[1])], () => FX.bokehBG(t2, { blur: 20, dark: 0.7 })) }; };
@@ -373,7 +373,7 @@ SHOT.s033 = (t, tl) => { kUse('s033'); useGiant('river'); GIANT.face = [[[0, 'no
 SHOT.s034a = (t, tl) => { kUse('s034a'); useGiant('river'); LIL_ON = true; LIL.home = [LILB, Math.PI]; LIL.keys = [[0, LILPOSE2]]; LIL.face = [[[0, 'normal, sad, dash']], [], []]; BCROWD_ON = true;
   const J = kJ(t), c = J.hip.clone().lerp(gHead(t), 0.5), u = EASE.io(tl / 1.7); return { cam: [c.clone().add(V3(4, -16 - 3 * u, 30 + 6 * u)), c.clone().add(V3(4, 14, 0)), 30], crackR: 1, giantXF: giantLie }; };
 SHOT.s034b = (t, tl) => { kUse('s034b'); useGiant('river'); GIANT.face = [[[0, 'normal, sad, dash']], [71.0], [[70.4, 0.0, 0.7]]]; const hd = gHead(t), J = kJ(t), d = J.hc.clone().sub(hd).normalize();
-  return { k: false, cam: [hd.clone().addScaledVector(d, 4.2).add(V3(0, 0, 0.9)), hd.clone().add(V3(0, 0, 0.7)), 32], giantXF: giantLie }; };
+  return { k: false, cam: [J.hc.clone().lerp(hd, 0.25).add(V3(0, 0, 0.4)), hd.clone().add(V3(0, 0, 0.5)), 34], giantXF: giantLie }; };
 SHOT.s034c = (t, tl) => { kUse('s034c'); useGiant('river'); const J = kJ(t), f = facing(J), right = V3(f.y, -f.x, 0), fist = KC.o.glR.position.clone(); HEATUR.uO.value.copy(J.shR); HEATUR.uR.value = 1; HEATUR.uK.value = 0.25;
   steamUp(() => KC.o.glR.position.clone().lerp(rig('K', t).elR, 0.5), 71.8, 73.42, { n: 10, size: 0.07, spread: 0.05, rise: 0.4, op: 0.4 });
   return { cam: [fist.clone().addScaledVector(f, 0.75).addScaledVector(right, -0.25).add(V3(0, 0, 0.1)), fist, 36], heatR: 1, crackR: 1, giantXF: giantLie }; };
