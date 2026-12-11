@@ -320,7 +320,7 @@ function renderFrame(t0) {
   if (kOn) { const J = rig('K', story(t)); poseChar(KC, t); placeMarks(t); placeHammer(t); applyMaterial(t, J);
     const tf = TOFF(t); if (tf > 0) toffeeArm(J, tf); else TOFFEE.visible = false; KC.o.faL.visible = KC.o.cuffL.visible = !(tf > 0);
     HEATU.uA.value = res.heat || 0; placeHeat((res.heat || 0) > 0); HEATUR.uA.value = res.heatR || 0; placeHeatR((res.heatR || 0) > 0); cracksFx((res.crack || 0) > 0, res.crack || 0, J);
-    if (res.dia) { DIA.visible = true; DIA.position.copy(res.dia()); DIA.rotation.set(t * 3, 0.4, 0.2); } }
+    if (res.dia) { DIA.visible = true; DIA.position.copy(res.dia()); DIA.rotation.set(t * 3, 0.4, 0.2); const k = res.diaK || 1; DIA.scale.set(k, k, 0.75 * k); } }
   else { placeHeat(false); placeHeatR(false); cracksFx(false, 0, null); }
   if (res.hammer === false) HAMMER.visible = false;
   setVis(LIL, LIL_ON); if (LIL_ON) CK.pose(LIL, t);

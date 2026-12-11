@@ -291,14 +291,14 @@ KDEF.s012c = { home: [KROLL, KDYAW + 0.6], ground: true, pose: tl => keyed0([[0,
   [0.49, add(KNEEL, { LH: [0.34, 0.12, 1.14], cL: 0.8, prL: -1.2, wfL: 0, hp: 0.32, lean: 0.18 })], [0.56, add(KNEEL, { LH: [0.36, 0.14, 1.2], cL: 0.95, prL: -1.0, wfL: 0, hp: 0.25, lean: 0.14 }), 'snap']], tl) };
 SHOT.s012c = (t, tl) => { kUse('s012c'); TOFF = t2 => t2 < 24.93 ? 0.6 : 0.6 * (1 - ss((t2 - 24.93) / 0.07)); const J = kJ(t);
   HEATU.uO.value.copy(J.shL); HEATU.uR.value = 2; HEATU.uK.value = t < 24.94 ? 0.6 : 0.6 * (1 - ss((t - 24.94) / 0.12));
-  const pal = () => { const o = KC.o.glL; return o.position.clone().addScaledVector(V3(0, 0, -1).applyQuaternion(o.quaternion), 0.035).addScaledVector(V3(1, 0, 0).applyQuaternion(o.quaternion), 0.02); };
+  const pal = () => { const o = KC.o.glL; return o.position.clone().addScaledVector(V3(0, 0, -1).applyQuaternion(o.quaternion), 0.035).addScaledVector(V3(1, 0, 0).applyQuaternion(o.quaternion), 0.02).add(V3(0, 0, 0.05)); };   /* the stone sits on top of the fingers, in view */
   const f = facing(J), left = V3(-f.y, f.x, 0); const tg = J.wrL.clone().lerp(J.hc, 0.2);
-  return { cam: [tg.clone().addScaledVector(f, 0.85).addScaledVector(left, 0.55).add(V3(0, 0, 0.05)), tg, 36], toffee: 1, heat: t < 25.1 ? 1 : 0, dia: pal,
+  return { cam: [tg.clone().addScaledVector(f, 0.85).addScaledVector(left, 0.55).add(V3(0, 0, 0.05)), tg, 36], toffee: 1, heat: t < 25.1 ? 1 : 0, dia: pal, diaK: 2.0,
     post: [t2 => { FX.touchCount(t2, Object.assign({ at: pal() }, TC2)); burst(t2, pal(), 24.94); }] }; };
 // ---------------------------------------------------------------- s013-s014: he rises, a clear blazing figure; snap zoom on the faceted face
 KDEF.s013 = { home: [KROLL, KDYAW + 0.6], ground: true, pose: tl => keyed0([[0, add(KNEEL, { LH: [0.3, 0.2, 1.1], cL: 0.95 })], [0.2, add(KNEEL, { LH: [0.3, 0.2, 1.1], cL: 0.95 })], [0.75, KA({ hz: 0.82, lean: 0.06, LF: [0.12, 0.15], RF: [-0.12, -0.14], LH: [0.12, 0.3, 0.9], cL: 1, cR: 1, hp: -0.04 }), 'io']], tl) };
 SHOT.s013 = (t, tl) => { kUse('s013'); const J = kJ(t); flecks(t, J.hip, 4.5, 1); const u = EASE.io(tl / 0.89), f = facing(J), right = V3(f.y, -f.x, 0);
-  const base = KROLL.clone(); return { cam: [base.clone().addScaledVector(f, 3.4 - 0.4 * u).addScaledVector(right, 1.3).add(V3(0, 0, 0.3 + 2.4 * u)), base.clone().add(V3(0, 0, 0.9)), 24] }; };
+  const base = KROLL.clone(); return { cam: [base.clone().addScaledVector(f, 3.4 - 0.4 * u).addScaledVector(right, 1.3).add(V3(0, 0, 0.3 + 1.3 * u)), base.clone().add(V3(0, 0, 0.9)), 24], noClear: true }; };   /* the crane stays under the awning line: at 2.7 m it hid him */
 KDEF.s014 = { home: [KROLL, KDYAW + 0.6], ground: true, pose: tl => KA({ hz: 0.82, lean: 0.06, LF: [0.12, 0.15], RF: [-0.12, -0.14], LH: [0.12, 0.3, 0.9], cL: 1, cR: 1, hp: -0.06 }) };
 SHOT.s014 = (t, tl) => { kUse('s014'); const J = kJ(t); flecks(t, J.hip, 4.5, 1); const f = facing(J), z = EASE.snap(clamp(tl / 0.1, 0, 1));
   return { cam: [J.hc.clone().addScaledVector(f, 2.6 - 1.85 * z).add(V3(0, 0, -0.04)), J.hc.clone(), 30 + 22 * z],
