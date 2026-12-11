@@ -87,7 +87,7 @@ function kMaterial(t) {
   else KM = { name: 'meteor', prev: 'tungsten', r: t < 39.9 ? 2.1 * EASE.io(clamp((t - 39.15) / 0.5, 0, 1)) : 9, seam: t < 39.7 ? 1 : 0, org: 'palmL' };
 }
 FRAME.set = (sh, t) => [SETOF(sh), SETOF(sh) === 'river' && t > 56.3 ? 'cooling' : undefined];
-FRAME.pre = (t, sh) => { GT = t; kMaterial(t); marksAfter = true; ROD.visible = false; LAVAPOOL.visible = false; PORCH.visible = curSet === 'town'; CRACKR.visible = false; setVis(BRAM, false);
+FRAME.pre = (t, sh) => { GT = t; kMaterial(t); marksAfter = true; ROD.visible = false; LAVAPOOL.visible = false; PORCH.visible = curSet === 'town'; CRACKR.visible = false; setVis(BRAM, false); BIN.visible = false; if (BIN_SET) for (const o of BIN_SET) o.visible = true;
   for (const c of BCROWD) { setVis(c, false); if (c.phone) c.phone.visible = false; } HAMMER_IN_HAND = t > 36.1 && t < 40.15; setSleevesUp(KC, t >= 55.0); /* sleeves rolled up from the crack on: the forearm crack sits on bare skin */ };
 let BCROWD_ON = false, RES = {};
 FRAME.crowd = t => { for (const c of BCROWD) { setVis(c, BCROWD_ON); if (BCROWD_ON) { CK.pose(c, t); if (c.phone) { c.phone.visible = true; const f = c.hands.R.frame; c.phone.position.copy(f.Wr).addScaledVector(f.d, 0.08); c.phone.quaternion.setFromRotationMatrix(CK.rigC(c, t).Mc); } } } };
@@ -366,10 +366,22 @@ SHOT.s030 = (t, tl) => { BRAM.home = [V3(-0.3, 4.3, 0), 0]; BRAM.keys = [[0, P0(
 // ---- s031: the cracked fist trembling in the foreground, his face behind it
 SHOT.s031 = (t, tl) => { kUse('s031'); const J = kJ(t), f = facing(J), right = V3(f.y, -f.x, 0), fist = KC.o.glR.position.clone(); HEATUR.uO.value.copy(J.shR); HEATUR.uR.value = 1; HEATUR.uK.value = 0.35;
   return { cam: [fist.clone().addScaledVector(f, 0.95 - 0.08 * tl).addScaledVector(right, -0.3).add(V3(0, 0, -0.1)), J.hc.clone().lerp(fist, 0.55), 38], heatR: 1, crackR: 1 }; };
+// the school bin, dented over the years (each dent a temper he swallowed); the set's plain bin hides while this one is on
+const BIN_P = V3(1.0, 16.5, 0), BIN_DENTS = [[0.45, 0.32, 0.06, 0.045], [-0.5, 0.4, 0.055, 0.04], [0.9, 0.14, 0.06, 0.04], [-1.0, 0.2, 0.055, 0.035], [2.4, 0.36, 0.06, 0.04], [2.85, 0.15, 0.06, 0.0]];
+const BIN = M(new THREE.CylinderGeometry(0.2, 0.17, 0.56, 40, 16, true), toon('#b8bec6', '#40454d', { rim: '#ffffff', rimAmt: 0.8, mid: '#7a8088' }), 0.006); BIN.visible = false; BIN.rotation.order = 'ZXY'; BIN.material.side = THREE.DoubleSide;
+BIN.add(M(new THREE.TorusGeometry(0.2, 0.013, 8, 40), toon('#d0d4da', '#50555c', { rim: '#ffffff', rimAmt: 0.8 }), 0.004)); BIN.children[BIN.children.length - 1].position.y = 0.28; BIN.children[BIN.children.length - 1].rotation.x = Math.PI / 2;
+BIN.geometry.userData.p0 = BIN.geometry.attributes.position.array.slice();
+let BIN_SET = null;
+function binDent(k) { const g = BIN.geometry, p0 = g.userData.p0, P = g.attributes.position.array; BIN_DENTS[5][3] = 0.07 * k;
+  for (let i = 0; i < P.length; i += 3) { const x = p0[i], y = p0[i + 1], z = p0[i + 2], a = Math.atan2(x, z), h = y + 0.28, r = Math.hypot(x, z); let d = 0;
+    for (const [da, dh, rad, dep] of BIN_DENTS) { let aa = a - da; aa = Math.atan2(Math.sin(aa), Math.cos(aa)); const dd = (aa * 0.19) ** 2 + (h - dh) ** 2; d += dep * Math.exp(-dd / (rad * rad)); }
+    const s = Math.max(0.3, (r - d) / r); P[i] = x * s; P[i + 2] = z * s; } g.attributes.position.needsUpdate = true; g.computeVertexNormals(); }
 // ---- s032: memory flash: the dented school bin, one more dent pops in
 SHOT.s032 = (t, tl) => { const b = V3(1.0, 16.5, 0.35); const kick = t > 66.3 ? Math.exp(-(t - 66.3) * 14) : 0;
+  if (BIN_SET === null) { BIN_SET = []; scene.traverse(o => { if (o.isMesh && o !== BIN && o.parent !== BIN && o.geometry) { const w = new THREE.Vector3(); o.getWorldPosition(w); if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); if (o.geometry.boundingSphere.radius < 0.6 && Math.hypot(w.x - BIN_P.x, w.y - BIN_P.y) < 0.52 && w.z < 1.0) BIN_SET.push(o); } }); }
+  for (const o of BIN_SET) o.visible = false; BIN.visible = true; BIN.position.set(BIN_P.x, BIN_P.y, 0.28); BIN.rotation.set(Math.PI / 2, 0, Math.PI - 0.35); binDent(t > 66.3 ? EASE.out(clamp((t - 66.3) / 0.06, 0, 1)) : 0);
   return { k: false, cam: [b.clone().add(V3(-1.3 + 0.02 * Math.sin(t * 90) * kick, -0.9, 0.3)), b.clone().add(V3(0, 0, -0.05)), 34], shake: kick * 0.02,
-    over: [t2 => { flashLook(t2, 65.83, 0.55); const k = t2 - 66.3; if (k > 0 && k < 0.4) { const [x, y] = FX.project(b.clone().add(V3(-0.2, 0, 0.05))); g.save(); g.strokeStyle = '#ffffff'; g.lineWidth = 4; g.globalAlpha = 1 - k / 0.4;
+    over: [t2 => { flashLook(t2, 65.83, 0.55); const k = t2 - 66.3; if (k > 0 && k < 0.4) { BIN.updateMatrixWorld(true); const [x, y] = FX.project(BIN.localToWorld(V3(Math.sin(2.85) * 0.19, 0.15 - 0.28, Math.cos(2.85) * 0.19)));   /* the pop sits on the new dent */ g.save(); g.strokeStyle = '#ffffff'; g.lineWidth = 4; g.globalAlpha = 1 - k / 0.4;
       for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283; g.beginPath(); g.moveTo(x + Math.cos(a) * 20, y + Math.sin(a) * 20); g.lineTo(x + Math.cos(a) * (40 + 120 * k), y + Math.sin(a) * (40 + 120 * k)); g.stroke(); } g.restore(); } }] }; };
 // ---- s033-s034: the fist over a beaten giant; top-down with the bridge and tiny Lilia; his eyes; the fist hesitates
 const LILPOSE2 = PK(LILPOSE, { hp: 0.2, LH: [0.3, 0.2, 1.05] });
