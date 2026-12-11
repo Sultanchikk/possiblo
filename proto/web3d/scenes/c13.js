@@ -181,16 +181,16 @@ const KIDS = [];
 // Vey at the bellows (human, bare hands, the concrete patch on his collarbone): pumps too hard, ash in his face, a child brings him a broken toy horse
 const BEL = FORGE_LIVE.bellows, BTOP = BEL.children[0], BBAG = BEL.children[2];
 const pump = t => { const k = t < 14.25 ? (t - 13.77) * 2.4 : t < 15.9 ? 1.15 + (t - 14.25) * 0.6 : 2.15 + (t - 15.9) * 0.9; return 0.5 - 0.5 * Math.cos(k * Math.PI * 2); };   // 0 up .. 1 pressed
-const BEL_END = () => { BEL.updateMatrixWorld(); return BEL.localToWorld(V3(1.0, 0, BTOP.position.z + 0.09)); };   /* round 1 (ch-c): the grip rides the moving top board (it was fixed in space, so his hands hovered over the board) */
+const BEL_END = (tt = curT) => { BEL.updateMatrixWorld(); return BEL.localToWorld(V3(1.0, 0, 0.16 - 0.1 * pump(tt) + 0.09)); };   /* from pump(t), not BTOP.position (set after the pose: one frame stale) */   /* round 1 (ch-c): the grip rides the moving top board (it was fixed in space, so his hands hovered over the board) */
 { const hm = BTOP.material; const hb = M(new THREE.CylinderGeometry(0.022, 0.022, 0.42, 10), hm, 0.004); scene.remove(hb); hb.position.set(1.0, 0.025, 0.09); BTOP.add(hb); }   // a cross handle at the end of the top board
 let PALMR = -1.4;   // his palm turns up under the toy
 const VH = CK.person('vey_human', { id: 'F', home: [VP, Math.PI + 0.12] });
 VH.keys = t => { const p = pump(t), puff = env(t, 14.3, 14.95, 0.1), turn = ss((t - 15.25) / 0.4);
-  return P0({ yaw: 2.25 * turn, hz: 0.78 - 0.05 * p - 0.1 * turn, lean: 0.32 + 0.12 * p - 0.25 * puff + 0.08 * turn, hp: 0.3 - 0.3 * puff + 0.25 * turn, hyw: 0.2 * turn - 0.2 * puff, twist: 0.1 * turn,   /* he turns his whole body to the child */ LHc: CURL.grip, RHc: t > 16.5 ? CURL.cup : CURL.grip, RHr: PALMR * ss((t - 16.2) / 0.4),
+  return P0({ yaw: 2.25 * turn, hz: 0.78 - 0.09 * p - 0.1 * turn, lean: 0.36 + 0.14 * p - 0.06 * puff + 0.08 * turn, hp: 0.34 - 0.08 * puff + 0.25 * turn, hyw: 0.2 * turn - 0.25 * puff,   /* round 2 (ch-c): the ash puff turns his head away instead of pulling the body back, so both hands stay on the bellows handle */ twist: 0.1 * turn,   /* he turns his whole body to the child */ LHc: CURL.grip, RHc: t > 16.5 ? CURL.cup : CURL.grip, RHr: PALMR * ss((t - 16.2) / 0.4),
     LH: [lerp(0.42, 0.12, turn), lerp(0.14, 0.24, turn), lerp(0.95, 0.72, turn)], RH: [0.42, -0.14, 0.95], poleL: [-0.3, 0.8, -1], poleR: [-0.3, -0.8, -1], LF: [0.08, 0.12], RF: [-0.1, -0.12] }); };
 VH.face = [[[0, 'normal, level, dash'], [14.32, 'closed, frown, grim', 0.06], [14.95, 'normal, raised, dash', 0.2], [15.3, 'normal, raised, smile', 0.3], [16.8, 'normal, sad, smile', 0.3]], [13.9, 15.05, 15.2, 18.5, 22.4], [[13.8, 0.2, -0.5], [15.0, 0.6, -0.3], [15.4, 0.5, -0.6]]];
-CK.hold(VH, 'L', t => [BEL_END().add(V3(0.02, 0.06, 0.03)), 1 - ss((t - 15.25) / 0.4)]);   // lets go of the bellows as he turns
-CK.hold(VH, 'R', t => { const tk = ss((t - 15.45) / 0.45); return [lerpV(BEL_END().add(V3(0.02, -0.08, 0.03)), CF_TOY(Math.min(t, 16.95)).add(V3(0.02, 0, -0.03)).add(V3(0, 0, 0.12 * ss((t - 16.95) / 0.4))), tk), 1]; });   // after the hand-over he keeps the toy (lifts it a little)
+CK.hold(VH, 'L', t => [BEL_END(t).add(V3(0.02, 0.06, 0.03)), 1 - ss((t - 15.25) / 0.4)]);   // lets go of the bellows as he turns
+CK.hold(VH, 'R', t => { const tk = ss((t - 15.45) / 0.45); return [lerpV(BEL_END(t).add(V3(0.02, -0.08, 0.03)), CF_TOY(Math.min(t, 16.95)).add(V3(0.02, 0, -0.03)).add(V3(0, 0, 0.12 * ss((t - 16.95) / 0.4))), tk), 1]; });   // after the hand-over he keeps the toy (lifts it a little)
 // the forge child: walks in from the middle of the room with the horse held up in both hands
 const CF = CK.person('child', { id: 'F' });
 const CF_HOME = V3(-1.55, 3.05, 0), CF_TO = V3(-2.62, 3.72, 0), CF_YAW = Math.atan2(CF_TO.y - CF_HOME.y, CF_TO.x - CF_HOME.x), CF_D = CF_TO.distanceTo(CF_HOME) / 0.6;
