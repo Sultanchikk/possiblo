@@ -476,7 +476,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     cuff: () => mt('rollB', () => toonT('#d8c8aa', '#7a6648', { map: TX.plaid, ts: 6, rim: '#ffcf9a' })), cuffAt: 0.19,
     faceFg(F, G2, t, ch) { // white heavy brows over the standard ones, a grey stubble line on the chin
       for (const s of [-1, 1]) { const cx = s * 0.074, y = G2.by + 0.006; F.stroke(quad([cx - s * 0.05, y + G2.bin], [cx, y + 0.012 + G2.arch], [cx + s * 0.05, y + G2.bout - 0.004]), 0.03, 0.014, 0, 0.0062); }
-      F.stroke(quad([-0.075, -0.135], [0, -0.155], [0.075, -0.135]), 0.012, 0.012, 9, 0.0048);
+      /* chin stubble line removed (critic: under the mouth it read as a second, wide grin) */
       // deep lines: crow's feet and the nasolabial fold
       for (const s of [-1, 1]) { F.stroke([[s * 0.118, 0.02], [s * 0.135, 0.008]], 0.004, 0.003, 8, 0.0046); F.stroke([[s * 0.118, 0.032], [s * 0.138, 0.034]], 0.004, 0.003, 8, 0.0046); F.stroke(quad([s * 0.06, -0.04], [s * 0.085, -0.07], [s * 0.08, -0.1]), 0.005, 0.003, 8, 0.0046); } },
     build(ch, k) {
