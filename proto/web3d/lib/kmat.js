@@ -110,3 +110,4 @@ function faceMaterial(ch, u, name) {
 }
 
 function handTip(ch) { const f = ch.o.f0bR; return f.position.clone().add(V3(0, 0, 1).applyQuaternion(f.quaternion).multiplyScalar(0.04)); }   // tip of the right index finger
+
