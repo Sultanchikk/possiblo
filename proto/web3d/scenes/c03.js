@@ -807,12 +807,12 @@ shot(50.38, 52.1, 'garage', (k, d) => {
 });
 shot(52.1, 54.3, 'garage', (k, d) => {
   BOOK2.visible = true; BOOK2.position.set(-0.2, 5.42, BENCH_Z + 0.006); BOOK2.rotation.set(0, 0, 0.0); BOOK2.updateMatrixWorld(true);
-  const n147 = BOOK2.localToWorld(V3(0.078 - 0.075 + (14 + 250 + 30) / 512 * 0.15, 0.1025 - (26 + 14 * 15.4) / 700 * 0.205, 0.004));
+  const n147 = BOOK2.localToWorld(V3(0.078 - 0.075 + (14 + 250 + 30) / 512 * 0.15 - 0.0065, 0.1025 - (26 + 14 * 15.4) / 700 * 0.205 - 0.003, 0.004));   /* measured on the frame: the '147.' entry */
   const u = EASE.io(clamp(k / 1.2, 0, 1)); look(V3(-0.2, 5.1, 1.32), V3(-0.2, lerp(5.52, 5.4, u), BENCH_Z), 30);
   const circ = clamp((k - 1.25) / 0.6, 0, 1); const tip = n147.clone().add(V3(0.028 * Math.cos(circ * 6.6), 0.012 * Math.sin(circ * 6.6), 0.003));
-  L(k, [V3(-0.5, 4.95, 0), Math.PI / 2 - 0.15], [[0, P0({ lean: 0.3, hp: 0.4, hz: 0.76, RHc: CURL.pinch, LH: [0.3, 0.25, 0.97], LHc: CURL.open, LHr: 1.5 })]], [[[0, 'normal, level, dash']], [], []], { ht: { R: () => [tip.clone().add(V3(0.02, -0.12, 0.1)), k > 1.0 ? 1 : 0] } });
+  L(k, [V3(0.32, 5.62, 0), Math.PI + 0.25], [[0, P0({ lean: 0.3, hp: 0.4, hz: 0.76, RHc: CURL.pinch, LH: [0.3, 0.25, 0.97], LHc: CURL.open, LHr: 1.5 })]], [[[0, 'normal, level, dash']], [], []], { ht: { R: () => [tip.clone().add(V3(0.11, 0.03, 0.09)), k > 1.0 ? 1 : 0] } });   /* she stands at the right of the bench: her arm comes in from the right edge, the list stays clear */
   if (k > 1.0) { PENCIL.visible = true; const f = LIL.hands.R.palm.position.clone(), pd = f.clone().sub(tip).normalize(); PENCIL.position.copy(tip.clone().addScaledVector(pd, 0.07)); PENCIL.quaternion.setFromUnitVectors(V3(1, 0, 0), pd.clone().multiplyScalar(-1)); }
-  over(() => { const [x, y] = P2(n147); if (circ > 0) { g.save(); g.strokeStyle = 'rgba(160,40,180,0.9)'; g.lineWidth = 5; g.beginPath(); g.ellipse(x + 10, y - 4, 92, 30, -0.05, 0, circ * 6.6); g.stroke(); g.restore(); }
+  over(() => { const [x, y] = P2(n147); if (circ > 0) { g.save(); g.strokeStyle = 'rgba(160,40,180,0.9)'; g.lineWidth = 5; g.beginPath(); g.ellipse(x + 4, y - 2, 56, 22, -0.05, 0, circ * 6.6); g.stroke(); g.restore(); }
     FXC.odometer(k, { t0: 0.25, value: 147, at: [x + 150, y - 140], anchor: [x + 60, y - 10], size: 120, dur: 1.2, hold: 1.0 }); });
 });
 // orbit: Kirito stands under the swinging bulb, sleeves pushed up, gloves off; a small ring pings on each mark in turn
