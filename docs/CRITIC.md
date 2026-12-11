@@ -10,6 +10,7 @@ The motion QA (`proto/boxing/qa_box.mjs`) catches what can be measured. The user
 
 ## When a chunk is at reference
 A chunk is at reference when a fresh critic finds no BLOCKER and the motion QA is clean. MINOR items are fixed if cheap and never hold a chunk back (each fresh critic always finds a few new ones, so a "zero items" bar never converges).
+A BLOCKER counts toward the verdict only if it repeats across two fresh critic rounds, or is a clear story or contact failure (a beat missing, a hand that does not touch, a body through a body). A one-off new blocker that the next critic does not repeat is logged as MINOR (night 2026-12-11: every fresh critic added new blockers, and the lists did not converge).
 
 ## Prompt (copy as is, fill the two placeholders)
 ```
