@@ -401,7 +401,7 @@ shot(36.79, 40.35, 's018', (k, t) => {
   setLook('town'); show('town', 'giant');
   const J = poseG(16.5 + k * 0.35, gHome(16.5, 58, -1)); giantDrips(t, J);
   const f = ap(J.Mh, 1, 0, 0), u = EASE.io(clamp(k / 3.56, 0, 1));
-  look(J.hc.clone().addScaledVector(f, lerp(30, 24, u)).add(V3(0, 0, -15)), J.hc.clone().add(ap(J.Mh, 0, 0, 0.55)), lerp(85, 95, u));
+  look(J.hc.clone().addScaledVector(f, lerp(30, 24, u)).add(V3(0, 0, -5)), J.hc.clone().add(ap(J.Mh, 0, 0, 0.75)), lerp(85, 100, u));   /* nearer his eye line: the eyes read, not the chin */
   TOWN.live(t); out3d(); steamAt(t, J.hc.clone().add(ap(J.Mh, 2.2, 0, 2.4)), 22, 3.2, 4.5, 0.26, 18); TOWN.rain2d(Math.floor(t * 30)); TOWN.grade(21); rainFG(t, 40, 0.25);
 });
 // ---- c01_s019 (40.35-43.96) over the shoulder from behind his right side: the gloved right hand opens and closes at his hip; the giant fills the frame ahead
