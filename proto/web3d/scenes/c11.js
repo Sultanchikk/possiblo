@@ -99,7 +99,7 @@ FRAME.post3d = (t, res) => { const J = rig('K', story(t));
 // ================================================================ giant
 const gBase = PK(gStand0(), {});
 function gStand0() { return P0({ hz: 0.66, lean: 0.16, hp: 0.14, LH: [0.1, 0.33, 0.68], RH: [-0.04, -0.33, 0.68], LHc: CURL.fist, RHc: CURL.fist, LF: [0, 0.14], RF: [-0.3, -0.14], stepH: 0 }); }
-const gTownKeys = [[0, gBase], [1.7, gBase], [3.3, PK(gBase, { RF: [0.25, -0.14], RFz: 0.34, hx: 0.08, lean: 0.2 }), 'io'], [4.1, PK(gBase, { RF: [0.3, -0.14], RFz: 0.05, hx: 0.14, lean: 0.22 }), 'in'],
+const gTownKeys = [[0, gBase], [1.7, gBase], [3.3, PK(gBase, { RF: [0.25, -0.14], RFz: 0.34, hx: 0.08, lean: 0.2 }), 'io'], [4.1, PK(gBase, { RF: [0.298, -0.14], RFz: 0.05, hx: 0.15, lean: 0.2 }), 'in'],
   [4.3, PK(gBase, { RF: [0.3, -0.14], RFz: 0, hx: 0.15, lean: 0.2 }), 'in'], [25.6, PK(gBase, { RF: [0.3, -0.14], hx: 0.15, lean: 0.18 })],
   [26.3, PK(gBase, { RF: [0.3, -0.14], LF: [0.75, 0.3], LFz: 0.55, hx: 0.45, lean: 0.24 }), 'io'], [26.75, PK(gBase, { RF: [0.3, -0.14], LF: [1.2, 0.315], LFz: 0.43, hx: 0.62, lean: 0.24 }), 'in'], [99, PK(gBase, { RF: [0.3, -0.14], LF: [1.2, 0.315], LFz: 0.43, hx: 0.62, lean: 0.2 })]];
 const ROOF = V3(GHT.x + 0.315 * GS, GHT.y - 1.2 * GS, 0); ROOF.z = townZ(ROOF.y) + 7.6;
@@ -280,7 +280,7 @@ SHOT.s014b = (t, tl) => { useGiant('away'); const wall = V3(TOWN_BX, 15, townZ(1
       g.fillStyle = r() < 0.5 ? '#ffffff' : '#ffd8a0'; g.globalAlpha = 0.9; g.save(); g.translate(x, y); g.rotate(r() * 6 + t2 * 6); g.fillRect(-4, -9, 8, 18); g.restore(); }
     if (t2 - 33.25 < 0.12) { g.globalAlpha = 0.6 * (1 - (t2 - 33.25) / 0.12); g.fillStyle = '#ffe8c0'; g.fillRect(0, 0, W, H); } g.restore(); }] }; };
 const R14 = [[-1.6, 0, 4.6], [1.4, 1.2, 4.2], [0.2, 2.6, 4.9], [-2.6, 3.6, 4.3], [2.5, 4.8, 4.5], [-0.8, 6.0, 4.1]].map(([x, dy, v], i) => { const ch = CK.townsfolk(140 + i * 7, { umbrella: false, id: 'p' + i, face: [[[0, ['wide, raised, o', 'wide, frown, shout', 'normal, raised, o'][i % 3]]], [], [[0, (i % 2 ? 0.4 : -0.4), 0.2]]] });
-  const go = { Tc: 0.52 + 0.04 * (i % 4), v: v / ch.s, duty: 0.46, lift: 0.12, bob: 0.03, sw: 0.1 + 0.02 * (i % 3), lean: 0.2 + 0.04 * (i % 3) }; ch.keys = runKeysC(34.0 - i * 0.23, go); ch.home = [V3(x, 21 + dy, GZ(x, 21 + dy)), -Math.PI / 2]; return ch; });
+  const go = { Tc: 0.6 + 0.03 * (i % 3), v: 0.72 * v / ch.s, duty: 0.4, lift: 0.14, bob: 0.03, sw: 0.1 + 0.02 * (i % 3), lean: 0.2 + 0.04 * (i % 3) }; ch.keys = runKeysC(34.0 - i * 0.23, go); ch.home = [V3(x, 21 + dy, GZ(x, 21 + dy)), -Math.PI / 2]; return ch; });
 CASTS.push(...R14);
 const KID = CK.person('child', { id: 'k14', home: [V3(), 0], keys: [[0, P0({ hz: 0.5, air: 1, LFa: [0.25, 0.14, -0.22], RFa: [0.25, -0.14, -0.22], LH: [0.15, 0.2, 0.95], RH: [0.15, -0.2, 0.95], LHc: CURL.grip, RHc: CURL.grip })]], face: [[[0, 'wide, raised, o']], [], []] });
 CASTS.push(KID); R14[2].keys = (k0 => t => PK(k0(t), { LH: [0.02, 0.17, 1.62], RH: [0.02, -0.17, 1.62], LHc: CURL.grip, RHc: CURL.grip, poleL: [-0.3, 1, 0.2], poleR: [-0.3, -1, 0.2], lean: 0.12, twist: 0 }))(R14[2].keys);
@@ -379,6 +379,6 @@ SHOT.s034b = (t, tl) => { kUse('s034b'); useGiant('river'); GIANT.face = [[[0, '
 SHOT.s034c = (t, tl) => { kUse('s034c'); useGiant('river'); const J = kJ(t), f = facing(J), right = V3(f.y, -f.x, 0), fist = KC.o.glR.position.clone(); HEATUR.uO.value.copy(J.shR); HEATUR.uR.value = 1; HEATUR.uK.value = 0.25;
   steamUp(() => KC.o.glR.position.clone().lerp(rig('K', t).elR, 0.5), 71.8, 73.42, { n: 10, size: 0.07, spread: 0.05, rise: 0.4, op: 0.4 });
   return { cam: [fist.clone().addScaledVector(f, 0.95).addScaledVector(right, -0.3).add(V3(0, 0, -0.1)), J.hc.clone().lerp(fist, 0.4), 32], heatR: 1, crackR: 1, giantXF: giantLie }; };
-useGiant("town"); CK.qa([[GIANT, 0, 7.7]]); GIANT_ON = false;
+useGiant("town"); CK.qa([[GIANT, 0, 7.7]]); CK.qa(R14.map(c => [c, 34.0, 35.53])); GT = 0; useGiant("river"); CK.qa([[GIANT, 35.53, 41.9]]); GIANT_ON = false;
 renderFrame(0);
 window.renderFrame = renderFrame; window.DUR = DUR; window.READY = true;
