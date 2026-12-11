@@ -489,20 +489,27 @@ shot(15.79, 17.0, 'forge:ext_dusk', (k, d) => {
   look(V3(5.2, -3.6, 1.5), V3(7.6, -2.5, 1.2), 26);
 });
 shot(17.0, 19.0, 'forge:ext_dusk', (k, d) => {
-  PROP.truck.visible = true; const hitT = 0.95; PROP.dent.scale.set(1, 1, k < hitT ? 1 : 0.02); PROP.fistDent.visible = false;
+  PROP.truck.visible = true; const hitT = 0.95; PROP.dent.scale.set(1, 1, 0.02); PROP.fistDent.visible = false;   /* the dent is drawn as crumpled metal; it pops flat on the punch */
   PROP.mirror.visible = true; PROP.mirror.position.set(-0.98, 1.0, k < hitT + 0.1 ? 1.6 : Math.max(0.1, 1.6 - 4.9 * (k - hitT - 0.1) ** 2 * 2)); PROP.mirror.rotation.x = k < hitT + 0.1 ? 0 : (k - hitT) * 6;
   const door = PROP.truck.position.clone().add(V3(-0.92, 0.35, 1.05));
   const wk = CK.walkKeys(0, 0, 3, { L: 0.55, T: 0.25, base: P0({ RHc: CURL.fist, LHc: CURL.fist }) }); const end = kAt(wk, 0.75);
   const keys = wk.concat([[0.82, PK(end, { RH: [-0.12, -0.25, 1.15], RHc: CURL.fist, twist: -0.45, lean: 0.1 }), 'io'], [hitT, PK(end, { RH: [0.62, -0.05, 1.15], RHc: CURL.fist, twist: 0.25, lean: 0.25, LF: [end.LF[0] + 0.2, 0.15] }), 'snap'], [1.95, PK(end, { RH: [0.6, -0.06, 1.15], RHc: CURL.fist, twist: 0.25, lean: 0.25, LF: [end.LF[0] + 0.2, 0.15] })]]);
   B(k, [V3(5.3, 4.55, 0), 0], keys, [[[0, 'normal, level, grim'], [0.85, 'rage, frown, zigzag', 0.05], [1.3, 'normal, level, grim', 0.2]], [], [[0, 0, 0]]], { hammer: false });
   const im = FXC.impactFrame; look(V3(5.75, 2.7, 1.45), door.clone().add(V3(-0.25, 0, 0.05)), 28);
-  over(() => { sepia(0.62); im(k, { t0: hitT, at: door }); popText(k, { t0: hitT, dur: 0.5, text: 'BOOM', at: [W * 0.62, H * 0.28], px: 120, col: '#ffe8b0' }); });
+  over(() => { if (k < hitT) { const [x, y] = P2(door), [x2] = P2(door.clone().add(V3(0, 0.3, 0))), R = Math.max(125, Math.abs(x2 - x)), r = rng(11);   /* a big crumpled dent: shadowed bowl, lit lower rim, crease lines */
+      g.save(); const gr = g.createRadialGradient(x - R * 0.2, y - R * 0.15, R * 0.1, x, y, R); gr.addColorStop(0, 'rgba(8,20,28,0.85)'); gr.addColorStop(0.7, 'rgba(20,45,58,0.55)'); gr.addColorStop(1, 'rgba(20,45,58,0)'); g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, R, R * 0.8, 0, 0, 7); g.fill();
+      g.strokeStyle = 'rgba(255,240,210,0.85)'; g.lineWidth = 4; g.beginPath(); g.ellipse(x, y, R * 0.85, R * 0.68, 0, 0.3, 2.6); g.stroke();
+      g.strokeStyle = 'rgba(6,14,20,0.9)'; g.lineWidth = 3; for (let i = 0; i < 7; i++) { const an = i * 0.9 + r(), l0 = R * 0.15, l1 = R * (0.6 + r() * 0.3); g.beginPath(); g.moveTo(x + Math.cos(an) * l0, y + Math.sin(an) * l0 * 0.8); g.lineTo(x + Math.cos(an + 0.15) * (l0 + l1) / 2, y + Math.sin(an + 0.15) * (l0 + l1) / 2 * 0.8); g.lineTo(x + Math.cos(an) * l1, y + Math.sin(an) * l1 * 0.8); g.stroke(); } g.restore(); }
+    else if (k < hitT + 0.3) { const [x, y] = P2(door), q = (k - hitT) / 0.3; g.save(); g.strokeStyle = `rgba(255,250,230,${1 - q})`; g.lineWidth = 6; g.beginPath(); g.ellipse(x, y, 60 + 300 * q, (60 + 300 * q) * 0.8, 0, 0, 7); g.stroke(); g.restore(); }   /* the door pops flat: a ring of metal snapping back */
+    sepia(0.62); im(k, { t0: hitT, at: door }); popText(k, { t0: hitT, dur: 0.5, text: 'BOOM', at: [W * 0.62, H * 0.28], px: 120, col: '#ffe8b0' }); });
 });
 shot(19.0, 20.17, 'forge:ext_dusk', (k, d) => {
-  PROP.truck.visible = true; PROP.dent.scale.set(1, 1, 0.02); PROP.fistDent.visible = true; PROP.mirror.visible = false;
+  PROP.truck.visible = true; PROP.dent.scale.set(1, 1, 0.02); PROP.fistDent.visible = false; PROP.mirror.visible = false;   /* after: the door flat as new, a glint runs across it */
   const fd = PROP.truck.position.clone().add(V3(0.92, 0.35, 1.05)); const u = EASE.snap(clamp(k / 0.18, 0, 1));
   look(fd.clone().add(V3(lerp(2.4, 0.75, u), lerp(-1.6, -0.4, u), 0.1)), fd, 30);
-  over(() => sepia(0.62));
+  over(() => { const [x, y] = P2(fd), q = clamp((k - 0.2) / 0.6, 0, 1); g.save(); g.globalCompositeOperation = 'lighter'; const gx = x - 700 + 1400 * q, gr = g.createLinearGradient(gx - 120, 0, gx + 120, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(255,250,235,0.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.beginPath(); g.moveTo(gx - 160, y - 400); g.lineTo(gx + 40, y - 400); g.lineTo(gx + 160, y + 400); g.lineTo(gx - 40, y + 400); g.fill(); g.restore();
+    if (k > 0.75) { const s2 = Math.sin(clamp((k - 0.75) / 0.35, 0, 1) * Math.PI) * 60; g.save(); g.fillStyle = '#fffbe8'; g.beginPath(); for (let i = 0; i < 8; i++) { const an = i * Math.PI / 4, rr = i % 2 ? s2 * 0.2 : s2; g.lineTo(x + 140 + Math.cos(an) * rr, y - 90 + Math.sin(an) * rr); } g.fill(); g.restore(); }   /* a sparkle: good as new */
+    sepia(0.62); });
 });
 // ---- s009 (20.17-23.19) over Bram's shoulder, the anvil between them: "Gloves off. Touch the anvil." (he points with the hammer without looking); Kirito pulls both gloves off and pockets them
 const KA0 = add(KST, { LH: [0.12, 0.24, 0.8], RH: [0.12, -0.24, 0.8], hp: 0.05 });
