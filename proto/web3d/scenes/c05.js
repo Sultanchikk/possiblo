@@ -227,7 +227,7 @@ const KSIT_HOLD = add(KSIT, { RH: [0.34, -0.36, 1.14], cR: 0.4, prR: 0.3, hp: 0.
 const KSIT_GASP = add(KSIT_HOLD, { lean: -0.2, hp: -0.12, hyw: -0.45 });
 const KCST = add(KST, { hp: -0.25, hyw: 0.35 });   // cellar: standing, looking up at the chalk ladder on the wall to his left
 const KLIFT = add(KST, { hp: 0.35, hyw: 0.3, LH: [0.08, 0.24, 0.9], cL: 0.4, poleL: [-0.3, 1, -0.6], RH: [0.06, -0.3, 0.82], twist: -0.15, lean: 0.06 });   // lifts the hoodie on the left
-const KKNOCK0 = add(KLIFT, { RH: [0.24, 0.02, 0.96], cR: 1.0, prR: 0.4, poleR: [-0.3, -1, -0.3] }), KKNOCK1 = add(KKNOCK0, { RH: [0.16, 0.1, 0.95] });
+const KKNOCK0 = add(KLIFT, { RH: [0.24, 0.02, 0.96], cR: 1.0, prR: 0.4, poleR: [-0.3, -1, -0.3], LH: [0.04, 0.2, 0.74], cL: 0.5, poleL: [-0.4, 0.3, -1] }), KKNOCK1 = add(KKNOCK0, { RH: [0.16, 0.1, 0.95] });
 const KPEEK = add(KST, { hp: 0.05 }), KPEEK_L = add(KPEEK, { roll: -0.22, hx: 0.0, hy: 0.12, hyw: -0.15 }), KPEEK_R = add(KPEEK, { roll: 0.22, hy: -0.12, hyw: 0.15 });
 const KWARY = add(KST, { hp: 0.42, lean: 0.1, cL: 0.5, cR: 0.5 });
 const KGLANCE = add(KWARY, { hyw: -0.75, hp: 0.15 });
@@ -265,7 +265,7 @@ KEYS = { K: [
   [37.0, KSIT, 'io'], [37.3, KSIT_UP, 'io'], [38.1, KSIT_UP], [38.8, add(KSIT_UP, { hyw: 0.9, hp: -0.25 }), 'io'], [40.0, add(KSIT_UP, { hyw: 1.2, hp: -0.1 }), 'io'], [41.9, add(KSIT_UP, { hyw: 1.15 })],
   [42.3, add(KSIT_PALM, { hp: -0.45 }), 'io'], [43.1, add(KSIT_PALM, { hp: -0.3 })], [43.4, KSIT_PALM, 'io'], [43.5, add(KSIT_PALM, { LH: [0.5, 0.2, 1.02] }), 'out'], [43.65, KSIT_PALM, 'io'], [46.0, KSIT_PALM],
   [46.25, KSIT_BLOW, 'io'], [46.6, KSIT_BLOW], [47.0, add(KSIT_HOLD, { cR: 0.08, puR: 1, prR: 0 }), 'io'], [47.5, add(KSIT_HOLD, { cR: 0.08, puR: 1, prR: 0 })], [47.68, add(KSIT_HOLD, { cR: 0.55, puR: 1, prR: 0 }), 'out'], [50.2, add(KSIT_HOLD, { cR: 0.55, puR: 1, prR: 0 })], [50.3, KSIT_GASP, 'snap'], [50.93, KSIT_GASP],
-  [50.94, KCST], [52.9, KCST], [53.2, KLIFT, 'io'], [54.3, KKNOCK0], [54.45, KKNOCK1, 'snap'], [54.55, KKNOCK0, 'out'], [54.75, KKNOCK1, 'snap'], [54.85, KKNOCK0, 'out'], [58.8, KLIFT],
+  [50.94, KCST], [52.9, KCST], [53.2, KLIFT, 'io'], [54.3, KKNOCK0], [54.45, KKNOCK1, 'snap'], [54.55, KKNOCK0, 'out'], [54.75, KKNOCK1, 'snap'], [54.85, KKNOCK0, 'out'], [55.05, add(KKNOCK0, { hp: 0.62 }), 'io'], [55.3, add(KKNOCK0, { hp: 0.42 }), 'io'], [57.85, add(KKNOCK0, { hp: 0.42 })], [58.1, add(KKNOCK1, { hp: 0.42 }), 'snap'], [58.22, add(KKNOCK0, { hp: 0.42 }), 'out'], [58.8, KLIFT],   /* lead: no stripe reveal, hoodie down: knuckles on his side through the hoodie (TUNK), a small resigned nod; the second knock in s032c */
   [58.82, KPEEK], [60.8, KPEEK], [60.95, KPEEK_L, 'io'], [61.25, KPEEK_L], [61.4, KPEEK_R, 'io'], [61.75, KPEEK_R], [62.0, KPEEK, 'io'], [62.44, KPEEK],
   [62.46, KWARY], [63.85, KWARY], [64.0, KGLANCE, 'io'], [64.3, KGLANCE], [64.5, KPEEL0, 'io'], [64.75, KPEEL0], [65.05, KPEEL1, 'io'], [65.25, KTAP0, 'io'],
   [65.6, add(KTAP0, { LH: [0.44, 0.0, 0.85] }), 'in'], [66.25, add(KTAP0, { LH: [0.44, 0.0, 0.85] })], [66.45, add(KTAP0, { LH: [0.36, 0.06, 0.98], ixL: 0.6, cL: 0.6 }), 'out'],   /* the fingertip stays on the button while the ring fills and fades */
@@ -340,7 +340,7 @@ lil.keys = [[0, LK({})], [5.9, LK({})], [6.1, LK({ RH: [0.34, -0.05, 0.96], LH: 
 lil.gl.R = { on: t => ((t >= 6.3 && t < 7.6) || (t >= 47.0 && t < 58.81) ? 0 : 1), slide: t => t < 7.6 ? clamp((t - 6.05) / 0.28, 0, 1) : 0, by: t => (t >= 6.3 && t < 7.6 ? 'L' : null) };   // BIBLE: gloves on in public; bare only for the smug wiggle and to bring him back
 lil.face = [[[0, 'normal, level, dash'], [5.9, 'normal, raised, smirk'], [7.6, 'normal, level, dash'], [12.4, 'normal, raised, o'], [13.4, 'normal, level, dash'], [19.7, 'normal, raised, o'], [21.0, 'normal, level, dash'],
   [31.3, 'wide, raised, o'], [33.9, 'normal, raised, o'], [36.0, 'normal, sad, dash'], [47.4, 'normal, level, dash'], [50.25, 'happy, raised, smile'], [50.94, 'normal, sad, dash'], [58.81, 'normal, level, dash'], [64.0, 'normal, raised, smirk']],
-  [3.1, 8.9, 14.2, 22.6, 28.1, 37.5, 44.1, 49.9, 53.4, 57.0, 60.2, 65.1], [[0, -0.4, -0.2], [6.0, 0.0, -0.5], [6.7, 0.3, 0.1], [7.6, 0.0, 0.0], [12.4, 0.2, -0.8], [19.7, 0.0, 0.1], [31.3, 0.2, -0.3], [33.9, 0.0, -1.0], [47.4, 0.3, -0.6], [50.94, 0.2, -0.7], [64.0, 0.4, 0.0]]];
+  [3.1, 8.9, 14.2, 22.6, 28.1, 37.5, 44.1, 49.9, 53.4, 57.0, 60.2, 65.1], [[0, -0.4, -0.2], [6.0, 0.0, -0.5], [6.7, 0.3, 0.1], [7.6, 0.0, 0.0], [12.4, 0.2, -0.8], [19.7, 0.0, 0.1], [31.3, 0.2, -0.3], [33.9, 0.0, -1.0], [47.4, 0.3, -0.6], [50.94, 0.2, -0.7], [54.42, -0.25, -0.8], [55.6, 0.2, -0.3], [64.0, 0.4, 0.0]]];
 const book2 = (() => { // the open notebook MATERIALS TRIED on Lilia's knee (inserts): two pages, her lines written over time
   const G2 = new THREE.Group(); scene.add(G2);
   const pc = document.createElement('canvas'); pc.width = 700; pc.height = 480; const tx = new THREE.CanvasTexture(pc); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
@@ -559,7 +559,7 @@ S(48.42, 50.93, 'c05_s028', { v: 'cellar', cel: true, cam: (t, u) => look(V3(3.4
 // s029 medium: the chalk ladder draws itself up the cellar wall beside him; under each rung a small chip breaks off and falls
 S(50.93, 53.0, 'c05_s029', { v: 'cellar', cel: true, cam: (t, u) => look(V3(1.45, 0.85, CEL_Z + 1.3), V3(2.5, 2.0, CEL_Z + 1.05), 30), dof: 0, ov: (t, st) => chalkWall(t) });
 // s030 insert tilt: he lifts the hoodie, a dull grey stripe down the left ribs; knocks it with a knuckle
-S(53.0, 55.3, 'c05_s030', { v: 'cellar', cel: true, cam: (t, u) => { const J = rig('K', t); const c = J.hip.clone().add(ap(J.Mc, 0.03, 0.12, 0.27 - 0.05 * EASE.io(u))); look(c.clone().add(ap(J.Y, 0.58, 0.42, -0.12)), c.clone().add(ap(J.Y, 0.03, 0.06, 0)), 34); }, dof: 5, fg: () => K_ALL() });
+S(53.0, 55.3, 'c05_s030', { v: 'cellar', cel: true, cam: (t, u) => look(V3(2.75 - 0.08 * u, 3.3, CEL_Z + 1.55), V3(2.4, 1.7, CEL_Z + 1.12), 21 + 2 * EASE.io(u)), dof: 2, fg: () => K_ALL().concat(C_ALL(lil)) });   /* two-shot: he knocks his side through the hoodie (TUNK), her eyes drop to the spot, he nods */
 // s031 over Lilia's shoulder onto the notebook: she ticks the three new names
 S(55.3, 56.6, 'c05_s031', { v: 'cellar', cel: true, cam: (t, u) => { const J = CK.rigC(lil, t); look(book2.position.clone().add(ap(J.Y, 0.05, -0.34, 0.3)), book2.position.clone(), 32); }, dof: 6, fg: () => [book2, pencil].concat(C_ALL(lil)) });
 // s032 triptych: steel patch on the shoulder / the diamond chip in the eyebrow / the tungsten stripe on the ribs
