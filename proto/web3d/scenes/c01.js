@@ -233,10 +233,10 @@ shot(6.41, 10.95, 's004', (k, t) => {
 // ---- c01_s005 (10.95-13.94) tilt down from the glowing crater, along the fresh lava river down the slope, to the giant at its end: he IS the mountain's inside walking
 shot(10.95, 13.94, 's005', (k, t) => {
   setLook('town', 0.55); show('town', 'giant');
-  const end = TOWN.LIVE.lavaPts[TOWN.LIVE.lavaPts.length - 1], gy = end.y - 22, gh = gHome(6, gy, end.x + 6, TOWN.terrainH(end.x + 6, gy) - 0.4);
+  const gh = gHome(6, 52, -1);   /* the tilt ends on him, standing in the street below the lava */
   const J = poseG(6 + k * 0.7, gh); giantDrips(t, J);
-  const u = EASE.io(clamp(k / 2.6, 0, 1)), cp = V3(-1.6, -6, zr(-6) + 2.2);
-  look(cp, TOWN.VOLC.peak.clone().add(V3(0, 0, 20)).lerp(J.hc.clone().add(V3(0, 0, -6)), u), lerp(38, 30, u));
+  const u = EASE.io(clamp(k / 2.6, 0, 1)), cp = V3(-1.2, -6, zr(-6) + 3.6);
+  look(cp, TOWN.VOLC.peak.clone().add(V3(0, 0, 20)).lerp(J.hc.clone().add(V3(0, 0, -4)), u), lerp(38, 30, u));
   TOWN.live(t); out3d(); giantGlow(J); TOWN.rain2d(Math.floor(t * 30)); TOWN.grade(5); rainFG(t, 36, 0.22);
 });
 // ---- c01_s006 (13.94-15.62) top-down crane over the roofs: the glow creeps across the tiles toward one lit window; a cat runs along a gutter; chimneys steam
