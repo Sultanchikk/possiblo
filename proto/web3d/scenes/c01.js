@@ -411,7 +411,7 @@ shot(40.35, 43.96, 's019', (k, t) => {
   setLook('town'); show('town', 'K', 'giant');
   const home = [V3(0.6, 19, zr(19)), YAWK]; poseK(t, home, WALK2); const J = poseG(18 + k * 0.5, gHome(18, 46, -1)); giantDrips(t, J);
   const Jk = rig('K', t);
-  look(Jk.hip.clone().add(ap(Jk.Y, -1.1, -0.75, 0.1)), Jk.hip.clone().add(ap(Jk.Y, 6, -0.5, 4.4)), 19, 0.0);
+  look(Jk.hip.clone().add(ap(Jk.Y, -0.5, -0.62, -0.12)), Jk.hip.clone().add(ap(Jk.Y, 6, 0.6, 2.5)), 20, 0.0);   /* behind his right hip: the glove big in the lower right, the giant ahead */
   TOWN.live(t); out3d(); TOWN.rain2d(Math.floor(t * 30)); TOWN.grade(22); rainFG(t, 44, 0.28);
 });
 // ---- c01_s020 (43.96-45.5) reverse: Kirito walks toward us, lit by the lava ahead of him; Lilia small and far behind on the road, the only warm colour
