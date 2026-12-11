@@ -28,8 +28,10 @@ function talkMouth(F, ch, G2) {
   return true;
 }
 // face params at t from a words track and a talk list
+// neutral mouths (lead, main 4854288): the words 'dash' give 'line', which has a slight smile and reads smug; use 'flat', or 'down' under sad brows
+function neutralMouth(G2) { if (G2.mouth === 'line') G2.mouth = (G2.bout ?? 0) < -0.006 ? 'down' : 'flat'; return G2; }
 function faceG(track, tl, t) {
-  const G2 = CHD_CK.faceAt(track, t); G2.mouth0 = G2.mouth;
+  const G2 = neutralMouth(CHD_CK.faceAt(track, t)); G2.mouth0 = G2.mouth;
   const c = lipAt(tl || [], t); if (c && c !== '_') G2.mouth = 'talk_' + c;
   return G2;
 }
@@ -65,7 +67,7 @@ function castFaceSetup(ch) {
   ch.spec = Object.assign({}, ch.spec, { faceFg(F, G2, t, c) { if (fg) fg(F, G2, t, c); if (G2.mouth0 && G2.talkC) talkMouth(F, G2.talkC, G2); } });
 }
 function castFace(ch, track, tl, t) {
-  const G2 = CHD_CK.faceAt(track, t), m0 = G2.mouth, c = lipAt(tl || [], t);
+  const G2 = neutralMouth(CHD_CK.faceAt(track, t)), m0 = G2.mouth, c = lipAt(tl || [], t);
   if (c && c !== '_') { G2.mouth0 = m0; G2.talkC = c; G2.mouth = 'none_talk'; G2.talkK = ch.talkK || 1; }
   ch.face = [[[0, G2]], [], []];
 }

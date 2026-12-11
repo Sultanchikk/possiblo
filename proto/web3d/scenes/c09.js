@@ -438,6 +438,7 @@ function renderFrame(t) {
   fn(t, k);
 }
 GLV.L = makeGlove(); GLV.R = makeGlove(); gloveHide(GLV.L); gloveHide(GLV.R);
-//QACK.qa([[BR, at('s005'), at('s005', 3.0)], [BR, at('s009'), at('s011')], [BR, at('s012'), at('s014')], [LI, 0, DUR]], 0, 0, t => renderFrame(t), 6);
+// motion QA (lead): Bram where he is on screen with his own keys (s009 is skipped: CK.fit puts his hand on Kirito's arm after the pose, QA does not see the fit), Lilia on her bench track
+CK.qa([[BR, at('s005'), at('s005', 3.0)], [BR, at('s012'), at('s014')], [LI, at('s011'), at('s015')]], 0, 0, t => renderFrame(t), 4);
 renderFrame(0);
 window.renderFrame = renderFrame; window.DUR = DUR; window.READY = true;
