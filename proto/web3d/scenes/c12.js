@@ -446,7 +446,7 @@ function renderMemory(t, S, u) {
   memMode(true); for (const c of MEMC) { c._c.clear(); setVis(c, true); CK.pose(c, t); }
   for (const c of MEMC) if (c.gloveH) for (const sd of ['L', 'R']) { CK.handVisible(c.gloveH[sd], false); }
   squareLive(t);
-  let cm; if (S.id === 's008') cm = [V3(6.2 + 0.3 * u, -9.6, 2.3), V3(1.0, -2.4, 1.7), 32];
+  let cm; if (S.id === 's008') { const h = VS_HAND(), fw = V3(Math.cos(-0.95), Math.sin(-0.95), 0), lf = V3(-fw.y, fw.x, 0); cm = [h.clone().addScaledVector(lf, 5.5 + 0.3 * u).addScaledVector(fw, 1.4).add(V3(0, 0, 0.5)), h.clone().addScaledVector(fw, 0.3).add(V3(0, 0, -0.2)), 30]; }   /* his reaching hand in profile, the crowd swerving round it */
   else { const h = VS_HAND(); cm = [h.clone().add(V3(1.25, 0.65, 1.0)), h.clone().add(V3(0.15, -0.25, -0.15)), 30]; }   /* from above: the open concrete palm reads (side-on it read as one pointing finger) */
   look(...cm); cam.updateMatrixWorld();
   g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.filter = 'none';
