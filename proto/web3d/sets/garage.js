@@ -1,5 +1,7 @@
 // sets/garage.js: set `garage_night` (film absorb_touch; helper bx-fx). Built in code, all names invented.
-// Include in a chunk scene:  //#include sets/garage.js   then call once:  garageBuild();   (sets background + fog, builds the set and its lights)
+// Include in a chunk scene:  //#include sets/garage.js   then call once:  garageBuild();
+// Several sets in one chunk: every object of this set (lights too) lives under GARAGE_ROOT; per shot call garageShow(true|false):
+//   it toggles the whole set and, when shown, puts this set's background and fog back on the scene. garageOverlay draws nothing while hidden.   (sets background + fog, builds the set and its lights)
 // Every frame:  garageLive(t)  before gl.render (animated parts);  after drawing the render to the canvas:  garageOverlay(t)  then  garageGrade(seed).
 //   garageOverlay(t): moths around the bulb + bulb halo (2D, after the render)
 // Plan (metres, Z up): garage x -3..3, y 0..6, ceiling 2.7; roll-up door in the wall y = 0 (x -1.3..1.3), half open (up to z 1.3); bench along the back wall y = 5.4 (notebook, HARDWARE bag, red ball, glass pane); bulb on a cord at (0, 3.2, 2.35); driveway y < 0 with a street lamp at (-3.6, -2.2).
@@ -14,8 +16,11 @@
 // moths circling, dust, the cord. Plan (m, Z up): garage x -3..3, y 0..6, ceiling 2.7; door in the wall y = 0 (x -1.3..1.3), up to z 1.3;
 // bench along the back wall y = 5.4; bulb at (0, 3.2, 2.35).
 const GARAGE_SET = await (async () => {
+  const ROOT = new THREE.Group(); ROOT.name = 'garage'; scene.add(ROOT); let BG = null, FOG = null;
+  const adopt = n => { for (const o of scene.children.slice(n)) if (o !== ROOT) ROOT.add(o); };   // everything this set adds goes under ROOT
+  const n00 = scene.children.length;
   const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;
-  function env() { scene.background = hex('#060812'); scene.fog = new THREE.FogExp2(hex('#0a0c16'), 0.03); }
+  function env() { scene.background = hex('#060812'); scene.fog = new THREE.FogExp2(hex('#0a0c16'), 0.03); BG = scene.background; FOG = scene.fog; }
   const GW = 3, GL = 6, GH = 2.7, BULB0 = V3(0, 3.2, 2.35);
   const R0 = rng(202);
   const rep = (t, x, y) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(x, y); return t; };
@@ -150,9 +155,13 @@ const GARAGE_SET = await (async () => {
     g.save(); const vg = g.createRadialGradient(W / 2, H / 2, H * 0.4, W / 2, H / 2, H * 1.05); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(2,2,8,.7)'); g.fillStyle = vg; g.fillRect(0, 0, W, H); g.restore();
     const r = rng(seed); g.save(); g.globalCompositeOperation = 'overlay'; g.globalAlpha = 0.06; g.drawImage(grainC, -r() * 300, -r() * 300, W + 600, W + 600); g.restore();
   }
-  return { env, build, lighting, live: t => { live(t); }, overlay: (t, o = {}) => { moths(t); }, grade };
+  adopt(n00);   // objects made when the file was included (spray, glints...)
+  const show = v => { ROOT.visible = v; if (v && BG) { scene.background = BG; scene.fog = FOG; } };
+  return { root: ROOT, show, adopt, env, build, lighting, live: t => { live(t); }, overlay: (t, o = {}) => { if (!ROOT.visible) return; moths(t); }, grade };
 })();
-function garageBuild() { GARAGE_SET.env(); GARAGE_SET.build(); GARAGE_SET.lighting(); }
+function garageBuild() { const n = scene.children.length; GARAGE_SET.env(); GARAGE_SET.build(); GARAGE_SET.lighting(); GARAGE_SET.adopt(n); }
+function garageShow(v) { GARAGE_SET.show(v); }   // hide/show the whole set (lights included) and put its background + fog on the scene
+const GARAGE_ROOT = GARAGE_SET.root;
 function garageLive(t) { GARAGE_SET.live(t); }
 function garageOverlay(t, o) { GARAGE_SET.overlay(t, o); }
 function garageGrade(seed) { GARAGE_SET.grade(seed); }

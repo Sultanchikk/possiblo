@@ -32,9 +32,13 @@ function riverStoneTex(seed, o = {}) {
   return texCanvas(512, 512, (c, w, h) => { const r = rng(seed); c.fillStyle = '#3a3430'; c.fillRect(0, 0, w, h);
     let y = 0; while (y < h) { const rh = 34 + r() * 26; let x = -r() * 40; while (x < w) { const rw = 50 + r() * 70, v = 0.75 + r() * 0.35, k = r(), b = k < 0.5 ? [140, 132, 118] : k < 0.8 ? [122, 116, 108] : [150, 140, 120];
       c.fillStyle = `rgb(${b.map(q => Math.round(q * v))})`; c.fillRect(x + 3, y + 3, rw - 6, rh - 6); const gg = c.createLinearGradient(0, y, 0, y + rh); gg.addColorStop(0, 'rgba(255,250,240,.12)'); gg.addColorStop(1, 'rgba(0,0,0,.25)'); c.fillStyle = gg; c.fillRect(x + 3, y + 3, rw - 6, rh - 6);
-      for (let q = 0; q < 30; q++) { c.fillStyle = `rgba(${r() < 0.5 ? '20,18,16' : '200,190,170'},${r() * 0.15})`; c.fillRect(x + r() * rw, y + r() * rh, 2 + r() * 4, 2); } x += rw; } y += rh; }
+      for (let q = 0; q < 70; q++) { c.fillStyle = `rgba(${r() < 0.5 ? '20,18,16' : '200,190,170'},${r() * 0.18})`; c.fillRect(x + r() * rw, y + r() * rh, 1 + r() * 4, 1 + r() * 2); } c.fillStyle = 'rgba(20,16,14,.35)'; c.fillRect(x + 3, y + rh - 5, rw - 6, 2); if (r() < 0.3) { c.fillStyle = 'rgba(30,26,22,.5)'; c.beginPath(); c.moveTo(x + 3, y + 3); c.lineTo(x + 3 + r() * 12, y + 3); c.lineTo(x + 3, y + 3 + r() * 10); c.fill(); } x += rw; } y += rh; }
     // moss and lichen, damp streaks, a waterline stain
-    for (let i = 0; i < (o.moss ?? 60); i++) { c.fillStyle = `rgba(${r() < 0.7 ? '70,96,50' : '150,150,90'},${0.25 + r() * 0.4})`; c.beginPath(); c.ellipse(r() * w, (o.mossLow ? 0.5 + r() * 0.5 : r()) * h, 4 + r() * 18, 3 + r() * 8, r() * 3, 0, 7); c.fill(); }
+    // moss grows in the mortar joints and stone edges as clusters of small specks (not round blobs), lichen as pale crusty dots
+    for (let i = 0; i < Math.round((o.moss ?? 60) / 3); i++) { const cx = r() * w, cy = (o.mossLow ? 0.5 + r() * 0.5 : r()) * h, R = 6 + r() * 22, lich = r() < 0.3;
+      for (let q = 0; q < 40; q++) { const a = r() * 6.283, d = R * Math.sqrt(r()); c.fillStyle = lich ? `rgba(170,168,120,${0.2 + r() * 0.35})` : `rgba(${50 + r() * 30},${78 + r() * 30},${36 + r() * 16},${0.3 + r() * 0.45})`;
+        c.fillRect(cx + Math.cos(a) * d * 1.6, cy + Math.sin(a) * d * 0.6, 1 + r() * 3, 1 + r() * 2); }
+      if (!lich && r() < 0.5) { c.fillStyle = 'rgba(40,60,30,.25)'; c.fillRect(cx - 1, cy, 2, 10 + r() * 30); } }
     for (let i = 0; i < 30; i++) { const x = r() * w, L = 40 + r() * 160; const g2 = c.createLinearGradient(0, 0, 0, L); g2.addColorStop(0, 'rgba(10,10,8,.35)'); g2.addColorStop(1, 'rgba(10,10,8,0)'); c.save(); c.translate(x, r() * h * 0.6); c.fillStyle = g2; c.fillRect(0, 0, 3 + r() * 6, L); c.restore(); } });
 }
 // ---------------------------------------------------------------- the set
@@ -64,6 +68,9 @@ function buildRiver() { const n0__ = scene.children.length; try {
     const eg = new THREE.ExtrudeGeometry(s, { depth: RIVER_BW, bevelEnabled: false, curveSegments: 20 }); eg.translate(0, 0, -RIVER_BW / 2);
     eg.applyMatrix4(new THREE.Matrix4().makeBasis(V3(0, 1, 0), V3(0, 0, 1), V3(1, 0, 0)));
     const br = M(eg, stM, 0.02); br.castShadow = true;
+    // the abutment ends (y = +-BL/2): the extrusion's side walls there have stretched UVs, so face them with their own stone planes
+    { const em = toon('#ffffff', '#2e2826', { map: riverStoneTex(5, { moss: 40, mossLow: true }), rim: '#ffb890', rimAmt: 0.35, mid: '#6a605a', step: 0.34 }); em.map.wrapS = em.map.wrapT = THREE.RepeatWrapping; em.map.repeat.set(RIVER_BW / 4, (RIVER_DECK + 2.5) / 4);
+      for (const sy of [-1, 1]) plane(RIVER_BW, RIVER_DECK + 2.5, em, V3(0, sy * (RIVER_BL / 2 + 0.012), (RIVER_DECK - 2.5) / 2), V3(0, sy, 0)); }
     // voussoirs: a ring of dressed stones round each arch face (both sides), cutwaters at the piers
     const vM = toon('#9a9080', '#2e2824', { rim: '#ffc8a0', rimAmt: 0.3, mid: '#686054' });
     for (const yc of [-10, 0, 10]) for (const sx of [-1, 1]) for (let k = 0; k <= 12; k++) { const a = Math.PI * k / 12, rr = 4.2 + 0.35; const b = box(0.14, 0.95, 0.7, vM, [sx * (RIVER_BW / 2 + 0.06), yc + Math.cos(a) * rr, 0.9 + Math.sin(a) * rr], 0.004); b.rotation.x = -(Math.PI / 2 - a); }
@@ -74,7 +81,8 @@ function buildRiver() { const n0__ = scene.children.length; try {
     const dk = new THREE.Mesh(new THREE.PlaneGeometry(RIVER_BW - 0.6, RIVER_BL + 10), toon('#ffffff', '#2a2428', { map: sett, rimAmt: 0, mid: '#6a6260' })); dk.position.set(0, 0, RIVER_DECK + 0.01); dk.receiveShadow = true; scene.add(dk);
     const cop = toon('#9a9082', '#2e2a26', { rim: '#ffd0a8', rimAmt: 0.35, mid: '#6a6258' });
     for (const sx of [-1, 1]) { const pm = toon('#ffffff', '#2e2826', { map: riverStoneTex(7 + sx, { moss: 25 }), rim: '#ffb890', rimAmt: 0.35, mid: '#6a605a' }); pm.map.wrapS = pm.map.wrapT = THREE.RepeatWrapping; pm.map.center.set(0.5, 0.5); pm.map.rotation = Math.PI / 2; pm.map.repeat.set(11.5, 0.25);   // box +/-x faces: u runs along z, v along y, so the stone courses are turned to run along the parapet
-      box(0.4, RIVER_BL + 2, 1.0, pm, [sx * (RIVER_BW / 2 - 0.2), 0, RIVER_DECK + 0.5], 0.008);
+      { const endM = toon('#ffffff', '#2e2826', { map: riverStoneTex(9 + sx, { moss: 20 }), rim: '#ffb890', rimAmt: 0.35, mid: '#6a605a' }); endM.map.wrapS = endM.map.wrapT = THREE.RepeatWrapping; endM.map.repeat.set(0.1, 0.25);   // the end faces (+/-y) get an unrotated map
+        box(0.4, RIVER_BL + 2, 1.0, [pm, pm, endM, endM, pm, pm], [sx * (RIVER_BW / 2 - 0.2), 0, RIVER_DECK + 0.5], 0.008); }
       for (let y = -RIVER_BL / 2 - 0.5; y < RIVER_BL / 2 + 1; y += 1.1) { const b = box(0.52, 1.06, 0.16, cop, [sx * (RIVER_BW / 2 - 0.2), y + 0.55, RIVER_DECK + 1.08], 0.004); b.rotation.z = (r() - 0.5) * 0.02; } }
     const iron = toon('#2a2a30', '#0a0a0e', { rim: '#ffc8a0', rimAmt: 0.9 });
     for (const [sx, y] of [[-1, -14], [1, -4], [-1, 6], [1, 16]]) { const x = sx * (RIVER_BW / 2 - 0.2), z0 = RIVER_DECK + 1.16;
@@ -96,7 +104,9 @@ function buildRiver() { const n0__ = scene.children.length; try {
     { const ps = new THREE.SpotLight(hex("#ffc890"), 0, 7, 0.95, 1.0, 1.4); ps.position.set(-(RIVER_BW / 2) - 1.6, 16.6, RIVER_DECK + 2.6); ps.target.position.set(-(RIVER_BW / 2), 17.5, RIVER_DECK + 0.5); scene.add(ps); scene.add(ps.target); RIVER_LIVE.plaqueLight = ps; }   // the bridge lamp's spill on the plaque
     plane(1.16, 0.58, toon('#ffffff', '#2a2622', { map: plT, rimAmt: 0.3, rim: '#ffd0a0', mid: '#6a6258' }), V3(-(RIVER_BW / 2 + 0.065), 17.5, RIVER_DECK + 0.5), V3(-1, 0, 0));
     // road ramps off both ends (the deck continues into the banks)
-    for (const sy of [-1, 1]) { const rmM = stM.clone(); rmM.onBeforeCompile = stM.onBeforeCompile; rmM.customProgramCacheKey = stM.customProgramCacheKey; rmM.map = stM.map.clone(); rmM.map.needsUpdate = true; rmM.map.repeat.set(30 / 4, (RIVER_DECK + 2) / 4); const rp = new THREE.Mesh(new THREE.BoxGeometry(RIVER_BW, 30, RIVER_DECK + 2), rmM); rp.position.set(0, sy * (RIVER_BL / 2 + 15), (RIVER_DECK - 2) / 2 - 0.0); scene.add(rp); rp.receiveShadow = true; rp.castShadow = true;
+    for (const sy of [-1, 1]) { const HR = RIVER_DECK + 2, rsd = toon('#ffffff', '#2e2826', { map: riverStoneTex(13 + sy, { moss: 60, mossLow: true }), rim: '#ffb890', rimAmt: 0.35, mid: '#6a605a', step: 0.34 }), ren = toon('#ffffff', '#2e2826', { map: riverStoneTex(15 + sy), rim: '#ffb890', rimAmt: 0.35, mid: '#6a605a', step: 0.34 });
+      for (const [mm, rx, ry, rot] of [[rsd, 30 / 4, HR / 4, true], [ren, RIVER_BW / 4, HR / 4, false]]) { mm.map.wrapS = mm.map.wrapT = THREE.RepeatWrapping; if (rot) { mm.map.center.set(0.5, 0.5); mm.map.rotation = Math.PI / 2; } mm.map.repeat.set(rx, ry); }   // box +/-x faces: u runs along z, so the stone courses are turned to run along y
+      const rp = new THREE.Mesh(new THREE.BoxGeometry(RIVER_BW, 30, HR), [rsd, rsd, ren, ren, ren, ren]); rp.position.set(0, sy * (RIVER_BL / 2 + 15), (RIVER_DECK - 2) / 2 - 0.0); scene.add(rp); rp.receiveShadow = true; rp.castShadow = true;
       const rd = new THREE.Mesh(new THREE.PlaneGeometry(RIVER_BW - 0.6, 30), toon('#3a3640', '#141218', { rimAmt: 0 })); rd.position.set(0, sy * (RIVER_BL / 2 + 15), RIVER_DECK + 0.012); rd.receiveShadow = true; scene.add(rd); } }
   // riverbank detail: boulders at the waterline, reeds, a rowing boat pulled up, a mooring post, rubbish caught in the reeds
   { const rock = toon('#5a524a', '#1a1614', { rim: '#ffb890', rimAmt: 0.6, mid: '#3a342e' });

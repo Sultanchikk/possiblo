@@ -85,6 +85,19 @@ function townTerrainH(x, y) {
   return Math.max(town + rough * 0.3 * tw, cone + rough + ridge + fine);
 }
 // ---------------------------------------------------------------- the town
+const TOWN_SIDE_TEX = [];
+function townSideTex(k) {   // greyscale plaster for the house side walls (u along the depth, v up); tinted by the house colour
+  if (TOWN_SIDE_TEX[k]) return TOWN_SIDE_TEX[k];
+  return TOWN_SIDE_TEX[k] = texCanvas(512, 512, (c, w, h) => { const r = rng(500 + k); c.fillStyle = '#d8d4cc'; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2500; i++) { c.fillStyle = `rgba(${r() < 0.5 ? '40,34,30' : '255,250,240'},${r() * 0.07})`; c.fillRect(r() * w, r() * h, 2 + r() * 14, 2 + r() * 10); }
+    for (let i = 0; i < 6; i++) { const x = r() * w, y = r() * h * 0.6, rw = 30 + r() * 90; c.fillStyle = 'rgba(90,80,70,.16)'; c.fillRect(x, y, rw, 20 + r() * 50); }   // patched plaster
+    for (let i = 0; i < 24; i++) { const x = r() * w, L = 40 + r() * 200, g2 = c.createLinearGradient(0, 0, 0, L); g2.addColorStop(0, 'rgba(30,26,24,.3)'); g2.addColorStop(1, 'rgba(30,26,24,0)'); c.save(); c.translate(x, r() * h * 0.3); c.fillStyle = g2; c.fillRect(0, 0, 2 + r() * 5, L); c.restore(); }   // rain streaks
+    const dg = c.createLinearGradient(0, h * 0.82, 0, h); dg.addColorStop(0, 'rgba(40,34,30,0)'); dg.addColorStop(1, 'rgba(40,34,30,.55)'); c.fillStyle = dg; c.fillRect(0, h * 0.82, w, h * 0.18);   // damp at the foot
+    const nw = 1 + (k % 2); for (let j = 0; j < nw; j++) { const x = w * (0.3 + j * 0.35) + (r() - 0.5) * 30, y = h * (0.25 + r() * 0.25), ww = 34, wh = 52;
+      c.fillStyle = '#5a5048'; c.fillRect(x - 5, y - 5, ww + 10, wh + 10); c.fillStyle = '#1a1e28'; c.fillRect(x, y, ww, wh); c.fillStyle = '#6a6058'; c.fillRect(x + ww / 2 - 2, y, 4, wh); c.fillRect(x, y + wh / 2 - 2, ww, 4); c.fillStyle = '#efe8dc'; c.fillRect(x - 7, y + wh + 4, ww + 14, 5); }
+    c.fillStyle = 'rgba(30,28,26,.7)'; c.fillRect(w * 0.92, 0, 6, h);   // a downpipe line
+  });
+}
 function townHouse(side, y0, w, d, h, seed, o = {}) {
   const r = rng(seed * 7 + 1), zb = townZ(y0 + w / 2) - 0.25 - w * TOWN_SLOPE * 0.5, xf = side * (TOWN_BX + (o.inset || 0));
   const [tex, glowT] = townHouseTex(w, h + 0.4, seed, { shop: o.shop, litP: o.litP ?? 0.35, shopLit: o.shopLit ?? true });
@@ -92,7 +105,9 @@ function townHouse(side, y0, w, d, h, seed, o = {}) {
   const f = plane(w, h + 0.4, fm, V3(xf, y0 + w / 2, zb + (h + 0.4) / 2), V3(-side, 0, 0)); f.castShadow = true;
   const gm = new THREE.MeshBasicMaterial({ map: glowT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }); TOWN_LIVE.glowMats.push(gm);
   plane(w, h + 0.4, gm, V3(xf - side * 0.015, y0 + w / 2, zb + (h + 0.4) / 2), V3(-side, 0, 0));
-  const body = new THREE.Mesh(new THREE.BoxGeometry(d, w - 0.02, h), toon(TOWN_PAL[seed % TOWN_PAL.length][1], '#1e1418', { rimAmt: 0 })); body.position.set(xf + side * (d / 2 + 0.01), y0 + w / 2, zb + h / 2); body.castShadow = true; body.receiveShadow = true; scene.add(body);
+  const bodyM = toon(TOWN_PAL[seed % TOWN_PAL.length][1], '#1e1418', { rimAmt: 0 });
+  const sideM = toon(TOWN_PAL[seed % TOWN_PAL.length][0], '#241a1c', { map: townSideTex(seed % 5), rimAmt: 0, mid: '#7a6458', step: 0.34 });   // side walls (seen down the gaps and the cross lane): plaster, damp, a small window or two
+  const body = new THREE.Mesh(new THREE.BoxGeometry(d, w - 0.02, h), [bodyM, bodyM, sideM, sideM, bodyM, bodyM]); body.position.set(xf + side * (d / 2 + 0.01), y0 + w / 2, zb + h / 2); body.castShadow = true; body.receiveShadow = true; scene.add(body);
   // gable roof, ridge along the street, eaves over the pavement
   const pitch = 0.62 + r() * 0.15, ov = 0.45, half = d / 2 + ov, L = half / Math.cos(pitch), rh = Math.tan(pitch) * half, zt = zb + h + 0.4, xc = xf + side * d / 2;
   const tt = townTileTex(seed); tt.wrapS = tt.wrapT = THREE.RepeatWrapping; tt.repeat.set(w / 2.5, L / 2.5);
