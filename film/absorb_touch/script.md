@@ -162,7 +162,7 @@ DIALOGUE (Vey): Nobody touches me. So I touch everything.
 ACTION (3 s): Vey walks to the town's stone fountain, lays his palm on it and grows: two meters, then three, the fountain's stone flowing up into his body. SFX: grinding rock, water spraying.
 NARRATOR: Let go after three seconds and you become it. Don't let go, and you take all of it.
 NARRATOR: By the time he lets go of the fountain, he is three meters tall and the square is empty.
-ACTION (2 s): Kirito steps in front of him, gloves on. Vey looks down at the brass freckle, the glass fingers. SFX: the fountain gurgling.
+ACTION (2 s): Kirito steps in front of him, gloves on. Vey looks down at the brass freckle, the glass nail. SFX: the fountain gurgling.
 DIALOGUE (Vey): You're like me.
 DIALOGUE (Kirito): I have a sister.
 NARRATOR: It is not a threat. It is the only difference between you, and both of you know it.

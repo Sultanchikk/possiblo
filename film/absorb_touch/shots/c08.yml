@@ -1,0 +1,787 @@
+- id: c08_s001
+  kind: action
+  lines: []
+  src: '3 a.m., the forge, embers glowing. The door caves in. Vey, four meters of concrete, bends under the frame. SFX: the door exploding inward.'
+  dur: 2.1
+  set: forge
+  size: wide
+  camera: static
+  light: night, embers only (a low red glow), one oil lamp on the bench; then cold blue rain light flooding through the broken doorway
+  cast:
+  - who: bram
+    do:
+    - sit
+    - look_up
+    - get_up
+    face: normal, frown, dash
+  - who: vey
+    do:
+    - charge
+    - kneel
+    face: rage, frown, zigzag
+  fx:
+  - impact_frame
+  text: '3:00'
+  sfx:
+  - clock_tick
+  - ember_crackle
+  - door_explode
+  - wood_debris
+  - rain_burst
+  music: null
+  note: 'LOW from the floor by the anvil: Bram dozing on a stool by the embers, lamp lit, the sky-iron hammer on its nail; a wall clock at 3:00
+    (text as a small corner time stamp). The door bursts inward in planks and hinges (1 white impact frame), rain and wind blast in, embers fly
+    up; Vey, 4 m, has to fold down under the frame, his head scraping the beam, dust raining from it.'
+  dur_plan: 3.0
+  t0: 0.0
+- id: c08_s002a
+  kind: silent
+  part: 1
+  lines: []
+  src: Bram stands in front of the wall with the hammer. Vey reaches.
+  dur: 0.84
+  set: forge
+  size: medium
+  camera: static
+  light: embers + lamp; blue door light rimming Vey
+  cast:
+  - who: bram
+    do:
+    - pick_up
+    - stand
+    - guard
+    face: normal, frown, dash
+  - who: vey
+    do:
+    - reach
+    face: rage, frown, zigzag
+  fx: []
+  text: null
+  sfx:
+  - rain_outside
+  - stone_grinding
+  music: null
+  note: 'OVER Vey''s shoulder (huge grey shoulder foreground): Bram takes the sky-iron hammer down from its nail and plants himself in front of
+    the wall, apron on, tiny against the stone giant. Vey''s hand reaches past him for the empty nail.'
+  dur_plan: 1.4
+  t0: 2.1
+- id: c08_s002b
+  kind: silent
+  part: 2
+  lines: []
+  src: Bram strikes Vey's arm once and a slab of concrete falls off.
+  dur: 0.84
+  set: forge
+  size: close
+  camera: static
+  light: embers; a white spark burst at the hit
+  cast:
+  - who: bram
+    do:
+    - hammer
+    face: normal, frown, dash
+  - who: vey
+    do:
+    - flinch
+    face: rage, raised, zigzag
+  fx:
+  - impact_frame
+  text: null
+  sfx:
+  - hammer_ring_clean
+  - concrete_crack
+  - slab_thud
+  music: null
+  note: 'the one clean RING of the script: 2-frame strike + swoosh, impact frame on the hammer meeting the forearm; a slab of concrete the size
+    of a door panel shears off and slams to the floor, dust jumping. Hold 6 frames after the hit.'
+  dur_plan: 1.4
+  t0: 2.94
+- id: c08_s002c
+  kind: silent
+  part: 3
+  lines: []
+  src: Vey grabs the anvil and grows dark iron.
+  dur: 0.96
+  set: forge
+  size: insert
+  camera: snap_zoom
+  light: embers; iron sheen spreading
+  cast:
+  - who: vey
+    do:
+    - touch
+    - take
+    - transform
+    face: rage, frown, zigzag
+  fx:
+  - touch_count:vey_grey
+  text: null
+  sfx:
+  - hum_drop
+  - tick_fast
+  - iron_spread_creak
+  - anvil_groan
+  music: null
+  note: 'TOUCH COUNT (Vey''s cold grey ring, fast and greedy): his palm slaps the anvil, the ring spins past 3; dark iron floods up his arm and
+    over the concrete, and the anvil itself sinks and thins under his hand as he takes it. Cut wide at the end: Vey now dark iron, bigger, steam
+    rising where rain hits him.'
+  dur_plan: 1.6
+  t0: 3.78
+- id: c08_s002d
+  kind: silent
+  part: 4
+  lines: []
+  src: Bram drops the hammer to one hand and punches the iron arm. It dents.
+  dur: 0.84
+  set: forge
+  size: medium
+  camera: static
+  light: embers; one hard orange kick on the fist
+  cast:
+  - who: bram
+    do:
+    - swing_fist
+    face: rage, frown, zigzag
+  - who: vey
+    do:
+    - stagger
+    face: rage, raised, zigzag
+  fx:
+  - impact_frame
+  text: null
+  sfx:
+  - punch_on_metal
+  - metal_dent_bonk
+  music: null
+  note: 'Bram shifts the hammer to his left hand and throws a short right with his bare fist into the iron forearm: impact frame, a fist-shaped
+    dent caves in (the truck story, true). Vey''s arm jolts back; a reaction cut on Vey''s human eyes going wide, 4 frames.'
+  dur_plan: 1.4
+  t0: 4.74
+- id: c08_s002e
+  kind: silent
+  part: 5
+  lines: []
+  src: Bram does not step aside.
+  dur: 0.6
+  set: forge
+  size: insert
+  camera: static
+  light: embers; Vey's shadow sweeps across the floor
+  cast:
+  - who: bram
+    do:
+    - stand
+    - still
+    face: normal, frown, dash
+  fx: []
+  text: null
+  sfx:
+  - heavy_whoosh
+  music: null
+  note: insert on Bram's worn boots, planted on the floorboards by the wall; the huge shadow of the iron arm swings across them and over frame.
+    The boots do not move. Cut before any contact (death off screen).
+  dur_plan: 1.0
+  t0: 5.58
+- id: c08_s002f
+  kind: silent
+  part: 6
+  lines: []
+  src: Bram falls, both bare hands closed around the hammer.
+  dur: 0.72
+  set: forge
+  size: insert
+  camera: static
+  light: embers only, very low
+  cast:
+  - who: bram
+    do:
+    - fall_flat
+    face: closed, level, dash
+  fx: []
+  text: null
+  sfx:
+  - heavy_thud
+  music: null
+  note: only his two bare, burn-scarred hands locked around the hammer handle drop into frame onto the floorboards, embers skittering away. No
+    face, no body. One heavy thud.
+  dur_plan: 1.2
+  t0: 6.18
+- id: c08_s002g
+  kind: silent
+  part: 7
+  lines: []
+  src: 'Cut to the window from outside: the forge light flares once, then goes out. SFX/MUSIC: one clean ring of the hammer, a heavy thud, then
+    only rain.'
+  dur: 1.2
+  set: forge_exterior
+  size: wide
+  camera: static
+  light: night rain; the forge window the only warm square in the street, flares bright, then black
+  cast: []
+  fx:
+  - flash
+  text: null
+  sfx:
+  - rain_heavy
+  - gutter_overflow
+  music: null
+  note: 'same framing as c07_s019 (the window we held then): rain streaks, a cat under a cart; the window flares once and goes out. After that
+    only rain. Hold.'
+  dur_plan: 2.0
+  t0: 6.9
+- id: c08_s003
+  kind: narrator
+  lines:
+  - Iron beats an old man.
+  - He knew.
+  - He stayed.
+  dur: 4.28
+  set: forge
+  size: insert
+  camera: static
+  light: embers only, deep red; blue rain light from the door
+  cast:
+  - who: vey
+    do:
+    - still
+    face: normal, level, dash
+  - who: bram
+    do:
+    - still
+    face: normal, level, dash
+  fx:
+  - freeze
+  text: null
+  sfx:
+  - rain_outside
+  - iron_tick_cooling
+  - heartbeat_soft
+  music: piano_low
+  note: 'Vey''s iron fist hanging at his side, steaming in the cold air, rain dripping off the knuckles; the floor below out of frame. | then
+    (c08_s004, close, static): freeze-frame reprise from part 1, level on Bram''s face as he took the hammer down: calm, not surprised; slight
+    desaturation. | then (c08_s005, insert, static): freeze-frame reprise of the planted boots (part 5), the big shadow stopped across them.'
+  dur_plan: 4.9
+  t0: 8.1
+  merged:
+  - c08_s004
+  - c08_s005
+  audio:
+  - file: n08.mp3
+    start: 0.025
+    end: 1.689
+    at: 0.0
+  - file: n08.mp3
+    start: 1.689
+    end: 2.03
+    at: 1.86
+  - file: n08.mp3
+    start: 2.03
+    end: 3.704
+    at: 2.41
+- id: c08_s006
+  kind: narrator
+  lines:
+  - In the morning, the town will say the old man was too slow.
+  dur: 3.59
+  set: forge_exterior
+  size: wide
+  camera: push_in
+  light: grey morning, wet street, a thin mist
+  cast:
+  - who: townsfolk
+    n: 12
+    do:
+    - stand
+    - talk
+    - shrug
+    face: normal, sad, dash
+  fx: []
+  text: null
+  sfx:
+  - murmur_crowd
+  - crows
+  - drip
+  music: piano_low
+  note: 'flash-forward to the morning: townsfolk in coats gathered outside the broken door behind a rope, whispering, one man shrugging, one shaking
+    his head and miming a slow swing; crows on the gutter; the sign "BRAM. IRON." hanging by one hook. Push in toward the dark doorway.'
+  dur_plan: 5.8
+  t0: 12.38
+  audio:
+  - file: n08.mp3
+    start: 3.704
+    end: 7.095
+    at: -0.0
+- id: c08_s007
+  kind: narrator
+  lines:
+  - He was seventy-four.
+  - He was not slow.
+  dur: 3.4
+  set: forge
+  size: close
+  camera: static
+  light: warm memory light (chunk 4 evening fire)
+  cast:
+  - who: bram
+    do:
+    - hammer
+    face: normal, frown, dash
+  fx:
+  - odometer
+  - timelapse_ghost
+  - slowmo
+  - impact_frame
+  text: '74'
+  sfx:
+  - hammer_on_hot_iron_soft
+  - tick
+  - swoosh_fast
+  - punch_on_metal
+  music: piano_low
+  note: 'memory, warm and soft: Bram at the anvil, hammering without looking up (as in chunk 4). Odometer "74" rolls up in purple beside his head.
+    | then (c08_s008, insert, static): reprise of part 4 in slow motion, from the side: his fist arrives so fast it blurs even slowed down; the
+    dent caves in. Insert on fist and forearm only.'
+  dur_plan: 3.7
+  t0: 15.97
+  merged:
+  - c08_s008
+  audio:
+  - file: n08.mp3
+    start: 7.095
+    end: 9.035
+    at: 0.0
+  - file: n08.mp3
+    start: 9.035
+    end: 10.095
+    at: 2.14
+- id: c08_s009
+  kind: action
+  lines: []
+  src: 'Vey walks out empty-handed into the rain, toward the mountain. In his iron forearm there is a deep dent the shape of a fist. SFX: heavy
+    stone footsteps.'
+  dur: 1.4
+  set: mountain_town_night
+  size: wide
+  camera: static
+  light: night rain; first red glow at the peak; steam from his iron body where rain hits
+  cast:
+  - who: vey
+    do:
+    - walk
+    face: normal, sad, dash
+  fx: []
+  text: null
+  sfx:
+  - heavy_stone_footsteps
+  - rain_heavy
+  - steam_hiss
+  music: piano_low
+  note: 'LOW behind him in the street puddle: the iron giant walks up the road toward the mountain, hands empty and open, steam curling off him;
+    the dent catches a street lamp as he passes.'
+  dur_plan: 2.0
+  t0: 19.37
+- id: c08_s010
+  kind: narrator
+  lines:
+  - The truck story was true.
+  - Vey did not get the sky iron.
+  dur: 3.66
+  set: mountain_town_night
+  size: extreme_close
+  camera: track
+  light: night rain, street lamp
+  cast:
+  - who: vey
+    do:
+    - walk
+    face: normal, sad, dash
+  fx:
+  - timelapse_ghost
+  text: null
+  sfx:
+  - heavy_stone_footsteps
+  - rain_on_metal
+  music: piano_low
+  note: 'track with the forearm: a deep dent with four knuckle marks, rain pooling in it; a faint ghost of an old truck door with the same fist
+    dent fades over it (the rumour from chunk 4). | then (c08_s011, insert, static): his empty iron hand, open, rain running off the fingers;
+    it closes on nothing (echo of c06_s010).'
+  dur_plan: 5.8
+  t0: 20.77
+  merged:
+  - c08_s011
+  audio:
+  - file: n08.mp3
+    start: 10.095
+    end: 12.314
+    at: -1.4
+  - file: n08.mp3
+    start: 12.314
+    end: 14.754
+    at: 1.02
+- id: c08_s012
+  kind: narrator
+  lines:
+  - To take it, he would have to touch skin for three seconds.
+  dur: 4.1
+  set: forge
+  size: insert
+  camera: push_in
+  light: embers only, a red rim on the fingers
+  cast:
+  - who: vey
+    do:
+    - reach
+    - flinch
+    face: normal, raised, o
+  - who: bram
+    do:
+    - still
+    face: closed, level, dash
+  fx:
+  - touch_count:vey_grey
+  text: null
+  sfx:
+  - hum_drop
+  - tick
+  - ring_break
+  music: piano_low
+  note: 'flashback a minute earlier, hands only: Bram''s still bare fingers locked around the hammer handle on the floor; Vey''s giant iron fingertips
+    come down and stop one inch above them; the grey ring ticks once ("1"), cracks, and the fingers pull back. No face, no body.'
+  dur_plan: 5.4
+  t0: 24.43
+  audio:
+  - file: n08.mp3
+    start: 14.754
+    end: 18.654
+    at: -0.0
+- id: c08_s013
+  kind: narrator
+  lines:
+  - That is the one thing he is more afraid of than losing.
+  dur: 3.59
+  set: mountain_town_night
+  size: close
+  camera: push_in
+  light: night rain; red volcano glow on one side of his face
+  cast:
+  - who: vey
+    do:
+    - stop
+    - turn
+    - stare
+    face: normal, sad, dash
+  fx: []
+  text: null
+  sfx:
+  - rain_on_metal
+  - distant_rumble
+  music: piano_low
+  note: LOW, level with his human eyes as he stops on the road and looks back once at the dark forge; wet eyes in an iron face; he turns to the
+    glowing mountain. Slow push to the eyes.
+  dur_plan: 5.4
+  t0: 28.53
+  audio:
+  - file: n08.mp3
+    start: 18.654
+    end: 22.049
+    at: -0.0
+- id: c08_s014
+  kind: action
+  lines: []
+  src: 'dawn. Kirito pushes the broken door. Embers, cold anvil, and on the floor, the black hammer, its handle snapped. SFX: a creak, birds,
+    silence.'
+  dur: 2.1
+  set: forge
+  size: wide
+  camera: static
+  light: dawn, cold grey through the broken door, a shaft of light with dust in it; dead embers
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - open_door
+    - walk
+    - stop
+    face: normal, raised, o
+  fx: []
+  text: null
+  sfx:
+  - door_creak
+  - birds_dawn
+  - rain_drip
+  - silence
+  music: null
+  note: from deep inside, LOW on the floor, the black hammer in the foreground (handle snapped, silvery grain on the head), soft focus; the broken
+    door swings in and Kirito stands in the light shaft, gloves on, out of breath. Dust motes turn in the shaft, rain drips through a hole in
+    the roof, the anvil is gone (taken), the concrete slab lies by the wall.
+  dur_plan: 3.0
+  t0: 32.12
+- id: c08_s015
+  kind: narrator
+  lines:
+  - You come at dawn to say sorry.
+  - You have the sentence ready.
+  dur: 1.92
+  set: forge
+  size: medium
+  camera: push_in
+  light: dawn grey, the light shaft
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - stand
+    - stare
+    face: normal, raised, o
+  fx: []
+  text: null
+  sfx:
+  - birds_dawn
+  - rain_drip
+  - breath_shaky
+  music: null
+  note: 'level medium in the doorway; his breath fogs; he looks round for Bram (the stool knocked over, the apron gone from its hook). | then
+    (c08_s016, close, static): level close; his mouth opens on the first word and nothing comes out.'
+  dur_plan: 5.8
+  t0: 34.22
+  merged:
+  - c08_s016
+  audio:
+  - file: n08.mp3
+    start: 22.049
+    end: 24.16
+    at: -2.0
+  - file: n08.mp3
+    start: 24.16
+    end: 25.57
+    at: 0.31
+- id: c08_s017
+  kind: narrator
+  lines:
+  - You practiced it on the way, eleven times.
+  dur: 3.16
+  set: mountain_town_night
+  size: wide
+  camera: track
+  light: dawn variant, grey-blue sky, wet road, lamps still on
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - walk
+    - talk
+    face: normal, sad, dash
+  fx:
+  - timelapse_ghost
+  - odometer
+  text: '11'
+  sfx:
+  - footsteps_wet
+  - birds_dawn
+  - tick
+  music: null
+  note: 'memory of the walk over, side track: eleven ghost Kiritos along the road, each mouthing the sentence with a different hand gesture; odometer
+    counts up 1 to 11 in purple.'
+  dur_plan: 3.7
+  t0: 36.14
+  audio:
+  - file: n08.mp3
+    start: 25.57
+    end: 28.53
+    at: 0.0
+- id: c08_s018a
+  kind: silent
+  part: 1
+  lines: []
+  src: Kirito kneels.
+  dur: 0.96
+  set: forge
+  size: wide
+  camera: static
+  light: dawn grey shaft on the floor
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - kneel
+    face: normal, sad, dash
+  fx: []
+  text: null
+  sfx:
+  - rain_drip_roof
+  - knee_on_wood
+  music: piano_note_low
+  note: 'locked-off, high in the corner: he walks into the light shaft and kneels by the hammer. Rain drips through the roof into a puddle beside
+    him (live detail, rings in the puddle).'
+  dur_plan: 1.6
+  t0: 39.3
+- id: c08_s018b
+  kind: silent
+  part: 2
+  lines: []
+  src: He takes off his gloves.
+  dur: 0.84
+  set: forge
+  size: insert
+  camera: static
+  light: dawn grey
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - pull_glove_off
+    face: normal, sad, dash
+  fx: []
+  text: null
+  sfx:
+  - leather_slide
+  music: piano_note_low
+  note: 'insert on his hands: both gloves come off and drop. Marks clear: brass freckle on the left wrist, glass nail on the left index, rubber
+    knuckle; the right palm plain skin, turned up.'
+  dur_plan: 1.4
+  t0: 40.26
+- id: c08_s018c
+  kind: silent
+  part: 3
+  lines: []
+  src: He picks up the hammer with his bare right hand
+  dur: 0.96
+  set: forge
+  size: extreme_close
+  camera: static
+  light: dawn grey; the purple ring the only colour
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - pick_up
+    - touch
+    face: normal, sad, dash
+  fx:
+  - touch_count
+  text: null
+  sfx:
+  - hum_drop
+  - tick
+  - tick
+  music: piano_note_low
+  note: 'TOUCH COUNT, slow again: bare right fingers close on the snapped handle; the purple ring ticks "1", "2"... the silvery crosshatch of
+    the meteorite iron begins to shimmer at the contact point.'
+  dur_plan: 1.6
+  t0: 41.1
+- id: c08_s018d
+  kind: silent
+  part: 4
+  lines: []
+  src: and does not change, because Lilia is suddenly beside him holding his other wrist.
+  dur: 0.84
+  set: forge
+  size: insert
+  camera: static
+  light: dawn grey; the ring turns warm yellow
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - still
+    face: normal, sad, dash
+  - who: lilia
+    age: 14
+    do:
+    - catch_wrist
+    - hold_hands
+    face: normal, sad, frown
+  fx:
+  - touch_count:lilia_yellow
+  text: null
+  sfx:
+  - soft_chime
+  music: piano_note_low
+  note: on "3" a small bare hand (Lilia's, her right glove just pulled off and gripped in her other hand) closes on his LEFT wrist over the brass
+    freckle; the ring snaps to her warm yellow and the shimmer on the handle dies. No change.
+  dur_plan: 1.4
+  t0: 42.06
+- id: c08_s018e
+  kind: silent
+  part: 5
+  lines: []
+  src: 'He holds the hammer against his chest. SFX/MUSIC: rain dripping through the roof, one low piano note.'
+  dur: 1.2
+  set: forge
+  size: wide
+  camera: static
+  light: dawn grey shaft over both of them
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - kneel
+    - hold_to_chest
+    face: closed, sad, frown
+  - who: lilia
+    age: 14
+    do:
+    - kneel
+    - catch_wrist
+    face: normal, sad, frown
+  fx: []
+  text: null
+  sfx:
+  - rain_drip_roof
+  music: piano_note_low
+  note: 'back to the locked-off high corner of part 1: two small figures kneeling in the light, Kirito holding the hammer against his chest, Lilia
+    beside him holding his wrist; the drip into the puddle keeps time.'
+  dur_plan: 2.0
+  t0: 42.9
+- id: c08_s019
+  kind: narrator
+  lines:
+  - The hammer was in his hand when they found him.
+  - He was not waiting for you.
+  - He was guarding it for you.
+  dur: 6.15
+  set: forge
+  size: insert
+  camera: push_in
+  light: dawn grey
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - hold_to_chest
+    face: closed, sad, frown
+  - who: lilia
+    age: 14
+    do:
+    - kneel
+    - catch_wrist
+    face: normal, sad, frown
+  fx: []
+  text: null
+  sfx:
+  - rain_drip_roof
+  - wind_through_door
+  - birds_dawn
+  music: piano_sad
+  note: 'insert on the snapped handle against the purple hoodie: the leather wrap worn dark in the shape of Bram''s grip, finger grooves; Kirito''s
+    bare right fingers fit into them. | then (c08_s020, insert, tilt): tilt up the wall above the anvil''s empty spot to the empty nail; the chalk
+    tally at frame edge stays out of focus (revealed in chunk 9). | then (c08_s021, wide, pull_out): slow pull out through the broken door frame:
+    the two of them small in the shaft, the hammer at his chest; a bird lands on the broken door and flies off.'
+  dur_plan: 10.3
+  t0: 44.1
+  merged:
+  - c08_s020
+  - c08_s021
+  audio:
+  - file: n08.mp3
+    start: 28.53
+    end: 31.07
+    at: 0.0
+  - file: n08.mp3
+    start: 31.07
+    end: 32.64
+    at: 2.74
+  - file: n08.mp3
+    start: 32.64
+    end: 34.08
+    at: 4.51

@@ -1,0 +1,584 @@
+- id: c13_s001
+  kind: action
+  lines: []
+  src: 'weeks later, sunrise, the forge with a new door. Smoke from the chimney again. SFX: birdsong, one hammer stroke.'
+  dur: 2.1
+  set: forge_exterior
+  size: extreme_wide
+  camera: crane
+  light: soft sunrise, warm gold low from the right; birds; smoke from the chimney
+  cast: []
+  fx: []
+  text: null
+  sfx:
+  - birdsong
+  - hammer_stroke
+  music: warm_outro
+  note: 'weeks later. Crane down the narrow street at sunrise to the forge: a new unpainted orange door, smoke and sparks from the chimney again;
+    a cat on the wall, birds on the sign "BRAM. IRON."'
+  dur_plan: 3.0
+  t0: 0.0
+- id: c13_s002
+  kind: narrator
+  lines:
+  - The town rebuilds eleven houses.
+  - Some things it keeps.
+  dur: 2.23
+  set: mountain_town_night
+  size: wide
+  camera: pan
+  light: soft sunrise; the volcano quiet above, a thin plume
+  cast:
+  - who: townsfolk
+    do:
+    - hammer
+    - climb
+    - walk
+    face: normal, level, smile
+    n: 10
+  fx: []
+  text: null
+  sfx:
+  - hammering_far
+  - birdsong
+  - saw
+  music: warm_outro
+  note: 'pan along the main road: fresh pale timber roofs going up on burnt houses, people on ladders, a kid handing up nails | then (c13_s003,
+    insert, static): the steel lamp post from round one, still bent like toffee, left standing; someone hung a flower basket from it'
+  dur_plan: 4.6
+  t0: 2.1
+  merged:
+  - c13_s003
+  audio:
+  - file: n13.mp3
+    start: 0.02
+    end: 2.38
+    at: -2.0
+  - file: n13.mp3
+    start: 2.38
+    end: 3.845
+    at: 0.56
+- id: c13_s004
+  kind: narrator
+  lines:
+  - The black stone hill in the river stays.
+  - Children climb it now.
+  dur: 4.76
+  set: river_bridge
+  size: wide
+  camera: static
+  light: soft sunrise; mist off the river
+  cast:
+  - who: child
+    do:
+    - climb
+    - laugh
+    face: happy, raised, smile
+    n: 3
+  fx: []
+  text: null
+  sfx:
+  - river_flow
+  - birdsong
+  - kids_laughing
+  music: warm_outro
+  note: 'the black stone hill stands in the river beside the bridge, moss starting in its cracks | then (c13_s005, medium, static): low angle:
+    three children scramble up the hill; one sits on the top where the eyes were'
+  dur_plan: 5.800000000000001
+  t0: 4.33
+  merged:
+  - c13_s005
+  audio:
+  - file: n13.mp3
+    start: 3.845
+    end: 6.53
+    at: -0.0
+  - file: n13.mp3
+    start: 6.53
+    end: 8.209
+    at: 2.88
+- id: c13_s006
+  kind: action
+  lines: []
+  src: 'insert. Kirito''s arm, a silver-black crack line running down it like a scar. SFX: the forge fire.'
+  dur: 1.4
+  set: forge
+  size: insert
+  camera: static
+  light: forge fire orange plus cool morning light through the window; sparks; dust in the light shaft
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - still
+    face: normal, level, dash
+    state: skin
+  fx: []
+  text: null
+  sfx:
+  - forge_fire
+  music: warm_outro
+  note: 'Kirito''s bare right forearm, sleeve pushed up: the silver-black crack line from knuckle to elbow like a scar. marks: brass freckle L
+    wrist, glass nail L index, rubber knuckle, bark patch L elbow, tungsten stripe down the ribs, steel L shoulder, two glass fingers L hand,
+    silver-black crack line down the R forearm (knuckle to elbow); no gloves'
+  dur_plan: 2.0
+  t0: 9.09
+- id: c13_s007
+  kind: narrator
+  lines:
+  - The crack in your arm is iron that fell from the sky.
+  - You keep it.
+  dur: 3.28
+  set: forge
+  size: extreme_close
+  camera: track
+  light: forge fire orange plus cool morning light through the window; sparks; dust in the light shaft
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - still
+    face: normal, level, dash
+    state: skin
+  fx:
+  - glow
+  - timelapse_ghost
+  text: null
+  sfx:
+  - forge_fire
+  - meteor_whoosh_soft
+  music: warm_outro
+  note: 'track along the crack: inside it, the silvery crosshatch grain of sky-iron catches the fire; a ghost streak of a falling star crosses
+    it once | then (c13_s008, medium, static): he looks at it and leaves the sleeve up'
+  dur_plan: 7.0
+  t0: 10.49
+  merged:
+  - c13_s008
+  audio:
+  - file: n13.mp3
+    start: 8.209
+    end: 11.524
+    at: -1.4
+  - file: n13.mp3
+    start: 11.524
+    end: 12.495
+    at: 2.11
+- id: c13_s009
+  kind: action
+  lines: []
+  src: 'Vey works the bellows with bare human hands, clumsy, careful. A child brings him a broken toy and he takes it. SFX: bellows breathing,
+    a child''s laugh.'
+  dur: 2.1
+  set: forge
+  size: medium
+  camera: static
+  light: forge fire orange plus cool morning light through the window; sparks; dust in the light shaft
+  cast:
+  - who: vey
+    do:
+    - pump_bellows
+    - reach
+    face: normal, raised, dash
+    state: human
+  - who: child
+    do:
+    - walk
+    - reach
+    face: normal, raised, smile
+  fx:
+  - sparkles
+  text: null
+  sfx:
+  - bellows_breath
+  - child_laugh
+  - sparks
+  music: warm_outro
+  note: 'Vey, human, works the bellows with bare hands, too hard: a puff of ash into his face (comedy beat, he blinks it off); a small child brings
+    him a broken wooden horse and he takes it; concrete patch on his collarbone'
+  dur_plan: 3.0
+  t0: 13.77
+- id: c13_s010
+  kind: narrator
+  lines:
+  - Vey works the bellows.
+  - People hand him things now.
+  dur: 1.65
+  set: forge
+  size: close
+  camera: static
+  light: forge fire orange plus cool morning light through the window; sparks; dust in the light shaft
+  cast:
+  - who: vey
+    do:
+    - pump_bellows
+    face: normal, level, dash
+    state: human
+  - who: child
+    do:
+    - reach
+  fx:
+  - sparkles
+  text: null
+  sfx:
+  - bellows_breath
+  - soft_contact
+  music: warm_outro
+  note: 'his careful hands on the bellows handles; the fire breathes with each pump | then (c13_s011, insert, static): the child''s small hand
+    puts the broken toy into Vey''s big bare hand; their fingers touch and nobody flinches'
+  dur_plan: 4.6
+  t0: 15.87
+  merged:
+  - c13_s011
+  audio:
+  - file: n13.mp3
+    start: 12.495
+    end: 14.165
+    at: -2.0
+  - file: n13.mp3
+    start: 14.165
+    end: 15.74
+    at: -0.13
+- id: c13_s012
+  kind: action
+  lines: []
+  src: 'Lilia writes in the notebook at the bench. SFX: a pencil.'
+  dur: 1.4
+  set: forge
+  size: insert
+  camera: static
+  light: window light on the page
+  cast:
+  - who: lilia
+    do:
+    - write_notebook
+    face: normal, level, smile
+  fx: []
+  text: 'No. 148: A HAND.'
+  sfx:
+  - pencil
+  music: warm_outro
+  note: 'top-down on the notebook "MATERIALS TRIED": "No. 147 ..." above; her bare hand writes the new line'
+  dur_plan: 2.0
+  t0: 17.52
+- id: c13_s013
+  kind: narrator
+  lines:
+  - Lilia adds one to the list.
+  - She doesn't write whose hand.
+  - She doesn't have to.
+  dur: 4.33
+  set: forge
+  size: medium
+  camera: static
+  light: forge fire orange plus cool morning light through the window; sparks; dust in the light shaft
+  cast:
+  - who: lilia
+    do:
+    - write_notebook
+    - smile
+    face: normal, level, smile
+  - who: vey
+    do:
+    - pump_bellows
+    face: normal, level, dash
+    state: human
+  - who: kirito
+    age: 17
+    do:
+    - hammer
+    face: normal, level, dash
+    state: skin
+  fx:
+  - sparkles
+  text: null
+  sfx:
+  - pencil
+  - forge_fire
+  - bellows_breath
+  - hammer_stroke
+  music: warm_outro
+  note: 'Lilia at the bench, no gloves, underlines it once | then (c13_s014, close, static): she glances up across the forge | then (c13_s015,
+    wide, static): POV-wide from the bench: Vey at the bellows, Kirito at the anvil, all hands bare'
+  dur_plan: 7.5
+  t0: 18.92
+  merged:
+  - c13_s014
+  - c13_s015
+  audio:
+  - file: n13.mp3
+    start: 15.74
+    end: 17.585
+    at: -1.41
+  - file: n13.mp3
+    start: 17.585
+    end: 19.64
+    at: 0.64
+  - file: n13.mp3
+    start: 19.64
+    end: 20.879
+    at: 2.89
+- id: c13_s016
+  kind: action
+  lines: []
+  src: 'Kirito pulls a glowing bar from the fire and hammers it on Bram''s anvil. He dips it in the barrel slowly, a little at a time. It does
+    not crack. SFX: hammer, a long gentle hiss.'
+  dur: 2.1
+  set: forge
+  size: medium
+  camera: handheld
+  light: forge fire orange plus cool morning light through the window; sparks; dust in the light shaft
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - heat_in_forge
+    - hammer
+    - quench
+    face: normal, level, dash
+    state: skin
+  fx:
+  - sparkles
+  text: null
+  sfx:
+  - hammer_stroke
+  - gentle_hiss
+  music: warm_outro
+  note: 'he pulls a glowing bar from the fire with tongs, hammers it on Bram''s anvil (sparks fly at the lens), and starts dipping it into the
+    barrel a little at a time. marks: brass freckle L wrist, glass nail L index, rubber knuckle, bark patch L elbow, tungsten stripe down the
+    ribs, steel L shoulder, two glass fingers L hand, silver-black crack line down the R forearm (knuckle to elbow); no gloves'
+  dur_plan: 3.0
+  t0: 23.25
+- id: c13_s017
+  kind: narrator
+  lines:
+  - You cool it slowly.
+  - It doesn't crack.
+  dur: 1.5
+  set: forge
+  size: insert
+  camera: static
+  light: orange bar into dark water
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - quench
+    face: normal, level, dash
+    state: skin
+  fx: []
+  text: null
+  sfx:
+  - gentle_hiss
+  - drip
+  music: warm_outro
+  note: 'the bar enters the water a finger at a time; slow steam | then (c13_s018, insert, push_in): he lifts it out, turns it in the light: no
+    crack'
+  dur_plan: 3.7
+  t0: 25.35
+  merged:
+  - c13_s018
+  audio:
+  - file: n13.mp3
+    start: 20.879
+    end: 22.499
+    at: -2.0
+  - file: n13.mp3
+    start: 22.499
+    end: 23.844
+    at: -0.18
+- id: c13_s019
+  kind: action
+  lines: []
+  src: 'his left glove still hangs on Bram''s nail above the anvil, dusty. Under it, the chalk: "SOFT." SFX: the fire crackling.'
+  dur: 1.4
+  set: forge
+  size: insert
+  camera: tilt
+  light: forge fire orange plus cool morning light through the window; sparks; dust in the light shaft
+  cast: []
+  fx: []
+  text: null
+  sfx:
+  - forge_crackle
+  music: warm_outro
+  note: 'tilt down from the nail above the anvil: his left glove hangs there, dusty; under it the chalk "SOFT." (in-world chalk, not a caption)'
+  dur_plan: 2.0
+  t0: 26.85
+- id: c13_s020
+  kind: narrator
+  lines:
+  - You haven't worn a glove since.
+  - Bram never said one thing you made was good.
+  dur: 3.37
+  set: forge
+  size: medium
+  camera: static
+  light: forge fire orange plus cool morning light through the window; sparks; dust in the light shaft
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - hammer
+    face: normal, level, dash
+    state: skin
+  fx: []
+  text: null
+  sfx:
+  - hammer_stroke
+  - forge_fire
+  music: warm_outro
+  note: 'his bare hands working in the foreground, the glove on the nail soft behind | then (c13_s021, close, pan): pan across Bram''s empty stool,
+    his leather apron on a hook, to the chalk tally "TOUCHES: 214"'
+  dur_plan: 7.0
+  t0: 28.25
+  merged:
+  - c13_s021
+  audio:
+  - file: n13.mp3
+    start: 23.844
+    end: 25.635
+    at: -1.54
+  - file: n13.mp3
+    start: 25.635
+    end: 28.345
+    at: 0.46
+- id: c13_s022
+  kind: hold
+  lines: []
+  src: the cooled blade on the anvil, clean, Kirito's bare hand resting next to it.
+  dur: 1.2
+  set: forge
+  size: close
+  camera: static
+  light: forge fire orange plus cool morning light through the window; sparks; dust in the light shaft
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - still
+    face: normal, level, dash
+    state: skin
+  fx: []
+  text: null
+  sfx:
+  - forge_fire
+  music: warm_outro
+  note: the cooled blade on the anvil, clean; Kirito's bare hand resting next to it, crack line visible
+  dur_plan: 2.0
+  t0: 31.62
+- id: c13_s023
+  kind: narrator
+  lines:
+  - He would have said not yet.
+  - And he would have kept it.
+  - So, what would you touch first?
+  - Tell us in the comments.
+  dur: 7.58
+  set: forge
+  size: close
+  camera: static
+  light: warm faded memory tint
+  cast:
+  - who: bram
+    do:
+    - stare
+    face: normal, frown, dash
+  - who: kirito
+    age: 17
+    do:
+    - reach
+    face: normal, level, smile
+    state: skin
+  - who: lilia
+    do:
+    - present
+    face: happy, raised, smile
+  fx:
+  - flash
+  text: null
+  sfx:
+  - forge_fire
+  - metal_clink
+  - page_flip
+  music: warm_outro
+  note: 'memory: Bram level and close, looking down at a blade, unimpressed | then (c13_s024, medium, static): Kirito hangs the blade on the nail
+    where the hammer used to hang, next to the glove | then (c13_s025, medium, push_in): closing turn to camera: he turns from the anvil and looks
+    straight into the lens, holds his bare right palm out toward us | then (c13_s026, insert, static): Lilia holds the notebook up to the lens:
+    an empty line'
+  dur_plan: 11.2
+  t0: 32.82
+  merged:
+  - c13_s024
+  - c13_s025
+  - c13_s026
+  audio:
+  - file: n13.mp3
+    start: 28.345
+    end: 30.279
+    at: 0.0
+  - file: n13.mp3
+    start: 30.279
+    end: 31.999
+    at: 2.13
+  - file: n13.mp3
+    start: 31.999
+    end: 33.92
+    at: 4.05
+  - file: n13.mp3
+    start: 33.92
+    end: 35.125
+    at: 6.18
+- id: c13_s027
+  kind: narrator
+  lines:
+  - And subscribe.
+  - Still plastic.
+  - Still one second.
+  dur: 4.68
+  set: forge
+  size: insert
+  camera: static
+  light: forge fire orange plus cool morning light through the window; sparks; dust in the light shaft
+  cast:
+  - who: kirito
+    age: 17
+    do:
+    - reach
+    face: normal, raised, smile
+    state: skin
+  - who: lilia
+    do:
+    - laugh
+    face: happy, raised, smile
+  fx:
+  - touch_count
+  - end_card
+  text: null
+  sfx:
+  - forge_fire
+  - tick
+  - button_click
+  - laugh
+  - end_sting
+  music: warm_outro
+  note: 'his fingertip hovers over a big plain plastic subscribe button (no logo) on the bench | then (c13_s028, extreme_close, snap_zoom): touch_count:
+    the purple ring starts; a plastic shine flicks across the fingertip | then (c13_s029, medium, static): one tick only, he lets go after one
+    second, grinning; Lilia laughs behind; cut on the click to the fixed end card (channel name, "WHAT IF...", next film)'
+  dur_plan: 4.0
+  t0: 40.4
+  merged:
+  - c13_s028
+  - c13_s029
+  audio:
+  - file: n13.mp3
+    start: 35.125
+    end: 36.354
+    at: 0.0
+  - file: n13.mp3
+    start: 36.354
+    end: 37.525
+    at: 1.43
+  - file: n13.mp3
+    start: 37.525
+    end: 39.2
+    at: 2.8

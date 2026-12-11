@@ -14,11 +14,14 @@ This file is the only place that names the film being made now. `CLAUDE.md` and 
 | Path | What | Status |
 |---|---|---|
 | `film/absorb_touch/script.md` | the script: 13 chunks, 1,829 words, story v3 (forge, Vey, lava giant) | written; lint clean; two critic rounds (all criteria ≥ 4) |
-| `film/absorb_touch/tts.md` | TTS sheets | not started |
-| `film/absorb_touch/shots/` | shot tables and BIBLE.md | not started |
+| `film/absorb_touch/tts.md` | TTS sheets | ready |
+| `film/absorb_touch/voices.yml`, `lines/` | ElevenLabs `eleven_v4`: narrator Brock (user's choice), Kirito Will, Lilia Jessica, Bram Alden, Vey Mark; 41 clips, `timing.json` (311 sentences, cuts refined by `tools/refine_cuts.py`) | done |
+| `film/absorb_touch/shots/` | `BIBLE.md` + `c01.yml`…`c13.yml` | done: 266 shots, timed to the voice, 12:59, lint clean; 80 NEW items to build |
+| `film/absorb_touch/TEAM_PLAN.md` | lead + 3 helper sessions: who builds what | ready |
 
 ## Next steps
-1. TTS sheets, then voices (`tools/voice_gen.py`, dry run first: credits), then shot tables, timing and animatic, then animation on `proto/web3d/`.
+1. Build the NEW items in parallel sessions (`TEAM_PLAN.md`), then chunk scenes on `proto/web3d/` starting with c01.
+2. Channel devices in every film: `docs/SIGNATURES.md`. This film's special device: the touch count (`shots/BIBLE.md`).
 
 ## Next films (pre-production; production sessions ignore these)
 | Title | Folder | Genre | State |
