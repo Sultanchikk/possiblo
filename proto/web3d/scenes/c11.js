@@ -167,7 +167,7 @@ KDEF.s010 = { home: KOD, ground: true, abs: true, pose: t => keyed0([[21.18, STA
 const SINKF = t => t < 21.9 ? 0 : -0.14 * ss((t - 21.9) / 0.15);
 KDEF.s011 = { home: [KO, Math.PI / 2], ground: true, abs: true, pose: t => keyed0([[25.56, add(LOOKUP, { hp: -0.7 })], [26.3, add(LOOKUP, { hp: -0.5, yaw: 0.0 })], [26.96, add(STANDK, { yaw: -2.2, hp: -0.1 }), 'io']], t) };
 KDEF.s012 = { home: [KT, Math.PI / 2], ground: true, pose: tl => add(STANDK, { hp: -0.2 }) };
-KDEF.s013 = { home: [V3(KT.x, KT.y - 1.0, KT.z), -Math.PI / 2], ground: true, pose: tl => { const w = kWalk(tl, { v: 1.1, Tc: 1.3, lift: 0.05 }); return add(w, { lean: 0.3, hp: 0.1, _lzL: 0, _lzR: 0, LH: [0.25 + 0.15 * Math.sin(tl * 5), 0.3, 1.05], RH: [0.2, -0.3, 1.0] }); } };
+KDEF.s013 = { home: [V3(KT.x, KT.y - 1.0, KT.z), -Math.PI / 2], ground: true, pose: tl => { const r = kRun(tl, { v: 1.6, Tc: 0.65 }); return add(r, { lean: 0.45 + 0.1 * Math.abs(Math.sin(tl * Math.PI / 0.65)), hp: 0.15 }); } };   /* he runs after it, sinking a little at every step (heavy metal), falling behind */
 KDEF.s014a = KDEF.s013; KDEF.s014b = KDEF.s013; KDEF.s014c = KDEF.s013;
 // river: looks down at the hammer, pulls it, holds it
 KDEF.s015 = { home: [KB0, -2.3], ground: true, abs: true, pose: t => keyed0([[35.53, add(STANDK, { hp: 0.5 })], [35.85, add(STANDK, { hp: 0.55, LH: [0.0, 0.18, 0.78], cL: 0.6 }), 'out'], [36.1, add(STANDK, { hp: 0.5, LH: [0.0, 0.18, 0.8], cL: 1 })], [36.45, add(STANDK, { hp: 0.35, LH: [0.3, 0.22, 1.1], cL: 1 }), 'out'], [99, add(STANDK, { hp: 0.3, LH: [0.32, 0.2, 1.12], cL: 1 })]], t) };
