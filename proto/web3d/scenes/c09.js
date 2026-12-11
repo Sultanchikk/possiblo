@@ -161,7 +161,7 @@ shot('s002', 0, (t, k) => {
   useSet('forge', 'moon'); hideAll(); kPose(t); FORGE_LIVE.doorG.rotation.z = 1.4;
   const J = rig('K', story(t)), hand = J.wrR.clone().addScaledVector(J.wrR.clone().sub(J.elR).normalize(), 0.07), u = EASE.io(k / 2.6);
   look(hand.clone().add(ap(J.Y, 0.62 - 0.15 * u, -0.5 + 0.1 * u, 0.05)), hand.clone().add(V3(0, 0, 0.06)), 40 + 10 * u);
-  forgeOut(t, 2, { moon: hand.clone().setZ(0) });
+  forgeOut(t, 2, { moon: hand.clone().setZ(0) }); g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgb(176,172,190)'; g.fillRect(0, 0, W, H); g.restore();   // the close glove blooms to flat white: bring it down so the fingers read
   const pulse = 0.5 + 0.5 * Math.sin(k * 4); const [x, y] = chdXY(SNAP.localToWorld(V3(0, 0.3, 0))); g.save(); g.globalCompositeOperation = 'lighter'; const gr = g.createRadialGradient(x, y, 0, x, y, 140); gr.addColorStop(0, `rgba(200,215,255,${0.18 * pulse})`); gr.addColorStop(1, 'rgba(200,215,255,0)'); g.fillStyle = gr; g.fillRect(x - 140, y - 140, 280, 280); g.restore();
 });
 shot('s002', 2.6, (t, k) => {
