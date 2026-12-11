@@ -2,23 +2,23 @@
 
 Status per chunk (updated by the lead through the night):
 
-| Chunk | Session | State (09:05) | Motion QA | Critic (BLOCKER = visible at normal speed) | Video |
+| Chunk | Session | State (10:00) | Motion QA | Critic (BLOCKER = visible at normal speed) | Video |
 |---|---|---|---|---|---|
 | c01 | ch-B | round-4 list in progress (crater, roofs, memory, giant feet) | clean | 11 blockers | not yet |
 | c02 | ch-B | next: priest flick, father heave, cup, hand inserts | clean | 14 blockers | old preview only |
 | c03 | ch-B | round-5 repeats fixed (radiator, bark/moss, rip) | clean | round 6 running | not yet |
 | c04 | ch-B | **AT REFERENCE** | clean | 0 blockers (round 10) | **sent to you (78.6 s)** |
 | c05 | ch-C | **AT REFERENCE** | clean | 0 blockers (round 15) | **sent to you (67.7 s)** |
-| c06 | ch-C | s016 palm, near-miss hands | clean | round 15: 2 blockers | not yet |
+| c06 | ch-C | **AT REFERENCE** | clean | 0 blockers (round 22) | **sent to you (59.4 s)** |
 | c07 | ch-D | **AT REFERENCE** (forearm catch) | clean | 0 repeat blockers | **sent to you (49.9 s, −14 LUFS)** |
-| c08 | ch-D | round-13 repeats fixed | clean | round 14 running | not yet |
-| c09 | ch-D | round-13 repeats fixed (moon count, bridge, giant) | **2 OVERREACH (8.75, 24.0)** | round 14 running | not yet |
+| c08 | ch-D | round-15 blockers fixed (anvil sinks, Lilia on the wrist) | clean | round 16 running | not yet |
+| c09 | ch-D | round-15 blockers fixed; overreach fixed | clean | round 16 running | not yet |
 | c10 | ch-E | **AT REFERENCE** | clean | 0 repeat blockers | **sent to you (43.2 s)** |
 | c11 | ch-E | cold water, roof step, bank punch | clean | ~6 blockers | not yet |
-| c12 | ch-E | open palm, count pulses, Vey face | clean | 7 → fixing repeats | not yet |
-| c13 | ch-D after c09 | rework done earlier | clean | round 2: not at reference | not yet |
+| c12 | ch-E | all repeats fixed (palm, push-back, stone face) | clean | fresh critic running | not yet |
+| c13 | ch-C (from ch-D) | round 1: 4 contact blockers fixed | clean | round 2 running | not yet |
 
-All 13 chunks load and render stills with no page errors and no shader errors (lead check, 09:05). At reference and sent to you: c04, c05, c07, c10. Next: c03, c06, c12, c08.
+All 13 chunks load and render stills with no page errors and no shader errors (lead check, 10:00). At reference and sent to you: c04, c05, c06, c07, c10. Next: c03, c12, c08, c09, c13.
 Rule (you, 03:42): a chunk gets its 30 fps video only once a fresh critic finds no weak spots and the motion QA is clean.
 
 ## Needs you first thing
