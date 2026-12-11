@@ -20,6 +20,8 @@ Layers, all on the frame-exact shot timeline of tools/animatic.py (shot starts a
         _music_gain: -3               # dB on the music during this shot
 - MUSIC: the shot's `music` cue from tools/sound_synth.py; a cue plays on under the shots that list it (one continuous
   piece while the gaps are short), with crossfades between cues; `music: null` fades the music out.
+- tools/voicecheck.py joins words across pauses under 0.6 s, so a hit placed in a short pause between two lines (an
+  editing device of the reference) reads there as masking; the margins this script reports are measured on the words.
 - Ducking: under the voice the music drops 9 dB, beds 12 dB, one-shots 6 dB (30 ms attack, 350 ms release); then an
   automatic guard pulls the whole background down wherever it comes within 14 dB of the voice (rule: >= 12 dB).
   `duck_world` (touch-count hum) and `mute_world` (silence, hard cut) in map.yml act on music and beds.
@@ -38,7 +40,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB = os.path.join(ROOT, 'sfx_library')
 TARGET_LUFS, TP_CEIL = -14.0, -1.5
 DUCK = {"music": 8.0, "bed": 11.0, "hit": 5.0}
-MARGIN = 14.0            # the guard keeps the background this far under the voice; the check requires 12
+MARGIN = 15.0            # the guard keeps the background this far under the voice; the check requires 12
 MUSIC_LUFS = -23.0       # each music cue is set to this before ducking
 MUSIC_TRIM = {'title_sting': 5, 'round_drums': 2, 'fight_drums_start': 2, 'tension_rise': 1, 'piano_note_low': -1,
               'music_box_warm': -1, 'comedy_pizzicato': -1, 'grief_low_drone': -1, 'drone_lava_low': 1}
@@ -360,16 +362,17 @@ def mix(fdir, shots, cues, quiet=False, stems_dir=None, label='mix'):
     # ---- ducking under the voice
     ve = block_env(voice); act = (ve > db(-38)).astype(float)
     act = maximum_filter1d(act, 60)                                # bridge gaps under 60 ms between words
+    act = np.maximum(act, np.r_[act[40:], np.zeros(min(40, len(act)))])   # look-ahead: the background is down 40 ms before a word
     duck = lambda dd: to_samples(smooth_gain(1 - act * (1 - db(-dd)), 0.03, 0.35, 1000), N)[:, None]
     wg = world[:, None]
     mus = mus * duck(DUCK['music']) * wg; beds = beds * duck(DUCK['bed']) * wg; hits = hits * duck(DUCK['hit'])
     # guard: background >= MARGIN dB under the voice in every 200 ms window where the voice speaks
-    bg = mus + beds + hits; W = int(0.2 * SR); H = int(0.05 * SR); nb = max(1, (N - W) // H)
+    bg = mus + beds + hits; W = int(0.1 * SR); H = int(0.025 * SR); nb = max(1, (N - W) // H)
     gb = np.ones(N // BLK + 1)
     vf, bf = voice, bg              # full band, like tools/voicecheck.py
     for j in range(nb):
         a = j * H; v = rms_db(vf[a:a + W])
-        if v < -45: continue
+        if v < -42: continue
         over = rms_db(bf[a:a + W]) - (v - MARGIN)
         if over > 0:
             p, q = a // BLK, (a + W) // BLK; gb[p:q] = np.minimum(gb[p:q], db(-over))
