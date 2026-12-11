@@ -43,13 +43,17 @@ const zr = TOWN.zr;
 
 // ================================================================ characters
 const KC = makeChar('K'); kmatChar(KC);
+Object.assign(EMO.calm, { mouth: 'flat' });   // neutral, not smug (README: Neutral mouths)
 kmarks(KC, CK, { freckle: true, rubber: true, bark: true, tungsten: true, steelShoulder: true, glassFingers: true, wornGlove: true });
+// critic: a whole steel upper arm read as a plank he carries; keep the steel to the deltoid cap (the patch + ragged rip), the sleeve stays on the arm
+KC.o.uaL.material = KC.o.uaR.material; if (KC.marks.partMats) KC.marks.partMats = KC.marks.partMats.filter(([o]) => o !== KC.o.uaL);
+const noElbowFray = () => { if (KC.marks.parts.elbowFray) KC.marks.parts.elbowFray.visible = false; };
 setBare(KC, 'L', true);
 GRP.K = Object.values(KC.o).filter(m => m && m.isObject3D);
-EMO.grim = { lid: 0.3, tilt: 0.32, lidB: 0.1, open: 1, pup: 0.85, lx: 0, ly: 0, by: 0.095, bin: -0.022, bout: 0.008, arch: 0, mouth: 'line' };
-EMO.sadK = { lid: 0.34, tilt: -0.5, lidB: 0.06, open: 0.96, pup: 1, lx: 0, ly: 0, by: 0.106, bin: 0.024, bout: -0.012, arch: 0.004, mouth: 'line' };
-EMO.soft = { lid: 0.18, tilt: -0.2, lidB: 0.04, open: 1.02, pup: 1, lx: 0, ly: 0, by: 0.11, bin: 0.012, bout: -0.004, arch: 0.01, mouth: 'line' };
-EMO.breath = { lid: 0.32, tilt: 0.25, lidB: 0.1, open: 1, pup: 0.85, lx: 0, ly: 0, by: 0.097, bin: -0.016, bout: 0.006, arch: 0, mouth: 'line' };
+EMO.grim = { lid: 0.3, tilt: 0.32, lidB: 0.1, open: 1, pup: 0.85, lx: 0, ly: 0, by: 0.095, bin: -0.022, bout: 0.008, arch: 0, mouth: 'flat' };
+EMO.sadK = { lid: 0.34, tilt: -0.5, lidB: 0.06, open: 0.96, pup: 1, lx: 0, ly: 0, by: 0.106, bin: 0.024, bout: -0.012, arch: 0.004, mouth: 'down' };
+EMO.soft = { lid: 0.18, tilt: -0.2, lidB: 0.04, open: 1.02, pup: 1, lx: 0, ly: 0, by: 0.11, bin: 0.012, bout: -0.004, arch: 0.01, mouth: 'down' };
+EMO.breath = { lid: 0.32, tilt: 0.25, lidB: 0.1, open: 1, pup: 0.85, lx: 0, ly: 0, by: 0.097, bin: -0.016, bout: 0.006, arch: 0, mouth: 'flat' };
 
 // the lava giant: 30 m, walks down the road (-y); slow heavy steps (one every 1.5 s)
 const gBase = P0({ hz: 0.7, lean: 0.14, hp: 0.12, stepH: 0.2, LH: [0.1, 0.36, 0.66], RH: [0.1, -0.36, 0.66], LHc: CURL.fist, RHc: CURL.fist });
@@ -68,7 +72,7 @@ const VEY = CK.person('vey', { home: [V3(-1.4, -3.1, 0), Math.PI / 2 + 0.35], s:
   face: [[[0, { lid: 0.04, tilt: -0.35, lidB: 0, open: 1.0, pup: 1, by: 0.11, bin: 0.03, bout: -0.014, arch: 0.006, mouth: 'sad' }]], [7.3, 9.9], [[6.4, 0.1, -0.3], [8.2, -0.6, -0.4], [9.6, 0.3, -0.5]]] });
 // townsfolk giving him a wide berth: they walk straight lines past, heads turned to him
 const FOLK = [];
-const folkPaths = [[V3(-9, -9, 0), 0.62, 0], [V3(6.5, -10.5, 0), 2.2, 1], [V3(-10, 3.5, 0), -0.35, 2], [V3(8, 2, 0), Math.PI + 0.45, 3], [V3(-3, -12.5, 0), 0.95, 4], [V3(10, -6, 0), 2.7, 5], [V3(-5.7, -6.4, 0), 0.4, 6]];   // the last one passes close to him (scale: Vey is 3 m) and stares
+const folkPaths = [[V3(-9, -9, 0), 0.62, 0], [V3(6.5, -10.5, 0), 2.2, 1], [V3(-10, 3.5, 0), -0.35, 2], [V3(8, 2, 0), Math.PI + 0.45, 3], [V3(-3, -12.5, 0), 0.95, 4], [V3(10, -6, 0), 2.7, 5], [V3(-5.9, -7.6, 0), 0.4, 6]];   // the last one passes close behind him (scale: Vey is 3 m) and stares
 folkPaths.forEach(([p, yaw, i]) => FOLK.push(CK.townsfolk(40 + i, { home: [p, yaw], keys: CK.walkKeys(-1 - i * 0.37, 0, 14, { L: 0.6, T: 0.55, sw: 0.1, base: P0({ hyw: (i % 2 ? 1 : -1) * 0.5 }) }).map(([t, p2, e]) => [t + 6.0, p2, e]),
   face: [[[0, i % 2 ? 'normal, frown, dash' : 'normal, raised, dash']], [6.9 + i * 0.4, 9.3 + i * 0.3], [[6.4, (i % 2 ? 1 : -1) * 0.6, 0]]] })));
 for (const c of [VEY, ...FOLK]) CK.pose(c, 0);
@@ -143,9 +147,9 @@ for (const k of ['bed', 'cat', 'fx3d']) for (const o of GRP[k]) o.visible = fals
 // ================================================================ helpers
 const ALL = () => Object.keys(GRP);
 for (const n in GRP) GRP[n] = GRP[n].filter(Boolean);
-function show(...names) { const on = new Set(names); for (const n of ALL()) for (const o of GRP[n]) o.visible = on.has(n); showMarks(KC, on.has('K')); if (!on.has('fx3d')) for (const o of GRP.fx3d) o.visible = false; }
+function show(...names) { const on = new Set(names); for (const n of ALL()) for (const o of GRP[n]) o.visible = on.has(n); showMarks(KC, on.has('K')); noElbowFray(); if (!on.has('fx3d')) for (const o of GRP.fx3d) o.visible = false; }
 function setLook(name, fogMul = 1) { const L = LOOKS[name]; scene.background = L.bg; scene.fog = L.fog ? L.fog.clone() : null; if (scene.fog && scene.fog.density) scene.fog.density *= fogMul; }
-const out3d = () => { gl.render(scene, cam); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.filter = 'none'; g.drawImage(gl.domElement, 0, 0); };
+const out3d = () => { if (QA_RUN) return; gl.render(scene, cam); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.filter = 'none'; g.drawImage(gl.domElement, 0, 0); };
 const tipR = () => { const f = KC.o.f0bR, d = V3(0, 0, 1).applyQuaternion(f.quaternion); return f.position.clone().addScaledVector(d, 0.04); };
 const tipL = () => { const f = KC.o.f0bL, d = V3(0, 0, 1).applyQuaternion(f.quaternion); return f.position.clone().addScaledVector(d, 0.04); };
 // Kirito: one global face track over chunk time (reacts to every line and event), keys per shot set HOME.K / KEYS.K
@@ -233,10 +237,10 @@ shot(6.41, 10.95, 's004', (k, t) => {
 // ---- c01_s005 (10.95-13.94) tilt down from the glowing crater, along the fresh lava river down the slope, to the giant at its end: he IS the mountain's inside walking
 shot(10.95, 13.94, 's005', (k, t) => {
   setLook('town', 0.55); show('town', 'giant');
-  const end = TOWN.LIVE.lavaPts[TOWN.LIVE.lavaPts.length - 1], gy = end.y - 22, gh = gHome(6, gy, end.x + 6, TOWN.terrainH(end.x + 6, gy) - 0.4);
+  const gh = gHome(6, 52, -1);   /* the tilt ends on him, standing in the street below the lava */
   const J = poseG(6 + k * 0.7, gh); giantDrips(t, J);
-  const u = EASE.io(clamp(k / 2.6, 0, 1)), cp = V3(-1.6, -6, zr(-6) + 2.2);
-  look(cp, TOWN.VOLC.peak.clone().add(V3(0, 0, 20)).lerp(J.hc.clone().add(V3(0, 0, -6)), u), lerp(38, 30, u));
+  const u = EASE.io(clamp(k / 2.6, 0, 1)), cp = V3(-1.2, -6, zr(-6) + 3.6);
+  look(cp, TOWN.VOLC.peak.clone().add(V3(0, 0, 20)).lerp(J.hc.clone().add(V3(0, 0, -4)), u), lerp(38, 30, u));
   TOWN.live(t); out3d(); giantGlow(J); TOWN.rain2d(Math.floor(t * 30)); TOWN.grade(5); rainFG(t, 36, 0.22);
 });
 // ---- c01_s006 (13.94-15.62) top-down crane over the roofs: the glow creeps across the tiles toward one lit window; a cat runs along a gutter; chimneys steam
@@ -336,7 +340,7 @@ shot(29.3, 30.8, 's014', (k, t) => {
   setLook('garage'); show('garage', 'K', 'lim');
   setBare(KC, 'R', true);
   const kp = [V3(-0.15, 2.7, 0), 0.25], kk = PK(KS, { RH: [0.4, -0.02, 0.92], cR: 0.55, prR: 0.3, poleR: [-0.3, -0.8, -0.6], hp: -0.3, hyw: -0.2 });   // same hold as the c02 s031 match cut
-  poseK(t, kp, [[0, kk]]); showMarks(KC, true); setBare(KC, 'R', true);
+  poseK(t, kp, [[0, kk]]); showMarks(KC, true); noElbowFray(); setBare(KC, 'R', true);
   const palm = KC.o.glR.position.clone();
   LIM.home = [V3(0.62, 2.96, 0), Math.PI + 0.25]; LIM.keys = [[0, P0({ LH: [0.3, 0.05, 0.92], LHc: CURL.grip, hp: -0.3, hyw: 0.2 })]];
   CK.hold(LIM, 'L', () => [palm.clone().add(V3(0.035, 0.0, -0.01)), 1]); LIM._c.clear(); CK.pose(LIM, t);
@@ -398,7 +402,7 @@ shot(36.79, 40.35, 's018', (k, t) => {
   setLook('town'); show('town', 'giant');
   const J = poseG(16.5 + k * 0.35, gHome(16.5, 58, -1)); giantDrips(t, J);
   const f = ap(J.Mh, 1, 0, 0), u = EASE.io(clamp(k / 3.56, 0, 1));
-  look(J.hc.clone().addScaledVector(f, lerp(30, 24, u)).add(V3(0, 0, -15)), J.hc.clone().add(ap(J.Mh, 0, 0, 0.55)), lerp(85, 95, u));
+  look(J.hc.clone().addScaledVector(f, lerp(30, 24, u)).add(V3(0, 0, -5)), J.hc.clone().add(ap(J.Mh, 0, 0, 0.75)), lerp(85, 100, u));   /* nearer his eye line: the eyes read, not the chin */
   TOWN.live(t); out3d(); steamAt(t, J.hc.clone().add(ap(J.Mh, 2.2, 0, 2.4)), 22, 3.2, 4.5, 0.26, 18); TOWN.rain2d(Math.floor(t * 30)); TOWN.grade(21); rainFG(t, 40, 0.25);
 });
 // ---- c01_s019 (40.35-43.96) over the shoulder from behind his right side: the gloved right hand opens and closes at his hip; the giant fills the frame ahead
@@ -408,7 +412,7 @@ shot(40.35, 43.96, 's019', (k, t) => {
   setLook('town'); show('town', 'K', 'giant');
   const home = [V3(0.6, 19, zr(19)), YAWK]; poseK(t, home, WALK2); const J = poseG(18 + k * 0.5, gHome(18, 46, -1)); giantDrips(t, J);
   const Jk = rig('K', t);
-  look(Jk.hip.clone().add(ap(Jk.Y, -1.1, -0.75, 0.1)), Jk.hip.clone().add(ap(Jk.Y, 6, -0.5, 4.4)), 19, 0.0);
+  look(Jk.hip.clone().add(ap(Jk.Y, -0.5, -0.62, -0.12)), Jk.hip.clone().add(ap(Jk.Y, 6, 0.6, 2.5)), 20, 0.0);   /* behind his right hip: the glove big in the lower right, the giant ahead */
   TOWN.live(t); out3d(); TOWN.rain2d(Math.floor(t * 30)); TOWN.grade(22); rainFG(t, 44, 0.28);
 });
 // ---- c01_s020 (43.96-45.5) reverse: Kirito walks toward us, lit by the lava ahead of him; Lilia small and far behind on the road, the only warm colour
@@ -480,7 +484,13 @@ function footFx(kl, foot, t) {   // kl = time since the foot landed
 
 // ================================================================ frame
 let lastId = '';
+// motion QA (lead rule): node render3d.mjs c01 --stills /tmp/qa -77 prints CK.qa for every cast character in every shot it is visible in
+let QA_RUN = false;
+function runQA(fps = 10) { const CAST = [VEY, LIL, LIM, ...FOLK].filter(Boolean), list = [];
+  QA_RUN = true; for (const S of SHOTS) { renderFrame(S.t0 + 0.02); for (const ch of CAST) if (ch.all && ch.all.some(m => m.visible)) list.push([ch, S.t0 + 0.02, S.t1 - 0.02]); }
+  const r = CK.qa(list, 0, 0, t => renderFrame(t), fps); QA_RUN = false; return r; }
 function renderFrame(t) {
+  if (t === -77) { runQA(); return; }
   t = clamp(t, 0, DUR - 1e-4);
   cache.clear(); for (const c of [G1, VEY, LIL, LIM, ...FOLK]) c._c.clear();
   story = tt => tt; bagSurface = (t2, h) => h.clone(); SPREAD.uRadius.value = 0; adultScale(KC);

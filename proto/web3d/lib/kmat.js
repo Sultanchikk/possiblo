@@ -75,7 +75,12 @@ vec3 kshade(vec3 B, vec3 Mi, vec3 S, vec3 SP, float SK, int P, float lf, vec3 n,
       float aa = fwidth(lf) * 1.5, kB = smoothstep(uStep - aa, uStep + aa, lf), kM = smoothstep(uStep * 0.4 - aa, uStep * 0.4 + aa, lf);
       vec3 cc = mix(uHasMid > 0.5 ? mix(uShade, uMid, kM) : uShade, uBase, kB);
       cc *= diffuseColor.rgb;
-      vec3 nn = normalize(vNormal), vv = normalize(vViewPosition);
+      #ifdef FLAT_SHADED
+      vec3 nn = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition)));
+      #else
+      vec3 nn = normalize(vNormal);
+      #endif
+      vec3 vv = normalize(vViewPosition);
       float fr = 1.0 - abs(dot(nn, vv));
       cc = mix(cc, uRim, step(0.62, fr) * step(uStep * 0.8, lf) * uRimAmt);
       vec3 own = cc;

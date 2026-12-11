@@ -73,7 +73,12 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
       float lf = dot(outgoingLight, vec3(0.3333)) * 3.14159 / lum0;
       vec3 cc = lf > uStep ? uBase : ((uHasMid > 0.5 && lf > uStep * 0.4) ? uMid : uShade);
       cc *= diffuseColor.rgb;
-      float fr = 1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition)));
+      #ifdef FLAT_SHADED
+      vec3 nrmF = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition)));   // geometry without normals: three.js compiles it flat-shaded, no vNormal
+      #else
+      vec3 nrmF = normalize(vNormal);
+      #endif
+      float fr = 1.0 - abs(dot(nrmF, normalize(vViewPosition)));
       cc = mix(cc, uRim, step(0.62, fr) * step(uStep * 0.8, lf) * uRimAmt);
       if (uSpec > 0.0) cc = mix(cc, uSpecCol, smoothstep(uStep * 7.0, uStep * 9.0, lf) * uSpec);
       if (uHasE > 0.5) cc += tri(uEMap) * uECol * uEAmt;
@@ -200,7 +205,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     if (b === 'frown') Object.assign(G2, { by: 0.092, bin: -0.032, bout: 0.014, arch: -0.004, tilt: e === 'normal' ? 0.35 : G2.tilt });
     else if (b === 'raised') Object.assign(G2, { by: 0.128, bin: 0.01, bout: 0.004, arch: 0.016, lid: e === 'normal' ? 0.05 : G2.lid });
     else if (b === 'sad') Object.assign(G2, { by: 0.104, bin: 0.024, bout: -0.012, arch: 0.004, tilt: e === 'normal' ? -0.55 : G2.tilt, lid: e === 'normal' ? 0.36 : G2.lid });
-    G2.mouth = { dash: 'line', none: 'line', smile: 'smile', o: 'o', shout: 'shout', grim: 'grim', zigzag: 'zigzag', tears: 'sad', smirk: 'smirk', frown: 'sad', sad: 'sad', teeth: 'zigzag', snarl: 'zigzag' }[m] || 'line';
+    G2.mouth = { dash: 'flat', none: 'flat', smile: 'smile', o: 'o', shout: 'shout', grim: 'grim', zigzag: 'zigzag', tears: 'sad', smirk: 'smirk', frown: 'sad', sad: 'sad', teeth: 'zigzag', snarl: 'zigzag', line: 'line' }[m] || 'flat';   // neutral = 'flat' (the core 'line' curves up and reads smug)
     G2.tears = m === 'tears' ? 1 : 0;
     return G2;
   }
@@ -475,8 +480,8 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
       // deep lines: crow's feet and the nasolabial fold
       for (const s of [-1, 1]) { F.stroke([[s * 0.118, 0.02], [s * 0.135, 0.008]], 0.004, 0.003, 8, 0.0046); F.stroke([[s * 0.118, 0.032], [s * 0.138, 0.034]], 0.004, 0.003, 8, 0.0046); F.stroke(quad([s * 0.06, -0.04], [s * 0.085, -0.07], [s * 0.08, -0.1]), 0.005, 0.003, 8, 0.0046); } },
     build(ch, k) {
-      // white fringe around the back of the bald head, ear to ear: a band of the head shell with a ragged lower edge
-      hairBand(ch, mt('fringe2', () => toon('#ece8e2', '#8a847c', { rim: '#ffffff', rimAmt: 0.6, mid: '#c4beb6' })), { lo: -0.52, hi: -0.24, front: -0.2, k: 1.025, tuft: 0, calm: 1 });   // soft white horseshoe, no rock texture
+      // (no fringe: from behind, any white band read as a toothy mouth on the back of his skull; bald Bram)
+      if (false) hairBand(ch, mt('fringe2', () => toon('#ece8e2', '#8a847c', { rim: '#ffffff', rimAmt: 0.6, mid: '#c4beb6' })), { lo: -0.52, hi: -0.24, front: -0.2, k: 1.025, tuft: 0, calm: 1 });   // soft white horseshoe, no rock texture
       for (const sd of [-1, 1]) attach(ch, 'head', k.E3(0.018, 0.012, 0.032, SKIN(), 0.004), [-0.015, sd * 0.195, -0.03]);   // ears
       // apron: split-leather bib + skirt to the knee, neck strap, waist ties, chest pocket with a pencil, rivets, scorch marks (texture)
       const AP = mt('apron', () => toonT('#7a5032', '#30190a', { map: TX.apron, ts: 3.2, rim: '#ffc890', rimAmt: 0.85, mid: '#583520' })); AP.side = THREE.DoubleSide;
@@ -486,7 +491,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
       attach(ch, 'chest', k.E3(0.012, 0.07, 0.05, AP, 0.004), [0.143, 0.05, 0.3]);   // pocket
       attach(ch, 'chest', k.C(0.09, 0.006, 0.006, mt('pencil', () => toon('#e8b020', '#8a5a08', { rim: '#fff' })), 0.002), [0.15, 0.075, 0.3]);
       for (const sd of [-1, 1]) { attach(ch, 'neck', M(G(tubeGeo([V3(0.11, sd * 0.13, -0.2), V3(0.06, sd * 0.1, -0.02), V3(-0.02, sd * 0.06, 0.03), V3(-0.08, 0, 0.0)], 0.012, 6)), AP, 0.003));
-        attach(ch, 'chest', k.E3(0.008, 0.008, 0.008, mt('rivet', () => toon('#d8c8a0', '#6a5a3a', { rim: '#ffffff', rimAmt: 1 })), 0.002), [0.145, sd * 0.13, 0.48]);
+        attach(ch, 'neck', k.E3(0.008, 0.008, 0.008, mt('rivet', () => toon('#d8c8a0', '#6a5a3a', { rim: '#ffffff', rimAmt: 1 })), 0.002), [0.122, sd * 0.13, -0.2]);   // on the strap end (it rides with the neck strap, not the chest)
         attach(ch, 'pelvis', M(G(tubeGeo([V3(0.11, sd * 0.15, 0.1), V3(0.02, sd * 0.19, 0.1), V3(-0.1, sd * 0.13, 0.1), V3(-0.13, sd * 0.02, 0.06)], 0.01, 6)), AP, 0.003)); }
       // rope forearms: tendons/veins on the bare forearms
       for (const sn of ['L', 'R']) { const vein = M(new THREE.BufferGeometry(), mt('vein', () => toon('#2c2238', '#120c18', { rim: '#d8c8ff', rimAmt: 1 })), 0.004); ch.all.push(vein);

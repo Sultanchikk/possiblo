@@ -110,7 +110,7 @@ let RAM = { contact: V3(), home: V3(), x: 0 };
 function ramPose(tl) { // tl = chunk time
   const run = kRun(tl - RUN_T0, RUNO);
   const pre = add(run, { twist: run.twist * 0.5 - 0.25, lean: 0.42 });
-  const hitP = KA({ hx: RAM.x, hz: 0.7, lean: 0.55, twist: -0.95, roll: 0.35, hp: -0.2, hyw: 0.6, LF: [RAM.x + 0.25, 0.16], RF: [RAM.x - 0.75, -0.12], cL: 1, cR: 1, LH: [RAM.x - 0.05, 0.3, 0.95], RH: [RAM.x + 0.1, -0.1, 1.15], poleL: [-0.6, 1, -0.2], poleR: [-0.6, -0.4, -0.4], idle: 0 });
+  const hitP = KA({ hx: RAM.x, hz: 0.7, lean: 0.55, twist: -0.95, roll: 0.35, hp: -0.2, hyw: 0.6, LF: [RAM.x + 0.25, 0.16], RF: [RAM.x - 0.75, -0.12], cL: 1, cR: 1, LH: [-0.28, 0.32, 0.72], RH: [-0.45, -0.28, 0.82], poleL: [-0.6, 1, -0.2], poleR: [-0.6, -0.4, -0.4], idle: 0 });   // arms swept back: the left shoulder leads
   if (tl < T_RAM - 0.12) return run;
   if (tl < T_RAM - 0.066) return pre;
   if (tl < T_RAM) return keyed0([[T_RAM - 0.066, pre], [T_RAM, hitP, 'snap']], tl);
@@ -197,8 +197,8 @@ function runFx(t, a, b) { // sparks + splashes at Kirito's touchdowns
   return t2 => footStrikes(t2, a, b, (td, s) => { const J = rig('K', story(td + 0.01)), p = J['an' + s], [x, y, z] = prj(p); if (z < 1) sparks2d(x, y + 8, t2 - td, Math.floor(td * 100), 16); }); }
 function runEmit(a, b) { footStrikes(b, a, b, (td, s) => { const J = rig('K', story(td + 0.01)), p = J['an' + s].clone(); EMIT.push({ at: () => p, t0: td, t1: td + 0.05, n: 4, life: 0.5, rise: 0.3, spread: 0.25, size: 0.35, grow: 1.5, op: 0.35, col: '#e0d0d0', seed: Math.floor(td * 77) }); }); }
 SHOT.s005 = (t, tl) => { kUse('s005'); GIANT_ON = true; GIANT.home = [GH0, -Math.PI / 2]; GIANT.keys = gKeysRam; runEmit(8.6, t);
-  const J = kJ(t), y = J.hip.y; const cy = y - 1.9 + 0.2 * tl;
-  return { cam: [V3(-3.3, cy, townZ(cy) + 0.45), V3(-0.8, y + 9, townZ(y + 9) + 7.5), 17], post: [runFx(t, 8.6, 10.3)] }; };
+  const J = kJ(t), y = J.hip.y, cy = y + 0.4;
+  return { cam: [V3(J.hip.x + 3.4, cy, townZ(cy) + 0.55), V3(J.hip.x, y + 2.2, townZ(y + 2.2) + 1.6), 20], post: [runFx(t, 8.6, 10.3)] }; };
 SHOT.s006 = (t, tl) => { kUse('s006'); GIANT_ON = true; GIANT.home = [GH0, -Math.PI / 2]; GIANT.keys = gKeysRam;
   const J = kJ(t), f = facing(J), left = V3(-f.y, f.x, 0); const tgt = J.hc.clone().add(V3(0, 0, -0.18)).addScaledVector(left, 0.05);
   return { cam: [tgt.clone().addScaledVector(left, 0.78).addScaledVector(f, 0.62).add(V3(0, 0, 0.05)), tgt, 34],
@@ -287,7 +287,7 @@ SHOT.s012b = (t, tl) => { kUse('s012b'); TOFF = t2 => 0.75; const J = kJ(t), f =
   return { cam: [tg.clone().addScaledVector(f, 0.95).addScaledVector(left, 0.3).add(V3(0, 0, 0.32)), tg.clone().addScaledVector(left, 0.06).add(V3(0, 0, 0.08)), 30], toffee: 1, heat: 0.8,
     render: t2 => FX.split([...KPARTS, HAMMER, ...Object.values(MARKS), TOFFEE, ...HEATS.map(h => h[1]), HEATT], () => FX.speedBG(t2, { dir: -0.6, dark: 0.45 })) }; };
 const TC2 = { t0: 24.5, ticks: [0.12, 0.27, 0.44], pace: 'snap', color: 'purple', tint: '#f0fbff', r: 140 };
-KDEF.s012c = { home: [KROLL, KDYAW + 0.6], ground: true, pose: tl => keyed0([[0, add(KNEEL, { LH: [0.2, 0.08, 0.95], cL: 0.5, wfL: 0.4, hp: 0.3, lean: 0.2 })], [0.25, add(KNEEL, { LH: [0.34, 0.12, 1.12], cL: 0.55, prL: -1.2, wfL: 0.2, hp: 0.32, lean: 0.18 }), 'out'],
+KDEF.s012c = { home: [KROLL, KDYAW + 0.6], ground: true, pose: tl => keyed0([[0, add(KNEEL, { LH: [0.24, 0.1, 1.2], cL: 0.5, wfL: 0.4, hp: 0.3, lean: 0.2 })], [0.25, add(KNEEL, { LH: [0.36, 0.12, 1.45], cL: 0.55, prL: -1.2, wfL: 0.2, hp: 0.32, lean: 0.18 }), 'out'],
   [0.49, add(KNEEL, { LH: [0.34, 0.12, 1.14], cL: 0.8, prL: -1.2, wfL: 0, hp: 0.32, lean: 0.18 })], [0.56, add(KNEEL, { LH: [0.36, 0.14, 1.2], cL: 0.95, prL: -1.0, wfL: 0, hp: 0.25, lean: 0.14 }), 'snap']], tl) };
 SHOT.s012c = (t, tl) => { kUse('s012c'); TOFF = t2 => t2 < 24.93 ? 0.6 : 0.6 * (1 - ss((t2 - 24.93) / 0.07)); const J = kJ(t);
   HEATU.uO.value.copy(J.shL); HEATU.uR.value = 2; HEATU.uK.value = t < 24.94 ? 0.6 : 0.6 * (1 - ss((t - 24.94) / 0.12));
@@ -351,8 +351,8 @@ SHOT.s016 = (t, tl) => { kUse('s016'); const J = kJ(t), f = facing(J), right = V
   EMIT.push({ at: () => J.hip.clone().add(ap(J.Mc, 0.15, 0, 0.38)), t0: 28.7, t1: 30.5, n: 10, life: 1.2, rise: 0.6, spread: 0.08, size: 0.08, grow: 4, op: 0.4, col: '#9a9aa4', seed: 57 });
   return { cam: [tg.clone().addScaledVector(f, 2.1 - 0.7 * u).addScaledVector(right, 0.35).add(V3(0, 0, 0.2)), tg.clone().addScaledVector(right, 0.28).add(V3(0, 0, 0.12)), 30], crack: 1, render: ghostRender,
     post: [t2 => { const k = t2 - 29.3; if (k > 0 && k < 0.35) { const [x, y] = prj(crackWorld(kJ(t2), 0, 0)); g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 1 - k / 0.35; FX.star4(g, x, y, 60 + 200 * k, '#ffe0b0'); g.restore(); } }] }; };
-function crackFlames(J, u, t, step = 1) { const pts = []; CRACKS.forEach((c, i) => { const n = c.pts.length; for (let j = 0; j < n; j += step) { const v = j / (n - 1); if (v > u * (1.2 + c.lv * 0.4)) continue; pts.push([crackWorld(J, i, v).add(ap(J.Mc, 0.012, 0, 0)), 0.09 + 0.035 * Math.sin(i + j), i * 13 + j, (i + j) % 3 ? '#ffb45a' : '#9ac8ff']); } }); return pts; }
-function bodyFlames(J, u, t) { const pts = []; const segs = [['hip', 'neck', 7], ['shL', 'elL', 4], ['elL', 'wrL', 4], ['shR', 'elR', 3], ['elR', 'wrR', 3], ['hjL', 'knL', 3], ['knL', 'anL', 3], ['hjR', 'knR', 3], ['knR', 'anR', 3], ['neck', 'hc', 2]];
+function crackFlames(J, u, t, step = 2) { const pts = []; CRACKS.forEach((c, i) => { const n = c.pts.length; for (let j = 0; j < n; j += step) { const v = j / (n - 1); if (v > u * (1.2 + c.lv * 0.4)) continue; pts.push([crackWorld(J, i, v).add(ap(J.Mc, 0.012, 0, 0)), 0.06 + 0.025 * Math.sin(i + j), i * 13 + j, (i + j) % 3 ? '#ffb45a' : '#9ac8ff']); } }); return pts; }
+function bodyFlames(J, u, t) { const pts = []; const segs = [['hip', 'neck', 2], ['shL', 'elL', 4], ['elL', 'wrL', 4], ['shR', 'elR', 3], ['elR', 'wrR', 3], ['hjL', 'knL', 3], ['knL', 'anL', 3], ['hjR', 'knR', 3], ['knR', 'anR', 3]];   // none on the face (they read as a streak through it)
   let k = 0; for (const [a, b, n] of segs) for (let i = 0; i < n; i++) { k++; if ((k * 0.37) % 1 > u) continue; const v = (i + 0.5) / n, p = J[a].clone().lerp(J[b], v), r = rng(k * 7); p.add(V3((r() - 0.5) * 0.12, (r() - 0.5) * 0.12, (r() - 0.5) * 0.08)); pts.push([p, 0.24 + 0.14 * r(), k, k % 3 ? '#ff9a40' : '#a8ccff']); }
   return pts; }
 SHOT.s017 = (t, tl) => { kUse('s017'); const J = kJ(t), f = facing(J), right = V3(f.y, -f.x, 0), tg = crackWorld(J, 0, 0.3);
@@ -365,7 +365,7 @@ SHOT.s018 = (t, tl) => { kUse('s018'); const J = kJ(t), f = facing(J), tg = J.hi
   FLAMEL.intensity = 3; FLAMEL.color.set('#ffb070'); FLAMEL.position.copy(J.hip).addScaledVector(f, 0.4).add(V3(0, 0, 0.5));
   return { cam: [tg.clone().addScaledVector(f, 2.7).add(V3(0, 0, 0.12)), tg, 34], crack: 1, flames: [...crackFlames(J, 1, t, 3), ...bodyFlames(J, fu, t)] }; };
 // ---------------------------------------------------------------- s019-s021: burning hands; the pull-out; what he left in the road
-KDEF.s019 = { home: [KHIT, Math.PI / 2 + 0.1], ground: true, pose: tl => KA({ hz: 0.82, lean: 0.02, hp: 0.16, LF: [0.1, 0.14], RF: [-0.1, -0.14], LH: [0.36, 0.17, 1.14], RH: [0.36, -0.17, 1.12], cL: 0.3, cR: 0.3, prL: -2.4, prR: -2.4, wfL: 0.2, wfR: 0.2, hp: 0.38, poleL: [-0.4, 0.9, -0.3], poleR: [-0.4, -0.9, -0.3], idle: 0.6 }) };
+KDEF.s019 = { home: [KHIT, Math.PI / 2 + 0.1], ground: true, pose: tl => KA({ hz: 0.82, lean: 0.02, hp: 0.16, LF: [0.1, 0.14], RF: [-0.1, -0.14], LH: [0.46, 0.2, 1.26], RH: [0.46, -0.2, 1.24], cL: 0.3, cR: 0.3, prL: -2.4, prR: -2.4, wfL: 0.2, wfR: 0.2, hp: 0.12, poleL: [-0.4, 0.9, -0.3], poleR: [-0.4, -0.9, -0.3], idle: 0.6 }) };
 SHOT.s019 = (t, tl) => { kUse('s019'); const J = kJ(t), f = facing(J), tg = J.hc.clone().add(V3(0, 0, -0.3));
   FLAMEL.intensity = 4; FLAMEL.position.copy(J.wrL.clone().lerp(J.wrR, 0.5)).addScaledVector(f, 0.05);
   const pts = []; for (const s of ['L', 'R']) for (let i = 0; i < 7; i++) { const r = rng(i + (s === 'L' ? 0 : 9)), p = J['wr' + s].clone().lerp(J['el' + s], -0.2 + 0.25 * r()).add(V3((r() - 0.5) * 0.1, (r() - 0.5) * 0.1, (r() - 0.3) * 0.06)); pts.push([p, 0.09 + 0.05 * r(), i * 3 + (s === 'L' ? 1 : 2)]); }

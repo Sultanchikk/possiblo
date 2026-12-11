@@ -46,11 +46,11 @@ mouth = (F, G2, t, side = 1) => {
 };
 Object.assign(EMO, {
   grim: { lid: 0.28, tilt: 0.3, lidB: 0.06, open: 1, pup: 0.95, lx: 0, ly: 0, by: 0.094, bin: -0.026, bout: 0.012, arch: -0.002, mouth: 'grim' },
-  focus: { lid: 0.34, tilt: 0.45, lidB: 0.1, open: 1, pup: 0.85, lx: 0, ly: 0, by: 0.09, bin: -0.032, bout: 0.014, arch: -0.004, mouth: 'line' },
+  focus: { lid: 0.34, tilt: 0.45, lidB: 0.1, open: 1, pup: 0.85, lx: 0, ly: 0, by: 0.09, bin: -0.032, bout: 0.014, arch: -0.004, mouth: 'flat' },
   strain: { lid: 0.62, tilt: 0.9, lidB: 0.22, open: 1, pup: 0.7, lx: 0, ly: 0, by: 0.088, bin: -0.04, bout: 0.02, arch: -0.006, mouth: 'zigzag' },
-  deadpan: { lid: 0.45, tilt: 0, lidB: 0.05, open: 1, pup: 0.9, lx: 0, ly: 0, by: 0.128, bin: 0.008, bout: 0.004, arch: 0.016, mouth: 'line' },
+  deadpan: { lid: 0.45, tilt: 0, lidB: 0.05, open: 1, pup: 0.9, lx: 0, ly: 0, by: 0.128, bin: 0.008, bout: 0.004, arch: 0.016, mouth: 'flat' },
   alarm: { lid: 0, tilt: 0, lidB: 0, open: 1.15, pup: 0.55, lx: 0, ly: 0, by: 0.13, bin: 0.012, bout: 0.004, arch: 0.016, mouth: 'talkU' },
-  dazed: { lid: 0.55, tilt: -0.3, lidB: 0.15, open: 1, pup: 0.8, lx: 0, ly: 0, by: 0.11, bin: 0.016, bout: -0.01, arch: 0.004, mouth: 'line' },
+  dazed: { lid: 0.55, tilt: -0.3, lidB: 0.15, open: 1, pup: 0.8, lx: 0, ly: 0, by: 0.11, bin: 0.016, bout: -0.01, arch: 0.004, mouth: 'down' },
   hurt: { lid: 0.92, tilt: -0.6, lidB: 0.3, open: 1, pup: 0.7, lx: 0, ly: 0, by: 0.1, bin: 0.02, bout: -0.02, arch: 0, mouth: 'zigzag' },
 });
 for (const [k, b] of [['grimA', 'grim'], ['grimE', 'grim'], ['grimU', 'grim']]) EMO[k] = Object.assign({}, EMO[b], { mouth: { grimA: 'talkA', grimE: 'talkE', grimU: 'talkU' }[k] });
@@ -88,7 +88,7 @@ function placeMarks(t) {
   if (KC.marks) { poseMarks(KC, t); showMarks(KC, vis); for (const m of Object.values(MARKS)) m.visible = false;
     const flooded = KM.name && KM.r >= 2.0, B = KMK.before, MT = KC.marks.mats;
     const sh = KMK.st.steelShoulder || marksAfter, gf = KMK.st.glassFingers || marksAfter;
-    o.uaL.material = sh && !flooded ? MT.STEEL : B.uaL.m;
+    o.uaL.material = B.uaL.m;   // the sleeve stays on: steel only on the deltoid cap (kmarks shoulder patch), matching c01 (a whole steel upper arm read as a carried plank)
     for (const k of ['f0aL', 'f0bL', 'f1aL', 'f1bL']) o[k].material = gf && !flooded ? MT.GLASS : (o.glL.userData.bare ? B[k].mats.bare : B[k].mats.glove);
     if (gf) { o.nl0L.visible = false; o.nl1L.visible = false; }
     MARKS.steelSh.visible = vis && marksAfter && !KMK.st.steelShoulder; if (MARKS.steelSh.visible) { const J = rig('K', story(t)); MARKS.steelSh.material = MT.STEEL; MARKS.steelSh.position.copy(J.shL).add(ap(J.Mc, -0.005, 0.03, 0.03)); MARKS.steelSh.quaternion.setFromRotationMatrix(J.Mc); }
@@ -164,6 +164,7 @@ function gait(tl, o) {
 // a cast person running (keys function, local time from t0)
 function runKeysC(t0, o) { return t => { const G2 = gait(Math.max(0, t - t0), o), base = o.base || P0();
   return PK(base, { hx: G2.hx, hz: base.hz - (o.drop ?? 0.06) + G2.hzOff, lean: o.lean ?? 0.22, LF: G2.LF, RF: G2.RF, LFz: G2.lzL, RFz: G2.lzR, twist: -0.12 * G2.arm, hp: -0.05,
+    _stepL: [[0, 0], G2.lzL > 1e-4 ? [1, 1] : [0, 0], 0], _stepR: [[0, 0], G2.lzR > 1e-4 ? [1, 1] : [0, 0], 0],   // marks the swing for the motion QA only (phase 0 = no extra lift)
     LH: [0.04 + 0.26 * G2.arm, 0.2, 0.86 + 0.08 * Math.abs(G2.arm)], RH: [0.04 - 0.26 * G2.arm, -0.2, 0.86 + 0.08 * Math.abs(G2.arm)], LHc: CURL.hold, RHc: CURL.hold, poleL: [-0.5, 0.3, -0.6], poleR: [-0.5, -0.3, -0.6] }); }; }
 
 // ================================================================ Kirito poses (core rig schema, units of Kirito)
@@ -230,7 +231,7 @@ function cracksFx(on, grow, J) { if (!on) { for (const m of CRACK_MESH) m.visibl
 }
 function crackWorld(J, i, u) { const c = CRACKS[i], n = c.pts.length, j = Math.min(n - 1, Math.floor(u * (n - 1))); return J.hip.clone().add(ap(J.Mc, 0, 0, 0.02)).add(chestPt(...c.pts[j]).applyMatrix4(J.Mc)); }
 // props: the diamond (pocket / palm), a steel drip on the road, a burning diamond splinter, a glowing footprint
-const DIA = M(new THREE.OctahedronGeometry(0.022, 0), toon('#f4fbff', '#6a9ad0', { rim: '#ffffff', rimAmt: 1, mid: '#b8d8f4' }), 0.002); DIA.scale.set(1, 1, 0.75); DIA.visible = false;
+const DIA = M(new THREE.OctahedronGeometry(0.034, 0), toon('#f4fbff', '#6a9ad0', { rim: '#ffffff', rimAmt: 1, mid: '#b8d8f4' }), 0.002); DIA.scale.set(1, 1, 0.75); DIA.visible = false;
 const DRIP = M(geo(...ellipGeo(0.22, 0.13, 0.03, 24, 10, (x, y, z) => [x, y * (1 - 0.5 * Math.max(0, x / 0.22)), Math.max(z, -0.005)])), toon('#b8c2cc', '#3a424c', { rim: '#ffffff', rimAmt: 1, mid: '#7a848e' }), 0.004); DRIP.visible = false;
 const SPLINT = M(new THREE.OctahedronGeometry(0.05, 0), toon('#e8f6ff', '#5a8ac8', { rim: '#ffffff', rimAmt: 1 }), 0.003); SPLINT.scale.set(1.6, 0.6, 0.5); SPLINT.visible = false;
 const FOOTPRINT = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ color: hex('#ff5a14'), transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false })); FOOTPRINT.visible = false; scene.add(FOOTPRINT);

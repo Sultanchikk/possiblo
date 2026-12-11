@@ -47,6 +47,8 @@ const KSTALL = V3(-5.15, -4.3, 0), LSTALL = V3(-5.7, -4.55, 0), HSTALL = V3(-4.3
 // ================================================================ characters
 const KC = makeChar('K'); kmatChar(KC); setBare(KC, 'L', false); setBare(KC, 'R', false);
 const vey = CK.person('vey', { home: [VS.clone(), VYAW], keys: [[0, P0()]] });
+// the coat closes over dark trousers (the open coat over bare stone hips read as a crotch in the inserts): stone stays in the hands, face and chest
+{ vey.skirts[0].o.open = 0.22; const TROU = toon('#26242c', '#0c0b10', { rim: '#c8d0ff', rimAmt: 0.7, mid: '#1a181f' }); for (const k of ['pelvis', 'tgL', 'tgR', 'shL', 'shR']) if (vey.o[k]) vey.o[k].material = TROU; }
 vey.s = t => vScale(t);
 const vey13 = CK.person('vey13', { home: [V3(2.0, 1.55, 0), Math.PI / 2], keys: [[0, P0()]] });
 const vmom = CK.person('vey_mother', { home: [V3(2.0, 2.25, 0), -Math.PI / 2], keys: [[0, P0()]] });
@@ -86,7 +88,8 @@ function showK(on) { for (const m of Object.values(KC.o)) if (m && m.isObject3D)
 const VB = P0({ lean: 0.06, hp: 0.0 });
 const vWalk = CK.walkKeys(0.0, 0, 14, { L: VL / 1.08 / 13.5, T: V_ARRIVE / 14, base: VB, arm: 0.6 });
 { const last = vWalk[vWalk.length - 1][1], f = (VL / 1.08) / ((last.LF[0] + last.RF[0]) / 2); for (const [, k] of vWalk) { k.hx *= f; k.LF = [k.LF[0] * f, k.LF[1]]; k.RF = [k.RF[0] * f, k.RF[1]]; } }
-const VSTAND = PK(VB, { hx: 0, LF: [0, 0.11], RF: [0, -0.11], LH: [0.04, 0.21, 0.72], RH: [0.04, -0.21, 0.72] });
+for (const [, k] of vWalk) { k.LH = [k.LH[0], 0.3, k.LH[2]]; k.RH = [k.RH[0], -0.3, k.RH[2]]; }   // hands swing clear of the coat
+const VSTAND = PK(VB, { hx: 0, LF: [0, 0.11], RF: [0, -0.11], LH: [0.04, 0.29, 0.72], RH: [0.04, -0.29, 0.72] });
 const VK = kw => PK(VSTAND, kw);
 const FLEX = 0.9;   // wrist bent back: the palm lies flat on the rim
 vey.keys = vWalk.concat([
@@ -107,7 +110,7 @@ vey.keys = vWalk.concat([
 // the walk up the road (s026) is its own short walk
 { const wk = CK.walkKeys(54.05, 0, 4, { L: 0.8, T: 0.42, base: P0({ lean: 0.08 }), arm: 0.5 }); vey.keys = vey.keys.concat(wk.slice(1)); }
 vey.home = t => t < 10.95 ? [VS.clone(), VYAW] : t < 49.43 ? [VE.clone(), VYAW] : t < 54.04 ? [V3(5.5, 0.35, 0), 2.37] : [V3(0.4, 21.5, townZ(21.5)), Math.PI / 2];
-vey.face = [[[0, 'normal, level, dash'], [4.0, 'normal, level, dash'], [10.7, 'normal, sad, dash'], [19.5, 'normal, raised, dash'], [20.2, 'normal, sad, dash'], [22.6, 'rage, frown, zigzag'],
+vey.face = [[[0, 'normal, level, dash'], [3.7, 'wide, sad, dash'], [5.6, 'normal, level, dash'], [10.7, 'normal, sad, dash'], [19.5, 'normal, raised, dash'], [20.2, 'normal, sad, dash'], [22.6, 'rage, frown, zigzag'],
   [27.3, 'rage, frown, zigzag'], [TAKE1, 'rage, frown, dash'], [38.9, 'normal, raised, dash'], [41.0, 'normal, level, dash'], [48.55, 'normal, sad, dash'], [49.45, 'normal, level, dash'], [53.2, 'normal, frown, dash'], [54.04, 'normal, level, dash']],
   [2.0, 5.1, 8.5, 12.0, 17.5, 21.9, 25.9, 30.4, 39.6, 44.0, 48.8, 51.1, 53.6], [[3.9, 0.5, 0.1], [4.6, 0.0, 0.0], [19.5, 0.3, -0.6], [22.6, 0.0, 0.0], [38.9, 0.0, -0.6], [48.6, 0.6, -0.4], [48.95, 0.0, -0.1], [49.6, 0.4, 0.2]]];
 const VLINE = [[23.73, 0.025, [0.0, 0.17, 0.28, 0.42, 0.44, 0.53, 0.58, 1.0, 1.0, 1.0, 1.0, 0.81, 0.36, 0.9, 1.0, 0.6, 0.65, 0.47, 0.14, 0.17, 0.19, 0.34, 0.69, 0.43, 0.08, 0.16, 0.22, 0.26, 0.23, 0.16, 0.18, 0.22, 0.23, 0.16, 0.1, 0.05, 0.07, 0.04, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.02, 0.18, 0.17, 0.22, 1.0, 0.86, 0.62, 0.55, 0.32, 0.17, 0.05, 0.01, 0.0, 0.0, 0.04, 0.01, 0.08, 0.24, 0.57, 0.78, 0.75, 0.13, 0.15, 0.33, 0.96, 0.82, 0.3, 0.18, 0.23, 0.83, 0.6, 0.83, 0.44, 0.15, 0.46, 0.74, 0.6, 0.16, 0.07, 0.28, 0.27, 0.19, 0.11, 0.09, 0.11, 0.08, 0.02, 0.0, 0.0, 0.0, 0.0]],
@@ -211,7 +214,7 @@ const kidPos = () => CK.rigC(kid, 19.6).hc;
 // s001 TOP-DOWN crane over the stalls, tilting down as the crowd opens in a V around the long dark coat
 S(0.0, 2.1, 'c06_s001', 'square', { cam: (t, u) => { const e = EASE.io(u), p = VS.clone().addScaledVector(VDIR, VL * clamp(t / V_ARRIVE, 0, 1)); look(V3(p.x + 1.5 - 1.0 * e, p.y - 1.5 - 2.5 * e, 15 - 3.5 * e), p.clone().add(V3(0.5, 0.5, 0)), 20 + 2 * e); } });
 // s002 over the shoulder from behind the hardware stall: Kirito and Lilia turn as the coat passes behind them
-S(2.1, 3.6, 'c06_s002', 'square', { cam: (t, u) => look(V3(-4.62, -6.15, 1.36), V3(-5.25, -3.9, 1.3), 30), dof: 2, fg: () => K_ALL().concat(C_ALL(lil), [book]) });
+S(2.1, 3.6, 'c06_s002', 'square', { cam: (t, u) => look(V3(-4.15, -2.95, 1.45), V3(-5.45, -4.5, 1.3), 30), dof: 2, fg: () => K_ALL().concat(C_ALL(lil), [book]) });
 // s003 THE REVEAL: low, below his chin; the head turns with a grind; grit trickles; push to the eyes
 S(3.6, 5.7, 'c06_s003', 'square', { cam: (t, u) => { const J = vAt(t), f = ap(J.Mh, 1, 0, 0), sdv = ap(J.Mh, 0, 1, 0); look(J.hc.clone().addScaledVector(sdv, 0.35).addScaledVector(f, 1.3 - 0.35 * EASE.io(u)).add(V3(0, 0, -0.42 + 0.2 * u)), J.hc.clone().add(V3(0, 0, 0.02)), 34 + 8 * EASE.io(u)); }, dof: 4, fg: () => C_ALL(vey) });
 // s004 profile track at hip height alongside him; the name pops
@@ -249,7 +252,7 @@ S(27.95, 29.49, 'c06_s014', 'square', { cam: (t, u) => { const J = vAt(storyT(t)
 S(29.49, 30.7, 'c06_s015', 'square', { cam: (t, u) => look(RIM.clone().add(V3(0.3, 0.62, 0.36)), RIM.clone().add(V3(-0.04, 0, 0.1)), 36), dof: 5, fg: () => C_ALL(vey).concat(PARTS.ghost ? [PARTS.ghost.palm, ...PARTS.ghost.f.flat(), ...PARTS.ghost.th] : []),
   ov: (t) => { FX.touchCount(t, { t0: 29.5, at: RIM.clone().add(V3(0, 0, 0.04)), r: 170, color: 'grey', ticks: [0.12, 0.34, 0.56], tint: '#d8d4cc', fadeAt: 1.1 }); freezeEdge(t); } });
 // s016 unfreeze: the palm stays down; the ring spins past three, faster; the fountain sinks like sand in an hourglass; push in on the arm
-S(30.7, 33.4, 'c06_s016', 'square', { cam: (t, u) => { const J = vAt(storyT(t)), e = EASE.io(u), r = rimAt(storyT(t)), sd = V3(-VDIR.y, VDIR.x, 0), m = J.shR.clone().lerp(r, 0.5); look(m.clone().addScaledVector(sd, -2.2 - 1.4 * e).addScaledVector(VDIR, 0.3).add(V3(0, 0, 0.2)), m, 32); }, dof: 2, fg: () => C_ALL(vey),
+S(30.7, 33.4, 'c06_s016', 'square', { cam: (t, u) => { const J = vAt(storyT(t)), e = EASE.io(u), r = rimAt(storyT(t)), sd = V3(-VDIR.y, VDIR.x, 0), m = J.shR.clone().lerp(r, 0.5); look(m.clone().addScaledVector(sd, -2.9).addScaledVector(VDIR, 0.3).add(V3(0, 0, 0.2)), m, 32); }, dof: 2, fg: () => C_ALL(vey),
   ov: (t) => FX.touchCount(t, { t0: 30.7 - 0.42, at: rimAt(t).add(V3(0, 0, 0.04)), r: 150, color: 'grey', pace: 'snap', mode: 'spin', tint: '#d8d4cc', fadeAt: 3.0 }) });
 // s017 crane up from the stump to a high wide: 3 m tall, the square empty, an apple rolls into a puddle; far on the edge a small purple figure walks in; odometer 3 m
 S(33.4, 38.9, 'c06_s017', 'square', { cam: (t, u) => { const e = EASE.io(clamp(u * 1.4, 0, 1)); look(V3(lerp(-0.6, 4.5, e), lerp(-1.6, -9.5, e), lerp(0.5, 9.5, e)), V3(lerp(-1.5, -3.6, e), lerp(-0.8, -2.2, e), lerp(1.2, 1.4, e)), lerp(26, 20, e)); },
@@ -323,7 +326,8 @@ const CASTS = { vey, vey13, vmom, lil, bram, kid, kmom, kid2 };
 const IN_SET = { square: ['vey', 'lil', 'kid', 'kmom', 'K', 'folk'], squareLate: ['vey', 'lil', 'K'], home: ['vey13', 'vmom'], forge: ['vey', 'bram'], town: ['vey'], river: ['kid2'] };
 function frameC06(tIn) {
   const t = clamp(tIn, 0, DUR - 1e-4), Sh = SH[shotAt(t)], u = (t - Sh.a) / (Sh.b - Sh.a), st = storyT(t);
-  useSet(Sh.set); const here = IN_SET[Sh.set === 'square' && t > 22.6 ? 'squareLate' : Sh.set].filter(n => !Sh.hide.includes(n));
+  useSet(Sh.set); const here = IN_SET[Sh.set === 'square' && t > 22.6 ? 'squareLate' : Sh.set].filter(n => !Sh.hide.includes(n))
+    .filter(n => !(Sh.set === 'square' && ((n === 'K' && t >= 20.74 && t < 33.4) || (n === 'lil' && t >= 20.74 && t < 40.3))));   // the square empties around Vey; Kirito walks in on the crane, Lilia waits off in the shadows
   // Kirito (square only): gloves on; he walks in late
   const kOn = here.includes('K'); HOME.K = kHome(t); cache.clear();
   if (kOn) { for (const m of K_ALL()) m.visible = true; setBare(KC, 'L', false); setBare(KC, 'R', false); setMat('skin', null); SPREAD.uRadius.value = 0; poseChar(KC, t);
@@ -332,7 +336,7 @@ function frameC06(tIn) {
   // flashback: Vey at 13, half concrete; the stone creeps over the places she used to hold
   if (here.includes('vey13')) { if (!vey13._km) { vey13._km = kmatMaterial(vey13.o.head.material.userData.U, false); vey13.o.head.material = vey13._km; }
     setMat('concrete', null); const J = CK.rigC(vey13, t); SPREAD.uOrigin.value.copy(J.hc.clone().add(ap(J.Mh, 0.0, 0.22, 0.04))); SPREAD.uSeam.value = 0;
-    SPREAD.uRadius.value = 0.1 + 0.16 * EASE.io(clamp((t - 15.95) / 3.2, 0, 1)); }
+    SPREAD.uRadius.value = 0.1 + 0.5 * EASE.io(clamp((t - 15.95) / 3.2, 0, 1)); }
   // cast: pose who is in this set, hide the rest
   for (const [n, ch] of Object.entries(CASTS)) { const on = here.includes(n) && !((n === 'kid' || n === 'kmom') && (t < 18.6 || t > 20.75)); if (!on) { showC(ch, false); continue; } }
   if (here.includes('vey')) { withLips(vey, VLINE, t); vey.ht = null;
@@ -352,7 +356,9 @@ function frameC06(tIn) {
   if (Sh.set === 'square') squareLive(st); else if (Sh.set === 'home') homeLive(t); else if (Sh.set === 'forge') forgeLive(t); else if (Sh.set === 'town') townLive(t); else riverLive(t);
   if (Sh.set === 'square') { const k = fountK(st); SQUARE_FOUNTAIN.spraying(k > 0.85); SQUARE_FOUNTAIN.spray.visible = k > 0.85; }
   render3(Sh.fg ? Sh.fg() : null, Sh.dof);
-  if (Sh.set === 'square') squareOverlay(st); else if (Sh.set === 'home') homeOverlay(t);
+  if (Sh.set === 'square') { window.SQUARE_PIG_AVOID = () => [[V3(0, 0, 0), 2.9], [CK.rigC(vey, st).hip, 0.9 * vScale(st)], [rig('K', t).hip, 0.7], [CK.rigC(lil, t).hip, 0.6]];   // 2D pigeons never over the basin or a character
+    window.SQUARE_PIG_OCCLUDERS = () => C_ALL(vey).concat(K_ALL(), C_ALL(lil), SQUARE_FOUNTAIN.meshes || []);
+    squareOverlay(st); } else if (Sh.set === 'home') homeOverlay(t);
   const seed = Math.floor(t * 30) + 1;
   if (Sh.set === 'square') squareGrade(seed); else if (Sh.set === 'home') homeGrade(seed); else if (Sh.set === 'forge') forgeGrade(seed); else if (Sh.set === 'town') townGrade(seed); else riverGrade(seed);
   if (Sh.ov) Sh.ov(t, st);
