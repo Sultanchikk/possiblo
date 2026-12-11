@@ -516,7 +516,7 @@ S(19.45, 20.01, 'c05_s011c', { cam: (t, u) => look(V3(3.0, 1.3, 1.95), V3(2.35, 
   ov: (t, st) => { const s = FX.impactFrame(t, { t0: RT, at: KCHEST.clone() }); return s; } });
 // s013 low angle: clear blazing Kirito, crack on the chest; freeze + sticker 10/10
 S(20.01, 21.95, 'c05_s013', { cam: (t, u) => look(V3(2.95, 0.95, 0.85), V3(2.2, 1.86, 1.35), 24), dof: 1,
-  ov: (t, st) => FX.sticker(t, { t0: 20.15, t1: 21.75, big: '10 / 10', cap: 'hardest natural substance', src: 'Encyclopaedia Britannica (Mohs scale)', at: [W * 0.73, H * 0.74], ang: -0.12 }) });
+  ov: (t, st) => FX.sticker(t, { t0: 20.15, t1: 21.75, big: '10 / 10', cap: 'hardest natural substance', src: 'Encyclopaedia Britannica (Mohs scale)', at: [W * 0.24, H * 0.3], ang: -0.12 }) });
 // s014 insert: his own diamond fingertip draws across the diamond forearm; a thin white scratch follows the nail
 S(21.95, 22.94, 'c05_s014', { cam: (t, u) => { const m = KC.o.glL.position.clone(); look(m.clone().add(V3(0.45, -0.2, 0.32)), m, 32); }, dof: 6, fg: () => K_ALL(), ov: (t, st) => scratchLine(t) });
 // s015 Bram close, hammer on the shoulder: "Hard is not tough." The clear figure soft in the foreground
@@ -533,7 +533,7 @@ S(29.3, 30.55, 'c05_s018', { cam: (t, u) => look(C_TUNG.clone().add(V3(0.08, -0.
 S(30.55, 31.96, 'c05_s018b', { cam: (t, u) => look(V3(0.55, 0.42, 1.55), V3(2.6, 1.7, 0.72), 19), dof: 0 });
 // s020 freeze on the crash instant + sticker 19.3 g/cm3
 S(31.96, 33.9, 'c05_s020', { cam: (t, u) => look(V3(0.55, 0.42, 1.55), V3(2.6, 1.7, 0.72), 19), dof: 0,
-  ov: (t, st) => { freezeTint(t); const s = FX.sticker(t, { t0: 32.1, t1: 33.7, big: '19.3 g/cm³', cap: 'as dense as gold', src: 'Los Alamos National Laboratory', at: [W * 0.66, H * 0.3], ang: -0.1 }); goldBars(t, 32.1, 33.7, [W * 0.66, H * 0.3], -0.1); } });
+  ov: (t, st) => { freezeTint(t); const s = FX.sticker(t, { t0: 32.1, t1: 33.7, big: '19.3 g/cm³', cap: 'as dense as gold', src: 'Los Alamos National Laboratory', at: [W * 0.17, H * 0.24], ang: -0.1 }); goldBars(t, 32.1, 33.7, [W * 0.17, H * 0.24], -0.1); } });
 // s021 top-down from the rafters: the hole, Bram and Lilia over its rim, dust; one last plank drops; odometer 1,300 kg
 S(33.9, 35.98, 'c05_s021', { cel: true, cam: (t, u) => look(V3(2.26, 1.62, 3.32), V3(2.2, 1.86, 0), 21 + 3 * u), dof: 0,
   ov: (t, st) => FX.odometer(t, { t0: 34.15, value: 1300, suffix: ' kg', at: [W * 0.58, H * 0.2], anchor: V3(KX, KY, -1.3), size: 100, dur: 1.15, hold: 0.6 }) });
