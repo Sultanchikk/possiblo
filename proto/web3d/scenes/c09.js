@@ -110,7 +110,7 @@ const FOLK = Array.from({ length: 5 }, (_, i) => { const f = CK.townsfolk(41 + i
 function visG(ch, v) { for (const m of ch.all) m.visible = v; ch.light.visible = ch.light2.visible = v; }
 const KST = P({ twist: 0, lean: 0.05, hz: 0.8, hp: 0, LF: [0.04, 0.13], RF: [-0.05, -0.13], LH: [0.04, 0.22, 0.73], RH: [0.04, -0.22, 0.73], cL: 0.55, cR: 0.55, idle: 1, poleL: [-0.3, 0.4, -1], poleR: [-0.3, -0.4, -1] });
 // Kirito holds the snapped sky-iron hammer in his gloved right fist (head up), the left glove until s014
-const T = { look: at('s002', 2.6), brush: at('s005', 6.2), step: at('s008', 0.15), turn: at('s011', 0.1), glOff: at('s014', 0.25), hang: at('s014', 0.75), out: at('s014', 1.1), quake: at('s014', 1.25) };
+const T = { look: at('s002', 2.6), brush: at('s005', 6.2), step: at('s008', 0.15), turn: at('s011', 0.1), glOff: at('s014', 0.4), hang: at('s014', 0.75), out: at('s014', 1.1), quake: at('s014', 1.25) };
 const KH = add(KST, { RH: [0.25, -0.2, 0.95], cR: 0.9, prR: 0.3, poleR: [-0.4, -1, -0.6] });
 const KUP = add(KST, { RH: [0.36, -0.04, 1.4], cR: 0.9, prR: 0.1, hp: 0.12, hyw: -0.12, poleR: [-0.5, -1, -0.2] });
 const KBR = add(KH, { LH: [0.42, 0.22, 1.35], cL: 0.1, prL: 1.2, lean: 0.12, hp: 0.15, hyw: 0.1 });
@@ -142,8 +142,9 @@ const CHALKSPOT = new THREE.SpotLight(hex('#a8bcff'), 0, 6, 0.16, 0.55, 1.2); CH
 // ================================================================ per-frame helpers
 function kPose(t, home = [K_ANV, K_ANV_YAW], keys = kKeys) { chdVisK(KC, true); setK(home, keys); const bL = t >= T.glOff; if (KC.o.bareL !== bL) setBare(KC, 'L', bL); if (KC.o.bareR) setBare(KC, 'R', false);
   kArmOnly(true); SPREAD.uRadius.value = 0; poseChar(KC, t); kMarks(t); holdSnap(t); }
+let HX9 = 0.012;
 function holdSnap(t) { const J = rig('K', story(t)); const d = J.wrR.clone().sub(J.elR).normalize(); const y = ap(J.Mc, 0.15, 0.1, 1).normalize(); const z = d.clone().addScaledVector(y, -d.dot(y)).normalize(), x = y.clone().cross(z);
-  SNAP.visible = true; SNAP.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); SNAP.position.copy(J.wrR).addScaledVector(d, 0.075); }
+  SNAP.visible = true; SNAP.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); SNAP.position.copy(J.wrR).addScaledVector(d, 0.075).addScaledVector(x, HX9).addScaledVector(ap(J.Y, 0.6, -0.45, 0).normalize(), -0.03); }   /* ch-c: the handle sits inside the fist (it ran in front of the fingers) */
 function hideAll() { if (typeof PEG !== 'undefined') PEG.visible = false; for (const c of [BR, LI, VEYP, GIANT, ...FOLK]) c.hoffV = {};   /* CK.fit leaves its IK offsets in ch.hoffV: without this reset a fit in one shot bends the arm in every later frame of a sequential render */ if (typeof RIVER !== "undefined") RIVER.visible = false; chdVisK(KC, false); showMarks(KC, false); chdVis(BR, false); chdVis(LI, false); chdVis(VEYP, false); visG(GIANT, false); for (const f of FOLK) chdVis(f, false);
   SNAP.visible = false; HAM.visible = TONGS.visible = false; BAR_A.visible = BAR_B.visible = false; gloveHide(GLV.L); gloveHide(GLV.R); for (const s of SHARDS) s.visible = false; }
 function lilia(t, on = true) { chdVis(LI, on); if (!on) return; castFace(LI, LI_FACE, LI_TALK, t); LI._c.clear(); CK.pose(LI, t); }
@@ -183,7 +184,7 @@ shot('s002', 2.6, (t, k) => {
   forgeLive(t); FORGE_LIVE.hammer.visible = false; FORGE_LIVE.front.visible = true;
   // the ghost: Kirito as black meteorite iron standing on the floor; the boards splinter in a slow ring around him (two passes, the second at 35 %)
   const g0 = ss((k - 0.95) / 0.5) * 0.78;   /* first the reflection in the striking face, then the ghost steps out of it */
-  chdGhosts(2, i => { if (i === 0) { kArmOnly(true); SPREAD.uRadius.value = 0; return; } kPose(t, [GH, K_ANV_YAW]); SNAP.visible = false; kArmOnly(false); setMat('meteor', null); SPREAD.uOrigin.value.copy(rig('K', story(t)).hip); SPREAD.uRadius.value = 3; SPREAD.uSeam.value = 0; faceMaterial(KC, 1, 'meteor'); }, [1, g0 * 0.8 + 0.0001]);
+  chdGhosts(1, () => { kArmOnly(false); SPREAD.uRadius.value = 0; }, [1]);   /* lead (round 2, ch-c): the ghost pass is dropped here: averaged with the hero's pass it turned his head see-through; a plain over-the-shoulder shot */
   kPose(t); SNAP.visible = true; kArmOnly(true); SPREAD.uRadius.value = 0; faceMaterial(KC, 0, null);
   forgeGrade(3);
   if (false && g0 > 0.02) { const [hx, hy] = chdXY(ghc),   /* round 1 (ch-c): the 2D crosshatch head disc read as a helmet; the 3D meteor-iron ghost carries it */ [, hy2] = chdXY(ghc.clone().add(V3(0, 0, 0.17))), R = Math.abs(hy - hy2), r9 = rng(19);   /* the ghost's head as black meteorite iron: dark, silver crosshatch, metal eyes */
@@ -235,7 +236,7 @@ shot('s005', 0, (t, k) => {
       const tg = TG;
       CK.fit(BR, 'L', t, tg, CK.fistAt(BR, 'L'), ss((st - 0.3) / 0.5)); }
   }, [1, 2.4]);
-  for (const [hp, r3] of GH5) { const [hx, hy] = chdXY(hp), [, hy2] = chdXY(hp.clone().add(V3(0, 0, r3))); let R = Math.abs(hy - hy2); if (!(R > 2)) continue; if (R > H) R = H; g.save(); g.globalAlpha = 0.7; g.fillStyle = '#0d0c14'; g.beginPath(); g.arc(hx, hy, R * 0.97, 0, 7); g.fill(); g.restore(); }   /* chdGhosts renders only the GL pass: fill the ghost heads the 2D head pass would have drawn */   /* the memory layer at about 70 %: heads read as heads, not empty rings */
+  for (const [hp, r3] of GH5) { const [hx, hy] = chdXY(hp), [, hy2] = chdXY(hp.clone().add(V3(0, 0, r3))); let R = Math.abs(hy - hy2); if (!(R > 2)) continue; if (R > H) R = H; g.save(); g.globalAlpha = 0.96; g.fillStyle = '#0d0c14'; g.beginPath(); g.arc(hx, hy, R * 1.03, 0, 7); g.fill(); g.restore(); }   /* lead (round 2, ch-c): a full disc over the ring: at .7 the heads read as outline-only spots */   /* chdGhosts renders only the GL pass: fill the ghost heads the 2D head pass would have drawn */   /* the memory layer at about 70 %: heads read as heads, not empty rings */
   BR.home = B_HOME; BR.held.R = HAM; BR.held.L = TONGS; FORGE_LIVE.chalkM.map = CH_TEX.full; FORGE_LIVE.view.map = FORGE_LIVE.views.red || FORGE_LIVE.view.map;
   forgeGrade(5); g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(255,190,110,.4)'; g.fillRect(0, 0, W, H); g.restore();
   const gr = g.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 1.0); gr.addColorStop(0, 'rgba(40,60,140,0)'); gr.addColorStop(1, 'rgba(40,60,140,.55)'); g.save(); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore();
@@ -349,14 +350,15 @@ const LIKEYS = LI.keys;
 shot('s014', 0, (t, k) => {
   useSet('forge', 'moon'); hideAll();
   const walk = k > 1.1 ? (k - 1.1) : 0; const hop = 0.4 * Math.sin(Math.PI * clamp((t - T.hang + 0.22) / 0.42, 0, 1)), kh = [V3(NAIL.x + 0.12, NAIL.y - 0.38, hop), Math.atan2(0.38, -0.12)];   /* the nail is above his reach: he hops and hooks the glove on it */
-  const kk = [[at('s014'), add(KH, { LH: [0.3, 0.12, 1.25], cL: 0.4, RH: [0.32, 0.02, 1.3], cR: 0.6 })], [T.glOff + 0.2, add(KH, { LH: [0.25, 0.22, 1.2], cL: 0.3, RH: [0.38, 0.05, 1.42], cR: 0.7 }), 'io'],
-    [T.hang - 0.12, add(KH, { LH: [0.2, 0.25, 1.05], RH: [0.32, 0.08, 2.3], cR: 0.6, hp: -0.55 }), 'io'], [T.hang + 0.1, add(KH, { LH: [0.2, 0.25, 1.05], RH: [0.32, 0.08, 2.28], cR: 0.2, hp: -0.55 })], [T.out, add(KH, { RH: [0.25, -0.2, 0.95], hp: 0.0, hyw: 0.0 }), 'io']];
+  const kk = [[at('s014'), add(KH, { LH: [0.32, 0.1, 1.3], cL: 0.4, RH: [0.3, 0.06, 1.28], cR: 0.9 })], [T.glOff - 0.08, add(KH, { LH: [0.36, 0.22, 1.22], cL: 0.3, RH: [0.26, -0.08, 1.24], cR: 0.9 }), 'io'],   /* ch-c: the hammer fist pins the cuff, the left hand pulls out of the glove */
+    [T.glOff + 0.15, add(KH, { LH: [0.36, 0.2, 1.4], cL: 0.8, RH: [0.3, -0.2, 1.0], cR: 0.9 }), 'io'],
+    [T.hang - 0.12, add(KH, { LH: [0.32, 0.08, 2.3], cL: 0.8, RH: [0.3, -0.2, 1.0], cR: 0.9, hp: -0.55 }), 'io'], [T.hang + 0.1, add(KH, { LH: [0.32, 0.08, 2.28], cL: 0.2, RH: [0.3, -0.2, 1.0], cR: 0.9, hp: -0.55 })], [T.out, add(KH, { LH: [0.25, 0.2, 0.95], RH: [0.25, -0.2, 0.95], hp: 0.0, hyw: 0.0 }), 'io']];   /* ch-c (lead): the FREE (bare left) hand hangs the glove; the right fist keeps the hammer */
   if (k < 1.1) kPose(t, kh, kk); else { kPose(t, [kh[0].clone().add(V3(0.9 * walk, -1.3 * walk, 0)), -1.0], [[0, add(KH, { lean: 0.12 })]]); }
   LI.home = [V3(NAIL.x + 1.4 + 0.8 * walk, NAIL.y - 1.4 - 1.2 * walk, 0), -1.0]; LI.keys = [[0, LST]]; lilia(t, k > 0.6); LI.home = [L_BENCH, L_YAW]; LI.keys = LIKEYS;
   // the glove: from the left hand to the nail, then it swings
   const J = rig('K', story(t)); const nailP = V3(NAIL.x, NAIL.y - 0.06, NAIL.z - 0.02);   /* Bram's own nail */
   if (t < T.glOff) gloveHide(GLV.L);
-  else if (t < T.hang) { const d = J.wrR.clone().sub(J.elR).normalize(); poseGlove(GLV.L, J.wrR.clone().addScaledVector(d, 0.1), V3(0, 0, -1), V3(0, -1, 0), 0.25); }
+  else if (t < T.hang) { const d = J.wrL.clone().sub(J.elL).normalize(); poseGlove(GLV.L, J.wrL.clone().addScaledVector(d, 0.1), V3(0, 0, -1), V3(0, -1, 0), 0.25); }   /* pinched by the cuff in the bare left hand */
   else { const q = t - T.quake, amp = 0.25 * Math.exp(-(t - T.hang) * 1.5) + (q > 0 ? 0.35 * Math.min(1, q * 2) : 0), sw = amp * Math.sin((t - T.hang) * 7); const d = V3(Math.sin(sw) * 0.4, 0, -1).normalize();
     poseGlove(GLV.L, nailP.clone().addScaledVector(d, 0.065), d, V3(0, -1, 0.1).normalize(), 0.75); }   /* hangs limp by the cuff, fingers folded: an empty glove, not a hand */
   jars(t);
