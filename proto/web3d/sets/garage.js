@@ -1,5 +1,6 @@
 // sets/garage.js: set `garage_night` (film absorb_touch; helper bx-fx). Built in code, all names invented.
 // Include in a chunk scene:  //#include sets/garage.js   then call once:  garageBuild();
+// Props a chunk may replace: GARAGE_GLASS (the glass pane leaning on the bench; set .visible = false if the chunk brings its own).
 // Several sets in one chunk: every object of this set (lights too) lives under GARAGE_ROOT; per shot call garageShow(true|false):
 //   it toggles the whole set and, when shown, puts this set's background and fog back on the scene. garageOverlay draws nothing while hidden.   (sets background + fog, builds the set and its lights)
 // Every frame:  garageLive(t)  before gl.render (animated parts);  after drawing the render to the canvas:  garageOverlay(t)  then  garageGrade(seed).
@@ -116,7 +117,7 @@ const GARAGE_SET = await (async () => {
     const nb = box(0.34, 0.25, 0.015, MT.blue, [0.35, 5.4, 0.945], 0.002); void nb; const pg = plane(0.32, 0.23, tmat(TX.note, '#8a8270'), V3(0.35, 5.4, 0.954), V3(0, 0, 1), V3(0, 1, 0)); pg.rotation.z += 0.1;
     const bag = M(new RoundedBoxGeometry(0.25, 0.16, 0.32, 2, 0.02), MT.card, 0.002); bag.position.set(0.95, 5.55, 1.1); plane(0.24, 0.3, tmat(TX.bag, '#6a4a24'), V3(0.95, 5.468, 1.1), V3(0, -1, 0));
     const ball = M(new THREE.SphereGeometry(0.11, 24, 16), MT.red, 0.003); ball.position.set(-0.45, 5.35, 1.05);
-    const glass = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.8), new THREE.MeshBasicMaterial({ color: hex('#bfe0ff'), transparent: true, opacity: 0.18, side: THREE.DoubleSide })); glass.position.set(-0.75, 5.72, 1.33); glass.rotation.set(Math.PI / 2 - 0.22, 0, 0.0); scene.add(glass);   // stands on the bench, leaning back against the pegboard
+    const glass = window.GARAGE_GLASS = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.8), new THREE.MeshBasicMaterial({ color: hex('#bfe0ff'), transparent: true, opacity: 0.18, side: THREE.DoubleSide })); glass.position.set(-0.75, 5.72, 1.33); glass.rotation.set(Math.PI / 2 - 0.22, 0, 0.0); scene.add(glass);   // stands on the bench, leaning back against the pegboard
     const gEdge = new THREE.LineSegments(new THREE.EdgesGeometry(glass.geometry), new THREE.LineBasicMaterial({ color: hex('#e8f6ff') })); glass.add(gEdge);
     const cooler = M(new RoundedBoxGeometry(0.6, 0.4, 0.4, 3, 0.03), toon('#2a8ad8', '#0a2a50', { rim: '#d0f0ff', rimAmt: 0.7 }), 0.003); cooler.position.set(-2.2, 4.6, 0.2);
     const ice = M(new RoundedBoxGeometry(0.4, 0.28, 0.22, 2, 0.03), toon('#e0f6ff', '#7ab0d0', { rim: '#ffffff', rimAmt: 1 }), 0.002); ice.position.set(-2.2, 4.6, 0.48);
@@ -143,7 +144,7 @@ const GARAGE_SET = await (async () => {
   function live(t) {
     const sw = 0.06 * Math.sin(t * 1.6) + 0.02 * Math.sin(t * 3.7), top = V3(0, 3.2, GH - 0.02), dir = V3(0, Math.sin(sw), -Math.cos(sw)), b = top.clone().addScaledVector(dir, 0.35);
     segPlace(window.CORD, top, b); segPlace(window.SOCKET, b, b.clone().addScaledVector(dir, 0.07)); window.BULB.position.copy(b.clone().addScaledVector(dir, 0.11)); window.BULBL.position.copy(window.BULB.position);
-    const fl = 1 + 0.06 * Math.sin(t * 120) + (Math.sin(t * 7.3) > 0.97 ? -0.35 : 0); window.BULBL.intensity = 3.2 * fl; window.BULB.material.color.setScalar(1).multiply(hex('#ffe0a0')).multiplyScalar(1.4 * fl);
+    const fl = 1 + 0.06 * Math.sin(t * 120) + (Math.sin(t * 7.3) > 0.985 ? -0.12 : 0); window.BULBL.intensity = 3.2 * fl; window.BULB.material.color.setScalar(1).multiply(hex('#ffe0a0')).multiplyScalar(1.4 * fl);
   }
   function moths(t) { const c = FX.project(window.BULB.position); g.save(); for (let i = 0; i < 5; i++) { const a = t * (5 + i * 1.7) + i * 2, rr = 50 + 30 * Math.sin(t * 2 + i), x = c[0] + Math.cos(a) * rr * 1.4, y = c[1] + Math.sin(a * 1.3) * rr * 0.7 - 10;
     g.fillStyle = 'rgba(40,30,20,0.85)'; g.beginPath(); g.ellipse(x, y, 7, 3 + 3 * Math.abs(Math.sin(t * 40 + i)), a, 0, 7); g.fill(); } g.restore();
