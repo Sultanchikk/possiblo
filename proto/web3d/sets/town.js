@@ -9,9 +9,9 @@
 //   ground everywhere off the road: townTerrainH(x, y). Crater rim camera: TOWN_LIVE.rim (east rim, the burnt tree beside it).
 // Where Kirito stands: on the road HOME.K = [V3(x, y, townZ(y)), PI/2 (= uphill)]; on the crater rim z = townTerrainH(x, y).
 // Lava giant (bx-cast) light: TOWN_LIVE.lights.glow (point, high over the road) and .key (directional from uphill) carry the lava light; move them with the giant.
-const TOWN_ROOT = new THREE.Group(); scene.add(TOWN_ROOT);   // everything the set builds (lights included); townShow(bool) toggles it
+const TOWN_ROOT = new THREE.Group();   // added to the scene on the first build (so chunk-side grabs of "what the build added" catch the root)   // everything the set builds (lights included); townShow(bool) toggles it
 let TOWN_BG = hex('#120810'); const TOWN_FOG = new THREE.FogExp2(hex('#3a1a1c'), 0.011);   // this set's own background and fog; townShow(true) puts them on the scene
-function townAdopt(n0) { for (const o of scene.children.slice(n0)) if (o !== TOWN_ROOT) TOWN_ROOT.add(o); }
+function townAdopt(n0) { for (const o of scene.children.slice(n0)) if (o !== TOWN_ROOT) TOWN_ROOT.add(o); if (!TOWN_ROOT.parent) scene.add(TOWN_ROOT); }
 // townShow(v): show or hide the whole set (meshes, lights, live parts) together; showing also sets scene.background/fog and cam.far to this set's.
 //   Use it when a chunk includes several sets (they are built in the same space): hide the others per shot. Without any townShow call the set behaves as before.
 function townShow(v) { TOWN_ROOT.visible = v; if (v) { scene.background = TOWN_BG; scene.fog = TOWN_FOG; cam.far = 1400; cam.updateProjectionMatrix(); } }

@@ -6,9 +6,9 @@
 //   Table 1.1 x 0.75 at (0.2, 1.1), top z 0.74 (camera under it: from (-0.4, 0.55, 0.3) looking up at the people, lens 18-22).
 //   Wall clock on the left wall (x = -1.6) at z 1.9. Doorway in the right wall (x = 1.6) at y 0.4..1.3 to the living room (TV at (3.6, 0.9)).
 // Where people stand: the mother at the sink, back to camera: V3(-0.2, 2.35, 0) facing +y; young Vey by the table: V3(0.55, 1.55, 0) facing the sink.
-const VEY_ROOT = new THREE.Group(); scene.add(VEY_ROOT);   // everything the set builds (lights included); veyShow(bool) toggles it
+const VEY_ROOT = new THREE.Group();   // added to the scene on the first build (so chunk-side grabs of "what the build added" catch the root)   // everything the set builds (lights included); veyShow(bool) toggles it
 let VEY_BG = hex('#0a0c10'); const VEY_FOG = new THREE.FogExp2(hex('#20262c'), 0.03);   // this set's own background and fog; veyShow(true) puts them on the scene
-function veyAdopt(n0) { for (const o of scene.children.slice(n0)) if (o !== VEY_ROOT) VEY_ROOT.add(o); }
+function veyAdopt(n0) { for (const o of scene.children.slice(n0)) if (o !== VEY_ROOT) VEY_ROOT.add(o); if (!VEY_ROOT.parent) scene.add(VEY_ROOT); }
 // veyShow(v): show or hide the whole set (meshes, lights, live parts) together; showing also sets scene.background/fog to this set's.
 //   Use it when a chunk includes several sets (they are built in the same space): hide the others per shot. Without any veyShow call the set behaves as before.
 function veyShow(v) { VEY_ROOT.visible = v; if (v) { scene.background = VEY_BG; scene.fog = VEY_FOG; } }

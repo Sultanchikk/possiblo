@@ -7,9 +7,9 @@
 // Plan (scene units ~ km x 100, Z up): planet A (the one that breaks) at SOLAR_A (0, 0, 0), radius 1; planet B comes from (-6, 3, 0.5) and hits A
 //   on its -x side; the core chunks fly toward +y (the camera side). Wide camera: from (2, 9, 1.5) looking at (0, 0, 0), lens 24, pull out to (3, 16, 2.5).
 //   Close track on the hero chunk: SOLAR_LIVE.hero (a group); its position for any hit: solarHeroPos(hit); camera 0.6 units off it.
-const SOLAR_ROOT = new THREE.Group(); scene.add(SOLAR_ROOT);   // everything the set builds (lights included); solarShow(bool) toggles it
+const SOLAR_ROOT = new THREE.Group();   // added to the scene on the first build (so chunk-side grabs of "what the build added" catch the root)   // everything the set builds (lights included); solarShow(bool) toggles it
 let SOLAR_BG = hex('#04030a'); const SOLAR_FOG = null;   // this set's own background and fog; solarShow(true) puts them on the scene
-function solarAdopt(n0) { for (const o of scene.children.slice(n0)) if (o !== SOLAR_ROOT) SOLAR_ROOT.add(o); }
+function solarAdopt(n0) { for (const o of scene.children.slice(n0)) if (o !== SOLAR_ROOT) SOLAR_ROOT.add(o); if (!SOLAR_ROOT.parent) scene.add(SOLAR_ROOT); }
 // solarShow(v): show or hide the whole set (meshes, lights, live parts) together; showing also sets scene.background/fog and cam.far to this set's.
 //   Use it when a chunk includes several sets (they are built in the same space): hide the others per shot. Without any solarShow call the set behaves as before.
 function solarShow(v) { SOLAR_ROOT.visible = v; if (v) { scene.background = SOLAR_BG; scene.fog = SOLAR_FOG; cam.far = 3000; cam.updateProjectionMatrix(); } }

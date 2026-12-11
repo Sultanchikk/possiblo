@@ -15,7 +15,7 @@ chdInit(CK, FX);
 //#include lib/kmarks.js
 //#include scenes/chd/kirito.js
 const { P0, PK, CURL } = CK;
-K_BLIND = false; K_BAND = false; CALM = 1;
+K_BLIND = false; K_BAND = false; CALM = 1; SMEAR_MIN = 9;   // no strikes by Kirito here: the smear would read as a blade
 const S7 = CHD_SHOTS.c07;
 const at = (id, k = 0) => S7[id].t0 + k;              // chunk time of a shot start (+ k s)
 const talksOf = (ids, who) => ids.flatMap(id => S7[id].audio.filter(a => a[0].startsWith(who)).map(([f, s, e, a]) => talk(f, S7[id].t0 + a, s, e)));
@@ -101,7 +101,7 @@ function kiritoTrack() {
   const rot2 = (v, a) => [v[0] * Math.cos(a) - v[1] * Math.sin(a), v[0] * Math.sin(a) + v[1] * Math.cos(a)];
   const turned = (base, X, Sw, kw) => { const S = rot2([Sw.x, Sw.y], -K_ANV_YAW), Sh = rot2(S, -X), LF = rot2(base.LF, X), RF = rot2(base.RF, X);
     return add(base, Object.assign({ yaw: X, hx: Sh[0], hy: Sh[1], LF: [LF[0] + S[0], LF[1] + S[1]], RF: [RF[0] + S[0], RF[1] + S[1]] }, kw)); };
-  const X = -2.55, SW = V3(-0.12, 0.28, 0);
+  const X = -2.55, SW = V3(-0.12, 0.28, 0), HYW = -0.95;
   const s11 = at('s011');
   const fistK = [[s11, add(KANG, { LH: [0.22, 0.3, 1.25], cL: 1, lean: 0.12, twist: -0.2, poleL: [-0.5, 0.6, -0.3] })],
     [T.fist, add(KANG, { LH: [0.42, 0.12, 0.93], aL: 1, cL: 1, lean: 0.3, hz: 0.75, twist: 0.12, hp: 0.25, poleL: [-0.3, 0.8, -1] }), 'snap'],
@@ -109,13 +109,13 @@ function kiritoTrack() {
     [T.reach, turned(KANG, X * 0.45, SW.clone().multiplyScalar(0.3), { LH: [0.3, 0.3, 1.2], aL: 0, cL: 0.6, lean: 0.12, twist: 0.2, hp: 0.0, poleL: [-0.6, 0.7, -0.4] }), 'in'],
     [T.catch - 0.04, turned(KANG, X, SW, { LH: [0.3, 0.2, 1.5], aL: 1, cL: 0.3, lean: 0.1, twist: 0.15, hp: -0.3, hz: 0.82, poleL: [-0.6, 0.8, -0.3] }), 'out'],
     [T.catch, turned(KANG, X, SW, { LH: [0.3, 0.2, 1.5], aL: 0.93, cL: 0.35, lean: 0.08, twist: 0.12, hp: -0.25, hz: 0.82, poleL: [-0.6, 0.8, -0.3] }), 'snap'],
-    [at('s012', 1.8), turned(KANG, -1.3, SW, { LH: [0.3, 0.25, 1.2], aL: 0, cL: 0.45, lean: 0.04, twist: -0.1, hp: 0.0, hyw: 0.45, hz: 0.81, poleL: [-0.6, 0.8, -0.3] }), 'io'],
-    [T.letgo, turned(KST, -0.9, SW, { LH: [0.32, 0.25, 1.15], cL: 0.5, lean: 0.03, twist: -0.12, hyw: 0.45, poleL: [-0.6, 0.8, -0.3] })],
+    [at('s012', 1.8), turned(KANG, -1.3, SW, { LH: [0.42, 0.3, 1.02], aL: 0, cL: 0.45, lean: 0.04, twist: -0.1, hp: 0.1, hyw: 0.45, hz: 0.81, poleL: [-0.6, 0.8, -0.3] }), 'io'],
+    [T.letgo, turned(KST, -0.9, SW, { LH: [0.42, 0.3, 1.0], cL: 0.5, lean: 0.03, twist: -0.12, hyw: 0.45, poleL: [-0.6, 0.8, -0.3] })],
     [T.letgo + 0.3, turned(KST, -0.9, SW, { LH: [0.06, 0.24, 0.85], cL: 0.85, lean: 0.06, hyw: 0.1 }), 'io'], [T.out, turned(KST, -0.9, SW, { LH: [0.06, 0.24, 0.85], cL: 0.85 })]];
   return { doorK, benchK, fistK };
 }
 let KT;
-const REACH_T = V3(FORGE_NAIL.x + 0.03, FORGE_Y1 - 0.2, 1.66), SLAM_T = V3(ANV.x + 0.12, ANV.y + 0.12, ANV_TOP + 0.05);
+const REACH_T = V3(FORGE_NAIL.x + 0.03, FORGE_Y1 - 0.2, 1.66), SLAM_T = V3(ANV.x + 0.06, ANV.y + 0.06, ANV_TOP + 0.035);
 bagSurface = (t, h) => t >= at('s020') ? BEDROOM.knob.position.clone().add(V3(0.02, 0.0, 0.0)) : t < T.reach ? SLAM_T : REACH_T;
 // ---------------------------------------------------------------- faces (words per line and per event; darts lead the body by ~0.15 s)
 CHD.kTalk = talksOf(['s002', 's004', 's014', 's017'], 'kirito');
@@ -124,7 +124,7 @@ CHD.kFace = [[[0, 'rage, frown, zigzag'], [at('s002', 0.1), 'rage, frown, zigzag
   [at('s009'), 'normal, frown, grim'], [T.fist - 0.15, 'rage, frown, zigzag', 0.05], [T.catch + 0.02, 'wide, raised, o', 0.05], [T.revert + 0.6, 'normal, raised, o', 0.3],
   [at('s012', 2.0), 'normal, sad, dash', 0.5], [at('s014'), 'normal, sad, frown', 0.2], [at('s015', 0.35), 'wide, sad, o', 0.08], [at('s015', 0.9), 'rage, frown, zigzag', 0.15],
   [at('s018'), 'rage, frown, zigzag'], [at('s019', 1.6), 'normal, sad, grim', 0.4], [at('s020'), 'normal, sad, dash'], [at('s020', 3.4), 'closed, sad, dash', 0.4], [at('s020', 3.9), 'normal, sad, dash', 0.3]],
-  [0.9, at('s002', 2.2), at('s004', 0.9), at('s006', 4.2), at('s009', 1.0), at('s012', 2.6), at('s014', 1.9), at('s017', 1.2), at('s020', 1.6), at('s020', 5.6)],
+  [0.9, at('s002', 2.2), at('s004', 0.9), at('s006', 4.2), at('s009', 1.0), at('s012', 2.6), at('s017', 1.2), at('s020', 1.6), at('s020', 5.6)],
   [[0, -0.5, 0], [0.5, 0.4, 0.1], [at('s002'), 0.5, 0.05], [at('s002', 0.4), -0.6, 0.1], [at('s002', 1.6), 0.5, 0.05], [at('s004'), 0.3, 0], [at('s004', 0.2), 0.5, -0.4], [T.slap + 0.2, 0.5, 0.05],
     [at('s005', 0.4), 0.55, 0.05], [at('s006'), 0.4, -0.1], [at('s006', 3.2), 0.6, 0], [T.fist - 0.2, 0.2, -0.6], [T.reach - 0.15, -0.3, 0.6], [T.catch + 0.05, 0.5, -0.4],
     [at('s012', 1.8), 0.6, -0.5], [at('s014'), 0.5, -0.05], [at('s014', 1.5), 0.2, -0.3], [at('s015'), 0.5, 0], [at('s016'), -0.5, 0], [at('s020'), 0, 0.6], [at('s020', 4.2), -0.6, 0], [at('s020', 5.2), 0.5, -0.5]]];
@@ -191,7 +191,7 @@ function bramPose(t) {
   const hammering = t < at('s005', 0.9);
   BR.held.L = hammering ? TONGS : null; BR.grip.L = hammering; const holdHam = hammering || t >= at('s018'); BR.held.R = holdHam ? HAM : null; BR.grip.R = holdHam;
   if (!holdHam) { HAM.position.set(ANV.x + 0.05, ANV.y + 0.2, ANV_TOP + 0.03); HAM.quaternion.setFromEuler(new THREE.Euler(0, Math.PI / 2, 0.4)); HAM.scale.setScalar(1); }
-  if (!hammering) { TONGS.position.set(ANV.x + 0.3, ANV.y + 0.3, ANV_TOP + 0.02); TONGS.quaternion.setFromEuler(new THREE.Euler(Math.PI / 2, 0, -1.45)); TONGS.scale.setScalar(1); }
+  if (!hammering) { TONGS.position.set(ANV.x - 0.5, ANV.y - 0.3, ANV_TOP + 0.02); TONGS.quaternion.setFromEuler(new THREE.Euler(Math.PI / 2, 0, -1.45)); TONGS.scale.setScalar(1); }
   BR.hoffV = { L: V3(), R: V3() }; BR._c.clear(); CK.pose(BR, t);
   if (hammering) { CK.fit(BR, 'L', t, BAR_ON, () => TONGS.userData.tip());
     const tb = BT.blows.reduce((a, b) => Math.abs(b - t) < Math.abs(a - t) ? b : a), w = ss(1 - Math.abs(t - tb) / 0.14);
@@ -247,7 +247,7 @@ shot(at('s003'), 's003', (t, k) => {
 shot(at('s004'), 's004', (t, k) => {
   setK([K_BENCH, K_BENCH_YAW], KT.benchK); common(t, true, false); sparks(t, []); kSteam(t, 0.7);
   const J = rig('K', story(t)); const c = K_BENCH.clone().add(V3(0, 0, 1.12)); const push = EASE.io(k / 4.35);
-  look(c.clone().add(V3(-2.7 + 0.6 * push, 0.95 - 0.2 * push, 0.12)), c.clone().add(V3(0.15, -0.05, -0.02)), 30 + 6 * push);
+  look(c.clone().add(V3(-2.7 + 0.6 * push, 1.35 - 0.2 * push, 0.12)), c.clone().add(V3(0.15, -0.05, -0.02)), 30 + 6 * push);
   forgeFrame(t, 'night_rain', 4);
 });
 // ---------------------------------------------------------------- s005: Bram sets the hammer down and looks up for the first time; the bar dims
@@ -340,12 +340,14 @@ shot(at('s011'), 's011', (t, k) => {
 shot(at('s012'), 's012', (t, k) => {
   setK([K_ANV, K_ANV_YAW], KT.fistK); common(t, true, true); sparks(t, []);
   const J = rig('K', story(t)), wr = J.wrL.clone();
-  if (k < 1.85) {
-    look(wr.clone().add(V3(-0.6, -0.12, -0.02)), wr.clone().add(V3(0, 0, -0.03)), 40);
+  if (k < 1.5) {
+    { const B = CK.rigC(BR, t), fd = J.wrL.clone().sub(J.elL).normalize(), sd = fd.clone().cross(V3(0, 0, 1)).normalize();
+      const cand = [1, -1].map(k2 => wr.clone().addScaledVector(sd, 0.5 * k2).add(V3(0, 0, 0.2))); const score = c => Math.min(c.distanceTo(J.hc), c.distanceTo(B.hc), c.distanceTo(J.neck)) - (c.y > FORGE_Y1 - 0.3 ? 9 : 0);
+      const cp = score(cand[0]) > score(cand[1]) ? cand[0] : cand[1]; look(cp, wr.clone().add(V3(0, 0, -0.03)), 40); }
     forgeFrame(t, 'night_rain', 13);
-    FX.touchCount(k, { t0: 0.15, at: wr, r: 170, color: 'orange', pace: 'mid', tint: '#ffd7a8' });
+    FX.touchCount(k + 0.15, { t0: 0.15, at: wr, r: 170, color: 'orange', pace: 'mid', tint: '#ffd7a8' });
   } else {   // profile two-shot across the anvil, still holding; a ghost of a little girl's hand flickers over the grip
-    const u = EASE.io((k - 1.85) / 1.53);
+    const u = EASE.io((k - 1.5) / 1.88);
     look(V3(-0.75 + 0.15 * u, 5.8, 1.5), V3(0.55, 4.8, 1.3), 24 + 4 * u);
     forgeFrame(t, 'night_rain', 14);
     const fl = 0.35 * Math.exp(-(((k - 2.6) / 0.35) ** 2)) * (0.75 + 0.25 * Math.sin(k * 40));
@@ -357,7 +359,7 @@ shot(at('s012'), 's012', (t, k) => {
 shot(at('s014'), 's014', (t, k) => {
   setK([K_ANV, K_ANV_YAW], KT.fistK); common(t, true, true); sparks(t, []); CHD.kWet = clamp((k - 1.6) / 0.5, 0, 1);
   const J = rig('K', story(t)), B = CK.rigC(BR, t);
-  look(ots(B.hc, J.hc, 0.85, 0.72), J.hc.clone().add(V3(0, 0, -0.08)), 36);
+  look(ots(B.hc, J.hc, 0.85, 0.72).add(V3(0, 0, 0.22)), J.hc.clone().add(V3(0, 0, -0.08)), 36);
   forgeFrame(t, 'night_rain', 15); CHD.kWet = 0;
   chdDOF(W * 0.55, H * 0.42, W * 0.25, H * 0.42, 9);
 });
@@ -365,7 +367,7 @@ shot(at('s014'), 's014', (t, k) => {
 shot(at('s015'), 's015', (t, k) => {
   setK([K_ANV, K_ANV_YAW], KT.fistK); common(t, true, true); sparks(t, []);
   const J = rig('K', story(t)), B = CK.rigC(BR, t);
-  look(ots(J.hc, B.hc, 0.55, 1.0), B.hc.clone().add(V3(0, 0, -0.1)), 36);
+  look(ots(J.hc, B.hc, 0.55, -1.0), B.hc.clone().add(V3(0, 0, -0.1)), 36);
   forgeFrame(t, 'night_rain', 16);
   chdDOF(W * 0.45, H * 0.45, W * 0.25, H * 0.45, 9);
 });
@@ -439,6 +441,7 @@ function renderFrame(t) {
   if (name !== 's020') roomVis(false);
   RAG.visible = false; CK.handVisible(OLDH, false); for (const [m] of TROPHY.pieces) m.visible = true; TROPHY.pieces[0][0].position.copy(TROPHY.cellAt(1, 2));
   FORGE.fireK = 1; variant(SHOT_VAR[name] || 'night_rain');
+  if (name !== 's001') { FORGE_LIVE.doorG.rotation.z = 1.62; FORGE_LIVE.doorG.rotation.x = 0; FORGE_LIVE.doorG.position.z = 0; }   // the door he banged open stays open (rain blows in)
   fn(t, k);
 }
 // ================================================================ build

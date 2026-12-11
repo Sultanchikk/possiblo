@@ -10,9 +10,9 @@
 //   the sky-iron dagger on his chest (TOMB_LIVE.dagger, blade along x). Torches on the side walls at x = +-3.9.
 //   The balance scale stands on an offering table at (2.9, 2.2, 0.9) (insert c04_s027).
 // Where people stand: mourners kneel round the sarcophagus at |x| 1.4..2.2 or y -0.3; floor z = 0.
-const TOMB_ROOT = new THREE.Group(); scene.add(TOMB_ROOT);   // everything the set builds (lights included); tombShow(bool) toggles it
+const TOMB_ROOT = new THREE.Group();   // added to the scene on the first build (so chunk-side grabs of "what the build added" catch the root)   // everything the set builds (lights included); tombShow(bool) toggles it
 let TOMB_BG = hex('#050304'); const TOMB_FOG = new THREE.FogExp2(hex('#1a0e08'), 0.045);   // this set's own background and fog; tombShow(true) puts them on the scene
-function tombAdopt(n0) { for (const o of scene.children.slice(n0)) if (o !== TOMB_ROOT) TOMB_ROOT.add(o); }
+function tombAdopt(n0) { for (const o of scene.children.slice(n0)) if (o !== TOMB_ROOT) TOMB_ROOT.add(o); if (!TOMB_ROOT.parent) scene.add(TOMB_ROOT); }
 // tombShow(v): show or hide the whole set (meshes, lights, live parts) together; showing also sets scene.background/fog to this set's.
 //   Use it when a chunk includes several sets (they are built in the same space): hide the others per shot. Without any tombShow call the set behaves as before.
 function tombShow(v) { TOMB_ROOT.visible = v; if (v) { scene.background = TOMB_BG; scene.fog = TOMB_FOG; } }

@@ -1,7 +1,7 @@
 // c01 "A thousand tonnes" (absorb_touch, chunk 1, 0:00-0:53, session ch-A). One scene for the whole chunk: every shot of
 // film/absorb_touch/shots/c01.yml in order at its dur (cuts on the frame), merged shots split into their sub-shots (the "| then" parts).
 // Narration timing: lines/timing.json (n01.mp3 from t = 0.1, lilia_01.mp3 at 43.96). Sets are included inside closures, so their names never clash.
-DUR = 53.04;
+DUR = 53.04; SMEAR_MIN = 9;
 K_BLIND = false; K_BAND = false; CALM = 1;
 const CK = (await import('./scenes/lib/cast.js')).castKit({ THREE, scene, toon, flatM, M, geo, setGeo, ellipGeo, capsuleGeo, tubeGeo, V3, clamp, lerp, ss, rng, hex,
   segPlace, place, Rz, Ry, Rx, mul, ap, ik, keyed, EASE, P, BASE, Face, proj, quad, ell, EMO, eye, brow, mouth, R_HEAD, DIM, texCanvas, ZUP, FACE_MATS });
@@ -444,9 +444,9 @@ function s021Frame(t, freeze = false) {
   poseK(tt, S21.home, STEP21); const gt = gLand(10) - 0.85 + (tt - 47.71), J = poseG(gt, S21.gh); giantDrips(tt, J);
   const foot = J.anL.clone(); footFx(gt - gLand(10), foot, tt);
   const Jk = rig('K', tt);
-  look(V3(Jk.hip.x + 0.9, Jk.hip.y - 2.6, zr(Jk.hip.y - 2.6) + 0.12), V3(Jk.hip.x - 0.4, Jk.hip.y + 6, zr(Jk.hip.y) + 6.5), 16, -0.04);
+  look(V3(Jk.hip.x + 1.0, Jk.hip.y - 5.5, zr(Jk.hip.y - 5.5) + 0.15), V3(Jk.hip.x - 0.4, Jk.hip.y + 8, zr(Jk.hip.y) + 11), 16, -0.04);
   const imp = FX.impactFrame(tt, { t0: T_FREEZE - 0.07, at: foot.clone(), sparkColor: '#ffb060' }); if (!freeze) { cam.position.x += imp.shake[0] * 0.003; cam.position.z += imp.shake[1] * 0.003; cam.updateMatrixWorld(); }
-  TOWN.live(tt); out3d(); steamAt(tt, foot.clone(), 24, 4, 4, 0.22, 21); TOWN.rain2d(Math.floor(tt * 30)); TOWN.grade(25); rainFG(tt, 40, 0.26);
+  TOWN.live(tt); out3d(); steamAt(tt, foot.clone(), 14, 4, 3, 0.1, 21); TOWN.rain2d(Math.floor(tt * 30)); TOWN.grade(25); rainFG(tt, 40, 0.26);
   if (!freeze) FX.impactFrame(tt, { t0: T_FREEZE - 0.07, at: foot.clone(), sparkColor: '#ffb060' });
 }
 shot(47.71, 49.11, 's021', (k, t) => s021Frame(t, t >= T_FREEZE));

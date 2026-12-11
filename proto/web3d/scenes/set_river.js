@@ -24,6 +24,10 @@ const TESTS = [
   { v: 'lava', cam: [V3(-6.32, -19.95, 4.13), V3(-3.53, -21.27, 5.97), 21], k: false },
   // 7 close over the parapet copings (as c12_s011): the stones fill the lower half of the frame (cooling)
   { v: 'cooling', cam: [V3(-3.0, 4.0, RIVER_DECK + 1.15), V3(-3.4, 8.0, RIVER_DECK + 1.3), 24], k: false },
+  // 8 c11: the north-bank embankment lane behind the retaining wall (fight area x -13..-18, y 22..26), looking west along it (cooling)
+  { v: 'cooling', cam: [V3(-9.5, 21.6, riverGroundH(-9.5, 21.6) + 1.5), V3(-22, 21.0, 4.8), 24], k: true },
+  // 9 the lane from the river side, low over the railing (lava)
+  { v: 'lava', cam: [V3(-12, 14, 3.0), V3(-16, 24, 5.6), 22], k: false },
 ];
 let CH;
 function renderFrame(t) {

@@ -13,8 +13,8 @@
 // lily pads at the bank, pine forest and hills across the water, a far mountain (the volcano, quiet in summer), dragonflies, a duck.
 // Plan (m, Z up): water plane z = 0; jetty from the bank (y = -6) out to y = 4 along x = 0, deck z = 0.6; far shore at y = 60.
 const LAKE_SET = await (async () => {
-  const ROOT = new THREE.Group(); ROOT.name = 'lake'; scene.add(ROOT); let BG = null, FOG = null;
-  const adopt = n => { for (const o of scene.children.slice(n)) if (o !== ROOT) ROOT.add(o); };   // everything this set adds goes under ROOT
+  const ROOT = new THREE.Group(); ROOT.name = 'lake'; let BG = null, FOG = null;
+  const adopt = (n, attach = true) => { for (const o of scene.children.slice(n)) if (o !== ROOT) ROOT.add(o); if (attach && !ROOT.parent) scene.add(ROOT); };   // everything this set adds goes under ROOT
   const n00 = scene.children.length;
   const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;
   function env() { scene.background = hex('#8ec8f0'); scene.fog = new THREE.FogExp2(hex('#b8dcf0'), 0.006); BG = scene.background; FOG = scene.fog; }
@@ -92,7 +92,7 @@ const LAKE_SET = await (async () => {
     g.save(); const vg = g.createRadialGradient(W / 2, H / 2, H * 0.5, W / 2, H / 2, H * 1.1); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(10,20,30,.35)'); g.fillStyle = vg; g.fillRect(0, 0, W, H); g.restore();
     const r = rng(seed); g.save(); g.globalCompositeOperation = 'overlay'; g.globalAlpha = 0.05; g.drawImage(grainC, -r() * 300, -r() * 300, W + 600, W + 600); g.restore();
   }
-  adopt(n00);   // objects made when the file was included (spray, glints...)
+  adopt(n00, false);   // objects made when the file was included; the root joins the scene on the first build (spray, glints...)
   const show = v => { ROOT.visible = v; if (v && BG) { scene.background = BG; scene.fog = FOG; } };
   return { root: ROOT, show, adopt, env, build, lighting, live: t => { glitter(t); live(t); }, overlay: (t, o = {}) => { if (!ROOT.visible) return; if (o.dragonflies) dragonflies(t); }, grade };
 })();
