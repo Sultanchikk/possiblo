@@ -99,6 +99,23 @@ function buildRiver() {
     const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(rp2, 3)); RIVER_LIVE.reeds = new THREE.LineSegments(rg, reed); scene.add(RIVER_LIVE.reeds);
     const boatM = toon('#4a6a7a', '#14202a', { rim: '#ffd0a8', rimAmt: 0.8, mid: '#30485a' }); const bt = M(geo(...ellipGeo(1.8, 0.62, 0.32, 20, 8, (x, y, z) => [x, y, Math.min(z, 0.12)])), boatM, 0.012); bt.position.set(13, -12.0, -0.06); bt.rotation.set(0, 0.03, 0.25);
     riverRod(V3(10, -13.2, riverGroundH(10, -13.2) - 0.3), V3(10.05, -13.2, riverGroundH(10, -13.2) + 1.1), 0.09, toon('#4a3a2a', '#140c06', { rim: '#ffb890' }), 0.006); }
+  // south bank foreground (where the low cameras stand): driftwood, flat stones, grass tufts, puddles, a rope from the mooring post to the boat
+  { const wood = toon('#6a5a48', '#1a140e', { rim: '#ffb890', rimAmt: 0.5, mid: '#4a3e32' }), stone = toon('#6a625a', '#1a1614', { rim: '#ffb890', rimAmt: 0.5, mid: '#423c36' }), grass = toon('#4a5a32', '#10160a', { rim: '#ffc890', rimAmt: 0.4, mid: '#2e3a20' });
+    for (let k = 0; k < 14; k++) { const x = (r() - 0.5) * 70, y = -14 - r() * 5, L = 0.8 + r() * 2.2; if (Math.abs(x) < 4.5) continue; const a = r() * 3, p0 = V3(x, y, riverGroundH(x, y) + 0.05), p1 = V3(x + Math.cos(a) * L, y + Math.sin(a) * L * 0.4, 0); p1.z = riverGroundH(p1.x, p1.y) + 0.1; riverRod(p0, p1, 0.05 + r() * 0.07, wood, 0.006); }
+    for (let k = 0; k < 220; k++) { const x = (r() - 0.5) * 90, y = -13.5 - Math.pow(r(), 1.5) * 22; if (Math.abs(x) < 4.2) continue; const s = 0.08 + r() * r() * 0.45, m = M(new THREE.DodecahedronGeometry(s, 0), stone, 0.004); m.position.set(x, y, riverGroundH(x, y) + s * 0.15); m.scale.set(1.3, 1, 0.45); m.rotation.z = r() * 3; }
+    for (let k = 0; k < 160; k++) { const x = (r() - 0.5) * 90, y = -16 - r() * 22; if (Math.abs(x) < 4.5) continue; for (let b = 0; b < 6; b++) { const h = 0.2 + r() * 0.45, m = M(new THREE.ConeGeometry(0.02 + r() * 0.015, h, 3).rotateX(Math.PI / 2), grass, 0.0015); m.position.set(x + (r() - 0.5) * 0.25, y + (r() - 0.5) * 0.25, riverGroundH(x, y) + h / 2 - 0.02); m.rotation.set((r() - 0.5) * 0.5, (r() - 0.5) * 0.5, r() * 3); } }
+    const pud = new THREE.MeshBasicMaterial({ color: hex('#ffffff'), transparent: true, opacity: 0.0, depthWrite: false }); RIVER_LIVE.puddleM = pud;
+    for (let k = 0; k < 18; k++) { const x = (r() - 0.5) * 50, y = -17 - r() * 14; if (Math.abs(x) < 4.5) continue; const m = new THREE.Mesh(new THREE.CircleGeometry(0.4 + r() * 0.9, 14), pud); m.scale.y = 0.5 + r() * 0.4; m.position.set(x, y, riverGroundH(x, y) + 0.03); scene.add(m); }
+    const rope = []; for (let i = 0; i <= 10; i++) { const u = i / 10, p0 = V3(10.05, -13.2, riverGroundH(10, -13.2) + 0.9), p1 = V3(12.0, -12.2, 0.1); const q = p0.clone().lerp(p1, u); q.z -= Math.sin(Math.PI * u) * 0.35; rope.push(q); } const [rv, rf] = tubeGeo(rope, 0.015, 5); M(geo(rv, rf), toon('#a08a5a', '#3a2e18'), 0.002); }
+  // water life: current flecks drifting downstream, foam lines along the banks, round the piers and the hill
+  { const n = 600, p = new Float32Array(n * 6), fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.BufferAttribute(p, 3));
+    RIVER_LIVE.flecks = new THREE.LineSegments(fg, new THREE.LineBasicMaterial({ color: hex('#d8e0ff'), transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false })); RIVER_LIVE.flecks.frustumCulled = false; scene.add(RIVER_LIVE.flecks);
+    RIVER_LIVE.fleckSeeds = Array.from({ length: n }, () => [r(), r(), r()]);
+    const foamT = texCanvas(256, 32, (c, w, h) => { const rr = rng(4); for (let i = 0; i < 300; i++) { c.fillStyle = `rgba(255,255,255,${0.2 + rr() * 0.6})`; c.fillRect(rr() * w, h * 0.3 + rr() * h * 0.4, 2 + rr() * 10, 1 + rr() * 2); } }); foamT.wrapS = THREE.RepeatWrapping; foamT.repeat.set(30, 1);
+    RIVER_LIVE.foamM = new THREE.MeshBasicMaterial({ map: foamT, transparent: true, depthWrite: false, opacity: 0.5 });
+    for (const sy of [-1, 1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(200, 0.8), RIVER_LIVE.foamM); m.position.set(0, sy * 13.1, 0.02); scene.add(m); }
+    for (const yc of [-5, 5]) for (const sx of [-1, 1]) { const m = new THREE.Mesh(new THREE.RingGeometry(1.0, 1.6, 20), RIVER_LIVE.foamM); m.position.set(sx * (RIVER_BW / 2 + 0.6), yc, 0.021); scene.add(m); }
+    RIVER_LIVE.hillFoam = new THREE.Mesh(new THREE.RingGeometry(14.6, 15.8, 48), RIVER_LIVE.foamM); RIVER_LIVE.hillFoam.scale.set(1, 0.8, 1); RIVER_LIVE.hillFoam.position.set(RIVER_HILL.x, RIVER_HILL.y, 0.022); scene.add(RIVER_LIVE.hillFoam); }
   // the north bank: a retaining wall and the first houses of the town; the south bank: trees and a path
   { const wall = toon('#ffffff', '#2a2422', { map: riverStoneTex(31, { moss: 140, mossLow: true }), rimAmt: 0.2, mid: '#5a504a' }); wall.map.wrapS = wall.map.wrapT = THREE.RepeatWrapping; wall.map.repeat.set(16, 1);
     for (const sx of [-1, 1]) { const b = new THREE.Mesh(new THREE.BoxGeometry(70, 1.2, 4.6), wall); b.position.set(sx * (RIVER_BW / 2 + 35.2), 18.2, 2.0); b.castShadow = true; b.receiveShadow = true; scene.add(b); }
@@ -176,9 +193,12 @@ function riverSetVariant(name) {
   for (const w of RIVER_LIVE.wins || []) w.visible = RIVER_VAR.lamps > 0;
   RIVER_LIVE.rain.visible = RIVER_VAR.rain > 0; RIVER_LIVE.rain.material.opacity = 0.22 * RIVER_VAR.rain; RIVER_LIVE.ringM.opacity = 0.2 * RIVER_VAR.rain;
   RIVER_LIVE.groundM.color = hex(name === 'sunrise' ? '#b8a898' : name === 'dawn' ? '#c8ccd8' : '#b0a8a8');
+  RIVER_LIVE.puddleM.opacity = RIVER_VAR.rain > 0 || name === 'dawn' ? 0.22 : 0; RIVER_LIVE.puddleM.color = hex(RIVER_VAR.seam > 0.5 ? '#ff8a5a' : '#a8b8d8');
   RIVER_LIVE.waterM.color = hex(name === 'sunrise' ? '#5a6a78' : name === 'dawn' ? '#4a5260' : '#2a2c34');
 }
 function riverLive(t) {
+  { const P2 = RIVER_LIVE.flecks.geometry.attributes.position; RIVER_LIVE.fleckSeeds.forEach(([a, b, c2], i) => { const x = -80 + ((a * 160 + t * (1.2 + c2 * 1.5)) % 160), y = (b - 0.5) * 24, L2 = 0.3 + c2 * 0.8; P2.setXYZ(2 * i, x, y, 0.03); P2.setXYZ(2 * i + 1, x + L2, y + 0.02, 0.03); }); P2.needsUpdate = true;
+    RIVER_LIVE.flecks.material.opacity = 0.18 + 0.2 * (RIVER_VAR.mist ? 1 : 0.6); RIVER_LIVE.foamM.map.offset.x = t * 0.02; RIVER_LIVE.hillFoam.visible = RIVER_VAR.hill > 0; }
   const L = RIVER_LIVE.lights;
   if (RIVER_VAR.seam > 0.1) { L.hillGlow.intensity = 900 * RIVER_VAR.seam * (0.8 + 0.3 * riverNoise(t * 0.5, 2)); RIVER_LIVE.seamM.opacity = RIVER_VAR.seam * (0.75 + 0.3 * riverNoise(t * 0.6, 4)); }
   if (riverName() === 'lava') L.key.intensity = 2.6 * (0.9 + 0.15 * riverNoise(t * 0.4, 1));

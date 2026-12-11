@@ -191,7 +191,7 @@ function buildTown() {
   const binM = toon('#3a5a4a', '#101a14', { rim: '#ffd0a0' });
   for (const [x, y] of [[-(TOWN_RW + 1.2), 9], [TOWN_RW + 1.3, 30], [-(TOWN_RW + 1.4), 47]]) { box(0.6, 0.6, 1.0, binM, [x, y, townZ(y) + 0.64], 0.008); }
   // trees on the cross lane corners and up the road
-  const trunk = toon('#3a2a22', '#120a08', { rim: '#ff9a6a' }), crown = toon('#2e4a32', '#0c160e', { rim: '#ff9a6a', rimAmt: 0.6, mid: '#1e3222' });
+  const trunk = toon('#3a2a22', '#120a08', { rim: '#ff9a6a' }), crown = toon('#2e4a32', '#0c160e', { rim: '#c8a890', rimAmt: 0.2, mid: '#1e3222' });
   for (const [x, y] of [[-(TOWN_RW + 1.1), 40], [TOWN_RW + 1.0, 43], [-(TOWN_RW + 1.2), 110], [TOWN_RW + 1.2, 128]]) { const z0 = townZ(y) + 0.14; townRod(V3(x, y, z0), V3(x + 0.1, y, z0 + 3.4), 0.12, trunk, 0.006);
     for (let k = 0; k < 16; k++) { const a = r() * 6.28, d = r() * 1.3, m = M(geo(...ellipGeo(0.55 + r() * 0.4, 0.55 + r() * 0.4, 0.45 + r() * 0.3, 12, 8)), crown, 0.008); m.position.set(x + Math.cos(a) * d, y + Math.sin(a) * d, z0 + 3.4 + r() * 2.0 - d * 0.3); }
     for (let k = 0; k < 4; k++) { const a = r() * 6.28; townRod(V3(x + 0.05, y, z0 + 2.8 + k * 0.3), V3(x + Math.cos(a) * 1.2, y + Math.sin(a) * 1.2, z0 + 3.8 + k * 0.3), 0.04, trunk, 0.003); } }
@@ -241,9 +241,9 @@ function buildVolcano() {
   { const bomb = toon('#4a3c3a', '#0c0808', { rim: '#ff7a3a', rimAmt: 0.6, mid: '#2a2020' }); bomb.fog = false;
     for (let k = 0; k < 700; k++) { const a = r() * 6.28, d = cr + 4 + Math.pow(r(), 1.6) * 170, s = 0.3 + r() * r() * 3.2, bx = P0.x + Math.cos(a) * d, by = P0.y + Math.sin(a) * d, m = M(new THREE.DodecahedronGeometry(s, 0), bomb, d < 60 ? 0.02 : 0);
       m.position.set(bx, by, townTerrainH(bx, by) - s * 0.25); m.scale.set(1, 0.7 + r() * 0.5, 0.5 + r() * 0.4); m.rotation.set(r() * 3, r() * 3, r() * 3); m.castShadow = false; }
-    const flow = toon('#2a2224', '#060404', { rim: '#ff6a3a', rimAmt: 0.5, mid: '#181214' }); flow.fog = false;
+    const flow = toon('#2a2224', '#060404', { rimAmt: 0, mid: '#181214' });   // old cold flows: no orange rim (it read as live lava before the eruption) flow.fog = false;
     for (let f = 0; f < 9; f++) { const a0 = r() * 6.28, pts = []; for (let i = 0; i <= 16; i++) { const d = cr + 14 + i * 9, a = a0 + 0.08 * Math.sin(i * 0.7 + f), px = P0.x + Math.cos(a) * d, py = P0.y + Math.sin(a) * d; pts.push(V3(px, py, townTerrainH(px, py) + 0.4)); }
-      const [vs, fs] = tubeGeo(pts, 2.2, 7, u => 1 - 0.5 * u); const m = new THREE.Mesh(geo(vs, fs), flow); m.scale.z = 1; scene.add(m); } }
+      const [vs, fs] = tubeGeo(pts, 2.2, 7, u => 1 - 0.5 * u); const m = new THREE.Mesh(geo(vs, fs), flow); scene.add(m); (TOWN_LIVE.flows = TOWN_LIVE.flows || []).push(m); } }
   // the rim point where the crater camera stands (south side, facing north into the crater): small rocks, ash, the burnt tree
   const RIM = V3(P0.x + cr + 1.5, P0.y + 3, 0); RIM.z = townTerrainH(RIM.x, RIM.y) + 0.5; TOWN_LIVE.rim = RIM;
   { const wT = texCanvas(512, 128, (c, w, h) => { c.fillStyle = '#5a4a48'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 4 + r() * 10) { c.fillStyle = ['#4a3a3a', '#6a5650', '#3a2e30', '#7a6458', '#2e2426'][Math.floor(r() * 5)]; c.globalAlpha = 0.6; c.fillRect(0, y, w, 3 + r() * 8); } c.globalAlpha = 1; for (let i = 0; i < 900; i++) { c.fillStyle = `rgba(${r() < 0.5 ? '10,6,6' : '140,110,100'},${r() * 0.35})`; c.fillRect(r() * w, r() * h, 2 + r() * 10, 2 + r() * 30); } const g2 = c.createLinearGradient(0, 0, 0, h); g2.addColorStop(0, 'rgba(0,0,0,0)'); g2.addColorStop(1, 'rgba(255,90,20,.6)'); c.fillStyle = g2; c.fillRect(0, 0, w, h); });
@@ -293,6 +293,9 @@ function townLights() {
   const fill = new THREE.DirectionalLight(hex('#6a7aff'), 0.25); fill.position.set(-20, -60, 30); scene.add(fill); L.fill = fill;
   const sun = new THREE.DirectionalLight(hex('#ffd8a0'), 0); sun.position.set(30, -90, 16); sun.target.position.set(0, 30, 0); scene.add(sun); scene.add(sun.target); L.sun = sun;
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 50, bottom: -50, near: 10, far: 300 });
+  const vf = new THREE.DirectionalLight(hex('#8a98c8'), 0); vf.position.set(-40, -300, 160); vf.target.position.copy(TOWN_VOLC.peak); scene.add(vf); scene.add(vf.target); L.vfill = vf;
+  { const hT = texCanvas(16, 128, (c, w, h) => { const g2 = c.createLinearGradient(0, 0, 0, h); g2.addColorStop(0, 'rgba(255,255,255,0)'); g2.addColorStop(0.55, 'rgba(255,255,255,.75)'); g2.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g2; c.fillRect(0, 0, w, h); });
+    TOWN_LIVE.hazeM = new THREE.MeshBasicMaterial({ map: hT, transparent: true, depthWrite: false, fog: false, opacity: 0 }); const hz = new THREE.Mesh(new THREE.PlaneGeometry(1400, 90), TOWN_LIVE.hazeM); hz.position.set(0, 330, 40); hz.up.set(0, 0, 1); hz.lookAt(V3(0, 0, 40)); scene.add(hz); TOWN_LIVE.haze = hz; }
   const crater = new THREE.PointLight(hex('#ff7a2a'), 0, 48, 1.2); crater.position.copy(TOWN_VOLC.peak).add(V3(0, 0, 2)); scene.add(crater); L.crater = crater;
 }
 function townSetVariant(name) {
@@ -300,7 +303,8 @@ function townSetVariant(name) {
   scene.fog.color = hex(TOWN_VAR.fog); scene.fog.density = TOWN_VAR.fogD; scene.background = hex(TOWN_VAR.sky[1][1]);
   TOWN_LIVE.skyM.map = townSkyTex(TOWN_VAR.sky); TOWN_LIVE.skyM.needsUpdate = true;
   const L = TOWN_LIVE.lights; L.key.intensity = 2.4 * TOWN_VAR.glow + 0.5 * (name === 'dusk' ? 1 : 0); L.key.color = hex(name === 'dusk' ? '#6a7ac8' : name === 'dawn' ? '#a8b0c8' : '#ff6a2a'); if (name === 'dawn') L.key.intensity = 0.9;
-  L.glow.intensity = 1600 * TOWN_VAR.glow; L.sun.intensity = 3.2 * TOWN_VAR.sun; L.fill.intensity = name === 'sunrise' ? 0.5 : 0.25; L.fill.color = hex(name === 'sunrise' ? '#8ab0ff' : '#6a7aff');
+  L.glow.intensity = 1600 * TOWN_VAR.glow; L.sun.intensity = 3.2 * TOWN_VAR.sun; L.fill.intensity = name === 'sunrise' ? 0.5 : 0.25; L.vfill.intensity = { dusk: 0.9, dawn: 1.0, rain_red: 0.5, lava: 0, sunrise: 0 }[name]; L.vfill.visible = L.vfill.intensity > 0; for (const m of TOWN_LIVE.flows || []) m.visible = TOWN_VAR.lavaFlow > 0;   // the old flow tongues read as pale ribbons in cool light L.vfill.color = hex(name === 'dawn' ? '#b0b8c8' : '#7a88c8');
+  TOWN_LIVE.hazeM.opacity = { dusk: 0.45, dawn: 0.55, rain_red: 0.3, lava: 0.25, sunrise: 0.5 }[name]; TOWN_LIVE.hazeM.color = hex(name === 'lava' ? '#8a2a1a' : TOWN_VAR.fog); L.fill.color = hex(name === 'sunrise' ? '#8ab0ff' : '#6a7aff');
   L.crater.intensity = TOWN_VAR.glow > 0.2 ? 9000 * TOWN_VAR.glow : 0; L.crater.visible = TOWN_VAR.glow > 0.2;   // no fire in the crater before the eruption
   TOWN_LIVE.lava.visible = TOWN_VAR.lavaFlow > 0; for (const m of TOWN_LIVE.lavaExtra) m.visible = TOWN_VAR.lavaFlow > 0; TOWN_LIVE.craterGlow.visible = TOWN_VAR.glow > 0.2; TOWN_LIVE.craterGlow.material.opacity = Math.min(1, TOWN_VAR.glow * 1.2); TOWN_LIVE.volcM.color = hex(TOWN_VAR.volc);
   TOWN_LIVE.magM.color = hex(TOWN_VAR.glow > 0.3 ? '#ffffff' : TOWN_VAR.glow > 0 ? '#c08070' : '#6a5050');
@@ -329,7 +333,7 @@ function townLive(t) {
     sp.visible = on; sp.position.set((a - 0.5) * 2 * TOWN_RW, y + life * 3, townZ(y) + 0.2 + life * 1.6); const s = 1.4 + life * 3; sp.scale.set(s * 1.6, s * 0.6, 1); sp.material.opacity = 0.16 * Math.sin(Math.PI * life); }
   // smoke column over the crater
   for (const [sp, a, b] of TOWN_LIVE.smoke) { const life = (t * 0.04 + b) % 1, P0 = TOWN_VOLC.peak; sp.position.set(P0.x + (a - 0.5) * 30 + life * 60, P0.y + (b - 0.5) * 20 + life * 20, P0.z + 5 + life * 160); const s = 30 + life * 90; sp.scale.set(s, s, 1);
-    sp.material.opacity = (TOWN_VAR.name === 'sunrise' ? 0.2 : 0.55) * Math.sin(Math.PI * life); sp.material.color = hex(TOWN_VAR.glow > 0.3 ? (life < 0.4 ? '#ff7a4a' : '#5a2a2a') : TOWN_VAR.sun ? '#d8c8c0' : '#3a3440'); }
+    sp.material.opacity = (TOWN.light === 'sunrise' ? 0.2 : TOWN_VAR.glow > 0.3 ? 0.55 : 0.3) * Math.sin(Math.PI * life); sp.material.color = hex(TOWN_VAR.glow > 0.3 ? (life < 0.4 ? '#ff7a4a' : '#5a2a2a') : TOWN_VAR.sun ? '#d8c8c0' : '#3a3440'); }
   if (TOWN_LIVE.craterGlow.visible) TOWN_LIVE.craterGlow.visible = cam.position.distanceTo(TOWN_VOLC.peak) > 160;
   TOWN_LIVE.magM.color.setScalar((TOWN_VAR.glow > 0.3 ? 1 : 0.5) * (0.9 + 0.12 * townNoise(t * 0.3, 7)));
 }
