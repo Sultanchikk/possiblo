@@ -65,10 +65,10 @@ const gHome = (gtRef, y, x = -0.8, z = null) => [V3(x, y + ghx(gtRef), z ?? zr(y
 const gHomeFoot = (gtLand, side, y, x = -0.8) => [V3(x, y + keyed(GKEYS, gtLand)[side + 'F'][0] * GS, zr(y)), -Math.PI / 2];   // home so that this footfall lands at y
 // Vey, a 3 m statue of concrete (flashback, town square)
 const VEY = CK.person('vey', { home: [V3(-1.4, -3.1, 0), Math.PI / 2 + 0.35], s: 1.62, keys: [[0, P0({ hp: -0.06 })], [20, P0({ hp: -0.06 })]],
-  face: [[[0, { lid: 0.12, tilt: -0.7, lidB: 0, open: 1.05, pup: 1, by: 0.11, bin: 0.03, bout: -0.014, arch: 0.006, mouth: 'sad' }]], [7.3, 9.9], [[6.4, 0.1, -0.3], [8.2, -0.6, -0.4], [9.6, 0.3, -0.5]]] });
+  face: [[[0, { lid: 0.04, tilt: -0.35, lidB: 0, open: 1.0, pup: 1, by: 0.11, bin: 0.03, bout: -0.014, arch: 0.006, mouth: 'sad' }]], [7.3, 9.9], [[6.4, 0.1, -0.3], [8.2, -0.6, -0.4], [9.6, 0.3, -0.5]]] });
 // townsfolk giving him a wide berth: they walk straight lines past, heads turned to him
 const FOLK = [];
-const folkPaths = [[V3(-9, -9, 0), 0.62, 0], [V3(6.5, -10.5, 0), 2.2, 1], [V3(-10, 3.5, 0), -0.35, 2], [V3(8, 2, 0), Math.PI + 0.45, 3], [V3(-3, -12.5, 0), 0.95, 4], [V3(10, -6, 0), 2.7, 5]];
+const folkPaths = [[V3(-9, -9, 0), 0.62, 0], [V3(6.5, -10.5, 0), 2.2, 1], [V3(-10, 3.5, 0), -0.35, 2], [V3(8, 2, 0), Math.PI + 0.45, 3], [V3(-3, -12.5, 0), 0.95, 4], [V3(10, -6, 0), 2.7, 5], [V3(-5.7, -6.4, 0), 0.4, 6]];   // the last one passes close to him (scale: Vey is 3 m) and stares
 folkPaths.forEach(([p, yaw, i]) => FOLK.push(CK.townsfolk(40 + i, { home: [p, yaw], keys: CK.walkKeys(-1 - i * 0.37, 0, 14, { L: 0.6, T: 0.55, sw: 0.1, base: P0({ hyw: (i % 2 ? 1 : -1) * 0.5 }) }).map(([t, p2, e]) => [t + 6.0, p2, e]),
   face: [[[0, i % 2 ? 'normal, frown, dash' : 'normal, raised, dash']], [6.9 + i * 0.4, 9.3 + i * 0.3], [[6.4, (i % 2 ? 1 : -1) * 0.6, 0]]] })));
 for (const c of [VEY, ...FOLK]) CK.pose(c, 0);
