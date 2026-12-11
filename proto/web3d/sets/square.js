@@ -17,7 +17,7 @@
 // stalls on a ring r 6..8; houses on a ring r 12..14; the road leaves north (+Y) up toward the volcano.
 const SQUARE_SET = await (async () => {
   const ROOT = new THREE.Group(); ROOT.name = 'square'; let BG = null, FOG = null;
-  const adopt = n => { for (const o of scene.children.slice(n)) if (o !== ROOT) ROOT.add(o); if (!ROOT.parent) scene.add(ROOT); };   // everything this set adds goes under ROOT
+  const adopt = (n, attach = true) => { for (const o of scene.children.slice(n)) if (o !== ROOT) ROOT.add(o); if (attach && !ROOT.parent) scene.add(ROOT); };   // everything this set adds goes under ROOT
   const n00 = scene.children.length;
   const FOUNTAIN = new THREE.Group(); FOUNTAIN.name = 'fountain';   // basin, water, column, bowls, lion spouts (Vey takes the fountain in c06)
   const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;
@@ -194,7 +194,7 @@ const SQUARE_SET = await (async () => {
     g.save(); const vg = g.createRadialGradient(W / 2, H / 2, H * 0.5, W / 2, H / 2, H * 1.1); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(10,12,16,.45)'); g.fillStyle = vg; g.fillRect(0, 0, W, H); g.restore();
     const r = rng(seed); g.save(); g.globalCompositeOperation = 'overlay'; g.globalAlpha = 0.05; g.drawImage(grainC, -r() * 300, -r() * 300, W + 600, W + 600); g.restore();
   }
-  adopt(n00);   // objects made when the file was included (spray, glints...)
+  adopt(n00, false);   // objects made when the file was included; the root joins the scene on the first build (spray, glints...)
   const show = v => { ROOT.visible = v; if (v && BG) { scene.background = BG; scene.fog = FOG; } };
   const fountain = { group: FOUNTAIN, get meshes() { const m = []; FOUNTAIN.traverse(o => { if (o.isMesh) m.push(o); }); return m; }, spray: SPRAY, show(v) { FOUNTAIN.visible = v; SPRAY.visible = v; }, spraying(v) { SPRAY.visible = v; } };
   return { root: ROOT, show, adopt, fountain, env, build, lighting, live: t => { spray(t); live(t); }, overlay: (t, o = {}) => { if (!ROOT.visible) return; pigeons(t); }, grade };

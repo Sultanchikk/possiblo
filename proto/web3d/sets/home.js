@@ -19,7 +19,7 @@
 // kitchen doorway in the right wall (x = 0.75) at y 1.7..2.6, kitchen x 0.75..3.6; living room opening at y = 5.2.
 const HOME_SET = await (async () => {
   const ROOT = new THREE.Group(); ROOT.name = 'home'; let BG = null, FOG = null;
-  const adopt = n => { for (const o of scene.children.slice(n)) if (o !== ROOT) ROOT.add(o); if (!ROOT.parent) scene.add(ROOT); };   // everything this set adds goes under ROOT
+  const adopt = (n, attach = true) => { for (const o of scene.children.slice(n)) if (o !== ROOT) ROOT.add(o); if (attach && !ROOT.parent) scene.add(ROOT); };   // everything this set adds goes under ROOT
   const n00 = scene.children.length;
   const KITCHEN = new THREE.Group(); KITCHEN.name = 'kitchen_table';
   const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;
@@ -240,7 +240,7 @@ const HOME_SET = await (async () => {
     const r = rng(seed); g.save(); g.globalCompositeOperation = 'overlay'; g.globalAlpha = 0.05; g.drawImage(grainC, -r() * 300, -r() * 300, W + 600, W + 600); g.restore();
   }
   // ---------------------------------------------------------------- cameras (stills at t = 0, 1, 2, 3, 4)
-  adopt(n00);   // objects made when the file was included (spray, glints...)
+  adopt(n00, false);   // objects made when the file was included; the root joins the scene on the first build (spray, glints...)
   const show = v => { ROOT.visible = v; if (v && BG) { scene.background = BG; scene.fog = FOG; } };
   const kitchen = { group: KITCHEN, show(v) { KITCHEN.visible = v; } };
   return { root: ROOT, show, adopt, kitchen, env, build, lighting, live: t => { live(t); }, overlay: (t, o = {}) => { if (!ROOT.visible) return; steam(t); }, grade };
