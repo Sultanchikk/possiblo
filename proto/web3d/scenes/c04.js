@@ -676,9 +676,12 @@ shot(55.85, 58.2, 'school', (k, d) => {
   const keys = kWalk(0, 2, { T: 0.3, L: 0.45, base: add(KST, { cL: 0.9, cR: 0.9, lean: 0.12 }) }); const e = kAt(keys, 0.42);
   keys.push([kick - 0.12, add(e, { RF: [e.RF[0] - 0.25, -0.12], hz: 0.78, lean: 0.0, twist: 0.25, RH: [-0.05, -0.3, 0.85], LH: [0.15, 0.3, 0.95] }), 'io']);
   keys.push([kick, add(e, { RF: [e.RF[0] + 0.55, -0.05], hz: 0.76, lean: -0.15, twist: -0.25, air: 0, RH: [0.15, -0.35, 0.95], LH: [-0.05, 0.35, 0.9] }), 'snap']);
+  keys.push([kick + 0.14, add(e, { RF: [e.RF[0] + 0.55, -0.05], hz: 0.76, lean: -0.15, twist: -0.25, RH: [0.15, -0.35, 0.95], LH: [-0.05, 0.35, 0.9] })]);   /* hold the kick extended */
   keys.push([1.2, add(e, { RF: [e.RF[0] + 0.25, -0.1], hz: 0.8, lean: 0.08 }), 'out']);
   K(k, [V3(0.25, 14.05, 0), Math.PI / 2], keys, [[[0, 'angryZ'], [0.4, 'gritZ', 0.06], [1.2, 'irrit', 0.3]], [], [[0, 0, -0.5]]]);
-  const fly = clamp((k - kick) / 1.6, 0, 1); PROP.bin.position.copy(B0.clone().add(V3(0.1 * fly, 3.2 * EASE.out(fly), Math.max(0, Math.sin(Math.PI * clamp(fly * 3, 0, 1)) * 0.35))));
+  const fly = clamp((k - kick) / 1.6, 0, 1); PROP.bin.position.copy(B0.clone().add(V3(0.1 * fly, 1.5 * EASE.out(fly), Math.max(0, Math.sin(Math.PI * clamp(fly * 3, 0, 1)) * 0.2) + 0.17 * ss(fly * 4))));   /* dented, it hits the floor and rolls toward the students, staying in frame */
+  if (!window.SCHOOL_BINS) { window.SCHOOL_BINS = []; scene.updateMatrixWorld(true); SETG.school.traverse(m => { if (m.isMesh && !PROP.bin.getObjectById(m.id) && m.getWorldPosition(V3()).distanceTo(V3(1.0, 16.5, 0.275)) < 0.1) window.SCHOOL_BINS.push(m); }); }
+  window.SCHOOL_BINS.forEach(m => m.visible = false); POST.push(() => window.SCHOOL_BINS.forEach(m => m.visible = true));   /* no duplicate bin from the set */
   PROP.bin.rotation.set(k > kick ? Math.PI / 2 * ss((k - kick) / 0.25) : 0, 0, 0); PROP.binBody.scale.set(k > kick ? 0.8 : 1, 1, 1); PROP.binBody.rotation.y = k > kick ? (k - kick) * 9 : 0;
   PROP.papers.forEach((p2, i) => { const r = rng(i + 4); const u = clamp((k - kick - 0.1 * i) / 1.2, 0, 1); p2.visible = u > 0; p2.position.copy(B0.clone().add(V3((r() - 0.5) * 1.2 * u, 1.6 * u * (0.5 + r()), 0.6 * Math.sin(Math.PI * u) + 0.01))); p2.rotation.set(r() * 3 * u + (u >= 1 ? 0 : 0), r() * 4 * u, r() * 6); if (u >= 1) p2.rotation.set(0, 0, r() * 6); });
   for (const [i, x, y, yaw] of [[1, -1.0, 16.8, -Math.PI / 2 + 0.3], [2, 1.1, 17.6, -Math.PI / 2 - 0.4], [5, -0.6, 18.8, -Math.PI / 2]]) { const ch = PROP.kids[i]; ch._c.clear(); ch.home = [V3(x, y, 0), yaw]; const fl = k > kick + 0.05;
