@@ -16,7 +16,9 @@ const rig0 = rig;
 let KGROUND = null, KXF = null;   // per shot: ground height under a foot (slope), whole-body rigid transform (carried, rolling)
 rig = (who, t) => { const J = rig0(who, t); if (who === 'K' && !J._post) { J._post = 1; postK(J, t); } return J; };
 function postK(J, t) {
-  const p = J.p, hz0 = HOME.K[0].z;
+  const p = J.p; let hz0 = HOME.K[0].z;
+  // the body rides the ground under the hip (a run up a slope from a home far away), then each foot finds its own ground
+  if (KGROUND) { const dh = KGROUND(J.hip.x, J.hip.y) - hz0; if (Math.abs(dh) > 1e-4) { const o = V3(0, 0, dh); for (const k of PTS) if (J[k]) J[k] = J[k].clone().add(o); hz0 += dh; } }
   for (const [s, sd] of [['L', 1], ['R', -1]]) {
     let dz = p['_lz' + s] || 0; if (KGROUND) dz += KGROUND(J['an' + s].x, J['an' + s].y) - hz0;
     if (Math.abs(dz) > 1e-4) { const [kn, an] = ik(J['hj' + s], J['an' + s].clone().add(V3(0, 0, dz)), DIM.th, DIM.sh, ap(J.Mp, 1, sd * 0.15, 0.1)); J['kn' + s] = kn; J['an' + s] = an; }
@@ -207,7 +209,7 @@ function chestPt(y, zz, lift = 0.004) { const k = 0.86 + 0.14 * (zz + 0.27) / 0.
 const CRACKS = []; { const r = rng(41); const branch = (y, z, a, n, lv) => { const pts = [[y, z]]; for (let i = 0; i < n; i++) { a += (r() - 0.5) * 0.9; y += Math.cos(a) * 0.016; z += Math.sin(a) * 0.016; if (Math.abs(y) > 0.15 || Math.abs(z) > 0.24) break; pts.push([y, z]);
       if (lv < 2 && r() < 0.18) branch(y, z, a + (r() < 0.5 ? 1 : -1) * (0.6 + r() * 0.6), Math.floor(n * 0.5), lv + 1); } CRACKS.push({ pts, lv, d0: CRACKS.length }); };
   for (let i = 0; i < 7; i++) branch(0.015, 0.06, i * 0.9 + r() * 0.4, 9 + Math.floor(r() * 6), 0); const ok = CRACKS.filter(c => c.pts.length >= 3); CRACKS.length = 0; CRACKS.push(...ok); }
-const CRACKM = flatM('#f6fcff', 1.15), CRACKD = toon('#2a4a7a', '#0c1830', { rimAmt: 0 });
+const CRACKM = flatM('#d8e8f6', 0.8), CRACKD = toon('#2a4a7a', '#0c1830', { rimAmt: 0 });
 const CRACK_MESH = CRACKS.map(c => { const m = M(new THREE.BufferGeometry(), CRACKM, 0.0025, false); m.visible = false; return m; });
 function cracksFx(on, grow, J) { if (!on) { for (const m of CRACK_MESH) m.visible = false; return; } const R = J.Mc, o = J.hip.clone().add(ap(R, 0, 0, 0.02));
   CRACKS.forEach((c, i) => { const m = CRACK_MESH[i], n = c.pts.length, kk = clamp(grow * (1 + c.lv * 0.6) * 1.4 - c.lv * 0.35, 0, 1) * (n - 1); if (!on || kk < 0.5) { m.visible = false; return; }
@@ -274,13 +276,6 @@ function burst(t, p, t0) { const k = t - t0; if (k < 0 || k > 0.6) return; const
   g.restore(); }
 function shockRing(t, c, t0) { const k = (t - t0) / 0.5; if (k < 0 || k > 1) return; const [x, y] = prj(c); g.save(); g.globalAlpha = 1 - k; g.strokeStyle = '#d8ecff'; g.lineWidth = 30 * (1 - k) + 2; g.beginPath(); g.ellipse(x, y, 80 + 900 * EASE.out(k), 80 + 900 * EASE.out(k), 0, 0, 7); g.stroke();
   const r = rng(9); g.fillStyle = 'rgba(220,235,255,0.8)'; for (let i = 0; i < 60; i++) { const a = r() * 6.283, d = 100 + 950 * EASE.out(k) * (0.6 + 0.4 * r()); g.beginPath(); g.ellipse(x + Math.cos(a) * d, y + Math.sin(a) * d, 6, 3, a, 0, 7); g.fill(); } g.restore(); }
-// story time (no global warp: holds are authored in the keys; the two sticker freezes are applied in renderFrame)
-story = t => t;
-// Kirito's keys: one function for the whole chunk, dispatching to the shot's setup (local time unless abs)
-KEYS = { K: t => { const s = shotAt(t), d = KDEF[s[2]] || KDEF.s001; return d.pose(t - (d.abs ? 0 : s[0])); } };
-function kUse(name) { const d = KDEF[name]; HOME.K = [d.home[0].clone(), d.home[1]]; KGROUND = d.ground ? (x, y) => GZ(x, y) : null; }
-
-// ---------------------------------------------------------------- per-frame
 let LIL_ON = false, GIANT_ON = false, CROWD_ON = null;
 // scene hooks (a chunk overrides what it needs): FRAME.set(sh, t) -> [set, variant]; FRAME.pre(t, sh) before the shot setup (materials, marks);
 // FRAME.crowd(t) poses background people; FRAME.live(t) after the set's live step; FRAME.over(t0) last overlays (stickers)
@@ -293,11 +288,12 @@ function renderFrame(t0) {
   cache.clear(); for (const c of [LIL, GIANT, BRAM, ...CASTS]) c._c.clear();
   const [s0, s1, sh] = shotAt(t), tl = t - s0;
   const [setName, setVar] = FRAME.set(sh, t); useSet(setName, setVar);
-  EMIT = []; LIL_ON = GIANT_ON = false; CROWD_ON = null; KGROUND = null; KXF = null; TOFF = () => 0; FLAMEL.intensity = 0;
-  FLECKS.visible = false; DIA.visible = DRIP.visible = SPLINT.visible = FOOTPRINT.visible = PUDDLE.visible = CRATER.visible = BEAD.visible = false; for (const m of RINGS) m.visible = false;
-  LIL.gl.R.on = 1; LIL.gl.L.on = 1; LIL.hoffV = {}; GIANT.hoffV = {};
-  HAMMER_IN_HAND = false; FRAME.pre(t, sh);
-  const res = (SHOT[sh] || SHOT._none)(t, tl) || {};
+  const reset = () => { EMIT = []; LIL_ON = GIANT_ON = false; CROWD_ON = null; KGROUND = null; KXF = null; TOFF = () => 0; FLAMEL.intensity = 0;
+    FLECKS.visible = false; DIA.visible = DRIP.visible = SPLINT.visible = FOOTPRINT.visible = PUDDLE.visible = CRATER.visible = BEAD.visible = false; for (const m of RINGS) m.visible = false;
+    LIL.gl.R.on = 1; LIL.gl.L.on = 1; LIL.hoffV = {}; GIANT.hoffV = {}; HAMMER_IN_HAND = false; FRAME.pre(t, sh); };
+  // two passes: the first sets this shot's home and ground and poses Kirito, so the setup can read his hands (KC.o.*) of this very frame
+  reset(); let res = (SHOT[sh] || SHOT._none)(t, tl) || {};
+  if (res.k !== false) { cache.clear(); poseChar(KC, t); cache.clear(); for (const c of [LIL, GIANT, BRAM, ...CASTS]) c._c.clear(); reset(); res = (SHOT[sh] || SHOT._none)(t, tl) || {}; }
   // Kirito
   const kOn = res.k !== false; setKVis(kOn);
   if (kOn) { const J = rig('K', story(t)); poseChar(KC, t); placeMarks(t); placeHammer(t); applyMaterial(t, J);
