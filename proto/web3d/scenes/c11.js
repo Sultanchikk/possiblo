@@ -87,7 +87,7 @@ function kMaterial(t) {
 }
 FRAME.set = (sh, t) => [SETOF(sh), SETOF(sh) === 'river' && t > 56.3 ? 'cooling' : undefined];
 FRAME.pre = (t, sh) => { GT = t; kMaterial(t); marksAfter = true; ROD.visible = false; LAVAPOOL.visible = false; PORCH.visible = curSet === 'town'; CRACKR.visible = false; setVis(BRAM, false);
-  for (const c of BCROWD) { setVis(c, false); if (c.phone) c.phone.visible = false; } HAMMER_IN_HAND = t > 36.1; };
+  for (const c of BCROWD) { setVis(c, false); if (c.phone) c.phone.visible = false; } HAMMER_IN_HAND = t > 36.1 && t < 40.15; };
 let BCROWD_ON = false, RES = {};
 FRAME.crowd = t => { for (const c of BCROWD) { setVis(c, BCROWD_ON); if (BCROWD_ON) { CK.pose(c, t); if (c.phone) { c.phone.visible = true; const f = c.hands.R.frame; c.phone.position.copy(f.Wr).addScaledVector(f.d, 0.08); c.phone.quaternion.setFromRotationMatrix(CK.rigC(c, t).Mc); } } } };
 FRAME.live = t => { if (curSet === 'river') for (const m of RIVER_LIVE.hill) m.visible = false; };   // the live giant replaces the set's basalt hill (ch-F c12/c13 continue with the same rig)
@@ -332,10 +332,10 @@ SHOT.s023 = (t, tl) => { kUse('s023'); useGiant('river'); const J = kJ(t), f = f
   return { cam: [J.hc.clone().addScaledVector(f, 1.3).addScaledVector(right, -0.4).add(V3(0, 0, -0.25)), J.hc.clone().lerp(J.wrR, 0.4), 32], heatR: 1, shake: tl < 0.3 ? 0.03 : 0,
     over: [t2 => { const k = t2 - 49.57; if (k > 0.35) return; const r = rng(2); g.save(); g.fillStyle = 'rgba(200,225,255,0.85)'; for (let i = 0; i < 120; i++) { const x = W * (1.1 - k * 3.5) + (r() - 0.5) * 600, y = r() * H; g.globalAlpha = 0.7 * (1 - k / 0.35); g.beginPath(); g.ellipse(x, y, 30 + r() * 60, 8 + r() * 10, 0.2, 0, 7); g.fill(); } g.restore(); }] }; };
 // ---- s024-s026: the giant crusts over in the river; his face; the hot iron arm
-SHOT.s024 = (t, tl) => { kUse('s024'); useGiant('river'); const hd = gHead(t), flank = hd.clone().add(V3(-6, 8, 0));
-  steamUp(flank.clone().setZ(0.3), 50.97, 53.6, { n: 30, size: 2.0, spread: 10, rise: 6, op: 0.35, life: 2.2 });
-  const u = EASE.io(tl / 2.63); return { k: false, cam: [flank.clone().add(V3(14 - 6 * u, -12 + 4 * u, 4)), flank.clone().add(V3(0, 0, 1.5)), 26 + 10 * u], giantXF: giantLie }; };
-STICKERS = [{ t0: 51.55, t1: 53.4, big: 'GLASS SKIN', cap: 'lava + cold water', src: 'Source: USGS Volcano Hazards Program', w: 820 }];
+SHOT.s024 = (t, tl) => { kUse('s024'); useGiant('river'); const hd = gHead(t), flank = V3(-14.5, 3.5, 0.3);
+  steamUp(flank.clone(), 50.97, 53.6, { n: 40, size: 2.2, spread: 9, rise: 5, op: 0.4, life: 2.0 });
+  const u = EASE.io(tl / 2.63); return { k: false, cam: [V3(-6.5, -20 + 3 * u, 3.5), hd.clone().lerp(flank, 0.5), 26 + 8 * u], giantXF: giantLie }; };
+STICKERS = [{ t0: 51.55, t1: 53.4, big: 'GLASS SKIN', cap: 'lava + cold water', src: 'USGS Volcano Hazards Program', w: 820 }];
 SHOT.s025 = (t, tl) => { kUse('s025'); useGiant('river'); GIANT.face = [[[0, 'normal, sad, dash']], [54.2, 54.9], [[53.7, 0.2, 0.5]]]; const hd = gHead(t);
   const fw = gFwd(t); return { k: false, cam: [hd.clone().addScaledVector(fw, 7.5).add(V3(0, 0, 0.3 - 0.3 * tl)), hd.clone(), 30], giantXF: giantLie }; };
 SHOT.s026 = (t, tl) => { kUse('s026'); const J = kJ(t), w = J.wrR.clone().lerp(J.elR, 0.5); HEATUR.uO.value.copy(J.shR); HEATUR.uR.value = 1; HEATUR.uK.value = 0.75;
