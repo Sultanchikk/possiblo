@@ -137,7 +137,7 @@ Object.assign(EMO, {
   oops: { lid: 0.05, tilt: -0.3, lidB: 0, open: 1.1, pup: 0.7, lx: 0, ly: 0, by: 0.13, bin: 0.018, bout: -0.004, arch: 0.016, mouth: 'wobble' },
 });
 EMO.restK = Object.assign({}, EMO.calm, { lid: 0.97, lidB: 0.1, mouth: 'flat' });   // the slow cooling: eyes closed, still
-EMO.angryZ = Object.assign({}, EMO.angry, { mouth: 'zigzag' }); EMO.gritZ = Object.assign({}, EMO.grit, { mouth: 'zigzag' });   // anger = zigzag mouth, never teeth (docs/STYLE.md)
+EMO.angryZ = Object.assign({}, EMO.angry, { mouth: 'zigzag' }); EMO.gritZ = Object.assign({}, EMO.grit, { mouth: 'zigzag' }); EMO.strainK = Object.assign({}, EMO.restK, { mouth: 'zigzag', lid: 0.88 });   // pain/strain: brows up and together, eyes squeezed (not a villain slant)   // anger = zigzag mouth, never teeth (docs/STYLE.md)
 const hz2 = z => z + 0.25;
 const kAt = (keys, t) => { const p = keyed(keys, t); delete p._stepL; delete p._stepR; return p; };
 const LST = P0({ LH: [0.04, 0.2, 0.72], RH: [0.04, -0.2, 0.72] });
@@ -617,14 +617,14 @@ shot(40.22, 41.9, 'forge:fire', (k, d) => {
     g.save(); for (let yy = 0; yy < 500; yy += 5) g.drawImage(c2, 0, yy, 700, 5, x - 350 + Math.sin(yy * 0.07 + k * 12) * 5, y - 250 + yy, 700, 5); g.restore(); softDot(x, y, 260, 'rgba(255,120,30,A)', 0.35); });
 });
 shot(41.9, 44.44, 'forge:fire', (k, d) => {
-  const bar = FORGE_BARREL.clone(); const dip = k2 => 0.055 * Math.floor(clamp(k2 / 0.55, 0, 4)) + 0.04 * Math.sin(Math.PI * ((k2 / 0.55) % 1));
+  const bar = FORGE_BARREL.clone(); const dip = k2 => 0.04 * Math.floor(clamp(k2 / 0.55, 0, 4)) + 0.03 * Math.sin(Math.PI * ((k2 / 0.55) % 1));
   const J = K(k, [bar.clone().add(V3(0.5, -0.32, 0)), 2.55], [[0, add(KST, { LH: [0.5, 0.06, 0.86], cL: 0.6, lean: 0.36, hp: 0.3 })]], [[[0, 'gritZ'], [0.9, 'restK', 0.5]], [], [[0, 0.3, -0.5]]], { bareL: true, bareR: true, mat: ['hot', 'iron', 0.36, 'tipL'] , clipShoulder: true, sleevesUp: true });   /* sleeve up: the glowing forearm joins hand to arm */
   // move the iron arm down in steps (Bram's hands guide it at the wrist and elbow)
   const z = dip(k); for (const n of ['glL', 'thL', 'th2L', 'nl0L', 'nl1L', 'nl2L', 'nl3L', 'f0aL', 'f0bL', 'f1aL', 'f1bL', 'f2aL', 'f2bL', 'f3aL', 'f3bL', 'faL', 'cuffL']) KC.o[n].position.z -= z;
-  B(k, [bar.clone().add(V3(-0.24, -0.55, 0)), 0.75], [[0, P0({ lean: 0.6, hp: 0.3, RHc: CURL.hold, LHc: CURL.hold })]], [[[0, 'normal, level, dash']], [1.8], [[0, 0, -0.6]]],
-    { hammer: false, ht: { R: () => [J.wrL.clone().add(V3(0, 0, 0.05 - z)), 1], L: () => [J.elL.clone().lerp(J.wrL, 0.4).add(V3(0, 0, 0.05 - z)), 1] } });
+  B(k, [bar.clone().add(V3(-0.1, -0.6, 0)), 0.95], [[0, P0({ lean: 0.3, hz: 0.7, hp: 0.3, RHc: CURL.hold, LHc: CURL.hold })]], [[[0, 'normal, level, dash']], [1.8], [[0, 0, -0.6]]],
+    { hammer: false, ht: { R: () => [J.wrL.clone().add(V3(0, 0, 0.05 - z)), 1] } });   /* one hand guides the wrist; he stands upright beside the barrel, his head clear of Kirito's */
   steam(k, bar.clone().add(V3(0, 0, 0.85)), [0.3, 0.3], 9, { size: 0.3, rise: 0.6, op: 0.35, rate: 0.3, drift: 0.15 });
-  look(bar.clone().add(V3(-0.5, 1.0, 1.3)), bar.clone().add(V3(0.25, -0.42, 1.08)), 24);   // across the barrel at its height: the glowing arm dips, both faces (heads apart, not one double blob)
+  look(bar.clone().add(V3(-0.15, 1.2, 1.35)), bar.clone().add(V3(0.25, -0.4, 1.05)), 24);   // across the barrel at its height: the glowing arm dips, both faces (heads apart, not one double blob)
   over(() => { const wz = bar.z + 0.86, h = KC.o.glL.position.clone(); h.z = wz; const [x, y] = P2(h); const ph = (k % 0.55) / 0.55;   /* a ripple ring at the waterline on every finger-width dip */
     g.save(); g.strokeStyle = `rgba(220,235,255,${0.8 * (1 - ph)})`; g.lineWidth = 4; g.beginPath(); g.ellipse(x, y, 40 + 140 * ph, (40 + 140 * ph) * 0.32, 0, 0, 7); g.stroke(); g.restore(); });
 });
