@@ -372,7 +372,7 @@ shot(72.88, 73.6, 's037', (k, t) => { LIL.home = [V3(-0.4, 2.35, 0), Math.PI]; L
 // ---- s038 (73.6-74.38) low, from inside: two small gloved kids step out into the sun holding hands; pull out
 shot(73.6, 74.38, 's038', (k, t) => { setBare(KC, 'L', false); setBare(KC, 'R', false); LIL.gl.L = { on: 1 }; LIL.gl.R = { on: 1 };
   poseKid(t, { home: [V3(0.2, 0.75, 0), -Math.PI / 2], keys: CK.walkKeys(73.3, 0, 4, { L: 0.42, T: 0.32, sw: 0.1, base: AFTER }).map(([tt, p, e]) => [kT(tt), p, e]), fit: false }); SPREAD.uRadius.value = 0;
-  LIL.home = [V3(-0.2, 0.8, 0), -Math.PI / 2]; LIL.keys = CK.walkKeys(73.3, 0, 5, { L: 0.42, T: 0.26, sw: 0.1, base: LHOLD }); const gR = KC.o.glR.position.clone(); CK.hold(LIL, 'L', () => [gR, 1]); LIL.face = [[[0, 'happy, level, smile']], [], []]; poseLil(t);
+  LIL.home = [V3(-0.2, 0.8, 0), -Math.PI / 2]; LIL.keys = CK.walkKeys(73.3, 0, 5, { L: 0.42, T: 0.26, sw: 0.1, base: LHOLD }); const gR = KC.o.glR.position.clone(); CK.hold(LIL, 'L', () => [gR, 1]); LIL.face = [[[0, 'happy, level, smile']], [], []]; poseLil(t); bigGloves(true);
   DOOR.hinge.rotation.z = 1.3; window.SUNIN.intensity = 60;
   homeFrame(t, ['K', 'lil'], V3(0.0, 2.2 + k * 0.6, 0.35 + k * 0.2), V3(0.0, -1.0, 0.8), 24); HOMES.grade(44);
   g.save(); g.globalCompositeOperation = 'screen'; const [x, y] = FX.project(V3(0, -0.2, 1.0)); puff(x, y, 700, 0.55, '255,245,220'); g.restore();
@@ -457,17 +457,20 @@ redo('s034', (k, t) => { setBare(KC, 'R', true);
   else homeK(t, ['K', 'dad'], () => { gloveOn(); look(hp.clone().add(V3(0.08, -0.22, 0.3)), hp.clone(), 45); });
   HOMES.grade(40); ch_clear(); setBare(KC, 'L', true); });
 function ch_clear() { CK.hold(DAD, 'L', () => [V3(), 0]); CK.hold(DAD, 'R', () => [V3(), 0]); }
+// her borrowed gloves are far too big: scale her hand parts (from a stored base, never cumulative)
+function bigGloves(on) { if (!LIL.gloveH) return; for (const sd of ['L', 'R']) { const H = LIL.gloveH[sd]; if (!H) continue; const ms = new Set(); const walk = v => { if (!v || typeof v !== 'object') return; if (v.isMesh) { ms.add(v); return; } if (v.isObject3D) return; (Array.isArray(v) ? v : Object.values(v)).forEach(walk); }; walk(H);
+    for (const m of ms) { if (!m.userData.s0) m.userData.s0 = m.scale.clone(); m.scale.copy(m.userData.s0).multiplyScalar(on ? (m === H.cuff ? 1.15 : 1.45) : 1); } } }
 redo('s036', (k, t) => { poseKid(t, { fit: false }); LIL.home = [V3(-0.05, 2.4, 0), Math.PI]; LIL.keys = [[0, PK(LB, { LH: [0.25, 0.1, 0.95], RH: [0.25, -0.1, 0.95], LHc: CURL.grip, RHc: CURL.relax, hp: -0.2 })], [72.4, PK(LB, { LH: [0.25, 0.08, 1.05], RH: [0.25, -0.08, 1.1], hp: -0.1 }), 'io'], [72.88, PK(LB, { LH: [0.2, 0.18, 1.2], RH: [0.2, -0.18, 1.25], hp: 0.1 }), 'io']];
   LIL.gl.L = { on: 1, slide: t2 => 1 - ss((t2 - 71.8) / 0.5) }; LIL.gl.R = { on: t2 => t2 > 72.1 ? 1 : 0, slide: t2 => 1 - ss((t2 - 72.2) / 0.5) };
-  LIL.face = [[[0, 'happy, level, smile']], [72.3], [[71.5, -0.2, -0.6]]]; CK.hold(LIL, 'L', () => [V3(), 0]); poseLil(t);
+  LIL.face = [[[0, 'happy, level, smile']], [72.3], [[71.5, -0.2, -0.6]]]; CK.hold(LIL, 'L', () => [V3(), 0]); poseLil(t); bigGloves(true);
   homeK(t, ['lil'], () => look(V3(-0.15, 1.65, 0.8), V3(-0.15, 2.45, 0.68), 32)); HOMES.grade(42); });
 redo('s037', (k, t) => { LIL.home = [V3(0.0, 2.2, 0), -Math.PI / 2 + 0.3]; LIL.keys = [[0, PK(LB, { LH: [0.42, 0.4, 1.28], RH: [0.42, -0.4, 1.3], LHc: CURL.open, RHc: CURL.open, hp: 0.15 })], [73.1, PK(LB, { LH: [0.44, 0.42, 1.36], RH: [0.44, -0.42, 1.38], LHc: CURL.open, RHc: CURL.open, hp: 0.2 }), 'io'], [73.6, PK(LB, { LH: [0.42, 0.4, 1.28], RH: [0.42, -0.4, 1.3], LHc: CURL.open, RHc: CURL.open, hp: 0.15 }), 'io']];
-  LIL.gl.L = { on: 1 }; LIL.gl.R = { on: 1 }; LIL.face = [[[0, 'happy, raised, smile']], [], []]; CK.hold(LIL, 'L', () => [V3(), 0]); poseLil(t);
+  LIL.gl.L = { on: 1 }; LIL.gl.R = { on: 1 }; LIL.face = [[[0, 'happy, raised, smile']], [], []]; CK.hold(LIL, 'L', () => [V3(), 0]); poseLil(t); bigGloves(true);
   const J = CK.rigC(LIL, t), f = ap(J.Y, 1, 0, 0); homeK(t, ['lil'], () => look(J.hc.clone().addScaledVector(f, 1.1).add(V3(0, 0, -0.08)), J.hc.clone().add(V3(0, 0, -0.06)), 34)); HOMES.grade(43); });
 
 // ================================================================ frame
 function renderFrame(t) {
-  t = clamp(t, 0, DUR - 1e-4);
+  t = clamp(t, 0, DUR - 1e-4); bigGloves(false);
   cache.clear(); for (const c of [LIL, LIM, MOM, DAD, DOC, PLU, PRI]) c._c.clear();
   story = tt => tt; bagSurface = (t2, h) => h.clone(); SPREAD.uRadius.value = 0; adultScale(KC); setSleevesUp(KC, false);
   // the kid's right palm (Lilia holds it) from an un-held pose at this moment; the green spot follows his cheek
