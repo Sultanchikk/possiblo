@@ -446,11 +446,11 @@ shot(10.4, 12.47, 'forge:fire', (k, d) => {
 });
 // ---- s007 (12.47-15.79) insert: a kitchen knife on the spinning grindstone, a comet tail of sparks | outside: three taps straighten a bent garden gate, it swings shut and latches
 shot(12.47, 14.3, 'forge:fire', (k, d) => {
-  PROP.wheel.rotation.y = k * 18; const W0 = PROP.grind.position.clone().add(V3(0, 0, 0.95)), touch = W0.clone().add(V3(0.0, -0.29, 0.06));
+  PROP.wheel.rotation.y = k * 18; const W0 = PROP.grind.position.clone().add(V3(0, 0, 0.95)), touch = W0.clone().add(V3(0.0, 0.0, 0.305));   /* the blade's edge on the wheel's rim (top) */
   B(k, [V3(-2.2, 1.6, 0), Math.PI / 2], [[0, P0({ lean: 0.35, hp: 0.3, hz: 0.74, RHc: CURL.grip, LHc: CURL.grip })]], [[[0, 'normal, level, grim']], [0.9], [[0, 0, -0.8]]],
     { hammer: false, ht: { R: () => [touch.clone().add(V3(0.1, -0.2, -0.02)), 1], L: () => [touch.clone().add(V3(-0.1, -0.2, -0.03)), 1] } });
-  PROP.shiny.visible = true; PROP.shiny.position.copy(touch.clone().add(V3(0.04, -0.13, 0.0))); PROP.shiny.rotation.set(0, 0, Math.PI / 2 + 0.1);
-  showP(BRAM, false); look(touch.clone().add(V3(0.28, -0.12, 0.1)), touch.clone().add(V3(0.0, 0.0, -0.01)), 40);   /* tight on the blade at the wheel: the handle runs out of frame (held off-screen) */   /* a pure prop insert (handle runs out of frame, as if held): the knife on the wheel and its sparks (Bram's body kept skewering the frame) */   /* side insert at blade height: both hands, the knife flat on the wheel, his head out of frame */
+  PROP.shiny.visible = true; PROP.shiny.position.copy(touch.clone().add(V3(0.0, -0.16, 0.004))); PROP.shiny.rotation.set(0, 0, Math.PI / 2);
+  showP(BRAM, false); look(W0.clone().add(V3(0.95, -0.35, 0.25)), W0.clone().add(V3(0, -0.05, 0.12)), 30);   /* side-on to the wheel: the round rim, the blade across it, sparks off the rim */   /* tight on the blade at the wheel: the handle runs out of frame (held off-screen) */   /* a pure prop insert (handle runs out of frame, as if held): the knife on the wheel and its sparks (Bram's body kept skewering the frame) */   /* side insert at blade height: both hands, the knife flat on the wheel, his head out of frame */
   over(() => { const [x, y] = P2(touch); const r = rng(Math.floor(k * 30)); g.save(); g.lineCap = 'round'; for (let i = 0; i < 70; i++) { const u = r(), an = -0.15 + (r() - 0.5) * 0.5, L2 = 120 + u * 900; g.strokeStyle = `rgba(255,${180 + r() * 70},90,${1 - u})`; g.lineWidth = 2 + r() * 3;
     g.beginPath(); g.moveTo(x + Math.cos(an) * L2 * 0.9, y + Math.sin(an) * L2 * 0.9 + u * u * 200); g.lineTo(x + Math.cos(an) * L2, y + Math.sin(an) * L2 + u * u * 220); g.stroke(); } g.restore(); });
 });
