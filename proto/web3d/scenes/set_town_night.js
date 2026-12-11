@@ -80,7 +80,8 @@ function terrainH(x, y) {
   let cone; if (d < cr) cone = P0.z - 9 + 10 * (d / cr) ** 2; else { const u = (d - cr) / 380; cone = P0.z + 1 - (P0.z + 30) * Math.pow(Math.min(u, 1.6), 0.8); }
   const rough = (Math.sin(x * 0.05 + 1.3) * Math.sin(y * 0.043) * 6 + Math.sin(x * 0.13 + y * 0.09) * 2.5 + Math.sin(x * 0.31 - y * 0.27) * 1) * clamp((d - cr) / 60, 0, 1);
   const ridge = (Math.abs(Math.sin(a * 6 + d * 0.012)) - 0.5) * 14 * clamp((d - cr) / 120, 0, 1) * clamp(1 - (d - 200) / 200, 0, 1);
-  return Math.max(town + rough * 0.3 * tw, cone + rough + ridge);
+  const fine = (Math.sin(x * 0.7 + y * 0.31) * Math.sin(y * 0.83 - x * 0.2) * 0.9 + Math.sin(x * 1.9 - y * 1.3) * 0.35) * clamp((d - cr) / 30, 0, 1) * clamp(1 - (d - 250) / 150, 0, 1);
+  return Math.max(town + rough * 0.3 * tw, cone + rough + ridge + fine);
 }
 // ---------------------------------------------------------------- the town
 function house(side, y0, w, d, h, seed, o = {}) {
@@ -212,7 +213,7 @@ function buildVolcano() {
   const r = rng(71), P0 = VOLC.peak, cr = VOLC.crater;
   // one heightfield for the whole backdrop: the slopes around the town rising into the volcano (ridges, gullies, the crater bowl);
   // vertex colours by height (scrub low, ash and rock high); fog-free so the mountain stands over the town at night
-  const N = 260, SZ = 1500, hf = new THREE.PlaneGeometry(SZ, SZ, N, N), p = hf.attributes.position, cols = [];
+  const N = 420, SZ = 1500, hf = new THREE.PlaneGeometry(SZ, SZ, N, N), p = hf.attributes.position, cols = [];
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i) + 520, z = Math.hypot(x - VOLC.peak.x, y - VOLC.peak.y) < VOLC.crater + 3 ? VOLC.peak.z - 30 : terrainH(x, y); p.setY(i, y); p.setZ(i, z);
     const u = clamp((z - zr(y)) / 200, 0, 1), k = 0.85 + 0.3 * Math.sin(x * 0.11 + y * 0.07) * Math.sin(x * 0.031 - y * 0.05);
     const c0 = [0.34, 0.33, 0.28], c1 = [0.36, 0.3, 0.3], c2 = [0.26, 0.22, 0.23]; const cc = u < 0.4 ? c0.map((q, n) => lerp(q, c1[n], u / 0.4)) : c1.map((q, n) => lerp(q, c2[n], (u - 0.4) / 0.6)); cols.push(...cc.map(q => q * k)); }
@@ -227,11 +228,23 @@ function buildVolcano() {
   LIVE.magM = new THREE.MeshBasicMaterial({ map: magT, fog: false }); const mag = new THREE.Mesh(new THREE.CircleGeometry(cr, 48), LIVE.magM); mag.position.set(P0.x, P0.y, P0.z - 12); scene.add(mag); LIVE.mag = mag;
   const rock = toon('#3a302e', '#0a0606', { rim: '#ff7a3a', rimAmt: 1, mid: '#22181a' }); rock.fog = false;
   for (let k = 0; k < 90; k++) { const a = r() * 6.28, d = cr + 2 + r() * 10, s = 0.5 + r() * r() * 3.5, m = M(new THREE.DodecahedronGeometry(s, 0), rock, 0.06); const rx = P0.x + Math.cos(a) * d, ry = P0.y + Math.sin(a) * d; m.position.set(rx, ry, (d < cr + 3 ? P0.z : terrainH(rx, ry)) - s * 0.3); m.scale.set(1, 0.7 + r() * 0.6, 0.5 + r() * 0.8); m.rotation.set(r() * 3, r() * 3, r() * 3); }
+  // boulders, lava bombs and old flow tongues scattered over the upper cone (the slopes read as rock, not a smooth sheet)
+  { const bomb = toon('#4a3c3a', '#0c0808', { rim: '#ff7a3a', rimAmt: 0.6, mid: '#2a2020' }); bomb.fog = false;
+    for (let k = 0; k < 700; k++) { const a = r() * 6.28, d = cr + 4 + Math.pow(r(), 1.6) * 170, s = 0.3 + r() * r() * 3.2, bx = P0.x + Math.cos(a) * d, by = P0.y + Math.sin(a) * d, m = M(new THREE.DodecahedronGeometry(s, 0), bomb, d < 60 ? 0.02 : 0);
+      m.position.set(bx, by, terrainH(bx, by) - s * 0.25); m.scale.set(1, 0.7 + r() * 0.5, 0.5 + r() * 0.4); m.rotation.set(r() * 3, r() * 3, r() * 3); m.castShadow = false; }
+    const flow = toon('#2a2224', '#060404', { rim: '#ff6a3a', rimAmt: 0.5, mid: '#181214' }); flow.fog = false;
+    for (let f = 0; f < 9; f++) { const a0 = r() * 6.28, pts = []; for (let i = 0; i <= 16; i++) { const d = cr + 3 + i * 9, a = a0 + 0.08 * Math.sin(i * 0.7 + f), px = P0.x + Math.cos(a) * d, py = P0.y + Math.sin(a) * d; pts.push(V3(px, py, terrainH(px, py) + 0.4)); }
+      const [vs, fs] = tubeGeo(pts, 2.2, 7, u => 1 - 0.5 * u); const m = new THREE.Mesh(geo(vs, fs), flow); m.scale.z = 1; scene.add(m); } }
   // the rim point where the crater camera stands (south side, facing north into the crater): small rocks, ash, the burnt tree
   const RIM = V3(P0.x + cr + 1.5, P0.y + 3, 0); RIM.z = terrainH(RIM.x, RIM.y) + 0.5; LIVE.rim = RIM;
-  { const wT = texCanvas(512, 128, (c, w, h) => { c.fillStyle = '#5a4a48'; c.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { c.fillStyle = `rgba(${r() < 0.5 ? '10,6,6' : '140,110,100'},${r() * 0.35})`; c.fillRect(r() * w, r() * h, 2 + r() * 10, 2 + r() * 30); } const g2 = c.createLinearGradient(0, 0, 0, h); g2.addColorStop(0, 'rgba(0,0,0,0)'); g2.addColorStop(1, 'rgba(255,90,20,.6)'); c.fillStyle = g2; c.fillRect(0, 0, w, h); });
+  { const wT = texCanvas(512, 128, (c, w, h) => { c.fillStyle = '#5a4a48'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 4 + r() * 10) { c.fillStyle = ['#4a3a3a', '#6a5650', '#3a2e30', '#7a6458', '#2e2426'][Math.floor(r() * 5)]; c.globalAlpha = 0.6; c.fillRect(0, y, w, 3 + r() * 8); } c.globalAlpha = 1; for (let i = 0; i < 900; i++) { c.fillStyle = `rgba(${r() < 0.5 ? '10,6,6' : '140,110,100'},${r() * 0.35})`; c.fillRect(r() * w, r() * h, 2 + r() * 10, 2 + r() * 30); } const g2 = c.createLinearGradient(0, 0, 0, h); g2.addColorStop(0, 'rgba(0,0,0,0)'); g2.addColorStop(1, 'rgba(255,90,20,.6)'); c.fillStyle = g2; c.fillRect(0, 0, w, h); });
     wT.wrapS = THREE.RepeatWrapping; wT.repeat.set(5, 1); const wm = toon('#ffffff', '#2a1a1a', { map: wT, rim: '#ff7a3a', rimAmt: 0.6, mid: '#5a3a34' }); wm.side = THREE.BackSide; wm.fog = false;
-    const wg = new THREE.CylinderGeometry(cr + 3.5, cr - 5, 34, 40, 1, true).rotateX(Math.PI / 2); const wall = new THREE.Mesh(wg, wm); wall.position.set(P0.x, P0.y, P0.z - 15.5); wall.receiveShadow = true; scene.add(wall); }
+    const wg = new THREE.CylinderGeometry(cr + 3.5, cr - 5, 34, 120, 24, true).rotateX(Math.PI / 2); { const wp = wg.attributes.position; for (let i = 0; i < wp.count; i++) { const x = wp.getX(i), y = wp.getY(i), z = wp.getZ(i), a = Math.atan2(y, x), rr = Math.hypot(x, y);
+      const k = 1 + 0.05 * Math.sin(a * 9 + z * 0.3) + 0.035 * Math.sin(a * 23 - z * 0.7) + 0.02 * Math.sin(a * 51 + z * 1.9) + 0.03 * Math.round(Math.sin(z * 0.9 + a * 2)) ; wp.setX(i, x * k); wp.setY(i, y * k); } wg.computeVertexNormals(); }
+    const wall = new THREE.Mesh(wg, wm); wall.position.set(P0.x, P0.y, P0.z - 15.5); wall.receiveShadow = true; scene.add(wall); }
+  // ledges and fallen blocks inside the crater wall, a crust rim floating at the edge of the magma
+  for (let k = 0; k < 140; k++) { const a = r() * 6.28, z = P0.z - 12 + r() * 12, d = cr - 4 + (z - (P0.z - 12)) / 12 * 6.5, s = 0.4 + r() * r() * 2.6, m = M(new THREE.DodecahedronGeometry(s, 0), rock, 0.03); m.position.set(P0.x + Math.cos(a) * d, P0.y + Math.sin(a) * d, z); m.scale.set(1, 0.6 + r() * 0.6, 0.4 + r() * 0.5); m.rotation.set(r() * 3, r() * 3, r() * 3); }
+  { const crust = toon('#1a1414', '#050303', { rim: '#ff9a4a', rimAmt: 1 }); crust.fog = false; for (let k = 0; k < 60; k++) { const a = r() * 6.28, d = cr - 4 - r() * 6, m = M(new THREE.BoxGeometry(1 + r() * 3, 0.8 + r() * 2, 0.3), crust, 0.02); m.position.set(P0.x + Math.cos(a) * d, P0.y + Math.sin(a) * d, P0.z - 11.9); m.rotation.z = r() * 3; } }
   for (let k = 0; k < 60; k++) { const m = M(new THREE.DodecahedronGeometry(0.15 + r() * 0.5, 0), rock, 0.01); const qx = RIM.x + 2 + r() * 8, qy = RIM.y + (r() - 0.5) * 12; m.position.set(qx, qy, terrainH(qx, qy) - 0.1); m.rotation.set(r() * 3, r() * 3, r() * 3); }
   { const burnt = toon('#1a1414', '#050303', { rim: '#ff8a4a', rimAmt: 1 }); burnt.fog = false; const tx = RIM.x + 3.0, ty = RIM.y - 1.0, tz = terrainH(RIM.x + 3, RIM.y - 1) - 0.2;
     const br = (a, b, rr, d) => { M(geo(...tubeGeo([a, a.clone().lerp(b, 0.5).add(V3((r() - 0.5) * 0.3, (r() - 0.5) * 0.3, 0)), b], rr, 7, u => 1 - 0.5 * u)), burnt, 0.02); if (d > 3) return;

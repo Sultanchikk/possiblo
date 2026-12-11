@@ -451,8 +451,10 @@ function buildForgeExterior() {
   LIVE.cobM = toon('#ffffff', '#1a1618', { map: cob, rimAmt: 0, mid: '#4a4446', step: 0.32 });
   { const gnd = reg(new THREE.Mesh(new THREE.PlaneGeometry(80, 80), toon('#3a3432', '#100c0c', { rimAmt: 0 }))); gnd.position.set(0, 3, -0.012); gnd.receiveShadow = true; scene.add(gnd);
     for (const yy of [-16, 22]) { const m = reg(plane(14, 9, toon('#ffffff', '#141014', { map: stoneTex(14, 9, 40 + yy, { px: 40, sootTop: 0.3 }), rimAmt: 0, mid: '#3a3030' }), V3(FX1 + 3.5, yy, 4.5), V3(0, yy < 0 ? 1 : -1, 0))); m.castShadow = true; } }
-  { const gT = texCanvas(64, 128, (c, w, h) => { const g2 = c.createRadialGradient(w / 2, h * 0.7, 2, w / 2, h * 0.6, h * 0.7); g2.addColorStop(0, 'rgba(255,200,120,1)'); g2.addColorStop(0.5, 'rgba(255,130,40,.7)'); g2.addColorStop(1, 'rgba(120,40,10,.15)'); c.fillStyle = g2; c.fillRect(0, 0, w, h); });
-    reg(plane(DOOR.y1 - DOOR.y0, DOOR.h, new THREE.MeshBasicMaterial({ map: gT, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), V3(FX1 - 0.12, (DOOR.y0 + DOOR.y1) / 2, DOOR.h / 2), V3(1, 0, 0))); }   // the doorway glow: the brightest thing in the lane
+  { const gT = texCanvas(64, 128, (c, w, h) => { const g2 = c.createRadialGradient(w / 2, h * 0.7, 2, w / 2, h * 0.6, h * 0.7); g2.addColorStop(0, 'rgba(255,220,150,1)'); g2.addColorStop(0.5, 'rgba(255,150,50,.95)'); g2.addColorStop(1, 'rgba(160,50,10,.45)'); c.fillStyle = g2; c.fillRect(0, 0, w, h); });
+    reg(plane(DOOR.y1 - DOOR.y0, DOOR.h, new THREE.MeshBasicMaterial({ map: gT, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), V3(FX1 - 0.12, (DOOR.y0 + DOOR.y1) / 2, DOOR.h / 2), V3(1, 0, 0)));
+    const spT = texCanvas(128, 128, (c, w, h) => { c.beginPath(); c.moveTo(0, h * 0.35); c.lineTo(w, h * 0.05); c.lineTo(w, h * 0.95); c.lineTo(0, h * 0.65); c.closePath(); const g3 = c.createLinearGradient(0, 0, w, 0); g3.addColorStop(0, 'rgba(255,170,80,.85)'); g3.addColorStop(1, 'rgba(255,120,40,0)'); c.fillStyle = g3; c.fill(); });
+    const sp = reg(new THREE.Mesh(new THREE.PlaneGeometry(4.2, 3.6), new THREE.MeshBasicMaterial({ map: spT, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }))); sp.position.set(FX1 + 2.3, (DOOR.y0 + DOOR.y1) / 2, 0.02); scene.add(sp); }   // the doorway glow: the brightest thing in the lane
   const lane = reg(new THREE.Mesh(new THREE.PlaneGeometry(6, 40), LIVE.cobM)); lane.position.set(FX1 + 3.45, 3, 0.003); lane.receiveShadow = true; scene.add(lane);
   { const hT = texCanvas(1024, 256, (c, w, h) => { const rr = rng(33); c.fillStyle = '#8a7a64'; c.fillRect(0, 0, w, h); for (let i = 0; i < 2000; i++) { c.fillStyle = `rgba(${rr() < 0.5 ? '30,24,20' : '255,250,235'},${rr() * 0.08})`; c.fillRect(rr() * w, rr() * h, 3 + rr() * 12, 3 + rr() * 12); }
       for (let k = 0; k < 9; k++) { const x = 40 + k * 110, y = 60; c.fillStyle = '#1a1e28'; c.fillRect(x, y, 46, 70); c.fillStyle = '#3a4a3a'; c.fillRect(x - 24, y - 2, 22, 74); c.fillRect(x + 48, y - 2, 22, 74); c.fillStyle = 'rgba(240,232,215,.7)'; c.fillRect(x - 4, y + 72, 54, 5); }
@@ -540,7 +542,7 @@ function forgeLights() {
   add('red', new THREE.PointLight(hex('#ff3a1a'), 0, 3.2, 1.4)).position.set((WIN.x0 + WIN.x1) / 2, FY1 - 0.4, 1.8);
   // exterior: dusk sky key, the warm door glow spilling into the lane, the lane lamp; cellar: the firelight shaft down through the broken floor
   const sk = add('sky', new THREE.DirectionalLight(hex('#5a6ac8'), 0)); sk.position.set(30, -20, 25); sk.castShadow = true; sk.shadow.mapSize.set(2048, 2048); Object.assign(sk.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 5, far: 80 }); sk.shadow.bias = -0.0005;
-  const dg = add('doorGlow', new THREE.SpotLight(hex('#ff9a40'), 0, 12, 0.7, 0.6, 1.2), V3(FX1 + 4, (DOOR.y0 + DOOR.y1) / 2, 0)); dg.position.set(FX1 - 0.6, (DOOR.y0 + DOOR.y1) / 2, 1.5);
+  const dg = add('doorGlow', new THREE.SpotLight(hex('#ff9a40'), 0, 12, 0.7, 0.6, 1.2), V3(FX1 + 4, (DOOR.y0 + DOOR.y1) / 2, 0)); dg.position.set(FX1 - 0.4, (DOOR.y0 + DOOR.y1) / 2, 1.9); dg.target.position.set(FX1 + 2.2, (DOOR.y0 + DOOR.y1) / 2, 0);
   add('laneLamp', new THREE.PointLight(hex('#ffd8a0'), 0, 8, 1.4)).position.set(FX1 + 5.55, 9, 3.1);
   const cs = add('cellar', new THREE.SpotLight(hex('#ff9a50'), 0, 6, 0.38, 0.5, 1.2), V3(TRAP.x + 0.2, TRAP.y + 0.3, -2.6)); cs.position.set(TRAP.x - 0.4, TRAP.y - 0.3, 1.6); cs.castShadow = true; cs.shadow.mapSize.set(1024, 1024); cs.shadow.camera.near = 0.5; cs.shadow.camera.far = 6;
   LIVE.shafts.cellar = shaftMesh(V3(TRAP.x - 0.05, TRAP.y, -0.05), V3(TRAP.x + 0.25, TRAP.y + 0.35, -2.58), 0.45, 0.8, '#ffb070', 0.3);
@@ -574,7 +576,7 @@ function setVariant(name) {
   LIVE.lanternGlass.material.opacity = VAR.lantern > 0 ? 0.55 : 0.5; LIVE.lanternGlass.material.color = hex(VAR.lantern > 0 ? '#ffd890' : '#2a2620');
   for (const m of LIVE.ext) m.visible = !!VAR.ext; for (const m of LIVE.cellar) m.visible = !!VAR.cellar; LIVE.shafts.cellar.visible = !!VAR.cellar;
   if (VAR.ext) { LIVE.oppWins.forEach((m, k) => m.visible = k % 3 !== 1); LIVE.extWin.material.color = hex(VAR.sky > 0.5 ? '#c88a50' : '#ffb060'); LIVE.cobM.color = hex(VAR.rain ? '#9a98a8' : '#c8bcb0'); }
-  LIVE.lights.sky.intensity = 1.6 * (VAR.sky || 0); LIVE.lights.sky.visible = !!VAR.ext; LIVE.lights.doorGlow.intensity = VAR.ext ? 40 : 0; LIVE.lights.laneLamp.intensity = VAR.ext ? 14 : 0;
+  LIVE.lights.sky.intensity = 1.6 * (VAR.sky || 0); LIVE.lights.sky.visible = !!VAR.ext; LIVE.lights.doorGlow.intensity = VAR.ext ? 110 : 0; LIVE.lights.laneLamp.intensity = VAR.ext ? 14 : 0;
   LIVE.lights.cellar.intensity = VAR.cellar ? 30 : 0; LIVE.lights.cellar.visible = !!VAR.cellar;
   scene.background = hex(VAR.ext ? (VAR.sky > 0.5 ? '#2a3a70' : '#0c1020') : '#050307');
   LIVE.outM.color = hex(name === 'dawn' ? '#b0b4bc' : name === 'moon' ? '#8090c0' : '#ffffff');
@@ -653,7 +655,7 @@ const GRADES = {
   day:   { bloom: 0.7, top: 'rgba(170,200,240,.22)', mid: 'rgba(220,170,120,.10)', bot: 'rgba(160,100,70,.22)', vig: 'rgba(10,6,6,.55)', f: 'saturate(0.9) contrast(1.05) brightness(1.05)' },
   night: { bloom: 0.75, top: 'rgba(90,110,200,.25)', mid: 'rgba(150,90,80,.1)', bot: 'rgba(200,90,50,.2)', vig: 'rgba(2,2,10,.65)', f: 'saturate(0.9) contrast(1.08)' },
   moon:  { bloom: 0.75, top: 'rgba(120,150,230,.3)', mid: 'rgba(100,120,200,.15)', bot: 'rgba(80,90,160,.25)', vig: 'rgba(2,2,10,.7)', f: 'saturate(0.85) contrast(1.1)' },
-  dawn:  { bloom: 0.6, top: 'rgba(190,200,215,.3)', mid: 'rgba(160,165,175,.18)', bot: 'rgba(120,120,130,.25)', vig: 'rgba(8,8,12,.5)', f: 'saturate(0.6) contrast(1.0) brightness(1.35)' },
+  dawn:  { bloom: 0.6, top: 'rgba(190,200,215,.3)', mid: 'rgba(160,165,175,.18)', bot: 'rgba(120,120,130,.25)', vig: 'rgba(8,8,12,.4)', f: 'saturate(0.6) contrast(0.88) brightness(1.75)' },
 };
 function grade(seed) {
   const G3 = GRADES[VAR.grade];
