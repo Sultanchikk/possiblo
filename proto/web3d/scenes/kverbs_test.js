@@ -31,9 +31,11 @@ function renderFrame(t) {
   poseChar(CH, t); KV.after(A, CH, t);
   GLOVE.visible = !!st.carried; if (st.carried) { const J = rig('K', t), w = J['wr' + st.carried]; GLOVE.position.copy(w).add(V3(0, 0, -0.02)); }
   const J = rig('K', t), c = J.hip.clone();
-  look(c.clone().add(V3(1.0, -3.3, 0.45)), c.clone().add(V3(0, 0, 0.3)), 34);
+  let name = ''; for (const [m, n] of MARKS) if (t >= m) name = n;
+  if (name === 'touch' || name === 'transform') { const w = J.wrR; look(w.clone().add(ap(J.Y, 0.25, -0.9, 0.1)), w.clone().add(ap(J.Y, 0.1, 0, 0)), 40); }   // insert on the fingertip
+  else look(c.clone().add(ap(J.Y, 2.2, -2.6, 0.45)), c.clone().add(V3(0, 0, 0.25)), 32);   // three-quarter from his right front, so forward reaches read
   gl.render(scene, cam); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.filter = 'none'; g.drawImage(gl.domElement, 0, 0);
-  let name = ''; for (const [m, n] of MARKS) if (t >= m) name = n; g.fillStyle = 'rgba(0,0,0,.5)'; g.fillRect(40, 40, 520, 80); g.fillStyle = '#ffffff'; g.font = 'bold 48px sans-serif'; g.fillText(name, 60, 98);
+  g.fillStyle = 'rgba(0,0,0,.5)'; g.fillRect(40, 40, 520, 80); g.fillStyle = '#ffffff'; g.font = 'bold 48px sans-serif'; g.fillText(name, 60, 98);
 }
 buildStage(); CH = makeChar('K'); kmatChar(CH);
 KV.qaK(rig, DIM, R_HEAD, 0, DUR);
