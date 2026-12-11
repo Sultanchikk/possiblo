@@ -93,7 +93,7 @@ PR.horse = (() => { const g2 = new THREE.Group(); scene.add(g2); const wd = CK.t
   const add = (geo2, x, y, z, rx = 0, ry = 0) => { const m = M(geo2, wd, 0.003); g2.add(m); m.position.set(x, y, z); m.rotation.set(rx, ry, 0); return m; };
   add(new THREE.BoxGeometry(0.16, 0.06, 0.06), 0, 0, 0.09); add(new THREE.BoxGeometry(0.05, 0.05, 0.1), 0.09, 0, 0.15, 0, -0.5); add(new THREE.BoxGeometry(0.08, 0.04, 0.035), 0.13, 0, 0.2);
   for (const [x, y, br] of [[-0.06, 0.022, 0], [-0.06, -0.022, 0], [0.06, 0.022, 0], [0.06, -0.022, 1]]) add(new THREE.BoxGeometry(0.02, 0.02, br ? 0.035 : 0.07), x, y, br ? 0.06 : 0.035);
-  add(new THREE.BoxGeometry(0.02, 0.02, 0.035), 0.1, -0.06, 0.012, 1.4, 0.3);   // the broken leg, loose
+  add(new THREE.BoxGeometry(0.02, 0.02, 0.035), -0.02, 0.0, 0.13, 1.4, 0.3);   // the broken leg, laid on the horse's back (round 7, ch-c: beside the toy it hung in the air)
   return g2; })();
 // the notebook "MATERIALS TRIED": the page is drawn per frame (the new line writes itself on)
 const PAGE = document.createElement('canvas'); PAGE.width = 768; PAGE.height = 1024; const PAGE_T = new THREE.CanvasTexture(PAGE); PAGE_T.colorSpace = THREE.SRGBColorSpace; PAGE_T.anisotropy = 8;
