@@ -728,12 +728,12 @@ shot(64.01, 67.31, 'space', (k, d) => {
     FXC.sticker(k, { t0: 1.4, t1: 3.05, big: '4 BILLION YEARS', cap: 'iron from a broken planet core', src: 'Britannica, iron meteorites', at: [W * 0.7, H * 0.8], ang: -0.08, w: 720 }); });
 });
 // ---- s026 (67.31-74.75) a torchlit stone tomb (generic, invented): mourners kneel around a young king | the dagger of sky iron laid on his chest, the lid slides over | the scale gag: the plain dagger outweighs a heap of gold
-function mourners(k) { PROP.mourners.forEach((ch, i) => { const a = i * Math.PI / 2 + 0.6; ch._c.clear(); ch.home = [V3(Math.cos(a) * 1.6, 0.2 + Math.sin(a) * 1.0, 0), a + Math.PI];
-  ch.keys = [[0, P0({ hz: 0.36, lean: 0.35, hp: 0.4, LF: [0.25, 0.13], RF: [-0.3, -0.13], LH: [0.25, 0.1, 0.95], RH: [0.25, -0.1, 0.95], LHc: CURL.hold, RHc: CURL.hold })]]; ch.face = [[[0, 'closed, sad, dash']], [], []]; showP(ch, true); CK.pose(ch, k + i); }); }
+function mourners(k) { PROP.mourners.forEach((ch, i) => { const a = [-0.3, -1.15, -1.95, -2.85][i]; ch._c.clear(); ch.home = [V3(Math.cos(a) * 1.75, 0.2 + Math.sin(a) * 1.25, 0), a + Math.PI];   /* all on the near side and ends, a head apart: none hides behind the slab */
+  ch.keys = [[0, P0({ hz: 0.36, lean: 0.35, hp: 0.75, LF: [0.25, 0.13], RF: [-0.3, -0.13], LH: [0.25, 0.1, 0.95], RH: [0.25, -0.1, 0.95], LHc: CURL.hold, RHc: CURL.hold })]]; ch.face = [[[0, 'closed, sad, dash']], [], []]; showP(ch, true); CK.pose(ch, k + i); }); }
 function tombLive(k) { PROP.torches.forEach((L2, i) => L2.intensity = 6 * (0.8 + 0.25 * Math.sin(k * 11 + i * 2) + 0.1 * Math.sin(k * 23 + i))); }
 shot(67.31, 70.6, 'tomb', (k, d) => {
   tombLive(k); mourners(k); PROP.lid.position.set(0, 0.2 - 1.6, 0.82); PROP.scale.visible = false; PROP.coins.forEach(c => c.visible = false); PROP.cup.visible = PROP.dagger2.visible = false;
-  camL(k, d, [V3(0.6, -3.0, 2.8), V3(0, 0.2, 0.8)], [V3(0.9, -2.6, 1.3), V3(0, 0.3, 1.0)], 22, 26);
+  camL(k, d, [V3(0.6, -3.0, 2.8), V3(0, 0.2, 0.8)], [V3(0.9, -2.7, 2.15), V3(-0.1, 0.2, 0.9)], 22, 24);   /* stays high enough to see the king over the bowed heads */
   over(() => { const r = rng(2); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 40; i++) { const x = (r() * W + k * 20 * (r() - 0.5)) % W, y = (r() * H + k * 15) % H; g.fillStyle = 'rgba(255,220,160,0.35)'; g.fillRect(x, y, 3, 3); } g.restore();
     FXC.sticker(k, { t0: 1.3, t1: 3.0, big: '3,300 YEARS', cap: "a king's dagger of sky iron", src: 'Eos, 2016 study', at: [W * 0.68, H * 0.24], ang: 0.06, w: 680 }); });
 });
