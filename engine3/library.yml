@@ -174,4 +174,7 @@ props:          # hand props: scenes/lib/cast_props.js drawProp(g, name, x, y, s
 
 sizes: [extreme_wide, wide, medium, close, extreme_close, insert]
 cameras: [static, push_in, pull_out, pan, track, tilt, crane, orbit, handheld, snap_zoom]
-fx: [ring, sparkles, pop_text, glow, slowmo, freeze, flash, chalk_line, timelapse_ghost]
+fx: [ring, sparkles, pop_text, glow, slowmo, freeze, flash, chalk_line, timelapse_ghost,
+     # web3d channel devices (proto/web3d/lib/fx.js, test scene scenes/fx_devices.js; bx-fx):
+     touch_count, sticker_fact, odometer, title_stamp, rewind, end_card, blueprint, thermal,
+     impact_frame, swoosh, hold_after_impact, speed_insert, reaction_insert, plank_flight]
