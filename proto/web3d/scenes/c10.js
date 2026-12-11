@@ -331,7 +331,7 @@ SHOT.s015b = (t, tl) => { kUse('s015b'); GIANT_ON = true; GIANT.home = [GH15, -M
       t2 => shockRing(t2, c, T_FIST)] }; };
 SHOT.s015c = (t, tl) => { kUse('s015c'); const J = kJ(t), cr = clamp((t - 27.85) / 0.75, 0, 1);
   EMIT.push({ at: () => J.hc.clone().add(ap(J.Mh, 0.2, 0, 0.05)), t0: 27.95, t1: 28.71, n: 12, life: 1.1, rise: 0.6, spread: 0.08, size: 0.08, grow: 4, op: 0.4, col: '#9a9aa4', seed: 55 });
-  const f = facing(J), right = V3(f.y, -f.x, 0), tg = J.hc.clone();   // the cracks run over his diamond face (skin), not the hoodie
+  const f = facing(J), right = V3(f.y, -f.x, 0), tg = J.hc.clone().add(V3(0, 0, 0.05));   // the cracks run over his diamond face (skin), not the hoodie
   return { cam: [tg.clone().addScaledVector(f, 0.82 - 0.06 * tl).addScaledVector(right, 0.18).add(V3(0, 0, 0.02)), tg, 38], crack: EASE.out(cr) }; };
 // ---------------------------------------------------------------- s016-s018: Bram's ghost taps the same crack; the crack catches fire; flames over the body
 KDEF.s016 = { home: [KHIT, Math.PI / 2 + 0.1], ground: true, pose: tl => add(HITK, { hz: 0.74, lean: 0.12, hp: 0.25, LH: [0.12, 0.24, 0.86], RH: [0.1, -0.24, 0.84], cL: 0.5, cR: 0.5 }) };

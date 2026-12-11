@@ -221,11 +221,12 @@ function popText(t, o) { const k = t - o.t0, t1 = o.t1 - o.t0; if (k < 0 || k > 
   g.restore(); }
 // cracks on the diamond chest: polylines in chest-local space on the ellipsoid front (chest mesh: ellipsoid a .125 b .175 c .27 centred z .25, y squashed)
 function chestPt(y, zz, lift = 0.004) { const k = 0.86 + 0.14 * (zz + 0.27) / 0.54, q = 1 - (y / (0.175 * k)) ** 2 - (zz / 0.27) ** 2; const x = 0.125 * Math.sqrt(Math.max(q, 0.02)); return V3(x + lift, y, zz + 0.25); }
-const CRACKS = []; { const r = rng(41); const branch = (y, z, a, n, lv) => { const pts = [[y, z]]; for (let i = 0; i < n; i++) { a += (r() - 0.5) * 0.9; y += Math.cos(a) * 0.016; z += Math.sin(a) * 0.016; if (Math.abs(y) > 0.15 || Math.abs(z) > 0.24) break; pts.push([y, z]);
+const CRACKS = []; { const r = rng(41); const branch = (y, z, a, n, lv) => { const pts = [[y, z]]; for (let i = 0; i < n; i++) { a += (r() - 0.5) * 0.38; y += Math.cos(a) * 0.02; z += Math.sin(a) * 0.02; if (Math.abs(y) > 0.15 || Math.abs(z) > 0.24 || z < 0.085) break; pts.push([y, z]);
       if (lv < 2 && r() < 0.18) branch(y, z, a + (r() < 0.5 ? 1 : -1) * (0.6 + r() * 0.6), Math.floor(n * 0.5), lv + 1); } CRACKS.push({ pts, lv, d0: CRACKS.length }); };
-  for (let i = 0; i < 7; i++) branch(0.015, 0.06, i * 0.9 + r() * 0.4, 9 + Math.floor(r() * 6), 0); const ok = CRACKS.filter(c => c.pts.length >= 3); CRACKS.length = 0; CRACKS.push(...ok); }
-const CRACKM = flatM('#9ccaf2', 1.0), CRACKD = toon('#2a4a7a', '#0c1830', { rimAmt: 0 });
-const CRACK_MESH = CRACKS.map(c => { const m = M(new THREE.BufferGeometry(), CRACKM, 0.0025, false); m.visible = false; return m; });
+  /* critic: cracks read as scribbled wire over the eyes -> radiate from a point on the brow-temple, upward and sideways only, shorter, finer ink */
+  for (let i = 0; i < 6; i++) branch(-0.1, 0.13, -0.35 + i * 0.6 + r() * 0.15, 5 + Math.floor(r() * 3), 0); const ok = CRACKS.filter(c => c.pts.length >= 3); CRACKS.length = 0; CRACKS.push(...ok); }
+const CRACKM = flatM('#35587e', 1.0), CRACKD = toon('#2a4a7a', '#0c1830', { rimAmt: 0 });
+const CRACK_MESH = CRACKS.map(c => { const m = M(new THREE.BufferGeometry(), CRACKM, 0.0012, false); m.visible = false; return m; });
 // the cracks live on his skin (lead 05:38: face, not the hoodie): crack paths mapped onto the front of the head sphere
 const KHR = (() => { const gm = KC.o.head.geometry; if (!gm.boundingSphere) gm.computeBoundingSphere(); return gm.boundingSphere.radius * KC.o.head.scale.x; })();
 function headPt(y, z, lift = 0.004) { const yy = y * 0.95 * KHR / 0.2, zz = (z * 0.62 - 0.035) * KHR / 0.2, q = KHR * KHR - yy * yy - zz * zz; return V3(Math.sqrt(Math.max(q, KHR * KHR * 0.05)) + lift, yy, zz); }
