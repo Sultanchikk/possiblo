@@ -107,6 +107,7 @@ function drawPage(write, under, empty) { const c = PAGE.getContext('2d'), w = 76
   if (under > 0) { c.strokeStyle = '#1a1a2e'; c.lineWidth = 4; c.beginPath(); c.moveTo(112, 166 + 5 * 58 + 16); c.lineTo(112 + 420 * clamp(under, 0, 1), 166 + 5 * 58 + 14); c.stroke(); }
   if (empty) { c.font = '38px "Comic Sans MS", "Chalkboard", cursive'; c.fillStyle = 'rgba(40,40,60,.85)'; c.fillText('No. 149: ', 112, 166 + 6 * 58); c.fillStyle = '#7a5cc8'; c.fillText('?', 300, 166 + 6 * 58); }
   PAGE_T.needsUpdate = true; }
+PR.benchTop = (() => { const tm = CK.toonT('#7a5434', '#24140a', { map: CK.TX.leather, ts: 3, rim: '#ffb070', mid: '#5a3c26' }); const m = M(new THREE.BoxGeometry(0.62, 0.95, 0.05), tm, 0.006); m.position.copy(BOOK).add(V3(0.08, 0.05, -0.04)); return m; })();   // round 4 (ch-c): the bench top under Lilia's notebook (it read as floating: nothing under it in frame)
 PR.book = (() => { const g2 = new THREE.Group(); scene.add(g2); const cov = toon('#2a5a8a', '#10243a', { rim: '#c8e0ff', rimAmt: 0.6 });
   const back = M(new THREE.BoxGeometry(0.22, 0.3, 0.012), cov, 0.003); g2.add(back); const pg = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.28), new THREE.MeshBasicMaterial({ map: PAGE_T })); pg.position.z = 0.0065; g2.add(pg); return g2; })();
 PR.pencil = M(geo(...capsuleGeo(0.13, 0.0042, 0.003)), toon('#e8b020', '#8a5a08', { rim: '#fff' }), 0.002);
@@ -278,7 +279,7 @@ const SHOTS = [
   { id: 's011', a: 16.7, b: 17.52, set: 'forge', v: 'day', who: ['VH', 'CF'], dof: 1, cam: u => { const p = PR.horse.position.clone(); return [p.clone().add(V3(0.8, 0.85, 0.05)), p.clone().add(V3(0, 0, -0.05)), 30]; } },   /* round 1 (ch-c): wider, side-on: the child's hands, the toy and his open palm under it in one frame */
   { id: 's012', a: 17.52, b: 18.92, set: 'forge', v: 'day', who: ['LIL'], dof: 1, cam: u => [BOOK.clone().add(V3(0.2, 0.0, 0.46)), BOOK.clone().add(V3(0.035, 0.0, 0)), 34] },
   { id: 's013', a: 18.92, b: 20.4, set: 'forge', v: 'day', who: ['LIL'], cam: u => [LB.clone().add(V3(-0.25, -1.55, 1.2)), LB.clone().add(V3(0.3, 0.05, 0.92)), 28] },
-  { id: 's014', a: 20.4, b: 21.8, set: 'forge', v: 'day', who: ['LIL'], dof: 1, cam: u => { const h = CK.rigC(LIL, 21.1).hc; return [h.clone().add(V3(-0.5, 1.0, 0.12)), h.clone().add(V3(0, 0, -0.16)), 34]; } },   /* round 1 (ch-c): a little higher and tilted down so the bench top under the notebook is in frame */
+  { id: 's014', a: 20.4, b: 21.8, set: 'forge', v: 'day', who: ['LIL'], dof: 1, cam: u => { const h = CK.rigC(LIL, 21.1).hc; return [BOOK.clone().add(V3(0.28, 0.7, 0.34)), h.clone().lerp(BOOK, 0.35).add(V3(0, 0, 0.02)), 30]; } },   /* round 4 (ch-c): from across the bench: the bench top and her hand on the notebook in the foreground, her glance behind it */   /* round 1 (ch-c): a little higher and tilted down so the bench top under the notebook is in frame */
   { id: 's015', a: 21.8, b: 23.25, set: 'forge', v: 'day', who: ['K', 'VH', 'LILH'], cam: u => [V3(2.55, 5.15, 1.4), V3(-1.75, 3.85, 1.05), 24] },   /* round 3 (ch-c): from the far end of the bench: Vey at the bellows and Kirito at the anvil separate (they lined up), the raised hammer clears his head */
   { id: 's016', a: 23.25, b: 25.35, set: 'forge', v: 'day', who: ['K', 'VH'], shake: 1, cam: u => [KF.clone().add(V3(1.45, 1.35, 1.25)), FORGE_ANVIL.clone().add(V3(-0.15, 0, 1.0)), 28] },
   { id: 's017', a: 25.35, b: 26.1, set: 'forge', v: 'day', who: ['K'], dof: 1, cam: u => [FORGE_BARREL.clone().add(V3(-0.25, -0.8, 1.05)), FORGE_BARREL.clone().add(V3(0, 0, 0.7)), 40] },
@@ -300,7 +301,7 @@ const shotAt = t => SHOTS.find(s2 => t >= s2.a && t < s2.b) || SHOTS[SHOTS.lengt
 // ================================================================ render
 const ALLC = { VH: [VH], CF: [CF], LIL: [LIL], BR: [BR], KIDS: KIDS, TW: [TW.roofer, TW.kid] };
 const FGC = () => [...Object.values(KC.o).filter(o => o && o.isObject3D), ...Object.values(MARK), ...Object.values(ALLC).flat().flatMap(c => [...c.all, c.o.face, ...c.skirts.map(k => k.mesh), ...c.skirts.filter(k => k.hemMesh).map(k => k.hemMesh)]),
-  PR.tongs, PR.ham, PR.blade, PR.horse, PR.book, PR.pencil].filter(Boolean);
+  PR.tongs, PR.ham, PR.blade, PR.horse, PR.book, PR.pencil, PR.benchTop].filter(Boolean);
 function props(t, S) {
   const ph = kPhase(t), inF = S.who.includes('K');
   // tongs + bar: in the left hand 21.6 .. 28.2; the bar glows until the quench, then cools
@@ -320,7 +321,7 @@ function props(t, S) {
   // the notebook: on the bench (writing), then up in Lilia's hands for the lens
   if (t >= 38.9 && t < 41) { const J = CK.rigC(LIL, t), m = J.wrL.clone().lerp(J.wrR, 0.5); PR.book.position.copy(m).add(ap(J.Mc, 0.08, 0, 0.1)); PR.book.rotation.set(Math.PI / 2, 0, 0); PR.book.position.copy(m).add(V3(0, -0.1, 0.1)); drawPage(1, 1, true); }
   else { PR.book.position.copy(BOOK); PR.book.rotation.set(0, 0, Math.PI / 2 - 0.08); drawPage(t < 17.62 ? 0 : tr(t, 17.62, 18.3), t < 19.0 ? 0 : tr(t, 19.0, 19.45), false); }
-  PR.book.visible = curSet === 'forge';
+  PR.book.visible = curSet === 'forge'; PR.benchTop.visible = curSet === 'forge';
   const pen = t > 17.0 && t < 21.0; PR.pencil.visible = pen && S.who.some(w => w.startsWith('LIL'));
   if (pen) { const H2 = LIL.hands.R.frame; if (H2) { PR.pencil.position.copy(H2.Wr).addScaledVector(H2.d, 0.08).addScaledVector(H2.n, 0.03); PR.pencil.quaternion.setFromUnitVectors(ZUP, H2.d.clone().multiplyScalar(0.3).add(V3(0, 0, -1)).normalize()); } }
   PR.button.userData.cap.position.z = 0.06 - 0.02 * env(t, 42.25, 43.45, 0.06);
