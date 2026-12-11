@@ -28,6 +28,8 @@ Learned on the boxing test (`proto/boxing/`, `look_test/54` → `56`). The user 
 - `LEG_STRETCH`: a foot is further from its hip joint than the leg is long (a locked or detached leg). `fitLegs()` in `proto/lib/retarget.js` lowers the hips automatically; `toPose` already calls it;
 - `FACING`: the fighters stop facing each other before the knockout;
 - `NO_REACTION`: the hit does not move the victim's head within 3 frames.
+- `STILL` (web3d `CK.qa` and lmkit `runQA`, user 2026-12-11 "почему они все АФК"): a visible character whose wrists move < 1.5 cm and whose head turns < 3.5° for more than 1.5 s. Characters get life from `proto/web3d/lib/life.js` (head leads in steps, weight shifts, speakers lean in and gesture, listeners nod, idle hands fidget); `film/*/post/queue.sh` refuses to render a chunk whose QA is not clean.
+- Critics judge motion from moving pictures too: give them a 3 fps strip of every dialogue scene, not only 1 fps stills (a still frame cannot show a frozen character).
 
 Every new scene with fighting or contact gets the same checks (copy the walker, point it at your pose functions). When the user flags a new kind of blunder, **add a check for it here and in the QA script in the same change**, so it can never come back. Never render a video with QA errors.
 

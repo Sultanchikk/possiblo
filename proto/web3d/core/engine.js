@@ -262,6 +262,7 @@ let K_BLIND = true;                                         // Kirito's blindfol
 let CALM = 0;                                               // default stance: 0 = fighter's knee bounce (old films), 1 = calm (absorb_touch and later: docs/MOTION_RULES.md §2c)
 let K_BAND = true;
 let SMEAR_MIN = 4.5; // hand speed (m/s) above which the fast-hand smear shows; set ~9 in scenes without real strikes (runs read as knives)                                          // Kirito's head band with tails; false = no band (absorb_touch, user 2026-12-11)
+let POSE_LIFE = null;                                       // optional life layer: (who, pose, t) => pose (lib/life.js)
 let K_FACE = [[[0, 'calm']], [], []];                       // [emotion keys, blink times, eye darts]
 
 
@@ -292,7 +293,7 @@ function keyed(keys, t) {
 const cache = new Map();
 function rig(who, t) {
   const key = who + t.toFixed(5); if (cache.has(key)) return cache.get(key);
-  const p = keyed(KEYS[who], t);
+  let p = keyed(KEYS[who], t); if (POSE_LIFE) p = POSE_LIFE(who, p, t);
   const [home, yaw0] = HOME[who], yaw = yaw0 + p.yaw, Y = Rz(yaw), idle = p.idle;
   const calm = p.calm ?? CALM;   // 0 = fighter's bounce on the knees, 1 = calm standing: slow breath and a weight shift (user 2026-12-11: no bouncing outside fights)
   const bob = (1 - calm) * (who === 'C' ? 0.008 : 0.022) * Math.sin(t * 2 * Math.PI * (who === 'C' ? 0.8 : 1.7) + (who === 'K' ? 0 : 1.3)) * idle

@@ -1,0 +1,3850 @@
+{
+ "1": {
+  "dur": 39.77,
+  "segs": [
+   [
+    1.8,
+    "n01.mp3",
+    0.0,
+    1.326,
+    5,
+    "narrator",
+    "Two thousand people."
+   ],
+   [
+    3.476,
+    "n01.mp3",
+    1.326,
+    2.582,
+    5,
+    "narrator",
+    "One camera."
+   ],
+   [
+    5.082,
+    "n01.mp3",
+    2.582,
+    5.576,
+    5,
+    "narrator",
+    "One pink heart around you and your girlfriend."
+   ],
+   [
+    8.426,
+    "n01.mp3",
+    5.576,
+    8.712,
+    7,
+    "narrator",
+    "In this world, the screen also shows the numbers."
+   ],
+   [
+    11.912,
+    "n01.mp3",
+    8.712,
+    10.009,
+    9,
+    "narrator",
+    "Sixty-four."
+   ],
+   [
+    14.559,
+    "crowd_01.mp3",
+    0.0,
+    0.931,
+    11,
+    "crowd",
+    "Red zone."
+   ],
+   [
+    15.84,
+    "crowd_01.mp3",
+    0.931,
+    1.954,
+    11,
+    "crowd",
+    "Red zone."
+   ],
+   [
+    17.213,
+    "crowd_01.mp3",
+    1.954,
+    3.04,
+    11,
+    "crowd",
+    "Red zone."
+   ],
+   [
+    18.649,
+    "n01.mp3",
+    10.009,
+    12.619,
+    12,
+    "narrator",
+    "Here, sixty-four is not a number."
+   ],
+   [
+    21.609,
+    "n01.mp3",
+    12.619,
+    13.861,
+    12,
+    "narrator",
+    "It is a verdict."
+   ],
+   [
+    23.201,
+    "n01.mp3",
+    13.861,
+    16.884,
+    13,
+    "narrator",
+    "Below seventy, no bank gives you a shared loan."
+   ],
+   [
+    26.574,
+    "n01.mp3",
+    16.884,
+    19.097,
+    13,
+    "narrator",
+    "No landlord rents you a flat together."
+   ],
+   [
+    29.137,
+    "n01.mp3",
+    19.097,
+    22.736,
+    14,
+    "narrator",
+    "And two thousand strangers decide she is a cheat."
+   ],
+   [
+    33.126,
+    "n01.mp3",
+    22.736,
+    25.487,
+    16,
+    "narrator",
+    "What if everyone had a visible loyalty meter?"
+   ],
+   [
+    36.227,
+    "n01.mp3",
+    25.487,
+    28.08,
+    18,
+    "narrator",
+    "Three months ago, you loved that number."
+   ]
+  ],
+  "beats": [
+   [
+    0.3,
+    1.8,
+    3,
+    "ACTION",
+    "ACTION (3 s): a school gym packed for the winter festival, two thousand students on the bleachers. A giant screen flashes a pink heart frame: KISS CAM. The came"
+   ],
+   [
+    1.8,
+    1.8,
+    4,
+    "CARD",
+    "CARD: \"KISS CAM\""
+   ],
+   [
+    1.8,
+    8.076,
+    5,
+    "NARRATOR",
+    "NARRATOR: Two thousand people. One camera. One pink heart around you and your girlfriend."
+   ],
+   [
+    8.426,
+    8.436,
+    6,
+    "ACTION",
+    "ACTION (2 s): the screen adds a white number over each head. Over Kirito: 71. Over Mira: 100. SFX: a soft digital tick."
+   ],
+   [
+    8.426,
+    11.562,
+    7,
+    "NARRATOR",
+    "NARRATOR: In this world, the screen also shows the numbers."
+   ],
+   [
+    11.912,
+    11.922,
+    8,
+    "ACTION",
+    "ACTION (3 s): extreme close-up of the giant screen. The number over her head falls: 100, 91, 77, 64. It turns red. SFX: three fast ticks, a low alarm tone."
+   ],
+   [
+    11.912,
+    13.209,
+    9,
+    "NARRATOR",
+    "NARRATOR: Sixty-four."
+   ],
+   [
+    13.559,
+    14.559,
+    10,
+    "ACTION",
+    "ACTION (2 s): two thousand faces turn toward row nine. Phones rise everywhere. A boy cups his hands around his mouth. SFX: a wave of booing, a chant starting."
+   ],
+   [
+    14.559,
+    18.299,
+    11,
+    "DIALOGUE",
+    "DIALOGUE (Crowd): Red zone. Red zone. Red zone."
+   ],
+   [
+    18.649,
+    22.851,
+    12,
+    "NARRATOR",
+    "NARRATOR: Here, sixty-four is not a number. It is a verdict."
+   ],
+   [
+    23.201,
+    28.787,
+    13,
+    "NARRATOR",
+    "NARRATOR: Below seventy, no bank gives you a shared loan. No landlord rents you a flat together."
+   ],
+   [
+    29.137,
+    32.776,
+    14,
+    "NARRATOR",
+    "NARRATOR: And two thousand strangers decide she is a cheat."
+   ],
+   [
+    33.126,
+    33.136,
+    15,
+    "ACTION",
+    "ACTION (2 s): Kirito stares up at the red number over her head. Mira stares at him. Freeze frame. SFX: the booing cuts to silence."
+   ],
+   [
+    33.126,
+    35.877,
+    16,
+    "NARRATOR",
+    "NARRATOR: What if everyone had a visible loyalty meter?"
+   ],
+   [
+    36.227,
+    36.227,
+    17,
+    "CARD",
+    "CARD: \"THREE MONTHS EARLIER\""
+   ],
+   [
+    36.227,
+    38.82,
+    18,
+    "NARRATOR",
+    "NARRATOR: Three months ago, you loved that number."
+   ]
+  ]
+ },
+ "2": {
+  "dur": 77.73,
+  "segs": [
+   [
+    0.3,
+    "n02.mp3",
+    0.0,
+    2.026,
+    4,
+    "narrator",
+    "The numbers came seven years ago."
+   ],
+   [
+    2.676,
+    "n02.mp3",
+    2.026,
+    3.662,
+    4,
+    "narrator",
+    "Nobody knows from where."
+   ],
+   [
+    4.662,
+    "n02.mp3",
+    3.662,
+    5.156,
+    5,
+    "narrator",
+    "Everyone has one."
+   ],
+   [
+    6.506,
+    "n02.mp3",
+    5.156,
+    7.199,
+    5,
+    "narrator",
+    "Strangers' numbers are private."
+   ],
+   [
+    8.899,
+    "n02.mp3",
+    7.199,
+    10.481,
+    5,
+    "narrator",
+    "Register as a couple, and your two numbers are public."
+   ],
+   [
+    12.531,
+    "n02.mp3",
+    10.481,
+    12.081,
+    6,
+    "narrator",
+    "It does not measure love."
+   ],
+   [
+    14.481,
+    "n02.mp3",
+    12.081,
+    13.486,
+    7,
+    "narrator",
+    "It measures one thing."
+   ],
+   [
+    16.236,
+    "n02.mp3",
+    13.486,
+    17.431,
+    7,
+    "narrator",
+    "The chance that, this second, this person would choose you."
+   ],
+   [
+    20.531,
+    "n02.mp3",
+    17.431,
+    18.862,
+    8,
+    "narrator",
+    "Over anyone else."
+   ],
+   [
+    22.312,
+    "n02.mp3",
+    18.862,
+    20.134,
+    8,
+    "narrator",
+    "Over themselves."
+   ],
+   [
+    24.934,
+    "n02.mp3",
+    20.134,
+    21.874,
+    11,
+    "narrator",
+    "It updates once a minute."
+   ],
+   [
+    27.024,
+    "n02.mp3",
+    21.874,
+    22.954,
+    11,
+    "narrator",
+    "And you hear it."
+   ],
+   [
+    28.454,
+    "n02.mp3",
+    22.954,
+    24.571,
+    12,
+    "narrator",
+    "Unless something big happens."
+   ],
+   [
+    30.421,
+    "n02.mp3",
+    24.571,
+    26.358,
+    12,
+    "narrator",
+    "Then it does not wait."
+   ],
+   [
+    32.558,
+    "n02.mp3",
+    26.358,
+    27.286,
+    14,
+    "narrator",
+    "Tick."
+   ],
+   [
+    33.836,
+    "n02.mp3",
+    27.286,
+    29.124,
+    15,
+    "narrator",
+    "Your mother is a hundred."
+   ],
+   [
+    36.024,
+    "n02.mp3",
+    29.124,
+    31.222,
+    15,
+    "narrator",
+    "She has been a hundred for seven years."
+   ],
+   [
+    38.472,
+    "n02.mp3",
+    31.222,
+    32.636,
+    15,
+    "narrator",
+    "Since the first day."
+   ],
+   [
+    40.236,
+    "n02.mp3",
+    32.636,
+    34.214,
+    17,
+    "narrator",
+    "The cat is three."
+   ],
+   [
+    42.164,
+    "n02.mp3",
+    34.214,
+    36.763,
+    17,
+    "narrator",
+    "It has been three since the day you brought it home."
+   ],
+   [
+    45.063,
+    "n02.mp3",
+    36.763,
+    38.837,
+    19,
+    "narrator",
+    "Above seventy, you are fine."
+   ],
+   [
+    47.487,
+    "n02.mp3",
+    38.837,
+    41.114,
+    19,
+    "narrator",
+    "Below seventy, you are the red zone."
+   ],
+   [
+    50.114,
+    "n02.mp3",
+    41.114,
+    43.719,
+    20,
+    "narrator",
+    "Red zone couples pay for everything alone."
+   ],
+   [
+    53.069,
+    "n02.mp3",
+    43.719,
+    44.926,
+    20,
+    "narrator",
+    "And people talk."
+   ],
+   [
+    54.626,
+    "n02.mp3",
+    44.926,
+    48.779,
+    22,
+    "narrator",
+    "Last spring, the couple across the street fell to sixty-six."
+   ],
+   [
+    58.829,
+    "n02.mp3",
+    48.779,
+    50.981,
+    23,
+    "narrator",
+    "By summer, one of them had moved away."
+   ],
+   [
+    61.381,
+    "n02.mp3",
+    50.981,
+    53.424,
+    23,
+    "narrator",
+    "Nobody asked which one left first."
+   ],
+   [
+    64.174,
+    "n02.mp3",
+    53.424,
+    56.552,
+    25,
+    "narrator",
+    "On your fridge hangs the best letter of your life."
+   ],
+   [
+    67.652,
+    "n02.mp3",
+    56.552,
+    58.751,
+    25,
+    "narrator",
+    "A place at the Halden Art Academy."
+   ],
+   [
+    70.201,
+    "n02.mp3",
+    58.751,
+    61.092,
+    26,
+    "narrator",
+    "The fee is four thousand eight hundred."
+   ],
+   [
+    72.892,
+    "n02.mp3",
+    61.092,
+    63.28,
+    26,
+    "narrator",
+    "Your family has three hundred and twelve."
+   ]
+  ],
+  "beats": [
+   [
+    0.3,
+    0.31,
+    3,
+    "ACTION",
+    "ACTION (3 s): early morning, a small kitchen, cold blue light. Kirito's mother pours tea. Above her head floats a white number: 100. SFX: kettle, a quiet digita"
+   ],
+   [
+    0.3,
+    4.312,
+    4,
+    "NARRATOR",
+    "NARRATOR: The numbers came seven years ago. Nobody knows from where."
+   ],
+   [
+    4.662,
+    12.181,
+    5,
+    "NARRATOR",
+    "NARRATOR: Everyone has one. Strangers' numbers are private. Register as a couple, and your two numbers are public."
+   ],
+   [
+    12.531,
+    14.131,
+    6,
+    "NARRATOR",
+    "NARRATOR: It does not measure love."
+   ],
+   [
+    14.481,
+    20.181,
+    7,
+    "NARRATOR",
+    "NARRATOR: It measures one thing. The chance that, this second, this person would choose you."
+   ],
+   [
+    20.531,
+    23.584,
+    8,
+    "NARRATOR",
+    "NARRATOR: Over anyone else. Over themselves."
+   ],
+   [
+    23.934,
+    24.934,
+    9,
+    "ACTION",
+    "ACTION (2 s): insert, a school textbook page with a diagram of a head and a number. SFX: a page turning."
+   ],
+   [
+    24.934,
+    24.934,
+    10,
+    "CARD",
+    "CARD: \"LOYALTY INDEX: PROBABILITY OF CHOOSING YOU. UPDATES EVERY 60 SECONDS.\""
+   ],
+   [
+    24.934,
+    28.104,
+    11,
+    "NARRATOR",
+    "NARRATOR: It updates once a minute. And you hear it."
+   ],
+   [
+    28.454,
+    32.208,
+    12,
+    "NARRATOR",
+    "NARRATOR: Unless something big happens. Then it does not wait."
+   ],
+   [
+    32.558,
+    32.568,
+    13,
+    "ACTION",
+    "ACTION (1 s): the mother's number blinks and stays at 100. SFX: tick."
+   ],
+   [
+    32.558,
+    33.486,
+    14,
+    "NARRATOR",
+    "NARRATOR: Tick."
+   ],
+   [
+    33.836,
+    39.886,
+    15,
+    "NARRATOR",
+    "NARRATOR: Your mother is a hundred. She has been a hundred for seven years. Since the first day."
+   ],
+   [
+    40.236,
+    40.246,
+    16,
+    "ACTION",
+    "ACTION (2 s): a grey cat on the windowsill turns its head. Over it: 3. SFX: tick, a bored meow."
+   ],
+   [
+    40.236,
+    44.713,
+    17,
+    "NARRATOR",
+    "NARRATOR: The cat is three. It has been three since the day you brought it home."
+   ],
+   [
+    45.063,
+    45.073,
+    18,
+    "ACTION",
+    "ACTION (3 s): the street outside. Everyone walks under a number. A couple waits at a crossing: one green 88, one orange 71. A billboard: STAY ABOVE 70. SFX: tra"
+   ],
+   [
+    45.063,
+    49.764,
+    19,
+    "NARRATOR",
+    "NARRATOR: Above seventy, you are fine. Below seventy, you are the red zone."
+   ],
+   [
+    50.114,
+    54.276,
+    20,
+    "NARRATOR",
+    "NARRATOR: Red zone couples pay for everything alone. And people talk."
+   ],
+   [
+    54.626,
+    54.636,
+    21,
+    "ACTION",
+    "ACTION (3 s): across the street, a couple carries boxes to a car in silence. Over both heads: 66, red. Neighbours watch from behind curtains. SFX: packing tape,"
+   ],
+   [
+    54.626,
+    58.479,
+    22,
+    "NARRATOR",
+    "NARRATOR: Last spring, the couple across the street fell to sixty-six."
+   ],
+   [
+    58.829,
+    63.824,
+    23,
+    "NARRATOR",
+    "NARRATOR: By summer, one of them had moved away. Nobody asked which one left first."
+   ],
+   [
+    64.174,
+    64.184,
+    24,
+    "ACTION",
+    "ACTION (2 s): insert, a letter held to the fridge by a magnet with a gold crest: HALDEN ART ACADEMY, ACCEPTED. A red stamp across it: FEE UNPAID, 4,800. SFX: fr"
+   ],
+   [
+    64.174,
+    69.851,
+    25,
+    "NARRATOR",
+    "NARRATOR: On your fridge hangs the best letter of your life. A place at the Halden Art Academy."
+   ],
+   [
+    70.201,
+    75.08,
+    26,
+    "NARRATOR",
+    "NARRATOR: The fee is four thousand eight hundred. Your family has three hundred and twelve."
+   ],
+   [
+    75.43,
+    76.93,
+    27,
+    "HOLD",
+    "HOLD (1.5 s): the letter on the fridge, the red stamp. SFX: tick."
+   ]
+  ]
+ },
+ "3": {
+  "dur": 59.14,
+  "segs": [
+   [
+    0.3,
+    "n03.mp3",
+    0.0,
+    0.652,
+    4,
+    "narrator",
+    "Mira."
+   ],
+   [
+    1.302,
+    "n03.mp3",
+    0.652,
+    2.301,
+    4,
+    "narrator",
+    "Eleven months together."
+   ],
+   [
+    3.301,
+    "n03.mp3",
+    2.301,
+    5.174,
+    5,
+    "narrator",
+    "She draws small comets on your hand in maths."
+   ],
+   [
+    6.524,
+    "n03.mp3",
+    5.174,
+    7.009,
+    5,
+    "narrator",
+    "She knows you take three sugars."
+   ],
+   [
+    8.709,
+    "n03.mp3",
+    7.009,
+    11.416,
+    6,
+    "narrator",
+    "In October she told a teacher off for you, and got two days of detention for it."
+   ],
+   [
+    13.466,
+    "n03.mp3",
+    11.416,
+    14.21,
+    7,
+    "narrator",
+    "Over her head, for you, a hundred."
+   ],
+   [
+    16.61,
+    "n03.mp3",
+    14.21,
+    15.232,
+    7,
+    "narrator",
+    "Every minute."
+   ],
+   [
+    17.982,
+    "n03.mp3",
+    15.232,
+    16.324,
+    7,
+    "narrator",
+    "Every day."
+   ],
+   [
+    19.424,
+    "n03.mp3",
+    16.324,
+    18.694,
+    9,
+    "narrator",
+    "When she hugs you, you look over her head."
+   ],
+   [
+    22.144,
+    "n03.mp3",
+    18.694,
+    20.16,
+    10,
+    "narrator",
+    "You do not notice you do it."
+   ],
+   [
+    23.96,
+    "n03.mp3",
+    20.16,
+    21.122,
+    10,
+    "narrator",
+    "She does."
+   ],
+   [
+    25.272,
+    "n03.mp3",
+    21.122,
+    23.547,
+    12,
+    "narrator",
+    "Three months ago, you downloaded a counter."
+   ],
+   [
+    28.047,
+    "n03.mp3",
+    23.547,
+    26.522,
+    13,
+    "narrator",
+    "You check her number two hundred and twelve times a day."
+   ],
+   [
+    31.372,
+    "n03.mp3",
+    26.522,
+    30.314,
+    14,
+    "narrator",
+    "The average American checks a phone a hundred and forty-four times a day."
+   ],
+   [
+    35.514,
+    "n03.mp3",
+    30.314,
+    31.757,
+    16,
+    "narrator",
+    "You check a girl."
+   ],
+   [
+    37.307,
+    "n03.mp3",
+    31.757,
+    35.637,
+    18,
+    "narrator",
+    "Bram has never scored above zero with a single girl in this school."
+   ],
+   [
+    41.537,
+    "bram_01.mp3",
+    0.0,
+    1.322,
+    19,
+    "bram",
+    "Zero, zero, zero."
+   ],
+   [
+    43.209,
+    "bram_01.mp3",
+    1.322,
+    2.272,
+    19,
+    "bram",
+    "Consistent."
+   ],
+   [
+    44.509,
+    "bram_01.mp3",
+    2.272,
+    4.32,
+    19,
+    "bram",
+    "I respect that."
+   ],
+   [
+    46.907,
+    "n03.mp3",
+    35.637,
+    37.284,
+    20,
+    "narrator",
+    "He sleeps like a baby."
+   ],
+   [
+    48.904,
+    "n03.mp3",
+    37.284,
+    38.962,
+    22,
+    "narrator",
+    "And then there is Dax."
+   ],
+   [
+    50.932,
+    "n03.mp3",
+    38.962,
+    39.949,
+    22,
+    "narrator",
+    "Senior year."
+   ],
+   [
+    52.269,
+    "n03.mp3",
+    39.949,
+    42.447,
+    22,
+    "narrator",
+    "His family runs the pawn shop on Fourth Street."
+   ],
+   [
+    55.117,
+    "n03.mp3",
+    42.447,
+    45.52,
+    23,
+    "narrator",
+    "He knows people who buy things without asking questions."
+   ]
+  ],
+  "beats": [
+   [
+    0.3,
+    0.31,
+    3,
+    "ACTION",
+    "ACTION (3 s): a school corridor at sunset, warm light through tall windows. Mira, ponytail and a yellow scarf, laughs at her locker. Kirito walks up. SFX: locke"
+   ],
+   [
+    0.3,
+    2.951,
+    4,
+    "NARRATOR",
+    "NARRATOR: Mira. Eleven months together."
+   ],
+   [
+    3.301,
+    8.359,
+    5,
+    "NARRATOR",
+    "NARRATOR: She draws small comets on your hand in maths. She knows you take three sugars."
+   ],
+   [
+    8.709,
+    13.116,
+    6,
+    "NARRATOR",
+    "NARRATOR: In October she told a teacher off for you, and got two days of detention for it."
+   ],
+   [
+    13.466,
+    19.074,
+    7,
+    "NARRATOR",
+    "NARRATOR: Over her head, for you, a hundred. Every minute. Every day."
+   ],
+   [
+    19.424,
+    19.434,
+    8,
+    "ACTION",
+    "ACTION (3 s): she hugs him. Over her shoulder, Kirito's eyes are not on her. They drift up, over her head, to the number. SFX: a tick."
+   ],
+   [
+    19.424,
+    21.794,
+    9,
+    "NARRATOR",
+    "NARRATOR: When she hugs you, you look over her head."
+   ],
+   [
+    22.144,
+    24.922,
+    10,
+    "NARRATOR",
+    "NARRATOR: You do not notice you do it. She does."
+   ],
+   [
+    25.272,
+    25.282,
+    11,
+    "ACTION",
+    "ACTION (2 s): insert, Kirito's phone: a tally app, CHECKS TODAY: 212. His thumb taps once more: 213. SFX: a soft tap."
+   ],
+   [
+    25.272,
+    27.697,
+    12,
+    "NARRATOR",
+    "NARRATOR: Three months ago, you downloaded a counter."
+   ],
+   [
+    28.047,
+    31.022,
+    13,
+    "NARRATOR",
+    "NARRATOR: You check her number two hundred and twelve times a day."
+   ],
+   [
+    31.372,
+    35.164,
+    14,
+    "NARRATOR",
+    "NARRATOR: The average American checks a phone a hundred and forty-four times a day."
+   ],
+   [
+    35.514,
+    36.957,
+    16,
+    "NARRATOR",
+    "NARRATOR: You check a girl."
+   ],
+   [
+    37.307,
+    37.317,
+    17,
+    "ACTION",
+    "ACTION (3 s): the cafeteria. Bram, Kirito's best friend, big and messy-haired, eats a sandwich. Three girls walk past him. Over each of them: 0, 0, 0. SFX: chew"
+   ],
+   [
+    37.307,
+    41.187,
+    18,
+    "NARRATOR",
+    "NARRATOR: Bram has never scored above zero with a single girl in this school."
+   ],
+   [
+    41.537,
+    46.557,
+    19,
+    "DIALOGUE",
+    "DIALOGUE (Bram): Zero, zero, zero. Consistent. I respect that."
+   ],
+   [
+    46.907,
+    48.554,
+    20,
+    "NARRATOR",
+    "NARRATOR: He sleeps like a baby."
+   ],
+   [
+    48.904,
+    48.914,
+    21,
+    "ACTION",
+    "ACTION (3 s): through the window, a senior in a worn leather jacket leans on a car, spinning keys. A neon sign behind him across the street: PAWN, 4TH ST. SFX: "
+   ],
+   [
+    48.904,
+    54.767,
+    22,
+    "NARRATOR",
+    "NARRATOR: And then there is Dax. Senior year. His family runs the pawn shop on Fourth Street."
+   ],
+   [
+    55.117,
+    58.19,
+    23,
+    "NARRATOR",
+    "NARRATOR: He knows people who buy things without asking questions."
+   ]
+  ]
+ },
+ "4": {
+  "dur": 55.89,
+  "segs": [
+   [
+    0.3,
+    "n04.mp3",
+    0.0,
+    1.929,
+    3,
+    "narrator",
+    "You start waiting for the tick."
+   ],
+   [
+    11.779,
+    "n04.mp3",
+    1.929,
+    3.769,
+    5,
+    "narrator",
+    "A ninety-four minute film."
+   ],
+   [
+    13.969,
+    "n04.mp3",
+    3.769,
+    5.311,
+    5,
+    "narrator",
+    "Ninety-four ticks."
+   ],
+   [
+    15.861,
+    "n04.mp3",
+    5.311,
+    7.636,
+    5,
+    "narrator",
+    "You did not see one scene."
+   ],
+   [
+    18.536,
+    "n04.mp3",
+    7.636,
+    9.227,
+    6,
+    "narrator",
+    "Then come the tests."
+   ],
+   [
+    20.477,
+    "n04.mp3",
+    9.227,
+    12.101,
+    8,
+    "narrator",
+    "You leave your phone unlocked, to see if she looks."
+   ],
+   [
+    23.701,
+    "n04.mp3",
+    12.101,
+    12.914,
+    8,
+    "narrator",
+    "She does not."
+   ],
+   [
+    24.864,
+    "n04.mp3",
+    12.914,
+    14.451,
+    8,
+    "narrator",
+    "You check her anyway."
+   ],
+   [
+    27.751,
+    "kirito_01.mp3",
+    0.0,
+    2.48,
+    10,
+    "kirito",
+    "A girl from art class asked me out today."
+   ],
+   [
+    30.581,
+    "mira_01.mp3",
+    0.0,
+    0.816,
+    11,
+    "mira",
+    "Okay."
+   ],
+   [
+    31.747,
+    "mira_01.mp3",
+    0.816,
+    2.48,
+    11,
+    "mira",
+    "And what did you say?"
+   ],
+   [
+    33.761,
+    "n04.mp3",
+    14.451,
+    16.467,
+    13,
+    "narrator",
+    "There is no girl from art class."
+   ],
+   [
+    36.127,
+    "n04.mp3",
+    16.467,
+    18.872,
+    13,
+    "narrator",
+    "There is only you, reading the air."
+   ],
+   [
+    38.882,
+    "n04.mp3",
+    18.872,
+    20.022,
+    15,
+    "narrator",
+    "Ninety-seven."
+   ],
+   [
+    40.382,
+    "n04.mp3",
+    20.022,
+    21.949,
+    16,
+    "narrator",
+    "She saw where your eyes went."
+   ],
+   [
+    42.659,
+    "n04.mp3",
+    21.949,
+    24.522,
+    18,
+    "narrator",
+    "At eleven at night, you tell her you feel sick."
+   ],
+   [
+    45.582,
+    "n04.mp3",
+    24.522,
+    26.842,
+    18,
+    "narrator",
+    "She runs four blocks in slippers."
+   ],
+   [
+    48.252,
+    "n04.mp3",
+    26.842,
+    27.825,
+    19,
+    "narrator",
+    "A hundred."
+   ],
+   [
+    49.585,
+    "n04.mp3",
+    27.825,
+    29.067,
+    19,
+    "narrator",
+    "You were not sick."
+   ],
+   [
+    51.177,
+    "n04.mp3",
+    29.067,
+    30.547,
+    20,
+    "narrator",
+    "You do not feel relief."
+   ],
+   [
+    53.007,
+    "n04.mp3",
+    30.547,
+    32.48,
+    20,
+    "narrator",
+    "You feel the next test coming."
+   ]
+  ],
+  "beats": [
+   [
+    0.3,
+    2.229,
+    3,
+    "NARRATOR",
+    "NARRATOR: You start waiting for the tick."
+   ],
+   [
+    2.579,
+    11.579,
+    4,
+    "SILENT SCENE",
+    "SILENT SCENE (9 s): a dark cinema. Mira watches the film, eating popcorn, lit by the screen. Kirito does not watch the film. Insert of his phone in his lap: 0:5"
+   ],
+   [
+    11.779,
+    18.186,
+    5,
+    "NARRATOR",
+    "NARRATOR: A ninety-four minute film. Ninety-four ticks. You did not see one scene."
+   ],
+   [
+    18.536,
+    20.127,
+    6,
+    "NARRATOR",
+    "NARRATOR: Then come the tests."
+   ],
+   [
+    20.477,
+    20.487,
+    7,
+    "ACTION",
+    "ACTION (3 s): a cafe. Kirito leaves his phone face up and unlocked on the table and goes to the restroom. Through the gap of the door, he watches her. She scrol"
+   ],
+   [
+    20.477,
+    26.401,
+    8,
+    "NARRATOR",
+    "NARRATOR: You leave your phone unlocked, to see if she looks. She does not. You check her anyway."
+   ],
+   [
+    26.751,
+    27.751,
+    9,
+    "ACTION",
+    "ACTION (2 s): back at the table. Kirito says it casually, eyes over her head. SFX: a cup set down."
+   ],
+   [
+    27.751,
+    30.231,
+    10,
+    "DIALOGUE",
+    "DIALOGUE (Kirito): A girl from art class asked me out today."
+   ],
+   [
+    30.581,
+    33.411,
+    11,
+    "DIALOGUE",
+    "DIALOGUE (Mira): Okay. And what did you say?"
+   ],
+   [
+    33.761,
+    33.771,
+    12,
+    "ACTION",
+    "ACTION (2 s): his eyes stay on the number: 100. Mira follows his gaze upward, to the empty air over her own head. SFX: tick."
+   ],
+   [
+    33.761,
+    38.532,
+    13,
+    "NARRATOR",
+    "NARRATOR: There is no girl from art class. There is only you, reading the air."
+   ],
+   [
+    38.882,
+    38.892,
+    14,
+    "ACTION",
+    "ACTION (2 s): close-up of Mira. The smile leaves her face slowly. Over her head: 100, then 97. SFX: tick, lower."
+   ],
+   [
+    38.882,
+    40.032,
+    15,
+    "NARRATOR",
+    "NARRATOR: Ninety-seven."
+   ],
+   [
+    40.382,
+    42.309,
+    16,
+    "NARRATOR",
+    "NARRATOR: She saw where your eyes went."
+   ],
+   [
+    42.659,
+    42.669,
+    17,
+    "ACTION",
+    "ACTION (3 s): eleven at night. Kirito texts: \"head hurts. can you come?\" Then he watches from his dark window as Mira runs up the street in slippers, coat over "
+   ],
+   [
+    42.659,
+    47.902,
+    18,
+    "NARRATOR",
+    "NARRATOR: At eleven at night, you tell her you feel sick. She runs four blocks in slippers."
+   ],
+   [
+    48.252,
+    50.827,
+    19,
+    "NARRATOR",
+    "NARRATOR: A hundred. You were not sick."
+   ],
+   [
+    51.177,
+    54.94,
+    20,
+    "NARRATOR",
+    "NARRATOR: You do not feel relief. You feel the next test coming."
+   ]
+  ]
+ },
+ "5": {
+  "dur": 64.87,
+  "segs": [
+   [
+    0.3,
+    "n05.mp3",
+    0.0,
+    2.483,
+    3,
+    "narrator",
+    "Here is what the billboards never say."
+   ],
+   [
+    3.133,
+    "n05.mp3",
+    2.483,
+    4.576,
+    4,
+    "narrator",
+    "The meter does not know why."
+   ],
+   [
+    5.576,
+    "n05.mp3",
+    4.576,
+    6.436,
+    4,
+    "narrator",
+    "It only knows the answer."
+   ],
+   [
+    7.786,
+    "n05.mp3",
+    6.436,
+    8.699,
+    5,
+    "narrator",
+    "Would she choose you, this second?"
+   ],
+   [
+    10.399,
+    "n05.mp3",
+    8.699,
+    9.919,
+    5,
+    "narrator",
+    "Over herself?"
+   ],
+   [
+    11.969,
+    "n05.mp3",
+    9.919,
+    12.546,
+    7,
+    "narrator",
+    "She starts practising her face in the mirror."
+   ],
+   [
+    14.946,
+    "n05.mp3",
+    12.546,
+    13.389,
+    7,
+    "narrator",
+    "Calm."
+   ],
+   [
+    16.139,
+    "n05.mp3",
+    13.389,
+    14.259,
+    7,
+    "narrator",
+    "Neutral."
+   ],
+   [
+    17.359,
+    "n05.mp3",
+    14.259,
+    15.147,
+    7,
+    "narrator",
+    "Pleasant."
+   ],
+   [
+    18.597,
+    "n05.mp3",
+    15.147,
+    17.389,
+    8,
+    "narrator",
+    "The meter does not care about faces."
+   ],
+   [
+    21.189,
+    "n05.mp3",
+    17.389,
+    18.774,
+    8,
+    "narrator",
+    "It goes down anyway."
+   ],
+   [
+    24.424,
+    "n05.mp3",
+    18.774,
+    21.265,
+    11,
+    "narrator",
+    "Eleven messages in nine minutes."
+   ],
+   [
+    27.265,
+    "n05.mp3",
+    21.265,
+    22.632,
+    11,
+    "narrator",
+    "She is in her room."
+   ],
+   [
+    28.982,
+    "n05.mp3",
+    22.632,
+    24.585,
+    11,
+    "narrator",
+    "She is always in her room."
+   ],
+   [
+    31.285,
+    "n05.mp3",
+    24.585,
+    25.745,
+    13,
+    "narrator",
+    "Ninety-three."
+   ],
+   [
+    32.795,
+    "n05.mp3",
+    25.745,
+    27.909,
+    14,
+    "narrator",
+    "She is tired of being watched."
+   ],
+   [
+    35.309,
+    "n05.mp3",
+    27.909,
+    30.002,
+    14,
+    "narrator",
+    "The meter writes it down as a number."
+   ],
+   [
+    37.752,
+    "n05.mp3",
+    30.002,
+    31.905,
+    15,
+    "narrator",
+    "You read the number as a name."
+   ],
+   [
+    40.005,
+    "n05.mp3",
+    31.905,
+    33.174,
+    15,
+    "narrator",
+    "Somebody else."
+   ],
+   [
+    41.624,
+    "n05.mp3",
+    33.174,
+    34.479,
+    17,
+    "narrator",
+    "You start a list."
+   ],
+   [
+    43.279,
+    "n05.mp3",
+    34.479,
+    36.451,
+    18,
+    "narrator",
+    "Item one, Thursdays."
+   ],
+   [
+    45.601,
+    "n05.mp3",
+    36.451,
+    39.094,
+    18,
+    "narrator",
+    "Item two, her phone face down."
+   ],
+   [
+    48.594,
+    "n05.mp3",
+    39.094,
+    42.579,
+    18,
+    "narrator",
+    "Item three, she laughed at Dax's joke in the corridor."
+   ],
+   [
+    52.429,
+    "n05.mp3",
+    42.579,
+    43.985,
+    19,
+    "narrator",
+    "Was it a real laugh?"
+   ],
+   [
+    54.185,
+    "n05.mp3",
+    43.985,
+    45.497,
+    19,
+    "narrator",
+    "The meter does not say."
+   ],
+   [
+    56.047,
+    "n05.mp3",
+    45.497,
+    48.019,
+    21,
+    "narrator",
+    "Your own number for this channel is loading, by the way."
+   ],
+   [
+    58.919,
+    "n05.mp3",
+    48.019,
+    49.362,
+    21,
+    "narrator",
+    "Subscribe if you like."
+   ],
+   [
+    60.612,
+    "n05.mp3",
+    49.362,
+    51.1,
+    21,
+    "narrator",
+    "It changes nothing up there."
+   ],
+   [
+    62.7,
+    "n05.mp3",
+    51.1,
+    52.32,
+    22,
+    "narrator",
+    "You checked anyway."
+   ]
+  ],
+  "beats": [
+   [
+    0.3,
+    2.783,
+    3,
+    "NARRATOR",
+    "NARRATOR: Here is what the billboards never say."
+   ],
+   [
+    3.133,
+    7.436,
+    4,
+    "NARRATOR",
+    "NARRATOR: The meter does not know why. It only knows the answer."
+   ],
+   [
+    7.786,
+    11.619,
+    5,
+    "NARRATOR",
+    "NARRATOR: Would she choose you, this second? Over herself?"
+   ],
+   [
+    11.969,
+    11.979,
+    6,
+    "ACTION",
+    "ACTION (3 s): Mira alone in a bathroom mirror, practising a face: calm, neutral, pleasant. She tries it three times. SFX: a dripping tap."
+   ],
+   [
+    11.969,
+    18.247,
+    7,
+    "NARRATOR",
+    "NARRATOR: She starts practising her face in the mirror. Calm. Neutral. Pleasant."
+   ],
+   [
+    18.597,
+    22.574,
+    8,
+    "NARRATOR",
+    "NARRATOR: The meter does not care about faces. It goes down anyway."
+   ],
+   [
+    22.924,
+    24.424,
+    9,
+    "ACTION",
+    "ACTION (3 s): night, Mira's bedroom. Her phone lights up on the desk, again and again. Kirito: \"you ok?\", \"where are you?\", \"send a pic\". She lies on her bed an"
+   ],
+   [
+    24.424,
+    24.424,
+    10,
+    "CARD",
+    "CARD: \"11 MESSAGES \u00b7 9 MINUTES\""
+   ],
+   [
+    24.424,
+    30.935,
+    11,
+    "NARRATOR",
+    "NARRATOR: Eleven messages in nine minutes. She is in her room. She is always in her room."
+   ],
+   [
+    31.285,
+    31.295,
+    12,
+    "ACTION",
+    "ACTION (2 s): the next morning at the school gate. Kirito looks over her head before he says hello: 93. SFX: tick."
+   ],
+   [
+    31.285,
+    32.445,
+    13,
+    "NARRATOR",
+    "NARRATOR: Ninety-three."
+   ],
+   [
+    32.795,
+    37.402,
+    14,
+    "NARRATOR",
+    "NARRATOR: She is tired of being watched. The meter writes it down as a number."
+   ],
+   [
+    37.752,
+    41.274,
+    15,
+    "NARRATOR",
+    "NARRATOR: You read the number as a name. Somebody else."
+   ],
+   [
+    41.624,
+    41.634,
+    16,
+    "ACTION",
+    "ACTION (2 s): Kirito's thumb opens a notes app. A new list: \"Thursday? Phone face down? Who is texting?\" SFX: typing."
+   ],
+   [
+    41.624,
+    42.929,
+    17,
+    "NARRATOR",
+    "NARRATOR: You start a list."
+   ],
+   [
+    43.279,
+    52.079,
+    18,
+    "NARRATOR",
+    "NARRATOR: Item one, Thursdays. Item two, her phone face down. Item three, she laughed at Dax's joke in the corridor."
+   ],
+   [
+    52.429,
+    55.697,
+    19,
+    "NARRATOR",
+    "NARRATOR: Was it a real laugh? The meter does not say."
+   ],
+   [
+    56.047,
+    56.047,
+    20,
+    "CARD",
+    "CARD: \"YOUR LOYALTY TO THIS CHANNEL: LOADING...\""
+   ],
+   [
+    56.047,
+    62.35,
+    21,
+    "NARRATOR",
+    "NARRATOR: Your own number for this channel is loading, by the way. Subscribe if you like. It changes nothing up there."
+   ],
+   [
+    62.7,
+    63.92,
+    22,
+    "NARRATOR",
+    "NARRATOR: You checked anyway."
+   ]
+  ]
+ },
+ "6": {
+  "dur": 70.7,
+  "segs": [
+   [
+    1.8,
+    "mira_02.mp3",
+    0.0,
+    1.663,
+    4,
+    "mira",
+    "I'm at my aunt's tonight."
+   ],
+   [
+    3.813,
+    "mira_02.mp3",
+    1.663,
+    2.619,
+    4,
+    "mira",
+    "Again."
+   ],
+   [
+    5.119,
+    "mira_02.mp3",
+    2.619,
+    3.52,
+    4,
+    "mira",
+    "Sorry."
+   ],
+   [
+    6.37,
+    "n06.mp3",
+    0.0,
+    0.821,
+    6,
+    "narrator",
+    "Eighty-two."
+   ],
+   [
+    7.541,
+    "n06.mp3",
+    0.821,
+    3.093,
+    6,
+    "narrator",
+    "Exactly when she says aunt."
+   ],
+   [
+    10.163,
+    "n06.mp3",
+    3.093,
+    6.419,
+    7,
+    "narrator",
+    "Every Thursday, from six to nine, she is at her aunt's."
+   ],
+   [
+    13.839,
+    "n06.mp3",
+    6.419,
+    9.932,
+    7,
+    "narrator",
+    "And every Thursday, from six to nine, she is eighty-two."
+   ],
+   [
+    17.702,
+    "n06.mp3",
+    9.932,
+    11.699,
+    8,
+    "narrator",
+    "Her aunt lives on Birch Street."
+   ],
+   [
+    19.819,
+    "n06.mp3",
+    11.699,
+    13.139,
+    8,
+    "narrator",
+    "Twelve minutes from your house."
+   ],
+   [
+    21.609,
+    "n06.mp3",
+    13.139,
+    15.095,
+    8,
+    "narrator",
+    "You know, because you checked that too."
+   ],
+   [
+    36.115,
+    "n06.mp3",
+    15.095,
+    16.602,
+    10,
+    "narrator",
+    "Not her aunt's."
+   ],
+   [
+    37.972,
+    "n06.mp3",
+    16.602,
+    18.117,
+    10,
+    "narrator",
+    "Dax's back room."
+   ],
+   [
+    39.837,
+    "n06.mp3",
+    18.117,
+    19.262,
+    10,
+    "narrator",
+    "Three hours."
+   ],
+   [
+    41.332,
+    "n06.mp3",
+    19.262,
+    20.562,
+    11,
+    "narrator",
+    "You do not knock."
+   ],
+   [
+    42.982,
+    "n06.mp3",
+    20.562,
+    22.929,
+    11,
+    "narrator",
+    "You stand in the rain and count the ticks."
+   ],
+   [
+    45.699,
+    "n06.mp3",
+    22.929,
+    24.6,
+    11,
+    "narrator",
+    "A hundred and eighty of them."
+   ],
+   [
+    47.72,
+    "n06.mp3",
+    24.6,
+    28.3,
+    12,
+    "narrator",
+    "At nine, she walks out alone and wipes her eyes with her sleeve."
+   ],
+   [
+    51.77,
+    "n06.mp3",
+    28.3,
+    30.052,
+    12,
+    "narrator",
+    "You decide it means guilt."
+   ],
+   [
+    56.072,
+    "n06.mp3",
+    30.052,
+    31.717,
+    15,
+    "narrator",
+    "You type who is he."
+   ],
+   [
+    58.087,
+    "n06.mp3",
+    31.717,
+    32.662,
+    15,
+    "narrator",
+    "You delete it."
+   ],
+   [
+    59.382,
+    "n06.mp3",
+    32.662,
+    34.339,
+    15,
+    "narrator",
+    "You type I saw you."
+   ],
+   [
+    61.409,
+    "n06.mp3",
+    34.339,
+    35.274,
+    15,
+    "narrator",
+    "You delete it."
+   ],
+   [
+    62.694,
+    "n06.mp3",
+    35.274,
+    36.775,
+    16,
+    "narrator",
+    "You send goodnight."
+   ],
+   [
+    64.545,
+    "n06.mp3",
+    36.775,
+    39.052,
+    16,
+    "narrator",
+    "Your number for her drops two points."
+   ],
+   [
+    67.172,
+    "n06.mp3",
+    39.052,
+    40.009,
+    16,
+    "narrator",
+    "She sees it."
+   ],
+   [
+    68.479,
+    "n06.mp3",
+    40.009,
+    41.28,
+    16,
+    "narrator",
+    "She does not ask."
+   ]
+  ],
+  "beats": [
+   [
+    0.3,
+    1.8,
+    3,
+    "ACTION",
+    "ACTION (3 s): Thursday, the school gate, grey sky. Mira pulls her scarf tight. SFX: wind, a bus passing."
+   ],
+   [
+    1.8,
+    6.02,
+    4,
+    "DIALOGUE",
+    "DIALOGUE (Mira): I'm at my aunt's tonight. Again. Sorry."
+   ],
+   [
+    6.37,
+    6.38,
+    5,
+    "ACTION",
+    "ACTION (2 s): close-up over her head. The number drops the second the word leaves her mouth: 93, then 82. Orange. SFX: a sharp tick."
+   ],
+   [
+    6.37,
+    9.813,
+    6,
+    "NARRATOR",
+    "NARRATOR: Eighty-two. Exactly when she says aunt."
+   ],
+   [
+    10.163,
+    17.352,
+    7,
+    "NARRATOR",
+    "NARRATOR: Every Thursday, from six to nine, she is at her aunt's. And every Thursday, from six to nine, she is eighty-tw"
+   ],
+   [
+    17.702,
+    23.565,
+    8,
+    "NARRATOR",
+    "NARRATOR: Her aunt lives on Birch Street. Twelve minutes from your house. You know, because you checked that too."
+   ],
+   [
+    23.915,
+    35.915,
+    9,
+    "SILENT SCENE",
+    "SILENT SCENE (12 s): night and rain. Kirito, hood up, follows her at a distance. She walks past her aunt's street without turning. She turns onto Fourth Street."
+   ],
+   [
+    36.115,
+    40.982,
+    10,
+    "NARRATOR",
+    "NARRATOR: Not her aunt's. Dax's back room. Three hours."
+   ],
+   [
+    41.332,
+    47.37,
+    11,
+    "NARRATOR",
+    "NARRATOR: You do not knock. You stand in the rain and count the ticks. A hundred and eighty of them."
+   ],
+   [
+    47.72,
+    53.522,
+    12,
+    "NARRATOR",
+    "NARRATOR: At nine, she walks out alone and wipes her eyes with her sleeve. You decide it means guilt."
+   ],
+   [
+    53.872,
+    55.872,
+    13,
+    "HOLD",
+    "HOLD (2 s): Kirito alone under a streetlight, rain on the hood, the image going cold and purple."
+   ],
+   [
+    56.072,
+    56.082,
+    14,
+    "ACTION",
+    "ACTION (3 s): later, his bed, the phone light on his face. He types \"Who is he.\" Deletes it. Types \"I saw you.\" Deletes it. Types \"goodnight\". Sends. SFX: keybo"
+   ],
+   [
+    56.072,
+    62.344,
+    15,
+    "NARRATOR",
+    "NARRATOR: You type who is he. You delete it. You type I saw you. You delete it."
+   ],
+   [
+    62.694,
+    69.75,
+    16,
+    "NARRATOR",
+    "NARRATOR: You send goodnight. Your number for her drops two points. She sees it. She does not ask."
+   ]
+  ]
+ },
+ "7": {
+  "dur": 68.62,
+  "segs": [
+   [
+    1.8,
+    "kirito_02.mp3",
+    0.0,
+    1.039,
+    4,
+    "kirito",
+    "Eighty-two."
+   ],
+   [
+    3.189,
+    "kirito_02.mp3",
+    1.039,
+    2.437,
+    4,
+    "kirito",
+    "Every Thursday."
+   ],
+   [
+    4.937,
+    "kirito_02.mp3",
+    2.437,
+    3.989,
+    4,
+    "kirito",
+    "Dax's back room."
+   ],
+   [
+    6.839,
+    "kirito_02.mp3",
+    3.989,
+    5.2,
+    4,
+    "kirito",
+    "What else is it?"
+   ],
+   [
+    9.4,
+    "bram_02.mp3",
+    0.0,
+    2.192,
+    6,
+    "bram",
+    "You know my number with every girl here?"
+   ],
+   [
+    11.942,
+    "bram_02.mp3",
+    2.192,
+    3.2,
+    6,
+    "bram",
+    "Zero."
+   ],
+   [
+    13.3,
+    "bram_03.mp3",
+    0.0,
+    1.68,
+    7,
+    "bram",
+    "I'm happy with my zeros."
+   ],
+   [
+    15.33,
+    "bram_04.mp3",
+    0.0,
+    3.12,
+    8,
+    "bram",
+    "When a girl laughs at my joke, I know it's real."
+   ],
+   [
+    18.8,
+    "bram_05.mp3",
+    0.0,
+    2.88,
+    9,
+    "bram",
+    "You've lived with a calculator for three months."
+   ],
+   [
+    22.03,
+    "bram_06.mp3",
+    0.0,
+    2.0,
+    10,
+    "bram",
+    "When did you last look at her face?"
+   ],
+   [
+    24.38,
+    "kirito_03.mp3",
+    0.0,
+    1.291,
+    11,
+    "kirito",
+    "Easy for you."
+   ],
+   [
+    26.021,
+    "kirito_03.mp3",
+    1.291,
+    3.44,
+    11,
+    "kirito",
+    "Nobody's ever been a hundred for you."
+   ],
+   [
+    28.52,
+    "bram_07.mp3",
+    0.0,
+    2.72,
+    12,
+    "bram",
+    "Nobody's ever been sixty-four for me either."
+   ],
+   [
+    33.79,
+    "n07.mp3",
+    0.0,
+    2.031,
+    14,
+    "narrator",
+    "You try to remember her face."
+   ],
+   [
+    36.171,
+    "n07.mp3",
+    2.031,
+    3.461,
+    14,
+    "narrator",
+    "You remember a number."
+   ],
+   [
+    37.951,
+    "n07.mp3",
+    3.461,
+    8.759,
+    15,
+    "narrator",
+    "In one experiment from nineteen eighty-nine, two strangers held eye contact for two minutes."
+   ],
+   [
+    43.599,
+    "n07.mp3",
+    8.759,
+    11.614,
+    15,
+    "narrator",
+    "Some of them said they felt more love afterwards."
+   ],
+   [
+    46.804,
+    "n07.mp3",
+    11.614,
+    15.138,
+    17,
+    "narrator",
+    "In three months, you have not given her two minutes."
+   ],
+   [
+    60.878,
+    "n07.mp3",
+    15.138,
+    16.119,
+    19,
+    "narrator",
+    "Four."
+   ],
+   [
+    62.209,
+    "n07.mp3",
+    16.119,
+    18.549,
+    19,
+    "narrator",
+    "For the first time in two years."
+   ],
+   [
+    64.989,
+    "n07.mp3",
+    18.549,
+    19.752,
+    20,
+    "narrator",
+    "You did not call it."
+   ],
+   [
+    66.542,
+    "n07.mp3",
+    19.752,
+    20.88,
+    20,
+    "narrator",
+    "You did not check."
+   ]
+  ],
+  "beats": [
+   [
+    0.3,
+    1.8,
+    3,
+    "ACTION",
+    "ACTION (3 s): the school roof at lunch, wind. Kirito holds out his phone to Bram: a photo of a wet window, two shapes behind it. SFX: wind, a seagull far off."
+   ],
+   [
+    1.8,
+    8.05,
+    4,
+    "DIALOGUE",
+    "DIALOGUE (Kirito): Eighty-two. Every Thursday. Dax's back room. What else is it?"
+   ],
+   [
+    8.4,
+    9.4,
+    5,
+    "ACTION",
+    "ACTION (2 s): Bram chews, looks at the photo, then at three girls passing on the stairs. 0, 0, 0. SFX: three ticks."
+   ],
+   [
+    9.4,
+    12.95,
+    6,
+    "DIALOGUE",
+    "DIALOGUE (Bram): You know my number with every girl here? Zero."
+   ],
+   [
+    13.3,
+    14.98,
+    7,
+    "DIALOGUE",
+    "DIALOGUE (Bram): I'm happy with my zeros."
+   ],
+   [
+    15.33,
+    18.45,
+    8,
+    "DIALOGUE",
+    "DIALOGUE (Bram): When a girl laughs at my joke, I know it's real."
+   ],
+   [
+    18.8,
+    21.68,
+    9,
+    "DIALOGUE",
+    "DIALOGUE (Bram): You've lived with a calculator for three months."
+   ],
+   [
+    22.03,
+    24.03,
+    10,
+    "DIALOGUE",
+    "DIALOGUE (Bram): When did you last look at her face?"
+   ],
+   [
+    24.38,
+    28.17,
+    11,
+    "DIALOGUE",
+    "DIALOGUE (Kirito): Easy for you. Nobody's ever been a hundred for you."
+   ],
+   [
+    28.52,
+    31.24,
+    12,
+    "DIALOGUE",
+    "DIALOGUE (Bram): Nobody's ever been sixty-four for me either."
+   ],
+   [
+    31.59,
+    33.59,
+    13,
+    "HOLD",
+    "HOLD (2 s): Kirito, silent, the phone slowly lowering. SFX: wind."
+   ],
+   [
+    33.79,
+    37.601,
+    14,
+    "NARRATOR",
+    "NARRATOR: You try to remember her face. You remember a number."
+   ],
+   [
+    37.951,
+    46.454,
+    15,
+    "NARRATOR",
+    "NARRATOR: In one experiment from nineteen eighty-nine, two strangers held eye contact for two minutes. Some of them said"
+   ],
+   [
+    46.804,
+    50.328,
+    17,
+    "NARRATOR",
+    "NARRATOR: In three months, you have not given her two minutes."
+   ],
+   [
+    50.678,
+    60.678,
+    18,
+    "SILENT SCENE",
+    "SILENT SCENE (10 s): Kirito's room, night. He sits on the floor by the windowsill. He does not call the cat. He does not reach for it. He puts his phone face do"
+   ],
+   [
+    60.878,
+    64.639,
+    19,
+    "NARRATOR",
+    "NARRATOR: Four. For the first time in two years."
+   ],
+   [
+    64.989,
+    67.67,
+    20,
+    "NARRATOR",
+    "NARRATOR: You did not call it. You did not check."
+   ]
+  ]
+ },
+ "8": {
+  "dur": 50.11,
+  "segs": [
+   [
+    0.3,
+    "n08.mp3",
+    0.0,
+    1.264,
+    4,
+    "narrator",
+    "You stop answering."
+   ],
+   [
+    1.914,
+    "n08.mp3",
+    1.264,
+    3.249,
+    4,
+    "narrator",
+    "You call it giving her space."
+   ],
+   [
+    4.249,
+    "n08.mp3",
+    3.249,
+    5.412,
+    5,
+    "narrator",
+    "Really, it is one more test."
+   ],
+   [
+    6.762,
+    "n08.mp3",
+    5.412,
+    8.077,
+    5,
+    "narrator",
+    "You want to see what her number does without you."
+   ],
+   [
+    10.777,
+    "mom_01.mp3",
+    0.0,
+    1.68,
+    7,
+    "mom",
+    "Is Mira okay?"
+   ],
+   [
+    12.807,
+    "kirito_04.mp3",
+    0.0,
+    2.16,
+    8,
+    "kirito",
+    "She was seventy-nine at lunch."
+   ],
+   [
+    15.317,
+    "mom_02.mp3",
+    0.0,
+    2.035,
+    9,
+    "mom",
+    "I asked if she's okay."
+   ],
+   [
+    17.702,
+    "n08.mp3",
+    8.077,
+    9.779,
+    11,
+    "narrator",
+    "Everyone can see your number."
+   ],
+   [
+    19.754,
+    "n08.mp3",
+    9.779,
+    10.814,
+    11,
+    "narrator",
+    "So can she."
+   ],
+   [
+    21.139,
+    "n08.mp3",
+    10.814,
+    13.24,
+    11,
+    "narrator",
+    "For her, you are seventy-one."
+   ],
+   [
+    23.915,
+    "n08.mp3",
+    13.24,
+    15.05,
+    12,
+    "narrator",
+    "One point from the red zone."
+   ],
+   [
+    26.075,
+    "n08.mp3",
+    15.05,
+    17.245,
+    14,
+    "narrator",
+    "Somebody posts a photo of her number."
+   ],
+   [
+    28.62,
+    "n08.mp3",
+    17.245,
+    19.447,
+    14,
+    "narrator",
+    "Four hundred likes by the end of lunch."
+   ],
+   [
+    31.172,
+    "n08.mp3",
+    19.447,
+    20.367,
+    16,
+    "narrator",
+    "A notice."
+   ],
+   [
+    32.442,
+    "n08.mp3",
+    20.367,
+    21.289,
+    16,
+    "narrator",
+    "A leaflet."
+   ],
+   [
+    33.714,
+    "n08.mp3",
+    21.289,
+    22.152,
+    16,
+    "narrator",
+    "A look."
+   ],
+   [
+    34.927,
+    "n08.mp3",
+    22.152,
+    25.594,
+    18,
+    "narrator",
+    "On Friday, every couple in school goes up on the big screen."
+   ],
+   [
+    38.719,
+    "n08.mp3",
+    25.594,
+    26.992,
+    18,
+    "narrator",
+    "Numbers included."
+   ],
+   [
+    41.467,
+    "mira_03.mp3",
+    0.0,
+    0.871,
+    20,
+    "mira",
+    "Friday."
+   ],
+   [
+    42.688,
+    "mira_03.mp3",
+    0.871,
+    1.922,
+    20,
+    "mira",
+    "Please come."
+   ],
+   [
+    44.089,
+    "mira_03.mp3",
+    1.922,
+    3.44,
+    20,
+    "mira",
+    "I have something for you."
+   ],
+   [
+    45.957,
+    "n08.mp3",
+    26.992,
+    28.142,
+    21,
+    "narrator",
+    "Something for you."
+   ],
+   [
+    47.457,
+    "n08.mp3",
+    28.142,
+    29.84,
+    21,
+    "narrator",
+    "You hear it as goodbye."
+   ]
+  ],
+  "beats": [
+   [
+    0.3,
+    0.31,
+    3,
+    "ACTION",
+    "ACTION (3 s): a week of cuts. Kirito's phone, Mira's messages left on \"read\". Mira alone at a cafeteria table. Two girls whisper and glance at the air over her "
+   ],
+   [
+    0.3,
+    3.899,
+    4,
+    "NARRATOR",
+    "NARRATOR: You stop answering. You call it giving her space."
+   ],
+   [
+    4.249,
+    9.427,
+    5,
+    "NARRATOR",
+    "NARRATOR: Really, it is one more test. You want to see what her number does without you."
+   ],
+   [
+    9.777,
+    10.777,
+    6,
+    "ACTION",
+    "ACTION (2 s): home, dinner. His mother passes the bread. His eyes drop to his phone, to the counter app. SFX: cutlery, a tick."
+   ],
+   [
+    10.777,
+    12.457,
+    7,
+    "DIALOGUE",
+    "DIALOGUE (Mom): Is Mira okay?"
+   ],
+   [
+    12.807,
+    14.967,
+    8,
+    "DIALOGUE",
+    "DIALOGUE (Kirito): She was seventy-nine at lunch."
+   ],
+   [
+    15.317,
+    17.352,
+    9,
+    "DIALOGUE",
+    "DIALOGUE (Mom): I asked if she's okay."
+   ],
+   [
+    17.702,
+    17.712,
+    10,
+    "ACTION",
+    "ACTION (2 s): reverse angle, from Mira's eyes. Over Kirito's head, for her: 71. SFX: tick."
+   ],
+   [
+    17.702,
+    23.565,
+    11,
+    "NARRATOR",
+    "NARRATOR: Everyone can see your number. So can she. For her, you are seventy-one."
+   ],
+   [
+    23.915,
+    25.725,
+    12,
+    "NARRATOR",
+    "NARRATOR: One point from the red zone."
+   ],
+   [
+    26.075,
+    26.085,
+    13,
+    "ACTION",
+    "ACTION (2 s): insert, a classmate's phone: a photo of Mira at lunch, a red circle drawn around the air over her head. \"79 lol\". Likes climbing: 212, 389, 404. S"
+   ],
+   [
+    26.075,
+    30.822,
+    14,
+    "NARRATOR",
+    "NARRATOR: Somebody posts a photo of her number. Four hundred likes by the end of lunch."
+   ],
+   [
+    31.172,
+    31.182,
+    15,
+    "ACTION",
+    "ACTION (3 s): Mira's kitchen table: a counsellor's notice about Kirito, \"PARTNER INDEX WARNING: 71\", a bank leaflet, and her mother's eyes over the top of a new"
+   ],
+   [
+    31.172,
+    34.577,
+    16,
+    "NARRATOR",
+    "NARRATOR: A notice. A leaflet. A look."
+   ],
+   [
+    34.927,
+    34.937,
+    17,
+    "ACTION",
+    "ACTION (3 s): a school poster on the gym door: WINTER FESTIVAL, FRIDAY, KISS CAM. Students stop and point at it, laughing. SFX: tape ripping, laughter."
+   ],
+   [
+    34.927,
+    40.117,
+    18,
+    "NARRATOR",
+    "NARRATOR: On Friday, every couple in school goes up on the big screen. Numbers included."
+   ],
+   [
+    40.467,
+    41.467,
+    19,
+    "ACTION",
+    "ACTION (2 s): Mira catches Kirito at the gate, out of breath. Her number: 79. SFX: tick."
+   ],
+   [
+    41.467,
+    45.607,
+    20,
+    "DIALOGUE",
+    "DIALOGUE (Mira): Friday. Please come. I have something for you."
+   ],
+   [
+    45.957,
+    49.155,
+    21,
+    "NARRATOR",
+    "NARRATOR: Something for you. You hear it as goodbye."
+   ]
+  ]
+ },
+ "9": {
+  "dur": 61.86,
+  "segs": [
+   [
+    0.3,
+    "n09.mp3",
+    0.0,
+    0.981,
+    4,
+    "narrator",
+    "Row nine."
+   ],
+   [
+    1.631,
+    "n09.mp3",
+    0.981,
+    2.381,
+    4,
+    "narrator",
+    "The pink heart."
+   ],
+   [
+    3.381,
+    "n09.mp3",
+    2.381,
+    3.631,
+    4,
+    "narrator",
+    "You came."
+   ],
+   [
+    4.981,
+    "n09.mp3",
+    3.631,
+    6.346,
+    4,
+    "narrator",
+    "For one minute, she is a hundred again."
+   ],
+   [
+    8.046,
+    "n09.mp3",
+    6.346,
+    8.644,
+    6,
+    "narrator",
+    "In her lap, her phone lights up."
+   ],
+   [
+    10.694,
+    "n09.mp3",
+    8.644,
+    10.649,
+    8,
+    "narrator",
+    "She is not choosing someone else."
+   ],
+   [
+    13.049,
+    "n09.mp3",
+    10.649,
+    12.976,
+    8,
+    "narrator",
+    "She is terrified you will see the phone."
+   ],
+   [
+    15.726,
+    "n09.mp3",
+    12.976,
+    17.57,
+    9,
+    "narrator",
+    "Three months of secrets, about to end on a screen the size of a house."
+   ],
+   [
+    22.17,
+    "crowd_02.mp3",
+    0.0,
+    0.916,
+    11,
+    "crowd",
+    "Red zone."
+   ],
+   [
+    23.436,
+    "crowd_02.mp3",
+    0.916,
+    2.101,
+    11,
+    "crowd",
+    "Red zone."
+   ],
+   [
+    24.971,
+    "crowd_02.mp3",
+    2.101,
+    3.2,
+    11,
+    "crowd",
+    "Red zone."
+   ],
+   [
+    26.42,
+    "n09.mp3",
+    17.57,
+    19.122,
+    12,
+    "narrator",
+    "The screen turns red."
+   ],
+   [
+    28.322,
+    "n09.mp3",
+    19.122,
+    20.675,
+    12,
+    "narrator",
+    "It does not ask why."
+   ],
+   [
+    34.225,
+    "kirito_05.mp3",
+    0.0,
+    2.08,
+    15,
+    "kirito",
+    "I don't care what's burning up there."
+   ],
+   [
+    46.855,
+    "n09.mp3",
+    20.675,
+    23.614,
+    17,
+    "narrator",
+    "Two thousand people watch the number turn white."
+   ],
+   [
+    50.144,
+    "n09.mp3",
+    23.614,
+    26.835,
+    18,
+    "narrator",
+    "The only person in the gym who does not look is you."
+   ],
+   [
+    53.715,
+    "n09.mp3",
+    26.835,
+    29.737,
+    19,
+    "narrator",
+    "By morning, the clip has nine million views."
+   ],
+   [
+    56.967,
+    "n09.mp3",
+    29.737,
+    33.68,
+    19,
+    "narrator",
+    "In the comments, nobody understands why the boy never turns around."
+   ]
+  ],
+  "beats": [
+   [
+    0.3,
+    0.31,
+    3,
+    "ACTION",
+    "ACTION (3 s): the gym again, two thousand students, the pink heart frame. The camera finds row nine. Mira grabs Kirito's hand, half laughing. Over her: 100. Ove"
+   ],
+   [
+    0.3,
+    7.696,
+    4,
+    "NARRATOR",
+    "NARRATOR: Row nine. The pink heart. You came. For one minute, she is a hundred again."
+   ],
+   [
+    8.046,
+    8.056,
+    5,
+    "ACTION",
+    "ACTION (2 s): insert, Mira's phone in her lap lights up. \"DAX: Buyer paid this morning. 4,800. Your grandma's watch is gone. Sorry.\" SFX: a buzz."
+   ],
+   [
+    8.046,
+    10.344,
+    6,
+    "NARRATOR",
+    "NARRATOR: In her lap, her phone lights up."
+   ],
+   [
+    10.694,
+    10.704,
+    7,
+    "ACTION",
+    "ACTION (2 s): Mira's face. She looks from the phone to Kirito, to the camera, to the screen. She turns the phone over, too fast. SFX: her breath catching."
+   ],
+   [
+    10.694,
+    15.376,
+    8,
+    "NARRATOR",
+    "NARRATOR: She is not choosing someone else. She is terrified you will see the phone."
+   ],
+   [
+    15.726,
+    20.32,
+    9,
+    "NARRATOR",
+    "NARRATOR: Three months of secrets, about to end on a screen the size of a house."
+   ],
+   [
+    20.67,
+    22.17,
+    10,
+    "ACTION",
+    "ACTION (3 s): the giant screen: 100, 91, 77, 64. Red. The booing rises. SFX: three ticks, alarm tone, booing."
+   ],
+   [
+    22.17,
+    26.07,
+    11,
+    "DIALOGUE",
+    "DIALOGUE (Crowd): Red zone. Red zone. Red zone."
+   ],
+   [
+    26.42,
+    29.875,
+    12,
+    "NARRATOR",
+    "NARRATOR: The screen turns red. It does not ask why."
+   ],
+   [
+    30.225,
+    31.225,
+    13,
+    "ACTION",
+    "ACTION (2 s): an announcer at the side holds out a microphone toward Kirito, grinning. Kirito does not take it. SFX: microphone feedback."
+   ],
+   [
+    31.225,
+    34.225,
+    14,
+    "ACTION",
+    "ACTION (6 s): Kirito looks up at the red sixty-four on the screen. Then he turns his back on it. He turns to Mira, leans close, so close that nobody else can he"
+   ],
+   [
+    34.225,
+    36.305,
+    15,
+    "DIALOGUE",
+    "DIALOGUE (Kirito, quietly, only to her): I don't care what's burning up there."
+   ],
+   [
+    36.655,
+    46.655,
+    16,
+    "SILENT SCENE",
+    "SILENT SCENE (10 s): behind him, on the giant screen, the number over her head climbs: 64, 80, 97, 100. White. The boos falter and die. Two thousand faces watch"
+   ],
+   [
+    46.855,
+    49.794,
+    17,
+    "NARRATOR",
+    "NARRATOR: Two thousand people watch the number turn white."
+   ],
+   [
+    50.144,
+    53.365,
+    18,
+    "NARRATOR",
+    "NARRATOR: The only person in the gym who does not look is you."
+   ],
+   [
+    53.715,
+    60.91,
+    19,
+    "NARRATOR",
+    "NARRATOR: By morning, the clip has nine million views. In the comments, nobody understands why the boy never turns aroun"
+   ]
+  ]
+ },
+ "10": {
+  "dur": 77.19,
+  "segs": [
+   [
+    1.8,
+    "n10.mp3",
+    0.0,
+    1.836,
+    5,
+    "narrator",
+    "Four thousand eight hundred."
+   ],
+   [
+    3.986,
+    "n10.mp3",
+    1.836,
+    2.677,
+    5,
+    "narrator",
+    "Paid."
+   ],
+   [
+    5.177,
+    "n10.mp3",
+    2.677,
+    7.721,
+    6,
+    "narrator",
+    "Every Thursday, from six to nine, she sorted price tags in the back of a pawn shop."
+   ],
+   [
+    10.571,
+    "n10.mp3",
+    7.721,
+    9.296,
+    6,
+    "narrator",
+    "Nine dollars an hour."
+   ],
+   [
+    12.496,
+    "n10.mp3",
+    9.296,
+    12.864,
+    7,
+    "narrator",
+    "This morning, Dax's uncle sold her grandmother's watch."
+   ],
+   [
+    16.414,
+    "n10.mp3",
+    12.864,
+    14.996,
+    7,
+    "narrator",
+    "By noon, she had paid your fee."
+   ],
+   [
+    18.896,
+    "n10.mp3",
+    14.996,
+    19.931,
+    8,
+    "narrator",
+    "Every Thursday she said aunt, and every Thursday the meter caught the lie."
+   ],
+   [
+    24.181,
+    "n10.mp3",
+    19.931,
+    21.077,
+    8,
+    "narrator",
+    "Eighty-two."
+   ],
+   [
+    25.677,
+    "n10.mp3",
+    21.077,
+    23.389,
+    9,
+    "narrator",
+    "It never said what the lie was for."
+   ],
+   [
+    28.339,
+    "mira_04.mp3",
+    0.0,
+    1.678,
+    10,
+    "mira",
+    "You'd never have let me."
+   ],
+   [
+    30.367,
+    "mira_04.mp3",
+    1.678,
+    3.28,
+    10,
+    "mira",
+    "So I lied."
+   ],
+   [
+    32.319,
+    "mira_05.mp3",
+    0.0,
+    3.36,
+    11,
+    "mira",
+    "And every time you looked up, I felt like a suspect."
+   ],
+   [
+    36.029,
+    "mira_06.mp3",
+    0.0,
+    1.056,
+    12,
+    "mira",
+    "So yes."
+   ],
+   [
+    37.435,
+    "mira_06.mp3",
+    1.056,
+    3.28,
+    12,
+    "mira",
+    "Some days I chose myself."
+   ],
+   [
+    40.009,
+    "n10.mp3",
+    23.389,
+    25.557,
+    13,
+    "narrator",
+    "Ninety-three was not another boy."
+   ],
+   [
+    42.527,
+    "n10.mp3",
+    25.557,
+    28.197,
+    13,
+    "narrator",
+    "Ninety-three was her, tired of you."
+   ],
+   [
+    45.517,
+    "kirito_06.mp3",
+    0.0,
+    1.44,
+    14,
+    "kirito",
+    "How many Thursdays?"
+   ],
+   [
+    47.307,
+    "mira_07.mp3",
+    0.0,
+    0.96,
+    15,
+    "mira",
+    "Fourteen."
+   ],
+   [
+    48.617,
+    "n10.mp3",
+    28.197,
+    29.829,
+    16,
+    "narrator",
+    "Fourteen Thursdays."
+   ],
+   [
+    50.599,
+    "n10.mp3",
+    29.829,
+    31.25,
+    16,
+    "narrator",
+    "Forty-two hours."
+   ],
+   [
+    52.37,
+    "n10.mp3",
+    31.25,
+    34.514,
+    16,
+    "narrator",
+    "Three hundred and seventy-eight dollars, and one watch."
+   ],
+   [
+    56.984,
+    "dax_01.mp3",
+    0.0,
+    1.724,
+    18,
+    "dax",
+    "She did the math herself."
+   ],
+   [
+    59.058,
+    "dax_01.mp3",
+    1.724,
+    3.36,
+    18,
+    "dax",
+    "I just knew a buyer."
+   ],
+   [
+    61.044,
+    "kirito_07.mp3",
+    0.0,
+    1.979,
+    19,
+    "kirito",
+    "I counted every minute."
+   ],
+   [
+    63.373,
+    "kirito_07.mp3",
+    1.979,
+    3.84,
+    19,
+    "kirito",
+    "I never once asked."
+   ],
+   [
+    65.584,
+    "n10.mp3",
+    34.514,
+    37.382,
+    21,
+    "narrator",
+    "You stood in the rain for a hundred and eighty ticks."
+   ],
+   [
+    68.802,
+    "n10.mp3",
+    37.382,
+    38.685,
+    21,
+    "narrator",
+    "You never knocked."
+   ],
+   [
+    70.455,
+    "n10.mp3",
+    38.685,
+    40.594,
+    22,
+    "narrator",
+    "The letter shakes in your hands."
+   ],
+   [
+    72.714,
+    "n10.mp3",
+    40.594,
+    41.92,
+    22,
+    "narrator",
+    "It is not the cold."
+   ]
+  ],
+  "beats": [
+   [
+    0.3,
+    1.8,
+    3,
+    "ACTION",
+    "ACTION (3 s): outside the gym, snow starting. Mira pulls an envelope from her coat and puts it in his hands. SFX: snow hush, muffled festival music behind a doo"
+   ],
+   [
+    1.8,
+    1.81,
+    4,
+    "ACTION",
+    "ACTION (2 s): insert, the letter: HALDEN ART ACADEMY. FEE: 4,800. PAID. SFX: paper unfolding."
+   ],
+   [
+    1.8,
+    4.827,
+    5,
+    "NARRATOR",
+    "NARRATOR: Four thousand eight hundred. Paid."
+   ],
+   [
+    5.177,
+    12.146,
+    6,
+    "NARRATOR",
+    "NARRATOR: Every Thursday, from six to nine, she sorted price tags in the back of a pawn shop. Nine dollars an hour."
+   ],
+   [
+    12.496,
+    18.546,
+    7,
+    "NARRATOR",
+    "NARRATOR: This morning, Dax's uncle sold her grandmother's watch. By noon, she had paid your fee."
+   ],
+   [
+    18.896,
+    25.327,
+    8,
+    "NARRATOR",
+    "NARRATOR: Every Thursday she said aunt, and every Thursday the meter caught the lie. Eighty-two."
+   ],
+   [
+    25.677,
+    27.989,
+    9,
+    "NARRATOR",
+    "NARRATOR: It never said what the lie was for."
+   ],
+   [
+    28.339,
+    31.969,
+    10,
+    "DIALOGUE",
+    "DIALOGUE (Mira): You'd never have let me. So I lied."
+   ],
+   [
+    32.319,
+    35.679,
+    11,
+    "DIALOGUE",
+    "DIALOGUE (Mira): And every time you looked up, I felt like a suspect."
+   ],
+   [
+    36.029,
+    39.659,
+    12,
+    "DIALOGUE",
+    "DIALOGUE (Mira): So yes. Some days I chose myself."
+   ],
+   [
+    40.009,
+    45.167,
+    13,
+    "NARRATOR",
+    "NARRATOR: Ninety-three was not another boy. Ninety-three was her, tired of you."
+   ],
+   [
+    45.517,
+    46.957,
+    14,
+    "DIALOGUE",
+    "DIALOGUE (Kirito): How many Thursdays?"
+   ],
+   [
+    47.307,
+    48.267,
+    15,
+    "DIALOGUE",
+    "DIALOGUE (Mira): Fourteen."
+   ],
+   [
+    48.617,
+    55.634,
+    16,
+    "NARRATOR",
+    "NARRATOR: Fourteen Thursdays. Forty-two hours. Three hundred and seventy-eight dollars, and one watch."
+   ],
+   [
+    55.984,
+    56.984,
+    17,
+    "ACTION",
+    "ACTION (2 s): Dax leans in the gym doorway, spins his keys, shrugs. SFX: keys jingling."
+   ],
+   [
+    56.984,
+    60.694,
+    18,
+    "DIALOGUE",
+    "DIALOGUE (Dax): She did the math herself. I just knew a buyer."
+   ],
+   [
+    61.044,
+    65.234,
+    19,
+    "DIALOGUE",
+    "DIALOGUE (Kirito): I counted every minute. I never once asked."
+   ],
+   [
+    65.584,
+    65.594,
+    20,
+    "ACTION",
+    "ACTION (3 s): Kirito, the letter in his hands, snow landing on it. He remembers: the rainy window, the hundred and eighty ticks. SFX: rain sound bleeding into s"
+   ],
+   [
+    65.584,
+    70.105,
+    21,
+    "NARRATOR",
+    "NARRATOR: You stood in the rain for a hundred and eighty ticks. You never knocked."
+   ],
+   [
+    70.455,
+    74.04,
+    22,
+    "NARRATOR",
+    "NARRATOR: The letter shakes in your hands. It is not the cold."
+   ],
+   [
+    74.39,
+    76.39,
+    23,
+    "HOLD",
+    "HOLD (2 s): the two of them under the gym light, snow falling between them. SFX: one tick."
+   ]
+  ]
+ },
+ "11": {
+  "dur": 51.7,
+  "segs": [
+   [
+    0.3,
+    "n11.mp3",
+    0.0,
+    0.644,
+    4,
+    "narrator",
+    "Monday."
+   ],
+   [
+    1.294,
+    "n11.mp3",
+    0.644,
+    2.252,
+    4,
+    "narrator",
+    "Nothing has changed."
+   ],
+   [
+    3.252,
+    "n11.mp3",
+    2.252,
+    4.802,
+    5,
+    "narrator",
+    "The numbers still hang over every head."
+   ],
+   [
+    6.152,
+    "n11.mp3",
+    4.802,
+    7.124,
+    5,
+    "narrator",
+    "The billboard still says seventy."
+   ],
+   [
+    8.824,
+    "n11.mp3",
+    7.124,
+    9.097,
+    5,
+    "narrator",
+    "A bank still says no."
+   ],
+   [
+    12.147,
+    "bram_08.mp3",
+    0.0,
+    0.859,
+    7,
+    "bram",
+    "Zero."
+   ],
+   [
+    13.356,
+    "bram_08.mp3",
+    0.859,
+    2.08,
+    7,
+    "bram",
+    "Real laugh, though."
+   ],
+   [
+    14.927,
+    "n11.mp3",
+    9.097,
+    11.187,
+    9,
+    "narrator",
+    "The cat is still four."
+   ],
+   [
+    17.367,
+    "n11.mp3",
+    11.187,
+    12.93,
+    10,
+    "narrator",
+    "You still hear the tick."
+   ],
+   [
+    19.46,
+    "n11.mp3",
+    12.93,
+    14.757,
+    10,
+    "narrator",
+    "Every sixty seconds."
+   ],
+   [
+    21.637,
+    "n11.mp3",
+    14.757,
+    18.874,
+    11,
+    "narrator",
+    "Somewhere in this town, someone is counting ticks outside a window."
+   ],
+   [
+    26.104,
+    "n11.mp3",
+    18.874,
+    22.267,
+    13,
+    "narrator",
+    "For the first time in three months, you look into her eyes."
+   ],
+   [
+    29.847,
+    "n11.mp3",
+    22.267,
+    23.712,
+    13,
+    "narrator",
+    "Not over her head."
+   ],
+   [
+    31.642,
+    "mira_08.mp3",
+    0.0,
+    1.28,
+    14,
+    "mira",
+    "What are you looking at?"
+   ],
+   [
+    33.272,
+    "n11.mp3",
+    23.712,
+    26.157,
+    16,
+    "narrator",
+    "You do not know what her number says right now."
+   ],
+   [
+    36.067,
+    "n11.mp3",
+    26.157,
+    27.417,
+    17,
+    "narrator",
+    "You do not look."
+   ],
+   [
+    37.677,
+    "n11.mp3",
+    27.417,
+    28.722,
+    18,
+    "narrator",
+    "She takes your hand."
+   ],
+   [
+    39.332,
+    "n11.mp3",
+    28.722,
+    30.949,
+    18,
+    "narrator",
+    "Somewhere above you, a tick."
+   ],
+   [
+    41.909,
+    "n11.mp3",
+    30.949,
+    32.297,
+    18,
+    "narrator",
+    "You do not count it."
+   ],
+   [
+    46.807,
+    "n11.mp3",
+    32.297,
+    36.24,
+    22,
+    "narrator",
+    "If this meter existed tomorrow... how long until you looked?"
+   ]
+  ],
+  "beats": [
+   [
+    0.3,
+    0.31,
+    3,
+    "ACTION",
+    "ACTION (3 s): Monday morning, the school gate. Nothing has changed. Numbers over every head. A billboard: STAY ABOVE 70. A couple argues at the crossing over a "
+   ],
+   [
+    0.3,
+    2.902,
+    4,
+    "NARRATOR",
+    "NARRATOR: Monday. Nothing has changed."
+   ],
+   [
+    3.252,
+    10.797,
+    5,
+    "NARRATOR",
+    "NARRATOR: The numbers still hang over every head. The billboard still says seventy. A bank still says no."
+   ],
+   [
+    11.147,
+    12.147,
+    6,
+    "ACTION",
+    "ACTION (2 s): Bram tells a joke to a girl on the steps. She laughs out loud. Over her: 0. Bram grins. SFX: a laugh, a tick."
+   ],
+   [
+    12.147,
+    14.577,
+    7,
+    "DIALOGUE",
+    "DIALOGUE (Bram): Zero. Real laugh, though."
+   ],
+   [
+    14.927,
+    14.937,
+    8,
+    "ACTION",
+    "ACTION (2 s): the kitchen window. The cat on the sill. Over it: 4. SFX: a purr, a tick."
+   ],
+   [
+    14.927,
+    17.017,
+    9,
+    "NARRATOR",
+    "NARRATOR: The cat is still four."
+   ],
+   [
+    17.367,
+    21.287,
+    10,
+    "NARRATOR",
+    "NARRATOR: You still hear the tick. Every sixty seconds."
+   ],
+   [
+    21.637,
+    25.754,
+    11,
+    "NARRATOR",
+    "NARRATOR: Somewhere in this town, someone is counting ticks outside a window."
+   ],
+   [
+    26.104,
+    26.114,
+    12,
+    "ACTION",
+    "ACTION (3 s): the gate. Mira turns to Kirito. He looks at her. Not over her head. Into her eyes. The camera frames just their faces: the number over her head is"
+   ],
+   [
+    26.104,
+    31.292,
+    13,
+    "NARRATOR",
+    "NARRATOR: For the first time in three months, you look into her eyes. Not over her head."
+   ],
+   [
+    31.642,
+    32.922,
+    14,
+    "DIALOGUE",
+    "DIALOGUE (Mira): What are you looking at?"
+   ],
+   [
+    33.272,
+    33.282,
+    15,
+    "ACTION",
+    "ACTION (2 s): Kirito does not answer. He keeps looking at her eyes. SFX: wind, a far tick."
+   ],
+   [
+    33.272,
+    35.717,
+    16,
+    "NARRATOR",
+    "NARRATOR: You do not know what her number says right now."
+   ],
+   [
+    36.067,
+    37.327,
+    17,
+    "NARRATOR",
+    "NARRATOR: You do not look."
+   ],
+   [
+    37.677,
+    43.257,
+    18,
+    "NARRATOR",
+    "NARRATOR: She takes your hand. Somewhere above you, a tick. You do not count it."
+   ],
+   [
+    43.607,
+    46.607,
+    19,
+    "HOLD",
+    "HOLD (3 s): the two faces, close, snow behind them. A tick sounds somewhere above the frame. Neither of them looks up."
+   ],
+   [
+    46.807,
+    46.807,
+    20,
+    "CARD",
+    "CARD: \"YOUR LOYALTY TO THIS CHANNEL: STILL LOADING\""
+   ],
+   [
+    46.807,
+    46.817,
+    21,
+    "ACTION",
+    "ACTION (3 s): Kirito turns slowly from Mira and looks straight into the camera. Over the frame edge, a faint white glow of a number we cannot read. SFX: one las"
+   ],
+   [
+    46.807,
+    50.75,
+    22,
+    "NARRATOR",
+    "NARRATOR: If this meter existed tomorrow... how long until you looked?"
+   ]
+  ]
+ }
+}

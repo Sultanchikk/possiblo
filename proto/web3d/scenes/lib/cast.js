@@ -280,7 +280,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
   const sOf = (ch, t) => typeof ch.s === 'function' ? ch.s(t) : ch.s;
   function rigC(ch, t) {
     const key = t.toFixed(5); if (ch._c.has(key)) return ch._c.get(key);
-    const p = typeof ch.keys === 'function' ? ch.keys(t) : keyed(ch.keys, t), D = ch.D, s = sOf(ch, t);
+    let p = typeof ch.keys === 'function' ? ch.keys(t) : keyed(ch.keys, t); if (ch.life) p = ch.life(p, t); const D = ch.D, s = sOf(ch, t);
     const [home, yaw0] = typeof ch.home === 'function' ? ch.home(t) : ch.home, yaw = yaw0 + p.yaw, Y = Rz(yaw), idle = p.idle;
     // calm idle (user rule, MOTION_RULES §2c): no bounce; a slow weight shift from foot to foot and a tiny settle, breathing below
     const shift = Math.sin(t * 2 * Math.PI * 0.17 + ch.ph), bob = -0.004 * s * Math.abs(shift) * idle;
@@ -780,8 +780,9 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
           const hd = J['wr' + sn].distanceTo(J.hc) / (D.headR * s); if (hd < 0.9) out.push(`HAND_IN_HEAD ${ch.name} ${sn} t=${t.toFixed(2)}`);
           const leg = J['ft' + sn].distanceTo(J['hj' + sn]) / ((D.th + D.sh) * s); if (leg > 1.04) out.push(`LEG_STRETCH ${ch.name} ${sn} t=${t.toFixed(2)} ${leg.toFixed(2)}`);
           if (prev && !(ch.fo && ch.fo[sn])) { const mv = P2 => { const st = P2['_step' + sn]; return st && (st[0][0] !== st[1][0] || st[0][1] !== st[1][1]); }, moving = mv(J.p) || mv(prev.p); const d = J['ft' + sn].distanceTo(prev['ft' + sn]); if (!moving && J.p.air < 0.01 && d > 0.006 * s && d < 0.15 * s && prev.p.air < 0.01)   /* a jump > 15 cm is a cut (new home), not a slide */ out.push(`FOOT_SLIDE ${ch.name} ${sn} t=${t.toFixed(2)} ${(d * 100).toFixed(1)}cm`); } }
+        { const P = [J.hc.clone().add(ap(J.Mh, 0.25 * s, 0, 0)), J.wrL, J.wrR].map(v => v.clone()); if (!prev || !ch._anc || P.some((v, i) => v.distanceTo(ch._anc[i]) > 0.015 * s)) { ch._anc = P; ch._ancT = t; } else if (t - ch._ancT > 1.5 && !ch._still) { out.push(`STILL ${ch.who || ch.name} t=${ch._ancT.toFixed(2)}..${t.toFixed(2)}`); ch._still = true; } }
         prev = J; }
-      ch._c.clear(); }
+      ch._anc = null; ch._still = false; ch._c.clear(); }
     const uniq = [], seen = new Map(); for (const l of out) { const k = l.split(' t=')[0]; seen.set(k, (seen.get(k) || 0) + 1); if (seen.get(k) === 1) uniq.push(l); }
     for (let i = 0; i < uniq.length; i++) { const k = uniq[i].split(' t=')[0]; if (seen.get(k) > 1) uniq[i] += ` (+${seen.get(k) - 1} frames)`; }
     console.log(uniq.length ? 'QA:\n' + uniq.join('\n') : 'QA: NO PROBLEMS FOUND'); return uniq;

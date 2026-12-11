@@ -10,6 +10,9 @@ const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene,
 const { P0, PK, CURL } = CK;
 gl.shadowMap.type = THREE.PCFSoftShadowMap;
 
+//#include scenes/data/lm_tl.js
+//#include lib/life.js
+LIFE.segs = LM_TL['1'].segs; POSE_LIFE = lifeK;
 // ================================================================ sets
 const GRP = {}, LOOKS = {};
 async function loadSet(name, fn) { const before = new Set(scene.children); const api = await fn(); GRP[name] = scene.children.filter(c => !before.has(c));
@@ -56,7 +59,7 @@ const MIRA = CK.person('lilia14', { home: M_HOME, keys: t => {
   return SITP({ hp: lerp(-0.12, 0.08, u), hyw: lerp(-0.05, -0.55, v), lean: lerp(0.06, 0.16, u), LH: [lerp(0.3, 0.22, u), lerp(0.18, 0.04, u), lerp(0.95, 1.12, u)], RH: [lerp(0.3, 0.24, u), lerp(-0.18, -0.06, u), lerp(0.95, 1.08, u)], LHc: CURL.relax, RHc: CURL.grip });
 }, face: [[[0, 'normal, level, smile'], [3.9, 'happy, raised, smile', 0.2], [8.25, 'normal, level, dash', 0.25], [9.08, 'wide, raised, o', 0.08], [13.9, 'wide, sad, dash', 0.4], [22.5, 'normal, sad, dash', 0.6], [26.2, 'wide, sad, dash', 0.3]],
   [2.1, 6.6, 12.9, 18.4, 21.7, 25.2], [[0, 0, 0.3], [9.1, 0, 0.35], [13.9, -0.55, 0.05], [26.2, -0.6, 0.0]]] });
-CK.pose(MIRA, 0); GRP.mira = MIRA.all.concat([MIRA.o.face], MIRA.skirts.map(s => s.mesh));
+MIRA.who = 'mira'; MIRA.life = (p, t) => lifeApply('mira', p, t, 5); CK.pose(MIRA, 0); GRP.mira = MIRA.all.concat([MIRA.o.face], MIRA.skirts.map(s => s.mesh));
 // neighbours (rigged, so close shots have real people): row 8 left and right, row 9 behind, row 7 in front
 const NB = [];
 const nbDef = [
@@ -86,14 +89,14 @@ for (const d of nbDef) {
   };
   const face = [[[0, 'normal, level, dash'], [3.9, 'happy, raised, smile', 0.3], [d.react, 'normal, raised, o', 0.15], [10.45, d.kind === 'cup' ? 'normal, frown, shout' : d.kind === 'point' ? 'normal, frown, smirk' : 'normal, raised, dash', 0.2]], [1.7 + d.seed * 0.13, 7.1 + d.seed * 0.1], []];
   const ch = CK.townsfolk(d.seed, { umbrella: false, female: d.female, home, keys, face });
-  CK.pose(ch, 0); NB.push(ch);
+  ch.who = 'nb' + d.seed; ch.life = (p, t) => lifeApply('nb' + d.seed, p, t, d.seed); CK.pose(ch, 0); NB.push(ch);
 }
 GRP.nb = NB.flatMap(f => f.all.concat([f.o.face], f.skirts.map(s => s.mesh), Object.values(f.held).filter(Boolean)));
 // the kiss-cam operator on the court, a broadcast camera on a tripod
 const OP_HOME = [V3(1.55, 4.35, 0), Math.PI / 2 + 0.2];
 const CAMPOS = V3(1.25, 4.95, 1.5);
 const OP = CK.townsfolk(21, { umbrella: false, female: false, home: OP_HOME, keys: [[0, P0({ lean: 0.12, hp: 0.1, LH: [0.28, 0.2, 1.42], RH: [0.3, -0.12, 1.4], LHc: CURL.grip, RHc: CURL.grip })]], face: [[[0, 'normal, level, dash']], [2.2], []] });
-CK.pose(OP, 0); GRP.op = OP.all.concat([OP.o.face], OP.skirts.map(s => s.mesh));
+OP.who = 'op'; OP.life = (p, t) => lifeApply('op', p, t, 21); CK.pose(OP, 0); GRP.op = OP.all.concat([OP.o.face], OP.skirts.map(s => s.mesh));
 const CAMRIG = new THREE.Group(); scene.add(CAMRIG); CAMRIG.position.copy(CAMPOS);
 { const dk = toon('#2a2a32', '#08080c', { rim: '#c8c8ff', rimAmt: 0.6 }), st = toon('#8a8a96', '#2a2a34', { rim: '#ffffff' });
   const head = new THREE.Group(); CAMRIG.add(head); CAMRIG.userData.head = head;
