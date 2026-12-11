@@ -594,7 +594,7 @@ shot(37.22, 38.06, 'forge:fire', (k, d) => {
 shot(38.06, 39.02, 'forge:fire', (k, d) => {
   season('spring'); over(() => card(k, 'SPRING', -0.8, 9.8));   /* the year reads: a season card on every beat */ const HJ = V3(1.55, 2.95, 1.0);
   K(k, [V3(1.15, 3.35, 0), -0.4], [[0, add(KST, { RH: [0.38, -0.12, 1.0], cR: 0.55, hp: 0.15 })]], [[[0, 'sadK'], [0.7, 'focus', 0.3]], [], [[0, 0.3, -0.5]]], { bareL: true, bareR: true, mat: ['skin', 'iron', 2.1 * EASE.out(clamp((k - 0.35) / 0.5, 0, 1)), HJ] });
-  L(k, [V3(1.85, 3.55, 0), -1.7], [[0, P0({ lean: 0.15, hp: 0.25 })]], [[[0, 'normal, level, dash']], [], []], { bareR: true, ht: { R: () => [HJ.clone().add(V3(0.06, 0.0, 0.0)), 1] } });
+  L(k, [V3(1.76, 3.43, 0), -1.7], [[0, P0({ lean: 0.15, hp: 0.25 })]], [[[0, 'normal, level, dash']], [], []], { bareR: true, ht: { R: () => [HJ.clone().add(V3(0.06, 0.0, 0.0)), 1] } });
   B(k, [V3(-1.0, 3.7, 0), -0.3], [[0, P0({ lean: 0.1 })]], [[[0, 'normal, level, dash']], [], []], { hammer: false });
   LOCKED(); over(() => FXC.touchCount(k, { t0: 0, at: HJ, r: 70, color: 'yellow', ticks: [0.1, 0.2, 0.3], pace: 'snap', tint: '#fff2b8' }));
 });
