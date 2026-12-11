@@ -177,7 +177,7 @@ function B(k, home, keys, face, o = {}) { BRAM.home = home; BRAM.keys = keys; fa
   showP(BRAM, true); HAM.visible = o.hammer !== false; TONGS.visible = !!o.tongs; if (TONGS.userData.heat) TONGS.userData.heat(o.heat ?? 1); return CK.pose(BRAM, k); }
 // B() with the hammer face landing on a world point: pose once, measure the face, shift the hand by the miss, pose again
 function Bhit(k, home, keys, face, o, target, w) { let guess = target.clone();
-  { const J0 = B(k, home, keys, face, o), arm = (BRAM.D.ua + BRAM.D.fa) * J0.s + 0.25, d = target.clone().sub(J0.shR); d.z = 0; const L0 = Math.hypot(d.length(), target.z - J0.shR.z); if (L0 > arm * 0.95) home = [home[0].clone().addScaledVector(d.normalize(), (L0 - arm * 0.95)), home[1]]; }   /* step in so the hammer reaches (QA OVERREACH) */
+  { const J0 = B(k, home, keys, face, o), arm = (BRAM.D.ua + BRAM.D.fa) * J0.s + 0.25, d = target.clone().sub(J0.shR); d.z = 0; const L0 = Math.hypot(d.length(), target.z - J0.shR.z); if (L0 > arm * 0.8) home = [home[0].clone().addScaledVector(d.normalize(), (L0 - arm * 0.8)), home[1]]; }   /* step in so the hammer reaches (QA OVERREACH) */
   if (w <= 0.001) return B(k, home, keys, face, o);
   for (let it = 0; it < 3; it++) { B(k, home, keys, face, Object.assign({}, o, { ht: Object.assign({}, o.ht || {}, { R: () => [guess, w] }) })); HAM.updateMatrixWorld(true); const f = HAM.userData.face(); guess = guess.add(target.clone().sub(f).multiplyScalar(w)); }
   return B(k, home, keys, face, Object.assign({}, o, { ht: Object.assign({}, o.ht || {}, { R: () => [guess, w] }) })); }
@@ -523,8 +523,8 @@ shot(29.2, 31.0, 'forge:fire', (k, d) => {
   const J = K(k, KANV, [[0, KHANG], [0.55, up, 'in'], [0.9, up], [1.6, add(up, { LH: [0.42, 0.2, 0.7] }), 'io']], [[[0, 'irrit']], [], []], { bareL: true, bareR: true, mat: IRONL(), clipShoulder: true });
   const fist = J.wrL.clone().add(J.wrL.clone().sub(J.elL).normalize().multiplyScalar(0.07)); const pr = clamp((k - 0.9) / 0.7, 0, 1);
   const fist0 = (() => { const Jx = rig('K', story(0.9)); return Jx.wrL.clone().add(Jx.wrL.clone().sub(Jx.elL).normalize().multiplyScalar(0.07)); })(); K(k, KANV, [[0, KHANG], [0.55, up, 'in'], [0.9, up], [1.6, add(up, { LH: [0.42, 0.2, 0.7] }), 'io']], [[[0, 'irrit']], [], []], { bareL: true, bareR: true, mat: IRONL(), clipShoulder: true });
-  B(k, [fist0.clone().add(V3(-0.62, 0.32, 0)).setZ(0), -0.45], [[0, P0({ lean: 0.2, hp: 0.25, RHc: CURL.open, RHr: 1.4 })]], [[[0, 'normal, level, dash']], [], [[0, 0.3, -0.6]]], { ht: { R: () => [fist.clone().add(V3(-0.02, 0, 0.065)), clamp((k - 0.75) / 0.2, 0, 1)] }, hammer: false });
-  look(fist.clone().add(V3(-0.5, -0.45, 0.25)), fist.clone().add(V3(0, 0, 0.05)), 34); void pr;
+  B(k, [fist0.clone().add(V3(-0.42, 0.24, 0)).setZ(0), -0.45], [[0, P0({ lean: 0.2, hp: 0.25, RHc: CURL.open, RHr: 1.4 })]], [[[0, 'normal, level, dash']], [], [[0, 0.3, -0.6]]], { ht: { R: () => [fist.clone().add(V3(-0.02, 0, 0.065)), clamp((k - 0.75) / 0.2, 0, 1)] }, hammer: false });
+  look(fist.clone().add(V3(0.2, -0.75, 0.35)), fist.clone().add(V3(0, 0, 0.08)), 32); void pr;   /* from Kirito's side: the fist and the finger pressing on top */
 });
 shot(31.0, 33.4, 'forge:fire', (k, d) => {
   const u = clamp(k / 2.2, 0, 1); FORGE.fireK = lerp(1, 0.18, u); PROP.minute.rotation.y = u * Math.PI * 2; PROP.hour.rotation.y = 0.4 + u * Math.PI / 6;
