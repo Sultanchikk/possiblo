@@ -30,6 +30,7 @@ const MAT = {
   brass:    { base: '#e6b452', mid: '#a7712a', shade: '#4e2c0c', rim: '#fff2c4', grain: 'brass', gs: 14, glint: 1.4, edge: '#fff0b0' },
   steel:    { base: '#d4dbe2', mid: '#8e98a3', shade: '#3e454e', rim: '#ffffff', grain: 'steel', gs: 10, glint: 1.0, edge: '#e8f4ff' },
   leather:  { base: '#7a4a2a', mid: '#57331b', shade: '#26140a', rim: '#e8b68a', grain: 'leather', gs: 16, glint: 0.15 },
+  cloth:    { base: '#f4f1f8', mid: '#cfc9de', shade: '#a9a2c4', rim: '#ffe8c8', grain: 'skin', gs: 30, glint: 0.0 },   // Kirito's white glove (user-approved look, 2026-12-11)
   concrete: { base: '#8f8c85', mid: '#66635d', shade: '#2e2d2a', rim: '#d6d8dc', grain: 'concrete', gs: 4, glint: 0.0, edge: '#f0f2f4' },
 };
 // ================================================================ the flood material: skin with a material spreading from a contact point
@@ -137,7 +138,7 @@ inGroup('door', () => {
   const bounce = new THREE.PointLight(hex('#8fb0ff'), 0.25, 2, 1); bounce.position.set(0.3, -0.5, -0.2); scene.add(bounce);
 });
 const HAND_A = makeHand(floodMat(MAT.skin, MAT.brass), toon('#7b52dc', '#47289a', { rim: '#ffd2a0', rimAmt: 0.9, mid: '#5e3bb6' }), { scale: 0.62 }); // age 6: small hand
-const GLOVE_A = makeHand(floodMat(MAT.leather, MAT.leather), toon('#7b52dc', '#47289a', { rim: '#ffd2a0', rimAmt: 0.9, mid: '#5e3bb6' }), { scale: 0.64 });
+const GLOVE_A = makeHand(floodMat(MAT.cloth, MAT.cloth), toon('#7b52dc', '#47289a', { rim: '#ffd2a0', rimAmt: 0.9, mid: '#5e3bb6' }), { scale: 0.64 });
 grp('door').push(HAND_A.group); grp('glove').push(GLOVE_A.group);
 
 // ================================================================ set B: the anvil face (forge, fire light): late-film snap
@@ -233,7 +234,7 @@ function shotB(k) { // late film snap on the anvil: steel
   out3d(); embers(k, 50, 5); FX.touchCount(k, TC);
   grade(2, { bloom: 0.55 });
 }
-function shotC(k) { // stall: gloved fingertip, the ring hits the leather and stops
+function shotC(k) { // stall: white-gloved fingertip, the ring hits the glove and stops
   show('door'); for (const o of GROUPS.glove) o.visible = true; HAND_A.setVis(false);
   GLOVE_A.poseAt(Object.assign({}, DOOR_POSE, { nails: false }), 0, DOOR_AT);
   look(V3(-0.04, -0.42, 0.16), V3(-0.09, -0.05, 0.05), 62, 0.03); out3d(); dust(k, 60, '#ffe2b0', 3);

@@ -30,7 +30,7 @@ In `scenes/fx_devices.js`: `makeHand(mat, cuffMat, {scale})` (palm, 4 three-bone
 ## 3. Small things noticed
 - `render_par.sh` reads `DUR` with a regex from the scene + core text; a scene that sets `window.DUR` from a computed value (like `fx_devices`) gets the core's `10.0`. Workaround: pass `f0 f1`. Suggestion: ask the page for `window.DUR` (as `render3d.mjs` does).
 - The cloud's `engine3/node_modules/playwright` expects `chromium_headless_shell-1255`; the box has `-1243`. I linked `/opt/pw-browsers/chromium_headless_shell-1255 -> -1243` (outside the repo). `setup.sh` could do the same, or `render3d.mjs` could pass `executablePath` when the expected build is missing.
-- `makeChar('K')` is still the boxing Kirito (white gloves, blindfold band). For this film: bare black hands + leather gloves (your item).
+- `makeChar('K')` is still the boxing Kirito (white gloves, blindfold band). For this film: white cloth gloves over dark bare hands (user-approved 2026-12-11; your item). The hero-hand glove in `fx_devices.js` is now white cloth too.
 
 ## 4. Small sets (test scenes, first pass): `scenes/set_home.js`, `set_garage.js`, `set_square.js`, `set_school.js`, `set_lake.js`
 Each is one scene file with its set, light, live details and 3–5 camera stills (`t = 0, 1, 2, …`, one camera per second; Kirito from the core for scale where the stills show him).
