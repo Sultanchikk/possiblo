@@ -9,6 +9,7 @@ const { P0, PK, CURL } = CK;
 //#include sets/town.js
 //#include sets/river.js
 K_BLIND = false; K_BAND = false; CALM = 1;
+FORGE_VARIANTS.day = Object.assign({}, FORGE_VARIANTS.day, { bar: 0 });   // one hot bar only: the blade Kirito works (the set's hearth bar doubled it)
 DUR = 51.1;   // 45.08 of the chunk + the end card
 let curT = 0;
 const env = (t, a, b, r = 0.15) => ss((t - a) / r) * (1 - ss((t - b) / r));
@@ -29,12 +30,13 @@ function useSet(name, variant) {
   if (curVar !== variant) { curVar = variant;
     if (name === 'forge') { forgeSetVariant(variant); FORGE_LIVE.hammer.visible = false; if (variant === 'ext_dusk') sunriseLane(); }
     else if (name === 'town') townSetVariant(variant);
-    else { riverSetVariant(variant); RIVER_ROOT.traverse(m => { if (m.isMesh && m.geometry.type === 'DodecahedronGeometry' && m.position.y < -22) m.visible = false; });   // rubble past the bridge end floats in the low river shot (s004)
+    else { riverSetVariant(variant); RIVER_ROOT.traverse(m => { if (m.isMesh && /Dodecahedron|Cone/.test(m.geometry.type) && m.getWorldPosition(V3()).y < -20) m.visible = false; });   // rubble past the bridge end floats in the low river shot (s004)
       for (const m of RIVER_LIVE.hill) m.visible = false; RIVER_LIVE.lights.hillGlow.visible = false; RIVER_LIVE.seamM.visible = false; } }
 }
 // the lane at sunrise: the dusk variant re-lit warm and low from the right, a gold sky
 const SUN_SKY = texCanvas(64, 512, (c, w, h) => { const g2 = c.createLinearGradient(0, 0, 0, h); [[0, '#5a7aaa'], [0.38, '#b8c4d8'], [0.5, '#ffd8a8'], [0.56, '#f0b080'], [1, '#5a4a48']].forEach(([u, col]) => g2.addColorStop(u, col)); c.fillStyle = g2; c.fillRect(0, 0, w, h); });
-function sunriseLane() { FORGE_LIVE.skyM.map = SUN_SKY; FORGE_LIVE.skyM.needsUpdate = true; scene.background = hex('#e8c8a0'); scene.fog.color = hex('#d8b898'); scene.fog.density = 0.02;
+function sunriseLane() { FORGE_ROOT.traverse(m => { if (m.isMesh && m.geometry.type === 'CylinderGeometry' && m.geometry.parameters.radiusTop >= 140) m.visible = false; });   // the painted night mountain band: off at sunrise
+  FORGE_LIVE.skyM.map = SUN_SKY; FORGE_LIVE.skyM.needsUpdate = true; scene.background = hex('#e8c8a0'); scene.fog.color = hex('#d8b898'); scene.fog.density = 0.02;
   const L = FORGE_LIVE.lights; L.sky.color = hex('#ffd09a'); L.sky.intensity = 2.6; if (L.laneLamp) L.laneLamp.intensity = 0; if (L.doorGlow) L.doorGlow.intensity = 40; FORGE_LIVE.oppWins.forEach(m => m.visible = false); }
 // ================================================================ Kirito (no gloves; right sleeve pushed up: the silver-black crack line from knuckle to elbow)
 const KC = makeChar('K'); setBare(KC, 'L', true); setBare(KC, 'R', true);
@@ -110,7 +112,7 @@ PR.pencil = M(geo(...capsuleGeo(0.13, 0.0042, 0.003)), toon('#e8b020', '#8a5a08'
 PR.button = (() => { const g2 = new THREE.Group(); scene.add(g2); const base = M(new THREE.CylinderGeometry(0.16, 0.17, 0.05, 32).rotateX(Math.PI / 2), toon('#2a2a30', '#0a0a0c', { rim: '#ffd0b0' }), 0.004); g2.add(base); base.position.z = 0.025;
   const capM = toon('#e8242e', '#7a0a12', { rim: '#ffffff', rimAmt: 1, mid: '#b81420' }); const cap = M(geo(...ellipGeo(0.13, 0.13, 0.05, 32, 12, (x, y, z) => [x, y, Math.max(z, -0.01)])), capM, 0.004); g2.add(cap); cap.position.z = 0.06; g2.userData.cap = cap;
   const lbl = texCanvas(256, 128, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = '#ffffff'; c.font = 'bold 40px "PB Inter", Arial'; c.textAlign = 'center'; c.fillText('SUBSCRIBE', w / 2, 78); });
-  const lp = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.1), new THREE.MeshBasicMaterial({ map: lbl, transparent: true, depthWrite: false })); lp.position.z = 0.112; cap.add(lp); lp.position.set(0, 0, 0.052); lp.rotation.z = Math.PI; g2.position.copy(BTN); return g2; })();
+  const lp = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.1), new THREE.MeshBasicMaterial({ map: lbl, transparent: true, depthWrite: false })); lp.position.z = 0.112; cap.add(lp); lp.position.set(0, 0, 0.052); lp.rotation.z = Math.PI / 2;   /* reads upright from the bench-side cameras */ g2.position.copy(BTN); return g2; })();
 PR.stool = (() => { const st = toon('#5a3a22', '#1c0e06', { rim: '#ffb070', mid: '#40281a' }); const s0 = M(new THREE.CylinderGeometry(0.17, 0.17, 0.05, 18).rotateX(Math.PI / 2), st, 0.006); s0.position.set(LB.x - 0.08, LB.y, 0.48);
   for (let k = 0; k < 3; k++) { const a = k * 2.09; M(geo(...capsuleGeo(0.48, 0.018, 0.018)), st, 0.004).position.set(LB.x - 0.08 + Math.cos(a) * 0.12, LB.y + Math.sin(a) * 0.12, 0); } return s0; })();
 // the left glove on Bram's nail, dusty; later the cooled blade hangs beside it
@@ -125,7 +127,9 @@ GLOVE.position.copy(FORGE_NAIL).add(V3(-0.05, -0.05, -0.12)); GLOVE.rotation.set
 const SOFT = plane(0.5, 0.22, new THREE.MeshBasicMaterial({ map: texCanvas(512, 224, (c, w, h) => { c.clearRect(0, 0, w, h); c.font = 'bold 120px "Comic Sans MS", "Chalkboard", cursive'; c.textAlign = 'center'; c.fillStyle = 'rgba(240,236,226,.9)'; c.fillText('SOFT.', w / 2, 160);
   c.globalCompositeOperation = 'destination-out'; const r = rng(3); for (let i = 0; i < 1400; i++) { c.fillStyle = `rgba(0,0,0,${r() * 0.6})`; c.fillRect(r() * w, r() * h, 1 + r() * 3, 1 + r() * 2); } }), transparent: true, depthWrite: false }), V3(FORGE_NAIL.x + 0.02, FORGE_Y1 - 0.013, 1.72), V3(0, -1, 0));
 SETS.forge.push(SOFT, GLOVE, PR.button, PR.stool);
-const BLADE_ON_NAIL = FORGE_NAIL.clone().add(V3(0.16, -0.03, -0.2));
+const BLADE_ON_NAIL = FORGE_NAIL.clone().add(V3(0.34, -0.03, -0.16));   // on its own nail, clear of the glove
+SETS.forge.push(M(new THREE.CylinderGeometry(0.006, 0.006, 0.06, 6).rotateX(Math.PI / 2), toon('#3a3a40', '#0a0a0c', { rim: '#ffffff' }), 0.002));
+SETS.forge[SETS.forge.length - 1].position.copy(FORGE_NAIL).add(V3(0.34, -0.03, 0));
 // town: a bent steel lamp post from round one with a flower basket; a ladder, a roofer, a kid with nails; fresh timber
 before = new Set(scene.children);
 const TW = {};
@@ -262,7 +266,7 @@ const SHOTS = [
   { id: 's006', a: 9.09, b: 10.49, set: 'forge', v: 'day', who: ['K'], dof: 1, cam: u => { const J = rig('K', 9.6), m = J.wrR.clone().lerp(J.elR, 0.45); return [m.clone().add(V3(0.42, 0.62, 0.12)), m, 36]; } },
   { id: 's007', a: 10.49, b: 12.6, set: 'forge', v: 'day', who: ['K'], dof: 1, cam: u => { const J = rig('K', 11), m = J.wrR.clone().lerp(J.elR, 0.1 + 0.8 * EASE.io(u)); return [m.clone().add(V3(0.46, 0.6, 0.2)), m, 36]; } },
   { id: 's008', a: 12.6, b: 13.77, set: 'forge', v: 'day', who: ['K', 'VH', 'LIL'], cam: u => [KF.clone().add(V3(0.95, 1.85, 1.35)), KF.clone().add(V3(0, 0, 1.2)), 30] },
-  { id: 's009', a: 13.77, b: 15.87, set: 'forge', v: 'day', who: ['VH', 'CF', 'K'], cam: u => [VP.clone().add(V3(-1.15, -1.45, 1.3)), VP.clone().add(V3(0.05, 0.05, 1.05)), 30] },
+  { id: 's009', a: 13.77, b: 15.87, set: 'forge', v: 'day', who: ['VH', 'CF', 'K'], cam: u => [VP.clone().add(V3(-0.95, 1.75, 1.55)), VP.clone().add(V3(0.0, -0.35, 1.12)), 34] },
   { id: 's010', a: 15.87, b: 16.7, set: 'forge', v: 'day', who: ['VH', 'CF'], dof: 1, cam: u => { const e = CF_TOY(curT); return [e.clone().add(V3(0.45, 0.62, 0.22)), e.clone().add(V3(-0.1, 0.0, 0.1)), 38]; } },
   { id: 's011', a: 16.7, b: 17.52, set: 'forge', v: 'day', who: ['VH', 'CF'], dof: 1, cam: u => { const p = PR.horse.position.clone(); return [p.clone().add(V3(0.32, 0.48, 0.26)), p, 40]; } },
   { id: 's012', a: 17.52, b: 18.92, set: 'forge', v: 'day', who: ['LIL'], dof: 1, cam: u => [BOOK.clone().add(V3(0.2, -0.02, 0.5)), BOOK.clone().add(V3(0, 0.02, 0)), 40] },
