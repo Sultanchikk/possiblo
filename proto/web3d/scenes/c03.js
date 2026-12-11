@@ -68,7 +68,7 @@ function K(k, home, keys, face, o = {}) {
     const hd = J.hc.distanceTo(SPREAD.uOrigin.value); faceMaterial(KC, clamp((rad - hd + 0.1) / 0.25, 0, 1), name === 'skin' ? prev : name);
     if (name === 'skin') faceMaterial(KC, 1 - clamp((rad - hd + 0.1) / 0.25, 0, 1), prev); }
   else { setMat('steel', null); SPREAD.uRadius.value = 0; faceMaterial(KC, 0, null); }
-  glassMode(window.NOGLASS ? 0 : (o.glass || 0)); SPREAD.uCloth.value = o.cloth ?? 0.88;
+  glassMode(window.NOGLASS ? 0 : (o.glass || 0)); SPREAD.uCloth.value = o.cloth ?? 0;
   return J;
 }
 function hideK() { VIS(KALL, false); MARK.hide(); }
@@ -423,7 +423,7 @@ shot(10.4, 12.28, 'garage', (k, d) => {
   const txt = 'FRI  RUBBER BALL', n = Math.floor(clamp((k - 0.25) / 1.3, 0, 1) * txt.length); writePage(LIST_OLD.concat([txt]), n);
   const [px, py] = pageXY(LIST_OLD.length, n + (Math.sin(k * 40) * 0.3)); const tip = BOOK.localToWorld(V3(px, py, 0.002)).add(V3(0, 0, 0.004 * Math.abs(Math.sin(k * 25))));
   const pd0 = V3(0.1, -0.5, 0.8).normalize();
-  const ht = { R: () => [tip.clone().addScaledVector(pd0, 0.14), 1] };
+  const ht = { R: () => [tip.clone().addScaledVector(pd0, 0.1), 1] };
   L(k, [V3(-0.42, 4.98, 0), Math.PI / 2 - 0.1], [[0, P0({ lean: 0.3, hp: 0.4, hz: 0.76, RH: [0.35, -0.1, 1.0], RHc: CURL.pinch, LH: [0.3, 0.25, 0.97], LHc: CURL.open, LHr: 1.5 })]],
     [[[0, 'normal, level, dash']], [0.9], [[0, 0, -0.8]]], { ht }); BOOK.visible = true; PENCIL.visible = true;
   { const f = LIL.hands.R.palm.position.clone(), pd = f.clone().sub(tip).normalize(); PENCIL.position.copy(tip.clone().addScaledVector(pd, 0.07)); PENCIL.quaternion.setFromUnitVectors(V3(1, 0, 0), pd.clone().multiplyScalar(-1)); }

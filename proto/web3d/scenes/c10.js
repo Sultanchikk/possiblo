@@ -9,6 +9,7 @@
 //#include scenes/kit_e.js
 DUR = 43.22;
 useKmarks({ freckle: true, glassNail: true, rubber: true, bark: true, tungsten: true });
+Object.assign(KMAT.diamond, { b: '#c4d8ea', m: '#86a4c4', s: '#46648e' });   // c10 night: the shared diamond blew out to pure white under the rim light
 registerSet('town', grabNew(() => { buildTown(); buildVolcano(); townLights(); }), { def: 'lava', variant: townSetVariant, live: townLive, rain: townRain2d, grade: townGrade });
 registerSet('river', grabNew(() => { buildRiver(); riverLights(); }), { def: 'lava', variant: riverSetVariant, live: riverLive, rain: riverRain2d, grade: riverGrade });
 const RIVER_OBJS = SETS.river.objs;
@@ -219,8 +220,7 @@ KDEF.s008 = { home: KDEF.s005.home, ground: false, abs: true, pose: t => { const
   return add(h, { air: 0.9 * k, LFa: [0.1, 0.12, -0.74], RFa: [-0.12, -0.12, -0.72], lean: h.lean + 0.05 * k, hp: h.hp + 0.2 * k * Math.sin((t - 12.6) * 3) }); } };
 function rideXF(t) { if (!RIDE0) return null; const F = shinFrame(t); const dq = F.q.clone().multiply(RIDE0.q.clone().invert()); return { pivot: RIDE0.a, q: dq, off: F.a.clone().sub(RIDE0.a) }; }
 SHOT.s008 = (t, tl) => { kUse('s008'); GIANT_ON = true; GIANT.home = [GH0, -Math.PI / 2]; GIANT.keys = gStep; KXF = rideXF;
-  const gy = 37 - 6, gz = townZ(gy);
-  return { cam: [V3(4.8, 20, townZ(20) + 1.2), V3(-1.8, 33, townZ(33) + 6), 17], krim: 60 }; };
+  const J = kJ(t), u = EASE.io(tl / 1.89); return { cam: [J.hip.clone().add(V3(4.2 - 0.8 * u, -5.5, -0.2 + 0.6 * u)), J.hip.clone().add(V3(0, 0, 0.8)), 22], krim: 60 }; };
 // ---------------------------------------------------------------- s009a-d: heat climbs the steel arm, the arm sags like toffee
 KDEF.s009a = KDEF.s008;
 SHOT.s009a = (t, tl) => { kUse('s009a'); GIANT_ON = true; GIANT.home = [GH0, -Math.PI / 2]; GIANT.keys = gStep; KXF = rideXF;
@@ -284,7 +284,7 @@ SHOT.s012a = (t, tl) => { kUse('s012a'); TOFF = () => 1; KGROUND = null; KXF = r
 KDEF.s012b = { home: [KROLL, KDYAW + 0.6], ground: true, pose: tl => keyed0([[0, add(KNEEL, { LH: [0.35, 0.3, 0.9], cL: 0.2, wfL: 0.6, hp: 0.25 })], [0.28, add(KNEEL, { LH: [0.13, 0.04, 0.86], cL: 0.5, wfL: 0.2, hp: 0.3, lean: 0.2 }), 'out']], tl) };
 SHOT.s012b = (t, tl) => { kUse('s012b'); TOFF = t2 => 0.75; const J = kJ(t), f = facing(J), left = V3(-f.y, f.x, 0), tg = J.hip.clone().add(ap(J.Mc, 0.14, 0.02, 0.12));
   HEATU.uO.value.copy(J.shL); HEATU.uR.value = 2; HEATU.uK.value = 0.7;
-  return { cam: [tg.clone().addScaledVector(f, 0.5).addScaledVector(left, 0.32).add(V3(0, 0, 0.12)), tg.clone().addScaledVector(left, 0.08), 28], toffee: 1, heat: 0.8,
+  return { cam: [tg.clone().addScaledVector(f, 0.95).addScaledVector(left, 0.3).add(V3(0, 0, 0.32)), tg.clone().addScaledVector(left, 0.06).add(V3(0, 0, 0.08)), 30], toffee: 1, heat: 0.8,
     render: t2 => FX.split([...KPARTS, HAMMER, ...Object.values(MARKS), TOFFEE, ...HEATS.map(h => h[1]), HEATT], () => FX.speedBG(t2, { dir: -0.6, dark: 0.45 })) }; };
 const TC2 = { t0: 24.5, ticks: [0.12, 0.27, 0.44], pace: 'snap', color: 'purple', tint: '#f0fbff', r: 140 };
 KDEF.s012c = { home: [KROLL, KDYAW + 0.6], ground: true, pose: tl => keyed0([[0, add(KNEEL, { LH: [0.2, 0.08, 0.95], cL: 0.5, wfL: 0.4, hp: 0.3, lean: 0.2 })], [0.25, add(KNEEL, { LH: [0.34, 0.12, 1.12], cL: 0.55, prL: -1.2, wfL: 0.2, hp: 0.32, lean: 0.18 }), 'out'],
@@ -326,7 +326,7 @@ SHOT.s015b = (t, tl) => { kUse('s015b'); GIANT_ON = true; GIANT.home = [GH15, -M
     EMIT.push({ at: () => c.clone(), t0: T_FIST, t1: T_FIST + 0.2, n: 26, life: 1.3, rise: 1.5, spread: 3.0, size: 0.8, grow: 2, op: 0.45, col: '#f0e0dc', seed: 51 }); }
   ripples(t, c, T_FIST + 0.01, 9);
   const J = kJ(t), cp = J.hip.clone();
-  return { cam: [cp.clone().add(V3(3.2, -4.2, 10.5)), cp.clone().add(V3(0.1, 0.3, 0.5)), 28], shake: t > T_FIST && t < T_FIST + 0.3 ? 0.25 * (1 - (t - T_FIST) / 0.3) : 0,
+  return { cam: [cp.clone().add(V3(2.2, -6.5, 1.1)), cp.clone().add(V3(0, 0, 1.0)), 22], shake: t > T_FIST && t < T_FIST + 0.3 ? 0.25 * (1 - (t - T_FIST) / 0.3) : 0,
     post: [t2 => FX.swoosh(t2, { t0: T_FIST - 0.07, t1: T_FIST, life: 0.45, w: 120, path: s => { GIANT._c.clear(); return CK.rigC(GIANT, T_FIST - 0.07 + 0.07 * s).wrR.clone(); } }), t2 => FX.impactFrame(t2, { t0: T_FIST, at: c, flat: 1, shake: 30 }),
       t2 => shockRing(t2, c, T_FIST)] }; };
 SHOT.s015c = (t, tl) => { kUse('s015c'); const J = kJ(t), cr = clamp((t - 27.85) / 0.75, 0, 1);
@@ -385,7 +385,7 @@ SHOT.s021 = (t, tl) => { const u = EASE.io(tl / 2.16); DRIP.visible = true; DRIP
   EMIT.push({ at: () => DRIP.position.clone(), t0: 37.25, t1: 39.41, n: 8, life: 1.0, rise: 0.25, spread: 0.1, size: 0.06, grow: 3, op: 0.25, col: '#e0d8d8', seed: 73 });
   const fl = fo < 1 ? [[sp.clone().add(V3(0, 0, 0.02)), 0.09 * (1 - fo), 3], [sp.clone().add(V3(0.04, 0.02, 0.02)), 0.06 * (1 - fo), 5]] : [];
   const p = DRIPP.clone().lerp(SPLP, u); p.z = GZ(p.x, p.y);
-  return { k: false, cam: [p.clone().add(V3(0.75, -0.55, 0.62)), p.clone().add(V3(-0.1, 0.35, 0.0)), 30], flames: fl }; };
+  const q = p.clone().add(V3(0.22, -0.85, 0.0)); q.z = GZ(q.x, q.y) + 0.13; return { k: false, cam: [q, p.clone().add(V3(-0.05, 0.6, 0.06)), 28], flames: fl }; };
 // ---------------------------------------------------------------- s022-s023: the bridge: Lilia reaches down, "One, two, three"
 let BR = { k: V3(), l: V3() };   // filled at load: Kirito's spot at the foot of the bridge, Lilia on the deck
 KDEF.s022 = { home: [V3(), 0], ground: false, pose: tl => keyed0([[0, KA({ hz: 0.95, lean: 0.4, hp: 0.1, LF: [-0.2, 0.15], RF: [-0.3, -0.12], LH: [0.3, 0.4, 1.2], RH: [0.3, -0.4, 1.15], air: 0.8, LFa: [0.1, 0.12, -0.6], RFa: [-0.1, -0.12, -0.55] })], [0.12, KA({ hz: 0.42, lean: 0.55, hp: 0.25, LF: [0.25, 0.16], RF: [-0.25, -0.13], LH: [0.32, 0.3, 0.5], RH: [0.3, -0.3, 0.48] }), 'in'],
@@ -402,7 +402,7 @@ SHOT.s022 = (t, tl) => { kUse('s022'); HOME.K = [BR.k.clone(), BR.kyaw]; LIL_ON 
   const P2 = BR.k.clone(); KGROUND = () => BR.k.z; PUDDLE.visible = true; PUDDLE.position.set(P2.x - 0.35, P2.y, P2.z + 0.012); PUDDLE.scale.set(0.8, 1.2, 1);
   EMIT.push({ at: () => P2.clone().add(V3(0, 0, 0.2)), t0: 39.41, t1: 39.7, n: 22, life: 1.3, rise: 2.0, spread: 1.0, size: 0.55, grow: 2.2, op: 0.28, col: '#e8dcdc', seed: 81 });
   const fl = t < 39.6 ? bodyFlames(kJ(t), 1 - (t - 39.41) / 0.19, t) : [];
-  return { cam: [P2.clone().add(BR.camOff), P2.clone().add(V3(0.2, 0, 1.3)).lerp(BR.l.clone().add(V3(0, 0, 0.9)), 0.45), 21], crack: 1, flames: fl }; };
+  return { cam: [P2.clone().add(BR.camOff.clone().multiplyScalar(0.82)), P2.clone().add(V3(0.2, 0, 1.3)).lerp(BR.l.clone().add(V3(0, 0, 0.9)), 0.5), 22], crack: 1, flames: fl }; };
 const TC3 = { t0: 40.75, ticks: [0.08, 0.95, 1.92], color: 'yellow', tint: '#ffe8a0', r: 170 };
 SHOT.s023 = (t, tl) => { kUse('s023'); HOME.K = [BR.k.clone(), BR.kyaw]; KGROUND = () => BR.k.z; LIL_ON = true; LIL.home = [BR.l.clone(), BR.lyaw]; LIL.keys = lilBridge; LIL.gl.R.on = 0;
   LIL.face = [[[0, 'normal, frown, dash']], [], []];
