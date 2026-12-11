@@ -51,14 +51,18 @@ function chalkTex(count, word, o = {}) {
       for (let k = 0; k < 4 && n < count; k++, n++) { c.lineWidth = 3 + r() * 1.5; c.beginPath(); const x = gx + k * 9 + (r() - 0.5) * 3; c.moveTo(x, gy + (r() - 0.5) * 4); c.lineTo(x + (r() - 0.5) * 5, gy + gh - 10 + (r() - 0.5) * 6); c.stroke(); }
       if (n < count) { c.lineWidth = 3.4; c.beginPath(); c.moveTo(gx - 6, gy + gh - 16); c.lineTo(gx + 40, gy + 8); c.stroke(); n++; } }
     for (let i = 0; i < 600; i++) { c.fillStyle = `rgba(230,226,216,${r() * 0.08})`; c.fillRect(r() * w, r() * h, 2 + r() * 6, 1 + r() * 3); }
-    const chalk = (txt, x, y, size, rot) => { c.save(); c.translate(x, y); c.rotate(rot); c.font = `900 ${size}px "PB Display", "Arial Black", sans-serif`; c.textAlign = 'center'; c.fillStyle = 'rgba(240,236,226,.93)'; c.fillText(txt, 0, 0);
+    const chalk = (txt, x, y, size, rot) => { c.save(); c.translate(x, y); c.rotate(rot); c.textAlign = 'left'; c.lineJoin = 'round'; c.lineCap = 'round';   /* hand-lettered: every letter its own tilt, size and baseline, stroked twice like a chalk stick */
+      c.font = `800 ${size}px "PB Display", "Arial Black", sans-serif`; const tw = c.measureText(txt).width * 1.06; let cx = -tw / 2;
+      for (const ch of txt) { const sz = size * (0.92 + r() * 0.16), a = (r() - 0.5) * 0.16, dy = (r() - 0.5) * size * 0.1; c.save(); c.translate(cx, dy); c.rotate(a); c.font = `800 ${sz}px "PB Display", "Arial Black", sans-serif`;
+        c.fillStyle = 'rgba(240,236,226,.9)'; c.fillText(ch, 0, 0); c.fillStyle = 'rgba(240,236,226,.25)'; c.fillText(ch, 2 + r() * 3, -1 - r() * 2); c.restore();
+        cx += c.measureText(ch).width * (1.02 + r() * 0.08); }
       c.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 1400; i++) { c.fillStyle = `rgba(0,0,0,${r() * 0.6})`; c.fillRect((r() - 0.5) * size * txt.length * 0.7, -size + r() * size, 1 + r() * 3, 1 + r() * 2); } c.restore(); };
     if (o.header) chalk(o.header, w * 0.5, h * 0.72, 74, -0.02);
     if (word) chalk(word, w * 0.5, h * 0.94, 92, 0.015);
   });
 }
 const CH_TEX = { full: chalkTex(214, 'SOFT.', { header: 'TOUCHES: 214' }), hid: chalkTex(214, '', { header: 'TOUCHES: 214' }) };
-FORGE_LIVE.chalkM.map = CH_TEX.full; FORGE_LIVE.chalkM.needsUpdate = true;
+const CHALK_FLAT = FORGE_LIVE.chalkM, CHALK_LIT = new THREE.MeshLambertMaterial({ map: CH_TEX.full, transparent: true, depthWrite: false, color: hex('#ffffff') }); FORGE_LIVE.chalk.material = CHALK_LIT; FORGE_LIVE.chalkM = CHALK_LIT;   /* chalk is lit by the scene: it shows in the moonbeam and falls off in the dark, not an overlay */
 for (const o of FORGE_ROOT.children) if (o.geometry && o.geometry.type === 'TorusGeometry' && Math.abs(o.position.x - 1.0) < 0.06 && o.position.y > FORGE_Y1 - 0.1 && o.position.z > 1.9) o.position.x = -0.55;
 FORGE_LIVE.chalk.scale.set(1.15, 1.15, 1);
 
@@ -229,7 +233,7 @@ shot('s005', 4.6, (t, k) => {
 });
 // s008: flat-on insert: "SOFT." in Bram's heavy chalk capitals; a few grains drift down past it
 shot('s008', 0, (t, k) => {
-  useSet('forge', 'moon'); hideAll();
+  useSet('forge', 'moon'); hideAll(); FORGE_LIVE.chalk.material = CHALK_FLAT; CHALK_FLAT.map = CH_TEX.full;   /* the flat-on insert: the word as the moon shows it (reset to the lit chalk in renderFrame) */
   const c = CHALK_C.clone().add(V3(0, 0, -0.5)); look(c.clone().add(V3(0.0, -1.05, 0.0)), c, 40 + 2 * k);
   forgeOut(t, 8, { moon: V3(1.85, 4.8, 0.8) });
   const r = rng(9); g.save(); g.fillStyle = 'rgba(240,236,226,.8)'; for (let i = 0; i < 16; i++) { const ph = (k * 0.35 + r()) % 1; g.fillRect(W * (0.25 + r() * 0.5), H * (0.1 + ph * 0.9), 3, 3); } g.restore();
@@ -462,7 +466,7 @@ SH.sort((a, b) => a[0] - b[0]);
 function renderFrame(t) {
   cache.clear(); for (const c of [BR, LI, VEYP, GIANT, ...FOLK]) c._c.clear();
   const [i, k] = chdShot(SH, t); const [, , fn] = SH[i];
-  CK.handVisible(VPALM, false); VARM.visible = false; MAGPOOL.visible = false; TROD1.visible = TROD2.visible = BRARM.visible = false; CK.handVisible(BRH, false); BIKE.visible = GLOWPRINT.visible = OOZE.visible = OOZE2.visible = OOZE3.visible = BURNT.visible = PYLON.visible = false; FORGE.fireK = 1;
+  CK.handVisible(VPALM, false); VARM.visible = false; MAGPOOL.visible = false; TROD1.visible = TROD2.visible = BRARM.visible = false; CK.handVisible(BRH, false); BIKE.visible = GLOWPRINT.visible = OOZE.visible = OOZE2.visible = OOZE3.visible = BURNT.visible = PYLON.visible = false; FORGE_LIVE.chalk.material = CHALK_LIT; FORGE.fireK = 1;
   for (const j of JARS) { j.visible = true; } FORGE_LIVE.chalkM.map = CH_TEX.full; GHOSTMARK.visible = true; BARS.visible = false; for (const s of SHARDS) s.visible = false;
   fn(t, k);
 }
