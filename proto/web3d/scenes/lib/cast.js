@@ -299,7 +299,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
       let hand = ground.clone().add(ap(Y, hl[0] * s, hl[1] * s, (hl[2] + (p.hz - 0.8)) * s + bob));
       if (ch.ht && ch.ht[sn]) { const [tw, w] = ch.ht[sn](t, J); if (w > 0) hand.lerp(tw, w); }
       if (ch.hoff && ch.hoff[sn]) hand.add(ch.hoff[sn](t));
-      if (ch.hoffV && ch.hoffV[sn]) hand.add(ch.hoffV[sn]);
+      if (ch.hoffV && ch._hoffT === t && ch.hoffV[sn]) hand.add(ch.hoffV[sn]);   // a fit offset only lives in the frame it was fitted in (it leaked into later frames of a sequential render: ch-D c08)
       // soft reach: a target out of reach is pulled in to 97 % of the arm, so the elbow keeps a bend instead of locking (QA still reports the raw target)
       const raw = hand.clone(), arm = (D.ua + D.fa) * s, vv = hand.clone().sub(sh), held = ch.ht && ch.ht[sn] && ch.ht[sn](t, J)[1] > 0.5, lim = held ? 0.999 : 0.97; if (vv.length() > arm * lim) hand = sh.clone().addScaledVector(vv.normalize(), arm * lim);
       const [el, wr] = ik(sh, hand, D.ua * s, D.fa * s, ap(Mc, ...p['pole' + sn]));
@@ -763,7 +763,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
   }
   // contact: move a hand until pointFn() (a fist centre, a tool face, a tool tip) sits on target; w blends it in (0..1). Poses the character.
   function fit(ch, sn, t, target, pointFn, w = 1, iters = 3) {
-    ch.hoffV = ch.hoffV || {}; const acc = V3();
+    ch.hoffV = ch._hoffT === t ? (ch.hoffV || {}) : {}; ch._hoffT = t; const acc = V3();
     const PO = ch.kind === 'lava_giant' ? poseGiant : pose;   // the giant too (ch-e request)
     for (let i = 0; i < iters; i++) { ch.hoffV[sn] = acc.clone(); ch._c.clear(); PO(ch, t); acc.add(target.clone().sub(pointFn())); }
     ch.hoffV[sn] = acc.multiplyScalar(w); ch._c.clear(); return PO(ch, t);
