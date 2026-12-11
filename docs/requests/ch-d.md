@@ -18,3 +18,6 @@ c07_s020/s021 (Kirito on his bed, the alarm clock) needed a bedroom; built a sma
 - `tools/share.sh` fails from this session (403 on releases), so videos stay local; the lead renders from the branch.
 - `CK.makeHand` meshes are not scaled by `poseHand(k)`: a stand-alone hand with k != 1 must scale its meshes itself (`m.scale.setScalar(k)`), or the fingers float apart.
 - `chdVisK` (kit) re-applies glove/nail visibility after making every part visible (setting all of `KC.o` visible showed the white glove cuff on a bare hand).
+
+## kmarks over cloth (after SPREAD.uCloth = 0)
+Since the hoodie now keeps its colour under a flood, the permanent marks from `lib/kmarks.js` that sit on clothed parts read as stickers on the sleeve and side: the bark patch on the left elbow and the steel patch on the ribs (c07 s012 profile two-shot, ~31 s). Either keep marks only on skin (head, neck, bare hands/forearms) or show them only when that part is bare. ch-d leaves `kmarks` unchanged until you decide.

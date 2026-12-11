@@ -109,9 +109,9 @@ function kiritoTrack() {
     [T.reach, turned(KANG, X * 0.45, SW.clone().multiplyScalar(0.3), { LH: [0.3, 0.3, 1.2], aL: 0, cL: 0.6, lean: 0.12, twist: 0.2, hp: 0.0, poleL: [-0.6, 0.7, -0.4] }), 'in'],
     [T.catch - 0.04, turned(KANG, X, SW, { LH: [0.3, 0.2, 1.5], aL: 1, cL: 0.3, lean: 0.1, twist: 0.15, hp: -0.3, hz: 0.82, poleL: [-0.6, 0.8, -0.3] }), 'out'],
     [T.catch, turned(KANG, X, SW, { LH: [0.3, 0.2, 1.5], aL: 0.93, cL: 0.35, lean: 0.08, twist: 0.12, hp: -0.25, hz: 0.82, poleL: [-0.6, 0.8, -0.3] }), 'snap'],
-    [at('s012', 1.8), turned(KANG, -1.3, SW, { LH: [0.42, 0.3, 1.02], aL: 0, cL: 0.45, lean: 0.04, twist: -0.1, hp: 0.1, hyw: 0.45, hz: 0.81, poleL: [-0.6, 0.8, -0.3] }), 'io'],
-    [T.letgo, turned(KST, -0.9, SW, { LH: [0.42, 0.3, 1.0], cL: 0.5, lean: 0.03, twist: -0.12, hyw: 0.45, poleL: [-0.6, 0.8, -0.3] })],
-    [T.letgo + 0.3, turned(KST, -0.9, SW, { LH: [0.06, 0.24, 0.85], cL: 0.85, lean: 0.06, hyw: 0.1 }), 'io'], [T.out, turned(KST, -0.9, SW, { LH: [0.06, 0.24, 0.85], cL: 0.85 })]];
+    [at('s012', 1.8), turned(KANG, -0.55, SW, { LH: [0.42, 0.06, 1.06], aL: 0, cL: 0.45, lean: 0.04, twist: -0.05, hp: 0.1, hyw: 0.0, hz: 0.81, poleL: [-0.6, 0.8, -0.3] }), 'io'],
+    [T.letgo, turned(KST, -0.55, SW, { LH: [0.42, 0.06, 1.04], cL: 0.5, lean: 0.03, twist: -0.05, hyw: 0.0, poleL: [-0.6, 0.8, -0.3] })],
+    [T.letgo + 0.3, turned(KST, -0.55, SW, { LH: [0.06, 0.24, 0.85], cL: 0.85, lean: 0.06, hyw: 0.0 }), 'io'], [T.out, turned(KST, -0.55, SW, { LH: [0.06, 0.24, 0.85], cL: 0.85 })]];
   return { doorK, benchK, fistK };
 }
 let KT;
@@ -146,9 +146,10 @@ function bramTrack() {
   keys.push([at('s009'), wipe(0)], [at('s009', 0.5), wipe(2)], [at('s009', 1.0), wipe(4)], [at('s009', 1.5), wipe(6)], [at('s011') - 0.01, wipe(7)]);
   const free = PK(BRAM0, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip, RHa: 0.1, LH: [0.1, 0.22, 0.78], LHc: CURL.relax });
   const reach = PK(BRAM0, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip, hyw: 0.45, twist: 0.35, lean: 0.14, hx: 0.78, hy: 0.74, LF: [1.0, 0.92], RF: [0.45, 0.45], LH: [0.48, 0.44, 1.36], LHc: CURL.open, LHr: 1.4, hp: -0.25, poleL: [-0.5, 1, -0.2] });
+  const settle = PK(reach, { hx: 0.5, hy: 0.42, LF: [0.72, 0.62], RF: [0.2, 0.14], hyw: 0.75, twist: 0.08, lean: 0.1, hp: -0.12, LH: [0.45, 0.1, 1.1], poleL: [-0.5, 1, -0.4] });
   keys.push([at('s011'), free], [T.reach - 0.1, free], [T.catch - 0.04, reach, 'out'], [T.catch, PK(reach, { LHc: CURL.grip }), 'snap'],
-    [at('s012', 1.8), PK(reach, { LHc: CURL.grip, LH: [0.52, 0.38, 1.3], hp: -0.15 }), 'io'], [T.letgo - 0.2, PK(reach, { LHc: CURL.grip, LH: [0.5, 0.36, 1.25], hp: -0.1 })],
-    [T.letgo, PK(reach, { LHc: CURL.open, LH: [0.42, 0.34, 1.2], hp: -0.1 }), 'io'], [T.letgo + 0.8, PK(free, { hx: 0.15, hy: 0.1, LF: [0.25, 0.16], hp: 0.0 }), 'io'],
+    [at('s012', 1.8), PK(settle, { LHc: CURL.grip }), 'io'], [T.letgo - 0.2, PK(settle, { LHc: CURL.grip, LH: [0.44, 0.1, 1.08] })],
+    [T.letgo, PK(settle, { LHc: CURL.open, LH: [0.38, 0.12, 1.02] }), 'io'], [T.letgo + 0.8, PK(free, { hx: 0.15, hy: 0.1, LF: [0.25, 0.16], hp: 0.0 }), 'io'],
     [at('s018'), PK(free, { hx: 0.0, hy: 0.0, RH: [0.36, -0.2, 0.92], RHa: 0.05, lean: 0.2, hp: 0.2 })], [at('s018', 0.4), PK(free, { RH: [0.42, -0.25, 1.18], RHa: 1.2, lean: 0.16, hp: 0.1, twist: -0.1 }), 'io'],
     [at('s018', 0.85), PK(free, { RH: [0.42, -0.25, 1.2], RHa: 1.25, lean: 0.17, hp: 0.12, twist: -0.1 })], [at('s018', 1.2), PK(free, { RH: [0.38, -0.2, 0.93], RHa: 0.05, lean: 0.2, hp: 0.22 }), 'io'], [99, PK(free, { RH: [0.38, -0.2, 0.93], RHa: 0.05, lean: 0.2, hp: 0.22 })]);
   return { keys, blows };
@@ -348,7 +349,8 @@ shot(at('s012'), 's012', (t, k) => {
     FX.touchCount(k + 0.15, { t0: 0.15, at: wr, r: 170, color: 'orange', pace: 'mid', tint: '#ffd7a8' });
   } else {   // profile two-shot across the anvil, still holding; a ghost of a little girl's hand flickers over the grip
     const u = EASE.io((k - 1.5) / 1.88);
-    look(V3(-0.75 + 0.15 * u, 5.8, 1.5), V3(0.55, 4.8, 1.3), 24 + 4 * u);
+    { const B = CK.rigC(BR, t); console.log('DBG', t.toFixed(2), 'K', J.hip.x.toFixed(2), J.hip.y.toFixed(2), 'wr', wr.x.toFixed(2), wr.y.toFixed(2), wr.z.toFixed(2), 'B', B.hip.x.toFixed(2), B.hip.y.toFixed(2)); } { const B = CK.rigC(BR, t), mid = J.hc.clone().add(B.hc).multiplyScalar(0.5), d = J.hc.clone().sub(B.hc); d.z = 0; d.normalize(); let pp = V3(d.y, -d.x, 0); if (pp.y > 0) pp.negate();
+      const tg = mid.clone().lerp(wr, 0.35).add(V3(0, 0, 0.05)); look(tg.clone().addScaledVector(pp, 2.5 - 0.45 * u).addScaledVector(d, -1.0).add(V3(0, 0, 0.12)), tg.clone().addScaledVector(d, 0.1), 26 + 6 * u); }
     forgeFrame(t, 'night_rain', 14);
     const fl = 0.35 * Math.exp(-(((k - 2.6) / 0.35) ** 2)) * (0.75 + 0.25 * Math.sin(k * 40));
     if (fl > 0.02) { const [x, y] = chdXY(wr); g.save(); g.globalAlpha = fl; g.globalCompositeOperation = 'screen'; const gr = g.createRadialGradient(x, y, 0, x, y, 70); gr.addColorStop(0, 'rgba(255,220,120,.9)'); gr.addColorStop(1, 'rgba(255,200,60,0)'); g.fillStyle = gr; g.fillRect(x - 80, y - 80, 160, 160); g.restore();

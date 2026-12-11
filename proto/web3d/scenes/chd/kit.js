@@ -48,8 +48,14 @@ buildFace = function (who, t) {
 };
 function chdWetEyes(F, t, k) { for (const s of [-1, 1]) F.fan(ell(s * 0.074 + 0.012, -0.03, 0.012 * k, 0.006 * k, 10), 4, 0.0052); }
 // cast: words-face + talk mouth (wraps the person's faceFg)
+// Bram: the shared chin stubble is one long curved stroke that reads as a second mouth (critic): draw it as a field of short grey dots instead
+function bramFg(F, G2, t) {
+  for (const s of [-1, 1]) { const cx = s * 0.074, y = G2.by + 0.006; F.stroke(quad([cx - s * 0.05, y + G2.bin], [cx, y + 0.012 + G2.arch], [cx + s * 0.05, y + G2.bout - 0.004]), 0.03, 0.014, 0, 0.0062); }
+  const r = rng(77); for (let i = 0; i < 40; i++) { const u = (r() - 0.5) * 0.16, v = -0.148 - 0.028 * r() + 0.9 * u * u; F.fan(ell(u, v, 0.0026, 0.002, 5), 9, 0.0048); }
+  for (const s of [-1, 1]) { F.stroke([[s * 0.118, 0.02], [s * 0.135, 0.008]], 0.004, 0.003, 8, 0.0046); F.stroke([[s * 0.118, 0.032], [s * 0.138, 0.034]], 0.004, 0.003, 8, 0.0046); F.stroke(quad([s * 0.06, -0.04], [s * 0.085, -0.07], [s * 0.08, -0.1]), 0.005, 0.003, 8, 0.0046); }
+}
 function castFaceSetup(ch) {
-  const fg = ch.spec.faceFg;
+  const fg = ch.name === 'bram' ? bramFg : ch.spec.faceFg;
   ch.spec = Object.assign({}, ch.spec, { faceFg(F, G2, t, c) { if (fg) fg(F, G2, t, c); if (G2.mouth0 && G2.talkC) talkMouth(F, G2.talkC, G2); } });
 }
 function castFace(ch, track, tl, t) {
