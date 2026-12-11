@@ -231,7 +231,7 @@ function cracksFx(on, grow, J) { if (!on) { for (const m of CRACK_MESH) m.visibl
 }
 function crackWorld(J, i, u) { const c = CRACKS[i], n = c.pts.length, j = Math.min(n - 1, Math.floor(u * (n - 1))); return J.hip.clone().add(ap(J.Mc, 0, 0, 0.02)).add(chestPt(...c.pts[j]).applyMatrix4(J.Mc)); }
 // props: the diamond (pocket / palm), a steel drip on the road, a burning diamond splinter, a glowing footprint
-const DIA = M(new THREE.OctahedronGeometry(0.022, 0), toon('#f4fbff', '#6a9ad0', { rim: '#ffffff', rimAmt: 1, mid: '#b8d8f4' }), 0.002); DIA.scale.set(1, 1, 0.75); DIA.visible = false;
+const DIA = M(new THREE.OctahedronGeometry(0.034, 0), toon('#f4fbff', '#6a9ad0', { rim: '#ffffff', rimAmt: 1, mid: '#b8d8f4' }), 0.002); DIA.scale.set(1, 1, 0.75); DIA.visible = false;
 const DRIP = M(geo(...ellipGeo(0.22, 0.13, 0.03, 24, 10, (x, y, z) => [x, y * (1 - 0.5 * Math.max(0, x / 0.22)), Math.max(z, -0.005)])), toon('#b8c2cc', '#3a424c', { rim: '#ffffff', rimAmt: 1, mid: '#7a848e' }), 0.004); DRIP.visible = false;
 const SPLINT = M(new THREE.OctahedronGeometry(0.05, 0), toon('#e8f6ff', '#5a8ac8', { rim: '#ffffff', rimAmt: 1 }), 0.003); SPLINT.scale.set(1.6, 0.6, 0.5); SPLINT.visible = false;
 const FOOTPRINT = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ color: hex('#ff5a14'), transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false })); FOOTPRINT.visible = false; scene.add(FOOTPRINT);
