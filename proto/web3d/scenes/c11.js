@@ -35,10 +35,10 @@ const SETOF = sh => /^s0(0\d|1[0-4])/.test(sh) || sh === 's021a' ? 'town' : sh =
 const KT = V3(-0.9, 28.9, townZ(28.9));           // town: under the giant's right foot (the foot lump centre lands here)
 const KO = V3(-1.0, 25.4, townZ(25.4));           // town: out of the foot, beside the parked hatchback (-2.5, 24)
 const GHT = V3(1.41, 28.9 + 1.3 + 0.3 * GS, townZ(33.85) - 0.4);   // the giant's home in town (facing downhill): RF at xf 0.3 lands with its lump on KT
-const RGZ = (x, y) => riverGroundH(x, y);
+const RGZ = (x, y) => RIVER_LIVE.laneZ ? RIVER_LIVE.laneZ(x, y) : Math.max(riverGroundH(x, y), y > 18.9 && y < 23.8 ? 4.34 : -99);   // the embankment lane (bx-sets) behind the north wall
 const GHR = V3(-22.95, 24.9, 3.45);                // river: the giant walks east along the north bank toward the bridge; RF (river side) lands at (-18, 15.5)
 const RFOOT = V3(-18.0, 22.6, 3.6);
-const KB0 = V3(-13.4, 25.6, 0), KP = V3(-16.6, 23.9, 0);   // north bank, punch spot
+const KB0 = V3(-12.6, 22.4, 0), KP = V3(-16.7, 21.5, 0);   // north bank, punch spot
 for (const p of [KB0, KP]) p.z = RGZ(p.x, p.y);
 const KS = V3(-3.05, 4.4, RIVER_DECK);   // after the blast he lands on the bridge deck by the west parapet (c12 opens there)
 // the cooled giant's final pose shared with c12/c13 (ch-F scenes/c12.js): slumped west of the bridge, sunk to the hips
