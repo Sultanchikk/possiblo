@@ -313,6 +313,8 @@ shot(at('s009'), 's009', (t, k) => {
 });
 // s010: TOP-DOWN on the checkers board on the keg: an old hand hops one black piece over three cream ones (clack clack clack)
 const OLDH = CK.makeHand([], toon('#3a2c3e', '#120a14', { rim: '#ffd0a0', rimAmt: 1 }), null, 0.006, { nails: toon('#c8b8c8', '#6a5a6a', { rim: '#ffffff', rimAmt: 0.8 }) });
+for (const m of [OLDH.palm, ...OLDH.f.flat(), ...OLDH.th]) if (m) m.scale.setScalar(1.1);   // makeHand meshes do not follow poseHand's k
+const OLDARM = M(geo(...capsuleGeo(0.3, 0.034, 0.03, 12, 3)), toon('#3a2c3e', '#120a14', { rim: '#ffd0a0', rimAmt: 1 }), 0.005), OLDCUFF = M(geo(...capsuleGeo(0.07, 0.05, 0.05, 12, 3)), toon('#c9b79a', '#6e5a40', { rim: '#ffcf9a' }), 0.005);
 shot(at('s009', 2.42), 's010', (t, k) => {
   setK([K_BENCH, K_BENCH_YAW], KT.benchK); common(t, false, false); sparks(t, []); RAG.visible = false;
   const hops = [[1, 2], [3, 4], [5, 6], [7, 4]], h0 = 0.35, hd = 0.38;   // over (2,3), (4,5), (6,5)
@@ -323,7 +325,7 @@ shot(at('s009', 2.42), 's010', (t, k) => {
   TROPHY.pieces.forEach(([m, pi, pj, w2], q) => { if (q === 0 || !w2) return; const jumped = [[2, 3], [4, 5], [6, 5]].findIndex(([x2, y2]) => x2 === pi && y2 === pj); if (jumped < 0) return; const tk = h0 + (jumped + 0.55) * hd; m.visible = k < tk + 0.12; });
   // the old hand: fingertips on the piece (index + thumb pinch), arm from frame top-left
   const tip = p.clone().add(V3(0, 0, 0.012)), d = V3(0.55, -0.6, -0.58).normalize();
-  CK.poseHand(OLDH, tip.clone().addScaledVector(d, -0.13).add(V3(0, 0, 0.03)), d, V3(0, 0, -1), 1, { LHc: CURL.pinch, LHr: 0, LHf: 0.3 }, 'L', 1.1); CK.handVisible(OLDH, true);
+  CK.poseHand(OLDH, tip.clone().addScaledVector(d, -0.13).add(V3(0, 0, 0.03)), d, V3(0, 0, -1), 1, { LHc: CURL.pinch, LHr: 0, LHf: 0.3 }, 'L', 1.1); CK.handVisible(OLDH, true); { const wr = tip.clone().addScaledVector(d, -0.13).add(V3(0, 0, 0.03)), back = V3(-0.75, 0.45, 0.48).normalize(); OLDARM.visible = OLDCUFF.visible = true; segPlace(OLDARM, wr.clone().addScaledVector(back, 0.32), wr.clone().addScaledVector(back, 0.01)); segPlace(OLDCUFF, wr.clone().addScaledVector(back, 0.36), wr.clone().addScaledVector(back, 0.29)); }
   look(TROPHY.keg.clone().add(V3(0.32, -0.5, 0.62)), TROPHY.keg.clone().add(V3(0.0, 0.03, 0.0)), 34);
   forgeFrame(t, 'fire', 10);
   g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(255,190,110,.35)'; g.fillRect(0, 0, W, H); g.restore();   // memory: warm
@@ -445,7 +447,7 @@ function renderFrame(t) {
   cache.clear(); if (BR) BR._c.clear();
   const [i, k] = chdShot(SH, t); const [, name, fn] = SH[i];
   if (name !== 's020') roomVis(false);
-  RAG.visible = false; CK.handVisible(OLDH, false); for (const [m] of TROPHY.pieces) m.visible = true; TROPHY.pieces[0][0].position.copy(TROPHY.cellAt(1, 2));
+  RAG.visible = false; CK.handVisible(OLDH, false); OLDARM.visible = OLDCUFF.visible = false; for (const [m] of TROPHY.pieces) m.visible = true; TROPHY.pieces[0][0].position.copy(TROPHY.cellAt(1, 2));
   FORGE.fireK = 1; variant(SHOT_VAR[name] || 'night_rain');
   if (name !== 's001') { FORGE_LIVE.doorG.rotation.z = 1.62; FORGE_LIVE.doorG.rotation.x = 0; FORGE_LIVE.doorG.position.z = 0; }   // the door he banged open stays open (rain blows in)
   fn(t, k);
