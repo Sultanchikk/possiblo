@@ -827,15 +827,16 @@ shot(54.3, 57.63, 'garage', (k, d) => {
 const COMB = box(0.15, 0.03, 0.008, mat('#2a2a34', '#0a0a10', { rim: '#ffffff' }), [0, 0, 0], 0.002); SETG.school.add(COMB);
 const MIRROR = plane(0.22, 0.3, new THREE.MeshBasicMaterial({ color: hex('#cfe6f4') }), V3(1.38, 12.0, 1.55), V3(-1, 0, 0)); SETG.school.add(MIRROR);
 shot(57.63, 60.9, 'school', (k, d) => {
-  const ch = PROP.kids[3]; ch._c.clear(); ch.home = [V3(0.95, 12.0, 0), -1.15];   /* turned 3/4 to us, combing */ const cb = Math.sin(k * 5);
-  ch.keys = [[0, P0({ RH: [0.16, -0.16, 1.8 + 0.04 * cb], RHc: CURL.grip, RHr: 0.3, poleR: [0.2, -1, 0.6], LH: [0.05, 0.22, 0.72], hp: -0.08 })]]; ch.face = [[[0, 'normal, level, smile']], [1.4], [[0, 0, 0.1]]]; showP(ch, true); const Jb = CK.pose(ch, k);
-  COMB.visible = true; COMB.position.copy(ch.hands.R.palm.position.clone().add(V3(0.0, 0, 0.06))); COMB.rotation.set(0, 0.3, 0.2);
+  const ch = PROP.kids[3]; ch._c.clear(); ch.home = [V3(0.95, 12.0, 0), -1.15];   /* turned 3/4 to us, combing the back of his hair, elbow out to the side */ const cb = Math.sin(k * 5);
+  ch.keys = [[0, P0({ RH: [-0.02 + 0.03 * cb, -0.2, 1.74], RHc: CURL.grip, RHr: 0.3, poleR: [-0.4, -1, 0.5], LH: [0.05, 0.22, 0.72], hp: -0.08 })]]; ch.face = [[[0, 'normal, level, smile']], [1.4], [[0, 0, 0.1]]]; showP(ch, true); const Jb = CK.pose(ch, k);
+  const pal = ch.hands.R.palm.position.clone(), toP = pal.clone().sub(Jb.hc).normalize(), CT = Jb.hc.clone().addScaledVector(toP, 0.235);   /* the comb teeth on the hair */
+  COMB.visible = true; COMB.position.copy(CT); COMB.lookAt(CT.clone().add(toP)); COMB.rotateY(Math.PI / 2);
   const kw = kWalk(0, 6, { T: 0.48, L: 0.55 }); K(k, [V3(-1.5, 15.3, 0), 0.0], kw, [[[0, 'calm']], [1.0], [[0, 0, -0.3]]]);   /* small, crossing the corridor behind the boy */
-  look(V3(0.5, 11.2, 1.75), V3(0.95, 12.15, 1.55), 30);   /* 3/4 on his face, the corridor behind */
-  over(() => { const hd = Jb.hc.clone().add(V3(0, 0, 0.1)); const r = rng(5); g.save(); g.strokeStyle = 'rgba(40,24,16,0.85)'; g.lineWidth = 2;
-    for (let i = 0; i < 14; i++) { const t0 = (i * 0.21) % 2.6, u = clamp((k - t0) / 1.6, 0, 1); if (u <= 0 || u >= 1) continue; const p2 = hd.clone().add(V3(0.05 + r() * 0.1, (r() - 0.5) * 0.2, -u * 0.9)); const [x, y] = P2(p2);
-      const sw = Math.sin(k * 3 + i) * 12; g.beginPath(); g.moveTo(x + sw, y); g.quadraticCurveTo(x + sw + 8, y + 10, x + sw - 4, y + 22); g.stroke(); } g.restore();
-    popText(k, { t0: 1.6, dur: 1.4, text: '100 / day', at: [W * 0.3, H * 0.25], px: 100, col: '#ffffff', ang: -0.05 }); });
+  look(V3(0.15, 10.75, 1.8), V3(0.95, 12.1, 1.55), 30);   /* 3/4 on him, head and comb clear, the corridor behind */
+  over(() => { const r = rng(5); g.save(); g.lineCap = 'round';   /* hairs come off the comb and drift down past his shoulder */
+    for (let i = 0; i < 10; i++) { const t0 = 0.2 + i * 0.25, u = clamp((k - t0) / 1.4, 0, 1); if (u <= 0 || u >= 1) continue; const p2 = CT.clone().add(V3((r() - 0.5) * 0.08, (r() - 0.5) * 0.08, -u * 0.8)); const [x, y] = P2(p2);
+      const sw = Math.sin(k * 3 + i) * 22 - 70 - u * 90, a = 1 - u * 0.5; for (const [col, lw] of [[`rgba(20,12,6,${a})`, 7], [`rgba(226,176,110,${a})`, 3.5]]) { g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.moveTo(x + sw, y); g.quadraticCurveTo(x + sw + 26, y + 26, x + sw - 10, y + 62); g.stroke(); } } g.restore();
+    popText(k, { t0: 1.4, dur: 1.6, text: '100 / day', at: [W * 0.3, H * 0.25], px: 100, col: '#ffffff', ang: -0.05 }); });
 });
 // ---- s034 (60.90-67.59) alone at the bench: a bark flake falls from his elbow, the calendar flips to another Friday | push in on his face | pull out wide: the small garage, the long list, the sleeping sister, the rain
 const SLEEP = P0({ hz: 0.47, hx: -0.06, lean: 0.95, hp: 0.35, hyw: 0.4, LF: [0.36, 0.13], RF: [0.34, -0.13], LH: [0.42, 0.12, 1.26], RH: [0.42, -0.18, 1.24], LHc: CURL.relax, RHc: CURL.relax, poleL: [-0.5, 1, 0], poleR: [-0.5, -1, 0] });
