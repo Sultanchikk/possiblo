@@ -323,8 +323,8 @@ SHOT.s021a = (t, tl) => { kUse('s021a'); GIANT_ON = true; GIANT.home = [V3(0, 37
   return { cam: [J.hip.clone().add(V3(2.6, -1.8, 0.6)), J.hip.clone().add(V3(0, 0.6, 0.6)), 28], heat: 1, over: [t2 => flashLook(t2, 42.93)] }; };
 SHOT.s021b = (t, tl) => { kUse('s021b'); useGiant('river'); const J = kJ(t), f = facing(J); return { cam: [J.hip.clone().addScaledVector(f, 2.4).add(V3(0.6, 0, 0.6)), J.hip.clone().add(V3(0, 0, 0.5)), 30], giantXF: giantLie }; };
 // ---- s022: slow-motion replay of the punch: in and out; a thin heat line only on the knuckles
-SHOT.s022 = (t, tl) => { kUse('s022'); useGiant('river'); GIANT.keys = [[0, gRiverKeys[3][1]]]; const J = kJ(t), w = KC.o.glR.position.clone(); HEATUR.uO.value.copy(w); HEATUR.uR.value = 0.07; HEATUR.uK.value = 0.9;
-  return { cam: [above(w.clone().add(V3(1.2, -0.8, 0.45)), 0.4), w.clone().add(V3(0, 0, 0.1)), 32], heatR: 1, over: [t2 => { g.save(); g.globalCompositeOperation = 'saturation'; g.fillStyle = 'rgba(128,128,128,0.35)'; g.fillRect(0, 0, W, H); g.restore();
+SHOT.s022 = (t, tl) => { kUse('s022'); GT = T_PUNCH; useGiant('river'); GIANT.keys = [[0, gRiverKeys[3][1]]]; const J = kJ(t), w = KC.o.glR.position.clone(); HEATUR.uO.value.copy(w); HEATUR.uR.value = 0.07; HEATUR.uK.value = 0.9;
+  const u = EASE.io(tl / 3.81); return { cam: [above(w.clone().add(V3(2.3 - 1.0 * u, -1.9 - 0.4 * u, 0.35 - 0.1 * u)), 0.4), w.clone().add(V3(-0.3 * u, 0, 0.15)), 30 + 6 * u], heatR: 1, over: [t2 => { g.save(); g.globalCompositeOperation = 'saturation'; g.fillStyle = 'rgba(128,128,128,0.35)'; g.fillRect(0, 0, W, H); g.restore();
     g.save(); g.font = `700 40px ${FX.FONT.mono}`; g.fillStyle = '#ffffff'; g.globalAlpha = 0.8; g.fillText('REPLAY  ×0.1', 90, H - 80); g.restore(); }] }; };
 // ---- s023: water slams the red-hot right arm; steam shrieks out; he flinches
 SHOT.s023 = (t, tl) => { kUse('s023'); useGiant('river'); const J = kJ(t), f = facing(J), right = V3(f.y, -f.x, 0); HEATUR.uO.value.copy(J.shR); HEATUR.uR.value = 1; HEATUR.uK.value = 0.85 - 0.25 * ss(tl / 1.2);
