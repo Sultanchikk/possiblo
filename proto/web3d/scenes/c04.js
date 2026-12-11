@@ -17,7 +17,7 @@ function capture(name, fn) { const before = new Set(scene.children); fn(); const
 //#include sets/school.js
 //#include sets/home.js
 //#include lib/kmat.js
-KMAT.iron = { b: '#6a6670', m: '#45424a', s: '#1c1a20', sp: '#e8c8a0', k: 0.07, pat: 1, e: 0.45 };   // wrought iron (the anvil)
+KMAT.iron = { b: '#6a6670', m: '#45424a', s: '#1c1a20', sp: '#e8c8a0', k: 0.07, pat: 1, e: 0.22 };   // wrought iron (the anvil)
 
 // ---------------------------------------------------------------- small helpers
 const R = rng(303);
@@ -230,9 +230,22 @@ function buildC04Props() {
     const cab = M(new RoundedBoxGeometry(1.7, 1.5, 0.75, 3, 0.12), pt, 0.008); cab.position.set(0, 0.4, 1.45); PROP.truck.add(cab);
     const ws = plane(1.5, 0.55, toon('#9ac8e0', '#3a5a6a', { rim: '#ffffff', rimAmt: 1 }), V3(0, 1.16, 1.5), V3(0, 1, 0.3)); PROP.truck.add(ws);
     for (const [y, x] of [[1.5, 0.9], [1.5, -0.9], [-1.4, 0.9], [-1.4, -0.9]]) { const w2 = M(new THREE.CylinderGeometry(0.36, 0.36, 0.25, 24), dk, 0.006); w2.position.set(x, y, 0.36); w2.rotation.z = Math.PI / 2; PROP.truck.add(w2); }
-    PROP.dent = M(geo(...ellipGeo(0.02, 0.24, 0.2, 18, 10)), mat('#3a6278', '#10202a'), 0.004); PROP.dent.position.set(-0.905, 0.35, 1.05); PROP.truck.add(PROP.dent);
+    PROP.dent = M(geo(...ellipGeo(0.02, 0.24, 0.2, 18, 10)), mat('#5486a0', '#1a3440', { rim: '#fff0d0', rimAmt: 0.6 }), 0.004); PROP.dent.position.set(-0.905, 0.35, 1.05); PROP.truck.add(PROP.dent);
     PROP.mirror = M(new RoundedBoxGeometry(0.06, 0.16, 0.2, 2, 0.02), cr, 0.004); PROP.mirror.position.set(-0.98, 1.0, 1.6); PROP.truck.add(PROP.mirror);
-    PROP.fistDent = M(geo(...ellipGeo(0.02, 0.06, 0.05, 12, 8)), mat('#4a7a90', '#183040'), 0.003); PROP.fistDent.position.set(0.905, 0.35, 1.05); PROP.truck.add(PROP.fistDent); }
+    PROP.fistDent = new THREE.Group(); PROP.fistDent.position.set(0.905, 0.35, 1.05); PROP.truck.add(PROP.fistDent);   // four knuckle bumps pushed out from inside
+    for (let i = 0; i < 4; i++) { const kb = M(geo(...ellipGeo(0.03, 0.034, 0.03, 12, 8)), mat('#6a9ab0', '#1a3a48', { rim: '#fff0d0', rimAmt: 0.8 }), 0.003); kb.position.set(0.0, (i - 1.5) * 0.07, (i === 0 || i === 3 ? -0.012 : 0)); PROP.fistDent.add(kb); }
+    { const th = M(geo(...ellipGeo(0.025, 0.05, 0.028, 12, 8)), mat('#6a9ab0', '#1a3a48'), 0.003); th.position.set(0, -0.06, -0.09); PROP.fistDent.add(th); }
+    // a real old pickup: side windows, round fenders, headlights, grille, bumpers, bed rails, door seams, handles
+    const gl = toon('#bfe0f0', '#4a6a7a', { rim: '#ffffff', rimAmt: 1, mid: '#8ab0c4' }), ink = mat('#1a2a32', '#06090c');
+    for (const sx of [-1, 1]) { PROP.truck.add(plane(1.05, 0.42, gl, V3(sx * 0.862, 0.45, 1.56), V3(sx, 0, 0)));
+      for (const y of [1.5, -1.4]) { const f = M(new THREE.CylinderGeometry(0.47, 0.47, 0.34, 24, 1, true, -Math.PI / 2, Math.PI), pt, 0.006); f.material.side = THREE.DoubleSide; f.position.set(sx * 0.83, y, 0.36); f.rotation.set(0, 0, Math.PI / 2); PROP.truck.add(f); }
+      for (const y of [1.15, -0.25]) { const sm = M(new THREE.BoxGeometry(0.012, 0.025, 0.6), ink, 0); sm.position.set(sx * 0.905, y, 1.1); PROP.truck.add(sm); }
+      const hd = M(new THREE.BoxGeometry(0.03, 0.14, 0.035), cr, 0.002); hd.position.set(sx * 0.915, 0.0, 1.25); PROP.truck.add(hd);
+      const hl = M(new THREE.CylinderGeometry(0.12, 0.12, 0.05, 20), toon('#fff4c8', '#c0a060', { rim: '#ffffff', rimAmt: 1 }), 0.003); hl.position.set(sx * 0.6, 2.31, 0.88); PROP.truck.add(hl);
+      const rl = M(new THREE.BoxGeometry(0.06, 2.0, 0.06), pt, 0.003); rl.position.set(sx * 0.87, -1.3, 1.13); PROP.truck.add(rl); }
+    const gr = M(new THREE.BoxGeometry(1.0, 0.04, 0.34), cr, 0.003); gr.position.set(0, 2.31, 0.72); PROP.truck.add(gr);
+    for (const y of [2.36, -2.36]) { const bp = M(new RoundedBoxGeometry(1.9, 0.14, 0.16, 2, 0.04), cr, 0.004); bp.position.set(0, y, 0.48); PROP.truck.add(bp); }
+    const tg = M(new THREE.BoxGeometry(1.7, 0.05, 0.4), pt, 0.003); tg.position.set(0, -2.28, 1.1); PROP.truck.add(tg); }
   // the bin he kicks (school)
   PROP.bin = new THREE.Group(); SETG.school.add(PROP.bin);
   { const bg = new THREE.CylinderGeometry(0.2, 0.17, 0.55, 22, 1, true); bg.rotateX(Math.PI / 2); const bm = steelM('#b8c0c8', '#3a4048'); bm.side = THREE.DoubleSide; const b = M(bg, bm, 0.004); b.position.z = 0.275; PROP.bin.add(b); PROP.binBody = b; }
@@ -421,13 +434,13 @@ shot(17.0, 19.0, 'forge:ext_dusk', (k, d) => {
   const keys = wk.concat([[0.82, PK(end, { RH: [-0.12, -0.25, 1.15], RHc: CURL.fist, twist: -0.45, lean: 0.1 }), 'io'], [hitT, PK(end, { RH: [0.62, -0.05, 1.15], RHc: CURL.fist, twist: 0.25, lean: 0.25, LF: [end.LF[0] + 0.2, 0.15] }), 'snap'], [1.95, PK(end, { RH: [0.6, -0.06, 1.15], RHc: CURL.fist, twist: 0.25, lean: 0.25, LF: [end.LF[0] + 0.2, 0.15] })]]);
   B(k, [V3(5.3, 4.55, 0), 0], keys, [[[0, 'normal, level, grim'], [0.85, 'rage, frown, zigzag', 0.05], [1.3, 'normal, level, grim', 0.2]], [], [[0, 0, 0]]], { hammer: false });
   const im = FXC.impactFrame; look(V3(5.75, 2.7, 1.45), door.clone().add(V3(-0.25, 0, 0.05)), 28);
-  pre(() => sepia(0.42)); over(() => { im(k, { t0: hitT, at: door }); popText(k, { t0: hitT, dur: 0.5, text: 'BOOM', at: [W * 0.62, H * 0.28], px: 120, col: '#ffe8b0' }); });
+  over(() => { sepia(0.62); im(k, { t0: hitT, at: door }); popText(k, { t0: hitT, dur: 0.5, text: 'BOOM', at: [W * 0.62, H * 0.28], px: 120, col: '#ffe8b0' }); });
 });
 shot(19.0, 20.17, 'forge:ext_dusk', (k, d) => {
   PROP.truck.visible = true; PROP.dent.scale.set(1, 1, 0.02); PROP.fistDent.visible = true; PROP.mirror.visible = false;
   const fd = PROP.truck.position.clone().add(V3(0.92, 0.35, 1.05)); const u = EASE.snap(clamp(k / 0.18, 0, 1));
   look(fd.clone().add(V3(lerp(2.4, 0.75, u), lerp(-1.6, -0.4, u), 0.1)), fd, 30);
-  pre(() => sepia(0.42));
+  over(() => sepia(0.62));
 });
 // ---- s009 (20.17-23.19) over Bram's shoulder, the anvil between them: "Gloves off. Touch the anvil." (he points with the hammer without looking); Kirito pulls both gloves off and pockets them
 const KA0 = add(KST, { LH: [0.12, 0.24, 0.8], RH: [0.12, -0.24, 0.8], hp: 0.05 });
@@ -484,7 +497,7 @@ shot(31.0, 33.4, 'forge:fire', (k, d) => {
   const u = clamp(k / 2.2, 0, 1); FORGE.fireK = lerp(1, 0.18, u); PROP.minute.rotation.y = u * Math.PI * 2; PROP.hour.rotation.y = 0.4 + u * Math.PI / 6;
   K(k, [V3(1.45, 5.35, 0), -Math.PI / 2 - 0.25], [[0, add(KST, { LH: [0.04, 0.24, 0.72], RH: [0.04, -0.24, 0.72], hp: 0.05 })]], [[[0, 'gritZ']], [], [[0, 0, 0]]], { bareL: true, bareR: true, mat: ['iron', null, 60, V3(0, 0, -9)] });
   B(k, [V3(-0.9, 4.9, 0), -0.6], [[0, P0({ hz: 0.47, hx: -0.06, lean: 0.25 + 0.15 * u, hp: 0.2 + 0.5 * u, LF: [0.38, 0.13], RF: [0.36, -0.13], LH: [0.3, 0.15, 0.72], RH: [0.3, -0.15, 0.72] })]], [[[0, 'normal, level, dash'], [0.9, 'closed, level, dash', 0.4]], [], []], { hammer: false });
-  look(V3(1.9, 2.6, 1.7), V3(0.9, 5.2, 1.4), 26);
+  look(V3(2.0, 2.4, 1.75), V3(0.45, 5.05, 1.25), 22);   // Bram dozing on his stool and the dying forge in frame
   over(() => { const [x, y] = P2(PROP.clock.position); g.save(); g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 3; for (let i = 0; i < 6; i++) { g.beginPath(); g.arc(x, y, 90 + i * 6, -Math.PI / 2 + u * 6.28 - 0.5 - i * 0.12, -Math.PI / 2 + u * 6.28 - i * 0.12); g.stroke(); } g.restore();
     popText(k, { t0: 0.1, dur: 2.0, text: '1 HOUR', at: [x, y + 170], px: 56, col: '#f2ece0', ang: 0 }); });
 });
