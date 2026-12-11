@@ -526,13 +526,14 @@ shot(31.0, 33.4, 'forge:fire', (k, d) => {
 });
 shot(33.4, 35.42, 'home', (k, d) => {
   PROP.dinner.visible = true; const D0 = PROP.dinner.position;
-  const sitD = add(SIT, { LH: [0.35, 0.2, hz2(1.0)], RH: [0.35, -0.2, hz2(1.0)], hp: 0.1 });
+  const sitD = add(SIT, { LH: [0.36, 0.16, 0.86], RH: [0.36, -0.16, 0.86], cL: 0.3, cR: 0.3, hp: 0.1, lean: 0.25 });   /* slumped, forearms on the table */
+  { let sk = null; scene.traverse(m => { if (!sk && m.isMesh && m.material && m.material.map && m.material.isMeshBasicMaterial && Math.abs(m.position.x - 3.9) < 0.01 && Math.abs(m.position.y - 2.1) < 0.01) sk = m; }); if (sk) { sk.material.color.set('#1a2240'); POST.push(() => sk.material.color.set('#ffffff')); } }   /* night outside */
   const dropIn = add(SIT, { hz: 0.75, lean: 0.25, LH: [0.3, 0.25, 1.1], RH: [0.3, -0.25, 1.1] });
   K(k, [D0.clone().add(V3(-0.25, -0.55, 0)), Math.PI / 2], [[0, dropIn], [0.35, sitD, 'in'], [0.45, add(sitD, { hz: 0.53 }), 'out'], [0.6, sitD]], [[[0, 'calm'], [0.7, 'joy', 0.2]], [1.5], [[0, 0, -0.3], [0.9, 0.5, -0.1]]]);
   const salt = clamp((k - 0.8) / 0.35, 0, 1); PROP.salt.position.set(lerp(0.2, -0.1, salt), lerp(0.25, 0.0, salt), 0.795);
   L(k, [D0.clone().add(V3(0.25, 0.55, 0)), -Math.PI / 2], [[0, P0({ hz: 0.53, hx: -0.04, lean: 0.12, LF: [0.38, 0.13], RF: [0.36, -0.13], LH: [0.3, 0.2, 1.0], RH: [0.3, -0.2, 1.0] })], [0.8, P0({ hz: 0.53, hx: -0.04, lean: 0.12, LF: [0.38, 0.13], RF: [0.36, -0.13], LH: [0.3, 0.2, 1.0], RH: [0.32, 0.02, 1.0] })], [1.15, P0({ hz: 0.53, hx: -0.04, lean: 0.25, LF: [0.38, 0.13], RF: [0.36, -0.13], LH: [0.3, 0.2, 1.0], RH: [0.6, 0.0, 1.0], RHc: CURL.open }), 'out']],
     [[[0, 'normal, level, dash'], [0.8, 'happy, level, smile', 0.2]], [0.5], [[0, 0, -0.3]]]);
-  look(D0.clone().add(V3(-1.55, 0.1, 1.4)), D0.clone().add(V3(0, 0, 1.0)), 24);   // medium two-shot across the table
+  look(D0.clone().add(V3(-1.55, 0.35, 1.35)), D0.clone().add(V3(0, 0.05, 0.98)), 24);   /* over his shoulder: Lilia 3/4 front pushing the salt */   // medium two-shot across the table
 });
 // ---- s015a-e (35.42-40.22) a year of evenings in one locked-off frame, the window the clock of the scene: heat (autumn) | hammer (snow) | the first quench cracks (insert) | Lilia brings him back (spring) | the third quench rings clean (summer)
 let SEASON = '';
