@@ -1,7 +1,7 @@
 // c02 "The door handle" (absorb_touch, chunk 2, 74.4 s, session ch-A). One scene for the whole chunk: every shot of
 // film/absorb_touch/shots/c02.yml in order at its dur, merged shots split into their sub-shots. Narration n02.mp3, Lilia lilia_02.mp3 at 38.32.
 // Kirito is six (lib/kmarks.js kidScale), the brass flood and the way back to skin are lib/kmat.js (hoodie stays purple: uCloth 0).
-DUR = 74.38;
+DUR = 74.38; SMEAR_MIN = 9;
 K_BLIND = false; K_BAND = false; CALM = 1;
 const CK = (await import('./scenes/lib/cast.js')).castKit({ THREE, scene, toon, flatM, M, geo, setGeo, ellipGeo, capsuleGeo, tubeGeo, V3, clamp, lerp, ss, rng, hex,
   segPlace, place, Rz, Ry, Rx, mul, ap, ik, keyed, EASE, P, BASE, Face, proj, quad, ell, EMO, eye, brow, mouth, R_HEAD, DIM, texCanvas, ZUP, FACE_MATS });
@@ -423,10 +423,20 @@ redo('s026', (k, t) => { poseKid(t); poseLil(t); MOM.home = [V3(-0.15, 0.85, 0),
 redo('s027', (k, t) => { poseKid(t); poseLil(t); const fp = KC.marks.parts.freckle.position.clone(), u = ss(k / 1.9); homeK(t, ['K', 'lil'], () => look(fp.clone().add(V3(-0.4 + 0.12 * u, 0.05, 0.3 - 0.08 * u)), fp, 40), () => { const [x, y] = FX.project(fp); g.save(); g.globalCompositeOperation = 'screen'; puff(x, y, 70, 0.4, '255,210,110'); g.restore(); }); HOMES.grade(33); });
 redo('s028', (k, t) => { poseKid(t); poseLil(t); const fp = KC.marks.parts.freckle.position.clone(), p = kidRightPalm.clone(), u = ss(k / 2.4), tg = fp.clone().lerp(p, u); homeK(t, ['K', 'lil'], () => look(tg.clone().add(V3(-0.5, 0.35, 0.35)), tg, 34)); HOMES.grade(34); });
 redo('s029', (k, t) => { poseKid(t); poseLil(t); const p = kidRightPalm.clone(); homeK(t, ['K', 'lil'], () => handCam(p, 50), () => { const [x, y] = FX.project(p); g.save(); g.globalCompositeOperation = 'screen'; puff(x, y, 120, 0.25, '255,220,160'); g.restore(); }); HOMES.grade(35); });
-redo('s034', (k, t) => { const on = k > 0.8; setBare(KC, 'L', !on); setBare(KC, 'R', true);
-  poseKid(t, { keys: [[0, PK(AFTER, { LH: [0.3, 0.12, 0.85], cL: 0.2, RH: [0.06, -0.22, 0.74] })]], fit: false }); SPREAD.uRadius.value = 0;
-  DAD.home = [V3(-0.2, 0.5, 0), -0.25]; DAD.keys = [[0, KNEEL], [69.0, PK(KNEEL, { LH: [0.45, 0.06, 0.62], RH: [0.44, -0.04, 0.63] }), 'io'], [69.5, KNEEL, 'io'], [70, KNEEL]]; DAD._c.clear(); CK.pose(DAD, t);
-  homeK(t, ['K', 'dad'], () => look(V3(0.45, 1.5, 0.95), V3(0.1, 0.45, 0.55), 28)); HOMES.grade(40); setBare(KC, 'L', true); });
+redo('s034', (k, t) => { setBare(KC, 'R', true);
+  // 0-0.5: the father kneels in front of him; 0.5-1.4: insert, he works the small white glove on finger by finger (palm, thumb, then each finger)
+  const n = clamp(Math.floor((k - 0.5) / 0.15), -1, 5); setBare(KC, 'L', true);
+  poseKid(t, { keys: [[0, PK(AFTER, { LH: [0.3, 0.12, 0.85], cL: 0.1, RH: [0.06, -0.22, 0.74] })]], fit: false }); SPREAD.uRadius.value = 0;
+  const gloveOn = () => { if (n < 0) return; const parts = [['glL'], ['thL', 'th2L'], ['f0aL', 'f0bL'], ['f1aL', 'f1bL'], ['f2aL', 'f2bL'], ['f3aL', 'f3bL']];
+    for (let i = 0; i <= n; i++) for (const p of parts[i]) KC.o[p].material = KC.o[p].userData.mats.glove;
+    KC.o.gcfL.visible = true; for (let i = 0; i < 4; i++) KC.o['nl' + i + 'L'].visible = n < i + 2; };
+  DAD.home = [V3(-0.2, 0.5, 0), -0.25]; const hp = KC.o.glL.position.clone();
+  DAD.keys = [[0, KNEEL], [70, KNEEL]]; DAD._c.clear();
+  CK.hold(DAD, 'L', () => [hp.clone().add(V3(-0.06, -0.04, -0.03)), k > 0.4 ? 1 : 0]); CK.hold(DAD, 'R', () => [hp.clone().add(V3(-0.02, 0.06, 0.05 + 0.02 * Math.sin(k * 20))), k > 0.4 ? 1 : 0]); CK.pose(DAD, t);
+  if (k < 0.5) homeK(t, ['K', 'dad'], () => { gloveOn(); look(V3(0.45, 1.5, 0.95), V3(0.1, 0.45, 0.55), 28); });
+  else homeK(t, ['K', 'dad'], () => { gloveOn(); look(hp.clone().add(V3(0.08, -0.22, 0.3)), hp.clone(), 45); });
+  HOMES.grade(40); ch_clear(); setBare(KC, 'L', true); });
+function ch_clear() { CK.hold(DAD, 'L', () => [V3(), 0]); CK.hold(DAD, 'R', () => [V3(), 0]); }
 redo('s036', (k, t) => { poseKid(t, { fit: false }); LIL.home = [V3(-0.05, 2.4, 0), Math.PI]; LIL.keys = [[0, PK(LB, { LH: [0.25, 0.1, 0.95], RH: [0.25, -0.1, 0.95], LHc: CURL.grip, RHc: CURL.relax, hp: -0.2 })], [72.4, PK(LB, { LH: [0.25, 0.08, 1.05], RH: [0.25, -0.08, 1.1], hp: -0.1 }), 'io'], [72.88, PK(LB, { LH: [0.2, 0.18, 1.2], RH: [0.2, -0.18, 1.25], hp: 0.1 }), 'io']];
   LIL.gl.L = { on: 1, slide: t2 => 1 - ss((t2 - 71.8) / 0.5) }; LIL.gl.R = { on: t2 => t2 > 72.1 ? 1 : 0, slide: t2 => 1 - ss((t2 - 72.2) / 0.5) };
   LIL.face = [[[0, 'happy, level, smile']], [72.3], [[71.5, -0.2, -0.6]]]; CK.hold(LIL, 'L', () => [V3(), 0]); poseLil(t);
