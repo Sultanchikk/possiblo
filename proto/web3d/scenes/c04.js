@@ -351,8 +351,15 @@ let BLUE = false;
 // motion QA (lead rule): node render3d.mjs c04 --stills /tmp/qa -77 prints CK.qa for every cast character in every shot it is visible in
 let QA_RUN = false;
 function runQA(fps = 10) { const CAST = [BRAM, LIL, ...PROP.kids, ...PROP.town, ...PROP.mourners].filter(Boolean), list = [];
-  QA_RUN = true; for (const S of SH) { renderFrame(S.a + 0.02); for (const ch of CAST) if (ch.all && ch.all.some(m => m.visible)) list.push([ch, S.a + 0.02, S.b - 0.02]); }
-  const r = CK.qa(list, 0, 0, t => renderFrame(t), fps); QA_RUN = false; return r; }
+  QA_RUN = true; for (const S of SH) { renderFrame(S.a + 0.02); for (const ch of CAST) if (ch.all && ch.all.some(m => m.visible)) list.push([ch, S.a + 1.01 / fps, S.b - 0.02]); }
+  // the shots pose the cast on shot-local time k = t - S.a; CK.qa reads them on global t: after each frame, shift keys/home/holds to global time
+  const loc = (f, a) => typeof f === 'function' ? (tt, ...r) => f(tt - a, ...r) : f;
+  let saved = [];   // undo the previous frame's wrapping first (keys set once at load are not re-set by every shot)
+  const pre = t => { for (const [ch, K, H, ht, fo] of saved) { ch.keys = K; ch.home = H; ch.ht = ht; ch.fo = fo; } saved = [];
+    renderFrame(t); const S = SH.find(s => t >= s.a && t < s.b) || SH[SH.length - 1], a = S.a;
+    for (const ch of CAST) { saved.push([ch, ch.keys, ch.home, ch.ht && { ...ch.ht }, ch.fo && { ...ch.fo }]); if (ch.ht) ch.ht = { ...ch.ht }; if (ch.fo) ch.fo = { ...ch.fo }; const K0 = ch.keys; ch.keys = typeof K0 === 'function' ? tt => K0(tt - a) : tt => keyed(K0, tt - a); ch.home = loc(ch.home, a);
+      for (const o of [ch.ht, ch.fo]) if (o) for (const sd in o) o[sd] = loc(o[sd], a); } };
+  const r = CK.qa(list, 0, 0, pre, fps); QA_RUN = false; return r; }
 function renderFrame(t) {
   if (t === -77) { runQA(); return; }
   cache.clear(); const S = SH.find(s => t >= s.a && t < s.b) || SH[SH.length - 1], k = t - S.a; const n = showSet(S.set);
