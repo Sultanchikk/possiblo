@@ -499,7 +499,7 @@ shot(20.17, 23.19, 'forge:fire', (k, d) => {
     G0.position.copy(p); G0.quaternion.setFromRotationMatrix(mul(Rz(KANV[1]), Ry(1.3))); void h; });
   const bk = [[0, PK(TONGSHOLD, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip })], [0.25, PK(TONGSHOLD, { RH: [0.5, -0.15, 1.12], RHc: CURL.grip, RHa: 0.25, hyw: 0.0 }), 'out'], [1.2, PK(TONGSHOLD, { RH: [0.5, -0.15, 1.12], RHc: CURL.grip, RHa: 0.2 })], [1.6, PK(TONGSHOLD, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip })]];
   const Jb = B(k, BANV, bk, [[[0, 'normal, level, dash']], [2.4], [[0, 0, -0.7]]], { tongs: true, lips: ['bram_01', 0.0] }); FORGE_LIVE.bar.visible = false;
-  look(Jb.hc.clone().add(V3(-1.05, 0.75, 0.45)), J.hc.clone().add(V3(0, 0, -0.55)), 30);   // the anvil between them in the lower third
+  { const dv = J.hc.clone().sub(Jb.hc).setZ(0).normalize(), sd = V3(-dv.y, dv.x, 0); look(Jb.hc.clone().addScaledVector(dv, -0.55).addScaledVector(sd, 0.75).add(V3(0, 0, 0.15)), J.hc.clone().add(V3(0, 0, -0.5)), 28); }   /* over Bram's shoulder but wide of his head: Kirito's hands at chest height read */
 });
 // ---- s010 (23.19-24.59) touch_count (slow, three clumsy ticks) on the anvil face; iron floods up the left arm to the shoulder | Bram taps the iron forearm: a deep bell tone
 const ANV_TOUCH = V3(0.36, 4.12, 0.845);
