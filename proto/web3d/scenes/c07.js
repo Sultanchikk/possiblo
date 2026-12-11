@@ -354,6 +354,7 @@ shot(at('s012'), 's012', (t, k) => {
     forgeFrame(t, 'night_rain', 13);
     FX.touchCount(k + 0.15, { t0: 0.15, at: wr, r: 170, color: 'orange', pace: 'mid', tint: '#ffd7a8' });
   } else {   // profile two-shot across the anvil, still holding; a ghost of a little girl's hand flickers over the grip
+    if (KC.marks && KC.marks.parts) for (const n of ['bark', 'barkRip', 'barkFray', 'tung', 'tungRip']) if (KC.marks.parts[n]) KC.marks.parts[n].visible = false;   // the elbow and rib marks read as stickers at this size
     const u = EASE.io((k - 1.5) / 1.88);
     { const B = CK.rigC(BR, t), mid = J.hc.clone().add(B.hc).multiplyScalar(0.5), d = J.hc.clone().sub(B.hc); d.z = 0; d.normalize(); let pp = V3(d.y, -d.x, 0); if (pp.y > 0) pp.negate();
       const tg = mid.clone().lerp(wr, 0.35).add(V3(0, 0, 0.05)); look(tg.clone().addScaledVector(pp, 2.5 - 0.45 * u).addScaledVector(d, -1.0).add(V3(0, 0, 0.12)), tg.clone().addScaledVector(d, 0.1), 26 + 6 * u); }
