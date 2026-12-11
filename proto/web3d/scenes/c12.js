@@ -170,12 +170,12 @@ function marks(t) {
 const HAM = CK.hammerProp({ len: 0.34 }); for (const m of HAM.children) if (m.material && m.material.userData && m.material.userData.U && m.material.userData.U.uBase) { }
 HAM.children[1].material = CK.toonT('#7a8290', '#1a1c22', { map: CK.TX.steel, ts: 14, rim: '#e8f0ff', rimAmt: 1, spec: 0.6, specCol: '#f4f8ff', mid: '#4a505a' });
 HAM.children[2].material = HAM.children[1].material;
-const HAM_T0 = 19.38;   // release
+const HAM_T0 = 19.38, HAM_G = 8.5;   // release; a cheated faster fall so the splash lands inside s013   // release
 function hammer(t) {
   if (t < HAM_T0) { const gl = KC.o.glR, X = V3(1, 0, 0).applyQuaternion(gl.quaternion), Y = V3(0, 1, 0).applyQuaternion(gl.quaternion), Z = X.clone().cross(Y);
     HAM.position.copy(gl.position).addScaledVector(Z, -0.022).addScaledVector(X, 0.012); HAM.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z)); HAM.visible = true; HAM.userData.p0 = HAM.position.clone(); HAM.userData.q0 = HAM.quaternion.clone(); return; }
-  const k = t - HAM_T0, z = HAM.userData.p0.z - 4.9 * k * k, inW = z < 0.05;
-  HAM.position.copy(HAM.userData.p0).add(V3(-0.9 * Math.min(k, 0.9), 0, 0)); HAM.position.z = inW ? Math.max(-0.6, 0.05 - (k - Math.sqrt((HAM.userData.p0.z - 0.05) / 4.9)) * 0.9) : z;
+  const k = t - HAM_T0, z = HAM.userData.p0.z - HAM_G * k * k, inW = z < 0.05;
+  HAM.position.copy(HAM.userData.p0).add(V3(-0.9 * Math.min(k, 0.9), 0, 0)); HAM.position.z = inW ? Math.max(-0.6, 0.05 - (k - Math.sqrt((HAM.userData.p0.z - 0.05) / HAM_G)) * 0.9) : z;
   HAM.quaternion.copy(HAM.userData.q0).multiply(new THREE.Quaternion().setFromAxisAngle(V3(0, 0, 1), k * 2.2)); HAM.visible = HAM.position.z > -0.5;
 }
 // the right glove after his teeth pull it off: an empty glove that falls down the rock
@@ -294,7 +294,9 @@ const SHOTS = [
   { id: 's010', a: 15.89, b: 17.29, v: 'cooling', dof: 1, cam: u => [MEET_A.clone().add(V3(-1.75, 0.45, 0.42)), MEET_A.clone().add(V3(0.35, 0.05, 0.22)), 30] },
   { id: 's011', a: 17.29, b: 18.2, v: 'cooling', cam: u => { const f = V3(Math.cos(YAW_A), Math.sin(YAW_A), 0), r = V3(f.y, -f.x, 0); return [KA.clone().add(V3(-0.25, -1.7, 1.55)), KA.clone().add(V3(0, 0.1, 1.05)), 30]; } },
   { id: 's012', a: 18.2, b: 19.18, v: 'cooling', dof: 1, cam: u => { const J = rig('K', 18.7), f = V3(Math.cos(YAW_A), Math.sin(YAW_A), 0), r = V3(f.y, -f.x, 0); const m = KC.o.glR.position.clone(); return [m.clone().addScaledVector(r, 0.32).addScaledVector(f, 0.42).add(V3(0, 0, 0.02)), m.clone().add(V3(0, 0, -0.04)), 32 + 6 * EASE.io(u)]; } },   /* on the grip itself: the elbow mix pushed into his belly */
-  { id: 's013', a: 19.18, b: 20.58, v: 'cooling', cam: u => { const p = HAM.position.clone(), p0 = HAM.userData.p0 || p; const q = V3(p.x, p.y, Math.max(p.z, -0.1)); return [q.clone().add(V3(-0.7, -0.35, 1.3)), q.clone(), 34]; } },
+  { id: 's013', a: 19.18, b: 20.58, v: 'cooling', cam: u => { const p0 = HAM.userData.p0 || HAM.position.clone(), w = V3(p0.x - 0.8, p0.y, 0.05), k = ss((19.18 + 1.4 * u - 19.3) / 0.75);   /* fixed over the parapet: tilt from the hand down to the water; the hammer falls away from us */
+    if (u > 0.3) return [w.clone().add(V3(0.9, -2.2, 1.1)), w.clone().add(V3(0, 0, 0.25)), 32];   /* cut down to the water: the hammer drops in, splash, rings */
+    return [p0.clone().add(V3(-0.75, -1.1, 0.45)), p0.clone().lerp(w, k), 30]; }, noClear: true },
   { id: 's014', a: 20.58, b: 22.08, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 0.95).add(V3(0, 0, -0.04)), VHC.clone().add(V3(0, 0, 0.0)), 42] },
   { id: 's015', a: 22.08, b: 24.08, v: 'cooling', mem: 'hands' },
   { id: 's016', a: 24.08, b: 26.18, v: 'cooling', cam: u => { const k = EASE.io(u); return [(c => { c.z = Math.max(c.z, topAt(c.x, c.y) + 0.5); return c; })(KC_AT.clone().addScaledVector(VF, 3.6).addScaledVector(VL, 0.9).add(V3(0, 0, lerp(1.5, 1.3, k)))), KC_AT.clone().addScaledVector(VL, lerp(0.7, 0.2, k)).add(V3(0, 0, lerp(0.1, 1.0, k))), 30]; } },   /* high enough to see over the ridge: both climbers from the first frame */
@@ -405,6 +407,12 @@ const RING = {
 };
 function rings(t, S) {
   let shake = [0, 0];
+  if (S.id === 's013' && HAM.userData.p0) { const p0 = HAM.userData.p0, th = HAM_T0 + Math.sqrt(Math.max(0, p0.z - 0.05) / HAM_G), k = t - th;   /* splash, rings and bubbles where the hammer meets the river */
+    if (k > 0) { const [x, y] = FX.project(V3(p0.x - 0.81, p0.y, 0.05)), r = rng(9); g.save();
+      for (let i = 0; i < 3; i++) { const kk = k - i * 0.18; if (kk <= 0) continue; const e = Math.min(1, kk / 0.9); g.strokeStyle = `rgba(220,235,255,${0.75 * (1 - e)})`; g.lineWidth = 4; g.beginPath(); g.ellipse(x, y, 30 + 220 * e, (30 + 220 * e) * 0.45, 0, 0, 7); g.stroke(); }
+      if (k < 0.45) { const e = k / 0.45; g.fillStyle = `rgba(225,240,255,${0.9 * (1 - e)})`; for (let i = 0; i < 40; i++) { const a = -Math.PI * r(), v = 200 + 380 * r(); g.beginPath(); g.ellipse(x + Math.cos(a) * v * e, y + Math.sin(a) * v * e * 1.3 + 500 * e * e, 4 + 5 * r(), 6 + 6 * r(), 0, 0, 7); g.fill(); } }
+      for (let i = 0; i < 6; i++) { const b0 = 0.15 + 0.12 * i; if (k < b0) continue; const e = Math.min(1, (k - b0) / 0.5), bx = x + (r() - 0.5) * 60; g.strokeStyle = `rgba(200,220,240,${0.7 * (1 - e)})`; g.lineWidth = 2; g.beginPath(); g.arc(bx, y - 10 * e, 4 + 3 * r(), 0, 7); g.stroke(); }
+      g.restore(); } }
   if (S.id === 's010') { const r = FX.touchCount(t, { t0: T_LGRAB, pace: 'snap', color: 'yellow', at: KC.o.glL.position.clone(), r: 120, tint: '#ffe9b0' }); shake = r.shake; }
   for (const k of S.ring || []) { const R = RING[k], tt = S.id === 's029' ? R.t0 + R.ticks[2] + 0.55 : t, pr = FX.project(R.at());
     const rad = { s020: 150, s022: 110, s023b: 160, s024: 140, s025: 160, s026: 70, s027: 120, s029: 120 }[S.id] || 120;
