@@ -105,6 +105,8 @@ Every session adds what it learned here, so the next session starts smarter. New
 - Props aimed with `cam.position` jumped on a shot's first frame (the camera is still the previous shot's) → derive camera-relative directions from the shot's own camera formula.
 - Near-miss arms aimed at the lens overlapped the target hand on screen or filled the frame → move them parallel to the image plane, aim at the hand's middle (not the wrist), and make sleeves long enough to leave the frame.
 
+- Black balls on a long coat front were the thighs poking through the open coat, not joint spheres → probe the meshes at the spot before fixing; close and widen the coat (skirt `o` can be tuned per scene), hide the leg tubes the coat covers, and keep cameras from looking up under the hem.
+
 ## Chunks c07-c09 (ch-d, 2026-12-11)
 - A giant (Vey, 3 m) in a 3.6 m room blocks every camera placed "in front of the action" → put the camera behind the small character (Bram) and shoot past him at the giant; check each still for a foreground body filling the frame → `scenes/c08.js` s002b/s002d.
 - A dent/normal built from `armDir × up` breaks when the arm hangs straight down (zero cross product) → build normals from the body frame (`ap(J.Mc, 1, 0, 0)`) projected off the bone → c08 `DENT`.
