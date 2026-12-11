@@ -109,7 +109,7 @@ function kiritoTrack() {
     [T.reach, turned(KANG, X * 0.45, SW.clone().multiplyScalar(0.3), { LH: [0.3, 0.3, 1.2], aL: 0, cL: 0.6, lean: 0.12, twist: 0.2, hp: 0.0, poleL: [-0.6, 0.7, -0.4] }), 'in'],
     [T.catch - 0.04, turned(KANG, X, SW, { LH: [0.3, 0.2, 1.5], aL: 1, cL: 0.3, lean: 0.1, twist: 0.15, hp: -0.3, hz: 0.82, poleL: [-0.6, 0.8, -0.3] }), 'out'],
     [T.catch, turned(KANG, X, SW, { LH: [0.3, 0.2, 1.5], aL: 0.93, cL: 0.35, lean: 0.08, twist: 0.12, hp: -0.25, hz: 0.82, poleL: [-0.6, 0.8, -0.3] }), 'snap'],
-    [at('s012', 1.8), turned(KANG, -0.55, SW, { LH: [0.42, 0.06, 1.06], aL: 0, cL: 0.45, lean: 0.04, twist: -0.05, hp: 0.1, hyw: 0.0, hz: 0.81, poleL: [-0.6, 0.8, -0.3] }), 'io'],
+    [at('s012', 1.8), turned(KANG, -0.55, SW, { LH: [0.42, 0.06, 1.06], aL: 0, cL: 0.45, lean: 0.04, twist: -0.05, hp: 0.38, hyw: 0.0, hz: 0.81, poleL: [-0.6, 0.8, -0.3] }), 'io'],
     [T.letgo, turned(KST, -0.55, SW, { LH: [0.42, 0.06, 1.04], cL: 0.5, lean: 0.03, twist: -0.05, hyw: 0.0, poleL: [-0.6, 0.8, -0.3] })],
     [T.letgo + 0.3, turned(KST, -0.55, SW, { LH: [0.06, 0.24, 0.85], cL: 0.85, lean: 0.06, hyw: 0.0 }), 'io'], [T.out, turned(KST, -0.55, SW, { LH: [0.06, 0.24, 0.85], cL: 0.85 })]];
   return { doorK, benchK, fistK };
@@ -367,7 +367,7 @@ shot(at('s012'), 's012', (t, k) => {
 shot(at('s014'), 's014', (t, k) => {
   setK([K_ANV, K_ANV_YAW], KT.fistK); common(t, true, true); sparks(t, []); CHD.kWet = clamp((k - 1.6) / 0.5, 0, 1);
   const J = rig('K', story(t)), B = CK.rigC(BR, t);
-  look(ots(B.hc, J.hc, 0.85, 0.72).add(V3(0, 0, 0.22)), J.hc.clone().add(V3(0, 0, -0.08)), 36);
+  look(ots(B.hc, J.hc, 0.95, 0.72).add(V3(0, 0, 0.18)), J.hc.clone().add(V3(0, 0, -0.32)), 30);
   forgeFrame(t, 'night_rain', 15); CHD.kWet = 0;
   chdDOF(W * 0.55, H * 0.42, W * 0.25, H * 0.42, 9);
 });
