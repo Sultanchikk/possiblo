@@ -11,7 +11,7 @@
 //   sunrise (soft gold, mist, moss starting), dusk (deep blue, lamps warming up, no hill).
 scene.background = hex('#100810'); scene.fog = new THREE.FogExp2(hex('#2a1418'), 0.016);
 cam.far = 900;
-K_BLIND = false; if (typeof K_BAND !== 'undefined') K_BAND = false;   // absorb_touch: no head band (lead 2026-12-11); guarded until the core flag reaches this branch
+K_BLIND = false; if (typeof K_BAND !== 'undefined') K_BAND = false; if (typeof CALM !== 'undefined') CALM = 1;   // absorb_touch: no head band (lead 2026-12-11); guarded until the core flag reaches this branch
 K_FACE = [[[0, 'calm']], [0.7, 2.6, 4.4], []];
 const RIVER = { light: 'lava', hill: 1 };
 const DECK = 5.6, BW = 7.2, BL = 44, HILL = V3(-20, 1, 0);
