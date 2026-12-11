@@ -539,8 +539,8 @@ S(31.96, 33.9, 'c05_s020', { cam: (t, u) => look(V3(0.55, 0.42, 1.55), V3(2.6, 1
 // s021 top-down from the rafters: the hole, Bram and Lilia over its rim, dust; one last plank drops; odometer 1,300 kg
 S(33.9, 35.98, 'c05_s021', { cel: true, cam: (t, u) => look(V3(2.26, 1.62, 3.32), V3(2.2, 1.86, 0), 21 + 3 * u), dof: 0,
   ov: (t, st) => FX.odometer(t, { t0: 34.15, value: 1300, suffix: ' kg', at: [W * 0.58, H * 0.2], anchor: V3(KX, KY, -1.3), size: 100, dur: 1.15, hold: 0.6 }) });
-// s022 cellar, low from the floor: he sits up in a crater of broken flags inside the shaft of light, looks up at the hole
-S(35.98, 38.0, 'c05_s022', { v: 'cellar', cel: true, cam: (t, u) => look(V3(2.5, 0.72, CEL_Z + 0.22), V3(2.15, 1.95, CEL_Z + 1.12), 34), dof: 0 });
+// s022 cellar, wide and low from the barrels' corner: he lies in the shaft of light, sits up and looks up; the camera tilts with him to the hole (Bram peering down)
+S(35.98, 38.0, 'c05_s022', { v: 'cellar', cel: true, cam: (t, u) => { const k = EASE.io(clamp((t - 36.75) / 0.8, 0, 1)); look(V3(3.0, 2.65, CEL_Z + 0.35), V3(2.1, 1.8, CEL_Z + 0.8 + 0.55 * k), 17); }, dof: 0 });
 // s023 pan along the shelves: jar after jar smashed, pickles on the floor, brine dripping; he turns his head to follow
 S(38.0, 40.2, 'c05_s023', { v: 'cellar', cel: true, cam: (t, u) => { const e = EASE.io(u); look(V3(1.7, 0.85, CEL_Z + 1.35), V3(lerp(0.6, 3.0, e), 3.4, CEL_Z + 0.75 + 0.2 * e), 24); }, dof: 1 });
 // s024 comedy insert: two intact jars side by side; one wobbles, almost tips, settles
