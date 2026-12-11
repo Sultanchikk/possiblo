@@ -248,3 +248,5 @@ Every session adds what it learned here, so the next session starts smarter. New
 - **Stone faces: ink goes dark.** White face strokes (brows, lids, mouth) on a stone or grey face read as stickers or second brows. Swap face material index 0 to a near-black groove colour while the face is stone (`VB.FACE_STONE`), and keep the rim on stone matte. A bright fresnel rim reads as a glass helmet.
 - **The arm makes the contact, not the head.** For a palm on someone's cheek, stand far enough away that the arm is nearly straight and lean the torso back slightly. If the heads overlap, the hand reads as a stub coming out of a face.
 - **Two black hands need a colour split.** When one hand covers another and both are black, give the covering hand the material of its arm (stone grey), or nobody can tell whose hand is on top.
+
+- **Lead: ffmpeg inside a `while read` loop eats the loop's input.** check_core.sh checked only the first scene, then tried to open scene "0". Rule: in shell loops that read a file, read it from fd 3 (`while read … <&3; done 3< file`) or pass `-nostdin` to ffmpeg.
