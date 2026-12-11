@@ -416,7 +416,7 @@ shot(at('s019'), 's019', (t, k) => {
   setK([V3(FORGE_X1 + 2.4, -2.2 - 1.15 * k, 0), -Math.PI / 2], [[0, walk]]); common(t, true, false); sparks(t, []);
   const u = EASE.io(k / 2.53);
   look(V3(FORGE_X1 + 3.7, 1.6 + 2.5 * u, 1.8 + 0.5 * u), V3(FORGE_X1 + 1.7, -5.5, 0.9), 26 - 4 * u);
-  forgeFrame(t, 'ext_night', 20, { rain: 170 });
+  forgeFrame(t, 'ext_night', 20, { rain: 170 }); g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = 'rgb(34,30,44)'; g.fillRect(0, 0, W, H); { const gr = g.createRadialGradient(W * 0.95, H * 0.85, 0, W * 0.95, H * 0.85, H * 0.9); gr.addColorStop(0, 'rgba(255,150,60,.35)'); gr.addColorStop(1, 'rgba(255,150,60,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); } g.restore();   // lift the night a little; warm forge spill from frame right
 });
 // ---------------------------------------------------------------- s020/s021: home: TOP-DOWN on the bed, gloves on; then the alarm clock insert (two tries at the knob, set to six)
 shot(at('s020'), 's020', (t, k) => {
