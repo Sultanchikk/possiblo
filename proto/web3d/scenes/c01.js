@@ -212,10 +212,10 @@ shot(2.1, 4.5, 's002a', (k, t) => {
 shot(4.5, 6.41, 's003', (k, t) => {
   setLook('town'); show('town', 'giant');
   const gt = S2.fl + 0.9 + k * 0.4, J = poseG(gt, S2.gh); giantDrips(t, J);
-  const u = EASE.io(clamp(k / 1.55, 0, 1)), f = ap(J.Mh, 1, 0, 0), hc = J.hc;
+  const u = EASE.io(clamp(k / 1.05, 0, 1)), f = ap(J.Mh, 1, 0, 0), hc = J.hc;
   const p0 = J.knR.clone().add(V3(7.5, -16, -3.5)), p1 = hc.clone().addScaledVector(f, 13).add(ap(J.Mh, 0, 1.0, -0.4));
   const t0 = J.knR.clone().add(V3(0, 0, 1.5)), t1 = hc.clone().add(ap(J.Mh, 0, 0, 1.25));
-  look(p0.clone().lerp(p1, u), t0.clone().lerp(t1, EASE.io(clamp(k / 1.3, 0, 1))), lerp(26, 52, u));
+  look(p0.clone().lerp(p1, u), t0.clone().lerp(t1, EASE.io(clamp(k / 0.9, 0, 1))), lerp(26, 52, u));
   TOWN.live(t); out3d(); steamAt(t, hc.clone().add(ap(J.Mh, 2.5, 0, 2.2)), 18, 3.5, 5, 0.22 * u, 6); TOWN.rain2d(Math.floor(t * 30)); TOWN.grade(3); rainFG(t, 50, 0.3);
 });
 // ---- c01_s004 (6.41-10.95) town square, flashback: match cut on the eyes, pull back to Vey (3 m concrete) by the fountain, people keep their distance, pigeons lift; push back in
@@ -288,7 +288,7 @@ shot(20.15, 22.15, 's009', (k, t) => {
   setLook('town'); show('town', 'K', 'giant');
   poseK(t, KH, KREV); poseG(10.5 + k * 0.3, gHome(10.5, 120, -4));
   const sp = KC.marks.parts.shoulder.position, J = rig('K', t), out = ap(J.Mc, -0.1, 1, 0.5).normalize();
-  look(sp.clone().add(ap(J.Mc, 0.75, 0.45, 0.02)).add(V3(0, 0, k * 0.015)), sp.clone().add(ap(J.Mc, 0.0, -0.05, -0.12)), 36, 0.0);
+  look(sp.clone().add(ap(J.Mc, 0.75 + 0.25 * k, 0.45 + 0.25 * k, 0.02)).add(V3(0, 0, k * 0.015)), sp.clone().add(ap(J.Mc, 0.0, -0.05, -0.12)), 36, 0.0);   // eases back so the rising arm never crosses the lens
   TOWN.live(t); out3d();
   // drops land on the steel and flash to steam; a few bounce off as beads
   const r = rng(Math.floor(t * 12)); g.save(); g.globalCompositeOperation = 'screen'; const [sx, sy] = FX.project(sp);
@@ -348,7 +348,7 @@ shot(30.8, 31.7, 's015', (k, t) => {
   setLook('town'); show('town', 'K', 'giant');
   poseK(t, KH, KREV); const J = poseG(12.5 + k * 0.2, gHome(12.5, 64, -2)); giantDrips(t, J);
   const hp = KC.o.glR.position.clone(), Jk = rig('K', t);
-  look(hp.clone().add(ap(Jk.Y, 0.12, -0.5, 0.02)), hp.clone().add(ap(Jk.Y, 0.14, 0.4, 0.05)), 40);
+  look(hp.clone().add(ap(Jk.Y, 0.36, -0.42, 0.08)), hp.clone().add(ap(Jk.Y, 0.0, 0.04, 0.0)), 42);   // 3/4 on the knuckles, the street (bokeh) behind
   FX.split(GRP.K.concat(KC.marks.all), () => FX.bokehBG(t, { thr: 120, blur: 26, dark: 0.9 }));
   // rain streams off the knuckles
   const [x, y] = FX.project(hp.clone().add(V3(0, 0, -0.04))); g.save(); g.strokeStyle = 'rgba(230,230,255,.55)'; g.lineWidth = 3; for (let i = 0; i < 5; i++) { const ph = (t * 3 + i * 0.21) % 1; g.beginPath(); g.moveTo(x - 60 + i * 30, y + 20 + ph * 200); g.lineTo(x - 60 + i * 30, y + 40 + ph * 200); g.stroke(); } g.restore();
