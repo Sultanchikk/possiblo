@@ -531,6 +531,7 @@ shot(16.5, 19.37, 'garage', (k0, d) => {
 });
 // ---- s011 (19.37-21.24) "Your shirt does not." close: the sleeve seam rips at the shoulder and the sleeve slides off the rubber arm; reaction close: Lilia snorts
 shot(19.37, 20.4, 'garage', (k, d) => {
+  window.BULBL.intensity = 0.0; window.BULB.material.color.set('#3a3020'); pre(() => { g.fillStyle = 'rgba(2,2,10,0.6)'; g.fillRect(0, 0, W, H); });   /* the light stays off after the yank: moonlight only */
   const arm = sitFace({ LH: [0.45, 0.32, hz2(0.97)], RH: [0.4, -0.2, hz2(0.97)], cL: 0.1, prL: 0.2, hp: 0.25, hyw: 0.55, twist: 0.12 });
   const J = K(k, KSEAT, [[0, add(arm, { LH: [0.52, 0.36, hz2(1.05)] })], [0.25, arm, 'out']], [[[0, 'calm'], [0.2, 'shock', 0.06], [0.6, 'oops', 0.15]], [], [[0, -0.2, -0.3], [0.2, 0.7, -0.4], [0.55, 0.9, -0.6]]], { bareL: true, mat: RUB, cloth: 0 });
   const rip = 0.2, sl = clamp((k - rip) / 0.55, 0, 1);
@@ -548,6 +549,7 @@ shot(19.37, 20.4, 'garage', (k, d) => {
   over(() => GARAGE.moths(19.37 + k));
 });
 shot(20.4, 21.24, 'garage', (k, d) => {
+  window.BULBL.intensity = 0.0; window.BULB.material.color.set('#3a3020'); pre(() => { g.fillStyle = 'rgba(2,2,10,0.6)'; g.fillRect(0, 0, W, H); });   /* the light stays off after the yank: moonlight only */
   const lp = P0({ hp: 0.1, hyw: 0.25, lean: 0.1, RH: [0.32, -0.04, 1.3], RHc: CURL.relax, RHr: 1.2, LHc: CURL.hold, poleR: [0.2, -1, -0.8] });
   const J = L(k, LBOOK, [[0, P0({ lean: 0.05, LHc: CURL.hold })], [0.12, lp, 'snap'], [0.84, add(lp, { lean: 0.16, hp: 0.22, hz: 0.77 }), 'io']], [[[0, 'normal, raised, o'], [0.1, 'happy, raised, smile', 0.05]], [], [[0, 0.5, -0.2]]], { ht: { L: holdBook().L } });
   placeBook(J, { pencil: false }); const sh = Math.sin(k * 38) * 0.012 * env(k, 0.12, 0.84); LIL.o.head.position.z += sh; LIL.o.face.position.z += sh;
