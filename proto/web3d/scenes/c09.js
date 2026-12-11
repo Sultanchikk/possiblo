@@ -92,7 +92,7 @@ function barHalf(hot) { const g2 = new THREE.Group(); const m = M(new THREE.BoxG
 const BA1 = barHalf(false), BA2 = barHalf(false), BA2b = barHalf(false), BA2c = barHalf(true), BB1 = barHalf(false), BB2 = barHalf(false);
 const BAR_A_OLD = new THREE.Group(), BAR_A = BAR_A_OLD, BAR_B = new THREE.Group();
 
-const GHOSTMARK = (() => { const tx = texCanvas(256, 512, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = 'rgba(235,215,190,.55)'; c.filter = 'blur(6px)'; c.fillRect(w * 0.12, h * 0.04, w * 0.76, h * 0.16); c.fillRect(w * 0.43, h * 0.18, w * 0.14, h * 0.74); });
+const GHOSTMARK = (() => { const tx = texCanvas(256, 512, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = 'rgba(235,215,190,.16)'; c.filter = 'blur(12px)'; c.fillRect(w * 0.12, h * 0.04, w * 0.76, h * 0.16); c.fillRect(w * 0.43, h * 0.18, w * 0.14, h * 0.74); });
   const m = plane(0.26, 0.52, new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false, color: hex('#c8b8a0') }), V3(FORGE_NAIL.x, FORGE_Y1 - 0.008, FORGE_NAIL.z - 0.24), V3(0, -1, 0)); FORGE_ROOT.add(m); return m; })();
 // ================================================================ characters
 setupKirito(); setupBram(); BR.home = B_HOME;
