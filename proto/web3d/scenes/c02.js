@@ -287,7 +287,7 @@ shot(42.38, 43.28, 's022b', (k, t) => { poseKid(t); poseLil(t); const hc = KC.o.
   homeFrame(t, ['K', 'lil', 'dust'], hc.clone().add(V3(0.12, 0.62, 0.05)), hc.clone().add(V3(0, 0, -0.02)), 40); HOMES.grade(26); });
 // ---- s022c (43.28-43.88) reaction: Lilia laughs
 shot(43.28, 43.88, 's022c', (k, t) => { poseKid(t); poseLil(t); const J = CK.rigC(LIL, t), f = ap(J.Y, 1, 0, 0);
-  homeFrame(t, ['K', 'lil'], J.hc.clone().add(V3(-0.42, -0.5, 0.0)), J.hc.clone(), 28); HOMES.grade(27); });
+  homeFrame(t, ['K', 'lil'], J.hc.clone().add(V3(-0.62, -0.48, 0.04)), J.hc.clone().lerp(KC.o.head.position, 0.45).add(V3(0, 0, -0.04)), 22); HOMES.grade(27); });   // both faces
 // ---- s022d (43.88-44.48) his left wrist: one small freckle stays brass
 shot(43.88, 44.48, 's022d', (k, t) => { poseKid(t); poseLil(t); const fp = KC.marks.parts.freckle.position.clone();
   homeFrame(t, ['K', 'lil'], fp.clone().add(V3(0.1 - k * 0.03, 0.16, 0.1)), fp, 60, () => { const [x, y] = FX.project(fp); g.save(); g.globalCompositeOperation = 'screen'; puff(x, y, 60 + 20 * Math.sin(t * 8), 0.45, '255,210,110'); g.restore(); }); HOMES.grade(28); });
@@ -297,7 +297,7 @@ shot(44.48, 46.4, 's023', (k, t) => { poseKid(t); poseLil(t); MOM.home = [V3(0.3
   homeFrame(t, ['K', 'lil', 'mom', 'dad'], V3(0.6, 0.15, 1.8), V3(-0.1, 1.45, 0.55), 20); HOMES.grade(29); });
 // ---- s024 (46.4-47.7) Lilia beaming, pleased with herself
 shot(46.4, 47.7, 's024', (k, t) => { poseKid(t); poseLil(t); const J = CK.rigC(LIL, t), f = ap(J.Y, 1, 0, 0);
-  homeFrame(t, ['K', 'lil'], J.hc.clone().add(V3(-0.42, -0.5, 0.0)), J.hc.clone(), 28); HOMES.grade(30); });
+  homeFrame(t, ['K', 'lil'], J.hc.clone().add(V3(-0.62, -0.48, 0.04)), J.hc.clone().lerp(KC.o.head.position, 0.35).add(V3(0, 0, -0.04)), 24); HOMES.grade(30); });
 // ---- s025 (47.7-51.25) insert: joined hands; a ghost of the ring fills again as a rule reminder; "3 s"
 const TC3 = { t0: 48.0, at: null, r: 200, color: 'yellow', pace: 'slow', ticks: [0.35, 1.15, 1.95], tint: '#fff2b8' };
 shot(47.7, 51.25, 's025', (k, t) => { poseKid(t); poseLil(t); const p = kidRightPalm.clone(); TC3.at = p;
@@ -427,11 +427,11 @@ redo('s022b', (k, t) => { poseKid(t); poseLil(t); const hc = KC.o.head.position.
   homeK(t, ['K', 'lil', 'dust'], () => kidFace(0.6, -0.15, 0.04, 38, -0.02)); HOMES.grade(26); });
 redo('s022d', (k, t) => { poseKid(t); poseLil(t); const fp = KC.marks.parts.freckle.position.clone(); homeK(t, ['K', 'lil'], () => look(fp.clone().add(V3(-0.16, -0.02 - k * 0.03, 0.14)), fp, 55), () => { const [x, y] = FX.project(fp); g.save(); g.globalCompositeOperation = 'screen'; puff(x, y, 60 + 20 * Math.sin(t * 8), 0.45, '255,210,110'); g.restore(); }); HOMES.grade(28); });
 redo('s023', (k, t) => { poseKid(t); poseLil(t); MOM.home = [V3(0.35, 1.7, 0), -Math.PI / 2 - 0.2]; MOM.keys = [[0, MOMRUSH]]; MOM._c.clear(); CK.pose(MOM, t); DAD.home = [V3(-0.25, 1.35, 0), -Math.PI / 2 + 0.2]; DAD._c.clear(); CK.pose(DAD, t);
-  homeK(t, ['K', 'lil', 'mom', 'dad'], () => look(V3(-0.62, 2.8, 2.35), V3(0.15, 0.8, 0.5), 18)); HOMES.grade(29); });
+  homeK(t, ['K', 'lil', 'mom', 'dad'], () => look(V3(0.05, 0.08, 0.55), V3(0.3, 1.5, 0.95), 20)); HOMES.grade(29); });   // low at the door, looking back: the kids hand in hand in front, the parents frozen behind
 redo('s025', (k, t) => { setSleevesUp(KC, false); poseKid(t); poseLil(t); const p = kidRightPalm.clone(); TC3.at = p; homeK(t, ['K', 'lil'], () => { handsOnly(); handIns(p); }, () => { g.save(); g.globalAlpha = 0.6; FX.touchCount(t, TC3); g.restore(); popText(t, 50.05, '3 s', W * 0.72, H * 0.3); }); HOMES.grade(31); });
 redo('s026', (k, t) => { poseKid(t); poseLil(t); MOM.home = [V3(-0.15, 0.85, 0), -0.9]; MOM.keys = [[0, P0()], [51.8, P0({ RH: [0.4, -0.12, 0.95], RHc: CURL.open, lean: 0.25, hp: 0.3 }), 'io'], [52.45, P0({ RH: [0.18, -0.15, 1.15], RHc: CURL.relax, lean: 0.05, hp: 0.1 }), 'snap'], [60, P0({ RH: [0.18, -0.15, 1.15], hp: 0.1 })]];
   MOM._c.clear(); CK.pose(MOM, t); DAD.home = [V3(-0.35, 0.3, 0), 0.2]; DAD._c.clear(); CK.pose(DAD, t);
-  homeK(t, ['K', 'lil', 'mom', 'dad'], () => look(V3(0.62, 2.6, 2.35), V3(-0.1, 0.6, 0.55), 18)); HOMES.grade(32); });
+  homeK(t, ['K', 'lil', 'mom', 'dad'], () => look(V3(0.32, 0.06, 0.6), V3(0.3, 0.95, 1.0), 20)); HOMES.grade(32); });   // low medium at the kids' height: the adults' hands come in from above
 // adult reaction close-ups (critic: the adults' faces never read): the last beat of s016 (plumber) and s023 (mother)
 function adultCU(C, t, dist = 0.95, lens = 34, side = 0.12) { const J = CK.rigC(C, t), f = ap(J.Y, 1, 0, 0), l = ap(J.Y, 0, 1, 0); look(J.hc.clone().addScaledVector(f, dist).addScaledVector(l, side).add(V3(0, 0, -0.04)), J.hc.clone().add(V3(0, 0, -0.03)), lens); }
 { const S16 = SHOTS.find(s => s.id === 's016'), f16 = S16.fn; S16.fn = (k, t) => { if (t < 31.62) return f16(k, t);
