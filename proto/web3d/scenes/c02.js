@@ -161,8 +161,8 @@ let HOLD_AT = null;
 const freckleOn = t => t >= 43.0;
 // Lilia, three: toddles in from the living room (35), sucking her thumb, grabs his right hand (35.9); counts with her free hand; laughs; holds on
 const LB = P0({ hz: 0.79, LH: [0.04, 0.21, 0.72], RH: [0.04, -0.21, 0.72] });
-const THUMB = PK(LB, { RH: [0.14, -0.03, 1.36], RHc: [0.1, 1, 1, 1, 1], RHr: 1.2, poleR: [-0.3, -0.9, -0.4], hp: -0.2 });
-const LWALK = CK.walkKeys(34.43, -2.0, 8, { L: 0.26, T: 0.18, sw: 0.1, base: PK(THUMB, { hz: 0.75 }) });   // toddler steps short enough for her legs (QA LEG_STRETCH)
+const THUMB = PK(LB, { RH: [0.22, -0.05, 1.3], RHc: [0.1, 1, 1, 1, 1], RHr: 1.2, poleR: [-0.3, -0.9, -0.4], hp: -0.2 });
+const LWALK = CK.walkKeys(34.43, -2.0, 8, { L: 0.26, T: 0.18, sw: 0.1, base: PK(THUMB, { hz: 0.75 }), arm: 0.4 }).map(([t, p, e]) => [t, PK(p, { RH: THUMB.RH, RHc: THUMB.RHc, RHr: THUMB.RHr, poleR: THUMB.poleR, LH: [0.12, 0.2, 0.74] }), e]);   // thumb stays at her mouth while she toddles (walk keys swung the arm back: read as a back view with a 180° head)   // toddler steps short enough for her legs (QA LEG_STRETCH)
 const LHOLD = PK(LB, { hz: 0.77, hp: -0.45, hyw: -0.3, LH: [0.2, 0.1, 0.8], LHc: CURL.grip });   // hz a touch lower: her straight legs stay within length (QA)
 const LCOUNT = CK.countKeys(LHOLD, 'R', [38.45, 39.55, 40.6], { down: 41.6 });
 const LKEYS = LWALK.concat([[36.3, PK(LHOLD, { hp: -0.5 }), 'io'], [37.8, LHOLD]], LCOUNT.filter(k => k[0] > 37.9), [[43.3, PK(LHOLD, { hp: 0.1, lean: -0.1, hz: 0.77 }), 'out'], [44.2, LHOLD, 'io'], [60, LHOLD]]);
