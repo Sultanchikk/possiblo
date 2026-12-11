@@ -194,7 +194,7 @@ function renderFrame(t) {
   cache.clear(); for (const c of CAST) c._c.clear();
   const sh = shotAt(t);
   setShot(t);
-  const kv = !!KIN[sh]; for (const k in KC.o) KC.o[k].visible = kv; if (kv) { poseChar(KC, t); for (const n of ['band', 'tail1', 'tail2']) if (KC.o[n]) KC.o[n].visible = false; }
+  const kv = !!KIN[sh]; for (const k in KC.o) if (KC.o[k] && KC.o[k].isObject3D) KC.o[k].visible = kv; if (kv) { poseChar(KC, t); for (const n of ['band', 'tail1', 'tail2']) if (KC.o[n]) KC.o[n].visible = false; }
   for (const c of CAST) { const v = SHOT_CAST[sh].includes(c); setVis(c, v); if (v) CK.pose(c, t); }
   if (sh === 'hammer') { CK.fit(bramA, 'L', t, BAR_ON, () => TONGS.userData.tip());
     const tb = BLOWS.reduce((a, b) => Math.abs(b - t) < Math.abs(a - t) ? b : a), w = ss(1 - Math.abs(t - tb) / 0.14), top = BAR_ON.clone().add(V3(0, 0, 0.02));

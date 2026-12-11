@@ -131,7 +131,7 @@ function renderFrame(t) {
   setVis(G1, sh !== 'vey'); G1.light.visible = G1.light2.visible = sh !== 'vey'; if (sh !== 'vey') { CK.poseGiant(G1, t); giantFx(t); } else { for (const m of STEAM) m.visible = false; for (const m of DRIPS) m.visible = false; }
   for (const p of PEOPLE) { setVis(p, sh === 'walk'); if (sh === 'walk') CK.pose(p, t); }
   setVis(VEY, sh === 'vey'); if (sh === 'vey') { CK.pose(VEY, t); if (t > 10.1) CK.fit(VEY, 'R', t, POST_AT(t), CK.fistAt(VEY, 'R'), ss((t - 10.1) / 0.15)); }
-  const kv = sh === 'vey'; for (const k in KC.o) KC.o[k].visible = kv; if (kv) { poseChar(KC, t); for (const n of ['band', 'tail1', 'tail2']) if (KC.o[n]) KC.o[n].visible = false; }
+  const kv = sh === 'vey'; for (const k in KC.o) if (KC.o[k] && KC.o[k].isObject3D) KC.o[k].visible = kv; if (kv) { poseChar(KC, t); for (const n of ['band', 'tail1', 'tail2']) if (KC.o[n]) KC.o[n].visible = false; }
   // the lamppost Vey takes: it greys out and sinks into his hand from 10.9 to 12.2
   // the post flows into his fist: it shrinks toward the grip point
   const L0 = LAMPS[0], k = ss((t - 10.9) / 1.3), gp = POST_AT(t), sc = 1 - k; L0.G.position.set(gp.x + (L0.x - gp.x) * sc, gp.y + (L0.y - gp.y) * sc, gp.z * (1 - sc)); L0.G.scale.setScalar(Math.max(sc, 0.001)); L0.G.visible = k < 0.99;
