@@ -202,7 +202,7 @@ const LC0 = P0({ lean: 0.14, hp: 0.12, LHc: CURL.hold, LH: [0.42, 0.15, 1.02], p
 const LKEYS_C = [[24.08, PK(LC0, { hx: -0.9, hz: 0.42, lean: 0.75, hp: -0.3, LFz: -0.42, RFz: -0.3, LF: [-0.8, 0.11], RF: [-0.55, -0.11], RH: [0.4, -0.2, 0.75], RHc: CURL.grip })],
   [24.7, PK(LC0, { hx: -0.6, hz: 0.5, lean: 0.6, hp: -0.25, LFz: -0.38, RFz: -0.2, LF: [-0.8, 0.11], RF: [-0.3, -0.11], RH: [0.4, -0.2, 0.9], RHc: CURL.grip }), 'io'],
   [25.25, PK(LC0, { hx: -0.25, hz: 0.7, lean: 0.35, hp: -0.1, LFz: 0, RFz: -0.25, LF: [0.0, 0.11], RF: [-0.3, -0.11], RH: [0.25, -0.2, 0.85], RHc: CURL.grip }), 'io'],
-  [25.6, PK(LC0, {}), 'io']].concat(CK.countKeys(LC0, 'R', [34.62, 48.98, 50.2], { down: 51.6 }).filter(k => k[0] > 25.6).map(k => [k[0], k[1].RHr === 1.5 ? PK(k[1], { RH: [0.2, -0.36, 1.52], RHr: 2.8, poleR: [-0.2, -1, -0.7] }) : k[1], k[2]]));
+  [25.6, PK(LC0, {}), 'io']].concat(CK.countKeys(LC0, 'R', [34.62, 46.6, 50.2], { down: 51.6 }).filter(k => k[0] > 25.6).map(k => [k[0], k[1].RHr === 1.5 ? PK(k[1], { RH: [0.2, -0.36, 1.52], RHr: 2.8, poleR: [-0.2, -1, -0.7] }) : k[1], k[2]]));
 // ---- Vey, human again (s031-s033): thin, shaking, the long dark coat over bare skin, the concrete patch on his collarbone
 const COAT = CK.toonT('#3a3640', '#141218', { map: CK.TX.leather, ts: 3, rim: '#c8d0ff', rimAmt: 0.85, mid: '#26232c' }); COAT.side = THREE.DoubleSide;
 const VH = CK.person('vey_human', { id: 'H' });
@@ -257,7 +257,7 @@ K_FACE = [[[0, 'sadK'], [15.98, 'shock', 0.1], [16.4, 'sadK', 0.3], [17.7, 'calm
   [1.5, 5.6, 9.4, 13.2, 17.0, 20.3, 23.1, 27.1, 33.5, 44.9, 53.2, 56.3, 58.7, 60.4], [[0, -0.3, 0.1], [15.96, 0.6, -0.3], [17.3, -0.3, 0.1], [17.9, 0.2, -0.7], [19.4, 0.2, -0.8], [24.1, 0.1, 0.5], [26.0, 0, 0], [57.4, -0.5, -0.1], [60.95, 0.1, 0]]];
 for (const L of LIPS) if (L.who === 'kirito') L.env.forEach((e, i) => K_FACE[0].push([L.t0 + i / 30, e > 0.28 ? 'softO' : 'soft', 0.03])); K_FACE[0].sort((a, b) => a[0] - b[0]);
 // ================================================================ Kirito's material: meteorite iron -> skin (Lilia, s010) -> the stone fight on the right hand (s020-s027) -> skin
-const T_LGRAB = 16.2, T_REV = T_LGRAB + 0.42, T_CONTACT = 28.6, COUNT = [34.62, 48.98, 50.2];
+const T_LGRAB = 16.2, T_REV = T_LGRAB + 0.42, T_CONTACT = 28.6, COUNT = [34.62, 46.6, 50.2];   /* tick 2 inside s026, on screen (at 48.98 it fell on the cut and the ring read as stuck) */
 // how far the grey has climbed from his right palm (m): creeps, climbs, is pushed back each time Lilia's count goes on
 const GREY_KEYS = [[29.9, 0], [32.4, 0.07], [34.4, 0.12], [34.7, 0.05], [36.0, 0.18], [37.1, 0.42], [37.5, 0.16], [38.1, 0.12], [41.4, 0.16], [42.6, 0.24], [43.5, 0.3], [45.3, 0.08], [46.4, 0.38], [47.2, 0.1], [48.2, 0.42], [48.95, 0.12], [50.2, 0.05], [50.6, 0]];
 function greyAt(t) { if (t < GREY_KEYS[0][0] || t > 50.6) return 0; let i = 0; while (i + 1 < GREY_KEYS.length && GREY_KEYS[i + 1][0] <= t) i++; const [a, x] = GREY_KEYS[i], [b, y] = GREY_KEYS[Math.min(i + 1, GREY_KEYS.length - 1)];
