@@ -407,7 +407,10 @@ redo('s015', (k, t) => { poseKid(t); poseVisitors(t, [DOC_AT2, QUEUE2[1], QUEUE2
   homeK(t, ['K'], () => { kidFace(0.42, -0.32, 0.08, 34, 0.02); cam.position.x += Math.sin(t * 90) * sh; }, () => bellRing(t, 28.62, hc)); HOMES.grade(18); });
 const PRI_AT2 = [V3(-0.3, 0.95, 0), -0.75], PLU_AT2 = [V3(0.0, 1.95, 0), -Math.PI / 2 - 0.3];
 redo('s016', (k, t) => { poseKid(t); poseVisitors(t, [[V3(2.0, 2.4, 0), Math.PI], PLU_AT2, PRI_AT2]);
-  homeK(t, ['K', 'pri', 'plu'], () => look(V3(0.68, 0.16, 1.42), V3(-0.18, 0.9, 1.14), 22), () => { if (t > 30.75 && t < 31.9) { const [x, y] = FX.project(PRI.held.R.position); sunDrops(t, 12, x - 40, y - 40, 260, 120, 7); } }); HOMES.grade(19); });
+  homeK(t, ['K', 'pri', 'plu'], () => look(V3(0.7, 1.9, 1.35), V3(0.12, 0.55, 0.9), 22), () => {   /* side-on: the priest's flick and the brass head both in frame */
+    for (const t0 of [30.75, 31.25]) { const u = (t - t0) / 0.5; if (u < 0 || u > 1) continue; const A = PRI.held.R.position.clone(), B = KC.o.head.position.clone().add(V3(0.06, -0.04, 0.02)); const r = rng(Math.round(t0 * 10));
+      g.save(); for (let i = 0; i < 9; i++) { const uu = clamp(u * 1.3 - i * 0.04, 0, 1); if (uu <= 0 || uu >= 1) continue; const P = A.clone().lerp(B, uu).add(V3(0, 0, Math.sin(Math.PI * uu) * 0.25 + (r() - 0.5) * 0.04)); const [x, y] = FX.project(P);
+        g.fillStyle = 'rgba(220,240,255,0.95)'; g.beginPath(); g.ellipse(x, y, 7, 10, 0, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,0.9)'; g.beginPath(); g.arc(x - 2, y - 3, 2.5, 0, 7); g.fill(); } g.restore(); } }); HOMES.grade(19); });   /* droplets arc from the bottle to the brass cheek */
 redo('s017', (k, t) => { poseKid(t); const u = ss(k / 2.2); homeK(t, ['K', 'spot'], () => kidFace(lerp(0.55, 0.36, u), lerp(-0.25, -0.15, u), -0.12, 42, -0.1)); HOMES.grade(20); });
 redo('s018', (k, t) => { poseKid(t); poseLil(t); poseVisitors(t, [[V3(-0.35, 1.2, 0), -0.3], [V3(0.45, 1.75, 0), -Math.PI / 2 - 0.4], [V3(-0.2, 2.3, 0), -Math.PI / 2 + 0.3]]);
   const J = CK.rigC(LIL, t); homeK(t, ['K', 'lil', 'doc', 'plu', 'pri'], () => look(V3(0.0, 0.25, 0.3), V3(0.15, J.hip.y + 0.3, 0.45), 24)); HOMES.grade(21); });
