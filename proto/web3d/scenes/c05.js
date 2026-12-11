@@ -454,7 +454,8 @@ function cellarVis(on) { PARTS.celFill.visible = on; PARTS.celFill.intensity = o
 function crackAt(st, t, J) {   // the white crack across the diamond chest: grows in 2 frames at the hit; branches after the replay freeze
   const show = st >= RT && st < 30.3, sh2 = show && t >= 27.78;
   PARTS.crack.visible = show; PARTS.crack2.visible = sh2; if (!show) return;
-  const pt = (y, z, out = 0.004) => { const zz = z - 0.25; const k = Math.max(0, 1 - (y / 0.172) ** 2 - (zz / 0.27) ** 2); return J.hip.clone().add(ap(J.Mc, 0.125 * Math.sqrt(k) + out, y, z + 0.02)); };
+  // the crack runs over the diamond SKIN (face and jaw): the hoodie keeps its cloth (user rule: clothes never take the material)
+  const pt = (y, z, out = 0.004) => { const fy = y * 0.95, fz = (z - 0.27) * 0.62, R = R_HEAD * 1.0, k = Math.max(0, R * R - fy * fy - fz * fz); return J.hc.clone().add(ap(J.Mh, Math.sqrt(k) + out, -fy, fz)); };
   const g1 = clamp((st - RT) / 0.07, 0, 1);
   const P1 = [[0.1, 0.42], [0.06, 0.38], [0.075, 0.33], [0.02, 0.29], [0.035, 0.24], [-0.02, 0.2], [-0.01, 0.15], [-0.07, 0.11]];
   const n1 = Math.max(2, Math.round(P1.length * g1)), pts = P1.slice(0, n1).map(([y, z]) => pt(y, z)); const [v, f] = tubeGeo(pts, 0.006, 5); setGeo(PARTS.crack, v, f);
