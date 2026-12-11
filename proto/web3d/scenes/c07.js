@@ -169,8 +169,8 @@ function gloves(t) {
     if (t >= T.out + 0.08) {   // s016: snatched off the bench, then pulled on over the hand while walking
       const [hp2, hd] = handP(s), u = ss((t - T.out - 0.08) / 0.22), pull = clamp((t - onT + 0.3) / 0.3, 0, 1), [p1, d1] = G_REST[s];
       const p = p1.clone().lerp(hp2.clone().addScaledVector(hd, 0.06 * (1 - pull)), u); poseGlove(H, p, d1.clone().lerp(hd, u).normalize(), ap(J.Mc, 0, 1, 0), 0.3 + 0.3 * u); continue; }
-    if (t > T.throw + 0.45) { const [p, d] = G_REST[s]; poseGlove(H, p, d, V3(0, 0, -1), 0.15); continue; }
-    if (t > T.throw) { const u = (t - T.throw) / 0.45, [p0] = handP('L'), [p1, d1] = G_REST[s]; const p = p0.clone().lerp(p1, ss(u)).add(V3(0, 0, 0.35 * Math.sin(Math.PI * u)));
+    if (t > T.throw + 0.3) { const [p, d] = G_REST[s]; poseGlove(H, p.clone().add(V3(0, 0, 0.012)), d, V3(0, 0, 1), 0.3); continue; }
+    if (t > T.throw) { const u = (t - T.throw) / 0.3, [p0] = handP('L'), [p1, d1] = G_REST[s]; const p = p0.clone().lerp(p1, ss(u)).add(V3(0, 0, 0.35 * Math.sin(Math.PI * u)));
       const d = d1.clone().applyAxisAngle(ZUP, (1 - u) * 4 * (s === 'L' ? 1 : -1)); poseGlove(H, p, d, V3(Math.sin(u * 9) * 0.5, 0.3, -1).normalize(), 0.2); continue; }
     if (s === 'L' && t < T.yank + 0.33) { const d = ap(J.Mh, 0.3, 0.9, -0.2).normalize(); poseGlove(H, mouthP.clone().addScaledVector(d, 0.06), d, ap(J.Mh, 0, 0, -1), 0.3); continue; }
     const [p, d] = handP('L'); poseGlove(H, p.clone().add(V3(0, 0, -0.03 * (s === 'R' ? 1 : 0))), V3(0, 0, -1).lerp(d, 0.4).normalize(), ap(J.Mc, 0, 1, 0), 0.4);
@@ -339,7 +339,7 @@ shot(at('s011'), 's011', (t, k) => {
     forgeLive(t); FORGE_LIVE.lights.bar.visible = false; FORGE_LIVE.lights.lantern.intensity *= 0.5; chdOut(); forgeGrade(11);
     FX.touchCount(k, { t0: 0.12, at: fist, r: 120, pace: 'snap', tint: '#c8d0dc' });
   } else {
-    const hh = chdHand(t, 1.4); look(V3(-0.95, 5.8, 2.0).add(hh), V3(0.4, 4.85, 1.35), 24);
+    const hh = chdHand(t, 1.4); look(V3(-0.55, 3.45, 1.5).add(hh), V3(0.35, 5.05, 1.65), 24);
     forgeFrame(t, 'night_rain', 12);
   }
 });
