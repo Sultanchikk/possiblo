@@ -225,10 +225,11 @@ capture('garage', () => { GARAGE.build(); GARAGE.lighting(); });
 capture('school', () => { SCHOOL.build(); SCHOOL.lighting(); });
 capture('lake', () => { LAKE.build(); LAKE.lighting(); });
 // the July driveway (day): the garage set lit by the sun, door open
-capture('sun', () => { const sun = new THREE.DirectionalLight(hex('#fff0d0'), 3.4); sun.position.set(-6, -10, 14); sun.target.position.set(0, -2, 0); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+capture('sun', () => { const sun = new THREE.DirectionalLight(hex('#fff0d0'), 4.6); sun.position.set(-6, -10, 14); sun.target.position.set(0, -2, 0); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   const sc = sun.shadow.camera; sc.left = sc.bottom = -8; sc.right = sc.top = 8; sc.far = 40; sun.shadow.bias = -0.0005; scene.add(sun, sun.target);
-  const sky = new THREE.HemisphereLight(hex('#bfe0ff'), hex('#8a7a60'), 0.0); scene.add(sky);
-  const fill = new THREE.DirectionalLight(hex('#9ac8f0'), 0.7); fill.position.set(8, 4, 6); scene.add(fill); });
+  const sky = new THREE.HemisphereLight(hex('#d8ecff'), hex('#c8b890'), 1.6);   /* a hot July day, not night */ scene.add(sky);
+  const fill = new THREE.DirectionalLight(hex('#9ac8f0'), 0.7); fill.position.set(8, 4, 6); scene.add(fill);
+  const drive = plane(9, 7, toon('#d6cdb8', '#9a907c', { rimAmt: 0, mid: '#bcb29e' }), V3(0.5, -3.4, 0.006), V3(0, 0, 1), V3(0, 1, 0)); drive.receiveShadow = true; });   /* pale sun-baked concrete driveway */
 buildProps();
 const SETS = { garage: ['garage'], driveway: ['garage', 'sun'], school: ['school'], lake: ['lake'] };
 const ROOTS = { garage: GARAGE_ROOT, school: SCHOOL_ROOT, lake: LAKE_ROOT };
