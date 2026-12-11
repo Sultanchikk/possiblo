@@ -195,6 +195,17 @@ const BAGP = V3(0, 0, 0), BAG = new THREE.Group(); scene.add(BAG); grp('bag').pu
 { const leather = toon('#8a2a24', '#3a0e0a', { rim: '#ffd0b0', rimAmt: 0.8, mid: '#6a1c16' }), body = M(geo(...capsuleGeo(1.0, 0.19, 0.19, 24, 8)), leather, 0.006); BAG.add(body); body.position.set(0, 0, -1.35);
   for (const z of [-1.1, -0.6]) { const band = M(new THREE.TorusGeometry(0.192, 0.012, 6, 32), toon('#2a2226', '#0a0808'), 0.002); BAG.add(band); band.position.set(0, 0, z); }
   const chain = M(geo(...capsuleGeo(0.75, 0.008, 0.008)), toon('#c8ccd2', '#4a4e54', { rim: '#ffffff', rimAmt: 1 }), 0.002); BAG.add(chain); chain.position.set(0, 0, -0.75); }
+// a crowd on a bridge (crowd_payoff test): simple townsfolk silhouettes with arms that rise
+const CROWD = []; { const r = rng(91), body = toon('#2a2632', '#0c0a10', { rim: '#ffb080', rimAmt: 0.9 }), cols = ['#5a6a8a', '#8a5a4a', '#4a7a5a', '#7a6a3a', '#6a4a7a'];
+  const deck = box(14, 2.2, 0.3, toon('#6a6258', '#2a2620', { rim: '#ffb080', rimAmt: 0.4 }), [0, 2, 1.35], 0.004); grp('crowd').push(deck);
+  for (let x = -6.6; x <= 6.6; x += 0.33) grp("crowd").push(box(0.05, 0.05, 1.1, toon("#4a4440", "#1a1814"), [x, 1.0, 2.05], 0.002));   // railing balusters
+  const rail = box(14, 0.08, 0.08, toon('#4a4440', '#1a1814', { rim: '#ffb080', rimAmt: 0.6 }), [0, 1.0, 2.55], 0.002); grp('crowd').push(rail);
+  for (let i = 0; i < 46; i++) { const x = -6.3 + r() * 12.6, y = 1.4 + r() * 1.4, h = 1.55 + r() * 0.3, G0 = new THREE.Group(); G0.position.set(x, y, 1.5); scene.add(G0); grp('crowd').push(G0);
+    const torso = M(geo(...capsuleGeo(h * 0.42, 0.17, 0.15, 10, 4)), toon(cols[i % 5], '#141018', { rim: '#ffb080', rimAmt: 0.8 }), 0.004); torso.position.set(0, 0, h * 0.48); G0.add(torso);
+    const legs = M(geo(...capsuleGeo(h * 0.48, 0.13, 0.11, 8, 3)), body, 0.004); G0.add(legs);
+    const head = M(new THREE.SphereGeometry(0.13, 14, 10), body, 0.004); head.position.set(0, 0, h * 0.96); G0.add(head);
+    const arms = [-1, 1].map(sd => { const a = M(geo(...capsuleGeo(0.55, 0.05, 0.045, 8, 3)), toon(cols[i % 5], '#141018', { rim: '#ffb080', rimAmt: 0.8 }), 0.003); G0.add(a); a.position.set(0, sd * 0.19, h * 0.86); return [a, sd]; });
+    CROWD.push({ G0, arms, head: V3(x, y, 1.5 + h * 0.96), ph: r() * 6 }); } }
 const CH = [makeChar('K')]; for (const k in CH[0].o) if (CH[0].o[k] && CH[0].o[k].isObject3D) grp('stage').push(CH[0].o[k]);
 HOME.K = [V3(0, 0, 0), -Math.PI / 2 + 0.5];
 BAGP.copy(V3(Math.cos(HOME.K[1]), Math.sin(HOME.K[1]), 0).multiplyScalar(0.98).add(V3(0, 0, 2.75)));
@@ -338,18 +349,22 @@ function shotM(k) { // plank flight: rigid body, nearly horizontal, camera follo
   { const gp = FX.project(V3(c.x, c.y, 0.01)), sc = 1 / (1 + c.z * 0.4); g.save(); g.fillStyle = `rgba(0,0,0,${0.45 * sc})`; g.filter = 'blur(10px)'; g.beginPath(); g.ellipse(gp[0], gp[1], 230 * sc, 26 * sc, 0, 0, 7); g.fill(); g.restore(); }   // ground shadow under the flying body
   grade(12);
 }
+function shotO(k) { // crowd payoff: on the finishing blow the crowd on the bridge throws its arms up, phones flash, caps fly, slow push
+  show('crowd'); for (const n of ['stage']) for (const o of GROUPS[n]) o.visible = GROUPS.stage.indexOf(o) < 4;   // keep the stage floor + backdrop, no Kirito
+  const cp = FX.crowdPayoff(k, { t0: 0.3, heads: CROWD.map(c => c.head), thrown: 7, seed: 3 });
+  for (const c of CROWD) { const up = clamp(cp.arms * (0.7 + 0.3 * Math.sin(k * 7 + c.ph)), 0, 1); for (const [a, sd] of c.arms) a.quaternion.setFromUnitVectors(V3(0, 0, 1), V3(0, sd * (0.35 - 0.2 * up), -1 + 2.0 * up).normalize()); }
+  look(V3(0.5, -9.5 + cp.push * 1.2, 2.6), V3(0, 2, 2.3), 30 + cp.push * 6); out3d();
+  FX.crowdPayoff(k, { t0: 0.3, heads: CROWD.map(c => c.head), thrown: 7, seed: 3 }); grade(13);
+}
 function shotN(k) { // end card
   g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
   FX.endCard(k, { t0: 0, next: 'What If You Were the Strongest but Pretended to Be the Weakest?', other: 'What If You Boxed Blindfolded for 5 Years?' });
-}
-function shotO(k, which) { // touch_count paces side by side reference: 'mid'
-  shotB(k);
 }
 const SHOTS = [
   ['A touch slow (brass)', 3.0, shotA], ['B touch snap (steel)', 1.6, shotB], ['C touch stall (glove)', 2.0, shotC], ['D touch yellow (Lilia)', 3.0, shotD],
   ['E touch empty (Vey)', 2.2, k => shotE(k, false)], ['E2 touch spin (Vey)', 2.4, k => shotE(k, true)],
   ['F odometer + sticker', 3.8, shotF], ['G title stamp', 2.4, shotG], ['H rewind + time card', 3.0, shotH], ['I blueprint', 4.2, shotI], ['J thermal', 3.8, shotJ],
-  ['K strike + impact + hold', 2.8, shotK], ['L speed + reaction insert', 1.6, shotL], ['M plank flight', 1.0, shotM], ['N end card', 2.4, shotN],
+  ['K strike + impact + hold', 2.8, shotK], ['L speed + reaction insert', 1.6, shotL], ['M plank flight', 1.0, shotM], ['O crowd payoff', 2.6, shotO], ['N end card', 2.4, shotN],
 ];
 let T0 = 0; const STARTS = SHOTS.map(s => { const a = T0; T0 += s[1]; return a; }); window.SHOT_STARTS = SHOTS.map((s, i) => [s[0], +STARTS[i].toFixed(2)]);
 function renderFrame(t) {
