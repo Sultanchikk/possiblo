@@ -2,23 +2,23 @@
 
 Status per chunk (updated by the lead through the night):
 
-| Chunk | Session | State (05:30) | Motion QA | Critic | Video |
+| Chunk | Session | State (06:15) | Motion QA | Critic | Video |
 |---|---|---|---|---|---|
-| c01 | ch-B | round 2 fixes | clean (run with `--stills dir -77`) | round 2: not at reference | not yet |
-| c02 | ch-B | round 2 fixes; needs new animation (statue arm in wides) | 3 items, likely false (QA setup being fixed) | round 2: not at reference | old preview only |
-| c03 | ch-B | round 2 fixes; needs new animation (shirt rip, glove off with teeth, lake tip) | 1 item (first frame) | round 2: not at reference | not yet |
-| c04 | ch-B | round 2 fixes far along | nearly clean | round 2: not at reference | not yet |
+| c01 | ch-B | round 2 fixes done | clean | round 3 running | not yet |
+| c02 | ch-B | round 2 fixes done (father kneeling, Lilia's gloves) | clean (QA setup bug fixed) | round 3 running | old preview only |
+| c03 | ch-B | joined hands, lake tip, glove off with teeth, cast-iron radiator done | clean | round 3 running | not yet |
+| c04 | ch-B | round 2 fixes done | clean | round 3 running | not yet |
 | c05 | ch-C | rework: steel sinking (boards, shoes), hammer onto bare forearm, Lilia's hand | clean | round 4: not at reference | not yet |
 | c06 | ch-C | rework: fountain absorption (standing, palm on bowl, growth), crowd, flashback | clean | round 4: not at reference | not yet |
-| c07 | ch-D | round 5 done; s019 dark, head pitch | clean | close | not yet |
-| c08 | ch-D | Vey's 4 m scale, snapped handle | clean | close | not yet |
-| c09 | ch-D | s010 tongs, s021 beats | clean | close | not yet |
+| c07 | ch-D | round 7 fixes | clean | round 7: not at reference (12 items) | not yet |
+| c08 | ch-D | round 7 fixes; Vey scale, dawn view through the door | clean | round 7: not at reference (14) | not yet |
+| c09 | ch-D | round 7 fixes; top-down town, giant rising from magma | clean | round 7: not at reference (15) | not yet |
 | c10 | ch-E | ram, fire bloom, diamond insert | clean | not at reference | old preview only |
 | c11 | ch-E | climax punch fixed; inserts, porch | clean (shader error fixed 04:40) | not at reference | not yet |
 | c12 | ch-E | s001 wide, s004, s030 | clean | not at reference | not yet |
 | c13 | ch-D next (from ch-C) | rework: bellows handles, horse handover, town rebuilt, quench steam | clean | round 2: not at reference | not yet |
 
-All 13 chunks load and render stills with no page errors and no shader errors (lead check, 05:30). Closest to reference: c07–c09, then c05/c06.
+All 13 chunks load and render stills with no page errors and no shader errors (lead check, 06:15). Closest to reference: c07–c09, then c05/c06.
 Rule (you, 03:42): a chunk gets its 30 fps video only once a fresh critic finds no weak spots and the motion QA is clean.
 
 ## Needs you first thing
