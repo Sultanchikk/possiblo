@@ -148,7 +148,7 @@ function buildTown() {
     tT.wrapS = tT.wrapT = THREE.RepeatWrapping; tT.repeat.set(40, 40);
     
     // pines on the slopes above the town
-    const pine = toon('#2a3a2e', '#0a120c', { rim: '#ff8a5a', rimAmt: 0.5, mid: '#1a261e' });
+    const pine = toon('#1e2a22', '#060a08', { rim: '#ff8a5a', rimAmt: 0.35, mid: '#121a14' });
     for (let k = 0; k < 260; k++) { const side = r() < 0.5 ? -1 : 1, x = side * (30 + r() * 160), y = 40 + r() * 320, hh = 6 + r() * 6, m = M(new THREE.ConeGeometry(1.8 + r(), hh, 7).rotateX(Math.PI / 2), pine, 0.05); m.position.set(x, y, townTerrainH(x, y) + hh / 2 - 0.5); } }
   { const y = 186, z0 = townZ(y) - 0.3, [tex, glowT] = townHouseTex(14, 11, 301, { shop: false, litP: 0.5, shopLit: false });
     plane(14, 11, toon('#ffffff', '#3a2e30', { map: tex, rimAmt: 0, mid: '#8a7468', step: 0.34 }), V3(0, y, z0 + 5.5), V3(0, -1, 0)).castShadow = true;
@@ -157,9 +157,12 @@ function buildTown() {
     const rf = new THREE.Mesh(new THREE.ConeGeometry(9, 4, 4).rotateX(Math.PI / 2), toon('#6a3a2e', '#20100c', { rimAmt: 0.5, rim: '#ff9a6a' })); rf.rotation.z = Math.PI / 4; rf.scale.set(1.1, 0.65, 1); rf.position.set(0, y + 4, z0 + 13); scene.add(rf);
     box(0.7, 0.7, 4, toon('#7a6a5a', '#241a16'), [0, y + 4, z0 + 15], 0.01); }
   // the town behind the street: rows of roofs climbing the slope on both sides (silhouettes with lit windows)
+  const BACK = Array.from({ length: 6 }, (_, q) => { const [tx, gx] = townHouseTex(8, 7, 400 + q, { shop: false, litP: 0.45, shopLit: false }); return [toon('#ffffff', '#2a1e22', { map: tx, rimAmt: 0, mid: '#7a6458', step: 0.34 }), new THREE.MeshBasicMaterial({ map: gx, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })]; });
+  for (const [, gm2] of BACK) TOWN_LIVE.glowMats.push(gm2);
+  const roofCols = ['#6a3a2e', '#5a3a30', '#7a4a34', '#4a3a36', '#6a4030'].map(c2 => toon(c2, '#20100c', { rimAmt: 0.5, rim: '#ff9a6a' }));
   for (let k = 0; k < 90; k++) { const side = r() < 0.5 ? -1 : 1, x = side * (16 + r() * 60), y = -20 + r() * 220, w = 6 + r() * 6, d = 6 + r() * 5, h = 4 + r() * 6, zb = townTerrainH(x, y);
-    const b = new THREE.Mesh(new THREE.BoxGeometry(d, w, h), toon(TOWN_PAL[k % TOWN_PAL.length][1], '#1a1216', { rimAmt: 0 })); b.position.set(x, y, zb + h / 2); b.receiveShadow = true; b.castShadow = true; scene.add(b);
-    const roof = new THREE.Mesh(new THREE.ConeGeometry(Math.max(w, d) * 0.72, 2.6, 4, 1).rotateX(Math.PI / 2), toon('#6a3a2e', '#20100c', { rimAmt: 0.5, rim: '#ff9a6a' })); roof.rotation.z = Math.PI / 4; roof.scale.set(d / Math.max(w, d), w / Math.max(w, d), 1); roof.position.set(x, y, zb + h + 1.3); roof.castShadow = true; scene.add(roof);
+    const [fm2, gm3] = BACK[k % 6]; const b = new THREE.Mesh(new THREE.BoxGeometry(d, w, h), fm2); { const gb = new THREE.Mesh(new THREE.BoxGeometry(d + 0.04, w + 0.04, h), gm3); gb.position.set(x, y, zb + h / 2); scene.add(gb); } b.position.set(x, y, zb + h / 2); b.receiveShadow = true; b.castShadow = true; scene.add(b);
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(Math.max(w, d) * 0.72, 1.8 + r() * 2.2, 4, 1).rotateX(Math.PI / 2), roofCols[k % 5]); roof.rotation.z = Math.PI / 4; roof.scale.set(d / Math.max(w, d), w / Math.max(w, d), 1); roof.position.set(x, y, zb + h + 1.3); roof.castShadow = true; scene.add(roof);
     if (r() < 0.6) { const lw = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 1.1), new THREE.MeshBasicMaterial({ color: hex(r() < 0.8 ? '#ffc070' : '#c8d8ff') })); lw.position.set(x - side * (d / 2 + 0.02), y + (r() - 0.5) * w * 0.6, zb + 1.5 + r() * (h - 2)); lw.up.set(0, 0, 1); lw.lookAt(lw.position.clone().add(V3(-side, 0, 0))); scene.add(lw); TOWN_LIVE.farWins = (TOWN_LIVE.farWins || []).concat([lw]); } }
   // steel street lamps (the film's lamp post for the touch in chunk 10) every 16 m, alternating sides
   const pole = toon('#5a5e66', '#16181c', { rim: '#ffc8a0', rimAmt: 0.45, mid: '#34383e' });
@@ -222,7 +225,7 @@ function buildVolcano() {
   const N = 420, SZ = 1500, hf = new THREE.PlaneGeometry(SZ, SZ, N, N), p = hf.attributes.position, cols = [];
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i) + 520, z = Math.hypot(x - TOWN_VOLC.peak.x, y - TOWN_VOLC.peak.y) < TOWN_VOLC.crater + 3 ? TOWN_VOLC.peak.z - 30 : townTerrainH(x, y); p.setY(i, y); p.setZ(i, z);
     const u = clamp((z - townZ(y)) / 200, 0, 1), k = 0.85 + 0.3 * Math.sin(x * 0.11 + y * 0.07) * Math.sin(x * 0.031 - y * 0.05);
-    const c0 = [0.34, 0.33, 0.28], c1 = [0.36, 0.3, 0.3], c2 = [0.26, 0.22, 0.23]; const cc = u < 0.4 ? c0.map((q, n) => lerp(q, c1[n], u / 0.4)) : c1.map((q, n) => lerp(q, c2[n], (u - 0.4) / 0.6)); cols.push(...cc.map(q => q * k)); }
+    const c0 = [0.2, 0.23, 0.17], c1 = [0.27, 0.23, 0.22], c2 = [0.24, 0.2, 0.21]; const cc = u < 0.4 ? c0.map((q, n) => lerp(q, c1[n], u / 0.4)) : c1.map((q, n) => lerp(q, c2[n], (u - 0.4) / 0.6)); cols.push(...cc.map(q => q * k)); }
   hf.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3)); hf.computeVertexNormals();
   const vT = texCanvas(512, 512, (c, w, h) => { c.fillStyle = '#c8c0b8'; c.fillRect(0, 0, w, h); for (let i = 0; i < 7000; i++) { c.fillStyle = `rgba(${r() < 0.5 ? '20,16,16' : '255,240,230'},${r() * 0.16})`; c.beginPath(); c.arc(r() * w, r() * h, 1 + r() * 5, 0, 7); c.fill(); } });
   vT.wrapS = vT.wrapT = THREE.RepeatWrapping; vT.repeat.set(60, 60);
