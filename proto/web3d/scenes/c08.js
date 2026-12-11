@@ -12,6 +12,7 @@ const CK = (await import('./scenes/lib/cast.js')).castKit({ THREE, scene, toon, 
   segPlace, place, Rz, Ry, Rx, mul, ap, ik, keyed, EASE, P, BASE, Face, proj, quad, ell, EMO, eye, brow, mouth, R_HEAD, DIM, texCanvas, ZUP, FACE_MATS });
 const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;
 chdInit(CK, FX);
+//#include lib/kmarks.js
 //#include scenes/chd/kirito.js
 const { P0, PK, CURL } = CK;
 K_BLIND = false; K_BAND = false; CALM = 1;
@@ -83,24 +84,24 @@ const VB = P0({ lean: 0.5, hz: 0.62, hp: -0.35, LF: [0.18, 0.16], RF: [-0.2, -0.
 const vReach = PK(VB, { RH: [0.62, -0.05, 1.22], RHc: CURL.open, RHr: 1.2, hp: -0.55, twist: -0.2 });
 const vKeys = [[0, PK(VB, { lean: 0.75, hz: 0.48, hp: -0.1 })], [T.crouch + 0.4, PK(VB, { lean: 0.75, hz: 0.48, hp: -0.1 })], [at('s002a') - 0.05, VB, 'io'], [T.reach + 0.35, vReach, 'out'],
   [T.strike, vReach], [T.strike + 0.07, PK(vReach, { RH: [0.48, -0.25, 1.05], hp: -0.3, twist: -0.05, RHc: CURL.fist }), 'snap'], [T.strike + 0.5, PK(vReach, { RH: [0.45, -0.28, 0.98], RHc: CURL.fist })],
-  [T.slap - 0.12, PK(VB, { RH: [0.55, -0.35, 0.72], RHc: CURL.open, lean: 0.62, hz: 0.56 }), 'io'], [T.slap, PK(VB, { RH: [0.58, -0.38, 0.6], RHc: CURL.open, RHr: 1.4, lean: 0.66, hz: 0.55 }), 'snap'],
-  [T.take + 0.5, PK(VB, { RH: [0.58, -0.38, 0.6], RHc: CURL.grip, RHr: 1.4, lean: 0.6, hz: 0.58, hp: -0.1 })],
+  [T.slap - 0.12, PK(VB, { RH: [0.55, -0.35, 0.72], RHc: CURL.open, lean: 0.62, hz: 0.56 }), 'io'], [T.slap, PK(VB, { RH: [0.52, -0.3, 0.66], RHc: CURL.open, RHr: 1.4, lean: 0.66, hz: 0.55 }), 'snap'],
+  [T.take + 0.5, PK(VB, { RH: [0.52, -0.3, 0.66], RHc: CURL.grip, RHr: 1.4, lean: 0.6, hz: 0.58, hp: -0.1 })],
   [T.punch - 0.25, PK(VB, { RH: [0.55, -0.12, 0.78], RHc: CURL.fist, lean: 0.55, hp: -0.4 }), 'io'], [T.punch, PK(VB, { RH: [0.57, -0.1, 0.8], RHc: CURL.fist, lean: 0.55, hp: -0.4 })],
   [T.punch + 0.07, PK(VB, { RH: [0.36, -0.24, 0.95], RHc: CURL.fist, lean: 0.42, hp: -0.62, twist: 0.12 }), 'snap'], [T.punch + 0.5, PK(VB, { RH: [0.38, -0.26, 0.92], RHc: CURL.fist, lean: 0.44, hp: -0.5 })],
   [T.swing + 0.25, PK(VB, { RH: [0.6, 0.15, 0.85], RHc: CURL.fist, lean: 0.55, twist: 0.4 }), 'in'], [at('s003'), PK(VB, { RH: [0.1, -0.32, 0.62], RHc: CURL.fist, lean: 0.45 }), 'io'], [99, PK(VB, { RH: [0.1, -0.32, 0.62], RHc: CURL.fist, lean: 0.45 })]];
 VY.keys = vKeys;
-VY.home = t => t < T.crouch + 0.4 ? [V3(lerp(4.9, V_POS.x + 0.8, ss((t - T.burst) / 0.75)), lerp(1.85, V_POS.y - 0.6, ss((t - T.burst) / 0.75)), 0), Math.PI - 0.2] : [V_POS, V_YAW];
+VY.home = t => t < at('s002a') ? [V3(3.6, 1.95, 0), Math.PI - 0.2] : [V_POS, V_YAW];
 VY.s = t => t < T.take ? 1.7 : lerp(1.7, 1.88, ss((t - T.take) / 0.45));
 const V_FACE = [[[0, 'normal, level, dash'], [T.strike + 0.03, 'wide, raised, o', 0.04], [T.strike + 0.5, 'rage, frown, zigzag', 0.2], [T.take, 'normal, frown, dash', 0.3], [T.punch + 0.03, 'wide, raised, o', 0.04],
   [T.punch + 0.45, 'normal, sad, dash', 0.3], [at('s009'), 'normal, sad, sad'], [at('s013', 1.2), 'normal, sad, sad'], [at('s013', 2.2), 'normal, sad, dash', 0.4]],
   [1.9, at('s003', 1.0), at('s010', 1.0), at('s013', 0.8), at('s013', 3.0)], [[0, 0.3, -0.2], [T.reach - 0.1, -0.2, 0.6], [T.strike, 0.4, -0.3], [T.slap - 0.15, 0.3, -0.7], [T.punch, 0.2, -0.4], [at('s013', 0.9), -0.7, 0], [at('s013', 2.0), 0.3, 0.3]]];
 // ---------------------------------------------------------------- Bram: dozing on the stool, up, the hammer off the nail (time-compressed), guard, the strike, the punch, down
-const BSIT = P0({ hz: 0.52, lean: 0.32, hp: 0.35, LF: [0.42, 0.14], RF: [0.4, -0.14], LH: [0.42, 0.18, 0.62], RH: [0.42, -0.18, 0.62], LHc: CURL.relax, RHc: CURL.relax });
+const BSIT = P0({ hz: 0.52, lean: 0.32, hp: 0.35, LF: [0.42, 0.14], RF: [0.4, -0.14], LH: [0.4, 0.17, 0.84], RH: [0.4, -0.17, 0.84], LHc: CURL.relax, RHc: CURL.relax });
 const BGRD = P0({ lean: 0.08, hp: -0.1, LF: [0.12, 0.16], RF: [-0.18, -0.15], RH: [0.3, -0.18, 1.1], RHc: CURL.grip, RHa: 1.2, LH: [0.28, 0.14, 1.0], LHc: CURL.relax, LHr: 0.6 });
 const BUP = PK(BGRD, { RH: [0.05, -0.32, 1.6], RHa: 2.5, twist: -0.25, lean: 0.0, hp: -0.25 });
 const BHIT = PK(BGRD, { RH: [0.5, -0.05, 1.3], RHa: 0.4, twist: 0.2, lean: 0.3, hp: -0.15, hx: 0.38, LF: [0.56, 0.16], RF: [-0.02, -0.15] });
 const BPUN0 = PK(BGRD, { LH: [0.15, 0.25, 0.95], LHc: CURL.grip, RH: [0.0, -0.25, 1.05], RHc: CURL.fist, RHa: 0, twist: -0.3, lean: 0.05, hp: -0.2 });
-const BPUN = PK(BPUN0, { RH: [0.62, -0.02, 1.2], twist: 0.35, lean: 0.3, hx: 0.34, LF: [0.58, 0.16], RF: [-0.05, -0.15], hp: -0.2 });
+const BPUN = PK(BPUN0, { RH: [0.6, -0.02, 1.2], twist: 0.35, lean: 0.3, hx: 0.3, LF: [0.48, 0.16], RF: [-0.02, -0.15], hp: -0.2 });
 BR.keys = [[0, BSIT], [T.burst, BSIT], [T.burst + 0.1, PK(BSIT, { hp: -0.25, lean: 0.15 }), 'snap'], [T.bramUp + 0.6, PK(BSIT, { hz: 0.72, lean: 0.12, hp: -0.2, LF: [0.25, 0.14], RF: [0.05, -0.14] }), 'io'],
   [at('s002a') - 0.01, BGRD], [T.strike - 0.25, BUP, 'out'], [T.strike - 0.07, PK(BUP, { RH: [0.0, -0.32, 1.66], RHa: 2.7 }), 'io'], [T.strike, BHIT, 'snap'], [T.strike + 0.45, PK(BHIT, { RH: [0.48, -0.06, 1.25], RHa: 0.35 })],
   [T.punch - 0.32, BPUN0, 'io'], [T.punch - 0.06, PK(BPUN0, { RH: [-0.05, -0.28, 1.08], twist: -0.4 }), 'io'], [T.punch, BPUN, 'snap'], [T.punch + 0.5, PK(BPUN, { RH: [0.56, -0.04, 1.28] })],
@@ -149,10 +150,10 @@ function setBram(t, on) { chdVis(BR, on); if (!on) return; castFace(BR, B_FACE, 
   if (t >= T.strike - 0.01 && t < T.strike + 0.45) { const J = CK.rigC(VY, T.strike); CK.fit(BR, 'R', t, J.elR.clone().lerp(J.wrR, 0.5).add(V3(0, 0, 0.12)), () => SKY.userData.inner.children[0].getWorldPosition(V3())); }
   if (t >= T.punch - 0.01 && t < T.punch + 0.5) { const J = CK.rigC(VY, T.punch); CK.fit(BR, 'R', t, J.elR.clone().lerp(J.wrR, 0.55).add(V3(0, 0, 0.1)), CK.fistAt(BR, 'R')); }
 }
-function kitiro(t, on, home, keys) { chdVisK(KC, on); if (!on) { KC.mk.knuck.visible = KC.mk.freck.visible = false; return; } setK(home, keys);
+function kitiro(t, on, home, keys) { chdVisK(KC, on); if (!on) { showMarks(KC, false); return; } setK(home, keys);
   const bare = t >= T.glOff + 0.3; if (KC.o.bareL !== bare) setBare(KC, 'L', bare); if (KC.o.bareR !== bare) setBare(KC, 'R', bare); kArmOnly(true); SPREAD.uRadius.value = 0;
-  poseChar(KC, t); kMarks(); }
-function hideAll() { chdVis(VY, false); chdVis(BR, false); chdVis(LI, false); for (const f of FOLK) chdVis(f, false); chdVisK(KC, false); KC.mk.knuck.visible = KC.mk.freck.visible = false;
+  poseChar(KC, t); kMarks(t); }
+function hideAll() { chdVis(VY, false); chdVis(BR, false); chdVis(LI, false); for (const f of FOLK) chdVis(f, false); chdVisK(KC, false); showMarks(KC, false);
   SKY.visible = SNAP.visible = PIECE.visible = SLAB.visible = DENT.visible = false; for (const p of PLANKS) p.visible = false; for (const h of Object.values(OLD_BRAM_HANDS)) CK.handVisible(h, false); gloveHide(GLV.L); gloveHide(GLV.R); }
 function forgeOut(t, seed, o = {}) { FORGE.fireK = FORGE_VAR === FORGE_VARIANTS.embers ? 2.6 : 1; DAWNFILL.visible = FORGE_VAR === FORGE_VARIANTS.dawn; forgeLive(t); FORGE_LIVE.front.visible = cam.position.y > FORGE_Y0 + 0.05 || !!o.front; FORGE_LIVE.bar.visible = false; FORGE_LIVE.hammer.visible = !o.nailEmpty;
   chdOut(); if (o.rain) chdRain(t, o.rain, seed, 0.22); forgeGrade(seed); }
