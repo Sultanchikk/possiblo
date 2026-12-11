@@ -244,7 +244,7 @@ SHOT.s009c = (t, tl) => { kUse('s009c'); GIANT_ON = true; GIANT.home = [GH1, -Ma
   const d0 = 16.62, kd = t - d0; if (kd > 0) { const J0 = kJ(d0), p0 = KC.o.f1bL.position.clone(); const z = Math.max(GZ(p0.x, p0.y) + 0.01, p0.z - 4.9 * kd * kd); DIA.visible = false;
     BEAD.visible = kd < 0.8; BEAD.position.set(p0.x, p0.y, z); BEAD.scale.set(1, 1, z > GZ(p0.x, p0.y) + 0.02 ? 1.4 : 0.35); if (z <= GZ(p0.x, p0.y) + 0.02) EMIT.push({ at: () => BEAD.position.clone(), t0: d0 + 0.3, t1: d0 + 0.5, n: 6, life: 0.6, rise: 0.4, spread: 0.06, size: 0.08, grow: 3, op: 0.6, seed: 37 }); void J0; }
   const f = facing(J), left = V3(-f.y, f.x, 0), tg = J.hip.clone().add(V3(0, 0, 0.32)).addScaledVector(f, 0.25);
-  return { cam: [tg.clone().addScaledVector(left, 2.1).addScaledVector(f, 0.9).add(V3(0, 0, 0.2)), tg, 30], heat: 1, toffee: 1 }; };
+  return { cam: [tg.clone().addScaledVector(left, 1.85).addScaledVector(f, 1.45).add(V3(0, 0, 0.2)), tg, 30], heat: 1, toffee: 1 }; };   /* turned ~25 deg toward his face */
 KDEF.s009d = { home: [KDROP, KDYAW], ground: true, pose: tl => add(DROOP, { hp: 0.2 + 0.02 * tl }) };
 SHOT.s009d = (t, tl) => { kUse('s009d'); TOFF = () => 1; const J = kJ(t); HEATU.uO.value.copy(J.shL); HEATU.uR.value = 2; HEATU.uK.value = 0.85;
   const f = facing(J), right = V3(f.y, -f.x, 0), tg = J.hc.clone().add(V3(0, 0, -0.04));
