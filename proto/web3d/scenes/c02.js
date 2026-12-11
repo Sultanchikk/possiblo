@@ -29,7 +29,8 @@ function grab(name, f) { const before = new Set(scene.children); const r = f(); 
 // the front door leaf (with its lever) swings on a hinge at x = -0.45; the lever turns about its rose (x 0.34, z 1.04)
 const LEVER_TIP = V3(0.205, 0.068, 1.04);
 const DOOR = (() => { const leaf = [], lever = [];
-  for (const m of GRP.home) { if (!m.isMesh || !m.geometry) continue; m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox, sx = b.max.x - b.min.x, sy = b.max.y - b.min.y, sz = b.max.z - b.min.z, p = m.position;
+  const ALLH = []; for (const g0 of GRP.home) g0.traverse(o => ALLH.push(o));   // sets now live under a root group
+  for (const m of ALLH) { if (!m.isMesh || !m.geometry || m.parent && m.parent.isMesh) continue; m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox, sx = b.max.x - b.min.x, sy = b.max.y - b.min.y, sz = b.max.z - b.min.z, p = m.position;
     const inLeaf = Math.abs(p.x) < 0.46 && p.y > -0.04 && p.y < 0.09 && p.z > 0.02 && p.z < 2.06 && sx < 0.95 && sz < 2.1 && sy < 0.1;
     if (!inLeaf) continue; leaf.push(m); if (p.x > 0.15 && p.z > 0.95 && p.z < 1.1 && p.y > 0.03) lever.push(m); }
   const hinge = new THREE.Group(); hinge.position.set(-0.45, 0, 0); scene.add(hinge); GRP.home.push(hinge);
