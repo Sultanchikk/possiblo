@@ -115,6 +115,13 @@ function ramPose(tl) { // tl = chunk time
   return keyed0([[T_RAM, hitP], [T_RAM + 1.0, add(hitP, { lean: 0.6, hp: -0.25 })], [12.6, add(hitP, { lean: 0.62, hp: -0.18, hz: 0.68 }), 'io']], tl);
 }
 
+// story time (no global warp: holds are authored in the keys; the two sticker freezes are applied in renderFrame)
+story = t => t;
+// Kirito's keys: one function for the whole chunk, dispatching to the shot's setup (local time unless abs)
+KEYS = { K: t => { const s = shotAt(t), d = KDEF[s[2]] || KDEF.s001; return d.pose(t - (d.abs ? 0 : s[0])); } };
+function kUse(name) { const d = KDEF[name]; HOME.K = [d.home[0].clone(), d.home[1]]; KGROUND = d.ground ? (x, y) => GZ(x, y) : null; }
+
+// ---------------------------------------------------------------- per-frame
 // ---------------------------------------------------------------- frame hooks of this chunk
 FREEZES = [[20.10, 0.6], [31.20, 0.6]];
 STICKERS = [{ t0: 20.12, t1: 21.75, big: '≈50 %', cap: 'steel strength at 600 °C', src: 'Source: Eurocode 3, fire design (EN 1993-1-2)' },

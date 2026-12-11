@@ -190,7 +190,7 @@ const flashLook = (t, t0, k = 1) => { const a = t - t0; g.save(); g.globalCompos
   g.globalCompositeOperation = 'screen'; g.fillStyle = `rgba(255,220,180,${0.12 * k})`; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
   if (a < 0.1) { g.globalAlpha = 1 - a / 0.1; g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); } g.globalAlpha = 1; const gr = g.createRadialGradient(W / 2, H / 2, H * 0.4, W / 2, H / 2, H); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, `rgba(255,250,240,${0.55 * k})`); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore(); };
 const steamUp = (at, t0, t1, o = {}) => EMIT.push(Object.assign({ at: typeof at === 'function' ? at : () => at, t0, t1, n: 14, life: 1.2, rise: 1.2, spread: 0.3, size: 0.3, grow: 2.5, op: 0.35, col: '#f0e4e0', seed: Math.floor(t0 * 13) }, o));
-const SHOT = {}; SHOT._none = () => ({ cam: [V3(0, 0, 3), V3(0, 10, 3), 30] });
+
 const palm = () => { const o = KC.o.glL; return o.position.clone().addScaledVector(V3(0, 0, -1).applyQuaternion(o.quaternion), 0.03); };
 // ---- s001 touch count: the left fist on the rod
 SHOT.s001 = (t, tl) => { kUse('s001'); const J = kJ(t), f = facing(J), left = V3(-f.y, f.x, 0), p = KC.o.glL.position.clone();

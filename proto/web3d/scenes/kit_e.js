@@ -274,13 +274,6 @@ function burst(t, p, t0) { const k = t - t0; if (k < 0 || k > 0.6) return; const
   g.restore(); }
 function shockRing(t, c, t0) { const k = (t - t0) / 0.5; if (k < 0 || k > 1) return; const [x, y] = prj(c); g.save(); g.globalAlpha = 1 - k; g.strokeStyle = '#d8ecff'; g.lineWidth = 30 * (1 - k) + 2; g.beginPath(); g.ellipse(x, y, 80 + 900 * EASE.out(k), 80 + 900 * EASE.out(k), 0, 0, 7); g.stroke();
   const r = rng(9); g.fillStyle = 'rgba(220,235,255,0.8)'; for (let i = 0; i < 60; i++) { const a = r() * 6.283, d = 100 + 950 * EASE.out(k) * (0.6 + 0.4 * r()); g.beginPath(); g.ellipse(x + Math.cos(a) * d, y + Math.sin(a) * d, 6, 3, a, 0, 7); g.fill(); } g.restore(); }
-// story time (no global warp: holds are authored in the keys; the two sticker freezes are applied in renderFrame)
-story = t => t;
-// Kirito's keys: one function for the whole chunk, dispatching to the shot's setup (local time unless abs)
-KEYS = { K: t => { const s = shotAt(t), d = KDEF[s[2]] || KDEF.s001; return d.pose(t - (d.abs ? 0 : s[0])); } };
-function kUse(name) { const d = KDEF[name]; HOME.K = [d.home[0].clone(), d.home[1]]; KGROUND = d.ground ? (x, y) => GZ(x, y) : null; }
-
-// ---------------------------------------------------------------- per-frame
 let LIL_ON = false, GIANT_ON = false, CROWD_ON = null;
 // scene hooks (a chunk overrides what it needs): FRAME.set(sh, t) -> [set, variant]; FRAME.pre(t, sh) before the shot setup (materials, marks);
 // FRAME.crowd(t) poses background people; FRAME.live(t) after the set's live step; FRAME.over(t0) last overlays (stickers)
