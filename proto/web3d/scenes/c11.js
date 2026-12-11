@@ -143,8 +143,8 @@ const KOD = [KO, -Math.PI / 2 + 0.35];
 KDEF.s005 = { home: KOD, ground: true, pose: tl => add(STANDK, { LH: [0.3, 0.3, 1.0], cL: 0.3, prL: -0.6, hp: 0.3, hyw: 0.15 }) };
 KDEF.s006 = { home: KOD, ground: true, pose: tl => add(STANDK, { hp: -0.05 }) };
 KDEF.s007 = { home: KOD, ground: true, pose: tl => add(STANDK, { hp: -0.3 }) };
-KDEF.s008 = { home: KOD, ground: true, pose: tl => add(STANDK, { hp: 0.05, hyw: 0.45 }) };
-KDEF.s009 = { home: KOD, ground: true, pose: tl => add(STANDK, { LH: [0.3, 0.2, 1.1], cL: 0.35, hp: 0.35, hyw: 0.25, RH: [0.25, -0.1, 1.0] }) };
+KDEF.s008 = { home: KOD, ground: true, pose: tl => add(STANDK, { hp: 0.05 + 0.08 * ss(tl / 1.5), hyw: 0.3 + 0.2 * ss(tl / 1.2), lean: 0.04 + 0.03 * Math.sin(tl * 1.3) }) };
+KDEF.s009 = { home: KOD, ground: true, pose: tl => add(STANDK, { LH: [0.3, 0.2, 1.1 + 0.03 * ss(tl / 1.4)], cL: 0.35 + 0.5 * ss((tl - 0.9) / 0.5), prL: 0.4 * ss(tl / 1.6), hp: 0.35, hyw: 0.25, RH: [0.25, -0.1, 1.0], cR: 0.6 + 0.3 * ss((tl - 1.6) / 0.4) }) };   // he flexes the left hand: the flake lifts as the fingers close
 // one step and he sinks ankle-deep (21.4 lift, 21.9 plant, sink 0.14)
 KDEF.s010 = { home: KOD, ground: true, abs: true, pose: t => keyed0([[21.18, STANDK], [21.4, add(STANDK, { LF: [0.3, 0.15], hx: 0.12, _lzL: 0.08 })], [21.9, add(STANDK, { LF: [0.42, 0.15], hx: 0.2, hz: 0.76 }), 'in'], [22.4, add(STANDK, { LF: [0.42, 0.15], hx: 0.2, hz: 0.74, hp: 0.35 }), 'out'], [23.6, add(STANDK, { LF: [0.42, 0.15], hx: 0.2, hz: 0.74, hp: -0.4 }), 'io'], [99, add(STANDK, { LF: [0.42, 0.15], hx: 0.2, hz: 0.74, hp: -0.55 })]], t) };
 const SINKF = t => t < 21.9 ? 0 : -0.14 * ss((t - 21.9) / 0.15);
@@ -244,14 +244,14 @@ SHOT.s007 = (t, tl) => { kUse('s007'); const J = kJ(t), f = facing(J), tg = J.hc
     FX.odometer(t2, { t0: 7.0, dur: 0.01, value: 3422, suffix: '°C', sep: ',', at: [120, 120], size: 60, hold: 7.3 }); }] }; };
 // ---- s008-s009: hot tungsten oxidises: pale yellow crust flakes off the shoulder; the knuckle flakes like ash; the glove smokes
 SHOT.s008 = (t, tl) => { kUse('s008'); const J = kJ(t), sh = J.shL.clone().add(ap(J.Mc, -0.05, 0.03, 0.02)), u = ss((tl - 2.2) / 1.6);
-  EMIT.push({ at: () => sh.clone(), t0: 14.34, t1: 18.6, n: 26, life: 1.1, rise: 0.25, spread: 0.12, size: 0.012 + 0.02 * u, grow: 0.3, op: 0.9, col: '#f0e0a0', drift: V3(1.2, -0.4, 0.1), seed: 91 });
+  EMIT.push({ at: () => sh.clone(), t0: 14.34, t1: 18.6, n: 44, life: 1.3, rise: 0.3, spread: 0.14, size: 0.022 + 0.02 * u, grow: 0.3, op: 0.9, col: '#f0e0a0', drift: V3(1.2, -0.4, 0.1), seed: 91 });
   if (u > 0) EMIT.push({ at: () => J.elL.clone(), t0: 16.4, t1: 18.6, n: 14, life: 1.2, rise: 0.6, spread: 0.25, size: 0.1, grow: 3, op: 0.25, col: '#a0a0a8', seed: 93 });
   const tg = sh.clone().lerp(J.hip.clone().add(V3(0, 0, 0.3)), u * 0.5), out = ap(J.Mc, -1, 0.75, 0.45).normalize();
-  return { cam: [tg.clone().addScaledVector(out, 0.75 + 1.2 * u).add(V3(0, 0, 0.1)), tg, 34] }; };
+  const pin = EASE.io(clamp(tl / 2.2, 0, 1)); return { cam: [tg.clone().addScaledVector(out, 0.95 - 0.22 * pin + 1.2 * u).add(V3(0, 0, 0.1 + 0.05 * pin)), tg, 34] }; };
 SHOT.s009 = (t, tl) => { kUse('s009'); const J = kJ(t), k = KC.o.f1aL.position.clone(), gR = KC.o.glR.position.clone();
   EMIT.push({ at: () => k.clone(), t0: 18.8, t1: 19.0, n: 3, life: 1.4, rise: 0.2, spread: 0.02, size: 0.025, grow: 0.2, op: 1, col: '#f0e0a0', drift: V3(0.4, -0.2, 0.15), seed: 95 });
   steamUp(gR, 18.6, 21.18, { n: 14, size: 0.07, spread: 0.04, rise: 0.5, col: '#7a7a80', op: 0.45 });
-  return { cam: [k.clone().lerp(gR, 0.5).add(V3(0.35, -0.5, 0.2)), k.clone().lerp(gR, 0.5), 32] }; };
+  const dr = EASE.io(clamp(tl / 2.58, 0, 1)); return { cam: [k.clone().lerp(gR, 0.5).add(V3(0.35 - 0.2 * dr, -0.5 + 0.08 * dr, 0.2 + 0.06 * dr)), k.clone().lerp(gR, 0.5), 32] }; };
 // ---- s010: one step sinks him ankle-deep; 1,300 kg; tilt up 30 m of giant
 SHOT.s010 = (t, tl) => { kUse('s010'); const s0 = SINKF(t); const kg = KGROUND; KGROUND = (x, y) => kg(x, y) + s0; HOME.K[0].z += s0; useGiant('town');
   const J = kJ(t), GJ = CK.rigC(GIANT, t), u = EASE.io(clamp((tl - 2.1) / 2.1, 0, 1)), tg = J.hip.clone().add(V3(0, 0, 0.4)).lerp(GJ.hc, u);
