@@ -215,7 +215,7 @@ function forgeFrame(t, v, seed, opts = {}) {
   variant(v); forgeLive(t); FORGE_LIVE.front.visible = cam.position.y > FORGE_Y0 + 0.05; FORGE_LIVE.bar.visible = false;
   chdOut(); if (opts.rain) chdRain(t, opts.rain, seed, 0.22); forgeGrade(seed);
 }
-function common(t, kOn, bOn) {
+function common(t, kOn, bOn) { IRONKEY.intensity = 0;
   chdVisK(KC, kOn); if (kOn) { kBare(t); kMaterial(t); poseChar(KC, t); kMarks(t); } else { showMarks(KC, false); }
   chdVis(BR, bOn); HAM.visible = bOn; TONGS.visible = true; if (bOn) bramPose(t);
   gloves(t);
@@ -335,12 +335,14 @@ shot(at('s009', 2.42), 's010', (t, k) => {
   g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(255,190,110,.35)'; g.fillRect(0, 0, W, H); g.restore();   // memory: warm
 });
 // ---------------------------------------------------------------- s011: touch count (0.6 s) on the fist, then medium handheld: the iron arm swings up, Bram's grip
+const IRONKEY = new THREE.PointLight(hex('#dfe6f2'), 0, 1.6, 1.4); scene.add(IRONKEY);   /* a cool key on the iron fist in the touch insert, so grey iron never reads as black skin */
 shot(at('s011'), 's011', (t, k) => {
   const kc = T.catch - at('s011'), frz = k >= kc && k < kc + 0.17; if (frz) t = T.catch + 0.01;   /* a 5-frame freeze on the grip */
   setK([K_ANV, K_ANV_YAW], KT.fistK); common(t, true, true); CK.handVisible(OLDH, false); for (const [m] of TROPHY.pieces) m.visible = true; sparks(t, [[T.fist, ANV.clone().add(V3(0.15, 0.1, ANV_TOP)), 40, 2.0]]);
   const J = rig('K', story(t)), fist = J.wrL.clone().addScaledVector(J.wrL.clone().sub(J.elL).normalize(), 0.08);
   if (k < 0.78) {   // extreme close: fist on the anvil face, purple ring snaps 1-2-3, iron floods up the arm
     look(fist.clone().add(V3(0.45, -0.75, 0.32)), fist.clone().add(V3(-0.08, 0.05, 0.0)), 28);
+    IRONKEY.intensity = 5; IRONKEY.position.copy(fist).add(V3(0.3, -0.45, 0.35));
     forgeLive(t); FORGE_LIVE.lights.bar.visible = false; FORGE_LIVE.lights.lantern.intensity *= 0.5; chdOut(); forgeGrade(11);
     FX.touchCount(k, { t0: 0.12, at: fist, r: 120, pace: 'snap', tint: '#c8d0dc' });
   } else {
@@ -363,7 +365,7 @@ shot(at('s012'), 's012', (t, k) => {
   setK([K_ANV, K_ANV_YAW], KT.fistK); common(t, true, true); sparks(t, []);
   const J = rig('K', story(t)), wr = J.wrL.clone();
   if (k < 1.9) {
-    { const B = CK.rigC(BR, t), tg = wr.clone().lerp(B.wrL, 0.15).add(V3(0, 0, -0.02)); look(tg.clone().add(CHD._s12off).add(chdHand(t, 0.5)), tg, 36); }
+    { const tg = wr.clone().addScaledVector(wr.clone().sub(J.elL).normalize(), -0.03).add(V3(0, 0, -0.01)); look(tg.clone().add(CHD._s12off).add(chdHand(t, 0.5)), tg, 46); }
     forgeFrame(t, 'night_rain', 13);
     FX.touchCount(k + 0.15, { t0: 0.15, at: wr, r: 170, color: 'orange', pace: 'mid', tint: '#ffd7a8' });
   } else {   // profile two-shot across the anvil, still holding; a ghost of a little girl's hand flickers over the grip
