@@ -162,11 +162,14 @@ const over = f => POST.push(L2 => { if (L2 === 1) f(); });  // drawn after the g
 // ---------------------------------------------------------------- Bram (74) with lip-sync (tools/lips.py on lines/bram_0N.mp3)
 const LIPS = {"bram_01":["mm","mm","mm","oo","oo","o","o","ah","ah","ah","mm","mm","mm","ah","ah","ah","ah","eh","eh","ah","ah","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","ah","ah","ah","ah","eh","eh","ah","eh","eh","mm","mm","mm","ah","ah","o","o","o","o","oo","oo","mm","mm","mm","mm","mm","mm","mm","mm","mm"],"bram_02":["mm","mm","mm","mm","mm","mm","o","o","o","eh","eh","eh","mm","mm","mm","mm","mm","eh","eh","eh","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","ah","ah","ah","mm","mm","mm","ah","ah","ah","eh","eh","eh","eh","ah","oo","oo","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm"],"bram_03":["mm","mm","ah","ah","ah","ah","eh","eh","oo","oo","oo","oo","o","o","ah","ah","ah","oo","oo","oo","oo","o","o","oo","ah","ah","ah","ah","eh","eh","eh","o","o","o","o","mm","mm","mm","mm","mm","mm","mm","mm","mm","o","o","ah","ah","ah","ah","mm","mm","mm","mm","eh","eh","eh","eh","ah","ah","eh","eh","eh","mm","mm","mm","mm","mm","mm","mm","mm"],"bram_04":["mm","mm","mm","o","o","o","o","oo","oo","oo","oo","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","ah","ah","ah","ah","mm","mm","mm","mm","ah","ah","ah","ah","eh","mm","mm","mm","eh","eh","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm"]};
 LIPS.bram_03g = LIPS.bram_03.map(m => m === 'ah' || m === 'o' ? 'eh' : m);   // "Angry metal cracks." is a low grumble: cap the mouth at 'eh'
+LIPS.bram_04g = LIPS.bram_04.map(m => m === 'ah' || m === 'o' ? 'eh' : m);   // "Don't touch it." without looking up
 const BRAM = CK.person('bram', { home: [V3(-0.3, 4.3, 0), 0], keys: [[0, P0()]] });
 const HAM = CK.hammerProp(), TONGS = CK.tongsProp(); HAM.userData.gz = 0.035; TONGS.userData.gz = 0.035;
 const BRAM0 = P0({ lean: 0.14, hp: -0.1, hz: 0.76, LF: [0.08, 0.13], RF: [-0.14, -0.14] });
 const TONGSHOLD = PK(BRAM0, { LH: [0.24, 0.2, 0.9], LHc: CURL.grip, LHa: -0.12, poleL: [-0.5, 1, -0.3] });
-function B(k, home, keys, face, o = {}) { BRAM.home = home; BRAM.keys = keys; BRAM.face = face || [[[0, 'normal, level, dash']], [], []]; BRAM._c.clear();
+// Bram never looks up and never smiles: the 'normal, level, …' words (round eyes) become heavy-lidded and grim
+const bramGrim = w => { if (typeof w !== 'string' || !/^normal, level/.test(w)) return w; const m = w.split(',')[2].trim(); return { lid: 0.46, tilt: 0.2, lidB: 0.08, open: 0.92, pup: 0.72, lx: 0, ly: -0.25, by: 0.084, bin: -0.022, bout: 0.004, arch: -0.002, mouth: m === 'dash' ? 'line' : m }; };
+function B(k, home, keys, face, o = {}) { BRAM.home = home; BRAM.keys = keys; face = face || [[[0, 'normal, level, dash']], [], []]; BRAM.face = [face[0].map(e => [e[0], bramGrim(e[1]), ...e.slice(2)]), ...face.slice(1)]; BRAM._c.clear();
   BRAM.held = {}; if (o.hammer !== false) BRAM.held.R = HAM; if (o.tongs) BRAM.held.L = TONGS; BRAM.grip = { R: o.hammer !== false, L: !!o.tongs }; BRAM.ht = o.ht || {}; BRAM.gripDir = o.gripDir || {};
   BRAM.lips = o.lips ? [{ t0: o.lips[1], fps: 30, mouth: LIPS[o.lips[0]] }] : null;
   showP(BRAM, true); HAM.visible = o.hammer !== false; TONGS.visible = !!o.tongs; if (TONGS.userData.heat) TONGS.userData.heat(o.heat ?? 1); return CK.pose(BRAM, k); }
@@ -458,9 +461,9 @@ shot(23.19, 24.59, 'forge:fire', (k, d) => {
 });
 // ---- s011 (24.59-27.06) level close on Bram: "Soft. Again." - already turning back to his bar, not even a glance
 shot(24.59, 27.06, 'forge:fire', (k, d) => {
-  const bk = [[0, PK(TONGSHOLD, { RH: [0.5, 0.0, 1.08], RHc: CURL.grip, RHa: 0.3, hyw: 0.2 })], [1.2, PK(TONGSHOLD, { RH: [0.35, -0.15, 1.0], RHc: CURL.grip, RHa: 0.1, hyw: -0.15, twist: -0.1 }), 'io'], [2.47, PK(TONGSHOLD, { RH: [0.32, -0.2, 0.95], RHc: CURL.grip, hyw: -0.2 })]];
+  const bk = [[0, PK(TONGSHOLD, { RH: [0.5, 0.0, 1.08], RHc: CURL.grip, RHa: 0.3, hyw: 0.2 })], [1.2, PK(TONGSHOLD, { RH: [0.35, -0.15, 1.0], RHc: CURL.grip, RHa: 0.1, hyw: -0.7, twist: -0.3 }), 'io'], [2.47, PK(TONGSHOLD, { RH: [0.32, -0.2, 0.95], RHc: CURL.grip, hyw: -0.75, twist: -0.3 })]];   // already turning back to the bar
   const J = B(k, BANV, bk, [[[0, 'normal, level, dash']], [1.6], [[0, 0.3, -0.6], [1.3, -0.1, -0.7]]], { tongs: true, lips: ['bram_02', 0.0] }); FORGE_LIVE.bar.visible = false;
-  const f = FWD(J); look(J.hc.clone().addScaledVector(f, 0.95).add(V3(0.2, -0.2, 0.0)), J.hc.clone().add(V3(0, 0, -0.05)), 32);
+  { const H0 = BRAM.home[0].clone().add(V3(0, 0, J.hc.z)); look(H0.clone().add(V3(0.75, 0.6, 0.0)), J.hc.clone().add(V3(0, 0, -0.05)), 32); }   // locked: he turns away from us
 });
 // ---- s012 (27.06-35.42) reaction close, SOFT -> WEAK | the iron fist rises, Bram's scarred finger presses it down | an hour of iron by the wall clock | home for dinner
 const IRONL = (J) => ['iron', null, 0.75, 'tipL'];
@@ -523,14 +526,14 @@ shot(37.22, 38.06, 'forge:fire', (k, d) => {
 });
 shot(38.06, 39.02, 'forge:fire', (k, d) => {
   season('spring'); const HJ = V3(1.55, 2.95, 1.0);
-  K(k, [V3(1.15, 3.35, 0), -0.4], [[0, add(KST, { RH: [0.38, -0.12, 1.0], cR: 0.55, hp: 0.15 })]], [[[0, 'sadK'], [0.6, 'calm', 0.3]], [], []], { bareL: true, bareR: true, mat: ['skin', 'iron', 2.1 * EASE.out(clamp((k - 0.35) / 0.5, 0, 1)), HJ] });
+  K(k, [V3(1.15, 3.35, 0), -0.4], [[0, add(KST, { RH: [0.38, -0.12, 1.0], cR: 0.55, hp: 0.15 })]], [[[0, 'sadK'], [0.7, 'focus', 0.3]], [], [[0, 0.3, -0.5]]], { bareL: true, bareR: true, mat: ['skin', 'iron', 2.1 * EASE.out(clamp((k - 0.35) / 0.5, 0, 1)), HJ] });
   L(k, [V3(1.95, 2.75, 0), Math.PI - 0.3], [[0, P0({ lean: 0.1, hp: 0.2 })]], [[[0, 'normal, level, dash']], [], []], { bareR: true, ht: { R: () => [HJ.clone().add(V3(0.06, 0.0, 0.0)), 1] } });
   B(k, [V3(-1.0, 3.7, 0), -0.3], [[0, P0({ lean: 0.1 })]], [[[0, 'normal, level, dash']], [], []], { hammer: false });
   LOCKED(); over(() => FXC.touchCount(k, { t0: 0, at: HJ, r: 70, color: 'yellow', ticks: [0.1, 0.2, 0.3], pace: 'snap', tint: '#fff2b8' }));
 });
 shot(39.02, 40.22, 'forge:fire', (k, d) => {
   season('summer'); const bar = FORGE_BARREL.clone(); const lift = EASE.out(clamp(k / 0.35, 0, 1));
-  const J = K(k, [bar.clone().add(V3(0.75, -0.45, 0)), 2.55], [[0, add(KST, { LH: [0.55, 0.08, 0.75 + 0.35 * lift], cL: 0.6, lean: 0.3, hp: 0.25 })]], [[[0, 'calm'], [0.6, 'awe', 0.15]], [], [[0, 0.4, -0.4]]], { bareL: true, bareR: true, mat: IRON_ARM(0.62), clipShoulder: true });
+  const J = K(k, [bar.clone().add(V3(0.75, -0.45, 0)), 2.55], [[0, add(KST, { LH: [0.55, 0.08, 0.75 + 0.35 * lift], cL: 0.6, lean: 0.3, hp: 0.25 })]], [[[0, 'focus'], [0.45, 'awe', 0.12]], [], [[0, 0.1, -0.7], [0.5, 0.1, -0.8]]], { bareL: true, bareR: true, mat: IRON_ARM(0.62), clipShoulder: true });
   const tap = 0.55; B(k, [bar.clone().add(V3(-0.15, -1.05, 0)), 0.9], [[0, P0({ RH: [0.35, -0.1, 1.25], RHc: CURL.grip, RHa: 1.0 })], [tap, P0({ RH: [0.5, 0.05, 1.08], RHc: CURL.grip, RHa: 0.0 }), 'in'], [0.75, P0({ RH: [0.4, -0.1, 1.05], RHc: CURL.grip, hp: 0.0 }), 'out'], [0.9, P0({ RH: [0.4, -0.1, 1.05], RHc: CURL.grip, hp: 0.18 }), 'io'], [1.1, P0({ RH: [0.4, -0.1, 1.05], RHc: CURL.grip, hp: 0.0 }), 'io']],
     [[[0, 'normal, level, dash']], [], [[0, 0.3, -0.3]]]);
   steam(k, J.wrL.clone(), [0.2, 0.2], 10, { size: 0.2, rise: 0.5, op: 0.4 });
@@ -619,7 +622,7 @@ shot(55.85, 58.2, 'school', (k, d) => {
 });
 shot(58.2, 59.46, 'forge:fire', (k, d) => {
   const J = K(k, KANV, [[0, add(KST, { LH: [0.06, 0.25, 0.76], RH: [0.06, -0.25, 0.76], cL: 0.6, cR: 0.6, hp: 0.05, hyw: 0 })], [0.35, add(KST, { LH: [0.06, 0.25, 0.76], RH: [0.06, -0.25, 0.76], cL: 0.6, cR: 0.6, hp: 0.2, hyw: 0.6 }), 'io']],
-    [[[0, 'irrit'], [0.3, 'sadK', 0.2]], [], [[0, 0, 0], [0.25, 0.9, -0.3]]], { bareL: true, bareR: true });
+    [[[0, 'sadK']], [], [[0, 0, -0.5], [0.25, 0.9, -0.6]]], { bareL: true, bareR: true });
   faceCam(J, 0.9, 34, { side: 0.25 });
 });
 // ---- s023 (59.46-64.01) tilt up from the anvil past the chalk tally to the sky-iron hammer on its rusty nail, push to the silvery grain | the grain dissolves into a streak of fire over the mountains at night
@@ -691,7 +694,7 @@ shot(74.75, 76.72, 'forge:fire', (k, d) => {
 shot(76.72, 78.58, 'forge:fire', (k, d) => {
   const up = add(KST, { cL: 0.18, prL: 1.4, hp: -0.45, hyw: 0.15, lean: 0.1, poleL: [-0.3, 1, -0.2] }); up.LH = toKey([V3(0.7, 5.15, 0), Math.PI - 0.2], up, FORGE_NAIL.clone().add(V3(0.03, -0.1, -0.3)));   // an inch from the hammer head
   const J = K(k, [V3(0.7, 5.15, 0), Math.PI - 0.2], [[0, add(KST, { hp: -0.3 })], [0.6, add(up, { LH: [0.45, 0.15, 1.5] }), 'io'], [0.95, up, 'out'], [1.86, up]], [[[0, 'awe'], [1.0, 'shock', 0.05]], [], [[0, 0, 0.7], [1.0, 0.4, 0.3]]], { bareL: true, bareR: true });
-  const Jb = B(k, BANV, blowsKeys([0.35, 1.0]), [[[0, 'normal, level, dash']], [], [[0, 0.2, -0.7]]], { tongs: true, lips: ['bram_04', 0.0] }); FORGE_LIVE.bar.visible = false;
+  const Jb = B(k, BANV, blowsKeys([0.35, 1.0]), [[[0, 'normal, level, dash']], [], [[0, 0.2, -0.7]]], { tongs: true, lips: ['bram_04g', 0.0] }); FORGE_LIVE.bar.visible = false;
   look(V3(0.25, 3.65, 1.2), J.wrL.clone().lerp(FORGE_NAIL, 0.35).add(V3(0, -0.2, -0.2)), 26);
   over(() => { BL28.slice(0, 2).forEach((bb, i) => sparkFan(k, HIT, [0.35, 1.0][i], { s: 0.5, flash: false })); });
 });
