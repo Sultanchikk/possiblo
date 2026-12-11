@@ -153,14 +153,14 @@ function setVey(t, on) { chdVis(VY, on); if (!on) return; castFace(VY, V_FACE, [
   if (t >= T.slap - 0.02 && t < T.take + 0.55) { CK.fit(VY, 'R', t, ANV.clone().add(V3(0.0, 0, ANV_TOP + 0.03)), CK.palmAt(VY, 'R')); }
   // the dent and the missing slab
   const J = VY._c.get(t.toFixed(5)) || CK.rigC(VY, t); const el = J.elR, wr = J.wrR, d = wr.clone().sub(el);
-  DENT.visible = t >= T.punch; if (DENT.visible) { const p = el.clone().addScaledVector(d, 0.55), nrm = ap(J.Mc, 1, 0, 0).addScaledVector(ap(J.Mc, 0, -1, 0), 0.6); nrm.addScaledVector(d.clone().normalize(), -nrm.dot(d.clone().normalize())); nrm.normalize();
+  DENT.visible = t >= T.punch; if (DENT.visible) { const p = el.clone().addScaledVector(d, 0.35), nrm = ap(J.Mc, 1, 0, 0).addScaledVector(ap(J.Mc, 0, -1, 0), 0.6); nrm.addScaledVector(d.clone().normalize(), -nrm.dot(d.clone().normalize())); nrm.normalize();
     DENT.position.copy(p).addScaledVector(nrm, 0.07 * 1.3 * 0.93 * J.s); DENT.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(d.clone().normalize(), nrm.clone().cross(d).normalize(), nrm)); DENT.scale.setScalar(J.s / 1.4); }
 }
 function setBram(t, on) { chdVis(BR, on); if (!on) return; castFace(BR, B_FACE, [], t); BR._c.clear();
   const pun = t >= T.punch - 0.35; BR.held.R = pun || t < at('s002a') ? null : SKY; SKY.visible = t >= at('s002a'); BR.held.L = pun ? SKY : null; BR.grip = { R: !pun, L: pun };
   CK.pose(BR, t);
   if (t >= T.strike - 0.01 && t < T.strike + 0.45) { const J = CK.rigC(VY, T.strike); CK.fit(BR, 'R', t, J.elR.clone().lerp(J.wrR, 0.5).add(V3(0, 0, 0.12)), () => SKY.userData.inner.children[0].getWorldPosition(V3())); }
-  if (t >= T.punch - 0.01 && t < T.punch + 0.5) { const J = CK.rigC(VY, T.punch); CK.fit(BR, 'R', t, J.elR.clone().lerp(J.wrR, 0.55).add(V3(0, 0, 0.1)), CK.fistAt(BR, 'R')); }
+  if (t >= T.punch - 0.01 && t < T.punch + 0.5) { const J = CK.rigC(VY, T.punch); CK.fit(BR, 'R', t, J.elR.clone().lerp(J.wrR, 0.35).add(V3(0, 0, 0.1)), CK.fistAt(BR, 'R')); }
 }
 function kitiro(t, on, home, keys) { chdVisK(KC, on); if (!on) { showMarks(KC, false); return; } setK(home, keys);
   const bare = t >= T.glOff + 0.3; if (KC.o.bareL !== bare) setBare(KC, 'L', bare); if (KC.o.bareR !== bare) setBare(KC, 'R', bare); kArmOnly(true); SPREAD.uRadius.value = 0;
@@ -221,9 +221,10 @@ shot('s002c', 0, (t, k) => {
 // s002d: Bram shifts the hammer to his left hand, a short right into the iron forearm: impact frame, the dent; 4-frame cut on Vey's eyes going wide
 shot('s002d', 0, (t, k) => {
   useSet('forge', 'embers'); hideAll(); anvil(0.6, false); setBram(t, true); setVey(t, true); SLAB.visible = true; slab(t);
-  const J = CK.rigC(VY, T.punch), hit = J.elR.clone().lerp(J.wrR, 0.55);
+  const J = CK.rigC(VY, T.punch), hit = J.elR.clone().lerp(J.wrR, 0.35);
   if (k > 0.5 && k < 0.64) { const V = CK.rigC(VY, t); look(V.hc.clone().add(ap(V.Mh, 1.0, 0.15, 0.0)), V.hc.clone(), 45); forgeOut(t, 6, { nailEmpty: true }); return; }
-  look(V3(-0.95, 4.45, 1.25), hit.clone().add(V3(0, 0, -0.1)), 24);
+  { const fa = J.wrR.clone().sub(J.elR); fa.z = 0; fa.normalize(); let pp = V3(-fa.y, fa.x, 0); const B = CK.rigC(BR, t); if (pp.dot(B.hip.clone().sub(hit)) < 0) pp.negate();   // side-on to Vey's forearm, from the side away from Bram's body
+    look(hit.clone().addScaledVector(pp, 1.7).addScaledVector(fa, -0.2).add(V3(0, 0, 0.15)), hit.clone().add(V3(0, 0, -0.05)), 28); }
   forgeOut(t, 6, { nailEmpty: true });
   FX.impactFrame(k, { t0: T.punch - at('s002d'), at: hit, sparkColor: '#ffd8a0' });
 });
@@ -296,7 +297,7 @@ shot('s007', 0, (t, k) => {
 });
 shot('s007', 2.1, (t, k) => {
   useSet('forge', 'embers'); hideAll(); anvil(0.6, false); const tf = T.punch - 0.12 + k * 0.12; setBram(tf, true); setVey(tf, true);
-  const J = CK.rigC(VY, T.punch), hit = J.elR.clone().lerp(J.wrR, 0.55);
+  const J = CK.rigC(VY, T.punch), hit = J.elR.clone().lerp(J.wrR, 0.35);
   look(V3(-0.95, 4.45, 1.25), hit.clone().add(V3(0, 0, -0.1)), 34);
   forgeOut(tf, 14, { nailEmpty: true }); g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(255,200,120,.35)'; g.fillRect(0, 0, W, H); g.restore();
   if (k > 1.0) FX.impactFrame(k, { t0: 1.0, at: hit, sparkColor: '#ffd8a0' });
@@ -306,7 +307,7 @@ function veyRoad(t, y0, speed) { VY.home = [V3(0.3, y0 + speed * (t - y0 * 0), t
 const VWALK = (t0, y0) => t => { const ph = (t - t0) * 1.6 * Math.PI, y = y0 + (t - t0) * 1.1; return { home: [V3(0.4, y, townZ(y)), Math.PI / 2], pose: PK(VB, { lean: 0.22, hz: 0.74 + 0.02 * Math.cos(2 * ph), hp: -0.15, LF: [0.25 * Math.sin(ph), 0.16], RF: [-0.25 * Math.sin(ph), -0.16], LFz: 0.08 * Math.max(0, Math.sin(ph)), RFz: 0.08 * Math.max(0, -Math.sin(ph)), LH: [0.1 - 0.15 * Math.sin(ph), 0.3, 0.7], RH: [0.1 + 0.15 * Math.sin(ph), -0.3, 0.7], LHc: CURL.relax, RHc: CURL.open }) }; };
 function veyOut(t, w) { const s = w(t); VY.home = s.home; VY.keys = [[0, s.pose]]; VY.s = 1.88; chdVis(VY, true); for (const m of VEY_CONC) m.material = IRON; castFace(VY, V_FACE, [], t); VY._c.clear(); CK.pose(VY, t);
   const J = CK.rigC(VY, t), el = J.elR, wr = J.wrR, d = wr.clone().sub(el), nrm = ap(J.Mc, 1, 0, 0).addScaledVector(ap(J.Mc, 0, -1, 0), 0.6); nrm.addScaledVector(d.clone().normalize(), -nrm.dot(d.clone().normalize())); nrm.normalize();
-  DENT.visible = true; DENT.position.copy(el.clone().addScaledVector(d, 0.55)).addScaledVector(nrm, 0.07 * 1.3 * 0.93 * J.s); DENT.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(d.clone().normalize(), nrm.clone().cross(d).normalize(), nrm)); DENT.scale.setScalar(J.s / 1.4);
+  DENT.visible = true; DENT.position.copy(el.clone().addScaledVector(d, 0.35)).addScaledVector(nrm, 0.07 * 1.3 * 0.93 * J.s); DENT.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(d.clone().normalize(), nrm.clone().cross(d).normalize(), nrm)); DENT.scale.setScalar(J.s / 1.4);
   chdSteam(t, [{ p: () => J.neck.clone(), n: 16, life: 1.6, rise: 1.0, spread: 0.25, size: 0.45, op: 0.3, jit: 0.9, seed: 8 }, { p: () => J.hip.clone(), n: 10, life: 1.4, rise: 0.9, spread: 0.2, size: 0.4, op: 0.25, jit: 0.7, seed: 12 }]);
   return J; }
 shot('s009', 0, (t, k) => {
