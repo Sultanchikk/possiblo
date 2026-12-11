@@ -223,7 +223,7 @@ shot(0, 's001', (t, k) => {
   const fire = FORGE_LIVE.fireTop; sparks(t, [...BT.blows.map(b => [b, BAR_ON.clone().add(V3(0, 0, 0.03)), 26, 2.4]), [T.bang + 0.04, fire.clone().add(V3(0, 0, 0.1)), 60, 2.2, '#ffb050']]);
   kSteam(t, 0.8);
   const sh = k > T.bang && k < T.bang + 0.25 ? (1 - (k - T.bang) / 0.25) : 0;
-  look(V3(-1.05 + 0.01 * sh * Math.sin(k * 90), 5.55, 1.05 + 0.008 * sh * Math.cos(k * 70)), V3(3.8, 1.85, 1.2), 26);
+  look(V3(-1.05 + 0.01 * sh * Math.sin(k * 90), 3.95, 1.05 + 0.008 * sh * Math.cos(k * 70)), V3(3.8, 2.05 + 0.7 * EASE.io(clamp((k - 0.6) / 0.8, 0, 1)), 1.2), 26);
   forgeFrame(t, 'night_rain', 1);
   FORGE_LIVE.doorG.rotation.z = open;
 });
@@ -349,7 +349,7 @@ shot(at('s012'), 's012', (t, k) => {
     FX.touchCount(k + 0.15, { t0: 0.15, at: wr, r: 170, color: 'orange', pace: 'mid', tint: '#ffd7a8' });
   } else {   // profile two-shot across the anvil, still holding; a ghost of a little girl's hand flickers over the grip
     const u = EASE.io((k - 1.5) / 1.88);
-    { const B = CK.rigC(BR, t); console.log('DBG', t.toFixed(2), 'K', J.hip.x.toFixed(2), J.hip.y.toFixed(2), 'wr', wr.x.toFixed(2), wr.y.toFixed(2), wr.z.toFixed(2), 'B', B.hip.x.toFixed(2), B.hip.y.toFixed(2)); } { const B = CK.rigC(BR, t), mid = J.hc.clone().add(B.hc).multiplyScalar(0.5), d = J.hc.clone().sub(B.hc); d.z = 0; d.normalize(); let pp = V3(d.y, -d.x, 0); if (pp.y > 0) pp.negate();
+    { const B = CK.rigC(BR, t), mid = J.hc.clone().add(B.hc).multiplyScalar(0.5), d = J.hc.clone().sub(B.hc); d.z = 0; d.normalize(); let pp = V3(d.y, -d.x, 0); if (pp.y > 0) pp.negate();
       const tg = mid.clone().lerp(wr, 0.35).add(V3(0, 0, 0.05)); look(tg.clone().addScaledVector(pp, 2.5 - 0.45 * u).addScaledVector(d, -1.0).add(V3(0, 0, 0.12)), tg.clone().addScaledVector(d, 0.1), 26 + 6 * u); }
     forgeFrame(t, 'night_rain', 14);
     const fl = 0.35 * Math.exp(-(((k - 2.6) / 0.35) ** 2)) * (0.75 + 0.25 * Math.sin(k * 40));
@@ -415,12 +415,12 @@ shot(at('s019'), 's019', (t, k) => {
 shot(at('s020'), 's020', (t, k) => {
   const B = ROOM.bed, roll = EASE.io(clamp((k - 3.0) / 0.9, 0, 1));
   const reachC = EASE.io(clamp((k - 4.05) / 0.75, 0, 1));
-  const lie = add(KST, { air: 1, hz: 0.12, pitch: -Math.PI / 2 + 0.02, twist: -roll * 1.2, lean: 0, hp: 0.05 - 0.4 * roll, hyw: 0.3 * (1 - roll), LFa: [0.05, 0.12, -0.82], RFa: [-0.02, -0.12, -0.8], LH: [0.25, 0.3, 0.81], RH: [0.25, -0.3, 0.81], aR: 0.92 * reachC, cL: 0.7, cR: 0.7 - 0.3 * reachC, idle: 0.3 });
+  const lie = add(KST, { air: 1, hz: 0.12, pitch: -Math.PI / 2 + 0.02, twist: -roll * 1.2, lean: 0, hp: 0.45 - 0.6 * roll, hyw: 0.3 * (1 - roll), LFa: [0.05, 0.12, -0.82], RFa: [-0.02, -0.12, -0.8], LH: [0.25 - 0.13 * roll, 0.3 - 0.15 * roll, 0.81 + 0.1 * roll], poleL: [-0.2 - 0.8 * roll, 1 - 0.6 * roll, -0.4], RH: [0.25, -0.3, 0.81], aR: 0.92 * reachC, cL: 0.7, cR: 0.7 - 0.3 * reachC, idle: 0.3 });
   setK([B.clone().add(V3(0.05, 0.25, 0.42)), -Math.PI / 2], [[0, lie]]); common(t, k < 4.95, false); sparks(t, []); roomVis(true);
   variant('night_rain'); FORGE_LIVE.front.visible = false;
   bedroomLive(k);
   if (k < 4.95) {
-    look(B.clone().add(V3(1.0, -1.25, 2.0)), B.clone().add(V3(0.0, 0.35, 0.5)), 30);
+    look(B.clone().add(V3(1.25, -0.35, 1.95)), B.clone().add(V3(0.0, 0.5, 0.5)), 30);
     chdOut(); bedroomGrade(21);
   } else {   // insert: the clock; gloved fingers fumble the tiny knob (two tries), set the hand to 6
     const kk2 = k - 4.95, C = ROOM.clock;
