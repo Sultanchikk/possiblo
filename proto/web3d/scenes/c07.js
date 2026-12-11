@@ -101,7 +101,7 @@ function kiritoTrack() {
   const rot2 = (v, a) => [v[0] * Math.cos(a) - v[1] * Math.sin(a), v[0] * Math.sin(a) + v[1] * Math.cos(a)];
   const turned = (base, X, Sw, kw) => { const S = rot2([Sw.x, Sw.y], -K_ANV_YAW), Sh = rot2(S, -X), LF = rot2(base.LF, X), RF = rot2(base.RF, X);
     return add(base, Object.assign({ yaw: X, hx: Sh[0], hy: Sh[1], LF: [LF[0] + S[0], LF[1] + S[1]], RF: [RF[0] + S[0], RF[1] + S[1]] }, kw)); };
-  const X = -2.55, SW = V3(-0.12, 0.28, 0), HYW = -0.95;
+  const X = -1.65, SW = V3(-0.12, 0.28, 0), HYW = -0.95;
   const s11 = at('s011');
   const fistK = [[s11, add(KANG, { LH: [0.22, 0.3, 1.25], cL: 1, lean: 0.12, twist: -0.2, poleL: [-0.5, 0.6, -0.3] })],
     [T.fist, add(KANG, { hx: 0.24, LF: [0.38, 0.14], RF: [0.1, -0.14], LH: [0.42, 0.12, 0.93], aL: 1, cL: 1, lean: 0.3, hz: 0.75, twist: 0.12, hp: 0.25, poleL: [-0.3, 0.8, -1] }), 'snap'],
@@ -345,8 +345,8 @@ shot(at('s011'), 's011', (t, k) => {
   } else {
     // along the wall from the window end: Bram, the caught iron wrist and Kirito's face spread left to right; the hammer on the nail at the edge
     const hh = chdHand(t, 1.4), u = clamp((k - 0.78) / 0.22, 0, 1), tg = J.neck.clone().lerp(J.wrL, 0.5).add(V3(0, 0, 0.12));
-    { const B = CK.rigC(BR, t), mid = J.hc.clone().lerp(B.hc, 0.5).lerp(J.wrL, 0.3);   /* from the wall beside the hammer: Bram has stepped in at Kirito's side, both faces apart, the iron fist reaching at us, Bram's hand on the wrist */
-      look(V3(FORGE_NAIL.x + 0.35 - 0.05 * u, FORGE_Y1 - 0.1, 2.05).add(hh), mid, 20); }
+    { const B = CK.rigC(BR, t), mid = J.hc.clone().lerp(B.hc, 0.5);   /* profile two-shot from the room: they face each other along the wall, the iron arm up between them toward the hammer on its nail, Bram's hand clamps the wrist */
+      look(V3(mid.x + 0.1, mid.y - 2.6 + 0.2 * u, 1.55).add(hh), V3(mid.x, mid.y, 1.75), 26); }
     forgeFrame(t, 'night_rain', 12);
   }
 });
