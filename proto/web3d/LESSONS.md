@@ -107,6 +107,9 @@ Every session adds what it learned here, so the next session starts smarter. New
 
 - Black balls on a long coat front were the thighs poking through the open coat, not joint spheres → probe the meshes at the spot before fixing; close and widen the coat (skirt `o` can be tuned per scene), hide the leg tubes the coat covers, and keep cameras from looking up under the hem.
 
+- Scene-side coat tweaks can open new holes: a skirt top ring wider than the torso shows as an open stove-pipe from above → keep the skirt `top` inside the torso (higher, narrower) when widening the hem.
+- Effect lumps that start at the contact point read as a floating boulder by the hand → start travelling effects a little up the limb and keep them small near the contact.
+
 ## Chunks c07-c09 (ch-d, 2026-12-11)
 - A giant (Vey, 3 m) in a 3.6 m room blocks every camera placed "in front of the action" → put the camera behind the small character (Bram) and shoot past him at the giant; check each still for a foreground body filling the frame → `scenes/c08.js` s002b/s002d.
 - A dent/normal built from `armDir × up` breaks when the arm hangs straight down (zero cross product) → build normals from the body frame (`ap(J.Mc, 1, 0, 0)`) projected off the bone → c08 `DENT`.
