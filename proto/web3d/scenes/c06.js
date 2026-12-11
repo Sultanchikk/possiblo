@@ -134,7 +134,7 @@ vey.keys = vWalk.concat([
 { const wk = CK.walkKeys(54.05, 0, 4, { L: 0.8, T: 0.42, base: P0({ lean: 0.08 }), arm: 0.5 }); vey.keys = vey.keys.concat(wk.slice(1)); }
 vey.fo = { L: () => [V3(), 0], R: () => [V3(), 0] };   // feet grow with him in the take (not a slide); QA skips feet with a foot override
 const FACE_IN = Math.atan2(-DIRC.y, -DIRC.x);   // facing the fountain's centre (VYAW moved with VS; at the basin he faces the fountain, not the walk direction)
-vey.home = t => t < 10.95 ? [VS.clone(), VYAW] : t < 27.385 ? [VE.clone(), FACE_IN] : t < 49.43 ? [DIRC.clone().multiplyScalar(1.6 + 0.42 * clamp((vScale(t) - 1.08) / 0.87, 0, 1)), FACE_IN] :   /* he leans back as he grows so the arm stays out to the rim instead of folding at his chest */ t < 54.04 ? [V3(5.5, 0.35, 0), 2.37] : [V3(0.4, 21.5, townZ(21.5)), Math.PI / 2];
+vey.home = t => t < 10.95 ? [VS.clone(), VYAW] : t < 27.385 ? [VE.clone(), FACE_IN] : t < 49.43 ? [DIRC.clone().multiplyScalar(1.6 + 0.42 * clamp((vScale(t) - 1.08) / 0.87, 0, 1)), FACE_IN] :   /* he leans back as he grows so the arm stays out to the rim instead of folding at his chest */ t < 54.04 ? [V3(5.55, 1.8, 0), Math.PI] :   /* on the door axis, facing straight in: his head sits inside the opening (from the side it went behind the jamb) */ [V3(0.4, 21.5, townZ(21.5)), Math.PI / 2];
 vey.face = [[[0, 'normal, level, dash'], [3.7, 'wide, sad, dash'], [5.6, 'normal, level, dash'], [10.7, 'normal, sad, dash'], [19.5, 'normal, raised, dash'], [20.2, 'normal, sad, dash'], [22.6, 'rage, frown, zigzag'],
   [27.3, 'rage, frown, zigzag'], [TAKE1, 'rage, frown, dash'], [38.9, 'normal, raised, dash'], [41.0, 'normal, level, dash'], [48.55, 'wide, sad, frown'], [49.45, 'normal, level, dash'], [53.2, 'normal, frown, dash'], [54.04, 'normal, level, dash']],
   [2.0, 5.1, 8.5, 12.0, 17.5, 21.9, 30.4, 39.6, 44.0, 51.1, 53.6], [[3.9, 0.5, 0.1], [4.6, 0.0, 0.0], [19.5, 0.3, -0.6], [22.6, 0.0, 0.0], [38.9, 0.0, -0.6], [48.6, 0.6, -0.4], [48.95, 0.0, -0.1], [49.6, 0.4, 0.2]]];
@@ -302,7 +302,7 @@ S(46.4, 48.53, 'c06_s022', 'square', { cam: (t, u) => { const kh = KC.o.glR.posi
 // s023 the eye strip and the cracked brow: one blink; a dart to Kirito's right hand (hungry), then soft (sad)
 S(48.53, 49.43, 'c06_s023', 'square', { cam: (t, u) => { const J = vAt(storyT(t)), f = ap(J.Mh, 1, 0, 0); look(J.hc.clone().addScaledVector(f, 1.55).add(ap(J.Mh, 0, 0, 0.03)), J.hc.clone().add(ap(J.Mh, 0, 0, 0.03)), 40); }, dof: 3, fg: () => C_ALL(vey).concat([PARTS.crack]) });
 // s024 from inside the forge, low, past the sky-iron hammer: Bram small in the orange doorway; Vey crouching outside, his face filling the door, pointing at the hammer
-S(49.43, 52.5, 'c06_s024', 'forge', { cam: (t, u) => look(V3(2.1 + 0.12 * u, 2.75, 1.65), V3(4.8, 1.5, 1.55), 26), dof: 1, fg: () => C_ALL(bram).concat(C_ALL(vey)) });   /* closer, both sharp: Vey's face in the doorway lit by the forge glow */
+S(49.43, 52.5, 'c06_s024', 'forge', { cam: (t, u) => look(V3(2.0 + 0.12 * u, 2.45, 1.65), V3(4.8, 1.8, 1.6), 26), dof: 1, fg: () => C_ALL(bram).concat(C_ALL(vey)) });   /* closer, both sharp: Vey's face in the doorway lit by the forge glow */
 // s025 level close on Bram, unimpressed: one word; he shuts the orange door in the giant's face
 S(52.5, 53.3, 'c06_s025', 'forge', { hide: ['vey'], cam: (t, u) => look(V3(4.75, 1.72, 1.32), V3(3.75, 1.82, 1.3), 30), dof: 3, fg: () => C_ALL(bram) });
 // s025b outside: the slam knocks a puff of soot off the sign BRAM. IRON. onto Vey's nose
