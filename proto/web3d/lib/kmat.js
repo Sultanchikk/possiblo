@@ -78,9 +78,10 @@ vec3 kshade(vec3 B, vec3 Mi, vec3 S, vec3 SP, float SK, int P, float lf, vec3 n,
       float fr = 1.0 - abs(dot(nn, vv));
       cc = mix(cc, uRim, step(0.62, fr) * step(uStep * 0.8, lf) * uRimAmt);
       vec3 own = cc;
-      if (uPPat >= 0) cc = mix(cc, kshade(uPB, uPM, uPS, uPSpec, uPSpecK, uPPat, lf, nn, vv, fr, uPEnv), uCoat);
+      float outArm = uArmR > 0.0 ? step(uArmR, min(segD(vWPos, uArmA, uArmB), segD(vWPos, uArmB, uArmC))) : 0.0;   // 1 outside the arm capsule
+      if (uPPat >= 0) cc = mix(cc, kshade(uPB, uPM, uPS, uPSpec, uPSpecK, uPPat, lf, nn, vv, fr, uPEnv), uCoat * (1.0 - outArm));   // with the capsule on, prev is the arm's material too
       float d = distance(vWPos, uOrigin) + (vn(vWPos * 22.0) - 0.5) * 0.05;
-      if (uArmR > 0.0 && min(segD(vWPos, uArmA, uArmB), segD(vWPos, uArmB, uArmC)) > uArmR) d = 1e3;
+      if (outArm > 0.5) d = 1e3;
       float mk = (1.0 - smoothstep(uRadius - 0.012, uRadius + 0.012, d)) * (uPat < 0 ? 1.0 : uCoat);   // back to skin restores cloth fully (no steel streaks left on jeans)
       if (mk > 0.001) cc = mix(cc, uPat < 0 ? own : kshade(uMB, uMM, uMS, uSpec, uSpecK, uPat, lf, nn, vv, fr, uEnv), mk);
       float seam = (1.0 - smoothstep(0.0, 0.022, abs(d - uRadius))) * step(0.02, uRadius) * uSeam * uCoat;
