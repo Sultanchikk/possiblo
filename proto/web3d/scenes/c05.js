@@ -400,6 +400,7 @@ function applyMat(st) {
   const J = rig('K', st), hd = J.hc.distanceTo(MS_ORIG), ue = clamp((rad - hd + 0.1) / 0.25, 0, 1);
   if (name === 'skin' && prev) faceMaterial(KC, 0.35 * (1 - ue), prev); else if (name !== 'skin') { if (prev) { const k = ue; faceMaterial(KC, 0.35, k > 0.5 ? name : prev); } else faceMaterial(KC, 0.35 * ue, name); }   // eyes keep their contrast (a full tint erased the pupils on diamond)
   else faceMaterial(KC, 0, null);
+  { const headIs = ue > 0.5 ? name : prev, bare = !headIs || headIs === 'skin'; KC.faceMats[8].visible = bare; KC.faceMats[9].visible = bare; }   /* the black head's gloss decal (purple arc + pale oval) reads as a third eye on grey material heads: off while the head is a material */
   return name === 'skin' ? (prev ? (rad > 2 ? 'skin' : prev) : 'skin') : name;
 }
 function planksAt(t, st) {
