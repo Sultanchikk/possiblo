@@ -225,9 +225,9 @@ SHOT.s008 = (t, tl) => { kUse('s008'); GIANT_ON = true; GIANT.home = [GH0, -Math
 KDEF.s009a = KDEF.s008;
 SHOT.s009a = (t, tl) => { kUse('s009a'); GIANT_ON = true; GIANT.home = [GH0, -Math.PI / 2]; GIANT.keys = gStep; KXF = rideXF;
   const J = kJ(t), a = J.shL.clone(), b = J.wrL.clone(), u = EASE.io(tl / 0.72), p = a.clone().lerp(b, 0.1 + 0.8 * u), out = ap(J.Mc, 0.2, 1, 0.3).normalize();
-  HEATU.uO.value.copy(a); HEATU.uR.value = 0.08 + 0.8 * u; HEATU.uK.value = 0.12;
+  const hd = KC.o.glL.position.clone(); HEATU.uO.value.copy(hd.clone().addScaledVector(b.clone().sub(a).normalize(), 0.08)); HEATU.uR.value = 0.03 + 0.16 * u; HEATU.uK.value = 0.12 + 0.3 * u;   /* the red climbs from the fingertips on the shin toward the cuff */
   EMIT.push({ at: () => p.clone(), t0: 14.49, t1: 15.21, n: 10, life: 0.5, rise: 0.25, spread: 0.12, size: 0.07, grow: 3, op: 0.6, col: '#f4e8e4', seed: 31 });
-  return { cam: [p.clone().addScaledVector(out, 0.42), p.clone().addScaledVector(b.clone().sub(a).normalize(), 0.08), 34], heat: 1 }; };
+  const tg = hd.clone().lerp(b, 0.35); const fwd = hd.clone().sub(b).normalize(); return { cam: [tg.clone().addScaledVector(fwd, 0.42 - 0.06 * u).addScaledVector(out, 0.22).add(V3(0, 0, 0.1)), tg, 34], heat: 1 }; };   /* the steel hand and wrist on the shin, sleeve at the edge */
 KDEF.s009b = { home: [KDROP, KDYAW], ground: true, pose: tl => add(KNEEL, { LH: [0.3 + 0.02 * tl, 0.22, 1.15 + 0.03 * tl] }) };
 const GH1 = GH0.clone().add(V3(0, -0.3 * GS, 0));   // the giant after the step (hips moved 5 m downhill)
 const gAfter = t => PK(gStand, { RF: [G_FRONT + 0.48 - 0.3, -G_SW], LF: [G_FRONT - 0.3, G_SW], hx: 0.02, lean: 0.17 });
@@ -375,7 +375,7 @@ const KSTAG = V3(-1.6, 14.6, townZ(14.6));
 KDEF.s020 = { home: [KSTAG, -Math.PI / 2 + 0.15], ground: true, pose: tl => { const w = kWalk(tl, { v: 1.2, Tc: 1.1, lift: 0.06 }); return add(w, { lean: 0.15, hp: 0.25, roll: 0.12 * Math.sin(tl * 2.6), LH: [0.2, 0.3, 1.0], cL: 0.3, RH: [0.15, -0.3, 0.95] }); } };
 const gFollow = t => { const k = (t - 35.95) / 1.3; return keyed0(CK.walkKeys(35.6, 0, 3, { L: 0.5, T: 1.0, sw: G_SW, base: gStand, lift: 0.06 }), t); };
 SHOT.s020 = (t, tl) => { kUse('s020'); GIANT_ON = true; GIANT.home = [V3(-0.6, KSTAG.y + 11, townZ(KSTAG.y + 11) - 0.4), -Math.PI / 2]; GIANT.keys = gFollow;
-  const J = kJ(t), u = EASE.io(tl / 1.3), c = J.hip.clone(); return { cam: [c.clone().add(V3(0.4, -5 - 5 * u, 12 + 14 * u)), c.clone().add(V3(0, 4.5 + 2 * u, 0)), 28], flames: bodyFlames(J, 1, t), crack: 1 }; };
+  const J = kJ(t), u = EASE.io(tl / 1.3), c = J.hip.clone(); return { noClear: true, cam: [c.clone().add(V3(0.4, -5 - 5 * u, 12 + 14 * u)), c.clone().add(V3(0, 4.5 + 2 * u, 0)), 28], flames: bodyFlames(J, 1, t), crack: 1 }; };   /* the path is clear of the giant; the auto-clear snapped onto its foot round the target */
 const DRIPP = V3(-1.7, 17.4, 0), SPLP = V3(-2.4, 18.5, 0), FOOTP = V3(-1.6, 21.8, 0);
 SHOT.s021 = (t, tl) => { const u = EASE.io(tl / 2.16); DRIP.visible = true; DRIP.scale.set(0.85, 0.55, 0.55); DRIP.position.set(DRIPP.x, DRIPP.y, GZ(DRIPP.x, DRIPP.y) + 0.005); DRIP.rotation.set(Math.atan(TOWN_SLOPE), 0, 0.7);
   SPLINT.visible = true; SPLINT.position.set(SPLP.x, SPLP.y, GZ(SPLP.x, SPLP.y) + 0.03); SPLINT.rotation.set(0.2, 0.1, 0.5);
