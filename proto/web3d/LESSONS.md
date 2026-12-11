@@ -116,6 +116,8 @@ Every session adds what it learned here, so the next session starts smarter. New
 - A dipped bar showed over the water because held props render in the sharp foreground pass and the water did not → put the surface that must hide a prop into the same pass; aim a held tool at its target explicitly when the wrist pose sends it elsewhere.
 - A prop sat in mid-air because the set piece under it was out of frame or missing in that variant → probe under the prop and add a local support (bench top) if needed.
 
+- chdGhosts draws a ghost as a second full-scene pass averaged with the first, so swapping the character's materials for the ghost (iron, glass) bleeds into the whole composite and turns the real character translucent → a ghost with its own material needs a separate ghost-only pass with alpha composited over the frame (or a duplicate rig).
+
 ## Chunks c07-c09 (ch-d, 2026-12-11)
 - A giant (Vey, 3 m) in a 3.6 m room blocks every camera placed "in front of the action" → put the camera behind the small character (Bram) and shoot past him at the giant; check each still for a foreground body filling the frame → `scenes/c08.js` s002b/s002d.
 - A dent/normal built from `armDir × up` breaks when the arm hangs straight down (zero cross product) → build normals from the body frame (`ap(J.Mc, 1, 0, 0)`) projected off the bone → c08 `DENT`.
