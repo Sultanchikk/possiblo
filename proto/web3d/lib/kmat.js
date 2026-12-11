@@ -11,7 +11,7 @@ const KMAT = {
   brass:    { b: '#e0a63c', m: '#a56e1e', s: '#55320c', sp: '#fff3c4', k: 0.12, pat: 0, e: 0.55 },
   glass:    { b: '#a8e2ee', m: '#6cb2c6', s: '#2c6278', sp: '#ffffff', k: 0.16, pat: 2, e: 0.3 },
   diamond:  { b: '#b8e2ff', m: '#78acdc', s: '#3e6496', sp: '#ffffff', k: 0.12, pat: 3, e: 0.25 },
-  tungsten: { b: '#8a8c94', m: '#72747c', s: '#5e6068', sp: '#d8dbe4', k: 0.03, pat: 4, e: 0.08 },
+  tungsten: { b: '#8a8c94', m: '#7c7e86', s: '#6c6e76', sp: '#d8dbe4', k: 0.03, pat: 4, e: 0.08 },
   meteor:   { b: '#33363c', m: '#1e2024', s: '#0b0c0e', sp: '#dfe6f0', k: 0.07, pat: 5, e: 0.25 },   // black iron, the silver comes from the crosshatch (bible)
   rubber:   { b: '#e0503e', m: '#ac2e24', s: '#5e1410', sp: '#ffd0c4', k: 0.28, pat: 6, e: 0.0 },
   ice:      { b: '#d2eefc', m: '#94c6e6', s: '#4a84b8', sp: '#ffffff', k: 0.18, pat: 7, e: 0.2 },
@@ -68,7 +68,7 @@ vec3 kshade(vec3 B, vec3 Mi, vec3 S, vec3 SP, float SK, int P, float lf, vec3 n,
   vec3 L = normalize(vec3(-0.45, 0.6, 0.66)); float sp = dot(reflect(-v, n), L);
   c = mix(c, SP, step(1.0 - SK, sp) * step(0.001, SK) * step(uStep * 0.5, lf));
   c = mix(c, SP, clamp(pt.y, 0.0, 1.0) * step(uStep * 0.4, lf));
-  c = mix(c, SP * 0.92, step(0.66, fr) * 0.55 * step(0.001, SK));
+  c = mix(c, SP * 0.92, step(0.78, fr) * 0.55 * step(0.001, SK));   // thin rim: a wide bright ring around the shaded middle framed it as a dark visor (ch-C c05)
   return c; }
 ` + sh.fragmentShader.replace('#include <opaque_fragment>', `
       float lum0 = max(dot(diffuseColor.rgb, vec3(0.3333)), 0.04);

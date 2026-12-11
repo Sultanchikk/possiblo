@@ -450,7 +450,7 @@ function poseChar(ch, t) {
   const bz = who === 'K' ? 0 : 0.105;
   if (o.band) place(o.band, J.hc.clone().add(ap(J.Mh, 0, 0, -0.025 + bz)), mul(J.Mh, Ry(who === 'K' ? -0.12 : -0.2)));
   if (o.hem) place(o.hem, J.hip.clone().add(ap(J.Mc, 0, 0, 0.035)), J.Mc);
-  if (o.emblem) { o.emblem.position.copy(J.hip.clone().add(ap(J.Mc, 0.121, 0.07, 0.36))); o.emblem.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(ap(J.Mc, 0, -1, 0), ap(J.Mc, 0, 0, 1), ap(J.Mc, 1, 0, 0))); }
+  if (o.emblem) { o.emblem.position.copy(J.hip.clone().add(ap(J.Mc, 0.121, 0.07, 0.36))); o.emblem.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(ap(J.Mc, 0, 1, 0), ap(J.Mc, 0, 0, 1), ap(J.Mc, 1, 0, 0))); }   // right-handed basis: with -y the matrix was a mirror and the quaternion turned the star edge-on
   if (o.waist) place(o.waist, J.hip.clone().add(ap(J.Mp, 0, 0, 0.085)), J.Mp);
   if (o.bow) place(o.bow, J.neck.clone().add(ap(J.Mc, 0.07, 0, -0.035)), J.Mc);
   if (o.cap) { place(o.cap, J.hc.clone().add(ap(J.Mh, -0.01, 0, 0.035)), J.Mh); place(o.brim, J.hc.clone().add(ap(J.Mh, R_HEAD * 0.95, 0, 0.07)), mul(J.Mh, Ry(0.18))); }
