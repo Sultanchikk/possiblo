@@ -73,7 +73,7 @@ function buildRiver() {
     const iron = toon('#2a2a30', '#0a0a0e', { rim: '#ffc8a0', rimAmt: 0.9 });
     for (const [sx, y] of [[-1, -14], [1, -4], [-1, 6], [1, 16]]) { const x = sx * (RIVER_BW / 2 - 0.2), z0 = RIVER_DECK + 1.16;
       cyl(0.11, 0.4, iron, [x, y, z0 + 0.2], 0.005); cyl(0.05, 3.0, iron, [x, y, z0 + 1.7], 0.004);
-      const lan = M(new THREE.CylinderGeometry(0.2, 0.14, 0.5, 6).rotateX(Math.PI / 2), iron, 0.004); lan.position.set(x, y, z0 + 3.45); lan.material = lan.material.clone();
+      const lan = M(new THREE.CylinderGeometry(0.2, 0.14, 0.5, 6).rotateX(Math.PI / 2), iron, 0.004); lan.position.set(x, y, z0 + 3.45); 
       const gl2 = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.12, 0.38, 6).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: hex('#ffd890') })); gl2.position.set(x, y, z0 + 3.42); scene.add(gl2);
       const cap = M(new THREE.ConeGeometry(0.28, 0.22, 6).rotateX(Math.PI / 2), iron, 0.004); cap.position.set(x, y, z0 + 3.8);
       const pl = new THREE.SpotLight(hex('#ffc878'), 40, 11, 1.0, 0.7, 1.5); pl.position.set(x - sx * 0.3, y, z0 + 3.3); pl.target.position.set(x - sx * 1.5, y, RIVER_DECK); scene.add(pl); scene.add(pl.target); pl.castShadow = true; pl.shadow.mapSize.set(512, 512); pl.shadow.camera.near = 0.3; pl.shadow.camera.far = 12;
@@ -175,7 +175,7 @@ function riverSetVariant(name) {
   for (const [pl, gl2] of RIVER_LIVE.lamps) { pl.visible = RIVER_VAR.lamps > 0; pl.intensity = 40 * RIVER_VAR.lamps; for (const p2 of RIVER_LIVE.pools) p2.visible = RIVER_VAR.lamps > 0; RIVER_LIVE.plaqueLight.intensity = 8 * RIVER_VAR.lamps; gl2.material.color = hex(RIVER_VAR.lamps > 0 ? '#ffd890' : '#8a8a80'); }
   for (const w of RIVER_LIVE.wins || []) w.visible = RIVER_VAR.lamps > 0;
   RIVER_LIVE.rain.visible = RIVER_VAR.rain > 0; RIVER_LIVE.rain.material.opacity = 0.22 * RIVER_VAR.rain; RIVER_LIVE.ringM.opacity = 0.2 * RIVER_VAR.rain;
-  RIVER_LIVE.groundM.color = hex(name === 'sunrise' ? '#ffffff' : name === 'dawn' ? '#c8ccd8' : '#b0a8a8');
+  RIVER_LIVE.groundM.color = hex(name === 'sunrise' ? '#b8a898' : name === 'dawn' ? '#c8ccd8' : '#b0a8a8');
   RIVER_LIVE.waterM.color = hex(name === 'sunrise' ? '#5a6a78' : name === 'dawn' ? '#4a5260' : '#2a2c34');
 }
 function riverLive(t) {

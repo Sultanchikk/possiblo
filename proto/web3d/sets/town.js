@@ -162,12 +162,11 @@ function buildTown() {
     const roof = new THREE.Mesh(new THREE.ConeGeometry(Math.max(w, d) * 0.72, 2.6, 4, 1).rotateX(Math.PI / 2), toon('#6a3a2e', '#20100c', { rimAmt: 0.5, rim: '#ff9a6a' })); roof.rotation.z = Math.PI / 4; roof.scale.set(d / Math.max(w, d), w / Math.max(w, d), 1); roof.position.set(x, y, zb + h + 1.3); roof.castShadow = true; scene.add(roof);
     if (r() < 0.6) { const lw = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 1.1), new THREE.MeshBasicMaterial({ color: hex(r() < 0.8 ? '#ffc070' : '#c8d8ff') })); lw.position.set(x - side * (d / 2 + 0.02), y + (r() - 0.5) * w * 0.6, zb + 1.5 + r() * (h - 2)); lw.up.set(0, 0, 1); lw.lookAt(lw.position.clone().add(V3(-side, 0, 0))); scene.add(lw); TOWN_LIVE.farWins = (TOWN_LIVE.farWins || []).concat([lw]); } }
   // steel street lamps (the film's lamp post for the touch in chunk 10) every 16 m, alternating sides
-  const pole = toon('#5a5e66', '#16181c', { rim: '#ffc8a0', rimAmt: 0.9, mid: '#34383e' });
+  const pole = toon('#5a5e66', '#16181c', { rim: '#ffc8a0', rimAmt: 0.45, mid: '#34383e' });
   for (let k = 0; k < 11; k++) { const s = k % 2 ? 1 : -1, y = -4 + k * 16, x = s * (TOWN_RW + 0.45), z0 = townZ(y) + 0.14;
     cyl(0.09, 0.5, pole, [x, y, z0 + 0.25], 0.006); cyl(0.06, 5.6, pole, [x, y, z0 + 2.8], 0.006);
     cyl(0.17, 0.04, pole, [x, y, z0 + 0.02], 0.004); for (let b = 0; b < 4; b++) { const a = b * Math.PI / 2 + 0.4; cyl(0.02, 0.03, TOWN_LIVE.boltM || (TOWN_LIVE.boltM = toon('#8a8478', '#2a2620', { rim: '#ffe0c0' })), [x + Math.cos(a) * 0.13, y + Math.sin(a) * 0.13, z0 + 0.05], 0.002); }
     box(0.012, 0.1, 0.22, TOWN_LIVE.hatchM || (TOWN_LIVE.hatchM = toon('#4a4e56', '#121418', { rim: '#ffc8a0', rimAmt: 0.6 })), [x - s * 0.092, y, z0 + 0.32], 0.002);
-    { const wear = plane(0.12, 1.2, TOWN_LIVE.wearM || (TOWN_LIVE.wearM = new THREE.MeshLambertMaterial({ map: texCanvas(32, 256, (c, w, h) => { const rr = rng(5); for (let i = 0; i < 60; i++) { c.fillStyle = `rgba(${rr() < 0.6 ? '120,60,30' : '30,26,24'},${0.3 + rr() * 0.5})`; c.fillRect(rr() * w, rr() * h, 2 + rr() * 6, 4 + rr() * 30); } }), transparent: true, depthWrite: false })), V3(x - s * 0.062, y, z0 + 1.1), V3(-s, 0, 0)); }
     const arm = M(geo(...capsuleGeo(1.2, 0.035, 0.035)), pole, 0.004); segPlace(arm, V3(x, y, z0 + 5.5), V3(x - s * 1.2, y, z0 + 5.65));
     box(0.55, 0.3, 0.14, pole, [x - s * 1.3, y, z0 + 5.6], 0.005);
     const bulb = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.22, 0.03), new THREE.MeshBasicMaterial({ color: hex('#fff0d0') })); bulb.position.set(x - s * 1.3, y, z0 + 5.52); scene.add(bulb);
@@ -250,8 +249,6 @@ function buildVolcano() {
       const k = 1 + 0.05 * Math.sin(a * 9 + z * 0.3) + 0.035 * Math.sin(a * 23 - z * 0.7) + 0.02 * Math.sin(a * 51 + z * 1.9) + 0.03 * Math.round(Math.sin(z * 0.9 + a * 2)) ; wp.setX(i, x * k); wp.setY(i, y * k); if (z > 16) wp.setZ(i, z + 1.2 * Math.sin(a * 7) + 0.8 * Math.sin(a * 19 + 1) - 0.6); } wg.computeVertexNormals(); }
     const wall = new THREE.Mesh(wg, wm); wall.position.set(P0.x, P0.y, P0.z - 15.5); wall.receiveShadow = true; scene.add(wall); }
   // ledges and fallen blocks inside the crater wall, a crust rim floating at the edge of the magma
-  for (let k = 0; k < 140; k++) { const a = r() * 6.28, z = P0.z - 12 + r() * 12, d = cr - 4 + (z - (P0.z - 12)) / 12 * 6.5, s = 0.4 + r() * r() * 2.6, m = M(new THREE.DodecahedronGeometry(s, 0), rock, 0.03); m.position.set(P0.x + Math.cos(a) * d, P0.y + Math.sin(a) * d, z); m.scale.set(1, 0.6 + r() * 0.6, 0.4 + r() * 0.5); m.rotation.set(r() * 3, r() * 3, r() * 3); }
-  { const crust = toon('#1a1414', '#050303', { rim: '#ff9a4a', rimAmt: 1 }); crust.fog = false; for (let k = 0; k < 60; k++) { const a = r() * 6.28, d = cr - 4 - r() * 6, m = M(new THREE.BoxGeometry(1 + r() * 3, 0.8 + r() * 2, 0.3), crust, 0.02); m.position.set(P0.x + Math.cos(a) * d, P0.y + Math.sin(a) * d, P0.z - 11.9); m.rotation.z = r() * 3; } }
   for (let k = 0; k < 60; k++) { const m = M(new THREE.DodecahedronGeometry(0.15 + r() * 0.5, 0), rock, 0.01); const qx = RIM.x + 2 + r() * 8, qy = RIM.y + (r() - 0.5) * 12; m.position.set(qx, qy, townTerrainH(qx, qy) - 0.1); m.rotation.set(r() * 3, r() * 3, r() * 3); }
   { const burnt = toon('#1a1414', '#050303', { rim: '#ff8a4a', rimAmt: 1 }); burnt.fog = false; const tx = RIM.x + 3.0, ty = RIM.y - 1.0, tz = townTerrainH(RIM.x + 3, RIM.y - 1) - 0.2;
     const br = (a, b, rr, d) => { M(geo(...tubeGeo([a, a.clone().lerp(b, 0.5).add(V3((r() - 0.5) * 0.3, (r() - 0.5) * 0.3, 0)), b], rr, 7, u => 1 - 0.5 * u)), burnt, 0.02); if (d > 3) return;
@@ -277,7 +274,7 @@ function buildVolcano() {
 function townSkyTex(stops, glowAt) { return texCanvas(64, 512, (c, w, h) => { const g2 = c.createLinearGradient(0, 0, 0, h); stops.forEach(([u, col]) => g2.addColorStop(u, col)); c.fillStyle = g2; c.fillRect(0, 0, w, h); }); }
 const TOWN_VARIANTS = {
   lava:     { sky: [[0, '#0a0408'], [0.42, '#2a0c10'], [0.5, '#8a2a14'], [0.53, '#3a1410'], [1, '#100808']], fog: '#3a1616', fogD: 0.011, glow: 1, lavaFlow: 1, rain: 1, lamps: 1, wins: 1, warm: 1, sun: 0, grade: 'lava', volc: '#a07c76' },
-  dusk:     { sky: [[0, '#0a1030'], [0.4, '#1c2c5a'], [0.5, '#5a5a8a'], [0.53, '#2a2a50'], [1, '#0a0a18']], fog: '#2a3050', fogD: 0.009, glow: 0.05, lavaFlow: 0, rain: 0, lamps: 1, wins: 0.7, warm: 0, sun: 0, grade: 'dusk', volc: '#4a4c66' },
+  dusk:     { sky: [[0, '#0a1030'], [0.4, '#1c2c5a'], [0.5, '#5a5a8a'], [0.53, '#2a2a50'], [1, '#0a0a18']], fog: '#2a3050', fogD: 0.009, glow: 0.05, lavaFlow: 0, rain: 0, lamps: 1, wins: 0.7, warm: 0, sun: 0, grade: 'dusk', volc: '#6a6c8a' },
   rain_red: { sky: [[0, '#06060e'], [0.42, '#141428'], [0.5, '#4a1a20'], [0.53, '#1a1220'], [1, '#08060c']], fog: '#1c1824', fogD: 0.012, glow: 0.35, lavaFlow: 0, rain: 1, lamps: 1, wins: 0.8, warm: 0.3, sun: 0, grade: 'night', volc: '#5a5060' },
   dawn:     { sky: [[0, '#3a4a64'], [0.42, '#6a7a92'], [0.5, '#a8acb8'], [0.53, '#6a7080'], [1, '#2a2e38']], fog: '#7a808e', fogD: 0.01, glow: 0, lavaFlow: 0, rain: 0, lamps: 1, wins: 0.3, warm: 0, sun: 0, grade: 'dawn', volc: '#9a9ca8' },
   sunrise:  { sky: [[0, '#4a6a9a'], [0.42, '#a8b8d0'], [0.5, '#ffd8a0'], [0.53, '#d8b090'], [1, '#5a4a48']], fog: '#d8b8a0', fogD: 0.007, glow: 0, lavaFlow: 0, rain: 0, lamps: 0, wins: 0, warm: 0, sun: 1, grade: 'sunrise', volc: '#e8d0c0' },
@@ -301,7 +298,7 @@ function townSetVariant(name) {
   TOWN_LIVE.skyM.map = townSkyTex(TOWN_VAR.sky); TOWN_LIVE.skyM.needsUpdate = true;
   const L = TOWN_LIVE.lights; L.key.intensity = 2.4 * TOWN_VAR.glow + 0.5 * (name === 'dusk' ? 1 : 0); L.key.color = hex(name === 'dusk' ? '#6a7ac8' : name === 'dawn' ? '#a8b0c8' : '#ff6a2a'); if (name === 'dawn') L.key.intensity = 0.9;
   L.glow.intensity = 1600 * TOWN_VAR.glow; L.sun.intensity = 3.2 * TOWN_VAR.sun; L.fill.intensity = name === 'sunrise' ? 0.5 : 0.25; L.fill.color = hex(name === 'sunrise' ? '#8ab0ff' : '#6a7aff');
-  L.crater.intensity = 9000 * Math.max(TOWN_VAR.glow, 0.15);
+  L.crater.intensity = TOWN_VAR.glow > 0.2 ? 9000 * TOWN_VAR.glow : 0; L.crater.visible = TOWN_VAR.glow > 0.2;   // no fire in the crater before the eruption
   TOWN_LIVE.lava.visible = TOWN_VAR.lavaFlow > 0; for (const m of TOWN_LIVE.lavaExtra) m.visible = TOWN_VAR.lavaFlow > 0; TOWN_LIVE.craterGlow.visible = TOWN_VAR.glow > 0.2; TOWN_LIVE.craterGlow.material.opacity = Math.min(1, TOWN_VAR.glow * 1.2); TOWN_LIVE.volcM.color = hex(TOWN_VAR.volc);
   TOWN_LIVE.magM.color = hex(TOWN_VAR.glow > 0.3 ? '#ffffff' : TOWN_VAR.glow > 0 ? '#c08070' : '#6a5050');
   for (const p2 of TOWN_LIVE.pools) p2.visible = TOWN_VAR.lamps > 0; for (const lm of TOWN_LIVE.lamps) { lm.sp.visible = TOWN_VAR.lamps > 0; lm.bulb.material.color = hex(TOWN_VAR.lamps > 0 ? '#fff0d0' : '#8a8a84'); }
