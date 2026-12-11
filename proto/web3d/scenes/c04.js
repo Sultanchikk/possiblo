@@ -459,11 +459,13 @@ shot(14.3, 15.79, 'forge:ext_dusk', (k, d) => {
   over(() => { taps.forEach(tp => popText(k, { t0: tp, dur: 0.22, text: 'TINK', at: P2(V3(8.2, -0.5, 1.2)), px: 46, col: '#ffe0b0' })); popText(k, { t0: 1.36, dur: 0.3, text: 'CLICK', at: P2(V3(8.2, -0.1, 0.8)), px: 50, col: '#ffffff' }); });
 });
 // ---- s008 (15.79-20.17) townsfolk whisper behind their hands, pointing | the told story (warm, grainy): a younger Bram punches the dent out of a pickup's door; the mirror falls off | the fist-shaped dent on the other side
+const WHL = new THREE.PointLight(0xffc890, 6, 5, 2); WHL.visible = false; scene.add(WHL);   // warm key from the shop door on the whisperers
 shot(15.79, 17.0, 'forge:ext_dusk', (k, d) => {
+  WHL.visible = true; WHL.position.set(6.6, -1.6, 2.2); POST.push(() => { WHL.visible = false; });
   const wh = (i, x, y, yaw, kw) => townWalk(i, k, x, y, yaw, { keys: [[0, PK(P0(), kw)]], face: [[[0, 'normal, raised, o']], [0.5 + i * 0.2], [[0, i % 2 ? 0.6 : -0.6, 0]]] });
-  wh(0, 7.4, -2.6, 0.3, { RH: [0.22, -0.02, 1.38], RHc: CURL.open, RHr: 1.4, hyw: 0.4, lean: 0.1 }); wh(1, 7.9, -2.25, Math.PI + 0.6, { hyw: -0.3, lean: 0.12 });
+  wh(0, 7.4, -2.6, 0.3, { RH: [0.22, -0.02, 1.38], RHc: CURL.open, RHr: 1.4, hyw: 0.4, lean: 0.1 }); wh(1, 8.05, -2.15, Math.PI + 0.9, { hyw: -0.5, lean: 0.12 });   /* listener turned 3/4 to camera, heads apart */
   wh(2, 8.0, -2.9, Math.PI - 0.4, { LH: [0.55, 0.12, 1.35], LHc: CURL.point, hyw: 0.6, hp: -0.05 });
-  look(V3(6.0, -1.3, 1.5), V3(7.75, -2.6, 1.3), 28);
+  look(V3(5.5, -0.9, 1.55), V3(7.75, -2.55, 1.25), 24);
 });
 shot(17.0, 19.0, 'forge:ext_dusk', (k, d) => {
   PROP.truck.visible = true; const hitT = 0.95; PROP.dent.scale.set(1, 1, k < hitT ? 1 : 0.02); PROP.fistDent.visible = false;
