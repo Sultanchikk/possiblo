@@ -88,7 +88,7 @@ function L(k, home, keys, face, o = {}) { LIL.home = home; LIL.keys = keys; LIL.
   showP(LIL, true); for (const p of PROPS_L) p.visible = false; for (const s in LIL.held) LIL.held[s].visible = true; return CK.pose(LIL, k); }
 const PROPS_L = [];
 // open notebook "MATERIALS TRIED" (two pages), pencil
-const NOTE_LINES = ['brass  (age 6)', 'rubber band', 'chalk', 'tinfoil', 'candle wax', 'cork', 'sponge', 'sandpaper', 'clay', 'copper wire', 'bubble wrap', 'denim', 'slate', 'felt', 'radiator (iron)', 'soap', 'marble', 'bamboo', 'velcro', 'pumice'];
+const NOTE_LINES = ['brass  (age 6)', 'rubber band', 'chalk', 'tinfoil', 'candle wax', 'cork', 'sponge', 'sandpaper', 'clay', 'copper wire', 'bubble wrap', 'denim', 'slate', 'felt', 'plaster', 'soap', 'marble', 'bamboo', 'velcro', 'pumice'];
 function notePage(lines, extra) { return texCanvas(512, 700, (c, w, h) => { c.fillStyle = '#f6efdc'; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(80,120,200,0.45)'; c.lineWidth = 2; for (let y = 70; y < h; y += 30) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
   c.strokeStyle = 'rgba(220,60,60,0.55)'; c.beginPath(); c.moveTo(52, 0); c.lineTo(52, h); c.stroke(); const r = rng(lines.length + 3);
   c.fillStyle = '#26306a'; c.font = 'bold 30px "PB Mono", monospace'; c.fillText('MATERIALS TRIED', 64, 48);
@@ -449,13 +449,13 @@ shot(10.4, 12.28, 'garage', (k, d) => {
   const txt = 'FRI  RUBBER BALL', n = Math.floor(clamp((k - 0.25) / 1.3, 0, 1) * txt.length); writePage(LIST_OLD.concat([txt]), n);
   const [px, py] = pageXY(LIST_OLD.length, n + (Math.sin(k * 40) * 0.3)); const tip = BOOK.localToWorld(V3(px, py, 0.002)).add(V3(0, 0, 0.004 * Math.abs(Math.sin(k * 25))));
   const pd0 = V3(0.1, -0.5, 0.8).normalize();
-  const ht = { R: () => [tip.clone().addScaledVector(pd0, 0.1), 1] };
-  L(k, [V3(-0.42, 4.98, 0), Math.PI / 2 - 0.1], [[0, P0({ lean: 0.3, hp: 0.4, hz: 0.76, RH: [0.35, -0.1, 1.0], RHc: CURL.pinch, LH: [0.3, 0.25, 0.97], LHc: CURL.open, LHr: 1.5 })]],
+  const ht = { R: () => [tip.clone().addScaledVector(pd0, 0.075), 1] };
+  L(k, [V3(-0.42, 4.98, 0), Math.PI / 2 - 0.1], [[0, P0({ lean: 0.3, hp: 0.4, hz: 0.76, RH: [0.35, -0.1, 1.0], RHc: CURL.fist, RHr: 0.6, LH: [0.3, 0.25, 0.97], LHc: CURL.open, LHr: 1.5 })]],
     [[[0, 'normal, level, dash']], [0.9], [[0, 0, -0.8]]], { ht }); BOOK.visible = true; PENCIL.visible = true;
   { const f = LIL.hands.R.palm.position.clone(), pd = f.clone().sub(tip).normalize(); PENCIL.position.copy(tip.clone().addScaledVector(pd, 0.07)); PENCIL.quaternion.setFromUnitVectors(V3(1, 0, 0), pd.clone().multiplyScalar(-1)); }
   K(k, KSEAT, [[0, sitFace({ LH: [0.36, 0.2, hz2(0.97)], RH: [0.4, -0.18, hz2(0.97)], hp: 0.2, hyw: 0.5 })]], [[[0, 'calm']], [], [[0, 0.8, -0.5]]], { bareL: true });
   PROP.glove.visible = true; PROP.glove.position.set(0.62, 5.62, BENCH_Z + 0.015); PROP.glove.quaternion.setFromRotationMatrix(Rz(0.6));
-  camL(k, d, [V3(0.25, 5.35, 1.62), V3(-0.1, 5.44, BENCH_Z)], [V3(0.24, 5.36, 1.56), V3(-0.1, 5.44, BENCH_Z)], 30);
+  { const tp = tip.clone(); look(tp.clone().add(V3(0.2, 0.3, 0.3)), tp.clone().add(V3(-0.02, -0.03, 0.03)), 32); }   /* from across the bench, facing her: glove, pencil and the line being written */
 });
 // ---- s007 (12.28-14.38) touch_count on the red rubber ball (slow, three ticks), then medium: red matte rubber floods up his arm
 const BALL_AT = V3(0.12, 5.3, 1.0), TOUCH_B = BALL_AT.clone().add(V3(-0.32, -0.5, 0.8).normalize().multiplyScalar(0.075));
