@@ -494,7 +494,7 @@ S(9.45, 10.2, 'c05_s006b', { cam: (t, u) => look(V3(2.6, 0.3, 0.22), V3(2.2, 1.8
 S(10.2, 12.45, 'c05_s008', { cam: (t, u) => look(V3(3.25 - 0.2 * u, 0.3 + 0.18 * u, 1.3), V3(2.2, 1.88, 0.98), 24 + 6 * EASE.io(u)), dof: 2, fg: () => K_ALL(),
   ov: (t, st) => FX.odometer(t, { t0: 10.75, value: 540, suffix: ' kg', at: [W * 0.62, H * 0.34], anchor: V3(KX + 0.05, KY - 0.15, 1.15), size: 104, dur: 1.1, hold: 0.7 }) });
 // s008b insert: Lilia's notebook, STEEL - 540 KG, underlined twice
-S(12.45, 13.35, 'c05_s008b', { cam: (t, u) => { const J = CK.rigC(lil, t); look(book2.position.clone().add(ap(J.Y, -0.05, -0.02, 0.4)), book2.position.clone(), 30); }, dof: 6, fg: () => [book2, pencil].concat(C_ALL(lil)) });
+S(12.45, 13.35, 'c05_s008b', { cam: (t, u) => { const J = CK.rigC(lil, t); look(book2.position.clone().add(ap(J.Y, 0.04, 0.26, 0.36)), book2.position.clone(), 30); }, dof: 6, fg: () => [book2, pencil].concat(C_ALL(lil)) });
 // s009 floor-level insert: steel sneakers slide down through the split boards; splinters; a mouse pops out
 S(13.35, 15.14, 'c05_s009', { cam: (t, u) => look(V3(2.78, 1.42, 0.1), V3(2.2, 1.88, 0.0), 30), dof: 4, fg: () => K_ALL().concat(PARTS.planks.map(p => p.m), [PARTS.mouse]) });
 // s010 Bram, level close: looks down at the floor, one long sigh, the shoulders drop
