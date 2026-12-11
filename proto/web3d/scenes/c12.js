@@ -56,7 +56,7 @@ function stoneSkin(m0) {
       vec3 st = lf > uStep ? vec3(0.15, 0.15, 0.18) : (lf > uStep * 0.4 ? vec3(0.08, 0.08, 0.1) : vec3(0.03, 0.03, 0.04));
       st *= 0.6 + 0.7 * vo.z + 0.3 * gr; st = mix(st, vec3(0.32, 0.33, 0.38), edge * 0.7);
       st = mix(st, vec3(0.62, 0.68, 0.85), step(0.6, fr) * step(uStep * 0.8, lf) * 0.55);
-      vec3 rv = reflect(-vv, nn); st += vec3(0.6, 0.66, 0.85) * step(0.95, dot(rv, normalize(vec3(-0.3, 0.5, 0.8)))) * 0.35 * uWet * step(0.5, vo.z);
+      vec3 rv = reflect(-vv, nn); st += vec3(0.6, 0.66, 0.85) * step(0.95, dot(rv, normalize(vec3(-0.3, 0.5, 0.8)))) * 0.1 * uWet * step(0.5, vo.z);
       st += vec3(1.0, 0.36, 0.08) * edge * uEmb * (0.6 + 0.4 * vn(vWP * 4.0));
       float d = distance(vWP, uO) + (vn(vWP * 16.0) - 0.5) * 0.06;
       float k = 1.0 - smoothstep(uR - 0.012, uR + 0.012, d);
@@ -200,7 +200,7 @@ const LC0 = P0({ lean: 0.14, hp: 0.12, LHc: CURL.hold, LH: [0.42, 0.15, 1.02], p
 const LKEYS_C = [[24.08, PK(LC0, { hx: -0.9, hz: 0.45, lean: 0.75, hp: -0.3, LFz: -0.6, RFz: -0.42, LF: [-0.8, 0.11], RF: [-0.55, -0.11], RH: [0.4, -0.2, 0.75], RHc: CURL.grip })],
   [24.7, PK(LC0, { hx: -0.6, hz: 0.55, lean: 0.6, hp: -0.25, LFz: -0.6, RFz: -0.25, LF: [-0.8, 0.11], RF: [-0.3, -0.11], RH: [0.4, -0.2, 0.9], RHc: CURL.grip }), 'io'],
   [25.25, PK(LC0, { hx: -0.25, hz: 0.7, lean: 0.35, hp: -0.1, LFz: 0, RFz: -0.25, LF: [0.0, 0.11], RF: [-0.3, -0.11], RH: [0.25, -0.2, 0.85], RHc: CURL.grip }), 'io'],
-  [25.6, PK(LC0, {}), 'io']].concat(CK.countKeys(LC0, 'R', [34.62, 48.98, 50.2], { down: 51.6 }).filter(k => k[0] > 25.6).map(k => [k[0], k[1].RHr === 1.5 ? PK(k[1], { RH: [0.34, -0.14, 1.24], RHr: 0.1, RHf: 0.25, poleR: [-0.3, -1, -0.4] }) : k[1], k[2]]));
+  [25.6, PK(LC0, {}), 'io']].concat(CK.countKeys(LC0, 'R', [34.62, 48.98, 50.2], { down: 51.6 }).filter(k => k[0] > 25.6).map(k => [k[0], k[1].RHr === 1.5 ? PK(k[1], { RH: [0.2, -0.36, 1.52], RHr: 1.5, poleR: [-0.2, -1, -0.7] }) : k[1], k[2]]));
 // ---- Vey, human again (s031-s033): thin, shaking, the long dark coat over bare skin, the concrete patch on his collarbone
 const COAT = CK.toonT('#3a3640', '#141218', { map: CK.TX.leather, ts: 3, rim: '#c8d0ff', rimAmt: 0.85, mid: '#26232c' }); COAT.side = THREE.DoubleSide;
 const VH = CK.person('vey_human', { id: 'H' });
@@ -286,12 +286,12 @@ const SHOTS = [
   { id: 's008', a: 12.77, b: 14.39, v: 'cooling', mem: 'reach' },
   { id: 's009', a: 14.39, b: 15.89, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 1.25).addScaledVector(VL, -0.35).add(V3(0, 0, -0.05)), VHC.clone().add(V3(0, 0, -0.03)), 40] },
   { id: 's010', a: 15.89, b: 17.29, v: 'cooling', dof: 1, cam: u => [MEET_A.clone().add(V3(-1.75, 0.45, 0.42)), MEET_A.clone().add(V3(0.35, 0.05, 0.22)), 30] },
-  { id: 's011', a: 17.29, b: 18.2, v: 'cooling', cam: u => { const f = V3(Math.cos(YAW_A), Math.sin(YAW_A), 0), r = V3(f.y, -f.x, 0); return [KA.clone().add(V3(-0.45, -1.75, 0.5)), KA.clone().add(V3(0, 0, 1.02)), 27]; } },
+  { id: 's011', a: 17.29, b: 18.2, v: 'cooling', cam: u => { const f = V3(Math.cos(YAW_A), Math.sin(YAW_A), 0), r = V3(f.y, -f.x, 0); return [KA.clone().add(V3(-0.25, -1.7, 1.55)), KA.clone().add(V3(0, 0.1, 1.05)), 30]; } },
   { id: 's012', a: 18.2, b: 19.18, v: 'cooling', dof: 1, cam: u => { const J = rig('K', 18.7), f = V3(Math.cos(YAW_A), Math.sin(YAW_A), 0), r = V3(f.y, -f.x, 0); const m = J.wrR.clone().lerp(J.elR, 0.3); return [m.clone().addScaledVector(r, 0.25).addScaledVector(f, 0.55).add(V3(0, 0, -0.08)), m.clone().addScaledVector(f, 0.05), 32 + 8 * EASE.io(u)]; } },
-  { id: 's013', a: 19.18, b: 20.58, v: 'cooling', cam: u => { const p = HAM.position.clone(), p0 = HAM.userData.p0 || p; return [V3(-4.9, 6.2, 8.4), lerpV(p0.clone().add(V3(0, 0, -0.1)), V3(p.x, p.y, Math.max(p.z, 0.0)), EASE.io(tr(u, 0.1, 0.85))), lerp(34, 26, EASE.io(u))]; } },
+  { id: 's013', a: 19.18, b: 20.58, v: 'cooling', cam: u => { const p = HAM.position.clone(), p0 = HAM.userData.p0 || p; const q = V3(p.x, p.y, Math.max(p.z, -0.1)); return [q.clone().add(V3(-1.1, -1.5, 0.65 + 0.4 * (1 - u))), q.clone().add(V3(0, 0, 0.05)), 30]; } },
   { id: 's014', a: 20.58, b: 22.08, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 0.95).add(V3(0, 0, -0.04)), VHC.clone().add(V3(0, 0, 0.0)), 42] },
   { id: 's015', a: 22.08, b: 24.08, v: 'cooling', mem: 'hands' },
-  { id: 's016', a: 24.08, b: 26.18, v: 'cooling', cam: u => { const k = EASE.io(u); return [KC_AT.clone().addScaledVector(VF, 3.6).addScaledVector(VL, 0.9).add(V3(0, 0, lerp(-1.2, 0.7, k))), KC_AT.clone().addScaledVector(VL, lerp(0.7, 0.2, k)).add(V3(0, 0, lerp(0.4, 1.1, k))), 30]; } },
+  { id: 's016', a: 24.08, b: 26.18, v: 'cooling', cam: u => { const k = EASE.io(u); return [(c => { c.z = Math.max(c.z, topAt(c.x, c.y) + 0.5); return c; })(KC_AT.clone().addScaledVector(VF, 3.6).addScaledVector(VL, 0.9).add(V3(0, 0, lerp(-0.3, 0.8, k)))), KC_AT.clone().addScaledVector(VL, lerp(0.7, 0.2, k)).add(V3(0, 0, lerp(0.4, 1.1, k))), 30]; } },
   { id: 's017', a: 26.18, b: 27.68, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 1.1).addScaledVector(VL, 0.35).add(V3(0, 0, -0.04)), VHC.clone().addScaledVector(VL, 0.12), 36] },
   { id: 's018', a: 27.68, b: 28.6, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 0.62).addScaledVector(VL, 0.08).add(V3(0, 0, 0.04)), VHC.clone().add(V3(0, 0, 0.04)), 44] },
   { id: 's019', a: 28.6, b: 30.0, v: 'cooling', dof: 1, cam: u => [CHEEK.clone().addScaledVector(VF, 0.62).addScaledVector(VL, 0.22).add(V3(0, 0, 0.05)), CHEEK.clone().addScaledVector(VL, -0.06), 36] },
@@ -417,7 +417,7 @@ function renderFrame(t) {
   if (ph !== 'D') { CK.pose(VB, t); for (const k of ['uaR', 'faR', 'tgL', 'tgR', 'ftL', 'ftR', 'soL', 'soR', 'pelvis']) if (VB.o[k]) VB.o[k].visible = false; CK.handVisible(VB.hands.R, false); const armOut = t > 54.4; for (const k of ['uaL', 'faL']) VB.o[k].visible = armOut; CK.handVisible(VB.hands.L, armOut); for (const sk of VB.skirts) sk.mesh.visible = false; }
   giantLive(t, S); moss(t); puffs(t);
   const cm = S.cam(u); look(cm[0], cm[1], cm[2], cm[3] || 0); cam.updateMatrixWorld();
-  const INS = { s001: 260, s003: 40, s004: 40, s012: 6, s019: 5, s020: 5, s023a: 5, s023b: 5, s024: 5, s025: 5, s029: 4 }; INS_L.intensity = INS[S.id] || 0; INS_L.distance = S.id === 's001' ? 45 : S.id < 's005' ? 12 : 3; if (S.id === 's001') INS_L.color.set('#9fb4ff'); else INS_L.color.set('#ffc890'); INS_L.position.copy(cm[0]).add(V3(0, 0, S.id < 's005' ? 2.5 : 0.6));
+  const INS = { s001: 260, s003: 40, s004: 40, s012: 6, s019: 5, s020: 5, s023a: 5, s023b: 5, s024: 5, s025: 5, s029: 4, s022: 22, s027: 22 }; INS_L.intensity = INS[S.id] || 0; INS_L.distance = S.id === 's001' ? 45 : S.id < 's005' ? 12 : 3; if (S.id === 's001') INS_L.color.set('#9fb4ff'); else INS_L.color.set('#ffc890'); INS_L.position.copy(cm[0]).add(V3(0, 0, S.id < 's005' ? 2.5 : 0.6));
   riverLive(t);
   g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.filter = 'none';
   if (S.dof) FX.split(FG(), () => FX.bokehBG(t, { blur: 10, dark: 0.85, thr: 170 }));
