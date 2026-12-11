@@ -27,17 +27,16 @@ const CHALK_C = V3(1.85, FORGE_Y1 - 0.012, 1.75);                               
 
 // ================================================================ sets (forge and town share the origin: one per shot; the volcano can join the forge exterior)
 const SETS = { forge: [], town: [], volc: [] };
-function grab(name, build) { const n0 = scene.children.length; build(); SETS[name].push(...scene.children.slice(n0)); }
-grab('forge', () => { buildForge(); buildForgeExterior(); buildForgeCellar(); forgeLights(); });
-grab('town', () => { buildTown(); townLights(); });
-grab('volc', () => { buildVolcano(); });
+buildForge(); buildForgeExterior(); buildForgeCellar(); forgeLights(); buildTown(); townLights();
+const VOLC_ROOT = new THREE.Group(); scene.add(VOLC_ROOT);
+{ const a0 = new Set(TOWN_ROOT.children), n0 = scene.children.length; buildVolcano(); for (const o of [...TOWN_ROOT.children.filter(c => !a0.has(c)), ...scene.children.slice(n0).filter(c => c !== VOLC_ROOT)]) VOLC_ROOT.add(o); }
 const SETV = { cur: null, v: null };
 function useSet(name, v, volc = false) {
   const key = name + (volc ? '+v' : '');
-  if (SETV.cur !== key) { for (const k in SETS) for (const o of SETS[k]) o.visible = k === name || (k === 'volc' && (name === 'town' || volc)); SETV.cur = key; SETV.v = null; cam.far = name === 'town' || volc ? 1400 : 200; cam.updateProjectionMatrix(); }
+  if (SETV.cur !== key) { townShow(name === 'town'); forgeShow(name === 'forge'); VOLC_ROOT.visible = name === 'town' || volc; for (const k in SETS) for (const o of SETS[k]) o.visible = k === name; SETV.cur = key; SETV.v = null; cam.far = name === 'town' || volc ? 1400 : 200; cam.updateProjectionMatrix(); }
   if (SETV.v !== v) { if (name === 'forge') { forgeSetVariant(v); VAR.cur = v; } else townSetVariant(v); SETV.v = v; }
 }
-const ANVIL_M = SETS.forge.filter(o => o.isMesh && Math.hypot(o.position.x - ANV.x, o.position.y - ANV.y) < 0.5 && o.position.z > 0.45 && o.position.z < 1.0);
+const ANVIL_M = FORGE_ROOT.children.filter(o => o.isMesh && Math.hypot(o.position.x - ANV.x, o.position.y - ANV.y) < 0.5 && o.position.z > 0.45 && o.position.z < 1.0);
 ANVIL_M.forEach(o => { o.scale.multiplyScalar(1 - 0.55 * 0.6); o.position.z = lerp(o.position.z, 0.52, 0.6); });   // the anvil as Vey left it (chunk 8): sunk and thinned
 
 // ================================================================ the chalk wall: rows of strokes in fives, "TOUCHES: 214" in heavy capitals, "SOFT." below
@@ -64,6 +63,7 @@ FORGE_LIVE.chalk.scale.set(1.15, 1.15, 1);
 // ================================================================ props
 function skyHammer(snap) {
   const G = new THREE.Group(), inner = FORGE_LIVE.hammer.clone(true); inner.rotation.set(-Math.PI / 2, 0, 0); inner.position.set(0, 0.3, 0); G.add(inner); scene.add(G);
+  if (snap) inner.position.y = 0.16;
   if (snap) inner.children.forEach((c, i) => { if (i === 2) c.scale.z = 0.55; if (i >= 3) c.visible = false; });
   G.userData.inner = inner; return G;
 }
@@ -80,10 +80,12 @@ const JARS = [0, 1].map(i => { const j = new THREE.Group(); const gl2 = new THRE
   const pk = M(geo(...ellipGeo(0.025, 0.025, 0.06, 10, 6)), toon('#6a8a3a', '#2a3a10'), 0.002); scene.remove(pk); j.add(pk); scene.add(j); return j; });
 const SHELF = V3(-0.8, FORGE_Y1 - 0.18, 1.62);
 const SHARDS = Array.from({ length: 14 }, (_, i) => { const m = new THREE.Mesh(new THREE.TetrahedronGeometry(0.025 + (i % 3) * 0.01), new THREE.MeshLambertMaterial({ color: hex('#b8d8b8'), transparent: true, opacity: 0.8 })); scene.add(m); return m; });
-box(0.6, 0.22, 0.03, toon('#6a4a30', '#20140a', { rim: '#ffd0a0' }), [SHELF.x, SHELF.y, SHELF.z - 0.1]);
+FORGE_ROOT.add(box(0.6, 0.22, 0.03, toon('#6a4a30', '#20140a', { rim: '#ffd0a0' }), [SHELF.x, SHELF.y, SHELF.z - 0.1])); FORGE_ROOT.add(CRATE, KIDAPRON, LOWSTOOL, ...JARS);
 // the left glove hung on the nail (a limp glove prop)
 const BAR_A = M(new THREE.BoxGeometry(0.03, 0.4, 0.03), CK.toonT('#4a4a52', '#141418', { map: CK.TX.steel, ts: 8, rim: '#ffb080' }), 0.004), BAR_B = M(new THREE.BoxGeometry(0.03, 0.4, 0.03), CK.toonT('#5a5a64', '#141418', { map: CK.TX.steel, ts: 8, rim: '#ffb080' }), 0.004);
 
+const GHOSTMARK = (() => { const tx = texCanvas(256, 512, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = 'rgba(235,215,190,.55)'; c.filter = 'blur(6px)'; c.fillRect(w * 0.12, h * 0.04, w * 0.76, h * 0.16); c.fillRect(w * 0.43, h * 0.18, w * 0.14, h * 0.74); });
+  const m = plane(0.26, 0.52, new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false, color: hex('#c8b8a0') }), V3(FORGE_NAIL.x, FORGE_Y1 - 0.008, FORGE_NAIL.z - 0.24), V3(0, -1, 0)); FORGE_ROOT.add(m); return m; })();
 // ================================================================ characters
 setupKirito(); setupBram(); BR.home = B_HOME;
 const LI = CK.person('lilia14', { home: [L_BENCH, L_YAW], keys: [[0, P0()]] }); castFaceSetup(LI);
@@ -123,7 +125,7 @@ const NAILSPOT = new THREE.SpotLight(hex('#9ab4ff'), 60, 6, 0.35, 0.6, 1.2); NAI
 function kPose(t, home = [K_ANV, K_ANV_YAW], keys = kKeys) { chdVisK(KC, true); setK(home, keys); const bL = t >= T.glOff + 0.2; if (KC.o.bareL !== bL) setBare(KC, 'L', bL); if (KC.o.bareR) setBare(KC, 'R', false);
   kArmOnly(true); SPREAD.uRadius.value = 0; poseChar(KC, t); kMarks(); holdSnap(t); }
 function holdSnap(t) { const J = rig('K', story(t)); const d = J.wrR.clone().sub(J.elR).normalize(); const y = ap(J.Mc, 0.15, 0.1, 1).normalize(); const z = d.clone().addScaledVector(y, -d.dot(y)).normalize(), x = y.clone().cross(z);
-  SNAP.visible = true; SNAP.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); SNAP.position.copy(J.wrR).addScaledVector(d, 0.075).addScaledVector(y, -0.25); }
+  SNAP.visible = true; SNAP.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); SNAP.position.copy(J.wrR).addScaledVector(d, 0.075); }
 function hideAll() { chdVisK(KC, false); KC.mk.knuck.visible = KC.mk.freck.visible = false; chdVis(BR, false); chdVis(LI, false); chdVis(VEYP, false); visG(GIANT, false); for (const f of FOLK) chdVis(f, false);
   SNAP.visible = false; HAM.visible = TONGS.visible = false; BAR_A.visible = BAR_B.visible = false; gloveHide(GLV.L); gloveHide(GLV.R); for (const s of SHARDS) s.visible = false; }
 function lilia(t, on = true) { chdVis(LI, on); if (!on) return; castFace(LI, LI_FACE, LI_TALK, t); LI._c.clear(); CK.pose(LI, t); }
