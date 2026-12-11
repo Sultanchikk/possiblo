@@ -212,7 +212,8 @@ SHOT.s007 = (t, tl) => { kUse('s007'); GIANT_ON = true; GIANT.home = [GH0, -Math
     EMIT.push({ at: () => c.clone().add(V3(0, 0, -1.0)), t0: T_RAM, t1: 12.6, n: 10, life: 1.2, rise: 1.6, spread: 0.6, size: 0.6, grow: 2, op: 0.3, col: '#ffc8b0', seed: 9 }); }
   ripples(t, V3(c.x, c.y - 0.3, 0), T_RAM + 0.02, 5);
   const camP = V3(1.6, c.y - 1.2, townZ(c.y - 1.2) + 0.7);   // profile on the ram: shoulder into the shin
-  return { strike: 1, cam: [camP, V3(c.x - 0.1, c.y - 0.3, townZ(c.y) + 1.35), 24], shake: t > T_RAM && t < T_RAM + 0.3 ? 0.06 * (1 - (t - T_RAM) / 0.3) : 0,
+  /* lead: 3/4 from behind him, his leading shoulder in the foreground, the head tucked behind it, the giant's toe cap cracking */
+  return { strike: 1, noClear: true, cam: t < T_RAM - 0.5 ? [camP, V3(c.x - 0.1, c.y - 0.3, townZ(c.y) + 1.35), 24] : [c.clone().add(V3(-0.95, -1.55, 0.2)), c.clone().add(V3(0.05, 0.45, 0.05)), 30], shake: t > T_RAM && t < T_RAM + 0.3 ? 0.06 * (1 - (t - T_RAM) / 0.3) : 0,
     post: [runFx(t, 10.6, T_RAM), t2 => FX.swoosh(t2, RAMFX.swoosh), t2 => FX.impactFrame(t2, { t0: T_RAM, at: c, color: '#ffffff', sparkColor: '#ffd8a0' }), t2 => chips(t2, c, T_RAM)],
     over: [t2 => FX.odometer(t2, { t0: T_RAM + 0.12, dur: 0.95, value: 540, suffix: ' kg', at: (() => { const [x, y] = prj(kJ(t2).hc); return [x - 480, y - 210]; })(), size: 104, hold: 0.55 })] }; };
 // ---------------------------------------------------------------- s008: the giant's next step carries him on the shin
@@ -328,7 +329,7 @@ SHOT.s015b = (t, tl) => { kUse('s015b'); GIANT_ON = true; GIANT.home = [GH15, -M
     EMIT.push({ at: () => c.clone(), t0: T_FIST, t1: T_FIST + 0.2, n: 26, life: 1.3, rise: 1.5, spread: 3.0, size: 0.8, grow: 2, op: 0.45, col: '#f0e0dc', seed: 51 }); }
   ripples(t, c, T_FIST + 0.01, 9);
   const J = kJ(t), cp = J.hip.clone();
-  return { cam: [cp.clone().add(V3(2.2, -2.6, 0.5)), cp.clone().add(V3(0, 0.9, 1.7)), 26], shake: t > T_FIST && t < T_FIST + 0.3 ? 0.25 * (1 - (t - T_FIST) / 0.3) : 0,
+  return { cam: [cp.clone().add(V3(0.9, -1.6, 4.4)), cp.clone().add(V3(0, 0.75, 0.6)), 30], shake: t > T_FIST && t < T_FIST + 0.3 ? 0.25 * (1 - (t - T_FIST) / 0.3) : 0,
     post: [t2 => FX.swoosh(t2, { t0: T_FIST - 0.07, t1: T_FIST, life: 0.45, w: 120, path: s => { GIANT._c.clear(); return CK.rigC(GIANT, T_FIST - 0.07 + 0.07 * s).wrR.clone(); } }), t2 => FX.impactFrame(t2, { t0: T_FIST, at: hitC, flat: 1, shake: 30 }),
       t2 => shockRing(t2, hitC, T_FIST)] }; };
 SHOT.s015c = (t, tl) => { kUse('s015c'); const J = kJ(t), cr = clamp((t - 27.85) / 0.75, 0, 1);
