@@ -566,13 +566,13 @@ const LOCKED = () => look(V3(2.6, 0.9, 2.2), V3(-1.1, 4.2, 0.95), 23);
 const KNEEL_ANV = add(KST, { hz: 0.42, lean: 0.25, LF: [0.25, 0.14], RF: [-0.35, -0.12], RFz: 0, LH: [0.48, 0.05, 0.98], RH: [0.1, -0.25, 0.6], cL: 0.4, hp: 0.0, poleL: [-0.3, 1, -0.4] });
 function ghosts(k, n, col) { pre(() => { g.save(); g.globalAlpha = 0.1; for (let i = 0; i < n; i++) { g.fillStyle = col; g.fillRect((i * 37 + k * 900) % W, 0, 6, H); } g.restore(); }); }
 shot(35.42, 36.38, 'forge:fire', (k, d) => {
-  season('autumn'); over(() => card(k, 'AUTUMN', 0, 9));   /* the year reads: a season card on every beat */ K(k, [V3(-2.55, 3.1, 0), Math.PI - 0.2], [[0, add(KST, { LH: [0.62, 0.1, 0.88], cL: 0.5, lean: 0.4, hp: 0.15, LF: [0.18, 0.13] })]], [[[0, 'gritZ']], [], []], { bareL: true, bareR: true, mat: IRON_ARM(0.62), clipShoulder: true });
+  season('autumn'); over(() => card(k, 'AUTUMN', -0.8, 9.8));   /* the year reads: a season card on every beat */ K(k, [V3(-2.55, 3.1, 0), Math.PI - 0.2], [[0, add(KST, { LH: [0.62, 0.1, 0.88], cL: 0.5, lean: 0.4, hp: 0.15, LF: [0.18, 0.13] })]], [[[0, 'gritZ']], [], []], { bareL: true, bareR: true, mat: IRON_ARM(0.62), clipShoulder: true });
   B(k, [V3(-2.4, 4.3, 0), -Math.PI / 2 - 0.3], [[0, P0({ lean: 0.3 + 0.1 * Math.sin(k * 12), RH: [0.4, -0.15, 0.9 + 0.08 * Math.sin(k * 12)], LH: [0.4, 0.15, 0.9 + 0.08 * Math.sin(k * 12)], RHc: CURL.grip, LHc: CURL.grip })]], [[[0, 'normal, level, dash']], [], []], { hammer: false });
   L(k, [V3(3.2, 1.0, 0), Math.PI - 0.5], [[0, P0({ hz: 0.5, hx: -0.04, lean: 0.15, LF: [0.38, 0.13], RF: [0.36, -0.13], hp: 0.25 })]], [[[0, 'normal, level, dash']], [], []], { ht: holdBook({ write: t => [0.05 + 0.01 * Math.sin(t * 20), -0.03] }) }); placeBook(LIL._c.get(k.toFixed(5)) || CK.rigC(LIL, k));
   LOCKED(); over(() => { const J = rig('K', story(k)); const [x, y] = P2(J.wrL); softDot(x, y, 120, 'rgba(255,110,40,A)', 0.6); });
 });
 shot(36.38, 37.22, 'forge:fire', (k, d) => {
-  season('snow'); over(() => card(k, 'WINTER', 0, 9));   /* the year reads: a season card on every beat */ const J = K(k, KANV, [[0, KNEEL_ANV]], [[[0, 'gritZ']], [], []], { bareL: true, bareR: true, mat: IRON_ARM(0.62), clipShoulder: true });
+  season('snow'); over(() => card(k, 'WINTER', -0.8, 9.8));   /* the year reads: a season card on every beat */ const J = K(k, KANV, [[0, KNEEL_ANV]], [[[0, 'gritZ']], [], []], { bareL: true, bareR: true, mat: IRON_ARM(0.62), clipShoulder: true });
   B(k, BANV, blowsKeys([0.15, 0.55]), [[[0, 'normal, level, dash']], [], []], { tongs: false }); FORGE_LIVE.bar.visible = false;
   LOCKED(); over(() => { sparkFan(k, J.wrL.clone().lerp(J.elL, 0.4), 0.15, { s: 0.6 }); sparkFan(k, J.wrL.clone().lerp(J.elL, 0.4), 0.55, { s: 0.6 }); });
 });
@@ -588,19 +588,19 @@ shot(37.22, 38.06, 'forge:fire', (k, d) => {
     if (k > 0.14 && k < 0.14 + 1 / 30) { g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); } popText(k, { t0: 0.16, dur: 0.5, text: 'CRACK', at: [x + 200, y - 160], px: 96, col: '#ffffff' }); });
 });
 shot(38.06, 39.02, 'forge:fire', (k, d) => {
-  season('spring'); over(() => card(k, 'SPRING', 0, 9));   /* the year reads: a season card on every beat */ const HJ = V3(1.55, 2.95, 1.0);
+  season('spring'); over(() => card(k, 'SPRING', -0.8, 9.8));   /* the year reads: a season card on every beat */ const HJ = V3(1.55, 2.95, 1.0);
   K(k, [V3(1.15, 3.35, 0), -0.4], [[0, add(KST, { RH: [0.38, -0.12, 1.0], cR: 0.55, hp: 0.15 })]], [[[0, 'sadK'], [0.7, 'focus', 0.3]], [], [[0, 0.3, -0.5]]], { bareL: true, bareR: true, mat: ['skin', 'iron', 2.1 * EASE.out(clamp((k - 0.35) / 0.5, 0, 1)), HJ] });
   L(k, [V3(1.95, 2.75, 0), Math.PI - 0.3], [[0, P0({ lean: 0.1, hp: 0.2 })]], [[[0, 'normal, level, dash']], [], []], { bareR: true, ht: { R: () => [HJ.clone().add(V3(0.06, 0.0, 0.0)), 1] } });
   B(k, [V3(-1.0, 3.7, 0), -0.3], [[0, P0({ lean: 0.1 })]], [[[0, 'normal, level, dash']], [], []], { hammer: false });
   LOCKED(); over(() => FXC.touchCount(k, { t0: 0, at: HJ, r: 70, color: 'yellow', ticks: [0.1, 0.2, 0.3], pace: 'snap', tint: '#fff2b8' }));
 });
 shot(39.02, 40.22, 'forge:fire', (k, d) => {
-  season('summer'); over(() => card(k, 'SUMMER', 0, 9));   /* the year reads: a season card on every beat */ const bar = FORGE_BARREL.clone(); const lift = EASE.out(clamp(k / 0.35, 0, 1));
+  season('summer'); over(() => card(k, 'SUMMER', -0.8, 9.8));   /* the year reads: a season card on every beat */ const bar = FORGE_BARREL.clone(); const lift = EASE.out(clamp(k / 0.35, 0, 1));
   const J = K(k, [bar.clone().add(V3(0.5, -0.32, 0)), 2.55], [[0, add(KST, { LH: [0.55, 0.08, 0.75 + 0.35 * lift], cL: 0.6, lean: 0.3, hp: 0.25 })]], [[[0, 'focus'], [0.45, 'awe', 0.12]], [], [[0, 0.1, -0.7], [0.5, 0.1, -0.8]]], { bareL: true, bareR: true, mat: IRON_ARM(0.62), clipShoulder: true });
   const tap = 0.55, fa = KC.o.glL.position.clone().add(V3(0, 0, 0.06)),   /* the tap lands on the bare iron fist, not on the sleeve */ tw = env(k, tap - 0.1, tap + 0.03) * (k < tap + 0.2 ? 1 : 0); Bhit(k, [bar.clone().add(V3(-0.15, -1.05, 0)), 0.9], [[0, P0({ RH: [0.35, -0.1, 1.25], RHc: CURL.grip, RHa: 1.0 })], [tap, P0({ RH: [0.5, 0.05, 1.08], RHc: CURL.grip, RHa: 0.0 }), 'in'], [0.75, P0({ RH: [0.4, -0.1, 1.05], RHc: CURL.grip, hp: 0.0 }), 'out'], [0.9, P0({ RH: [0.4, -0.1, 1.05], RHc: CURL.grip, hp: 0.18 }), 'io'], [1.1, P0({ RH: [0.4, -0.1, 1.05], RHc: CURL.grip, hp: 0.0 }), 'io']],
     [[[0, 'normal, level, dash']], [], [[0, 0.3, -0.3]]], { stepAt: fa.clone() }, fa, tw);   /* step in toward the fist he taps */
   steam(k, J.wrL.clone(), [0.2, 0.2], 10, { size: 0.2, rise: 0.5, op: 0.4 });
-  LOCKED();   /* the same locked-off frame as the other three seasons: the window is the clock */
+  { const f = FWD(J); look(J.wrL.clone().addScaledVector(f, 1.6).add(V3(0, 0, 0.35)), J.wrL.clone().lerp(J.hc, 0.4), 26); }   /* summer payoff: facing him across the raised iron forearm, the tap and the ring read */
   over(() => { const dd = k - tap; if (dd < 0) return; const [x, y] = P2(KC.o.glL.position); g.save(); for (let i = 0; i < 4; i++) { const r = 40 + ((dd * 260 + i * 60) % 260); g.strokeStyle = `rgba(255,245,220,${0.8 * (1 - r / 300) * clamp(1 - dd / 0.65, 0, 1)})`; g.lineWidth = 4; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); } g.restore();
     popText(k, { t0: tap, dur: 0.6, text: 'TINNNG', at: [x + 220, y - 140], px: 70, col: '#fff6d8' }); });
 });
