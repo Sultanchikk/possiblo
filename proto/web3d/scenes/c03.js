@@ -21,7 +21,7 @@ const GARAGE = Object.assign({ build: GARAGE_SET.build, lighting: GARAGE_SET.lig
 const SCHOOL = Object.assign({ build: SCHOOL_SET.build, lighting: SCHOOL_SET.lighting, live: schoolLive, grade: schoolGrade }, envOf(SCHOOL_SET));
 const LAKE = Object.assign({ build: LAKE_SET.build, lighting: LAKE_SET.lighting, live: lakeLive, glitter: () => {}, dragonflies: t => lakeOverlay(t, { dragonflies: true }), grade: lakeGrade }, envOf(LAKE_SET));
 //#include lib/kmat.js
-KMAT.iron = { b: '#8e8a94', m: '#625e68', s: '#3a363e', sp: '#c8d0dc', k: 0.02, pat: 4, e: 0.0 };   // matte dark-grey cast iron (still lighter than black skin)   // cast iron: mid-grey, ribbed (pattern 8 = rings), cool sheen; always lighter than his skin   // cast iron (the radiator Friday)
+KMAT.iron = { b: '#aeaab4', m: '#8e8a96', s: '#6c6874', sp: '#c8d0dc', k: 0.02, pat: 10, e: 0.0 };   /* cast iron with radiator fins (kmat pat 10) */   // matte dark-grey cast iron (still lighter than black skin)   // cast iron: mid-grey, ribbed (pattern 8 = rings), cool sheen; always lighter than his skin   // cast iron (the radiator Friday)
 
 // ---------------------------------------------------------------- small helpers
 const R = rng(303);
@@ -164,11 +164,12 @@ function buildProps() {
   PROP.pullK = M(geo(...ellipGeo(0.016, 0.016, 0.022)), mat('#d8c098', '#7a6440'), 0.002); G0.add(PROP.pullK);
   // the radiator Friday: socks, a mug
   PROP.socks = new THREE.Group(); scene.add(PROP.socks);
-  { const WH = mat('#f4f0f6', '#a09ab0', { rim: '#ffffff' });   /* a pair of striped socks laid FLAT over his shoulder like a towel: flat strips, front-to-back, toes hanging down his back */
-    for (const [sy, col, sh] of [[0.035, '#e85a8a', '#9a3a5c'], [-0.035, '#5ab8e8', '#3a7aa0']]) { const m = mat(col, sh, { rim: '#ffffff' }), G = new THREE.Group(); G.position.set(0, sy, 0); PROP.socks.add(G);
-      const top = M(new RoundedBoxGeometry(0.16, 0.055, 0.012, 2, 0.005), m, 0.003); top.position.set(0.0, 0, 0.0); top.rotation.y = 0.12; G.add(top);
-      const toe = M(new RoundedBoxGeometry(0.012, 0.055, 0.09, 2, 0.005), m, 0.003); toe.position.set(-0.085, 0, -0.045); G.add(toe);   // flat toe end hanging down the back
-      for (const xx of [0.035, -0.02]) { const b = M(new RoundedBoxGeometry(0.014, 0.057, 0.014, 1, 0.003), WH, 0.002); b.position.set(xx, 0, 0.0 + xx * -0.12); G.add(b); } } }
+  { const WH = mat('#f4f0f6', '#a09ab0', { rim: '#ffffff' });   /* a pair of striped socks hung over his shoulder: leg tube down the front, heel bend, foot pointing forward */
+    for (const [sy, col, sh] of [[0.045, '#e85a8a', '#9a3a5c'], [-0.045, '#5ab8e8', '#3a7aa0']]) { const m = mat(col, sh, { rim: '#ffffff' });
+      const path = new THREE.CatmullRomCurve3([V3(-0.09, sy, -0.1), V3(-0.04, sy, 0.0), V3(0.03, sy, 0.01), V3(0.08, sy, -0.08), V3(0.09, sy, -0.15), V3(0.15, sy, -0.18)]);   // over the shoulder: cuff down the back, leg down the chest, heel kink, foot forward
+      PROP.socks.add(M(new THREE.TubeGeometry(path, 24, 0.024, 8, false), m, 0.003));
+      for (const u of [0.55, 0.68]) { const b = M(new THREE.TorusGeometry(0.026, 0.006, 6, 14), WH, 0.002); const pp = path.getPointAt(u), tt = path.getTangentAt(u); b.position.copy(pp); b.lookAt(pp.clone().add(tt)); PROP.socks.add(b); } }
+    void WH; }
   // the dog (driveway): simple cartoon mutt
   PROP.dog = new THREE.Group(); scene.add(PROP.dog);
   { const fur = mat('#c8945a', '#5a3418', { mid: '#a0703e', rim: '#fff0d0' }), dk = mat('#3a2414', '#140804');
@@ -339,9 +340,9 @@ shot(1.4, 3.83, 'school', (k, d) => {
   const keys = kWalk(0, 5, { T: 0.4, L: 0.58, base });
   // elbow bump: the torso twists so the right elbow leads into the push bar (k 0.3-0.5)
   const bump = (tt, tw) => { const p0 = kAt(keys, tt); return [tt, add(p0, { twist: tw, RH: [0.12, -0.13, 0.88], poleR: [-0.7, -1.4, 0.3] }), 'io']; };
-  const kk = keys.filter(([tt]) => tt < 0.2 || tt > 0.75).concat([bump(0.32, -0.5), bump(0.5, -0.55), bump(0.72, -0.15)]).sort((x, y) => x[0] - y[0]);
-  K(k, [V3(2.45, 10.0, 0), Math.PI], kk, [[[0, 'calm'], [0.25, 'focus', 0.15], [0.8, 'calm', 0.3]], [1.4], [[0, 0, -0.3], [0.9, 0.5, -0.2]]]);
-  PROP.door.rotation.z = 1.6 * EASE.out(clamp((k - 0.3) / 0.25, 0, 1)) - 0.95 * ss((k - 1.2) / 0.45) + 0.8 * EASE.back(clamp((k - 1.75) / 0.2, 0, 1));
+  const kk = keys.filter(([tt]) => tt < 0.3 || tt > 0.9).concat([bump(0.42, -0.5), bump(0.62, -0.6), bump(0.86, -0.15)]).sort((x, y) => x[0] - y[0]);
+  K(k, [V3(2.12, 10.0, 0), Math.PI], kk, [[[0, 'calm'], [0.25, 'focus', 0.15], [0.8, 'calm', 0.3]], [1.4], [[0, 0, -0.3], [0.9, 0.5, -0.2]]]);
+  PROP.door.rotation.z = 1.6 * EASE.out(clamp((k - 0.56) / 0.25, 0, 1))   /* opens when his elbow reaches the bar: the elbow leads out through the gap */ - 0.95 * ss((k - 1.2) / 0.45) + 0.8 * EASE.back(clamp((k - 1.75) / 0.2, 0, 1));
   const girl = PROP.kids[0]; girl._c.clear(); girl.home = [V3(2.85, 10.05, 0), Math.PI];   /* in the doorway behind him, not behind the leaf */
   const gw = CK.walkKeys(0.35, 0, 6, { L: 0.5, T: 0.42, base: P0({ LH: [0.05, 0.2, 0.9], LHc: CURL.hold }), arm: 0.6 });
   girl.keys = gw.filter(([tt]) => tt <= 1.55).concat([[1.8, PK(kAt(gw, 1.8), { RH: [0.5, -0.12, 1.12], RHc: CURL.open, RHr: 1.4, twist: -0.1 }), 'out'], [2.43, PK(kAt(gw, 2.4), { RH: [0.52, -0.1, 1.12], RHc: CURL.open, RHr: 1.4 })]]);
@@ -531,10 +532,10 @@ shot(16.5, 19.37, 'garage', (k0, d) => {
 });
 // ---- s011 (19.37-21.24) "Your shirt does not." close: the sleeve seam rips at the shoulder and the sleeve slides off the rubber arm; reaction close: Lilia snorts
 shot(19.37, 20.4, 'garage', (k, d) => {
-  window.BULBL.intensity = 0.0; window.BULB.material.color.set('#3a3020'); pre(() => { g.fillStyle = 'rgba(2,2,10,0.6)'; g.fillRect(0, 0, W, H); });   /* the light stays off after the yank: moonlight only */
+  window.BULBL.intensity = 0.0; window.BULB.material.color.set('#3a3020'); pre(() => { g.fillStyle = 'rgba(2,2,10,0.3)'; g.fillRect(0, 0, W, H); });   /* the light stays off after the yank: moonlight only */
   const arm = sitFace({ LH: [0.45, 0.32, hz2(0.97)], RH: [0.4, -0.2, hz2(0.97)], cL: 0.1, prL: 0.2, hp: 0.25, hyw: 0.55, twist: 0.12 });
-  const J = K(k, KSEAT, [[0, add(arm, { LH: [0.52, 0.36, hz2(1.05)] })], [0.25, arm, 'out']], [[[0, 'calm'], [0.2, 'shock', 0.06], [0.6, 'oops', 0.15]], [], [[0, -0.2, -0.3], [0.2, 0.7, -0.4], [0.55, 0.9, -0.6]]], { bareL: true, mat: RUB, cloth: 0 });
-  const rip = 0.2, sl = clamp((k - rip) / 0.55, 0, 1);
+  const J = K(k, KSEAT, [[0, add(arm, { LH: [0.52, 0.36, hz2(1.05)] })], [0.25, arm, 'out']], [[[0, 'calm'], [0.1, 'shock', 0.06], [0.6, 'oops', 0.15]], [], [[0, -0.2, -0.3], [0.2, 0.7, -0.4], [0.55, 0.9, -0.6]]], { bareL: true, mat: RUB, cloth: 0 });
+  const rip = 0.1, sl = clamp((k - rip) / 0.55, 0, 1);
   if (k > rip) { KC.o.uaL.material = SKINM; KC.o.faL.material = SKINM; KC.o.cuffL.visible = false;
     const a = J.shL, b = J.wrL.clone().addScaledVector(J.wrL.clone().sub(J.elL).normalize(), 0.12), dir = b.clone().sub(a), Ls = 0.5, off = EASE.in(sl) * (dir.length() + 0.05);
     const p0 = a.clone().addScaledVector(dir.clone().normalize(), off), p1 = p0.clone().addScaledVector(dir.clone().normalize(), Ls);
@@ -654,7 +655,7 @@ shot(28.76, 30.27, 'driveway', (k, d) => {
 });
 // ---------------------------------------------------------------- the lake: wood
 const JET = V3(-0.15, 2.6, 0.605), JPL_AT = V3(-0.45, 2.95, 0.63), JPL_TOUCH = V3(-0.32, 2.92, 0.655);
-const KJ = [[0, add(KST, { hz: 0.5, lean: 0.5, hp: 0.15, LF: [0.12, 0.16], RF: [-0.2, -0.14], LH: [0.45, 0.16, 0.55], RH: [0.2, -0.3, 0.62], cL: 0.85, ixL: 1, prL: 1.5, wfL: 0.2, poleL: [-0.2, 1, -0.6] })], [9, KST]];
+const KJ = [[0, add(KST, { hz: 0.4, lean: 0.85, hp: 0.3, LF: [0.12, 0.16], RF: [-0.2, -0.14], LH: [0.45, 0.16, 0.55], RH: [0.2, -0.3, 0.62], cL: 0.85, ixL: 1, prL: 1.5, wfL: 0.2, poleL: [-0.2, 1, -0.6] })], [9, KST]];
 const JH = [JET, Math.PI / 2 + 0.4]; fitTip(KJ, 0, 'L', JH, JPL_TOUCH); KJ[1][1] = Object.assign({}, KJ[0][1]);
 const FLOAT_H = [V3(-2.1, 3.1, -0.08), Math.PI / 2 - 0.4];
 const LJET = [V3(-0.62, 0.9, 0.605), Math.PI - 0.25];
@@ -667,7 +668,8 @@ shot(30.27, 31.67, 'lake', (k, d) => {
   else { const u = clamp((k - 0.85) / 0.4, 0, 1), f = EASE.in(u); const H0 = JET.clone().lerp(FLOAT_H[0], f); H0.z = lerp(JET.z, -0.08, f) + Math.sin(Math.PI * u) * 0.45;   /* hops clear of the deck edge (x -0.95) */
     K(k, [H0, lerp(JH[1], FLOAT_H[1], f)], [[0, add(KST, { pitch: -Math.PI / 2 * f, air: f, LH: [0.02, 0.22, 0.45], RH: [0.02, -0.22, 0.45] })]]   /* stiff as a plank: straight legs, arms at the sides */, [[[0, 'shock']], [], []], { bareL: true, mat: ['wood', null, 60, V3(0, 0, -9)] }); }
   const LJ = L(k, LJET, [[0, LSIT_J]], [[[0, 'normal, level, dash'], [0.9, 'normal, raised, o', 0.1]], [0.4], [[0, 0.6, -0.3]]], { ht: holdBook({ x: 0.3, z: 0.3 }) }); placeBook(LJ, { x: 0.3, z: 0.3 });
-  { const u = EASE.io(clamp(k / 1.2, 0, 1)); look(V3(lerp(-3.9, -4.1, u), lerp(0.4, 0.5, u), lerp(1.3, 1.2, u)), V3(lerp(-0.7, -1.1, u), 2.85, 0.75), 21); }   /* from the water: he falls toward us, whole body in frame */
+  if (k < 0.6) look(V3(-1.05 + 0.05 * k, 4.3, 1.75), JPL_TOUCH.clone().add(V3(0.12, -0.12, 0.42)), 24);   /* first, in front of him on the deck: his bare fingertips on the plank inside the ring, his face */
+  else { const u = EASE.io(clamp(k / 1.2, 0, 1)); look(V3(lerp(-3.9, -4.1, u), lerp(0.4, 0.5, u), lerp(1.3, 1.2, u)), V3(lerp(-0.7, -1.1, u), 2.85, 0.75), 21); }   /* then from the water: he falls toward us, whole body in frame */
   if (k < 0.85) over(() => FXC.touchCount(k, { t0: 0, at: JPL_TOUCH, r: 90, ticks: [0.15, 0.35, 0.55], tint: '#e8c090' }));
   if (k > 1.25) over(() => { const [x, y] = P2(FLOAT_H[0]), u = (k - 1.25) / 0.3;   /* the splash starts when he hits the water */ g.save(); g.fillStyle = `rgba(240,250,255,${0.9 * (1 - u)})`; for (let i = 0; i < 16; i++) { const a = -Math.PI * (i / 15), r = 40 + 160 * u; g.beginPath(); g.arc(x + Math.cos(a) * r, y + Math.sin(a) * r * 0.9 - 60 * u, 9 * (1 - u) + 3, 0, 7); g.fill(); } g.restore(); });
   over(() => LAKE.glitter(30.27 + k));
@@ -723,13 +725,14 @@ shot(38.62, 41.82, 'garage', (k, d) => {
   CRATE.visible = true; CRATE.position.set(-0.42, 4.48, 0.2);
   const J = K(k, [KSEAT[0], KSEAT[1] + 0.25], [[0, sitFace({ LH: [0.32, 0.22, hz2(0.62)], RH: [0.32, -0.22, hz2(0.62)], hp: 0.08, cL: 0.5, cR: 0.5 })]], [[[0, 'bliss']], [2.2], [[0, -0.6, -0.2]]], { bareL: true, bareR: true, mat: ['iron', null, 60, V3(0, 0, -9)] });
   const wh = J.hip.clone().add(V3(0, 0, 0.3));
-  L(k, [V3(-0.42, 4.48, 0.4), 0.75], [[0, P0({ hz: 0.12, hx: -0.06, lean: 0.25, LF: [0.38, 0.13], RF: [0.36, -0.13], LFz: -0.38, RFz: -0.38, hp: 0.12, LH: [0.42, 0.12, 1.12 + 0.01 * Math.sin(k * 3)], RH: [0.42, -0.08, 1.14], LHc: CURL.open, RHc: CURL.open, LHr: -1.3, RHr: 1.3 })]], [[[0, "happy, level, smile"]], [1.6], []]);   /* palms held out toward him at chest height, warming, not touching */
+  L(k, [V3(-0.42, 4.48, 0.4), 0.75], [[0, P0({ hz: 0.12, hx: -0.06, lean: 0.25, LF: [0.38, 0.13], RF: [0.36, -0.13], LFz: -0.38, RFz: -0.38, hp: 0.12, LH: [0.42, 0.12, 1.12 + 0.01 * Math.sin(k * 3)], RH: [0.42, -0.08, 1.14], LHc: CURL.open, RHc: CURL.open, LHr: -1.3, RHr: 1.3 })]], [[[0, "happy, level, smile"]], [1.6], []], { ht: { L: () => [J.shL.clone().lerp(J.elL, 0.3).add(V3(-0.05, 0.0, 0.05 + 0.012 * Math.sin(k * 6))), 1], R: () => [J.shL.clone().lerp(J.elL, 0.62).add(V3(-0.05, 0.0, 0.03 - 0.012 * Math.sin(k * 6))), 1] } });   /* her gloved palms flat on his warm iron arm, rubbing a little */
   PROP.socks.visible = true; PROP.socks.position.copy(J.shL.clone().add(V3(0, 0, 0.035))); PROP.socks.rotation.z = KSEAT[1];
   steam(k, J.shL.clone().add(V3(0, 0, 0.0)), [0.15, 0.15], 8, { size: 0.12, rise: 0.4, op: 0.35, rate: 0.7 });
   PROP.ball.visible = false; camL(k, d, [V3(-0.3, 5.75, 1.55), V3(-0.05, 4.6, 0.95)], [V3(-0.27, 5.68, 1.52), V3(-0.05, 4.6, 0.96)], 26);   // 3/4 front across the bench
   pre(() => { const [x, y] = P2(J.hc.clone().add(V3(0, 0, 0.3))); const c2 = document.createElement('canvas'); c2.width = 520; c2.height = 380; c2.getContext('2d').drawImage(cv, x - 260, y - 300, 520, 380, 0, 0, 520, 380);
     g.save(); for (let yy = 0; yy < 380; yy += 4) g.drawImage(c2, 0, yy, 520, 4, x - 260 + Math.sin(yy * 0.09 + k * 9) * 4 * (1 - yy / 380), y - 300 + yy, 520, 4); g.restore(); });
-  over(() => GARAGE.moths(38.62 + k));
+  over(() => { GARAGE.moths(38.62 + k); const [x, y] = P2(J.hc.clone().add(V3(0, 0, 0.05))); g.save(); g.lineCap = 'round'; g.lineWidth = 5;   /* heat rising off the iron head: wavy shimmer strokes */
+    for (let i = 0; i < 5; i++) { const ph = ((k * 0.8 + i * 0.2) % 1); g.strokeStyle = `rgba(255,220,180,${0.55 * Math.sin(ph * Math.PI)})`; g.beginPath(); for (let t = 0; t <= 12; t++) { const yy = y + 80 - ph * 200 - t * 10, xx = x + [-400, -340, 340, 400, 460][i] + Math.sin(t * 0.9 + k * 7 + i) * 10; g[t ? 'lineTo' : 'moveTo'](xx, yy); } g.stroke(); } g.restore(); });
 });
 // ---- s025 (41.82-43.92) montage of returns: joined right hands, the yellow ring fills, skin floods back from her hand; rubber, glass, ice, wood in turn
 const HOLD_AT = V3(0.55, 5.02, 0.84);   // within his reach (the ring and the flood sit on the real clasp)
@@ -762,11 +765,14 @@ shot(44.55, 45.6, 'garage', (k, d) => {
   over(() => { const [x, y] = P2(n.position); g.save(); g.globalCompositeOperation = 'lighter'; softDot(x, y, 90, 'rgba(255,210,140,A)', 0.55); g.strokeStyle = 'rgba(255,240,190,0.95)'; g.lineWidth = 4; g.beginPath();
     for (let i = 0; i <= 12; i++) { const u = i / 12; g.lineTo(x - 30 + u * 60, y + 6 * Math.sin(u * Math.PI * 4)); } g.stroke(); g.restore(); });
 });
+const KNL = new THREE.PointLight(0xfff0d8, 2.5, 0.6, 2); KNL.visible = false; scene.add(KNL);   // key light on the rubber knuckle (s026c)
 shot(45.6, 47.5, 'garage', (k, d) => {
-  const sq = (u) => add(NAILPOSE, { cL: 0.35 + 0.45 * Math.max(0, Math.sin(u)), ixL: 0, prL: 2.0 });
+  const sq = (u) => add(NAILPOSE, { LH: [0.45, 0.38, hz2(1.05)], cL: 0.15 + 0.5 * Math.max(0, Math.sin(u)), ixL: 0, prL: 0.4 });   /* hand out to his side, back of the hand up and away from his head */
   K(k, KSEAT, [[0, sq(0)], [0.35, sq(Math.PI / 2), 'io'], [0.65, sq(0), 'io'], [1.0, sq(Math.PI / 2), 'io'], [1.35, sq(0), 'io']], [[[0, 'sadK']], [], []], { bareL: true });
   const kn = MARK.knuckle.position.clone(), bz = V3(0, 0, 1).applyQuaternion(KC.o.glL.quaternion);
-  look(kn.clone().addScaledVector(bz, 0.32).add(V3(0.08, 0.05, 0.05)), kn, 40);
+  MARK.knuckle.position.addScaledVector(bz, 0.006); kn.copy(MARK.knuckle.position);   /* the rubber cap on the back of the ring finger, the fingers nearly open so the curl doesn't hide it */
+  { const hx = V3(1, 0, 0).applyQuaternion(KC.o.glL.quaternion), sd = bz.clone().cross(hx).normalize(); look(kn.clone().addScaledVector(bz, 0.3).addScaledVector(sd, -0.2).addScaledVector(hx, 0.08), kn, 34); }
+  MARK.knuckle.scale.setScalar(2.2); KNL.visible = true; KNL.position.copy(kn).addScaledVector(bz, 0.18).add(V3(0, 0, 0.1)); POST.push(() => { KNL.visible = false; });
   over(() => { for (const tt of [0.35, 1.0]) popText(k, { t0: tt, dur: 0.4, text: 'squeak', at: P2(kn.clone().add(V3(0, 0, 0.09))), px: 58, col: '#ffd0c4', ang: -0.2 }); });
 });
 // the elbow out under the half-open door, in the rain
@@ -777,8 +783,12 @@ shot(47.5, 50.38, 'garage', (k, d) => {
   const ext = add(KST, { LH: [0.42, 0.32, 1.32], cL: 0.4, prL: 1.0, lean: 0.12, hp: 0.15, hyw: 0.2, poleL: [-0.6, 1.4, -0.2] });
   const J = K(k, DOOR_H, [[0, ext]], [[[0, 'sadK']], [1.6], [[0, 0.3, -0.5]]], { bareL: true, sleevesUp: true });
   const g2 = clamp((k - 0.4) / 2.2, 0, 1), r2 = rng(17), bz = MARK.bark.position, bq = MARK.bark.quaternion;
-  KC.marks.moss = g2;
-  { const nz = V3(0, 0, 1).applyQuaternion(bq); look(bz.clone().addScaledVector(nz, 0.38).add(V3(0, 0, 0.08)), bz, 40 + 5 * k / d); }
+  KC.marks.moss = g2; kMarks();
+  { const dd = J.wrL.clone().sub(J.elL).normalize().multiplyScalar(0.15), mk = KC.marks;   /* the bark sits on the bare forearm below the sleeve roll, moss tufts big enough to read */
+    const nb = V3(0, 0, 1).applyQuaternion(mk.parts.bark.quaternion).multiplyScalar(0.012); dd.add(nb); for (const n of ['bark', 'barkRip', 'barkFray']) if (mk.parts[n]) mk.parts[n].position.add(dd);
+    if (mk.mossP) mk.mossP.forEach((m, i) => { m.position.add(dd); m.scale.multiplyScalar(1.3); });
+    }
+  { const nz = V3(0, 0, 1).applyQuaternion(bq), fd = J.wrL.clone().sub(J.elL).normalize(); look(bz.clone().addScaledVector(nz, 0.5).addScaledVector(fd, 0.12).add(V3(0, 0, 0.05)), bz.clone().addScaledVector(fd, -0.03), 40 + 5 * k / d); }   /* from the wrist side: the bark on bare skin, the sleeve roll behind it */
   pre(() => rain(k, 140, 0.45)); over(() => { const [x, y] = P2(bz); g.save(); g.fillStyle = 'rgba(220,235,255,0.9)'; for (let i = 0; i < 4; i++) { const u = ((k * 1.7 + i * 0.27) % 1); g.beginPath(); g.ellipse(x - 40 + i * 30, y - 220 + u * 260, 5, 9, 0, 0, 7); g.fill(); } g.restore(); });
 });
 // ---- s030 (50.38-57.63) "Lilia keeps the list." the notebook cover | tilt down the packed pages, odometer 147 as she circles it | orbit around him under the swinging bulb, a ring pings on each mark
@@ -817,15 +827,16 @@ shot(54.3, 57.63, 'garage', (k, d) => {
 const COMB = box(0.15, 0.03, 0.008, mat('#2a2a34', '#0a0a10', { rim: '#ffffff' }), [0, 0, 0], 0.002); SETG.school.add(COMB);
 const MIRROR = plane(0.22, 0.3, new THREE.MeshBasicMaterial({ color: hex('#cfe6f4') }), V3(1.38, 12.0, 1.55), V3(-1, 0, 0)); SETG.school.add(MIRROR);
 shot(57.63, 60.9, 'school', (k, d) => {
-  const ch = PROP.kids[3]; ch._c.clear(); ch.home = [V3(0.95, 12.0, 0), -1.15];   /* turned 3/4 to us, combing */ const cb = Math.sin(k * 5);
-  ch.keys = [[0, P0({ RH: [0.16, -0.16, 1.8 + 0.04 * cb], RHc: CURL.grip, RHr: 0.3, poleR: [0.2, -1, 0.6], LH: [0.05, 0.22, 0.72], hp: -0.08 })]]; ch.face = [[[0, 'normal, level, smile']], [1.4], [[0, 0, 0.1]]]; showP(ch, true); const Jb = CK.pose(ch, k);
-  COMB.visible = true; COMB.position.copy(ch.hands.R.palm.position.clone().add(V3(0.0, 0, 0.06))); COMB.rotation.set(0, 0.3, 0.2);
+  const ch = PROP.kids[3]; ch._c.clear(); ch.home = [V3(0.95, 12.0, 0), -1.15];   /* turned 3/4 to us, combing the back of his hair, elbow out to the side */ const cb = Math.sin(k * 5);
+  ch.keys = [[0, P0({ RH: [-0.02 + 0.03 * cb, -0.2, 1.74], RHc: CURL.grip, RHr: 0.3, poleR: [-0.4, -1, 0.5], LH: [0.05, 0.22, 0.72], hp: -0.08 })]]; ch.face = [[[0, 'normal, level, smile']], [1.4], [[0, 0, 0.1]]]; showP(ch, true); const Jb = CK.pose(ch, k);
+  const pal = ch.hands.R.palm.position.clone(), toP = pal.clone().sub(Jb.hc).normalize(), CT = Jb.hc.clone().addScaledVector(toP, 0.235);   /* the comb teeth on the hair */
+  COMB.visible = true; COMB.position.copy(CT); COMB.lookAt(CT.clone().add(toP)); COMB.rotateY(Math.PI / 2);
   const kw = kWalk(0, 6, { T: 0.48, L: 0.55 }); K(k, [V3(-1.5, 15.3, 0), 0.0], kw, [[[0, 'calm']], [1.0], [[0, 0, -0.3]]]);   /* small, crossing the corridor behind the boy */
-  look(V3(0.5, 11.2, 1.75), V3(0.95, 12.15, 1.55), 30);   /* 3/4 on his face, the corridor behind */
-  over(() => { const hd = Jb.hc.clone().add(V3(0, 0, 0.1)); const r = rng(5); g.save(); g.strokeStyle = 'rgba(40,24,16,0.85)'; g.lineWidth = 2;
-    for (let i = 0; i < 14; i++) { const t0 = (i * 0.21) % 2.6, u = clamp((k - t0) / 1.6, 0, 1); if (u <= 0 || u >= 1) continue; const p2 = hd.clone().add(V3(0.05 + r() * 0.1, (r() - 0.5) * 0.2, -u * 0.9)); const [x, y] = P2(p2);
-      const sw = Math.sin(k * 3 + i) * 12; g.beginPath(); g.moveTo(x + sw, y); g.quadraticCurveTo(x + sw + 8, y + 10, x + sw - 4, y + 22); g.stroke(); } g.restore();
-    popText(k, { t0: 1.6, dur: 1.4, text: '100 / day', at: [W * 0.3, H * 0.25], px: 100, col: '#ffffff', ang: -0.05 }); });
+  look(V3(0.15, 10.75, 1.8), V3(0.95, 12.1, 1.55), 30);   /* 3/4 on him, head and comb clear, the corridor behind */
+  over(() => { const r = rng(5); g.save(); g.lineCap = 'round';   /* hairs come off the comb and drift down past his shoulder */
+    for (let i = 0; i < 10; i++) { const t0 = 0.2 + i * 0.25, u = clamp((k - t0) / 1.4, 0, 1); if (u <= 0 || u >= 1) continue; const p2 = CT.clone().add(V3((r() - 0.5) * 0.08, (r() - 0.5) * 0.08, -u * 0.8)); const [x, y] = P2(p2);
+      const sw = Math.sin(k * 3 + i) * 22 - 70 - u * 90, a = 1 - u * 0.5; for (const [col, lw] of [[`rgba(20,12,6,${a})`, 7], [`rgba(226,176,110,${a})`, 3.5]]) { g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.moveTo(x + sw, y); g.quadraticCurveTo(x + sw + 26, y + 26, x + sw - 10, y + 62); g.stroke(); } } g.restore();
+    popText(k, { t0: 1.4, dur: 1.6, text: '100 / day', at: [W * 0.3, H * 0.25], px: 100, col: '#ffffff', ang: -0.05 }); });
 });
 // ---- s034 (60.90-67.59) alone at the bench: a bark flake falls from his elbow, the calendar flips to another Friday | push in on his face | pull out wide: the small garage, the long list, the sleeping sister, the rain
 const SLEEP = P0({ hz: 0.47, hx: -0.06, lean: 0.95, hp: 0.35, hyw: 0.4, LF: [0.36, 0.13], RF: [0.34, -0.13], LH: [0.42, 0.12, 1.26], RH: [0.42, -0.18, 1.24], LHc: CURL.relax, RHc: CURL.relax, poleL: [-0.5, 1, 0], poleR: [-0.5, -1, 0] });
