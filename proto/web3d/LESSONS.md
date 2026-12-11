@@ -94,6 +94,9 @@ Every session adds what it learned here, so the next session starts smarter. New
 - Pointing hand aimed at the camera reads as a fist → for a side-on point keep the forearm across the body and turn the finger with wrist deviation (`RHu` ±1.4); `RHa` only acts on gripped tools.
 - A screen-edge prop was missed by a probe on the wrong geometry type → probe by screen position (project to NDC) and list every mesh there, then hide by world position.
 
+- A scratch insert where both hands met in front of the belly fused into one lump → hold the scratched forearm out level, shoot it side-on, and end the scratch line at the hand's projection on the forearm axis; a white line on a white highlight needs a dark edge.
+- A strip script given a relative output dir after a `cd` writes nowhere → pass absolute paths to render scripts.
+
 ## Chunks c07-c09 (ch-d, 2026-12-11)
 - A giant (Vey, 3 m) in a 3.6 m room blocks every camera placed "in front of the action" → put the camera behind the small character (Bram) and shoot past him at the giant; check each still for a foreground body filling the frame → `scenes/c08.js` s002b/s002d.
 - A dent/normal built from `armDir × up` breaks when the arm hangs straight down (zero cross product) → build normals from the body frame (`ap(J.Mc, 1, 0, 0)`) projected off the bone → c08 `DENT`.
