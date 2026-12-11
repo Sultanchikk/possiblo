@@ -8,7 +8,7 @@ cd "$(dirname "$0")"
 TMP=$(mktemp -d); FAIL=0
 while read -r SCENE TS; do
   [ -z "$SCENE" ] && continue
-  node render3d.mjs "$SCENE" --stills "$TMP/$SCENE" $TS 2>&1 | grep -E "pageerror" && FAIL=1
+  node render3d.mjs "$SCENE" --stills "$TMP/$SCENE" $TS < /dev/null 2>&1 | grep -E "pageerror" && FAIL=1
   for t in $TS; do
     ffmpeg -v error -y -i "$TMP/$SCENE/t_$t.png" -vf scale=480:270 -q:v 3 "$TMP/${SCENE}_t$t.jpg"
     G="golden/${SCENE}_t$t.jpg"
