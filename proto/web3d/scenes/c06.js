@@ -210,8 +210,8 @@ const PARTS = {};
     PARTS.apple = M(new THREE.SphereGeometry(0.06, 12, 10), toon('#d83a2a', '#5a1008', { rim: '#ffffff', rimAmt: 0.6 }), 0.003);
     PARTS.umb = CK.umbrella(4); });
   SETS.square.push(...sq, PARTS.umb);
-  // a street lamp beside the basin: the height reference while he grows (4 m to the lantern)
-  { const sd = V3(-DIRC.y, DIRC.x, 0), at = DIRC.clone().multiplyScalar(2.9).addScaledVector(sd, 1.9), iron = toon('#2a2c32', '#0a0a0c', { rim: '#d8dcff', rimAmt: 0.8 });
+  // a street lamp beside the basin: the height reference while he grows (4 m to the lantern); on the side away from the child's spot (it stood inside her at sd +1.9)
+  { const sd = V3(-DIRC.y, DIRC.x, 0), at = DIRC.clone().multiplyScalar(2.9).addScaledVector(sd, -1.9), iron = toon('#2a2c32', '#0a0a0c', { rim: '#d8dcff', rimAmt: 0.8 });
     const lamp = grabNew(() => { cyl(0.06, 3.9, iron, [at.x, at.y, 1.95], 0.006, 10); cyl(0.14, 0.25, iron, [at.x, at.y, 0.12], 0.006, 12); const lt = box(0.28, 0.28, 0.36, toon('#ffe6a8', '#8a6a30', { rim: '#ffffff' }), [at.x, at.y, 4.05], 0.006); box(0.36, 0.36, 0.05, iron, [at.x, at.y, 4.26], 0.004); });
     SETS.square.push(...lamp); PARTS.lampAt = at; }
   // the ghost hand (rule card, s015) and Lilia's warm ghost hand (s022): translucent hands posed in a hand frame
@@ -263,7 +263,7 @@ S(13.07, 15.95, 'c06_s008', 'home', { cam: (t, u) => look(V3(3.05 - 0.1 * u, 1.8
 // s009 timelapse on the young face: warm ghost hand-prints glow one by one and the concrete crawls over each
 S(15.95, 19.34, 'c06_s009', 'home', { cam: (t, u) => { const J = CK.rigC(vey13, t); look(J.hc.clone().add(ap(J.Mh, 0.95 - 0.3 * EASE.io(u), 0.1, 0.02)), J.hc.clone(), 34); }, dof: 4, fg: () => C_ALL(vey13), ov: (t) => { ghostPrints(t); flashTint(t, 1); } });
 // s010 low at the child's height: she toddles to him and reaches; her mother snatches her up; the balloon floats away
-S(19.34, 20.2, 'c06_s010', 'square', { cam: (t, u) => look(V3(-1.15, -3.55, 0.6), V3(-2.6, -1.6, 0.95), 24), dof: 1 });
+S(19.34, 20.2, 'c06_s010', 'square', { cam: (t, u) => look(V3(-4.7, -2.75, 0.62), V3(-2.55, -1.75, 0.95), 24), dof: 1 });   /* side-on to the line child -> Vey: her reach and his figure in profile, clear of the lamp post */
 // s010b insert: his stone fingers, half-open toward the child, close slowly on nothing; grit falls from the knuckles
 S(20.2, 20.74, 'c06_s010b', 'square', { cam: (t, u) => { const h = vey.hands.R.frame; look(h.Wr.clone().addScaledVector(h.n, -0.5).add(V3(0.0, 0, 0.12)), h.Wr.clone().addScaledVector(h.d, 0.1), 36); }, dof: 6, fg: () => C_ALL(vey) });
 // s011 wide pull-out: Vey small in an empty circle of cobbles; shutters rattle down; a cat runs
