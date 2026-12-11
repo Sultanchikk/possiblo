@@ -394,7 +394,7 @@ KDEF.s022 = { home: [V3(), 0], ground: false, pose: tl => keyed0([[0, KA({ hz: 0
 KDEF.s023 = { home: [V3(), 0], ground: false, pose: tl => KA({ hz: 0.8, lean: -0.05, hp: -0.62, LF: [0.12, 0.14], RF: [-0.12, -0.14], LH: [0.15, 0.12, 2.02], cL: 0.55, RH: [0.1, -0.25, 0.8], poleL: [-0.3, 0.9, -0.2], idle: 0.4 }) };
 const LLEAN = P0({ hz: 0.74, lean: 1.2, hp: 0.45, LF: [-0.08, 0.12], RF: [-0.16, -0.12], LH: [0.42, 0.3, 1.02], RH: [0.2, -0.2, 0.9], poleL: [-0.3, 0.8, -0.3] });
 const LREACH = PK(LLEAN, { RH: [0.72, -0.05, 0.42], RHc: CURL.grip, poleR: [-0.4, -0.6, -0.3] });
-function lilBridge(t) { return keyed0([[39.41, PK(LLEAN, { RH: [0.25, -0.12, 1.45], RHc: CURL.grip, lean: 0.6, hp: 0.1 })], [39.62, PK(LLEAN, { RH: [0.28, -0.08, 1.48], lean: 0.6, hp: 0.05, hyw: 0.3 })], [39.8, PK(LLEAN, { RH: [0.35, -0.2, 1.2], lean: 0.7 }), 'out'],
+function lilBridge(t) { return keyed0([[39.41, PK(LLEAN, { RH: [0.25, -0.12, 1.45], RHc: CURL.grip, lean: 0.8, hp: 0.1 })], [39.62, PK(LLEAN, { RH: [0.28, -0.08, 1.48], lean: 0.8, hp: 0.05, hyw: 0.3 })], [39.8, PK(LLEAN, { RH: [0.35, -0.2, 1.2], lean: 0.9 }), 'out'],
   [40.3, LREACH, 'io'], [43.3, PK(LREACH, { hp: 0.4 })]], t); }
 SHOT.s022 = (t, tl) => { kUse('s022'); HOME.K = [BR.k.clone(), BR.kyaw]; LIL_ON = true; LIL.home = [BR.l.clone(), BR.lyaw]; LIL.keys = lilBridge; LIL.gl.R.on = t2 => t2 < 39.66 ? 1 : 0;
   LIL.face = [[[0, 'normal, frown, shout'], [39.5, 'normal, frown, grim', 0.1], [39.85, 'normal, frown, shout', 0.08], [40.3, 'normal, frown, dash', 0.2]], [40.1], [[39.5, 0.4, -0.8], [40.0, 0.2, -0.9]]];
@@ -443,7 +443,7 @@ const crowdHome0 = crowdHome;
 // 3. the shin ride: Kirito's frame at the hold end, relative to the shin
 { GIANT.keys = gStep; RIDE0 = shinFrame(12.62); }
 // 4. the bridge: Kirito at the south foot of the bridge (west side, under the parapet), Lilia on the deck leaning over
-{ const ky = -21.3, kx = -4.02; BR.k = V3(kx, ky, 4.23); BR.kyaw = 0.12; BR.l = V3(-3.18, ky + 0.06, RIVER_DECK); BR.lyaw = Math.PI;
+{ const ky = -21.3, kx = -4.02; BR.k = V3(kx, ky, 4.23); BR.kyaw = 0.12; BR.l = V3(-3.3, ky + 0.06, RIVER_DECK); BR.lyaw = Math.PI;
   // a stone apron at the foot of the spandrel wall: a flat ledge he lands on, a rain pool on it
   const ap2 = box(2.0, 2.8, 1.4, toon('#8a8478', '#3a3630', { rim: '#ffc8a0', rimAmt: 0.6, mid: '#625c52' }), [kx - 0.55, ky, 4.23 - 0.7], 0.01); RIVER_OBJS.push(ap2); ap2.visible = false;
   BR.camOff = V3(-2.3, 1.35, -0.1); console.log('bridge: kirito ground', BR.k.z.toFixed(2), 'deck', RIVER_DECK, 'drop', (RIVER_DECK + 1.05 - BR.k.z).toFixed(2)); }
