@@ -153,3 +153,10 @@ Every session adds what it learned here, so the next session starts smarter. New
 - Scale did not read (4 m Vey the size of a door, 30 m giant behind a house) (×2) → put a known-size object (door, house storey, the other character) in the same frame, and keep the camera low and close.
 - Story beats were missing although the shot "worked" (×many) → read the shot-table note clause by clause against the still. Each clause needs a visible picture.
 - Critics mapped frames to the wrong shots → always give the critic the real shot times from `shots.js`, not the yml `t0`.
+- A camera on the "far side" of a figure pressed against a wall ends behind the wall and renders through it (×2: c08 s002b, c07 s011) → when one figure stands at a wall, film along the wall from its end, not perpendicular to it.
+- `look(pos, target, N)`: N is the focal length in mm, not a field of view (bigger = tighter) → to widen, lower N.
+- A tracking insert whose side is chosen by a per-frame score flips mid-shot; a fully static one loses the moving hand → fix the offset vector once at a key moment, then follow the hand with it.
+- A wipe that starts near the end of its close-up is never seen (c07 s012 skin wipe) → time the transformation inside the close-up, with the cut after it finishes.
+- A flat decal on a curved limb gets cut by the limb (the "Pac-Man" notch on the dent) → depthTest off on close inserts where the decal faces the camera; never an arc path past 2π (the closing chord cuts a wedge).
+- A wet-road reflection makes anything not flush with the road look like it floats (lava pool) → make ground pools thin and flush, and film them from above.
+- A frame strip is labelled with yml ids that `shots.js` merged → check the time against `shots.js` before "fixing" a shot (c09 s011 vs s012).
