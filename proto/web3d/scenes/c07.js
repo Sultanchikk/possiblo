@@ -194,7 +194,7 @@ function kMaterial(t) {
 function bramPose(t) {
   castFace(BR, B_FACE, B_TALK, t);
   const hammering = t < at('s005', 0.9);
-  BR.held.L = hammering ? TONGS : null; BR.grip.L = hammering; const holdHam = hammering || t >= at('s018'); BR.held.R = holdHam ? HAM : null; BR.grip.R = holdHam;
+  BR.held.L = hammering ? TONGS : null; BR.grip.L = hammering; BR.gripDir = hammering ? { L: () => V3(0.6, -0.72, 0.22).normalize() } : null; const holdHam = hammering || t >= at('s018'); BR.held.R = holdHam ? HAM : null; BR.grip.R = holdHam;
   if (!holdHam) { HAM.position.set(ANV.x + 0.08, ANV.y - 0.16, ANV_TOP + 0.03); HAM.quaternion.setFromEuler(new THREE.Euler(0, 0, 0.35)); HAM.scale.setScalar(1); }
   if (!hammering) { TONGS.position.set(ANV.x - 0.5, ANV.y - 0.3, ANV_TOP + 0.02); TONGS.quaternion.setFromEuler(new THREE.Euler(Math.PI / 2, 0, -1.45)); TONGS.scale.setScalar(1); }
   BR.hoffV = { L: V3(), R: V3() }; BR._c.clear(); CK.pose(BR, t);
@@ -245,7 +245,7 @@ shot(at('s003'), 's003', (t, k) => {
   setK([K_BENCH, K_BENCH_YAW], KT.benchK); common(t, false, true);
   sparks(t, BT.blows.map(b => [b, BAR_ON.clone().add(V3(0, 0, 0.03)), 30, 2.6]));
   const J = BR._c.get(t.toFixed(5)) || CK.rigC(BR, t);
-  look(V3(0.85, 3.35, 1.18), J.hc.clone().add(V3(0.05, 0.05, -0.16)), 40);
+  look(V3(0.05, 2.75, 1.3), J.hc.clone().add(V3(0.2, 0.0, -0.28)), 32);
   forgeFrame(t, 'night_rain', 3);
 });
 // ---------------------------------------------------------------- s004: medium on Kirito, slow push: ribs, teeth, ready; gloves fly onto the bench behind him
