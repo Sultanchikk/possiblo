@@ -232,10 +232,10 @@ function buildRiver() { const n0__ = scene.children.length; try {
       const bl = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), new THREE.MeshBasicMaterial({ color: hex('#ffd890') })); bl.position.set(x, 19.4, z + 3.52); scene.add(bl); RIVER_LIVE.laneBulbs.push(bl); }
     // benches facing the river, bins, bollards, flower pots, a handcart
     const wood = toon('#7a5a3a', '#1e1208', { rim: '#ffd0a0', rimAmt: 0.5, mid: '#4a3422' });
-    for (let x = -58; x <= 58; x += 13) { if (Math.abs(x) < 8) continue; const bx = x + 5, z = zAt(bx, 19.9);
+    for (let x = -58; x <= 58; x += 13) { if (Math.abs(x) < 8) continue; const bx = x + 5, z = zAt(bx, 19.9); if (bx > -21 && bx < -10) continue;   // c11 fights on the lane at x -13..-18: keep it clear
       for (let k = 0; k < 3; k++) box(1.6, 0.11, 0.04, wood, [bx, 19.75 + k * 0.13, z + 0.45], 0.003); for (let k = 0; k < 2; k++) box(1.6, 0.04, 0.1, wood, [bx, 20.12, z + 0.6 + k * 0.15], 0.003);
       for (const sx2 of [-0.7, 0.7]) { box(0.05, 0.4, 0.05, iron, [bx + sx2, 19.9, z + 0.22], 0.002); box(0.05, 0.05, 0.75, iron, [bx + sx2, 20.12, z + 0.38], 0.002); } }
-    for (let k = 0; k < 10; k++) { const x = (rr() < 0.5 ? -1 : 1) * (8 + rr() * 58), y = 23.2, z = zAt(x, y);
+    for (let k = 0; k < 10; k++) { const x = (rr() < 0.5 ? -1 : 1) * (8 + rr() * 58), y = 23.2, z = zAt(x, y); if (x > -21 && x < -10) continue;
       const t = rr(); if (t < 0.35) { const bin = M(new THREE.CylinderGeometry(0.25, 0.22, 0.8, 14).rotateX(Math.PI / 2), toon('#3a4a3a', '#0e140e', { rim: '#ffd0a0', rimAmt: 0.5 }), 0.004); bin.position.set(x, y, z + 0.4); }
       else if (t < 0.7) { const pot = M(new THREE.CylinderGeometry(0.3, 0.22, 0.45, 12).rotateX(Math.PI / 2), toon('#a8583a', '#2a120a', { rim: '#ffd0a0' }), 0.004); pot.position.set(x, y, z + 0.22); const fl = M(geo(...ellipGeo(0.34, 0.34, 0.28, 10, 6)), toon('#3a5a2a', '#0e180a', { rim: '#ffd0a0', rimAmt: 0.5 }), 0.004); fl.position.set(x, y, z + 0.55); }
       else { const cx = x, cz = z; box(1.2, 0.7, 0.08, wood, [cx, y - 0.3, cz + 0.6], 0.004); for (const sy2 of [-0.35, 0.35]) { const wh = M(new THREE.TorusGeometry(0.3, 0.04, 6, 16).rotateY(Math.PI / 2), wood, 0.003); wh.rotation.z = Math.PI / 2; wh.position.set(cx - 0.2, y - 0.3 + sy2, cz + 0.32); } riverRod(V3(cx + 0.6, y - 0.3, cz + 0.6), V3(cx + 1.3, y - 0.3, cz + 0.9), 0.025, wood, 0.002); } }
