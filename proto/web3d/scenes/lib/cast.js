@@ -477,7 +477,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     cuff: () => mt('rollB', () => toonT('#d8c8aa', '#7a6648', { map: TX.plaid, ts: 6, rim: '#ffcf9a' })), cuffAt: 0.19,
     faceFg(F, G2, t, ch) { // white heavy brows over the standard ones, a grey stubble line on the chin
       for (const s of [-1, 1]) { const cx = s * 0.074, y = G2.by + 0.006; F.stroke(quad([cx - s * 0.05, y + G2.bin], [cx, y + 0.012 + G2.arch], [cx + s * 0.05, y + G2.bout - 0.004]), 0.03, 0.014, 0, 0.0062); }
-      F.stroke(quad([-0.075, -0.135], [0, -0.155], [0.075, -0.135]), 0.012, 0.012, 9, 0.0048);
+      /* chin stubble line removed (critic: under the mouth it read as a second, wide grin) */
       // deep lines: crow's feet and the nasolabial fold
       for (const s of [-1, 1]) { F.stroke([[s * 0.118, 0.02], [s * 0.135, 0.008]], 0.004, 0.003, 8, 0.0046); F.stroke([[s * 0.118, 0.032], [s * 0.138, 0.034]], 0.004, 0.003, 8, 0.0046); F.stroke(quad([s * 0.06, -0.04], [s * 0.085, -0.07], [s * 0.08, -0.1]), 0.005, 0.003, 8, 0.0046); } },
     build(ch, k) {
@@ -567,12 +567,12 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
       attach(ch, 'chest', M(G(tubeGeo(Array.from({ length: 12 }, (_, i) => V3(0.125 + 0.015 * Math.sin(i / 11 * Math.PI), 0.07 * Math.cos(i / 11 * Math.PI), 0.42 - 0.22 * Math.sin(i / 11 * Math.PI))), 0.005, 5)), mt('chain', () => toon('#e8c860', '#8a6a20', { rim: '#ffffff' })), 0.001));
       attach(ch, 'chest', M(new THREE.BoxGeometry(0.008, 0.035, 0.05), MATS.chain, 0.002), [0.14, 0, 0.19]); attach(ch, 'chest', M(new THREE.BoxGeometry(0.008, 0.045, 0.012), MATS.chain, 0.002), [0.14, 0, 0.205]); } };
   CAST.plumber = { s: 1.0, D: { headR: 0.21, torso: 0.5, rA: 0.058, rL: 0.066, wk: 1.25 }, skin: SKIN,
-    top: () => mt('tee', () => toon('#f4f0ea', '#aaa298', { rimAmt: 0.4 })), pant: () => mt('overall', () => toonT('#3a6ab0', '#1a3466', { map: TX.denim, ts: 8, rim: '#ffe0c8', mid: '#2a4e88' })), shoe: () => mt('bootB', () => toonT('#4a2e1a', '#1a0e06', { map: TX.leather, ts: 8, rim: '#ffb070', spec: 0.3 })),
+    top: () => mt('tee', () => toon('#f4f0ea', '#aaa298', { rimAmt: 0.4 })), pant: () => mt('overall', () => toonT('#5f7a52', '#28361f', { map: TX.denim, ts: 8, rim: '#ffe0c8', mid: '#465c3c' })),   /* olive work overalls (red cap + blue overalls + moustache read as a famous game plumber) */ shoe: () => mt('bootB', () => toonT('#4a2e1a', '#1a0e06', { map: TX.leather, ts: 8, rim: '#ffb070', spec: 0.3 })),
     build(ch, k) { attach(ch, 'chest', k.E3(0.03, 0.14, 0.16, MATS.overall, k.ol), [0.12, 0, 0.2]);
       for (const sd of [-1, 1]) { attach(ch, 'neck', M(G(tubeGeo([V3(0.12, sd * 0.1, -0.33), V3(0.1, sd * 0.11, -0.06), V3(-0.04, sd * 0.1, -0.02), V3(-0.13, sd * 0.06, -0.3)], 0.016, 6)), MATS.overall, 0.003)); attach(ch, 'chest', k.E3(0.01, 0.014, 0.014, mt('brass', () => toon('#e8c060', '#8a6420', { rim: '#ffffff', rimAmt: 1 })), 0.002), [0.15, sd * 0.1, 0.35]); }
-      attach(ch, 'head', k.E3(0.225, 0.225, 0.13, mt('capP', () => toon('#c8283a', '#5a0a14', { rim: '#ffd8a8' })), k.ol, (x, y, z) => [x, y, Math.max(z, -0.01)]), [-0.01, 0, 0.07]);
-      attach(ch, 'head', k.E3(0.12, 0.15, 0.012, MATS.capP, 0.005), [0.2, 0, 0.08], Ry(0.15));
-      for (const sd of [-1, 1]) attach(ch, 'head', k.E3(0.012, 0.04, 0.018, mt('stache', () => toon('#2a1a14', '#0a0604', { rim: '#ffb890' })), 0.003), [0.202, sd * 0.032, -0.055], Rx(sd * 0.35));
+      attach(ch, 'head', k.E3(0.225, 0.225, 0.13, mt('capP', () => toon('#8a8f96', '#3a3e44', { rim: '#ffd8a8' })), k.ol, (x, y, z) => [x, y, Math.max(z, -0.01)]), [-0.01, 0, 0.07]);
+      /* grey knit beanie: no visor */
+      /* no moustache */
       // wrench in the back pocket
       attach(ch, 'pelvis', M(new THREE.BoxGeometry(0.012, 0.03, 0.2), mt('wrench', () => toonT('#c8ccd4', '#4a4e58', { map: TX.steel, ts: 8, rim: '#ffffff', spec: 0.5 })), 0.003), [-0.13, -0.07, 0.04], Ry(0.2)); } };
   CAST.doctor = { s: 1.0, D: { headR: 0.205, torso: 0.5, rA: 0.05, rL: 0.058, wk: 1.0 }, skin: SKIN, lashes: true,
@@ -702,7 +702,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
   function lavaGiant(o = {}) {
     const D = Object.assign({}, DEF_D, { torso: 0.6, headR: 0.2, ua: 0.36, fa: 0.34, th: 0.38, sh: 0.36, shW: 0.22, hipW: 0.12, neck: 0.05, wk: 2, bob: 0.003, bobF: 0.35 });
     const ch = { name: 'lava_giant' + (o.id || ''), kind: 'lava_giant', spec: { ol: 0.003, humanEyes: true }, D, s: o.s ?? 16.5, keys: o.keys || [[0, P0({ hz: 0.72, lean: 0.15 })]], home: o.home || [V3(), 0],
-      face: o.face || [[[0, 'normal, level, dash']], [2.1, 5.3], []], ph: 0.7, _c: new Map(), all: [], extra: [], skirts: [], dyn: [], held: {}, cool: o.cool || (() => 0), lumps: [] };
+      face: o.face || [[[0, 'normal, level, dash']], [2.1, 5.3], []], lonely: !!o.lonely, ph: 0.7, _c: new Map(), all: [], extra: [], skirts: [], dyn: [], held: {}, cool: o.cool || (() => 0), lumps: [] };
     const CR = toonT('#3a2a26', '#0c0606', { map: TX.crust, ts: 3, emap: TX.cracks, ecol: '#ff6a1a', eAmt: 1.3, rim: '#ff9a50', rimAmt: 0.85, mid: '#20140f', spec: 0.0, specCol: '#c8d8ff' });
     const JOINT = new THREE.MeshBasicMaterial({ color: hex('#ff7a20').multiplyScalar(1.6) });
     ch.mats = { CR, JOINT };
@@ -750,12 +750,14 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     ch.light2.position.copy(J.hip).add(ap(J.Mp, 0.25 * s, 0, 0)); ch.light2.intensity = 250 * (1 - c);
     // eyes: small human eyes in dark hollows, near the top of the head; the mouth a glowing crack
     const F = new Face(), G2 = faceAt(ch.face, t), mc0 = c > 0.6 ? 1 : 15;
-    for (const sd of [-1, 1]) { F.fan(ell(sd * 0.074, 0.02, 0.0468, 0.0506, 18), mc0, 0.0025); F.fan(ell(sd * 0.074, 0.02, 0.045, 0.049, 18), 1, 0.003); eyeHuman(F, sd, Object.assign({}, G2, { open: G2.open * 0.9, lid: G2.lid > 0.9 ? G2.lid : Math.min(G2.lid, 0.5) }), t); }   // a glowing rim round each socket so both eyes read in the wides
+    const LON = ch.lonely;   // o.lonely (c01 critic): small eyes in dark hollows under a heavy brow, inner brow ends up, mouth crack turned down (not goggles, not a smile)
+    for (const sd of [-1, 1]) { F.fan(ell(sd * 0.074, 0.02, 0.0468, 0.0506, 18), LON ? 1 : mc0, 0.0025); F.fan(ell(sd * 0.074, 0.02, 0.045, 0.049, 18), 1, 0.003); if (LON) F.stroke([[sd * 0.02, 0.098], [sd * 0.07, 0.083], [sd * 0.125, 0.07]], 0.016, 0.01, mc0, 0.0042); eyeHuman(F, sd, Object.assign({}, G2, { open: G2.open * 0.9, lid: G2.lid > 0.9 ? G2.lid : Math.min(G2.lid, 0.5) }), t); }   // a glowing rim round each socket so both eyes read in the wides
     const nEye = F.vs.length, op = G2.mouth === 'o' ? 0.03 : 0.009, mc = c > 0.6 ? 1 : 15, mz = -0.07;
     const top = [[-0.07, mz + 0.002], [-0.047, mz - 0.002], [-0.023, mz + 0.003], [0, mz - 0.001], [0.023, mz + 0.003], [0.047, mz - 0.002], [0.07, mz + 0.002]];   // a level crack (calm), not a grin
+    if (LON) for (const q of top) q[1] -= 0.022 * (Math.abs(q[0]) / 0.07) ** 1.5;   // the crack's corners droop: a sad mouth
     F.fan(top.concat(top.slice().reverse().map(([u, v], i) => [u, v - op * Math.sin(Math.PI * (1 - i / 6)) - 0.006])), mc, 0.004);
     // shrink the features and lift them toward the crown, then put them back on the sphere
-    setGeo(ch.faceM, F.vs.map((v, i) => { if (i >= nEye) return v; const rr = v.length(), k = 0.78, y = v.y * k, z = (v.z - 0.06) * k + 0.03; return V3(Math.sqrt(Math.max(rr * rr - y * y - z * z, 0)), y, z); }), F.fs, F.mi);
+    setGeo(ch.faceM, F.vs.map((v, i) => { if (i >= nEye) return v; const rr = v.length(), k = LON ? 0.52 : 0.78, y = v.y * k, z = (v.z - 0.06) * k + 0.03; return V3(Math.sqrt(Math.max(rr * rr - y * y - z * z, 0)), y, z); }), F.fs, F.mi);
     ch.faceM.position.copy(J.hc); ch.faceM.quaternion.setFromRotationMatrix(J.Mh); ch.faceM.scale.setScalar(s * ch.D.headR * 1.34 / R_HEAD);
     return J;
   }

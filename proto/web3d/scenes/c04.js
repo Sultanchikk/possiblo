@@ -412,7 +412,7 @@ shot(3.55, 4.43, 'forge:ext_dusk', (k, d) => {
 // ---- s003 (4.43-6.53) at anvil height: Bram hammers the glowing bar without looking up; each 2-frame strike throws sparks and a 1-frame flash
 const BL3 = [0.35, 0.95, 1.55];
 shot(4.43, 6.53, 'forge:fire', (k, d) => {
-  B(k, BANV, blowsKeys(BL3), [[[0, 'normal, level, grim']], [0.7, 1.8], [[0, 0.2, -0.7]]], { tongs: true }); FORGE_LIVE.bar.visible = false;
+  B(k, BANV, blowsKeys(BL3), [[[0, 'normal, level, grim']], [0.7, 1.8], [[0, 0.2, -0.7]]], { tongs: true }); FORGE_LIVE.bar.visible = true;   /* the glowing bar on the anvil, under the blows */
   look(V3(0.95, 3.62, 0.9), V3(-0.15, 4.35, 1.12), 26);
   over(() => BL3.forEach(b => sparkFan(k, HIT, b)));
 });
@@ -445,7 +445,7 @@ shot(12.47, 14.3, 'forge:fire', (k, d) => {
   B(k, [V3(-2.2, 1.6, 0), Math.PI / 2], [[0, P0({ lean: 0.35, hp: 0.3, hz: 0.74, RHc: CURL.grip, LHc: CURL.grip })]], [[[0, 'normal, level, grim']], [0.9], [[0, 0, -0.8]]],
     { hammer: false, ht: { R: () => [touch.clone().add(V3(0.1, -0.2, -0.02)), 1], L: () => [touch.clone().add(V3(-0.1, -0.2, -0.03)), 1] } });
   PROP.shiny.visible = true; PROP.shiny.position.copy(touch.clone().add(V3(0.04, -0.13, 0.0))); PROP.shiny.rotation.set(0, 0, Math.PI / 2 + 0.1);
-  look(V3(-1.25, 1.75, 1.3), touch.clone().add(V3(0, -0.22, 0.08)), 30);
+  showP(BRAM, false); look(touch.clone().add(V3(0.38, -0.32, 0.12)), touch.clone().add(V3(0.08, -0.08, -0.02)), 34);   /* a pure prop insert (handle runs out of frame, as if held): the knife on the wheel and its sparks (Bram's body kept skewering the frame) */   /* side insert at blade height: both hands, the knife flat on the wheel, his head out of frame */
   over(() => { const [x, y] = P2(touch); const r = rng(Math.floor(k * 30)); g.save(); g.lineCap = 'round'; for (let i = 0; i < 70; i++) { const u = r(), an = -0.15 + (r() - 0.5) * 0.5, L2 = 120 + u * 900; g.strokeStyle = `rgba(255,${180 + r() * 70},90,${1 - u})`; g.lineWidth = 2 + r() * 3;
     g.beginPath(); g.moveTo(x + Math.cos(an) * L2 * 0.9, y + Math.sin(an) * L2 * 0.9 + u * u * 200); g.lineTo(x + Math.cos(an) * L2, y + Math.sin(an) * L2 + u * u * 220); g.stroke(); } g.restore(); });
 });
@@ -459,11 +459,13 @@ shot(14.3, 15.79, 'forge:ext_dusk', (k, d) => {
   over(() => { taps.forEach(tp => popText(k, { t0: tp, dur: 0.22, text: 'TINK', at: P2(V3(8.2, -0.5, 1.2)), px: 46, col: '#ffe0b0' })); popText(k, { t0: 1.36, dur: 0.3, text: 'CLICK', at: P2(V3(8.2, -0.1, 0.8)), px: 50, col: '#ffffff' }); });
 });
 // ---- s008 (15.79-20.17) townsfolk whisper behind their hands, pointing | the told story (warm, grainy): a younger Bram punches the dent out of a pickup's door; the mirror falls off | the fist-shaped dent on the other side
+const WHL = new THREE.PointLight(0xffc890, 6, 5, 2); WHL.visible = false; scene.add(WHL);   // warm key from the shop door on the whisperers
 shot(15.79, 17.0, 'forge:ext_dusk', (k, d) => {
+  WHL.visible = true; WHL.position.set(6.6, -1.6, 2.2); POST.push(() => { WHL.visible = false; });
   const wh = (i, x, y, yaw, kw) => townWalk(i, k, x, y, yaw, { keys: [[0, PK(P0(), kw)]], face: [[[0, 'normal, raised, o']], [0.5 + i * 0.2], [[0, i % 2 ? 0.6 : -0.6, 0]]] });
-  wh(0, 7.4, -2.6, 0.3, { RH: [0.22, -0.02, 1.38], RHc: CURL.open, RHr: 1.4, hyw: 0.4, lean: 0.1 }); wh(1, 7.9, -2.25, Math.PI + 0.6, { hyw: -0.3, lean: 0.12 });
+  wh(0, 7.4, -2.6, 0.3, { RH: [0.22, -0.02, 1.38], RHc: CURL.open, RHr: 1.4, hyw: 0.4, lean: 0.1 }); wh(1, 8.05, -2.15, Math.PI + 0.9, { hyw: -0.5, lean: 0.12 });   /* listener turned 3/4 to camera, heads apart */
   wh(2, 8.0, -2.9, Math.PI - 0.4, { LH: [0.55, 0.12, 1.35], LHc: CURL.point, hyw: 0.6, hp: -0.05 });
-  look(V3(6.0, -1.3, 1.5), V3(7.75, -2.6, 1.3), 28);
+  look(V3(5.5, -0.9, 1.55), V3(7.75, -2.55, 1.25), 24);
 });
 shot(17.0, 19.0, 'forge:ext_dusk', (k, d) => {
   PROP.truck.visible = true; const hitT = 0.95; PROP.dent.scale.set(1, 1, k < hitT ? 1 : 0.02); PROP.fistDent.visible = false;
@@ -505,11 +507,12 @@ shot(23.19, 24.59, 'forge:fire', (k, d) => {
   const xcu = k < 0.92, rad = k < 0.75 ? 0 : 0.62 * EASE.io(clamp((k - 0.75) / 0.3, 0, 1));
   K(k, KANV, KTA, [[[0, 'focus'], [0.78, 'shock', 0.06]], [], [[0, 0.3, -0.7], [0.95, 0.6, -0.6]]], { bareL: true, bareR: true, mat: IRON_ARM(rad), clipShoulder: true });
   const tapT = 1.12; const bk = [[0, PK(TONGSHOLD, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip })], [1.0, PK(TONGSHOLD, { RH: [0.38, -0.05, 1.15], RHc: CURL.grip, RHa: 1.0 }), 'io'], [tapT, PK(TONGSHOLD, { RH: [0.58, 0.02, 1.0], RHc: CURL.grip, RHa: 0.0 }), 'in'], [1.4, PK(TONGSHOLD, { RH: [0.5, 0.0, 1.08], RHc: CURL.grip, RHa: 0.3 }), 'out']];
-  const Jk10 = rig('K', story(k)), fm = Jk10.elL.clone().lerp(Jk10.wrL, 0.55), hitW = env(k, tapT - 0.1, tapT + 0.02) * (k < tapT + 0.2 ? 1 : 0);   // the hammer face lands on the iron forearm
+  const Jk10 = rig('K', story(k)), fm = Jk10.wrL.clone().lerp(KC.o.glL.position, 0.75), hitW = env(k, tapT - 0.1, tapT + 0.02) * (k < tapT + 0.2 ? 1 : 0);   // the hammer face lands on the bare iron hand (not the sleeve)
   Bhit(k, BANV, bk, [[[0, 'normal, level, dash']], [], [[0, 0.5, -0.6]]], { tongs: true }, fm.clone().add(V3(0, 0, 0.045)), hitW); FORGE_LIVE.bar.visible = false;
-  if (xcu) { look(ANV_TOUCH.clone().add(V3(0.08, -0.55, 0.12)), ANV_TOUCH.clone().add(V3(0, 0.0, 0.02)), 40); over(() => FXC.touchCount(k, { t0: 0, at: ANV_TOUCH, r: 150, ticks: [0.22, 0.48, 0.74], tint: '#c8c4cc' })); }
+  if (xcu) { showP(BRAM, false); HAM.visible = false; TONGS.visible = false;   /* only his bare hand on the anvil face in the insert */
+    look(ANV_TOUCH.clone().add(V3(0.08, -0.55, 0.12)), ANV_TOUCH.clone().add(V3(0, 0.0, 0.02)), 40); over(() => FXC.touchCount(k, { t0: 0, at: ANV_TOUCH, r: 150, ticks: [0.22, 0.48, 0.74], tint: '#c8c4cc' })); }
   else { look(V3(-0.25, 2.7, 1.55), V3(0.65, 4.05, 1.22), 28);
-    over(() => { const dd = k - tapT; if (dd < 0 || dd > 0.35) return; const J = rig('K', story(k)); const [x, y] = P2(J.elL.clone().lerp(J.wrL, 0.5)); g.save(); g.strokeStyle = `rgba(255,240,210,${1 - dd / 0.35})`; g.lineWidth = 5; for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(x, y, 30 + i * 40 + dd * 300, 0, 7); g.stroke(); } g.restore(); popText(k, { t0: tapT, dur: 0.3, text: 'DONGG', at: [x + 180, y - 120], px: 70, col: '#e0e4ec' }); }); }
+    over(() => { const dd = k - tapT; if (dd < 0 || dd > 0.35) return; const J = rig('K', story(k)); const [x, y] = P2(J.wrL.clone().lerp(KC.o.glL.position, 0.75)); g.save(); g.strokeStyle = `rgba(255,240,210,${1 - dd / 0.35})`; g.lineWidth = 5; for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(x, y, 30 + i * 40 + dd * 300, 0, 7); g.stroke(); } g.restore(); popText(k, { t0: tapT, dur: 0.3, text: 'DONGG', at: [x + 180, y - 120], px: 70, col: '#e0e4ec' }); }); }
 });
 // ---- s011 (24.59-27.06) level close on Bram: "Soft. Again." - already turning back to his bar, not even a glance
 shot(24.59, 27.06, 'forge:fire', (k, d) => {
@@ -527,11 +530,11 @@ shot(27.06, 29.2, 'forge:fire', (k, d) => {
 });
 shot(29.2, 31.0, 'forge:fire', (k, d) => {
   const up = add(KHANG, { LH: [0.42, 0.2, 1.28], cL: 1, poleL: [-0.3, 1, -0.6] });   // the iron fist rises like a club, chest high
-  const J = K(k, KANV, [[0, KHANG], [0.55, up, 'in'], [0.9, up], [1.6, add(up, { LH: [0.42, 0.2, 0.7] }), 'io']], [[[0, 'irrit']], [], []], { bareL: true, bareR: true, mat: IRONL(), clipShoulder: true });
+  const J = K(k, KANV, [[0, KHANG], [0.55, up, 'in'], [0.9, up], [1.6, add(up, { LH: [0.42, 0.2, 0.7] }), 'io']], [[[0, 'irrit']], [], []], { bareL: true, bareR: true, mat: IRONL(), clipShoulder: true, sleevesUp: true });
   const fist = J.wrL.clone().add(J.wrL.clone().sub(J.elL).normalize().multiplyScalar(0.07)); const pr = clamp((k - 0.9) / 0.7, 0, 1);
   const fist0 = (() => { const Jx = rig('K', story(0.9)); return Jx.wrL.clone().add(Jx.wrL.clone().sub(Jx.elL).normalize().multiplyScalar(0.07)); })(); K(k, KANV, [[0, KHANG], [0.55, up, 'in'], [0.9, up], [1.6, add(up, { LH: [0.42, 0.2, 0.7] }), 'io']], [[[0, 'irrit']], [], []], { bareL: true, bareR: true, mat: IRONL(), clipShoulder: true });
-  B(k, [fist0.clone().add(V3(-0.42, 0.24, 0)).setZ(0), -0.45], [[0, P0({ lean: 0.2, hp: 0.25, RHc: CURL.open, RHr: 1.4 })]], [[[0, 'normal, level, dash']], [], [[0, 0.3, -0.6]]], { ht: { R: () => [fist.clone().add(V3(-0.02, 0, 0.065)), clamp((k - 0.75) / 0.2, 0, 1)] }, hammer: false });
-  look(fist.clone().add(V3(0.2, -0.75, 0.35)), fist.clone().add(V3(0, 0, 0.08)), 32); void pr;   /* from Kirito's side: the fist and the finger pressing on top */
+  B(k, [fist0.clone().add(V3(-0.42, 0.24, 0)).setZ(0), -0.45], [[0, P0({ lean: 0.2, hp: 0.25, RHc: CURL.one, RHr: 1.4 })]], [[[0, 'normal, level, dash']], [], [[0, 0.3, -0.6]]], { ht: { R: () => [fist.clone().add(V3(-0.02, 0, 0.065)), clamp((k - 0.75) / 0.2, 0, 1)] }, hammer: false });
+  { const ad = J.wrL.clone().sub(J.elL).setZ(0).normalize(), sd = V3(-ad.y, ad.x, 0); look(fist.clone().addScaledVector(sd, -0.75).add(V3(0, 0, 0.12)), fist.clone().add(V3(0, 0, 0.05)), 32); }   /* side-on to the forearm at chest height: the iron fist and the one finger on top */ void pr;   /* from Kirito's side: the fist and the finger pressing on top */
 });
 shot(31.0, 33.4, 'forge:fire', (k, d) => {
   const u = clamp(k / 2.2, 0, 1); FORGE.fireK = lerp(1, 0.18, u); PROP.minute.rotation.y = u * Math.PI * 2; PROP.hour.rotation.y = 0.4 + u * Math.PI / 6;
@@ -543,6 +546,7 @@ shot(31.0, 33.4, 'forge:fire', (k, d) => {
 });
 shot(33.4, 35.42, 'home', (k, d) => {
   PROP.dinner.visible = true; const D0 = PROP.dinner.position;
+  if (window.DUST) { window.DUST.visible = false; POST.push(() => { window.DUST.visible = true; }); }   /* no sunny dust at night: the specks read as snow inside the kitchen */
   const sitD = add(SIT, { LH: [0.36, 0.16, 0.86], RH: [0.36, -0.16, 0.86], cL: 0.3, cR: 0.3, hp: 0.1, lean: 0.25 });   /* slumped, forearms on the table */
   { let sk = null; scene.traverse(m => { if (!sk && m.isMesh && m.material && m.material.map && m.material.isMeshBasicMaterial && Math.abs(m.position.x - 3.9) < 0.01 && Math.abs(m.position.y - 2.1) < 0.01) sk = m; }); if (sk) { sk.material.color.set('#1a2240'); POST.push(() => sk.material.color.set('#ffffff')); } }   /* night outside */
   const dropIn = add(SIT, { hz: 0.75, lean: 0.25, LH: [0.3, 0.25, 1.1], RH: [0.3, -0.25, 1.1] });
@@ -571,11 +575,13 @@ shot(36.38, 37.22, 'forge:fire', (k, d) => {
 });
 shot(37.22, 38.06, 'forge:fire', (k, d) => {
   const bar = FORGE_BARREL.clone(); const dunk = EASE.in(clamp(k / 0.12, 0, 1));
-  const J = K(k, [bar.clone().add(V3(0.5, -0.32, 0)), 2.55], [[0, add(KST, { LH: [0.55, 0.08, 1.15 - 0.4 * dunk], cL: 0.6, lean: 0.35, hp: 0.25 })], [0.3, add(KST, { LH: [0.55, 0.08, 0.75], cL: 0.6, lean: 0.35, hp: 0.25 }), 'snap'], [0.45, add(KST, { LH: [0.55, 0.08, 0.75], cL: 0.6, lean: 0.2, hp: -0.1, hz: 0.88, LF: [0.04, 0.12], RF: [-0.03, -0.12] }), 'out']],
-    [[[0, 'gritZ'], [0.14, 'pain', 0.04]], [], []], { bareL: true, bareR: true, mat: IRON_ARM(0.62), clipShoulder: true });
+  const J = K(k, [bar.clone().add(V3(0.5, -0.32, 0)), 2.55], [[0, add(KST, { LH: [0.55, 0.08, 1.15 - 0.6 * dunk], cL: 0.6, lean: 0.35 + 0.25 * dunk, hz: 0.8 - 0.06 * dunk, hp: 0.25 })], [0.3, add(KST, { LH: [0.5, 0.08, 0.55], cL: 0.6, lean: 0.6, hz: 0.74, hp: 0.25 }), 'snap'], [0.45, add(KST, { LH: [0.5, 0.08, 0.55], cL: 0.6, lean: 0.45, hz: 0.78, hp: -0.1, hz: 0.88, LF: [0.04, 0.12], RF: [-0.03, -0.12] }), 'out']],
+    [[[0, 'gritZ'], [0.14, 'pain', 0.04]], [], []], { bareL: true, bareR: true, mat: IRON_ARM(0.62), clipShoulder: true, sleevesUp: true });   /* sleeves pushed up: the crack shows on iron skin, not on cloth */
   const u = EASE.snap(clamp(k / 0.15, 0, 1)), c = bar.clone().add(V3(0.15, -0.1, 0.95)); look(bar.clone().add(V3(lerp(-0.75, -0.6, u), lerp(0.55, 0.45, u), lerp(1.75, 1.65, u))), bar.clone().add(V3(0.2, -0.15, 0.92)), 30);   /* down onto the barrel rim: the arm plunges, steam beside it */   // from across the barrel: his face over the steam
   steam(k, bar.clone().add(V3(0, 0, 0.85)), [0.4, 0.4], 22, { size: 0.45, rise: 1.4, op: 0.6, rate: 1.4 });
-  over(() => { const [x, y] = P2(J.elL.clone().lerp(J.wrL, 0.5)); if (k > 0.14) { g.save(); g.strokeStyle = '#fff4c0'; g.shadowColor = '#ffb040'; g.shadowBlur = 20; g.lineWidth = 5; g.beginPath(); const r = rng(5); let px = x - 60, py = y - 20; g.moveTo(px, py); for (let i = 0; i < 7; i++) { px += 18; py += (r() - 0.5) * 30; g.lineTo(px, py); } g.stroke(); g.restore(); }
+  over(() => { const [x, y] = P2(J.wrL.clone().lerp(J.elL, 0.15));   /* the crack is at the waterline on his iron wrist, the hand is under water */
+    if (k > 0.1) { const rr = 40 + (k - 0.1) * 500; g.save(); g.strokeStyle = `rgba(220,235,255,${clamp(1 - (k - 0.1) / 0.6, 0, 1)})`; g.lineWidth = 4; g.beginPath(); g.ellipse(x, y + 10, rr, rr * 0.35, 0, 0, 7); g.stroke(); g.restore(); }
+    if (k > 0.14) { g.save(); g.strokeStyle = '#fff4c0'; g.shadowColor = '#ffb040'; g.shadowBlur = 20; g.lineWidth = 5; g.beginPath(); const r = rng(5); let px = x - 60, py = y - 20; g.moveTo(px, py); for (let i = 0; i < 7; i++) { px += 18; py += (r() - 0.5) * 30; g.lineTo(px, py); } g.stroke(); g.restore(); }
     if (k > 0.14 && k < 0.14 + 1 / 30) { g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); } popText(k, { t0: 0.16, dur: 0.5, text: 'CRACK', at: [x + 200, y - 160], px: 96, col: '#ffffff' }); });
 });
 shot(38.06, 39.02, 'forge:fire', (k, d) => {
@@ -588,11 +594,11 @@ shot(38.06, 39.02, 'forge:fire', (k, d) => {
 shot(39.02, 40.22, 'forge:fire', (k, d) => {
   season('summer'); const bar = FORGE_BARREL.clone(); const lift = EASE.out(clamp(k / 0.35, 0, 1));
   const J = K(k, [bar.clone().add(V3(0.5, -0.32, 0)), 2.55], [[0, add(KST, { LH: [0.55, 0.08, 0.75 + 0.35 * lift], cL: 0.6, lean: 0.3, hp: 0.25 })]], [[[0, 'focus'], [0.45, 'awe', 0.12]], [], [[0, 0.1, -0.7], [0.5, 0.1, -0.8]]], { bareL: true, bareR: true, mat: IRON_ARM(0.62), clipShoulder: true });
-  const tap = 0.55, fa = J.elL.clone().lerp(J.wrL, 0.55).add(V3(0, 0, 0.045)), tw = env(k, tap - 0.1, tap + 0.03) * (k < tap + 0.2 ? 1 : 0); Bhit(k, [bar.clone().add(V3(-0.15, -1.05, 0)), 0.9], [[0, P0({ RH: [0.35, -0.1, 1.25], RHc: CURL.grip, RHa: 1.0 })], [tap, P0({ RH: [0.5, 0.05, 1.08], RHc: CURL.grip, RHa: 0.0 }), 'in'], [0.75, P0({ RH: [0.4, -0.1, 1.05], RHc: CURL.grip, hp: 0.0 }), 'out'], [0.9, P0({ RH: [0.4, -0.1, 1.05], RHc: CURL.grip, hp: 0.18 }), 'io'], [1.1, P0({ RH: [0.4, -0.1, 1.05], RHc: CURL.grip, hp: 0.0 }), 'io']],
-    [[[0, 'normal, level, dash']], [], [[0, 0.3, -0.3]]], { stepAt: bar.clone().add(V3(0.35, -0.2, 1.1)) }, fa, tw);
+  const tap = 0.55, fa = KC.o.glL.position.clone().add(V3(0, 0, 0.06)),   /* the tap lands on the bare iron fist, not on the sleeve */ tw = env(k, tap - 0.1, tap + 0.03) * (k < tap + 0.2 ? 1 : 0); Bhit(k, [bar.clone().add(V3(-0.15, -1.05, 0)), 0.9], [[0, P0({ RH: [0.35, -0.1, 1.25], RHc: CURL.grip, RHa: 1.0 })], [tap, P0({ RH: [0.5, 0.05, 1.08], RHc: CURL.grip, RHa: 0.0 }), 'in'], [0.75, P0({ RH: [0.4, -0.1, 1.05], RHc: CURL.grip, hp: 0.0 }), 'out'], [0.9, P0({ RH: [0.4, -0.1, 1.05], RHc: CURL.grip, hp: 0.18 }), 'io'], [1.1, P0({ RH: [0.4, -0.1, 1.05], RHc: CURL.grip, hp: 0.0 }), 'io']],
+    [[[0, 'normal, level, dash']], [], [[0, 0.3, -0.3]]], { stepAt: fa.clone() }, fa, tw);   /* step in toward the fist he taps */
   steam(k, J.wrL.clone(), [0.2, 0.2], 10, { size: 0.2, rise: 0.5, op: 0.4 });
-  { const f = FWD(J), sd = V3(-f.y, f.x, 0); look(J.hc.clone().addScaledVector(f, 1.25).addScaledVector(sd, -0.35).add(V3(0, 0, -0.1)), J.hc.clone().lerp(J.wrL, 0.45), 30); }
-  over(() => { const dd = k - tap; if (dd < 0) return; const [x, y] = P2(J.wrL.clone().lerp(J.elL, 0.5)); g.save(); for (let i = 0; i < 4; i++) { const r = 40 + ((dd * 260 + i * 60) % 260); g.strokeStyle = `rgba(255,245,220,${0.8 * (1 - r / 300) * clamp(1 - dd / 0.65, 0, 1)})`; g.lineWidth = 4; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); } g.restore();
+  { const f = FWD(J), sd = V3(-f.y, f.x, 0); look(J.hc.clone().addScaledVector(f, 1.1).addScaledVector(sd, 0.7).add(V3(0, 0, -0.15)), J.hc.clone().lerp(J.wrL, 0.6), 30); }   /* from his left: the raised iron forearm and the tap on it in clear view */
+  over(() => { const dd = k - tap; if (dd < 0) return; const [x, y] = P2(KC.o.glL.position); g.save(); for (let i = 0; i < 4; i++) { const r = 40 + ((dd * 260 + i * 60) % 260); g.strokeStyle = `rgba(255,245,220,${0.8 * (1 - r / 300) * clamp(1 - dd / 0.65, 0, 1)})`; g.lineWidth = 4; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); } g.restore();
     popText(k, { t0: tap, dur: 0.6, text: 'TINNNG', at: [x + 220, y - 140], px: 70, col: '#fff6d8' }); });
 });
 // ---- s016 (40.22-44.44) top-down into the forge bed: his iron hand in the coals goes dull red to orange from the fingertips | Bram lowers the glowing arm into the barrel a finger's width at a time
@@ -607,10 +613,10 @@ shot(40.22, 41.9, 'forge:fire', (k, d) => {
 });
 shot(41.9, 44.44, 'forge:fire', (k, d) => {
   const bar = FORGE_BARREL.clone(); const dip = k2 => 0.055 * Math.floor(clamp(k2 / 0.55, 0, 4)) + 0.04 * Math.sin(Math.PI * ((k2 / 0.55) % 1));
-  const J = K(k, [bar.clone().add(V3(0.5, -0.32, 0)), 2.55], [[0, add(KST, { LH: [0.5, 0.06, 0.96], cL: 0.6, lean: 0.3, hp: 0.3 })]], [[[0, 'gritZ'], [0.9, 'restK', 0.5]], [], [[0, 0.3, -0.5]]], { bareL: true, bareR: true, mat: ['hot', 'iron', 0.36, 'tipL'] , clipShoulder: true });
+  const J = K(k, [bar.clone().add(V3(0.5, -0.32, 0)), 2.55], [[0, add(KST, { LH: [0.5, 0.06, 0.96], cL: 0.6, lean: 0.3, hp: 0.3 })]], [[[0, 'gritZ'], [0.9, 'restK', 0.5]], [], [[0, 0.3, -0.5]]], { bareL: true, bareR: true, mat: ['hot', 'iron', 0.36, 'tipL'] , clipShoulder: true, sleevesUp: true });   /* sleeve up: the glowing forearm joins hand to arm */
   // move the iron arm down in steps (Bram's hands guide it at the wrist and elbow)
   const z = dip(k); for (const n of ['glL', 'thL', 'th2L', 'nl0L', 'nl1L', 'nl2L', 'nl3L', 'f0aL', 'f0bL', 'f1aL', 'f1bL', 'f2aL', 'f2bL', 'f3aL', 'f3bL', 'faL', 'cuffL']) KC.o[n].position.z -= z;
-  B(k, [bar.clone().add(V3(-0.17, -0.56, 0)), 0.9], [[0, P0({ lean: 0.36, hp: 0.3, RHc: CURL.hold, LHc: CURL.hold })]], [[[0, 'normal, level, dash']], [1.8], [[0, 0, -0.6]]],
+  B(k, [bar.clone().add(V3(-0.27, -0.58, 0)), 0.75], [[0, P0({ lean: 0.5, hp: 0.3, RHc: CURL.hold, LHc: CURL.hold })]], [[[0, 'normal, level, dash']], [1.8], [[0, 0, -0.6]]],
     { hammer: false, ht: { R: () => [J.wrL.clone().add(V3(0, 0, 0.05 - z)), 1], L: () => [J.elL.clone().lerp(J.wrL, 0.4).add(V3(0, 0, 0.05 - z)), 1] } });
   steam(k, bar.clone().add(V3(0, 0, 0.85)), [0.3, 0.3], 9, { size: 0.3, rise: 0.6, op: 0.35, rate: 0.3, drift: 0.15 });
   look(bar.clone().add(V3(-0.5, 1.0, 1.3)), bar.clone().add(V3(0.25, -0.42, 1.08)), 24);   // across the barrel at its height: the glowing arm dips, both faces (heads apart, not one double blob)
@@ -623,7 +629,10 @@ shot(44.44, 46.96, 'forge:fire', (k, d) => {
 });
 // ---- s019 (46.96-48.46) "It is real." push in on a rejected blade in the scrap bucket, split clean across the middle
 shot(46.96, 48.46, 'forge:fire', (k, d) => {
-  PROP.cracked.visible = true; const B0 = PROP.bucket.position.clone().add(V3(0.02, 0.0, 0.47)); PROP.cracked.position.copy(B0); PROP.cracked.rotation.set(0, 0, 0.5);
+  PROP.cracked.visible = true; const B0 = PROP.bucket.position.clone().add(V3(0.02, 0.0, 0.6)); PROP.cracked.position.copy(B0); PROP.cracked.rotation.set(0, 0, 0.5);   /* on top of the pile, clear of the other blades */
+  PROP.cracked.scale.setScalar(1.5); PROP.crackLine.visible = false; POST.push(() => { PROP.cracked.scale.setScalar(1); PROP.crackLine.visible = true; });
+  over(() => { PROP.cracked.updateMatrixWorld(true); const [x0, y0] = P2(PROP.cracked.localToWorld(V3(0.15, 0.0, 0))), [x1, y1] = P2(PROP.cracked.localToWorld(V3(0.15, 0.03, 0))); const r = rng(7);   /* the split: a dark zigzag gap clean across the blade */
+    void x1; void y1; g.save(); g.strokeStyle = '#120a06'; g.lineWidth = 12; g.lineJoin = 'miter'; g.beginPath(); for (let i = 0; i <= 6; i++) { const u = i / 6, w = (i % 2 ? 1 : -1) * 10 * r(); g[i ? 'lineTo' : 'moveTo'](x0 + w * 1.6, y0 - 55 + 110 * u); } g.stroke(); g.restore(); });
   camL(k, d, [B0.clone().add(V3(0.35, -0.45, 0.4)), B0.clone().add(V3(0.1, 0.03, 0))], [B0.clone().add(V3(0.18, -0.22, 0.22)), B0.clone().add(V3(0.13, 0.03, 0))], 34, 40);
 });
 // ---- s020 (48.46-52.47) blueprint: a hot bar dunked too fast; the shell goes dark and squeezes, the core stays hot; cracks open from the inside out; sticker (FACT)
@@ -747,10 +756,10 @@ shot(74.75, 76.72, 'forge:fire', (k, d) => {
 // ---- s029 (76.72-78.58) over Bram's shoulder: Kirito's bare left hand (glass nail, brass freckle) drifts up toward the hammer; "Don't touch it." without looking up, mid-strike; the hand freezes an inch away
 const K29 = [V3(0.55, 5.4, 0), Math.PI / 2 + 0.35];   // under the hammer: his hand can get an inch from it
 shot(76.72, 78.58, 'forge:fire', (k, d) => {
-  const up = add(KST, { cL: 0.18, prL: 1.4, hp: -0.45, hyw: 0.15, lean: 0.1, poleL: [-0.3, 1, -0.2] }); up.LH = toKey(K29, up, FORGE_NAIL.clone().add(V3(0.03, -0.1, -0.3)));   // an inch from the hammer head
+  const up = add(KST, { cL: 0.18, prL: 1.4, hp: -0.45, hyw: 0.15, lean: 0.1, poleL: [-0.3, 1, -0.2] }); up.LH = toKey(K29, up, FORGE_NAIL.clone().add(V3(0.03, -0.24, -0.4)));   // a hand-width below and beside the handle: clearly NOT touching
   const J = K(k, K29, [[0, add(KST, { hp: -0.3 })], [0.6, add(up, { LH: [0.45, 0.15, 1.5] }), 'io'], [0.95, up, 'out'], [1.86, up]], [[[0, 'awe'], [1.0, 'shock', 0.05]], [], [[0, 0, 0.7], [1.0, 0.4, 0.3]]], { bareL: true, bareR: true });
   const Jb = B(k, BANV, blowsKeys([0.35, 1.0]), [[[0, 'normal, level, dash']], [], [[0, 0.2, -0.7]]], { tongs: true, lips: ['bram_04g', 0.0] }); FORGE_LIVE.bar.visible = false;
-  look(V3(2.0, 4.45, 1.45), J.wrL.clone().lerp(J.hc, 0.5).add(V3(0, 0.05, 0.05)), 30);   /* behind him: the hand an inch from the hammer on its nail */   /* over Bram's shoulder (he strikes below, back to us): Kirito 3/4 front, his hand at the hammer */
+  { const f = FWD(J), sd = V3(-f.y, f.x, 0), hp = J.wrL.clone(); look(hp.clone().addScaledVector(sd, 1.3).addScaledVector(f, -0.15).add(V3(0, 0, -0.05)), hp.clone().lerp(FORGE_NAIL, 0.45).addScaledVector(f, -0.05), 26); }   /* side profile along the wall: the frozen hand and the gap to the handle read */   /* behind him: the hand an inch from the hammer on its nail */   /* over Bram's shoulder (he strikes below, back to us): Kirito 3/4 front, his hand at the hammer */
   over(() => { BL28.slice(0, 2).forEach((bb, i) => sparkFan(k, HIT, [0.35, 1.0][i], { s: 0.5, flash: false })); });
 });
 

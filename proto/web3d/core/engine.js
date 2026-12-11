@@ -228,7 +228,7 @@ function makeChar(who) {
   } else if (who === 'K') {
     o.hem = E(0.119, 0.156, 0.042, TOPD, 0.008);
     const star = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? 0.016 : 0.038; i ? star.lineTo(Math.cos(a) * rr, -Math.sin(a) * rr) : star.moveTo(Math.cos(a) * rr, -Math.sin(a) * rr); }
-    o.emblem = new THREE.Mesh(new THREE.ShapeGeometry(star), flatM('#ffd23f')); scene.add(o.emblem);
+    o.emblem = new THREE.Mesh(new THREE.ShapeGeometry(star), flatM('#ffd23f')); Object.assign(o.emblem.material, { polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }); scene.add(o.emblem);   // drawn over the hoodie surface (it sank into it when the torso leaned or twisted: ch-B c01/c04)
     const WH = toon('#f4f1f8', '#b8b0c8', { rimAmt: 0.2 });
     for (const s of ['L', 'R']) o['str' + s] = C(0.13, 0.009, 0.009, WH, 0.004);
     o.pocket = E(0.02, 0.1, 0.048, TOPD, 0.005);
@@ -450,7 +450,7 @@ function poseChar(ch, t) {
   const bz = who === 'K' ? 0 : 0.105;
   if (o.band) place(o.band, J.hc.clone().add(ap(J.Mh, 0, 0, -0.025 + bz)), mul(J.Mh, Ry(who === 'K' ? -0.12 : -0.2)));
   if (o.hem) place(o.hem, J.hip.clone().add(ap(J.Mc, 0, 0, 0.035)), J.Mc);
-  if (o.emblem) { o.emblem.position.copy(J.hip.clone().add(ap(J.Mc, 0.113, 0.07, 0.36))); o.emblem.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(ap(J.Mc, 0, -1, 0), ap(J.Mc, 0, 0, 1), ap(J.Mc, 1, 0, 0))); }
+  if (o.emblem) { o.emblem.position.copy(J.hip.clone().add(ap(J.Mc, 0.121, 0.07, 0.36))); o.emblem.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(ap(J.Mc, 0, 1, 0), ap(J.Mc, 0, 0, 1), ap(J.Mc, 1, 0, 0))); }   // right-handed basis: with -y the matrix was a mirror and the quaternion turned the star edge-on
   if (o.waist) place(o.waist, J.hip.clone().add(ap(J.Mp, 0, 0, 0.085)), J.Mp);
   if (o.bow) place(o.bow, J.neck.clone().add(ap(J.Mc, 0.07, 0, -0.035)), J.Mc);
   if (o.cap) { place(o.cap, J.hc.clone().add(ap(J.Mh, -0.01, 0, 0.035)), J.Mh); place(o.brim, J.hc.clone().add(ap(J.Mh, R_HEAD * 0.95, 0, 0.07)), mul(J.Mh, Ry(0.18))); }
