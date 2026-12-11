@@ -211,9 +211,9 @@ const KTOUCH = (side, tgtY) => add(KST, { lean: 0.32, twist: side === 'L' ? -0.1
 const KT_STEEL = KTOUCH('L', 0.23), KT_DIA = KTOUCH('L', 0.0), KT_TUNG = KTOUCH('L', -0.23);
 const KSTIFF = add(KST, { hp: 0.32, hyw: 0.0, lean: 0.06, LH: [0.1, 0.3, 0.86], RH: [0.08, -0.3, 0.85], cL: 0.55, cR: 0.5, idle: 0 });   // steel statue, looking down at the floor
 const KADMIRE = add(KST, { hp: 0.3, lean: 0.08, LH: [0.3, 0.12, 1.12], RH: [0.3, -0.14, 1.1], cL: 0.15, cR: 0.15, prL: -0.9, prR: -0.9, poleL: [-0.4, 0.8, -0.6], poleR: [-0.4, -0.8, -0.6] });
-const KHIT = add(KST, { lean: -0.32, hp: -0.3, twist: 0.12, hz: 0.82, LH: [-0.08, 0.36, 0.95], RH: [0.26, -0.12, 0.98], cR: 0.75, prR: -1.4, poleR: [-0.3, -1, -0.5], cL: 0.2, cR: 0.2, LF: [0.02, 0.14], RF: [-0.14, -0.14] });
-const KCRACK = add(KST, { lean: 0.12, hp: 0.45, twist: 0.05, LH: [0.18, 0.2, 1.0], RH: [0.3, -0.06, 1.1], cL: 0.3, cR: 0.7, prR: -1.2, poleR: [-0.3, -1, -0.5] });   // looks down at the crack on his forearm
-const KOFFER = add(KST, { hp: 0.25, lean: 0.06, LH: [0.1, 0.24, 0.9], RH: [0.34, -0.06, 1.0], cR: 0.75, prR: -1.4, cL: 0.3, poleR: [-0.3, -1, -0.5] });
+const KHIT = add(KST, { lean: -0.32, hp: -0.3, twist: -0.12, hz: 0.82, RH: [0.02, -0.3, 0.82], LH: [0.34, 0.14, 1.0], cL: 0.75, prL: -1.4, poleL: [-0.3, 1, -0.5], cR: 0.2, LF: [0.02, 0.14], RF: [-0.14, -0.14] });
+const KCRACK = add(KST, { lean: 0.12, hp: 0.45, twist: -0.05, RH: [0.08, -0.28, 0.84], LH: [0.36, 0.12, 1.1], cR: 0.3, cL: 0.7, prL: -1.2, poleL: [-0.3, 1, -0.5] });   // looks down at the crack on his forearm
+const KOFFER = add(KST, { hp: 0.25, lean: 0.06, RH: [0.06, -0.28, 0.82], LH: [0.4, 0.1, 1.02], cL: 0.75, prL: -1.4, cR: 0.3, poleL: [-0.3, 1, -0.5] });   /* the bare LEFT forearm held out level in front, clear of the hoodie: the hammer and the crack on it read */
 const KSCRATCH0 = add(KST, { hp: 0.42, lean: 0.12, LH: [0.3, 0.05, 1.05], cL: 0.35, prL: 0.2, poleL: [-0.2, 1, -0.4], RH: [0.36, -0.01, 1.12], cR: 0.85, ixR: 1, prR: 1.2, wfR: 0.4, poleR: [-0.3, -1, -0.3] });
 const KSCRATCH1 = add(KSCRATCH0, { RH: [0.3, 0.13, 1.11] });   // the nail drags across the back of the bare diamond hand (skin), not the sleeve
 const KFILE = add(KST, { lean: 0.3, hp: 0.4, twist: -0.12, hz: 0.83, LH: [0.5, 0.06, 0.88], cL: 0.4, prL: 0.25, poleL: [-0.2, 1, -0.2], RH: [0.12, -0.28, 0.84], LF: [0.1, 0.13] });
