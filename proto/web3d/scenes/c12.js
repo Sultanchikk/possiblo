@@ -302,7 +302,7 @@ const SHOTS = [
   { id: 's019', a: 28.6, b: 30.0, v: 'cooling', dof: 1, cam: u => [CHEEK.clone().addScaledVector(VF, 0.62).addScaledVector(VL, -0.3).add(V3(0, 0, -0.08)), CHEEK.clone().addScaledVector(VL, 0.04), 34] },
   { id: 's020', a: 30.0, b: 32.6, v: 'cooling', dof: 1, ring: ['P'], cam: u => [CHEEK.clone().addScaledVector(VF, 0.52).addScaledVector(VL, -0.22).add(V3(0, 0, -0.06 + 0.02 * u)), CHEEK.clone().addScaledVector(VL, 0.03), 38] },
   { id: 's021', a: 32.6, b: 34.52, v: 'cooling', cam: u => [MIDC().addScaledVector(VF, 3.8).add(V3(0, 0, 1.0)), MIDC().add(V3(0, 0, -0.3)), 28] },
-  { id: 's022', a: 34.52, b: 36.02, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const h = LC_AT.clone().add(V3(0, 0, 1.38)); return [h.clone().addScaledVector(VF, 0.7).addScaledVector(VL, -0.8).add(V3(0, 0, 0.02)), h.clone().add(V3(0, 0, -0.12)), 36]; } },
+  { id: 's022', a: 34.52, b: 36.02, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const h = LC_AT.clone().add(V3(0, 0, 1.38)), m = h.clone().lerp(JOIN(), 0.5); return [m.clone().addScaledVector(VF, 1.15).addScaledVector(VL, -1.2).add(V3(0, 0, 0.05)), m, 32]; } },   /* her face and the clasp: the ring's 'One' on screen */
   { id: 's023a', a: 36.02, b: 37.22, v: 'cooling', dof: 1, cam: u => { const J = rig('K', 36.5), p = J.wrR.clone().lerp(J.elR, EASE.io(u)); return [p.clone().addScaledVector(VF, 0.78).add(V3(0, 0, 0.12)), p, 34]; } },
   { id: 's023b', a: 37.22, b: 38.12, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const p = JOIN(37.6); return JOINCAM(p, 0.55, 40); }   /* two black hands read only as a silhouette on her yellow coat */ },
   { id: 's023c', a: 38.12, b: 39.32, v: 'cooling', cam: u => [MIDC().addScaledVector(VF, 2.9).add(V3(0, 0, 0.3)), MIDC(), 32] },
