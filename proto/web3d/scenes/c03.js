@@ -340,9 +340,9 @@ shot(1.4, 3.83, 'school', (k, d) => {
   const keys = kWalk(0, 5, { T: 0.4, L: 0.58, base });
   // elbow bump: the torso twists so the right elbow leads into the push bar (k 0.3-0.5)
   const bump = (tt, tw) => { const p0 = kAt(keys, tt); return [tt, add(p0, { twist: tw, RH: [0.12, -0.13, 0.88], poleR: [-0.7, -1.4, 0.3] }), 'io']; };
-  const kk = keys.filter(([tt]) => tt < 0.2 || tt > 0.75).concat([bump(0.32, -0.5), bump(0.5, -0.55), bump(0.72, -0.15)]).sort((x, y) => x[0] - y[0]);
-  K(k, [V3(2.45, 10.0, 0), Math.PI], kk, [[[0, 'calm'], [0.25, 'focus', 0.15], [0.8, 'calm', 0.3]], [1.4], [[0, 0, -0.3], [0.9, 0.5, -0.2]]]);
-  PROP.door.rotation.z = 1.6 * EASE.out(clamp((k - 0.3) / 0.25, 0, 1)) - 0.95 * ss((k - 1.2) / 0.45) + 0.8 * EASE.back(clamp((k - 1.75) / 0.2, 0, 1));
+  const kk = keys.filter(([tt]) => tt < 0.3 || tt > 0.9).concat([bump(0.42, -0.5), bump(0.62, -0.6), bump(0.86, -0.15)]).sort((x, y) => x[0] - y[0]);
+  K(k, [V3(2.12, 10.0, 0), Math.PI], kk, [[[0, 'calm'], [0.25, 'focus', 0.15], [0.8, 'calm', 0.3]], [1.4], [[0, 0, -0.3], [0.9, 0.5, -0.2]]]);
+  PROP.door.rotation.z = 1.6 * EASE.out(clamp((k - 0.56) / 0.25, 0, 1))   /* opens when his elbow reaches the bar: the elbow leads out through the gap */ - 0.95 * ss((k - 1.2) / 0.45) + 0.8 * EASE.back(clamp((k - 1.75) / 0.2, 0, 1));
   const girl = PROP.kids[0]; girl._c.clear(); girl.home = [V3(2.85, 10.05, 0), Math.PI];   /* in the doorway behind him, not behind the leaf */
   const gw = CK.walkKeys(0.35, 0, 6, { L: 0.5, T: 0.42, base: P0({ LH: [0.05, 0.2, 0.9], LHc: CURL.hold }), arm: 0.6 });
   girl.keys = gw.filter(([tt]) => tt <= 1.55).concat([[1.8, PK(kAt(gw, 1.8), { RH: [0.5, -0.12, 1.12], RHc: CURL.open, RHr: 1.4, twist: -0.1 }), 'out'], [2.43, PK(kAt(gw, 2.4), { RH: [0.52, -0.1, 1.12], RHc: CURL.open, RHr: 1.4 })]]);
