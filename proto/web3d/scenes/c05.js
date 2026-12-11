@@ -514,7 +514,7 @@ S(17.35, 18.75, 'c05_s011', { cam: (t, u) => look(C_DIA.clone().add(V3(0.08, 0.2
 // s011b medium: he steps up out of the holes, clear and blazing; rainbow flecks over the walls
 S(18.75, 19.45, 'c05_s011b', { cam: (t, u) => look(V3(3.25, 0.5, 1.1), V3(2.2, 1.88, 0.98), 23), dof: 1 });
 // s011c close: Bram swings the hammer into his chest; impact frame; a white crack
-S(19.45, 20.01, 'c05_s011c', { cam: (t, u) => look(V3(3.0, 1.3, 1.85), V3(2.42, 1.85, 1.08), 34), dof: 2, fg: () => K_ALL().concat(C_ALL(bram), [PARTS.crack]),
+S(19.45, 20.01, 'c05_s011c', { cam: (t, u) => look(KCHEST.clone().add(V3(0.85, -0.45, 0.45)), KCHEST.clone().add(V3(0, 0, 0.04)), 34)   /* side-on to the bare forearm: the hammer face lands on the diamond skin, the rolled sleeve above it */, dof: 2, fg: () => K_ALL().concat(C_ALL(bram), [PARTS.crack]),
   ov: (t, st) => { const s = FX.impactFrame(t, { t0: RT, at: KCHEST.clone() }); return s; } });
 // s013 low angle: clear blazing Kirito, crack on the chest; freeze + sticker 10/10
 S(20.01, 21.95, 'c05_s013', { cam: (t, u) => look(V3(2.95, 0.95, 0.85), V3(2.2, 1.86, 1.35), 24), dof: 1,
@@ -526,7 +526,7 @@ S(22.94, 25.22, 'c05_s015', { cam: (t, u) => look(V3(2.62, 1.6, 1.42), V3(2.64, 
 // s016 insert: the file rasps across the diamond forearm; sparks; the arm stays perfect
 S(25.22, 27.0, 'c05_s016', { cam: (t, u) => look(V3(3.1, 1.42, 1.28), V3(2.66, 1.96, 0.92), 42), dof: 6, fg: () => K_ALL().concat([fileP], C_ALL(bram)) });
 // s017 slow-motion replay over Bram's shoulder: the hammer meets the chest, 3 frames frozen, the crack branches like ice, chips spin off
-S(27.0, 29.3, 'c05_s017', { cam: (t, u) => look(V3(3.2, 1.55, 1.95), V3(2.36, 1.85, 1.12), 38 + 6 * EASE.io(u)), dof: 3, fg: () => K_ALL().concat(C_ALL(bram), [PARTS.crack, PARTS.crack2]),
+S(27.0, 29.3, 'c05_s017', { cam: (t, u) => look(KCHEST.clone().add(V3(0.8 - 0.15 * EASE.io(u), -0.42, 0.42)), KCHEST.clone().add(V3(0, 0, 0.04)), 36 + 6 * EASE.io(u)), dof: 3, fg: () => K_ALL().concat(C_ALL(bram), [PARTS.crack, PARTS.crack2]),
   ov: (t, st) => { if (t >= 27.68 && t < 27.78) { g.save(); g.globalCompositeOperation = 'difference'; g.fillStyle = 'rgba(255,255,255,0.85)'; g.fillRect(0, 0, W, H); g.restore(); } replayTag(t); } });
 // s018 touch count, tungsten (cracked diamond fingertip)
 S(29.3, 30.55, 'c05_s018', { cam: (t, u) => look(C_TUNG.clone().add(V3(0.08, -0.3, 0.17)), C_TUNG.clone().add(V3(-0.02, 0, 0.0)), 40), dof: 7, fg: () => K_ALL().concat(ITEMS()),
