@@ -327,7 +327,7 @@ shot(62.71, 64.21, 's031', (k, t) => { setLook('garage'); show('garage', 'K', 'l
   for (const n of ['band', 'tail1', 'tail2']) KC.o[n].visible = false;
   const palm = KC.o.glR.position.clone(); LIM.home = [V3(0.62, 2.96, 0), Math.PI + 0.25]; LIM.keys = [[0, P0({ LH: [0.3, 0.05, 0.92], LHc: CURL.grip, hp: -0.3, hyw: 0.2 })]];
   CK.hold(LIM, 'L', () => [palm.clone().add(V3(0.035, 0.0, -0.01)), 1]); LIM._c.clear(); CK.pose(LIM, t);
-  GAR.live(t); look(palm.clone().add(V3(-0.22, 0.12, 0.42)), palm.clone(), 44); out3d(); GAR.overlay(t); GAR.grade(37); });
+  GAR.live(t); look(palm.clone().add(V3(-0.16, 0.2, 0.34)), palm.clone().add(V3(0.02, 0, 0)), 46); RIMH.position.copy(palm.clone().add(V3(0.2, -0.05, 0.22))); RIMH.intensity = 3.5; RIMH.visible = true; out3d(); RIMH.visible = false; RIMH.intensity = 2.5; GAR.overlay(t); GAR.grade(37); });
 // ---- s032 (64.21-66.6) he pushes the brass handle through his hoodie sleeve: nothing happens, the door opens
 const SLEEVE = PK(AFTER, { LH: [0.44, 0.28, 1.78], cL: 0.9, aL: 1, lean: 0.18, hz: 0.86, poleL: [-0.3, 0.9, -0.5] });
 const KSLV = [[0, AFTER], [kT(64.6), PK(SLEEVE, { aL: 0.6 }), 'io'], [kT(65.1), SLEEVE, 'out'], [kT(65.5), PK(SLEEVE, { LH: [0.46, 0.3, 1.66] }), 'io'], [kT(66.6), PK(SLEEVE, { LH: [0.48, 0.3, 1.64] })]];
