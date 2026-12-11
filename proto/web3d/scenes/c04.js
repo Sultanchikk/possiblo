@@ -468,9 +468,10 @@ const WHL = new THREE.PointLight(0xffc890, 6, 5, 2); WHL.visible = false; scene.
 shot(15.79, 17.0, 'forge:ext_dusk', (k, d) => {
   WHL.visible = true; WHL.position.set(6.6, -1.6, 2.2); POST.push(() => { WHL.visible = false; });
   const wh = (i, x, y, yaw, kw) => townWalk(i, k, x, y, yaw, { keys: [[0, PK(P0(), kw)]], face: [[[0, 'normal, raised, o']], [0.5 + i * 0.2], [[0, i % 2 ? 0.6 : -0.6, 0]]] });
-  wh(0, 7.4, -2.6, 0.3, { RH: [0.22, -0.02, 1.38], RHc: CURL.open, RHr: 1.4, hyw: 0.4, lean: 0.1 }); wh(1, 8.05, -2.15, Math.PI + 0.9, { hyw: -0.5, lean: 0.12 });   /* listener turned 3/4 to camera, heads apart */
-  wh(2, 8.0, -2.9, Math.PI - 0.4, { LH: [0.55, 0.12, 1.35], LHc: CURL.point, hyw: 0.6, hp: -0.05 });
-  look(V3(5.5, -0.9, 1.55), V3(7.75, -2.55, 1.25), 24);
+  wh(0, 7.0, -2.2, Math.PI + 0.2, { RH: [0.2, -0.06, 1.4], RHc: CURL.cup, RHr: 1.3, hyw: -0.5, lean: 0.12 });   /* whisperer: hand cupped at the mouth, turned to the listener */
+  wh(1, 7.5, -3.0, Math.PI - 0.9, { hyw: 0.3, lean: 0.06 });   /* listener 3/4 to camera */
+  wh(2, 8.3, -2.4, Math.PI + 0.3, { LH: [0.55, 0.2, 1.35], LHc: CURL.one, hyw: 0.5, hp: -0.05 });   /* points off toward the forge */
+  look(V3(5.2, -3.6, 1.5), V3(7.6, -2.5, 1.2), 26);
 });
 shot(17.0, 19.0, 'forge:ext_dusk', (k, d) => {
   PROP.truck.visible = true; const hitT = 0.95; PROP.dent.scale.set(1, 1, k < hitT ? 1 : 0.02); PROP.fistDent.visible = false;
