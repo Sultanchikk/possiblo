@@ -65,7 +65,7 @@ function stoneSkin(m0) {
       float k = 1.0 - smoothstep(uR - 0.012, uR + 0.012, d);
       vec3 cc = mix(st, own, k);
       float seam = (1.0 - smoothstep(0.0, 0.007, abs(d - uR))) * step(0.01, uR);
-      cc = mix(cc, vec3(1.0, 0.78, 0.5), seam * 0.3);   /* a faint seam: a bright one read as a crack or a hair across the face */
+      cc = mix(cc, vec3(0.75, 0.8, 0.9), seam * 0.25);   /* a cool neutral edge (a warm one read as a burn) */   /* a faint seam: a bright one read as a crack or a hair across the face */
       outgoingLight = cc;
       #include <opaque_fragment>`);
   };
@@ -84,7 +84,7 @@ const rough = (x, y, z) => { const k = 1 + 0.045 * Math.sin(x * 41 + 1.3) * Math
 const VB = CK.person('vey_human', { id: 'B', s: VB_S, home: [vbHome(), VYAW], keys: [[0, VB0]], face: [[[0, 'normal, sad, dash']], [], []], spec: { headSq: rough } });
 { const conv = new Map(); for (const m of VB.all) if (m.isMesh && m.material && m.material.userData && m.material.userData.U) { if (!conv.has(m.material)) conv.set(m.material, stoneSkin(m.material)); m.material = conv.get(m.material); } }
 CK.pose(VB, 0);
-{ const fm = VB.o.face.material.slice(); VB.FACE_STONE = fm.map((m, i) => i === 0 ? flatM('#2c2c33') : m); VB.FACE_SKIN = fm; }   /* stone phase: brows, lids and mouth as dark grooves, not white bars (critic: read as stickers / second brows) */
+{ const fm = VB.o.face.material.slice(); VB.FACE_STONE = fm.map((m, i) => i === 0 ? flatM('#4a4a54') : i === 9 ? flatM('#2c2c33') : m); VB.FACE_SKIN = fm; const lid = c => fm.length > 14 ? c.map((m, i) => i === 14 || i === 0 ? flatM('#5a5864') : m) : c; VB.FACE_STONE_CL = lid(VB.FACE_STONE); VB.FACE_SKIN_CL = lid(fm); console.log('vey face mats', fm.length); }   /* closed eyes: a grey lid line, not a glowing white crescent */   /* stone phase: brows, lids and mouth as dark grooves, not white bars (critic: read as stickers / second brows) */
 const VHC = VB.o.head.position.clone();                                   // the stone head centre
 const cheek = () => { const J = CK.rigC(VB, 0); return J.hc.clone().add(ap(J.Mh, 0.17 * VB_S, 0.1 * VB_S, -0.11 * VB_S)); };   /* the cheek, not the temple */
 // Kirito and Lilia on the summit: Kirito faces the stone face, a step from it; Lilia a step behind him
@@ -350,7 +350,7 @@ function poseAll(t) {
   else if (ph === 'C') CK.fit(LIL, 'L', t, pL.clone().add(V3(0, 0, -0.035)).addScaledVector(VF, -CLASP_X), CK.palmAt(LIL, 'L'));   /* palm to palm beside his hand: inside it her black hand vanished */
   else CK.fit(LIL, 'R', t, pL.clone().add(V3(0, 0, 0.045)), CK.palmAt(LIL, 'R'));
   // Vey's stone face; at s030 his own (human) hand rises out of the rock and covers Kirito's
-  if (ph !== 'D') { const w = ss((t - 54.7) / 0.9); if (w > 0) CK.hold(VB, 'L', () => [CHEEK.clone().addScaledVector(CN, 0.075).addScaledVector(VF, 0.03), w]);   /* his palm on the back of Kirito's hand, on the cheek */ CK.pose(VB, t); veyStone(t); VB.o.face.material = VS.uR.value < 0.25 ? VB.FACE_STONE : VB.FACE_SKIN;
+  if (ph !== 'D') { const w = ss((t - 54.7) / 0.9); if (w > 0) CK.hold(VB, 'L', () => [CHEEK.clone().addScaledVector(CN, 0.075).addScaledVector(VF, 0.03), w]);   /* his palm on the back of Kirito's hand, on the cheek */ CK.pose(VB, t); veyStone(t); { const cl = (t >= 7.5 && t < 14.3) || (t >= 28.7 && t < 54.0); VB.o.face.material = VS.uR.value < 0.25 ? (cl ? VB.FACE_STONE_CL : VB.FACE_STONE) : (cl ? VB.FACE_SKIN_CL : VB.FACE_SKIN); }
     const armOut = t > 54.4; for (const k of ['uaL', 'faL']) VB.o[k].visible = armOut; CK.handVisible(VB.hands.L, armOut); { const H = VB.hands.L; for (const m of [H.palm, ...H.f.flat(), ...H.th]) if (m) { m.userData.m0 = m.userData.m0 || m.material; m.material = armOut ? (VEYARM_ON ? VEYARM : VEYSKIN) : m.userData.m0; } }   /* his stone hand reads grey over Kirito's black one */
     for (const k of ['uaR', 'faR', 'tgL', 'tgR', 'shL', 'shR', 'ftL', 'ftR', 'soL', 'soR', 'pelvis']) if (VB.o[k]) VB.o[k].visible = false; CK.handVisible(VB.hands.R, false); }
   else { CK.pose(VH, t); }
