@@ -10,6 +10,8 @@ const { P0, PK, CURL } = CK;
 K_BLIND = false; K_BAND = false; CALM = 1;
 DUR = 62.44;
 const DBG = { t: -1 };
+let CLASP_X = 0.07;
+const JOINCAM = (p, d, lens) => { const tl = lHipAt(44.5).add(V3(0, 0, 0.35)).sub(p).setZ(0).normalize(), sd = V3(-tl.y, tl.x, 0); return [p.clone().addScaledVector(tl, -d).addScaledVector(sd, 0.12).add(V3(0, 0, 0.12)), p.clone().addScaledVector(tl, 0.1), lens]; };
 const LIPS = await (await fetch('/scenes/data/c12_lips.json')).json();
 // ================================================================ helpers
 const env = (t, a, b, r = 0.15) => ss((t - a) / r) * (1 - ss((t - b) / r));
@@ -299,12 +301,12 @@ const SHOTS = [
   { id: 's021', a: 32.6, b: 34.52, v: 'cooling', cam: u => [MIDC().addScaledVector(VF, 3.8).add(V3(0, 0, 1.0)), MIDC().add(V3(0, 0, -0.3)), 28] },
   { id: 's022', a: 34.52, b: 36.02, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const h = LC_AT.clone().add(V3(0, 0, 1.38)); return [h.clone().addScaledVector(VF, 0.7).addScaledVector(VL, -0.8).add(V3(0, 0, 0.02)), h.clone().add(V3(0, 0, -0.12)), 36]; } },
   { id: 's023a', a: 36.02, b: 37.22, v: 'cooling', dof: 1, cam: u => { const J = rig('K', 36.5), p = J.wrR.clone().lerp(J.elR, EASE.io(u)); return [p.clone().addScaledVector(VF, 0.78).add(V3(0, 0, 0.12)), p, 34]; } },
-  { id: 's023b', a: 37.22, b: 38.12, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const p = JOIN(37.6); return [p.clone().addScaledVector(VF, 0.62).add(V3(0, 0, 0.2)), p, 40]; } },
+  { id: 's023b', a: 37.22, b: 38.12, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const p = JOIN(37.6); return JOINCAM(p, 0.55, 40); }   /* two black hands read only as a silhouette on her yellow coat */ },
   { id: 's023c', a: 38.12, b: 39.32, v: 'cooling', cam: u => [MIDC().addScaledVector(VF, 2.9).add(V3(0, 0, 0.3)), MIDC(), 32] },
   { id: 's023d', a: 39.32, b: 40.52, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 0.95 - 0.2 * EASE.io(u)).addScaledVector(VL, -0.28).add(V3(0, 0, -0.04)), VHC.clone().addScaledVector(VL, 0.1).add(V3(0, 0, -0.05)), 36] },
   { id: 's023e', a: 40.52, b: 41.42, v: 'cooling', dof: 1, cam: u => { const m = mouthAt(); return [m.clone().addScaledVector(VF, 0.75).addScaledVector(VL, -0.18).add(V3(0, 0, 0.02)), m.clone().add(V3(0, 0, -0.01)), 34]; } },
   { id: 's024', a: 41.42, b: 43.4, v: 'cooling', dof: 1, ring: ['P'], cam: u => [CHEEK.clone().addScaledVector(VF, 0.55).addScaledVector(VL, -0.45).add(V3(0, 0, 0.02)), CHEEK.clone().addScaledVector(VL, 0.08), 30] },
-  { id: 's025', a: 43.4, b: 45.64, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const p = JOIN(44.5); return [p.clone().addScaledVector(VF, 0.45).add(V3(0, 0, -0.2)), p, 36]; } },
+  { id: 's025', a: 43.4, b: 45.64, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const p = JOIN(44.5); return JOINCAM(p, 0.45, 38); } },
   { id: 's026', a: 45.64, b: 48.9, v: 'cooling', ring: ['Y', 'P'], cam: u => [MIDC().addScaledVector(VF, 2.3 - 0.3 * EASE.io(u)).add(V3(0, 0, 0.45)), MIDC().add(V3(0, 0, -0.15)), 30] },   // medium on the chain: grey climbs his right arm, her grip pushes it back
   { id: 's027', a: 48.9, b: 51.13, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const h = LC_AT.clone().add(V3(0, 0, 1.38)); return [h.clone().addScaledVector(VF, 0.7).addScaledVector(VL, -0.85).add(V3(0, 0, -0.02)), h.clone().add(V3(0, 0, -0.1)), 36]; } },
   { id: 's028', a: 51.13, b: 53.0, v: 'dawn', cam: u => [MIDC().addScaledVector(VF, 0.7).add(V3(0, 0, 5.5 + 1.0 * EASE.io(u))), MIDC().add(V3(0, 0, -0.5)), 34] },
@@ -337,7 +339,7 @@ function poseAll(t) {
   const ph = PHASE(t), pL = KC.o.glL.position.clone(), XL = V3(1, 0, 0).applyQuaternion(KC.o.glL.quaternion);
   setVis(LIL, true); CK.pose(LIL, t); if (t >= 20.58 && t < 24.08) setVis(LIL, false);
   if (ph === 'A') { const w = env(t, 16.08, 17.4, 0.12); if (w > 0) CK.fit(LIL, 'L', t, pL.clone().add(V3(0, 0, 0.05)).addScaledVector(XL, 0.01), CK.palmAt(LIL, 'L'), w); }
-  else if (ph === 'C') CK.fit(LIL, 'L', t, pL.clone().add(V3(0, 0, 0.045)).addScaledVector(XL, 0.015), CK.palmAt(LIL, 'L'));
+  else if (ph === 'C') CK.fit(LIL, 'L', t, pL.clone().add(V3(0, 0, -0.035)).addScaledVector(VF, -CLASP_X), CK.palmAt(LIL, 'L'));   /* palm to palm beside his hand: inside it her black hand vanished */
   else CK.fit(LIL, 'R', t, pL.clone().add(V3(0, 0, 0.045)), CK.palmAt(LIL, 'R'));
   // Vey's stone face; at s030 his own (human) hand rises out of the rock and covers Kirito's
   if (ph !== 'D') { const w = ss((t - 54.6) / 1.3); if (w > 0) CK.hold(VB, 'L', () => [KC.o.glR.position.clone().addScaledVector(CN, 0.05).add(V3(0, 0, 0.02)), w]); CK.pose(VB, t); veyStone(t);
