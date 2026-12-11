@@ -13,7 +13,7 @@ const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene,
 //#include sets/forge.js
 //#include sets/town.js
 //#include sets/river.js
-K_BLIND = false; K_BAND = false; CALM = 1;
+K_BLIND = false; K_BAND = false; CALM = 1; SMEAR_MIN = 9;
 //#include lib/kmat.js
 //#include lib/kmarks.js
 const { P0, PK, CURL } = CK;
