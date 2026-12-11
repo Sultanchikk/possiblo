@@ -275,7 +275,7 @@ const SHOTS = [
   { id: 's004', a: 3.9, b: 4.9, v: 'cooling', cam: u => [HAND_CAM[0], HAND_CAM[1], 28] },
   { id: 's005', a: 4.9, b: 7.1, v: 'cooling', cam: u => [V3(-4.5 + u * 0.6, -26, 2.6), V3(-15, 5, 4.5), 22] },
   { id: 's006', a: 7.1, b: 8.4, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 1.5 - 0.35 * EASE.io(u)).add(V3(0, 0, 0.02)), VHC.clone().add(V3(0, 0, 0.03)), 42] },
-  { id: 's007', a: 8.4, b: 12.77, v: 'cooling', cam: u => [V3(-15.5, 17.5, 10.5), lerpV(V3(-2.4, 11.5, 6.8), V3(-8.2, -1.0, 0.6), EASE.io(tr(u, 0.12, 0.92))), 22] },
+  { id: 's007', a: 8.4, b: 12.77, v: 'cooling', cam: u => [V3(-15.5, 17.5, 10.5), lerpV(V3(-2.4, 11.5, 6.8), GJ.wrR.clone().addScaledVector(V3(Math.cos(GYAW), Math.sin(GYAW), 0), 2.5).setZ(0.4), EASE.io(tr(u, 0.12, 0.92))), 22] },
   { id: 's008', a: 12.77, b: 14.39, v: 'cooling', mem: 'reach' },
   { id: 's009', a: 14.39, b: 15.89, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 1.25).addScaledVector(VL, -0.35).add(V3(0, 0, -0.05)), VHC.clone().add(V3(0, 0, -0.03)), 40] },
   { id: 's010', a: 15.89, b: 17.29, v: 'cooling', dof: 1, cam: u => [MEET_A.clone().add(V3(-1.75, 0.45, 0.42)), MEET_A.clone().add(V3(0.35, 0.05, 0.22)), 30] },
@@ -341,11 +341,24 @@ function poseAll(t) {
 }
 // giant details: ember seams, a crack going dark (s003), a finger that tries to move (s004)
 const INS_L = new THREE.PointLight(hex('#ffc890'), 0, 12, 1.4); scene.add(INS_L);
+// his open right hand lying palm-up in the water: real stone fingers (the cast giant's hand is a fist of lumps)
+const SHAND = (() => { const fwd = V3(Math.cos(GYAW), Math.sin(GYAW), 0), side = V3(-fwd.y, fwd.x, 0), P = GJ.wrR.clone().addScaledVector(fwd, 1.8).setZ(-0.35), M2 = GI.mats.CR, out = { fingers: [] };
+  for (const L of GI.lumps) if (/^(fistR|fingR)/.test(L.bn)) L.m.visible = false;
+  out.palm = M(CK.lumpGeo(1.9, 1.6, 0.7, 801, 0.12, 18, 10), M2, 0.003); out.palm.position.copy(P); out.palm.rotation.z = GYAW;
+  [[-1.1, 2.6, 0.15], [-0.38, 3.0, 0.0], [0.36, 2.85, -0.08], [1.05, 2.3, -0.2]].forEach(([o, len, a], i) => { const base = P.clone().addScaledVector(fwd, 1.55).addScaledVector(side, o), dir = fwd.clone().applyAxisAngle(V3(0, 0, 1), a);
+    const segs = [0, 1].map(k => M(geo(...capsuleGeo(len * 0.5, 0.36 - k * 0.04, 0.32 - k * 0.04, 12, 4)), M2, 0.003));
+    out.fingers.push({ base, dir, len, segs }); });
+  const th = M(geo(...capsuleGeo(1.6, 0.42, 0.36, 12, 4)), M2, 0.003); segPlace(th, P.clone().addScaledVector(side, -1.6).addScaledVector(fwd, 0.2), P.clone().addScaledVector(side, -2.6).addScaledVector(fwd, 1.3).add(V3(0, 0, 0.3)));
+  out.set = (lift) => out.fingers.forEach((f, i) => { const up = (i === 1 ? lift : lift * 0.3) * 0.5, curl = 0.25; const d1 = f.dir.clone().add(V3(0, 0, 0.12 + up)).normalize(), m = f.base.clone().addScaledVector(d1, f.len * 0.5);
+    const d2 = f.dir.clone().add(V3(0, 0, curl + up * 1.4)).normalize(); segPlace(f.segs[0], f.base, m); segPlace(f.segs[1], m, m.clone().addScaledVector(d2, f.len * 0.5)); f.tip = m.clone().addScaledVector(d2, f.len * 0.5); });
+  out.set(0); return out; })();
+const RIP = [0, 1].map(() => { const m = new THREE.Mesh(new THREE.RingGeometry(0.85, 1, 40), new THREE.MeshBasicMaterial({ color: hex('#dfe6ff'), transparent: true, depthWrite: false })); m.visible = false; scene.add(m); return m; });
 const FINGERS = GI.lumps.filter(L => /^fingR/.test(L.bn));
 function giantLive(t) {
   const U = GI.mats.CR.userData.U; U.uRim.value.set('#6a78a8'); U.uRimAmt.value = 0.55; U.uSpec.value = 0.18; U.uSpecCol.value.set('#9aaad0');
   U.uEAmt.value = t >= 3.05 && t < 3.9 ? lerp(0.9, 0.03, EASE.in(tr(t, 3.2, 3.55))) : lerp(0.05, 0.015, tr(t, 0, 50)); U.uBase.value.set('#30323c');
-  for (const [i, L] of FINGERS.entries()) { const tw = (env(t, 4.22, 4.42, 0.05) + env(t, 4.6, 4.76, 0.04) * 0.6) * (i === 1 ? 1 : 0.35); L.m.position.copy(L.p0).add(V3(0, 0, tw * 0.28)); }
+  SHAND.set(env(t, 4.22, 4.42, 0.05) + env(t, 4.6, 4.76, 0.04) * 0.6);
+  RIP.forEach((m, i) => { const k = t - (i ? 4.62 : 4.25); m.visible = k > 0 && k < 0.9; if (m.visible) { m.position.copy(SHAND.fingers[1].tip).setZ(0.03); m.scale.setScalar(0.6 + k * 4); m.material.opacity = 0.6 * (1 - k / 0.9); } });
 }
 // moss: a ghost timelapse (s005) crawls from the water up over the hill
 const MOSS = [], MOSSM = new THREE.MeshBasicMaterial({ color: hex('#5a8a3a'), transparent: true, opacity: 0.0, depthWrite: false, side: THREE.DoubleSide });
@@ -440,8 +453,8 @@ buildMoss();
 mouthAt = () => { const J = CK.rigC(VB, 41); return J.hc.clone().add(ap(J.Mh, 0.205 * VB_S, 0, -0.1 * VB_S)); };
 JOIN = () => KC.o.glL.position.clone();
 { const rc = new THREE.Raycaster(), pad = GI.lumps.find(L => L.bn === 'padR').m.position, dir = V3(0.85, -0.3, 0.42).normalize(), from = pad.clone().addScaledVector(dir, 12);
-  rc.set(from, dir.clone().negate()); const hit = rc.intersectObjects(GI.lumps.map(L => L.m), false)[0]; const Hp = hit ? hit.point : pad; CRACK_CAM = [Hp.clone().addScaledVector(dir, 7.0).add(V3(0, 0, 1.0)), Hp];
-  const wr = GJ.wrR, fwd = V3(Math.cos(GYAW), Math.sin(GYAW), 0); HAND_CAM = [wr.clone().add(V3(3.2, -1.2, 5.6)), wr.clone().addScaledVector(fwd, 1.0).add(V3(0, 0, 0.3))]; }
+  rc.set(from, dir.clone().negate()); const hit = rc.intersectObjects(GI.lumps.map(L => L.m), false)[0]; const Hp = hit ? hit.point : pad; CRACK_CAM = [SUM.clone().addScaledVector(VF, 2.4).addScaledVector(VL, -1.2).add(V3(0, 0, 0.3)), SUM.clone().addScaledVector(VF, 0.9).addScaledVector(VL, -0.8).add(V3(0, 0, -0.9))];
+  const wr = GJ.wrR, fwd = V3(Math.cos(GYAW), Math.sin(GYAW), 0); HAND_CAM = [wr.clone().add(V3(-2.0, -6.4, 4.6)), wr.clone().addScaledVector(fwd, 3.0).add(V3(0, 0, 0.1))]; }
 { const o = KC.o; console.log('bareL', o.bareL, 'glL mat', o.glL.material === o.glL.userData.mats.bare, o.glL.userData.mats.bare === o.head.material, 'scale', o.glL.scale.x, 'children', o.glL.children.length); }
 { MAIN = scene.children.slice(); const before = new Set(scene.children); squareBuild(); SQ = scene.children.filter(o => !before.has(o)); for (const o of SQ) o.visible = false;
   const b2 = new Set(scene.children);
