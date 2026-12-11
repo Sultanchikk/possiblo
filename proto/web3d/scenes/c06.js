@@ -39,8 +39,12 @@ const VL = VS.distanceTo(VE);
 const V_ARRIVE = 10.6;                    // he reaches the fountain side
 const TAKE0 = 27.62, TAKE1 = 37.0;        // palm on the rim .. he lets go (3 m tall)
 const RIM = V3(-2.4, -0.76, 0.7);         // the rim point under his palm (before the basin sinks)
-const rimAt = st => V3(RIM.x, RIM.y, RIM.z * Math.max(0.02, fountK(st)));   // the rim sinks with the fountain
-const vScale = t => t < TAKE0 + 0.5 ? 1.08 : 1.08 + 1.22 * EASE.io(clamp((t - TAKE0 - 0.5) / (TAKE1 - TAKE0 - 0.8), 0, 1));
+// The take (rework after critic round 5): Vey steps into the basin and lays his palm on the middle bowl (r 1.2, lip z 1.9); he stays STANDING and grows
+// in three visible steps, so the bowl that was at his face ends at his hip; the water drains, the top bowl crumbles into him; a lamp post beside him for scale.
+const DIRC = VE.clone().setZ(0).normalize(), P_IN = DIRC.clone().multiplyScalar(1.6), BOWL = DIRC.clone().multiplyScalar(1.17).setZ(1.93);
+const rimAt = st => BOWL.clone();
+const SIDE = window.SIDE ?? 1;   // which side of Vey the take cameras sit on (his right hand)
+const vScale = t => 1.08 + 0.407 * (ss((t - 31.0) / 0.3) + ss((t - 32.0) / 0.3) + ss((t - 33.0) / 0.3));   // three visible growth steps
 const KX0 = V3(-9.5, -7.4, 0), KSTOP = V3(-4.75, -2.6, 0);   // Kirito walks in (s017) and stops ~2 m in front of Vey
 const KSTALL = V3(-5.15, -4.3, 0), LSTALL = V3(-5.7, -4.55, 0), HSTALL = V3(-4.37, -5.72, 0);   // the hardware stall (pans and keys) and the siblings beside it
 
@@ -96,12 +100,11 @@ vey.keys = vWalk.concat([
   [11.0, VSTAND], [11.5, VK({ RH: [0.34, -0.2, 1.02], RHc: CURL.open, puR: 1, RHf: 0.2 }), 'io'], [12.9, VK({ RH: [0.35, -0.2, 1.03], RHc: CURL.open, puR: 1, RHf: 0.2 })], [13.4, VSTAND, 'io'], [19.0, VSTAND], [19.55, VK({ hp: 0.25, hyw: -0.5, RH: [0.3, -0.3, 0.86], RHc: CURL.open, RHr: 0.3 }), 'io'], [19.95, VK({ hp: 0.25, hyw: -0.5, RH: [0.32, -0.3, 0.88], RHc: CURL.open })],
   [20.6, VK({ hp: 0.3, hyw: -0.4, RH: [0.28, -0.3, 0.86], RHc: CURL.fist }), 'io'], [21.4, VK({ hp: 0.1, RHc: CURL.fist })], [22.6, VK({ hp: -0.05 })],
   [23.7, VK({ hp: -0.02, hyw: 0.0 })], [27.0, VK({})],
-  [27.4, VK({ RH: [0.58, -0.12, 0.8], hz: 0.76, lean: 0.4, hp: 0.32, RHc: CURL.open, RHr: 0, RHf: FLEX, LF: [0.12, 0.12], RF: [-0.04, -0.12] }), 'io'], [TAKE0, VK({ RH: [0.6, -0.12, 0.76], hz: 0.75, lean: 0.42, hp: 0.34, RHc: CURL.open, RHr: 0, RHf: FLEX, LF: [0.12, 0.12], RF: [-0.04, -0.12] })],
-  // he grows while the basin sinks: he folds down after the sinking rim into a deep crouch, palm flat on what is left of it
-  // (hand z is relative to the hip drop: world z = (RH.z + hz - 0.8) * scale, so the keys follow rimAt(t) / vScale(t))
-  [29.6, VK({ RH: [0.58, -0.12, 0.77], hz: 0.66, lean: 0.55, hp: 0.4, RHc: CURL.open, RHr: 0, RHf: FLEX, LF: [0.18, 0.13], RF: [-0.06, -0.13], LH: [0.2, 0.26, 0.82] }), 'io'],
-  [32.3, VK({ RH: [0.46, -0.11, 0.57], hz: 0.55, lean: 0.72, hp: 0.5, RHc: CURL.open, RHr: 0, RHf: FLEX, LF: [0.24, 0.13], RF: [-0.08, -0.13], LH: [0.22, 0.26, 0.82] }), 'io'],
-  [TAKE1 - 0.2, VK({ RH: [0.3, -0.1, 0.49], hz: 0.4, lean: 0.85, hp: 0.6, RHc: CURL.open, RHr: 0, RHf: FLEX, LF: [0.28, 0.14], RF: [-0.1, -0.14], LH: [0.24, 0.27, 0.82] }), 'io'],
+  [27.38, VK({})], [27.62, VK({ RH: [0.36, -0.12, 1.76], RHc: CURL.open, RHr: 0, RHf: FLEX, lean: 0.2, hp: -0.25 }), 'io'],   // inside the basin (home P_IN): the palm up on the bowl lip
+  [31.0, VK({ RH: [0.36, -0.12, 1.76], RHc: CURL.open, RHr: 0, RHf: FLEX, lean: 0.2, hp: -0.25 })], [31.3, VK({ RH: [0.27, -0.12, 1.31], RHc: CURL.open, RHr: 0, RHf: FLEX, lean: 0.1, hp: -0.05 }), 'out'],
+  [32.0, VK({ RH: [0.27, -0.12, 1.31], RHc: CURL.open, RHr: 0, RHf: FLEX, lean: 0.1, hp: -0.05 })], [32.3, VK({ RH: [0.21, -0.12, 1.03], RHc: CURL.open, RHr: 0, RHf: FLEX, lean: 0.08, hp: 0.1 }), 'out'],
+  [33.0, VK({ RH: [0.21, -0.12, 1.03], RHc: CURL.open, RHr: 0, RHf: FLEX, lean: 0.08, hp: 0.1 })], [33.3, VK({ RH: [0.17, -0.12, 0.85], RHc: CURL.open, RHr: 0, RHf: FLEX, lean: 0.06, hp: 0.2 }), 'out'],
+  [TAKE1 - 0.2, VK({ RH: [0.17, -0.12, 0.85], RHc: CURL.open, RHr: 0, RHf: FLEX, lean: 0.06, hp: 0.2 })],
   [TAKE1 + 0.6, VK({ hp: -0.1, LF: [0.1, 0.11], RH: [0.1, -0.24, 0.8] }), 'io'],
   [37.9, VK({ hp: 0.2, yaw: -1.4, LF: [0.12, 0.02], RF: [-0.02, -0.06] }), 'io'], [38.5, VK({ hp: 0.42, yaw: -2.68, LF: [0.05, -0.1], RF: [-0.05, 0.1] }), 'io'], [40.3, VK({ hp: 0.5, yaw: -2.68, hr: 0.18, LF: [0.05, -0.1], RF: [-0.05, 0.1] }), 'io'], [45.9, VK({ hp: 0.5, yaw: -2.68, hr: 0.18, LF: [0.05, -0.1], RF: [-0.05, 0.1] })], [46.5, VK({ hp: 0.55, yaw: -2.68, LF: [0.05, -0.1], RF: [-0.05, 0.1], LH: [0.44, 0.27, 0.96], LHc: CURL.relax }), 'io'], [48.4, VK({ hp: 0.55, yaw: -2.68, LF: [0.05, -0.1], RF: [-0.05, 0.1], LH: [0.45, 0.27, 0.97], LHc: CURL.relax })], [49.4, VK({ hp: 0.45, yaw: -2.68, LF: [0.05, -0.1], RF: [-0.05, 0.1] })],
   // forge door: crouching outside, pointing in past Bram at the hammer (home moves to the lane, see vHome)
@@ -109,7 +112,8 @@ vey.keys = vWalk.concat([
   [54.05, P0({ lean: 0.08 })]]);
 // the walk up the road (s026) is its own short walk
 { const wk = CK.walkKeys(54.05, 0, 4, { L: 0.8, T: 0.42, base: P0({ lean: 0.08 }), arm: 0.5 }); vey.keys = vey.keys.concat(wk.slice(1)); }
-vey.home = t => t < 10.95 ? [VS.clone(), VYAW] : t < 49.43 ? [VE.clone(), VYAW] : t < 54.04 ? [V3(5.5, 0.35, 0), 2.37] : [V3(0.4, 21.5, townZ(21.5)), Math.PI / 2];
+vey.fo = { L: () => [V3(), 0], R: () => [V3(), 0] };   // feet grow with him in the take (not a slide); QA skips feet with a foot override
+vey.home = t => t < 10.95 ? [VS.clone(), VYAW] : t < 27.385 ? [VE.clone(), VYAW] : t < 49.43 ? [P_IN.clone(), VYAW] : t < 54.04 ? [V3(5.5, 0.35, 0), 2.37] : [V3(0.4, 21.5, townZ(21.5)), Math.PI / 2];
 vey.face = [[[0, 'normal, level, dash'], [3.7, 'wide, sad, dash'], [5.6, 'normal, level, dash'], [10.7, 'normal, sad, dash'], [19.5, 'normal, raised, dash'], [20.2, 'normal, sad, dash'], [22.6, 'rage, frown, zigzag'],
   [27.3, 'rage, frown, zigzag'], [TAKE1, 'rage, frown, dash'], [38.9, 'normal, raised, dash'], [41.0, 'normal, level, dash'], [48.55, 'normal, sad, dash'], [49.45, 'normal, level, dash'], [53.2, 'normal, frown, dash'], [54.04, 'normal, level, dash']],
   [2.0, 5.1, 8.5, 12.0, 17.5, 21.9, 25.9, 30.4, 39.6, 44.0, 48.8, 51.1, 53.6], [[3.9, 0.5, 0.1], [4.6, 0.0, 0.0], [19.5, 0.3, -0.6], [22.6, 0.0, 0.0], [38.9, 0.0, -0.6], [48.6, 0.6, -0.4], [48.95, 0.0, -0.1], [49.6, 0.4, 0.2]]];
@@ -185,6 +189,10 @@ const PARTS = {};
     PARTS.apple = M(new THREE.SphereGeometry(0.06, 12, 10), toon('#d83a2a', '#5a1008', { rim: '#ffffff', rimAmt: 0.6 }), 0.003);
     PARTS.umb = CK.umbrella(4); });
   SETS.square.push(...sq, PARTS.umb);
+  // a street lamp beside the basin: the height reference while he grows (4 m to the lantern)
+  { const sd = V3(-DIRC.y, DIRC.x, 0), at = DIRC.clone().multiplyScalar(2.9).addScaledVector(sd, 1.9), iron = toon('#2a2c32', '#0a0a0c', { rim: '#d8dcff', rimAmt: 0.8 });
+    const lamp = grabNew(() => { cyl(0.06, 3.9, iron, [at.x, at.y, 1.95], 0.006, 10); cyl(0.14, 0.25, iron, [at.x, at.y, 0.12], 0.006, 12); const lt = box(0.28, 0.28, 0.36, toon('#ffe6a8', '#8a6a30', { rim: '#ffffff' }), [at.x, at.y, 4.05], 0.006); box(0.36, 0.36, 0.05, iron, [at.x, at.y, 4.26], 0.004); });
+    SETS.square.push(...lamp); PARTS.lampAt = at; }
   // the ghost hand (rule card, s015) and Lilia's warm ghost hand (s022): translucent hands posed in a hand frame
   const gm = toon('#e8eef8', '#8a96a8', { rim: '#ffffff', rimAmt: 1 }); gm.transparent = true; gm.opacity = 0.55; gm.depthWrite = false;
   PARTS.ghost = CK.makeHand([], gm, null, 0.0); PARTS.ghostM = gm;
@@ -244,18 +252,18 @@ S(22.55, 23.73, 'c06_s012', 'square', { cam: (t, u) => { const J = vAt(t), f = a
 // s013 level close, slightly low: "Nobody touches me. So I touch everything."; grit falls from his lips on hard consonants
 S(23.73, 27.39, 'c06_s013', 'square', { cam: (t, u) => { const J = vAt(t), f = ap(J.Mh, 1, 0, 0), sd = ap(J.Mh, 0, 1, 0); look(J.hc.clone().addScaledVector(f, 1.15).addScaledVector(sd, 0.25).add(V3(0, 0, -0.22)), J.hc.clone(), 34); }, dof: 5, fg: () => C_ALL(vey).concat([PARTS.crack]) });
 // s014a TOUCH COUNT (Vey's, cold grey, 0.5 s): palm on the rim, 1-2-3, and the ring does not stop
-S(27.39, 27.95, 'c06_s014a', 'square', { cam: (t, u) => look(RIM.clone().add(V3(0.6, -0.4, 0.45)), RIM.clone().add(V3(0, 0, 0.03)), 34), dof: 6, fg: () => C_ALL(vey),
-  ov: (t) => FX.touchCount(t, { t0: 27.4, at: RIM.clone().add(V3(0, 0, 0.04)), r: 170, color: 'grey', pace: 'snap', mode: 'spin', tint: '#d8d4cc' }) });
+S(27.39, 27.95, 'c06_s014a', 'square', { cam: (t, u) => { const sd = V3(-DIRC.y, DIRC.x, 0); look(BOWL.clone().addScaledVector(sd, SIDE * 0.65).addScaledVector(DIRC, 0.15).add(V3(0, 0, 0.3)), BOWL.clone().add(V3(0, 0, 0.03)), 34); }, dof: 6, fg: () => C_ALL(vey),
+  ov: (t) => FX.touchCount(t, { t0: 27.4, at: BOWL.clone().add(V3(0, 0, 0.05)), r: 170, color: 'grey', pace: 'snap', mode: 'spin', tint: '#d8d4cc' }) });
 // s014 very low at the basin: the carved stone flows up his arm; he grows; the camera tilts up to keep the head
-S(27.95, 29.49, 'c06_s014', 'square', { cam: (t, u) => { const J = vAt(storyT(t)); look(V3(-1.2, -2.9, 0.22), J.hc.clone().lerp(J.hip, 0.35 - 0.3 * u), 22); }, dof: 0 });
+S(27.95, 29.49, 'c06_s014', 'square', { cam: (t, u) => { const J = vAt(storyT(t)); const sd = V3(-DIRC.y, DIRC.x, 0); look(P_IN.clone().addScaledVector(sd, SIDE * 2.6).addScaledVector(DIRC, 1.2).add(V3(0, 0, 0.35)), J.hc.clone().lerp(BOWL, 0.4), 30); }, dof: 0 });
 // s015 the world freezes mid-take: the ring wound back shows the rule on the real palm: 1-2-3, a pale ghost of the hand lifts away and turns to stone in the air
-S(29.49, 30.7, 'c06_s015', 'square', { cam: (t, u) => look(RIM.clone().add(V3(0.3, 0.62, 0.36)), RIM.clone().add(V3(-0.04, 0, 0.1)), 36), dof: 5, fg: () => C_ALL(vey).concat(PARTS.ghost ? [PARTS.ghost.palm, ...PARTS.ghost.f.flat(), ...PARTS.ghost.th] : []),
-  ov: (t) => { FX.touchCount(t, { t0: 29.5, at: RIM.clone().add(V3(0, 0, 0.04)), r: 170, color: 'grey', ticks: [0.12, 0.34, 0.56], tint: '#d8d4cc', fadeAt: 1.1 }); freezeEdge(t); } });
+S(29.49, 30.7, 'c06_s015', 'square', { cam: (t, u) => { const sd = V3(-DIRC.y, DIRC.x, 0); look(BOWL.clone().addScaledVector(sd, SIDE * 0.55).addScaledVector(DIRC, -0.25).add(V3(0, 0, 0.35)), BOWL.clone().add(V3(0, 0, 0.06)), 36); }, dof: 5, fg: () => C_ALL(vey).concat(PARTS.ghost ? [PARTS.ghost.palm, ...PARTS.ghost.f.flat(), ...PARTS.ghost.th] : []),
+  ov: (t) => { FX.touchCount(t, { t0: 29.5, at: BOWL.clone().add(V3(0, 0, 0.05)), r: 170, color: 'grey', ticks: [0.12, 0.34, 0.56], tint: '#d8d4cc', fadeAt: 1.1 }); freezeEdge(t); } });
 // s016 unfreeze: the palm stays down; the ring spins past three, faster; the fountain sinks like sand in an hourglass; push in on the arm
-S(30.7, 33.4, 'c06_s016', 'square', { cam: (t, u) => { const J = vAt(storyT(t)), e = EASE.io(u), r = rimAt(storyT(t)), sd = V3(-VDIR.y, VDIR.x, 0), m = J.shR.clone().lerp(r, 0.5); look(m.clone().addScaledVector(sd, -2.9).addScaledVector(VDIR, 0.3).add(V3(0, 0, 0.2)), m, 32); }, dof: 2, fg: () => C_ALL(vey),
+S(30.7, 33.4, 'c06_s016', 'square', { cam: (t, u) => { const J = vAt(storyT(t)), e = EASE.io(u), r = rimAt(storyT(t)), sd = V3(-VDIR.y, VDIR.x, 0), m = J.shR.clone().lerp(r, 0.5); look(m.clone().addScaledVector(sd, SIDE * 2.9).addScaledVector(VDIR, 0.3).add(V3(0, 0, 0.2)), m, 32); }, dof: 2, fg: () => C_ALL(vey),
   ov: (t) => FX.touchCount(t, { t0: 30.7 - 0.42, at: rimAt(t).add(V3(0, 0, 0.04)), r: 150, color: 'grey', pace: 'snap', mode: 'spin', tint: '#d8d4cc', fadeAt: 3.0 }) });
 // s017 crane up from the stump to a high wide: 3 m tall, the square empty, an apple rolls into a puddle; far on the edge a small purple figure walks in; odometer 3 m
-S(33.4, 38.9, 'c06_s017', 'square', { cam: (t, u) => { const e = EASE.io(clamp(u * 1.4, 0, 1)); look(V3(lerp(-0.6, 4.5, e), lerp(-1.6, -9.5, e), lerp(0.5, 9.5, e)), V3(lerp(-1.5, -3.6, e), lerp(-0.8, -2.2, e), lerp(1.2, 1.4, e)), lerp(26, 20, e)); },
+S(33.4, 38.9, 'c06_s017', 'square', { cam: (t, u) => { const e = EASE.io(clamp(u * 1.4, 0, 1)); look(V3(lerp(0.9, 4.5, e), lerp(-3.4, -9.5, e), lerp(0.6, 9.5, e)), V3(lerp(-1.4, -2.6, e), lerp(-0.4, -1.6, e), lerp(2.6, 1.8, e)), lerp(30, 20, e));   /* from low at the basin rim (his full height) up to the high wide */ },
   ov: (t) => FX.odometer(t, { t0: 37.3, value: 3, suffix: ' m', at: [W * 0.66, H * 0.2], anchor: vAt(storyT(t)).hc.clone().add(V3(0, 0, 0.35)), size: 100, dur: 0.8, hold: 0.7 }) });
 // s018 over Vey's shoulder, high, down on Kirito (tiny against the 3 m frame); the push finds the brass freckle and the glass nail
 S(38.9, 40.3, 'c06_s018', 'square', { cam: (t, u) => { const J = vAt(storyT(t)), back = ap(J.Y, -1, 0, 0), sd = ap(J.Y, 0, 1, 0), KJ = rig('K', t), e = EASE.io(u); const tg = KJ.hip.clone().add(V3(0, 0, 0.4)).lerp(KJ.wrL, e * 0.8);
@@ -265,7 +273,7 @@ S(40.3, 41.8, 'c06_s019', 'square', { cam: (t, u) => { const KJ = rig('K', t), J
 // s020 high, Vey's eye line: Kirito looks straight up into the lens: "I have a sister." Far behind, out of focus, Lilia in the shadow of a stall
 S(41.8, 43.3, 'c06_s020', 'square', { cam: (t, u) => { const KJ = rig('K', t), J = vAt(storyT(t)); look(J.hc.clone().lerp(KJ.hc, 0.35).add(V3(0, 0, -0.2)), KJ.hc.clone(), 32); }, dof: 5, fg: () => K_ALL() });
 // s021 profile two-shot at ground level, the puddle reflecting both; the scale gap reads at once
-S(43.3, 46.4, 'c06_s021', 'square', { cam: (t, u) => { const m = VE.clone().lerp(KSTOP, 0.5), d = VE.clone().sub(KSTOP).normalize(), pr = V3(-d.y, d.x, 0); look(m.clone().addScaledVector(pr, -6.2).add(V3(0, 0, 0.3)), m.clone().add(V3(0, 0, 1.25)), 22); } });
+S(43.3, 46.4, 'c06_s021', 'square', { cam: (t, u) => { const m = P_IN.clone().lerp(KSTOP, 0.5), d = P_IN.clone().sub(KSTOP).normalize(), pr = V3(-d.y, d.x, 0); look(m.clone().addScaledVector(pr, -6.2).add(V3(0, 0, 0.3)), m.clone().add(V3(0, 0, 1.25)), 22); } });
 // s022 the two hands in one frame: Kirito's gloved right hand foreground left, Vey's stone hand behind right; a warm ghost of Lilia's small hand fades onto Kirito's
 S(46.4, 48.53, 'c06_s022', 'square', { cam: (t, u) => { const kh = KC.o.glR.position.clone(), vh = vey.hands.L.frame.Wr.clone(), e = EASE.io(u), d = vh.clone().sub(kh).setZ(0).normalize(), pr = V3(-d.y, d.x, 0); look(kh.clone().addScaledVector(d, -1.05 + 0.15 * e).addScaledVector(pr, -0.62).add(V3(0, 0, 0.12)), kh.clone().lerp(vh, 0.38).add(V3(0, 0, -0.06)), 40); }, dof: 3, fg: () => K_ALL().concat(C_ALL(vey)),
   ov: (t) => lilGhostRing(t) });
@@ -340,7 +348,7 @@ function frameC06(tIn) {
   // cast: pose who is in this set, hide the rest
   for (const [n, ch] of Object.entries(CASTS)) { const on = here.includes(n) && !((n === 'kid' || n === 'kmom') && (t < 18.6 || t > 20.75)); if (!on) { showC(ch, false); continue; } }
   if (here.includes('vey')) { withLips(vey, VLINE, t); vey.ht = null;
-    if (st >= TAKE0 - 0.05 && st < TAKE1) CK.hold(vey, 'R', (tt) => [rimAt(tt).add(V3(-0.06, -0.02, 0.07 * vScale(tt))), ss((tt - TAKE0 + 0.05) / 0.12) * (1 - ss((tt - TAKE1 + 0.1) / 0.2))]);
+    if (st >= TAKE0 - 0.05 && st < TAKE1) CK.hold(vey, 'R', (tt) => [rimAt(tt).addScaledVector(DIRC, 0.05).add(V3(0, 0, 0.05 * vScale(tt))), ss((tt - TAKE0 + 0.05) / 0.12) * (1 - ss((tt - TAKE1 + 0.1) / 0.2))]);
     CK.pose(vey, st); vey.face = vey._face0; showC(vey, true); }
   if (here.includes('lil')) { CK.pose(lil, t); showC(lil, true); const h = lil.hands.L.frame; book.visible = true; book.position.copy(h.Wr).addScaledVector(h.d, 0.08).addScaledVector(h.n, 0.03); book.quaternion.setFromRotationMatrix(mul(CK.rigC(lil, t).Y, Ry(Math.PI / 2 - 0.4))); } else book.visible = false;
   for (const n of ['vey13', 'vmom', 'bram', 'kid', 'kmom', 'kid2']) if (here.includes(n) && !((n === 'kid' || n === 'kmom') && (t < 18.6 || t > 20.75))) { const ch = CASTS[n]; CK.pose(ch, n === 'bram' ? t : t); showC(ch, true); }
@@ -367,7 +375,8 @@ function fountK(st) { return st < TAKE0 + 0.6 ? 1 : 1 - 0.92 * EASE.io(clamp((st
 const fountK_unused = st => st < TAKE0 + 0.6 ? 1 : 1 - 0.92 * EASE.io(clamp((st - TAKE0 - 0.6) / (TAKE1 - TAKE0 - 1.2), 0, 1));
 function squareState(t, st) {
   const k = fountK(st);
-  { const G2 = SQUARE_FOUNTAIN.group, xy = 1; G2.scale.set(xy, xy, Math.max(0.02, k)); G2.visible = k > 0.03; }
+  { const G2 = SQUARE_FOUNTAIN.group; G2.scale.set(1, 1, 1); G2.visible = true;   // the basin and the middle bowl stay (his palm is on it); the water drains, the top bowl crumbles
+    for (const m of G2.children) { if (m.geometry && m.geometry.type === 'CircleGeometry') m.position.z = 0.05 + 0.45 * k; else if (m.position.z > 2.0) { m.scale.setScalar(Math.max(0.01, k)); m.visible = k > 0.05; } } }
   PARTS.pipe.visible = k < 0.6;
   { const P2 = PARTS.plume.geometry.attributes.position, on = k < 0.6; PARTS.plume.visible = on;
     if (on) PARTS.plumeSeeds.forEach(([a, b, c2], i) => { const life = (st * 0.8 + a) % 1, v = 3.2 + b * 1.2, ang = c2 * 6.283, rr = 0.25 * life * (0.5 + b); P2.setXYZ(i, Math.cos(ang) * rr, Math.sin(ang) * rr, Math.max(0.05, 0.3 + v * life - 4.9 * life * life)); }); P2.needsUpdate = true; }
