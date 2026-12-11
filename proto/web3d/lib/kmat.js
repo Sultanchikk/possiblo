@@ -10,7 +10,7 @@ const KMAT = {
   steel:    { b: '#aeb8c6', m: '#7a8494', s: '#4c5462', sp: '#ffffff', k: 0.06, pat: 1, e: 0.45 },
   brass:    { b: '#e0a63c', m: '#a56e1e', s: '#55320c', sp: '#fff3c4', k: 0.12, pat: 0, e: 0.55 },
   glass:    { b: '#a8e2ee', m: '#6cb2c6', s: '#2c6278', sp: '#ffffff', k: 0.16, pat: 2, e: 0.3 },
-  diamond:  { b: '#e4f4ff', m: '#9cbcdc', s: '#50709c', sp: '#ffffff', k: 0.12, pat: 3, e: 0.25 },
+  diamond:  { b: '#b8e2ff', m: '#78acdc', s: '#3e6496', sp: '#ffffff', k: 0.12, pat: 3, e: 0.25 },
   tungsten: { b: '#8a8c94', m: '#72747c', s: '#5e6068', sp: '#d8dbe4', k: 0.03, pat: 4, e: 0.08 },
   meteor:   { b: '#33363c', m: '#1e2024', s: '#0b0c0e', sp: '#dfe6f0', k: 0.07, pat: 5, e: 0.25 },   // black iron, the silver comes from the crosshatch (bible)
   rubber:   { b: '#e0503e', m: '#ac2e24', s: '#5e1410', sp: '#ffd0c4', k: 0.28, pat: 6, e: 0.0 },
@@ -39,7 +39,7 @@ vec2 kpat(int P, vec3 w, vec3 n){
   if (P == 1) return vec2(0.9 + 0.16 * h31(vec3(floor(w.z * 520.0 + vn(w * 3.0) * 4.0), 1.0, 2.0)), 0.0);      // steel: brushed lines
   if (P == 2) { float s = step(0.955, fract((w.x * 0.7 + w.z + w.y * 0.3) * 7.0)); return vec2(1.0, s * 0.8); } // glass: refraction streaks
   if (P == 3) { vec3 v = vor(w * 16.0); float e = smoothstep(0.0, 0.06, v.y - v.x);                             // diamond: calm large facets + rare sparkle (dense contrasty facets read as a disco ball)
-    return vec2(0.9 + 0.2 * v.z, step(0.97, v.z) + (1.0 - e) * 0.18); }
+    return vec2(0.86 + 0.26 * v.z, step(0.96, v.z) + (1.0 - e) * 0.26); }
   if (P == 4) return vec2(0.86 + 0.18 * vn(w * 70.0), 0.0);                                                      // tungsten: dull, grainy
   if (P == 5) { float a = step(0.88, sin(dot(w, vec3(0.8, 0.5, 0.33)) * 160.0)), b = step(0.88, sin(dot(w, vec3(-0.4, 0.8, 0.45)) * 160.0)),
     c = step(0.9, sin(dot(w, vec3(0.2, -0.6, 0.78)) * 150.0)); return vec2(0.86 + 0.3 * max(a, max(b, c)), 0.0); } // meteorite iron: crosshatch
