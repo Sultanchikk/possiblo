@@ -412,7 +412,7 @@ shot(3.55, 4.43, 'forge:ext_dusk', (k, d) => {
 // ---- s003 (4.43-6.53) at anvil height: Bram hammers the glowing bar without looking up; each 2-frame strike throws sparks and a 1-frame flash
 const BL3 = [0.35, 0.95, 1.55];
 shot(4.43, 6.53, 'forge:fire', (k, d) => {
-  B(k, BANV, blowsKeys(BL3), [[[0, 'normal, level, grim']], [0.7, 1.8], [[0, 0.2, -0.7]]], { tongs: true }); FORGE_LIVE.bar.visible = false;
+  B(k, BANV, blowsKeys(BL3), [[[0, 'normal, level, grim']], [0.7, 1.8], [[0, 0.2, -0.7]]], { tongs: true }); FORGE_LIVE.bar.visible = true;   /* the glowing bar on the anvil, under the blows */
   look(V3(0.95, 3.62, 0.9), V3(-0.15, 4.35, 1.12), 26);
   over(() => BL3.forEach(b => sparkFan(k, HIT, b)));
 });
