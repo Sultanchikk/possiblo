@@ -214,7 +214,7 @@ shot(14.6, 16.77, 's009', (k, t) => { poseKid(t); const hc = KC.o.head.position.
 MOM.keys = CK.walkKeys(17.6, 0, 6, { L: 0.55, T: 0.5, sw: 0.1, base: P0({ hyw: 0.3 }) }).concat([[22.6, P0()]]);
 MOM.face = [[[0, 'normal, level, smile'], [18.3, 'normal, raised, shout', 0.1], [18.7, 'normal, raised, o', 0.1], [19.1, 'normal, raised, shout', 0.1], [19.5, 'normal, level, smile', 0.1],
   [23.2, 'wide, raised, shout', 0.05], [24.6, 'wide, sad, o', 0.3], [44.6, 'wide, raised, o', 0.2], [51.4, 'normal, sad, frown', 0.3], [60, 'normal, sad, frown']], [21.5, 25.6, 47.7, 53.1], [[23.15, -0.6, 0], [44.5, -0.4, -0.2]]];
-shot(16.77, 20.5, 's010a', (k, t) => { poseKid(t); MOM.home = [V3(3.2, 2.2, 0), Math.PI]; MOM._c.clear(); CK.pose(MOM, t);
+shot(16.77, 20.5, 's010a', (k, t) => { poseKid(t); MOM.home = [V3(1.25 + 0.5 * clamp((k - 0.9) / 1.3, 0, 1), 2.6 - 0.9 * clamp((k - 0.9) / 1.3, 0, 1), 0), -Math.PI / 2 - 0.3]; MOM.keys = [[0, P0({ RH: [0.22, -0.04, 1.4], RHc: CURL.cup, RHr: 1.2, LH: [0.15, 0.2, 0.95], LHc: CURL.hold, hyw: 0.6, hp: -0.05 })]]; MOM._c.clear(); CK.pose(MOM, t);
   const u = clamp(k / 3.73, 0, 1), tg = u < 0.33 ? V3(2.4, 3.06, 1.0).lerp(V3(1.4, 2.15, 1.3), ss(u / 0.33)) : u < 0.66 ? V3(1.4, 2.15, 1.3).lerp(V3(0.5, 5.9, 0.9), ss((u - 0.33) / 0.33)) : V3(0.5, 5.9, 0.9).lerp(KC.o.head.position, ss((u - 0.66) / 0.34));
   homeFrame(t, ['K', 'mom'], V3(0.2, 1.4, 0.95), tg, 32); HOMES.grade(12); });
 // ---- s011 (20.5-23.28) insert: brass fingers locked on the handle; one finger tries to twitch, a hairline shimmer, nothing moves
@@ -227,7 +227,7 @@ shot(23.28, 23.78, 's012a', (k, t) => { home3(); show('home', 'cup'); HOMES.live
   C.body.visible = u < 0.36; C.body.position.set(0, 0, 0); C.G.position.set(P0c.x, P0c.y, lerp(0.75, 0.05, fall * fall)); C.G.rotation.set(fall * 2.2, fall * 0.8, 0);
   C.shards.forEach((s2, i) => { const r = rng(60 + i), a = r() * 6.28, sp = 0.2 + r() * 0.5, kk = Math.max(0, u - 0.35) * 0.5; s2.visible = u >= 0.35; s2.position.set(Math.cos(a) * sp * kk, Math.sin(a) * sp * kk, 0.01 + Math.max(0, (0.9 * r() * kk - 4.9 * kk * kk))); s2.rotation.set(kk * 9 * r(), kk * 7, 0); });
   if (u >= 0.35) C.G.rotation.set(0, 0, 0), C.G.position.z = 0.0;
-  look(V3(1.75, 1.85, 0.16), V3(1.45, 2.3, 0.08), 40); out3d(); HOMES.overlay(t); HOMES.grade(14); });
+  look(V3(1.95, 1.6, 0.42), V3(1.45, 2.3, 0.3), 30); out3d(); HOMES.overlay(t); HOMES.grade(14); });
 // ---- s012b (23.78-24.68) handheld: mother in the kitchen doorway, hands to her mouth; father heaves at the statue, it does not budge; his slippers slide
 const HEAVE = P0({ hz: 0.6, lean: 0.45, hp: -0.1, LH: [0.42, 0.12, 0.75], RH: [0.42, -0.12, 0.75], LHc: CURL.grip, RHc: CURL.grip, LF: [-0.15, 0.16], RF: [-0.32, -0.14] });
 DAD.keys = [[0, P0()], [23.7, HEAVE], [24.0, PK(HEAVE, { lean: 0.2, hz: 0.66, hx: -0.06, LF: [-0.2, 0.16], RF: [-0.38, -0.14] }), 'io'], [24.3, HEAVE, 'io'], [24.6, PK(HEAVE, { lean: 0.15, hz: 0.68, hx: -0.08, LF: [-0.24, 0.16], RF: [-0.42, -0.14] }), 'io'],
@@ -236,7 +236,7 @@ DAD.keys = [[0, P0()], [23.7, HEAVE], [24.0, PK(HEAVE, { lean: 0.2, hz: 0.66, hx
 DAD.face = [[[0, 'normal, frown, grim'], [23.8, 'rage, frown, zigzag', 0.1], [25, 'normal, sad, o', 0.3], [44.5, 'wide, raised, o', 0.2], [51.9, 'normal, raised, o', 0.1], [52.5, 'normal, sad, frown', 0.15], [68.5, 'normal, level, smile', 0.3]], [26, 47.1, 53.4, 69.6], [[23.8, 0, 0.6]]];
 shot(23.78, 24.68, 's012b', (k, t) => { poseKid(t); DAD.home = [V3(0.15, 0.95, 0), -Math.PI / 2]; DAD._c.clear(); CK.pose(DAD, t);
   MOM.home = [V3(0.95, 2.15, 0), Math.PI]; MOM.keys = [[0, P0({ LH: [0.18, 0.06, 1.42], RH: [0.18, -0.06, 1.42], hp: 0.1 })]]; MOM._c.clear(); CK.pose(MOM, t);
-  const sh = V3(Math.sin(t * 23) * 0.015, 0, Math.cos(t * 19) * 0.012); homeFrame(t, ['K', 'dad', 'mom'], V3(-0.55, 2.6, 1.3).add(sh), V3(0.3, 1.0, 0.8), 26, () => {}); HOMES.grade(15); });
+  const sh = V3(Math.sin(t * 23) * 0.015, 0, Math.cos(t * 19) * 0.012); homeFrame(t, ['K', 'dad', 'mom'], V3(0.66, 0.12, 1.75).add(sh), V3(-0.05, 1.0, 0.85), 20, () => {}); HOMES.grade(15); });
 // ---- s013 (24.68-26.6) comedy line-up: pan along the hall, three visitors queue at the door, each with a tool
 DOC.face = [[[0, 'normal, level, dash'], [26.7, 'normal, raised, o', 0.2], [28.6, 'wide, raised, o', 0.05]], [25.5, 29.6], [[26.6, 0, -0.6]]];
 PLU.face = [[[0, 'normal, raised, dash'], [31.2, 'wide, raised, o', 0.2]], [26.3, 32.4], [[30.2, 0.4, -0.1]]];
