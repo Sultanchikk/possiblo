@@ -168,7 +168,10 @@ function kitiro(t, on, home, keys) { chdVisK(KC, on); if (!on) { showMarks(KC, f
 function hideAll() { chdVis(VY, false); chdVis(BR, false); chdVis(LI, false); for (const f of FOLK) chdVis(f, false); chdVisK(KC, false); showMarks(KC, false);
   DENT.children[0].material.depthTest = true;   // the close inserts switch it off (the curved forearm pokes through the flat decal)
   SKY.visible = SNAP.visible = PIECE.visible = SLAB.visible = DENT.visible = false; for (const p of PLANKS) p.visible = false; for (const h of Object.values(OLD_BRAM_HANDS)) CK.handVisible(h, false); for (const sn of ['L', 'R']) OLD_ARMS[sn].visible = OLD_CUFFS[sn].visible = false; gloveHide(GLV.L); gloveHide(GLV.R); }
-function forgeOut(t, seed, o = {}) { FORGE.fireK = FORGE_VAR === FORGE_VARIANTS.embers ? 2.6 : 1; DAWNFILL.visible = FORGE_VAR === FORGE_VARIANTS.dawn; forgeLive(t); FORGE_LIVE.front.visible = cam.position.y > FORGE_Y0 + 0.05 || !!o.front; FORGE_LIVE.bar.visible = false; FORGE_LIVE.hammer.visible = !o.nailEmpty;
+const COB_U = () => FORGE_LIVE.cobM && FORGE_LIVE.cobM.userData.U, COB0 = {};
+function cobDawn(on) { const U = COB_U(); if (!U) return; if (!COB0.s) { COB0.s = U.uShade.value.clone(); COB0.m = U.uMid.value.clone(); }   /* the lane outside the door: pale wet stone at dawn, not the night-black shadow tone */
+  U.uShade.value.copy(on ? hex('#7a7c86') : COB0.s); U.uMid.value.copy(on ? hex('#9c9ea8') : COB0.m); }
+function forgeOut(t, seed, o = {}) { FORGE.fireK = FORGE_VAR === FORGE_VARIANTS.embers ? 2.6 : 1; DAWNFILL.visible = FORGE_VAR === FORGE_VARIANTS.dawn; cobDawn(DAWNFILL.visible); forgeLive(t); FORGE_LIVE.front.visible = cam.position.y > FORGE_Y0 + 0.05 || !!o.front; FORGE_LIVE.bar.visible = false; FORGE_LIVE.hammer.visible = !o.nailEmpty;
   chdOut(); if (o.rain) chdRain(t, o.rain, seed, 0.22); forgeGrade(seed); }
 function townOut(t, seed) { townLive(t); chdOut(); townRain2d(seed); townGrade(seed); }
 function stamp(text) { g.save(); g.font = `700 40px ${FX.FONT.mono}`; g.fillStyle = 'rgba(255,255,255,.85)'; g.textAlign = 'right'; g.fillText(text, W - 60, H - 60); g.restore(); }
