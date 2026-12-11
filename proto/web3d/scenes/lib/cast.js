@@ -205,7 +205,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     if (b === 'frown') Object.assign(G2, { by: 0.092, bin: -0.032, bout: 0.014, arch: -0.004, tilt: e === 'normal' ? 0.35 : G2.tilt });
     else if (b === 'raised') Object.assign(G2, { by: 0.128, bin: 0.01, bout: 0.004, arch: 0.016, lid: e === 'normal' ? 0.05 : G2.lid });
     else if (b === 'sad') Object.assign(G2, { by: 0.104, bin: 0.024, bout: -0.012, arch: 0.004, tilt: e === 'normal' ? -0.55 : G2.tilt, lid: e === 'normal' ? 0.36 : G2.lid });
-    G2.mouth = { dash: 'line', none: 'line', smile: 'smile', o: 'o', shout: 'shout', grim: 'grim', zigzag: 'zigzag', tears: 'sad', smirk: 'smirk', frown: 'sad', sad: 'sad', teeth: 'zigzag', snarl: 'zigzag' }[m] || 'line';
+    G2.mouth = { dash: 'flat', none: 'flat', smile: 'smile', o: 'o', shout: 'shout', grim: 'grim', zigzag: 'zigzag', tears: 'sad', smirk: 'smirk', frown: 'sad', sad: 'sad', teeth: 'zigzag', snarl: 'zigzag', line: 'line' }[m] || 'flat';   // neutral = 'flat' (the core 'line' curves up and reads smug)
     G2.tears = m === 'tears' ? 1 : 0;
     return G2;
   }
