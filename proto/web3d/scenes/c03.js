@@ -21,7 +21,7 @@ const GARAGE = Object.assign({ build: GARAGE_SET.build, lighting: GARAGE_SET.lig
 const SCHOOL = Object.assign({ build: SCHOOL_SET.build, lighting: SCHOOL_SET.lighting, live: schoolLive, grade: schoolGrade }, envOf(SCHOOL_SET));
 const LAKE = Object.assign({ build: LAKE_SET.build, lighting: LAKE_SET.lighting, live: lakeLive, glitter: () => {}, dragonflies: t => lakeOverlay(t, { dragonflies: true }), grade: lakeGrade }, envOf(LAKE_SET));
 //#include lib/kmat.js
-KMAT.iron = { b: '#8e8a94', m: '#625e68', s: '#3a363e', sp: '#c8d0dc', k: 0.02, pat: 4, e: 0.0 };   // matte dark-grey cast iron (still lighter than black skin)   // cast iron: mid-grey, ribbed (pattern 8 = rings), cool sheen; always lighter than his skin   // cast iron (the radiator Friday)
+KMAT.iron = { b: '#aeaab4', m: '#8e8a96', s: '#6c6874', sp: '#c8d0dc', k: 0.02, pat: 10, e: 0.0 };   /* cast iron with radiator fins (kmat pat 10) */   // matte dark-grey cast iron (still lighter than black skin)   // cast iron: mid-grey, ribbed (pattern 8 = rings), cool sheen; always lighter than his skin   // cast iron (the radiator Friday)
 
 // ---------------------------------------------------------------- small helpers
 const R = rng(303);
@@ -164,11 +164,12 @@ function buildProps() {
   PROP.pullK = M(geo(...ellipGeo(0.016, 0.016, 0.022)), mat('#d8c098', '#7a6440'), 0.002); G0.add(PROP.pullK);
   // the radiator Friday: socks, a mug
   PROP.socks = new THREE.Group(); scene.add(PROP.socks);
-  { const WH = mat('#f4f0f6', '#a09ab0', { rim: '#ffffff' });   /* a pair of striped socks laid FLAT over his shoulder like a towel: flat strips, front-to-back, toes hanging down his back */
-    for (const [sy, col, sh] of [[0.035, '#e85a8a', '#9a3a5c'], [-0.035, '#5ab8e8', '#3a7aa0']]) { const m = mat(col, sh, { rim: '#ffffff' }), G = new THREE.Group(); G.position.set(0, sy, 0); PROP.socks.add(G);
-      const top = M(new RoundedBoxGeometry(0.16, 0.055, 0.012, 2, 0.005), m, 0.003); top.position.set(0.0, 0, 0.0); top.rotation.y = 0.12; G.add(top);
-      const toe = M(new RoundedBoxGeometry(0.012, 0.055, 0.09, 2, 0.005), m, 0.003); toe.position.set(-0.085, 0, -0.045); G.add(toe);   // flat toe end hanging down the back
-      for (const xx of [0.035, -0.02]) { const b = M(new RoundedBoxGeometry(0.014, 0.057, 0.014, 1, 0.003), WH, 0.002); b.position.set(xx, 0, 0.0 + xx * -0.12); G.add(b); } } }
+  { const WH = mat('#f4f0f6', '#a09ab0', { rim: '#ffffff' });   /* a pair of striped socks hung over his shoulder: leg tube down the front, heel bend, foot pointing forward */
+    for (const [sy, col, sh] of [[0.045, '#e85a8a', '#9a3a5c'], [-0.045, '#5ab8e8', '#3a7aa0']]) { const m = mat(col, sh, { rim: '#ffffff' });
+      const path = new THREE.CatmullRomCurve3([V3(-0.09, sy, -0.1), V3(-0.04, sy, 0.0), V3(0.03, sy, 0.01), V3(0.08, sy, -0.08), V3(0.09, sy, -0.15), V3(0.15, sy, -0.18)]);   // over the shoulder: cuff down the back, leg down the chest, heel kink, foot forward
+      PROP.socks.add(M(new THREE.TubeGeometry(path, 24, 0.024, 8, false), m, 0.003));
+      for (const u of [0.55, 0.68]) { const b = M(new THREE.TorusGeometry(0.026, 0.006, 6, 14), WH, 0.002); const pp = path.getPointAt(u), tt = path.getTangentAt(u); b.position.copy(pp); b.lookAt(pp.clone().add(tt)); PROP.socks.add(b); } }
+    void WH; }
   // the dog (driveway): simple cartoon mutt
   PROP.dog = new THREE.Group(); scene.add(PROP.dog);
   { const fur = mat('#c8945a', '#5a3418', { mid: '#a0703e', rim: '#fff0d0' }), dk = mat('#3a2414', '#140804');
@@ -723,13 +724,14 @@ shot(38.62, 41.82, 'garage', (k, d) => {
   CRATE.visible = true; CRATE.position.set(-0.42, 4.48, 0.2);
   const J = K(k, [KSEAT[0], KSEAT[1] + 0.25], [[0, sitFace({ LH: [0.32, 0.22, hz2(0.62)], RH: [0.32, -0.22, hz2(0.62)], hp: 0.08, cL: 0.5, cR: 0.5 })]], [[[0, 'bliss']], [2.2], [[0, -0.6, -0.2]]], { bareL: true, bareR: true, mat: ['iron', null, 60, V3(0, 0, -9)] });
   const wh = J.hip.clone().add(V3(0, 0, 0.3));
-  L(k, [V3(-0.42, 4.48, 0.4), 0.75], [[0, P0({ hz: 0.12, hx: -0.06, lean: 0.25, LF: [0.38, 0.13], RF: [0.36, -0.13], LFz: -0.38, RFz: -0.38, hp: 0.12, LH: [0.42, 0.12, 1.12 + 0.01 * Math.sin(k * 3)], RH: [0.42, -0.08, 1.14], LHc: CURL.open, RHc: CURL.open, LHr: -1.3, RHr: 1.3 })]], [[[0, "happy, level, smile"]], [1.6], []]);   /* palms held out toward him at chest height, warming, not touching */
+  L(k, [V3(-0.42, 4.48, 0.4), 0.75], [[0, P0({ hz: 0.12, hx: -0.06, lean: 0.25, LF: [0.38, 0.13], RF: [0.36, -0.13], LFz: -0.38, RFz: -0.38, hp: 0.12, LH: [0.42, 0.12, 1.12 + 0.01 * Math.sin(k * 3)], RH: [0.42, -0.08, 1.14], LHc: CURL.open, RHc: CURL.open, LHr: -1.3, RHr: 1.3 })]], [[[0, "happy, level, smile"]], [1.6], []], { ht: { L: () => [J.shL.clone().lerp(J.elL, 0.3).add(V3(-0.05, 0.0, 0.05 + 0.012 * Math.sin(k * 6))), 1], R: () => [J.shL.clone().lerp(J.elL, 0.62).add(V3(-0.05, 0.0, 0.03 - 0.012 * Math.sin(k * 6))), 1] } });   /* her gloved palms flat on his warm iron arm, rubbing a little */
   PROP.socks.visible = true; PROP.socks.position.copy(J.shL.clone().add(V3(0, 0, 0.035))); PROP.socks.rotation.z = KSEAT[1];
   steam(k, J.shL.clone().add(V3(0, 0, 0.0)), [0.15, 0.15], 8, { size: 0.12, rise: 0.4, op: 0.35, rate: 0.7 });
   PROP.ball.visible = false; camL(k, d, [V3(-0.3, 5.75, 1.55), V3(-0.05, 4.6, 0.95)], [V3(-0.27, 5.68, 1.52), V3(-0.05, 4.6, 0.96)], 26);   // 3/4 front across the bench
   pre(() => { const [x, y] = P2(J.hc.clone().add(V3(0, 0, 0.3))); const c2 = document.createElement('canvas'); c2.width = 520; c2.height = 380; c2.getContext('2d').drawImage(cv, x - 260, y - 300, 520, 380, 0, 0, 520, 380);
     g.save(); for (let yy = 0; yy < 380; yy += 4) g.drawImage(c2, 0, yy, 520, 4, x - 260 + Math.sin(yy * 0.09 + k * 9) * 4 * (1 - yy / 380), y - 300 + yy, 520, 4); g.restore(); });
-  over(() => GARAGE.moths(38.62 + k));
+  over(() => { GARAGE.moths(38.62 + k); const [x, y] = P2(J.hc.clone().add(V3(0, 0, 0.05))); g.save(); g.lineCap = 'round'; g.lineWidth = 5;   /* heat rising off the iron head: wavy shimmer strokes */
+    for (let i = 0; i < 5; i++) { const ph = ((k * 0.8 + i * 0.2) % 1); g.strokeStyle = `rgba(255,220,180,${0.55 * Math.sin(ph * Math.PI)})`; g.beginPath(); for (let t = 0; t <= 12; t++) { const yy = y + 80 - ph * 200 - t * 10, xx = x + [-400, -340, 340, 400, 460][i] + Math.sin(t * 0.9 + k * 7 + i) * 10; g[t ? 'lineTo' : 'moveTo'](xx, yy); } g.stroke(); } g.restore(); });
 });
 // ---- s025 (41.82-43.92) montage of returns: joined right hands, the yellow ring fills, skin floods back from her hand; rubber, glass, ice, wood in turn
 const HOLD_AT = V3(0.55, 5.02, 0.84);   // within his reach (the ring and the flood sit on the real clasp)
