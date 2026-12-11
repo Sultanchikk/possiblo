@@ -2,7 +2,7 @@
 
 Built in chapter order (`shot_table.py lint`, type `set`). Each set: `engine3/scenes/lib/`, a test scene, an entry in `engine3/library.yml`.
 All sets follow `docs/STYLE.md`: crisp look (`set_kit.crispLook`), cards never seen edge-on (camera look-down ≤ 45° with standing cards; steeper shots swap to `topView()` drawings from `topview2d.js`), no orbits around cards.
-**Look:** every set applies its own look when built (`set_kit.crispLook` with per-set overrides: arena = dark, hard top light; doctor_office = soft daylight; gym_nana = warm, set by `setTime`). Do not call `applyLook` after building a set unless the shot needs a change; then pass overrides to `crispLook(E, {...})`. Every set exposes `person()`, `lightAt(x, z)` (for `shotkit.actor`), `update(t)`, `anchors`; floor y: arena −1 outside the ring (canvas 0), others 0.
+**Look:** every set applies its own look when built (`set_kit.crispLook` with per-set overrides: arena = dark, hard top light; doctor_office = sun through the blinds; gym_nana = warm, set by `setTime`). Do not call `applyLook` after building a set unless the shot needs a change; then pass overrides to `crispLook(E, {...})`. Every set exposes `person()`, `lightAt(x, z)` (for `shotkit.actor`), `update(t)`, `anchors`; floor y: arena −1 outside the ring (canvas 0), others 0.
 **No clipping:** a character never cuts through a wall or prop. Props a character touches (chair, stool) turn to the camera with him and keep depth order (`set_kit.layer(camera, [x, z], [[card, d], ...])`; e.g. `A.seat(P)` in doctor_office). Test scenes call `set_kit.clipCheck(E.scene, [{P, name}])` every frame; it prints `[clip]` warnings into the render log. Chunk scenes should do the same.
 
 | Chapter | Set | File / API | Test scene | State |
@@ -38,11 +38,11 @@ World: ring centre at the origin, canvas top y = 0, arena floor y = −1; Kirito
 ```js
 import { doctorOffice } from '/scenes/lib/set_doctor_office.js';
 const A = doctorOffice(E);                    // room x ±2.1, z −2.5 (chart wall) … +2.5 (door wall), floor y 0, window on −x
-const P = A.person({ opts, pos: [x, z] });    // soft window light; the rim side follows the camera automatically in A.update
+const P = A.person({ opts, pos: [x, z] });    // key = sun through the blinds (stripes on floor and walls, beams in the dust); the rim side follows the camera automatically in A.update
 A.seat(P);                                    // P sits in the exam chair; chair and P turn to the camera together, never cross
 A.saturate({ '*': 0, plant: 1 });             // c10_s014: grey room, colours return per part (plant, extinguisher, chart, calendar, chair, door, desk, corridor, floor, …)
 A.calendar(15);                               // circle another day in red (c10_s002)
-A.anchors: chair, chartWall, chartLine5 (P E C F D, the red 20/40 line), doorway, window, plant, extinguisher, calendar, desk, stool
+A.anchors: chair, chartWall, chartLine5 (P E C F D, the red 20/40 line), doorway, window, plant, extinguisher, calendar, desk, stool, stand (ophthalmic stand at x −0.85, z 0.6: keep characters clear of it)
 ```
 The exam chair has a front and a back drawing; `update` shows the right one for the camera (camera z < chair z = front).
 
@@ -67,3 +67,11 @@ const K = A.person({ opts, pos: [x, z], floorY: A.anchors.gymFloorY });   // ins
 A.anchors: pavement, laundryWindow, dryers, gymDoor, plaque, sign, gymWindowL, gymWindowR, sweep, kerb, car, landlord, vent, lamp, gymFloorY
 ```
 Matches gym_nana: seen from the street, the gym's door and stairs are on the right, the ring is behind the left window, and the radio sits on the right window's sill.
+
+## Detail pass to the new bar (corner sample / hero_one_inch)
+Reworked with painted materials (mat2d) and motivated light, each checked in at least 3 rounds; before/after sheets on the private review page:
+- doctor_office: done (4 rounds)
+- gym_nana: done (4 rounds). Weak spots: the bag is smooth from far away; the far brick wall is still even.
+- gym_exterior: done (4 rounds). Weak spot: the car is still a box from cards (now with painted panels).
+- arena: belongs to the lead (set_arena.js), not touched here.
+- school_field and later sets: built straight at the new bar.

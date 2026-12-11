@@ -117,6 +117,13 @@ sets:            # built and lit
   - gym_nana          # Nana's old gym above a laundromat: low ring with taped ropes, heavy bag on a chain, windowsill radio, posters, dusty photo, calendar; setTime evening/dusk/night/day (scenes/lib/set_gym_nana.js; test study_gym_nana)
   - gym_exterior      # the narrow brick building from the street: glowing laundromat with spinning dryers, the gym windows upstairs, the hand-painted NANA'S BOXING sign with lamps, steam vent, kerb with the landlord's car (scenes/lib/set_gym_exterior.js; test study_gym_exterior)
 
+  # web3d sets (absorb_touch, bx-sets): 3D cel sets in proto/web3d/scenes/, each a self-contained block plus a TESTS camera list
+  - forge             # Bram's forge inside: hearth with coals and sparks, anvil, sky-iron hammer on the nail, chalk tally, barrel, bench, orange door, cellar trapdoor; light fire/day/night_rain/embers/moon/dawn (set_forge.js buildForge)
+  - forge_exterior    # the lane outside the forge: stone front, sign BRAM. IRON., slate roof, chimney sparks, cobbles, house opposite; ext_dusk/ext_night (set_forge.js buildForgeExterior)
+  - forge_cellar      # stone cellar under the broken floor: pickle-jar shelves, broken ladder, firelight shaft with dust (set_forge.js buildForgeCellar)
+  - mountain_town_night # uphill main road, wet asphalt mirror, houses with lit windows, steel lamp posts, hatchback, bike; lava/dusk/rain_red/dawn/sunrise (set_town_night.js buildTown)
+  - volcano_crater    # heightfield volcano over the town, crater with magma lake and rim rocks, lava river, smoke, burnt tree (set_town_night.js buildVolcano)
+  - river_bridge      # river with mirror water, three-arch stone bridge, parapet lamps, carved plaque 1826, banks, basalt hill with cooling seams; lava/cooling/dawn/sunrise/dusk (set_river.js buildRiver)
 props:          # hand props: scenes/lib/cast_props.js drawProp(g, name, x, y, s, o); in a hand: drawCast(..., {hold: {R: 'coin', L: ['envelope', {open: true}]}}); sheet_cast_props.js
   - bike
   - coin           # the old worn coin; o.view face|tilt|edge, o.spin, o.glint
