@@ -19,9 +19,9 @@ const SH = [
   [0.00, 1.40, 's001'], [1.40, 3.27, 's002'], [3.27, 6.79, 's003'], [6.79, 8.52, 's004'], [8.52, 8.89, 's004e'],
   [8.89, 10.30, 's005'], [10.30, 10.80, 's006'], [10.80, 12.60, 's007'], [12.60, 14.49, 's008'],
   [14.49, 15.21, 's009a'], [15.21, 15.99, 's009b'], [15.99, 16.89, 's009c'], [16.89, 17.49, 's009d'],
-  [17.49, 21.30, 's010'], [21.30, 23.71, 's011'], [23.71, 24.15, 's012a'], [24.15, 24.45, 's012b'], [24.45, 25.11, 's012c'],
+  [17.49, 21.80, 's010'], [21.80, 23.71, 's011'], [23.71, 24.15, 's012a'], [24.15, 24.45, 's012b'], [24.45, 25.11, 's012c'],
   [25.11, 26.00, 's013'], [26.00, 26.61, 's014'], [26.61, 27.06, 's015a'], [27.06, 27.80, 's015b'], [27.80, 28.71, 's015c'],
-  [28.71, 30.45, 's016'], [30.45, 32.75, 's017'], [32.75, 34.59, 's018'], [34.59, 35.95, 's019'], [35.95, 37.25, 's020'], [37.25, 39.41, 's021'],
+  [28.71, 30.45, 's016'], [30.45, 32.95, 's017'], [32.95, 34.59, 's018'], [34.59, 35.95, 's019'], [35.95, 37.25, 's020'], [37.25, 39.41, 's021'],
   [39.41, 40.81, 's022'], [40.81, 43.22, 's023'],
 ];
 const shotAt = t => { for (const s of SH) if (t < s[1]) return s; return SH[SH.length - 1]; };
@@ -296,10 +296,10 @@ SHOT.s012c = (t, tl) => { kUse('s012c'); TOFF = t2 => t2 < 24.93 ? 0.6 : 0.6 * (
   return { cam: [tg.clone().addScaledVector(f, 0.85).addScaledVector(left, 0.55).add(V3(0, 0, 0.05)), tg, 36], toffee: 1, heat: t < 25.1 ? 1 : 0, dia: pal,
     post: [t2 => { FX.touchCount(t2, Object.assign({ at: pal() }, TC2)); burst(t2, pal(), 24.94); }] }; };
 // ---------------------------------------------------------------- s013-s014: he rises, a clear blazing figure; snap zoom on the faceted face
-KDEF.s013 = { home: [KROLL, KDYAW - 0.25], ground: true, pose: tl => keyed0([[0, add(KNEEL, { LH: [0.3, 0.2, 1.1], cL: 0.95 })], [0.2, add(KNEEL, { LH: [0.3, 0.2, 1.1], cL: 0.95 })], [0.75, KA({ hz: 0.82, lean: 0.06, LF: [0.12, 0.15], RF: [-0.12, -0.14], LH: [0.12, 0.3, 0.9], cL: 1, cR: 1, hp: -0.04 }), 'io']], tl) };
+KDEF.s013 = { home: [KROLL, KDYAW + 0.6], ground: true, pose: tl => keyed0([[0, add(KNEEL, { LH: [0.3, 0.2, 1.1], cL: 0.95 })], [0.2, add(KNEEL, { LH: [0.3, 0.2, 1.1], cL: 0.95 })], [0.75, KA({ hz: 0.82, lean: 0.06, LF: [0.12, 0.15], RF: [-0.12, -0.14], LH: [0.12, 0.3, 0.9], cL: 1, cR: 1, hp: -0.04 }), 'io']], tl) };
 SHOT.s013 = (t, tl) => { kUse('s013'); const J = kJ(t); flecks(t, J.hip, 4.5, 1); const u = EASE.io(tl / 0.89), f = facing(J), right = V3(f.y, -f.x, 0);
   const base = KROLL.clone(); return { cam: [base.clone().addScaledVector(f, 3.4 - 0.4 * u).addScaledVector(right, 1.3).add(V3(0, 0, 0.3 + 2.4 * u)), base.clone().add(V3(0, 0, 0.9)), 24] }; };
-KDEF.s014 = { home: [KROLL, KDYAW - 0.25], ground: true, pose: tl => KA({ hz: 0.82, lean: 0.06, LF: [0.12, 0.15], RF: [-0.12, -0.14], LH: [0.12, 0.3, 0.9], cL: 1, cR: 1, hp: -0.06 }) };
+KDEF.s014 = { home: [KROLL, KDYAW + 0.6], ground: true, pose: tl => KA({ hz: 0.82, lean: 0.06, LF: [0.12, 0.15], RF: [-0.12, -0.14], LH: [0.12, 0.3, 0.9], cL: 1, cR: 1, hp: -0.06 }) };
 SHOT.s014 = (t, tl) => { kUse('s014'); const J = kJ(t); flecks(t, J.hip, 4.5, 1); const f = facing(J), z = EASE.snap(clamp(tl / 0.1, 0, 1));
   return { cam: [J.hc.clone().addScaledVector(f, 2.6 - 1.85 * z).add(V3(0, 0, -0.04)), J.hc.clone(), 30 + 22 * z],
     over: [t2 => { const [x, y] = prj(kJ(t2).hc), r = rng(3); g.save(); g.fillStyle = 'rgba(230,245,255,0.9)'; for (let i = 0; i < 9; i++) { const a = r() * 6.28, d = 80 + r() * 140, yy = y + Math.sin(a) * d + ((t2 * 120 + r() * 200) % 200); g.beginPath(); g.ellipse(x + Math.cos(a) * d, yy, 4, 7, 0, 0, 7); g.fill(); } g.restore(); }] }; };
@@ -334,7 +334,7 @@ SHOT.s015c = (t, tl) => { kUse('s015c'); const J = kJ(t), cr = clamp((t - 27.85)
   const f = facing(J), right = V3(f.y, -f.x, 0), tg = J.hip.clone().add(ap(J.Mc, 0.1, 0, 0.32));
   return { cam: [tg.clone().addScaledVector(f, 0.78 - 0.06 * tl).addScaledVector(right, 0.22).add(V3(0, 0, 0.05)), tg, 38], crack: EASE.out(cr) }; };
 // ---------------------------------------------------------------- s016-s018: Bram's ghost taps the same crack; the crack catches fire; flames over the body
-KDEF.s016 = { home: [KHIT, Math.PI / 2 + 0.1], ground: true, pose: tl => add(HITK, { hz: 0.7, lean: -0.05, hp: 0.15, LH: [0.1, 0.3, 0.95], RH: [0.1, -0.3, 0.95] }) };
+KDEF.s016 = { home: [KHIT, Math.PI / 2 + 0.1], ground: true, pose: tl => add(HITK, { hz: 0.74, lean: 0.12, hp: 0.25, LH: [0.12, 0.24, 0.86], RH: [0.1, -0.24, 0.84], cL: 0.5, cR: 0.5 }) };
 KDEF.s017 = KDEF.s016; KDEF.s018 = { home: [KHIT, Math.PI / 2 + 0.1], ground: true, pose: tl => { const fl = tl > 0.25 ? Math.sin((tl - 0.25) * 2 * Math.PI * 3.2) : 0;
   return KA({ hz: 0.8, lean: 0.02, hp: 0.12, hyw: 0.35, LF: [0.12, 0.15], RF: [-0.12, -0.14], LH: [0.32, 0.36 + 0.06 * fl, 1.15 + 0.22 * fl], cL: 0.3, wfL: 0.4 * fl, RH: [0.15, -0.28, 0.85], idle: 0.5 }); } };
 const BRAMP = P0({ lean: 0.1, hp: 0.05, LH: [0.06, 0.25, 0.74], RHc: CURL.grip, RHa: 0.1 });
