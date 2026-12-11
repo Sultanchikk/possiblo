@@ -47,7 +47,7 @@ function chalkTex(count, word, o = {}) {
     const g2 = c.createRadialGradient(w / 2, h / 2, 40, w / 2, h / 2, w * 0.6); g2.addColorStop(0, 'rgba(14,10,8,.55)'); g2.addColorStop(1, 'rgba(14,10,8,0)'); c.fillStyle = g2; c.fillRect(0, 0, w, h);
     c.strokeStyle = 'rgba(236,232,222,.9)'; c.lineCap = 'round';
     let n = 0; const cols = 19, gw = 52, gh = 50;
-    for (let gi = 0; n < count; gi++) { const gx = 40 + (gi % cols) * gw, gy = 22 + Math.floor(gi / cols) * (gh + 6);
+    for (let gi = 0; n < count; gi++) { const gx = 40 + (gi % cols) * gw, gy = 22 + (o.dy || 0) + Math.floor(gi / cols) * (gh + 6);
       for (let k = 0; k < 4 && n < count; k++, n++) { c.lineWidth = 3 + r() * 1.5; c.beginPath(); const x = gx + k * 9 + (r() - 0.5) * 3; c.moveTo(x, gy + (r() - 0.5) * 4); c.lineTo(x + (r() - 0.5) * 5, gy + gh - 10 + (r() - 0.5) * 6); c.stroke(); }
       if (n < count) { c.lineWidth = 3.4; c.beginPath(); c.moveTo(gx - 6, gy + gh - 16); c.lineTo(gx + 40, gy + 8); c.stroke(); n++; } }
     for (let i = 0; i < 600; i++) { c.fillStyle = `rgba(230,226,216,${r() * 0.08})`; c.fillRect(r() * w, r() * h, 2 + r() * 6, 1 + r() * 3); }
@@ -133,6 +133,7 @@ const LI_FACE = [[[0, 'normal, sad, dash'], [at('s011', 0.1), 'normal, sad, smil
   [at('s001', 0.6), at('s011', 1.0), at('s012', 5.0)], [[0, 0.4, 0], [at('s011'), 0.5, 0.1], [at('s011', 1.6), -0.5, 0.2], [at('s011', 2.4), 0.6, 0.3], [at('s011', 2.9), 0.5, 0.05]]];
 
 const NAILSPOT = new THREE.SpotLight(hex('#9ab4ff'), 60, 6, 0.35, 0.6, 1.2); NAILSPOT.position.set(1.6, 3.6, 3.0); NAILSPOT.target.position.set(NAIL.x + 0.3, FORGE_Y1, 1.7); scene.add(NAILSPOT, NAILSPOT.target); SETS.forge.push(NAILSPOT);
+const CHALKSPOT = new THREE.SpotLight(hex('#a8bcff'), 0, 6, 0.16, 0.55, 1.2); CHALKSPOT.position.set(CHALK_C.x - 0.6, CHALK_C.y - 3.0, 2.6); CHALKSPOT.target.position.set(CHALK_C.x, FORGE_Y1, 1.5); scene.add(CHALKSPOT, CHALKSPOT.target); SETS.forge.push(CHALKSPOT);   /* the moon slab that settles on TOUCHES: 214 (the door shadow keeps the real beam off it) */
 // ================================================================ per-frame helpers
 function kPose(t, home = [K_ANV, K_ANV_YAW], keys = kKeys) { chdVisK(KC, true); setK(home, keys); const bL = t >= T.glOff; if (KC.o.bareL !== bL) setBare(KC, 'L', bL); if (KC.o.bareR) setBare(KC, 'R', false);
   kArmOnly(true); SPREAD.uRadius.value = 0; poseChar(KC, t); kMarks(t); holdSnap(t); }
@@ -142,7 +143,7 @@ function hideAll() { chdVisK(KC, false); showMarks(KC, false); chdVis(BR, false)
   SNAP.visible = false; HAM.visible = TONGS.visible = false; BAR_A.visible = BAR_B.visible = false; gloveHide(GLV.L); gloveHide(GLV.R); for (const s of SHARDS) s.visible = false; }
 function lilia(t, on = true) { chdVis(LI, on); if (!on) return; castFace(LI, LI_FACE, LI_TALK, t); LI._c.clear(); CK.pose(LI, t); }
 function forgeOut(t, seed, o = {}) { NAILSPOT.visible = FORGE_VAR === FORGE_VARIANTS.moon; forgeLive(t); FORGE_LIVE.hammer.visible = false; FORGE_LIVE.front.visible = cam.position.y > FORGE_Y0 + 0.05 || !!o.front; FORGE_LIVE.bar.visible = false;
-  if (o.moon !== undefined) FORGE_LIVE.lights.moon.target.position.copy(o.moon);
+  if (o.moon !== undefined) FORGE_LIVE.lights.moon.target.position.copy(o.moon); FORGE_LIVE.lights.moon.angle = 0.2; CHALKSPOT.intensity = o.chalk || 0; if (o.chalkX !== undefined) CHALKSPOT.target.position.set(o.chalkX, FORGE_Y1, 1.5);
   chdOut(); if (o.rain) chdRain(t, o.rain, seed, 0.22); forgeGrade(seed);
   if (o.memory) { g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(255,190,110,.45)'; g.fillRect(0, 0, W, H); g.restore(); const gr = g.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.95); gr.addColorStop(0, 'rgba(60,80,140,0)'); gr.addColorStop(1, 'rgba(60,80,140,.45)'); g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore(); } }
 function townOut(t, seed) { townLive(t); chdOut(); townRain2d(seed); townGrade(seed); }
@@ -191,8 +192,8 @@ shot('s002', 2.6, (t, k) => {
 // s004: the swinging door sweeps the moonbeam across the dark wall; the tally appears, "TOUCHES: 214"; "SOFT." stays in shadow; chalk dust slides off the ledge
 shot('s004', 0, (t, k) => {
   useSet('forge', 'moon'); hideAll(); FORGE_LIVE.chalkM.map = CH_TEX.hid; FORGE_LIVE.doorG.rotation.z = 1.2 + 0.5 * Math.sin(k * 1.6);
-  const u = EASE.io(k / 1.4); look(V3(CHALK_C.x + 0.9 - 0.6 * u, CHALK_C.y - 2.4, 1.55), CHALK_C.clone().add(V3(-0.2 + 0.4 * u, 0, 0.1)), 30);
-  forgeOut(t, 4, { moon: V3(lerp(-1.8, 2.6, u), FORGE_Y1 - 0.3, 1.7) });
+  const u = EASE.io(k / 1.3); look(V3(CHALK_C.x + 0.9 - 0.65 * u, CHALK_C.y - 2.4, 1.6), CHALK_C.clone().add(V3(-0.2 + 0.2 * u, 0, 0.1 - 0.22 * u)), 30);   /* the beam sweeps the tally and settles on the line TOUCHES: 214 */
+  forgeOut(t, 4, { moon: V3(lerp(-1.8, 2.6, u), FORGE_Y1 - 0.3, 1.7), chalk: 90 * ss((k - 0.5) / 0.6), chalkX: lerp(CHALK_C.x - 0.9, CHALK_C.x, ss((k - 0.5) / 0.7)) });
      // the word below stays in shadow
   const [x, y] = chdXY(CHALK_C.clone().add(V3(0, -0.02, -0.5)));
   const r = rng(7); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 40; i++) { const ph = (k * 0.5 + r()) % 1; g.fillStyle = 'rgba(240,236,226,.7)'; g.fillRect(x - 300 + r() * 600 + Math.sin(ph * 9) * 8, y - 300 + ph * 400, 2, 2); } g.restore();
@@ -201,11 +202,14 @@ shot('s004', 0, (t, k) => {
 const EVE = ['snow', 'night', 'autumn'];
 shot('s005', 0, (t, k) => {
   useSet('forge', 'fire'); hideAll(); FORGE_LIVE.doorG.rotation.z = 0.02;
-  look(V3(CHALK_C.x + 1.1, CHALK_C.y - 2.3, 1.5), V3(CHALK_C.x - 0.3, CHALK_C.y - 0.4, 1.3), 26); GHOSTMARK.visible = false;
+  GHOSTMARK.visible = false;
   forgeLive(t); FORGE_LIVE.hammer.visible = true; FORGE_LIVE.front.visible = true; FORGE_LIVE.bar.visible = false;
-  const cyc = 1.02, i0 = Math.min(2, Math.floor(k / cyc)), kk = k - i0 * cyc;
+  const cyc = 1.02, i0 = Math.min(2, Math.floor(k / cyc)), kk = k - i0 * cyc; FORGE_LIVE.doorG.rotation.z = 1.1 * (kk < 0.5 ? ss((kk - 0.02) / 0.16) : 1 - ss((kk - 0.52) / 0.12));   /* the door swings open for him and bangs shut behind */
+  const TC = 60 + i0 * 70, TGI = Math.floor((TC - 1) / 5), TSK = clamp((kk - 0.75) / 0.2, 0, 1), TPX = 40 + (TGI % 19) * 52 + 22, TPY = 432 + Math.floor(TGI / 19) * 56 + 6 + 34 * TSK, TG = V3(CHALK_C.x + (TPX / 1100 - 0.5) * 1.9, FORGE_Y1 - 0.06, CHALK_C.z + (0.5 - TPY / 640) * 1.1);
+  if (kk < 0.6) look(V3(1.0, 4.9, 1.65), V3(3.7, 1.9, 1.15), 22);   /* from Bram's corner: the ghost Kirito sulks out through the door */
+  else look(TG.clone().add(V3(-0.85, -1.25, 0.05)), TG.clone().add(V3(0.0, 0, -0.1)), 30);   /* cut in: his hand and chalk on the new stroke */
   if (!FORGE_LIVE.views[EVE[i0]]) FORGE_LIVE.views[EVE[i0]] = forgeWindowView(EVE[i0]); FORGE_LIVE.view.map = FORGE_LIVE.views[EVE[i0]];
-  const tex = CH_TEX['m' + i0] || (CH_TEX['m' + i0] = chalkTex(60 + i0 * 70, '', {})); FORGE_LIVE.chalkM.map = tex;
+  const nk = 'm' + i0 + (kk > 0.82 ? '' : 'a'), tex = CH_TEX[nk] || (CH_TEX[nk] = chalkTex(60 + i0 * 70 - (kk > 0.82 ? 0 : 1), '', { dy: 410 })); FORGE_LIVE.chalkM.map = tex;   /* the new stroke lands as the chalk passes */
   // Kirito walks out (0 .. 0.5), the door closes (0.5 .. 0.6), Bram turns to the wall and strokes (0.6 .. 1.0)
   chdGhosts(2, i => {
     if (i === 0) { chdVisK(KC, false); showMarks(KC, false); chdVis(BR, false); HAM.visible = false; return; }
@@ -213,20 +217,23 @@ shot('s005', 0, (t, k) => {
     if (kk < 0.55) { chdVisK(KC, true); setK([kp, Math.atan2(1.85 - 2.8, 3.9 - 2.2)], [[0, add(KST, { lean: 0.18, hp: 0.3, LH: [0.0, 0.22, 0.75], RH: [0.0, -0.22, 0.75], cL: 0.9, cR: 0.9 })]]); if (KC.o.bareL) setBare(KC, 'L', false); kArmOnly(true); SPREAD.uRadius.value = 0; poseChar(KC, t); }
     else { chdVisK(KC, false); showMarks(KC, false); }
     chdVis(BR, true); BR.held.R = null; BR.held.L = null; HAM.visible = TONGS.visible = false; const st = kk > 0.6 ? ss((kk - 0.6) / 0.15) : 0, stroke = kk > 0.75 ? Math.sin(Math.PI * clamp((kk - 0.75) / 0.2, 0, 1)) : 0;
-    BR.home = [V3(CHALK_C.x - 0.2, CHALK_C.y - 0.85, 0), lerp(-0.4, Math.PI / 2, st)]; BR.keys = [[0, P0({ lean: 0.05, LH: [0.36 * st, 0.18, 0.75 + 0.72 * st + 0.12 * stroke], LHc: CURL.pinch, LHr: 1.2 * st, hp: -0.15 * st, poleL: [-0.4, 1, -0.3] })]];
+    BR.home = [V3(TG.x + 0.22, CHALK_C.y - 0.62, 0), lerp(-0.95, Math.PI / 2, st)]; BR.keys = [[0, P0({ lean: 0.05, LH: [0.36 * st, 0.18, 0.75 + 0.72 * st + 0.12 * stroke], LHc: CURL.pinch, LHr: 1.2 * st, hp: -0.15 * st, poleL: [-0.4, 1, -0.3] })]];
     castFace(BR, [[[0, 'normal, level, dash']], [], [[0, 0.3, 0.2]]], [], t); BR._c.clear(); CK.pose(BR, t);
+    if (st > 0.3) { const c = 60 + i0 * 70, gi = Math.floor((c - 1) / 5), col = gi % 19, row = Math.floor(gi / 19), sk = clamp((kk - 0.75) / 0.2, 0, 1);   /* chalk on the newest stroke: top of the stroke down to its foot */
+      const tg = TG;
+      CK.fit(BR, 'L', t, tg, CK.fistAt(BR, 'L'), ss((st - 0.3) / 0.5)); }
   }, [1, 0.7]);
   BR.home = B_HOME; BR.held.R = HAM; BR.held.L = TONGS; FORGE_LIVE.chalkM.map = CH_TEX.full; FORGE_LIVE.view.map = FORGE_LIVE.views.red || FORGE_LIVE.view.map;
   forgeGrade(5); g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(255,190,110,.4)'; g.fillRect(0, 0, W, H); g.restore();
   const gr = g.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 1.0); gr.addColorStop(0, 'rgba(40,60,140,0)'); gr.addColorStop(1, 'rgba(40,60,140,.55)'); g.save(); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore();
 });
 shot('s005', 3.05, (t, k) => {
-  useSet('forge', 'moon'); hideAll(); FORGE_LIVE.doorG.rotation.z = 1.4;
-  const u = EASE.io(k / 1.55), x = lerp(CHALK_C.x - 1.0, CHALK_C.x + 0.55, u);
-  const zz = lerp(2.2, 1.55, u); look(V3(x - 0.1, CHALK_C.y - 1.0, zz + 0.05), V3(x + 0.12, CHALK_C.y, zz), 32);
-  forgeOut(t, 6, { moon: V3(x, FORGE_Y1 - 0.4, 1.8) });
+  useSet('forge', 'moon'); hideAll(); FORGE_LIVE.doorG.rotation.z = 1.4; FORGE_LIVE.chalkM.map = CH_TEX.hid;
+  const u = EASE.io(k / 1.55), x = lerp(CHALK_C.x - 1.0, CHALK_C.x + 0.02, u);
+  const zz = lerp(2.2, 1.55, u); look(V3(x - 0.1, CHALK_C.y - 1.0 - 0.6 * u, zz + 0.05), V3(x + 0.12 - 0.12 * u, CHALK_C.y, zz), 32);   /* ends on the lit line TOUCHES: 214 beside the odometer */
+  forgeOut(t, 6, { moon: V3(x, FORGE_Y1 - 0.4, 1.8), chalk: 90 * ss((u - 0.4) / 0.4), chalkX: x });
   const r = rng(Math.floor(k * 30)); if (r() < 0.25) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(W * (0.3 + r() * 0.4), 0, 30, H); g.restore(); }   // a group of five flashes as it passes
-  FX.odometer(k, { t0: 0.6, value: 214, suffix: '', at: [W * 0.78, H * 0.62], size: 140, dur: 0.8, hold: 3 });
+  FX.odometer(k, { t0: 0.6, value: 214, suffix: '', at: [W * 0.8, H * 0.28], size: 140, dur: 0.8, hold: 3 });
   // a moth crawling in the moonlight
   const [mx, my] = [W * 0.2 + k * 40, H * 0.3 + 10 * Math.sin(k * 5)]; g.save(); g.fillStyle = '#d8ccb8'; g.beginPath(); g.ellipse(mx, my, 14, 9, 0.3, 0, 7); g.fill(); g.beginPath(); g.ellipse(mx + 4, my + 12, 12, 7, -0.3, 0, 7); g.fill(); g.restore();
 });
