@@ -15,7 +15,7 @@ useKmarks({ freckle: true, rubber: true, bark: true, tungsten: true, steelShould
 registerSet('town', grabNew(() => { buildTown(); buildVolcano(); townLights(); }), { def: 'lava', variant: townSetVariant, live: townLive, rain: townRain2d, grade: townGrade });
 registerSet('river', grabNew(() => { buildRiver(); riverLights(); }), { def: 'lava', variant: riverSetVariant, live: riverLive, rain: riverRain2d, grade: riverGrade });
 registerSet('forge', grabNew(() => { buildForge(); buildForgeExterior(); buildForgeCellar(); forgeLights(); }), { def: 'fire', variant: forgeSetVariant, live: forgeLive, grade: forgeGrade });
-registerSet('school', grabNew(() => { schoolBuild(); }), { def: 'day', variant: () => SCHOOL_SET.env(), live: schoolLive, grade: schoolGrade });
+registerSet('school', [...new Set([...grabNew(() => { schoolBuild(); }), SCHOOL_ROOT])], { def: 'day', variant: () => SCHOOL_SET.env(), live: schoolLive, grade: schoolGrade });
 
 // ================================================================ shots
 const SH = [
