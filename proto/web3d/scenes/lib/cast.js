@@ -10,6 +10,39 @@
 //     segPlace, place, Rz, Ry, Rx, mul, ap, ik, keyed, EASE, P, BASE, Face, proj, quad, ell, EMO, eye, brow, mouth, R_HEAD, DIM, texCanvas, ZUP, FACE_MATS });
 //   const lilia = CK.person('lilia14_rain', { home: [V3(0, 0, 0), 0], keys: [[0, CK.P0()]] });   ... per frame: CK.pose(lilia, t)
 // When the lead moves this into the core (docs/requests/bx-cast.md), the import line goes away and nothing else changes.
+// ============================================================================================================================
+// HOW TO USE (chunk sessions). Questions or missing pieces: docs/requests/<your branch>.md, the bx-cast session answers.
+//
+// LOAD (top of your scene; the module awaits):
+//   const CK = (await import('./scenes/lib/cast.js')).castKit({ THREE, scene, toon, flatM, M, geo, setGeo, ellipGeo, capsuleGeo, tubeGeo, V3, clamp, lerp, ss, rng, hex,
+//     segPlace, place, Rz, Ry, Rx, mul, ap, ik, keyed, EASE, P, BASE, Face, proj, quad, ell, EMO, eye, brow, mouth, R_HEAD, DIM, texCanvas, ZUP, FACE_MATS });
+//   const { P0, PK, CURL } = CK;
+//
+// CHARACTERS: const ch = CK.person(kind, { home: [V3(x, y, 0), yaw], keys, face, s, id, bare: ['R'] }); every frame: CK.pose(ch, t)  (clear ch._c first if you re-pose)
+//   kinds (BIBLE.md): lilia14 (ch. 3-9: mustard cardigan), lilia14_rain (ch. 10-12: yellow raincoat), lilia3 (ch. 2: pyjamas, pigtails),
+//   bram, vey (3 m statue; 4 m: s = 2.16; growth: s: t => lerp(1.62, 2.16, ss((t - a) / d))), vey_human (end of ch. 12), vey13 (ch. 6 flashback),
+//   mother, father, child, priest, plumber, doctor, vey_mother; townsfolk: CK.townsfolk(seed, { umbrella, female, col, home, keys })
+//   lava giant: const G = CK.lavaGiant({ home, keys, cool: t => 0..1, face }); every frame CK.poseGiant(G, t) (30 m; ink and light included; G.light)
+//   home yaw: the character faces (cos yaw, sin yaw). Hide a character: set .visible on ch.all, ch.o.face, ch.skirts[i].mesh/.hemMesh, ch.held[*].
+// POSES: the core pose schema in Kirito's metres (scaled per character). P0(kw) = calm stand (hands hang, CALM idle); PK(pose, kw) = copy + changes.
+//   keys = [[t, pose, ease], ...] (ease: 'io' 'out' 'in' 'lin' 'back' 'snap'), or a function t => pose.
+//   hands: LH/RH [fwd, left, height]; fingers LHc/RHc = CURL.relax|open|fist|grip|one|two|three|point|cup|hold|pinch|wave (or 5 numbers 0..1, thumb first);
+//   LHr/RHr palm roll, LHf/RHf wrist flex, LHu/RHu wrist deviation; feet LF/RF [fwd, left], LFz/RFz foot height; stepH lift arc per step; hx hy hz hips.
+// CONTACT: CK.hold(ch, 'L', (t, J) => [worldPoint, weight]) hand to a world point; CK.foot(ch, 'R', ...) same for feet;
+//   CK.fit(ch, side, t, worldTarget, CK.fistAt(ch, side) | CK.palmAt(ch, side) | () => tool point, weight) moves the hand until that point sits on the target (call after CK.pose).
+//   Tools: ch.held.R = CK.hammerProp() | CK.tongsProp() | CK.notebookProp() | CK.umbrella(seed); ch.grip = { R: true } and key RHa = tool pitch (0 level forward, + up, >1.57 back);
+//   or ch.gripDir = { R: (t, J) => worldDir } (a lever, a forearm, a post). hammerProp().userData.face() = strike point; tongsProp().userData.heat(k), .tip().
+// VERBS: walkKeys(t0, x0, steps, { L, T, sw, base, lift }) planted feet; countKeys(base, side, [t1, t2, t3], { down }) 1-2-3 on the fingers;
+//   hammerKeys(base, blowTimes, { hit: [x, y, z], up: [x, y, z] }) wind-up 0.3 s, 2-frame blow, recovery to the side (fit the face to the bar, see cast_verbs.js);
+//   hold_hands / catch_wrist / pump_bellows / quench / climb / stagger / take / step_over: worked examples in scenes/cast_verbs.js and scenes/cast_giant.js.
+// GLOVES (Lilia, white cloth, yellow cuff): ch.gl.R = { on: 1|0 or t => .., slide: 0..1 (pulled to the fingertips), by: 'L' (the other hand carries it) }; bare: ['R'] at creation.
+// FACES: face: [[[t, 'eyes, brows, mouth', blendSec], ...], [blink times], [[t, lookX, lookY], ...]] with the shot-table words
+//   eyes normal|happy|closed|rage|wide; brows level|frown|raised|sad; mouth dash|smile|o|shout|grim|zigzag|tears|smirk (anger = 'rage, frown, zigzag').
+//   React 0.1-0.2 s BEFORE the body moves (a key + an eye dart); listeners react too.
+// LIP-SYNC: python3 tools/lips.py film/absorb_touch/lines/<clip>.mp3 <out.json>, then ch.lips = [{ t0: <scene time the clip starts>, fps: 30, mouth: json.mouth }, ...];
+//   the mouth follows the clip only while it plays (mm eh ah o oo), the face words drive it otherwise. Mouths move only on the speaker's own lines.
+// QA: CK.qa([[ch, t0, t1], ...], 0, 0, t => setupShot(t)) prints OVERREACH / LEG_STRETCH / HAND_IN_HEAD / FOOT_SLIDE to the render log; fix all before a video.
+// ============================================================================================================================
 export function castKit(E) {
   const { THREE, scene, toon, flatM, M, geo, setGeo, ellipGeo, capsuleGeo, tubeGeo, V3, clamp, lerp, ss, rng, hex, segPlace, place, Rz, Ry, Rx, mul, ap, ik, keyed, EASE, P, BASE,
     Face, proj, quad, ell, EMO, eye, brow, mouth, R_HEAD, DIM, texCanvas, ZUP, FACE_MATS } = E;
@@ -183,6 +216,8 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     if (m === 'zigzag') { const n = 7, pts = Array.from({ length: n }, (_, i) => [-W2 * 0.62 + i * W2 * 1.24 / (n - 1), my + (i % 2 ? -0.012 : 0.008)]); F.stroke(pts, 0.011, 0.011, 0, 0.004); }
     else if (m === 'smile') F.stroke(quad([-W2 * 0.58, my + 0.012], [0, my - 0.022], [W2 * 0.58, my + 0.012]), 0.011, 0.011, 0, 0.004);
     else if (m === 'sad') F.stroke(quad([-W2 * 0.5, my - 0.016], [0, my + 0.004], [W2 * 0.5, my - 0.016]), 0.01, 0.01, 0, 0.004);
+    else if (m === 'eh') { const sh = quad([-W2 * 0.5, my + 0.004], [0, my - 0.03], [W2 * 0.5, my + 0.004], 10).concat([[W2 * 0.3, my + 0.008], [-W2 * 0.3, my + 0.008]]); F.fan(sh, 2, 0.004); F.stroke(quad([-W2 * 0.52, my + 0.004], [0, my + 0.012], [W2 * 0.52, my + 0.004]), 0.008, 0.008, 0, 0.0045); }
+    else if (m === 'oo') { F.fan(ell(0, my - 0.008, W2 * 0.2, 0.02, 14), 0, 0.0035); F.fan(ell(0, my - 0.008, W2 * 0.13, 0.013, 12), 2, 0.0045); }
     else if (m === 'grim') { F.stroke([[-W2 * 0.55, my - 0.008], [-W2 * 0.4, my], [W2 * 0.4, my], [W2 * 0.55, my - 0.008]], 0.012, 0.012, 0, 0.004); }
     else if (m === 'shout') { const sh = ell(0, my - 0.02, W2 * 0.5, 0.05, 22); F.fan(sh.map(([u, v]) => [u * 1.12, my - 0.02 + (v - my + 0.02) * 1.12]), 0, 0.0025); F.fan(sh, 2, 0.004); F.fan(ell(0, my - 0.052, W2 * 0.3, 0.014, 14), 3, 0.0048); }
     else mouth(F, G2, t, side);
@@ -346,8 +381,10 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     for (const f of ch.dyn) f(J, t, s);
     return J;
   }
+  const LIP = { mm: 'line', eh: 'eh', ah: 'shout', o: 'o', oo: 'oo' };
+  function lipAt(ch, t) { if (!ch.lips) return null; for (const L of ch.lips) { const f = Math.floor((t - L.t0) * (L.fps || 30)); if (f >= 0 && f < L.mouth.length) return L.mouth[f]; } return null; }
   function drawFaceStd(F, G2, t, ch) {
-    const sp = ch.spec;
+    const sp = ch.spec, lip = lipAt(ch, t); if (lip) G2 = Object.assign({}, G2, { mouth: LIP[lip] || 'line' });
     if (sp.faceBg) sp.faceBg(F, G2, t, ch);
     for (const sd of [-1, 1]) { if (!sp.noBrows) brow(F, sd, G2); if (sp.humanEyes) eyeHuman(F, sd, G2, t); else eye(F, sd, G2, t); if (sp.lashes) lashes(F, G2, sd); }
     mouthX(F, G2, t, sp.mouthSide || 1);
@@ -715,6 +752,6 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     for (let i = 0; i < uniq.length; i++) { const k = uniq[i].split(' t=')[0]; if (seen.get(k) > 1) uniq[i] += ` (+${seen.get(k) - 1} frames)`; }
     console.log(uniq.length ? 'QA:\n' + uniq.join('\n') : 'QA: NO PROBLEMS FOUND'); return uniq;
   }
-  return { fit, fistAt, palmAt, qa, lavaGiant, poseGiant, toonT, TX, person, townsfolk, umbrella, pose, rigC, poseHand, makeHand, handVisible, CURL, faceWords, faceAt, mouthX, eyeHuman, tears, skirt, skirtVF, attach, hairCap, CAST, MATS, P0, PK, walkKeys, lumpGeo, frameQ, FM, SKIN, LEATHER, CONC,
+  return { lipAt, fit, fistAt, palmAt, qa, lavaGiant, poseGiant, toonT, TX, person, townsfolk, umbrella, pose, rigC, poseHand, makeHand, handVisible, CURL, faceWords, faceAt, mouthX, eyeHuman, tears, skirt, skirtVF, attach, hairCap, CAST, MATS, P0, PK, walkKeys, lumpGeo, frameQ, FM, SKIN, LEATHER, CONC,
     hammerProp, tongsProp, notebookProp, hold, foot, env, countKeys, hammerKeys };
 }
