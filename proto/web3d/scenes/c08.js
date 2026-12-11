@@ -82,7 +82,8 @@ const VY = CK.person('vey', { home: [V_POS, V_YAW], keys: [[0, P0()]] }); castFa
 setupBram(); BR.held.R = SKY; BR.held.L = null; BR.grip = { R: true, L: false }; SKY.userData.gz = 0.03;
 const FOLK = Array.from({ length: 7 }, (_, i) => { const f = CK.townsfolk(11 + i * 3, { umbrella: i % 3 === 0, home: [V3(0, 0, 0), 0] }); castFaceSetup(f); return f; });
 const VEY_CONC = VY.all.filter(m => m.material === CK.MATS.conc);
-const OLD_BRAM_HANDS = { L: CK.makeHand([], CK.SKIN(), null, 0.006), R: CK.makeHand([], CK.SKIN(), null, 0.006) }; for (const H2 of Object.values(OLD_BRAM_HANDS)) for (const m of [H2.palm, ...H2.f.flat(), ...H2.th]) m.scale.setScalar(1.12);
+const OLD_BRAM_HANDS = { L: CK.makeHand([], CK.SKIN(), null, 0.006), R: CK.makeHand([], CK.SKIN(), null, 0.006) };
+const OLD_ARMS = { L: M(geo(...capsuleGeo(0.34, 0.034, 0.03, 12, 3)), CK.SKIN(), 0.005), R: M(geo(...capsuleGeo(0.34, 0.034, 0.03, 12, 3)), CK.SKIN(), 0.005) }, OLD_CUFFS = { L: M(geo(...capsuleGeo(0.1, 0.042, 0.042, 12, 3)), toon('#c9b79a', '#6e5a40', { rim: '#ffcf9a' }), 0.005), R: M(geo(...capsuleGeo(0.1, 0.042, 0.042, 12, 3)), toon('#c9b79a', '#6e5a40', { rim: '#ffcf9a' }), 0.005) };   // forearms and rolled plaid sleeves so the hands on the floor are not severed for (const H2 of Object.values(OLD_BRAM_HANDS)) for (const m of [H2.palm, ...H2.f.flat(), ...H2.th]) m.scale.setScalar(1.12);
 
 // ================================================================ timing
 const T = {
@@ -166,7 +167,7 @@ function kitiro(t, on, home, keys) { chdVisK(KC, on); if (!on) { showMarks(KC, f
   const bare = t >= T.glOff + 0.3; if (KC.o.bareL !== bare) setBare(KC, 'L', bare); if (KC.o.bareR !== bare) setBare(KC, 'R', bare); kArmOnly(true); SPREAD.uRadius.value = 0;
   poseChar(KC, t); kMarks(t); }
 function hideAll() { chdVis(VY, false); chdVis(BR, false); chdVis(LI, false); for (const f of FOLK) chdVis(f, false); chdVisK(KC, false); showMarks(KC, false);
-  SKY.visible = SNAP.visible = PIECE.visible = SLAB.visible = DENT.visible = false; for (const p of PLANKS) p.visible = false; for (const h of Object.values(OLD_BRAM_HANDS)) CK.handVisible(h, false); gloveHide(GLV.L); gloveHide(GLV.R); }
+  SKY.visible = SNAP.visible = PIECE.visible = SLAB.visible = DENT.visible = false; for (const p of PLANKS) p.visible = false; for (const h of Object.values(OLD_BRAM_HANDS)) CK.handVisible(h, false); for (const sn of ['L', 'R']) OLD_ARMS[sn].visible = OLD_CUFFS[sn].visible = false; gloveHide(GLV.L); gloveHide(GLV.R); }
 function forgeOut(t, seed, o = {}) { FORGE.fireK = FORGE_VAR === FORGE_VARIANTS.embers ? 2.6 : 1; DAWNFILL.visible = FORGE_VAR === FORGE_VARIANTS.dawn; forgeLive(t); FORGE_LIVE.front.visible = cam.position.y > FORGE_Y0 + 0.05 || !!o.front; FORGE_LIVE.bar.visible = false; FORGE_LIVE.hammer.visible = !o.nailEmpty;
   chdOut(); if (o.rain) chdRain(t, o.rain, seed, 0.22); forgeGrade(seed); }
 function townOut(t, seed) { townLive(t); chdOut(); townRain2d(seed); townGrade(seed); }
@@ -241,7 +242,7 @@ shot('s002f', 0, (t, k) => {
   useSet('forge', 'embers'); hideAll(); anvil(0.6, false);
   const fall = EASE.in(clamp(k / 0.28, 0, 1)), z = lerp(0.6, 0.09, fall), c = V3(0.6, 5.1, z), d = V3(1, 0.25, 0).normalize();
   SKY.visible = true; SKY.position.copy(c).add(V3(0, 0, -0.02)); SKY.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0, 0, 1).cross(d).normalize(), d, V3(0, 0, 1)));
-  for (const [s, off, sd] of [['L', -0.05, 1], ['R', 0.06, -1]]) { const H2 = OLD_BRAM_HANDS[s]; const wr = c.clone().addScaledVector(d, off).add(V3(0, -0.075 * sd, 0.06)); CK.poseHand(H2, wr, V3(0, sd * 0.7, -0.7).normalize(), d.clone().multiplyScalar(-sd), sd, { [s + 'Hc']: CURL.grip, [s + 'Hr']: 0 }, s, 1.12); CK.handVisible(H2, true); }
+  for (const [s, off, sd] of [['L', -0.05, 1], ['R', 0.06, -1]]) { const H2 = OLD_BRAM_HANDS[s]; const wr = c.clone().addScaledVector(d, off).add(V3(0, -0.075 * sd, 0.06)); { const ad = V3(-0.3 * sd, 0.9, 0.22).normalize(); OLD_ARMS[s].visible = OLD_CUFFS[s].visible = true; segPlace(OLD_ARMS[s], wr.clone().addScaledVector(ad, 0.36), wr.clone().addScaledVector(ad, 0.02)); segPlace(OLD_CUFFS[s], wr.clone().addScaledVector(ad, 0.44), wr.clone().addScaledVector(ad, 0.3)); } CK.poseHand(H2, wr, V3(0, sd * 0.7, -0.7).normalize(), d.clone().multiplyScalar(-sd), sd, { [s + 'Hc']: CURL.grip, [s + 'Hr']: 0 }, s, 1.12); CK.handVisible(H2, true); }
   look(c.clone().add(V3(-0.15, -0.65, 0.32)), V3(0.6, 5.1, 0.08), 36);
   forgeOut(t, 8, { nailEmpty: true });
   if (k > 0.28) { const r = rng(5); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 26; i++) { const kk = k - 0.28, x = W * 0.5 + (r() - 0.5) * 300 + (r() - 0.5) * 900 * kk, y = H * 0.75 - 200 * kk + 500 * kk * kk * r(); g.fillStyle = r() > 0.5 ? '#ffb050' : '#ff6a20'; g.globalAlpha = 1 - kk * 2; g.fillRect(x, y, 4, 4); } g.restore(); }
@@ -334,7 +335,7 @@ shot('s012', 0, (t, k) => {
   useSet('forge', 'embers'); hideAll(); anvil(0.6, false);
   const c = V3(0.6, 5.1, 0.09), d = V3(1, 0.25, 0).normalize();
   SKY.visible = true; SKY.position.copy(c).add(V3(0, 0, -0.02)); SKY.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0, 0, 1).cross(d).normalize(), d, V3(0, 0, 1)));
-  for (const [s, off, sd] of [['L', -0.05, 1], ['R', 0.06, -1]]) { const H2 = OLD_BRAM_HANDS[s]; const wr = c.clone().addScaledVector(d, off).add(V3(0, -0.075 * sd, 0.06)); CK.poseHand(H2, wr, V3(0, sd * 0.7, -0.7).normalize(), d.clone().multiplyScalar(-sd), sd, { [s + 'Hc']: CURL.grip, [s + 'Hr']: 0 }, s, 1.12); CK.handVisible(H2, true); }
+  for (const [s, off, sd] of [['L', -0.05, 1], ['R', 0.06, -1]]) { const H2 = OLD_BRAM_HANDS[s]; const wr = c.clone().addScaledVector(d, off).add(V3(0, -0.075 * sd, 0.06)); { const ad = V3(-0.3 * sd, 0.9, 0.22).normalize(); OLD_ARMS[s].visible = OLD_CUFFS[s].visible = true; segPlace(OLD_ARMS[s], wr.clone().addScaledVector(ad, 0.36), wr.clone().addScaledVector(ad, 0.02)); segPlace(OLD_CUFFS[s], wr.clone().addScaledVector(ad, 0.44), wr.clone().addScaledVector(ad, 0.3)); } CK.poseHand(H2, wr, V3(0, sd * 0.7, -0.7).normalize(), d.clone().multiplyScalar(-sd), sd, { [s + 'Hc']: CURL.grip, [s + 'Hr']: 0 }, s, 1.12); CK.handVisible(H2, true); }
   const down = k < 1.4 ? EASE.io(k / 1.4) : k < 2.3 ? 1 : 1 - EASE.io((k - 2.3) / 0.8);
   const tip = c.clone().add(V3(0.0, -0.02, lerp(0.75, 0.13, down))), hd = V3(-0.2, 0.15, -1).normalize();
   CK.poseHand(VEY_HAND, tip.clone().addScaledVector(hd, -0.2 * 1.9), hd, V3(0, -1, 0), -1, { RHc: [0.3, 0.2, 0.25, 0.3, 0.35], RHr: 0 }, 'R', 1.9); CK.handVisible(VEY_HAND, true); VEY_ARM.visible = true; segPlace(VEY_ARM, tip.clone().addScaledVector(hd, -0.2 * 1.9 - 1.05), tip.clone().addScaledVector(hd, -0.2 * 1.9 + 0.02));
