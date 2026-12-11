@@ -313,7 +313,7 @@ S(54.04, 55.44, 'c06_s026', 'town', { cam: (t, u) => look(V3(0.9, 11.0, townZ(11
 S(55.44, 56.94, 'c06_s027', 'town', { cam: (t, u) => { const e = EASE.io(u), P0v = TOWN_VOLC.peak; look(V3(60, 470, townTerrainH(60, 470) + 6), V3(P0v.x + 10, P0v.y - 20, lerp(220, 352, e)), 24); }, ov: (t) => { { const [px, py] = FX.project(TOWN_VOLC.peak.clone().add(V3(0, 0, -10))); g.save(); g.globalCompositeOperation = 'screen'; const gr = g.createRadialGradient(px, py, 0, px, py, W * 0.35); gr.addColorStop(0, 'rgba(255,120,50,0.42)'); gr.addColorStop(0.4, 'rgba(200,70,40,0.16)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore(); }
     if (Math.abs(t - 56.3) < 0.035) { g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = 'rgba(255,120,40,0.35)'; g.fillRect(0, 0, W, H * 0.45); g.restore(); } } });
 // s028 pan along the parapet: the old carved plaque (a mountain with flames, a year, half under moss); a child on it eating ice cream, back to the mountain
-S(56.94, 59.38, 'c06_s028', 'river', { cam: (t, u) => { const e = EASE.io(u); look(V3(-6.4, lerp(15.6, 17.6, e), RIVER_DECK + 0.9), V3(-3.6, lerp(17.5, 21.5, e), RIVER_DECK + lerp(0.5, 1.4, e)), 30); }, dof: 1, fg: () => C_ALL(kid2).concat([PARTS.ice]) });
+S(56.94, 59.38, 'c06_s028', 'river', { cam: (t, u) => { const e = EASE.io(u); look(V3(-6.4, lerp(15.6, 17.6, e), RIVER_DECK + 0.9), V3(-3.6, lerp(17.5, 21.5, e), RIVER_DECK + lerp(0.5, 2.6, e)), 28); }, dof: 1, fg: () => C_ALL(kid2).concat([PARTS.ice]) });
 
 // ================================================================ 2D devices
 function popText(t, t0, s, at, size) { const k = t - t0; if (k < 0) return; const [x, y] = at, sc = k < 0.12 ? 0.3 + 0.9 * (k / 0.12) : 1 + 0.15 * Math.exp(-(k - 0.12) * 14) * Math.cos((k - 0.12) * 40);
@@ -386,6 +386,9 @@ function frameC06(tIn) {
   ghostAt(t, st);
   // camera, live sets, render, grade, overlays
   if (!PARTS.endFill) { PARTS.endFill = new THREE.HemisphereLight(0x9fb0e0, 0x4a3020, 0); scene.add(PARTS.endFill); }
+  if (!PARTS.riverVolc) { const G2 = new THREE.Group(); const cone = new THREE.Mesh(new THREE.ConeGeometry(42, 30, 24, 1, true).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x2a2f45, fog: false })); cone.position.set(53, 135, RIVER_DECK + 6); G2.add(cone);
+    const glow = new THREE.Mesh(new THREE.CircleGeometry(2.2, 20), new THREE.MeshBasicMaterial({ color: 0xff7a3a, transparent: true, opacity: 0.6, fog: false })); glow.scale.set(1.8, 0.55, 1); glow.position.set(53, 136, RIVER_DECK + 21.0); glow.rotation.x = Math.PI / 2; G2.add(glow); scene.add(G2); PARTS.riverVolc = G2; }
+  PARTS.riverVolc.visible = Sh.id === 'c06_s028';   /* the closing image: the volcano far behind the child on the parapet */
   if (!PARTS.doorGlow) { PARTS.doorGlow = new THREE.PointLight(0xffa050, 0, 4, 1.5); PARTS.doorGlow.position.set(3.7, 1.75, 1.9); scene.add(PARTS.doorGlow); }
   PARTS.doorGlow.intensity = Sh.id === 'c06_s024' ? 9 : 0;   /* the orange forge glow on Vey's face at the door */
   PARTS.endFill.intensity = Sh.id === 'c06_s027' ? 2.4 : Sh.id === 'c06_s028' ? 1.0 : 0;   /* the night slope and the river end read as black: a cool sky / warm ground fill for these two only */
