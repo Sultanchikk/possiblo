@@ -374,12 +374,12 @@ shot('s019', 0, (t, k) => {
   useSet('town', 'lava'); hideAll(); visG(GIANT, false);
   const P0c = TOWN_VOLC.peak, spot = P0c.clone().add(V3(cr2(), 0, -11.95));
   if (k < 1.3) {
-    const hd = V3(-0.45, 0.88, -0.12).normalize(), wr = spot.clone().addScaledVector(hd, -0.12 * 3.4).add(V3(0, 0, 0.06));
-    MAGPOOL.visible = true; MAGPOOL.position.copy(spot).add(V3(0, 0, -0.02)); CK.poseHand(VPALM, wr, hd, V3(0, 0, -1), -1, { RHc: CURL.open, RHr: 0, RHf: -0.6 }, 'R', 3.4); CK.handVisible(VPALM, true); VARM.visible = true; segPlace(VARM, wr.clone().addScaledVector(hd, -0.55).add(V3(0, 0, 0.7)), wr.clone().addScaledVector(hd, 0.12));
+    const hd = V3(-0.45, 0.88, -0.12).normalize(), wr = spot.clone().addScaledVector(hd, -0.12 * 3.4).add(V3(0, 0, 0.14));
+    MAGPOOL.visible = true; MAGPOOL.position.copy(spot).add(V3(0, 0, -0.02)); CK.poseHand(VPALM, wr, hd, V3(0, 0, -1), -1, { RHc: CURL.open, RHr: 0, RHf: -0.6 }, 'R', 3.4); CK.handVisible(VPALM, true); VARM.visible = true; segPlace(VARM, wr.clone().addScaledVector(hd, -0.45).add(V3(0, 0, 0.7)), wr.clone().addScaledVector(hd, 0.3).add(V3(0, 0, -0.03)));
     const fl = clamp((k - 0.6) / 0.6, 0, 1); for (const m of [VPALM.palm, ...VPALM.f.flat(), ...VPALM.th]) m.material = fl > 0.3 ? LAVAM : CK.CONC(); VARM.material = fl > 0.8 ? LAVAM : CK.CONC();
     look(spot.clone().add(V3(0.95, -0.45, 0.62)), spot.clone().add(V3(-0.05, 0.05, 0.08)), 32);
     townOut(t, 19);
-    FX.touchCount(k, { t0: 0.1, at: spot.clone().addScaledVector(V3(-0.45, 0.88, 0), -0.08), r: 190, color: 'grey', mode: 'spin', pace: 'mid', fadeAt: 1.3, labels: false });
+    FX.touchCount(k, { t0: 0.1, at: wr.clone().addScaledVector(hd, 0.42), r: 190, color: 'grey', mode: 'spin', pace: 'mid', fadeAt: 1.3, labels: false });
   } else if (k < 2.0) {
     CK.handVisible(VPALM, false); VARM.visible = false; chdVis(VEYP, true); VEYP.home = [spot.clone().add(V3(1.2, -0.8, 0.1)), 2.5]; VEYP.keys = [[0, P0({ lean: 0.4, hz: 0.7, hp: 0.2 })]];
     castFace(VEYP, [[[0, 'normal, level, dash']], [1e9], []], [], t); VEYP._c.clear(); CK.pose(VEYP, t); const J = CK.rigC(VEYP, t);
@@ -425,7 +425,7 @@ shot('s021', 0, (t, k) => {
   else { const u = EASE.io((k - 6.2) / 1.76), base = V3(0, 20, townZ(20));
     kPose(t, [base.clone().add(V3(0.6, 0, 0)), Math.PI / 2], [[0, add(KH, { hp: -0.35, LH: [0.04, 0.22, 0.73], cL: 0.6 })]]);
     LI.home = [base.clone().add(V3(-0.5, 0.1, 0)), Math.PI / 2]; LI.keys = [[0, PK(LST, { hp: -0.35 })]]; lilia(t); LI.home = [L_BENCH, L_YAW]; LI.keys = LIKEYS;
-    look(base.clone().add(V3(0.5, -2.6 - 5 * u, 1.7 + 1.6 * u)), V3(0, gy0 - 20, townZ(gy0) + 7), 24 - 4 * u); townOut(t, 25); }
+    look(base.clone().add(V3(1.0, -4.2 - 4 * u, 2.3 + 1.4 * u)), V3(0, gy0 - 20, townZ(gy0) + 6), 24 - 4 * u); townOut(t, 25); }
 });
 
 // ================================================================ frame
