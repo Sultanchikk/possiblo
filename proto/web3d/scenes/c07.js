@@ -146,7 +146,7 @@ function bramTrack() {
   keys.push([at('s009'), wipe(0)], [at('s009', 0.5), wipe(2)], [at('s009', 1.0), wipe(4)], [at('s009', 1.5), wipe(6)], [at('s011') - 0.01, wipe(7)]);
   const free = PK(BRAM0, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip, RHa: 0.1, LH: [0.1, 0.22, 0.78], LHc: CURL.relax });
   const reach = PK(BRAM0, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip, hyw: 0.45, twist: 0.35, lean: 0.14, hx: 0.78, hy: 0.74, LF: [1.0, 0.92], RF: [0.45, 0.45], LH: [0.48, 0.44, 1.36], LHc: CURL.open, LHr: 1.4, hp: -0.25, poleL: [-0.5, 1, -0.2] });
-  const settle = PK(reach, { hx: 0.5, hy: 0.42, LF: [0.72, 0.62], RF: [0.2, 0.14], hyw: 0.75, twist: 0.08, lean: 0.1, hp: -0.12, LH: [0.45, 0.1, 1.1], poleL: [-0.5, 1, -0.4] });
+  const settle = PK(reach, { hx: 0.5, hy: 0.42, LF: [0.72, 0.62], RF: [0.2, 0.14], hyw: 0.75, twist: 0.08, lean: 0.1, hp: -0.12, LH: [0.45, 0.1, 1.1], poleL: [-0.5, 1, -0.4], RH: [0.16, -0.34, 0.8], RHa: 0.05, poleR: [-0.3, -1, -0.3] });
   keys.push([at('s011'), free], [T.reach - 0.1, free], [T.catch - 0.04, reach, 'out'], [T.catch, PK(reach, { LHc: CURL.grip }), 'snap'],
     [at('s012', 1.8), PK(settle, { LHc: CURL.grip }), 'io'], [T.letgo - 0.2, PK(settle, { LHc: CURL.grip, LH: [0.44, 0.1, 1.08] })],
     [T.letgo, PK(settle, { LHc: CURL.open, LH: [0.38, 0.12, 1.02] }), 'io'], [T.letgo + 0.8, PK(free, { hx: 0.15, hy: 0.1, LF: [0.25, 0.16], hp: 0.0 }), 'io'],
@@ -164,7 +164,11 @@ function gloves(t) {
   const handP = (s) => { const d = J['wr' + s].clone().sub(J['el' + s]).normalize(); return [J['wr' + s].clone().addScaledVector(d, 0.07), d]; };
   for (const s of ['L', 'R']) {
     const H = GLV[s]; const off = s === 'L' ? T.yank : T.rip;
-    if (t < off || t >= T.out + 0.35 || t < at('s004') - 0.5) { gloveHide(H); continue; }
+    const onT = T.out + (s === 'L' ? 0.6 : 0.9);
+    if (t < off || t >= onT || t < at('s004') - 0.5) { gloveHide(H); continue; }
+    if (t >= T.out + 0.08) {   // s016: snatched off the bench, then pulled on over the hand while walking
+      const [hp2, hd] = handP(s), u = ss((t - T.out - 0.08) / 0.22), pull = clamp((t - onT + 0.3) / 0.3, 0, 1), [p1, d1] = G_REST[s];
+      const p = p1.clone().lerp(hp2.clone().addScaledVector(hd, 0.06 * (1 - pull)), u); poseGlove(H, p, d1.clone().lerp(hd, u).normalize(), ap(J.Mc, 0, 1, 0), 0.3 + 0.3 * u); continue; }
     if (t > T.throw + 0.45) { const [p, d] = G_REST[s]; poseGlove(H, p, d, V3(0, 0, -1), 0.15); continue; }
     if (t > T.throw) { const u = (t - T.throw) / 0.45, [p0] = handP('L'), [p1, d1] = G_REST[s]; const p = p0.clone().lerp(p1, ss(u)).add(V3(0, 0, 0.35 * Math.sin(Math.PI * u)));
       const d = d1.clone().applyAxisAngle(ZUP, (1 - u) * 4 * (s === 'L' ? 1 : -1)); poseGlove(H, p, d, V3(Math.sin(u * 9) * 0.5, 0.3, -1).normalize(), 0.2); continue; }
@@ -191,13 +195,13 @@ function bramPose(t) {
   castFace(BR, B_FACE, B_TALK, t);
   const hammering = t < at('s005', 0.9);
   BR.held.L = hammering ? TONGS : null; BR.grip.L = hammering; const holdHam = hammering || t >= at('s018'); BR.held.R = holdHam ? HAM : null; BR.grip.R = holdHam;
-  if (!holdHam) { HAM.position.set(ANV.x + 0.05, ANV.y + 0.2, ANV_TOP + 0.03); HAM.quaternion.setFromEuler(new THREE.Euler(0, Math.PI / 2, 0.4)); HAM.scale.setScalar(1); }
+  if (!holdHam) { HAM.position.set(ANV.x + 0.08, ANV.y - 0.16, ANV_TOP + 0.03); HAM.quaternion.setFromEuler(new THREE.Euler(0, 0, 0.35)); HAM.scale.setScalar(1); }
   if (!hammering) { TONGS.position.set(ANV.x - 0.5, ANV.y - 0.3, ANV_TOP + 0.02); TONGS.quaternion.setFromEuler(new THREE.Euler(Math.PI / 2, 0, -1.45)); TONGS.scale.setScalar(1); }
   BR.hoffV = { L: V3(), R: V3() }; BR._c.clear(); CK.pose(BR, t);
   if (hammering) { CK.fit(BR, 'L', t, BAR_ON, () => TONGS.userData.tip());
     const tb = BT.blows.reduce((a, b) => Math.abs(b - t) < Math.abs(a - t) ? b : a), w = ss(1 - Math.abs(t - tb) / 0.14);
     if (w > 0) CK.fit(BR, 'R', t, BAR_ON.clone().add(V3(0, 0, 0.02)), () => HAM.userData.face(), w); }
-  if (t >= T.catch - 0.01 && t < T.letgo) { const J = rig('K', story(t)); const d = J.wrL.clone().sub(J.elL).normalize(); CK.fit(BR, 'L', t, J.wrL.clone().addScaledVector(d, -0.06), CK.fistAt(BR, 'L')); }
+  if (t >= T.catch - 0.01 && t < T.letgo) { const J = rig('K', story(t)); const d = J.wrL.clone().sub(J.elL).normalize(); CK.fit(BR, 'L', t, J.wrL.clone().addScaledVector(d, 0.035), CK.fistAt(BR, 'L')); }
   TONGS.userData.heat(t < at('s005') ? 0.85 : clamp(0.85 - (t - at('s005')) * 0.25, 0.25, 1));
   FORGE_LIVE.bar.visible = false;
 }
@@ -343,8 +347,8 @@ shot(at('s012'), 's012', (t, k) => {
   const J = rig('K', story(t)), wr = J.wrL.clone();
   if (k < 1.5) {
     { const B = CK.rigC(BR, t), fd = J.wrL.clone().sub(J.elL).normalize(), sd = fd.clone().cross(V3(0, 0, 1)).normalize();
-      const cand = [1, -1].map(k2 => wr.clone().addScaledVector(sd, 0.5 * k2).add(V3(0, 0, 0.2))); const score = c => Math.min(c.distanceTo(J.hc), c.distanceTo(B.hc), c.distanceTo(J.neck)) - (c.y > FORGE_Y1 - 0.3 ? 9 : 0);
-      const cp = score(cand[0]) > score(cand[1]) ? cand[0] : cand[1]; look(cp, wr.clone().add(V3(0, 0, -0.03)), 40); }
+      const bd = B.wrL.clone().sub(wr); bd.z = 0; bd.normalize(); const cand = [1, -1].map(k2 => wr.clone().addScaledVector(sd, 0.34 * k2).addScaledVector(bd, 0.22).add(V3(0, 0, 0.36))); const score = c => Math.min(c.distanceTo(J.hc), c.distanceTo(B.hc), c.distanceTo(J.neck)) - (c.y > FORGE_Y1 - 0.3 ? 9 : 0);
+      const cp = score(cand[0]) > score(cand[1]) ? cand[0] : cand[1]; look(cp, wr.clone().lerp(B.wrL, 0.2).add(V3(0, 0, -0.02)), 40); }
     forgeFrame(t, 'night_rain', 13);
     FX.touchCount(k + 0.15, { t0: 0.15, at: wr, r: 170, color: 'orange', pace: 'mid', tint: '#ffd7a8' });
   } else {   // profile two-shot across the anvil, still holding; a ghost of a little girl's hand flickers over the grip
@@ -408,7 +412,7 @@ shot(at('s019'), 's019', (t, k) => {
   const ph = k * 2.4 * Math.PI, walk = add(KST, { lean: 0.12, hz: 0.78 + 0.015 * Math.cos(ph * 2), LF: [0.2 * Math.sin(ph), 0.12], RF: [-0.2 * Math.sin(ph), -0.12], LFz: 0.06 * Math.max(0, Math.sin(ph)), RFz: 0.06 * Math.max(0, -Math.sin(ph)), LH: [0.05 - 0.1 * Math.sin(ph), 0.22, 0.75], RH: [0.05 + 0.1 * Math.sin(ph), -0.22, 0.75], cL: 0.9, cR: 0.9 });
   setK([V3(FORGE_X1 + 2.4, -2.2 - 1.15 * k, 0), -Math.PI / 2], [[0, walk]]); common(t, true, false); sparks(t, []);
   const u = EASE.io(k / 2.53);
-  look(V3(FORGE_X1 + 1.2 - 0.3 * u, -7.6 - 1.6 * u, 1.5 + 0.9 * u), V3(FORGE_X1 + 0.6 + 0.9 * u, 0.5, 1.4 + 0.1 * u), 30 - 6 * u);
+  look(V3(FORGE_X1 + 3.7, 1.6 + 2.5 * u, 1.8 + 0.5 * u), V3(FORGE_X1 + 1.7, -5.5, 0.9), 26 - 4 * u);
   forgeFrame(t, 'ext_night', 20, { rain: 170 });
 });
 // ---------------------------------------------------------------- s020/s021: home: TOP-DOWN on the bed, gloves on; then the alarm clock insert (two tries at the knob, set to six)
