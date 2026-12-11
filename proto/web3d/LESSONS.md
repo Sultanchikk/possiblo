@@ -97,6 +97,14 @@ Every session adds what it learned here, so the next session starts smarter. New
 - A scratch insert where both hands met in front of the belly fused into one lump → hold the scratched forearm out level, shoot it side-on, and end the scratch line at the hand's projection on the forearm axis; a white line on a white highlight needs a dark edge.
 - A strip script given a relative output dir after a `cd` writes nowhere → pass absolute paths to render scripts.
 
+- New props in a shot whose `fg` lists the cast render behind the cast (the fg layer is drawn over everything) → add every new mesh that must sit in front to that shot's `fg` list.
+- A palm resting on a rim seen from above the rim plane reads as hovering or pointing → for contact on a thin edge put the camera at rim height so the edge is a line under the palm.
+
+- A seated child whose shoulders sat at table height had his reaching arm pass under the tabletop (only the hand showed, armless) → raise the seated character (home z) until the forearm can lie on the table; `hz` alone did not lift him.
+
+- Props aimed with `cam.position` jumped on a shot's first frame (the camera is still the previous shot's) → derive camera-relative directions from the shot's own camera formula.
+- Near-miss arms aimed at the lens overlapped the target hand on screen or filled the frame → move them parallel to the image plane, aim at the hand's middle (not the wrist), and make sleeves long enough to leave the frame.
+
 ## Chunks c07-c09 (ch-d, 2026-12-11)
 - A giant (Vey, 3 m) in a 3.6 m room blocks every camera placed "in front of the action" → put the camera behind the small character (Bram) and shoot past him at the giant; check each still for a foreground body filling the frame → `scenes/c08.js` s002b/s002d.
 - A dent/normal built from `armDir × up` breaks when the arm hangs straight down (zero cross product) → build normals from the body frame (`ap(J.Mc, 1, 0, 0)`) projected off the bone → c08 `DENT`.
@@ -223,3 +231,9 @@ Every session adds what it learned here, so the next session starts smarter. New
 - Same-colour props on the same-colour anvil vanish (c09 bars) → props that carry the story get a value/temperature that contrasts with what they lie on (hot glow vs cold dark), and nothing that matters leaves frame before the cut.
 - A line names a place ("one bridge") that the set does not have → build the cheapest real object (river ribbon + deck box) in the scene file and frame it in the bottom third under the chalk circle.
 - Fresh stills looked right but the 3 fps strip (one page renders many times in order) showed c08 s003 as a black frame: CK.fit stores its IK offsets in ch.hoffV and nothing resets them, so a fit in an earlier shot bent Vey's arm in every later frame → reset ch.hoffV = {} for every cast character at the top of each frame (hideAll), and judge a shot from a sequential render, not from a one-frame still.
+
+## ch-e (c11/c12, round 13)
+- **A raised hand behind a wall is no hand.** s023's "water on the red-hot arm" put the arm at chest height behind a parapet. Before you frame an action, check that the acting limb is above every foreground edge from the camera.
+- **Stone faces: ink goes dark.** White face strokes (brows, lids, mouth) on a stone or grey face read as stickers or second brows. Swap face material index 0 to a near-black groove colour while the face is stone (`VB.FACE_STONE`), and keep the rim on stone matte. A bright fresnel rim reads as a glass helmet.
+- **The arm makes the contact, not the head.** For a palm on someone's cheek, stand far enough away that the arm is nearly straight and lean the torso back slightly. If the heads overlap, the hand reads as a stub coming out of a face.
+- **Two black hands need a colour split.** When one hand covers another and both are black, give the covering hand the material of its arm (stone grey), or nobody can tell whose hand is on top.
