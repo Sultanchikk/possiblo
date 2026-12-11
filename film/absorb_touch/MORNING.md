@@ -13,7 +13,7 @@ Status per chunk (updated by the lead through the night):
 | c07 | ch-D | first pass in main | lead review pending | — | |
 | c08 | ch-D | v1 in main (50.25 s) | — | — | |
 | c09 | ch-D | — | — | — | |
-| c10 | ch-E | first pass in main (DUR 43.22) | rendering v2 | — | |
+| c10 | ch-E | first pass in main (43.22 s) | full render 1297/1297 checked, 4 notes sent | mixed (−14 LUFS) | preview sent to you |
 | c11 | ch-E | first build in main (73.42 s) | — | — | |
 | c12 | ch-F | first pass in main (62.44 s) | — | — | |
 | c13 | ch-F | — | — | — | |
