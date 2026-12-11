@@ -329,7 +329,11 @@ function renderFrame(t) {
   if (S.who.includes('LILH')) setVis(LIL, false);
   if (S.who.includes('VH')) { BTOP.position.z = 0.16 - 0.07 * pump(t); BBAG.scale.z = 1 - 0.45 * pump(t); CK.pose(VH, t); }
   if (S.who.includes('LIL') && t > 17.5 && t < 19.5) { const w = t < 18.9 ? tr(t, 17.62, 18.3) : tr(t, 19.0, 19.45), off = t < 18.9 ? ss((t - 18.32) / 0.22) : 0, pt = BOOK.clone().add(V3(0.045 - 0.32 * off, -0.07 + 0.12 * w - 0.08 * off, 0.05 + 0.14 * off));   /* after the line the hand lifts back off the page so it reads */ CK.fit(LIL, 'R', t, pt, CK.palmAt(LIL, 'R'), 1); }
-  props(t, S); sparks(S.set === 'forge' ? t : -9); puffs(t);
+  props(t, S);
+  // the bar in the tongs lies ON the anvil face while he hammers (it hung in the air over the barrel): shift the left wrist by the tip error, re-pose
+  if (PR.tongs.visible && t >= 23.0 && t < 24.85 && S.who.includes('K')) { const at = FORGE_ANVIL.clone().add(V3(-0.02, 0, 0.93)), d = V3(), w = env(t, 23.0, 24.85, 0.15);
+    for (let it = 0; it < 3; it++) { d.add(at.clone().sub(PR.tongs.userData.tip())); const dd = d.clone(); KX.ht.L = (tt, J) => [J.wrL.clone().add(dd), w]; cache.clear(); kPose(t); props(t, S); } KX.ht.L = null; }
+  sparks(S.set === 'forge' ? t : -9); puffs(t);
   const cm = S.cam(u); let pos = cm[0].clone(); if (S.shake) pos.add(V3(Math.sin(t * 7.3) * 0.02, Math.sin(t * 5.1 + 1) * 0.02, Math.sin(t * 6.2 + 2) * 0.015));
   look(pos, cm[1], cm[2], cm[3] || 0); cam.updateMatrixWorld();
   if (S.set === 'forge') { FORGE_LIVE.front.visible = cam.position.y > FORGE_Y0 || !!FORGE_VAR.ext; forgeLive(t); FORGE_LIVE.hammer.visible = false; } else if (S.set === 'town') { townLive(t); TW.roofer._c.clear(); } else riverLive(t);
