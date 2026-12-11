@@ -2,7 +2,7 @@
 //#include sets/forge.js
 K_BLIND = false; if (typeof K_BAND !== 'undefined') K_BAND = false; if (typeof CALM !== 'undefined') CALM = 1;   // absorb_touch: no head band (lead 2026-12-11); guarded until the core flag reaches this branch
 K_FACE = [[[0, 'calm']], [0.6, 2.4, 4.4, 6.4], []];
-HOME.K = [V3(1.25, 2.55, 0), -0.75];
+HOME.K = [V3(2.3, 3.3, 0), -1.1];
 const KSTAND = P({ twist: 0.05, lean: 0.03, hz: 0.83, hp: -0.02, LF: [0.06, 0.12], RF: [-0.04, -0.12], LH: [0.04, 0.24, 0.79], RH: [0.06, -0.24, 0.8],
   poleL: [-0.3, 0.5, -1], poleR: [-0.3, -0.5, -1], idle: 1 });
 KEYS = { K: [[0, KSTAND], [30, KSTAND]] };
@@ -22,7 +22,7 @@ const TESTS = [
   // 5 moon: slab across the floor and the chalk wall, red throb in the window
   { v: 'moon', cam: [V3(-1.6, 1.0, 1.6), V3(1.4, 5.8, 1.3), 19], k: false },
   // 6 dawn: grey shaft through the broken door, dead embers
-  { v: 'dawn', cam: [V3(-3.0, 5.2, 1.7), V3(1.5, 2.0, 0.6), 19], k: true },
+  { v: 'dawn', cam: [V3(-2.2, 5.5, 1.55), V3(1.8, 2.0, 0.6), 19], k: true },
     // 7 top-down over the anvil, lantern swinging, fire from the frame edge
   { v: 'fire', cam: [V3(0.05, 4.05, 3.35), V3(0.2, 4.3, 0.5), 18], k: false },
   // 8 forge_exterior dusk: down the lane to the orange door, sparks from the chimney

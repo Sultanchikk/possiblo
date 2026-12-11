@@ -13,6 +13,7 @@ Every session adds what it learned here, so the next session starts smarter. New
 6. Golden stills (`golden/`, list in `golden/LIST.txt`): add 1–3 stills of every new approved scene, so later core changes are checked against it too.
 
 ## Style (look, light, colour, sets)
+- A weak point/spot light under the cel step paints a hard disc or cone edge (forge wall, red window light) → switch weak lights off instead of dimming them, put a weak glow into an emissive material (window view throbs) → `sets/forge.js` (bx-sets).
 - Ambient light flattens the cel shading → light only with spot/point/directional lights → README gotcha.
 - Plain additive light cones wash out low cameras → fresnel cone shader → `scenes/metro.js` (shaft), candidate for the core.
 - Neon street was too purple and too saturated vs the reference (sat 0.43–0.60 vs 0.30–0.43) → measure thirds of the frame and grade to match → `scenes/street.js` `grade()`.
@@ -33,6 +34,8 @@ Every session adds what it learned here, so the next session starts smarter. New
 - Eyes without the blindfold: `K_BLIND = false` draws the coach's eye and brow set on Kirito → user approved the look 2026-12-10.
 
 ## Pipeline and tools
+- `Material.clone()` of a `toon()` drops the cel shader (onBeforeCompile is not copied): the copy renders as plain white Lambert (a white octagon under a lantern) → make a fresh `toon()` instead of cloning → `sets/forge.js` (bx-sets).
+- `BoxGeometry` ±x faces map u along z: a long thin box gets its texture stretched into streaks → rotate the map (`map.rotation`, `map.center`) or use a plane → `sets/river.js` parapet (bx-sets).
 - Software GL in the cloud: ~4 s per frame, same image as Metal (diff 0.1/255) → `render_par.sh` with `nproc` jobs.
 
 ## Cast (bx-cast, 2026-12-11)

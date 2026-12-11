@@ -125,7 +125,7 @@ function forgeWindowView(season) {
     const hy = season === 'red' ? 0.74 : 0.42; c.fillStyle = wallC; c.fillRect(0, h * hy, w, h); if (season !== 'red') { c.fillStyle = night ? '#0a0c14' : '#4a3a30'; c.beginPath(); c.moveTo(-20, h * 0.44); c.lineTo(w * 0.5, h * 0.3); c.lineTo(w + 20, h * 0.44); c.fill(); }
     if (season === 'snow') { c.fillStyle = '#f4f6fa'; c.beginPath(); c.moveTo(-20, h * 0.42); c.lineTo(w * 0.5, h * 0.28); c.lineTo(w + 20, h * 0.42); c.lineTo(w + 20, h * 0.44); c.lineTo(w * 0.5, h * 0.31); c.lineTo(-20, h * 0.45); c.fill(); }
     for (let i = 0; i < 300; i++) { c.fillStyle = `rgba(0,0,0,${r() * 0.12})`; c.fillRect(r() * w, h * 0.45 + r() * h * 0.55, 4 + r() * 20, 2 + r() * 8); }
-    c.fillStyle = night ? (season === 'red' ? '#ff9a4a' : '#ffc878') : '#3a3a48'; c.fillRect(w * 0.62, h * 0.55, w * 0.18, h * 0.22); c.fillStyle = 'rgba(0,0,0,.5)'; c.fillRect(w * 0.705, h * 0.55, 5, h * 0.22);
+    if (season !== 'red') c.fillStyle = night ? (season === 'red' ? '#ff9a4a' : '#ffc878') : '#3a3a48'; c.fillRect(w * 0.62, h * 0.55, w * 0.18, h * 0.22); c.fillStyle = 'rgba(0,0,0,.5)'; c.fillRect(w * 0.705, h * 0.55, 5, h * 0.22);
     // a branch of the tree in the lane, by season
     const leaf = { autumn: ['#e8a030', '#c85a20', '#f0c040'], spring: ['#ffd0e0', '#f4a8c8', '#ffffff'], summer: ['#3a8a3a', '#5aa848', '#2a6a2a'], snow: null, night: null, red: null, dawn: null }[season];
     c.strokeStyle = night ? '#05060a' : '#2a1e16'; c.lineCap = 'round';
@@ -205,7 +205,7 @@ function buildForge() {
     const dT = forgePlankTex(dw, FORGE_DOOR.h, 21, { base: '#c4581c', tint: '230,110,40', pw: 0.2, extra: (c, w, h, PX, rr) => { for (let i = 0; i < 160; i++) { c.fillStyle = `rgba(90,56,30,${0.4 + rr() * 0.5})`; c.beginPath(); c.ellipse(rr() * w, (rr() < 0.5 ? rr() * 0.15 : 0.85 + rr() * 0.15) * h, 2 + rr() * 14, 1 + rr() * 5, rr() * 3, 0, 7); c.fill(); }
       const g2 = c.createLinearGradient(0, 0, 0, h); g2.addColorStop(0, 'rgba(10,6,4,.35)'); g2.addColorStop(0.2, 'rgba(10,6,4,0)'); g2.addColorStop(0.9, 'rgba(10,6,4,0)'); g2.addColorStop(1, 'rgba(30,16,8,.45)'); c.fillStyle = g2; c.fillRect(0, 0, w, h); } });
     const leaf = new THREE.Mesh(new THREE.BoxGeometry(0.05, dw - 0.04, FORGE_DOOR.h - 0.04), [toon('#8a4a20', '#3a1a08'), toon('#8a4a20', '#3a1a08'), toon('#ffffff', '#5a2a10', { map: dT, rimAmt: 0, mid: '#a85a28' }), toon('#ffffff', '#5a2a10', { map: dT, rimAmt: 0 }), toon('#8a4a20', '#3a1a08'), toon('#8a4a20', '#3a1a08')]);
-    leaf.material[2].map = dT; leaf.position.set(0, dw / 2, FORGE_DOOR.h / 2); leaf.castShadow = true; leaf.receiveShadow = true; leaf.add(new THREE.Mesh(leaf.geometry, inkMat(0.008))); G2.add(leaf);
+    leaf.material[0] = toon('#ffffff', '#5a2a10', { map: dT, rimAmt: 0, mid: '#a85a28' }); leaf.material[1] = toon('#ffffff', '#5a2a10', { map: dT, rimAmt: 0, mid: '#a85a28' }); leaf.material[2] = leaf.material[3] = toon('#8a4a20', '#3a1a08'); leaf.position.set(0, dw / 2, FORGE_DOOR.h / 2); leaf.castShadow = true; leaf.receiveShadow = true; leaf.add(new THREE.Mesh(leaf.geometry, inkMat(0.008))); G2.add(leaf);
     const brace = forgeDark('#a84a18', '#3a1406'), iron = forgeDark('#2a2624', '#0a0908', { rim: '#ff9a50', rimAmt: 0.7 });
     for (const z of [0.35, FORGE_DOOR.h - 0.4]) { const b = M(new THREE.BoxGeometry(0.03, dw - 0.12, 0.1), brace, 0.004); scene.remove(b); b.position.set(-0.04, dw / 2, z); G2.add(b);
       const hs = M(new THREE.BoxGeometry(0.012, 0.6, 0.045), iron, 0.003); scene.remove(hs); hs.position.set(-0.06, 0.32, z); G2.add(hs); }
@@ -251,7 +251,7 @@ function buildForge() {
       fs.push([0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]); const hg = geo(vs, fs); const hood = M(hg, hoodM, 0.012); hood.material.side = THREE.DoubleSide;
       box(0.62, 0.78, FORGE_H - z1, hoodM, [hx - 0.15, hy, (FORGE_H + z1) / 2], 0.01);
       box(bw * 1.3, bd * 1.24, 0.06, hoodM, [hx - 0.15, hy, z0 - 0.02], 0.006);
-      const riv = flatM('#6a5a4a'); for (let k = 0; k < 14; k++) { const u = k / 13, m = new THREE.Mesh(new THREE.SphereGeometry(0.014, 6, 4), riv); m.position.set(hx - 0.15 + bw * 0.62 + 0.01, hy - bd * 0.6 + u * bd * 1.2, z0 + 0.06); scene.add(m); } }
+      const riv = forgeDark('#4a3e36', '#120c0a', { rim: '#ffb070', rimAmt: 0.6 }); for (let k = 0; k < 14; k++) { const u = k / 13, m = new THREE.Mesh(new THREE.SphereGeometry(0.014, 6, 4), riv); m.position.set(hx - 0.15 + bw * 0.62 + 0.01, hy - bd * 0.6 + u * bd * 1.2, z0 + 0.06); scene.add(m); } }
     // tuyere pipe from the bellows into the pot, the bellows (leather wedge between boards) on a frame, the lever pole and chain
     const leather = forgeDark('#5a3424', '#1e0e08', { mid: '#3e2216', rimAmt: 0.7 });
     forgeRod(V3(hx - 0.2, hy + 0.85, 0.62), V3(hx + 0.02, hy + 0.35, 0.72), 0.045, hoodM, 0.005);
@@ -393,13 +393,24 @@ function buildForge() {
     for (const [x, y, sc, rz] of [[3.2, 5.5, 1, 0.2], [3.55, 5.35, 0.85, -0.3], [3.35, 5.0, 0.9, 0.9]]) { const m = M(geo(...ellipGeo(0.24 * sc, 0.2 * sc, 0.32 * sc, 18, 10, (x2, y2, z2) => [x2 * (1 - 0.2 * Math.max(0, z2) / 0.3), y2, z2])), sack, 0.007); m.position.set(x, y, 0.3 * sc); m.rotation.z = rz; }
     for (let k = 0; k < 14; k++) { const m = M(new THREE.BoxGeometry(0.05 + r() * 0.5, 0.03 + r() * 0.06, 0.02 + r() * 0.04), iron, 0.003); m.position.set(-3.5 + r() * 0.5, FORGE_Y1 - 0.4 - r() * 0.4, 0.03 + r() * 0.2); m.rotation.set(r() * 0.5, r() * 0.5, r() * 3); }
     const bk = new THREE.CylinderGeometry(0.17, 0.14, 0.3, 16, 1, true).rotateX(Math.PI / 2); const bm2 = forgeDark('#4a4642', '#121110', { rim: '#ffb070', rimAmt: 1 }); bm2.side = THREE.DoubleSide; M(bk, bm2, 0.005).position.set(-0.75, 4.75, 0.15); }
+  // ---- more working clutter on the bare stretch of back wall right of the tally: a cart wheel waiting for a new tyre, a bow saw, a coil of wire, a bundle of hoops
+  { const r2 = rng(121), wood = forgeDark('#6a4a30', '#1e1208', { mid: '#4a3220' }), iron = forgeDark('#3a3632', '#0e0c0a', { rim: '#ffb070', rimAmt: 1 });
+    const wx = 3.25, wy = FORGE_Y1 - 0.25; const rim = M(new THREE.TorusGeometry(0.55, 0.035, 6, 36), wood, 0.005); rim.position.set(wx, wy, 0.58); rim.rotation.set(Math.PI / 2 - 0.18, 0, 0);
+    const hub = M(new THREE.CylinderGeometry(0.09, 0.09, 0.18, 12), wood, 0.004); hub.position.set(wx, wy, 0.58); hub.rotation.set(-0.18, 0, 0);
+    for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5; forgeRod(V3(wx, wy + 0.0, 0.58), V3(wx + Math.cos(a) * 0.52, wy - Math.sin(a) * 0.52 * Math.sin(0.18), 0.58 + Math.sin(a) * 0.52 * Math.cos(0.18)), 0.016, wood, 0.003); }
+    const tyre = M(new THREE.TorusGeometry(0.57, 0.012, 4, 36), iron, 0.003); tyre.position.set(wx + 0.25, wy + 0.05, 1.05); tyre.rotation.set(Math.PI / 2 - 0.25, 0, 0.2);
+    // bow saw on two nails
+    forgeRod(V3(2.75, FORGE_Y1 - 0.04, 2.0), V3(3.75, FORGE_Y1 - 0.04, 2.0), 0.012, iron, 0.002);
+    forgeRod(V3(2.75, FORGE_Y1 - 0.05, 2.0), V3(2.82, FORGE_Y1 - 0.05, 2.45), 0.02, wood, 0.003); forgeRod(V3(3.75, FORGE_Y1 - 0.05, 2.0), V3(3.68, FORGE_Y1 - 0.05, 2.45), 0.02, wood, 0.003); forgeRod(V3(2.8, FORGE_Y1 - 0.05, 2.3), V3(3.7, FORGE_Y1 - 0.05, 2.3), 0.016, wood, 0.003);
+    for (let k = 0; k < 3; k++) { const c = M(new THREE.TorusGeometry(0.16 - k * 0.012, 0.006, 4, 24), iron, 0.002); c.position.set(3.55, FORGE_Y1 - 0.05, 1.45 - k * 0.01); c.rotation.set(Math.PI / 2 + 0.1 * k, 0, 0); }
+    for (let k = 0; k < 4; k++) forgeRod(V3(2.6 + k * 0.05, FORGE_Y1 - 0.08, 0.02), V3(2.55 + k * 0.07, FORGE_Y1 - 0.04, 1.3 + r2() * 0.3), 0.01, iron, 0.002); }
   // ---- the hanging lantern on a chain from the centre beam (swings a little so shadows breathe)
   { const G2 = new THREE.Group(); G2.position.set(-1.0, 2.6, FORGE_H - 0.46); scene.add(G2); FORGE_LIVE.lantern = G2;
     const iron = forgeDark('#2a2624', '#0a0908', { rim: '#ffb070', rimAmt: 1 });
     for (let k = 0; k < 8; k++) { const lk = M(new THREE.TorusGeometry(0.02, 0.005, 5, 10), iron, 0.002); scene.remove(lk); lk.position.set(0, 0, -k * 0.04); lk.rotation.set(0, (k % 2) * Math.PI / 2, 0); G2.add(lk); }
-    const cage = M(new THREE.CylinderGeometry(0.07, 0.09, 0.2, 8, 1, true).rotateX(Math.PI / 2), iron, 0.003); scene.remove(cage); cage.material = cage.material.clone(); cage.material.side = THREE.DoubleSide; cage.position.z = -0.44; G2.add(cage);
+    const cage = M(new THREE.CylinderGeometry(0.07, 0.09, 0.2, 8, 1, true).rotateX(Math.PI / 2), iron, 0.003); scene.remove(cage); cage.material = forgeDark('#2a2624', '#0a0908', { rim: '#ffb070', rimAmt: 0.6 }); cage.material.side = THREE.DoubleSide;   // a fresh toon (Material.clone() drops the cel shader) cage.position.z = -0.44; G2.add(cage);
     const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.085, 0.18, 12).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: hex('#ffd890'), transparent: true, opacity: 0.4 })); glass.position.z = -0.44; G2.add(glass); FORGE_LIVE.lanternGlass = glass;
-    const capM = M(new THREE.ConeGeometry(0.11, 0.08, 8).rotateX(Math.PI / 2), iron, 0.003); scene.remove(capM); capM.position.z = -0.3; G2.add(capM); }
+    const capM = M(new THREE.ConeGeometry(0.11, 0.08, 8).rotateX(Math.PI / 2), toon('#1a1816', '#050404', { rimAmt: 0 }), 0.003); scene.remove(capM); capM.position.z = -0.3; G2.add(capM); }
 
   // ---- sparks (streaks rising from the fire), dust in the shafts, rain outside the door, leaves/snow outside the window
   { const n = 90, pos = new Float32Array(n * 6), sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
@@ -430,7 +441,7 @@ function buildForgeExterior() {
   const st2 = toon('#a08a78', '#1c1418', { map: forgeStoneTex(9, FORGE_H, 16, { sootTop: 0.35 }), rimAmt: 0, mid: '#4e3a34', step: 0.4 });
   reg(forgeWallFace(V3(FORGE_X0 - 0.5, FORGE_Y0 - 0.5, 0), V3(0, -1, 0), 8.95, FORGE_H, [[2.4, 1.2, 3.4, 2.3]], st2));
   // the window in the front wall glows (warm square seen from the street at night)
-  FORGE_LIVE.extWin = reg(plane(1.0, 1.1, new THREE.MeshBasicMaterial({ color: hex('#ffb060') }), V3(FORGE_X0 - 0.5 + 8.95 - 2.9, FORGE_Y0 - 0.52, 1.75), V3(0, -1, 0)));
+  FORGE_LIVE.extWin = reg(plane(1.0, 1.1, new THREE.MeshBasicMaterial({ color: hex('#ffb060'), map: texCanvas(64, 72, (c, w, h) => { const g3 = c.createLinearGradient(0, 0, 0, h); g3.addColorStop(0, '#ffd8a0'); g3.addColorStop(1, '#c86a30'); c.fillStyle = g3; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(60,30,14,.5)'; c.fillRect(0, h * 0.55, w, h * 0.45); c.fillStyle = '#1a120c'; c.fillRect(w / 2 - 2, 0, 4, h); c.fillRect(0, h / 2 - 2, w, 4); c.strokeStyle = '#1a120c'; c.lineWidth = 6; c.strokeRect(0, 0, w, h); }) }), V3(FORGE_X0 - 0.5 + 8.95 - 2.9, FORGE_Y0 - 0.52, 1.75), V3(0, -1, 0)));
   // reveal of the door opening (the wall's thickness), a step, the sign board
   const rev = toon('#6a5848', '#1a1210', { rimAmt: 0 }); for (const y of [FORGE_DOOR.y0, FORGE_DOOR.y1]) reg(box(0.48, 0.02, FORGE_DOOR.h, rev, [FORGE_X1 + 0.22, y, FORGE_DOOR.h / 2], 0));
   reg(box(0.48, FORGE_DOOR.y1 - FORGE_DOOR.y0, 0.02, rev, [FORGE_X1 + 0.22, (FORGE_DOOR.y0 + FORGE_DOOR.y1) / 2, FORGE_DOOR.h], 0));
@@ -478,7 +489,9 @@ function buildForgeExterior() {
     const iron = forgeDark('#2a2624', '#0a0908', { rim: '#ffb070', rimAmt: 1 }); reg(forgeRod(V3(FORGE_X1 + 6.5, 9, 3.6), V3(FORGE_X1 + 5.6, 9, 3.6), 0.03, iron)); reg(box(0.3, 0.3, 0.4, iron, [FORGE_X1 + 5.55, 9, 3.35], 0.004));
     FORGE_LIVE.laneBulb = reg(new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.22, 0.26), new THREE.MeshBasicMaterial({ color: hex('#ffe0b0') }))); FORGE_LIVE.laneBulb.position.set(FORGE_X1 + 5.55, 9, 3.3); scene.add(FORGE_LIVE.laneBulb); }
   // chimney sparks + smoke (streaks rising from the stack)
-  { const n = 50, pos = new Float32Array(n * 6), sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  { const n = 140, pos = new Float32Array(n * 6), sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const smT = texCanvas(64, 64, (c) => { const g2 = c.createRadialGradient(32, 32, 0, 32, 32, 32); g2.addColorStop(0, 'rgba(255,255,255,.55)'); g2.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g2; c.fillRect(0, 0, 64, 64); });
+    FORGE_LIVE.chimSmoke = []; for (let k = 0; k < 14; k++) { const sp = reg(new THREE.Sprite(new THREE.SpriteMaterial({ map: smT, transparent: true, depthWrite: false, color: hex('#6a6070'), opacity: 0.4 }))); scene.add(sp); FORGE_LIVE.chimSmoke.push([sp, r(), r()]); }
     FORGE_LIVE.chimSparks = reg(new THREE.LineSegments(sg, new THREE.LineBasicMaterial({ color: hex('#ffb050'), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }))); FORGE_LIVE.chimSparks.frustumCulled = false; scene.add(FORGE_LIVE.chimSparks);
     FORGE_LIVE.chimSeeds = Array.from({ length: n }, () => [r(), r(), r()]); }
   for (const m of E) m.visible = false;
@@ -556,7 +569,7 @@ function forgeLights() {
   add('laneLamp', new THREE.PointLight(hex('#ffd8a0'), 0, 8, 1.4)).position.set(FORGE_X1 + 5.55, 9, 3.1);
   const cs = add('cellar', new THREE.SpotLight(hex('#ff9a50'), 0, 6, 0.38, 0.5, 1.2), V3(FORGE_TRAP.x + 0.2, FORGE_TRAP.y + 0.3, -2.6)); cs.position.set(FORGE_TRAP.x - 0.4, FORGE_TRAP.y - 0.3, 1.6); cs.castShadow = true; cs.shadow.mapSize.set(1024, 1024); cs.shadow.camera.near = 0.5; cs.shadow.camera.far = 6;
   { const a = cs.position.clone(), d = cs.target.position.clone().sub(a), at = z => a.clone().addScaledVector(d, (z - a.z) / d.z); FORGE_LIVE.shafts.cellar = forgeShaft(at(-0.05), at(-2.58), 0.5, 0.7, '#ffb070', 0.3); }
-  add('cellarFill', new THREE.PointLight(hex('#ff9a50'), 0, 4.5, 1.6)).position.set(FORGE_TRAP.x + 0.3, FORGE_TRAP.y + 0.4, -2.2);
+  add('cellarFill', new THREE.PointLight(hex('#ff9a50'), 0, 9, 0.6)).position.set(FORGE_TRAP.x + 0.3, FORGE_TRAP.y + 0.4, -2.2);
   // bar glow on the anvil
   add('bar', new THREE.PointLight(hex('#ff9a40'), 2.5, 1.6, 1.6)).position.set(FORGE_ANVIL.x - 0.25, FORGE_ANVIL.y - 0.1, 0.98);
 }
@@ -566,7 +579,7 @@ const FORGE_VARIANTS = {
   day:        { fire: 0.8, win: 1, door: 0, moon: 0, lamp: 0, lantern: 0, red: 0, bar: 1, sparks: 1, dust: 1, rain: 0, doorAng: 0, season: 'autumn', fog: '#1a1210', grade: 'day' },
   night_rain: { fire: 0.55, win: 0, door: 1, moon: 0, lamp: 0.6, lantern: 0, red: 0, bar: 0.6, sparks: 0.5, dust: 0.2, rain: 1, doorAng: 1.35, season: 'night', fog: '#0c0a10', grade: 'night' },
   embers:     { broken: 1, fire: 0.14, win: 0, door: 0.9, moon: 0, lamp: 1, lantern: 0, red: 0, bar: 0, sparks: 0.1, dust: 0.1, rain: 1, doorAng: 1.5, season: 'night', fog: '#07070c', grade: 'night' },
-  moon:       { broken: 1, fire: 0.04, win: 0, door: 0, moon: 1, lamp: 0, lantern: 0, red: 1, bar: 0, sparks: 0, dust: 0.7, rain: 0, doorAng: 1.5, season: 'red', fog: '#06070e', grade: 'moon' },
+  moon:       { broken: 1, fire: 0.04, win: 0, door: 0, moon: 1, lamp: 0, lantern: 0, red: 1, bar: 0, sparks: 0, dust: 0.3, rain: 0, doorAng: 1.5, season: 'red', fog: '#06070e', grade: 'moon' },
   ext_dusk:   { fire: 1.0, win: 0, door: 0, moon: 0, lamp: 0.6, lantern: 0.7, red: 0, bar: 1, sparks: 1, dust: 0, rain: 0, doorAng: 1.62, season: 'night', fog: '#2a3050', grade: 'dusk', ext: 1, sky: 1.0 },
   ext_night:  { fire: 0.8, win: 0, door: 0, moon: 0, lamp: 0.6, lantern: 0.7, red: 0, bar: 1, sparks: 1, dust: 0, rain: 1, doorAng: 0.4, season: 'night', fog: '#141826', grade: 'night', ext: 1, sky: 0.75 },
   cellar:     { fire: 1.0, win: 0, door: 0, moon: 0, lamp: 0, lantern: 0, red: 0, bar: 0, sparks: 0, dust: 1, rain: 0, doorAng: 0, season: 'night', fog: '#120a06', grade: 'warm', cellar: 1 },
@@ -591,7 +604,7 @@ function forgeSetVariant(name) {
   FORGE_LIVE.skyM.map = forgeSkyTex(FORGE_VAR.ext ? (FORGE_VAR.sky > 0.5 ? 'dusk' : 'night') : 'night'); FORGE_LIVE.skyM.needsUpdate = true; for (const m of FORGE_LIVE.cellar) m.visible = !!FORGE_VAR.cellar; FORGE_LIVE.shafts.cellar.visible = !!FORGE_VAR.cellar;
   if (FORGE_VAR.ext) { FORGE_LIVE.oppWins.forEach((m, k) => m.visible = k % 3 !== 1); FORGE_LIVE.extWin.material.color = hex(FORGE_VAR.sky > 0.5 ? '#8a5a34' : '#c88040'); FORGE_LIVE.cobM.color = hex(FORGE_VAR.rain ? '#9a98a8' : '#c8bcb0'); }
   FORGE_LIVE.lights.sky.intensity = 1.6 * (FORGE_VAR.sky || 0); FORGE_LIVE.lights.sky.visible = !!FORGE_VAR.ext; FORGE_LIVE.lights.doorGlow.intensity = FORGE_VAR.ext ? 110 : 0; FORGE_LIVE.lights.laneLamp.intensity = FORGE_VAR.ext ? 14 : (FORGE_VAR.doorAng > 0.5 && FORGE_VAR.grade !== 'dawn' ? 10 : 0);
-  FORGE_LIVE.lights.cellar.intensity = FORGE_VAR.cellar ? 30 : 0; FORGE_LIVE.lights.cellar.visible = !!FORGE_VAR.cellar; FORGE_LIVE.lights.cellarFill.intensity = FORGE_VAR.cellar ? 3.5 : 0; FORGE_LIVE.lights.cellarFill.visible = !!FORGE_VAR.cellar;
+  FORGE_LIVE.lights.cellar.intensity = FORGE_VAR.cellar ? 30 : 0; FORGE_LIVE.lights.cellar.visible = !!FORGE_VAR.cellar; FORGE_LIVE.lights.cellarFill.intensity = FORGE_VAR.cellar ? 1.6 : 0; FORGE_LIVE.lights.cellarFill.visible = !!FORGE_VAR.cellar;
   scene.background = hex(FORGE_VAR.ext ? (FORGE_VAR.sky > 0.5 ? '#2a3a70' : '#0c1020') : '#050307');
   FORGE_LIVE.outM.color = hex(name === 'dawn' ? '#b0b4bc' : name === 'moon' ? '#8090c0' : '#ffffff');
 }
@@ -637,7 +650,7 @@ function forgeLive(t) {
       if (i < n * 0.45 && FORGE_VAR.win > 0) { p = wc.clone().lerp(wt, u); p.x += Math.cos(ang) * rad * (0.4 + 0.5 * u); p.y += 0.0; p.z += Math.sin(ang) * rad * 0.35 + 0.15; }
       else if (i < n * 0.8 && (FORGE_VAR.moon > 0 || FORGE_VAR.door > 0.5)) { p = dc.clone().lerp(dt, u); p.y += Math.cos(ang) * rad * (0.5 + 0.6 * u); p.z += Math.sin(ang) * rad * 0.5 + 0.2; }
       else { p = V3(FORGE_X0 + 0.5 + a * 7, FORGE_Y0 + 0.5 + d * 5, 0.3 + ((b + t * 0.03) % 1) * 2.8); if (i % 3) p.set(0, 0, -50); }
-      p.set(p.x + 0.03 * Math.sin(t * 0.7 + i), p.y + 0.03 * Math.cos(t * 0.5 + i), p.z + 0.02 * Math.sin(t * 0.9 + i * 1.3)); if (p.distanceTo(cam.position) < 0.9) p.set(0, 0, -50); P2.setXYZ(i, p.x, p.y, p.z); }
+      p.set(p.x + 0.03 * Math.sin(t * 0.7 + i), p.y + 0.03 * Math.cos(t * 0.5 + i), p.z + 0.02 * Math.sin(t * 0.9 + i * 1.3)); if (p.distanceTo(cam.position) < 2.5) p.set(0, 0, -50); P2.setXYZ(i, p.x, p.y, p.z); }
     P2.needsUpdate = true; FORGE_LIVE.dustPts.material.opacity = 0.75 * FORGE_VAR.dust; FORGE_LIVE.dustPts.material.color = hex(FORGE_VAR.grade === 'warm' || FORGE_VAR.grade === 'night' ? '#ffb070' : '#f0f4ff'); }
   // rain beyond the door
   { const P2 = FORGE_LIVE.rain.geometry.attributes.position, n = FORGE_LIVE.rainSeeds.length;
@@ -651,9 +664,10 @@ function forgeLive(t) {
     P2.needsUpdate = true; }
   // steam over the barrel (light wisps always, more after a quench)
   for (const [sp, a, b] of FORGE_LIVE.steam) { const life = (t * 0.25 * (0.6 + a) + b) % 1; sp.position.set(FORGE_BARREL.x + 0.15 * Math.sin(t * 0.8 + a * 6) + (life * 0.3), FORGE_BARREL.y + 0.1 * Math.cos(t + b * 6), 0.7 + life * 1.0);
-    const s = 0.2 + life * 0.5; sp.scale.set(s, s, 1); sp.material.opacity = 0.12 * Math.sin(Math.PI * life) * (FORGE_VAR.fire > 0.3 ? 1 : 0.6); sp.material.color = hex(FORGE_VAR.fire > 0.3 ? '#ffc8a0' : '#a8b8d8'); }
+    const s = 0.2 + life * 0.5; sp.scale.set(s, s, 1); sp.material.opacity = (FORGE_VAR.fire > 0.3 ? 1 : 0) * 0.12 * Math.sin(Math.PI * life) * (FORGE_VAR.fire > 0.3 ? 1 : 0.6); sp.material.color = hex(FORGE_VAR.fire > 0.3 ? '#ffc8a0' : '#a8b8d8'); }
+  for (const [sp, a, b] of FORGE_LIVE.chimSmoke) { const life = (t * 0.08 * (0.7 + a) + b) % 1, c0 = FORGE_LIVE.chimTop; sp.position.set(c0.x + life * 4 + a * 0.4, c0.y + (b - 0.5) * 0.8, c0.z + 0.3 + life * 6); const sc = 0.8 + life * 3.5; sp.scale.set(sc, sc, 1); sp.material.opacity = 0.45 * Math.sin(Math.PI * life); sp.material.color = hex(life < 0.15 ? '#c87a4a' : '#5a5260'); }
   if (FORGE_VAR.ext) { const P2 = FORGE_LIVE.chimSparks.geometry.attributes.position, c0 = FORGE_LIVE.chimTop;
-    FORGE_LIVE.chimSeeds.forEach(([a, b, c2], i) => { const life = (t * (0.4 + a * 0.5) + b) % 1, x = c0.x + (c2 - 0.5) * 0.6 + life * 1.2 + 0.1 * Math.sin(t * 6 + i), y = c0.y + (a - 0.5) * 0.6, z = c0.z + life * 3.5 * (0.6 + c2), L2 = 0.12;
+    FORGE_LIVE.chimSeeds.forEach(([a, b, c2], i) => { const life = (t * (0.4 + a * 0.5) + b) % 1, x = c0.x + (c2 - 0.5) * 0.6 + life * 1.2 + 0.1 * Math.sin(t * 6 + i), y = c0.y + (a - 0.5) * 0.6, z = c0.z + life * 3.5 * (0.6 + c2), L2 = 0.22;
       if (life > 0.8) { P2.setXYZ(2 * i, 0, 0, -50); P2.setXYZ(2 * i + 1, 0, 0, -50); } else { P2.setXYZ(2 * i, x, y, z); P2.setXYZ(2 * i + 1, x - 0.05, y, z - L2); } }); P2.needsUpdate = true; }
   if (FORGE_VAR.cellar) { const P2 = FORGE_LIVE.dustPts.geometry.attributes.position, n = FORGE_LIVE.dustSeeds.length;
     for (let i = 0; i < n; i++) { if (i % 2) { P2.setXYZ(i, 0, 0, -50); continue; } const [a, b, c2, d] = FORGE_LIVE.dustSeeds[i], u = (a + t * 0.02 * (0.5 + d)) % 1, ang = b * 6.28 + t * 0.2, rad = Math.sqrt(c2) * (0.3 + 0.4 * u); P2.setXYZ(i, FORGE_TRAP.x + 0.3 * u + Math.cos(ang) * rad, FORGE_TRAP.y + 0.35 * u + Math.sin(ang) * rad, -0.1 - u * 2.4); }
