@@ -498,7 +498,7 @@ shot(16.5, 19.37, 'garage', (k0, d) => {
   for (const n of LHAND) KC.o[n].position.add(dl); MARK.knuckle.position.add(dl); MARK.freckle.position.add(dl);
   if (ext > 0.02) { const pts = [], e = J.elL; for (let i = 0; i <= 24; i++) { const u = i / 24; const p = e.clone().lerp(W2, u); p.z -= Math.sin(Math.PI * u) * 0.22 * ext * (1 - yank * 0.6); pts.push(p); }
     const [vs, fs] = tubeGeo(pts, 0.05, 12, u => 1 - 0.45 * Math.sin(Math.PI * u) * ext); setGeo(PROP.arm, vs, fs); PROP.arm.visible = true; KC.o.faL.visible = false; KC.o.cuffL.visible = false; }
-  PROP.pull.visible = PROP.pullK.visible = true; const kn = KNOB0.clone().add(V3(0, 0, -0.1 * yank)); segPlace(PROP.pull, CORD_AT, kn); PROP.pullK.position.copy(kn);
+  PROP.pull.visible = PROP.pullK.visible = true; const kn = KNOB0.clone().add(V3(0, 0, -0.1 * yank)); segPlace(PROP.pull, CORD_AT, kn); PROP.pull.scale.set(2.5, 2.5, CORD_AT.distanceTo(kn) / 0.5); PROP.pullK.position.copy(kn); PROP.pullK.scale.setScalar(2.4);   /* the pull bead reads at this distance: his hand grabs something */
   if (k0 > FRZ[1] + 0.12) { window.BULBL.intensity = 0.0; window.BULB.material.color.set('#3a3020'); }
   const L0 = L(k, LBOOK, [[0, LREAD]], [[[0, 'normal, raised, dash'], [0.4, 'normal, raised, o', 0.1]], [0.2], [[0, -0.6, 0.1], [0.4, -0.9, 0.2]]], { ht: holdBook() }); placeBook(L0);
   const u = EASE.io(clamp((k - 0.05) / 1.0, 0, 1)); look(V3(lerp(1.7, 2.65, u), lerp(3.5, 0.35, u), lerp(1.5, 2.45, u)), V3(lerp(0.2, -0.85, u), lerp(4.75, 3.0, u), lerp(1.2, 1.2, u)), lerp(24, 17, u));
