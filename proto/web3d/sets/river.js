@@ -209,6 +209,40 @@ function buildRiver() { const n0__ = scene.children.length; try {
     const ringM = new THREE.MeshBasicMaterial({ color: hex('#d0d8ff'), transparent: true, opacity: 0.2, depthWrite: false, blending: THREE.AdditiveBlending }); RIVER_LIVE.ringM = ringM;
     for (let k = 0; k < 400; k++) { const x = (r() - 0.5) * 60, y = (r() - 0.5) * 24, rad = 0.05 + r() * 0.15, m = new THREE.Mesh(new THREE.RingGeometry(rad * 0.86, rad, 20), ringM); m.position.set(x, y, 0.02); scene.add(m); RIVER_LIVE.ripples.push([m, r()]); } }
 
+  // the embankment lane on the north bank, between the retaining wall (top y 18.8, z ~4.3) and the houses (y >= 24): cobbles following the ground,
+  // an iron railing on the wall, lamp posts (glowing heads, no lights), benches, bins, bollards, flower pots, a handcart, steps down to the water
+  { const rr = rng(212), Y0 = 18.9, Y1 = 23.8, X = 70;
+    const cT = texCanvas(512, 512, (c, w, h) => { const q = rng(7); c.fillStyle = '#2a2624'; c.fillRect(0, 0, w, h); for (let i = 0; i < 1400; i++) { const v = 0.6 + q() * 0.5; c.fillStyle = `rgb(${Math.round(118 * v)},${Math.round(112 * v)},${Math.round(106 * v)})`; c.beginPath(); c.ellipse(q() * w, q() * h, 7 + q() * 5, 5 + q() * 4, q() * 3, 0, 7); c.fill(); } });
+    cT.wrapS = cT.wrapT = THREE.RepeatWrapping; cT.repeat.set(2 * X / 3, 2);
+    const lg = new THREE.PlaneGeometry(2 * X, Y1 - Y0, 280, 8), lp = lg.attributes.position;
+    for (let i = 0; i < lp.count; i++) { const x = lp.getX(i), y = lp.getY(i) + (Y0 + Y1) / 2; lp.setXYZ(i, x, y, Math.max(riverGroundH(x, y), 4.3) + 0.04); } lg.computeVertexNormals();
+    const lane = new THREE.Mesh(lg, toon('#b0a8a8', '#141012', { map: cT, rimAmt: 0, mid: '#4a4444', step: 0.32 })); lane.receiveShadow = true; scene.add(lane); RIVER_LIVE.lane = lane;
+    const zAt = (x, y) => Math.max(riverGroundH(x, y), 4.3) + 0.04; RIVER_LIVE.laneZ = zAt;
+    // kerb along the house side
+    const kerb = toon('#8a8478', '#1e1a18', { rimAmt: 0.3, rim: '#ffd0a0' }); for (let x = -X; x < X; x += 2) { if (Math.abs(x + 1) < 4.6) continue; box(2, 0.25, 0.14, kerb, [x + 1, Y1 - 0.1, zAt(x + 1, Y1) + 0.03], 0.003); }
+    // railing on the retaining wall: posts every 1.5 m, two rails, a little rust
+    const iron = toon('#2a2a30', '#08080a', { rim: '#ffc8a0', rimAmt: 0.9 });
+    for (const sx of [-1, 1]) { const xa = sx * 4.4, xb = sx * X; const n = Math.floor(Math.abs(xb - xa) / 1.5);
+      for (let k = 0; k <= n; k++) { const x = xa + sx * k * 1.5; if (x > -20.5 && x < -15.5) continue; riverRod(V3(x, 18.75, 4.3), V3(x, 18.75, 5.3), 0.025, iron, 0.003); if (k % 6 === 0) M(new THREE.SphereGeometry(0.05, 8, 6), iron, 0.003).position.set(x, 18.75, 5.33); }
+      for (const z of [5.25, 4.75]) for (const [a, b] of (sx < 0 ? [[xa, -15.5], [-20.5, xb]] : [[xa, xb]])) { riverRod(V3(a, 18.75, z), V3(b, 18.75, z), 0.02, iron, 0.003); if (sx < 0) for (const e of [-15.5, -20.5]) riverRod(V3(e, 18.75, 4.3), V3(e, 18.75, 5.3), 0.03, iron, 0.003); } }   // a gap at x -20.5..-15.5 (c11: the giant tips over the wall there)
+    // lamp posts with glowing heads (no lights: the bridge lamps carry the light)
+    RIVER_LIVE.laneBulbs = [];
+    for (let x = -64; x <= 64; x += 13) { if (Math.abs(x) < 6) continue; const z = zAt(x, 19.4); riverRod(V3(x, 19.4, z), V3(x, 19.4, z + 3.4), 0.06, iron, 0.004); box(0.18, 0.18, 0.3, iron, [x, 19.4, z + 0.15], 0.004);
+      const hd = M(new THREE.CylinderGeometry(0.16, 0.1, 0.34, 6).rotateX(Math.PI / 2), iron, 0.004); hd.position.set(x, 19.4, z + 3.6);
+      const bl = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), new THREE.MeshBasicMaterial({ color: hex('#ffd890') })); bl.position.set(x, 19.4, z + 3.52); scene.add(bl); RIVER_LIVE.laneBulbs.push(bl); }
+    // benches facing the river, bins, bollards, flower pots, a handcart
+    const wood = toon('#7a5a3a', '#1e1208', { rim: '#ffd0a0', rimAmt: 0.5, mid: '#4a3422' });
+    for (let x = -58; x <= 58; x += 13) { if (Math.abs(x) < 8) continue; const bx = x + 5, z = zAt(bx, 19.9); if (bx > -21 && bx < -10) continue;   // c11 fights on the lane at x -13..-18: keep it clear
+      for (let k = 0; k < 3; k++) box(1.6, 0.11, 0.04, wood, [bx, 19.75 + k * 0.13, z + 0.45], 0.003); for (let k = 0; k < 2; k++) box(1.6, 0.04, 0.1, wood, [bx, 20.12, z + 0.6 + k * 0.15], 0.003);
+      for (const sx2 of [-0.7, 0.7]) { box(0.05, 0.4, 0.05, iron, [bx + sx2, 19.9, z + 0.22], 0.002); box(0.05, 0.05, 0.75, iron, [bx + sx2, 20.12, z + 0.38], 0.002); } }
+    for (let k = 0; k < 10; k++) { const x = (rr() < 0.5 ? -1 : 1) * (8 + rr() * 58), y = 23.2, z = zAt(x, y); if (x > -21 && x < -10) continue;
+      const t = rr(); if (t < 0.35) { const bin = M(new THREE.CylinderGeometry(0.25, 0.22, 0.8, 14).rotateX(Math.PI / 2), toon('#3a4a3a', '#0e140e', { rim: '#ffd0a0', rimAmt: 0.5 }), 0.004); bin.position.set(x, y, z + 0.4); }
+      else if (t < 0.7) { const pot = M(new THREE.CylinderGeometry(0.3, 0.22, 0.45, 12).rotateX(Math.PI / 2), toon('#a8583a', '#2a120a', { rim: '#ffd0a0' }), 0.004); pot.position.set(x, y, z + 0.22); const fl = M(geo(...ellipGeo(0.34, 0.34, 0.28, 10, 6)), toon('#3a5a2a', '#0e180a', { rim: '#ffd0a0', rimAmt: 0.5 }), 0.004); fl.position.set(x, y, z + 0.55); }
+      else { const cx = x, cz = z; box(1.2, 0.7, 0.08, wood, [cx, y - 0.3, cz + 0.6], 0.004); for (const sy2 of [-0.35, 0.35]) { const wh = M(new THREE.TorusGeometry(0.3, 0.04, 6, 16).rotateY(Math.PI / 2), wood, 0.003); wh.rotation.z = Math.PI / 2; wh.position.set(cx - 0.2, y - 0.3 + sy2, cz + 0.32); } riverRod(V3(cx + 0.6, y - 0.3, cz + 0.6), V3(cx + 1.3, y - 0.3, cz + 0.9), 0.025, wood, 0.002); } }
+    for (let x = -60; x <= 60; x += 4.5) { if (Math.abs(x) < 6) continue; const bo = M(new THREE.CylinderGeometry(0.1, 0.12, 0.7, 10).rotateX(Math.PI / 2), iron, 0.003); bo.position.set(x, 23.5, zAt(x, 23.5) + 0.35); }
+    // stone steps down the retaining wall to the water, west of the bridge
+    const stp = toon('#8a8276', '#1e1a16', { rim: '#ffd0a0', rimAmt: 0.3 }); for (let k = 0; k < 10; k++) box(1.2, 0.35, 0.35, stp, [-22, 18.3 - k * 0.3, 4.1 - k * 0.42], 0.004); }
+
 } finally { riverAdopt(n0__); }
 }
 // ---------------------------------------------------------------- lights and variants
@@ -240,6 +274,7 @@ function riverSetVariant(name) {
   RIVER_LIVE.seamM.opacity = RIVER_VAR.seam; RIVER_LIVE.seamM.visible = RIVER_VAR.seam > 0.02; RIVER_LIVE.mossM.opacity = 0.85 * RIVER_VAR.moss;
   for (const [pl, gl2] of RIVER_LIVE.lamps) { pl.visible = RIVER_VAR.lamps > 0; pl.intensity = 40 * RIVER_VAR.lamps; for (const p2 of RIVER_LIVE.pools) p2.visible = RIVER_VAR.lamps > 0; RIVER_LIVE.plaqueLight.intensity = 8 * RIVER_VAR.lamps; gl2.material.color = hex(RIVER_VAR.lamps > 0 ? '#ffd890' : '#8a8a80'); }
   for (const w of RIVER_LIVE.wins || []) w.visible = RIVER_VAR.lamps > 0;
+  for (const b of RIVER_LIVE.laneBulbs || []) b.material.color = hex(RIVER_VAR.lamps > 0 ? '#ffd890' : '#6a6a64');
   RIVER_LIVE.rain.visible = RIVER_VAR.rain > 0; RIVER_LIVE.rain.material.opacity = 0.22 * RIVER_VAR.rain; RIVER_LIVE.ringM.opacity = 0.2 * RIVER_VAR.rain;
   RIVER_LIVE.groundM.color = hex(name === 'sunrise' ? '#b8a898' : name === 'dawn' ? '#c8ccd8' : '#b0a8a8');
   RIVER_LIVE.puddleM.opacity = RIVER_VAR.rain > 0 || name === 'dawn' ? 0.22 : 0; RIVER_LIVE.puddleM.color = hex(RIVER_VAR.seam > 0.5 ? '#ff8a5a' : '#a8b8d8');
