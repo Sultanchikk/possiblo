@@ -189,6 +189,22 @@ PROP.gloves = [0, 1].map(() => { const G0 = new THREE.Group(); scene.add(G0); co
   G0.add(M(geo(...ellipGeo(0.065, 0.066, 0.022, 24, 12)), gm, 0.009)); [[0.038, 0.09, 0.15], [0.013, 0.1, 0.05], [-0.012, 0.093, -0.06], [-0.036, 0.075, -0.18]].forEach(([y, Lf, a2]) => { const f = M(geo(...capsuleGeo(Lf, 0.017, 0.015)), gm, 0.007); G0.add(f); f.position.set(0.055, y, 0); f.quaternion.setFromUnitVectors(ZUP, V3(Math.cos(a2 * 0.5), Math.sin(a2 * 0.5), -0.12).normalize()); });
   const th = M(geo(...capsuleGeo(0.06, 0.018, 0.016)), gm, 0.007); G0.add(th); th.position.set(0.0, 0.055, 0); th.quaternion.setFromUnitVectors(ZUP, V3(0.5, 0.86, -0.1).normalize()); return G0; });
 const steelM = (b = '#c8d0d8', s = '#3a4048') => toon(b, s, { rim: '#ffffff', rimAmt: 0.9, mid: '#7a828a' });
+// the sky-iron dagger: double-edged blade with a silvery crosshatch grain (it must match-cut to the hammer), crossguard, wrapped grip, gem pommel
+function daggerMesh(len = 0.3) { const G0 = new THREE.Group();
+  const gt = texCanvas(256, 64, (c, w, h) => { c.fillStyle = '#b8c0ca'; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(60,66,76,0.55)'; c.lineWidth = 1.4; for (let i = -h; i < w; i += 7) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i + h, h); c.stroke(); c.beginPath(); c.moveTo(i + h, 0); c.lineTo(i, h); c.stroke(); } c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(0, h * 0.46, w, h * 0.08); });
+  const bm = toon('#ffffff', '#3a4048', { map: gt, rim: '#ffffff', rimAmt: 1, mid: '#8a929c' });
+  const sh = new THREE.Shape(); sh.moveTo(0, -0.022); sh.lineTo(len * 0.82, -0.016); sh.lineTo(len, 0); sh.lineTo(len * 0.82, 0.016); sh.lineTo(0, 0.022); sh.lineTo(0, -0.022);
+  const bg = new THREE.ExtrudeGeometry(sh, { depth: 0.006, bevelEnabled: true, bevelThickness: 0.002, bevelSize: 0.004, bevelSegments: 1 }); bg.translate(0, 0, -0.003);
+  { const uv = bg.attributes.uv, pa = bg.attributes.position; for (let i = 0; i < pa.count; i++) uv.setXY(i, pa.getX(i) / len, pa.getY(i) / 0.05 + 0.5); }
+  const blade = M(bg, bm, 0.003); G0.add(blade); G0.userData.blade = blade;
+  const gold = toon('#e8c060', '#6a4a10', { rim: '#fff4c0', rimAmt: 1, mid: '#b08a30' });
+  const guard = M(new RoundedBoxGeometry(0.02, 0.12, 0.022, 2, 0.008), gold, 0.003); guard.position.set(-0.01, 0, 0); G0.add(guard);
+  for (const sd of [-1, 1]) { const tip = M(new THREE.SphereGeometry(0.014, 12, 8), gold, 0.002); tip.position.set(-0.01, sd * 0.066, 0); G0.add(tip); }
+  const grip = M(geo(...capsuleGeo(0.075, 0.013, 0.013)), toon('#5a2a1a', '#1a0a04', { rim: '#ffc090', rimAmt: 0.6 }), 0.003); grip.quaternion.setFromUnitVectors(V3(0, 0, 1), V3(-1, 0, 0)); grip.position.set(-0.055, 0, 0); G0.add(grip);
+  for (let i = 0; i < 4; i++) { const w = M(new THREE.TorusGeometry(0.0145, 0.003, 6, 16), gold, 0); w.rotation.y = Math.PI / 2; w.position.set(-0.03 - i * 0.018, 0, 0); G0.add(w); }
+  const pom = M(new THREE.SphereGeometry(0.02, 16, 12), gold, 0.003); pom.position.set(-0.1, 0, 0); G0.add(pom);
+  const gem = M(new THREE.SphereGeometry(0.009, 12, 8), toon('#d02a3a', '#4a0810', { rim: '#ffd0d8', rimAmt: 1 }), 0.001); gem.position.set(-0.1, 0, 0.017); G0.add(gem);
+  return G0; }
 function knifeMesh(len = 0.26, broken = false) { const G0 = new THREE.Group(); const bl = new THREE.Shape(); bl.moveTo(0, 0); bl.lineTo(len, 0.004); bl.quadraticCurveTo(len * 0.9, 0.03, len * 0.15, 0.032); bl.lineTo(0, 0.03); bl.lineTo(0, 0);
   const bm = M(new THREE.ExtrudeGeometry(bl, { depth: 0.004, bevelEnabled: false }), steelM('#e4eaf0', '#5a626c'), 0.002); bm.position.z = -0.002; G0.add(bm);
   const hd = M(new RoundedBoxGeometry(0.11, 0.026, 0.018, 2, 0.006), mat('#5a3420', '#1e0e06'), 0.002); hd.position.set(-0.055, 0.016, 0); G0.add(hd); G0.userData.blade = bm; return G0; }
@@ -282,8 +298,10 @@ function buildTomb() {
   plane(8, 7, toon('#5a4428', '#1a1008', { rimAmt: 0 }), V3(0, 0, 3.6), V3(0, 0, -1), V3(0, 1, 0));
   PROP.slab = box(2.0, 0.8, 0.75, st, [0, 0.2, 0.375], 0.008); PROP.lid = box(2.1, 0.9, 0.12, st, [0, 0.2, 0.82], 0.008);
   PROP.king = M(CK.lumpGeo(0.85, 0.22, 0.16, 7, 0.06, 24, 14), toon('#f0e6d0', '#8a7a5a', { rim: '#ffffff', mid: '#c8b890' }), 0.006); PROP.king.position.set(0, 0.2, 0.92);
-  PROP.kingHead = M(new THREE.SphereGeometry(0.16, 24, 16), toon('#1d1628', '#0b0810', { rim: '#ffd8a0', rimAmt: 0.9 }), 0.008); PROP.kingHead.position.set(-0.85, 0.2, 0.95);
-  PROP.dagger = knifeMesh(0.32); scene.add(PROP.dagger); PROP.dagger.position.set(-0.1, 0.2, 1.13); PROP.dagger.rotation.set(0, 0, 0); PROP.dagger.userData.blade.material = toon('#a8b0ba', '#3a4048', { rim: '#ffffff', rimAmt: 1, mid: '#6a727c' });
+  PROP.kingHead = M(new THREE.SphereGeometry(0.16, 24, 16), toon('#ece2cc', '#8a7a5a', { rim: '#ffffff', mid: '#c8b890' }), 0.008);   // wrapped head with a gold circlet
+  { const ci = M(new THREE.TorusGeometry(0.155, 0.016, 8, 32), toon('#e8c060', '#6a4a10', { rim: '#fff4c0', rimAmt: 1 }), 0.003); ci.rotation.y = Math.PI / 2; ci.position.x = 0.04; PROP.kingHead.add(ci);
+    for (let i = 0; i < 6; i++) { const b = M(geo(...ellipGeo(0.018, 0.235, 0.17, 16, 8)), toon('#d8ccb0', '#6a5a3a'), 0.002); b.position.set(-0.62 + i * 0.25, 0, 0.0); PROP.king.add(b); } } PROP.kingHead.position.set(-0.85, 0.2, 0.95);
+  PROP.dagger = daggerMesh(0.32); scene.add(PROP.dagger); PROP.dagger.position.set(-0.1, 0.2, 1.13); PROP.dagger.rotation.set(0, 0, 0);
   PROP.torches = []; for (const [x, y] of [[-3.3, 2.0], [3.3, 2.0], [-3.3, -1.6], [3.3, -1.6]]) { box(0.1, 0.1, 0.4, mat('#5a3a1a', '#1a0a04'), [x, y, 1.9], 0.003); const L = new THREE.PointLight(hex('#ffa040'), 6, 7, 1.6); L.position.set(x * 0.95, y, 2.25); L.castShadow = x < 0 && y > 0; scene.add(L); PROP.torches.push(L); }
   const key = new THREE.SpotLight(hex('#ffd090'), 30, 12, 0.5, 0.6, 1.3); key.position.set(0, -1.5, 3.4); key.target.position.set(0, 0.2, 0.9); scene.add(key, key.target);
   // the balance scale (the gag): a beam on a post, two pans; coins on one, the dagger on the other
@@ -293,7 +311,7 @@ function buildTomb() {
       for (let i = 0; i < 3; i++) { const a = i * 2.094; const rp = M(geo(...capsuleGeo(0.45, 0.006, 0.006)), br, 0.001); segPlace(rp, V3(Math.cos(a) * 0.22, Math.sin(a) * 0.22, 0.03), V3(0, 0, 0.47)); pg.add(rp); } pg.userData.sd = sd; return pg; });
     PROP.coins = []; for (let i = 0; i < 26; i++) { const cn = M(new THREE.CylinderGeometry(0.035, 0.035, 0.008, 14).rotateX(Math.PI / 2), toon('#ffd040', '#9a6a00', { rim: '#ffffff', rimAmt: 1 }), 0.001); scene.add(cn); PROP.coins.push(cn); }
     PROP.cup = M(new THREE.CylinderGeometry(0.06, 0.035, 0.12, 16).rotateX(Math.PI / 2), toon('#ffd040', '#9a6a00', { rim: '#ffffff', rimAmt: 1 }), 0.002); scene.add(PROP.cup);
-    PROP.dagger2 = knifeMesh(0.3); PROP.dagger2.userData.blade.material = PROP.dagger.userData.blade.material; scene.add(PROP.dagger2); }
+    PROP.dagger2 = daggerMesh(0.3); scene.add(PROP.dagger2); }
   PROP.mourners = []; for (let i = 0; i < 4; i++) PROP.mourners.push(CK.townsfolk(80 + i, { umbrella: false }));
 }
 
@@ -683,14 +701,14 @@ shot(70.6, 72.55, 'tomb', (k, d) => {
   over(() => { const [x, y] = P2(D0); g.save(); g.globalCompositeOperation = 'lighter'; FXC.star4(g, x + 60, y - 10, 30 * Math.max(0, Math.sin(k * 3)), '#ffffff'); g.restore(); });
 });
 shot(72.55, 74.75, 'tomb', (k, d) => {
-  tombLive(k); for (const c of PROP.mourners) showP(c, false); PROP.lid.position.set(0, 0.2, 0.82); PROP.scale.visible = true; const drop = 0.55, u = EASE.back(clamp((k - drop) / 0.25, 0, 1));
-  const tilt = lerp(-0.18, 0.38, u);   // rotation about y: end z = -x sin(tilt); gold heavy first, then the dagger end goes down PROP.beam.rotation.y = tilt; const S0 = PROP.scale.position;
+  tombLive(k); for (const c of PROP.mourners) { showP(c, false); for (const sk of c.skirts || []) sk.mesh.visible = false; for (const m of c.all || []) m.visible = false; if (c.o && c.o.face) c.o.face.visible = false; } PROP.lid.position.set(0, 0.2, 0.82); PROP.scale.visible = true; const drop = 0.55, u = EASE.back(clamp((k - drop) / 0.25, 0, 1));
+  const tilt = lerp(-0.18, 0.38, u); /* rotation about y: end z = -x sin(tilt); gold heavy first, then the dagger end goes down */ PROP.beam.rotation.y = tilt; const S0 = PROP.scale.position;
   PROP.pans.forEach(pg => { const sd = pg.userData.sd; pg.position.set(sd * 0.7 * Math.cos(tilt), 0, 1.3 - sd * 0.7 * Math.sin(tilt) - 0.47); });
   const gold = PROP.pans[0].position.clone().add(S0), dpan = PROP.pans[1].position.clone().add(S0); const fly = clamp((k - drop - 0.12) / 0.8, 0, 1);
   PROP.coins.forEach((c, i) => { c.visible = true; const r = rng(i + 1); const base = gold.clone().add(V3((r() - 0.5) * 0.25, (r() - 0.5) * 0.25, 0.04 + (i % 5) * 0.012));
     c.position.copy(base.add(V3((r() - 0.5) * 1.2 * fly, -0.4 * fly * r(), 1.6 * fly - 3.6 * fly * fly + 0))); c.position.z = Math.max(0.01, c.position.z); c.rotation.set(fly * 9 * r(), fly * 7, 0); });
   PROP.cup.visible = true; PROP.cup.position.copy(gold.clone().add(V3(-0.6 * fly, 0, 0.1 + 1.2 * fly - 2.6 * fly * fly))); PROP.cup.position.z = Math.max(0.06, PROP.cup.position.z); PROP.cup.rotation.y = fly * 4;
-  PROP.dagger2.visible = true; const dz = k < drop ? lerp(1.0, 0.05, clamp(k / drop, 0, 1) ** 2) : 0.05; PROP.dagger2.position.copy(dpan.clone().add(V3(-0.12, 0, dz))); PROP.dagger2.rotation.set(Math.PI / 2, 0, 0);
+  PROP.dagger.visible = false; PROP.dagger2.visible = true; const dz = k < drop ? lerp(1.0, 0.05, clamp(k / drop, 0, 1) ** 2) : 0.05; PROP.dagger2.position.copy(dpan.clone().add(V3(-0.12, 0, dz))); PROP.dagger2.rotation.set(Math.PI / 2, 0, 0);
   look(V3(0, -4.4, 1.5), V3(0, -1.9, 1.0), 30);
   over(() => popText(k, { t0: drop, dur: 0.5, text: 'THUNK', at: P2(dpan.clone().add(V3(0, 0, 0.4))), px: 80, col: '#ffffff' }));
 });
