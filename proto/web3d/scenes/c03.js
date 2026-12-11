@@ -655,7 +655,7 @@ shot(28.76, 30.27, 'driveway', (k, d) => {
 });
 // ---------------------------------------------------------------- the lake: wood
 const JET = V3(-0.15, 2.6, 0.605), JPL_AT = V3(-0.45, 2.95, 0.63), JPL_TOUCH = V3(-0.32, 2.92, 0.655);
-const KJ = [[0, add(KST, { hz: 0.5, lean: 0.5, hp: 0.15, LF: [0.12, 0.16], RF: [-0.2, -0.14], LH: [0.45, 0.16, 0.55], RH: [0.2, -0.3, 0.62], cL: 0.85, ixL: 1, prL: 1.5, wfL: 0.2, poleL: [-0.2, 1, -0.6] })], [9, KST]];
+const KJ = [[0, add(KST, { hz: 0.4, lean: 0.85, hp: 0.3, LF: [0.12, 0.16], RF: [-0.2, -0.14], LH: [0.45, 0.16, 0.55], RH: [0.2, -0.3, 0.62], cL: 0.85, ixL: 1, prL: 1.5, wfL: 0.2, poleL: [-0.2, 1, -0.6] })], [9, KST]];
 const JH = [JET, Math.PI / 2 + 0.4]; fitTip(KJ, 0, 'L', JH, JPL_TOUCH); KJ[1][1] = Object.assign({}, KJ[0][1]);
 const FLOAT_H = [V3(-2.1, 3.1, -0.08), Math.PI / 2 - 0.4];
 const LJET = [V3(-0.62, 0.9, 0.605), Math.PI - 0.25];
