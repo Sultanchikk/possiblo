@@ -9,6 +9,7 @@
 //#include scenes/kit_e.js
 DUR = 43.22;
 useKmarks({ freckle: true, glassNail: true, rubber: true, bark: true, tungsten: true });
+Object.assign(KMAT.diamond, { b: '#c4d8ea', m: '#86a4c4', s: '#46648e' });   // c10 night: the shared diamond blew out to pure white under the rim light
 registerSet('town', grabNew(() => { buildTown(); buildVolcano(); townLights(); }), { def: 'lava', variant: townSetVariant, live: townLive, rain: townRain2d, grade: townGrade });
 registerSet('river', grabNew(() => { buildRiver(); riverLights(); }), { def: 'lava', variant: riverSetVariant, live: riverLive, rain: riverRain2d, grade: riverGrade });
 const RIVER_OBJS = SETS.river.objs;
