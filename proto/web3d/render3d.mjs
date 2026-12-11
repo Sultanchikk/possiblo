@@ -45,7 +45,8 @@ const srv = http.createServer((req, res) => {
 }).listen(0);
 const port = srv.address().port;
 const gpu = process.platform === 'darwin' && process.env.GL !== 'soft' ? ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] : ['--use-gl=angle', '--use-angle=swiftshader'];
-const browser = await chromium.launch({ args: [...gpu, '--enable-unsafe-swiftshader'] });
+const exe = fs.existsSync(chromium.executablePath()) ? undefined : (fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined);   // cloud box: preinstalled browser when the npm playwright is a newer build
+const browser = await chromium.launch({ executablePath: exe, args: [...gpu, '--enable-unsafe-swiftshader'] });
 const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
 page.on('console', m => console.log('[page]', m.text()));
 page.on('pageerror', e => console.log('[pageerror]', e.message));

@@ -34,6 +34,7 @@ function toon(base, shade, o = {}) {
       #include <opaque_fragment>`);
   };
   m.customProgramCacheKey = () => 'toon';
+  m.userData.U = U;   // palette, readable by scenes (e.g. material swaps)
   return m;
 }
 const flatM = (c, k = 1) => new THREE.MeshBasicMaterial({ color: hex(c).multiplyScalar(k) });
