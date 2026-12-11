@@ -110,7 +110,7 @@ let RAM = { contact: V3(), home: V3(), x: 0 };
 function ramPose(tl) { // tl = chunk time
   const run = kRun(tl - RUN_T0, RUNO);
   const pre = add(run, { twist: run.twist * 0.5 - 0.25, lean: 0.42 });
-  const hitP = KA({ hx: RAM.x, hz: 0.7, lean: 0.55, twist: -0.95, roll: 0.35, hp: -0.2, hyw: 0.6, LF: [RAM.x + 0.25, 0.16], RF: [RAM.x - 0.75, -0.12], cL: 1, cR: 1, LH: [-0.28, 0.32, 0.72], RH: [-0.45, -0.28, 0.82], poleL: [-0.6, 1, -0.2], poleR: [-0.6, -0.4, -0.4], idle: 0 });   // arms swept back: the left shoulder leads
+  const hitP = KA({ hx: RAM.x, hz: 0.7, lean: 0.55, twist: -0.95, roll: 0.35, hp: -0.2, hyw: 0.6, LF: [RAM.x + 0.25, 0.16], RF: [RAM.x - 0.75, -0.12], cL: 1, cR: 1, LH: [0.12, 0.22, 1.02], RH: [0.18, -0.12, 0.98], poleL: [-0.6, 1, -0.2], poleR: [-0.6, -0.4, -0.4], idle: 0 });   // arms swept back: the left shoulder leads
   if (tl < T_RAM - 0.12) return run;
   if (tl < T_RAM - 0.066) return pre;
   if (tl < T_RAM) return keyed0([[T_RAM - 0.066, pre], [T_RAM, hitP, 'snap']], tl);
@@ -211,7 +211,7 @@ SHOT.s007 = (t, tl) => { kUse('s007'); GIANT_ON = true; GIANT.home = [GH0, -Math
   if (t > T_RAM) { EMIT.push({ at: () => c.clone().add(V3(0, 0, 0.1)), t0: T_RAM, t1: T_RAM + 0.25, n: 26, life: 1.6, rise: 1.4, spread: 1.2, size: 0.9, grow: 2.5, op: 0.5, col: '#f0e4e0', drift: V3(1.2, -0.6, 0), seed: 3 });
     EMIT.push({ at: () => c.clone().add(V3(0, 0, -1.0)), t0: T_RAM, t1: 12.6, n: 10, life: 1.2, rise: 1.6, spread: 0.6, size: 0.6, grow: 2, op: 0.3, col: '#ffc8b0', seed: 9 }); }
   ripples(t, V3(c.x, c.y - 0.3, 0), T_RAM + 0.02, 5);
-  const camP = V3(0.9, c.y - 3.4, townZ(c.y - 3.4) + 0.55);
+  const camP = V3(1.6, c.y - 1.2, townZ(c.y - 1.2) + 0.7);   // profile on the ram: shoulder into the shin
   return { strike: 1, cam: [camP, V3(c.x - 0.1, c.y - 0.3, townZ(c.y) + 1.35), 24], shake: t > T_RAM && t < T_RAM + 0.3 ? 0.06 * (1 - (t - T_RAM) / 0.3) : 0,
     post: [runFx(t, 10.6, T_RAM), t2 => FX.swoosh(t2, RAMFX.swoosh), t2 => FX.impactFrame(t2, { t0: T_RAM, at: c, color: '#ffffff', sparkColor: '#ffd8a0' }), t2 => chips(t2, c, T_RAM)],
     over: [t2 => FX.odometer(t2, { t0: T_RAM + 0.12, dur: 0.95, value: 540, suffix: ' kg', at: (() => { const [x, y] = prj(kJ(t2).hc); return [x - 480, y - 210]; })(), size: 104, hold: 0.55 })] }; };
