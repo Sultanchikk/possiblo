@@ -121,6 +121,7 @@ function student(seed, female) {
 }
 // ---------------------------------------------------------------- props of this chunk
 const PROP = {};
+const MT_JAMB = toon('#d8d4c4', '#7a7668', { rimAmt: 0, mid: '#b0ac9c' });
 function buildProps() {
   // school: a hinged classroom door (over the painted one at (1.6, 10)), a locker door that swings open, a ball, a girl
   PROP.door = new THREE.Group(); SETG.school.add(PROP.door); PROP.door.position.set(1.585, 9.5, 0);
@@ -128,7 +129,12 @@ function buildProps() {
       c.fillStyle = '#9ab0c0'; c.fillRect(w * 0.25, 60, w * 0.5, 150); c.strokeStyle = 'rgba(60,70,80,0.6)'; for (let x = 0; x < w * 0.5; x += 12) for (let y = 0; y < 150; y += 12) c.strokeRect(w * 0.25 + x, 60 + y, 12, 12); c.fillStyle = '#c8ccd0'; c.fillRect(0, h - 60, w, 60); });
     const leaf = box(0.035, 1.0, 2.1, toon('#ffffff', '#4a2a10', { map: dT, rimAmt: 0.3, mid: '#7a5028' }), [-0.03, 0.5, 1.05], 0.004); PROP.door.add(leaf);
     const bar = box(0.04, 0.75, 0.04, mat('#d0d6dc', '#4a5058', { rim: '#ffffff', rimAmt: 0.9 }), [-0.075, 0.55, 1.0], 0.002); PROP.door.add(bar);
-    const dark = plane(0.98, 2.08, flatM('#1e252e'), V3(1.596, 10.0, 1.05), V3(-1, 0, 0)); SETG.school.add(dark); PROP.doorHole = dark;
+    const dark = plane(2.4, 2.9, toon('#9aa6b0', '#4a5660', { rimAmt: 0, mid: '#76828c' }), V3(3.1, 10.0, 1.45), V3(-1, 0, 0)); SETG.school.add(dark); PROP.doorHole = dark;   /* the classroom's back wall, seen through the doorway */
+    { const cut = []; scene.updateMatrixWorld(true); scene.traverse(o => { if (o.isMesh && o.geometry && o.geometry.type === 'PlaneGeometry' && o.geometry.parameters.width > 20 && Math.abs(o.getWorldPosition(V3()).y - 12) < 0.5) { const w = o.getWorldPosition(V3()); if (Math.abs(w.x - 1.6) < 0.01) cut.push(o); } });
+      for (const o of cut) { const h = o.geometry.parameters.height, w = o.getWorldPosition(V3()), z0 = w.z - h / 2, z1 = w.z + h / 2; o.visible = false; o.userData.cutForDoor = true;   /* a real doorway in the right wall at y 9.5..10.5 (people step through it) */
+        for (const [ya, yb] of [[0, 9.5], [10.5, 24]]) SETG.school.add(plane(yb - ya, h, o.material, V3(1.6, (ya + yb) / 2, w.z), V3(-1, 0, 0)));
+        if (z1 > 2.1) { const za = Math.max(z0, 2.1); SETG.school.add(plane(1.0, z1 - za, o.material, V3(1.6, 10.0, (za + z1) / 2), V3(-1, 0, 0))); } }
+      for (const sy of [9.5, 10.5]) SETG.school.add(plane(0.4, 2.1, MT_JAMB, V3(1.8, sy, 1.05), V3(0, sy < 10 ? 1 : -1, 0))); }
     SCHOOL_ROOT.traverse(o => { if (o.isMesh && o.geometry && o.geometry.type === 'PlaneGeometry' && Math.abs(o.position.x - 1.58) < 0.01 && Math.abs(o.position.y - 10) < 0.01) o.visible = false; }); }
   // garage: stool, workbench props, the light cord, calendar, roof slab, a second (day) sun for the driveway
   const G0 = SETG.garage;
@@ -346,7 +352,11 @@ shot(1.4, 3.83, 'school', (k, d) => {
   const girl = PROP.kids[0]; girl._c.clear(); girl.home = [V3(2.85, 10.05, 0), Math.PI];   /* in the doorway behind him, not behind the leaf */
   const gw = CK.walkKeys(0.35, 0, 6, { L: 0.5, T: 0.42, base: P0({ LH: [0.05, 0.2, 0.9], LHc: CURL.hold }), arm: 0.6 });
   girl.keys = gw.filter(([tt]) => tt <= 1.55).concat([[1.8, PK(kAt(gw, 1.8), { RH: [0.5, -0.12, 1.12], RHc: CURL.open, RHr: 1.4, twist: -0.1 }), 'out'], [2.43, PK(kAt(gw, 2.4), { RH: [0.52, -0.1, 1.12], RHc: CURL.open, RHr: 1.4 })]]);
-  girl.face = [[[0, 'normal, level, dash'], [1.75, 'normal, raised, smile', 0.15]], [0.6, 2.1], [[0, 0, 0], [1.6, 0.3, 0.2]]]; showP(girl, true); CK.pose(girl, k); students(k, [2]);   /* no.7 walked through the door */
+  girl.face = [[[0, 'normal, level, dash'], [1.75, 'normal, raised, smile', 0.15]], [0.6, 2.1], [[0, 0, 0], [1.6, 0.3, 0.2]]]; showP(girl, true); CK.pose(girl, k);
+  if (!window.SETDOOR10) { window.SETDOOR10 = []; scene.updateMatrixWorld(true); SETG.school.traverse(m => { if (m.isMesh && m.geometry && m.geometry.type === 'PlaneGeometry' && m !== PROP.doorHole) { const w = m.getWorldPosition(V3()); if (Math.abs(w.x - 1.58) < 0.03 && Math.abs(w.y - 10) < 0.05 && Math.abs(w.z - 1.05) < 0.05) window.SETDOOR10.push(m); } }); }
+  window.SETDOOR10.forEach(m => m.visible = false);   /* the set's painted door at (1.58, 10): our hinged leaf replaces it (bodies poked through it) */
+  if (k < 0.58) hideK();
+  students(k, [2]);   /* no.7 walked through the door */
   camL(k, d, [V3(-0.95, 11.9, 0.32), V3(1.3, 9.9, 1.2)], [V3(-0.92, 11.8, 0.3), V3(1.0, 9.6, 1.25)], 19);
 });
 // ---------------------------------------------------------------- garage staging (shared by s003-s034)
