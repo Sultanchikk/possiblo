@@ -1,6 +1,7 @@
 // lm10 "The watch" (loyalty_meter chunk 10): outside the gym, snow; the PAID letter; the truth about the Thursdays; Dax; "I never once asked."
 const CHUNK = 10;
 //#include scenes/data/lm_tl.js
+//#include scenes/data/lm_lips.js
 DUR = LM_TL['10'].dur; SMEAR_MIN = 9; K_BLIND = false; K_BAND = false; CALM = 1;
 const CK = (await import('./scenes/lib/cast.js')).castKit({ THREE, scene, toon, flatM, M, geo, setGeo, ellipGeo, capsuleGeo, tubeGeo, V3, clamp, lerp, ss, rng, hex,
   segPlace, place, Rz, Ry, Rx, mul, ap, ik, keyed, EASE, P, BASE, Face, proj, quad, ell, EMO, eye, brow, mouth, R_HEAD, DIM, texCanvas, ZUP, FACE_MATS });
@@ -51,14 +52,17 @@ const UNCLE = person('uncle', 'townsfolk', { seed: 93, female: false, s: 1.04, h
 const N = [makeNum(), makeNum()];
 const K_SNOW = [V3(2.25, 30.0, zr(30.0)), 0];
 K_FACE = [[[0, 'stare'], [3.0, 'lost', 1.0], [28.3, 'sadK'], [45.5, 'talk'], [47.0, 'sadK'], [61.0, 'talk'], [65.3, 'sadK', 0.5]], [6.3, 13.4, 21.2, 33.0, 41.0, 49.6, 57.4, 66.8, 73.4], [[0, 0, -0.6], [28.3, 0.3, 0.1], [45.5, 0.2, 0.1], [65.6, 0, -0.25]]];
+const K_BASE = K_FACE;
 const KLET = [[0, add(KST, { hp: 0.1, LH: [0.2, 0.12, 0.92], RH: [0.2, -0.12, 0.92] })], [0.5, add(KST, { hp: 0.12, LH: [0.2, 0.12, 0.92], RH: [0.2, -0.12, 0.92] })], [1.2, add(KST, { hp: 0.2, LH: [0.48, 0.06, 1.05], RH: [0.48, -0.06, 1.05], cL: 0.5, cR: 0.5 }), 'io'], [1.6, add(KST, { hp: 0.2, LH: [0.48, 0.06, 1.05], RH: [0.48, -0.06, 1.05] })], [2.4, add(KST, { hp: 0.35, LH: [0.3, 0.1, 1.05], RH: [0.3, -0.1, 1.05] }), 'io'], [27.5, add(KST, { hp: 0.35, LH: [0.3, 0.1, 1.05], RH: [0.3, -0.1, 1.05] })], [28.3, add(KST, { hp: 0.0, LH: [0.22, 0.1, 0.95], RH: [0.22, -0.1, 0.95] }), 'io'],
   [64.8, add(KST, { hp: 0.0, LH: [0.22, 0.1, 0.95], RH: [0.22, -0.1, 0.95] })], [65.6, add(KST, { hp: 0.4, LH: [0.3, 0.1, 1.05], RH: [0.3, -0.1, 1.05] }), 'io'], [99, add(KST, { hp: 0.4, LH: [0.3, 0.1, 1.05], RH: [0.3, -0.1, 1.05] })]];
 // snow: 2D flakes over every outdoor shot, slow, some big and soft in front
 function snow(t, n = 160) { const r = rng(7); g.save(); for (let i = 0; i < n; i++) { const big = r() < 0.12, sp = (big ? 60 : 30) + r() * 30, x = (r() * W + Math.sin(t * 0.7 + i) * 30 + t * 12) % W, y = (r() * H + t * sp) % H, s = big ? 5 + r() * 5 : 1.5 + r() * 2;
   g.globalAlpha = big ? 0.5 : 0.85; g.fillStyle = '#ffffff'; if (big) g.filter = 'blur(2px)'; g.beginPath(); g.arc(x, y, s, 0, 7); g.fill(); g.filter = 'none'; } g.restore(); }
-function outside(t, names = ['town', 'K', 'mira', 'letter']) { K_FACE[0][3] = [45.5, flap('kirito', t, 'talk', 'sadK')]; K_FACE[0][5] = [61.0, flap('kirito', t, 'talk', 'sadK')]; setLook('town'); show(...names); TOWN.live(t); const KJ = poseK(t, K_SNOW, KLET);
+function outside(t, names = ['town', 'K', 'mira', 'letter']) { const act = t >= ACT.t0 && t < ACT.t1; K_BASE[0][3] = [45.5, flap('kirito', t, 'talk', 'sadK')]; K_BASE[0][5] = [61.0, flap('kirito', t, 'talk', 'sadK')]; K_FACE = act ? actFaceK(t) : K_BASE;
+  setLook('town'); show(...names); TOWN.live(t); const KJ = poseK(t, K_SNOW, act ? ACT.K : KLET);
   MIRA.home = [V3(3.5, 30.0, zr(30.0)), Math.PI]; MIRA.keys = [[0, P0({ hp: 0.0, RH: [0.25, -0.1, 1.0], RHc: CURL.pinch, LH: [0.1, 0.2, 0.9] })], [0.9, P0({ hp: 0.05, RH: [0.5, 0.0, 1.05], RHc: CURL.pinch, LH: [0.1, 0.2, 0.9] }), 'io'], [1.7, P0({ hp: 0.05, RH: [0.5, 0.0, 1.05], RHc: CURL.pinch, LH: [0.1, 0.2, 0.9] })], [2.4, P0({ hp: 0.1, LH: [0.1, 0.2, 0.9], RH: [0.1, -0.2, 0.9] }), 'io'], [28.0, P0({ hp: 0.1 })], [28.6, P0({ hp: -0.05, LH: [0.18, 0.12, 1.25], RH: [0.12, -0.18, 0.9], LHc: CURL.relax }), 'io'], [40, P0({ hp: 0.05 })]];
   const mf = speaking('mira', t) ? flap('mira', t, 'o', 'dash') : 'dash'; MIRA.face = [[[0, 'normal, raised, smile'], [3.0, 'normal, sad, smile', 0.6], [28.3, 'normal, sad, ' + mf], [40.0, 'closed, sad, dash', 0.5], [47.3, 'normal, sad, ' + mf]], [9.0, 20.0, 34.1, 52.0, 62.5, 70.1], [[0, 0.1, 0]]];
+  if (act) { MIRA.keys = ACT.M; MIRA.face = ACT.MF; MIRA.lips = ACT.lips; } else MIRA.lips = null;
   const MJ = poseP(MIRA, t);
   const lp = t < 2.4 ? MIRA.hands.R.palm.position.clone() : KC.o.glL && KC.o.glR ? KC.o.glL.position.clone().lerp(KC.o.glR.position, 0.5) : KJ.hc.clone().add(V3(0.3, 0, -0.45));
   LETTER.position.copy(lp).add(V3(0, 0, 0.12)); LETTER.up.set(0, 0, 1); LETTER.lookAt(t < 2.4 ? KJ.hc : KJ.hc.clone().add(V3(0, 0, 0.2))); return { KJ, MJ }; }
@@ -91,17 +95,75 @@ function gateFB(t) { setLook('school'); show('school', 'mira'); SCH.live(t); MIR
   MIRA.face = [[[0, 'normal, raised, ' + (t > 19.6 && t < 21.0 ? flap('mira', t + 7, 'o', 'smile') : 'smile')], [23.0, 'normal, level, dash', 0.4]], [22.4, 26.0], [[0, -0.5, 0]]]; const MJ = poseP(MIRA, t); numAt(N[0], MJ.hc.clone(), 82, 1, popAt(t, [19.0, 24.2])); return MJ; }
 shot(18.8, 21.8, 'e1', (k, t) => { const MJ = gateFB(t); look(rel(MJ, 2.6, 0.9, 0.1), MJ.hc.clone().add(V3(0, 0, -0.3)), 28); out3d(); flashGrade(6); caption('"MY AUNT NEEDS ME."', t, 19.0, 21.7, { size: 48, y: H - 120 }); });
 shot(21.8, 24.6, 'e2', (k, t) => { const MJ = gateFB(t); look(rel(MJ, 0.75, 0.35, 0.5), MJ.hc.clone().add(V3(0, 0, 0.42)), 42); out3d(); flashGrade(6); });
-shot(24.6, 28.3, 'e3', (k, t) => { const MJ = gateFB(t); look(rel(MJ, 1.2 - k * 0.03, -0.3, -0.12), MJ.hc.clone().add(V3(0, 0, -0.08)), 30); out3d(); flashGrade(6); });
-// 28.3-40.0 Mira: "You'd never have let me. So I lied. And every time you looked up, I felt like a suspect. So yes. Some days I chose myself."
-shot(28.3, 32.3, 'f1', (k, t) => { const { MJ } = outside(t); look(rel(MJ, 0.85, -0.38, -0.02), MJ.hc.clone().add(V3(0, 0, 0.02)), 36); out3d(); oGrade(7); });
-shot(32.3, 36.0, 'f2', (k, t) => { const { KJ, MJ } = outside(t); look(rel(KJ, -0.62, -0.55, 0.2), MJ.hc.clone().add(V3(0, 0, 0.05)), 32); out3d(); oGrade(8); });
-shot(36.0, 40.0, 'f3', (k, t) => { const { MJ } = outside(t); look(rel(MJ, 0.85 - k * 0.03, -0.36, 0.0), MJ.hc.clone().add(V3(0, 0, 0.02)), 40); out3d(); oGrade(9); });
-// 40.0-45.5 "Ninety-three was not another boy. Ninety-three was her, tired of you." flashback: her tired morning face, 93
-shot(40.0, 45.5, 'g', (k, t) => { setLook('school'); show('school', 'mira'); SCH.live(t); MIRA.home = [V3(0.15, 7.5, 0), -Math.PI / 2]; MIRA.keys = [[0, P0({ hp: 0.12 })]]; MIRA.face = [[[0, 'sleepy, sad, dash']], [43.0], [[0, 0, -0.3]]];
-  const MJ = poseP(MIRA, t); numAt(N[0], MJ.hc.clone(), 93); look(rel(MJ, 1.15, 0.35, 0.0), MJ.hc.clone().add(V3(0, 0, 0.2)), 30 + k); out3d(); flashGrade(10); });
+shot(24.6, 28.0, 'e3', (k, t) => { const MJ = gateFB(t); look(rel(MJ, 1.2 - k * 0.03, -0.3, -0.12), MJ.hc.clone().add(V3(0, 0, -0.08)), 30); out3d(); flashGrade(6); });
+// ================================================================ 28.0-48.6: the confession, ACTED (user 2026-12-11: "чтобы я чувствовал живость")
+// Every phrase gets its own action, timed to the words; the listener reacts on the word that hits him; real lip-sync from the audio.
+//  "You'd never have let me." arms folded, slow head shake; on "let" the hand opens to him, palm up.   (pause) she looks away.
+//  "So I lied." head drops, hands find each other, fingers fidget.            Kirito: flinch on "lied" (head back, eyes wide), then down to the letter.
+//  "And every time you looked up," chin up, eyes up to where his number would be, a finger points up.   Kirito's eyes flick up: he knows.
+//  "I felt like a suspect." she hugs herself, turns a little away, hurt brows.  Kirito: head sinks, guilt.
+//  "So yes." eyes closed, breath, chin up, one nod, arms open to her sides.    "Some days I chose myself." palm to her chest, tears come.
+//  flashback 40-45.5: tired Mira under 93 rubs her eyes, straightens, then the whole body sighs on "tired of you".
+//  "How many Thursdays?" Kirito swallows, eyes on the letter, lifts them to her on "Thursdays".   "Fourteen." she glances down, then holds his eyes; a tear.
+const ACT = { t0: 27.6, t1: 49.0 };
+const MP = kw => P0(Object.assign({ life: 0 }, kw));
+const FOLD = { LH: [0.17, -0.1, 1.17], RH: [0.17, 0.1, 1.13], LHc: CURL.relax, RHc: CURL.relax }, HUG = { LH: [0.07, 0.19, 0.92], RH: [0.0, 0.14, 1.04], LHc: CURL.relax, RHc: CURL.grip }, DOWN = { LH: [0.08, 0.2, 0.88], RH: [0.08, -0.2, 0.88], LHc: CURL.relax, RHc: CURL.relax };
+ACT.M = [[0, MP({ hp: 0.12, ...DOWN })], [27.6, MP({ hp: 0.12, ...DOWN })], [28.05, MP({ hp: 0.02, lean: -0.04, ...FOLD }), 'io'],
+  [28.5, MP({ hp: 0.0, hyw: -0.14, lean: -0.03, ...FOLD }), 'io'], [28.8, MP({ hp: 0.0, hyw: 0.12, lean: -0.03, ...FOLD }), 'io'], [29.1, MP({ hp: -0.02, hyw: -0.06, ...FOLD }), 'io'],
+  [29.35, MP({ hp: -0.06, hyw: 0.0, lean: 0.05, LH: [0.17, -0.08, 1.15], RH: [0.38, -0.14, 1.08], LHc: CURL.relax, RHc: CURL.open }), 'out'], [29.95, MP({ hp: -0.05, lean: 0.05, LH: [0.17, -0.08, 1.15], RH: [0.36, -0.15, 1.06], RHc: CURL.open }), 'io'],
+  [30.25, MP({ hp: 0.1, hyw: -0.45, lean: 0.0, ...DOWN }), 'io'], [30.75, MP({ hp: 0.32, hyw: -0.15, lean: 0.12, LH: [0.2, 0.03, 0.95], RH: [0.2, -0.03, 0.96], LHc: CURL.relax, RHc: CURL.relax }), 'io'],
+  [31.2, MP({ hp: 0.34, hyw: -0.12, lean: 0.12, LH: [0.21, 0.04, 0.97], RH: [0.2, -0.05, 0.95], LHc: CURL.relax, RHc: CURL.grip }), 'io'], [31.7, MP({ hp: 0.33, hyw: -0.1, lean: 0.12, LH: [0.2, 0.02, 0.95], RH: [0.21, -0.03, 0.97], LHc: CURL.grip, RHc: CURL.relax }), 'io'],
+  [32.6, MP({ hp: 0.05, hyw: 0.0, lean: 0.04, LH: [0.2, 0.03, 0.97], RH: [0.2, -0.04, 0.98] }), 'io'], [33.05, MP({ hp: -0.16, lean: 0.0, LH: [0.18, 0.06, 0.97], RH: [0.12, -0.3, 1.55], RHc: CURL.point }), 'out'], [33.55, MP({ hp: -0.12, LH: [0.18, 0.06, 0.97], RH: [0.12, -0.29, 1.52], RHc: CURL.point }), 'io'],
+  [34.1, MP({ hp: 0.14, hyw: 0.22, lean: 0.06, ...HUG }), 'io'], [35.0, MP({ hp: 0.18, hyw: 0.26, lean: 0.08, LH: [0.07, 0.19, 0.91], RH: [-0.01, 0.15, 1.03], LHc: CURL.relax, RHc: CURL.grip }), 'io'], [35.75, MP({ hp: 0.2, hyw: 0.2, lean: 0.08, ...HUG }), 'io'],
+  [36.2, MP({ hp: -0.12, hyw: 0.0, lean: -0.02, ...HUG }), 'io'], [36.55, MP({ hp: 0.1, lean: 0.0, ...DOWN }), 'io'], [36.8, MP({ hp: -0.03, ...DOWN }), 'io'],
+  [37.9, MP({ hp: 0.02, hr: 0.1, lean: 0.03, LH: [0.08, 0.2, 0.88], RH: [0.15, -0.02, 1.1], RHc: CURL.open }), 'io'], [39.1, MP({ hp: 0.06, hr: 0.12, lean: 0.04, LH: [0.08, 0.2, 0.88], RH: [0.15, -0.01, 1.09], RHc: CURL.open }), 'io'], [39.9, MP({ hp: 0.08, hr: 0.1, LH: [0.08, 0.2, 0.88], RH: [0.15, -0.01, 1.09], RHc: CURL.open }), 'io'],
+  [45.3, MP({ hp: 0.05, ...DOWN })], [46.7, MP({ hp: 0.12, lean: 0.02, ...DOWN }), 'io'], [47.4, MP({ hp: 0.26, lean: 0.04, ...DOWN }), 'io'], [47.75, MP({ hp: 0.0, lean: -0.03, ...DOWN }), 'io'], [48.6, MP({ hp: 0.04, ...DOWN }), 'io']];
+ACT.MF = [[[0, 'normal, sad, dash'], [28.0, 'normal, sad, dash'], [29.2, 'normal, raised, dash', 0.2], [30.2, 'normal, sad, dash', 0.25], [30.55, 'sleepy, sad, dash', 0.2], [32.4, 'normal, sad, dash', 0.25],
+  [33.0, 'wide, sad, dash', 0.15], [34.0, 'normal, frown, dash', 0.2], [35.7, 'closed, sad, dash', 0.3], [36.15, 'normal, level, dash', 0.2], [37.6, 'normal, sad, tears', 0.4], [45.3, 'normal, sad, tears']],
+  [30.15, 31.95, 33.95, 37.4, 39.8, 45.6, 47.2, 48.4], [[28.0, 0, -0.5], [28.3, 0, 0.05], [30.2, -0.7, 0], [30.55, 0, -0.6], [32.45, 0, 0], [33.05, 0, 0.75], [33.6, 0, 0.05], [34.2, -0.45, -0.2], [35.2, 0, 0.05], [36.2, 0, 0.05], [38.2, 0, -0.25], [38.8, 0, 0.05], [45.6, 0, 0.05], [46.8, 0, -0.5], [47.6, 0, 0.05]]];
+// lip-sync from the audio: one track per spoken segment (the clip's slice that plays at that time)
+const lipsFor = who => TLC.segs.filter(sg => sg[5] === who && LM_LIPS[sg[1].replace('.mp3', '')]).map(sg => ({ t0: sg[0], fps: 30, mouth: LM_LIPS[sg[1].replace('.mp3', '')].slice(Math.round(sg[2] * 30), Math.round(sg[3] * 30)) }));
+ACT.lips = lipsFor('mira'); ACT.klips = lipsFor('kirito');
+// Kirito: holds the letter; listens; flinch, guilt, the question
+const KP = kw => add(KST, Object.assign({ life: 0, LH: [0.3, 0.1, 1.04], RH: [0.3, -0.1, 1.04], cL: 0.5, cR: 0.5 }, kw)), KLOW = { LH: [0.24, 0.1, 0.95], RH: [0.24, -0.1, 0.95] };
+ACT.K = [[0, KP({ hp: 0.35 })], [27.6, KP({ hp: 0.35 })], [28.3, KP({ hp: 0.02, ...KLOW }), 'io'], [29.4, KP({ hp: 0.0, hr: 0.06, ...KLOW }), 'io'], [31.0, KP({ hp: 0.02, hr: 0.04, ...KLOW })],
+  [31.15, KP({ hp: -0.12, lean: -0.07, hr: 0.0, LH: [0.22, 0.1, 0.99], RH: [0.22, -0.1, 0.99] }), 'out'], [31.9, KP({ hp: 0.08, lean: -0.02, ...KLOW }), 'io'], [33.1, KP({ hp: 0.0, ...KLOW }), 'io'],
+  [33.7, KP({ hp: 0.34, lean: 0.03, LH: [0.2, 0.1, 0.9], RH: [0.2, -0.1, 0.9] }), 'io'], [35.4, KP({ hp: 0.42, lean: 0.05, LH: [0.19, 0.1, 0.88], RH: [0.19, -0.1, 0.88] }), 'io'], [36.35, KP({ hp: 0.04, lean: 0.0, ...KLOW }), 'io'],
+  [38.5, KP({ hp: 0.05, ...KLOW })], [38.7, KP({ hp: 0.14, ...KLOW }), 'io'], [39.0, KP({ hp: 0.05, ...KLOW }), 'io'],
+  [45.1, KP({ hp: 0.3, LH: [0.26, 0.1, 0.98], RH: [0.26, -0.1, 0.98] })], [45.4, KP({ hp: 0.36, LH: [0.26, 0.1, 0.98], RH: [0.26, -0.1, 0.98] }), 'io'], [46.35, KP({ hp: 0.06, lean: 0.03, ...KLOW }), 'io'],
+  [47.4, KP({ hp: 0.06, ...KLOW })], [47.8, KP({ hp: 0.2, lean: 0.04, LH: [0.22, 0.1, 0.92], RH: [0.22, -0.1, 0.92] }), 'io'], [99, KP({ hp: 0.2, LH: [0.22, 0.1, 0.92], RH: [0.22, -0.1, 0.92] })]];
+Object.assign(EMO, { kHurt: { lid: 0.3, tilt: -0.55, lidB: 0.06, open: 1.0, pup: 1, lx: 0, ly: 0, by: 0.11, bin: 0.03, bout: -0.014, arch: 0.004, mouth: 'flat' },
+  kFlinch: { lid: 0.02, tilt: -0.2, lidB: 0.02, open: 1.16, pup: 0.68, lx: 0, ly: 0, by: 0.126, bin: 0.02, bout: -0.004, arch: 0.014, mouth: 'line' },
+  kGuilt: { lid: 0.52, tilt: -0.6, lidB: 0.08, open: 0.95, pup: 1, lx: 0, ly: -0.5, by: 0.1, bin: 0.032, bout: -0.016, arch: 0.002, mouth: 'down' },
+  kAsk: { lid: 0.24, tilt: -0.45, lidB: 0.05, open: 1.0, pup: 1, lx: 0, ly: 0, by: 0.112, bin: 0.028, bout: -0.01, arch: 0.006, mouth: 'flat' } });
+for (const [m, km] of [['mm', 'line'], ['eh', 'teeth'], ['ah', 'o'], ['o', 'o'], ['oo', 'o']]) EMO['kAsk_' + m] = Object.assign({}, EMO.kAsk, { mouth: km });
+const KF_KEYS = [[0, 'kHurt'], [27.6, 'kHurt'], [28.3, 'kHurt', 0.3], [31.05, 'kFlinch', 0.06], [31.9, 'kHurt', 0.4], [33.6, 'kGuilt', 0.35], [36.3, 'kHurt', 0.3], [45.1, 'kGuilt', 0.3], [45.45, 'kAsk', 0.15], [47.0, 'kAsk', 0.2], [47.5, 'kHurt', 0.4]];
+function actFaceK(t) { const keys = KF_KEYS.slice(); const L = ACT.klips.find(l => t >= l.t0 && t < l.t0 + l.mouth.length / 30);
+  if (L) keys.push([L.t0, 'kAsk_' + L.mouth[Math.floor((t - L.t0) * 30)], 0]); keys.sort((a, b) => a[0] - b[0]);
+  return [keys, [28.25, 31.1, 33.75, 36.25, 38.7, 45.3, 46.45, 47.55], [[27.6, 0, -0.5], [28.3, 0, 0.08], [31.05, 0, 0.15], [33.15, 0, 0.6], [33.55, 0, -0.5], [36.3, 0, 0.08], [45.1, 0, -0.5], [46.3, 0, 0.12], [47.4, 0, 0.05]]]; }
+// a hand-held camera: small breathing drift (no shake)
+const hh = (t, a = 1) => V3(0.006 * Math.sin(t * 1.3), 0.006 * Math.sin(t * 1.7 + 1), 0.005 * Math.sin(t * 2.1 + 2)).multiplyScalar(a);
+const actCam = (pos, tgt, lens, t) => look(pos.add(hh(t)), tgt.add(hh(t + 7, 0.6)), lens);
+shot(28.0, 30.37, 'f1', (k, t) => { const { MJ } = outside(t); actCam(rel(MJ, 0.9, -0.36, -0.06), MJ.hc.clone().add(V3(0, 0, -0.1)), 33 + k * 0.9, t); out3d(); oGrade(7); });
+shot(30.37, 30.95, 'f1b', (k, t) => { const { MJ } = outside(t); actCam(rel(MJ, 0.72, -0.3, -0.04), MJ.hc.clone().add(V3(0, 0, -0.02)), 42, t); out3d(); oGrade(7); });
+shot(30.95, 32.32, 'f1c', (k, t) => { const { KJ } = outside(t); actCam(rel(KJ, 0.95, 0.14, -0.04), KJ.hc.clone().add(V3(0, 0, -0.03)), 36, t); out3d(); oGrade(8); });
+shot(32.32, 33.95, 'f2a', (k, t) => { const { MJ } = outside(t); actCam(rel(MJ, 1.05, -0.4, -0.12), MJ.hc.clone().add(V3(0, 0, -0.02)), 32, t); out3d(); oGrade(8); });
+shot(33.95, 35.5, 'f2b', (k, t) => { const { MJ } = outside(t); actCam(rel(MJ, 1.25 - k * 0.06, -0.45, -0.2), MJ.hc.clone().add(V3(0, 0, -0.22)), 32, t); out3d(); oGrade(8); });
+shot(35.5, 36.1, 'f2c', (k, t) => { const { KJ } = outside(t); actCam(rel(KJ, 0.95, 0.14, -0.06), KJ.hc.clone().add(V3(0, 0, -0.06)), 36, t); out3d(); oGrade(9); });
+shot(36.1, 37.44, 'f3a', (k, t) => { const { MJ } = outside(t); actCam(rel(MJ, 0.75, -0.32, -0.02), MJ.hc.clone(), 40, t); out3d(); oGrade(9); });
+shot(37.44, 40.0, 'f3b', (k, t) => { const { MJ } = outside(t); actCam(rel(MJ, 1.0 - k * 0.06, -0.38, -0.12), MJ.hc.clone().add(V3(0, 0, -0.12)), 34, t); out3d(); oGrade(9); });
+// 40.0-45.5 flashback: tired Mira under her 93 rubs her eyes; the whole body sighs on "tired of you"
+function tiredFB(t) { setLook('school'); show('school', 'mira'); SCH.live(t); MIRA.lips = null; MIRA.home = [V3(0.15, 7.5, 0), -Math.PI / 2];
+  const RUB = (y, z) => MP({ hp: 0.22, lean: 0.06, LH: [0.06, 0.2, 0.85], RH: [0.27, -0.07 + y, 1.53 + z], RHc: CURL.relax });
+  MIRA.keys = [[40.0, MP({ hp: 0.36, lean: 0.1, LH: [0.05, 0.2, 0.85], RH: [0.05, -0.2, 0.85] })], [40.9, MP({ hp: 0.34, lean: 0.1, LH: [0.05, 0.2, 0.85], RH: [0.05, -0.2, 0.85] })], [41.3, RUB(0, 0), 'io'], [41.55, RUB(0.03, 0.015), 'io'], [41.8, RUB(-0.02, -0.01), 'io'], [42.05, RUB(0.03, 0.01), 'io'], [42.3, RUB(0, 0), 'io'],
+    [42.75, MP({ hp: 0.06, lean: 0.02, LH: [0.06, 0.2, 0.86], RH: [0.06, -0.2, 0.86] }), 'io'], [43.9, MP({ hp: 0.04, lean: 0.0, LH: [0.06, 0.2, 0.87], RH: [0.06, -0.2, 0.87] })], [44.4, MP({ hp: 0.32, lean: 0.16, LH: [0.04, 0.21, 0.82], RH: [0.04, -0.21, 0.82] }), 'io'], [45.5, MP({ hp: 0.34, lean: 0.17, LH: [0.04, 0.21, 0.82], RH: [0.04, -0.21, 0.82] })]];
+  MIRA.face = [[[40.0, 'closed, sad, dash'], [41.0, 'sleepy, sad, dash', 0.3], [42.7, 'sleepy, sad, down', 0.3], [44.3, 'closed, sad, down', 0.25]], [42.6, 43.5], [[42.8, 0.4, -0.1], [43.4, 0, -0.3]]];
+  const MJ = poseP(MIRA, t); numAt(N[0], MJ.hc.clone(), 93); return MJ; }
+shot(40.0, 42.5, 'g1', (k, t) => { const MJ = tiredFB(t); actCam(rel(MJ, 1.45, 0.4, -0.18), MJ.hc.clone().add(V3(0, 0, 0.05)), 30, t); out3d(); flashGrade(10); });
+shot(42.5, 45.5, 'g2', (k, t) => { const MJ = tiredFB(t); actCam(rel(MJ, 1.0 - k * 0.05, 0.32, -0.04), MJ.hc.clone().add(V3(0, 0, 0.14)), 32, t); out3d(); flashGrade(10); });
 // 45.5-48.6 "How many Thursdays?" / "Fourteen."
-shot(45.5, 47.3, 'h1', (k, t) => { const { KJ } = outside(t); look(rel(KJ, 0.85, 0.36, 0.0), KJ.hc.clone(), 36); out3d(); oGrade(11); });
-shot(47.3, 48.6, 'h2', (k, t) => { const { MJ } = outside(t); look(rel(MJ, 0.85, -0.36, 0.0), MJ.hc.clone(), 38); out3d(); oGrade(12); });
+shot(45.5, 47.3, 'h1', (k, t) => { const { KJ } = outside(t); actCam(rel(KJ, 0.95, 0.16, -0.03), KJ.hc.clone().add(V3(0, 0, -0.02)), 36, t); out3d(); oGrade(11); });
+shot(47.3, 48.6, 'h2', (k, t) => { const { MJ } = outside(t); actCam(rel(MJ, 0.8, -0.34, -0.02), MJ.hc.clone(), 40, t); out3d(); oGrade(12); });
 // 48.6-56.0 "Fourteen Thursdays. Forty-two hours. Three hundred and seventy-eight dollars, and one watch." the numbers roll over the two of them
 shot(48.6, 56.0, 'i', (k, t) => { const { KJ, MJ } = outside(t); const c = KJ.hc.clone().lerp(MJ.hc, 0.5); look(c.clone().add(V3(0.3, -2.9 + k * 0.1, 0.2)), c.clone().add(V3(0, 0, -0.15)), 26); out3d(); oGrade(13);
   FX.odometer(t, { t0: 48.7, value: 14, suffix: ' Thursdays', at: [W * 0.7, H * 0.18], size: 80, dur: 0.8, hold: 6.5 }); FX.odometer(t, { t0: 50.6, value: 42, suffix: ' hours', at: [W * 0.7, H * 0.33], size: 80, dur: 0.8, hold: 4.6 });
