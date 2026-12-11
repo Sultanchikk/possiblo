@@ -384,6 +384,8 @@ function frameC06(tIn) {
   // ghost hands
   ghostAt(t, st);
   // camera, live sets, render, grade, overlays
+  if (!PARTS.endFill) { PARTS.endFill = new THREE.HemisphereLight(0x9fb0e0, 0x4a3020, 0); scene.add(PARTS.endFill); }
+  PARTS.endFill.intensity = Sh.id === 'c06_s027' ? 2.4 : Sh.id === 'c06_s028' ? 1.0 : 0;   /* the night slope and the river end read as black: a cool sky / warm ground fill for these two only */
   Sh.cam(t, u); cam.updateMatrixWorld();
   if (!PARTS.poles) { PARTS.poles = []; scene.traverse(m => { if (m.isMesh && m.geometry && m.geometry.type === 'CylinderGeometry' && m.geometry.parameters.radiusTop < 0.1 && m.geometry.parameters.height > 2.4 && !(PARTS.lampParts || []).includes(m)) PARTS.poles.push([m]); }); if (PARTS.lampParts) PARTS.poles.push(PARTS.lampParts); }
   for (const g of PARTS.poles) { const p0 = g[0].position, near = Math.hypot(p0.x - cam.position.x, p0.y - cam.position.y) < 2.6; for (const m of g) { if (m.userData.vis0 === undefined) m.userData.vis0 = m.visible; if (near) m.visible = false; else if (m.userData.hidByPole) m.visible = true; m.userData.hidByPole = near; } }   /* a lamp post or pole right against the lens splits the frame in two */
