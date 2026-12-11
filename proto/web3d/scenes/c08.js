@@ -24,7 +24,7 @@ const ANV = FORGE_ANVIL, ANV_TOP = 0.86, NAIL = FORGE_NAIL;
 const B_HOME = [V3(0.3, 5.3, 0), Math.atan2(3.85 - 5.3, 1.1 - 0.3)];          // Bram in front of the hammer wall, facing Vey
 const STOOL = V3(-0.7, 3.3, 0);
 const V_POS = V3(1.15, 3.8, 0), V_YAW = Math.atan2(5.0 - 3.8, 0.35 - 1.15);     // Vey hunched in the room, facing the wall (the nail) and Bram
-const HAM_FLOOR = V3(0.55, 4.95, 0.03);                                            // where the hammer lies at dawn (handle snapped), near the wall
+const HAM_FLOOR = V3(0.84, 4.97, 0.03);   /* under his reaching fist at T.grab, so the hand closes on it where it lies */                                            // where the hammer lies at dawn (handle snapped), near the wall
 // town: Vey on the road at night; Kirito's walk at dawn
 const ROAD_Y = 30;
 
@@ -129,7 +129,7 @@ const KNEEL = add(KST, { hz: 0.42, lean: 0.25, hp: 0.35, LF: [0.32, 0.13], RF: [
 const kDawn = [[0, add(KST, { hx: -0.7, LF: [-0.7, 0.13], RF: [-0.75, -0.13], lean: 0.22, hz: 0.78, LH: [0.5, 0.3, 1.2], cL: 0.2 })], [at('s014', 0.5), add(KST, { hx: -0.35, LF: [-0.2, 0.13], RF: [-0.75, -0.13], lean: 0.2, hz: 0.8, LH: [0.45, 0.3, 1.15], cL: 0.2 }), 'io'], [at('s014', 1.0), add(KST, { lean: 0.12, hz: 0.79, hp: 0.1 }), 'io'],
   [at('s015', 0.2), add(KST, { hyw: 0.6, hp: 0.05 }), 'io'], [at('s015', 0.8), add(KST, { hyw: -0.55, hp: -0.05 }), 'io'], [at('s015', 1.3), add(KST, { hyw: 0.0, hp: 0.05 }), 'io'], [at('s018a') - 0.01, add(KST, {})]];
 const KH = { glOff: add(KNEEL, { LH: [0.38, 0.06, 0.62], RH: [0.4, -0.05, 0.64], cL: 0.3, cR: 0.3, prL: 0.3, prR: 0.3, hp: 0.5 }), grab: add(KNEEL, { RH: [0.48, -0.06, 0.12], cR: 0.85, prR: 1.0, LH: [0.4, 0.24, 0.66], cL: 0.35, prL: 0.6, lean: 0.45, hz: 0.38, hp: 0.6 }) };
-const kKneel = [[at('s018a'), add(KST, { hx: -0.6, lean: 0.12 })], [T.kneel, add(KST, { hx: -0.05, lean: 0.12 }), 'io'], [T.kneel + 0.4, KNEEL, 'io'], [T.glOff - 0.05, KNEEL], [T.glOff + 0.1, KH.glOff, 'io'], [T.glOff + 0.6, KH.glOff],
+const kKneel = [[at('s018a'), add(KST, { hx: -0.6, LF: [-0.5, 0.13], RF: [-0.7, -0.13], lean: 0.12 })],   /* feet under the hips as he walks in (no backward lean) */ [T.kneel, add(KST, { hx: -0.05, lean: 0.12 }), 'io'], [T.kneel + 0.4, KNEEL, 'io'], [T.glOff - 0.05, KNEEL], [T.glOff + 0.1, KH.glOff, 'io'], [T.glOff + 0.6, KH.glOff],
   [T.grab - 0.25, KH.grab, 'io'], [T.lilia + 0.6, KH.grab], [at('s018e', 0.5), add(KNEEL, { RH: [0.22, 0.0, 0.92], cR: 0.9, prR: 0.3, LH: [0.3, 0.2, 0.62], cL: 0.5, lean: 0.1, hp: 0.45, hz: 0.42, poleR: [-0.4, -1, -0.6] }), 'io'],
   [99, add(KNEEL, { RH: [0.22, 0.0, 0.92], cR: 0.9, prR: 0.3, LH: [0.3, 0.2, 0.62], cL: 0.5, lean: 0.1, hp: 0.45, hz: 0.42, poleR: [-0.4, -1, -0.6] })]];
 CHD.kTalk = [];
@@ -379,7 +379,7 @@ shot('s014', 0, (t, k) => {
   PIECE.visible = true; PIECE.position.set(1.0, 4.6, 0.03); PIECE.rotation.set(0, Math.PI / 2, 0.7);
   
   kitiro(t, true, [K_DOOR, Math.PI - 0.25], kDawn);
-  look(V3(0.15, 5.45, 0.3), V3(3.4, 2.0, 0.95), 20);
+  look(HAM_FLOOR.clone().add(V3(-1.05, 1.1, 0.42)), V3(3.0, 2.4, 0.45), 22);   /* the snapped hammer whole in the lower frame, the stump out of the line, the door beyond */
   forgeOut(t, 20, { nailEmpty: true });
   chdDOF(W * 0.62, H * 0.45, W * 0.3, H * 0.45, 3);
 });
@@ -423,7 +423,7 @@ function dawnRoom(t) { anvil(1, true); ROOF_SPOT.visible = ROOF_BEAM.visible = t
 function snapInHand(t) { const J = rig('K', story(t)); const held = t >= T.grab - 0.1; SNAP.visible = true;
   if (!held) { SNAP.position.copy(HAM_FLOOR); SNAP.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0, 0, 1).cross(V3(1, 0.25, 0).normalize()), V3(1, 0.25, 0).normalize(), V3(0, 0, 1))); return; }
   const d = J.wrR.clone().sub(J.elR).normalize(), up = ap(J.Mc, 0, 0, 1); const y = t > at('s018e', 0.3) ? up.clone().lerp(ap(J.Mc, -0.3, 0.4, 1), 0.3).normalize() : V3(1, 0.25, 0).normalize().lerp(up, ss((t - T.grab - 0.15) / 0.6)).normalize();
-  const z = d.clone().addScaledVector(y, -d.dot(y)).normalize(), x = y.clone().cross(z); const qH = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)), pH = J.wrR.clone().addScaledVector(d, 0.08), u = ss((t - T.grab + 0.1) / 0.3);   // lifted off the floor into the closing hand, never teleported
+  const z = d.clone().addScaledVector(y, -d.dot(y)).normalize(), x = y.clone().cross(z); const qH = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)), pH = J.wrR.clone().addScaledVector(d, 0.08), u = ss((t - T.grab - 0.02) / 0.6);   /* the hammer stays put until the hand has closed on it, then rises smoothly into the grip */   // lifted off the floor into the closing hand, never teleported
   const qF = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0, 0, 1).cross(V3(1, 0.25, 0).normalize()), V3(1, 0.25, 0).normalize(), V3(0, 0, 1)));
   SNAP.quaternion.copy(qF).slerp(qH, u); SNAP.position.copy(HAM_FLOOR).lerp(pH, u); }
 shot('s018a', 0, (t, k) => {
