@@ -219,9 +219,11 @@ shot('s005', 3.05, (t, k) => {
   const [mx, my] = [W * 0.2 + k * 40, H * 0.3 + 10 * Math.sin(k * 5)]; g.save(); g.fillStyle = '#d8ccb8'; g.beginPath(); g.ellipse(mx, my, 14, 9, 0.3, 0, 7); g.fill(); g.beginPath(); g.ellipse(mx + 4, my + 12, 12, 7, -0.3, 0, 7); g.fill(); g.restore();
 });
 shot('s005', 4.6, (t, k) => {
-  useSet('forge', 'moon'); hideAll(); kPose(t); FORGE_LIVE.chalkM.map = CH_TEX.hid; FORGE_LIVE.doorG.rotation.z = 1.4;
-  const J = rig('K', story(t)), u = EASE.io(k / 2.61);
-  look(J.hc.clone().add(ap(J.Y, -0.65, -0.35, 0.18)), CHALK_C.clone().add(V3(0, 0, lerp(0.25, -0.45, u))), 32);
+  useSet('forge', 'moon'); hideAll(); FORGE_LIVE.chalkM.map = CH_TEX.hid; FORGE_LIVE.doorG.rotation.z = 1.4;
+  const u = EASE.io(k / 2.61), r = ss((k - 1.0) / 0.9);   // he steps up to the wall; the left (gloved) hand reaches to brush the dust off the word
+  kPose(t, [V3(CHALK_C.x + 0.3, CHALK_C.y - 1.05, 0), Math.PI / 2 + 0.15], [[0, add(KH, { lean: 0.06, hp: -0.1 - 0.25 * u, LH: [0.22 + 0.42 * r, 0.2 - 0.12 * r, 0.95 + 0.25 * r], cL: 0.5 - 0.3 * r, RH: [0.05, -0.24, 0.8] })]]);
+  const J = rig('K', story(t));
+  look(J.hc.clone().add(ap(J.Y, -0.55, -0.48, 0.2)), CHALK_C.clone().add(V3(0.1, 0, lerp(0.2, -0.4, u))), 28);
   forgeOut(t, 7, { moon: V3(1.9, 3.4, 0) });
   
 });
