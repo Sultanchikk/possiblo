@@ -18,7 +18,7 @@ const BENCH = { x0: 2.42, x1: 3.0, y0: 1.3, y1: 2.4, top: 0.82 };
 const CLOTH = { x0: 2.5, x1: 2.86, y0: 1.42, y1: 2.28 };
 const ITEMZ = BENCH.top + 0.006;
 const ITEM = { steel: V3(2.64, 2.08, ITEMZ), diamond: V3(2.64, 1.85, ITEMZ), tungsten: V3(2.64, 1.62, ITEMZ) };
-const PATCH = { x0: 0.85, x1: 2.41, y0: 0.95, y1: 2.65 };    // plank floor over the cellar (the rest of the forge is flagstone)
+const PATCH = { x0: 0.85, x1: 2.72, y0: 0.95, y1: 2.65 };   /* wide enough that both steel feet stand on bending planks */    // plank floor over the cellar (the rest of the forge is flagstone)
 const CEL_Z = -2.6;                                           // cellar floor
 const BRAM_AT = [V3(2.82, 2.8, 0), -2.16], LIL_AT = [V3(3.55, 0.6, 0), 2.41];
 const TCUT = 31.30;                                           // tungsten: the floor gives way
@@ -418,7 +418,7 @@ function planksAt(t, st) {
       if (Math.abs(pa.getZ(k) - (b[3 * k + 2] + dz)) > 1e-5) any = true; pa.setZ(k, b[3 * k + 2] + dz); }
     if (any) { pa.needsUpdate = true; pl.m.geometry.computeVertexNormals(); }
   }
-  for (const m of PARTS.trap) m.visible = !crash;
+  for (const m of PARTS.trap) m.visible = !crash && !(st >= 9.4 && st < 19.3);   // the rigid trapdoor boards give way to the bending planks while the steel feet dent them
   // falling chunks
   for (const d of PARTS.debris) { const k = st - TCUT; d.m.visible = crash && k < 2.5;
     if (d.m.visible) { const p = d.p0.clone().addScaledVector(d.v, k); p.z -= 4.9 * k * k; if (p.z < CEL_Z + 0.03) p.z = CEL_Z + 0.03; d.m.position.copy(p); d.m.rotation.set(d.w.x * k, d.w.y * k, d.w.z * k); } }
@@ -505,7 +505,7 @@ S(10.2, 12.45, 'c05_s008', { cam: (t, u) => look(V3(3.4 - 0.2 * u, 0.2 + 0.18 * 
 // s008b insert: Lilia's notebook, STEEL - 540 KG, underlined twice
 S(12.45, 13.35, 'c05_s008b', { cam: (t, u) => { const J = CK.rigC(lil, t); look(book2.position.clone().add(ap(J.Y, 0.1, -0.32, 0.34)), book2.position.clone(), 30); }, dof: 6, fg: () => [book2, pencil].concat(C_ALL(lil)) });
 // s009 floor-level insert: steel sneakers slide down through the split boards; splinters; a mouse pops out
-S(13.35, 15.14, 'c05_s009', { cam: (t, u) => look(V3(1.55, 1.25, 0.45), V3(2.18, 1.88, -0.02), 34), dof: 4, fg: () => K_ALL().concat(PARTS.planks.map(p => p.m), [PARTS.mouse]) });
+S(13.35, 15.14, 'c05_s009', { cam: (t, u) => look(V3(1.6, 1.3, 0.85), V3(2.2, 1.88, -0.04), 34), dof: 4, fg: () => K_ALL().concat(PARTS.planks.map(p => p.m), [PARTS.mouse]) });
 // s010 Bram, level close: looks down at the floor, one long sigh, the shoulders drop
 S(15.14, 17.35, 'c05_s010', { cam: (t, u) => look(V3(2.95, 1.5, 1.45), V3(2.6, 2.62, 1.22), 30), dof: 4, fg: () => C_ALL(bram) });
 // s011 touch count, diamond (steel fingertip)
