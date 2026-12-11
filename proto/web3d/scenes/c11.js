@@ -259,7 +259,7 @@ SHOT.s009 = (t, tl) => { kUse('s009'); const J = kJ(t), k = KC.o.f1aL.position.c
 SHOT.s010 = (t, tl) => { kUse('s010'); const s0 = SINKF(t); const kg = KGROUND; KGROUND = (x, y) => kg(x, y) + s0; HOME.K[0].z += s0; useGiant('town');
   const J = kJ(t), GJ = CK.rigC(GIANT, t), u = EASE.io(clamp((tl - 2.1) / 2.1, 0, 1)), tg = J.hip.clone().add(V3(0, 0, 0.4)).lerp(GJ.hc, u);
   const step = V3(J.anL.x, J.anL.y, GZ(J.anL.x, J.anL.y)); if (t > 21.9) { CRATER.visible = true; CRATER.position.copy(step).add(V3(0, 0, 0.02)); CRATER.rotation.x = Math.atan(TOWN_SLOPE); CRATER.scale.setScalar(0.35); }
-  return { cam: [V3(1.9, 19.0, townZ(19) + 0.9 + 0.6 * u), tg, 28 - 12 * u],
+  return { noClear: true, cam: [V3(1.9 + 2.0 * u, 19.0 - 9.0 * u, townZ(19 - 9 * u) + 0.9 + 2.0 * u), tg, 28 - 8 * u],   /* backs off as it tilts so the 30 m giant is seen whole, not from inside its shin */
     over: [t2 => FX.odometer(t2, { t0: 21.6, dur: 1.0, value: 1300, suffix: ' kg', sep: ',', at: (() => { const [x, y] = FX.project(V3(-2.5, 24.0, townZ(24.0) + 0.7)); return [Math.max(60, x - 320), y + 30]; })(), size: 96, hold: 0.7 }),
       t2 => FX.odometer(t2, { t0: 23.9, dur: 1.2, value: 30, suffix: ' m', at: [W - 520, H * 0.42], size: 120, hold: 0.5 })] }; };
 // ---- s011: crane from behind his heels: the foot passes over and lands on a roof down the road
@@ -273,7 +273,7 @@ SHOT.s012 = (t, tl) => { kUse('s012'); useGiant('away'); const c = KT.clone(); F
   return { cam: [c.clone().add(V3(0.4, -1.2, 9 + 2 * tl)), c.clone(), 30] }; };
 SHOT.s013 = (t, tl) => { kUse('s013'); useGiant('away'); const J = kJ(t), f = facing(J);
   const s0 = -0.06 * Math.abs(Math.sin(tl * Math.PI / 0.65)); HOME.K[0].z += s0;
-  const u = EASE.io(tl / 3.3); return { cam: [J.hip.clone().addScaledVector(f, -3.4 - 0.8 * u).add(V3(0.7, 0, 0.35)), J.hip.clone().addScaledVector(f, 10).add(V3(0, 0, 2.6)), 22] }; };
+  const u = EASE.io(tl / 3.3); return { noClear: true, cam: [J.hip.clone().addScaledVector(f, -3.4 - 0.8 * u).add(V3(0.7, 0, 0.35)), J.hip.clone().addScaledVector(f, 10).add(V3(0, 0, 2.6)), 22] }; };
 SHOT.s014a = (t, tl) => { useGiant('away'); const p = PORCH.position.clone(), u = ss(tl / 1.2); const pts = []; for (let i = 0; i < 26; i++) { const r = rng(i + 3); if (r() > 0.25 + u) continue; pts.push([p.clone().add(V3(0.3 - r() * 0.9, -1.6 + r() * 3.2, 0.4 + r() * 2.2)), 0.7 + 0.6 * r(), i, '#ff9a3a']); }
   steamUp(p.clone().add(V3(0, 0, 3)), 31.8, 33.1, { n: 12, size: 0.8, spread: 1.0, rise: 3, col: '#5a4a48', op: 0.35 });
   return { k: false, cam: [p.clone().add(V3(4.0, -3.4, 0.8)), p.clone().add(V3(0, 0.4, 1.4)), 26], flames: pts }; };
