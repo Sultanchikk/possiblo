@@ -125,6 +125,7 @@ const SOFT = plane(0.5, 0.22, new THREE.MeshBasicMaterial({ map: texCanvas(512, 
 SETS.forge.push(SOFT, GLOVE, PR.button, PR.stool);
 const BLADE_ON_NAIL = FORGE_NAIL.clone().add(V3(0.16, -0.03, -0.2));
 // town: a bent steel lamp post from round one with a flower basket; a ladder, a roofer, a kid with nails; fresh timber
+before = new Set(scene.children);
 const TW = {};
 { const st = CK.toonT('#8a929c', '#2a2e36', { map: CK.TX.steel, ts: 3, rim: '#fff0d8', rimAmt: 0.9, spec: 0.5 }), y0 = 21.5, x0 = -4.35, z0 = townZ(y0);
   const pts = Array.from({ length: 14 }, (_, i) => { const u = i / 13, z = u * 4.6, bend = Math.max(0, z - 2.2); return V3(x0 + bend * bend * 0.32, y0, z0 + z - bend * bend * 0.12); });
@@ -143,6 +144,7 @@ TW.roofer = CK.townsfolk(81, { umbrella: false, female: false, home: [V3(-4.95, 
   face: [[[0, 'normal, level, smile']], [2.5], []] });
 TW.roofer.held.R = CK.hammerProp(); TW.roofer.grip = { R: true };
 TW.kid = CK.person('child', { id: 'T', home: [V3(-3.9, TW.ladderY - 0.6, townZ(TW.ladderY - 0.6)), Math.PI - 0.4], keys: [[0, P0({ RH: [0.1, -0.12, 1.55], RHc: CURL.pinch, LH: [0.05, 0.22, 0.7], hp: -0.5 })]], face: [[[0, 'happy, raised, smile']], [2.8], [[0, 0, 0.8]]] });
+SETS.town.push(...scene.children.filter(o => !before.has(o) && o.isMesh));
 // ================================================================ the stone hill in the river (same cooled giant as c12), moss now growing in its cracks
 const GI = CK.lavaGiant({ home: [V3(-17.6, 3.2, -10.9), 0.14], keys: [[0, P0({ idle: 0, hz: 0.78, lean: 0.62, hp: 0.5, twist: 0.1, roll: -0.08, LF: [0.1, 0.16], RF: [-0.05, -0.16],
   RH: [0.6, -0.3, 0.71], LH: [0.25, 0.62, 0.7], RHc: CURL.open, LHc: CURL.relax, poleR: [-0.4, -0.6, -1], poleL: [-0.4, 0.8, -1] })]], cool: () => 1, face: [[[0, 'closed, sad, dash']], [], []] });
@@ -324,6 +326,7 @@ function renderFrame(t) {
   const cm = S.cam(u); let pos = cm[0].clone(); if (S.shake) pos.add(V3(Math.sin(t * 7.3) * 0.02, Math.sin(t * 5.1 + 1) * 0.02, Math.sin(t * 6.2 + 2) * 0.015));
   look(pos, cm[1], cm[2], cm[3] || 0); cam.updateMatrixWorld();
   if (S.set === 'forge') { FORGE_LIVE.front.visible = cam.position.y > FORGE_Y0 || !!FORGE_VAR.ext; forgeLive(t); FORGE_LIVE.hammer.visible = false; } else if (S.set === 'town') { townLive(t); TW.roofer._c.clear(); } else riverLive(t);
+  if (KNOWN) for (const o of scene.children) if (!KNOWN.has(o)) { KNOWN.add(o); SETS[S.set].push(o); }   // set parts made lazily (by a variant or live) belong to that set
   if (S.dof) FX.split(FGC(), () => FX.bokehBG(t, { blur: 10, dark: 0.9, thr: 190 })); else { gl.render(scene, cam); g.drawImage(gl.domElement, 0, 0); }
   // devices on top: the falling-star ghost in the crack (s007), the one-tick plastic count (s028)
   if (S.id === 's007') { const k = tr(t, 11.2, 11.75); if (k > 0 && k < 1) { g.save(); g.globalCompositeOperation = 'screen'; const x = lerp(W * 0.15, W * 0.85, k), y = lerp(H * 0.25, H * 0.62, k); const gr = g.createLinearGradient(x - 420, y - 200, x, y); gr.addColorStop(0, 'rgba(200,220,255,0)'); gr.addColorStop(1, `rgba(230,240,255,${0.7 * Math.sin(Math.PI * k)})`);
@@ -337,5 +340,6 @@ function renderFrame(t) {
 }
 window.CUES = [[0.4, 'birdsong'], [1.2, 'hammer_far'], ...BLOWS.map(b => [b, 'hammer_anvil']), [25.8, 'quench_hiss_long'], [42.25, 'tick'], [43.45, 'click'], [45.08, 'end_card_sting']];
 for (const k in SETS) for (const o of SETS[k]) o.visible = false;
+let KNOWN = null; KNOWN = new Set(scene.children);
 renderFrame(0);
 window.renderFrame = renderFrame; window.DUR = DUR; window.READY = true;
