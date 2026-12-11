@@ -12,6 +12,7 @@ const CK = (await import('./scenes/lib/cast.js')).castKit({ THREE, scene, toon, 
   segPlace, place, Rz, Ry, Rx, mul, ap, ik, keyed, EASE, P, BASE, Face, proj, quad, ell, EMO, eye, brow, mouth, R_HEAD, DIM, texCanvas, ZUP, FACE_MATS });
 const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;
 chdInit(CK, FX);
+//#include lib/kmarks.js
 //#include scenes/chd/kirito.js
 const { P0, PK, CURL } = CK;
 K_BLIND = false; K_BAND = false; CALM = 1;
@@ -144,7 +145,7 @@ function bramTrack() {
   const wipe = (k) => PK(BRAM0, { lean: 0.08, hp: -0.18, LH: [0.3, 0.08, 1.0], RH: [0.3, -0.06, 1.02 + 0.03 * Math.sin(k)], LHc: CURL.hold, RHc: CURL.hold, LHr: 0.6, RHr: 0.6, poleL: [-0.4, 0.8, -0.6], poleR: [-0.4, -0.8, -0.6] });
   keys.push([at('s009'), wipe(0)], [at('s009', 0.5), wipe(2)], [at('s009', 1.0), wipe(4)], [at('s009', 1.5), wipe(6)], [at('s011') - 0.01, wipe(7)]);
   const free = PK(BRAM0, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip, RHa: 0.1, LH: [0.1, 0.22, 0.78], LHc: CURL.relax });
-  const reach = PK(BRAM0, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip, hyw: 0.45, twist: 0.35, lean: 0.14, hx: 0.62, hy: 0.6, LF: [0.85, 0.82], RF: [0.3, 0.32], LH: [0.62, 0.58, 1.42], LHc: CURL.open, LHr: 1.4, hp: -0.25, poleL: [-0.5, 1, -0.2] });
+  const reach = PK(BRAM0, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip, hyw: 0.45, twist: 0.35, lean: 0.14, hx: 0.78, hy: 0.74, LF: [1.0, 0.92], RF: [0.45, 0.45], LH: [0.48, 0.44, 1.36], LHc: CURL.open, LHr: 1.4, hp: -0.25, poleL: [-0.5, 1, -0.2] });
   keys.push([at('s011'), free], [T.reach - 0.1, free], [T.catch - 0.04, reach, 'out'], [T.catch, PK(reach, { LHc: CURL.grip }), 'snap'],
     [at('s012', 1.8), PK(reach, { LHc: CURL.grip, LH: [0.52, 0.38, 1.3], hp: -0.15 }), 'io'], [T.letgo - 0.2, PK(reach, { LHc: CURL.grip, LH: [0.5, 0.36, 1.25], hp: -0.1 })],
     [T.letgo, PK(reach, { LHc: CURL.open, LH: [0.42, 0.34, 1.2], hp: -0.1 }), 'io'], [T.letgo + 0.8, PK(free, { hx: 0.15, hy: 0.1, LF: [0.25, 0.16], hp: 0.0 }), 'io'],
@@ -209,7 +210,7 @@ function forgeFrame(t, v, seed, opts = {}) {
   chdOut(); if (opts.rain) chdRain(t, opts.rain, seed, 0.22); forgeGrade(seed);
 }
 function common(t, kOn, bOn) {
-  chdVisK(KC, kOn); if (kOn) { kBare(t); kMaterial(t); poseChar(KC, t); kMarks(); } else { KC.mk.knuck.visible = KC.mk.freck.visible = false; }
+  chdVisK(KC, kOn); if (kOn) { kBare(t); kMaterial(t); poseChar(KC, t); kMarks(t); } else { showMarks(KC, false); }
   chdVis(BR, bOn); HAM.visible = bOn; TONGS.visible = true; if (bOn) bramPose(t);
   gloves(t);
 }

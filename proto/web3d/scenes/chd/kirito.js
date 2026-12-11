@@ -8,22 +8,15 @@ function setupKirito() {
   for (const k in KC.o) { const ob = KC.o[k]; if (ob && ob.isMesh) KM.orig[k] = [ob.material, ob.userData.mats ? Object.assign({}, ob.userData.mats) : null]; }
   kmatChar(KC);
   for (const k in KC.o) { const ob = KC.o[k]; if (ob && ob.isMesh) KM.km[k] = [ob.material, ob.userData.mats ? Object.assign({}, ob.userData.mats) : null]; }
-  // marks of a 17-year-old (shots/BIBLE.md): glass nail on the left index, rubber knuckle, brass freckle on the left wrist, diamond chip in the left eyebrow
-  const GLASS = toon('#bfeaf4', '#5aa2b8', { rim: '#ffffff', rimAmt: 1 });
-  KC.o.nl0L.material = GLASS; KM.orig.nl0L[0] = GLASS; KM.km.nl0L[0] = GLASS;
-  KC.mk = { knuck: M(geo(...ellipGeo(0.011, 0.011, 0.007, 12, 8)), toon('#e0503e', '#7a1e16', { rim: '#ffd0c4', rimAmt: 0.9 }), 0.0015),
-    freck: M(geo(...ellipGeo(0.008, 0.008, 0.0025, 12, 6)), toon('#f0b040', '#8a5a10', { rim: '#fff3c4', rimAmt: 1 }), 0.001) };
+  // marks of a 17-year-old after chunk 5 (shared lib/kmarks.js, shots/BIBLE.md): freckle, glass nail, rubber knuckle, bark elbow, steel patch, diamond chip, tungsten stripe
+  kmarks(KC, CK, { freckle: 1, glassNail: 1, rubber: 1, bark: 1, steelPatch: 1, diamond: 1, tungsten: 1 });
+  for (const k in KM.orig) { const ob = KC.o[k]; if (ob && !ob.userData.mats && ob.material !== KM.km[k][0]) { KM.orig[k][0] = ob.material; KM.km[k][0] = ob.material; } }
+  KC.mk = { knuck: {}, freck: {} };
 }
 // only the left arm takes the material (the flood stops at the shoulder), or the whole body
 function kArmOnly(on) { for (const k in KM.orig) { const use = (on && !ARM_L.test(k)) ? KM.orig[k] : KM.km[k], ob = KC.o[k]; if (!ob) continue; if (use[1]) { ob.userData.mats = use[1]; ob.material = use[1][KC.o['bare' + k.slice(-1)] ? 'bare' : 'glove']; } else ob.material = use[0]; } }
-function kMarks() { const o = KC.o; const bare = o.bareL;
-  o.f1aL.updateMatrixWorld(); KC.mk.knuck.visible = bare; KC.mk.freck.visible = bare;
-  if (!bare) return; const q = o.glL.quaternion, X = V3(1, 0, 0).applyQuaternion(q), Z = V3(0, 0, 1).applyQuaternion(q);
-  KC.mk.knuck.position.copy(o.f1aL.position).addScaledVector(Z, 0.014); KC.mk.knuck.quaternion.copy(q);
-  KC.mk.freck.position.copy(o.glL.position).addScaledVector(X, -0.032).addScaledVector(Z, 0.027); KC.mk.freck.quaternion.copy(q); }
-// diamond chip in the left eyebrow (drawn on the face)
-const buildFaceK = buildFace;
-buildFace = function (who, t) { const F = buildFaceK(who, t); const u0 = 0.112, v0 = 0.118; F.fan([[u0, v0 + 0.014], [u0 + 0.005, v0 + 0.004], [u0 + 0.013, v0], [u0 + 0.005, v0 - 0.004], [u0, v0 - 0.012], [u0 - 0.005, v0 - 0.004], [u0 - 0.012, v0], [u0 - 0.005, v0 + 0.004]], 4, 0.006); return F; };
+function kMarks(t) { showMarks(KC, true); poseMarks(KC, t); }
+// (the diamond chip in the left eyebrow comes from lib/kmarks.js)
 KMAT.iron = { b: '#7a808a', m: '#4a4e58', s: '#1c1e24', sp: '#e8ecf4', k: 0.08, pat: 1, e: 0.55 };
 
 let BR;

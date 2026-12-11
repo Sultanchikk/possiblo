@@ -12,6 +12,7 @@ const CK = (await import('./scenes/lib/cast.js')).castKit({ THREE, scene, toon, 
   segPlace, place, Rz, Ry, Rx, mul, ap, ik, keyed, EASE, P, BASE, Face, proj, quad, ell, EMO, eye, brow, mouth, R_HEAD, DIM, texCanvas, ZUP, FACE_MATS });
 const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;
 chdInit(CK, FX);
+//#include lib/kmarks.js
 //#include scenes/chd/kirito.js
 const { P0, PK, CURL } = CK;
 K_BLIND = false; K_BAND = false; CALM = 1;
@@ -123,10 +124,10 @@ const LI_FACE = [[[0, 'normal, sad, dash'], [at('s011', 0.1), 'normal, sad, smil
 const NAILSPOT = new THREE.SpotLight(hex('#9ab4ff'), 60, 6, 0.35, 0.6, 1.2); NAILSPOT.position.set(1.6, 3.6, 3.0); NAILSPOT.target.position.set(NAIL.x + 0.3, FORGE_Y1, 1.7); scene.add(NAILSPOT, NAILSPOT.target); SETS.forge.push(NAILSPOT);
 // ================================================================ per-frame helpers
 function kPose(t, home = [K_ANV, K_ANV_YAW], keys = kKeys) { chdVisK(KC, true); setK(home, keys); const bL = t >= T.glOff + 0.2; if (KC.o.bareL !== bL) setBare(KC, 'L', bL); if (KC.o.bareR) setBare(KC, 'R', false);
-  kArmOnly(true); SPREAD.uRadius.value = 0; poseChar(KC, t); kMarks(); holdSnap(t); }
+  kArmOnly(true); SPREAD.uRadius.value = 0; poseChar(KC, t); kMarks(t); holdSnap(t); }
 function holdSnap(t) { const J = rig('K', story(t)); const d = J.wrR.clone().sub(J.elR).normalize(); const y = ap(J.Mc, 0.15, 0.1, 1).normalize(); const z = d.clone().addScaledVector(y, -d.dot(y)).normalize(), x = y.clone().cross(z);
   SNAP.visible = true; SNAP.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); SNAP.position.copy(J.wrR).addScaledVector(d, 0.075); }
-function hideAll() { chdVisK(KC, false); KC.mk.knuck.visible = KC.mk.freck.visible = false; chdVis(BR, false); chdVis(LI, false); chdVis(VEYP, false); visG(GIANT, false); for (const f of FOLK) chdVis(f, false);
+function hideAll() { chdVisK(KC, false); showMarks(KC, false); chdVis(BR, false); chdVis(LI, false); chdVis(VEYP, false); visG(GIANT, false); for (const f of FOLK) chdVis(f, false);
   SNAP.visible = false; HAM.visible = TONGS.visible = false; BAR_A.visible = BAR_B.visible = false; gloveHide(GLV.L); gloveHide(GLV.R); for (const s of SHARDS) s.visible = false; }
 function lilia(t, on = true) { chdVis(LI, on); if (!on) return; castFace(LI, LI_FACE, LI_TALK, t); LI._c.clear(); CK.pose(LI, t); }
 function forgeOut(t, seed, o = {}) { NAILSPOT.visible = FORGE_VAR === FORGE_VARIANTS.moon; forgeLive(t); FORGE_LIVE.hammer.visible = false; FORGE_LIVE.front.visible = cam.position.y > FORGE_Y0 + 0.05 || !!o.front; FORGE_LIVE.bar.visible = false;
@@ -188,10 +189,10 @@ shot('s005', 0, (t, k) => {
   const tex = CH_TEX['m' + i0] || (CH_TEX['m' + i0] = chalkTex(60 + i0 * 70, '', {})); FORGE_LIVE.chalkM.map = tex;
   // Kirito walks out (0 .. 0.5), the door closes (0.5 .. 0.6), Bram turns to the wall and strokes (0.6 .. 1.0)
   chdGhosts(2, i => {
-    if (i === 0) { chdVisK(KC, false); KC.mk.knuck.visible = KC.mk.freck.visible = false; chdVis(BR, false); HAM.visible = false; return; }
+    if (i === 0) { chdVisK(KC, false); showMarks(KC, false); chdVis(BR, false); HAM.visible = false; return; }
     const kx = kk < 0.5 ? EASE.io(kk / 0.5) : 1; const kp = V3(lerp(2.2, 3.9, kx), lerp(2.8, 1.85, kx), 0);
     if (kk < 0.55) { chdVisK(KC, true); setK([kp, Math.atan2(1.85 - 2.8, 3.9 - 2.2)], [[0, add(KST, { lean: 0.18, hp: 0.3, LH: [0.0, 0.22, 0.75], RH: [0.0, -0.22, 0.75], cL: 0.9, cR: 0.9 })]]); if (KC.o.bareL) setBare(KC, 'L', false); kArmOnly(true); SPREAD.uRadius.value = 0; poseChar(KC, t); }
-    else { chdVisK(KC, false); KC.mk.knuck.visible = KC.mk.freck.visible = false; }
+    else { chdVisK(KC, false); showMarks(KC, false); }
     chdVis(BR, true); BR.held.R = null; BR.held.L = null; HAM.visible = TONGS.visible = false; const st = kk > 0.6 ? ss((kk - 0.6) / 0.15) : 0, stroke = kk > 0.75 ? Math.sin(Math.PI * clamp((kk - 0.75) / 0.2, 0, 1)) : 0;
     BR.home = [V3(CHALK_C.x - 0.2, CHALK_C.y - 0.85, 0), lerp(-0.4, Math.PI / 2, st)]; BR.keys = [[0, P0({ lean: 0.05, LH: [0.38 * st, 0.2, 0.75 + 0.9 * st + 0.15 * stroke], LHc: CURL.pinch, LHr: 1.2 * st, hp: -0.15 * st, poleL: [-0.4, 1, -0.3] })]];
     castFace(BR, [[[0, 'normal, level, dash']], [], [[0, 0.3, 0.2]]], [], t); BR._c.clear(); CK.pose(BR, t);
@@ -228,7 +229,7 @@ shot('s008', 0, (t, k) => {
 shot('s009', 0, (t, k) => {
   useSet('forge', 'fire'); hideAll(); FORGE_LIVE.doorG.rotation.z = 0.02;
   const kp = V3(ANV.x + 0.62, ANV.y - 0.25, 0); setK([kp, Math.PI - 0.3], [[0, add(KST, { LH: [0.4, 0.22, 0.95], cL: 1, lean: 0.12 })]]); chdVisK(KC, true); if (KC.o.bareL) setBare(KC, 'L', false);
-  kArmOnly(true); setMat('iron', null); const J = rig('K', story(t)); SPREAD.uOrigin.value.copy(J.wrL); SPREAD.uRadius.value = 0.9; SPREAD.uSeam.value = 0; poseChar(KC, t); kMarks();
+  kArmOnly(true); setMat('iron', null); const J = rig('K', story(t)); SPREAD.uOrigin.value.copy(J.wrL); SPREAD.uRadius.value = 0.9; SPREAD.uSeam.value = 0; poseChar(KC, t); kMarks(t);
   chdVis(BR, true); BR.held.R = null; BR.held.L = null; BR.home = B_HOME; BR.keys = [[0, P0({ lean: 0.12, hp: -0.05, LH: [0.5, 0.15, 1.0], LHc: CURL.point, poleL: [-0.4, 1, -0.4] })]]; castFace(BR, [[[0, 'normal, level, dash']], [], [[0, 0.5, 0.1]]], [talk('bram_08', at('s009', 0.2), 0.2, 0.7)], t); BR._c.clear(); CK.pose(BR, t);
   CK.fit(BR, 'L', t, J.elL.clone().lerp(J.wrL, 0.5).add(V3(0, 0, 0.04)), () => BR.hands.L.f[1][1].position.clone());
   const z = EASE.snap(clamp((k - 0.7) / 0.15, 0, 1)); look(J.hc.clone().add(V3(-1.2 + 0.55 * z, -0.6 + 0.25 * z, -0.15)), J.hc.clone().add(V3(-0.35 * (1 - z), 0, -0.12)), 30 + 22 * z);
