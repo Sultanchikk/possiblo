@@ -119,7 +119,7 @@ function giantLie(t) { // rotate the whole giant about the river-side foot: he f
   for (const m of GIANT.all) mv(m); mv(GIANT.light); mv(GIANT.light2); }
 const GCOOL = t => t < T_TIP + 0.7 ? 0 : clamp((t - T_TIP - 0.7) / 26, 0, 0.78);
 GIANT.cool = GCOOL;
-const GSLUMP = P0({ idle: 0, hz: 0.78, lean: 0.62, hp: 0.5, twist: 0.1, roll: -0.08, LF: [0.1, 0.16], RF: [-0.05, -0.16], RH: [0.6, -0.3, 0.71], LH: [0.25, 0.62, 0.7], RHc: CURL.open, LHc: CURL.relax, poleR: [-0.4, -0.6, -1], poleL: [-0.4, 0.8, -1] });
+const GSLUMP = P0({ idle: 0, hz: 0.78, lean: 0.62, hp: -0.12, twist: 0.1, roll: -0.08, LF: [0.1, 0.16], RF: [-0.05, -0.16], RH: [0.6, -0.3, 0.71], LH: [0.25, 0.62, 0.7], RHc: CURL.open, LHc: CURL.relax, poleR: [-0.4, -0.6, -1], poleL: [-0.4, 0.8, -1] });
 let GT = 0;
 function useGiant(where) { GIANT_ON = true; if (where === 'town') { GIANT.home = [GHT, -Math.PI / 2]; GIANT.keys = gTownKeys; } else if (where === 'away') { GIANT.home = [GHT2, -Math.PI / 2]; GIANT.keys = gAway; }
   else if (GT >= T_SETTLE) { GIANT.home = [GPOS, GYAW]; GIANT.keys = [[0, GSLUMP]]; } else { GIANT.home = [GHR, 0]; GIANT.keys = gRiverKeys; } }
@@ -127,6 +127,7 @@ function useGiant(where) { GIANT_ON = true; if (where === 'town') { GIANT.home =
 const gHead = t => { if (t >= T_SETTLE) { useGiant('river'); GIANT._c.clear(); return CK.rigC(GIANT, t).hc.clone(); } GIANT._c.clear(); const J = CK.rigC(GIANT, t), k = TIP(t), q = new THREE.Quaternion().setFromAxisAngle(V3(1, 0, 0), 1.5 * k);
   return J.hc.clone().sub(RPIV).applyQuaternion(q).add(RPIV).add(V3(0, -10 * k, -(3.6 * k + 3.2 * ss((t - T_TIP - 0.6) / 1.0)))); };
 
+const gFwd = t => { useGiant('river'); GIANT._c.clear(); const J = CK.rigC(GIANT, Math.max(t, T_SETTLE)), f = ap(J.Mh, 1, 0, 0); return f.normalize(); };   // the settled giant's face direction (level)
 // ================================================================ Kirito
 const KDEF = {};
 const GRIP = KA({ hz: 0.82, lean: 0.06, hp: 0.05, LF: [0.1, 0.14], RF: [-0.1, -0.14], LH: [0.3, 0.22, 1.08], cL: 1, RH: [0.05, -0.26, 0.8], cR: 0.6, poleL: [-0.3, 0.8, -0.6] });
@@ -172,13 +173,13 @@ const STANDS = add(STANDK, { RH: [0.1, -0.3, 0.85], cR: 1, LH: [0.1, 0.28, 0.82]
 KDEF.s021b = { home: KSF, ground: true, pose: tl => keyed0([[0, KA({ hz: 0.5, lean: 0.4, hp: 0.3, LF: [0.25, 0.16], RF: [-0.3, -0.12], LH: [0.3, 0.35, 0.5], RH: [0.3, -0.35, 0.5] })], [0.7, STANDS, 'io'], [1.66, add(STANDS, { hp: -0.25 })]], tl) };
 KDEF.s021a = { home: [V3(-2.1, 38.5 - 1.9, townZ(36.6)), Math.PI / 2], ground: true, pose: tl => KA({ hz: 0.72, lean: 0.5, twist: -0.8, hp: -0.1, hyw: 0.5, LF: [0.3, 0.16], RF: [-0.5, -0.12], LH: [0.5, 0.2, 1.1], cL: 0.2, wfL: 0.8, RH: [0.1, -0.1, 1.15], idle: 0 }) };
 KDEF.s022 = { home: [KB0, PDIR], ground: true, abs: true, pose: t => { const tt = 40.7 + (t - 45.76) * 0.09; const p = punchPose(Math.min(tt, T_PUNCH + 0.02)); if (t > 47.6) return keyed0([[47.6, PUNCH1], [48.3, add(PUNCH1, { RH: [0.45, -0.2, 0.5] }), 'out'], [99, add(PUNCH1, { RH: [0.4, -0.22, 0.55] })]], t); return p; } };
-const FISTUP = add(STANDS, { RH: [0.28, -0.18, 1.45], cR: 1, poleR: [-0.4, -0.9, -0.2], hp: -0.1 });
+const FISTUP = add(STANDS, { RH: [0.32, -0.22, 1.84], cR: 1, poleR: [-0.3, -1, -0.4], hp: -0.1 });
 KDEF.s023 = { home: KSF, ground: true, pose: tl => keyed0([[0, add(STANDS, { RH: [0.25, -0.25, 1.0], cR: 1 })], [0.18, add(STANDS, { RH: [0.12, -0.3, 1.05], cR: 1, twist: 0.3, lean: -0.15, hp: 0.3, hyw: -0.5, LH: [0.2, 0.3, 1.2] }), 'snap'], [1.4, add(STANDS, { RH: [0.2, -0.28, 1.0], cR: 1, twist: 0.2, hp: 0.2, hyw: -0.3 })]], tl) };
 for (const s of ['s024', 's025', 's026', 's027', 's028']) KDEF[s] = { home: KSF, ground: true, pose: tl => add(STANDS, { RH: [0.3, -0.2, 1.0], cR: 1, hp: s === 's028' ? 0.1 + 0.3 * ss(tl / 1.2) : 0.05, hyw: s === 's028' ? -0.25 * ss(tl / 1.2) : 0 }) };
 KDEF.s029a = { home: KSF, ground: true, pose: tl => add(STANDS, { RH: [0.3, -0.2, 1.0], cR: 1, hp: 0.4, hyw: -0.25 }) };
 KDEF.s029b = KDEF.s029a;
-for (const s of ['s029c', 's031', 's033', 's034a', 's034b', 's034c']) KDEF[s] = { home: KSF, ground: true, pose: tl => add(FISTUP, { RH: [0.28, -0.18, 1.45 + 0.008 * Math.sin(tl * 40) * (s === 's031' ? 1 : 0.3)] }) };
-KDEF.s034c = { home: KSF, ground: true, pose: tl => keyed0([[0, FISTUP], [0.9, add(FISTUP, { RH: [0.26, -0.2, 1.5], hp: -0.05 }), 'io'], [1.62, add(FISTUP, { RH: [0.27, -0.19, 1.47] })]], tl) };
+for (const s of ['s029c', 's031', 's033', 's034a', 's034b', 's034c']) KDEF[s] = { home: KSF, ground: true, pose: tl => add(FISTUP, { RH: [0.32, -0.22, 1.84 + 0.008 * Math.sin(tl * 40) * (s === 's031' ? 1 : 0.3)] }) };
+KDEF.s034c = { home: KSF, ground: true, pose: tl => keyed0([[0, FISTUP], [0.9, add(FISTUP, { RH: [0.34, -0.24, 1.88], hp: -0.05 }), 'io'], [1.62, add(FISTUP, { RH: [0.33, -0.23, 1.86] })]], tl) };
 story = t => t;
 KEYS = { K: t => { const s = shotAt(t), d = KDEF[s[2]] || KDEF.s002; return d.pose(t - (d.abs ? 0 : s[0])); } };
 function kUse(name) { const d = KDEF[name] || KDEF.s002; HOME.K = [d.home[0].clone(), d.home[1]]; const town = SETOF(name) === 'town';
@@ -336,7 +337,7 @@ SHOT.s024 = (t, tl) => { kUse('s024'); useGiant('river'); const hd = gHead(t), f
   const u = EASE.io(tl / 2.63); return { k: false, cam: [flank.clone().add(V3(14 - 6 * u, -12 + 4 * u, 4)), flank.clone().add(V3(0, 0, 1.5)), 26 + 10 * u], giantXF: giantLie }; };
 STICKERS = [{ t0: 51.55, t1: 53.4, big: 'GLASS SKIN', cap: 'lava + cold water', src: 'Source: USGS Volcano Hazards Program', w: 820 }];
 SHOT.s025 = (t, tl) => { kUse('s025'); useGiant('river'); GIANT.face = [[[0, 'normal, sad, dash']], [54.2, 54.9], [[53.7, 0.2, 0.5]]]; const hd = gHead(t);
-  return { k: false, cam: [hd.clone().add(V3(3.2, -9.5, 2.2)), hd.clone().add(V3(0, 0, 0.6)), 34], giantXF: giantLie }; };
+  const fw = gFwd(t); return { k: false, cam: [hd.clone().addScaledVector(fw, 7.5).add(V3(0, 0, 0.3 - 0.3 * tl)), hd.clone(), 30], giantXF: giantLie }; };
 SHOT.s026 = (t, tl) => { kUse('s026'); const J = kJ(t), w = J.wrR.clone().lerp(J.elR, 0.5); HEATUR.uO.value.copy(J.shR); HEATUR.uR.value = 1; HEATUR.uK.value = 0.75;
   steamUp(() => w.clone(), 55, 56.28, { n: 12, size: 0.06, spread: 0.06, rise: 0.4, op: 0.5 });
   return { cam: [w.clone().add(V3(0.45, -0.3, 0.1)), w, 34], heatR: 1, over: [t2 => FX.odometer(t2, { t0: 55.25, dur: 0.7, value: 1100, suffix: '°C', sep: ',', at: [W - 560, 180], size: 84, hold: 0.4 })] }; };
@@ -352,15 +353,15 @@ SHOT.s029a = (t, tl) => { kUse('s029a'); const J = kJ(t), w = J.wrR.clone().lerp
 SHOT.s029b = (t, tl) => { kUse('s029b'); const J = kJ(t), f = facing(J), tg = J.hc.clone().add(V3(0, 0, -0.05)); HEATUR.uO.value.copy(J.shR); HEATUR.uR.value = 1; HEATUR.uK.value = 0.5;
   steamUp(() => kJ(t).hc.clone().add(V3(0, 0, 0.2)), 59.67, 60.57, { n: 8, size: 0.08, spread: 0.12, rise: 0.4, op: 0.35 });
   return { cam: [tg.clone().addScaledVector(f, 0.95).add(V3(0, 0, -0.15)), tg, 42], heatR: 1, crackR: 1, render: t2 => FX.split([...KPARTS, HAMMER, ...Object.values(MARKS), CRACKR, ...HEATSR.map(h => h[1])], () => FX.bokehBG(t2, { blur: 20, dark: 0.7 })) }; };
-const OTS = (t, back = 1.2, lens = 30) => { const J = kJ(t), f = facing(J), right = V3(f.y, -f.x, 0); return [J.hc.clone().addScaledVector(f, -back).addScaledVector(right, 0.45).add(V3(0, 0, 0.12)), gHead(t).clone().add(V3(0, 0, 1)), lens]; };
+const OTS = (t, back = 1.2, lens = 30, side = 1) => { const J = kJ(t), f = gHead(t).clone().sub(J.hc).setZ(0).normalize(), right = V3(f.y, -f.x, 0); return [J.hc.clone().addScaledVector(f, -back).addScaledVector(right, 0.45 * side).add(V3(0, 0, -0.55)), gHead(t).clone().lerp(J.hc, 0.62), lens]; };
 SHOT.s029c = (t, tl) => { kUse('s029c'); useGiant('river'); HEATUR.uO.value.copy(kJ(t).shR); HEATUR.uR.value = 1; HEATUR.uK.value = 0.4; steamUp(gHead(t).clone().setZ(0.5), 60.57, 61.77, { n: 20, size: 2.5, spread: 9, rise: 6, op: 0.3, life: 2.2 });
-  return { cam: OTS(t, 1.4, 26), heatR: 1, crackR: 1, giantXF: giantLie }; };
+  return { cam: OTS(t, 2.0, 20), heatR: 1, crackR: 1, giantXF: giantLie }; };
 // ---- s030: memory flash: Bram at the anvil, level and close, unimpressed
 SHOT.s030 = (t, tl) => { BRAM.home = [V3(-0.3, 4.3, 0), 0]; BRAM.keys = [[0, P0({ lean: 0.08, hp: 0.02, RHc: CURL.grip, RHa: 0.1, RH: [0.3, -0.2, 0.95], LH: [0.15, 0.25, 0.8] })]]; BRAM.face = [[[0, 'normal, frown, dash']], [62.6, 63.6], [[61.8, 0.2, 0]]];
   return { k: false, bram: 1, cam: [V3(-0.3 + 1.15, 4.3 - 0.15, 1.38 - 0.02 * tl), V3(-0.3, 4.3, 1.36), 44], over: [t2 => flashLook(t2, 61.77, 0.6)] }; };
 // ---- s031: the cracked fist trembling in the foreground, his face behind it
 SHOT.s031 = (t, tl) => { kUse('s031'); const J = kJ(t), f = facing(J), right = V3(f.y, -f.x, 0), fist = KC.o.glR.position.clone(); HEATUR.uO.value.copy(J.shR); HEATUR.uR.value = 1; HEATUR.uK.value = 0.35;
-  return { cam: [fist.clone().addScaledVector(f, 0.55 - 0.08 * tl).addScaledVector(right, 0.15).add(V3(0, 0, -0.04)), J.hc.clone().lerp(fist, 0.45), 40], heatR: 1, crackR: 1 }; };
+  return { cam: [fist.clone().addScaledVector(f, 0.95 - 0.08 * tl).addScaledVector(right, -0.3).add(V3(0, 0, -0.1)), J.hc.clone().lerp(fist, 0.55), 38], heatR: 1, crackR: 1 }; };
 // ---- s032: memory flash: the dented school bin, one more dent pops in
 SHOT.s032 = (t, tl) => { const b = V3(1.0, 16.5, 0.35); const kick = t > 66.3 ? Math.exp(-(t - 66.3) * 14) : 0;
   return { k: false, cam: [b.clone().add(V3(-1.3 + 0.02 * Math.sin(t * 90) * kick, -0.9, 0.3)), b.clone().add(V3(0, 0, -0.05)), 34], shake: kick * 0.02,
@@ -369,14 +370,14 @@ SHOT.s032 = (t, tl) => { const b = V3(1.0, 16.5, 0.35); const kick = t > 66.3 ? 
 // ---- s033-s034: the fist over a beaten giant; top-down with the bridge and tiny Lilia; his eyes; the fist hesitates
 const LILPOSE2 = PK(LILPOSE, { hp: 0.2, LH: [0.3, 0.2, 1.05] });
 SHOT.s033 = (t, tl) => { kUse('s033'); useGiant('river'); GIANT.face = [[[0, 'normal, sad, dash']], [68.2], [[67.4, 0.1, 0.8]]]; HEATUR.uO.value.copy(kJ(t).shR); HEATUR.uR.value = 1; HEATUR.uK.value = 0.3;
-  return { cam: OTS(t, 1.1, 28), heatR: 1, crackR: 1, giantXF: giantLie }; };
+  return { cam: OTS(t, 1.8, 20, -1), heatR: 1, crackR: 1, giantXF: giantLie }; };
 SHOT.s034a = (t, tl) => { kUse('s034a'); useGiant('river'); LIL_ON = true; LIL.home = [LILB, Math.PI]; LIL.keys = [[0, LILPOSE2]]; LIL.face = [[[0, 'normal, sad, dash']], [], []]; BCROWD_ON = true;
   const J = kJ(t), c = J.hip.clone().lerp(gHead(t), 0.5), u = EASE.io(tl / 1.7); return { cam: [c.clone().add(V3(4, -16 - 3 * u, 30 + 6 * u)), c.clone().add(V3(4, 14, 0)), 30], crackR: 1, giantXF: giantLie }; };
 SHOT.s034b = (t, tl) => { kUse('s034b'); useGiant('river'); GIANT.face = [[[0, 'normal, sad, dash']], [71.0], [[70.4, 0.0, 0.7]]]; const hd = gHead(t), J = kJ(t), d = J.hc.clone().sub(hd).normalize();
-  return { k: false, cam: [J.hc.clone().lerp(hd, 0.25).add(V3(0, 0, 0.4)), hd.clone().add(V3(0, 0, 0.5)), 34], giantXF: giantLie }; };
+  const fw = gFwd(t); return { k: false, cam: [hd.clone().addScaledVector(fw, 9.0).add(V3(0, 0, 0.3)), hd.clone().add(V3(0, 0, 0.2)), 30], giantXF: giantLie }; };
 SHOT.s034c = (t, tl) => { kUse('s034c'); useGiant('river'); const J = kJ(t), f = facing(J), right = V3(f.y, -f.x, 0), fist = KC.o.glR.position.clone(); HEATUR.uO.value.copy(J.shR); HEATUR.uR.value = 1; HEATUR.uK.value = 0.25;
   steamUp(() => KC.o.glR.position.clone().lerp(rig('K', t).elR, 0.5), 71.8, 73.42, { n: 10, size: 0.07, spread: 0.05, rise: 0.4, op: 0.4 });
-  return { cam: [fist.clone().addScaledVector(f, 0.75).addScaledVector(right, -0.25).add(V3(0, 0, 0.1)), fist, 36], heatR: 1, crackR: 1, giantXF: giantLie }; };
+  return { cam: [fist.clone().addScaledVector(f, 0.95).addScaledVector(right, -0.3).add(V3(0, 0, -0.1)), J.hc.clone().lerp(fist, 0.4), 32], heatR: 1, crackR: 1, giantXF: giantLie }; };
 useGiant("town"); CK.qa([[GIANT, 0, 7.7]]); GIANT_ON = false;
 renderFrame(0);
 window.renderFrame = renderFrame; window.DUR = DUR; window.READY = true;
