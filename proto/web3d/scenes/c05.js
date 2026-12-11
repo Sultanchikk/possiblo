@@ -457,11 +457,11 @@ function crackAt(st, t, J) {   // the white crack across the diamond chest: grow
   const show = st >= RT && st < 30.3, sh2 = show && t >= 27.78;
   PARTS.crack.visible = show; PARTS.crack2.visible = sh2; if (!show) return;
   // the crack runs over the diamond SKIN (face and jaw): the hoodie keeps its cloth (user rule: clothes never take the material)
-  const fa0 = J.elR, fa1 = J.wrR, dd = fa1.clone().sub(fa0), up = V3(0, 0, 1), sd = dd.clone().normalize().cross(up).normalize();
-  const pt = (y, z, out = 0.004) => fa0.clone().addScaledVector(dd, clamp(0.38 + 0.55 * (1 - (z - 0.1) / 0.33), 0.3, 0.95)).addScaledVector(sd, y * 0.28).add(V3(0, 0, 0.06 + out));   // along the top of the bare forearm, from the impact point
+  const fa0 = J.elL, fa1 = J.wrL, dd = fa1.clone().sub(fa0), up = V3(0, 0, 1), sd = dd.clone().normalize().cross(up).normalize();
+  const pt = (y, z, out = 0.004) => fa0.clone().addScaledVector(dd, clamp(0.38 + 0.55 * (1 - (z - 0.1) / 0.33), 0.3, 0.95)).addScaledVector(sd, y * 0.28).add(V3(0, 0, 0.078 + out));   // along the top of the bare forearm, from the impact point
   const g1 = clamp((st - RT) / 0.07, 0, 1);
   const P1 = [[0.1, 0.42], [0.06, 0.38], [0.075, 0.33], [0.02, 0.29], [0.035, 0.24], [-0.02, 0.2], [-0.01, 0.15], [-0.07, 0.11]];
-  const n1 = Math.max(2, Math.round(P1.length * g1)), pts = P1.slice(0, n1).map(([y, z]) => pt(y, z)); const [v, f] = tubeGeo(pts, 0.006, 5); setGeo(PARTS.crack, v, f);
+  const n1 = Math.max(2, Math.round(P1.length * g1)), pts = P1.slice(0, n1).map(([y, z]) => pt(y, z)); const [v, f] = tubeGeo(pts, 0.008, 5); setGeo(PARTS.crack, v, f);
   if (sh2) { const g2 = clamp((t - 27.78) / 0.25, 0, 1), br = [[[0.075, 0.33], [0.12, 0.3], [0.14, 0.26]], [[0.035, 0.24], [0.0, 0.27], [-0.05, 0.3], [-0.09, 0.34]], [[-0.02, 0.2], [0.04, 0.16], [0.06, 0.1]], [[0.02, 0.29], [-0.03, 0.33]]];
     let V = [], F2 = []; for (const b of br) { const n = Math.max(2, Math.round(b.length * g2)); const [vv, ff] = tubeGeo(b.slice(0, n).map(([y, z]) => pt(y, z)), 0.0045, 5); const o = V.length; V = V.concat(vv); F2 = F2.concat(ff.map(q => q.map(i => i + o))); } setGeo(PARTS.crack2, V, F2); }
 }
@@ -702,7 +702,7 @@ function frameC05(tIn) {
   const night = st >= 58.81; setBare(KC, 'L', !night || st >= 64.95); setBare(KC, 'R', !night);
   for (const k in KC.o) { const m = KC.o[k]; if (m && m.isObject3D && !/^(nl|gcf|band|tail|smear|face)/.test(k)) m.visible = true; }
   poseK(st); const J = rig('K', st); curST = st;
-  KRH.copy(KC.o.glR.position); KCHEST.copy(J.elR.clone().lerp(J.wrR, 0.55).add(V3(0, 0, 0.045)));   // the hit lands on the bare forearm (clothes never take the material)
+  KRH.copy(KC.o.glR.position); KCHEST.copy(J.elL.clone().lerp(J.wrL, 0.55).add(V3(0, 0, 0.045)));   // the hit lands on the bare LEFT forearm, the one lying in front (the right one is hidden behind it against the belly)
   sleevesUp(st >= 18.75 && st < 30.3);
   const mat = applyMat(st);
   // marks
@@ -726,7 +726,7 @@ function frameC05(tIn) {
   const tapT = [4.6, 4.9, 5.2], tapI = ['steel', 'diamond', 'tungsten'];
   let bfit = null;
   for (let i = 0; i < 3; i++) { const k = st - tapT[i]; if (k > -0.16 && k < 0.14) bfit = [ITEM[tapI[i]].clone().add(V3(0, 0, 0.06 + 0.09 * Math.min(1, Math.abs(k) / 0.12) ** 2)), hammer.userData.face, 1]; }
-  if (st >= 19.5 && st < 20.4) { const Jk = rig('K', Math.min(st, RT - 0.005)); const tgt = Jk.elR.clone().lerp(Jk.wrR, 0.55).add(V3(0, 0, 0.05)); bfit = [st <= RT ? tgt : KCHEST.clone().add(V3(0.04, 0.03, 0)), hammer.userData.face, env(st, 19.6, 20.15, 0.1, 0.2)]; }
+  if (st >= 19.5 && st < 20.4) { const Jk = rig('K', Math.min(st, RT - 0.005)); const tgt = Jk.elL.clone().lerp(Jk.wrL, 0.55).add(V3(0, 0, 0.05)); bfit = [st <= RT ? tgt : KCHEST.clone().add(V3(0.04, 0.03, 0)), hammer.userData.face, env(st, 19.6, 20.15, 0.1, 0.2)]; }
   if (heldB === fileP) { const ph = (st - 25.35) / 0.48, s = 0.5 - 0.5 * Math.cos(ph * Math.PI), a = J.wrL.clone().lerp(KC.o.glL.position, 0.1), b = KC.o.glL.position.clone(); bfit = [a.lerp(b, s).add(V3(0, 0, 0.045)),   /* the file rasps the back of the bare hand */ fileP.userData.tip, env(st, 25.3, 26.95)]; }
   if (heldB === tongs) bfit = [V3(2.22, 2.02, -0.3 + 0.06 * Math.sin(st * 1.3)), tongs.userData.tip, 0.85];
   if (st >= 58.9 && st < 60.75) { const k = clamp((st - 58.95) / 1.7, 0, 1); bfit = [V3(1.22 + 0.6 * k, FORGE_Y1 - 0.03, 1.34 + 0.025 * Math.sin(st * 38)), CK.fistAt(bram, 'R'), env(st, 58.9, 60.75, 0.15)]; }   /* the chalk hand on the wall at the growing end of the word */
