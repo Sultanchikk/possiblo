@@ -129,7 +129,7 @@ const LSIT = P0({ hz: 0.48, lean: 0.12, hp: 0.15, LF: [0.38, 0.12], RF: [0.36, -
 const LST = P0({ LH: [0.12, 0.18, 0.85], LHc: CURL.hold, LHr: 0.8, RH: [0.05, -0.2, 0.74] });
 const LPT = PK(LST, { RH: [0.45, -0.3, 1.3], RHc: CURL.point, RHr: 0.3, twist: -0.25, hyw: -0.4 });
 /* two real steps out of the shadow into the moon slab, then on "metal" the arm sweeps OUT: the low stool (her right), then across to the kid apron on the wall (her left) */
-const LW = (hx, lf, rf, o = {}) => PK(LST, Object.assign({ LF: [lf - hx, 0.12], RF: [rf - hx, -0.12] }, o));   /* hx = how far along her walk (the walk itself moves LI.home in s011) */
+const LW = (hx, lf, rf, o = {}) => PK(LST, Object.assign({ LF: [Math.max(-0.12, Math.min(0.14, lf - hx)), 0.1], RF: [Math.max(-0.12, Math.min(0.14, rf - hx)), -0.1], hz: 0.94 }, o));   /* steps stay under the hips; legs nearly straight */   /* hx = how far along her walk (the walk itself moves LI.home in s011) */
 LI.keys = [[0, LSIT], [at('s011') - 0.4, LSIT], [at('s011', 0.1), LW(0.1, 0.1, 0.05), 'io'], [at('s011', 0.45), LW(0.35, 0.55, 0.05, { LFz: 0 }), 'io'], [at('s011', 0.8), LW(0.62, 0.55, 0.75), 'io'], [at('s011', 1.3), LW(0.68, 0.62, 0.75), 'io'],
   [at('s011', 1.55), LW(0.68, 0.62, 0.75, { RH: [0.5, -0.3, 1.12], RHc: CURL.point, RHr: 0.3, twist: -0.25, hyw: -0.5 }), 'out'],
   [at('s011', 2.3), LW(0.68, 0.62, 0.75, { RH: [0.55, -0.35, 1.05], RHc: CURL.point, RHr: 0.3, twist: -0.3, hyw: -0.55 }), 'io'], [at('s011', 3.0), LW(0.68, 0.62, 0.75), 'io'], [at('s014', 1.0), LW(0.68, 0.62, 0.75)]];
@@ -249,12 +249,12 @@ shot('s005', 3.05, (t, k) => {
   const [mx, my] = [W * 0.2 + k * 40, H * 0.3 + 10 * Math.sin(k * 5)]; g.save(); g.fillStyle = '#d8ccb8'; g.beginPath(); g.ellipse(mx, my, 14, 9, 0.3, 0, 7); g.fill(); g.beginPath(); g.ellipse(mx + 4, my + 12, 12, 7, -0.3, 0, 7); g.fill(); g.restore();
 });
 shot('s005', 4.6, (t, k) => {
-  useSet('forge', 'moon'); hideAll(); FORGE_LIVE.chalkM.map = CH_TEX.hid; FORGE_LIVE.doorG.rotation.z = 1.4;
+  useSet('forge', 'moon'); hideAll(); FORGE_LIVE.chalkM.map = CH_TEX.full; FORGE_LIVE.doorG.rotation.z = 1.4;   /* SOFT. is on the wall, under 214, but in the shadow below the moon slab */
   const u = EASE.io(k / 2.61), r = ss((k - 1.0) / 0.9);   // he steps up to the wall; the left (gloved) hand reaches to brush the dust off the word
   kPose(t, [V3(CHALK_C.x + 0.3, CHALK_C.y - 0.62, 0), Math.PI / 2 + 0.15], [[0, add(KH, { lean: 0.1, hp: -0.1 - 0.25 * u, LH: [0.22 + 0.36 * r, 0.2 - 0.1 * r + 0.05 * Math.sin(k * 9) * ss((k - 1.9) / 0.2), 0.95 + 0.33 * r], cL: 0.5 - 0.35 * r, RH: [0.05, -0.24, 0.8] })]]);   /* close enough that the glove fingertips reach the wall; a small brushing wiggle */
   const J = rig('K', story(t));
   look(J.hc.clone().add(ap(J.Y, -0.7, 1.15, 0.12)), CHALK_C.clone().add(V3(-0.1, 0, lerp(0.2, -0.38, u))), 28);   /* from his side: head at the frame edge, the wall and the hand in the middle */
-  forgeOut(t, 7, { moon: V3(1.9, 3.4, 0), chalk: 60 * ss((k - 0.3) / 0.6), chalkX: CHALK_C.x });
+  CHALKSPOT.angle = 0.1; CHALKSPOT.target.position.set(CHALK_C.x + 0.1, FORGE_Y1, 1.64); forgeOut(t, 7, { moon: V3(1.9, 3.4, 0), chalk: 70 * ss((k - 0.3) / 0.6) }); CHALKSPOT.angle = 0.16;
   if (r > 0.85) { const [hx, hy] = chdXY(J.wrL.clone().add(V3(0, 0.06, 0))), rr = rng(Math.floor(k * 15)), q = (k - 1.75) * 1.2; g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 30; i++) { const ph = (q + rr()) % 1; g.fillStyle = `rgba(240,236,226,${0.7 * (1 - ph)})`; g.fillRect(hx + (rr() - 0.5) * 80, hy + 10 + ph * 260, 3, 3); } g.restore(); }   /* chalk dust off the glove, sparkling down through the beam */
   
 });
@@ -316,7 +316,7 @@ shot('s009', 2.16, (t, k) => {
 const KY11 = 0.4, LY11 = 1.1;   /* both turned a little toward the lens: 3/4 to each other, faces in view */
 shot('s011', 0, (t, k) => {
   useSet('forge', 'moon'); hideAll(); FORGE_LIVE.doorG.rotation.z = 1.4;
-  kPose(t, [K_ANV, lerp(K_ANV_YAW, Math.atan2(3.4 - 3.75, 2.6 - 1.45) + KY11, ss((k - 0.35) / 0.5))]);   /* head and shoulders turn together to her as she comes out */
+  kPose(t, [K_ANV, lerp(K_ANV_YAW, Math.atan2(3.4 - 3.75, 2.6 - 1.45) + KY11, ss((k - 0.35) / 0.5))], [[0, add(KST, { hz: 0.95, lean: 0.1, LF: [0.06, 0.12], RF: [-0.04, -0.12], RH: [0.12, -0.22, 0.85], cR: 0.9 })]]);   /* upright, hips over the feet, a small lean toward her */   /* head and shoulders turn together to her as she comes out */
   { const w = ss((k - 0.1) / 0.75), p = L_BENCH.clone().lerp(V3(2.6, 3.4, 0), w); LI.home = [p, lerp(L_YAW, Math.atan2(3.75 - 3.4, 1.45 - 2.6) + LY11, w)]; lilia(t); }   /* she walks out of the bench shadow to Kirito's side, into the moon */
   const J = rig('K', story(t)), L = CK.rigC(LI, t), mid = J.hc.clone().lerp(L.hc, 0.5);
   if (k > 2.05 && k < 2.6) look(V3(1.45, 4.25, 0.75), LOWSTOOL.position.clone().add(V3(0, 0, 0.25)), 30); else look(V3(1.6, 0.95, 1.45), V3(2.05, 3.9, 0.95), 24);   /* on "metal": a half-second insert on the cut-down kid stool she points at */   /* one two-shot across the anvil: she walks out of the bench shadow toward us and turns to him; the stool and the tongs on the bench behind her stay in frame for her point on "metal" */
@@ -330,7 +330,7 @@ shot('s012', 0, (t, k) => {
   useSet('forge', 'fire'); hideAll(); FORGE_LIVE.doorG.rotation.z = 0.02;
   if (!FORGE_LIVE.views.snow) FORGE_LIVE.views.snow = forgeWindowView('snow'); FORGE_LIVE.view.map = FORGE_LIVE.views.snow;
   const kb = [0.3, 0.85, 1.5, 2.2].map(x => x + at('s012'));
-  setK([V3(ANV.x + 0.68, ANV.y - 0.05, 0), Math.PI], CK.hammerKeys(add(KST, { LH: [0.3, 0.18, 0.92], cL: 0.9, lean: 0.12 }), kb, { up: [0.05, -0.5, 1.45] }).map(([tt, p, e]) => [tt, Object.assign({}, p, { cR: 0.9 }), e]));
+  setK([V3(ANV.x - 0.62, ANV.y - 0.05, 0), 0], CK.hammerKeys(add(KST, { LH: [0.3, 0.18, 0.92], cL: 0.9, lean: 0.14 }), kb, { up: [0.05, -0.5, 1.45], hit: [0.6, 0.02, 0.9] }).map(([tt, p, e]) => [tt, Object.assign({}, p, { cR: 0.9 }), e]));
   chdVisK(KC, true); if (KC.o.bareL) setBare(KC, 'L', false); kArmOnly(true); SPREAD.uRadius.value = 0; poseChar(KC, t); HAM.visible = true; { const Jk = rig('K', story(t)), d = Jk.wrR.clone().sub(Jk.elR).normalize(); HAM.position.copy(Jk.wrR).addScaledVector(d, 0.07); HAM.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(d, ap(Jk.Mc, 0, 0, 1).cross(d).normalize(), ap(Jk.Mc, 0, 0, 1))); }
   chdVis(BR, true); BR.held.R = null; BR.held.L = null; BR.home = [V3(-0.9, 2.9, 0), 0.75]; BR.keys = [[0, P0({ LH: [0.13, -0.17, 1.12], RH: [0.16, 0.16, 1.08], LHc: CURL.relax, RHc: CURL.relax, poleL: [0.3, 1, -0.5], poleR: [0.3, -1, -0.5], hp: 0.05 })]];   /* arms folded tight on the chest, hands tucked under the opposite elbows */
   const tw = k > 1.6 && k < 1.75; castFace(BR, [[[0, tw ? 'normal, level, smirk' : 'normal, level, dash']], [], [[0, 0.5, 0]]], [], t); BR._c.clear(); CK.pose(BR, t);
@@ -346,13 +346,13 @@ const LIKEYS = LI.keys;
 // s014: insert on the empty nail: his gloved right hand pulls the LEFT glove off, hangs it on the nail; it swings; they walk out behind (soft); the rumble: the glove swings harder, chalk dust, two jars walk off the shelf and smash
 shot('s014', 0, (t, k) => {
   useSet('forge', 'moon'); hideAll();
-  const walk = k > 1.1 ? (k - 1.1) : 0; const kh = [V3(NAIL.x + 0.6, NAIL.y - 0.45, 0), Math.atan2(0.45, -0.6)];
+  const walk = k > 1.1 ? (k - 1.1) : 0; const hop = 0.4 * Math.sin(Math.PI * clamp((t - T.hang + 0.22) / 0.42, 0, 1)), kh = [V3(NAIL.x + 0.12, NAIL.y - 0.38, hop), Math.atan2(0.38, -0.12)];   /* the nail is above his reach: he hops and hooks the glove on it */
   const kk = [[at('s014'), add(KH, { LH: [0.3, 0.12, 1.25], cL: 0.4, RH: [0.32, 0.02, 1.3], cR: 0.6 })], [T.glOff + 0.2, add(KH, { LH: [0.25, 0.22, 1.2], cL: 0.3, RH: [0.38, 0.05, 1.42], cR: 0.7 }), 'io'],
     [T.hang - 0.12, add(KH, { LH: [0.2, 0.25, 1.05], RH: [0.32, 0.08, 2.3], cR: 0.6, hp: -0.55 }), 'io'], [T.hang + 0.1, add(KH, { LH: [0.2, 0.25, 1.05], RH: [0.32, 0.08, 2.28], cR: 0.2, hp: -0.55 })], [T.out, add(KH, { RH: [0.25, -0.2, 0.95], hp: 0.0, hyw: 0.0 }), 'io']];
   if (k < 1.1) kPose(t, kh, kk); else { kPose(t, [kh[0].clone().add(V3(0.9 * walk, -1.3 * walk, 0)), -1.0], [[0, add(KH, { lean: 0.12 })]]); }
   LI.home = [V3(NAIL.x + 1.4 + 0.8 * walk, NAIL.y - 1.4 - 1.2 * walk, 0), -1.0]; LI.keys = [[0, LST]]; lilia(t, k > 0.6); LI.home = [L_BENCH, L_YAW]; LI.keys = LIKEYS;
   // the glove: from the left hand to the nail, then it swings
-  const J = rig('K', story(t)); const nailP = PEG.position.clone().add(V3(0, -0.05, -0.01)); PEG.visible = true;   /* Bram's nail is out of his reach: he hangs it on the low peg under it */
+  const J = rig('K', story(t)); const nailP = V3(NAIL.x, NAIL.y - 0.06, NAIL.z - 0.02);   /* Bram's own nail */
   if (t < T.glOff) gloveHide(GLV.L);
   else if (t < T.hang) { const d = J.wrR.clone().sub(J.elR).normalize(); poseGlove(GLV.L, J.wrR.clone().addScaledVector(d, 0.1), V3(0, 0, -1), V3(0, -1, 0), 0.25); }
   else { const q = t - T.quake, amp = 0.25 * Math.exp(-(t - T.hang) * 1.5) + (q > 0 ? 0.35 * Math.min(1, q * 2) : 0), sw = amp * Math.sin((t - T.hang) * 7); const d = V3(Math.sin(sw) * 0.4, 0, -1).normalize();
