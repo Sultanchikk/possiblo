@@ -151,3 +151,6 @@ Every session adds what it learned here, so the next session starts smarter. New
 - A flat decal on a curved limb gets cut by the limb (the "Pac-Man" notch on the dent) → depthTest off on close inserts where the decal faces the camera; never an arc path past 2π (the closing chord cuts a wedge).
 - A wet-road reflection makes anything not flush with the road look like it floats (lava pool) → make ground pools thin and flush, and film them from above.
 - A frame strip is labelled with yml ids that `shots.js` merged → check the time against `shots.js` before "fixing" a shot (c09 s011 vs s012).
+- A `//` comment pasted into the middle of a one-line statement silently comments out the rest of the line (×2 in one round: the page hung; `setBare` never ran) → inline notes in one-liners are `/* … */`, and syntax-check plus look at the result after every scripted edit.
+- A spot light strong enough to "read" turns black skin white (60 → 16) → check dark-skinned hands inside every new light.
+- A prop that switches from "on the floor" to "in the hand" in one frame teleports → blend position and rotation over the grab (0.3 s).

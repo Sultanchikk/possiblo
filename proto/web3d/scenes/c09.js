@@ -89,7 +89,7 @@ FORGE_ROOT.add(box(0.6, 0.22, 0.03, toon('#6a4a30', '#20140a', { rim: '#ffd0a0' 
 const BARS = new THREE.Group(); scene.add(BARS); FORGE_ROOT.add(BARS);
 const IRONB = toon('#3a3a42', '#0e0e12', { rim: '#ffb080', rimAmt: 1 }), HOTB = flatM('#ff7a20', 1.6);
 function barHalf(hot) { const g2 = new THREE.Group(); const m = M(new THREE.BoxGeometry(0.2, 0.026, 0.026), IRONB, 0.004); scene.remove(m); m.position.x = 0.1; g2.add(m); if (hot) { const h2 = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.028, 0.028), HOTB); h2.position.x = 0.17; g2.add(h2); } BARS.add(g2); return g2; }
-const BA1 = barHalf(false), BA2 = barHalf(true), BB1 = barHalf(false), BB2 = barHalf(false);
+const BA1 = barHalf(false), BA2 = barHalf(false), BA2b = barHalf(false), BA2c = barHalf(true), BB1 = barHalf(false), BB2 = barHalf(false);
 const BAR_A_OLD = new THREE.Group(), BAR_A = BAR_A_OLD, BAR_B = new THREE.Group();
 
 const GHOSTMARK = (() => { const tx = texCanvas(256, 512, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = 'rgba(235,215,190,.55)'; c.filter = 'blur(6px)'; c.fillRect(w * 0.12, h * 0.04, w * 0.76, h * 0.16); c.fillRect(w * 0.43, h * 0.18, w * 0.14, h * 0.74); });
@@ -253,14 +253,16 @@ const TROD1 = M(geo(...capsuleGeo(0.3, 0.007, 0.007, 8, 2)), toon('#4a4a52', '#1
 const BRH = CK.makeHand([], toon('#3a2c3e', '#120a14', { rim: '#ffd0a0', rimAmt: 1 }), null, 0.005), BRARM = M(geo(...capsuleGeo(0.3, 0.032, 0.028, 12, 3)), toon('#3a2c3e', '#120a14', { rim: '#ffd0a0', rimAmt: 1 }), 0.005);   // Bram's burned left hand on the tongs (memory insert)
 shot('s009', 2.16, (t, k) => {
   useSet('forge', 'fire'); hideAll(); FORGE_LIVE.doorG.rotation.z = 0.02;
-  // the horn tip (anvil +x end); bar A is bent round it by one blow at 0.6; bar B (quenched) snaps at 2.7
-  const horn = ANV.clone().add(V3(0.38, 0.0, 0.62)); BAR_A.visible = true; BAR_B.visible = k > 2.0;
-  BARS.visible = true; const bend = EASE.snap(clamp((k - 0.6) / 0.1, 0, 1)), tip = horn.clone().add(V3(0.02, 0, 0.075));
-  // bar A lies over the horn tip; one blow bends the outer half down round the horn in a smooth arc (no crack)
-  BA1.position.copy(tip); BA1.rotation.set(0, 0, Math.PI); BA2.position.copy(tip); BA2.rotation.set(0, 1.25 * bend, 0);
-  // bar B (quenched, brittle) on the anvil face beside it: at 2.7 it snaps in two, the end jumps off
-  const snp = clamp((k - 2.7) / 0.5, 0, 1), on = k > 1.9; BB1.visible = BB2.visible = on; const tb = horn.clone().add(V3(-0.25, -0.12, 0.075));
-  BB1.position.copy(tb); BB1.rotation.set(0, 0, Math.PI + 0.1 * snp); BB2.position.copy(tb).add(V3(0.004 + 0.25 * snp, -0.3 * snp, 0.12 * Math.sin(Math.PI * snp) - 0.07 * snp * snp)); BB2.rotation.set(2.5 * snp, 0.4 * snp, 0.1);
+  // anvil-local frame (this memory's anvil is the 0.67-scale copy: yaw 0.12, horn tip at local x -0.39 z 0.69, face z 0.728); bar A lies on the face and runs out over the horn,
+  // one blow at 0.6 bends its outer end down round the horn in a smooth three-segment arc; bar B (quenched, brittle) lies on the face and snaps at 2.7
+  const AY = 0.12, aw = (lx, ly, z) => V3(ANV.x + lx * Math.cos(AY) - ly * Math.sin(AY), ANV.y + lx * Math.sin(AY) + ly * Math.cos(AY), z);
+  const horn = aw(-0.3, 0, 0.7); BAR_A.visible = true; BAR_B.visible = k > 2.0;
+  BARS.visible = true; const bend = EASE.snap(clamp((k - 0.6) / 0.1, 0, 1)), tip = aw(-0.27, 0, 0.742);
+  BA1.position.copy(tip); BA1.rotation.set(0, 0, AY, 'ZYX'); BA1.scale.set(1.2, 0.8, 0.8);
+  { let p0 = tip.clone(), ang = 0; for (const [m, frac] of [[BA2, 0.34], [BA2b, 0.33], [BA2c, 0.33]]) { ang += 1.45 * bend * frac * 1.0; m.visible = true; m.position.copy(p0); m.rotation.set(0, ang, Math.PI + AY, 'ZYX'); m.scale.set(0.3, 0.8, 0.8);
+      p0 = p0.clone().add(V3(-Math.cos(AY) * Math.cos(ang), -Math.sin(AY) * Math.cos(ang), -Math.sin(ang)).multiplyScalar(0.06)); } }
+  const snp = clamp((k - 2.7) / 0.5, 0, 1), on = k > 1.9; BB1.visible = BB2.visible = on; const tb = aw(0.02, -0.03, 0.742);
+  BB1.position.copy(tb); BB1.rotation.set(0, 0, AY + 0.1 * snp, 'ZYX'); BB1.scale.set(0.6, 0.7, 0.7); BB2.scale.set(0.6, 0.7, 0.7); BB2.position.copy(tb).add(V3(0.004 + 0.25 * snp, -0.3 * snp, 0.12 * Math.sin(Math.PI * snp) - 0.07 * snp * snp)); BB2.rotation.set(2.5 * snp, 0.4 * snp, AY + Math.PI);
   // Bram's tongs hold the inner end of bar A; one hammer blow comes down on the outer half at 0.6 and lifts away
   TONGS.visible = false; { BA1.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(BA1); let far = tip.clone(), dm = 0;
     for (const x of [bb.min.x, bb.max.x]) for (const y of [bb.min.y, bb.max.y]) { const q = V3(x, y, tip.z); const dd = q.distanceTo(tip); if (dd > dm) { dm = dd; far = q; } }
@@ -269,13 +271,13 @@ shot('s009', 2.16, (t, k) => {
     CK.poseHand(BRH, hand, dir.clone().negate().add(V3(0, 0, -0.2)).normalize(), V3(0, 0, -1), 1, { LHc: CURL.grip, LHr: 0 }, 'L', 1.0); CK.handVisible(BRH, true);
     BRARM.visible = true; segPlace(BRARM, hand.clone().addScaledVector(dir, 0.34).add(V3(0, 0, 0.1)), hand.clone().addScaledVector(dir, 0.04)); }
   { const hz = k < 0.3 ? 0.5 : k < 0.6 ? lerp(0.5, 0.0, EASE.in((k - 0.3) / 0.3)) : k < 1.3 ? 0.18 * Math.sin(Math.PI * clamp((k - 0.6) / 0.7, 0, 1)) + 0.5 * clamp((k - 0.95) / 0.35, 0, 1) : 0.8;
-    const hit = tip.clone().add(V3(0.1 + 0.08 * bend, 0, 0.03 - 0.06 * bend + hz)); HAM.visible = k < 1.5; HAM.scale.setScalar(1.25);
-    HAM.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0, 0, -1), V3(0.92, -0.39, 0).normalize(), V3(0, 0, -1).cross(V3(0.92, -0.39, 0).normalize())));
+    const hit = aw(-0.27 - 0.08 - 0.03 * bend, 0, 0.742 + 0.025 - 0.05 * bend + hz); HAM.visible = k < 1.5; HAM.scale.setScalar(1.25);
+    HAM.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0, 0, -1), V3(-0.9, 0.42, 0).normalize(), V3(0, 0, -1).cross(V3(-0.9, 0.42, 0).normalize())));
     HAM.position.copy(hit); HAM.updateMatrixWorld(true); HAM.position.add(hit.clone().sub(HAM.userData.face())); }
-  look(horn.clone().add(V3(0.55, -0.62, 0.12)), horn.clone().add(V3(0, 0, 0.02)), 34);
+  look(aw(-0.02, -0.8, 1.0), aw(-0.18, 0, 0.7), 30);
   forgeOut(t, 10, { memory: true });
   if (k > 0.6 && k < 1.0) { const [x, y] = chdXY(horn.clone().add(V3(0, 0, 0.08))); const r = rng(4); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 28; i++) { const a = r() * 6.28, d = (k - 0.6) * (400 + r() * 500); g.fillStyle = '#ffd070'; g.fillRect(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.6 + 300 * (k - 0.6) ** 2, 5, 3); } g.restore(); }
-  if (k > 2.7 && k < 3.0) { const [x, y] = chdXY(horn.clone().add(V3(-0.25, -0.12, 0.09))); const r = rng(8); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 24; i++) { const a = r() * 6.28, d = (k - 2.7) * (300 + r() * 400); g.fillStyle = '#ffe0a0'; g.fillRect(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.6, 4, 3); } g.restore(); }
+  if (k > 2.7 && k < 3.0) { const [x, y] = chdXY(tb.clone().add(V3(0.05, 0, 0.02))); const r = rng(8); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 24; i++) { const a = r() * 6.28, d = (k - 2.7) * (300 + r() * 400); g.fillStyle = '#ffe0a0'; g.fillRect(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.6, 4, 3); } g.restore(); }
 });
 // s011: Lilia steps out of the shadow into the moonlight, the notebook under her arm: "He liked you. He just said it in metal."; on "metal" she points round: kid apron, low stool, wrapped tongs
 shot('s011', 0, (t, k) => {
