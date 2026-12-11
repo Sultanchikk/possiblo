@@ -88,7 +88,7 @@ function L(k, home, keys, face, o = {}) { LIL.home = home; LIL.keys = keys; LIL.
   showP(LIL, true); for (const p of PROPS_L) p.visible = false; for (const s in LIL.held) LIL.held[s].visible = true; return CK.pose(LIL, k); }
 const PROPS_L = [];
 // open notebook "MATERIALS TRIED" (two pages), pencil
-const NOTE_LINES = ['brass  (age 6)', 'rubber band', 'chalk', 'tinfoil', 'candle wax', 'cork', 'sponge', 'sandpaper', 'clay', 'copper wire', 'bubble wrap', 'denim', 'slate', 'felt', 'radiator (iron)', 'soap', 'marble', 'bamboo', 'velcro', 'pumice'];
+const NOTE_LINES = ['brass  (age 6)', 'rubber band', 'chalk', 'tinfoil', 'candle wax', 'cork', 'sponge', 'sandpaper', 'clay', 'copper wire', 'bubble wrap', 'denim', 'slate', 'felt', 'plaster', 'soap', 'marble', 'bamboo', 'velcro', 'pumice'];
 function notePage(lines, extra) { return texCanvas(512, 700, (c, w, h) => { c.fillStyle = '#f6efdc'; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(80,120,200,0.45)'; c.lineWidth = 2; for (let y = 70; y < h; y += 30) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
   c.strokeStyle = 'rgba(220,60,60,0.55)'; c.beginPath(); c.moveTo(52, 0); c.lineTo(52, h); c.stroke(); const r = rng(lines.length + 3);
   c.fillStyle = '#26306a'; c.font = 'bold 30px "PB Mono", monospace'; c.fillText('MATERIALS TRIED', 64, 48);
@@ -215,7 +215,7 @@ function buildProps() {
   PROP.extra = [PROP.flake, PROP.socks, PROP.dog, PROP.duck, PROP.ice, PROP.puddle, PROP.jplank, PROP.glove, PROP.sleeve, PROP.arm, BOOK, PENCIL, NBC];
 }
 // the garage set's own red ball sits on the bench right under our bench cameras (it read as a red disc over Lilia): hide it, PROP.ball is the one the story uses
-const SETBALL = []; scene.updateMatrixWorld(true); scene.traverse(m => { if (m.isMesh && m.geometry && m.geometry.type === 'SphereGeometry' && m.getWorldPosition(V3()).distanceTo(V3(-0.45, 5.35, 1.05)) < 0.06) SETBALL.push(m); });
+const SETNB = [], SETBALL = []; scene.updateMatrixWorld(true); scene.traverse(m => { if (m.isMesh && m.geometry && m.geometry.type === 'SphereGeometry' && m.getWorldPosition(V3()).distanceTo(V3(-0.45, 5.35, 1.05)) < 0.06) SETBALL.push(m); });
 SETBALL.forEach(m => { m.visible = false; m.userData.keepHidden = true; });
 function resetProps() { PROP.bag.position.set(0.78, 5.45, 1.08); PROP.ball.position.set(0.12, 5.3, 0.975); PROP.ball.visible = false; PROP.pane.position.set(0.42, 5.72, 0.95); PROP.pane.rotation.set(-0.18, 0, 0); PROP.pane.visible = false;   /* only where a shot shows it: through the glass composite it painted a red disc near the lens */
   PROP.plank.position.set(1.38, 5.42, 0.96); PROP.plank.rotation.set(0, 0, 0); PROP.plank.visible = true; PROP.cal.visible = true; PROP.cal.position.set(-1.15, 5.97, 1.75); PROP.calP.visible = true; PROP.calP.scale.y = 1; PROP.calP.position.copy(PROP.calP0); PROP.calFlip.visible = false; PROP.calFlip.position.y = -0.005; CRATE.visible = false; PROP.paneStand.visible = false; COMB.visible = false; window.BULB && 0; KC.o.uaL.material = CLOTHM; KC.o.uaR.material = CLOTHM; glassMode(0); }
@@ -293,7 +293,7 @@ function runQA(fps = 10) { const CAST = [LIL, ...PROP.kids].filter(Boolean), lis
 function renderFrame(t) {
   if (t === -77) { runQA(); return; }
   cache.clear(); const S = SH.find(s => t >= s.a && t < s.b) || SH[SH.length - 1], k = t - S.a;
-  showSet(S.set); if (!SETBALL.length) { scene.updateMatrixWorld(true); scene.traverse(m => { if (m.isMesh && m.geometry && m.geometry.type === 'SphereGeometry' && m.getWorldPosition(V3()).distanceTo(V3(-0.45, 5.35, 1.05)) < 0.06) SETBALL.push(m); }); } SETBALL.forEach(m => m.visible = false); hideK(); showP(LIL, false); for (const c of PROP.kids) showP(c, false); VIS(PROP.extra, false); noSteam(); squash(V3(), 1, 1, 1);
+  showSet(S.set); if (!SETBALL.length) { scene.updateMatrixWorld(true); scene.traverse(m => { if (m.isMesh && m.geometry && m.geometry.type === 'SphereGeometry' && m.getWorldPosition(V3()).distanceTo(V3(-0.45, 5.35, 1.05)) < 0.06) SETBALL.push(m); }); } SETBALL.forEach(m => m.visible = false); if (!SETNB.length) { scene.traverse(m => { if (m.isMesh && SETG.garage && m.getWorldPosition(V3()).distanceTo(V3(0.35, 5.4, 0.95)) < 0.03) SETNB.push(m); }); } SETNB.forEach(m => m.visible = false);   /* the set's own 4-line notebook: c03 uses its own notebooks (one notebook state per time) */ hideK(); showP(LIL, false); for (const c of PROP.kids) showP(c, false); VIS(PROP.extra, false); noSteam(); squash(V3(), 1, 1, 1);
   PROP.door.rotation.z = 0; story = u => u; POST = []; resetProps();
   if (SETG.garage.visible) GARAGE.live(t); if (SETG.school.visible) SCHOOL.live(t); if (SETG.lake.visible) LAKE.live(t);
   GLASS2D = 0; S.fn(k, S.b - S.a);
@@ -391,7 +391,7 @@ shot(3.83, 6.7, 'garage', (k, d) => {
   const lk = t2 => t2 < 1.6 ? keyed(walk, t2) : keyed(lkB, t2);
   const J = L(k, t2 => t2 < 1.6 ? H0 : H1, lk, [[[0, 'happy, level, smile'], [1.6, 'normal, raised, smile', 0.15], [2.0, 'happy, raised, smile', 0.1]], [0.9], [[0, 0.5, 0], [1.4, 0.7, -0.3], [2.1, 0.8, 0]]],
     { held: k < 1.95 ? { R: NBC } : {} });
-  if (k >= 1.95) { NBC.visible = true; NBC.position.set(-0.12, 5.36, BENCH_Z + 0.008); NBC.quaternion.setFromEuler(new THREE.Euler(0, 0, 0.25)); NBC.rotation.set(Math.PI / 2, 0, 0.3); NBC.children[0].rotation.set(0, Math.PI / 2, 0); }
+  if (k >= 1.95) { NBC.visible = true; NBC.position.set(-0.12, 5.36, BENCH_Z + 0.008); NBC.quaternion.setFromEuler(new THREE.Euler(0, 0, 0.25)); NBC.rotation.set(0, 0, 0.3); NBC.children[0].rotation.set(0, -Math.PI / 2, 0); }   /* lies flat on the bench */
   else { NBC.children[0].rotation.set(0, 0, Math.PI / 2); }
   void J; PROP.cal.visible = true;
   PROP.bag.position.set(1.6, 5.55, 1.08); camL(k, d, [V3(1.25, 5.86, 1.72), V3(-0.55, 4.35, 0.95)], [V3(1.2, 5.84, 1.7), V3(-0.45, 4.4, 0.98)], 22);
@@ -449,13 +449,13 @@ shot(10.4, 12.28, 'garage', (k, d) => {
   const txt = 'FRI  RUBBER BALL', n = Math.floor(clamp((k - 0.25) / 1.3, 0, 1) * txt.length); writePage(LIST_OLD.concat([txt]), n);
   const [px, py] = pageXY(LIST_OLD.length, n + (Math.sin(k * 40) * 0.3)); const tip = BOOK.localToWorld(V3(px, py, 0.002)).add(V3(0, 0, 0.004 * Math.abs(Math.sin(k * 25))));
   const pd0 = V3(0.1, -0.5, 0.8).normalize();
-  const ht = { R: () => [tip.clone().addScaledVector(pd0, 0.1), 1] };
-  L(k, [V3(-0.42, 4.98, 0), Math.PI / 2 - 0.1], [[0, P0({ lean: 0.3, hp: 0.4, hz: 0.76, RH: [0.35, -0.1, 1.0], RHc: CURL.pinch, LH: [0.3, 0.25, 0.97], LHc: CURL.open, LHr: 1.5 })]],
+  const ht = { R: () => [tip.clone().addScaledVector(pd0, 0.075), 1] };
+  L(k, [V3(-0.42, 4.98, 0), Math.PI / 2 - 0.1], [[0, P0({ lean: 0.3, hp: 0.4, hz: 0.76, RH: [0.35, -0.1, 1.0], RHc: CURL.fist, RHr: 0.6, LH: [0.3, 0.25, 0.97], LHc: CURL.open, LHr: 1.5 })]],
     [[[0, 'normal, level, dash']], [0.9], [[0, 0, -0.8]]], { ht }); BOOK.visible = true; PENCIL.visible = true;
   { const f = LIL.hands.R.palm.position.clone(), pd = f.clone().sub(tip).normalize(); PENCIL.position.copy(tip.clone().addScaledVector(pd, 0.07)); PENCIL.quaternion.setFromUnitVectors(V3(1, 0, 0), pd.clone().multiplyScalar(-1)); }
   K(k, KSEAT, [[0, sitFace({ LH: [0.36, 0.2, hz2(0.97)], RH: [0.4, -0.18, hz2(0.97)], hp: 0.2, hyw: 0.5 })]], [[[0, 'calm']], [], [[0, 0.8, -0.5]]], { bareL: true });
   PROP.glove.visible = true; PROP.glove.position.set(0.62, 5.62, BENCH_Z + 0.015); PROP.glove.quaternion.setFromRotationMatrix(Rz(0.6));
-  camL(k, d, [V3(0.25, 5.35, 1.62), V3(-0.1, 5.44, BENCH_Z)], [V3(0.24, 5.36, 1.56), V3(-0.1, 5.44, BENCH_Z)], 30);
+  { const tp = tip.clone(); look(tp.clone().add(V3(0.2, 0.3, 0.3)), tp.clone().add(V3(-0.02, -0.03, 0.03)), 32); }   /* from across the bench, facing her: glove, pencil and the line being written */
 });
 // ---- s007 (12.28-14.38) touch_count on the red rubber ball (slow, three ticks), then medium: red matte rubber floods up his arm
 const BALL_AT = V3(0.12, 5.3, 1.0), TOUCH_B = BALL_AT.clone().add(V3(-0.32, -0.5, 0.8).normalize().multiplyScalar(0.075));
@@ -488,7 +488,7 @@ shot(14.38, 14.95, 'garage', (k, d) => {
 });
 // ---- s008b (14.95-16.50) wide crane, the driveway at night: he steps off the garage roof, lands flat, BOING up past the gutter, BOING again; Lilia counts the bounces
 const FLAT = P({ pitch: Math.PI / 2, air: 1, hz: 0.16, lean: 0, twist: 0, hp: -0.25, LH: [0.75, 0.42, 0.85], RH: [0.75, -0.42, 0.85], cL: 0.1, cR: 0.1, LFa: [0.06, 0.16, -0.84], RFa: [0.06, -0.16, -0.84], idle: 0, poleL: [-1, 1, 0], poleR: [-1, -1, 0] });
-const BOUNCE = [[0, 3.0, 0], [0.13, 3.0, 0], [0.47, 0, 0.55], [0.8, 2.75, 1.0], [1.1, 0, 1.45], [1.27, 0.9, 1.7], [1.42, 0, 1.92]];   // [k, height of the body, distance out from the roof edge]
+const BOUNCE = [[0, 3.0, 0], [0.13, 3.0, 0], [0.47, 0, 1.2], [0.8, 2.75, 1.8], [1.1, 0, 2.4], [1.27, 0.9, 2.7], [1.42, 0, 2.95]];   // lands out on the driveway, clear of the door   // [k, height of the body, distance out from the roof edge]
 function bounceAt(k) { let i = 1; while (i < BOUNCE.length - 1 && k > BOUNCE[i][0]) i++; const [t0, z0, y0] = BOUNCE[i - 1], [t1, z1, y1] = BOUNCE[i], u = clamp((k - t0) / (t1 - t0), 0, 1);
   const down = z1 < z0; return [lerp(z0, z1, down ? u * u : 1 - (1 - u) * (1 - u)), lerp(y0, y1, u), i]; }
 shot(14.95, 16.5, 'garage', (k, d) => {
@@ -500,10 +500,10 @@ shot(14.95, 16.5, 'garage', (k, d) => {
   if (sq < 1) squash(V3(0.15, -0.3 - out, 0), 1 + (1 - sq) * 0.5, 1 + (1 - sq) * 0.5, sq);
   // Lilia on the driveway counting on her fingers: 1 on the first landing, 2 on the second
   L(k, [V3(1.7, -2.9, 0), Math.PI / 2 + 0.55], CK.countKeys(P0({ hp: -0.15 }), 'L', [land[0] + 0.08, land[1] + 0.08, 9]), [[[0, 'normal, raised, o'], [land[0], 'happy, raised, smile', 0.1]], [1.3], [[0, -0.2, 0.5], [0.5, -0.4, -0.2]]]);
-  const u = EASE.io(clamp(k / d, 0, 1)); look(V3(-2.9, -6.6, lerp(4.2, 1.6, u)), V3(0.5, -0.8, lerp(2.6, 1.4, u)), 20);
+  const u = EASE.io(clamp(k / d, 0, 1)); look(V3(-3.2, -5.4, lerp(3.6, 1.5, u)), V3(0.3, -1.4, lerp(2.2, 0.8, u)), 24);   /* closer: he is big enough to read */
   // arcs: dotted trail of the body's path (the ghost line), BOING on every landing
   pre(() => { g.save(); g.setLineDash([6, 14]); g.lineWidth = 4; g.strokeStyle = 'rgba(255,230,220,0.55)'; g.beginPath(); for (let kk = 0.13; kk <= k; kk += 0.02) { const [z2, o2] = bounceAt(kk), [x, y] = P2(V3(0.15, -0.3 - o2, z2 + 0.25)); kk < 0.15 ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke(); g.restore(); });
-  over(() => { land.slice(0, 2).forEach((tl, i) => popText(k, { t0: tl, dur: 0.45, text: 'BOING', at: P2(V3(0.15, -0.3 - (i ? 1.45 : 0.55), 0.8)).map((v, j) => j < 2 ? v + (j ? -80 : 90) : v), px: 88, col: '#ff7a5a', ang: i ? 0.12 : -0.1 })); });
+  over(() => { land.slice(0, 2).forEach((tl, i) => popText(k, { t0: tl, dur: 0.45, text: 'BOING', at: P2(V3(0.15, -0.3 - (i ? 2.4 : 1.2), 1.1)).map((v, j) => j < 2 ? v + (j ? -150 : 160) : v), px: 88, col: '#ff7a5a', ang: i ? 0.12 : -0.1 })); });
 });
 // ---- s008c (16.50-19.37) medium track: from the workbench his arm stretches across the garage to the light cord; freeze, sticker "×7" (FACT), then the yank: the light goes out
 const CORD_AT = V3(-2.25, 1.15, 2.7), KNOB0 = V3(-2.25, 1.15, 1.72);
@@ -581,7 +581,7 @@ shot(21.24, 22.64, 'garage', (k, d) => {
 // ---- s013 (22.64-25.01) XCU: his clear face, the bulb bent into a rainbow through his cheek | over Lilia's shoulder: the calendar JUNE through his chest, she copies the date
 const GLS = ['glass', null, 60, V3(0, 0, -9)];
 shot(22.64, 23.62, 'garage', (k, d) => {
-  paneOn(); const J = K(k, KGLASS_H, [[0, add(KGT[0][1], { LH: [0.3, 0.2, 0.95], cL: 0.4, ixL: 0, hp: 0.0, hyw: -0.15 })]], [[[0, 'awe'], [0.5, 'smug', 0.25]], [0.7], [[0, 0, 0.2], [0.45, -0.6, 0.2]]], { bareL: true, mat: GLS }); GLASS2D = 0.6;
+  paneOn(); const J = K(k, KGLASS_H, [[0, add(KGT[0][1], { LH: [0.3, 0.2, 0.95], cL: 0.4, ixL: 0, hp: 0.0, hyw: -0.15 })]], [[[0, 'awe'], [0.5, 'smug', 0.25]], [0.7], [[0, 0, 0.2], [0.45, -0.6, 0.2]]], { bareL: true, mat: GLS }); GLASS2D = 0.6; KC.faceMats[0].color.copy(KC.faceBase[0]);   /* XCU: white eyes with black pupils read on clear glass (dark-ink whites read as sunglasses) */
   const bulb = window.BULB.position.clone(), dir = J.hc.clone().sub(bulb).normalize(); const cp = J.hc.clone().addScaledVector(dir, 0.75).add(V3(0.12, 0, 0));
   look(cp.clone().add(V3(-0.04 * k, 0, 0)), J.hc.clone().lerp(bulb, 0.15), 38 + 4 * k);
   over(() => { const [bx, by] = P2(bulb), [hx, hy] = P2(J.hc); bulbRainbow(lerp(bx, hx, 0.4), lerp(by, hy, 0.4), 230, 1); softDot(bx, by, 160, 'rgba(255,220,150,A)', 0.5); });
