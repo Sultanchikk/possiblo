@@ -752,18 +752,19 @@ shot(38.62, 41.82, 'garage', (k, d) => {
     for (let i = 0; i < 5; i++) { const ph = ((k * 0.8 + i * 0.2) % 1); g.strokeStyle = `rgba(255,220,180,${0.55 * Math.sin(ph * Math.PI)})`; g.beginPath(); for (let t = 0; t <= 12; t++) { const yy = y + 80 - ph * 200 - t * 10, xx = x + [-400, -340, 340, 400, 460][i] + Math.sin(t * 0.9 + k * 7 + i) * 10; g[t ? 'lineTo' : 'moveTo'](xx, yy); } g.stroke(); } g.restore(); });
 });
 // ---- s025 (41.82-43.92) montage of returns: joined right hands, the yellow ring fills, skin floods back from her hand; rubber, glass, ice, wood in turn
-const HOLD_AT = V3(0.55, 5.02, 0.84);   // within his reach (the ring and the flood sit on the real clasp)
-const KHOLD = sitFace({ LH: [0.32, 0.22, hz2(0.97)], RH: [0.4, -0.3, hz2(1.0)], cR: 0.55, prR: 0.3, hp: 0.15, hyw: -0.4, twist: -0.1 });
+const HOLD_AT = V3(0.72, 4.8, 0.92);   /* his right hand held out to his side at waist height, she stands there facing him */   // within his reach (the ring and the flood sit on the real clasp)
+const KHOLD = sitFace({ LH: [0.32, 0.22, hz2(0.97)], RH: [0.4, -0.3, hz2(1.0)], cR: 0.12, prR: 1.6, hp: 0.15, hyw: -0.4, twist: -0.1 });   /* his right hand open, palm up: her bare hand lies in it */
 { cache.clear(); HOME.K = KSEAT; KEYS.K = [[0, KHOLD]]; KHOLD.RH = toKey(KSEAT, KHOLD, HOLD_AT.clone().add(V3(-0.07, -0.02, 0))); }
 const CLASPL = new THREE.PointLight(0xfff0d0, 3.0, 0.9, 2); CLASPL.visible = false; scene.add(CLASPL);   // key light on the joined hands
 const RET = [['rubber', 0], ['glass', 0.5], ['ice', 1.0], ['wood', 1.5]];
 shot(41.82, 43.92, 'garage', (k, d) => {
   const i = Math.min(3, Math.floor(k / 0.525)), kk = k - i * 0.525, [m] = RET[i];
   const J = K(k, KSEAT, [[0, KHOLD]], [[[0, 'calm']], [], [[0, 0.6, -0.4]]], { bareL: true, bareR: true, mat: ['skin', m, 2.1 * EASE.out(clamp((kk - 0.28) / 0.24, 0, 1)), HOLD_AT] });
-  L(k, [V3(0.8, 5.07, 0), Math.PI - 0.25], [[0, P0({ lean: 0.18, hp: 0.25, RHc: CURL.hold })]], [[[0, 'normal, level, dash']], [], [[0, 0, -0.5]]], { bareR: true, ht: { R: () => [KC.o.glR.position.clone().add(V3(0.01, 0.0, 0.04)), 1] } });   /* her hand lies over his (not inside it) */
+  L(k, [V3(1.1, 4.92, 0), Math.PI + 0.25], [[0, P0({ lean: 0.12, hp: 0.3, RHc: CURL.hold })]], [[[0, 'normal, level, dash']], [], [[0, 0, -0.5]]], { bareR: true });
+  LIL.ht = {}; CK.fit(LIL, 'R', k, KC.o.glR.position.clone().add(V3(0.0, 0.0, 0.045)), CK.palmAt(LIL, 'R'), 1, 5);   /* her bare palm laid in his open palm (the whole arm fitted, no detached hand) */   /* her bare hand cupped over the back of his fist, in silhouette from over the bench */   /* her hand lies over his (not inside it) */
   const marks = [MARK.freckle.position, KC.o.nl0L.position, MARK.knuckle.position, J.elL];
   const c = HOLD_AT.clone().lerp(i === 3 ? J.hc : marks[i], 0.25 * clamp(kk / 0.5, 0, 1));
-  const HP = KC.o.glR.position.clone(); look(HP.clone().add(V3(0.05, 0.55, 0.5)), HP.clone().add(V3(0.0, 0.0, 0.03)), 30);   /* from over the bench: his sleeve, her sleeve, the clasp, his material hand flooding back to black */   /* low and to the side: his purple sleeve in from the left, her yellow sleeve from the right, the clasp in the middle */   /* side-on, perpendicular to the line between them: two arms meeting in a clasp */   /* tight on the real clasp */
+  const HP = KC.o.glR.position.clone(); CRATE.visible = false; look(HP.clone().add(V3(0.5, 0.4, 0.38)), HP.clone().add(V3(0.0, 0.0, 0.02)), 28);   /* from over the bench: his sleeve, her sleeve, the clasp, his material hand flooding back to black */   /* low and to the side: his purple sleeve in from the left, her yellow sleeve from the right, the clasp in the middle */   /* side-on, perpendicular to the line between them: two arms meeting in a clasp */   /* tight on the real clasp */
   CLASPL.position.copy(HOLD_AT.clone().add(V3(0.15, -0.25, 0.25))); CLASPL.visible = true; POST.push(() => { CLASPL.visible = false; });
   over(() => FXC.touchCount(kk, { t0: 0, at: HP, r: 120, color: 'yellow', ticks: [0.07, 0.17, 0.27], pace: 'snap', tint: '#fff2b8' }));
   // ghost of the previous material on the frame edge (time-lapse look)
