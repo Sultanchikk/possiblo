@@ -18,6 +18,9 @@ Every session adds what it learned here, so the next session starts smarter. New
 - Neon street was too purple and too saturated vs the reference (sat 0.43–0.60 vs 0.30–0.43) → measure thirds of the frame and grade to match → `scenes/street.js` `grade()`.
 - Signs looked mirrored at a steep angle but were correct → check text head-on with a test camera → README gotcha.
 
+- A ceiling made with `plane(..., V3(0, 0, -1))` vanished (up vector parallel to the normal → degenerate lookAt) → floors and ceilings always pass `up = V3(0, 1, 0)` → `scenes/set_home.js` (bx-fx).
+- Walls made of `plane()` don't cast shadows, so a sun spot lit the whole kitchen → set `castShadow = true` on walls and cut window holes from wall pieces → `scenes/set_home.js`.
+
 ## Motion (poses, timing, contact)
 - A character on a raised floor had hands at floor-0 height → hands relative to `home.z` → `core/engine.js` `rig()`.
 - Character faced away from the main camera → choose yaw so the main camera sees him 3/4 front → README gotcha.

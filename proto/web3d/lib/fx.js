@@ -164,7 +164,7 @@ export function makeFX(E) {
     if (k < 0) return { on: false };
     g.save(); g.translate(cx + ox + lift * 300, cy + oy - lift * 220); g.rotate(rot + lift * 0.4); g.scale(sc, sc * (land ? 1 - 0.05 * Math.exp(-(k - 0.13) * 40) : 1)); g.globalAlpha = 1 - lift;
     // contact shadow (sticker is a few mm off the "glass" when landing, flat after)
-    g.save(); g.translate(land ? 6 : 30 * (1 - u), land ? 9 : 40 * (1 - u)); plasterPath(g, w, h); g.fillStyle = `rgba(0,0,0,${land ? 0.35 : 0.2})`; g.filter = 'blur(6px)'; g.fill(); g.restore(); g.filter = 'none';
+    g.save(); g.translate(land ? 6 : 30 * (1 - u), land ? 9 : 40 * (1 - u)); plasterPath(g, w, h); g.fillStyle = `rgba(0,0,0,${(land ? 0.35 : 0.2) * (1 - peel)})`; g.filter = 'blur(6px)'; g.fill(); g.restore(); g.filter = 'none';
     if (peel <= 0) plasterFace(g, w, h, o, 5);
     else {
       // fold line moves from the right end to the left; the peeled part flips over as the pale backing

@@ -172,7 +172,7 @@ inGroup('fountain', () => {
   const rim = M(new THREE.TorusGeometry(1.2, 0.12, 16, 64), STN, 0.003); rim.position.set(0, 1.25, -0.12);
   const water = new THREE.Mesh(new THREE.CircleGeometry(1.15, 48), toon('#5a7d88', '#24363c', { rim: '#d8f0ff', rimAmt: 0.6 })); water.position.set(0, 1.25, -0.16); scene.add(water);
   const sky = new THREE.DirectionalLight(hex('#e8eef4'), 2.4); sky.position.set(-1, -2, 3); sky.castShadow = true; sky.shadow.mapSize.set(2048, 2048); sky.shadow.camera.left = sky.shadow.camera.bottom = -1; sky.shadow.camera.right = sky.shadow.camera.top = 1; scene.add(sky); scene.add(sky.target);
-  const ground = plane(8, 8, toon('#8c877d', '#4a463f', { rimAmt: 0 }), V3(0, 0, -0.3), V3(0, 0, 1)); void ground;
+  const ground = plane(8, 8, toon('#8c877d', '#4a463f', { rimAmt: 0 }), V3(0, 0, -0.3), V3(0, 0, 1), V3(0, 1, 0)); void ground;
 });
 const HAND_V = makeHand(floodMat(MAT.concrete, MAT.concrete), toon('#2c2a30', '#0e0d10', { rim: '#9aa3ad', rimAmt: 0.8 }), { scale: 1.9 });
 grp('fountain').push(HAND_V.group);
@@ -182,7 +182,7 @@ inGroup('stage', () => {
   const cyc = texCanvas(1024, 512, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#2a1840'); gr.addColorStop(1, '#5a3a6a'); c.fillStyle = gr; c.fillRect(0, 0, w, h); const r = rng(51); for (let i = 0; i < 3000; i++) { c.fillStyle = `rgba(255,255,255,${r() * 0.03})`; c.fillRect(r() * w, r() * h, 2, 2); } });
   plane(14, 7, new THREE.MeshBasicMaterial({ map: cyc }), V3(0, 4, 2.5), V3(0, -1, 0));
   const fl = texCanvas(1024, 1024, (c, w, h) => { c.fillStyle = '#6a5a62'; c.fillRect(0, 0, w, h); const r = rng(52); for (let i = 0; i < 40; i++) { c.fillStyle = `rgba(30,20,30,${0.1 + r() * 0.1})`; c.fillRect(0, i * 26, w, 2); } for (let i = 0; i < 200; i++) { c.fillStyle = `rgba(20,10,20,${r() * 0.2})`; c.beginPath(); c.ellipse(r() * w, r() * h, 4 + r() * 20, 2 + r() * 8, r() * 3, 0, 7); c.fill(); } });
-  fl.wrapS = fl.wrapT = THREE.RepeatWrapping; fl.repeat.set(3, 3); plane(14, 14, tmat(fl, '#2a2030'), V3(0, 0, 0), V3(0, 0, 1));
+  fl.wrapS = fl.wrapT = THREE.RepeatWrapping; fl.repeat.set(3, 3); plane(14, 14, tmat(fl, '#2a2030'), V3(0, 0, 0), V3(0, 0, 1), V3(0, 1, 0));
   const key = new THREE.SpotLight(hex('#ffe0c0'), 60, 14, 0.5, 0.5, 1); key.position.set(-2.5, -3, 5); key.target.position.set(0, 0, 1); scene.add(key); scene.add(key.target);
   key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0003;
   const rimL = new THREE.SpotLight(hex('#b48cff'), 40, 12, 0.5, 0.6, 1); rimL.position.set(2.5, 3, 3); rimL.target.position.set(0, 0, 1); scene.add(rimL); scene.add(rimL.target);
