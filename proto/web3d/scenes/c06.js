@@ -133,7 +133,8 @@ vey.keys = vWalk.concat([
 // the walk up the road (s026) is its own short walk
 { const wk = CK.walkKeys(54.05, 0, 4, { L: 0.8, T: 0.42, base: P0({ lean: 0.08 }), arm: 0.5 }); vey.keys = vey.keys.concat(wk.slice(1)); }
 vey.fo = { L: () => [V3(), 0], R: () => [V3(), 0] };   // feet grow with him in the take (not a slide); QA skips feet with a foot override
-vey.home = t => t < 10.95 ? [VS.clone(), VYAW] : t < 27.385 ? [VE.clone(), VYAW] : t < 49.43 ? [P_IN.clone(), VYAW] : t < 54.04 ? [V3(5.5, 0.35, 0), 2.37] : [V3(0.4, 21.5, townZ(21.5)), Math.PI / 2];
+const FACE_IN = Math.atan2(-DIRC.y, -DIRC.x);   // facing the fountain's centre (VYAW moved with VS; at the basin he faces the fountain, not the walk direction)
+vey.home = t => t < 10.95 ? [VS.clone(), VYAW] : t < 27.385 ? [VE.clone(), FACE_IN] : t < 49.43 ? [DIRC.clone().multiplyScalar(1.6 + 0.42 * clamp((vScale(t) - 1.08) / 0.87, 0, 1)), FACE_IN] :   /* he leans back as he grows so the arm stays out to the rim instead of folding at his chest */ t < 54.04 ? [V3(5.5, 0.35, 0), 2.37] : [V3(0.4, 21.5, townZ(21.5)), Math.PI / 2];
 vey.face = [[[0, 'normal, level, dash'], [3.7, 'wide, sad, dash'], [5.6, 'normal, level, dash'], [10.7, 'normal, sad, dash'], [19.5, 'normal, raised, dash'], [20.2, 'normal, sad, dash'], [22.6, 'rage, frown, zigzag'],
   [27.3, 'rage, frown, zigzag'], [TAKE1, 'rage, frown, dash'], [38.9, 'normal, raised, dash'], [41.0, 'normal, level, dash'], [48.55, 'normal, sad, dash'], [49.45, 'normal, level, dash'], [53.2, 'normal, frown, dash'], [54.04, 'normal, level, dash']],
   [2.0, 5.1, 8.5, 12.0, 17.5, 21.9, 30.4, 39.6, 44.0, 48.8, 51.1, 53.6], [[3.9, 0.5, 0.1], [4.6, 0.0, 0.0], [19.5, 0.3, -0.6], [22.6, 0.0, 0.0], [38.9, 0.0, -0.6], [48.6, 0.6, -0.4], [48.95, 0.0, -0.1], [49.6, 0.4, 0.2]]];
@@ -405,7 +406,7 @@ const fountK_unused = st => st < TAKE0 + 0.6 ? 1 : 1 - 0.92 * EASE.io(clamp((st 
 function squareState(t, st) {
   const k = fountK(st);
   { const G2 = SQUARE_FOUNTAIN.group; G2.scale.set(1, 1, 1); G2.visible = true;   // the basin and the bowls stay while his palm is on the top bowl; the water drains; the top bowl crumbles after he lets go
-    for (const m of G2.children) { if (m.geometry && m.geometry.type === 'CircleGeometry') m.position.z = 0.05 + 0.45 * k; else if (m.position.z > 2.0) { const kk = st < TAKE1 ? 1 : k; m.scale.setScalar(Math.max(0.01, kk)); m.visible = kk > 0.05; } } }   /* his palm is on the top bowl: it must not shrink out from under the hand while he holds it; it crumbles once he lets go */
+    for (const m of G2.children) { if (m.geometry && m.geometry.type === 'CircleGeometry') m.position.z = 0.05 + 0.45 * k; else if (m.position.z > 2.0 || (st >= TAKE1 && m.position.z > 1.0)) { const kk = st < TAKE1 ? 1 : k;   /* after he lets go both bowls and the lions are gone: one stump state in every later shot */ m.scale.setScalar(Math.max(0.01, kk)); m.visible = kk > 0.05; } } }   /* his palm is on the top bowl: it must not shrink out from under the hand while he holds it; it crumbles once he lets go */
   PARTS.pipe.visible = k < 0.6;
   { const P2 = PARTS.plume.geometry.attributes.position, on = k < 0.6; PARTS.plume.visible = on;
     if (on) PARTS.plumeSeeds.forEach(([a, b, c2], i) => { const life = (st * 0.8 + a) % 1, v = 3.2 + b * 1.2, ang = c2 * 6.283, rr = 0.25 * life * (0.5 + b); P2.setXYZ(i, Math.cos(ang) * rr, Math.sin(ang) * rr, Math.max(0.05, 0.3 + v * life - 4.9 * life * life)); }); P2.needsUpdate = true; }
