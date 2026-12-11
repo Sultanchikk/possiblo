@@ -148,13 +148,13 @@ function withLips(ch, lines, t) { const f = ch._face0 || (ch._face0 = ch.face); 
 // ================================================================ Kirito and Lilia
 Object.assign(EMO, { grim: { lid: 0.1, tilt: 0.12, lidB: 0.04, open: 1, pup: 0.95, lx: 0, ly: 0, by: 0.094, bin: -0.026, bout: 0.012, arch: -0.002, mouth: 'line' } });
 EMO.grimO = Object.assign({}, EMO.grim, { mouth: 'o' });
-const KB = P({ cL: 0.5, cR: 0.5, hz: 0.85, lean: 0.04, hp: 0.06, LF: [0.05, 0.13], RF: [-0.04, -0.13], LH: [0.04, 0.27, 0.8], RH: [0.04, -0.27, 0.8], poleL: [-0.3, 0.6, -1], poleR: [-0.3, -0.6, -1], idle: 1 });
+const KB = P({ cL: 0.5, cR: 0.5, hz: 0.85, lean: 0.04, hp: 0.06, LF: [0.05, 0.13], RF: [-0.04, -0.13], LH: [0.03, 0.2, 0.72], RH: [0.03, -0.2, 0.72], poleL: [-0.4, 0.3, -1], poleR: [-0.4, -0.3, -1], idle: 1 });   /* arms down by his sides: the hands at hip height with elbows out read as hands on hips (cocky), not grim */
 const KYAW_IN = Math.atan2(KSTOP.y - KX0.y, KSTOP.x - KX0.x), KWL = KX0.distanceTo(KSTOP);
 function kHome(t) { if (t < 30) return [KSTALL.clone(), 1.2]; return [KX0.clone(), KYAW_IN]; }
 { const steps = 8, T = 0.55, t0 = 35.4, keys = [[0, KB], [2.3, KB], [2.6, add(KB, { yaw: 0.9, hyw: 0.5, hp: 0.0 }), 'io'], [3.4, add(KB, { yaw: 1.3, hyw: 0.4, hp: -0.02 }), 'io'], [29.9, add(KB, { yaw: 1.3, hyw: 0.4 })]];
   let lf = 0, rf = 0; keys.push([30.01, KB], [t0, KB]);
   for (let i = 0; i < steps; i++) { const left = i % 2 === 0, stance = left ? rf : lf, tgt = i === steps - 1 ? stance : stance + (i === 0 ? KWL / (steps - 1) * 0.5 : KWL / (steps - 1));
-    keys.push([t0 + (i + 0.5) * T, add(KB, { hx: stance + 0.03, hz: 0.87, LF: [left ? (lf + tgt) / 2 : lf, 0.13], RF: [left ? rf : (rf + tgt) / 2, -0.13], LH: [left ? -0.1 : 0.18, 0.27, 0.8], RH: [left ? 0.18 : -0.1, -0.27, 0.8] }), 'io']);
+    keys.push([t0 + (i + 0.5) * T, add(KB, { hx: stance + 0.03, hz: 0.87, LF: [left ? (lf + tgt) / 2 : lf, 0.13], RF: [left ? rf : (rf + tgt) / 2, -0.13], LH: [left ? -0.1 : 0.16, 0.21, 0.74], RH: [left ? 0.16 : -0.1, -0.21, 0.74] }), 'io']);
     if (left) lf = tgt; else rf = tgt; keys.push([t0 + (i + 1) * T, add(KB, { hx: (lf + rf) / 2, hz: 0.84, LF: [lf, 0.13], RF: [rf, -0.13] }), 'io']); }
   const tE = t0 + steps * T, at = (kw) => add(KB, Object.assign({ hx: lf, LF: [lf + 0.02, 0.13], RF: [lf - 0.04, -0.13] }, kw));
   keys.push([38.9, at({ hp: -0.25 })], [40.3, at({ hp: -0.42, cL: 0.75, cR: 0.75 }), 'io'], [41.8, at({ hp: -0.55, cL: 0.85, cR: 0.85 })], [43.3, at({ hp: -0.5, cL: 0.85, cR: 0.85 })], [46.4, at({ hp: -0.5, RH: [0.16, -0.24, 0.92], cR: 0.6 }), 'io'], [60, at({ hp: -0.5, RH: [0.16, -0.24, 0.92], cR: 0.6 })]);
