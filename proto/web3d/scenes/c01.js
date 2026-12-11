@@ -319,6 +319,7 @@ shot(26.4, 27.8, 's012', (k, t) => {
   setLook('town'); show('town', 'K', 'giant');
   poseK(t, KH, KREV); poseG(12 + k * 0.3, gHome(12, 64, -2));
   const hp = KC.o.glR.position.clone(), J = rig('K', t);
+  for (const n of ['glL', 'thL', 'th2L', 'f0aL', 'f0bL', 'f1aL', 'f1bL', 'f2aL', 'f2bL', 'f3aL', 'f3bL', 'nl0L', 'nl1L', 'nl2L', 'nl3L']) if (KC.o[n]) KC.o[n].visible = false;   // only the gloved hand in this insert
   look(hp.clone().add(ap(J.Y, 0.22, -0.34, 0.3)), hp.clone().add(V3(0, 0, 0.0)), 44, -0.04);
   FX.split(GRP.K.concat(KC.marks.all), () => FX.bokehBG(t, { thr: 130, blur: 20, dark: 0.8 }));
   TOWN.grade(13); lensDrops(t, 8, 3); rainFG(t, 30, 0.22);
@@ -334,12 +335,12 @@ shot(27.8, 29.3, 's013', (k, t) => {
 shot(29.3, 30.8, 's014', (k, t) => {
   setLook('garage'); show('garage', 'K', 'lim');
   setBare(KC, 'R', true);
-  const kp = [V3(-0.15, 2.7, 0), 0.25], kk = PK(KS, { RH: [0.4, -0.02, 0.92], cR: 0.35, prR: 1.5, poleR: [-0.3, -0.8, -0.6], hp: -0.3, hyw: -0.2 });
+  const kp = [V3(-0.15, 2.7, 0), 0.25], kk = PK(KS, { RH: [0.4, -0.02, 0.92], cR: 0.55, prR: 0.3, poleR: [-0.3, -0.8, -0.6], hp: -0.3, hyw: -0.2 });   // same hold as the c02 s031 match cut
   poseK(t, kp, [[0, kk]]); showMarks(KC, true); setBare(KC, 'R', true);
   const palm = KC.o.glR.position.clone();
   LIM.home = [V3(0.62, 2.96, 0), Math.PI + 0.25]; LIM.keys = [[0, P0({ LH: [0.3, 0.05, 0.92], LHc: CURL.grip, hp: -0.3, hyw: 0.2 })]];
-  CK.hold(LIM, 'L', () => [palm.clone().add(V3(0.02, 0.0, 0.05)), 1]); LIM._c.clear(); CK.pose(LIM, t);
-  GAR.live(t); look(palm.clone().add(V3(-0.05, -0.2, 0.42)), palm.clone().add(V3(0.02, 0, 0.0)), 44);
+  CK.hold(LIM, 'L', () => [palm.clone().add(V3(0.035, 0.0, -0.01)), 1]); LIM._c.clear(); CK.pose(LIM, t);
+  GAR.live(t); look(palm.clone().add(V3(-0.16, 0.2, 0.34)), palm.clone().add(V3(0.02, 0, 0)), 46);
   FX.split(GRP.K.concat(GRP.lim), () => FX.bokehBG(t, { thr: 120, blur: 18, dark: 0.9 })); GAR.overlay(t); GAR.grade(15); memoryLook(k, 1.5);
   setBare(KC, 'R', false);
 });
