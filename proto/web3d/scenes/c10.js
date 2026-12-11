@@ -110,7 +110,7 @@ let RAM = { contact: V3(), home: V3(), x: 0 };
 function ramPose(tl) { // tl = chunk time
   const run = kRun(tl - RUN_T0, RUNO);
   const pre = add(run, { twist: run.twist * 0.5 - 0.25, lean: 0.42 });
-  const hitP = KA({ hx: RAM.x, hz: 0.64, lean: 0.68, twist: -0.75, roll: -0.12, hp: 0.12, hyw: 0.85, LF: [RAM.x + 0.25, 0.16], RF: [RAM.x - 0.75, -0.12], cL: 1, cR: 1, LH: [0.12, 0.22, 1.02], RH: [0.18, -0.12, 0.98], poleL: [-0.6, 1, -0.2], poleR: [-0.6, -0.4, -0.4], idle: 0 });   // arms swept back: the left shoulder leads
+  const hitP = KA({ hx: RAM.x, hz: 0.72, air: 0, lean: 0.35, twist: -0.9, roll: 0.75, hp: 0.12, hyw: 0.85, LF: [RAM.x + 0.25, 0.16], RF: [RAM.x - 0.75, -0.12], cL: 1, cR: 1, LH: [0.12, 0.22, 1.02], RH: [0.18, -0.12, 0.98], poleL: [-0.6, 1, -0.2], poleR: [-0.6, -0.4, -0.4], idle: 0 });   // arms swept back: the left shoulder leads
   if (tl < T_RAM - 0.12) return run;
   if (tl < T_RAM - 0.066) return pre;
   if (tl < T_RAM) return keyed0([[T_RAM - 0.066, pre], [T_RAM, hitP, 'snap']], tl);
@@ -448,7 +448,7 @@ const crowdHome0 = crowdHome;
   // the shoulder itself must land on the shin (critic: 'no contact', it stopped 0.37 m short): cast again from the posed left shoulder, move the run x until the deltoid touches
   kUse('s007'); for (let it = 0; it < 5; it++) { cache.clear(); const sh = rig('K', T_RAM + 0.05).shL, h2 = shinHit(V3(sh.x, 33, sh.z + (33 - sh.y) * TOWN_SLOPE), V3(0, 1, TOWN_SLOPE).normalize());
     if (!h2) break; const hc = rig('K', T_RAM + 0.05).hc, hh = shinHit(V3(hc.x, 33, hc.z + (33 - hc.y) * TOWN_SLOPE), V3(0, 1, TOWN_SLOPE).normalize());
-    const dy = Math.min(h2.y - 0.075 - sh.y, hh ? hh.y - 0.24 - hc.y : 9);   /* the head must stay outside the overhanging knee */ RAM.x += dy; RAM.contact = (hh && hh.y - 0.24 - hc.y < h2.y - 0.075 - sh.y) ? hh.clone().add(V3(0, 0, -0.12)) : h2.clone();   /* chips and impact where he actually touches */ RUN_T0 = T_RAM - (RAM.x - 0.1) / RUNO.v; if (it === 4) console.log('ram shoulder gap', dy.toFixed(3), 'shoulder to shin', (h2.y - sh.y).toFixed(3)); }
+    const dy = Math.min(h2.y - 0.075 - sh.y, hh ? hh.y - 0.24 - hc.y : 9);   /* the head must stay outside the overhanging knee */ RAM.x += dy; RAM.contact = sh.clone().add(V3(0, Math.min(h2.y - sh.y, 0.12), 0));   /* chips and impact on his leading shoulder (rolled up into the foot's bulge) */ RUN_T0 = T_RAM - (RAM.x - 0.1) / RUNO.v; if (it === 4) console.log('ram shoulder gap', dy.toFixed(3), 'shoulder to shin', (h2.y - sh.y).toFixed(3)); }
   console.log('run clock', RUN_T0.toFixed(3)); }
 // 3. the shin ride: Kirito's frame at the hold end, relative to the shin
 { GIANT.keys = gStep; RIDE0 = shinFrame(12.62); }
