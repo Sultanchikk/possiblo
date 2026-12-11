@@ -33,3 +33,16 @@ c02, from the last critic round (frames every 0.5 s), still to fix:
 10. s035: the gloved fingers pass through the lever in the handle insert; s037: Lilia's gloves are not visible (check spec gloves / gl.on).
 11. s031 garage match cut: the two hands merge into one blob; add a rim light, interlock the fingers.
 c01: a second critic round was rendered (stills in the ch-A scratchpad, lost with the session); open spots in section 5 above.
+c01, from the second critic round (stills every 0.5 s), still to fix:
+1. 41-49 and 37-40.5: the giant's eyes float above the top of his head in low angles (c01.js poseG scales G1.faceM by 1.17; reduce it or move the eyes down onto the face as at 6.0); s018 frames 80 % chest: reframe the eyes on the upper third.
+2. 30.0 memory flash: Lilia's hand does not read (yellow sleeve rod, finger sets overlap): use handsOnly-style framing as in c02.
+3. 35.5-36.5: the giant looks only ~2x Kirito (gHome(15, 80)); push him further or drop the camera.
+4. 41.5-43.5 OTS: no planted giant foot in frame; reframe to show the standing foot on the road.
+5. 27.0 glove flex: the fingers curl away from the palm (prR 1.5 palm up looks wrong), and the left glass fingertip shows; hide the left hand there.
+6. 22.0: the camera clips into the raised arm at the end of s010.
+7. 18-21: the steel upper arm reads as a pipe between two purple rings; make it a ragged hole with steel inside.
+8. 31.0: the fist insert is a blurred profile blob; reframe to 3/4 knuckles.
+9. 16-17: the sleeping child does not read (flat blanket, faceless head, little rain on the glass).
+10. 44-47.5: the road ends in a red void, with a grey block on the road; Lilia's coat lumps read as extra hands, and there is no hood.
+11. 6.5-10.5: Vey looks stoned (double brows, eye bags), and no passer-by stands next to him for scale.
+12. 5.0-5.5: the push-in shows only rock for 1 s before the eyes.
