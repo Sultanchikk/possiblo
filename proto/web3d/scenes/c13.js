@@ -83,8 +83,9 @@ const KF = V3(-0.18, 3.62, 0), KQ = V3(-0.82, 3.72, 0), KN = V3(0.42, 5.3, 0), K
 const VP = V3(-2.92, 4.02, 0), LB = V3(2.92, 4.42, 0), BTN = V3(3.42, 3.72, 0.92), BOOK = V3(3.38, 4.42, 0.915);
 // ================================================================ props
 const PR = {};
-PR.tongs = CK.tongsProp(); PR.ham = CK.hammerProp({ len: 0.34 });
-PR.blade = (() => { const g2 = new THREE.Group(); scene.add(g2); const st = CK.toonT('#c4ccd6', '#3a4048', { map: CK.TX.steel, ts: 10, rim: '#ffffff', rimAmt: 1, spec: 0.7, specCol: '#ffffff', mid: '#848c98' });
+PR.tongs = CK.tongsProp(); { const bar = PR.tongs.children.find(m => m.geometry && m.geometry.parameters && m.geometry.parameters.height === 0.26); if (bar) bar.material = toon('#5e626c', '#15171c', { rim: '#ffffff', rimAmt: 0.9, spec: 0.6, specCol: '#ffffff', mid: '#3a3e46' }); }   // a steel bar (the brown stock read as a wooden stick)
+PR.ham = CK.hammerProp({ len: 0.34 });
+PR.blade = (() => { const g2 = new THREE.Group(); scene.add(g2); const st = toon('#c4ccd6', '#3a4048', { rim: '#ffffff', rimAmt: 1, spec: 0.7, specCol: '#ffffff', mid: '#848c98' });   // clean forged steel (the steel texture's rust dots read as dirt)
   const bg = new THREE.BoxGeometry(0.36, 0.045, 0.008, 8, 1, 1); { const p = bg.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i); p.setY(i, p.getY(i) * (1 - 0.75 * clamp((x - 0.05) / 0.13, 0, 1))); } bg.computeVertexNormals(); }
   const b = M(bg, st, 0.003); g2.add(b); b.position.x = 0.18; const tang = M(new THREE.BoxGeometry(0.1, 0.016, 0.01), CK.toonT('#4a4440', '#141210', { map: CK.TX.steel, ts: 10, rim: '#ffc080' }), 0.002); g2.add(tang); tang.position.x = -0.05;
   const hot = new THREE.Mesh(new THREE.BoxGeometry(0.37, 0.047, 0.01), new THREE.MeshBasicMaterial({ color: hex('#ff6a1a'), transparent: true, opacity: 0 })); hot.position.x = 0.18; g2.add(hot); g2.userData.hot = hot; return g2; })();
@@ -253,7 +254,7 @@ const PUFF = texCanvas(128, 128, (c, w, h) => { const gg = c.createRadialGradien
 const SPR = Array.from({ length: 30 }, () => { const s2 = new THREE.Sprite(new THREE.SpriteMaterial({ map: PUFF, transparent: true, depthWrite: false })); s2.visible = false; scene.add(s2); return s2; });
 function puffs(t) { SPR.forEach(s2 => s2.visible = false); const r = rng(9);
   if (t > 25.6 && t < 28) SPR.slice(0, 18).forEach((s2, i) => { const k = t - 25.62 - i * 0.07; if (k < 0) return; const life = k % 1.4; s2.visible = true; s2.material.color.set('#f4eee8');
-    s2.position.copy(FORGE_BARREL).add(V3((r() - 0.5) * 0.2 + life * 0.05, (r() - 0.5) * 0.2, 0.68 + life * 0.6)); s2.scale.setScalar(0.08 + life * 0.3); s2.material.opacity = 0.5 * (1 - life / 1.4); });
+    s2.position.copy(FORGE_BARREL).add(V3((r() - 0.5) * 0.2 + life * 0.05, (r() - 0.5) * 0.2, 0.68 + life * 0.6)); s2.scale.setScalar(0.12 + life * 0.45); s2.material.opacity = 0.85 * (1 - life / 1.4); });   /* a real hiss of steam */
   if (t > 14.25 && t < 15.6) SPR.slice(18).forEach((s2, i) => { const k = t - 14.28 - i * 0.03; if (k < 0) return; s2.visible = true; s2.material.color.set('#6a6460');
     const h0 = FORGE_HEARTH.clone().add(V3(0.35, 0.55, 1.0)), to = CK.rigC(VH, 14.4).hc; s2.position.copy(h0.clone().lerp(to, clamp(k * 3, 0, 1))).add(V3((r() - 0.5) * 0.3 * k, (r() - 0.5) * 0.3 * k, k * 0.2)); s2.scale.setScalar(0.12 + k * 0.4); s2.material.opacity = 0.55 * (1 - k / 1.3); }); }
 // ================================================================ shots (c13.yml; merged notes split into their sub-shots)
@@ -298,7 +299,7 @@ const FGC = () => [...Object.values(KC.o).filter(o => o && o.isObject3D), ...Obj
 function props(t, S) {
   const ph = kPhase(t), inF = S.who.includes('K');
   // tongs + bar: in the left hand 21.6 .. 28.2; the bar glows until the quench, then cools
-  const tg = inF && t > 21.6 && t < 28.25; PR.tongs.visible = tg; if (tg) inHand(PR.tongs, 'L', -0.02); PR.tongs.userData.heat(t < 25.8 ? 0.95 : clamp(1 - (t - 25.8) / 0.8, 0, 1) * 0.6);
+  const tg = inF && t > 21.6 && t < 28.25; PR.tongs.visible = tg; if (tg) inHand(PR.tongs, 'L', -0.02); PR.tongs.userData.heat(t < 25.8 ? 0.95 : clamp(1 - (t - 25.8) / 0.3, 0, 1) * 0.6);   // the water kills the glow at once
   const hm = inF && ph === 'F' && t > 21.6 && t < 24.85; PR.ham.visible = hm; if (hm) inHand(PR.ham, 'R');
   // the blade: on the anvil from 28.25 (filed, then the hand rests by it), in his hand at the nail, then hanging beside the glove
   PR.blade.userData.hot.material.opacity = 0;
