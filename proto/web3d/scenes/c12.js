@@ -385,13 +385,14 @@ function giantLive(t, S = {}) {
   RIP.forEach((m, i) => { const k = t - (i ? 4.62 : 4.25); m.visible = k > 0 && k < 0.9; if (m.visible) { m.position.copy(SHAND.fingers[1].tip).setZ(0.03); m.scale.setScalar(0.6 + k * 4); m.material.opacity = 0.6 * (1 - k / 0.9); } });
 }
 // moss: a ghost timelapse (s005) crawls from the water up over the hill
-const MOSS = [], MOSSM = new THREE.MeshBasicMaterial({ color: hex('#3a5a2a'), transparent: true, opacity: 0.0, depthWrite: false, side: THREE.DoubleSide });
+const MOSS = [], MOSSM = new THREE.MeshBasicMaterial({ color: hex('#2f4a26'), transparent: true, opacity: 0.0, depthWrite: false, side: THREE.DoubleSide });
 function buildMoss() { const r = rng(77), pos = new THREE.Vector3(), n = new THREE.Vector3();
   for (const L of GI.lumps) { if (!L.m.visible) continue; L.m.updateMatrixWorld(); const P2 = L.m.geometry.attributes.position, N2 = L.m.geometry.attributes.normal, nm = new THREE.Matrix3().getNormalMatrix(L.m.matrixWorld);
-    for (let k = 0; k < 14; k++) { const i = Math.floor(r() * P2.count); pos.fromBufferAttribute(P2, i).applyMatrix4(L.m.matrixWorld); n.fromBufferAttribute(N2, i).applyMatrix3(nm).normalize(); if (n.z < 0.15 || pos.z < -0.2) continue;
-      const m = new THREE.Mesh(new THREE.CircleGeometry(0.25 + r() * 0.7, 7), MOSSM); m.position.copy(pos).addScaledVector(n, 0.04); m.lookAt(pos.clone().add(n)); scene.add(m); m.visible = false; MOSS.push([m, pos.z]); } } }
+    for (let k = 0; k < 26; k++) { const i = Math.floor(r() * P2.count); pos.fromBufferAttribute(P2, i).applyMatrix4(L.m.matrixWorld); n.fromBufferAttribute(N2, i).applyMatrix3(nm).normalize(); if (n.z < 0.15 || pos.z < -0.2) continue;
+      const R0 = 0.3 + r() * 0.8, sh = new THREE.Shape(); for (let j = 0; j <= 22; j++) { const an = j / 22 * 6.283, rr = R0 * (0.55 + 0.45 * Math.sin(an * 3 + r() * 6) * 0.6 + 0.35 * r()) * (1 + 0.6 * Math.cos(an)); j ? sh.lineTo(rr * Math.cos(an), rr * 0.7 * Math.sin(an)) : sh.moveTo(rr, 0); }
+      const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), MOSSM);   /* ragged patches, not hexagon decals */ m.position.copy(pos).addScaledVector(n, 0.04); m.lookAt(pos.clone().add(n)); scene.add(m); m.visible = false; MOSS.push([m, pos.z]); } } }
 function moss(t) { const on = t >= 4.9 && t < 7.1, front = on ? lerp(-0.5, 15, EASE.io(tr(t, 5.0, 6.9))) : -9; MOSSM.opacity = on ? 0.5 * ss((t - 5.0) / 1.0) : 0;   /* ghost timelapse: the moss fades in as it crawls up */
-  for (const [m, z] of MOSS) m.visible = on && z < front; }
+  for (const [m, z] of MOSS) { m.visible = on && z < front; if (m.visible) m.scale.setScalar(clamp((front - z) / 2.5, 0.15, 1)); } }   /* each patch grows as the front passes it */
 // breath fog at the human lips (s023e) and basalt flakes sliding off the softening face (s023d)
 const PUFF = texCanvas(128, 128, (c, w, h) => { const gg = c.createRadialGradient(64, 64, 0, 64, 64, 64); gg.addColorStop(0, 'rgba(255,255,255,.85)'); gg.addColorStop(0.5, 'rgba(255,255,255,.3)'); gg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gg; c.fillRect(0, 0, w, h); });
 const FOG = Array.from({ length: 10 }, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: PUFF, color: hex('#e8eef8'), transparent: true, depthWrite: false })); s.visible = false; scene.add(s); return s; });
