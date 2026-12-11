@@ -701,7 +701,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
   function lavaGiant(o = {}) {
     const D = Object.assign({}, DEF_D, { torso: 0.6, headR: 0.2, ua: 0.36, fa: 0.34, th: 0.38, sh: 0.36, shW: 0.22, hipW: 0.12, neck: 0.05, wk: 2, bob: 0.003, bobF: 0.35 });
     const ch = { name: 'lava_giant' + (o.id || ''), kind: 'lava_giant', spec: { ol: 0.003, humanEyes: true }, D, s: o.s ?? 16.5, keys: o.keys || [[0, P0({ hz: 0.72, lean: 0.15 })]], home: o.home || [V3(), 0],
-      face: o.face || [[[0, 'normal, level, dash']], [2.1, 5.3], []], ph: 0.7, _c: new Map(), all: [], extra: [], skirts: [], dyn: [], held: {}, cool: o.cool || (() => 0), lumps: [] };
+      face: o.face || [[[0, 'normal, level, dash']], [2.1, 5.3], []], lonely: !!o.lonely, ph: 0.7, _c: new Map(), all: [], extra: [], skirts: [], dyn: [], held: {}, cool: o.cool || (() => 0), lumps: [] };
     const CR = toonT('#3a2a26', '#0c0606', { map: TX.crust, ts: 3, emap: TX.cracks, ecol: '#ff6a1a', eAmt: 1.3, rim: '#ff9a50', rimAmt: 0.85, mid: '#20140f', spec: 0.0, specCol: '#c8d8ff' });
     const JOINT = new THREE.MeshBasicMaterial({ color: hex('#ff7a20').multiplyScalar(1.6) });
     ch.mats = { CR, JOINT };
@@ -749,12 +749,14 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     ch.light2.position.copy(J.hip).add(ap(J.Mp, 0.25 * s, 0, 0)); ch.light2.intensity = 250 * (1 - c);
     // eyes: small human eyes in dark hollows, near the top of the head; the mouth a glowing crack
     const F = new Face(), G2 = faceAt(ch.face, t), mc0 = c > 0.6 ? 1 : 15;
-    for (const sd of [-1, 1]) { F.fan(ell(sd * 0.074, 0.02, 0.0485, 0.0525, 18), mc0, 0.0025); F.fan(ell(sd * 0.074, 0.02, 0.045, 0.049, 18), 1, 0.003); eyeHuman(F, sd, Object.assign({}, G2, { open: G2.open * 0.9, lid: G2.lid > 0.9 ? G2.lid : Math.min(G2.lid, 0.2) }), t); }   // a glowing rim round each socket so both eyes read in the wides
+    const LON = ch.lonely;   // o.lonely (c01 critic): small eyes in dark hollows under a heavy brow, inner brow ends up, mouth crack turned down (not goggles, not a smile)
+    for (const sd of [-1, 1]) { F.fan(ell(sd * 0.074, 0.02, 0.0485, 0.0525, 18), LON ? 1 : mc0, 0.0025); F.fan(ell(sd * 0.074, 0.02, 0.045, 0.049, 18), 1, 0.003); if (LON) F.stroke([[sd * 0.02, 0.098], [sd * 0.07, 0.083], [sd * 0.125, 0.07]], 0.016, 0.01, mc0, 0.0042); eyeHuman(F, sd, Object.assign({}, G2, { open: G2.open * 0.9, lid: G2.lid > 0.9 ? G2.lid : Math.min(G2.lid, 0.2) }), t); }   // a glowing rim round each socket so both eyes read in the wides
     const nEye = F.vs.length, op = G2.mouth === 'o' ? 0.03 : 0.009, mc = c > 0.6 ? 1 : 15, mz = -0.07;
     const top = [[-0.07, mz + 0.002], [-0.047, mz - 0.002], [-0.023, mz + 0.003], [0, mz - 0.001], [0.023, mz + 0.003], [0.047, mz - 0.002], [0.07, mz + 0.002]];   // a level crack (calm), not a grin
+    if (LON) for (const q of top) q[1] -= 0.022 * (Math.abs(q[0]) / 0.07) ** 1.5;   // the crack's corners droop: a sad mouth
     F.fan(top.concat(top.slice().reverse().map(([u, v], i) => [u, v - op * Math.sin(Math.PI * (1 - i / 6)) - 0.006])), mc, 0.004);
     // shrink the features and lift them toward the crown, then put them back on the sphere
-    setGeo(ch.faceM, F.vs.map((v, i) => { if (i >= nEye) return v; const rr = v.length(), k = 0.78, y = v.y * k, z = (v.z - 0.06) * k + 0.03; return V3(Math.sqrt(Math.max(rr * rr - y * y - z * z, 0)), y, z); }), F.fs, F.mi);
+    setGeo(ch.faceM, F.vs.map((v, i) => { if (i >= nEye) return v; const rr = v.length(), k = LON ? 0.52 : 0.78, y = v.y * k, z = (v.z - 0.06) * k + 0.03; return V3(Math.sqrt(Math.max(rr * rr - y * y - z * z, 0)), y, z); }), F.fs, F.mi);
     ch.faceM.position.copy(J.hc); ch.faceM.quaternion.setFromRotationMatrix(J.Mh); ch.faceM.scale.setScalar(s * ch.D.headR * 1.34 / R_HEAD);
     return J;
   }
