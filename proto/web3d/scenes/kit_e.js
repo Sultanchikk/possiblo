@@ -103,9 +103,9 @@ function placeMarks(t) {
 }
 // the sky-iron hammer on his belt (right hip)
 const HAMMER = CK.hammerProp({ len: 0.36 });
-let HAMMER_IN_HAND = false;
+let HAMMER_IN_HAND = false, HAMMER_BY_HEAD = false;   // c11: the bare hand closes around the iron head (touching the wooden handle would make him wood)
 function placeHammer(t) { const J = rig('K', story(t)); if (HAMMER_IN_HAND) { const o = KC.o.glL, X = V3(1, 0, 0).applyQuaternion(o.quaternion), Y = V3(0, 1, 0).applyQuaternion(o.quaternion), Z = V3(0, 0, 1).applyQuaternion(o.quaternion);
-    HAMMER.position.copy(o.position).addScaledVector(X, 0.035).addScaledVector(Z, -0.02); HAMMER.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z)); return; } HAMMER.position.copy(J.hip).add(ap(J.Mp, 0.02, -0.17, -0.06)); HAMMER.quaternion.setFromRotationMatrix(mul(J.Mp, Rx(Math.PI / 2 + 0.15), Rz(0.2))); }
+    HAMMER.position.copy(o.position).addScaledVector(X, 0.035).addScaledVector(Z, -0.02); HAMMER.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z)); if (HAMMER_BY_HEAD) HAMMER.position.addScaledVector(Y, -0.26); return; } HAMMER.position.copy(J.hip).add(ap(J.Mp, 0.02, -0.17, -0.06)); HAMMER.quaternion.setFromRotationMatrix(mul(J.Mp, Rx(Math.PI / 2 + 0.15), Rz(0.2))); }
 // the curved (toffee) forearm: a tube that replaces the straight forearm while the heated arm sags
 const TOFFEE = M(new THREE.BufferGeometry(), KC.o.faL.material, 0.011); TOFFEE.visible = false;
 // heat glow over the left arm (additive shell, a front that creeps from a contact point)
