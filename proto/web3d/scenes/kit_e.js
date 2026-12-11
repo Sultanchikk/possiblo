@@ -46,11 +46,11 @@ mouth = (F, G2, t, side = 1) => {
 };
 Object.assign(EMO, {
   grim: { lid: 0.28, tilt: 0.3, lidB: 0.06, open: 1, pup: 0.95, lx: 0, ly: 0, by: 0.094, bin: -0.026, bout: 0.012, arch: -0.002, mouth: 'grim' },
-  focus: { lid: 0.34, tilt: 0.45, lidB: 0.1, open: 1, pup: 0.85, lx: 0, ly: 0, by: 0.09, bin: -0.032, bout: 0.014, arch: -0.004, mouth: 'line' },
+  focus: { lid: 0.34, tilt: 0.45, lidB: 0.1, open: 1, pup: 0.85, lx: 0, ly: 0, by: 0.09, bin: -0.032, bout: 0.014, arch: -0.004, mouth: 'flat' },
   strain: { lid: 0.62, tilt: 0.9, lidB: 0.22, open: 1, pup: 0.7, lx: 0, ly: 0, by: 0.088, bin: -0.04, bout: 0.02, arch: -0.006, mouth: 'zigzag' },
-  deadpan: { lid: 0.45, tilt: 0, lidB: 0.05, open: 1, pup: 0.9, lx: 0, ly: 0, by: 0.128, bin: 0.008, bout: 0.004, arch: 0.016, mouth: 'line' },
+  deadpan: { lid: 0.45, tilt: 0, lidB: 0.05, open: 1, pup: 0.9, lx: 0, ly: 0, by: 0.128, bin: 0.008, bout: 0.004, arch: 0.016, mouth: 'flat' },
   alarm: { lid: 0, tilt: 0, lidB: 0, open: 1.15, pup: 0.55, lx: 0, ly: 0, by: 0.13, bin: 0.012, bout: 0.004, arch: 0.016, mouth: 'talkU' },
-  dazed: { lid: 0.55, tilt: -0.3, lidB: 0.15, open: 1, pup: 0.8, lx: 0, ly: 0, by: 0.11, bin: 0.016, bout: -0.01, arch: 0.004, mouth: 'line' },
+  dazed: { lid: 0.55, tilt: -0.3, lidB: 0.15, open: 1, pup: 0.8, lx: 0, ly: 0, by: 0.11, bin: 0.016, bout: -0.01, arch: 0.004, mouth: 'down' },
   hurt: { lid: 0.92, tilt: -0.6, lidB: 0.3, open: 1, pup: 0.7, lx: 0, ly: 0, by: 0.1, bin: 0.02, bout: -0.02, arch: 0, mouth: 'zigzag' },
 });
 for (const [k, b] of [['grimA', 'grim'], ['grimE', 'grim'], ['grimU', 'grim']]) EMO[k] = Object.assign({}, EMO[b], { mouth: { grimA: 'talkA', grimE: 'talkE', grimU: 'talkU' }[k] });
