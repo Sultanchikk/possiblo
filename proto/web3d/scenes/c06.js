@@ -20,27 +20,18 @@ const { P0, PK, CURL } = CK;
 
 // ================================================================ the sets: one page, shown one at a time
 const grabNew = f => { const b = new Set(scene.children); f(); return scene.children.filter(c => !b.has(c)); };
-const ENV = {};
-const snapEnv = k => { ENV[k] = { bg: scene.background && scene.background.clone ? scene.background.clone() : scene.background, fog: scene.fog.color.clone(), dens: scene.fog.density }; };
-const SETS = {};
-SETS.square = grabNew(() => squareBuild()); snapEnv('square');
-SETS.home = grabNew(() => homeBuild()); snapEnv('home');
-SETS.forge = grabNew(() => { buildForge(); buildForgeExterior(); buildForgeCellar(); forgeLights(); }); snapEnv('forge');
-SETS.town = grabNew(() => { buildTown(); buildVolcano(); townLights(); }); snapEnv('town');
-SETS.river = grabNew(() => { buildRiver(); riverLights(); }); snapEnv('river');
+squareBuild(); homeBuild(); homeKitchen(false); buildForge(); buildForgeExterior(); buildForgeCellar(); forgeLights(); buildTown(); buildVolcano(); townLights(); buildRiver(); riverLights();
+const SETS = { square: [], home: [], forge: [], town: [], river: [] };   // this chunk's own props per set (the sets themselves switch with xShow)
 let curSet = null;
 function useSet(name) {
   if (name === curSet) return; curSet = name;
   for (const k in SETS) for (const o of SETS[k]) o.visible = k === name;
-  const e = ENV[name]; scene.background = e.bg; scene.fog.color.copy(e.fog); scene.fog.density = e.dens;
+  squareShow(false); homeShow(false); forgeShow(false); townShow(false); riverShow(false);
+  ({ square: squareShow, home: homeShow, forge: forgeShow, town: townShow, river: riverShow })[name](true);
   if (name === 'forge') forgeSetVariant('ext_dusk'); if (name === 'town') townSetVariant('dusk'); if (name === 'river') riverSetVariant('dusk');
-  if (name === 'forge' || name === 'town' || name === 'river') { const e2 = ENV[name]; }
 }
 // the fountain (square, at the origin): every stone part within r 2.6 of the origin, plus the spray points; Vey takes it
-const FOUNT = SETS.square.filter(o => (o.isMesh || o.isPoints) && Math.hypot(o.position.x, o.position.y) < 0.5 && o.position.z < 3 && !(o.geometry && o.geometry.type === 'PlaneGeometry') && !(o.geometry && o.geometry.type === 'CircleGeometry' && o.geometry.parameters.radius > 10));
-for (const o of FOUNT) o.userData.z0 = o.position.z;
-const SPRAYP = SETS.square.find(o => o.isPoints);
-const FBASIN = FOUNT.find(o => o.geometry && o.geometry.type === 'LatheGeometry' && o.position.z === 0 && o.geometry.parameters.points.some(p => p.x > 2.4));
+// the fountain (square, centre at the origin): the set's handle SQUARE_FOUNTAIN { group, spray, spraying() }; Vey takes it
 
 // ================================================================ plan (square, metres): Vey walks in from the south-west to the fountain rim
 const VS = V3(-12.5, -4.0, 0), VE = V3(-3.05, -0.95, 0), VYAW = Math.atan2(VE.y - VS.y, VE.x - VS.x), VDIR = V3(Math.cos(VYAW), Math.sin(VYAW), 0);
@@ -351,7 +342,7 @@ function frameC06(tIn) {
   // camera, live sets, render, grade, overlays
   Sh.cam(t, u); cam.updateMatrixWorld();
   if (Sh.set === 'square') squareLive(st); else if (Sh.set === 'home') homeLive(t); else if (Sh.set === 'forge') forgeLive(t); else if (Sh.set === 'town') townLive(t); else riverLive(t);
-  if (Sh.set === 'square' && SPRAYP) { const k = fountK(st); SPRAYP.visible = k > 0.85; }
+  if (Sh.set === 'square') { const k = fountK(st); SQUARE_FOUNTAIN.spraying(k > 0.85); SQUARE_FOUNTAIN.spray.visible = k > 0.85; }
   render3(Sh.fg ? Sh.fg() : null, Sh.dof);
   if (Sh.set === 'square') squareOverlay(st); else if (Sh.set === 'home') homeOverlay(t);
   const seed = Math.floor(t * 30) + 1;
@@ -361,7 +352,7 @@ function frameC06(tIn) {
 const fountK = st => st < TAKE0 + 0.6 ? 1 : 1 - 0.92 * EASE.io(clamp((st - TAKE0 - 0.6) / (TAKE1 - TAKE0 - 1.2), 0, 1));
 function squareState(t, st) {
   const k = fountK(st);
-  for (const o of FOUNT) { if (o.isPoints) continue; o.scale.z = Math.max(0.02, k); o.position.z = o.userData.z0 * k; const lift = o.userData.z0 > 0.3; if (lift) o.scale.x = o.scale.y = 0.6 + 0.4 * k; o.visible = k > 0.03 || o === FBASIN; }
+  { const G2 = SQUARE_FOUNTAIN.group, xy = 0.6 + 0.4 * k; G2.scale.set(xy, xy, Math.max(0.02, k)); G2.visible = k > 0.03; }
   PARTS.pipe.visible = k < 0.6;
   { const P2 = PARTS.plume.geometry.attributes.position, on = k < 0.6; PARTS.plume.visible = on;
     if (on) PARTS.plumeSeeds.forEach(([a, b, c2], i) => { const life = (st * 0.8 + a) % 1, v = 3.2 + b * 1.2, ang = c2 * 6.283, rr = 0.25 * life * (0.5 + b); P2.setXYZ(i, Math.cos(ang) * rr, Math.sin(ang) * rr, Math.max(0.05, 0.3 + v * life - 4.9 * life * life)); }); P2.needsUpdate = true; }
