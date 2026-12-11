@@ -133,7 +133,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
       H.f[i][1].position.copy(mid); H.f[i][1].quaternion.setFromUnitVectors(ZUP, d2);
     });
     const tc = cu[0], tb = Wr.clone().addScaledVector(d, 0.03 * k).addScaledVector(wT, 0.034 * k).addScaledVector(n, 0.012 * k);
-    const t1 = d.clone().multiplyScalar(0.55).addScaledVector(wT, lerp(0.75, 0.15, tc)).addScaledVector(n, lerp(0.25, 0.85, tc)).normalize();
+    const t1 = d.clone().multiplyScalar(lerp(0.55, 0.35, tc)).addScaledVector(wT, lerp(0.75, -0.35, tc)).addScaledVector(n, lerp(0.25, 0.95, tc)).normalize();
     const tm = tb.clone().addScaledVector(t1, 0.03 * k);
     const t2 = t1.clone().addScaledVector(d, 0.5).addScaledVector(wT, -tc * 0.9).addScaledVector(n, tc * 0.2).normalize();
     H.th[0].position.copy(tb); H.th[0].quaternion.setFromUnitVectors(ZUP, t1); H.th[1].position.copy(tm); H.th[1].quaternion.setFromUnitVectors(ZUP, t2);
@@ -248,6 +248,8 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
       const hl = p[sn + 'H'], ground = V3(hip.x, hip.y, home.z);
       let hand = ground.clone().add(ap(Y, hl[0] * s, hl[1] * s, (hl[2] + (p.hz - 0.8)) * s + bob));
       if (ch.ht && ch.ht[sn]) { const [tw, w] = ch.ht[sn](t, J); if (w > 0) hand.lerp(tw, w); }
+      if (ch.hoff && ch.hoff[sn]) hand.add(ch.hoff[sn](t));
+      if (ch.hoffV && ch.hoffV[sn]) hand.add(ch.hoffV[sn]);
       const [el, wr] = ik(sh, hand, D.ua * s, D.fa * s, ap(Mc, ...p['pole' + sn]));
       J['sh' + sn] = sh; J['el' + sn] = el; J['wr' + sn] = wr; J['tg' + sn] = hand;
       const hj = hip.clone().add(ap(Mp, 0, sd * D.hipW * s, -0.05 * s));
@@ -318,7 +320,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
       if (o['cf' + sn]) segPlace(o['cf' + sn], J['wr' + sn].clone().addScaledVector(d, -(ch.spec.cuffAt ?? 0.06) * s), J['wr' + sn].clone().addScaledVector(d, -((ch.spec.cuffAt ?? 0.06) - 0.035) * s));
       const inward = ap(J.Mc, 0, -sd, 0);
       // a tool held in grip mode: its handle direction = forearm rotated up about the body's side axis by p[side+'Ha'] (rad), in the swing plane
-      let hdir = null; if (ch.grip && ch.grip[sn]) { const axis = ap(J.Mc, 0, 1, 0); hdir = ap(J.Mc, 1, 0, 0).applyAxisAngle(axis, -(J.p[sn + 'Ha'] ?? 0)); }
+      let hdir = ch.gripDir && ch.gripDir[sn] ? ch.gripDir[sn](t, J) : null; if (!hdir && ch.grip && ch.grip[sn]) { const axis = ap(J.Mc, 0, 1, 0); hdir = ap(J.Mc, 1, 0, 0).applyAxisAngle(axis, -(J.p[sn + 'Ha'] ?? 0)); }
       poseHand(ch.hands[sn], J['wr' + sn], d, inward, sd, J.p, sn, s * (ch.spec.handK || 1), hdir);
       if (ch.gloveH) { // gloves: ch.gl[side] = { on: 0/1, slide: 0..1 (pulled toward the fingertips), by: other hand's side when it is carried }
         const gs = ch.gl[sn], GH = ch.gloveH[sn], on = typeof gs.on === 'function' ? gs.on(t) : gs.on, sl = typeof gs.slide === 'function' ? gs.slide(t) : (gs.slide || 0), by = typeof gs.by === 'function' ? gs.by(t) : gs.by;
@@ -327,7 +329,8 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
             poseHand(GH, ow.clone().addScaledVector(od, 0.1 * s).add(V3(0, 0, -0.07 * s)), V3(0, 0, -1).lerp(od, 0.3).normalize(), ap(J.Mc, 0, -sd, 0), sd, { [sn + 'Hc']: [0.2, 0.15, 0.12, 0.18, 0.25], [sn + 'Hr']: 0.4, [sn + 'Hf']: -0.3 }, sn, s * (ch.spec.handK || 1)); }
           else poseHand(GH, J['wr' + sn].clone().addScaledVector(d, sl * 0.11 * s), d, inward, sd, Object.assign({}, J.p, { [sn + 'Hc']: (J.p[sn + 'Hc'] || CURL.relax).map(c => c * (1 - sl * 0.7)) }), sn, s * (ch.spec.handK || 1)); } }
       if (ch.held[sn]) { const fr = ch.hands[sn].frame, hk = s * (ch.spec.handK || 1); const g = ch.held[sn]; g.position.copy(fr.Wr).addScaledVector(fr.d, (g.userData.gx ?? 0.07) * hk).addScaledVector(fr.n, (g.userData.gz ?? 0.03) * hk);
-        g.quaternion.copy(frameQ(fr.d, fr.wT, fr.n)); g.scale.setScalar(s); }
+        if (hdir) { const y = hdir.clone().normalize(), z = fr.n.clone().addScaledVector(y, -fr.n.dot(y)).normalize(), x = y.clone().cross(z); g.quaternion.copy(frameQ(x, y, z)); }   // grip mode: the tool points exactly where it is keyed, the wrist bends
+        else g.quaternion.copy(frameQ(fr.d, fr.wT, fr.n)); g.scale.setScalar(s); }
       segPlace(o['tg' + sn], J['hj' + sn], J['kn' + sn]); segPlace(o['sh' + sn], J['kn' + sn], J['an' + sn]);
       const air = J.p.air; let fd = J.fdir.clone(); fd.z *= air; fd.normalize();
       let up = V3(0, 0, 1).lerp(ap(J.Mp, 1, 0, 0), air); const side = up.clone().cross(fd).normalize(); up = fd.clone().cross(side).normalize();
@@ -353,17 +356,17 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
   // cap: the back/top of the head, from the hairline at the brow to the nape; bangs over the forehead
   function hairCap(ch, mat, o = {}) {
     const R = ch.D.headR * (o.k ?? 1.06), front = o.front ?? 0.55, nape = o.nape ?? -0.35;
-    const g2 = G(ellipGeo(R, R * (o.w ?? 1.02), R * (o.h ?? 1.02), 32, 20, (x, y, z) => {
+    const g2 = G(ellipGeo(R, R * (o.w ?? 1.02), R * (o.h ?? 1.02), 72, 44, (x, y, z) => {
       const lim = lerp(front, -0.2, clamp((-x / R + 0.2), 0, 1));   // hairline: high at the face, low at the back
-      const zn = z / R; if (x > 0 && zn < lim && Math.abs(y) < R * 0.86) { const k = 0.94; return [x * k, y * k, z * k]; }
+      const zn = z / R, side = ss((Math.abs(y) / R - 0.78) / 0.12), w = x > 0 ? Math.max(ss((zn - lim + 0.04) / 0.08), side) : 1; if (w < 1) { const k = 0.93 + 0.07 * w; if (w < 0.5) return [x * k, y * k, z * k]; }
       if (zn < nape && x <= 0) return [x * 0.95, y * 0.95, nape * R * 0.98]; return [x, y, z]; }));
     attach(ch, 'head', M(g2, mat, ch.spec.ol ?? 0.011), [o.dx ?? -0.004, 0, o.dz ?? 0.004]);
   }
 
   function hairBand(ch, mat, o = {}) {   // a band of hair on the back of the head (zone lo..hi of the head height, behind x < front)
     const R = ch.D.headR * (o.k ?? 1.06), r = rng(ch.kind.length * 13);
-    const g2 = G(ellipGeo(R, R, R, 36, 22, (x, y, z) => { const zn = z / R, a = Math.atan2(y, x), lo = (o.lo ?? -0.4) + 0.06 * Math.sin(a * 9) + 0.04 * Math.sin(a * 23), hi = (o.hi ?? 0.1) + 0.05 * Math.sin(a * 7) + 0.035 * Math.sin(a * 29) - 0.12 * Math.max(0, x / R + 0.6);
-      if (x / R > (o.front ?? 0) || zn < lo || zn > hi) return [x * 0.92, y * 0.92, z * 0.92]; const puff = 1 + 0.05 * Math.sin(a * 31) * Math.sin(zn * 9); return [x * puff, y * puff, z]; }));
+    const g2 = G(ellipGeo(R, R, R, 72, 44, (x, y, z) => { const zn = z / R, a = Math.atan2(y, x), lo = (o.lo ?? -0.4) + 0.06 * Math.sin(a * 9) + 0.04 * Math.sin(a * 23), hi = (o.hi ?? 0.1) + 0.05 * Math.sin(a * 7) + 0.035 * Math.sin(a * 29) - 0.12 * Math.max(0, x / R + 0.6);
+      if (x / R > (o.front ?? 0) || zn < lo || zn > hi) return [x * 0.92, y * 0.92, z * 0.92]; const puff = 1 + (o.tuft ? 0.09 * Math.abs(Math.sin(a * 23)) * Math.abs(Math.sin(zn * 14)) : 0.05 * Math.sin(a * 31) * Math.sin(zn * 9)); return [x * puff, y * puff, z]; }, [0, 0, 0]));
     attach(ch, 'head', M(g2, mat, ch.spec.ol ?? 0.011), [0, 0, 0]);
   }
   // ------------------------------------------------------------------ the cast
@@ -373,7 +376,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
   const CAST = {};
   // Lilia, 14: ponytail, warm yellow; variants raincoat / casual / summer
   const liliaBase = { s: 0.92, D: { headR: 0.205, torso: 0.46, rA: 0.044, rL: 0.054, wk: 0.92 }, skin: SKIN, lashes: true, face0: 'normal, level, dash',
-    build(ch, k) { hairCap(ch, mt('hairL', () => toon('#5a3424', '#24120c', { rim: '#ffb890', rimAmt: 0.9, mid: '#3e2218' })), { front: 0.5 });
+    build(ch, k) { hairCap(ch, mt('hairL', () => toon('#5a3424', '#24120c', { rim: '#ffb890', rimAmt: 0.9, mid: '#3e2218' })), { front: 0.5, nape: -0.75 });
       // bangs: two swept locks over the forehead edge
       for (const sd of [-1, 1]) attach(ch, 'head', M(G(ellipGeo(0.06, 0.085, 0.035, 16, 10, (x, y, z) => [x, y, z + 0.4 * y * y * sd * 0])), MATS.hairL, 0.006), [0.16, sd * 0.07, 0.11], mul(Ry(-0.9), Rx(sd * 0.5)));
       // ponytail: a lagging tube from the crown, yellow scrunchie
@@ -421,8 +424,8 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
       for (const s of [-1, 1]) { F.stroke([[s * 0.118, 0.02], [s * 0.135, 0.008]], 0.004, 0.003, 8, 0.0046); F.stroke([[s * 0.118, 0.032], [s * 0.138, 0.034]], 0.004, 0.003, 8, 0.0046); F.stroke(quad([s * 0.06, -0.04], [s * 0.085, -0.07], [s * 0.08, -0.1]), 0.005, 0.003, 8, 0.0046); } },
     build(ch, k) {
       // white fringe around the back of the bald head, ear to ear: a band of the head shell with a ragged lower edge
-      hairBand(ch, mt('fringe', () => toonT('#a8a29a', '#4a4440', { map: TX.denim, ts: 30, rim: '#e8e4e0', rimAmt: 0.6, mid: '#76706a' })), { lo: -0.55, hi: -0.16, front: -0.3, k: 1.04 });
-      for (const sd of [-1, 1]) attach(ch, 'head', k.E3(0.03, 0.02, 0.045, SKIN(), 0.006), [-0.01, sd * 0.2, -0.02]);   // ears
+      hairBand(ch, mt('fringe', () => toonT('#a8a29a', '#4a4440', { map: TX.denim, ts: 30, rim: '#e8e4e0', rimAmt: 0.6, mid: '#76706a' })), { lo: -0.55, hi: -0.16, front: -0.2, k: 1.035, tuft: 1 });
+      for (const sd of [-1, 1]) attach(ch, 'head', k.E3(0.018, 0.012, 0.032, SKIN(), 0.004), [-0.015, sd * 0.195, -0.03]);   // ears
       // apron: split-leather bib + skirt to the knee, neck strap, waist ties, chest pocket with a pencil, rivets, scorch marks (texture)
       const AP = mt('apron', () => toonT('#7a5032', '#30190a', { map: TX.apron, ts: 3.2, rim: '#ffc890', rimAmt: 0.85, mid: '#583520' })); AP.side = THREE.DoubleSide;
       skirt(ch, AP, { from: 1.15, top: 0.1, rx: 0.135, ry: 0.17, arc: [-1.25, 1.25], flare: 0.05, legR: 0.07 });
@@ -450,7 +453,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     pant: CONC, shoe: () => mt('bootV', () => toonT('#2a2620', '#0c0a08', { map: TX.leather, ts: 6, rim: '#c8d0ff' })),
     faceBg(F, G2) { // deep eye sockets in the concrete: darker rings around the human eyes, heavy stone brows
       for (const s of [-1, 1]) { F.fan(ell(s * 0.074, 0.02, 0.05, 0.058, 20), 1, 0.0022); F.stroke(quad([s * 0.025, 0.088 + (G2.bin || 0) * 0.6], [s * 0.075, 0.1 + (G2.arch || 0)], [s * 0.125, 0.082 + (G2.bout || 0)]), 0.03, 0.02, 9, 0.0035); } },
-    faceFg(F) { F.stroke([[0.03, 0.2], [0.05, 0.14], [0.03, 0.12], [0.06, 0.06]], 0.006, 0.003, 1, 0.006); },
+    faceFg(F) { F.stroke([[0.03, 0.16], [0.05, 0.13], [0.03, 0.11], [0.06, 0.06]], 0.006, 0.003, 1, 0.006); },
     build(ch, k) {
       const COAT = MATS.coatV; COAT.side = THREE.DoubleSide;
       skirt(ch, COAT, { from: 1.55, top: 0.12, rx: 0.17, ry: 0.21, open: 0.7, flare: 0.1, legR: 0.08, rxB: 0.2 });
@@ -530,7 +533,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
   const TOWN_COL = [['#6a4a3a', '#2a1a12'], ['#3a4a3a', '#141e14'], ['#4a4a6a', '#1a1a2a'], ['#7a3a3a', '#2a1010'], ['#5a5a5a', '#1e1e1e'], ['#8a6a3a', '#3a2a10'], ['#2a3a5a', '#0e1424']];
   CAST.townsfolk = { s: 1, skin: SKIN, top: () => null, pant: () => null, shoe: () => null };
   function townsfolk(seed, o = {}) {
-    const r = rng(seed * 7 + 3), [b, sh] = TOWN_COL[Math.floor(r() * TOWN_COL.length)], female = r() < 0.5, hat = r(), umb = o.umbrella ?? r() < 0.45, s = 0.92 + r() * 0.14, wk = 0.9 + r() * 0.35;
+    const r = rng(seed * 7 + 3), [b, sh] = TOWN_COL[Math.floor(r() * TOWN_COL.length)], female = o.female ?? r() < 0.5, hat = r(), umb = o.umbrella ?? r() < 0.45, s = 0.92 + r() * 0.14, wk = 0.9 + r() * 0.35;
     const spec = { s, D: { headR: 0.2 + r() * 0.015, torso: 0.48 + r() * 0.05, wk, rA: 0.05 * wk, rL: 0.058 * wk }, skin: SKIN, lashes: female,
       top: () => mt('tf' + b, () => toonT(b, sh, { map: r() < 0.5 ? TX.knit : TX.denim, ts: 8, rim: '#ffc8a0', rimAmt: 0.8 })), pant: () => mt('tfp', () => toonT('#2a2a30', '#0c0c10', { map: TX.denim, ts: 9 })), shoe: () => mt('shoeD', () => toon('#2a2a30', '#0a0a0c', { rim: '#ffffff' })),
       build(ch, k) { const co = MATS['tf' + b]; co.side = THREE.DoubleSide; skirt(ch, co, { from: female ? 1.2 : 0.9, top: 0.08, rx: 0.13, ry: 0.165, open: female ? 0 : 0.35, flare: 0.07 });
@@ -543,9 +546,10 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
   }
   function umbrella(seed) {
     const g = new THREE.Group(); scene.add(g); const r = rng(seed); const col = ['#2a2a34', '#7a2a2a', '#2a4a6a', '#3a5a3a', '#c8a030'][Math.floor(r() * 5)];
-    const shaft = M(G(capsuleGeo(0.85, 0.008, 0.008, 6, 2)), toon('#2a2a2e', '#0a0a0c', { rim: '#ffffff' }), 0.002); g.add(shaft); shaft.position.set(0, 0, 0); shaft.quaternion.setFromUnitVectors(ZUP, V3(0, 0, 1));
-    const canopy = M(G(ellipGeo(0.55, 0.55, 0.22, 8, 8, (x, y, z) => [x, y, z < 0 ? 0 : z])), toon(col, '#0a0a10', { rim: '#ffd8c0', rimAmt: 0.9 }), 0.006); canopy.material.side = THREE.DoubleSide; g.add(canopy); canopy.position.set(0, 0, 0.72);
-    const handle = M(G(tubeGeo([V3(0, 0, 0.02), V3(0, 0, -0.06), V3(0.03, 0, -0.1), V3(0.06, 0, -0.07)], 0.012, 6)), toon('#4a2a1a', '#1a0a04', { rim: '#ffcf9a' }), 0.002); g.add(handle);
+    const shaft = M(G(capsuleGeo(0.8, 0.009, 0.009, 6, 2)), toon('#3a3a40', '#0a0a0c', { rim: '#ffffff' }), 0.002); g.add(shaft); shaft.position.set(0, -0.05, 0); shaft.quaternion.setFromUnitVectors(ZUP, V3(0, 1, 0));
+    const canopy = M(G(ellipGeo(0.55, 0.55, 0.22, 8, 8, (x, y, z) => [x, y, z < 0 ? 0 : z])), toon(col, '#0a0a10', { rim: '#ffd8c0', rimAmt: 0.9 }), 0.006); canopy.material.side = THREE.DoubleSide; g.add(canopy); canopy.position.set(0, 0.72, 0); canopy.quaternion.setFromUnitVectors(ZUP, V3(0, 1, 0));
+    for (let k = 0; k < 8; k++) { const a = k / 8 * 6.283, rib = M(G(tubeGeo([V3(0, 0.95, 0), V3(0.3 * Math.cos(a), 0.86, 0.3 * Math.sin(a)), V3(0.55 * Math.cos(a), 0.71, 0.55 * Math.sin(a))], 0.005, 4)), shaft.material, 0.001); g.add(rib); }
+    const handle = M(G(tubeGeo([V3(0, -0.03, 0), V3(0, -0.1, 0), V3(0.03, -0.14, 0), V3(0.06, -0.11, 0)], 0.013, 6)), toon('#4a2a1a', '#1a0a04', { rim: '#ffcf9a' }), 0.002); g.add(handle);
     g.userData.up = true; return g;
   }
 
@@ -561,7 +565,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     for (let i = 0; i < n; i++) {
       const left = i % 2 === 0, stance = left ? rf : lf, old = left ? lf : rf, tgt = i === n - 1 ? stance : stance + (i === 0 ? L * 0.5 : L), sg = left ? 1 : -1;
       const midF = (old + tgt) / 2, a = 0.16 * arm;
-      keys.push([t0 + (i + 0.5) * T, PK(base, { hx: stance + 0.03, hz: hz + 0.022, LF: [left ? midF : lf, sw], RF: [left ? rf : midF, -sw], twist: 0, LH: [0.03, 0.21, 0.73], RH: [0.03, -0.21, 0.73] }), 'io']);
+      keys.push([t0 + (i + 0.5) * T, PK(base, { hx: stance + 0.03, hz: hz + 0.022, LF: [left ? midF : lf, sw], RF: [left ? rf : midF, -sw], [left ? 'LFz' : 'RFz']: o.lift ?? 0.07, twist: 0, LH: [0.03, 0.21, 0.73], RH: [0.03, -0.21, 0.73] }), 'io']);
       if (left) lf = tgt; else rf = tgt;
       keys.push([t0 + (i + 1) * T, PK(base, { hx: (lf + rf) / 2, hz: hz - (i === n - 1 ? 0 : 0.03), LF: [lf, sw], RF: [rf, -sw], twist: i === n - 1 ? 0 : -sg * 0.09 * arm,
         LH: [i === n - 1 ? 0.04 : -sg * a + 0.04, 0.21, 0.74], RH: [i === n - 1 ? 0.04 : sg * a + 0.04, -0.21, 0.74] }), 'io']);
@@ -618,10 +622,10 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
   // hammer at an anvil: anvil point A (world), times of the blows; right hand = hammer, left = tongs on the work
   function hammerKeys(base, blows, o = {}) {
     const G = o.hit || [0.42, -0.1, 1.0];
-    const up = PK(base, { RH: [0.12, -0.24, 1.62], RHc: CURL.grip, RHa: 2.3, poleR: [-0.6, -1, 0.1], lean: base.lean + 0.02, twist: base.twist - 0.14, hp: base.hp - 0.06 });
+    const up = PK(base, { RH: o.up || [0.12, -0.24, 1.62], RHc: CURL.grip, RHa: 2.3, poleR: [-0.6, -1, 0.1], lean: base.lean + 0.02, twist: base.twist - 0.14, hp: base.hp - 0.06 });
     const hit = PK(base, { RH: G, RHc: CURL.grip, RHa: -0.15, poleR: [-0.4, -1, -0.5], lean: base.lean + 0.16, twist: base.twist + 0.06, hz: base.hz - 0.02, hp: base.hp + 0.12 });
     const keys = [[blows[0] - 0.6, PK(base, { RHc: CURL.grip, RH: [G[0] - 0.05, G[1] - 0.04, G[2] + 0.05], RHa: 0.1 })]];
-    blows.forEach((tb, i) => { keys.push([tb - 0.3, up, 'out']); keys.push([tb - 0.08, PK(up, { RH: [0.08, -0.24, 1.68], RHa: 2.5 }), 'io']); keys.push([tb, hit, 'in']); keys.push([tb + 0.12, PK(hit, { RH: [G[0] - 0.02, G[1], G[2] + 0.06], RHa: 0.05 }), 'out']); });
+    blows.forEach((tb, i) => { keys.push([tb - 0.3, up, 'out']); keys.push([tb - 0.08, PK(up, { RH: o.up ? [o.up[0] - 0.04, o.up[1], o.up[2] + 0.06] : [0.08, -0.24, 1.68], RHa: 2.5 }), 'io']); keys.push([tb, hit, 'in']); keys.push([tb + 0.12, PK(hit, { RH: [G[0] - 0.02, G[1], G[2] + 0.06], RHa: 0.05 }), 'out']); });
     keys.push([blows[blows.length - 1] + 0.6, PK(hit, { RH: [G[0] - 0.08, G[1] - 0.04, G[2] + 0.02], RHa: 0.2 })]);
     return keys;
   }
@@ -647,8 +651,8 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
       for (let f = 0; f < 3; f++) big('fing' + s2 + f, 'wr' + s2, 'wr' + s2, 0, 0.05, [0.14, (f - 1) * 0.06, -0.04], [1.3, 0.8, 0.8]);
       big('foot' + s2, 'an' + s2, 'an' + s2, 0, 0.11, [0.08, 0, -0.04], [1.5, 1, 0.6]); }
     ch.head = big('head', 'hc', 'hc', 0, D.headR * 1.05, [0, 0, 0], [1, 1.05, 1]);
-    big('brow', 'hc', 'hc', 0, 0.12, [0.13, 0, 0.08], [0.6, 1.5, 0.45]); big('jaw', 'hc', 'hc', 0, 0.13, [0.08, 0, -0.1], [0.9, 1.2, 0.6]);
-    for (let i = 0; i < 4; i++) big('crown' + i, 'hc', 'hc', 0, 0.07, [-0.05 + r() * 0.1, (i - 1.5) * 0.09, 0.17 + r() * 0.04], [0.8, 0.8, 1.4]);
+    big('brow', 'hc', 'hc', 0, 0.12, [0.12, 0, 0.09], [0.55, 1.6, 0.4]); big('jaw', 'hc', 'hc', 0, 0.15, [0.03, 0, -0.12], [0.8, 1.45, 0.55]);
+    big('crown0', 'hc', 'hc', 0, 0.08, [-0.06, 0, 0.17], [1.4, 0.9, 0.7]);
     // magma joints glowing between the rocks
     ch.joints = ['shL', 'shR', 'elL', 'elR', 'knL', 'knR', 'hjL', 'hjR', 'neck', 'wrL', 'wrR', 'anL', 'anR'].map(j => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), JOINT); scene.add(m); ch.all.push(m); return [j, m]; });
     // the light the magma throws on the set
@@ -673,14 +677,23 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     ch.light2.position.copy(J.hip).add(ap(J.Mp, 0.25 * s, 0, 0)); ch.light2.intensity = 250 * (1 - c);
     // eyes: small human eyes in dark hollows, near the top of the head; the mouth a glowing crack
     const F = new Face(), G2 = faceAt(ch.face, t);
-    for (const sd of [-1, 1]) { F.fan(ell(sd * 0.06, 0.07, 0.04, 0.034, 18), 1, 0.003); eyeHuman(F, sd, Object.assign({}, G2, { open: G2.open * 0.6 }), t); }
-    const mo = G2.mouth === 'o' ? ell(0, -0.08, 0.025, 0.03, 14) : [[-0.07, -0.085], [-0.03, -0.075], [0.0, -0.088], [0.04, -0.076], [0.07, -0.086], [0.07, -0.092], [0.0, -0.094], [-0.07, -0.092]];
-    F.fan(mo, c > 0.6 ? 1 : 15, 0.004);
+    for (const sd of [-1, 1]) { F.fan(ell(sd * 0.06, 0.07, 0.04, 0.034, 18), 1, 0.003); eyeHuman(F, sd, Object.assign({}, G2, { open: G2.open * 0.75, lid: Math.min(G2.lid, 0.2) }), t); }
+    const nEye = F.vs.length, op = G2.mouth === 'o' ? 0.03 : 0.008, mc = c > 0.6 ? 1 : 15, mz = -0.085;
+    const top = [[-0.08, mz + 0.01], [-0.053, mz + 0.004], [-0.027, mz + 0.012], [0, mz + 0.002], [0.027, mz + 0.011], [0.053, mz + 0.003], [0.08, mz + 0.012]];
+    F.fan(top.concat(top.slice().reverse().map(([u, v], i) => [u, v - op * Math.sin(Math.PI * (1 - i / 6)) - 0.006])), mc, 0.004);
     // shrink the features and lift them toward the crown, then put them back on the sphere
-    setGeo(ch.faceM, F.vs.map(v => { const rr = v.length(), k = 0.55, y = v.y * k, z = (v.z - 0.07) * k + 0.085; return V3(Math.sqrt(Math.max(rr * rr - y * y - z * z, 0)), y, z); }), F.fs, F.mi);
+    setGeo(ch.faceM, F.vs.map((v, i) => { if (i >= nEye) return v; const rr = v.length(), k = 0.55, y = v.y * k, z = (v.z - 0.07) * k + 0.085; return V3(Math.sqrt(Math.max(rr * rr - y * y - z * z, 0)), y, z); }), F.fs, F.mi);
     ch.faceM.position.copy(J.hc); ch.faceM.quaternion.setFromRotationMatrix(J.Mh); ch.faceM.scale.setScalar(s * ch.D.headR * 1.16 / R_HEAD);
     return J;
   }
+  // contact: move a hand until pointFn() (a fist centre, a tool face, a tool tip) sits on target; w blends it in (0..1). Poses the character.
+  function fit(ch, sn, t, target, pointFn, w = 1, iters = 3) {
+    ch.hoffV = ch.hoffV || {}; const acc = V3();
+    for (let i = 0; i < iters; i++) { ch.hoffV[sn] = acc.clone(); ch._c.clear(); pose(ch, t); acc.add(target.clone().sub(pointFn())); }
+    ch.hoffV[sn] = acc.multiplyScalar(w); ch._c.clear(); return pose(ch, t);
+  }
+  const fistAt = (ch, sn) => () => { const f = ch.hands[sn].frame, k = ch.hands[sn].palm.scale.x; return f.Wr.clone().addScaledVector(f.d, 0.07 * k).addScaledVector(f.n, 0.035 * k); };
+  const palmAt = (ch, sn) => () => ch.hands[sn].palm.position.clone();
   // motion QA (docs/MOTION_RULES.md §2) for cast characters: call once at load, it prints to the render log
   function qa(chars, t0, t1, pre = null, fps = 30) {   // chars: [ch, ...] or [[ch, t0, t1], ...]; pre(t) sets up the shot (e.g. Kirito's home) before each frame
     const out = [];
@@ -696,6 +709,6 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     for (let i = 0; i < uniq.length; i++) { const k = uniq[i].split(' t=')[0]; if (seen.get(k) > 1) uniq[i] += ` (+${seen.get(k) - 1} frames)`; }
     console.log(uniq.length ? 'QA:\n' + uniq.join('\n') : 'QA: NO PROBLEMS FOUND'); return uniq;
   }
-  return { qa, lavaGiant, poseGiant, toonT, TX, person, townsfolk, umbrella, pose, rigC, poseHand, makeHand, handVisible, CURL, faceWords, faceAt, mouthX, eyeHuman, tears, skirt, skirtVF, attach, hairCap, CAST, MATS, P0, PK, walkKeys, lumpGeo, frameQ, FM, SKIN, LEATHER, CONC,
+  return { fit, fistAt, palmAt, qa, lavaGiant, poseGiant, toonT, TX, person, townsfolk, umbrella, pose, rigC, poseHand, makeHand, handVisible, CURL, faceWords, faceAt, mouthX, eyeHuman, tears, skirt, skirtVF, attach, hairCap, CAST, MATS, P0, PK, walkKeys, lumpGeo, frameQ, FM, SKIN, LEATHER, CONC,
     hammerProp, tongsProp, notebookProp, hold, foot, env, countKeys, hammerKeys };
 }

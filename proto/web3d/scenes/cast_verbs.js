@@ -38,7 +38,9 @@ function buildSet() {
   BELLOWS.leather = M(G2(ellipGeo(0.55, 0.36, 0.16, 24, 10, (x, y, z) => [x, y * (1 + 0.04 * Math.sin(z * 120)), z])), LEA, 0.008); BELLOWS.leather.position.set(BEL.x, BEL.y, 0.78);
   cyl(0.04, 0.6, STEEL, [BEL.x + 0.8, BEL.y, 0.78], 0.006).rotation.set(0, Math.PI / 2, 0);
   cyl(0.05, 1.3, WOOD, [BEL.x - 0.85, BEL.y, 0.65], 0.006);
-  BELLOWS.lever = M(G2(capsuleGeo(1.25, 0.03, 0.025, 10, 3)), WOOD, 0.006);
+  BELLOWS.lever = M(G2(capsuleGeo(2.16, 0.03, 0.025, 10, 3)), WOOD, 0.006);
+  BELLOWS.chain = M(G2(capsuleGeo(0.3, 0.012, 0.012, 6, 2)), STEEL, 0.003); BELLOWS.chain.userData.L = 0.3;
+  const pin = M(G2(capsuleGeo(0.16, 0.02, 0.02, 8, 2)), STEEL, 0.003); segPlace(pin, V3(BEL.x - 0.85, BEL.y - 0.08, 1.15), V3(BEL.x - 0.85, BEL.y + 0.08, 1.15));
   // hearth with the fire (glow + flicker light)
   box(1.0, 0.9, 0.8, CK.toonT('#6a5048', '#1e1410', { map: CK.TX.concrete, ts: 2, mid: '#3e2e28' }), [BEL.x + 1.65, BEL.y - 0.1, 0.4], 0.01);
   for (let i = 0; i < 26; i++) { const m = M(CK.lumpGeo(0.07 + r() * 0.05, 0.06 + r() * 0.05, 0.04, 100 + i, 0.3, 10, 7), CK.toonT('#2a2220', '#0a0606', { emap: CK.TX.cracks, ecol: '#ff8a30', eAmt: 0.6 + r() * 0.6, ts: 6 }), 0.004);
@@ -49,7 +51,8 @@ function buildSet() {
   const bg = new THREE.CylinderGeometry(0.36, 0.33, 0.85, 32, 1, true); bg.rotateX(Math.PI / 2);
   const bm = toon('#ffffff', '#3a2414', { map: STV, rimAmt: 0.4, rim: '#ffb070' }); bm.side = THREE.DoubleSide; const brl = M(bg, bm, 0.008); brl.position.set(BAR.x, BAR.y, 0.425);
   for (const z of [0.18, 0.7]) { const hg = new THREE.TorusGeometry(0.352 - z * 0.02, 0.012, 6, 40); const h = M(hg, STEEL, 0.003); h.position.set(BAR.x, BAR.y, z); }
-  const wat = new THREE.Mesh(new THREE.CircleGeometry(0.33, 32), toon('#1a2a30', '#081014', { rim: '#ffb070', rimAmt: 0.5 })); wat.position.set(BAR.x, BAR.y, 0.75); scene.add(wat);
+  const wat = new THREE.Mesh(new THREE.CircleGeometry(0.33, 32), new THREE.MeshBasicMaterial({ color: hex('#0a1216') })); wat.position.set(BAR.x, BAR.y, 0.75); scene.add(wat);
+  for (const [rr, o] of [[0.31, 0.35], [0.2, 0.18]]) { const ring = new THREE.Mesh(new THREE.RingGeometry(rr - 0.012, rr, 40, 1, 0.4, 2.2), new THREE.MeshBasicMaterial({ color: hex('#ffb070'), transparent: true, opacity: o })); ring.position.set(BAR.x, BAR.y, 0.752); scene.add(ring); }
   // climbing wall: big stacked stones with holds
   for (let i = 0; i < 40; i++) { const m = M(CK.lumpGeo(0.35 + r() * 0.25, 0.3 + r() * 0.2, 0.3 + r() * 0.2, 300 + i, 0.25, 14, 10), CK.toonT('#6a6260', '#1e1a18', { map: CK.TX.concrete, ts: 2, mid: '#423c3a', rim: '#9ab8ff' }), 0.008);
     m.position.set(WALL.x + 0.25 + r() * 0.3, WALL.y - 1.4 + (i % 7) * 0.48, 0.25 + Math.floor(i / 7) * 0.52); }
@@ -68,10 +71,11 @@ function lighting() {
 const BRAM0 = P0({ lean: 0.14, hp: -0.1, hz: 0.76, LF: [0.08, 0.13], RF: [-0.14, -0.14] });
 // A: hammer at the anvil (blows), then watches Kirito, then catches his wrist with the scarred left hand
 const BLOWS = [0.85, 1.55, 2.25, 2.95];
-const tongsHold = PK(BRAM0, { LH: [0.3, 0.16, 0.95], LHc: CURL.grip, LHa: -0.55, poleL: [-0.5, 1, -0.3] });
+const tongsHold = PK(BRAM0, { LH: [0.24, 0.2, 0.9], LHc: CURL.grip, LHa: -0.12, poleL: [-0.5, 1, -0.3] });
+const BAR_ON = V3(ANV.x - 0.02, ANV.y + 0.01, ANV_TOP + 0.018);   // where the tongs' hot bar lies on the anvil face
 const freeL = { LH: [0.06, 0.22, 0.7], LHc: CURL.relax };
 const bramA = CK.person('bram', { id: 'A', home: [V3(ANV.x - 0.68, ANV.y - 0.02, 0), 0.0],
-  keys: CK.hammerKeys(tongsHold, BLOWS).concat([[3.8, PK(tongsHold, { RH: [0.3, -0.2, 0.95], RHc: CURL.grip })], [7.79, PK(tongsHold, { RH: [0.3, -0.2, 0.95], RHc: CURL.grip })],
+  keys: CK.hammerKeys(tongsHold, BLOWS, { up: [-0.04, -0.38, 1.56] }).concat([[3.8, PK(tongsHold, { RH: [0.3, -0.2, 0.95], RHc: CURL.grip })], [7.79, PK(tongsHold, { RH: [0.3, -0.2, 0.95], RHc: CURL.grip })],
     [7.8, PK(BRAM0, Object.assign({ RH: [0.3, -0.22, 0.95], RHc: CURL.grip, RHa: 0.1 }, freeL)), 'snap'], [8.2, PK(BRAM0, Object.assign({ RH: [0.3, -0.22, 0.95], RHc: CURL.grip, hyw: 0.2 }, freeL))],
     [8.45, PK(BRAM0, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip, hyw: -0.35, twist: -0.3, lean: 0.3, hx: 0.38, LF: [0.56, 0.14], RF: [-0.04, -0.15], LH: [0.45, 0.0, 0.9], LHc: CURL.open, LHr: 1.2 }), 'out'],
     [8.52, PK(BRAM0, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip, hyw: -0.35, twist: -0.32, lean: 0.32, hx: 0.38, LF: [0.56, 0.14], RF: [-0.04, -0.15], LH: [0.45, 0.0, 0.9], LHc: CURL.grip, LHr: 1.2 }), 'snap'],
@@ -84,16 +88,19 @@ const KST = P({ twist: 0, lean: 0.04, hz: 0.8, hp: 0, LF: [0.02, 0.12], RF: [-0.
 const KREACH = add(KST, { lean: 0.3, RH: [0.66, -0.1, 0.96], hp: 0.2, LF: [0.14, 0.12], poleR: [-0.3, -1, -0.3] });
 KEYS = { K: [[0, KST], [7.95, KST], [8.5, KREACH, 'io'], [8.55, add(KREACH, { RH: [0.63, -0.1, 0.97] }), 'snap'], [9.0, add(KREACH, { lean: 0.22, RH: [0.6, -0.1, 0.98], hp: 0.0 }), 'out']] };
 K_FACE = [[[0, 'calm'], [8.52, 'shock', 0.05]], [8.0], [[8.53, -0.7, 0.1]]];
-CK.hold(bramA, 'L', (t) => { const w = clamp((t - 8.45) / 0.07, 0, 1); if (w <= 0) return [V3(), 0]; const J = rig('K', story(t)); const d = J.wrR.clone().sub(J.elR).normalize(); return [J.wrR.clone().addScaledVector(d, -0.03).add(V3(0, 0, 0.04)), w]; });
+const kArm = t => { const J = rig('K', story(t)); const d = J.wrR.clone().sub(J.elR).normalize(); return [J.wrR.clone().addScaledVector(d, -0.1), d]; };
+CK.hold(bramA, 'L', (t) => { const w = clamp((t - 8.45) / 0.07, 0, 1); if (w <= 0) return [V3(), 0]; return [kArm(t)[0].add(V3(-0.04, 0, 0.05)), w]; });
+bramA.gripDir = { L: (t) => t >= 8.5 ? kArm(t)[1] : null };
 
 // B: pump the bellows lever (both hands on the lever end, the lever pivots on the post)
-const LEV = { pivot: V3(BEL.x - 0.85, BEL.y, 1.3), len: 1.2 };
+const LEV = { pivot: V3(BEL.x - 0.85, BEL.y, 1.15), len: 1.2 };
 const levA = t => -0.16 + 0.2 * Math.sin((t - 3.4) * Math.PI * 2 / 1.0 + Math.PI / 2);   // lever angle (rad), one pump per second
 const levEnd = (t, k = 1) => LEV.pivot.clone().add(V3(-Math.cos(levA(t)) * LEV.len * k, 0, Math.sin(levA(t)) * LEV.len * k));
-const bramB = CK.person('bram', { id: 'B', home: [V3(BEL.x - 2.38, BEL.y - 0.04, 0), 0.0],
-  keys: t => PK(BRAM0, { hz: 0.76 + 0.035 * Math.sin((t - 3.4) * Math.PI * 2), lean: 0.2 - 0.06 * Math.sin((t - 3.4) * Math.PI * 2), LHc: CURL.grip, RHc: CURL.grip, LHr: 1.4, RHr: 1.4, LF: [0.12, 0.14], RF: [-0.2, -0.12] }),
+const bramB = CK.person('bram', { id: 'B', home: [V3(BEL.x - 2.32, BEL.y - 0.2, 0), 0.0],
+  keys: t => PK(BRAM0, { hz: 0.76 + 0.035 * Math.sin((t - 3.4) * Math.PI * 2), lean: 0.2 - 0.06 * Math.sin((t - 3.4) * Math.PI * 2), LHc: CURL.grip, RHc: CURL.grip, LF: [0.12, 0.14], RF: [-0.2, -0.12] }),
   face: [[[0, 'normal, level, dash']], [4.2], []] });
-CK.hold(bramB, 'L', t => [levEnd(t, 0.98).add(V3(0, 0.07, 0)), 1]); CK.hold(bramB, 'R', t => [levEnd(t, 0.9).add(V3(0, -0.06, 0)), 1]);
+const levDir = t => LEV.pivot.clone().sub(levEnd(t)).normalize();
+bramB.gripDir = { L: levDir, R: levDir };
 
 // C: quench: hot bar from the anvil into the barrel, plunge, steam
 const bramC = CK.person('bram', { id: 'C', home: [V3(BAR.x - 0.75, BAR.y + 0.35, 0), -0.35],
@@ -104,17 +111,24 @@ const bramC = CK.person('bram', { id: 'C', home: [V3(BAR.x - 0.75, BAR.y + 0.35,
     [7.8, PK(BRAM0, { RH: [0.64, -0.08, 0.97], RHc: CURL.grip, RHa: -0.6, LH: [0.48, 0.1, 0.88], LHc: CURL.grip, LHr: 0.4, lean: 0.36, hz: 0.69, hp: 0.25 })]],
   face: [[[0, 'normal, level, dash']], [6.0, 7.3], []] });
 const TONGS2 = CK.tongsProp(); bramC.held.R = TONGS2; bramC.grip = { R: true }; TONGS2.userData.gz = 0.035;
+let STEAM_AT = null;
 
 // D: hold hands + count: Lilia (right glove off) holds Kirito's left hand; her gloved left hand counts 1, 2, 3
 const LIL = CK.person('lilia14', { home: [V3(4.84, 1.62, 0), -Math.PI / 2 + 0.12], bare: ['R'],
-  keys: CK.countKeys(P0({ RHc: CURL.hold }), 'L', [10.6, 11.25, 11.9], { down: 12.5 }),
-  face: [[[0, 'normal, level, dash'], [10.55, 'normal, level, o', 0.05], [10.75, 'normal, level, dash', 0.1], [11.2, 'normal, level, o', 0.05], [11.4, 'normal, level, dash'], [11.85, 'normal, raised, o', 0.05], [12.1, 'normal, level, smile', 0.2]], [10.2], [[10.3, 0.5, -0.4], [11.95, -0.6, 0]]] });
+  keys: CK.countKeys(P0({ RHc: [0.5, 0.62, 0.66, 0.7, 0.74] }), 'L', [10.6, 11.25, 11.9], { down: 12.5 }),
+  face: [[[0, 'normal, level, dash'], [10.55, 'normal, level, smile', 0.15], [11.95, 'happy, level, smile', 0.2]], [10.2, 11.5], [[10.3, 0.5, -0.4], [11.95, -0.6, 0]]] });
 // Kirito for this shot stands at Lilia's right, his left hand down to hers
 const K_HANDS = { home: [V3(4.2, 1.6, 0), -Math.PI / 2 - 0.12], keys: [[9.9, add(KST, { LH: [0.1, 0.33, 0.74], poleL: [-0.3, 0.6, -1] })], [16, add(KST, { LH: [0.1, 0.33, 0.74], poleL: [-0.3, 0.6, -1] })]] };
-CK.hold(LIL, 'R', (t) => { const J = rig('K', story(t)); const d = J.wrL.clone().sub(J.elL).normalize(); return [J.wrL.clone().addScaledVector(d, 0.02).add(V3(0.075, -0.02, 0.07)), 1]; });
+const kHand = t => { const J = rig('K', story(t)); const d = J.wrL.clone().sub(J.elL).normalize(); return J.wrL.clone().addScaledVector(d, 0.055); };
+CK.hold(LIL, 'R', t => [kHand(t).add(V3(0.08, 0, 0.1)), 1]); LIL.gripDir = { R: () => V3(0, -1, 0) };
 
 // E: stagger: a townsman is shoved (from the front) and stumbles back three steps, arms flung, catches himself
-const TF = CK.townsfolk(4, { umbrella: false, home: [V3(4.6, -2.0, 0), Math.PI - 0.45] });
+const TF = CK.townsfolk(4, { umbrella: false, female: false, home: [V3(4.6, -2.0, 0), -0.35] });
+const PUSH = CK.townsfolk(9, { umbrella: false, female: false, home: [V3(4.6 + 0.95 * Math.cos(-0.35), -2.0 + 0.95 * Math.sin(-0.35), 0), Math.PI - 0.35] });
+{ const B0 = P0({ lean: 0.08 }); PUSH.keys = [[0, B0], [12.62, PK(B0, { LH: [0.18, 0.2, 1.12], RH: [0.18, -0.2, 1.12], LHc: CURL.open, RHc: CURL.open, LHr: 1.5, RHr: 1.5, lean: -0.02, hx: -0.06 })],
+  [12.95, PK(B0, { LH: [0.48, 0.17, 1.12], RH: [0.48, -0.17, 1.12], LHc: CURL.open, RHc: CURL.open, LHr: 1.5, RHr: 1.5, lean: 0.26, hx: 0.08, LF: [0.25, 0.12] }), 'snap'],
+  [13.6, PK(B0, { LH: [0.3, 0.22, 0.95], RH: [0.3, -0.22, 0.95], lean: 0.16, hx: 0.1, LF: [0.3, 0.12] }), 'out']];
+  PUSH.face = [[[0, 'rage, frown, zigzag']], [13.8], []]; }
 const ST0 = P0(), T0s = 12.95;
 TF.keys = [[0, ST0], [T0s, ST0], [T0s + 0.07, PK(ST0, { lean: -0.32, hp: -0.35, hx: -0.05, LH: [0.32, 0.32, 1.25], RH: [0.28, -0.36, 1.2], LHc: CURL.open, RHc: CURL.open }), 'snap'],
   [T0s + 0.32, PK(ST0, { lean: -0.26, hp: -0.25, hx: -0.2, RF: [-0.36, -0.13], LH: [0.2, 0.42, 1.4], RH: [0.1, -0.45, 1.1], LHc: CURL.open, RHc: CURL.open }), 'out'],
@@ -126,16 +140,18 @@ TF.face = [[[0, 'normal, level, dash'], [T0s + 0.03, 'wide, raised, o', 0.05], [
 // F: climb: Lilia in the raincoat climbs the stone wall; holds alternate hand, foot, hand, foot
 const CL = CK.person('lilia14_rain', { id: 'C', home: [V3(WALL.x - 0.4, WALL.y - 0.08, 0), 0], face: [[[0, 'normal, frown, grim']], [15.3], []] });
 const HOLDS = { L: [], R: [] }, FH = { L: [], R: [] };
-for (let i = 0; i < 6; i++) { HOLDS.L.push(V3(WALL.x - 0.1, WALL.y + 0.12, 1.32 + i * 0.34)); HOLDS.R.push(V3(WALL.x - 0.14, WALL.y - 0.24, 1.33 + i * 0.34)); FH.L.push(V3(WALL.x - 0.14, WALL.y + 0.04, 0.3 + i * 0.34)); FH.R.push(V3(WALL.x - 0.14, WALL.y - 0.22, 0.45 + i * 0.34)); }
-const CT0 = 14.5, CTM = 0.42;   // a move every 0.42 s: R hand, L foot, L hand, R foot
+for (let i = 0; i < 6; i++) { HOLDS.L.push(V3(WALL.x - 0.1, WALL.y + 0.2, 1.32 + i * 0.34)); HOLDS.R.push(V3(WALL.x - 0.14, WALL.y - 0.34, 1.33 + i * 0.34)); FH.L.push(V3(WALL.x - 0.14, WALL.y + 0.04, 0.3 + i * 0.34)); FH.R.push(V3(WALL.x - 0.14, WALL.y - 0.22, 0.45 + i * 0.34)); }
+const CT0 = 14.5, CTM = 0.42;
+const HOLD_M = toon('#d8d0c4', '#6a6058', { rim: '#ffffff', rimAmt: 0.6 });
+for (const arr of [HOLDS.L, HOLDS.R, FH.L, FH.R]) for (const p of arr) { const m = M(CK.lumpGeo(0.06, 0.07, 0.04, Math.round(p.z * 100 + p.y * 10), 0.3, 10, 7), HOLD_M, 0.004); m.position.copy(p).add(V3(0.06, 0, -0.03)); }   // a move every 0.42 s: R hand, L foot, L hand, R foot
 const climbIdx = (t, limb) => { const ph = { RH: 0, LF: 1, LH: 2, RF: 3 }[limb], n = Math.max(0, (t - CT0) / CTM - ph); const k = Math.floor(n / 4), u = clamp((n - 4 * k) / 0.85, 0, 1); return [k, n < 0 ? 0 : u]; };
 const limbAt = (arr, t, limb, away) => { const [k, u] = climbIdx(t, limb); const a = arr[Math.min(k, arr.length - 1)], b = arr[Math.min(k + 1, arr.length - 1)]; return a.clone().lerp(b, ss(u)).add(V3(-away * Math.sin(Math.PI * u), 0, 0)); };
-CL.keys = t => { const rise = clamp((t - CT0) / (CTM * 4), 0, 1.4) * 0.34; return P0({ hz: 0.84 + rise, hx: 0.0, lean: 0.12, hp: 0.35, LHc: CURL.grip, RHc: CURL.grip, LHr: -0.4, RHr: -0.4, LH: [0.4, 0.2, 1.6], RH: [0.4, -0.2, 1.7], poleL: [-0.2, 1, -1], poleR: [-0.2, -1, -1] }); };
-CK.hold(CL, 'L', t => [limbAt(HOLDS.L, t, 'LH', 0.22), 1]); CK.hold(CL, 'R', t => [limbAt(HOLDS.R, t, 'RH', 0.22), 1]);
+CL.keys = t => { const rise = clamp((t - CT0) / (CTM * 4), 0, 3) * 0.34; return P0({ hz: 0.84 + rise, hx: 0.0, lean: 0.12, hp: 0.35, LHc: CURL.grip, RHc: CURL.grip, LHr: -0.4, RHr: -0.4, LH: [0.4, 0.2, 1.6], RH: [0.4, -0.2, 1.7], poleL: [-0.2, 1, -1], poleR: [-0.2, -1, -1] }); };
+CK.hold(CL, 'L', t => [limbAt(HOLDS.L, t, 'LH', 0.12), 1]); CK.hold(CL, 'R', t => [limbAt(HOLDS.R, t, 'RH', 0.12), 1]);
 CK.foot(CL, 'L', t => [limbAt(FH.L, t, 'LF', 0.1), 1]); CK.foot(CL, 'R', t => [limbAt(FH.R, t, 'RF', 0.1), 1]);
 
-const CAST = [bramA, bramB, bramC, LIL, TF, CL];
-const SHOT_CAST = { hammer: [bramA], bellows: [bramB], quench: [bramC], catch: [bramA], hands: [LIL], stagger: [TF], climb: [CL] };
+const CAST = [bramA, bramB, bramC, LIL, TF, PUSH, CL];
+const SHOT_CAST = { hammer: [bramA], bellows: [bramB], quench: [bramC], catch: [bramA], hands: [LIL], stagger: [TF, PUSH], climb: [CL] };
 const KIN = { catch: 1, hands: 1, hammer: 0 };
 function setVis(ch, v) { for (const m of ch.all) m.visible = v; if (ch.o.face) ch.o.face.visible = v; for (const sk of ch.skirts) { sk.mesh.visible = v; if (sk.hemMesh) sk.hemMesh.visible = v; } for (const k in ch.held) if (ch.held[k]) ch.held[k].visible = v; }
 
@@ -152,19 +168,19 @@ const PUFF = texCanvas(128, 128, (c, w, h) => { const gg = c.createRadialGradien
 const STM = []; function steam(t) {
   const t0 = 6.62, k = t - t0; for (const s of STM) s.visible = false; if (k < 0) return; const r = rng(77);
   for (let n = 0; n < 30; n++) { let m = STM[n]; if (!m) { const mat = new THREE.SpriteMaterial({ map: PUFF, color: hex('#f0ece8'), transparent: true, opacity: 0.5, depthWrite: false }); m = new THREE.Sprite(mat); m.visible = false; scene.add(m); STM.push(m); }
-    const d = r() * 0.5, kk = k - d; if (kk < 0) continue; const rr = 0.05 + kk * (0.25 + r() * 0.2); m.position.set(BAR.x + (r() - 0.5) * 0.4 + kk * 0.1, BAR.y + (r() - 0.5) * 0.4, 0.8 + kk * (0.6 + r() * 0.5)); m.scale.setScalar(rr * 2.2);
+    const d = r() * 0.5, kk = k - d; if (kk < 0) continue; const rr = 0.05 + kk * (0.25 + r() * 0.2); const S0 = STEAM_AT || V3(BAR.x, BAR.y, 0.75); m.position.set(S0.x + (r() - 0.5) * 0.12 * (1 + kk * 3) + kk * 0.08, S0.y + (r() - 0.5) * 0.12 * (1 + kk * 3), 0.78 + kk * (0.7 + r() * 0.6)); m.scale.setScalar(rr * 1.6);
     m.material.opacity = clamp(0.55 - kk * 0.35, 0, 0.55); m.visible = true; }
 }
 
 // ---------------------------------------------------------------- cameras per shot
 const CAMS = {
-  hammer: t => [V3(-0.35, -2.1, 1.25), V3(-0.25, 0.0, 1.0), 32],
-  bellows: t => [V3(BEL.x - 0.6, BEL.y - 3.6, 1.5), V3(BEL.x - 1.2, BEL.y, 1.05), 28],
+  hammer: t => [V3(0.85, -1.05, 1.32), V3(-0.55, 0.15, 1.05), 30],
+  bellows: t => [V3(BEL.x - 0.9, BEL.y - 2.6, 1.35), V3(BEL.x - 1.25, BEL.y, 0.95), 28],
   quench: t => [V3(BAR.x + 0.6, BAR.y - 1.9, 1.35), V3(BAR.x - 0.3, BAR.y + 0.2, 0.95), 30],
   catch: t => t < 8.75 ? [V3(-0.05, -3.5, 1.6), V3(0.0, -0.2, 1.1), 28 + (t - 7.8) * 1.5] : [V3(0.15, -1.0, 1.25), V3(0.25, -0.12, 0.98), 40],
   hands: t => t < 10.45 ? [V3(4.5, 0.85, 0.82), V3(4.52, 1.62, 0.76), 45] : [V3(4.8, 0.0, 1.35), V3(5.05, 1.6, 1.25), 38],
-  stagger: t => [V3(3.0, -4.8, 1.3), V3(4.1, -1.8, 1.0), 30],
-  climb: t => { const z = 1.4 + clamp((t - 14.5) / 2, 0, 1) * 0.5; return [V3(WALL.x - 2.9, WALL.y - 1.7, z - 0.2), V3(WALL.x - 0.2, WALL.y - 0.1, z + 0.2), 30]; },
+  stagger: t => [V3(4.3, -6.0, 1.3), V3(4.5, -2.0, 1.0), 28],
+  climb: t => { const z = 1.1 + clamp((t - 14.5) / 2, 0, 1) * 0.6; return [V3(WALL.x - 3.4, WALL.y - 2.6, z), V3(WALL.x - 0.3, WALL.y - 0.1, z + 0.1), 26]; },
 };
 function grade(seed) {
   bg2.filter = 'brightness(0.62) contrast(2.6) blur(8px)'; bg2.clearRect(0, 0, W / 4, H / 4); bg2.drawImage(cv, 0, 0, W / 4, H / 4); bg2.filter = 'none';
@@ -179,14 +195,21 @@ function renderFrame(t) {
   setShot(t);
   const kv = !!KIN[sh]; for (const k in KC.o) KC.o[k].visible = kv; if (kv) { poseChar(KC, t); for (const n of ['band', 'tail1', 'tail2']) if (KC.o[n]) KC.o[n].visible = false; }
   for (const c of CAST) { const v = SHOT_CAST[sh].includes(c); setVis(c, v); if (v) CK.pose(c, t); }
+  if (sh === 'hammer') { CK.fit(bramA, 'L', t, BAR_ON, () => TONGS.userData.tip());
+    const tb = BLOWS.reduce((a, b) => Math.abs(b - t) < Math.abs(a - t) ? b : a), w = ss(1 - Math.abs(t - tb) / 0.14), top = BAR_ON.clone().add(V3(0, 0, 0.02));
+    if (w > 0) CK.fit(bramA, 'R', t, top, () => HAM.userData.face(), w); else { bramA.hoffV.R = V3(); bramA._c.clear(); CK.pose(bramA, t); } }
+  if (sh === 'catch' && t >= 8.5) CK.fit(bramA, 'L', t, kArm(t)[0], CK.fistAt(bramA, 'L')); else if (bramA.hoffV && sh === 'catch') { bramA.hoffV.L = V3(); bramA._c.clear(); CK.pose(bramA, t); }
+  if (sh === 'bellows') { CK.fit(bramB, 'L', t, levEnd(t, 0.97), CK.fistAt(bramB, 'L')); CK.fit(bramB, 'R', t, levEnd(t, 0.84), CK.fistAt(bramB, 'R')); }
+  if (sh === 'hands') CK.fit(LIL, 'R', t, kHand(t).add(V3(0.0, 0, 0.085)), CK.palmAt(LIL, 'R'));
   // bellows lever + board, fire flicker
-  { const a = LEV.pivot, b = levEnd(t); segPlace(BELLOWS.lever, b, a); const open = 0.5 + 0.5 * Math.sin((t - 3.4) * Math.PI * 2 + Math.PI / 2); BELLOWS.top.position.z = 0.9 + open * 0.12; BELLOWS.leather.scale.z = 0.75 + open * 0.55; BELLOWS.leather.position.z = 0.78 + open * 0.06;
+  { const a = LEV.pivot, b = levEnd(t), far = a.clone().add(a.clone().sub(b).multiplyScalar(0.8)); segPlace(BELLOWS.lever, b, far); const open = 0.5 + 0.5 * Math.sin((t - 3.4) * Math.PI * 2 + Math.PI / 2); { const bot = V3(far.x, far.y, 0.95 + open * 0.12); segPlace(BELLOWS.chain, far, bot); BELLOWS.chain.scale.z = far.distanceTo(bot) / 0.3; } BELLOWS.top.position.z = 0.9 + open * 0.12; BELLOWS.leather.scale.z = 0.75 + open * 0.55; BELLOWS.leather.position.z = 0.78 + open * 0.06;
     const pump = sh === 'bellows' ? 1 - open : 0.3; FIRE_L.intensity = 10 + 6 * pump + 2 * Math.sin(t * 23) + 1.5 * Math.sin(t * 37); for (const [i, m] of FIRE.entries()) m.material.userData.U.uEAmt.value = 0.6 + 0.5 * pump + 0.2 * Math.sin(t * 9 + i); }
   if (t >= 7.8) { bramA.held.L = null; bramA.grip.L = false; TONGS.position.set(ANV.x - 0.38, ANV.y + 0.05, ANV_TOP + 0.02); TONGS.quaternion.setFromEuler(new THREE.Euler(Math.PI / 2, 0, -1.45)); TONGS.scale.setScalar(1); }
   else { bramA.held.L = TONGS; bramA.grip.L = true; }
   TONGS.userData.heat(sh === 'hammer' || sh === 'catch' ? 0.85 - t * 0.04 : 0.8);
   TONGS2.userData.heat(t < 6.62 ? 1 : clamp(1 - (t - 6.62) * 3, 0, 1));
-  if (sh === 'hammer') { const hit = BLOWS.findLast(b => t >= b); if (hit != null) { HAM.userData.hitPos = HAM.userData.face(); } }
+  if (sh === 'quench' && !STEAM_AT) { const keep = t; bramC._c.clear(); CK.pose(bramC, 6.64); STEAM_AT = TONGS2.userData.tip(); bramC._c.clear(); CK.pose(bramC, keep); }
+  HAM.userData.hitPos = BAR_ON.clone().add(V3(0, 0, 0.03));
   sparks(sh === 'hammer' ? t : -9); steam(sh === 'quench' ? t : -9);
   look(...CAMS[sh](t));
   gl.render(scene, cam);
@@ -196,6 +219,6 @@ function renderFrame(t) {
 const KEYS_K_CATCH = KEYS.K;
 function setShot(t) { cache.clear(); if (shotAt(t) === 'hands') { HOME.K = K_HANDS.home; KEYS.K = K_HANDS.keys; } else { HOME.K = [V3(0.62, -0.62, 0), 2.3]; KEYS.K = KEYS_K_CATCH; } }
 buildSet(); lighting(); KC = makeChar('K');
-CK.qa([[bramA, 0, 3.4], [bramA, 7.8, 9.9], [bramB, 3.4, 5.6], [bramC, 5.6, 7.8], [LIL, 9.9, 12.6], [TF, 12.6, 14.4], [CL, 14.4, 16.6]], 0, 0, t => setShot(t));
+CK.qa([[bramA, 0, 3.4], [bramA, 7.8, 9.9], [bramB, 3.4, 5.6], [bramC, 5.6, 7.8], [LIL, 9.9, 12.6], [TF, 12.6, 14.4], [PUSH, 12.6, 14.4], [CL, 14.4, 16.6]], 0, 0, t => setShot(t));
 renderFrame(0);
 window.renderFrame = renderFrame; window.DUR = DUR3; window.READY = true;
