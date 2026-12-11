@@ -110,6 +110,12 @@ Every session adds what it learned here, so the next session starts smarter. New
 - Walking a character by moving `home` without walk keys = FOOT_SLIDE; changing `home` when a weight switches on = FOOT_SLIDE → keep homes constant inside a shot.
 - Comedy needs scale: "far too big gloves" were normal size; Vey (3 m) next to nobody; giant only 2x Kirito → always put a scale reference in frame and exaggerate the prop.
 - Contact sheets: my 3x4 sheet cropped the last row (critics rebuilt it) → check the sheet size matches the grid before sending it to a critic.
+- Later shots overwrote `home`/`keys`/holds of the cast, so a frame rendered differently out of order (stills, QA, parallel render) and QA saw OVERREACH I could not reproduce → snapshot the cast state once and restore it at the start of every frame (c02 `castReset`); never clear holds at the end of a shot.
+- A QA range that starts on a shot's first frame or spans a cut inside a shot entry reports FOOT_SLIDE at the cut → start one frame in and split ranges at in-shot cuts (c02 `CUTS`).
+- A hold with weight 0 still measures the key target: key hands must be reachable on their own (the kneeling father's key hands were at the floor).
+- "Tip into the lake" from a wide behind the girl read as nothing, and the float spot was on the jetty → film a fall from where it lands (the water), check the landing point against the set plan, make the body stiff (straight pose + pitch).
+- Teeth on a glove: the hand stopped at the chest because the target was 20 cm under the mouth → put the fingertips at the mouth and check the profile still.
+- Cast iron on the wood-grain pattern read as glass → each material needs its own surface cue (kmat pat 10: radiator fins); props must read as what they are (socks need a foot and stripes, not a capsule).
 ### ch-d, polish rounds 3-5 (stills + fresh critics)
 - **Give critics the real shot times.** The yml `t0` values are pre-merge and do not match the render; critics mapped frames to the wrong shots until handed `shots.js` times (dump them to a text file per chunk).
 - **Cameras on world coordinates hit walls.** Several "black" or "blank" frames were cameras inside a house, a prop or a leg. Derive the camera from the rigs (perpendicular to the line between two characters, beside a wrist) and check that the street half-width (town `|x| < 5.5`) contains it.
