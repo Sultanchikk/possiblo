@@ -65,7 +65,7 @@ function stoneSkin(m0) {
       float k = 1.0 - smoothstep(uR - 0.012, uR + 0.012, d);
       vec3 cc = mix(st, own, k);
       float seam = (1.0 - smoothstep(0.0, 0.007, abs(d - uR))) * step(0.01, uR);
-      cc = mix(cc, vec3(1.0, 0.78, 0.5), seam * 0.6);   /* a faint seam: a bright one read as a crack or a hair across the face */
+      cc = mix(cc, vec3(1.0, 0.78, 0.5), seam * 0.3);   /* a faint seam: a bright one read as a crack or a hair across the face */
       outgoingLight = cc;
       #include <opaque_fragment>`);
   };
@@ -127,8 +127,8 @@ const KEYS_C = [
   [24.62, KP({ hx: -0.6, hz: 0.52, lean: 0.75, hp: -0.3, LFz: -0.62, RFz: -0.2, LF: [-0.75, 0.14], RF: [-0.25, -0.14], RH: [0.45, -0.2, 0.95], cR: 0.8, LH: [-0.8, 0.35, 0.4], cL: 0.55, poleL: [-0.1, 1, -0.2] }), 'io'],
   [25.05, KP({ hx: -0.2, hz: 0.68, lean: 0.4, hp: -0.15, LFz: 0, RFz: -0.2, LF: [0.02, 0.13], RF: [-0.25, -0.14], RH: [0.3, -0.22, 1.05], cR: 0.6, LH: [-0.6, 0.35, 0.65], cL: 0.55, poleL: [-0.1, 1, -0.4] }), 'io'],
   [25.32, KP({ hx: 0, hz: 0.8, lean: 0.12, hp: 0.05, LFz: 0, RFz: 0, LF: [0.05, 0.13], RF: [-0.04, -0.13], RH: [0.2, -0.15, 1.1], cR: 0.55, LH: [-0.35, 0.33, 0.85], cL: 0.55, poleL: [-0.2, 0.9, -0.6] }), 'io'],
-  [25.5, KP({ lean: 0.1, hp: 0.12, hyw: -0.15, RH: [0.22, -0.02, 1.47], cR: 0.7, prR: 1.2, LH: [-0.33, 0.33, 0.88], cL: 0.55, poleL: [-0.2, 0.9, -0.6], poleR: [-0.3, -1, -0.2] }), 'out'],
-  [25.62, KP({ lean: 0.08, hp: -0.12, hyw: -0.32, RH: [0.32, -0.3, 1.38], cR: 0.3, prR: 1.0, LH: [-0.33, 0.33, 0.88], cL: 0.55, poleL: [-0.2, 0.9, -0.6], poleR: [-0.3, -1, -0.2] }), 'snap'],
+  [25.42, KP({ lean: 0.1, hp: 0.12, hyw: -0.15, RH: [0.22, -0.02, 1.47], cR: 0.7, prR: 1.2, LH: [-0.33, 0.33, 0.88], cL: 0.55, poleL: [-0.2, 0.9, -0.6], poleR: [-0.3, -1, -0.2] }), 'out'],
+  [25.72, KP({ lean: 0.08, hp: -0.12, hyw: -0.32, RH: [0.32, -0.3, 1.38], cR: 0.3, prR: 1.0, LH: [-0.33, 0.33, 0.88], cL: 0.55, poleL: [-0.2, 0.9, -0.6], poleR: [-0.3, -1, -0.2] }), 'snap'],
   [25.95, KP({ lean: 0.1, hp: 0.05, hyw: 0, RH: [0.3, -0.18, 1.2], cR: 0.2, prR: 0.2, LH: [-0.3, 0.32, 0.9], cL: 0.55, poleL: [-0.2, 0.9, -0.6] }), 'io'],
   [27.0, add(C0, { cR: 0.3, lean: -0.02 }), 'io'], [28.3, add(C0, { lean: -0.04, cR: 0.3 }), 'io'], [28.6, add(C0, { lean: -0.04, cR: 0.3, hp: 0.08 }), 'out'],
   [36.0, add(C0, { lean: -0.04, cR: 0.3, hp: 0.12, hz: 0.78 })], [41.0, add(C0, { lean: -0.04, cR: 0.3, hp: 0.15, hz: 0.77 })], [50.4, add(C0, { lean: -0.04, cR: 0.3, hp: 0.12, hz: 0.78 })],
@@ -185,7 +185,7 @@ const GLOVE = new THREE.Group(); scene.add(GLOVE); { const gm = toon('#f4f1f8', 
     f.position.set(0.055, y, 0); f.quaternion.setFromUnitVectors(ZUP, V3(Math.cos(a2 * 0.5), Math.sin(a2 * 0.5), -0.12).normalize()); });
   const th = M(geo(...capsuleGeo(0.06, 0.018, 0.016)), gm, 0.007); GLOVE.add(th); th.position.set(0.0, 0.055, 0); th.quaternion.setFromUnitVectors(ZUP, V3(0.5, 0.86, -0.1).normalize());
   const cf = M(geo(...capsuleGeo(0.035, 0.06, 0.066)), gm, 0.008); GLOVE.add(cf); cf.position.set(-0.05, 0, 0); cf.quaternion.setFromUnitVectors(ZUP, V3(-1, 0, 0.05).normalize()); cf.scale.set(1, 0.55, 1); }
-const GLOVE_T = 25.62;
+const GLOVE_T = 25.72;   // the glove held in his teeth ~0.4 s before he yanks it off
 function glove(t) { GLOVE.visible = t >= GLOVE_T && t < 27; if (!GLOVE.visible) return; const k = t - GLOVE_T, p0 = GLOVE.userData.p0;
   GLOVE.position.copy(p0).add(V3(-VF.x * 0.6 * k, -VF.y * 0.6 * k, -4.9 * k * k)); GLOVE.rotation.set(3 * k, 2 * k, 1); }
 // ---- Lilia (14, yellow raincoat, gloves; the LEFT glove comes off at 15.9 and stays off)
@@ -299,7 +299,7 @@ const SHOTS = [
     return [p0.clone().add(V3(-0.85, -1.3, 0.35)), p0.clone().add(V3(-0.2, 0, -0.35)), 30]; }, noClear: true },   /* hold on the opening hand: the hammer drops out of it, then cut down to the water */
   { id: 's014', a: 20.58, b: 22.08, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 0.95).add(V3(0, 0, -0.04)), VHC.clone().add(V3(0, 0, 0.0)), 42] },
   { id: 's015', a: 22.08, b: 24.08, v: 'cooling', mem: 'hands' },
-  { id: 's016', a: 24.08, b: 26.18, v: 'cooling', cam: u => { const k = EASE.io(u); return [(c => { c.z = Math.max(c.z, topAt(c.x, c.y) + 0.5); return c; })(KC_AT.clone().addScaledVector(VF, 3.6).addScaledVector(VL, 0.9).add(V3(0, 0, lerp(1.5, 1.3, k)))), KC_AT.clone().addScaledVector(VL, lerp(0.7, 0.2, k)).add(V3(0, 0, lerp(0.1, 1.0, k))), 30]; } },   /* high enough to see over the ridge: both climbers from the first frame */
+  { id: 's016', a: 24.08, b: 26.18, v: 'cooling', cam: u => { const k = EASE.io(u); return [(c => { c.z = Math.max(c.z, topAt(c.x, c.y) + 0.5); return c; })(KC_AT.clone().addScaledVector(VF, lerp(3.6, 2.6, k)).addScaledVector(VL, lerp(0.9, -1.1, k)).add(V3(0, 0, lerp(1.5, 1.1, k)))), KC_AT.clone().addScaledVector(VL, lerp(0.7, 0.2, k)).add(V3(0, 0, lerp(0.1, 1.0, k))), 30]; } },   /* high enough to see over the ridge: both climbers from the first frame */
   { id: 's017', a: 26.18, b: 27.68, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 1.1).addScaledVector(VL, 0.35).add(V3(0, 0, -0.04)), VHC.clone().addScaledVector(VL, 0.12), 36] },
   { id: 's018', a: 27.68, b: 28.6, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 0.62).addScaledVector(VL, 0.08).add(V3(0, 0, 0.04)), VHC.clone().add(V3(0, 0, 0.04)), 44] },
   { id: 's019', a: 28.6, b: 30.0, v: 'cooling', dof: 1, cam: u => [CHEEK.clone().addScaledVector(VF, 0.62).addScaledVector(VL, -0.3).add(V3(0, 0, -0.08)), CHEEK.clone().addScaledVector(VL, 0.04), 34] },
@@ -397,7 +397,7 @@ const FOG = Array.from({ length: 10 }, () => { const s = new THREE.Sprite(new TH
 const FLAKEM = toon('#9a98a0', '#55535c', { rim: '#ffffff', rimAmt: 0.6 });   /* light basalt chips, not dark ovals (critic: beetles) */
 const FLAKES = Array.from({ length: 26 }, (_, i) => { const m = M(CK.lumpGeo(0.03, 0.025, 0.008, 300 + i, 0.3, 8, 6), FLAKEM, 0.002); m.visible = false; return m; });
 function puffs(t) {
-  const fo = t >= 40.6 && t < 41.42; FOG.forEach((s, i) => { const k = t - 40.75 - i * 0.05; s.visible = fo && k > 0; if (!s.visible) return; s.position.copy(mouthAt()).addScaledVector(VF, 0.05 + k * 0.25).add(V3((i % 3 - 1) * 0.01, 0, k * 0.05)); s.scale.setScalar(0.04 + k * 0.16); s.material.opacity = 0.45 * (1 - k / 0.8); });
+  const fo = t >= 40.6 && t < 41.42; FOG.forEach((s, i) => { const k = t - 40.75 - i * 0.05; s.visible = fo && k > 0; if (!s.visible) return; s.position.copy(mouthAt()).addScaledVector(VF, 0.05 + k * 0.2).addScaledVector(VL, -(0.04 + k * 0.35)).add(V3((i % 3 - 1) * 0.01, 0, k * 0.06)); s.scale.setScalar(0.06 + k * 0.3); s.material.opacity = 0.4 * (1 - k / 0.8);   /* the breath drifts out sideways past the face edge (critic: a puff in front of the face read as a nose glow) */ });
   const fl = t >= 39.32 && t < 41.42, r = rng(5); FLAKES.forEach((m, i) => { const t0 = 39.4 + r() * 1.6, k = t - t0, a = r() * 6.28, rad = 0.1 + r() * 0.22; m.visible = false && fl && k > 0.12 && k < 1.2;   /* chips dropped: they read as stickers on the face (critic) */   /* chips show only once they have slid off the face */ if (!m.visible) return;
     m.position.copy(CHEEK).addScaledVector(VL, Math.cos(a) * rad * 0.6).add(V3(0, 0, Math.sin(a) * rad * 0.5 - 4.9 * k * k * 0.7)).addScaledVector(VF, 0.05 + k * 0.4); m.rotation.set(k * 4, k * 3, i); });
 }
