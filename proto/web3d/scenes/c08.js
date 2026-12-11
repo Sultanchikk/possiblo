@@ -345,7 +345,7 @@ shot('s012', 0, (t, k) => {
   SKY.visible = true; SKY.position.copy(c).add(V3(0, 0, -0.02)); SKY.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0, 0, 1).cross(d).normalize(), d, V3(0, 0, 1)));
   for (const [s, off, sd] of [['L', -0.1, 1], ['R', 0.09, -1]]) { const H2 = OLD_BRAM_HANDS[s]; const wr = c.clone().addScaledVector(d, off).add(V3(0, -0.075, 0.05)); { const ad = V3(0.25 * sd, -0.96, 0.08).normalize(); OLD_ARMS[s].visible = OLD_CUFFS[s].visible = true; segPlace(OLD_ARMS[s], wr.clone().addScaledVector(ad, 0.36), wr.clone().addScaledVector(ad, 0.02)); segPlace(OLD_CUFFS[s], wr.clone().addScaledVector(ad, 0.44), wr.clone().addScaledVector(ad, 0.3)); } CK.poseHand(H2, wr, V3(-0.2 * sd, 0.75, -0.65).normalize(), V3(0, 0.45, -0.9).normalize(), sd, { [s + 'Hc']: CURL.grip, [s + 'Hr']: 0 }, s, 1.12); CK.handVisible(H2, true); }
   const down = k < 1.4 ? EASE.io(k / 1.4) : k < 2.3 ? 1 : 1 - EASE.io((k - 2.3) / 0.8);
-  const tip = c.clone().add(V3(0.0, -0.02, lerp(0.75, 0.13, down))), hd = V3(-0.2, 0.15, -1).normalize();
+  const tip = c.clone().add(V3(0.0, -0.085, lerp(0.75, 0.15, down))), hd = V3(-0.2, 0.15, -1).normalize();   /* stops an inch above Bram's knuckles, not on the hammer */
   CK.poseHand(VEY_HAND, tip.clone().addScaledVector(hd, -0.2 * 1.9), hd, V3(0, -1, 0), -1, { RHc: [0.3, 0.2, 0.25, 0.3, 0.35], RHr: 0 }, 'R', 1.9); CK.handVisible(VEY_HAND, true); VEY_ARM.visible = true; segPlace(VEY_ARM, tip.clone().addScaledVector(hd, -0.2 * 1.9 - 1.05), tip.clone().addScaledVector(hd, -0.2 * 1.9 + 0.02));
   look(c.clone().add(V3(0.1, -0.85, 0.42)), c.clone().add(V3(0, 0, 0.12)), 34);
   forgeOut(t, 18, { nailEmpty: true });
