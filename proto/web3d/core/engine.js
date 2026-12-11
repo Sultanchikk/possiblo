@@ -253,7 +253,7 @@ const HOME = { K: [V3(-0.62, 0, 0), 0], C: [V3(0.82, 0, 0), Math.PI] };
 const BASE = { hx: 0, hy: 0, hz: 0.8, yaw: 0, pitch: 0, lean: 0.12, twist: -0.32, roll: 0, hp: 0.04, hyw: 0, hr: 0,
   LH: [0.30, 0.085, 1.37], RH: [0.19, -0.075, 1.33], LF: [0.17, 0.12], RF: [-0.21, -0.12],
   air: 0, LFa: [0.06, 0.1, -0.84], RFa: [-0.04, -0.1, -0.84], idle: 1, aL: 0, aR: 0, poleL: [-0.25, 0.4, -1.0], poleR: [-0.25, -0.4, -1.0],
-  cL: 0.35, cR: 0.35, ixL: 0, ixR: 0, prL: 0, prR: 0, wfL: 0, wfR: 0 };   // Kirito's hands: finger curl 0 open .. 1 fist, index straight 0..1 (point/touch), pronation (rad, palm turns down), wrist flex (rad, toward the palm)
+  LFz: 0, RFz: 0, stepH: 0.09, cL: 0.35, cR: 0.35, ixL: 0, ixR: 0, prL: 0, prR: 0, wfL: 0, wfR: 0 };   // Kirito's hands: finger curl 0 open .. 1 fist, index straight 0..1 (point/touch), pronation (rad, palm turns down), wrist flex (rad, toward the palm)
 const P = kw => Object.assign({}, BASE, kw), add = (p, kw) => Object.assign({}, p, kw);
 const back = u => 1 + 2.70158 * (u - 1) ** 3 + 1.70158 * (u - 1) ** 2;
 const EASE = { io: ss, out: u => 1 - (1 - u) ** 3, in: u => u ** 2.4, lin: u => u, back, snap: u => 1 - (1 - u) ** 5 };
@@ -301,7 +301,8 @@ function rig(who, t) {
     const hj = hip.clone().add(ap(Mp, 0, sd * DIM.hipW, -0.05));
     const fw = home.clone().add(ap(Rz(yaw0), p[s + 'F'][0], p[s + 'F'][1], DIM.ank));
     const st = p['_step' + s];
-    if (st && (st[0][0] !== st[1][0] || st[0][1] !== st[1][1])) fw.z += Math.sin(Math.PI * st[2]) * 0.09;
+    if (st && (st[0][0] !== st[1][0] || st[0][1] !== st[1][1])) fw.z += Math.sin(Math.PI * st[2]) * (p.stepH ?? 0.09);
+    fw.z += p[s + 'Fz'] || 0;   // one foot up: kick, step over, stair (m) (bx-cast request 5)
     const fa = hip.clone().add(ap(Mp, ...p[s + 'Fa']));
     const foot = fw.clone().lerp(fa, p.air);
     const [kn, an] = ik(hj, foot, DIM.th, DIM.sh, ap(Mp, 1, sd * 0.15, 0.1));
@@ -330,7 +331,7 @@ const EMO = {
   smug: { lid: 0.42, tilt: -0.1, lidB: 0.18, open: 1, pup: 0.95, lx: 0.5, ly: -0.1, by: 0.105, bin: -0.004, bout: 0, arch: 0.006, mouth: 'smirk' },
   joy: { lid: 0, tilt: 0, lidB: 0, open: 1, pup: 1, lx: 0.2, ly: 0, by: 0.115, bin: 0.006, bout: 0.002, arch: 0.012, mouth: 'grin', happy: 1 },
   irrit: { lid: 0.38, tilt: 0.35, lidB: 0.1, open: 1, pup: 0.9, lx: 0.3, ly: 0, by: 0.098, bin: -0.018, bout: 0.008, arch: 0, mouth: 'line' },
-  angry: { lid: 0.42, tilt: 0.8, lidB: 0.05, open: 1, pup: 0.8, lx: 0.2, ly: 0, by: 0.092, bin: -0.034, bout: 0.016, arch: -0.004, mouth: 'teeth' },
+  angry: { lid: 0.42, tilt: 0.8, lidB: 0.05, open: 1, pup: 0.8, lx: 0.2, ly: 0, by: 0.092, bin: -0.034, bout: 0.016, arch: -0.004, mouth: 'zigzag' },
   grit: { lid: 0.5, tilt: 1.0, lidB: 0.12, open: 1, pup: 0.7, lx: 0.5, ly: -0.1, by: 0.088, bin: -0.04, bout: 0.02, arch: -0.006, mouth: 'teeth' },
   shock: { lid: 0, tilt: 0, lidB: 0, open: 1.2, pup: 0.5, lx: 0, ly: 0, by: 0.13, bin: 0.012, bout: 0.004, arch: 0.016, mouth: 'o' },
   pain: { lid: 0.92, tilt: -0.6, lidB: 0.3, open: 1, pup: 0.7, lx: 0, ly: 0, by: 0.1, bin: 0.02, bout: -0.02, arch: 0, mouth: 'ouch' },
@@ -381,6 +382,9 @@ function mouth(F, G2, t, side = 1) {
     F.fan(sh.map(([u, v]) => [u * 1.12, my + (v - my) * 1.12]), 0, 0.0025); F.fan(sh, 2, 0.004);
     F.fan(ell(0, Math.min(...sh.map(p => p[1])) + 0.016, W2 * 0.35, 0.015, 14), 3, 0.0048);
     if (m === 'grin') F.fan([[-W2 * 0.8, my + 0.006], [W2 * 0.8, my + 0.006], [W2 * 0.7, my - 0.012], [-W2 * 0.7, my - 0.012]], 0, 0.0055);
+  } else if (m === 'zigzag') {   // anger (user rule: anger = zigzag mouth, no teeth): a jagged dark slit with a white rim
+    const n = 7, zz = Array.from({ length: n }, (_, i) => [-W2 * 0.62 + i * W2 * 1.24 / (n - 1), my - 0.006 + (i % 2 ? 0.011 : -0.011)]);
+    F.stroke(zz, 0.015, 0.013, 0, 0.0035); F.stroke(zz, 0.008, 0.007, 2, 0.0045);
   } else if (m === 'wobble') F.stroke(Array.from({ length: 15 }, (_, i) => [-W2 * 0.6 + i * W2 * 1.2 / 14, my + 0.008 * Math.sin(i * 1.4 + t * 6)]), 0.009, 0.009, 0, 0.004);
 }
 function sweat(F, t, t0, u0 = 0.165, v0 = 0.12) { const k = t - t0; if (k < 0 || k > 1.6) return; const s = Math.min(1, k / 0.1) * (1.15 - 0.15 * Math.min(1, k / 0.2)), dv = -Math.max(0, k - 0.25) * 0.05;
