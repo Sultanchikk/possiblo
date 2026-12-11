@@ -500,7 +500,7 @@ S(7.54, 9.45, 'c05_s006', { cam: (t, u) => look(C_STEEL.clone().add(V3(0.06, 0.3
 // s006b wide, low at floor level: the whole body steel, the boards bow and split, two sharp drops
 S(9.45, 10.2, 'c05_s006b', { cam: (t, u) => look(V3(2.6, 0.3, 0.22), V3(2.2, 1.85, 0.75), 20), dof: 0 });
 // s008 medium push in: odometer 540 kg
-S(10.2, 12.45, 'c05_s008', { cam: (t, u) => look(V3(3.4 - 0.2 * u, 0.2 + 0.18 * u, 1.2), V3(2.2, 1.88, 0.75), 34 + 4 * EASE.io(u)), dof: 2, fg: () => K_ALL(),
+S(10.2, 12.45, 'c05_s008', { cam: (t, u) => look(V3(3.2 - 0.12 * u, -0.45 + 0.12 * u, 1.6), V3(2.2, 1.88, 1.2), 27 + 3 * EASE.io(u)), dof: 2, fg: () => K_ALL(),
   ov: (t, st) => FX.odometer(t, { t0: 10.75, value: 540, suffix: ' kg', at: [W * 0.62, H * 0.34], anchor: V3(KX + 0.05, KY - 0.15, 1.15), size: 104, dur: 1.1, hold: 0.7 }) });
 // s008b insert: Lilia's notebook, STEEL - 540 KG, underlined twice
 S(12.45, 13.35, 'c05_s008b', { cam: (t, u) => { const J = CK.rigC(lil, t); look(book2.position.clone().add(ap(J.Y, 0.1, -0.32, 0.34)), book2.position.clone(), 30); }, dof: 6, fg: () => [book2, pencil].concat(C_ALL(lil)) });
