@@ -221,7 +221,7 @@ const KSIT = P({ hz: 0.16, lean: 0.12, hp: -0.1, twist: 0, LF: [0.5, 0.16], RF: 
 const KSIT_UP = add(KSIT, { hp: -0.62, lean: -0.05 });
 const KSIT_PALM = add(KSIT, { hp: 0.3, LH: [0.5, 0.2, 1.06], cL: 0.15, puL: 1, prL: 0, wfL: -0.2, poleL: [-0.5, 0.8, -0.3], lean: 0.18 });
 const KSIT_BLOW = add(KSIT_PALM, { lean: 0.36, hp: 0.42 });
-const KSIT_HOLD = add(KSIT, { RH: [0.34, -0.36, 1.14], cR: 0.4, prR: 0.3, hp: 0.15, hyw: -0.35, LH: [0.2, 0.28, 0.72] });
+const KSIT_HOLD = add(KSIT, { RH: [0.34, -0.36, 1.14], cR: 0.4, prR: 0.3, hp: 0.12, hyw: -0.25, hr: 0, roll: 0, LH: [0.2, 0.28, 0.72] });
 const KSIT_GASP = add(KSIT_HOLD, { lean: -0.2, hp: -0.12, hyw: -0.45 });
 const KCST = add(KST, { hp: -0.25, hyw: 0.35 });   // cellar: standing, looking up at the chalk ladder on the wall to his left
 const KLIFT = add(KST, { hp: 0.35, hyw: 0.3, LH: [0.1, 0.2, 1.26], cL: 0.9, poleL: [-0.3, 1, -0.6], RH: [0.06, -0.3, 0.82], twist: -0.15, lean: 0.06 });   // lifts the hoodie on the left
@@ -399,7 +399,7 @@ function applyMat(st) {
   if (name === 'skin' && prev) faceMaterial(KC, 0.35 * (1 - ue), prev); else if (name !== 'skin') { if (prev) { const k = ue; faceMaterial(KC, 0.35, k > 0.5 ? name : prev); } else faceMaterial(KC, 0.35 * ue, name); }   // eyes keep their contrast (a full tint erased the pupils on diamond)
   else faceMaterial(KC, 0, null);
   KC.faceMats[1].color.copy(KC.faceBase[1]);   // pupils and eye ink stay black on every material (white diamond eyes read as blank blobs)
-  { const headIs = (name !== 'skin' && ue > 0.5) ? name : prev; if (headIs === 'diamond' || headIs === 'glass') KC.faceMats[0].color.set('#22304e'); }   // on a white diamond head the white eyes and brows vanish: draw them in dark ink
+  { const headIs = ue > 0.5 ? name : prev; if (headIs === 'diamond' || headIs === 'glass') KC.faceMats[0].color.set('#22304e'); }   // on a white diamond head the white eyes and brows vanish: draw them in dark ink
   return name === 'skin' ? (prev ? (rad > 2 ? 'skin' : prev) : 'skin') : name;
 }
 function planksAt(t, st) {
