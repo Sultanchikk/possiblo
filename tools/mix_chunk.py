@@ -204,10 +204,11 @@ class SoundMap:
         return x, e
 
 # ------------------------------------------------------------------ timeline
-def shot_times(shots):
+def shot_times(shots, ext=None):
+    """(start, length) of every shot on 24 fps frames; `ext` {shot id: s} lengthens shots (a scene's end card)."""
     t = 0.0; out = []
     for s in shots:
-        nf = max(1, round(float(s['dur']) * FPS)); out.append((t, nf / FPS)); t += nf / FPS
+        nf = max(1, round(float(s['dur']) * FPS)); d = nf / FPS + (ext or {}).get(s['id'], 0.0); out.append((t, d)); t += d
     return out, t
 
 TICKS = {'tick', 'tick_1', 'tick_2', 'tick_3'}
@@ -241,7 +242,8 @@ def default_times(names, dur, sm):
 def mix(fdir, shots, cues, quiet=False, stems_dir=None, label='mix'):
     global QUIET; QUIET = quiet
     sm = SoundMap(os.path.join(fdir, 'sound', 'map.yml'))
-    times, total = shot_times(shots); N = int((total + 0.05) * SR)
+    times, total = shot_times(shots, (cues or {}).get('_ext'))
+    N = int((total + 0.05) * SR)
     voice = np.zeros((N, 2)); hits = np.zeros((N, 2)); beds = np.zeros((N, 2)); mus = np.zeros((N, 2))
     world = np.ones(N)          # gain on music + beds (duck_world / mute_world)
     music_gain = np.zeros(N)    # dB per shot from cues `_music_gain`
@@ -438,10 +440,15 @@ def report(info, out):
     if info['missing']: print('  NOT IN map.yml:', ', '.join(info['missing']))
 
 def load_cues(fdir, nums):
-    c = {}
+    """all cues of these chunks; a chunk's `_dur` (its picture is longer than its shot table) lengthens its last shot."""
+    c = {'_ext': {}}
     for n in nums:
         p = os.path.join(fdir, 'sound', f'c{n:02d}_cues.yml')
-        if os.path.exists(p): c.update(yaml.safe_load(open(p)) or {})
+        if not os.path.exists(p): continue
+        d = yaml.safe_load(open(p)) or {}; dur = d.pop('_dur', None); c.update(d)
+        if dur:
+            shots = yaml.safe_load(open(os.path.join(fdir, 'shots', f'c{n:02d}.yml'))); tot = shot_times(shots)[1]
+            if dur > tot: c['_ext'][shots[-1]['id']] = dur - tot
     return c
 
 if __name__ == '__main__':
