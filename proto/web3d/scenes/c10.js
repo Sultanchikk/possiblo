@@ -285,7 +285,7 @@ SHOT.s012a = (t, tl) => { kUse('s012a'); TOFF = () => 1; KGROUND = null; KXF = r
 KDEF.s012b = { home: [KROLL, KDYAW + 0.6], ground: true, pose: tl => keyed0([[0, add(KNEEL, { LH: [0.35, 0.3, 0.9], cL: 0.2, wfL: 0.6, hp: 0.25 })], [0.28, add(KNEEL, { LH: [0.13, 0.04, 0.86], cL: 0.5, wfL: 0.2, hp: 0.3, lean: 0.2 }), 'out']], tl) };
 SHOT.s012b = (t, tl) => { kUse('s012b'); TOFF = t2 => 0.75; const J = kJ(t), f = facing(J), left = V3(-f.y, f.x, 0), tg = J.hip.clone().add(ap(J.Mc, 0.14, 0.02, 0.12));
   HEATU.uO.value.copy(J.shL); HEATU.uR.value = 2; HEATU.uK.value = 0.7;
-  return { cam: [tg.clone().addScaledVector(f, 0.5).addScaledVector(left, 0.32).add(V3(0, 0, 0.12)), tg.clone().addScaledVector(left, 0.08), 28], toffee: 1, heat: 0.8,
+  return { cam: [tg.clone().addScaledVector(f, 0.95).addScaledVector(left, 0.3).add(V3(0, 0, 0.32)), tg.clone().addScaledVector(left, 0.06).add(V3(0, 0, 0.08)), 30], toffee: 1, heat: 0.8,
     render: t2 => FX.split([...KPARTS, HAMMER, ...Object.values(MARKS), TOFFEE, ...HEATS.map(h => h[1]), HEATT], () => FX.speedBG(t2, { dir: -0.6, dark: 0.45 })) }; };
 const TC2 = { t0: 24.5, ticks: [0.12, 0.27, 0.44], pace: 'snap', color: 'purple', tint: '#f0fbff', r: 140 };
 KDEF.s012c = { home: [KROLL, KDYAW + 0.6], ground: true, pose: tl => keyed0([[0, add(KNEEL, { LH: [0.2, 0.08, 0.95], cL: 0.5, wfL: 0.4, hp: 0.3, lean: 0.2 })], [0.25, add(KNEEL, { LH: [0.34, 0.12, 1.12], cL: 0.55, prL: -1.2, wfL: 0.2, hp: 0.32, lean: 0.18 }), 'out'],
