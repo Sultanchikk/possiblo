@@ -224,7 +224,7 @@ const ARM = KP({ RH: [0.3, -0.02, 1.25], cR: 0.35, prR: 1.25, wfR: 0.1, hp: 0.32
 const WORK = KP({ lean: 0.22, hp: 0.35, hz: 0.78, LH: [0.42, 0.05, 0.98], cL: 0.9, prL: 0.5, RH: [0.38, -0.32, 1.05], cR: 0.95, poleR: [-0.4, -1, -0.4], poleL: [-0.4, 1, -0.4], LF: [0.08, 0.14], RF: [-0.1, -0.13] });
 const UPH = add(WORK, { RH: [0.28, -0.34, 1.62], wfR: -0.4, hp: 0.25, lean: 0.12, twist: -0.12 }), HIT = add(WORK, { RH: [0.58, -0.3, 0.98], wfR: 0.5, hp: 0.4, lean: 0.28, twist: 0.06, hz: 0.76 });
 const BLOWS = [23.55, 23.98, 24.42];
-const KEYS_F = [[0, KP({ hp: 0.2 })], [9.0, ARM], [12.85, ARM], [13.4, KP({ hp: 0.15, hyw: -0.1 }), 'io'], [21.6, WORK]];
+const KEYS_F = [[0, KP({ hp: 0.2 })], [9.0, ARM], [12.85, ARM], [13.4, KP({ hp: 0.15, hyw: -0.1 }), 'io'], [21.6, add(WORK, { RH: [0.26, -0.46, 0.86] })], [22.85, add(WORK, { RH: [0.26, -0.46, 0.86] })]];   // round 3 (ch-c): in the s015 wide the hammer hangs at his side (raised it crossed his head), it comes up for the blows
 for (const b of BLOWS) KEYS_F.push([b - 0.3, UPH, 'out'], [b - 0.02, add(UPH, { RH: [0.3, -0.34, 1.68] }), 'io'], [b, HIT, 'in'], [b + 0.12, add(HIT, { RH: [0.55, -0.3, 1.04] }), 'out']);
 KEYS_F.push([24.85, add(WORK, { LH: [0.32, 0.18, 1.12], hp: 0.15, yaw: 0.25, twist: 0.25 }), 'io'], [27.9, add(WORK, { LH: [0.32, 0.18, 1.12], hp: 0.15, yaw: 0.25, twist: 0.25 })],
   [28.25, add(WORK, { RH: [0.6, -0.1, 0.92], LH: [0.58, 0.12, 0.92], cR: 0.85, cL: 0.3, prL: 1.4, lean: 0.3, hp: 0.45 })], [31.0, add(WORK, { RH: [0.6, -0.1, 0.92], LH: [0.58, 0.12, 0.92], cR: 0.85, cL: 0.3, prL: 1.4, lean: 0.3, hp: 0.45 })],
@@ -279,7 +279,7 @@ const SHOTS = [
   { id: 's012', a: 17.52, b: 18.92, set: 'forge', v: 'day', who: ['LIL'], dof: 1, cam: u => [BOOK.clone().add(V3(0.2, 0.0, 0.46)), BOOK.clone().add(V3(0.035, 0.0, 0)), 34] },
   { id: 's013', a: 18.92, b: 20.4, set: 'forge', v: 'day', who: ['LIL'], cam: u => [LB.clone().add(V3(-0.25, -1.55, 1.2)), LB.clone().add(V3(0.3, 0.05, 0.92)), 28] },
   { id: 's014', a: 20.4, b: 21.8, set: 'forge', v: 'day', who: ['LIL'], dof: 1, cam: u => { const h = CK.rigC(LIL, 21.1).hc; return [h.clone().add(V3(-0.5, 1.0, 0.12)), h.clone().add(V3(0, 0, -0.16)), 34]; } },   /* round 1 (ch-c): a little higher and tilted down so the bench top under the notebook is in frame */
-  { id: 's015', a: 21.8, b: 23.25, set: 'forge', v: 'day', who: ['K', 'VH', 'LILH'], cam: u => [LB.clone().add(V3(-0.15, -0.75, 1.22)), V3(-1.6, 4.1, 1.0), 24] },
+  { id: 's015', a: 21.8, b: 23.25, set: 'forge', v: 'day', who: ['K', 'VH', 'LILH'], cam: u => [V3(2.55, 5.15, 1.4), V3(-1.75, 3.85, 1.05), 24] },   /* round 3 (ch-c): from the far end of the bench: Vey at the bellows and Kirito at the anvil separate (they lined up), the raised hammer clears his head */
   { id: 's016', a: 23.25, b: 25.35, set: 'forge', v: 'day', who: ['K', 'VH'], shake: 1, cam: u => [KF.clone().add(V3(1.45, 1.35, 1.25)), FORGE_ANVIL.clone().add(V3(-0.15, 0, 1.0)), 28] },
   { id: 's017', a: 25.35, b: 26.1, set: 'forge', v: 'day', who: ['K'], dof: 1, cam: u => [FORGE_BARREL.clone().add(V3(-0.25, -0.8, 1.05)), FORGE_BARREL.clone().add(V3(0, 0, 0.7)), 40] },
   { id: 's018', a: 26.1, b: 26.85, set: 'forge', v: 'day', who: ['K'], dof: 1, cam: u => { const p = PR.tongs.userData.tip(); return [p.clone().add(V3(0.42, -0.42, 0.12)), p, 40 + 8 * EASE.io(u)]; } },
