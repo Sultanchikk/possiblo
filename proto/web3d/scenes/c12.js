@@ -284,7 +284,9 @@ const SHOTS = [
   { id: 's004', a: 3.9, b: 4.9, v: 'cooling', cam: u => [HAND_CAM[0], HAND_CAM[1], 28] },
   { id: 's005', a: 4.9, b: 7.1, v: 'cooling', cam: u => [V3(-7.5 + u * 0.6, -21, 3.2), V3(-15.5, 4, 4.5), 24] },
   { id: 's006', a: 7.1, b: 8.4, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 1.5 - 0.35 * EASE.io(u)).add(V3(0, 0, 0.02)), VHC.clone().add(V3(0, 0, 0.03)), 42] },
-  { id: 's007', a: 8.4, b: 12.77, v: 'cooling', cam: u => [V3(-15.5, 17.5, 10.5), lerpV(V3(-2.4, 11.5, 6.8), GJ.wrR.clone().addScaledVector(V3(Math.cos(GYAW), Math.sin(GYAW), 0), 2.5).setZ(0.4), EASE.io(tr(u, 0.12, 0.92))), 22] },
+  { id: 's007', a: 8.4, b: 12.77, v: 'cooling', cam: u => { const k = EASE.io(tr(u, 0.12, 0.92));
+    /* the pan ends close on the open stone hand lying in the water by the bridge (from far it read as a drainpipe) */
+    return [lerpV(V3(-15.5, 17.5, 10.5), V3(-10.5, -7.5, 5.5), k).add(V3(0, 0, 7 * Math.sin(Math.PI * k))), lerpV(V3(-2.4, 11.5, 6.8), V3(-3.3, 0.1, -0.1), k), 22 + 6 * k]; } },
   { id: 's008', a: 12.77, b: 14.39, v: 'cooling', mem: 'reach' },
   { id: 's009', a: 14.39, b: 15.89, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 1.25).addScaledVector(VL, -0.35).add(V3(0, 0, -0.05)), VHC.clone().add(V3(0, 0, -0.03)), 40] },
   { id: 's010', a: 15.89, b: 17.29, v: 'cooling', dof: 1, cam: u => [MEET_A.clone().add(V3(-1.75, 0.45, 0.42)), MEET_A.clone().add(V3(0.35, 0.05, 0.22)), 30] },
@@ -423,7 +425,7 @@ function renderFrame(t) {
   if (ph !== 'D') { CK.pose(VB, t); for (const k of ['uaR', 'faR', 'tgL', 'tgR', 'ftL', 'ftR', 'soL', 'soR', 'pelvis']) if (VB.o[k]) VB.o[k].visible = false; CK.handVisible(VB.hands.R, false); const armOut = t > 54.4; for (const k of ['uaL', 'faL']) VB.o[k].visible = armOut; CK.handVisible(VB.hands.L, armOut); for (const sk of VB.skirts) sk.mesh.visible = false; }
   giantLive(t, S); moss(t); puffs(t);
   const cm = S.cam(u); look(cm[0], cm[1], cm[2], cm[3] || 0); cam.updateMatrixWorld();
-  const INS = { s001: 260, s003: 40, s004: 40, s012: 6, s019: 5, s020: 5, s023a: 5, s023b: 5, s024: 5, s025: 5, s029: 4, s022: 22, s027: 22, s030: 6 }; INS_L.intensity = INS[S.id] || 0; INS_L.distance = S.id === 's001' ? 45 : S.id < 's005' ? 12 : 3; if (S.id === 's001') INS_L.color.set('#9fb4ff'); else INS_L.color.set('#ffc890'); INS_L.position.copy(cm[0]).add(V3(0, 0, S.id < 's005' ? 2.5 : 0.6));
+  const INS = { s001: 260, s003: 40, s004: 40, s012: 6, s019: 5, s020: 5, s023a: 5, s023b: 5, s024: 5, s025: 5, s029: 4, s022: 22, s027: 22, s030: 6, s007: 90 * EASE.io(tr(u, 0.6, 1)) }; INS_L.intensity = INS[S.id] || 0; INS_L.distance = S.id === 's001' ? 45 : S.id < 's005' ? 12 : 3; if (S.id === 's001') INS_L.color.set('#9fb4ff'); else INS_L.color.set('#ffc890'); INS_L.position.copy(cm[0]).add(V3(0, 0, S.id < 's005' ? 2.5 : 0.6));
   if (CRACKG) { CRACKG.visible = S.id === 's003'; if (CRACKG.visible) { const k = clamp((t - 3.25) / 0.45, 0, 1); CRACKG.material.color.set('#ffb050').lerp(new THREE.Color('#140806'), k); } }
   riverLive(t);
   g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.filter = 'none';
