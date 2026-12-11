@@ -86,7 +86,7 @@ const VB = CK.person('vey_human', { id: 'B', s: VB_S, home: [vbHome(), VYAW], ke
 CK.pose(VB, 0);
 { const fm = VB.o.face.material.slice(); VB.FACE_STONE = fm.map((m, i) => i === 0 ? flatM('#2c2c33') : m); VB.FACE_SKIN = fm; }   /* stone phase: brows, lids and mouth as dark grooves, not white bars (critic: read as stickers / second brows) */
 const VHC = VB.o.head.position.clone();                                   // the stone head centre
-const cheek = () => { const J = CK.rigC(VB, 0); return J.hc.clone().add(ap(J.Mh, 0.17 * VB_S, 0.1 * VB_S, -0.07 * VB_S)); };   /* the cheek, not the temple */
+const cheek = () => { const J = CK.rigC(VB, 0); return J.hc.clone().add(ap(J.Mh, 0.17 * VB_S, 0.1 * VB_S, -0.11 * VB_S)); };   /* the cheek, not the temple */
 // Kirito and Lilia on the summit: Kirito faces the stone face, a step from it; Lilia a step behind him
 const KC_AT = VHC.clone().addScaledVector(VL, 0.82).addScaledVector(VF, 0.26); KC_AT.z = Math.max(topAt(KC_AT.x, KC_AT.y), cheek().z - 1.42);
 const LC_AT = KC_AT.clone().addScaledVector(VL, 0.82).addScaledVector(VF, -0.1); LC_AT.z = Math.max(topAt(LC_AT.x, LC_AT.y) + 0.02, KC_AT.z - 0.22);   // on a ledge level with him, so the held hands meet
@@ -274,7 +274,7 @@ function kMaterial(t, J) {
   setMat('skin'); SPREAD.uRadius.value = 0; SPREAD.uSeam.value = 0;
 }
 // Vey's stone face turns back to skin from Kirito's palm (s023d on), then down his neck and arm (s030: his human hand rises)
-function veyStone(t) { VS.uO.value.copy(CHEEK); VS.uR.value = t < 39.32 ? 0.0 : t < 41.42 ? lerp(0.02, 0.27, EASE.io(tr(t, 39.32, 40.9))) : t < 54.0 ? 0.27 + 0.03 * tr(t, 41.4, 54) : lerp(0.3, 1.35, EASE.io(tr(t, 54.0, 56.6)));   // cheek, jaw, lips first; the rest of him only at s030
+function veyStone(t) { VS.uO.value.copy(CHEEK); VS.uR.value = t < 39.32 ? 0.0 : t < 41.42 ? lerp(0.02, 0.27, EASE.io(tr(t, 39.32, 40.9))) : t < 54.0 ? 0.27 + 0.03 * tr(t, 41.4, 54) : lerp(0.3, 1.35, EASE.io(tr(t, 54.0, 55.2)));   // cheek, jaw, lips first; the rest of him only at s030
   VS.uEmb.value = lerp(0.14, 0.03, tr(t, 0, 14)); VS.uWet.value = 1; }
 // ================================================================ timeline: every shot of c12.yml (sub-shots split at the merged notes)
 const MIDC = () => KC_AT.clone().lerp(LC_AT, 0.3).lerp(VHC, 0.2).add(V3(0, 0, 0.9)), MID = KC_AT.clone().lerp(LC_AT, 0.35).lerp(VHC, 0.25), CAMSIDE = VF.clone();
@@ -350,8 +350,8 @@ function poseAll(t) {
   else if (ph === 'C') CK.fit(LIL, 'L', t, pL.clone().add(V3(0, 0, -0.035)).addScaledVector(VF, -CLASP_X), CK.palmAt(LIL, 'L'));   /* palm to palm beside his hand: inside it her black hand vanished */
   else CK.fit(LIL, 'R', t, pL.clone().add(V3(0, 0, 0.045)), CK.palmAt(LIL, 'R'));
   // Vey's stone face; at s030 his own (human) hand rises out of the rock and covers Kirito's
-  if (ph !== 'D') { const w = ss((t - 54.7) / 0.9); if (w > 0) CK.hold(VB, 'L', () => [CHEEK.clone().addScaledVector(CN, 0.075).addScaledVector(VF, 0.03), w]);   /* his palm on the back of Kirito's hand, on the cheek */ CK.pose(VB, t); veyStone(t); VB.o.face.material = VS.uR.value < 0.15 ? VB.FACE_STONE : VB.FACE_SKIN;
-    const armOut = t > 54.4; for (const k of ['uaL', 'faL']) VB.o[k].visible = armOut; CK.handVisible(VB.hands.L, armOut); { const H = VB.hands.L; for (const m of [H.palm, ...H.f.flat(), ...H.th]) if (m) { m.userData.m0 = m.userData.m0 || m.material; m.material = armOut && VEYARM_ON ? VEYARM : m.userData.m0; } }   /* his stone hand reads grey over Kirito's black one */
+  if (ph !== 'D') { const w = ss((t - 54.7) / 0.9); if (w > 0) CK.hold(VB, 'L', () => [CHEEK.clone().addScaledVector(CN, 0.075).addScaledVector(VF, 0.03), w]);   /* his palm on the back of Kirito's hand, on the cheek */ CK.pose(VB, t); veyStone(t); VB.o.face.material = VS.uR.value < 0.25 ? VB.FACE_STONE : VB.FACE_SKIN;
+    const armOut = t > 54.4; for (const k of ['uaL', 'faL']) VB.o[k].visible = armOut; CK.handVisible(VB.hands.L, armOut); { const H = VB.hands.L; for (const m of [H.palm, ...H.f.flat(), ...H.th]) if (m) { m.userData.m0 = m.userData.m0 || m.material; m.material = armOut ? (VEYARM_ON ? VEYARM : VEYSKIN) : m.userData.m0; } }   /* his stone hand reads grey over Kirito's black one */
     for (const k of ['uaR', 'faR', 'tgL', 'tgR', 'shL', 'shR', 'ftL', 'ftR', 'soL', 'soR', 'pelvis']) if (VB.o[k]) VB.o[k].visible = false; CK.handVisible(VB.hands.R, false); }
   else { CK.pose(VH, t); }
   GLOVE.userData.p0 = GLOVE.userData.p0 || V3(); glove(t);
@@ -361,7 +361,7 @@ function poseAll(t) {
 const SUMROCKS = [[0.6, 1.2, -0.55, 0.55], [1.3, 0.5, -0.8, 0.7], [-0.3, 1.5, -0.35, 0.45], [1.6, 1.4, -1.1, 0.8]].map(([l, f, dz, r], i) => { const m = M(CK.lumpGeo(r, r * 0.85, r * 0.7, 901 + i, 0.22, 14, 10), BAS, 0.01);
   const p = LC_AT.clone().addScaledVector(VL, l * 0.6).addScaledVector(VF, f); p.z = LC_AT.z + dz; m.position.copy(p); m.rotation.z = i * 1.3; m.visible = false; return m; });
 let CRACKG = null;
-const VEYARM_ON = false;   /* script: the hand has just turned human (lead call); stone arm kept for reference */
+const VEYARM_ON = false, VEYSKIN = toon('#1a1620', '#060408', { rim: '#c8d0ff', rimAmt: 0.9 });   /* script: the hand has just turned human (lead call); stone arm kept for reference */
 const VEYARM = CK.toonT('#9a968e', '#4a4640', { map: CK.TX.concrete, ts: 3, rim: '#ffffff', rimAmt: 0.8, mid: '#706c66' });
 const INS_L = new THREE.PointLight(hex('#ffc890'), 0, 12, 1.4); scene.add(INS_L);
 // his open right hand lying palm-up in the water: real stone fingers (the cast giant's hand is a fist of lumps)
@@ -398,7 +398,7 @@ const FLAKEM = toon('#9a98a0', '#55535c', { rim: '#ffffff', rimAmt: 0.6 });   /*
 const FLAKES = Array.from({ length: 26 }, (_, i) => { const m = M(CK.lumpGeo(0.03, 0.025, 0.008, 300 + i, 0.3, 8, 6), FLAKEM, 0.002); m.visible = false; return m; });
 function puffs(t) {
   const fo = t >= 40.6 && t < 41.42; FOG.forEach((s, i) => { const k = t - 40.75 - i * 0.05; s.visible = fo && k > 0; if (!s.visible) return; s.position.copy(mouthAt()).addScaledVector(VF, 0.05 + k * 0.25).add(V3((i % 3 - 1) * 0.01, 0, k * 0.05)); s.scale.setScalar(0.04 + k * 0.16); s.material.opacity = 0.45 * (1 - k / 0.8); });
-  const fl = t >= 39.32 && t < 41.42, r = rng(5); FLAKES.forEach((m, i) => { const t0 = 39.4 + r() * 1.6, k = t - t0, a = r() * 6.28, rad = 0.1 + r() * 0.22; m.visible = fl && k > 0.12 && k < 1.2;   /* chips show only once they have slid off the face */ if (!m.visible) return;
+  const fl = t >= 39.32 && t < 41.42, r = rng(5); FLAKES.forEach((m, i) => { const t0 = 39.4 + r() * 1.6, k = t - t0, a = r() * 6.28, rad = 0.1 + r() * 0.22; m.visible = false && fl && k > 0.12 && k < 1.2;   /* chips dropped: they read as stickers on the face (critic) */   /* chips show only once they have slid off the face */ if (!m.visible) return;
     m.position.copy(CHEEK).addScaledVector(VL, Math.cos(a) * rad * 0.6).add(V3(0, 0, Math.sin(a) * rad * 0.5 - 4.9 * k * k * 0.7)).addScaledVector(VF, 0.05 + k * 0.4); m.rotation.set(k * 4, k * 3, i); });
 }
 // ================================================================ the count rings (FX.touchCount): Lilia's yellow round the joined left hands, Kirito's purple round his palm on the stone
@@ -447,7 +447,7 @@ function renderFrame(t) {
   for (const c of FOLK) { c._c.clear(); CK.pose(c, t); }
   poseAll(t);
   const ph = PHASE(t); setVis(VB, ph !== 'D'); if (ph !== 'D') poseAll.vb = 1; setVis(VH, ph === 'D'); HOLLOW.visible = ph === 'D';
-  if (ph !== 'D') { CK.pose(VB, t); for (const k of ['uaR', 'faR', 'tgL', 'tgR', 'ftL', 'ftR', 'soL', 'soR', 'pelvis']) if (VB.o[k]) VB.o[k].visible = false; CK.handVisible(VB.hands.R, false); const armOut = t > 54.4; for (const k of ['uaL', 'faL']) { VB.o[k].visible = armOut; { const o = VB.o[k]; o.userData.s0 = o.userData.s0 || o.scale.clone(); o.userData.m0 = o.userData.m0 || o.material; o.scale.copy(o.userData.s0); o.material = o.userData.m0; if (armOut && VEYARM_ON) { o.scale.x *= 1.45; o.scale.y *= 1.45; } if (armOut) { o.material = VEYARM_ON ? VEYARM : o.userData.m0; } } } CK.handVisible(VB.hands.L, armOut); { const H = VB.hands.L; for (const m of [H.palm, ...H.f.flat(), ...H.th]) if (m) { m.userData.m0 = m.userData.m0 || m.material; m.material = armOut && VEYARM_ON ? VEYARM : m.userData.m0; } }   /* his stone hand reads grey over Kirito's black one */ for (const sk of VB.skirts) sk.mesh.visible = false; }   /* lead: his stone arm thicker and lighter (it read as a pipe) */
+  if (ph !== 'D') { CK.pose(VB, t); for (const k of ['uaR', 'faR', 'tgL', 'tgR', 'ftL', 'ftR', 'soL', 'soR', 'pelvis']) if (VB.o[k]) VB.o[k].visible = false; CK.handVisible(VB.hands.R, false); const armOut = t > 54.4; for (const k of ['uaL', 'faL']) { VB.o[k].visible = armOut; { const o = VB.o[k]; o.userData.s0 = o.userData.s0 || o.scale.clone(); o.userData.m0 = o.userData.m0 || o.material; o.scale.copy(o.userData.s0); o.material = o.userData.m0; if (armOut && VEYARM_ON) { o.scale.x *= 1.45; o.scale.y *= 1.45; } if (armOut) { o.material = VEYARM_ON ? VEYARM : VEYSKIN; } } } CK.handVisible(VB.hands.L, armOut); { const H = VB.hands.L; for (const m of [H.palm, ...H.f.flat(), ...H.th]) if (m) { m.userData.m0 = m.userData.m0 || m.material; m.material = armOut ? (VEYARM_ON ? VEYARM : VEYSKIN) : m.userData.m0; } }   /* his stone hand reads grey over Kirito's black one */ for (const sk of VB.skirts) sk.mesh.visible = false; }   /* lead: his stone arm thicker and lighter (it read as a pipe) */
   giantLive(t, S); moss(t); puffs(t);
   const cm = S.cam(u); look(cm[0], cm[1], cm[2], cm[3] || 0); cam.updateMatrixWorld();
   const INS = { s001: 260, s003: 40, s004: 40, s012: 6, s019: 5, s020: 5, s023a: 5, s023b: 5, s024: 5, s025: 5, s029: 4, s022: 22, s027: 22, s030: 28, s007: 90 * EASE.io(tr(u, 0.6, 1)) }; INS_L.intensity = INS[S.id] || 0; INS_L.distance = S.id === 's001' ? 45 : S.id < 's005' ? 12 : 3; if (S.id === 's001') INS_L.color.set('#9fb4ff'); else INS_L.color.set('#ffc890'); INS_L.position.copy(cm[0]).add(V3(0, 0, S.id < 's005' ? 2.5 : 0.6));
