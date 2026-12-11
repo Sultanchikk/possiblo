@@ -484,7 +484,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
       attach(ch, 'chest', k.E3(0.012, 0.07, 0.05, AP, 0.004), [0.143, 0.05, 0.3]);   // pocket
       attach(ch, 'chest', k.C(0.09, 0.006, 0.006, mt('pencil', () => toon('#e8b020', '#8a5a08', { rim: '#fff' })), 0.002), [0.15, 0.075, 0.3]);
       for (const sd of [-1, 1]) { attach(ch, 'neck', M(G(tubeGeo([V3(0.11, sd * 0.13, -0.2), V3(0.06, sd * 0.1, -0.02), V3(-0.02, sd * 0.06, 0.03), V3(-0.08, 0, 0.0)], 0.012, 6)), AP, 0.003));
-        attach(ch, 'chest', k.E3(0.008, 0.008, 0.008, mt('rivet', () => toon('#d8c8a0', '#6a5a3a', { rim: '#ffffff', rimAmt: 1 })), 0.002), [0.145, sd * 0.13, 0.48]);
+        attach(ch, 'neck', k.E3(0.008, 0.008, 0.008, mt('rivet', () => toon('#d8c8a0', '#6a5a3a', { rim: '#ffffff', rimAmt: 1 })), 0.002), [0.122, sd * 0.13, -0.2]);   // on the strap end (it rides with the neck strap, not the chest)
         attach(ch, 'pelvis', M(G(tubeGeo([V3(0.11, sd * 0.15, 0.1), V3(0.02, sd * 0.19, 0.1), V3(-0.1, sd * 0.13, 0.1), V3(-0.13, sd * 0.02, 0.06)], 0.01, 6)), AP, 0.003)); }
       // rope forearms: tendons/veins on the bare forearms
       for (const sn of ['L', 'R']) { const vein = M(new THREE.BufferGeometry(), mt('vein', () => toon('#2c2238', '#120c18', { rim: '#d8c8ff', rimAmt: 1 })), 0.004); ch.all.push(vein);
