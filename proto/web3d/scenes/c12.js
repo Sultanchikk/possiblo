@@ -56,7 +56,7 @@ function stoneSkin(m0) {
       vec3 own = lf > uStep ? uBase : ((uHasMid > 0.5 && lf > uStep * 0.4) ? uMid : uShade);
       own = mix(own, uRim, step(0.62, fr) * step(uStep * 0.8, lf) * uRimAmt);
       vec3 vo = vor(vWP * 11.0); float edge = 1.0 - smoothstep(0.0, 0.035, vo.y - vo.x); float gr = vn(vWP * 70.0);
-      vec3 st = lf > uStep ? vec3(0.15, 0.15, 0.18) : (lf > uStep * 0.4 ? vec3(0.08, 0.08, 0.1) : vec3(0.03, 0.03, 0.04));
+      vec3 st = lf > uStep ? vec3(0.15, 0.15, 0.18) : (lf > uStep * 0.4 ? vec3(0.12, 0.12, 0.14) : vec3(0.09, 0.09, 0.11));   /* close tone steps: a dark shade band across the lower face read as a huge mouth */
       st *= 0.95 + 0.1 * gr;   /* one flat matte stone tone (lead) */ st = mix(st, vec3(0.03, 0.03, 0.04), edge * 0.35);   /* dark cracks between the plates, not pale glassy lines */
       st = mix(st, vec3(0.62, 0.68, 0.85), step(0.6, fr) * step(uStep * 0.8, lf) * 0.16);   /* matte basalt rim (a bright rim read as a glass helmet) */
       vec3 rv = reflect(-vv, nn); st += vec3(0.6, 0.66, 0.85) * step(0.95, dot(rv, normalize(vec3(-0.3, 0.5, 0.8)))) * 0.0 * uWet * step(0.5, vo.z);
@@ -65,7 +65,7 @@ function stoneSkin(m0) {
       float k = 1.0 - smoothstep(uR - 0.012, uR + 0.012, d);
       vec3 cc = mix(st, own, k);
       float seam = (1.0 - smoothstep(0.0, 0.018, abs(d - uR))) * step(0.01, uR);
-      cc = mix(cc, vec3(1.0, 0.86, 0.62), seam * 0.3);
+      cc = mix(cc, vec3(1.0, 0.86, 0.62), seam * 0.08);   /* a faint seam: a bright one read as a crack or a hair across the face */
       outgoingLight = cc;
       #include <opaque_fragment>`);
   };
@@ -249,10 +249,10 @@ VH.face = withLips([[[0, 'normal, sad, tears'], [59.3, 'normal, sad, tears', 0.2
 // ================================================================ faces
 VB.face = withLips([[[0, 'normal, sad, frown'], [7.1, 'normal, sad, frown'], [7.5, 'closed, sad, frown', 0.9], [14.3, 'normal, frown, frown', 0.25], [15.6, 'normal, sad, frown', 0.3],
   [20.6, 'normal, sad, tears', 0.2], [22.0, 'normal, sad, frown', 0.3], [26.15, 'wide, raised, o', 0.08], [27.4, 'normal, raised, frown', 0.25], [28.7, 'closed, sad, frown', 0.35],
-  [39.3, 'closed, level, frown', 0.4], [40.55, 'closed, level, o', 0.25], [41.3, 'closed, level, frown', 0.3], [54.0, 'normal, sad, tears', 0.4]],
+  [39.3, 'closed, level, frown', 0.4], [40.55, 'closed, level, dash', 0.25], [41.3, 'closed, level, frown', 0.3], [54.0, 'normal, sad, tears', 0.4]],
   [1.2, 4.6, 6.2, 10.0, 12.5, 16.9, 19.0, 21.4, 23.5, 25.5, 27.9, 28.2, 28.45], [[0, 0, 0.3], [9.0, 0.3, -0.3], [14.35, -0.7, -0.2], [17.0, -0.6, -0.4], [21.0, 0, -0.1], [26.2, -0.2, 0.1], [54.4, 0.0, 0.0]]], 'vey');
 LIL.face = withLips([[[0, 'normal, sad, dash'], [15.8, 'normal, frown, grim', 0.12], [16.2, 'normal, level, dash', 0.2], [17.3, 'normal, sad, dash', 0.3], [24.0, 'normal, frown, grim', 0.2],
-  [28.6, 'normal, sad, dash', 0.3], [34.45, 'normal, level, dash', 0.15], [35.6, 'normal, frown, grim', 0.3], [48.8, 'normal, level, dash', 0.2], [50.45, 'normal, raised, smile', 0.25], [57.3, 'normal, sad, smile', 0.3]],
+  [28.6, 'normal, sad, dash', 0.3], [34.45, 'normal, level, dash', 0.15], [35.6, 'normal, level, grim', 0.3], [48.8, 'normal, level, dash', 0.2], [50.45, 'normal, raised, smile', 0.25], [57.3, 'normal, sad, smile', 0.3]],
   [2.4, 6.1, 9.8, 13.0, 17.6, 21.5, 27.2, 31.0, 38.3, 44.0, 52.1, 55.8, 59.0], [[0, -0.4, -0.2], [15.8, 0.3, -0.6], [16.4, 0.4, -0.5], [17.4, -0.5, -0.2], [24.1, 0.2, 0.3], [34.5, 0.5, -0.1], [36.2, 0.4, 0.0], [48.9, 0.5, -0.1], [57.4, 0.6, 0.2]]], 'lilia');
 K_FACE = [[[0, 'sadK'], [15.98, 'shock', 0.1], [16.4, 'sadK', 0.3], [17.7, 'calm', 0.2], [18.25, 'irrit', 0.25], [19.1, 'sadK', 0.2], [24.0, 'gritK', 0.2], [25.95, 'calm', 0.3],
   [28.62, 'sadK', 0.25], [30.1, 'gritK', 0.25], [38.12, 'closedK', 0.15], [39.35, 'holdK', 0.15], [50.3, 'calm', 0.3], [51.4, 'sadK', 0.5], [60.9, 'soft', 0.2]],
