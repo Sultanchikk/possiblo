@@ -202,7 +202,7 @@ const LC0 = P0({ lean: 0.14, hp: 0.12, LHc: CURL.hold, LH: [0.42, 0.15, 1.02], p
 const LKEYS_C = [[24.08, PK(LC0, { hx: -0.9, hz: 0.42, lean: 0.75, hp: -0.3, LFz: -0.42, RFz: -0.3, LF: [-0.8, 0.11], RF: [-0.55, -0.11], RH: [0.4, -0.2, 0.75], RHc: CURL.grip })],
   [24.7, PK(LC0, { hx: -0.6, hz: 0.5, lean: 0.6, hp: -0.25, LFz: -0.38, RFz: -0.2, LF: [-0.8, 0.11], RF: [-0.3, -0.11], RH: [0.4, -0.2, 0.9], RHc: CURL.grip }), 'io'],
   [25.25, PK(LC0, { hx: -0.25, hz: 0.7, lean: 0.35, hp: -0.1, LFz: 0, RFz: -0.25, LF: [0.0, 0.11], RF: [-0.3, -0.11], RH: [0.25, -0.2, 0.85], RHc: CURL.grip }), 'io'],
-  [25.6, PK(LC0, {}), 'io']].concat(CK.countKeys(LC0, 'R', [34.62, 48.98, 50.2], { down: 51.6 }).filter(k => k[0] > 25.6).map(k => [k[0], k[1].RHr === 1.5 ? PK(k[1], { RH: [0.2, -0.36, 1.52], RHr: 2.8, poleR: [-0.2, -1, -0.7] }) : k[1], k[2]]));
+  [25.6, PK(LC0, {}), 'io']].concat(CK.countKeys(LC0, 'R', [34.62, 48.98, 50.2], { down: 51.6 }).filter(k => k[0] > 25.6).map(k => [k[0], k[1].RHr === 1.5 ? PK(k[1], { RH: [0.42, -0.4, 1.4], RHr: 2.8, poleR: [-0.2, -1, -0.5] }) : k[1], k[2]]));
 // ---- Vey, human again (s031-s033): thin, shaking, the long dark coat over bare skin, the concrete patch on his collarbone
 const COAT = CK.toonT('#3a3640', '#141218', { map: CK.TX.leather, ts: 3, rim: '#c8d0ff', rimAmt: 0.85, mid: '#26232c' }); COAT.side = THREE.DoubleSide;
 const VH = CK.person('vey_human', { id: 'H' });
@@ -257,7 +257,7 @@ K_FACE = [[[0, 'sadK'], [15.98, 'shock', 0.1], [16.4, 'sadK', 0.3], [17.7, 'calm
   [1.5, 5.6, 9.4, 13.2, 17.0, 20.3, 23.1, 27.1, 33.5, 44.9, 53.2, 56.3, 58.7, 60.4], [[0, -0.3, 0.1], [15.96, 0.6, -0.3], [17.3, -0.3, 0.1], [17.9, 0.2, -0.7], [19.4, 0.2, -0.8], [24.1, 0.1, 0.5], [26.0, 0, 0], [57.4, -0.5, -0.1], [60.95, 0.1, 0]]];
 for (const L of LIPS) if (L.who === 'kirito') L.env.forEach((e, i) => K_FACE[0].push([L.t0 + i / 30, e > 0.28 ? 'softO' : 'soft', 0.03])); K_FACE[0].sort((a, b) => a[0] - b[0]);
 // ================================================================ Kirito's material: meteorite iron -> skin (Lilia, s010) -> the stone fight on the right hand (s020-s027) -> skin
-const T_LGRAB = 16.2, T_REV = T_LGRAB + 0.42, T_CONTACT = 28.6, COUNT = [34.62, 48.98, 50.2];
+const T_LGRAB = 16.2, T_REV = T_LGRAB + 0.42, T_CONTACT = 28.6, COUNT = [34.62, 48.98, 50.2];   /* ticks on Lilia's spoken "Two" and "Three" (s027 carries the rings) */
 // how far the grey has climbed from his right palm (m): creeps, climbs, is pushed back each time Lilia's count goes on
 const GREY_KEYS = [[29.9, 0], [32.4, 0.07], [34.4, 0.12], [34.7, 0.05], [36.0, 0.18], [37.1, 0.42], [37.5, 0.16], [38.1, 0.12], [41.4, 0.16], [42.6, 0.24], [43.5, 0.3], [45.3, 0.08], [46.4, 0.38], [47.2, 0.1], [48.2, 0.42], [48.95, 0.12], [50.2, 0.05], [50.6, 0]];
 function greyAt(t) { if (t < GREY_KEYS[0][0] || t > 50.6) return 0; let i = 0; while (i + 1 < GREY_KEYS.length && GREY_KEYS[i + 1][0] <= t) i++; const [a, x] = GREY_KEYS[i], [b, y] = GREY_KEYS[Math.min(i + 1, GREY_KEYS.length - 1)];
@@ -289,7 +289,7 @@ const SHOTS = [
   { id: 's009', a: 14.39, b: 15.89, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 1.25).addScaledVector(VL, -0.35).add(V3(0, 0, -0.05)), VHC.clone().add(V3(0, 0, -0.03)), 40] },
   { id: 's010', a: 15.89, b: 17.29, v: 'cooling', dof: 1, cam: u => [MEET_A.clone().add(V3(-1.75, 0.45, 0.42)), MEET_A.clone().add(V3(0.35, 0.05, 0.22)), 30] },
   { id: 's011', a: 17.29, b: 18.2, v: 'cooling', cam: u => { const f = V3(Math.cos(YAW_A), Math.sin(YAW_A), 0), r = V3(f.y, -f.x, 0); return [KA.clone().add(V3(-0.25, -1.7, 1.55)), KA.clone().add(V3(0, 0.1, 1.05)), 30]; } },
-  { id: 's012', a: 18.2, b: 19.18, v: 'cooling', dof: 1, cam: u => { const J = rig('K', 18.7), f = V3(Math.cos(YAW_A), Math.sin(YAW_A), 0), r = V3(f.y, -f.x, 0); const m = J.wrR.clone().lerp(J.elR, 0.3); return [m.clone().addScaledVector(r, 0.25).addScaledVector(f, 0.55).add(V3(0, 0, -0.08)), m.clone().addScaledVector(f, 0.05), 32 + 8 * EASE.io(u)]; } },
+  { id: 's012', a: 18.2, b: 19.18, v: 'cooling', dof: 1, cam: u => { const J = rig('K', 18.7), f = V3(Math.cos(YAW_A), Math.sin(YAW_A), 0), r = V3(f.y, -f.x, 0); const m = KC.o.glR.position.clone(); return [m.clone().addScaledVector(r, 0.32).addScaledVector(f, 0.42).add(V3(0, 0, 0.02)), m.clone().add(V3(0, 0, -0.04)), 32 + 6 * EASE.io(u)]; } },   /* on the grip itself: the elbow mix pushed into his belly */
   { id: 's013', a: 19.18, b: 20.58, v: 'cooling', cam: u => { const p = HAM.position.clone(), p0 = HAM.userData.p0 || p; const q = V3(p.x, p.y, Math.max(p.z, -0.1)); return [q.clone().add(V3(-0.7, -0.35, 1.3)), q.clone(), 34]; } },
   { id: 's014', a: 20.58, b: 22.08, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 0.95).add(V3(0, 0, -0.04)), VHC.clone().add(V3(0, 0, 0.0)), 42] },
   { id: 's015', a: 22.08, b: 24.08, v: 'cooling', mem: 'hands' },
@@ -307,11 +307,14 @@ const SHOTS = [
   { id: 's023e', a: 40.52, b: 41.42, v: 'cooling', dof: 1, cam: u => { const m = mouthAt(); return [m.clone().addScaledVector(VF, 0.75).addScaledVector(VL, -0.18).add(V3(0, 0, 0.02)), m.clone().add(V3(0, 0, -0.01)), 34]; } },
   { id: 's024', a: 41.42, b: 43.4, v: 'cooling', dof: 1, ring: ['P'], cam: u => [CHEEK.clone().addScaledVector(VF, 0.55).addScaledVector(VL, -0.45).add(V3(0, 0, 0.02)), CHEEK.clone().addScaledVector(VL, 0.08), 30] },
   { id: 's025', a: 43.4, b: 45.64, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const p = JOIN(44.5); return JOINCAM(p, 0.45, 38); } },
-  { id: 's026', a: 45.64, b: 48.9, v: 'cooling', ring: ['Y', 'P'], cam: u => [MIDC().addScaledVector(VF, 2.3 - 0.3 * EASE.io(u)).add(V3(0, 0, 0.45)), MIDC().add(V3(0, 0, -0.15)), 30] },   // medium on the chain: grey climbs his right arm, her grip pushes it back
-  { id: 's027', a: 48.9, b: 51.13, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const h = LC_AT.clone().add(V3(0, 0, 1.38)); return [h.clone().addScaledVector(VF, 0.7).addScaledVector(VL, -0.85).add(V3(0, 0, -0.02)), h.clone().add(V3(0, 0, -0.1)), 36]; } },
-  { id: 's028', a: 51.13, b: 53.0, v: 'dawn', cam: u => [MIDC().addScaledVector(VF, 0.7).add(V3(0, 0, 5.5 + 1.0 * EASE.io(u))), MIDC().add(V3(0, 0, -0.5)), 34] },
+  { id: 's026', a: 45.64, b: 48.9, v: 'cooling', ring: ['Y', 'P'], cam: u => [MIDC().addScaledVector(VF, 2.3 - 0.3 * EASE.io(u)).addScaledVector(VL, -1.3).add(V3(0, 0, 0.45)), MIDC().add(V3(0, 0, -0.15)), 30]   /* from the side of his reaching right arm: all three links in the clear */ },   // medium on the chain: grey climbs his right arm, her grip pushes it back
+  { id: 's027', a: 48.9, b: 51.13, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const h = LC_AT.clone().add(V3(0, 0, 1.38)), m = h.clone().lerp(JOIN(), 0.5); return [m.clone().addScaledVector(VF, 1.15).addScaledVector(VL, -1.2).add(V3(0, 0, 0.05)), m, 32]; } },   /* her face AND the clasp, so the ring ticks 2 and 3 on screen with her words */
+  { id: 's028', a: 51.13, b: 53.0, v: 'dawn', cam: u => [MIDC().addScaledVector(VF, 1.9).addScaledVector(VL, -0.5).add(V3(0, 0, 4.6 + 0.8 * EASE.io(u))), MIDC().add(V3(0, 0, -0.5)), 34] },   /* tilted toward Vey's face: his head no longer covers the palm on the cheek */
   { id: 's029', a: 53.0, b: 54.0, v: 'dawn', ring: ['Y', 'P'], cam: u => [MIDC().addScaledVector(VF, 0.6).add(V3(0, 0, 2.4)), MIDC().add(V3(0, 0, -0.3)), 32] },
-  { id: 's030', a: 54.0, b: 57.34, v: 'dawn', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 1.9 - 0.25 * EASE.io(u)).addScaledVector(VL, 0.1).add(V3(0, 0, -0.05)), VHC.clone().addScaledVector(VL, 0.22).add(V3(0, 0, -0.18)), 30] },
+  { id: 's030', a: 54.0, b: 57.34, v: 'dawn', dof: 1, cam: u => { const t = 54.0 + 3.34 * u;
+    /* lead: a hands-only insert (his palm on the cheek, Vey's hand closing over it) from below and to the side, then the two-shot */
+    if (t < 56.6) { const hp = KC.o.glR.position.clone(), k = EASE.io(clamp((t - 54.0) / 2.6, 0, 1)); for (const m of HOOD) m.visible = false; return [hp.clone().addScaledVector(VF, 0.52 - 0.06 * k).addScaledVector(VL, -0.04).add(V3(0, 0, -0.12)), hp.clone().add(V3(0, 0, -0.04)), 40]; }
+    for (const m of HOOD) m.visible = true; return [VHC.clone().addScaledVector(VF, 1.9 - 0.25 * EASE.io(u)).addScaledVector(VL, 0.1).add(V3(0, 0, -0.05)), VHC.clone().addScaledVector(VL, 0.22).add(V3(0, 0, -0.18)), 30]; } },
   { id: 's031', a: 57.34, b: 59.44, v: 'dawn', cam: u => [DK.clone().addScaledVector(DFWD, 3.0).addScaledVector(DLFT, 3.0).add(V3(0, 0, 0.55 - 0.05 * u)), DK.clone().addScaledVector(DLFT, -0.35).add(V3(0, 0, 0.75)), 26] },
   { id: 's032', a: 59.44, b: 60.94, v: 'dawn', dof: 1, cam: u => { const h = CK.rigC(VH, 59.6).hc; return [h.clone().addScaledVector(DFWD, 1.05).addScaledVector(DLFT, 0.3).add(V3(0, 0, -0.05)), h.clone().add(V3(0, 0, -0.06)), 38]; } },
   { id: 's033', a: 60.94, b: 62.44, v: 'dawn', dof: 1, cam: u => { HOME.K = [DK, YAW_D]; KEYS.K = KEYS_D; cache.clear(); const h = rig('K', 61.2).hc; return [h.clone().addScaledVector(DFWD, 1.0).addScaledVector(DLFT, -0.35).add(V3(0, 0, -0.04)), h.clone().add(V3(0, 0, -0.06)), 38]; } },
@@ -342,13 +345,14 @@ function poseAll(t) {
   else if (ph === 'C') CK.fit(LIL, 'L', t, pL.clone().add(V3(0, 0, -0.035)).addScaledVector(VF, -CLASP_X), CK.palmAt(LIL, 'L'));   /* palm to palm beside his hand: inside it her black hand vanished */
   else CK.fit(LIL, 'R', t, pL.clone().add(V3(0, 0, 0.045)), CK.palmAt(LIL, 'R'));
   // Vey's stone face; at s030 his own (human) hand rises out of the rock and covers Kirito's
-  if (ph !== 'D') { const w = ss((t - 54.6) / 1.3); if (w > 0) CK.hold(VB, 'L', () => [KC.o.glR.position.clone().addScaledVector(CN, 0.05).add(V3(0, 0, 0.02)), w]); CK.pose(VB, t); veyStone(t);
+  if (ph !== 'D') { const w = ss((t - 54.7) / 0.9); if (w > 0) CK.hold(VB, 'L', () => [KC.o.glR.position.clone().addScaledVector(CN, 0.05).add(V3(0, 0, 0.02)), w]); CK.pose(VB, t); veyStone(t);
     const armOut = t > 54.4; for (const k of ['uaL', 'faL']) VB.o[k].visible = armOut; CK.handVisible(VB.hands.L, armOut);
     for (const k of ['uaR', 'faR', 'tgL', 'tgR', 'shL', 'shR', 'ftL', 'ftR', 'soL', 'soR', 'pelvis']) if (VB.o[k]) VB.o[k].visible = false; CK.handVisible(VB.hands.R, false); }
   else { CK.pose(VH, t); }
   GLOVE.userData.p0 = GLOVE.userData.p0 || V3(); glove(t);
 }
 // giant details: ember seams, a crack going dark (s003), a finger that tries to move (s004)
+let CRACKG = null;
 const INS_L = new THREE.PointLight(hex('#ffc890'), 0, 12, 1.4); scene.add(INS_L);
 // his open right hand lying palm-up in the water: real stone fingers (the cast giant's hand is a fist of lumps)
 const SHAND = (() => { const fwd = V3(Math.cos(GYAW), Math.sin(GYAW), 0), side = V3(-fwd.y, fwd.x, 0), P = GJ.wrR.clone().addScaledVector(fwd, 1.8).setZ(-0.35), M2 = GI.mats.CR, out = { fingers: [] };
@@ -419,7 +423,8 @@ function renderFrame(t) {
   if (ph !== 'D') { CK.pose(VB, t); for (const k of ['uaR', 'faR', 'tgL', 'tgR', 'ftL', 'ftR', 'soL', 'soR', 'pelvis']) if (VB.o[k]) VB.o[k].visible = false; CK.handVisible(VB.hands.R, false); const armOut = t > 54.4; for (const k of ['uaL', 'faL']) VB.o[k].visible = armOut; CK.handVisible(VB.hands.L, armOut); for (const sk of VB.skirts) sk.mesh.visible = false; }
   giantLive(t, S); moss(t); puffs(t);
   const cm = S.cam(u); look(cm[0], cm[1], cm[2], cm[3] || 0); cam.updateMatrixWorld();
-  const INS = { s001: 260, s003: 40, s004: 40, s012: 6, s019: 5, s020: 5, s023a: 5, s023b: 5, s024: 5, s025: 5, s029: 4, s022: 22, s027: 22 }; INS_L.intensity = INS[S.id] || 0; INS_L.distance = S.id === 's001' ? 45 : S.id < 's005' ? 12 : 3; if (S.id === 's001') INS_L.color.set('#9fb4ff'); else INS_L.color.set('#ffc890'); INS_L.position.copy(cm[0]).add(V3(0, 0, S.id < 's005' ? 2.5 : 0.6));
+  const INS = { s001: 260, s003: 40, s004: 40, s012: 6, s019: 5, s020: 5, s023a: 5, s023b: 5, s024: 5, s025: 5, s029: 4, s022: 22, s027: 22, s030: 6 }; INS_L.intensity = INS[S.id] || 0; INS_L.distance = S.id === 's001' ? 45 : S.id < 's005' ? 12 : 3; if (S.id === 's001') INS_L.color.set('#9fb4ff'); else INS_L.color.set('#ffc890'); INS_L.position.copy(cm[0]).add(V3(0, 0, S.id < 's005' ? 2.5 : 0.6));
+  if (CRACKG) { CRACKG.visible = S.id === 's003'; if (CRACKG.visible) { const k = clamp((t - 3.25) / 0.45, 0, 1); CRACKG.material.color.set('#ffb050').lerp(new THREE.Color('#140806'), k); } }
   riverLive(t);
   g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.filter = 'none';
   if (S.dof) FX.split(FG(), () => FX.bokehBG(t, { blur: 10, dark: 0.85, thr: 170 }));
@@ -463,6 +468,12 @@ mouthAt = () => { const J = CK.rigC(VB, 41); return J.hc.clone().add(ap(J.Mh, 0.
 JOIN = () => KC.o.glL.position.clone();
 { const rc = new THREE.Raycaster(), pad = GI.lumps.find(L => L.bn === 'padR').m.position, dir = V3(0.85, -0.3, 0.42).normalize(), from = pad.clone().addScaledVector(dir, 12);
   rc.set(from, dir.clone().negate()); const hit = rc.intersectObjects(GI.lumps.map(L => L.m), false)[0]; const Hp = hit ? hit.point : pad; CRACK_CAM = [SUM.clone().addScaledVector(VF, 2.4).addScaledVector(VL, -1.2).add(V3(0, 0, 0.3)), SUM.clone().addScaledVector(VF, 0.9).addScaledVector(VL, -0.8).add(V3(0, 0, -0.9))];
+  /* s003: an explicit glowing seam on the crust (the shader seam read as faint lines on a grey polygon); it fades to black across the shot */
+  { const rc2 = new THREE.Raycaster(), d0 = CRACK_CAM[1].clone().sub(CRACK_CAM[0]).normalize(); rc2.set(CRACK_CAM[0], d0); const h2 = rc2.intersectObjects(GI.lumps.map(L => L.m), false)[0];
+    if (h2) { const n = h2.face.normal.clone().transformDirection(h2.object.matrixWorld).normalize(), t1 = n.clone().cross(V3(0, 0, 1)).normalize(), t2 = n.clone().cross(t1).normalize(), r = rng(303), pts = [];
+      for (let i = 0; i <= 16; i++) { const u2 = i / 16 - 0.5; pts.push(h2.point.clone().addScaledVector(t1, u2 * 1.5).addScaledVector(t2, Math.sin(u2 * 9) * 0.12 + (r() - 0.5) * 0.1).addScaledVector(n, 0.03)); }
+      const [vs, fs] = tubeGeo(pts, 0.035, 6); CRACKG = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: hex('#ffb050') })); setGeo(CRACKG, vs, fs); CRACKG.visible = false; scene.add(CRACKG);
+      CRACK_CAM = [h2.point.clone().addScaledVector(n, 1.7).add(V3(0, 0, 0.35)), h2.point.clone()]; } }
   const wr = GJ.wrR, fwd = V3(Math.cos(GYAW), Math.sin(GYAW), 0); HAND_CAM = [wr.clone().add(V3(-2.0, -6.4, 4.6)), wr.clone().addScaledVector(fwd, 3.0).add(V3(0, 0, 0.1))]; }
 { const o = KC.o; console.log('bareL', o.bareL, 'glL mat', o.glL.material === o.glL.userData.mats.bare, o.glL.userData.mats.bare === o.head.material, 'scale', o.glL.scale.x, 'children', o.glL.children.length); }
 { MAIN = scene.children.filter(o => o !== SQUARE_SET.root); const before = new Set(scene.children); squareBuild(); SQ = [...new Set([SQUARE_SET.root, ...scene.children.filter(o => !before.has(o))])]; for (const o of SQ) o.visible = false;

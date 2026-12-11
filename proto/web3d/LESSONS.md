@@ -195,3 +195,9 @@ Every session adds what it learned here, so the next session starts smarter. New
 - ch-e: a crack drawn on the far side of a limb never reads → place surface marks on the side facing the shot camera (res.cam[0] in post3d).
 - ch-e: a heat shell over a white glove blew out to a white blob; the glove cuff end-on read as a disc → under a glow shell darken the base (ember) and give every visible part of the hand, cuff included, the shell.
 - ch-e: hiding a joint-cover part (glove cuff) opened a gap between hand and wrist → recolour it, never hide it.
+- ch-e (round 6): a strong rim/point light next to a close-up of two hands blows the farther hand to white and the critic reads the hands as swapped → keep point lights off hand inserts; choose a camera where each arm visibly runs into its own hand.
+- ch-e: "flooded" checks must exclude the return to skin, or marks that should survive the revert (glass fingers) vanish at the very moment they must show.
+- ch-e: fit a fingertip touch along the finger's own line to the target surface (nearest-point fitting slides the tip along the face and past the edge); take the tip from the bone's far end, not a guessed offset.
+- ch-e: the camera auto-clear snaps onto any giant lump near the TARGET → pass noClear on shots whose path is already outside the giant.
+- ch-e: FX.thermal flattens ink hulls to cold; a hull with its inflation shader replaced by a flat material z-fights the body and wins → hide the character's hulls (and those of add-on meshes like the toffee arm) during the heat pass.
+- ch-e: FX.split keeps the full scene's depth: a mesh that swallows the lens (a descending sole) masks the character and the frame goes black → hide that mesh for those frames and paint its glow in 2D.
