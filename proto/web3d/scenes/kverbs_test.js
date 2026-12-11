@@ -9,7 +9,7 @@ const LIST = [['stand', { dur: 0.6 }], ['pull_glove_off', {}], ['touch', { hold:
   ['pull_glove_on', {}], ['walk', { steps: 4 }], ['pick_up', {}], ['drop', {}], ['look_up', { dur: 0.8 }], ['write_notebook', { dur: 1.5 }], ['write_chalk', { strokes: 4 }], ['open_door', {}],
   ['slam_door', {}], ['step_aside', { dir: 1 }], ['let_go', {}], ['hold_to_chest', { dur: 0.8 }], ['heat_in_forge', { dur: 0.8 }], ['grind_knife', { dur: 1.6 }], ['punch_ground', {}],
   ['swing_fist', {}], ['charge', { steps: 5, dist: 3 }], ['shoulder_ram', {}], ['roll_clear', { dir: 1 }], ['kick_bin', {}], ['unroll_cloth', {}], ['sprinkle_water', {}],
-  ['float', { h: 0.5, dur: 1.6 }], ['stand', { dur: 0.4 }], ['sink_into_floor', { depth: 0.5, dur: 1.2 }]];
+  ['float', { h: 0.7, dur: 1.6 }], ['stand', { dur: 0.4 }], ['sink_into_floor', { depth: 0.5, dur: 1.2 }]];
 // the run: each verb starts where the last ended; positions drift, so the camera follows the hips
 const MARKS = []; let tt = 0.2;
 const A = KV.seq(0.2, KV.STAND, LIST.map(([n, o]) => { const f = (t0, oo) => { MARKS.push([t0, n]); return KV[n](t0, oo); }; return [f, o]; }));
@@ -30,7 +30,7 @@ function renderFrame(t) {
   cache.clear(); const st = KV.apply(A, CH, t, HOME.K);
   poseChar(CH, t); KV.after(A, CH, t);
   GLOVE.visible = !!st.carried; if (st.carried) { const J = rig('K', t), w = J['wr' + st.carried]; GLOVE.position.copy(w).add(ap(J.Y, 0.06, 0, -0.04)); GLOVE.quaternion.setFromAxisAngle(V3(0, 0, 1), HOME.K[1]); }
-  const J = rig('K', t), c = J.hip.clone();
+  const J = rig('K', t), c = J.hip.clone(); c.z = 0.82;   // the camera does not ride the hips up and down (float, sink read)
   let name = ''; for (const [m, n] of MARKS) if (t >= m) name = n;
   if (name === 'touch' || name === 'transform') { const w = J.wrR; look(w.clone().add(ap(J.Y, 0.25, -0.9, 0.1)), w.clone().add(ap(J.Y, 0.1, 0, 0)), 40); }   // insert on the fingertip
   else look(c.clone().add(ap(J.Y, 2.5, -3.0, 0.55)), c.clone().add(V3(0, 0, 0.12)), 28);   // three-quarter from his right front, so forward reaches read
