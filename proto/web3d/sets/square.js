@@ -171,9 +171,15 @@ const SQUARE_SET = await (async () => {
     for (const a of JETS) for (let k = 0; k < 60; k++) { const s = ((t * 0.9 + k / 60) % 1), d = 0.3 + s * 1.5, z = 1.15 + s * 0.9 - s * s * 1.45; SPP.set([Math.cos(a) * d + (r() - 0.5) * 0.03, Math.sin(a) * d + (r() - 0.5) * 0.03, Math.max(0.5, z)], n * 3); n++; }
     for (let k = 0; k < 90; k++) { const a = k / 90 * 6.283, s = (t * 1.2 + k * 0.37) % 1; SPP.set([Math.cos(a) * 0.66, Math.sin(a) * 0.66, 2.7 - s * 1.0], n * 3); n++; }
     SPG.attributes.position.needsUpdate = true; }
+  const PRC = new THREE.Raycaster();
   const PIG = Array.from({ length: 14 }, (_, i) => ({ x: (R0() - 0.5) * 8, y: -2 - R0() * 4, ph: R0() * 6, fly: i < 5 }));
-  function pigeons(t) { g.save(); for (const p of PIG) { let P3 = V3(p.x + Math.sin(t * 0.7 + p.ph) * 0.2, p.y, 0.1);
+  // window.SQUARE_PIGEONS = false hides them; window.SQUARE_PIG_AVOID = () => [[V3 centre, radius], ...] skips any pigeon within a radius (ground plane) of a point
+  // window.SQUARE_PIG_OCCLUDERS = () => [meshes]: a pigeon that overlaps one of them on screen (ray from the camera) is skipped.
+  // (they are 2D, drawn over the render, so a pigeon behind a character or the basin would show through it). Defaults: on, no zones.
+  function pigeons(t) { if (window.SQUARE_PIGEONS === false) return; const AV = window.SQUARE_PIG_AVOID ? window.SQUARE_PIG_AVOID(t) : null, OC = window.SQUARE_PIG_OCCLUDERS ? window.SQUARE_PIG_OCCLUDERS(t).filter(m => m && m.isMesh && m.visible) : null; g.save(); for (const p of PIG) { let P3 = V3(p.x + Math.sin(t * 0.7 + p.ph) * 0.2, p.y, 0.1);
       if (p.fly) { const k = clamp((t % 4) / 4, 0, 1); P3 = V3(p.x + k * 6, p.y + k * 3, 0.1 + k * 6); }
+      if (AV && AV.some(([c, r]) => Math.hypot(P3.x - c.x, P3.y - c.y) < r)) continue;
+      if (OC) { PRC.set(cam.position, P3.clone().sub(cam.position).normalize()); PRC.far = 200; if (PRC.intersectObjects(OC, false).length) continue; }   // overlapping an occluder on screen (behind it, or reading as sitting on it)
       const [x, y, z] = FX.project(P3); if (z > 1) continue; const s = 0.16 * (H / 2) / Math.tan(cam.fov * Math.PI / 360) / Math.max(1, cam.position.distanceTo(P3)), dir = Math.sin(p.ph * 3) > 0 ? 1 : -1, peck = !p.fly && Math.sin(t * 5 + p.ph * 7) > 0.6 ? 0.25 : 0;
       g.save(); g.translate(x, y); g.scale(dir, 1); g.lineWidth = Math.max(1, s * 0.06); g.strokeStyle = '#1a1820';
       if (!p.fly) { g.strokeStyle = '#c86a5a'; g.beginPath(); g.moveTo(-s * 0.05, -s * 0.15); g.lineTo(-s * 0.08, 0); g.moveTo(s * 0.08, -s * 0.15); g.lineTo(s * 0.1, 0); g.stroke(); g.strokeStyle = '#1a1820'; }

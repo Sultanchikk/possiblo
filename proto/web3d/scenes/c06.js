@@ -356,7 +356,9 @@ function frameC06(tIn) {
   if (Sh.set === 'square') squareLive(st); else if (Sh.set === 'home') homeLive(t); else if (Sh.set === 'forge') forgeLive(t); else if (Sh.set === 'town') townLive(t); else riverLive(t);
   if (Sh.set === 'square') { const k = fountK(st); SQUARE_FOUNTAIN.spraying(k > 0.85); SQUARE_FOUNTAIN.spray.visible = k > 0.85; }
   render3(Sh.fg ? Sh.fg() : null, Sh.dof);
-  if (Sh.set === 'square') squareOverlay(st); else if (Sh.set === 'home') homeOverlay(t);
+  if (Sh.set === 'square') { window.SQUARE_PIG_AVOID = () => [[V3(0, 0, 0), 2.9], [CK.rigC(vey, st).hip, 0.9 * vScale(st)], [rig('K', t).hip, 0.7], [CK.rigC(lil, t).hip, 0.6]];   // 2D pigeons never over the basin or a character
+    window.SQUARE_PIG_OCCLUDERS = () => C_ALL(vey).concat(K_ALL(), C_ALL(lil), SQUARE_FOUNTAIN.meshes || []);
+    squareOverlay(st); } else if (Sh.set === 'home') homeOverlay(t);
   const seed = Math.floor(t * 30) + 1;
   if (Sh.set === 'square') squareGrade(seed); else if (Sh.set === 'home') homeGrade(seed); else if (Sh.set === 'forge') forgeGrade(seed); else if (Sh.set === 'town') townGrade(seed); else riverGrade(seed);
   if (Sh.ov) Sh.ov(t, st);
