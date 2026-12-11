@@ -333,7 +333,7 @@ lil.keys = [[0, LK({})], [5.9, LK({})], [6.1, LK({ RH: [0.34, -0.05, 0.96], LH: 
   [36.0, LKNEEL], [47.1, LKNEEL], [47.5, CK.PK(LKNEEL, { RH: [0.36, -0.2, 0.86], RHc: CK.CURL.cup, RHr: 0.6 }), 'io'], [47.62, CK.PK(LKNEEL, { RH: [0.36, -0.2, 0.84], RHc: CK.CURL.hold, RHr: 0.6 }), 'out'],
   [50.9, CK.PK(LKNEEL, { RH: [0.36, -0.2, 0.84], RHc: CK.CURL.hold, RHr: 0.6 })], [50.94, LCSTAND], [58.8, LCSTAND], [58.81, LK({ LH: [0.28, 0.14, 0.86], RH: [0.3, -0.12, 0.86] })], [68, LK({})]];
 // counting with the free (left, gloved) hand on "one, two, three"
-{ const ck = CK.countKeys(CK.PK(LKNEEL, { RH: [0.36, -0.2, 0.84], RHc: CK.CURL.hold, RHr: 0.6 }), 'L', [48.45, 49.4, 50.2], { down: 50.85 });
+{ const ck = CK.countKeys(CK.PK(LKNEEL, { RH: [0.36, -0.2, 0.84], RHc: CK.CURL.hold, RHr: 0.6 }), 'L', [48.45, 49.4, 50.2], { down: 50.85, dz: -0.32 });
   const i0 = lil.keys.findIndex(k => k[0] >= 47.62), i1 = lil.keys.findIndex(k => k[0] >= 50.9); lil.keys.splice(i0 + 1, i1 - i0 - 1, ...ck.filter(k => k[0] > 47.65 && k[0] < 50.9)); }
 lil.gl.R = { on: t => ((t >= 6.3 && t < 7.6) || (t >= 47.0 && t < 58.81) ? 0 : 1), slide: t => t < 7.6 ? clamp((t - 6.05) / 0.28, 0, 1) : 0, by: t => (t >= 6.3 && t < 7.6 ? 'L' : null) };   // BIBLE: gloves on in public; bare only for the smug wiggle and to bring him back
 lil.face = [[[0, 'normal, level, dash'], [5.9, 'normal, raised, smirk'], [7.6, 'normal, level, dash'], [12.4, 'normal, raised, o'], [13.4, 'normal, level, dash'], [19.7, 'normal, raised, o'], [21.0, 'normal, level, dash'],
@@ -398,6 +398,8 @@ function applyMat(st) {
   const J = rig('K', st), hd = J.hc.distanceTo(MS_ORIG), ue = clamp((rad - hd + 0.1) / 0.25, 0, 1);
   if (name === 'skin' && prev) faceMaterial(KC, 0.35 * (1 - ue), prev); else if (name !== 'skin') { if (prev) { const k = ue; faceMaterial(KC, 0.35, k > 0.5 ? name : prev); } else faceMaterial(KC, 0.35 * ue, name); }   // eyes keep their contrast (a full tint erased the pupils on diamond)
   else faceMaterial(KC, 0, null);
+  KC.faceMats[1].color.copy(KC.faceBase[1]);   // pupils and eye ink stay black on every material (white diamond eyes read as blank blobs)
+  { const headIs = (name !== 'skin' && ue > 0.5) ? name : prev; if (headIs === 'diamond' || headIs === 'glass') KC.faceMats[0].color.set('#22304e'); }   // on a white diamond head the white eyes and brows vanish: draw them in dark ink
   return name === 'skin' ? (prev ? (rad > 2 ? 'skin' : prev) : 'skin') : name;
 }
 function planksAt(t, st) {
@@ -500,7 +502,7 @@ S(10.2, 12.45, 'c05_s008', { cam: (t, u) => look(V3(3.25 - 0.2 * u, 0.3 + 0.18 *
 // s008b insert: Lilia's notebook, STEEL - 540 KG, underlined twice
 S(12.45, 13.35, 'c05_s008b', { cam: (t, u) => { const J = CK.rigC(lil, t); look(book2.position.clone().add(ap(J.Y, 0.1, -0.32, 0.34)), book2.position.clone(), 30); }, dof: 6, fg: () => [book2, pencil].concat(C_ALL(lil)) });
 // s009 floor-level insert: steel sneakers slide down through the split boards; splinters; a mouse pops out
-S(13.35, 15.14, 'c05_s009', { cam: (t, u) => look(V3(2.78, 1.42, 0.1), V3(2.2, 1.88, 0.0), 30), dof: 4, fg: () => K_ALL().concat(PARTS.planks.map(p => p.m), [PARTS.mouse]) });
+S(13.35, 15.14, 'c05_s009', { cam: (t, u) => look(V3(2.72, 1.3, 0.38), V3(2.2, 1.88, -0.06), 32), dof: 4, fg: () => K_ALL().concat(PARTS.planks.map(p => p.m), [PARTS.mouse]) });
 // s010 Bram, level close: looks down at the floor, one long sigh, the shoulders drop
 S(15.14, 17.35, 'c05_s010', { cam: (t, u) => look(V3(2.95, 1.5, 1.45), V3(2.6, 2.62, 1.22), 30), dof: 4, fg: () => C_ALL(bram) });
 // s011 touch count, diamond (steel fingertip)
@@ -509,7 +511,7 @@ S(17.35, 18.75, 'c05_s011', { cam: (t, u) => look(C_DIA.clone().add(V3(0.08, 0.2
 // s011b medium: he steps up out of the holes, clear and blazing; rainbow flecks over the walls
 S(18.75, 19.45, 'c05_s011b', { cam: (t, u) => look(V3(3.25, 0.5, 1.1), V3(2.2, 1.88, 0.98), 23), dof: 1 });
 // s011c close: Bram swings the hammer into his chest; impact frame; a white crack
-S(19.45, 20.01, 'c05_s011c', { cam: (t, u) => look(V3(3.0, 1.32, 1.38), V3(2.35, 2.05, 1.22), 26), dof: 2, fg: () => K_ALL().concat(C_ALL(bram), [PARTS.crack]),
+S(19.45, 20.01, 'c05_s011c', { cam: (t, u) => look(V3(3.0, 1.3, 1.95), V3(2.35, 2.0, 1.3), 32), dof: 2, fg: () => K_ALL().concat(C_ALL(bram), [PARTS.crack]),
   ov: (t, st) => { const s = FX.impactFrame(t, { t0: RT, at: KCHEST.clone() }); return s; } });
 // s013 low angle: clear blazing Kirito, crack on the chest; freeze + sticker 10/10
 S(20.01, 21.95, 'c05_s013', { cam: (t, u) => look(V3(2.95, 0.95, 0.85), V3(2.2, 1.86, 1.35), 24), dof: 1,
@@ -521,7 +523,7 @@ S(22.94, 25.22, 'c05_s015', { cam: (t, u) => look(V3(2.62, 1.6, 1.42), V3(2.64, 
 // s016 insert: the file rasps across the diamond forearm; sparks; the arm stays perfect
 S(25.22, 27.0, 'c05_s016', { cam: (t, u) => look(V3(3.1, 1.42, 1.28), V3(2.66, 1.96, 0.92), 42), dof: 6, fg: () => K_ALL().concat([fileP], C_ALL(bram)) });
 // s017 slow-motion replay over Bram's shoulder: the hammer meets the chest, 3 frames frozen, the crack branches like ice, chips spin off
-S(27.0, 29.3, 'c05_s017', { cam: (t, u) => look(V3(3.3, 2.7, 1.6), V3(2.26, 1.9, 1.4), 38 + 6 * EASE.io(u)), dof: 3, fg: () => K_ALL().concat(C_ALL(bram), [PARTS.crack, PARTS.crack2]),
+S(27.0, 29.3, 'c05_s017', { cam: (t, u) => look(V3(3.2, 1.55, 2.05), V3(2.26, 1.92, 1.36), 36 + 6 * EASE.io(u)), dof: 3, fg: () => K_ALL().concat(C_ALL(bram), [PARTS.crack, PARTS.crack2]),
   ov: (t, st) => { if (t >= 27.68 && t < 27.78) { g.save(); g.globalCompositeOperation = 'difference'; g.fillStyle = 'rgba(255,255,255,0.85)'; g.fillRect(0, 0, W, H); g.restore(); } replayTag(t); } });
 // s018 touch count, tungsten (cracked diamond fingertip)
 S(29.3, 30.55, 'c05_s018', { cam: (t, u) => look(C_TUNG.clone().add(V3(0.08, -0.3, 0.17)), C_TUNG.clone().add(V3(-0.02, 0, 0.0)), 40), dof: 7, fg: () => K_ALL().concat(ITEMS()),
@@ -552,7 +554,7 @@ S(47.02, 48.42, 'c05_s027', { v: 'cellar', cel: true, cam: (t, u) => look(KRH.cl
 S(48.42, 50.93, 'c05_s028', { v: 'cellar', cel: true, cam: (t, u) => look(V3(3.4, 2.4, CEL_Z + 1.12), V3(2.3, 1.62, CEL_Z + 0.8), 30), dof: 2, fg: () => K_ALL().concat(C_ALL(lil)),
   ov: (t, st) => { liliaRing(t); chipGlint(t, 50.6); } });
 // s029 medium: the chalk ladder draws itself up the cellar wall beside him; under each rung a small chip breaks off and falls
-S(50.93, 53.0, 'c05_s029', { v: 'cellar', cel: true, cam: (t, u) => look(V3(2.55, 0.72, CEL_Z + 1.2), V3(2.78, 1.95, CEL_Z + 1.2), 22), dof: 0, ov: (t, st) => chalkWall(t) });
+S(50.93, 53.0, 'c05_s029', { v: 'cellar', cel: true, cam: (t, u) => look(V3(1.45, 0.85, CEL_Z + 1.3), V3(2.5, 2.0, CEL_Z + 1.05), 30), dof: 0, ov: (t, st) => chalkWall(t) });
 // s030 insert tilt: he lifts the hoodie, a dull grey stripe down the left ribs; knocks it with a knuckle
 S(53.0, 55.3, 'c05_s030', { v: 'cellar', cel: true, cam: (t, u) => { const J = rig('K', t); const c = J.hip.clone().add(ap(J.Mc, 0.03, 0.12, 0.27 - 0.05 * EASE.io(u))); look(c.clone().add(ap(J.Y, 0.58, 0.42, -0.12)), c.clone().add(ap(J.Y, 0.03, 0.06, 0)), 34); }, dof: 5, fg: () => K_ALL() });
 // s031 over Lilia's shoulder onto the notebook: she ticks the three new names
