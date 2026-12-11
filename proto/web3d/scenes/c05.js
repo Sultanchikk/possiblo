@@ -197,7 +197,8 @@ const hammer = CK.hammerProp({ len: 0.36 }); const fileP = (() => { const g2 = n
   const bl = M(new THREE.BoxGeometry(0.02, 0.26, 0.006), st, 0.002); scene.remove(bl); bl.position.set(0, 0.17, 0); g2.add(bl); const hd = M(geo(...capsuleGeo(0.1, 0.014, 0.012, 10, 3)), forgeDark('#6a4a2a', '#24140a'), 0.003); scene.remove(hd); hd.position.set(0, -0.05, 0); hd.quaternion.setFromUnitVectors(ZUP, V3(0, 1, 0)); g2.add(hd); g2.userData.tip = () => bl.localToWorld(V3(0, 0.1, 0)); return g2; })();
 const tongs = CK.tongsProp(); tongs.userData.heat(0);
 const book = CK.notebookProp();
-const pencil = (() => { const m = M(geo(...capsuleGeo(0.12, 0.004, 0.004, 8, 2)), toon('#e8b020', '#8a5a08', { rim: '#fff' }), 0.0015); return m; })();
+const pencil = (() => { const G2 = new THREE.Group(); scene.add(G2); const m = M(geo(...capsuleGeo(0.13, 0.0055, 0.0055, 8, 2)), toon('#e8b020', '#8a5a08', { rim: '#fff' }), 0.002); scene.remove(m); m.quaternion.setFromUnitVectors(ZUP, V3(1, 0.15, -0.55).normalize()); m.position.set(-0.03, 0.01, 0.0); G2.add(m);
+  const tip = M(new THREE.ConeGeometry(0.0055, 0.02, 8).rotateX(Math.PI / 2), toon('#3a3030', '#0a0808'), 0.001); scene.remove(tip); tip.position.copy(V3(1, 0.15, -0.55).normalize().multiplyScalar(0.105).add(V3(-0.03, 0.01, 0))); tip.quaternion.copy(m.quaternion); G2.add(tip); return G2; })();
 
 // ================================================================ Kirito: poses (core P(), his local frame: x forward, y left; heights over his home)
 const KST = P({ cL: 0.4, cR: 0.4, hz: 0.85, lean: 0.04, twist: 0.0, hp: 0.06, LF: [0.05, 0.13], RF: [-0.04, -0.13], LH: [0.04, 0.27, 0.8], RH: [0.04, -0.27, 0.8], poleL: [-0.3, 0.6, -1], poleR: [-0.3, -0.6, -1], idle: 1 });
@@ -255,7 +256,7 @@ KEYS = { K: [
   [17.25, KT_DIA, 'io'], [18.3, KT_DIA], [18.55, add(KT_DIA, { hp: 0.2 }), 'out'], [18.85, add(KADMIRE, { LF: [0.12, 0.13] }), 'io'], [19.3, KADMIRE, 'io'], [19.62, add(KADMIRE, { hp: 0.15 })],
   [19.72, KHIT, 'snap'], [20.05, add(KHIT, { lean: -0.22 }), 'out'], [20.15, add(KHIT, { lean: -0.2 })], [20.9, KCRACK, 'io'], [21.9, KCRACK],
   [22.05, KSCRATCH0, 'io'], [22.15, KSCRATCH0], [22.75, KSCRATCH1, 'io'], [23.0, KSCRATCH1], [24.7, add(KCRACK, { hp: 0.3 }), 'io'], [25.15, KFILE, 'io'], [27.0, KFILE],
-  [28.9, KST, 'io'], [29.2, KT_TUNG, 'io'], [30.2, KT_TUNG], [30.45, add(KDROP, { idle: 1 }), 'out'], [30.9, add(KDROP, { hp: 0.4 }), 'io'], [31.3, KDROP],
+  [28.9, KST, 'io'], [29.2, KT_TUNG, 'io'], [30.35, KT_TUNG], [30.45, add(KDROP, { idle: 1 }), 'out'], [30.9, add(KDROP, { hp: 0.4 }), 'io'], [31.3, KDROP],
   [31.6, add(KDROP, { LH: [0.0, 0.32, 1.3], RH: [0.0, -0.32, 1.3], cL: 0.1, cR: 0.1, hp: -0.3 }), 'out'], [32.0, KLIE, 'io'], [36.35, KLIE],
   [37.0, KSIT, 'io'], [37.3, KSIT_UP, 'io'], [38.1, KSIT_UP], [38.8, add(KSIT_UP, { hyw: 0.9, hp: -0.25 }), 'io'], [40.0, add(KSIT_UP, { hyw: 1.2, hp: -0.1 }), 'io'], [41.9, add(KSIT_UP, { hyw: 1.15 })],
   [42.3, add(KSIT_PALM, { hp: -0.45 }), 'io'], [43.1, add(KSIT_PALM, { hp: -0.3 })], [43.4, KSIT_PALM, 'io'], [43.5, add(KSIT_PALM, { LH: [0.5, 0.2, 1.02] }), 'out'], [43.65, KSIT_PALM, 'io'], [46.0, KSIT_PALM],
@@ -282,8 +283,8 @@ K_FACE = [[[0, 'calm'], [7.0, 'irrit', 0.2], [9.3, 'shock', 0.08], [10.6, 'calm'
 const BP = CK.P0({ lean: 0.12, hp: -0.12, hz: 0.77, LH: [0.06, 0.26, 0.72], RH: [0.06, -0.26, 0.72] });
 const BRAM2 = [V3(2.62, 2.62, 0), -2.09];
 bram.held.R = hammer; bram.grip = { R: true };
-bram.home = t => t < 5.45 ? BRAM_AT : t < 58.81 ? (t >= 33.9 && t < 35.98 ? [V3(2.2, 2.5, 0), -Math.PI / 2] : t >= 42.0 && t < 45.16 ? [V3(2.22, 2.5, 0), -Math.PI / 2] : BRAM2)
-  : t < 62.3 ? [V3(1.62 + (t > 61.95 ? (t - 61.95) * 1.1 : 0), 5.45 - (t > 61.95 ? (t - 61.95) * 0.4 : 0), 0), Math.PI / 2 - (t > 61.95 ? 1.2 * clamp((t - 61.95) / 0.3, 0, 1) : 0)] : [V3(2.25, 0.25, 0), 0.88];
+bram.home = t => t < 5.45 ? BRAM_AT : t < 58.81 ? (t >= 33.9 && t < 35.98 ? [V3(2.2, 2.72, 0), -Math.PI / 2] : t >= 42.0 && t < 45.16 ? [V3(2.22, 2.5, 0), -Math.PI / 2] : BRAM2)
+  : t < 62.3 ? [V3(1.62 + (t > 61.95 ? (t - 61.95) * 1.1 : 0), 5.58 - (t > 61.95 ? (t - 61.95) * 0.4 : 0), 0), Math.PI / 2 - (t > 61.95 ? 1.2 * clamp((t - 61.95) / 0.3, 0, 1) : 0)] : [V3(2.25, 0.25, 0), 0.88];
 const BK = (kw) => CK.PK(BP, kw);
 bram.keys = [
   [0, BK({ lean: 0.5, hp: 0.25, LH: [0.4, 0.12, 0.8], RH: [0.4, -0.08, 0.8], LHc: CK.CURL.cup, RHc: CK.CURL.cup })], [0.32, BK({ lean: 0.5, hp: 0.3, LH: [0.42, 0.12, 0.8], RH: [0.42, -0.08, 0.8] })],
@@ -301,16 +302,16 @@ bram.keys = [
   [22.9, BK({ RHc: CK.CURL.grip, RHa: 2.7, RH: [0.06, -0.2, 1.36], hp: -0.05 }), 'io'], [24.9, BK({ RHc: CK.CURL.grip, RHa: 2.7, RH: [0.06, -0.2, 1.36], hp: -0.02 })],
   [25.25, BK({ RHc: CK.CURL.grip, RHa: 0.6, RH: [0.45, -0.1, 0.9], lean: 0.3, hp: 0.35 }), 'io'], [26.95, BK({ RHc: CK.CURL.grip, RHa: 0.6, RH: [0.45, -0.1, 0.9], lean: 0.3, hp: 0.35 })],
   [27.3, BK({ RHc: CK.CURL.grip, RHa: 0.3, RH: [0.08, -0.27, 0.74] }), 'io'], [33.9, BK({ RHc: CK.CURL.grip, RHa: 0.3, RH: [0.08, -0.27, 0.74] })],
-  [33.91, BK({ lean: 0.62, hp: 0.5, hz: 0.72, LH: [0.18, 0.24, 0.7], RH: [0.18, -0.24, 0.7], LHc: CK.CURL.hold, RHc: CK.CURL.hold, RHa: 0.1 })], [35.98, BK({ lean: 0.66, hp: 0.55, hz: 0.72, LH: [0.18, 0.24, 0.7], RH: [0.18, -0.24, 0.7], LHc: CK.CURL.hold, RHc: CK.CURL.hold })],
+  [33.91, BK({ lean: 0.42, hp: 0.7, hz: 0.72, LH: [0.18, 0.24, 0.7], RH: [0.18, -0.24, 0.7], LHc: CK.CURL.hold, RHc: CK.CURL.hold, RHa: 0.1 })], [35.98, BK({ lean: 0.45, hp: 0.75, hz: 0.72, LH: [0.18, 0.24, 0.7], RH: [0.18, -0.24, 0.7], LHc: CK.CURL.hold, RHc: CK.CURL.hold })],
   [42.0, BK({ hz: 0.34, lean: 0.95, hp: 0.6, LF: [-0.36, 0.13], RF: [-0.36, -0.13], LH: [0.32, 0.22, 0.7], RH: [0.42, -0.06, 0.62], RHc: CK.CURL.grip, RHa: -1.2, LHc: CK.CURL.open })],
   [43.0, BK({ hz: 0.34, lean: 0.95, hp: 0.6, LF: [-0.36, 0.13], RF: [-0.36, -0.13], LH: [0.32, 0.22, 0.7], RH: [0.44, -0.06, 0.58], RHc: CK.CURL.grip, RHa: -1.2 })],
   [45.16, BK({ hz: 0.34, lean: 0.95, hp: 0.6, LF: [-0.36, 0.13], RF: [-0.36, -0.13], LH: [0.32, 0.22, 0.7], RH: [0.42, -0.06, 0.62], RHc: CK.CURL.grip, RHa: -1.0 })],
-  [58.81, BK({ lean: 0.06, hp: 0.05, RH: [0.32, -0.12, 1.12], RHc: CK.CURL.pinch, RHa: 0 })], [59.2, BK({ lean: 0.06, hp: 0.08, RH: [0.32, -0.05, 1.06], RHc: CK.CURL.pinch }), 'io'],
-  [59.6, BK({ lean: 0.06, hp: 0.08, RH: [0.32, -0.16, 1.1], RHc: CK.CURL.pinch }), 'io'], [60.0, BK({ lean: 0.06, hp: 0.06, RH: [0.32, -0.04, 1.04], RHc: CK.CURL.pinch }), 'io'], [60.5, BK({ lean: 0.06, hp: 0.06, RH: [0.32, -0.14, 1.08], RHc: CK.CURL.pinch }), 'io'],
-  [60.95, BK({ lean: 0.06, hp: 0.06, RH: [0.32, -0.08, 1.06], RHc: CK.CURL.pinch, roll: -0.18, hy: 0.1 }), 'io'], [61.25, BK({ lean: 0.06, RH: [0.32, -0.08, 1.06], RHc: CK.CURL.pinch, roll: -0.18, hy: 0.1 })],
-  [61.45, BK({ lean: 0.06, RH: [0.32, -0.08, 1.06], RHc: CK.CURL.pinch, roll: 0.18, hy: -0.1 }), 'io'], [61.7, BK({ lean: 0.06, RH: [0.32, -0.08, 1.06], RHc: CK.CURL.pinch, roll: 0.18, hy: -0.1 })],
+  [58.81, BK({ lean: 0.06, hp: 0.05, RH: [0.4, -0.12, 1.12], RHc: CK.CURL.pinch, RHa: 0 })], [59.2, BK({ lean: 0.06, hp: 0.08, RH: [0.4, -0.05, 1.06], RHc: CK.CURL.pinch }), 'io'],
+  [59.6, BK({ lean: 0.06, hp: 0.08, RH: [0.4, -0.16, 1.1], RHc: CK.CURL.pinch }), 'io'], [60.0, BK({ lean: 0.06, hp: 0.06, RH: [0.4, -0.04, 1.04], RHc: CK.CURL.pinch }), 'io'], [60.5, BK({ lean: 0.06, hp: 0.06, RH: [0.4, -0.14, 1.08], RHc: CK.CURL.pinch }), 'io'],
+  [60.95, BK({ lean: 0.06, hp: 0.06, RH: [0.4, -0.08, 1.06], RHc: CK.CURL.pinch, roll: -0.18, hy: 0.1 }), 'io'], [61.25, BK({ lean: 0.06, RH: [0.4, -0.08, 1.06], RHc: CK.CURL.pinch, roll: -0.18, hy: 0.1 })],
+  [61.45, BK({ lean: 0.06, RH: [0.4, -0.08, 1.06], RHc: CK.CURL.pinch, roll: 0.18, hy: -0.1 }), 'io'], [61.7, BK({ lean: 0.06, RH: [0.4, -0.08, 1.06], RHc: CK.CURL.pinch, roll: 0.18, hy: -0.1 })],
   [61.85, BK({ lean: 0.1, RH: [0.12, -0.22, 0.7], RHc: CK.CURL.open, RHr: 1.4 }), 'io'], [61.95, BK({ lean: 0.1, RH: [0.12, -0.22, 0.62], RHc: CK.CURL.open, RHr: 1.4 }), 'io'], [62.4, BK({})], [68, BK({ hp: 0.1 })]];
-bram.face = [[[0, 'normal, level, dash'], [15.3, 'normal, sad, dash'], [17.3, 'normal, level, dash'], [19.5, 'normal, frown, grim'], [20.4, 'normal, level, dash'], [33.9, 'normal, level, dash'], [42.0, 'normal, frown, dash'], [45.2, 'normal, level, dash'], [61.0, 'normal, frown, dash'], [62.3, 'normal, level, dash']], [2.2, 9.8, 16.1, 23.7, 26.4, 31.8, 40.1, 44.0, 60.3, 64.6, 67.0], [[0, 0.3, -0.7], [5.5, 0.6, 0.0], [7.6, 0.2, -0.2], [15.4, 0.0, -0.9], [17.4, 0.2, -0.2], [19.4, 0.3, 0.0], [22.9, 0.0, 0.0], [25.2, 0.2, -0.8], [29.3, 0.2, -0.3], [33.9, 0.0, -1.0], [58.8, 0.0, -0.2], [60.9, -0.5, 0], [61.3, 0.5, 0], [62.4, 0.2, -0.3], [64.0, 0.3, -0.5]]];
+bram.face = [[[0, 'normal, level, dash'], [9.4, 'normal, raised, dash'], [10.6, 'normal, level, dash'], [15.3, 'normal, sad, dash'], [17.3, 'normal, level, dash'], [18.3, 'normal, raised, o'], [18.9, 'normal, level, dash'], [19.5, 'normal, frown, grim'], [20.4, 'normal, level, dash'], [33.9, 'normal, level, dash'], [42.0, 'normal, frown, dash'], [45.2, 'normal, level, dash'], [61.0, 'normal, frown, dash'], [62.3, 'normal, level, dash']], [2.2, 9.8, 16.1, 23.7, 26.4, 31.8, 40.1, 44.0, 60.3, 64.6, 67.0], [[0, 0.3, -0.7], [5.5, 0.6, 0.0], [7.6, 0.2, -0.2], [15.4, 0.0, -0.9], [17.4, 0.2, -0.2], [19.4, 0.3, 0.0], [22.9, 0.0, 0.0], [25.2, 0.2, -0.8], [29.3, 0.2, -0.3], [33.9, 0.0, -1.0], [58.8, 0.0, -0.2], [60.9, -0.5, 0], [61.3, 0.5, 0], [62.4, 0.2, -0.3], [64.0, 0.3, -0.5]]];
 const BLINE = [22.94, 0.005, [0.01, 0.05, 0.11, 0.14, 0.64, 1.0, 1.0, 1.0, 1.0, 0.95, 0.9, 0.73, 0.66, 0.89, 0.73, 0.41, 0.07, 0.16, 0.03, 0.0, 0.0, 0.02, 0.66, 0.68, 0.24, 0.13, 0.1, 0.07, 0.3, 0.31, 0.32, 0.29, 0.37, 0.84, 0.79, 0.91, 0.84, 0.67, 0.12, 0.01, 0.01, 0.0, 0.01, 0.18, 0.21, 0.1, 0.67, 0.6, 0.55, 0.68, 0.49, 0.4, 0.24, 0.02, 0.02, 0.02, 0.02, 0.02, 0.01, 0.01, 0.0, 0.0, 0.0]];
 const LLINE = [48.42, 0.01, [0.06, 0.44, 0.74, 1.0, 1.0, 1.0, 0.96, 0.67, 0.62, 0.7, 0.6, 0.44, 0.27, 0.17, 0.08, 0.03, 0.02, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.1, 0.23, 0.23, 0.14, 0.76, 0.84, 0.81, 0.76, 0.73, 0.66, 0.57, 0.47, 0.32, 0.29, 0.19, 0.07, 0.02, 0.02, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.02, 0.03, 0.08, 0.53, 0.73, 1.0, 0.65, 0.28, 0.18, 0.13, 0.12, 0.13, 0.08, 0.03, 0.02, 0.01, 0.0, 0.0, 0.0, 0.0]];
 function lipWord(L, t) { const i = Math.round((t - L[0] + L[1]) * 30); if (i < 0 || i >= L[2].length) return null; const v = L[2][i]; return v > 0.62 ? 'shout' : v > 0.22 ? 'o' : 'dash'; }
@@ -320,19 +321,19 @@ const LST = CK.P0({ hz: 0.63, lean: 0.12, hp: 0.0, LF: [0.34, 0.12], RF: [0.36, 
 const LK = kw => CK.PK(LST, kw);
 const LKNEEL = CK.P0({ hz: 0.47, lean: 0.3, hp: 0.25, LF: [-0.34, 0.12], RF: [-0.34, -0.12], LH: [0.25, 0.18, 0.8], RH: [0.3, -0.12, 0.8] });
 const LCSTAND = CK.P0({ lean: 0.08, hp: 0.3, LH: [0.24, 0.12, 0.98], RH: [0.28, -0.08, 0.98], LHc: CK.CURL.hold, RHc: CK.CURL.pinch, LHr: 1.2, poleL: [-0.3, 0.8, -0.6], poleR: [-0.3, -0.8, -0.6] });
-lil.home = t => t < 33.9 ? LIL_AT : t < 35.98 ? [V3(1.66, 1.82, 0), 0.05] : t < 58.81 ? (t < 46.9 ? [V3(1.7, 1.82, 0), 0.05] : t < 50.93 ? [V3(2.45, 1.22, CEL_Z), 1.75] : [V3(2.6, 1.55, CEL_Z), 2.3]) : LIL_AT;
+lil.home = t => t < 33.9 ? LIL_AT : t < 35.98 ? [V3(1.42, 1.85, 0), 0.05] : t < 58.81 ? (t < 46.9 ? [V3(1.7, 1.82, 0), 0.05] : t < 50.93 ? [V3(2.45, 1.22, CEL_Z), 1.75] : [V3(2.6, 1.55, CEL_Z), 2.3]) : LIL_AT;
 lil.keys = [[0, LK({})], [5.9, LK({})], [6.1, LK({ RH: [0.34, -0.05, 0.96], LH: [0.34, 0.02, 0.96], LHc: CK.CURL.pinch, hp: 0.15 }), 'io'], [6.45, LK({ RH: [0.3, -0.12, 0.96], LH: [0.36, 0.14, 0.94], LHc: CK.CURL.pinch, hp: 0.1 }), 'out'],
-  [6.7, LK({ RH: [0.36, -0.16, 1.28], RHc: CK.CURL.wave, RHr: -0.4, LH: [0.3, 0.14, 0.86], LHc: CK.CURL.pinch, hp: -0.05, hyw: 0.2 }), 'io'], [7.54, LK({ RH: [0.36, -0.14, 1.3], RHc: CK.CURL.wave, RHr: -0.2, LH: [0.3, 0.14, 0.86], LHc: CK.CURL.pinch, hp: -0.05, hyw: 0.2 })],
+  [6.7, LK({ RH: [0.36, -0.16, 1.12], RHc: CK.CURL.wave, RHr: -0.4, LH: [0.3, 0.14, 0.86], LHc: CK.CURL.pinch, hp: -0.05, hyw: 0.2 }), 'io'], [7.54, LK({ RH: [0.36, -0.14, 1.14], RHc: CK.CURL.wave, RHr: -0.2, LH: [0.3, 0.14, 0.86], LHc: CK.CURL.pinch, hp: -0.05, hyw: 0.2 })],
   [7.6, LK({ RH: [0.3, -0.06, 0.88], RHc: CK.CURL.pinch, LH: [0.3, 0.12, 0.86], LHc: CK.CURL.hold, hp: 0.3 })], [31.3, LK({ RH: [0.3, -0.06, 0.88], RHc: CK.CURL.pinch, LH: [0.3, 0.12, 0.86], LHc: CK.CURL.hold, hp: 0.2 })],
   [31.42, LK({ RH: [0.2, -0.1, 1.0], RHc: CK.CURL.open, LH: [0.2, 0.14, 1.0], LHc: CK.CURL.hold, hp: -0.1, lean: -0.15, LF: [0.24, 0.12], RF: [0.24, -0.1], LFz: 0.42, RFz: 0.42 }), 'snap'],
   [31.9, LK({ RH: [0.2, -0.1, 1.0], RHc: CK.CURL.open, LH: [0.2, 0.14, 1.0], hp: -0.1, lean: -0.12, LF: [0.24, 0.12], RF: [0.24, -0.1], LFz: 0.42, RFz: 0.42 })],
-  [33.9, CK.P0({ lean: 0.55, hp: 0.55, hz: 0.72, LH: [0.22, 0.2, 0.7], RH: [0.22, -0.2, 0.7], LHc: CK.CURL.hold, RHc: CK.CURL.hold })], [35.98, CK.P0({ lean: 0.6, hp: 0.6, hz: 0.71, LH: [0.22, 0.2, 0.7], RH: [0.22, -0.2, 0.7] })],
+  [33.9, CK.P0({ lean: 0.4, hp: 0.75, hz: 0.72, LH: [0.22, 0.2, 0.7], RH: [0.22, -0.2, 0.7], LHc: CK.CURL.hold, RHc: CK.CURL.hold })], [35.98, CK.P0({ lean: 0.42, hp: 0.8, hz: 0.71, LH: [0.22, 0.2, 0.7], RH: [0.22, -0.2, 0.7] })],
   [36.0, LKNEEL], [47.1, LKNEEL], [47.5, CK.PK(LKNEEL, { RH: [0.36, -0.2, 0.86], RHc: CK.CURL.cup, RHr: 0.6 }), 'io'], [47.62, CK.PK(LKNEEL, { RH: [0.36, -0.2, 0.84], RHc: CK.CURL.hold, RHr: 0.6 }), 'out'],
   [50.9, CK.PK(LKNEEL, { RH: [0.36, -0.2, 0.84], RHc: CK.CURL.hold, RHr: 0.6 })], [50.94, LCSTAND], [58.8, LCSTAND], [58.81, LK({ LH: [0.28, 0.14, 0.86], RH: [0.3, -0.12, 0.86] })], [68, LK({})]];
 // counting with the free (left, gloved) hand on "one, two, three"
 { const ck = CK.countKeys(CK.PK(LKNEEL, { RH: [0.36, -0.2, 0.84], RHc: CK.CURL.hold, RHr: 0.6 }), 'L', [48.45, 49.4, 50.2], { down: 50.85 });
   const i0 = lil.keys.findIndex(k => k[0] >= 47.62), i1 = lil.keys.findIndex(k => k[0] >= 50.9); lil.keys.splice(i0 + 1, i1 - i0 - 1, ...ck.filter(k => k[0] > 47.65 && k[0] < 50.9)); }
-lil.gl.R = { on: t => (t >= 6.3 && t < 58.81 ? 0 : 1), slide: t => clamp((t - 6.05) / 0.28, 0, 1), by: t => (t >= 6.3 && t < 7.6 ? 'L' : null) };
+lil.gl.R = { on: t => ((t >= 6.3 && t < 7.6) || (t >= 47.0 && t < 58.81) ? 0 : 1), slide: t => t < 7.6 ? clamp((t - 6.05) / 0.28, 0, 1) : 0, by: t => (t >= 6.3 && t < 7.6 ? 'L' : null) };   // BIBLE: gloves on in public; bare only for the smug wiggle and to bring him back
 lil.face = [[[0, 'normal, level, dash'], [5.9, 'normal, raised, smirk'], [7.6, 'normal, level, dash'], [12.4, 'normal, raised, o'], [13.4, 'normal, level, dash'], [19.7, 'normal, raised, o'], [21.0, 'normal, level, dash'],
   [31.3, 'wide, raised, o'], [33.9, 'normal, raised, o'], [36.0, 'normal, sad, dash'], [47.4, 'normal, level, dash'], [50.25, 'happy, raised, smile'], [50.94, 'normal, sad, dash'], [58.81, 'normal, level, dash'], [64.0, 'normal, raised, smirk']],
   [3.1, 8.9, 14.2, 22.6, 28.1, 37.5, 44.1, 49.9, 53.4, 57.0, 60.2, 65.1], [[0, -0.4, -0.2], [6.0, 0.0, -0.5], [6.7, 0.3, 0.1], [7.6, 0.0, 0.0], [12.4, 0.2, -0.8], [19.7, 0.0, 0.1], [31.3, 0.2, -0.3], [33.9, 0.0, -1.0], [47.4, 0.3, -0.6], [50.94, 0.2, -0.7], [64.0, 0.4, 0.0]]];
@@ -358,9 +359,10 @@ const book2 = (() => { // the open notebook MATERIALS TRIED on Lilia's knee (ins
 
 // ================================================================ build + contact fits (load time)
 buildC05();
+PARTS.bramKey = new THREE.PointLight(hex('#ffb070'), 0, 5, 1.3); PARTS.bramKey.position.set(3.3, 4.0, 2.1); scene.add(PARTS.bramKey);
 PARTS.celFill = new THREE.PointLight(hex('#ffa868'), 0, 4.5, 1.4); PARTS.celFill.position.set(KX + 0.3, KY + 0.2, -0.5); scene.add(PARTS.celFill);
 PARTS.nightL = [[V3(2.1, 5.2, 2.3), 9], [V3(2.9, 1.2, 2.0), 7]].map(([p, i]) => { const l = new THREE.PointLight(hex('#ffb870'), 0, 4, 1.3); l.position.copy(p); l.userData.i = i; scene.add(l); return l; });
-FORGE_VARIANTS.c05night = Object.assign({}, FORGE_VARIANTS.embers, { rain: 0, door: 0.0, doorAng: 0, lamp: 1, lantern: 0.9, fire: 0.16 });
+FORGE_VARIANTS.c05night = Object.assign({}, FORGE_VARIANTS.embers, { broken: 0, rain: 0, door: 0.0, doorAng: 0, lamp: 1, lantern: 0.9, fire: 0.16 });
 const tipL = () => { const f = KC.o.f0bL; return f.position.clone().add(V3(0, 0, 1).applyQuaternion(f.quaternion).multiplyScalar(0.036)); };
 const palmUpL = () => { const o = KC.o.glL, Z = V3(0, 0, 1).applyQuaternion(o.quaternion); return o.position.clone().addScaledVector(Z, -0.035); };
 function poseK(t) { HOME.K = kHome(t); cache.clear(); poseChar(KC, t); }
@@ -392,7 +394,7 @@ function applyMat(st) {
   if (org) MS_ORIG.copy(org); else if (rev) MS_ORIG.copy(KRH); else if (st >= 50.2 && st < 51.1) MS_ORIG.copy(KRH);
   SPREAD.uOrigin.value.copy(MS_ORIG); SPREAD.uRadius.value = !seam && rad >= 2.09 ? 99 : rad; SPREAD.uSeam.value = seam;
   const J = rig('K', st), hd = J.hc.distanceTo(MS_ORIG), ue = clamp((rad - hd + 0.1) / 0.25, 0, 1);
-  if (name === 'skin' && prev) faceMaterial(KC, 1 - ue, prev); else if (name !== 'skin') { if (prev) { const k = ue; KC.faceMats.forEach((m, i) => m.color.copy(KC.faceBase[i])); faceMaterial(KC, 1, k > 0.5 ? name : prev); } else faceMaterial(KC, ue, name); }
+  if (name === 'skin' && prev) faceMaterial(KC, 0.35 * (1 - ue), prev); else if (name !== 'skin') { if (prev) { const k = ue; faceMaterial(KC, 0.35, k > 0.5 ? name : prev); } else faceMaterial(KC, 0.35 * ue, name); }   // eyes keep their contrast (a full tint erased the pupils on diamond)
   else faceMaterial(KC, 0, null);
   return name === 'skin' ? (prev ? (rad > 2 ? 'skin' : prev) : 'skin') : name;
 }
@@ -400,7 +402,7 @@ function planksAt(t, st) {
   const J = rig('K', st), feet = [J.anL, J.anR], crash = st >= TCUT;
   const steelDent = st >= 9.5 && st < 18.8 ? 0.06 * clamp((st - 9.5) / 0.3, 0, 1) + (st >= 13.4 ? 0.03 * clamp((st - 13.4) / 1.5, 0, 1) : 0) : st >= 18.8 && st < 19.3 ? 0.09 * (1 - (st - 18.8) / 0.5) : 0;
   const tungDent = st >= 30.85 && st < TCUT ? 0.05 * EASE.in(clamp((st - 30.85) / 0.45, 0, 1)) : 0;
-  const D = Math.max(steelDent, tungDent), groan = st >= 30.85 && st < TCUT ? 0.004 * Math.sin(st * 90) : 0;
+  const D = Math.max(steelDent, tungDent, st >= 9.5 && st < 18.8 ? sinkZ(st) + 0.025 : 0), groan = st >= 30.85 && st < TCUT ? 0.004 * Math.sin(st * 90) : 0;
   for (const pl of PARTS.planks) {
     const whole = !crash || !pl.broken; pl.m.visible = whole; for (const p of pl.pieces) p.visible = !whole;
     if (!whole) continue;
@@ -513,7 +515,7 @@ S(20.01, 21.95, 'c05_s013', { cam: (t, u) => look(V3(1.72, 0.72, 0.4), V3(2.2, 1
 // s014 insert: his own diamond fingertip draws across the diamond forearm; a thin white scratch follows the nail
 S(21.95, 22.94, 'c05_s014', { cam: (t, u) => { const J = rig('K', storyT(t)); const m = J.elL.clone().lerp(J.wrL, 0.5); look(m.clone().add(V3(0.55, -0.25, 0.3)), m, 32); }, dof: 6, fg: () => K_ALL(), ov: (t, st) => scratchLine(t) });
 // s015 Bram close, hammer on the shoulder: "Hard is not tough." The clear figure soft in the foreground
-S(22.94, 25.22, 'c05_s015', { cam: (t, u) => look(V3(2.32, 1.72, 1.45), V3(2.66, 2.66, 1.2), 28), dof: 4, fg: () => C_ALL(bram) });
+S(22.94, 25.22, 'c05_s015', { cam: (t, u) => look(V3(2.62, 1.6, 1.42), V3(2.64, 2.66, 1.24), 32), dof: 4, fg: () => C_ALL(bram) });
 // s016 insert: the file rasps across the diamond forearm; sparks; the arm stays perfect
 S(25.22, 27.0, 'c05_s016', { cam: (t, u) => look(V3(2.92, 1.58, 1.12), V3(2.62, 1.92, 0.9), 38), dof: 6, fg: () => K_ALL().concat([fileP], C_ALL(bram)) });
 // s017 slow-motion replay over Bram's shoulder: the hammer meets the chest, 3 frames frozen, the crack branches like ice, chips spin off
@@ -529,7 +531,7 @@ S(31.96, 33.9, 'c05_s020', { cam: (t, u) => look(V3(0.55, 0.42, 1.55), V3(2.6, 1
   ov: (t, st) => { freezeTint(t); const s = FX.sticker(t, { t0: 32.1, t1: 33.7, big: '19.3 g/cm³', cap: 'as dense as gold', src: 'Los Alamos National Laboratory', at: [W * 0.66, H * 0.3], ang: -0.1 }); goldBars(t, 32.1, 33.7, [W * 0.66, H * 0.3], -0.1); } });
 // s021 top-down from the rafters: the hole, Bram and Lilia over its rim, dust; one last plank drops; odometer 1,300 kg
 S(33.9, 35.98, 'c05_s021', { cel: true, cam: (t, u) => look(V3(2.26, 1.62, 3.32), V3(2.2, 1.86, 0), 21 + 3 * u), dof: 0,
-  ov: (t, st) => FX.odometer(t, { t0: 34.15, value: 1300, suffix: ' kg', at: [W * 0.58, H * 0.2], anchor: V3(KX, KY, 0), size: 100, dur: 1.15, hold: 0.6 }) });
+  ov: (t, st) => FX.odometer(t, { t0: 34.15, value: 1300, suffix: ' kg', at: [W * 0.58, H * 0.2], anchor: V3(KX, KY, -1.3), size: 100, dur: 1.15, hold: 0.6 }) });
 // s022 cellar, low from the floor: he sits up in a crater of broken flags inside the shaft of light, looks up at the hole
 S(35.98, 38.0, 'c05_s022', { v: 'cellar', cel: true, cam: (t, u) => look(V3(2.5, 0.72, CEL_Z + 0.22), V3(2.15, 1.95, CEL_Z + 0.95), 19), dof: 0 });
 // s023 pan along the shelves: jar after jar smashed, pickles on the floor, brine dripping; he turns his head to follow
@@ -542,10 +544,10 @@ S(42.0, 45.16, 'c05_s025', { v: 'cellar', cel: true, cam: (t, u) => { const k = 
 // s026 insert: the coal fades on the palm; he blows; it falls apart into ash; the palm unmarked
 S(45.16, 47.02, 'c05_s026', { v: 'cellar', cel: true, cam: (t, u) => { const p = palmUpL(); look(p.clone().add(V3(0.36, 0.12, 0.32)), p.clone().add(V3(0.0, 0.0, 0.03)), 34); }, dof: 6, fg: () => K_ALL().concat([PARTS.coal], PARTS.ash.map(a => a.m)) });
 // s027 Lilia's bare right hand closes on his grey right hand; her yellow ring
-S(47.02, 48.42, 'c05_s027', { v: 'cellar', cel: true, cam: (t, u) => look(KRH.clone().add(V3(0.3, -0.38, 0.26)), KRH.clone().add(V3(0, 0, 0.01)), 36), dof: 6, fg: () => K_ALL().concat(C_ALL(lil)),
+S(47.02, 48.42, 'c05_s027', { v: 'cellar', cel: true, cam: (t, u) => look(KRH.clone().add(V3(-0.38, -0.08, 0.32)), KRH.clone().add(V3(0, 0, 0.01)), 36), dof: 6, fg: () => K_ALL().concat(C_ALL(lil)),
   ov: (t, st) => liliaRing(t) });
 // s028 two-shot: Lilia counts "one, two, three" on the fingers of her gloved hand; on three his eyes turn human, he gasps; the diamond chip catches the light
-S(48.42, 50.93, 'c05_s028', { v: 'cellar', cel: true, cam: (t, u) => look(V3(3.55, 1.5, CEL_Z + 1.0), V3(2.3, 1.55, CEL_Z + 0.78), 26), dof: 2, fg: () => K_ALL().concat(C_ALL(lil)),
+S(48.42, 50.93, 'c05_s028', { v: 'cellar', cel: true, cam: (t, u) => look(V3(3.25, 1.0, CEL_Z + 1.15), V3(2.3, 1.6, CEL_Z + 0.75), 26), dof: 2, fg: () => K_ALL().concat(C_ALL(lil)),
   ov: (t, st) => { liliaRing(t); chipGlint(t, 50.6); } });
 // s029 medium: the chalk ladder draws itself up the cellar wall beside him; under each rung a small chip breaks off and falls
 S(50.93, 53.0, 'c05_s029', { v: 'cellar', cel: true, cam: (t, u) => look(V3(2.55, 0.72, CEL_Z + 1.2), V3(2.78, 1.95, CEL_Z + 1.2), 22), dof: 0, ov: (t, st) => chalkWall(t) });
@@ -562,7 +564,7 @@ S(58.81, 60.6, 'c05_s033', { v: 'c05night', cam: (t, u) => look(V3(2.4, 4.3, 1.6
 // s033b medium: Kirito leans left to peek, Bram leans left; right, right; Bram wipes the chalk on his apron and walks off; the word stays off frame
 S(60.6, 62.45, 'c05_s033b', { v: 'c05night', cam: (t, u) => look(V3(-0.45, 4.6, 1.32), V3(1.75, 5.25, 1.12), 26), dof: 1 });
 // s034 snap zoom onto the red SUBSCRIBE button on the cloth
-S(62.45, 63.55, 'c05_s034', { v: 'c05night', cam: (t, u) => { const k = EASE.snap(clamp((t - 62.5) / 0.16, 0, 1)); look(V3(2.71, 0.55, 1.32), BTN, lerp(20, 62, k)); }, dof: 3, fg: () => ITEMS() });
+S(62.45, 63.55, 'c05_s034', { v: 'c05night', cam: (t, u) => { const k = EASE.snap(clamp((t - 62.5) / 0.16, 0, 1)); look(V3(3.25, 1.05, 1.4), BTN, lerp(20, 62, k)); }, dof: 3, fg: () => ITEMS() });
 // s035 close: he eyes the button, glances at Lilia, peels the left glove off; Bram watches flat from behind
 S(63.55, 65.35, 'c05_s035', { v: 'c05night', cam: (t, u) => look(V3(2.98, 1.95, 1.55), V3(2.68, 0.94, 1.5), 32), dof: 3, fg: () => K_ALL().concat(ITEMS()) });
 // s036 insert: the bare fingertip taps the button: the ring fills one third, click, nothing happens, the ring fades
@@ -671,7 +673,7 @@ function frameC05(tIn) {
   const t = clamp(tIn, 0, DUR - 1e-4), si = shotAt(t), Sh = SH[si], u = (t - Sh.a) / (Sh.b - Sh.a);
   let st = storyT(t); if (Sh.id === 'c05_s017') st = replayT(t);
   if (curV !== Sh.v) { forgeSetVariant(Sh.v); curV = Sh.v; }
-  cellarVis(!!Sh.cel || Sh.v === 'cellar'); for (const l of PARTS.nightL) l.intensity = Sh.v === 'c05night' ? l.userData.i : 0;
+  cellarVis(!!Sh.cel || Sh.v === 'cellar'); PARTS.bramKey.intensity = ['c05_s010', 'c05_s015'].includes(Sh.id) ? 14 : 0; for (const l of PARTS.nightL) l.intensity = Sh.v === 'c05night' ? l.userData.i : 0;
   FORGE_LIVE.lantern.position.set(...(Sh.v === 'c05night' && st < 62.45 ? [1.25, 4.95, FORGE_H - 0.42] : [2.62, 1.75, FORGE_H - 0.42]));
   // props
   clothAt(st); planksAt(t, st); mouseAt(st); puffsAt(st);
