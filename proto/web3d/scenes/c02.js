@@ -203,7 +203,7 @@ shot(8.39, 9.11, 's007c', (k, t) => { poseKid(t); const hc = KC.o.head.position.
 // ---- s007d (9.11-10.19) a small brass statue holding the handle; the kettle keeps whistling in the background
 shot(9.11, 10.19, 's007d', (k, t) => { poseKid(t); homeFrame(t, ['K'], V3(-0.42 + k * 0.04, 0.62, 1.02), V3(0.34, 0.2, 0.82), 26); HOMES.grade(8); });   // from in front, past the lever: the frozen arm up on the handle reads (from the hall it read as a slouch)
 // ---- s008 (10.19-12.6) wide hall, the statue at the door; odometer 180 kg
-shot(10.19, 12.6, 's008a', (k, t) => { poseKid(t); homeFrame(t, ['K'], V3(-0.55 + k * 0.05, 2.3, 1.3), V3(0.2, 0.25, 0.85), 24);
+shot(10.19, 12.6, 's008a', (k, t) => { poseKid(t); homeFrame(t, ['K'], V3(-0.46 + k * 0.03, 0.66, 1.0), V3(0.36, 0.22, 0.7), 19);   /* the arm up on the lever, from in front (inside the coats) */
   FX.odometer(t, { t0: 10.55, value: 180, suffix: 'kg', at: [W * 0.66, H * 0.38], anchor: KC.o.chest.position.clone(), size: 100, dur: 1.0, hold: 1.0 }); HOMES.grade(9); });
 // ---- s008b (12.6-14.6) tilt from the floor under his sneakers (the boards bow) up to the frozen face
 shot(12.6, 14.6, 's008b', (k, t) => { poseKid(t); const ft = KC.o.ftL.position.clone(), hc = KC.o.head.position.clone(), u = ss(k / 2.0);
