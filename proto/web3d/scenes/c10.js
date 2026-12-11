@@ -145,12 +145,12 @@ const DROOP = KA({ hz: 0.83, lean: 0.06, hp: 0.16, hyw: 0.18, LF: [0.07, 0.13], 
 // ---------------------------------------------------------------- s001: the crowd runs down, Kirito walks up, Lilia cuts across and skids beside him
 const L1A = V3(-3.1, KY1 + 5.6, 0), L1B = LTALK.clone(), L1DIR = L1B.clone().sub(L1A).setZ(0), L1LEN = L1DIR.length(); L1DIR.normalize();
 const L1YAW = Math.atan2(L1DIR.y, L1DIR.x), L1T0 = 0.05, L1V = 4.6, L1STOP = L1T0 + (L1LEN - 0.95) / L1V;   /* stops a step short of him (she slid into his silhouette) */
-const L1RUN = runKeysC(L1T0, { Tc: 0.56, v: L1V / LS, duty: 0.46, lift: 0.12, bob: 0.03, sw: 0.09, lean: 0.18, armZ: 1.05, armSw: 0.32 });
+const L1RUN = runKeysC(L1T0, { Tc: 0.56, v: L1V / LS, duty: 0.5, lift: 0.08, bob: 0.03, sw: 0.09, lean: 0.18, armZ: 1.05, armSw: 0.32 });
 const LSTAND = P0({ lean: 0.04, hp: -0.04, LF: [0.03, 0.11], RF: [-0.03, -0.11] });
 function lilS1(t) { if (t < L1STOP) return L1RUN(t); const r = L1RUN(L1STOP), hx = r.hx;
-  const skid = PK(LSTAND, { hx: hx + 0.32 / LS, hz: 0.74, lean: -0.18, LF: [hx + 0.55 / LS, 0.13], RF: [r.RF[0], -0.1], yaw: 0.25, LH: [0.05, 0.42, 1.1], RH: [0.0, -0.42, 1.0] });   /* leaning back into the skid, arms out for balance, clear of him */
+  const skid = PK(LSTAND, { hx: hx + 0.32 / LS, hz: 0.8, lean: -0.2, LF: [hx + 0.36 / LS, 0.13], RF: [hx - 0.12 / LS, -0.1], yaw: 0.25, LH: [0.05, 0.42, 1.1], RH: [0.0, -0.42, 1.0] });   /* leaning back into the skid, arms out for balance, clear of him */
   const st = PK(LSTAND, { hx: hx + 0.42 / LS, LF: [hx + 0.55 / LS, 0.1], RF: [hx + 0.3 / LS, -0.12], yaw: L1YAW > 0 ? 0 : -L1YAW + 0.35 - 0 , hp: -0.02 });
-  return keyed0([[L1STOP, r], [L1STOP + 0.16, skid, 'out'], [L1STOP + 0.55, st, 'io']], t); }
+  void skid; return keyed0([[L1STOP, r], [L1STOP + 0.35, PK(st, { lean: -0.12 }), 'out'], [L1STOP + 0.7, st, 'io']], t); }   /* plain braking into a stand (the skid key folded her horizontal) */
 SHOT.s001 = (t, tl) => { kUse('s001'); CROWD_ON = 's001'; LIL_ON = true;
   LIL.home = [L1A.clone().setZ(GZ(L1A.x, L1A.y)), L1YAW]; LIL.keys = lilS1; LIL.face = [[[0, 'normal, frown, dash'], [1.15, 'normal, frown, o', 0.08]], [0.7], [[0.9, 0.6, 0]]];
   const J = kJ(t), y = J.hip.y; const cy = y + 4.4 + 0.35 * tl;
