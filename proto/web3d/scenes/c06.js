@@ -260,7 +260,7 @@ S(8.4, 10.78, 'c06_s006', 'square', { cam: (t, u) => { const J = vAt(t), sd = V3
 S(10.78, 13.07, 'c06_s007', 'square', { cam: (t, u) => { const h = vey.hands.R.frame, J = vAt(t), pc = h.Wr.clone().addScaledVector(h.d, 0.08); look(pc.clone().add(ap(J.Y, 0.45, -0.55, 0.42 - 0.05 * u)), pc, 36 + 4 * u); }, dof: 7, fg: () => C_ALL(vey),
   ov: (t) => { const h = vey.hands.R.frame; FX.touchCount(t, { t0: 11.6, at: h.Wr.clone().addScaledVector(h.d, 0.08), r: 190, color: 'grey', mode: 'empty', ticks: [0.45, 9, 9], fadeAt: 1.55 }); } });
 // s008 flashback, desaturated, low from under the kitchen table: Vey at 13 holds out his hand; his mother holds it; the count fails; she lets go and turns to the sink
-S(13.07, 15.95, 'c06_s008', 'home', { cam: (t, u) => look(V3(3.05 - 0.1 * u, 1.86, 1.62), V3(2.05, 1.9, 1.0), 26), dof: 1, ov: (t) => flashTint(t, 0) });
+S(13.07, 15.95, 'c06_s008', 'home', { cam: (t, u) => look(V3(2.8 - 0.04 * u, 2.2, 0.86), V3(2.0, 1.62, 1.0), 24)   /* low, from under the table edge on the mother's side: the boy's face, his held-out hand, her hands over it */, dof: 1, ov: (t) => flashTint(t, 0) });
 // s009 timelapse on the young face: warm ghost hand-prints glow one by one and the concrete crawls over each
 S(15.95, 19.34, 'c06_s009', 'home', { cam: (t, u) => { const J = CK.rigC(vey13, t); look(J.hc.clone().add(ap(J.Mh, 0.95 - 0.3 * EASE.io(u), 0.1, 0.02)), J.hc.clone(), 34); }, dof: 4, fg: () => C_ALL(vey13), ov: (t) => { ghostPrints(t); flashTint(t, 1); } });
 // s010 low at the child's height: she toddles to him and reaches; her mother snatches her up; the balloon floats away
