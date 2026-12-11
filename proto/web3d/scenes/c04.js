@@ -217,6 +217,15 @@ function daggerMesh(len = 0.3) { const G0 = new THREE.Group();
 function knifeMesh(len = 0.26, broken = false) { const G0 = new THREE.Group(); const bl = new THREE.Shape(); bl.moveTo(0, 0); bl.lineTo(len, 0.004); bl.quadraticCurveTo(len * 0.9, 0.03, len * 0.15, 0.032); bl.lineTo(0, 0.03); bl.lineTo(0, 0);
   const bm = M(new THREE.ExtrudeGeometry(bl, { depth: 0.004, bevelEnabled: false }), steelM('#e4eaf0', '#5a626c'), 0.002); bm.position.z = -0.002; G0.add(bm);
   const hd = M(new RoundedBoxGeometry(0.11, 0.026, 0.018, 2, 0.006), mat('#5a3420', '#1e0e06'), 0.002); hd.position.set(-0.055, 0.016, 0); G0.add(hd); G0.userData.blade = bm; return G0; }
+function brokenKnife() { /* the cracked kitchen knife as two real pieces: handle half and the tip, a zigzag fracture between them */
+  const G0 = new THREE.Group(), Z = [[0.16, 0.009], [0.145, 0.016], [0.16, 0.023]];
+  const A = new THREE.Shape(); A.moveTo(0, 0); A.lineTo(0.15, 0.002); for (const [x, y] of Z) A.lineTo(x, y); A.lineTo(0.15, 0.031); A.quadraticCurveTo(0.09, 0.033, 0.042, 0.032); A.lineTo(0, 0.03); A.lineTo(0, 0);
+  const T = new THREE.Shape(); T.moveTo(0.15, 0.002); T.lineTo(0.28, 0.004); T.quadraticCurveTo(0.252, 0.03, 0.15, 0.031); for (const [x, y] of Z.slice().reverse()) T.lineTo(x, y); T.lineTo(0.15, 0.002);
+  const ex = sh => new THREE.ExtrudeGeometry(sh, { depth: 0.004, bevelEnabled: false });
+  const a = M(ex(A), steelM('#e4eaf0', '#5a626c'), 0.002); a.position.z = -0.002; G0.add(a);
+  const t = M(ex(T), steelM('#e4eaf0', '#5a626c'), 0.002); const TP = new THREE.Group(); TP.add(t); t.position.z = -0.002; TP.position.set(0.035, -0.006, 0); TP.rotation.z = -0.12; G0.add(TP);
+  const hd = M(new RoundedBoxGeometry(0.11, 0.026, 0.018, 2, 0.006), mat('#5a3420', '#1e0e06'), 0.002); hd.position.set(-0.055, 0.016, 0); G0.add(hd);
+  G0.userData.tip = TP; G0.visible = false; return G0; }
 function buildC04Props() {
   const F = SETG.forge;
   // knife rack along the left part of the back wall: hundreds of blades in rows
@@ -227,7 +236,7 @@ function buildC04Props() {
   PROP.bucket = new THREE.Group(); F.add(PROP.bucket); PROP.bucket.position.set(-0.55, 3.55, 0);
   { const bg = new THREE.CylinderGeometry(0.2, 0.17, 0.4, 24, 1, true); bg.rotateX(Math.PI / 2); const bm = steelM('#8a9098', '#2a2e34'); bm.side = THREE.DoubleSide; const b = M(bg, bm, 0.004); b.position.z = 0.2; PROP.bucket.add(b);
     for (let i = 0; i < 14; i++) { const kn = knifeMesh(0.24); kn.position.set((r() - 0.5) * 0.2, (r() - 0.5) * 0.2, 0.3 + r() * 0.08); kn.rotation.set(r() * 3, r() * 3, r() * 3); PROP.bucket.add(kn); } }
-  PROP.cracked = knifeMesh(0.28); F.add(PROP.cracked); PROP.crackLine = M(geo(...capsuleGeo(0.03, 0.0025, 0.0025)), flatM('#140c08'), 0); PROP.cracked.add(PROP.crackLine); PROP.crackLine.position.set(0.14, 0.017, 0.003); PROP.crackLine.rotation.set(Math.PI / 2, 0, 0.3);
+  PROP.cracked = knifeMesh(0.28); F.add(PROP.cracked); PROP.broken = brokenKnife(); F.add(PROP.broken); PROP.crackLine = M(geo(...capsuleGeo(0.03, 0.0025, 0.0025)), flatM('#140c08'), 0); PROP.cracked.add(PROP.crackLine); PROP.crackLine.position.set(0.14, 0.017, 0.003); PROP.crackLine.rotation.set(Math.PI / 2, 0, 0.3);
   PROP.shiny = knifeMesh(0.28); F.add(PROP.shiny);
   // grindstone on a frame (right of the hearth)
   PROP.grind = new THREE.Group(); F.add(PROP.grind); PROP.grind.position.set(-2.2, 2.2, 0);
@@ -638,11 +647,11 @@ shot(44.44, 46.96, 'forge:fire', (k, d) => {
 });
 // ---- s019 (46.96-48.46) "It is real." push in on a rejected blade in the scrap bucket, split clean across the middle
 shot(46.96, 48.46, 'forge:fire', (k, d) => {
-  PROP.cracked.visible = true; const B0 = PROP.bucket.position.clone().add(V3(0.02, 0.0, 0.6)); PROP.cracked.position.copy(B0); PROP.cracked.rotation.set(0, 0, 0.5);   /* on top of the pile, clear of the other blades */
-  PROP.cracked.scale.setScalar(1.5); PROP.crackLine.visible = false; POST.push(() => { PROP.cracked.scale.setScalar(1); PROP.crackLine.visible = true; });
-  over(() => { PROP.cracked.updateMatrixWorld(true); const [x0, y0] = P2(PROP.cracked.localToWorld(V3(0.15, 0.0, 0))), [x1, y1] = P2(PROP.cracked.localToWorld(V3(0.15, 0.03, 0))); const r = rng(7);   /* the split: a dark zigzag gap clean across the blade */
-    void x1; void y1; g.save(); g.strokeStyle = '#120a06'; g.lineWidth = 12; g.lineJoin = 'miter'; g.beginPath(); for (let i = 0; i <= 6; i++) { const u = i / 6, w = (i % 2 ? 1 : -1) * 10 * r(); g[i ? 'lineTo' : 'moveTo'](x0 + w * 1.6, y0 - 55 + 110 * u); } g.stroke(); g.restore(); });
-  camL(k, d, [B0.clone().add(V3(0.35, -0.45, 0.4)), B0.clone().add(V3(0.1, 0.03, 0))], [B0.clone().add(V3(0.18, -0.22, 0.22)), B0.clone().add(V3(0.13, 0.03, 0))], 34, 40);
+  const B0 = PROP.bucket.position.clone().add(V3(0.02, 0.0, 0.6)); PROP.broken.visible = true; PROP.broken.position.copy(B0); PROP.broken.rotation.set(0, 0, 0.5);   /* two real pieces on top of the pile, the tip knocked off by a finger's width */
+  PROP.broken.scale.setScalar(1.5); const wasC = PROP.cracked.visible; PROP.cracked.visible = false; POST.push(() => { PROP.broken.visible = false; PROP.cracked.visible = wasC; });
+  over(() => { PROP.broken.updateMatrixWorld(true); const r = rng(7);   /* a bright fresh fracture face along both edges of the break */
+    g.save(); g.strokeStyle = '#fffbe8'; g.shadowColor = '#ffffff'; g.shadowBlur = 8; g.lineWidth = 3; for (const [ox, node] of [[0, PROP.broken], [0, PROP.broken.userData.tip]]) { g.beginPath(); [[0.15, 0.003], [0.16, 0.009], [0.145, 0.016], [0.16, 0.023], [0.15, 0.03]].forEach(([x, y], i) => { const [px, py] = P2(node.localToWorld(V3(x + ox, y, 0.003))); g[i ? 'lineTo' : 'moveTo'](px, py); }); g.stroke(); } void r; g.restore(); });
+  camL(k, d, [B0.clone().add(V3(0.35, -0.45, 0.4)), B0.clone().add(V3(0.1, 0.03, 0))], [B0.clone().add(V3(0.32, -0.2, 0.32)), B0.clone().add(V3(0.2, 0.1, 0))], 34, 40);   /* the push-in ends on the break, both pieces in frame */
 });
 // ---- s020 (48.46-52.47) blueprint: a hot bar dunked too fast; the shell goes dark and squeezes, the core stays hot; cracks open from the inside out; sticker (FACT)
 shot(48.46, 52.47, 'forge:fire', (k, d) => {
