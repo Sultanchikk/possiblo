@@ -40,8 +40,8 @@ const TX = {
   bag: texCanvas(256, 320, (c, w, h) => { c.fillStyle = '#c49a64'; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(90,60,30,0.2)'; for (let i = 0; i < 30; i++) c.fillRect(0, Math.random() * h, w, 2); c.fillStyle = '#5a3a1a'; c.font = 'bold 40px "PB Display", sans-serif'; c.textAlign = 'center'; c.fillText('HARDWARE', w / 2, h * 0.45); }),
   window: texCanvas(256, 256, (c, w, h) => { c.fillStyle = '#ffcf7a'; c.fillRect(0, 0, w, h); c.fillStyle = '#e8a040'; c.fillRect(0, h * 0.6, w, h * 0.4); c.fillStyle = '#5a3a2a'; c.fillRect(w / 2 - 4, 0, 8, h); c.fillRect(0, h / 2 - 4, w, 8); c.fillStyle = 'rgba(40,20,10,0.4)'; c.fillRect(w * 0.6, h * 0.2, 40, 90); }),
 };
-const MT = {
-  floor: tmat(rep(TX.concrete, 2, 2), '#2e2c28', { mid: '#5e5a52' }), wall: tmat(rep(TX.blocks, 2, 1), '#2a3226', { mid: '#5a6850' }), peg: tmat(TX.peg, '#3a2a14', { mid: '#7a5a34' }),
+const MT = {   // floor/wall: close mid tones so the bulb's falloff steps read as soft pools, not cut-outs
+  floor: tmat(rep(TX.concrete, 2, 2), '#3a3732', { mid: '#8a857a', step: 0.5 }), wall: tmat(rep(TX.blocks, 2, 1), '#2e3a2a', { mid: '#78886c', step: 0.5 }), peg: tmat(TX.peg, '#3a2a14', { mid: '#7a5a34' }),
   wood: toon('#9a6a3a', '#3a2410', { rim: '#ffd8a0', rimAmt: 0.6, mid: '#6a4424' }), steel: toon('#b8c0c8', '#3a4048', { rim: '#ffffff', rimAmt: 0.9, mid: '#7a828a' }),
   dark: toon('#3a3a40', '#101014', { rim: '#ffd8a0', rimAmt: 0.6 }), red: toon('#e03a2a', '#5a0e08', { rim: '#ffd0b0', rimAmt: 0.8, mid: '#a01e14' }), blue: toon('#3a6ab0', '#10203a', { rim: '#ffd8a0', rimAmt: 0.6 }),
   yellow: toon('#e8b830', '#5a3a08', { rim: '#fff0c0', rimAmt: 0.7 }), green: toon('#4a8a4a', '#14301a', { rim: '#e0ffc0', rimAmt: 0.6 }), card: toon('#b08a58', '#4a3418', { rim: '#ffd8a0', rimAmt: 0.5, mid: '#86663e' }),
@@ -71,11 +71,17 @@ function build() {
   plane(14, 10, MT.asphalt, V3(0, -5, -0.01), V3(0, 0, 1), V3(0, 1, 0));
   { const refl = new Reflector(new THREE.PlaneGeometry(10, 8), { textureWidth: W / 3, textureHeight: H / 3, color: 0x555a66, clipBias: 0.003 }); refl.position.set(0, -4.2, -0.012); scene.add(refl); }
   const wet = plane(14, 10, toon('#2a2c34', '#0c0d10', { rimAmt: 0 }), V3(0, -5, -0.005), V3(0, 0, 1), V3(0, 1, 0)); wet.material.transparent = true; wet.material.opacity = 0.6;
-  const pole = cyl(0.06, 5, MT.dark, [-3.2, -6, 2.5], 0.004); pole.rotation.x = Math.PI / 2; pole.rotation.x = 0; pole.geometry = new THREE.CylinderGeometry(0.06, 0.08, 5, 12); pole.geometry.rotateX(Math.PI / 2); pole.children[0].geometry = pole.geometry;
-  box(0.6, 0.15, 0.08, MT.dark, [-2.95, -6, 4.95], 0.004); const lampG = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 8), flatM('#ffe2a0', 1.6)); lampG.position.set(-2.7, -6, 4.86); scene.add(lampG);
+  const pole = cyl(0.06, 5, MT.dark, [-3.6, -2.2, 2.5], 0.004); pole.rotation.x = Math.PI / 2; pole.rotation.x = 0; pole.geometry = new THREE.CylinderGeometry(0.06, 0.08, 5, 12); pole.geometry.rotateX(Math.PI / 2); pole.children[0].geometry = pole.geometry;
+  box(0.6, 0.15, 0.08, MT.dark, [-3.35, -2.2, 4.95], 0.004); const lampG = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 8), flatM('#ffe2a0', 1.6)); lampG.position.set(-3.1, -2.2, 4.86); scene.add(lampG);
   const house = box(8, 0.5, 4, toon('#3a3448', '#141020', { rim: '#8a7aa8', rimAmt: 0.6 }), [2, -9.5, 2], 0.004); void house;
   for (const [x, z] of [[0.5, 1.6], [3.2, 1.6], [3.2, 3.0]]) plane(1.0, 0.9, new THREE.MeshBasicMaterial({ map: TX.window }), V3(x, -9.24, z), V3(0, 1, 0));
   const roof = M(new THREE.ConeGeometry(5.8, 1.6, 4), toon('#2a2230', '#0c0a10', { rim: '#6a5a88', rimAmt: 0.6 }), 0.004); roof.position.set(2, -9.5, 4.8); roof.rotation.set(Math.PI / 2, Math.PI / 4, 0); roof.scale.set(1, 1, 0.25);
+  { const sky = texCanvas(512, 256, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#05070f'); gr.addColorStop(1, '#1c2238'); c.fillStyle = gr; c.fillRect(0, 0, w, h); const r = rng(5); for (let i = 0; i < 120; i++) { c.fillStyle = `rgba(255,255,255,${r() * 0.6})`; c.fillRect(r() * w, r() * h * 0.7, 1.5, 1.5); } });
+    plane(80, 30, new THREE.MeshBasicMaterial({ map: sky, fog: false }), V3(0, -30, 10), V3(0, 1, 0));
+    const fenceM = toon('#d8d2c4', '#4a463c', { rim: '#ffd890', rimAmt: 0.5 }), hedgeM = toon('#2e4a2a', '#0c160c', { rim: '#8ab0ff', rimAmt: 0.5 });
+    for (let y = -1.5; y > -14; y -= 0.16) box(0.08, 0.025, 1.0, fenceM, [4.2, y, 0.5], 0.002); for (const z of [0.3, 0.8]) box(0.03, 12.6, 0.06, fenceM, [4.17, -7.8, z], 0.002);
+    for (let i = 0; i < 14; i++) { const hb = M(geo(...ellipGeo(0.7, 0.9, 0.8, 14, 8)), hedgeM, 0.004); hb.position.set(5.2 + (i % 2) * 0.3, -1.8 - i * 0.9, 0.7); }
+    for (let i = 0; i < 6; i++) { const tr = M(geo(...ellipGeo(1.6, 1.6, 2.2, 14, 8)), hedgeM, 0.005); tr.position.set(7 + (i % 3) * 3, -14 - i * 2.2, 3.2); } }
   // ---- workbench along the back wall
   const top = M(new RoundedBoxGeometry(3.0, 0.75, 0.07, 2, 0.01), MT.wood, 0.003); top.position.set(0.4, 5.55, 0.9);
   for (const x of [-1.0, 1.8]) for (const y of [5.25, 5.85]) box(0.07, 0.07, 0.88, MT.wood, [x, y, 0.44], 0.003);
@@ -87,7 +93,7 @@ function build() {
   const nb = box(0.34, 0.25, 0.015, MT.blue, [0.35, 5.4, 0.945], 0.002); void nb; const pg = plane(0.32, 0.23, tmat(TX.note, '#8a8270'), V3(0.35, 5.4, 0.954), V3(0, 0, 1), V3(0, 1, 0)); pg.rotation.z += 0.1;
   const bag = M(new RoundedBoxGeometry(0.25, 0.16, 0.32, 2, 0.02), MT.card, 0.002); bag.position.set(0.95, 5.55, 1.1); plane(0.24, 0.3, tmat(TX.bag, '#6a4a24'), V3(0.95, 5.468, 1.1), V3(0, -1, 0));
   const ball = M(new THREE.SphereGeometry(0.11, 24, 16), MT.red, 0.003); ball.position.set(-0.45, 5.35, 1.05);
-  const glass = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.8), new THREE.MeshBasicMaterial({ color: hex('#bfe0ff'), transparent: true, opacity: 0.18, side: THREE.DoubleSide })); glass.position.set(-1.35, 5.2, 1.3); glass.rotation.set(Math.PI / 2 - 0.25, 0, 0.1); scene.add(glass);
+  const glass = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.8), new THREE.MeshBasicMaterial({ color: hex('#bfe0ff'), transparent: true, opacity: 0.18, side: THREE.DoubleSide })); glass.position.set(-0.75, 5.72, 1.33); glass.rotation.set(Math.PI / 2 - 0.22, 0, 0.0);   // stands on the bench, leaning back against the pegboard scene.add(glass);
   const gEdge = new THREE.LineSegments(new THREE.EdgesGeometry(glass.geometry), new THREE.LineBasicMaterial({ color: hex('#e8f6ff') })); glass.add(gEdge);
   const cooler = M(new RoundedBoxGeometry(0.6, 0.4, 0.4, 3, 0.03), toon('#2a8ad8', '#0a2a50', { rim: '#d0f0ff', rimAmt: 0.7 }), 0.003); cooler.position.set(-2.2, 4.6, 0.2);
   const ice = M(new RoundedBoxGeometry(0.4, 0.28, 0.22, 2, 0.03), toon('#e0f6ff', '#7ab0d0', { rim: '#ffffff', rimAmt: 1 }), 0.002); ice.position.set(-2.2, 4.6, 0.48);
@@ -108,7 +114,7 @@ function build() {
 }
 function lighting() {
   const L = new THREE.PointLight(hex('#ffbe6a'), 3.2, 7, 2.0); L.castShadow = true; L.shadow.mapSize.set(1024, 1024); L.shadow.bias = -0.002; L.shadow.radius = 2; scene.add(L); window.BULBL = L;
-  const street = new THREE.SpotLight(hex('#ffd890'), 16, 14, 0.7, 0.9, 1.4); street.position.set(-2.7, -6, 4.8); street.target.position.set(-1.2, -2, 0); scene.add(street); scene.add(street.target);
+  const street = new THREE.SpotLight(hex('#ffd890'), 16, 14, 0.7, 0.9, 1.4); street.position.set(-3.1, -2.2, 4.8); street.target.position.set(-2.4, -2.6, 0); scene.add(street); scene.add(street.target);
   const moon = new THREE.DirectionalLight(hex('#5a70b0'), 0.12); moon.position.set(3, -6, 6); scene.add(moon);
 }
 function live(t) {

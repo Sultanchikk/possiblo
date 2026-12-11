@@ -21,6 +21,9 @@ Every session adds what it learned here, so the next session starts smarter. New
 - A ceiling made with `plane(..., V3(0, 0, -1))` vanished (up vector parallel to the normal → degenerate lookAt) → floors and ceilings always pass `up = V3(0, 1, 0)` → `scenes/set_home.js` (bx-fx).
 - Walls made of `plane()` don't cast shadows, so a sun spot lit the whole kitchen → set `castShadow = true` on walls and cut window holes from wall pieces → `scenes/set_home.js`.
 
+- Kirito's band tails came back in one shot: `poseChar()` → `setGeo()` sets `visible = true` on every rebuilt mesh → hide band/tails after EVERY `poseChar` call (or use the core `K_BAND` flag) → `scenes/fx_devices.js` (bx-fx).
+- A `//` comment pasted mid-line swallowed a locker's `position.set` and every locker sat at the origin, invisible → comments only at the end of a line → `scenes/set_school.js` (bx-fx).
+
 ## Motion (poses, timing, contact)
 - A character on a raised floor had hands at floor-0 height → hands relative to `home.z` → `core/engine.js` `rig()`.
 - Character faced away from the main camera → choose yaw so the main camera sees him 3/4 front → README gotcha.

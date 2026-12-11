@@ -164,7 +164,7 @@ function build() {
 const SUNP = V3(7.5, 1.0, 4.0), SUNT = V3(-0.4, 2.2, 0.0);
 function lighting() {
   const sun = new THREE.SpotLight(hex('#ffc887'), 420, 20, 0.16, 0.2, 1.2); sun.position.copy(SUNP); sun.target.position.copy(SUNT); scene.add(sun); scene.add(sun.target);
-  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0003; sun.shadow.camera.near = 2; sun.shadow.camera.far = 14;
+  sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02; sun.shadow.camera.near = 2; sun.shadow.camera.far = 14;
   const hall = new THREE.PointLight(hex('#ffdcb0'), 2.2, 6, 1.4); hall.position.set(0, 1.6, 2.3); scene.add(hall);
   const doorL = new THREE.PointLight(hex('#ffe4c0'), 1.4, 3, 1.4); doorL.position.set(0.2, 1.2, 1.0); scene.add(doorL);
   const kit = new THREE.PointLight(hex('#ffd8a0'), 1.4, 4, 1.4); kit.position.set(2.6, 2.2, 2.0); scene.add(kit);
