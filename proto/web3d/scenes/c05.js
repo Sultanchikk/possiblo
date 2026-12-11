@@ -532,9 +532,9 @@ S(27.0, 29.3, 'c05_s017', { cam: (t, u) => look(V3(3.2, 1.55, 1.95), V3(2.36, 1.
 S(29.3, 30.55, 'c05_s018', { cam: (t, u) => look(C_TUNG.clone().add(V3(0.08, -0.3, 0.17)), C_TUNG.clone().add(V3(-0.02, 0, 0.0)), 40), dof: 7, fg: () => K_ALL().concat(ITEMS()),
   ov: (t, st) => FX.touchCount(t, { t0: 29.35, at: C_TUNG, r: 150, ticks: [0.22, 0.48, 0.74], pace: 'mid', tint: '#9a9ca4' }) });
 // s018b wide: one beat, the floor groans, he drops straight down like a lift; Bram does not move; Lilia jerks her feet up
-S(30.55, 31.96, 'c05_s018b', { cam: (t, u) => look(V3(0.55, 0.42, 1.55), V3(2.6, 1.7, 0.72), 19), dof: 0 });
+S(30.55, 31.96, 'c05_s018b', { cam: (t, u) => look(V3(3.05, -0.25, 1.6), V3(2.4, 1.95, 0.82), 19), dof: 0 });
 // s020 freeze on the crash instant + sticker 19.3 g/cm3
-S(31.96, 33.9, 'c05_s020', { cam: (t, u) => look(V3(0.55, 0.42, 1.55), V3(2.6, 1.7, 0.72), 19), dof: 0,
+S(31.96, 33.9, 'c05_s020', { cam: (t, u) => look(V3(3.05, -0.25, 1.6), V3(2.4, 1.95, 0.82), 19), dof: 0,
   ov: (t, st) => { freezeTint(t); const s = FX.sticker(t, { t0: 32.1, t1: 33.7, big: '19.3 g/cm³', cap: 'as dense as gold', src: 'Los Alamos National Laboratory', at: [W * 0.17, H * 0.24], ang: -0.1 }); goldBars(t, 32.1, 33.7, [W * 0.17, H * 0.24], -0.1); } });
 // s021 top-down from the rafters: the hole, Bram and Lilia over its rim, dust; one last plank drops; odometer 1,300 kg
 S(33.9, 35.98, 'c05_s021', { cel: true, cam: (t, u) => look(V3(KX + 0.03, KY - 0.03, 1.2 + 0.2 * u), V3(KX + 0.02, KY, -2.6), 15), dof: 0,
