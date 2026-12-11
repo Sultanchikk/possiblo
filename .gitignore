@@ -9,3 +9,6 @@ refs_web/
 *.key
 .env
 proto/web3d/out/
+
+# renders and previews stay out of git
+*.mp4
