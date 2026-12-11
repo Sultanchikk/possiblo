@@ -243,7 +243,7 @@ shot('s002g', 0, (t, k) => {
 });
 // s003: Vey's iron fist at his side, steaming, rain dripping off the knuckles | freeze: Bram's calm face as he took the hammer | freeze: the boots and the stopped shadow
 shot('s003', 0, (t, k) => {
-  useSet('forge', 'embers'); hideAll(); anvil(1, true); setVey(t, true); FORGE_LIVE.doorG.rotation.z = 1.6;
+  useSet('forge', 'embers'); hideAll(); anvil(0.6, false); setVey(t, true); FORGE_LIVE.doorG.rotation.z = 1.6;
   const J = CK.rigC(VY, t), fist = J.wrR.clone().addScaledVector(J.wrR.clone().sub(J.elR).normalize(), 0.12 * J.s);
   const out = fist.clone().sub(J.hip); out.z = 0; out.normalize(); look(fist.clone().addScaledVector(out, 1.0).add(V3(0, 0, 0.35)), fist.clone().add(V3(0, 0, 0.1)), 34);
   chdSteam(t, [{ p: fist, n: 14, life: 1.5, rise: 0.5, spread: 0.08, size: 0.14, op: 0.32, jit: 0.15, seed: 6 }]);
@@ -319,7 +319,7 @@ shot('s010', 2.42, (t, k) => {
 // s012: flashback, hands only: Bram's still fingers locked on the handle on the floor; Vey's iron fingertips come down, stop an inch above; the grey ring ticks once, cracks; they pull back
 const VEY_HAND = CK.makeHand([], IRON, null, 0.008); for (const m of [VEY_HAND.palm, ...VEY_HAND.f.flat(), ...VEY_HAND.th]) m.scale.setScalar(1.9); const VEY_ARM = M(geo(...capsuleGeo(1.0, 0.13, 0.11, 18, 4)), IRON, 0.008);
 shot('s012', 0, (t, k) => {
-  useSet('forge', 'embers'); hideAll(); anvil(1, true);
+  useSet('forge', 'embers'); hideAll(); anvil(0.6, false);
   const c = V3(0.6, 5.1, 0.09), d = V3(1, 0.25, 0).normalize();
   SKY.visible = true; SKY.position.copy(c).add(V3(0, 0, -0.02)); SKY.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0, 0, 1).cross(d).normalize(), d, V3(0, 0, 1)));
   for (const [s, off, sd] of [['L', -0.05, 1], ['R', 0.06, -1]]) { const H2 = OLD_BRAM_HANDS[s]; const wr = c.clone().addScaledVector(d, off).add(V3(0, -0.1 * sd, 0.03)); CK.poseHand(H2, wr, V3(0, sd, -0.15).normalize(), d.clone().multiplyScalar(-sd), sd, { [s + 'Hc']: CURL.grip, [s + 'Hr']: 0 }, s, 1.12); CK.handVisible(H2, true); }
@@ -342,7 +342,7 @@ shot('s013', 0, (t, k) => {
 });
 // s014: dawn, from deep inside, LOW on the floor: the snapped hammer in the foreground; the broken door swings in; Kirito in the shaft of light, gloves on, out of breath
 shot('s014', 0, (t, k) => {
-  useSet('forge', 'dawn'); hideAll(); anvil(1, true); SLAB.visible = true; SLAB.position.set(-0.3, 5.55, 0.045); SLAB.rotation.set(0, 0, 0.3);
+  useSet('forge', 'dawn'); hideAll(); anvil(0.6, false); SLAB.visible = true; SLAB.position.set(-0.3, 5.55, 0.045); SLAB.rotation.set(0, 0, 0.3);
   SNAP.visible = true; SNAP.position.copy(HAM_FLOOR); SNAP.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0, 0, 1).cross(V3(1, 0.25, 0).normalize()), V3(1, 0.25, 0).normalize(), V3(0, 0, 1)));
   PIECE.visible = true; PIECE.position.set(1.0, 4.6, 0.03); PIECE.rotation.set(0, Math.PI / 2, 0.7);
   FORGE_LIVE.doorG.rotation.z = 1.2 + 0.3 * EASE.out(clamp(k / 0.6, 0, 1));
@@ -353,7 +353,7 @@ shot('s014', 0, (t, k) => {
 });
 // s015: level medium in the doorway, his breath fogs, he looks round for Bram | s016: close, his mouth opens on the first word and nothing comes out
 shot('s015', 0, (t, k) => {
-  useSet('forge', 'dawn'); hideAll(); anvil(1, true); SLAB.visible = true; SNAP.visible = true; PIECE.visible = true; FORGE_LIVE.doorG.rotation.z = 1.5;
+  useSet('forge', 'dawn'); hideAll(); anvil(0.6, false); SLAB.visible = true; SNAP.visible = true; PIECE.visible = true; FORGE_LIVE.doorG.rotation.z = 1.5;
   kitiro(t, true, [K_DOOR, Math.PI - 0.25], kDawn); const J = rig('K', story(t));
   if (k < 1.3) look(J.hc.clone().add(V3(-2.3, 0.75, -0.25)), J.hc.clone().add(V3(0, 0, -0.35)), 30 + 4 * k);
   else look(J.hc.clone().add(ap(J.Mh, 1.2, -0.2, 0.0)), J.hc.clone().add(V3(0, 0, -0.05)), 42);
@@ -380,7 +380,7 @@ const KF8 = CHD.kFace;
 const DRIP = V3(HAM_FLOOR.x + 0.35, HAM_FLOOR.y - 0.6, 0.006);
 const PUDDLE = new THREE.Mesh(new THREE.CircleGeometry(0.22, 28), new THREE.MeshBasicMaterial({ color: hex('#9aa4b4'), transparent: true, opacity: 0.35 })); PUDDLE.position.copy(DRIP); scene.add(PUDDLE);
 const RINGS = Array.from({ length: 3 }, () => { const m = new THREE.Mesh(new THREE.RingGeometry(0.03, 0.04, 24), new THREE.MeshBasicMaterial({ color: hex('#ffffff'), transparent: true, opacity: 0.6 })); m.position.copy(DRIP).add(V3(0, 0, 0.002)); scene.add(m); return m; });
-function dawnRoom(t) { anvil(1, true); SLAB.visible = true; SLAB.position.set(-0.3, 5.55, 0.045); SLAB.rotation.set(0, 0, 0.3); PIECE.visible = true; PUDDLE.visible = true; FORGE_LIVE.doorG.rotation.z = 1.5;
+function dawnRoom(t) { anvil(0.6, false); SLAB.visible = true; SLAB.position.set(-0.3, 5.55, 0.045); SLAB.rotation.set(0, 0, 0.3); PIECE.visible = true; PUDDLE.visible = true; FORGE_LIVE.doorG.rotation.z = 1.5;
   RINGS.forEach((m, i) => { const u = (t * 0.9 + i / 3) % 1; m.scale.setScalar(0.5 + u * 4); m.material.opacity = 0.6 * (1 - u); m.visible = true; }); }
 function snapInHand(t) { const J = rig('K', story(t)); const held = t >= T.grab + 0.15; SNAP.visible = true;
   if (!held) { SNAP.position.copy(HAM_FLOOR); SNAP.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0, 0, 1).cross(V3(1, 0.25, 0).normalize()), V3(1, 0.25, 0).normalize(), V3(0, 0, 1))); return; }
