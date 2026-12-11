@@ -114,7 +114,7 @@ const KEYS_A = [[0, A0], [15.95, A0],
   [18.05, KP({ hp: 0.5, hyw: -0.25, twist: -0.05, LH: [0.06, 0.27, 0.78], cL: 0.4, prR: 0.25, cR: 0.88, lean: 0.1 }), 'io'],
   [18.55, KP({ hp: 0.45, hyw: -0.2, twist: -0.12, RH: [0.2, -0.24, 0.9], prR: 0.5, cR: 1.0, LH: [0.06, 0.27, 0.78], cL: 0.4, lean: 0.12 }), 'io'],
   [19.15, KP({ yaw: -0.5, hp: 0.4, hyw: -0.15, twist: -0.2, hx: 0.12, RF: [0.1, -0.13], RH: [0.72, -0.18, 1.2], prR: 0.9, cR: 1.0, LH: [0.1, 0.26, 0.82], cL: 0.45, lean: 0.28, poleR: [-0.2, -1, -0.3] }), 'io'],
-  [19.3, KP({ yaw: -0.5, hp: 0.45, hyw: -0.15, twist: -0.2, hx: 0.12, RF: [0.1, -0.13], RH: [0.72, -0.18, 1.2], prR: 0.9, cR: 0.08, LH: [0.1, 0.26, 0.82], cL: 0.45, lean: 0.28, poleR: [-0.2, -1, -0.3] }), 'out'],
+  [19.42, KP({ yaw: -0.5, hp: 0.45, hyw: -0.15, twist: -0.2, hx: 0.12, RF: [0.1, -0.13], RH: [0.72, -0.18, 1.2], prR: 0.9, cR: 0.08, LH: [0.1, 0.26, 0.82], cL: 0.45, lean: 0.28, poleR: [-0.2, -1, -0.3] }), 'out'],
   [20.6, KP({ yaw: -0.5, hp: 0.55, hyw: -0.1, twist: -0.15, hx: 0.12, RF: [0.1, -0.13], RH: [0.66, -0.2, 1.12], prR: 0.9, cR: 0.15, LH: [0.1, 0.26, 0.82], cL: 0.45, lean: 0.3, poleR: [-0.2, -1, -0.3] }), 'io']];
 // ---- B/C: the climb, the glove in his teeth, the palm on the stone cheek (home KC_AT, facing the stone face)
 const C0 = KP({ lean: 0.1, hp: 0.05, cL: 0.5, cR: 0.25, LH: [-0.28, 0.32, 0.92], RH: [0.45, -0.12, 1.32], prR: 0.0, poleL: [-0.2, 0.9, -0.6], poleR: [-0.4, -0.8, -0.5] });
@@ -166,7 +166,7 @@ function marks(t) {
 const HAM = CK.hammerProp({ len: 0.34 }); for (const m of HAM.children) if (m.material && m.material.userData && m.material.userData.U && m.material.userData.U.uBase) { }
 HAM.children[1].material = CK.toonT('#7a8290', '#1a1c22', { map: CK.TX.steel, ts: 14, rim: '#e8f0ff', rimAmt: 1, spec: 0.6, specCol: '#f4f8ff', mid: '#4a505a' });
 HAM.children[2].material = HAM.children[1].material;
-const HAM_T0 = 19.25;   // release
+const HAM_T0 = 19.38;   // release
 function hammer(t) {
   if (t < HAM_T0) { const gl = KC.o.glR, X = V3(1, 0, 0).applyQuaternion(gl.quaternion), Y = V3(0, 1, 0).applyQuaternion(gl.quaternion), Z = X.clone().cross(Y);
     HAM.position.copy(gl.position).addScaledVector(Z, -0.022).addScaledVector(X, 0.012); HAM.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z)); HAM.visible = true; HAM.userData.p0 = HAM.position.clone(); HAM.userData.q0 = HAM.quaternion.clone(); return; }
@@ -281,7 +281,7 @@ const SHOTS = [
   { id: 's010', a: 15.89, b: 17.29, v: 'cooling', dof: 1, cam: u => [MEET_A.clone().add(V3(-1.75, 0.45, 0.42)), MEET_A.clone().add(V3(0.35, 0.05, 0.22)), 30] },
   { id: 's011', a: 17.29, b: 18.2, v: 'cooling', cam: u => { const f = V3(Math.cos(YAW_A), Math.sin(YAW_A), 0), r = V3(f.y, -f.x, 0); return [KA.clone().addScaledVector(f, 0.62).addScaledVector(r, 1.25).add(V3(0, 0, 1.22)), KA.clone().add(V3(0, 0, 1.35)), 24]; } },
   { id: 's012', a: 18.2, b: 19.18, v: 'cooling', dof: 1, cam: u => { const J = rig('K', 18.7), f = V3(Math.cos(YAW_A), Math.sin(YAW_A), 0), r = V3(f.y, -f.x, 0); const m = J.wrR.clone().lerp(J.elR, 0.3); return [m.clone().addScaledVector(r, 0.25).addScaledVector(f, 0.55).add(V3(0, 0, -0.08)), m.clone().addScaledVector(f, 0.05), 32 + 8 * EASE.io(u)]; } },
-  { id: 's013', a: 19.18, b: 20.58, v: 'cooling', cam: u => { const p = HAM.position.clone(), p0 = HAM.userData.p0 || p; return [p0.clone().add(V3(-1.7, -0.9, 0.35 - 2.4 * EASE.io(u))), lerpV(p0, V3(p.x, p.y, Math.max(p.z, 0.15)), EASE.io(tr(u, 0.05, 0.85))), 34]; } },
+  { id: 's013', a: 19.18, b: 20.58, v: 'cooling', cam: u => { const p = HAM.position.clone(), p0 = HAM.userData.p0 || p; return [V3(-4.9, 6.2, 8.4), lerpV(p0.clone().add(V3(0, 0, -0.1)), V3(p.x, p.y, Math.max(p.z, 0.0)), EASE.io(tr(u, 0.1, 0.85))), lerp(34, 26, EASE.io(u))]; } },
   { id: 's014', a: 20.58, b: 22.08, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 0.95).add(V3(0, 0, -0.04)), VHC.clone().add(V3(0, 0, 0.0)), 42] },
   { id: 's015', a: 22.08, b: 24.08, v: 'cooling', mem: 'hands' },
   { id: 's016', a: 24.08, b: 26.18, v: 'cooling', cam: u => { const k = EASE.io(u); return [KC_AT.clone().addScaledVector(CAMSIDE, 6.5).addScaledVector(VF, 1.6).add(V3(0, 0, lerp(-1.6, 0.9, k))), KC_AT.clone().addScaledVector(VF, lerp(0.7, 0.1, k)).add(V3(0, 0, lerp(0.3, 1.2, k))), 26]; } },
