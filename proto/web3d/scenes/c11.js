@@ -48,6 +48,7 @@ const T_PUNCH = 40.95, T_TIP = 41.95;
 // ================================================================ props: the tungsten rod, the lava pool, the porch, a crack in the right forearm, the crowd on the bridge
 const ROD = M(geo(...capsuleGeo(0.42, 0.018, 0.018, 12, 3)), toon('#7c7e86', '#26272d', { rim: '#d8dbe4', rimAmt: 0.7, mid: '#55575f' }), 0.003); ROD.visible = false;
 const LAVAPOOL = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.MeshBasicMaterial({ color: hex('#ff6a1a'), transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false })); LAVAPOOL.visible = false; scene.add(LAVAPOOL);
+KNUCKLE_ONLY = true;   // lead: one glove look s018-s034 (white, orange glow at the knuckles)
 const PORCH = new THREE.Group(); scene.add(PORCH); { const wood = toon('#9a6a3e', '#3a220e', { rim: '#ffc890', rimAmt: 0.8, mid: '#6a4626' });
   const add = (g2, p) => { const m = M(g2, wood, 0.006); PORCH.add(m); m.position.set(...p); return m; };
   add(new THREE.BoxGeometry(1.6, 3.2, 0.12), [0, 0, 0.2]); for (const y of [-1.5, 1.5]) for (const x of [-0.75, 0.75]) add(new THREE.BoxGeometry(0.1, 0.1, 0.3), [x, y, 0.08]);   // deck on short legs on the pavement for (const y of [-1.5, 0, 1.5]) add(new THREE.BoxGeometry(0.1, 0.1, 2.6), [-0.75, y, 1.8]);
