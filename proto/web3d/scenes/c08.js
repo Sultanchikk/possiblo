@@ -57,8 +57,20 @@ const SLAB = M(new THREE.BoxGeometry(0.55, 0.32, 0.09), CK.CONC(), 0.008);
 const PLANKS = Array.from({ length: 6 }, (_, i) => M(new THREE.BoxGeometry(0.06, 0.16, 0.9 + (i % 3) * 0.25), toon('#7a4a2a', '#2a1408', { rim: '#ffb070', mid: '#5a3420' }), 0.006));
 const IRON = toon('#565c68', '#0e1014', { rim: '#d8e2ff', rimAmt: 1.0, mid: '#2c3038' });
 // a dent in the iron forearm: a dark dished ellipse with 4 knuckle pits, glued to the forearm
-const DENT = new THREE.Group(); { const dm = toon('#2a2e36', '#0a0b0e', { rim: '#c8d0e0', rimAmt: 0.9 }); const d0 = M(geo(...ellipGeo(0.06, 0.08, 0.012, 18, 8)), dm, 0.004); scene.remove(d0); DENT.add(d0);
-  for (let i = 0; i < 4; i++) { const p = M(geo(...ellipGeo(0.016, 0.017, 0.008, 10, 6)), toon('#121418', '#040506', { rim: '#ffffff', rimAmt: 0.6 }), 0.002); scene.remove(p); p.position.set(0.012, -0.045 + i * 0.03, 0.006); DENT.add(p); } scene.add(DENT); }
+const DENT = new THREE.Group(); {   // a shallow fist-shaped dent: soft concave shading (shadow under the upper lip, lit lower rim), four knuckle troughs, a film of rain water
+  const tx = texCanvas(256, 320, (c, w, h) => { c.clearRect(0, 0, w, h);
+    const cx = w / 2, cy = h / 2, rx = w * 0.42, ry = h * 0.44;
+    c.save(); c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, 7); c.clip();
+    let g2 = c.createLinearGradient(0, cy - ry, 0, cy + ry); g2.addColorStop(0, 'rgba(4,5,8,.92)'); g2.addColorStop(0.55, 'rgba(20,22,28,.7)'); g2.addColorStop(1, 'rgba(120,130,150,.55)'); c.fillStyle = g2; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 4; i++) { const kx = cx - rx * 0.62 + i * rx * 0.42, ky = cy - ry * 0.12 + (i === 0 || i === 3 ? ry * 0.06 : 0); const kg = c.createRadialGradient(kx, ky, 2, kx, ky, rx * 0.24); kg.addColorStop(0, 'rgba(0,0,0,.8)'); kg.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = kg; c.beginPath(); c.ellipse(kx, ky, rx * 0.2, ry * 0.2, 0, 0, 7); c.fill();
+      c.fillStyle = 'rgba(160,170,190,.18)'; c.beginPath(); c.ellipse(kx + rx * 0.06, ky + ry * 0.12, rx * 0.12, ry * 0.07, 0, 0, 7); c.fill(); }
+    const wg = c.createLinearGradient(0, cy + ry * 0.35, 0, cy + ry); wg.addColorStop(0, 'rgba(150,170,210,0)'); wg.addColorStop(0.35, 'rgba(150,170,210,.28)'); wg.addColorStop(1, 'rgba(190,205,235,.42)'); c.fillStyle = wg; c.fillRect(0, cy + ry * 0.35, w, ry);
+    for (let i = 0; i < 5; i++) { c.fillStyle = 'rgba(235,240,255,.55)'; c.fillRect(cx - rx * 0.5 + i * rx * 0.24, cy + ry * 0.48 + (i % 2) * 6, rx * 0.12, 2); }
+    c.restore();
+    c.strokeStyle = 'rgba(200,210,230,.55)'; c.lineWidth = 5; c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0.2, 2.9); c.stroke();
+    c.strokeStyle = 'rgba(0,0,0,.6)'; c.lineWidth = 6; c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 3.4, 6.0); c.stroke(); });
+  const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.14, 0.18), new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }));
+  pl.rotation.z = Math.PI / 2; DENT.add(pl); scene.add(DENT); }
 
 const DAWNFILL = new THREE.DirectionalLight(hex('#9aa8c8'), 0.9); DAWNFILL.position.set(6, -2, 4); scene.add(DAWNFILL); SETS.forge.push(DAWNFILL);
 const GHOSTMARK = (() => { const tx = texCanvas(256, 512, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = 'rgba(235,215,190,.55)'; c.filter = 'blur(6px)'; c.fillRect(w * 0.12, h * 0.04, w * 0.76, h * 0.16); c.fillRect(w * 0.43, h * 0.18, w * 0.14, h * 0.74); });
