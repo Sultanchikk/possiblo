@@ -350,7 +350,7 @@ function noLavaYet() { for (const m of TOWN_LIVE.flows || []) m.visible = false;
 shot('s016', 0, (t, k) => {
   useSet('town', 'lava'); hideAll();
   noLavaYet(); TOWN_FOG.density = 0.0032;   /* before the giant rises: no lava on the slope yet; thin fog so the roofs sit on the ground from 120 m */
-  const u = EASE.io(k / 4.0); look(V3(-2 + 1 * u, 30 - 2 * u, 120 - 12 * u), V3(0, 46, 0), 28, 0);
+  const u = EASE.io(k / 4.0); look(V3(-55 + 6 * u, -30 + 4 * u, 150 - 10 * u), V3(0, 50, townZ(50)), 50, 0);   /* long lens, slightly oblique: a map, not a fisheye */
   for (const gm of TOWN_LIVE.glowMats) gm.opacity = clamp(k / 2.5, 0.15, 1);
   townOut(t, 16);
   FX.odometer(k, { t0: 0.3, value: 4000, suffix: '', at: [W * 0.5, H * 0.2], size: 140, dur: 1.4, hold: 3 });
