@@ -379,7 +379,9 @@ function eye(F, s, G2, t) {
 function brow(F, s, G2) { const cx = s * EX, y = G2.by, xi = cx - s * 0.04, xo = cx + s * 0.042; F.stroke(quad([xi, y + G2.bin], [cx, y + G2.arch + 0.008], [xo, y + G2.bout]), 0.017, 0.006, 0, 0.004); }
 function mouth(F, G2, t, side = 1) {
   const m = G2.mouth, my = -0.098, W2 = 0.075;
-  if (m === 'line') F.stroke(quad([-W2 * 0.55, my], [0, my - 0.004], [W2 * 0.55, my + 0.002]), 0.011, 0.009, 0, 0.004);
+  if (m === 'flat') F.stroke(quad([-W2 * 0.55, my], [0, my + 0.002], [W2 * 0.55, my]), 0.011, 0.009, 0, 0.004);   // neutral: level, ends not raised (no smile read)
+  else if (m === 'down') F.stroke(quad([-W2 * 0.55, my - 0.006], [0, my + 0.004], [W2 * 0.55, my - 0.006]), 0.011, 0.009, 0, 0.004);   // slight frown: sad, worried
+  else if (m === 'line') F.stroke(quad([-W2 * 0.55, my], [0, my - 0.004], [W2 * 0.55, my + 0.002]), 0.011, 0.009, 0, 0.004);
   else if (m === 'smirk') { F.stroke(quad([-W2 * 0.6 * side, my + 0.004], [0.01 * side, my - 0.012], [W2 * 0.75 * side, my + 0.022]), 0.008, 0.013, 0, 0.004);
     F.fan([[W2 * 0.28 * side, my - 0.006], [W2 * 0.42 * side, my - 0.03], [W2 * 0.52 * side, my]], 0, 0.005); }
   else if (m === 'teeth') {
