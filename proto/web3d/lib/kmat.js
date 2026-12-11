@@ -20,8 +20,10 @@ const KMAT = {
 // shared uniforms of one transformation (every part of the character reads the same objects)
 const SPREAD = { uOrigin: { value: V3(0, 0, -9) }, uRadius: { value: 0 }, uPat: { value: 1 }, uMB: { value: hex('#ffffff') }, uMM: { value: hex('#ffffff') }, uMS: { value: hex('#ffffff') },
   uSpec: { value: hex('#ffffff') }, uSpecK: { value: 0.1 }, uEnv: { value: 0.5 }, uPEnv: { value: 0 }, uSeam: { value: 1 }, uCloth: { value: 0.88 }, uPrev: { value: 0 } ,
-  uPB: { value: hex('#ffffff') }, uPM: { value: hex('#ffffff') }, uPS: { value: hex('#ffffff') }, uPSpec: { value: hex('#ffffff') }, uPSpecK: { value: 0 }, uPPat: { value: -1 } };
+  uPB: { value: hex('#ffffff') }, uPM: { value: hex('#ffffff') }, uPS: { value: hex('#ffffff') }, uPSpec: { value: hex('#ffffff') }, uPSpecK: { value: 0 }, uPPat: { value: -1 },
+  uArmA: { value: V3() }, uArmB: { value: V3() }, uArmC: { value: V3() }, uArmR: { value: 0 } };   // uArmR > 0: the front only takes inside the capsule shoulder A - elbow B - fingertip C (an arm turning, not the hip beside it)
 const NOISE_GLSL = `
+float segD(vec3 p, vec3 a, vec3 b){ vec3 ab = b - a; float h = clamp(dot(p - a, ab) / max(dot(ab, ab), 1e-6), 0.0, 1.0); return length(p - a - ab * h); }
 float h31(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float vn(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(mix(h31(i), h31(i + vec3(1,0,0)), f.x), mix(h31(i + vec3(0,1,0)), h31(i + vec3(1,1,0)), f.x), f.y),
@@ -54,7 +56,7 @@ function kmatMaterial(U0, isCloth) {
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = 'varying vec3 vWPos;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-    sh.fragmentShader = `uniform vec3 uBase, uShade, uMid, uRim, uMB, uMM, uMS, uSpec, uOrigin, uPB, uPM, uPS, uPSpec; uniform float uEnv, uPEnv, uHasMid, uRimAmt, uStep, uRadius, uSpecK, uSeam, uCoat, uPSpecK; uniform int uPat, uPPat;
+    sh.fragmentShader = `uniform vec3 uBase, uShade, uMid, uRim, uMB, uMM, uMS, uSpec, uOrigin, uPB, uPM, uPS, uPSpec; uniform vec3 uArmA, uArmB, uArmC; uniform float uArmR; uniform float uEnv, uPEnv, uHasMid, uRimAmt, uStep, uRadius, uSpecK, uSeam, uCoat, uPSpecK; uniform int uPat, uPPat;
 varying vec3 vWPos;\n${NOISE_GLSL}
 vec3 kshade(vec3 B, vec3 Mi, vec3 S, vec3 SP, float SK, int P, float lf, vec3 n, vec3 v, float fr, float EV){
   vec2 pt = kpat(P, vWPos, n); float aa = fwidth(lf) * 1.5; vec3 c = mix(mix(S, Mi, smoothstep(uStep * 0.4 - aa, uStep * 0.4 + aa, lf)), B, smoothstep(uStep - aa, uStep + aa, lf)); c *= pt.x;
@@ -78,6 +80,7 @@ vec3 kshade(vec3 B, vec3 Mi, vec3 S, vec3 SP, float SK, int P, float lf, vec3 n,
       vec3 own = cc;
       if (uPPat >= 0) cc = mix(cc, kshade(uPB, uPM, uPS, uPSpec, uPSpecK, uPPat, lf, nn, vv, fr, uPEnv), uCoat);
       float d = distance(vWPos, uOrigin) + (vn(vWPos * 22.0) - 0.5) * 0.05;
+      if (uArmR > 0.0 && min(segD(vWPos, uArmA, uArmB), segD(vWPos, uArmB, uArmC)) > uArmR) d = 1e3;
       float mk = (1.0 - smoothstep(uRadius - 0.012, uRadius + 0.012, d)) * (uPat < 0 ? 1.0 : uCoat);   // back to skin restores cloth fully (no steel streaks left on jeans)
       if (mk > 0.001) cc = mix(cc, uPat < 0 ? own : kshade(uMB, uMM, uMS, uSpec, uSpecK, uPat, lf, nn, vv, fr, uEnv), mk);
       float seam = (1.0 - smoothstep(0.0, 0.022, abs(d - uRadius))) * step(0.02, uRadius) * uSeam * uCoat;
