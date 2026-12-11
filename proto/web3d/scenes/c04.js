@@ -309,7 +309,7 @@ let BLUE = false;
 function renderFrame(t) {
   cache.clear(); const S = SH.find(s => t >= s.a && t < s.b) || SH[SH.length - 1], k = t - S.a; const n = showSet(S.set);
   hideK(); showP(LIL, false); showP(BRAM, false); HAM.visible = TONGS.visible = false; for (const c of PROP.kids) showP(c, false); for (const c of PROP.mourners) showP(c, false); for (const c of PROP.town) showP(c, false); VIS(PROP.extra, false); noSteam(); squash(V3(), 1, 1, 1);
-  story = u => u; POST = []; GLASS2D = 0; BLUE = false; FORGE.fireK = 1; PROP.truck.visible = PROP.gate.visible = false; PROP.dinner.visible = false; if (n === 'forge') FORGE_LIVE.bar.visible = FORGE_VAR.bar > 0;
+  COALL.visible = false; story = u => u; POST = []; GLASS2D = 0; BLUE = false; FORGE.fireK = 1; PROP.truck.visible = PROP.gate.visible = false; PROP.dinner.visible = false; if (n === 'forge') FORGE_LIVE.bar.visible = FORGE_VAR.bar > 0;
   if (n === 'school') schoolLive(t); if (n === 'home') homeLive(t);
   S.fn(k, S.b - S.a);
   if (n === 'forge') forgeLive(t);
@@ -538,10 +538,12 @@ shot(39.02, 40.22, 'forge:fire', (k, d) => {
     popText(k, { t0: tap, dur: 0.6, text: 'TINNNG', at: [x + 220, y - 140], px: 70, col: '#fff6d8' }); });
 });
 // ---- s016 (40.22-44.44) top-down into the forge bed: his iron hand in the coals goes dull red to orange from the fingertips | Bram lowers the glowing arm into the barrel a finger's width at a time
+const COALL = new THREE.PointLight(0xff8a3a, 4.5, 1.4, 2); COALL.visible = false; scene.add(COALL);   // warm coal light on the arm in the forge bed (s016a reads in the dusk)
 KMAT.hot = { b: '#ff9a3a', m: '#d8521a', s: '#7a1a08', sp: '#fff2a0', k: 0.12, pat: 1, e: 0.2 };
 shot(40.22, 41.9, 'forge:fire', (k, d) => {
   season('dusk'); const J = K(k, [V3(-2.55, 3.1, 0), Math.PI - 0.2], [[0, add(KST, { LH: [0.5, 0.12, 0.92], cL: 0.4, lean: 0.3, hp: 0.25 })]], [[[0, 'gritZ']], [], []], { bareL: true, bareR: true, mat: ['hot', 'iron', 0.04 + 0.32 * EASE.io(clamp(k / 1.5, 0, 1)), 'tipL'] , clipShoulder: true });
   const h = J.wrL.clone(); look(h.clone().add(V3(0.55, -0.55, 0.45)), h.clone().add(V3(-0.1, 0, -0.03)), 32);
+  COALL.position.copy(h.clone().add(V3(-0.12, 0.05, -0.12))); COALL.intensity = 4.5 * (0.9 + 0.1 * Math.sin(k * 23)); COALL.visible = true;
   pre(() => { const [x, y] = P2(h); const c2 = document.createElement('canvas'); c2.width = 700; c2.height = 500; c2.getContext('2d').drawImage(cv, x - 350, y - 250, 700, 500, 0, 0, 700, 500);
     g.save(); for (let yy = 0; yy < 500; yy += 5) g.drawImage(c2, 0, yy, 700, 5, x - 350 + Math.sin(yy * 0.07 + k * 12) * 5, y - 250 + yy, 700, 5); g.restore(); softDot(x, y, 260, 'rgba(255,120,30,A)', 0.35); });
 });
