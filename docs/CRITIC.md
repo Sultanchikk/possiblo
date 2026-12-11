@@ -34,3 +34,13 @@ Severity: BLOCKER = a viewer at normal speed would notice it or lose the story (
 End with one line: VERDICT: AT REFERENCE (no BLOCKER) or NOT AT REFERENCE (n blockers).
 If a frame is fine, do not mention it. Do not praise. Do not invent problems to have something to say.
 ```
+
+## Lessons from absorb_touch (2026-12): running critics so they converge
+- **Converge on repeats.** Each fresh critic finds new items. After two rounds, fix only blockers that repeat, plus clear story or contact failures. Log the rest as MINOR, let the lead render, and hand the user the remaining list.
+- **Give the critic the real shot times** from the built scene (`shots.js`, or a dump per chunk), not the pre-merge yml `t0`. Otherwise it maps frames to the wrong shots. Before you fix a reported shot, check its time against the scene too.
+- **Brief the critic on the design:** the chest star, the gloves, the material-on-skin rule and the permanent marks, so it does not report them as bugs.
+- **Fast beats:** at 1 frame per second (or even 0.67 s) a critic misses 2-frame strikes and reports them as missing. Check the exact frames yourself before you act on "the beat is missing".
+- **Contact sheets:** check that the sheet holds every frame of the grid (no cropped last row), and label each tile with its time.
+- **Fix the cause, not the framing.** Items that came back across rounds were framing-only fixes of a staging problem: merged heads, hands behind props, faces turned away. Before you resubmit, check every story beat: both faces visible, the contact point in frame, nothing between the lens and the hands.
+- **Show the right media:** polish from stills and 3 fps strips. Render the 30 fps video only once the chunk is at reference (clean critic and clean QA). The video goes to the user through the lead.
+- **Check obscene or creepy reads first:** gestures, silhouettes and low angles. One such frame costs more than any other blocker.

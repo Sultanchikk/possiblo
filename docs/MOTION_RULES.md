@@ -92,3 +92,49 @@ The reference's sets look like real places: every room and street is full of bel
 - **Depth of field follows the camera:** wide shot nearly sharp, the closer the shot the softer the background (`blur = 0.6 + (zoom − 1) × 4.5 px`).
 - **Everything that lives in the set is lit by the set:** fans get the warm ring spill on top and a cool kick from behind; far rows fade into haze.
 - Check: one wide and one close frame at full size before any video; compare with the reference sheet; if any area reads as a flat colour or a row of identical shapes, add detail there first.
+
+## 8. Lessons from absorb_touch (2026-12)
+General rules from a whole film made in the 3D cel engine (`proto/web3d/`). The raw notes with file names are in `proto/web3d/LESSONS.md`.
+
+**Contact and hands**
+- **Check reach before staging.** A hand reaches about 0.55 m from the shoulder, so a target beyond that leaves the arm straight and short of it. Move the body in (step, hips, lean), never the target. Before you hang a prop for a beat, check that every character in the beat can reach it and that one camera can see it.
+- **Contact means touching, in frame.** For every contact beat the contact point is in frame and touching: no hovering palm, no tool 20 cm short. For strikes and taps, use a fit loop: pose, measure the tool face or fingertip, correct, repeat. Fit a fingertip along the finger's own line, from the bone's end.
+- **Targets are live.** A hand on a moving or scaling prop takes its target from the same time function that drives the prop, never from a constant or last frame's position. Freeze every mesh under a hand until the hand lets go.
+- **Hands are relative to the hip, feet to the home point.** Never add a travel distance to hand keys. When you lower the hips, raise the hand keys by the same amount. When you scale a character, scale its key heights too. Put contact on furniture or bodies with a world-point hold, not with key numbers.
+- **A grip reads** only when the gripping hand is on top of the held limb, in light, with its own arm visibly leading to it. Two black hands on each other need a split: a rim light, a different material, or a lighter background. Never let two hands meet in the middle of the frame with nothing to tell them apart.
+- **A busy hand stays busy.** A hand that holds a prop cannot take a new action; give it to the free hand. Push a held handle into the fist, and orient the fist from the tool. At contact, a hammer handle is level so the head comes down on the target.
+- **Materials and marks go on skin.** Clothes keep their colour, so strikes, taps, cracks, marks and effects land on bare skin (hands, face, neck). Push the sleeve up or aim at the hand. Put a mark on the side of the limb that faces the camera.
+- **Check every hand and prop silhouette for an unintended gesture** before anything else: one raised finger, a phallic shape, a hand under a chin (choking), a hand on a skirt from a low angle, an open coat at pelvis height. Prefer fists and flat shapes for floppy props.
+- **Gestures that must read:** a point is side-on with the finger turned by the wrist (a point at the lens reads as a fist). A thumb in the mouth has the fingertips at the mouth and the elbow down in front of the chest. A hand on a cheek uses a nearly straight arm with the heads apart.
+- **Prop hand-offs are blended.** A prop that goes from the floor to a hand blends position and rotation over about 0.3 s, never in one frame.
+
+**Staging and cameras**
+- **Stage the bodies for the camera first.** For two figures in contact, the camera is perpendicular to the line hip A → hip B, at contact height. Put a helper beside the hero along the camera's right vector, not on the view line: two black heads one behind the other merge into one blob. Keep heads apart in every two-shot.
+- **Derive cameras from the rigs, not world coordinates.** Build them from a character's facing, the line between two characters, or the contact point. Probe positions first (a temporary `console.log` of rig points) instead of guessing. Guessed cameras end up inside walls, legs or heads.
+- **Narrow rooms:** look at a top view of the set plan before placing a camera. A camera "on the far side" of someone against a wall is behind the wall. Film along the room's long axis, over a shoulder or from above.
+- **Foreground check on every still:** what fills the bottom or left third? A huge near head, a back, a door frame or a prop near the lens: reframe or hide it. Check that the acting limb is above every foreground edge.
+- **`look(pos, target, N)`:** N is a lens in mm, not a field of view. 15–20 is wide, 28–35 normal, 40+ tele. Inserts stand 0.35–0.6 m from the subject with a 30–45 lens. Closer cameras end up inside a hand.
+- **Read the shot note clause by clause against the still.** Each clause ("the mother screams", "the floor dents", "the eyes go metal") needs its own visible picture. A shot can work as a picture and still miss its beat.
+- **Film an event where it lands:** a fall from the water, a strike from the striking side, a wheel face-on to its disc, a thin edge at edge height. Lay small props with their wide side to the lens, and scale the punchline prop up (about 25 % of frame height, with a light slit on it).
+- **Time a transformation inside its close-up,** with the cut after it ends. Split a memory beat into a wide and a cut-in rather than one fixed camera that loses both halves.
+
+**Readability**
+- A material on a dark-skinned character must read lighter than black skin, and each material needs its own surface cue: fins on cast iron, grain on wood, glints on brass. On light materials draw eyes and brows in dark ink. Keep marks off the brow line, or they read as a third eye. Keep the shade of light metals near the mid tone, or the head reads as a visor or helmet.
+- **Neutral mouths are flat,** worried ones turn down. A curved "line" mouth reads as a smirk. Keep the face inside the head silhouette in 3/4 views.
+- Dark set + dark skin + dark material makes the insert unreadable. Add a small local key or rim light, but keep strong point lights off two-hand inserts (one hand blows out). Check dark skin inside every new light. Close white gloves bloom to flat white, so use light grey.
+- **Decals made of ellipses and dots read as faces.** No curved highlight under a row of dots. A small round mark reads as a sticker unless it has a specular cue and sits on skin.
+- **Effects stay off the face and torso** unless they are the point. Start travelling effects a little up the limb. Keep set clutter off the surfaces where the action happens. Turn set particles off when the lighting story changes (dust motes at night read as snow).
+- **A "broken" or "popped" object shows it as geometry:** two pieces with a gap, a crumpled shape with a lit rim. A hairline reads as nothing.
+
+**Scale, comedy and continuity**
+- **Scale needs a reference in frame:** a door, a storey, another character, plus a low, close camera. Comedy props are exaggerated: "far too big" means two sizes too big.
+- **Keep a per-chunk ledger** of who holds what, what is gone, which side each character is on, and which pose is frozen. Check it on the strip. A frozen pose is identical in every camera of the beat.
+- **Reset per-frame state.** Snapshot the cast once and restore home, keys, holds, IK offsets and prop visibility at the start of every frame. Otherwise stills, QA and parallel renders disagree depending on render order. Judge a shot from a sequential strip, not only from one still.
+- **Feet:** keep `home` constant inside a shot (moving it slides the feet). After a walk, move `home` to where the hip arrived before you turn. Turn with the whole body, not with a head twist. Function-driven gaits mark their swing phases so the motion QA can see steps.
+- **Motion QA sees what the frame sees.** It runs with the shot's per-frame setup and on the same time base as the shot. Ranges start one frame into a shot and split at in-shot cuts.
+
+**Engine and code gotchas**
+- In one-line scene code, write inline notes as `/* … */`, never `//`: a mid-line `//` silently comments out the rest of the line. This happened more than ten times in one film. After a scripted edit, grep for `;   //.*;`, run the syntax check, and read the render log for `Shader Error`.
+- `Material.clone()` of a toon material drops the cel shader, so build a fresh one. One-sided planes need an explicit up vector and their own floor layers cut. Walls that must stop light must cast shadows.
+- A set's root joins the scene on its first build, not when the file is included, or sets bleed into other chunks. Before you touch a set mesh, check what the scene already replaced or hid. Change shared sets only with the lead.
+- Screen-space overlays (chalk, 2D props, rings) ignore depth. Place them where nobody stands, or test them against the cast.
