@@ -468,7 +468,12 @@ function buildForgeExterior() { const n0__ = scene.children.length; try {
   const pitch = 0.5, half = 4.9, L = half / Math.cos(pitch), rh = Math.tan(pitch) * half;
   for (const s2 of [-1, 1]) { const n = V3(s2 * Math.sin(pitch), 0, Math.cos(pitch)), up = V3(-s2 * Math.cos(pitch), 0, Math.sin(pitch));
     const m = reg(plane(7.4, L, rm, V3(s2 * half / 2, 3, FORGE_H + rh / 2 + 0.05), n, up)); m.castShadow = true; }
-  for (const yy of [FORGE_Y0 - 0.6, FORGE_Y1 + 0.6]) { const g2 = geo([V3(-4.5, yy, FORGE_H), V3(4.5, yy, FORGE_H), V3(0, yy, FORGE_H + rh * 4.5 / half)], [[0, 1, 2], [0, 2, 1]]); const gm = toon('#3a2e28', '#0e0a0a', { rimAmt: 0, mid: '#221a16' }); gm.side = THREE.DoubleSide; const m = new THREE.Mesh(g2, gm); scene.add(m); reg(m); }
+  { const gh = rh * 4.5 / half, gT = forgeStoneTex(9, gh, 17, { sootTop: 0.5 }); gT.wrapS = gT.wrapT = THREE.RepeatWrapping; gT.repeat.set(1 / 9, 1 / gh); gT.offset.set(0.5, 0);   // stone gables (ShapeGeometry UVs are in metres)
+    const gm = toon('#a08a78', '#1c1418', { map: gT, rimAmt: 0, mid: '#4e3a34', step: 0.4 }); gm.side = THREE.DoubleSide;
+    const sh = new THREE.Shape([new THREE.Vector2(-4.5, 0), new THREE.Vector2(4.5, 0), new THREE.Vector2(0, gh)]);
+    for (const yy of [FORGE_Y0 - 0.6, FORGE_Y1 + 0.6]) { const sg = new THREE.ShapeGeometry(sh); sg.rotateX(Math.PI / 2); const m = M(sg, gm, 0); m.position.set(0, yy, FORGE_H); reg(m); }
+    // a small vent in the front gable
+    reg(plane(0.5, 0.35, toon('#1a1210', '#060404', { rimAmt: 0 }), V3(0, FORGE_Y0 - 0.62, FORGE_H + gh * 0.45), V3(0, -1, 0))); }
   const chM = toon('#8a7a6a', '#1a1210', { rim: '#ff9a50', rimAmt: 0.6, mid: '#4a3a30' });
   reg(box(0.8, 0.9, 7.0, chM, [FORGE_HEARTH.x - 0.15, FORGE_HEARTH.y, FORGE_H + 3.2], 0.01)); reg(box(1.0, 1.1, 0.12, chM, [FORGE_HEARTH.x - 0.15, FORGE_HEARTH.y, FORGE_H + 6.7], 0.006));
   for (const s2 of [-1, 1]) reg(box(0.12, 0.12, 0.35, chM, [FORGE_HEARTH.x - 0.15 + s2 * 0.25, FORGE_HEARTH.y, FORGE_H + 6.9], 0.004));
@@ -496,7 +501,7 @@ function buildForgeExterior() { const n0__ = scene.children.length; try {
     for (const [bx, by] of [[FORGE_X1 + 5.3, 7.6], [FORGE_X1 + 5.4, 8.35]]) { const b = reg(M(new THREE.CylinderGeometry(0.32, 0.3, 0.85, 18).rotateX(Math.PI / 2), bmat, 0.008)); b.position.set(bx, by, 0.43); }
     reg(box(0.7, 0.7, 0.6, crate, [FORGE_X1 + 5.2, 9.3, 0.3], 0.008)); reg(box(0.55, 0.55, 0.45, crate, [FORGE_X1 + 5.25, 9.25, 0.83], 0.006)).rotation.z = 0.3;
     const cat = toon('#1a1418', '#060406', { rim: '#ffb080', rimAmt: 1 }); const cb = reg(M(geo(...ellipGeo(0.18, 0.08, 0.1, 12, 8)), cat, 0.005)); cb.position.set(FORGE_X1 + 0.95, -0.7, 1.3); const ch2 = reg(M(geo(...ellipGeo(0.07, 0.07, 0.07, 10, 8)), cat, 0.004)); ch2.position.set(FORGE_X1 + 0.8, -0.7, 1.43);
-    { const wl = toon('#ffffff', '#1c1418', { map: forgeStoneTex(2.6, 1.2, 18, { sootTop: 0.1 }), rimAmt: 0.3, rim: '#ffb080', mid: '#4e3a34' }); reg(box(1.0, 0.4, 1.2, wl, [FORGE_X1 + 0.95, -0.75, 0.6], 0.006)); }
+    { const wl = toon('#ffffff', '#1c1418', { map: forgeStoneTex(2.6, 1.2, 18, { sootTop: 0.1 }), rimAmt: 0.3, rim: '#ffb080', mid: '#4e3a34' }); const wlT = forgeStoneTex(1.0, 1.2, 19, { sootTop: 0 }), wl2 = toon('#a08a78', '#1c1418', { map: wlT, rimAmt: 0.3, rim: '#ffb080', mid: '#4e3a34' }); const wlX = toon('#a08a78', '#1c1418', { map: forgeStoneTex(1.2, 0.4, 20, { sootTop: 0 }), rimAmt: 0.3, rim: '#ffb080', mid: '#4e3a34' }); wlX.map.center.set(0.5, 0.5); wlX.map.rotation = Math.PI / 2; reg(box(1.0, 0.4, 1.2, [wlX, wlX, wl2, wl2, wl, wl], [FORGE_X1 + 0.95, -0.75, 0.6], 0.006)); }   // the long faces (+/-y) get their own unstretched stone
     const iron = forgeDark('#2a2624', '#0a0908', { rim: '#ffb070', rimAmt: 1 }); reg(forgeRod(V3(FORGE_X1 + 6.5, 9, 3.6), V3(FORGE_X1 + 5.6, 9, 3.6), 0.03, iron)); reg(box(0.3, 0.3, 0.4, iron, [FORGE_X1 + 5.55, 9, 3.35], 0.004));
     FORGE_LIVE.laneBulb = reg(new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.22, 0.26), new THREE.MeshBasicMaterial({ color: hex('#ffe0b0') }))); FORGE_LIVE.laneBulb.position.set(FORGE_X1 + 5.55, 9, 3.3); scene.add(FORGE_LIVE.laneBulb); }
   // chimney sparks + smoke (streaks rising from the stack)
