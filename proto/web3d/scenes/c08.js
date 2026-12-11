@@ -60,6 +60,7 @@ const IRON = CK.toonT('#6a707c', '#16181e', { map: CK.TX.steel, ts: 3, rim: '#e8
 const DENT = new THREE.Group(); { const dm = toon('#2a2e36', '#0a0b0e', { rim: '#c8d0e0', rimAmt: 0.9 }); const d0 = M(geo(...ellipGeo(0.06, 0.08, 0.012, 18, 8)), dm, 0.004); scene.remove(d0); DENT.add(d0);
   for (let i = 0; i < 4; i++) { const p = M(geo(...ellipGeo(0.016, 0.017, 0.008, 10, 6)), toon('#121418', '#040506', { rim: '#ffffff', rimAmt: 0.6 }), 0.002); scene.remove(p); p.position.set(0.012, -0.045 + i * 0.03, 0.006); DENT.add(p); } scene.add(DENT); }
 
+const DAWNFILL = new THREE.DirectionalLight(hex('#9aa8c8'), 0.9); DAWNFILL.position.set(6, -2, 4); scene.add(DAWNFILL); SETS.forge.push(DAWNFILL);
 // ================================================================ characters
 setupKirito();
 const LI = CK.person('lilia14', { home: [V3(0, 0, 0), 0], keys: [[0, P0()]], bare: [] }); castFaceSetup(LI);
@@ -67,7 +68,7 @@ const VY = CK.person('vey', { home: [V_POS, V_YAW], keys: [[0, P0()]] }); castFa
 setupBram(); BR.held.R = SKY; BR.held.L = null; BR.grip = { R: true, L: false }; SKY.userData.gz = 0.03;
 const FOLK = Array.from({ length: 7 }, (_, i) => { const f = CK.townsfolk(11 + i * 3, { umbrella: i % 3 === 0, home: [V3(0, 0, 0), 0] }); castFaceSetup(f); return f; });
 const VEY_CONC = VY.all.filter(m => m.material === CK.MATS.conc);
-const OLD_BRAM_HANDS = { L: CK.makeHand([], CK.SKIN(), null, 0.006), R: CK.makeHand([], CK.SKIN(), null, 0.006) };
+const OLD_BRAM_HANDS = { L: CK.makeHand([], CK.SKIN(), null, 0.006), R: CK.makeHand([], CK.SKIN(), null, 0.006) }; for (const H2 of Object.values(OLD_BRAM_HANDS)) for (const m of [H2.palm, ...H2.f.flat(), ...H2.th]) m.scale.setScalar(1.12);
 
 // ================================================================ timing
 const T = {
@@ -83,12 +84,12 @@ const vKeys = [[0, PK(VB, { lean: 0.75, hz: 0.48, hp: -0.1 })], [T.crouch + 0.4,
   [T.strike, vReach], [T.strike + 0.07, PK(vReach, { RH: [0.48, -0.25, 1.05], hp: -0.3, twist: -0.05, RHc: CURL.fist }), 'snap'], [T.strike + 0.5, PK(vReach, { RH: [0.45, -0.28, 0.98], RHc: CURL.fist })],
   [T.slap - 0.12, PK(VB, { RH: [0.55, -0.35, 0.72], RHc: CURL.open, lean: 0.62, hz: 0.56 }), 'io'], [T.slap, PK(VB, { RH: [0.58, -0.38, 0.6], RHc: CURL.open, RHr: 1.4, lean: 0.66, hz: 0.55 }), 'snap'],
   [T.take + 0.5, PK(VB, { RH: [0.58, -0.38, 0.6], RHc: CURL.grip, RHr: 1.4, lean: 0.6, hz: 0.58, hp: -0.1 })],
-  [T.punch - 0.25, PK(VB, { RH: [0.5, -0.1, 1.05], RHc: CURL.fist, lean: 0.5, hp: -0.4 }), 'io'], [T.punch, PK(VB, { RH: [0.52, -0.08, 1.08], RHc: CURL.fist, lean: 0.5, hp: -0.4 })],
-  [T.punch + 0.07, PK(VB, { RH: [0.36, -0.22, 1.12], RHc: CURL.fist, lean: 0.42, hp: -0.62, twist: 0.12 }), 'snap'], [T.punch + 0.5, PK(VB, { RH: [0.38, -0.24, 1.08], RHc: CURL.fist, lean: 0.44, hp: -0.5 })],
+  [T.punch - 0.25, PK(VB, { RH: [0.55, -0.12, 0.78], RHc: CURL.fist, lean: 0.55, hp: -0.4 }), 'io'], [T.punch, PK(VB, { RH: [0.57, -0.1, 0.8], RHc: CURL.fist, lean: 0.55, hp: -0.4 })],
+  [T.punch + 0.07, PK(VB, { RH: [0.36, -0.24, 0.95], RHc: CURL.fist, lean: 0.42, hp: -0.62, twist: 0.12 }), 'snap'], [T.punch + 0.5, PK(VB, { RH: [0.38, -0.26, 0.92], RHc: CURL.fist, lean: 0.44, hp: -0.5 })],
   [T.swing + 0.25, PK(VB, { RH: [0.6, 0.15, 0.85], RHc: CURL.fist, lean: 0.55, twist: 0.4 }), 'in'], [at('s003'), PK(VB, { RH: [0.1, -0.32, 0.62], RHc: CURL.fist, lean: 0.45 }), 'io'], [99, PK(VB, { RH: [0.1, -0.32, 0.62], RHc: CURL.fist, lean: 0.45 })]];
 VY.keys = vKeys;
 VY.home = t => t < T.crouch + 0.4 ? [V3(lerp(4.9, V_POS.x + 0.8, ss((t - T.burst) / 0.75)), lerp(1.85, V_POS.y - 0.6, ss((t - T.burst) / 0.75)), 0), Math.PI - 0.2] : [V_POS, V_YAW];
-VY.s = t => t < T.take ? 1.78 : lerp(1.78, 1.98, ss((t - T.take) / 0.45));
+VY.s = t => t < T.take ? 1.6 : lerp(1.6, 1.78, ss((t - T.take) / 0.45));
 const V_FACE = [[[0, 'normal, level, dash'], [T.strike + 0.03, 'wide, raised, o', 0.04], [T.strike + 0.5, 'rage, frown, zigzag', 0.2], [T.take, 'normal, frown, dash', 0.3], [T.punch + 0.03, 'wide, raised, o', 0.04],
   [T.punch + 0.45, 'normal, sad, dash', 0.3], [at('s009'), 'normal, sad, dash'], [at('s013', 1.2), 'normal, sad, dash'], [at('s013', 2.2), 'normal, level, dash', 0.4]],
   [1.9, at('s003', 1.0), at('s010', 1.0), at('s013', 0.8), at('s013', 3.0)], [[0, 0.3, -0.2], [T.reach - 0.1, -0.2, 0.6], [T.strike, 0.4, -0.3], [T.slap - 0.15, 0.3, -0.7], [T.punch, 0.2, -0.4], [at('s013', 0.9), -0.7, 0], [at('s013', 2.0), 0.3, 0.3]]];
@@ -98,7 +99,7 @@ const BGRD = P0({ lean: 0.08, hp: -0.1, LF: [0.12, 0.16], RF: [-0.18, -0.15], RH
 const BUP = PK(BGRD, { RH: [0.05, -0.32, 1.6], RHa: 2.5, twist: -0.25, lean: 0.0, hp: -0.25 });
 const BHIT = PK(BGRD, { RH: [0.5, -0.05, 1.3], RHa: 0.4, twist: 0.2, lean: 0.24, hp: -0.15, hx: 0.12, LF: [0.3, 0.16] });
 const BPUN0 = PK(BGRD, { LH: [0.15, 0.25, 0.95], LHc: CURL.grip, RH: [0.0, -0.25, 1.05], RHc: CURL.fist, RHa: 0, twist: -0.3, lean: 0.05, hp: -0.2 });
-const BPUN = PK(BPUN0, { RH: [0.6, -0.02, 1.32], twist: 0.35, lean: 0.25, hx: 0.12, LF: [0.32, 0.16], hp: -0.2 });
+const BPUN = PK(BPUN0, { RH: [0.62, -0.02, 1.2], twist: 0.35, lean: 0.3, hx: 0.34, LF: [0.58, 0.16], RF: [-0.05, -0.15], hp: -0.2 });
 BR.keys = [[0, BSIT], [T.burst, BSIT], [T.burst + 0.1, PK(BSIT, { hp: -0.25, lean: 0.15 }), 'snap'], [T.bramUp + 0.6, PK(BSIT, { hz: 0.72, lean: 0.12, hp: -0.2, LF: [0.25, 0.14], RF: [0.05, -0.14] }), 'io'],
   [at('s002a') - 0.01, BGRD], [T.strike - 0.25, BUP, 'out'], [T.strike - 0.07, PK(BUP, { RH: [0.0, -0.32, 1.66], RHa: 2.7 }), 'io'], [T.strike, BHIT, 'snap'], [T.strike + 0.45, PK(BHIT, { RH: [0.48, -0.06, 1.25], RHa: 0.35 })],
   [T.punch - 0.32, BPUN0, 'io'], [T.punch - 0.06, PK(BPUN0, { RH: [-0.05, -0.28, 1.08], twist: -0.4 }), 'io'], [T.punch, BPUN, 'snap'], [T.punch + 0.5, PK(BPUN, { RH: [0.56, -0.04, 1.28] })],
@@ -138,8 +139,8 @@ function setVey(t, on) { chdVis(VY, on); if (!on) return; castFace(VY, V_FACE, [
   if (t >= T.slap - 0.02 && t < T.take + 0.55) { CK.fit(VY, 'R', t, ANV.clone().add(V3(0.0, 0, ANV_TOP + 0.03)), CK.palmAt(VY, 'R')); }
   // the dent and the missing slab
   const J = VY._c.get(t.toFixed(5)) || CK.rigC(VY, t); const el = J.elR, wr = J.wrR, d = wr.clone().sub(el);
-  DENT.visible = t >= T.punch; if (DENT.visible) { const p = el.clone().addScaledVector(d, 0.55), up = ap(J.Mc, 0, 0, 1), side = d.clone().normalize().cross(up).normalize(); const nrm = side.clone().negate().addScaledVector(up, 0.3).normalize();
-    DENT.position.copy(p).addScaledVector(nrm, 0.088 * J.s / 1.98); DENT.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(d.clone().normalize(), nrm.clone().cross(d).normalize(), nrm)); DENT.scale.setScalar(J.s / 1.98); }
+  DENT.visible = t >= T.punch; if (DENT.visible) { const p = el.clone().addScaledVector(d, 0.55), nrm = ap(J.Mc, 1, 0, 0).addScaledVector(ap(J.Mc, 0, -1, 0), 0.6); nrm.addScaledVector(d.clone().normalize(), -nrm.dot(d.clone().normalize())); nrm.normalize();
+    DENT.position.copy(p).addScaledVector(nrm, 0.07 * 1.3 * 0.93 * J.s); DENT.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(d.clone().normalize(), nrm.clone().cross(d).normalize(), nrm)); DENT.scale.setScalar(J.s / 1.4); }
 }
 function setBram(t, on) { chdVis(BR, on); if (!on) return; castFace(BR, B_FACE, [], t); BR._c.clear();
   const pun = t >= T.punch - 0.35; BR.held.R = pun ? null : SKY; BR.held.L = pun ? SKY : null; BR.grip = { R: !pun, L: pun };
@@ -152,7 +153,7 @@ function kitiro(t, on, home, keys) { chdVisK(KC, on); if (!on) { KC.mk.knuck.vis
   poseChar(KC, t); kMarks(); }
 function hideAll() { chdVis(VY, false); chdVis(BR, false); chdVis(LI, false); for (const f of FOLK) chdVis(f, false); chdVisK(KC, false); KC.mk.knuck.visible = KC.mk.freck.visible = false;
   SKY.visible = SNAP.visible = PIECE.visible = SLAB.visible = DENT.visible = false; for (const p of PLANKS) p.visible = false; for (const h of Object.values(OLD_BRAM_HANDS)) CK.handVisible(h, false); gloveHide(GLV.L); gloveHide(GLV.R); }
-function forgeOut(t, seed, o = {}) { forgeLive(t); FORGE_LIVE.front.visible = cam.position.y > FORGE_Y0 + 0.05 || !!o.front; FORGE_LIVE.bar.visible = false; FORGE_LIVE.hammer.visible = !o.nailEmpty;
+function forgeOut(t, seed, o = {}) { FORGE.fireK = FORGE_VAR === FORGE_VARIANTS.embers ? 2.6 : 1; DAWNFILL.visible = FORGE_VAR === FORGE_VARIANTS.dawn; forgeLive(t); FORGE_LIVE.front.visible = cam.position.y > FORGE_Y0 + 0.05 || !!o.front; FORGE_LIVE.bar.visible = false; FORGE_LIVE.hammer.visible = !o.nailEmpty;
   chdOut(); if (o.rain) chdRain(t, o.rain, seed, 0.22); forgeGrade(seed); }
 function townOut(t, seed) { townLive(t); chdOut(); townRain2d(seed); townGrade(seed); }
 function stamp(text) { g.save(); g.font = `700 40px ${FX.FONT.mono}`; g.fillStyle = 'rgba(255,255,255,.85)'; g.textAlign = 'right'; g.fillText(text, W - 60, H - 60); g.restore(); }
@@ -170,7 +171,7 @@ shot('s001', 0, (t, k) => {
   FORGE_LIVE.doorG.rotation.z = k < T.burst ? 0.02 : 1.62 + 0.1 * Math.exp(-(k - T.burst) * 6) * Math.sin((k - T.burst) * 30); FORGE_LIVE.doorG.visible = true;
   const imp = FX.impactFrame ? null : null;
   const sh = k > T.burst && k < T.burst + 0.3 ? (1 - (k - T.burst) / 0.3) : 0;
-  look(V3(-1.9 + 0.02 * sh * Math.sin(k * 80), 4.9, 0.42 + 0.015 * sh * Math.cos(k * 60)), V3(3.0, 1.85, 1.3), 18);
+  look(V3(-2.3 + 0.02 * sh * Math.sin(k * 80), 2.0, 0.45 + 0.015 * sh * Math.cos(k * 60)), V3(3.6, 1.8, 1.3), 18);
   chdSteam(t, [{ p: V3(FORGE_X1 - 0.3, 1.8, 1.0), n: 16, life: 1.2, rise: 0.6, spread: 0.2, size: 0.5, op: k > T.burst ? 0.25 : 0, wind: -1.5, seed: 9, col: '#c8d0e0' }]);
   forgeOut(t, 1, { rain: k > T.burst ? 120 : 0 });
   if (k >= T.burst - 0.01) FX.impactFrame(k, { t0: T.burst, at: V3(FORGE_X1, 1.8, 1.2), sparkColor: '#d8e0ff' });
@@ -180,7 +181,7 @@ shot('s001', 0, (t, k) => {
 shot('s002a', 0, (t, k) => {
   useSet('forge', 'embers'); hideAll(); FORGE_LIVE.doorG.rotation.z = 1.6; setBram(t, true); setVey(t, true);
   const J = CK.rigC(VY, t); const sh = J.neck.clone().add(ap(J.Mc, -0.1, -0.35, 0.15));
-  look(sh.clone().add(ap(J.Y, -0.55, -0.35, 0.25)), B_HOME[0].clone().add(V3(0, 0, 1.15)), 24);
+  look(sh.clone().add(ap(J.Y, -0.9, -0.95, 0.2)), B_HOME[0].clone().add(V3(0, 0, 1.1)), 28);
   forgeOut(t, 2, { nailEmpty: true });
 });
 // s002b: close: the one clean ring: 2-frame strike + swoosh + impact frame on the forearm; a slab shears off and slams down
@@ -188,7 +189,7 @@ shot('s002b', 0, (t, k) => {
   useSet('forge', 'embers'); hideAll(); FORGE_LIVE.doorG.rotation.z = 1.6; setBram(t, true); setVey(t, true); slab(t);
   const J = CK.rigC(VY, T.strike), hit = J.elR.clone().lerp(J.wrR, 0.5);
   const imp = FX.impactFrame(k, { t0: T.strike - at('s002b'), at: hit, sparkColor: '#ffffff' }) || { shake: [0, 0] };
-  look(hit.clone().add(V3(1.3, -0.9, 0.05)).add(V3((imp.shake || [0, 0])[0] * 0.002, 0, (imp.shake || [0, 0])[1] * 0.002)), hit.clone().add(V3(-0.25, 0.2, -0.05)), 30);
+  look(V3(-0.85, 4.75, 1.45).add(V3((imp.shake || [0, 0])[0] * 0.002, 0, (imp.shake || [0, 0])[1] * 0.002)), hit.clone().add(V3(-0.25, 0.2, -0.05)), 30);
   forgeOut(t, 3, { nailEmpty: true });
   FX.swoosh(k, { t0: T.strike - 0.09 - at('s002b'), t1: T.strike - at('s002b'), path: s => { BR._c.clear(); CK.pose(BR, lerp(T.strike - 0.09, T.strike, s)); const p = SKY.userData.inner.children[0].getWorldPosition(V3()); BR._c.clear(); return p; }, w: 70 });
   BR._c.clear(); CK.pose(BR, t);
@@ -199,7 +200,7 @@ shot('s002c', 0, (t, k) => {
   useSet('forge', 'embers'); hideAll(); FORGE_LIVE.doorG.rotation.z = 1.6; setBram(t, true); setVey(t, true); SLAB.visible = true; slab(t);
   anvil(clamp((t - T.take) / 0.5, 0, 1) * 0.6, false);
   const J = CK.rigC(VY, t);
-  if (k < 0.72) { const pa = ANV.clone().add(V3(0, 0, ANV_TOP)); look(pa.clone().add(V3(0.75, -0.95, 0.55)), pa.clone().add(V3(0.05, 0.1, 0.12)), 28);
+  if (k < 0.72) { const pa = ANV.clone().add(V3(0, 0, ANV_TOP)); look(pa.clone().add(V3(-0.75, 0.6, 0.5)), pa.clone().add(V3(0.05, -0.05, 0.12)), 28);
     forgeOut(t, 4, { nailEmpty: true }); FX.touchCount(k, { t0: 0.12, at: pa, r: 150, color: 'grey', mode: 'spin', pace: 'snap', fadeAt: 0.7 }); }
   else { look(V3(3.4, 1.4, 1.2), V3(0.6, 4.4, 1.9), 20); chdSteam(t, [{ p: () => J.neck.clone(), n: 14, life: 1.2, rise: 0.8, spread: 0.2, size: 0.35, op: 0.3, jit: 0.8, seed: 4 }]); forgeOut(t, 5, { nailEmpty: true }); }
 });
@@ -208,7 +209,7 @@ shot('s002d', 0, (t, k) => {
   useSet('forge', 'embers'); hideAll(); FORGE_LIVE.doorG.rotation.z = 1.6; anvil(0.6, false); setBram(t, true); setVey(t, true); SLAB.visible = true; slab(t);
   const J = CK.rigC(VY, T.punch), hit = J.elR.clone().lerp(J.wrR, 0.55);
   if (k > 0.5 && k < 0.64) { const V = CK.rigC(VY, t); look(V.hc.clone().add(ap(V.Mh, 1.0, 0.15, 0.0)), V.hc.clone(), 45); forgeOut(t, 6, { nailEmpty: true }); return; }
-  look(hit.clone().add(V3(1.05, -1.25, -0.15)), hit.clone().add(V3(-0.4, 0.25, -0.15)), 26);
+  look(V3(-0.95, 4.45, 1.25), hit.clone().add(V3(0, 0, -0.1)), 24);
   forgeOut(t, 6, { nailEmpty: true });
   FX.impactFrame(k, { t0: T.punch - at('s002d'), at: hit, sparkColor: '#ffd8a0' });
 });
@@ -216,7 +217,7 @@ shot('s002d', 0, (t, k) => {
 shot('s002e', 0, (t, k) => {
   useSet('forge', 'embers'); hideAll(); anvil(0.6, false); setBram(t, true); setVey(t, true);
   const B = CK.rigC(BR, t); const f = B.anL.clone().lerp(B.anR, 0.5);
-  look(f.clone().add(V3(0.55, -0.75, 0.22)), f.clone().add(V3(0, 0.05, 0.12)), 34);
+  look(V3(-1.1, 4.1, 0.28), f.clone().add(V3(0, 0, 0.12)), 28);
   forgeOut(t, 7, { nailEmpty: true });
   const u = clamp(k / 0.5, 0, 1); g.save(); g.fillStyle = 'rgba(2,2,6,.82)'; g.beginPath(); const x = lerp(W * 1.3, -W * 0.6, EASE.in(u)); g.ellipse(x, H * 0.55, W * 0.55, H * 0.9, -0.3, 0, 7); g.fill(); g.restore();
 });
@@ -244,7 +245,7 @@ shot('s002g', 0, (t, k) => {
 shot('s003', 0, (t, k) => {
   useSet('forge', 'embers'); hideAll(); anvil(1, true); setVey(t, true); FORGE_LIVE.doorG.rotation.z = 1.6;
   const J = CK.rigC(VY, t), fist = J.wrR.clone().addScaledVector(J.wrR.clone().sub(J.elR).normalize(), 0.12 * J.s);
-  look(fist.clone().add(V3(0.9, -0.5, 0.2)), fist.clone().add(V3(0, 0, 0.12)), 34);
+  const out = fist.clone().sub(J.hip); out.z = 0; out.normalize(); look(fist.clone().addScaledVector(out, 1.0).add(V3(0, 0, 0.35)), fist.clone().add(V3(0, 0, 0.1)), 34);
   chdSteam(t, [{ p: fist, n: 14, life: 1.5, rise: 0.5, spread: 0.08, size: 0.14, op: 0.32, jit: 0.15, seed: 6 }]);
   forgeOut(t, 10, { nailEmpty: true });
   const r = rng(3); g.save(); g.fillStyle = 'rgba(200,220,255,.85)'; for (let i = 0; i < 3; i++) { const ph = (k * 0.8 + i / 3) % 1, [x, y] = chdXY(fist.clone().add(V3((r() - 0.5) * 0.08, 0, -0.08))); g.beginPath(); g.ellipse(x, y + ph * 300, 5, 8, 0, 0, 7); g.fill(); } g.restore();
@@ -283,16 +284,16 @@ shot('s007', 0, (t, k) => {
 shot('s007', 2.1, (t, k) => {
   useSet('forge', 'embers'); hideAll(); anvil(0.6, false); const tf = T.punch - 0.12 + k * 0.12; setBram(tf, true); setVey(tf, true);
   const J = CK.rigC(VY, T.punch), hit = J.elR.clone().lerp(J.wrR, 0.55);
-  look(hit.clone().add(V3(0.15, -0.62, 0.1)), hit.clone().add(V3(-0.05, 0, 0)), 40);
+  look(V3(-0.55, 4.6, 1.5), hit.clone(), 40);
   forgeOut(tf, 14, { nailEmpty: true }); g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(255,200,120,.35)'; g.fillRect(0, 0, W, H); g.restore();
   if (k > 1.0) FX.impactFrame(k, { t0: 1.0, at: hit, sparkColor: '#ffd8a0' });
 });
 // s009: the town at night: LOW in a puddle behind him, the iron giant walks up the road toward the mountain, empty hands, steaming
 function veyRoad(t, y0, speed) { VY.home = [V3(0.3, y0 + speed * (t - y0 * 0), townZ(y0)), Math.PI / 2]; }
 const VWALK = (t0, y0) => t => { const ph = (t - t0) * 1.6 * Math.PI, y = y0 + (t - t0) * 1.1; return { home: [V3(0.4, y, townZ(y)), Math.PI / 2], pose: PK(VB, { lean: 0.22, hz: 0.74 + 0.02 * Math.cos(2 * ph), hp: -0.15, LF: [0.25 * Math.sin(ph), 0.16], RF: [-0.25 * Math.sin(ph), -0.16], LFz: 0.08 * Math.max(0, Math.sin(ph)), RFz: 0.08 * Math.max(0, -Math.sin(ph)), LH: [0.1 - 0.15 * Math.sin(ph), 0.3, 0.7], RH: [0.1 + 0.15 * Math.sin(ph), -0.3, 0.7], LHc: CURL.relax, RHc: CURL.open }) }; };
-function veyOut(t, w) { const s = w(t); VY.home = s.home; VY.keys = [[0, s.pose]]; VY.s = 1.98; chdVis(VY, true); for (const m of VEY_CONC) m.material = IRON; castFace(VY, V_FACE, [], t); VY._c.clear(); CK.pose(VY, t);
-  const J = CK.rigC(VY, t), el = J.elR, wr = J.wrR, d = wr.clone().sub(el), up = ap(J.Mc, 0, 0, 1), side = d.clone().normalize().cross(up).normalize(), nrm = side.clone().negate().addScaledVector(up, 0.3).normalize();
-  DENT.visible = true; DENT.position.copy(el.clone().addScaledVector(d, 0.55)).addScaledVector(nrm, 0.088); DENT.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(d.clone().normalize(), nrm.clone().cross(d).normalize(), nrm)); DENT.scale.setScalar(1);
+function veyOut(t, w) { const s = w(t); VY.home = s.home; VY.keys = [[0, s.pose]]; VY.s = 1.78; chdVis(VY, true); for (const m of VEY_CONC) m.material = IRON; castFace(VY, V_FACE, [], t); VY._c.clear(); CK.pose(VY, t);
+  const J = CK.rigC(VY, t), el = J.elR, wr = J.wrR, d = wr.clone().sub(el), nrm = ap(J.Mc, 1, 0, 0).addScaledVector(ap(J.Mc, 0, -1, 0), 0.6); nrm.addScaledVector(d.clone().normalize(), -nrm.dot(d.clone().normalize())); nrm.normalize();
+  DENT.visible = true; DENT.position.copy(el.clone().addScaledVector(d, 0.55)).addScaledVector(nrm, 0.07 * 1.3 * 0.93 * J.s); DENT.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(d.clone().normalize(), nrm.clone().cross(d).normalize(), nrm)); DENT.scale.setScalar(J.s / 1.4);
   chdSteam(t, [{ p: () => J.neck.clone(), n: 16, life: 1.6, rise: 1.0, spread: 0.25, size: 0.45, op: 0.3, jit: 0.9, seed: 8 }, { p: () => J.hip.clone(), n: 10, life: 1.4, rise: 0.9, spread: 0.2, size: 0.4, op: 0.25, jit: 0.7, seed: 12 }]);
   return J; }
 shot('s009', 0, (t, k) => {
@@ -303,7 +304,7 @@ shot('s009', 0, (t, k) => {
 // s010: track with the forearm: the dent with four knuckle marks, rain pooling; a ghost of the old truck door with the same dent | s011: his empty iron hand closes on nothing
 shot('s010', 0, (t, k) => {
   useSet('town', 'rain_red'); hideAll(); const J = veyOut(t, VWALK(at('s009'), ROAD_Y));
-  const p = DENT.position.clone(); look(p.clone().add(V3(0.75, 0.25, 0.1)), p.clone(), 45);
+  const p = DENT.position.clone(), nz = V3(0, 0, 1).applyQuaternion(DENT.quaternion), dx = V3(1, 0, 0).applyQuaternion(DENT.quaternion); look(p.clone().addScaledVector(nz, 0.75).addScaledVector(dx, 0.25 + 0.1 * k).add(V3(0, 0, 0.1)), p.clone(), 40);
   townOut(t, 16);
   const a = 0.28 * ss(clamp((k - 0.6) / 0.6, 0, 1)) * (1 - ss(clamp((k - 2.0) / 0.4, 0, 1)));
   if (a > 0.01) { const [x, y] = chdXY(p); g.save(); g.globalAlpha = a; g.fillStyle = '#5a7a9a'; g.strokeStyle = '#d8e8ff'; g.lineWidth = 6; g.beginPath(); g.roundRect(x - 520, y - 330, 1040, 560, 40); g.fill(); g.stroke();
@@ -316,7 +317,7 @@ shot('s010', 2.42, (t, k) => {
   townOut(t, 17);
 });
 // s012: flashback, hands only: Bram's still fingers locked on the handle on the floor; Vey's iron fingertips come down, stop an inch above; the grey ring ticks once, cracks; they pull back
-const VEY_HAND = CK.makeHand([], IRON, null, 0.008);
+const VEY_HAND = CK.makeHand([], IRON, null, 0.008); for (const m of [VEY_HAND.palm, ...VEY_HAND.f.flat(), ...VEY_HAND.th]) m.scale.setScalar(1.9); const VEY_ARM = M(geo(...capsuleGeo(1.0, 0.13, 0.11, 18, 4)), IRON, 0.008);
 shot('s012', 0, (t, k) => {
   useSet('forge', 'embers'); hideAll(); anvil(1, true);
   const c = V3(0.6, 5.1, 0.09), d = V3(1, 0.25, 0).normalize();
@@ -324,7 +325,7 @@ shot('s012', 0, (t, k) => {
   for (const [s, off, sd] of [['L', -0.05, 1], ['R', 0.06, -1]]) { const H2 = OLD_BRAM_HANDS[s]; const wr = c.clone().addScaledVector(d, off).add(V3(0, -0.1 * sd, 0.03)); CK.poseHand(H2, wr, V3(0, sd, -0.15).normalize(), d.clone().multiplyScalar(-sd), sd, { [s + 'Hc']: CURL.grip, [s + 'Hr']: 0 }, s, 1.12); CK.handVisible(H2, true); }
   const down = k < 1.4 ? EASE.io(k / 1.4) : k < 2.3 ? 1 : 1 - EASE.io((k - 2.3) / 0.8);
   const tip = c.clone().add(V3(0.0, -0.02, lerp(0.75, 0.13, down))), hd = V3(-0.2, 0.15, -1).normalize();
-  CK.poseHand(VEY_HAND, tip.clone().addScaledVector(hd, -0.2 * 1.9), hd, V3(0, -1, 0), -1, { RHc: [0.3, 0.2, 0.25, 0.3, 0.35], RHr: 0 }, 'R', 1.9); CK.handVisible(VEY_HAND, true);
+  CK.poseHand(VEY_HAND, tip.clone().addScaledVector(hd, -0.2 * 1.9), hd, V3(0, -1, 0), -1, { RHc: [0.3, 0.2, 0.25, 0.3, 0.35], RHr: 0 }, 'R', 1.9); CK.handVisible(VEY_HAND, true); VEY_ARM.visible = true; segPlace(VEY_ARM, tip.clone().addScaledVector(hd, -0.2 * 1.9 - 1.05), tip.clone().addScaledVector(hd, -0.2 * 1.9 + 0.02));
   look(c.clone().add(V3(0.1, -0.85, 0.42)), c.clone().add(V3(0, 0, 0.12)), 34);
   forgeOut(t, 18, { nailEmpty: true });
   FX.touchCount(k, { t0: 1.4, at: tip, r: 120, color: 'grey', mode: 'empty', pace: 'slow', fadeAt: 1.3 });
@@ -334,7 +335,7 @@ shot('s012', 0, (t, k) => {
 shot('s013', 0, (t, k) => {
   useSet('town', 'rain_red'); hideAll(); const st = Math.min(t, at('s013', 0.5)); const J = veyOut(st, VWALK(at('s009'), ROAD_Y));
   const look1 = ss(clamp((k - 0.7) / 0.5, 0, 1)) * (1 - ss(clamp((k - 2.0) / 0.6, 0, 1)));
-  VY.keys = [[0, PK(VY.keys[0][1], { hyw: -1.2 * look1, twist: -0.3 * look1, LF: [0, 0.16], RF: [0, -0.16], LFz: 0, RFz: 0 })]]; VY._c.clear(); CK.pose(VY, t);
+  VY.keys = [[0, PK(VY.keys[0][1], { hyw: -0.75 * look1, twist: -0.3 * look1, LF: [0, 0.16], RF: [0, -0.16], LFz: 0, RFz: 0 })]]; VY._c.clear(); CK.pose(VY, t);
   const J2 = CK.rigC(VY, t), u = EASE.io(k / 3.59);
   look(J2.hc.clone().add(ap(J2.Y, 2.6 - 1.3 * u, 0.45, -0.25)), J2.hc.clone(), 32 + 14 * u);
   townOut(t, 19);
@@ -346,7 +347,7 @@ shot('s014', 0, (t, k) => {
   PIECE.visible = true; PIECE.position.set(1.0, 4.6, 0.03); PIECE.rotation.set(0, Math.PI / 2, 0.7);
   FORGE_LIVE.doorG.rotation.z = 1.2 + 0.3 * EASE.out(clamp(k / 0.6, 0, 1));
   kitiro(t, true, [K_DOOR, Math.PI - 0.25], kDawn);
-  look(V3(-0.2, 5.25, 0.22), V3(3.4, 2.0, 0.95), 20);
+  look(V3(0.15, 5.45, 0.3), V3(3.4, 2.0, 0.95), 20);
   forgeOut(t, 20, { nailEmpty: true });
   chdDOF(W * 0.62, H * 0.45, W * 0.3, H * 0.45, 3);
 });
@@ -363,11 +364,11 @@ shot('s015', 0, (t, k) => {
 const GH_GEST = [{ RH: [0.3, -0.15, 1.15], cR: 0.2 }, { LH: [0.3, 0.2, 1.1], cL: 0.1, prL: 1.2 }, { RH: [0.25, -0.05, 1.3], cR: 0.8, ixR: 1 }, { LH: [0.2, 0.1, 1.45], cL: 0.9 }, { RH: [0.35, -0.3, 1.0], LH: [0.35, 0.3, 1.0], cL: 0.1, cR: 0.1 }, { RH: [0.1, -0.05, 1.12], cR: 0.95 }];
 shot('s017', 0, (t, k) => {
   useSet('town', 'dawn'); hideAll(); const y0 = 12, sp = 1.35;
-  look(V3(-3.6, y0 + 4 + k * sp * 0.9, townZ(y0 + 4) + 1.4), V3(0.5, y0 + 5 + k * sp * 0.9, townZ(y0 + 5) + 1.0), 24);
+  look(V3(-2.4, y0 + 4 + k * sp, townZ(y0 + 4) + 1.25), V3(0.3, y0 + 4.6 + k * sp, townZ(y0 + 5) + 1.0), 26);
   townLive(t);
   CHD.kFace = [[[0, 'normal, level, dash']], [], [[0, 0.4, 0]]];
   CHD.kTalk = [talk('kirito_04', 0, 0, 2.7)].map(w => Object.assign({}, w));
-  chdGhosts(GH_GEST.length, i => { const ph = (k + i * 0.37) * 2.6 * Math.PI, y = y0 + i * 1.5 + k * sp;
+  chdGhosts(GH_GEST.length, i => { const ph = (k + i * 0.37) * 2.6 * Math.PI, y = y0 + 1.2 + i * 1.05 + k * sp;
     setK([V3(0.0, y, townZ(y)), Math.PI / 2], [[0, add(KST, Object.assign({ lean: 0.08, hz: 0.78 + 0.015 * Math.cos(2 * ph), LF: [0.2 * Math.sin(ph), 0.12], RF: [-0.2 * Math.sin(ph), -0.12], LFz: 0.06 * Math.max(0, Math.sin(ph)), RFz: 0.06 * Math.max(0, -Math.sin(ph)) }, GH_GEST[i]))]]);
     CHD.kTalk = [talk('kirito_04', t - (k + i * 0.45) % 2.6, 0, 2.7)]; chdVisK(KC, true); setBare(KC, 'L', false); setBare(KC, 'R', false); kArmOnly(true); poseChar(KC, t + i); }, GH_GEST.map((_, i) => i === GH_GEST.length - 1 ? 1.4 : 1));
   CHD.kTalk = []; CHD.kFace = KF8;
@@ -403,7 +404,7 @@ shot('s018b', 0, (t, k) => {
 shot('s018c', 0, (t, k) => {
   useSet('forge', 'dawn'); hideAll(); dawnRoom(t); kitiro(t, true, [K_KNEEL, K_KNEEL_YAW], kKneel); snapInHand(t);
   const J = rig('K', story(t)); const p = J.wrR.clone().addScaledVector(J.wrR.clone().sub(J.elR).normalize(), 0.08);
-  look(p.clone().add(V3(0.2, -0.38, 0.22)), p.clone(), 40);
+  look(p.clone().add(ap(J.Y, 0.25, -0.4, 0.2)), p.clone(), 38);
   forgeOut(t, 25, { nailEmpty: true });
   FX.touchCount(k, { t0: 0.2, at: p, r: 170, pace: 'slow', fadeAt: 99, tint: '#e8eef8' });
   const sh = clamp((k - 0.6) / 0.4, 0, 1); if (sh > 0) { const [x, y] = chdXY(SNAP.localToWorld(V3(0, 0.3, 0))); const r = rng(Math.floor(k * 12)); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 12; i++) { g.globalAlpha = sh * r(); g.fillStyle = '#e8f0ff'; FX.star4(g, x + (r() - 0.5) * 200, y + (r() - 0.5) * 140, 6 + r() * 10, '#e8f0ff'); } g.restore(); }
@@ -431,7 +432,7 @@ shot('s019', 0, (t, k) => {
   chdVis(LI, true); LI._c.clear(); castFace(LI, LI.face0, [], t); CK.pose(LI, t); CK.fit(LI, 'R', t, kWrist(t).add(V3(0, 0, 0.035)), CK.palmAt(LI, 'R'));
   const J = rig('K', story(t)), p = J.wrR.clone();
   if (k < 2.6) { const u = EASE.io(k / 2.6); look(p.clone().add(ap(J.Y, 0.5 - 0.12 * u, -0.25, 0.05)), p.clone().add(V3(0, 0, 0.05)), 44 + 6 * u); forgeOut(t, 28, { nailEmpty: true }); }
-  else if (k < 4.4) { const u = EASE.io((k - 2.6) / 1.8); look(V3(NAIL.x + 0.2, NAIL.y - 1.6, 1.3), V3(NAIL.x, NAIL.y, lerp(0.9, NAIL.z, u)), 30); forgeOut(t, 29, { nailEmpty: true }); }
+  else if (k < 4.4) { const u = EASE.io((k - 2.6) / 1.8); look(V3(1.7, 2.9, 1.25), V3(NAIL.x, NAIL.y, lerp(0.7, NAIL.z, u)), 26); forgeOut(t, 29, { nailEmpty: true }); }
   else { const u = EASE.io((k - 4.4) / 1.75); look(V3(FORGE_X1 + 0.6 + 2.2 * u, 1.85 - 0.4 * u, 1.3 + 0.2 * u), V3(0.6, 4.6, 0.5), 22 - 2 * u); FORGE_LIVE.doorG.rotation.z = 1.5; forgeOut(t, 30, { nailEmpty: true, front: true });
     if (k > 5.0) { const b = clamp((k - 5.0) / 1.1, 0, 1), [x, y] = [W * 0.86 - 900 * b * b, H * 0.25 - 300 * b + 40 * Math.sin(b * 40)]; g.save(); g.fillStyle = '#141018'; g.beginPath(); g.ellipse(x, y, 16, 10, 0, 0, 7); g.fill(); g.beginPath(); g.moveTo(x - 4, y); g.lineTo(x - 30, y - 22 * Math.sin(k * 30)); g.lineTo(x + 6, y - 4); g.fill(); g.beginPath(); g.moveTo(x + 4, y); g.lineTo(x + 28, y - 22 * Math.sin(k * 30 + 1)); g.lineTo(x - 2, y - 4); g.fill(); g.restore(); } }
 });
@@ -441,7 +442,7 @@ SH.sort((a, b) => a[0] - b[0]);
 function renderFrame(t) {
   cache.clear(); for (const c of [BR, VY, LI, ...FOLK]) c._c.clear();
   const [i, k] = chdShot(SH, t); const [, , fn] = SH[i];
-  ROPE.visible = false; PUDDLE.visible = false; RINGS.forEach(m => m.visible = false); CK.handVisible(VEY_HAND, false); anvil(0, false); FORGE_LIVE.hammer.visible = true;
+  ROPE.visible = false; PUDDLE.visible = false; RINGS.forEach(m => m.visible = false); CK.handVisible(VEY_HAND, false); VEY_ARM.visible = false; anvil(0, false); FORGE_LIVE.hammer.visible = true;
   fn(t, k);
 }
 GLV.L = makeGlove(); GLV.R = makeGlove(); gloveHide(GLV.L); gloveHide(GLV.R); CK.handVisible(VEY_HAND, false);
