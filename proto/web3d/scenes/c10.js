@@ -220,8 +220,7 @@ KDEF.s008 = { home: KDEF.s005.home, ground: false, abs: true, pose: t => { const
   return add(h, { air: 0.9 * k, LFa: [0.1, 0.12, -0.74], RFa: [-0.12, -0.12, -0.72], lean: h.lean + 0.05 * k, hp: h.hp + 0.2 * k * Math.sin((t - 12.6) * 3) }); } };
 function rideXF(t) { if (!RIDE0) return null; const F = shinFrame(t); const dq = F.q.clone().multiply(RIDE0.q.clone().invert()); return { pivot: RIDE0.a, q: dq, off: F.a.clone().sub(RIDE0.a) }; }
 SHOT.s008 = (t, tl) => { kUse('s008'); GIANT_ON = true; GIANT.home = [GH0, -Math.PI / 2]; GIANT.keys = gStep; KXF = rideXF;
-  const gy = 37 - 6, gz = townZ(gy);
-  return { cam: [V3(4.8, 20, townZ(20) + 1.2), V3(-1.8, 33, townZ(33) + 6), 17], krim: 60 }; };
+  const J = kJ(t), u = EASE.io(tl / 1.89); return { cam: [J.hip.clone().add(V3(4.2 - 0.8 * u, -5.5, -0.2 + 0.6 * u)), J.hip.clone().add(V3(0, 0, 0.8)), 22], krim: 60 }; };
 // ---------------------------------------------------------------- s009a-d: heat climbs the steel arm, the arm sags like toffee
 KDEF.s009a = KDEF.s008;
 SHOT.s009a = (t, tl) => { kUse('s009a'); GIANT_ON = true; GIANT.home = [GH0, -Math.PI / 2]; GIANT.keys = gStep; KXF = rideXF;
@@ -327,7 +326,7 @@ SHOT.s015b = (t, tl) => { kUse('s015b'); GIANT_ON = true; GIANT.home = [GH15, -M
     EMIT.push({ at: () => c.clone(), t0: T_FIST, t1: T_FIST + 0.2, n: 26, life: 1.3, rise: 1.5, spread: 3.0, size: 0.8, grow: 2, op: 0.45, col: '#f0e0dc', seed: 51 }); }
   ripples(t, c, T_FIST + 0.01, 9);
   const J = kJ(t), cp = J.hip.clone();
-  return { cam: [cp.clone().add(V3(3.2, -4.2, 10.5)), cp.clone().add(V3(0.1, 0.3, 0.5)), 28], shake: t > T_FIST && t < T_FIST + 0.3 ? 0.25 * (1 - (t - T_FIST) / 0.3) : 0,
+  return { cam: [cp.clone().add(V3(2.2, -6.5, 1.1)), cp.clone().add(V3(0, 0, 1.0)), 22], shake: t > T_FIST && t < T_FIST + 0.3 ? 0.25 * (1 - (t - T_FIST) / 0.3) : 0,
     post: [t2 => FX.swoosh(t2, { t0: T_FIST - 0.07, t1: T_FIST, life: 0.45, w: 120, path: s => { GIANT._c.clear(); return CK.rigC(GIANT, T_FIST - 0.07 + 0.07 * s).wrR.clone(); } }), t2 => FX.impactFrame(t2, { t0: T_FIST, at: c, flat: 1, shake: 30 }),
       t2 => shockRing(t2, c, T_FIST)] }; };
 SHOT.s015c = (t, tl) => { kUse('s015c'); const J = kJ(t), cr = clamp((t - 27.85) / 0.75, 0, 1);
