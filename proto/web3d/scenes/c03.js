@@ -705,18 +705,18 @@ shot(38.62, 41.82, 'garage', (k, d) => {
   over(() => GARAGE.moths(38.62 + k));
 });
 // ---- s025 (41.82-43.92) montage of returns: joined right hands, the yellow ring fills, skin floods back from her hand; rubber, glass, ice, wood in turn
-const HOLD_AT = V3(0.66, 4.8, 1.02);
+const HOLD_AT = V3(0.56, 5.08, 0.98);
 const KHOLD = sitFace({ LH: [0.32, 0.22, hz2(0.97)], RH: [0.4, -0.3, hz2(1.0)], cR: 0.55, prR: 0.3, hp: 0.15, hyw: -0.4, twist: -0.1 });
 { cache.clear(); HOME.K = KSEAT; KEYS.K = [[0, KHOLD]]; KHOLD.RH = toKey(KSEAT, KHOLD, HOLD_AT.clone().add(V3(-0.07, -0.02, 0))); }
 const RET = [['rubber', 0], ['glass', 0.5], ['ice', 1.0], ['wood', 1.5]];
 shot(41.82, 43.92, 'garage', (k, d) => {
   const i = Math.min(3, Math.floor(k / 0.525)), kk = k - i * 0.525, [m] = RET[i];
-  const J = K(k, KSEAT, [[0, KHOLD]], [[[0, 'calm']], [], [[0, 0.6, -0.4]]], { bareL: true, bareR: true, mat: ['skin', m, 2.1 * EASE.out(clamp((kk - 0.22) / 0.28, 0, 1)), HOLD_AT] });
-  L(k, [V3(1.3, 4.55, 0), Math.PI + 0.35], [[0, P0({ lean: 0.12, hp: 0.25, RHc: CURL.hold })]], [[[0, 'normal, level, dash']], [], [[0, 0, -0.5]]], { bareR: true, ht: { R: () => [HOLD_AT.clone().add(V3(0.08, 0.02, 0.01)), 1] } });
+  const J = K(k, KSEAT, [[0, KHOLD]], [[[0, 'calm']], [], [[0, 0.6, -0.4]]], { bareL: true, bareR: true, mat: ['skin', m, 2.1 * EASE.out(clamp((kk - 0.28) / 0.24, 0, 1)), HOLD_AT] });
+  L(k, [V3(1.2, 5.05, 0), Math.PI - 0.1], [[0, P0({ lean: 0.12, hp: 0.25, RHc: CURL.hold })]], [[[0, 'normal, level, dash']], [], [[0, 0, -0.5]]], { bareR: true, ht: { R: () => [HOLD_AT.clone().add(V3(0.08, 0.02, 0.01)), 1] } });
   const marks = [MARK.freckle.position, KC.o.nl0L.position, MARK.knuckle.position, J.elL];
   const c = HOLD_AT.clone().lerp(i === 3 ? J.hc : marks[i], 0.25 * clamp(kk / 0.5, 0, 1));
-  look(c.clone().add(V3(0.38 - 0.06 * i, 0.55 - 0.05 * i, 0.22)), c, 36 + 3 * i);
-  over(() => FXC.touchCount(kk, { t0: 0, at: HOLD_AT, r: 120, color: 'yellow', ticks: [0.06, 0.13, 0.2], pace: 'snap', tint: '#fff2b8' }));
+  look(HOLD_AT.clone().lerp(c, 0.5).add(V3(0.25 - 0.04 * i, -0.75 + 0.08 * i, 0.4)), HOLD_AT.clone().lerp(c, 0.5), 32 + 3 * i);
+  over(() => FXC.touchCount(kk, { t0: 0, at: HOLD_AT, r: 120, color: 'yellow', ticks: [0.07, 0.17, 0.27], pace: 'snap', tint: '#fff2b8' }));
   // ghost of the previous material on the frame edge (time-lapse look)
   pre(() => { g.save(); g.globalAlpha = 0.18 * (1 - kk / 0.525); g.fillStyle = ['#e0503e', '#a8e2ee', '#d2eefc', '#c48a52'][i]; g.fillRect(0, 0, W, H); g.restore(); });
 });
