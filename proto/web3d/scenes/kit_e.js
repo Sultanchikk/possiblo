@@ -184,7 +184,7 @@ const PUFF = texCanvas(128, 128, (c, w, h) => { const gg = c.createRadialGradien
 const FLAMET = texCanvas(64, 128, (c, w, h) => { const gg = c.createRadialGradient(32, 92, 2, 32, 80, 60); gg.addColorStop(0, 'rgba(255,255,255,1)'); gg.addColorStop(0.25, 'rgba(190,230,255,.95)'); gg.addColorStop(0.6, 'rgba(70,140,255,.5)'); gg.addColorStop(1, 'rgba(40,60,255,0)');
   c.fillStyle = gg; c.beginPath(); c.moveTo(32, 2); c.bezierCurveTo(58, 50, 62, 96, 32, 124); c.bezierCurveTo(2, 96, 6, 50, 32, 2); c.fill(); });
 const STEAM = Array.from({ length: 110 }, () => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: PUFF, color: hex('#e8dcd8'), transparent: true, depthWrite: false })); m.visible = false; scene.add(m); return m; });
-const FLAMES = Array.from({ length: 170 }, () => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: FLAMET, color: hex('#ffffff'), transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending })); m.renderOrder = 9; m.visible = false; m.center.set(0.5, 0.08); scene.add(m); return m; });
+const FLAMES = Array.from({ length: 170 }, () => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: FLAMET, color: hex('#ffffff'), transparent: true, depthWrite: false, depthTest: false, blending: THREE.NormalBlending })); m.renderOrder = 9;   /* normal blending: additive tongues vanished into glare on the white diamond */ m.visible = false; m.center.set(0.5, 0.08); scene.add(m); return m; });
 // steam emitters: {at: t => V3, t0, t1, n, life, rise, spread, size, grow, op, col, drift: V3}
 let EMIT = [];
 function steamFx(t) {

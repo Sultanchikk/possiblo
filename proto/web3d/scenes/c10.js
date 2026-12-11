@@ -126,8 +126,8 @@ function kUse(name) { const d = KDEF[name]; HOME.K = [d.home[0].clone(), d.home[
 // ---------------------------------------------------------------- per-frame
 // ---------------------------------------------------------------- frame hooks of this chunk
 FREEZES = [[20.10, 0.6], [31.20, 0.6]];
-STICKERS = [{ t0: 20.12, t1: 21.62, big: '≈50 %', cap: 'steel strength at 600 °C', src: 'Eurocode 3, fire design (EN 1993-1-2)' },
-  { t0: 31.22, t1: 32.85, big: '≈900 °C', cap: 'diamond burns in air', src: 'West Texas A&M, Science Questions (700–900 °C)' }];
+STICKERS = [{ t0: 20.12, t1: 21.62, big: '≈50 %', cap: 'steel strength at 600 °C', src: 'Eurocode 3, fire design (EN 1993-1-2)', at: [W * 0.3, H * 0.22], w: 640 },
+  { t0: 31.22, t1: 32.85, big: '≈900 °C', cap: 'diamond burns in air', src: 'West Texas A&M, Science Questions (700–900 °C)', at: [W * 0.76, H * 0.78], w: 620 }];   /* off the burning crack */
 CASTS = [RIDER, ...RUN];
 FRAME.set = sh => [sh === 's022' || sh === 's023' ? 'river' : 'town'];
 FRAME.pre = (t, sh) => { kMaterial(t); marksAfter = sh === 's023' && t > 42.75; };
@@ -353,7 +353,7 @@ SHOT.s016 = (t, tl) => { kUse('s016'); const J = kJ(t), f = facing(J), right = V
   EMIT.push({ at: () => J.hc.clone().add(ap(J.Mh, 0.2, 0, 0.05)), t0: 28.7, t1: 30.5, n: 10, life: 1.2, rise: 0.6, spread: 0.08, size: 0.08, grow: 4, op: 0.4, col: '#9a9aa4', seed: 57 });
   return { cam: [tg.clone().addScaledVector(f, 2.1 - 0.7 * u).addScaledVector(right, 0.35).add(V3(0, 0, 0.2)), tg.clone().addScaledVector(right, 0.28).add(V3(0, 0, 0.12)), 30], crack: 1, render: ghostRender,
     post: [t2 => { const k = t2 - 29.3; if (k > 0 && k < 0.35) { const [x, y] = prj(crackWorld(kJ(t2), 0, 0)); g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 1 - k / 0.35; FX.star4(g, x, y, 60 + 200 * k, '#ffe0b0'); g.restore(); } }] }; };
-function crackFlames(J, u, t, step = 2) { const pts = []; CRACKS.forEach((c, i) => { const n = c.pts.length; for (let j = 0; j < n; j += step) { const v = j / (n - 1); if (v > u * (1.2 + c.lv * 0.4)) continue; pts.push([crackWorld(J, i, v).add(ap(J.Mc, 0.012, 0, 0)), 0.06 + 0.025 * Math.sin(i + j), i * 13 + j, (i + j) % 3 ? '#ffb45a' : '#9ac8ff']); } }); return pts; }
+function crackFlames(J, u, t, step = 2) { const pts = []; CRACKS.forEach((c, i) => { const n = c.pts.length; for (let j = 0; j < n; j += step) { const v = j / (n - 1); if (v > u * (1.2 + c.lv * 0.4)) continue; pts.push([crackWorld(J, i, v).add(ap(J.Mc, 0.012, 0, 0)), 0.09 + 0.03 * Math.sin(i + j), i * 13 + j, (i + j) % 3 ? '#2f86ff' : '#9fd4ff']); } }); return pts; }
 function bodyFlames(J, u, t) { const pts = []; const segs = [['elL', 'wrL', 5], ['elR', 'wrR', 5]];   // fire on skin only (hands/forearms); the hoodie and jeans don't burn   // none on the face (they read as a streak through it)
   let k = 0; for (const [a, b, n] of segs) for (let i = 0; i < n; i++) { k++; if ((k * 0.37) % 1 > u) continue; const v = (i + 0.5) / n, p = J[a].clone().lerp(J[b], v), r = rng(k * 7); p.add(V3((r() - 0.5) * 0.12, (r() - 0.5) * 0.12, (r() - 0.5) * 0.08)); pts.push([p, 0.26 + 0.12 * r(), k, k % 3 ? '#a8ccff' : '#ff9a40']); }
   return pts; }
