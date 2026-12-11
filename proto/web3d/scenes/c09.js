@@ -438,8 +438,9 @@ const BIKE = new THREE.Group(); { const m = toon('#c8283a', '#5a0a14', { rim: '#
   const ch = M(geo(...tubeGeo([V3(-0.52, 0.03, 0.35), V3(-0.05, 0.03, 0.4), V3(-0.05, 0.03, 0.25), V3(-0.52, 0.03, 0.3)], 0.006, 5)), cm, 0.001); scene.remove(ch); BIKE.add(ch); scene.add(BIKE); }
 const GLOWPRINT = new THREE.Mesh(new THREE.CircleGeometry(1, 24), new THREE.MeshBasicMaterial({ color: hex('#ff8a30'), transparent: true, opacity: 0.85 })); scene.add(GLOWPRINT);
 const OOZE = M(geo(...ellipGeo(1, 1, 0.3, 20, 10)), LAVAM, 0.01); OOZE.castShadow = false; OOZE.receiveShadow = false;
+const OOZE2 = M(geo(...ellipGeo(1, 1, 0.3, 16, 8, (x, y, z) => [x + 0.12 * Math.sin(y * 5), y, z])), LAVAM, 0.01), OOZE3 = M(geo(...ellipGeo(1, 1, 0.3, 16, 8, (x, y, z) => [x, y + 0.1 * Math.sin(x * 6), z])), LAVAM, 0.01); OOZE2.visible = OOZE3.visible = false;
 shot('s021', 0, (t, k) => {
-  useSet('town', 'lava'); hideAll(); visG(GIANT, true); BIKE.visible = GLOWPRINT.visible = OOZE.visible = false;
+  useSet('town', 'lava'); hideAll(); visG(GIANT, true); BIKE.visible = GLOWPRINT.visible = OOZE.visible = OOZE2.visible = OOZE3.visible = false;
   const gy0 = 120, wk = CK.walkKeys(at('s021') - 1.0, 0, 6, { L: 0.62, T: 1.25, sw: 0.14, base: P0({ hz: 0.7, lean: 0.14, hp: 0.12, stepH: 0.2, LH: [0.14, 0.24, 0.7], RH: [0.14, -0.24, 0.7], LHc: CURL.fist, RHc: CURL.fist }), lift: 0.05 });
   GIANT.keys = wk; { const hx = keyed(wk, t).hx || 0, yy = gy0 - hx * 16.5; GIANT.home = [V3(0, gy0, townZ(yy) - 0.3), -Math.PI / 2]; } GIANT.face = [[[0, 'sleepy, level, dash']], [at('s021', 3.0), at('s021', 3.9)], [[0, 0, -0.3]]]; /* calm, almost sleepy: half lids, slow blinks (Vey's eyes) */ GIANT._c.clear(); CK.poseGiant(GIANT, t);
   const J = CK.rigC(GIANT, t); GIANT.light.position.copy(J.neck).add(V3(0, -10, -4)); GIANT.light2.position.copy(J.hip).add(V3(0, -8, -6));
@@ -448,7 +449,8 @@ shot('s021', 0, (t, k) => {
   else if (k < 4.3) { const hc = J.hc, fw = ap(J.Mh, 1, 0, 0); look(hc.clone().addScaledVector(fw, 11).add(ap(J.Mh, 0, 2.0, 0.2)), hc.clone().add(ap(J.Mh, 0, 0.6, 0.5)), 40); townOut(t, 23); }
   else if (k < 6.2) { const u = (k - 4.3) / 1.9, f = CK.rigC(GIANT, at('s021', 4.3)).anL.clone(), bp = V3(clamp(f.x + 3.2, -2.8, 2.8), f.y - 2.5, townZ(f.y - 2.5)); BIKE.visible = true; const sink = ss((u - 0.25) / 0.7); BIKE.position.copy(bp).add(V3(0, 0, 0.05 - 0.55 * sink)); BIKE.rotation.set(Math.PI / 2 - 0.1 - 0.35 * sink, 0.2 * sink, 0.3);
     OOZE.visible = true; OOZE.position.copy(bp).add(V3(-1.3 + 0.5 * u, 0.2, -0.06)); OOZE.scale.set(1.0 + 0.9 * u, 0.8 + 1.3 * u, 0.3 + 0.15 * u);   // a thin pool spreading on the asphalt, not a disc above it
-    GIANT._c.clear(); CK.poseGiant(GIANT, t); look(bp.clone().add(V3(-1.4, -3.6, 2.6)), bp.clone().add(V3(-0.4, 0.3, 0.2)), 28); townOut(t, 24); }
+    GIANT._c.clear(); CK.poseGiant(GIANT, t); OOZE2.visible = OOZE3.visible = true; OOZE2.position.copy(OOZE.position).add(V3(-0.9 - 0.6 * u, 0.9 + 0.5 * u, 0.01)); OOZE2.scale.set(0.7 + 0.6 * u, 0.9 + 0.5 * u, 0.3); OOZE3.position.copy(OOZE.position).add(V3(0.5 * u, -0.9 - 0.4 * u, 0.0)); OOZE3.scale.set(0.5 + 0.5 * u, 0.6 + 0.4 * u, 0.28);   /* lobed tongue, not a disc */
+    look(bp.clone().add(V3(-2.6, -6.8, 3.8)), bp.clone().add(V3(-0.8, 1.2, 0.6)), 26); townOut(t, 24); }
   else { const u = EASE.io((k - 6.2) / 1.76), base = V3(0, 20, townZ(20));
     kPose(t, [base.clone().add(V3(0.6, 0, 0)), Math.PI / 2], [[0, add(KH, { hp: -0.35, LH: [0.04, 0.22, 0.73], cL: 0.6 })]]);
     LI.home = [base.clone().add(V3(-0.5, 0.1, 0)), Math.PI / 2]; LI.keys = [[0, PK(LST, { hp: -0.35 })]]; lilia(t); LI.home = [L_BENCH, L_YAW]; LI.keys = LIKEYS;
@@ -460,7 +462,7 @@ SH.sort((a, b) => a[0] - b[0]);
 function renderFrame(t) {
   cache.clear(); for (const c of [BR, LI, VEYP, GIANT, ...FOLK]) c._c.clear();
   const [i, k] = chdShot(SH, t); const [, , fn] = SH[i];
-  CK.handVisible(VPALM, false); VARM.visible = false; MAGPOOL.visible = false; TROD1.visible = TROD2.visible = BRARM.visible = false; CK.handVisible(BRH, false); BIKE.visible = GLOWPRINT.visible = OOZE.visible = BURNT.visible = PYLON.visible = false; FORGE.fireK = 1;
+  CK.handVisible(VPALM, false); VARM.visible = false; MAGPOOL.visible = false; TROD1.visible = TROD2.visible = BRARM.visible = false; CK.handVisible(BRH, false); BIKE.visible = GLOWPRINT.visible = OOZE.visible = OOZE2.visible = OOZE3.visible = BURNT.visible = PYLON.visible = false; FORGE.fireK = 1;
   for (const j of JARS) { j.visible = true; } FORGE_LIVE.chalkM.map = CH_TEX.full; GHOSTMARK.visible = true; BARS.visible = false; for (const s of SHARDS) s.visible = false;
   fn(t, k);
 }
