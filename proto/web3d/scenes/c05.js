@@ -176,7 +176,7 @@ function buildC05() {
     for (const m of PARTS.cellarExtra) m.visible = false; }
   // the chalk ladder drawn on the cellar wall (s029) and over the three objects (s003): 2D overlays, see chalkLadder()
   // Bram's chalk word under the tally (s033): strokes hidden behind his back; never readable here
-  PARTS.chalkWord = plane(0.6, 0.18, new THREE.MeshBasicMaterial({ map: texCanvas(300, 90, (c, w, h) => { const rr = rng(77); c.strokeStyle = 'rgba(240,236,226,.9)'; c.lineWidth = 6; c.lineCap = 'round'; for (let k = 0; k < 9; k++) { c.beginPath(); const x = 20 + k * 30; c.moveTo(x, 20 + rr() * 10); c.quadraticCurveTo(x + 18, 40 + rr() * 30, x + 6, 70); c.stroke(); } }), transparent: true, depthWrite: false }), V3(1.6, FORGE_Y1 - 0.015, 1.2), V3(0, -1, 0));
+  PARTS.chalkWord = plane(0.6, 0.18, new THREE.MeshBasicMaterial({ map: texCanvas(300, 90, (c, w, h) => { const rr = rng(77); c.strokeStyle = 'rgba(240,236,226,.9)'; c.lineWidth = 6; c.lineCap = 'round'; for (let k = 0; k < 9; k++) { c.beginPath(); const x = 20 + k * 30; c.moveTo(x, 20 + rr() * 10); c.quadraticCurveTo(x + 18, 40 + rr() * 30, x + 6, 70); c.stroke(); } }), transparent: true, depthWrite: false }), V3(1.6, FORGE_Y1 - 0.015, 1.34), V3(0, -1, 0));
   PARTS.chalkWord.visible = false;
 }
 
@@ -568,7 +568,7 @@ S(56.6, 57.33, 'c05_s032a', { v: 'cellar', cel: true, cam: (t, u) => { const J =
 S(57.33, 58.07, 'c05_s032b', { v: 'cellar', cel: true, cam: (t, u) => { const c = MARK.chip.position; const J = rig('K', t); look(c.clone().add(ap(J.Mh, 0.62, 0.12, 0.0)), c.clone().add(ap(J.Mh, 0, -0.06, -0.06)), 38); }, dof: 5, fg: () => K_ALL(), ov: (t, st) => chipGlint(t, 57.55) });
 S(58.07, 58.81, 'c05_s032c', { v: 'cellar', cel: true, cam: (t, u) => { const J = rig('K', t); const c = J.hip.clone().add(ap(J.Mc, 0.03, 0.14, 0.21)); look(c.clone().add(ap(J.Y, 0.52, 0.38, -0.1)), c.clone().add(ap(J.Y, 0.03, 0.06, 0)), 34); }, dof: 5, fg: () => K_ALL() });
 // s033 night: over the shoulder behind Bram at the chalk wall; he writes, his back covers the word
-S(58.81, 60.6, 'c05_s033', { v: 'c05night', cam: (t, u) => look(V3(2.4, 4.3, 1.62), V3(1.62, 5.95, 1.32), 30), dof: 1 });
+S(58.81, 60.6, 'c05_s033', { v: 'c05night', cam: (t, u) => look(V3(2.75, 4.95, 1.55), V3(1.5, 5.95, 1.48), 26)   /* from his right, behind: the chalk hand moving on the wall, the tally above, his back hiding the word */, dof: 1 });
 // s033b medium: Kirito leans left to peek, Bram leans left; right, right; Bram wipes the chalk on his apron and walks off; the word stays off frame
 S(60.6, 62.45, 'c05_s033b', { v: 'c05night', cam: (t, u) => look(V3(3.15, 5.62, 1.48), V3(1.8, 5.05, 1.25), 30), dof: 1 });
 // s034 snap zoom onto the red SUBSCRIBE button on the cloth
@@ -729,6 +729,7 @@ function frameC05(tIn) {
   if (st >= 19.5 && st < 20.4) { const Jk = rig('K', Math.min(st, RT - 0.005)); const tgt = Jk.elR.clone().lerp(Jk.wrR, 0.55).add(V3(0, 0, 0.05)); bfit = [st <= RT ? tgt : KCHEST.clone().add(V3(0.04, 0.03, 0)), hammer.userData.face, env(st, 19.6, 20.15, 0.1, 0.2)]; }
   if (heldB === fileP) { const ph = (st - 25.35) / 0.48, s = 0.5 - 0.5 * Math.cos(ph * Math.PI), a = J.wrL.clone().lerp(KC.o.glL.position, 0.1), b = KC.o.glL.position.clone(); bfit = [a.lerp(b, s).add(V3(0, 0, 0.045)),   /* the file rasps the back of the bare hand */ fileP.userData.tip, env(st, 25.3, 26.95)]; }
   if (heldB === tongs) bfit = [V3(2.22, 2.02, -0.3 + 0.06 * Math.sin(st * 1.3)), tongs.userData.tip, 0.85];
+  if (st >= 58.9 && st < 60.75) { const k = clamp((st - 58.95) / 1.7, 0, 1); bfit = [V3(1.22 + 0.6 * k, FORGE_Y1 - 0.03, 1.34 + 0.025 * Math.sin(st * 38)), CK.fistAt(bram, 'R'), env(st, 58.9, 60.75, 0.15)]; }   /* the chalk hand on the wall at the growing end of the word */
   bram.ht = null; if (bfit && bfit[2] > 0.001) CK.fit(bram, 'R', st, bfit[0], bfit[1], bfit[2]); else { bram.hoffV = null; CK.pose(bram, st); }
   bram.face = bf;
   // Lilia: her right hand on his (cellar), the notebook and pencil, her lips on "one, two, three"
