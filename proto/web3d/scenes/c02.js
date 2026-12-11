@@ -337,9 +337,9 @@ shot(64.21, 66.6, 's032', (k, t) => { const W = LEVER_TIP.clone().add(V3(0.035, 
   bagSurface = () => T2; cache.clear(); poseKid(t, { home: KH32, keys: KSLV, fit: false }); bagSurface = (t2, h) => h.clone();
   for (const k2 of ['glL', 'thL', 'th2L', 'f0aL', 'f0bL', 'f1aL', 'f1bL', 'f2aL', 'f2bL', 'f3aL', 'f3bL', 'nl0L', 'nl1L', 'nl2L', 'nl3L']) KC.o[k2].visible = false;   // the hand is pulled into the sleeve
   KC.o.cuffL.scale.multiplyScalar(1.35);
-  const press = ss((k - 1.0) / 0.35), open = ss((k - 1.5) / 0.8); DOOR.rose.rotation.y = -0.6 * press * (1 - ss((k - 2.0) / 0.3)); DOOR.hinge.rotation.z = 0.35 * open; window.SUNIN.intensity = 40 * open;
+  const press = ss((k - 1.0) / 0.35), open = ss((k - 1.5) / 0.8); DOOR.rose.rotation.y = -0.6 * press * (1 - ss((k - 2.0) / 0.3)); DOOR.hinge.rotation.z = 1.0 * open; window.SUNIN.intensity = 50 * open;
   home3(); show('home', 'K'); for (const k2 of ['glL', 'thL', 'th2L', 'f0aL', 'f0bL', 'f1aL', 'f1bL', 'f2aL', 'f2bL', 'f3aL', 'f3bL', 'nl0L', 'nl1L', 'nl2L', 'nl3L']) if (KC.o[k2]) KC.o[k2].visible = false;
-  HOMES.live(t); look(V3(-0.48, 0.48, 1.18), V3(0.28, 0.1, 0.98), 26); out3d(); HOMES.overlay(t); HOMES.grade(38); DOOR.rose.rotation.y = 0; DOOR.hinge.rotation.z = 0; window.SUNIN.intensity = 0; });
+  HOMES.live(t); if (k < 1.55) look(V3(-0.48, 0.48, 1.18), V3(0.28, 0.1, 0.98), 26); else look(V3(0.15, 2.0, 1.3), V3(0.05, 0.0, 0.95), 26);   /* the door swings open: from the hall */ out3d(); HOMES.overlay(t); HOMES.grade(38); DOOR.rose.rotation.y = 0; DOOR.hinge.rotation.z = 0; window.SUNIN.intensity = 0; });
 // ---- s033 (66.6-68.58) a gloved fingertip on the handle: the purple ring tries to fill, hits the glove and stops like a wall
 shot(66.6, 68.58, 's033', (k, t) => { setBare(KC, 'L', false); poseKid(t, { fit: true, keys: [[0, PK(REACH, { hz: 0.86 })]], iters: 3 }); setBare(KC, 'L', false); SPREAD.uRadius.value = 0; faceMaterial(KC, 0, null);
   home3(); show('home', 'K'); setBare(KC, 'L', false); setBare(KC, 'R', true); for (const n of ['head', 'face', 'neck', 'hood']) KC.o[n].visible = false; HOMES.live(t);
@@ -393,7 +393,7 @@ redo('s004', (k, t) => { poseKid(t); homeK(t, ['K'], () => { XCU(); }, () => { F
 redo('s007a', (k, t) => { poseKid(t); const gp = KC.o.glL.position.clone(), c = TOUCH.clone().lerp(gp, ss(k / 0.9)); homeK(t, ['K'], () => look(c.clone().add(V3(-0.18, 0.2, 0.1)), c, 55), null, true); HOMES.grade(5); });
 redo('s007b', (k, t) => { poseKid(t); const hc = KC.o.head.position.clone(), gp = KC.o.glL.position.clone(), u = ss(k / 0.9), [f, l] = kidF(), c = gp.clone().lerp(hc, u);
   homeK(t, ['K'], () => look(c.clone().addScaledVector(f, 0.6).addScaledVector(l, -0.3).add(V3(0, 0, 0.05)), c, 36)); HOMES.grade(6); });
-redo('s007c', (k, t) => { poseKid(t); homeK(t, ['K'], () => kidFace(0.55 - k * 0.08, -0.08, 0.03, 45, 0.01), () => flash(t, 8.45, 0.7)); HOMES.grade(7); });
+redo('s007c', (k, t) => { poseKid(t); homeK(t, ['K'], () => kidFace(0.6 - k * 0.08, -0.08, -0.02, 42, -0.045), () => flash(t, 8.45, 0.7)); HOMES.grade(7); });
 redo('s008b', (k, t) => { poseKid(t); const ft = KC.o.ftL.position.clone(), hc = KC.o.head.position.clone(), u = ss(k / 2.0), [f, l] = kidF();
   homeK(t, ['K'], () => look(ft.clone().lerp(hc, u).addScaledVector(f, 0.75).addScaledVector(l, -0.35).add(V3(0, 0, 0.05)), ft.clone().lerp(hc, u), 32)); HOMES.grade(10); });
 redo('s009', (k, t) => { poseKid(t); const u = ss(k / 2.17); homeK(t, ['K'], () => kidFace(lerp(0.45, 0.36, u), lerp(-0.6, -0.42, u), 0.03, lerp(36, 40, u), 0.02)); HOMES.grade(11); });
