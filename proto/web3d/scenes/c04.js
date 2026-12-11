@@ -137,7 +137,7 @@ Object.assign(EMO, {
   oops: { lid: 0.05, tilt: -0.3, lidB: 0, open: 1.1, pup: 0.7, lx: 0, ly: 0, by: 0.13, bin: 0.018, bout: -0.004, arch: 0.016, mouth: 'wobble' },
 });
 EMO.restK = Object.assign({}, EMO.calm, { lid: 0.97, lidB: 0.1, mouth: 'flat' });   // the slow cooling: eyes closed, still
-EMO.angryZ = Object.assign({}, EMO.angry, { mouth: 'zigzag' }); EMO.gritZ = Object.assign({}, EMO.grit, { mouth: 'zigzag' });   // anger = zigzag mouth, never teeth (docs/STYLE.md)
+EMO.angryZ = Object.assign({}, EMO.angry, { mouth: 'zigzag' }); EMO.gritZ = Object.assign({}, EMO.grit, { mouth: 'zigzag' }); EMO.strainK = Object.assign({}, EMO.restK, { mouth: 'zigzag', lid: 0.88 });   // pain/strain: brows up and together, eyes squeezed (not a villain slant)   // anger = zigzag mouth, never teeth (docs/STYLE.md)
 const hz2 = z => z + 0.25;
 const kAt = (keys, t) => { const p = keyed(keys, t); delete p._stepL; delete p._stepR; return p; };
 const LST = P0({ LH: [0.04, 0.2, 0.72], RH: [0.04, -0.2, 0.72] });
@@ -166,11 +166,12 @@ const LIPS = {"bram_01":["mm","mm","mm","oo","oo","o","o","ah","ah","ah","mm","m
 LIPS.bram_03g = LIPS.bram_03.map(m => m === 'ah' || m === 'o' ? 'eh' : m);   // "Angry metal cracks." is a low grumble: cap the mouth at 'eh'
 LIPS.bram_04g = LIPS.bram_04.map(m => m === 'ah' || m === 'o' ? 'eh' : m);   // "Don't touch it." without looking up
 const BRAM = CK.person('bram', { home: [V3(-0.3, 4.3, 0), 0], keys: [[0, P0()]] });
+{ const hm = BRAM.o && BRAM.o.head && BRAM.o.head.material; const U = hm && hm.userData && hm.userData.U; if (U && U.uRimAmt) U.uRimAmt.value *= 0.25; else if (hm) { hm.userData.c04rim = true; } }   // Bram's head: weak rim (the bright lower rim arc read as a second wide grin)
 const HAM = CK.hammerProp(), TONGS = CK.tongsProp(); HAM.userData.gz = 0.035; TONGS.userData.gz = 0.035;
 const BRAM0 = P0({ lean: 0.14, hp: -0.1, hz: 0.76, LF: [0.08, 0.13], RF: [-0.14, -0.14] });
 const TONGSHOLD = PK(BRAM0, { LH: [0.24, 0.2, 0.9], LHc: CURL.grip, LHa: -0.12, poleL: [-0.5, 1, -0.3] });
 // Bram never looks up and never smiles: the 'normal, level, …' words (round eyes) become heavy-lidded and grim
-const bramGrim = w => { if (typeof w !== 'string' || !/^normal, level/.test(w)) return w; const m = w.split(',')[2].trim(); return { lid: 0.46, tilt: 0.2, lidB: 0.08, open: 0.92, pup: 0.72, lx: 0, ly: -0.25, by: 0.084, bin: -0.022, bout: 0.004, arch: -0.002, mouth: m === 'dash' ? 'line' : m }; };
+const bramGrim = w => { if (typeof w !== 'string' || !/^normal, level/.test(w)) return w; const m = w.split(',')[2].trim(); return { lid: 0.3, tilt: 0.0, lidB: 0.06, open: 1, pup: 0.8, lx: 0, ly: -0.2, by: 0.084, bin: -0.026, bout: 0.0, arch: -0.004, mouth: m === 'dash' || m === 'grim' ? 'down' : m }; }   /* stern, eyes open, mouth corners down (half-lids + level line read as a villain smirk) */;
 function B(k, home, keys, face, o = {}) { BRAM.home = home; BRAM.keys = keys; face = face || [[[0, 'normal, level, dash']], [], []]; BRAM.face = [face[0].map(e => [e[0], bramGrim(e[1]), ...e.slice(2)]), ...face.slice(1)]; BRAM._c.clear();
   BRAM.held = {}; if (o.hammer !== false) BRAM.held.R = HAM; if (o.tongs) BRAM.held.L = TONGS; BRAM.grip = { R: o.hammer !== false, L: !!o.tongs }; BRAM.ht = o.ht || {}; BRAM.gripDir = o.gripDir || {};
   BRAM.lips = o.lips ? [{ t0: o.lips[1], fps: 30, mouth: LIPS[o.lips[0]] }] : null;
@@ -290,7 +291,7 @@ function buildSpace() {
   const stars = new THREE.BufferGeometry(), r = rng(5), n = 2500, pos = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const a = r() * 6.283, b = Math.acos(2 * r() - 1), R2 = 300; pos.set([R2 * Math.sin(b) * Math.cos(a), R2 * Math.sin(b) * Math.sin(a), R2 * Math.cos(b)], i * 3); }
   stars.setAttribute('position', new THREE.BufferAttribute(pos, 3)); scene.add(new THREE.Points(stars, new THREE.PointsMaterial({ color: 0xffffff, size: 1.6, sizeAttenuation: false, fog: false })));
   const crust = t => toon('#8a6a5a', '#2a1a14', { rim: '#fff0d0', rimAmt: 0.9, mid: '#5a4038' });
-  PROP.planetA = M(CK.lumpGeo(6, 6, 6, 11, 0.08, 48, 32), crust(), 0.08); PROP.planetB = M(CK.lumpGeo(4.5, 4.5, 4.5, 12, 0.1, 40, 28), toon('#6a7a8a', '#1a2028', { rim: '#e0f0ff', rimAmt: 0.9 }), 0.06);
+  PROP.planetA = M(CK.lumpGeo(6, 6, 6, 11, 0.08, 48, 32), crust(), 0.08); PROP.planetB = M(CK.lumpGeo(4.5, 4.5, 4.5, 12, 0.025, 40, 28), toon('#6a7a8a', '#1a2028', { rim: '#e0f0ff', rimAmt: 0.9 }), 0.06);
   PROP.core = M(new THREE.SphereGeometry(3.2, 40, 28), toon('#c8ccd4', '#4a5058', { rim: '#ffffff', rimAmt: 1, mid: '#8a9098' }), 0.05);
   PROP.chunks = []; for (let i = 0; i < 18; i++) { const c2 = M(CK.lumpGeo(0.4 + r() * 0.7, 0.35 + r() * 0.5, 0.3 + r() * 0.5, 30 + i, 0.3, 14, 10), i % 3 ? toon('#b8bec8', '#3a4048', { rim: '#ffffff', mid: '#7a828c' }) : crust(), 0.02); c2.userData.v = V3(r() - 0.5, r() - 0.5, r() - 0.5).normalize(); c2.userData.s = 0.5 + r(); PROP.chunks.push(c2); }
   const sun = new THREE.DirectionalLight(hex('#ffffff'), 3.0); sun.position.set(-40, -30, 20); scene.add(sun); const amb = new THREE.DirectionalLight(hex('#6a5aff'), 0.4); amb.position.set(30, 20, -10); scene.add(amb);
@@ -306,9 +307,12 @@ function buildTomb() {
   plane(8, 7, toon('#5a4428', '#1a1008', { rimAmt: 0 }), V3(0, 0, 3.6), V3(0, 0, -1), V3(0, 1, 0));
   PROP.slab = box(2.0, 0.8, 0.75, st, [0, 0.2, 0.375], 0.008); PROP.lid = box(2.1, 0.9, 0.12, st, [0, 0.2, 0.82], 0.008);
   PROP.king = M(CK.lumpGeo(0.85, 0.22, 0.16, 7, 0.06, 24, 14), toon('#f0e6d0', '#8a7a5a', { rim: '#ffffff', mid: '#c8b890' }), 0.006); PROP.king.position.set(0, 0.2, 0.92);
-  PROP.kingHead = M(new THREE.SphereGeometry(0.16, 24, 16), toon('#ece2cc', '#8a7a5a', { rim: '#ffffff', mid: '#c8b890' }), 0.008);   // wrapped head with a gold circlet
+  PROP.kingHead = M(new THREE.SphereGeometry(0.16, 24, 16), toon('#1c1622', '#06040a', { rim: '#9a8cc8', rimAmt: 0.6 }), 0.008);   // a stickman's black head (reads as a person, not a mummy) with a gold crown
   { const ci = M(new THREE.TorusGeometry(0.155, 0.016, 8, 32), toon('#e8c060', '#6a4a10', { rim: '#fff4c0', rimAmt: 1 }), 0.003); ci.rotation.y = Math.PI / 2; ci.position.x = 0.04; PROP.kingHead.add(ci);
-    for (let i = 0; i < 6; i++) { const b = M(geo(...ellipGeo(0.018, 0.235, 0.17, 16, 8)), toon('#d8ccb0', '#6a5a3a'), 0.002); b.position.set(-0.62 + i * 0.25, 0, 0.0); PROP.king.add(b); } } PROP.kingHead.position.set(-0.85, 0.2, 0.95);
+    for (let i = 0; i < 6; i++) { const sp = M(new THREE.ConeGeometry(0.022, 0.07, 6), toon('#e8c060', '#6a4a10', { rim: '#fff4c0', rimAmt: 1 }), 0.002); const an = (i / 6) * Math.PI * 2; sp.position.set(0.04 + 0.0, Math.cos(an) * 0.155, Math.sin(an) * 0.155); sp.rotation.x = an - Math.PI / 2; PROP.kingHead.add(sp); }   /* crown points */
+    for (const sd of [-1, 1]) { const A = V3(-0.62, sd * 0.17, 0.15), Bp = V3(-0.17, sd * 0.05, 0.2), arm = M(new THREE.CapsuleGeometry(0.045, A.distanceTo(Bp), 4, 10), toon('#f0e6d0', '#8a7a5a', { rim: '#ffffff', mid: '#c8b890' }), 0.004);
+      arm.position.copy(A.clone().lerp(Bp, 0.5)); arm.quaternion.setFromUnitVectors(V3(0, 1, 0), Bp.clone().sub(A).normalize()); PROP.king.add(arm);
+      const hand = M(new THREE.SphereGeometry(0.042, 12, 10), toon('#1c1622', '#06040a', { rim: '#9a8cc8', rimAmt: 0.5 }), 0.003); hand.position.set(-0.13, sd * 0.035, 0.22); PROP.king.add(hand); } }   /* robed arms run from the shoulders to the chest; both hands rest on the dagger's hilt */ PROP.kingHead.position.set(-0.85, 0.2, 0.95);
   PROP.dagger = daggerMesh(0.32); scene.add(PROP.dagger); PROP.dagger.position.set(-0.1, 0.2, 1.13); PROP.dagger.rotation.set(0, 0, 0);
   PROP.torches = []; for (const [x, y] of [[-3.3, 2.0], [3.3, 2.0], [-3.3, -1.6], [3.3, -1.6]]) { box(0.1, 0.1, 0.4, mat('#5a3a1a', '#1a0a04'), [x, y, 1.9], 0.003); const L = new THREE.PointLight(hex('#ffa040'), 6, 7, 1.6); L.position.set(x * 0.95, y, 2.25); L.castShadow = x < 0 && y > 0; scene.add(L); PROP.torches.push(L); }
   const key = new THREE.SpotLight(hex('#ffd090'), 30, 12, 0.5, 0.6, 1.3); key.position.set(0, -1.5, 3.4); key.target.position.set(0, 0.2, 0.9); scene.add(key, key.target);
@@ -412,7 +416,9 @@ shot(3.55, 4.43, 'forge:ext_dusk', (k, d) => {
 // ---- s003 (4.43-6.53) at anvil height: Bram hammers the glowing bar without looking up; each 2-frame strike throws sparks and a 1-frame flash
 const BL3 = [0.35, 0.95, 1.55];
 shot(4.43, 6.53, 'forge:fire', (k, d) => {
-  B(k, BANV, blowsKeys(BL3), [[[0, 'normal, level, grim']], [0.7, 1.8], [[0, 0.2, -0.7]]], { tongs: true }); FORGE_LIVE.bar.visible = true;   /* the glowing bar on the anvil, under the blows */
+  B(BL3[0], BANV, blowsKeys(BL3), [[[0, 'normal, level, grim']], [], []], { tongs: true }); HAM.updateMatrixWorld(true); const HF = HAM.userData.face();   /* where the hammer face lands */
+  B(k, BANV, blowsKeys(BL3), [[[0, 'normal, level, grim']], [0.7, 1.8], [[0, 0.0, -0.95]]], { tongs: true }); FORGE_LIVE.bar.visible = true; FORGE_LIVE.bar.position.x = HF.x; FORGE_LIVE.bar.position.y = HF.y;   /* the glowing bar sits under the blows; eyes down on it */
+  POST.push(() => { FORGE_LIVE.bar.position.set(FORGE_LIVE.bar.userData.x0 ?? FORGE_LIVE.bar.position.x, FORGE_LIVE.bar.userData.y0 ?? FORGE_LIVE.bar.position.y, FORGE_LIVE.bar.position.z); });
   look(V3(0.95, 3.62, 0.9), V3(-0.15, 4.35, 1.12), 26);
   over(() => BL3.forEach(b => sparkFan(k, HIT, b)));
 });
@@ -441,11 +447,11 @@ shot(10.4, 12.47, 'forge:fire', (k, d) => {
 });
 // ---- s007 (12.47-15.79) insert: a kitchen knife on the spinning grindstone, a comet tail of sparks | outside: three taps straighten a bent garden gate, it swings shut and latches
 shot(12.47, 14.3, 'forge:fire', (k, d) => {
-  PROP.wheel.rotation.y = k * 18; const W0 = PROP.grind.position.clone().add(V3(0, 0, 0.95)), touch = W0.clone().add(V3(0.0, -0.29, 0.06));
+  PROP.wheel.rotation.y = k * 18; const W0 = PROP.grind.position.clone().add(V3(0, 0, 0.95)), touch = W0.clone().add(V3(0.0, 0.0, 0.305));   /* the blade's edge on the wheel's rim (top) */
   B(k, [V3(-2.2, 1.6, 0), Math.PI / 2], [[0, P0({ lean: 0.35, hp: 0.3, hz: 0.74, RHc: CURL.grip, LHc: CURL.grip })]], [[[0, 'normal, level, grim']], [0.9], [[0, 0, -0.8]]],
     { hammer: false, ht: { R: () => [touch.clone().add(V3(0.1, -0.2, -0.02)), 1], L: () => [touch.clone().add(V3(-0.1, -0.2, -0.03)), 1] } });
-  PROP.shiny.visible = true; PROP.shiny.position.copy(touch.clone().add(V3(0.04, -0.13, 0.0))); PROP.shiny.rotation.set(0, 0, Math.PI / 2 + 0.1);
-  showP(BRAM, false); look(touch.clone().add(V3(0.38, -0.32, 0.12)), touch.clone().add(V3(0.08, -0.08, -0.02)), 34);   /* a pure prop insert (handle runs out of frame, as if held): the knife on the wheel and its sparks (Bram's body kept skewering the frame) */   /* side insert at blade height: both hands, the knife flat on the wheel, his head out of frame */
+  PROP.shiny.visible = true; PROP.shiny.position.copy(touch.clone().add(V3(0.0, -0.16, 0.004))); PROP.shiny.rotation.set(0, 0, Math.PI / 2);
+  showP(BRAM, false); look(W0.clone().add(V3(0.7, 0.3, 0.36)), W0.clone().add(V3(0, 0.2, 0.24)), 42);   /* tight: blade tip on the rim, the handle out of frame (held off-screen) */   /* side-on to the wheel: the round rim, the blade across it, sparks off the rim */   /* tight on the blade at the wheel: the handle runs out of frame (held off-screen) */   /* a pure prop insert (handle runs out of frame, as if held): the knife on the wheel and its sparks (Bram's body kept skewering the frame) */   /* side insert at blade height: both hands, the knife flat on the wheel, his head out of frame */
   over(() => { const [x, y] = P2(touch); const r = rng(Math.floor(k * 30)); g.save(); g.lineCap = 'round'; for (let i = 0; i < 70; i++) { const u = r(), an = -0.15 + (r() - 0.5) * 0.5, L2 = 120 + u * 900; g.strokeStyle = `rgba(255,${180 + r() * 70},90,${1 - u})`; g.lineWidth = 2 + r() * 3;
     g.beginPath(); g.moveTo(x + Math.cos(an) * L2 * 0.9, y + Math.sin(an) * L2 * 0.9 + u * u * 200); g.lineTo(x + Math.cos(an) * L2, y + Math.sin(an) * L2 + u * u * 220); g.stroke(); } g.restore(); });
 });
@@ -463,9 +469,10 @@ const WHL = new THREE.PointLight(0xffc890, 6, 5, 2); WHL.visible = false; scene.
 shot(15.79, 17.0, 'forge:ext_dusk', (k, d) => {
   WHL.visible = true; WHL.position.set(6.6, -1.6, 2.2); POST.push(() => { WHL.visible = false; });
   const wh = (i, x, y, yaw, kw) => townWalk(i, k, x, y, yaw, { keys: [[0, PK(P0(), kw)]], face: [[[0, 'normal, raised, o']], [0.5 + i * 0.2], [[0, i % 2 ? 0.6 : -0.6, 0]]] });
-  wh(0, 7.4, -2.6, 0.3, { RH: [0.22, -0.02, 1.38], RHc: CURL.open, RHr: 1.4, hyw: 0.4, lean: 0.1 }); wh(1, 8.05, -2.15, Math.PI + 0.9, { hyw: -0.5, lean: 0.12 });   /* listener turned 3/4 to camera, heads apart */
-  wh(2, 8.0, -2.9, Math.PI - 0.4, { LH: [0.55, 0.12, 1.35], LHc: CURL.point, hyw: 0.6, hp: -0.05 });
-  look(V3(5.5, -0.9, 1.55), V3(7.75, -2.55, 1.25), 24);
+  wh(0, 7.0, -2.2, Math.PI + 0.2, { RH: [0.2, -0.06, 1.4], RHc: CURL.cup, RHr: 1.3, hyw: -0.5, lean: 0.12 });   /* whisperer: hand cupped at the mouth, turned to the listener */
+  wh(1, 7.5, -3.0, Math.PI - 0.9, { hyw: 0.3, lean: 0.06 });   /* listener 3/4 to camera */
+  wh(2, 8.3, -2.4, Math.PI + 0.3, { LH: [0.55, 0.2, 1.35], LHc: CURL.one, hyw: 0.5, hp: -0.05 });   /* points off toward the forge */
+  look(V3(5.2, -3.6, 1.5), V3(7.6, -2.5, 1.2), 26);
 });
 shot(17.0, 19.0, 'forge:ext_dusk', (k, d) => {
   PROP.truck.visible = true; const hitT = 0.95; PROP.dent.scale.set(1, 1, k < hitT ? 1 : 0.02); PROP.fistDent.visible = false;
@@ -496,7 +503,7 @@ shot(20.17, 23.19, 'forge:fire', (k, d) => {
     G0.position.copy(p); G0.quaternion.setFromRotationMatrix(mul(Rz(KANV[1]), Ry(1.3))); void h; });
   const bk = [[0, PK(TONGSHOLD, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip })], [0.25, PK(TONGSHOLD, { RH: [0.5, -0.15, 1.12], RHc: CURL.grip, RHa: 0.25, hyw: 0.0 }), 'out'], [1.2, PK(TONGSHOLD, { RH: [0.5, -0.15, 1.12], RHc: CURL.grip, RHa: 0.2 })], [1.6, PK(TONGSHOLD, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip })]];
   const Jb = B(k, BANV, bk, [[[0, 'normal, level, dash']], [2.4], [[0, 0, -0.7]]], { tongs: true, lips: ['bram_01', 0.0] }); FORGE_LIVE.bar.visible = false;
-  look(Jb.hc.clone().add(V3(-1.05, 0.75, 0.45)), J.hc.clone().add(V3(0, 0, -0.55)), 30);   // the anvil between them in the lower third
+  { const dv = J.hc.clone().sub(Jb.hc).setZ(0).normalize(), sd = V3(-dv.y, dv.x, 0); look(Jb.hc.clone().addScaledVector(dv, -0.55).addScaledVector(sd, 0.75).add(V3(0, 0, 0.15)), J.hc.clone().add(V3(0, 0, -0.5)), 28); }   /* over Bram's shoulder but wide of his head: Kirito's hands at chest height read */
 });
 // ---- s010 (23.19-24.59) touch_count (slow, three clumsy ticks) on the anvil face; iron floods up the left arm to the shoulder | Bram taps the iron forearm: a deep bell tone
 const ANV_TOUCH = V3(0.36, 4.12, 0.845);
@@ -563,13 +570,13 @@ const LOCKED = () => look(V3(2.6, 0.9, 2.2), V3(-1.1, 4.2, 0.95), 23);
 const KNEEL_ANV = add(KST, { hz: 0.42, lean: 0.25, LF: [0.25, 0.14], RF: [-0.35, -0.12], RFz: 0, LH: [0.48, 0.05, 0.98], RH: [0.1, -0.25, 0.6], cL: 0.4, hp: 0.0, poleL: [-0.3, 1, -0.4] });
 function ghosts(k, n, col) { pre(() => { g.save(); g.globalAlpha = 0.1; for (let i = 0; i < n; i++) { g.fillStyle = col; g.fillRect((i * 37 + k * 900) % W, 0, 6, H); } g.restore(); }); }
 shot(35.42, 36.38, 'forge:fire', (k, d) => {
-  season('autumn'); K(k, [V3(-2.55, 3.1, 0), Math.PI - 0.2], [[0, add(KST, { LH: [0.62, 0.1, 0.88], cL: 0.5, lean: 0.4, hp: 0.15, LF: [0.18, 0.13] })]], [[[0, 'gritZ']], [], []], { bareL: true, bareR: true, mat: IRON_ARM(0.62), clipShoulder: true });
+  season('autumn'); over(() => card(k, 'AUTUMN', -0.8, 9.8));   /* the year reads: a season card on every beat */ K(k, [V3(-2.55, 3.1, 0), Math.PI - 0.2], [[0, add(KST, { LH: [0.62, 0.1, 0.88], cL: 0.5, lean: 0.4, hp: 0.15, LF: [0.18, 0.13] })]], [[[0, 'gritZ']], [], []], { bareL: true, bareR: true, mat: IRON_ARM(0.62), clipShoulder: true });
   B(k, [V3(-2.4, 4.3, 0), -Math.PI / 2 - 0.3], [[0, P0({ lean: 0.3 + 0.1 * Math.sin(k * 12), RH: [0.4, -0.15, 0.9 + 0.08 * Math.sin(k * 12)], LH: [0.4, 0.15, 0.9 + 0.08 * Math.sin(k * 12)], RHc: CURL.grip, LHc: CURL.grip })]], [[[0, 'normal, level, dash']], [], []], { hammer: false });
   L(k, [V3(3.2, 1.0, 0), Math.PI - 0.5], [[0, P0({ hz: 0.5, hx: -0.04, lean: 0.15, LF: [0.38, 0.13], RF: [0.36, -0.13], hp: 0.25 })]], [[[0, 'normal, level, dash']], [], []], { ht: holdBook({ write: t => [0.05 + 0.01 * Math.sin(t * 20), -0.03] }) }); placeBook(LIL._c.get(k.toFixed(5)) || CK.rigC(LIL, k));
   LOCKED(); over(() => { const J = rig('K', story(k)); const [x, y] = P2(J.wrL); softDot(x, y, 120, 'rgba(255,110,40,A)', 0.6); });
 });
 shot(36.38, 37.22, 'forge:fire', (k, d) => {
-  season('snow'); const J = K(k, KANV, [[0, KNEEL_ANV]], [[[0, 'gritZ']], [], []], { bareL: true, bareR: true, mat: IRON_ARM(0.62), clipShoulder: true });
+  season('snow'); over(() => card(k, 'WINTER', -0.8, 9.8));   /* the year reads: a season card on every beat */ const J = K(k, KANV, [[0, KNEEL_ANV]], [[[0, 'gritZ']], [], []], { bareL: true, bareR: true, mat: IRON_ARM(0.62), clipShoulder: true });
   B(k, BANV, blowsKeys([0.15, 0.55]), [[[0, 'normal, level, dash']], [], []], { tongs: false }); FORGE_LIVE.bar.visible = false;
   LOCKED(); over(() => { sparkFan(k, J.wrL.clone().lerp(J.elL, 0.4), 0.15, { s: 0.6 }); sparkFan(k, J.wrL.clone().lerp(J.elL, 0.4), 0.55, { s: 0.6 }); });
 });
@@ -585,19 +592,19 @@ shot(37.22, 38.06, 'forge:fire', (k, d) => {
     if (k > 0.14 && k < 0.14 + 1 / 30) { g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); } popText(k, { t0: 0.16, dur: 0.5, text: 'CRACK', at: [x + 200, y - 160], px: 96, col: '#ffffff' }); });
 });
 shot(38.06, 39.02, 'forge:fire', (k, d) => {
-  season('spring'); const HJ = V3(1.55, 2.95, 1.0);
+  season('spring'); over(() => card(k, 'SPRING', -0.8, 9.8));   /* the year reads: a season card on every beat */ const HJ = V3(1.55, 2.95, 1.0);
   K(k, [V3(1.15, 3.35, 0), -0.4], [[0, add(KST, { RH: [0.38, -0.12, 1.0], cR: 0.55, hp: 0.15 })]], [[[0, 'sadK'], [0.7, 'focus', 0.3]], [], [[0, 0.3, -0.5]]], { bareL: true, bareR: true, mat: ['skin', 'iron', 2.1 * EASE.out(clamp((k - 0.35) / 0.5, 0, 1)), HJ] });
-  L(k, [V3(1.95, 2.75, 0), Math.PI - 0.3], [[0, P0({ lean: 0.1, hp: 0.2 })]], [[[0, 'normal, level, dash']], [], []], { bareR: true, ht: { R: () => [HJ.clone().add(V3(0.06, 0.0, 0.0)), 1] } });
+  L(k, [V3(1.76, 3.43, 0), -1.7], [[0, P0({ lean: 0.15, hp: 0.25 })]], [[[0, 'normal, level, dash']], [], []], { bareR: true, ht: { R: () => [HJ.clone().add(V3(0.06, 0.0, 0.0)), 1] } });
   B(k, [V3(-1.0, 3.7, 0), -0.3], [[0, P0({ lean: 0.1 })]], [[[0, 'normal, level, dash']], [], []], { hammer: false });
   LOCKED(); over(() => FXC.touchCount(k, { t0: 0, at: HJ, r: 70, color: 'yellow', ticks: [0.1, 0.2, 0.3], pace: 'snap', tint: '#fff2b8' }));
 });
 shot(39.02, 40.22, 'forge:fire', (k, d) => {
-  season('summer'); const bar = FORGE_BARREL.clone(); const lift = EASE.out(clamp(k / 0.35, 0, 1));
+  season('summer'); over(() => card(k, 'SUMMER', -0.8, 9.8));   /* the year reads: a season card on every beat */ const bar = FORGE_BARREL.clone(); const lift = EASE.out(clamp(k / 0.35, 0, 1));
   const J = K(k, [bar.clone().add(V3(0.5, -0.32, 0)), 2.55], [[0, add(KST, { LH: [0.55, 0.08, 0.75 + 0.35 * lift], cL: 0.6, lean: 0.3, hp: 0.25 })]], [[[0, 'focus'], [0.45, 'awe', 0.12]], [], [[0, 0.1, -0.7], [0.5, 0.1, -0.8]]], { bareL: true, bareR: true, mat: IRON_ARM(0.62), clipShoulder: true });
   const tap = 0.55, fa = KC.o.glL.position.clone().add(V3(0, 0, 0.06)),   /* the tap lands on the bare iron fist, not on the sleeve */ tw = env(k, tap - 0.1, tap + 0.03) * (k < tap + 0.2 ? 1 : 0); Bhit(k, [bar.clone().add(V3(-0.15, -1.05, 0)), 0.9], [[0, P0({ RH: [0.35, -0.1, 1.25], RHc: CURL.grip, RHa: 1.0 })], [tap, P0({ RH: [0.5, 0.05, 1.08], RHc: CURL.grip, RHa: 0.0 }), 'in'], [0.75, P0({ RH: [0.4, -0.1, 1.05], RHc: CURL.grip, hp: 0.0 }), 'out'], [0.9, P0({ RH: [0.4, -0.1, 1.05], RHc: CURL.grip, hp: 0.18 }), 'io'], [1.1, P0({ RH: [0.4, -0.1, 1.05], RHc: CURL.grip, hp: 0.0 }), 'io']],
     [[[0, 'normal, level, dash']], [], [[0, 0.3, -0.3]]], { stepAt: fa.clone() }, fa, tw);   /* step in toward the fist he taps */
   steam(k, J.wrL.clone(), [0.2, 0.2], 10, { size: 0.2, rise: 0.5, op: 0.4 });
-  { const f = FWD(J), sd = V3(-f.y, f.x, 0); look(J.hc.clone().addScaledVector(f, 1.1).addScaledVector(sd, 0.7).add(V3(0, 0, -0.15)), J.hc.clone().lerp(J.wrL, 0.6), 30); }   /* from his left: the raised iron forearm and the tap on it in clear view */
+  { const f = FWD(J); look(J.wrL.clone().addScaledVector(f, 1.6).add(V3(0, 0, 0.35)), J.wrL.clone().lerp(J.hc, 0.4), 26); }   /* summer payoff: facing him across the raised iron forearm, the tap and the ring read */
   over(() => { const dd = k - tap; if (dd < 0) return; const [x, y] = P2(KC.o.glL.position); g.save(); for (let i = 0; i < 4; i++) { const r = 40 + ((dd * 260 + i * 60) % 260); g.strokeStyle = `rgba(255,245,220,${0.8 * (1 - r / 300) * clamp(1 - dd / 0.65, 0, 1)})`; g.lineWidth = 4; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); } g.restore();
     popText(k, { t0: tap, dur: 0.6, text: 'TINNNG', at: [x + 220, y - 140], px: 70, col: '#fff6d8' }); });
 });
@@ -612,18 +619,20 @@ shot(40.22, 41.9, 'forge:fire', (k, d) => {
     g.save(); for (let yy = 0; yy < 500; yy += 5) g.drawImage(c2, 0, yy, 700, 5, x - 350 + Math.sin(yy * 0.07 + k * 12) * 5, y - 250 + yy, 700, 5); g.restore(); softDot(x, y, 260, 'rgba(255,120,30,A)', 0.35); });
 });
 shot(41.9, 44.44, 'forge:fire', (k, d) => {
-  const bar = FORGE_BARREL.clone(); const dip = k2 => 0.055 * Math.floor(clamp(k2 / 0.55, 0, 4)) + 0.04 * Math.sin(Math.PI * ((k2 / 0.55) % 1));
-  const J = K(k, [bar.clone().add(V3(0.5, -0.32, 0)), 2.55], [[0, add(KST, { LH: [0.5, 0.06, 0.96], cL: 0.6, lean: 0.3, hp: 0.3 })]], [[[0, 'gritZ'], [0.9, 'restK', 0.5]], [], [[0, 0.3, -0.5]]], { bareL: true, bareR: true, mat: ['hot', 'iron', 0.36, 'tipL'] , clipShoulder: true, sleevesUp: true });   /* sleeve up: the glowing forearm joins hand to arm */
+  const bar = FORGE_BARREL.clone(); const dip = k2 => 0.04 * Math.floor(clamp(k2 / 0.55, 0, 4)) + 0.03 * Math.sin(Math.PI * ((k2 / 0.55) % 1));
+  const J = K(k, [bar.clone().add(V3(0.5, -0.32, 0)), 2.55], [[0, add(KST, { LH: [0.5, 0.06, 0.86], cL: 0.6, lean: 0.36, hp: 0.3 })]], [[[0, 'gritZ'], [0.9, 'restK', 0.5]], [], [[0, 0.3, -0.5]]], { bareL: true, bareR: true, mat: ['hot', 'iron', 0.36, 'tipL'] , clipShoulder: true, sleevesUp: true });   /* sleeve up: the glowing forearm joins hand to arm */
   // move the iron arm down in steps (Bram's hands guide it at the wrist and elbow)
   const z = dip(k); for (const n of ['glL', 'thL', 'th2L', 'nl0L', 'nl1L', 'nl2L', 'nl3L', 'f0aL', 'f0bL', 'f1aL', 'f1bL', 'f2aL', 'f2bL', 'f3aL', 'f3bL', 'faL', 'cuffL']) KC.o[n].position.z -= z;
-  B(k, [bar.clone().add(V3(-0.27, -0.58, 0)), 0.75], [[0, P0({ lean: 0.5, hp: 0.3, RHc: CURL.hold, LHc: CURL.hold })]], [[[0, 'normal, level, dash']], [1.8], [[0, 0, -0.6]]],
-    { hammer: false, ht: { R: () => [J.wrL.clone().add(V3(0, 0, 0.05 - z)), 1], L: () => [J.elL.clone().lerp(J.wrL, 0.4).add(V3(0, 0, 0.05 - z)), 1] } });
+  B(k, [bar.clone().add(V3(-0.1, -0.6, 0)), 0.95], [[0, P0({ lean: 0.3, hz: 0.7, hp: 0.3, RHc: CURL.hold, LHc: CURL.hold })]], [[[0, 'normal, level, dash']], [1.8], [[0, 0, -0.6]]],
+    { hammer: false, ht: { R: () => [J.wrL.clone().add(V3(0, 0, 0.05 - z)), 1] } });   /* one hand guides the wrist; he stands upright beside the barrel, his head clear of Kirito's */
   steam(k, bar.clone().add(V3(0, 0, 0.85)), [0.3, 0.3], 9, { size: 0.3, rise: 0.6, op: 0.35, rate: 0.3, drift: 0.15 });
-  look(bar.clone().add(V3(-0.5, 1.0, 1.3)), bar.clone().add(V3(0.25, -0.42, 1.08)), 24);   // across the barrel at its height: the glowing arm dips, both faces (heads apart, not one double blob)
+  look(bar.clone().add(V3(-0.15, 1.2, 1.35)), bar.clone().add(V3(0.25, -0.4, 1.05)), 24);   // across the barrel at its height: the glowing arm dips, both faces (heads apart, not one double blob)
+  over(() => { const wz = bar.z + 0.86, h = KC.o.glL.position.clone(); h.z = wz; const [x, y] = P2(h); const ph = (k % 0.55) / 0.55;   /* a ripple ring at the waterline on every finger-width dip */
+    g.save(); g.strokeStyle = `rgba(220,235,255,${0.8 * (1 - ph)})`; g.lineWidth = 4; g.beginPath(); g.ellipse(x, y, 40 + 140 * ph, (40 + 140 * ph) * 0.32, 0, 0, 7); g.stroke(); g.restore(); });
 });
 // ---- s018 (44.44-46.96) level close on Bram through drifting steam: "Angry metal cracks." - then a beat of stillness
 shot(44.44, 46.96, 'forge:fire', (k, d) => {
-  const J = B(k, BANV, [[0, PK(TONGSHOLD, { RH: [0.3, -0.2, 0.9], RHc: CURL.grip, hyw: 0.45, hp: 0.0 })]], [[[0, 'rage, level, grim']], [2.1], [[0, 0, 0]]], { tongs: true, lips: ['bram_03g', 0.0] }); FORGE_LIVE.bar.visible = false;
+  const J = B(k, BANV, [[0, PK(TONGSHOLD, { RH: [0.3, -0.2, 0.9], RHc: CURL.grip, hyw: 0.45, hp: 0.0 })]], [[[0, 'normal, level, dash']], [2.1], [[0, 0, 0]]], { tongs: true, lips: ['bram_03g', 0.0] }); FORGE_LIVE.bar.visible = false;
   const f = FWD(J); look(J.hc.clone().addScaledVector(f, 0.9).add(V3(0, 0, 0.02)), J.hc.clone().add(V3(0, 0, -0.03)), 34);
   steam(k, J.hc.clone().addScaledVector(f, 0.45).add(V3(0, 0, -0.35)), [0.5, 0.5], 12, { size: 0.35, rise: 0.5, op: 0.35, rate: 0.25, drift: 0.2 });
 });
@@ -672,10 +681,13 @@ shot(55.85, 58.2, 'school', (k, d) => {
   const kick = 0.55, B0 = V3(0.25, 15.3, 0);
   const keys = kWalk(0, 2, { T: 0.3, L: 0.45, base: add(KST, { cL: 0.9, cR: 0.9, lean: 0.12 }) }); const e = kAt(keys, 0.42);
   keys.push([kick - 0.12, add(e, { RF: [e.RF[0] - 0.25, -0.12], hz: 0.78, lean: 0.0, twist: 0.25, RH: [-0.05, -0.3, 0.85], LH: [0.15, 0.3, 0.95] }), 'io']);
-  keys.push([kick, add(e, { RF: [e.RF[0] + 0.55, -0.05], hz: 0.76, lean: -0.15, twist: -0.25, air: 0, RH: [0.15, -0.35, 0.95], LH: [-0.05, 0.35, 0.9] }), 'snap']);
+  keys.push([kick, add(e, { RF: [e.RF[0] + 0.62, -0.05], RFz: 0.32, hz: 0.78, lean: -0.25, twist: -0.25, air: 0, RH: [0.15, -0.35, 0.95], LH: [-0.05, 0.35, 0.9] }), 'snap']);
+  keys.push([kick + 0.14, add(e, { RF: [e.RF[0] + 0.62, -0.05], RFz: 0.32, hz: 0.78, lean: -0.25, twist: -0.25, RH: [0.15, -0.35, 0.95], LH: [-0.05, 0.35, 0.9] })]);   /* hold the kick extended */
   keys.push([1.2, add(e, { RF: [e.RF[0] + 0.25, -0.1], hz: 0.8, lean: 0.08 }), 'out']);
   K(k, [V3(0.25, 14.05, 0), Math.PI / 2], keys, [[[0, 'angryZ'], [0.4, 'gritZ', 0.06], [1.2, 'irrit', 0.3]], [], [[0, 0, -0.5]]]);
-  const fly = clamp((k - kick) / 1.6, 0, 1); PROP.bin.position.copy(B0.clone().add(V3(0.1 * fly, 3.2 * EASE.out(fly), Math.max(0, Math.sin(Math.PI * clamp(fly * 3, 0, 1)) * 0.35))));
+  const fly = clamp((k - kick) / 1.6, 0, 1); PROP.bin.position.copy(B0.clone().add(V3(0.1 * fly, 1.5 * EASE.out(fly), Math.max(0, Math.sin(Math.PI * clamp(fly * 3, 0, 1)) * 0.2) + 0.17 * ss(fly * 4))));   /* dented, it hits the floor and rolls toward the students, staying in frame */
+  if (!window.SCHOOL_BINS) { window.SCHOOL_BINS = []; scene.updateMatrixWorld(true); SETG.school.traverse(m => { if (m.isMesh && !PROP.bin.getObjectById(m.id) && m.getWorldPosition(V3()).distanceTo(V3(1.0, 16.5, 0.275)) < 0.1) window.SCHOOL_BINS.push(m); }); }
+  window.SCHOOL_BINS.forEach(m => m.visible = false); POST.push(() => window.SCHOOL_BINS.forEach(m => m.visible = true));   /* no duplicate bin from the set */
   PROP.bin.rotation.set(k > kick ? Math.PI / 2 * ss((k - kick) / 0.25) : 0, 0, 0); PROP.binBody.scale.set(k > kick ? 0.8 : 1, 1, 1); PROP.binBody.rotation.y = k > kick ? (k - kick) * 9 : 0;
   PROP.papers.forEach((p2, i) => { const r = rng(i + 4); const u = clamp((k - kick - 0.1 * i) / 1.2, 0, 1); p2.visible = u > 0; p2.position.copy(B0.clone().add(V3((r() - 0.5) * 1.2 * u, 1.6 * u * (0.5 + r()), 0.6 * Math.sin(Math.PI * u) + 0.01))); p2.rotation.set(r() * 3 * u + (u >= 1 ? 0 : 0), r() * 4 * u, r() * 6); if (u >= 1) p2.rotation.set(0, 0, r() * 6); });
   for (const [i, x, y, yaw] of [[1, -1.0, 16.8, -Math.PI / 2 + 0.3], [2, 1.1, 17.6, -Math.PI / 2 - 0.4], [5, -0.6, 18.8, -Math.PI / 2]]) { const ch = PROP.kids[i]; ch._c.clear(); ch.home = [V3(x, y, 0), yaw]; const fl = k > kick + 0.05;
@@ -708,28 +720,28 @@ shot(62.3, 64.01, 'forge:fire', (k, d) => {
 // ---- s025 (64.01-67.31) cutaway: two small planets collide in slow motion; the crust peels, the shining iron core splits into chunks that tumble at the lens | one chunk with the same crosshatch; sticker (FACT)
 shot(64.01, 67.31, 'space', (k, d) => {
   const hit = 0.9, u = clamp((k - hit) / 2.4, 0, 1);
-  PROP.planetA.position.set(lerp(-14, -6.2, clamp(k / hit, 0, 1)), 0, 0); PROP.planetB.position.set(lerp(12, 4.6, clamp(k / hit, 0, 1)), 0.5, 0.3);
+  PROP.planetA.position.set(lerp(-14, -6.2, clamp(k / hit, 0, 1)), 0, 0); PROP.planetB.position.set(lerp(12, -1.4, EASE.in(clamp(k / hit, 0, 1))) + (k > hit ? 1.2 * u : 0), 0.5, 0.3);   /* they actually meet: rims overlap at the hit */
   PROP.planetA.visible = k < hit + 0.1; PROP.core.visible = k >= hit; PROP.core.position.set(-6.2 + 2 * u, 0, 0); PROP.core.scale.setScalar(1 - 0.6 * u);
   PROP.chunks.forEach((c2, i) => { c2.visible = k >= hit; c2.position.copy(V3(-4, 0, 0).addScaledVector(c2.userData.v, 3 + 9 * u * c2.userData.s)).add(V3(-14 * u * (i % 3 === 0 ? 1 : 0), 0, 0)); c2.rotation.set(k * c2.userData.s, k * 0.7, k * 0.3 * i); });
-  PROP.planetB.visible = true; PROP.planetB.scale.setScalar(k < hit ? 1 : 1 - 0.3 * u);
+  PROP.planetB.visible = true; PROP.planetB.scale.set(k < hit ? 1 : 1 - 0.55 * u, k < hit ? 1 : 1 + 0.2 * u * (1 - u), k < hit ? 1 : 1 - 0.4 * u);   /* the grey planet crumples too */
   look(V3(-2 - 6 * u, -34 + 14 * u, 6 - 3 * u), V3(-3 - 4 * u, 0, 0), 30);
   over(() => { if (k > hit && k < hit + 0.06) { g.fillStyle = 'rgba(255,240,220,0.8)'; g.fillRect(0, 0, W, H); } const [x, y] = P2(V3(-4, 0, 0)); if (k > hit) softDot(x, y, 500 * (1 - u * 0.6), 'rgba(255,170,80,A)', 0.55 * (1 - u));
     FXC.sticker(k, { t0: 1.4, t1: 3.05, big: '4 BILLION YEARS', cap: 'iron from a broken planet core', src: 'Britannica, iron meteorites', at: [W * 0.7, H * 0.8], ang: -0.08, w: 720 }); });
 });
 // ---- s026 (67.31-74.75) a torchlit stone tomb (generic, invented): mourners kneel around a young king | the dagger of sky iron laid on his chest, the lid slides over | the scale gag: the plain dagger outweighs a heap of gold
-function mourners(k) { PROP.mourners.forEach((ch, i) => { const a = i * Math.PI / 2 + 0.6; ch._c.clear(); ch.home = [V3(Math.cos(a) * 1.6, 0.2 + Math.sin(a) * 1.0, 0), a + Math.PI];
-  ch.keys = [[0, P0({ hz: 0.36, lean: 0.35, hp: 0.4, LF: [0.25, 0.13], RF: [-0.3, -0.13], LH: [0.25, 0.1, 0.95], RH: [0.25, -0.1, 0.95], LHc: CURL.hold, RHc: CURL.hold })]]; ch.face = [[[0, 'closed, sad, dash']], [], []]; showP(ch, true); CK.pose(ch, k + i); }); }
+function mourners(k) { PROP.mourners.forEach((ch, i) => { const a = [-0.3, -0.95, -1.6, -2.2][i]; ch._c.clear(); ch.home = [V3(Math.cos(a) * 1.75, 0.2 + Math.sin(a) * 1.25, 0), a + Math.PI];   /* all on the near side and ends, a head apart: none hides behind the slab */
+  ch.keys = [[0, P0({ hz: 0.36, lean: 0.35, hp: 0.75, LF: [0.25, 0.13], RF: [-0.3, -0.13], LH: [0.25, 0.1, 0.95], RH: [0.25, -0.1, 0.95], LHc: CURL.hold, RHc: CURL.hold })]]; ch.face = [[[0, 'closed, sad, dash']], [], []]; showP(ch, true); CK.pose(ch, k + i); }); }
 function tombLive(k) { PROP.torches.forEach((L2, i) => L2.intensity = 6 * (0.8 + 0.25 * Math.sin(k * 11 + i * 2) + 0.1 * Math.sin(k * 23 + i))); }
 shot(67.31, 70.6, 'tomb', (k, d) => {
   tombLive(k); mourners(k); PROP.lid.position.set(0, 0.2 - 1.6, 0.82); PROP.scale.visible = false; PROP.coins.forEach(c => c.visible = false); PROP.cup.visible = PROP.dagger2.visible = false;
-  camL(k, d, [V3(0.6, -3.0, 2.8), V3(0, 0.2, 0.8)], [V3(0.9, -2.6, 1.3), V3(0, 0.3, 1.0)], 22, 26);
+  camL(k, d, [V3(0.6, -3.0, 2.8), V3(0, 0.2, 0.8)], [V3(0.9, -2.7, 2.15), V3(-0.1, 0.2, 0.9)], 22, 24);   /* stays high enough to see the king over the bowed heads */
   over(() => { const r = rng(2); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 40; i++) { const x = (r() * W + k * 20 * (r() - 0.5)) % W, y = (r() * H + k * 15) % H; g.fillStyle = 'rgba(255,220,160,0.35)'; g.fillRect(x, y, 3, 3); } g.restore();
     FXC.sticker(k, { t0: 1.3, t1: 3.0, big: '3,300 YEARS', cap: "a king's dagger of sky iron", src: 'Eos, 2016 study', at: [W * 0.68, H * 0.24], ang: 0.06, w: 680 }); });
 });
 shot(70.6, 72.55, 'tomb', (k, d) => {
   tombLive(k); PROP.scale.visible = false; PROP.coins.forEach(c => c.visible = false); PROP.cup.visible = PROP.dagger2.visible = false;
   const sl = EASE.io(clamp((k - 0.9) / 0.9, 0, 1)); PROP.lid.position.set(0, 0.2 - 1.6 * (1 - sl), 0.82 + 0.12 * (1 - sl) * 0);
-  const D0 = PROP.dagger.position.clone(); mourners(k); camL(k, 1.0, [D0.clone().add(V3(0.15, -0.6, 1.1)), D0.clone().add(V3(0.15, 0.02, 0))], [D0.clone().add(V3(0.12, -0.5, 0.95)), D0.clone().add(V3(0.15, 0.02, 0))], 28, 32);
+  const D0 = PROP.dagger.position.clone(); mourners(k); camL(k, 1.0, [D0.clone().add(V3(-0.2, -0.75, 1.1)), D0.clone().add(V3(-0.3, 0.02, 0))], [D0.clone().add(V3(-0.22, -0.65, 0.95)), D0.clone().add(V3(-0.3, 0.02, 0))], 28, 30);   /* the crowned head at frame left: the hands on the hilt are his */
   over(() => { const [x, y] = P2(D0); g.save(); g.globalCompositeOperation = 'lighter'; FXC.star4(g, x + 60, y - 10, 30 * Math.max(0, Math.sin(k * 3)), '#ffffff'); g.restore(); });
 });
 shot(72.55, 74.75, 'tomb', (k, d) => {
@@ -738,8 +750,9 @@ shot(72.55, 74.75, 'tomb', (k, d) => {
   PROP.pans.forEach(pg => { const sd = pg.userData.sd; pg.position.set(sd * 0.7 * Math.cos(tilt), 0, 1.3 - sd * 0.7 * Math.sin(tilt) - 0.47); });
   const gold = PROP.pans[0].position.clone().add(S0), dpan = PROP.pans[1].position.clone().add(S0); const fly = clamp((k - drop - 0.12) / 0.8, 0, 1);
   PROP.coins.forEach((c, i) => { c.visible = true; const r = rng(i + 1); const base = gold.clone().add(V3((r() - 0.5) * 0.25, (r() - 0.5) * 0.25, 0.04 + (i % 5) * 0.012));
-    c.position.copy(base.add(V3((r() - 0.5) * 1.2 * fly, -0.4 * fly * r(), 1.6 * fly - 3.6 * fly * fly + 0))); c.position.z = Math.max(0.01, c.position.z); c.rotation.set(fly * 9 * r(), fly * 7, 0); });
-  PROP.cup.visible = true; PROP.cup.position.copy(gold.clone().add(V3(-0.6 * fly, 0, 0.1 + 1.2 * fly - 2.6 * fly * fly))); PROP.cup.position.z = Math.max(0.06, PROP.cup.position.z); PROP.cup.rotation.y = fly * 4;
+    const fl = i % 4 === 0 ? fly : 0;   /* only a few coins bounce off; the heap stays in the rising pan */
+    c.position.copy(base.add(V3((r() - 0.5) * 0.6 * fl, -0.3 * fl * r(), Math.max(0, 0.6 * fl - 0.9 * fl * fl)))); if (fl > 0.99) c.position.z = Math.max(0.01, c.position.z); c.rotation.set(fl * 9 * r(), fl * 7, 0); });
+  PROP.cup.visible = true; PROP.cup.position.copy(gold.clone().add(V3(0.05, 0.02, 0.1))); PROP.cup.rotation.y = 0.3;   /* the goblet stays on the heap */
   PROP.dagger.visible = false; PROP.dagger2.visible = true; const dz = k < drop ? lerp(1.0, 0.05, clamp(k / drop, 0, 1) ** 2) : 0.05; PROP.dagger2.position.copy(dpan.clone().add(V3(-0.12, 0, dz))); PROP.dagger2.rotation.set(Math.PI / 2, 0, 0);
   look(V3(0, -4.4, 1.5), V3(0, -1.9, 1.0), 30);
   over(() => popText(k, { t0: drop, dur: 0.5, text: 'THUNK', at: P2(dpan.clone().add(V3(0, 0, 0.4))), px: 80, col: '#ffffff' }));
