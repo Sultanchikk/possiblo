@@ -28,3 +28,6 @@ Not available as ready-made recordings, so they are built from layers:
 - **Toddler giggle in bubbles:** a laugh plus bubbles under a low-pass.
 - **Bone drums:** wooden percussion pitched down.
 - **Choir and stings:** music, synthesised.
+
+## Film "absorb_touch" (2026-12-11)
+Cue -> file mapping for that film lives in `film/absorb_touch/sound/map.yml` (400 names, library files plus procedural layers from `tools/sound_synth.py`). No files were added to the library for it: Freesound refused the cloud session (403).
