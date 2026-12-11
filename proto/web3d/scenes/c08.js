@@ -471,10 +471,12 @@ shot('s018e', 0, (t, k) => {
     const pv = pr.clone().addScaledVector(ln, 0.22).normalize(); look(mid.clone().addScaledVector(pv, 2.4).add(V3(0, 0, 1.5)), mid.clone().add(V3(0, 0, 0.45)), 24); }   /* high, but square to the line between them: side by side, never one behind the other */
   forgeOut(t, 27, { nailEmpty: true });
 });
+let LSIDE = -0.42;
 // s019: insert: the snapped handle against the purple hoodie, the leather wrap worn in Bram's grip, his fingers in the grooves | tilt up the wall to the empty nail | pull out through the door
 shot('s019', 0, (t, k) => {
   useSet('forge', 'dawn'); hideAll(); dawnRoom(t); kitiro(t, true, [K_KNEEL, K_KNEEL_YAW], kKneel); snapInHand(t);
-  chdVis(LI, true); LI._c.clear(); castFace(LI, LI.face0, [], t); CK.pose(LI, t); CK.fit(LI, 'R', t, kWrist(t).add(V3(0, 0, 0.035)), CK.palmAt(LI, 'R'));
+  chdVis(LI, true); LI._c.clear(); const LH0 = LI.home; { const d = K_KNEEL.clone().sub(L_POS).setZ(0).normalize(), pp = V3(-d.y, d.x, 0); LI.home = [L_POS.clone().addScaledVector(pp, LSIDE).addScaledVector(d, -0.06), L_YAW - 0.15 * Math.sign(LSIDE)]; }   /* ch-c: half a head to her side in the end pull-out so the two heads don't merge and her arm reaches straight */
+  castFace(LI, LI.face0, [], t); CK.pose(LI, t); CK.fit(LI, 'R', t, kWrist(t).add(V3(0, 0, 0.035)), CK.palmAt(LI, 'R')); LI.home = LH0;
   const J = rig('K', story(t)), p = J.wrR.clone();
   if (k < 2.6) { const u = EASE.io(k / 2.6); look(p.clone().add(ap(J.Y, 0.62 - 0.1 * u, -0.34, -0.02)), p.clone().add(V3(0, 0, 0.03)), 40 + 6 * u); forgeOut(t, 28, { nailEmpty: true }); }
   else if (k < 4.4) { const u = EASE.io((k - 2.6) / 1.8); look(V3(1.7, 2.9, 1.25 + 0.25 * u), V3(NAIL.x, NAIL.y, lerp(0.7, NAIL.z - 0.05, u)), 26 + 12 * u); forgeOut(t, 29, { nailEmpty: true }); }
