@@ -257,6 +257,13 @@ shot('s009', 2.16, (t, k) => {
   // bar B (quenched, brittle) on the anvil face beside it: at 2.7 it snaps in two, the end jumps off
   const snp = clamp((k - 2.7) / 0.5, 0, 1), on = k > 1.9; BB1.visible = BB2.visible = on; const tb = horn.clone().add(V3(-0.25, -0.12, 0.075));
   BB1.position.copy(tb); BB1.rotation.set(0, 0, Math.PI + 0.1 * snp); BB2.position.copy(tb).add(V3(0.004 + 0.25 * snp, -0.3 * snp, 0.12 * Math.sin(Math.PI * snp) - 0.07 * snp * snp)); BB2.rotation.set(2.5 * snp, 0.4 * snp, 0.1);
+  // Bram's tongs hold the inner end of bar A; one hammer blow comes down on the outer half at 0.6 and lifts away
+  TONGS.visible = false; { BA1.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(BA1), c = bb.getCenter(V3()), far = c.clone().multiplyScalar(2).sub(tip); far.z = tip.z; const dir = far.clone().sub(tip).normalize(), y = dir.clone().negate().add(V3(0, 0, 0.18)).normalize();
+    TONGS.scale.setScalar(1); TONGS.quaternion.setFromUnitVectors(V3(0, 1, 0), y); TONGS.position.copy(far).addScaledVector(y, -0.47); }
+  { const hz = k < 0.3 ? 0.5 : k < 0.6 ? lerp(0.5, 0.0, EASE.in((k - 0.3) / 0.3)) : k < 1.3 ? 0.18 * Math.sin(Math.PI * clamp((k - 0.6) / 0.7, 0, 1)) + 0.5 * clamp((k - 0.95) / 0.35, 0, 1) : 0.8;
+    const hit = tip.clone().add(V3(0.1 + 0.08 * bend, 0, 0.03 - 0.06 * bend + hz)); HAM.visible = k < 1.5; HAM.scale.setScalar(1.25);
+    HAM.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0, 0, -1), V3(0.92, -0.39, 0).normalize(), V3(0, 0, -1).cross(V3(0.92, -0.39, 0).normalize())));
+    HAM.position.copy(hit); HAM.updateMatrixWorld(true); HAM.position.add(hit.clone().sub(HAM.userData.face())); }
   look(horn.clone().add(V3(0.55, -0.62, 0.12)), horn.clone().add(V3(0, 0, 0.02)), 34);
   forgeOut(t, 10, { memory: true });
   if (k > 0.6 && k < 1.0) { const [x, y] = chdXY(horn.clone().add(V3(0, 0, 0.08))); const r = rng(4); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 28; i++) { const a = r() * 6.28, d = (k - 0.6) * (400 + r() * 500); g.fillStyle = '#ffd070'; g.fillRect(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.6 + 300 * (k - 0.6) ** 2, 5, 3); } g.restore(); }
