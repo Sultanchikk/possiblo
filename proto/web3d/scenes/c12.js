@@ -280,7 +280,7 @@ const SHOTS = [
   { id: 's002', a: 2.1, b: 3.05, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 1.55).add(V3(0, 0, 0.02)), VHC.clone().add(V3(0, 0, 0.03)), 42] },
   { id: 's003', a: 3.05, b: 3.9, v: 'cooling', cam: u => [CRACK_CAM[0], CRACK_CAM[1], 30] },
   { id: 's004', a: 3.9, b: 4.9, v: 'cooling', cam: u => [HAND_CAM[0], HAND_CAM[1], 28] },
-  { id: 's005', a: 4.9, b: 7.1, v: 'cooling', cam: u => [V3(-4.5 + u * 0.6, -26, 2.6), V3(-15, 5, 4.5), 22] },
+  { id: 's005', a: 4.9, b: 7.1, v: 'cooling', cam: u => [V3(-7.5 + u * 0.6, -21, 3.2), V3(-15.5, 4, 4.5), 24] },
   { id: 's006', a: 7.1, b: 8.4, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 1.5 - 0.35 * EASE.io(u)).add(V3(0, 0, 0.02)), VHC.clone().add(V3(0, 0, 0.03)), 42] },
   { id: 's007', a: 8.4, b: 12.77, v: 'cooling', cam: u => [V3(-15.5, 17.5, 10.5), lerpV(V3(-2.4, 11.5, 6.8), GJ.wrR.clone().addScaledVector(V3(Math.cos(GYAW), Math.sin(GYAW), 0), 2.5).setZ(0.4), EASE.io(tr(u, 0.12, 0.92))), 22] },
   { id: 's008', a: 12.77, b: 14.39, v: 'cooling', mem: 'reach' },
@@ -298,18 +298,18 @@ const SHOTS = [
   { id: 's020', a: 30.0, b: 32.6, v: 'cooling', dof: 1, ring: ['P'], cam: u => [CHEEK.clone().addScaledVector(VF, 0.5).addScaledVector(VL, 0.2).add(V3(0, 0, 0.04 + 0.02 * u)), CHEEK, 40] },
   { id: 's021', a: 32.6, b: 34.52, v: 'cooling', cam: u => [MIDC().addScaledVector(VF, 3.8).add(V3(0, 0, 1.0)), MIDC().add(V3(0, 0, -0.3)), 28] },
   { id: 's022', a: 34.52, b: 36.02, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const h = LC_AT.clone().add(V3(0, 0, 1.38)); return [h.clone().addScaledVector(VF, 0.7).addScaledVector(VL, -0.8).add(V3(0, 0, 0.02)), h.clone().add(V3(0, 0, -0.12)), 36]; } },
-  { id: 's023a', a: 36.02, b: 37.22, v: 'cooling', dof: 1, cam: u => { const J = rig('K', 36.5), p = J.wrR.clone().lerp(J.elR, EASE.io(u)); return [p.clone().addScaledVector(VF, 0.5).add(V3(0, 0, 0.1)), p, 40]; } },
+  { id: 's023a', a: 36.02, b: 37.22, v: 'cooling', dof: 1, cam: u => { const J = rig('K', 36.5), p = J.wrR.clone().lerp(J.elR, EASE.io(u)); return [p.clone().addScaledVector(VF, 0.78).add(V3(0, 0, 0.12)), p, 34]; } },
   { id: 's023b', a: 37.22, b: 38.12, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const p = JOIN(37.6); return [p.clone().addScaledVector(VF, 0.62).add(V3(0, 0, 0.2)), p, 40]; } },
   { id: 's023c', a: 38.12, b: 39.32, v: 'cooling', cam: u => [MIDC().addScaledVector(VF, 2.9).add(V3(0, 0, 0.3)), MIDC(), 32] },
-  { id: 's023d', a: 39.32, b: 40.52, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 0.95 - 0.2 * EASE.io(u)).addScaledVector(VL, 0.3).add(V3(0, 0, -0.06)), VHC.clone().addScaledVector(VL, 0.08).add(V3(0, 0, -0.05)), 38] },
-  { id: 's023e', a: 40.52, b: 41.42, v: 'cooling', dof: 1, cam: u => { const m = mouthAt(); return [m.clone().addScaledVector(VF, 0.72).addScaledVector(VL, 0.05).add(V3(0, 0, 0.04)), m.clone().add(V3(0, 0, 0.06)), 36]; } },
+  { id: 's023d', a: 39.32, b: 40.52, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 0.95 - 0.2 * EASE.io(u)).addScaledVector(VL, -0.28).add(V3(0, 0, -0.04)), VHC.clone().addScaledVector(VL, 0.1).add(V3(0, 0, -0.05)), 36] },
+  { id: 's023e', a: 40.52, b: 41.42, v: 'cooling', dof: 1, cam: u => { const m = mouthAt(); return [m.clone().addScaledVector(VF, 0.72).addScaledVector(VL, -0.18).add(V3(0, 0, 0.04)), m.clone().add(V3(0, 0, 0.06)), 36]; } },
   { id: 's024', a: 41.42, b: 43.4, v: 'cooling', dof: 1, ring: ['P'], cam: u => [CHEEK.clone().addScaledVector(VF, 0.55).addScaledVector(VL, -0.45).add(V3(0, 0, 0.02)), CHEEK.clone().addScaledVector(VL, 0.08), 30] },
   { id: 's025', a: 43.4, b: 45.64, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const p = JOIN(44.5); return [p.clone().addScaledVector(VF, 0.45).add(V3(0, 0, -0.2)), p, 36]; } },
   { id: 's026', a: 45.64, b: 48.9, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const h = LC_AT.clone().add(V3(0, 0, 1.32)); return [h.clone().addScaledVector(VL, 0.5 - 0.12 * EASE.io(u)).addScaledVector(VF, 0.45).add(V3(0, 0, 0.2)), KC_AT.clone().addScaledVector(VL, -0.15).add(V3(0, 0, 1.25)), 30 + 4 * u]; } },
   { id: 's027', a: 48.9, b: 51.13, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const h = LC_AT.clone().add(V3(0, 0, 1.38)); return [h.clone().addScaledVector(VF, 0.7).addScaledVector(VL, -0.85).add(V3(0, 0, -0.02)), h.clone().add(V3(0, 0, -0.1)), 36]; } },
   { id: 's028', a: 51.13, b: 53.0, v: 'dawn', cam: u => [MIDC().addScaledVector(VF, 0.7).add(V3(0, 0, 5.5 + 1.0 * EASE.io(u))), MIDC().add(V3(0, 0, -0.5)), 34] },
   { id: 's029', a: 53.0, b: 54.0, v: 'dawn', ring: ['Y', 'P'], cam: u => [MIDC().addScaledVector(VF, 0.6).add(V3(0, 0, 2.4)), MIDC().add(V3(0, 0, -0.3)), 32] },
-  { id: 's030', a: 54.0, b: 57.34, v: 'dawn', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 1.15 - 0.15 * EASE.io(u)).addScaledVector(VL, 0.45).add(V3(0, 0, -0.12)), VHC.clone().addScaledVector(VL, 0.12).add(V3(0, 0, -0.1)), 32] },
+  { id: 's030', a: 54.0, b: 57.34, v: 'dawn', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 1.2 - 0.15 * EASE.io(u)).addScaledVector(VL, -0.3).add(V3(0, 0, -0.1)), VHC.clone().addScaledVector(VL, 0.16).add(V3(0, 0, -0.1)), 32] },
   { id: 's031', a: 57.34, b: 59.44, v: 'dawn', cam: u => [DK.clone().addScaledVector(DFWD, 3.0).addScaledVector(DLFT, 3.0).add(V3(0, 0, 0.55 - 0.05 * u)), DK.clone().addScaledVector(DLFT, -0.35).add(V3(0, 0, 0.75)), 26] },
   { id: 's032', a: 59.44, b: 60.94, v: 'dawn', dof: 1, cam: u => { const h = CK.rigC(VH, 59.6).hc; return [h.clone().addScaledVector(DFWD, 1.05).addScaledVector(DLFT, 0.3).add(V3(0, 0, -0.05)), h.clone().add(V3(0, 0, -0.06)), 38]; } },
   { id: 's033', a: 60.94, b: 62.44, v: 'dawn', dof: 1, cam: u => { HOME.K = [DK, YAW_D]; KEYS.K = KEYS_D; cache.clear(); const h = rig('K', 61.2).hc; return [h.clone().addScaledVector(DFWD, 1.0).addScaledVector(DLFT, -0.35).add(V3(0, 0, -0.04)), h.clone().add(V3(0, 0, -0.06)), 38]; } },
@@ -417,7 +417,7 @@ function renderFrame(t) {
   if (ph !== 'D') { CK.pose(VB, t); for (const k of ['uaR', 'faR', 'tgL', 'tgR', 'ftL', 'ftR', 'soL', 'soR', 'pelvis']) if (VB.o[k]) VB.o[k].visible = false; CK.handVisible(VB.hands.R, false); const armOut = t > 54.4; for (const k of ['uaL', 'faL']) VB.o[k].visible = armOut; CK.handVisible(VB.hands.L, armOut); for (const sk of VB.skirts) sk.mesh.visible = false; }
   giantLive(t, S); moss(t); puffs(t);
   const cm = S.cam(u); look(cm[0], cm[1], cm[2], cm[3] || 0); cam.updateMatrixWorld();
-  const INS = { s003: 40, s004: 40, s012: 6, s019: 5, s020: 5, s023a: 5, s023b: 5, s024: 5, s025: 5, s029: 4 }; INS_L.intensity = INS[S.id] || 0; INS_L.distance = S.id < 's005' ? 12 : 3; INS_L.position.copy(cm[0]).add(V3(0, 0, S.id < 's005' ? 2.5 : 0.6));
+  const INS = { s001: 260, s003: 40, s004: 40, s012: 6, s019: 5, s020: 5, s023a: 5, s023b: 5, s024: 5, s025: 5, s029: 4 }; INS_L.intensity = INS[S.id] || 0; INS_L.distance = S.id === 's001' ? 45 : S.id < 's005' ? 12 : 3; if (S.id === 's001') INS_L.color.set('#9fb4ff'); else INS_L.color.set('#ffc890'); INS_L.position.copy(cm[0]).add(V3(0, 0, S.id < 's005' ? 2.5 : 0.6));
   riverLive(t);
   g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.filter = 'none';
   if (S.dof) FX.split(FG(), () => FX.bokehBG(t, { blur: 10, dark: 0.85, thr: 170 }));
