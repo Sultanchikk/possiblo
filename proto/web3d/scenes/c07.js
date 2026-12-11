@@ -79,7 +79,7 @@ const T = {
 };
 function kiritoTrack() {
   const doorK = [[0, add(KANG, { hx: 0.15, lean: 0.25, LH: [0.45, 0.3, 1.15], cL: 0.2, hp: 0.1 })], [T.bang, add(KANG, { hx: 0.0, lean: 0.3, LH: [0.62, 0.25, 1.1], cL: 0.1 }), 'snap'],
-    [0.55, add(KANG, { hx: -0.45, LF: [-0.3, 0.14], RF: [-0.5, -0.14], lean: 0.18 }), 'io'], [0.95, add(KANG, { hx: -0.95, LF: [-0.95, 0.14], RF: [-0.82, -0.14], lean: 0.15, hyw: 0.2 }), 'io'], [1.4, add(KANG, { hx: -1.05, LF: [-0.95, 0.14], RF: [-1.15, -0.14], hyw: 0.35 }), 'out']];
+    [0.55, add(KANG, { hx: 0.45, LF: [0.5, 0.14], RF: [0.3, -0.14], lean: 0.18 }), 'io'], [0.85, add(KANG, { hx: 1.1, hy: 0.55, LF: [1.0, 0.7], RF: [1.2, 0.42], lean: 0.15, hyw: 0.2 }), 'io'], [1.4, add(KANG, { hx: 1.4, hy: 0.9, LF: [1.5, 1.04], RF: [1.3, 0.76], hyw: 0.35 }), 'out']];
   const s2 = at('s002'), s4 = at('s004');
   const point = add(KANG, { LH: [-0.08, 0.36, 1.32], cL: 0.8, ixL: 1, poleL: [-0.2, 1, -0.2], twist: 0.18, hyw: -0.1 });
   const benchK = [[s2, KANG], [s2 + 0.15, add(KANG, { hp: 0.12 }), 'out'], [s2 + 0.5, point, 'snap'], [s2 + 1.4, point], [s2 + 1.7, add(KANG, { lean: 0.18, RH: [0.25, -0.22, 0.95] }), 'io'],
@@ -222,11 +222,12 @@ function common(t, kOn, bOn) {
 // ---------------------------------------------------------------- s001: LOW behind the anvil, Bram's back and hammer arm in the foreground; Kirito bangs the door open
 shot(0, 's001', (t, k) => {
   setK([DOOR_IN, Math.PI], KT.doorK); common(t, true, true); roomVis(false);
-  const open = k < T.bang ? 0.05 + 1.5 * EASE.in(k / T.bang) : 1.62 - 0.22 * Math.exp(-(k - T.bang) * 7) * Math.cos((k - T.bang) * 22) - 0.08 * (1 - Math.exp(-(k - T.bang) * 3));
+  const SLAM = 1.08;   // bursts in (the door flies open), one step inside, then slams it shut behind him: 2 frames, a bounce, the bang shakes the sparks off the fire
+  const open = k < T.bang ? 0.05 + 1.5 * EASE.in(k / T.bang) : k < SLAM ? 1.62 - 0.22 * Math.exp(-(k - T.bang) * 7) * Math.cos((k - T.bang) * 22) : k < SLAM + 0.066 ? lerp(1.5, 0.02, (k - SLAM) / 0.066) : 0.02 + 0.06 * Math.exp(-(k - SLAM - 0.066) * 14) * Math.abs(Math.sin((k - SLAM) * 40));
   FORGE_LIVE.doorG.rotation.z = open;
-  const fire = FORGE_LIVE.fireTop; sparks(t, [...BT.blows.map(b => [b, BAR_ON.clone().add(V3(0, 0, 0.03)), 26, 2.4]), [T.bang + 0.04, fire.clone().add(V3(0, 0, 0.1)), 60, 2.2, '#ffb050']]);
+  const fire = FORGE_LIVE.fireTop; sparks(t, [...BT.blows.map(b => [b, BAR_ON.clone().add(V3(0, 0, 0.03)), 26, 2.4]), [T.bang + 0.04, fire.clone().add(V3(0, 0, 0.1)), 40, 2.0, '#ffb050'], [1.15, fire.clone().add(V3(0, 0, 0.1)), 70, 2.4, '#ffb050']]);
   kSteam(t, 0.8);
-  const sh = k > T.bang && k < T.bang + 0.25 ? (1 - (k - T.bang) / 0.25) : 0;
+  const sh = k > 1.146 && k < 1.4 ? (1 - (k - 1.146) / 0.25) : 0;   // the camera shakes on the slam
   look(V3(-1.05 + 0.01 * sh * Math.sin(k * 90), 3.95, 1.05 + 0.008 * sh * Math.cos(k * 70)), V3(3.8, 2.05 + 0.7 * EASE.io(clamp((k - 0.6) / 0.8, 0, 1)), 1.2), 26);
   forgeFrame(t, 'night_rain', 1);
   FORGE_LIVE.doorG.rotation.z = open;
@@ -450,7 +451,7 @@ function renderFrame(t) {
   if (name !== 's020') roomVis(false);
   RAG.visible = false; CK.handVisible(OLDH, false); OLDARM.visible = OLDCUFF.visible = false; for (const [m] of TROPHY.pieces) m.visible = true; TROPHY.pieces[0][0].position.copy(TROPHY.cellAt(1, 2));
   FORGE.fireK = 1; variant(SHOT_VAR[name] || 'night_rain');
-  if (name !== 's001') { FORGE_LIVE.doorG.rotation.z = 1.62; FORGE_LIVE.doorG.rotation.x = 0; FORGE_LIVE.doorG.position.z = 0; }   // the door he banged open stays open (rain blows in)
+  if (name !== 's001') { FORGE_LIVE.doorG.rotation.z = t < at('s016') ? 0.02 : 1.62; FORGE_LIVE.doorG.rotation.x = 0; FORGE_LIVE.doorG.position.z = 0; }   // he slammed it shut in s001; it stays shut until he walks out in s016
   fn(t, k);
 }
 // ================================================================ build
