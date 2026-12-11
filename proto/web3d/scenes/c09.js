@@ -131,8 +131,8 @@ const LPT = PK(LST, { RH: [0.45, -0.3, 1.3], RHc: CURL.point, RHr: 0.3, twist: -
 /* two real steps out of the shadow into the moon slab, then on "metal" the arm sweeps OUT: the low stool (her right), then across to the kid apron on the wall (her left) */
 const LW = (hx, lf, rf, o = {}) => PK(LST, Object.assign({ LF: [lf - hx, 0.12], RF: [rf - hx, -0.12] }, o));   /* hx = how far along her walk (the walk itself moves LI.home in s011) */
 LI.keys = [[0, LSIT], [at('s011') - 0.4, LSIT], [at('s011', 0.1), LW(0.1, 0.1, 0.05), 'io'], [at('s011', 0.45), LW(0.35, 0.55, 0.05, { LFz: 0 }), 'io'], [at('s011', 0.8), LW(0.62, 0.55, 0.75), 'io'], [at('s011', 1.3), LW(0.68, 0.62, 0.75), 'io'],
-  [at('s011', 1.55), LW(0.68, 0.62, 0.75, { RH: [0.4, -0.45, 1.1], RHc: CURL.point, RHr: 0.3, twist: -0.45, hyw: -0.7 }), 'out'],
-  [at('s011', 2.3), LW(0.68, 0.62, 0.75, { RH: [0.4, -0.3, 1.45], RHc: CURL.point, RHr: 0.3, twist: -0.35, hyw: -0.5 }), 'io'], [at('s011', 3.0), LW(0.68, 0.62, 0.75), 'io'], [at('s014', 1.0), LW(0.68, 0.62, 0.75)]];
+  [at('s011', 1.55), LW(0.68, 0.62, 0.75, { RH: [0.5, -0.3, 1.12], RHc: CURL.point, RHr: 0.3, twist: -0.25, hyw: -0.5 }), 'out'],
+  [at('s011', 2.3), LW(0.68, 0.62, 0.75, { RH: [0.55, -0.35, 1.05], RHc: CURL.point, RHr: 0.3, twist: -0.3, hyw: -0.55 }), 'io'], [at('s011', 3.0), LW(0.68, 0.62, 0.75), 'io'], [at('s014', 1.0), LW(0.68, 0.62, 0.75)]];
 const LI_TALK = S9.s011.audio.map(([f, s, e, a]) => talk(f, at('s011') + a, s, e));
 const LI_FACE = [[[0, 'normal, sad, dash'], [at('s011', 0.1), 'normal, sad, smile', 0.3], [at('s011', 2.0), 'normal, raised, smile', 0.2], [at('s012', 3.5), 'normal, raised, o', 0.2], [at('s012', 4.6), 'normal, sad, sad', 0.3], [at('s015'), 'wide, raised, o', 0.1]],
   [at('s001', 0.6), at('s011', 1.0), at('s012', 5.0)], [[0, 0.4, 0], [at('s011'), 0.5, 0.1], [at('s011', 1.6), -0.5, 0.2], [at('s011', 2.4), 0.6, 0.3], [at('s011', 2.9), 0.5, 0.05]]];
@@ -179,13 +179,18 @@ shot('s002', 2.6, (t, k) => {
   const J = rig('K', story(t)); const u = EASE.io(k / 2.49);
   const hh = SNAP.localToWorld(V3(0, 0.3, 0)), hw = SNAP.localToWorld(V3(0, 0.13, 0)), ins = false;   /* (the reflection insert is retired: the ghost stands behind him in the main frame) */
   const GH = K_ANV.clone().add(ap(J.Y, -0.75, 0.55, 0)).setZ(0), ghc = J.hc.clone().add(ap(J.Y, -0.75, 0.55, 0));   /* the ghost: iron Kirito standing behind his left shoulder */
-  if (ins) look(ghc.clone().add(ap(J.Y, 0.9, -0.35, 0.05)), ghc.clone().add(V3(0, 0, -0.25)), 30); else look(J.hc.clone().add(ap(J.Y, 0.45, -0.95, -0.02)), hh.clone().lerp(J.hc, 0.45).add(V3(0, 0, -0.06)), 28 + 6 * u);
+  if (ins) look(ghc.clone().add(ap(J.Y, 0.9, -0.35, 0.05)), ghc.clone().add(V3(0, 0, -0.25)), 30); else look(J.hc.clone().add(ap(J.Y, 0.45, -0.95, -0.02)), hh.clone().lerp(J.hc, 0.45).lerp(ghc, 0.3 * ss((k - 0.4) / 0.6)).add(V3(0, 0, -0.06)), 28 + 6 * u - 4 * ss((k - 0.4) / 0.6));   /* drift toward the ghost as it appears so it sits inside the frame */
   forgeLive(t); FORGE_LIVE.hammer.visible = false; FORGE_LIVE.front.visible = true;
   // the ghost: Kirito as black meteorite iron standing on the floor; the boards splinter in a slow ring around him (two passes, the second at 35 %)
   const g0 = ss((k - 0.6) / 0.6) * 0.62;
   chdGhosts(2, i => { if (i === 0) { kArmOnly(true); SPREAD.uRadius.value = 0; return; } kPose(t, [GH, K_ANV_YAW]); kArmOnly(false); setMat('meteor', null); SPREAD.uOrigin.value.copy(rig('K', story(t)).hip); SPREAD.uRadius.value = 3; SPREAD.uSeam.value = 0; faceMaterial(KC, 1, 'meteor'); }, [1, g0 * 0.8 + 0.0001]);
   kPose(t); kArmOnly(true); SPREAD.uRadius.value = 0; faceMaterial(KC, 0, null);
   forgeGrade(3);
+  if (g0 > 0.02) { const [hx, hy] = chdXY(ghc), [, hy2] = chdXY(ghc.clone().add(V3(0, 0, 0.17))), R = Math.abs(hy - hy2), r9 = rng(19);   /* the ghost's head as black meteorite iron: dark, silver crosshatch, metal eyes */
+    g.save(); g.globalAlpha = Math.min(1, g0 * 1.25); g.beginPath(); g.arc(hx, hy, R, 0, 7); g.clip(); const ig = g.createRadialGradient(hx - R * 0.3, hy - R * 0.4, R * 0.1, hx, hy, R); ig.addColorStop(0, '#5a606c'); ig.addColorStop(1, '#14161c'); g.fillStyle = ig; g.fillRect(hx - R, hy - R, 2 * R, 2 * R);
+    g.strokeStyle = 'rgba(220,228,245,.55)'; g.lineWidth = Math.max(1, R * 0.03); for (const a of [0.52, -0.52, 1.57]) for (let i = 0; i < 14; i++) { const ox = hx + (r9() - 0.5) * 2 * R, oy = hy + (r9() - 0.5) * 2 * R, L = R * (0.2 + r9() * 0.5); g.beginPath(); g.moveTo(ox - Math.cos(a) * L, oy - Math.sin(a) * L); g.lineTo(ox + Math.cos(a) * L, oy + Math.sin(a) * L); g.stroke(); }
+    for (const ex of [-0.32, 0.18]) { const eg = g.createRadialGradient(hx + ex * R, hy - 0.05 * R, 0, hx + ex * R, hy - 0.05 * R, R * 0.16); eg.addColorStop(0, '#ffffff'); eg.addColorStop(0.5, '#c8d4ea'); eg.addColorStop(1, 'rgba(120,130,150,0)'); g.fillStyle = eg; g.beginPath(); g.ellipse(hx + ex * R, hy - 0.05 * R, R * 0.13, R * 0.17, 0, 0, 7); g.fill(); }
+    g.restore(); }
   { const rf = 0; if (rf > 0) {   /* the reflection card is retired: the ghost now stands in the room */ const [fx, fy] = chdXY(hw), sc = 1; g.save(); g.globalAlpha = rf; g.translate(fx, fy); g.scale(ins ? 3.4 : 0.8, ins ? 3.4 : 0.8);   /* the reflection card: in the polished striking face, Kirito stands as black meteorite iron */
       g.beginPath(); g.ellipse(0, 0, 46 * sc, 40 * sc, 0, 0, Math.PI * 2); g.clip(); const bg = g.createLinearGradient(-46, -40, 46, 40); bg.addColorStop(0, 'rgba(70,80,96,.85)'); bg.addColorStop(1, 'rgba(18,20,28,.9)'); g.fillStyle = bg; g.fillRect(-50, -45, 100, 90);
       g.fillStyle = '#0c0d12'; g.beginPath(); g.arc(0, -14, 15, 0, Math.PI * 2); g.fill(); g.beginPath(); g.moveTo(-8, 0); g.lineTo(8, 0); g.lineTo(7, 20); g.lineTo(-7, 20); g.closePath(); g.fill();   /* Kirito's shape: the big round head, a small body, arms out */
@@ -308,12 +313,16 @@ shot('s009', 2.16, (t, k) => {
   if (k > 2.0 && k < 2.3) { const [x, y] = chdXY(tb.clone().add(V3(0.05, 0, 0.02))); const r = rng(8); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 24; i++) { const a = r() * 6.28, d = (k - 2.0) * (300 + r() * 400); g.fillStyle = '#ffe0a0'; g.fillRect(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.6, 4, 3); } g.restore(); }
 });
 // s011: Lilia steps out of the shadow into the moonlight, the notebook under her arm: "He liked you. He just said it in metal."; on "metal" she points round: kid apron, low stool, wrapped tongs
+const KY11 = 0.4, LY11 = 1.1;   /* both turned a little toward the lens: 3/4 to each other, faces in view */
 shot('s011', 0, (t, k) => {
-  useSet('forge', 'moon'); hideAll(); kPose(t); FORGE_LIVE.doorG.rotation.z = 1.4;
-  { const w = ss((k - 0.1) / 0.75), p = L_BENCH.clone().lerp(V3(2.6, 3.4, 0), w); LI.home = [p, lerp(L_YAW, Math.atan2(3.75 - 3.4, 1.45 - 2.6), w)]; lilia(t); }   /* she walks out of the bench shadow to Kirito's side, into the moon */
+  useSet('forge', 'moon'); hideAll(); FORGE_LIVE.doorG.rotation.z = 1.4;
+  kPose(t, [K_ANV, lerp(K_ANV_YAW, Math.atan2(3.4 - 3.75, 2.6 - 1.45) + KY11, ss((k - 0.35) / 0.5))]);   /* head and shoulders turn together to her as she comes out */
+  { const w = ss((k - 0.1) / 0.75), p = L_BENCH.clone().lerp(V3(2.6, 3.4, 0), w); LI.home = [p, lerp(L_YAW, Math.atan2(3.75 - 3.4, 1.45 - 2.6) + LY11, w)]; lilia(t); }   /* she walks out of the bench shadow to Kirito's side, into the moon */
   const J = rig('K', story(t)), L = CK.rigC(LI, t), mid = J.hc.clone().lerp(L.hc, 0.5);
-  { const w = ss((k - 1.3) / 0.7); const dK = L.hc.clone().sub(J.hc).setZ(0).normalize(), sK = V3(-dK.y, dK.x, 0), ots = J.hc.clone().addScaledVector(dK, -1.0).addScaledVector(sK, -0.7).add(V3(0, 0, 0.12)), lt = L.hc.clone().add(V3(0, 0, -0.12)); look(ots.lerp(V3(0.6, 1.0, 1.7), w), lt.lerp(V3(2.3, 4.0, 1.0), w), 30 - 10 * w); }   /* over Kirito's shoulder onto Lilia's face (lip-sync in view), then wide on "metal" */   /* on "metal" pull wide: the stool and the kid apron come into frame */
-  forgeOut(t, 11, { moon: L.hip.clone().setZ(0) });
+  if (k > 2.05 && k < 2.6) look(V3(1.45, 4.25, 0.75), LOWSTOOL.position.clone().add(V3(0, 0, 0.25)), 30); else look(V3(1.6, 0.95, 1.45), V3(2.05, 3.9, 0.95), 24);   /* on "metal": a half-second insert on the cut-down kid stool she points at */   /* one two-shot across the anvil: she walks out of the bench shadow toward us and turns to him; the stool and the tongs on the bench behind her stay in frame for her point on "metal" */
+  const ins11 = k > 2.05 && k < 2.6; if (ins11) { CHALKSPOT.position.copy(LOWSTOOL.position).add(V3(0.4, -1.4, 2.6)); CHALKSPOT.target.position.copy(LOWSTOOL.position); }   /* a moon pool on the stool */
+  forgeOut(t, 11, { moon: L.hip.clone().setZ(0), chalk: ins11 ? 85 : 0 }); if (ins11) { CHALKSPOT.target.position.copy(LOWSTOOL.position); }
+  CHALKSPOT.position.set(CHALK_C.x - 0.6, CHALK_C.y - 3.0, 2.6);
   LI.home = [L_BENCH, L_YAW];
 });
 // s012: memory of the first week: Kirito hammers badly, back to camera; Bram, arms crossed, watches; his mouth twitches once; only Lilia sees it | close on Lilia: she opens her mouth, closes the notebook; the window pulses red
