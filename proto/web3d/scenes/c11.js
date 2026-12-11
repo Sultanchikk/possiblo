@@ -92,7 +92,12 @@ const MUD = new THREE.Group(); scene.add(MUD); { const mm = toon('#5a3e28', '#24
   const d = new THREE.Mesh(new THREE.CircleGeometry(1, 28), mm); d.scale.set(1.5, 1.0, 1); MUD.add(d); const r = rng(808);
   for (let i = 0; i < 9; i++) { const a = r() * 6.283, q = 0.8 + 0.6 * r(), st = M(geo(...ellipGeo(0.12 + 0.08 * r(), 0.09 + 0.05 * r(), 0.06, 10, 6)), sm, 0.004); st.position.set(Math.cos(a) * q * 1.4, Math.sin(a) * q, 0.03); MUD.add(st); } }
 MUD.visible = false;
-FRAME.pre = (t, sh) => { MUD.visible = false; GT = t; kMaterial(t); marksAfter = true; ROD.visible = false; LAVAPOOL.visible = false; PORCH.visible = curSet === 'town'; CRACKR.visible = false; setVis(BRAM, false); BIN.visible = false; if (BIN_SET) for (const o of BIN_SET) o.visible = true;
+// tungsten rusting in hot air (lead: cheap orange-brown blotches, no flake FX): flat patches that spread over the steel shoulder cap and the knuckles
+const RUST = Array.from({ length: 22 }, (_, i) => { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 9), toon(['#a8622a', '#c98a3a', '#7a4422'][i % 3], '#3a1e0c', { rimAmt: 0 })); m.visible = false; m.renderOrder = 4; scene.add(m); return m; });
+function rustAt(c, n0, k, rad, seed) { const r = rng(seed), up = Math.abs(n0.z) > 0.9 ? V3(1, 0, 0) : V3(0, 0, 1), a1 = n0.clone().cross(up).normalize(), a2 = n0.clone().cross(a1).normalize();
+  RUST.forEach((m, i) => { const ang = r() * 6.283, d = rad * Math.sqrt(r()), sz = (0.006 + 0.012 * r()) * clamp(k * 1.6 - i / RUST.length, 0, 1); m.visible = sz > 0.001;
+    if (!m.visible) return; m.position.copy(c).addScaledVector(a1, Math.cos(ang) * d).addScaledVector(a2, Math.sin(ang) * d).addScaledVector(n0, 0.003 + 0.0005 * i); m.quaternion.setFromUnitVectors(V3(0, 0, 1), n0); m.scale.set(sz * (1 + 0.6 * r()), sz, 1); }); }
+FRAME.pre = (t, sh) => { for (const m of RUST) m.visible = false; MUD.visible = false; GT = t; kMaterial(t); marksAfter = true; ROD.visible = false; LAVAPOOL.visible = false; PORCH.visible = curSet === 'town'; CRACKR.visible = false; setVis(BRAM, false); BIN.visible = false; if (BIN_SET) for (const o of BIN_SET) o.visible = true;
   for (const c of BCROWD) { setVis(c, false); if (c.phone) c.phone.visible = false; } HAMMER_IN_HAND = t > 36.1 && t < 40.15; setSleevesUp(KC, t >= 55.0); /* sleeves rolled up from the crack on: the forearm crack sits on bare skin */ };
 let BCROWD_ON = false, RES = {};
 FRAME.crowd = t => { for (const c of BCROWD) { setVis(c, BCROWD_ON); if (BCROWD_ON) { CK.pose(c, t); if (c.phone) { c.phone.visible = true; const f = c.hands.R.frame; c.phone.position.copy(f.Wr).addScaledVector(f.d, 0.08); c.phone.quaternion.setFromRotationMatrix(CK.rigC(c, t).Mc); } } } };
@@ -259,10 +264,12 @@ SHOT.s008 = (t, tl) => { kUse('s008'); const J = kJ(t), sh = J.shL.clone().add(a
   EMIT.push({ at: () => sh.clone(), t0: 14.34, t1: 18.6, n: 44, life: 1.3, rise: 0.3, spread: 0.14, size: 0.022 + 0.02 * u, grow: 0.3, op: 0.9, col: '#f0e0a0', drift: V3(1.2, -0.4, 0.1), seed: 91 });
   if (u > 0) EMIT.push({ at: () => J.elL.clone(), t0: 16.4, t1: 18.6, n: 14, life: 1.2, rise: 0.6, spread: 0.25, size: 0.1, grow: 3, op: 0.25, col: '#a0a0a8', seed: 93 });
   const tg = sh.clone().lerp(J.hip.clone().add(V3(0, 0, 0.3)), u * 0.5), out = ap(J.Mc, -1, 0.75, 0.45).normalize();
+  rustAt(sh.clone().addScaledVector(out, 0.045), out, clamp((t - 14.34) / 3.6, 0, 1), 0.05, 501);
   const pin = EASE.io(clamp(tl / 2.2, 0, 1)); return { cam: [tg.clone().addScaledVector(out, 0.95 - 0.22 * pin + 1.2 * u).add(V3(0, 0, 0.1 + 0.05 * pin)), tg, 34] }; };
 SHOT.s009 = (t, tl) => { kUse('s009'); const J = kJ(t), k = KC.o.f1aL.position.clone(), gR = KC.o.glR.position.clone();
   EMIT.push({ at: () => k.clone(), t0: 18.8, t1: 19.0, n: 3, life: 1.4, rise: 0.2, spread: 0.02, size: 0.025, grow: 0.2, op: 1, col: '#f0e0a0', drift: V3(0.4, -0.2, 0.15), seed: 95 });
   steamUp(gR, 18.6, 21.18, { n: 14, size: 0.07, spread: 0.04, rise: 0.5, col: '#7a7a80', op: 0.45 });
+  { const cn = k.clone().lerp(gR, 0.5).add(V3(0.35, -0.5, 0.2)).sub(k).normalize(); rustAt(k.clone().addScaledVector(cn, 0.012), cn, 0.6 + 0.4 * clamp((t - 18.6) / 2.4, 0, 1), 0.035, 502); }
   const dr = EASE.io(clamp(tl / 2.58, 0, 1)); return { cam: [k.clone().lerp(gR, 0.5).add(V3(0.35 - 0.2 * dr, -0.5 + 0.08 * dr, 0.2 + 0.06 * dr)), k.clone().lerp(gR, 0.5), 32] }; };
 // ---- s010: one step sinks him ankle-deep; 1,300 kg; tilt up 30 m of giant
 SHOT.s010 = (t, tl) => { kUse('s010'); const s0 = SINKF(t); const kg = KGROUND; KGROUND = (x, y) => kg(x, y) + s0; HOME.K[0].z += s0; useGiant('town');
