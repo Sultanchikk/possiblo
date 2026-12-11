@@ -249,6 +249,8 @@ shot('s009', 0, (t, k) => {
     if (s2 > 0) { g.strokeStyle = 'rgba(240,236,226,.95)'; g.lineWidth = 12; g.beginPath(); for (let i = 0; i < 5; i++) { const xx = x - 240 + 480 * Math.min(1, s2 * 1.6) * (i / 4); g.lineTo(xx, y - 50 + (i % 2 ? -30 : 30)); } g.stroke(); }
     if (k > 1.75) { const s3 = clamp((k - 1.75) / 0.35, 0, 1); g.save(); g.beginPath(); g.rect(x - 280, y + 20, 560 * s3, 170); g.clip(); g.fillStyle = '#f4ece0'; g.fillText('WEAK', x, y + 140); g.restore(); } g.restore(); }
 });
+const TROD1 = M(geo(...capsuleGeo(0.3, 0.007, 0.007, 8, 2)), toon('#4a4a52', '#141418', { rim: '#ffb080', rimAmt: 0.9 }), 0.002), TROD2 = M(geo(...capsuleGeo(0.3, 0.007, 0.007, 8, 2)), toon('#4a4a52', '#141418', { rim: '#ffb080', rimAmt: 0.9 }), 0.002);
+const BRH = CK.makeHand([], toon('#3a2c3e', '#120a14', { rim: '#ffd0a0', rimAmt: 1 }), null, 0.005), BRARM = M(geo(...capsuleGeo(0.3, 0.032, 0.028, 12, 3)), toon('#3a2c3e', '#120a14', { rim: '#ffd0a0', rimAmt: 1 }), 0.005);   // Bram's burned left hand on the tongs (memory insert)
 shot('s009', 2.16, (t, k) => {
   useSet('forge', 'fire'); hideAll(); FORGE_LIVE.doorG.rotation.z = 0.02;
   // the horn tip (anvil +x end); bar A is bent round it by one blow at 0.6; bar B (quenched) snaps at 2.7
@@ -260,8 +262,12 @@ shot('s009', 2.16, (t, k) => {
   const snp = clamp((k - 2.7) / 0.5, 0, 1), on = k > 1.9; BB1.visible = BB2.visible = on; const tb = horn.clone().add(V3(-0.25, -0.12, 0.075));
   BB1.position.copy(tb); BB1.rotation.set(0, 0, Math.PI + 0.1 * snp); BB2.position.copy(tb).add(V3(0.004 + 0.25 * snp, -0.3 * snp, 0.12 * Math.sin(Math.PI * snp) - 0.07 * snp * snp)); BB2.rotation.set(2.5 * snp, 0.4 * snp, 0.1);
   // Bram's tongs hold the inner end of bar A; one hammer blow comes down on the outer half at 0.6 and lifts away
-  TONGS.visible = false; { BA1.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(BA1), c = bb.getCenter(V3()), far = c.clone().multiplyScalar(2).sub(tip); far.z = tip.z; const dir = far.clone().sub(tip).normalize(), y = dir.clone().negate().add(V3(0, 0, 0.18)).normalize();
-    TONGS.scale.setScalar(1); TONGS.quaternion.setFromUnitVectors(V3(0, 1, 0), y); TONGS.position.copy(far).addScaledVector(y, -0.47); }
+  TONGS.visible = false; { BA1.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(BA1); let far = tip.clone(), dm = 0;
+    for (const x of [bb.min.x, bb.max.x]) for (const y of [bb.min.y, bb.max.y]) { const q = V3(x, y, tip.z); const dd = q.distanceTo(tip); if (dd > dm) { dm = dd; far = q; } }
+    const dir = far.clone().sub(tip).setZ(0).normalize(), hand = far.clone().addScaledVector(dir, 0.3).add(V3(0, 0, 0.06)), side = V3(-dir.y, dir.x, 0);
+    for (const [m, sd] of [[TROD1, 1], [TROD2, -1]]) { m.visible = true; segPlace(m, hand.clone().addScaledVector(side, 0.012 * sd), far.clone().addScaledVector(dir, -0.03).addScaledVector(side, 0.008 * sd).add(V3(0, 0, 0.012))); }
+    CK.poseHand(BRH, hand, dir.clone().negate().add(V3(0, 0, -0.2)).normalize(), V3(0, 0, -1), 1, { LHc: CURL.grip, LHr: 0 }, 'L', 1.0); CK.handVisible(BRH, true);
+    BRARM.visible = true; segPlace(BRARM, hand.clone().addScaledVector(dir, 0.34).add(V3(0, 0, 0.1)), hand.clone().addScaledVector(dir, 0.04)); }
   { const hz = k < 0.3 ? 0.5 : k < 0.6 ? lerp(0.5, 0.0, EASE.in((k - 0.3) / 0.3)) : k < 1.3 ? 0.18 * Math.sin(Math.PI * clamp((k - 0.6) / 0.7, 0, 1)) + 0.5 * clamp((k - 0.95) / 0.35, 0, 1) : 0.8;
     const hit = tip.clone().add(V3(0.1 + 0.08 * bend, 0, 0.03 - 0.06 * bend + hz)); HAM.visible = k < 1.5; HAM.scale.setScalar(1.25);
     HAM.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0, 0, -1), V3(0.92, -0.39, 0).normalize(), V3(0, 0, -1).cross(V3(0.92, -0.39, 0).normalize())));
@@ -359,9 +365,9 @@ function crust(t) { }
 shot('s018', 0, (t, k) => {
   useSet('town', 'lava'); hideAll(); visG(GIANT, true);
   const P0c = TOWN_VOLC.peak, rise = EASE.out(clamp(k / 2.1, 0, 1));
-  GIANT.home = [V3(P0c.x - 4, P0c.y + 2, P0c.z - 12 - 24 + 18 * rise), -0.4]; GIANT.keys = [[0, P0({ hz: 0.72, lean: 0.25, hp: 0.25, LH: [0.3, 0.4, 0.9], RH: [0.3, -0.4, 0.9], LHc: CURL.fist, RHc: CURL.fist })]]; GIANT.face = [[[0, 'closed, level, dash']], [], []];
-  GIANT._c.clear(); CK.poseGiant(GIANT, t); GIANT.light.position.copy(P0c).add(V3(0, 0, 6)); GIANT.light2.position.copy(P0c).add(V3(10, -10, 4));
-  const R0 = TOWN_LIVE.rim; look(R0.clone().add(V3(1.5, -1.0, 0.4)), P0c.clone().add(V3(-5, 2, -2 + 6 * rise)), 20);
+  GIANT.home = [V3(P0c.x - 4, P0c.y + 2, P0c.z - 12 - 24 + 11 * rise), -0.4]; GIANT.keys = [[0, P0({ hz: 0.72, lean: 0.25, hp: 0.25, LH: [0.3, 0.4, 0.9], RH: [0.3, -0.4, 0.9], LHc: CURL.fist, RHc: CURL.fist })]]; GIANT.face = [[[0, 'closed, level, dash']], [], []];
+  GIANT._c.clear(); CK.poseGiant(GIANT, t); GIANT.faceM.visible = false;   // silhouette only: head and shoulders out of the magma, no face yet GIANT.light.position.copy(P0c).add(V3(0, 0, 6)); GIANT.light2.position.copy(P0c).add(V3(10, -10, 4));
+  const R0 = TOWN_LIVE.rim; look(R0.clone().add(V3(1.5, -1.0, 0.4)), P0c.clone().add(V3(-5, 2, -4 + 4 * rise)), 20);
   townOut(t, 18);
   const r = rng(7); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 40; i++) { const ph = (k * 0.8 + r()) % 1; const x = W * (0.35 + r() * 0.3), y = H * (0.35 + r() * 0.2) + ph * ph * H * 0.5; g.fillStyle = `rgba(255,${120 + r() * 80},40,${1 - ph})`; g.beginPath(); g.arc(x, y, 3 + r() * 5, 0, 7); g.fill(); } g.restore();
 });
@@ -433,7 +439,7 @@ SH.sort((a, b) => a[0] - b[0]);
 function renderFrame(t) {
   cache.clear(); for (const c of [BR, LI, VEYP, GIANT, ...FOLK]) c._c.clear();
   const [i, k] = chdShot(SH, t); const [, , fn] = SH[i];
-  CK.handVisible(VPALM, false); VARM.visible = false; MAGPOOL.visible = false; BIKE.visible = GLOWPRINT.visible = OOZE.visible = false; FORGE.fireK = 1;
+  CK.handVisible(VPALM, false); VARM.visible = false; MAGPOOL.visible = false; TROD1.visible = TROD2.visible = BRARM.visible = false; CK.handVisible(BRH, false); BIKE.visible = GLOWPRINT.visible = OOZE.visible = false; FORGE.fireK = 1;
   for (const j of JARS) { j.visible = true; } FORGE_LIVE.chalkM.map = CH_TEX.full; GHOSTMARK.visible = true; BARS.visible = false; for (const s of SHARDS) s.visible = false;
   fn(t, k);
 }

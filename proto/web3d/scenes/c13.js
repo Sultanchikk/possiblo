@@ -83,8 +83,9 @@ const KF = V3(-0.18, 3.62, 0), KQ = V3(-0.82, 3.72, 0), KN = V3(0.42, 5.3, 0), K
 const VP = V3(-2.92, 4.02, 0), LB = V3(2.92, 4.42, 0), BTN = V3(3.42, 3.72, 0.92), BOOK = V3(3.38, 4.42, 0.915);
 // ================================================================ props
 const PR = {};
-PR.tongs = CK.tongsProp(); PR.ham = CK.hammerProp({ len: 0.34 });
-PR.blade = (() => { const g2 = new THREE.Group(); scene.add(g2); const st = CK.toonT('#c4ccd6', '#3a4048', { map: CK.TX.steel, ts: 10, rim: '#ffffff', rimAmt: 1, spec: 0.7, specCol: '#ffffff', mid: '#848c98' });
+PR.tongs = CK.tongsProp(); { const bar = PR.tongs.children.find(m => m.geometry && m.geometry.parameters && m.geometry.parameters.height === 0.26); if (bar) bar.material = toon('#5e626c', '#15171c', { rim: '#ffffff', rimAmt: 0.9, spec: 0.6, specCol: '#ffffff', mid: '#3a3e46' }); }   // a steel bar (the brown stock read as a wooden stick)
+PR.ham = CK.hammerProp({ len: 0.34 });
+PR.blade = (() => { const g2 = new THREE.Group(); scene.add(g2); const st = toon('#c4ccd6', '#3a4048', { rim: '#ffffff', rimAmt: 1, spec: 0.7, specCol: '#ffffff', mid: '#848c98' });   // clean forged steel (the steel texture's rust dots read as dirt)
   const bg = new THREE.BoxGeometry(0.36, 0.045, 0.008, 8, 1, 1); { const p = bg.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i); p.setY(i, p.getY(i) * (1 - 0.75 * clamp((x - 0.05) / 0.13, 0, 1))); } bg.computeVertexNormals(); }
   const b = M(bg, st, 0.003); g2.add(b); b.position.x = 0.18; const tang = M(new THREE.BoxGeometry(0.1, 0.016, 0.01), CK.toonT('#4a4440', '#141210', { map: CK.TX.steel, ts: 10, rim: '#ffc080' }), 0.002); g2.add(tang); tang.position.x = -0.05;
   const hot = new THREE.Mesh(new THREE.BoxGeometry(0.37, 0.047, 0.01), new THREE.MeshBasicMaterial({ color: hex('#ff6a1a'), transparent: true, opacity: 0 })); hot.position.x = 0.18; g2.add(hot); g2.userData.hot = hot; return g2; })();
@@ -124,6 +125,7 @@ const GLOVE = new THREE.Group(); scene.add(GLOVE); { const gm = toon('#d8d2cc', 
   const cf = M(geo(...capsuleGeo(0.035, 0.06, 0.066)), gm, 0.008); GLOVE.add(cf); cf.position.set(-0.05, 0, 0); cf.quaternion.setFromUnitVectors(ZUP, V3(-1, 0, 0.05).normalize()); cf.scale.set(1, 0.55, 1);
   const loop = M(geo(...tubeGeo(Array.from({ length: 13 }, (_, i) => V3(-0.08 - 0.03 * Math.sin(i / 12 * Math.PI), 0.0, 0.03 * Math.cos(i / 12 * Math.PI) - 0.0)), 0.003, 5)), toon('#6a5a4a', '#2a2018'), 0.001); GLOVE.add(loop); }
 GLOVE.position.copy(FORGE_NAIL).add(V3(-0.05, -0.05, -0.12)); GLOVE.rotation.set(Math.PI / 2, 0, -Math.PI / 2 + 0.15);
+{ GLOVE.updateMatrixWorld(true); const c = GLOVE.localToWorld(V3(-0.1, 0, 0.0)); const n = M(new THREE.CylinderGeometry(0.006, 0.006, 0.12, 6).rotateX(Math.PI / 2), toon('#3a3a40', '#0a0a0c', { rim: '#ffffff' }), 0.002); n.rotation.set(0, 0, 0); n.quaternion.setFromUnitVectors(V3(0, 0, 1), V3(0, 1, 0)); n.position.set(c.x, FORGE_Y1 - 0.06, c.z + 0.01); SETS.forge.push(n); }   // the nail through the glove's cuff loop
 const SOFT = plane(0.5, 0.22, new THREE.MeshBasicMaterial({ map: texCanvas(512, 224, (c, w, h) => { c.clearRect(0, 0, w, h); c.font = 'bold 120px "Comic Sans MS", "Chalkboard", cursive'; c.textAlign = 'center'; c.fillStyle = 'rgba(240,236,226,.9)'; c.fillText('SOFT.', w / 2, 160);
   c.globalCompositeOperation = 'destination-out'; const r = rng(3); for (let i = 0; i < 1400; i++) { c.fillStyle = `rgba(0,0,0,${r() * 0.6})`; c.fillRect(r() * w, r() * h, 1 + r() * 3, 1 + r() * 2); } }), transparent: true, depthWrite: false }), V3(FORGE_NAIL.x + 0.02, FORGE_Y1 - 0.013, 1.72), V3(0, -1, 0));
 SETS.forge.push(SOFT, GLOVE, PR.button, PR.stool);
@@ -201,7 +203,7 @@ const LS = P0({ hz: 0.53, lean: 0.25, hp: 0.45, LF: [0.38, 0.12], RF: [0.4, -0.1
 const wr = (t, a, b) => { const u = tr(t, a, b); return [0.44 + 0.0 * u, -0.14 + 0.18 * u + 0.008 * Math.sin(t * 40), 0.955 + 0.006 * Math.abs(Math.sin(t * 22))]; };
 LIL.keys = t => {
   if (t < 26) { const look = env(t, 20.45, 21.75, 0.25); let RH = t < 18.9 ? wr(t, 17.6, 18.85) : t < 19.6 ? [0.44 + 0.0, -0.14 + 0.18 * tr(t, 19.0, 19.45), 0.952] : [0.4, -0.06, 0.96];
-    return PK(LS, { RH, hp: 0.45 - 0.55 * look, hyw: 1.0 * look, twist: 0.2 * look, lean: 0.25 - 0.12 * look }); }
+    const wr2 = env(t, 17.4, 19.55, 0.3); return PK(LS, { RH, hp: 0.45 - 0.55 * look, hyw: 1.0 * look, twist: 0.2 * look, lean: 0.25 - 0.12 * look }); }
   if (t < 41) { const up = ss((t - 38.6) / 0.35); return PK(LS, { hz: lerp(0.53, 0.82, up), lean: lerp(0.25, 0.05, up), hp: lerp(0.3, -0.05, up), yaw: -1.5 * up, LF: [lerp(0.38, 0.04, up), 0.12], RF: [lerp(0.4, -0.04, up), -0.12], LFz: 0.06 * Math.sin(Math.PI * up), RFz: 0.06 * Math.sin(Math.PI * up), ...(up > 0.001 && up < 0.999 ? { _stepL: [[0, 0], [1, 0], 0], _stepR: [[0, 0], [1, 0], 0] } : {}),   /* QA: a step, not a slide */   /* the feet step off the rung (no slide) */
     LH: [lerp(0.42, 0.34, up), lerp(0.14, 0.15, up), lerp(0.95, 1.32, up)], RH: [lerp(0.44, 0.34, up), lerp(-0.08, -0.15, up), lerp(0.96, 1.32, up)], RHc: up > 0.5 ? CURL.hold : CURL.pinch, LHc: up > 0.5 ? CURL.hold : CURL.relax }); }
   const lau = Math.max(0, Math.sin((t - 44.1) * 18)) * env(t, 44.0, 45.0, 0.1); return PK(LS, { hp: 0.1 - 0.15 * lau, hyw: -0.8, twist: -0.3, lean: 0.12 - 0.05 * lau, RH: [0.3, -0.2, 0.85], RHc: CURL.relax, LH: [0.1, 0.32, 1.12], LHc: CURL.relax }); };
@@ -209,7 +211,7 @@ LIL.face = [[[0, 'normal, level, smile'], [17.6, 'normal, level, dash', 0.2], [1
   [19.8, 22.6, 39.5, 42.2], [[17.5, 0.2, -0.8], [20.5, -0.5, 0.2], [38.7, 0, 0], [43.9, -0.5, -0.2]]];
 // Bram in memory (s023): level and close, looking down at a blade, unimpressed
 const BR = CK.person('bram', { id: 'M', home: [V3(-0.35, 4.3, 0), 0], keys: [[0, P0({ lean: 0.18, hp: 0.32, hz: 0.77, LH: [0.4, 0.15, 0.95], RH: [0.42, -0.12, 0.92], LHc: CURL.relax, RHc: CURL.relax })]],
-  face: [[[0, 'normal, frown, dash'], [33.6, 'normal, level, dash', 0.4]], [33.3, 34.4], [[32.8, 0.1, -0.7], [33.9, 0.3, -0.6]]] });
+  face: [[[0, 'normal, level, dash'], [33.6, 'normal, sad, dash', 0.4]], [33.3, 34.4], [[32.8, 0.1, -0.7], [33.9, 0.3, -0.6]]] });
 // ================================================================ Kirito's keys (core rig; homes change between shots on the cuts)
 const KP = kw => P(Object.assign({ idle: 1, hz: 0.8, lean: 0.06, twist: 0, hp: 0.08, LF: [0.05, 0.13], RF: [-0.04, -0.13], LH: [0.04, 0.25, 0.76], RH: [0.05, -0.25, 0.75], cL: 0.4, cR: 0.4,
   poleL: [-0.3, 0.6, -1], poleR: [-0.3, -0.6, -1] }, kw));
@@ -244,15 +246,15 @@ K_FACE = [[[0, 'calm'], [9.2, 'calm'], [12.9, 'soft', 0.4], [21.6, 'irrit', 0.3]
   [41.0, 'calm', 0.2], [42.25, 'joy', 0.15], [45, 'joy']], [10.2, 14.0, 22.4, 27.3, 29.5, 33.6, 37.0, 39.4, 41.6], [[9.1, 0.4, -0.6], [12.9, 0.3, 0], [21.7, 0.4, -0.6], [26.3, 0.2, -0.3], [36.85, 0.6, 0], [37.9, 0, 0], [40.5, 0.4, -0.7], [43.5, 0, 0]]];
 // ================================================================ live bits: sparks at the blows, steam at the quench, ash puff at the bellows, the falling-star ghost
 const SPK = [];
-function sparks(t) { for (const m of SPK) m.visible = false; const hit = BLOWS.filter(b => t >= b).pop(); if (hit == null || t - hit > 0.6) return; const r = rng(Math.round(hit * 100)), k = t - hit, at = FORGE_ANVIL.clone().add(V3(0.0, 0, 0.9));
+function sparks(t) { for (const m of SPK) m.visible = false; const hit = BLOWS.filter(b => t >= b).pop(); if (hit == null || t - hit > 0.32) return; const r = rng(Math.round(hit * 100)), k = t - hit, at = FORGE_ANVIL.clone().add(V3(0.0, 0, 0.9));
   for (let n = 0; n < 46; n++) { let m = SPK[n]; if (!m) { m = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 1, 4), flatM('#ffd070', 2.2)); scene.add(m); SPK.push(m); }
-    const a = r() * 6.28, sp = 1.5 + r() * 3.2, vz = 1 + r() * 2.6, v = V3(Math.cos(a) * sp, Math.sin(a) * sp, vz), pp = at.clone().addScaledVector(v, k).add(V3(0, 0, -4.9 * k * k)), vel = v.clone().add(V3(0, 0, -9.8 * k));
-    m.position.copy(pp); m.quaternion.setFromUnitVectors(V3(0, 1, 0), vel.clone().normalize()); m.scale.set(1, clamp(vel.length() * 0.02, 0.01, 0.08) * (1 - k * 1.5), 1); m.visible = k < 0.55 * (0.4 + r() * 0.6); } }
+    const a = r() * 6.28, sp = 0.8 + r() * 1.6, vz = 0.6 + r() * 1.6,   /* short, tight fan from the contact point */ v = V3(Math.cos(a) * sp, Math.sin(a) * sp, vz), pp = at.clone().addScaledVector(v, k).add(V3(0, 0, -4.9 * k * k)), vel = v.clone().add(V3(0, 0, -9.8 * k));
+    m.position.copy(pp); m.quaternion.setFromUnitVectors(V3(0, 1, 0), vel.clone().normalize()); m.scale.set(1, clamp(vel.length() * 0.02, 0.01, 0.08) * (1 - k * 1.5), 1); m.visible = k < 0.3 * (0.4 + r() * 0.6); } }
 const PUFF = texCanvas(128, 128, (c, w, h) => { const gg = c.createRadialGradient(64, 64, 0, 64, 64, 64); gg.addColorStop(0, 'rgba(255,255,255,.85)'); gg.addColorStop(0.5, 'rgba(255,255,255,.3)'); gg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gg; c.fillRect(0, 0, w, h); });
 const SPR = Array.from({ length: 30 }, () => { const s2 = new THREE.Sprite(new THREE.SpriteMaterial({ map: PUFF, transparent: true, depthWrite: false })); s2.visible = false; scene.add(s2); return s2; });
 function puffs(t) { SPR.forEach(s2 => s2.visible = false); const r = rng(9);
   if (t > 25.6 && t < 28) SPR.slice(0, 18).forEach((s2, i) => { const k = t - 25.62 - i * 0.07; if (k < 0) return; const life = k % 1.4; s2.visible = true; s2.material.color.set('#f4eee8');
-    s2.position.copy(FORGE_BARREL).add(V3((r() - 0.5) * 0.2 + life * 0.05, (r() - 0.5) * 0.2, 0.68 + life * 0.6)); s2.scale.setScalar(0.08 + life * 0.3); s2.material.opacity = 0.5 * (1 - life / 1.4); });
+    s2.position.copy(FORGE_BARREL).add(V3((r() - 0.5) * 0.2 + life * 0.05, (r() - 0.5) * 0.2, 0.68 + life * 0.6)); s2.scale.setScalar(0.12 + life * 0.45); s2.material.opacity = 0.85 * (1 - life / 1.4); });   /* a real hiss of steam */
   if (t > 14.25 && t < 15.6) SPR.slice(18).forEach((s2, i) => { const k = t - 14.28 - i * 0.03; if (k < 0) return; s2.visible = true; s2.material.color.set('#6a6460');
     const h0 = FORGE_HEARTH.clone().add(V3(0.35, 0.55, 1.0)), to = CK.rigC(VH, 14.4).hc; s2.position.copy(h0.clone().lerp(to, clamp(k * 3, 0, 1))).add(V3((r() - 0.5) * 0.3 * k, (r() - 0.5) * 0.3 * k, k * 0.2)); s2.scale.setScalar(0.12 + k * 0.4); s2.material.opacity = 0.55 * (1 - k / 1.3); }); }
 // ================================================================ shots (c13.yml; merged notes split into their sub-shots)
@@ -269,10 +271,10 @@ const SHOTS = [
   { id: 's009', a: 13.77, b: 15.87, set: 'forge', v: 'day', who: ['VH', 'CF', 'K'], cam: u => [VP.clone().add(V3(-0.95, 1.75, 1.55)), VP.clone().add(V3(0.0, -0.35, 1.12)), 34] },
   { id: 's010', a: 15.87, b: 16.7, set: 'forge', v: 'day', who: ['VH', 'CF'], dof: 1, cam: u => { const e = CF_TOY(curT); return [e.clone().add(V3(0.45, 0.62, 0.22)), e.clone().add(V3(-0.1, 0.0, 0.1)), 38]; } },
   { id: 's011', a: 16.7, b: 17.52, set: 'forge', v: 'day', who: ['VH', 'CF'], dof: 1, cam: u => { const p = PR.horse.position.clone(); return [p.clone().add(V3(0.32, 0.48, 0.26)), p, 40]; } },
-  { id: 's012', a: 17.52, b: 18.92, set: 'forge', v: 'day', who: ['LIL'], dof: 1, cam: u => [BOOK.clone().add(V3(0.2, -0.02, 0.5)), BOOK.clone().add(V3(0, 0.02, 0)), 40] },
+  { id: 's012', a: 17.52, b: 18.92, set: 'forge', v: 'day', who: ['LIL'], dof: 1, cam: u => [BOOK.clone().add(V3(0.2, 0.0, 0.46)), BOOK.clone().add(V3(0.035, 0.0, 0)), 34] },
   { id: 's013', a: 18.92, b: 20.4, set: 'forge', v: 'day', who: ['LIL'], cam: u => [LB.clone().add(V3(-0.25, -1.55, 1.2)), LB.clone().add(V3(0.3, 0.05, 0.92)), 28] },
   { id: 's014', a: 20.4, b: 21.8, set: 'forge', v: 'day', who: ['LIL'], dof: 1, cam: u => { const h = CK.rigC(LIL, 21.1).hc; return [h.clone().add(V3(-0.45, 0.95, 0.04)), h.clone().add(V3(0, 0, -0.02)), 36]; } },
-  { id: 's015', a: 21.8, b: 23.25, set: 'forge', v: 'day', who: ['K', 'VH', 'LILH'], cam: u => [LB.clone().add(V3(-0.15, 0, 1.22)), V3(-1.6, 4.1, 1.0), 24] },
+  { id: 's015', a: 21.8, b: 23.25, set: 'forge', v: 'day', who: ['K', 'VH', 'LILH'], cam: u => [LB.clone().add(V3(-0.15, -0.75, 1.22)), V3(-1.6, 4.1, 1.0), 24] },
   { id: 's016', a: 23.25, b: 25.35, set: 'forge', v: 'day', who: ['K', 'VH'], shake: 1, cam: u => [KF.clone().add(V3(1.45, 1.35, 1.25)), FORGE_ANVIL.clone().add(V3(-0.15, 0, 1.0)), 28] },
   { id: 's017', a: 25.35, b: 26.1, set: 'forge', v: 'day', who: ['K'], dof: 1, cam: u => [FORGE_BARREL.clone().add(V3(-0.25, -0.8, 1.05)), FORGE_BARREL.clone().add(V3(0, 0, 0.7)), 40] },
   { id: 's018', a: 26.1, b: 26.85, set: 'forge', v: 'day', who: ['K'], dof: 1, cam: u => { const p = PR.tongs.userData.tip(); return [p.clone().add(V3(0.42, -0.42, 0.12)), p, 40 + 8 * EASE.io(u)]; } },
@@ -297,11 +299,11 @@ const FGC = () => [...Object.values(KC.o).filter(o => o && o.isObject3D), ...Obj
 function props(t, S) {
   const ph = kPhase(t), inF = S.who.includes('K');
   // tongs + bar: in the left hand 21.6 .. 28.2; the bar glows until the quench, then cools
-  const tg = inF && t > 21.6 && t < 28.25; PR.tongs.visible = tg; if (tg) inHand(PR.tongs, 'L', -0.02); PR.tongs.userData.heat(t < 25.8 ? 0.95 : clamp(1 - (t - 25.8) / 0.8, 0, 1) * 0.6);
+  const tg = inF && t > 21.6 && t < 28.25; PR.tongs.visible = tg; if (tg) inHand(PR.tongs, 'L', -0.02); PR.tongs.userData.heat(t < 25.8 ? 0.95 : clamp(1 - (t - 25.8) / 0.3, 0, 1) * 0.6);   // the water kills the glow at once
   const hm = inF && ph === 'F' && t > 21.6 && t < 24.85; PR.ham.visible = hm; if (hm) inHand(PR.ham, 'R');
   // the blade: on the anvil from 28.25 (filed, then the hand rests by it), in his hand at the nail, then hanging beside the glove
   PR.blade.userData.hot.material.opacity = 0;
-  if (t >= 28.25 && t < 34.8) { PR.blade.visible = true; PR.blade.position.copy(FORGE_ANVIL).add(V3(-0.12, -0.02, 0.9)); PR.blade.rotation.set(0, 0, 0.25); }
+  if (t >= 28.25 && t < 34.8) { PR.blade.visible = true; PR.blade.position.copy(FORGE_ANVIL).add(V3(-0.12, -0.02, 0.848));   /* resting on the anvil face (z 0.84) */ PR.blade.rotation.set(0, 0, 0.25); }
   else if (t >= 34.8 && t < 35.75) { PR.blade.visible = inF; inHand(PR.blade, 'R'); }
   else if (t >= 35.75) { PR.blade.visible = true; PR.blade.position.copy(BLADE_ON_NAIL); PR.blade.rotation.set(Math.PI / 2, -Math.PI / 2 + 0.05, 0); }
   else PR.blade.visible = false;
@@ -327,8 +329,12 @@ function renderFrame(t) {
   for (const [k, list] of Object.entries(ALLC)) for (const c of list) { c._c.clear(); const on = S.who.includes(k) || (k === 'LIL' && S.who.includes('LILH')); setVis(c, on); if (on) CK.pose(c, t); }
   if (S.who.includes('LILH')) setVis(LIL, false);
   if (S.who.includes('VH')) { BTOP.position.z = 0.16 - 0.07 * pump(t); BBAG.scale.z = 1 - 0.45 * pump(t); CK.pose(VH, t); }
-  if (S.who.includes('LIL') && t > 17.5 && t < 19.5) { const w = t < 18.9 ? tr(t, 17.62, 18.3) : tr(t, 19.0, 19.45), off = t < 18.9 ? ss((t - 18.32) / 0.22) : 0, pt = BOOK.clone().add(V3(0.045 + 0.1 * off, -0.07 + 0.12 * w + 0.1 * off, 0.05 + 0.05 * off)); CK.fit(LIL, 'R', t, pt, CK.palmAt(LIL, 'R'), 1); }
-  props(t, S); sparks(S.set === 'forge' ? t : -9); puffs(t);
+  if (S.who.includes('LIL') && t > 17.5 && t < 19.5) { const w = t < 18.9 ? tr(t, 17.62, 18.3) : tr(t, 19.0, 19.45), off = t < 18.9 ? ss((t - 18.32) / 0.22) : 0, pt = BOOK.clone().add(V3(0.045 - 0.32 * off, -0.07 + 0.12 * w - 0.08 * off, 0.05 + 0.14 * off));   /* after the line the hand lifts back off the page so it reads */ CK.fit(LIL, 'R', t, pt, CK.palmAt(LIL, 'R'), 1); }
+  props(t, S);
+  // the bar in the tongs lies ON the anvil face while he hammers (it hung in the air over the barrel): shift the left wrist by the tip error, re-pose
+  if (PR.tongs.visible && t >= 23.0 && t < 24.85 && S.who.includes('K')) { const at = FORGE_ANVIL.clone().add(V3(-0.02, 0, 0.86)), d = V3(), w = env(t, 23.0, 24.85, 0.15);
+    for (let it = 0; it < 3; it++) { d.add(at.clone().sub(PR.tongs.userData.tip())); const dd = d.clone(); KX.ht.L = (tt, J) => [J.wrL.clone().add(dd), w]; cache.clear(); kPose(t); props(t, S); } KX.ht.L = null; }
+  sparks(S.set === 'forge' ? t : -9); puffs(t);
   const cm = S.cam(u); let pos = cm[0].clone(); if (S.shake) pos.add(V3(Math.sin(t * 7.3) * 0.02, Math.sin(t * 5.1 + 1) * 0.02, Math.sin(t * 6.2 + 2) * 0.015));
   look(pos, cm[1], cm[2], cm[3] || 0); cam.updateMatrixWorld();
   if (S.set === 'forge') { FORGE_LIVE.front.visible = cam.position.y > FORGE_Y0 || !!FORGE_VAR.ext; forgeLive(t); FORGE_LIVE.hammer.visible = false; } else if (S.set === 'town') { townLive(t); TW.roofer._c.clear(); } else riverLive(t);

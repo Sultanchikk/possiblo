@@ -59,6 +59,24 @@ Every session adds what it learned here, so the next session starts smarter. New
 - A material flood with a fixed origin stays "outside" when the character later moves far (he fell 2.6 m into the cellar and turned back into diamond) → once a flood is complete set `uRadius` to 99 → `c05.js applyMat`.
 - Character scale as a function of time (Vey growing) also scales the keyed hip/feet offsets → walk with home = start, then switch home to the arrival point and key hx = 0 before the growth → `c06.js vey.home`.
 - Hand targets in core/kit keys are relative to the ground under the hip, not to the home point (feet are relative to home) → never add the walk distance to LH/RH.
+- Kit hand z is also relative to the hip drop: world z = (RH.z + hz − 0.8) × scale. Crouch keys with the old z sent the hands into the floor (QA overreach) → when you lower hz, raise RH.z by the same amount (c06 Vey crouching after the sinking rim).
+- A held contact point on a prop that moves (the fountain rim sinks with the basin scale) must move too → contact = the prop's live point (`rimAt(t)`), never a constant.
+- A hold target that reads a global time (`curT`) is wrong inside CK.qa (QA runs at load) → hold/target functions take `t` from their argument (c13 CF_TOY).
+- Turning to someone with head yaw/twist only, while leaning, moved the shoulder away from them (overreach 1.4x) → turn the whole body (`yaw` key) and release the old hold as you turn.
+- Function keys (no walkKeys) give no `_step` marker, so any planted-foot motion reads as FOOT_SLIDE → move a foot only while it is lifted and pass `_stepL/_stepR` while it is in the air.
+- White eyes and brows vanish on a white material head (diamond): the face read as an eyeless mouth in 3 rounds → on light materials draw eyes/brows in dark ink (faceMats[0] dark, faceMats[1] stays black).
+- A replay that re-plays an earlier time also re-plays that time's face (joy instead of shock at the hit) → check K_FACE at the replayed time, not the shot time.
+- An open coat over bare stone hips read as a crotch in every hand insert (critic: lewd) → close the coat / dark trousers; never frame an insert at pelvis height on a figure without trousers.
+- Set objects added before the root-group change kept their `parent === scene` filters → after sets got roots, filter by set membership (`FORGE_LIVE.cellar.includes(m)`), never by parent (the smashed jars came back).
+- Grab-by-scene-children set switching (c13) missed the sets' own sky/fog and let rubble from another view float in the sky → switch sets with xShow(); hide set dressing that only works from its designed angle (rubble past the bridge end).
+- 2D overlay props (square pigeons) ignore depth and sat on shoulders or flew through heads → give 2D props an exclusion zone / screen-overlap test against the cast (SQUARE_PIG_AVOID / SQUARE_PIG_OCCLUDERS).
+- `// comment` pasted into the middle of a one-line statement commented out the rest of the line; the page never became READY and the still render hung 5 min → inside code lines use `/* */`, and run the syntax check (built page) before a render.
+- Cameras guessed from memory failed 3–4 times in a row on the same shot → probe positions first (console.log of rig points in a temp copy), then place the camera from the subject's facing (ap(J.Y, …)).
+- Critics sampled at 0.67 s miss fast beats (the 2-frame hammer hit) and then report them missing → for fast beats check the exact frames yourself before acting on "the beat is missing".
+- After the clothes-keep-colour rule, every material test aimed at a sleeve or the chest (scratch, file, hammer crack) showed cloth, not the material → contact tests and damage marks go on skin: bare hands, face, neck (c05 scratch/file on the back of the hand, crack on the face).
+- Critics repeatedly reported Kirito's yellow hoodie star (engine `o.emblem`) as a stray FX → tell critics in the brief that the chest star is part of his look.
+- A bigger-but-crouching giant never reads as growing → keep a reference (Kirito, a stall) in the same frame and grow past it; scale relative keys again when the end scale changes (rim z / scale).
+- The same issues came back across rounds when a fix was framing-only: two-shots with merging heads, hands hidden behind props, faces turned away → for every story beat check: both faces visible, the contact point in frame, nothing between the lens and the hands.
 ## Chunks c07-c09 (ch-d, 2026-12-11)
 - A giant (Vey, 3 m) in a 3.6 m room blocks every camera placed "in front of the action" → put the camera behind the small character (Bram) and shoot past him at the giant; check each still for a foreground body filling the frame → `scenes/c08.js` s002b/s002d.
 - A dent/normal built from `armDir × up` breaks when the arm hangs straight down (zero cross product) → build normals from the body frame (`ap(J.Mc, 1, 0, 0)`) projected off the bone → c08 `DENT`.
@@ -113,3 +131,16 @@ Every session adds what it learned here, so the next session starts smarter. New
 - **Stone face on a hill read as a bust;** the human face turning back to skin too early made a second black "Kirito head" in top-downs (c12) → hood of rocks behind/around the head, collar up to the jaw; spread the skin to the lips first, the rest only at the payoff.
 - **Motion QA false/missed slides:** a lifted foot that comes down without a step key is flagged as FOOT_SLIDE (giant at c11 4.23); function-key gaits have no `_step` → mark swing phases (`_stepL/_stepR`) in function gaits and keep a landing foot in its step until it lands.
 - **Sticker source:** FX adds "Source:" itself → pass the source text without the prefix.
+
+### ch-d (c07–c09): mistake → rule (repeated across critic rounds marked ×N)
+- Camera placed by world coordinates ended inside a wall, prop, house or leg (×5) → derive the camera from the rigs (perpendicular to the line between the two figures, or beside the contact point), then check the near volume is empty.
+- The key prop of the beat was out of frame: hammer on the nail, forge window, anvil (×4) → before framing, list what the line or beat needs to *see* and aim the camera so all of it is in frame.
+- A contact read as something else: handshake, fist bump, hug (×4) → frame contact side-on to the limb, with the hitting or holding hand clearly on the *other* body part. Never let the two hands meet in the middle of the frame.
+- Insert cameras aimed at a computed point that the hand never reached (×2) → aim at the hand's real world position (`rigC(ch).wrR`), and lock the side at the contact moment so the camera does not flip inside the shot.
+- Close white gloves bloomed to flat white (×3) → use a light-grey glove material, plus a multiply pass on close inserts.
+- Decals and faces made from ellipses and dots read as faces or smiles (dent, Bram's chin stubble, giant mouth) (×3) → no curved highlight under a row of dots. Stubble is a dot field, not a line. Cracks are level, not V-shaped.
+- Props longer than the reach went through bodies (tongs, hammer resting where Bram steps) (×3) → set `gripDir` so the tool comes from the side, and rest props away from where characters step.
+- Continuity broke between shots: gloves vanish or reappear, the anvil comes back, sides flip (×3) → keep a per-chunk prop and side ledger (who holds what, what is gone, screen side) and check it on the strip.
+- Scale did not read (4 m Vey the size of a door, 30 m giant behind a house) (×2) → put a known-size object (door, house storey, the other character) in the same frame, and keep the camera low and close.
+- Story beats were missing although the shot "worked" (×many) → read the shot-table note clause by clause against the still. Each clause needs a visible picture.
+- Critics mapped frames to the wrong shots → always give the critic the real shot times from `shots.js`, not the yml `t0`.
