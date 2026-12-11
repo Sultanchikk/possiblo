@@ -25,9 +25,9 @@ function withLips(track, who, open = 'o') {
 }
 // Kirito's core face: talking keys from the envelope
 EMO.softO = Object.assign({}, EMO.calm, { lid: 0.3, mouth: 'o', by: 0.108 }); EMO.soft = Object.assign({}, EMO.calm, { lid: 0.3, mouth: 'smirk', by: 0.108 });
-EMO.sadK = Object.assign({}, EMO.calm, { lid: 0.4, tilt: -0.5, by: 0.11, bin: 0.018, bout: -0.01, mouth: 'line' });
-EMO.closedK = Object.assign({}, EMO.calm, { lid: 1, tilt: 0.4, by: 0.094, bin: -0.02, bout: 0.01, mouth: 'line' });
-EMO.gritK = Object.assign({}, EMO.grit, { mouth: 'line' });
+EMO.sadK = Object.assign({}, EMO.calm, { lid: 0.4, tilt: -0.5, by: 0.11, bin: 0.018, bout: -0.01, mouth: 'down' });
+EMO.closedK = Object.assign({}, EMO.calm, { lid: 1, tilt: 0.4, by: 0.094, bin: -0.02, bout: 0.01, mouth: 'flat' });
+EMO.gritK = Object.assign({}, EMO.grit, { mouth: 'flat' });
 // ================================================================ places (metres, Z up; river set: river along x, bridge along y at x = 0, deck z = RIVER_DECK)
 const KA = V3(-2.75, 8.3, RIVER_DECK), LA = V3(-2.3, 7.55, RIVER_DECK);                              // on the bridge, by the west parapet, over the water
 const GPOS = V3(-17.6, 3.2, -10.9), GYAW = 0.14;                                           // the cooled giant: sunk in the river west of the bridge, slumped toward it
@@ -75,7 +75,7 @@ const ROCKS = GI.lumps.filter(L => L.m.visible).map(L => L.m); for (const m of R
 const RC = new THREE.Raycaster(); const topAt = (x, y) => { RC.set(V3(x, y, 60), V3(0, 0, -1)); const h = RC.intersectObjects(ROCKS, false)[0]; return h ? h.point.z : 0; };
 const SUM = V3(GJ.neck.x - 1.0 * Math.cos(GYAW) + 0.0, GJ.neck.y - 3.5, 0); SUM.z = topAt(SUM.x, SUM.y);
 const VNECK = SUM.clone().add(V3(0, 0, 0.95));
-const VB_S = 1.15, VB0 = P0({ lean: 0.16, hp: -0.02, idle: 0, LH: [0.0, 0.2, 0.45], RH: [0.0, -0.2, 0.45], LHc: CURL.relax, RHc: CURL.relax });
+const VB_S = 1.15, VB0 = P0({ lean: 0.16, hp: -0.02, idle: 0, LH: [0.05, 0.22, 0.78], RH: [0.05, -0.22, 0.78], LHc: CURL.relax, RHc: CURL.relax });
 const vbHome = () => { const hipZ = VNECK.z - 0.5 * VB_S; return V3(VNECK.x - VF.x * 0.08, VNECK.y - VF.y * 0.08, hipZ - 0.79 * VB_S); };
 const rough = (x, y, z) => { const k = 1 + 0.045 * Math.sin(x * 41 + 1.3) * Math.sin(y * 37) + 0.035 * Math.sin(z * 53 + x * 13) + 0.02 * Math.sin(y * 91 + z * 77); return [x * k, y * k, z * (z > 0 ? 0.97 : 1.03) * k]; };
 const VB = CK.person('vey_human', { id: 'B', s: VB_S, home: [vbHome(), VYAW], keys: [[0, VB0]], face: [[[0, 'normal, sad, dash']], [], []], spec: { headSq: rough } });
@@ -197,8 +197,8 @@ const LKEYS_A = [[0, L0], [15.82, PK(L0, { hp: 0.05, hyw: 0.2 })],
   [17.7, PK(L0, { LH: [0.06, 0.22, 0.76], LHc: CURL.relax, hp: 0.1, hyw: 0.15 }), 'io']];
 // summit: she stands a step behind him, her bare left in his bare left; the gloved right counts 1, 2, 3
 const LC0 = P0({ lean: 0.14, hp: 0.12, LHc: CURL.hold, LH: [0.42, 0.15, 1.02], poleL: [-0.3, 1, -0.5], LF: [0.08, 0.11], RF: [-0.12, -0.11] });
-const LKEYS_C = [[24.08, PK(LC0, { hx: -0.9, hz: 0.45, lean: 0.75, hp: -0.3, LFz: -0.6, RFz: -0.42, LF: [-0.8, 0.11], RF: [-0.55, -0.11], RH: [0.4, -0.2, 0.75], RHc: CURL.grip })],
-  [24.7, PK(LC0, { hx: -0.6, hz: 0.55, lean: 0.6, hp: -0.25, LFz: -0.6, RFz: -0.25, LF: [-0.8, 0.11], RF: [-0.3, -0.11], RH: [0.4, -0.2, 0.9], RHc: CURL.grip }), 'io'],
+const LKEYS_C = [[24.08, PK(LC0, { hx: -0.9, hz: 0.42, lean: 0.75, hp: -0.3, LFz: -0.42, RFz: -0.3, LF: [-0.8, 0.11], RF: [-0.55, -0.11], RH: [0.4, -0.2, 0.75], RHc: CURL.grip })],
+  [24.7, PK(LC0, { hx: -0.6, hz: 0.5, lean: 0.6, hp: -0.25, LFz: -0.38, RFz: -0.2, LF: [-0.8, 0.11], RF: [-0.3, -0.11], RH: [0.4, -0.2, 0.9], RHc: CURL.grip }), 'io'],
   [25.25, PK(LC0, { hx: -0.25, hz: 0.7, lean: 0.35, hp: -0.1, LFz: 0, RFz: -0.25, LF: [0.0, 0.11], RF: [-0.3, -0.11], RH: [0.25, -0.2, 0.85], RHc: CURL.grip }), 'io'],
   [25.6, PK(LC0, {}), 'io']].concat(CK.countKeys(LC0, 'R', [34.62, 48.98, 50.2], { down: 51.6 }).filter(k => k[0] > 25.6).map(k => [k[0], k[1].RHr === 1.5 ? PK(k[1], { RH: [0.2, -0.36, 1.52], RHr: 1.5, poleR: [-0.2, -1, -0.7] }) : k[1], k[2]]));
 // ---- Vey, human again (s031-s033): thin, shaking, the long dark coat over bare skin, the concrete patch on his collarbone
@@ -217,7 +217,7 @@ for (let i = 0; i < 11; i++) { const y = 9.6 + i * 0.85 + (i % 3) * 0.25, x = -2
 // ================================================================ rock: ledges for the summit, the empty hollow, slabs and seats in the shallows
 const BAS = CK.toonT('#2a2c34', '#060608', { map: CK.TX.crust, ts: 2.2, rim: '#7a88b8', rimAmt: 0.6, mid: '#15161c', spec: 0.25, specCol: '#9aaad0' });
 function slab(at, a, b, c, seed, rot = 0) { const m = M(CK.lumpGeo(a, b, c, seed, 0.22, 16, 10), BAS, 0.012); m.position.copy(at).add(V3(0, 0, -c * 0.92)); m.rotation.z = rot; return m; }
-const LEDGE = [slab(KC_AT, 0.7, 0.55, 0.6, 11, YAW_C), slab(LC_AT, 0.65, 0.55, 0.55 + Math.max(0, LC_AT.z - topAt(LC_AT.x, LC_AT.y)), 12, YAW_C),
+const LEDGE = [slab(KC_AT, 0.7, 0.55, 0.6, 11, YAW_C), slab(LC_AT.clone().addScaledVector(VL, 0.45).add(V3(0, 0, -0.3)), 1.2, 0.75, 0.6 + Math.max(0, LC_AT.z - topAt(LC_AT.x, LC_AT.y)), 12, YAW_C), slab(LC_AT, 0.65, 0.55, 0.55 + Math.max(0, LC_AT.z - topAt(LC_AT.x, LC_AT.y)), 14, YAW_C),
   slab(KC_AT.clone().addScaledVector(VF, -0.15).addScaledVector(VL, -0.5).add(V3(0, 0, -0.1)), 0.5, 0.45, 0.5, 13)];
 // a collar of basalt round Vey's chest: he is still half inside the hill
 const COLLAR = []; { const c0 = VNECK.clone().add(V3(0, 0, -0.32 * VB_S)); for (let i = 0; i < 7; i++) { const a = VYAW + i / 7 * 6.283 + 0.3, rr = 0.34 + (i % 2) * 0.06;
@@ -489,5 +489,11 @@ window.CUES = [[T_LGRAB, 'hum_drop'], [T_REV, 'chime_skin'], [HAM_T0, 'hammer_re
   console.log('neck', f(GJ.neck), 'shL', f(GJ.shL), 'shR', f(GJ.shR), 'wrR', f(GJ.wrR), 'wrL', f(GJ.wrL), 'hip', f(GJ.hip));
   const row = []; for (let dx = -6; dx <= 6; dx += 2) { const line = []; for (let dy = -6; dy <= 6; dy += 2) { rc.set(V3(GJ.neck.x + dx, GJ.neck.y + dy, 60), V3(0, 0, -1)); const h = rc.intersectObjects(ms, false)[0]; line.push(h ? h.point.z.toFixed(1) : '--'); } row.push(line.join(' ')); }
   console.log('tops around neck (rows dx -6..6, cols dy -6..6):\n' + row.join('\n')); }
+// motion QA on every cast character (lead: c12 had none)
+{ const pre = t => setPhase(t);
+  CK.qa([[LIL, 0, 21.0], [LIL, 24.08, 57.3], [LIL, 57.34, DUR]], 0, 0, pre);
+  CK.qa(FOLK.map(c => [c, 0, 21.0]));
+  CK.qa([[VB, 0, 57.3], [VH, 57.34, DUR]], 0, 0, pre);
+  CK.qa(MEMC.map(c => [c, 12.77, 14.39]).concat(MEMC.map(c => [c, 22.08, 24.08]))); }
 renderFrame(0);
 window.renderFrame = renderFrame; window.DUR = DUR; window.READY = true;
