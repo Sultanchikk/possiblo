@@ -1,0 +1,11 @@
+# ElevenLabs voices for this film. Narrator and Kirito are carried over from the previous film (the user's choice there).
+# Lilia, Bram and Vey: TO BE CAST (auditions), voice_id below is a placeholder.
+defaults:
+  model_id: eleven_v4                   # the newest model in the account (2026-12-09); re-check GET /v1/models before voicing
+  voice_settings: {stability: 0.5}
+speakers:
+  narrator: {voice_id: 9y21fr6xHTsnvrCz9bGK}         # Brock - Calm & Relaxed (user's choice 2026-12-11)
+  kirito: {voice_id: bIHbv24MWmeRgasZH58o}           # Will: low, quiet, young
+  lilia: {voice_id: cgSgspJ2msm6clMCkdW9}                              # Jessica - Playful, Bright, Warm. girl: age 3 in chunk 2, 14-17 after; warm, quick
+  bram: {voice_id: S9V0fuqWOqX0i8Kb8ctu}             # Alden - Tired Old Man. old blacksmith, 74: dry, gravelly, few words
+  vey: {voice_id: UgBBYS2sOqTuMpoF3BR0}              # Mark - Natural Conversations. 19, hollow, quiet, hungry
