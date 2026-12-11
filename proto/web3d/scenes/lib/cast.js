@@ -567,12 +567,12 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
       attach(ch, 'chest', M(G(tubeGeo(Array.from({ length: 12 }, (_, i) => V3(0.125 + 0.015 * Math.sin(i / 11 * Math.PI), 0.07 * Math.cos(i / 11 * Math.PI), 0.42 - 0.22 * Math.sin(i / 11 * Math.PI))), 0.005, 5)), mt('chain', () => toon('#e8c860', '#8a6a20', { rim: '#ffffff' })), 0.001));
       attach(ch, 'chest', M(new THREE.BoxGeometry(0.008, 0.035, 0.05), MATS.chain, 0.002), [0.14, 0, 0.19]); attach(ch, 'chest', M(new THREE.BoxGeometry(0.008, 0.045, 0.012), MATS.chain, 0.002), [0.14, 0, 0.205]); } };
   CAST.plumber = { s: 1.0, D: { headR: 0.21, torso: 0.5, rA: 0.058, rL: 0.066, wk: 1.25 }, skin: SKIN,
-    top: () => mt('tee', () => toon('#f4f0ea', '#aaa298', { rimAmt: 0.4 })), pant: () => mt('overall', () => toonT('#3a6ab0', '#1a3466', { map: TX.denim, ts: 8, rim: '#ffe0c8', mid: '#2a4e88' })), shoe: () => mt('bootB', () => toonT('#4a2e1a', '#1a0e06', { map: TX.leather, ts: 8, rim: '#ffb070', spec: 0.3 })),
+    top: () => mt('tee', () => toon('#f4f0ea', '#aaa298', { rimAmt: 0.4 })), pant: () => mt('overall', () => toonT('#5f7a52', '#28361f', { map: TX.denim, ts: 8, rim: '#ffe0c8', mid: '#465c3c' })),   /* olive work overalls (red cap + blue overalls + moustache read as a famous game plumber) */ shoe: () => mt('bootB', () => toonT('#4a2e1a', '#1a0e06', { map: TX.leather, ts: 8, rim: '#ffb070', spec: 0.3 })),
     build(ch, k) { attach(ch, 'chest', k.E3(0.03, 0.14, 0.16, MATS.overall, k.ol), [0.12, 0, 0.2]);
       for (const sd of [-1, 1]) { attach(ch, 'neck', M(G(tubeGeo([V3(0.12, sd * 0.1, -0.33), V3(0.1, sd * 0.11, -0.06), V3(-0.04, sd * 0.1, -0.02), V3(-0.13, sd * 0.06, -0.3)], 0.016, 6)), MATS.overall, 0.003)); attach(ch, 'chest', k.E3(0.01, 0.014, 0.014, mt('brass', () => toon('#e8c060', '#8a6420', { rim: '#ffffff', rimAmt: 1 })), 0.002), [0.15, sd * 0.1, 0.35]); }
-      attach(ch, 'head', k.E3(0.225, 0.225, 0.13, mt('capP', () => toon('#c8283a', '#5a0a14', { rim: '#ffd8a8' })), k.ol, (x, y, z) => [x, y, Math.max(z, -0.01)]), [-0.01, 0, 0.07]);
-      attach(ch, 'head', k.E3(0.12, 0.15, 0.012, MATS.capP, 0.005), [0.2, 0, 0.08], Ry(0.15));
-      for (const sd of [-1, 1]) attach(ch, 'head', k.E3(0.012, 0.04, 0.018, mt('stache', () => toon('#2a1a14', '#0a0604', { rim: '#ffb890' })), 0.003), [0.202, sd * 0.032, -0.055], Rx(sd * 0.35));
+      attach(ch, 'head', k.E3(0.225, 0.225, 0.13, mt('capP', () => toon('#8a8f96', '#3a3e44', { rim: '#ffd8a8' })), k.ol, (x, y, z) => [x, y, Math.max(z, -0.01)]), [-0.01, 0, 0.07]);
+      /* grey knit beanie: no visor */
+      /* no moustache */
       // wrench in the back pocket
       attach(ch, 'pelvis', M(new THREE.BoxGeometry(0.012, 0.03, 0.2), mt('wrench', () => toonT('#c8ccd4', '#4a4e58', { map: TX.steel, ts: 8, rim: '#ffffff', spec: 0.5 })), 0.003), [-0.13, -0.07, 0.04], Ry(0.2)); } };
   CAST.doctor = { s: 1.0, D: { headR: 0.205, torso: 0.5, rA: 0.05, rL: 0.058, wk: 1.0 }, skin: SKIN, lashes: true,
