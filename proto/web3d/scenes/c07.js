@@ -188,8 +188,9 @@ function kMaterial(t) {
 function bramPose(t) {
   castFace(BR, B_FACE, B_TALK, t);
   const hammering = t < at('s005', 0.9);
-  BR.held.L = hammering ? TONGS : null; BR.grip.L = hammering;
-  if (!hammering) { TONGS.position.set(ANV.x - 0.38, ANV.y + 0.05, ANV_TOP + 0.02); TONGS.quaternion.setFromEuler(new THREE.Euler(Math.PI / 2, 0, -1.45)); TONGS.scale.setScalar(1); }
+  BR.held.L = hammering ? TONGS : null; BR.grip.L = hammering; const holdHam = hammering || t >= at('s018'); BR.held.R = holdHam ? HAM : null; BR.grip.R = holdHam;
+  if (!holdHam) { HAM.position.set(ANV.x + 0.05, ANV.y + 0.2, ANV_TOP + 0.03); HAM.quaternion.setFromEuler(new THREE.Euler(0, Math.PI / 2, 0.4)); HAM.scale.setScalar(1); }
+  if (!hammering) { TONGS.position.set(ANV.x + 0.3, ANV.y + 0.3, ANV_TOP + 0.02); TONGS.quaternion.setFromEuler(new THREE.Euler(Math.PI / 2, 0, -1.45)); TONGS.scale.setScalar(1); }
   BR.hoffV = { L: V3(), R: V3() }; BR._c.clear(); CK.pose(BR, t);
   if (hammering) { CK.fit(BR, 'L', t, BAR_ON, () => TONGS.userData.tip());
     const tb = BT.blows.reduce((a, b) => Math.abs(b - t) < Math.abs(a - t) ? b : a), w = ss(1 - Math.abs(t - tb) / 0.14);
@@ -297,15 +298,15 @@ shot(at('s006', 5.72), 's008', (t, k) => {
   chdDOF(W * 0.5, H * 0.55, W * 0.36, H * 0.45, 4);
 });
 // ---------------------------------------------------------------- s009: level close on Bram wiping his scarred hands on a rag, unimpressed
-const RAG = M(geo(...ellipGeo(0.11, 0.08, 0.03, 14, 8, (a, b2, cz) => [a, b2, cz + 0.015 * Math.sin(a * 40 + b2 * 20)])), toon('#8a7a62', '#2e2618', { rim: '#ffc890' }), 0.004);
+const RAG = M(geo(...ellipGeo(0.15, 0.1, 0.035, 14, 8, (a, b2, cz) => [a, b2, cz + 0.015 * Math.sin(a * 40 + b2 * 20)])), toon('#d0c0a0', '#5a4a38', { rim: '#fff0d0' }), 0.004);
 shot(at('s009'), 's009', (t, k) => {
   setK([K_BENCH, K_BENCH_YAW], KT.benchK); common(t, false, true); sparks(t, []);
-  const J = CK.rigC(BR, t); RAG.visible = true; RAG.position.copy(J.wrL.clone().lerp(J.wrR, 0.5).add(ap(J.Mc, 0.1, 0, 0.0))); RAG.rotation.set(0.4 + 0.2 * Math.sin(t * 6), 0.2, t);
+  const J = CK.rigC(BR, t); RAG.visible = true; RAG.position.copy(J.wrL.clone().lerp(J.wrR, 0.5).add(ap(J.Mc, 0.07, 0, 0.03))); RAG.rotation.set(0.4 + 0.2 * Math.sin(t * 6), 0.2, t);
   look(V3(0.75, 3.4, 1.2), J.hc.clone().add(V3(0, 0, -0.36)), 30);
   forgeFrame(t, 'night_rain', 9);
 });
 // s010: TOP-DOWN on the checkers board on the keg: an old hand hops one black piece over three cream ones (clack clack clack)
-const OLDH = CK.makeHand([], CK.SKIN(), null, 0.006, { nails: toon('#c8b8c8', '#6a5a6a', { rim: '#ffffff', rimAmt: 0.8 }) });
+const OLDH = CK.makeHand([], toon('#3a2c3e', '#120a14', { rim: '#ffd0a0', rimAmt: 1 }), null, 0.006, { nails: toon('#c8b8c8', '#6a5a6a', { rim: '#ffffff', rimAmt: 0.8 }) });
 shot(at('s009', 2.42), 's010', (t, k) => {
   setK([K_BENCH, K_BENCH_YAW], KT.benchK); common(t, false, false); sparks(t, []); RAG.visible = false;
   const hops = [[1, 2], [3, 4], [5, 6], [7, 4]], h0 = 0.35, hd = 0.38;   // over (2,3), (4,5), (6,5)
@@ -317,7 +318,7 @@ shot(at('s009', 2.42), 's010', (t, k) => {
   // the old hand: fingertips on the piece (index + thumb pinch), arm from frame top-left
   const tip = p.clone().add(V3(0, 0, 0.012)), d = V3(0.55, -0.6, -0.58).normalize();
   CK.poseHand(OLDH, tip.clone().addScaledVector(d, -0.13).add(V3(0, 0, 0.03)), d, V3(0, 0, -1), 1, { LHc: CURL.pinch, LHr: 0, LHf: 0.3 }, 'L', 1.1); CK.handVisible(OLDH, true);
-  look(TROPHY.keg.clone().add(V3(0.02, -0.06, 0.95)), TROPHY.keg.clone().add(V3(0.02, 0, 0)), 34, 0.15);
+  look(TROPHY.keg.clone().add(V3(0.32, -0.5, 0.62)), TROPHY.keg.clone().add(V3(0.0, 0.03, 0.0)), 34);
   forgeFrame(t, 'fire', 10);
   g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(255,190,110,.35)'; g.fillRect(0, 0, W, H); g.restore();   // memory: warm
 });
