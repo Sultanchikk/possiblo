@@ -118,6 +118,10 @@ Every session adds what it learned here, so the next session starts smarter. New
 
 - chdGhosts draws a ghost as a second full-scene pass averaged with the first, so swapping the character's materials for the ghost (iron, glass) bleeds into the whole composite and turns the real character translucent → a ghost with its own material needs a separate ghost-only pass with alpha composited over the frame (or a duplicate rig).
 
+- c09 s014: the glove was hung by the hand that already held the hammer → a hand that holds a prop is busy: give the new action to the free hand.
+- c09 s002: the hammer handle sat in front of the fingers (lateral offsets did not help) → push a gripped handle INTO the fist along the palm normal, then check the knuckles cover it.
+- c09 s005: ghost heads filled at alpha .7 read as outline-only rings → fill a 2D head disc nearly opaque and slightly larger than the ring.
+
 ## Chunks c07-c09 (ch-d, 2026-12-11)
 - A giant (Vey, 3 m) in a 3.6 m room blocks every camera placed "in front of the action" → put the camera behind the small character (Bram) and shoot past him at the giant; check each still for a foreground body filling the frame → `scenes/c08.js` s002b/s002d.
 - A dent/normal built from `armDir × up` breaks when the arm hangs straight down (zero cross product) → build normals from the body frame (`ap(J.Mc, 1, 0, 0)`) projected off the bone → c08 `DENT`.
