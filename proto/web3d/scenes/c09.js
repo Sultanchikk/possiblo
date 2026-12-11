@@ -310,9 +310,9 @@ shot('s014', 0, (t, k) => {
     poseGlove(GLV.L, nailP.clone().addScaledVector(d, 0.065), d, V3(0, -1, 0.1).normalize(), 0.2); }
   jars(t);
   const sh = k > 1.25 ? 0.012 * Math.sin(k * 55) * Math.min(1, (k - 1.25) * 3) : 0;
-  look(nailP.clone().add(V3(0.25 + sh, -0.95, -0.05 + sh)), nailP.clone().add(V3(0, 0, -0.15)), 34);
+  look(nailP.clone().add(V3(-0.6 + sh, -1.15, -0.12 + sh)), nailP.clone().add(V3(0.18, 0, -0.28)), 30);
   forgeOut(t, 13, { moon: V3(0.3, 5.5, 1.5) });
-  chdDOF(W * 0.5, H * 0.42, W * 0.22, H * 0.32, 6);
+  chdDOF(W * 0.52, H * 0.45, W * 0.34, H * 0.42, 5);
   if (k > 1.25) { const r = rng(Math.floor(k * 20)); g.save(); g.fillStyle = 'rgba(240,236,226,.7)'; for (let i = 0; i < 40; i++) g.fillRect(W * (0.55 + r() * 0.45), H * r(), 2, 3); g.restore();
     g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = `rgba(255,50,20,${0.15 + 0.12 * Math.sin(k * 9)})`; g.fillRect(0, 0, W, H); g.restore(); }
 });
