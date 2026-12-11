@@ -572,11 +572,13 @@ shot(36.38, 37.22, 'forge:fire', (k, d) => {
 });
 shot(37.22, 38.06, 'forge:fire', (k, d) => {
   const bar = FORGE_BARREL.clone(); const dunk = EASE.in(clamp(k / 0.12, 0, 1));
-  const J = K(k, [bar.clone().add(V3(0.5, -0.32, 0)), 2.55], [[0, add(KST, { LH: [0.55, 0.08, 1.15 - 0.4 * dunk], cL: 0.6, lean: 0.35, hp: 0.25 })], [0.3, add(KST, { LH: [0.55, 0.08, 0.75], cL: 0.6, lean: 0.35, hp: 0.25 }), 'snap'], [0.45, add(KST, { LH: [0.55, 0.08, 0.75], cL: 0.6, lean: 0.2, hp: -0.1, hz: 0.88, LF: [0.04, 0.12], RF: [-0.03, -0.12] }), 'out']],
-    [[[0, 'gritZ'], [0.14, 'pain', 0.04]], [], []], { bareL: true, bareR: true, mat: IRON_ARM(0.62), clipShoulder: true });
+  const J = K(k, [bar.clone().add(V3(0.5, -0.32, 0)), 2.55], [[0, add(KST, { LH: [0.55, 0.08, 1.15 - 0.6 * dunk], cL: 0.6, lean: 0.35 + 0.25 * dunk, hz: 0.8 - 0.06 * dunk, hp: 0.25 })], [0.3, add(KST, { LH: [0.5, 0.08, 0.55], cL: 0.6, lean: 0.6, hz: 0.74, hp: 0.25 }), 'snap'], [0.45, add(KST, { LH: [0.5, 0.08, 0.55], cL: 0.6, lean: 0.45, hz: 0.78, hp: -0.1, hz: 0.88, LF: [0.04, 0.12], RF: [-0.03, -0.12] }), 'out']],
+    [[[0, 'gritZ'], [0.14, 'pain', 0.04]], [], []], { bareL: true, bareR: true, mat: IRON_ARM(0.62), clipShoulder: true, sleevesUp: true });   /* sleeves pushed up: the crack shows on iron skin, not on cloth */
   const u = EASE.snap(clamp(k / 0.15, 0, 1)), c = bar.clone().add(V3(0.15, -0.1, 0.95)); look(bar.clone().add(V3(lerp(-0.75, -0.6, u), lerp(0.55, 0.45, u), lerp(1.75, 1.65, u))), bar.clone().add(V3(0.2, -0.15, 0.92)), 30);   /* down onto the barrel rim: the arm plunges, steam beside it */   // from across the barrel: his face over the steam
   steam(k, bar.clone().add(V3(0, 0, 0.85)), [0.4, 0.4], 22, { size: 0.45, rise: 1.4, op: 0.6, rate: 1.4 });
-  over(() => { const [x, y] = P2(J.elL.clone().lerp(J.wrL, 0.5)); if (k > 0.14) { g.save(); g.strokeStyle = '#fff4c0'; g.shadowColor = '#ffb040'; g.shadowBlur = 20; g.lineWidth = 5; g.beginPath(); const r = rng(5); let px = x - 60, py = y - 20; g.moveTo(px, py); for (let i = 0; i < 7; i++) { px += 18; py += (r() - 0.5) * 30; g.lineTo(px, py); } g.stroke(); g.restore(); }
+  over(() => { const [x, y] = P2(J.wrL.clone().lerp(J.elL, 0.15));   /* the crack is at the waterline on his iron wrist, the hand is under water */
+    if (k > 0.1) { const rr = 40 + (k - 0.1) * 500; g.save(); g.strokeStyle = `rgba(220,235,255,${clamp(1 - (k - 0.1) / 0.6, 0, 1)})`; g.lineWidth = 4; g.beginPath(); g.ellipse(x, y + 10, rr, rr * 0.35, 0, 0, 7); g.stroke(); g.restore(); }
+    if (k > 0.14) { g.save(); g.strokeStyle = '#fff4c0'; g.shadowColor = '#ffb040'; g.shadowBlur = 20; g.lineWidth = 5; g.beginPath(); const r = rng(5); let px = x - 60, py = y - 20; g.moveTo(px, py); for (let i = 0; i < 7; i++) { px += 18; py += (r() - 0.5) * 30; g.lineTo(px, py); } g.stroke(); g.restore(); }
     if (k > 0.14 && k < 0.14 + 1 / 30) { g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); } popText(k, { t0: 0.16, dur: 0.5, text: 'CRACK', at: [x + 200, y - 160], px: 96, col: '#ffffff' }); });
 });
 shot(38.06, 39.02, 'forge:fire', (k, d) => {
