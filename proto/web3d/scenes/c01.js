@@ -58,8 +58,9 @@ EMO.breath = { lid: 0.32, tilt: 0.25, lidB: 0.1, open: 1, pup: 0.85, lx: 0, ly: 
 // the lava giant: 30 m, walks down the road (-y); slow heavy steps (one every 1.5 s)
 const gBase = P0({ hz: 0.7, lean: 0.14, hp: 0.12, stepH: 0.2, LH: [0.1, 0.36, 0.66], RH: [0.1, -0.36, 0.66], LHc: CURL.fist, RHc: CURL.fist });
 const GKEYS = CK.walkKeys(0.3, 0, 24, { L: 0.6, T: 1.5, sw: 0.14, base: gBase, lift: 0.05 });
+const GSAD = { lid: 0.3, tilt: -0.7, lidB: 0.12, open: 1, pup: 1, lx: 0, ly: -0.1, by: 0.115, bin: 0.03, bout: -0.016, arch: 0.004, mouth: 'down', tears: 0 };   // lonely: inner brows up, lids heavy, mouth down
 const G1 = CK.lavaGiant({ home: [V3(0, 70, zr(70)), -Math.PI / 2], keys: GKEYS, cool: () => 0,
-  face: [[[0, 'normal, sad, dash'], [40, 'normal, sad, dash']], [5.75, 9.4, 37.9, 39.6, 41.2], [[0, 0, -0.35], [38.6, 0.1, -0.5]]] });
+  face: [[[0, GSAD], [40, GSAD]], [5.75, 9.4, 37.9, 39.6, 41.2], [[0, 0, -0.35], [38.6, 0.1, -0.5]]] });
 GRP.giant = G1.all.concat([G1.light, G1.light2]);
 // the giant is the brightest thing in every night shot: fog never greys him out (his crust, joints and ink), a 2D glow sits around him instead
 for (const m of G1.all) m.traverse(o => { if (o.material) { o.material.fog = false; o.material.needsUpdate = true; } });
