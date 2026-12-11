@@ -116,7 +116,7 @@ function kiritoTrack() {
   return { doorK, benchK, fistK };
 }
 let KT;
-const REACH_T = V3(0.18, 5.8, 1.64), SLAM_T = V3(ANV.x + 0.06, ANV.y + 0.06, ANV_TOP + 0.035);
+const REACH_T = V3(0.18, 5.8, 1.64), SLAM_T = V3(ANV.x + 0.06, ANV.y + 0.06, ANV_TOP - 0.012);
 bagSurface = (t, h) => t >= at('s020') ? BEDROOM.knob.position.clone().add(V3(0.02, 0.0, 0.0)) : t < T.reach ? SLAM_T : REACH_T;
 // ---------------------------------------------------------------- faces (words per line and per event; darts lead the body by ~0.15 s)
 CHD.kTalk = talksOf(['s002', 's004', 's014', 's017'], 'kirito');
@@ -186,7 +186,7 @@ function kMaterial(t) {
   if (t < T.fist + 0.05 || t >= T.letgo + 2) { SPREAD.uRadius.value = 0; SPREAD.uPPat.value = -1; setMat('iron', null); SPREAD.uRadius.value = 0; kArmOnly(true); return; }
   kArmOnly(true);
   const fist = J.wrL.clone().addScaledVector(J.wrL.clone().sub(J.elL).normalize(), 0.08);
-  const revertAt = T.revert + 0.95;   // the third tick of Bram's ring
+  const revertAt = T.revert + 0.6;   // the third tick of Bram's ring
   if (t < revertAt) { setMat('iron', null); SPREAD.uOrigin.value.copy(fist); const u = clamp((t - (T.fist + 0.08)) / 0.35, 0, 1); SPREAD.uRadius.value = t < T.fist + 0.08 ? 0 : 0.95 * EASE.out(u);   /* iron from the moment of impact, so the whole touch insert shows grey metal */ SPREAD.uSeam.value = u < 1 ? 1 : 0; return; }
   setMat('skin', 'iron'); const grip = J.elL.clone().lerp(J.wrL, 0.28); SPREAD.uOrigin.value.copy(grip);   /* skin flows back out from under Bram's grip on the forearm */
   const u = clamp((t - revertAt) / 0.8, 0, 1); SPREAD.uRadius.value = 0.85 * EASE.io(u); SPREAD.uSeam.value = u < 1 ? 1 : 0;
@@ -341,15 +341,15 @@ shot(at('s011'), 's011', (t, k) => {
   const kc = T.catch - at('s011'), frz = k >= kc && k < kc + 0.17; if (frz) t = T.catch + 0.01;   /* a 5-frame freeze on the grip */
   setK([K_ANV, K_ANV_YAW], KT.fistK); common(t, true, true); CK.handVisible(OLDH, false); for (const [m] of TROPHY.pieces) m.visible = true; sparks(t, [[T.fist, ANV.clone().add(V3(0.15, 0.1, ANV_TOP)), 40, 2.0]]);
   const J = rig('K', story(t)), fist = J.wrL.clone().addScaledVector(J.wrL.clone().sub(J.elL).normalize(), 0.08);
-  if (k < 0.78) {   // extreme close: fist on the anvil face, purple ring snaps 1-2-3, iron floods up the arm
+  if (k < 0.5) {   // extreme close: fist on the anvil face, purple ring snaps 1-2-3, iron floods up the arm
     look(fist.clone().add(V3(0.45, -0.75, 0.32)), fist.clone().add(V3(-0.08, 0.05, 0.0)), 28);
-    IRONKEY.intensity = 5; IRONKEY.position.copy(fist).add(V3(0.3, -0.45, 0.35));
+    IRONKEY.intensity = 2.4; IRONKEY.position.copy(fist).add(V3(0.15, -0.35, -0.05));
     forgeLive(t); FORGE_LIVE.lights.bar.visible = false; FORGE_LIVE.lights.lantern.intensity *= 0.5; chdOut(); forgeGrade(11);
     FX.touchCount(k, { t0: 0.12, at: fist, r: 120, pace: 'snap', tint: '#c8d0dc' });
   } else {
     const hh = chdHand(t, 1.4), w = J.wrL.clone(), B = CK.rigC(BR, t);
-    { const u = clamp((k - 0.78) / 1.3, 0, 1);   /* profile at chest height from the door end, tilted up: the hammer, the inch of gap under its handle, Bram's grip on the forearm */
-      look(V3(-1.5 + 0.1 * u, 4.7, 1.25).add(hh), V3(0.3, 5.62, 1.68), 24);
+    { const u = clamp((k - 0.5) / 1.6, 0, 1);   /* profile at chest height from the door end, tilted up: the hammer, the inch of gap under its handle, Bram's grip on the forearm */
+      look(V3(-1.35 + 0.1 * u, 5.5, 1.95).add(hh), V3(0.32, 5.62, 1.66), 21);   /* from the window end, above Bram's head: hammer, gap, Bram's arm clamping the forearm, Kirito's face in profile */
       if (frz) { g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = 'rgba(255,240,220,.08)'; g.fillRect(0, 0, W, H); g.restore(); } }
     forgeFrame(t, 'night_rain', 12);
   }
@@ -368,7 +368,7 @@ shot(at('s012'), 's012', (t, k) => {
   if (k < 1.9) {
     { const B = CK.rigC(BR, t), gp = J.elL.clone().lerp(J.wrL, 0.28), tip = J.wrL.clone().addScaledVector(J.wrL.clone().sub(J.elL).normalize(), 0.08), bd = B.hc.clone().sub(gp); bd.z = 0; bd.normalize();
       let pp = V3(-bd.y, bd.x, 0); if (gp.clone().addScaledVector(pp, 0.4).distanceTo(J.hc) < gp.clone().addScaledVector(pp, -0.4).distanceTo(J.hc)) pp.negate();   /* the side away from Kirito's head */
-      const tg = gp.clone().lerp(tip, 0.45); look(gp.clone().addScaledVector(bd, 0.22).addScaledVector(pp, 0.42).add(V3(0, 0, 0.32)).add(chdHand(t, 0.5)), tg, 30); }   /* Bram's hand on the forearm and the iron hand beyond it in one frame */
+      const tg = gp.clone().lerp(tip, 0.45); look(gp.clone().addScaledVector(bd, 0.22).addScaledVector(pp, 0.42).add(V3(0, 0, -0.1)).add(chdHand(t, 0.5)), tg, 30); }   /* from slightly below: Bram's fingers wrap the forearm in view */   /* Bram's hand on the forearm and the iron hand beyond it in one frame */
     forgeFrame(t, 'night_rain', 13);
     FX.touchCount(k + 0.15, { t0: 0.15, at: J.elL.clone().lerp(J.wrL, 0.28), r: 170, color: 'orange', pace: 'mid', tint: '#ffd7a8' });
   } else {   // profile two-shot across the anvil, still holding; a ghost of a little girl's hand flickers over the grip
