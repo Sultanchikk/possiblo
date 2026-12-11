@@ -147,9 +147,9 @@ const kWrist = t => { const J = rig('K', story(t)); const d = J.wrL.clone().sub(
 // ================================================================ per-frame helpers
 function setVey(t, on) { chdVis(VY, on); if (!on) return; castFace(VY, V_FACE, [], t); VY._c.clear();
   // dark iron floods from his right palm after the take
-  const iron = t >= T.take; if (iron) { const J0 = CK.rigC(VY, Math.max(T.take, Math.min(t, T.take + 0.6))); const palm = J0.wrR; const r = (t - T.take) / 0.5 * 4.5;
-    for (const m of VEY_CONC) m.material = m.position.distanceTo(palm) < r ? IRON : CK.MATS.conc; } else for (const m of VEY_CONC) m.material = CK.MATS.conc;
   CK.pose(VY, t);
+  const iron = t >= T.take; if (iron) { const palm = CK.rigC(VY, t).wrR.clone(), r = (t - T.take) / 0.32 * 4.5, wp = V3();   /* world distances (mesh positions are bone-local) */
+    for (const m of VEY_CONC) { m.getWorldPosition(wp); m.material = wp.distanceTo(palm) < r ? IRON : CK.MATS.conc; } } else for (const m of VEY_CONC) m.material = CK.MATS.conc;
   if (t >= T.slap - 0.02 && t < T.take + 0.55) { CK.fit(VY, 'R', t, ANV.clone().add(V3(0.0, 0, ANV_TOP + 0.03)), CK.palmAt(VY, 'R')); }
   // the dent and the missing slab
   const J = VY._c.get(t.toFixed(5)) || CK.rigC(VY, t); const el = J.elR, wr = J.wrR, d = wr.clone().sub(el);
