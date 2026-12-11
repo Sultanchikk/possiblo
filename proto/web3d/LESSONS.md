@@ -91,6 +91,9 @@ Every session adds what it learned here, so the next session starts smarter. New
 - **Hit the limb the camera can see:** the hammer, its target and the crack were all on the right forearm, which lay behind the left one against the belly, so four critic rounds read "hammer on the hoodie" whatever the camera did → before staging a contact, check which side of the body faces the lens (render the target in red once) and put the contact on the visible limb.
 - **A screen-space overlay draws over everyone:** the chalk ladder (2D) crossed Lilia → put such overlays only on a patch of wall nobody stands in front of, or make them 3D.
 - **A face against a door frame:** decals are depth-tested, so an eye "on the jamb" means the head really is in front of the jamb plane → stage the character on the opening's axis, don't fight it with the camera.
+- Pointing hand aimed at the camera reads as a fist → for a side-on point keep the forearm across the body and turn the finger with wrist deviation (`RHu` ±1.4); `RHa` only acts on gripped tools.
+- A screen-edge prop was missed by a probe on the wrong geometry type → probe by screen position (project to NDC) and list every mesh there, then hide by world position.
+
 ## Chunks c07-c09 (ch-d, 2026-12-11)
 - A giant (Vey, 3 m) in a 3.6 m room blocks every camera placed "in front of the action" → put the camera behind the small character (Bram) and shoot past him at the giant; check each still for a foreground body filling the frame → `scenes/c08.js` s002b/s002d.
 - A dent/normal built from `armDir × up` breaks when the arm hangs straight down (zero cross product) → build normals from the body frame (`ap(J.Mc, 1, 0, 0)`) projected off the bone → c08 `DENT`.
