@@ -38,7 +38,7 @@ const GHT = V3(1.41, 28.9 + 1.3 + 0.3 * GS, townZ(33.85) - 0.4);   // the giant'
 const RGZ = (x, y) => RIVER_LIVE.laneZ ? RIVER_LIVE.laneZ(x, y) : Math.max(riverGroundH(x, y), y > 18.9 && y < 23.8 ? 4.34 : -99);   // the embankment lane (bx-sets) behind the north wall
 const GHR = V3(-22.95, 24.9, 3.45);                // river: the giant walks east along the north bank toward the bridge; RF (river side) lands at (-18, 15.5)
 const RFOOT = V3(-18.0, 22.6, 3.6);
-const KB0 = V3(-12.6, 22.4, 0), KP = V3(-14.5, 21.1, 0);   // north bank, punch spot
+const KB0 = V3(-12.6, 22.4, 0), KP = V3(-13.6, 21.0, 0);   // north bank, punch spot
 for (const p of [KB0, KP]) p.z = RGZ(p.x, p.y);
 const KS = V3(-3.05, 4.4, RIVER_DECK);   // after the blast he lands on the bridge deck by the west parapet (c12 opens there)
 // the cooled giant's final pose shared with c12/c13 (ch-F scenes/c12.js): slumped west of the bridge, sunk to the hips
@@ -137,8 +137,8 @@ KDEF.s001 = { home: [KT, Math.PI / 2], ground: true, pose: tl => add(GRIP, { LH:
 KDEF.s002 = { home: [KT, Math.PI / 2], ground: true, pose: tl => add(STANDK, { LH: [0.12, 0.27, 0.86] }) };
 KDEF.s003 = KDEF.s002; KDEF.s004a = { home: [KT, Math.PI / 2], ground: true, pose: tl => add(LOOKUP, { LH: [0.12, 0.27, 0.86] }) }; KDEF.s004b = KDEF.s004a; KDEF.s004c = KDEF.s004a;
 // out of the foot: hand first (5.6), then the shoulder, then he walks out (south)
-KDEF.s004d = { home: [V3(KT.x, KT.y - 0.95, KT.z), -Math.PI / 2], ground: true, abs: true, pose: t => { const w = kWalk(Math.max(0, t - 5.75), { v: 0.95, Tc: 1.15 }); return add(w, { LH: [0.55, 0.25, 1.22], cL: 0.05, lean: 0.18, hp: 0.05, twist: 0.25 }); } };
-KDEF.s004e = { home: KDEF.s004d.home, ground: true, abs: true, pose: t => { const w = kWalk(Math.max(0, t - 5.75), { v: 0.95, Tc: 1.15 }); return add(w, { lean: 0.1, hp: 0.06, LH: [0.1 + 0.12 * w.LH[0], 0.28, 0.8] }); } };
+KDEF.s004d = { home: [V3(KT.x, KT.y - 1.55, KT.z), -Math.PI / 2], ground: true, abs: true, pose: t => { const w = kWalk(Math.max(0, t - 5.75), { v: 0.95, Tc: 1.15 }); return add(w, { LH: [0.55, 0.42, 1.05], cL: 0.0, lean: 0.22, hp: 0.05, twist: 0.25 }); } };
+KDEF.s004e = { home: KDEF.s004d.home, ground: true, abs: true, pose: t => { const w = kWalk(Math.max(0, t - 5.75), { v: 0.95, Tc: 1.15 }); return add(w, { lean: 0.12, hp: 0.06 }); } };
 const KOD = [KO, -Math.PI / 2 + 0.35];
 KDEF.s005 = { home: KOD, ground: true, pose: tl => add(STANDK, { LH: [0.3, 0.3, 1.0], cL: 0.3, prL: -0.6, hp: 0.3, hyw: 0.15 }) };
 KDEF.s006 = { home: KOD, ground: true, pose: tl => add(STANDK, { hp: -0.05 }) };
@@ -159,7 +159,8 @@ KDEF.s017 = KDEF.s016; KDEF.s018a = { home: [KB0, -2.3], ground: true, pose: tl 
 // the sprint and the punch: run from KB0 toward KP, skid, right fist into the bank at T_PUNCH
 const PDIR = Math.atan2(KP.y - KB0.y, KP.x - KB0.x), PLEN = KB0.distanceTo(KP);
 const PUNCH0 = KA({ hx: PLEN, hz: 0.62, lean: 0.35, twist: 0.5, hp: 0.2, LF: [PLEN + 0.35, 0.2], RF: [PLEN - 0.45, -0.16], RH: [0.15, -0.35, 1.3], cR: 1, LH: [0.2, 0.3, 0.9], cL: 1, poleR: [-0.6, -1, 0.2], idle: 0 });
-const PUNCH1 = KA({ hx: PLEN + 0.1, hz: 0.48, lean: 0.95, twist: -0.4, hp: 0.35, LF: [PLEN + 0.35, 0.2], RF: [PLEN - 0.45, -0.16], RH: [0.62, -0.12, -0.02], cR: 1, LH: [-0.1, 0.35, 0.8], cL: 1, poleR: [-0.4, -0.8, -0.4], idle: 0 });
+const PUNCH1 = KA({ hx: PLEN + 0.1, hz: 0.48, lean: 0.95, twist: -0.4, hp: 0.35, LF: [PLEN + 0.35, 0.2], RF: [PLEN - 0.45, -0.16], RH: [0.58, -0.12, 0.1], cR: 1, LH: [-0.1, 0.35, 0.8], cL: 1, poleR: [-0.4, -0.8, -0.4], idle: 0,
+  wR: (() => { const q = KP.clone().add(V3(Math.cos(PDIR) * 0.55, Math.sin(PDIR) * 0.55, 0)); return [q.x, q.y, RGZ(q.x, q.y) - 0.08, 1]; })() });   // the fist goes into the bank (world target)
 const punchPose = t => { if (t < 40.15) return add(STANDK, { hp: 0.1, LH: [0.25, 0.22, 1.05], cL: 1, RH: [-0.05, -0.28, 1.1], cR: 1 });
   if (t < 40.72) { const r = kRun(t - 40.15, { v: (PLEN - 0.2) / 0.57, Tc: 0.42 }); return add(r, { hx: Math.min(r.hx, PLEN - 0.2), RH: [-0.15, -0.28, 1.15], cR: 1 }); }
   return keyed0([[40.72, add(PUNCH0, { hx: PLEN - 0.2 })], [T_PUNCH - 0.066, PUNCH0, 'out'], [T_PUNCH, PUNCH1, 'snap'], [99, PUNCH1]], t); };
@@ -226,7 +227,7 @@ SHOT.s004d = (t, tl) => { kUse('s004d'); useGiant('town'); const J = kJ(t), p = 
   return { cam: [p.clone().add(V3(1.0, -1.7, 0.25)), p.clone().add(V3(0, 0.45, 0.05)), 30], flames: drips }; };
 SHOT.s004e = (t, tl) => { kUse('s004e'); useGiant('town'); const J = kJ(t), y = J.hip.y; const drips = []; for (let i = 0; i < 14; i++) { const r = rng(i + 70); drips.push([J.shL.clone().lerp(J.anR, r()).add(V3((r() - 0.5) * 0.2, 0, 0)), 0.1 + 0.08 * r(), i, '#ff7a1a']); }
   steamUp(() => KC.o.glR.position.clone(), 6.5, 7.7, { n: 8, size: 0.06, spread: 0.03, rise: 0.4, col: '#8a8a90' });
-  return { cam: [V3(J.hip.x + 1.6, y - 1.0, townZ(y - 1.0) + 0.45), V3(J.hip.x, y + 0.3, townZ(y) + 0.9), 26], flames: drips }; };
+  const f = facing(J), rt = V3(f.y, -f.x, 0), c = J.hip.clone().addScaledVector(f, 2.4).addScaledVector(rt, 0.8); c.z = townZ(c.y) + 0.35; return { cam: [c, J.hip.clone().add(V3(0, 0, 0.45)), 26], flames: drips }; };
 // ---- s005-s007: lava slides off; 1,200 / 3,422 °C; raindrops pop to steam on his head
 SHOT.s005 = (t, tl) => { kUse('s005'); const J = kJ(t), a = J.elL.clone(), b = KC.o.f1bL.position.clone(); const gobs = []; for (let i = 0; i < 4; i++) { const u = ((tl * 0.35 + i * 0.27) % 1); gobs.push([a.clone().lerp(b, u).add(V3(0, 0, 0.03 - 0.3 * Math.max(0, u - 0.95) * 10)), 0.06, i, '#ffa040']); }
   steamUp(b, 7.7, 10, { n: 10, size: 0.05, spread: 0.03, rise: 0.3 });
@@ -311,7 +312,7 @@ SHOT.s018c = (t, tl) => { kUse('s018c'); useGiant('river'); const J = kJ(t); if 
     post: [t2 => FX.swoosh(t2, { t0: T_PUNCH - 0.066, t1: T_PUNCH, life: 0.4, w: 70, path: s => rig('K', T_PUNCH - 0.066 + 0.066 * s).wrR.clone() }), t2 => FX.impactFrame(t2, { t0: T_PUNCH, at: PHIT || J.wrR, sparkColor: '#d8c8a8' }), t2 => chips(t2, PHIT || J.wrR, T_PUNCH)] }; };
 // ---- s019: low side hold after impact: the foot above, the fist buried, a crack runs out; s020 the giant tips, steam, the crowd, he is thrown across
 SHOT.s019 = (t, tl) => { kUse('s019'); useGiant('river'); const p = PHIT || KP; steamUp(p.clone(), 41.23, 41.9, { n: 8, size: 0.25, spread: 0.3, rise: 0.5, col: '#6a5040' });
-  return { cam: [above(p.clone().add(V3(2.8, -1.4, 0.4)), 0.4), p.clone().add(V3(-1.0, -0.4, 1.2)), 24], over: [t2 => { const [x, y] = FX.project(p), k = clamp((t2 - 41.4) / 0.4, 0, 1); g.save(); g.strokeStyle = '#1a0e08'; g.lineWidth = 5; g.beginPath(); g.moveTo(x, y); let px = x, py = y, r = rng(3);
+  return { cam: [above(p.clone().add(V3(0.9, 2.3, 0.35)), 0.3), p.clone().add(V3(-0.2, 0, 0.45)), 26], over: [t2 => { const [x, y] = FX.project(p), k = clamp((t2 - 41.4) / 0.4, 0, 1); g.save(); g.strokeStyle = '#1a0e08'; g.lineWidth = 5; g.beginPath(); g.moveTo(x, y); let px = x, py = y, r = rng(3);
     for (let i = 0; i < 12 * k; i++) { px -= 40 + r() * 30; py += (r() - 0.4) * 30; g.lineTo(px, py); } g.stroke(); g.restore(); }] }; };
 SHOT.s020 = (t, tl) => { kUse('s020'); useGiant('river'); KXF = FLIGHT; BCROWD_ON = true; LIL_ON = true; LIL.home = [LILB, Math.PI]; LIL.keys = [[0, LILPOSE], [42.7, LILPOSE], [43.0, PK(LILPOSE, { LH: [0.1, 0.25, 1.55], RH: [0.1, -0.25, 1.55] }), 'out']];
   if (t > 42.35) { steamUp(V3(-14, 2, 0), 42.35, 42.9, { n: 60, size: 6, spread: 14, rise: 12, grow: 2.5, op: 0.6, life: 2.0, col: '#f4ecea' }); }
@@ -340,16 +341,16 @@ SHOT.s025 = (t, tl) => { kUse('s025'); useGiant('river'); GIANT.face = [[[0, 'no
   const fw = gFwd(t); return { k: false, cam: [hd.clone().addScaledVector(fw, 7.5).add(V3(0, 0, 0.3 - 0.3 * tl)), hd.clone(), 30], giantXF: giantLie }; };
 SHOT.s026 = (t, tl) => { kUse('s026'); const J = kJ(t), w = J.wrR.clone().lerp(J.elR, 0.5); HEATUR.uO.value.copy(J.shR); HEATUR.uR.value = 1; HEATUR.uK.value = 0.75;
   steamUp(() => w.clone(), 55, 56.28, { n: 12, size: 0.06, spread: 0.06, rise: 0.4, op: 0.5 });
-  return { cam: [w.clone().add(V3(0.45, -0.3, 0.1)), w, 34], heatR: 1, over: [t2 => FX.odometer(t2, { t0: 55.25, dur: 0.7, value: 1100, suffix: '°C', sep: ',', at: [W - 560, 180], size: 84, hold: 0.4 })] }; };
+  const f = facing(J), rt = V3(f.y, -f.x, 0); return { cam: [w.clone().addScaledVector(rt, 0.35).addScaledVector(f, -0.55).add(V3(0, 0, 0.4)), w, 30], heatR: 1, over: [t2 => FX.odometer(t2, { t0: 55.25, dur: 0.7, value: 1100, suffix: '°C', sep: ',', at: [W - 560, 180], size: 84, hold: 0.4 })] }; };
 // ---- s027-s028: cold raindrops skitter off the hot arm; tilt from his face down to the arm
 SHOT.s027 = (t, tl) => { kUse('s027'); const J = kJ(t), w = J.wrR.clone().lerp(J.elR, 0.4); HEATUR.uO.value.copy(J.shR); HEATUR.uR.value = 1; HEATUR.uK.value = 0.65;
   for (let i = 0; i < 6; i++) EMIT.push({ at: () => w.clone().add(V3(0, 0, 0.06)), t0: 56.28 + i * 0.18, t1: 56.36 + i * 0.18, n: 3, life: 0.5, rise: 0.15, spread: 0.08, size: 0.035, grow: 2, op: 0.8, col: '#ffffff', seed: 200 + i, drift: V3(0.2 * (i % 2 ? 1 : -1), 0.1, 0) });
-  const f = facing(J); return { cam: [w.clone().addScaledVector(f, 0.3).add(V3(0, 0, 0.14)), w, 40], heatR: 1 }; };
+  const f = facing(J), rt = V3(f.y, -f.x, 0); return { cam: [w.clone().addScaledVector(rt, 0.45).addScaledVector(f, -0.5).add(V3(0, 0, 0.42)), w.clone().lerp(KC.o.glR.position, 0.4), 36], heatR: 1 }; };
 SHOT.s028 = (t, tl) => { kUse('s028'); const J = kJ(t), f = facing(J), u = EASE.io(tl / 1.27), tg = J.hc.clone().lerp(J.wrR.clone().lerp(J.elR, 0.4), u); HEATUR.uO.value.copy(J.shR); HEATUR.uR.value = 1; HEATUR.uK.value = 0.6;
   const rt = V3(f.y, -f.x, 0); return { cam: [J.hc.clone().addScaledVector(rt, 1.0).addScaledVector(f, -0.15).add(V3(0, 0, 0.12 - 0.25 * u)), tg, 30], heatR: 1 }; };
 // ---- s029a-c: the crack runs up the right forearm; he looks at it; the giant cools to stone
 SHOT.s029a = (t, tl) => { kUse('s029a'); const J = kJ(t), w = J.wrR.clone().lerp(J.elR, 0.45); HEATUR.uO.value.copy(J.shR); HEATUR.uR.value = 1; HEATUR.uK.value = 0.55;
-  const f = facing(J), rt = V3(f.y, -f.x, 0); return { cam: [w.clone().addScaledVector(f, 0.38).addScaledVector(rt, 0.12).add(V3(0, 0, 0.16)), w, 36], heatR: 1, crackR: EASE.out(clamp((t - 58.82) / 0.12, 0, 1)), post: [t2 => FX.impactFrame(t2, { t0: 58.84, at: FX.project(KC.o.glR.position), shake: 6 })] }; };
+  const f = facing(J), rt = V3(f.y, -f.x, 0); return { cam: [w.clone().addScaledVector(rt, 0.4).addScaledVector(f, -0.45).add(V3(0, 0, 0.3)), w.clone().lerp(KC.o.glR.position, 0.3), 34], heatR: 1, crackR: EASE.out(clamp((t - 58.82) / 0.12, 0, 1)), post: [t2 => FX.impactFrame(t2, { t0: 58.84, at: FX.project(KC.o.glR.position), shake: 6 })] }; };
 SHOT.s029b = (t, tl) => { kUse('s029b'); const J = kJ(t), f = facing(J), tg = J.hc.clone().add(V3(0, 0, -0.05)); HEATUR.uO.value.copy(J.shR); HEATUR.uR.value = 1; HEATUR.uK.value = 0.5;
   steamUp(() => kJ(t).hc.clone().add(V3(0, 0, 0.2)), 59.67, 60.57, { n: 8, size: 0.08, spread: 0.12, rise: 0.4, op: 0.35 });
   return { cam: [tg.clone().addScaledVector(f, 0.95).add(V3(0, 0, -0.15)), tg, 42], heatR: 1, crackR: 1, render: t2 => FX.split([...KPARTS, HAMMER, ...Object.values(MARKS), CRACKR, ...HEATSR.map(h => h[1])], () => FX.bokehBG(t2, { blur: 20, dark: 0.7 })) }; };
