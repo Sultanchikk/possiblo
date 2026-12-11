@@ -353,7 +353,7 @@ shot('s013', 0, (t, k) => {
 });
 // s014: dawn, from deep inside, LOW on the floor: the snapped hammer in the foreground; the broken door swings in; Kirito in the shaft of light, gloves on, out of breath
 shot('s014', 0, (t, k) => {
-  useSet('forge', 'dawn'); hideAll(); anvil(0.6, false); SLAB.visible = true; SLAB.position.set(-0.3, 5.55, 0.045); SLAB.rotation.set(0, 0, 0.3);
+  useSet('forge', 'dawn'); hideAll(); anvil(1, true); SLAB.visible = true; SLAB.position.set(-0.3, 5.55, 0.045); SLAB.rotation.set(0, 0, 0.3);
   SNAP.visible = true; SNAP.position.copy(HAM_FLOOR); SNAP.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0, 0, 1).cross(V3(1, 0.25, 0).normalize()), V3(1, 0.25, 0).normalize(), V3(0, 0, 1)));
   PIECE.visible = true; PIECE.position.set(1.0, 4.6, 0.03); PIECE.rotation.set(0, Math.PI / 2, 0.7);
   
@@ -364,7 +364,7 @@ shot('s014', 0, (t, k) => {
 });
 // s015: level medium in the doorway, his breath fogs, he looks round for Bram | s016: close, his mouth opens on the first word and nothing comes out
 shot('s015', 0, (t, k) => {
-  useSet('forge', 'dawn'); hideAll(); anvil(0.6, false); SLAB.visible = true; SNAP.visible = true; PIECE.visible = true;
+  useSet('forge', 'dawn'); hideAll(); anvil(1, true); SLAB.visible = true; SNAP.visible = true; PIECE.visible = true;
   kitiro(t, true, [K_DOOR, Math.PI - 0.25], kDawn); const J = rig('K', story(t));
   if (k < 1.3) look(J.hc.clone().add(V3(-2.3, 0.75, -0.25)), J.hc.clone().add(V3(0, 0, -0.35)), 30 + 4 * k);
   else look(J.hc.clone().add(ap(J.Mh, 1.2, -0.2, 0.0)), J.hc.clone().add(V3(0, 0, -0.05)), 42);
@@ -392,7 +392,7 @@ const DRIP = V3(HAM_FLOOR.x - 0.75, HAM_FLOOR.y - 1.15, 0.006);
 const PUDDLE = new THREE.Mesh(new THREE.CircleGeometry(0.22, 28), new THREE.MeshBasicMaterial({ color: hex('#9aa4b4'), transparent: true, opacity: 0.35 })); PUDDLE.position.copy(DRIP); scene.add(PUDDLE);
 const RINGS = Array.from({ length: 3 }, () => { const m = new THREE.Mesh(new THREE.RingGeometry(0.03, 0.04, 24), new THREE.MeshBasicMaterial({ color: hex('#ffffff'), transparent: true, opacity: 0.6 })); m.position.copy(DRIP).add(V3(0, 0, 0.002)); scene.add(m); return m; });
 FORGE_ROOT.add(PUDDLE, ...RINGS);
-function dawnRoom(t) { anvil(0.6, false); SLAB.visible = true; SLAB.position.set(-0.3, 5.55, 0.045); SLAB.rotation.set(0, 0, 0.3); PIECE.visible = true; PUDDLE.visible = true;
+function dawnRoom(t) { anvil(1, true);   /* the anvil is gone (taken): only the stump is left */ SLAB.visible = true; SLAB.position.set(-0.3, 5.55, 0.045); SLAB.rotation.set(0, 0, 0.3); PIECE.visible = true; PUDDLE.visible = true;
   RINGS.forEach((m, i) => { const u = (t * 0.9 + i / 3) % 1; m.scale.setScalar(0.5 + u * 4); m.material.opacity = 0.6 * (1 - u); m.visible = true; }); }
 function snapInHand(t) { const J = rig('K', story(t)); const held = t >= T.grab + 0.15; SNAP.visible = true;
   if (!held) { SNAP.position.copy(HAM_FLOOR); SNAP.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0, 0, 1).cross(V3(1, 0.25, 0).normalize()), V3(1, 0.25, 0).normalize(), V3(0, 0, 1))); return; }
