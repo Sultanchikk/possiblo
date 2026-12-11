@@ -281,7 +281,8 @@ SHOT.s010 = (t, tl) => { kUse('s010'); const s0 = SINKF(t); const kg = KGROUND; 
 // ---- s011: crane from behind his heels: the foot passes over and lands on a roof down the road
 SHOT.s011 = (t, tl) => { kUse('s011'); useGiant('town'); const J = kJ(t), u = EASE.io(tl / 1.4);
   if (t > 26.75) { steamUp(ROOF.clone(), 26.75, 26.95, { n: 30, size: 1.2, spread: 3, rise: 3, op: 0.5, col: '#c8a890', life: 1.5 }); }
-  return { cam: [J.hip.clone().add(V3(1.4, -2.6, 0.1 + 1.0 * u)), J.hip.clone().add(V3(-0.5, 4, 5.5 - 1.5 * u)), 18], shake: t > 26.75 ? 0.08 : 0,
+  const k2 = ss((tl - 0.7) / 0.6);   /* crane from behind his heels (he stays in the foreground), the foot passes over him, then the tilt follows it onto the roof */
+  return { cam: [J.hip.clone().add(V3(0.45, -1.3 - 0.6 * k2, -0.45 + 0.5 * u)), J.hip.clone().add(V3(-0.3, 4, 5.0)).lerp(ROOF, 0.85 * k2), 18], noClear: true, shake: t > 26.75 ? 0.08 : 0,
     post: [t2 => chips(t2, ROOF, 26.76)] }; };
 // ---- s012-s014: the pit; he can't keep up; wood, glass, people
 SHOT.s012 = (t, tl) => { kUse('s012'); useGiant('away'); fixAway(t); const c = KT.clone(); FOOTPRINT.visible = true; FOOTPRINT.position.set(c.x, c.y, GZ(c.x, c.y) + 0.01); FOOTPRINT.rotation.x = Math.atan(TOWN_SLOPE); FOOTPRINT.scale.set(2.4, 3.4, 1); FOOTPRINT.material.opacity = 0.55;
