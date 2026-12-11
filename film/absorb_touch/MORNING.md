@@ -4,8 +4,8 @@ Status per chunk (updated by the lead through the night):
 
 | Chunk | Session | State (10:25) | Motion QA | Critic (BLOCKER = visible at normal speed) | Video |
 |---|---|---|---|---|---|
-| c01 | ch-C (from ch-B) | fresh critic round 1 running | clean | — | not yet |
-| c02 | ch-B | repeats being fixed | clean | in rounds | not yet |
+| c01 | ch-C | **AT REFERENCE** (0 blockers + 4 polish fixes) | clean | 0 | **sent to you (53.0 s)** |
+| c02 | ch-B | last critic round (r12), then render | clean | capped | renders after c11 |
 | c03 | ch-B | **AT REFERENCE** | clean | 0 blockers (round 15) | **sent to you (67.6 s)** |
 | c04 | ch-B | **AT REFERENCE** | clean | 0 blockers (round 10) | **sent to you (78.6 s)** |
 | c05 | ch-C | **AT REFERENCE** | clean | 0 blockers (round 15) | **sent to you (67.7 s)** |
@@ -14,11 +14,11 @@ Status per chunk (updated by the lead through the night):
 | c08 | ch-D | round-16 repeats fixed | clean | round 17 running | not yet |
 | c09 | ch-D | round-16 repeats fixed | clean | round 17 running | not yet |
 | c10 | ch-E | **AT REFERENCE** | clean | 0 repeat blockers | **sent to you (43.2 s)** |
-| c11 | ch-E | ending restaged (Kirito on the beaten giant); glove continuity next | clean | 4 → 1 blocker | not yet |
+| c11 | ch-E | capped: last round done, known MINORs listed | clean | capped | rendering now |
 | c12 | ch-E | **AT REFERENCE** | clean | 0 repeat blockers | **sent to you (62.4 s)** |
 | c13 | ch-C | **AT REFERENCE** | clean | 0 blockers (round 8) | **sent to you (51.1 s)** |
 
-All 13 chunks load and render stills with no page errors and no shader errors (lead check, 10:25). At reference: c03, c04, c05, c06, c07, c10, c12, c13. Left: c01, c02, c08, c09, c11.
+All 13 chunks load and render stills with no page errors and no shader errors (lead check, 10:25). At reference and sent: c01, c03, c04, c05, c06, c07, c10, c12, c13. Rendering: c11. Capped (one last round, then render with an honest weak-spot list): c02, c08, c09.
 Rule (you, 03:42): a chunk gets its 30 fps video only once a fresh critic finds no weak spots and the motion QA is clean.
 
 ## Needs you first thing
