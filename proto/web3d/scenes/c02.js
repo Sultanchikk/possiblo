@@ -322,16 +322,17 @@ shot(58.62, 60.5, 's029', (k, t) => { poseKid(t); poseLil(t); const p = kidRight
 // ---- s030 (60.5-62.71) from behind: the two of them walking down the hall, her hand always in his right; ghost frames of other days
 const KWALKB = CK.walkKeys(60.3, 0, 8, { L: 0.42, T: 0.32, sw: 0.1, base: AFTER }).map(([tt, p, e]) => [kT(tt), p, e]);
 const LWALKB = CK.walkKeys(60.3, 0, 10, { L: 0.42, T: 0.26, sw: 0.1, base: LHOLD });
+const LWALKB_R = CK.walkKeys(60.3, 0, 8, { L: 0.42, T: 0.32, sw: 0.1, base: PK(LHOLD, { LH: [0.12, 0.2, 0.78] }) }).map(([tt, p, e]) => [tt, Object.assign(p, { LH: [p.LH ? 0.12 : 0.12, 0.2, 0.78], LHc: CURL.grip }), e]);
 shot(60.5, 62.71, 's030', (k, t) => {
-  const draw = (tt, a) => { poseKid(tt, { home: [V3(0.15, 0.7, 0), Math.PI / 2], keys: KWALKB, fit: false }); LIL.home = [V3(-0.2, 0.7, 0), Math.PI / 2]; LIL.keys = LWALKB; poseLil(tt); LIL.keys = LKEYS; LIL.home = [V3(0.36, 0.6, 0), -Math.PI / 2]; };
-  draw(t); homeFrame(t, ['K', 'lil'], V3(0.0, 0.2 + k * 0.35, 0.95), V3(0.0, 4.0 + k * 0.5, 0.6), 26); memoryTint(0.6); HOMES.grade(36); });
+  const draw = (tt, a) => { poseKid(tt, { home: [V3(-0.08, 0.7, 0), Math.PI / 2], keys: KWALKB, fit: false }); LIL.home = [V3(0.22, 0.7, 0), Math.PI / 2]; LIL.keys = LWALKB_R; { const hp = KC.o.glR.position.clone(); CK.hold(LIL, 'L', (t2, J2) => { const d = J2 && J2.hip ? hp.distanceTo(J2.hip) : 9; return [hp.clone().add(V3(0.03, 0.0, 0.01)), d > 0.5 ? 0 : clamp((tt - 60.9) / 0.35, 0, 1)]; }); }   /* only when his hand is within her reach (guards a stale hand in the QA pass) */ poseLil(tt);   /* she walks on his RIGHT, her left hand in his right */ LIL.keys = LKEYS; LIL.home = [V3(0.36, 0.6, 0), -Math.PI / 2]; };
+  draw(t); homeFrame(t, ['K', 'lil'], V3(0.1, 0.05 + k * 0.35, 0.8), V3(0.1, 4.0 + k * 0.5, 0.55), 22);   /* lower: the joined hands between them */ memoryTint(0.6); HOMES.grade(36); });
 // ---- s031 (62.71-64.21) match cut: the same grip, the hands now 17 and 14 (the garage, the bulb)
 shot(62.71, 64.21, 's031', (k, t) => { setLook('garage'); show('garage', 'K', 'lim'); setBare(KC, 'R', true); KC.marks.parts.freckle.visible = true;
   HOME.K = [V3(-0.15, 2.7, 0), 0.25]; KEYS.K = [[0, PK(P0(), { RH: [0.4, -0.02, 0.92], cR: 0.55, prR: 0.3, poleR: [-0.3, -0.8, -0.6], hp: -0.3, hyw: -0.2 })]]; cache.clear(); poseChar(KC, t); poseMarks(KC, t); adultScale(KC); SPREAD.uRadius.value = 0; faceMaterial(KC, 0, null);
   for (const n of ['band', 'tail1', 'tail2']) KC.o[n].visible = false;
   const palm = KC.o.glR.position.clone(); LIM.home = [V3(0.62, 2.96, 0), Math.PI + 0.25]; LIM.keys = [[0, P0({ LH: [0.3, 0.05, 0.92], LHc: CURL.grip, hp: -0.3, hyw: 0.2 })]];
   CK.hold(LIM, 'L', () => [palm.clone().add(V3(0.035, 0.0, -0.01)), 1]); LIM._c.clear(); CK.pose(LIM, t);
-  GAR.live(t); look(palm.clone().add(V3(-0.16, 0.2, 0.34)), palm.clone().add(V3(0.02, 0, 0)), 46); RIMH.position.copy(palm.clone().add(V3(0.2, -0.05, 0.22))); RIMH.intensity = 3.5; RIMH.visible = true; out3d(); RIMH.visible = false; RIMH.intensity = 2.5; GAR.overlay(t); GAR.grade(37); });
+  GAR.live(t); look(palm.clone().add(V3(-0.12, 0.42, 0.42)), palm.clone().add(V3(0.04, 0.02, 0.0)), 30);   /* wider: his purple sleeve from one side, her yellow sleeve from the other, the two hands clasped between */ RIMH.position.copy(palm.clone().add(V3(0.2, -0.05, 0.22))); RIMH.intensity = 3.5; RIMH.visible = true; out3d(); RIMH.visible = false; RIMH.intensity = 2.5; GAR.overlay(t); GAR.grade(37); });
 // ---- s032 (64.21-66.6) he pushes the brass handle through his hoodie sleeve: nothing happens, the door opens
 const SLEEVE = PK(AFTER, { LH: [0.44, 0.28, 1.78], cL: 0.9, aL: 1, lean: 0.18, hz: 0.86, poleL: [-0.3, 0.9, -0.5] });
 const KSLV = [[0, AFTER], [kT(64.6), PK(SLEEVE, { aL: 0.6 }), 'io'], [kT(65.1), SLEEVE, 'out'], [kT(65.5), PK(SLEEVE, { LH: [0.46, 0.3, 1.66] }), 'io'], [kT(66.6), PK(SLEEVE, { LH: [0.48, 0.3, 1.64] })]];
