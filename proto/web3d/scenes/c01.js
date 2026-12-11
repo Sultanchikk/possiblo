@@ -381,7 +381,7 @@ for (const [i, M2] of MONT.entries()) shot(M2.t0, M2.t1, 's016' + 'abc'[i], (k, 
   if (i === 0) { setLook('home'); show('home', 'K'); } else { setLook('forge'); show('forge', 'K'); }
   for (const m of KC.marks.all) m.visible = false;
   const home = i === 0 ? [V3(0.36, 0.3, 0), -Math.PI / 2 - 0.45] : [at.clone().add(V3(0.45, -0.32, -at.z)), 2.45];
-  const kk = PK(KS, i === 0 ? { RH: [0.4, -0.05, 1.35], hz: 0.86, lean: 0.14, hp: 0.35, aR: 1, cR: 0.75, ixR: 1, prR: 0.3, wfR: 0.2, poleR: [-0.3, -0.8, -0.6] } : { RH: [0.4, -0.05, 0.95], aR: 1, cR: 0.75, ixR: 1, prR: 0.3, wfR: 0.25, poleR: [-0.3, -0.8, -0.6], hp: -0.35, lean: 0.08 });
+  const kk = PK(KS, i === 0 ? { RH: [0.4, -0.05, 1.35], hz: 0.86, lean: 0.14, hp: 0.35, aR: 1, cR: 0.3, ixR: 1, prR: 0.3, wfR: 0.2, poleR: [-0.3, -0.8, -0.6] } : { RH: [0.4, -0.05, 0.95], aR: 1, cR: 0.3, ixR: 1, prR: 0.3, wfR: 0.25, poleR: [-0.3, -0.8, -0.6], hp: -0.35, lean: 0.08 });
   // the fingertip sits on the contact point: iterate the reach target (the rig aims the wrist; the tip is found after posing)
   let tgt = at.clone(); const s = i === 0 ? 0.6 : 1;
   for (let it = 0; it < 8; it++) { bagSurface = () => tgt; cache.clear(); poseK(t, home, [[0, kk]]); if (i === 0) kidScale(KC, home[0], s, 1.3);
