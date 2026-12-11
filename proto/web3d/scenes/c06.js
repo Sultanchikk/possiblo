@@ -213,7 +213,7 @@ const PARTS = {};
   // a street lamp beside the basin: the height reference while he grows (4 m to the lantern); on the side away from the child's spot (it stood inside her at sd +1.9)
   { const sd = V3(-DIRC.y, DIRC.x, 0), at = DIRC.clone().multiplyScalar(2.9).addScaledVector(sd, -1.9), iron = toon('#2a2c32', '#0a0a0c', { rim: '#d8dcff', rimAmt: 0.8 });
     const lamp = grabNew(() => { cyl(0.06, 3.9, iron, [at.x, at.y, 1.95], 0.006, 10); cyl(0.14, 0.25, iron, [at.x, at.y, 0.12], 0.006, 12); const lt = box(0.28, 0.28, 0.36, toon('#ffe6a8', '#8a6a30', { rim: '#ffffff' }), [at.x, at.y, 4.05], 0.006); box(0.36, 0.36, 0.05, iron, [at.x, at.y, 4.26], 0.004); });
-    SETS.square.push(...lamp); PARTS.lampAt = at; }
+    SETS.square.push(...lamp); PARTS.lampAt = at; PARTS.lampParts = lamp; }
   // the ghost hand (rule card, s015) and Lilia's warm ghost hand (s022): translucent hands posed in a hand frame
   const gm = toon('#e8eef8', '#8a96a8', { rim: '#ffffff', rimAmt: 1 }); gm.transparent = true; gm.opacity = 0.55; gm.depthWrite = false;
   PARTS.ghost = CK.makeHand([], gm, null, 0.0); PARTS.ghostM = gm;
@@ -385,6 +385,8 @@ function frameC06(tIn) {
   ghostAt(t, st);
   // camera, live sets, render, grade, overlays
   Sh.cam(t, u); cam.updateMatrixWorld();
+  if (!PARTS.poles) { PARTS.poles = []; scene.traverse(m => { if (m.isMesh && m.geometry && m.geometry.type === 'CylinderGeometry' && m.geometry.parameters.radiusTop < 0.1 && m.geometry.parameters.height > 2.4 && !(PARTS.lampParts || []).includes(m)) PARTS.poles.push([m]); }); if (PARTS.lampParts) PARTS.poles.push(PARTS.lampParts); }
+  for (const g of PARTS.poles) { const p0 = g[0].position, near = Math.hypot(p0.x - cam.position.x, p0.y - cam.position.y) < 2.6; for (const m of g) { if (m.userData.vis0 === undefined) m.userData.vis0 = m.visible; if (near) m.visible = false; else if (m.userData.hidByPole) m.visible = true; m.userData.hidByPole = near; } }   /* a lamp post or pole right against the lens splits the frame in two */
   for (const f of FOLK) if (f._J && f.all[0].visible && Math.min(f._J.hip.distanceTo(cam.position), f._J.neck.distanceTo(cam.position)) < 1.4) showC(f, false);   /* a passer-by right against the lens reads as a black wipe */
   if (Sh.set === 'square') squareLive(st); else if (Sh.set === 'home') homeLive(t); else if (Sh.set === 'forge') forgeLive(t); else if (Sh.set === 'town') townLive(t); else riverLive(t);
   if (Sh.set === 'square') { const k = fountK(st); SQUARE_FOUNTAIN.spraying(k > 0.85); SQUARE_FOUNTAIN.spray.visible = k > 0.85; }
