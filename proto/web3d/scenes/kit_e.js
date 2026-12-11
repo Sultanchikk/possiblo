@@ -16,7 +16,9 @@ const rig0 = rig;
 let KGROUND = null, KXF = null;   // per shot: ground height under a foot (slope), whole-body rigid transform (carried, rolling)
 rig = (who, t) => { const J = rig0(who, t); if (who === 'K' && !J._post) { J._post = 1; postK(J, t); } return J; };
 function postK(J, t) {
-  const p = J.p, hz0 = HOME.K[0].z;
+  const p = J.p; let hz0 = HOME.K[0].z;
+  // the body rides the ground under the hip (a run up a slope from a home far away), then each foot finds its own ground
+  if (KGROUND) { const dh = KGROUND(J.hip.x, J.hip.y) - hz0; if (Math.abs(dh) > 1e-4) { const o = V3(0, 0, dh); for (const k of PTS) if (J[k]) J[k] = J[k].clone().add(o); hz0 += dh; } }
   for (const [s, sd] of [['L', 1], ['R', -1]]) {
     let dz = p['_lz' + s] || 0; if (KGROUND) dz += KGROUND(J['an' + s].x, J['an' + s].y) - hz0;
     if (Math.abs(dz) > 1e-4) { const [kn, an] = ik(J['hj' + s], J['an' + s].clone().add(V3(0, 0, dz)), DIM.th, DIM.sh, ap(J.Mp, 1, sd * 0.15, 0.1)); J['kn' + s] = kn; J['an' + s] = an; }
@@ -207,7 +209,7 @@ function chestPt(y, zz, lift = 0.004) { const k = 0.86 + 0.14 * (zz + 0.27) / 0.
 const CRACKS = []; { const r = rng(41); const branch = (y, z, a, n, lv) => { const pts = [[y, z]]; for (let i = 0; i < n; i++) { a += (r() - 0.5) * 0.9; y += Math.cos(a) * 0.016; z += Math.sin(a) * 0.016; if (Math.abs(y) > 0.15 || Math.abs(z) > 0.24) break; pts.push([y, z]);
       if (lv < 2 && r() < 0.18) branch(y, z, a + (r() < 0.5 ? 1 : -1) * (0.6 + r() * 0.6), Math.floor(n * 0.5), lv + 1); } CRACKS.push({ pts, lv, d0: CRACKS.length }); };
   for (let i = 0; i < 7; i++) branch(0.015, 0.06, i * 0.9 + r() * 0.4, 9 + Math.floor(r() * 6), 0); const ok = CRACKS.filter(c => c.pts.length >= 3); CRACKS.length = 0; CRACKS.push(...ok); }
-const CRACKM = flatM('#f6fcff', 1.15), CRACKD = toon('#2a4a7a', '#0c1830', { rimAmt: 0 });
+const CRACKM = flatM('#d8e8f6', 0.8), CRACKD = toon('#2a4a7a', '#0c1830', { rimAmt: 0 });
 const CRACK_MESH = CRACKS.map(c => { const m = M(new THREE.BufferGeometry(), CRACKM, 0.0025, false); m.visible = false; return m; });
 function cracksFx(on, grow, J) { if (!on) { for (const m of CRACK_MESH) m.visible = false; return; } const R = J.Mc, o = J.hip.clone().add(ap(R, 0, 0, 0.02));
   CRACKS.forEach((c, i) => { const m = CRACK_MESH[i], n = c.pts.length, kk = clamp(grow * (1 + c.lv * 0.6) * 1.4 - c.lv * 0.35, 0, 1) * (n - 1); if (!on || kk < 0.5) { m.visible = false; return; }

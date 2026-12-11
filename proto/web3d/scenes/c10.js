@@ -38,7 +38,7 @@ const gStand = P0({ hz: 0.66, lean: 0.16, hp: 0.14, LH: [0.1, 0.33, 0.68], RH: [
 // ---------------------------------------------------------------- the crowd (s001-s003): runners downhill, a man with a child on his shoulders, a woman with a dog, a suitcase
 const RUN = [];
 const RUNSPEC = [[-2.6, 1.0, 4.6], [2.4, 2.2, 4.2], [-1.5, 3.6, 5.0], [1.7, 0.2, 4.4], [3.0, 4.8, 3.9], [-3.0, 5.5, 4.3], [-0.5, 6.5, 4.8], [-2.0, 7.4, 4.0], [2.2, 8.2, 4.5], [-1.0, -1.0, 4.1], [2.0, 11.0, 4.7], [-3.2, 12.0, 3.8], [3.2, -1.5, 4.4], [-2.4, -2.5, 4.2]];
-RUNSPEC.forEach(([x, dy, v], i) => { const ch = CK.townsfolk(40 + i * 3, { umbrella: i === 4 || i === 9, id: 'r' + i });
+RUNSPEC.forEach(([x, dy, v], i) => { const ch = CK.townsfolk(40 + i * 3, { umbrella: false, id: 'r' + i });
   ch.rs = { x, dy, v, ph: (i * 0.37) % 1 }; const go = { Tc: 0.62 * (4.4 / v) ** 0.3, v: v / ch.s, duty: 0.36, lift: 0.2, bob: 0.03, sw: 0.1, lean: 0.24 };
   const look = i % 3 === 0 ? 0.9 * (i % 2 ? 1 : -1) : 0;   // some look back over the shoulder at the danger
   ch.keys = t => { const ts = ch.ts || 0, ph = ch.rs.ph * go.Tc; return PK(runKeysC(ts - ph, Object.assign({ x0: -go.v * ph }, go))(t), { hyw: look * ss(Math.sin((t + i) * 1.3) * 2), hp: look ? 0.1 : -0.05 }); };
@@ -81,7 +81,7 @@ K_FACE = [[
   [32.9, 'alarm', 0.08], [34.6, 'deadpan', 0.2], [36.0, 'dazed', 0.2], [39.41, 'hurt', 0.05], [40.0, 'grim', 0.2], [40.81, 'hurt'], [42.7, 'dazed', 0.3],
 ], [0.6, 3.1, 4.4, 9.8, 15.0, 18.6, 21.0, 22.6, 26.3, 31.0, 35.2, 38.2, 41.3], [[1.3, -0.6, 0], [1.8, 0.7, -0.2], [3.3, 0.6, 0], [5.6, 0.5, 0.3], [6.85, 0.3, -0.6], [8.6, 0, 0.1], [9.0, 0, 0.3],
   [14.6, -0.5, -0.6], [16.0, -0.6, -0.7], [17.5, -0.5, -0.6], [21.4, 0.2, 0.9], [23.75, 0.7, 0.4], [24.5, -0.3, -0.7], [25.2, 0, 0.3], [26.1, 0, 0.5], [27.9, 0.3, 0.6], [29.0, -0.2, -0.6],
-  [32.9, -0.4, -0.3], [34.6, 0.1, -0.2], [36.0, -0.2, -0.4], [39.5, 0.3, 0.8], [40.85, 0.4, 0.6], [42.7, 0.2, 0.4]]];
+  [32.9, -0.4, -0.3], [34.6, 0.05, -0.85], [36.0, -0.2, -0.4], [39.5, 0.3, 0.8], [40.85, 0.4, 0.6], [42.7, 0.2, 0.4]]];
 
 let kShot = null;   // the active Kirito setup
 const KDEF = {};    // per shot: { home: [V3, yaw], pose: tl => pose, ground, xf }
@@ -94,7 +94,7 @@ KDEF.s001 = { home: [V3(0.7, KY1, townZ(KY1)), Math.PI / 2], ground: true, pose:
   const NOD = add(A, { hp: 0.22 }), A2 = add(A, { hp: -0.02, hyw: -0.05 });
   KDEF.s003 = { home: KDEF.s002.home, ground: true, pose: tl => keyed0([[0, add(PT, { LH: [0.2, 0.32, 1.0] })], [0.35, A2], [2.9, A2], [3.05, NOD, 'out'], [3.25, A2, 'io'], [3.52, add(A2, { hyw: -0.35 })]], tl) }; }
 // s004 palm on the post, fingertips flat: the hand's target is fitted at load (fitPost)
-const TOUCH = KA({ hz: 0.84, lean: 0.08, twist: 0.12, hp: 0.12, hyw: 0.2, LF: [0.1, 0.14], RF: [-0.08, -0.12], LH: [0.48, 0.16, 1.22], cL: 0.12, ixL: 0.6, prL: -0.2, wfL: -0.55, poleL: [-0.2, 0.9, -0.4] });
+const TOUCH = KA({ hz: 0.84, lean: 0.08, twist: 0.12, hp: 0.12, hyw: 0.2, LF: [0.1, 0.14], RF: [-0.08, -0.12], LH: [0.48, 0.16, 1.22], cL: 0.85, ixL: 1, prL: 0.2, wfL: -0.2, poleL: [-0.2, 0.9, -0.4] });
 KDEF.s004 = { home: [KPOST, KPYAW], ground: true, pose: tl => keyed0([[0, add(TOUCH, { LH: [TOUCH.LH[0] - 0.08, TOUCH.LH[1] + 0.04, TOUCH.LH[2] - 0.02] })], [0.08, TOUCH, 'out'], [2.0, add(TOUCH, { hp: 0.14 })]], tl) };
 KDEF.s004e = { home: [KPOST, KPYAW], ground: true, pose: tl => add(TOUCH, { hp: 0.06, hyw: -0.1, lean: 0.08 }) };
 // s005-s006 the charge uphill along x = -2.1 (run starts at the post, y 29.6 at 8.89)
@@ -124,8 +124,8 @@ function kUse(name) { const d = KDEF[name]; HOME.K = [d.home[0].clone(), d.home[
 // ---------------------------------------------------------------- per-frame
 // ---------------------------------------------------------------- frame hooks of this chunk
 FREEZES = [[20.10, 0.6], [31.20, 0.6]];
-STICKERS = [{ t0: 20.12, t1: 21.75, big: '≈50 %', cap: 'steel strength at 600 °C', src: 'Source: Eurocode 3, fire design (EN 1993-1-2)' },
-  { t0: 31.22, t1: 32.85, big: '≈900 °C', cap: 'diamond burns in air', src: 'Source: West Texas A&M, Science Questions (700–900 °C)' }];
+STICKERS = [{ t0: 20.12, t1: 21.62, big: '≈50 %', cap: 'steel strength at 600 °C', src: 'Eurocode 3, fire design (EN 1993-1-2)' },
+  { t0: 31.22, t1: 32.85, big: '≈900 °C', cap: 'diamond burns in air', src: 'West Texas A&M, Science Questions (700–900 °C)' }];
 CASTS = [RIDER, ...RUN];
 FRAME.set = sh => [sh === 's022' || sh === 's023' ? 'river' : 'town'];
 FRAME.pre = (t, sh) => { kMaterial(t); marksAfter = sh === 's023' && t > 42.75; };
@@ -160,7 +160,7 @@ const LTFACE = (() => { const map = { m: 'normal, frown, dash', e: 'normal, frow
   out.push([6.3, 'normal, frown, dash', 0.1]); out.push([6.35, 'normal, frown, grim', 0.2]); return out.sort((a, b) => a[0] - b[0]); })();
 const LYAW = Math.atan2(KTALK.y - LTALK.y, KTALK.x - LTALK.x);
 const LTALKP = PK(LSTAND, { hp: -0.06, lean: 0.06, LH: [0.06, 0.22, 0.74], RH: [0.08, -0.2, 0.78] });
-const LCOUNT = CK.countKeys(LTALKP, 'R', [5.62, 5.82, 6.02], { down: 6.25 });
+const LCOUNT = CK.countKeys(LTALKP, 'L', [5.6, 5.84, 6.06], { down: 6.3 });
 const LRUN3 = runKeysC(6.42, { Tc: 0.56, v: 4.4 / LS, duty: 0.36, lift: 0.2, bob: 0.03, sw: 0.09, lean: 0.26 });
 function lilTalk(t) { if (t < 6.25) { const p = keyed0(LCOUNT, t); return p; }
   // pivot to face downhill (-y), then run: feet re-expressed in the run frame at 6.42
@@ -179,8 +179,8 @@ SHOT.s003 = (t, tl) => { kUse('s003'); CROWD_ON = 's003'; LIL_ON = true; LIL.hom
 let CONTACT = V3();
 const TC1 = { t0: 6.85, ticks: [0.3, 0.62, 0.94], color: 'purple', tint: '#e8f0f8', r: 150 };
 SHOT.s004 = (t, tl) => { kUse('s004');
-  const camP = CONTACT.clone().add(V3(0.42, -0.24, 0.06)), tgt = CONTACT.clone().add(V3(0.05, 0.03, -0.03));
-  return { cam: [camP.addScaledVector(V3(0.42, -0.24, 0.06).normalize(), -0.04 * tl), tgt, 34],
+  const camP = CONTACT.clone().add(V3(0.3, -0.62, 0.02)), tgt = CONTACT.clone().add(V3(0.06, 0.04, -0.02));
+  return { cam: [camP.addScaledVector(V3(0.3, -0.62, 0.02).normalize(), -0.05 * tl), tgt, 40],
     post: [t2 => { const r = FX.touchCount(t2, Object.assign({ at: CONTACT }, TC1)); }] }; };
 SHOT.s004e = (t, tl) => { kUse('s004e'); const J = kJ(t), f = facing(J), right = V3(f.y, -f.x, 0);
   return { cam: [J.hc.clone().addScaledVector(f, 0.62).addScaledVector(right, 0.08).add(V3(0, 0, 0.0)), J.hc.clone().add(V3(0, 0, 0.0)), 52 + 10 * tl] }; };
@@ -198,7 +198,7 @@ SHOT.s005 = (t, tl) => { kUse('s005'); GIANT_ON = true; GIANT.home = [GH0, -Math
   const J = kJ(t), y = J.hip.y; const cy = y - 1.9 + 0.2 * tl;
   return { cam: [V3(-3.3, cy, townZ(cy) + 0.45), V3(-0.8, y + 9, townZ(y + 9) + 7.5), 17], post: [runFx(t, 8.6, 10.3)] }; };
 SHOT.s006 = (t, tl) => { kUse('s006'); GIANT_ON = true; GIANT.home = [GH0, -Math.PI / 2]; GIANT.keys = gKeysRam;
-  const J = kJ(t), f = facing(J), left = V3(-f.y, f.x, 0); const tgt = J.neck.clone().add(V3(0, 0, 0.05)).addScaledVector(left, 0.05);
+  const J = kJ(t), f = facing(J), left = V3(-f.y, f.x, 0); const tgt = J.hc.clone().add(V3(0, 0, -0.18)).addScaledVector(left, 0.05);
   return { cam: [tgt.clone().addScaledVector(left, 0.78).addScaledVector(f, 0.62).add(V3(0, 0, 0.05)), tgt, 34],
     render: t2 => { FX.split([...KPARTS, HAMMER, ...Object.values(MARKS), ...CRACK_MESH, TOFFEE], () => FX.speedBG(t2, { dir: 0.04, dark: 0.5 })); },
     over: [t2 => { const J2 = kJ(t2), [x, y] = prj(J2.hc), [x2, y2] = prj(J2.hip); FX.windLines(t2, [Math.min(x, x2) - 250, y - 160, 420, y2 - y + 300], { n: 16 });
@@ -313,7 +313,7 @@ const GH15 = V3(-1.2, KHIT.y + 9.5, townZ(KHIT.y + 9.5) - 0.4);
 const gPunch0 = PK(gStand, { LF: [0.15, G_SW], RF: [-0.2, -G_SW], hz: 0.5, lean: 0.55, hp: 0.4, RH: [-0.25, -0.5, 1.4], RHc: CURL.fist, LH: [0.3, 0.45, 0.55] });
 const gPunch1 = PK(gStand, { LF: [0.15, G_SW], RF: [-0.2, -G_SW], hz: 0.42, lean: 0.9, hp: 0.6, RH: [0.55, -0.12, 0.05], RHc: CURL.fist, LH: [0.3, 0.45, 0.35] });
 const gPunch = t => keyed0([[26.3, gPunch0], [T_FIST - 0.07, gPunch0], [T_FIST, gPunch1, 'snap'], [27.8, gPunch1], [28.7, PK(gPunch1, { RH: [0.4, -0.3, 0.7], lean: 0.7, hz: 0.48 }), 'io']], t);
-function fistOnChest(t) { if (t < T_FIST - 0.07) return; const J = kJ(Math.min(t, 27.8)), tgt = J.hip.clone().add(ap(J.Mc, 0.14, 0, 0.32)).add(V3(0, 1.9, 1.2)); const w = t < T_FIST ? ss((t - T_FIST + 0.07) / 0.07) : t < 27.8 ? 1 : 1 - ss((t - 27.8) / 0.5); fitGiant('R', t, tgt, w); }
+function fistOnChest(t) { if (t < T_FIST - 0.07) return; const J = kJ(Math.min(t, 27.8)), tgt = J.hip.clone().add(ap(J.Mc, 0.14, 0, 0.32)).add(V3(0, 0.9, 1.0)); const w = t < T_FIST ? ss((t - T_FIST + 0.07) / 0.07) : t < 27.8 ? 1 : 1 - ss((t - 27.8) / 0.5); fitGiant('R', t, tgt, w); }
 const G_FIST = { R: GIANT.lumps.find(L => L.bn === 'fistR'), L: GIANT.lumps.find(L => L.bn === 'fistL') };
 function fitGiant(sn, t, target, w = 1) { GIANT.hoffV = GIANT.hoffV || {}; const acc = V3(); for (let i = 0; i < 3; i++) { GIANT.hoffV[sn] = acc.clone(); GIANT._c.clear(); CK.poseGiant(GIANT, t); acc.add(target.clone().sub(G_FIST[sn].m.position)); } GIANT.hoffV[sn] = acc.multiplyScalar(w); GIANT._c.clear(); }
 SHOT.s015a = (t, tl) => { kUse('s015a'); GIANT_ON = true; GIANT.home = [GH15, -Math.PI / 2]; GIANT.keys = gPunch; GIANT.hoffV = {};
@@ -341,7 +341,7 @@ function bramKeys(t) { return keyed0(CK.hammerKeys(BRAMP, [29.3], { hit: [0.42, 
 function ghostRender(t) { // normal render without Bram, then Bram alone (screen blend, warm, soft): a memory of chunk 5 over the same crack
   setVis(BRAM, false); gl.render(scene, cam); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.filter = 'none'; g.drawImage(gl.domElement, 0, 0);
   const keep = new Set([...BRAM.all, ...BHAM.children, BHAM, ...BRAM.skirts.map(s => s.mesh), BRAM.o.face]); const saved = []; const bg = scene.background, fog = scene.fog;
-  for (const c of scene.children) { if (c.isLight) continue; saved.push([c, c.visible]); c.visible = keep.has(c); } setVis(BRAM, true); CK.pose(BRAM, t); BRAM.held.R.visible = true;
+  for (const c of scene.children) { if (c.isLight) continue; saved.push([c, c.visible]); c.visible = keep.has(c); } setVis(BRAM, true); CK.pose(BRAM, t); { const w = 1 - ss(Math.abs(t - 29.3) / 0.18); if (w > 0) CK.fit(BRAM, 'R', t, crackWorld(kJ(t), 0, 0), () => BHAM.userData.face(), w); } BRAM.held.R.visible = true;
   scene.background = hex('#000000'); scene.fog = null; gl.render(scene, cam); scene.background = bg; scene.fog = fog; for (const [c, v] of saved) c.visible = v; setVis(BRAM, false);
   const a = Math.sin(Math.PI * clamp((t - 28.75) / 1.6, 0, 1)) ** 0.7;
   g.save(); g.globalCompositeOperation = 'screen'; g.globalAlpha = 0.75 * a; g.filter = 'sepia(1) saturate(2.2) hue-rotate(-12deg) brightness(1.25) blur(1.5px)'; g.drawImage(gl.domElement, 0, 0); g.restore(); }
@@ -350,9 +350,9 @@ SHOT.s016 = (t, tl) => { kUse('s016'); const J = kJ(t), f = facing(J), right = V
   EMIT.push({ at: () => J.hip.clone().add(ap(J.Mc, 0.15, 0, 0.38)), t0: 28.7, t1: 30.5, n: 10, life: 1.2, rise: 0.6, spread: 0.08, size: 0.08, grow: 4, op: 0.4, col: '#9a9aa4', seed: 57 });
   return { cam: [tg.clone().addScaledVector(f, 2.1 - 0.7 * u).addScaledVector(right, 0.35).add(V3(0, 0, 0.2)), tg.clone().addScaledVector(right, 0.28).add(V3(0, 0, 0.12)), 30], crack: 1, render: ghostRender,
     post: [t2 => { const k = t2 - 29.3; if (k > 0 && k < 0.35) { const [x, y] = prj(crackWorld(kJ(t2), 0, 0)); g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 1 - k / 0.35; FX.star4(g, x, y, 60 + 200 * k, '#ffe0b0'); g.restore(); } }] }; };
-function crackFlames(J, u, t, step = 1) { const pts = []; CRACKS.forEach((c, i) => { const n = c.pts.length; for (let j = 0; j < n; j += step) { const v = j / (n - 1); if (v > u * (1.2 + c.lv * 0.4)) continue; pts.push([crackWorld(J, i, v).add(ap(J.Mc, 0.012, 0, 0)), 0.045 + 0.02 * Math.sin(i + j), i * 13 + j]); } }); return pts; }
+function crackFlames(J, u, t, step = 1) { const pts = []; CRACKS.forEach((c, i) => { const n = c.pts.length; for (let j = 0; j < n; j += step) { const v = j / (n - 1); if (v > u * (1.2 + c.lv * 0.4)) continue; pts.push([crackWorld(J, i, v).add(ap(J.Mc, 0.012, 0, 0)), 0.09 + 0.035 * Math.sin(i + j), i * 13 + j, (i + j) % 3 ? '#ffb45a' : '#9ac8ff']); } }); return pts; }
 function bodyFlames(J, u, t) { const pts = []; const segs = [['hip', 'neck', 7], ['shL', 'elL', 4], ['elL', 'wrL', 4], ['shR', 'elR', 3], ['elR', 'wrR', 3], ['hjL', 'knL', 3], ['knL', 'anL', 3], ['hjR', 'knR', 3], ['knR', 'anR', 3], ['neck', 'hc', 2]];
-  let k = 0; for (const [a, b, n] of segs) for (let i = 0; i < n; i++) { k++; if ((k * 0.37) % 1 > u) continue; const v = (i + 0.5) / n, p = J[a].clone().lerp(J[b], v), r = rng(k * 7); p.add(V3((r() - 0.5) * 0.12, (r() - 0.5) * 0.12, (r() - 0.5) * 0.08)); pts.push([p, 0.13 + 0.08 * r(), k]); }
+  let k = 0; for (const [a, b, n] of segs) for (let i = 0; i < n; i++) { k++; if ((k * 0.37) % 1 > u) continue; const v = (i + 0.5) / n, p = J[a].clone().lerp(J[b], v), r = rng(k * 7); p.add(V3((r() - 0.5) * 0.12, (r() - 0.5) * 0.12, (r() - 0.5) * 0.08)); pts.push([p, 0.24 + 0.14 * r(), k, k % 3 ? '#ff9a40' : '#a8ccff']); }
   return pts; }
 SHOT.s017 = (t, tl) => { kUse('s017'); const J = kJ(t), f = facing(J), right = V3(f.y, -f.x, 0), tg = crackWorld(J, 0, 0.3);
   const fu = clamp((t - 30.95) / 1.0, 0, 1), sm = clamp((t - 30.45) / 0.5, 0, 1);
@@ -361,14 +361,14 @@ SHOT.s017 = (t, tl) => { kUse('s017'); const J = kJ(t), f = facing(J), right = V
   return { cam: [tg.clone().addScaledVector(f, 0.62).addScaledVector(right, 0.12).add(V3(0, 0, 0.06)), tg, 42], crack: 1, flames: fu > 0 ? crackFlames(J, fu, t) : [] }; };
 SHOT.s018 = (t, tl) => { kUse('s018'); const J = kJ(t), f = facing(J), tg = J.hip.clone().add(V3(0, 0, 0.35)), fu = clamp((t - 32.75) / 0.8, 0, 1);
   EMIT.push({ at: () => J.hip.clone().add(V3(0, 0, 0.4)), t0: 32.75, t1: 34.6, n: 22, life: 1.2, rise: 1.2, spread: 0.5, size: 0.4, grow: 2, op: 0.25, col: '#e8e0e8', seed: 63 });
-  FLAMEL.intensity = 6; FLAMEL.position.copy(J.hip).addScaledVector(f, 0.4).add(V3(0, 0, 0.5));
+  FLAMEL.intensity = 3; FLAMEL.color.set('#ffb070'); FLAMEL.position.copy(J.hip).addScaledVector(f, 0.4).add(V3(0, 0, 0.5));
   return { cam: [tg.clone().addScaledVector(f, 2.7).add(V3(0, 0, 0.12)), tg, 34], crack: 1, flames: [...crackFlames(J, 1, t, 3), ...bodyFlames(J, fu, t)] }; };
 // ---------------------------------------------------------------- s019-s021: burning hands; the pull-out; what he left in the road
-KDEF.s019 = { home: [KHIT, Math.PI / 2 + 0.1], ground: true, pose: tl => KA({ hz: 0.82, lean: 0.02, hp: 0.16, LF: [0.1, 0.14], RF: [-0.1, -0.14], LH: [0.4, 0.22, 1.42], RH: [0.4, -0.22, 1.4], cL: 0.25, cR: 0.25, prL: -1.2, prR: -1.2, wfL: -0.3, wfR: -0.3, poleL: [-0.4, 0.9, -0.3], poleR: [-0.4, -0.9, -0.3], idle: 0.6 }) };
-SHOT.s019 = (t, tl) => { kUse('s019'); const J = kJ(t), f = facing(J), tg = J.hc.clone().add(V3(0, 0, -0.12));
-  FLAMEL.intensity = 7; FLAMEL.position.copy(J.wrL.clone().lerp(J.wrR, 0.5)).addScaledVector(f, 0.05);
+KDEF.s019 = { home: [KHIT, Math.PI / 2 + 0.1], ground: true, pose: tl => KA({ hz: 0.82, lean: 0.02, hp: 0.16, LF: [0.1, 0.14], RF: [-0.1, -0.14], LH: [0.36, 0.17, 1.14], RH: [0.36, -0.17, 1.12], cL: 0.3, cR: 0.3, prL: -2.4, prR: -2.4, wfL: 0.2, wfR: 0.2, hp: 0.38, poleL: [-0.4, 0.9, -0.3], poleR: [-0.4, -0.9, -0.3], idle: 0.6 }) };
+SHOT.s019 = (t, tl) => { kUse('s019'); const J = kJ(t), f = facing(J), tg = J.hc.clone().add(V3(0, 0, -0.3));
+  FLAMEL.intensity = 4; FLAMEL.position.copy(J.wrL.clone().lerp(J.wrR, 0.5)).addScaledVector(f, 0.05);
   const pts = []; for (const s of ['L', 'R']) for (let i = 0; i < 7; i++) { const r = rng(i + (s === 'L' ? 0 : 9)), p = J['wr' + s].clone().lerp(J['el' + s], -0.2 + 0.25 * r()).add(V3((r() - 0.5) * 0.1, (r() - 0.5) * 0.1, (r() - 0.3) * 0.06)); pts.push([p, 0.09 + 0.05 * r(), i * 3 + (s === 'L' ? 1 : 2)]); }
-  return { cam: [tg.clone().addScaledVector(f, 1.05 - 0.08 * tl).add(V3(0, 0, -0.02)), tg, 40], crack: 1, flames: [...pts, ...bodyFlames(J, 0.6, t)],
+  return { cam: [tg.clone().addScaledVector(f, 1.6 - 0.1 * tl).add(V3(0, 0, 0.05)), tg, 38], crack: 1, flames: [...pts, ...bodyFlames(J, 0.6, t)],
     render: t2 => FX.split([...KPARTS, HAMMER, ...Object.values(MARKS), ...CRACK_MESH, ...FLAMES], () => FX.bokehBG(t2, { blur: 22, dark: 0.7 })) }; };
 const KSTAG = V3(-1.6, 14.6, townZ(14.6));
 KDEF.s020 = { home: [KSTAG, -Math.PI / 2 + 0.15], ground: true, pose: tl => { const w = kWalk(tl, { v: 1.2, Tc: 1.1, lift: 0.06 }); return add(w, { lean: 0.15, hp: 0.25, roll: 0.12 * Math.sin(tl * 2.6), LH: [0.2, 0.3, 1.0], cL: 0.3, RH: [0.15, -0.3, 0.95] }); } };
