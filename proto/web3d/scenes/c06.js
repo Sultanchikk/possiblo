@@ -225,7 +225,7 @@ const PARTS = {};
   // s006 near misses: five passers-by hands reach toward his stone hand and snap away a few cm short (people out of frame)
   PARTS.miss = [['#f0c8a0', '#3a6a9a'], ['#c89068', '#7a3a2a'], ['#e8b890', '#4a4a4a'], ['#a87050', '#2a6a4a'], ['#f4d0b0', '#8a6a2a']].map(([sk, cl]) => {
     const sm = toon(sk, '#6a4030', { rim: '#ffffff' }), slm = toon(cl, '#101820', { rim: '#ffffff' });
-    const sl = M(geo(...capsuleGeo(0.5, 0.042, 0.046, 12, 4)), slm, 0.004); sl.visible = false;
+    const sl = M(geo(...capsuleGeo(1.4, 0.042, 0.05, 12, 4)), slm, 0.004); sl.visible = false;
     const H = CK.makeHand([], sm, null, 0.003); CK.handVisible(H, false); return { sl, H }; });
   // stone flowing up Vey's arm while he takes the fountain; the new crack on his jaw; grit and soot
   const cm2 = CK.CONC(); PARTS.flow = Array.from({ length: 26 }, () => { const m = M(CK.lumpGeo(0.05, 0.045, 0.04, Math.floor(r() * 999), 0.3, 10, 7), cm2, 0.003); m.visible = false; return { m, ph: r(), k: 0.6 + r() * 0.8 }; });
@@ -261,7 +261,7 @@ S(5.7, 7.3, 'c06_s004', 'square', { cam: (t, u) => { const J = vAt(t), sd = V3(-
 S(7.3, 8.4, 'c06_s005', 'square', { cam: (t, u) => { const J = vAt(t), sd = V3(-VDIR.y, VDIR.x, 0); const pc = vey.hands.R.frame.Wr.clone().add(V3(0, 0, -0.07)); look(pc.clone().addScaledVector(sd, -0.95).addScaledVector(VDIR, 0.35).add(V3(0, 0, -0.25)), pc.clone().add(V3(0, 0, -0.14)), 32); }, dof: 6, fg: () => C_ALL(vey),
   ov: (t) => popText(t, 7.45, '19', [W * 0.72, H * 0.3], 150) });
 // s006 track at hand height: every hand that comes near curves away; odometer "6 YEARS"
-S(8.4, 10.78, 'c06_s006', 'square', { cam: (t, u) => { const J = vAt(t), sd = V3(-VDIR.y, VDIR.x, 0); look(J.wrR.clone().addScaledVector(sd, -1.6).add(V3(0, 0, 0.15)), J.wrR.clone().addScaledVector(VDIR, 0.5), 26); }, dof: 3, fg: () => C_ALL(vey),
+S(8.4, 10.78, 'c06_s006', 'square', { cam: (t, u) => { const J = vAt(t), sd = V3(-VDIR.y, VDIR.x, 0); look(J.wrR.clone().addScaledVector(sd, -1.6).add(V3(0, 0, 0.15)), J.wrR.clone().addScaledVector(VDIR, 0.5), 26); }, dof: 3, fg: () => C_ALL(vey).concat(PARTS.miss ? PARTS.miss.flatMap(({ sl, H }) => [sl, H.palm, ...H.f.flat(), ...H.th]) : []),
   ov: (t) => FX.odometer(t, { t0: 9.0, value: 6, suffix: ' YEARS', at: [W * 0.6, H * 0.22], anchor: vAt(t).wrR.clone(), size: 100, dur: 0.9, hold: 0.8 }) });
 // s007 TOUCH COUNT, inverted: his open stone palm, a cold grey ring ticks once and waits
 S(10.78, 13.07, 'c06_s007', 'square', { cam: (t, u) => { const h = vey.hands.R.frame, J = vAt(t), pc = h.Wr.clone().addScaledVector(h.d, 0.08); look(pc.clone().add(ap(J.Y, 0.45, -0.55, 0.42 - 0.05 * u)), pc, 36 + 4 * u); }, dof: 7, fg: () => C_ALL(vey),
@@ -442,10 +442,10 @@ function ghostAt(t, st) {
   const gOn = t >= 30.1 && t < 30.7; show(PARTS.ghost, gOn);
   if (gOn) { const h = vey.hands.R.frame, k = EASE.out(clamp((t - 30.1) / 0.35, 0, 1)); CK.poseHand(PARTS.ghost, h.Wr.clone().add(V3(0, 0, 0.35 * k)), h.d, h.n.clone().negate(), -1, { RHc: CURL.open }, 'R', vScale(st) * 1.25);
     const c = clamp((t - 30.35) / 0.25, 0, 1); PARTS.ghostM.color.copy(hex('#e8eef8').lerp(hex('#a8a49a'), c)); PARTS.ghostM.opacity = 0.55 + 0.4 * c; }
-  { const on6 = Sh.id === 'c06_s006', TI = [8.62, 9.05, 9.5, 9.92, 10.32], wr = vey.hands.R.frame.Wr.clone(), sd = V3(-VDIR.y, VDIR.x, 0);
-    const DIRS = [[0.6, 0.8, 0.1], [0.9, -0.3, 0.3], [0.55, 0.55, -0.25], [0.35, -0.9, 0.05], [0.8, 0.25, 0.45]];
+  { const on6 = t >= 8.4 && t < 10.78, TI = [8.62, 9.05, 9.5, 9.92, 10.32], wr = vAt(t).wrR.clone(), sd = V3(-VDIR.y, VDIR.x, 0);
+    const DIRS = [[-0.5, 0.8, 0.1], [-0.7, -0.5, 0.3], [-0.45, 0.6, -0.3], [-0.3, -0.9, 0.05], [-0.6, 0.3, 0.45]];   /* from the camera side: from behind him they hid behind the coat */
     PARTS.miss.forEach(({ sl, H }, i) => { const p = (t - TI[i]) / 0.5, vis = on6 && p > 0 && p < 1; sl.visible = vis; CK.handVisible(H, vis); if (!vis) return;
-      const [a1, b1, c1] = DIRS[i], dir = sd.clone().multiplyScalar(a1).addScaledVector(VDIR, b1).add(V3(0, 0, c1)).normalize();
+      const [a1, b1, c1] = DIRS[i], toC = cam.position.clone().sub(wr).setZ(0).normalize(), rt = V3(-toC.y, toC.x, 0), dir = toC.clone().multiplyScalar(-a1).addScaledVector(rt, b1).add(V3(0, 0, c1)).normalize();   /* camera-relative: toward the lens and across the frame */
       const gap = p < 0.62 ? 0.05 + 0.55 * (1 - EASE.out(p / 0.62)) : 0.05 + 0.8 * EASE.out(clamp((p - 0.62) / 0.14, 0, 1));   // slow reach, 2-frame snap back
       const tip = wr.clone().addScaledVector(dir, gap), wrst = tip.clone().addScaledVector(dir, 0.16);
       sl.position.copy(wrst); sl.quaternion.setFromUnitVectors(V3(0, 0, 1), dir);

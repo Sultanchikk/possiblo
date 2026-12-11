@@ -97,6 +97,9 @@ Every session adds what it learned here, so the next session starts smarter. New
 - A scratch insert where both hands met in front of the belly fused into one lump → hold the scratched forearm out level, shoot it side-on, and end the scratch line at the hand's projection on the forearm axis; a white line on a white highlight needs a dark edge.
 - A strip script given a relative output dir after a `cd` writes nowhere → pass absolute paths to render scripts.
 
+- New props in a shot whose `fg` lists the cast render behind the cast (the fg layer is drawn over everything) → add every new mesh that must sit in front to that shot's `fg` list.
+- A palm resting on a rim seen from above the rim plane reads as hovering or pointing → for contact on a thin edge put the camera at rim height so the edge is a line under the palm.
+
 ## Chunks c07-c09 (ch-d, 2026-12-11)
 - A giant (Vey, 3 m) in a 3.6 m room blocks every camera placed "in front of the action" → put the camera behind the small character (Bram) and shoot past him at the giant; check each still for a foreground body filling the frame → `scenes/c08.js` s002b/s002d.
 - A dent/normal built from `armDir × up` breaks when the arm hangs straight down (zero cross product) → build normals from the body frame (`ap(J.Mc, 1, 0, 0)`) projected off the bone → c08 `DENT`.
