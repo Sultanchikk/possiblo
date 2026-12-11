@@ -7,7 +7,7 @@ KEYS = { K: [[0, P({ LH: [0.03, 0.22, 0.86], RH: [0.03, -0.22, 0.86], twist: 0, 
 const SHOTS = [
   [V3(3.6, -6.5, 1.5), V3(-0.4, 4, 0.9), 24, true],       // c03_s019 wide: the jetty, Kirito at the end (for scale), the lake, the far shore
   [V3(-1.2, -5.0, 0.95), V3(-4.5, -2.6, 0.5), 28, false],  // the bank: reeds, lily pads, dragonflies
-  [V3(1.5, 9.5, 12.0), V3(0.3, 4.5, 0), 26, false],        // c03_s021 high (45°) over the water off the jetty end
+  [V3(0.5, 6.5, 13.0), V3(-0.8, 0.5, 0), 24, false],        // c03_s021 high over the water: jetty, boat, shallows, reeds and the bank in frame
 ];
 function renderFrame(t) {
   cache.clear(); const i = clamp(Math.floor(t), 0, SHOTS.length - 1), [p, tg, lens, kir] = SHOTS[i], k = t - i;

@@ -35,7 +35,7 @@ const SCHOOL_SET = await (async () => {
   };
   const MT = {
     floor: tmat(rep(TX.terrazzo, 3, 20), '#6a6860', { mid: '#a8a498' }), wall: toon('#e8e4d4', '#8a8678', { rimAmt: 0, mid: '#c0bcac' }), wallLow: toon('#6a8aa0', '#2a3a48', { rimAmt: 0, mid: '#4a6a80' }),
-    ceil: tmat(rep(TX.ceil, 3, 24), '#8a8a84', { mid: '#c0c0b8' }), steel: toon('#c8d0d8', '#4a5058', { rim: '#ffffff', rimAmt: 0.9, mid: '#8a929a' }), dark: toon('#3a3a40', '#121216', { rim: '#ffffff', rimAmt: 0.5 }),
+    ceil: tmat(rep(TX.ceil, 3, 24), '#b4b4ac', { mid: '#d2d2ca' }), steel: toon('#c8d0d8', '#4a5058', { rim: '#ffffff', rimAmt: 0.9, mid: '#8a929a' }), dark: toon('#3a3a40', '#121216', { rim: '#ffffff', rimAmt: 0.5 }),
     red: toon('#d83a2a', '#5a1008', { rim: '#ffffff', rimAmt: 0.7 }), wood: toon('#a87040', '#3a2008', { rim: '#ffffff', rimAmt: 0.4 }), tube: flatM('#f4fbff', 1.25),
   };
   const lockerSide = toon('#3a6aa0', '#1e3452', { rimAmt: 0, mid: '#345e90' }); let LNUM = 101;   // no rim on lockers: the corridor sees them at grazing angles, where the rim tinted them lavender
@@ -63,6 +63,21 @@ const SCHOOL_SET = await (async () => {
     plane(1.4, 0.9, tmat(TX.board, '#4a3218', { mid: '#8a6a40' }), V3(CW - 0.02, 12.2, 1.55), V3(-1, 0, 0));
     // tubes: fittings every 2 m; one flickers
     window.TUBES = []; for (let y = 1.5; y < CL; y += 2.0) { box(0.3, 1.3, 0.06, MT.steel, [0, y, CHT - 0.03], 0.002); const tb = cyl(0.025, 1.2, MT.tube, [0, y, CHT - 0.08], 0, 10); tb.rotation.set(0, 0, 0); tb.geometry = new THREE.CylinderGeometry(0.025, 0.025, 1.2, 10); tb.children.length = 0; window.TUBES.push(tb); }
+    // the near end: double doors with push bars and wired glass, an EXIT sign, a trophy case
+    { const dm = tmat(TX.door, '#4a2a10', { mid: '#7a5028' }); for (const sx of [-0.52, 0.52]) { const d = plane(1.0, 2.2, dm, V3(sx, 0.015, 1.1), V3(0, 1, 0)); void d; box(0.8, 0.05, 0.05, MT.steel, [sx, 0.06, 1.05], 0.002); }
+      box(2.2, 0.08, 0.1, MT.dark, [0, 0.03, 2.25], 0.002); box(0.06, 0.08, 2.25, MT.dark, [0, 0.03, 1.12], 0.002);
+      const ex = texCanvas(256, 96, (c, w, h) => { c.fillStyle = '#1a7a3a'; c.fillRect(0, 0, w, h); c.fillStyle = '#ffffff'; c.font = '900 64px "PB Display", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('EXIT', w / 2, h / 2 + 3); });
+      plane(0.5, 0.19, new THREE.MeshBasicMaterial({ map: ex }), V3(0, 0.04, 2.55), V3(0, 1, 0));
+      const tc = M(new THREE.BoxGeometry(0.4, 1.2, 1.4), toon('#7a4a2a', '#2a1408', { rim: '#ffd8a0', rimAmt: 0.4 }), 0.003); tc.position.set(-(CW - 0.2), 0.75, 1.3);
+      for (let k = 0; k < 4; k++) { const cup = M(new THREE.LatheGeometry([[0.0, 0], [0.05, 0], [0.02, 0.05], [0.02, 0.1], [0.07, 0.16], [0.08, 0.24]].map(([x, y]) => new THREE.Vector2(x, y)), 16), toon('#f0c040', '#6a4a08', { rim: '#ffffff', rimAmt: 1 }), 0.0015); cup.rotation.x = Math.PI / 2; cup.position.set(-(CW - 0.42), 0.35 + k * 0.28, 1.4 + (k % 2) * 0.32); } }
+    // posters and a clock above the lockers, a drinking fountain between the banks
+    { const POST = [['SCIENCE FAIR', '#2a7ad8'], ['READ MORE', '#d84a3a'], ['CHESS CLUB', '#3a9a4a'], ['BE KIND', '#e0a020'], ['SPRING CONCERT', '#7b52dc'], ['RECYCLE', '#2a9a8a']];
+      POST.forEach(([txt, col], i) => { const tx = texCanvas(256, 340, (c, w, h) => { c.fillStyle = col; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(255,255,255,0.9)'; c.font = '900 40px "PB Display", sans-serif'; c.textAlign = 'center'; const words = txt.split(' '); words.forEach((wd, k) => c.fillText(wd, w / 2, 80 + k * 46));
+          const r = rng(30 + i); for (let k = 0; k < 6; k++) { c.fillStyle = `rgba(255,255,255,${0.3 + r() * 0.4})`; c.beginPath(); c.arc(40 + r() * (w - 80), 200 + r() * 110, 10 + r() * 24, 0, 7); c.fill(); } c.fillStyle = '#d0d0d0'; c.beginPath(); c.arc(w / 2, 10, 6, 0, 7); c.fill(); });
+        const s2 = i % 2 ? 1 : -1, y = 3 + i * 3.1; plane(0.5, 0.66, toon('#ffffff', '#8a8a8a', { map: tx, rimAmt: 0 }), V3(s2 * (CW - 0.015), y, 2.45), V3(-s2, 0, 0)); });
+      const ck = texCanvas(128, 128, (c, w, h) => { c.fillStyle = '#ffffff'; c.beginPath(); c.arc(64, 64, 60, 0, 7); c.fill(); c.strokeStyle = '#222'; c.lineWidth = 7; c.stroke(); c.lineWidth = 5; c.beginPath(); c.moveTo(64, 64); c.lineTo(64, 26); c.stroke(); c.beginPath(); c.moveTo(64, 64); c.lineTo(94, 74); c.stroke(); });
+      plane(0.34, 0.34, new THREE.MeshBasicMaterial({ map: ck }), V3(0, CL - 0.08, 2.55), V3(0, -1, 0));
+      const df = M(new RoundedBoxGeometry(0.3, 0.45, 0.25, 2, 0.04), MT.steel, 0.002); df.position.set(CW - 0.23, 13.2, 0.95); box(0.2, 0.1, 0.7, MT.steel, [CW - 0.12, 13.2, 0.45], 0.002); }
     // bin, bench, extinguisher, a ball
     const bin = cyl(0.2, 0.55, MT.steel, [CW - 0.6, 16.5, 0.275], 0.003, 20); bin.rotation.x = 0; bin.geometry = new THREE.CylinderGeometry(0.2, 0.17, 0.55, 20); bin.geometry.rotateX(Math.PI / 2); bin.children[0].geometry = bin.geometry;
     const bench = box(0.4, 1.6, 0.06, MT.wood, [-(CW - 0.62), 18.6, 0.45], 0.003); void bench; for (const dy of [-0.7, 0.7]) box(0.36, 0.05, 0.45, MT.steel, [-(CW - 0.62), 18.6 + dy, 0.22], 0.002);

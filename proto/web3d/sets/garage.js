@@ -73,6 +73,16 @@ const GARAGE_SET = await (async () => {
       box(GW * 2 + 0.8, 0.5, 0.12, toon('#4a3a44', '#140e14', { rim: '#8a7aa8', rimAmt: 0.6 }), [0, -0.2, GH + 0.25], 0.004);
       box(GW * 2 + 0.8, 0.12, 0.1, MT.steel, [0, -0.45, GH + 0.15], 0.003); box(0.07, 0.07, GH + 0.1, MT.steel, [GW + 0.3, -0.45, (GH + 0.1) / 2], 0.002);
       for (const x of [-1.5, 1.5]) box(0.12, 0.08, 2.25, MT.wood, [x * 0.92, -0.04, 1.12], 0.003); }
+    // outside details: a lit wall lamp over the door (motivates the light on the siding), a side window with the kitchen glow, two wheelie bins, a house number
+    { const lampBox = M(new RoundedBoxGeometry(0.16, 0.12, 0.22, 2, 0.02), MT.dark, 0.002); lampBox.position.set(1.75, -0.08, 2.35);
+      const lampGlass = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.08, 0.14), flatM('#ffd890', 1.4)); lampGlass.position.set(1.75, -0.15, 2.33); scene.add(lampGlass);
+      const wl = new THREE.PointLight(hex('#ffcf80'), 2.2, 5, 1.6); wl.position.set(1.75, -0.4, 2.3); scene.add(wl);
+      const winTex = texCanvas(256, 192, (c, w, h) => { c.fillStyle = '#ffc870'; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(160,80,30,0.45)'; c.fillRect(0, h * 0.55, w, h * 0.45); c.fillStyle = 'rgba(80,40,20,0.6)'; c.fillRect(w * 0.15, h * 0.1, w * 0.25, h * 0.5);
+        c.fillStyle = '#e8e2d4'; c.fillRect(w / 2 - 4, 0, 8, h); c.fillRect(0, h / 2 - 4, w, 8); c.fillStyle = 'rgba(255,240,210,0.5)'; c.fillRect(0, 0, w, 12); });
+      plane(1.0, 0.75, new THREE.MeshBasicMaterial({ map: winTex }), V3(-2.3, -0.035, 1.6), V3(0, -1, 0)); box(1.1, 0.06, 0.06, MT.door, [-2.3, -0.06, 1.2], 0.002); box(1.1, 0.06, 0.06, MT.door, [-2.3, -0.06, 2.0], 0.002);
+      for (const [x, col] of [[2.35, '#2a5a3a'], [2.95, '#4a4a52']]) { const bin = M(new RoundedBoxGeometry(0.55, 0.6, 1.05, 2, 0.04), toon(col, '#101414', { rim: '#ffd890', rimAmt: 0.5 }), 0.003); bin.position.set(x, -0.5, 0.52); const lid = M(new RoundedBoxGeometry(0.6, 0.66, 0.06, 2, 0.02), toon(col, '#101414'), 0.002); lid.position.set(x, -0.5, 1.07); }
+      const num = texCanvas(128, 128, (c, w, h) => { c.fillStyle = '#2a2a2e'; c.fillRect(0, 0, w, h); c.fillStyle = '#e8dcc0'; c.font = '900 92px "PB Display", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('14', w / 2, h / 2 + 4); });
+      plane(0.22, 0.22, new THREE.MeshBasicMaterial({ map: num }), V3(1.75, -0.035, 2.0), V3(0, -1, 0)); }
     // rafters and the bulb cord
     for (let y = 0.8; y < GL; y += 1.0) box(GW * 2, 0.08, 0.16, MT.wood, [0, y, GH - 0.08], 0.003);
     // ---- outside: driveway, street lamp, neighbour's house with a lit window
@@ -101,7 +111,7 @@ const GARAGE_SET = await (async () => {
     const nb = box(0.34, 0.25, 0.015, MT.blue, [0.35, 5.4, 0.945], 0.002); void nb; const pg = plane(0.32, 0.23, tmat(TX.note, '#8a8270'), V3(0.35, 5.4, 0.954), V3(0, 0, 1), V3(0, 1, 0)); pg.rotation.z += 0.1;
     const bag = M(new RoundedBoxGeometry(0.25, 0.16, 0.32, 2, 0.02), MT.card, 0.002); bag.position.set(0.95, 5.55, 1.1); plane(0.24, 0.3, tmat(TX.bag, '#6a4a24'), V3(0.95, 5.468, 1.1), V3(0, -1, 0));
     const ball = M(new THREE.SphereGeometry(0.11, 24, 16), MT.red, 0.003); ball.position.set(-0.45, 5.35, 1.05);
-    const glass = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.8), new THREE.MeshBasicMaterial({ color: hex('#bfe0ff'), transparent: true, opacity: 0.18, side: THREE.DoubleSide })); glass.position.set(-0.75, 5.72, 1.33); glass.rotation.set(Math.PI / 2 - 0.22, 0, 0.0);   // stands on the bench, leaning back against the pegboard scene.add(glass);
+    const glass = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.8), new THREE.MeshBasicMaterial({ color: hex('#bfe0ff'), transparent: true, opacity: 0.18, side: THREE.DoubleSide })); glass.position.set(-0.75, 5.72, 1.33); glass.rotation.set(Math.PI / 2 - 0.22, 0, 0.0); scene.add(glass);   // stands on the bench, leaning back against the pegboard
     const gEdge = new THREE.LineSegments(new THREE.EdgesGeometry(glass.geometry), new THREE.LineBasicMaterial({ color: hex('#e8f6ff') })); glass.add(gEdge);
     const cooler = M(new RoundedBoxGeometry(0.6, 0.4, 0.4, 3, 0.03), toon('#2a8ad8', '#0a2a50', { rim: '#d0f0ff', rimAmt: 0.7 }), 0.003); cooler.position.set(-2.2, 4.6, 0.2);
     const ice = M(new RoundedBoxGeometry(0.4, 0.28, 0.22, 2, 0.03), toon('#e0f6ff', '#7ab0d0', { rim: '#ffffff', rimAmt: 1 }), 0.002); ice.position.set(-2.2, 4.6, 0.48);
@@ -122,7 +132,7 @@ const GARAGE_SET = await (async () => {
   }
   function lighting() {
     const L = new THREE.PointLight(hex('#ffbe6a'), 3.2, 7, 2.0); L.castShadow = true; L.shadow.mapSize.set(1024, 1024); L.shadow.bias = -0.002; L.shadow.radius = 2; scene.add(L); window.BULBL = L;
-    const street = new THREE.SpotLight(hex('#ffd890'), 16, 14, 0.7, 0.9, 1.4); street.position.set(-3.1, -2.2, 4.8); street.target.position.set(-2.4, -2.6, 0); scene.add(street); scene.add(street.target);
+    const street = new THREE.SpotLight(hex('#ffd890'), 10, 14, 0.55, 0.9, 1.4); street.position.set(-3.1, -2.2, 4.8); street.target.position.set(-2.4, -2.6, 0); scene.add(street); scene.add(street.target);
     const moon = new THREE.DirectionalLight(hex('#5a70b0'), 0.12); moon.position.set(3, -6, 6); scene.add(moon);
   }
   function live(t) {
