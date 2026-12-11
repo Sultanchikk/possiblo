@@ -181,7 +181,7 @@ SHOT.s003 = (t, tl) => { kUse('s003'); CROWD_ON = 's003'; LIL_ON = true; LIL.hom
 let CONTACT = V3();
 const TC1 = { t0: 6.85, ticks: [0.3, 0.62, 0.94], color: 'purple', tint: '#e8f0f8', r: 150 };
 SHOT.s004 = (t, tl) => { kUse('s004');
-  const off = V3(-0.55, 0.25, 0.1), camP = CONTACT.clone().add(off), tgt = CONTACT.clone().add(V3(0.02, 0.06, -0.01));   // side-on to the post face he touches: post, fingertip, his hand in one line
+  const off = V3(-0.2, 0.55, 0.12), camP = CONTACT.clone().add(off), tgt = CONTACT.clone().add(V3(0.02, 0.06, -0.01));
   return { cam: [camP.addScaledVector(off.clone().normalize(), -0.05 * tl), tgt, 36],
     post: [t2 => { const r = FX.touchCount(t2, Object.assign({ at: CONTACT }, TC1)); }] }; };
 SHOT.s004e = (t, tl) => { kUse('s004e'); const J = kJ(t), f = facing(J), right = V3(f.y, -f.x, 0);
@@ -431,8 +431,11 @@ const crowdHome0 = crowdHome;
 // ================================================================ load-time fits
 // 1. the index fingertip flat on the lamp post (s004): move the hand target until the tip sits on the post's skin facing Kirito
 { kUse('s004'); const tk = 7.2; const surf = (p) => { const d = V3(p.x - POST.x, p.y - POST.y, 0); const L = d.length() || 1; return V3(POST.x + d.x / L * 0.072, POST.y + d.y / L * 0.072, p.z); };
-  for (let it = 0; it < 8; it++) { cache.clear(); poseChar(KC, tk); const o = KC.o, tip = o.f1bL.position.clone().add(V3(0, 0, 1).applyQuaternion(o.f1bL.quaternion).multiplyScalar(0.04));
-    const want = surf(V3(tip.x, tip.y, POST.z + 1.22)), dd = want.sub(tip); TOUCH.LH = [TOUCH.LH[0] + (dd.x * Math.cos(KPYAW) + dd.y * Math.sin(KPYAW)), TOUCH.LH[1] + (-dd.x * Math.sin(KPYAW) + dd.y * Math.cos(KPYAW)), TOUCH.LH[2] + dd.z];
+  const fb = KC.o.f1bL.geometry; fb.computeBoundingBox();   // the drawn fingertip: the end of the last index bone farther from the palm
+  for (let it = 0; it < 8; it++) { cache.clear(); poseChar(KC, tk); const o = KC.o, zq = V3(0, 0, 1).applyQuaternion(o.f1bL.quaternion), sz = o.f1bL.scale.z, eA = o.f1bL.position.clone().addScaledVector(zq, fb.boundingBox.max.z * sz), eB = o.f1bL.position.clone().addScaledVector(zq, fb.boundingBox.min.z * sz);
+    const tip = eA.distanceTo(o.glL.position) > eB.distanceTo(o.glL.position) ? eA : eB, fdir = tip.clone().sub(o.glL.position).normalize();
+    /* the finger must point INTO the post: the tip goes where the finger's own line meets the post skin (nearest-point fitting slid it along the face and past the edge) */
+    const fh = fdir.clone().setZ(0).normalize(), want = V3(POST.x - fh.x * 0.075, POST.y - fh.y * 0.075, POST.z + 1.22), dd = want.sub(tip); TOUCH.LH = [TOUCH.LH[0] + (dd.x * Math.cos(KPYAW) + dd.y * Math.sin(KPYAW)), TOUCH.LH[1] + (-dd.x * Math.sin(KPYAW) + dd.y * Math.cos(KPYAW)), TOUCH.LH[2] + dd.z];
     if (it === 7) { CONTACT = surf(tip); console.log('post fit err', dd.length().toFixed(4)); } } }
 // 2. the ram: ray from Kirito's lane at shoulder height into the giant's right shin; contact point, his hip x at the hit, the run clock
 { GIANT.home = [GH0, -Math.PI / 2]; GIANT.keys = gKeysRam; poseGiantAt(T_RAM);
