@@ -160,7 +160,7 @@ KDEF.s017 = KDEF.s016; KDEF.s018a = { home: [KB0, -2.3], ground: true, pose: tl 
 const PDIR = Math.atan2(KP.y - KB0.y, KP.x - KB0.x), PLEN = KB0.distanceTo(KP);
 const PUNCH0 = KA({ hx: PLEN, hz: 0.62, lean: 0.35, twist: 0.5, hp: 0.2, LF: [PLEN + 0.35, 0.2], RF: [PLEN - 0.45, -0.16], RH: [0.15, -0.35, 1.3], cR: 1, LH: [0.2, 0.3, 0.9], cL: 1, poleR: [-0.6, -1, 0.2], idle: 0 });
 const PUNCH1 = KA({ hx: PLEN + 0.1, hz: 0.48, lean: 0.95, twist: -0.4, hp: 0.35, LF: [PLEN + 0.35, 0.2], RF: [PLEN - 0.45, -0.16], RH: [0.58, -0.12, 0.1], cR: 1, LH: [-0.1, 0.35, 0.8], cL: 1, poleR: [-0.4, -0.8, -0.4], idle: 0,
-  wR: (() => { const q = KP.clone().add(V3(Math.cos(PDIR) * 0.55, Math.sin(PDIR) * 0.55, 0)); return [q.x, q.y, RGZ(q.x, q.y) - 0.08, 1]; })() });   // the fist goes into the bank (world target)
+  wR: (() => { const q = KP.clone().add(V3(Math.cos(PDIR) * 0.8, Math.sin(PDIR) * 0.8, 0)); return [q.x, q.y, RGZ(q.x, q.y) - 0.08, 1]; })() });   // the fist goes into the bank (world target)
 const punchPose = t => { if (t < 40.15) return add(STANDK, { hp: 0.1, LH: [0.25, 0.22, 1.05], cL: 1, RH: [-0.05, -0.28, 1.1], cR: 1 });
   if (t < 40.72) { const r = kRun(t - 40.15, { v: (PLEN - 0.2) / 0.57, Tc: 0.42 }); return add(r, { hx: Math.min(r.hx, PLEN - 0.2), RH: [-0.15, -0.28, 1.15], cR: 1 }); }
   return keyed0([[40.72, add(PUNCH0, { hx: PLEN - 0.2 })], [T_PUNCH - 0.066, PUNCH0, 'out'], [T_PUNCH, PUNCH1, 'snap'], [99, PUNCH1]], t); };
