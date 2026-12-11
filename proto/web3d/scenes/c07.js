@@ -146,7 +146,7 @@ function bramTrack() {
   const wipe = (k) => PK(BRAM0, { lean: 0.08, hp: -0.18, LH: [0.3, 0.08, 1.0], RH: [0.3, -0.06, 1.02 + 0.03 * Math.sin(k)], LHc: CURL.hold, RHc: CURL.hold, LHr: 0.6, RHr: 0.6, poleL: [-0.4, 0.8, -0.6], poleR: [-0.4, -0.8, -0.6] });
   keys.push([at('s009'), wipe(0)], [at('s009', 0.5), wipe(2)], [at('s009', 1.0), wipe(4)], [at('s009', 1.5), wipe(6)], [at('s011') - 0.01, wipe(7)]);
   const free = PK(BRAM0, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip, RHa: 0.1, LH: [0.1, 0.22, 0.78], LHc: CURL.relax });
-  const reach = PK(BRAM0, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip, hyw: 0.45, twist: 0.35, lean: 0.16, hx: 0.84, hy: 1.0, LF: [1.06, 1.17], RF: [0.5, 0.69], LH: [0.46, 0.42, 1.36], LHc: CURL.open, LHr: 1.4, hp: -0.25, poleL: [-0.5, 1, -0.2] });
+  const reach = PK(BRAM0, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip, hyw: 0.45, twist: 0.35, lean: 0.16, hx: 0.5, hy: 1.42, LF: [0.72, 1.59], RF: [0.16, 1.11], LH: [0.46, 0.42, 1.36], LHc: CURL.open, LHr: 1.4, hp: -0.25, poleL: [-0.5, 1, -0.2] });
   const settle = PK(reach, { hx: 0.5, hy: 0.42, LF: [0.72, 0.62], RF: [0.2, 0.14], hyw: 0.75, twist: 0.08, lean: 0.1, hp: -0.12, LH: [0.45, 0.1, 1.1], poleL: [-0.5, 1, -0.4], RH: [0.16, -0.34, 0.8], RHa: 0.05, poleR: [-0.3, -1, -0.3] });
   keys.push([at('s011'), free], [T.reach - 0.1, free], [T.catch - 0.04, reach, 'out'], [T.catch, PK(reach, { LHc: CURL.grip }), 'snap'],
     [at('s012', 1.8), PK(settle, { LHc: CURL.grip }), 'io'], [T.letgo - 0.2, PK(settle, { LHc: CURL.grip, LH: [0.44, 0.1, 1.08] })],
@@ -345,7 +345,8 @@ shot(at('s011'), 's011', (t, k) => {
   } else {
     // along the wall from the window end: Bram, the caught iron wrist and Kirito's face spread left to right; the hammer on the nail at the edge
     const hh = chdHand(t, 1.4), u = clamp((k - 0.78) / 0.22, 0, 1), tg = J.neck.clone().lerp(J.wrL, 0.5).add(V3(0, 0, 0.12));
-    { const w = J.wrL; const hd = J.hc.clone().lerp(CK.rigC(BR, t).hc, 0.5); look(V3(w.x + 0.12, FORGE_Y1 - 0.07, w.z + 0.38).add(hh), w.clone().lerp(hd, 0.45), 18 + 2 * u); }   // insert along the wall: the iron fist reaching up to the hammer, Bram's hand clamped on the wrist
+    { const B = CK.rigC(BR, t), mid = J.hc.clone().lerp(B.hc, 0.5).lerp(J.wrL, 0.3);   /* from the wall beside the hammer: Bram has stepped in at Kirito's side, both faces apart, the iron fist reaching at us, Bram's hand on the wrist */
+      look(V3(FORGE_NAIL.x + 0.35 - 0.05 * u, FORGE_Y1 - 0.1, 2.05).add(hh), mid, 20); }
     forgeFrame(t, 'night_rain', 12);
   }
 });
