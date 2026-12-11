@@ -309,7 +309,7 @@ shot('s007', 0, (t, k) => {
   const B = CK.rigC(BR, t); look(B.hc.clone().add(V3(1.2, -0.75, -0.15)), B.hc.clone().add(V3(0.1, 0.0, -0.15)), 36);
   forgeOut(t, 13); g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(255,200,120,.4)'; g.fillRect(0, 0, W, H); g.restore();
   FX.odometer(k, { t0: 0.35, value: 74, suffix: '', at: B.hc.clone().add(V3(0, 0.45, 0.25)), size: 130, dur: 1.0, hold: 3 });
-  [BR.keys, BR.home, BR.held.R, BR.held.L] = keep; HAM.visible = false;
+  [BR.keys, BR.home, BR.held.R, BR.held.L] = keep; HAM.visible = false; TONGS.visible = false;   /* the memory tongs must not leak into the reprise */
 });
 shot('s007', 2.1, (t, k) => {
   useSet('forge', 'embers'); hideAll(); anvil(1, true); const tf = T.punch - 0.015 + k * 0.015;   /* the contact itself, held in slow motion (earlier frames have the iron arm passing over his head) */ setBram(tf, true); setVey(tf, true);
