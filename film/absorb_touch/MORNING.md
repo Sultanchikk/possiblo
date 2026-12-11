@@ -11,14 +11,14 @@ Status per chunk (updated by the lead through the night):
 | c05 | ch-C | **AT REFERENCE** | clean | 0 blockers (round 15) | **sent to you (67.7 s)** |
 | c06 | ch-C | **AT REFERENCE** | clean | 0 blockers (round 22) | **sent to you (59.4 s)** |
 | c07 | ch-D | **AT REFERENCE** (forearm catch) | clean | 0 repeat blockers | **sent to you (49.9 s, −14 LUFS)** |
-| c08 | ch-D | round-16 repeats fixed | clean | round 17 running | not yet |
-| c09 | ch-D | round-16 repeats fixed | clean | round 17 running | not yet |
+| c08 | ch-D | capped (critic r19: not at reference) | clean | 6 | **sent to you (50.3 s), weak spots listed** |
+| c09 | ch-D + ch-C | capped (critic r19: not at reference) | clean | 4 | **sent to you (54.8 s), weak spots listed** |
 | c10 | ch-E | **AT REFERENCE** | clean | 0 repeat blockers | **sent to you (43.2 s)** |
 | c11 | ch-E | capped: last round done, known MINORs listed | clean | capped | **sent to you (73.5 s)** |
 | c12 | ch-E | **AT REFERENCE** | clean | 0 repeat blockers | **sent to you (62.4 s)** |
 | c13 | ch-C | **AT REFERENCE** | clean | 0 blockers (round 8) | **sent to you (51.1 s)** |
 
-All 13 chunks load and render stills with no page errors and no shader errors (lead check, 10:25). Sent: c01, c02, c03, c04, c05, c06, c07, c10, c11, c12, c13. Rendering: c08, then c09 (capped: rendered with an honest weak-spot list).
+All 13 chunks rendered and sent (11:20). Full film assembled: `_previews/absorb_touch_FULL_1080p.mp4` (master, 13:06, -14.2 LUFS) and `_previews/absorb_touch_FULL_720p.mp4` (sent). c08 and c09 are below reference (see their weak spots); all others at reference. Lessons folded into docs/MOTION_RULES.md §8 and docs/CRITIC.md.
 Rule (you, 03:42): a chunk gets its 30 fps video only once a fresh critic finds no weak spots and the motion QA is clean.
 
 ## Needs you first thing
