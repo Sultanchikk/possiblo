@@ -42,6 +42,8 @@
 //   React 0.1-0.2 s BEFORE the body moves (a key + an eye dart); listeners react too.
 // LIP-SYNC: python3 tools/lips.py film/absorb_touch/lines/<clip>.mp3 <out.json>, then ch.lips = [{ t0: <scene time the clip starts>, fps: 30, mouth: json.mouth }, ...];
 //   the mouth follows the clip only while it plays (mm eh ah o oo), the face words drive it otherwise. Mouths move only on the speaker's own lines.
+// STAND-ALONE HANDS (inserts): CK.makeHand(list, mat, glove, ol) + CK.poseHand(H, wrist, dir, inward, sd, pose, side, k): poseHand places the parts for scale k but does not
+//   scale the meshes; set m.scale.setScalar(k) on [H.palm, ...H.f.flat(), ...H.th] yourself. Giant contact: CK.fit(G, 'R', t, target, CK.giantFistAt(G, 'R')).
 // QA: CK.qa([[ch, t0, t1], ...], 0, 0, t => setupShot(t)) prints OVERREACH / LEG_STRETCH / HAND_IN_HEAD / FOOT_SLIDE to the render log; fix all before a video.
 // ============================================================================================================================
 export function castKit(E) {
@@ -349,7 +351,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
   function pose(ch, t) {
     const J = rigC(ch, t), o = ch.o, D = ch.D, s = J.s, wk = D.wk;
     for (const m of ch.all) m.scale.setScalar(s);
-    const hk = s * (ch.spec.handK || 1); for (const sn of ['L', 'R']) for (const H of [ch.hands[sn], ch.gloveH && ch.gloveH[sn]]) if (H) for (const m of [H.palm, ...H.f.flat(), ...H.th, H.cuff, H.snap, ...(H.nails || [])]) if (m) m.scale.setScalar(H === ch.hands[sn] ? hk : hk * 1.07);
+    const hk = s * (ch.spec.handK || 1); for (const sn of ['L', 'R']) for (const H of [ch.hands[sn], ch.gloveH && ch.gloveH[sn]]) if (H) for (const m of [H.palm, ...H.f.flat(), ...H.th, H.cuff, H.snap, ...(H.nails || [])]) if (m) m.scale.setScalar(H === ch.hands[sn] ? hk : hk * 1.03);
     place(o.pelvis, J.hip, J.Mp); place(o.chest, J.hip.clone().add(ap(J.Mc, 0, 0, 0.02 * s)), J.Mc);
     const hb = J.hc.clone().sub(ap(J.Mh, 0, 0, D.headR * 0.93 * s)); segPlace(o.neck, J.neck.clone().sub(ap(J.Mc, 0, 0, 0.04 * s)), hb);
     place(o.head, J.hc, J.Mh);
@@ -742,11 +744,13 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
   // contact: move a hand until pointFn() (a fist centre, a tool face, a tool tip) sits on target; w blends it in (0..1). Poses the character.
   function fit(ch, sn, t, target, pointFn, w = 1, iters = 3) {
     ch.hoffV = ch.hoffV || {}; const acc = V3();
-    for (let i = 0; i < iters; i++) { ch.hoffV[sn] = acc.clone(); ch._c.clear(); pose(ch, t); acc.add(target.clone().sub(pointFn())); }
-    ch.hoffV[sn] = acc.multiplyScalar(w); ch._c.clear(); return pose(ch, t);
+    const PO = ch.kind === 'lava_giant' ? poseGiant : pose;   // the giant too (ch-e request)
+    for (let i = 0; i < iters; i++) { ch.hoffV[sn] = acc.clone(); ch._c.clear(); PO(ch, t); acc.add(target.clone().sub(pointFn())); }
+    ch.hoffV[sn] = acc.multiplyScalar(w); ch._c.clear(); return PO(ch, t);
   }
   const fistAt = (ch, sn) => () => { const f = ch.hands[sn].frame, k = ch.hands[sn].palm.scale.x; return f.Wr.clone().addScaledVector(f.d, 0.07 * k).addScaledVector(f.n, 0.035 * k); };
   const palmAt = (ch, sn) => () => ch.hands[sn].palm.position.clone();
+  const giantFistAt = (ch, sn) => () => ch.lumps.find(L => L.bn === 'fist' + sn).m.position.clone();
   // motion QA (docs/MOTION_RULES.md §2) for cast characters: call once at load, it prints to the render log
   function qa(chars, t0, t1, pre = null, fps = 30) {   // chars: [ch, ...] or [[ch, t0, t1], ...]; pre(t) sets up the shot (e.g. Kirito's home) before each frame
     const out = [];
@@ -762,6 +766,6 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     for (let i = 0; i < uniq.length; i++) { const k = uniq[i].split(' t=')[0]; if (seen.get(k) > 1) uniq[i] += ` (+${seen.get(k) - 1} frames)`; }
     console.log(uniq.length ? 'QA:\n' + uniq.join('\n') : 'QA: NO PROBLEMS FOUND'); return uniq;
   }
-  return { lipAt, fit, fistAt, palmAt, qa, lavaGiant, poseGiant, toonT, TX, person, townsfolk, umbrella, pose, rigC, poseHand, makeHand, handVisible, CURL, faceWords, faceAt, mouthX, eyeHuman, tears, skirt, skirtVF, attach, hairCap, CAST, MATS, P0, PK, walkKeys, lumpGeo, frameQ, FM, SKIN, LEATHER, CONC,
+  return { lipAt, fit, fistAt, giantFistAt, palmAt, qa, lavaGiant, poseGiant, toonT, TX, person, townsfolk, umbrella, pose, rigC, poseHand, makeHand, handVisible, CURL, faceWords, faceAt, mouthX, eyeHuman, tears, skirt, skirtVF, attach, hairCap, CAST, MATS, P0, PK, walkKeys, lumpGeo, frameQ, FM, SKIN, LEATHER, CONC,
     hammerProp, tongsProp, notebookProp, hold, foot, env, countKeys, hammerKeys };
 }
