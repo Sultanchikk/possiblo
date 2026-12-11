@@ -159,9 +159,10 @@ function poseHand(o, s, sd, J, d) {
       nl.position.copy(p2.clone().addScaledVector(d2, -r * 0.55).addScaledVector(nz, r * 0.78)); nl.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(d2, nz.clone().cross(d2).normalize(), nz)); }
   });
   const tb = pc.clone().addScaledVector(Y, 0.042).addScaledVector(X, -0.012).addScaledVector(Z, -0.012);
-  const t1d = X.clone().multiplyScalar(0.55).addScaledVector(Y, 0.75 - 0.35 * curl).addScaledVector(Z, -0.2 - 0.55 * curl).normalize(), t1 = tb.clone().addScaledVector(t1d, 0.036);
+  const tk0 = clamp((curl - 0.65) / 0.27, 0, 1), tk = tk0 * tk0 * (3 - 2 * tk0); // a tight fist tucks the thumb across the curled fingers (else a pointing hand reads as a V)
+  const t1d = X.clone().multiplyScalar(0.55 + 0.2 * tk).addScaledVector(Y, 0.75 - 0.35 * curl - 0.45 * tk).addScaledVector(Z, -0.2 - 0.55 * curl - 0.35 * tk).normalize(), t1 = tb.clone().addScaledVector(t1d, 0.036);
   segPlace(o['th' + s], tb, t1);
-  const t2d = X.clone().multiplyScalar(0.85).addScaledVector(Y, 0.3 - 0.45 * curl).addScaledVector(Z, -0.25 - 0.5 * curl).normalize(); segPlace(o['th2' + s], t1, t1.clone().addScaledVector(t2d, 0.032));
+  const t2d = X.clone().multiplyScalar(0.85).addScaledVector(Y, 0.3 - 0.45 * curl - 0.7 * tk).addScaledVector(Z, -0.25 - 0.5 * curl - 0.2 * tk).normalize(); segPlace(o['th2' + s], t1, t1.clone().addScaledVector(t2d, 0.032));
   segPlace(o['gcf' + s], wr.clone().addScaledVector(X, -0.035), wr.clone().addScaledVector(X, -0.005));
 }
 function makeChar(who) {
@@ -245,7 +246,8 @@ let T_BIG = 99, T_CATCH = 99, T_PUSH = 99;                  // story times some 
 let KEYS = {};                                              // per character: [[t, pose, ease], ...]
 let K_BLIND = true;                                         // Kirito's blindfold; false = real eyes and brows
 let CALM = 0;                                               // default stance: 0 = fighter's knee bounce (old films), 1 = calm (absorb_touch and later: docs/MOTION_RULES.md §2c)
-let K_BAND = true;                                          // Kirito's head band with tails; false = no band (absorb_touch, user 2026-12-11)
+let K_BAND = true;
+let SMEAR_MIN = 4.5; // hand speed (m/s) above which the fast-hand smear shows; set ~9 in scenes without real strikes (runs read as knives)                                          // Kirito's head band with tails; false = no band (absorb_touch, user 2026-12-11)
 let K_FACE = [[[0, 'calm']], [], []];                       // [emotion keys, blink times, eye darts]
 
 
@@ -417,9 +419,9 @@ const tmat = (tex, shade = '#56646a', o = {}) => toon('#ffffff', shade, Object.a
 // ---------------------------------------------------------------- per-frame posing
 function smear(ch, t) {
   let best = null;
-  for (const s of ['L', 'R']) { const pts = Array.from({ length: 7 }, (_, i) => rig(ch.who, story(t) - i / 60)['wr' + s]); const v = pts[0].distanceTo(pts[4]) * 15; if (v > 4.5 && (!best || v > best[0])) best = [v, pts]; }
+  for (const s of ['L', 'R']) { const pts = Array.from({ length: 7 }, (_, i) => rig(ch.who, story(t) - i / 60)['wr' + s]); const v = pts[0].distanceTo(pts[4]) * 15; if (v > SMEAR_MIN && (!best || v > best[0])) best = [v, pts]; }
   if (!best) { ch.o.smear.visible = false; return; }
-  const [v, pts] = best; const [vs, fs] = tubeGeo(pts.slice(1), 0.07, 10, u => (1 - u) ** 0.8 * Math.min(1, (v - 4.5) / 4)); setGeo(ch.o.smear, vs, fs);
+  const [v, pts] = best; const [vs, fs] = tubeGeo(pts.slice(1), 0.07, 10, u => (1 - u) ** 0.8 * Math.min(1, (v - SMEAR_MIN) / 4)); setGeo(ch.o.smear, vs, fs);
 }
 function poseChar(ch, t) {
   const st = story(t), J = rig(ch.who, st), o = ch.o, who = ch.who;

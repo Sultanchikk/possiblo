@@ -7,12 +7,18 @@
 // Plan (scene units ~ km x 100, Z up): planet A (the one that breaks) at SOLAR_A (0, 0, 0), radius 1; planet B comes from (-6, 3, 0.5) and hits A
 //   on its -x side; the core chunks fly toward +y (the camera side). Wide camera: from (2, 9, 1.5) looking at (0, 0, 0), lens 24, pull out to (3, 16, 2.5).
 //   Close track on the hero chunk: SOLAR_LIVE.hero (a group); its position for any hit: solarHeroPos(hit); camera 0.6 units off it.
+const SOLAR_ROOT = new THREE.Group(); scene.add(SOLAR_ROOT);   // everything the set builds (lights included); solarShow(bool) toggles it
+let SOLAR_BG = hex('#04030a'); const SOLAR_FOG = null;   // this set's own background and fog; solarShow(true) puts them on the scene
+function solarAdopt(n0) { for (const o of scene.children.slice(n0)) if (o !== SOLAR_ROOT) SOLAR_ROOT.add(o); }
+// solarShow(v): show or hide the whole set (meshes, lights, live parts) together; showing also sets scene.background/fog and cam.far to this set's.
+//   Use it when a chunk includes several sets (they are built in the same space): hide the others per shot. Without any solarShow call the set behaves as before.
+function solarShow(v) { SOLAR_ROOT.visible = v; if (v) { scene.background = SOLAR_BG; scene.fog = SOLAR_FOG; cam.far = 3000; cam.updateProjectionMatrix(); } }
 const SOLAR_A = V3(0, 0, 0);
 const SOLAR_LIVE = { crust: [], chunks: [], mantle: [] };
 function solarHeroPos(hit) { const u = clamp((hit - 0.1) / 0.9, 0, 1); return V3(0.3 + u * 1.2, 0.4 + u * 5.5, 0.2 + u * 0.6); }
-function solarBuild() {
+function solarBuild() { const n0__ = scene.children.length; try {
   const r = rng(404);
-  scene.background = hex('#04030a'); scene.fog = null; cam.far = 3000;
+  scene.background = SOLAR_BG; scene.fog = SOLAR_FOG; cam.far = 3000;
   // sky: stars + the protoplanetary disc band (dust lit by the young sun), painted on a big sphere
   { const skyT = texCanvas(2048, 1024, (c, w, h) => { const rr = rng(7); c.fillStyle = '#05040c'; c.fillRect(0, 0, w, h);
       const band = c.createLinearGradient(0, h * 0.36, 0, h * 0.64); band.addColorStop(0, 'rgba(60,40,90,0)'); band.addColorStop(0.45, 'rgba(160,110,90,.45)'); band.addColorStop(0.5, 'rgba(230,190,140,.6)'); band.addColorStop(0.55, 'rgba(160,110,90,.45)'); band.addColorStop(1, 'rgba(60,40,90,0)'); c.fillStyle = band; c.fillRect(0, h * 0.36, w, h * 0.28);
@@ -59,6 +65,8 @@ function solarBuild() {
     const flT = texCanvas(64, 64, (c) => { const g2 = c.createRadialGradient(32, 32, 0, 32, 32, 32); g2.addColorStop(0, 'rgba(255,255,255,1)'); g2.addColorStop(0.3, 'rgba(255,220,150,.8)'); g2.addColorStop(1, 'rgba(255,120,40,0)'); c.fillStyle = g2; c.fillRect(0, 0, 64, 64); });
     SOLAR_LIVE.flash = new THREE.Sprite(new THREE.SpriteMaterial({ map: flT, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 })); SOLAR_LIVE.flash.position.set(-1, 0.1, 0); scene.add(SOLAR_LIVE.flash);
     const m2 = 300, q = new Float32Array(m2 * 6), sgm = new THREE.BufferGeometry(); sgm.setAttribute('position', new THREE.BufferAttribute(q, 3)); SOLAR_LIVE.spray = new THREE.LineSegments(sgm, new THREE.LineBasicMaterial({ color: hex('#ffa040'), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); SOLAR_LIVE.spray.frustumCulled = false; scene.add(SOLAR_LIVE.spray); SOLAR_LIVE.spraySeeds = Array.from({ length: m2 }, () => [r(), r(), r()]); }
+
+} finally { solarAdopt(n0__); }
 }
 function solarLive(t, hit) {
   const h = clamp(hit, 0, 1), u = clamp((h - 0.1) / 0.9, 0, 1), e = 1 - (1 - u) ** 2;

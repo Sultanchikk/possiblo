@@ -24,7 +24,8 @@
 //   mother, father, child, priest, plumber, doctor, vey_mother; townsfolk: CK.townsfolk(seed, { umbrella, female, col, home, keys })
 //   lava giant: const G = CK.lavaGiant({ home, keys, cool: t => 0..1, face }); every frame CK.poseGiant(G, t) (30 m; ink and light included; G.light)
 //   home yaw: the character faces (cos yaw, sin yaw). Hide a character: set .visible on ch.all, ch.o.face, ch.skirts[i].mesh/.hemMesh, ch.held[*].
-// POSES: the core pose schema in Kirito's metres (scaled per character). P0(kw) = calm stand (hands hang, CALM idle); PK(pose, kw) = copy + changes.
+// POSES: the core pose schema in Kirito's metres (scaled per character). P0(kw) = calm stand (hands hang at height 0.72, CALM idle); PK(pose, kw) = copy + changes.
+//   Hanging hands lower than ~0.68 or reaches beyond the arm overreach: the rig pulls them in to 97 % of the arm (soft reach) and CK.qa reports > 1.1x.
 //   keys = [[t, pose, ease], ...] (ease: 'io' 'out' 'in' 'lin' 'back' 'snap'), or a function t => pose.
 //   hands: LH/RH [fwd, left, height]; fingers LHc/RHc = CURL.relax|open|fist|grip|one|two|three|point|cup|hold|pinch|wave (or 5 numbers 0..1, thumb first);
 //   LHr/RHr palm roll, LHf/RHf wrist flex, LHu/RHu wrist deviation; feet LF/RF [fwd, left], LFz/RFz foot height; stepH lift arc per step; hx hy hz hips.
@@ -289,8 +290,10 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
       if (ch.ht && ch.ht[sn]) { const [tw, w] = ch.ht[sn](t, J); if (w > 0) hand.lerp(tw, w); }
       if (ch.hoff && ch.hoff[sn]) hand.add(ch.hoff[sn](t));
       if (ch.hoffV && ch.hoffV[sn]) hand.add(ch.hoffV[sn]);
+      // soft reach: a target out of reach is pulled in to 97 % of the arm, so the elbow keeps a bend instead of locking (QA still reports the raw target)
+      const raw = hand.clone(), arm = (D.ua + D.fa) * s, vv = hand.clone().sub(sh), held = ch.ht && ch.ht[sn] && ch.ht[sn](t, J)[1] > 0.5, lim = held ? 0.999 : 0.97; if (vv.length() > arm * lim) hand = sh.clone().addScaledVector(vv.normalize(), arm * lim);
       const [el, wr] = ik(sh, hand, D.ua * s, D.fa * s, ap(Mc, ...p['pole' + sn]));
-      J['sh' + sn] = sh; J['el' + sn] = el; J['wr' + sn] = wr; J['tg' + sn] = hand;
+      J['sh' + sn] = sh; J['el' + sn] = el; J['wr' + sn] = wr; J['tg' + sn] = raw;
       const hj = hip.clone().add(ap(Mp, 0, sd * D.hipW * s, -0.05 * s));
       const fw = home.clone().add(ap(Rz(yaw0), p[sn + 'F'][0] * s, p[sn + 'F'][1] * s, D.ank * s + (p[sn + 'Fz'] || 0) * s));
       const st = p['_step' + sn];
@@ -397,9 +400,9 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
   // cap: the back/top of the head, from the hairline at the brow to the nape; bangs over the forehead
   function hairCap(ch, mat, o = {}) {
     const R = ch.D.headR * (o.k ?? 1.06), front = o.front ?? 0.55, nape = o.nape ?? -0.35;
-    const g2 = G(ellipGeo(R, R * (o.w ?? 1.02), R * (o.h ?? 1.02), 72, 44, (x, y, z) => {
+    const g2 = G(ellipGeo(R, R * (o.w ?? 1.02), R * (o.h ?? 1.02), 96, 60, (x, y, z) => {
       const lim = lerp(front, -0.2, clamp((-x / R + 0.2), 0, 1));   // hairline: high at the face, low at the back
-      const zn = z / R, side = ss((Math.abs(y) / R - 0.78) / 0.12), w = x > 0 ? Math.max(ss((zn - lim + 0.04) / 0.08), side) : 1; if (w < 1) { const k = 0.93 + 0.07 * w; if (w < 0.5) return [x * k, y * k, z * k]; }
+      const zn = z / R, side = ss((Math.abs(y) / R - 0.78) / 0.12), w = x > 0 ? Math.max(ss((zn - lim + 0.04) / 0.08), side) : 1; if (w < 1) { const k = 0.9 + 0.1 * w; return [x * k, y * k, z * k]; }
       if (zn < nape && x <= 0) return [x * 0.95, y * 0.95, nape * R * 0.98]; return [x, y, z]; }));
     attach(ch, 'head', M(g2, mat, ch.spec.ol ?? 0.011), [o.dx ?? -0.004, 0, o.dz ?? 0.004]);
   }
@@ -426,7 +429,8 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
       // ponytail: a lagging tube from the crown, yellow scrunchie
       const tail = M(new THREE.BufferGeometry(), MATS.hairL, 0.007); ch.all.push(tail);
       const scr = attach(ch, 'head', M(G(tubeGeo(Array.from({ length: 17 }, (_, i) => V3(0.032 * Math.cos(i / 16 * 6.283), 0.032 * Math.sin(i / 16 * 6.283), 0)), 0.014, 8)), mt('scr', () => toon('#ffd23f', '#c07a10', { rim: '#ffffff' })), 0.004), [-0.212, 0, 0.1], Ry(-1.25));
-      ch.dyn.push((J, t, s) => { const pts = []; for (let i = 0; i < 9; i++) { const Jp = rigC(ch, Math.max(0, t - i * 0.035)); const base = Jp.hc.clone().add(ap(Jp.Mh, -0.225 * s, 0, 0.085 * s));
+      ch.dyn.push((J, t, s) => { const pts = []; for (let i = 0; i < 9; i++) { let Jp = rigC(ch, Math.max(0, t - i * 0.035)); if (Jp.hc.distanceTo(J.hc) > 0.12 * s * Math.max(i, 1)) Jp = J;   // a cut or a jump: no trail
+          const base = Jp.hc.clone().add(ap(Jp.Mh, -0.225 * s, 0, 0.085 * s));
           const sw = Math.sin(t * 5 - i * 0.7) * 0.012 * s * i / 8; pts.push(base.add(V3(0, 0, -0.05 * s * i)).add(ap(Jp.Mh, -0.022 * s * i * (1 - i / 14), sw, 0))); }
         tail.scale.setScalar(1); const [vs, fs] = tubeGeo(pts, 0.042 * s, 12, u => (0.62 + 0.55 * Math.sin(Math.PI * Math.min(u * 1.1, 1))) * (1 - 0.5 * u * u) + 0.05 * Math.sin(u * 40)); setGeo(tail, vs, fs); }); } };
   CAST.lilia14_rain = Object.assign({}, liliaBase, {
@@ -742,10 +746,10 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     const out = [];
     for (const it of chars) { const [ch, a, b] = Array.isArray(it) ? it : [it, t0, t1]; let prev = null;
       for (let f = Math.round(a * fps); f < Math.round(b * fps); f++) { const t = f / fps; if (pre) pre(t); ch._c.clear(); const J = rigC(ch, t), s = J.s, D = ch.D;
-        for (const sn of ['L', 'R']) { const reach = J['tg' + sn].distanceTo(J['sh' + sn]) / ((D.ua + D.fa) * s); if (reach > 1.03) out.push(`OVERREACH ${ch.name} ${sn} t=${t.toFixed(2)} ${(reach).toFixed(2)}x arm`);
+        for (const sn of ['L', 'R']) { const reach = J['tg' + sn].distanceTo(J['sh' + sn]) / ((D.ua + D.fa) * s); if (reach > 1.1) out.push(`OVERREACH ${ch.name} ${sn} t=${t.toFixed(2)} ${(reach).toFixed(2)}x arm`);
           const hd = J['wr' + sn].distanceTo(J.hc) / (D.headR * s); if (hd < 0.9) out.push(`HAND_IN_HEAD ${ch.name} ${sn} t=${t.toFixed(2)}`);
           const leg = J['ft' + sn].distanceTo(J['hj' + sn]) / ((D.th + D.sh) * s); if (leg > 1.04) out.push(`LEG_STRETCH ${ch.name} ${sn} t=${t.toFixed(2)} ${leg.toFixed(2)}`);
-          if (prev && !(ch.fo && ch.fo[sn])) { const mv = P2 => { const st = P2['_step' + sn]; return st && (st[0][0] !== st[1][0] || st[0][1] !== st[1][1]); }, moving = mv(J.p) || mv(prev.p); const d = J['ft' + sn].distanceTo(prev['ft' + sn]); if (!moving && J.p.air < 0.01 && d > 0.006 * s && prev.p.air < 0.01) out.push(`FOOT_SLIDE ${ch.name} ${sn} t=${t.toFixed(2)} ${(d * 100).toFixed(1)}cm`); } }
+          if (prev && !(ch.fo && ch.fo[sn])) { const mv = P2 => { const st = P2['_step' + sn]; return st && (st[0][0] !== st[1][0] || st[0][1] !== st[1][1]); }, moving = mv(J.p) || mv(prev.p); const d = J['ft' + sn].distanceTo(prev['ft' + sn]); if (!moving && J.p.air < 0.01 && d > 0.006 * s && d < 0.15 * s && prev.p.air < 0.01)   /* a jump > 15 cm is a cut (new home), not a slide */ out.push(`FOOT_SLIDE ${ch.name} ${sn} t=${t.toFixed(2)} ${(d * 100).toFixed(1)}cm`); } }
         prev = J; }
       ch._c.clear(); }
     const uniq = [], seen = new Map(); for (const l of out) { const k = l.split(' t=')[0]; seen.set(k, (seen.get(k) || 0) + 1); if (seen.get(k) === 1) uniq.push(l); }

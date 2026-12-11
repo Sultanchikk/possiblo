@@ -47,7 +47,7 @@ const VL = VS.distanceTo(VE);
 const V_ARRIVE = 10.6;                    // he reaches the fountain side
 const TAKE0 = 27.62, TAKE1 = 37.0;        // palm on the rim .. he lets go (3 m tall)
 const RIM = V3(-2.4, -0.76, 0.7);         // the rim point under his palm
-const vScale = t => t < TAKE0 + 0.5 ? 1.08 : 1.08 + 0.6 * EASE.io(clamp((t - TAKE0 - 0.5) / (TAKE1 - TAKE0 - 0.8), 0, 1));
+const vScale = t => t < TAKE0 + 0.5 ? 1.08 : 1.08 + 0.85 * EASE.io(clamp((t - TAKE0 - 0.5) / (TAKE1 - TAKE0 - 0.8), 0, 1));
 const KX0 = V3(-9.5, -7.4, 0), KSTOP = V3(-4.75, -2.6, 0);   // Kirito walks in (s017) and stops ~2 m in front of Vey
 const KSTALL = V3(-5.15, -4.3, 0), LSTALL = V3(-5.7, -4.55, 0), HSTALL = V3(-4.37, -5.72, 0);   // the hardware stall (pans and keys) and the siblings beside it
 
@@ -59,7 +59,7 @@ const vey13 = CK.person('vey13', { home: [V3(2.0, 1.55, 0), Math.PI / 2], keys: 
 const vmom = CK.person('vey_mother', { home: [V3(2.0, 2.25, 0), -Math.PI / 2], keys: [[0, P0()]] });
 const lil = CK.person('lilia14', { home: [LSTALL.clone(), 1.9], keys: [[0, P0()]] });
 const bram = CK.person('bram', { home: [V3(3.75, 1.8, 0), 0], keys: [[0, P0()]] });
-const kid = CK.person('child', { home: [V3(-2.2, -2.45, 0), 1.9], keys: [[0, P0()]] });
+const kid = CK.person('child', { home: [V3(-2.2, -2.45, 0), 1.9], keys: [[0, P0({ hz: 0.7 })]] });
 const kmom = CK.townsfolk(3, { female: true, umbrella: false, home: [V3(-2.55, -3.25, 0), 1.6], keys: [[0, P0()]] });
 const book = CK.notebookProp();
 const balloon = (() => { const G2 = new THREE.Group(); scene.add(G2); const b = M(geo(...ellipGeo(0.16, 0.16, 0.19)), toon('#e8302a', '#6a0a08', { rim: '#ffffff', rimAmt: 1 }), 0.006); scene.remove(b); b.position.z = 0.9; G2.add(b);
@@ -110,7 +110,7 @@ vey.keys = vWalk.concat([
   [54.05, P0({ lean: 0.08 })]]);
 // the walk up the road (s026) is its own short walk
 { const wk = CK.walkKeys(54.05, 0, 4, { L: 0.8, T: 0.42, base: P0({ lean: 0.08 }), arm: 0.5 }); vey.keys = vey.keys.concat(wk.slice(1)); }
-vey.home = t => t < 10.95 ? [VS.clone(), VYAW] : t < 49.43 ? [VE.clone(), VYAW] : t < 54.04 ? [V3(5.95, 1.85, 0), Math.PI] : [V3(0.4, 21.5, townZ(21.5)), Math.PI / 2];
+vey.home = t => t < 10.95 ? [VS.clone(), VYAW] : t < 49.43 ? [VE.clone(), VYAW] : t < 54.04 ? [V3(5.5, 0.35, 0), 2.37] : [V3(0.4, 21.5, townZ(21.5)), Math.PI / 2];
 vey.face = [[[0, 'normal, level, dash'], [4.0, 'normal, level, dash'], [10.7, 'normal, sad, dash'], [19.5, 'normal, raised, dash'], [20.2, 'normal, sad, dash'], [22.6, 'rage, frown, zigzag'],
   [27.3, 'rage, frown, zigzag'], [TAKE1, 'rage, frown, dash'], [38.9, 'normal, raised, dash'], [41.0, 'normal, level, dash'], [48.55, 'normal, sad, dash'], [49.45, 'normal, level, dash'], [53.2, 'normal, frown, dash'], [54.04, 'normal, level, dash']],
   [2.0, 5.1, 8.5, 12.0, 17.5, 21.9, 25.9, 30.4, 39.6, 44.0, 48.8, 51.1, 53.6], [[3.9, 0.5, 0.1], [4.6, 0.0, 0.0], [19.5, 0.3, -0.6], [22.6, 0.0, 0.0], [38.9, 0.0, -0.6], [48.6, 0.6, -0.4], [48.95, 0.0, -0.1], [49.6, 0.4, 0.2]]];
@@ -145,13 +145,13 @@ lil.keys = [[0, P0({ LH: [0.22, 0.12, 0.98], RH: [0.26, -0.06, 0.98], LHc: CURL.
 lil.home = t => t < 30 ? [LSTALL.clone(), 1.9] : [V3(-7.6, -6.9, 0), 0.75];
 lil.face = [[[0, 'normal, level, dash'], [2.3, 'normal, raised, o'], [3.3, 'normal, level, dash'], [30, 'normal, sad, dash']], [1.8, 5.5, 41.2, 45.0], [[2.3, 0.6, 0.0]]];
 // the child and her mother (s010), Bram (forge door), Vey at 13 and his mother (flashback)
-kid.keys = [[0, P0()], [19.4, P0({ RH: [0.3, -0.1, 0.95], RHc: CURL.open, lean: 0.2, hp: -0.3, LH: [0.0, 0.2, 0.9], LHc: CURL.grip })], [19.75, P0({ RH: [0.42, -0.06, 1.12], RHc: CURL.open, lean: 0.28, hp: -0.35, LH: [0.0, 0.2, 0.95], LHc: CURL.grip }), 'io'],
-  [19.95, P0({ RH: [0.2, -0.1, 1.2], RHc: CURL.open, lean: -0.2, hp: 0.1, air: 0.7, LH: [0.0, 0.3, 1.1], LHc: CURL.open }), 'out'], [21, P0({ air: 0.7, lean: -0.2 })]];
+kid.keys = [[0, P0({ hz: 0.7 })], [19.4, P0({ hz: 0.7, RH: [0.3, -0.1, 0.95], RHc: CURL.open, lean: 0.2, hp: -0.3, LH: [0.0, 0.2, 0.9], LHc: CURL.grip })], [19.75, P0({ hz: 0.7, RH: [0.42, -0.06, 1.12], RHc: CURL.open, lean: 0.28, hp: -0.35, LH: [0.0, 0.2, 0.95], LHc: CURL.grip }), 'io'],
+  [19.95, P0({ hz: 0.7, RH: [0.2, -0.1, 1.2], RHc: CURL.open, lean: -0.2, hp: 0.1, air: 0.7, LFa: [0.05, 0.1, -0.55], RFa: [0.05, -0.1, -0.55], LH: [0.0, 0.3, 1.1], LHc: CURL.open }), 'out'], [21, P0({ hz: 0.7, air: 0.7, lean: -0.2, LFa: [0.05, 0.1, -0.55], RFa: [0.05, -0.1, -0.55] })]];
 kid.face = [[[0, 'happy, raised, smile'], [19.9, 'wide, raised, o']], [19.5], [[19.4, 0.3, 0.3]]];
 kid.home = t => { const k = EASE.out(clamp((t - 19.9) / 0.35, 0, 1)); return [V3(-2.2 - 0.3 * k, -2.45 - 0.4 * k, 1.3 * k), 1.9]; };
 kmom.keys = [[0, P0()], [19.7, P0({ hp: 0.2 })], [19.9, P0({ lean: 0.5, hp: 0.3, LH: [0.55, 0.15, 0.6], RH: [0.55, -0.15, 0.6], LHc: CURL.grip, RHc: CURL.grip }), 'snap'], [20.2, P0({ lean: -0.1, hp: -0.1, LH: [0.25, 0.15, 1.2], RH: [0.25, -0.15, 1.2] }), 'out'], [21, P0({ lean: -0.1, LH: [0.25, 0.15, 1.2], RH: [0.25, -0.15, 1.2] })]];
 kmom.face = [[[0, 'normal, level, dash'], [19.7, 'wide, raised, o']], [], []];
-const BB = CK.P0({ lean: 0.12, hp: -0.12, hz: 0.77, LH: [0.06, 0.26, 0.44], RH: [0.06, -0.26, 0.44] });
+const BB = CK.P0({ lean: 0.12, hp: -0.12, hz: 0.77, LH: [0.06, 0.26, 0.72], RH: [0.06, -0.26, 0.72] });
 bram.keys = [[0, BB], [52.3, CK.PK(BB, { hp: -0.18 })], [52.75, CK.PK(BB, { hp: -0.18, RH: [0.25, -0.45, 1.0], RHc: CURL.grip, twist: -0.3 }), 'io'], [53.05, CK.PK(BB, { hp: -0.1, RH: [0.35, 0.1, 1.0], RHc: CURL.grip, twist: 0.3 }), 'snap'], [60, CK.PK(BB, { RH: [0.35, 0.1, 1.0] })]];
 bram.face = [[[0, 'normal, frown, dash'], [52.85, 'normal, frown, o'], [53.0, 'normal, frown, dash']], [50.6, 53.6], [[49.5, 0.3, 0.3]]];
 vey13.keys = [[0, P0({ hz: 0.52, lean: 0.1, LF: [0.38, 0.12], RF: [0.36, -0.12], RH: [0.42, -0.1, 0.98], RHc: CURL.open, RHr: 0.5, LH: [0.3, 0.2, 0.95], hp: 0.1 })],
@@ -268,7 +268,7 @@ S(41.8, 43.3, 'c06_s020', 'square', { cam: (t, u) => { const KJ = rig('K', t), J
 // s021 profile two-shot at ground level, the puddle reflecting both; the scale gap reads at once
 S(43.3, 46.4, 'c06_s021', 'square', { cam: (t, u) => { const m = VE.clone().lerp(KSTOP, 0.5), d = VE.clone().sub(KSTOP).normalize(), pr = V3(-d.y, d.x, 0); look(m.clone().addScaledVector(pr, -6.2).add(V3(0, 0, 0.3)), m.clone().add(V3(0, 0, 1.25)), 22); } });
 // s022 the two hands in one frame: Kirito's gloved right hand foreground left, Vey's stone hand behind right; a warm ghost of Lilia's small hand fades onto Kirito's
-S(46.4, 48.53, 'c06_s022', 'square', { cam: (t, u) => { const kh = KC.o.glR.position, vh = vey.hands.R.frame.Wr, e = EASE.io(u), d = vh.clone().sub(kh).normalize(), pr = V3(-d.y, d.x, 0); look(kh.clone().lerp(vh, 0.5).addScaledVector(pr, -1.4 + 0.3 * e).add(V3(0, 0, -0.05)), kh.clone().lerp(vh, 0.5), 30 + 4 * e); }, dof: 3, fg: () => K_ALL().concat(C_ALL(vey)),
+S(46.4, 48.53, 'c06_s022', 'square', { cam: (t, u) => { const KJ = rig('K', t), kh = KC.o.glR.position, vh = vey.hands.L.frame.Wr, e = EASE.io(u); look(KJ.hip.clone().add(ap(KJ.Y, -0.55 + 0.2 * e, -0.55, 0.05)), kh.clone().lerp(vh, 0.55), 28 + 4 * e); }, dof: 3, fg: () => K_ALL().concat(C_ALL(vey)),
   ov: (t) => lilGhostRing(t) });
 // s023 the eye strip and the cracked brow: one blink; a dart to Kirito's right hand (hungry), then soft (sad)
 S(48.53, 49.43, 'c06_s023', 'square', { cam: (t, u) => { const J = vAt(storyT(t)), f = ap(J.Mh, 1, 0, 0); look(J.hc.clone().addScaledVector(f, 0.75).add(ap(J.Mh, 0, 0, 0.03)), J.hc.clone().add(ap(J.Mh, 0, 0, 0.03)), 52); }, dof: 3, fg: () => C_ALL(vey).concat([PARTS.crack]) });
@@ -277,7 +277,7 @@ S(49.43, 52.5, 'c06_s024', 'forge', { cam: (t, u) => look(V3(0.05, 5.65, 1.95), 
 // s025 level close on Bram, unimpressed: one word; he shuts the orange door in the giant's face
 S(52.5, 53.3, 'c06_s025', 'forge', { hide: ['vey'], cam: (t, u) => look(V3(4.75, 1.72, 1.32), V3(3.75, 1.82, 1.3), 30), dof: 3, fg: () => C_ALL(bram) });
 // s025b outside: the slam knocks a puff of soot off the sign BRAM. IRON. onto Vey's nose
-S(53.3, 54.04, 'c06_s025b', 'forge', { cam: (t, u) => { const J = vAt(t); look(V3(4.85, 0.35, 2.3), J.hc.clone().add(V3(-0.2, 0, 0.0)), 30); }, dof: 1 });
+S(53.3, 54.04, 'c06_s025b', 'forge', { cam: (t, u) => { const J = vAt(t); const fw = ap(J.Y, 1, 0, 0), sd = ap(J.Y, 0, 1, 0); look(J.hc.clone().addScaledVector(fw, 0.95).addScaledVector(sd, -0.55).add(V3(0, 0, 0.1)), J.hc.clone().addScaledVector(fw, 0.15), 30); }, dof: 1 });
 // s026 dusk, from the end of the main road behind him: 3 m tall, he walks up the road away from us; roofs; the volcano fills the top of the frame
 S(54.04, 55.44, 'c06_s026', 'town', { cam: (t, u) => look(V3(0.9, 11.0, townZ(11) + 1.3), V3(0.3, 60, townZ(60) + 9), 22) });
 // s027 tilt up the slope to the rim: thin smoke, stones clattering down; for one frame the smoke glows orange from below
@@ -313,8 +313,11 @@ function render3(fg, px) {
   const sc = satC.getContext('2d'); sc.clearRect(0, 0, W, H); sc.drawImage(gl.domElement, 0, 0);
   g.drawImage(satC, 0, 0); g.filter = `blur(${px}px)`; g.drawImage(satC, 0, 0); g.filter = 'none';
   if (!GL2) { GL2 = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); GL2.setSize(W, H, false); GL2.setPixelRatio(1); GL2.outputColorSpace = gl.outputColorSpace; GL2.shadowMap.enabled = true; GL2.shadowMap.type = gl.shadowMap.type; }
-  for (const [m] of all) if (!fgSet.has(m)) m.visible = false;
+  // pass 2: the foreground in colour; everything else only fills the depth buffer, so walls in front still hide it
+  const bgOnly = [...bgMats].filter(x => x && !fgMats.has(x)); for (const x of bgOnly) { x.userData._cw2 = x.colorWrite; x.colorWrite = false; }
+  for (const [m] of all) if (!fgSet.has(m) && (m.isPoints || m.isSprite || m.isLine || (m.material && m.material.transparent) || [].concat(m.material).some(x => fgMats.has(x)))) m.visible = false;
   const bg = scene.background; scene.background = null; GL2.setClearColor(0x000000, 0); GL2.render(scene, cam); scene.background = bg;
+  for (const x of bgOnly) x.colorWrite = x.userData._cw2;
   for (const [m, v] of all) m.visible = v;
   g.drawImage(GL2.domElement, 0, 0);
 }
@@ -401,6 +404,6 @@ const CUES = [];
   a(FX.cues('touch_count', { t0: 27.4, pace: 'snap', mode: 'spin' })); a([[27.6, 'rock_grinding'], [27.8, 'water_spray'], [29.49, 'hum_drop'], [30.0, 'tick'], [30.25, 'tick'], [30.45, 'stone_set'], [30.7, 'tick_fast'], [31.0, 'rock_grinding'], [32.5, 'pipe_burst'], [33.0, 'water_gush'], [34.0, 'fountain_gurgle'], [35.0, 'wind_empty_square'], [36.5, 'distant_dog']]);
   a(FX.cues('odometer', { t0: 37.3, value: 3, dur: 0.8 })); a([[38.9, 'footsteps_wet'], [39.0, 'fountain_gurgle'], [40.3, 'stone_grinding_soft'], [43.3, 'water_drip'], [44.5, 'heartbeat_soft'], [48.53, 'room_tone'], [49.43, 'chimney_crackle'], [49.6, 'wind'], [52.2, 'stone_creak'], [53.05, 'door_slam'], [53.3, 'sparks_burst'], [54.05, 'distant_rumble'], [54.2, 'stone_footsteps_far'], [54.8, 'dog_bark_far'], [55.44, 'wind_high'], [55.8, 'stones_clatter'], [56.94, 'river_flow'], [57.0, 'street_lamp_buzz']]);
   CUES.sort((x, y) => x[0] - y[0]); }
-CK.qa([[vey, 0, 49.4], [lil, 0, 59], [kid, 0, 21], [vey13, 13, 19.3], [vmom, 13, 19.3]], 0, 0);
+CK.qa([[vey, 0, 10.94], [vey, 10.96, 49.42], [lil, 0, 29.99], [lil, 30.01, 59], [kid, 0, 21], [vey13, 13, 19.3], [vmom, 13, 19.3]], 0, 0);
 frameC06(0);
 window.renderFrame = frameC06; window.DUR = DUR; window.CUES = CUES; window.READY = true;

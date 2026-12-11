@@ -26,6 +26,8 @@ const TESTS = [
   // 7 volcano_crater: very low on the rim, the burnt tree, the magma lake (lava)
   { v: 'lava', cam: [V3(0, 0, 0), V3(0, 0, 0), 20], k: false, crater: true, cpos: [60, 20, 40, 20] },
   { v: 'lava', cam: [V3(0, 0, 0), V3(0, 0, 0), 20], k: false, crater: true, cpos: [33.5, 4, 1.8, 18] },
+  // c10_s012a: from the gap between two houses (x -5.6), the house side wall left, the road with the giant (lava)
+  { v: 'lava', cam: [V3(-5.6, 13.0, townZ(13) + 0.35), V3(-2.6, 20.2, townZ(20) + 1.6), 20], k: false },
 ];
 let CH;
 function renderFrame(t) {

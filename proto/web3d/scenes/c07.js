@@ -3,6 +3,7 @@
 // Shots and timing: film/absorb_touch/shots/c07.yml (scenes/chd/shots.js). Stills: node render3d.mjs c07 --stills dir t...; video: bash render_par.sh c07 out.mp4
 DUR = 49.94;
 //#include sets/forge.js
+//#include sets/bedroom.js
 //#include lib/kmat.js
 //#include scenes/chd/lips.js
 //#include scenes/chd/shots.js
@@ -57,59 +58,8 @@ function buildProps() {
   for (const [i, j, w2] of [[1, 2, 0], [2, 3, 1], [4, 5, 1], [6, 5, 1], [5, 0, 1], [7, 2, 1], [0, 7, 0], [3, 6, 0]]) { const m = M(pg, w2 ? PW : PB, 0.0025); m.position.copy(cellAt(i, j)); TROPHY.pieces.push([m, i, j, w2]); }
 }
 // ---------------------------------------------------------------- the bedroom (c07_s020/021; apartment_home has no bedroom yet): small, rain on the window, the mountain's orange dot
-const ROOM = { g: [], o: V3(30, 0, 0) };
-function buildRoom() {
-  const O = ROOM.o, r = rng(91), add = m => { ROOM.g.push(m); return m; };
-  const wallT = texCanvas(1024, 512, (c, w, h) => { c.fillStyle = '#5a6478'; c.fillRect(0, 0, w, h); for (let i = 0; i < 40; i++) { c.fillStyle = `rgba(${r() < 0.5 ? '255,255,255' : '0,0,0'},${0.03 + r() * 0.04})`; c.fillRect(i * 26, 0, 13, h); }
-    for (let i = 0; i < 3000; i++) { c.fillStyle = `rgba(0,0,0,${r() * 0.08})`; c.fillRect(r() * w, r() * h, 2, 2); }
-    c.fillStyle = 'rgba(255,255,255,.85)'; c.fillRect(620, 120, 150, 200); c.fillStyle = '#2a3a5a'; c.fillRect(630, 130, 130, 180); c.fillStyle = '#e8c040'; c.beginPath(); c.moveTo(640, 290); c.lineTo(700, 160); c.lineTo(750, 290); c.fill();   // a poster: a mountain
-    c.fillStyle = '#ffd23f'; c.font = 'bold 22px sans-serif'; c.fillText('SUMMIT', 655, 305); });
-  const floorT = forgePlankTex(4, 4, 93, { base: '#6a4a34', pw: 0.16, vert: false });
-  const wm = toon('#ffffff', '#202838', { map: wallT, rimAmt: 0, mid: '#3a4458' }), fm = toon('#ffffff', '#2a1e16', { map: floorT, rimAmt: 0, mid: '#4a3628' });
-  add(plane(4, 4, fm, O.clone().add(V3(0, 0, 0)), V3(0, 0, 1), V3(0, 1, 0)));
-  for (const [c, n, w2] of [[V3(0, 1.6, 1.3), V3(0, -1, 0), 4], [V3(-1.6, 0, 1.3), V3(1, 0, 0), 4], [V3(1.6, 0, 1.3), V3(-1, 0, 0), 4]]) { const m = add(plane(w2, 2.6, wm, O.clone().add(c), n)); m.castShadow = true; }
-  // bed against the back wall: frame, mattress, crumpled duvet, pillow
-  const BED = O.clone().add(V3(-0.3, 0.6, 0));
-  add(box(1.0, 2.0, 0.28, toon('#6a4a30', '#24160a', { rim: '#ffd0a0' }), [BED.x, BED.y, 0.14]));
-  add(box(0.94, 1.94, 0.18, toon('#d8dce8', '#6a7088', { rim: '#ffffff', rimAmt: 0.4 }), [BED.x, BED.y, 0.37]));
-  const duv = new THREE.BoxGeometry(0.95, 1.1, 0.12, 10, 10, 2); { const pa = duv.attributes.position; for (let i = 0; i < pa.count; i++) { const x = pa.getX(i), y = pa.getY(i); pa.setZ(i, pa.getZ(i) + 0.04 * Math.sin(x * 9 + y * 5) + 0.03 * Math.sin(y * 13)); } duv.computeVertexNormals(); }
-  const dv = add(M(duv, toon('#3a5a8a', '#16243a', { rim: '#c8d8ff', rimAmt: 0.6, mid: '#2a4268' }), 0.008)); dv.position.set(BED.x + 0.02, BED.y - 0.42, 0.5); dv.rotation.z = 0.06;
-  const pil = add(M(geo(...ellipGeo(0.32, 0.18, 0.07, 20, 10)), toon('#e8ecf4', '#7a8298', { rimAmt: 0.4 }), 0.006)); pil.position.set(BED.x, BED.y + 0.75, 0.5);
-  ROOM.bed = BED;
-  // nightstand + the wind-up alarm clock
-  const NS = O.clone().add(V3(0.48, 1.3, 0)); add(box(0.4, 0.36, 0.5, toon('#7a5a3a', '#2a1a0c', { rim: '#ffd0a0' }), [NS.x, NS.y, 0.25]));
-  const CL = NS.clone().add(V3(0.0, -0.02, 0.5)); ROOM.clock = CL;
-  const body = add(M(new THREE.CylinderGeometry(0.07, 0.07, 0.045, 28).rotateX(0), toon('#c83a3a', '#4a0a0a', { rim: '#ffd0c0', rimAmt: 0.9 }), 0.004)); body.position.copy(CL).add(V3(0, 0, 0.09));
-  const dialT = texCanvas(256, 256, (c, w, h) => { c.fillStyle = '#f4ecd8'; c.beginPath(); c.arc(128, 128, 124, 0, 7); c.fill(); c.fillStyle = '#1a1a1a'; c.font = 'bold 34px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    for (let i = 1; i <= 12; i++) { const a = i / 12 * 6.283 - 1.5708; c.fillText(String(i), 128 + Math.cos(a) * 96, 128 + Math.sin(a) * 96); } for (let i = 0; i < 60; i++) { const a = i / 60 * 6.283; c.fillRect(128 + Math.cos(a) * 116 - 1, 128 + Math.sin(a) * 116 - 1, 3, 3); } });
-  const dial = add(new THREE.Mesh(new THREE.CircleGeometry(0.062, 32), toon('#ffffff', '#8a8070', { map: dialT, rimAmt: 0 }))); dial.position.copy(CL).add(V3(0, -0.024, 0.09)); dial.lookAt(dial.position.clone().add(V3(0, -1, 0))); scene.add(dial);
-  ROOM.dial = dial;
-  for (const sd of [-1, 1]) { const bell = add(M(geo(...ellipGeo(0.035, 0.035, 0.025, 16, 8, (x, y, z) => [x, y, Math.max(z, -0.004)])), toon('#d8c070', '#5a4a10', { rim: '#ffffff' }), 0.003)); bell.position.copy(CL).add(V3(sd * 0.05, 0, 0.165)); bell.rotation.y = sd * 0.5;
-    const leg = add(M(geo(...capsuleGeo(0.05, 0.006, 0.006, 6, 2)), toon('#c83a3a', '#4a0a0a'), 0.002)); segPlace(leg, CL.clone().add(V3(sd * 0.04, 0, 0.06)), CL.clone().add(V3(sd * 0.06, 0, 0.0))); }
-  ROOM.hand = []; for (const [L, w2] of [[0.042, 0.005], [0.03, 0.006], [0.045, 0.004]]) { const m = add(new THREE.Mesh(new THREE.BoxGeometry(w2, 0.002, L), flatM(w2 === 0.004 ? '#ff2a2a' : '#141414'))); scene.add(m); ROOM.hand.push([m, L]); }
-  const knob = add(M(new THREE.CylinderGeometry(0.008, 0.008, 0.02, 12).rotateX(Math.PI / 2), toon('#d8c070', '#5a4a10', { rim: '#fff' }), 0.002)); knob.position.copy(CL).add(V3(0.0, 0.032, 0.09)); ROOM.knob = knob;
-  // a mug, a book, the wet hoodie sleeve shadows
-  add(M(new THREE.CylinderGeometry(0.035, 0.03, 0.08, 14).rotateX(Math.PI / 2), toon('#e8e2d0', '#7a7260', { rim: '#fff' }), 0.003)).position.copy(NS).add(V3(-0.12, 0.08, 0.54));
-  add(box(0.15, 0.2, 0.03, toon('#4a6a3a', '#1a2a12', { rim: '#ffe' }), [NS.x - 0.06, NS.y - 0.08, 0.515])).rotation.z = 0.3;
-  // window in the left wall: rain on the glass, the dark mountain with an orange dot (a lit view plane)
-  const viewT = texCanvas(512, 512, (c, w, h) => { let gg = c.createLinearGradient(0, 0, 0, h); gg.addColorStop(0, '#060a18'); gg.addColorStop(1, '#1a2240'); c.fillStyle = gg; c.fillRect(0, 0, w, h);
-    c.fillStyle = '#04060c'; c.beginPath(); c.moveTo(0, h * 0.75); c.lineTo(w * 0.35, h * 0.38); c.lineTo(w * 0.48, h * 0.3); c.lineTo(w * 0.6, h * 0.36); c.lineTo(w, h * 0.7); c.lineTo(w, h); c.lineTo(0, h); c.fill();
-    const og = c.createRadialGradient(w * 0.48, h * 0.3, 0, w * 0.48, h * 0.3, 30); og.addColorStop(0, 'rgba(255,140,40,1)'); og.addColorStop(0.3, 'rgba(255,90,20,.6)'); og.addColorStop(1, 'rgba(255,60,10,0)'); c.fillStyle = og; c.fillRect(0, 0, w, h);
-    for (let i = 0; i < 30; i++) { c.fillStyle = r() < 0.6 ? '#ffc878' : '#8ab0ff'; c.fillRect(r() * w, h * (0.78 + r() * 0.2), 3, 3); } });
-  ROOM.view = add(plane(0.9, 1.0, new THREE.MeshBasicMaterial({ map: viewT, fog: false }), O.clone().add(V3(-1.62, 0.6, 1.45)), V3(1, 0, 0)));
-  const frm = toon('#e8e4dc', '#6a6660', { rimAmt: 0.3 }); for (const [a, b] of [[V3(0, -0.47, 0.52), V3(0, 0.47, 0.52)], [V3(0, -0.47, -0.52), V3(0, 0.47, -0.52)], [V3(0, -0.47, 0), V3(0, 0.47, 0)], [V3(0, 0, -0.52), V3(0, 0, 0.52)], [V3(0, -0.47, -0.52), V3(0, -0.47, 0.52)], [V3(0, 0.47, -0.52), V3(0, 0.47, 0.52)]]) { const m = add(M(geo(...capsuleGeo(a.distanceTo(b), 0.02, 0.02, 8, 2)), frm, 0.003)); segPlace(m, O.clone().add(V3(-1.58, 0.6, 1.45)).add(a), O.clone().add(V3(-1.58, 0.6, 1.45)).add(b)); }
-  // light: cold rain light through the window (with the rain-shadow cookie made by moving the light), a red TV standby dot, warm hall spill under the door
-  const win = new THREE.SpotLight(hex('#7a98e0'), 70, 9, 0.6, 0.5, 1.2); win.position.copy(O).add(V3(-2.8, 0.5, 2.4)); win.target.position.copy(BED).add(V3(0.1, 0, 0.3)); win.castShadow = true; win.shadow.mapSize.set(1024, 1024); scene.add(win, win.target); ROOM.win = win;
-  const fill = new THREE.PointLight(hex('#4a5a8a'), 7, 5, 1.4); fill.position.copy(O).add(V3(0.8, -1.0, 2.2)); scene.add(fill); ROOM.fill = fill;
-  const tv = new THREE.Mesh(new THREE.SphereGeometry(0.008, 8, 6), flatM('#ff2020', 2.5)); tv.position.copy(O).add(V3(1.2, -0.6, 0.6)); scene.add(tv); add(tv);
-  // the rain-on-glass shadow: a texture projected as a transparent multiply sheet over the bed (moves down the wall)
-  const rsT = texCanvas(512, 512, (c, w, h) => { c.clearRect(0, 0, w, h); for (let i = 0; i < 90; i++) { const x = r() * w, y = r() * h, L = 20 + r() * 120; c.strokeStyle = `rgba(0,0,0,${0.15 + r() * 0.25})`; c.lineWidth = 2 + r() * 5; c.beginPath(); c.moveTo(x, y); c.bezierCurveTo(x + 3, y + L * 0.3, x - 4, y + L * 0.6, x + 2, y + L); c.stroke(); c.fillStyle = `rgba(0,0,0,${0.2 + r() * 0.2})`; c.beginPath(); c.arc(x + 2, y + L, 4 + r() * 4, 0, 7); c.fill(); } });
-  rsT.wrapS = rsT.wrapT = THREE.RepeatWrapping; ROOM.rsT = rsT;
-  const rs = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 2.4), new THREE.MeshBasicMaterial({ map: rsT, transparent: true, depthWrite: false, blending: THREE.MultiplyBlending, premultipliedAlpha: true, color: hex('#ffffff') }));
-  rs.position.copy(BED).add(V3(0, -0.1, 0.62)); scene.add(rs); add(rs); ROOM.rs = rs;
-  for (const m of ROOM.g) m.visible = false;
-}
-function roomVis(v) { for (const m of ROOM.g) m.visible = v; ROOM.win.visible = v; ROOM.fill.visible = v; }
+// the bedroom is the shared set sets/bedroom.js (BEDROOM, bedroomShow, bedroomLive, bedroomClock)
+const ROOM = BEDROOM; function roomVis(v) { bedroomShow(v); }
 
 // ================================================================ poses
 const KST = P({ twist: 0, lean: 0.05, hz: 0.8, hp: 0, LF: [0.04, 0.13], RF: [-0.05, -0.13], LH: [0.04, 0.22, 0.73], RH: [0.04, -0.22, 0.73], cL: 0.55, cR: 0.55, idle: 1, poleL: [-0.3, 0.4, -1], poleR: [-0.3, -0.4, -1] });
@@ -158,14 +108,14 @@ function kiritoTrack() {
     [T.reach, turned(KANG, X * 0.45, SW.clone().multiplyScalar(0.3), { LH: [0.3, 0.3, 1.2], aL: 0, cL: 0.6, lean: 0.12, twist: 0.2, hp: 0.0, poleL: [-0.6, 0.7, -0.4] }), 'in'],
     [T.catch - 0.04, turned(KANG, X, SW, { LH: [0.3, 0.2, 1.5], aL: 1, cL: 0.3, lean: 0.1, twist: 0.15, hp: -0.3, hz: 0.82, poleL: [-0.6, 0.8, -0.3] }), 'out'],
     [T.catch, turned(KANG, X, SW, { LH: [0.3, 0.2, 1.5], aL: 0.93, cL: 0.35, lean: 0.08, twist: 0.12, hp: -0.25, hz: 0.82, poleL: [-0.6, 0.8, -0.3] }), 'snap'],
-    [at('s012', 1.8), turned(KANG, -1.3, SW, { LH: [0.3, 0.25, 1.35], aL: 0, cL: 0.45, lean: 0.04, twist: -0.1, hp: 0.0, hyw: 0.45, hz: 0.81, poleL: [-0.6, 0.8, -0.3] }), 'io'],
-    [T.letgo, turned(KST, -0.9, SW, { LH: [0.3, 0.25, 1.3], cL: 0.5, lean: 0.03, twist: -0.12, hyw: 0.45, poleL: [-0.6, 0.8, -0.3] })],
+    [at('s012', 1.8), turned(KANG, -1.3, SW, { LH: [0.3, 0.25, 1.2], aL: 0, cL: 0.45, lean: 0.04, twist: -0.1, hp: 0.0, hyw: 0.45, hz: 0.81, poleL: [-0.6, 0.8, -0.3] }), 'io'],
+    [T.letgo, turned(KST, -0.9, SW, { LH: [0.32, 0.25, 1.15], cL: 0.5, lean: 0.03, twist: -0.12, hyw: 0.45, poleL: [-0.6, 0.8, -0.3] })],
     [T.letgo + 0.3, turned(KST, -0.9, SW, { LH: [0.06, 0.24, 0.85], cL: 0.85, lean: 0.06, hyw: 0.1 }), 'io'], [T.out, turned(KST, -0.9, SW, { LH: [0.06, 0.24, 0.85], cL: 0.85 })]];
   return { doorK, benchK, fistK };
 }
 let KT;
-const REACH_T = V3(FORGE_NAIL.x + 0.02, FORGE_Y1 - 0.3, 1.58), SLAM_T = V3(ANV.x + 0.12, ANV.y + 0.12, ANV_TOP + 0.05);
-bagSurface = (t, h) => t < T.reach ? SLAM_T : REACH_T;
+const REACH_T = V3(FORGE_NAIL.x + 0.03, FORGE_Y1 - 0.2, 1.66), SLAM_T = V3(ANV.x + 0.12, ANV.y + 0.12, ANV_TOP + 0.05);
+bagSurface = (t, h) => t >= at('s020') ? BEDROOM.knob.position.clone().add(V3(0.02, 0.0, 0.0)) : t < T.reach ? SLAM_T : REACH_T;
 // ---------------------------------------------------------------- faces (words per line and per event; darts lead the body by ~0.15 s)
 CHD.kTalk = talksOf(['s002', 's004', 's014', 's017'], 'kirito');
 CHD.kFace = [[[0, 'rage, frown, zigzag'], [at('s002', 0.1), 'rage, frown, zigzag'], [at('s003', 0.2), 'rage, frown, grim', 0.3], [at('s004'), 'rage, frown, zigzag', 0.1],
@@ -198,8 +148,8 @@ function bramTrack() {
   keys.push([at('s011'), free], [T.reach - 0.1, free], [T.catch - 0.04, reach, 'out'], [T.catch, PK(reach, { LHc: CURL.grip }), 'snap'],
     [at('s012', 1.8), PK(reach, { LHc: CURL.grip, LH: [0.52, 0.38, 1.3], hp: -0.15 }), 'io'], [T.letgo - 0.2, PK(reach, { LHc: CURL.grip, LH: [0.5, 0.36, 1.25], hp: -0.1 })],
     [T.letgo, PK(reach, { LHc: CURL.open, LH: [0.42, 0.34, 1.2], hp: -0.1 }), 'io'], [T.letgo + 0.8, PK(free, { hx: 0.15, hy: 0.1, LF: [0.25, 0.16], hp: 0.0 }), 'io'],
-    [at('s018'), PK(free, { hx: 0.0, hy: 0.0, RH: [0.36, -0.2, 0.92], RHa: 0.05, lean: 0.2, hp: 0.2 })], [at('s018', 0.4), PK(free, { RH: [0.3, -0.28, 1.35], RHa: 1.6, lean: 0.16, hp: 0.1, twist: -0.1 }), 'io'],
-    [at('s018', 0.85), PK(free, { RH: [0.3, -0.28, 1.36], RHa: 1.65, lean: 0.17, hp: 0.12, twist: -0.1 })], [at('s018', 1.2), PK(free, { RH: [0.38, -0.2, 0.93], RHa: 0.05, lean: 0.2, hp: 0.22 }), 'io'], [99, PK(free, { RH: [0.38, -0.2, 0.93], RHa: 0.05, lean: 0.2, hp: 0.22 })]);
+    [at('s018'), PK(free, { hx: 0.0, hy: 0.0, RH: [0.36, -0.2, 0.92], RHa: 0.05, lean: 0.2, hp: 0.2 })], [at('s018', 0.4), PK(free, { RH: [0.42, -0.25, 1.18], RHa: 1.2, lean: 0.16, hp: 0.1, twist: -0.1 }), 'io'],
+    [at('s018', 0.85), PK(free, { RH: [0.42, -0.25, 1.2], RHa: 1.25, lean: 0.17, hp: 0.12, twist: -0.1 })], [at('s018', 1.2), PK(free, { RH: [0.38, -0.2, 0.93], RHa: 0.05, lean: 0.2, hp: 0.22 }), 'io'], [99, PK(free, { RH: [0.38, -0.2, 0.93], RHa: 0.05, lean: 0.2, hp: 0.22 })]);
   return { keys, blows };
 }
 let BT;
@@ -238,8 +188,9 @@ function kMaterial(t) {
 function bramPose(t) {
   castFace(BR, B_FACE, B_TALK, t);
   const hammering = t < at('s005', 0.9);
-  BR.held.L = hammering ? TONGS : null; BR.grip.L = hammering;
-  if (!hammering) { TONGS.position.set(ANV.x - 0.38, ANV.y + 0.05, ANV_TOP + 0.02); TONGS.quaternion.setFromEuler(new THREE.Euler(Math.PI / 2, 0, -1.45)); TONGS.scale.setScalar(1); }
+  BR.held.L = hammering ? TONGS : null; BR.grip.L = hammering; const holdHam = hammering || t >= at('s018'); BR.held.R = holdHam ? HAM : null; BR.grip.R = holdHam;
+  if (!holdHam) { HAM.position.set(ANV.x + 0.05, ANV.y + 0.2, ANV_TOP + 0.03); HAM.quaternion.setFromEuler(new THREE.Euler(0, Math.PI / 2, 0.4)); HAM.scale.setScalar(1); }
+  if (!hammering) { TONGS.position.set(ANV.x + 0.3, ANV.y + 0.3, ANV_TOP + 0.02); TONGS.quaternion.setFromEuler(new THREE.Euler(Math.PI / 2, 0, -1.45)); TONGS.scale.setScalar(1); }
   BR.hoffV = { L: V3(), R: V3() }; BR._c.clear(); CK.pose(BR, t);
   if (hammering) { CK.fit(BR, 'L', t, BAR_ON, () => TONGS.userData.tip());
     const tb = BT.blows.reduce((a, b) => Math.abs(b - t) < Math.abs(a - t) ? b : a), w = ss(1 - Math.abs(t - tb) / 0.14);
@@ -270,7 +221,7 @@ shot(0, 's001', (t, k) => {
   const fire = FORGE_LIVE.fireTop; sparks(t, [...BT.blows.map(b => [b, BAR_ON.clone().add(V3(0, 0, 0.03)), 26, 2.4]), [T.bang + 0.04, fire.clone().add(V3(0, 0, 0.1)), 60, 2.2, '#ffb050']]);
   kSteam(t, 0.8);
   const sh = k > T.bang && k < T.bang + 0.25 ? (1 - (k - T.bang) / 0.25) : 0;
-  look(V3(-1.6 + 0.01 * sh * Math.sin(k * 90), 5.75, 0.85 + 0.008 * sh * Math.cos(k * 70)), V3(3.8, 1.95, 1.25), 20);
+  look(V3(-1.05 + 0.01 * sh * Math.sin(k * 90), 5.55, 1.05 + 0.008 * sh * Math.cos(k * 70)), V3(3.8, 1.85, 1.2), 26);
   forgeFrame(t, 'night_rain', 1);
   FORGE_LIVE.doorG.rotation.z = open;
 });
@@ -310,7 +261,7 @@ const GHOSTS = [{ season: 'snow', tally: 40, ph: 0.0 }, { season: 'spring', tall
 const CHALK_T = {}; for (const G of GHOSTS) CHALK_T[G.tally] = null;
 shot(at('s006'), 's006', (t, k) => {
   setK([K_BENCH, K_BENCH_YAW], KT.benchK); common(t, true, true); sparks(t, []); roomVis(false);
-  variant('fire'); look(V3(2.25, 2.45, 1.45), V3(-0.3, 5.7, 1.45), 20);
+  variant('fire'); look(V3(1.45, 2.75, 1.5), V3(-0.55, 5.2, 1.35), 22);
   forgeLive(t); FORGE_LIVE.front.visible = true; FORGE_LIVE.bar.visible = false;
   const keepFace = BR.face; const keys0 = BR.keys;
   chdGhosts(GHOSTS.length, (i) => {
@@ -324,7 +275,7 @@ shot(at('s006'), 's006', (t, k) => {
   }, [1, 1, 1, 1]);
   BR.home = B_HOME; BR.face = keepFace; FORGE_LIVE.view.map = FORGE_LIVE.views.night || FORGE_LIVE.view.map;
   forgeGrade(6);
-  FX.odometer(k, { t0: 0.6, value: 200, suffix: '', at: [W * 0.55, H * 0.2], size: 150, dur: 1.3, hold: 3 });
+  FX.odometer(k, { t0: 0.6, value: 200, suffix: '', at: [W * 0.8, H * 0.78], size: 150, dur: 1.3, hold: 3 });
 });
 // s007: snap zoom on his eyes and jaw; the fire flares red on his face; a rain drip runs down
 shot(at('s006', 3.08), 's007', (t, k) => {
@@ -347,15 +298,15 @@ shot(at('s006', 5.72), 's008', (t, k) => {
   chdDOF(W * 0.5, H * 0.55, W * 0.36, H * 0.45, 4);
 });
 // ---------------------------------------------------------------- s009: level close on Bram wiping his scarred hands on a rag, unimpressed
-const RAG = M(geo(...ellipGeo(0.11, 0.08, 0.03, 14, 8, (a, b2, cz) => [a, b2, cz + 0.015 * Math.sin(a * 40 + b2 * 20)])), toon('#8a7a62', '#2e2618', { rim: '#ffc890' }), 0.004);
+const RAG = M(geo(...ellipGeo(0.15, 0.1, 0.035, 14, 8, (a, b2, cz) => [a, b2, cz + 0.015 * Math.sin(a * 40 + b2 * 20)])), toon('#d0c0a0', '#5a4a38', { rim: '#fff0d0' }), 0.004);
 shot(at('s009'), 's009', (t, k) => {
   setK([K_BENCH, K_BENCH_YAW], KT.benchK); common(t, false, true); sparks(t, []);
-  const J = CK.rigC(BR, t); RAG.visible = true; RAG.position.copy(J.wrL.clone().lerp(J.wrR, 0.5).add(ap(J.Mc, 0.1, 0, 0.0))); RAG.rotation.set(0.4 + 0.2 * Math.sin(t * 6), 0.2, t);
+  const J = CK.rigC(BR, t); RAG.visible = true; RAG.position.copy(J.wrL.clone().lerp(J.wrR, 0.5).add(ap(J.Mc, 0.07, 0, 0.03))); RAG.rotation.set(0.4 + 0.2 * Math.sin(t * 6), 0.2, t);
   look(V3(0.75, 3.4, 1.2), J.hc.clone().add(V3(0, 0, -0.36)), 30);
   forgeFrame(t, 'night_rain', 9);
 });
 // s010: TOP-DOWN on the checkers board on the keg: an old hand hops one black piece over three cream ones (clack clack clack)
-const OLDH = CK.makeHand([], CK.SKIN(), null, 0.006, { nails: toon('#c8b8c8', '#6a5a6a', { rim: '#ffffff', rimAmt: 0.8 }) });
+const OLDH = CK.makeHand([], toon('#3a2c3e', '#120a14', { rim: '#ffd0a0', rimAmt: 1 }), null, 0.006, { nails: toon('#c8b8c8', '#6a5a6a', { rim: '#ffffff', rimAmt: 0.8 }) });
 shot(at('s009', 2.42), 's010', (t, k) => {
   setK([K_BENCH, K_BENCH_YAW], KT.benchK); common(t, false, false); sparks(t, []); RAG.visible = false;
   const hops = [[1, 2], [3, 4], [5, 6], [7, 4]], h0 = 0.35, hd = 0.38;   // over (2,3), (4,5), (6,5)
@@ -367,7 +318,7 @@ shot(at('s009', 2.42), 's010', (t, k) => {
   // the old hand: fingertips on the piece (index + thumb pinch), arm from frame top-left
   const tip = p.clone().add(V3(0, 0, 0.012)), d = V3(0.55, -0.6, -0.58).normalize();
   CK.poseHand(OLDH, tip.clone().addScaledVector(d, -0.13).add(V3(0, 0, 0.03)), d, V3(0, 0, -1), 1, { LHc: CURL.pinch, LHr: 0, LHf: 0.3 }, 'L', 1.1); CK.handVisible(OLDH, true);
-  look(TROPHY.keg.clone().add(V3(0.02, -0.06, 0.95)), TROPHY.keg.clone().add(V3(0.02, 0, 0)), 34, 0.15);
+  look(TROPHY.keg.clone().add(V3(0.32, -0.5, 0.62)), TROPHY.keg.clone().add(V3(0.0, 0.03, 0.0)), 34);
   forgeFrame(t, 'fire', 10);
   g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(255,190,110,.35)'; g.fillRect(0, 0, W, H); g.restore();   // memory: warm
 });
@@ -376,11 +327,11 @@ shot(at('s011'), 's011', (t, k) => {
   setK([K_ANV, K_ANV_YAW], KT.fistK); common(t, true, true); CK.handVisible(OLDH, false); for (const [m] of TROPHY.pieces) m.visible = true; sparks(t, [[T.fist, ANV.clone().add(V3(0.15, 0.1, ANV_TOP)), 40, 2.0]]);
   const J = rig('K', story(t)), fist = J.wrL.clone().addScaledVector(J.wrL.clone().sub(J.elL).normalize(), 0.08);
   if (k < 0.78) {   // extreme close: fist on the anvil face, purple ring snaps 1-2-3, iron floods up the arm
-    look(fist.clone().add(V3(0.55, -0.42, 0.22)), fist.clone().add(V3(0, 0, 0.1)), 30);
+    look(fist.clone().add(V3(0.45, -0.75, 0.32)), fist.clone().add(V3(-0.08, 0.05, 0.0)), 28);
     forgeLive(t); FORGE_LIVE.lights.bar.visible = false; FORGE_LIVE.lights.lantern.intensity *= 0.5; chdOut(); forgeGrade(11);
     FX.touchCount(k, { t0: 0.12, at: fist, r: 120, pace: 'snap', tint: '#c8d0dc' });
   } else {
-    const hh = chdHand(t, 1.4); look(V3(-1.3, 5.5, 1.62).add(hh), V3(0.5, 5.2, 1.4), 24);
+    const hh = chdHand(t, 1.4); look(V3(-0.95, 5.8, 2.0).add(hh), V3(0.4, 4.85, 1.35), 24);
     forgeFrame(t, 'night_rain', 12);
   }
 });
@@ -452,30 +403,30 @@ shot(at('s019'), 's019', (t, k) => {
   const ph = k * 2.4 * Math.PI, walk = add(KST, { lean: 0.12, hz: 0.78 + 0.015 * Math.cos(ph * 2), LF: [0.2 * Math.sin(ph), 0.12], RF: [-0.2 * Math.sin(ph), -0.12], LFz: 0.06 * Math.max(0, Math.sin(ph)), RFz: 0.06 * Math.max(0, -Math.sin(ph)), LH: [0.05 - 0.1 * Math.sin(ph), 0.22, 0.75], RH: [0.05 + 0.1 * Math.sin(ph), -0.22, 0.75], cL: 0.9, cR: 0.9 });
   setK([V3(FORGE_X1 + 2.4, -2.2 - 1.15 * k, 0), -Math.PI / 2], [[0, walk]]); common(t, true, false); sparks(t, []);
   const u = EASE.io(k / 2.53);
-  look(V3(FORGE_X1 + 4.6 + 0.6 * u, -6.5 - 1.8 * u, 2.2 + 0.9 * u), V3(FORGE_X1 + 0.8, 0.2, 1.4), 24 - 4 * u);
+  look(V3(FORGE_X1 + 5.6 + 0.4 * u, 1.6 + 1.2 * u, 2.6 + 0.6 * u), V3(FORGE_X1 + 2.0, -3.5 - 0.8 * u, 0.9), 24 - 3 * u);
   forgeFrame(t, 'ext_night', 20, { rain: 170 });
 });
 // ---------------------------------------------------------------- s020/s021: home: TOP-DOWN on the bed, gloves on; then the alarm clock insert (two tries at the knob, set to six)
 shot(at('s020'), 's020', (t, k) => {
   const B = ROOM.bed, roll = EASE.io(clamp((k - 3.0) / 0.9, 0, 1));
-  const lie = add(KST, { air: 1, hz: 0.12, pitch: -Math.PI / 2 + 0.02, twist: -roll * 1.2, lean: 0, hp: 0.05 - 0.4 * roll, hyw: 0.3 * (1 - roll), LFa: [0.05, 0.12, -0.82], RFa: [-0.02, -0.12, -0.8], LH: [0.25, 0.3, 0.81], RH: [0.25, -0.3, 0.81], cL: 0.7, cR: 0.7, idle: 0.3 });
+  const reachC = EASE.io(clamp((k - 4.05) / 0.75, 0, 1));
+  const lie = add(KST, { air: 1, hz: 0.12, pitch: -Math.PI / 2 + 0.02, twist: -roll * 1.2, lean: 0, hp: 0.05 - 0.4 * roll, hyw: 0.3 * (1 - roll), LFa: [0.05, 0.12, -0.82], RFa: [-0.02, -0.12, -0.8], LH: [0.25, 0.3, 0.81], RH: [0.25, -0.3, 0.81], aR: 0.92 * reachC, cL: 0.7, cR: 0.7 - 0.3 * reachC, idle: 0.3 });
   setK([B.clone().add(V3(0.05, 0.25, 0.42)), -Math.PI / 2], [[0, lie]]); common(t, k < 4.95, false); sparks(t, []); roomVis(true);
   variant('night_rain'); FORGE_LIVE.front.visible = false;
-  ROOM.rsT.offset.set(0, -k * 0.05); ROOM.win.position.x = ROOM.o.x - 2.8 + 0.02 * Math.sin(k * 0.7);
+  bedroomLive(k);
   if (k < 4.95) {
     look(B.clone().add(V3(1.0, -1.25, 2.0)), B.clone().add(V3(0.0, 0.35, 0.5)), 30);
-    chdOut(); forgeGrade(21);
+    chdOut(); bedroomGrade(21);
   } else {   // insert: the clock; gloved fingers fumble the tiny knob (two tries), set the hand to 6
     const kk2 = k - 4.95, C = ROOM.clock;
     const hr = 6 / 12 * 6.283 * clamp((kk2 - 0.95) / 0.5, 0, 1) + (11.3 / 12) * 6.283 * (1 - clamp((kk2 - 0.95) / 0.5, 0, 1));
     ROOM.hand.forEach(([m, L], i) => { const a = i === 2 ? hr : i === 0 ? 0.32 * 6.283 + kk2 * 0.01 : (11.8 / 12) * 6.283; const c = ROOM.dial.position.clone().add(V3(0, -0.003 - i * 0.001, 0)); m.position.copy(c).add(V3(Math.sin(a) * L / 2, 0, Math.cos(a) * L / 2)); m.rotation.set(0, a, 0); });
     const tries = [[0.1, 0.5], [0.6, 1.7]], miss = kk2 < 0.5 ? Math.sin(clamp((kk2 - 0.1) / 0.4, 0, 1) * Math.PI) : 0;
     const kp = ROOM.knob.position.clone(); const fing = kp.clone().add(V3(0.02 * miss + 0.004, 0.015 + 0.03 * miss, 0.01 - 0.02 * miss));
-    for (const H of [GLV.R]) { CK.poseHand(H, fing.clone().add(V3(0.08, 0.06, 0.02)), fing.clone().sub(fing.clone().add(V3(0.08, 0.06, 0.02))).normalize(), V3(0, 0, -1), -1, { RHc: CURL.pinch, RHr: 0, RHf: 0.2 }, 'R', 1.0); for (const m of H.list) m.visible = true; }
+    for (const H of [GLV.R]) { const wr = fing.clone().add(V3(0.1, 0.05, 0.03)); CK.poseHand(H, wr, fing.clone().sub(wr).normalize(), V3(0, 0, -1), -1, { RHc: CURL.pinch, RHr: 0, RHf: 0.2 }, 'R', 1.0); for (const m of H.list) m.visible = true; }
     gloveHide(GLV.L);
     look(C.clone().add(V3(0.16, -0.34, 0.2)), C.clone().add(V3(0, 0, 0.09)), 50);
-    chdOut(); forgeGrade(22);
-    chdDOF(W * 0.5, H * 0.5, W * 0.3, H * 0.4, 6);
+    chdOut(); bedroomGrade(22);
   }
 });
 
@@ -490,7 +441,7 @@ function renderFrame(t) {
   fn(t, k);
 }
 // ================================================================ build
-buildForge(); buildForgeExterior(); buildForgeCellar(); forgeLights(); buildProps(); buildRoom();
+buildForge(); buildForgeExterior(); buildForgeCellar(); forgeLights(); buildProps(); bedroomBuild();
 setupKirito(); setupBram(); BT = bramTrack(); BR.keys = BT.keys; KT = kiritoTrack();
 GLV.L = makeGlove(); GLV.R = makeGlove(); gloveHide(GLV.L); gloveHide(GLV.R);
 CK.handVisible(OLDH, false); RAG.visible = false;
