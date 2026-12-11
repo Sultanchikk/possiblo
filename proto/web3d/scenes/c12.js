@@ -5,6 +5,7 @@ const CK = (await import('./scenes/lib/cast.js')).castKit({ THREE, scene, toon, 
 const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;
 const { P0, PK, CURL } = CK;
 //#include sets/river.js
+//#include sets/square.js
 //#include lib/kmat.js
 K_BLIND = false; K_BAND = false; CALM = 1;
 DUR = 62.44;
@@ -27,8 +28,8 @@ EMO.softO = Object.assign({}, EMO.calm, { lid: 0.3, mouth: 'o', by: 0.108 }); EM
 EMO.sadK = Object.assign({}, EMO.calm, { lid: 0.4, tilt: -0.5, by: 0.11, bin: 0.018, bout: -0.01, mouth: 'line' });
 EMO.closedK = Object.assign({}, EMO.calm, { lid: 1, tilt: 0.4, by: 0.094, bin: -0.02, bout: 0.01, mouth: 'line' });
 EMO.gritK = Object.assign({}, EMO.grit, { mouth: 'line' });
-// ================================================================ places (metres, Z up; river set: river along x, bridge along y at x = 0, deck z = DECK)
-const KA = V3(-2.75, 8.3, DECK), LA = V3(-2.3, 7.55, DECK);                              // on the bridge, by the west parapet, over the water
+// ================================================================ places (metres, Z up; river set: river along x, bridge along y at x = 0, deck z = RIVER_DECK)
+const KA = V3(-2.75, 8.3, RIVER_DECK), LA = V3(-2.3, 7.55, RIVER_DECK);                              // on the bridge, by the west parapet, over the water
 const GPOS = V3(-17.6, 3.2, -10.9), GYAW = 0.14;                                           // the cooled giant: sunk in the river west of the bridge, slumped toward it
 // ================================================================ the giant hill (CK.lavaGiant cooled to basalt); his head gives way to Vey's own stone face at the summit
 const GB = P0({ idle: 0, hz: 0.78, lean: 0.62, hp: 0.5, twist: 0.1, roll: -0.08, LF: [0.1, 0.16], RF: [-0.05, -0.16],
@@ -211,7 +212,7 @@ const FOLK = [];
 for (let i = 0; i < 11; i++) { const y = 9.6 + i * 0.85 + (i % 3) * 0.25, x = -2.6 + (i % 2) * 0.95 + (i % 4 === 3 ? 1.6 : 0), yaw = Math.PI - 0.35 + (i % 3 - 1) * 0.25;
   const U = { RH: [0.22, -0.16, 1.12], RHc: CURL.grip, RHa: 1.35 }, a = P0(Object.assign({ hp: 0.25 + (i % 3) * 0.05 }, U));
   const keys = i === 2 ? [[0, a], [8.9, a], [9.25, P0(Object.assign({ hp: 0.3, hx: -0.28, RF: [-0.32, -0.11], lean: -0.05 }, U)), 'io']] : [[0, a]];   // a man steps back
-  const p = CK.townsfolk(40 + i, { umbrella: true, home: [V3(x, y, DECK), yaw], keys, face: [[[0, i % 2 ? 'normal, sad, dash' : 'normal, frown, dash']], [2 + i * 0.7, 6 + i * 0.5, 11 + i * 0.3], [[0, 0.3, -0.5]]] });
+  const p = CK.townsfolk(40 + i, { umbrella: true, home: [V3(x, y, RIVER_DECK), yaw], keys, face: [[[0, i % 2 ? 'normal, sad, dash' : 'normal, frown, dash']], [2 + i * 0.7, 6 + i * 0.5, 11 + i * 0.3], [[0, 0.3, -0.5]]] });
   p.held.R.userData.gz = 0.035; p.grip = { R: true }; FOLK.push(p); }
 // ================================================================ rock: ledges for the summit, the empty hollow, slabs and seats in the shallows
 const BAS = CK.toonT('#2a2c34', '#060608', { map: CK.TX.crust, ts: 2.2, rim: '#7a88b8', rimAmt: 0.6, mid: '#15161c', spec: 0.25, specCol: '#9aaad0' });
@@ -278,7 +279,7 @@ const SHOTS = [
   { id: 's008', a: 12.77, b: 14.39, v: 'cooling', mem: 'reach' },
   { id: 's009', a: 14.39, b: 15.89, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 1.25).addScaledVector(VL, -0.35).add(V3(0, 0, -0.05)), VHC.clone().add(V3(0, 0, -0.03)), 40] },
   { id: 's010', a: 15.89, b: 17.29, v: 'cooling', dof: 1, cam: u => [MEET_A.clone().add(V3(-1.75, 0.45, 0.42)), MEET_A.clone().add(V3(0.35, 0.05, 0.22)), 30] },
-  { id: 's011', a: 17.29, b: 18.2, v: 'cooling', cam: u => { const f = V3(Math.cos(YAW_A), Math.sin(YAW_A), 0), r = V3(f.y, -f.x, 0); return [KA.clone().addScaledVector(f, -0.6).addScaledVector(r, 1.2).add(V3(0, 0, 0.5)), KA.clone().add(V3(0, 0, 1.35)), 24]; } },
+  { id: 's011', a: 17.29, b: 18.2, v: 'cooling', cam: u => { const f = V3(Math.cos(YAW_A), Math.sin(YAW_A), 0), r = V3(f.y, -f.x, 0); return [KA.clone().addScaledVector(f, 0.62).addScaledVector(r, 1.25).add(V3(0, 0, 1.22)), KA.clone().add(V3(0, 0, 1.35)), 24]; } },
   { id: 's012', a: 18.2, b: 19.18, v: 'cooling', dof: 1, cam: u => { const J = rig('K', 18.7), f = V3(Math.cos(YAW_A), Math.sin(YAW_A), 0), r = V3(f.y, -f.x, 0); const m = J.wrR.clone().lerp(J.elR, 0.3); return [m.clone().addScaledVector(r, 0.25).addScaledVector(f, 0.55).add(V3(0, 0, -0.08)), m.clone().addScaledVector(f, 0.05), 32 + 8 * EASE.io(u)]; } },
   { id: 's013', a: 19.18, b: 20.58, v: 'cooling', cam: u => { const p = HAM.position.clone(), p0 = HAM.userData.p0 || p; return [p0.clone().add(V3(-1.7, -0.9, 0.35 - 2.4 * EASE.io(u))), lerpV(p0, V3(p.x, p.y, Math.max(p.z, 0.15)), EASE.io(tr(u, 0.05, 0.85))), 34]; } },
   { id: 's014', a: 20.58, b: 22.08, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 0.95).add(V3(0, 0, -0.04)), VHC.clone().add(V3(0, 0, 0.0)), 42] },
@@ -301,13 +302,13 @@ const SHOTS = [
   { id: 's027', a: 48.9, b: 51.13, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const h = LC_AT.clone().add(V3(0, 0, 1.38)); return [h.clone().addScaledVector(VF, -0.95).addScaledVector(CAMSIDE, 0.65).add(V3(0, 0, -0.02)), h.clone().add(V3(0, 0, -0.1)), 36]; } },
   { id: 's028', a: 51.13, b: 53.0, v: 'dawn', cam: u => [MIDC().addScaledVector(CAMSIDE, 0.8).add(V3(0, 0, 4.0 + 1.0 * EASE.io(u))), MIDC().add(V3(0, 0, -0.5)), 30] },
   { id: 's029', a: 53.0, b: 54.0, v: 'dawn', ring: ['Y', 'P'], cam: u => [MIDC().addScaledVector(CAMSIDE, 0.35).add(V3(0, 0, 2.2)), MIDC().add(V3(0, 0, -0.3)), 30] },
-  { id: 's030', a: 54.0, b: 57.34, v: 'dawn', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 0.35).addScaledVector(VL, 2.0 - 0.35 * EASE.io(u)).add(V3(0, 0, -0.1)), VHC.clone().addScaledVector(VF, 0.3).add(V3(0, 0, -0.2)), 30] },
+  { id: 's030', a: 54.0, b: 57.34, v: 'dawn', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 1.0 - 0.15 * EASE.io(u)).addScaledVector(VL, -0.8).add(V3(0, 0, -0.12)), VHC.clone().addScaledVector(VF, 0.1).addScaledVector(VL, 0.1).add(V3(0, 0, -0.08)), 32] },
   { id: 's031', a: 57.34, b: 59.44, v: 'dawn', cam: u => [DK.clone().addScaledVector(DFWD, 3.9).addScaledVector(DLFT, 1.5).add(V3(0, 0, 0.5 - 0.05 * u)), DK.clone().addScaledVector(DLFT, -0.35).add(V3(0, 0, 0.75)), 26] },
   { id: 's032', a: 59.44, b: 60.94, v: 'dawn', dof: 1, cam: u => { const h = CK.rigC(VH, 59.6).hc; return [h.clone().addScaledVector(DFWD, 1.05).addScaledVector(DLFT, 0.3).add(V3(0, 0, -0.05)), h.clone().add(V3(0, 0, -0.06)), 38]; } },
   { id: 's033', a: 60.94, b: 62.44, v: 'dawn', dof: 1, cam: u => { HOME.K = [DK, YAW_D]; KEYS.K = KEYS_D; cache.clear(); const h = rig('K', 61.2).hc; return [h.clone().addScaledVector(DFWD, 1.0).addScaledVector(DLFT, -0.35).add(V3(0, 0, -0.04)), h.clone().add(V3(0, 0, -0.06)), 38]; } },
 ];
 const shotAt = t => SHOTS.find(s => t >= s.a && t < s.b) || SHOTS[SHOTS.length - 1];
-let JOIN = () => V3(), mouthAt = () => VHC.clone();
+let VS_HAND = () => V3(), JOIN = () => V3(), mouthAt = () => VHC.clone();
 let CRACK_CAM, HAND_CAM;
 // ================================================================ per-frame staging
 const lHipAt = t => { const p = keyed(LIL.keys, t), [h, y] = LIL.home; return h.clone().add(ap(Rz(y + p.yaw), p.hx * LIL.s, 0, p.hz * LIL.s)); };
@@ -332,9 +333,9 @@ function poseAll(t) {
   else if (ph === 'C') CK.fit(LIL, 'L', t, pL.clone().add(V3(0, 0, 0.045)).addScaledVector(XL, 0.015), CK.palmAt(LIL, 'L'));
   else CK.fit(LIL, 'R', t, pL.clone().add(V3(0, 0, 0.045)), CK.palmAt(LIL, 'R'));
   // Vey's stone face; at s030 his own (human) hand rises out of the rock and covers Kirito's
-  if (ph !== 'D') { const w = ss((t - 54.6) / 1.3); if (w > 0) CK.hold(VB, 'R', () => [KC.o.glR.position.clone().addScaledVector(CN, 0.05).add(V3(0, 0, 0.02)), w]); CK.pose(VB, t); veyStone(t);
-    const armOut = t > 54.4; for (const k of ['uaR', 'faR']) VB.o[k].visible = armOut; CK.handVisible(VB.hands.R, armOut);
-    for (const k of ['uaL', 'faL', 'tgL', 'tgR', 'shL', 'shR', 'ftL', 'ftR', 'soL', 'soR', 'pelvis']) if (VB.o[k]) VB.o[k].visible = false; CK.handVisible(VB.hands.L, false); }
+  if (ph !== 'D') { const w = ss((t - 54.6) / 1.3); if (w > 0) CK.hold(VB, 'L', () => [KC.o.glR.position.clone().addScaledVector(CN, 0.05).add(V3(0, 0, 0.02)), w]); CK.pose(VB, t); veyStone(t);
+    const armOut = t > 54.4; for (const k of ['uaL', 'faL']) VB.o[k].visible = armOut; CK.handVisible(VB.hands.L, armOut);
+    for (const k of ['uaR', 'faR', 'tgL', 'tgR', 'shL', 'shR', 'ftL', 'ftR', 'soL', 'soR', 'pelvis']) if (VB.o[k]) VB.o[k].visible = false; CK.handVisible(VB.hands.R, false); }
   else { CK.pose(VH, t); }
   GLOVE.userData.p0 = GLOVE.userData.p0 || V3(); glove(t);
 }
@@ -387,12 +388,13 @@ const DBGV = [[44.7, null, null, 30], [30, V3(-11.6, 30, 16), V3(-11.6, 4, 5), 3
 function renderFrame(t) {
   if (t >= 100) { let [st, cp, ct, ln] = DBGV[Math.round(t - 100)]; renderFrame(st); if (!cp) { ct = KC.o.glL.position.clone(); cp = ct.clone().add(V3(0.5, -0.2, 0.3)); } look(cp, ct, ln); cam.updateMatrixWorld(); gl.render(scene, cam); g.drawImage(gl.domElement, 0, 0); return; }
   const S = shotAt(t), u = clamp((t - S.a) / (S.b - S.a), 0, 1);
-  if (curV !== S.v) { setVariant(S.v); curV = S.v; for (const m of LIVE.hill) m.visible = false; LIVE.lights.hillGlow.visible = false; LIVE.seamM.visible = false; }
+  if (curV !== S.v) { riverSetVariant(S.v); curV = S.v; for (const m of RIVER_LIVE.hill) m.visible = false; RIVER_LIVE.lights.hillGlow.visible = false; RIVER_LIVE.seamM.visible = false; }
   if (S.mem) { renderMemory(t, S, u); return; }
+  memMode(false); if (curV !== S.v) { riverSetVariant(S.v); curV = S.v; for (const m of RIVER_LIVE.hill) m.visible = false; RIVER_LIVE.lights.hillGlow.visible = false; RIVER_LIVE.seamM.visible = false; }
   for (const c of FOLK) { c._c.clear(); CK.pose(c, t); }
   poseAll(t);
   const ph = PHASE(t); setVis(VB, ph !== 'D'); if (ph !== 'D') poseAll.vb = 1; setVis(VH, ph === 'D'); HOLLOW.visible = ph === 'D';
-  if (ph !== 'D') { CK.pose(VB, t); for (const k of ['uaL', 'faL', 'tgL', 'tgR', 'ftL', 'ftR', 'soL', 'soR', 'pelvis']) if (VB.o[k]) VB.o[k].visible = false; CK.handVisible(VB.hands.L, false); const armOut = t > 54.4; for (const k of ['uaR', 'faR']) VB.o[k].visible = armOut; CK.handVisible(VB.hands.R, armOut); for (const sk of VB.skirts) sk.mesh.visible = false; }
+  if (ph !== 'D') { CK.pose(VB, t); for (const k of ['uaR', 'faR', 'tgL', 'tgR', 'ftL', 'ftR', 'soL', 'soR', 'pelvis']) if (VB.o[k]) VB.o[k].visible = false; CK.handVisible(VB.hands.R, false); const armOut = t > 54.4; for (const k of ['uaL', 'faL']) VB.o[k].visible = armOut; CK.handVisible(VB.hands.L, armOut); for (const sk of VB.skirts) sk.mesh.visible = false; }
   giantLive(t); moss(t); puffs(t);
   const cm = S.cam(u); look(cm[0], cm[1], cm[2], cm[3] || 0); cam.updateMatrixWorld();
   const INS = { s003: 40, s004: 40, s012: 6, s019: 5, s020: 5, s023a: 5, s023b: 5, s024: 5, s025: 5, s029: 4 }; INS_L.intensity = INS[S.id] || 0; INS_L.distance = S.id < 's005' ? 12 : 3; INS_L.position.copy(cm[0]).add(V3(0, 0, S.id < 's005' ? 2.5 : 0.6));
@@ -400,13 +402,35 @@ function renderFrame(t) {
   g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.filter = 'none';
   if (S.dof) FX.split(FG(), () => FX.bokehBG(t, { blur: 10, dark: 0.85, thr: 170 }));
   else { gl.render(scene, cam); g.drawImage(gl.domElement, 0, 0); }
-  rain2d(Math.floor(t * 30) % 211 + 3);
+  riverRain2d(Math.floor(t * 30) % 211 + 3);
   const shake = rings(t, S);
-  grade(Math.floor(t * 30) % 97 + 1);
+  riverGrade(Math.floor(t * 30) % 97 + 1);
   if (shake[0] || shake[1]) { const c = document.createElement('canvas'); }
 }
 // memory flashes (s008, s015): the square on market day, concrete Vey reaching out; grey, faded (set: town_square, waiting for sets/square.js)
-function renderMemory(t, S, u) { g.save(); g.fillStyle = '#9a9a96'; g.fillRect(0, 0, W, H); g.fillStyle = '#333'; g.font = '60px sans-serif'; g.fillText('MEMORY ' + S.id + ' (square set pending)', 200, 540); g.restore(); }
+let MAIN = null, SQ = [], MEMC = [], memOn = false, memState = null;
+function memMode(on) {
+  if (on === memOn) return; memOn = on;
+  if (on) { memState = MAIN.map(o => o.visible); for (const o of MAIN) o.visible = false; for (const o of SQ) o.visible = true; SQUARE_SET.env(); }
+  else { MAIN.forEach((o, i) => o.visible = memState[i]); for (const o of SQ) o.visible = false; for (const c of MEMC) setVis(c, false); curV = null; }
+}
+// memory flashes (s008, s015): the square on market day (sets/square.js), concrete Vey holding a hand out; everyone steps around it
+function renderMemory(t, S, u) {
+  memMode(true); for (const c of MEMC) { c._c.clear(); setVis(c, true); CK.pose(c, t); }
+  for (const c of MEMC) if (c.gloveH) for (const sd of ['L', 'R']) { CK.handVisible(c.gloveH[sd], false); }
+  squareLive(t);
+  let cm; if (S.id === 's008') cm = [V3(4.6 + 0.3 * u, -7.4, 1.9), V3(1.0, -2.4, 1.7), 30];
+  else { const h = VS_HAND(); cm = [h.clone().add(V3(1.2, -0.9, 0.75)), h.clone().add(V3(0.3, 0.05, -0.1)), 30]; }
+  look(...cm); cam.updateMatrixWorld();
+  g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.filter = 'none';
+  if (S.id === 's015') FX.split(MEMC.flatMap(c => [...c.all, c.o.face, ...c.skirts.map(k => k.mesh)]).filter(Boolean), () => FX.bokehBG(t, { blur: 14, dark: 0.9, thr: 200 }));
+  else { gl.render(scene, cam); g.drawImage(gl.domElement, 0, 0); }
+  squareOverlay(t); squareGrade(Math.floor(t * 30) % 97 + 1);
+  // memory tint: faded, cool grey, soft white edges; a white flash on the cut in and out
+  g.save(); g.globalCompositeOperation = 'saturation'; g.fillStyle = 'rgba(128,128,128,0.55)'; g.fillRect(0, 0, W, H); g.restore();
+  g.save(); const vg = g.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 1.0); vg.addColorStop(0, 'rgba(235,235,240,0)'); vg.addColorStop(1, 'rgba(235,235,240,0.55)'); g.fillStyle = vg; g.fillRect(0, 0, W, H); g.restore();
+  const fl = Math.max(1 - (t - S.a) / 0.12, 1 - (S.b - t) / 0.08, 0); if (fl > 0) { g.save(); g.fillStyle = `rgba(255,255,255,${0.85 * fl})`; g.fillRect(0, 0, W, H); g.restore(); }
+}
 // ================================================================ init
 CK.poseGiant(GI, 0); GI.faceM.visible = false; for (const [j, m] of GI.joints) m.visible = false; GI.light.intensity = 0; GI.light2.intensity = 0; GI.light.visible = GI.light2.visible = false;
 for (const L of GI.lumps) { L.p0 = L.m.position.clone(); if (/^pad/.test(L.bn)) L.m.scale.multiplyScalar(0.7); }
@@ -419,6 +443,27 @@ JOIN = () => KC.o.glL.position.clone();
   rc.set(from, dir.clone().negate()); const hit = rc.intersectObjects(GI.lumps.map(L => L.m), false)[0]; const Hp = hit ? hit.point : pad; CRACK_CAM = [Hp.clone().addScaledVector(dir, 7.0).add(V3(0, 0, 1.0)), Hp];
   const wr = GJ.wrR, fwd = V3(Math.cos(GYAW), Math.sin(GYAW), 0); HAND_CAM = [wr.clone().add(V3(3.2, -1.2, 5.6)), wr.clone().addScaledVector(fwd, 1.0).add(V3(0, 0, 0.3))]; }
 { const o = KC.o; console.log('bareL', o.bareL, 'glL mat', o.glL.material === o.glL.userData.mats.bare, o.glL.userData.mats.bare === o.head.material, 'scale', o.glL.scale.x, 'children', o.glL.children.length); }
+{ MAIN = scene.children.slice(); const before = new Set(scene.children); squareBuild(); SQ = scene.children.filter(o => !before.has(o)); for (const o of SQ) o.visible = false;
+  const b2 = new Set(scene.children);
+  // concrete Vey (3 m statue) by the fountain, his right hand held out; people step round it, a woman flinches away
+  const vR = P0({ hp: 0.1, RH: [0.5, -0.12, 1.02], RHc: CURL.open, RHr: -1.2, poleR: [-0.3, -1, -0.4], lean: 0.06 });
+  const VSM = CK.person('vey', { id: 'M', home: [V3(1.0, -2.6, 0), -0.95], keys: [[0, vR]], face: [[[0, 'normal, sad, dash']], [13.4, 22.9], [[12.8, 0.4, -0.1], [13.6, -0.3, -0.1], [22.2, 0.2, -0.3]]] });
+  VS_HAND = () => VSM.hands.R.palm.position.clone();
+  MEMC.push(VSM);
+  const walker = (seed, x0, y0, yaw, t0, n, flinch) => { const base = P0({ hp: 0.05 }); let keys = CK.walkKeys(t0, 0, n, { L: 0.55, T: 0.42, base });
+    if (flinch) { const k = keys.findIndex(q => q[0] > flinch); keys = keys.slice(0, k); const last = keys[keys.length - 1][1]; keys.push([flinch + 0.12, PK(last, { lean: -0.12, hp: -0.15, hyw: 0.5, LH: [-0.05, 0.3, 1.05], LHc: CURL.open, hx: last.hx - 0.08 }), 'snap'], [flinch + 0.6, PK(last, { lean: 0.0, hyw: -0.3, hx: last.hx - 0.05, LH: [0.02, 0.24, 0.8] }), 'out']); }
+    return CK.townsfolk(seed, { umbrella: false, home: [V3(x0, y0, 0), yaw], keys, face: [[[0, 'normal, frown, dash'], [flinch || 99, 'wide, raised, o', 0.06]], [13.3], [[12.8, -0.5, 0]]] }); };
+  MEMC.push(walker(61, 2.6, -4.9, 2.9, 12.25, 6, 13.3), walker(62, -1.5, -6.5, 0.35, 12.0, 7), walker(63, 3.6, 0.8, -2.2, 12.1, 6), walker(64, -2.0, -0.6, -0.4, 12.3, 6));
+  // three gloved hands that pull away from his (s015): townsfolk around the held-out hand
+  const GLV = ['#6a4a34', '#4a4e5a', '#8a2e2e'].map(c => toon(c, '#1a1210', { rim: '#ffe0c0', rimAmt: 0.7 }));
+  CK.pose(VSM, 22.2); const hp0 = VS_HAND(); hp0.z = 0; const vf2 = V3(Math.cos(-0.95), Math.sin(-0.95), 0), vs2 = V3(-vf2.y, vf2.x, 0);
+  [[0.62, 0.32, 0.0], [0.7, -0.28, 0.25], [0.45, -0.62, -0.25]].forEach(([dx, dy, d], i) => { const home = hp0.clone().addScaledVector(vf2, dx).addScaledVector(vs2, dy), yaw = Math.atan2(hp0.y - home.y, hp0.x - home.x);
+    const reach = P0({ RH: [0.38, -0.05, 1.2], RHc: CURL.relax, poleR: [-0.3, -1, -0.5], lean: 0.1 }), away = P0({ RH: [0.05, -0.25, 1.1], RHc: CURL.fist, lean: -0.08, hp: -0.1, hx: -0.06, poleR: [-0.3, -1, -0.5] });
+    const ta = 22.35 + i * 0.32 + d * 0.1;
+    const p = CK.townsfolk(70 + i, { umbrella: false, home: [home, yaw], keys: [[0, reach], [ta, reach], [ta + 0.16, away, 'snap'], [ta + 0.7, PK(away, { RH: [0.0, -0.22, 0.95] }), 'out']], face: [[[0, 'normal, frown, dash']], [], []] });
+    for (const sd of ['L', 'R']) { const H2 = p.hands[sd]; for (const m of [H2.palm, ...H2.f.flat(), ...H2.th]) m.material = GLV[i]; }
+    MEMC.push(p); });
+  for (const c of MEMC) setVis(c, false); for (const o of scene.children) if (!b2.has(o) && !MEMC.some(c => c.all.includes(o))) SQ.push(o); }
 window.CUES = [[T_LGRAB, 'hum_drop'], [T_REV, 'chime_skin'], [HAM_T0, 'hammer_release'], [HAM_T0 + 1.18, 'splash_heavy'], [GLOVE_T, 'glove_tear'], [T_CONTACT, 'stone_touch'], ...COUNT.map((c, i) => [c, i === 2 ? 'tick_final' : 'tick']), [COUNT[2], 'warm_flare']];
 { const rc = new THREE.Raycaster(), ms = GI.lumps.filter(L => L.m.visible).map(L => L.m); const f = v => v.toArray().map(x => x.toFixed(1)).join(',');
   console.log('neck', f(GJ.neck), 'shL', f(GJ.shL), 'shR', f(GJ.shR), 'wrR', f(GJ.wrR), 'wrL', f(GJ.wrL), 'hip', f(GJ.hip));
