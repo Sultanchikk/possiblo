@@ -73,7 +73,12 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
       float lf = dot(outgoingLight, vec3(0.3333)) * 3.14159 / lum0;
       vec3 cc = lf > uStep ? uBase : ((uHasMid > 0.5 && lf > uStep * 0.4) ? uMid : uShade);
       cc *= diffuseColor.rgb;
-      float fr = 1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition)));
+      #ifdef FLAT_SHADED
+      vec3 nrmF = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition)));   // geometry without normals: three.js compiles it flat-shaded, no vNormal
+      #else
+      vec3 nrmF = normalize(vNormal);
+      #endif
+      float fr = 1.0 - abs(dot(nrmF, normalize(vViewPosition)));
       cc = mix(cc, uRim, step(0.62, fr) * step(uStep * 0.8, lf) * uRimAmt);
       if (uSpec > 0.0) cc = mix(cc, uSpecCol, smoothstep(uStep * 7.0, uStep * 9.0, lf) * uSpec);
       if (uHasE > 0.5) cc += tri(uEMap) * uECol * uEAmt;
