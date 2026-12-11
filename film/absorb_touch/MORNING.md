@@ -16,9 +16,9 @@ Status per chunk (updated by the lead through the night):
 | c10 | ch-E | **AT REFERENCE** | clean | 0 repeat blockers | **sent to you (43.2 s)** |
 | c11 | ch-E | ending restaged (Kirito on the beaten giant); glove continuity next | clean | 4 → 1 blocker | not yet |
 | c12 | ch-E | **AT REFERENCE** | clean | 0 repeat blockers | **sent to you (62.4 s)** |
-| c13 | ch-C | **AT REFERENCE** | clean | 0 blockers (round 8) | rendering now |
+| c13 | ch-C | **AT REFERENCE** | clean | 0 blockers (round 8) | **sent to you (51.1 s)** |
 
-All 13 chunks load and render stills with no page errors and no shader errors (lead check, 10:25). At reference: c03, c04, c05, c06, c07, c10, c12, c13 (c13 rendering). Left: c01, c02, c08, c09, c11.
+All 13 chunks load and render stills with no page errors and no shader errors (lead check, 10:25). At reference: c03, c04, c05, c06, c07, c10, c12, c13. Left: c01, c02, c08, c09, c11.
 Rule (you, 03:42): a chunk gets its 30 fps video only once a fresh critic finds no weak spots and the motion QA is clean.
 
 ## Needs you first thing
