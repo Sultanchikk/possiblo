@@ -62,7 +62,7 @@ function stoneSkin(m0) {
       float k = 1.0 - smoothstep(uR - 0.012, uR + 0.012, d);
       vec3 cc = mix(st, own, k);
       float seam = (1.0 - smoothstep(0.0, 0.018, abs(d - uR))) * step(0.01, uR);
-      cc = mix(cc, vec3(1.0, 0.86, 0.62), seam * 0.75);
+      cc = mix(cc, vec3(1.0, 0.86, 0.62), seam * 0.3);
       outgoingLight = cc;
       #include <opaque_fragment>`);
   };
@@ -84,7 +84,7 @@ CK.pose(VB, 0);
 const VHC = VB.o.head.position.clone();                                   // the stone head centre
 const cheek = () => { const J = CK.rigC(VB, 0); return J.hc.clone().add(ap(J.Mh, 0.045 * VB_S, 0.185 * VB_S, -0.05 * VB_S)); };
 // Kirito and Lilia on the summit: Kirito faces the stone face, a step from it; Lilia a step behind him
-const KC_AT = VHC.clone().addScaledVector(VL, 0.64).addScaledVector(VF, 0.12); KC_AT.z = Math.max(topAt(KC_AT.x, KC_AT.y), cheek().z - 1.42);
+const KC_AT = VHC.clone().addScaledVector(VL, 0.76).addScaledVector(VF, 0.14); KC_AT.z = Math.max(topAt(KC_AT.x, KC_AT.y), cheek().z - 1.42);
 const LC_AT = KC_AT.clone().addScaledVector(VL, 0.82).addScaledVector(VF, -0.1); LC_AT.z = Math.max(topAt(LC_AT.x, LC_AT.y) + 0.02, KC_AT.z - 0.22);   // on a ledge level with him, so the held hands meet
 console.log('summit', SUM.toArray().map(v => v.toFixed(2)), 'rockK', topAt(KC_AT.x, KC_AT.y).toFixed(2), 'rockL', topAt(LC_AT.x, LC_AT.y).toFixed(2), VHC.toArray().map(v => v.toFixed(2)), 'K', KC_AT.toArray().map(v => v.toFixed(2)), 'L', LC_AT.toArray().map(v => v.toFixed(2)));
 // ================================================================ Kirito: world targets for hands, foot heights (scene extension of the core rig; request ch-f #1)
@@ -259,14 +259,14 @@ const T_LGRAB = 16.2, T_REV = T_LGRAB + 0.42, T_CONTACT = 28.6, COUNT = [34.62, 
 // how far the grey has climbed from his right palm (m): creeps, climbs, is pushed back each time Lilia's count goes on
 const GREY_KEYS = [[29.9, 0], [32.4, 0.07], [34.4, 0.12], [34.7, 0.05], [36.0, 0.18], [37.1, 0.42], [37.5, 0.16], [38.1, 0.12], [41.4, 0.16], [42.6, 0.24], [43.5, 0.3], [45.3, 0.08], [46.4, 0.38], [47.2, 0.1], [48.2, 0.42], [48.95, 0.12], [50.2, 0.05], [50.6, 0]];
 function greyAt(t) { if (t < GREY_KEYS[0][0] || t > 50.6) return 0; let i = 0; while (i + 1 < GREY_KEYS.length && GREY_KEYS[i + 1][0] <= t) i++; const [a, x] = GREY_KEYS[i], [b, y] = GREY_KEYS[Math.min(i + 1, GREY_KEYS.length - 1)];
-  let r = b > a ? lerp(x, y, EASE.io((t - a) / (b - a))) : x; if (t > 38.12 && t < 39.32) r = 0.08 + 0.55 * (0.5 + 0.5 * Math.sin((t - 38.12) * Math.PI * 2 * 1.6)) ; return r; }
+  let r = (b > a ? lerp(x, y, EASE.io((t - a) / (b - a))) : x) * 0.72;   /* the grey stays on the hand and forearm, never reaches his head */ if (t > 38.12 && t < 39.32) r = 0.08 + 0.55 * (0.5 + 0.5 * Math.sin((t - 38.12) * Math.PI * 2 * 1.6)) ; return r; }
 function kMaterial(t, J) {
   const head = J.hc;
   if (t < T_REV) { setMat('meteor'); SPREAD.uOrigin.value.copy(J.hip); SPREAD.uRadius.value = 9; SPREAD.uSeam.value = 0; faceMaterial(KC, 1, 'meteor'); return; }
   if (t < T_REV + 0.9) { setMat('skin', 'meteor'); const o = KC.o.glL.position; SPREAD.uOrigin.value.copy(o); const r = 2.1 * EASE.out(tr(t, T_REV, T_REV + 0.6)); SPREAD.uRadius.value = r; SPREAD.uSeam.value = 1;
     faceMaterial(KC, 1 - clamp((r - head.distanceTo(o) + 0.1) / 0.25, 0, 1), 'meteor'); return; }
   const gr = greyAt(t); faceMaterial(KC, 0, null);
-  if (gr > 0.001) { setMat('tungsten'); SPREAD.uOrigin.value.copy(KC.o.glR.position); SPREAD.uRadius.value = gr; SPREAD.uSeam.value = 1; return; }
+  if (gr > 0.001) { setMat('tungsten'); SPREAD.uOrigin.value.copy(KC.o.glR.position); SPREAD.uRadius.value = gr; SPREAD.uSeam.value = 0; return; }
   setMat('skin'); SPREAD.uRadius.value = 0; SPREAD.uSeam.value = 0;
 }
 // Vey's stone face turns back to skin from Kirito's palm (s023d on), then down his neck and arm (s030: his human hand rises)
