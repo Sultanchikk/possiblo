@@ -16,9 +16,9 @@ const TESTS = [
   // 2 c06_s026 dusk: from the bottom of the main road, the volcano a dark wedge over the roofs
   { v: 'dusk', cam: [V3(-1.2, -10, townZ(-10) + 1.6), V3(0, 80, townZ(80) + 14), 24], k: false },
   // 3 c09_s016: high top-down over the town, almost a map (rain_red)
-  { v: 'lava', cam: [V3(-40, -50, 75), V3(0, 60, 0), 24], k: false },
+  { v: 'lava', cam: [V3(-34, -40, 58), V3(0, 160, 40), 24], k: false },
   // 4 c10_s004-like: curb height at the steel lamp post (the flickering one), rain (lava)
-  { v: 'lava', cam: [V3(-2.6, 26.2, townZ(26) + 1.4), V3(-4.2, 28, townZ(28) + 1.9), 32], k: false },
+  { v: 'lava', cam: [V3(-2.9, 27.1, townZ(27) + 1.35), V3(-3.95, 28, townZ(28) + 1.25), 45], k: false },
   // 5 c13_s002 sunrise: along the main road
   { v: 'sunrise', cam: [V3(3.0, 0, townZ(0) + 1.8), V3(-2, 50, townZ(50) + 4), 22], k: false },
   // 6 dawn: wet road, lamps still on
