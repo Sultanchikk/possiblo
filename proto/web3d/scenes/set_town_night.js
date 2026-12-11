@@ -10,7 +10,7 @@
 //   rain_red (night rain, first red glow at the peak), dawn (grey-blue, wet, lamps still on), sunrise (warm gold low from the right).
 scene.background = hex('#120810'); scene.fog = new THREE.FogExp2(hex('#3a1a1c'), 0.011);
 cam.far = 1400;
-K_BLIND = false;
+K_BLIND = false; if (typeof K_BAND !== 'undefined') K_BAND = false;   // absorb_touch: no head band (lead 2026-12-11); guarded until the core flag reaches this branch
 K_FACE = [[[0, 'calm']], [0.5, 2.3, 4.1], []];
 const GRADE = 0.07, RW = 3.5, SW = 2.0, BX = RW + SW;
 const zr = y => GRADE * y;                               // road height at y
