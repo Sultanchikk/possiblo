@@ -432,6 +432,14 @@ redo('s025', (k, t) => { setSleevesUp(KC, true); poseKid(t); poseLil(t); const p
 redo('s026', (k, t) => { poseKid(t); poseLil(t); MOM.home = [V3(-0.15, 0.85, 0), -0.9]; MOM.keys = [[0, P0()], [51.8, P0({ RH: [0.4, -0.12, 0.95], RHc: CURL.open, lean: 0.25, hp: 0.3 }), 'io'], [52.45, P0({ RH: [0.18, -0.15, 1.15], RHc: CURL.relax, lean: 0.05, hp: 0.1 }), 'snap'], [60, P0({ RH: [0.18, -0.15, 1.15], hp: 0.1 })]];
   MOM._c.clear(); CK.pose(MOM, t); DAD.home = [V3(-0.35, 0.3, 0), 0.2]; DAD._c.clear(); CK.pose(DAD, t);
   homeK(t, ['K', 'lil', 'mom', 'dad'], () => look(V3(0.62, 2.6, 2.35), V3(-0.1, 0.6, 0.55), 18)); HOMES.grade(32); });
+// adult reaction close-ups (critic: the adults' faces never read): the last beat of s016 (plumber) and s023 (mother)
+function adultCU(C, t, dist = 0.95, lens = 34, side = 0.12) { const J = CK.rigC(C, t), f = ap(J.Y, 1, 0, 0), l = ap(J.Y, 0, 1, 0); look(J.hc.clone().addScaledVector(f, dist).addScaledVector(l, side).add(V3(0, 0, -0.04)), J.hc.clone().add(V3(0, 0, -0.03)), lens); }
+{ const S16 = SHOTS.find(s => s.id === 's016'), f16 = S16.fn; S16.fn = (k, t) => { if (t < 31.62) return f16(k, t);
+    const f0 = PLU.face; PLU.face = [[[0, 'wide, raised, o']], [31.9], [[31.62, 0.25, 0.1]]]; poseKid(t); poseVisitors(t, [[V3(2.0, 2.4, 0), Math.PI], PLU_AT2, PRI_AT2]); PLU.face = f0;
+    homeK(t, ['K', 'plu'], () => adultCU(PLU, t, 0.95, 32, -0.15)); HOMES.grade(19); }; }
+{ const S23 = SHOTS.find(s => s.id === 's023'), f23 = S23.fn; S23.fn = (k, t) => { if (t < 45.75) return f23(k, t);
+    poseKid(t); poseLil(t); const f0 = MOM.face; MOM.face = [[[0, 'wide, raised, o']], [46.1], [[45.75, 0.0, -0.3]]]; MOM.home = [V3(0.35, 1.7, 0), -Math.PI / 2 - 0.2]; MOM.keys = [[0, MOMRUSH]]; MOM._c.clear(); CK.pose(MOM, t); MOM.face = f0;
+    homeK(t, ['K', 'lil', 'mom', 'dad'], () => adultCU(MOM, t, 1.0, 32, 0.15)); HOMES.grade(29); }; }
 redo('s027', (k, t) => { poseKid(t); poseLil(t); const fp = KC.marks.parts.freckle.position.clone(), u = ss(k / 1.9); homeK(t, ['K', 'lil'], () => look(fp.clone().add(V3(-0.4 + 0.12 * u, 0.05, 0.3 - 0.08 * u)), fp, 40), () => { const [x, y] = FX.project(fp); g.save(); g.globalCompositeOperation = 'screen'; puff(x, y, 70, 0.4, '255,210,110'); g.restore(); }); HOMES.grade(33); });
 redo('s028', (k, t) => { poseKid(t); poseLil(t); const fp = KC.marks.parts.freckle.position.clone(), p = kidRightPalm.clone(), u = ss(k / 2.4), tg = fp.clone().lerp(p, u); homeK(t, ['K', 'lil'], () => look(tg.clone().add(V3(-0.5, 0.35, 0.35)), tg, 34)); HOMES.grade(34); });
 redo('s029', (k, t) => { setSleevesUp(KC, true); poseKid(t); poseLil(t); const p = kidRightPalm.clone(); homeK(t, ['K', 'lil'], () => { handsOnly(); handIns(p); }, () => { const [x, y] = FX.project(p); g.save(); g.globalCompositeOperation = 'screen'; puff(x, y, 120, 0.25, '255,220,160'); g.restore(); }); HOMES.grade(35); });
