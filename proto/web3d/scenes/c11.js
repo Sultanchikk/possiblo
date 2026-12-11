@@ -217,7 +217,8 @@ POPS = [{ t0: 1.37, t1: 2.7, text: 'ROUND 3', x: 110, y: H - 230, size: 130 }, {
 // ---- s004a-c: the sole comes down; impact; the planted foot pouring fire
 SHOT.s004a = (t, tl) => { kUse('s004a'); useGiant('town'); return { cam: [V3(KT.x + 0.9, KT.y - 2.2, townZ(KT.y - 2.2) + 0.15), V3(KT.x, KT.y + 1, townZ(KT.y) + 6), 15] }; };
 SHOT.s004b = (t, tl) => { kUse('s004b'); useGiant('town'); const J = kJ(t), f = facing(J), tg = J.hc.clone();
-  return { cam: [tg.clone().addScaledVector(f, 0.95).add(V3(0, 0, -0.32)), tg.clone().add(V3(0, 0, 0.12)), 28 + 16 * ss(tl / 0.1)], k: t < 4.3,
+  if (t > 4.16) GIANT_ON = false;   /* the descending sole swallowed the lens and blacked him out: last frames show him alone under its glow (2D, below) */
+  return { cam: [tg.clone().addScaledVector(f, 0.95).add(V3(0, 0, -0.32)), tg.clone().add(V3(0, 0, 0.12)), 28 + 16 * ss(tl / 0.1)], k: t < 4.3, over: [t2 => { if (t2 <= 4.16) return; const k = ss((t2 - 4.16) / 0.12), gr = g.createLinearGradient(0, 0, 0, H * 0.7); gr.addColorStop(0, `rgba(255,120,30,${0.95 * k})`); gr.addColorStop(0.5, `rgba(120,30,10,${0.6 * k})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore(); }],
     render: t2 => FX.split([...KPARTS, HAMMER, ...Object.values(MARKS)], () => FX.bokehBG(t2, { blur: 16, dark: 0.85 })), post: [t2 => FX.impactFrame(t2, { t0: 4.3, at: [W / 2, H * 0.3], color: '#ffd8a0', sparkColor: '#ffb060' })], shake: t > 4.3 ? 0.06 : 0 }; };
 SHOT.s004c = (t, tl) => { useGiant('town'); KGROUND = null; HOME.K = [KT.clone().add(V3(0, 0, -5)), 0];
   const fp = KT.clone(); steamUp(fp.clone().add(V3(0, 0, 0.5)), 4.4, 5.6, { n: 26, size: 1.1, spread: 2.2, rise: 3, op: 0.4 });
