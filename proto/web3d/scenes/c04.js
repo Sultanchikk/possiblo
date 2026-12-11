@@ -445,7 +445,7 @@ shot(12.47, 14.3, 'forge:fire', (k, d) => {
   B(k, [V3(-2.2, 1.6, 0), Math.PI / 2], [[0, P0({ lean: 0.35, hp: 0.3, hz: 0.74, RHc: CURL.grip, LHc: CURL.grip })]], [[[0, 'normal, level, grim']], [0.9], [[0, 0, -0.8]]],
     { hammer: false, ht: { R: () => [touch.clone().add(V3(0.1, -0.2, -0.02)), 1], L: () => [touch.clone().add(V3(-0.1, -0.2, -0.03)), 1] } });
   PROP.shiny.visible = true; PROP.shiny.position.copy(touch.clone().add(V3(0.04, -0.13, 0.0))); PROP.shiny.rotation.set(0, 0, Math.PI / 2 + 0.1);
-  look(V3(-1.25, 1.75, 1.3), touch.clone().add(V3(0, -0.22, 0.08)), 30);
+  showP(BRAM, false); look(touch.clone().add(V3(0.38, -0.32, 0.12)), touch.clone().add(V3(0.08, -0.08, -0.02)), 34);   /* a pure prop insert (handle runs out of frame, as if held): the knife on the wheel and its sparks (Bram's body kept skewering the frame) */   /* side insert at blade height: both hands, the knife flat on the wheel, his head out of frame */
   over(() => { const [x, y] = P2(touch); const r = rng(Math.floor(k * 30)); g.save(); g.lineCap = 'round'; for (let i = 0; i < 70; i++) { const u = r(), an = -0.15 + (r() - 0.5) * 0.5, L2 = 120 + u * 900; g.strokeStyle = `rgba(255,${180 + r() * 70},90,${1 - u})`; g.lineWidth = 2 + r() * 3;
     g.beginPath(); g.moveTo(x + Math.cos(an) * L2 * 0.9, y + Math.sin(an) * L2 * 0.9 + u * u * 200); g.lineTo(x + Math.cos(an) * L2, y + Math.sin(an) * L2 + u * u * 220); g.stroke(); } g.restore(); });
 });
@@ -507,7 +507,8 @@ shot(23.19, 24.59, 'forge:fire', (k, d) => {
   const tapT = 1.12; const bk = [[0, PK(TONGSHOLD, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip })], [1.0, PK(TONGSHOLD, { RH: [0.38, -0.05, 1.15], RHc: CURL.grip, RHa: 1.0 }), 'io'], [tapT, PK(TONGSHOLD, { RH: [0.58, 0.02, 1.0], RHc: CURL.grip, RHa: 0.0 }), 'in'], [1.4, PK(TONGSHOLD, { RH: [0.5, 0.0, 1.08], RHc: CURL.grip, RHa: 0.3 }), 'out']];
   const Jk10 = rig('K', story(k)), fm = Jk10.wrL.clone().lerp(KC.o.glL.position, 0.75), hitW = env(k, tapT - 0.1, tapT + 0.02) * (k < tapT + 0.2 ? 1 : 0);   // the hammer face lands on the bare iron hand (not the sleeve)
   Bhit(k, BANV, bk, [[[0, 'normal, level, dash']], [], [[0, 0.5, -0.6]]], { tongs: true }, fm.clone().add(V3(0, 0, 0.045)), hitW); FORGE_LIVE.bar.visible = false;
-  if (xcu) { look(ANV_TOUCH.clone().add(V3(0.08, -0.55, 0.12)), ANV_TOUCH.clone().add(V3(0, 0.0, 0.02)), 40); over(() => FXC.touchCount(k, { t0: 0, at: ANV_TOUCH, r: 150, ticks: [0.22, 0.48, 0.74], tint: '#c8c4cc' })); }
+  if (xcu) { showP(BRAM, false); HAM.visible = false; TONGS.visible = false;   /* only his bare hand on the anvil face in the insert */
+    look(ANV_TOUCH.clone().add(V3(0.08, -0.55, 0.12)), ANV_TOUCH.clone().add(V3(0, 0.0, 0.02)), 40); over(() => FXC.touchCount(k, { t0: 0, at: ANV_TOUCH, r: 150, ticks: [0.22, 0.48, 0.74], tint: '#c8c4cc' })); }
   else { look(V3(-0.25, 2.7, 1.55), V3(0.65, 4.05, 1.22), 28);
     over(() => { const dd = k - tapT; if (dd < 0 || dd > 0.35) return; const J = rig('K', story(k)); const [x, y] = P2(J.wrL.clone().lerp(KC.o.glL.position, 0.75)); g.save(); g.strokeStyle = `rgba(255,240,210,${1 - dd / 0.35})`; g.lineWidth = 5; for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(x, y, 30 + i * 40 + dd * 300, 0, 7); g.stroke(); } g.restore(); popText(k, { t0: tapT, dur: 0.3, text: 'DONGG', at: [x + 180, y - 120], px: 70, col: '#e0e4ec' }); }); }
 });
