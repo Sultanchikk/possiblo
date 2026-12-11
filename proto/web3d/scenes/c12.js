@@ -30,6 +30,7 @@ EMO.softO = Object.assign({}, EMO.calm, { lid: 0.3, mouth: 'o', by: 0.108 }); EM
 EMO.sadK = Object.assign({}, EMO.calm, { lid: 0.4, tilt: -0.5, by: 0.11, bin: 0.018, bout: -0.01, mouth: 'down' });
 EMO.closedK = Object.assign({}, EMO.calm, { lid: 1, tilt: 0.4, by: 0.094, bin: -0.02, bout: 0.01, mouth: 'flat' });
 EMO.gritK = Object.assign({}, EMO.grit, { mouth: 'flat' });
+EMO.holdK = Object.assign({}, EMO.calm, { lid: 0.2, tilt: -0.35, by: 0.112, bin: 0.012, bout: -0.006, mouth: 'flat' });   /* holding on: strained but tender, no angry brows (critic read a punch) */
 // ================================================================ places (metres, Z up; river set: river along x, bridge along y at x = 0, deck z = RIVER_DECK)
 const KA = V3(-2.75, 8.3, RIVER_DECK), LA = V3(-2.3, 7.55, RIVER_DECK);                              // on the bridge, by the west parapet, over the water
 const GPOS = V3(-17.6, 3.2, -10.9), GYAW = 0.14;                                           // the cooled giant: sunk in the river west of the bridge, slumped toward it
@@ -56,9 +57,9 @@ function stoneSkin(m0) {
       own = mix(own, uRim, step(0.62, fr) * step(uStep * 0.8, lf) * uRimAmt);
       vec3 vo = vor(vWP * 11.0); float edge = 1.0 - smoothstep(0.0, 0.035, vo.y - vo.x); float gr = vn(vWP * 70.0);
       vec3 st = lf > uStep ? vec3(0.15, 0.15, 0.18) : (lf > uStep * 0.4 ? vec3(0.08, 0.08, 0.1) : vec3(0.03, 0.03, 0.04));
-      st *= 0.6 + 0.7 * vo.z + 0.3 * gr; st = mix(st, vec3(0.32, 0.33, 0.38), edge * 0.7);
-      st = mix(st, vec3(0.62, 0.68, 0.85), step(0.6, fr) * step(uStep * 0.8, lf) * 0.55);
-      vec3 rv = reflect(-vv, nn); st += vec3(0.6, 0.66, 0.85) * step(0.95, dot(rv, normalize(vec3(-0.3, 0.5, 0.8)))) * 0.1 * uWet * step(0.5, vo.z);
+      st *= 0.6 + 0.7 * vo.z + 0.3 * gr; st = mix(st, vec3(0.03, 0.03, 0.04), edge * 0.75);   /* dark cracks between the plates, not pale glassy lines */
+      st = mix(st, vec3(0.62, 0.68, 0.85), step(0.6, fr) * step(uStep * 0.8, lf) * 0.16);   /* matte basalt rim (a bright rim read as a glass helmet) */
+      vec3 rv = reflect(-vv, nn); st += vec3(0.6, 0.66, 0.85) * step(0.95, dot(rv, normalize(vec3(-0.3, 0.5, 0.8)))) * 0.0 * uWet * step(0.5, vo.z);
       st += vec3(1.0, 0.36, 0.08) * edge * uEmb * (0.6 + 0.4 * vn(vWP * 4.0));
       float d = distance(vWP, uO) + (vn(vWP * 16.0) - 0.5) * 0.06;
       float k = 1.0 - smoothstep(uR - 0.012, uR + 0.012, d);
@@ -83,10 +84,11 @@ const rough = (x, y, z) => { const k = 1 + 0.045 * Math.sin(x * 41 + 1.3) * Math
 const VB = CK.person('vey_human', { id: 'B', s: VB_S, home: [vbHome(), VYAW], keys: [[0, VB0]], face: [[[0, 'normal, sad, dash']], [], []], spec: { headSq: rough } });
 { const conv = new Map(); for (const m of VB.all) if (m.isMesh && m.material && m.material.userData && m.material.userData.U) { if (!conv.has(m.material)) conv.set(m.material, stoneSkin(m.material)); m.material = conv.get(m.material); } }
 CK.pose(VB, 0);
+{ const fm = VB.o.face.material.slice(); VB.FACE_STONE = fm.map((m, i) => i === 0 ? flatM('#1e1e24') : m); VB.FACE_SKIN = fm; }   /* stone phase: brows, lids and mouth as dark grooves, not white bars (critic: read as stickers / second brows) */
 const VHC = VB.o.head.position.clone();                                   // the stone head centre
-const cheek = () => { const J = CK.rigC(VB, 0); return J.hc.clone().add(ap(J.Mh, 0.045 * VB_S, 0.185 * VB_S, -0.05 * VB_S)); };
+const cheek = () => { const J = CK.rigC(VB, 0); return J.hc.clone().add(ap(J.Mh, 0.12 * VB_S, 0.15 * VB_S, -0.08 * VB_S)); };   /* the cheek, not the temple */
 // Kirito and Lilia on the summit: Kirito faces the stone face, a step from it; Lilia a step behind him
-const KC_AT = VHC.clone().addScaledVector(VL, 0.76).addScaledVector(VF, 0.14); KC_AT.z = Math.max(topAt(KC_AT.x, KC_AT.y), cheek().z - 1.42);
+const KC_AT = VHC.clone().addScaledVector(VL, 0.9).addScaledVector(VF, 0.14); KC_AT.z = Math.max(topAt(KC_AT.x, KC_AT.y), cheek().z - 1.42);
 const LC_AT = KC_AT.clone().addScaledVector(VL, 0.82).addScaledVector(VF, -0.1); LC_AT.z = Math.max(topAt(LC_AT.x, LC_AT.y) + 0.02, KC_AT.z - 0.22);   // on a ledge level with him, so the held hands meet
 console.log('summit', SUM.toArray().map(v => v.toFixed(2)), 'rockK', topAt(KC_AT.x, KC_AT.y).toFixed(2), 'rockL', topAt(LC_AT.x, LC_AT.y).toFixed(2), VHC.toArray().map(v => v.toFixed(2)), 'K', KC_AT.toArray().map(v => v.toFixed(2)), 'L', LC_AT.toArray().map(v => v.toFixed(2)));
 // ================================================================ Kirito: world targets for hands, foot heights (scene extension of the core rig; request ch-f #1)
@@ -119,7 +121,7 @@ const KEYS_A = [[0, A0], [15.95, A0],
   [19.42, KP({ yaw: -0.5, hp: 0.45, hyw: -0.15, twist: -0.2, hx: 0.12, RF: [0.1, -0.13], RH: [0.72, -0.18, 1.2], prR: 0.9, cR: 0.08, LH: [0.1, 0.26, 0.82], cL: 0.45, lean: 0.28, poleR: [-0.2, -1, -0.3] }), 'out'],
   [20.6, KP({ yaw: -0.5, hp: 0.55, hyw: -0.1, twist: -0.15, hx: 0.12, RF: [0.1, -0.13], RH: [0.66, -0.2, 1.12], prR: 0.9, cR: 0.15, LH: [0.1, 0.26, 0.82], cL: 0.45, lean: 0.3, poleR: [-0.2, -1, -0.3] }), 'io']];
 // ---- B/C: the climb, the glove in his teeth, the palm on the stone cheek (home KC_AT, facing the stone face)
-const C0 = KP({ lean: 0.1, hp: 0.05, cL: 0.5, cR: 0.25, LH: [-0.28, 0.32, 0.92], RH: [0.45, -0.12, 1.32], prR: 0.0, poleL: [-0.2, 0.9, -0.6], poleR: [-0.4, -0.8, -0.5] });
+const C0 = KP({ lean: 0.1, hp: 0.05, cL: 0.5, cR: 0.05, LH: [-0.28, 0.32, 0.92], RH: [0.45, -0.12, 1.32], prR: -1.5, wfR: -1.2, poleL: [-0.2, 0.9, -0.6], poleR: [-0.4, -0.8, -0.5] });
 const KEYS_C = [
   [24.08, KP({ hx: -0.85, hz: 0.42, lean: 0.85, hp: -0.35, LFz: -0.62, RFz: -0.42, LF: [-0.75, 0.14], RF: [-0.5, -0.14], RH: [0.55, -0.2, 0.75], cR: 0.8, LH: [-0.95, 0.35, 0.3], cL: 0.55, poleL: [-0.1, 1, -0.2] })],
   [24.62, KP({ hx: -0.6, hz: 0.52, lean: 0.75, hp: -0.3, LFz: -0.62, RFz: -0.2, LF: [-0.75, 0.14], RF: [-0.25, -0.14], RH: [0.45, -0.2, 0.95], cR: 0.8, LH: [-0.8, 0.35, 0.4], cL: 0.55, poleL: [-0.1, 1, -0.2] }), 'io'],
@@ -128,9 +130,9 @@ const KEYS_C = [
   [25.5, KP({ lean: 0.1, hp: 0.12, hyw: -0.15, RH: [0.22, -0.02, 1.47], cR: 0.7, prR: 1.2, LH: [-0.33, 0.33, 0.88], cL: 0.55, poleL: [-0.2, 0.9, -0.6], poleR: [-0.3, -1, -0.2] }), 'out'],
   [25.62, KP({ lean: 0.08, hp: -0.12, hyw: -0.32, RH: [0.32, -0.3, 1.38], cR: 0.3, prR: 1.0, LH: [-0.33, 0.33, 0.88], cL: 0.55, poleL: [-0.2, 0.9, -0.6], poleR: [-0.3, -1, -0.2] }), 'snap'],
   [25.95, KP({ lean: 0.1, hp: 0.05, hyw: 0, RH: [0.3, -0.18, 1.2], cR: 0.2, prR: 0.2, LH: [-0.3, 0.32, 0.9], cL: 0.55, poleL: [-0.2, 0.9, -0.6] }), 'io'],
-  [27.0, add(C0, { cR: 0.0 }), 'io'], [28.3, add(C0, { lean: 0.14, cR: 0.0 }), 'io'], [28.6, add(C0, { lean: 0.16, cR: 0.0, hp: 0.08 }), 'out'],
-  [36.0, add(C0, { lean: 0.15, cR: 0.0, hp: 0.12, hz: 0.78 })], [41.0, add(C0, { lean: 0.18, cR: 0.0, hp: 0.15, hz: 0.77 })], [50.4, add(C0, { lean: 0.16, cR: 0.0, hp: 0.12, hz: 0.78 })],
-  [53.0, add(C0, { lean: 0.1, cR: 0.0, hp: 0.04 }), 'io'], [58, add(C0, { lean: 0.1, cR: 0.0, hp: 0.04 })]];
+  [27.0, add(C0, { cR: 0.0, lean: -0.02 }), 'io'], [28.3, add(C0, { lean: -0.04, cR: 0.0 }), 'io'], [28.6, add(C0, { lean: -0.04, cR: 0.0, hp: 0.08 }), 'out'],
+  [36.0, add(C0, { lean: -0.04, cR: 0.0, hp: 0.12, hz: 0.78 })], [41.0, add(C0, { lean: -0.04, cR: 0.0, hp: 0.15, hz: 0.77 })], [50.4, add(C0, { lean: -0.04, cR: 0.0, hp: 0.12, hz: 0.78 })],
+  [53.0, add(C0, { lean: -0.04, cR: 0.0, hp: 0.04 }), 'io'], [58, add(C0, { lean: -0.04, cR: 0.0, hp: 0.04 })]];
 // right palm on the stone cheek: approach 25.95 -> 28.6 (hesitant: stops, then goes), held after
 const CHEEK = cheek(), CN = CHEEK.clone().sub(VHC).normalize();
 const PALM_AT = t => { const near = CHEEK.clone().addScaledVector(CN, 0.03), far = CHEEK.clone().addScaledVector(CN, 0.34).add(V3(0, 0, -0.04)), mid = CHEEK.clone().addScaledVector(CN, 0.14);
@@ -253,7 +255,7 @@ LIL.face = withLips([[[0, 'normal, sad, dash'], [15.8, 'normal, frown, grim', 0.
   [28.6, 'normal, sad, dash', 0.3], [34.45, 'normal, level, dash', 0.15], [35.6, 'normal, frown, grim', 0.3], [48.8, 'normal, level, dash', 0.2], [50.45, 'normal, raised, smile', 0.25], [57.3, 'normal, sad, smile', 0.3]],
   [2.4, 6.1, 9.8, 13.0, 17.6, 21.5, 27.2, 31.0, 38.3, 44.0, 52.1, 55.8, 59.0], [[0, -0.4, -0.2], [15.8, 0.3, -0.6], [16.4, 0.4, -0.5], [17.4, -0.5, -0.2], [24.1, 0.2, 0.3], [34.5, 0.5, -0.1], [36.2, 0.4, 0.0], [48.9, 0.5, -0.1], [57.4, 0.6, 0.2]]], 'lilia');
 K_FACE = [[[0, 'sadK'], [15.98, 'shock', 0.1], [16.4, 'sadK', 0.3], [17.7, 'calm', 0.2], [18.25, 'irrit', 0.25], [19.1, 'sadK', 0.2], [24.0, 'gritK', 0.2], [25.95, 'calm', 0.3],
-  [28.62, 'sadK', 0.25], [30.1, 'gritK', 0.25], [38.12, 'closedK', 0.15], [39.35, 'gritK', 0.15], [50.3, 'calm', 0.3], [51.4, 'sadK', 0.5], [60.9, 'soft', 0.2]],
+  [28.62, 'sadK', 0.25], [30.1, 'gritK', 0.25], [38.12, 'closedK', 0.15], [39.35, 'holdK', 0.15], [50.3, 'calm', 0.3], [51.4, 'sadK', 0.5], [60.9, 'soft', 0.2]],
   [1.5, 5.6, 9.4, 13.2, 17.0, 20.3, 23.1, 27.1, 33.5, 44.9, 53.2, 56.3, 58.7, 60.4], [[0, -0.3, 0.1], [15.96, 0.6, -0.3], [17.3, -0.3, 0.1], [17.9, 0.2, -0.7], [19.4, 0.2, -0.8], [24.1, 0.1, 0.5], [26.0, 0, 0], [57.4, -0.5, -0.1], [60.95, 0.1, 0]]];
 for (const L of LIPS) if (L.who === 'kirito') L.env.forEach((e, i) => K_FACE[0].push([L.t0 + i / 30, e > 0.28 ? 'softO' : 'soft', 0.03])); K_FACE[0].sort((a, b) => a[0] - b[0]);
 // ================================================================ Kirito's material: meteorite iron -> skin (Lilia, s010) -> the stone fight on the right hand (s020-s027) -> skin
@@ -299,9 +301,9 @@ const SHOTS = [
   { id: 's017', a: 26.18, b: 27.68, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 1.1).addScaledVector(VL, 0.35).add(V3(0, 0, -0.04)), VHC.clone().addScaledVector(VL, 0.12), 36] },
   { id: 's018', a: 27.68, b: 28.6, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 0.62).addScaledVector(VL, 0.08).add(V3(0, 0, 0.04)), VHC.clone().add(V3(0, 0, 0.04)), 44] },
   { id: 's019', a: 28.6, b: 30.0, v: 'cooling', dof: 1, cam: u => [CHEEK.clone().addScaledVector(VF, 0.62).addScaledVector(VL, -0.3).add(V3(0, 0, -0.08)), CHEEK.clone().addScaledVector(VL, 0.04), 34] },
-  { id: 's020', a: 30.0, b: 32.6, v: 'cooling', dof: 1, ring: ['P'], cam: u => [CHEEK.clone().addScaledVector(VF, 0.52).addScaledVector(VL, -0.22).add(V3(0, 0, -0.06 + 0.02 * u)), CHEEK.clone().addScaledVector(VL, 0.03), 38] },
-  { id: 's021', a: 32.6, b: 34.52, v: 'cooling', cam: u => [MIDC().addScaledVector(VF, 3.8).add(V3(0, 0, 1.0)), MIDC().add(V3(0, 0, -0.3)), 28] },
-  { id: 's022', a: 34.52, b: 36.02, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const h = LC_AT.clone().add(V3(0, 0, 1.38)); return [h.clone().addScaledVector(VF, 0.7).addScaledVector(VL, -0.8).add(V3(0, 0, 0.02)), h.clone().add(V3(0, 0, -0.12)), 36]; } },
+  { id: 's020', a: 30.0, b: 32.6, v: 'cooling', dof: 1, cam: u => [CHEEK.clone().addScaledVector(VF, 0.52).addScaledVector(VL, -0.22).add(V3(0, 0, -0.06 + 0.02 * u)), CHEEK.clone().addScaledVector(VL, 0.03), 38] },
+  { id: 's021', a: 32.6, b: 34.52, v: 'cooling', cam: u => [MIDC().addScaledVector(VF, 3.8).add(V3(0, 0, 0.3)), MIDC().add(V3(0, 0, -0.2)), 28] },   /* strict profile, three in a line */
+  { id: 's022', a: 34.52, b: 36.02, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const h = LC_AT.clone().add(V3(0, 0, 1.38)), m = h.clone().lerp(JOIN(), 0.5); return [m.clone().addScaledVector(VF, 1.15).addScaledVector(VL, -1.2).add(V3(0, 0, 0.05)), m, 32]; } },   /* her face and the clasp: the ring's 'One' on screen */
   { id: 's023a', a: 36.02, b: 37.22, v: 'cooling', dof: 1, cam: u => { const J = rig('K', 36.5), p = J.wrR.clone().lerp(J.elR, EASE.io(u)); return [p.clone().addScaledVector(VF, 0.78).add(V3(0, 0, 0.12)), p, 34]; } },
   { id: 's023b', a: 37.22, b: 38.12, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const p = JOIN(37.6); return JOINCAM(p, 0.55, 40); }   /* two black hands read only as a silhouette on her yellow coat */ },
   { id: 's023c', a: 38.12, b: 39.32, v: 'cooling', cam: u => [MIDC().addScaledVector(VF, 2.9).add(V3(0, 0, 0.3)), MIDC(), 32] },
@@ -311,7 +313,7 @@ const SHOTS = [
   { id: 's025', a: 43.4, b: 45.64, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const p = JOIN(44.5); return JOINCAM(p, 0.45, 38); } },
   { id: 's026', a: 45.64, b: 48.9, v: 'cooling', ring: ['Y', 'P'], cam: u => [MIDC().addScaledVector(VF, 2.3 - 0.3 * EASE.io(u)).addScaledVector(VL, -1.3).add(V3(0, 0, 0.45)), MIDC().add(V3(0, 0, -0.15)), 30]   /* from the side of his reaching right arm: all three links in the clear */ },   // medium on the chain: grey climbs his right arm, her grip pushes it back
   { id: 's027', a: 48.9, b: 51.13, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const h = LC_AT.clone().add(V3(0, 0, 1.38)), m = h.clone().lerp(JOIN(), 0.5); return [m.clone().addScaledVector(VF, 1.15).addScaledVector(VL, -1.2).add(V3(0, 0, 0.05)), m, 32]; } },   /* her face AND the clasp, so the ring ticks 2 and 3 on screen with her words */
-  { id: 's028', a: 51.13, b: 53.0, v: 'dawn', cam: u => [MIDC().addScaledVector(VF, 1.9).addScaledVector(VL, -0.5).add(V3(0, 0, 4.6 + 0.8 * EASE.io(u))), MIDC().add(V3(0, 0, -0.5)), 34] },   /* tilted toward Vey's face: his head no longer covers the palm on the cheek */
+  { id: 's028', a: 51.13, b: 53.0, v: 'dawn', cam: u => [MIDC().addScaledVector(VF, 2.1).addScaledVector(VL, 0.9).add(V3(0, 0, 4.4 + 0.8 * EASE.io(u))), MIDC().addScaledVector(VL, 0.1).add(V3(0, 0, -0.5)), 34] },   /* tilted toward Vey's face: his head no longer covers the palm on the cheek */
   { id: 's029', a: 53.0, b: 54.0, v: 'dawn', ring: ['Y', 'P'], cam: u => [MIDC().addScaledVector(VF, 0.6).add(V3(0, 0, 2.4)), MIDC().add(V3(0, 0, -0.3)), 32] },
   { id: 's030', a: 54.0, b: 57.34, v: 'dawn', dof: 1, cam: u => { const t = 54.0 + 3.34 * u;
     /* lead: a hands-only insert (his palm on the cheek, Vey's hand closing over it) from below and to the side, then the two-shot */
@@ -332,7 +334,7 @@ function setPhase(t) {
   if (ph === 'A') { HOME.K = [KA, YAW_A]; KEYS.K = KEYS_A; LIL.home = [LA, LYAW_A]; LIL.keys = LKEYS_A;
     KX.ht.L = (tt) => [MEET_A.clone().add(V3(0.06, 0.08, -0.02)), env(tt, 16.0, 17.45, 0.16)]; }
   else if (ph === 'C') { HOME.K = [KC_AT, YAW_C]; KEYS.K = KEYS_C; LIL.home = [LC_AT, LYAW_C]; LIL.keys = LKEYS_C;
-    KX.ht.L = (tt, J) => [J.hip.clone().lerp(lHipAt(tt), 0.5).addScaledVector(CAMSIDE, -0.2).add(V3(0, 0, 0.02)), 1];
+    KX.ht.L = (tt, J) => [J.hip.clone().lerp(lHipAt(tt), 0.5).addScaledVector(CAMSIDE, 0.22).add(V3(0, 0, 0.1)), 1];   /* joined hands in front of his hip, toward camera (critic: hidden behind the hip) */
     KX.ht.R = (tt, J) => { const pt = PALM_AT(tt); return [pt.clone().addScaledVector(pt.clone().sub(J.shR).normalize(), -0.06), tr(tt, 25.88, 26.35)]; }; }
   else { HOME.K = [DK, YAW_D]; KEYS.K = KEYS_D; LIL.home = [DL, YAW_D]; LIL.keys = [[0, LD0]];
     KX.ht.L = (tt, J) => [J.hip.clone().lerp(lHipAt(tt), 0.5).add(V3(0, 0, 0.12)).addScaledVector(DFWD, 0.2), 1]; }
@@ -347,8 +349,8 @@ function poseAll(t) {
   else if (ph === 'C') CK.fit(LIL, 'L', t, pL.clone().add(V3(0, 0, -0.035)).addScaledVector(VF, -CLASP_X), CK.palmAt(LIL, 'L'));   /* palm to palm beside his hand: inside it her black hand vanished */
   else CK.fit(LIL, 'R', t, pL.clone().add(V3(0, 0, 0.045)), CK.palmAt(LIL, 'R'));
   // Vey's stone face; at s030 his own (human) hand rises out of the rock and covers Kirito's
-  if (ph !== 'D') { const w = ss((t - 54.7) / 0.9); if (w > 0) CK.hold(VB, 'L', () => [KC.o.glR.position.clone().addScaledVector(CN, 0.05).add(V3(0, 0, 0.02)), w]); CK.pose(VB, t); veyStone(t);
-    const armOut = t > 54.4; for (const k of ['uaL', 'faL']) VB.o[k].visible = armOut; CK.handVisible(VB.hands.L, armOut);
+  if (ph !== 'D') { const w = ss((t - 54.7) / 0.9); if (w > 0) CK.hold(VB, 'L', () => [KC.o.glR.position.clone().addScaledVector(CN, 0.09).add(V3(0, 0, 0.03)), w]); CK.pose(VB, t); veyStone(t); VB.o.face.material = VS.uR.value < 0.15 ? VB.FACE_STONE : VB.FACE_SKIN;
+    const armOut = t > 54.4; for (const k of ['uaL', 'faL']) VB.o[k].visible = armOut; CK.handVisible(VB.hands.L, armOut); { const H = VB.hands.L; for (const m of [H.palm, ...H.f.flat(), ...H.th]) if (m) { m.userData.m0 = m.userData.m0 || m.material; m.material = armOut ? VEYARM : m.userData.m0; } }   /* his stone hand reads grey over Kirito's black one */
     for (const k of ['uaR', 'faR', 'tgL', 'tgR', 'shL', 'shR', 'ftL', 'ftR', 'soL', 'soR', 'pelvis']) if (VB.o[k]) VB.o[k].visible = false; CK.handVisible(VB.hands.R, false); }
   else { CK.pose(VH, t); }
   GLOVE.userData.p0 = GLOVE.userData.p0 || V3(); glove(t);
@@ -385,7 +387,7 @@ function buildMoss() { const r = rng(77), pos = new THREE.Vector3(), n = new THR
   for (const L of GI.lumps) { if (!L.m.visible) continue; L.m.updateMatrixWorld(); const P2 = L.m.geometry.attributes.position, N2 = L.m.geometry.attributes.normal, nm = new THREE.Matrix3().getNormalMatrix(L.m.matrixWorld);
     for (let k = 0; k < 14; k++) { const i = Math.floor(r() * P2.count); pos.fromBufferAttribute(P2, i).applyMatrix4(L.m.matrixWorld); n.fromBufferAttribute(N2, i).applyMatrix3(nm).normalize(); if (n.z < 0.15 || pos.z < -0.2) continue;
       const m = new THREE.Mesh(new THREE.CircleGeometry(0.25 + r() * 0.7, 7), MOSSM); m.position.copy(pos).addScaledVector(n, 0.04); m.lookAt(pos.clone().add(n)); scene.add(m); m.visible = false; MOSS.push([m, pos.z]); } } }
-function moss(t) { const on = t >= 4.9 && t < 7.1, front = on ? lerp(-0.5, 15, EASE.io(tr(t, 5.0, 6.9))) : -9; MOSSM.opacity = on ? 0.42 : 0;
+function moss(t) { const on = false /* moss decals dropped in s005 (critic: read as stickers) */, front = on ? lerp(-0.5, 15, EASE.io(tr(t, 5.0, 6.9))) : -9; MOSSM.opacity = on ? 0.42 : 0;
   for (const [m, z] of MOSS) m.visible = on && z < front; }
 // breath fog at the human lips (s023e) and basalt flakes sliding off the softening face (s023d)
 const PUFF = texCanvas(128, 128, (c, w, h) => { const gg = c.createRadialGradient(64, 64, 0, 64, 64, 64); gg.addColorStop(0, 'rgba(255,255,255,.85)'); gg.addColorStop(0.5, 'rgba(255,255,255,.3)'); gg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gg; c.fillRect(0, 0, w, h); });
@@ -407,6 +409,10 @@ function rings(t, S) {
   for (const k of S.ring || []) { const R = RING[k], tt = S.id === 's029' ? R.t0 + R.ticks[2] + 0.55 : t, pr = FX.project(R.at());
     const rad = { s020: 150, s022: 110, s023b: 160, s024: 140, s025: 160, s026: 70, s027: 120, s029: 120 }[S.id] || 120;
     const r = FX.touchCount(tt, { t0: R.t0, ticks: R.ticks, color: R.color, fadeAt: S.id === 's029' ? 99 : R.fadeAt, at: [pr[0], pr[1]], r: rad, labels: R.labels, tint: k === 'Y' ? '#fff2b8' : '#e6d8ff' }); shake = r.shake; }
+  // each time the skin wins the grey back between the spoken counts, the yellow ring pulses ("the count goes on")
+  if ((S.ring || []).includes('Y')) for (const c of [37.5, 45.3, 47.2]) { const k = t - c; if (k < 0 || k > 0.45) continue; const p = FX.project(RING.Y.at()), e = k / 0.45;
+    g.save(); g.strokeStyle = `rgba(255,226,120,${0.9 * (1 - e)})`; g.lineWidth = 10 * (1 - e) + 2; g.beginPath(); g.arc(p[0], p[1], 90 + 160 * e, 0, 7); g.stroke();
+    g.restore(); }
   // "three": a soft warm-yellow flare over the whole frame
   const fl = Math.exp(-Math.max(0, t - COUNT[2]) * 3.2) * (t >= COUNT[2] && t < 51.13 ? 1 : 0);
   if (fl > 0.01) { g.save(); g.globalCompositeOperation = 'screen'; const p = FX.project(RING.Y.at()), gr = g.createRadialGradient(p[0], p[1], 10, p[0], p[1], W * 0.8); gr.addColorStop(0, `rgba(255,230,150,${0.75 * fl})`); gr.addColorStop(1, 'rgba(255,200,90,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore(); }
@@ -426,7 +432,7 @@ function renderFrame(t) {
   for (const c of FOLK) { c._c.clear(); CK.pose(c, t); }
   poseAll(t);
   const ph = PHASE(t); setVis(VB, ph !== 'D'); if (ph !== 'D') poseAll.vb = 1; setVis(VH, ph === 'D'); HOLLOW.visible = ph === 'D';
-  if (ph !== 'D') { CK.pose(VB, t); for (const k of ['uaR', 'faR', 'tgL', 'tgR', 'ftL', 'ftR', 'soL', 'soR', 'pelvis']) if (VB.o[k]) VB.o[k].visible = false; CK.handVisible(VB.hands.R, false); const armOut = t > 54.4; for (const k of ['uaL', 'faL']) { VB.o[k].visible = armOut; { const o = VB.o[k]; o.userData.s0 = o.userData.s0 || o.scale.clone(); o.userData.m0 = o.userData.m0 || o.material; o.scale.copy(o.userData.s0); o.material = o.userData.m0; if (armOut) { o.scale.x *= 1.45; o.scale.y *= 1.45; o.material = VEYARM; } } } CK.handVisible(VB.hands.L, armOut); for (const sk of VB.skirts) sk.mesh.visible = false; }   /* lead: his stone arm thicker and lighter (it read as a pipe) */
+  if (ph !== 'D') { CK.pose(VB, t); for (const k of ['uaR', 'faR', 'tgL', 'tgR', 'ftL', 'ftR', 'soL', 'soR', 'pelvis']) if (VB.o[k]) VB.o[k].visible = false; CK.handVisible(VB.hands.R, false); const armOut = t > 54.4; for (const k of ['uaL', 'faL']) { VB.o[k].visible = armOut; { const o = VB.o[k]; o.userData.s0 = o.userData.s0 || o.scale.clone(); o.userData.m0 = o.userData.m0 || o.material; o.scale.copy(o.userData.s0); o.material = o.userData.m0; if (armOut) { o.scale.x *= 1.45; o.scale.y *= 1.45; o.material = VEYARM; } } } CK.handVisible(VB.hands.L, armOut); { const H = VB.hands.L; for (const m of [H.palm, ...H.f.flat(), ...H.th]) if (m) { m.userData.m0 = m.userData.m0 || m.material; m.material = armOut ? VEYARM : m.userData.m0; } }   /* his stone hand reads grey over Kirito's black one */ for (const sk of VB.skirts) sk.mesh.visible = false; }   /* lead: his stone arm thicker and lighter (it read as a pipe) */
   giantLive(t, S); moss(t); puffs(t);
   const cm = S.cam(u); look(cm[0], cm[1], cm[2], cm[3] || 0); cam.updateMatrixWorld();
   const INS = { s001: 260, s003: 40, s004: 40, s012: 6, s019: 5, s020: 5, s023a: 5, s023b: 5, s024: 5, s025: 5, s029: 4, s022: 22, s027: 22, s030: 28, s007: 90 * EASE.io(tr(u, 0.6, 1)) }; INS_L.intensity = INS[S.id] || 0; INS_L.distance = S.id === 's001' ? 45 : S.id < 's005' ? 12 : 3; if (S.id === 's001') INS_L.color.set('#9fb4ff'); else INS_L.color.set('#ffc890'); INS_L.position.copy(cm[0]).add(V3(0, 0, S.id < 's005' ? 2.5 : 0.6));
