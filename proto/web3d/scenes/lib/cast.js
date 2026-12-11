@@ -411,7 +411,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
 
   function hairBand(ch, mat, o = {}) {   // a band of hair on the back of the head (zone lo..hi of the head height, behind x < front)
     const R = ch.D.headR * (o.k ?? 1.06), r = rng(ch.kind.length * 13);
-    const g2 = G(ellipGeo(R, R, R, 72, 44, (x, y, z) => { const zn = z / R, a = Math.atan2(y, x), lo = (o.lo ?? -0.4) + 0.06 * Math.sin(a * 9) + 0.04 * Math.sin(a * 23), hi = (o.hi ?? 0.1) + 0.05 * Math.sin(a * 7) + 0.035 * Math.sin(a * 29) - 0.12 * Math.max(0, x / R + 0.6);
+    const g2 = G(ellipGeo(R, R, R, 72, 44, (x, y, z) => { const zn = z / R, a = Math.atan2(y, x), lo = (o.lo ?? -0.4) + (o.calm ? 0.025 : 0.06) * Math.sin(a * 9) + (o.calm ? 0.01 : 0.04) * Math.sin(a * 23), hi = (o.hi ?? 0.1) + 0.05 * Math.sin(a * 7) + 0.035 * Math.sin(a * 29) - 0.12 * Math.max(0, x / R + 0.6);
       if (x / R > (o.front ?? 0) || zn < lo || zn > hi) return [x * 0.92, y * 0.92, z * 0.92]; const puff = 1 + (o.tuft ? 0.09 * Math.abs(Math.sin(a * 23)) * Math.abs(Math.sin(zn * 14)) : 0.05 * Math.sin(a * 31) * Math.sin(zn * 9)); return [x * puff, y * puff, z]; }, [0, 0, 0]));
     attach(ch, 'head', M(g2, mat, ch.spec.ol ?? 0.011), [0, 0, 0]);
   }
@@ -424,7 +424,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
   const NAIL = () => mt('nail', () => toon('#c8b8c8', '#6a5a6a', { rim: '#ffffff', rimAmt: 0.8 }));
   const CAST = {};
   // Lilia, 14: ponytail, warm yellow; variants raincoat / casual / summer
-  const liliaBase = { nails: NAIL, s: 0.92, D: { headR: 0.205, torso: 0.46, rA: 0.044, rL: 0.054, wk: 0.92 }, skin: SKIN, lashes: true, face0: 'normal, level, dash',
+  const liliaBase = { nails: NAIL, s: 0.92, rimK: 0.6, D: { headR: 0.205, torso: 0.46, rA: 0.044, rL: 0.054, wk: 0.92 }, skin: SKIN, lashes: true, face0: 'normal, level, dash',
     build(ch, k) { hairCap(ch, mt('hairL', () => toon('#5a3424', '#24120c', { rim: '#ffb890', rimAmt: 0.9, mid: '#3e2218' })), { front: 0.5, nape: -0.75 });
       // bangs: two swept locks over the forehead edge
       for (const sd of [-1, 1]) attach(ch, 'head', M(G(ellipGeo(0.06, 0.085, 0.035, 16, 10, (x, y, z) => [x, y, z + 0.4 * y * y * sd * 0])), MATS.hairL, 0.006), [0.16, sd * 0.07, 0.11], mul(Ry(-0.9), Rx(sd * 0.5)));
@@ -436,32 +436,32 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
           const sw = Math.sin(t * 5 - i * 0.7) * 0.012 * s * i / 8; pts.push(base.add(V3(0, 0, -0.05 * s * i)).add(ap(Jp.Mh, -0.022 * s * i * (1 - i / 14), sw, 0))); }
         tail.scale.setScalar(1); const [vs, fs] = tubeGeo(pts, 0.042 * s, 12, u => (0.62 + 0.55 * Math.sin(Math.PI * Math.min(u * 1.1, 1))) * (1 - 0.5 * u * u) + 0.05 * Math.sin(u * 40)); setGeo(tail, vs, fs); }); } };
   CAST.lilia14_rain = Object.assign({}, liliaBase, {
-    top: () => mt('rainY', () => toonT('#ffd23f', '#c98a0e', { map: TX.rubber, ts: 6, rim: '#fffbe8', rimAmt: 0.9, mid: '#e8ac22', spec: 0.6, specCol: '#fffbe0' })),
+    top: () => mt('rainY', () => toonT('#f2c232', '#b07a0c', { map: TX.rubber, ts: 6, rim: '#fff4d0', rimAmt: 0.5, mid: '#d89a1c', spec: 0.25, specCol: '#fff4d0' })),
     pant: () => mt('jeansL', () => toonT('#4a5a86', '#232a44', { map: TX.denim, ts: 10, mid: '#36426a' })), shoe: () => mt('bootR', () => toon('#c8283a', '#5a0a14', { rim: '#ffd0c0', spec: 0.4 })),
     gloves: CLOTH, gloveCuff: CUFF_Y, nails: NAIL,
     build(ch, k) { liliaBase.build(ch, k); const Y = MATS.rainY;
-      skirt(ch, Y, { from: 0.62, top: 0.06, rx: 0.13, ry: 0.16, flare: 0.07, legR: 0.06 }, 0.012, mt('refl', () => toon('#e8eef8', '#8a90a0', { rim: '#ffffff', rimAmt: 1 })));
+      skirt(ch, Y, { from: 0.85, top: 0.06, rx: 0.12, ry: 0.15, flare: 0.025, legR: 0.055, rxB: 0.12 }, 0.01, mt('refl', () => toon('#e8eef8', '#8a90a0', { rim: '#ffffff', rimAmt: 1 })));
       attach(ch, 'neck', k.E3(0.1, 0.17, 0.09, Y, k.ol * 0.8), [-0.08, 0, -0.04], Ry(-0.45));    // hood down on the back
       attach(ch, 'neck', M(G(tubeGeo(Array.from({ length: 21 }, (_, i) => V3(0.012 + 0.1 * Math.cos(i / 20 * 6.283), 0.115 * Math.sin(i / 20 * 6.283), 0)), 0.022, 8)), Y, 0.005), [0, 0, -0.01]);   // collar
       for (let i = 0; i < 4; i++) attach(ch, 'chest', k.E3(0.012, 0.022, 0.009, mt('toggle', () => toon('#3a2a1a', '#120a04', { rim: '#ffcf9a' })), 0.003), [0.128, 0, 0.42 - i * 0.1]);
       attach(ch, 'chest', k.E3(0.006, 0.01, 0.2, mt('placket', () => toon('#e09a18', '#9a5a06', { rimAmt: 0.3 })), 0), [0.124, 0.022, 0.27]);
       for (const sd of [-1, 1]) attach(ch, 'chest', k.E3(0.02, 0.05, 0.035, Y, 0.004), [0.09, sd * 0.11, 0.08]);   // pocket flaps
-      attach(ch, 'chest', M(G(tubeGeo(Array.from({ length: 21 }, (_, i) => V3(0.122 * Math.cos(i / 20 * 6.283), 0.165 * Math.sin(i / 20 * 6.283), 0)), 0.01, 6)), MATS.refl, 0.002), [0, 0, 0.3]);  // reflective band
+      attach(ch, 'chest', M(G(tubeGeo(Array.from({ length: 21 }, (_, i) => V3(0.111 * Math.cos(i / 20 * 6.283), 0.15 * Math.sin(i / 20 * 6.283), 0)), 0.008, 6)), MATS.refl, 0.002), [0, 0, 0.3]);  // reflective band, on the coat
     } });
   CAST.lilia14 = Object.assign({}, liliaBase, {   // casual (chunks 3-9): mustard knit cardigan over a white tee, dark jeans, white sneakers
-    top: () => mt('cardi', () => toonT('#f2b632', '#a86a12', { map: TX.knit, ts: 14, rim: '#fff0c8', mid: '#d08e22' })), pant: () => mt('jeansL', () => toonT('#4a5a86', '#232a44', { map: TX.denim, ts: 10, mid: '#36426a' })),
+    top: () => mt('cardi', () => toonT('#f2b632', '#a86a12', { map: TX.knit, ts: 14, rim: '#fff0c8', rimAmt: 0.5, mid: '#d08e22' })), pant: () => mt('jeansL', () => toonT('#4a5a86', '#232a44', { map: TX.denim, ts: 10, mid: '#36426a' })),
     shoe: () => mt('snk', () => toon('#f4f1f8', '#a29bb8', { rimAmt: 0.3 })), gloves: CLOTH, gloveCuff: CUFF_Y, nails: NAIL,
-    build(ch, k) { liliaBase.build(ch, k); attach(ch, 'chest', k.E3(0.02, 0.07, 0.2, mt('tee', () => toon('#f4f0ea', '#aaa298', { rimAmt: 0.4 })), 0.004), [0.12, 0, 0.3]);
+    build(ch, k) { liliaBase.build(ch, k); attach(ch, 'chest', k.E3(0.03, 0.055, 0.16, mt('tee', () => toon('#f4f0ea', '#aaa298', { rimAmt: 0.4 })), 0.004), [0.11, 0, 0.3]);
       for (let i = 0; i < 4; i++) attach(ch, 'chest', k.E3(0.006, 0.01, 0.01, mt('btn', () => toon('#6a3a1a', '#2a1408', { rim: '#ffcf9a' })), 0.002), [0.135, 0.05, 0.4 - i * 0.09]);
-      for (const sd of [-1, 1]) attach(ch, 'chest', k.E3(0.01, 0.055, 0.05, MATS.cardi, 0.004), [0.11, sd * 0.1, 0.06]); } });
-  CAST.lilia3 = { s: 0.6, D: { headR: 0.32, torso: 0.4, ua: 0.24, fa: 0.22, th: 0.34, sh: 0.3, rA: 0.06, rL: 0.072, wk: 1.15, neck: 0.04, bob: 0.02, bobF: 1.6 }, skin: SKIN, lashes: true, face0: 'normal, level, dash',
+      for (const sd of [-1, 1]) attach(ch, 'chest', k.E3(0.005, 0.04, 0.025, mt('cardiD', () => toonT('#d8981e', '#8a5408', { map: TX.knit, ts: 14, rimAmt: 0.3 })), 0.002), [0.112, sd * 0.09, 0.09]); } });
+  CAST.lilia3 = { s: 0.5, D: { headR: 0.32, torso: 0.4, ua: 0.24, fa: 0.22, th: 0.34, sh: 0.3, rA: 0.06, rL: 0.072, wk: 1.15, neck: 0.04, bob: 0.02, bobF: 1.6 }, skin: SKIN, lashes: true, face0: 'normal, level, dash',
     top: () => mt('pj', () => toonT('#ffe08a', '#d49a3a', { map: TX.knit, ts: 8, rim: '#fff4d0', mid: '#f0bc5a' })), pant: () => MATS.pj, shoe: () => mt('sock', () => toon('#fff4e0', '#c8b898', { rimAmt: 0.4 })), handK: 0.75,
     build(ch, k) { hairCap(ch, mt('hairL', () => toon('#5a3424', '#24120c', { rim: '#ffb890', rimAmt: 0.9, mid: '#3e2218' })), { front: 0.55 });
       // two tiny pigtails with yellow bobbles
-      for (const sd of [-1, 1]) { attach(ch, 'head', k.E3(0.05, 0.035, 0.07, MATS.hairL, 0.005), [-0.1, sd * 0.27, 0.06], Rx(sd * 0.9)); attach(ch, 'head', k.E3(0.025, 0.025, 0.025, mt('bob', () => toon('#ffd23f', '#c07a10', { rim: '#fff' })), 0.003), [-0.1, sd * 0.22, 0.12]); }
+      for (const sd of [-1, 1]) { attach(ch, 'head', k.E3(0.07, 0.05, 0.11, MATS.hairL, 0.006), [-0.06, sd * 0.38, 0.02], Rx(sd * 1.1)); attach(ch, 'head', k.E3(0.035, 0.035, 0.035, mt('bob', () => toon('#ffd23f', '#c07a10', { rim: '#fff' })), 0.004), [-0.06, sd * 0.3, 0.1]); }
       // pyjama stars
       for (let i = 0; i < 7; i++) { const r = rng(5 + i); attach(ch, 'chest', k.E3(0.004, 0.016, 0.016, mt('star', () => toon('#ffffff', '#d8c8a8', { rimAmt: 0 })), 0), [0.118 + 0.004 * Math.sin(i), (r() - 0.5) * 0.24, 0.05 + r() * 0.3], Rx(r() * 3)); }
-      attach(ch, 'chest', M(G(tubeGeo(Array.from({ length: 21 }, (_, i) => V3(0.11 * Math.cos(i / 20 * 6.283), 0.14 * Math.sin(i / 20 * 6.283), 0)), 0.012, 6)), mt('pjc', () => toon('#f8f0dc', '#c8b898', { rimAmt: 0.3 })), 0.002), [0, 0, 0.36]); } };
+      attach(ch, 'chest', M(G(tubeGeo(Array.from({ length: 21 }, (_, i) => V3(0.11 * Math.cos(i / 20 * 6.283), 0.14 * Math.sin(i / 20 * 6.283), 0)), 0.012, 6)), mt('pjc', () => toon('#e8b440', '#9a6a14', { rimAmt: 0.3 })), 0.002), [0, 0, 0.36]); } };
   // Bram, 74: small, bald with a white fringe, heavy brows, leather apron, rolled sleeves, rope forearms, burn-scarred left hand
   CAST.bram = { s: 0.9, D: { headR: 0.2, torso: 0.48, rA: 0.056, rL: 0.064, wk: 1.12, shW: 0.16 }, skin: SKIN, face0: 'normal, level, dash', handK: 1.12,
     top: () => mt('shirtB', () => toonT('#c9b79a', '#6e5a40', { map: TX.plaid, ts: 6, rim: '#ffcf9a', mid: '#9a8466' })), pant: () => mt('trB', () => toonT('#4a4038', '#1e1814', { map: TX.denim, ts: 9, mid: '#342c26' })),
@@ -474,7 +474,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
       for (const s of [-1, 1]) { F.stroke([[s * 0.118, 0.02], [s * 0.135, 0.008]], 0.004, 0.003, 8, 0.0046); F.stroke([[s * 0.118, 0.032], [s * 0.138, 0.034]], 0.004, 0.003, 8, 0.0046); F.stroke(quad([s * 0.06, -0.04], [s * 0.085, -0.07], [s * 0.08, -0.1]), 0.005, 0.003, 8, 0.0046); } },
     build(ch, k) {
       // white fringe around the back of the bald head, ear to ear: a band of the head shell with a ragged lower edge
-      hairBand(ch, mt('fringe', () => toonT('#a8a29a', '#4a4440', { map: TX.denim, ts: 30, rim: '#e8e4e0', rimAmt: 0.6, mid: '#76706a' })), { lo: -0.55, hi: -0.16, front: -0.2, k: 1.035, tuft: 1 });
+      hairBand(ch, mt('fringe', () => toonT('#a8a29a', '#4a4440', { map: TX.denim, ts: 30, rim: '#e8e4e0', rimAmt: 0.6, mid: '#76706a' })), { lo: -0.58, hi: -0.1, front: -0.15, k: 1.04, tuft: 1, calm: 1 });
       for (const sd of [-1, 1]) attach(ch, 'head', k.E3(0.018, 0.012, 0.032, SKIN(), 0.004), [-0.015, sd * 0.195, -0.03]);   // ears
       // apron: split-leather bib + skirt to the knee, neck strap, waist ties, chest pocket with a pencil, rivets, scorch marks (texture)
       const AP = mt('apron', () => toonT('#7a5032', '#30190a', { map: TX.apron, ts: 3.2, rim: '#ffc890', rimAmt: 0.85, mid: '#583520' })); AP.side = THREE.DoubleSide;
@@ -553,7 +553,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
   CAST.priest = { s: 1.0, D: { headR: 0.205, torso: 0.5, rA: 0.052, rL: 0.06, wk: 1.02 }, skin: SKIN,
     top: () => mt('cassock', () => toonT('#24202a', '#0a080c', { map: TX.knit, ts: 6, rim: '#d8c8ff', mid: '#16131a' })), pant: () => MATS.cassock, shoe: () => mt('shoeP', () => toon('#141018', '#050406', { rim: '#d8c8ff' })),
     build(ch, k) { skirt(ch, MATS.cassock, { from: 1.88, top: 0.06, rx: 0.13, ry: 0.16, flare: 0.08 });
-      attach(ch, 'neck', k.E3(0.05, 0.03, 0.022, mt('tab', () => toon('#f8f6f2', '#b0aca4', { rimAmt: 0.3 })), 0.003), [0.1, 0, -0.03]);
+      attach(ch, 'neck', k.E3(0.012, 0.022, 0.016, mt('tab', () => toon('#f8f6f2', '#b0aca4', { rimAmt: 0.3 })), 0.002), [0.075, 0, -0.035]);
       for (let i = 0; i < 9; i++) attach(ch, 'chest', k.E3(0.006, 0.008, 0.008, mt('btnP', () => toon('#3a343e', '#0a080c', { rim: '#ffffff' })), 0.0015), [0.127, 0, 0.47 - i * 0.055]);
       hairCap(ch, mt('hairP', () => toon('#b8b4b0', '#6a6662', { rim: '#ffffff', rimAmt: 0.9 })), { front: 0.3, k: 1.03 });
       attach(ch, 'chest', M(G(tubeGeo(Array.from({ length: 12 }, (_, i) => V3(0.125 + 0.015 * Math.sin(i / 11 * Math.PI), 0.07 * Math.cos(i / 11 * Math.PI), 0.42 - 0.22 * Math.sin(i / 11 * Math.PI))), 0.005, 5)), mt('chain', () => toon('#e8c860', '#8a6a20', { rim: '#ffffff' })), 0.001));
@@ -742,13 +742,13 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     ch.light2.position.copy(J.hip).add(ap(J.Mp, 0.25 * s, 0, 0)); ch.light2.intensity = 250 * (1 - c);
     // eyes: small human eyes in dark hollows, near the top of the head; the mouth a glowing crack
     const F = new Face(), G2 = faceAt(ch.face, t);
-    for (const sd of [-1, 1]) { F.fan(ell(sd * 0.074, 0.02, 0.046, 0.05, 18), 1, 0.003); eyeHuman(F, sd, Object.assign({}, G2, { open: G2.open * 0.75, lid: G2.lid > 0.9 ? G2.lid : Math.min(G2.lid, 0.2) }), t); }
-    const nEye = F.vs.length, op = G2.mouth === 'o' ? 0.032 : 0.016, mc = c > 0.6 ? 1 : 15, mz = -0.085;
+    for (const sd of [-1, 1]) { F.fan(ell(sd * 0.074, 0.02, 0.04, 0.044, 18), 1, 0.003); eyeHuman(F, sd, Object.assign({}, G2, { open: G2.open * 0.75, lid: G2.lid > 0.9 ? G2.lid : Math.min(G2.lid, 0.2) }), t); }
+    const nEye = F.vs.length, op = G2.mouth === 'o' ? 0.032 : 0.016, mc = c > 0.6 ? 1 : 15, mz = -0.06;
     const top = [[-0.08, mz + 0.01], [-0.053, mz + 0.004], [-0.027, mz + 0.012], [0, mz + 0.002], [0.027, mz + 0.011], [0.053, mz + 0.003], [0.08, mz + 0.012]];
     F.fan(top.concat(top.slice().reverse().map(([u, v], i) => [u, v - op * Math.sin(Math.PI * (1 - i / 6)) - 0.006])), mc, 0.004);
     // shrink the features and lift them toward the crown, then put them back on the sphere
-    setGeo(ch.faceM, F.vs.map((v, i) => { if (i >= nEye) return v; const rr = v.length(), k = 0.55, y = v.y * k, z = (v.z - 0.07) * k + 0.085; return V3(Math.sqrt(Math.max(rr * rr - y * y - z * z, 0)), y, z); }), F.fs, F.mi);
-    ch.faceM.position.copy(J.hc); ch.faceM.quaternion.setFromRotationMatrix(J.Mh); ch.faceM.scale.setScalar(s * ch.D.headR * 1.16 / R_HEAD);
+    setGeo(ch.faceM, F.vs.map((v, i) => { if (i >= nEye) return v; const rr = v.length(), k = 0.55, y = v.y * k, z = (v.z - 0.07) * k + 0.06; return V3(Math.sqrt(Math.max(rr * rr - y * y - z * z, 0)), y, z); }), F.fs, F.mi);
+    ch.faceM.position.copy(J.hc); ch.faceM.quaternion.setFromRotationMatrix(J.Mh); ch.faceM.scale.setScalar(s * ch.D.headR * 1.1 / R_HEAD);
     return J;
   }
   // contact: move a hand until pointFn() (a fist centre, a tool face, a tool tip) sits on target; w blends it in (0..1). Poses the character.
