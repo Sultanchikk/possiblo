@@ -40,7 +40,7 @@ const V_ARRIVE = 10.6;                    // he reaches the fountain side
 const TAKE0 = 27.62, TAKE1 = 37.0;        // palm on the rim .. he lets go (3 m tall)
 const RIM = V3(-2.4, -0.76, 0.7);         // the rim point under his palm (before the basin sinks)
 const rimAt = st => V3(RIM.x, RIM.y, RIM.z * Math.max(0.02, fountK(st)));   // the rim sinks with the fountain
-const vScale = t => t < TAKE0 + 0.5 ? 1.08 : 1.08 + 0.85 * EASE.io(clamp((t - TAKE0 - 0.5) / (TAKE1 - TAKE0 - 0.8), 0, 1));
+const vScale = t => t < TAKE0 + 0.5 ? 1.08 : 1.08 + 1.22 * EASE.io(clamp((t - TAKE0 - 0.5) / (TAKE1 - TAKE0 - 0.8), 0, 1));
 const KX0 = V3(-9.5, -7.4, 0), KSTOP = V3(-4.75, -2.6, 0);   // Kirito walks in (s017) and stops ~2 m in front of Vey
 const KSTALL = V3(-5.15, -4.3, 0), LSTALL = V3(-5.7, -4.55, 0), HSTALL = V3(-4.37, -5.72, 0);   // the hardware stall (pans and keys) and the siblings beside it
 
@@ -101,7 +101,7 @@ vey.keys = vWalk.concat([
   // (hand z is relative to the hip drop: world z = (RH.z + hz - 0.8) * scale, so the keys follow rimAt(t) / vScale(t))
   [29.6, VK({ RH: [0.58, -0.12, 0.77], hz: 0.66, lean: 0.55, hp: 0.4, RHc: CURL.open, RHr: 0, RHf: FLEX, LF: [0.18, 0.13], RF: [-0.06, -0.13], LH: [0.2, 0.26, 0.82] }), 'io'],
   [32.3, VK({ RH: [0.46, -0.11, 0.57], hz: 0.55, lean: 0.72, hp: 0.5, RHc: CURL.open, RHr: 0, RHf: FLEX, LF: [0.24, 0.13], RF: [-0.08, -0.13], LH: [0.22, 0.26, 0.82] }), 'io'],
-  [TAKE1 - 0.2, VK({ RH: [0.35, -0.1, 0.5], hz: 0.4, lean: 0.85, hp: 0.6, RHc: CURL.open, RHr: 0, RHf: FLEX, LF: [0.28, 0.14], RF: [-0.1, -0.14], LH: [0.24, 0.27, 0.82] }), 'io'],
+  [TAKE1 - 0.2, VK({ RH: [0.3, -0.1, 0.49], hz: 0.4, lean: 0.85, hp: 0.6, RHc: CURL.open, RHr: 0, RHf: FLEX, LF: [0.28, 0.14], RF: [-0.1, -0.14], LH: [0.24, 0.27, 0.82] }), 'io'],
   [TAKE1 + 0.6, VK({ hp: -0.1, LF: [0.1, 0.11], RH: [0.1, -0.24, 0.8] }), 'io'],
   [37.9, VK({ hp: 0.2, yaw: -1.4, LF: [0.12, 0.02], RF: [-0.02, -0.06] }), 'io'], [38.5, VK({ hp: 0.42, yaw: -2.68, LF: [0.05, -0.1], RF: [-0.05, 0.1] }), 'io'], [40.3, VK({ hp: 0.5, yaw: -2.68, hr: 0.18, LF: [0.05, -0.1], RF: [-0.05, 0.1] }), 'io'], [45.9, VK({ hp: 0.5, yaw: -2.68, hr: 0.18, LF: [0.05, -0.1], RF: [-0.05, 0.1] })], [46.5, VK({ hp: 0.55, yaw: -2.68, LF: [0.05, -0.1], RF: [-0.05, 0.1], LH: [0.44, 0.27, 0.96], LHc: CURL.relax }), 'io'], [48.4, VK({ hp: 0.55, yaw: -2.68, LF: [0.05, -0.1], RF: [-0.05, 0.1], LH: [0.45, 0.27, 0.97], LHc: CURL.relax })], [49.4, VK({ hp: 0.45, yaw: -2.68, LF: [0.05, -0.1], RF: [-0.05, 0.1] })],
   // forge door: crouching outside, pointing in past Bram at the hammer (home moves to the lane, see vHome)
