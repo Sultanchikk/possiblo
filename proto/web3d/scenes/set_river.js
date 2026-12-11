@@ -2,16 +2,16 @@
 //#include sets/river.js
 K_BLIND = false; if (typeof K_BAND !== 'undefined') K_BAND = false; if (typeof CALM !== 'undefined') CALM = 1;   // absorb_touch: no head band (lead 2026-12-11); guarded until the core flag reaches this branch
 K_FACE = [[[0, 'calm']], [0.7, 2.6, 4.4], []];
-HOME.K = [V3(1.2, -22, 0), Math.PI / 2 + 0.5];
+HOME.K = [V3(4.2, -25, 0), Math.PI / 2 + 0.5];
 const KST = P({ twist: 0.05, lean: 0.03, hz: 0.83, LF: [0.06, 0.12], RF: [-0.04, -0.12], LH: [0.05, 0.25, 0.8], RH: [0.04, -0.25, 0.79], poleL: [-0.3, 0.5, -1], poleR: [-0.3, -0.5, -1], idle: 1 });
 KEYS = { K: [[0, KST], [30, KST]] };
 
 // ---------------------------------------------------------------- test stills
 const TESTS = [
   // 0 lava: wide from the south bank, low, the bridge and the steaming hill, the town above
-  { v: 'lava', cam: [V3(16, -26, 1.6), V3(-8, 6, 5), 20], k: true },
+  { v: 'lava', cam: [V3(7, -30, riverGroundH(7, -30) + 1.6), V3(-11, 2, 5), 20], k: true },
   // 1 c10_s022: low under the bridge end looking up at the parapet
-  { v: 'lava', cam: [V3(11, -22, 0.9), V3(2, -15, 6.2), 16], k: false },
+  { v: 'lava', cam: [V3(11, -22, riverGroundH(11, -22) + 0.7), V3(2, -15, 6.2), 16], k: false },
   // 2 c06_s028 dusk: insert on the carved plaque on the parapet
   { v: 'dusk', cam: [V3(-5.6, 15.8, RIVER_DECK + 0.7), V3(-3.6, 17.6, RIVER_DECK + 0.45), 35], k: false },
   // 3 c12_s001 cooling: high crane view from above the bridge to the black hill in the river
@@ -19,7 +19,7 @@ const TESTS = [
   // 4 c12_s031 dawn: low wide in the shallows, the hill and the bridge
   { v: 'dawn', cam: [V3(-52, -9, 0.8), V3(-14, 2, 6), 22], k: false },
   // 5 c13_s004 sunrise: mist off the river, the hill beside the bridge, moss
-  { v: 'sunrise', cam: [V3(-3, -32, 4.0), V3(-14, 4, 5), 22], k: false },
+  { v: 'sunrise', cam: [V3(-3, -32, riverGroundH(-3, -32) + 1.5), V3(-14, 4, 5), 22], k: false },
 ];
 let CH;
 function renderFrame(t) {

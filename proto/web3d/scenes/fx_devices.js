@@ -191,8 +191,24 @@ inGroup('stage', () => {
   const bar = box(0.9, 0.06, 0.06, grainMat({ base: '#ff8a30', mid: '#d0501a', shade: '#6a1a08', rim: '#ffe0a0', grain: 'steel', gs: 6, glint: 0.2 }), [1.4, 0.4, 0.8], 0.004); bar.name = 'hotbar';
   box(0.4, 0.4, 0.77, toon('#4a4048', '#1a141a'), [1.4, 0.4, 0.385], 0.005);
 });
+const BAGP = V3(0, 0, 0), BAG = new THREE.Group(); scene.add(BAG); grp('bag').push(BAG);
+{ const leather = toon('#8a2a24', '#3a0e0a', { rim: '#ffd0b0', rimAmt: 0.8, mid: '#6a1c16' }), body = M(geo(...capsuleGeo(1.0, 0.19, 0.19, 24, 8)), leather, 0.006); BAG.add(body); body.position.set(0, 0, -1.35);
+  for (const z of [-1.1, -0.6]) { const band = M(new THREE.TorusGeometry(0.192, 0.012, 6, 32), toon('#2a2226', '#0a0808'), 0.002); BAG.add(band); band.position.set(0, 0, z); }
+  const chain = M(geo(...capsuleGeo(0.75, 0.008, 0.008)), toon('#c8ccd2', '#4a4e54', { rim: '#ffffff', rimAmt: 1 }), 0.002); BAG.add(chain); chain.position.set(0, 0, -0.75); }
+// a crowd on a bridge (crowd_payoff test): simple townsfolk silhouettes with arms that rise
+const CROWD = []; { const r = rng(91), body = toon('#2a2632', '#0c0a10', { rim: '#ffb080', rimAmt: 0.9 }), cols = ['#5a6a8a', '#8a5a4a', '#4a7a5a', '#7a6a3a', '#6a4a7a'];
+  const deck = box(14, 2.2, 0.3, toon('#6a6258', '#2a2620', { rim: '#ffb080', rimAmt: 0.4 }), [0, 2, 1.35], 0.004); grp('crowd').push(deck);
+  for (let x = -6.6; x <= 6.6; x += 0.33) grp("crowd").push(box(0.05, 0.05, 1.1, toon("#4a4440", "#1a1814"), [x, 1.0, 2.05], 0.002));   // railing balusters
+  const rail = box(14, 0.08, 0.08, toon('#4a4440', '#1a1814', { rim: '#ffb080', rimAmt: 0.6 }), [0, 1.0, 2.55], 0.002); grp('crowd').push(rail);
+  for (let i = 0; i < 46; i++) { const x = -6.3 + r() * 12.6, y = 1.4 + r() * 1.4, h = 1.55 + r() * 0.3, G0 = new THREE.Group(); G0.position.set(x, y, 1.5); scene.add(G0); grp('crowd').push(G0);
+    const torso = M(geo(...capsuleGeo(h * 0.42, 0.17, 0.15, 10, 4)), toon(cols[i % 5], '#141018', { rim: '#ffb080', rimAmt: 0.8 }), 0.004); torso.position.set(0, 0, h * 0.48); G0.add(torso);
+    const legs = M(geo(...capsuleGeo(h * 0.48, 0.13, 0.11, 8, 3)), body, 0.004); G0.add(legs);
+    const head = M(new THREE.SphereGeometry(0.13, 14, 10), body, 0.004); head.position.set(0, 0, h * 0.96); G0.add(head);
+    const arms = [-1, 1].map(sd => { const a = M(geo(...capsuleGeo(0.55, 0.05, 0.045, 8, 3)), toon(cols[i % 5], '#141018', { rim: '#ffb080', rimAmt: 0.8 }), 0.003); G0.add(a); a.position.set(0, sd * 0.19, h * 0.86); return [a, sd]; });
+    CROWD.push({ G0, arms, head: V3(x, y, 1.5 + h * 0.96), ph: r() * 6 }); } }
 const CH = [makeChar('K')]; for (const k in CH[0].o) if (CH[0].o[k] && CH[0].o[k].isObject3D) grp('stage').push(CH[0].o[k]);
 HOME.K = [V3(0, 0, 0), -Math.PI / 2 + 0.5];
+BAGP.copy(V3(Math.cos(HOME.K[1]), Math.sin(HOME.K[1]), 0).multiplyScalar(0.98).add(V3(0, 0, 2.75)));
 const GUARD = P({}), PUNCH = P({ RH: [0.66, -0.02, 1.42], twist: 0.35, lean: 0.24, hx: 0.06, idle: 0 }), STAND = P({ LH: [0.02, 0.22, 0.85], RH: [0.02, -0.22, 0.85], twist: 0, lean: 0.03, idle: 1, poleL: [-0.2, 1, -0.4], poleR: [-0.2, -1, -0.4] });
 const PLANK = P({ LH: [0.02, 0.24, 0.86], RH: [0.02, -0.24, 0.86], LF: [0.0, 0.1], RF: [0.0, -0.1], hz: 0.95, hp: 0.15, twist: 0, lean: 0, idle: 0, poleL: [-0.2, 1, -0.4], poleR: [-0.2, -1, -0.4] });
 K_FACE = [[[0, 'calm'], [0.2, 'grit', 0.06], [1.0, 'shock', 0.06]], [0.6, 2.2], []];
@@ -241,7 +257,7 @@ function shotC(k) { // stall: white-gloved fingertip, the ring hits the glove an
   FX.touchCount(k, { t0: 0.2, at: DOOR_AT, r: 150, mode: 'stall' }); grade(3);
 }
 function shotD(k) { // Lilia brings him back: yellow ring around the joined hands, skin floods back out of the brass from her grip
-  show('rain'); const fl = HAND_K.parts[0].material.userData.U; const at = V3(0.0, 0.0, 0.0);
+  show('rain'); const fl = HAND_K.parts[0].material.userData.U; const at = V3(-0.02, 0.006, 0.0);   // her palm, where she grips
   HAND_K.pose({ at: V3(0.075, -0.016, 0.004), M: basis(V3(-1, 0, 0.12), V3(0, -1, 0.15)), curl: [0.75, 0.8, 0.85, 0.9], spread: 0.0, thumb: 0.9 });
   HAND_L.pose({ at: V3(-0.07, 0.014, -0.004), M: basis(V3(1, 0, -0.1), V3(0, 1, 0.1)), curl: [0.8, 0.85, 0.9, 0.95], spread: 0.0, thumb: 0.9 });
   look(V3(0.03, -0.42, 0.16), V3(0.0, 0.0, 0.0), 55, 0.0);
@@ -250,8 +266,9 @@ function shotD(k) { // Lilia brings him back: yellow ring around the joined hand
   grade(4);
 }
 function shotE(k, spin) { // Vey: the grey ring on the stone palm; empty (one tick, waits, fades) or spin (never stops)
-  show('fountain'); const at = V3(0.0, 0.08, 0.02);
-  HAND_V.pose({ at: V3(0.3, -0.06, 0.02), M: basis(V3(-1, 0.25, 0.0), spin ? V3(0, 0, 1) : V3(0, 0, -1)), curl: spin ? [0.1, 0.1, 0.15, 0.2] : [0.3, 0.32, 0.36, 0.42], spread: 0.3, thumb: 0.1 });
+  show('fountain');
+  HAND_V.pose({ at: spin ? V3(0.083, 0.03, 0.03) : V3(0.083, 0.0, 0.16), M: basis(V3(-1, 0.25, 0.0), spin ? V3(0, 0, 1) : V3(0, 0, -1)), curl: spin ? [0.08, 0.08, 0.1, 0.12] : [0.3, 0.32, 0.36, 0.42], spread: 0.3, thumb: 0.1 });
+  const at = HAND_V.palm.position.clone();   // the ring sits on the palm centre (flat on the rim when taking, held open when waiting)
   look(V3(0.15, -0.55, 0.45), V3(0.0, 0.08, 0.0), 45, 0.0); out3d();
   FX.touchCount(k, { t0: 0.2, at, r: 190, color: 'grey', mode: spin ? 'spin' : 'empty', pace: spin ? 'snap' : 'slow', fadeAt: spin ? 1.9 : 1.4 }); grade(5);
 }
@@ -260,7 +277,7 @@ function kiritoFrame(t, keys, camP, camT, lens) { show('stage'); KEYS = { K: key
 function shotF(k) { // odometer + sticker fact over a frame (story frozen during the sticker)
   const fr = k < 1.4 ? k : 1.4 + Math.max(0, k - 1.4) * 0.0; kiritoFrame(fr, [[0, STAND], [9, STAND]], V3(2.2, -4.6, 1.6), V3(0.6, 0, 1.0), 30); out3d();
   FX.odometer(k, { t0: 0.1, value: 1200, suffix: '°C', at: V3(1.0, 0.4, 1.4), anchor: V3(1.4, 0.4, 0.84), size: 100, dur: 1.1, hold: 3 });
-  FX.sticker(k, { t0: 1.4, t1: 3.2, big: '1,200 °C', cap: 'lava, at the vent', src: 'USGS', at: [W * 0.36, H * 0.3], ang: -0.12 });
+  FX.sticker(k, { t0: 1.4, t1: 3.2, big: '1,200 °C', cap: 'lava, at the vent', src: 'USGS', at: [W * 0.3, H * 0.2], ang: -0.12, w: 640 });
   grade(6);
 }
 function shotG(k) { // cold-open freeze + title stamp
@@ -288,27 +305,32 @@ function shotI(k) { // blueprint: steel bar quenched too fast; the shell goes da
   const cr = ss((u - 0.6) * 3.5); const r = rng(77);
   for (let j = 0; j < 4; j++) { const a0 = j * 1.6 + 0.5; const pts = [[cx + Math.cos(a0) * R * 0.5, cy + Math.sin(a0) * R * 0.5]]; let a = a0; for (let s = 1; s <= 7; s++) { a += (r() - 0.5) * 0.4; const rr = R * (0.5 + s * 0.075); pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]); } bp.line(pts, cr, { w: 5, color: '#ffffff' }); }
   // side view: bar dunked in the barrel
-  const bx = 1420, by = 430; bp.rect(bx - 170, by + 60, 340, 380, ss(u * 4)); bp.line([[bx - 170, by + 150], [bx + 170, by + 150]], ss(u * 4 - 0.5), { dash: [10, 10], w: 3 });
+  const bx = 1420, by = 430; bp.rect(bx - 170, by + 60, 340, 320, ss(u * 4)); bp.line([[bx - 170, by + 150], [bx + 170, by + 150]], ss(u * 4 - 0.5), { dash: [10, 10], w: 3 });
   bp.rect(bx - 22, by - 120 + 140 * ss((u - 0.15) * 4), 44, 300, ss(u * 4 - 0.3), { w: 5 });
-  for (let i = 0; i < 9; i++) { const yy = by + 160 + ((k * 120 + i * 40) % 260); bp.circle(bx + Math.sin(i * 2.1) * 60, yy, 6 + (i % 3) * 3, ss((u - 0.3) * 5), { w: 2 }); }
-  bp.dim(bx - 170, by + 470, bx + 170, by + 470, 'WATER 20 °C', ss((u - 0.2) * 4));
+  for (let i = 0; i < 9; i++) { const yy = by + 160 + ((k * 120 + i * 40) % 200); bp.circle(bx + Math.sin(i * 2.1) * 60, yy, 6 + (i % 3) * 3, ss((u - 0.3) * 5), { w: 2 }); }
+  bp.dim(bx - 170, by + 420, bx + 170, by + 420, 'WATER 20 °C', ss((u - 0.2) * 4));
   FX.sticker(k, { t0: 2.2, t1: 4.0, big: 'TOO FAST = CRACK', cap: 'surface hardens before the core', at: [1420, 190], ang: 0.07, w: 700 });
 }
 function shotJ(k) { // thermal: the arm heats up; odometer rolls to 600 °C beside it
   kiritoFrame(0.5, [[0, STAND], [9, STAND]], V3(1.8, -3.6, 1.3), V3(0.5, 0, 1.0), 30);
-  const heat = m => { if (m === CH[0].o.faL || m === CH[0].o.glL || m === CH[0].o.thL || m === CH[0].o.cuffL) return 0.35 + 0.45 * ss(k / 1.2); if (m === CH[0].o.uaL) return 0.3 + 0.25 * ss(k / 1.2);
+  const heat = m => { const u = ss(k / 1.2); if (m === CH[0].o.glL || m === CH[0].o.thL) return 0.2 + 0.3 * u; if (m === CH[0].o.faL || m === CH[0].o.cuffL) return 0.2 + 0.28 * u; if (m === CH[0].o.uaL) return 0.2 + 0.16 * u;
     if (m.name === 'hotbar') return 0.95; for (const n in CH[0].o) if (CH[0].o[n] === m) return 0.22; return 0.1; };
   FX.thermal(heat, { spot: V3(0.15, 0.25, 0.9), max: 1200, seed: Math.floor(k * 30) });
   FX.odometer(k, { t0: 0.1, value: 600, suffix: '°C', at: V3(-0.3, 0.7, 1.2), anchor: V3(0.1, 0.25, 0.95), size: 90, dur: 1.2, hold: 3 });
-  FX.sticker(k, { t0: 1.5, t1: 3.3, big: '≈50 %', cap: 'steel strength at 600 °C', src: 'Eurocode 3, fire design', srcAt: [120, H - 100], at: [W * 0.66, H * 0.28], ang: 0.1, w: 640 });
+  FX.sticker(k, { t0: 1.5, t1: 3.3, big: '≈50 %', cap: 'steel strength at 600 °C', src: 'Eurocode 3, fire design', srcAt: [120, H - 100], at: [W * 0.6, H * 0.76], ang: 0.08, w: 640 });
 }
-function shotK(k) { // 2-frame strike + swoosh, impact frame, hold after impact
+const FWD = V3(Math.cos(HOME.K[1]), Math.sin(HOME.K[1]), 0), SIDE = V3(-FWD.y, FWD.x, 0);
+function shotK(k) { // 2-frame strike + swoosh into the heavy bag, impact frame on the fist, hold after impact (bag swings on)
   const tHit = 0.5, st = FX.holdWarp(k, tHit, { hold: 1.0, slow: 0.02 });
   const keys = [[0, GUARD], [0.42, GUARD], [0.5, PUNCH, 'snap'], [2.0, PUNCH], [2.6, GUARD]];
-  kiritoFrame(st, keys, V3(0.9, -2.3, 1.15), V3(0.35, 0, 1.25), 28);
-  const imp = FX.impactFrame(k, { t0: tHit, at: V3(0.72, -0.3, 1.38), sparkColor: '#ffe0a0' }); cam.position.x += imp.shake[0] * 0.002; cam.position.z += imp.shake[1] * 0.002; out3d();
-  FX.swoosh(k, { t0: 0.42, t1: 0.5, path: s => { cache.clear(); return rig('K', lerp(0.42, 0.5, s)).wrR.clone(); }, w: 60 }); cache.clear();
-  FX.impactFrame(k, { t0: tHit, at: V3(0.72, -0.3, 1.38), sparkColor: '#ffe0a0' }); grade(9);
+  const mid = V3(0, 0, 1.3).addScaledVector(FWD, 0.45);
+  kiritoFrame(st, keys, mid.clone().addScaledVector(SIDE, -2.7).add(V3(0, 0, 0.1)), mid, 28);
+  cache.clear(); const fist = rig('K', 0.5).wrR.clone().addScaledVector(FWD, 0.07); cache.clear(); poseChar(CH[0], st); for (const n of ['band', 'tail1', 'tail2']) CH[0].o[n].visible = false;   // setGeo() in poseChar turns them back on
+  for (const o of GROUPS.bag) o.visible = true; const sw = k > tHit ? 0.18 * Math.sin((k - tHit) * 4.2) * Math.exp(-(k - tHit) * 0.6) * (k < tHit + 1 ? 0.15 : 1) : 0;
+  BAG.rotation.set(0, 0, 0); BAG.position.copy(BAGP); BAG.rotateOnWorldAxis(SIDE, sw);
+  const imp = FX.impactFrame(k, { t0: tHit, at: fist, sparkColor: '#ffe0a0' }); cam.position.addScaledVector(SIDE, imp.shake[0] * 0.002); cam.position.z += imp.shake[1] * 0.002; out3d();
+  FX.swoosh(k, { t0: 0.42, t1: 0.5, path: s => { cache.clear(); return rig('K', lerp(0.42, 0.5, s)).wrR.clone(); }, w: 70 }); cache.clear();
+  FX.impactFrame(k, { t0: tHit, at: fist, sparkColor: '#ffe0a0' }); grade(9);
 }
 function shotL(k) { // speed insert (0.5 s) then reaction insert over bokeh
   if (k < 0.6) { kiritoFrame(0.2 + k, [[0, GUARD], [9, GUARD]], V3(1.5, -1.7, 1.4), V3(0.1, 0, 1.2), 38); FX.split([...GROUPS.stage.filter(o => Object.values(CH[0].o).includes(o))], () => FX.speedBG(k, { dir: 0 }));
@@ -317,26 +339,32 @@ function shotL(k) { // speed insert (0.5 s) then reaction insert over bokeh
     K_FACE = [[[0, 'calm'], [0.2, 'grit', 0.06], [1.0, 'shock', 0.06]], [0.6, 2.2], []]; }
 }
 function shotM(k) { // plank flight: rigid body, nearly horizontal, camera follows, speed streaks behind
-  const pl = FX.plank(k, { t0: 0, from: V3(0, 0, 0.3), vel: V3(-3.2, 0, 2.2), spin: 0.25 });
+  const pl = FX.plank(k, { t0: 0, from: V3(0, 0, 0.3), vel: FWD.clone().multiplyScalar(-3.2).add(V3(0, 0, 2.2)), spin: 0.25 });
   kiritoFrame(0, [[0, PLANK], [9, PLANK]], V3(0, 0, 0), V3(0, 0, 0), 30);
   const objs = Object.values(CH[0].o).filter(o => o && o.isObject3D);
   const q = new THREE.Quaternion().setFromAxisAngle(V3(1, 0, 0).applyAxisAngle(V3(0, 0, 1), HOME.K[1]).normalize(), 0).multiply(new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0).applyAxisAngle(V3(0, 0, 1), HOME.K[1]), -1.45 - pl.spin));
   FX.rigid(objs, V3(0, 0, 0.9), pl.pos.clone().sub(V3(0, 0, 0)), q);
-  const c = pl.pos.clone().add(V3(0, 0, 0.9)); look(c.clone().add(V3(0.3, -3.2, 0.3)), c, 30);
-  FX.split(objs, () => FX.speedBG(k, { dir: -0.5, blur: 10, dark: 0.6 })); grade(12);
+  const c = pl.pos.clone().add(V3(0, 0, 0.9)); look(c.clone().addScaledVector(SIDE, -3.6).add(V3(0, 0, 0.2)), c, 30);
+  FX.split(objs, () => FX.speedBG(k, { dir: -0.5, blur: 10, dark: 0.6 }));
+  { const gp = FX.project(V3(c.x, c.y, 0.01)), sc = 1 / (1 + c.z * 0.4); g.save(); g.fillStyle = `rgba(0,0,0,${0.45 * sc})`; g.filter = 'blur(10px)'; g.beginPath(); g.ellipse(gp[0], gp[1], 230 * sc, 26 * sc, 0, 0, 7); g.fill(); g.restore(); }   // ground shadow under the flying body
+  grade(12);
+}
+function shotO(k) { // crowd payoff: on the finishing blow the crowd on the bridge throws its arms up, phones flash, caps fly, slow push
+  show('crowd'); for (const n of ['stage']) for (const o of GROUPS[n]) o.visible = GROUPS.stage.indexOf(o) < 4;   // keep the stage floor + backdrop, no Kirito
+  const cp = FX.crowdPayoff(k, { t0: 0.3, heads: CROWD.map(c => c.head), thrown: 7, seed: 3 });
+  for (const c of CROWD) { const up = clamp(cp.arms * (0.7 + 0.3 * Math.sin(k * 7 + c.ph)), 0, 1); for (const [a, sd] of c.arms) a.quaternion.setFromUnitVectors(V3(0, 0, 1), V3(0, sd * (0.35 - 0.2 * up), -1 + 2.0 * up).normalize()); }
+  look(V3(0.5, -9.5 + cp.push * 1.2, 2.6), V3(0, 2, 2.3), 30 + cp.push * 6); out3d();
+  FX.crowdPayoff(k, { t0: 0.3, heads: CROWD.map(c => c.head), thrown: 7, seed: 3 }); grade(13);
 }
 function shotN(k) { // end card
   g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
   FX.endCard(k, { t0: 0, next: 'What If You Were the Strongest but Pretended to Be the Weakest?', other: 'What If You Boxed Blindfolded for 5 Years?' });
 }
-function shotO(k, which) { // touch_count paces side by side reference: 'mid'
-  shotB(k);
-}
 const SHOTS = [
   ['A touch slow (brass)', 3.0, shotA], ['B touch snap (steel)', 1.6, shotB], ['C touch stall (glove)', 2.0, shotC], ['D touch yellow (Lilia)', 3.0, shotD],
   ['E touch empty (Vey)', 2.2, k => shotE(k, false)], ['E2 touch spin (Vey)', 2.4, k => shotE(k, true)],
   ['F odometer + sticker', 3.8, shotF], ['G title stamp', 2.4, shotG], ['H rewind + time card', 3.0, shotH], ['I blueprint', 4.2, shotI], ['J thermal', 3.8, shotJ],
-  ['K strike + impact + hold', 2.8, shotK], ['L speed + reaction insert', 1.6, shotL], ['M plank flight', 1.0, shotM], ['N end card', 2.4, shotN],
+  ['K strike + impact + hold', 2.8, shotK], ['L speed + reaction insert', 1.6, shotL], ['M plank flight', 1.0, shotM], ['O crowd payoff', 2.6, shotO], ['N end card', 2.4, shotN],
 ];
 let T0 = 0; const STARTS = SHOTS.map(s => { const a = T0; T0 += s[1]; return a; }); window.SHOT_STARTS = SHOTS.map((s, i) => [s[0], +STARTS[i].toFixed(2)]);
 function renderFrame(t) {

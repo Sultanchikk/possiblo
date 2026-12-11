@@ -112,16 +112,20 @@ function forgeWindowView(season) {
     let gg = c.createLinearGradient(0, 0, 0, h);
     if (season === 'red') { gg.addColorStop(0, '#1a0608'); gg.addColorStop(0.6, '#7a1a10'); gg.addColorStop(1, '#ff6a2a'); }
     else if (night) { gg.addColorStop(0, '#060a1a'); gg.addColorStop(1, '#1a2448'); }
+    else if (season === 'dusk') { gg.addColorStop(0, '#141c44'); gg.addColorStop(0.6, '#3a3a6a'); gg.addColorStop(1, '#c8784a'); }
     else if (dawn) { gg.addColorStop(0, '#5a6a7e'); gg.addColorStop(1, '#b8bcc0'); }
     else if (season === 'snow') { gg.addColorStop(0, '#8a96a8'); gg.addColorStop(1, '#d8dce4'); }
     else { gg.addColorStop(0, '#7aa8d8'); gg.addColorStop(1, '#e8e0c8'); }
     c.fillStyle = gg; c.fillRect(0, 0, w, h);
+    if (season === 'red') { c.fillStyle = '#120608'; c.beginPath(); c.moveTo(w * 0.0, h * 0.72); c.lineTo(w * 0.42, h * 0.3); c.lineTo(w * 0.58, h * 0.31); c.lineTo(w * 1.0, h * 0.72); c.fill();
+      c.strokeStyle = '#ffb040'; c.lineWidth = 6; c.beginPath(); c.moveTo(w * 0.5, h * 0.31); c.quadraticCurveTo(w * 0.45, h * 0.48, w * 0.56, h * 0.68); c.stroke(); c.strokeStyle = 'rgba(255,120,40,.5)'; c.lineWidth = 16; c.stroke();
+      const gv = c.createRadialGradient(w * 0.5, h * 0.3, 0, w * 0.5, h * 0.3, w * 0.3); gv.addColorStop(0, 'rgba(255,140,60,.9)'); gv.addColorStop(1, 'rgba(255,60,20,0)'); c.fillStyle = gv; c.fillRect(0, 0, w, h * 0.6); }
     // the house across the lane: wall, roof edge, a lit window at night
-    const wallC = night ? '#141826' : dawn ? '#6a6e74' : season === 'snow' ? '#8a8a90' : '#a89880';
-    c.fillStyle = wallC; c.fillRect(0, h * 0.42, w, h); c.fillStyle = night ? '#0a0c14' : '#4a3a30'; c.beginPath(); c.moveTo(-20, h * 0.44); c.lineTo(w * 0.5, h * 0.3); c.lineTo(w + 20, h * 0.44); c.fill();
+    const dusk = season === 'dusk'; const wallC = dusk ? '#2a2a40' : night ? '#141826' : dawn ? '#6a6e74' : season === 'snow' ? '#8a8a90' : '#a89880';
+    const hy = season === 'red' ? 0.74 : 0.42; c.fillStyle = wallC; c.fillRect(0, h * hy, w, h); if (season !== 'red') { c.fillStyle = night ? '#0a0c14' : '#4a3a30'; c.beginPath(); c.moveTo(-20, h * 0.44); c.lineTo(w * 0.5, h * 0.3); c.lineTo(w + 20, h * 0.44); c.fill(); }
     if (season === 'snow') { c.fillStyle = '#f4f6fa'; c.beginPath(); c.moveTo(-20, h * 0.42); c.lineTo(w * 0.5, h * 0.28); c.lineTo(w + 20, h * 0.42); c.lineTo(w + 20, h * 0.44); c.lineTo(w * 0.5, h * 0.31); c.lineTo(-20, h * 0.45); c.fill(); }
     for (let i = 0; i < 300; i++) { c.fillStyle = `rgba(0,0,0,${r() * 0.12})`; c.fillRect(r() * w, h * 0.45 + r() * h * 0.55, 4 + r() * 20, 2 + r() * 8); }
-    c.fillStyle = night ? (season === 'red' ? '#ff9a4a' : '#ffc878') : '#3a3a48'; c.fillRect(w * 0.62, h * 0.55, w * 0.18, h * 0.22); c.fillStyle = 'rgba(0,0,0,.5)'; c.fillRect(w * 0.705, h * 0.55, 5, h * 0.22);
+    if (season !== 'red') c.fillStyle = night ? (season === 'red' ? '#ff9a4a' : '#ffc878') : '#3a3a48'; c.fillRect(w * 0.62, h * 0.55, w * 0.18, h * 0.22); c.fillStyle = 'rgba(0,0,0,.5)'; c.fillRect(w * 0.705, h * 0.55, 5, h * 0.22);
     // a branch of the tree in the lane, by season
     const leaf = { autumn: ['#e8a030', '#c85a20', '#f0c040'], spring: ['#ffd0e0', '#f4a8c8', '#ffffff'], summer: ['#3a8a3a', '#5aa848', '#2a6a2a'], snow: null, night: null, red: null, dawn: null }[season];
     c.strokeStyle = night ? '#05060a' : '#2a1e16'; c.lineCap = 'round';
@@ -154,7 +158,7 @@ function buildForge() {
   // walls (thick boxes behind the painted faces so light leaks nowhere), floor, ceiling, beams
   const wallM = (tex) => { const m = toon('#a08a78', '#1c120c', { map: tex, rimAmt: 0, mid: '#4e382a', step: 0.42 }); m.shadowSide = THREE.DoubleSide; return m; };
   const backT = forgeStoneTex(8, FORGE_H, 11, { plumes: [[0.4, 1.6, 0.55]], extra: (c, w, h, PX) => { // pale ghost of a tool once hung, nail holes
-    c.strokeStyle = 'rgba(160,150,130,.18)'; c.lineWidth = 6; c.strokeRect(5.6 * PX, h - 2.9 * PX, 0.5 * PX, 0.3 * PX); } });
+  } });
   forgeWallFace(V3(FORGE_X0, FORGE_Y1, 0), V3(0, -1, 0), 8, FORGE_H, [[FORGE_WIN.x0 - FORGE_X0, FORGE_WIN.z0, FORGE_WIN.x1 - FORGE_X0, FORGE_WIN.z1]], wallM(backT));
   const leftT = forgeStoneTex(6, FORGE_H, 12, { plumes: [[FORGE_HEARTH.y, 2.2, 0.9]], sootTop: 0.85 });
   forgeWallFace(V3(FORGE_X0, FORGE_Y0, 0), V3(1, 0, 0), 6, FORGE_H, [], wallM(leftT));
@@ -194,18 +198,21 @@ function buildForge() {
       const g3 = c.createRadialGradient(w * 0.82, h * 0.25, 0, w * 0.82, h * 0.25, w * 0.2); g3.addColorStop(0, 'rgba(200,220,255,.9)'); g3.addColorStop(1, 'rgba(200,220,255,0)'); c.fillStyle = g3; c.fillRect(0, 0, w, h);
       for (let i = 0; i < 40; i++) { c.fillStyle = `rgba(160,190,255,${rr() * 0.25})`; c.fillRect(rr() * w, h * 0.58 + rr() * h * 0.4, 20 + rr() * 80, 2); } });
     FORGE_LIVE.outM = new THREE.MeshBasicMaterial({ map: outT, fog: false });
-    const op = new THREE.Mesh(new THREE.PlaneGeometry(5, 4), FORGE_LIVE.outM); op.position.set(FORGE_X1 + 3, cy, 1.6); op.up.set(0, 0, 1); op.lookAt(op.position.clone().add(V3(-1, 0, 0))); scene.add(op);
-    const lane = new THREE.Mesh(new THREE.PlaneGeometry(3, 4), toon('#2a3040', '#0c0e18', { rimAmt: 0 })); lane.position.set(FORGE_X1 + 1.5, cy, 0.0); lane.receiveShadow = true; scene.add(lane); }
+    const op = new THREE.Mesh(new THREE.PlaneGeometry(5, 4), FORGE_LIVE.outM); op.position.set(FORGE_X1 + 3, cy, 1.6); op.up.set(0, 0, 1); op.lookAt(op.position.clone().add(V3(-1, 0, 0))); scene.add(op); op.visible = false;
+    const lane = new THREE.Mesh(new THREE.PlaneGeometry(3, 4), toon('#2a3040', '#0c0e18', { rimAmt: 0 })); lane.position.set(FORGE_X1 + 1.5, cy, 0.0); lane.receiveShadow = true; scene.add(lane); lane.visible = false; }
   // the door leaf: orange-painted planks, Z brace, strap hinges, ring handle (group hinged at y0)
   { const dw = FORGE_DOOR.y1 - FORGE_DOOR.y0, G2 = new THREE.Group(); G2.position.set(FORGE_X1 - 0.03, FORGE_DOOR.y0 + 0.02, 0); scene.add(G2); FORGE_LIVE.doorG = G2;
     const dT = forgePlankTex(dw, FORGE_DOOR.h, 21, { base: '#c4581c', tint: '230,110,40', pw: 0.2, extra: (c, w, h, PX, rr) => { for (let i = 0; i < 160; i++) { c.fillStyle = `rgba(90,56,30,${0.4 + rr() * 0.5})`; c.beginPath(); c.ellipse(rr() * w, (rr() < 0.5 ? rr() * 0.15 : 0.85 + rr() * 0.15) * h, 2 + rr() * 14, 1 + rr() * 5, rr() * 3, 0, 7); c.fill(); }
       const g2 = c.createLinearGradient(0, 0, 0, h); g2.addColorStop(0, 'rgba(10,6,4,.35)'); g2.addColorStop(0.2, 'rgba(10,6,4,0)'); g2.addColorStop(0.9, 'rgba(10,6,4,0)'); g2.addColorStop(1, 'rgba(30,16,8,.45)'); c.fillStyle = g2; c.fillRect(0, 0, w, h); } });
     const leaf = new THREE.Mesh(new THREE.BoxGeometry(0.05, dw - 0.04, FORGE_DOOR.h - 0.04), [toon('#8a4a20', '#3a1a08'), toon('#8a4a20', '#3a1a08'), toon('#ffffff', '#5a2a10', { map: dT, rimAmt: 0, mid: '#a85a28' }), toon('#ffffff', '#5a2a10', { map: dT, rimAmt: 0 }), toon('#8a4a20', '#3a1a08'), toon('#8a4a20', '#3a1a08')]);
-    leaf.material[2].map = dT; leaf.position.set(0, dw / 2, FORGE_DOOR.h / 2); leaf.castShadow = true; leaf.receiveShadow = true; leaf.add(new THREE.Mesh(leaf.geometry, inkMat(0.008))); G2.add(leaf);
+    leaf.material[0] = toon('#ffffff', '#5a2a10', { map: dT, rimAmt: 0, mid: '#a85a28' }); leaf.material[1] = toon('#ffffff', '#5a2a10', { map: dT, rimAmt: 0, mid: '#a85a28' }); leaf.material[2] = leaf.material[3] = toon('#8a4a20', '#3a1a08'); leaf.position.set(0, dw / 2, FORGE_DOOR.h / 2); leaf.castShadow = true; leaf.receiveShadow = true; leaf.add(new THREE.Mesh(leaf.geometry, inkMat(0.008))); G2.add(leaf);
     const brace = forgeDark('#a84a18', '#3a1406'), iron = forgeDark('#2a2624', '#0a0908', { rim: '#ff9a50', rimAmt: 0.7 });
     for (const z of [0.35, FORGE_DOOR.h - 0.4]) { const b = M(new THREE.BoxGeometry(0.03, dw - 0.12, 0.1), brace, 0.004); scene.remove(b); b.position.set(-0.04, dw / 2, z); G2.add(b);
       const hs = M(new THREE.BoxGeometry(0.012, 0.6, 0.045), iron, 0.003); scene.remove(hs); hs.position.set(-0.06, 0.32, z); G2.add(hs); }
     { const L = Math.hypot(dw - 0.2, FORGE_DOOR.h - 0.85), b = M(new THREE.BoxGeometry(0.03, L, 0.1), brace, 0.004); scene.remove(b); b.position.set(-0.04, dw / 2, FORGE_DOOR.h / 2); b.rotation.x = Math.atan2(FORGE_DOOR.h - 0.85, dw - 0.2); G2.add(b); }
+    FORGE_LIVE.debris = []; { const rr = rng(77), spl = forgeDark('#c4581c', '#3a1406', { mid: '#8a3a14' }), raw = forgeDark('#8a6a48', '#2a1a0c');
+      for (let k = 0; k < 9; k++) { const b = box(0.06 + rr() * 0.1, 0.25 + rr() * 0.6, 0.025, k % 3 ? spl : raw, [FORGE_X1 - 0.4 - rr() * 1.4, FORGE_DOOR.y0 + rr() * 1.6, 0.02], 0.003); b.rotation.set(rr() * 0.2, rr() * 0.2, rr() * 3); FORGE_LIVE.debris.push(b); }
+      const hg = box(0.04, 0.4, 0.012, forgeDark('#2a2624', '#0a0908', { rim: '#ff9a50' }), [FORGE_X1 - 0.9, FORGE_DOOR.y1 - 0.3, 0.015], 0.003); hg.rotation.z = 0.7; FORGE_LIVE.debris.push(hg); }
     const ringG = new THREE.TorusGeometry(0.055, 0.01, 6, 18); const ring = M(ringG, iron, 0.003); scene.remove(ring); ring.position.set(-0.07, dw - 0.16, 1.02); ring.rotation.y = Math.PI / 2; G2.add(ring); }
   // floor and ceiling
   { const ft = forgeFloorTex(); const fm = toon('#9a8a7c', '#1a120c', { map: ft, rimAmt: 0, mid: '#4a3a2e', step: 0.42 });
@@ -244,7 +251,7 @@ function buildForge() {
       fs.push([0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]); const hg = geo(vs, fs); const hood = M(hg, hoodM, 0.012); hood.material.side = THREE.DoubleSide;
       box(0.62, 0.78, FORGE_H - z1, hoodM, [hx - 0.15, hy, (FORGE_H + z1) / 2], 0.01);
       box(bw * 1.3, bd * 1.24, 0.06, hoodM, [hx - 0.15, hy, z0 - 0.02], 0.006);
-      const riv = flatM('#6a5a4a'); for (let k = 0; k < 14; k++) { const u = k / 13, m = new THREE.Mesh(new THREE.SphereGeometry(0.014, 6, 4), riv); m.position.set(hx - 0.15 + bw * 0.62 + 0.01, hy - bd * 0.6 + u * bd * 1.2, z0 + 0.06); scene.add(m); } }
+      const riv = forgeDark('#4a3e36', '#120c0a', { rim: '#ffb070', rimAmt: 0.6 }); for (let k = 0; k < 14; k++) { const u = k / 13, m = new THREE.Mesh(new THREE.SphereGeometry(0.014, 6, 4), riv); m.position.set(hx - 0.15 + bw * 0.62 + 0.01, hy - bd * 0.6 + u * bd * 1.2, z0 + 0.06); scene.add(m); } }
     // tuyere pipe from the bellows into the pot, the bellows (leather wedge between boards) on a frame, the lever pole and chain
     const leather = forgeDark('#5a3424', '#1e0e08', { mid: '#3e2216', rimAmt: 0.7 });
     forgeRod(V3(hx - 0.2, hy + 0.85, 0.62), V3(hx + 0.02, hy + 0.35, 0.72), 0.045, hoodM, 0.005);
@@ -298,16 +305,16 @@ function buildForge() {
     forgeRod(V3(FORGE_NAIL.x, FORGE_Y1, FORGE_NAIL.z + 0.02), V3(FORGE_NAIL.x, FORGE_Y1 - 0.08, FORGE_NAIL.z + 0.01), 0.006, rust, 0.002); forgeRod(V3(FORGE_NAIL.x, FORGE_Y1 - 0.08, FORGE_NAIL.z + 0.01), V3(FORGE_NAIL.x, FORGE_Y1 - 0.1, FORGE_NAIL.z + 0.05), 0.006, rust, 0.002);
     // meteorite iron: Widmanstaetten crosshatch, silvery
     const wT = texCanvas(256, 128, (c, w, h) => { const rr = rng(66); c.fillStyle = '#8a8c94'; c.fillRect(0, 0, w, h);
-      for (const a of [0.5, -0.6, 1.57]) for (let i = 0; i < 70; i++) { c.save(); c.translate(rr() * w, rr() * h); c.rotate(a + (rr() - 0.5) * 0.08); c.fillStyle = rr() < 0.5 ? 'rgba(230,234,244,.55)' : 'rgba(40,42,50,.4)'; c.fillRect(-40, -1.5, 30 + rr() * 60, 2 + rr() * 3); c.restore(); }
+      for (const a of [0.52, -0.52, 1.57]) for (let i = 0; i < 260; i++) { c.save(); c.translate(rr() * w, rr() * h); c.rotate(a + (rr() - 0.5) * 0.04); c.fillStyle = rr() < 0.55 ? 'rgba(235,238,248,.5)' : 'rgba(30,32,40,.45)'; c.fillRect(-20, -0.6, 10 + rr() * 34, 1 + rr() * 1.4); c.restore(); }
       for (let i = 0; i < 200; i++) { c.fillStyle = `rgba(20,20,24,${rr() * 0.3})`; c.fillRect(rr() * w, rr() * h, 2, 2); } });
-    const sky = toon('#9a9eaa', '#22242c', { map: wT, rim: '#e8eeff', rimAmt: 0.55, mid: '#5a5c68', step: 0.4 });
+    const sky = toon('#8a8e9a', '#1e2028', { map: wT, rim: '#e8eeff', rimAmt: 0.25, mid: '#4e505c', step: 0.4 });
     const head = M(new RoundedBoxGeometry(0.2, 0.07, 0.075, 2, 0.012), sky, 0.006); scene.remove(head); head.position.set(0, -0.06, -0.02); G2.add(head);
     const pein = M(new THREE.BoxGeometry(0.05, 0.06, 0.02), sky, 0.004); scene.remove(pein); pein.position.set(-0.115, -0.06, -0.02); G2.add(pein);
     // handle hanging down, leather wrap worn forgeDark with finger grooves; the snapped piece is a later variant
     const hm = M(geo(...capsuleGeo(0.42, 0.016, 0.018, 12, 3)), forgeDark('#8a6a44', '#2e1e10', { mid: '#5a4228' }), 0.004); scene.remove(hm); hm.position.set(0.0, -0.06, -0.05); hm.rotation.x = Math.PI; G2.add(hm);
     const wrap = M(geo(...capsuleGeo(0.15, 0.021, 0.021, 12, 3)), forgeDark('#3a2216', '#100604', { rimAmt: 0.6 }), 0.004); scene.remove(wrap); wrap.position.set(0, -0.06, -0.3); wrap.rotation.x = Math.PI; G2.add(wrap);
     // spider web strand from the nail to the wall
-    const strand = new THREE.Mesh(new THREE.PlaneGeometry(0.004, 0.42), new THREE.MeshBasicMaterial({ color: hex('#fff0d8'), transparent: true, opacity: 0.55, side: THREE.DoubleSide })); strand.position.set(FORGE_NAIL.x + 0.2, FORGE_Y1 - 0.06, FORGE_NAIL.z + 0.12); strand.rotation.set(Math.PI / 2, 0.9, 0); scene.add(strand); }
+    const strand = new THREE.Mesh(new THREE.PlaneGeometry(0.004, 0.42), new THREE.MeshBasicMaterial({ color: hex('#fff0d8'), transparent: true, opacity: 0.25, side: THREE.DoubleSide })); strand.position.set(FORGE_NAIL.x + 0.2, FORGE_Y1 - 0.06, FORGE_NAIL.z + 0.12); strand.rotation.set(Math.PI / 2, 0.9, 0); scene.add(strand); }
 
   // ---- the chalk tally on the back wall
   { FORGE_LIVE.chalkM = new THREE.MeshBasicMaterial({ map: forgeChalkTex(FORGE.tally, FORGE.word), transparent: true, depthWrite: false, color: hex('#b8a898') });
@@ -355,11 +362,12 @@ function buildForge() {
   // ---- grindstone (front left), scrap bucket with a split blade, a stool, chains on the wall, bar stock in the corner, the trapdoor
   { const gx = -2.6, gy = 1.3, frame = forgeDark('#4a3020', '#160c04', { mid: '#32200f' });
     for (const s of [-1, 1]) { forgeRod(V3(gx - 0.35, gy + s * 0.15, 0), V3(gx, gy + s * 0.15, 0.7), 0.03, frame); forgeRod(V3(gx + 0.35, gy + s * 0.15, 0), V3(gx, gy + s * 0.15, 0.7), 0.03, frame); }
-    const stoneM = toon('#9a948a', '#3a3632', { rim: '#ffd0a0', mid: '#6a665e' }); const gs = M(new THREE.CylinderGeometry(0.36, 0.36, 0.1, 28), stoneM, 0.008); gs.position.set(gx, gy, 0.7); FORGE_LIVE.grind = gs;
+    const gT = texCanvas(128, 128, (c, w, h) => { const rr = rng(8); c.fillStyle = '#9a948a'; c.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { c.fillStyle = `rgba(${rr() < 0.5 ? '40,36,32' : '220,214,200'},${rr() * 0.3})`; c.fillRect(rr() * w, rr() * h, 1 + rr() * 2, 1 + rr() * 2); } c.strokeStyle = 'rgba(40,36,32,.4)'; for (let k = 1; k < 6; k++) { c.beginPath(); c.arc(w / 2, h / 2, k * 11, 0, 7); c.stroke(); } });
+    const stoneM = toon('#ffffff', '#3a3632', { map: gT, rim: '#ffd0a0', mid: '#6a665e' }); const gs = M(new THREE.CylinderGeometry(0.36, 0.36, 0.1, 28), stoneM, 0.008); gs.position.set(gx, gy, 0.7); FORGE_LIVE.grind = gs;
     forgeRod(V3(gx, gy - 0.25, 0.7), V3(gx, gy + 0.25, 0.7), 0.015, forgeDark('#3a3632', '#0e0c0a')); forgeRod(V3(gx, gy - 0.25, 0.7), V3(gx, gy - 0.25, 0.48), 0.012, forgeDark('#3a3632', '#0e0c0a'));
     const trough = box(0.5, 0.2, 0.12, frame, [gx, gy, 0.34], 0.005); }
   { const kx = 2.3, ky = 4.9, bk = new THREE.CylinderGeometry(0.2, 0.16, 0.36, 18, 1, true).rotateX(Math.PI / 2), bm = forgeDark('#4a4642', '#121110', { rim: '#ffb070', rimAmt: 1 }); bm.side = THREE.DoubleSide;
-    M(bk, bm, 0.006).position.set(kx, ky, 0.18);
+    M(bk, bm, 0.006).position.set(kx, ky, 0.18); { const bot = new THREE.Mesh(new THREE.CircleGeometry(0.16, 18), bm); bot.position.set(kx, ky, 0.01); scene.add(bot); }
     const blade = toon('#aab0b8', '#3a3e44', { rim: '#ffffff', rimAmt: 1 });
     for (const [dx, dy, rz, ry] of [[0.02, 0.03, 0.3, -0.25], [-0.05, -0.02, -0.4, 0.3]]) { const bb = M(new THREE.BoxGeometry(0.04, 0.008, 0.34), blade, 0.003); bb.position.set(kx + dx, ky + dy, 0.4); bb.rotation.set(0, ry, rz); }
     for (let k = 0; k < 6; k++) forgeRod(V3(kx + (r() - 0.5) * 0.2, ky + (r() - 0.5) * 0.2, 0.2), V3(kx + (r() - 0.5) * 0.4, ky + (r() - 0.5) * 0.3, 0.45 + r() * 0.2), 0.008, forgeDark('#5a3a2a', '#1a0e08'), 0.002); }
@@ -385,13 +393,24 @@ function buildForge() {
     for (const [x, y, sc, rz] of [[3.2, 5.5, 1, 0.2], [3.55, 5.35, 0.85, -0.3], [3.35, 5.0, 0.9, 0.9]]) { const m = M(geo(...ellipGeo(0.24 * sc, 0.2 * sc, 0.32 * sc, 18, 10, (x2, y2, z2) => [x2 * (1 - 0.2 * Math.max(0, z2) / 0.3), y2, z2])), sack, 0.007); m.position.set(x, y, 0.3 * sc); m.rotation.z = rz; }
     for (let k = 0; k < 14; k++) { const m = M(new THREE.BoxGeometry(0.05 + r() * 0.5, 0.03 + r() * 0.06, 0.02 + r() * 0.04), iron, 0.003); m.position.set(-3.5 + r() * 0.5, FORGE_Y1 - 0.4 - r() * 0.4, 0.03 + r() * 0.2); m.rotation.set(r() * 0.5, r() * 0.5, r() * 3); }
     const bk = new THREE.CylinderGeometry(0.17, 0.14, 0.3, 16, 1, true).rotateX(Math.PI / 2); const bm2 = forgeDark('#4a4642', '#121110', { rim: '#ffb070', rimAmt: 1 }); bm2.side = THREE.DoubleSide; M(bk, bm2, 0.005).position.set(-0.75, 4.75, 0.15); }
+  // ---- more working clutter on the bare stretch of back wall right of the tally: a cart wheel waiting for a new tyre, a bow saw, a coil of wire, a bundle of hoops
+  { const r2 = rng(121), wood = forgeDark('#6a4a30', '#1e1208', { mid: '#4a3220' }), iron = forgeDark('#3a3632', '#0e0c0a', { rim: '#ffb070', rimAmt: 1 });
+    const wx = 3.25, wy = FORGE_Y1 - 0.25; const rim = M(new THREE.TorusGeometry(0.55, 0.035, 6, 36), wood, 0.005); rim.position.set(wx, wy, 0.58); rim.rotation.set(Math.PI / 2 - 0.18, 0, 0);
+    const hub = M(new THREE.CylinderGeometry(0.09, 0.09, 0.18, 12), wood, 0.004); hub.position.set(wx, wy, 0.58); hub.rotation.set(-0.18, 0, 0);
+    for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5; forgeRod(V3(wx, wy + 0.0, 0.58), V3(wx + Math.cos(a) * 0.52, wy - Math.sin(a) * 0.52 * Math.sin(0.18), 0.58 + Math.sin(a) * 0.52 * Math.cos(0.18)), 0.016, wood, 0.003); }
+    const tyre = M(new THREE.TorusGeometry(0.57, 0.012, 4, 36), iron, 0.003); tyre.position.set(wx + 0.25, wy + 0.05, 1.05); tyre.rotation.set(Math.PI / 2 - 0.25, 0, 0.2);
+    // bow saw on two nails
+    forgeRod(V3(2.75, FORGE_Y1 - 0.04, 2.0), V3(3.75, FORGE_Y1 - 0.04, 2.0), 0.012, iron, 0.002);
+    forgeRod(V3(2.75, FORGE_Y1 - 0.05, 2.0), V3(2.82, FORGE_Y1 - 0.05, 2.45), 0.02, wood, 0.003); forgeRod(V3(3.75, FORGE_Y1 - 0.05, 2.0), V3(3.68, FORGE_Y1 - 0.05, 2.45), 0.02, wood, 0.003); forgeRod(V3(2.8, FORGE_Y1 - 0.05, 2.3), V3(3.7, FORGE_Y1 - 0.05, 2.3), 0.016, wood, 0.003);
+    for (let k = 0; k < 3; k++) { const c = M(new THREE.TorusGeometry(0.16 - k * 0.012, 0.006, 4, 24), iron, 0.002); c.position.set(3.55, FORGE_Y1 - 0.05, 1.45 - k * 0.01); c.rotation.set(Math.PI / 2 + 0.1 * k, 0, 0); }
+    for (let k = 0; k < 4; k++) forgeRod(V3(2.6 + k * 0.05, FORGE_Y1 - 0.08, 0.02), V3(2.55 + k * 0.07, FORGE_Y1 - 0.04, 1.3 + r2() * 0.3), 0.01, iron, 0.002); }
   // ---- the hanging lantern on a chain from the centre beam (swings a little so shadows breathe)
   { const G2 = new THREE.Group(); G2.position.set(-1.0, 2.6, FORGE_H - 0.46); scene.add(G2); FORGE_LIVE.lantern = G2;
     const iron = forgeDark('#2a2624', '#0a0908', { rim: '#ffb070', rimAmt: 1 });
     for (let k = 0; k < 8; k++) { const lk = M(new THREE.TorusGeometry(0.02, 0.005, 5, 10), iron, 0.002); scene.remove(lk); lk.position.set(0, 0, -k * 0.04); lk.rotation.set(0, (k % 2) * Math.PI / 2, 0); G2.add(lk); }
-    const cage = M(new THREE.CylinderGeometry(0.07, 0.09, 0.2, 8, 1, true).rotateX(Math.PI / 2), iron, 0.003); scene.remove(cage); cage.material = cage.material.clone(); cage.material.side = THREE.DoubleSide; cage.position.z = -0.44; G2.add(cage);
+    const cage = M(new THREE.CylinderGeometry(0.07, 0.09, 0.2, 8, 1, true).rotateX(Math.PI / 2), iron, 0.003); scene.remove(cage); cage.material = forgeDark('#2a2624', '#0a0908', { rim: '#ffb070', rimAmt: 0.6 }); cage.material.side = THREE.DoubleSide;   // a fresh toon (Material.clone() drops the cel shader) cage.position.z = -0.44; G2.add(cage);
     const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.085, 0.18, 12).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: hex('#ffd890'), transparent: true, opacity: 0.4 })); glass.position.z = -0.44; G2.add(glass); FORGE_LIVE.lanternGlass = glass;
-    const capM = M(new THREE.ConeGeometry(0.11, 0.08, 8).rotateX(Math.PI / 2), iron, 0.003); scene.remove(capM); capM.position.z = -0.3; G2.add(capM); }
+    const capM = M(new THREE.ConeGeometry(0.11, 0.08, 8).rotateX(Math.PI / 2), toon('#1a1816', '#050404', { rimAmt: 0 }), 0.003); scene.remove(capM); capM.position.z = -0.3; G2.add(capM); }
 
   // ---- sparks (streaks rising from the fire), dust in the shafts, rain outside the door, leaves/snow outside the window
   { const n = 90, pos = new Float32Array(n * 6), sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
@@ -409,6 +428,12 @@ function buildForge() {
     FORGE_LIVE.rainSeeds = Array.from({ length: n }, () => [r(), r(), r(), r()]); }
 }
 
+const FORGE_SKIES = {};
+function forgeSkyTex(k) { if (FORGE_SKIES[k]) return FORGE_SKIES[k]; const st = k === 'dusk' ? [[0, '#0c1236'], [0.4, '#22306a'], [0.5, '#6a5a8a'], [0.53, '#c8805a'], [0.56, '#2a2440'], [1, '#0a0a14']] : [[0, '#04060e'], [0.45, '#10162a'], [0.5, '#2a2440'], [0.54, '#140e1a'], [1, '#06060a']];
+  return FORGE_SKIES[k] = texCanvas(64, 512, (c, w, h) => { const g2 = c.createLinearGradient(0, 0, 0, h); st.forEach(([u, col]) => g2.addColorStop(u, col)); c.fillStyle = g2; c.fillRect(0, 0, w, h); const rr = rng(3); for (let i = 0; i < 12; i++) { c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(0, h * (0.2 + rr() * 0.28), w, 3 + rr() * 8); } }); }
+function forgeWinTex(lit) { return texCanvas(48, 72, (c, w, h) => { const g3 = c.createLinearGradient(0, 0, 0, h); if (lit) { g3.addColorStop(0, '#ffd8a0'); g3.addColorStop(1, '#c86a30'); } else { g3.addColorStop(0, '#3a4258'); g3.addColorStop(1, '#1a1e2a'); } c.fillStyle = g3; c.fillRect(0, 0, w, h);
+  if (lit) { c.fillStyle = 'rgba(90,40,20,.55)'; c.fillRect(0, 0, w * 0.28, h); c.fillRect(w * 0.72, 0, w * 0.28, h); } else { c.fillStyle = 'rgba(200,210,230,.2)'; c.beginPath(); c.moveTo(w * 0.1, 0); c.lineTo(w * 0.5, 0); c.lineTo(0, h * 0.6); c.closePath(); c.fill(); }
+  c.fillStyle = '#1a120c'; c.fillRect(w / 2 - 2, 0, 4, h); c.fillRect(0, h * 0.45, w, 4); c.strokeStyle = '#d8d0c0'; c.lineWidth = 5; c.strokeRect(0, 0, w, h); }); }
 // ---------------------------------------------------------------- forge_exterior: the street side of the forge (door wall at x = 4.45)
 // Plan: the lane runs along y outside the door (x 4.45 .. 10), the house opposite at x = 10; the forge roof is a gable with the ridge
 // along y; the chimney stack over the hearth; the sign BRAM. IRON. above the door. Variants ext_dusk, ext_night (rain), ext_sunrise.
@@ -419,11 +444,11 @@ function buildForgeExterior() {
   const st2 = toon('#a08a78', '#1c1418', { map: forgeStoneTex(9, FORGE_H, 16, { sootTop: 0.35 }), rimAmt: 0, mid: '#4e3a34', step: 0.4 });
   reg(forgeWallFace(V3(FORGE_X0 - 0.5, FORGE_Y0 - 0.5, 0), V3(0, -1, 0), 8.95, FORGE_H, [[2.4, 1.2, 3.4, 2.3]], st2));
   // the window in the front wall glows (warm square seen from the street at night)
-  FORGE_LIVE.extWin = reg(plane(1.0, 1.1, new THREE.MeshBasicMaterial({ color: hex('#ffb060') }), V3(FORGE_X0 - 0.5 + 8.95 - 2.9, FORGE_Y0 - 0.52, 1.75), V3(0, -1, 0)));
+  FORGE_LIVE.extWin = reg(plane(1.0, 1.1, new THREE.MeshBasicMaterial({ color: hex('#ffb060'), map: texCanvas(64, 72, (c, w, h) => { const g3 = c.createLinearGradient(0, 0, 0, h); g3.addColorStop(0, '#ffd8a0'); g3.addColorStop(1, '#c86a30'); c.fillStyle = g3; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(60,30,14,.5)'; c.fillRect(0, h * 0.55, w, h * 0.45); c.fillStyle = '#1a120c'; c.fillRect(w / 2 - 2, 0, 4, h); c.fillRect(0, h / 2 - 2, w, 4); c.strokeStyle = '#1a120c'; c.lineWidth = 6; c.strokeRect(0, 0, w, h); }) }), V3(FORGE_X0 - 0.5 + 8.95 - 2.9, FORGE_Y0 - 0.52, 1.75), V3(0, -1, 0)));
   // reveal of the door opening (the wall's thickness), a step, the sign board
   const rev = toon('#6a5848', '#1a1210', { rimAmt: 0 }); for (const y of [FORGE_DOOR.y0, FORGE_DOOR.y1]) reg(box(0.48, 0.02, FORGE_DOOR.h, rev, [FORGE_X1 + 0.22, y, FORGE_DOOR.h / 2], 0));
   reg(box(0.48, FORGE_DOOR.y1 - FORGE_DOOR.y0, 0.02, rev, [FORGE_X1 + 0.22, (FORGE_DOOR.y0 + FORGE_DOOR.y1) / 2, FORGE_DOOR.h], 0));
-  reg(box(0.5, 1.6, 0.14, toon('#8a8478', '#2a2622', { rim: '#ffc8a0' }), [FORGE_X1 + 0.7, (FORGE_DOOR.y0 + FORGE_DOOR.y1) / 2, 0.07], 0.004));
+  reg(box(0.5, 1.6, 0.14, toon('#5a564e', '#1a1816', { rim: '#ffc8a0', rimAmt: 0.4 }), [FORGE_X1 + 0.7, (FORGE_DOOR.y0 + FORGE_DOOR.y1) / 2, 0.07], 0.004));
   const sT = texCanvas(512, 128, (c, w, h) => { const rr = rng(4); c.fillStyle = '#2a1a10'; c.fillRect(0, 0, w, h); for (let i = 0; i < 60; i++) { c.strokeStyle = `rgba(90,60,30,${rr() * 0.5})`; c.beginPath(); c.moveTo(0, rr() * h); c.lineTo(w, rr() * h); c.stroke(); }
     c.fillStyle = '#e8c890'; c.font = 'bold 74px Georgia, serif'; c.textAlign = 'center'; c.fillText('BRAM. IRON.', w / 2, 92); c.strokeStyle = '#c8a060'; c.lineWidth = 5; c.strokeRect(8, 8, w - 16, h - 16); });
   reg(box(0.05, 2.0, 0.5, forgeDark('#3a2416', '#120804'), [FORGE_X1 + 0.48, (FORGE_DOOR.y0 + FORGE_DOOR.y1) / 2, FORGE_DOOR.h + 0.55], 0.005));
@@ -431,38 +456,45 @@ function buildForgeExterior() {
   // gable roof (ridge along y), slates; the chimney stack over the hearth with a cap
   const slT = texCanvas(256, 256, (c, w, h) => { const rr = rng(6); c.fillStyle = '#3a3a44'; c.fillRect(0, 0, w, h); for (let row = 0; row < 12; row++) for (let k = 0; k < 8; k++) { const v = 0.7 + rr() * 0.4; c.fillStyle = `rgb(${Math.round(80 * v)},${Math.round(82 * v)},${Math.round(96 * v)})`; c.fillRect(k * 32 + (row % 2) * 16 + 1, row * 22 + 1, 30, 20); c.fillStyle = 'rgba(0,0,0,.4)'; c.fillRect(k * 32 + (row % 2) * 16, row * 22 + 19, 32, 3); } });
   slT.wrapS = slT.wrapT = THREE.RepeatWrapping; slT.repeat.set(3, 2);
-  const rm = toon('#ffffff', '#141418', { map: slT, rim: '#ffb080', rimAmt: 0.5, mid: '#4a4a56' }); rm.side = THREE.DoubleSide;
+  const rm = toon('#ffffff', '#141418', { map: slT, rimAmt: 0, mid: '#4a4a56' }); rm.side = THREE.DoubleSide;
   const pitch = 0.5, half = 4.9, L = half / Math.cos(pitch), rh = Math.tan(pitch) * half;
   for (const s2 of [-1, 1]) { const n = V3(s2 * Math.sin(pitch), 0, Math.cos(pitch)), up = V3(-s2 * Math.cos(pitch), 0, Math.sin(pitch));
     const m = reg(plane(7.4, L, rm, V3(s2 * half / 2, 3, FORGE_H + rh / 2 + 0.05), n, up)); m.castShadow = true; }
-  for (const yy of [FORGE_Y0 - 0.6, FORGE_Y1 + 0.6]) { const g2 = geo([V3(-4.5, yy, FORGE_H), V3(4.5, yy, FORGE_H), V3(0, yy, FORGE_H + rh * 4.5 / half)], [[0, 1, 2], [0, 2, 1]]); const m = new THREE.Mesh(g2, st2); scene.add(m); reg(m); }
+  for (const yy of [FORGE_Y0 - 0.6, FORGE_Y1 + 0.6]) { const g2 = geo([V3(-4.5, yy, FORGE_H), V3(4.5, yy, FORGE_H), V3(0, yy, FORGE_H + rh * 4.5 / half)], [[0, 1, 2], [0, 2, 1]]); const gm = toon('#4a3e34', '#140e10', { rimAmt: 0, mid: '#2e241e' }); gm.side = THREE.DoubleSide; const m = new THREE.Mesh(g2, gm); scene.add(m); reg(m); }
   const chM = toon('#8a7a6a', '#1a1210', { rim: '#ff9a50', rimAmt: 0.6, mid: '#4a3a30' });
-  reg(box(0.8, 0.9, 4.6, chM, [FORGE_HEARTH.x - 0.15, FORGE_HEARTH.y, FORGE_H + 2.0], 0.01)); reg(box(1.0, 1.1, 0.12, chM, [FORGE_HEARTH.x - 0.15, FORGE_HEARTH.y, FORGE_H + 4.3], 0.006));
-  FORGE_LIVE.chimTop = V3(FORGE_HEARTH.x - 0.15, FORGE_HEARTH.y, FORGE_H + 4.4);
+  reg(box(0.8, 0.9, 7.0, chM, [FORGE_HEARTH.x - 0.15, FORGE_HEARTH.y, FORGE_H + 3.2], 0.01)); reg(box(1.0, 1.1, 0.12, chM, [FORGE_HEARTH.x - 0.15, FORGE_HEARTH.y, FORGE_H + 6.7], 0.006));
+  for (const s2 of [-1, 1]) reg(box(0.12, 0.12, 0.35, chM, [FORGE_HEARTH.x - 0.15 + s2 * 0.25, FORGE_HEARTH.y, FORGE_H + 6.9], 0.004));
+  FORGE_LIVE.chimTop = V3(FORGE_HEARTH.x - 0.15, FORGE_HEARTH.y, FORGE_H + 6.8);
   // the lane: wet cobbles, a gutter channel; the house opposite with lit windows; a cart, a cat on the wall, a lamp on a bracket
   const cob = texCanvas(512, 512, (c, w, h) => { const rr = rng(12); c.fillStyle = '#2a2624'; c.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { const x = rr() * w, y = rr() * h, v = 0.6 + rr() * 0.5; c.fillStyle = `rgb(${Math.round(120 * v)},${Math.round(114 * v)},${Math.round(108 * v)})`; c.beginPath(); c.ellipse(x, y, 9 + rr() * 6, 7 + rr() * 4, rr() * 3, 0, 7); c.fill(); } });
   cob.wrapS = cob.wrapT = THREE.RepeatWrapping; cob.repeat.set(3, 12);
   FORGE_LIVE.cobM = toon('#ffffff', '#1a1618', { map: cob, rimAmt: 0, mid: '#4a4446', step: 0.32 });
+  FORGE_LIVE.oppWins = [];
   { const gnd = reg(new THREE.Mesh(new THREE.PlaneGeometry(80, 80), toon('#3a3432', '#100c0c', { rimAmt: 0 }))); gnd.position.set(0, 3, -0.012); gnd.receiveShadow = true; scene.add(gnd);
+    for (const yy of [-16, 22]) for (let k = 0; k < 6; k++) { const wm2 = reg(plane(0.9, 1.3, new THREE.MeshBasicMaterial({ map: forgeWinTex(k % 3 !== 1) }), V3(FORGE_X1 + 0.8 + (k % 3) * 2.4, yy + (yy < 0 ? 0.03 : -0.03), 1.8 + Math.floor(k / 3) * 3), V3(0, yy < 0 ? 1 : -1, 0))); FORGE_LIVE.oppWins.push(wm2); }
+    { FORGE_LIVE.skyM = new THREE.MeshBasicMaterial({ side: THREE.BackSide, fog: false }); const sk = reg(new THREE.Mesh(new THREE.SphereGeometry(300, 24, 12), FORGE_LIVE.skyM)); sk.rotation.x = Math.PI / 2; scene.add(sk); FORGE_LIVE.skyDome = sk; }
     for (const yy of [-16, 22]) { const m = reg(plane(14, 9, toon('#ffffff', '#141014', { map: forgeStoneTex(14, 9, 40 + yy, { px: 40, sootTop: 0.3 }), rimAmt: 0, mid: '#3a3030' }), V3(FORGE_X1 + 3.5, yy, 4.5), V3(0, yy < 0 ? 1 : -1, 0))); m.castShadow = true; } }
   { const gT = texCanvas(64, 128, (c, w, h) => { const g2 = c.createRadialGradient(w / 2, h * 0.7, 2, w / 2, h * 0.6, h * 0.7); g2.addColorStop(0, 'rgba(255,220,150,1)'); g2.addColorStop(0.5, 'rgba(255,150,50,.95)'); g2.addColorStop(1, 'rgba(160,50,10,.45)'); c.fillStyle = g2; c.fillRect(0, 0, w, h); });
-    reg(plane(FORGE_DOOR.y1 - FORGE_DOOR.y0, FORGE_DOOR.h, new THREE.MeshBasicMaterial({ map: gT, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), V3(FORGE_X1 - 0.12, (FORGE_DOOR.y0 + FORGE_DOOR.y1) / 2, FORGE_DOOR.h / 2), V3(1, 0, 0)));
+    FORGE_LIVE.glowCard = reg(plane(FORGE_DOOR.y1 - FORGE_DOOR.y0, FORGE_DOOR.h, new THREE.MeshBasicMaterial({ map: gT, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), V3(FORGE_X1 - 0.12, (FORGE_DOOR.y0 + FORGE_DOOR.y1) / 2, FORGE_DOOR.h / 2), V3(1, 0, 0))); FORGE_LIVE.glowCard.userData.extOnly = true;
     const spT = texCanvas(128, 128, (c, w, h) => { c.beginPath(); c.moveTo(0, h * 0.35); c.lineTo(w, h * 0.05); c.lineTo(w, h * 0.95); c.lineTo(0, h * 0.65); c.closePath(); const g3 = c.createLinearGradient(0, 0, w, 0); g3.addColorStop(0, 'rgba(255,170,80,.85)'); g3.addColorStop(1, 'rgba(255,120,40,0)'); c.fillStyle = g3; c.fill(); });
-    const sp = reg(new THREE.Mesh(new THREE.PlaneGeometry(4.2, 3.6), new THREE.MeshBasicMaterial({ map: spT, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }))); sp.position.set(FORGE_X1 + 2.3, (FORGE_DOOR.y0 + FORGE_DOOR.y1) / 2, 0.02); scene.add(sp); }   // the doorway glow: the brightest thing in the lane
+    const sp = reg(new THREE.Mesh(new THREE.PlaneGeometry(4.2, 3.6), new THREE.MeshBasicMaterial({ map: spT, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }))); sp.position.set(FORGE_X1 + 2.3, (FORGE_DOOR.y0 + FORGE_DOOR.y1) / 2, 0.02); scene.add(sp); sp.userData.extOnly = true; }   // the doorway glow: the brightest thing in the lane
   const lane = reg(new THREE.Mesh(new THREE.PlaneGeometry(6, 40), FORGE_LIVE.cobM)); lane.position.set(FORGE_X1 + 3.45, 3, 0.003); lane.receiveShadow = true; scene.add(lane);
   { const hT = texCanvas(1024, 256, (c, w, h) => { const rr = rng(33); c.fillStyle = '#8a7a64'; c.fillRect(0, 0, w, h); for (let i = 0; i < 2000; i++) { c.fillStyle = `rgba(${rr() < 0.5 ? '30,24,20' : '255,250,235'},${rr() * 0.08})`; c.fillRect(rr() * w, rr() * h, 3 + rr() * 12, 3 + rr() * 12); }
       for (let k = 0; k < 9; k++) { const x = 40 + k * 110, y = 60; c.fillStyle = '#1a1e28'; c.fillRect(x, y, 46, 70); c.fillStyle = '#3a4a3a'; c.fillRect(x - 24, y - 2, 22, 74); c.fillRect(x + 48, y - 2, 22, 74); c.fillStyle = 'rgba(240,232,215,.7)'; c.fillRect(x - 4, y + 72, 54, 5); }
       const g2 = c.createLinearGradient(0, 0, 0, h); g2.addColorStop(0, 'rgba(10,8,8,.4)'); g2.addColorStop(0.2, 'rgba(0,0,0,0)'); g2.addColorStop(0.85, 'rgba(0,0,0,0)'); g2.addColorStop(1, 'rgba(10,8,8,.5)'); c.fillStyle = g2; c.fillRect(0, 0, w, h); });
     reg(plane(40, 10, toon('#ffffff', '#1a1418', { map: hT, rimAmt: 0, mid: '#5a4a44' }), V3(FORGE_X1 + 6.5, 3, 5), V3(-1, 0, 0)));
-    FORGE_LIVE.oppWins = []; for (let k = 0; k < 9; k++) { const y = 3 + 20 - (40 + k * 110 + 23) / 1024 * 40, m = reg(plane(1.8, 2.7, new THREE.MeshBasicMaterial({ color: hex('#ffc070') }), V3(FORGE_X1 + 6.48, y, 10 - (60 + 35) / 256 * 10), V3(-1, 0, 0))); m.visible = k % 3 !== 1; FORGE_LIVE.oppWins.push(m); } }
-  { const cart = forgeDark('#5a3e26', '#180c04', { mid: '#3e2818' }); reg(box(1.2, 2.2, 0.1, cart, [FORGE_X1 + 4.2, 8.5, 0.7], 0.006)); for (const s2 of [-1, 1]) { const w2 = reg(M(new THREE.TorusGeometry(0.42, 0.05, 6, 20), cart, 0.004)); w2.position.set(FORGE_X1 + 4.2 + s2 * 0.62, 8.5, 0.42); w2.rotation.y = Math.PI / 2; }
-    reg(forgeRod(V3(FORGE_X1 + 4.2, 7.4, 0.7), V3(FORGE_X1 + 4.2, 5.6, 0.05), 0.04, cart));
-    const cat = toon('#1a1418', '#060406', { rim: '#ffb080', rimAmt: 1 }); const cb = reg(M(geo(...ellipGeo(0.18, 0.08, 0.1, 12, 8)), cat, 0.005)); cb.position.set(FORGE_X1 + 1.2, -0.7, 1.3); const ch2 = reg(M(geo(...ellipGeo(0.07, 0.07, 0.07, 10, 8)), cat, 0.004)); ch2.position.set(FORGE_X1 + 1.05, -0.7, 1.43);
-    { const wl = toon('#ffffff', '#1c1418', { map: forgeStoneTex(2.6, 1.2, 18, { sootTop: 0.1 }), rimAmt: 0.3, rim: '#ffb080', mid: '#4e3a34' }); reg(box(2.6, 0.4, 1.2, wl, [FORGE_X1 + 1.3, -0.75, 0.6], 0.006)); }
+    FORGE_LIVE.oppWins = FORGE_LIVE.oppWins || []; for (let k = 0; k < 9; k++) { const y = 3 + 20 - (40 + k * 110 + 23) / 1024 * 40, m = reg(plane(1.8, 2.7, new THREE.MeshBasicMaterial({ map: forgeWinTex(true) }), V3(FORGE_X1 + 6.48, y, 10 - (60 + 35) / 256 * 10), V3(-1, 0, 0))); m.visible = k % 3 !== 1; FORGE_LIVE.oppWins.push(m); } }
+  { const stv = forgePlankTex(2.2, 0.75, 63, { base: '#4a3020', pw: 0.11 }), bmat = toon('#ffffff', '#1a0e06', { map: stv, rimAmt: 0.6, rim: '#ffb070', mid: '#5a3c28' }), crate = toon('#ffffff', '#1a0e06', { map: forgePlankTex(1, 1, 64, { base: '#6a4a2c', pw: 0.12, vert: false }), rimAmt: 0.5, rim: '#ffb070', mid: '#5a3c28' });
+    for (const [bx, by] of [[FORGE_X1 + 5.3, 7.6], [FORGE_X1 + 5.4, 8.35]]) { const b = reg(M(new THREE.CylinderGeometry(0.32, 0.3, 0.85, 18).rotateX(Math.PI / 2), bmat, 0.008)); b.position.set(bx, by, 0.43); }
+    reg(box(0.7, 0.7, 0.6, crate, [FORGE_X1 + 5.2, 9.3, 0.3], 0.008)); reg(box(0.55, 0.55, 0.45, crate, [FORGE_X1 + 5.25, 9.25, 0.83], 0.006)).rotation.z = 0.3;
+    const cat = toon('#1a1418', '#060406', { rim: '#ffb080', rimAmt: 1 }); const cb = reg(M(geo(...ellipGeo(0.18, 0.08, 0.1, 12, 8)), cat, 0.005)); cb.position.set(FORGE_X1 + 0.95, -0.7, 1.3); const ch2 = reg(M(geo(...ellipGeo(0.07, 0.07, 0.07, 10, 8)), cat, 0.004)); ch2.position.set(FORGE_X1 + 0.8, -0.7, 1.43);
+    { const wl = toon('#ffffff', '#1c1418', { map: forgeStoneTex(2.6, 1.2, 18, { sootTop: 0.1 }), rimAmt: 0.3, rim: '#ffb080', mid: '#4e3a34' }); reg(box(1.0, 0.4, 1.2, wl, [FORGE_X1 + 0.95, -0.75, 0.6], 0.006)); }
     const iron = forgeDark('#2a2624', '#0a0908', { rim: '#ffb070', rimAmt: 1 }); reg(forgeRod(V3(FORGE_X1 + 6.5, 9, 3.6), V3(FORGE_X1 + 5.6, 9, 3.6), 0.03, iron)); reg(box(0.3, 0.3, 0.4, iron, [FORGE_X1 + 5.55, 9, 3.35], 0.004));
     FORGE_LIVE.laneBulb = reg(new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.22, 0.26), new THREE.MeshBasicMaterial({ color: hex('#ffe0b0') }))); FORGE_LIVE.laneBulb.position.set(FORGE_X1 + 5.55, 9, 3.3); scene.add(FORGE_LIVE.laneBulb); }
   // chimney sparks + smoke (streaks rising from the stack)
-  { const n = 50, pos = new Float32Array(n * 6), sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  { const n = 140, pos = new Float32Array(n * 6), sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const smT = texCanvas(64, 64, (c) => { const g2 = c.createRadialGradient(32, 32, 0, 32, 32, 32); g2.addColorStop(0, 'rgba(255,255,255,.55)'); g2.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g2; c.fillRect(0, 0, 64, 64); });
+    FORGE_LIVE.chimSmoke = []; for (let k = 0; k < 14; k++) { const sp = reg(new THREE.Sprite(new THREE.SpriteMaterial({ map: smT, transparent: true, depthWrite: false, color: hex('#6a6070'), opacity: 0.4 }))); scene.add(sp); FORGE_LIVE.chimSmoke.push([sp, r(), r()]); }
     FORGE_LIVE.chimSparks = reg(new THREE.LineSegments(sg, new THREE.LineBasicMaterial({ color: hex('#ffb050'), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }))); FORGE_LIVE.chimSparks.frustumCulled = false; scene.add(FORGE_LIVE.chimSparks);
     FORGE_LIVE.chimSeeds = Array.from({ length: n }, () => [r(), r(), r()]); }
   for (const m of E) m.visible = false;
@@ -539,21 +571,22 @@ function forgeLights() {
   const dg = add('doorGlow', new THREE.SpotLight(hex('#ff9a40'), 0, 12, 0.7, 0.6, 1.2), V3(FORGE_X1 + 4, (FORGE_DOOR.y0 + FORGE_DOOR.y1) / 2, 0)); dg.position.set(FORGE_X1 - 0.4, (FORGE_DOOR.y0 + FORGE_DOOR.y1) / 2, 1.9); dg.target.position.set(FORGE_X1 + 2.2, (FORGE_DOOR.y0 + FORGE_DOOR.y1) / 2, 0);
   add('laneLamp', new THREE.PointLight(hex('#ffd8a0'), 0, 8, 1.4)).position.set(FORGE_X1 + 5.55, 9, 3.1);
   const cs = add('cellar', new THREE.SpotLight(hex('#ff9a50'), 0, 6, 0.38, 0.5, 1.2), V3(FORGE_TRAP.x + 0.2, FORGE_TRAP.y + 0.3, -2.6)); cs.position.set(FORGE_TRAP.x - 0.4, FORGE_TRAP.y - 0.3, 1.6); cs.castShadow = true; cs.shadow.mapSize.set(1024, 1024); cs.shadow.camera.near = 0.5; cs.shadow.camera.far = 6;
-  FORGE_LIVE.shafts.cellar = forgeShaft(V3(FORGE_TRAP.x - 0.05, FORGE_TRAP.y, -0.05), V3(FORGE_TRAP.x + 0.25, FORGE_TRAP.y + 0.35, -2.58), 0.45, 0.8, '#ffb070', 0.3);
+  { const a = cs.position.clone(), d = cs.target.position.clone().sub(a), at = z => a.clone().addScaledVector(d, (z - a.z) / d.z); FORGE_LIVE.shafts.cellar = forgeShaft(at(-0.05), at(-2.58), 0.5, 0.7, '#ffb070', 0.3); }
+  add('cellarFill', new THREE.PointLight(hex('#ff9a50'), 0, 9, 0.6)).position.set(FORGE_TRAP.x + 0.3, FORGE_TRAP.y + 0.4, -2.2);
   // bar glow on the anvil
   add('bar', new THREE.PointLight(hex('#ff9a40'), 2.5, 1.6, 1.6)).position.set(FORGE_ANVIL.x - 0.25, FORGE_ANVIL.y - 0.1, 0.98);
 }
 // per variant: light levels, which live details run, the window view, the forgeGrade
 const FORGE_VARIANTS = {
-  fire:       { fire: 1.0, win: 0, door: 0, moon: 0, lamp: 0, lantern: 0.7, red: 0, bar: 1, sparks: 1, dust: 0.2, rain: 0, doorAng: 0, season: 'night', fog: '#140a06', grade: 'warm' },
+  fire:       { fire: 1.0, win: 0, door: 0, moon: 0, lamp: 0, lantern: 0.7, red: 0, bar: 1, sparks: 1, dust: 0.2, rain: 0, doorAng: 0, season: 'dusk', fog: '#140a06', grade: 'warm' },
   day:        { fire: 0.8, win: 1, door: 0, moon: 0, lamp: 0, lantern: 0, red: 0, bar: 1, sparks: 1, dust: 1, rain: 0, doorAng: 0, season: 'autumn', fog: '#1a1210', grade: 'day' },
   night_rain: { fire: 0.55, win: 0, door: 1, moon: 0, lamp: 0.6, lantern: 0, red: 0, bar: 0.6, sparks: 0.5, dust: 0.2, rain: 1, doorAng: 1.35, season: 'night', fog: '#0c0a10', grade: 'night' },
-  embers:     { fire: 0.14, win: 0, door: 0.9, moon: 0, lamp: 1, lantern: 0, red: 0, bar: 0, sparks: 0.1, dust: 0.1, rain: 1, doorAng: 1.5, season: 'night', fog: '#07070c', grade: 'night' },
-  moon:       { fire: 0.04, win: 0, door: 0, moon: 1, lamp: 0, lantern: 0, red: 1, bar: 0, sparks: 0, dust: 0.7, rain: 0, doorAng: 1.5, season: 'red', fog: '#06070e', grade: 'moon' },
+  embers:     { broken: 1, fire: 0.14, win: 0, door: 0.9, moon: 0, lamp: 1, lantern: 0, red: 0, bar: 0, sparks: 0.1, dust: 0.1, rain: 1, doorAng: 1.5, season: 'night', fog: '#07070c', grade: 'night' },
+  moon:       { broken: 1, fire: 0.04, win: 0, door: 0, moon: 1, lamp: 0, lantern: 0, red: 1, bar: 0, sparks: 0, dust: 0.3, rain: 0, doorAng: 1.5, season: 'red', fog: '#06070e', grade: 'moon' },
   ext_dusk:   { fire: 1.0, win: 0, door: 0, moon: 0, lamp: 0.6, lantern: 0.7, red: 0, bar: 1, sparks: 1, dust: 0, rain: 0, doorAng: 1.62, season: 'night', fog: '#2a3050', grade: 'dusk', ext: 1, sky: 1.0 },
-  ext_night:  { fire: 0.8, win: 0, door: 0, moon: 0, lamp: 0.6, lantern: 0.7, red: 0, bar: 1, sparks: 1, dust: 0, rain: 1, doorAng: 0, season: 'night', fog: '#141826', grade: 'night', ext: 1, sky: 0.35 },
+  ext_night:  { fire: 0.8, win: 0, door: 0, moon: 0, lamp: 0.6, lantern: 0.7, red: 0, bar: 1, sparks: 1, dust: 0, rain: 1, doorAng: 0.4, season: 'night', fog: '#141826', grade: 'night', ext: 1, sky: 0.75 },
   cellar:     { fire: 1.0, win: 0, door: 0, moon: 0, lamp: 0, lantern: 0, red: 0, bar: 0, sparks: 0, dust: 1, rain: 0, doorAng: 0, season: 'night', fog: '#120a06', grade: 'warm', cellar: 1 },
-  dawn:       { fire: 0.0, win: 0, door: 0.8, moon: 0.75, lamp: 0, lantern: 0, red: 0, bar: 0, sparks: 0, dust: 1, rain: 0, doorAng: 1.5, season: 'dawn', fog: '#2a2c30', grade: 'dawn' },
+  dawn:       { broken: 1, fire: 0.0, win: 0, door: 0.8, moon: 0.75, lamp: 0, lantern: 0, red: 0, bar: 0, sparks: 0, dust: 1, rain: 0, doorAng: 1.5, season: 'dawn', fog: '#2a2c30', grade: 'dawn' },
 };
 let FORGE_VAR = FORGE_VARIANTS.fire;
 function forgeSetVariant(name) {
@@ -561,17 +594,20 @@ function forgeSetVariant(name) {
   scene.fog.color = hex(FORGE_VAR.fog);
   if (!FORGE_LIVE.views[FORGE_VAR.season]) FORGE_LIVE.views[FORGE_VAR.season] = forgeWindowView(FORGE_VAR.season);
   FORGE_LIVE.view.map = FORGE_LIVE.views[FORGE_VAR.season]; FORGE_LIVE.view.needsUpdate = true;
-  FORGE_LIVE.doorG.rotation.z = FORGE_VAR.doorAng;   // swings inward, into the forge
+  FORGE_LIVE.doorG.rotation.order = 'ZXY'; FORGE_LIVE.doorG.rotation.z = FORGE_VAR.broken ? 1.15 : FORGE_VAR.doorAng;   // swings inward, into the forge
+  FORGE_LIVE.doorG.rotation.x = FORGE_VAR.broken ? -0.32 : 0; FORGE_LIVE.doorG.position.z = FORGE_VAR.broken ? -0.12 : 0;   // broken: hanging off the bottom hinge, top torn free
+  for (const m of FORGE_LIVE.debris) m.visible = !!FORGE_VAR.broken;
   FORGE_LIVE.lights.moon.color = hex(name === 'dawn' ? '#c8ccd4' : '#9ab4ff'); FORGE_LIVE.lights.door.color = hex(name === 'dawn' ? '#a8b0c0' : '#6a8aff'); FORGE_LIVE.lights.moon.target.position.set(name === 'dawn' ? -0.8 : -1.4, name === 'dawn' ? 2.0 : 2.4, 0);
   FORGE_LIVE.shafts.win.visible = FORGE_VAR.win > 0; FORGE_LIVE.shafts.door.visible = FORGE_VAR.moon > 0 || FORGE_VAR.door > 0.5;
   FORGE_LIVE.shafts.door.material.uniforms.col.value = hex(name === 'dawn' ? '#c8ccd8' : '#9ab4ff'); FORGE_LIVE.shafts.door.material.uniforms.op.value = FORGE_VAR.moon > 0 ? 0.2 : 0.09;
   FORGE_LIVE.leaves.visible = ['autumn', 'snow', 'spring'].includes(FORGE_VAR.season); FORGE_LIVE.leaves.material.color = hex(FORGE_VAR.season === 'snow' ? '#ffffff' : FORGE_VAR.season === 'spring' ? '#ffd0e0' : '#ffa030');
   FORGE_LIVE.bar.visible = FORGE_VAR.bar > 0; FORGE_LIVE.lampFlame.forEach(m => m.visible = FORGE_VAR.lamp > 0);
   FORGE_LIVE.lanternGlass.material.opacity = FORGE_VAR.lantern > 0 ? 0.55 : 0.5; FORGE_LIVE.lanternGlass.material.color = hex(FORGE_VAR.lantern > 0 ? '#ffd890' : '#2a2620');
-  for (const m of FORGE_LIVE.ext) m.visible = !!FORGE_VAR.ext; for (const m of FORGE_LIVE.cellar) m.visible = !!FORGE_VAR.cellar; FORGE_LIVE.shafts.cellar.visible = !!FORGE_VAR.cellar;
-  if (FORGE_VAR.ext) { FORGE_LIVE.oppWins.forEach((m, k) => m.visible = k % 3 !== 1); FORGE_LIVE.extWin.material.color = hex(FORGE_VAR.sky > 0.5 ? '#c88a50' : '#ffb060'); FORGE_LIVE.cobM.color = hex(FORGE_VAR.rain ? '#9a98a8' : '#c8bcb0'); }
-  FORGE_LIVE.lights.sky.intensity = 1.6 * (FORGE_VAR.sky || 0); FORGE_LIVE.lights.sky.visible = !!FORGE_VAR.ext; FORGE_LIVE.lights.doorGlow.intensity = FORGE_VAR.ext ? 110 : 0; FORGE_LIVE.lights.laneLamp.intensity = FORGE_VAR.ext ? 14 : 0;
-  FORGE_LIVE.lights.cellar.intensity = FORGE_VAR.cellar ? 30 : 0; FORGE_LIVE.lights.cellar.visible = !!FORGE_VAR.cellar;
+  for (const m of FORGE_LIVE.ext) m.visible = !m.userData.extOnly || !!FORGE_VAR.ext; FORGE_LIVE.skyDome.visible = !!FORGE_VAR.ext;
+  FORGE_LIVE.skyM.map = forgeSkyTex(FORGE_VAR.ext ? (FORGE_VAR.sky > 0.5 ? 'dusk' : 'night') : 'night'); FORGE_LIVE.skyM.needsUpdate = true; for (const m of FORGE_LIVE.cellar) m.visible = !!FORGE_VAR.cellar; FORGE_LIVE.shafts.cellar.visible = !!FORGE_VAR.cellar;
+  if (FORGE_VAR.ext) { FORGE_LIVE.oppWins.forEach((m, k) => m.visible = k % 3 !== 1); FORGE_LIVE.extWin.material.color = hex(FORGE_VAR.sky > 0.5 ? '#8a5a34' : '#c88040'); FORGE_LIVE.cobM.color = hex(FORGE_VAR.rain ? '#9a98a8' : '#c8bcb0'); }
+  FORGE_LIVE.lights.sky.intensity = 1.6 * (FORGE_VAR.sky || 0); FORGE_LIVE.lights.sky.visible = !!FORGE_VAR.ext; FORGE_LIVE.lights.doorGlow.intensity = FORGE_VAR.ext ? 110 : 0; FORGE_LIVE.lights.laneLamp.intensity = FORGE_VAR.ext ? 14 : (FORGE_VAR.doorAng > 0.5 && FORGE_VAR.grade !== 'dawn' ? 10 : 0);
+  FORGE_LIVE.lights.cellar.intensity = FORGE_VAR.cellar ? 30 : 0; FORGE_LIVE.lights.cellar.visible = !!FORGE_VAR.cellar; FORGE_LIVE.lights.cellarFill.intensity = FORGE_VAR.cellar ? 1.6 : 0; FORGE_LIVE.lights.cellarFill.visible = !!FORGE_VAR.cellar;
   scene.background = hex(FORGE_VAR.ext ? (FORGE_VAR.sky > 0.5 ? '#2a3a70' : '#0c1020') : '#050307');
   FORGE_LIVE.outM.color = hex(name === 'dawn' ? '#b0b4bc' : name === 'moon' ? '#8090c0' : '#ffffff');
 }
@@ -617,7 +653,7 @@ function forgeLive(t) {
       if (i < n * 0.45 && FORGE_VAR.win > 0) { p = wc.clone().lerp(wt, u); p.x += Math.cos(ang) * rad * (0.4 + 0.5 * u); p.y += 0.0; p.z += Math.sin(ang) * rad * 0.35 + 0.15; }
       else if (i < n * 0.8 && (FORGE_VAR.moon > 0 || FORGE_VAR.door > 0.5)) { p = dc.clone().lerp(dt, u); p.y += Math.cos(ang) * rad * (0.5 + 0.6 * u); p.z += Math.sin(ang) * rad * 0.5 + 0.2; }
       else { p = V3(FORGE_X0 + 0.5 + a * 7, FORGE_Y0 + 0.5 + d * 5, 0.3 + ((b + t * 0.03) % 1) * 2.8); if (i % 3) p.set(0, 0, -50); }
-      p.set(p.x + 0.03 * Math.sin(t * 0.7 + i), p.y + 0.03 * Math.cos(t * 0.5 + i), p.z + 0.02 * Math.sin(t * 0.9 + i * 1.3)); if (p.distanceTo(cam.position) < 0.9) p.set(0, 0, -50); P2.setXYZ(i, p.x, p.y, p.z); }
+      p.set(p.x + 0.03 * Math.sin(t * 0.7 + i), p.y + 0.03 * Math.cos(t * 0.5 + i), p.z + 0.02 * Math.sin(t * 0.9 + i * 1.3)); if (p.distanceTo(cam.position) < 2.5) p.set(0, 0, -50); P2.setXYZ(i, p.x, p.y, p.z); }
     P2.needsUpdate = true; FORGE_LIVE.dustPts.material.opacity = 0.75 * FORGE_VAR.dust; FORGE_LIVE.dustPts.material.color = hex(FORGE_VAR.grade === 'warm' || FORGE_VAR.grade === 'night' ? '#ffb070' : '#f0f4ff'); }
   // rain beyond the door
   { const P2 = FORGE_LIVE.rain.geometry.attributes.position, n = FORGE_LIVE.rainSeeds.length;
@@ -631,12 +667,13 @@ function forgeLive(t) {
     P2.needsUpdate = true; }
   // steam over the barrel (light wisps always, more after a quench)
   for (const [sp, a, b] of FORGE_LIVE.steam) { const life = (t * 0.25 * (0.6 + a) + b) % 1; sp.position.set(FORGE_BARREL.x + 0.15 * Math.sin(t * 0.8 + a * 6) + (life * 0.3), FORGE_BARREL.y + 0.1 * Math.cos(t + b * 6), 0.7 + life * 1.0);
-    const s = 0.2 + life * 0.5; sp.scale.set(s, s, 1); sp.material.opacity = 0.12 * Math.sin(Math.PI * life) * (FORGE_VAR.fire > 0.3 ? 1 : 0.6); sp.material.color = hex(FORGE_VAR.fire > 0.3 ? '#ffc8a0' : '#a8b8d8'); }
+    const s = 0.2 + life * 0.5; sp.scale.set(s, s, 1); sp.material.opacity = (FORGE_VAR.fire > 0.3 ? 1 : 0) * 0.12 * Math.sin(Math.PI * life) * (FORGE_VAR.fire > 0.3 ? 1 : 0.6); sp.material.color = hex(FORGE_VAR.fire > 0.3 ? '#ffc8a0' : '#a8b8d8'); }
+  for (const [sp, a, b] of FORGE_LIVE.chimSmoke) { const life = (t * 0.08 * (0.7 + a) + b) % 1, c0 = FORGE_LIVE.chimTop; sp.position.set(c0.x + life * 4 + a * 0.4, c0.y + (b - 0.5) * 0.8, c0.z + 0.3 + life * 6); const sc = 0.8 + life * 3.5; sp.scale.set(sc, sc, 1); sp.material.opacity = 0.45 * Math.sin(Math.PI * life); sp.material.color = hex(life < 0.15 ? '#c87a4a' : '#5a5260'); }
   if (FORGE_VAR.ext) { const P2 = FORGE_LIVE.chimSparks.geometry.attributes.position, c0 = FORGE_LIVE.chimTop;
-    FORGE_LIVE.chimSeeds.forEach(([a, b, c2], i) => { const life = (t * (0.4 + a * 0.5) + b) % 1, x = c0.x + (c2 - 0.5) * 0.6 + life * 1.2 + 0.1 * Math.sin(t * 6 + i), y = c0.y + (a - 0.5) * 0.6, z = c0.z + life * 3.5 * (0.6 + c2), L2 = 0.12;
+    FORGE_LIVE.chimSeeds.forEach(([a, b, c2], i) => { const life = (t * (0.4 + a * 0.5) + b) % 1, x = c0.x + (c2 - 0.5) * 0.6 + life * 1.2 + 0.1 * Math.sin(t * 6 + i), y = c0.y + (a - 0.5) * 0.6, z = c0.z + life * 3.5 * (0.6 + c2), L2 = 0.22;
       if (life > 0.8) { P2.setXYZ(2 * i, 0, 0, -50); P2.setXYZ(2 * i + 1, 0, 0, -50); } else { P2.setXYZ(2 * i, x, y, z); P2.setXYZ(2 * i + 1, x - 0.05, y, z - L2); } }); P2.needsUpdate = true; }
   if (FORGE_VAR.cellar) { const P2 = FORGE_LIVE.dustPts.geometry.attributes.position, n = FORGE_LIVE.dustSeeds.length;
-    for (let i = 0; i < n; i++) { const [a, b, c2, d] = FORGE_LIVE.dustSeeds[i], u = (a + t * 0.02 * (0.5 + d)) % 1, ang = b * 6.28 + t * 0.2, rad = Math.sqrt(c2) * (0.3 + 0.4 * u); P2.setXYZ(i, FORGE_TRAP.x + 0.3 * u + Math.cos(ang) * rad, FORGE_TRAP.y + 0.35 * u + Math.sin(ang) * rad, -0.1 - u * 2.4); }
+    for (let i = 0; i < n; i++) { if (i % 2) { P2.setXYZ(i, 0, 0, -50); continue; } const [a, b, c2, d] = FORGE_LIVE.dustSeeds[i], u = (a + t * 0.02 * (0.5 + d)) % 1, ang = b * 6.28 + t * 0.2, rad = Math.sqrt(c2) * (0.3 + 0.4 * u); P2.setXYZ(i, FORGE_TRAP.x + 0.3 * u + Math.cos(ang) * rad, FORGE_TRAP.y + 0.35 * u + Math.sin(ang) * rad, -0.1 - u * 2.4); }
     P2.needsUpdate = true; FORGE_LIVE.dustPts.material.color = hex('#ffc080'); FORGE_LIVE.dustPts.material.opacity = 0.8; }
   FORGE_LIVE.glint.material.opacity = 0.5 * Math.max(FORGE_VAR.fire, 0.15) * (0.7 + 0.3 * fl);
   FORGE_LIVE.grind.rotation.z = t * 0.3;
@@ -648,7 +685,7 @@ const FORGE_GRADES = {
   warm:  { bloom: 0.8, top: 'rgba(255,150,80,.20)', mid: 'rgba(200,110,60,.10)', bot: 'rgba(120,60,40,.25)', vig: 'rgba(10,4,2,.62)', f: 'saturate(0.95) contrast(1.05)' },
   day:   { bloom: 0.7, top: 'rgba(170,200,240,.22)', mid: 'rgba(220,170,120,.10)', bot: 'rgba(160,100,70,.22)', vig: 'rgba(10,6,6,.55)', f: 'saturate(0.9) contrast(1.05) brightness(1.05)' },
   night: { bloom: 0.75, top: 'rgba(90,110,200,.25)', mid: 'rgba(150,90,80,.1)', bot: 'rgba(200,90,50,.2)', vig: 'rgba(2,2,10,.65)', f: 'saturate(0.9) contrast(1.08)' },
-  moon:  { bloom: 0.75, top: 'rgba(120,150,230,.3)', mid: 'rgba(100,120,200,.15)', bot: 'rgba(80,90,160,.25)', vig: 'rgba(2,2,10,.7)', f: 'saturate(0.85) contrast(1.1)' },
+  moon:  { bloom: 0.75, top: 'rgba(120,150,230,.3)', mid: 'rgba(100,120,200,.15)', bot: 'rgba(80,90,160,.25)', vig: 'rgba(2,2,10,.55)', f: 'saturate(0.85) contrast(0.92) brightness(1.6)' },
   dawn:  { bloom: 0.6, top: 'rgba(190,200,215,.3)', mid: 'rgba(160,165,175,.18)', bot: 'rgba(120,120,130,.25)', vig: 'rgba(8,8,12,.4)', f: 'saturate(0.6) contrast(0.88) brightness(1.75)' },
 };
 function forgeGrade(seed) {

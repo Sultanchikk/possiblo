@@ -1,3 +1,28 @@
+// ============================================================================================================================
+// lib/fx.js: the channel devices (docs/SIGNATURES.md) + the film's touch count. USAGE FOR CHUNK SESSIONS:
+//   At the top of scenes/cNN.js (an ES module import, not //#include):
+//     const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;
+//   In renderFrame(t), AFTER gl.render(...) and g.drawImage(gl.domElement, 0, 0), BEFORE your grade:
+//     touch_count    const tc = FX.touchCount(t, { t0, at: V3|[x,y], r: 150, color: 'purple'|'yellow'|'orange'|'grey', pace: 'slow'|'mid'|'snap', mode: 'fill'|'stall'|'empty'|'spin', tint });
+//                    tc.flood (0..1) drives the material spread (call it once before the render too if the flood must match this frame)
+//                    shot-table variants: touch_count:yellow -> color 'yellow'; :bram_orange -> 'orange'; :vey_grey -> 'grey' + mode 'spin'; :stall; :empty;
+//                    :1/:2/:3 (one tick per insert) -> pass t0 earlier so the earlier thirds are already lit. Pace: chunks 2-5 'slow', 6-9 'mid', 10-13 'snap'.
+//     sticker_fact   FX.sticker(t, { t0, t1: t0 + 1.8, big: '1,200 °C', cap: '<= 6 words', src: 'USGS', at: [x, y], ang, w })   + freeze story time 0.6 s at t0
+//     odometer       FX.odometer(t, { t0, value: 1200, suffix: '°C', at: V3|[x,y], anchor: V3 (leader line to the measured thing), size: 100, dur: 1.1, hold: 2 })
+//     title_stamp    const ts = FX.titleStamp(t, { t0, text: 'WHAT IF…', sub: 'the title question' });  ts.shake -> add to the camera
+//     rewind         render the frame at reversed story time, then FX.rewind(t, { t0, dur: 1.0 });   time card: FX.timeCard(t, { t0, text: 'ELEVEN YEARS EARLIER' })
+//     end_card       FX.endCard(t, { t0, next: '<next film title>', other: '<another film>' })   (draws the whole frame)
+//     blueprint      const bp = FX.blueprint(t, { t0, title, sub }); bp.line(pts, u) / rect / circle / arrow / dim / label / hatch   (u = draw-on 0..1)
+//     thermal        FX.thermal(mesh => heat 0..1 | null, { spot: V3, max: 1200, seed })   (re-renders the scene in heat colours; draw instead of the normal frame)
+//     impact_frame   const im = FX.impactFrame(t, { t0, at: V3 (the contact point) });  im.shake -> camera; call once before the render for the shake, once after to draw
+//     swoosh         FX.swoosh(t, { t0, t1, path: s => V3 (e.g. rig('K', lerp(t0, t1, s)).wrR) })
+//     hold_after_impact   story = t => FX.holdWarp(t, tHit, { hold: 1.0, slow: 0.02 })
+//     speed_insert / reaction_insert   FX.split([character meshes], () => FX.speedBG(t) | FX.bokehBG(t)); FX.windLines(t, [x, y, w, h])
+//     plank_flight   const pl = FX.plank(t, { t0, from: V3, vel: V3 }); after poseChar: FX.rigid(meshes, pivot, pl.pos, quaternion)
+//     crowd_payoff   const cp = FX.crowdPayoff(t, { t0, heads: [V3 head positions], thrown: 6 });  cp.arms -> raise the crowd's arms, cp.push -> slow camera push
+//   Sound cues for the mix: FX.cues('touch_count'|'sticker_fact'|'odometer'|..., opts) -> [[time, sfx], ...]
+//   Every device is a pure function of t (render any frame in any order). Examples of every call: scenes/fx_devices.js.
+// ============================================================================================================================
 // Channel devices for web3d scenes (docs/SIGNATURES.md): 2D overlays drawn on the output canvas after the 3D render,
 // plus a few helpers that need the renderer (split render for speed/reaction inserts, thermal pass, plank flight).
 // A scene loads it with top-level await (no core change needed):
@@ -164,7 +189,7 @@ export function makeFX(E) {
     if (k < 0) return { on: false };
     g.save(); g.translate(cx + ox + lift * 300, cy + oy - lift * 220); g.rotate(rot + lift * 0.4); g.scale(sc, sc * (land ? 1 - 0.05 * Math.exp(-(k - 0.13) * 40) : 1)); g.globalAlpha = 1 - lift;
     // contact shadow (sticker is a few mm off the "glass" when landing, flat after)
-    g.save(); g.translate(land ? 6 : 30 * (1 - u), land ? 9 : 40 * (1 - u)); plasterPath(g, w, h); g.fillStyle = `rgba(0,0,0,${(land ? 0.35 : 0.2) * (1 - peel)})`; g.filter = 'blur(6px)'; g.fill(); g.restore(); g.filter = 'none';
+    if (peel <= 0) { g.save(); g.translate(land ? 6 : 30 * (1 - u), land ? 9 : 40 * (1 - u)); plasterPath(g, w, h); g.fillStyle = `rgba(0,0,0,${(land ? 0.35 : 0.2) * (1 - peel)})`; g.filter = 'blur(6px)'; g.fill(); g.restore(); g.filter = 'none'; }
     if (peel <= 0) plasterFace(g, w, h, o, 5);
     else {
       // fold line moves from the right end to the left; the peeled part flips over as the pale backing
@@ -196,7 +221,7 @@ export function makeFX(E) {
     const appear = outC(k / 0.15), leave = 1 - ss((k - d - hold) / 0.35);
     g.save(); g.globalAlpha = appear * leave; g.translate(x0, y0); const s0 = 0.8 + 0.2 * appear; g.scale(s0, s0);
     // layout: prefix, digit drums (with separators), suffix
-    const cells = []; for (let p = nd - 1; p >= 0; p--) { cells.push({ p }); if (o.sep !== '' && p > 0 && p % 3 === 0) cells.push({ sep: o.sep ?? ',' }); }
+    const cells = []; for (let p = nd - 1; p >= 0; p--) { cells.push({ p }); if (o.sep !== '' && p > 0 && p % 3 === 0) cells.push({ sep: o.sep ?? ',', sp: p }); }
     let X = 0; g.font = `900 ${S * 0.8}px ${FONT.big}`; g.textBaseline = 'middle'; g.textAlign = 'center';
     const preW = o.prefix ? g.measureText(o.prefix).width + gap * 2 : 0;
     const width = preW + cells.reduce((a, c) => a + (c.sep ? S * 0.26 : cw + gap), 0) + (o.suffix ? (() => { g.font = `900 ${S * 0.62}px ${FONT.big}`; return g.measureText(o.suffix).width + gap * 3; })() : 0);
@@ -209,7 +234,7 @@ export function makeFX(E) {
     if (o.prefix) { g.font = `900 ${S * 0.8}px ${FONT.big}`; g.fillStyle = C.c; g.fillText(o.prefix, preW / 2, 0); X = preW; }
     const speed = Math.abs(odoValue(t + F, o) - v) * FPS;
     for (const c of cells) {
-      if (c.sep) { g.font = `900 ${S * 0.7}px ${FONT.big}`; g.fillStyle = C.c; g.fillText(c.sep, X + S * 0.13, S * 0.22); X += S * 0.26; continue; }
+      if (c.sep) { if (v >= 10 ** c.sp) { g.font = `900 ${S * 0.7}px ${FONT.big}`; g.fillStyle = C.c; g.fillText(c.sep, X + S * 0.13, S * 0.22); } X += S * 0.26; continue; }
       const q = v / 10 ** c.p; let pos;
       if (c.p === 0) pos = q % 10; else { const lower = (v % 10 ** c.p) / 10 ** c.p; pos = Math.floor(q) % 10 + clamp(lower * 10 - 9, 0, 1); }
       const lead = Math.floor(v / 10 ** c.p) === 0 && pos < 0.02 && c.p > 0; // leading zero: blank drum
@@ -325,12 +350,12 @@ export function makeFX(E) {
     const r = rng(41); for (let i = 0; i < 70; i++) { const x = (r() * W + k * 18 * (0.5 + r())) % W, y = (r() * H - k * 10 * r() + H) % H, s = 8 + r() * 22; g.globalAlpha = a * (0.06 + r() * 0.1); star4(g, x, y, s, '#ffd84a'); }
     g.globalAlpha = a; vignette(0.6, 0.35, W / 2, H / 2, '4,2,10');
     // channel name with the lightning bolt
-    const ny = lerp(-120, 150, backO(k / 0.5)); g.font = `900 132px ${FONT.big}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const ny = lerp(-120, 140, backO(k / 0.5)); g.font = `900 132px ${FONT.big}`; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.lineWidth = 18; g.strokeStyle = INK; g.lineJoin = 'round'; g.strokeText('POSSIBLO', W / 2 + 40, ny); g.fillStyle = '#ffffff'; g.fillText('POSSIBLO', W / 2 + 40, ny);
     const bw = g.measureText('POSSIBLO').width; g.save(); g.translate(W / 2 + 40 - bw / 2 - 90, ny); g.beginPath(); g.arc(0, 0, 66, 0, 7); g.fillStyle = '#1d1628'; g.fill(); g.lineWidth = 8; g.strokeStyle = COL.purple.c; g.stroke(); bolt(g, 0, 0, 90, '#ffffff'); g.restore();
     // "WHAT IF…" small stamp under the name
     if (stampKey !== 'WHAT IF…') { buildStamp('WHAT IF…'); stampKey = 'WHAT IF…'; }
-    const su = clamp((k - 0.35) / (3 * F), 0, 1), ssc = lerp(2.2, 1, su * su); if (k > 0.35) { g.save(); g.translate(W / 2, 285); g.rotate(-0.05); g.scale(ssc, ssc); g.drawImage(tintStamp(COL.purple.c), -260, -96, 520, 193); g.restore(); }
+    const su = clamp((k - 0.35) / (3 * F), 0, 1), ssc = lerp(2.2, 1, su * su); if (k > 0.35) { g.save(); g.translate(W / 2, 318); g.rotate(-0.05); g.scale(ssc, ssc); g.drawImage(tintStamp(COL.purple.c), -260, -96, 520, 193); g.restore(); }
     // two video slots + subscribe circle (YouTube places its clickable elements over these; no platform logos drawn)
     const slot = (x, y, w, h, label, title, img, delay) => { const u = backO((k - delay) / 0.45); if (u <= 0) return; g.save(); g.translate(x + w / 2, y + h / 2); g.scale(u, u);
       g.fillStyle = 'rgba(0,0,0,0.45)'; g.beginPath(); g.roundRect(-w / 2 + 12, -h / 2 + 16, w, h, 26); g.fill();
@@ -339,8 +364,8 @@ export function makeFX(E) {
       g.lineWidth = 8; g.strokeStyle = COL.purple.c; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 26); g.stroke();
       g.font = `900 40px ${FONT.big}`; g.textAlign = 'left'; g.textBaseline = 'top'; g.fillStyle = '#ffd84a'; g.fillText(label, -w / 2 + 6, h / 2 + 22);
       if (title) { g.font = `700 34px ${FONT.ui}`; g.fillStyle = '#ffffff'; wrap(title, -w / 2 + 6, h / 2 + 74, w - 12, 42); } g.restore(); };
-    slot(150, 420, 720, 405, 'NEXT FILM', o.next || '', o.thumb, 0.45);
-    slot(1050, 420, 720, 405, 'WATCH THIS ONE', o.other || '', o.thumb2, 0.6);
+    slot(150, 452, 720, 405, 'NEXT FILM', o.next || '', o.thumb, 0.45);
+    slot(1050, 452, 720, 405, 'WATCH THIS ONE', o.other || '', o.thumb2, 0.6);
     g.restore();
   }
   function wrap(s, x, y, w, lh) { const words = s.split(' '); let line = ''; for (const wd of words) { const tl = line ? line + ' ' + wd : wd; if (g.measureText(tl).width > w && line) { g.fillText(line, x, y); line = wd; y += lh; } else line = tl; } if (line) g.fillText(line, x, y); }
@@ -354,7 +379,7 @@ export function makeFX(E) {
     for (let y = 0; y <= H; y += 24) { c.fillStyle = y % 120 === 0 ? 'rgba(220,235,255,0.22)' : 'rgba(220,235,255,0.09)'; c.fillRect(0, y, W, y % 120 === 0 ? 2 : 1); }
     // paper folds and a coffee-ring stain for wear
     c.fillStyle = 'rgba(255,255,255,0.04)'; c.fillRect(W / 2 - 2, 0, 4, H); c.fillRect(0, H / 2 - 2, W, 4);
-    c.strokeStyle = 'rgba(10,20,50,0.12)'; c.lineWidth = 10; c.beginPath(); c.arc(W * 0.86, H * 0.2, 70, 0.4, 5.6); c.stroke();
+    
     const vg = c.createRadialGradient(W / 2, H / 2, H * 0.5, W / 2, H / 2, W * 0.7); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,8,30,0.45)'); c.fillStyle = vg; c.fillRect(0, 0, W, H); paperOK = true; }
   function blueprint(t, o) {
     if (!paperOK) buildPaper(); const k = t - o.t0; const a = clamp(k / 0.12, 0, 1);
@@ -467,7 +492,7 @@ export function makeFX(E) {
     // discs from the brightest spots of a small copy
     const sm = document.createElement('canvas'); sm.width = 96; sm.height = 54; const sc = sm.getContext('2d', { willReadFrequently: true }); sc.drawImage(src, 0, 0, 96, 54); const d = sc.getImageData(0, 0, 96, 54).data, pts = [];
     for (let i = 0; i < 96 * 54; i++) { const l = d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11; if (l > (o.thr ?? 150)) pts.push([i % 96, Math.floor(i / 96), d[i * 4], d[i * 4 + 1], d[i * 4 + 2]]); }
-    const r = rng(8); g.globalCompositeOperation = 'lighter'; for (let j = 0; j < Math.min(40, pts.length); j++) { const p = pts[Math.floor(r() * pts.length)], rad = 26 + r() * 50; g.globalAlpha = 0.16 + r() * 0.12; g.fillStyle = `rgb(${p[2]},${p[3]},${p[4]})`; g.beginPath(); g.arc(p[0] * 20, p[1] * 20, rad, 0, 7); g.fill();
+    const r = rng(8); g.globalCompositeOperation = 'lighter'; if (pts.length < 20) for (let j = 0; j < 24; j++) pts.push([r() * 96, r() * 54, ...(r() > 0.5 ? [200, 150, 255] : [255, 170, 110])]); for (let j = 0; j < Math.min(40, pts.length); j++) { const p = pts[Math.floor(r() * pts.length)], rad = 26 + r() * 50; g.globalAlpha = 0.16 + r() * 0.12; g.fillStyle = `rgb(${p[2]},${p[3]},${p[4]})`; g.beginPath(); g.arc(p[0] * 20, p[1] * 20, rad, 0, 7); g.fill();
       g.globalAlpha *= 1.4; g.lineWidth = 2; g.strokeStyle = `rgb(${p[2]},${p[3]},${p[4]})`; g.stroke(); } g.restore(); }
   // wind lines hugging an object (speed insert): around a screen-space box [x,y,w,h], moving against dir
   function windLines(t, box, o = {}) { const [x, y, w, h] = box, r = rng(Math.floor(t * FPS) + 9); g.save(); g.strokeStyle = o.color || 'rgba(255,255,255,0.85)'; g.lineCap = 'round';
@@ -475,6 +500,30 @@ export function makeFX(E) {
   // plank flight: rigid body trajectory; returns {pos, rot} for the body root at time t; apply with rigid(objects, pivot, pos, rot)
   function plank(t, o) { const k = Math.max(0, t - o.t0), v = o.vel, gz = o.g ?? 9.8; const pos = o.from.clone().add(v.clone().multiplyScalar(k)); pos.z += -0.5 * gz * k * k; return { pos, k, spin: (o.spin ?? 0.3) * k }; }
   function rigid(objs, pivot, offset, quat) { for (const ob of objs) { ob.position.sub(pivot).applyQuaternion(quat).add(pivot).add(offset); ob.quaternion.premultiply(quat); } }
+
+  // crowd_payoff(t, {t0, dur 3, heads: [V3...] (head positions of the crowd), lift 0.45 (m above a head for a raised phone), flashes 1 (rate), thrown 6 (caps/hats), seed})
+  // after the finishing blow: arms go up, phones are held high and glow, camera flashes pop, a few caps fly; returns
+  // { arms 0..1 (drive the crowd's raise-arms pose), push 0..1 (eased slow push for the camera, e.g. lens += 6 * push) }
+  function crowdPayoff(t, o) {
+    const k = t - o.t0, D = o.dur ?? 3; if (k < 0) return { arms: 0, push: 0 }; const heads = o.heads || [], arms = ss(k / 0.35), push = ss(k / D), r0 = rng(o.seed || 5);
+    const ph = heads.map(h => { const lift = (o.lift ?? 0.45) * (0.8 + r0() * 0.4); return { p: project(h.clone().add(new THREE.Vector3((r0() - 0.5) * 0.15, (r0() - 0.5) * 0.15, lift * arms))), has: r0() < 0.6, d: cam.position.distanceTo(h) }; });
+    g.save();
+    // phone screens: small cold rectangles held up, slight sway
+    for (const [i, q] of ph.entries()) { if (!q.has || q.p[2] > 1) continue; const sz = clamp(260 / q.d, 3, 26), sw = Math.sin(t * 3 + i) * sz * 0.1;
+      g.globalAlpha = arms; g.fillStyle = '#0c0c10'; g.fillRect(q.p[0] - sz * 0.32 + sw, q.p[1] - sz * 0.55, sz * 0.64, sz * 1.1); g.fillStyle = '#cfe6ff'; g.fillRect(q.p[0] - sz * 0.25 + sw, q.p[1] - sz * 0.47, sz * 0.5, sz * 0.94);
+      g.globalCompositeOperation = 'lighter'; const gr = g.createRadialGradient(q.p[0], q.p[1], 0, q.p[0], q.p[1], sz * 2.2); gr.addColorStop(0, 'rgba(160,200,255,0.35)'); gr.addColorStop(1, 'rgba(160,200,255,0)'); g.fillStyle = gr; g.fillRect(q.p[0] - sz * 2.2, q.p[1] - sz * 2.2, sz * 4.4, sz * 4.4); g.globalCompositeOperation = 'source-over'; }
+    // camera flashes: each frame a few phones fire (2-frame star bursts with a soft bloom)
+    const fr = Math.floor(t * FPS), rate = o.flashes ?? 1;
+    for (let back = 0; back < 2; back++) { const rf = rng(fr - back + 17), n = Math.round((2 + rf() * 3) * rate * arms);
+      for (let j = 0; j < n; j++) { const q = ph[Math.floor(rf() * ph.length)]; if (!q || !q.has || q.p[2] > 1) continue; const sz = clamp(900 / q.d, 14, 120) * (back ? 0.55 : 1);
+        g.globalCompositeOperation = 'lighter'; g.globalAlpha = back ? 0.45 : 1; const gr = g.createRadialGradient(q.p[0], q.p[1], 0, q.p[0], q.p[1], sz); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.2, 'rgba(230,240,255,0.6)'); gr.addColorStop(1, 'rgba(200,220,255,0)'); g.fillStyle = gr; g.fillRect(q.p[0] - sz, q.p[1] - sz, sz * 2, sz * 2);
+        star4(g, q.p[0], q.p[1], sz * 0.9, '#ffffff'); g.globalCompositeOperation = 'source-over'; } }
+    // thrown caps and hats: short ballistic arcs out of the crowd
+    const rt = rng((o.seed || 5) + 99); for (let j = 0; j < (o.thrown ?? 6); j++) { const h = heads[Math.floor(rt() * heads.length)]; if (!h) break; const t1 = 0.15 + rt() * 0.6, s2 = k - t1; if (s2 < 0 || s2 > 1.4) continue;
+      const P3 = h.clone().add(new THREE.Vector3((rt() - 0.5) * 2 * s2, (rt() - 0.5) * 2 * s2, 0.3 + 4.2 * s2 - 4.9 * s2 * s2)); const q = project(P3); if (q[2] > 1) continue; const sz = clamp(180 / cam.position.distanceTo(P3), 3, 30), rot = s2 * (6 + rt() * 6);
+      g.save(); g.translate(q[0], q[1]); g.rotate(rot); g.fillStyle = ['#d83a2a', '#3a7ad8', '#f2c234', '#2a2a30'][j % 4]; g.beginPath(); g.ellipse(0, 0, sz, sz * 0.55, 0, Math.PI, 0); g.fill(); g.fillRect(0, -sz * 0.1, sz * 1.3, sz * 0.2); g.restore(); }
+    g.restore(); return { arms, push };
+  }
 
   // ------------------------------------------------------------ sound cues for the mix (engine3/post): [[time, sfx name], ...]
   function cues(name, o) {
@@ -487,8 +536,9 @@ export function makeFX(E) {
     if (name === 'impact_frame') return [[o.t0, 'impact_big']];
     if (name === 'swoosh') return [[o.t0, 'swoosh']];
     if (name === 'end_card') return [[o.t0, 'end_card_sting']];
+    if (name === 'crowd_payoff') return [[o.t0, 'crowd_roar'], [o.t0 + 0.2, 'camera_shutters']];
     return [];
   }
 
-  return { ready, FONT, COL, project, touchCount, sticker, odometer, odoValue, titleStamp, rewind, timeCard, endCard, blueprint, thermal, impactFrame, swoosh, holdWarp, split, speedBG, bokehBG, windLines, plank, rigid, cues, star4, star5, bolt, vignette };
+  return { ready, FONT, COL, project, crowdPayoff, touchCount, sticker, odometer, odoValue, titleStamp, rewind, timeCard, endCard, blueprint, thermal, impactFrame, swoosh, holdWarp, split, speedBG, bokehBG, windLines, plank, rigid, cues, star4, star5, bolt, vignette };
 }

@@ -41,3 +41,6 @@ In this container Playwright (engine3/node_modules, wants chromium 1255) did not
 
 ## 4. Gloves (lead's note 2026-12-11: white cloth, not leather)
 Done in the kit: Lilia wears white cloth gloves with a yellow cuff (`spec.gloves`/`gloveCuff`), her bare hands are dark with nails. Glove state per side: `ch.gl[side] = { on, slide, by }` (each value can be a function of t): `on` 0/1, `slide` 0..1 pulls the glove toward the fingertips, `by: 'L'|'R'` = the other hand carries the pulled-off glove. A core `setBare(ch, side, bool)` for every character would simply set `ch.gl[side].on = !bool` for kit characters; no core change is needed for the cast.
+
+## 5. Core: per-foot height (for kick_bin and high steps)
+Kirito's feet can only leave the floor by the 0.09 m step arc or by `air` (both feet hang from the hips). A kick, a step over a box, climbing a stair need one foot up. The cast rig has it (`LFz`/`RFz` in metres added to the foot target, and `stepH` = the arc height per step); please add the same to core `rig()`: `fw.z += p[s + 'Fz'] || 0` and `Math.sin(Math.PI * st[2]) * (p.stepH ?? 0.09)`. kverbs.kick_bin will then lift the shin to the bin.
