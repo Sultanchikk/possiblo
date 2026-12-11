@@ -29,7 +29,7 @@ function talkMouth(F, ch, G2) {
 }
 // face params at t from a words track and a talk list
 // neutral mouths (lead, main 4854288): the words 'dash' give 'line', which has a slight smile and reads smug; use 'flat', or 'down' under sad brows
-function neutralMouth(G2) { if (G2.mouth === 'line') G2.mouth = (G2.bout ?? 0) < -0.006 ? 'down' : 'flat'; return G2; }
+function neutralMouth(G2) { if (G2.mouth === 'line' || G2.mouth === 'flat') G2.mouth = (G2.bout ?? 0) < -0.006 ? 'down' : 'flat'; return G2; }
 function faceG(track, tl, t) {
   const G2 = neutralMouth(CHD_CK.faceAt(track, t)); G2.mouth0 = G2.mouth;
   const c = lipAt(tl || [], t); if (c && c !== '_') G2.mouth = 'talk_' + c;
