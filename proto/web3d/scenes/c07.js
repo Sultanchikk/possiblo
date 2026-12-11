@@ -433,12 +433,12 @@ shot(at('s019'), 's019', (t, k) => {
 shot(at('s020'), 's020', (t, k) => {
   const B = ROOM.bed, roll = EASE.io(clamp((k - 3.0) / 0.9, 0, 1));
   const reachC = EASE.io(clamp((k - 4.05) / 0.75, 0, 1));
-  const lie = add(KST, { air: 1, hz: 0.12, pitch: -Math.PI / 2 + 0.02, twist: -roll * 1.2, lean: 0, hp: 0.45 - 0.6 * roll, hyw: 0.3 * (1 - roll), LFa: [0.05, 0.12, -0.82], RFa: [-0.02, -0.12, -0.8], LH: [0.25 - 0.13 * roll, 0.3 - 0.15 * roll, 0.81 + 0.1 * roll], poleL: [-0.2 - 0.8 * roll, 1 - 0.6 * roll, -0.4], RH: [0.25, -0.3, 0.81], aR: 0.92 * reachC, cL: 0.7, cR: 0.7 - 0.3 * reachC, idle: 0.3 });
-  setK([B.clone().add(V3(0.05, 0.25, 0.42)), -Math.PI / 2], [[0, lie]]); common(t, k < 4.95, false); sparks(t, []); roomVis(true);
+  const lie = add(KST, { air: 1, hz: 0.12, pitch: -Math.PI / 2 + 0.02, twist: -roll * 0.7, lean: 0, hp: 0.45 - 0.6 * roll, hyw: 0.3 * (1 - roll), LFa: [0.05, 0.12, -0.82], RFa: [-0.02, -0.12, -0.8], LH: [0.25 - 0.13 * roll, 0.3 - 0.15 * roll, 0.81 + 0.1 * roll], poleL: [-0.2 - 0.8 * roll, 1 - 0.6 * roll, -0.4], RH: [0.25, -0.3, 0.81], aR: 0.92 * reachC, cL: 0.7, cR: 0.7 - 0.3 * reachC, idle: 0.3 });
+  setK([B.clone().add(V3(0.05, 0.08, 0.42)), -Math.PI / 2], [[0, lie]]); common(t, k < 4.95, false); sparks(t, []); roomVis(true);
   variant('night_rain'); FORGE_LIVE.front.visible = false;
   bedroomLive(k);
   if (k < 4.95) {
-    look(B.clone().add(V3(1.25, -0.35, 1.95)), B.clone().add(V3(0.0, 0.5, 0.5)), 30);
+    look(B.clone().add(V3(1.35, -0.6, 2.15)), B.clone().add(V3(-0.4, 0.35, 0.8)), 24);   // wide enough for the window on the left wall (the mountain dot)
     chdOut(); bedroomGrade(21);
   } else {   // insert: the clock; gloved fingers fumble the tiny knob (two tries), set the hand to 6
     const kk2 = k - 4.95, C = ROOM.clock;
