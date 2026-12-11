@@ -1,3 +1,27 @@
+// ============================================================================================================================
+// lib/fx.js: the channel devices (docs/SIGNATURES.md) + the film's touch count. USAGE FOR CHUNK SESSIONS:
+//   At the top of scenes/cNN.js (an ES module import, not //#include):
+//     const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;
+//   In renderFrame(t), AFTER gl.render(...) and g.drawImage(gl.domElement, 0, 0), BEFORE your grade:
+//     touch_count    const tc = FX.touchCount(t, { t0, at: V3|[x,y], r: 150, color: 'purple'|'yellow'|'orange'|'grey', pace: 'slow'|'mid'|'snap', mode: 'fill'|'stall'|'empty'|'spin', tint });
+//                    tc.flood (0..1) drives the material spread (call it once before the render too if the flood must match this frame)
+//                    shot-table variants: touch_count:yellow -> color 'yellow'; :bram_orange -> 'orange'; :vey_grey -> 'grey' + mode 'spin'; :stall; :empty;
+//                    :1/:2/:3 (one tick per insert) -> pass t0 earlier so the earlier thirds are already lit. Pace: chunks 2-5 'slow', 6-9 'mid', 10-13 'snap'.
+//     sticker_fact   FX.sticker(t, { t0, t1: t0 + 1.8, big: '1,200 °C', cap: '<= 6 words', src: 'USGS', at: [x, y], ang, w })   + freeze story time 0.6 s at t0
+//     odometer       FX.odometer(t, { t0, value: 1200, suffix: '°C', at: V3|[x,y], anchor: V3 (leader line to the measured thing), size: 100, dur: 1.1, hold: 2 })
+//     title_stamp    const ts = FX.titleStamp(t, { t0, text: 'WHAT IF…', sub: 'the title question' });  ts.shake -> add to the camera
+//     rewind         render the frame at reversed story time, then FX.rewind(t, { t0, dur: 1.0 });   time card: FX.timeCard(t, { t0, text: 'ELEVEN YEARS EARLIER' })
+//     end_card       FX.endCard(t, { t0, next: '<next film title>', other: '<another film>' })   (draws the whole frame)
+//     blueprint      const bp = FX.blueprint(t, { t0, title, sub }); bp.line(pts, u) / rect / circle / arrow / dim / label / hatch   (u = draw-on 0..1)
+//     thermal        FX.thermal(mesh => heat 0..1 | null, { spot: V3, max: 1200, seed })   (re-renders the scene in heat colours; draw instead of the normal frame)
+//     impact_frame   const im = FX.impactFrame(t, { t0, at: V3 (the contact point) });  im.shake -> camera; call once before the render for the shake, once after to draw
+//     swoosh         FX.swoosh(t, { t0, t1, path: s => V3 (e.g. rig('K', lerp(t0, t1, s)).wrR) })
+//     hold_after_impact   story = t => FX.holdWarp(t, tHit, { hold: 1.0, slow: 0.02 })
+//     speed_insert / reaction_insert   FX.split([character meshes], () => FX.speedBG(t) | FX.bokehBG(t)); FX.windLines(t, [x, y, w, h])
+//     plank_flight   const pl = FX.plank(t, { t0, from: V3, vel: V3 }); after poseChar: FX.rigid(meshes, pivot, pl.pos, quaternion)
+//   Sound cues for the mix: FX.cues('touch_count'|'sticker_fact'|'odometer'|..., opts) -> [[time, sfx], ...]
+//   Every device is a pure function of t (render any frame in any order). Examples of every call: scenes/fx_devices.js.
+// ============================================================================================================================
 // Channel devices for web3d scenes (docs/SIGNATURES.md): 2D overlays drawn on the output canvas after the 3D render,
 // plus a few helpers that need the renderer (split render for speed/reaction inserts, thermal pass, plank flight).
 // A scene loads it with top-level await (no core change needed):
