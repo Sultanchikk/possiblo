@@ -97,7 +97,7 @@ const RUST = Array.from({ length: 22 }, (_, i) => { const m = new THREE.Mesh(new
 function rustAt(c, n0, k, rad, seed) { const r = rng(seed), up = Math.abs(n0.z) > 0.9 ? V3(1, 0, 0) : V3(0, 0, 1), a1 = n0.clone().cross(up).normalize(), a2 = n0.clone().cross(a1).normalize();
   RUST.forEach((m, i) => { const ang = r() * 6.283, d = rad * Math.sqrt(r()), sz = (0.006 + 0.012 * r()) * clamp(k * 1.6 - i / RUST.length, 0, 1); m.visible = sz > 0.001;
     if (!m.visible) return; m.position.copy(c).addScaledVector(a1, Math.cos(ang) * d).addScaledVector(a2, Math.sin(ang) * d).addScaledVector(n0, 0.003 + 0.0005 * i); m.quaternion.setFromUnitVectors(V3(0, 0, 1), n0); m.scale.set(sz * (1 + 0.6 * r()), sz, 1); }); }
-FRAME.pre = (t, sh) => { for (const m of RUST) m.visible = false; MUD.visible = false; GT = t; kMaterial(t); marksAfter = true; ROD.visible = false; LAVAPOOL.visible = false; PORCH.visible = curSet === 'town'; CRACKR.visible = false; setVis(BRAM, false); BIN.visible = false; if (BIN_SET) for (const o of BIN_SET) o.visible = true;
+FRAME.pre = (t, sh) => { if (typeof FPRINT !== 'undefined') FPRINT.visible = false; for (const m of RUST) m.visible = false; MUD.visible = false; GT = t; kMaterial(t); marksAfter = true; ROD.visible = false; LAVAPOOL.visible = false; PORCH.visible = curSet === 'town'; CRACKR.visible = false; setVis(BRAM, false); BIN.visible = false; if (BIN_SET) for (const o of BIN_SET) o.visible = true;
   for (const c of BCROWD) { setVis(c, false); if (c.phone) c.phone.visible = false; } HAMMER_IN_HAND = t > 36.1 && t < 40.15; setSleevesUp(KC, t >= 55.0); /* sleeves rolled up from the crack on: the forearm crack sits on bare skin */ };
 let BCROWD_ON = false, RES = {};
 FRAME.crowd = t => { for (const c of BCROWD) { setVis(c, BCROWD_ON); if (BCROWD_ON) { CK.pose(c, t); if (c.phone) { c.phone.visible = true; const f = c.hands.R.frame; c.phone.position.copy(f.Wr).addScaledVector(f.d, 0.08); c.phone.quaternion.setFromRotationMatrix(CK.rigC(c, t).Mc); } } } };
@@ -288,7 +288,14 @@ SHOT.s011 = (t, tl) => { kUse('s011'); useGiant('town'); const J = kJ(t), u = EA
   return { cam: [J.hip.clone().add(V3(0.45, -1.3 - 0.6 * k2, -0.45 + 0.5 * u)), J.hip.clone().add(V3(-0.3, 4, 5.0)).lerp(ROOF, 0.85 * k2), 18], noClear: true, shake: t > 26.75 ? 0.08 : 0,
     post: [t2 => chips(t2, ROOF, 26.76)] }; };
 // ---- s012-s014: the pit; he can't keep up; wood, glass, people
-SHOT.s012 = (t, tl) => { kUse('s012'); useGiant('away'); fixAway(t); const c = KT.clone(); FOOTPRINT.visible = true; FOOTPRINT.position.set(c.x, c.y, GZ(c.x, c.y) + 0.01); FOOTPRINT.rotation.x = Math.atan(TOWN_SLOPE); FOOTPRINT.scale.set(2.4, 3.4, 1); FOOTPRINT.material.opacity = 0.55;
+// s012: a real footprint pit: sole + heel + 5 toe pits, a dark cracked rim, the glow fading from the walls to the floor
+const FPRINT = (() => { const g2 = new THREE.Group(), sole = new THREE.Shape(); for (let j = 0; j <= 40; j++) { const a = j / 40 * 6.283, rx = 1.0 + 0.12 * Math.cos(a), ry = 1.55; const x = rx * Math.cos(a) * (Math.sin(a) > 0 ? 1.0 : 0.82), y = ry * Math.sin(a); j ? sole.lineTo(x, y) : sole.moveTo(x, y); }
+  const glow = new THREE.MeshBasicMaterial({ color: hex('#ff6a1e'), transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false }), core = new THREE.MeshBasicMaterial({ color: hex('#ffc070'), transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending, depthWrite: false }), rim = new THREE.MeshBasicMaterial({ color: hex('#1a0d08') });
+  const add = (geo, m, x, y, sx, sy, z) => { const me = new THREE.Mesh(geo, m); me.position.set(x, y, z); me.scale.set(sx, sy, 1); g2.add(me); };
+  add(new THREE.ShapeGeometry(sole), rim, 0, 0, 1.12, 1.08, 0.0); add(new THREE.ShapeGeometry(sole), glow, 0, 0, 1, 1, 0.005); add(new THREE.ShapeGeometry(sole), core, 0, -0.1, 0.55, 0.6, 0.01);
+  const C = new THREE.CircleGeometry(1, 24); [[-0.62, 1.75, 0.3], [-0.22, 1.92, 0.27], [0.18, 1.9, 0.25], [0.52, 1.75, 0.22], [0.8, 1.5, 0.19]].forEach(([x, y, r]) => { add(C, rim, x, y, r * 1.25, r * 1.35, 0.0); add(C, glow, x, y, r, r * 1.1, 0.005); });
+  g2.visible = false; scene.add(g2); return g2; })();
+SHOT.s012 = (t, tl) => { kUse('s012'); useGiant('away'); fixAway(t); const c = KT.clone(); FPRINT.visible = true; FPRINT.position.set(c.x, c.y, GZ(c.x, c.y) + 0.02); FPRINT.rotation.set(Math.atan(TOWN_SLOPE), 0, Math.PI); FPRINT.scale.setScalar(1.7);
   steamUp(c.clone().setZ(GZ(c.x, c.y)), 26.96, 28.3, { n: 14, size: 0.6, spread: 1.6, rise: 1.2, op: 0.3 });
   return { cam: [c.clone().add(V3(0.4, -1.2, 9 + 2 * tl)), c.clone(), 30] }; };
 SHOT.s013 = (t, tl) => { kUse('s013'); useGiant('away'); fixAway(t); const J = kJ(t), f = facing(J);
