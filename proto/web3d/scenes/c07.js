@@ -186,7 +186,7 @@ function kMaterial(t) {
   kArmOnly(true);
   const fist = J.wrL.clone().addScaledVector(J.wrL.clone().sub(J.elL).normalize(), 0.08);
   const revertAt = T.revert + 0.95;   // the third tick of Bram's ring
-  if (t < revertAt) { setMat('iron', null); SPREAD.uOrigin.value.copy(fist); const u = clamp((t - (T.fist + 0.42)) / 0.4, 0, 1); SPREAD.uRadius.value = t < T.fist + 0.42 ? 0 : 0.95 * EASE.out(u); SPREAD.uSeam.value = u < 1 ? 1 : 0; return; }
+  if (t < revertAt) { setMat('iron', null); SPREAD.uOrigin.value.copy(fist); const u = clamp((t - (T.fist + 0.08)) / 0.35, 0, 1); SPREAD.uRadius.value = t < T.fist + 0.08 ? 0 : 0.95 * EASE.out(u);   /* iron from the moment of impact, so the whole touch insert shows grey metal */ SPREAD.uSeam.value = u < 1 ? 1 : 0; return; }
   setMat('skin', 'iron'); const grip = J.wrL.clone().addScaledVector(J.wrL.clone().sub(J.elL).normalize(), -0.05); SPREAD.uOrigin.value.copy(grip);
   const u = clamp((t - revertAt) / 0.8, 0, 1); SPREAD.uRadius.value = 0.85 * EASE.io(u); SPREAD.uSeam.value = u < 1 ? 1 : 0;
 }

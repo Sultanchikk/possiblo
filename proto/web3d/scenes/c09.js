@@ -130,7 +130,7 @@ const LI_FACE = [[[0, 'normal, sad, dash'], [at('s011', 0.1), 'normal, sad, smil
 
 const NAILSPOT = new THREE.SpotLight(hex('#9ab4ff'), 60, 6, 0.35, 0.6, 1.2); NAILSPOT.position.set(1.6, 3.6, 3.0); NAILSPOT.target.position.set(NAIL.x + 0.3, FORGE_Y1, 1.7); scene.add(NAILSPOT, NAILSPOT.target); SETS.forge.push(NAILSPOT);
 // ================================================================ per-frame helpers
-function kPose(t, home = [K_ANV, K_ANV_YAW], keys = kKeys) { chdVisK(KC, true); setK(home, keys); const bL = t >= T.glOff + 0.2; if (KC.o.bareL !== bL) setBare(KC, 'L', bL); if (KC.o.bareR) setBare(KC, 'R', false);
+function kPose(t, home = [K_ANV, K_ANV_YAW], keys = kKeys) { chdVisK(KC, true); setK(home, keys); const bL = t >= T.glOff; if (KC.o.bareL !== bL) setBare(KC, 'L', bL); if (KC.o.bareR) setBare(KC, 'R', false);
   kArmOnly(true); SPREAD.uRadius.value = 0; poseChar(KC, t); kMarks(t); holdSnap(t); }
 function holdSnap(t) { const J = rig('K', story(t)); const d = J.wrR.clone().sub(J.elR).normalize(); const y = ap(J.Mc, 0.15, 0.1, 1).normalize(); const z = d.clone().addScaledVector(y, -d.dot(y)).normalize(), x = y.clone().cross(z);
   SNAP.visible = true; SNAP.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); SNAP.position.copy(J.wrR).addScaledVector(d, 0.075); }
@@ -317,7 +317,7 @@ shot('s014', 0, (t, k) => {
   if (t < T.glOff) gloveHide(GLV.L);
   else if (t < T.hang) { const d = J.wrR.clone().sub(J.elR).normalize(); poseGlove(GLV.L, J.wrR.clone().addScaledVector(d, 0.1), V3(0, 0, -1), V3(0, -1, 0), 0.25); }
   else { const q = t - T.quake, amp = 0.25 * Math.exp(-(t - T.hang) * 1.5) + (q > 0 ? 0.35 * Math.min(1, q * 2) : 0), sw = amp * Math.sin((t - T.hang) * 7); const d = V3(Math.sin(sw) * 0.4, 0, -1).normalize();
-    poseGlove(GLV.L, nailP.clone().addScaledVector(d, 0.065), d, V3(0, -1, 0.1).normalize(), 0.2); }
+    poseGlove(GLV.L, nailP.clone().addScaledVector(d, 0.065), d, V3(0, -1, 0.1).normalize(), 0.75); }   /* hangs limp by the cuff, fingers folded: an empty glove, not a hand */
   jars(t);
   const sh = k > 1.25 ? 0.012 * Math.sin(k * 55) * Math.min(1, (k - 1.25) * 3) : 0;
   look(nailP.clone().add(V3(-0.6 + sh, -1.15, -0.12 + sh)), nailP.clone().add(V3(0.18, 0, -0.28)), 30);
