@@ -210,3 +210,5 @@ Every session adds what it learned here, so the next session starts smarter. New
 - (c07 s011–s013) A grip reads only if the gripping hand is ON TOP of the held limb, in light, with its own arm visibly leading to it: a hand under the limb disappears, a hand on top whose arm is hidden reads as a loose claw. → Fit the grip target above the limb surface, add a small warm key on the knuckles, and choose a camera height that shows the gripping arm rising to the hand.
 - Fresh critics always find new things; a chunk converges when blockers stop REPEATING across rounds (lead rule) — fix repeats and clear contact/story failures first, log one-offs as MINOR.
 - mix_chunk.py in a fresh cloud box needs `pip install pyloudnorm soundfile`.
+- ch-e: drive count ticks from the spoken words (timing.json) and frame the ring's anchor in the shot where the word falls; moving a tick to dodge a cut desyncs it from the voice.
+- ch-e: segPlace sets position/rotation only; scaling a limb after the pose multiplies every frame → keep the base scale in userData and re-apply from it.
