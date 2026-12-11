@@ -78,7 +78,7 @@ const FOLK = [];
   } }
 // Kirito's marks at 17 (BIBLE): brass freckle L wrist (in the gap between glove cuff and sleeve), glass nail L index (through the worn glove tip), steel patch L shoulder,
 // diamond chip L eyebrow; gloves on both hands
-kmarks(KC, CK, { freckle: 1, glassNail: 1, rubber: 1, bark: 1, steelPatch: 1, diamond: 1, tungsten: 1, wornGlove: 1 });   // shared marks (lib/kmarks.js): age 17 after c05
+kmarks(KC, CK, { freckle: 1, glassNail: 1, rubber: 1, bark: 1, steelPatch: 0, diamond: 1, tungsten: 0, wornGlove: 1 });   // shared marks (lib/kmarks.js): age 17 after c05; the steel patch and tungsten stripe are under the hoodie (skin only), so they are off here
 const K_ALL = () => Object.values(KC.o).filter(m => m && m.isObject3D).concat(KC.marks.all);
 const C_ALL = ch => ch.all.concat(ch.o.face ? [ch.o.face] : [], ch.skirts.map(s => s.mesh), Object.values(ch.held).filter(Boolean));
 function showC(ch, on) { for (const m of C_ALL(ch)) m.visible = on; }
@@ -117,12 +117,12 @@ const VLINE = [[23.73, 0.025, [0.0, 0.17, 0.28, 0.42, 0.44, 0.53, 0.58, 1.0, 1.0
   [40.30, 0.025, [0.0, 0.0, 0.46, 0.74, 0.8, 1.0, 1.0, 0.84, 0.8, 0.97, 0.89, 0.96, 0.28, 0.18, 0.03, 0.75, 0.58, 0.82, 0.86, 0.62, 0.58, 0.6, 0.62, 0.49, 0.28, 0.27, 0.31, 0.19, 0.1, 0.02, 0.0, 0.0, 0.0, 0.0]]];
 const KLINE = [41.80, 0.025, [0.0, 0.01, 0.9, 1.0, 1.0, 0.96, 0.85, 0.89, 0.93, 0.72, 0.19, 0.66, 0.68, 0.41, 0.28, 0.33, 0.35, 0.9, 0.8, 0.48, 0.44, 0.34, 0.07, 0.27, 0.55, 0.48, 0.18, 0.14, 0.18, 0.16, 0.05, 0.01, 0.01, 0.0, 0.0, 0.0, 0.0]];
 function envAt(L, t) { const i = Math.round((t - L[0] + L[1]) * 30); return i < 0 || i >= L[2].length ? -1 : L[2][i]; }
-const lipW = (L, t) => { const v = envAt(L, t); return v < 0 ? null : v > 0.62 ? 'shout' : v > 0.22 ? 'o' : 'dash'; };
+const lipW = (L, t) => { const v = envAt(L, t); return v < 0 ? null : v > 0.62 ? 'shout' : v > 0.22 ? 'o' : null; };   // between syllables the base mouth stays (the rage zigzag), not a neutral dash
 function faceNow(track, t) { const [keys] = track; let i = 0; while (i + 1 < keys.length && keys[i + 1][0] <= t) i++; return keys[i][1]; }
 function withLips(ch, lines, t) { const f = ch._face0 || (ch._face0 = ch.face); let w = null; for (const L of lines) { w = lipW(L, t) || w; } const fw = faceNow(f, t); ch.face = [[[0, w ? fw.replace(/,[^,]*$/, ', ' + w) : fw]], f[1], f[2]]; }
 
 // ================================================================ Kirito and Lilia
-Object.assign(EMO, { grim: { lid: 0.28, tilt: 0.3, lidB: 0.06, open: 1, pup: 0.95, lx: 0, ly: 0, by: 0.094, bin: -0.026, bout: 0.012, arch: -0.002, mouth: 'line' } });
+Object.assign(EMO, { grim: { lid: 0.1, tilt: 0.12, lidB: 0.04, open: 1, pup: 0.95, lx: 0, ly: 0, by: 0.094, bin: -0.026, bout: 0.012, arch: -0.002, mouth: 'line' } });
 EMO.grimO = Object.assign({}, EMO.grim, { mouth: 'o' });
 const KB = P({ cL: 0.5, cR: 0.5, hz: 0.85, lean: 0.04, hp: 0.06, LF: [0.05, 0.13], RF: [-0.04, -0.13], LH: [0.04, 0.27, 0.8], RH: [0.04, -0.27, 0.8], poleL: [-0.3, 0.6, -1], poleR: [-0.3, -0.6, -1], idle: 1 });
 const KYAW_IN = Math.atan2(KSTOP.y - KX0.y, KSTOP.x - KX0.x), KWL = KX0.distanceTo(KSTOP);
