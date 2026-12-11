@@ -95,6 +95,8 @@ FRAME.live = t => { if (curSet === 'river') for (const m of RIVER_LIVE.hill) m.v
 FRAME.post3d = (t, res) => { const J = rig('K', story(t));
   if (res.rod) { ROD.visible = true; const o = KC.o.glL, Y = V3(0, 1, 0).applyQuaternion(o.quaternion); ROD.position.copy(o.position).addScaledVector(Y, -0.21); ROD.quaternion.setFromUnitVectors(ZUP, Y); }
   crackR(J, res.crackR || 0, res.cam && res.cam[0]);
+  if (KC.marks && KC.marks.sleevesUp) { const MK = KC.marks, P = MK.parts; KC.o.faL.material = MK.faMat.L; if (MK.roll) MK.roll.L.visible = false; KC.o.cuffL.visible = KC.o.faL.visible;   /* only the right sleeve is pushed up (c12 continues so) */
+    for (const k of ['bark', 'barkRip', 'barkFray']) if (P[k]) P[k].visible = false; if (MK.mossP) for (const m of MK.mossP) m.visible = false; }
   if (res.bram) { setVis(BRAM, true); CK.pose(BRAM, t); } };
 
 // ================================================================ giant
