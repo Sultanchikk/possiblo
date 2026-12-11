@@ -691,13 +691,16 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     const BONES = { chest: ['hip', 'neck', 6, 0.2, 1.0], pelvis: ['hip', 'hip', 3, 0.17, 1.0], uaL: ['shL', 'elL', 3, 0.11, 1], uaR: ['shR', 'elR', 3, 0.11, 1], faL: ['elL', 'wrL', 3, 0.1, 1], faR: ['elR', 'wrR', 3, 0.1, 1],
       tgL: ['hjL', 'knL', 3, 0.12, 1], tgR: ['hjR', 'knR', 3, 0.12, 1], shnL: ['knL', 'anL', 3, 0.1, 1], shnR: ['knR', 'anR', 3, 0.1, 1] };
     for (const [bn, [a, b, n, rad]] of Object.entries(BONES)) for (let i = 0; i < n; i++) {
-      const k = rad * (0.8 + r() * 0.45), m = M(lumpGeo(k * (0.9 + r() * 0.3), k * (0.85 + r() * 0.3), k * (0.75 + r() * 0.5), 500 + ch.lumps.length, 0.3, 16, 11), CR, 0.003);
-      ch.all.push(m); ch.lumps.push({ m, bn, a, b, u: n === 1 ? 0.5 : (i + 0.5) / n, off: [(r() - 0.5) * rad * 0.7, (r() - 0.5) * rad * 0.9, (r() - 0.5) * rad * 0.5], rot: [r() * 6, r() * 6, r() * 6] }); }
+      const limb = a !== b && bn !== 'chest', k = rad * (limb ? 0.85 + r() * 0.25 : 0.8 + r() * 0.45);
+      const m = M(lumpGeo(k * (0.9 + r() * 0.2), k * (0.85 + r() * 0.2), k * (limb ? 1.35 + r() * 0.3 : 0.75 + r() * 0.5), 500 + ch.lumps.length, limb ? 0.22 : 0.3, 16, 11), CR, 0.003);
+      ch.all.push(m); ch.lumps.push({ m, bn, a, b, limb, u: n === 1 ? 0.5 : (i + 0.5) / n, off: limb ? [(r() - 0.5) * rad * 0.3, (r() - 0.5) * rad * 0.3, 0] : [(r() - 0.5) * rad * 0.7, (r() - 0.5) * rad * 0.9, (r() - 0.5) * rad * 0.5], rot: [r() * 6, r() * 6, r() * 6], spin: r() * 6 }); }
     // shoulders, fists, feet, head, brow, crown
     const big = (bn, a, b, u, k, off, sq = [1, 1, 1]) => { const m = M(lumpGeo(k * sq[0], k * sq[1], k * sq[2], 900 + ch.lumps.length, 0.28, 18, 12), CR, 0.003); ch.all.push(m); ch.lumps.push({ m, bn, a, b, u, off, rot: [r() * 6, r() * 6, r() * 6] }); return m; };
     for (const s2 of ['L', 'R']) { big('pad' + s2, 'sh' + s2, 'el' + s2, 0.0, 0.16, [0, 0, 0.03], [1.1, 1, 0.9]); big('fist' + s2, 'wr' + s2, 'wr' + s2, 0, 0.12, [0.06, 0, 0], [1.2, 1, 1]);
       for (let f = 0; f < 3; f++) big('fing' + s2 + f, 'wr' + s2, 'wr' + s2, 0, 0.05, [0.14, (f - 1) * 0.06, -0.04], [1.3, 0.8, 0.8]);
-      big('foot' + s2, 'an' + s2, 'an' + s2, 0, 0.11, [0.08, 0, -0.04], [1.5, 1, 0.6]); }
+      { const m = M(lumpGeo(0.19, 0.11, 0.07, 950 + ch.lumps.length, 0.18, 18, 12).translate(0, 0, 0), CR, 0.003); { const pa = m.geometry.attributes.position; for (let q = 0; q < pa.count; q++) if (pa.getZ(q) < -0.02) pa.setZ(q, -0.02 - (pa.getZ(q) + 0.02) * 0.15); m.geometry.computeVertexNormals(); }
+        ch.all.push(m); ch.lumps.push({ m, bn: 'foot' + s2, a: 'an' + s2, b: 'an' + s2, u: 0, off: [0.07, 0, -0.035], sole: true });
+        for (let f = 0; f < 3; f++) big('toe' + s2 + f, 'an' + s2, 'an' + s2, 0, 0.045, [0.22, (f - 1) * 0.06, -0.06], [1.2, 0.9, 0.7]); } }
     ch.head = big('head', 'hc', 'hc', 0, D.headR * 1.05, [0, 0, 0], [1, 1.05, 1]);
     big('brow', 'hc', 'hc', 0, 0.12, [0.12, 0, 0.09], [0.55, 1.6, 0.4]); big('jaw', 'hc', 'hc', 0, 0.15, [0.03, 0, -0.12], [0.8, 1.45, 0.55]);
     // magma joints glowing between the rocks
@@ -712,10 +715,13 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     const P2 = n => n === 'hip' ? J.hip : n === 'neck' ? J.neck : n === 'hc' ? J.hc : J[n];
     for (const L of ch.lumps) { const a = P2(L.a), b = P2(L.b), M2 = L.bn === 'head' || L.bn.startsWith('brow') || L.bn.startsWith('jaw') || L.bn.startsWith('crown') ? J.Mh : L.bn === 'chest' ? J.Mc : L.bn === 'pelvis' ? J.Mp : J.Mc;
       const p = a.clone().lerp(b, L.u); let off = ap(M2, L.off[0] * s, L.off[1] * s, L.off[2] * s);
-      if (L.bn.startsWith('fist') || L.bn.startsWith('fing') || L.bn.startsWith('foot')) { const sd = L.bn.includes('L') ? 'L' : 'R'; const d = L.bn.startsWith('foot') ? J.fdir.clone() : J['wr' + sd].clone().sub(J['el' + sd]).normalize(); const side = ap(J.Mc, 0, 1, 0); const up = d.clone().cross(side).normalize().negate();
+      if (L.bn.startsWith('fist') || L.bn.startsWith('fing') || L.bn.startsWith('foot') || L.bn.startsWith('toe')) { const sd = L.bn.includes('L') ? 'L' : 'R'; const d = (L.bn.startsWith('foot') || L.bn.startsWith('toe')) ? J.fdir.clone() : J['wr' + sd].clone().sub(J['el' + sd]).normalize(); const side = ap(J.Mc, 0, 1, 0); const up = d.clone().cross(side).normalize().negate();
         off = d.clone().multiplyScalar(L.off[0] * s).addScaledVector(side, L.off[1] * s).addScaledVector(up, L.off[2] * s); }
       if (L.bn === 'chest') off.add(ap(J.Mc, 0, 0, 0)); if (L.bn === 'pelvis') off.add(ap(J.Mp, 0, 0, 0.02 * s));
-      L.m.position.copy(p).add(off); L.m.rotation.set(...L.rot); L.m.scale.setScalar(s); }
+      L.m.position.copy(p).add(off); L.m.scale.setScalar(s);
+      if (L.limb) { const bd = b.clone().sub(a).normalize(); L.m.quaternion.setFromUnitVectors(ZUP, bd); L.m.rotateZ(L.spin); }
+      else if (L.sole) { const fd = J.fdir.clone(), sdv = V3(0, 0, 1).cross(fd).normalize(); L.m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(fd, sdv, fd.clone().cross(sdv).normalize())); }
+      else L.m.rotation.set(...L.rot); }
     for (const [j, m] of ch.joints) { m.position.copy(P2(j)); m.scale.setScalar(s * 0.075 * (1 - c * 0.7) * (j === 'neck' ? 1.3 : 1)); m.visible = c < 0.97; }
     // cooling: magma fades, the crust turns to glassy black basalt with a cool rim and a glint
     const U = ch.mats.CR.userData.U; U.uEAmt.value = 1.35 * (1 - c) ** 1.4 * (0.9 + 0.1 * Math.sin(t * 7)); U.uBase.value.copy(hex('#3a2a26').lerp(hex('#16181e'), c)); U.uShade.value.copy(hex('#0c0606').lerp(hex('#040406'), c)); U.uRim.value.copy(hex('#ff9a50').lerp(hex('#7a90c8'), c)); U.uRimAmt.value = 0.85 - c * 0.25; U.uSpec.value = c * 0.1;
