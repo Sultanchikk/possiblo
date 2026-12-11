@@ -22,7 +22,7 @@ KMAT.iron = { b: '#7a808a', m: '#4a4e58', s: '#1c1e24', sp: '#e8ecf4', k: 0.08, 
 let BR;
 const HAM = CK.hammerProp(), TONGS = CK.tongsProp();
 function setupBram() {
-  BR = CK.person('bram', { home: B_HOME, keys: [[0, P0()]] }); castFaceSetup(BR);
+  BR = CK.person('bram', { home: B_HOME, keys: [[0, P0()]] }); castFaceSetup(BR); BR.talkK = 0.62;
   BR.held.R = HAM; BR.grip = { R: true, L: true }; HAM.userData.gz = 0.035; TONGS.userData.gz = 0.035; BR.held.L = TONGS;
 }
 // ---------------------------------------------------------------- props: the gloves (Kirito's white cloth), trophies on the bench, checkers, bedroom

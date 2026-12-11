@@ -20,7 +20,7 @@ function talkMouth(F, ch, G2) {
   const my = -0.1, base = G2.mouth0 || 'line';
   if (ch === '_') return false;
   const S = { e: [0.032, 0.016], a: [0.04, 0.036], o: [0.026, 0.032], u: [0.017, 0.02] }[ch] || [0.03, 0.02];
-  let [rx, ry] = S; if (base === 'zigzag' || base === 'shout') { rx *= 1.15; ry *= 1.1; } if (base === 'sad') ry *= 0.9;
+  let [rx, ry] = S; rx *= G2.talkK || 1; ry *= G2.talkK || 1; if (base === 'zigzag' || base === 'shout') { rx *= 1.15; ry *= 1.1; } if (base === 'sad') ry *= 0.9;
   const sh = ell(0, my - ry * 0.4, rx, ry, 22).map(([u, v]) => [u, v + (base === 'sad' ? 0.25 : base === 'smile' ? -0.25 : 0) * (u * u) / rx * 0.4]);
   F.fan(sh.map(([u, v]) => [u * 1.18, my - ry * 0.4 + (v - my + ry * 0.4) * 1.22]), 0, 0.0025); F.fan(sh, 2, 0.004);
   if (ch === 'a' || ch === 'e') F.fan(ell(0, my - ry * 0.4 - ry * 0.55, rx * 0.55, ry * 0.32, 14), 3, 0.0048);
@@ -54,7 +54,7 @@ function castFaceSetup(ch) {
 }
 function castFace(ch, track, tl, t) {
   const G2 = CHD_CK.faceAt(track, t), m0 = G2.mouth, c = lipAt(tl || [], t);
-  if (c && c !== '_') { G2.mouth0 = m0; G2.talkC = c; G2.mouth = 'none_talk'; }
+  if (c && c !== '_') { G2.mouth0 = m0; G2.talkC = c; G2.mouth = 'none_talk'; G2.talkK = ch.talkK || 1; }
   ch.face = [[[0, G2]], [], []];
 }
 
