@@ -39,6 +39,17 @@ const LAKE_SET = await (async () => {
     // water: mirror + a translucent glitter layer that scrolls
     { const refl = new Reflector(new THREE.PlaneGeometry(300, 300), { textureWidth: W / 2, textureHeight: H / 2, color: 0x6a90a0, clipBias: 0.003 }); refl.position.set(0, 60, -0.01); scene.add(refl); }
     const wt = rep(TX.water, 60, 60); const wm = new THREE.MeshBasicMaterial({ color: hex('#2a6a7a'), map: wt, transparent: true, opacity: 0.45 }); const wp = plane(300, 300, wm, V3(0, 60, 0.0), V3(0, 0, 1), V3(0, 1, 0)); window.WATERT = wt; void wp;
+    // far shore in 3D: a pebble beach, rocks, a reed fringe and rows of pines between the water and the painted hills
+    { const sand = M(new THREE.BoxGeometry(160, 6, 0.6), MT.sand, 0.004); sand.position.set(0, 47, 0.1);
+      const rockM = toon('#8a8478', '#3a362e', { rim: '#ffffff', rimAmt: 0.4 }), pineM = toon('#2e5a36', '#0e2414', { rim: '#d8f0c0', rimAmt: 0.4 }), pine2 = toon('#3a6a3e', '#12301a', { rim: '#d8f0c0', rimAmt: 0.4 }), trunk = toon('#5a4030', '#241810');
+      for (let i = 0; i < 40; i++) { const rk = M(geo(...ellipGeo(0.4 + R0() * 0.8, 0.35 + R0() * 0.6, 0.25 + R0() * 0.4, 12, 8)), rockM, 0.004); rk.position.set(-70 + R0() * 140, 44.5 + R0() * 2, 0.1); }
+      for (let i = 0; i < 120; i++) { const x = -75 + R0() * 150, y = 50 + R0() * 12, h = 5 + R0() * 6; const tr = M(new THREE.ConeGeometry(h * 0.28, h, 8), R0() > 0.5 ? pineM : pine2, 0.008); tr.rotation.x = Math.PI / 2; tr.position.set(x, y, h / 2 + 0.8);
+        if (y < 54) { const tk = M(geo(...capsuleGeo(1.2, 0.12, 0.1, 6, 2)), trunk, 0.003); tk.position.set(x, y, 0); } }
+      for (let i = 0; i < 160; i++) { const rd = M(geo(...capsuleGeo(0.8 + R0() * 0.8, 0.02, 0.006, 5, 2)), MT.reed, 0.002); rd.position.set(-70 + R0() * 140, 43.6 + R0() * 1.2, -0.1); rd.rotation.set((R0() - 0.5) * 0.4, (R0() - 0.5) * 0.4, 0); } }
+    // shallows by the bank and around the jetty: sandy-green water over the lake bed
+    { const sh = texCanvas(512, 512, (c, w, h) => { const gr = c.createLinearGradient(0, h, 0, 0); gr.addColorStop(0, 'rgba(150,170,110,0.85)'); gr.addColorStop(0.35, 'rgba(90,140,120,0.5)'); gr.addColorStop(1, 'rgba(40,90,110,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h);
+        const r = rng(12); for (let i = 0; i < 300; i++) { c.fillStyle = `rgba(60,80,40,${r() * 0.25})`; c.beginPath(); c.ellipse(r() * w, h * (0.5 + r() * 0.5), 4 + r() * 14, 2 + r() * 6, r() * 3, 0, 7); c.fill(); } });
+      const shm = new THREE.MeshBasicMaterial({ map: sh, transparent: true, depthWrite: false }); plane(40, 9, shm, V3(-4, -1.6, 0.004), V3(0, 0, 1), V3(0, 1, 0)); }
     // bank
     const bank = M(new THREE.BoxGeometry(40, 10, 1.2), MT.grass, 0.006); bank.position.set(0, -11, 0.1); box(40, 1.6, 0.5, MT.sand, [0, -5.6, 0.05], 0.004);
     // jetty: posts, stringers, planks with gaps (each plank slightly different), bollards, rope, rowboat
@@ -56,7 +67,8 @@ const LAKE_SET = await (async () => {
     // reeds and lily pads along the bank (left)
     window.REEDS = []; for (let i = 0; i < 160; i++) { const x = -2.5 - R0() * 8, y = -5.2 + R0() * 2.5, h = 0.8 + R0() * 0.9; const rd = M(geo(...capsuleGeo(h, 0.012, 0.004, 6, 2)), MT.reed, 0.0015); rd.position.set(x, y, -0.05); rd.rotation.set((R0() - 0.5) * 0.3, (R0() - 0.5) * 0.3, 0); rd.userData.ph = R0() * 6; window.REEDS.push(rd);
       if (i % 5 === 0) { const cat = M(geo(...capsuleGeo(0.12, 0.022, 0.022)), toon('#6a4020', '#2a1408', { rimAmt: 0.4 }), 0.0015); rd.add(cat); cat.position.set(0, 0, h - 0.16); } }
-    for (let i = 0; i < 26; i++) { const pd = new THREE.Mesh(new THREE.CircleGeometry(0.2 + R0() * 0.15, 16, 0.3, Math.PI * 2 - 0.3), MT.pad); pd.position.set(-2 - R0() * 6, -3.5 + R0() * 3, 0.01); pd.rotation.z = R0() * 6; scene.add(pd); if (i % 6 === 0) { const fl = M(geo(...ellipGeo(0.06, 0.06, 0.05)), toon('#f8e8f0', '#b88aa0', { rimAmt: 0.6 }), 0.0015); fl.position.copy(pd.position).add(V3(0, 0, 0.04)); } }
+    for (let i = 0; i < 26; i++) { const pg = new THREE.CircleGeometry(0.2 + R0() * 0.15, 20, 0.3, Math.PI * 2 - 0.3); { const ps = pg.attributes.position; for (let k = 0; k < ps.count; k++) { const rr = Math.hypot(ps.getX(k), ps.getY(k)); ps.setZ(k, rr * rr * 0.35); } pg.computeVertexNormals(); }   // the rim curls up
+      const pd = M(pg, MT.pad, 0.0015); pd.position.set(-2 - R0() * 6, -3.5 + R0() * 3, 0.01); pd.rotation.z = R0() * 6; scene.add(pd); if (i % 6 === 0) { const fl = M(geo(...ellipGeo(0.06, 0.06, 0.05)), toon('#f8e8f0', '#b88aa0', { rimAmt: 0.6 }), 0.0015); fl.position.copy(pd.position).add(V3(0, 0, 0.04)); } }
   }
   function lighting() {
     const sun = new THREE.DirectionalLight(hex('#fff2d8'), 3.2); sun.position.set(-12, -8, 20); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); const sc = sun.shadow.camera; sc.left = sc.bottom = -14; sc.right = sc.top = 14; sc.far = 60; sun.shadow.bias = -0.0004; scene.add(sun);
