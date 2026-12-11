@@ -409,6 +409,10 @@ function rings(t, S) {
   for (const k of S.ring || []) { const R = RING[k], tt = S.id === 's029' ? R.t0 + R.ticks[2] + 0.55 : t, pr = FX.project(R.at());
     const rad = { s020: 150, s022: 110, s023b: 160, s024: 140, s025: 160, s026: 70, s027: 120, s029: 120 }[S.id] || 120;
     const r = FX.touchCount(tt, { t0: R.t0, ticks: R.ticks, color: R.color, fadeAt: S.id === 's029' ? 99 : R.fadeAt, at: [pr[0], pr[1]], r: rad, labels: R.labels, tint: k === 'Y' ? '#fff2b8' : '#e6d8ff' }); shake = r.shake; }
+  // each time the skin wins the grey back between the spoken counts, the yellow ring pulses ("the count goes on")
+  if ((S.ring || []).includes('Y')) for (const c of [37.5, 45.3, 47.2]) { const k = t - c; if (k < 0 || k > 0.45) continue; const p = FX.project(RING.Y.at()), e = k / 0.45;
+    g.save(); g.strokeStyle = `rgba(255,226,120,${0.9 * (1 - e)})`; g.lineWidth = 10 * (1 - e) + 2; g.beginPath(); g.arc(p[0], p[1], 90 + 160 * e, 0, 7); g.stroke();
+    g.restore(); }
   // "three": a soft warm-yellow flare over the whole frame
   const fl = Math.exp(-Math.max(0, t - COUNT[2]) * 3.2) * (t >= COUNT[2] && t < 51.13 ? 1 : 0);
   if (fl > 0.01) { g.save(); g.globalCompositeOperation = 'screen'; const p = FX.project(RING.Y.at()), gr = g.createRadialGradient(p[0], p[1], 10, p[0], p[1], W * 0.8); gr.addColorStop(0, `rgba(255,230,150,${0.75 * fl})`); gr.addColorStop(1, 'rgba(255,200,90,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore(); }
