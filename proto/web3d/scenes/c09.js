@@ -330,7 +330,7 @@ shot('s012', 0, (t, k) => {
   useSet('forge', 'fire'); hideAll(); FORGE_LIVE.doorG.rotation.z = 0.02;
   if (!FORGE_LIVE.views.snow) FORGE_LIVE.views.snow = forgeWindowView('snow'); FORGE_LIVE.view.map = FORGE_LIVE.views.snow;
   const kb = [0.3, 0.85, 1.5, 2.2].map(x => x + at('s012'));
-  setK([V3(ANV.x - 0.62, ANV.y - 0.05, 0), 0], CK.hammerKeys(add(KST, { LH: [0.3, 0.18, 0.92], cL: 0.9, lean: 0.14 }), kb, { up: [0.05, -0.5, 1.45], hit: [0.6, 0.02, 0.9] }).map(([tt, p, e]) => [tt, Object.assign({}, p, { cR: 0.9 }), e]));
+  setK([V3(ANV.x - 0.62, ANV.y - 0.05, 0), 0], CK.hammerKeys(add(KST, { LH: [0.3, 0.18, 0.92], cL: 0.9, lean: 0.14 }), kb, { up: [0.05, -0.4, 1.45], hit: [0.55, -0.02, 0.5] }).map(([tt, p, e]) => [tt, Object.assign({}, p, { cR: 0.9 }), e]));
   chdVisK(KC, true); if (KC.o.bareL) setBare(KC, 'L', false); kArmOnly(true); SPREAD.uRadius.value = 0; poseChar(KC, t); HAM.visible = true; { const Jk = rig('K', story(t)), d = Jk.wrR.clone().sub(Jk.elR).normalize(); HAM.position.copy(Jk.wrR).addScaledVector(d, 0.07); HAM.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(d, ap(Jk.Mc, 0, 0, 1).cross(d).normalize(), ap(Jk.Mc, 0, 0, 1))); }
   chdVis(BR, true); BR.held.R = null; BR.held.L = null; BR.home = [V3(-0.9, 2.9, 0), 0.75]; BR.keys = [[0, P0({ LH: [0.13, -0.17, 1.12], RH: [0.16, 0.16, 1.08], LHc: CURL.relax, RHc: CURL.relax, poleL: [0.3, 1, -0.5], poleR: [0.3, -1, -0.5], hp: 0.05 })]];   /* arms folded tight on the chest, hands tucked under the opposite elbows */
   const tw = k > 1.6 && k < 1.75; castFace(BR, [[[0, tw ? 'normal, level, smirk' : 'normal, level, dash']], [], [[0, 0.5, 0]]], [], t); BR._c.clear(); CK.pose(BR, t);
