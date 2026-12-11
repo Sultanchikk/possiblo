@@ -20,27 +20,18 @@ const { P0, PK, CURL } = CK;
 
 // ================================================================ the sets: one page, shown one at a time
 const grabNew = f => { const b = new Set(scene.children); f(); return scene.children.filter(c => !b.has(c)); };
-const ENV = {};
-const snapEnv = k => { ENV[k] = { bg: scene.background && scene.background.clone ? scene.background.clone() : scene.background, fog: scene.fog.color.clone(), dens: scene.fog.density }; };
-const SETS = {};
-SETS.square = grabNew(() => squareBuild()); snapEnv('square');
-SETS.home = grabNew(() => homeBuild()); snapEnv('home');
-SETS.forge = grabNew(() => { buildForge(); buildForgeExterior(); buildForgeCellar(); forgeLights(); }); snapEnv('forge');
-SETS.town = grabNew(() => { buildTown(); buildVolcano(); townLights(); }); snapEnv('town');
-SETS.river = grabNew(() => { buildRiver(); riverLights(); }); snapEnv('river');
+squareBuild(); homeBuild(); homeKitchen(false); buildForge(); buildForgeExterior(); buildForgeCellar(); forgeLights(); buildTown(); buildVolcano(); townLights(); buildRiver(); riverLights();
+const SETS = { square: [], home: [], forge: [], town: [], river: [] };   // this chunk's own props per set (the sets themselves switch with xShow)
 let curSet = null;
 function useSet(name) {
   if (name === curSet) return; curSet = name;
   for (const k in SETS) for (const o of SETS[k]) o.visible = k === name;
-  const e = ENV[name]; scene.background = e.bg; scene.fog.color.copy(e.fog); scene.fog.density = e.dens;
+  squareShow(false); homeShow(false); forgeShow(false); townShow(false); riverShow(false);
+  ({ square: squareShow, home: homeShow, forge: forgeShow, town: townShow, river: riverShow })[name](true);
   if (name === 'forge') forgeSetVariant('ext_dusk'); if (name === 'town') townSetVariant('dusk'); if (name === 'river') riverSetVariant('dusk');
-  if (name === 'forge' || name === 'town' || name === 'river') { const e2 = ENV[name]; }
 }
 // the fountain (square, at the origin): every stone part within r 2.6 of the origin, plus the spray points; Vey takes it
-const FOUNT = SETS.square.filter(o => (o.isMesh || o.isPoints) && Math.hypot(o.position.x, o.position.y) < 0.5 && o.position.z < 3 && !(o.geometry && o.geometry.type === 'PlaneGeometry') && !(o.geometry && o.geometry.type === 'CircleGeometry' && o.geometry.parameters.radius > 10));
-for (const o of FOUNT) o.userData.z0 = o.position.z;
-const SPRAYP = SETS.square.find(o => o.isPoints);
-const FBASIN = FOUNT.find(o => o.geometry && o.geometry.type === 'LatheGeometry' && o.position.z === 0 && o.geometry.parameters.points.some(p => p.x > 2.4));
+// the fountain (square, centre at the origin): the set's handle SQUARE_FOUNTAIN { group, spray, spraying() }; Vey takes it
 
 // ================================================================ plan (square, metres): Vey walks in from the south-west to the fountain rim
 const VS = V3(-12.5, -4.0, 0), VE = V3(-3.05, -0.95, 0), VYAW = Math.atan2(VE.y - VS.y, VE.x - VS.x), VDIR = V3(Math.cos(VYAW), Math.sin(VYAW), 0);
@@ -215,7 +206,7 @@ S(0.0, 2.1, 'c06_s001', 'square', { cam: (t, u) => { const e = EASE.io(u), p = V
 // s002 over the shoulder from behind the hardware stall: Kirito and Lilia turn as the coat passes behind them
 S(2.1, 3.6, 'c06_s002', 'square', { cam: (t, u) => look(V3(-4.62, -6.15, 1.62), V3(-5.25, -3.9, 1.4), 30), dof: 2, fg: () => K_ALL().concat(C_ALL(lil), [book]) });
 // s003 THE REVEAL: low, below his chin; the head turns with a grind; grit trickles; push to the eyes
-S(3.6, 5.7, 'c06_s003', 'square', { cam: (t, u) => { const J = vAt(t), f = ap(J.Mh, 1, 0, 0); look(J.hc.clone().addScaledVector(f, 1.3 - 0.55 * EASE.io(u)).add(V3(0, 0, -0.42 + 0.2 * u)), J.hc.clone().add(V3(0, 0, 0.02)), 34 + 8 * EASE.io(u)); }, dof: 4, fg: () => C_ALL(vey) });
+S(3.6, 5.7, 'c06_s003', 'square', { cam: (t, u) => { const J = vAt(t), f = ap(J.Mh, 1, 0, 0), sdv = ap(J.Mh, 0, 1, 0); look(J.hc.clone().addScaledVector(sdv, 0.35).addScaledVector(f, 1.3 - 0.35 * EASE.io(u)).add(V3(0, 0, -0.42 + 0.2 * u)), J.hc.clone().add(V3(0, 0, 0.02)), 34 + 8 * EASE.io(u)); }, dof: 4, fg: () => C_ALL(vey) });
 // s004 profile track at hip height alongside him; the name pops
 S(5.7, 7.3, 'c06_s004', 'square', { cam: (t, u) => { const J = vAt(t), sd = V3(-VDIR.y, VDIR.x, 0); look(J.hip.clone().addScaledVector(sd, 3.4).addScaledVector(VDIR, 0.4).add(V3(0, 0, 0.1)), J.hip.clone().addScaledVector(VDIR, 0.4).add(V3(0, 0, 0.55)), 28); }, dof: 1,
   ov: (t) => popText(t, 5.85, 'VEY', (() => { const J = vAt(t); return FX.project(J.hc.clone().add(V3(0, 0, 0.45))); })(), 120) });
@@ -237,13 +228,13 @@ S(19.34, 20.2, 'c06_s010', 'square', { cam: (t, u) => look(V3(-1.15, -3.55, 0.6)
 // s010b insert: his stone fingers, half-open toward the child, close slowly on nothing; grit falls from the knuckles
 S(20.2, 20.74, 'c06_s010b', 'square', { cam: (t, u) => { const h = vey.hands.R.frame; look(h.Wr.clone().addScaledVector(h.n, -0.5).add(V3(0.0, 0, 0.12)), h.Wr.clone().addScaledVector(h.d, 0.1), 36); }, dof: 6, fg: () => C_ALL(vey) });
 // s011 wide pull-out: Vey small in an empty circle of cobbles; shutters rattle down; a cat runs
-S(20.74, 22.55, 'c06_s011', 'square', { cam: (t, u) => { const e = EASE.io(u); look(VE.clone().add(V3(-4.5 - 4 * e, -6 - 5 * e, 3 + 3 * e)), VE.clone().add(V3(0, 0, 0.9)), 24); } });
+S(20.74, 22.55, 'c06_s011', 'square', { cam: (t, u) => { const e = EASE.io(u); look(VE.clone().add(V3(3.2 + 2.5 * e, -4.2 - 3.5 * e, 3.0 + 3.0 * e)), VE.clone().add(V3(0, 0, 0.9)), 24); } });
 // s012 level close: his eyes harden; a new crack across the jaw with a tick; the mouth sets into the zigzag; the fountain soft behind
 S(22.55, 23.73, 'c06_s012', 'square', { cam: (t, u) => { const J = vAt(t), f = ap(J.Mh, 1, 0, 0); look(J.hc.clone().addScaledVector(f, 1.05 - 0.2 * u).add(V3(0, 0, -0.05)), J.hc.clone(), 38); }, dof: 5, fg: () => C_ALL(vey).concat([PARTS.crack]) });
 // s013 level close, slightly low: "Nobody touches me. So I touch everything."; grit falls from his lips on hard consonants
 S(23.73, 27.39, 'c06_s013', 'square', { cam: (t, u) => { const J = vAt(t), f = ap(J.Mh, 1, 0, 0), sd = ap(J.Mh, 0, 1, 0); look(J.hc.clone().addScaledVector(f, 1.15).addScaledVector(sd, 0.25).add(V3(0, 0, -0.22)), J.hc.clone(), 34); }, dof: 5, fg: () => C_ALL(vey).concat([PARTS.crack]) });
 // s014a TOUCH COUNT (Vey's, cold grey, 0.5 s): palm on the rim, 1-2-3, and the ring does not stop
-S(27.39, 27.95, 'c06_s014a', 'square', { cam: (t, u) => look(RIM.clone().add(V3(0.15, -0.75, 0.45)), RIM.clone().add(V3(0, 0, 0.03)), 34), dof: 6, fg: () => C_ALL(vey),
+S(27.39, 27.95, 'c06_s014a', 'square', { cam: (t, u) => look(RIM.clone().add(V3(0.6, -0.4, 0.45)), RIM.clone().add(V3(0, 0, 0.03)), 34), dof: 6, fg: () => C_ALL(vey),
   ov: (t) => FX.touchCount(t, { t0: 27.4, at: RIM.clone().add(V3(0, 0, 0.04)), r: 170, color: 'grey', pace: 'snap', mode: 'spin', tint: '#d8d4cc' }) });
 // s014 very low at the basin: the carved stone flows up his arm; he grows; the camera tilts up to keep the head
 S(27.95, 29.49, 'c06_s014', 'square', { cam: (t, u) => { const J = vAt(storyT(t)); look(V3(-1.2, -2.9, 0.22), J.hc.clone().lerp(J.hip, 0.35 - 0.3 * u), 22); }, dof: 0 });
@@ -335,14 +326,14 @@ function frameC06(tIn) {
     setMat('concrete', null); const J = CK.rigC(vey13, t); SPREAD.uOrigin.value.copy(J.hc.clone().add(ap(J.Mh, 0.0, -0.32, 0.05))); SPREAD.uSeam.value = 0;
     SPREAD.uRadius.value = 0.3 + 0.2 * EASE.io(clamp((t - 15.95) / 3.2, 0, 1)); }
   // cast: pose who is in this set, hide the rest
-  for (const [n, ch] of Object.entries(CASTS)) { const on = here.includes(n); if (!on) { showC(ch, false); continue; } }
+  for (const [n, ch] of Object.entries(CASTS)) { const on = here.includes(n) && !((n === 'kid' || n === 'kmom') && (t < 18.6 || t > 20.75)); if (!on) { showC(ch, false); continue; } }
   if (here.includes('vey')) { withLips(vey, VLINE, t); vey.ht = null;
     if (st >= TAKE0 - 0.05 && st < TAKE1) CK.hold(vey, 'R', (tt) => [RIM.clone().add(V3(-0.06, -0.02, 0.07 * vScale(tt))), ss((tt - TAKE0 + 0.05) / 0.12) * (1 - ss((tt - TAKE1 + 0.1) / 0.2))]);
     CK.pose(vey, st); vey.face = vey._face0; showC(vey, true); }
   if (here.includes('lil')) { CK.pose(lil, t); showC(lil, true); const h = lil.hands.L.frame; book.visible = true; book.position.copy(h.Wr).addScaledVector(h.d, 0.08).addScaledVector(h.n, 0.03); book.quaternion.setFromRotationMatrix(mul(CK.rigC(lil, t).Y, Ry(Math.PI / 2 - 0.4))); } else book.visible = false;
-  for (const n of ['vey13', 'vmom', 'bram', 'kid', 'kmom', 'kid2']) if (here.includes(n)) { const ch = CASTS[n]; CK.pose(ch, n === 'bram' ? t : t); showC(ch, true); }
-  balloon.visible = here.includes('kid') && t > 18.5; if (balloon.visible) { const h = kid.hands.L.frame, k = Math.max(0, t - 19.95); balloon.position.copy(h.Wr).add(V3(0.02 * k, 0.05 * k, 0.15 + 1.2 * k * k + 0.6 * k)); }
-  for (const f of FOLK) { const on = here.includes('folk') && t < 33.4 + (f.p0.x > -6 ? 0 : 0); if (!on) { showC(f, false); continue; } CK.pose(f, t); showC(f, true); }
+  for (const n of ['vey13', 'vmom', 'bram', 'kid', 'kmom', 'kid2']) if (here.includes(n) && !((n === 'kid' || n === 'kmom') && (t < 18.6 || t > 20.75))) { const ch = CASTS[n]; CK.pose(ch, n === 'bram' ? t : t); showC(ch, true); }
+  balloon.visible = here.includes('kid') && t > 18.6 && t < 23.5; if (balloon.visible) { if (!kid.hands.L.frame || t > 20.75) { kid._c.clear(); CK.pose(kid, Math.min(t, 19.95)); showC(kid, t <= 20.75); } const h = kid.hands.L.frame, k = Math.max(0, t - 19.95); balloon.position.copy(h.Wr).add(V3(0.02 * k, 0.05 * k, 0.15 + 1.2 * k * k + 0.6 * k)); }
+  for (const f of FOLK) { const on = here.includes('folk') && t < 33.4 && !(t > 20.74 && f.p0.distanceTo(VE) < 4.2); if (!on) { showC(f, false); continue; } CK.pose(f, t); showC(f, true); }
   if (Sh.set === 'square') squareState(t, st);
   if (Sh.set === 'forge') { const d = FORGE_LIVE.doorG; d.rotation.z = t < 52.95 ? 1.62 : 1.62 * (1 - EASE.in(clamp((t - 52.95) / 0.14, 0, 1))); }
   if (Sh.set === 'forge') sootAt(t); else for (const p of PARTS.puffs) p.sp.visible = false;
@@ -351,7 +342,7 @@ function frameC06(tIn) {
   // camera, live sets, render, grade, overlays
   Sh.cam(t, u); cam.updateMatrixWorld();
   if (Sh.set === 'square') squareLive(st); else if (Sh.set === 'home') homeLive(t); else if (Sh.set === 'forge') forgeLive(t); else if (Sh.set === 'town') townLive(t); else riverLive(t);
-  if (Sh.set === 'square' && SPRAYP) { const k = fountK(st); SPRAYP.visible = k > 0.85; }
+  if (Sh.set === 'square') { const k = fountK(st); SQUARE_FOUNTAIN.spraying(k > 0.85); SQUARE_FOUNTAIN.spray.visible = k > 0.85; }
   render3(Sh.fg ? Sh.fg() : null, Sh.dof);
   if (Sh.set === 'square') squareOverlay(st); else if (Sh.set === 'home') homeOverlay(t);
   const seed = Math.floor(t * 30) + 1;
@@ -361,7 +352,7 @@ function frameC06(tIn) {
 const fountK = st => st < TAKE0 + 0.6 ? 1 : 1 - 0.92 * EASE.io(clamp((st - TAKE0 - 0.6) / (TAKE1 - TAKE0 - 1.2), 0, 1));
 function squareState(t, st) {
   const k = fountK(st);
-  for (const o of FOUNT) { if (o.isPoints) continue; o.scale.z = Math.max(0.02, k); o.position.z = o.userData.z0 * k; const lift = o.userData.z0 > 0.3; if (lift) o.scale.x = o.scale.y = 0.6 + 0.4 * k; o.visible = k > 0.03 || o === FBASIN; }
+  { const G2 = SQUARE_FOUNTAIN.group, xy = 0.6 + 0.4 * k; G2.scale.set(xy, xy, Math.max(0.02, k)); G2.visible = k > 0.03; }
   PARTS.pipe.visible = k < 0.6;
   { const P2 = PARTS.plume.geometry.attributes.position, on = k < 0.6; PARTS.plume.visible = on;
     if (on) PARTS.plumeSeeds.forEach(([a, b, c2], i) => { const life = (st * 0.8 + a) % 1, v = 3.2 + b * 1.2, ang = c2 * 6.283, rr = 0.25 * life * (0.5 + b); P2.setXYZ(i, Math.cos(ang) * rr, Math.sin(ang) * rr, Math.max(0.05, 0.3 + v * life - 4.9 * life * life)); }); P2.needsUpdate = true; }

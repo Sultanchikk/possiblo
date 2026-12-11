@@ -48,21 +48,9 @@ const KALL = Object.values(KC.o).filter(o => o && o.isObject3D);
 const SKINM = KC.o.neck.material, CLOTHM = KC.o.uaL.material, FAM = KC.o.faL.material;
 // the marks (shots/BIBLE.md): brass freckle left wrist, glass nail left index, rubber knuckle left ring finger, bark patch left elbow; right palm plain
 //#include lib/kmarks.js
-kmarks(KC, CK, { freckle: true, glassNail: true, rubber: true, bark: true });   // the shared marks (lib/kmarks.js, ch-A); this chunk adds sleeves pushed up and the moss time-lapse
-KC.o.nl0L.material = toon('#d8f4ff', '#6ab0cc', { rim: '#ffffff', rimAmt: 1.0, mid: '#a8dcef' }); KC.o.nl0L.scale.set(1.15, 1.15, 1.4);   // glass nail
-const MARK = (() => { const P = KC.marks.parts, mk = { knuckle: P.rubber, freckle: P.freckle, bark: P.bark, moss: [] };
-  for (let i = 0; i < 9; i++) mk.moss.push(M(geo(...ellipGeo(0.007, 0.007, 0.011, 8, 6)), toon('#7ac04a', '#2a5a14', { rim: '#e8ffc0', rimAmt: 0.6 }), 0.0015));
-  mk.roll = M(new THREE.TorusGeometry(0.068, 0.03, 10, 24), KC.o.cuffL.material, 0.006); mk.rollR = M(new THREE.TorusGeometry(0.068, 0.03, 10, 24), KC.o.cuffL.material, 0.006);
-  mk.meshes = KC.marks.all.concat(mk.moss, [mk.roll, mk.rollR]);
-  const FAM = { L: KC.o.faL.material, R: KC.o.faR.material }, SK = KC.o.neck.material;
-  mk.hide = () => { showMarks(KC, false); for (const m of mk.meshes) m.visible = false; };
-  mk.update = (J, opt = {}) => { showMarks(KC, opt.show !== false); poseMarks(KC, KT); const o = KC.o, up = !!opt.sleevesUp;
-    if (P.rubber) P.rubber.visible = o.glL.userData.bare && opt.show !== false;
-    for (const [s, roll] of [['L', mk.roll], ['R', mk.rollR]]) { o['fa' + s].material = up ? SK : FAM[s]; if (up) o['cuff' + s].visible = false; roll.visible = up;
-      if (up) { const e = J['el' + s], dd = J['wr' + s].clone().sub(e).normalize(); roll.position.copy(e.clone().addScaledVector(dd, 0.03)); roll.quaternion.setFromUnitVectors(ZUP, dd); } }
-    if (up) { P.barkRip.visible = false; P.barkFray.visible = false; }
-    return J; };
-  return mk; })();
+kmarks(KC, CK, { freckle: true, glassNail: true, rubber: true, bark: true, moss: true });   // the shared marks (lib/kmarks.js)
+const MARK = { knuckle: KC.marks.parts.rubber, freckle: KC.marks.parts.freckle, bark: KC.marks.parts.bark, meshes: KC.marks.all,
+  hide: () => showMarks(KC, false), update: (J, opt = {}) => { setSleevesUp(KC, !!opt.sleevesUp); showMarks(KC, opt.show !== false); poseMarks(KC, KT); return J; } };
 let SLEEVES_UP = false, SHOW_MARKS = true;
 function kMarks() { return MARK.update(rig('K', story(KT)), { sleevesUp: SLEEVES_UP, show: SHOW_MARKS }); }
 function kTip(s = 'L') { const f = KC.o['f0b' + s]; return f.position.clone().add(V3(0, 0, 1).applyQuaternion(f.quaternion).multiplyScalar(0.04)); }
@@ -75,11 +63,12 @@ function K(k, home, keys, face, o = {}) {
   KC.o.smear.visible = false;
   SLEEVES_UP = !!o.sleevesUp; const J = kMarks();
   // material: o.mat = [name, prev, radius, origin(V3 or 'tipL'), seam]
+  marksFlood(KC, !!o.mat);
   if (o.mat) { const [name, prev, rad, org, seam] = o.mat; setMat(name, prev); SPREAD.uOrigin.value.copy(org === 'tipL' ? kTip('L') : org === 'tipR' ? kTip('R') : org); SPREAD.uRadius.value = rad; SPREAD.uSeam.value = seam ?? (rad > 0 && rad < 2 ? 1 : 0);
     const hd = J.hc.distanceTo(SPREAD.uOrigin.value); faceMaterial(KC, clamp((rad - hd + 0.1) / 0.25, 0, 1), name === 'skin' ? prev : name);
     if (name === 'skin') faceMaterial(KC, 1 - clamp((rad - hd + 0.1) / 0.25, 0, 1), prev); }
   else { setMat('steel', null); SPREAD.uRadius.value = 0; faceMaterial(KC, 0, null); }
-  glassMode(window.NOGLASS ? 0 : (o.glass || 0)); SPREAD.uCloth.value = o.cloth ?? 0.88;
+  glassMode(window.NOGLASS ? 0 : (o.glass || 0)); SPREAD.uCloth.value = o.cloth ?? 0;
   return J;
 }
 function hideK() { VIS(KALL, false); MARK.hide(); }
@@ -139,12 +128,12 @@ function buildProps() {
     const leaf = box(0.035, 1.0, 2.1, toon('#ffffff', '#4a2a10', { map: dT, rimAmt: 0.3, mid: '#7a5028' }), [-0.03, 0.5, 1.05], 0.004); PROP.door.add(leaf);
     const bar = box(0.04, 0.75, 0.04, mat('#d0d6dc', '#4a5058', { rim: '#ffffff', rimAmt: 0.9 }), [-0.075, 0.55, 1.0], 0.002); PROP.door.add(bar);
     const dark = plane(0.98, 2.08, flatM('#1e252e'), V3(1.596, 10.0, 1.05), V3(-1, 0, 0)); SETG.school.add(dark); PROP.doorHole = dark;
-    SETG.school.traverse(o => { if (o.isMesh && o.geometry && o.geometry.type === 'PlaneGeometry' && Math.abs(o.position.x - 1.58) < 0.01 && Math.abs(o.position.y - 10) < 0.01) o.visible = false; }); }
+    SCHOOL_ROOT.traverse(o => { if (o.isMesh && o.geometry && o.geometry.type === 'PlaneGeometry' && Math.abs(o.position.x - 1.58) < 0.01 && Math.abs(o.position.y - 10) < 0.01) o.visible = false; }); }
   // garage: stool, workbench props, the light cord, calendar, roof slab, a second (day) sun for the driveway
   const G0 = SETG.garage;
-  for (const ob of [findMesh(G0, V3(-0.45, 5.35, 1.05), 0.05), findMesh(G0, V3(0.35, 5.4, 0.945), 0.05)]) if (ob) ob.visible = false;   // the set's ball and notebook: ours are animated
-  G0.traverse(o => { if (o.isMesh && o.geometry && o.geometry.type === 'PlaneGeometry' && Math.abs(o.position.x - 0.35) < 0.01 && Math.abs(o.position.y - 5.4) < 0.01) o.visible = false; });
-  G0.traverse(o => { if (o.isMesh && o.geometry && o.geometry.type === 'PlaneGeometry' && Math.abs(o.position.x + 1.35) < 0.01 && Math.abs(o.position.y - 5.2) < 0.01) o.visible = false; });
+  for (const ob of [findMesh(GARAGE_ROOT, V3(-0.45, 5.35, 1.05), 0.05), findMesh(GARAGE_ROOT, V3(0.35, 5.4, 0.945), 0.05)]) if (ob) ob.visible = false;   // the set's ball and notebook: ours are animated
+  GARAGE_ROOT.traverse(o => { if (o.isMesh && o.geometry && o.geometry.type === 'PlaneGeometry' && Math.abs(o.position.x - 0.35) < 0.01 && Math.abs(o.position.y - 5.4) < 0.01) o.visible = false; });
+  GARAGE_ROOT.traverse(o => { if (o.isMesh && o.geometry && o.geometry.type === 'PlaneGeometry' && Math.abs(o.position.x + 1.35) < 0.01 && Math.abs(o.position.y - 5.2) < 0.01) o.visible = false; });
   PROP.stool = new THREE.Group(); G0.add(PROP.stool); PROP.stool.position.set(0.3, 4.72, 0);
   { const wd = mat('#9a6a3a', '#3a2410', { mid: '#6a4424' }); const seat = M(new THREE.CylinderGeometry(0.19, 0.19, 0.045, 20), wd, 0.004); seat.rotation.x = Math.PI / 2; seat.position.z = 0.5; PROP.stool.add(seat);
     for (let i = 0; i < 3; i++) { const a = i * 2.094 + 0.3, lg = M(geo(...capsuleGeo(0.5, 0.017, 0.015)), wd, 0.003); segPlace(lg, V3(Math.cos(a) * 0.17, Math.sin(a) * 0.17, 0), V3(Math.cos(a) * 0.1, Math.sin(a) * 0.1, 0.49)); PROP.stool.add(lg); } }
@@ -239,7 +228,9 @@ capture('sun', () => { const sun = new THREE.DirectionalLight(hex('#fff0d0'), 3.
   const fill = new THREE.DirectionalLight(hex('#9ac8f0'), 0.7); fill.position.set(8, 4, 6); scene.add(fill); });
 buildProps();
 const SETS = { garage: ['garage'], driveway: ['garage', 'sun'], school: ['school'], lake: ['lake'] };
-function showSet(name) { for (const n in SETG) SETG[n].visible = SETS[name].includes(n);
+const ROOTS = { garage: GARAGE_ROOT, school: SCHOOL_ROOT, lake: LAKE_ROOT };
+if (typeof GARAGE_GLASS !== 'undefined') GARAGE_GLASS.visible = false;
+function showSet(name) { for (const n in SETG) SETG[n].visible = SETS[name].includes(n); for (const n in ROOTS) ROOTS[n].visible = SETS[name].includes(n);
   const S = name === 'school' ? SCHOOL : name === 'lake' ? LAKE : GARAGE; scene.background = S.bg; scene.fog = S.fog;
   if (name === 'driveway') { scene.background = hex('#9cd0f4'); scene.fog = new THREE.FogExp2(hex('#cfe6f4'), 0.012); } }
 const GROUND_TINT = {};
@@ -302,7 +293,7 @@ const LOCK = new THREE.Group(); SETG.school.add(LOCK); LOCK.position.set(-1.4, 6
 { const ld = box(0.03, 0.4, 1.78, toon('#4a7ab0', '#1e3a5a', { rim: '#ffffff', rimAmt: 0.4, mid: '#3a6a9a' }), [0.02, 0.2, 0.9], 0.003); LOCK.add(ld);
   for (let i = 0; i < 5; i++) LOCK.add(box(0.01, 0.26, 0.02, flatM('#244a76'), [0.04, 0.2, 1.55 - i * 0.06], 0)); }
 const STU = [   // [kid, home x, y, yaw, walk speed (m/s, along +y), phase]
-  [0, -0.95, 7.3, -Math.PI / 2, -1.0], [1, 1.0, 8.6, -Math.PI / 2, -1.1], [2, 1.2, 5.2, 0, 0], [3, -0.98, 6.35, Math.PI, 0], [4, 0.55, 12.5, -Math.PI / 2, -0.9], [5, -0.35, 14.0, Math.PI / 2, 0.8], [6, 1.0, 16.0, Math.PI, 0], [7, -0.9, 18, 0, 0]];
+  [0, -0.95, 7.3, -Math.PI / 2, -1.0], [1, 1.0, 8.6, -Math.PI / 2, -1.1], [2, 1.2, 5.2, 0, 0], [3, -0.82, 6.35, Math.PI, 0], [4, 0.55, 12.5, -Math.PI / 2, -0.9], [5, -0.35, 14.0, Math.PI / 2, 0.8], [6, 1.0, 16.0, Math.PI, 0], [7, -0.9, 18, 0, 0]];
 function students(k, which, o = {}) {
   for (const [i, x, y, yaw, v] of STU) { if (which && !which.includes(i)) continue; const ch = PROP.kids[i];
     ch.home = [V3(x, y, 0), yaw]; ch._c.clear();
@@ -432,7 +423,7 @@ shot(10.4, 12.28, 'garage', (k, d) => {
   const txt = 'FRI  RUBBER BALL', n = Math.floor(clamp((k - 0.25) / 1.3, 0, 1) * txt.length); writePage(LIST_OLD.concat([txt]), n);
   const [px, py] = pageXY(LIST_OLD.length, n + (Math.sin(k * 40) * 0.3)); const tip = BOOK.localToWorld(V3(px, py, 0.002)).add(V3(0, 0, 0.004 * Math.abs(Math.sin(k * 25))));
   const pd0 = V3(0.1, -0.5, 0.8).normalize();
-  const ht = { R: () => [tip.clone().addScaledVector(pd0, 0.14), 1] };
+  const ht = { R: () => [tip.clone().addScaledVector(pd0, 0.1), 1] };
   L(k, [V3(-0.42, 4.98, 0), Math.PI / 2 - 0.1], [[0, P0({ lean: 0.3, hp: 0.4, hz: 0.76, RH: [0.35, -0.1, 1.0], RHc: CURL.pinch, LH: [0.3, 0.25, 0.97], LHc: CURL.open, LHr: 1.5 })]],
     [[[0, 'normal, level, dash']], [0.9], [[0, 0, -0.8]]], { ht }); BOOK.visible = true; PENCIL.visible = true;
   { const f = LIL.hands.R.palm.position.clone(), pd = f.clone().sub(tip).normalize(); PENCIL.position.copy(tip.clone().addScaledVector(pd, 0.07)); PENCIL.quaternion.setFromUnitVectors(V3(1, 0, 0), pd.clone().multiplyScalar(-1)); }
@@ -694,7 +685,7 @@ function fanKid(i, x, y, yaw, sitting, k, ph) { const ch = PROP.kids[i]; ch._c.c
   ch.face = [[[0, 'normal, sad, o']], [0.9 + i * 0.2], [[0, 0.2, 0.3]]]; showP(ch, true); CK.pose(ch, k); }
 shot(35.02, 38.62, 'school', (k, d) => {
   K(k, SB_H, [[0, SITB]], [[[0, 'sadK']], [1.2, 2.9], [[0, 0.2, -0.6], [1.5, 0.6, -0.4], [2.4, 0.1, -0.7]]]);
-  fanKid(1, -1.08, 19.3, 0, true, k, 0); fanKid(4, 0.95, 17.4, Math.PI, false, k, 2); fanKid(5, 1.0, 19.6, Math.PI + 0.3, false, k, 4); students(k, [0, 2]);
+  fanKid(1, -0.4, 20.0, -Math.PI / 2, false, k, 0); fanKid(4, 0.95, 17.4, Math.PI, false, k, 2); fanKid(5, 1.0, 19.6, Math.PI + 0.3, false, k, 4); students(k, [0, 2]);
   camL(k, d, [V3(0.95, 16.0, 1.35), V3(-0.95, 18.75, 1.05)], [V3(0.45, 17.2, 1.25), V3(-1.0, 18.65, 1.15)], 26, 32);
   pre(() => { g.save(); g.globalCompositeOperation = 'screen'; const gr = g.createLinearGradient(W, 0, W * 0.3, H); gr.addColorStop(0, 'rgba(255,230,170,0.35)'); gr.addColorStop(1, 'rgba(255,230,170,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore(); });
 });
@@ -714,18 +705,18 @@ shot(38.62, 41.82, 'garage', (k, d) => {
   over(() => GARAGE.moths(38.62 + k));
 });
 // ---- s025 (41.82-43.92) montage of returns: joined right hands, the yellow ring fills, skin floods back from her hand; rubber, glass, ice, wood in turn
-const HOLD_AT = V3(0.66, 4.8, 1.02);
+const HOLD_AT = V3(0.56, 5.08, 0.98);
 const KHOLD = sitFace({ LH: [0.32, 0.22, hz2(0.97)], RH: [0.4, -0.3, hz2(1.0)], cR: 0.55, prR: 0.3, hp: 0.15, hyw: -0.4, twist: -0.1 });
 { cache.clear(); HOME.K = KSEAT; KEYS.K = [[0, KHOLD]]; KHOLD.RH = toKey(KSEAT, KHOLD, HOLD_AT.clone().add(V3(-0.07, -0.02, 0))); }
 const RET = [['rubber', 0], ['glass', 0.5], ['ice', 1.0], ['wood', 1.5]];
 shot(41.82, 43.92, 'garage', (k, d) => {
   const i = Math.min(3, Math.floor(k / 0.525)), kk = k - i * 0.525, [m] = RET[i];
-  const J = K(k, KSEAT, [[0, KHOLD]], [[[0, 'calm']], [], [[0, 0.6, -0.4]]], { bareL: true, bareR: true, mat: ['skin', m, 2.1 * EASE.out(clamp((kk - 0.22) / 0.28, 0, 1)), HOLD_AT] });
-  L(k, [V3(1.3, 4.55, 0), Math.PI + 0.35], [[0, P0({ lean: 0.12, hp: 0.25, RHc: CURL.hold })]], [[[0, 'normal, level, dash']], [], [[0, 0, -0.5]]], { bareR: true, ht: { R: () => [HOLD_AT.clone().add(V3(0.08, 0.02, 0.01)), 1] } });
+  const J = K(k, KSEAT, [[0, KHOLD]], [[[0, 'calm']], [], [[0, 0.6, -0.4]]], { bareL: true, bareR: true, mat: ['skin', m, 2.1 * EASE.out(clamp((kk - 0.28) / 0.24, 0, 1)), HOLD_AT] });
+  L(k, [V3(1.2, 5.05, 0), Math.PI - 0.1], [[0, P0({ lean: 0.12, hp: 0.25, RHc: CURL.hold })]], [[[0, 'normal, level, dash']], [], [[0, 0, -0.5]]], { bareR: true, ht: { R: () => [HOLD_AT.clone().add(V3(0.08, 0.02, 0.01)), 1] } });
   const marks = [MARK.freckle.position, KC.o.nl0L.position, MARK.knuckle.position, J.elL];
   const c = HOLD_AT.clone().lerp(i === 3 ? J.hc : marks[i], 0.25 * clamp(kk / 0.5, 0, 1));
-  look(c.clone().add(V3(0.38 - 0.06 * i, 0.55 - 0.05 * i, 0.22)), c, 36 + 3 * i);
-  over(() => FXC.touchCount(kk, { t0: 0, at: HOLD_AT, r: 120, color: 'yellow', ticks: [0.06, 0.13, 0.2], pace: 'snap', tint: '#fff2b8' }));
+  look(HOLD_AT.clone().lerp(c, 0.5).add(V3(0.25 - 0.04 * i, -0.75 + 0.08 * i, 0.4)), HOLD_AT.clone().lerp(c, 0.5), 32 + 3 * i);
+  over(() => FXC.touchCount(kk, { t0: 0, at: HOLD_AT, r: 120, color: 'yellow', ticks: [0.07, 0.17, 0.27], pace: 'snap', tint: '#fff2b8' }));
   // ghost of the previous material on the frame edge (time-lapse look)
   pre(() => { g.save(); g.globalAlpha = 0.18 * (1 - kk / 0.525); g.fillStyle = ['#e0503e', '#a8e2ee', '#d2eefc', '#c48a52'][i]; g.fillRect(0, 0, W, H); g.restore(); });
 });
@@ -757,7 +748,7 @@ shot(47.5, 50.38, 'garage', (k, d) => {
   const ext = add(KST, { LH: [0.42, 0.32, 1.32], cL: 0.4, prL: 1.0, lean: 0.12, hp: 0.15, hyw: 0.2, poleL: [-0.6, 1.4, -0.2] });
   const J = K(k, DOOR_H, [[0, ext]], [[[0, 'sadK']], [1.6], [[0, 0.3, -0.5]]], { bareL: true, sleevesUp: true });
   const g2 = clamp((k - 0.4) / 2.2, 0, 1), r2 = rng(17), bz = MARK.bark.position, bq = MARK.bark.quaternion;
-  MARK.moss.forEach((m, i) => { const s2 = clamp(g2 * 9 - i, 0, 1); m.visible = s2 > 0; m.scale.setScalar(EASE.back(s2)); const a = r2() * 6.28, rr = 0.012 + r2() * 0.03; m.position.copy(bz.clone().add(V3(Math.cos(a) * rr, Math.sin(a) * rr, 0.014).applyQuaternion(bq))); m.quaternion.copy(bq); });
+  KC.marks.moss = g2;
   { const nz = V3(0, 0, 1).applyQuaternion(bq); look(bz.clone().addScaledVector(nz, 0.38).add(V3(0, 0, 0.08)), bz, 40 + 5 * k / d); }
   pre(() => rain(k, 140, 0.45)); over(() => { const [x, y] = P2(bz); g.save(); g.fillStyle = 'rgba(220,235,255,0.9)'; for (let i = 0; i < 4; i++) { const u = ((k * 1.7 + i * 0.27) % 1); g.beginPath(); g.ellipse(x - 40 + i * 30, y - 220 + u * 260, 5, 9, 0, 0, 7); g.fill(); } g.restore(); });
 });
@@ -770,7 +761,7 @@ const BOOK2 = new THREE.Group(); scene.add(BOOK2); PROP.extra.push(BOOK2);
 { const pm = tx => toon('#ffffff', '#b8ae98', { map: tx, rimAmt: 0.2, mid: '#e0d8c4' }); [-1, 1].forEach((sd, i) => { const p2 = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 0.205), pm(DENSE[i])); p2.position.set(sd * 0.078, 0, 0.004); p2.rotation.y = sd * 0.08; BOOK2.add(p2); });
   BOOK2.add(M(new THREE.BoxGeometry(0.32, 0.215, 0.006), mat('#2a5a8a', '#10243a'), 0.003)); }
 shot(50.38, 52.1, 'garage', (k, d) => {
-  const J = L(k, [V3(-0.45, 4.85, 0), Math.PI / 2 - 0.2], [[0, P0({ lean: 0.1, hp: 0.25, RH: [0.3, -0.12, 1.1], RHc: CURL.hold, LH: [0.3, 0.12, 1.1], LHc: CURL.hold })], [1.7, P0({ lean: 0.1, hp: 0.3, RH: [0.32, -0.12, 1.12], RHc: CURL.hold, LH: [0.32, 0.12, 1.12], LHc: CURL.hold })]],
+  const J = L(k, [V3(-0.45, 4.85, 0), Math.PI / 2 - 0.2], [[0, P0({ lean: 0.1, hp: 0.25, RH: [0.3, -0.07, 1.1], RHc: CURL.grip, LH: [0.3, 0.07, 1.1], LHc: CURL.grip })], [1.7, P0({ lean: 0.1, hp: 0.3, RH: [0.32, -0.07, 1.12], RHc: CURL.grip, LH: [0.32, 0.07, 1.12], LHc: CURL.grip })]],
     [[[0, 'normal, level, smile']], [0.8], [[0, 0, -0.6]]]);
   NBC.visible = true; const c = LIL.hands.R.palm.position.clone().lerp(LIL.hands.L.palm.position, 0.5).add(V3(0, 0.03, 0.06)); NBC.position.copy(c); NBC.quaternion.setFromEuler(new THREE.Euler(-0.9, 0, -0.2 + Math.PI / 2 - 0.2)); NBC.children[0].rotation.set(0, Math.PI / 2, Math.PI / 2);
   void J; look(c.clone().add(V3(0.05, 0.5, 0.35)), c, 40 + 3 * k); over(() => GARAGE.moths(50.38 + k));

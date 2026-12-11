@@ -17,3 +17,21 @@ c12/c13 build them in the scene: glass fingers (ring + little finger) and a glas
 
 ## 5. c13 ends with the end card
 `scenes/c13.js` has `DUR = 51.1`: the chunk's 45.08 s plus a 6 s `FX.endCard` (next film: "What If You Were the Strongest but Pretended to Be the Weakest?").
+
+## 6. Handover to ch-C (open weak spots and next steps, 2026-12-11)
+State: c12 and c13 fully built on the shared sets; c12 had a 1 fps check of the whole video and one frame-critic round, and its fixes are in. c13 has had one round of fixes on stills, but no frame critic yet.
+**c12 (`scenes/c12.js`)**
+- Vey's summit bust (vey_human x1.15 in the basalt shader, a collar of rocks) reads as a small statue on the rock, not as a face set into a 30 m hill. Next step: a bigger face sunk deeper into the rock, or more collar rocks.
+- s016 (the climb crane) is small and dark; s028 (the dawn top-down) is still dim. In s028 Vey's head, now human and black, can read as a second Kirito.
+- Kirito's two glass fingers can read as a teal mitten in the joined-hands inserts (s023b, s025).
+- The s030 hand cover works but is busy (Kirito's sleeve crosses the frame).
+- s003 and s004 were fixed after the last video: the crack goes dark near the summit, and a real stone hand with fingers lies in the water. Check them on stills.
+- Next: run a frame-critic round 2 on full-size stills of every sub-shot (shot list = `SHOTS`).
+**c13 (`scenes/c13.js`, DUR 51.1 incl. the 6 s end card)**
+- The objects of the three sets (forge, town, river) switch per shot. Some set parts created after the build floated into other shots (rocks in the sky in the river shot s004). The fix that adds lazily created parts to their set (`KNOWN`) is in, but is not verified on stills yet. Check s001, s002 and s004 first.
+- Fix the hill kids shot (s005): it is now a silhouette at the summit against the sky, not a low angle.
+- In s009 Vey is seen from behind at the bellows (his face does not read), and the child is barely visible.
+- s007 (the track along the crack) is static and close; the crack line could be stronger.
+- s016 is a shaky medium with sparks: OK. In s017 the quench steam is weak.
+- In s029 Lilia's laugh is partly hidden behind Kirito.
+- Next: a frame critic on all sub-shot stills, fixes, then stills only (user rule).

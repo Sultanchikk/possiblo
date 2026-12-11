@@ -10,9 +10,9 @@
 //   the hammer on the nail above it (FORGE_NAIL); door in the right wall x = 4, y 1.2..2.4 (FORGE_DOOR); barrel (-1.35, 3.85); trapdoor/cellar under (1.7, 1.8).
 // Where Kirito stands: in front of the anvil HOME.K = [V3(1.2, 3.6, 0), yaw]; in the doorway V3(3.5, 1.8, 0); Bram works the anvil from V3(-0.3, 4.3, 0) facing +x.
 //   Outside in the lane: x 5..9, z 0. In the cellar: floor z = -2.6 (HOME.K z = -2.6), under the hole at (1.7, 1.8).
-const FORGE_ROOT = new THREE.Group(); scene.add(FORGE_ROOT);   // everything the set builds (lights included); forgeShow(bool) toggles it
+const FORGE_ROOT = new THREE.Group();   // added to the scene on the first build (so chunk-side grabs of "what the build added" catch the root)   // everything the set builds (lights included); forgeShow(bool) toggles it
 let FORGE_BG = hex('#050307'); const FORGE_FOG = new THREE.FogExp2(hex('#120a08'), 0.03);   // this set's own background and fog; forgeShow(true) puts them on the scene
-function forgeAdopt(n0) { for (const o of scene.children.slice(n0)) if (o !== FORGE_ROOT) FORGE_ROOT.add(o); }
+function forgeAdopt(n0) { for (const o of scene.children.slice(n0)) if (o !== FORGE_ROOT) FORGE_ROOT.add(o); if (!FORGE_ROOT.parent) scene.add(FORGE_ROOT); }
 // forgeShow(v): show or hide the whole set (meshes, lights, live parts) together; showing also sets scene.background/fog to this set's.
 //   Use it when a chunk includes several sets (they are built in the same space): hide the others per shot. Without any forgeShow call the set behaves as before.
 function forgeShow(v) { FORGE_ROOT.visible = v; if (v) { scene.background = FORGE_BG; scene.fog = FORGE_FOG; } }
@@ -468,7 +468,12 @@ function buildForgeExterior() { const n0__ = scene.children.length; try {
   const pitch = 0.5, half = 4.9, L = half / Math.cos(pitch), rh = Math.tan(pitch) * half;
   for (const s2 of [-1, 1]) { const n = V3(s2 * Math.sin(pitch), 0, Math.cos(pitch)), up = V3(-s2 * Math.cos(pitch), 0, Math.sin(pitch));
     const m = reg(plane(7.4, L, rm, V3(s2 * half / 2, 3, FORGE_H + rh / 2 + 0.05), n, up)); m.castShadow = true; }
-  for (const yy of [FORGE_Y0 - 0.6, FORGE_Y1 + 0.6]) { const g2 = geo([V3(-4.5, yy, FORGE_H), V3(4.5, yy, FORGE_H), V3(0, yy, FORGE_H + rh * 4.5 / half)], [[0, 1, 2], [0, 2, 1]]); const gm = toon('#3a2e28', '#0e0a0a', { rimAmt: 0, mid: '#221a16' }); gm.side = THREE.DoubleSide; const m = new THREE.Mesh(g2, gm); scene.add(m); reg(m); }
+  { const gh = rh * 4.5 / half, gT = forgeStoneTex(9, gh, 17, { sootTop: 0.5 }); gT.wrapS = gT.wrapT = THREE.RepeatWrapping; gT.repeat.set(1 / 9, 1 / gh); gT.offset.set(0.5, 0);   // stone gables (ShapeGeometry UVs are in metres)
+    const gm = toon('#a08a78', '#1c1418', { map: gT, rimAmt: 0, mid: '#4e3a34', step: 0.4 }); gm.side = THREE.DoubleSide;
+    const sh = new THREE.Shape([new THREE.Vector2(-4.5, 0), new THREE.Vector2(4.5, 0), new THREE.Vector2(0, gh)]);
+    for (const yy of [FORGE_Y0 - 0.6, FORGE_Y1 + 0.6]) { const sg = new THREE.ShapeGeometry(sh); sg.rotateX(Math.PI / 2); const m = M(sg, gm, 0); m.position.set(0, yy, FORGE_H); reg(m); }
+    // a small vent in the front gable
+    reg(plane(0.5, 0.35, toon('#1a1210', '#060404', { rimAmt: 0 }), V3(0, FORGE_Y0 - 0.62, FORGE_H + gh * 0.45), V3(0, -1, 0))); }
   const chM = toon('#8a7a6a', '#1a1210', { rim: '#ff9a50', rimAmt: 0.6, mid: '#4a3a30' });
   reg(box(0.8, 0.9, 7.0, chM, [FORGE_HEARTH.x - 0.15, FORGE_HEARTH.y, FORGE_H + 3.2], 0.01)); reg(box(1.0, 1.1, 0.12, chM, [FORGE_HEARTH.x - 0.15, FORGE_HEARTH.y, FORGE_H + 6.7], 0.006));
   for (const s2 of [-1, 1]) reg(box(0.12, 0.12, 0.35, chM, [FORGE_HEARTH.x - 0.15 + s2 * 0.25, FORGE_HEARTH.y, FORGE_H + 6.9], 0.004));
@@ -496,7 +501,7 @@ function buildForgeExterior() { const n0__ = scene.children.length; try {
     for (const [bx, by] of [[FORGE_X1 + 5.3, 7.6], [FORGE_X1 + 5.4, 8.35]]) { const b = reg(M(new THREE.CylinderGeometry(0.32, 0.3, 0.85, 18).rotateX(Math.PI / 2), bmat, 0.008)); b.position.set(bx, by, 0.43); }
     reg(box(0.7, 0.7, 0.6, crate, [FORGE_X1 + 5.2, 9.3, 0.3], 0.008)); reg(box(0.55, 0.55, 0.45, crate, [FORGE_X1 + 5.25, 9.25, 0.83], 0.006)).rotation.z = 0.3;
     const cat = toon('#1a1418', '#060406', { rim: '#ffb080', rimAmt: 1 }); const cb = reg(M(geo(...ellipGeo(0.18, 0.08, 0.1, 12, 8)), cat, 0.005)); cb.position.set(FORGE_X1 + 0.95, -0.7, 1.3); const ch2 = reg(M(geo(...ellipGeo(0.07, 0.07, 0.07, 10, 8)), cat, 0.004)); ch2.position.set(FORGE_X1 + 0.8, -0.7, 1.43);
-    { const wl = toon('#ffffff', '#1c1418', { map: forgeStoneTex(2.6, 1.2, 18, { sootTop: 0.1 }), rimAmt: 0.3, rim: '#ffb080', mid: '#4e3a34' }); reg(box(1.0, 0.4, 1.2, wl, [FORGE_X1 + 0.95, -0.75, 0.6], 0.006)); }
+    { const wl = toon('#ffffff', '#1c1418', { map: forgeStoneTex(2.6, 1.2, 18, { sootTop: 0.1 }), rimAmt: 0.3, rim: '#ffb080', mid: '#4e3a34' }); const wlT = forgeStoneTex(1.0, 1.2, 19, { sootTop: 0 }), wl2 = toon('#a08a78', '#1c1418', { map: wlT, rimAmt: 0.3, rim: '#ffb080', mid: '#4e3a34' }); const wlX = toon('#a08a78', '#1c1418', { map: forgeStoneTex(1.2, 0.4, 20, { sootTop: 0 }), rimAmt: 0.3, rim: '#ffb080', mid: '#4e3a34' }); wlX.map.center.set(0.5, 0.5); wlX.map.rotation = Math.PI / 2; reg(box(1.0, 0.4, 1.2, [wlX, wlX, wl2, wl2, wl, wl], [FORGE_X1 + 0.95, -0.75, 0.6], 0.006)); }   // the long faces (+/-y) get their own unstretched stone
     const iron = forgeDark('#2a2624', '#0a0908', { rim: '#ffb070', rimAmt: 1 }); reg(forgeRod(V3(FORGE_X1 + 6.5, 9, 3.6), V3(FORGE_X1 + 5.6, 9, 3.6), 0.03, iron)); reg(box(0.3, 0.3, 0.4, iron, [FORGE_X1 + 5.55, 9, 3.35], 0.004));
     FORGE_LIVE.laneBulb = reg(new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.22, 0.26), new THREE.MeshBasicMaterial({ color: hex('#ffe0b0') }))); FORGE_LIVE.laneBulb.position.set(FORGE_X1 + 5.55, 9, 3.3); scene.add(FORGE_LIVE.laneBulb); }
   // chimney sparks + smoke (streaks rising from the stack)
@@ -538,7 +543,9 @@ function buildForgeExterior() { const n0__ = scene.children.length; try {
 } finally { forgeAdopt(n0__); }
 }
 // ---------------------------------------------------------------- forge_cellar: the stone cellar under the trapdoor (pickle jars, a ladder)
-function buildForgeCellar() { const n0__ = scene.children.length; try {
+// buildForgeCellar(o): o.hole = [[x, y], ...] world points of the ceiling hole (default: the ragged hole round the trapdoor FORGE_TRAP).
+//   The splinters, the debris and the joists follow the hole (a joist crossing it is cut in two). FORGE_LIVE.cellarHole = { c: centre V3, pts }.
+function buildForgeCellar(o = {}) { const n0__ = scene.children.length; try {
   const r = rng(93), C = []; FORGE_LIVE.cellar = C; const reg = m => { C.push(m); return m; };
   const x0 = FORGE_TRAP.x - 1.6, x1 = FORGE_TRAP.x + 1.6, y0 = FORGE_TRAP.y - 1.4, y1 = FORGE_TRAP.y + 1.8, z0 = -2.6;
   const wm = toon('#9a8a7a', '#140e0c', { map: forgeStoneTex(3.2, 2.6, 17, { sootTop: 0.2 }), rimAmt: 0, mid: '#4a3a30', step: 0.4 });
@@ -547,12 +554,16 @@ function buildForgeCellar() { const n0__ = scene.children.length; try {
   const fl = reg(new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, y1 - y0), toon('#ffffff', '#140e0a', { map: fT, rimAmt: 0, mid: '#4a3a2c' }))); fl.position.set(FORGE_TRAP.x, (y0 + y1) / 2, z0); fl.receiveShadow = true; scene.add(fl);
   // the ceiling = the underside of the forge floor, planks on joists, with the hole where Kirito crashed through (around the trapdoor)
   { const s2 = new THREE.Shape(); s2.moveTo(x0, y0); s2.lineTo(x1, y0); s2.lineTo(x1, y1); s2.lineTo(x0, y1); s2.closePath();
-    const hole = new THREE.Path(); const hp = [[-0.55, -0.5], [0.1, -0.62], [0.6, -0.35], [0.5, 0.2], [0.62, 0.55], [-0.1, 0.48], [-0.6, 0.3]]; hp.forEach(([a, b], i) => i ? hole.lineTo(FORGE_TRAP.x + a, FORGE_TRAP.y + b) : hole.moveTo(FORGE_TRAP.x + a, FORGE_TRAP.y + b)); hole.closePath(); s2.holes.push(hole);
+    const HP = o.hole || [[-0.55, -0.5], [0.1, -0.62], [0.6, -0.35], [0.5, 0.2], [0.62, 0.55], [-0.1, 0.48], [-0.6, 0.3]].map(([a, b]) => [FORGE_TRAP.x + a, FORGE_TRAP.y + b]);
+    const hole = new THREE.Path(); HP.forEach(([a, b], i) => i ? hole.lineTo(a, b) : hole.moveTo(a, b)); hole.closePath(); s2.holes.push(hole);
+    const hc = V3(HP.reduce((q, p) => q + p[0], 0) / HP.length, HP.reduce((q, p) => q + p[1], 0) / HP.length, 0), hx0 = Math.min(...HP.map(p => p[0])), hx1 = Math.max(...HP.map(p => p[0])), hy0 = Math.min(...HP.map(p => p[1])), hy1 = Math.max(...HP.map(p => p[1])); FORGE_LIVE.cellarHole = { c: hc, pts: HP };
     const cg = new THREE.ShapeGeometry(s2); const ct = forgePlankTex(3.2, 3.2, 95, { base: '#3a2618', pw: 0.2, vert: false }); const uv = cg.attributes.uv, pp = cg.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, (pp.getX(i) - x0) / (x1 - x0), (pp.getY(i) - y0) / (y1 - y0));
     const cm = toon('#ffffff', '#0c0804', { map: ct, rimAmt: 0, mid: '#3a2618' }); cm.side = THREE.BackSide; const ce = reg(new THREE.Mesh(cg, cm)); ce.position.z = -0.03; ce.castShadow = true; scene.add(ce);
-    for (let k = 0; k < 4; k++) reg(box(0.12, y1 - y0, 0.18, forgeDark('#3a2618', '#0c0604'), [x0 + 0.4 + k * 0.8, (y0 + y1) / 2, -0.12], 0.004));
+    for (let k = 0; k < 4; k++) { const jx = x0 + 0.4 + k * 0.8, jm = forgeDark('#3a2618', '#0c0604');
+      if (o.hole && jx > hx0 - 0.06 && jx < hx1 + 0.06) { for (const [a, b] of [[y0, hy0 - 0.05], [hy1 + 0.05, y1]]) if (b - a > 0.1) reg(box(0.12, b - a, 0.18, jm, [jx, (a + b) / 2, -0.12], 0.004)); }   // cut where the hole is
+      else reg(box(0.12, y1 - y0, 0.18, jm, [jx, (y0 + y1) / 2, -0.12], 0.004)); }
     // splintered plank ends hanging down from the hole edge
-    const spl = forgeDark('#6a4a30', '#1a0e06'); for (let k = 0; k < 7; k++) { const a = r() * 6.28, b = reg(box(0.14, 0.03, 0.5 + r() * 0.4, spl, [FORGE_TRAP.x + Math.cos(a) * 0.55, FORGE_TRAP.y + Math.sin(a) * 0.5, -0.3], 0.003)); b.rotation.set((r() - 0.5) * 0.8, (r() - 0.5) * 0.8, a); } }
+    const spl = forgeDark('#6a4a30', '#1a0e06'); for (let k = 0; k < 7; k++) { const a = r() * 6.28, b = reg(box(0.14, 0.03, 0.5 + r() * 0.4, spl, [hc.x + Math.cos(a) * (hx1 - hx0) * 0.46, hc.y + Math.sin(a) * (hy1 - hy0) * 0.46, -0.3], 0.003)); b.rotation.set((r() - 0.5) * 0.8, (r() - 0.5) * 0.8, a); } }
   // shelves of pickle jars along the back wall, a broken ladder under the hole, barrels, a sack, debris on the floor
   const sh = forgeDark('#5a3c24', '#160c04', { mid: '#3c2816' }), jarG = toon('#c8d8c8', '#3a4a44', { rim: '#ffffff', rimAmt: 1 });
   const fill = ['#c8a030', '#8a3a2a', '#6a8a3a', '#d0b060', '#a85a2a', '#5a7a2a'].map(c2 => toon(c2, hex(c2).multiplyScalar(0.3).getStyle(), { rim: '#ffe8c0', rimAmt: 0.8 }));
@@ -565,7 +576,7 @@ function buildForgeCellar() { const n0__ = scene.children.length; try {
     reg(forgeRod(V3(lx - 0.22, ly + 0.5 - 0.6 * 0.64, z0 + 2.5 * 0.64), V3(lx + 0.05, ly + 0.2, z0 + 1.3), 0.018, sh)); }
   const stv = forgePlankTex(2.2, 0.75, 61, { base: '#4a3020', pw: 0.11 });
   for (const [bx, by] of [[x1 - 0.45, y0 + 0.5], [x1 - 0.45, y0 + 1.25]]) { const bg = new THREE.CylinderGeometry(0.32, 0.32, 0.8, 20).rotateX(Math.PI / 2); const b = reg(M(bg, toon('#ffffff', '#1a0e06', { map: stv, rimAmt: 0.5, rim: '#ffb070' }), 0.008)); b.position.set(bx, by, z0 + 0.4); }
-  for (let k = 0; k < 24; k++) { const d = reg(box(0.04 + r() * 0.3, 0.02 + r() * 0.1, 0.02, r() < 0.5 ? sh : forgeDark('#6a4a30', '#1a0e06'), [FORGE_TRAP.x + (r() - 0.5) * 1.4, FORGE_TRAP.y + (r() - 0.5) * 1.2, z0 + 0.02], 0.002)); d.rotation.z = r() * 3; }
+  for (let k = 0; k < 24; k++) { const d = reg(box(0.04 + r() * 0.3, 0.02 + r() * 0.1, 0.02, r() < 0.5 ? sh : forgeDark('#6a4a30', '#1a0e06'), [FORGE_LIVE.cellarHole.c.x + (r() - 0.5) * 1.4, FORGE_LIVE.cellarHole.c.y + (r() - 0.5) * 1.2, z0 + 0.02], 0.002)); d.rotation.z = r() * 3; }
   const brine = reg(new THREE.Mesh(new THREE.CircleGeometry(0.35, 20), toon('#6a6a3a', '#1a1a0a', { rim: '#ffffff', rimAmt: 0 }))); brine.position.set(x0 + 0.8, y1 - 0.6, z0 + 0.005); brine.scale.y = 0.6; scene.add(brine);
   FORGE_LIVE.cellarBox = [x0, x1, y0, y1, z0];
   for (const m of C) m.visible = false;

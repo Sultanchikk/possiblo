@@ -19,7 +19,7 @@ out = a.out or f'{fdir}/sound/out/film_c{lo:02d}-c{hi:02d}.wav'
 shots, starts, t = [], [], 0.0
 for n in nums:
     s = yaml.safe_load(open(f'{fdir}/shots/c{n:02d}.yml')); starts.append((n, t)); shots += s
-    t += M.shot_times(s)[1]
+    t += M.shot_times(s, M.load_cues(fdir, [n])['_ext'])[1]
 x, info = M.mix(fdir, shots, M.load_cues(fdir, nums), a.quiet, a.stems, 'film')
 M.write_wav(out, x); info.update(M.ffmpeg_check(out)); M.report(info, out)
 for n, s in starts: print(f'  c{n:02d} starts at {int(s // 60)}:{s % 60:06.3f}')
