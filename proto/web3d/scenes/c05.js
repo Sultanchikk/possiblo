@@ -263,7 +263,7 @@ KEYS = { K: [
   [31.6, add(KDROP, { LH: [0.0, 0.32, 1.3], RH: [0.0, -0.32, 1.3], cL: 0.1, cR: 0.1, hp: -0.3 }), 'out'], [32.0, KLIE, 'io'], [36.35, KLIE],
   [37.0, KSIT, 'io'], [37.3, KSIT_UP, 'io'], [38.1, KSIT_UP], [38.8, add(KSIT_UP, { hyw: 0.9, hp: -0.25 }), 'io'], [40.0, add(KSIT_UP, { hyw: 1.2, hp: -0.1 }), 'io'], [41.9, add(KSIT_UP, { hyw: 1.15 })],
   [42.3, add(KSIT_PALM, { hp: -0.45 }), 'io'], [43.1, add(KSIT_PALM, { hp: -0.3 })], [43.4, KSIT_PALM, 'io'], [43.5, add(KSIT_PALM, { LH: [0.5, 0.2, 1.02] }), 'out'], [43.65, KSIT_PALM, 'io'], [46.0, KSIT_PALM],
-  [46.25, KSIT_BLOW, 'io'], [46.6, KSIT_BLOW], [47.0, KSIT_HOLD, 'io'], [50.2, KSIT_HOLD], [50.3, KSIT_GASP, 'snap'], [50.93, KSIT_GASP],
+  [46.25, KSIT_BLOW, 'io'], [46.6, KSIT_BLOW], [47.0, add(KSIT_HOLD, { cR: 0.08, puR: 1, prR: 0 }), 'io'], [47.5, add(KSIT_HOLD, { cR: 0.08, puR: 1, prR: 0 })], [47.68, add(KSIT_HOLD, { cR: 0.55, puR: 1, prR: 0 }), 'out'], [50.2, add(KSIT_HOLD, { cR: 0.55, puR: 1, prR: 0 })], [50.3, KSIT_GASP, 'snap'], [50.93, KSIT_GASP],
   [50.94, KCST], [52.9, KCST], [53.2, KLIFT, 'io'], [54.3, KKNOCK0], [54.45, KKNOCK1, 'snap'], [54.55, KKNOCK0, 'out'], [54.75, KKNOCK1, 'snap'], [54.85, KKNOCK0, 'out'], [58.8, KLIFT],
   [58.82, KPEEK], [60.8, KPEEK], [60.95, KPEEK_L, 'io'], [61.25, KPEEK_L], [61.4, KPEEK_R, 'io'], [61.75, KPEEK_R], [62.0, KPEEK, 'io'], [62.44, KPEEK],
   [62.46, KWARY], [63.85, KWARY], [64.0, KGLANCE, 'io'], [64.3, KGLANCE], [64.5, KPEEL0, 'io'], [64.75, KPEEL0], [65.05, KPEEL1, 'io'], [65.25, KTAP0, 'io'],
@@ -552,7 +552,7 @@ S(42.0, 45.16, 'c05_s025', { v: 'cellar', cel: true, cam: (t, u) => { const k = 
 // s026 insert: the coal fades on the palm; he blows; it falls apart into ash; the palm unmarked
 S(45.16, 47.02, 'c05_s026', { v: 'cellar', cel: true, cam: (t, u) => { const p = palmUpL(); look(p.clone().add(V3(0.36, 0.12, 0.32)), p.clone().add(V3(0.0, 0.0, 0.03)), 34); }, dof: 6, fg: () => K_ALL().concat([PARTS.coal], PARTS.ash.map(a => a.m)) });
 // s027 Lilia's bare right hand closes on his grey right hand; her yellow ring
-S(47.02, 48.42, 'c05_s027', { v: 'cellar', cel: true, cam: (t, u) => look(KRH.clone().add(V3(0.5, 0.14, 0.16)), KRH.clone().add(V3(0, -0.02, 0.0)), 34), dof: 6, fg: () => K_ALL().concat(C_ALL(lil)),
+S(47.02, 48.42, 'c05_s027', { v: 'cellar', cel: true, cam: (t, u) => look(KRH.clone().add(V3(0.34, 0.12, 0.42)), KRH.clone().add(V3(0, -0.02, 0.0)), 34), dof: 6, fg: () => K_ALL().concat(C_ALL(lil)),
   ov: (t, st) => liliaRing(t) });
 // s028 two-shot: Lilia counts "one, two, three" on the fingers of her gloved hand; on three his eyes turn human, he gasps; the diamond chip catches the light
 S(48.42, 50.93, 'c05_s028', { v: 'cellar', cel: true, cam: (t, u) => look(V3(3.4, 2.4, CEL_Z + 1.12), V3(2.3, 1.62, CEL_Z + 0.8), 30), dof: 2, fg: () => K_ALL().concat(C_ALL(lil)),
@@ -733,10 +733,12 @@ function frameC05(tIn) {
   bram.ht = null; if (bfit && bfit[2] > 0.001) CK.fit(bram, 'R', st, bfit[0], bfit[1], bfit[2]); else { bram.hoffV = null; CK.pose(bram, st); }
   bram.face = bf;
   // Lilia: her right hand on his (cellar), the notebook and pencil, her lips on "one, two, three"
-  CK.hold(lil, 'R', (tt, JJ) => tt >= 47.45 && tt < 50.93 ? [KRH.clone().add(V3(0.0, -0.05, 0.035)), ss((tt - 47.45) / 0.17)] : [V3(), 0]);
   const lf = lil.face, lw2 = lipWord(LLINE, t), fw2 = faceAtWords(lf, st); lil.face = [[[0, lw2 ? fw2.replace(/,[^,]*$/, ', ' + lw2) : fw2]], lf[1], lf[2]];
   const writing = (st >= 12.45 && st < 13.35) || (st >= 55.3 && st < 56.6); lil.held.R = writing ? pencil : null; pencil.visible = writing; if (writing) { pencil.userData.gx = 0.06; }
-  CK.pose(lil, st); lil.face = lf;
+  { const wH = st >= 47.45 && st < 50.93 ? ss((st - 47.45) / 0.17) : 0;   /* his palm is up: her small bare hand lays into it (fitted on her palm, not the wrist), then his fingers close over it */
+    lil.gripDir = wH > 0.001 ? { R: (tt, JJ) => JJ.wrR.clone().sub(JJ.elR).setZ(0).normalize().cross(V3(0, 0, 1)) } : null;   /* her hand lies flat, palm down, across his palm */
+    if (wH > 0.001) { const o = KC.o.glR, Z = V3(0, 0, 1).applyQuaternion(o.quaternion), toL = V3(0, 0, 1); if (Z.dot(toL) < 0) Z.negate(); CK.fit(lil, 'R', st, KRH.clone().addScaledVector(Z, 0.045), CK.palmAt(lil, 'R'), wH); } else { lil.hoffV = null; CK.pose(lil, st); } }
+  lil.face = lf;
   bookAt(st);
   // coal: white-hot in the tongs, drops at 43.0, lands in the palm, fades, crumbles to ash when he blows
   coalAt(st);
