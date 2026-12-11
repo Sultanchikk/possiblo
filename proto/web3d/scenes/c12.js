@@ -121,7 +121,7 @@ const KEYS_A = [[0, A0], [15.95, A0],
   [19.42, KP({ yaw: -0.5, hp: 0.45, hyw: -0.15, twist: -0.2, hx: 0.12, RF: [0.1, -0.13], RH: [0.72, -0.18, 1.2], prR: 0.9, cR: 0.08, LH: [0.1, 0.26, 0.82], cL: 0.45, lean: 0.28, poleR: [-0.2, -1, -0.3] }), 'out'],
   [20.6, KP({ yaw: -0.5, hp: 0.55, hyw: -0.1, twist: -0.15, hx: 0.12, RF: [0.1, -0.13], RH: [0.66, -0.2, 1.12], prR: 0.9, cR: 0.15, LH: [0.1, 0.26, 0.82], cL: 0.45, lean: 0.3, poleR: [-0.2, -1, -0.3] }), 'io']];
 // ---- B/C: the climb, the glove in his teeth, the palm on the stone cheek (home KC_AT, facing the stone face)
-const C0 = KP({ lean: 0.1, hp: 0.05, cL: 0.5, cR: 0.05, LH: [-0.28, 0.32, 0.92], RH: [0.45, -0.12, 1.32], prR: -1.5, wfR: -1.2, poleL: [-0.2, 0.9, -0.6], poleR: [-0.4, -0.8, -0.5] });
+const C0 = KP({ lean: 0.1, hp: 0.05, cL: 0.5, cR: 0.3, LH: [-0.28, 0.32, 0.92], RH: [0.45, -0.12, 1.32], prR: -0.9, wfR: -0.7, poleL: [-0.2, 0.9, -0.6], poleR: [-0.4, -0.8, -0.5] });
 const KEYS_C = [
   [24.08, KP({ hx: -0.85, hz: 0.42, lean: 0.85, hp: -0.35, LFz: -0.62, RFz: -0.42, LF: [-0.75, 0.14], RF: [-0.5, -0.14], RH: [0.55, -0.2, 0.75], cR: 0.8, LH: [-0.95, 0.35, 0.3], cL: 0.55, poleL: [-0.1, 1, -0.2] })],
   [24.62, KP({ hx: -0.6, hz: 0.52, lean: 0.75, hp: -0.3, LFz: -0.62, RFz: -0.2, LF: [-0.75, 0.14], RF: [-0.25, -0.14], RH: [0.45, -0.2, 0.95], cR: 0.8, LH: [-0.8, 0.35, 0.4], cL: 0.55, poleL: [-0.1, 1, -0.2] }), 'io'],
@@ -130,9 +130,9 @@ const KEYS_C = [
   [25.5, KP({ lean: 0.1, hp: 0.12, hyw: -0.15, RH: [0.22, -0.02, 1.47], cR: 0.7, prR: 1.2, LH: [-0.33, 0.33, 0.88], cL: 0.55, poleL: [-0.2, 0.9, -0.6], poleR: [-0.3, -1, -0.2] }), 'out'],
   [25.62, KP({ lean: 0.08, hp: -0.12, hyw: -0.32, RH: [0.32, -0.3, 1.38], cR: 0.3, prR: 1.0, LH: [-0.33, 0.33, 0.88], cL: 0.55, poleL: [-0.2, 0.9, -0.6], poleR: [-0.3, -1, -0.2] }), 'snap'],
   [25.95, KP({ lean: 0.1, hp: 0.05, hyw: 0, RH: [0.3, -0.18, 1.2], cR: 0.2, prR: 0.2, LH: [-0.3, 0.32, 0.9], cL: 0.55, poleL: [-0.2, 0.9, -0.6] }), 'io'],
-  [27.0, add(C0, { cR: 0.0, lean: -0.02 }), 'io'], [28.3, add(C0, { lean: -0.04, cR: 0.0 }), 'io'], [28.6, add(C0, { lean: -0.04, cR: 0.0, hp: 0.08 }), 'out'],
-  [36.0, add(C0, { lean: -0.04, cR: 0.0, hp: 0.12, hz: 0.78 })], [41.0, add(C0, { lean: -0.04, cR: 0.0, hp: 0.15, hz: 0.77 })], [50.4, add(C0, { lean: -0.04, cR: 0.0, hp: 0.12, hz: 0.78 })],
-  [53.0, add(C0, { lean: -0.04, cR: 0.0, hp: 0.04 }), 'io'], [58, add(C0, { lean: -0.04, cR: 0.0, hp: 0.04 })]];
+  [27.0, add(C0, { cR: 0.3, lean: -0.02 }), 'io'], [28.3, add(C0, { lean: -0.04, cR: 0.3 }), 'io'], [28.6, add(C0, { lean: -0.04, cR: 0.3, hp: 0.08 }), 'out'],
+  [36.0, add(C0, { lean: -0.04, cR: 0.3, hp: 0.12, hz: 0.78 })], [41.0, add(C0, { lean: -0.04, cR: 0.3, hp: 0.15, hz: 0.77 })], [50.4, add(C0, { lean: -0.04, cR: 0.3, hp: 0.12, hz: 0.78 })],
+  [53.0, add(C0, { lean: -0.04, cR: 0.3, hp: 0.04 }), 'io'], [58, add(C0, { lean: -0.04, cR: 0.3, hp: 0.04 })]];
 // right palm on the stone cheek: approach 25.95 -> 28.6 (hesitant: stops, then goes), held after
 const CHEEK = cheek(), CN = CHEEK.clone().sub(VHC).normalize();
 const PALM_AT = t => { const near = CHEEK.clone().addScaledVector(CN, 0.03), far = CHEEK.clone().addScaledVector(CN, 0.34).add(V3(0, 0, -0.04)), mid = CHEEK.clone().addScaledVector(CN, 0.14);
