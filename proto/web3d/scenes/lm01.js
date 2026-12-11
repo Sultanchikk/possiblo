@@ -13,6 +13,9 @@ gl.shadowMap.type = THREE.PCFSoftShadowMap;
 //#include scenes/data/lm_tl.js
 //#include lib/life.js
 LIFE.segs = LM_TL['1'].segs; POSE_LIFE = lifeK;
+//#include scenes/data/lm_lips.js
+const lipsFor = who => LM_TL['1'].segs.filter(sg => sg[5] === who && LM_LIPS[sg[1].replace('.mp3', '')]).map(sg => ({ t0: sg[0], fps: 30, mouth: LM_LIPS[sg[1].replace('.mp3', '')].slice(Math.round(sg[2] * 30), Math.round(sg[3] * 30)) }));
+{ const KL = lipsFor('kirito'), MAP = { mm: 'line', eh: 'teeth', ah: 'o', o: 'o', oo: 'o' }; K_LIPS = t => { const L = KL.find(l => t >= l.t0 && t < l.t0 + l.mouth.length / 30); return L ? MAP[L.mouth[Math.floor((t - L.t0) * 30)]] : null; }; }
 // ================================================================ sets
 const GRP = {}, LOOKS = {};
 async function loadSet(name, fn) { const before = new Set(scene.children); const api = await fn(); GRP[name] = scene.children.filter(c => !before.has(c));
@@ -59,7 +62,7 @@ const MIRA = CK.person('lilia14', { home: M_HOME, keys: t => {
   return SITP({ hp: lerp(-0.12, 0.08, u), hyw: lerp(-0.05, -0.55, v), lean: lerp(0.06, 0.16, u), LH: [lerp(0.3, 0.22, u), lerp(0.18, 0.04, u), lerp(0.95, 1.12, u)], RH: [lerp(0.3, 0.24, u), lerp(-0.18, -0.06, u), lerp(0.95, 1.08, u)], LHc: CURL.relax, RHc: CURL.grip });
 }, face: [[[0, 'normal, level, smile'], [3.9, 'happy, raised, smile', 0.2], [8.25, 'normal, level, dash', 0.25], [9.08, 'wide, raised, o', 0.08], [13.9, 'wide, sad, dash', 0.4], [22.5, 'normal, sad, dash', 0.6], [26.2, 'wide, sad, dash', 0.3]],
   [2.1, 6.6, 12.9, 18.4, 21.7, 25.2], [[0, 0, 0.3], [9.1, 0, 0.35], [13.9, -0.55, 0.05], [26.2, -0.6, 0.0]]] });
-MIRA.who = 'mira'; MIRA.life = (p, t) => lifeApply('mira', p, t, 5); CK.pose(MIRA, 0); GRP.mira = MIRA.all.concat([MIRA.o.face], MIRA.skirts.map(s => s.mesh));
+MIRA.who = 'mira'; MIRA.lips = lipsFor('mira'); MIRA.life = (p, t) => lifeApply('mira', p, t, 5); CK.pose(MIRA, 0); GRP.mira = MIRA.all.concat([MIRA.o.face], MIRA.skirts.map(s => s.mesh));
 // neighbours (rigged, so close shots have real people): row 8 left and right, row 9 behind, row 7 in front
 const NB = [];
 const nbDef = [

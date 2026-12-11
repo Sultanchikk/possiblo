@@ -198,7 +198,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
   };
   // shot-table words -> face params. eyes: normal happy closed rage blink metal_eyes; brows: level frown raised sad; mouth: dash smile o shout grim zigzag tears none smirk
   function faceWords(words) {
-    const [e = 'normal', b = 'level', m = 'dash'] = (words || 'normal, level, dash').split(',').map(x => x.trim());
+    const [e = 'normal', b = 'level', m = 'dash', x = ''] = (words || 'normal, level, dash').split(',').map(x => x.trim());   // 4th word (optional): 'blush', 'sweat', 'blush sweat'
     const G2 = Object.assign({}, EMO.calm);
     if (e === 'happy') G2.happy = 1; else if (e === 'closed') G2.lid = 1; else if (e === 'rage') Object.assign(G2, { lid: 0.42, tilt: 0.85, lidB: 0.08, pup: 0.75 });
     else if (e === 'wide') Object.assign(G2, { open: 1.18, pup: 0.6, lid: 0 });
@@ -207,7 +207,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     else if (b === 'raised') Object.assign(G2, { by: 0.128, bin: 0.01, bout: 0.004, arch: 0.016, lid: e === 'normal' ? 0.05 : G2.lid });
     else if (b === 'sad') Object.assign(G2, { by: 0.104, bin: 0.024, bout: -0.012, arch: 0.004, tilt: e === 'normal' ? -0.55 : G2.tilt, lid: e === 'normal' ? 0.36 : G2.lid });
     G2.mouth = { dash: 'flat', none: 'flat', smile: 'smile', o: 'o', shout: 'shout', grim: 'grim', zigzag: 'zigzag', tears: 'sad', smirk: 'smirk', frown: 'sad', sad: 'sad', teeth: 'zigzag', snarl: 'zigzag', line: 'line' }[m] || 'flat';   // neutral = 'flat' (the core 'line' curves up and reads smug)
-    G2.tears = m === 'tears' ? 1 : 0;
+    G2.tears = m === 'tears' ? 1 : 0; G2.blush = x.includes('blush') ? 1 : 0; G2.sweat = x.includes('sweat') ? 1 : 0;
     return G2;
   }
   // a face track: [[t, words or G2, blendSec], ...], blinks [t...], darts [[t, lx, ly]]
@@ -294,7 +294,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     const Mh = mul(Mc, Rz(p.hyw - p.twist * 0.6), Ry(hp - p.lean * 0.45), Rx(p.hr));
     J.Mh = Mh; J.hc = neck.clone().add(ap(Mc, 0.015 * s, 0, D.neck * s)).add(ap(Mh, 0, 0, D.headR * 0.93 * s));
     for (const [sn, sd] of [['L', 1], ['R', -1]]) {
-      const sh = neck.clone().add(ap(Mc, 0, sd * D.shW * s, -0.06 * s));
+      const sh = neck.clone().add(ap(Mc, (p.slump || 0) * 0.05 * s, sd * D.shW * s * (1 - (p.slump || 0) * 0.15), (-0.06 + (p.shrug || 0) * 0.06) * s));   // shrug: shoulders up (+) / dropped (-); slump: rolled forward
       const hl = p[sn + 'H'], ground = V3(hip.x, hip.y, home.z);
       let hand = ground.clone().add(ap(Y, hl[0] * s, hl[1] * s, (hl[2] + (p.hz - 0.8)) * s + bob));
       if (ch.ht && ch.ht[sn]) { const [tw, w] = ch.ht[sn](t, J); if (w > 0) hand.lerp(tw, w); }
@@ -402,6 +402,8 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     for (const sd of [-1, 1]) { if (!sp.noBrows) brow(F, sd, G2); if (sp.humanEyes) eyeHuman(F, sd, G2, t); else eye(F, sd, G2, t); if (sp.lashes) lashes(F, G2, sd); }
     mouthX(F, G2, t, sp.mouthSide || 1);
     if (G2.tears) tears(F, t);
+    if (G2.blush > 0.05) for (const sd of [-1, 1]) F.fan(ell(sd * 0.112, -0.066, 0.03 * G2.blush, 0.013 * G2.blush, 14), 5, 0.0035);   // cheeks flush
+    if (G2.sweat > 0.05) { F.fan(ell(0.152, 0.07 - (t * 0.04) % 0.04, 0.011, 0.017, 10), 4, 0.005); }   // a drop at the temple
     if (sp.faceFg) sp.faceFg(F, G2, t, ch);
   }
   function skirt(ch, mat, o, hem = 0, hemMat = null) { const m = M(new THREE.BufferGeometry(), mat, ch.spec.ol ?? 0.011); const sk = { mesh: m, o }; if (hem) { sk.hem = hem; sk.hemMesh = M(new THREE.BufferGeometry(), hemMat || mat, 0.003); } ch.skirts.push(sk); return sk; }

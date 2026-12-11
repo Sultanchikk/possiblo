@@ -262,12 +262,13 @@ let K_BLIND = true;                                         // Kirito's blindfol
 let CALM = 0;                                               // default stance: 0 = fighter's knee bounce (old films), 1 = calm (absorb_touch and later: docs/MOTION_RULES.md §2c)
 let K_BAND = true;
 let SMEAR_MIN = 4.5; // hand speed (m/s) above which the fast-hand smear shows; set ~9 in scenes without real strikes (runs read as knives)                                          // Kirito's head band with tails; false = no band (absorb_touch, user 2026-12-11)
+let K_LIPS = null;                                          // optional lip-sync: t => engine mouth name or null (lib/lmkit.js)
 let POSE_LIFE = null;                                       // optional life layer: (who, pose, t) => pose (lib/life.js)
 let K_FACE = [[[0, 'calm']], [], []];                       // [emotion keys, blink times, eye darts]
 
 
 const HOME = { K: [V3(-0.62, 0, 0), 0], C: [V3(0.82, 0, 0), Math.PI] };
-const BASE = { wL: [0, 0, 0, 0], wR: [0, 0, 0, 0], puL: 0, puR: 0, hx: 0, hy: 0, hz: 0.8, yaw: 0, pitch: 0, lean: 0.12, twist: -0.32, roll: 0, hp: 0.04, hyw: 0, hr: 0,
+const BASE = { wL: [0, 0, 0, 0], wR: [0, 0, 0, 0], puL: 0, puR: 0, hx: 0, hy: 0, hz: 0.8, yaw: 0, pitch: 0, lean: 0.12, twist: -0.32, roll: 0, hp: 0.04, hyw: 0, hr: 0, shrug: 0, slump: 0,
   LH: [0.30, 0.085, 1.37], RH: [0.19, -0.075, 1.33], LF: [0.17, 0.12], RF: [-0.21, -0.12],
   air: 0, LFa: [0.06, 0.1, -0.84], RFa: [-0.04, -0.1, -0.84], idle: 1, aL: 0, aR: 0, poleL: [-0.25, 0.4, -1.0], poleR: [-0.25, -0.4, -1.0],
   LFz: 0, RFz: 0, stepH: 0.09, cL: 0.35, cR: 0.35, ixL: 0, ixR: 0, prL: 0, prR: 0, wfL: 0, wfR: 0 };   // Kirito's hands: finger curl 0 open .. 1 fist, index straight 0..1 (point/touch), pronation (rad, palm turns down), wrist flex (rad, toward the palm)
@@ -308,7 +309,7 @@ function rig(who, t) {
   const Mh = mul(Mc, Rz(p.hyw - p.twist * 0.6), Ry(hp - p.lean * 0.45), Rx(p.hr));
   J.Mh = Mh; J.hc = neck.clone().add(ap(Mc, 0.015, 0, DIM.neck)).add(ap(Mh, 0, 0, R_HEAD * 0.93));
   for (const [s, sd] of [['L', 1], ['R', -1]]) {
-    const sh = neck.clone().add(ap(Mc, 0, sd * DIM.shW, -0.06));
+    const sh = neck.clone().add(ap(Mc, (p.slump || 0) * 0.05, sd * DIM.shW * (1 - (p.slump || 0) * 0.15), -0.06 + (p.shrug || 0) * 0.06));   // shrug / slump (acting)
     const hl = p[s + 'H'], ground = V3(hip.x, hip.y, home.z);
     let hand = ground.clone().add(ap(Y, hl[0], hl[1], hl[2] + (p.hz - 0.8) + bob));
     const aim = p['a' + s];
@@ -423,7 +424,7 @@ function buildFace(who, t) {
     // grey walrus moustache
     for (const s of [-1, 1]) F.fan([[0.004 * s, -0.062], [0.03 * s, -0.056], [0.062 * s, -0.07], [0.078 * s, -0.096], [0.06 * s, -0.088], [0.034 * s, -0.082], [0.004 * s, -0.078]], 9, 0.0058);
     sweat(F, t, T_CATCH + 0.1, 0.16, 0.1); }
-  else { const G2 = emoTrack(K_FACE, t); if (!K_BLIND) for (const s of [-1, 1]) { brow(F, s, G2); eye(F, s, G2, t); } mouth(F, G2, t, -1); plaster(F); sweat(F, t, T_BIG + 0.05, -0.17, 0.02); }
+  else { const G2 = emoTrack(K_FACE, t); if (K_LIPS) { const lm = K_LIPS(t); if (lm) G2.mouth = lm; } if (!K_BLIND) for (const s of [-1, 1]) { brow(F, s, G2); eye(F, s, G2, t); } mouth(F, G2, t, -1); plaster(F); if (G2.blush > 0.05) for (const sd of [-1, 1]) F.fan(ell(sd * 0.112, -0.066, 0.03 * G2.blush, 0.013 * G2.blush, 14), 5, 0.0035); if (G2.sweat > 0.05) F.fan(ell(0.152, 0.07, 0.011, 0.017, 10), 4, 0.005); sweat(F, t, T_BIG + 0.05, -0.17, 0.02); }
   return F;
 }
 

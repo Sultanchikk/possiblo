@@ -19,6 +19,18 @@ const out3d = () => { if (QA_RUN) return; gl.render(scene, cam); g.globalComposi
 const TLC = LM_TL[String(CHUNK)];
 //#include lib/life.js
 LIFE.segs = TLC.segs; POSE_LIFE = lifeK;
+// ---------------------------------------------------------------- acting kit (user 2026-12-11: "чтобы я чувствовал живость"; example: lm10 ACT)
+//#include scenes/data/lm_lips.js
+// real lip-sync from the audio: one track per spoken segment of `who` (the slice of the clip that plays then)
+const lipsFor = who => TLC.segs.filter(sg => sg[5] === who && LM_LIPS[sg[1].replace('.mp3', '')]).map(sg => ({ t0: sg[0], fps: 30, mouth: LM_LIPS[sg[1].replace('.mp3', '')].slice(Math.round(sg[2] * 30), Math.round(sg[3] * 30)) }));
+const KLIPS = lipsFor('kirito'), K_LIPMAP = { mm: 'line', eh: 'teeth', ah: 'o', o: 'o', oo: 'o' };
+K_LIPS = t => { const L = KLIPS.find(l => t >= l.t0 && t < l.t0 + l.mouth.length / 30); return L ? K_LIPMAP[L.mouth[Math.floor((t - L.t0) * 30)]] : null; };
+// pose shorthands with the life layer off (hand-acted beats): MP = person pose, KP = Kirito pose
+const MP = kw => P0(Object.assign({ life: 0 }, kw));
+const KP = kw => add(KST, Object.assign({ life: 0 }, kw));
+// a hand-held camera: small breathing drift (no shake)
+const hh = (t, a = 1) => V3(0.006 * Math.sin(t * 1.3), 0.006 * Math.sin(t * 1.7 + 1), 0.005 * Math.sin(t * 2.1 + 2)).multiplyScalar(a);
+const actCam = (pos, tgt, lens, t) => look(pos.add(hh(t)), tgt.add(hh(t + 7, 0.6)), lens);
 const SEG = i => TLC.segs[i];                     // [t0, file, s0, s1, line, speaker, text]
 const SEGT = i => [TLC.segs[i][0], TLC.segs[i][0] + TLC.segs[i][3] - TLC.segs[i][2]];
 const BEAT = line => TLC.beats.find(b => b[2] === line);
@@ -109,7 +121,7 @@ const kHead = t => rig('K', t).hc.clone();
 const rel = (J, f, s2, u) => J.hc.clone().add(ap(J.Y, f, s2, u));
 // people (cast kit). P0 = stand; SITP = seated (feet on the floor at home z, hips on a 0.47 m seat)
 const SITP = (kw = {}) => P0(Object.assign({ hz: 0.55, hx: -0.04, lean: 0.06, hp: 0.02, LF: [0.36, 0.14], RF: [0.33, -0.14], LH: [0.3, 0.18, 0.95], RH: [0.3, -0.18, 0.95], LHc: CURL.relax, RHc: CURL.relax }, kw));
-function person(name, kind, o) { const ch = kind === 'townsfolk' ? CK.townsfolk(o.seed || 1, Object.assign({ umbrella: false }, o)) : CK.person(kind, o); ch.who = name; ch.life = (p, t) => lifeApply(name, p, t, (o.seed || 0) + name.length * 3); CK.pose(ch, 0);
+function person(name, kind, o) { const ch = kind === 'townsfolk' ? CK.townsfolk(o.seed || 1, Object.assign({ umbrella: false }, o)) : CK.person(kind, o); ch.who = name; ch.life = (p, t) => lifeApply(name, p, t, (o.seed || 0) + name.length * 3); ch.lips = lipsFor(name); CK.pose(ch, 0);
   if (kind && String(kind).startsWith('lilia')) for (const m of ch.all) m.traverse && m.traverse(o => { const U = o.material && o.material.userData && o.material.userData.U; if (U && U.uBase.value.r > 0.75 && U.uBase.value.g > 0.72 && U.uBase.value.b > 0.65 && !(o.parent && o.parent.isGroup && o.parent.userData && o.parent.userData.shoe)) { U.uBase.value = hex('#cdbb98'); U.uRimAmt.value = 0.0; } });   // the white tee under her cardigan bloomed into a glowing hole (critic lm06)
   GRP[name] = ch.all.concat([ch.o.face], ch.skirts.map(s => s.mesh), ch.skirts.filter(s => s.hemMesh).map(s => s.hemMesh), Object.values(ch.held)).filter(Boolean); return ch; }
 const CASTL = [];
