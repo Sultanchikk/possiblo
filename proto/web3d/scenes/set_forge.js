@@ -14,7 +14,7 @@ const TESTS = [
   // 1 c07_s001: LOW behind the anvil toward the open door, night rain, blue door light
   { v: 'night_rain', cam: [V3(-1.25, 5.3, 0.78), V3(4.0, 1.8, 1.15), 20], k: true },
   // 2 insert: the sky-iron hammer on the bent nail, fire light
-  { v: 'fire', cam: [V3(0.55, 5.1, 1.95), V3(0.2, 5.94, 2.12), 50], k: false },
+  { v: 'fire', cam: [V3(0.62, 5.0, 2.05), V3(0.2, 5.94, 2.02), 40], k: false },
   // 3 day: window shaft with dust, fire on the left; view across the anvil to the hearth
   { v: 'day', cam: [V3(3.0, 1.2, 1.4), V3(-1.4, 4.6, 1.0), 20], k: false },
   // 4 embers + oil lamp + blue broken door
