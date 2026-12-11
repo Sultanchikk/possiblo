@@ -581,7 +581,7 @@ shot(21.24, 22.64, 'garage', (k, d) => {
 // ---- s013 (22.64-25.01) XCU: his clear face, the bulb bent into a rainbow through his cheek | over Lilia's shoulder: the calendar JUNE through his chest, she copies the date
 const GLS = ['glass', null, 60, V3(0, 0, -9)];
 shot(22.64, 23.62, 'garage', (k, d) => {
-  paneOn(); const J = K(k, KGLASS_H, [[0, add(KGT[0][1], { LH: [0.3, 0.2, 0.95], cL: 0.4, ixL: 0, hp: 0.0, hyw: -0.15 })]], [[[0, 'awe'], [0.5, 'smug', 0.25]], [0.7], [[0, 0, 0.2], [0.45, -0.6, 0.2]]], { bareL: true, mat: GLS }); GLASS2D = 0.6;
+  paneOn(); const J = K(k, KGLASS_H, [[0, add(KGT[0][1], { LH: [0.3, 0.2, 0.95], cL: 0.4, ixL: 0, hp: 0.0, hyw: -0.15 })]], [[[0, 'awe'], [0.5, 'smug', 0.25]], [0.7], [[0, 0, 0.2], [0.45, -0.6, 0.2]]], { bareL: true, mat: GLS }); GLASS2D = 0.6; KC.faceMats[0].color.copy(KC.faceBase[0]);   /* XCU: white eyes with black pupils read on clear glass (dark-ink whites read as sunglasses) */
   const bulb = window.BULB.position.clone(), dir = J.hc.clone().sub(bulb).normalize(); const cp = J.hc.clone().addScaledVector(dir, 0.75).add(V3(0.12, 0, 0));
   look(cp.clone().add(V3(-0.04 * k, 0, 0)), J.hc.clone().lerp(bulb, 0.15), 38 + 4 * k);
   over(() => { const [bx, by] = P2(bulb), [hx, hy] = P2(J.hc); bulbRainbow(lerp(bx, hx, 0.4), lerp(by, hy, 0.4), 230, 1); softDot(bx, by, 160, 'rgba(255,220,150,A)', 0.5); });
