@@ -62,7 +62,7 @@ function stoneSkin(m0) {
       float k = 1.0 - smoothstep(uR - 0.012, uR + 0.012, d);
       vec3 cc = mix(st, own, k);
       float seam = (1.0 - smoothstep(0.0, 0.018, abs(d - uR))) * step(0.01, uR);
-      cc = mix(cc, vec3(1.0, 0.86, 0.62), seam * 0.75);
+      cc = mix(cc, vec3(1.0, 0.86, 0.62), seam * 0.3);
       outgoingLight = cc;
       #include <opaque_fragment>`);
   };
@@ -84,7 +84,7 @@ CK.pose(VB, 0);
 const VHC = VB.o.head.position.clone();                                   // the stone head centre
 const cheek = () => { const J = CK.rigC(VB, 0); return J.hc.clone().add(ap(J.Mh, 0.045 * VB_S, 0.185 * VB_S, -0.05 * VB_S)); };
 // Kirito and Lilia on the summit: Kirito faces the stone face, a step from it; Lilia a step behind him
-const KC_AT = VHC.clone().addScaledVector(VL, 0.64).addScaledVector(VF, 0.12); KC_AT.z = Math.max(topAt(KC_AT.x, KC_AT.y), cheek().z - 1.42);
+const KC_AT = VHC.clone().addScaledVector(VL, 0.76).addScaledVector(VF, 0.14); KC_AT.z = Math.max(topAt(KC_AT.x, KC_AT.y), cheek().z - 1.42);
 const LC_AT = KC_AT.clone().addScaledVector(VL, 0.82).addScaledVector(VF, -0.1); LC_AT.z = Math.max(topAt(LC_AT.x, LC_AT.y) + 0.02, KC_AT.z - 0.22);   // on a ledge level with him, so the held hands meet
 console.log('summit', SUM.toArray().map(v => v.toFixed(2)), 'rockK', topAt(KC_AT.x, KC_AT.y).toFixed(2), 'rockL', topAt(LC_AT.x, LC_AT.y).toFixed(2), VHC.toArray().map(v => v.toFixed(2)), 'K', KC_AT.toArray().map(v => v.toFixed(2)), 'L', LC_AT.toArray().map(v => v.toFixed(2)));
 // ================================================================ Kirito: world targets for hands, foot heights (scene extension of the core rig; request ch-f #1)
@@ -171,7 +171,7 @@ function hammer(t) {
   if (t < HAM_T0) { const gl = KC.o.glR, X = V3(1, 0, 0).applyQuaternion(gl.quaternion), Y = V3(0, 1, 0).applyQuaternion(gl.quaternion), Z = X.clone().cross(Y);
     HAM.position.copy(gl.position).addScaledVector(Z, -0.022).addScaledVector(X, 0.012); HAM.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z)); HAM.visible = true; HAM.userData.p0 = HAM.position.clone(); HAM.userData.q0 = HAM.quaternion.clone(); return; }
   const k = t - HAM_T0, z = HAM.userData.p0.z - 4.9 * k * k, inW = z < 0.05;
-  HAM.position.copy(HAM.userData.p0).add(V3(-0.15 * k, 0, 0)); HAM.position.z = inW ? Math.max(-0.6, 0.05 - (k - Math.sqrt((HAM.userData.p0.z - 0.05) / 4.9)) * 0.9) : z;
+  HAM.position.copy(HAM.userData.p0).add(V3(-0.9 * Math.min(k, 0.9), 0, 0)); HAM.position.z = inW ? Math.max(-0.6, 0.05 - (k - Math.sqrt((HAM.userData.p0.z - 0.05) / 4.9)) * 0.9) : z;
   HAM.quaternion.copy(HAM.userData.q0).multiply(new THREE.Quaternion().setFromAxisAngle(V3(0, 0, 1), k * 2.2)); HAM.visible = HAM.position.z > -0.5;
 }
 // the right glove after his teeth pull it off: an empty glove that falls down the rock
@@ -243,9 +243,9 @@ const VD0 = P0({ hz: 0.27, lean: 0.3, hp: 0.25, LF: [-0.4, 0.12], RF: [-0.38, -0
 VH.home = [DV, YAW_D]; VH.keys = t => { const sh = 0.006 * Math.sin(t * 41) + 0.004 * Math.sin(t * 27 + 1); return PK(VD0, { hz: VD0.hz + sh * 0.5, hp: VD0.hp + sh * 2 - (t > 59.4 ? 0.2 * ss((t - 59.4) / 0.3) : 0), hyw: t > 59.4 ? 0.25 * ss((t - 59.4) / 0.4) : 0 }); };
 VH.face = withLips([[[0, 'normal, sad, tears'], [59.3, 'normal, sad, tears', 0.2]], [58.2, 60.5], [[57.4, 0.2, -0.4], [59.35, 0.6, 0.1]]], 'vey');
 // ================================================================ faces
-VB.face = withLips([[[0, 'normal, sad, dash'], [7.1, 'normal, sad, dash'], [7.5, 'closed, sad, dash', 0.9], [14.3, 'normal, frown, dash', 0.25], [15.6, 'normal, sad, dash', 0.3],
-  [20.6, 'normal, sad, tears', 0.2], [22.0, 'normal, sad, dash', 0.3], [26.15, 'wide, raised, o', 0.08], [27.4, 'normal, raised, dash', 0.25], [28.7, 'closed, sad, dash', 0.35],
-  [39.3, 'closed, level, dash', 0.4], [40.55, 'closed, level, o', 0.25], [41.3, 'closed, level, dash', 0.3], [54.0, 'normal, sad, tears', 0.4]],
+VB.face = withLips([[[0, 'normal, sad, frown'], [7.1, 'normal, sad, frown'], [7.5, 'closed, sad, frown', 0.9], [14.3, 'normal, frown, frown', 0.25], [15.6, 'normal, sad, frown', 0.3],
+  [20.6, 'normal, sad, tears', 0.2], [22.0, 'normal, sad, frown', 0.3], [26.15, 'wide, raised, o', 0.08], [27.4, 'normal, raised, frown', 0.25], [28.7, 'closed, sad, frown', 0.35],
+  [39.3, 'closed, level, frown', 0.4], [40.55, 'closed, level, o', 0.25], [41.3, 'closed, level, frown', 0.3], [54.0, 'normal, sad, tears', 0.4]],
   [1.2, 4.6, 6.2, 10.0, 12.5, 16.9, 19.0, 21.4, 23.5, 25.5, 27.9, 28.2, 28.45], [[0, 0, 0.3], [9.0, 0.3, -0.3], [14.35, -0.7, -0.2], [17.0, -0.6, -0.4], [21.0, 0, -0.1], [26.2, -0.2, 0.1], [54.4, 0.0, 0.0]]], 'vey');
 LIL.face = withLips([[[0, 'normal, sad, dash'], [15.8, 'normal, frown, grim', 0.12], [16.2, 'normal, level, dash', 0.2], [17.3, 'normal, sad, dash', 0.3], [24.0, 'normal, frown, grim', 0.2],
   [28.6, 'normal, sad, dash', 0.3], [34.45, 'normal, level, dash', 0.15], [35.6, 'normal, frown, grim', 0.3], [48.8, 'normal, level, dash', 0.2], [50.45, 'normal, raised, smile', 0.25], [57.3, 'normal, sad, smile', 0.3]],
@@ -259,14 +259,14 @@ const T_LGRAB = 16.2, T_REV = T_LGRAB + 0.42, T_CONTACT = 28.6, COUNT = [34.62, 
 // how far the grey has climbed from his right palm (m): creeps, climbs, is pushed back each time Lilia's count goes on
 const GREY_KEYS = [[29.9, 0], [32.4, 0.07], [34.4, 0.12], [34.7, 0.05], [36.0, 0.18], [37.1, 0.42], [37.5, 0.16], [38.1, 0.12], [41.4, 0.16], [42.6, 0.24], [43.5, 0.3], [45.3, 0.08], [46.4, 0.38], [47.2, 0.1], [48.2, 0.42], [48.95, 0.12], [50.2, 0.05], [50.6, 0]];
 function greyAt(t) { if (t < GREY_KEYS[0][0] || t > 50.6) return 0; let i = 0; while (i + 1 < GREY_KEYS.length && GREY_KEYS[i + 1][0] <= t) i++; const [a, x] = GREY_KEYS[i], [b, y] = GREY_KEYS[Math.min(i + 1, GREY_KEYS.length - 1)];
-  let r = b > a ? lerp(x, y, EASE.io((t - a) / (b - a))) : x; if (t > 38.12 && t < 39.32) r = 0.08 + 0.55 * (0.5 + 0.5 * Math.sin((t - 38.12) * Math.PI * 2 * 1.6)) ; return r; }
+  let r = (b > a ? lerp(x, y, EASE.io((t - a) / (b - a))) : x) * 0.72;   /* the grey stays on the hand and forearm, never reaches his head */ if (t > 38.12 && t < 39.32) r = 0.08 + 0.55 * (0.5 + 0.5 * Math.sin((t - 38.12) * Math.PI * 2 * 1.6)) ; return r; }
 function kMaterial(t, J) {
   const head = J.hc;
   if (t < T_REV) { setMat('meteor'); SPREAD.uOrigin.value.copy(J.hip); SPREAD.uRadius.value = 9; SPREAD.uSeam.value = 0; faceMaterial(KC, 1, 'meteor'); return; }
   if (t < T_REV + 0.9) { setMat('skin', 'meteor'); const o = KC.o.glL.position; SPREAD.uOrigin.value.copy(o); const r = 2.1 * EASE.out(tr(t, T_REV, T_REV + 0.6)); SPREAD.uRadius.value = r; SPREAD.uSeam.value = 1;
     faceMaterial(KC, 1 - clamp((r - head.distanceTo(o) + 0.1) / 0.25, 0, 1), 'meteor'); return; }
   const gr = greyAt(t); faceMaterial(KC, 0, null);
-  if (gr > 0.001) { setMat('tungsten'); SPREAD.uOrigin.value.copy(KC.o.glR.position); SPREAD.uRadius.value = gr; SPREAD.uSeam.value = 1; return; }
+  if (gr > 0.001) { setMat('tungsten'); SPREAD.uOrigin.value.copy(KC.o.glR.position); SPREAD.uRadius.value = gr; SPREAD.uSeam.value = 0; return; }
   setMat('skin'); SPREAD.uRadius.value = 0; SPREAD.uSeam.value = 0;
 }
 // Vey's stone face turns back to skin from Kirito's palm (s023d on), then down his neck and arm (s030: his human hand rises)
@@ -288,7 +288,7 @@ const SHOTS = [
   { id: 's010', a: 15.89, b: 17.29, v: 'cooling', dof: 1, cam: u => [MEET_A.clone().add(V3(-1.75, 0.45, 0.42)), MEET_A.clone().add(V3(0.35, 0.05, 0.22)), 30] },
   { id: 's011', a: 17.29, b: 18.2, v: 'cooling', cam: u => { const f = V3(Math.cos(YAW_A), Math.sin(YAW_A), 0), r = V3(f.y, -f.x, 0); return [KA.clone().add(V3(-0.25, -1.7, 1.55)), KA.clone().add(V3(0, 0.1, 1.05)), 30]; } },
   { id: 's012', a: 18.2, b: 19.18, v: 'cooling', dof: 1, cam: u => { const J = rig('K', 18.7), f = V3(Math.cos(YAW_A), Math.sin(YAW_A), 0), r = V3(f.y, -f.x, 0); const m = J.wrR.clone().lerp(J.elR, 0.3); return [m.clone().addScaledVector(r, 0.25).addScaledVector(f, 0.55).add(V3(0, 0, -0.08)), m.clone().addScaledVector(f, 0.05), 32 + 8 * EASE.io(u)]; } },
-  { id: 's013', a: 19.18, b: 20.58, v: 'cooling', cam: u => { const p = HAM.position.clone(), p0 = HAM.userData.p0 || p; const q = V3(p.x, p.y, Math.max(p.z, -0.1)); return [q.clone().add(V3(-1.1, -1.5, 0.65 + 0.4 * (1 - u))), q.clone().add(V3(0, 0, 0.05)), 30]; } },
+  { id: 's013', a: 19.18, b: 20.58, v: 'cooling', cam: u => { const p = HAM.position.clone(), p0 = HAM.userData.p0 || p; const q = V3(p.x, p.y, Math.max(p.z, -0.1)); return [q.clone().add(V3(-0.7, -0.35, 1.3)), q.clone(), 34]; } },
   { id: 's014', a: 20.58, b: 22.08, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 0.95).add(V3(0, 0, -0.04)), VHC.clone().add(V3(0, 0, 0.0)), 42] },
   { id: 's015', a: 22.08, b: 24.08, v: 'cooling', mem: 'hands' },
   { id: 's016', a: 24.08, b: 26.18, v: 'cooling', cam: u => { const k = EASE.io(u); return [(c => { c.z = Math.max(c.z, topAt(c.x, c.y) + 0.5); return c; })(KC_AT.clone().addScaledVector(VF, 3.6).addScaledVector(VL, 0.9).add(V3(0, 0, lerp(-0.3, 0.8, k)))), KC_AT.clone().addScaledVector(VL, lerp(0.7, 0.2, k)).add(V3(0, 0, lerp(0.4, 1.1, k))), 30]; } },
