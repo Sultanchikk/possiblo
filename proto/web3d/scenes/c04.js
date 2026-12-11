@@ -166,11 +166,12 @@ const LIPS = {"bram_01":["mm","mm","mm","oo","oo","o","o","ah","ah","ah","mm","m
 LIPS.bram_03g = LIPS.bram_03.map(m => m === 'ah' || m === 'o' ? 'eh' : m);   // "Angry metal cracks." is a low grumble: cap the mouth at 'eh'
 LIPS.bram_04g = LIPS.bram_04.map(m => m === 'ah' || m === 'o' ? 'eh' : m);   // "Don't touch it." without looking up
 const BRAM = CK.person('bram', { home: [V3(-0.3, 4.3, 0), 0], keys: [[0, P0()]] });
+{ const hm = BRAM.o && BRAM.o.head && BRAM.o.head.material; const U = hm && hm.userData && hm.userData.U; if (U && U.uRimAmt) U.uRimAmt.value *= 0.25; else if (hm) { hm.userData.c04rim = true; } }   // Bram's head: weak rim (the bright lower rim arc read as a second wide grin)
 const HAM = CK.hammerProp(), TONGS = CK.tongsProp(); HAM.userData.gz = 0.035; TONGS.userData.gz = 0.035;
 const BRAM0 = P0({ lean: 0.14, hp: -0.1, hz: 0.76, LF: [0.08, 0.13], RF: [-0.14, -0.14] });
 const TONGSHOLD = PK(BRAM0, { LH: [0.24, 0.2, 0.9], LHc: CURL.grip, LHa: -0.12, poleL: [-0.5, 1, -0.3] });
 // Bram never looks up and never smiles: the 'normal, level, …' words (round eyes) become heavy-lidded and grim
-const bramGrim = w => { if (typeof w !== 'string' || !/^normal, level/.test(w)) return w; const m = w.split(',')[2].trim(); return { lid: 0.46, tilt: 0.2, lidB: 0.08, open: 0.92, pup: 0.72, lx: 0, ly: -0.25, by: 0.084, bin: -0.022, bout: 0.004, arch: -0.002, mouth: m === 'dash' ? 'line' : m }; };
+const bramGrim = w => { if (typeof w !== 'string' || !/^normal, level/.test(w)) return w; const m = w.split(',')[2].trim(); return { lid: 0.3, tilt: 0.0, lidB: 0.06, open: 1, pup: 0.8, lx: 0, ly: -0.2, by: 0.084, bin: -0.026, bout: 0.0, arch: -0.004, mouth: m === 'dash' || m === 'grim' ? 'down' : m }; }   /* stern, eyes open, mouth corners down (half-lids + level line read as a villain smirk) */;
 function B(k, home, keys, face, o = {}) { BRAM.home = home; BRAM.keys = keys; face = face || [[[0, 'normal, level, dash']], [], []]; BRAM.face = [face[0].map(e => [e[0], bramGrim(e[1]), ...e.slice(2)]), ...face.slice(1)]; BRAM._c.clear();
   BRAM.held = {}; if (o.hammer !== false) BRAM.held.R = HAM; if (o.tongs) BRAM.held.L = TONGS; BRAM.grip = { R: o.hammer !== false, L: !!o.tongs }; BRAM.ht = o.ht || {}; BRAM.gripDir = o.gripDir || {};
   BRAM.lips = o.lips ? [{ t0: o.lips[1], fps: 30, mouth: LIPS[o.lips[0]] }] : null;
@@ -623,7 +624,7 @@ shot(41.9, 44.44, 'forge:fire', (k, d) => {
 });
 // ---- s018 (44.44-46.96) level close on Bram through drifting steam: "Angry metal cracks." - then a beat of stillness
 shot(44.44, 46.96, 'forge:fire', (k, d) => {
-  const J = B(k, BANV, [[0, PK(TONGSHOLD, { RH: [0.3, -0.2, 0.9], RHc: CURL.grip, hyw: 0.45, hp: 0.0 })]], [[[0, 'rage, level, grim']], [2.1], [[0, 0, 0]]], { tongs: true, lips: ['bram_03g', 0.0] }); FORGE_LIVE.bar.visible = false;
+  const J = B(k, BANV, [[0, PK(TONGSHOLD, { RH: [0.3, -0.2, 0.9], RHc: CURL.grip, hyw: 0.45, hp: 0.0 })]], [[[0, 'normal, level, dash']], [2.1], [[0, 0, 0]]], { tongs: true, lips: ['bram_03g', 0.0] }); FORGE_LIVE.bar.visible = false;
   const f = FWD(J); look(J.hc.clone().addScaledVector(f, 0.9).add(V3(0, 0, 0.02)), J.hc.clone().add(V3(0, 0, -0.03)), 34);
   steam(k, J.hc.clone().addScaledVector(f, 0.45).add(V3(0, 0, -0.35)), [0.5, 0.5], 12, { size: 0.35, rise: 0.5, op: 0.35, rate: 0.25, drift: 0.2 });
 });
