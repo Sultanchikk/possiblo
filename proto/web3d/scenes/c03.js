@@ -770,10 +770,14 @@ shot(43.92, 44.55, 'garage', (k, d) => {
 });
 const NAILPOSE = sitFace({ LH: [0.4, 0.1, hz2(1.18)], RH: [0.36, -0.2, hz2(0.97)], cL: 0.35, ixL: 1, prL: 2.4, hp: 0.2 });
 shot(44.55, 45.6, 'garage', (k, d) => {
-  K(k, KSEAT, [[0, NAILPOSE]], [[[0, 'sadK']], [], []], { bareL: true }); const n = KC.o.nl0L, nz = V3(0, 0, 1).applyQuaternion(n.quaternion);
-  look(n.position.clone().addScaledVector(nz, 0.2).add(V3(0.03, 0, 0.03)), n.position, 50 + 6 * k);
-  over(() => { const [x, y] = P2(n.position); g.save(); g.globalCompositeOperation = 'lighter'; softDot(x, y, 90, 'rgba(255,210,140,A)', 0.55); g.strokeStyle = 'rgba(255,240,190,0.95)'; g.lineWidth = 4; g.beginPath();
-    for (let i = 0; i <= 12; i++) { const u = i / 12; g.lineTo(x - 30 + u * 60, y + 6 * Math.sin(u * Math.PI * 4)); } g.stroke(); g.restore(); });
+  K(k, KSEAT, [[0, NAILPOSE]], [[[0, 'sadK']], [], []], { bareL: true }); const n = KC.o.nl0L, nz = V3(0, 0, 1).applyQuaternion(n.quaternion), fx = V3(1, 0, 0).applyQuaternion(n.quaternion);
+  look(n.position.clone().addScaledVector(nz, 0.32).addScaledVector(fx, -0.06).add(V3(0, 0, 0.04)), n.position.clone().addScaledVector(fx, -0.03), 40 + 4 * k);   /* the whole index finger, nail up, the bulb glow behind */
+  KNL.visible = true; KNL.position.copy(n.position).addScaledVector(nz, 0.15).add(V3(0, 0, 0.12)); POST.push(() => { KNL.visible = false; });
+  pre(() => { const [x, y] = P2(n.position.clone().addScaledVector(nz, -0.3)); g.save(); g.globalCompositeOperation = 'lighter'; softDot(x, y, 320, 'rgba(255,200,120,A)', 0.5); g.restore(); });   /* the bulb's glow behind the finger */
+  over(() => { const [x, y] = P2(n.position), [xa, ya] = P2(n.position.clone().addScaledVector(fx, 0.011)), r = Math.max(26, Math.hypot(xa - x, ya - y)), an = Math.atan2(ya - y, xa - x);
+    g.save(); g.translate(x, y); g.rotate(an); g.globalCompositeOperation = 'lighter'; softDot(0, 0, r * 2.2, 'rgba(255,210,140,A)', 0.5); g.globalCompositeOperation = 'source-over';
+    g.strokeStyle = 'rgba(230,250,255,0.95)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-r, -r * 0.62); g.lineTo(r * 0.55, -r * 0.62); g.quadraticCurveTo(r * 1.05, 0, r * 0.55, r * 0.62); g.lineTo(-r, r * 0.62); g.stroke();   /* the nail's edge: a rounded plate */
+    g.strokeStyle = 'rgba(255,236,170,1)'; g.shadowColor = '#ffb040'; g.shadowBlur = 12; g.lineWidth = 4; g.beginPath(); for (let i = 0; i <= 16; i++) { const u = i / 16; g.lineTo(-r * 0.7 + u * r * 1.3, r * 0.22 * Math.sin(u * Math.PI * 5)); } g.stroke(); g.restore(); });   /* the filament seen through it */
 });
 const KNL = new THREE.PointLight(0xfff0d8, 2.5, 0.6, 2); KNL.visible = false; scene.add(KNL);   // key light on the rubber knuckle (s026c)
 shot(45.6, 47.5, 'garage', (k, d) => {
