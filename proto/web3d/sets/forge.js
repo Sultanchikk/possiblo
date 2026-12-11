@@ -437,7 +437,7 @@ function buildForge() { const n0__ = scene.children.length; try {
 }
 
 const FORGE_SKIES = {};
-function forgeSkyTex(k) { if (FORGE_SKIES[k]) return FORGE_SKIES[k]; const st = k === 'dusk' ? [[0, '#0c1236'], [0.4, '#22306a'], [0.5, '#6a5a8a'], [0.53, '#c8805a'], [0.56, '#2a2440'], [1, '#0a0a14']] : [[0, '#04060e'], [0.45, '#10162a'], [0.5, '#2a2440'], [0.54, '#140e1a'], [1, '#06060a']];
+function forgeSkyTex(k) { if (FORGE_SKIES[k]) return FORGE_SKIES[k]; const st = k === 'dawn' ? [[0, '#6a7890'], [0.42, '#9aa6b8'], [0.5, '#d8d4cc'], [0.53, '#e8d8c0'], [0.56, '#8a8c94'], [1, '#4a4c54']] : k === 'dusk' ? [[0, '#0c1236'], [0.4, '#22306a'], [0.5, '#6a5a8a'], [0.53, '#c8805a'], [0.56, '#2a2440'], [1, '#0a0a14']] : [[0, '#04060e'], [0.45, '#10162a'], [0.5, '#2a2440'], [0.54, '#140e1a'], [1, '#06060a']];
   return FORGE_SKIES[k] = texCanvas(64, 512, (c, w, h) => { const g2 = c.createLinearGradient(0, 0, 0, h); st.forEach(([u, col]) => g2.addColorStop(u, col)); c.fillStyle = g2; c.fillRect(0, 0, w, h); const rr = rng(3); for (let i = 0; i < 12; i++) { c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(0, h * (0.2 + rr() * 0.28), w, 3 + rr() * 8); } }); }
 function forgeWinTex(lit) { return texCanvas(48, 72, (c, w, h) => { const g3 = c.createLinearGradient(0, 0, 0, h); if (lit) { g3.addColorStop(0, '#ffd8a0'); g3.addColorStop(1, '#c86a30'); } else { g3.addColorStop(0, '#3a4258'); g3.addColorStop(1, '#1a1e2a'); } c.fillStyle = g3; c.fillRect(0, 0, w, h);
   if (lit) { c.fillStyle = 'rgba(90,40,20,.55)'; c.fillRect(0, 0, w * 0.28, h); c.fillRect(w * 0.72, 0, w * 0.28, h); } else { c.fillStyle = 'rgba(200,210,230,.2)'; c.beginPath(); c.moveTo(w * 0.1, 0); c.lineTo(w * 0.5, 0); c.lineTo(0, h * 0.6); c.closePath(); c.fill(); }
@@ -657,12 +657,14 @@ function forgeSetVariant(name) {
   FORGE_LIVE.leaves.visible = ['autumn', 'snow', 'spring'].includes(FORGE_VAR.season); FORGE_LIVE.leaves.material.color = hex(FORGE_VAR.season === 'snow' ? '#ffffff' : FORGE_VAR.season === 'spring' ? '#ffd0e0' : '#ffa030');
   FORGE_LIVE.bar.visible = FORGE_VAR.bar > 0; FORGE_LIVE.lampFlame.forEach(m => m.visible = FORGE_VAR.lamp > 0);
   FORGE_LIVE.lanternGlass.material.opacity = FORGE_VAR.lantern > 0 ? 0.55 : 0.5; FORGE_LIVE.lanternGlass.material.color = hex(FORGE_VAR.lantern > 0 ? '#ffd890' : '#2a2620');
-  for (const m of FORGE_LIVE.ext) m.visible = !m.userData.extOnly || !!FORGE_VAR.ext; FORGE_LIVE.skyDome.visible = !!FORGE_VAR.ext;
-  FORGE_LIVE.skyM.map = forgeSkyTex(FORGE_VAR.ext ? (FORGE_VAR.sky > 0.5 ? 'dusk' : 'night') : 'night'); FORGE_LIVE.skyM.needsUpdate = true; for (const m of FORGE_LIVE.cellar) m.visible = !!FORGE_VAR.cellar; FORGE_LIVE.shafts.cellar.visible = !!FORGE_VAR.cellar;
+  for (const m of FORGE_LIVE.ext) m.visible = !m.userData.extOnly || !!FORGE_VAR.ext; FORGE_LIVE.skyDome.visible = !!FORGE_VAR.ext || name === 'dawn';   // dawn: a pale morning sky behind the open door (was black night)
+  FORGE_LIVE.skyM.map = forgeSkyTex(name === 'dawn' ? 'dawn' : FORGE_VAR.ext ? (FORGE_VAR.sky > 0.5 ? 'dusk' : 'night') : 'night'); FORGE_LIVE.skyM.needsUpdate = true; for (const m of FORGE_LIVE.cellar) m.visible = !!FORGE_VAR.cellar; FORGE_LIVE.shafts.cellar.visible = !!FORGE_VAR.cellar;
   if (FORGE_VAR.ext) { FORGE_LIVE.oppWins.forEach((m, k) => m.visible = k % 3 !== 1); FORGE_LIVE.extWin.material.color = hex(FORGE_VAR.sky > 0.5 ? '#8a5a34' : '#c88040'); FORGE_LIVE.cobM.color = hex(FORGE_VAR.rain ? '#9a98a8' : '#c8bcb0'); }
   FORGE_LIVE.lights.sky.intensity = 1.6 * (FORGE_VAR.sky || 0); FORGE_LIVE.lights.sky.visible = !!FORGE_VAR.ext; FORGE_LIVE.lights.extFill.intensity = FORGE_VAR.ext ? 0.9 : 0; FORGE_LIVE.lights.extFill.visible = !!FORGE_VAR.ext; FORGE_LIVE.lights.doorGlow.intensity = FORGE_VAR.ext ? 110 : 0; FORGE_LIVE.lights.laneLamp.intensity = FORGE_VAR.ext ? 14 : (FORGE_VAR.doorAng > 0.5 && FORGE_VAR.grade !== 'dawn' ? 10 : 0);
   FORGE_LIVE.lights.cellar.intensity = FORGE_VAR.cellar ? 30 : 0; FORGE_LIVE.lights.cellar.visible = !!FORGE_VAR.cellar; FORGE_LIVE.lights.cellarFill.intensity = FORGE_VAR.cellar ? 1.6 : 0; FORGE_LIVE.lights.cellarFill.visible = !!FORGE_VAR.cellar;
-  FORGE_BG = hex(FORGE_VAR.ext ? (FORGE_VAR.sky > 0.5 ? '#2a3a70' : '#0c1020') : '#050307');
+  FORGE_BG = hex(name === 'dawn' ? '#a4acb8' : FORGE_VAR.ext ? (FORGE_VAR.sky > 0.5 ? '#2a3a70' : '#0c1020') : '#050307');
+  if (name === 'dawn') { (FORGE_LIVE.oppWins || []).forEach(m => m.visible = false);   // dawn lane seen through the door: pale cobbles in flat morning light
+    if (FORGE_LIVE.cobM) FORGE_LIVE.cobM.color = hex('#d8d4cc'); FORGE_LIVE.lights.extFill.intensity = 1.2; FORGE_LIVE.lights.extFill.visible = true; }   // no lit night windows across the lane at dawn
   FORGE_LIVE.outM.color = hex(name === 'dawn' ? '#b0b4bc' : name === 'moon' ? '#8090c0' : '#ffffff');
   if (FORGE_ROOT.visible) { scene.background = FORGE_BG; scene.fog = FORGE_FOG; }
 }

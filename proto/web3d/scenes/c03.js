@@ -283,8 +283,15 @@ const glassPass = () => GLS2.pass(), glassComposite = () => GLS2.composite(GLASS
 // motion QA (lead rule): node render3d.mjs c03 --stills /tmp/qa -77 prints CK.qa for every cast character in every shot it is visible in
 let QA_RUN = false;
 function runQA(fps = 10) { const CAST = [LIL, ...PROP.kids].filter(Boolean), list = [];
-  QA_RUN = true; for (const S of SH) { renderFrame(S.a + 0.02); for (const ch of CAST) if (ch.all && ch.all.some(m => m.visible)) list.push([ch, S.a + 0.02, S.b - 0.02]); }
-  const r = CK.qa(list, 0, 0, t => renderFrame(t), fps); QA_RUN = false; return r; }
+  QA_RUN = true; for (const S of SH) { renderFrame(S.a + 0.02); for (const ch of CAST) if (ch.all && ch.all.some(m => m.visible)) list.push([ch, S.a + 1.01 / fps, S.b - 0.02]); }
+  // the shots pose the cast on shot-local time k = t - S.a; CK.qa reads them on global t: after each frame, shift keys/home/holds to global time
+  const loc = (f, a) => typeof f === 'function' ? (tt, ...r) => f(tt - a, ...r) : f;
+  let saved = [];   // undo the previous frame's wrapping first (keys set once at load are not re-set by every shot)
+  const pre = t => { for (const [ch, K, H, ht, fo] of saved) { ch.keys = K; ch.home = H; ch.ht = ht; ch.fo = fo; } saved = [];
+    renderFrame(t); const S = SH.find(s => t >= s.a && t < s.b) || SH[SH.length - 1], a = S.a;
+    for (const ch of CAST) { saved.push([ch, ch.keys, ch.home, ch.ht && { ...ch.ht }, ch.fo && { ...ch.fo }]); if (ch.ht) ch.ht = { ...ch.ht }; if (ch.fo) ch.fo = { ...ch.fo }; const K0 = ch.keys; ch.keys = typeof K0 === 'function' ? tt => K0(tt - a) : tt => keyed(K0, tt - a); ch.home = loc(ch.home, a);
+      for (const o of [ch.ht, ch.fo]) if (o) for (const sd in o) o[sd] = loc(o[sd], a); } };
+  const r = CK.qa(list, 0, 0, pre, fps); QA_RUN = false; return r; }
 function renderFrame(t) {
   if (t === -77) { runQA(); return; }
   cache.clear(); const S = SH.find(s => t >= s.a && t < s.b) || SH[SH.length - 1], k = t - S.a;
@@ -376,11 +383,15 @@ shot(3.83, 6.7, 'garage', (k, d) => {
   // Lilia: walks in from the door (4 steps), turns to the bench, slaps the closed notebook down (2 frames), grins
   const walk = CK.walkKeys(0, 0, 6, { L: 0.38, T: 0.253, base: P0({ RH: [0.12, -0.18, 0.98], RHc: CURL.hold }), arm: 0.5 });   /* her stride fits her legs (QA LEG_STRETCH) */
   const end = kAt(walk, 1.52);
-  const up = PK(end, { yaw: 0.84, RH: [0.32, -0.22, 1.3], RHc: CURL.hold, twist: -0.15, lean: 0.06, hp: -0.1, RF: [end.RF[0] + 0.12, -0.16] });
+  // after the walk the home moves to where her hip arrived (same yaw), so the turn to the bench pivots on the spot instead of swinging her hip around the door
+  const H0 = [V3(-1.62, 4.02, 0), 0.735]; LIL.home = H0; LIL.keys = walk; LIL._c.clear(); const Je = CK.rigC(LIL, 1.52), H1 = [H0[0].clone().add(ap(Rz(H0[1]), end.hx * Je.s, end.hy * Je.s, 0)), 0.735];   /* exact hip offset, no idle sway */
+  const end1 = PK(end, { hx: 0, hy: 0, LF: [end.LF[0] - end.hx, end.LF[1] - end.hy], RF: [end.RF[0] - end.hx, end.RF[1] - end.hy] });
+  const up = PK(end1, { yaw: 0.84, RH: [0.32, -0.22, 1.3], RHc: CURL.hold, twist: -0.15, lean: 0.06, hp: -0.1, RF: [end1.RF[0] + 0.12, end1.RF[1] - 0.05] });
   const hit = PK(up, { RH: [0.46, -0.15, 0.96], lean: 0.22, twist: 0.05, hz: 0.76, hp: 0.15 });
-  const lk = walk.concat([[1.72, up, 'io'], [1.88, PK(up, { RH: [0.34, -0.22, 1.36] }), 'io'], [1.95, hit, 'snap'], [2.3, PK(hit, { lean: 0.12, hz: 0.79, RH: [0.38, -0.2, 0.98], RHc: CURL.open, hp: 0 }), 'out'],
-    [2.87, PK(hit, { lean: 0.08, hz: 0.79, RH: [0.3, -0.24, 0.9], RHc: CURL.relax, hp: -0.05, LH: [0.1, 0.22, 0.95], LHc: CURL.hold })]]);
-  const J = L(k, [V3(-1.62, 4.02, 0), 0.735], lk, [[[0, 'happy, level, smile'], [1.6, 'normal, raised, smile', 0.15], [2.0, 'happy, raised, smile', 0.1]], [0.9], [[0, 0.5, 0], [1.4, 0.7, -0.3], [2.1, 0.8, 0]]],
+  const lkB = [[0, end1], [1.6, end1], [1.72, up, 'io'], [1.88, PK(up, { RH: [0.34, -0.22, 1.36] }), 'io'], [1.95, hit, 'snap'], [2.3, PK(hit, { lean: 0.12, hz: 0.79, RH: [0.38, -0.2, 0.98], RHc: CURL.open, hp: 0 }), 'out'],
+    [2.87, PK(hit, { lean: 0.08, hz: 0.79, RH: [0.3, -0.24, 0.9], RHc: CURL.relax, hp: -0.05, LH: [0.1, 0.22, 0.95], LHc: CURL.hold })]];
+  const lk = t2 => t2 < 1.6 ? keyed(walk, t2) : keyed(lkB, t2);
+  const J = L(k, t2 => t2 < 1.6 ? H0 : H1, lk, [[[0, 'happy, level, smile'], [1.6, 'normal, raised, smile', 0.15], [2.0, 'happy, raised, smile', 0.1]], [0.9], [[0, 0.5, 0], [1.4, 0.7, -0.3], [2.1, 0.8, 0]]],
     { held: k < 1.95 ? { R: NBC } : {} });
   if (k >= 1.95) { NBC.visible = true; NBC.position.set(-0.12, 5.36, BENCH_Z + 0.008); NBC.quaternion.setFromEuler(new THREE.Euler(0, 0, 0.25)); NBC.rotation.set(Math.PI / 2, 0, 0.3); NBC.children[0].rotation.set(0, Math.PI / 2, 0); }
   else { NBC.children[0].rotation.set(0, 0, Math.PI / 2); }
@@ -395,9 +406,9 @@ shot(3.83, 6.7, 'garage', (k, d) => {
 // ---- s003b (6.70-8.95) top-down over the workbench: a paper bag HARDWARE, Lilia pulls the Friday items out one by one like a magician
 const path = (k, pts) => { if (k <= pts[0][0]) return pts[0][1].clone(); for (let i = 1; i < pts.length; i++) if (k <= pts[i][0]) { const [t0, a] = pts[i - 1], [t1, b] = pts[i]; return a.clone().lerp(b, EASE.io((k - t0) / (t1 - t0))); } return pts[pts.length - 1][1].clone(); };
 const ITEMS = {   // world paths of the three items (k local to s003b)
-  ball: [[0.12, V3(0.8, 5.46, 1.06)], [0.42, V3(0.62, 5.3, 1.42)], [0.58, V3(0.58, 5.3, 1.44)], [0.8, V3(0.12, 5.3, 1.01)]],
-  pane: [[0.82, V3(0.82, 5.5, 0.98)], [1.12, V3(0.72, 5.42, 1.22)], [1.28, V3(0.7, 5.42, 1.24)], [1.5, V3(0.42, 5.72, 0.95)]],
-  plank: [[1.52, V3(0.8, 5.45, 1.0)], [1.82, V3(0.95, 5.35, 1.38)], [1.95, V3(0.97, 5.35, 1.4)], [2.2, V3(1.38, 5.42, 0.96)]],
+  ball: [[0.12, V3(0.8, 5.46, 1.06)], [0.42, V3(0.62, 5.3, 1.42)], [0.58, V3(0.58, 5.3, 1.44)], [0.8, V3(0.5, 5.25, 1.0)]],
+  pane: [[0.82, V3(0.82, 5.5, 0.98)], [1.12, V3(0.85, 5.35, 1.2)], [1.28, V3(0.84, 5.35, 1.22)], [1.5, V3(0.8, 5.4, 0.95)]],   // set down within her reach (QA OVERREACH)
+  plank: [[1.52, V3(0.8, 5.45, 1.0)], [1.82, V3(0.95, 5.35, 1.38)], [1.95, V3(0.97, 5.35, 1.4)], [2.2, V3(1.2, 5.35, 0.96)]],   // every item stays within her short arms (QA OVERREACH)
 };
 function itemsAt(k) { const b = path(k, ITEMS.ball), pn = path(k, ITEMS.pane), pl = path(k, ITEMS.plank);
   PROP.ball.position.copy(b); PROP.ball.visible = k > 0.12; PROP.ball.rotation.set(k * 3, k * 2, 0);
@@ -730,10 +741,10 @@ const RET = [['rubber', 0], ['glass', 0.5], ['ice', 1.0], ['wood', 1.5]];
 shot(41.82, 43.92, 'garage', (k, d) => {
   const i = Math.min(3, Math.floor(k / 0.525)), kk = k - i * 0.525, [m] = RET[i];
   const J = K(k, KSEAT, [[0, KHOLD]], [[[0, 'calm']], [], [[0, 0.6, -0.4]]], { bareL: true, bareR: true, mat: ['skin', m, 2.1 * EASE.out(clamp((kk - 0.28) / 0.24, 0, 1)), HOLD_AT] });
-  L(k, [V3(0.92, 5.12, 0), Math.PI - 0.25], [[0, P0({ lean: 0.12, hp: 0.25, RHc: CURL.hold })]], [[[0, 'normal, level, dash']], [], [[0, 0, -0.5]]], { bareR: true, ht: { R: () => [KC.o.glR.position.clone().add(V3(0.01, 0.0, 0.04)), 1] } });   /* her hand lies over his (not inside it) */
+  L(k, [V3(0.8, 5.07, 0), Math.PI - 0.25], [[0, P0({ lean: 0.18, hp: 0.25, RHc: CURL.hold })]], [[[0, 'normal, level, dash']], [], [[0, 0, -0.5]]], { bareR: true, ht: { R: () => [KC.o.glR.position.clone().add(V3(0.01, 0.0, 0.04)), 1] } });   /* her hand lies over his (not inside it) */
   const marks = [MARK.freckle.position, KC.o.nl0L.position, MARK.knuckle.position, J.elL];
   const c = HOLD_AT.clone().lerp(i === 3 ? J.hc : marks[i], 0.25 * clamp(kk / 0.5, 0, 1));
-  const HP = KC.o.glR.position.clone(); look(HP.clone().add(V3(0.12, -0.42, 0.2)), HP.clone().add(V3(0.02, 0, 0.01)), 42);   /* tight on the real clasp */
+  const HP = KC.o.glR.position.clone(); look(HP.clone().add(V3(0.5, -0.72, 0.18)), HP.clone().add(V3(0.04, 0.02, 0.02)), 34);   /* side-on, perpendicular to the line between them: two arms meeting in a clasp */   /* tight on the real clasp */
   CLASPL.position.copy(HOLD_AT.clone().add(V3(0.15, -0.25, 0.25))); CLASPL.visible = true; POST.push(() => { CLASPL.visible = false; });
   over(() => FXC.touchCount(kk, { t0: 0, at: HP, r: 120, color: 'yellow', ticks: [0.07, 0.17, 0.27], pace: 'snap', tint: '#fff2b8' }));
   // ghost of the previous material on the frame edge (time-lapse look)

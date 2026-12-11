@@ -126,6 +126,9 @@ Every session adds what it learned here, so the next session starts smarter. New
 - A hold with weight 0 still measures the key target: key hands must be reachable on their own (the kneeling father's key hands were at the floor).
 - "Tip into the lake" from a wide behind the girl read as nothing, and the float spot was on the jetty → film a fall from where it lands (the water), check the landing point against the set plan, make the body stiff (straight pose + pitch).
 - Teeth on a glove: the hand stopped at the chest because the target was 20 cm under the mouth → put the fingertips at the mouth and check the profile still.
+- Chunks that pose the cast on shot-local time (c03/c04 `L()`/`B()` with k) were QA'd on global time, so QA reported nonsense (2x leg stretch) and hid real faults → in runQA shift keys/home/holds to global time per frame (and undo it before the next frame).
+- A turn (`yaw`) after a walk swung her hip a metre around the start point (yaw rotates the hip offset about `home`, feet stay) → after a walk, move `home` to where the hip arrived and zero hx/hy before turning.
+- Two heads merging into one blob in a two-shot (father leaning head-to-head with the boy) → the bodies were 50 cm apart; stand people where their heads stay apart and check the camera line through both heads.
 - Cast iron on the wood-grain pattern read as glass → each material needs its own surface cue (kmat pat 10: radiator fins); props must read as what they are (socks need a foot and stripes, not a capsule).
 ### ch-d, polish rounds 3-5 (stills + fresh critics)
 - **Give critics the real shot times.** The yml `t0` values are pre-merge and do not match the render; critics mapped frames to the wrong shots until handed `shots.js` times (dump them to a text file per chunk).
@@ -172,3 +175,8 @@ Every session adds what it learned here, so the next session starts smarter. New
 - (ch-e) **Effects follow the skin rule too:** cracks and fire on the hoodie read as "a cracked sweater" once clothes keep their colour → cracks on the face (head-sphere mapping), fire on hands/forearms.
 - (ch-e) **Overlay fade timing:** a ring re-shown in a later insert with `fadeAt` measured from its first start had already faded (c12 s029 showed no rings) → for a recap insert set fadeAt beyond the shot.
 - (ch-e) **Black on black:** a close-up of two black hands on a black face reads as nothing (c12 s030 attempt) → keep such contacts in a medium shot against a lighter background, or rim-light the hands.
+- A `//` comment pasted into the middle of a one-line statement silently comments out the rest of the line (×2 in one round: the page hung; `setBare` never ran) → inline notes in one-liners are `/* … */`, and syntax-check plus look at the result after every scripted edit.
+- A spot light strong enough to "read" turns black skin white (60 → 16) → check dark-skinned hands inside every new light.
+- A prop that switches from "on the floor" to "in the hand" in one frame teleports → blend position and rotation over the grab (0.3 s).
+- (×4 now) the mid-line `//` comment again: it silently disabled the giant's pose in c09 s021, its lights in s018, and Bram's hand scale in c08 → after any scripted edit, grep the touched files for `;   // ` followed by more code on the same line (`grep -n ';   //.*;' file`) before rendering.
+- (ch-e) **Inline `//` comments in one-line scene code:** an edit that inserts `// note` into a long single-line statement comments out the rest of the line (page fails with "Unexpected end of input", twice tonight) → use `/* … */` inside one-liners and run the syntax check (node --check on the assembled page) after every scripted edit.

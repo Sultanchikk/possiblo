@@ -8,6 +8,9 @@ The motion QA (`proto/boxing/qa_box.mjs`) catches what can be measured. The user
 3. Fix every finding that is real; re-render the frames; run the critic again on the fixed frames if anything big changed.
 4. Add each new kind of mistake it finds to the table in `docs/MOTION_RULES.md` §1 and, if it can be measured, to the motion QA.
 
+## When a chunk is at reference
+A chunk is at reference when a fresh critic finds no BLOCKER and the motion QA is clean. MINOR items are fixed if cheap and never hold a chunk back (each fresh critic always finds a few new ones, so a "zero items" bar never converges).
+
 ## Prompt (copy as is, fill the two placeholders)
 ```
 You are a strict animation director checking frames of a 2D cartoon fight before it goes to the client.
@@ -25,6 +28,8 @@ For every frame, look for anything a viewer would find illogical or creepy:
 - readability: a material that does not read lighter than black skin; an insert too dark or too tangled to read; a decorative prop that steals the eye; a mark that reads as a sticker;
 - scale: a giant that does not read as giant (no reference next to it); a creature that reads as a blob;
 - a 2-frame strike is easy to miss in a strip: check the frames around every impact.
-Report ONLY real problems, most serious first, as: time | what is wrong | why a viewer would notice | the fix (in pose terms: which limb, where to).
+Report ONLY real problems, most serious first, as: severity | time | what is wrong | why a viewer would notice | the fix (in pose terms: which limb, where to).
+Severity: BLOCKER = a viewer at normal speed would notice it or lose the story (wrong cause/effect, unreadable action, broken body, a missing story beat); MINOR = only visible on a paused frame.
+End with one line: VERDICT: AT REFERENCE (no BLOCKER) or NOT AT REFERENCE (n blockers).
 If a frame is fine, do not mention it. Do not praise. Do not invent problems to have something to say.
 ```
