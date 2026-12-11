@@ -67,7 +67,7 @@ function buildRiver() {
     sett.wrapS = sett.wrapT = THREE.RepeatWrapping; sett.repeat.set(3, 18);
     const dk = new THREE.Mesh(new THREE.PlaneGeometry(RIVER_BW - 0.6, RIVER_BL + 10), toon('#ffffff', '#2a2428', { map: sett, rimAmt: 0, mid: '#6a6260' })); dk.position.set(0, 0, RIVER_DECK + 0.01); dk.receiveShadow = true; scene.add(dk);
     const cop = toon('#9a9082', '#2e2a26', { rim: '#ffd0a8', rimAmt: 0.35, mid: '#6a6258' });
-    for (const sx of [-1, 1]) { const pm = toon('#ffffff', '#2e2826', { map: riverStoneTex(7 + sx, { moss: 25 }), rim: '#ffb890', rimAmt: 0.35, mid: '#6a605a' }); pm.map.wrapS = pm.map.wrapT = THREE.RepeatWrapping; pm.map.center.set(0.5, 0.5); pm.map.rotation = Math.PI / 2; pm.map.repeat.set(11.5, 0.25);   // box ±x faces: u runs along z, v along y, so the stone courses are turned to run along the parapet
+    for (const sx of [-1, 1]) { const pm = toon('#ffffff', '#2e2826', { map: riverStoneTex(7 + sx, { moss: 25 }), rim: '#ffb890', rimAmt: 0.35, mid: '#6a605a' }); pm.map.wrapS = pm.map.wrapT = THREE.RepeatWrapping; pm.map.center.set(0.5, 0.5); pm.map.rotation = Math.PI / 2; pm.map.repeat.set(11.5, 0.25);   // box +/-x faces: u runs along z, v along y, so the stone courses are turned to run along the parapet
       box(0.4, RIVER_BL + 2, 1.0, pm, [sx * (RIVER_BW / 2 - 0.2), 0, RIVER_DECK + 0.5], 0.008);
       for (let y = -RIVER_BL / 2 - 0.5; y < RIVER_BL / 2 + 1; y += 1.1) { const b = box(0.52, 1.06, 0.16, cop, [sx * (RIVER_BW / 2 - 0.2), y + 0.55, RIVER_DECK + 1.08], 0.004); b.rotation.z = (r() - 0.5) * 0.02; } }
     const iron = toon('#2a2a30', '#0a0a0e', { rim: '#ffc8a0', rimAmt: 0.9 });
@@ -113,14 +113,18 @@ function buildRiver() {
   // the basalt hill: black glass in plates; glowing seams (an additive crack layer) that cool as the variant asks; moss at sunrise
   { const g2 = new THREE.IcosahedronGeometry(1, 5), p = g2.attributes.position;
     for (let i = 0; i < p.count; i++) { const v = V3(p.getX(i), p.getY(i), p.getZ(i)); const k = 1 + 0.08 * Math.sin(v.x * 7 + v.y * 3) + 0.06 * Math.sin(v.y * 11 - v.z * 5) + 0.05 * Math.sin(v.z * 13 + v.x * 9); v.multiplyScalar(k); p.setXYZ(i, v.x * 15, v.y * 12, Math.max(v.z, -0.2) * 16); }
-    g2.computeVertexNormals(); const g3 = g2.toNonIndexed(); g3.computeVertexNormals();      // faceted: flat plates of glassy rock
-    const bas = toon('#2a2a32', '#060608', { rim: '#ff8a4a', rimAmt: 0.35, mid: '#16161c', step: 0.36 }); RIVER_LIVE.basM = bas; RIVER_LIVE.basC = toon('#30323a', '#08080c', { rim: '#c8d0e8', rimAmt: 0.2, mid: '#1a1a22', step: 0.36 });
+    g2.computeVertexNormals(); const g3 = g2;      // smooth pillows, matching bx-cast's cooled lava_giant (pillow lava: rounded glassy lumps, not columns)
+    const pillowT = texCanvas(512, 512, (c, w, h) => { const rr = rng(23); c.fillStyle = '#bdb4ae'; c.fillRect(0, 0, w, h); for (let k = 0; k < 3000; k++) { c.fillStyle = `rgba(${rr() < 0.6 ? '20,16,14' : '255,240,230'},${rr() * 0.22})`; c.beginPath(); c.arc(rr() * w, rr() * h, 0.6 + rr() * 3, 0, 7); c.fill(); }
+      for (let k = 0; k < 40; k++) { c.strokeStyle = 'rgba(30,24,22,.35)'; c.lineWidth = 2; c.beginPath(); c.arc(rr() * w, rr() * h, 10 + rr() * 30, 0.3, 2.6); c.stroke(); } });   // as cast.js TX.crust (ropy pahoehoe folds)
+    pillowT.wrapS = pillowT.wrapT = THREE.RepeatWrapping; pillowT.repeat.set(4, 4);
+    // hot (lava variant) = the giant's crust colours; cooled = his cooled basalt: base #16181e, shade #040406, cool rim #7a90c8 (cast.js poseGiant at cool = 1)
+    const bas = toon('#3a2a26', '#0c0606', { map: pillowT, rim: '#ff9a50', rimAmt: 0.6, mid: '#20140f', step: 0.36 }); RIVER_LIVE.basM = bas; RIVER_LIVE.basC = toon('#2a2c36', '#040406', { map: pillowT, rim: '#7a90c8', rimAmt: 0.6, mid: '#121318', step: 0.36 });
     const hill = M(g3, bas, 0.06); hill.position.copy(RIVER_HILL).add(V3(0, 0, -2.2)); RIVER_LIVE.hill = [hill];
-    // basalt columns (hexagonal, jointed) round the foot and up one flank; a slumped head with a brow ridge on top; an arm reaching into the water toward the bridge
-    const colM = [bas, toon('#24242c', '#050507', { rim: '#ff8a4a', rimAmt: 0.3, mid: '#121218', step: 0.36 })];
+    // pillow-lava lumps (rounded, glassy) round the foot and up one flank; a slumped head on top; an arm reaching into the water toward the bridge
+    const colM = [bas, bas];
     const hr = rng(55);
     for (let k = 0; k < 150; k++) { const a = hr() * 6.28, e = hr() < 0.7 ? hr() * 0.35 : 0.35 + hr() * 0.6, n = V3(Math.cos(a) * Math.cos(e), Math.sin(a) * Math.cos(e), Math.sin(e)), rr = 0.5 + hr() * 0.7, L = 1.5 + hr() * 4;
-      const cg = new THREE.CylinderGeometry(rr, rr, L, 6); const m = M(cg, colM[k % 2], 0.02); m.position.set(RIVER_HILL.x + n.x * 14.6, RIVER_HILL.y + n.y * 11.6, -2.2 + n.z * 15.4); m.quaternion.setFromUnitVectors(V3(0, 1, 0), n.clone().add(V3(0, 0, 0.6)).normalize()); RIVER_LIVE.hill.push(m); }
+      const m = M(geo(...ellipGeo(rr * 1.6, rr * 1.3, rr * (0.8 + L * 0.12), 12, 8)), colM[k % 2], 0.02); m.position.set(RIVER_HILL.x + n.x * 14.6, RIVER_HILL.y + n.y * 11.6, -2.2 + n.z * 15.4); m.quaternion.setFromUnitVectors(V3(0, 1, 0), n.clone().add(V3(0, 0, 0.6)).normalize()); RIVER_LIVE.hill.push(m); }
     { const head = M(geo(...ellipGeo(4.2, 3.6, 3.2, 20, 12)), bas, 0.04); head.position.set(RIVER_HILL.x + 6.5, RIVER_HILL.y - 4.5, 11.0); head.rotation.set(0.25, -0.3, 0.6); RIVER_LIVE.hill.push(head);
 
       const pts = [V3(RIVER_HILL.x + 10, RIVER_HILL.y - 2, 6), V3(RIVER_HILL.x + 14, RIVER_HILL.y - 5, 3.5), V3(RIVER_HILL.x + 17.5, RIVER_HILL.y - 7, 1.2), V3(RIVER_HILL.x + 19.5, RIVER_HILL.y - 8, -0.2)];
@@ -166,7 +170,7 @@ function riverSetVariant(name) {
   L.key.color = hex(RIVER_VAR.key[0]); L.key.intensity = RIVER_VAR.key[1]; L.fill.color = hex(RIVER_VAR.fill[0]); L.fill.intensity = RIVER_VAR.fill[1];
   if (name === 'sunrise') L.key.position.set(90, 10, 20); else if (name === 'dawn') L.key.position.set(40, -40, 50); else L.key.position.set(-30, 80, 70);
   L.hillGlow.intensity = 900 * RIVER_VAR.seam; L.hillGlow.visible = RIVER_VAR.seam > 0.1 && RIVER_VAR.hill > 0;
-  for (const m of RIVER_LIVE.hill) m.visible = RIVER_VAR.hill > 0; RIVER_LIVE.hill[0].material = RIVER_VAR.seam > 0.2 ? RIVER_LIVE.basM : RIVER_LIVE.basC;
+  for (const m of RIVER_LIVE.hill) m.visible = RIVER_VAR.hill > 0; { const bm = RIVER_VAR.seam > 0.2 ? RIVER_LIVE.basM : RIVER_LIVE.basC; for (const m of RIVER_LIVE.hill) if (m.material === RIVER_LIVE.basM || m.material === RIVER_LIVE.basC) m.material = bm; }
   RIVER_LIVE.seamM.opacity = RIVER_VAR.seam; RIVER_LIVE.seamM.visible = RIVER_VAR.seam > 0.02; RIVER_LIVE.mossM.opacity = 0.85 * RIVER_VAR.moss;
   for (const [pl, gl2] of RIVER_LIVE.lamps) { pl.visible = RIVER_VAR.lamps > 0; pl.intensity = 40 * RIVER_VAR.lamps; for (const p2 of RIVER_LIVE.pools) p2.visible = RIVER_VAR.lamps > 0; RIVER_LIVE.plaqueLight.intensity = 8 * RIVER_VAR.lamps; gl2.material.color = hex(RIVER_VAR.lamps > 0 ? '#ffd890' : '#8a8a80'); }
   for (const w of RIVER_LIVE.wins || []) w.visible = RIVER_VAR.lamps > 0;
