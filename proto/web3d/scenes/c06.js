@@ -47,6 +47,8 @@ const KSTALL = V3(-5.15, -4.3, 0), LSTALL = V3(-5.7, -4.55, 0), HSTALL = V3(-4.3
 // ================================================================ characters
 const KC = makeChar('K'); kmatChar(KC); setBare(KC, 'L', false); setBare(KC, 'R', false);
 const vey = CK.person('vey', { home: [VS.clone(), VYAW], keys: [[0, P0()]] });
+// the coat closes over dark trousers (the open coat over bare stone hips read as a crotch in the inserts): stone stays in the hands, face and chest
+{ vey.skirts[0].o.open = 0.22; const TROU = toon('#26242c', '#0c0b10', { rim: '#c8d0ff', rimAmt: 0.7, mid: '#1a181f' }); for (const k of ['pelvis', 'tgL', 'tgR', 'shL', 'shR']) if (vey.o[k]) vey.o[k].material = TROU; }
 vey.s = t => vScale(t);
 const vey13 = CK.person('vey13', { home: [V3(2.0, 1.55, 0), Math.PI / 2], keys: [[0, P0()]] });
 const vmom = CK.person('vey_mother', { home: [V3(2.0, 2.25, 0), -Math.PI / 2], keys: [[0, P0()]] });
@@ -86,7 +88,8 @@ function showK(on) { for (const m of Object.values(KC.o)) if (m && m.isObject3D)
 const VB = P0({ lean: 0.06, hp: 0.0 });
 const vWalk = CK.walkKeys(0.0, 0, 14, { L: VL / 1.08 / 13.5, T: V_ARRIVE / 14, base: VB, arm: 0.6 });
 { const last = vWalk[vWalk.length - 1][1], f = (VL / 1.08) / ((last.LF[0] + last.RF[0]) / 2); for (const [, k] of vWalk) { k.hx *= f; k.LF = [k.LF[0] * f, k.LF[1]]; k.RF = [k.RF[0] * f, k.RF[1]]; } }
-const VSTAND = PK(VB, { hx: 0, LF: [0, 0.11], RF: [0, -0.11], LH: [0.04, 0.21, 0.72], RH: [0.04, -0.21, 0.72] });
+for (const [, k] of vWalk) { k.LH = [k.LH[0], 0.3, k.LH[2]]; k.RH = [k.RH[0], -0.3, k.RH[2]]; }   // hands swing clear of the coat
+const VSTAND = PK(VB, { hx: 0, LF: [0, 0.11], RF: [0, -0.11], LH: [0.04, 0.29, 0.72], RH: [0.04, -0.29, 0.72] });
 const VK = kw => PK(VSTAND, kw);
 const FLEX = 0.9;   // wrist bent back: the palm lies flat on the rim
 vey.keys = vWalk.concat([
@@ -107,7 +110,7 @@ vey.keys = vWalk.concat([
 // the walk up the road (s026) is its own short walk
 { const wk = CK.walkKeys(54.05, 0, 4, { L: 0.8, T: 0.42, base: P0({ lean: 0.08 }), arm: 0.5 }); vey.keys = vey.keys.concat(wk.slice(1)); }
 vey.home = t => t < 10.95 ? [VS.clone(), VYAW] : t < 49.43 ? [VE.clone(), VYAW] : t < 54.04 ? [V3(5.5, 0.35, 0), 2.37] : [V3(0.4, 21.5, townZ(21.5)), Math.PI / 2];
-vey.face = [[[0, 'normal, level, dash'], [4.0, 'normal, level, dash'], [10.7, 'normal, sad, dash'], [19.5, 'normal, raised, dash'], [20.2, 'normal, sad, dash'], [22.6, 'rage, frown, zigzag'],
+vey.face = [[[0, 'normal, level, dash'], [3.7, 'wide, sad, dash'], [5.6, 'normal, level, dash'], [10.7, 'normal, sad, dash'], [19.5, 'normal, raised, dash'], [20.2, 'normal, sad, dash'], [22.6, 'rage, frown, zigzag'],
   [27.3, 'rage, frown, zigzag'], [TAKE1, 'rage, frown, dash'], [38.9, 'normal, raised, dash'], [41.0, 'normal, level, dash'], [48.55, 'normal, sad, dash'], [49.45, 'normal, level, dash'], [53.2, 'normal, frown, dash'], [54.04, 'normal, level, dash']],
   [2.0, 5.1, 8.5, 12.0, 17.5, 21.9, 25.9, 30.4, 39.6, 44.0, 48.8, 51.1, 53.6], [[3.9, 0.5, 0.1], [4.6, 0.0, 0.0], [19.5, 0.3, -0.6], [22.6, 0.0, 0.0], [38.9, 0.0, -0.6], [48.6, 0.6, -0.4], [48.95, 0.0, -0.1], [49.6, 0.4, 0.2]]];
 const VLINE = [[23.73, 0.025, [0.0, 0.17, 0.28, 0.42, 0.44, 0.53, 0.58, 1.0, 1.0, 1.0, 1.0, 0.81, 0.36, 0.9, 1.0, 0.6, 0.65, 0.47, 0.14, 0.17, 0.19, 0.34, 0.69, 0.43, 0.08, 0.16, 0.22, 0.26, 0.23, 0.16, 0.18, 0.22, 0.23, 0.16, 0.1, 0.05, 0.07, 0.04, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.02, 0.18, 0.17, 0.22, 1.0, 0.86, 0.62, 0.55, 0.32, 0.17, 0.05, 0.01, 0.0, 0.0, 0.04, 0.01, 0.08, 0.24, 0.57, 0.78, 0.75, 0.13, 0.15, 0.33, 0.96, 0.82, 0.3, 0.18, 0.23, 0.83, 0.6, 0.83, 0.44, 0.15, 0.46, 0.74, 0.6, 0.16, 0.07, 0.28, 0.27, 0.19, 0.11, 0.09, 0.11, 0.08, 0.02, 0.0, 0.0, 0.0, 0.0]],
@@ -332,7 +335,7 @@ function frameC06(tIn) {
   // flashback: Vey at 13, half concrete; the stone creeps over the places she used to hold
   if (here.includes('vey13')) { if (!vey13._km) { vey13._km = kmatMaterial(vey13.o.head.material.userData.U, false); vey13.o.head.material = vey13._km; }
     setMat('concrete', null); const J = CK.rigC(vey13, t); SPREAD.uOrigin.value.copy(J.hc.clone().add(ap(J.Mh, 0.0, 0.22, 0.04))); SPREAD.uSeam.value = 0;
-    SPREAD.uRadius.value = 0.1 + 0.16 * EASE.io(clamp((t - 15.95) / 3.2, 0, 1)); }
+    SPREAD.uRadius.value = 0.1 + 0.5 * EASE.io(clamp((t - 15.95) / 3.2, 0, 1)); }
   // cast: pose who is in this set, hide the rest
   for (const [n, ch] of Object.entries(CASTS)) { const on = here.includes(n) && !((n === 'kid' || n === 'kmom') && (t < 18.6 || t > 20.75)); if (!on) { showC(ch, false); continue; } }
   if (here.includes('vey')) { withLips(vey, VLINE, t); vey.ht = null;
