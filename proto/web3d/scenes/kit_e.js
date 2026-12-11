@@ -103,9 +103,9 @@ function placeMarks(t) {
 }
 // the sky-iron hammer on his belt (right hip)
 const HAMMER = CK.hammerProp({ len: 0.36 });
-let HAMMER_IN_HAND = false;
+let HAMMER_IN_HAND = false, HAMMER_BY_HEAD = false;   // c11: the bare hand closes around the iron head (touching the wooden handle would make him wood)
 function placeHammer(t) { const J = rig('K', story(t)); if (HAMMER_IN_HAND) { const o = KC.o.glL, X = V3(1, 0, 0).applyQuaternion(o.quaternion), Y = V3(0, 1, 0).applyQuaternion(o.quaternion), Z = V3(0, 0, 1).applyQuaternion(o.quaternion);
-    HAMMER.position.copy(o.position).addScaledVector(X, 0.035).addScaledVector(Z, -0.02); HAMMER.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z)); return; } HAMMER.position.copy(J.hip).add(ap(J.Mp, 0.02, -0.17, -0.06)); HAMMER.quaternion.setFromRotationMatrix(mul(J.Mp, Rx(Math.PI / 2 + 0.15), Rz(0.2))); }
+    HAMMER.position.copy(o.position).addScaledVector(X, 0.035).addScaledVector(Z, -0.02); HAMMER.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z)); if (HAMMER_BY_HEAD) HAMMER.position.addScaledVector(Y, -0.26); return; } HAMMER.position.copy(J.hip).add(ap(J.Mp, 0.02, -0.17, -0.06)); HAMMER.quaternion.setFromRotationMatrix(mul(J.Mp, Rx(Math.PI / 2 + 0.15), Rz(0.2))); }
 // the curved (toffee) forearm: a tube that replaces the straight forearm while the heated arm sags
 const TOFFEE = M(new THREE.BufferGeometry(), KC.o.faL.material, 0.011); TOFFEE.visible = false;
 // heat glow over the left arm (additive shell, a front that creeps from a contact point)
@@ -124,8 +124,11 @@ const HEATT = new THREE.Mesh(TOFFEE.geometry, HEATM); HEATT.visible = false; HEA
 const HEATUR = { uO: { value: V3() }, uR: { value: 0 }, uK: { value: 0 }, uA: { value: 0 } };
 const HEATMR = HEATM.clone(); HEATMR.uniforms = HEATUR;
 const HEATSR = [...HEAT_PARTS.map(k => k.replace(/L$/, 'R')), 'gcfR'].map(k => { const m = new THREE.Mesh(KC.o[k].geometry, HEATMR); m.visible = false; m.renderOrder = 5; scene.add(m); return [k, m]; });
+let KNUCKLE_ONLY = false;   // c11 sets it: heated right glove stays white, glow only at the knuckles (older chunks keep the ember glove)
 const EMBERGL = toon('#5a2414', '#1e0804', { rim: '#ff9a50', rimAmt: 0.7 }), GLR_M = {};   /* the heated right glove goes ember-dark under the glow shell: a white glove under it blew out to a white blob with orange fingers */
-function placeHeatR(on) { const cf = KC.o.gcfR; if (cf) { if (!('gcfR' in GLR_M)) GLR_M.gcfR = cf.material; cf.material = on ? EMBERGL : GLR_M.gcfR; } /* the glove cuff joins hand and wrist: ember + glow like the hand (white, it read as a disc) */ for (const [k, m] of HEATSR) { const o = KC.o[k]; const ud = o.userData.mats; if (ud) { if (!(k in GLR_M)) GLR_M[k] = ud.glove; ud.glove = on ? EMBERGL : GLR_M[k]; if (!o.userData.bare && KC.o.glR.userData.bare === false) o.material = ud.glove; } m.visible = on && o.visible; if (m.visible) { m.position.copy(o.position); m.quaternion.copy(o.quaternion); m.scale.copy(o.scale).multiplyScalar(1.04); } } }
+// gloveHeat (lead rule): the right glove stays white in every shot s018-s034; heat only adds an orange glow at the knuckles (no colour swap, no black or brown glove)
+function gloveHeat(on) { if (!on) return; const a = KC.o.f1aR, b = KC.o.f2aR; if (!a || !b) return; HEATUR.uO.value.copy(a.position).lerp(b.position, 0.5); HEATUR.uR.value = 0.055; }
+function placeHeatR(on) { const emb = on && !KNUCKLE_ONLY; if (KNUCKLE_ONLY) gloveHeat(on); const cf = KC.o.gcfR; if (cf) { if (!('gcfR' in GLR_M)) GLR_M.gcfR = cf.material; cf.material = emb ? EMBERGL : GLR_M.gcfR; } /* the glove cuff joins hand and wrist: ember + glow like the hand (white, it read as a disc) */ for (const [k, m] of HEATSR) { const o = KC.o[k]; const ud = o.userData.mats; if (ud) { if (!(k in GLR_M)) GLR_M[k] = ud.glove; ud.glove = emb ? EMBERGL : GLR_M[k]; if (!o.userData.bare && KC.o.glR.userData.bare === false) o.material = ud.glove; } m.visible = on && o.visible; if (m.visible) { m.position.copy(o.position); m.quaternion.copy(o.quaternion); m.scale.copy(o.scale).multiplyScalar(1.04); } } }
 function placeHeat(on) { for (const [k, m] of HEATS) { const o = KC.o[k]; m.visible = on && o.visible; if (m.visible) { m.position.copy(o.position); m.quaternion.copy(o.quaternion); m.scale.copy(o.scale).multiplyScalar(1.04); } }
   HEATT.visible = false;   /* the drooping arm is in the sleeve: no heat noise on cloth */ if (HEATT.visible) { HEATT.position.copy(TOFFEE.position); HEATT.quaternion.copy(TOFFEE.quaternion); } }
 function setKVis(v) { for (const o of KPARTS) o.visible = v; HAMMER.visible = v; if (v) { setBare(KC, 'L', true); setBare(KC, 'R', false); KC.o.nl0L.material = GLASSM; for (const n of ['band', 'tail1', 'tail2']) if (KC.o[n]) KC.o[n].visible = false; } if (!v) { for (const m of Object.values(MARKS)) m.visible = false; if (KC.marks) showMarks(KC, false); TOFFEE.visible = false; } }
