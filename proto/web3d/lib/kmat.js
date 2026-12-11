@@ -57,7 +57,7 @@ function kmatMaterial(U0, isCloth) {
     sh.fragmentShader = `uniform vec3 uBase, uShade, uMid, uRim, uMB, uMM, uMS, uSpec, uOrigin, uPB, uPM, uPS, uPSpec; uniform float uEnv, uPEnv, uHasMid, uRimAmt, uStep, uRadius, uSpecK, uSeam, uCoat, uPSpecK; uniform int uPat, uPPat;
 varying vec3 vWPos;\n${NOISE_GLSL}
 vec3 kshade(vec3 B, vec3 Mi, vec3 S, vec3 SP, float SK, int P, float lf, vec3 n, vec3 v, float fr, float EV){
-  vec2 pt = kpat(P, vWPos, n); vec3 c = lf > uStep ? B : (lf > uStep * 0.4 ? Mi : S); c *= pt.x;
+  vec2 pt = kpat(P, vWPos, n); float aa = fwidth(lf) * 1.5; vec3 c = mix(mix(S, Mi, smoothstep(uStep * 0.4 - aa, uStep * 0.4 + aa, lf)), B, smoothstep(uStep - aa, uStep + aa, lf)); c *= pt.x;
   vec3 rv = reflect(-v, n); float hz = vn(vWPos * 3.0) * 0.12;
   c = mix(c, S * 0.8, EV * step(-0.08 + hz, rv.y) * step(rv.y, 0.22 + hz));            // dark horizon band: reads as polished metal
   c = mix(c, mix(B, SP, 0.5), EV * 0.6 * step(0.55 + hz, rv.y) * step(uStep * 0.5, lf));   // bright sky band
@@ -69,7 +69,8 @@ vec3 kshade(vec3 B, vec3 Mi, vec3 S, vec3 SP, float SK, int P, float lf, vec3 n,
 ` + sh.fragmentShader.replace('#include <opaque_fragment>', `
       float lum0 = max(dot(diffuseColor.rgb, vec3(0.3333)), 0.04);
       float lf = dot(outgoingLight, vec3(0.3333)) * 3.14159 / lum0;
-      vec3 cc = lf > uStep ? uBase : ((uHasMid > 0.5 && lf > uStep * 0.4) ? uMid : uShade);
+      float aa = fwidth(lf) * 1.5, kB = smoothstep(uStep - aa, uStep + aa, lf), kM = smoothstep(uStep * 0.4 - aa, uStep * 0.4 + aa, lf);
+      vec3 cc = mix(uHasMid > 0.5 ? mix(uShade, uMid, kM) : uShade, uBase, kB);
       cc *= diffuseColor.rgb;
       vec3 nn = normalize(vNormal), vv = normalize(vViewPosition);
       float fr = 1.0 - abs(dot(nn, vv));

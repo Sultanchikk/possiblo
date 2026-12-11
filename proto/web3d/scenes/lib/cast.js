@@ -669,7 +669,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     const up = PK(base, { RH: o.up || [0.12, -0.24, 1.62], RHc: CURL.grip, RHa: 2.3, poleR: [-0.6, -1, 0.1], lean: base.lean + 0.02, twist: base.twist - 0.14, hp: base.hp - 0.06 });
     const hit = PK(base, { RH: G, RHc: CURL.grip, RHa: -0.15, poleR: [-0.4, -1, -0.5], lean: base.lean + 0.16, twist: base.twist + 0.06, hz: base.hz - 0.02, hp: base.hp + 0.12 });
     const keys = [[blows[0] - 0.6, PK(base, { RHc: CURL.grip, RH: [G[0] - 0.05, G[1] - 0.04, G[2] + 0.05], RHa: 0.1 })]];
-    blows.forEach((tb, i) => { keys.push([tb - 0.3, up, 'out']); keys.push([tb - 0.08, PK(up, { RH: o.up ? [o.up[0] - 0.04, o.up[1], o.up[2] + 0.06] : [0.08, -0.24, 1.68], RHa: 2.5 }), 'io']); keys.push([tb, hit, 'in']); keys.push([tb + 0.12, PK(hit, { RH: [G[0] - 0.02, G[1], G[2] + 0.06], RHa: 0.05 }), 'out']); if (o.up) keys.push([tb + 0.3, PK(up, { RH: [0.22, o.up[1] - 0.06, 1.22], RHa: 1.2 }), 'io']); });
+    blows.forEach((tb, i) => { keys.push([tb - 0.3, up, 'out']); keys.push([tb - 0.08, PK(up, { RH: o.up ? [o.up[0] - 0.04, o.up[1], o.up[2] + 0.06] : [0.08, -0.24, 1.68], RHa: 2.5 }), 'io']); keys.push([tb, hit, 'in']); keys.push([tb + 0.12, PK(hit, { RH: [G[0] - 0.02, G[1], G[2] + 0.06], RHa: 0.05 }), 'out']); if (o.up) keys.push([tb + 0.3, PK(up, { RH: [0.16, o.up[1] - 0.14, 1.12], RHa: 0.35 }), 'io']); });
     keys.push([blows[blows.length - 1] + 0.6, PK(hit, { RH: [G[0] - 0.08, G[1] - 0.04, G[2] + 0.02], RHa: 0.2 })]);
     return keys;
   }
@@ -720,7 +720,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     ch.light2.position.copy(J.hip).add(ap(J.Mp, 0.25 * s, 0, 0)); ch.light2.intensity = 250 * (1 - c);
     // eyes: small human eyes in dark hollows, near the top of the head; the mouth a glowing crack
     const F = new Face(), G2 = faceAt(ch.face, t);
-    for (const sd of [-1, 1]) { F.fan(ell(sd * 0.074, 0.02, 0.046, 0.05, 18), 1, 0.003); eyeHuman(F, sd, Object.assign({}, G2, { open: G2.open * 0.75, lid: Math.min(G2.lid, 0.2) }), t); }
+    for (const sd of [-1, 1]) { F.fan(ell(sd * 0.074, 0.02, 0.046, 0.05, 18), 1, 0.003); eyeHuman(F, sd, Object.assign({}, G2, { open: G2.open * 0.75, lid: G2.lid > 0.9 ? G2.lid : Math.min(G2.lid, 0.2) }), t); }
     const nEye = F.vs.length, op = G2.mouth === 'o' ? 0.032 : 0.016, mc = c > 0.6 ? 1 : 15, mz = -0.085;
     const top = [[-0.08, mz + 0.01], [-0.053, mz + 0.004], [-0.027, mz + 0.012], [0, mz + 0.002], [0.027, mz + 0.011], [0.053, mz + 0.003], [0.08, mz + 0.012]];
     F.fan(top.concat(top.slice().reverse().map(([u, v], i) => [u, v - op * Math.sin(Math.PI * (1 - i / 6)) - 0.006])), mc, 0.004);
