@@ -209,7 +209,10 @@ function buildProps() {
   PROP.flake = M(geo(...ellipGeo(0.018, 0.012, 0.004, 10, 6)), mat('#7a5232', '#2a1608'), 0.0015); scene.add(PROP.flake);
   PROP.extra = [PROP.flake, PROP.socks, PROP.dog, PROP.duck, PROP.ice, PROP.puddle, PROP.jplank, PROP.glove, PROP.sleeve, PROP.arm, BOOK, PENCIL, NBC];
 }
-function resetProps() { PROP.bag.position.set(0.78, 5.45, 1.08); PROP.ball.position.set(0.12, 5.3, 0.975); PROP.ball.visible = false; PROP.pane.position.set(0.42, 5.72, 0.95); PROP.pane.rotation.set(-0.18, 0, 0); PROP.pane.visible = true;
+// the garage set's own red ball sits on the bench right under our bench cameras (it read as a red disc over Lilia): hide it, PROP.ball is the one the story uses
+const SETBALL = []; scene.updateMatrixWorld(true); scene.traverse(m => { if (m.isMesh && m.geometry && m.geometry.type === 'SphereGeometry' && m.getWorldPosition(V3()).distanceTo(V3(-0.45, 5.35, 1.05)) < 0.06) SETBALL.push(m); });
+SETBALL.forEach(m => { m.visible = false; m.userData.keepHidden = true; });
+function resetProps() { PROP.bag.position.set(0.78, 5.45, 1.08); PROP.ball.position.set(0.12, 5.3, 0.975); PROP.ball.visible = false; PROP.pane.position.set(0.42, 5.72, 0.95); PROP.pane.rotation.set(-0.18, 0, 0); PROP.pane.visible = false;   /* only where a shot shows it: through the glass composite it painted a red disc near the lens */
   PROP.plank.position.set(1.38, 5.42, 0.96); PROP.plank.rotation.set(0, 0, 0); PROP.plank.visible = true; PROP.cal.visible = true; PROP.cal.position.set(-1.15, 5.97, 1.75); PROP.calP.visible = true; PROP.calP.scale.y = 1; PROP.calP.position.copy(PROP.calP0); PROP.calFlip.visible = false; PROP.calFlip.position.y = -0.005; CRATE.visible = false; PROP.paneStand.visible = false; COMB.visible = false; window.BULB && 0; KC.o.uaL.material = CLOTHM; KC.o.uaR.material = CLOTHM; glassMode(0); }
 function steam(k, base, spread, n = 14, o = {}) { const r = rng(o.seed || 5); for (let i = 0; i < PROP.steam.length; i++) { const sp = PROP.steam[i]; if (i >= n) { sp.visible = false; continue; }
   const ph = (k * (o.rate || 0.5) + r()) % 1, p = base.clone().add(V3((r() - 0.5) * spread[0], (r() - 0.5) * spread[1], 0));
@@ -271,7 +274,7 @@ const GLS2 = glassSee(KG);
 const glassPass = () => GLS2.pass(), glassComposite = () => GLS2.composite(GLASS2D);
 function renderFrame(t) {
   cache.clear(); const S = SH.find(s => t >= s.a && t < s.b) || SH[SH.length - 1], k = t - S.a;
-  showSet(S.set); hideK(); showP(LIL, false); for (const c of PROP.kids) showP(c, false); VIS(PROP.extra, false); noSteam(); squash(V3(), 1, 1, 1);
+  showSet(S.set); if (!SETBALL.length) { scene.updateMatrixWorld(true); scene.traverse(m => { if (m.isMesh && m.geometry && m.geometry.type === 'SphereGeometry' && m.getWorldPosition(V3()).distanceTo(V3(-0.45, 5.35, 1.05)) < 0.06) SETBALL.push(m); }); } SETBALL.forEach(m => m.visible = false); hideK(); showP(LIL, false); for (const c of PROP.kids) showP(c, false); VIS(PROP.extra, false); noSteam(); squash(V3(), 1, 1, 1);
   PROP.door.rotation.z = 0; story = u => u; POST = []; resetProps();
   if (SETG.garage.visible) GARAGE.live(t); if (SETG.school.visible) SCHOOL.live(t); if (SETG.lake.visible) LAKE.live(t);
   GLASS2D = 0; S.fn(k, S.b - S.a);
@@ -722,7 +725,7 @@ shot(41.82, 43.92, 'garage', (k, d) => {
 });
 // ---- s026 (43.92-50.38) the marks: he turns his left hand under the bulb | glass nail with the filament in it | the rubber knuckle squeaks | the bark patch on the elbow grows moss in the rain
 shot(43.92, 44.55, 'garage', (k, d) => {
-  const up = sitFace({ LH: [0.38, 0.12, hz2(1.25)], RH: [0.36, -0.2, hz2(0.97)], cL: 0.25, hp: -0.05, hyw: 0.1 });
+  const up = sitFace({ LH: [0.46, 0.14, hz2(1.08)], RH: [0.36, -0.2, hz2(0.97)], cL: 0.25, hp: 0.1, hyw: 0.1 });   // the hand at chest height, his face clear
   const J = K(k, KSEAT, [[0, add(up, { prL: 0 })], [0.6, add(up, { prL: 2.6 }), 'io']], [[[0, 'sadK']], [], [[0, 0.3, 0.1]]], { bareL: true });
   look(J.hc.clone().add(V3(-0.55, 0.85, 0.05)), J.wrL.clone().lerp(J.hc, 0.4), 32); over(() => GARAGE.moths(43.92 + k));
 });
@@ -763,8 +766,8 @@ const BOOK2 = new THREE.Group(); scene.add(BOOK2); PROP.extra.push(BOOK2);
 shot(50.38, 52.1, 'garage', (k, d) => {
   const J = L(k, [V3(-0.45, 4.85, 0), Math.PI / 2 - 0.2], [[0, P0({ lean: 0.1, hp: 0.25, RH: [0.3, -0.07, 1.1], RHc: CURL.grip, LH: [0.3, 0.07, 1.1], LHc: CURL.grip })], [1.7, P0({ lean: 0.1, hp: 0.3, RH: [0.32, -0.07, 1.12], RHc: CURL.grip, LH: [0.32, 0.07, 1.12], LHc: CURL.grip })]],
     [[[0, 'normal, level, smile']], [0.8], [[0, 0, -0.6]]]);
-  NBC.visible = true; const c = LIL.hands.R.palm.position.clone().lerp(LIL.hands.L.palm.position, 0.5).add(V3(0, 0.03, 0.06)); NBC.position.copy(c); NBC.quaternion.setFromEuler(new THREE.Euler(-0.9, 0, -0.2 + Math.PI / 2 - 0.2)); NBC.children[0].rotation.set(0, Math.PI / 2, Math.PI / 2);
-  void J; look(c.clone().add(V3(0.05, 0.5, 0.35)), c, 40 + 3 * k); over(() => GARAGE.moths(50.38 + k));
+  NBC.visible = true; const c = LIL.hands.R.palm.position.clone().lerp(LIL.hands.L.palm.position, 0.5).add(V3(0, 0.03, 0.06)); NBC.position.copy(c); NBC.quaternion.setFromUnitVectors(V3(0, 0, 1), V3(-0.1, 0.9, 0.35).normalize()); NBC.rotateZ(Math.PI); NBC.children[0].rotation.set(0, Math.PI / 2, 0); NBC.children[0].position.set(0, 0, 0); PROP.ball.visible = false;   /* the cover face-on to us */
+  void J; look(c.clone().add(V3(-0.1, 0.72, 0.3)), c.clone().add(V3(0, 0, 0.14)), 30 + 3 * k); over(() => GARAGE.moths(50.38 + k));
 });
 shot(52.1, 54.3, 'garage', (k, d) => {
   BOOK2.visible = true; BOOK2.position.set(-0.2, 5.42, BENCH_Z + 0.006); BOOK2.rotation.set(0, 0, 0.0); BOOK2.updateMatrixWorld(true);
@@ -780,7 +783,7 @@ shot(52.1, 54.3, 'garage', (k, d) => {
 shot(54.3, 57.63, 'garage', (k, d) => {
   const st = add(KST, { LH: [0.3, 0.3, 0.95], RH: [0.12, -0.25, 0.8], cL: 0.3, prL: 0.6, hp: 0.15, hyw: 0.25 });
   const J = K(k, [V3(0.05, 3.55, 0), Math.PI / 2 + 0.4], [[0, st]], [[[0, 'sadK']], [1.1, 2.6], [[0, 0.4, -0.5], [1.5, 0.2, -0.6]]], { bareL: true, bareR: true, sleevesUp: true });
-  const a = -0.6 + k * 0.42, c = J.hip.clone().add(V3(0, 0, 0.45)); look(c.clone().add(V3(Math.cos(a) * 1.9, Math.sin(a) * 1.9, 0.45)), c, 28);
+  const a = 1.15 + k * 0.36, c = J.hip.clone().add(V3(0, 0, 0.45));   /* the orbit runs across his front */ look(c.clone().add(V3(Math.cos(a) * 1.9, Math.sin(a) * 1.9, 0.45)), c, 28);
   const pts = [MARK.freckle.position, KC.o.nl0L.position, MARK.knuckle.position, MARK.bark.position];
   over(() => { pts.forEach((p2, i) => { const t0 = 0.5 + i * 0.6, dd = k - t0; if (dd < 0 || dd > 0.5) return; const [x, y] = P2(p2); g.save(); g.globalAlpha = 1 - dd / 0.5; g.strokeStyle = '#c9a8ff'; g.lineWidth = 5; g.beginPath(); g.arc(x, y, 18 + dd * 120, 0, 7); g.stroke(); g.restore(); }); GARAGE.moths(54.3 + k); });
 });
