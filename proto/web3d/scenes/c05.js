@@ -399,8 +399,6 @@ function applyMat(st) {
   const J = rig('K', st), hd = J.hc.distanceTo(MS_ORIG), ue = clamp((rad - hd + 0.1) / 0.25, 0, 1);
   if (name === 'skin' && prev) faceMaterial(KC, 0.35 * (1 - ue), prev); else if (name !== 'skin') { if (prev) { const k = ue; faceMaterial(KC, 0.35, k > 0.5 ? name : prev); } else faceMaterial(KC, 0.35 * ue, name); }   // eyes keep their contrast (a full tint erased the pupils on diamond)
   else faceMaterial(KC, 0, null);
-  KC.faceMats[1].color.copy(KC.faceBase[1]);   // pupils and eye ink stay black on every material (white diamond eyes read as blank blobs)
-  { const headIs = ue > 0.5 ? name : prev; if (headIs === 'diamond' || headIs === 'glass') KC.faceMats[0].color.set('#22304e'); }   // on a white diamond head the white eyes and brows vanish: draw them in dark ink
   return name === 'skin' ? (prev ? (rad > 2 ? 'skin' : prev) : 'skin') : name;
 }
 function planksAt(t, st) {

@@ -55,7 +55,7 @@ function crowdHome(ch, t, sh) { const C = CROWD[sh]; if (!C) return null; const 
 
 POPS = [
   { t0: 6.87, t1: 8.2, text: 'ROUND 1', x: 110, y: 150, size: 130 }, { t0: 7.79, t1: 9.0, text: 'STEEL', x: 128, y: 290, size: 96, col: '#d8e2ee', shadow: '#3e4650' },
-  { t0: 23.78, t1: 24.05, text: 'ROUND 2', x: 110, y: 150, size: 130 }, { t0: 25.10, t1: 26.5, text: 'DIAMOND', x: 128, y: 290, size: 96, col: '#e8f8ff', shadow: '#4c78b8' },
+  { t0: 23.75, t1: 24.9, text: 'ROUND 2', x: 110, y: 150, size: 130 }, { t0: 25.10, t1: 26.15, text: 'DIAMOND', x: 128, y: 290, size: 96, col: '#e8f8ff', shadow: '#4c78b8' },
   { t0: 36.13, t1: 37.25, text: '2 / 4', x: W - 120, y: 120, size: 84, align: 'right', rot: 0.04 },
 ];
 // ================================================================ timelines
@@ -220,7 +220,7 @@ KDEF.s008 = { home: KDEF.s005.home, ground: false, abs: true, pose: t => { const
   return add(h, { air: 0.9 * k, LFa: [0.1, 0.12, -0.74], RFa: [-0.12, -0.12, -0.72], lean: h.lean + 0.05 * k, hp: h.hp + 0.2 * k * Math.sin((t - 12.6) * 3) }); } };
 function rideXF(t) { if (!RIDE0) return null; const F = shinFrame(t); const dq = F.q.clone().multiply(RIDE0.q.clone().invert()); return { pivot: RIDE0.a, q: dq, off: F.a.clone().sub(RIDE0.a) }; }
 SHOT.s008 = (t, tl) => { kUse('s008'); GIANT_ON = true; GIANT.home = [GH0, -Math.PI / 2]; GIANT.keys = gStep; KXF = rideXF;
-  const J = kJ(t), u = EASE.io(tl / 1.89); return { cam: [J.hip.clone().add(V3(4.2 - 0.8 * u, -5.5, -0.2 + 0.6 * u)), J.hip.clone().add(V3(0, 0, 0.8)), 22], krim: 60 }; };
+  const J = kJ(t), u = EASE.io(tl / 1.89); return { cam: [J.hip.clone().add(V3(4.6 - 0.8 * u, -6.0, 0.6 + 0.4 * u)), J.hip.clone().add(V3(0, 0, 0.8)), 22], krim: 60 }; };
 // ---------------------------------------------------------------- s009a-d: heat climbs the steel arm, the arm sags like toffee
 KDEF.s009a = KDEF.s008;
 SHOT.s009a = (t, tl) => { kUse('s009a'); GIANT_ON = true; GIANT.home = [GH0, -Math.PI / 2]; GIANT.keys = gStep; KXF = rideXF;
@@ -398,7 +398,7 @@ function lilBridge(t) { return keyed0([[39.41, PK(LLEAN, { RH: [0.25, -0.12, 1.4
   [40.3, LREACH, 'io'], [43.3, PK(LREACH, { hp: 0.4 })]], t); }
 SHOT.s022 = (t, tl) => { kUse('s022'); HOME.K = [BR.k.clone(), BR.kyaw]; LIL_ON = true; LIL.home = [BR.l.clone(), BR.lyaw]; LIL.keys = lilBridge; LIL.gl.R.on = t2 => t2 < 39.66 ? 1 : 0;
   LIL.face = [[[0, 'normal, frown, shout'], [39.5, 'normal, frown, grim', 0.1], [39.85, 'normal, frown, shout', 0.08], [40.3, 'normal, frown, dash', 0.2]], [40.1], [[39.5, 0.4, -0.8], [40.0, 0.2, -0.9]]];
-  if (t > 40.25) CK.fit(LIL, 'R', t, (J9 => J9.wrL.clone().lerp(J9.elL, 0.28))(rig('K', t)), CK.palmAt(LIL, 'R'), ss((t - 40.25) / 0.3));
+  if (t > 40.25) CK.fit(LIL, 'R', t, KC.o.glL.position.clone().lerp(rig('K', t).wrL, 0.12), CK.palmAt(LIL, 'R'), ss((t - 40.25) / 0.3));
   const P2 = BR.k.clone(); KGROUND = () => BR.k.z; PUDDLE.visible = true; PUDDLE.position.set(P2.x - 0.35, P2.y, P2.z + 0.012); PUDDLE.scale.set(0.8, 1.2, 1);
   EMIT.push({ at: () => P2.clone().add(V3(0, 0, 0.2)), t0: 39.41, t1: 39.7, n: 22, life: 1.3, rise: 2.0, spread: 1.0, size: 0.55, grow: 2.2, op: 0.28, col: '#e8dcdc', seed: 81 });
   const fl = t < 39.6 ? bodyFlames(kJ(t), 1 - (t - 39.41) / 0.19, t) : [];
@@ -406,9 +406,9 @@ SHOT.s022 = (t, tl) => { kUse('s022'); HOME.K = [BR.k.clone(), BR.kyaw]; LIL_ON 
 const TC3 = { t0: 40.75, ticks: [0.08, 0.95, 1.92], color: 'yellow', tint: '#ffe8a0', r: 170 };
 SHOT.s023 = (t, tl) => { kUse('s023'); HOME.K = [BR.k.clone(), BR.kyaw]; KGROUND = () => BR.k.z; LIL_ON = true; LIL.home = [BR.l.clone(), BR.lyaw]; LIL.keys = lilBridge; LIL.gl.R.on = 0;
   LIL.face = [[[0, 'normal, frown, dash']], [], []];
-  CK.fit(LIL, 'R', t, (J9 => J9.wrL.clone().lerp(J9.elL, 0.28))(rig('K', t)), CK.palmAt(LIL, 'R'), 1);
+  CK.fit(LIL, 'R', t, KC.o.glL.position.clone().lerp(rig('K', t).wrL, 0.12), CK.palmAt(LIL, 'R'), 1);
   const J = kJ(t), hp = KC.o.glL.position.clone().lerp(J.wrL, 0.5);
-  return { krim: 14, cam: [hp.clone().add(V3(-0.35, -0.95, 0.25)), hp.clone().add(V3(0.05, 0.05, 0.12)), 32], crack: t < 42.7 ? 1 : 0,
+  return { krim: 14, cam: [hp.clone().add(V3(-0.4, -0.85, 0.05)), hp.clone().add(V3(0.02, 0.02, 0.0)), 34], crack: t < 42.7 ? 1 : 0,
     post: [t2 => FX.touchCount(t2, Object.assign({ at: hp }, TC3))] }; };
 
 // ================================================================ the crowd's extras: a child on a man's shoulders, a dog under an arm, a suitcase dragged

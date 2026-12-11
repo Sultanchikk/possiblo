@@ -202,6 +202,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     const G2 = Object.assign({}, EMO.calm);
     if (e === 'happy') G2.happy = 1; else if (e === 'closed') G2.lid = 1; else if (e === 'rage') Object.assign(G2, { lid: 0.42, tilt: 0.85, lidB: 0.08, pup: 0.75 });
     else if (e === 'wide') Object.assign(G2, { open: 1.18, pup: 0.6, lid: 0 });
+    else if (e === 'sleepy') Object.assign(G2, { lid: 0.45, pup: 0.9 });   // calm, half-lidded (ch-D: the lava giant's calm eyes)
     if (b === 'frown') Object.assign(G2, { by: 0.092, bin: -0.032, bout: 0.014, arch: -0.004, tilt: e === 'normal' ? 0.35 : G2.tilt });
     else if (b === 'raised') Object.assign(G2, { by: 0.128, bin: 0.01, bout: 0.004, arch: 0.016, lid: e === 'normal' ? 0.05 : G2.lid });
     else if (b === 'sad') Object.assign(G2, { by: 0.104, bin: 0.024, bout: -0.012, arch: 0.004, tilt: e === 'normal' ? -0.55 : G2.tilt, lid: e === 'normal' ? 0.36 : G2.lid });
@@ -750,7 +751,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     // eyes: small human eyes in dark hollows, near the top of the head; the mouth a glowing crack
     const F = new Face(), G2 = faceAt(ch.face, t), mc0 = c > 0.6 ? 1 : 15;
     const LON = ch.lonely;   // o.lonely (c01 critic): small eyes in dark hollows under a heavy brow, inner brow ends up, mouth crack turned down (not goggles, not a smile)
-    for (const sd of [-1, 1]) { F.fan(ell(sd * 0.074, 0.02, 0.0485, 0.0525, 18), LON ? 1 : mc0, 0.0025); F.fan(ell(sd * 0.074, 0.02, 0.045, 0.049, 18), 1, 0.003); if (LON) F.stroke([[sd * 0.02, 0.098], [sd * 0.07, 0.083], [sd * 0.125, 0.07]], 0.016, 0.01, mc0, 0.0042); eyeHuman(F, sd, Object.assign({}, G2, { open: G2.open * 0.9, lid: G2.lid > 0.9 ? G2.lid : Math.min(G2.lid, 0.2) }), t); }   // a glowing rim round each socket so both eyes read in the wides
+    for (const sd of [-1, 1]) { F.fan(ell(sd * 0.074, 0.02, 0.0468, 0.0506, 18), LON ? 1 : mc0, 0.0025); F.fan(ell(sd * 0.074, 0.02, 0.045, 0.049, 18), 1, 0.003); if (LON) F.stroke([[sd * 0.02, 0.098], [sd * 0.07, 0.083], [sd * 0.125, 0.07]], 0.016, 0.01, mc0, 0.0042); eyeHuman(F, sd, Object.assign({}, G2, { open: G2.open * 0.9, lid: G2.lid > 0.9 ? G2.lid : Math.min(G2.lid, 0.5) }), t); }   // a glowing rim round each socket so both eyes read in the wides
     const nEye = F.vs.length, op = G2.mouth === 'o' ? 0.03 : 0.009, mc = c > 0.6 ? 1 : 15, mz = -0.07;
     const top = [[-0.07, mz + 0.002], [-0.047, mz - 0.002], [-0.023, mz + 0.003], [0, mz - 0.001], [0.023, mz + 0.003], [0.047, mz - 0.002], [0.07, mz + 0.002]];   // a level crack (calm), not a grin
     if (LON) for (const q of top) q[1] -= 0.022 * (Math.abs(q[0]) / 0.07) ** 1.5;   // the crack's corners droop: a sad mouth
