@@ -124,7 +124,7 @@ function buildTown() {
   const alpha = texCanvas(256, 1024, (c, w, h) => { const rr = rng(4); c.fillStyle = '#d0d0d0'; c.fillRect(0, 0, w, h); for (let i = 0; i < 90; i++) { const gg = c.createRadialGradient(0, 0, 0, 0, 0, 1); c.save(); c.translate(rr() * w, rr() * h); c.scale(8 + rr() * 40, 14 + rr() * 60); gg.addColorStop(0, 'rgba(50,50,50,.95)'); gg.addColorStop(1, 'rgba(50,50,50,0)'); c.fillStyle = gg; c.beginPath(); c.arc(0, 0, 1, 0, 7); c.fill(); c.restore(); }
     const g2 = c.createLinearGradient(0, 0, w, 0); g2.addColorStop(0, 'rgba(40,40,40,.9)'); g2.addColorStop(0.08, 'rgba(40,40,40,0)'); g2.addColorStop(0.92, 'rgba(40,40,40,0)'); g2.addColorStop(1, 'rgba(40,40,40,.9)'); c.fillStyle = g2; c.fillRect(0, 0, w, h); });
   for (const tx of [asph, alpha]) { tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(1, 9); }
-  { const mat = toon('#46424a', '#1e1a22', { rimAmt: 0, map: asph, step: 0.3, mid: '#2e2a34' }); mat.transparent = true; mat.alphaMap = alpha; mat.depthWrite = false; TOWN_LIVE.asphM = mat;
+  { const mat = toon('#46424a', '#1e1a22', { rimAmt: 0, map: asph, step: 0.3, mid: '#2e2a34' }); mat.transparent = true; mat.alphaMap = alpha; TOWN_LIVE.asphAlpha = alpha; mat.depthWrite = false; TOWN_LIVE.asphM = mat;
     const m = new THREE.Mesh(new THREE.PlaneGeometry(2 * TOWN_RW, RL), mat); m.rotation.x = tilt; m.position.set(0, RY, townZ(RY) + 0.002); m.receiveShadow = true; scene.add(m); }
   // lane marks (worn), a drain grate and a manhole every so often
   const markM = toon('#d8d0c0', '#6a6458', { rimAmt: 0 }); markM.transparent = true; markM.opacity = 0.55;
@@ -150,6 +150,12 @@ function buildTown() {
     // pines on the slopes above the town
     const pine = toon('#2a3a2e', '#0a120c', { rim: '#ff8a5a', rimAmt: 0.5, mid: '#1a261e' });
     for (let k = 0; k < 260; k++) { const side = r() < 0.5 ? -1 : 1, x = side * (30 + r() * 160), y = 40 + r() * 320, hh = 6 + r() * 6, m = M(new THREE.ConeGeometry(1.8 + r(), hh, 7).rotateX(Math.PI / 2), pine, 0.05); m.position.set(x, y, townTerrainH(x, y) + hh / 2 - 0.5); } }
+  { const y = 186, z0 = townZ(y) - 0.3, [tex, glowT] = townHouseTex(14, 11, 301, { shop: false, litP: 0.5, shopLit: false });
+    plane(14, 11, toon('#ffffff', '#3a2e30', { map: tex, rimAmt: 0, mid: '#8a7468', step: 0.34 }), V3(0, y, z0 + 5.5), V3(0, -1, 0)).castShadow = true;
+    const gm2 = new THREE.MeshBasicMaterial({ map: glowT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }); TOWN_LIVE.glowMats.push(gm2); plane(14, 11, gm2, V3(0, y - 0.02, z0 + 5.5), V3(0, -1, 0));
+    const b = new THREE.Mesh(new THREE.BoxGeometry(14, 8, 11), toon('#8a6a48', '#1e1418', { rimAmt: 0 })); b.position.set(0, y + 4.01, z0 + 5.5); scene.add(b);
+    const rf = new THREE.Mesh(new THREE.ConeGeometry(9, 4, 4).rotateX(Math.PI / 2), toon('#6a3a2e', '#20100c', { rimAmt: 0.5, rim: '#ff9a6a' })); rf.rotation.z = Math.PI / 4; rf.scale.set(1.1, 0.65, 1); rf.position.set(0, y + 4, z0 + 13); scene.add(rf);
+    box(0.7, 0.7, 4, toon('#7a6a5a', '#241a16'), [0, y + 4, z0 + 15], 0.01); }
   // the town behind the street: rows of roofs climbing the slope on both sides (silhouettes with lit windows)
   for (let k = 0; k < 90; k++) { const side = r() < 0.5 ? -1 : 1, x = side * (16 + r() * 60), y = -20 + r() * 220, w = 6 + r() * 6, d = 6 + r() * 5, h = 4 + r() * 6, zb = townTerrainH(x, y);
     const b = new THREE.Mesh(new THREE.BoxGeometry(d, w, h), toon(TOWN_PAL[k % TOWN_PAL.length][1], '#1a1216', { rimAmt: 0 })); b.position.set(x, y, zb + h / 2); b.receiveShadow = true; b.castShadow = true; scene.add(b);
@@ -159,10 +165,15 @@ function buildTown() {
   const pole = toon('#5a5e66', '#16181c', { rim: '#ffc8a0', rimAmt: 0.9, mid: '#34383e' });
   for (let k = 0; k < 11; k++) { const s = k % 2 ? 1 : -1, y = -4 + k * 16, x = s * (TOWN_RW + 0.45), z0 = townZ(y) + 0.14;
     cyl(0.09, 0.5, pole, [x, y, z0 + 0.25], 0.006); cyl(0.06, 5.6, pole, [x, y, z0 + 2.8], 0.006);
+    cyl(0.17, 0.04, pole, [x, y, z0 + 0.02], 0.004); for (let b = 0; b < 4; b++) { const a = b * Math.PI / 2 + 0.4; cyl(0.02, 0.03, TOWN_LIVE.boltM || (TOWN_LIVE.boltM = toon('#8a8478', '#2a2620', { rim: '#ffe0c0' })), [x + Math.cos(a) * 0.13, y + Math.sin(a) * 0.13, z0 + 0.05], 0.002); }
+    box(0.012, 0.1, 0.22, TOWN_LIVE.hatchM || (TOWN_LIVE.hatchM = toon('#4a4e56', '#121418', { rim: '#ffc8a0', rimAmt: 0.6 })), [x - s * 0.092, y, z0 + 0.32], 0.002);
+    { const wear = plane(0.12, 1.2, TOWN_LIVE.wearM || (TOWN_LIVE.wearM = new THREE.MeshLambertMaterial({ map: texCanvas(32, 256, (c, w, h) => { const rr = rng(5); for (let i = 0; i < 60; i++) { c.fillStyle = `rgba(${rr() < 0.6 ? '120,60,30' : '30,26,24'},${0.3 + rr() * 0.5})`; c.fillRect(rr() * w, rr() * h, 2 + rr() * 6, 4 + rr() * 30); } }), transparent: true, depthWrite: false })), V3(x - s * 0.062, y, z0 + 1.1), V3(-s, 0, 0)); }
     const arm = M(geo(...capsuleGeo(1.2, 0.035, 0.035)), pole, 0.004); segPlace(arm, V3(x, y, z0 + 5.5), V3(x - s * 1.2, y, z0 + 5.65));
     box(0.55, 0.3, 0.14, pole, [x - s * 1.3, y, z0 + 5.6], 0.005);
     const bulb = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.22, 0.03), new THREE.MeshBasicMaterial({ color: hex('#fff0d0') })); bulb.position.set(x - s * 1.3, y, z0 + 5.52); scene.add(bulb);
-    const sp = new THREE.SpotLight(hex('#ffd8a8'), 30, 14, 0.8, 0.65, 1.4); sp.position.set(x - s * 1.3, y, z0 + 5.45); sp.target.position.set(x - s * 1.7, y, z0); scene.add(sp); scene.add(sp.target);
+    const sp = new THREE.SpotLight(hex('#ffd8a8'), 26, 12, 0.55, 0.7, 1.5); sp.position.set(x - s * 1.3, y, z0 + 5.45); sp.target.position.set(x - s * 2.4, y, z0);
+    { const pm = new THREE.Mesh(new THREE.CircleGeometry(2.6, 32), TOWN_LIVE.poolM || (TOWN_LIVE.poolM = new THREE.MeshBasicMaterial({ map: texCanvas(64, 64, (c) => { const g2 = c.createRadialGradient(32, 32, 0, 32, 32, 32); g2.addColorStop(0, 'rgba(255,200,130,.55)'); g2.addColorStop(1, 'rgba(255,170,90,0)'); c.fillStyle = g2; c.fillRect(0, 0, 64, 64); }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })));
+      pm.rotation.x = Math.atan(TOWN_SLOPE); pm.position.set(x - s * 1.9, y, townZ(y) + 0.16); scene.add(pm); TOWN_LIVE.pools = (TOWN_LIVE.pools || []).concat([pm]); } scene.add(sp); scene.add(sp.target);
     TOWN_LIVE.lamps.push({ sp, bulb, y, k }); }
   // overhead wires between the houses, a road sign at the cross lane, parked hatchback (no brand), a fallen bicycle, bins, a bench
   const wire = toon('#121014', '#060508', { rimAmt: 0 });
@@ -180,13 +191,14 @@ function buildTown() {
   // trees on the cross lane corners and up the road
   const trunk = toon('#3a2a22', '#120a08', { rim: '#ff9a6a' }), crown = toon('#2e4a32', '#0c160e', { rim: '#ff9a6a', rimAmt: 0.6, mid: '#1e3222' });
   for (const [x, y] of [[-(TOWN_RW + 1.1), 40], [TOWN_RW + 1.0, 43], [-(TOWN_RW + 1.2), 110], [TOWN_RW + 1.2, 128]]) { const z0 = townZ(y) + 0.14; townRod(V3(x, y, z0), V3(x + 0.1, y, z0 + 3.4), 0.12, trunk, 0.006);
-    for (let k = 0; k < 5; k++) { const m = M(geo(...ellipGeo(1.1 + r() * 0.5, 1.1 + r() * 0.5, 0.9 + r() * 0.4, 16, 10)), crown, 0.01); m.position.set(x + (r() - 0.5) * 1.4, y + (r() - 0.5) * 1.4, z0 + 3.6 + r() * 1.4); } }
+    for (let k = 0; k < 16; k++) { const a = r() * 6.28, d = r() * 1.3, m = M(geo(...ellipGeo(0.55 + r() * 0.4, 0.55 + r() * 0.4, 0.45 + r() * 0.3, 12, 8)), crown, 0.008); m.position.set(x + Math.cos(a) * d, y + Math.sin(a) * d, z0 + 3.4 + r() * 2.0 - d * 0.3); }
+    for (let k = 0; k < 4; k++) { const a = r() * 6.28; townRod(V3(x + 0.05, y, z0 + 2.8 + k * 0.3), V3(x + Math.cos(a) * 1.2, y + Math.sin(a) * 1.2, z0 + 3.8 + k * 0.3), 0.04, trunk, 0.003); } }
   // rain: streaks in a box that follows the camera; ripples on the road; steam sheets on the hot asphalt
   { const n = 6000, pos = new Float32Array(n * 6), g2 = new THREE.BufferGeometry(); g2.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     TOWN_LIVE.rain = new THREE.LineSegments(g2, new THREE.LineBasicMaterial({ color: hex('#c8b8c8'), transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false })); TOWN_LIVE.rain.frustumCulled = false; scene.add(TOWN_LIVE.rain);
     TOWN_LIVE.rainSeeds = Array.from({ length: n }, () => [r(), r(), r(), r()]); }
   { const ringM = new THREE.MeshBasicMaterial({ color: hex('#ffd0c0'), transparent: true, opacity: 0.18, depthWrite: false, blending: THREE.AdditiveBlending }); TOWN_LIVE.ringM = ringM;
-    for (let k = 0; k < 500; k++) { const y = -4 + Math.pow(r(), 1.6) * 60, x = (r() - 0.5) * 2 * (TOWN_RW + TOWN_SW), rad = 0.04 + r() * 0.12, m = new THREE.Mesh(new THREE.RingGeometry(rad * 0.86, rad, 20), ringM); m.rotation.x = Math.atan(TOWN_SLOPE); m.position.set(x, y, townZ(y) + (Math.abs(x) > TOWN_RW ? 0.155 : 0.008)); scene.add(m); TOWN_LIVE.ripples.push([m, r(), rad]); } }
+    for (let k = 0; k < 900; k++) { const y = -4 + Math.pow(r(), 1.6) * 60, x = (r() - 0.5) * 2 * (TOWN_RW + TOWN_SW), rad = 0.02 + r() * 0.06, m = new THREE.Mesh(new THREE.RingGeometry(rad * 0.8, rad, 20), ringM); m.rotation.x = Math.atan(TOWN_SLOPE); m.position.set(x, y, townZ(y) + (Math.abs(x) > TOWN_RW ? 0.155 : 0.008)); scene.add(m); TOWN_LIVE.ripples.push([m, r(), rad]); } }
   { const stT = texCanvas(64, 64, (c) => { const g2 = c.createRadialGradient(32, 32, 0, 32, 32, 32); g2.addColorStop(0, 'rgba(255,255,255,.55)'); g2.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g2; c.fillRect(0, 0, 64, 64); });
     for (let k = 0; k < 60; k++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: stT, transparent: true, depthWrite: false, opacity: 0.2, color: hex('#ffb090') })); scene.add(sp); TOWN_LIVE.steam.push([sp, r(), r(), r()]); }
     TOWN_LIVE.smokeT = stT; }
@@ -228,14 +240,14 @@ function buildVolcano() {
     for (let k = 0; k < 700; k++) { const a = r() * 6.28, d = cr + 4 + Math.pow(r(), 1.6) * 170, s = 0.3 + r() * r() * 3.2, bx = P0.x + Math.cos(a) * d, by = P0.y + Math.sin(a) * d, m = M(new THREE.DodecahedronGeometry(s, 0), bomb, d < 60 ? 0.02 : 0);
       m.position.set(bx, by, townTerrainH(bx, by) - s * 0.25); m.scale.set(1, 0.7 + r() * 0.5, 0.5 + r() * 0.4); m.rotation.set(r() * 3, r() * 3, r() * 3); m.castShadow = false; }
     const flow = toon('#2a2224', '#060404', { rim: '#ff6a3a', rimAmt: 0.5, mid: '#181214' }); flow.fog = false;
-    for (let f = 0; f < 9; f++) { const a0 = r() * 6.28, pts = []; for (let i = 0; i <= 16; i++) { const d = cr + 3 + i * 9, a = a0 + 0.08 * Math.sin(i * 0.7 + f), px = P0.x + Math.cos(a) * d, py = P0.y + Math.sin(a) * d; pts.push(V3(px, py, townTerrainH(px, py) + 0.4)); }
+    for (let f = 0; f < 9; f++) { const a0 = r() * 6.28, pts = []; for (let i = 0; i <= 16; i++) { const d = cr + 14 + i * 9, a = a0 + 0.08 * Math.sin(i * 0.7 + f), px = P0.x + Math.cos(a) * d, py = P0.y + Math.sin(a) * d; pts.push(V3(px, py, townTerrainH(px, py) + 0.4)); }
       const [vs, fs] = tubeGeo(pts, 2.2, 7, u => 1 - 0.5 * u); const m = new THREE.Mesh(geo(vs, fs), flow); m.scale.z = 1; scene.add(m); } }
   // the rim point where the crater camera stands (south side, facing north into the crater): small rocks, ash, the burnt tree
   const RIM = V3(P0.x + cr + 1.5, P0.y + 3, 0); RIM.z = townTerrainH(RIM.x, RIM.y) + 0.5; TOWN_LIVE.rim = RIM;
   { const wT = texCanvas(512, 128, (c, w, h) => { c.fillStyle = '#5a4a48'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 4 + r() * 10) { c.fillStyle = ['#4a3a3a', '#6a5650', '#3a2e30', '#7a6458', '#2e2426'][Math.floor(r() * 5)]; c.globalAlpha = 0.6; c.fillRect(0, y, w, 3 + r() * 8); } c.globalAlpha = 1; for (let i = 0; i < 900; i++) { c.fillStyle = `rgba(${r() < 0.5 ? '10,6,6' : '140,110,100'},${r() * 0.35})`; c.fillRect(r() * w, r() * h, 2 + r() * 10, 2 + r() * 30); } const g2 = c.createLinearGradient(0, 0, 0, h); g2.addColorStop(0, 'rgba(0,0,0,0)'); g2.addColorStop(1, 'rgba(255,90,20,.6)'); c.fillStyle = g2; c.fillRect(0, 0, w, h); });
     wT.wrapS = THREE.RepeatWrapping; wT.repeat.set(5, 1); const wm = toon('#ffffff', '#2a1a1a', { map: wT, rim: '#ff7a3a', rimAmt: 0.6, mid: '#5a3a34' }); wm.side = THREE.BackSide; wm.fog = false;
     const wg = new THREE.CylinderGeometry(cr + 3.5, cr - 5, 34, 120, 24, true).rotateX(Math.PI / 2); { const wp = wg.attributes.position; for (let i = 0; i < wp.count; i++) { const x = wp.getX(i), y = wp.getY(i), z = wp.getZ(i), a = Math.atan2(y, x), rr = Math.hypot(x, y);
-      const k = 1 + 0.05 * Math.sin(a * 9 + z * 0.3) + 0.035 * Math.sin(a * 23 - z * 0.7) + 0.02 * Math.sin(a * 51 + z * 1.9) + 0.03 * Math.round(Math.sin(z * 0.9 + a * 2)) ; wp.setX(i, x * k); wp.setY(i, y * k); } wg.computeVertexNormals(); }
+      const k = 1 + 0.05 * Math.sin(a * 9 + z * 0.3) + 0.035 * Math.sin(a * 23 - z * 0.7) + 0.02 * Math.sin(a * 51 + z * 1.9) + 0.03 * Math.round(Math.sin(z * 0.9 + a * 2)) ; wp.setX(i, x * k); wp.setY(i, y * k); if (z > 16) wp.setZ(i, z + 1.2 * Math.sin(a * 7) + 0.8 * Math.sin(a * 19 + 1) - 0.6); } wg.computeVertexNormals(); }
     const wall = new THREE.Mesh(wg, wm); wall.position.set(P0.x, P0.y, P0.z - 15.5); wall.receiveShadow = true; scene.add(wall); }
   // ledges and fallen blocks inside the crater wall, a crust rim floating at the edge of the magma
   for (let k = 0; k < 140; k++) { const a = r() * 6.28, z = P0.z - 12 + r() * 12, d = cr - 4 + (z - (P0.z - 12)) / 12 * 6.5, s = 0.4 + r() * r() * 2.6, m = M(new THREE.DodecahedronGeometry(s, 0), rock, 0.03); m.position.set(P0.x + Math.cos(a) * d, P0.y + Math.sin(a) * d, z); m.scale.set(1, 0.6 + r() * 0.6, 0.4 + r() * 0.5); m.rotation.set(r() * 3, r() * 3, r() * 3); }
@@ -246,10 +258,17 @@ function buildVolcano() {
       for (let k = 0; k < 2; k++) { const dir = b.clone().sub(a).normalize(), nd = dir.clone().add(V3((r() - 0.5) * 1.4, (r() - 0.5) * 1.4, (r() - 0.2) * 0.6)).normalize(); br(b, b.clone().addScaledVector(nd, a.distanceTo(b) * (0.55 + r() * 0.2)), rr * 0.6, d + 1); } };
     br(V3(tx, ty, tz), V3(tx + 0.3, ty, tz + 3.2), 0.18, 0); }
   // the lava river (lava variants): a glowing ribbon down the south slope from a notch in the rim
-  { const pts = []; for (let i = 0; i <= 40; i++) { const u = i / 40, rad = cr + (360 - cr) * Math.pow(u, 1.1), a = -Math.PI / 2 + 0.25 * Math.sin(u * 5) + 0.08;
+  { const pts = []; for (let i = 0; i <= 40; i++) { const u = i / 40, rad = cr + 5 + (355 - cr) * Math.pow(u, 1.1), a = -Math.PI / 2 + 0.25 * Math.sin(u * 5) + 0.08;
       const px = P0.x + Math.cos(a) * rad, py = P0.y + Math.sin(a) * rad; pts.push(V3(px, py, townTerrainH(px, py) + 1.5)); }
     const lavT = texCanvas(64, 512, (c, w, h) => { const g2 = c.createLinearGradient(0, 0, w, 0); g2.addColorStop(0, '#a01a08'); g2.addColorStop(0.5, '#ffb040'); g2.addColorStop(1, '#a01a08'); c.fillStyle = g2; c.fillRect(0, 0, w, h); for (let i = 0; i < 90; i++) { c.fillStyle = 'rgba(30,10,8,.8)'; c.fillRect(r() * w, r() * h, 6 + r() * 20, 4 + r() * 12); } });
-    const [vs, fs] = tubeGeo(pts, 5, 8, u => 0.5 + 0.9 * u); const lg2 = geo(vs, fs); TOWN_LIVE.lavaM = new THREE.MeshBasicMaterial({ color: hex('#ff7a2a'), fog: false }); TOWN_LIVE.lava = new THREE.Mesh(lg2, TOWN_LIVE.lavaM); scene.add(TOWN_LIVE.lava); TOWN_LIVE.lavaPts = pts; }
+    lavT.wrapT = THREE.RepeatWrapping; lavT.repeat.set(1, 6);
+    const [vs, fs] = tubeGeo(pts, 7, 10, u => 0.6 + 1.4 * u); const lg2 = geo(vs, fs); TOWN_LIVE.lavaM = new THREE.MeshBasicMaterial({ color: hex('#ffffff'), fog: false }); TOWN_LIVE.lavaM.color.setRGB(1.35, 0.55, 0.16); TOWN_LIVE.lava = new THREE.Mesh(lg2, TOWN_LIVE.lavaM); scene.add(TOWN_LIVE.lava); TOWN_LIVE.lavaPts = pts;
+    TOWN_LIVE.lavaExtra = [];
+    for (const [i0, side] of [[14, 1], [24, -1]]) { const bp = []; for (let i = 0; i <= 14; i++) { const q = pts[i0].clone().lerp(pts[Math.min(40, i0 + 12)], i / 14); q.x += side * Math.sin(i / 14 * Math.PI * 0.9) * 40; q.z = townTerrainH(q.x, q.y) + 1.2; bp.push(q); }
+      const [v2, f2] = tubeGeo(bp, 4, 8, u => 0.5 + 0.8 * u); const m = new THREE.Mesh(geo(v2, f2), TOWN_LIVE.lavaM); scene.add(m); TOWN_LIVE.lavaExtra.push(m); }
+    const glT = texCanvas(64, 64, (c) => { const g2 = c.createRadialGradient(32, 32, 0, 32, 32, 32); g2.addColorStop(0, 'rgba(255,170,80,.9)'); g2.addColorStop(0.4, 'rgba(255,90,30,.35)'); g2.addColorStop(1, 'rgba(255,40,10,0)'); c.fillStyle = g2; c.fillRect(0, 0, 64, 64); });
+    for (let i = 0; i <= 40; i += 4) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glT, transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending })); sp.position.copy(pts[i]).add(V3(0, 0, 6)); const sc = 40 + i * 1.5; sp.scale.set(sc, sc, 1); scene.add(sp); TOWN_LIVE.lavaExtra.push(sp); }
+    { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glT, transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending })); sp.position.copy(P0).add(V3(0, 0, 30)); sp.scale.set(260, 200, 1); scene.add(sp); TOWN_LIVE.lavaExtra.push(sp); TOWN_LIVE.craterGlow = sp; } }
   // smoke column from the crater (lit from below in lava variants)
   for (let k = 0; k < 26; k++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: TOWN_LIVE.smokeT, transparent: true, depthWrite: false, fog: false, opacity: 0.5 })); scene.add(sp); TOWN_LIVE.smoke = (TOWN_LIVE.smoke || []).concat([[sp, r(), r()]]); }
 }
@@ -283,13 +302,13 @@ function townSetVariant(name) {
   const L = TOWN_LIVE.lights; L.key.intensity = 2.4 * TOWN_VAR.glow + 0.5 * (name === 'dusk' ? 1 : 0); L.key.color = hex(name === 'dusk' ? '#6a7ac8' : name === 'dawn' ? '#a8b0c8' : '#ff6a2a'); if (name === 'dawn') L.key.intensity = 0.9;
   L.glow.intensity = 1600 * TOWN_VAR.glow; L.sun.intensity = 3.2 * TOWN_VAR.sun; L.fill.intensity = name === 'sunrise' ? 0.5 : 0.25; L.fill.color = hex(name === 'sunrise' ? '#8ab0ff' : '#6a7aff');
   L.crater.intensity = 9000 * Math.max(TOWN_VAR.glow, 0.15);
-  TOWN_LIVE.lava.visible = TOWN_VAR.lavaFlow > 0; TOWN_LIVE.volcM.color = hex(TOWN_VAR.volc);
+  TOWN_LIVE.lava.visible = TOWN_VAR.lavaFlow > 0; for (const m of TOWN_LIVE.lavaExtra) m.visible = TOWN_VAR.lavaFlow > 0; TOWN_LIVE.craterGlow.visible = TOWN_VAR.glow > 0.2; TOWN_LIVE.craterGlow.material.opacity = Math.min(1, TOWN_VAR.glow * 1.2); TOWN_LIVE.volcM.color = hex(TOWN_VAR.volc);
   TOWN_LIVE.magM.color = hex(TOWN_VAR.glow > 0.3 ? '#ffffff' : TOWN_VAR.glow > 0 ? '#c08070' : '#6a5050');
-  for (const lm of TOWN_LIVE.lamps) { lm.sp.visible = TOWN_VAR.lamps > 0; lm.bulb.material.color = hex(TOWN_VAR.lamps > 0 ? '#fff0d0' : '#8a8a84'); }
-  for (const gm of TOWN_LIVE.glowMats) gm.opacity = TOWN_VAR.wins;
+  for (const p2 of TOWN_LIVE.pools) p2.visible = TOWN_VAR.lamps > 0; for (const lm of TOWN_LIVE.lamps) { lm.sp.visible = TOWN_VAR.lamps > 0; lm.bulb.material.color = hex(TOWN_VAR.lamps > 0 ? '#fff0d0' : '#8a8a84'); }
+  for (const gm of TOWN_LIVE.glowMats) gm.opacity = TOWN_VAR.wins * (TOWN_VAR.lavaFlow > 0 ? 0.5 : 1);
   for (const fw of TOWN_LIVE.farWins || []) fw.visible = TOWN_VAR.wins > 0.2;
   TOWN_LIVE.rain.visible = TOWN_VAR.rain > 0; TOWN_LIVE.ringM.opacity = 0.18 * TOWN_VAR.rain;
-  TOWN_LIVE.asphM.color = hex(name === 'sunrise' ? '#8a8690' : '#46424a'); TOWN_LIVE.asphM.opacity = 1;
+  TOWN_LIVE.asphM.color = hex(name === 'sunrise' ? '#8a8690' : '#46424a'); TOWN_LIVE.asphM.opacity = 1; const wet = TOWN_VAR.rain > 0 || name === 'dawn'; TOWN_LIVE.refl.visible = wet; TOWN_LIVE.asphM.alphaMap = wet ? TOWN_LIVE.asphAlpha : null; TOWN_LIVE.asphM.transparent = wet; TOWN_LIVE.asphM.needsUpdate = true;
   TOWN_LIVE.ringM.color = hex(TOWN_VAR.glow > 0.3 ? '#ffd0c0' : '#c8d4ff'); TOWN_LIVE.rain.material.color = hex(TOWN_VAR.glow > 0.3 ? '#ffb8a0' : '#c0ccff');
 }
 const townNoise = (t, s) => 0.5 + 0.25 * Math.sin(t * 7.3 + s) + 0.15 * Math.sin(t * 13.1 + s * 2.3) + 0.1 * Math.sin(t * 23.7 + s * 0.7);
@@ -299,6 +318,7 @@ function townLive(t) {
   // lamps: one flickers (the steel lamp post in chunk 10)
   for (const lm of TOWN_LIVE.lamps) if (lm.k === 2 && TOWN_VAR.lamps > 0) { const on = (Math.sin(t * 37) > -0.7 || Math.sin(t * 3.1) > 0) ? 1 : 0.1; lm.sp.intensity = 30 * on; lm.bulb.material.color.setScalar(on > 0.5 ? 1 : 0.4); }
   // rain streaks around the camera (wrap in a 40 x 40 x 16 m box)
+  TOWN_LIVE.rain.visible = TOWN_VAR.rain > 0 && cam.position.z - townZ(cam.position.y) < 25;
   if (TOWN_VAR.rain > 0) { const P2 = TOWN_LIVE.rain.geometry.attributes.position, c = cam.position;
     for (let i = 0; i < TOWN_LIVE.rainSeeds.length; i++) { const [a, b, s, d] = TOWN_LIVE.rainSeeds[i], x = c.x - 20 + ((a * 40 - c.x + 1000) % 40 + 40) % 40 + 0 * d, y = c.y - 6 + Math.pow(b, 1.4) * 46, z0 = c.z - 6, z = z0 + (16 - ((s * 16 + t * 11 * (0.85 + 0.3 * d)) % 16)), Lr = 0.5 + 0.4 * d;
       P2.setXYZ(2 * i, x, y, z); P2.setXYZ(2 * i + 1, x + 0.05 * Lr, y - 0.03 * Lr, z - Lr); }
@@ -310,6 +330,7 @@ function townLive(t) {
   // smoke column over the crater
   for (const [sp, a, b] of TOWN_LIVE.smoke) { const life = (t * 0.04 + b) % 1, P0 = TOWN_VOLC.peak; sp.position.set(P0.x + (a - 0.5) * 30 + life * 60, P0.y + (b - 0.5) * 20 + life * 20, P0.z + 5 + life * 160); const s = 30 + life * 90; sp.scale.set(s, s, 1);
     sp.material.opacity = (TOWN_VAR.name === 'sunrise' ? 0.2 : 0.55) * Math.sin(Math.PI * life); sp.material.color = hex(TOWN_VAR.glow > 0.3 ? (life < 0.4 ? '#ff7a4a' : '#5a2a2a') : TOWN_VAR.sun ? '#d8c8c0' : '#3a3440'); }
+  if (TOWN_LIVE.craterGlow.visible) TOWN_LIVE.craterGlow.visible = cam.position.distanceTo(TOWN_VOLC.peak) > 160;
   TOWN_LIVE.magM.color.setScalar((TOWN_VAR.glow > 0.3 ? 1 : 0.5) * (0.9 + 0.12 * townNoise(t * 0.3, 7)));
 }
 // ---------------------------------------------------------------- townGrade
