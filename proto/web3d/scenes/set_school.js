@@ -11,9 +11,9 @@ const rep = (t, x, y) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.se
 const TX = {
   terrazzo: texCanvas(1024, 1024, (c, w, h) => { c.fillStyle = '#c8c4b8'; c.fillRect(0, 0, w, h); const r = rng(1); for (let i = 0; i < 30000; i++) { const k = r(); c.fillStyle = k < 0.4 ? 'rgba(90,90,96,0.6)' : k < 0.7 ? 'rgba(160,120,90,0.5)' : k < 0.85 ? 'rgba(240,240,236,0.8)' : 'rgba(60,90,110,0.5)'; c.fillRect(r() * w, r() * h, 1 + r() * 4, 1 + r() * 4); }
     c.fillStyle = 'rgba(80,76,70,0.7)'; c.fillRect(0, 0, w, 6); c.fillRect(0, 0, 6, h); }),
-  locker: seed => texCanvas(256, 1024, (c, w, h) => { c.fillStyle = '#3a6aa0'; c.fillRect(0, 0, w, h); const r = rng(seed); c.fillStyle = 'rgba(0,0,0,0.5)'; c.fillRect(0, 0, 4, h); c.fillRect(w - 4, 0, 4, h);
+  locker: (seed, num) => texCanvas(256, 1024, (c, w, h) => { c.fillStyle = '#3a6aa0'; c.fillRect(0, 0, w, h); const r = rng(seed); c.fillStyle = 'rgba(0,0,0,0.5)'; c.fillRect(0, 0, 4, h); c.fillRect(w - 4, 0, 4, h);
     for (let i = 0; i < 6; i++) { c.fillStyle = '#244a76'; c.fillRect(60, 60 + i * 18, w - 120, 8); } for (let i = 0; i < 6; i++) { c.fillStyle = '#244a76'; c.fillRect(60, h - 200 + i * 18, w - 120, 8); }
-    c.fillStyle = '#c8ccd0'; c.fillRect(w - 60, h * 0.5 - 40, 24, 80); c.fillStyle = '#e8e0c8'; c.fillRect(w / 2 - 30, 190, 60, 34); c.fillStyle = '#2a2a2a'; c.font = 'bold 26px "PB Mono", monospace'; c.textAlign = 'center'; c.fillText(String(100 + Math.floor(r() * 300)), w / 2, 216);
+    c.fillStyle = '#c8ccd0'; c.fillRect(w - 60, h * 0.5 - 40, 24, 80); c.fillStyle = '#e8e0c8'; c.fillRect(w / 2 - 30, 190, 60, 34); c.fillStyle = '#2a2a2a'; c.font = 'bold 26px "PB Mono", monospace'; c.textAlign = 'center'; c.fillText(String(num), w / 2, 216);
     for (let i = 0; i < 40; i++) { c.fillStyle = `rgba(200,220,240,${r() * 0.3})`; c.fillRect(r() * w, r() * h, 2 + r() * 30, 1); }
     if (r() > 0.4) { c.fillStyle = ['#ffd84a', '#ff6a8a', '#7aff9a'][Math.floor(r() * 3)]; c.beginPath(); c.arc(w * 0.4, h * 0.4, 26, 0, 7); c.fill(); } }),
   door: texCanvas(512, 1024, (c, w, h) => { c.fillStyle = '#b07a48'; c.fillRect(0, 0, w, h); const r = rng(3); for (let i = 0; i < 120; i++) { c.strokeStyle = `rgba(80,40,10,${0.1 + r() * 0.1})`; c.lineWidth = 1 + r() * 3; c.beginPath(); const x = r() * w; c.moveTo(x, 0); c.lineTo(x + (r() - 0.5) * 30, h); c.stroke(); }
@@ -30,7 +30,8 @@ const MT = {
   ceil: tmat(rep(TX.ceil, 3, 24), '#8a8a84', { mid: '#c0c0b8' }), steel: toon('#c8d0d8', '#4a5058', { rim: '#ffffff', rimAmt: 0.9, mid: '#8a929a' }), dark: toon('#3a3a40', '#121216', { rim: '#ffffff', rimAmt: 0.5 }),
   red: toon('#d83a2a', '#5a1008', { rim: '#ffffff', rimAmt: 0.7 }), wood: toon('#a87040', '#3a2008', { rim: '#ffffff', rimAmt: 0.4 }), tube: flatM('#f4fbff', 1.25),
 };
-const lockerMat = Array.from({ length: 8 }, () => toon('#ffffff', '#30455a', { map: TX.locker(11 + Math.floor(R0() * 1000)), rimAmt: 0.3, mid: '#8aa0b4' }));
+const lockerSide = toon('#3a6aa0', '#1e3452', { rimAmt: 0, mid: '#345e90' }); let LNUM = 101;   // no rim on lockers: the corridor sees them at grazing angles, where the rim tinted them lavender
+const lockerFront = () => { const n = LNUM++; const tx = TX.locker(11 + n * 7, n); tx.anisotropy = 4; return toon('#eef2f8', '#5a6a80', { map: tx, rimAmt: 0, mid: '#cdd6e2' }); };   // close base and mid: the sun's cone edge must not paint bands across the lockers
 function build() {
   plane(CW * 2, CL, MT.floor, V3(0, CL / 2, 0), V3(0, 0, 1), V3(0, 1, 0));
   { const refl = new Reflector(new THREE.PlaneGeometry(CW * 2, CL), { textureWidth: W / 2, textureHeight: H / 2, color: 0x8a8a86, clipBias: 0.003 }); refl.position.set(0, CL / 2, -0.01); scene.add(refl); }
@@ -44,7 +45,7 @@ function build() {
   // lockers: banks on both walls with gaps for doors
   const doors = [[-1, 6], [1, 10], [-1, 14]];
   for (const s of [-1, 1]) for (let y = 1.0; y < CL - 1.5; y += 0.42) { if (doors.some(([ds, dy]) => ds === s && Math.abs(y - dy) < 0.9)) continue;
-    const lk = M(new THREE.BoxGeometry(0.42, 0.4, 1.8), lockerMat[Math.floor(R0() * 8)], 0.003); lk.position.set(s * (CW - 0.21), y, 0.9 + 0.1); lk.rotation.z = s > 0 ? -Math.PI / 2 : Math.PI / 2;
+    const lk = M(new THREE.BoxGeometry(0.42, 0.4, 1.8), [lockerSide, lockerSide, lockerSide, lockerFront(), lockerSide, lockerSide], 0.003); lk.position.set(s * (CW - 0.21), y, 0.9 + 0.1); lk.rotation.z = s > 0 ? -Math.PI / 2 : Math.PI / 2;   // number plate on the door face only (-y, toward the corridor)
     if (R0() > 0.75) { const pl = M(new RoundedBoxGeometry(0.04, 0.02, 0.05, 2, 0.006), MT.red, 0.001); pl.position.set(s * (CW - 0.43), y + 0.12, 1.0); }
     if (R0() > 0.92) { const dent = M(geo(...ellipGeo(0.05, 0.08, 0.06)), MT.dark, 0); dent.position.set(s * (CW - 0.42), y, 0.6); dent.scale.set(0.2, 1, 1); } }
   box(0.42, CL - 2.5, 0.2, MT.dark, [-(CW - 0.21), CL / 2 - 0.25, 0.05], 0.002); box(0.42, CL - 2.5, 0.2, MT.dark, [CW - 0.21, CL / 2 - 0.25, 0.05], 0.002);
@@ -62,7 +63,7 @@ function build() {
 }
 function lighting() {
   window.TL = []; for (let y = 1.5; y < CL; y += 4.0) { const L = new THREE.PointLight(hex('#e8f4ff'), 2.2, 6, 1.6); L.position.set(0, y, CHT - 0.3); scene.add(L); window.TL.push(L); }
-  const sun = new THREE.SpotLight(hex('#ffe2b0'), 120, 30, 0.35, 0.5, 1.2); sun.position.set(0.5, CL + 6, 4.5); sun.target.position.set(-0.3, CL - 6, 0); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); scene.add(sun); scene.add(sun.target);
+  const sun = new THREE.SpotLight(hex('#ffe2b0'), 120, 30, 0.35, 0.5, 1.2); sun.position.set(0.5, CL + 6, 4.5); sun.target.position.set(-0.3, CL - 6, 0); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0015; sun.shadow.normalBias = 0.03; scene.add(sun); scene.add(sun.target);
 }
 function live(t) { const fl = Math.sin(t * 37) > 0.6 || Math.sin(t * 5.1) > 0.9; window.TUBES[5].material = fl ? flatM('#8a9098') : MT.tube; window.TL[2].intensity = fl ? 0.6 : 2.2; window.BALL.position.y = 9.0 + t * 0.4; window.BALL.rotation.x = -t * 3.6; }
 function grade(seed) {
