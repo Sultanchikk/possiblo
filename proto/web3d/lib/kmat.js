@@ -7,7 +7,7 @@
 // ---------------------------------------------------------------- KMAT: material palettes (cel base / mid / shade, spec, spec size, pattern)
 const KMAT = {
   skin:     null,
-  steel:    { b: '#aeb8c6', m: '#7a8494', s: '#4c5462', sp: '#ffffff', k: 0.06, pat: 1, e: 0.45 },
+  steel: { b: '#b2bcca', m: '#929cac', s: '#6e7888', sp: '#ffffff', k: 0.06, pat: 1, e: 0.3 },
   brass:    { b: '#e0a63c', m: '#a56e1e', s: '#55320c', sp: '#fff3c4', k: 0.12, pat: 0, e: 0.55 },
   glass:    { b: '#a8e2ee', m: '#6cb2c6', s: '#2c6278', sp: '#ffffff', k: 0.16, pat: 2, e: 0.3 },
   diamond:  { b: '#b8e2ff', m: '#78acdc', s: '#3e6496', sp: '#ffffff', k: 0.12, pat: 3, e: 0.25 },
