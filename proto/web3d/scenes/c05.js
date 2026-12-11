@@ -225,7 +225,7 @@ const KSIT_BLOW = add(KSIT_PALM, { lean: 0.36, hp: 0.42 });
 const KSIT_HOLD = add(KSIT, { RH: [0.34, -0.36, 1.14], cR: 0.4, prR: 0.3, hp: 0.12, hyw: -0.25, hr: 0, roll: 0, LH: [0.2, 0.28, 0.72] });
 const KSIT_GASP = add(KSIT_HOLD, { lean: -0.2, hp: -0.12, hyw: -0.45 });
 const KCST = add(KST, { hp: -0.25, hyw: 0.35 });   // cellar: standing, looking up at the chalk ladder on the wall to his left
-const KLIFT = add(KST, { hp: 0.35, hyw: 0.3, LH: [0.1, 0.2, 1.26], cL: 0.9, poleL: [-0.3, 1, -0.6], RH: [0.06, -0.3, 0.82], twist: -0.15, lean: 0.06 });   // lifts the hoodie on the left
+const KLIFT = add(KST, { hp: 0.35, hyw: 0.3, LH: [0.08, 0.24, 0.9], cL: 0.4, poleL: [-0.3, 1, -0.6], RH: [0.06, -0.3, 0.82], twist: -0.15, lean: 0.06 });   // lifts the hoodie on the left
 const KKNOCK0 = add(KLIFT, { RH: [0.24, 0.02, 0.96], cR: 1.0, prR: 0.4, poleR: [-0.3, -1, -0.3] }), KKNOCK1 = add(KKNOCK0, { RH: [0.16, 0.1, 0.95] });
 const KPEEK = add(KST, { hp: 0.05 }), KPEEK_L = add(KPEEK, { roll: -0.22, hx: 0.0, hy: 0.12, hyw: -0.15 }), KPEEK_R = add(KPEEK, { roll: 0.22, hy: -0.12, hyw: 0.15 });
 const KWARY = add(KST, { hp: 0.42, lean: 0.1, cL: 0.5, cR: 0.5 });
@@ -705,7 +705,7 @@ function frameC05(tIn) {
     if (after) { const n = ap(J.Mc, -0.1, 0.55, 1).normalize(); MARK.steel.position.copy(J.shL); MARK.steel.quaternion.setFromUnitVectors(V3(0, 1, 0), n);
       const p = proj(0.078, 0.122, 0.006); MARK.chip.position.copy(J.hc).add(ap(J.Mh, p.x, p.y, p.z)); MARK.chip.quaternion.setFromRotationMatrix(J.Mh); MARK.chip.rotateZ(0.6); } }
   // the hoodie lifted on the ribs (s030, s032c)
-  { const lift = st >= 53.2 && st < 58.81 ? 0.3 * EASE.io(clamp((st - 53.2) / 0.4, 0, 1)) : 0; TORSO.visible = STRIPE.visible = lift > 0.01;
+  { const lift = 0;   // lead: the lifted hem read as a sawn torso; the hoodie stays down and he knocks his ribs through it (the dull 'tonk' tells it) TORSO.visible = STRIPE.visible = lift > 0.01;
     if (lift > 0.01) { const sz = 1 - lift / 0.54; KC.o.chest.scale.set(1, 1, sz); KC.o.chest.position.add(ap(J.Mc, 0, 0, 0.52 * lift / 0.54)); KC.o.hem.position.add(ap(J.Mc, 0, 0, lift)); KC.o.pocket.visible = false;
       place(TORSO, J.hip.clone().add(ap(J.Mc, -0.005, 0, 0.27)), J.Mc); place(STRIPE, J.hip.clone().add(ap(J.Mc, 0.074, 0.124, 0.21)), mul(J.Mc, Rz(-0.64)));   /* front-left ribs, facing the insert camera */ }
     else { KC.o.chest.scale.set(1, 1, 1); KC.o.pocket.visible = true; } }
