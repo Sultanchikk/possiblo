@@ -240,9 +240,10 @@ shot('s002d', 0, (t, k) => {
 shot('s002e', 0, (t, k) => {
   useSet('forge', 'embers'); hideAll(); anvil(0.6, false); setBram(t, true); setVey(t, true);
   const B = CK.rigC(BR, t); const f = B.anL.clone().lerp(B.anR, 0.5);
-  look(f.clone().add(V3(-0.95, -0.2, 0.2)), f.clone().add(V3(0.1, 0, 0.14)), 30);
+  look(f.clone().add(V3(-0.62, -0.42, 0.13)), f.clone().add(V3(0.05, 0.02, 0.16)), 26);   /* low at the boots: both planted, large, lit */
   forgeOut(t, 7, { nailEmpty: true });
-  const u = clamp(k / 0.5, 0, 1); g.save(); g.fillStyle = 'rgba(2,2,6,.82)'; g.beginPath(); const x = lerp(W * 1.3, -W * 0.6, EASE.in(u)); g.ellipse(x, H * 0.55, W * 0.55, H * 0.9, -0.3, 0, 7); g.fill(); g.restore();
+  { const u = EASE.in(clamp(k / 0.55, 0, 1)), cx = lerp(W * 1.35, -W * 0.45, u), cy = H * 0.42, a = -0.42; g.save(); g.translate(cx, cy); g.rotate(a); g.fillStyle = 'rgba(2,2,6,.9)';   /* the iron arm's hard shadow: forearm and fist sweep over the boots and up the wall */
+    g.beginPath(); g.roundRect(-W * 0.9, -H * 0.13, W * 0.9, H * 0.26, H * 0.12); g.fill(); g.beginPath(); g.roundRect(-W * 0.02, -H * 0.2, W * 0.22, H * 0.4, H * 0.1); g.fill(); g.restore(); }
 });
 // s002f: only his two bare scarred hands, locked around the hammer handle, drop into frame onto the floor; embers skitter
 shot('s002f', 0, (t, k) => {
