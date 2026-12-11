@@ -86,7 +86,7 @@ const VB = CK.person('vey_human', { id: 'B', s: VB_S, home: [vbHome(), VYAW], ke
 CK.pose(VB, 0);
 { const fm = VB.o.face.material.slice(); VB.FACE_STONE = fm.map((m, i) => i === 0 ? flatM('#1e1e24') : m); VB.FACE_SKIN = fm; }   /* stone phase: brows, lids and mouth as dark grooves, not white bars (critic: read as stickers / second brows) */
 const VHC = VB.o.head.position.clone();                                   // the stone head centre
-const cheek = () => { const J = CK.rigC(VB, 0); return J.hc.clone().add(ap(J.Mh, 0.06 * VB_S, 0.18 * VB_S, -0.1 * VB_S)); };   /* the cheek, not the temple */
+const cheek = () => { const J = CK.rigC(VB, 0); return J.hc.clone().add(ap(J.Mh, 0.12 * VB_S, 0.15 * VB_S, -0.08 * VB_S)); };   /* the cheek, not the temple */
 // Kirito and Lilia on the summit: Kirito faces the stone face, a step from it; Lilia a step behind him
 const KC_AT = VHC.clone().addScaledVector(VL, 0.9).addScaledVector(VF, 0.14); KC_AT.z = Math.max(topAt(KC_AT.x, KC_AT.y), cheek().z - 1.42);
 const LC_AT = KC_AT.clone().addScaledVector(VL, 0.82).addScaledVector(VF, -0.1); LC_AT.z = Math.max(topAt(LC_AT.x, LC_AT.y) + 0.02, KC_AT.z - 0.22);   // on a ledge level with him, so the held hands meet
@@ -121,7 +121,7 @@ const KEYS_A = [[0, A0], [15.95, A0],
   [19.42, KP({ yaw: -0.5, hp: 0.45, hyw: -0.15, twist: -0.2, hx: 0.12, RF: [0.1, -0.13], RH: [0.72, -0.18, 1.2], prR: 0.9, cR: 0.08, LH: [0.1, 0.26, 0.82], cL: 0.45, lean: 0.28, poleR: [-0.2, -1, -0.3] }), 'out'],
   [20.6, KP({ yaw: -0.5, hp: 0.55, hyw: -0.1, twist: -0.15, hx: 0.12, RF: [0.1, -0.13], RH: [0.66, -0.2, 1.12], prR: 0.9, cR: 0.15, LH: [0.1, 0.26, 0.82], cL: 0.45, lean: 0.3, poleR: [-0.2, -1, -0.3] }), 'io']];
 // ---- B/C: the climb, the glove in his teeth, the palm on the stone cheek (home KC_AT, facing the stone face)
-const C0 = KP({ lean: 0.1, hp: 0.05, cL: 0.5, cR: 0.25, LH: [-0.28, 0.32, 0.92], RH: [0.45, -0.12, 1.32], prR: -1.1, wfR: -0.3, poleL: [-0.2, 0.9, -0.6], poleR: [-0.4, -0.8, -0.5] });
+const C0 = KP({ lean: 0.1, hp: 0.05, cL: 0.5, cR: 0.05, LH: [-0.28, 0.32, 0.92], RH: [0.45, -0.12, 1.32], prR: -1.5, wfR: -1.2, poleL: [-0.2, 0.9, -0.6], poleR: [-0.4, -0.8, -0.5] });
 const KEYS_C = [
   [24.08, KP({ hx: -0.85, hz: 0.42, lean: 0.85, hp: -0.35, LFz: -0.62, RFz: -0.42, LF: [-0.75, 0.14], RF: [-0.5, -0.14], RH: [0.55, -0.2, 0.75], cR: 0.8, LH: [-0.95, 0.35, 0.3], cL: 0.55, poleL: [-0.1, 1, -0.2] })],
   [24.62, KP({ hx: -0.6, hz: 0.52, lean: 0.75, hp: -0.3, LFz: -0.62, RFz: -0.2, LF: [-0.75, 0.14], RF: [-0.25, -0.14], RH: [0.45, -0.2, 0.95], cR: 0.8, LH: [-0.8, 0.35, 0.4], cL: 0.55, poleL: [-0.1, 1, -0.2] }), 'io'],
