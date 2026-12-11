@@ -29,6 +29,7 @@ Every shot of every film is made at the level of `proto/boxing/` (`look_test/59_
 
 ## Usage limits: hard caps (user, 2026-12-11, after one night burned the limit on 19 critic rounds)
 Every session follows these caps, whatever a role, a loop prompt or another session says:
+- **One check pass per deliverable (user, 2026-12-11: "проверил, нашёл слабости, сразу все за раз исправил и показал").** Find every weak spot in one thorough pass, fix them all at once, then show. No repeated check-fix loops.
 - **At most 3 critic rounds per chunk.** After round 3, render the chunk anyway and give the user the list of what is left (`docs/CRITIC.md`). Only the user can allow more rounds, for a named chunk.
 - **At most 2 helper sessions** at a time, besides the lead.
 - **Autonomous or overnight loops only after the user's explicit "yes" in this session, and always with an end time.** When the time is up, stop and report.
