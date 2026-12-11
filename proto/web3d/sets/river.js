@@ -7,7 +7,13 @@
 //   deck z = RIVER_DECK 5.6, width RIVER_BW 7.2, length RIVER_BL 44, three arches (centres y -10, 0, 10), parapets 1.05 m, four lamps; the carved plaque on the west
 //   parapet at (-3.63, 17.5). The basalt hill at RIVER_HILL (-20, 1), about 30 m wide, 14 m high (RIVER_LIVE.hill meshes; hide for a live giant).
 // Where Kirito stands: on the deck z = RIVER_DECK (e.g. V3(1, 8, 5.6)); on the south bank z = riverGroundH(x, y) (e.g. (1.2, -22)); in the shallows z ~ -0.3.
-scene.background = hex('#100810'); scene.fog = new THREE.FogExp2(hex('#2a1418'), 0.016);
+const RIVER_ROOT = new THREE.Group(); scene.add(RIVER_ROOT);   // everything the set builds (lights included); riverShow(bool) toggles it
+let RIVER_BG = hex('#100810'); const RIVER_FOG = new THREE.FogExp2(hex('#2a1418'), 0.016);   // this set's own background and fog; riverShow(true) puts them on the scene
+function riverAdopt(n0) { for (const o of scene.children.slice(n0)) if (o !== RIVER_ROOT) RIVER_ROOT.add(o); }
+// riverShow(v): show or hide the whole set (meshes, lights, live parts) together; showing also sets scene.background/fog and cam.far to this set's.
+//   Use it when a chunk includes several sets (they are built in the same space): hide the others per shot. Without any riverShow call the set behaves as before.
+function riverShow(v) { RIVER_ROOT.visible = v; if (v) { scene.background = RIVER_BG; scene.fog = RIVER_FOG; cam.far = 900; cam.updateProjectionMatrix(); } }
+scene.background = RIVER_BG; scene.fog = RIVER_FOG;
 cam.far = 900;
 const RIVER = { light: 'lava', hill: 1 };
 const RIVER_DECK = 5.6, RIVER_BW = 7.2, RIVER_BL = 44, RIVER_HILL = V3(-20, 1, 0);
@@ -32,7 +38,7 @@ function riverStoneTex(seed, o = {}) {
     for (let i = 0; i < 30; i++) { const x = r() * w, L = 40 + r() * 160; const g2 = c.createLinearGradient(0, 0, 0, L); g2.addColorStop(0, 'rgba(10,10,8,.35)'); g2.addColorStop(1, 'rgba(10,10,8,0)'); c.save(); c.translate(x, r() * h * 0.6); c.fillStyle = g2; c.fillRect(0, 0, 3 + r() * 6, L); c.restore(); } });
 }
 // ---------------------------------------------------------------- the set
-function buildRiver() {
+function buildRiver() { const n0__ = scene.children.length; try {
   const r = rng(17);
   RIVER_LIVE.skyM = new THREE.MeshBasicMaterial({ side: THREE.BackSide, fog: false }); const sky = new THREE.Mesh(new THREE.SphereGeometry(800, 32, 16), RIVER_LIVE.skyM); sky.rotation.x = Math.PI / 2; scene.add(sky);
   // ground heightfield (mud and stones at the water, grass higher; vertex colours)
@@ -163,6 +169,8 @@ function buildRiver() {
     RIVER_LIVE.rainSeeds = Array.from({ length: n }, () => [r(), r(), r(), r()]);
     const ringM = new THREE.MeshBasicMaterial({ color: hex('#d0d8ff'), transparent: true, opacity: 0.2, depthWrite: false, blending: THREE.AdditiveBlending }); RIVER_LIVE.ringM = ringM;
     for (let k = 0; k < 400; k++) { const x = (r() - 0.5) * 60, y = (r() - 0.5) * 24, rad = 0.05 + r() * 0.15, m = new THREE.Mesh(new THREE.RingGeometry(rad * 0.86, rad, 20), ringM); m.position.set(x, y, 0.02); scene.add(m); RIVER_LIVE.ripples.push([m, r()]); } }
+
+} finally { riverAdopt(n0__); }
 }
 // ---------------------------------------------------------------- lights and variants
 function riverSkyTex(stops) { return texCanvas(64, 512, (c, w, h) => { const g2 = c.createLinearGradient(0, 0, 0, h); stops.forEach(([u, col]) => g2.addColorStop(u, col)); c.fillStyle = g2; c.fillRect(0, 0, w, h); }); }
@@ -174,16 +182,18 @@ const RIVER_VARIANTS = {
   dusk:    { sky: [[0, '#0a1030'], [0.42, '#1c2c5a'], [0.5, '#5a5a8a'], [0.54, '#2a2a50'], [1, '#0a0a18']], fog: '#2a3050', fogD: 0.012, key: ['#6a7ac8', 1.0], fill: ['#4a5aa0', 0.3], seam: 0, steam: 0, rain: 0, lamps: 0.6, mist: 0, moss: 0, hill: 0, grade: 'dusk' },
 };
 let RIVER_VAR = RIVER_VARIANTS.lava;
-function riverLights() {
+function riverLights() { const n0__ = scene.children.length; try {
   const L = RIVER_LIVE.lights;
   const key = new THREE.DirectionalLight(hex('#ff5a1a'), 2.6); key.position.set(-30, 80, 70); key.target.position.set(0, 0, 0); scene.add(key); scene.add(key.target); L.key = key;
   key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0006; Object.assign(key.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, near: 10, far: 250 });
   const fill = new THREE.DirectionalLight(hex('#6a7aff'), 0.25); fill.position.set(30, -60, 25); scene.add(fill); L.fill = fill;
   const hillGlow = new THREE.PointLight(hex('#ff6a2a'), 0, 40, 1.3); hillGlow.position.copy(RIVER_HILL).add(V3(8, -6, 6)); scene.add(hillGlow); L.hillGlow = hillGlow;
+
+} finally { riverAdopt(n0__); }
 }
 function riverSetVariant(name) {
   RIVER_VAR = RIVER_VARIANTS[name]; RIVER.light = name; const L = RIVER_LIVE.lights;
-  scene.fog.color = hex(RIVER_VAR.fog); scene.fog.density = RIVER_VAR.fogD; scene.background = hex(RIVER_VAR.sky[1][1]); RIVER_LIVE.skyM.map = riverSkyTex(RIVER_VAR.sky); RIVER_LIVE.skyM.needsUpdate = true;
+  RIVER_FOG.color = hex(RIVER_VAR.fog); RIVER_FOG.density = RIVER_VAR.fogD; RIVER_BG = hex(RIVER_VAR.sky[1][1]); RIVER_LIVE.skyM.map = riverSkyTex(RIVER_VAR.sky); RIVER_LIVE.skyM.needsUpdate = true;
   L.key.color = hex(RIVER_VAR.key[0]); L.key.intensity = RIVER_VAR.key[1]; L.fill.color = hex(RIVER_VAR.fill[0]); L.fill.intensity = RIVER_VAR.fill[1];
   if (name === 'sunrise') L.key.position.set(90, 10, 20); else if (name === 'dawn') L.key.position.set(40, -40, 50); else L.key.position.set(-30, 80, 70);
   L.hillGlow.intensity = 900 * RIVER_VAR.seam; L.hillGlow.visible = RIVER_VAR.seam > 0.1 && RIVER_VAR.hill > 0;
@@ -195,6 +205,7 @@ function riverSetVariant(name) {
   RIVER_LIVE.groundM.color = hex(name === 'sunrise' ? '#b8a898' : name === 'dawn' ? '#c8ccd8' : '#b0a8a8');
   RIVER_LIVE.puddleM.opacity = RIVER_VAR.rain > 0 || name === 'dawn' ? 0.22 : 0; RIVER_LIVE.puddleM.color = hex(RIVER_VAR.seam > 0.5 ? '#ff8a5a' : '#a8b8d8');
   RIVER_LIVE.waterM.color = hex(name === 'sunrise' ? '#5a6a78' : name === 'dawn' ? '#4a5260' : '#2a2c34');
+  if (RIVER_ROOT.visible) { scene.background = RIVER_BG; scene.fog = RIVER_FOG; }
 }
 function riverLive(t) {
   { const P2 = RIVER_LIVE.flecks.geometry.attributes.position; RIVER_LIVE.fleckSeeds.forEach(([a, b, c2], i) => { const x = -80 + ((a * 160 + t * (1.2 + c2 * 1.5)) % 160), y = (b - 0.5) * 24, L2 = 0.3 + c2 * 0.8; P2.setXYZ(2 * i, x, y, 0.03); P2.setXYZ(2 * i + 1, x + L2, y + 0.02, 0.03); }); P2.needsUpdate = true;
