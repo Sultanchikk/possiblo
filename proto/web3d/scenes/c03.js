@@ -48,21 +48,9 @@ const KALL = Object.values(KC.o).filter(o => o && o.isObject3D);
 const SKINM = KC.o.neck.material, CLOTHM = KC.o.uaL.material, FAM = KC.o.faL.material;
 // the marks (shots/BIBLE.md): brass freckle left wrist, glass nail left index, rubber knuckle left ring finger, bark patch left elbow; right palm plain
 //#include lib/kmarks.js
-kmarks(KC, CK, { freckle: true, glassNail: true, rubber: true, bark: true });   // the shared marks (lib/kmarks.js, ch-A); this chunk adds sleeves pushed up and the moss time-lapse
-KC.o.nl0L.material = toon('#d8f4ff', '#6ab0cc', { rim: '#ffffff', rimAmt: 1.0, mid: '#a8dcef' }); KC.o.nl0L.scale.set(1.15, 1.15, 1.4);   // glass nail
-const MARK = (() => { const P = KC.marks.parts, mk = { knuckle: P.rubber, freckle: P.freckle, bark: P.bark, moss: [] };
-  for (let i = 0; i < 9; i++) mk.moss.push(M(geo(...ellipGeo(0.007, 0.007, 0.011, 8, 6)), toon('#7ac04a', '#2a5a14', { rim: '#e8ffc0', rimAmt: 0.6 }), 0.0015));
-  mk.roll = M(new THREE.TorusGeometry(0.068, 0.03, 10, 24), KC.o.cuffL.material, 0.006); mk.rollR = M(new THREE.TorusGeometry(0.068, 0.03, 10, 24), KC.o.cuffL.material, 0.006);
-  mk.meshes = KC.marks.all.concat(mk.moss, [mk.roll, mk.rollR]);
-  const FAM = { L: KC.o.faL.material, R: KC.o.faR.material }, SK = KC.o.neck.material;
-  mk.hide = () => { showMarks(KC, false); for (const m of mk.meshes) m.visible = false; };
-  mk.update = (J, opt = {}) => { showMarks(KC, opt.show !== false); poseMarks(KC, KT); const o = KC.o, up = !!opt.sleevesUp;
-    if (P.rubber) P.rubber.visible = o.glL.userData.bare && opt.show !== false;
-    for (const [s, roll] of [['L', mk.roll], ['R', mk.rollR]]) { o['fa' + s].material = up ? SK : FAM[s]; if (up) o['cuff' + s].visible = false; roll.visible = up;
-      if (up) { const e = J['el' + s], dd = J['wr' + s].clone().sub(e).normalize(); roll.position.copy(e.clone().addScaledVector(dd, 0.03)); roll.quaternion.setFromUnitVectors(ZUP, dd); } }
-    if (up) { P.barkRip.visible = false; P.barkFray.visible = false; }
-    return J; };
-  return mk; })();
+kmarks(KC, CK, { freckle: true, glassNail: true, rubber: true, bark: true, moss: true });   // the shared marks (lib/kmarks.js)
+const MARK = { knuckle: KC.marks.parts.rubber, freckle: KC.marks.parts.freckle, bark: KC.marks.parts.bark, meshes: KC.marks.all,
+  hide: () => showMarks(KC, false), update: (J, opt = {}) => { setSleevesUp(KC, !!opt.sleevesUp); showMarks(KC, opt.show !== false); poseMarks(KC, KT); return J; } };
 let SLEEVES_UP = false, SHOW_MARKS = true;
 function kMarks() { return MARK.update(rig('K', story(KT)), { sleevesUp: SLEEVES_UP, show: SHOW_MARKS }); }
 function kTip(s = 'L') { const f = KC.o['f0b' + s]; return f.position.clone().add(V3(0, 0, 1).applyQuaternion(f.quaternion).multiplyScalar(0.04)); }
@@ -75,6 +63,7 @@ function K(k, home, keys, face, o = {}) {
   KC.o.smear.visible = false;
   SLEEVES_UP = !!o.sleevesUp; const J = kMarks();
   // material: o.mat = [name, prev, radius, origin(V3 or 'tipL'), seam]
+  marksFlood(KC, !!o.mat);
   if (o.mat) { const [name, prev, rad, org, seam] = o.mat; setMat(name, prev); SPREAD.uOrigin.value.copy(org === 'tipL' ? kTip('L') : org === 'tipR' ? kTip('R') : org); SPREAD.uRadius.value = rad; SPREAD.uSeam.value = seam ?? (rad > 0 && rad < 2 ? 1 : 0);
     const hd = J.hc.distanceTo(SPREAD.uOrigin.value); faceMaterial(KC, clamp((rad - hd + 0.1) / 0.25, 0, 1), name === 'skin' ? prev : name);
     if (name === 'skin') faceMaterial(KC, 1 - clamp((rad - hd + 0.1) / 0.25, 0, 1), prev); }
@@ -757,7 +746,7 @@ shot(47.5, 50.38, 'garage', (k, d) => {
   const ext = add(KST, { LH: [0.42, 0.32, 1.32], cL: 0.4, prL: 1.0, lean: 0.12, hp: 0.15, hyw: 0.2, poleL: [-0.6, 1.4, -0.2] });
   const J = K(k, DOOR_H, [[0, ext]], [[[0, 'sadK']], [1.6], [[0, 0.3, -0.5]]], { bareL: true, sleevesUp: true });
   const g2 = clamp((k - 0.4) / 2.2, 0, 1), r2 = rng(17), bz = MARK.bark.position, bq = MARK.bark.quaternion;
-  MARK.moss.forEach((m, i) => { const s2 = clamp(g2 * 9 - i, 0, 1); m.visible = s2 > 0; m.scale.setScalar(EASE.back(s2)); const a = r2() * 6.28, rr = 0.012 + r2() * 0.03; m.position.copy(bz.clone().add(V3(Math.cos(a) * rr, Math.sin(a) * rr, 0.014).applyQuaternion(bq))); m.quaternion.copy(bq); });
+  KC.marks.moss = g2;
   { const nz = V3(0, 0, 1).applyQuaternion(bq); look(bz.clone().addScaledVector(nz, 0.38).add(V3(0, 0, 0.08)), bz, 40 + 5 * k / d); }
   pre(() => rain(k, 140, 0.45)); over(() => { const [x, y] = P2(bz); g.save(); g.fillStyle = 'rgba(220,235,255,0.9)'; for (let i = 0; i < 4; i++) { const u = ((k * 1.7 + i * 0.27) % 1); g.beginPath(); g.ellipse(x - 40 + i * 30, y - 220 + u * 260, 5, 9, 0, 0, 7); g.fill(); } g.restore(); });
 });
