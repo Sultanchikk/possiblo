@@ -302,7 +302,7 @@ S(46.4, 48.53, 'c06_s022', 'square', { cam: (t, u) => { const kh = KC.o.glR.posi
 // s023 the eye strip and the cracked brow: one blink; a dart to Kirito's right hand (hungry), then soft (sad)
 S(48.53, 49.43, 'c06_s023', 'square', { cam: (t, u) => { const J = vAt(storyT(t)), f = ap(J.Mh, 1, 0, 0); look(J.hc.clone().addScaledVector(f, 1.55).add(ap(J.Mh, 0, 0, 0.03)), J.hc.clone().add(ap(J.Mh, 0, 0, 0.03)), 40); }, dof: 3, fg: () => C_ALL(vey).concat([PARTS.crack]) });
 // s024 from inside the forge, low, past the sky-iron hammer: Bram small in the orange doorway; Vey crouching outside, his face filling the door, pointing at the hammer
-S(49.43, 52.5, 'c06_s024', 'forge', { cam: (t, u) => look(V3(0.05, 5.65, 1.95), V3(4.4, 1.85, 1.35), 24), dof: 3, fg: () => C_ALL(bram) });
+S(49.43, 52.5, 'c06_s024', 'forge', { cam: (t, u) => look(V3(2.1 + 0.12 * u, 2.75, 1.65), V3(4.8, 1.5, 1.55), 26), dof: 1, fg: () => C_ALL(bram).concat(C_ALL(vey)) });   /* closer, both sharp: Vey's face in the doorway lit by the forge glow */
 // s025 level close on Bram, unimpressed: one word; he shuts the orange door in the giant's face
 S(52.5, 53.3, 'c06_s025', 'forge', { hide: ['vey'], cam: (t, u) => look(V3(4.75, 1.72, 1.32), V3(3.75, 1.82, 1.3), 30), dof: 3, fg: () => C_ALL(bram) });
 // s025b outside: the slam knocks a puff of soot off the sign BRAM. IRON. onto Vey's nose
@@ -386,6 +386,8 @@ function frameC06(tIn) {
   ghostAt(t, st);
   // camera, live sets, render, grade, overlays
   if (!PARTS.endFill) { PARTS.endFill = new THREE.HemisphereLight(0x9fb0e0, 0x4a3020, 0); scene.add(PARTS.endFill); }
+  if (!PARTS.doorGlow) { PARTS.doorGlow = new THREE.PointLight(0xffa050, 0, 4, 1.5); PARTS.doorGlow.position.set(3.7, 1.75, 1.9); scene.add(PARTS.doorGlow); }
+  PARTS.doorGlow.intensity = Sh.id === 'c06_s024' ? 9 : 0;   /* the orange forge glow on Vey's face at the door */
   PARTS.endFill.intensity = Sh.id === 'c06_s027' ? 2.4 : Sh.id === 'c06_s028' ? 1.0 : 0;   /* the night slope and the river end read as black: a cool sky / warm ground fill for these two only */
   Sh.cam(t, u); cam.updateMatrixWorld();
   if (!PARTS.poles) { PARTS.poles = []; scene.traverse(m => { if (m.isMesh && m.geometry && m.geometry.type === 'CylinderGeometry' && m.geometry.parameters.radiusTop < 0.1 && m.geometry.parameters.height > 2.4 && !(PARTS.lampParts || []).includes(m)) PARTS.poles.push([m]); }); if (PARTS.lampParts) PARTS.poles.push(PARTS.lampParts); }
