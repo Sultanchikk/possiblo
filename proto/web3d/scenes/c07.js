@@ -79,7 +79,7 @@ const T = {
 };
 function kiritoTrack() {
   const doorK = [[0, add(KANG, { hx: 0.15, lean: 0.25, LH: [0.45, 0.3, 1.15], cL: 0.2, hp: 0.1 })], [T.bang, add(KANG, { hx: 0.0, lean: 0.3, LH: [0.62, 0.25, 1.1], cL: 0.1 }), 'snap'],
-    [0.55, add(KANG, { hx: 0.45, LF: [0.5, 0.14], RF: [0.3, -0.14], lean: 0.18 }), 'io'], [0.85, add(KANG, { hx: 1.1, hy: 0.55, LF: [1.0, 0.7], RF: [1.2, 0.42], lean: 0.15, hyw: 0.2 }), 'io'], [1.4, add(KANG, { hx: 1.4, hy: 0.9, LF: [1.5, 1.04], RF: [1.3, 0.76], hyw: 0.35 }), 'out']];
+    [0.55, add(KANG, { hx: 0.45, LF: [0.5, 0.14], RF: [0.3, -0.14], lean: 0.18 }), 'io'], [0.85, add(KANG, { hx: 1.1, hy: -0.5, LF: [1.0, -0.36], RF: [1.2, -0.64], lean: 0.15, hyw: -0.2 }), 'io'], [1.4, add(KANG, { hx: 1.4, hy: -0.85, LF: [1.5, -0.71], RF: [1.3, -0.99], hyw: -0.35 }), 'out']];
   const s2 = at('s002'), s4 = at('s004');
   const point = add(KANG, { LH: [-0.08, 0.36, 1.32], cL: 0.8, ixL: 1, poleL: [-0.2, 1, -0.2], twist: 0.18, hyw: -0.1 });
   const benchK = [[s2, KANG], [s2 + 0.15, add(KANG, { hp: 0.12 }), 'out'], [s2 + 0.5, point, 'snap'], [s2 + 1.4, point], [s2 + 1.7, add(KANG, { lean: 0.18, RH: [0.25, -0.22, 0.95] }), 'io'],
@@ -229,7 +229,7 @@ shot(0, 's001', (t, k) => {
   const fire = FORGE_LIVE.fireTop; sparks(t, [...BT.blows.map(b => [b, BAR_ON.clone().add(V3(0, 0, 0.03)), 26, 2.4]), [T.bang + 0.04, fire.clone().add(V3(0, 0, 0.1)), 40, 2.0, '#ffb050'], [1.15, fire.clone().add(V3(0, 0, 0.1)), 70, 2.4, '#ffb050']]);
   kSteam(t, 0.8);
   const sh = k > 1.146 && k < 1.4 ? (1 - (k - 1.146) / 0.25) : 0;   // the camera shakes on the slam
-  look(V3(-1.05 + 0.01 * sh * Math.sin(k * 90), 3.95, 1.05 + 0.008 * sh * Math.cos(k * 70)), V3(3.8, 2.05 + 0.7 * EASE.io(clamp((k - 0.6) / 0.8, 0, 1)), 1.2), 26);
+  look(V3(-1.35 + 0.01 * sh * Math.sin(k * 90), 3.75, 1.4 + 0.008 * sh * Math.cos(k * 70)), V3(3.8, 2.3, 1.1), 26);
   forgeFrame(t, 'night_rain', 1);
   FORGE_LIVE.doorG.rotation.z = open;
 });
@@ -247,7 +247,7 @@ shot(at('s003'), 's003', (t, k) => {
   setK([K_BENCH, K_BENCH_YAW], KT.benchK); common(t, false, true);
   sparks(t, BT.blows.map(b => [b, BAR_ON.clone().add(V3(0, 0, 0.03)), 30, 2.6]));
   const J = BR._c.get(t.toFixed(5)) || CK.rigC(BR, t);
-  look(V3(0.05, 2.75, 1.3), J.hc.clone().add(V3(0.2, 0.0, -0.28)), 32);
+  { const J0 = CK.rigC(BR, at('s003')); look(J0.hc.clone().add(ap(J0.Y, 1.05, -0.6, -0.05)), J0.hc.clone().add(V3(0, 0, -0.12)), 34); }   // from his tongs side: the hammer rises behind his head, never across the face
   forgeFrame(t, 'night_rain', 3);
 });
 // ---------------------------------------------------------------- s004: medium on Kirito, slow push: ribs, teeth, ready; gloves fly onto the bench behind him
