@@ -116,7 +116,7 @@ const KEYS_A = [[0, A0], [15.95, A0],
   [17.25, KP({ hp: 0.05, hyw: 0.15, twist: 0.12, LH: [0.2, 0.4, 1.15], cL: 0.55, prL: 0.3, prR: 0.25, cR: 0.88, poleL: [-0.5, 0.8, -0.6], lean: 0.02 })],
   [17.7, KP({ hp: 0.0, hyw: -0.05, twist: 0.04, LH: [0.06, 0.27, 0.78], cL: 0.4, prR: 0.25, cR: 0.88, lean: 0.03 }), 'io'],
   [18.05, KP({ hp: 0.5, hyw: -0.25, twist: -0.05, LH: [0.06, 0.27, 0.78], cL: 0.4, prR: 0.25, cR: 0.88, lean: 0.1 }), 'io'],
-  [18.55, KP({ hp: 0.45, hyw: -0.2, twist: -0.12, RH: [0.2, -0.24, 0.9], prR: 0.5, cR: 1.0, LH: [0.06, 0.27, 0.78], cL: 0.4, lean: 0.12 }), 'io'],
+  [18.55, KP({ hp: 0.45, hyw: -0.2, twist: -0.12, prR: 0.25, cR: 1.0, LH: [0.06, 0.27, 0.78], cL: 0.4, lean: 0.12 }), 'io'],
   [19.15, KP({ yaw: -0.5, hp: 0.4, hyw: -0.15, twist: -0.2, hx: 0.12, RF: [0.1, -0.13], RH: [0.72, -0.18, 1.2], prR: 0.9, cR: 1.0, LH: [0.1, 0.26, 0.82], cL: 0.45, lean: 0.28, poleR: [-0.2, -1, -0.3] }), 'io'],
   [19.42, KP({ yaw: -0.5, hp: 0.45, hyw: -0.15, twist: -0.2, hx: 0.12, RF: [0.1, -0.13], RH: [0.72, -0.18, 1.2], prR: 0.9, cR: 0.08, LH: [0.1, 0.26, 0.82], cL: 0.45, lean: 0.28, poleR: [-0.2, -1, -0.3] }), 'out'],
   [20.6, KP({ yaw: -0.5, hp: 0.55, hyw: -0.1, twist: -0.15, hx: 0.12, RF: [0.1, -0.13], RH: [0.66, -0.2, 1.12], prR: 0.9, cR: 0.15, LH: [0.1, 0.26, 0.82], cL: 0.45, lean: 0.3, poleR: [-0.2, -1, -0.3] }), 'io']];
@@ -294,9 +294,9 @@ const SHOTS = [
   { id: 's010', a: 15.89, b: 17.29, v: 'cooling', dof: 1, cam: u => [MEET_A.clone().add(V3(-1.75, 0.45, 0.42)), MEET_A.clone().add(V3(0.35, 0.05, 0.22)), 30] },
   { id: 's011', a: 17.29, b: 18.2, v: 'cooling', cam: u => { const f = V3(Math.cos(YAW_A), Math.sin(YAW_A), 0), r = V3(f.y, -f.x, 0); return [KA.clone().add(V3(-0.25, -1.7, 1.55)), KA.clone().add(V3(0, 0.1, 1.05)), 30]; } },
   { id: 's012', a: 18.2, b: 19.18, v: 'cooling', dof: 1, cam: u => { const J = rig('K', 18.7), f = V3(Math.cos(YAW_A), Math.sin(YAW_A), 0), r = V3(f.y, -f.x, 0); const m = KC.o.glR.position.clone(); return [m.clone().addScaledVector(r, 0.32).addScaledVector(f, 0.42).add(V3(0, 0, 0.02)), m.clone().add(V3(0, 0, -0.04)), 32 + 6 * EASE.io(u)]; } },   /* on the grip itself: the elbow mix pushed into his belly */
-  { id: 's013', a: 19.18, b: 20.58, v: 'cooling', cam: u => { const p0 = HAM.userData.p0 || HAM.position.clone(), w = V3(p0.x - 0.8, p0.y, 0.05), k = ss((19.18 + 1.4 * u - 19.3) / 0.75);   /* fixed over the parapet: tilt from the hand down to the water; the hammer falls away from us */
+  { id: 's013', a: 19.18, b: 20.58, v: 'cooling', cam: u => { const p0 = HAM.userData.p0 || HAM.position.clone(), w = V3(p0.x - 0.8, p0.y, 0.05), k = 0;   /* fixed over the parapet: tilt from the hand down to the water; the hammer falls away from us */
     if (u > 0.3) return [w.clone().add(V3(0.9, -2.2, 1.1)), w.clone().add(V3(0, 0, 0.25)), 32];   /* cut down to the water: the hammer drops in, splash, rings */
-    return [p0.clone().add(V3(-0.75, -1.1, 0.45)), p0.clone().lerp(w, k), 30]; }, noClear: true },
+    return [p0.clone().add(V3(-0.85, -1.3, 0.35)), p0.clone().add(V3(-0.2, 0, -0.35)), 30]; }, noClear: true },   /* hold on the opening hand: the hammer drops out of it, then cut down to the water */
   { id: 's014', a: 20.58, b: 22.08, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 0.95).add(V3(0, 0, -0.04)), VHC.clone().add(V3(0, 0, 0.0)), 42] },
   { id: 's015', a: 22.08, b: 24.08, v: 'cooling', mem: 'hands' },
   { id: 's016', a: 24.08, b: 26.18, v: 'cooling', cam: u => { const k = EASE.io(u); return [(c => { c.z = Math.max(c.z, topAt(c.x, c.y) + 0.5); return c; })(KC_AT.clone().addScaledVector(VF, 3.6).addScaledVector(VL, 0.9).add(V3(0, 0, lerp(1.5, 1.3, k)))), KC_AT.clone().addScaledVector(VL, lerp(0.7, 0.2, k)).add(V3(0, 0, lerp(0.1, 1.0, k))), 30]; } },   /* high enough to see over the ridge: both climbers from the first frame */
