@@ -247,7 +247,7 @@ shot(at('s003'), 's003', (t, k) => {
 shot(at('s004'), 's004', (t, k) => {
   setK([K_BENCH, K_BENCH_YAW], KT.benchK); common(t, true, false); sparks(t, []); kSteam(t, 0.7);
   const J = rig('K', story(t)); const c = K_BENCH.clone().add(V3(0, 0, 1.12)); const push = EASE.io(k / 4.35);
-  look(c.clone().add(V3(-2.7 + 0.6 * push, 0.95 - 0.2 * push, 0.12)), c.clone().add(V3(0.15, -0.05, -0.02)), 30 + 6 * push);
+  look(c.clone().add(V3(-2.7 + 0.6 * push, 1.35 - 0.2 * push, 0.12)), c.clone().add(V3(0.15, -0.05, -0.02)), 30 + 6 * push);
   forgeFrame(t, 'night_rain', 4);
 });
 // ---------------------------------------------------------------- s005: Bram sets the hammer down and looks up for the first time; the bar dims
@@ -439,6 +439,7 @@ function renderFrame(t) {
   if (name !== 's020') roomVis(false);
   RAG.visible = false; CK.handVisible(OLDH, false); for (const [m] of TROPHY.pieces) m.visible = true; TROPHY.pieces[0][0].position.copy(TROPHY.cellAt(1, 2));
   FORGE.fireK = 1; variant(SHOT_VAR[name] || 'night_rain');
+  if (name !== 's001') { FORGE_LIVE.doorG.rotation.z = 1.62; FORGE_LIVE.doorG.rotation.x = 0; FORGE_LIVE.doorG.position.z = 0; }   // the door he banged open stays open (rain blows in)
   fn(t, k);
 }
 // ================================================================ build

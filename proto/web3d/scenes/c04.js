@@ -280,7 +280,6 @@ function buildTomb() {
 }
 
 // ---------------------------------------------------------------- build
-const FORGE_FOG = scene.fog;
 capture('forge', () => { buildForge(); buildForgeExterior(); buildForgeCellar(); forgeLights(); });
 const ENV = {};
 capture('school', () => { schoolBuild(); }); ENV.school = [scene.background, scene.fog];

@@ -66,7 +66,7 @@ function kPose(t) {
   const glR = o.glR, ZR = V3(0, 0, 1).applyQuaternion(glR.quaternion), d = J.wrR.clone().sub(J.elR).normalize(), side = ZR.clone().addScaledVector(d, -ZR.dot(d)).normalize(), w = d.clone().cross(side);
   const pts = []; for (let i = 0; i <= 14; i++) { const u = i / 14, base = u < 0.2 ? glR.position.clone().lerp(J.wrR, u / 0.2) : J.wrR.clone().lerp(J.elR, (u - 0.2) / 0.8);
     const jag = Math.sin(i * 2.3) * 0.006 + (i % 3 === 1 ? 0.006 : -0.002); pts.push(base.addScaledVector(side, u < 0.2 ? 0.03 : 0.047).addScaledVector(w, jag)); }
-  setGeo(MARK.crackD, ...tubeGeo(pts, 0.0075, 6)); setGeo(MARK.crack, ...tubeGeo(pts.map(p => p.clone().addScaledVector(side, 0.003)), 0.0034, 6));
+  setGeo(MARK.crackD, ...tubeGeo(pts, 0.011, 6)); setGeo(MARK.crack, ...tubeGeo(pts.map(p => p.clone().addScaledVector(side, 0.005)), 0.0055, 6));
   for (const m of Object.values(MARK)) m.visible = true;
   return J;
 }
@@ -98,7 +98,7 @@ function drawPage(write, under, empty) { const c = PAGE.getContext('2d'), w = 76
   c.fillStyle = '#2a2a3a'; c.font = 'bold 44px "Comic Sans MS", "Chalkboard", cursive'; c.fillText('MATERIALS TRIED', 140, 80);
   const lines = ['No. 143: ICE (cold!!)', 'No. 144: CORK', 'No. 145: TEFLON pan', 'No. 146: OLD COIN', 'No. 147: SKY IRON'];
   c.font = '38px "Comic Sans MS", "Chalkboard", cursive'; c.fillStyle = 'rgba(40,40,60,.85)'; lines.forEach((s, i) => c.fillText(s, 112, 166 + i * 58));
-  const L = 'No. 148: A HAND.', n = Math.floor(clamp(write, 0, 1) * L.length); c.font = 'bold 46px "Comic Sans MS", "Chalkboard", cursive'; c.fillStyle = '#1a1a2e'; c.fillText(L.slice(0, n), 112, 166 + 5 * 58 + 4);
+  const L = 'No. 148: A HAND.', n = Math.ceil(clamp(write, 0, 1) * L.length); c.font = 'bold 46px "Comic Sans MS", "Chalkboard", cursive'; c.fillStyle = '#1a1a2e'; c.fillText(L.slice(0, n), 112, 166 + 5 * 58 + 4);
   if (under > 0) { c.strokeStyle = '#1a1a2e'; c.lineWidth = 4; c.beginPath(); c.moveTo(112, 166 + 5 * 58 + 16); c.lineTo(112 + 420 * clamp(under, 0, 1), 166 + 5 * 58 + 14); c.stroke(); }
   if (empty) { c.font = '38px "Comic Sans MS", "Chalkboard", cursive'; c.fillStyle = 'rgba(40,40,60,.85)'; c.fillText('No. 149: ', 112, 166 + 6 * 58); c.fillStyle = '#7a5cc8'; c.fillText('?', 300, 166 + 6 * 58); }
   PAGE_T.needsUpdate = true; }
@@ -222,14 +222,16 @@ const NKEYS = [[34.8, KP({ RH: [0.1, -0.24, 0.95], cR: 0.85, hp: -0.1 })], [35.3
   [35.75, KP({ RH: [0.4, -0.04, 1.84], cR: 0.25, hp: -0.45, lean: -0.02, poleR: [-0.2, -1, 0.2] }), 'out'], [36.3, KP({ RH: [0.05, -0.25, 0.78], cR: 0.4, hp: -0.25 }), 'io']];
 const TKEYS = [[36.8, KP({ yaw: 0.9, hp: 0.1, hyw: 0.4, RF: [-0.04, -0.13] })], [37.35, KP({ yaw: 0.25, hp: 0.05, hyw: 0.0, RF: [0.1, -0.16], LF: [0.02, 0.13] }), 'io'],
   [37.9, KP({ yaw: 0, hp: 0.0, RH: [0.45, -0.12, 1.3], cR: 0.1, prR: 0.0, wfR: -1.15, RF: [0.1, -0.16], poleR: [-0.4, -1, -0.5] }), 'io'], [40.4, KP({ yaw: 0, hp: 0.0, RH: [0.47, -0.12, 1.3], cR: 0.1, wfR: -1.15, RF: [0.1, -0.16], poleR: [-0.4, -1, -0.5] })]];
-const BKEYS = [[40.4, KP({ lean: 0.25, hp: 0.5, cR: 0.75, ixR: 1, prR: 1.5, wfR: 0.5, RH: [0.45, -0.05, 1.05], poleR: [-0.3, -1, -0.5] })]];
+const BKEYS = [[40.4, KP({ lean: 0.25, hp: 0.5, cR: 0.85, ixR: 1, prR: 1.5, wfR: 0.95, RH: [0.45, -0.05, 1.05], poleR: [-0.3, -1, -0.5] })], [43.5, KP({ lean: 0.25, hp: 0.5, cR: 0.85, ixR: 1, prR: 1.5, wfR: 0.95, RH: [0.45, -0.05, 1.05], poleR: [-0.3, -1, -0.5] })], [43.8, KP({ lean: 0.15, hp: 0.15, hyw: -0.5, cR: 0.5, RH: [0.3, -0.2, 0.95] }), 'io']];
 const KH = { F: [KF, Math.PI / 2], Q: [KQ, Math.PI - 0.15], N: [KN, Math.PI / 2], T: [KN.clone().add(V3(0.15, -0.35, 0)), -Math.PI / 2], B: [KB, 0.05] };
 const kPhase = t => t < 25.0 ? 'F' : t < 28.25 ? 'Q' : t < 34.8 ? 'F' : t < 36.8 ? 'N' : t < 40.4 ? 'T' : 'B';
 const BTN_TIP = (t) => { const down = env(t, 42.25, 43.45, 0.08); return BTN.clone().add(V3(0, 0, 0.12 + 0.07 * (1 - down) + 0.03 * (t < 42.0 ? Math.sin(t * 6) * 0.3 : 0))); };
 function setK(t) { const ph = kPhase(t); HOME.K = KH[ph]; KEYS.K = { F: KEYS_F, Q: QKEYS, N: NKEYS, T: TKEYS, B: BKEYS }[ph]; KX.ht = {}; cache.clear();
   if (ph === 'F' && t > 28.2 && t < 31.1) { const o = fileOff(t); KX.ht.R = (tt, J) => [FORGE_ANVIL.clone().add(V3(-0.02 + o, 0.0, 0.93)), 1]; }
   if (ph === 'N') KX.ht.R = (tt, J) => [BLADE_ON_NAIL.clone().add(V3(-0.02, -0.12, 0.08)), env(tt, 35.2, 36.0, 0.25)];
-  if (ph === 'B') KX.ht.R = (tt, J) => [BTN_TIP(tt).add(V3(-0.12, 0.0, 0.03)), 1]; }
+  if (ph === 'B') KX.ht.R = (tt, J) => [BTN_TIP(tt).add(TIPFIX.v), 1 - ss((tt - 43.5) / 0.3)]; }
+const TIPFIX = { v: V3(-0.03, 0, 0.12) };
+const kTip = () => { const f = KC.o.f0bR; return f.position.clone().add(V3(0, 0, 1).applyQuaternion(f.quaternion).multiplyScalar(0.045)); };
 K_FACE = [[[0, 'calm'], [9.2, 'calm'], [12.9, 'soft', 0.4], [21.6, 'irrit', 0.3], [24.7, 'calm', 0.3], [26.4, 'soft', 0.3], [31.6, 'calm', 0.3], [34.9, 'calm'], [36.9, 'calm', 0.2], [37.9, 'soft', 0.3],
   [41.0, 'calm', 0.2], [42.25, 'joy', 0.15], [45, 'joy']], [10.2, 14.0, 22.4, 27.3, 29.5, 33.6, 37.0, 39.4, 41.6], [[9.1, 0.4, -0.6], [12.9, 0.3, 0], [21.7, 0.4, -0.6], [26.3, 0.2, -0.3], [36.85, 0.6, 0], [37.9, 0, 0], [40.5, 0.4, -0.7], [43.5, 0, 0]]];
 // ================================================================ live bits: sparks at the blows, steam at the quench, ash puff at the bellows, the falling-star ghost
@@ -252,7 +254,7 @@ const SHOTS = [
   { id: 's002', a: 2.1, b: 3.2, set: 'town', v: 'sunrise', who: ['TW'], cam: u => [V3(1.6, 6.2 + u * 0.8, townZ(6) + 1.9), lerpV(V3(-5.2, 9.5, townZ(9.5) + 3.4), V3(-5.0, 14.5, townZ(14.5) + 2.6), EASE.io(u)), 26] },
   { id: 's003', a: 3.2, b: 4.33, set: 'town', v: 'sunrise', who: [], cam: u => [TW.basket.position.clone().add(V3(2.0 - 0.2 * u, -1.5, 0.35)), TW.basket.position.clone().add(V3(-0.35, 0, 0.5)), 32] },
   { id: 's004', a: 4.33, b: 7.0, set: 'river', v: 'sunrise', who: ['KIDS'], cam: u => [V3(-6.5 + 0.5 * u, -27, 3.6), V3(-15, 4, 6.5), 22] },
-  { id: 's005', a: 7.0, b: 9.09, set: 'river', v: 'sunrise', who: ['KIDS'], cam: u => [SUM.clone().add(V3(13, 17, -2.0 + 0.3 * u)), SUM.clone().add(V3(0.3, 1.6, 0.2)), 28] },
+  { id: 's005', a: 7.0, b: 9.09, set: 'river', v: 'sunrise', who: ['KIDS'], cam: u => [SUM.clone().add(V3(-5.5, 9.5, -0.6 + 0.3 * u)), SUM.clone().add(V3(0.1, 1.6, 0.5)), 32] },
   { id: 's006', a: 9.09, b: 10.49, set: 'forge', v: 'day', who: ['K'], dof: 1, cam: u => { const J = rig('K', 9.6), m = J.wrR.clone().lerp(J.elR, 0.45); return [m.clone().add(V3(0.3, 0.42, 0.06)), m, 40]; } },
   { id: 's007', a: 10.49, b: 12.6, set: 'forge', v: 'day', who: ['K'], dof: 1, cam: u => { const J = rig('K', 11), m = J.wrR.clone().lerp(J.elR, 0.1 + 0.8 * EASE.io(u)); return [m.clone().add(V3(0.36, 0.42, 0.16)), m, 40]; } },
   { id: 's008', a: 12.6, b: 13.77, set: 'forge', v: 'day', who: ['K', 'VH', 'LIL'], cam: u => [KF.clone().add(V3(0.95, 1.85, 1.35)), KF.clone().add(V3(0, 0, 1.2)), 30] },
@@ -274,8 +276,8 @@ const SHOTS = [
   { id: 's024', a: 34.8, b: 36.8, set: 'forge', v: 'day', who: ['K'], cam: u => [KN.clone().add(V3(1.25, -1.55, 1.45)), V3(0.3, 5.75, 1.75), 28] },
   { id: 's025', a: 36.8, b: 39.0, set: 'forge', v: 'day', who: ['K'], cam: u => { const h = KH.T[0].clone().add(V3(0, 0, 1.45)); return [h.clone().add(V3(0, -lerp(2.3, 1.45, EASE.io(u)), -0.02)), h.clone().add(V3(0, 0, -0.08)), 30]; } },
   { id: 's026', a: 39.0, b: 40.4, set: 'forge', v: 'day', who: ['LIL'], dof: 1, cam: u => { const b = PR.book.position.clone(); return [b.clone().add(V3(0, -0.52, 0.04)), b, 36]; } },
-  { id: 's027', a: 40.4, b: 42.0, set: 'forge', v: 'day', who: ['K', 'LIL'], dof: 1, cam: u => [BTN.clone().add(V3(0.08, 0.45, 0.45)), BTN.clone().add(V3(-0.04, 0, 0.1)), 38] },
-  { id: 's028', a: 42.0, b: 43.4, set: 'forge', v: 'day', who: ['K', 'LIL'], dof: 1, cam: u => { const tip = BTN_TIP(42.6); return [tip.clone().add(V3(0.08, 0.3, 0.2)), tip, lerp(40, 75, EASE.out(tr(u, 0, 0.1)))]; } },
+  { id: 's027', a: 40.4, b: 42.0, set: 'forge', v: 'day', who: ['K', 'LIL'], dof: 1, cam: u => [BTN.clone().add(V3(0.1, 0.62, 0.5)), BTN.clone().add(V3(-0.06, 0, 0.16)), 30] },
+  { id: 's028', a: 42.0, b: 43.4, set: 'forge', v: 'day', who: ['K', 'LIL'], dof: 1, cam: u => { const tip = BTN_TIP(42.6); return [tip.clone().add(V3(0.08, 0.42, 0.2)), tip.clone().add(V3(0, 0, -0.02)), lerp(34, 50, EASE.out(tr(u, 0, 0.1)))]; } },
   { id: 's029', a: 43.4, b: 45.08, set: 'forge', v: 'day', who: ['K', 'LIL'], cam: u => [V3(3.55, 2.35, 1.4), V3(2.85, 4.0, 1.1), 28] },
   { id: 'end', a: 45.08, b: 51.1, end: 1 },
 ];
@@ -301,7 +303,7 @@ function props(t, S) {
   PR.horse.visible = t > 14.0 && t < 23.3 && curSet === 'forge';
   // the notebook: on the bench (writing), then up in Lilia's hands for the lens
   if (t >= 38.9 && t < 41) { const J = CK.rigC(LIL, t), m = J.wrL.clone().lerp(J.wrR, 0.5); PR.book.position.copy(m).add(ap(J.Mc, 0.08, 0, 0.1)); PR.book.rotation.set(Math.PI / 2, 0, 0); PR.book.position.copy(m).add(V3(0, -0.1, 0.1)); drawPage(1, 1, true); }
-  else { PR.book.position.copy(BOOK); PR.book.rotation.set(0, 0, Math.PI / 2 - 0.08); drawPage(t < 17.62 ? 0 : tr(t, 17.62, 18.75), t < 19.0 ? 0 : tr(t, 19.0, 19.45), false); }
+  else { PR.book.position.copy(BOOK); PR.book.rotation.set(0, 0, Math.PI / 2 - 0.08); drawPage(t < 17.62 ? 0 : tr(t, 17.62, 18.3), t < 19.0 ? 0 : tr(t, 19.0, 19.45), false); }
   PR.book.visible = curSet === 'forge';
   const pen = t > 17.0 && t < 21.0; PR.pencil.visible = pen && S.who.some(w => w.startsWith('LIL'));
   if (pen) { const H2 = LIL.hands.R.frame; if (H2) { PR.pencil.position.copy(H2.Wr).addScaledVector(H2.d, 0.08).addScaledVector(H2.n, 0.03); PR.pencil.quaternion.setFromUnitVectors(ZUP, H2.d.clone().multiplyScalar(0.3).add(V3(0, 0, -1)).normalize()); } }
@@ -313,11 +315,11 @@ function renderFrame(t) {
   if (S.end) { g.fillStyle = '#000'; g.fillRect(0, 0, W, H); FX.endCard(t - S.a, { t0: 0, next: 'What If You Were the Strongest but Pretended to Be the Weakest?', other: 'What If You Boxed Blindfolded for 5 Years?' }); return; }
   useSet(S.set, S.v); cache.clear();
   // cast
-  setK(t); if (S.who.includes('K')) kPose(t); else kHide();
+  setK(t); if (S.who.includes('K')) { kPose(t); if (kPhase(t) === 'B' && t < 43.5) for (let it = 0; it < 3; it++) { TIPFIX.v.add(BTN_TIP(t).sub(kTip())); setK(t); kPose(t); } } else kHide();
   for (const [k, list] of Object.entries(ALLC)) for (const c of list) { c._c.clear(); const on = S.who.includes(k) || (k === 'LIL' && S.who.includes('LILH')); setVis(c, on); if (on) CK.pose(c, t); }
   if (S.who.includes('LILH')) setVis(LIL, false);
   if (S.who.includes('VH')) { BTOP.position.z = 0.16 - 0.07 * pump(t); BBAG.scale.z = 1 - 0.45 * pump(t); CK.pose(VH, t); }
-  if (S.who.includes('LIL') && t > 17.5 && t < 19.5) { const w = t < 18.9 ? tr(t, 17.62, 18.75) : tr(t, 19.0, 19.45), pt = BOOK.clone().add(V3(0.035 - (t < 18.9 ? 0.0 : 0.0), 0.075 - 0.13 * w, 0.055)); CK.fit(LIL, 'R', t, pt, CK.palmAt(LIL, 'R'), 1); }
+  if (S.who.includes('LIL') && t > 17.5 && t < 19.5) { const w = t < 18.9 ? tr(t, 17.62, 18.3) : tr(t, 19.0, 19.45), off = t < 18.9 ? ss((t - 18.32) / 0.22) : 0, pt = BOOK.clone().add(V3(0.045 + 0.1 * off, -0.07 + 0.12 * w + 0.1 * off, 0.05 + 0.05 * off)); CK.fit(LIL, 'R', t, pt, CK.palmAt(LIL, 'R'), 1); }
   props(t, S); sparks(S.set === 'forge' ? t : -9); puffs(t);
   const cm = S.cam(u); let pos = cm[0].clone(); if (S.shake) pos.add(V3(Math.sin(t * 7.3) * 0.02, Math.sin(t * 5.1 + 1) * 0.02, Math.sin(t * 6.2 + 2) * 0.015));
   look(pos, cm[1], cm[2], cm[3] || 0); cam.updateMatrixWorld();
@@ -326,7 +328,7 @@ function renderFrame(t) {
   // devices on top: the falling-star ghost in the crack (s007), the one-tick plastic count (s028)
   if (S.id === 's007') { const k = tr(t, 11.2, 11.75); if (k > 0 && k < 1) { g.save(); g.globalCompositeOperation = 'screen'; const x = lerp(W * 0.15, W * 0.85, k), y = lerp(H * 0.25, H * 0.62, k); const gr = g.createLinearGradient(x - 420, y - 200, x, y); gr.addColorStop(0, 'rgba(200,220,255,0)'); gr.addColorStop(1, `rgba(230,240,255,${0.7 * Math.sin(Math.PI * k)})`);
     g.strokeStyle = gr; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - 420, y - 200); g.lineTo(x, y); g.stroke(); FX.star4(g, x, y, 26 * Math.sin(Math.PI * k), `rgba(255,255,255,${Math.sin(Math.PI * k)})`); g.restore(); } }
-  if (S.id === 's028' || S.id === 's029') { const tip = KC.o.f0bR.position.clone(); FX.touchCount(t, { t0: 42.25, mode: 'empty', color: 'purple', at: FX.project(tip).slice(0, 2), r: S.id === 's028' ? 170 : 70, fadeAt: 1.15 });
+  if (S.id === 's028' || S.id === 's029') { const tip = kTip(); FX.touchCount(t, { t0: 42.25, mode: 'empty', color: 'purple', at: FX.project(tip).slice(0, 2), r: S.id === 's028' ? 170 : 70, fadeAt: 1.15 });
     const k = tr(t, 42.5, 42.85); if (k > 0 && k < 1 && S.id === 's028') { const p = FX.project(tip); g.save(); g.globalCompositeOperation = 'screen'; g.translate(p[0], p[1]); g.rotate(-0.6); const gr = g.createLinearGradient(-120 + 240 * k - 40, 0, -120 + 240 * k + 40, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.8)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(-140, -60, 280, 120); g.restore(); } }
   const seed = Math.floor(t * 30) % 97 + 1; if (S.set === 'forge') forgeGrade(seed); else if (S.set === 'town') townGrade(seed); else riverGrade(seed);
   if (S.mem) { g.save(); g.globalCompositeOperation = 'saturation'; g.fillStyle = 'rgba(128,128,128,0.45)'; g.fillRect(0, 0, W, H); g.restore(); g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(255,190,120,0.5)'; g.fillRect(0, 0, W, H); g.restore();
