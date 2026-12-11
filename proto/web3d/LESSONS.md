@@ -235,6 +235,7 @@ Every session adds what it learned here, so the next session starts smarter. New
 - A "memory" beat staged in one fixed camera lost both halves (exit and stroke off-screen) → split it: a wide cut for the exit, a cut-in on the hand at the contact; IK the hand (CK.fit) to the exact texel of the new mark.
 - Same-colour props on the same-colour anvil vanish (c09 bars) → props that carry the story get a value/temperature that contrasts with what they lie on (hot glow vs cold dark), and nothing that matters leaves frame before the cut.
 - A line names a place ("one bridge") that the set does not have → build the cheapest real object (river ribbon + deck box) in the scene file and frame it in the bottom third under the chalk circle.
+- Fresh stills looked right but the 3 fps strip (one page renders many times in order) showed c08 s003 as a black frame: CK.fit stores its IK offsets in ch.hoffV and nothing resets them, so a fit in an earlier shot bent Vey's arm in every later frame → reset ch.hoffV = {} for every cast character at the top of each frame (hideAll), and judge a shot from a sequential render, not from a one-frame still.
 
 ## ch-e (c11/c12, round 13)
 - **A raised hand behind a wall is no hand.** s023's "water on the red-hot arm" put the arm at chest height behind a parapet. Before you frame an action, check that the acting limb is above every foreground edge from the camera.

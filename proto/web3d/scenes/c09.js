@@ -94,7 +94,8 @@ const BARS = new THREE.Group(); scene.add(BARS); FORGE_ROOT.add(BARS);
 const IRONB = toon('#3a3a42', '#0e0e12', { rim: '#ffb080', rimAmt: 1 }), HOTB = flatM('#ff7a20', 1.6);
 function barHalf(hot) { const g2 = new THREE.Group(); const m = M(new THREE.BoxGeometry(0.2, 0.026, 0.026), IRONB, 0.004); scene.remove(m); m.position.x = 0.1; g2.add(m); if (hot) { const h2 = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.028, 0.028), HOTB); h2.position.x = 0.17; g2.add(h2); } BARS.add(g2); return g2; }
 const BA1 = barHalf(false), BA2 = barHalf(false), BA2b = barHalf(false), BA2c = barHalf(true), BB1 = barHalf(false), BB2 = barHalf(false);
-{ const HOTA = flatM('#e2541c', 1.25), COLDB = toon('#2a2a32', '#060608', { rim: '#b8c8ff', rimAmt: 1.2 }); for (const b of [BA1, BA2, BA2b, BA2c]) b.children[0].material = HOTA; for (const b of [BB1, BB2]) b.children[0].material = COLDB; }   /* bar A glows (hot: it bends), bar B is cold dark quenched iron (it snaps): both read against the anvil */
+const BRH2 = CK.makeHand([], toon('#3a2c3e', '#120a14', { rim: '#ffd0a0', rimAmt: 1 }), null, 0.005), BRARM2 = M(geo(...capsuleGeo(0.45, 0.034, 0.03, 12, 3)), toon('#3a2c3e', '#120a14', { rim: '#ffd0a0', rimAmt: 1 }), 0.005);   // Bram's right hand and forearm on the hammer in the bend insert
+{ const HOTA = flatM('#4a3830', 1), COLDB = toon('#2a2e3c', '#06070c', { rim: '#b8c8ff', rimAmt: 1.2 }); for (const b of [BA1, BA2, BA2b, BA2c]) b.children[0].material = HOTA; for (const b of [BB1, BB2]) b.children[0].material = COLDB; }   /* bar A is cooled, dull iron with a faint warm cast (it bends); bar B is quenched, blue-black (it snaps): both dark against the pale anvil */
 const BAR_A_OLD = new THREE.Group(), BAR_A = BAR_A_OLD, BAR_B = new THREE.Group();
 
 const GHOSTMARK = (() => { const tx = texCanvas(256, 512, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = 'rgba(235,215,190,.16)'; c.filter = 'blur(12px)'; c.fillRect(w * 0.12, h * 0.04, w * 0.76, h * 0.16); c.fillRect(w * 0.43, h * 0.18, w * 0.14, h * 0.74); });
@@ -130,8 +131,8 @@ const LPT = PK(LST, { RH: [0.45, -0.3, 1.3], RHc: CURL.point, RHr: 0.3, twist: -
 /* two real steps out of the shadow into the moon slab, then on "metal" the arm sweeps OUT: the low stool (her right), then across to the kid apron on the wall (her left) */
 const LW = (hx, lf, rf, o = {}) => PK(LST, Object.assign({ LF: [lf - hx, 0.12], RF: [rf - hx, -0.12] }, o));   /* hx = how far along her walk (the walk itself moves LI.home in s011) */
 LI.keys = [[0, LSIT], [at('s011') - 0.4, LSIT], [at('s011', 0.1), LW(0.1, 0.1, 0.05), 'io'], [at('s011', 0.45), LW(0.35, 0.55, 0.05, { LFz: 0 }), 'io'], [at('s011', 0.8), LW(0.62, 0.55, 0.75), 'io'], [at('s011', 1.3), LW(0.68, 0.62, 0.75), 'io'],
-  [at('s011', 1.55), LW(0.68, 0.62, 0.75, { RH: [0.5, -0.62, 1.15], RHc: CURL.point, RHr: 0.3, twist: -0.45, hyw: -0.7 }), 'out'],
-  [at('s011', 2.3), LW(0.68, 0.62, 0.75, { RH: [0.5, -0.4, 1.62], RHc: CURL.point, RHr: 0.3, twist: -0.35, hyw: -0.5 }), 'io'], [at('s011', 3.0), LW(0.68, 0.62, 0.75), 'io'], [at('s014', 1.0), LW(0.68, 0.62, 0.75)]];
+  [at('s011', 1.55), LW(0.68, 0.62, 0.75, { RH: [0.4, -0.45, 1.1], RHc: CURL.point, RHr: 0.3, twist: -0.45, hyw: -0.7 }), 'out'],
+  [at('s011', 2.3), LW(0.68, 0.62, 0.75, { RH: [0.4, -0.3, 1.45], RHc: CURL.point, RHr: 0.3, twist: -0.35, hyw: -0.5 }), 'io'], [at('s011', 3.0), LW(0.68, 0.62, 0.75), 'io'], [at('s014', 1.0), LW(0.68, 0.62, 0.75)]];
 const LI_TALK = S9.s011.audio.map(([f, s, e, a]) => talk(f, at('s011') + a, s, e));
 const LI_FACE = [[[0, 'normal, sad, dash'], [at('s011', 0.1), 'normal, sad, smile', 0.3], [at('s011', 2.0), 'normal, raised, smile', 0.2], [at('s012', 3.5), 'normal, raised, o', 0.2], [at('s012', 4.6), 'normal, sad, sad', 0.3], [at('s015'), 'wide, raised, o', 0.1]],
   [at('s001', 0.6), at('s011', 1.0), at('s012', 5.0)], [[0, 0.4, 0], [at('s011'), 0.5, 0.1], [at('s011', 1.6), -0.5, 0.2], [at('s011', 2.4), 0.6, 0.3], [at('s011', 2.9), 0.5, 0.05]]];
@@ -143,7 +144,7 @@ function kPose(t, home = [K_ANV, K_ANV_YAW], keys = kKeys) { chdVisK(KC, true); 
   kArmOnly(true); SPREAD.uRadius.value = 0; poseChar(KC, t); kMarks(t); holdSnap(t); }
 function holdSnap(t) { const J = rig('K', story(t)); const d = J.wrR.clone().sub(J.elR).normalize(); const y = ap(J.Mc, 0.15, 0.1, 1).normalize(); const z = d.clone().addScaledVector(y, -d.dot(y)).normalize(), x = y.clone().cross(z);
   SNAP.visible = true; SNAP.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); SNAP.position.copy(J.wrR).addScaledVector(d, 0.075); }
-function hideAll() { if (typeof RIVER !== "undefined") RIVER.visible = false; chdVisK(KC, false); showMarks(KC, false); chdVis(BR, false); chdVis(LI, false); chdVis(VEYP, false); visG(GIANT, false); for (const f of FOLK) chdVis(f, false);
+function hideAll() { if (typeof PEG !== 'undefined') PEG.visible = false; for (const c of [BR, LI, VEYP, GIANT, ...FOLK]) c.hoffV = {};   /* CK.fit leaves its IK offsets in ch.hoffV: without this reset a fit in one shot bends the arm in every later frame of a sequential render */ if (typeof RIVER !== "undefined") RIVER.visible = false; chdVisK(KC, false); showMarks(KC, false); chdVis(BR, false); chdVis(LI, false); chdVis(VEYP, false); visG(GIANT, false); for (const f of FOLK) chdVis(f, false);
   SNAP.visible = false; HAM.visible = TONGS.visible = false; BAR_A.visible = BAR_B.visible = false; gloveHide(GLV.L); gloveHide(GLV.R); for (const s of SHARDS) s.visible = false; }
 function lilia(t, on = true) { chdVis(LI, on); if (!on) return; castFace(LI, LI_FACE, LI_TALK, t); LI._c.clear(); CK.pose(LI, t); }
 function forgeOut(t, seed, o = {}) { NAILSPOT.visible = FORGE_VAR === FORGE_VARIANTS.moon; forgeLive(t); FORGE_LIVE.hammer.visible = false; FORGE_LIVE.front.visible = cam.position.y > FORGE_Y0 + 0.05 || !!o.front; FORGE_LIVE.bar.visible = false;
@@ -176,22 +177,23 @@ shot('s002', 0, (t, k) => {
 shot('s002', 2.6, (t, k) => {
   useSet('forge', 'moon'); hideAll(); kPose(t); lilia(t, false); FORGE_LIVE.doorG.rotation.z = 1.4;
   const J = rig('K', story(t)); const u = EASE.io(k / 2.49);
-  const hh = SNAP.localToWorld(V3(0, 0.3, 0)), hw = SNAP.localToWorld(V3(0, 0.13, 0)), ins = k > 1.0 && k < 1.7;   /* 1.0-1.7: insert on the polished face of the head: the reflection */
-  if (ins) look(hw.clone().add(ap(J.Y, 0.08, -0.3, 0.05)), hw, 44); else look(J.hc.clone().add(ap(J.Y, 0.45, -0.95, -0.02)), hh.clone().lerp(J.hc, 0.45).add(V3(0, 0, -0.06)), 28 + 6 * u);
+  const hh = SNAP.localToWorld(V3(0, 0.3, 0)), hw = SNAP.localToWorld(V3(0, 0.13, 0)), ins = false;   /* (the reflection insert is retired: the ghost stands behind him in the main frame) */
+  const GH = K_ANV.clone().add(ap(J.Y, -0.75, 0.55, 0)).setZ(0), ghc = J.hc.clone().add(ap(J.Y, -0.75, 0.55, 0));   /* the ghost: iron Kirito standing behind his left shoulder */
+  if (ins) look(ghc.clone().add(ap(J.Y, 0.9, -0.35, 0.05)), ghc.clone().add(V3(0, 0, -0.25)), 30); else look(J.hc.clone().add(ap(J.Y, 0.45, -0.95, -0.02)), hh.clone().lerp(J.hc, 0.45).add(V3(0, 0, -0.06)), 28 + 6 * u);
   forgeLive(t); FORGE_LIVE.hammer.visible = false; FORGE_LIVE.front.visible = true;
   // the ghost: Kirito as black meteorite iron standing on the floor; the boards splinter in a slow ring around him (two passes, the second at 35 %)
   const g0 = ss((k - 0.6) / 0.6) * 0.62;
-  chdGhosts(2, i => { if (i === 0) { kArmOnly(true); SPREAD.uRadius.value = 0; return; } kArmOnly(false); setMat('meteor', null); SPREAD.uOrigin.value.copy(J.hip); SPREAD.uRadius.value = 3; SPREAD.uSeam.value = 0; faceMaterial(KC, 1, 'meteor'); }, [1, g0 + 0.0001]);
-  kArmOnly(true); SPREAD.uRadius.value = 0; faceMaterial(KC, 0, null);
+  chdGhosts(2, i => { if (i === 0) { kArmOnly(true); SPREAD.uRadius.value = 0; return; } kPose(t, [GH, K_ANV_YAW]); kArmOnly(false); setMat('meteor', null); SPREAD.uOrigin.value.copy(rig('K', story(t)).hip); SPREAD.uRadius.value = 3; SPREAD.uSeam.value = 0; faceMaterial(KC, 1, 'meteor'); }, [1, g0 * 0.8 + 0.0001]);
+  kPose(t); kArmOnly(true); SPREAD.uRadius.value = 0; faceMaterial(KC, 0, null);
   forgeGrade(3);
-  { const rf = ss((k - 0.45) / 0.4); if (rf > 0) { const [fx, fy] = chdXY(hw), sc = 1; g.save(); g.globalAlpha = rf; g.translate(fx, fy); g.scale(ins ? 3.4 : 0.8, ins ? 3.4 : 0.8);   /* the reflection card: in the polished striking face, Kirito stands as black meteorite iron */
+  { const rf = 0; if (rf > 0) {   /* the reflection card is retired: the ghost now stands in the room */ const [fx, fy] = chdXY(hw), sc = 1; g.save(); g.globalAlpha = rf; g.translate(fx, fy); g.scale(ins ? 3.4 : 0.8, ins ? 3.4 : 0.8);   /* the reflection card: in the polished striking face, Kirito stands as black meteorite iron */
       g.beginPath(); g.ellipse(0, 0, 46 * sc, 40 * sc, 0, 0, Math.PI * 2); g.clip(); const bg = g.createLinearGradient(-46, -40, 46, 40); bg.addColorStop(0, 'rgba(70,80,96,.85)'); bg.addColorStop(1, 'rgba(18,20,28,.9)'); g.fillStyle = bg; g.fillRect(-50, -45, 100, 90);
       g.fillStyle = '#0c0d12'; g.beginPath(); g.arc(0, -14, 15, 0, Math.PI * 2); g.fill(); g.beginPath(); g.moveTo(-8, 0); g.lineTo(8, 0); g.lineTo(7, 20); g.lineTo(-7, 20); g.closePath(); g.fill();   /* Kirito's shape: the big round head, a small body, arms out */
       g.lineCap = 'round'; g.strokeStyle = '#0c0d12'; g.lineWidth = 3.5; g.beginPath(); g.moveTo(-7, 4); g.lineTo(-17, 16); g.moveTo(7, 4); g.lineTo(17, 14); g.moveTo(-4, 20); g.lineTo(-6, 34); g.moveTo(4, 20); g.lineTo(6, 34); g.stroke();
       g.strokeStyle = 'rgba(200,215,240,.8)'; g.lineWidth = 2; g.beginPath(); g.arc(0, -14, 15, -2.5, -1.0); g.stroke();   /* a cold metal sheen */
       const sw = ((k * 0.7) % 1) * 140 - 70; const sg = g.createLinearGradient(sw - 20, -40, sw + 20, 40); sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(0.5, 'rgba(230,240,255,.35)'); sg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = sg; g.fillRect(-50, -45, 100, 90);
       g.restore(); } }
-  if (k > 1.0) { const [x, y] = chdXY(K_ANV.clone()); const rr = (k - 1.0) * 260, r = rng(3); g.save(); g.globalAlpha = g0 * 1.6; g.strokeStyle = '#e8eef8'; g.lineWidth = 3; for (let i = 0; i < 18; i++) { const a = r() * 6.28; g.beginPath(); g.moveTo(x + Math.cos(a) * rr * 0.4, y + Math.sin(a) * rr * 0.15); g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr * 0.35); g.stroke(); } g.restore(); }
+  if (k > 1.0) { const [x, y] = chdXY(GH.clone()); const rr = (k - 1.0) * 260, r = rng(3); g.save(); g.globalAlpha = g0 * 1.6; g.strokeStyle = '#e8eef8'; g.lineWidth = 3; for (let i = 0; i < 18; i++) { const a = r() * 6.28; g.beginPath(); g.moveTo(x + Math.cos(a) * rr * 0.4, y + Math.sin(a) * rr * 0.15); g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr * 0.35); g.stroke(); } g.restore(); }
 });
 // s004: the swinging door sweeps the moonbeam across the dark wall; the tally appears, "TOUCHES: 214"; "SOFT." stays in shadow; chalk dust slides off the ledge
 shot('s004', 0, (t, k) => {
@@ -221,7 +223,7 @@ shot('s005', 0, (t, k) => {
     if (kk < 0.55) { chdVisK(KC, true); setK([kp, Math.atan2(1.85 - 2.8, 3.9 - 2.2)], [[0, add(KST, { lean: 0.18, hp: 0.3, LH: [0.0, 0.22, 0.75], RH: [0.0, -0.22, 0.75], cL: 0.9, cR: 0.9 })]]); if (KC.o.bareL) setBare(KC, 'L', false); kArmOnly(true); SPREAD.uRadius.value = 0; poseChar(KC, t); }
     else { chdVisK(KC, false); showMarks(KC, false); }
     chdVis(BR, true); BR.held.R = null; BR.held.L = null; HAM.visible = TONGS.visible = false; const st = kk > 0.6 ? ss((kk - 0.6) / 0.15) : 0, stroke = kk > 0.75 ? Math.sin(Math.PI * clamp((kk - 0.75) / 0.2, 0, 1)) : 0;
-    BR.home = [V3(TG.x + 0.22, CHALK_C.y - 0.62, 0), lerp(-0.95, Math.PI / 2, st)]; BR.keys = [[0, P0({ lean: 0.05, LH: [0.36 * st, 0.18, 0.75 + 0.72 * st + 0.12 * stroke], LHc: CURL.pinch, LHr: 1.2 * st, hp: -0.15 * st, poleL: [-0.4, 1, -0.3] })]];
+    BR.home = [V3(TG.x + 0.2, CHALK_C.y - 0.5, 0), lerp(-0.95, Math.PI / 2, st)]; BR.keys = [[0, P0({ lean: 0.05, LH: [0.34 * st, 0.18, 0.75 + 0.45 * st + 0.08 * stroke], LHc: CURL.pinch, LHr: 1.2 * st, hp: -0.15 * st, poleL: [-0.4, 1, -0.3] })]];
     castFace(BR, [[[0, 'normal, level, dash']], [], [[0, 0.3, 0.2]]], [], t); BR._c.clear(); CK.pose(BR, t);
     if (st > 0.3) { const c = 60 + i0 * 70, gi = Math.floor((c - 1) / 5), col = gi % 19, row = Math.floor(gi / 19), sk = clamp((kk - 0.75) / 0.2, 0, 1);   /* chalk on the newest stroke: top of the stroke down to its foot */
       const tg = TG;
@@ -244,10 +246,11 @@ shot('s005', 3.05, (t, k) => {
 shot('s005', 4.6, (t, k) => {
   useSet('forge', 'moon'); hideAll(); FORGE_LIVE.chalkM.map = CH_TEX.hid; FORGE_LIVE.doorG.rotation.z = 1.4;
   const u = EASE.io(k / 2.61), r = ss((k - 1.0) / 0.9);   // he steps up to the wall; the left (gloved) hand reaches to brush the dust off the word
-  kPose(t, [V3(CHALK_C.x + 0.3, CHALK_C.y - 1.05, 0), Math.PI / 2 + 0.15], [[0, add(KH, { lean: 0.06, hp: -0.1 - 0.25 * u, LH: [0.22 + 0.42 * r, 0.2 - 0.12 * r, 0.95 + 0.25 * r], cL: 0.5 - 0.3 * r, RH: [0.05, -0.24, 0.8] })]]);
+  kPose(t, [V3(CHALK_C.x + 0.3, CHALK_C.y - 0.62, 0), Math.PI / 2 + 0.15], [[0, add(KH, { lean: 0.1, hp: -0.1 - 0.25 * u, LH: [0.22 + 0.36 * r, 0.2 - 0.1 * r + 0.05 * Math.sin(k * 9) * ss((k - 1.9) / 0.2), 0.95 + 0.33 * r], cL: 0.5 - 0.35 * r, RH: [0.05, -0.24, 0.8] })]]);   /* close enough that the glove fingertips reach the wall; a small brushing wiggle */
   const J = rig('K', story(t));
-  look(J.hc.clone().add(ap(J.Y, -0.85, 0.75, 0.25)), CHALK_C.clone().add(V3(0.1, 0, lerp(0.2, -0.4, u))), 28);
-  forgeOut(t, 7, { moon: V3(1.9, 3.4, 0) });
+  look(J.hc.clone().add(ap(J.Y, -0.7, 1.15, 0.12)), CHALK_C.clone().add(V3(-0.1, 0, lerp(0.2, -0.38, u))), 28);   /* from his side: head at the frame edge, the wall and the hand in the middle */
+  forgeOut(t, 7, { moon: V3(1.9, 3.4, 0), chalk: 60 * ss((k - 0.3) / 0.6), chalkX: CHALK_C.x });
+  if (r > 0.85) { const [hx, hy] = chdXY(J.wrL.clone().add(V3(0, 0.06, 0))), rr = rng(Math.floor(k * 15)), q = (k - 1.75) * 1.2; g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 30; i++) { const ph = (q + rr()) % 1; g.fillStyle = `rgba(240,236,226,${0.7 * (1 - ph)})`; g.fillRect(hx + (rr() - 0.5) * 80, hy + 10 + ph * 260, 3, 3); } g.restore(); }   /* chalk dust off the glove, sparkling down through the beam */
   
 });
 // s008: flat-on insert: "SOFT." in Bram's heavy chalk capitals; a few grains drift down past it
@@ -280,10 +283,10 @@ shot('s009', 2.16, (t, k) => {
   // one blow at 0.6 bends its outer end down round the horn in a smooth three-segment arc; bar B (quenched, brittle) lies on the face and snaps at 2.7
   const AY = 0.12, aw = (lx, ly, z) => V3(ANV.x + lx * Math.cos(AY) - ly * Math.sin(AY), ANV.y + lx * Math.sin(AY) + ly * Math.cos(AY), z);
   const horn = aw(-0.3, 0, 0.7); BAR_A.visible = true; BAR_B.visible = k > 1.3;
-  BARS.visible = true; const bend = EASE.snap(clamp((k - 0.6) / 0.1, 0, 1)), tip = aw(-0.27, 0, 0.742);
-  BA1.position.copy(tip); BA1.rotation.set(0, 0, AY, 'ZYX'); BA1.scale.set(1.2, 0.8, 0.8);
-  { let p0 = tip.clone(), ang = 0; for (const [m, frac] of [[BA2, 0.34], [BA2b, 0.33], [BA2c, 0.33]]) { ang += 2.3 * bend * frac; m.visible = true; m.position.copy(p0); m.rotation.set(0, ang, Math.PI + AY, 'ZYX'); m.scale.set(0.55, 0.8, 0.8);
-      p0 = p0.clone().add(V3(-Math.cos(AY) * Math.cos(ang), -Math.sin(AY) * Math.cos(ang), -Math.sin(ang)).multiplyScalar(0.11)); } }
+  BARS.visible = true; const bend = EASE.snap(clamp((k - 0.6) / 0.1, 0, 1)), tip = aw(-0.41, 0, 0.742);   /* the bend starts past the horn tip: the arc hangs in air, never inside the anvil */
+  BA1.position.copy(tip); BA1.rotation.set(0, 0, AY, 'ZYX'); BA1.scale.set(1.9, 0.8, 0.8);
+  { let p0 = tip.clone(), ang = 0; for (const [m, frac] of [[BA2, 0.34], [BA2b, 0.33], [BA2c, 0.33]]) { ang += 2.0 * bend * frac; m.visible = true; m.position.copy(p0); m.rotation.set(0, ang, Math.PI + AY, 'ZYX'); m.scale.set(0.42, 0.8, 0.8);
+      p0 = p0.clone().add(V3(-Math.cos(AY) * Math.cos(ang), -Math.sin(AY) * Math.cos(ang), -Math.sin(ang)).multiplyScalar(0.082)); } }
   const snp = clamp((k - 2.0) / 0.45, 0, 1), on = k > 1.3; BB1.visible = BB2.visible = on; const tb = aw(0.02, -0.03, 0.742);
   BB1.position.copy(tb); BB1.rotation.set(0, 0, AY + 0.1 * snp, 'ZYX'); BB1.scale.set(0.6, 0.7, 0.7); BB2.scale.set(0.6, 0.7, 0.7); BB2.position.copy(tb).add(V3(0.004 - 0.16 * snp, -0.05 * snp, 0.16 * Math.sin(Math.PI * snp)));   /* the broken end jumps, spins once and clatters down on the face beside its other half: it stays in frame */ BB2.rotation.set(0, 0, AY + Math.PI + 0.5 * snp + 2 * Math.PI * EASE.out(snp));
   // Bram's tongs hold the inner end of bar A; one hammer blow comes down on the outer half at 0.6 and lifts away
@@ -294,9 +297,11 @@ shot('s009', 2.16, (t, k) => {
     CK.poseHand(BRH, hand, dir.clone().negate().add(V3(0, 0, -0.2)).normalize(), V3(0, 0, -1), 1, { LHc: CURL.grip, LHr: 0 }, 'L', 1.0); CK.handVisible(BRH, true);
     BRARM.visible = true; segPlace(BRARM, hand.clone().addScaledVector(dir, 0.34).add(V3(0, 0, 0.1)), hand.clone().addScaledVector(dir, 0.04)); }
   { const hz = k < 0.3 ? 0.5 : k < 0.6 ? lerp(0.5, 0.0, EASE.in((k - 0.3) / 0.3)) : k < 1.3 ? 0.18 * Math.sin(Math.PI * clamp((k - 0.6) / 0.7, 0, 1)) + 0.5 * clamp((k - 0.95) / 0.35, 0, 1) : 0.8;
-    const hit = aw(-0.27 - 0.08 - 0.03 * bend, 0, 0.742 + 0.025 - 0.05 * bend + hz); HAM.visible = k < 1.5; HAM.scale.setScalar(1.25);
+    const hit = aw(-0.45 - 0.03 * bend, 0, 0.742 + 0.025 - 0.06 * bend + hz); HAM.visible = k < 1.5; HAM.scale.setScalar(1.25);
     HAM.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0, 0, -1), V3(-0.9, 0.42, 0).normalize(), V3(0, 0, -1).cross(V3(-0.9, 0.42, 0).normalize())));
-    HAM.position.copy(hit); HAM.updateMatrixWorld(true); HAM.position.add(hit.clone().sub(HAM.userData.face())); }
+    HAM.position.copy(hit); HAM.updateMatrixWorld(true); HAM.position.add(hit.clone().sub(HAM.userData.face())); HAM.updateMatrixWorld(true);
+    if (HAM.visible) { const gp = HAM.localToWorld(V3(0, -0.03, 0)), hd = HAM.localToWorld(V3(0, 0.26, 0)), ad = gp.clone().sub(hd).normalize();   /* Bram's fist on the handle, his forearm running out of frame: the hammer is swung, not flying */
+      CK.poseHand(BRH2, gp, ad.clone().negate(), V3(0, 0, -1), 1, { LHc: CURL.grip, LHr: 0 }, 'L', 1.0); CK.handVisible(BRH2, true); BRARM2.visible = true; segPlace(BRARM2, gp.clone().addScaledVector(ad, 0.42).add(V3(0, 0, 0.25)), gp.clone().addScaledVector(ad, 0.03)); } }
   look(aw(-0.02, -0.8, 1.0), aw(-0.18, 0, 0.7), 30);
   forgeOut(t, 10, { memory: true });
   if (k > 0.6 && k < 1.0) { const [x, y] = chdXY(horn.clone().add(V3(0, 0, 0.08))); const r = rng(4); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 28; i++) { const a = r() * 6.28, d = (k - 0.6) * (400 + r() * 500); g.fillStyle = '#ffd070'; g.fillRect(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.6 + 300 * (k - 0.6) ** 2, 5, 3); } g.restore(); }
@@ -307,7 +312,7 @@ shot('s011', 0, (t, k) => {
   useSet('forge', 'moon'); hideAll(); kPose(t); FORGE_LIVE.doorG.rotation.z = 1.4;
   { const w = ss((k - 0.1) / 0.75), p = L_BENCH.clone().lerp(V3(2.6, 3.4, 0), w); LI.home = [p, lerp(L_YAW, Math.atan2(3.75 - 3.4, 1.45 - 2.6), w)]; lilia(t); }   /* she walks out of the bench shadow to Kirito's side, into the moon */
   const J = rig('K', story(t)), L = CK.rigC(LI, t), mid = J.hc.clone().lerp(L.hc, 0.5);
-  { const w = ss((k - 1.3) / 0.7); look(mid.clone().add(V3(-2.1, -1.5, 0.0)).lerp(V3(0.6, 1.0, 1.7), w), mid.clone().add(V3(0.1, 0.1, -0.15)).lerp(V3(2.3, 4.0, 1.0), w), 28 - 8 * w); }   /* on "metal" pull wide: the stool and the kid apron come into frame */
+  { const w = ss((k - 1.3) / 0.7); const dK = L.hc.clone().sub(J.hc).setZ(0).normalize(), sK = V3(-dK.y, dK.x, 0), ots = J.hc.clone().addScaledVector(dK, -1.0).addScaledVector(sK, -0.7).add(V3(0, 0, 0.12)), lt = L.hc.clone().add(V3(0, 0, -0.12)); look(ots.lerp(V3(0.6, 1.0, 1.7), w), lt.lerp(V3(2.3, 4.0, 1.0), w), 30 - 10 * w); }   /* over Kirito's shoulder onto Lilia's face (lip-sync in view), then wide on "metal" */   /* on "metal" pull wide: the stool and the kid apron come into frame */
   forgeOut(t, 11, { moon: L.hip.clone().setZ(0) });
   LI.home = [L_BENCH, L_YAW];
 });
@@ -332,13 +337,13 @@ const LIKEYS = LI.keys;
 // s014: insert on the empty nail: his gloved right hand pulls the LEFT glove off, hangs it on the nail; it swings; they walk out behind (soft); the rumble: the glove swings harder, chalk dust, two jars walk off the shelf and smash
 shot('s014', 0, (t, k) => {
   useSet('forge', 'moon'); hideAll();
-  const walk = k > 1.1 ? (k - 1.1) : 0; const kh = [V3(NAIL.x + 0.55, NAIL.y - 0.62, 0), Math.atan2(0.62, -0.55)];
+  const walk = k > 1.1 ? (k - 1.1) : 0; const kh = [V3(NAIL.x + 0.6, NAIL.y - 0.45, 0), Math.atan2(0.45, -0.6)];
   const kk = [[at('s014'), add(KH, { LH: [0.3, 0.12, 1.25], cL: 0.4, RH: [0.32, 0.02, 1.3], cR: 0.6 })], [T.glOff + 0.2, add(KH, { LH: [0.25, 0.22, 1.2], cL: 0.3, RH: [0.38, 0.05, 1.42], cR: 0.7 }), 'io'],
-    [T.hang, add(KH, { LH: [0.2, 0.25, 1.05], RH: [0.5, 0.1, 1.85], cR: 0.4, hp: -0.4 }), 'io'], [T.out, add(KH, { RH: [0.25, -0.2, 0.95], hp: 0.0, hyw: 0.0 }), 'io']];
+    [T.hang - 0.12, add(KH, { LH: [0.2, 0.25, 1.05], RH: [0.32, 0.08, 2.3], cR: 0.6, hp: -0.55 }), 'io'], [T.hang + 0.1, add(KH, { LH: [0.2, 0.25, 1.05], RH: [0.32, 0.08, 2.28], cR: 0.2, hp: -0.55 })], [T.out, add(KH, { RH: [0.25, -0.2, 0.95], hp: 0.0, hyw: 0.0 }), 'io']];
   if (k < 1.1) kPose(t, kh, kk); else { kPose(t, [kh[0].clone().add(V3(0.9 * walk, -1.3 * walk, 0)), -1.0], [[0, add(KH, { lean: 0.12 })]]); }
   LI.home = [V3(NAIL.x + 1.4 + 0.8 * walk, NAIL.y - 1.4 - 1.2 * walk, 0), -1.0]; LI.keys = [[0, LST]]; lilia(t, k > 0.6); LI.home = [L_BENCH, L_YAW]; LI.keys = LIKEYS;
   // the glove: from the left hand to the nail, then it swings
-  const J = rig('K', story(t)); const nailP = V3(NAIL.x, NAIL.y - 0.1, NAIL.z - 0.05);
+  const J = rig('K', story(t)); const nailP = PEG.position.clone().add(V3(0, -0.05, -0.01)); PEG.visible = true;   /* Bram's nail is out of his reach: he hangs it on the low peg under it */
   if (t < T.glOff) gloveHide(GLV.L);
   else if (t < T.hang) { const d = J.wrR.clone().sub(J.elR).normalize(); poseGlove(GLV.L, J.wrR.clone().addScaledVector(d, 0.1), V3(0, 0, -1), V3(0, -1, 0), 0.25); }
   else { const q = t - T.quake, amp = 0.25 * Math.exp(-(t - T.hang) * 1.5) + (q > 0 ? 0.35 * Math.min(1, q * 2) : 0), sw = amp * Math.sin((t - T.hang) * 7); const d = V3(Math.sin(sw) * 0.4, 0, -1).normalize();
@@ -391,6 +396,7 @@ shot('s016', 4.0, (t, k) => {
   chalkStroke(road, clamp(k / 1.6, 0, 1), 8);
   if (k > 1.5) { const c = chdXY(TOWN_VOLC.peak.clone().add(V3(0, 0, 6))); const s = clamp((k - 1.5) / 0.4, 0, 1); g.save(); g.strokeStyle = 'rgba(255,90,60,.95)'; g.lineWidth = 8; for (const rr of [50, 80]) { g.beginPath(); g.arc(c[0], c[1], rr * (2 - s), 0, 7); g.stroke(); } g.restore(); }
 });
+const PEG = M(new THREE.CylinderGeometry(0.008, 0.01, 0.08, 6), toon('#3a3430', '#0c0a08', { rim: '#ffd0a0' }), 0.003); PEG.position.set(NAIL.x + 0.44, FORGE_Y1 - 0.04, 1.84); PEG.visible = false; FORGE_ROOT.add(PEG);   // the low peg the glove goes on (c09 s014)
 // the river below the town and its one bridge (the town set has neither): a dark water ribbon across the valley floor at y -26, the road crossing it on a stone bridge
 const RIVER = new THREE.Group(); { const ry = -26, wz = Math.max(townTerrainH(0, ry), townTerrainH(-60, ry), townTerrainH(60, ry)) + 0.3;
   const wt = texCanvas(512, 64, (c, w, h) => { const rr = rng(31); c.fillStyle = '#1a2840'; c.fillRect(0, 0, w, h); for (let i = 0; i < 300; i++) { c.fillStyle = `rgba(${rr() < 0.5 ? '120,150,200' : '255,120,70'},${rr() * 0.35})`; c.fillRect(rr() * w, rr() * h, 6 + rr() * 30, 1); } });
@@ -501,7 +507,7 @@ SH.sort((a, b) => a[0] - b[0]);
 function renderFrame(t) {
   cache.clear(); for (const c of [BR, LI, VEYP, GIANT, ...FOLK]) c._c.clear();
   const [i, k] = chdShot(SH, t); const [, , fn] = SH[i];
-  CK.handVisible(VPALM, false); VARM.visible = false; MAGPOOL.visible = false; TROD1.visible = TROD2.visible = BRARM.visible = false; CK.handVisible(BRH, false); BIKE.visible = GLOWPRINT.visible = OOZE.visible = OOZE2.visible = OOZE3.visible = BURNT.visible = PYLON.visible = false; FORGE_LIVE.chalk.material = CHALK_LIT; FORGE.fireK = 1;
+  CK.handVisible(VPALM, false); VARM.visible = false; MAGPOOL.visible = false; TROD1.visible = TROD2.visible = BRARM.visible = BRARM2.visible = false; CK.handVisible(BRH, false); CK.handVisible(BRH2, false); BIKE.visible = GLOWPRINT.visible = OOZE.visible = OOZE2.visible = OOZE3.visible = BURNT.visible = PYLON.visible = false; FORGE_LIVE.chalk.material = CHALK_LIT; FORGE.fireK = 1;
   for (const j of JARS) { j.visible = true; } FORGE_LIVE.chalkM.map = CH_TEX.full; GHOSTMARK.visible = true; BARS.visible = false; for (const s of SHARDS) s.visible = false;
   fn(t, k);
 }
