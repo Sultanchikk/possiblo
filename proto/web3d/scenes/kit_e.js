@@ -225,12 +225,15 @@ const CRACKS = []; { const r = rng(41); const branch = (y, z, a, n, lv) => { con
   for (let i = 0; i < 7; i++) branch(0.015, 0.06, i * 0.9 + r() * 0.4, 9 + Math.floor(r() * 6), 0); const ok = CRACKS.filter(c => c.pts.length >= 3); CRACKS.length = 0; CRACKS.push(...ok); }
 const CRACKM = flatM('#9ccaf2', 1.0), CRACKD = toon('#2a4a7a', '#0c1830', { rimAmt: 0 });
 const CRACK_MESH = CRACKS.map(c => { const m = M(new THREE.BufferGeometry(), CRACKM, 0.0025, false); m.visible = false; return m; });
-function cracksFx(on, grow, J) { if (!on) { for (const m of CRACK_MESH) m.visible = false; return; } const R = J.Mc, o = J.hip.clone().add(ap(R, 0, 0, 0.02));
+// the cracks live on his skin (lead 05:38: face, not the hoodie): crack paths mapped onto the front of the head sphere
+const KHR = (() => { const gm = KC.o.head.geometry; if (!gm.boundingSphere) gm.computeBoundingSphere(); return gm.boundingSphere.radius * KC.o.head.scale.x; })();
+function headPt(y, z, lift = 0.004) { const yy = y * 0.95 * KHR / 0.2, zz = (z * 0.62 - 0.035) * KHR / 0.2, q = KHR * KHR - yy * yy - zz * zz; return V3(Math.sqrt(Math.max(q, KHR * KHR * 0.05)) + lift, yy, zz); }
+function cracksFx(on, grow, J) { if (!on) { for (const m of CRACK_MESH) m.visible = false; return; } const R = J.Mh, o = J.hc.clone();
   CRACKS.forEach((c, i) => { const m = CRACK_MESH[i], n = c.pts.length, kk = clamp(grow * (1 + c.lv * 0.6) * 1.4 - c.lv * 0.35, 0, 1) * (n - 1); if (!on || kk < 0.5) { m.visible = false; return; }
-    const pts = []; for (let j = 0; j <= Math.floor(kk); j++) pts.push(chestPt(...c.pts[j])); if (pts.length < 2) { m.visible = false; return; }
+    const pts = []; for (let j = 0; j <= Math.floor(kk); j++) pts.push(headPt(...c.pts[j])); if (pts.length < 2) { m.visible = false; return; }
     const [vs, fs] = tubeGeo(pts, 0.0017 * (c.lv ? 0.7 : 1), 4); setGeo(m, vs, fs); m.position.copy(o); m.quaternion.setFromRotationMatrix(R); m.visible = true; });
 }
-function crackWorld(J, i, u) { const c = CRACKS[i], n = c.pts.length, j = Math.min(n - 1, Math.floor(u * (n - 1))); return J.hip.clone().add(ap(J.Mc, 0, 0, 0.02)).add(chestPt(...c.pts[j]).applyMatrix4(J.Mc)); }
+function crackWorld(J, i, u) { const c = CRACKS[i], n = c.pts.length, j = Math.min(n - 1, Math.floor(u * (n - 1))); return J.hc.clone().add(headPt(...c.pts[j]).applyMatrix4(J.Mh)); }
 // props: the diamond (pocket / palm), a steel drip on the road, a burning diamond splinter, a glowing footprint
 const DIA = M(new THREE.OctahedronGeometry(0.034, 0), toon('#f4fbff', '#6a9ad0', { rim: '#ffffff', rimAmt: 1, mid: '#b8d8f4' }), 0.002); DIA.scale.set(1, 1, 0.75); DIA.visible = false;
 const DRIP = M(geo(...ellipGeo(0.22, 0.13, 0.03, 24, 10, (x, y, z) => [x, y * (1 - 0.5 * Math.max(0, x / 0.22)), Math.max(z, -0.005)])), CK.toonT('#8e96a2', '#262b33', { map: CK.TX.steel, ts: 8, rim: '#c8d0dc', rimAmt: 0.35, mid: '#5a626c', spec: 0.6, specCol: '#f0f4ff' }), 0.004); DRIP.visible = false; DRIP.scale.set(1.5, 1, 1);   // a brushed-steel drip, not a glowing lozenge
