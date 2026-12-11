@@ -128,7 +128,7 @@ const K_DOOR = V3(3.55, 1.85, 0), K_KNEEL = V3(HAM_FLOOR.x + 0.62, HAM_FLOOR.y -
 const KNEEL = add(KST, { hz: 0.42, lean: 0.25, hp: 0.35, LF: [0.32, 0.13], RF: [-0.42, -0.13], RFz: 0.0, LH: [0.3, 0.22, 0.5], RH: [0.3, -0.22, 0.5], cL: 0.4, cR: 0.4, poleL: [-0.3, 0.4, -1], poleR: [-0.3, -0.4, -1] });
 const kDawn = [[0, add(KST, { hx: -0.7, LF: [-0.7, 0.13], RF: [-0.75, -0.13], lean: 0.22, hz: 0.78, LH: [0.5, 0.3, 1.2], cL: 0.2 })], [at('s014', 0.5), add(KST, { hx: -0.35, LF: [-0.2, 0.13], RF: [-0.75, -0.13], lean: 0.2, hz: 0.8, LH: [0.45, 0.3, 1.15], cL: 0.2 }), 'io'], [at('s014', 1.0), add(KST, { lean: 0.12, hz: 0.79, hp: 0.1 }), 'io'],
   [at('s015', 0.2), add(KST, { hyw: 0.6, hp: 0.05 }), 'io'], [at('s015', 0.8), add(KST, { hyw: -0.55, hp: -0.05 }), 'io'], [at('s015', 1.3), add(KST, { hyw: 0.0, hp: 0.05 }), 'io'], [at('s018a') - 0.01, add(KST, {})]];
-const KH = { glOff: add(KNEEL, { LH: [0.38, 0.06, 0.62], RH: [0.4, -0.05, 0.64], cL: 0.3, cR: 0.3, prL: 0.3, prR: 0.3, hp: 0.5 }), grab: add(KNEEL, { RH: [0.48, -0.06, 0.12], cR: 0.85, prR: 1.0, LH: [0.3, 0.14, 0.48], cL: 0.4, lean: 0.45, hz: 0.38, hp: 0.6 }) };
+const KH = { glOff: add(KNEEL, { LH: [0.38, 0.06, 0.62], RH: [0.4, -0.05, 0.64], cL: 0.3, cR: 0.3, prL: 0.3, prR: 0.3, hp: 0.5 }), grab: add(KNEEL, { RH: [0.48, -0.06, 0.12], cR: 0.85, prR: 1.0, LH: [0.4, 0.24, 0.66], cL: 0.35, prL: 0.6, lean: 0.45, hz: 0.38, hp: 0.6 }) };
 const kKneel = [[at('s018a'), add(KST, { hx: -0.6, lean: 0.12 })], [T.kneel, add(KST, { hx: -0.05, lean: 0.12 }), 'io'], [T.kneel + 0.4, KNEEL, 'io'], [T.glOff - 0.05, KNEEL], [T.glOff + 0.1, KH.glOff, 'io'], [T.glOff + 0.6, KH.glOff],
   [T.grab - 0.25, KH.grab, 'io'], [T.lilia + 0.6, KH.grab], [at('s018e', 0.5), add(KNEEL, { RH: [0.22, 0.0, 0.92], cR: 0.9, prR: 0.3, LH: [0.3, 0.2, 0.62], cL: 0.5, lean: 0.1, hp: 0.45, hz: 0.42, poleR: [-0.4, -1, -0.6] }), 'io'],
   [99, add(KNEEL, { RH: [0.22, 0.0, 0.92], cR: 0.9, prR: 0.3, LH: [0.3, 0.2, 0.62], cL: 0.5, lean: 0.1, hp: 0.45, hz: 0.42, poleR: [-0.4, -1, -0.6] })]];
@@ -137,12 +137,12 @@ CHD.kFace = [[[0, 'normal, raised, o'], [at('s014', 1.2), 'normal, raised, dash'
   [at('s018a'), 'normal, sad, dash'], [at('s018c'), 'normal, sad, frown', 0.2], [T.lilia + 0.05, 'wide, sad, o', 0.05], [at('s018e'), 'closed, sad, frown', 0.3]],
   [at('s014', 1.6), at('s015', 0.7), at('s017', 1.2), at('s018b', 0.6)], [[0, 0, 0.1], [at('s014', 0.9), -0.5, -0.3], [at('s015', 0.2), 0.6, 0], [at('s015', 0.8), -0.6, 0.1], [at('s015', 1.3), 0, 0], [at('s018a'), 0.2, -0.7], [T.lilia, -0.6, -0.4]]];
 // Lilia kneels at his left, her bare right hand on his left wrist (glove gripped in her other hand)
-const L_POS = V3(K_KNEEL.x - 0.05, K_KNEEL.y - 0.42, 0),   /* kneeling close enough that her right hand reaches his wrist on the floor (was 0.77 m shoulder-to-wrist) */
+const L_POS = V3(K_KNEEL.x - 0.42, K_KNEEL.y - 0.28, 0),   /* kneeling close enough that her right hand reaches his wrist on the floor (was 0.77 m shoulder-to-wrist) */
   L_POS_OLD = 0, L_YAW = Math.atan2(K_KNEEL.y - L_POS.y, K_KNEEL.x - L_POS.x) + 0.2;
 const LKN = P0({ hz: 0.4, lean: 0.25, hp: 0.25, LF: [0.3, 0.12], RF: [-0.4, -0.12], LH: [0.3, 0.2, 0.55], RH: [0.4, -0.1, 0.62], LHc: CURL.grip, RHc: CURL.grip });   /* her right hand closes round his wrist: thumb under, four fingers over */
 LI.keys = [[0, LKN], [99, LKN]]; LI.home = [L_POS, L_YAW]; LI.gl.R = { on: 0 }; LI.gl.L = { on: 1 };
 LI.face = [[[0, 'normal, sad, frown']], [at('s018e', 0.6), at('s019', 2.0)], [[0, 0.5, -0.4]]];
-const kWrist = t => { const J = rig('K', story(t)); const d = J.wrL.clone().sub(J.elL).normalize(); return J.wrL.clone().addScaledVector(d, 0.005); };   /* on the bare wrist just past the cuff, not on the sleeve */
+const kWrist = t => { const J = rig('K', story(t)); const d = J.wrL.clone().sub(J.elL).normalize(); return J.wrL.clone().addScaledVector(d, 0.05); };   /* on the bare back of his hand past the cuff: skin, not the sleeve */   /* on the bare wrist just past the cuff, not on the sleeve */
 
 // ================================================================ per-frame helpers
 function setVey(t, on) { chdVis(VY, on); if (!on) return; castFace(VY, V_FACE, [], t); VY._c.clear();
@@ -217,7 +217,7 @@ shot('s002b', 0, (t, k) => {
 // s002c: insert: Vey's palm slaps the anvil; his grey ring spins past 3; dark iron floods his arm, the anvil sinks under his hand; cut wide at the end
 shot('s002c', 0, (t, k) => {
   useSet('forge', 'embers'); hideAll(); setBram(t, true); setVey(t, true); SLAB.visible = true; slab(t);
-  anvil(clamp((t - T.take) / 0.5, 0, 1) * 0.6, false);
+  anvil(clamp((t - T.take) / 0.55, 0, 1), false);   /* the anvil sinks and thins under his palm until it is gone (it stays gone) */
   const J = CK.rigC(VY, t);
   if (k < 0.72) { const pa = ANV.clone().add(V3(0, 0, ANV_TOP)); look(pa.clone().add(V3(-0.55, -0.85, 0.65)), pa.clone().add(V3(0.05, 0.05, 0.1)), 28);
     forgeOut(t, 4, { nailEmpty: true }); FX.touchCount(k, { t0: 0.12, at: pa, r: 150, color: 'grey', mode: 'spin', pace: 'snap', fadeAt: 0.7, labels: false }); }
@@ -225,7 +225,7 @@ shot('s002c', 0, (t, k) => {
 });
 // s002d: Bram shifts the hammer to his left hand, a short right into the iron forearm: impact frame, the dent; 4-frame cut on Vey's eyes going wide
 shot('s002d', 0, (t, k) => {
-  useSet('forge', 'embers'); hideAll(); anvil(0.6, false); setBram(t, true); setVey(t, true); SLAB.visible = true; slab(t);
+  useSet('forge', 'embers'); hideAll(); anvil(1, true); setBram(t, true); setVey(t, true); SLAB.visible = true; slab(t);
   const J = CK.rigC(VY, T.punch), hit = J.elR.clone().lerp(J.wrR, 0.35);
   if (k > 0.5 && k < 0.64) { const V = CK.rigC(VY, t); look(V.hc.clone().add(ap(V.Mh, 1.0, 0.15, 0.0)), V.hc.clone(), 45); forgeOut(t, 6, { nailEmpty: true }); return; }
   if (k >= 0.64) {   // insert: the fresh dent in the iron forearm, lit by the forge (it has to read before the next cut)
@@ -240,7 +240,7 @@ shot('s002d', 0, (t, k) => {
 });
 // s002e: Bram's boots planted by the wall; the giant shadow of the iron arm sweeps over them. Cut before contact.
 shot('s002e', 0, (t, k) => {
-  useSet('forge', 'embers'); hideAll(); anvil(0.6, false); setBram(t, true); setVey(t, true);
+  useSet('forge', 'embers'); hideAll(); anvil(1, true); setBram(t, true); setVey(t, true);
   const B = CK.rigC(BR, t); const f = B.anL.clone().lerp(B.anR, 0.5);
   look(f.clone().add(V3(-0.62, -0.42, 0.13)), f.clone().add(V3(0.05, 0.02, 0.16)), 26);   /* low at the boots: both planted, large, lit */
   forgeOut(t, 7, { nailEmpty: true });
@@ -249,7 +249,7 @@ shot('s002e', 0, (t, k) => {
 });
 // s002f: only his two bare scarred hands, locked around the hammer handle, drop into frame onto the floor; embers skitter
 shot('s002f', 0, (t, k) => {
-  useSet('forge', 'embers'); hideAll(); anvil(0.6, false);
+  useSet('forge', 'embers'); hideAll(); anvil(1, true);
   const fall = EASE.in(clamp(k / 0.28, 0, 1)), z = lerp(0.36, 0.09, fall), c = V3(0.6, 5.1, z), d = V3(1, 0.25, 0).normalize();   /* drop from just above frame centre */
   SKY.visible = true; SKY.position.copy(c).add(V3(0, 0, -0.02)); SKY.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0, 0, 1).cross(d).normalize(), d, V3(0, 0, 1)));
   SKY.updateMatrixWorld(true); const hp = SKY.userData.inner.children[0].getWorldPosition(V3()), hdir = c.clone().sub(hp).setZ(0).normalize();   /* along the real handle: head -> grip end */
@@ -270,7 +270,7 @@ shot('s002g', 0, (t, k) => {
 });
 // s003: Vey's iron fist at his side, steaming, rain dripping off the knuckles | freeze: Bram's calm face as he took the hammer | freeze: the boots and the stopped shadow
 shot('s003', 0, (t, k) => {
-  useSet('forge', 'embers'); hideAll(); anvil(0.6, false); setVey(t, true);
+  useSet('forge', 'embers'); hideAll(); anvil(1, true); setVey(t, true);
   const J = CK.rigC(VY, t), fist = J.wrR.clone().addScaledVector(J.wrR.clone().sub(J.elR).normalize(), 0.12 * J.s);
   const fa = fist.clone().sub(J.elR); fa.z = 0; fa.normalize(); const out = V3(-fa.y, fa.x, 0); if (out.dot(fist.clone().sub(J.hip)) > 0) out.negate(); look(fist.clone().addScaledVector(fa, 1.3 * J.s).addScaledVector(out, 2.2 * J.s).add(V3(0, 0, 0.5 * J.s)), fist.clone().lerp(J.elR, 0.45).add(V3(0, 0, 0.1 * J.s)), 28);   /* side-on to the forearm, away from his body */   /* back far enough for the whole fist and the forearm: knuckles, not a slab */
   chdSteam(t, [{ p: fist, n: 18, life: 1.6, rise: 0.8, spread: 0.18, size: 0.38, op: 0.42, jit: 0.25, seed: 6 }]);
@@ -308,7 +308,7 @@ shot('s007', 0, (t, k) => {
   [BR.keys, BR.home, BR.held.R, BR.held.L] = keep; HAM.visible = false;
 });
 shot('s007', 2.1, (t, k) => {
-  useSet('forge', 'embers'); hideAll(); anvil(0.6, false); const tf = T.punch - 0.12 + k * 0.12; setBram(tf, true); setVey(tf, true);
+  useSet('forge', 'embers'); hideAll(); anvil(1, true); const tf = T.punch - 0.12 + k * 0.12; setBram(tf, true); setVey(tf, true);
   const J = CK.rigC(VY, T.punch), hit = J.elR.clone().lerp(J.wrR, 0.35);
   { const fa = J.wrR.clone().sub(J.elR); fa.z = 0; fa.normalize(); let pp = V3(-fa.y, fa.x, 0); const B = CK.rigC(BR, tf); if (pp.dot(B.hip.clone().sub(hit)) < 0) pp.negate();   /* side-on to the forearm from beyond it: fist and forearm only, Bram's head behind the arm */
     const Vh = CK.rigC(VY, tf).hip, bv = Vh.clone().sub(B.hip); bv.z = 0; bv.normalize(); const sd = V3(-bv.y, bv.x, 0); if (sd.dot(pp) < 0) sd.negate(); CK.rigC(VY, tf);   /* same true profile as s002d, closer */
@@ -346,7 +346,7 @@ shot('s010', 2.42, (t, k) => {
 // s012: flashback, hands only: Bram's still fingers locked on the handle on the floor; Vey's iron fingertips come down, stop an inch above; the grey ring ticks once, cracks; they pull back
 const VEY_HAND = CK.makeHand([], IRON, null, 0.008); for (const m of [VEY_HAND.palm, ...VEY_HAND.f.flat(), ...VEY_HAND.th]) m.scale.setScalar(1.9); const VEY_ARM = M(geo(...capsuleGeo(1.0, 0.13, 0.11, 18, 4)), IRON, 0.008);
 shot('s012', 0, (t, k) => {
-  useSet('forge', 'embers'); hideAll(); anvil(0.6, false);
+  useSet('forge', 'embers'); hideAll(); anvil(1, true);
   const c = V3(0.6, 5.1, 0.09), d = V3(1, 0.25, 0).normalize();
   SKY.visible = true; SKY.position.copy(c).add(V3(0, 0, -0.02)); SKY.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0, 0, 1).cross(d).normalize(), d, V3(0, 0, 1)));
   SKY.updateMatrixWorld(true); const hp = SKY.userData.inner.children[0].getWorldPosition(V3()), hdir = c.clone().sub(hp).setZ(0).normalize();   /* along the real handle: head -> grip end */
