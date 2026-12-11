@@ -116,6 +116,8 @@ Every session adds what it learned here, so the next session starts smarter. New
 - A dipped bar showed over the water because held props render in the sharp foreground pass and the water did not → put the surface that must hide a prop into the same pass; aim a held tool at its target explicitly when the wrist pose sends it elsewhere.
 - A prop sat in mid-air because the set piece under it was out of frame or missing in that variant → probe under the prop and add a local support (bench top) if needed.
 
+- chdGhosts draws a ghost as a second full-scene pass averaged with the first, so swapping the character's materials for the ghost (iron, glass) bleeds into the whole composite and turns the real character translucent → a ghost with its own material needs a separate ghost-only pass with alpha composited over the frame (or a duplicate rig).
+
 ## Chunks c07-c09 (ch-d, 2026-12-11)
 - A giant (Vey, 3 m) in a 3.6 m room blocks every camera placed "in front of the action" → put the camera behind the small character (Bram) and shoot past him at the giant; check each still for a foreground body filling the frame → `scenes/c08.js` s002b/s002d.
 - A dent/normal built from `armDir × up` breaks when the arm hangs straight down (zero cross product) → build normals from the body frame (`ap(J.Mc, 1, 0, 0)`) projected off the bone → c08 `DENT`.
@@ -250,3 +252,6 @@ Every session adds what it learned here, so the next session starts smarter. New
 - **Two black hands need a colour split.** When one hand covers another and both are black, give the covering hand the material of its arm (stone grey), or nobody can tell whose hand is on top.
 
 - **Lead: ffmpeg inside a `while read` loop eats the loop's input.** check_core.sh checked only the first scene, then tried to open scene "0". Rule: in shell loops that read a file, read it from fd 3 (`while read … <&3; done 3< file`) or pass `-nostdin` to ffmpeg.
+- A memory shot set TONGS.visible = true and restored keys/home/held but not the prop's visibility, so the tongs appeared in Bram's hand in the next shot's reprise (c08) → every prop a shot shows must be hidden in hideAll (or restored at the end of the shot), not only the character state.
+- chdGhosts renders only the GL pass, so the 2D head fill of chd characters is missing in ghosts and heads read as empty rings (c09 s005) → for ghosts, fill the heads yourself after chdGhosts (or blend the whole layer as one opaque render).
+- Fresh critics did not converge after six rounds of fixes on c08/c09: each round re-raised the same hard beats in new words → after two rounds, fix only repeats and clear contact/story failures, then let the lead render and hand the rest to the user as a list.
