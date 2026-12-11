@@ -473,8 +473,8 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
       // deep lines: crow's feet and the nasolabial fold
       for (const s of [-1, 1]) { F.stroke([[s * 0.118, 0.02], [s * 0.135, 0.008]], 0.004, 0.003, 8, 0.0046); F.stroke([[s * 0.118, 0.032], [s * 0.138, 0.034]], 0.004, 0.003, 8, 0.0046); F.stroke(quad([s * 0.06, -0.04], [s * 0.085, -0.07], [s * 0.08, -0.1]), 0.005, 0.003, 8, 0.0046); } },
     build(ch, k) {
-      // white fringe around the back of the bald head, ear to ear: a band of the head shell with a ragged lower edge
-      hairBand(ch, mt('fringe2', () => toon('#ece8e2', '#8a847c', { rim: '#ffffff', rimAmt: 0.6, mid: '#c4beb6' })), { lo: -0.52, hi: -0.24, front: -0.2, k: 1.025, tuft: 0, calm: 1 });   // soft white horseshoe, no rock texture
+      // (no fringe: from behind, any white band read as a toothy mouth on the back of his skull; bald Bram)
+      if (false) hairBand(ch, mt('fringe2', () => toon('#ece8e2', '#8a847c', { rim: '#ffffff', rimAmt: 0.6, mid: '#c4beb6' })), { lo: -0.52, hi: -0.24, front: -0.2, k: 1.025, tuft: 0, calm: 1 });   // soft white horseshoe, no rock texture
       for (const sd of [-1, 1]) attach(ch, 'head', k.E3(0.018, 0.012, 0.032, SKIN(), 0.004), [-0.015, sd * 0.195, -0.03]);   // ears
       // apron: split-leather bib + skirt to the knee, neck strap, waist ties, chest pocket with a pencil, rivets, scorch marks (texture)
       const AP = mt('apron', () => toonT('#7a5032', '#30190a', { map: TX.apron, ts: 3.2, rim: '#ffc890', rimAmt: 0.85, mid: '#583520' })); AP.side = THREE.DoubleSide;
