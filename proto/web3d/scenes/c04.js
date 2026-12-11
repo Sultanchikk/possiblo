@@ -543,6 +543,7 @@ shot(31.0, 33.4, 'forge:fire', (k, d) => {
 });
 shot(33.4, 35.42, 'home', (k, d) => {
   PROP.dinner.visible = true; const D0 = PROP.dinner.position;
+  if (window.DUST) { window.DUST.visible = false; POST.push(() => { window.DUST.visible = true; }); }   /* no sunny dust at night: the specks read as snow inside the kitchen */
   const sitD = add(SIT, { LH: [0.36, 0.16, 0.86], RH: [0.36, -0.16, 0.86], cL: 0.3, cR: 0.3, hp: 0.1, lean: 0.25 });   /* slumped, forearms on the table */
   { let sk = null; scene.traverse(m => { if (!sk && m.isMesh && m.material && m.material.map && m.material.isMeshBasicMaterial && Math.abs(m.position.x - 3.9) < 0.01 && Math.abs(m.position.y - 2.1) < 0.01) sk = m; }); if (sk) { sk.material.color.set('#1a2240'); POST.push(() => sk.material.color.set('#ffffff')); } }   /* night outside */
   const dropIn = add(SIT, { hz: 0.75, lean: 0.25, LH: [0.3, 0.25, 1.1], RH: [0.3, -0.25, 1.1] });
