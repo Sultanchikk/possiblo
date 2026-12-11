@@ -46,3 +46,7 @@ c01, from the second critic round (stills every 0.5 s), still to fix:
 10. 44-47.5: the road ends in a red void, with a grey block on the road; Lilia's coat lumps read as extra hands, and there is no hood.
 11. 6.5-10.5: Vey looks stoned (double brows, eye bags), and no passer-by stands next to him for scale.
 12. 5.0-5.5: the push-in shows only rock for 1 s before the eyes.
+From bx-cast's cast critic (stills every 3 s; kit-side fixes are in a22fc1a: raincoat, toddler Lilia s 0.5 with pigtails, the giant's eyes set into the rock):
+- c02 t25-t52: the adults' heads are cut off or turned away; add one reaction close-up per shot; plumber face 'wide, raised, o'. t49: a dark hand passes inside Lilia's arm. t1: a peeking head is sliced by the wall corner.
+- c01 t46: Lilia's hands sink into her head (keep them ~0.1 m in front of the face). t10: Vey's arms are hidden, a townsperson's head sticks out of his shoulder, and the crowd should stare or back away. t7: a jagged light band on Vey's head.
+- Lead rule: no full 30 fps renders while polishing; use stills every 0.33 s and motion QA.
