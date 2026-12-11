@@ -21,7 +21,7 @@ const GARAGE = Object.assign({ build: GARAGE_SET.build, lighting: GARAGE_SET.lig
 const SCHOOL = Object.assign({ build: SCHOOL_SET.build, lighting: SCHOOL_SET.lighting, live: schoolLive, grade: schoolGrade }, envOf(SCHOOL_SET));
 const LAKE = Object.assign({ build: LAKE_SET.build, lighting: LAKE_SET.lighting, live: lakeLive, glitter: () => {}, dragonflies: t => lakeOverlay(t, { dragonflies: true }), grade: lakeGrade }, envOf(LAKE_SET));
 //#include lib/kmat.js
-KMAT.iron = { b: '#a8a4ae', m: '#7a7680', s: '#46424c', sp: '#dff0ff', k: 0.06, pat: 8, e: 0.2 };   // cast iron: mid-grey, ribbed (pattern 8 = rings), cool sheen; always lighter than his skin   // cast iron (the radiator Friday)
+KMAT.iron = { b: '#a29ea8', m: '#76727c', s: '#46424c', sp: '#dff0ff', k: 0.05, pat: 10, e: 0.08 };   // cast iron: mid-grey, ribbed (pattern 8 = rings), cool sheen; always lighter than his skin   // cast iron (the radiator Friday)
 
 // ---------------------------------------------------------------- small helpers
 const R = rng(303);
@@ -164,7 +164,13 @@ function buildProps() {
   PROP.pullK = M(geo(...ellipGeo(0.016, 0.016, 0.022)), mat('#d8c098', '#7a6440'), 0.002); G0.add(PROP.pullK);
   // the radiator Friday: socks, a mug
   PROP.socks = new THREE.Group(); scene.add(PROP.socks);
-  for (const [dx, col] of [[0, '#e85a8a'], [0.1, '#5ab8e8']]) { const s = M(geo(...capsuleGeo(0.16, 0.035, 0.03)), mat(col, '#3a1a2a', { rim: '#ffffff' }), 0.003); s.position.set(dx, 0, 0); s.quaternion.setFromUnitVectors(ZUP, V3(0.1, 0.05, -1).normalize()); PROP.socks.add(s); }
+  { const WH = mat('#f4f0f6', '#a09ab0', { rim: '#ffffff' });   /* a pair of striped socks folded over his shoulder: one hangs in front, one behind */
+    const cap = (r, l, m, p, rx, ry) => { const c = M(new THREE.CapsuleGeometry(r, l, 4, 10), m, 0.003); c.position.copy(p); c.rotation.set(rx, ry, 0); PROP.socks.add(c); return c; };
+    for (const [sx, col, sh] of [[0.055, '#e85a8a', '#9a3a5c'], [-0.055, '#5ab8e8', '#3a7aa0']]) { const m = mat(col, sh, { rim: '#ffffff' });
+      cap(0.024, 0.1, m, V3(sx, 0, -0.07), Math.PI / 2, 0);                         // leg, hanging
+      cap(0.025, 0.04, m, V3(sx + Math.sign(sx) * 0.03, 0, -0.14), 0, Math.PI / 2);  // foot, turned out
+      for (const zz of [-0.03, -0.07]) { const b = M(new THREE.CylinderGeometry(0.0265, 0.0265, 0.012, 12), WH, 0.002); b.rotation.x = Math.PI / 2; b.position.set(sx, 0, zz); PROP.socks.add(b); } }
+    cap(0.024, 0.08, mat('#c86a9a', '#6a3a5a', { rim: '#ffffff' }), V3(0, 0, 0.005), 0, Math.PI / 2); }   // the fold over the shoulder top
   // the dog (driveway): simple cartoon mutt
   PROP.dog = new THREE.Group(); scene.add(PROP.dog);
   { const fur = mat('#c8945a', '#5a3418', { mid: '#a0703e', rim: '#fff0d0' }), dk = mat('#3a2414', '#140804');
@@ -708,7 +714,7 @@ shot(38.62, 41.82, 'garage', (k, d) => {
   const wh = J.hip.clone().add(V3(0, 0, 0.3));
   L(k, [V3(-0.42, 4.48, 0.4), 0.75], [[0, P0({ hz: 0.12, hx: -0.06, lean: 0.25, LF: [0.38, 0.13], RF: [0.36, -0.13], LFz: -0.38, RFz: -0.38, hp: 0.12, LHc: CURL.open, RHc: CURL.open })]], [[[0, 'happy, level, smile']], [1.6], []],
     { ht: { L: () => [wh.clone().add(V3(-0.36, -0.12, 0.2 + 0.02 * Math.sin(k * 3))), 1], R: () => [wh.clone().add(V3(-0.38, 0.1, 0.16 + 0.02 * Math.sin(k * 3 + 1))), 1] } });   // palms held up to the warmth, not touching
-  PROP.socks.visible = true; PROP.socks.position.copy(J.shL.clone().add(V3(0, 0, 0.06))); PROP.socks.rotation.z = KSEAT[1];
+  PROP.socks.visible = true; PROP.socks.position.copy(J.shL.clone().add(V3(0, 0, 0.035))); PROP.socks.rotation.z = KSEAT[1];
   steam(k, J.shL.clone().add(V3(0, 0, 0.0)), [0.15, 0.15], 8, { size: 0.12, rise: 0.4, op: 0.35, rate: 0.7 });
   PROP.ball.visible = false; camL(k, d, [V3(-0.3, 5.75, 1.55), V3(-0.05, 4.6, 0.95)], [V3(-0.27, 5.68, 1.52), V3(-0.05, 4.6, 0.96)], 26);   // 3/4 front across the bench
   pre(() => { const [x, y] = P2(J.hc.clone().add(V3(0, 0, 0.3))); const c2 = document.createElement('canvas'); c2.width = 520; c2.height = 380; c2.getContext('2d').drawImage(cv, x - 260, y - 300, 520, 380, 0, 0, 520, 380);

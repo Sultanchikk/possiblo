@@ -46,6 +46,7 @@ vec2 kpat(int P, vec3 w, vec3 n){
   if (P == 6) return vec2(1.0, 0.0);                                                                              // rubber
   if (P == 7) { vec3 v = vor(w * 9.0); float k = 1.0 - smoothstep(0.0, 0.025, v.y - v.x); return vec2(1.0 - 0.32 * k, k * 0.0 + step(0.97, v.z) * 0.4); } // ice: cracks
   if (P == 8) { float r = sin(length(w.xy * vec2(3.0, 1.0)) * 90.0 + w.z * 14.0 + vn(w * 6.0) * 8.0); return vec2(0.84 + 0.16 * smoothstep(-0.2, 0.6, r), 0.0); } // wood
+  if (P == 10) { float r = smoothstep(0.55, 0.8, sin(dot(w.xy, vec2(0.7, 0.7)) * 110.0)); return vec2(0.78 + 0.1 * vn(w * 60.0) + 0.24 * r, 0.0); } // cast iron: radiator fins + sand-cast grain
   if (P == 9) return vec2(1.0 - 0.38 * step(0.9, vn(w * 110.0)) - 0.08 * vn(w * 13.0), 0.0);                    // concrete: pores
   return vec2(1.0, 0.0); }
 `;
