@@ -21,7 +21,7 @@ const GARAGE = Object.assign({ build: GARAGE_SET.build, lighting: GARAGE_SET.lig
 const SCHOOL = Object.assign({ build: SCHOOL_SET.build, lighting: SCHOOL_SET.lighting, live: schoolLive, grade: schoolGrade }, envOf(SCHOOL_SET));
 const LAKE = Object.assign({ build: LAKE_SET.build, lighting: LAKE_SET.lighting, live: lakeLive, glitter: () => {}, dragonflies: t => lakeOverlay(t, { dragonflies: true }), grade: lakeGrade }, envOf(LAKE_SET));
 //#include lib/kmat.js
-KMAT.iron = { b: '#a8a4ae', m: '#7a7680', s: '#46424c', sp: '#dff0ff', k: 0.06, pat: 8, e: 0.2 };   // cast iron: mid-grey, ribbed (pattern 8 = rings), cool sheen; always lighter than his skin   // cast iron (the radiator Friday)
+KMAT.iron = { b: '#a29ea8', m: '#76727c', s: '#46424c', sp: '#dff0ff', k: 0.05, pat: 10, e: 0.08 };   // cast iron: mid-grey, ribbed (pattern 8 = rings), cool sheen; always lighter than his skin   // cast iron (the radiator Friday)
 
 // ---------------------------------------------------------------- small helpers
 const R = rng(303);
@@ -164,7 +164,13 @@ function buildProps() {
   PROP.pullK = M(geo(...ellipGeo(0.016, 0.016, 0.022)), mat('#d8c098', '#7a6440'), 0.002); G0.add(PROP.pullK);
   // the radiator Friday: socks, a mug
   PROP.socks = new THREE.Group(); scene.add(PROP.socks);
-  for (const [dx, col] of [[0, '#e85a8a'], [0.1, '#5ab8e8']]) { const s = M(geo(...capsuleGeo(0.16, 0.035, 0.03)), mat(col, '#3a1a2a', { rim: '#ffffff' }), 0.003); s.position.set(dx, 0, 0); s.quaternion.setFromUnitVectors(ZUP, V3(0.1, 0.05, -1).normalize()); PROP.socks.add(s); }
+  { const WH = mat('#f4f0f6', '#a09ab0', { rim: '#ffffff' });   /* a pair of striped socks folded over his shoulder: one hangs in front, one behind */
+    const cap = (r, l, m, p, rx, ry) => { const c = M(new THREE.CapsuleGeometry(r, l, 4, 10), m, 0.003); c.position.copy(p); c.rotation.set(rx, ry, 0); PROP.socks.add(c); return c; };
+    for (const [sx, col, sh] of [[0.055, '#e85a8a', '#9a3a5c'], [-0.055, '#5ab8e8', '#3a7aa0']]) { const m = mat(col, sh, { rim: '#ffffff' });
+      cap(0.024, 0.1, m, V3(sx, 0, -0.07), Math.PI / 2, 0);                         // leg, hanging
+      cap(0.025, 0.04, m, V3(sx + Math.sign(sx) * 0.03, 0, -0.14), 0, Math.PI / 2);  // foot, turned out
+      for (const zz of [-0.03, -0.07]) { const b = M(new THREE.CylinderGeometry(0.0265, 0.0265, 0.012, 12), WH, 0.002); b.rotation.x = Math.PI / 2; b.position.set(sx, 0, zz); PROP.socks.add(b); } }
+    cap(0.024, 0.08, mat('#c86a9a', '#6a3a5a', { rim: '#ffffff' }), V3(0, 0, 0.005), 0, Math.PI / 2); }   // the fold over the shoulder top
   // the dog (driveway): simple cartoon mutt
   PROP.dog = new THREE.Group(); scene.add(PROP.dog);
   { const fur = mat('#c8945a', '#5a3418', { mid: '#a0703e', rim: '#fff0d0' }), dk = mat('#3a2414', '#140804');
@@ -277,8 +283,15 @@ const glassPass = () => GLS2.pass(), glassComposite = () => GLS2.composite(GLASS
 // motion QA (lead rule): node render3d.mjs c03 --stills /tmp/qa -77 prints CK.qa for every cast character in every shot it is visible in
 let QA_RUN = false;
 function runQA(fps = 10) { const CAST = [LIL, ...PROP.kids].filter(Boolean), list = [];
-  QA_RUN = true; for (const S of SH) { renderFrame(S.a + 0.02); for (const ch of CAST) if (ch.all && ch.all.some(m => m.visible)) list.push([ch, S.a + 0.02, S.b - 0.02]); }
-  const r = CK.qa(list, 0, 0, t => renderFrame(t), fps); QA_RUN = false; return r; }
+  QA_RUN = true; for (const S of SH) { renderFrame(S.a + 0.02); for (const ch of CAST) if (ch.all && ch.all.some(m => m.visible)) list.push([ch, S.a + 1.01 / fps, S.b - 0.02]); }
+  // the shots pose the cast on shot-local time k = t - S.a; CK.qa reads them on global t: after each frame, shift keys/home/holds to global time
+  const loc = (f, a) => typeof f === 'function' ? (tt, ...r) => f(tt - a, ...r) : f;
+  let saved = [];   // undo the previous frame's wrapping first (keys set once at load are not re-set by every shot)
+  const pre = t => { for (const [ch, K, H, ht, fo] of saved) { ch.keys = K; ch.home = H; ch.ht = ht; ch.fo = fo; } saved = [];
+    renderFrame(t); const S = SH.find(s => t >= s.a && t < s.b) || SH[SH.length - 1], a = S.a;
+    for (const ch of CAST) { saved.push([ch, ch.keys, ch.home, ch.ht && { ...ch.ht }, ch.fo && { ...ch.fo }]); if (ch.ht) ch.ht = { ...ch.ht }; if (ch.fo) ch.fo = { ...ch.fo }; const K0 = ch.keys; ch.keys = typeof K0 === 'function' ? tt => K0(tt - a) : tt => keyed(K0, tt - a); ch.home = loc(ch.home, a);
+      for (const o of [ch.ht, ch.fo]) if (o) for (const sd in o) o[sd] = loc(o[sd], a); } };
+  const r = CK.qa(list, 0, 0, pre, fps); QA_RUN = false; return r; }
 function renderFrame(t) {
   if (t === -77) { runQA(); return; }
   cache.clear(); const S = SH.find(s => t >= s.a && t < s.b) || SH[SH.length - 1], k = t - S.a;
@@ -370,11 +383,15 @@ shot(3.83, 6.7, 'garage', (k, d) => {
   // Lilia: walks in from the door (4 steps), turns to the bench, slaps the closed notebook down (2 frames), grins
   const walk = CK.walkKeys(0, 0, 6, { L: 0.38, T: 0.253, base: P0({ RH: [0.12, -0.18, 0.98], RHc: CURL.hold }), arm: 0.5 });   /* her stride fits her legs (QA LEG_STRETCH) */
   const end = kAt(walk, 1.52);
-  const up = PK(end, { yaw: 0.84, RH: [0.32, -0.22, 1.3], RHc: CURL.hold, twist: -0.15, lean: 0.06, hp: -0.1, RF: [end.RF[0] + 0.12, -0.16] });
+  // after the walk the home moves to where her hip arrived (same yaw), so the turn to the bench pivots on the spot instead of swinging her hip around the door
+  const H0 = [V3(-1.62, 4.02, 0), 0.735]; LIL.home = H0; LIL.keys = walk; LIL._c.clear(); const Je = CK.rigC(LIL, 1.52), H1 = [H0[0].clone().add(ap(Rz(H0[1]), end.hx * Je.s, end.hy * Je.s, 0)), 0.735];   /* exact hip offset, no idle sway */
+  const end1 = PK(end, { hx: 0, hy: 0, LF: [end.LF[0] - end.hx, end.LF[1] - end.hy], RF: [end.RF[0] - end.hx, end.RF[1] - end.hy] });
+  const up = PK(end1, { yaw: 0.84, RH: [0.32, -0.22, 1.3], RHc: CURL.hold, twist: -0.15, lean: 0.06, hp: -0.1, RF: [end1.RF[0] + 0.12, end1.RF[1] - 0.05] });
   const hit = PK(up, { RH: [0.46, -0.15, 0.96], lean: 0.22, twist: 0.05, hz: 0.76, hp: 0.15 });
-  const lk = walk.concat([[1.72, up, 'io'], [1.88, PK(up, { RH: [0.34, -0.22, 1.36] }), 'io'], [1.95, hit, 'snap'], [2.3, PK(hit, { lean: 0.12, hz: 0.79, RH: [0.38, -0.2, 0.98], RHc: CURL.open, hp: 0 }), 'out'],
-    [2.87, PK(hit, { lean: 0.08, hz: 0.79, RH: [0.3, -0.24, 0.9], RHc: CURL.relax, hp: -0.05, LH: [0.1, 0.22, 0.95], LHc: CURL.hold })]]);
-  const J = L(k, [V3(-1.62, 4.02, 0), 0.735], lk, [[[0, 'happy, level, smile'], [1.6, 'normal, raised, smile', 0.15], [2.0, 'happy, raised, smile', 0.1]], [0.9], [[0, 0.5, 0], [1.4, 0.7, -0.3], [2.1, 0.8, 0]]],
+  const lkB = [[0, end1], [1.6, end1], [1.72, up, 'io'], [1.88, PK(up, { RH: [0.34, -0.22, 1.36] }), 'io'], [1.95, hit, 'snap'], [2.3, PK(hit, { lean: 0.12, hz: 0.79, RH: [0.38, -0.2, 0.98], RHc: CURL.open, hp: 0 }), 'out'],
+    [2.87, PK(hit, { lean: 0.08, hz: 0.79, RH: [0.3, -0.24, 0.9], RHc: CURL.relax, hp: -0.05, LH: [0.1, 0.22, 0.95], LHc: CURL.hold })]];
+  const lk = t2 => t2 < 1.6 ? keyed(walk, t2) : keyed(lkB, t2);
+  const J = L(k, t2 => t2 < 1.6 ? H0 : H1, lk, [[[0, 'happy, level, smile'], [1.6, 'normal, raised, smile', 0.15], [2.0, 'happy, raised, smile', 0.1]], [0.9], [[0, 0.5, 0], [1.4, 0.7, -0.3], [2.1, 0.8, 0]]],
     { held: k < 1.95 ? { R: NBC } : {} });
   if (k >= 1.95) { NBC.visible = true; NBC.position.set(-0.12, 5.36, BENCH_Z + 0.008); NBC.quaternion.setFromEuler(new THREE.Euler(0, 0, 0.25)); NBC.rotation.set(Math.PI / 2, 0, 0.3); NBC.children[0].rotation.set(0, Math.PI / 2, 0); }
   else { NBC.children[0].rotation.set(0, 0, Math.PI / 2); }
@@ -389,9 +406,9 @@ shot(3.83, 6.7, 'garage', (k, d) => {
 // ---- s003b (6.70-8.95) top-down over the workbench: a paper bag HARDWARE, Lilia pulls the Friday items out one by one like a magician
 const path = (k, pts) => { if (k <= pts[0][0]) return pts[0][1].clone(); for (let i = 1; i < pts.length; i++) if (k <= pts[i][0]) { const [t0, a] = pts[i - 1], [t1, b] = pts[i]; return a.clone().lerp(b, EASE.io((k - t0) / (t1 - t0))); } return pts[pts.length - 1][1].clone(); };
 const ITEMS = {   // world paths of the three items (k local to s003b)
-  ball: [[0.12, V3(0.8, 5.46, 1.06)], [0.42, V3(0.62, 5.3, 1.42)], [0.58, V3(0.58, 5.3, 1.44)], [0.8, V3(0.12, 5.3, 1.01)]],
-  pane: [[0.82, V3(0.82, 5.5, 0.98)], [1.12, V3(0.72, 5.42, 1.22)], [1.28, V3(0.7, 5.42, 1.24)], [1.5, V3(0.42, 5.72, 0.95)]],
-  plank: [[1.52, V3(0.8, 5.45, 1.0)], [1.82, V3(0.95, 5.35, 1.38)], [1.95, V3(0.97, 5.35, 1.4)], [2.2, V3(1.38, 5.42, 0.96)]],
+  ball: [[0.12, V3(0.8, 5.46, 1.06)], [0.42, V3(0.62, 5.3, 1.42)], [0.58, V3(0.58, 5.3, 1.44)], [0.8, V3(0.5, 5.25, 1.0)]],
+  pane: [[0.82, V3(0.82, 5.5, 0.98)], [1.12, V3(0.85, 5.35, 1.2)], [1.28, V3(0.84, 5.35, 1.22)], [1.5, V3(0.8, 5.4, 0.95)]],   // set down within her reach (QA OVERREACH)
+  plank: [[1.52, V3(0.8, 5.45, 1.0)], [1.82, V3(0.95, 5.35, 1.38)], [1.95, V3(0.97, 5.35, 1.4)], [2.2, V3(1.2, 5.35, 0.96)]],   // every item stays within her short arms (QA OVERREACH)
 };
 function itemsAt(k) { const b = path(k, ITEMS.ball), pn = path(k, ITEMS.pane), pl = path(k, ITEMS.plank);
   PROP.ball.position.copy(b); PROP.ball.visible = k > 0.12; PROP.ball.rotation.set(k * 3, k * 2, 0);
@@ -415,7 +432,7 @@ shot(6.7, 8.95, 'garage', (k, d) => {
 // ---- s003c (8.95-10.40) "You touch it." close: he pulls the left glove off with his teeth (hand up in front of the mouth, fingers up, bite, pull down)
 const GC_REST = sitFace({ LH: [0.36, 0.2, hz2(0.97)], RH: [0.4, -0.18, hz2(0.97)], hp: 0.1 });
 const GC_BITE = sitFace({ RH: [0.4, -0.18, hz2(0.97)], cL: 0.1, hp: 0.05, prL: 1.3, poleL: [0.2, 1.2, -1.0], hyw: 0.05 });
-{ const [m, J] = mouthOf(KSEAT, GC_BITE); const fw = ap(J.Mh, 1, 0, 0); fw.z = 0; fw.normalize(); GC_BITE.LH = toKey(KSEAT, GC_BITE, m.clone().addScaledVector(fw, 0.07).add(V3(0, 0, -0.2))); }
+{ const [m, J] = mouthOf(KSEAT, GC_BITE); const fw = ap(J.Mh, 1, 0, 0); fw.z = 0; fw.normalize(); GC_BITE.LH = toKey(KSEAT, GC_BITE, m.clone().addScaledVector(fw, 0.05).add(V3(0, 0, -0.1)));   /* fingertips reach the teeth */ }
 const GC_PULL = add(GC_BITE, { LH: [GC_BITE.LH[0] + 0.06, GC_BITE.LH[1] + 0.12, GC_BITE.LH[2] - 0.2], cL: 0.35, hp: -0.12, hyw: -0.12, prL: 0.8 });
 shot(8.95, 10.4, 'garage', (k, d) => {
   const kk = [[0, GC_REST], [0.3, GC_BITE, 'io'], [0.42, add(GC_BITE, { hp: 0.12 })], [0.62, GC_PULL, 'out'], [1.0, add(GC_PULL, { LH: [0.4, 0.26, hz2(1.05)], ixL: 0.3, hp: 0.05, prL: 0.4 }), 'io'], [1.45, add(GC_PULL, { LH: [0.42, 0.24, hz2(1.0)], ixL: 0.6, hp: 0.15, hyw: 0.15, prL: 0.3 }), 'io']];
@@ -639,7 +656,7 @@ shot(28.76, 30.27, 'driveway', (k, d) => {
 const JET = V3(-0.15, 2.6, 0.605), JPL_AT = V3(-0.45, 2.95, 0.63), JPL_TOUCH = V3(-0.32, 2.92, 0.655);
 const KJ = [[0, add(KST, { hz: 0.5, lean: 0.5, hp: 0.15, LF: [0.12, 0.16], RF: [-0.2, -0.14], LH: [0.45, 0.16, 0.55], RH: [0.2, -0.3, 0.62], cL: 0.85, ixL: 1, prL: 1.5, wfL: 0.2, poleL: [-0.2, 1, -0.6] })], [9, KST]];
 const JH = [JET, Math.PI / 2 + 0.4]; fitTip(KJ, 0, 'L', JH, JPL_TOUCH); KJ[1][1] = Object.assign({}, KJ[0][1]);
-const FLOAT_H = [V3(-1.45, 3.05, -0.08), Math.PI / 2 - 0.4];
+const FLOAT_H = [V3(-2.1, 3.1, -0.08), Math.PI / 2 - 0.4];
 const LJET = [V3(-0.62, 0.9, 0.605), Math.PI - 0.25];
 const LSIT_J = P0({ hz: 0.12, hx: -0.12, lean: 0.12, LF: [0.38, 0.13], RF: [0.36, -0.13], LFz: -0.5, RFz: -0.52, LH: [0.2, 0.2, 0.75], RH: [0.25, -0.18, 0.8], LHc: CURL.hold, RHc: CURL.pinch });
 // ---- s019 (30.27-31.67) wide: touch_count on a plank on the jetty, then he tips stiffly into the lake and floats face up
@@ -647,12 +664,12 @@ shot(30.27, 31.67, 'lake', (k, d) => {
   PROP.jplank.visible = true; PROP.jplank.position.copy(JPL_AT); PROP.jplank.rotation.z = 0.3;
   const flood = k < 0.6 ? 0 : 2.1 * EASE.io(clamp((k - 0.6) / 0.3, 0, 1));
   if (k < 0.85) K(k, JH, KJ, [[[0, 'focus'], [0.62, 'shock', 0.06]], [], [[0, 0.3, -0.8]]], { bareL: true, mat: ['wood', null, flood, 'tipL'] });
-  else { const u = clamp((k - 0.85) / 0.4, 0, 1), f = EASE.in(u); const H0 = JET.clone().lerp(FLOAT_H[0], f); H0.z = lerp(JET.z, -0.08, f) + Math.sin(Math.PI * u) * 0.2;
-    K(k, [H0, lerp(JH[1], FLOAT_H[1], f)], [[0, add(KJ[0][1], { pitch: -Math.PI / 2 * f, air: f, hz: lerp(0.5, 0.18, f), lean: lerp(0.5, 0, f) })]], [[[0, 'shock']], [], []], { bareL: true, mat: ['wood', null, 60, V3(0, 0, -9)] }); }
+  else { const u = clamp((k - 0.85) / 0.4, 0, 1), f = EASE.in(u); const H0 = JET.clone().lerp(FLOAT_H[0], f); H0.z = lerp(JET.z, -0.08, f) + Math.sin(Math.PI * u) * 0.45;   /* hops clear of the deck edge (x -0.95) */
+    K(k, [H0, lerp(JH[1], FLOAT_H[1], f)], [[0, add(KST, { pitch: -Math.PI / 2 * f, air: f, LH: [0.02, 0.22, 0.45], RH: [0.02, -0.22, 0.45] })]]   /* stiff as a plank: straight legs, arms at the sides */, [[[0, 'shock']], [], []], { bareL: true, mat: ['wood', null, 60, V3(0, 0, -9)] }); }
   const LJ = L(k, LJET, [[0, LSIT_J]], [[[0, 'normal, level, dash'], [0.9, 'normal, raised, o', 0.1]], [0.4], [[0, 0.6, -0.3]]], { ht: holdBook({ x: 0.3, z: 0.3 }) }); placeBook(LJ, { x: 0.3, z: 0.3 });
-  look(V3(2.6, -3.6, 1.5), V3(-0.6, 2.6, 0.6), 24);
+  { const u = EASE.io(clamp(k / 1.2, 0, 1)); look(V3(lerp(-3.9, -4.1, u), lerp(0.4, 0.5, u), lerp(1.3, 1.2, u)), V3(lerp(-0.7, -1.1, u), 2.85, 0.75), 21); }   /* from the water: he falls toward us, whole body in frame */
   if (k < 0.85) over(() => FXC.touchCount(k, { t0: 0, at: JPL_TOUCH, r: 90, ticks: [0.15, 0.35, 0.55], tint: '#e8c090' }));
-  if (k > 1.2) over(() => { const [x, y] = P2(FLOAT_H[0]), u = (k - 1.2) / 0.3; g.save(); g.fillStyle = `rgba(240,250,255,${0.9 * (1 - u)})`; for (let i = 0; i < 16; i++) { const a = -Math.PI * (i / 15), r = 40 + 160 * u; g.beginPath(); g.arc(x + Math.cos(a) * r, y + Math.sin(a) * r * 0.9 - 60 * u, 9 * (1 - u) + 3, 0, 7); g.fill(); } g.restore(); });
+  if (k > 1.25) over(() => { const [x, y] = P2(FLOAT_H[0]), u = (k - 1.25) / 0.3;   /* the splash starts when he hits the water */ g.save(); g.fillStyle = `rgba(240,250,255,${0.9 * (1 - u)})`; for (let i = 0; i < 16; i++) { const a = -Math.PI * (i / 15), r = 40 + 160 * u; g.beginPath(); g.arc(x + Math.cos(a) * r, y + Math.sin(a) * r * 0.9 - 60 * u, 9 * (1 - u) + 3, 0, 7); g.fill(); } g.restore(); });
   over(() => LAKE.glitter(30.27 + k));
 });
 // ---- s020 (31.67-35.02) insert: wood grain and a knot spread over his cheek | top-down from high: a tiny stiff wooden boy drifting in the glitter | close: a duck lands on his chest, turns twice, settles; his eyes slide to it
@@ -708,7 +725,7 @@ shot(38.62, 41.82, 'garage', (k, d) => {
   const wh = J.hip.clone().add(V3(0, 0, 0.3));
   L(k, [V3(-0.42, 4.48, 0.4), 0.75], [[0, P0({ hz: 0.12, hx: -0.06, lean: 0.25, LF: [0.38, 0.13], RF: [0.36, -0.13], LFz: -0.38, RFz: -0.38, hp: 0.12, LHc: CURL.open, RHc: CURL.open })]], [[[0, 'happy, level, smile']], [1.6], []],
     { ht: { L: () => [wh.clone().add(V3(-0.36, -0.12, 0.2 + 0.02 * Math.sin(k * 3))), 1], R: () => [wh.clone().add(V3(-0.38, 0.1, 0.16 + 0.02 * Math.sin(k * 3 + 1))), 1] } });   // palms held up to the warmth, not touching
-  PROP.socks.visible = true; PROP.socks.position.copy(J.shL.clone().add(V3(0, 0, 0.06))); PROP.socks.rotation.z = KSEAT[1];
+  PROP.socks.visible = true; PROP.socks.position.copy(J.shL.clone().add(V3(0, 0, 0.035))); PROP.socks.rotation.z = KSEAT[1];
   steam(k, J.shL.clone().add(V3(0, 0, 0.0)), [0.15, 0.15], 8, { size: 0.12, rise: 0.4, op: 0.35, rate: 0.7 });
   PROP.ball.visible = false; camL(k, d, [V3(-0.3, 5.75, 1.55), V3(-0.05, 4.6, 0.95)], [V3(-0.27, 5.68, 1.52), V3(-0.05, 4.6, 0.96)], 26);   // 3/4 front across the bench
   pre(() => { const [x, y] = P2(J.hc.clone().add(V3(0, 0, 0.3))); const c2 = document.createElement('canvas'); c2.width = 520; c2.height = 380; c2.getContext('2d').drawImage(cv, x - 260, y - 300, 520, 380, 0, 0, 520, 380);
@@ -716,18 +733,20 @@ shot(38.62, 41.82, 'garage', (k, d) => {
   over(() => GARAGE.moths(38.62 + k));
 });
 // ---- s025 (41.82-43.92) montage of returns: joined right hands, the yellow ring fills, skin floods back from her hand; rubber, glass, ice, wood in turn
-const HOLD_AT = V3(0.56, 5.08, 0.98);
+const HOLD_AT = V3(0.49, 4.97, 0.99);   // within his reach (the ring and the flood sit on the real clasp)
 const KHOLD = sitFace({ LH: [0.32, 0.22, hz2(0.97)], RH: [0.4, -0.3, hz2(1.0)], cR: 0.55, prR: 0.3, hp: 0.15, hyw: -0.4, twist: -0.1 });
 { cache.clear(); HOME.K = KSEAT; KEYS.K = [[0, KHOLD]]; KHOLD.RH = toKey(KSEAT, KHOLD, HOLD_AT.clone().add(V3(-0.07, -0.02, 0))); }
+const CLASPL = new THREE.PointLight(0xfff0d0, 3.0, 0.9, 2); CLASPL.visible = false; scene.add(CLASPL);   // key light on the joined hands
 const RET = [['rubber', 0], ['glass', 0.5], ['ice', 1.0], ['wood', 1.5]];
 shot(41.82, 43.92, 'garage', (k, d) => {
   const i = Math.min(3, Math.floor(k / 0.525)), kk = k - i * 0.525, [m] = RET[i];
   const J = K(k, KSEAT, [[0, KHOLD]], [[[0, 'calm']], [], [[0, 0.6, -0.4]]], { bareL: true, bareR: true, mat: ['skin', m, 2.1 * EASE.out(clamp((kk - 0.28) / 0.24, 0, 1)), HOLD_AT] });
-  L(k, [V3(1.2, 5.05, 0), Math.PI - 0.1], [[0, P0({ lean: 0.12, hp: 0.25, RHc: CURL.hold })]], [[[0, 'normal, level, dash']], [], [[0, 0, -0.5]]], { bareR: true, ht: { R: () => [HOLD_AT.clone().add(V3(0.08, 0.02, 0.01)), 1] } });
+  L(k, [V3(0.8, 5.07, 0), Math.PI - 0.25], [[0, P0({ lean: 0.18, hp: 0.25, RHc: CURL.hold })]], [[[0, 'normal, level, dash']], [], [[0, 0, -0.5]]], { bareR: true, ht: { R: () => [KC.o.glR.position.clone().add(V3(0.01, 0.0, 0.04)), 1] } });   /* her hand lies over his (not inside it) */
   const marks = [MARK.freckle.position, KC.o.nl0L.position, MARK.knuckle.position, J.elL];
   const c = HOLD_AT.clone().lerp(i === 3 ? J.hc : marks[i], 0.25 * clamp(kk / 0.5, 0, 1));
-  look(HOLD_AT.clone().lerp(c, 0.5).add(V3(0.25 - 0.04 * i, -0.75 + 0.08 * i, 0.4)), HOLD_AT.clone().lerp(c, 0.5), 32 + 3 * i);
-  over(() => FXC.touchCount(kk, { t0: 0, at: HOLD_AT, r: 120, color: 'yellow', ticks: [0.07, 0.17, 0.27], pace: 'snap', tint: '#fff2b8' }));
+  const HP = KC.o.glR.position.clone(); look(HP.clone().add(V3(0.5, -0.72, 0.18)), HP.clone().add(V3(0.04, 0.02, 0.02)), 34);   /* side-on, perpendicular to the line between them: two arms meeting in a clasp */   /* tight on the real clasp */
+  CLASPL.position.copy(HOLD_AT.clone().add(V3(0.15, -0.25, 0.25))); CLASPL.visible = true; POST.push(() => { CLASPL.visible = false; });
+  over(() => FXC.touchCount(kk, { t0: 0, at: HP, r: 120, color: 'yellow', ticks: [0.07, 0.17, 0.27], pace: 'snap', tint: '#fff2b8' }));
   // ghost of the previous material on the frame edge (time-lapse look)
   pre(() => { g.save(); g.globalAlpha = 0.18 * (1 - kk / 0.525); g.fillStyle = ['#e0503e', '#a8e2ee', '#d2eefc', '#c48a52'][i]; g.fillRect(0, 0, W, H); g.restore(); });
 });

@@ -1,16 +1,16 @@
 // Kirito's material transformation (absorb_touch), shared by every chunk: //#include lib/kmat.js after the scene's setup.
 // kmatChar(ch) once after makeChar('K'); per frame: setMat(name, prev); SPREAD.uOrigin = contact point; SPREAD.uRadius = front (m, 0 = none, 2.1 = whole body);
-// SPREAD.uSeam = 1 while spreading; faceMaterial(ch, u, name) turns the eyes. prev = the material he already is (or null = his own colours).
+// SPREAD.uSeam = 1 while spreading; faceMaterial(ch, u, name) keeps the face readable on the material (ink stays black; whites go dark on light materials). prev = the material he already is (or null = his own colours).
 // Back to skin (Lilia's touch): setMat('skin', 'brass') and grow uRadius from her touch: inside the front he is himself again, outside still brass.
 // One SPREAD per scene: one transforming character at a time. Materials: steel brass glass diamond tungsten meteor rubber ice wood concrete.
 // Clothes keep their own colour under a flood (user 2026-12-11: "the hoodie stays purple, the body takes the colour of what he turns into"): uCloth 0. Only skin (head, neck, bare hands, bare forearms) turns.
 // ---------------------------------------------------------------- KMAT: material palettes (cel base / mid / shade, spec, spec size, pattern)
 const KMAT = {
   skin:     null,
-  steel:    { b: '#aeb8c6', m: '#7a8494', s: '#4c5462', sp: '#ffffff', k: 0.10, pat: 1, e: 0.6 },
+  steel:    { b: '#aeb8c6', m: '#7a8494', s: '#4c5462', sp: '#ffffff', k: 0.06, pat: 1, e: 0.45 },
   brass:    { b: '#e0a63c', m: '#a56e1e', s: '#55320c', sp: '#fff3c4', k: 0.12, pat: 0, e: 0.55 },
   glass:    { b: '#a8e2ee', m: '#6cb2c6', s: '#2c6278', sp: '#ffffff', k: 0.16, pat: 2, e: 0.3 },
-  diamond:  { b: '#e4f4ff', m: '#9cbcdc', s: '#50709c', sp: '#ffffff', k: 0.22, pat: 3, e: 0.25 },
+  diamond:  { b: '#e4f4ff', m: '#9cbcdc', s: '#50709c', sp: '#ffffff', k: 0.12, pat: 3, e: 0.25 },
   tungsten: { b: '#8a8c94', m: '#72747c', s: '#5e6068', sp: '#d8dbe4', k: 0.03, pat: 4, e: 0.08 },
   meteor:   { b: '#33363c', m: '#1e2024', s: '#0b0c0e', sp: '#dfe6f0', k: 0.07, pat: 5, e: 0.25 },   // black iron, the silver comes from the crosshatch (bible)
   rubber:   { b: '#e0503e', m: '#ac2e24', s: '#5e1410', sp: '#ffd0c4', k: 0.28, pat: 6, e: 0.0 },
@@ -38,14 +38,15 @@ vec2 kpat(int P, vec3 w, vec3 n){
   if (P == 0) return vec2(0.94 + 0.1 * sin(w.z * 210.0 + vn(w * 9.0) * 5.0), 0.0);                               // brass: soft brushed bands
   if (P == 1) return vec2(0.9 + 0.16 * h31(vec3(floor(w.z * 520.0 + vn(w * 3.0) * 4.0), 1.0, 2.0)), 0.0);      // steel: brushed lines
   if (P == 2) { float s = step(0.955, fract((w.x * 0.7 + w.z + w.y * 0.3) * 7.0)); return vec2(1.0, s * 0.8); } // glass: refraction streaks
-  if (P == 3) { vec3 v = vor(w * 26.0); float e = smoothstep(0.0, 0.06, v.y - v.x);                             // diamond: facets + sparkle
-    return vec2(0.74 + 0.5 * v.z, step(0.93, v.z) + (1.0 - e) * 0.35); }
+  if (P == 3) { vec3 v = vor(w * 16.0); float e = smoothstep(0.0, 0.06, v.y - v.x);                             // diamond: calm large facets + rare sparkle (dense contrasty facets read as a disco ball)
+    return vec2(0.9 + 0.2 * v.z, step(0.97, v.z) + (1.0 - e) * 0.18); }
   if (P == 4) return vec2(0.86 + 0.18 * vn(w * 70.0), 0.0);                                                      // tungsten: dull, grainy
   if (P == 5) { float a = step(0.88, sin(dot(w, vec3(0.8, 0.5, 0.33)) * 160.0)), b = step(0.88, sin(dot(w, vec3(-0.4, 0.8, 0.45)) * 160.0)),
     c = step(0.9, sin(dot(w, vec3(0.2, -0.6, 0.78)) * 150.0)); return vec2(0.86 + 0.3 * max(a, max(b, c)), 0.0); } // meteorite iron: crosshatch
   if (P == 6) return vec2(1.0, 0.0);                                                                              // rubber
   if (P == 7) { vec3 v = vor(w * 9.0); float k = 1.0 - smoothstep(0.0, 0.025, v.y - v.x); return vec2(1.0 - 0.32 * k, k * 0.0 + step(0.97, v.z) * 0.4); } // ice: cracks
   if (P == 8) { float r = sin(length(w.xy * vec2(3.0, 1.0)) * 90.0 + w.z * 14.0 + vn(w * 6.0) * 8.0); return vec2(0.84 + 0.16 * smoothstep(-0.2, 0.6, r), 0.0); } // wood
+  if (P == 10) { float r = smoothstep(0.55, 0.8, sin(dot(w.xy, vec2(0.7, 0.7)) * 110.0)); return vec2(0.78 + 0.1 * vn(w * 60.0) + 0.24 * r, 0.0); } // cast iron: radiator fins + sand-cast grain
   if (P == 9) return vec2(1.0 - 0.38 * step(0.9, vn(w * 110.0)) - 0.08 * vn(w * 13.0), 0.0);                    // concrete: pores
   return vec2(1.0, 0.0); }
 `;
@@ -116,7 +117,10 @@ function setMat(name, prev) {
 function faceMaterial(ch, u, name) {
   const A = name && KMAT[name]; ch.faceMats.forEach((m, i) => m.color.copy(ch.faceBase[i]));
   if (!A || u <= 0) return;
-  ch.faceMats[0].color.copy(ch.faceBase[0]).lerp(hex(A.b), u); ch.faceMats[1].color.copy(ch.faceBase[1]).lerp(hex(A.s), u * 0.8);
+  // the features keep full contrast on every material (critics: tinted eyes made the head an empty helmet / a disco ball):
+  // pupils, brows and ink stay black; eye whites stay white on dark and mid materials and turn dark ink on light ones (diamond, glass, ice, steel), where white would vanish
+  const B = hex(A.b), lum = 0.3 * B.r + 0.59 * B.g + 0.11 * B.b;
+  if (lum > 0.55) ch.faceMats[0].color.copy(ch.faceBase[0]).lerp(hex('#1c2238'), u);
 }
 
 function handTip(ch) { const f = ch.o.f0bR; return f.position.clone().add(V3(0, 0, 1).applyQuaternion(f.quaternion).multiplyScalar(0.04)); }   // tip of the right index finger
