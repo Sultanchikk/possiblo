@@ -17,7 +17,7 @@ function capture(name, fn) { const before = new Set(scene.children); fn(); const
 //#include sets/school.js
 //#include sets/home.js
 //#include lib/kmat.js
-KMAT.iron = { b: '#6a6670', m: '#45424a', s: '#1c1a20', sp: '#e8c8a0', k: 0.07, pat: 1, e: 0.45 };   // wrought iron (the anvil)
+KMAT.iron = { b: '#6a6670', m: '#45424a', s: '#1c1a20', sp: '#e8c8a0', k: 0.07, pat: 1, e: 0.22 };   // wrought iron (the anvil)
 
 // ---------------------------------------------------------------- small helpers
 const R = rng(303);
@@ -60,7 +60,7 @@ function K(k, home, keys, face, o = {}) {
   SLEEVES_UP = !!o.sleevesUp; const J = kMarks();
   // material: o.mat = [name, prev, radius, origin(V3 or 'tipL'), seam]
   marksFlood(KC, !!o.mat);
-  SPREAD.uArmR.value = 0; if (o.mat && o.clipShoulder) { SPREAD.uArmA.value.copy(J.shL); SPREAD.uArmB.value.copy(J.elL); SPREAD.uArmC.value.copy(kTip('L')); SPREAD.uArmR.value = 0.1; }   // the iron stays on the arm (capsule mask), never the hip beside a hanging hand
+  SPREAD.uArmR.value = 0; if (o.mat && o.clipShoulder) { SPREAD.uArmA.value.copy(J.shL); SPREAD.uArmB.value.copy(J.elL); SPREAD.uArmC.value.copy(kTip('L')); SPREAD.uArmR.value = 0.11; }   // the iron stays on the arm (capsule mask), never the hip beside a hanging hand
   if (o.mat) { let [name, prev, rad, org, seam] = o.mat; setMat(name, prev); SPREAD.uOrigin.value.copy(org === 'tipL' ? kTip('L') : org === 'tipR' ? kTip('R') : org); if (o.clipShoulder) rad = Math.min(rad, SPREAD.uOrigin.value.distanceTo(J.shL) * 0.92); SPREAD.uRadius.value = rad; SPREAD.uSeam.value = seam ?? (rad > 0 && rad < 2 ? 1 : 0);
     const hd = J.hc.distanceTo(SPREAD.uOrigin.value); faceMaterial(KC, clamp((rad - hd + 0.1) / 0.25, 0, 1), name === 'skin' ? prev : name);
     if (name === 'skin') faceMaterial(KC, 1 - clamp((rad - hd + 0.1) / 0.25, 0, 1), prev); }
@@ -162,11 +162,14 @@ const over = f => POST.push(L2 => { if (L2 === 1) f(); });  // drawn after the g
 // ---------------------------------------------------------------- Bram (74) with lip-sync (tools/lips.py on lines/bram_0N.mp3)
 const LIPS = {"bram_01":["mm","mm","mm","oo","oo","o","o","ah","ah","ah","mm","mm","mm","ah","ah","ah","ah","eh","eh","ah","ah","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","ah","ah","ah","ah","eh","eh","ah","eh","eh","mm","mm","mm","ah","ah","o","o","o","o","oo","oo","mm","mm","mm","mm","mm","mm","mm","mm","mm"],"bram_02":["mm","mm","mm","mm","mm","mm","o","o","o","eh","eh","eh","mm","mm","mm","mm","mm","eh","eh","eh","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","ah","ah","ah","mm","mm","mm","ah","ah","ah","eh","eh","eh","eh","ah","oo","oo","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm"],"bram_03":["mm","mm","ah","ah","ah","ah","eh","eh","oo","oo","oo","oo","o","o","ah","ah","ah","oo","oo","oo","oo","o","o","oo","ah","ah","ah","ah","eh","eh","eh","o","o","o","o","mm","mm","mm","mm","mm","mm","mm","mm","mm","o","o","ah","ah","ah","ah","mm","mm","mm","mm","eh","eh","eh","eh","ah","ah","eh","eh","eh","mm","mm","mm","mm","mm","mm","mm","mm"],"bram_04":["mm","mm","mm","o","o","o","o","oo","oo","oo","oo","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","ah","ah","ah","ah","mm","mm","mm","mm","ah","ah","ah","ah","eh","mm","mm","mm","eh","eh","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm","mm"]};
 LIPS.bram_03g = LIPS.bram_03.map(m => m === 'ah' || m === 'o' ? 'eh' : m);   // "Angry metal cracks." is a low grumble: cap the mouth at 'eh'
+LIPS.bram_04g = LIPS.bram_04.map(m => m === 'ah' || m === 'o' ? 'eh' : m);   // "Don't touch it." without looking up
 const BRAM = CK.person('bram', { home: [V3(-0.3, 4.3, 0), 0], keys: [[0, P0()]] });
 const HAM = CK.hammerProp(), TONGS = CK.tongsProp(); HAM.userData.gz = 0.035; TONGS.userData.gz = 0.035;
 const BRAM0 = P0({ lean: 0.14, hp: -0.1, hz: 0.76, LF: [0.08, 0.13], RF: [-0.14, -0.14] });
 const TONGSHOLD = PK(BRAM0, { LH: [0.24, 0.2, 0.9], LHc: CURL.grip, LHa: -0.12, poleL: [-0.5, 1, -0.3] });
-function B(k, home, keys, face, o = {}) { BRAM.home = home; BRAM.keys = keys; BRAM.face = face || [[[0, 'normal, level, dash']], [], []]; BRAM._c.clear();
+// Bram never looks up and never smiles: the 'normal, level, …' words (round eyes) become heavy-lidded and grim
+const bramGrim = w => { if (typeof w !== 'string' || !/^normal, level/.test(w)) return w; const m = w.split(',')[2].trim(); return { lid: 0.46, tilt: 0.2, lidB: 0.08, open: 0.92, pup: 0.72, lx: 0, ly: -0.25, by: 0.084, bin: -0.022, bout: 0.004, arch: -0.002, mouth: m === 'dash' ? 'line' : m }; };
+function B(k, home, keys, face, o = {}) { BRAM.home = home; BRAM.keys = keys; face = face || [[[0, 'normal, level, dash']], [], []]; BRAM.face = [face[0].map(e => [e[0], bramGrim(e[1]), ...e.slice(2)]), ...face.slice(1)]; BRAM._c.clear();
   BRAM.held = {}; if (o.hammer !== false) BRAM.held.R = HAM; if (o.tongs) BRAM.held.L = TONGS; BRAM.grip = { R: o.hammer !== false, L: !!o.tongs }; BRAM.ht = o.ht || {}; BRAM.gripDir = o.gripDir || {};
   BRAM.lips = o.lips ? [{ t0: o.lips[1], fps: 30, mouth: LIPS[o.lips[0]] }] : null;
   showP(BRAM, true); HAM.visible = o.hammer !== false; TONGS.visible = !!o.tongs; if (TONGS.userData.heat) TONGS.userData.heat(o.heat ?? 1); return CK.pose(BRAM, k); }
@@ -227,9 +230,22 @@ function buildC04Props() {
     const cab = M(new RoundedBoxGeometry(1.7, 1.5, 0.75, 3, 0.12), pt, 0.008); cab.position.set(0, 0.4, 1.45); PROP.truck.add(cab);
     const ws = plane(1.5, 0.55, toon('#9ac8e0', '#3a5a6a', { rim: '#ffffff', rimAmt: 1 }), V3(0, 1.16, 1.5), V3(0, 1, 0.3)); PROP.truck.add(ws);
     for (const [y, x] of [[1.5, 0.9], [1.5, -0.9], [-1.4, 0.9], [-1.4, -0.9]]) { const w2 = M(new THREE.CylinderGeometry(0.36, 0.36, 0.25, 24), dk, 0.006); w2.position.set(x, y, 0.36); w2.rotation.z = Math.PI / 2; PROP.truck.add(w2); }
-    PROP.dent = M(geo(...ellipGeo(0.02, 0.24, 0.2, 18, 10)), mat('#3a6278', '#10202a'), 0.004); PROP.dent.position.set(-0.905, 0.35, 1.05); PROP.truck.add(PROP.dent);
+    PROP.dent = M(geo(...ellipGeo(0.02, 0.24, 0.2, 18, 10)), mat('#5486a0', '#1a3440', { rim: '#fff0d0', rimAmt: 0.6 }), 0.004); PROP.dent.position.set(-0.905, 0.35, 1.05); PROP.truck.add(PROP.dent);
     PROP.mirror = M(new RoundedBoxGeometry(0.06, 0.16, 0.2, 2, 0.02), cr, 0.004); PROP.mirror.position.set(-0.98, 1.0, 1.6); PROP.truck.add(PROP.mirror);
-    PROP.fistDent = M(geo(...ellipGeo(0.02, 0.06, 0.05, 12, 8)), mat('#4a7a90', '#183040'), 0.003); PROP.fistDent.position.set(0.905, 0.35, 1.05); PROP.truck.add(PROP.fistDent); }
+    PROP.fistDent = new THREE.Group(); PROP.fistDent.position.set(0.905, 0.35, 1.05); PROP.truck.add(PROP.fistDent);   // four knuckle bumps pushed out from inside
+    for (let i = 0; i < 4; i++) { const kb = M(geo(...ellipGeo(0.03, 0.034, 0.03, 12, 8)), mat('#6a9ab0', '#1a3a48', { rim: '#fff0d0', rimAmt: 0.8 }), 0.003); kb.position.set(0.0, (i - 1.5) * 0.07, (i === 0 || i === 3 ? -0.012 : 0)); PROP.fistDent.add(kb); }
+    { const th = M(geo(...ellipGeo(0.025, 0.05, 0.028, 12, 8)), mat('#6a9ab0', '#1a3a48'), 0.003); th.position.set(0, -0.06, -0.09); PROP.fistDent.add(th); }
+    // a real old pickup: side windows, round fenders, headlights, grille, bumpers, bed rails, door seams, handles
+    const gl = toon('#bfe0f0', '#4a6a7a', { rim: '#ffffff', rimAmt: 1, mid: '#8ab0c4' }), ink = mat('#1a2a32', '#06090c');
+    for (const sx of [-1, 1]) { PROP.truck.add(plane(1.05, 0.42, gl, V3(sx * 0.862, 0.45, 1.56), V3(sx, 0, 0)));
+      for (const y of [1.5, -1.4]) { const f = M(new THREE.CylinderGeometry(0.47, 0.47, 0.34, 24, 1, true, -Math.PI / 2, Math.PI), pt, 0.006); f.material.side = THREE.DoubleSide; f.position.set(sx * 0.83, y, 0.36); f.rotation.set(0, 0, Math.PI / 2); PROP.truck.add(f); }
+      for (const y of [1.15, -0.25]) { const sm = M(new THREE.BoxGeometry(0.012, 0.025, 0.6), ink, 0); sm.position.set(sx * 0.905, y, 1.1); PROP.truck.add(sm); }
+      const hd = M(new THREE.BoxGeometry(0.03, 0.14, 0.035), cr, 0.002); hd.position.set(sx * 0.915, 0.0, 1.25); PROP.truck.add(hd);
+      const hl = M(new THREE.CylinderGeometry(0.12, 0.12, 0.05, 20), toon('#fff4c8', '#c0a060', { rim: '#ffffff', rimAmt: 1 }), 0.003); hl.position.set(sx * 0.6, 2.31, 0.88); PROP.truck.add(hl);
+      const rl = M(new THREE.BoxGeometry(0.06, 2.0, 0.06), pt, 0.003); rl.position.set(sx * 0.87, -1.3, 1.13); PROP.truck.add(rl); }
+    const gr = M(new THREE.BoxGeometry(1.0, 0.04, 0.34), cr, 0.003); gr.position.set(0, 2.31, 0.72); PROP.truck.add(gr);
+    for (const y of [2.36, -2.36]) { const bp = M(new RoundedBoxGeometry(1.9, 0.14, 0.16, 2, 0.04), cr, 0.004); bp.position.set(0, y, 0.48); PROP.truck.add(bp); }
+    const tg = M(new THREE.BoxGeometry(1.7, 0.05, 0.4), pt, 0.003); tg.position.set(0, -2.28, 1.1); PROP.truck.add(tg); }
   // the bin he kicks (school)
   PROP.bin = new THREE.Group(); SETG.school.add(PROP.bin);
   { const bg = new THREE.CylinderGeometry(0.2, 0.17, 0.55, 22, 1, true); bg.rotateX(Math.PI / 2); const bm = steelM('#b8c0c8', '#3a4048'); bm.side = THREE.DoubleSide; const b = M(bg, bm, 0.004); b.position.z = 0.275; PROP.bin.add(b); PROP.binBody = b; }
@@ -309,7 +325,7 @@ let BLUE = false;
 function renderFrame(t) {
   cache.clear(); const S = SH.find(s => t >= s.a && t < s.b) || SH[SH.length - 1], k = t - S.a; const n = showSet(S.set);
   hideK(); showP(LIL, false); showP(BRAM, false); HAM.visible = TONGS.visible = false; for (const c of PROP.kids) showP(c, false); for (const c of PROP.mourners) showP(c, false); for (const c of PROP.town) showP(c, false); VIS(PROP.extra, false); noSteam(); squash(V3(), 1, 1, 1);
-  story = u => u; POST = []; GLASS2D = 0; BLUE = false; FORGE.fireK = 1; PROP.truck.visible = PROP.gate.visible = false; PROP.dinner.visible = false; if (n === 'forge') FORGE_LIVE.bar.visible = FORGE_VAR.bar > 0;
+  COALL.visible = false; story = u => u; POST = []; GLASS2D = 0; BLUE = false; FORGE.fireK = 1; PROP.truck.visible = PROP.gate.visible = false; PROP.dinner.visible = false; if (n === 'forge') FORGE_LIVE.bar.visible = FORGE_VAR.bar > 0;
   if (n === 'school') schoolLive(t); if (n === 'home') homeLive(t);
   S.fn(k, S.b - S.a);
   if (n === 'forge') forgeLive(t);
@@ -400,7 +416,7 @@ shot(14.3, 15.79, 'forge:ext_dusk', (k, d) => {
   const hk = []; taps.forEach(tp => { hk.push([tp - 0.12, P0({ lean: 0.2, RH: [0.2, -0.3, 1.3], RHc: CURL.grip, RHa: 1.6 }), 'io']); hk.push([tp, P0({ lean: 0.28, RH: [0.42, -0.12, 0.95], RHc: CURL.grip, RHa: -0.1 }), 'in']); });
   hk.unshift([0, P0({ lean: 0.15, RH: [0.3, -0.2, 1.0], RHc: CURL.grip })]); hk.push([1.49, P0({ lean: 0.1, RH: [0.25, -0.22, 0.85], RHc: CURL.grip })]);
   B(k, [V3(8.75, -0.1, 0), -Math.PI / 2 - 0.5], hk, [[[0, 'normal, level, grim']], [1.2], [[0, 0, -0.4]]]);
-  look(V3(7.0, -2.9, 1.35), V3(8.3, -0.6, 0.85), 26);
+  look(V3(9.6, -2.75, 1.45), V3(8.4, -0.45, 0.9), 26);
   over(() => { taps.forEach(tp => popText(k, { t0: tp, dur: 0.22, text: 'TINK', at: P2(V3(8.2, -0.5, 1.2)), px: 46, col: '#ffe0b0' })); popText(k, { t0: 1.36, dur: 0.3, text: 'CLICK', at: P2(V3(8.2, -0.1, 0.8)), px: 50, col: '#ffffff' }); });
 });
 // ---- s008 (15.79-20.17) townsfolk whisper behind their hands, pointing | the told story (warm, grainy): a younger Bram punches the dent out of a pickup's door; the mirror falls off | the fist-shaped dent on the other side
@@ -408,7 +424,7 @@ shot(15.79, 17.0, 'forge:ext_dusk', (k, d) => {
   const wh = (i, x, y, yaw, kw) => townWalk(i, k, x, y, yaw, { keys: [[0, PK(P0(), kw)]], face: [[[0, 'normal, raised, o']], [0.5 + i * 0.2], [[0, i % 2 ? 0.6 : -0.6, 0]]] });
   wh(0, 7.4, -2.6, 0.3, { RH: [0.22, -0.02, 1.38], RHc: CURL.open, RHr: 1.4, hyw: 0.4, lean: 0.1 }); wh(1, 7.9, -2.25, Math.PI + 0.6, { hyw: -0.3, lean: 0.12 });
   wh(2, 8.0, -2.9, Math.PI - 0.4, { LH: [0.55, 0.12, 1.35], LHc: CURL.point, hyw: 0.6, hp: -0.05 });
-  look(V3(8.4, -5.0, 1.55), V3(7.6, -2.4, 1.35), 30);
+  look(V3(6.0, -1.3, 1.5), V3(7.75, -2.6, 1.3), 28);
 });
 shot(17.0, 19.0, 'forge:ext_dusk', (k, d) => {
   PROP.truck.visible = true; const hitT = 0.95; PROP.dent.scale.set(1, 1, k < hitT ? 1 : 0.02); PROP.fistDent.visible = false;
@@ -418,13 +434,13 @@ shot(17.0, 19.0, 'forge:ext_dusk', (k, d) => {
   const keys = wk.concat([[0.82, PK(end, { RH: [-0.12, -0.25, 1.15], RHc: CURL.fist, twist: -0.45, lean: 0.1 }), 'io'], [hitT, PK(end, { RH: [0.62, -0.05, 1.15], RHc: CURL.fist, twist: 0.25, lean: 0.25, LF: [end.LF[0] + 0.2, 0.15] }), 'snap'], [1.95, PK(end, { RH: [0.6, -0.06, 1.15], RHc: CURL.fist, twist: 0.25, lean: 0.25, LF: [end.LF[0] + 0.2, 0.15] })]]);
   B(k, [V3(5.3, 4.55, 0), 0], keys, [[[0, 'normal, level, grim'], [0.85, 'rage, frown, zigzag', 0.05], [1.3, 'normal, level, grim', 0.2]], [], [[0, 0, 0]]], { hammer: false });
   const im = FXC.impactFrame; look(V3(5.75, 2.7, 1.45), door.clone().add(V3(-0.25, 0, 0.05)), 28);
-  pre(() => sepia(0.42)); over(() => { im(k, { t0: hitT, at: door }); popText(k, { t0: hitT, dur: 0.5, text: 'BOOM', at: [W * 0.62, H * 0.28], px: 120, col: '#ffe8b0' }); });
+  over(() => { sepia(0.62); im(k, { t0: hitT, at: door }); popText(k, { t0: hitT, dur: 0.5, text: 'BOOM', at: [W * 0.62, H * 0.28], px: 120, col: '#ffe8b0' }); });
 });
 shot(19.0, 20.17, 'forge:ext_dusk', (k, d) => {
   PROP.truck.visible = true; PROP.dent.scale.set(1, 1, 0.02); PROP.fistDent.visible = true; PROP.mirror.visible = false;
   const fd = PROP.truck.position.clone().add(V3(0.92, 0.35, 1.05)); const u = EASE.snap(clamp(k / 0.18, 0, 1));
   look(fd.clone().add(V3(lerp(2.4, 0.75, u), lerp(-1.6, -0.4, u), 0.1)), fd, 30);
-  pre(() => sepia(0.42));
+  over(() => sepia(0.62));
 });
 // ---- s009 (20.17-23.19) over Bram's shoulder, the anvil between them: "Gloves off. Touch the anvil." (he points with the hammer without looking); Kirito pulls both gloves off and pockets them
 const KA0 = add(KST, { LH: [0.12, 0.24, 0.8], RH: [0.12, -0.24, 0.8], hp: 0.05 });
@@ -433,13 +449,13 @@ const GL_R = add(KA0, { LH: [0.3, 0.08, 1.12], RH: [0.3, -0.02, 1.12], cL: 0.8, 
 const POCK = add(KA0, { LH: [0.17, 0.09, 0.86], RH: [0.17, -0.09, 0.86], cL: 0.6, cR: 0.6, hp: 0.15 });
 shot(20.17, 23.19, 'forge:fire', (k, d) => {
   const kk = [[0, KA0], [0.6, GL_L, 'io'], [0.9, GL_L2, 'out'], [1.2, GL_R, 'io'], [1.5, GL_R2, 'out'], [1.85, POCK, 'io'], [3.02, add(POCK, { hp: 0.25 })]];
-  const J = K(k, KANV, kk, [[[0, 'calm'], [0.4, 'focus', 0.2], [2.0, 'calm', 0.3]], [2.3], [[0, -0.3, 0.1], [0.5, 0.2, -0.6], [2.0, -0.4, -0.2]]], { bareL: k > 0.88, bareR: k > 1.48 });
+  const J = K(k, KANV, kk, [[[0, 'focus'], [0.4, 'focus', 0.2], [2.0, 'sadK', 0.3]], [2.3], [[0, -0.3, 0.1], [0.5, 0.2, -0.6], [2.0, -0.4, -0.2]]], { bareL: k > 0.88, bareR: k > 1.48 });
   // the gloves: pulled off, carried, pushed into the pocket
   PROP.gloves.forEach((G0, i) => { const t1 = i ? 1.48 : 0.88; if (k < t1 || k > 2.0) return; G0.visible = true; const h = i ? J.wrR : J.wrL; const p = k < 1.85 ? (i ? J.wrL : J.wrR).clone().add(V3(0, 0, 0.02)) : J.hip.clone().add(ap(J.Mc, 0.13, 0, 0.12)).lerp(J.hip.clone().add(ap(J.Mc, 0.13, 0, 0.1)), (k - 1.85) / 0.15);
     G0.position.copy(p); G0.quaternion.setFromRotationMatrix(mul(Rz(KANV[1]), Ry(1.3))); void h; });
   const bk = [[0, PK(TONGSHOLD, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip })], [0.25, PK(TONGSHOLD, { RH: [0.5, -0.15, 1.12], RHc: CURL.grip, RHa: 0.25, hyw: 0.0 }), 'out'], [1.2, PK(TONGSHOLD, { RH: [0.5, -0.15, 1.12], RHc: CURL.grip, RHa: 0.2 })], [1.6, PK(TONGSHOLD, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip })]];
   const Jb = B(k, BANV, bk, [[[0, 'normal, level, dash']], [2.4], [[0, 0, -0.7]]], { tongs: true, lips: ['bram_01', 0.0] }); FORGE_LIVE.bar.visible = false;
-  look(Jb.hc.clone().add(V3(-1.0, 0.8, 0.3)), J.hc.clone().add(V3(0, 0, -0.35)), 34);
+  look(Jb.hc.clone().add(V3(-1.05, 0.75, 0.45)), J.hc.clone().add(V3(0, 0, -0.55)), 30);   // the anvil between them in the lower third
 });
 // ---- s010 (23.19-24.59) touch_count (slow, three clumsy ticks) on the anvil face; iron floods up the left arm to the shoulder | Bram taps the iron forearm: a deep bell tone
 const ANV_TOUCH = V3(0.36, 4.12, 0.845);
@@ -450,16 +466,17 @@ shot(23.19, 24.59, 'forge:fire', (k, d) => {
   const xcu = k < 0.92, rad = k < 0.75 ? 0 : 0.62 * EASE.io(clamp((k - 0.75) / 0.3, 0, 1));
   K(k, KANV, KTA, [[[0, 'focus'], [0.78, 'shock', 0.06]], [], [[0, 0.3, -0.7], [0.95, 0.6, -0.6]]], { bareL: true, bareR: true, mat: IRON_ARM(rad), clipShoulder: true });
   const tapT = 1.12; const bk = [[0, PK(TONGSHOLD, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip })], [1.0, PK(TONGSHOLD, { RH: [0.38, -0.05, 1.15], RHc: CURL.grip, RHa: 1.0 }), 'io'], [tapT, PK(TONGSHOLD, { RH: [0.58, 0.02, 1.0], RHc: CURL.grip, RHa: 0.0 }), 'in'], [1.4, PK(TONGSHOLD, { RH: [0.5, 0.0, 1.08], RHc: CURL.grip, RHa: 0.3 }), 'out']];
-  B(k, BANV, bk, [[[0, 'normal, level, dash']], [], [[0, 0.5, -0.6]]], { tongs: true }); FORGE_LIVE.bar.visible = false;
+  const Jk10 = rig('K', story(k)), fm = Jk10.elL.clone().lerp(Jk10.wrL, 0.55), hitW = env(k, tapT - 0.1, tapT + 0.02) * (k < tapT + 0.2 ? 1 : 0);   // the hammer face lands on the iron forearm
+  B(k, BANV, bk, [[[0, 'normal, level, dash']], [], [[0, 0.5, -0.6]]], { tongs: true, ht: { R: () => [fm.clone().add(V3(0.0, 0.16, 0.12)), hitW] } }); FORGE_LIVE.bar.visible = false;
   if (xcu) { look(ANV_TOUCH.clone().add(V3(0.08, -0.55, 0.12)), ANV_TOUCH.clone().add(V3(0, 0.0, 0.02)), 40); over(() => FXC.touchCount(k, { t0: 0, at: ANV_TOUCH, r: 150, ticks: [0.22, 0.48, 0.74], tint: '#c8c4cc' })); }
-  else { look(V3(-0.2, 2.75, 1.5), V3(0.65, 4.05, 1.05), 28);
+  else { look(V3(-0.25, 2.7, 1.55), V3(0.65, 4.05, 1.22), 28);
     over(() => { const dd = k - tapT; if (dd < 0 || dd > 0.35) return; const J = rig('K', story(k)); const [x, y] = P2(J.elL.clone().lerp(J.wrL, 0.5)); g.save(); g.strokeStyle = `rgba(255,240,210,${1 - dd / 0.35})`; g.lineWidth = 5; for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(x, y, 30 + i * 40 + dd * 300, 0, 7); g.stroke(); } g.restore(); popText(k, { t0: tapT, dur: 0.3, text: 'DONGG', at: [x + 180, y - 120], px: 70, col: '#e0e4ec' }); }); }
 });
 // ---- s011 (24.59-27.06) level close on Bram: "Soft. Again." - already turning back to his bar, not even a glance
 shot(24.59, 27.06, 'forge:fire', (k, d) => {
-  const bk = [[0, PK(TONGSHOLD, { RH: [0.5, 0.0, 1.08], RHc: CURL.grip, RHa: 0.3, hyw: 0.2 })], [1.2, PK(TONGSHOLD, { RH: [0.35, -0.15, 1.0], RHc: CURL.grip, RHa: 0.1, hyw: -0.15, twist: -0.1 }), 'io'], [2.47, PK(TONGSHOLD, { RH: [0.32, -0.2, 0.95], RHc: CURL.grip, hyw: -0.2 })]];
+  const bk = [[0, PK(TONGSHOLD, { RH: [0.5, 0.0, 1.08], RHc: CURL.grip, RHa: 0.3, hyw: 0.2 })], [1.2, PK(TONGSHOLD, { RH: [0.35, -0.15, 1.0], RHc: CURL.grip, RHa: 0.1, hyw: -0.7, twist: -0.3 }), 'io'], [2.47, PK(TONGSHOLD, { RH: [0.32, -0.2, 0.95], RHc: CURL.grip, hyw: -0.75, twist: -0.3 })]];   // already turning back to the bar
   const J = B(k, BANV, bk, [[[0, 'normal, level, dash']], [1.6], [[0, 0.3, -0.6], [1.3, -0.1, -0.7]]], { tongs: true, lips: ['bram_02', 0.0] }); FORGE_LIVE.bar.visible = false;
-  const f = FWD(J); look(J.hc.clone().addScaledVector(f, 0.95).add(V3(0.2, -0.2, 0.0)), J.hc.clone().add(V3(0, 0, -0.05)), 32);
+  { const H0 = BRAM.home[0].clone().add(V3(0, 0, J.hc.z)); look(H0.clone().add(V3(0.75, 0.6, 0.0)), J.hc.clone().add(V3(0, 0, -0.05)), 32); }   // locked: he turns away from us
 });
 // ---- s012 (27.06-35.42) reaction close, SOFT -> WEAK | the iron fist rises, Bram's scarred finger presses it down | an hour of iron by the wall clock | home for dinner
 const IRONL = (J) => ['iron', null, 0.75, 'tipL'];
@@ -470,17 +487,17 @@ shot(27.06, 29.2, 'forge:fire', (k, d) => {
   over(() => { const [x, y] = P2(J.hc.clone().add(ap(J.Mh, 0, 0.35, 0.05))); const u = clamp((k - 0.9) / 0.35, 0, 1); chalkWord(k, u < 0.5 ? 'SOFT' : 'WEAK', [x + (u > 0 && u < 1 ? Math.sin(k * 80) * 8 : 0), y - 20 * u], { px: 110, a: clamp(k / 0.2, 0, 1) }); });
 });
 shot(29.2, 31.0, 'forge:fire', (k, d) => {
-  const up = add(KHANG, { LH: [0.42, 0.22, 1.05], cL: 1, poleL: [-0.3, 1, -0.6] });
-  const J = K(k, KANV, [[0, KHANG], [0.55, up, 'in'], [0.9, up], [1.6, add(up, { LH: [0.42, 0.22, 0.6] }), 'io']], [[[0, 'irrit']], [], []], { bareL: true, bareR: true, mat: IRONL(), clipShoulder: true });
+  const up = add(KHANG, { LH: [0.42, 0.2, 1.28], cL: 1, poleL: [-0.3, 1, -0.6] });   // the iron fist rises like a club, chest high
+  const J = K(k, KANV, [[0, KHANG], [0.55, up, 'in'], [0.9, up], [1.6, add(up, { LH: [0.42, 0.2, 0.7] }), 'io']], [[[0, 'irrit']], [], []], { bareL: true, bareR: true, mat: IRONL(), clipShoulder: true });
   const fist = J.wrL.clone().add(J.wrL.clone().sub(J.elL).normalize().multiplyScalar(0.07)); const pr = clamp((k - 0.9) / 0.7, 0, 1);
-  B(k, [fist.clone().add(V3(-0.62, 0.32, 0)).setZ(0), -0.45], [[0, P0({ lean: 0.2, hp: 0.25, RHc: CURL.open, RHr: 1.4 })]], [[[0, 'normal, level, dash']], [], [[0, 0.3, -0.6]]], { ht: { R: () => [fist.clone().add(V3(-0.02, 0, 0.11 - 0.0)), clamp((k - 0.75) / 0.2, 0, 1)] }, hammer: false });
+  B(k, [fist.clone().add(V3(-0.62, 0.32, 0)).setZ(0), -0.45], [[0, P0({ lean: 0.2, hp: 0.25, RHc: CURL.open, RHr: 1.4 })]], [[[0, 'normal, level, dash']], [], [[0, 0.3, -0.6]]], { ht: { R: () => [fist.clone().add(V3(-0.02, 0, 0.065)), clamp((k - 0.75) / 0.2, 0, 1)] }, hammer: false });
   look(fist.clone().add(V3(-0.5, -0.45, 0.25)), fist.clone().add(V3(0, 0, 0.05)), 34); void pr;
 });
 shot(31.0, 33.4, 'forge:fire', (k, d) => {
   const u = clamp(k / 2.2, 0, 1); FORGE.fireK = lerp(1, 0.18, u); PROP.minute.rotation.y = u * Math.PI * 2; PROP.hour.rotation.y = 0.4 + u * Math.PI / 6;
   K(k, [V3(1.45, 5.35, 0), -Math.PI / 2 - 0.25], [[0, add(KST, { LH: [0.04, 0.24, 0.72], RH: [0.04, -0.24, 0.72], hp: 0.05 })]], [[[0, 'gritZ']], [], [[0, 0, 0]]], { bareL: true, bareR: true, mat: ['iron', null, 60, V3(0, 0, -9)] });
   B(k, [V3(-0.9, 4.9, 0), -0.6], [[0, P0({ hz: 0.47, hx: -0.06, lean: 0.25 + 0.15 * u, hp: 0.2 + 0.5 * u, LF: [0.38, 0.13], RF: [0.36, -0.13], LH: [0.3, 0.15, 0.72], RH: [0.3, -0.15, 0.72] })]], [[[0, 'normal, level, dash'], [0.9, 'closed, level, dash', 0.4]], [], []], { hammer: false });
-  look(V3(1.9, 2.6, 1.7), V3(0.9, 5.2, 1.4), 26);
+  look(V3(2.0, 2.4, 1.75), V3(0.45, 5.05, 1.25), 22);   // Bram dozing on his stool and the dying forge in frame
   over(() => { const [x, y] = P2(PROP.clock.position); g.save(); g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 3; for (let i = 0; i < 6; i++) { g.beginPath(); g.arc(x, y, 90 + i * 6, -Math.PI / 2 + u * 6.28 - 0.5 - i * 0.12, -Math.PI / 2 + u * 6.28 - i * 0.12); g.stroke(); } g.restore();
     popText(k, { t0: 0.1, dur: 2.0, text: '1 HOUR', at: [x, y + 170], px: 56, col: '#f2ece0', ang: 0 }); });
 });
@@ -492,7 +509,7 @@ shot(33.4, 35.42, 'home', (k, d) => {
   const salt = clamp((k - 0.8) / 0.35, 0, 1); PROP.salt.position.set(lerp(0.2, -0.1, salt), lerp(0.25, 0.0, salt), 0.795);
   L(k, [D0.clone().add(V3(0.25, 0.55, 0)), -Math.PI / 2], [[0, P0({ hz: 0.53, hx: -0.04, lean: 0.12, LF: [0.38, 0.13], RF: [0.36, -0.13], LH: [0.3, 0.2, 1.0], RH: [0.3, -0.2, 1.0] })], [0.8, P0({ hz: 0.53, hx: -0.04, lean: 0.12, LF: [0.38, 0.13], RF: [0.36, -0.13], LH: [0.3, 0.2, 1.0], RH: [0.32, 0.02, 1.0] })], [1.15, P0({ hz: 0.53, hx: -0.04, lean: 0.25, LF: [0.38, 0.13], RF: [0.36, -0.13], LH: [0.3, 0.2, 1.0], RH: [0.6, 0.0, 1.0], RHc: CURL.open }), 'out']],
     [[[0, 'normal, level, dash'], [0.8, 'happy, level, smile', 0.2]], [0.5], [[0, 0, -0.3]]]);
-  look(D0.clone().add(V3(1.25, 0.05, 1.3)), D0.clone().add(V3(0, 0, 0.95)), 28);
+  look(D0.clone().add(V3(-1.55, 0.1, 1.4)), D0.clone().add(V3(0, 0, 1.0)), 24);   // medium two-shot across the table
 });
 // ---- s015a-e (35.42-40.22) a year of evenings in one locked-off frame, the window the clock of the scene: heat (autumn) | hammer (snow) | the first quench cracks (insert) | Lilia brings him back (spring) | the third quench rings clean (summer)
 let SEASON = '';
@@ -515,21 +532,21 @@ shot(37.22, 38.06, 'forge:fire', (k, d) => {
   const bar = FORGE_BARREL.clone(); const dunk = EASE.in(clamp(k / 0.12, 0, 1));
   const J = K(k, [bar.clone().add(V3(0.75, -0.45, 0)), 2.55], [[0, add(KST, { LH: [0.55, 0.08, 1.15 - 0.4 * dunk], cL: 0.6, lean: 0.35, hp: 0.25 })], [0.3, add(KST, { LH: [0.55, 0.08, 0.75], cL: 0.6, lean: 0.35, hp: 0.25 }), 'snap'], [0.45, add(KST, { LH: [0.55, 0.08, 0.75], cL: 0.6, lean: 0.2, hp: -0.1, hz: 0.88, LF: [0.04, 0.12], RF: [-0.03, -0.12] }), 'out']],
     [[[0, 'gritZ'], [0.14, 'pain', 0.04]], [], []], { bareL: true, bareR: true, mat: IRON_ARM(0.62), clipShoulder: true });
-  const u = EASE.snap(clamp(k / 0.15, 0, 1)), c = bar.clone().add(V3(0.15, -0.1, 0.95)); look(bar.clone().add(V3(lerp(-0.75, -0.6, u), lerp(0.75, 0.6, u), 1.5)), bar.clone().add(V3(0.45, -0.3, 1.12)), 30);   // from across the barrel: his face over the steam
+  const u = EASE.snap(clamp(k / 0.15, 0, 1)), c = bar.clone().add(V3(0.15, -0.1, 0.95)); look(bar.clone().add(V3(lerp(-1.15, -0.95, u), lerp(0.45, 0.38, u), lerp(1.3, 1.25, u))), bar.clone().add(V3(0.38, -0.3, 1.2)), 26);   // from across the barrel: his face over the steam
   steam(k, bar.clone().add(V3(0, 0, 0.85)), [0.4, 0.4], 22, { size: 0.45, rise: 1.4, op: 0.6, rate: 1.4 });
   over(() => { const [x, y] = P2(J.elL.clone().lerp(J.wrL, 0.5)); if (k > 0.14) { g.save(); g.strokeStyle = '#fff4c0'; g.shadowColor = '#ffb040'; g.shadowBlur = 20; g.lineWidth = 5; g.beginPath(); const r = rng(5); let px = x - 60, py = y - 20; g.moveTo(px, py); for (let i = 0; i < 7; i++) { px += 18; py += (r() - 0.5) * 30; g.lineTo(px, py); } g.stroke(); g.restore(); }
     if (k > 0.14 && k < 0.14 + 1 / 30) { g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); } popText(k, { t0: 0.16, dur: 0.5, text: 'CRACK', at: [x + 200, y - 160], px: 96, col: '#ffffff' }); });
 });
 shot(38.06, 39.02, 'forge:fire', (k, d) => {
   season('spring'); const HJ = V3(1.55, 2.95, 1.0);
-  K(k, [V3(1.15, 3.35, 0), -0.4], [[0, add(KST, { RH: [0.38, -0.12, 1.0], cR: 0.55, hp: 0.15 })]], [[[0, 'sadK'], [0.6, 'calm', 0.3]], [], []], { bareL: true, bareR: true, mat: ['skin', 'iron', 2.1 * EASE.out(clamp((k - 0.35) / 0.5, 0, 1)), HJ] });
+  K(k, [V3(1.15, 3.35, 0), -0.4], [[0, add(KST, { RH: [0.38, -0.12, 1.0], cR: 0.55, hp: 0.15 })]], [[[0, 'sadK'], [0.7, 'focus', 0.3]], [], [[0, 0.3, -0.5]]], { bareL: true, bareR: true, mat: ['skin', 'iron', 2.1 * EASE.out(clamp((k - 0.35) / 0.5, 0, 1)), HJ] });
   L(k, [V3(1.95, 2.75, 0), Math.PI - 0.3], [[0, P0({ lean: 0.1, hp: 0.2 })]], [[[0, 'normal, level, dash']], [], []], { bareR: true, ht: { R: () => [HJ.clone().add(V3(0.06, 0.0, 0.0)), 1] } });
   B(k, [V3(-1.0, 3.7, 0), -0.3], [[0, P0({ lean: 0.1 })]], [[[0, 'normal, level, dash']], [], []], { hammer: false });
   LOCKED(); over(() => FXC.touchCount(k, { t0: 0, at: HJ, r: 70, color: 'yellow', ticks: [0.1, 0.2, 0.3], pace: 'snap', tint: '#fff2b8' }));
 });
 shot(39.02, 40.22, 'forge:fire', (k, d) => {
   season('summer'); const bar = FORGE_BARREL.clone(); const lift = EASE.out(clamp(k / 0.35, 0, 1));
-  const J = K(k, [bar.clone().add(V3(0.75, -0.45, 0)), 2.55], [[0, add(KST, { LH: [0.55, 0.08, 0.75 + 0.35 * lift], cL: 0.6, lean: 0.3, hp: 0.25 })]], [[[0, 'calm'], [0.6, 'awe', 0.15]], [], [[0, 0.4, -0.4]]], { bareL: true, bareR: true, mat: IRON_ARM(0.62), clipShoulder: true });
+  const J = K(k, [bar.clone().add(V3(0.75, -0.45, 0)), 2.55], [[0, add(KST, { LH: [0.55, 0.08, 0.75 + 0.35 * lift], cL: 0.6, lean: 0.3, hp: 0.25 })]], [[[0, 'focus'], [0.45, 'awe', 0.12]], [], [[0, 0.1, -0.7], [0.5, 0.1, -0.8]]], { bareL: true, bareR: true, mat: IRON_ARM(0.62), clipShoulder: true });
   const tap = 0.55; B(k, [bar.clone().add(V3(-0.15, -1.05, 0)), 0.9], [[0, P0({ RH: [0.35, -0.1, 1.25], RHc: CURL.grip, RHa: 1.0 })], [tap, P0({ RH: [0.5, 0.05, 1.08], RHc: CURL.grip, RHa: 0.0 }), 'in'], [0.75, P0({ RH: [0.4, -0.1, 1.05], RHc: CURL.grip, hp: 0.0 }), 'out'], [0.9, P0({ RH: [0.4, -0.1, 1.05], RHc: CURL.grip, hp: 0.18 }), 'io'], [1.1, P0({ RH: [0.4, -0.1, 1.05], RHc: CURL.grip, hp: 0.0 }), 'io']],
     [[[0, 'normal, level, dash']], [], [[0, 0.3, -0.3]]]);
   steam(k, J.wrL.clone(), [0.2, 0.2], 10, { size: 0.2, rise: 0.5, op: 0.4 });
@@ -538,22 +555,24 @@ shot(39.02, 40.22, 'forge:fire', (k, d) => {
     popText(k, { t0: tap, dur: 0.6, text: 'TINNNG', at: [x + 220, y - 140], px: 70, col: '#fff6d8' }); });
 });
 // ---- s016 (40.22-44.44) top-down into the forge bed: his iron hand in the coals goes dull red to orange from the fingertips | Bram lowers the glowing arm into the barrel a finger's width at a time
+const COALL = new THREE.PointLight(0xff8a3a, 4.5, 1.4, 2); COALL.visible = false; scene.add(COALL);   // warm coal light on the arm in the forge bed (s016a reads in the dusk)
 KMAT.hot = { b: '#ff9a3a', m: '#d8521a', s: '#7a1a08', sp: '#fff2a0', k: 0.12, pat: 1, e: 0.2 };
 shot(40.22, 41.9, 'forge:fire', (k, d) => {
-  season('dusk'); const J = K(k, [V3(-2.55, 3.1, 0), Math.PI - 0.2], [[0, add(KST, { LH: [0.5, 0.12, 0.92], cL: 0.4, lean: 0.3, hp: 0.25 })]], [[[0, 'gritZ']], [], []], { bareL: true, bareR: true, mat: ['hot', 'iron', 0.04 + 0.32 * EASE.io(clamp(k / 1.5, 0, 1)), 'tipL'] });
+  season('dusk'); const J = K(k, [V3(-2.55, 3.1, 0), Math.PI - 0.2], [[0, add(KST, { LH: [0.5, 0.12, 0.92], cL: 0.4, lean: 0.3, hp: 0.25 })]], [[[0, 'gritZ']], [], []], { bareL: true, bareR: true, mat: ['hot', 'iron', 0.04 + 0.32 * EASE.io(clamp(k / 1.5, 0, 1)), 'tipL'] , clipShoulder: true });
   const h = J.wrL.clone(); look(h.clone().add(V3(0.55, -0.55, 0.45)), h.clone().add(V3(-0.1, 0, -0.03)), 32);
+  COALL.position.copy(h.clone().add(V3(-0.12, 0.05, -0.12))); COALL.intensity = 4.5 * (0.9 + 0.1 * Math.sin(k * 23)); COALL.visible = true;
   pre(() => { const [x, y] = P2(h); const c2 = document.createElement('canvas'); c2.width = 700; c2.height = 500; c2.getContext('2d').drawImage(cv, x - 350, y - 250, 700, 500, 0, 0, 700, 500);
     g.save(); for (let yy = 0; yy < 500; yy += 5) g.drawImage(c2, 0, yy, 700, 5, x - 350 + Math.sin(yy * 0.07 + k * 12) * 5, y - 250 + yy, 700, 5); g.restore(); softDot(x, y, 260, 'rgba(255,120,30,A)', 0.35); });
 });
 shot(41.9, 44.44, 'forge:fire', (k, d) => {
   const bar = FORGE_BARREL.clone(); const dip = k2 => 0.06 * Math.floor(clamp(k2 / 0.55, 0, 4)) + 0.04 * Math.sin(Math.PI * ((k2 / 0.55) % 1));
-  const J = K(k, [bar.clone().add(V3(0.75, -0.45, 0)), 2.55], [[0, add(KST, { LH: [0.55, 0.08, 1.12], cL: 0.6, lean: 0.25, hp: 0.25 })]], [[[0, 'gritZ'], [1.4, 'calm', 0.5]], [1.0], [[0, 0.3, -0.5]]], { bareL: true, bareR: true, mat: ['hot', 'iron', 0.36, 'tipL'] });
+  const J = K(k, [bar.clone().add(V3(0.75, -0.45, 0)), 2.55], [[0, add(KST, { LH: [0.55, 0.08, 1.12], cL: 0.6, lean: 0.25, hp: 0.25 })]], [[[0, 'gritZ'], [1.4, 'calm', 0.5]], [1.0], [[0, 0.3, -0.5]]], { bareL: true, bareR: true, mat: ['hot', 'iron', 0.36, 'tipL'] , clipShoulder: true });
   // move the iron arm down in steps (Bram's hands guide it at the wrist and elbow)
   const z = dip(k); for (const n of ['glL', 'thL', 'th2L', 'nl0L', 'nl1L', 'nl2L', 'nl3L', 'f0aL', 'f0bL', 'f1aL', 'f1bL', 'f2aL', 'f2bL', 'f3aL', 'f3bL', 'faL', 'cuffL']) KC.o[n].position.z -= z;
   B(k, [bar.clone().add(V3(0.15, -0.8, 0)), 1.0], [[0, P0({ lean: 0.3, hp: 0.3, RHc: CURL.hold, LHc: CURL.hold })]], [[[0, 'normal, level, dash']], [1.8], [[0, 0, -0.6]]],
     { hammer: false, ht: { R: () => [J.wrL.clone().add(V3(0, 0, 0.05 - z)), 1], L: () => [J.elL.clone().lerp(J.wrL, 0.4).add(V3(0, 0, 0.05 - z)), 1] } });
   steam(k, bar.clone().add(V3(0, 0, 0.85)), [0.3, 0.3], 9, { size: 0.3, rise: 0.6, op: 0.35, rate: 0.3, drift: 0.15 });
-  look(bar.clone().add(V3(0.9, -1.4, 1.5)), bar.clone().add(V3(0.15, 0, 0.95)), 30);
+  look(bar.clone().add(V3(-1.15, 0.45, 1.25)), bar.clone().add(V3(0.3, -0.3, 1.15)), 26);   // across the barrel at its height: the glowing arm dips, both faces
 });
 // ---- s018 (44.44-46.96) level close on Bram through drifting steam: "Angry metal cracks." - then a beat of stillness
 shot(44.44, 46.96, 'forge:fire', (k, d) => {
@@ -587,7 +606,7 @@ shot(52.47, 55.04, 'forge:fire', (k, d) => {
   const Jb = B(k, [V3(-0.35, 4.05, 0), -0.35], keys, [[[0, 'normal, level, dash']], [1.8], [[0, 0.1, 0]]], { hammer: false });
   PROP.cracked.visible = true; if (k < rel) { const h = BRAM.hands.R.frame; PROP.cracked.position.copy(h.Wr.clone().addScaledVector(h.d, 0.08)); PROP.cracked.quaternion.copy(CK.frameQ(h.d, h.wT, h.n)); }
   else { const u = clamp((k - rel) / 0.25, 0, 1); PROP.cracked.position.lerp(PROP.bucket.position.clone().add(V3(0, 0, 0.45)), u); }
-  look(J.hc.clone().add(V3(0.32, -0.42, 0.1)), Jb.hc.clone().add(V3(0, 0, -0.1)), 34);
+  look(J.hc.clone().add(V3(0.75, -0.7, 0.05)), Jb.hc.clone().add(V3(0, 0, -0.2)), 40);
   over(() => popText(k, { t0: rel + 0.25, dur: 0.35, text: 'clank', at: P2(PROP.bucket.position.clone().add(V3(0, 0, 0.5))), px: 48, col: '#e8ecf0' }));
 });
 // ---- s022 (55.04-59.46) flash: a test sheet "D-" in his gloved hand | low on the steel bin: he kicks it, it dents and rolls spilling paper, students flinch | back in the forge he looks away from Bram's stare
@@ -611,12 +630,12 @@ shot(55.85, 58.2, 'school', (k, d) => {
   PROP.papers.forEach((p2, i) => { const r = rng(i + 4); const u = clamp((k - kick - 0.1 * i) / 1.2, 0, 1); p2.visible = u > 0; p2.position.copy(B0.clone().add(V3((r() - 0.5) * 1.2 * u, 1.6 * u * (0.5 + r()), 0.6 * Math.sin(Math.PI * u) + 0.01))); p2.rotation.set(r() * 3 * u + (u >= 1 ? 0 : 0), r() * 4 * u, r() * 6); if (u >= 1) p2.rotation.set(0, 0, r() * 6); });
   for (const [i, x, y, yaw] of [[1, -1.0, 16.8, -Math.PI / 2 + 0.3], [2, 1.1, 17.6, -Math.PI / 2 - 0.4], [5, -0.6, 18.8, -Math.PI / 2]]) { const ch = PROP.kids[i]; ch._c.clear(); ch.home = [V3(x, y, 0), yaw]; const fl = k > kick + 0.05;
     ch.keys = [[0, P0()], [kick + 0.05, P0()], [kick + 0.18, P0({ lean: -0.2, hz: 0.74, RH: [0.15, -0.15, 1.35], LH: [0.15, 0.15, 1.35], RHc: CURL.open, LHc: CURL.open, hp: -0.2 }), 'snap']]; ch.face = [[[0, 'normal, level, dash'], [kick + 0.06, 'wide, raised, o', 0.05]], [], [[0, 0, 0]]]; showP(ch, true); CK.pose(ch, k); void fl; }
-  look(V3(-1.25, 13.0, 0.35), V3(0.4, 15.2, 0.6), 20);
+  look(V3(-1.05, 12.75, 0.55), V3(0.35, 15.0, 0.78), 19);   // low and wide enough for his whole body, the foot on the bin
   over(() => popText(k, { t0: kick, dur: 0.4, text: 'BANG', at: P2(B0.clone().add(V3(0, 0, 0.8))), px: 110, col: '#ffffff' }));
 });
 shot(58.2, 59.46, 'forge:fire', (k, d) => {
   const J = K(k, KANV, [[0, add(KST, { LH: [0.06, 0.25, 0.76], RH: [0.06, -0.25, 0.76], cL: 0.6, cR: 0.6, hp: 0.05, hyw: 0 })], [0.35, add(KST, { LH: [0.06, 0.25, 0.76], RH: [0.06, -0.25, 0.76], cL: 0.6, cR: 0.6, hp: 0.2, hyw: 0.6 }), 'io']],
-    [[[0, 'irrit'], [0.3, 'sadK', 0.2]], [], [[0, 0, 0], [0.25, 0.9, -0.3]]], { bareL: true, bareR: true });
+    [[[0, 'sadK']], [], [[0, 0, -0.5], [0.25, 0.9, -0.6]]], { bareL: true, bareR: true });
   faceCam(J, 0.9, 34, { side: 0.25 });
 });
 // ---- s023 (59.46-64.01) tilt up from the anvil past the chalk tally to the sky-iron hammer on its rusty nail, push to the silvery grain | the grain dissolves into a streak of fire over the mountains at night
@@ -664,9 +683,9 @@ shot(70.6, 72.55, 'tomb', (k, d) => {
   over(() => { const [x, y] = P2(D0); g.save(); g.globalCompositeOperation = 'lighter'; FXC.star4(g, x + 60, y - 10, 30 * Math.max(0, Math.sin(k * 3)), '#ffffff'); g.restore(); });
 });
 shot(72.55, 74.75, 'tomb', (k, d) => {
-  tombLive(k); PROP.lid.position.set(0, 0.2, 0.82); PROP.scale.visible = true; const drop = 0.55, u = EASE.back(clamp((k - drop) / 0.25, 0, 1));
-  const tilt = lerp(0.18, -0.38, u); PROP.beam.rotation.y = tilt; const S0 = PROP.scale.position;
-  PROP.pans.forEach(pg => { const sd = pg.userData.sd; pg.position.set(sd * 0.7 * Math.cos(tilt), 0, 1.3 + sd * 0.7 * Math.sin(tilt) - 0.47); });
+  tombLive(k); for (const c of PROP.mourners) showP(c, false); PROP.lid.position.set(0, 0.2, 0.82); PROP.scale.visible = true; const drop = 0.55, u = EASE.back(clamp((k - drop) / 0.25, 0, 1));
+  const tilt = lerp(-0.18, 0.38, u);   // rotation about y: end z = -x sin(tilt); gold heavy first, then the dagger end goes down PROP.beam.rotation.y = tilt; const S0 = PROP.scale.position;
+  PROP.pans.forEach(pg => { const sd = pg.userData.sd; pg.position.set(sd * 0.7 * Math.cos(tilt), 0, 1.3 - sd * 0.7 * Math.sin(tilt) - 0.47); });
   const gold = PROP.pans[0].position.clone().add(S0), dpan = PROP.pans[1].position.clone().add(S0); const fly = clamp((k - drop - 0.12) / 0.8, 0, 1);
   PROP.coins.forEach((c, i) => { c.visible = true; const r = rng(i + 1); const base = gold.clone().add(V3((r() - 0.5) * 0.25, (r() - 0.5) * 0.25, 0.04 + (i % 5) * 0.012));
     c.position.copy(base.add(V3((r() - 0.5) * 1.2 * fly, -0.4 * fly * r(), 1.6 * fly - 3.6 * fly * fly + 0))); c.position.z = Math.max(0.01, c.position.z); c.rotation.set(fly * 9 * r(), fly * 7, 0); });
@@ -680,15 +699,15 @@ const BL28 = [0.3, 0.95, 1.6];
 shot(74.75, 76.72, 'forge:fire', (k, d) => {
   B(k, BANV, blowsKeys(BL28), [[[0, 'normal, level, dash']], [], []], { tongs: true }); FORGE_LIVE.bar.visible = false;
   let sw = 0; for (const b of BL28) if (k > b) sw += Math.sin((k - b) * 14) * Math.exp(-(k - b) * 4) * 0.06; FORGE_LIVE.hammer.rotation.y = sw;
-  look(FORGE_NAIL.clone().add(V3(0.35, -1.0, -0.5)), FORGE_NAIL.clone().add(V3(0, 0, -0.3)), 30);
+  look(V3(1.0, 1.9, 1.55), V3(0.0, 5.0, 1.55), 26);   // the hammer on its nail top-frame, Bram striking below
   over(() => { const a = P2(FORGE_NAIL.clone().add(V3(0.0, -0.02, -0.25))), b = P2(FORGE_NAIL.clone().add(V3(0.6, 0.0, 0.25))); g.save(); g.strokeStyle = 'rgba(230,230,240,0.45)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(a[0], a[1]); g.quadraticCurveTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 30 + sw * 200, b[0], b[1]); g.stroke(); g.restore();
     BL28.forEach(bb => sparkFan(k, HIT, bb, { s: 0.6, flash: false })); });
 });
 // ---- s029 (76.72-78.58) over Bram's shoulder: Kirito's bare left hand (glass nail, brass freckle) drifts up toward the hammer; "Don't touch it." without looking up, mid-strike; the hand freezes an inch away
 shot(76.72, 78.58, 'forge:fire', (k, d) => {
-  const up = add(KST, { cL: 0.08, ixL: 0, prL: 1.4, hp: -0.45, hyw: 0.15, lean: 0.1, poleL: [-0.3, 1, -0.2] }); up.LH = toKey([V3(0.7, 5.15, 0), Math.PI - 0.2], up, FORGE_NAIL.clone().add(V3(0.05, -0.32, -0.3)));
+  const up = add(KST, { cL: 0.18, prL: 1.4, hp: -0.45, hyw: 0.15, lean: 0.1, poleL: [-0.3, 1, -0.2] }); up.LH = toKey([V3(0.7, 5.15, 0), Math.PI - 0.2], up, FORGE_NAIL.clone().add(V3(0.03, -0.1, -0.3)));   // an inch from the hammer head
   const J = K(k, [V3(0.7, 5.15, 0), Math.PI - 0.2], [[0, add(KST, { hp: -0.3 })], [0.6, add(up, { LH: [0.45, 0.15, 1.5] }), 'io'], [0.95, up, 'out'], [1.86, up]], [[[0, 'awe'], [1.0, 'shock', 0.05]], [], [[0, 0, 0.7], [1.0, 0.4, 0.3]]], { bareL: true, bareR: true });
-  const Jb = B(k, BANV, blowsKeys([0.35, 1.0]), [[[0, 'normal, level, dash']], [], [[0, 0.2, -0.7]]], { tongs: true, lips: ['bram_04', 0.0] }); FORGE_LIVE.bar.visible = false;
+  const Jb = B(k, BANV, blowsKeys([0.35, 1.0]), [[[0, 'normal, level, dash']], [], [[0, 0.2, -0.7]]], { tongs: true, lips: ['bram_04g', 0.0] }); FORGE_LIVE.bar.visible = false;
   look(V3(0.25, 3.65, 1.2), J.wrL.clone().lerp(FORGE_NAIL, 0.35).add(V3(0, -0.2, -0.2)), 26);
   over(() => { BL28.slice(0, 2).forEach((bb, i) => sparkFan(k, HIT, [0.35, 1.0][i], { s: 0.5, flash: false })); });
 });

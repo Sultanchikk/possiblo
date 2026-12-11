@@ -48,3 +48,6 @@ Mac: Metal, about 0.1–0.5 s per frame. Cloud (or `GL=soft` on a Mac): software
 - Globals a scene may set: `DUR`, `CALM = 1` (no fighter bounce), `K_BAND = false` (no head band), `SMEAR_MIN` (fast-hand smear threshold, 9 for scenes without strikes).
 - `kirVisible(ch, v)` shows/hides a whole character and keeps the bare/glove state, band and smear right.
 - Mouths: `'zigzag'` (EMO.angry) besides the others.
+
+### Neutral mouths
+`mouth: 'line'` has a slight smile (it can read as smug). For a neutral face use `mouth: 'flat'` (level line); for sad or worried, `mouth: 'down'` (slight frown). Set it in a chunk's own EMO presets, e.g. `EMO.sadK = {..., mouth: 'down'}`.
