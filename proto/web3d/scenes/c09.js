@@ -130,7 +130,7 @@ const LI_FACE = [[[0, 'normal, sad, dash'], [at('s011', 0.1), 'normal, sad, smil
 
 const NAILSPOT = new THREE.SpotLight(hex('#9ab4ff'), 60, 6, 0.35, 0.6, 1.2); NAILSPOT.position.set(1.6, 3.6, 3.0); NAILSPOT.target.position.set(NAIL.x + 0.3, FORGE_Y1, 1.7); scene.add(NAILSPOT, NAILSPOT.target); SETS.forge.push(NAILSPOT);
 // ================================================================ per-frame helpers
-function kPose(t, home = [K_ANV, K_ANV_YAW], keys = kKeys) { chdVisK(KC, true); setK(home, keys); const bL = t >= T.glOff + 0.2; if (KC.o.bareL !== bL) setBare(KC, 'L', bL); if (KC.o.bareR) setBare(KC, 'R', false);
+function kPose(t, home = [K_ANV, K_ANV_YAW], keys = kKeys) { chdVisK(KC, true); setK(home, keys); const bL = t >= T.glOff; if (KC.o.bareL !== bL) setBare(KC, 'L', bL); if (KC.o.bareR) setBare(KC, 'R', false);
   kArmOnly(true); SPREAD.uRadius.value = 0; poseChar(KC, t); kMarks(t); holdSnap(t); }
 function holdSnap(t) { const J = rig('K', story(t)); const d = J.wrR.clone().sub(J.elR).normalize(); const y = ap(J.Mc, 0.15, 0.1, 1).normalize(); const z = d.clone().addScaledVector(y, -d.dot(y)).normalize(), x = y.clone().cross(z);
   SNAP.visible = true; SNAP.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); SNAP.position.copy(J.wrR).addScaledVector(d, 0.075); }
@@ -238,11 +238,11 @@ shot('s008', 0, (t, k) => {
 const SIDE9 = 1;
 shot('s009', 0, (t, k) => {
   useSet('forge', 'fire'); hideAll(); FORGE_LIVE.doorG.rotation.z = 0.02;
-  const kp = V3(ANV.x + 0.62, ANV.y - 0.25, 0); setK([kp, Math.PI - 0.3], [[0, add(KST, { LH: [0.4, 0.22, 0.95], cL: 1, lean: 0.12 })]]); chdVisK(KC, true); if (KC.o.bareL) setBare(KC, 'L', false);
+  const kp = V3(ANV.x + 0.62, ANV.y - 0.25, 0); setK([kp, Math.PI - 0.3], [[0, add(KST, { LH: [0.4, 0.22, 0.95], cL: 1, lean: 0.12 })]]); chdVisK(KC, true); if (!KC.o.bareL) setBare(KC, 'L', true);   /* bare: the iron hand must show */
   kArmOnly(true); setMat('iron', null); const J = rig('K', story(t)); SPREAD.uOrigin.value.copy(J.wrL); SPREAD.uRadius.value = 0.9; SPREAD.uSeam.value = 0; poseChar(KC, t); kMarks(t);
-  chdVis(BR, true); BR.held.R = null; BR.held.L = null; BR.home = [B_HOME[0].clone().add(V3(0.38, -0.05, 0)), B_HOME[1] - 0.12]; BR.keys = [[0, P0({ lean: 0.12, hp: -0.05, LH: [0.5, 0.15, 1.0], LHc: CURL.point, poleL: [-0.4, 1, -0.4] })]]; castFace(BR, [[[0, 'normal, level, dash']], [], [[0, 0.5, 0.1]]], [talk('bram_08', at('s009', 0.2), 0.2, 0.7)], t); BR._c.clear(); CK.pose(BR, t);
-  CK.fit(BR, 'L', t, J.elL.clone().lerp(J.wrL, 0.5).add(V3(0, 0, 0.04)), () => BR.hands.L.f[1][1].position.clone());
-  const z = EASE.snap(clamp((k - 0.7) / 0.15, 0, 1)); { const c0 = J.hc.clone().add(ap(J.Y, 0.55, SIDE9 * 2.1, -0.05)), t0 = J.hc.clone().add(ap(J.Y, 0.6, 0, -0.2)), c1 = J.hc.clone().add(ap(J.Y, 0.8, 0.35, -0.1)), t1 = J.hc.clone().add(ap(J.Y, 0, 0, -0.12)); look(c0.lerp(c1, z), t0.lerp(t1, z), 26 + 22 * z); } GHOSTMARK.visible = false;
+  chdVis(BR, true); BR.held.R = null; BR.held.L = null; BR.home = [B_HOME[0].clone().add(V3(0.38, -0.05, 0)), B_HOME[1] - 0.12]; BR.keys = [[0, P0({ lean: 0.14, hp: 0.15, LH: [0.5, 0.15, 1.15], LHc: CURL.point, poleL: [-0.4, 1, 0.2] })]]; castFace(BR, [[[0, 'normal, level, dash']], [], [[0, 0.5, 0.1]]], [talk('bram_08', at('s009', 0.2), 0.2, 0.7)], t); BR._c.clear(); CK.pose(BR, t);
+  { const dd = J.wrL.clone().sub(J.elL).normalize(), tap = 0.03 * Math.max(0, Math.sin(Math.PI * clamp((k - 0.35) / 0.25, 0, 1))); CK.fit(BR, 'L', t, J.wrL.clone().addScaledVector(dd, 0.05).add(V3(0, 0, 0.05 + tap)), () => BR.hands.L.f[1][1].position.clone()); }   /* one finger taps down on the back of the iron hand (not a fist bump) */
+  const z = EASE.snap(clamp((k - 0.7) / 0.15, 0, 1)); if (k > 0.28 && k < 0.7) { look(J.wrL.clone().add(ap(J.Y, 0.32, SIDE9 * 0.42, 0.42)), J.wrL.clone().add(V3(0, 0, 0.03)), 34); } else { const c0 = J.hc.clone().add(ap(J.Y, 0.55, SIDE9 * 2.1, -0.05)), t0 = J.hc.clone().add(ap(J.Y, 0.6, 0, -0.2)), c1 = J.hc.clone().add(ap(J.Y, 0.8, 0.35, -0.1)), t1 = J.hc.clone().add(ap(J.Y, 0, 0, -0.12)); look(c0.lerp(c1, z), t0.lerp(t1, z), 26 + 22 * z); } GHOSTMARK.visible = false;
   forgeOut(t, 9, { memory: true }); BR.held.R = HAM; BR.held.L = TONGS;
   if (k > 0.9) { const [x, y] = [W * 0.5, H * 0.18], s1 = clamp((k - 0.9) / 0.35, 0, 1), s2 = clamp((k - 1.4) / 0.4, 0, 1); g.save(); g.font = `900 120px ${FX.FONT.big}`; g.textAlign = 'center'; g.fillStyle = 'rgba(240,236,226,.92)';
     g.save(); g.beginPath(); g.rect(x - 260, y - 130, 520 * s1, 160); g.clip(); g.fillText('SOFT', x, y); g.restore();
@@ -291,9 +291,9 @@ shot('s012', 0, (t, k) => {
   useSet('forge', 'fire'); hideAll(); FORGE_LIVE.doorG.rotation.z = 0.02;
   if (!FORGE_LIVE.views.snow) FORGE_LIVE.views.snow = forgeWindowView('snow'); FORGE_LIVE.view.map = FORGE_LIVE.views.snow;
   const kb = [0.3, 0.85, 1.5, 2.2].map(x => x + at('s012'));
-  setK([V3(ANV.x + 0.68, ANV.y - 0.05, 0), Math.PI], CK.hammerKeys(add(KST, { LH: [0.3, 0.18, 0.92], cL: 0.9, lean: 0.12 }), kb, { up: [0.0, -0.32, 1.5] }).map(([tt, p, e]) => [tt, Object.assign({}, p, { cR: 0.9 }), e]));
+  setK([V3(ANV.x + 0.68, ANV.y - 0.05, 0), Math.PI], CK.hammerKeys(add(KST, { LH: [0.3, 0.18, 0.92], cL: 0.9, lean: 0.12 }), kb, { up: [0.05, -0.5, 1.45] }).map(([tt, p, e]) => [tt, Object.assign({}, p, { cR: 0.9 }), e]));
   chdVisK(KC, true); if (KC.o.bareL) setBare(KC, 'L', false); kArmOnly(true); SPREAD.uRadius.value = 0; poseChar(KC, t); HAM.visible = true; { const Jk = rig('K', story(t)), d = Jk.wrR.clone().sub(Jk.elR).normalize(); HAM.position.copy(Jk.wrR).addScaledVector(d, 0.07); HAM.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(d, ap(Jk.Mc, 0, 0, 1).cross(d).normalize(), ap(Jk.Mc, 0, 0, 1))); }
-  chdVis(BR, true); BR.held.R = null; BR.held.L = null; BR.home = [V3(-0.9, 2.9, 0), 0.75]; BR.keys = [[0, P0({ LH: [0.22, -0.1, 1.08], RH: [0.22, 0.1, 1.04], LHc: CURL.fist, RHc: CURL.fist, poleL: [-0.6, 0.6, -0.2], poleR: [-0.6, -0.6, -0.2], hp: 0.05 })]];
+  chdVis(BR, true); BR.held.R = null; BR.held.L = null; BR.home = [V3(-0.9, 2.9, 0), 0.75]; BR.keys = [[0, P0({ LH: [0.13, -0.17, 1.12], RH: [0.16, 0.16, 1.08], LHc: CURL.relax, RHc: CURL.relax, poleL: [0.3, 1, -0.5], poleR: [0.3, -1, -0.5], hp: 0.05 })]];   /* arms folded tight on the chest, hands tucked under the opposite elbows */
   const tw = k > 1.6 && k < 1.75; castFace(BR, [[[0, tw ? 'normal, level, smirk' : 'normal, level, dash']], [], [[0, 0.5, 0]]], [], t); BR._c.clear(); CK.pose(BR, t);
   LI.home = [L_BENCH, L_YAW - 0.6]; LI.keys = [[0, LSIT]]; lilia(t);
   FORGE_LIVE.chalkM.map = CH_TEX.week || (CH_TEX.week = chalkTex(4, '', {})); GHOSTMARK.visible = false;
@@ -317,7 +317,7 @@ shot('s014', 0, (t, k) => {
   if (t < T.glOff) gloveHide(GLV.L);
   else if (t < T.hang) { const d = J.wrR.clone().sub(J.elR).normalize(); poseGlove(GLV.L, J.wrR.clone().addScaledVector(d, 0.1), V3(0, 0, -1), V3(0, -1, 0), 0.25); }
   else { const q = t - T.quake, amp = 0.25 * Math.exp(-(t - T.hang) * 1.5) + (q > 0 ? 0.35 * Math.min(1, q * 2) : 0), sw = amp * Math.sin((t - T.hang) * 7); const d = V3(Math.sin(sw) * 0.4, 0, -1).normalize();
-    poseGlove(GLV.L, nailP.clone().addScaledVector(d, 0.065), d, V3(0, -1, 0.1).normalize(), 0.2); }
+    poseGlove(GLV.L, nailP.clone().addScaledVector(d, 0.065), d, V3(0, -1, 0.1).normalize(), 0.75); }   /* hangs limp by the cuff, fingers folded: an empty glove, not a hand */
   jars(t);
   const sh = k > 1.25 ? 0.012 * Math.sin(k * 55) * Math.min(1, (k - 1.25) * 3) : 0;
   look(nailP.clone().add(V3(-0.6 + sh, -1.15, -0.12 + sh)), nailP.clone().add(V3(0.18, 0, -0.28)), 30);
@@ -346,8 +346,10 @@ shot('s015', 0, (t, k) => {
 // s016: high top-down over the town, almost a map: windows light up; odometer 4,000 over the roofs; a chalk circle on the bridge; a chalk line along the one road | tilt up the road to the crater, the chalk line racing up it
 function chalkStroke(pts, u, w = 10) { if (u <= 0) return; const n = Math.max(2, Math.floor(pts.length * u)); g.save(); g.strokeStyle = 'rgba(245,240,230,.9)'; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.shadowColor = 'rgba(255,255,255,.6)'; g.shadowBlur = 8;
   g.beginPath(); pts.slice(0, n).forEach(([x, y], i) => { const r = rng(i); const jx = x + (r() - 0.5) * 4, jy = y + (r() - 0.5) * 4; i ? g.lineTo(jx, jy) : g.moveTo(jx, jy); }); g.stroke(); g.restore(); }
+function noLavaYet() { for (const m of TOWN_LIVE.flows || []) m.visible = false; TOWN_LIVE.lava.visible = false; for (const m of TOWN_LIVE.lavaExtra) if (m !== TOWN_LIVE.craterGlow) m.visible = false; }   // s016 comes before the giant rises: only the crater glows
 shot('s016', 0, (t, k) => {
   useSet('town', 'lava'); hideAll();
+  noLavaYet(); TOWN_FOG.density = 0.0032;   /* before the giant rises: no lava on the slope yet; thin fog so the roofs sit on the ground from 120 m */
   const u = EASE.io(k / 4.0); look(V3(-2 + 1 * u, 30 - 2 * u, 120 - 12 * u), V3(0, 46, 0), 28, 0);
   for (const gm of TOWN_LIVE.glowMats) gm.opacity = clamp(k / 2.5, 0.15, 1);
   townOut(t, 16);
@@ -357,6 +359,7 @@ shot('s016', 0, (t, k) => {
 });
 shot('s016', 4.0, (t, k) => {
   useSet('town', 'lava'); hideAll();
+  noLavaYet();
   const u = EASE.io(k / 2.06); look(V3(0.5, -6, townZ(-6) + 6 + 10 * u), V3(0, lerp(40, 600, u), lerp(townZ(40), 330, u)), 24 - 4 * u);
   townOut(t, 17);
   const road = Array.from({ length: 80 }, (_, i) => { const y = -6 + i * 8; return chdXY(V3(0, y, Math.max(townZ(y), townTerrainH(0, y)) + 0.3)); }).filter(p => p[0] > -200 && p[0] < W + 200 && p[1] > -200);
@@ -365,12 +368,18 @@ shot('s016', 4.0, (t, k) => {
 });
 // s018: very low on the crater rim, the burnt tree for scale: black-crusted head and shoulders rise out of the magma, orange pouring off in sheets; sirens far below
 function crust(t) { }
+const BURNT = new THREE.Group(); { const bm = toon('#1a1210', '#050302', { rim: '#ff7a30', rimAmt: 1 }); const tr = M(geo(...capsuleGeo(3.2, 0.16, 0.09, 8, 3)), bm, 0.02); tr.position.z = 1.6; BURNT.add(tr);   /* a burnt tree on the crater rim, for scale */
+  for (const [h, a, l] of [[2.2, 0.6, 1.3], [2.7, -2.2, 1.0], [1.7, 2.6, 0.9], [3.0, 1.2, 0.7]]) { const br = M(geo(...capsuleGeo(l, 0.06, 0.03, 6, 2)), bm, 0.015); br.position.set(Math.cos(a) * l * 0.4, Math.sin(a) * l * 0.4, h + l * 0.3); br.rotation.set(Math.sin(a) * 0.9, -Math.cos(a) * 0.9, 0); BURNT.add(br); }
+  scene.add(BURNT); BURNT.visible = false; }
 shot('s018', 0, (t, k) => {
   useSet('town', 'lava'); hideAll(); visG(GIANT, true);
   const P0c = TOWN_VOLC.peak, rise = EASE.out(clamp(k / 2.1, 0, 1));
-  GIANT.home = [V3(P0c.x - 4, P0c.y + 2, P0c.z - 12 - 24 + 11 * rise), -0.4]; GIANT.keys = [[0, P0({ hz: 0.72, lean: 0.25, hp: 0.25, LH: [0.3, 0.4, 0.9], RH: [0.3, -0.4, 0.9], LHc: CURL.fist, RHc: CURL.fist })]]; GIANT.face = [[[0, 'closed, level, dash']], [], []];
+  GIANT.home = [V3(P0c.x - 4, P0c.y + 2, P0c.z - 12 - 24 - 7 + 11 * rise), -0.4];   /* sunk to the chest: only head and shoulders clear the magma */ GIANT.keys = [[0, P0({ hz: 0.72, lean: 0.25, hp: 0.25, LH: [0.3, 0.4, 0.9], RH: [0.3, -0.4, 0.9], LHc: CURL.fist, RHc: CURL.fist })]]; GIANT.face = [[[0, 'closed, level, dash']], [], []];
   GIANT._c.clear(); CK.poseGiant(GIANT, t); GIANT.faceM.visible = false; /* silhouette only: head and shoulders out of the magma, no face yet */ GIANT.light.position.copy(P0c).add(V3(0, 0, 6)); GIANT.light2.position.copy(P0c).add(V3(10, -10, 4));
-  const R0 = TOWN_LIVE.rim; look(R0.clone().add(V3(1.5, -1.0, 0.4)), P0c.clone().add(V3(-5, 2, -4 + 4 * rise)), 20);
+  const R0 = TOWN_LIVE.rim, GJ = CK.rigC(GIANT, t), gh = GJ.hc.clone().add(V3(0, 0, 11 * (1 - rise))), dc = V3(0.55, -0.83, 0), cp = gh.clone().addScaledVector(dc, 24).add(V3(0, 0, -1.5));   /* low on the magma shore, looking up at the head as it rises; the burnt tree in the near ground */
+  BURNT.visible = true; BURNT.position.copy(cp).addScaledVector(dc, -4.5).add(V3(-2.2, 0, -3.2)); BURNT.scale.setScalar(1.6);
+  GIANT._c.clear(); CK.poseGiant(GIANT, t); GIANT.faceM.visible = false;   /* rigC at the end time re-posed him: pose him at t again */
+  look(cp, gh.clone().add(V3(0, 0, -6 + 2 * rise)), 30);   /* gh is the head's final height: the camera holds still while he rises into frame */
   townOut(t, 18);
   const r = rng(7); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 40; i++) { const ph = (k * 0.8 + r()) % 1; const x = W * (0.35 + r() * 0.3), y = H * (0.35 + r() * 0.2) + ph * ph * H * 0.5; g.fillStyle = `rgba(255,${120 + r() * 80},40,${1 - ph})`; g.beginPath(); g.arc(x, y, 3 + r() * 5, 0, 7); g.fill(); } g.restore();
 });
@@ -379,6 +388,14 @@ const VPALM = CK.makeHand([], CK.CONC(), null, 0.008); for (const m of [VPALM.pa
 const VARM = M(geo(...capsuleGeo(0.9, 0.1, 0.09, 16, 4)), CK.CONC(), 0.008);
 const MAGPOOL = new THREE.Mesh(new THREE.CircleGeometry(3.2, 40), new THREE.MeshBasicMaterial({ map: (() => { const tx = texCanvas(512, 512, (c, w, h) => { const r = rng(4); c.fillStyle = '#ff8a2a'; c.fillRect(0, 0, w, h); for (let i = 0; i < 60; i++) { c.fillStyle = r() < 0.5 ? '#1a0c08' : '#ffd070'; c.beginPath(); const x = r() * w, y = r() * h; c.moveTo(x, y); for (let k = 0; k < 6; k++) c.lineTo(x + (r() - 0.5) * 90, y + (r() - 0.5) * 90); c.fill(); } }); return tx; })(), fog: false })); scene.add(MAGPOOL); MAGPOOL.visible = false;
 const LAVAM = CK.toonT('#ff8a30', '#c0300a', { map: CK.TX.crust, ts: 6, emap: CK.TX.cracks, ecol: '#ffd070', eAmt: 1.2, rim: '#ffd0a0' });
+const PYLON = new THREE.Group(); {   /* a 20 m lattice power pylon: a known size beside the 30 m giant */
+  const pm = toon('#4a4a52', '#121216', { rim: '#ff9a60', rimAmt: 1 }), H2 = 20, b0 = 3.0, b1 = 0.8;
+  const pt = (sx, sy, h) => { const w = lerp(b0, b1, h / H2); return V3(sx * w, sy * w, h); };
+  const bar = (a2, b2, r) => { const m = M(geo(...capsuleGeo(a2.distanceTo(b2), r, r, 5, 1)), pm, 0.02); scene.remove(m); segPlace(m, a2, b2); PYLON.add(m); };
+  for (const [sx, sy] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) bar(pt(sx, sy, 0), pt(sx, sy, H2), 0.09);
+  for (let h = 0; h < H2; h += 2.5) for (const [s1, s2] of [[[1, 1], [1, -1]], [[1, -1], [-1, -1]], [[-1, -1], [-1, 1]], [[-1, 1], [1, 1]]]) { bar(pt(...s1, h), pt(...s2, h + 2.5), 0.04); bar(pt(...s2, h), pt(...s1, h + 2.5), 0.04); }
+  for (const h of [H2 - 1, H2 - 4]) bar(V3(-4.5, 0, h), V3(4.5, 0, h), 0.08);
+  scene.add(PYLON); PYLON.visible = false; }
 shot('s019', 0, (t, k) => {
   useSet('town', 'lava'); hideAll(); visG(GIANT, false);
   const P0c = TOWN_VOLC.peak, spot = P0c.clone().add(V3(cr2(), 0, -11.95));
@@ -399,6 +416,7 @@ shot('s019', 0, (t, k) => {
     CK.handVisible(VPALM, false); VARM.visible = false; visG(GIANT, true);
     const gy = 215; GIANT.home = [V3(0, gy, townTerrainH(0, gy) - 0.6), -Math.PI / 2]; GIANT.keys = [[0, P0({ hz: 0.72, lean: 0.12, LH: [0.1, 0.36, 0.66], RH: [0.1, -0.36, 0.66], LHc: CURL.fist, RHc: CURL.fist })]]; GIANT.face = [[[0, 'normal, level, dash']], [], []];
     GIANT._c.clear(); CK.poseGiant(GIANT, t); const J = CK.rigC(GIANT, t); GIANT.light.position.copy(J.neck).add(V3(0, -8, 0)); GIANT.light2.position.copy(J.hip).add(V3(0, -6, 0));
+    PYLON.visible = true; PYLON.position.set(-13, gy + 1, townTerrainH(-13, gy + 1) - 0.2); PYLON.rotation.z = 0.3;
     const u = EASE.io((k - 2.0) / 1.79); look(V3(3, gy - 27, townTerrainH(3, gy - 27) + 1.4), V3(-1, gy, townTerrainH(0, gy) + lerp(5, 24, u)), 22);
     townOut(t, 21);
     const base = chdXY(V3(-9, gy, townTerrainH(0, gy))), top = chdXY(V3(-9, gy, townTerrainH(0, gy) + 30)); const s = clamp((k - 2.1) / 0.8, 0, 1); const yTop = lerp(base[1], top[1], s);
@@ -420,8 +438,9 @@ const BIKE = new THREE.Group(); { const m = toon('#c8283a', '#5a0a14', { rim: '#
   const ch = M(geo(...tubeGeo([V3(-0.52, 0.03, 0.35), V3(-0.05, 0.03, 0.4), V3(-0.05, 0.03, 0.25), V3(-0.52, 0.03, 0.3)], 0.006, 5)), cm, 0.001); scene.remove(ch); BIKE.add(ch); scene.add(BIKE); }
 const GLOWPRINT = new THREE.Mesh(new THREE.CircleGeometry(1, 24), new THREE.MeshBasicMaterial({ color: hex('#ff8a30'), transparent: true, opacity: 0.85 })); scene.add(GLOWPRINT);
 const OOZE = M(geo(...ellipGeo(1, 1, 0.3, 20, 10)), LAVAM, 0.01); OOZE.castShadow = false; OOZE.receiveShadow = false;
+const OOZE2 = M(geo(...ellipGeo(1, 1, 0.3, 16, 8, (x, y, z) => [x + 0.12 * Math.sin(y * 5), y, z])), LAVAM, 0.01), OOZE3 = M(geo(...ellipGeo(1, 1, 0.3, 16, 8, (x, y, z) => [x, y + 0.1 * Math.sin(x * 6), z])), LAVAM, 0.01); OOZE2.visible = OOZE3.visible = false;
 shot('s021', 0, (t, k) => {
-  useSet('town', 'lava'); hideAll(); visG(GIANT, true); BIKE.visible = GLOWPRINT.visible = OOZE.visible = false;
+  useSet('town', 'lava'); hideAll(); visG(GIANT, true); BIKE.visible = GLOWPRINT.visible = OOZE.visible = OOZE2.visible = OOZE3.visible = false;
   const gy0 = 120, wk = CK.walkKeys(at('s021') - 1.0, 0, 6, { L: 0.62, T: 1.25, sw: 0.14, base: P0({ hz: 0.7, lean: 0.14, hp: 0.12, stepH: 0.2, LH: [0.14, 0.24, 0.7], RH: [0.14, -0.24, 0.7], LHc: CURL.fist, RHc: CURL.fist }), lift: 0.05 });
   GIANT.keys = wk; { const hx = keyed(wk, t).hx || 0, yy = gy0 - hx * 16.5; GIANT.home = [V3(0, gy0, townZ(yy) - 0.3), -Math.PI / 2]; } GIANT.face = [[[0, 'sleepy, level, dash']], [at('s021', 3.0), at('s021', 3.9)], [[0, 0, -0.3]]]; /* calm, almost sleepy: half lids, slow blinks (Vey's eyes) */ GIANT._c.clear(); CK.poseGiant(GIANT, t);
   const J = CK.rigC(GIANT, t); GIANT.light.position.copy(J.neck).add(V3(0, -10, -4)); GIANT.light2.position.copy(J.hip).add(V3(0, -8, -6));
@@ -430,7 +449,8 @@ shot('s021', 0, (t, k) => {
   else if (k < 4.3) { const hc = J.hc, fw = ap(J.Mh, 1, 0, 0); look(hc.clone().addScaledVector(fw, 11).add(ap(J.Mh, 0, 2.0, 0.2)), hc.clone().add(ap(J.Mh, 0, 0.6, 0.5)), 40); townOut(t, 23); }
   else if (k < 6.2) { const u = (k - 4.3) / 1.9, f = CK.rigC(GIANT, at('s021', 4.3)).anL.clone(), bp = V3(clamp(f.x + 3.2, -2.8, 2.8), f.y - 2.5, townZ(f.y - 2.5)); BIKE.visible = true; const sink = ss((u - 0.25) / 0.7); BIKE.position.copy(bp).add(V3(0, 0, 0.05 - 0.55 * sink)); BIKE.rotation.set(Math.PI / 2 - 0.1 - 0.35 * sink, 0.2 * sink, 0.3);
     OOZE.visible = true; OOZE.position.copy(bp).add(V3(-1.3 + 0.5 * u, 0.2, -0.06)); OOZE.scale.set(1.0 + 0.9 * u, 0.8 + 1.3 * u, 0.3 + 0.15 * u);   // a thin pool spreading on the asphalt, not a disc above it
-    GIANT._c.clear(); CK.poseGiant(GIANT, t); look(bp.clone().add(V3(-1.4, -3.6, 2.6)), bp.clone().add(V3(-0.4, 0.3, 0.2)), 28); townOut(t, 24); }
+    GIANT._c.clear(); CK.poseGiant(GIANT, t); OOZE2.visible = OOZE3.visible = true; OOZE2.position.copy(OOZE.position).add(V3(-0.9 - 0.6 * u, 0.9 + 0.5 * u, 0.01)); OOZE2.scale.set(0.7 + 0.6 * u, 0.9 + 0.5 * u, 0.3); OOZE3.position.copy(OOZE.position).add(V3(0.5 * u, -0.9 - 0.4 * u, 0.0)); OOZE3.scale.set(0.5 + 0.5 * u, 0.6 + 0.4 * u, 0.28);   /* lobed tongue, not a disc */
+    look(bp.clone().add(V3(-2.6, -6.8, 3.8)), bp.clone().add(V3(-0.8, 1.2, 0.6)), 26); townOut(t, 24); }
   else { const u = EASE.io((k - 6.2) / 1.76), base = V3(0, 20, townZ(20));
     kPose(t, [base.clone().add(V3(0.6, 0, 0)), Math.PI / 2], [[0, add(KH, { hp: -0.35, LH: [0.04, 0.22, 0.73], cL: 0.6 })]]);
     LI.home = [base.clone().add(V3(-0.5, 0.1, 0)), Math.PI / 2]; LI.keys = [[0, PK(LST, { hp: -0.35 })]]; lilia(t); LI.home = [L_BENCH, L_YAW]; LI.keys = LIKEYS;
@@ -442,7 +462,7 @@ SH.sort((a, b) => a[0] - b[0]);
 function renderFrame(t) {
   cache.clear(); for (const c of [BR, LI, VEYP, GIANT, ...FOLK]) c._c.clear();
   const [i, k] = chdShot(SH, t); const [, , fn] = SH[i];
-  CK.handVisible(VPALM, false); VARM.visible = false; MAGPOOL.visible = false; TROD1.visible = TROD2.visible = BRARM.visible = false; CK.handVisible(BRH, false); BIKE.visible = GLOWPRINT.visible = OOZE.visible = false; FORGE.fireK = 1;
+  CK.handVisible(VPALM, false); VARM.visible = false; MAGPOOL.visible = false; TROD1.visible = TROD2.visible = BRARM.visible = false; CK.handVisible(BRH, false); BIKE.visible = GLOWPRINT.visible = OOZE.visible = OOZE2.visible = OOZE3.visible = BURNT.visible = PYLON.visible = false; FORGE.fireK = 1;
   for (const j of JARS) { j.visible = true; } FORGE_LIVE.chalkM.map = CH_TEX.full; GHOSTMARK.visible = true; BARS.visible = false; for (const s of SHARDS) s.visible = false;
   fn(t, k);
 }
