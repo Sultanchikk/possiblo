@@ -220,7 +220,7 @@ KDEF.s008 = { home: KDEF.s005.home, ground: false, abs: true, pose: t => { const
 function rideXF(t) { if (!RIDE0) return null; const F = shinFrame(t); const dq = F.q.clone().multiply(RIDE0.q.clone().invert()); return { pivot: RIDE0.a, q: dq, off: F.a.clone().sub(RIDE0.a) }; }
 SHOT.s008 = (t, tl) => { kUse('s008'); GIANT_ON = true; GIANT.home = [GH0, -Math.PI / 2]; GIANT.keys = gStep; KXF = rideXF;
   const gy = 37 - 6, gz = townZ(gy);
-  return { cam: [V3(4.8, 20, townZ(20) + 1.2), V3(-1.8, 33, townZ(33) + 6), 17] }; };
+  return { cam: [V3(4.8, 20, townZ(20) + 1.2), V3(-1.8, 33, townZ(33) + 6), 17], krim: 60 }; };
 // ---------------------------------------------------------------- s009a-d: heat climbs the steel arm, the arm sags like toffee
 KDEF.s009a = KDEF.s008;
 SHOT.s009a = (t, tl) => { kUse('s009a'); GIANT_ON = true; GIANT.home = [GH0, -Math.PI / 2]; GIANT.keys = gStep; KXF = rideXF;
@@ -258,12 +258,12 @@ const KALL = new Set(KPARTS), GALL = new Set(GIANT.all);
 function heatOf(m) { if (KHOT.has(m) || m === TOFFEE) return m === KC.o.uaL ? 0.5 : 0.66; if (KALL.has(m) || m.parent && KALL.has(m.parent)) return 0.17; if (GALL.has(m)) return 1; if (m === HAMMER || HAMMER.children.includes(m)) return 0.2;
   if (m.material && m.material.isMeshBasicMaterial && m.material.color && m.material.color.r > 0.8 && m.material.color.g < 0.7) return 0.9; return 0.07; }
 function thermalRender(spot) { return t2 => { for (const s of STEAM) s.visible = false; if (TOWN_LIVE.rain) TOWN_LIVE.rain.visible = false; FX.thermal(heatOf, { spot, max: 1200, min: 0, seed: t2 }); if (TOWN_LIVE.rain) TOWN_LIVE.rain.visible = true; }; }
-KDEF.s010 = { home: [KDROP, KDYAW], ground: true, pose: tl => add(DROOP, { hp: 0.18, hyw: 0.12 }) };
+KDEF.s010 = { home: [KDROP, KDYAW], ground: true, pose: tl => add(DROOP, { hp: 0.18 + 0.05 * Math.sin(tl * 1.3), hyw: 0.12 - 0.15 * ss((tl - 1.5) / 0.8), hx: 0.03 * Math.sin(tl * 0.9), roll: 0.04 * Math.sin(tl * 0.9), LH: [0.52, 0.2, 1.24 - 0.04 * ss(tl / 3)] }) };
 SHOT.s010 = (t, tl) => { kUse('s010'); TOFF = () => 1; GIANT_ON = true; GIANT.home = [GH1, -Math.PI / 2]; GIANT.keys = gAfter;
   const J = kJ(t), f = facing(J), right = V3(f.y, -f.x, 0), tg = J.hip.clone().add(V3(0, 0, 0.35)), arm = J.elL.clone().lerp(J.wrL, 0.6);
-  return { cam: [tg.clone().addScaledVector(f, 3.0).addScaledVector(right, -1.4).add(V3(0, 0, 0.1)), tg.clone().add(V3(0, 0, 0.2)), 30], toffee: 1, noRain: true, noGrade: true,
+  return { cam: [tg.clone().addScaledVector(f, 3.0 - 0.45 * EASE.io(tl / 3.8)).addScaledVector(right, -1.4 + 0.3 * EASE.io(tl / 3.8)).add(V3(0, 0, 0.1)), tg.clone().add(V3(0, 0, 0.3)), 30 + 4 * EASE.io(tl / 3.8)], toffee: 1, noRain: true, noGrade: true,
     render: thermalRender(arm),
-    over: [t2 => FX.odometer(t2, { t0: 17.8, dur: 1.0, value: 600, suffix: '°C', sep: ',', at: (() => { const [x, y] = prj(arm); return [x + 120, y - 60]; })(), size: 100, hold: 2.25 })] }; };
+    over: [t2 => FX.odometer(t2, { t0: 17.8, dur: 1.0, value: 600, suffix: '°C', sep: ',', at: [W * 0.6, H * 0.6], anchor: arm, size: 100, hold: 2.25 })] }; };
 KDEF.s011 = KDEF.s010;
 SHOT.s011 = (t, tl) => { kUse('s011'); TOFF = () => 1; GIANT_ON = true; GIANT.home = [GH1, -Math.PI / 2]; GIANT.keys = gAfter;
   const J = kJ(t), GJ = CK.rigC(GIANT, t), u = EASE.io(clamp((tl - 0.1) / 1.4, 0, 1));
@@ -408,7 +408,7 @@ SHOT.s023 = (t, tl) => { kUse('s023'); HOME.K = [BR.k.clone(), BR.kyaw]; KGROUND
   LIL.face = [[[0, 'normal, frown, dash']], [], []];
   CK.fit(LIL, 'R', t, KC.o.glL.position.clone().lerp(rig('K', t).wrL, 0.35), CK.palmAt(LIL, 'R'), 1);
   const J = kJ(t), hp = KC.o.glL.position.clone().lerp(J.wrL, 0.5);
-  return { cam: [hp.clone().add(V3(-0.12, -0.6, 0.06)), hp.clone().add(V3(0, 0, -0.02)), 36], crack: t < 42.7 ? 1 : 0,
+  return { krim: 14, cam: [hp.clone().add(V3(-0.12, -0.6, 0.06)), hp.clone().add(V3(0, 0, -0.02)), 36], crack: t < 42.7 ? 1 : 0,
     post: [t2 => FX.touchCount(t2, Object.assign({ at: hp }, TC3))] }; };
 
 // ================================================================ the crowd's extras: a child on a man's shoulders, a dog under an arm, a suitcase dragged

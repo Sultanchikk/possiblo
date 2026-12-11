@@ -295,6 +295,7 @@ const FRAME = { set: () => ['town'], pre: () => {}, crowd: () => {}, post3d: () 
 let FREEZES = [], POPS = [], STICKERS = [], CASTS = [];
 const twarp = t => { for (const [a, d] of FREEZES) if (t >= a && t < a + d) return a; return t; };
 let marksAfter = false;
+const KRIM = new THREE.PointLight(hex('#cfe0ff'), 0, 4, 1.2); scene.add(KRIM);
 function renderFrame(t0) {
   const t = twarp(t0);
   cache.clear(); for (const c of [LIL, GIANT, BRAM, ...CASTS]) c._c.clear();
@@ -317,6 +318,8 @@ function renderFrame(t0) {
   setVis(LIL, LIL_ON); if (LIL_ON) CK.pose(LIL, t);
   setVis(GIANT, GIANT_ON); if (GIANT_ON) { CK.poseGiant(GIANT, t); if (res.giantXF) res.giantXF(t); }
   FRAME.crowd(t); FRAME.post3d(t, res);
+  // a rim light that separates Kirito from a dark background (res.krim = intensity; it sits behind him, away from the camera)
+  KRIM.intensity = res.krim || 0; if (KRIM.intensity > 0) { const J = rig('K', story(t)), back = J.hip.clone().sub(V3(res.cam[0].x, res.cam[0].y, J.hip.z)).normalize(); KRIM.position.copy(J.neck).addScaledVector(back, 1.2).add(V3(0, 0, 0.6)); }
   steamFx(t); flameFx(t, res.flames || []);
   // camera, set life, render
   if (globalThis.DBGCAM) res.cam = globalThis.DBGCAM(t, res.cam);
