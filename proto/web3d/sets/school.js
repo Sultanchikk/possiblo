@@ -1,5 +1,7 @@
 // sets/school.js: set `school_corridor` (film absorb_touch; helper bx-fx). Built in code, all names invented.
-// Include in a chunk scene:  //#include sets/school.js   then call once:  schoolBuild();   (sets background + fog, builds the set and its lights)
+// Include in a chunk scene:  //#include sets/school.js   then call once:  schoolBuild();
+// Several sets in one chunk: every object of this set (lights too) lives under SCHOOL_ROOT; per shot call schoolShow(true|false):
+//   it toggles the whole set and, when shown, puts this set's background and fog back on the scene. schoolOverlay draws nothing while hidden.   (sets background + fog, builds the set and its lights)
 // Every frame:  schoolLive(t)  before gl.render (animated parts);  after drawing the render to the canvas:  schoolOverlay(t)  then  schoolGrade(seed).
 //   schoolOverlay(t): nothing yet (kept for symmetry)
 // Plan (metres, Z up): corridor x -1.6..1.6, y 0..24, ceiling 3.0; lockers numbered from 101 along both walls; classroom doors left y 6 and 14, right y 10; windows in the end wall y = 24 (June sun); steel bin at (1.0, 16.5), bench at (-1.0, 18.6).
@@ -12,8 +14,11 @@
 // a steel bin (dented), a bench, fire extinguisher, ceiling tiles + tube fittings, a ball on the floor. Plan (m, Z up): corridor x -1.6..1.6,
 // y 0..24, ceiling 3.0; windows in the end wall y = 24; lockers on both walls; doors at y 6, 14 (left) and 10 (right).
 const SCHOOL_SET = await (async () => {
+  const ROOT = new THREE.Group(); ROOT.name = 'school'; scene.add(ROOT); let BG = null, FOG = null;
+  const adopt = n => { for (const o of scene.children.slice(n)) if (o !== ROOT) ROOT.add(o); };   // everything this set adds goes under ROOT
+  const n00 = scene.children.length;
   const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;
-  function env() { scene.background = hex('#cfe0ea'); scene.fog = new THREE.FogExp2(hex('#cbd8de'), 0.025); }
+  function env() { scene.background = hex('#cfe0ea'); scene.fog = new THREE.FogExp2(hex('#cbd8de'), 0.025); BG = scene.background; FOG = scene.fog; }
   const CW = 1.6, CL = 24, CHT = 3.0, R0 = rng(404);
   const rep = (t, x, y) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(x, y); return t; };
   const TX = {
@@ -96,9 +101,13 @@ const SCHOOL_SET = await (async () => {
     g.save(); const vg = g.createRadialGradient(W / 2, H / 2, H * 0.45, W / 2, H / 2, H * 1.05); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(10,16,24,.5)'); g.fillStyle = vg; g.fillRect(0, 0, W, H); g.restore();
     const r = rng(seed); g.save(); g.globalCompositeOperation = 'overlay'; g.globalAlpha = 0.05; g.drawImage(grainC, -r() * 300, -r() * 300, W + 600, W + 600); g.restore();
   }
-  return { env, build, lighting, live: t => { live(t); }, overlay: (t, o = {}) => { ; }, grade };
+  adopt(n00);   // objects made when the file was included (spray, glints...)
+  const show = v => { ROOT.visible = v; if (v && BG) { scene.background = BG; scene.fog = FOG; } };
+  return { root: ROOT, show, adopt, env, build, lighting, live: t => { live(t); }, overlay: (t, o = {}) => { if (!ROOT.visible) return; ; }, grade };
 })();
-function schoolBuild() { SCHOOL_SET.env(); SCHOOL_SET.build(); SCHOOL_SET.lighting(); }
+function schoolBuild() { const n = scene.children.length; SCHOOL_SET.env(); SCHOOL_SET.build(); SCHOOL_SET.lighting(); SCHOOL_SET.adopt(n); }
+function schoolShow(v) { SCHOOL_SET.show(v); }   // hide/show the whole set (lights included) and put its background + fog on the scene
+const SCHOOL_ROOT = SCHOOL_SET.root;
 function schoolLive(t) { SCHOOL_SET.live(t); }
 function schoolOverlay(t, o) { SCHOOL_SET.overlay(t, o); }
 function schoolGrade(seed) { SCHOOL_SET.grade(seed); }

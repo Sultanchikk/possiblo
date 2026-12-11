@@ -1,5 +1,7 @@
 // sets/square.js: set `town_square` (film absorb_touch; helper bx-fx). Built in code, all names invented.
-// Include in a chunk scene:  //#include sets/square.js   then call once:  squareBuild();   (sets background + fog, builds the set and its lights)
+// Include in a chunk scene:  //#include sets/square.js   then call once:  squareBuild();
+// Several sets in one chunk: every object of this set (lights too) lives under SQUARE_ROOT; per shot call squareShow(true|false):
+//   it toggles the whole set and, when shown, puts this set's background and fog back on the scene. squareOverlay draws nothing while hidden.   (sets background + fog, builds the set and its lights)
 // Every frame:  squareLive(t)  before gl.render (animated parts);  after drawing the render to the canvas:  squareOverlay(t)  then  squareGrade(seed).
 //   squareOverlay(t): pigeons (2D, after the render; the fountain spray is 3D and runs in squareLive)
 // Plan (metres, Z up): fountain at the origin (basin r 2.5, rim top z 0.7, column to z 2.7); 7 market stalls on a ring r 7.2; houses on a ring r 14..19 (shop fronts face the centre); the road north (+Y) climbs between two rows of houses toward the volcano backdrop (y 188).
@@ -13,8 +15,11 @@
 // Live: fountain spray, flags and awnings flapping, pigeons, fish-ice steam. Plan (m, Z up): fountain at the origin (basin r 2.4);
 // stalls on a ring r 6..8; houses on a ring r 12..14; the road leaves north (+Y) up toward the volcano.
 const SQUARE_SET = await (async () => {
+  const ROOT = new THREE.Group(); ROOT.name = 'square'; scene.add(ROOT); let BG = null, FOG = null;
+  const adopt = n => { for (const o of scene.children.slice(n)) if (o !== ROOT) ROOT.add(o); };   // everything this set adds goes under ROOT
+  const n00 = scene.children.length;
   const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;
-  function env() { scene.background = hex('#b8bec4'); scene.fog = new THREE.FogExp2(hex('#aeb4ba'), 0.018); }
+  function env() { scene.background = hex('#b8bec4'); scene.fog = new THREE.FogExp2(hex('#aeb4ba'), 0.018); BG = scene.background; FOG = scene.fog; }
   const R0 = rng(303);
   const rep = (t, x, y) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(x, y); return t; };
   const TX = {
@@ -185,9 +190,13 @@ const SQUARE_SET = await (async () => {
     g.save(); const vg = g.createRadialGradient(W / 2, H / 2, H * 0.5, W / 2, H / 2, H * 1.1); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(10,12,16,.45)'); g.fillStyle = vg; g.fillRect(0, 0, W, H); g.restore();
     const r = rng(seed); g.save(); g.globalCompositeOperation = 'overlay'; g.globalAlpha = 0.05; g.drawImage(grainC, -r() * 300, -r() * 300, W + 600, W + 600); g.restore();
   }
-  return { env, build, lighting, live: t => { spray(t); live(t); }, overlay: (t, o = {}) => { pigeons(t); }, grade };
+  adopt(n00);   // objects made when the file was included (spray, glints...)
+  const show = v => { ROOT.visible = v; if (v && BG) { scene.background = BG; scene.fog = FOG; } };
+  return { root: ROOT, show, adopt, env, build, lighting, live: t => { spray(t); live(t); }, overlay: (t, o = {}) => { if (!ROOT.visible) return; pigeons(t); }, grade };
 })();
-function squareBuild() { SQUARE_SET.env(); SQUARE_SET.build(); SQUARE_SET.lighting(); }
+function squareBuild() { const n = scene.children.length; SQUARE_SET.env(); SQUARE_SET.build(); SQUARE_SET.lighting(); SQUARE_SET.adopt(n); }
+function squareShow(v) { SQUARE_SET.show(v); }   // hide/show the whole set (lights included) and put its background + fog on the scene
+const SQUARE_ROOT = SQUARE_SET.root;
 function squareLive(t) { SQUARE_SET.live(t); }
 function squareOverlay(t, o) { SQUARE_SET.overlay(t, o); }
 function squareGrade(seed) { SQUARE_SET.grade(seed); }

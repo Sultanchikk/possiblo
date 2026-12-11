@@ -1,5 +1,7 @@
 // sets/home.js: set `apartment_home` (film absorb_touch; helper bx-fx). Built in code, all names invented.
-// Include in a chunk scene:  //#include sets/home.js   then call once:  homeBuild();   (sets background + fog, builds the set and its lights)
+// Include in a chunk scene:  //#include sets/home.js   then call once:  homeBuild();
+// Several sets in one chunk: every object of this set (lights too) lives under HOME_ROOT; per shot call homeShow(true|false):
+//   it toggles the whole set and, when shown, puts this set's background and fog back on the scene. homeOverlay draws nothing while hidden.   (sets background + fog, builds the set and its lights)
 // Every frame:  homeLive(t)  before gl.render (animated parts);  after drawing the render to the canvas:  homeOverlay(t)  then  homeGrade(seed).
 //   homeOverlay(t): kettle steam (2D, after the render)
 // Plan (metres, Z up): front door in the wall y = 0 facing +Y (brass lever at (0.27, 0.07, 1.04)); hall x -0.75..0.75, y 0..5.2, ceiling 2.6; kitchen doorway in the right wall (x = 0.75) at y 1.7..2.6; kitchen to x = 3.6 (window, stove + kettle at (2.26, 3.18)); living room beyond y = 5.2 (TV, sofa).
@@ -15,8 +17,11 @@
 // Plan (metres, Z up): front door in the wall y = 0 facing +Y; hall x -0.75..0.75, y 0..5.2, ceiling 2.6;
 // kitchen doorway in the right wall (x = 0.75) at y 1.7..2.6, kitchen x 0.75..3.6; living room opening at y = 5.2.
 const HOME_SET = await (async () => {
+  const ROOT = new THREE.Group(); ROOT.name = 'home'; scene.add(ROOT); let BG = null, FOG = null;
+  const adopt = n => { for (const o of scene.children.slice(n)) if (o !== ROOT) ROOT.add(o); };   // everything this set adds goes under ROOT
+  const n00 = scene.children.length;
   const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;
-  function env() { scene.background = hex('#2a1c14'); scene.fog = new THREE.FogExp2(hex('#c79a6a'), 0.012); }
+  function env() { scene.background = hex('#2a1c14'); scene.fog = new THREE.FogExp2(hex('#c79a6a'), 0.012); BG = scene.background; FOG = scene.fog; }
   const HW = 0.75, HL = 5.2, CH_ = 2.6;
   const R0 = rng(101);
   const wrap = (t, rx, ry) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); return t; };
@@ -231,9 +236,13 @@ const HOME_SET = await (async () => {
     const r = rng(seed); g.save(); g.globalCompositeOperation = 'overlay'; g.globalAlpha = 0.05; g.drawImage(grainC, -r() * 300, -r() * 300, W + 600, W + 600); g.restore();
   }
   // ---------------------------------------------------------------- cameras (stills at t = 0, 1, 2, 3, 4)
-  return { env, build, lighting, live: t => { live(t); }, overlay: (t, o = {}) => { steam(t); }, grade };
+  adopt(n00);   // objects made when the file was included (spray, glints...)
+  const show = v => { ROOT.visible = v; if (v && BG) { scene.background = BG; scene.fog = FOG; } };
+  return { root: ROOT, show, adopt, env, build, lighting, live: t => { live(t); }, overlay: (t, o = {}) => { if (!ROOT.visible) return; steam(t); }, grade };
 })();
-function homeBuild() { HOME_SET.env(); HOME_SET.build(); HOME_SET.lighting(); }
+function homeBuild() { const n = scene.children.length; HOME_SET.env(); HOME_SET.build(); HOME_SET.lighting(); HOME_SET.adopt(n); }
+function homeShow(v) { HOME_SET.show(v); }   // hide/show the whole set (lights included) and put its background + fog on the scene
+const HOME_ROOT = HOME_SET.root;
 function homeLive(t) { HOME_SET.live(t); }
 function homeOverlay(t, o) { HOME_SET.overlay(t, o); }
 function homeGrade(seed) { HOME_SET.grade(seed); }
