@@ -623,7 +623,7 @@ shot(41.9, 44.44, 'forge:fire', (k, d) => {
   const J = K(k, [bar.clone().add(V3(0.5, -0.32, 0)), 2.55], [[0, add(KST, { LH: [0.5, 0.06, 0.86], cL: 0.6, lean: 0.36, hp: 0.3 })]], [[[0, 'gritZ'], [0.9, 'restK', 0.5]], [], [[0, 0.3, -0.5]]], { bareL: true, bareR: true, mat: ['hot', 'iron', 0.36, 'tipL'] , clipShoulder: true, sleevesUp: true });   /* sleeve up: the glowing forearm joins hand to arm */
   // move the iron arm down in steps (Bram's hands guide it at the wrist and elbow)
   const z = dip(k); for (const n of ['glL', 'thL', 'th2L', 'nl0L', 'nl1L', 'nl2L', 'nl3L', 'f0aL', 'f0bL', 'f1aL', 'f1bL', 'f2aL', 'f2bL', 'f3aL', 'f3bL', 'faL', 'cuffL']) KC.o[n].position.z -= z;
-  B(k, [bar.clone().add(V3(-0.1, -0.6, 0)), 0.95], [[0, P0({ lean: 0.3, hz: 0.7, hp: 0.3, RHc: CURL.hold, LHc: CURL.hold })]], [[[0, 'normal, level, dash']], [1.8], [[0, 0, -0.6]]],
+  B(k, [bar.clone().add(V3(-0.38, -0.45, 0)), 0.75], [[0, P0({ lean: 0.38, hz: 0.7, hp: 0.3, RHc: CURL.hold, LHc: CURL.hold })]], [[[0, 'normal, level, dash']], [1.8], [[0, 0, -0.6]]],
     { hammer: false, ht: { R: () => [J.wrL.clone().add(V3(0, 0, 0.05 - z)), 1] } });   /* one hand guides the wrist; he stands upright beside the barrel, his head clear of Kirito's */
   steam(k, bar.clone().add(V3(0, 0, 0.85)), [0.3, 0.3], 9, { size: 0.3, rise: 0.6, op: 0.35, rate: 0.3, drift: 0.15 });
   look(bar.clone().add(V3(-0.15, 1.2, 1.35)), bar.clone().add(V3(0.25, -0.4, 1.05)), 24);   // across the barrel at its height: the glowing arm dips, both faces (heads apart, not one double blob)
