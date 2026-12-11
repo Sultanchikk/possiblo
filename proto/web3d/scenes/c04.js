@@ -749,8 +749,9 @@ shot(72.55, 74.75, 'tomb', (k, d) => {
   PROP.pans.forEach(pg => { const sd = pg.userData.sd; pg.position.set(sd * 0.7 * Math.cos(tilt), 0, 1.3 - sd * 0.7 * Math.sin(tilt) - 0.47); });
   const gold = PROP.pans[0].position.clone().add(S0), dpan = PROP.pans[1].position.clone().add(S0); const fly = clamp((k - drop - 0.12) / 0.8, 0, 1);
   PROP.coins.forEach((c, i) => { c.visible = true; const r = rng(i + 1); const base = gold.clone().add(V3((r() - 0.5) * 0.25, (r() - 0.5) * 0.25, 0.04 + (i % 5) * 0.012));
-    c.position.copy(base.add(V3((r() - 0.5) * 1.2 * fly, -0.4 * fly * r(), 1.6 * fly - 3.6 * fly * fly + 0))); c.position.z = Math.max(0.01, c.position.z); c.rotation.set(fly * 9 * r(), fly * 7, 0); });
-  PROP.cup.visible = true; PROP.cup.position.copy(gold.clone().add(V3(-0.6 * fly, 0, 0.1 + 1.2 * fly - 2.6 * fly * fly))); PROP.cup.position.z = Math.max(0.06, PROP.cup.position.z); PROP.cup.rotation.y = fly * 4;
+    const fl = i % 4 === 0 ? fly : 0;   /* only a few coins bounce off; the heap stays in the rising pan */
+    c.position.copy(base.add(V3((r() - 0.5) * 0.6 * fl, -0.3 * fl * r(), Math.max(0, 0.6 * fl - 0.9 * fl * fl)))); if (fl > 0.99) c.position.z = Math.max(0.01, c.position.z); c.rotation.set(fl * 9 * r(), fl * 7, 0); });
+  PROP.cup.visible = true; PROP.cup.position.copy(gold.clone().add(V3(0.05, 0.02, 0.1))); PROP.cup.rotation.y = 0.3;   /* the goblet stays on the heap */
   PROP.dagger.visible = false; PROP.dagger2.visible = true; const dz = k < drop ? lerp(1.0, 0.05, clamp(k / drop, 0, 1) ** 2) : 0.05; PROP.dagger2.position.copy(dpan.clone().add(V3(-0.12, 0, dz))); PROP.dagger2.rotation.set(Math.PI / 2, 0, 0);
   look(V3(0, -4.4, 1.5), V3(0, -1.9, 1.0), 30);
   over(() => popText(k, { t0: drop, dur: 0.5, text: 'THUNK', at: P2(dpan.clone().add(V3(0, 0, 0.4))), px: 80, col: '#ffffff' }));
