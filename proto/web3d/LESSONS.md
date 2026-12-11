@@ -144,3 +144,7 @@ Every session adds what it learned here, so the next session starts smarter. New
 - Scale did not read (4 m Vey the size of a door, 30 m giant behind a house) (×2) → put a known-size object (door, house storey, the other character) in the same frame, and keep the camera low and close.
 - Story beats were missing although the shot "worked" (×many) → read the shot-table note clause by clause against the still. Each clause needs a visible picture.
 - Critics mapped frames to the wrong shots → always give the critic the real shot times from `shots.js`, not the yml `t0`.
+- (ch-e, round 3) **Heat glow on cloth:** a hand-heat shell over the sleeve meshes drew a noisy orange camouflage and z-fought (critics' #1 in c10 and c11) → heat shells on the hands only, inflated 4 %; frame hot-hand inserts on the raised fist, not the sleeve.
+- (ch-e) **Effects follow the skin rule too:** cracks and fire on the hoodie read as "a cracked sweater" once clothes keep their colour → cracks on the face (head-sphere mapping), fire on hands/forearms.
+- (ch-e) **Overlay fade timing:** a ring re-shown in a later insert with `fadeAt` measured from its first start had already faded (c12 s029 showed no rings) → for a recap insert set fadeAt beyond the shot.
+- (ch-e) **Black on black:** a close-up of two black hands on a black face reads as nothing (c12 s030 attempt) → keep such contacts in a medium shot against a lighter background, or rim-light the hands.
