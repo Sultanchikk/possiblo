@@ -91,7 +91,7 @@ const VEY = CK.person('vey', { home: [V3(VX + 0.72, VYp - 0.1, 0), -Math.PI / 2 
   face: [[[0, 'normal, sad, dash'], [10.2, 'rage, frown, zigzag', 0.15], [12.3, 'normal, level, dash', 0.4]], [9.4], [[9.6, 0.4, 0]]] });
 const POST_AT = t => V3(VX, VYp, 1.55 + (VEY.s(t) - 1.62) * 0.5);
 CK.hold(VEY, 'R', t => { const w = ss((t - 9.9) / 0.3); return [POST_AT(t).add(V3(0.2, -0.05, -0.05)), w]; }); VEY.gripDir = { R: t => t > 9.9 ? V3(0, 0, 1) : null };
-HOME.K = [V3(VX + 2.7, VYp + 2.2, 0), -2.35];   // behind Vey, facing him and three-quarter to the camera
+HOME.K = [V3(VX + 2.1, VYp + 1.3, 0), -2.4];   // behind Vey, facing him and three-quarter to the camera
 KEYS = { K: [[0, P({ twist: 0, lean: 0.02, hz: 0.8, hp: -0.2, LF: [0.02, 0.12], RF: [-0.04, -0.12], LH: [0.04, 0.21, 0.72], RH: [0.04, -0.21, 0.72], idle: 1, poleL: [-0.3, 0.3, -1], poleR: [-0.3, -0.3, -1] })],
   [10.95, P({ twist: 0, lean: 0.02, hz: 0.8, hp: -0.2, LF: [0.02, 0.12], RF: [-0.04, -0.12], LH: [0.04, 0.21, 0.72], RH: [0.04, -0.21, 0.72], idle: 1, poleL: [-0.3, 0.3, -1], poleR: [-0.3, -0.3, -1] })],
   [11.1, P({ twist: 0.1, lean: -0.2, hz: 0.76, hp: -0.35, hx: -0.14, LF: [0.02, 0.12], RF: [-0.32, -0.13], LH: [0.16, 0.2, 1.08], RH: [0.18, -0.18, 1.05], idle: 1, poleL: [-0.3, 0.6, -0.8], poleR: [-0.3, -0.6, -0.8] }), 'out'],

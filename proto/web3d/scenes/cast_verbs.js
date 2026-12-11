@@ -170,7 +170,7 @@ const STM = []; function steam(t) {
   const t0 = 6.62, k = t - t0; for (const s of STM) s.visible = false; if (k < 0) return; const r = rng(77);
   for (let n = 0; n < 30; n++) { let m = STM[n]; if (!m) { const mat = new THREE.SpriteMaterial({ map: PUFF, color: hex('#f0ece8'), transparent: true, opacity: 0.5, depthWrite: false }); m = new THREE.Sprite(mat); m.visible = false; scene.add(m); STM.push(m); }
     const d = r() * 0.5, kk = k - d; if (kk < 0) continue; const rr = 0.05 + kk * (0.25 + r() * 0.2); const S0 = STEAM_AT || V3(BAR.x, BAR.y, 0.75); m.position.set(S0.x + (r() - 0.5) * 0.12 * (1 + kk * 3) + kk * 0.08, S0.y + (r() - 0.5) * 0.12 * (1 + kk * 3), 0.78 + kk * (0.7 + r() * 0.6)); m.scale.setScalar(rr * 1.6);
-    m.material.opacity = clamp(0.55 - kk * 0.35, 0, 0.55); m.visible = true; }
+    m.material.opacity = clamp(0.32 - kk * 0.22, 0, 0.32) * (1 - 0.6 * clamp(kk, 0, 1)); m.visible = true; }
 }
 
 // ---------------------------------------------------------------- cameras per shot
