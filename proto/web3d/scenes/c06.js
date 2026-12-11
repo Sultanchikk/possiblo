@@ -242,7 +242,7 @@ const S = (a, b, id, set, o) => SH.push(Object.assign({ a, b, id, set, dof: 0, f
 const vAt = (t, k = 0.93) => { const J = CK.rigC(vey, t); return J; };
 const kidPos = () => CK.rigC(kid, 19.6).hc;
 // s001 high crane from the fountain side, he walks toward us; it sinks as the crowd opens in a V around the long dark coat
-S(0.0, 2.1, 'c06_s001', 'square', { cam: (t, u) => { const e = EASE.io(u), p = VS.clone().addScaledVector(VDIR, VL * clamp(t / V_ARRIVE, 0, 1)), sd = V3(-VDIR.y, VDIR.x, 0); look(p.clone().addScaledVector(VDIR, 6.6).addScaledVector(sd, -1.3).add(V3(0, 0, 3.6 - 1.0 * e)), p.clone().addScaledVector(VDIR, 0.8).add(V3(0, 0, 1.1)), 30); } });
+S(0.0, 2.1, 'c06_s001', 'square', { cam: (t, u) => { const e = EASE.io(u), p = VS.clone().addScaledVector(VDIR, VL * clamp(t / V_ARRIVE, 0, 1)), sd = V3(-VDIR.y, VDIR.x, 0); look(p.clone().addScaledVector(VDIR, 4.2).addScaledVector(sd, -1.0).add(V3(0, 0, 8.5 - 1.2 * e)), p.clone().addScaledVector(VDIR, 1.4), 24); }   /* steep crane (~60 deg): the lane opening in the crowd reads from above, his face stays hidden until s003 */ });
 // s002 over the shoulder from behind the hardware stall: Kirito and Lilia turn as the coat passes behind them
 S(2.1, 3.6, 'c06_s002', 'square', { cam: (t, u) => look(V3(-4.15, -2.95, 1.45), V3(-5.45, -4.5, 1.3), 30), dof: 2, fg: () => K_ALL().concat(C_ALL(lil), [book]) });
 // s003 THE REVEAL: low, below his chin; the head turns with a grind; grit trickles; push to the eyes
