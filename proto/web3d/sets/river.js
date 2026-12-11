@@ -45,12 +45,12 @@ function buildRiver() {
     const gm = toon('#ffffff', '#3a3034', { map: gT, rimAmt: 0, mid: '#6a5e5c', step: 0.32 }); gm.vertexColors = true; RIVER_LIVE.groundM = gm;
     const gr = new THREE.Mesh(g2, gm); gr.receiveShadow = true; scene.add(gr); }
   // water: a mirror under a dark see-through layer (ripples and foam in the alpha), current streaks
-  { const refl = new Reflector(new THREE.PlaneGeometry(320, 30), { textureWidth: W / 2, textureHeight: H / 2, color: 0x6a6a74, clipBias: 0.003 }); refl.position.set(0, 0, -0.01); scene.add(refl);
+  { const refl = new Reflector(new THREE.PlaneGeometry(320, 40), { textureWidth: W / 2, textureHeight: H / 2, color: 0x6a6a74, clipBias: 0.003 }); refl.position.set(0, 0, -0.01); scene.add(refl);
     const wT = texCanvas(1024, 256, (c, w, h) => { const rr = rng(8); c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); for (let i = 0; i < 500; i++) { c.fillStyle = `rgba(0,0,0,${rr() * 0.12})`; c.fillRect(rr() * w, rr() * h, 20 + rr() * 120, 1 + rr() * 2); } });
     const aT = texCanvas(512, 128, (c, w, h) => { const rr = rng(9); c.fillStyle = '#b8b8b8'; c.fillRect(0, 0, w, h); for (let i = 0; i < 260; i++) { c.fillStyle = `rgba(60,60,60,${rr() * 0.5})`; c.fillRect(rr() * w, rr() * h, 10 + rr() * 60, 1 + rr() * 3); } for (let i = 0; i < 120; i++) { c.fillStyle = `rgba(255,255,255,${rr() * 0.5})`; c.fillRect(rr() * w, rr() * h, 6 + rr() * 30, 1); } });
     for (const tx of [wT, aT]) { tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(8, 1); }
     const wm = toon('#2a2c34', '#101118', { map: wT, rimAmt: 0, step: 0.3, mid: '#1c1e26' }); wm.transparent = true; wm.alphaMap = aT; wm.depthWrite = false; RIVER_LIVE.waterM = wm; RIVER_LIVE.waterT = [wT, aT];
-    const w2 = new THREE.Mesh(new THREE.PlaneGeometry(320, 30), wm); w2.position.set(0, 0, 0.005); w2.receiveShadow = true; scene.add(w2); }
+    const w2 = new THREE.Mesh(new THREE.PlaneGeometry(320, 40), wm); w2.position.set(0, 0, 0.005); w2.receiveShadow = true; scene.add(w2); }
   // the bridge: three arches extruded across its width (local shape: u along the bridge = world y, v up; extruded along world x)
   const stM = toon('#ffffff', '#2e2826', { map: riverStoneTex(3), rim: '#ffb890', rimAmt: 0.35, mid: '#6a605a', step: 0.34 }); stM.map.wrapS = stM.map.wrapT = THREE.RepeatWrapping; stM.map.repeat.set(0.25, 0.25);
   { const s = new THREE.Shape(); s.moveTo(-RIVER_BL / 2, -2.5); s.lineTo(RIVER_BL / 2, -2.5); s.lineTo(RIVER_BL / 2, RIVER_DECK); s.lineTo(-RIVER_BL / 2, RIVER_DECK); s.closePath();
@@ -66,8 +66,8 @@ function buildRiver() {
     const sett = texCanvas(256, 256, (c, w, h) => { const rr = rng(11); c.fillStyle = '#4a4440'; c.fillRect(0, 0, w, h); for (let row = 0; row < 8; row++) for (let k = 0; k < 6; k++) { const v = 0.7 + rr() * 0.4; c.fillStyle = `rgb(${Math.round(130 * v)},${Math.round(124 * v)},${Math.round(116 * v)})`; c.fillRect(k * 43 + (row % 2) * 21 + 2, row * 32 + 2, 39, 28); } });
     sett.wrapS = sett.wrapT = THREE.RepeatWrapping; sett.repeat.set(3, 18);
     const dk = new THREE.Mesh(new THREE.PlaneGeometry(RIVER_BW - 0.6, RIVER_BL + 10), toon('#ffffff', '#2a2428', { map: sett, rimAmt: 0, mid: '#6a6260' })); dk.position.set(0, 0, RIVER_DECK + 0.01); dk.receiveShadow = true; scene.add(dk);
-    const cop = toon('#c8beac', '#3e3834', { rim: '#ffd0a8', rimAmt: 0.5, mid: '#8a8274' });
-    for (const sx of [-1, 1]) { const pm = toon('#ffffff', '#2e2826', { map: riverStoneTex(7 + sx, { moss: 90 }), rim: '#ffb890', rimAmt: 0.35, mid: '#6a605a' }); pm.map.wrapS = pm.map.wrapT = THREE.RepeatWrapping; pm.map.repeat.set(11.5, 0.25);
+    const cop = toon('#9a9082', '#2e2a26', { rim: '#ffd0a8', rimAmt: 0.35, mid: '#6a6258' });
+    for (const sx of [-1, 1]) { const pm = toon('#ffffff', '#2e2826', { map: riverStoneTex(7 + sx, { moss: 25 }), rim: '#ffb890', rimAmt: 0.35, mid: '#6a605a' }); pm.map.wrapS = pm.map.wrapT = THREE.RepeatWrapping; pm.map.center.set(0.5, 0.5); pm.map.rotation = Math.PI / 2; pm.map.repeat.set(11.5, 0.25);   // box ±x faces: u runs along z, v along y, so the stone courses are turned to run along the parapet
       box(0.4, RIVER_BL + 2, 1.0, pm, [sx * (RIVER_BW / 2 - 0.2), 0, RIVER_DECK + 0.5], 0.008);
       for (let y = -RIVER_BL / 2 - 0.5; y < RIVER_BL / 2 + 1; y += 1.1) { const b = box(0.52, 1.06, 0.16, cop, [sx * (RIVER_BW / 2 - 0.2), y + 0.55, RIVER_DECK + 1.08], 0.004); b.rotation.z = (r() - 0.5) * 0.02; } }
     const iron = toon('#2a2a30', '#0a0a0e', { rim: '#ffc8a0', rimAmt: 0.9 });
@@ -76,7 +76,8 @@ function buildRiver() {
       const lan = M(new THREE.CylinderGeometry(0.2, 0.14, 0.5, 6).rotateX(Math.PI / 2), iron, 0.004); lan.position.set(x, y, z0 + 3.45); lan.material = lan.material.clone();
       const gl2 = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.12, 0.38, 6).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: hex('#ffd890') })); gl2.position.set(x, y, z0 + 3.42); scene.add(gl2);
       const cap = M(new THREE.ConeGeometry(0.28, 0.22, 6).rotateX(Math.PI / 2), iron, 0.004); cap.position.set(x, y, z0 + 3.8);
-      const pl = new THREE.PointLight(hex('#ffc878'), 22, 9, 1.5); pl.position.set(x - sx * 0.3, y, z0 + 3.3); scene.add(pl); RIVER_LIVE.lamps.push([pl, gl2]); }
+      const pl = new THREE.SpotLight(hex('#ffc878'), 40, 11, 1.0, 0.7, 1.5); pl.position.set(x - sx * 0.3, y, z0 + 3.3); pl.target.position.set(x - sx * 1.5, y, RIVER_DECK); scene.add(pl); scene.add(pl.target); pl.castShadow = true; pl.shadow.mapSize.set(512, 512); pl.shadow.camera.near = 0.3; pl.shadow.camera.far = 12;
+      { const pm = new THREE.Mesh(new THREE.CircleGeometry(2.4, 28), new THREE.MeshBasicMaterial({ map: texCanvas(64, 64, (c) => { const g2 = c.createRadialGradient(32, 32, 0, 32, 32, 32); g2.addColorStop(0, 'rgba(255,200,130,.5)'); g2.addColorStop(1, 'rgba(255,170,90,0)'); c.fillStyle = g2; c.fillRect(0, 0, 64, 64); }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); pm.position.set(x - sx * 1.3, y, RIVER_DECK + 0.02); scene.add(pm); RIVER_LIVE.pools = (RIVER_LIVE.pools || []).concat([pm]); } RIVER_LIVE.lamps.push([pl, gl2]); }
     // the carved plaque on the outer face of the west parapet, near the north end: a mountain with flames and a year, half under moss
     const plT = texCanvas(512, 256, (c, w, h) => { const rr = rng(21); c.fillStyle = '#8a8274'; c.fillRect(0, 0, w, h); for (let i = 0; i < 3000; i++) { c.fillStyle = `rgba(${rr() < 0.5 ? '30,28,24' : '220,210,190'},${rr() * 0.15})`; c.fillRect(rr() * w, rr() * h, 2, 2); }
       c.strokeStyle = 'rgba(30,26,22,.8)'; c.lineWidth = 6; c.strokeRect(14, 14, w - 28, h - 28);
@@ -86,16 +87,17 @@ function buildRiver() {
       for (let i = 0; i < 160; i++) { c.fillStyle = `rgba(${rr() < 0.7 ? '60,90,44' : '130,140,80'},${0.5 + rr() * 0.4})`; c.beginPath(); c.ellipse(rr() < 0.6 ? w - rr() * 220 : rr() * w, h - rr() * rr() * h, 4 + rr() * 16, 3 + rr() * 8, rr() * 3, 0, 7); c.fill(); } });
     const plq = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.2, 0.6), [toon('#8a8274', '#2a2622'), toon('#8a8274', '#2a2622'), toon('#8a8274', '#2a2622'), toon('#8a8274', '#2a2622'), toon('#8a8274', '#2a2622'), toon('#8a8274', '#2a2622')]);
     plq.position.set(-(RIVER_BW / 2 + 0.03), 17.5, RIVER_DECK + 0.5); plq.castShadow = true; scene.add(plq); RIVER_LIVE.plaque = plq;
+    { const ps = new THREE.SpotLight(hex("#ffc890"), 0, 7, 0.95, 1.0, 1.4); ps.position.set(-(RIVER_BW / 2) - 1.6, 16.6, RIVER_DECK + 2.6); ps.target.position.set(-(RIVER_BW / 2), 17.5, RIVER_DECK + 0.5); scene.add(ps); scene.add(ps.target); RIVER_LIVE.plaqueLight = ps; }   // the bridge lamp's spill on the plaque
     plane(1.16, 0.58, toon('#ffffff', '#2a2622', { map: plT, rimAmt: 0.3, rim: '#ffd0a0', mid: '#6a6258' }), V3(-(RIVER_BW / 2 + 0.065), 17.5, RIVER_DECK + 0.5), V3(-1, 0, 0));
     // road ramps off both ends (the deck continues into the banks)
-    for (const sy of [-1, 1]) { const rp = new THREE.Mesh(new THREE.BoxGeometry(RIVER_BW, 30, RIVER_DECK + 2), stM); rp.position.set(0, sy * (RIVER_BL / 2 + 15), (RIVER_DECK - 2) / 2 - 0.0); scene.add(rp); rp.receiveShadow = true; rp.castShadow = true;
+    for (const sy of [-1, 1]) { const rmM = stM.clone(); rmM.onBeforeCompile = stM.onBeforeCompile; rmM.customProgramCacheKey = stM.customProgramCacheKey; rmM.map = stM.map.clone(); rmM.map.needsUpdate = true; rmM.map.repeat.set(30 / 4, (RIVER_DECK + 2) / 4); const rp = new THREE.Mesh(new THREE.BoxGeometry(RIVER_BW, 30, RIVER_DECK + 2), rmM); rp.position.set(0, sy * (RIVER_BL / 2 + 15), (RIVER_DECK - 2) / 2 - 0.0); scene.add(rp); rp.receiveShadow = true; rp.castShadow = true;
       const rd = new THREE.Mesh(new THREE.PlaneGeometry(RIVER_BW - 0.6, 30), toon('#3a3640', '#141218', { rimAmt: 0 })); rd.position.set(0, sy * (RIVER_BL / 2 + 15), RIVER_DECK + 0.012); rd.receiveShadow = true; scene.add(rd); } }
   // riverbank detail: boulders at the waterline, reeds, a rowing boat pulled up, a mooring post, rubbish caught in the reeds
   { const rock = toon('#5a524a', '#1a1614', { rim: '#ffb890', rimAmt: 0.6, mid: '#3a342e' });
     for (let k = 0; k < 160; k++) { const x = (r() - 0.5) * 160, sy = r() < 0.5 ? -1 : 1, y = sy * (12.5 + r() * 4), s = 0.15 + r() * r() * 1.2, m = M(new THREE.DodecahedronGeometry(s, 0), rock, 0.006); m.position.set(x, y, Math.max(riverGroundH(x, y), -0.3) + s * 0.2); m.scale.z = 0.6; m.rotation.set(r(), r(), r() * 3); }
     const reed = new THREE.LineBasicMaterial({ color: hex('#5a6a3a') }); const rp2 = []; for (let k = 0; k < 2200; k++) { const x = (r() - 0.5) * 150, sy = r() < 0.5 ? -1 : 1, y = sy * (12.8 + r() * 3.5), z = riverGroundH(x, y), L = 0.5 + r() * 1.1; if (Math.abs(x) < 5) continue; rp2.push(x, y, z, x + (r() - 0.5) * 0.2, y + (r() - 0.5) * 0.1, z + L); }
     const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(rp2, 3)); RIVER_LIVE.reeds = new THREE.LineSegments(rg, reed); scene.add(RIVER_LIVE.reeds);
-    const boatM = toon('#4a6a7a', '#14202a', { rim: '#ffd0a8', rimAmt: 0.8, mid: '#30485a' }); const bt = M(geo(...ellipGeo(1.8, 0.62, 0.32, 20, 8, (x, y, z) => [x, y, Math.min(z, 0.12)])), boatM, 0.012); bt.position.set(14, -14.2, riverGroundH(14, -14.2) + 0.2); bt.rotation.set(0.1, 0.12, 0.3);
+    const boatM = toon('#4a6a7a', '#14202a', { rim: '#ffd0a8', rimAmt: 0.8, mid: '#30485a' }); const bt = M(geo(...ellipGeo(1.8, 0.62, 0.32, 20, 8, (x, y, z) => [x, y, Math.min(z, 0.12)])), boatM, 0.012); bt.position.set(13, -12.0, -0.06); bt.rotation.set(0, 0.03, 0.25);
     riverRod(V3(10, -13.2, riverGroundH(10, -13.2) - 0.3), V3(10.05, -13.2, riverGroundH(10, -13.2) + 1.1), 0.09, toon('#4a3a2a', '#140c06', { rim: '#ffb890' }), 0.006); }
   // the north bank: a retaining wall and the first houses of the town; the south bank: trees and a path
   { const wall = toon('#ffffff', '#2a2422', { map: riverStoneTex(31, { moss: 140, mossLow: true }), rimAmt: 0.2, mid: '#5a504a' }); wall.map.wrapS = wall.map.wrapT = THREE.RepeatWrapping; wall.map.repeat.set(16, 1);
@@ -112,8 +114,18 @@ function buildRiver() {
   { const g2 = new THREE.IcosahedronGeometry(1, 5), p = g2.attributes.position;
     for (let i = 0; i < p.count; i++) { const v = V3(p.getX(i), p.getY(i), p.getZ(i)); const k = 1 + 0.08 * Math.sin(v.x * 7 + v.y * 3) + 0.06 * Math.sin(v.y * 11 - v.z * 5) + 0.05 * Math.sin(v.z * 13 + v.x * 9); v.multiplyScalar(k); p.setXYZ(i, v.x * 15, v.y * 12, Math.max(v.z, -0.2) * 16); }
     g2.computeVertexNormals(); const g3 = g2.toNonIndexed(); g3.computeVertexNormals();      // faceted: flat plates of glassy rock
-    const bas = toon('#2a2a32', '#060608', { rim: '#ff8a4a', rimAmt: 1.0, mid: '#16161c', step: 0.36 }); RIVER_LIVE.basM = bas; RIVER_LIVE.basC = toon('#30323a', '#08080c', { rim: '#c8d0e8', rimAmt: 0.8, mid: '#1a1a22', step: 0.36 });
+    const bas = toon('#2a2a32', '#060608', { rim: '#ff8a4a', rimAmt: 0.35, mid: '#16161c', step: 0.36 }); RIVER_LIVE.basM = bas; RIVER_LIVE.basC = toon('#30323a', '#08080c', { rim: '#c8d0e8', rimAmt: 0.2, mid: '#1a1a22', step: 0.36 });
     const hill = M(g3, bas, 0.06); hill.position.copy(RIVER_HILL).add(V3(0, 0, -2.2)); RIVER_LIVE.hill = [hill];
+    // basalt columns (hexagonal, jointed) round the foot and up one flank; a slumped head with a brow ridge on top; an arm reaching into the water toward the bridge
+    const colM = [bas, toon('#24242c', '#050507', { rim: '#ff8a4a', rimAmt: 0.3, mid: '#121218', step: 0.36 })];
+    const hr = rng(55);
+    for (let k = 0; k < 150; k++) { const a = hr() * 6.28, e = hr() < 0.7 ? hr() * 0.35 : 0.35 + hr() * 0.6, n = V3(Math.cos(a) * Math.cos(e), Math.sin(a) * Math.cos(e), Math.sin(e)), rr = 0.5 + hr() * 0.7, L = 1.5 + hr() * 4;
+      const cg = new THREE.CylinderGeometry(rr, rr, L, 6); const m = M(cg, colM[k % 2], 0.02); m.position.set(RIVER_HILL.x + n.x * 14.6, RIVER_HILL.y + n.y * 11.6, -2.2 + n.z * 15.4); m.quaternion.setFromUnitVectors(V3(0, 1, 0), n.clone().add(V3(0, 0, 0.6)).normalize()); RIVER_LIVE.hill.push(m); }
+    { const head = M(geo(...ellipGeo(4.2, 3.6, 3.2, 20, 12)), bas, 0.04); head.position.set(RIVER_HILL.x + 6.5, RIVER_HILL.y - 4.5, 11.0); head.rotation.set(0.25, -0.3, 0.6); RIVER_LIVE.hill.push(head);
+
+      const pts = [V3(RIVER_HILL.x + 10, RIVER_HILL.y - 2, 6), V3(RIVER_HILL.x + 14, RIVER_HILL.y - 5, 3.5), V3(RIVER_HILL.x + 17.5, RIVER_HILL.y - 7, 1.2), V3(RIVER_HILL.x + 19.5, RIVER_HILL.y - 8, -0.2)];
+      const [av, af] = tubeGeo(pts, 2.4, 10, u => 1 - 0.45 * u); const arm = M(geo(av, af), bas, 0.04); RIVER_LIVE.hill.push(arm);
+      for (let f = 0; f < 4; f++) { const fp = [V3(RIVER_HILL.x + 19.5, RIVER_HILL.y - 8.6 + f * 0.6, -0.2), V3(RIVER_HILL.x + 21.3, RIVER_HILL.y - 9.2 + f * 0.75, -0.45)]; const [fv, ff] = tubeGeo(fp, 0.38, 6); RIVER_LIVE.hill.push(M(geo(fv, ff), bas, 0.012)); } }
     const crT = texCanvas(1024, 512, (c, w, h) => { const rr = rng(44); c.fillStyle = '#000'; c.fillRect(0, 0, w, h); c.lineCap = 'round';
       const crack = (x, y, a, L, wd, d) => { if (d > 4 || L < 4) return; c.strokeStyle = `rgba(255,${110 + rr() * 90},40,${0.55 + rr() * 0.45})`; c.lineWidth = wd; c.beginPath(); c.moveTo(x, y); for (let k = 0; k < 6; k++) { a += (rr() - 0.5) * 0.7; x += Math.cos(a) * L / 6; y += Math.sin(a) * L / 6; c.lineTo(x, y); } c.stroke(); crack(x, y, a + 0.6, L * 0.6, wd * 0.65, d + 1); if (rr() < 0.7) crack(x, y, a - 0.7, L * 0.55, wd * 0.6, d + 1); };
       for (let i = 0; i < 40; i++) crack(rr() * w, rr() * h, rr() * 6.28, 60 + rr() * 90, 1.2 + rr() * 2.2, 0); });
@@ -156,7 +168,7 @@ function riverSetVariant(name) {
   L.hillGlow.intensity = 900 * RIVER_VAR.seam; L.hillGlow.visible = RIVER_VAR.seam > 0.1 && RIVER_VAR.hill > 0;
   for (const m of RIVER_LIVE.hill) m.visible = RIVER_VAR.hill > 0; RIVER_LIVE.hill[0].material = RIVER_VAR.seam > 0.2 ? RIVER_LIVE.basM : RIVER_LIVE.basC;
   RIVER_LIVE.seamM.opacity = RIVER_VAR.seam; RIVER_LIVE.seamM.visible = RIVER_VAR.seam > 0.02; RIVER_LIVE.mossM.opacity = 0.85 * RIVER_VAR.moss;
-  for (const [pl, gl2] of RIVER_LIVE.lamps) { pl.visible = RIVER_VAR.lamps > 0; pl.intensity = 22 * RIVER_VAR.lamps; gl2.material.color = hex(RIVER_VAR.lamps > 0 ? '#ffd890' : '#8a8a80'); }
+  for (const [pl, gl2] of RIVER_LIVE.lamps) { pl.visible = RIVER_VAR.lamps > 0; pl.intensity = 40 * RIVER_VAR.lamps; for (const p2 of RIVER_LIVE.pools) p2.visible = RIVER_VAR.lamps > 0; RIVER_LIVE.plaqueLight.intensity = 8 * RIVER_VAR.lamps; gl2.material.color = hex(RIVER_VAR.lamps > 0 ? '#ffd890' : '#8a8a80'); }
   for (const w of RIVER_LIVE.wins || []) w.visible = RIVER_VAR.lamps > 0;
   RIVER_LIVE.rain.visible = RIVER_VAR.rain > 0; RIVER_LIVE.rain.material.opacity = 0.22 * RIVER_VAR.rain; RIVER_LIVE.ringM.opacity = 0.2 * RIVER_VAR.rain;
   RIVER_LIVE.groundM.color = hex(name === 'sunrise' ? '#ffffff' : name === 'dawn' ? '#c8ccd8' : '#b0a8a8');
