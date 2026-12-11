@@ -275,7 +275,7 @@ shot('s002g', 0, (t, k) => {
 shot('s003', 0, (t, k) => {
   useSet('forge', 'embers'); hideAll(); anvil(1, true); setVey(t, true);
   const J = CK.rigC(VY, t), fist = J.wrR.clone().addScaledVector(J.wrR.clone().sub(J.elR).normalize(), 0.12 * J.s);
-  const fa = fist.clone().sub(J.elR); fa.z = 0; fa.normalize(); const out = V3(-fa.y, fa.x, 0); if (out.dot(fist.clone().sub(J.hip)) > 0) out.negate(); look(fist.clone().addScaledVector(fa, 0.45 * J.s).addScaledVector(out, 0.55 * J.s).add(V3(0, 0, 0.12 * J.s)), fist.clone().lerp(J.elR, 0.3).add(V3(0, 0, 0.02)), 30);   /* the planned insert: the hanging iron fist, steaming, the floor out of frame */   /* side-on to the forearm, away from his body */   /* back far enough for the whole fist and the forearm: knuckles, not a slab */
+  const fa = fist.clone().sub(J.elR); fa.z = 0; fa.normalize(); const out = V3(-fa.y, fa.x, 0); if (out.dot(fist.clone().sub(J.hip)) > 0) out.negate(); look(fist.clone().add(ap(J.Mc, 0.62 * J.s, -0.28 * J.s, 0.08 * J.s)), fist.clone().lerp(J.elR, 0.25), 30);   /* the planned insert: the hanging iron fist, steaming, the floor out of frame */   /* side-on to the forearm, away from his body */   /* back far enough for the whole fist and the forearm: knuckles, not a slab */
   chdSteam(t, [{ p: fist, n: 18, life: 1.6, rise: 0.8, spread: 0.18, size: 0.38, op: 0.42, jit: 0.25, seed: 6 }]);
   forgeOut(t, 10, { nailEmpty: true });
   const r = rng(3); g.save(); g.fillStyle = 'rgba(200,220,255,.85)'; for (let i = 0; i < 3; i++) { const ph = (k * 0.8 + i / 3) % 1, [x, y] = chdXY(fist.clone().add(V3((r() - 0.5) * 0.08, 0, -0.08))); g.beginPath(); g.ellipse(x, y + ph * 300, 5, 8, 0, 0, 7); g.fill(); } g.restore();
@@ -428,8 +428,7 @@ function snapInHand(t) { const J = rig('K', story(t)); const held = t >= T.grab 
   SNAP.quaternion.copy(qF).slerp(qH, u); SNAP.position.copy(HAM_FLOOR).lerp(pH, u); }
 shot('s018a', 0, (t, k) => {
   useSet('forge', 'dawn'); hideAll(); dawnRoom(t); kitiro(t, true, [K_KNEEL, K_KNEEL_YAW], kKneel); snapInHand(t);
-  { const K = rig('K', story(t)), L = CK.rigC(LI, t), mid = K.hip.clone().lerp(L.hip, 0.5).setZ(0), ln = L.hip.clone().sub(K.hip).setZ(0).normalize(); let pr = V3(-ln.y, ln.x, 0); if (pr.dot(V3(-2.2, 1.6, 0).sub(mid)) < 0) pr.negate();
-    look(mid.clone().addScaledVector(pr, 2.3).add(V3(0, 0, 1.7)), mid.clone().add(V3(0, 0, 0.4)), 24); }   /* high, but square to the line between them: side by side, never one behind the other */
+  look(V3(-2.2, 1.6, 3.1), V3(0.9, 4.6, 0.3), 22);   /* the high corner: his whole figure walks into the light shaft */
   forgeOut(t, 23, { nailEmpty: true });
 });
 // s018b: insert on his hands: both gloves come off and drop; marks: brass freckle, glass nail, rubber knuckle; the right palm plain, turned up
