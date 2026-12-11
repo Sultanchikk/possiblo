@@ -253,7 +253,7 @@ const HOME = { K: [V3(-0.62, 0, 0), 0], C: [V3(0.82, 0, 0), Math.PI] };
 const BASE = { hx: 0, hy: 0, hz: 0.8, yaw: 0, pitch: 0, lean: 0.12, twist: -0.32, roll: 0, hp: 0.04, hyw: 0, hr: 0,
   LH: [0.30, 0.085, 1.37], RH: [0.19, -0.075, 1.33], LF: [0.17, 0.12], RF: [-0.21, -0.12],
   air: 0, LFa: [0.06, 0.1, -0.84], RFa: [-0.04, -0.1, -0.84], idle: 1, aL: 0, aR: 0, poleL: [-0.25, 0.4, -1.0], poleR: [-0.25, -0.4, -1.0],
-  cL: 0.35, cR: 0.35, ixL: 0, ixR: 0, prL: 0, prR: 0, wfL: 0, wfR: 0 };   // Kirito's hands: finger curl 0 open .. 1 fist, index straight 0..1 (point/touch), pronation (rad, palm turns down), wrist flex (rad, toward the palm)
+  LFz: 0, RFz: 0, stepH: 0.09, cL: 0.35, cR: 0.35, ixL: 0, ixR: 0, prL: 0, prR: 0, wfL: 0, wfR: 0 };   // Kirito's hands: finger curl 0 open .. 1 fist, index straight 0..1 (point/touch), pronation (rad, palm turns down), wrist flex (rad, toward the palm)
 const P = kw => Object.assign({}, BASE, kw), add = (p, kw) => Object.assign({}, p, kw);
 const back = u => 1 + 2.70158 * (u - 1) ** 3 + 1.70158 * (u - 1) ** 2;
 const EASE = { io: ss, out: u => 1 - (1 - u) ** 3, in: u => u ** 2.4, lin: u => u, back, snap: u => 1 - (1 - u) ** 5 };
