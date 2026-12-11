@@ -283,7 +283,7 @@ const BP = CK.P0({ lean: 0.12, hp: -0.12, hz: 0.77, LH: [0.06, 0.26, 0.72], RH: 
 const BRAM2 = [V3(2.62, 2.62, 0), -2.09];
 bram.held.R = hammer; bram.grip = { R: true };
 bram.home = t => t < 5.45 ? BRAM_AT : t < 58.81 ? (t >= 33.9 && t < 35.98 ? [V3(2.2, 2.5, 0), -Math.PI / 2] : t >= 42.0 && t < 45.16 ? [V3(2.22, 2.5, 0), -Math.PI / 2] : BRAM2)
-  : t < 62.3 ? [V3(1.62 + (t > 61.95 ? (t - 61.95) * 1.1 : 0), 5.45 - (t > 61.95 ? (t - 61.95) * 0.4 : 0), 0), Math.PI / 2 - (t > 61.95 ? 1.2 * clamp((t - 61.95) / 0.3, 0, 1) : 0)] : [V3(3.3, 2.4, 0), -2.6];
+  : t < 62.3 ? [V3(1.62 + (t > 61.95 ? (t - 61.95) * 1.1 : 0), 5.45 - (t > 61.95 ? (t - 61.95) * 0.4 : 0), 0), Math.PI / 2 - (t > 61.95 ? 1.2 * clamp((t - 61.95) / 0.3, 0, 1) : 0)] : [V3(2.25, 0.25, 0), 0.88];
 const BK = (kw) => CK.PK(BP, kw);
 bram.keys = [
   [0, BK({ lean: 0.5, hp: 0.25, LH: [0.4, 0.12, 0.8], RH: [0.4, -0.08, 0.8], LHc: CK.CURL.cup, RHc: CK.CURL.cup })], [0.32, BK({ lean: 0.5, hp: 0.3, LH: [0.42, 0.12, 0.8], RH: [0.42, -0.08, 0.8] })],
@@ -494,7 +494,7 @@ S(9.45, 10.2, 'c05_s006b', { cam: (t, u) => look(V3(2.6, 0.3, 0.22), V3(2.2, 1.8
 S(10.2, 12.45, 'c05_s008', { cam: (t, u) => look(V3(3.25 - 0.2 * u, 0.3 + 0.18 * u, 1.3), V3(2.2, 1.88, 0.98), 24 + 6 * EASE.io(u)), dof: 2, fg: () => K_ALL(),
   ov: (t, st) => FX.odometer(t, { t0: 10.75, value: 540, suffix: ' kg', at: [W * 0.62, H * 0.34], anchor: V3(KX + 0.05, KY - 0.15, 1.15), size: 104, dur: 1.1, hold: 0.7 }) });
 // s008b insert: Lilia's notebook, STEEL - 540 KG, underlined twice
-S(12.45, 13.35, 'c05_s008b', { cam: (t, u) => { const J = CK.rigC(lil, t); look(book2.position.clone().add(ap(J.Y, 0.04, 0.26, 0.36)), book2.position.clone(), 30); }, dof: 6, fg: () => [book2, pencil].concat(C_ALL(lil)) });
+S(12.45, 13.35, 'c05_s008b', { cam: (t, u) => { const J = CK.rigC(lil, t); look(book2.position.clone().add(ap(J.Y, 0.1, -0.32, 0.34)), book2.position.clone(), 30); }, dof: 6, fg: () => [book2, pencil].concat(C_ALL(lil)) });
 // s009 floor-level insert: steel sneakers slide down through the split boards; splinters; a mouse pops out
 S(13.35, 15.14, 'c05_s009', { cam: (t, u) => look(V3(2.78, 1.42, 0.1), V3(2.2, 1.88, 0.0), 30), dof: 4, fg: () => K_ALL().concat(PARTS.planks.map(p => p.m), [PARTS.mouse]) });
 // s010 Bram, level close: looks down at the floor, one long sigh, the shoulders drop
@@ -552,7 +552,7 @@ S(50.93, 53.0, 'c05_s029', { v: 'cellar', cel: true, cam: (t, u) => look(V3(2.55
 // s030 insert tilt: he lifts the hoodie, a dull grey stripe down the left ribs; knocks it with a knuckle
 S(53.0, 55.3, 'c05_s030', { v: 'cellar', cel: true, cam: (t, u) => { const J = rig('K', t); const c = J.hip.clone().add(ap(J.Mc, 0.02, 0.15, 0.24 - 0.1 * EASE.io(u))); look(c.clone().add(ap(J.Y, 0.12, 0.62, -0.02)), c, 32); }, dof: 5, fg: () => K_ALL() });
 // s031 over Lilia's shoulder onto the notebook: she ticks the three new names
-S(55.3, 56.6, 'c05_s031', { v: 'cellar', cel: true, cam: (t, u) => { const J = CK.rigC(lil, t); look(J.hc.clone().add(ap(J.Y, -0.14, -0.14, 0.1)), book2.position.clone(), 32); }, dof: 6, fg: () => [book2, pencil].concat(C_ALL(lil)) });
+S(55.3, 56.6, 'c05_s031', { v: 'cellar', cel: true, cam: (t, u) => { const J = CK.rigC(lil, t); look(book2.position.clone().add(ap(J.Y, 0.05, -0.34, 0.3)), book2.position.clone(), 32); }, dof: 6, fg: () => [book2, pencil].concat(C_ALL(lil)) });
 // s032 triptych: steel patch on the shoulder / the diamond chip in the eyebrow / the tungsten stripe on the ribs
 S(56.6, 57.33, 'c05_s032a', { v: 'cellar', cel: true, cam: (t, u) => { const J = rig('K', t); look(J.shL.clone().add(ap(J.Y, 0.34, 0.48, 0.2)), J.shL.clone().add(V3(0, 0, 0.03)), 36); }, dof: 5, fg: () => K_ALL() });
 S(57.33, 58.07, 'c05_s032b', { v: 'cellar', cel: true, cam: (t, u) => { const c = MARK.chip.position; const J = rig('K', t); look(c.clone().add(ap(J.Mh, 0.3, 0.08, 0.0)), c.clone().add(ap(J.Mh, 0, -0.03, -0.02)), 44); }, dof: 5, fg: () => K_ALL(), ov: (t, st) => chipGlint(t, 57.55) });
