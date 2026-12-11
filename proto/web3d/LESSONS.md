@@ -192,3 +192,6 @@ Every session adds what it learned here, so the next session starts smarter. New
 - ch-e: a crack drawn on the far side of a limb never reads → place surface marks on the side facing the shot camera (res.cam[0] in post3d).
 - ch-e: a heat shell over a white glove blew out to a white blob; the glove cuff end-on read as a disc → under a glow shell darken the base (ember) and give every visible part of the hand, cuff included, the shell.
 - ch-e: hiding a joint-cover part (glove cuff) opened a gap between hand and wrist → recolour it, never hide it.
+- (c07 s011–s013) A grip reads only if the gripping hand is ON TOP of the held limb, in light, with its own arm visibly leading to it: a hand under the limb disappears, a hand on top whose arm is hidden reads as a loose claw. → Fit the grip target above the limb surface, add a small warm key on the knuckles, and choose a camera height that shows the gripping arm rising to the hand.
+- Fresh critics always find new things; a chunk converges when blockers stop REPEATING across rounds (lead rule) — fix repeats and clear contact/story failures first, log one-offs as MINOR.
+- mix_chunk.py in a fresh cloud box needs `pip install pyloudnorm soundfile`.
