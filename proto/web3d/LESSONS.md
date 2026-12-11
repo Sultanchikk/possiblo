@@ -113,6 +113,12 @@ Every session adds what it learned here, so the next session starts smarter. New
 - Walking a character by moving `home` without walk keys = FOOT_SLIDE; changing `home` when a weight switches on = FOOT_SLIDE → keep homes constant inside a shot.
 - Comedy needs scale: "far too big gloves" were normal size; Vey (3 m) next to nobody; giant only 2x Kirito → always put a scale reference in frame and exaggerate the prop.
 - Contact sheets: my 3x4 sheet cropped the last row (critics rebuilt it) → check the sheet size matches the grid before sending it to a critic.
+- Later shots overwrote `home`/`keys`/holds of the cast, so a frame rendered differently out of order (stills, QA, parallel render) and QA saw OVERREACH I could not reproduce → snapshot the cast state once and restore it at the start of every frame (c02 `castReset`); never clear holds at the end of a shot.
+- A QA range that starts on a shot's first frame or spans a cut inside a shot entry reports FOOT_SLIDE at the cut → start one frame in and split ranges at in-shot cuts (c02 `CUTS`).
+- A hold with weight 0 still measures the key target: key hands must be reachable on their own (the kneeling father's key hands were at the floor).
+- "Tip into the lake" from a wide behind the girl read as nothing, and the float spot was on the jetty → film a fall from where it lands (the water), check the landing point against the set plan, make the body stiff (straight pose + pitch).
+- Teeth on a glove: the hand stopped at the chest because the target was 20 cm under the mouth → put the fingertips at the mouth and check the profile still.
+- Cast iron on the wood-grain pattern read as glass → each material needs its own surface cue (kmat pat 10: radiator fins); props must read as what they are (socks need a foot and stripes, not a capsule).
 ### ch-d, polish rounds 3-5 (stills + fresh critics)
 - **Give critics the real shot times.** The yml `t0` values are pre-merge and do not match the render; critics mapped frames to the wrong shots until handed `shots.js` times (dump them to a text file per chunk).
 - **Cameras on world coordinates hit walls.** Several "black" or "blank" frames were cameras inside a house, a prop or a leg. Derive the camera from the rigs (perpendicular to the line between two characters, beside a wrist) and check that the street half-width (town `|x| < 5.5`) contains it.
@@ -134,3 +140,27 @@ Every session adds what it learned here, so the next session starts smarter. New
 - **Stone face on a hill read as a bust;** the human face turning back to skin too early made a second black "Kirito head" in top-downs (c12) → hood of rocks behind/around the head, collar up to the jaw; spread the skin to the lips first, the rest only at the payoff.
 - **Motion QA false/missed slides:** a lifted foot that comes down without a step key is flagged as FOOT_SLIDE (giant at c11 4.23); function-key gaits have no `_step` → mark swing phases (`_stepL/_stepR`) in function gaits and keep a landing foot in its step until it lands.
 - **Sticker source:** FX adds "Source:" itself → pass the source text without the prefix.
+
+### ch-d (c07–c09): mistake → rule (repeated across critic rounds marked ×N)
+- Camera placed by world coordinates ended inside a wall, prop, house or leg (×5) → derive the camera from the rigs (perpendicular to the line between the two figures, or beside the contact point), then check the near volume is empty.
+- The key prop of the beat was out of frame: hammer on the nail, forge window, anvil (×4) → before framing, list what the line or beat needs to *see* and aim the camera so all of it is in frame.
+- A contact read as something else: handshake, fist bump, hug (×4) → frame contact side-on to the limb, with the hitting or holding hand clearly on the *other* body part. Never let the two hands meet in the middle of the frame.
+- Insert cameras aimed at a computed point that the hand never reached (×2) → aim at the hand's real world position (`rigC(ch).wrR`), and lock the side at the contact moment so the camera does not flip inside the shot.
+- Close white gloves bloomed to flat white (×3) → use a light-grey glove material, plus a multiply pass on close inserts.
+- Decals and faces made from ellipses and dots read as faces or smiles (dent, Bram's chin stubble, giant mouth) (×3) → no curved highlight under a row of dots. Stubble is a dot field, not a line. Cracks are level, not V-shaped.
+- Props longer than the reach went through bodies (tongs, hammer resting where Bram steps) (×3) → set `gripDir` so the tool comes from the side, and rest props away from where characters step.
+- Continuity broke between shots: gloves vanish or reappear, the anvil comes back, sides flip (×3) → keep a per-chunk prop and side ledger (who holds what, what is gone, screen side) and check it on the strip.
+- Scale did not read (4 m Vey the size of a door, 30 m giant behind a house) (×2) → put a known-size object (door, house storey, the other character) in the same frame, and keep the camera low and close.
+- Story beats were missing although the shot "worked" (×many) → read the shot-table note clause by clause against the still. Each clause needs a visible picture.
+- Critics mapped frames to the wrong shots → always give the critic the real shot times from `shots.js`, not the yml `t0`.
+- A camera on the "far side" of a figure pressed against a wall ends behind the wall and renders through it (×2: c08 s002b, c07 s011) → when one figure stands at a wall, film along the wall from its end, not perpendicular to it.
+- `look(pos, target, N)`: N is the focal length in mm, not a field of view (bigger = tighter) → to widen, lower N.
+- A tracking insert whose side is chosen by a per-frame score flips mid-shot; a fully static one loses the moving hand → fix the offset vector once at a key moment, then follow the hand with it.
+- A wipe that starts near the end of its close-up is never seen (c07 s012 skin wipe) → time the transformation inside the close-up, with the cut after it finishes.
+- A flat decal on a curved limb gets cut by the limb (the "Pac-Man" notch on the dent) → depthTest off on close inserts where the decal faces the camera; never an arc path past 2π (the closing chord cuts a wedge).
+- A wet-road reflection makes anything not flush with the road look like it floats (lava pool) → make ground pools thin and flush, and film them from above.
+- A frame strip is labelled with yml ids that `shots.js` merged → check the time against `shots.js` before "fixing" a shot (c09 s011 vs s012).
+- (ch-e, round 3) **Heat glow on cloth:** a hand-heat shell over the sleeve meshes drew a noisy orange camouflage and z-fought (critics' #1 in c10 and c11) → heat shells on the hands only, inflated 4 %; frame hot-hand inserts on the raised fist, not the sleeve.
+- (ch-e) **Effects follow the skin rule too:** cracks and fire on the hoodie read as "a cracked sweater" once clothes keep their colour → cracks on the face (head-sphere mapping), fire on hands/forearms.
+- (ch-e) **Overlay fade timing:** a ring re-shown in a later insert with `fadeAt` measured from its first start had already faded (c12 s029 showed no rings) → for a recap insert set fadeAt beyond the shot.
+- (ch-e) **Black on black:** a close-up of two black hands on a black face reads as nothing (c12 s030 attempt) → keep such contacts in a medium shot against a lighter background, or rim-light the hands.

@@ -58,8 +58,9 @@ EMO.breath = { lid: 0.32, tilt: 0.25, lidB: 0.1, open: 1, pup: 0.85, lx: 0, ly: 
 // the lava giant: 30 m, walks down the road (-y); slow heavy steps (one every 1.5 s)
 const gBase = P0({ hz: 0.7, lean: 0.14, hp: 0.12, stepH: 0.2, LH: [0.1, 0.36, 0.66], RH: [0.1, -0.36, 0.66], LHc: CURL.fist, RHc: CURL.fist });
 const GKEYS = CK.walkKeys(0.3, 0, 24, { L: 0.6, T: 1.5, sw: 0.14, base: gBase, lift: 0.05 });
+const GSAD = { lid: 0.3, tilt: -0.7, lidB: 0.12, open: 1, pup: 1, lx: 0, ly: -0.1, by: 0.115, bin: 0.03, bout: -0.016, arch: 0.004, mouth: 'down', tears: 0 };   // lonely: inner brows up, lids heavy, mouth down
 const G1 = CK.lavaGiant({ home: [V3(0, 70, zr(70)), -Math.PI / 2], keys: GKEYS, cool: () => 0,
-  face: [[[0, 'normal, sad, dash'], [40, 'normal, sad, dash']], [5.75, 9.4, 37.9, 39.6, 41.2], [[0, 0, -0.35], [38.6, 0.1, -0.5]]] });
+  face: [[[0, GSAD], [40, GSAD]], [5.75, 9.4, 37.9, 39.6, 41.2], [[0, 0, -0.35], [38.6, 0.1, -0.5]]] });
 GRP.giant = G1.all.concat([G1.light, G1.light2]);
 // the giant is the brightest thing in every night shot: fog never greys him out (his crust, joints and ink), a 2D glow sits around him instead
 for (const m of G1.all) m.traverse(o => { if (o.material) { o.material.fog = false; o.material.needsUpdate = true; } });
@@ -273,6 +274,7 @@ const KREV = [[0, KS], [17.6, KS], [18.5, PK(KS, { hz: 0.81, hp: -0.06, lean: -0
 const KH = kHome(KY);
 // ---- c01_s007 (17.26-19.36) low angle, slow tilt from wet sneakers up the torn hoodie: freckle, tungsten stripe, glass fingers, steel shoulder steaming
 shot(17.26, 19.36, 's007', (k, t) => {
+  KC.marks.showCovered = true;   /* this shot shows the torn hoodie */
   setLook('town'); show('town', 'K', 'giant');
   poseK(t, KH, KREV); poseG(9.5 + k * 0.3, gHome(9.5, 120, -4));
   const u = EASE.io(clamp(k / 2.0, 0, 1)), base = KH[0];
@@ -312,10 +314,11 @@ shot(22.15, 24.24, 's010', (k, t) => {
 });
 // ---- c01_s011 (24.24-26.4) pan along the rip in the hoodie side: the dull grey tungsten stripe down the ribs; it moves heavily as he breathes
 shot(24.24, 26.4, 's011', (k, t) => {
+  KC.marks.showCovered = true;   /* this shot shows the torn hoodie */
   setLook('town'); show('town', 'K', 'giant');
   poseK(t, KH, KREV); poseG(11.5 + k * 0.3, gHome(11.5, 64, -2));
   const tp = KC.marks.parts.tung.position, J = rig('K', t), side = ap(J.Mc, 0.3, 1, 0).normalize(), u = EASE.io(clamp(k / 2.16, 0, 1));
-  look(tp.clone().addScaledVector(side, 0.55).add(ap(J.Mc, 0.12, 0, lerp(0.22, -0.12, u))), tp.clone().add(ap(J.Mc, 0, 0, lerp(0.1, -0.08, u))), 50, -0.05);
+  look(tp.clone().addScaledVector(side, 1.05).add(ap(J.Mc, 0.25, 0, lerp(0.15, -0.05, u))), tp.clone().add(ap(J.Mc, 0, 0, lerp(0.05, -0.05, u))), 40, 0);   /* side profile, armpit to hip: the rip reads on a torso */
   TOWN.live(t); out3d(); TOWN.rain2d(Math.floor(t * 30)); TOWN.grade(12); rainFG(t, 30, 0.22);
 });
 // ---- c01_s012 (26.4-27.8) insert: right hand in the worn white glove, palm up, flexing into a fist; frayed seams, grey with rain
@@ -337,15 +340,21 @@ shot(27.8, 29.3, 's013', (k, t) => {
 });
 // ---- c01_s014 (29.3-30.8) memory flash in the garage: his bare right palm held in Lilia's bare hand, warm yellow
 shot(29.3, 30.8, 's014', (k, t) => {
+  // memory FLASH (~0.6 s, white in/out): his bare palm up, Lilia's smaller hand laid in it, top-down, warm bokeh; then back to the rain and his glove
+  if (k > 0.8) { setLook('town'); show('town', 'K', 'giant'); poseK(t, KH, KREV); poseG(12.3, gHome(12.3, 64, -2));
+    const hp = KC.o.glR.position.clone(), J = rig('K', t); look(hp.clone().add(ap(J.Y, 0.3, -0.3, 0.32)), hp.clone(), 44, -0.04);
+    FX.split(GRP.K.concat(KC.marks.all), () => FX.bokehBG(t, { thr: 130, blur: 20, dark: 0.8 })); TOWN.grade(13);
+    if (k < 0.92) { g.save(); g.fillStyle = `rgba(255,250,235,${1 - (k - 0.8) / 0.12})`; g.fillRect(0, 0, W, H); g.restore(); } return; }
   setLook('garage'); show('garage', 'K', 'lim');
   setBare(KC, 'R', true);
-  const kp = [V3(-0.15, 2.7, 0), 0.25], kk = PK(KS, { RH: [0.4, -0.02, 0.92], cR: 0.55, prR: 0.3, poleR: [-0.3, -0.8, -0.6], hp: -0.3, hyw: -0.2 });   // same hold as the c02 s031 match cut
-  poseK(t, kp, [[0, kk]]); showMarks(KC, true); noElbowFray(); setBare(KC, 'R', true);
+  const kp = [V3(-0.15, 2.7, 0), 0.25], kk = PK(KS, { RH: [0.42, -0.02, 0.95], cR: 0.25, prR: 1.6, poleR: [-0.3, -0.8, -0.6], hp: -0.3, hyw: -0.2 });   /* palm up */
+  poseK(t, kp, [[0, kk]]); showMarks(KC, false); noElbowFray(); setBare(KC, 'R', true);
   const palm = KC.o.glR.position.clone();
-  LIM.home = [V3(0.62, 2.96, 0), Math.PI + 0.25]; LIM.keys = [[0, P0({ LH: [0.3, 0.05, 0.92], LHc: CURL.grip, hp: -0.3, hyw: 0.2 })]];
-  CK.hold(LIM, 'L', () => [palm.clone().add(V3(0.035, 0.0, -0.01)), 1]); LIM._c.clear(); CK.pose(LIM, t);
-  GAR.live(t); look(palm.clone().add(V3(-0.16, 0.2, 0.34)), palm.clone().add(V3(0.02, 0, 0)), 46);
-  FX.split(GRP.K.concat(GRP.lim), () => FX.bokehBG(t, { thr: 120, blur: 18, dark: 0.9 })); GAR.overlay(t); GAR.grade(15); memoryLook(k, 1.5);
+  LIM.home = [V3(0.62, 2.96, 0), Math.PI + 0.25]; LIM.keys = [[0, P0({ LH: [0.3, 0.05, 0.92], LHc: CURL.relax, LHr: -1.4, hp: -0.3, hyw: 0.2 })]];   /* her palm down into his */
+  CK.hold(LIM, 'L', () => [palm.clone().add(V3(-0.035, -0.02, 0.035)), 1]); LIM._c.clear(); CK.pose(LIM, t);
+  GAR.live(t); look(palm.clone().add(V3(-0.08, -0.18, 0.6)), palm.clone().add(V3(0.0, 0, 0)), 40);   /* top-down on the two hands */
+  FX.split(GRP.K.concat(GRP.lim), () => FX.bokehBG(t, { thr: 120, blur: 18, dark: 0.9 })); GAR.overlay(t); GAR.grade(15); memoryLook(k, 0.8);
+  const fl = k < 0.12 ? 1 - k / 0.12 : k > 0.7 ? (k - 0.7) / 0.1 : 0; if (fl > 0) { g.save(); g.fillStyle = `rgba(255,250,235,${fl})`; g.fillRect(0, 0, W, H); g.restore(); }
   setBare(KC, 'R', false);
 });
 // ---- c01_s015 (30.8-31.7) hold: the gloved fist in the foreground, rain streams off the knuckles; the giant's orange glow out of focus behind
@@ -491,6 +500,7 @@ function runQA(fps = 10) { const CAST = [VEY, LIL, LIM, ...FOLK].filter(Boolean)
   const r = CK.qa(list, 0, 0, t => renderFrame(t), fps); QA_RUN = false; return r; }
 function renderFrame(t) {
   if (t === -77) { runQA(); return; }
+  KC.marks.showCovered = false;
   t = clamp(t, 0, DUR - 1e-4);
   cache.clear(); for (const c of [G1, VEY, LIL, LIM, ...FOLK]) c._c.clear();
   story = tt => tt; bagSurface = (t2, h) => h.clone(); SPREAD.uRadius.value = 0; adultScale(KC);
