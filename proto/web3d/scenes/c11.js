@@ -153,7 +153,8 @@ KDEF.s001 = { home: [KT, Math.PI / 2], ground: true, pose: tl => add(GRIP, { LH:
 KDEF.s002 = { home: [KT, Math.PI / 2], ground: true, pose: tl => add(STANDK, { LH: [0.12, 0.27, 0.86] }) };
 KDEF.s003 = KDEF.s002; KDEF.s004a = { home: [KT, Math.PI / 2], ground: true, pose: tl => add(LOOKUP, { LH: [0.12, 0.27, 0.86] }) }; KDEF.s004b = KDEF.s004a; KDEF.s004c = KDEF.s004a;
 // out of the foot: hand first (5.6), then the shoulder, then he walks out (south)
-KDEF.s004d = { home: [V3(KT.x, KT.y - 2.75, KT.z), -Math.PI / 2], ground: true, abs: true, pose: t => { const w = kWalk(Math.max(0, t - 5.75), { v: 0.95, Tc: 1.15 }); return add(w, { LH: [0.55, 0.42, 1.05], cL: 0.0, lean: 0.22, hp: 0.05, twist: 0.25 }); } };
+KDEF.s004d = { home: [V3(KT.x, KT.y - 2.75, KT.z), -Math.PI / 2], ground: true, abs: true, pose: t => { if (t < 6.0) return KA({ hx: -2.5 + 0.9 * ss((t - 5.6) / 0.4), hz: 0.3 + 0.25 * ss((t - 5.6) / 0.4), lean: 0.6, hp: 0.3, LF: [0.25, 0.15], RF: [-0.2, -0.15], LH: [0.45, 0.2, 1.45], cL: 0.1, RH: [0.3, -0.2, 0.7], cR: 0.8, idle: 0 });   /* first: a grey hand breaks out from under the glowing sole, then the shoulder */
+    const w = kWalk(Math.max(0, t - 6.0), { v: 0.95, Tc: 1.15 }); return add(w, { LH: [0.55, 0.42, 1.05], cL: 0.0, lean: 0.22, hp: 0.05, twist: 0.25 }); } };
 KDEF.s004e = { home: KDEF.s004d.home, ground: true, abs: true, pose: t => { const w = kWalk(Math.max(0, t - 5.75), { v: 0.95, Tc: 1.15 }); return add(w, { lean: 0.12, hp: 0.06 }); } };
 const KOD = [KO, -Math.PI / 2 + 0.35];
 KDEF.s005 = { home: KOD, ground: true, pose: tl => add(STANDK, { LH: [0.3, 0.3, 1.0], cL: 0.3, prL: -0.6, hp: 0.3, hyw: 0.15 }) };
@@ -242,6 +243,7 @@ SHOT.s004c = (t, tl) => { useGiant('town'); KGROUND = null; HOME.K = [KT.clone()
 // ---- s004d-e: a grey hand pushes out of the rock, then he walks out dripping fire
 SHOT.s004d = (t, tl) => { kUse('s004d'); useGiant('town'); const J = kJ(t), p = KC.o.glL.position.clone();
   const drips = []; for (let i = 0; i < 10; i++) { const r = rng(i + 50); drips.push([p.clone().lerp(J.shL, r()).add(V3(0, 0, 0.05)), 0.12 + 0.08 * r(), i, '#ff7a1a']); }
+  if (t < 6.0) return { noClear: true, cam: [p.clone().add(V3(0.7, -1.3, -0.1)), p.clone().add(V3(0, 0.2, 0.1)), 30], flames: drips };   /* close on the hand coming out */
   return { noClear: true, cam: [p.clone().add(V3(0.9, -2.7, 0.15)), p.clone().add(V3(0, 0.4, 0.2)), 30], flames: drips }; };   /* in front of him: the overhanging sole stays behind his head */
 SHOT.s004e = (t, tl) => { kUse('s004e'); useGiant('town'); const J = kJ(t), y = J.hip.y; const drips = []; for (let i = 0; i < 14; i++) { const r = rng(i + 70); drips.push([J.shL.clone().lerp(J.anR, r()).add(V3((r() - 0.5) * 0.2, 0, 0)), 0.1 + 0.08 * r(), i, '#ff7a1a']); }
   steamUp(() => KC.o.glR.position.clone(), 6.5, 7.7, { n: 8, size: 0.06, spread: 0.03, rise: 0.4, col: '#8a8a90' });
