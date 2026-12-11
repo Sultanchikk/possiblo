@@ -177,8 +177,9 @@ kmom.face = [[[0, 'normal, level, dash'], [19.7, 'wide, raised, o']], [], []];
 const BB = CK.P0({ lean: 0.12, hp: -0.12, hz: 0.77, LH: [0.06, 0.26, 0.72], RH: [0.06, -0.26, 0.72] });
 bram.keys = [[0, BB], [52.3, CK.PK(BB, { hp: -0.18 })], [52.75, CK.PK(BB, { hp: -0.18, RH: [0.25, -0.45, 1.0], RHc: CURL.grip, twist: -0.3 }), 'io'], [53.05, CK.PK(BB, { hp: -0.1, RH: [0.35, 0.1, 1.0], RHc: CURL.grip, twist: 0.3 }), 'snap'], [60, CK.PK(BB, { RH: [0.35, 0.1, 1.0] })]];
 bram.face = [[[0, 'normal, frown, dash'], [52.85, 'normal, frown, o'], [53.0, 'normal, frown, dash']], [50.6, 53.6], [[49.5, 0.3, 0.3]]];
-vey13.keys = [[0, P0({ hz: 0.52, lean: 0.1, LF: [0.38, 0.12], RF: [0.36, -0.12], RH: [0.42, -0.1, 0.98], RHc: CURL.open, RHr: 0.5, LH: [0.3, 0.2, 0.95], hp: 0.1 })],
-  [15.2, P0({ hz: 0.52, lean: 0.12, LF: [0.38, 0.12], RF: [0.36, -0.12], RH: [0.42, -0.1, 0.98], RHc: CURL.open, RHr: 0.5, LH: [0.3, 0.2, 0.95], hp: 0.15 })], [15.7, P0({ hz: 0.52, lean: 0.1, LF: [0.38, 0.12], RF: [0.36, -0.12], RH: [0.32, -0.12, 0.92], RHc: CURL.relax, LH: [0.3, 0.2, 0.95], hp: 0.3 }), 'io'], [60, P0({ hz: 0.52, lean: 0.1, LF: [0.38, 0.12], RF: [0.36, -0.12], RH: [0.32, -0.12, 0.92], LH: [0.3, 0.2, 0.95], hp: 0.3 })]];
+vey13.keys = [[0, P0({ hz: 0.52, lean: 0.1, LF: [0.38, 0.12], RF: [0.36, -0.12], RH: [0.4, -0.06, 1.09], RHc: CURL.open, RHr: 0.5, LH: [0.3, 0.2, 0.95], hp: 0.1 })],
+  [15.2, P0({ hz: 0.52, lean: 0.12, LF: [0.38, 0.12], RF: [0.36, -0.12], RH: [0.4, -0.06, 1.09], RHc: CURL.open, RHr: 0.5, LH: [0.3, 0.2, 0.95], hp: 0.15 })], [15.7, P0({ hz: 0.52, lean: 0.1, LF: [0.38, 0.12], RF: [0.36, -0.12], RH: [0.3, -0.1, 1.07], RHc: CURL.relax, LH: [0.3, 0.2, 0.95], hp: 0.3 }), 'io'], [60, P0({ hz: 0.52, lean: 0.1, LF: [0.38, 0.12], RF: [0.36, -0.12], RH: [0.3, -0.1, 1.07], LH: [0.3, 0.2, 0.95], hp: 0.3 })]];
+CK.hold(vey13, 'R', tt => [V3(2.04, 1.95, 0.81 + 0.06 * ss((tt - 15.3) / 0.5)), 1 - ss((tt - 15.4) / 0.6)]);   /* his open hand lies on the tabletop (the 13-year-old's scale put the keyed hand under it); it drifts back to his lap after she lets go */
 vey13.face = [[[0, 'normal, sad, dash'], [15.3, 'closed, sad, dash'], [15.8, 'normal, sad, dash']], [14.0, 17.6], [[13.1, 0.0, 0.5], [15.6, -0.4, -0.4]]];
 vmom.keys = [[0, P0({ lean: 0.2, hp: 0.25, RH: [0.45, -0.1, 0.95], RHc: CURL.hold, LH: [0.3, 0.2, 0.9] })], [14.9, P0({ lean: 0.2, hp: 0.25, RH: [0.45, -0.1, 0.95], RHc: CURL.hold, LH: [0.3, 0.2, 0.9] })],
   [15.3, P0({ lean: 0.1, hp: 0.1, RH: [0.2, -0.2, 0.8], RHc: CURL.relax })], [15.9, P0({ yaw: 2.6, lean: 0.05, hp: 0.3, RH: [0.1, -0.2, 0.8] }), 'io'], [60, P0({ yaw: 2.6, lean: 0.08, hp: 0.35, RH: [0.25, -0.15, 0.9], LH: [0.25, 0.15, 0.9] })]];
@@ -258,7 +259,7 @@ S(8.4, 10.78, 'c06_s006', 'square', { cam: (t, u) => { const J = vAt(t), sd = V3
 S(10.78, 13.07, 'c06_s007', 'square', { cam: (t, u) => { const h = vey.hands.R.frame, J = vAt(t), pc = h.Wr.clone().addScaledVector(h.d, 0.08); look(pc.clone().add(ap(J.Y, 0.45, -0.55, 0.42 - 0.05 * u)), pc, 36 + 4 * u); }, dof: 7, fg: () => C_ALL(vey),
   ov: (t) => { const h = vey.hands.R.frame; FX.touchCount(t, { t0: 11.6, at: h.Wr.clone().addScaledVector(h.d, 0.08), r: 190, color: 'grey', mode: 'empty', ticks: [0.45, 9, 9], fadeAt: 1.55 }); } });
 // s008 flashback, desaturated, low from under the kitchen table: Vey at 13 holds out his hand; his mother holds it; the count fails; she lets go and turns to the sink
-S(13.07, 15.95, 'c06_s008', 'home', { cam: (t, u) => look(V3(2.95 - 0.1 * u, 3.25, 1.45), V3(2.0, 1.85, 1.08), 42), dof: 1, ov: (t) => flashTint(t, 0) });
+S(13.07, 15.95, 'c06_s008', 'home', { cam: (t, u) => look(V3(3.05 - 0.1 * u, 1.86, 1.62), V3(2.05, 1.9, 1.0), 26), dof: 1, ov: (t) => flashTint(t, 0) });
 // s009 timelapse on the young face: warm ghost hand-prints glow one by one and the concrete crawls over each
 S(15.95, 19.34, 'c06_s009', 'home', { cam: (t, u) => { const J = CK.rigC(vey13, t); look(J.hc.clone().add(ap(J.Mh, 0.95 - 0.3 * EASE.io(u), 0.1, 0.02)), J.hc.clone(), 34); }, dof: 4, fg: () => C_ALL(vey13), ov: (t) => { ghostPrints(t); flashTint(t, 1); } });
 // s010 low at the child's height: she toddles to him and reaches; her mother snatches her up; the balloon floats away
@@ -372,6 +373,9 @@ function frameC06(tIn) {
     CK.pose(vey, st); vey.face = vey._face0; showC(vey, true); }
   if (here.includes('lil')) { CK.pose(lil, t); showC(lil, true); const h = lil.hands.L.frame; book.visible = true; book.position.copy(h.Wr).addScaledVector(h.d, 0.08).addScaledVector(h.n, 0.03); book.quaternion.setFromRotationMatrix(mul(CK.rigC(lil, t).Y, Ry(Math.PI / 2 - 0.4))); } else book.visible = false;
   for (const n of ['vey13', 'vmom', 'bram', 'kid', 'kmom', 'kid2']) if (here.includes(n) && !((n === 'kid' || n === 'kmom') && (t < 18.6 || t > 20.75))) { const ch = CASTS[n]; CK.pose(ch, n === 'bram' ? t : t); showC(ch, true); }
+  if (here.includes('vmom')) { const w = 1 - ss((t - 15.0) / 0.3);   /* the mother's hand lies on the boy's open palm across the table, fitted palm to palm; she lets go at 15.0-15.3 */
+    vmom.gripDir = w > 0.001 ? { R: (tt, JJ) => JJ.wrR.clone().sub(JJ.elR).setZ(0).normalize().cross(V3(0, 0, 1)) } : null;
+    if (w > 0.001) CK.fit(vmom, 'R', t, CK.palmAt(vey13, 'R')().add(V3(0, 0, 0.03)), CK.palmAt(vmom, 'R'), w, 6); else { vmom.hoffV = null; CK.pose(vmom, t); } }
   balloon.visible = here.includes('kid') && t > 18.6 && t < 23.5; if (balloon.visible) { if (!kid.hands.L.frame || t > 20.75) { kid._c.clear(); CK.pose(kid, Math.min(t, 19.95)); showC(kid, t <= 20.75); } const h = kid.hands.L.frame, k = Math.max(0, t - 19.95); balloon.position.copy(h.Wr).add(V3(0.02 * k, 0.05 * k, 0.15 + 1.2 * k * k + 0.6 * k)); }
   for (const f of FOLK) { const on = here.includes('folk') && t < 33.4 && !(t > 20.74 && f.p0.distanceTo(VE) < 4.2); if (!on) { showC(f, false); continue; } f._J = CK.pose(f, t); showC(f, true); }
   if (Sh.set === 'square') squareState(t, st);
