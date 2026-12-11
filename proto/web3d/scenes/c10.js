@@ -201,7 +201,7 @@ SHOT.s005 = (t, tl) => { kUse('s005'); GIANT_ON = true; GIANT.home = [GH0, -Math
   return { cam: [V3(J.hip.x + 3.4, cy, townZ(cy) + 0.55), V3(J.hip.x, y + 2.2, townZ(y + 2.2) + 1.6), 20], post: [runFx(t, 8.6, 10.3)] }; };
 SHOT.s006 = (t, tl) => { kUse('s006'); GIANT_ON = true; GIANT.home = [GH0, -Math.PI / 2]; GIANT.keys = gKeysRam;
   const J = kJ(t), f = facing(J), left = V3(-f.y, f.x, 0); const tgt = J.hc.clone().add(V3(0, 0, -0.18)).addScaledVector(left, 0.05);
-  return { cam: [tgt.clone().addScaledVector(left, 0.78).addScaledVector(f, 0.62).add(V3(0, 0, 0.05)), tgt, 34],
+  return { cam: [tgt.clone().addScaledVector(left, -0.78).addScaledVector(f, 0.62).add(V3(0, 0, 0.05)), tgt, 34],   /* same side as s005/s007: he keeps running screen-right */
     render: t2 => { FX.split([...KPARTS, HAMMER, ...Object.values(MARKS), ...CRACK_MESH, TOFFEE], () => FX.speedBG(t2, { dir: 0.04, dark: 0.5 })); },
     over: [t2 => { const J2 = kJ(t2), [x, y] = prj(J2.hc), [x2, y2] = prj(J2.hip); FX.windLines(t2, [Math.min(x, x2) - 250, y - 160, 420, y2 - y + 300], { n: 16 });
       const r = rng(Math.floor(t2 * 30)); g.save(); g.fillStyle = 'rgba(255,255,255,0.9)'; for (let i = 0; i < 5; i++) { const a = r() * 6.28, d = 40 + r() * 60; g.globalAlpha = 0.5 + r() * 0.5; g.fillRect(x + Math.cos(a) * d * 1.4, y + Math.sin(a) * d - 20, 3, 3); } g.restore(); }] }; };
@@ -213,7 +213,7 @@ SHOT.s007 = (t, tl) => { kUse('s007'); GIANT_ON = true; GIANT.home = [GH0, -Math
   ripples(t, V3(c.x, c.y - 0.3, 0), T_RAM + 0.02, 5);
   const camP = V3(1.6, c.y - 1.2, townZ(c.y - 1.2) + 0.7);   // profile on the ram: shoulder into the shin
   /* lead: 3/4 from behind him, his leading shoulder in the foreground, the head tucked behind it, the giant's toe cap cracking */
-  return { strike: 1, noClear: true, cam: t < T_RAM - 0.5 ? [camP, V3(c.x - 0.1, c.y - 0.3, townZ(c.y) + 1.35), 24] : [c.clone().add(V3(-0.95, -1.55, 0.2)), c.clone().add(V3(0.05, 0.45, 0.05)), 30], shake: t > T_RAM && t < T_RAM + 0.3 ? 0.06 * (1 - (t - T_RAM) / 0.3) : 0,
+  return { strike: 1, noClear: true, cam: t < T_RAM - 0.5 ? [camP, V3(c.x - 0.1, c.y - 0.3, townZ(c.y) + 1.35), 24] : [c.clone().add(V3(0.95, -1.55, 0.2)), c.clone().add(V3(-0.05, 0.45, 0.05)), 30], shake: t > T_RAM && t < T_RAM + 0.3 ? 0.06 * (1 - (t - T_RAM) / 0.3) : 0,
     post: [runFx(t, 10.6, T_RAM), t2 => FX.swoosh(t2, RAMFX.swoosh), t2 => FX.impactFrame(t2, { t0: T_RAM, at: c, color: '#ffffff', sparkColor: '#ffd8a0' }), t2 => chips(t2, c, T_RAM)],
     over: [t2 => FX.odometer(t2, { t0: T_RAM + 0.12, dur: 0.95, value: 540, suffix: ' kg', at: (() => { const [x, y] = prj(kJ(t2).hc); return [x - 480, y - 210]; })(), size: 104, hold: 0.55 })] }; };
 // ---------------------------------------------------------------- s008: the giant's next step carries him on the shin
@@ -237,7 +237,7 @@ SHOT.s009b = (t, tl) => { kUse('s009b'); GIANT_ON = true; GIANT.home = [GH1, -Ma
   EMIT.push({ at: () => J.elL.clone().lerp(J.wrL, 0.5), t0: 15.21, t1: 16.0, n: 22, life: 0.9, rise: 1.0, spread: 0.08, size: 0.12, grow: 3, op: 0.55, col: '#f0e0dc', seed: 33 });
   const f = facing(J), right = V3(f.y, -f.x, 0), tg = J.hc.clone().lerp(J.wrL, 0.45);
   return { cam: [tg.clone().addScaledVector(f, 1.15).addScaledVector(right, -0.3).add(V3(0, 0, 0.02)), tg, 34], heat: 1 }; };   /* face and the glowing arm both in frame */
-KDEF.s009c = { home: [KDROP, KDYAW], ground: true, pose: tl => keyed0([[0, add(KNEEL, { LH: [0.32, 0.22, 1.18] })], [0.32, add(DROOP, { hz: 0.8 }), 'out'], [0.9, DROOP]], tl) };
+KDEF.s009c = { home: [KDROP, KDYAW], ground: true, pose: tl => keyed0([[0, add(KNEEL, { LH: [0.32, 0.22, 1.18] })], [0.32, add(DROOP, { hz: 0.8, LH: [0.68, 0.16, 1.4], poleL: [0.3, 0.9, 0.2] }), 'out'], [0.9, add(DROOP, { LH: [0.68, 0.16, 1.4], poleL: [0.3, 0.9, 0.2] })]], tl) };   /* upper arm out in front at shoulder height so the toffee forearm can hang from it */
 SHOT.s009c = (t, tl) => { kUse('s009c'); GIANT_ON = true; GIANT.home = [GH1, -Math.PI / 2]; GIANT.keys = gAfter; TOFF = t2 => ss((t2 - 16.22) / 0.55);
   const J = kJ(t); HEATU.uO.value.copy(J.shL); HEATU.uR.value = 2; HEATU.uK.value = 0.85;
   EMIT.push({ at: () => (J._wr0 || J.wrL).clone().lerp(J.elL, 0.4), t0: 15.99, t1: 16.9, n: 20, life: 0.9, rise: 1.0, spread: 0.1, size: 0.14, grow: 3, op: 0.5, col: '#f0e0dc', seed: 35 });
