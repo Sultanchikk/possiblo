@@ -31,7 +31,7 @@
 //   LHr/RHr palm roll, LHf/RHf wrist flex, LHu/RHu wrist deviation; feet LF/RF [fwd, left], LFz/RFz foot height; stepH lift arc per step; hx hy hz hips.
 // CONTACT: CK.hold(ch, 'L', (t, J) => [worldPoint, weight]) hand to a world point; CK.foot(ch, 'R', ...) same for feet;
 //   CK.fit(ch, side, t, worldTarget, CK.fistAt(ch, side) | CK.palmAt(ch, side) | () => tool point, weight) moves the hand until that point sits on the target (call after CK.pose).
-//   Tools: ch.held.R = CK.hammerProp() | CK.tongsProp() | CK.notebookProp() | CK.umbrella(seed); ch.grip = { R: true } and key RHa = tool pitch (0 level forward, + up, >1.57 back);
+//   Tools: ch.held.R = CK.hammerProp() | CK.tongsProp() | CK.notebookProp() | CK.pencilProp() | CK.umbrella(seed); ch.grip = { R: true } and key RHa = tool pitch (0 level forward, + up, >1.57 back);
 //   or ch.gripDir = { R: (t, J) => worldDir } (a lever, a forearm, a post). hammerProp().userData.face() = strike point; tongsProp().userData.heat(k), .tip().
 // VERBS: walkKeys(t0, x0, steps, { L, T, sw, base, lift }) planted feet; countKeys(base, side, [t1, t2, t3], { down }) 1-2-3 on the fingers;
 //   hammerKeys(base, blowTimes, { hit: [x, y, z], up: [x, y, z] }) wind-up 0.3 s, 2-frame blow, recovery to the side (fit the face to the bar, see cast_verbs.js);
@@ -655,6 +655,16 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     return g;
   }
 
+  // pencil for writing inserts: yellow hexagonal body, ferrule, pink eraser, sharpened tip with graphite (held in a pinch: grip mode, handle = the pencil)
+  function pencilProp(o = {}) {
+    const g = new THREE.Group(); scene.add(g); const L = o.len ?? 0.17;
+    const body = M(new THREE.CylinderGeometry(0.0055, 0.0055, L, 6), mt('pencilY', () => toon('#ffc21a', '#b86a06', { rim: '#fff4c8', rimAmt: 0.9 })), 0.0015); g.add(body); body.position.set(0, L / 2 - 0.03, 0);
+    const fer = M(new THREE.CylinderGeometry(0.0058, 0.0058, 0.012, 12), mt('ferrule', () => toon('#d8dde4', '#6a7078', { rim: '#ffffff', rimAmt: 1 })), 0.001); g.add(fer); fer.position.set(0, L - 0.024, 0);
+    const er = M(new THREE.CylinderGeometry(0.0055, 0.0055, 0.012, 12), mt('eraser', () => toon('#ff8a9a', '#b04050', { rim: '#ffe0e4' })), 0.001); g.add(er); er.position.set(0, L - 0.012, 0);
+    const tip = M(new THREE.ConeGeometry(0.0055, 0.02, 6), mt('wood', () => toon('#f0c896', '#a07448', { rim: '#fff0d8' })), 0.0012); g.add(tip); tip.position.set(0, -0.04, 0); tip.rotation.z = Math.PI;
+    const lead = M(new THREE.ConeGeometry(0.0018, 0.006, 6), mt('graphite', () => toon('#3a3a40', '#101014', { rim: '#c8c8d0' })), 0.0006); g.add(lead); lead.position.set(0, -0.0525, 0); lead.rotation.z = Math.PI;
+    g.userData.tip = () => lead.localToWorld(V3(0, 0.003, 0)); g.userData.gz = 0.02; return g;
+  }
   // ------------------------------------------------------------------ verbs: pose keys (character-local metres, scaled by the character) and world-target helpers
   // hands to a world point: ch.ht[side] = (t, J) => [V3, weight]; feet: ch.fo[side]
   const hold = (ch, side, f) => { ch.ht = ch.ht || {}; ch.ht[side] = f; };
@@ -767,5 +777,5 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     console.log(uniq.length ? 'QA:\n' + uniq.join('\n') : 'QA: NO PROBLEMS FOUND'); return uniq;
   }
   return { lipAt, fit, fistAt, giantFistAt, palmAt, qa, lavaGiant, poseGiant, toonT, TX, person, townsfolk, umbrella, pose, rigC, poseHand, makeHand, handVisible, CURL, faceWords, faceAt, mouthX, eyeHuman, tears, skirt, skirtVF, attach, hairCap, CAST, MATS, P0, PK, walkKeys, lumpGeo, frameQ, FM, SKIN, LEATHER, CONC,
-    hammerProp, tongsProp, notebookProp, hold, foot, env, countKeys, hammerKeys };
+    hammerProp, tongsProp, notebookProp, pencilProp, hold, foot, env, countKeys, hammerKeys };
 }
