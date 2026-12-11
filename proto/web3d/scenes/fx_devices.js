@@ -3,7 +3,7 @@
 // (candidate for the core: docs/requests/bx-fx.md). One test "shot" per time range, see SHOTS at the bottom.
 const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;
 scene.background = hex('#120c1c'); scene.fog = null;
-K_BLIND = false;
+K_BLIND = false; try { K_BAND = false; } catch (e) { }   // no head band in this film (core flag K_BAND; the try keeps older cores working)
 gl.shadowMap.type = THREE.PCFSoftShadowMap;
 
 // ================================================================ grain textures (painted in code)

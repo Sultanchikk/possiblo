@@ -7,7 +7,7 @@
 // bench along the back wall y = 5.4; bulb at (0, 3.2, 2.35).
 const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;
 scene.background = hex('#060812'); scene.fog = new THREE.FogExp2(hex('#0a0c16'), 0.03);
-K_BLIND = false;
+K_BLIND = false; try { K_BAND = false; } catch (e) { }   // no head band in this film (core flag K_BAND; the try keeps older cores working)
 const GW = 3, GL = 6, GH = 2.7, BULB0 = V3(0, 3.2, 2.35);
 const R0 = rng(202);
 const rep = (t, x, y) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(x, y); return t; };

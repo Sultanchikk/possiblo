@@ -4,7 +4,7 @@
 // Plan (m, Z up): water plane z = 0; jetty from the bank (y = -6) out to y = 4 along x = 0, deck z = 0.6; far shore at y = 60.
 const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;
 scene.background = hex('#8ec8f0'); scene.fog = new THREE.FogExp2(hex('#b8dcf0'), 0.006);
-K_BLIND = false;
+K_BLIND = false; try { K_BAND = false; } catch (e) { }   // no head band in this film (core flag K_BAND; the try keeps older cores working)
 const R0 = rng(505);
 const rep = (t, x, y) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(x, y); return t; };
 const TX = {

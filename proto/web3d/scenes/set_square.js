@@ -6,7 +6,7 @@
 // stalls on a ring r 6..8; houses on a ring r 12..14; the road leaves north (+Y) up toward the volcano.
 const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;
 scene.background = hex('#b8bec4'); scene.fog = new THREE.FogExp2(hex('#aeb4ba'), 0.018);
-K_BLIND = false;
+K_BLIND = false; try { K_BAND = false; } catch (e) { }   // no head band in this film (core flag K_BAND; the try keeps older cores working)
 const R0 = rng(303);
 const rep = (t, x, y) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(x, y); return t; };
 const TX = {

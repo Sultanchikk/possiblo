@@ -5,7 +5,7 @@
 // y 0..24, ceiling 3.0; windows in the end wall y = 24; lockers on both walls; doors at y 6, 14 (left) and 10 (right).
 const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;
 scene.background = hex('#cfe0ea'); scene.fog = new THREE.FogExp2(hex('#cbd8de'), 0.025);
-K_BLIND = false;
+K_BLIND = false; try { K_BAND = false; } catch (e) { }   // no head band in this film (core flag K_BAND; the try keeps older cores working)
 const CW = 1.6, CL = 24, CHT = 3.0, R0 = rng(404);
 const rep = (t, x, y) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(x, y); return t; };
 const TX = {
