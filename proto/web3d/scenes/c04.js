@@ -403,7 +403,7 @@ shot(14.3, 15.79, 'forge:ext_dusk', (k, d) => {
   const hk = []; taps.forEach(tp => { hk.push([tp - 0.12, P0({ lean: 0.2, RH: [0.2, -0.3, 1.3], RHc: CURL.grip, RHa: 1.6 }), 'io']); hk.push([tp, P0({ lean: 0.28, RH: [0.42, -0.12, 0.95], RHc: CURL.grip, RHa: -0.1 }), 'in']); });
   hk.unshift([0, P0({ lean: 0.15, RH: [0.3, -0.2, 1.0], RHc: CURL.grip })]); hk.push([1.49, P0({ lean: 0.1, RH: [0.25, -0.22, 0.85], RHc: CURL.grip })]);
   B(k, [V3(8.75, -0.1, 0), -Math.PI / 2 - 0.5], hk, [[[0, 'normal, level, grim']], [1.2], [[0, 0, -0.4]]]);
-  look(V3(7.0, -2.9, 1.35), V3(8.3, -0.6, 0.85), 26);
+  look(V3(9.6, -2.75, 1.45), V3(8.4, -0.45, 0.9), 26);
   over(() => { taps.forEach(tp => popText(k, { t0: tp, dur: 0.22, text: 'TINK', at: P2(V3(8.2, -0.5, 1.2)), px: 46, col: '#ffe0b0' })); popText(k, { t0: 1.36, dur: 0.3, text: 'CLICK', at: P2(V3(8.2, -0.1, 0.8)), px: 50, col: '#ffffff' }); });
 });
 // ---- s008 (15.79-20.17) townsfolk whisper behind their hands, pointing | the told story (warm, grainy): a younger Bram punches the dent out of a pickup's door; the mirror falls off | the fist-shaped dent on the other side
@@ -411,7 +411,7 @@ shot(15.79, 17.0, 'forge:ext_dusk', (k, d) => {
   const wh = (i, x, y, yaw, kw) => townWalk(i, k, x, y, yaw, { keys: [[0, PK(P0(), kw)]], face: [[[0, 'normal, raised, o']], [0.5 + i * 0.2], [[0, i % 2 ? 0.6 : -0.6, 0]]] });
   wh(0, 7.4, -2.6, 0.3, { RH: [0.22, -0.02, 1.38], RHc: CURL.open, RHr: 1.4, hyw: 0.4, lean: 0.1 }); wh(1, 7.9, -2.25, Math.PI + 0.6, { hyw: -0.3, lean: 0.12 });
   wh(2, 8.0, -2.9, Math.PI - 0.4, { LH: [0.55, 0.12, 1.35], LHc: CURL.point, hyw: 0.6, hp: -0.05 });
-  look(V3(8.4, -5.0, 1.55), V3(7.6, -2.4, 1.35), 30);
+  look(V3(6.0, -1.3, 1.5), V3(7.75, -2.6, 1.3), 28);
 });
 shot(17.0, 19.0, 'forge:ext_dusk', (k, d) => {
   PROP.truck.visible = true; const hitT = 0.95; PROP.dent.scale.set(1, 1, k < hitT ? 1 : 0.02); PROP.fistDent.visible = false;
@@ -436,13 +436,13 @@ const GL_R = add(KA0, { LH: [0.3, 0.08, 1.12], RH: [0.3, -0.02, 1.12], cL: 0.8, 
 const POCK = add(KA0, { LH: [0.17, 0.09, 0.86], RH: [0.17, -0.09, 0.86], cL: 0.6, cR: 0.6, hp: 0.15 });
 shot(20.17, 23.19, 'forge:fire', (k, d) => {
   const kk = [[0, KA0], [0.6, GL_L, 'io'], [0.9, GL_L2, 'out'], [1.2, GL_R, 'io'], [1.5, GL_R2, 'out'], [1.85, POCK, 'io'], [3.02, add(POCK, { hp: 0.25 })]];
-  const J = K(k, KANV, kk, [[[0, 'calm'], [0.4, 'focus', 0.2], [2.0, 'calm', 0.3]], [2.3], [[0, -0.3, 0.1], [0.5, 0.2, -0.6], [2.0, -0.4, -0.2]]], { bareL: k > 0.88, bareR: k > 1.48 });
+  const J = K(k, KANV, kk, [[[0, 'focus'], [0.4, 'focus', 0.2], [2.0, 'sadK', 0.3]], [2.3], [[0, -0.3, 0.1], [0.5, 0.2, -0.6], [2.0, -0.4, -0.2]]], { bareL: k > 0.88, bareR: k > 1.48 });
   // the gloves: pulled off, carried, pushed into the pocket
   PROP.gloves.forEach((G0, i) => { const t1 = i ? 1.48 : 0.88; if (k < t1 || k > 2.0) return; G0.visible = true; const h = i ? J.wrR : J.wrL; const p = k < 1.85 ? (i ? J.wrL : J.wrR).clone().add(V3(0, 0, 0.02)) : J.hip.clone().add(ap(J.Mc, 0.13, 0, 0.12)).lerp(J.hip.clone().add(ap(J.Mc, 0.13, 0, 0.1)), (k - 1.85) / 0.15);
     G0.position.copy(p); G0.quaternion.setFromRotationMatrix(mul(Rz(KANV[1]), Ry(1.3))); void h; });
   const bk = [[0, PK(TONGSHOLD, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip })], [0.25, PK(TONGSHOLD, { RH: [0.5, -0.15, 1.12], RHc: CURL.grip, RHa: 0.25, hyw: 0.0 }), 'out'], [1.2, PK(TONGSHOLD, { RH: [0.5, -0.15, 1.12], RHc: CURL.grip, RHa: 0.2 })], [1.6, PK(TONGSHOLD, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip })]];
   const Jb = B(k, BANV, bk, [[[0, 'normal, level, dash']], [2.4], [[0, 0, -0.7]]], { tongs: true, lips: ['bram_01', 0.0] }); FORGE_LIVE.bar.visible = false;
-  look(Jb.hc.clone().add(V3(-1.0, 0.8, 0.3)), J.hc.clone().add(V3(0, 0, -0.35)), 34);
+  look(Jb.hc.clone().add(V3(-1.05, 0.75, 0.45)), J.hc.clone().add(V3(0, 0, -0.55)), 30);   // the anvil between them in the lower third
 });
 // ---- s010 (23.19-24.59) touch_count (slow, three clumsy ticks) on the anvil face; iron floods up the left arm to the shoulder | Bram taps the iron forearm: a deep bell tone
 const ANV_TOUCH = V3(0.36, 4.12, 0.845);
@@ -474,10 +474,10 @@ shot(27.06, 29.2, 'forge:fire', (k, d) => {
   over(() => { const [x, y] = P2(J.hc.clone().add(ap(J.Mh, 0, 0.35, 0.05))); const u = clamp((k - 0.9) / 0.35, 0, 1); chalkWord(k, u < 0.5 ? 'SOFT' : 'WEAK', [x + (u > 0 && u < 1 ? Math.sin(k * 80) * 8 : 0), y - 20 * u], { px: 110, a: clamp(k / 0.2, 0, 1) }); });
 });
 shot(29.2, 31.0, 'forge:fire', (k, d) => {
-  const up = add(KHANG, { LH: [0.42, 0.22, 1.05], cL: 1, poleL: [-0.3, 1, -0.6] });
-  const J = K(k, KANV, [[0, KHANG], [0.55, up, 'in'], [0.9, up], [1.6, add(up, { LH: [0.42, 0.22, 0.6] }), 'io']], [[[0, 'irrit']], [], []], { bareL: true, bareR: true, mat: IRONL(), clipShoulder: true });
+  const up = add(KHANG, { LH: [0.42, 0.2, 1.28], cL: 1, poleL: [-0.3, 1, -0.6] });   // the iron fist rises like a club, chest high
+  const J = K(k, KANV, [[0, KHANG], [0.55, up, 'in'], [0.9, up], [1.6, add(up, { LH: [0.42, 0.2, 0.7] }), 'io']], [[[0, 'irrit']], [], []], { bareL: true, bareR: true, mat: IRONL(), clipShoulder: true });
   const fist = J.wrL.clone().add(J.wrL.clone().sub(J.elL).normalize().multiplyScalar(0.07)); const pr = clamp((k - 0.9) / 0.7, 0, 1);
-  B(k, [fist.clone().add(V3(-0.62, 0.32, 0)).setZ(0), -0.45], [[0, P0({ lean: 0.2, hp: 0.25, RHc: CURL.open, RHr: 1.4 })]], [[[0, 'normal, level, dash']], [], [[0, 0.3, -0.6]]], { ht: { R: () => [fist.clone().add(V3(-0.02, 0, 0.11 - 0.0)), clamp((k - 0.75) / 0.2, 0, 1)] }, hammer: false });
+  B(k, [fist.clone().add(V3(-0.62, 0.32, 0)).setZ(0), -0.45], [[0, P0({ lean: 0.2, hp: 0.25, RHc: CURL.open, RHr: 1.4 })]], [[[0, 'normal, level, dash']], [], [[0, 0.3, -0.6]]], { ht: { R: () => [fist.clone().add(V3(-0.02, 0, 0.065)), clamp((k - 0.75) / 0.2, 0, 1)] }, hammer: false });
   look(fist.clone().add(V3(-0.5, -0.45, 0.25)), fist.clone().add(V3(0, 0, 0.05)), 34); void pr;
 });
 shot(31.0, 33.4, 'forge:fire', (k, d) => {
@@ -617,7 +617,7 @@ shot(55.85, 58.2, 'school', (k, d) => {
   PROP.papers.forEach((p2, i) => { const r = rng(i + 4); const u = clamp((k - kick - 0.1 * i) / 1.2, 0, 1); p2.visible = u > 0; p2.position.copy(B0.clone().add(V3((r() - 0.5) * 1.2 * u, 1.6 * u * (0.5 + r()), 0.6 * Math.sin(Math.PI * u) + 0.01))); p2.rotation.set(r() * 3 * u + (u >= 1 ? 0 : 0), r() * 4 * u, r() * 6); if (u >= 1) p2.rotation.set(0, 0, r() * 6); });
   for (const [i, x, y, yaw] of [[1, -1.0, 16.8, -Math.PI / 2 + 0.3], [2, 1.1, 17.6, -Math.PI / 2 - 0.4], [5, -0.6, 18.8, -Math.PI / 2]]) { const ch = PROP.kids[i]; ch._c.clear(); ch.home = [V3(x, y, 0), yaw]; const fl = k > kick + 0.05;
     ch.keys = [[0, P0()], [kick + 0.05, P0()], [kick + 0.18, P0({ lean: -0.2, hz: 0.74, RH: [0.15, -0.15, 1.35], LH: [0.15, 0.15, 1.35], RHc: CURL.open, LHc: CURL.open, hp: -0.2 }), 'snap']]; ch.face = [[[0, 'normal, level, dash'], [kick + 0.06, 'wide, raised, o', 0.05]], [], [[0, 0, 0]]]; showP(ch, true); CK.pose(ch, k); void fl; }
-  look(V3(-1.25, 13.0, 0.35), V3(0.4, 15.2, 0.6), 20);
+  look(V3(-1.05, 12.75, 0.55), V3(0.35, 15.0, 0.78), 19);   // low and wide enough for his whole body, the foot on the bin
   over(() => popText(k, { t0: kick, dur: 0.4, text: 'BANG', at: P2(B0.clone().add(V3(0, 0, 0.8))), px: 110, col: '#ffffff' }));
 });
 shot(58.2, 59.46, 'forge:fire', (k, d) => {
