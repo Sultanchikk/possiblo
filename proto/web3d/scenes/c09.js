@@ -311,13 +311,19 @@ shot('s014', 0, (t, k) => {
 });
 // s015: outside the broken door, crane up from the two of them to the peak behind the roofs: it flares red; the street flushes from blue to deep red; first drops
 shot('s015', 0, (t, k) => {
+  if (k >= 0.8) {   // the tilt ends on the mountain: cut to the town side, the peak flares red over the roofs
+    useSet('town', 'lava'); hideAll(); const u = EASE.out(clamp((k - 0.8) / 0.7, 0, 1));
+    look(V3(1.2, -8, townZ(-8) + 2.5 + 2 * u), V3(0, 300, lerp(140, 230, u)), 24 - 3 * u); townOut(t, 16);
+    const c = chdXY(TOWN_VOLC.peak.clone().add(V3(0, 0, 6))), f = 0.5 + 0.5 * Math.sin(Math.min(1, (k - 0.8) / 0.25) * Math.PI / 2);
+    g.save(); g.globalCompositeOperation = 'lighter'; const gr = g.createRadialGradient(c[0], c[1], 0, c[0], c[1], 260); gr.addColorStop(0, `rgba(255,120,50,${0.75 * f})`); gr.addColorStop(1, 'rgba(255,60,20,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore();
+    return; }
   useSet('forge', 'ext_night', true); hideAll(); TOWN_LIVE.magM.color.setScalar(1);
-  const u = EASE.io(k / 1.5), walk = 0.5 + k * 0.9;
-  kPose(t, [V3(FORGE_X1 + 0.8 + walk * 0.8, 1.8 - walk * 0.2, 0), -0.25], [[0, add(KH, { hp: -0.5 * u, lean: 0.05 })]]);
-  LI.home = [V3(FORGE_X1 + 0.5 + walk * 0.8, 2.6 - walk * 0.2, 0), -0.25]; LI.keys = [[0, PK(LST, { hp: -0.5 * u })]]; lilia(t); LI.home = [L_BENCH, L_YAW]; LI.keys = LIKEYS;
-  const P = V3(FORGE_X1 + 1.3, 2.0, 0); look(P.clone().add(V3(1.2 - 3.5 * u, -1.0 - 4 * u, 3.5 + 1.0 * u)), P.clone().lerp(TOWN_VOLC.peak.clone().add(V3(0, 0, 40)), 0.02 + 0.98 * u * u).add(V3(0, 0, 0.5)), 20 + 8 * u);
-  forgeLive(t); FORGE_LIVE.front.visible = false; chdOut(); chdRain(t, 60 * u, 15, 0.2);
-  g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = `rgba(255,${80 - 40 * u},40,${0.3 + 0.35 * u})`; g.fillRect(0, 0, W, H); g.restore(); forgeGrade(14);
+  const u = EASE.io(k / 0.8), walk = 0.5 + k * 0.9;
+  kPose(t, [V3(FORGE_X1 + 0.8 + walk * 0.8, 1.8 - walk * 0.2, 0), -0.25], [[0, add(KH, { hp: -0.2 * u, lean: 0.05 })]]);
+  LI.home = [V3(FORGE_X1 + 0.5 + walk * 0.8, 2.6 - walk * 0.2, 0), -0.25]; LI.keys = [[0, PK(LST, { hp: -0.2 * u })]]; lilia(t); LI.home = [L_BENCH, L_YAW]; LI.keys = LIKEYS;
+  const P = V3(FORGE_X1 + 1.3, 2.0, 0); look(P.clone().add(V3(0.6, -0.4, 3.6 + 2.2 * u)), P.clone().add(V3(0.2 - 0.4 * u, 0.2 + 1.2 * u, 0.3 + 0.8 * u)), 22 + 4 * u);
+  forgeLive(t); FORGE_LIVE.front.visible = false; chdOut(); chdRain(t, 30 + 40 * u, 15, 0.2);
+  g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = `rgba(255,${80 - 40 * u},40,${0.25 + 0.3 * u})`; g.fillRect(0, 0, W, H); g.restore(); forgeGrade(14);
 });
 // s016: high top-down over the town, almost a map: windows light up; odometer 4,000 over the roofs; a chalk circle on the bridge; a chalk line along the one road | tilt up the road to the crater, the chalk line racing up it
 function chalkStroke(pts, u, w = 10) { if (u <= 0) return; const n = Math.max(2, Math.floor(pts.length * u)); g.save(); g.strokeStyle = 'rgba(245,240,230,.9)'; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.shadowColor = 'rgba(255,255,255,.6)'; g.shadowBlur = 8;
