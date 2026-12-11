@@ -368,12 +368,18 @@ shot('s016', 4.0, (t, k) => {
 });
 // s018: very low on the crater rim, the burnt tree for scale: black-crusted head and shoulders rise out of the magma, orange pouring off in sheets; sirens far below
 function crust(t) { }
+const BURNT = new THREE.Group(); { const bm = toon('#1a1210', '#050302', { rim: '#ff7a30', rimAmt: 1 }); const tr = M(geo(...capsuleGeo(3.2, 0.16, 0.09, 8, 3)), bm, 0.02); tr.position.z = 1.6; BURNT.add(tr);   /* a burnt tree on the crater rim, for scale */
+  for (const [h, a, l] of [[2.2, 0.6, 1.3], [2.7, -2.2, 1.0], [1.7, 2.6, 0.9], [3.0, 1.2, 0.7]]) { const br = M(geo(...capsuleGeo(l, 0.06, 0.03, 6, 2)), bm, 0.015); br.position.set(Math.cos(a) * l * 0.4, Math.sin(a) * l * 0.4, h + l * 0.3); br.rotation.set(Math.sin(a) * 0.9, -Math.cos(a) * 0.9, 0); BURNT.add(br); }
+  scene.add(BURNT); BURNT.visible = false; }
 shot('s018', 0, (t, k) => {
   useSet('town', 'lava'); hideAll(); visG(GIANT, true);
   const P0c = TOWN_VOLC.peak, rise = EASE.out(clamp(k / 2.1, 0, 1));
-  GIANT.home = [V3(P0c.x - 4, P0c.y + 2, P0c.z - 12 - 24 + 11 * rise), -0.4]; GIANT.keys = [[0, P0({ hz: 0.72, lean: 0.25, hp: 0.25, LH: [0.3, 0.4, 0.9], RH: [0.3, -0.4, 0.9], LHc: CURL.fist, RHc: CURL.fist })]]; GIANT.face = [[[0, 'closed, level, dash']], [], []];
+  GIANT.home = [V3(P0c.x - 4, P0c.y + 2, P0c.z - 12 - 24 - 7 + 11 * rise), -0.4];   /* sunk to the chest: only head and shoulders clear the magma */ GIANT.keys = [[0, P0({ hz: 0.72, lean: 0.25, hp: 0.25, LH: [0.3, 0.4, 0.9], RH: [0.3, -0.4, 0.9], LHc: CURL.fist, RHc: CURL.fist })]]; GIANT.face = [[[0, 'closed, level, dash']], [], []];
   GIANT._c.clear(); CK.poseGiant(GIANT, t); GIANT.faceM.visible = false; /* silhouette only: head and shoulders out of the magma, no face yet */ GIANT.light.position.copy(P0c).add(V3(0, 0, 6)); GIANT.light2.position.copy(P0c).add(V3(10, -10, 4));
-  const R0 = TOWN_LIVE.rim; look(R0.clone().add(V3(1.5, -1.0, 0.4)), P0c.clone().add(V3(-5, 2, -4 + 4 * rise)), 20);
+  const R0 = TOWN_LIVE.rim, GJ = CK.rigC(GIANT, t), gh = GJ.hc.clone().add(V3(0, 0, 11 * (1 - rise))), dc = V3(0.55, -0.83, 0), cp = gh.clone().addScaledVector(dc, 24).add(V3(0, 0, -1.5));   /* low on the magma shore, looking up at the head as it rises; the burnt tree in the near ground */
+  BURNT.visible = true; BURNT.position.copy(cp).addScaledVector(dc, -4.5).add(V3(-2.2, 0, -3.2)); BURNT.scale.setScalar(1.6);
+  GIANT._c.clear(); CK.poseGiant(GIANT, t); GIANT.faceM.visible = false;   /* rigC at the end time re-posed him: pose him at t again */
+  look(cp, gh.clone().add(V3(0, 0, -6 + 2 * rise)), 30);   /* gh is the head's final height: the camera holds still while he rises into frame */
   townOut(t, 18);
   const r = rng(7); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 40; i++) { const ph = (k * 0.8 + r()) % 1; const x = W * (0.35 + r() * 0.3), y = H * (0.35 + r() * 0.2) + ph * ph * H * 0.5; g.fillStyle = `rgba(255,${120 + r() * 80},40,${1 - ph})`; g.beginPath(); g.arc(x, y, 3 + r() * 5, 0, 7); g.fill(); } g.restore();
 });
@@ -445,7 +451,7 @@ SH.sort((a, b) => a[0] - b[0]);
 function renderFrame(t) {
   cache.clear(); for (const c of [BR, LI, VEYP, GIANT, ...FOLK]) c._c.clear();
   const [i, k] = chdShot(SH, t); const [, , fn] = SH[i];
-  CK.handVisible(VPALM, false); VARM.visible = false; MAGPOOL.visible = false; TROD1.visible = TROD2.visible = BRARM.visible = false; CK.handVisible(BRH, false); BIKE.visible = GLOWPRINT.visible = OOZE.visible = false; FORGE.fireK = 1;
+  CK.handVisible(VPALM, false); VARM.visible = false; MAGPOOL.visible = false; TROD1.visible = TROD2.visible = BRARM.visible = false; CK.handVisible(BRH, false); BIKE.visible = GLOWPRINT.visible = OOZE.visible = BURNT.visible = false; FORGE.fireK = 1;
   for (const j of JARS) { j.visible = true; } FORGE_LIVE.chalkM.map = CH_TEX.full; GHOSTMARK.visible = true; BARS.visible = false; for (const s of SHARDS) s.visible = false;
   fn(t, k);
 }
