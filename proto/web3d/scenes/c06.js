@@ -44,7 +44,7 @@ const RIM = V3(-2.4, -0.76, 0.7);         // the rim point under his palm (befor
 const DIRC = VE.clone().setZ(0).normalize(), P_IN = DIRC.clone().multiplyScalar(1.6), BOWL = DIRC.clone().multiplyScalar(1.12).setZ(1.96);   // on the top of the middle bowl's lip (r 1.1-1.2, z 1.90), not its outer edge
 const rimAt = st => BOWL.clone();
 const SIDE = window.SIDE ?? 1;   // which side of Vey the take cameras sit on (his right hand)
-const vScale = t => 1.08 + 0.29 * (ss((t - 31.0) / 0.3) + ss((t - 32.0) / 0.3) + ss((t - 33.0) / 0.3));   // three visible growth steps to x1.95 (~3.3 m, the script's 3 m; lead: x1.8-2.0)
+const vScale = t => 1.08 + 0.2175 * (ss((t - 28.7) / 0.3) + ss((t - 31.0) / 0.3) + ss((t - 32.0) / 0.3) + ss((t - 33.0) / 0.3));   // round 19: a first step already in s014   // three visible growth steps to x1.95 (~3.3 m, the script's 3 m; lead: x1.8-2.0)
 const RIMC = [0.25, 0.5, 0.55, 0.6, 0.62];   /* fingers hooked over the bowl rim */
 const LROLL = 1.45, SG = -1;   /* Vey's left palm turned up for the s022 hands insert */
 const KX0 = V3(-9.5, -7.4, 0), KSTOP = V3(-4.75, -2.6, 0);   // Kirito walks in (s017) and stops ~2 m in front of Vey
@@ -421,7 +421,7 @@ const fountK_unused = st => st < TAKE0 + 0.6 ? 1 : 1 - 0.92 * EASE.io(clamp((st 
 function squareState(t, st) {
   const k = fountK(st);
   { const G2 = SQUARE_FOUNTAIN.group; G2.scale.set(1, 1, 1); G2.visible = true;   // the basin and the bowls stay while his palm is on the top bowl; the water drains; the top bowl crumbles after he lets go
-    for (const m of G2.children) { if (m.geometry && m.geometry.type === 'CircleGeometry') m.position.z = 0.05 + 0.45 * k; else if (m.position.z > 1.0) { const kk = 1 - 0.92 * ss((st - TAKE1) / 0.8);   /* round 14: the top bowl no longer shrinks during the take, it slid out from under his palm and left the hand in the air */   /* the top bowl shrinks with the take (his palm is on the middle one); the middle bowl and the lions sink after he lets go, on screen */   /* after he lets go both bowls and the lions are gone: one stump state in every later shot */ m.scale.setScalar(Math.max(0.01, kk)); m.visible = kk > 0.05; } } }   /* his palm is on the top bowl: it must not shrink out from under the hand while he holds it; it crumbles once he lets go */
+    for (const m of G2.children) { if (m.geometry && m.geometry.type === 'CircleGeometry') m.position.z = 0.05 + 0.45 * k; else if (m.position.z > 1.0) { const kk = m.position.z > 2.0 ? Math.min(k, 1 - 0.92 * ss((st - TAKE1) / 0.8)) : 1 - 0.92 * ss((st - TAKE1) / 0.8);   /* round 19: the TOP bowl (z 2.45) drains away during the take, his palm is on the MIDDLE bowl rim so nothing slides from under it */   /* round 14: the top bowl no longer shrinks during the take, it slid out from under his palm and left the hand in the air */   /* the top bowl shrinks with the take (his palm is on the middle one); the middle bowl and the lions sink after he lets go, on screen */   /* after he lets go both bowls and the lions are gone: one stump state in every later shot */ m.scale.setScalar(Math.max(0.01, kk)); m.visible = kk > 0.05; } } }   /* his palm is on the top bowl: it must not shrink out from under the hand while he holds it; it crumbles once he lets go */
   PARTS.pipe.visible = k < 0.6;
   { const P2 = PARTS.plume.geometry.attributes.position, on = k < 0.6; PARTS.plume.visible = on;
     if (on) PARTS.plumeSeeds.forEach(([a, b, c2], i) => { const life = (st * 0.8 + a) % 1, v = 3.2 + b * 1.2, ang = c2 * 6.283, rr = 0.25 * life * (0.5 + b); P2.setXYZ(i, Math.cos(ang) * rr, Math.sin(ang) * rr, Math.max(0.05, 0.3 + v * life - 4.9 * life * life)); }); P2.needsUpdate = true; }
@@ -432,7 +432,7 @@ function squareState(t, st) {
   // the stone flows up his arm while he holds on
   const J = CK.rigC(vey, st), taking = st >= TAKE0 && st < TAKE1 - 0.2;
   for (const f of PARTS.flow) { f.m.visible = taking; if (!taking) continue; const s = ((st - TAKE0) * 0.9 * f.k + f.ph) % 1, path = [rimAt(st), J.wrR, J.elR, J.shR];
-    const L = s * 3, i = Math.min(2, Math.floor(L)), p = path[i].clone().lerp(path[i + 1], L - i); f.m.position.copy(p).add(V3(0, 0, 0.04 * vScale(st))); f.m.scale.setScalar(vScale(st) * (0.6 + 0.6 * Math.sin(Math.PI * s))); f.m.rotation.set(st * 3 + f.ph * 9, st * 2, 0); }
+    const L = s * 3, i = Math.min(2, Math.floor(L)), p = path[i].clone().lerp(path[i + 1], L - i); f.m.position.copy(p).add(V3(0, 0, 0.11 * vScale(st))); f.m.scale.setScalar(vScale(st) * (1.0 + 1.0 * Math.sin(Math.PI * s)));   /* round 19: bigger and on top of the sleeve so the stone visibly climbs the arm */ f.m.rotation.set(st * 3 + f.ph * 9, st * 2, 0); }
   // the new crack on his jaw (from s012)
   PARTS.crack.visible = st >= 22.85; if (PARTS.crack.visible) { const sc = vScale(st) * vey.D.headR / R_HEAD, g1 = clamp((st - 22.85) / 0.08, 0, 1);
     const pts = [[0.1, -0.06], [0.08, -0.09], [0.1, -0.12], [0.07, -0.15], [0.09, -0.18]].slice(0, Math.max(2, Math.round(5 * g1))).map(([u2, v]) => J.hc.clone().add(proj(u2, v, 0.004).multiplyScalar(sc).applyMatrix4(J.Mh)));
