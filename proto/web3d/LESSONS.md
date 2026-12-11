@@ -131,3 +131,16 @@ Every session adds what it learned here, so the next session starts smarter. New
 - **Stone face on a hill read as a bust;** the human face turning back to skin too early made a second black "Kirito head" in top-downs (c12) → hood of rocks behind/around the head, collar up to the jaw; spread the skin to the lips first, the rest only at the payoff.
 - **Motion QA false/missed slides:** a lifted foot that comes down without a step key is flagged as FOOT_SLIDE (giant at c11 4.23); function-key gaits have no `_step` → mark swing phases (`_stepL/_stepR`) in function gaits and keep a landing foot in its step until it lands.
 - **Sticker source:** FX adds "Source:" itself → pass the source text without the prefix.
+
+### ch-d (c07–c09): mistake → rule (repeated across critic rounds marked ×N)
+- Camera placed by world coordinates ended inside a wall, prop, house or leg (×5) → derive the camera from the rigs (perpendicular to the line between the two figures, or beside the contact point), then check the near volume is empty.
+- The key prop of the beat was out of frame: hammer on the nail, forge window, anvil (×4) → before framing, list what the line or beat needs to *see* and aim the camera so all of it is in frame.
+- A contact read as something else: handshake, fist bump, hug (×4) → frame contact side-on to the limb, with the hitting or holding hand clearly on the *other* body part. Never let the two hands meet in the middle of the frame.
+- Insert cameras aimed at a computed point that the hand never reached (×2) → aim at the hand's real world position (`rigC(ch).wrR`), and lock the side at the contact moment so the camera does not flip inside the shot.
+- Close white gloves bloomed to flat white (×3) → use a light-grey glove material, plus a multiply pass on close inserts.
+- Decals and faces made from ellipses and dots read as faces or smiles (dent, Bram's chin stubble, giant mouth) (×3) → no curved highlight under a row of dots. Stubble is a dot field, not a line. Cracks are level, not V-shaped.
+- Props longer than the reach went through bodies (tongs, hammer resting where Bram steps) (×3) → set `gripDir` so the tool comes from the side, and rest props away from where characters step.
+- Continuity broke between shots: gloves vanish or reappear, the anvil comes back, sides flip (×3) → keep a per-chunk prop and side ledger (who holds what, what is gone, screen side) and check it on the strip.
+- Scale did not read (4 m Vey the size of a door, 30 m giant behind a house) (×2) → put a known-size object (door, house storey, the other character) in the same frame, and keep the camera low and close.
+- Story beats were missing although the shot "worked" (×many) → read the shot-table note clause by clause against the still. Each clause needs a visible picture.
+- Critics mapped frames to the wrong shots → always give the critic the real shot times from `shots.js`, not the yml `t0`.

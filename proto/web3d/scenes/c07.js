@@ -79,7 +79,7 @@ const T = {
 };
 function kiritoTrack() {
   const doorK = [[0, add(KANG, { hx: 0.15, lean: 0.25, LH: [0.45, 0.3, 1.15], cL: 0.2, hp: 0.1 })], [T.bang, add(KANG, { hx: 0.0, lean: 0.3, LH: [0.62, 0.25, 1.1], cL: 0.1 }), 'snap'],
-    [0.55, add(KANG, { hx: -0.45, LF: [-0.3, 0.14], RF: [-0.5, -0.14], lean: 0.18 }), 'io'], [0.95, add(KANG, { hx: -0.95, LF: [-0.95, 0.14], RF: [-0.82, -0.14], lean: 0.15, hyw: 0.2 }), 'io'], [1.4, add(KANG, { hx: -1.05, LF: [-0.95, 0.14], RF: [-1.15, -0.14], hyw: 0.35 }), 'out']];
+    [0.55, add(KANG, { hx: 0.45, LF: [0.5, 0.14], RF: [0.3, -0.14], lean: 0.18 }), 'io'], [0.85, add(KANG, { hx: 1.1, hy: 0.55, LF: [1.0, 0.7], RF: [1.2, 0.42], lean: 0.15, hyw: 0.2 }), 'io'], [1.4, add(KANG, { hx: 1.4, hy: 0.9, LF: [1.5, 1.04], RF: [1.3, 0.76], hyw: 0.35 }), 'out']];
   const s2 = at('s002'), s4 = at('s004');
   const point = add(KANG, { LH: [-0.08, 0.36, 1.32], cL: 0.8, ixL: 1, poleL: [-0.2, 1, -0.2], twist: 0.18, hyw: -0.1 });
   const benchK = [[s2, KANG], [s2 + 0.15, add(KANG, { hp: 0.12 }), 'out'], [s2 + 0.5, point, 'snap'], [s2 + 1.4, point], [s2 + 1.7, add(KANG, { lean: 0.18, RH: [0.25, -0.22, 0.95] }), 'io'],
@@ -187,7 +187,7 @@ function kMaterial(t) {
   const revertAt = T.revert + 0.95;   // the third tick of Bram's ring
   if (t < revertAt) { setMat('iron', null); SPREAD.uOrigin.value.copy(fist); const u = clamp((t - (T.fist + 0.42)) / 0.4, 0, 1); SPREAD.uRadius.value = t < T.fist + 0.42 ? 0 : 0.95 * EASE.out(u); SPREAD.uSeam.value = u < 1 ? 1 : 0; return; }
   setMat('skin', 'iron'); const grip = J.wrL.clone().addScaledVector(J.wrL.clone().sub(J.elL).normalize(), -0.05); SPREAD.uOrigin.value.copy(grip);
-  const u = clamp((t - revertAt) / 1.1, 0, 1); SPREAD.uRadius.value = 0.85 * EASE.io(u); SPREAD.uSeam.value = u < 1 ? 1 : 0;
+  const u = clamp((t - revertAt) / 0.8, 0, 1); SPREAD.uRadius.value = 0.85 * EASE.io(u); SPREAD.uSeam.value = u < 1 ? 1 : 0;
 }
 
 // Bram per frame: tongs/hammer contact on the anvil, the catch on Kirito's wrist
@@ -222,11 +222,12 @@ function common(t, kOn, bOn) {
 // ---------------------------------------------------------------- s001: LOW behind the anvil, Bram's back and hammer arm in the foreground; Kirito bangs the door open
 shot(0, 's001', (t, k) => {
   setK([DOOR_IN, Math.PI], KT.doorK); common(t, true, true); roomVis(false);
-  const open = k < T.bang ? 0.05 + 1.5 * EASE.in(k / T.bang) : 1.62 - 0.22 * Math.exp(-(k - T.bang) * 7) * Math.cos((k - T.bang) * 22) - 0.08 * (1 - Math.exp(-(k - T.bang) * 3));
+  const SLAM = 1.08;   // bursts in (the door flies open), one step inside, then slams it shut behind him: 2 frames, a bounce, the bang shakes the sparks off the fire
+  const open = k < T.bang ? 0.05 + 1.5 * EASE.in(k / T.bang) : k < SLAM ? 1.62 - 0.22 * Math.exp(-(k - T.bang) * 7) * Math.cos((k - T.bang) * 22) : k < SLAM + 0.066 ? lerp(1.5, 0.02, (k - SLAM) / 0.066) : 0.02 + 0.06 * Math.exp(-(k - SLAM - 0.066) * 14) * Math.abs(Math.sin((k - SLAM) * 40));
   FORGE_LIVE.doorG.rotation.z = open;
-  const fire = FORGE_LIVE.fireTop; sparks(t, [...BT.blows.map(b => [b, BAR_ON.clone().add(V3(0, 0, 0.03)), 26, 2.4]), [T.bang + 0.04, fire.clone().add(V3(0, 0, 0.1)), 60, 2.2, '#ffb050']]);
+  const fire = FORGE_LIVE.fireTop; sparks(t, [...BT.blows.map(b => [b, BAR_ON.clone().add(V3(0, 0, 0.03)), 26, 2.4]), [T.bang + 0.04, fire.clone().add(V3(0, 0, 0.1)), 40, 2.0, '#ffb050'], [1.15, fire.clone().add(V3(0, 0, 0.1)), 70, 2.4, '#ffb050']]);
   kSteam(t, 0.8);
-  const sh = k > T.bang && k < T.bang + 0.25 ? (1 - (k - T.bang) / 0.25) : 0;
+  const sh = k > 1.146 && k < 1.4 ? (1 - (k - 1.146) / 0.25) : 0;   // the camera shakes on the slam
   look(V3(-1.05 + 0.01 * sh * Math.sin(k * 90), 3.95, 1.05 + 0.008 * sh * Math.cos(k * 70)), V3(3.8, 2.05 + 0.7 * EASE.io(clamp((k - 0.6) / 0.8, 0, 1)), 1.2), 26);
   forgeFrame(t, 'night_rain', 1);
   FORGE_LIVE.doorG.rotation.z = open;
@@ -339,23 +340,30 @@ shot(at('s011'), 's011', (t, k) => {
     forgeLive(t); FORGE_LIVE.lights.bar.visible = false; FORGE_LIVE.lights.lantern.intensity *= 0.5; chdOut(); forgeGrade(11);
     FX.touchCount(k, { t0: 0.12, at: fist, r: 120, pace: 'snap', tint: '#c8d0dc' });
   } else {
-    const hh = chdHand(t, 1.4); look(V3(-0.55, 3.45, 1.5).add(hh), V3(0.35, 5.05, 1.65), 24);
+    // along the wall from the window end: Bram, the caught iron wrist and Kirito's face spread left to right; the hammer on the nail at the edge
+    const hh = chdHand(t, 1.4), u = clamp((k - 0.78) / 0.22, 0, 1), tg = J.neck.clone().lerp(J.wrL, 0.5).add(V3(0, 0, 0.12));
+    look(V3(-1.55 + 0.15 * u, J.neck.y + 0.2, 1.85).add(hh), tg.clone().add(V3(-0.05, 0.1, 0.22)), 26);
     forgeFrame(t, 'night_rain', 12);
   }
 });
 // ---------------------------------------------------------------- s012: the grip fills the frame; Bram's orange ring 1-2-3, skin flows back from under his fingers
 shot(at('s012'), 's012', (t, k) => {
+  if (!CHD._s12off) {   // the close-up offset is fixed once (rigs at s012+1.3) and then follows the wrist, so the camera never flips or swings mid-shot
+    const t1 = at('s012', 1.3); setK([K_ANV, K_ANV_YAW], KT.fistK); common(t1, true, true);
+    const J = rig('K', story(t1)), wr = J.wrL.clone(), B = CK.rigC(BR, t1), fd = J.wrL.clone().sub(J.elL).normalize(), sd = fd.clone().cross(V3(0, 0, 1)).normalize();
+    const bd = B.wrL.clone().sub(wr); bd.z = 0; bd.normalize(); const cand = [1, -1].map(k2 => V3().addScaledVector(sd, 0.42 * k2).addScaledVector(bd, 0.2).add(V3(0, 0, 0.42)));
+    const segD = (a, b, p) => { const ab = b.clone().sub(a), u = clamp(p.clone().sub(a).dot(ab) / ab.lengthSq(), 0, 1); return a.clone().addScaledVector(ab, u).distanceTo(p); };
+    const score = o => { const c = wr.clone().add(o); return Math.min(segD(c, wr, J.hc), segD(c, wr, B.hc), segD(c, wr, J.neck), segD(c, wr, B.neck)) - (c.y > FORGE_Y1 - 0.3 ? 9 : 0); };
+    CHD._s12off = score(cand[0]) > score(cand[1]) ? cand[0] : cand[1]; }
   setK([K_ANV, K_ANV_YAW], KT.fistK); common(t, true, true); sparks(t, []);
   const J = rig('K', story(t)), wr = J.wrL.clone();
-  if (k < 1.5) {
-    { const B = CK.rigC(BR, t), fd = J.wrL.clone().sub(J.elL).normalize(), sd = fd.clone().cross(V3(0, 0, 1)).normalize();
-      const bd = B.wrL.clone().sub(wr); bd.z = 0; bd.normalize(); const cand = [1, -1].map(k2 => wr.clone().addScaledVector(sd, 0.34 * k2).addScaledVector(bd, 0.22).add(V3(0, 0, 0.36))); const score = c => Math.min(c.distanceTo(J.hc), c.distanceTo(B.hc), c.distanceTo(J.neck)) - (c.y > FORGE_Y1 - 0.3 ? 9 : 0);
-      const cp = score(cand[0]) > score(cand[1]) ? cand[0] : cand[1]; look(cp, wr.clone().lerp(B.wrL, 0.2).add(V3(0, 0, -0.02)), 40); }
+  if (k < 1.9) {
+    { const B = CK.rigC(BR, t), tg = wr.clone().lerp(B.wrL, 0.15).add(V3(0, 0, -0.02)); look(tg.clone().add(CHD._s12off).add(chdHand(t, 0.5)), tg, 36); }
     forgeFrame(t, 'night_rain', 13);
     FX.touchCount(k + 0.15, { t0: 0.15, at: wr, r: 170, color: 'orange', pace: 'mid', tint: '#ffd7a8' });
   } else {   // profile two-shot across the anvil, still holding; a ghost of a little girl's hand flickers over the grip
     if (KC.marks && KC.marks.parts) for (const n of ['bark', 'barkRip', 'barkFray', 'tung', 'tungRip']) if (KC.marks.parts[n]) KC.marks.parts[n].visible = false;   // the elbow and rib marks read as stickers at this size
-    const u = EASE.io((k - 1.5) / 1.88);
+    const u = EASE.io((k - 1.9) / 1.48);
     { const B = CK.rigC(BR, t), mid = J.hc.clone().add(B.hc).multiplyScalar(0.5), d = J.hc.clone().sub(B.hc); d.z = 0; d.normalize(); let pp = V3(d.y, -d.x, 0); if (pp.y > 0) pp.negate();
       const tg = mid.clone().lerp(wr, 0.35).add(V3(0, 0, 0.05)); look(tg.clone().addScaledVector(pp, 2.5 - 0.45 * u).addScaledVector(d, -1.0).add(V3(0, 0, 0.12)), tg.clone().addScaledVector(d, 0.1), 26 + 6 * u); }
     forgeFrame(t, 'night_rain', 14);
@@ -450,7 +458,7 @@ function renderFrame(t) {
   if (name !== 's020') roomVis(false);
   RAG.visible = false; CK.handVisible(OLDH, false); OLDARM.visible = OLDCUFF.visible = false; for (const [m] of TROPHY.pieces) m.visible = true; TROPHY.pieces[0][0].position.copy(TROPHY.cellAt(1, 2));
   FORGE.fireK = 1; variant(SHOT_VAR[name] || 'night_rain');
-  if (name !== 's001') { FORGE_LIVE.doorG.rotation.z = 1.62; FORGE_LIVE.doorG.rotation.x = 0; FORGE_LIVE.doorG.position.z = 0; }   // the door he banged open stays open (rain blows in)
+  if (name !== 's001') { FORGE_LIVE.doorG.rotation.z = t < at('s016') ? 0.02 : 1.62; FORGE_LIVE.doorG.rotation.x = 0; FORGE_LIVE.doorG.position.z = 0; }   // he slammed it shut in s001; it stays shut until he walks out in s016
   fn(t, k);
 }
 // ================================================================ build
