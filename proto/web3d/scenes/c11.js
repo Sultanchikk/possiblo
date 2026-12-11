@@ -175,8 +175,8 @@ KDEF.s017 = KDEF.s016; KDEF.s018a = { home: [KB0, -2.3], ground: true, pose: tl 
 // the sprint and the punch: run from KB0 toward KP, skid, right fist into the bank at T_PUNCH
 const PDIR = Math.atan2(KP.y - KB0.y, KP.x - KB0.x), PLEN = KB0.distanceTo(KP);
 const PUNCH0 = KA({ hx: PLEN, hz: 0.62, lean: 0.35, twist: 0.5, hp: 0.2, LF: [PLEN + 0.35, 0.2], RF: [PLEN - 0.45, -0.16], RH: [0.15, -0.35, 1.3], cR: 1, LH: [0.2, 0.3, 0.9], cL: 1, poleR: [-0.6, -1, 0.2], idle: 0 });
-const PUNCH1 = KA({ hx: PLEN + 0.1, hz: 0.48, lean: 0.95, twist: -0.4, hp: 0.35, LF: [PLEN + 0.35, 0.2], RF: [PLEN - 0.45, -0.16], RH: [0.58, -0.12, 0.1], cR: 1, LH: [-0.1, 0.35, 0.8], cL: 1, poleR: [-0.4, -0.8, -0.4], idle: 0,
-  wR: (() => { const q = KP.clone().add(V3(Math.cos(PDIR) * 0.8, Math.sin(PDIR) * 0.8, 0)); return [q.x, q.y, RGZ(q.x, q.y) - 0.08, 1]; })() });   // the fist goes into the bank (world target)
+const PUNCH1 = KA({ hx: PLEN + 0.1, hz: 0.4, lean: 1.0, twist: -0.4, hp: 0.35, LF: [PLEN + 0.35, 0.2], RF: [PLEN - 0.45, -0.16], RH: [0.58, -0.12, 0.1], cR: 1, LH: [-0.1, 0.35, 0.8], cL: 1, poleR: [-0.4, -0.8, -0.4], idle: 0,
+  wR: (() => { const q = KP.clone().add(V3(Math.cos(PDIR) * 0.8, Math.sin(PDIR) * 0.8, 0)); return [q.x, q.y, RGZ(q.x, q.y) - 0.16, 1]; })() });   // the fist goes into the bank to the wrist (world target; it read as hovering)
 const punchPose = t => { if (t < 40.15) return add(STANDK, { hp: 0.1, LH: [0.25, 0.22, 1.05], cL: 1, RH: [-0.05, -0.28, 1.1], cR: 1 });
   if (t < 40.72) { const r = kRun(t - 40.15, { v: (PLEN - 0.2) / 0.57, Tc: 0.42 }); return add(r, { hx: Math.min(r.hx, PLEN - 0.2), RH: [-0.15, -0.28, 1.15], cR: 1 }); }
   return keyed0([[40.72, add(PUNCH0, { hx: PLEN - 0.2 })], [T_PUNCH - 0.066, PUNCH0, 'out'], [T_PUNCH, PUNCH1, 'snap'], [99, PUNCH1]], t); };
@@ -345,7 +345,7 @@ SHOT.s021a = (t, tl) => { kUse('s021a'); GIANT_ON = true; GIANT.home = [V3(0, 37
 SHOT.s021b = (t, tl) => { kUse('s021b'); useGiant('river'); const J = kJ(t), f = facing(J); return { cam: [J.hip.clone().addScaledVector(f, 2.4).add(V3(0.6, 0, 0.6)), J.hip.clone().add(V3(0, 0, 0.5)), 30], giantXF: giantLie }; };
 // ---- s022: slow-motion replay of the punch: in and out; a thin heat line only on the knuckles
 SHOT.s022 = (t, tl) => { MUD.visible = true; { const Jm = rig("K", story(t)); MUD.position.set(KP.x, KP.y, Math.min(Jm.anL.z, Jm.anR.z) - 0.07); MUD.rotation.x = 0; } kUse('s022'); GT = T_PUNCH; useGiant('river'); GIANT.keys = [[0, gRiverKeys[3][1]]]; const J = kJ(t), w = KC.o.glR.position.clone(); HEATUR.uO.value.copy(w); HEATUR.uR.value = 0.07; HEATUR.uK.value = 0.9;
-  const u = EASE.io(tl / 3.81); return { cam: [above(w.clone().add(V3(1.0 - 0.5 * u, -2.5 - 0.3 * u, 0.55 - 0.1 * u)), 0.4), w.clone().add(V3(-0.3 * u, 0, 0.15)), 30 + 6 * u], heatR: 1, over: [t2 => { g.save(); g.globalCompositeOperation = 'saturation'; g.fillStyle = 'rgba(128,128,128,0.35)'; g.fillRect(0, 0, W, H); g.restore();
+  const u = EASE.io(tl / 3.81); return { cam: [above(w.clone().add(V3(1.0 - 0.5 * u, -2.3 - 0.3 * u, 1.0 + 0.2 * u)), 0.4), w.clone().add(V3(-0.3 * u, 0, 0.15)), 30 + 6 * u], heatR: 1, over: [t2 => { g.save(); g.globalCompositeOperation = 'saturation'; g.fillStyle = 'rgba(128,128,128,0.35)'; g.fillRect(0, 0, W, H); g.restore();
     g.save(); g.font = `700 40px ${FX.FONT.mono}`; g.fillStyle = '#ffffff'; g.globalAlpha = 0.8; g.fillText('REPLAY  ×0.1', 90, H - 80); g.restore(); }] }; };
 // ---- s023: water slams the red-hot right arm; steam shrieks out; he flinches
 SHOT.s023 = (t, tl) => { kUse('s023'); useGiant('river'); const J = kJ(t), f = facing(J), right = V3(f.y, -f.x, 0); HEATUR.uO.value.copy(J.shR); HEATUR.uR.value = 1; HEATUR.uK.value = 0.85 - 0.25 * ss(tl / 1.2);
