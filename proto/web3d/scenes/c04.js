@@ -599,14 +599,14 @@ shot(40.22, 41.9, 'forge:fire', (k, d) => {
     g.save(); for (let yy = 0; yy < 500; yy += 5) g.drawImage(c2, 0, yy, 700, 5, x - 350 + Math.sin(yy * 0.07 + k * 12) * 5, y - 250 + yy, 700, 5); g.restore(); softDot(x, y, 260, 'rgba(255,120,30,A)', 0.35); });
 });
 shot(41.9, 44.44, 'forge:fire', (k, d) => {
-  const bar = FORGE_BARREL.clone(); const dip = k2 => 0.06 * Math.floor(clamp(k2 / 0.55, 0, 4)) + 0.04 * Math.sin(Math.PI * ((k2 / 0.55) % 1));
+  const bar = FORGE_BARREL.clone(); const dip = k2 => 0.055 * Math.floor(clamp(k2 / 0.55, 0, 4)) + 0.04 * Math.sin(Math.PI * ((k2 / 0.55) % 1));
   const J = K(k, [bar.clone().add(V3(0.5, -0.32, 0)), 2.55], [[0, add(KST, { LH: [0.5, 0.06, 0.96], cL: 0.6, lean: 0.3, hp: 0.3 })]], [[[0, 'gritZ'], [0.9, 'restK', 0.5]], [], [[0, 0.3, -0.5]]], { bareL: true, bareR: true, mat: ['hot', 'iron', 0.36, 'tipL'] , clipShoulder: true });
   // move the iron arm down in steps (Bram's hands guide it at the wrist and elbow)
   const z = dip(k); for (const n of ['glL', 'thL', 'th2L', 'nl0L', 'nl1L', 'nl2L', 'nl3L', 'f0aL', 'f0bL', 'f1aL', 'f1bL', 'f2aL', 'f2bL', 'f3aL', 'f3bL', 'faL', 'cuffL']) KC.o[n].position.z -= z;
-  B(k, [bar.clone().add(V3(0.02, -0.55, 0)), 1.0], [[0, P0({ lean: 0.3, hp: 0.3, RHc: CURL.hold, LHc: CURL.hold })]], [[[0, 'normal, level, dash']], [1.8], [[0, 0, -0.6]]],
+  B(k, [bar.clone().add(V3(-0.17, -0.56, 0)), 0.9], [[0, P0({ lean: 0.36, hp: 0.3, RHc: CURL.hold, LHc: CURL.hold })]], [[[0, 'normal, level, dash']], [1.8], [[0, 0, -0.6]]],
     { hammer: false, ht: { R: () => [J.wrL.clone().add(V3(0, 0, 0.05 - z)), 1], L: () => [J.elL.clone().lerp(J.wrL, 0.4).add(V3(0, 0, 0.05 - z)), 1] } });
   steam(k, bar.clone().add(V3(0, 0, 0.85)), [0.3, 0.3], 9, { size: 0.3, rise: 0.6, op: 0.35, rate: 0.3, drift: 0.15 });
-  look(bar.clone().add(V3(-1.15, 0.45, 1.25)), bar.clone().add(V3(0.3, -0.3, 1.15)), 26);   // across the barrel at its height: the glowing arm dips, both faces
+  look(bar.clone().add(V3(-0.5, 1.0, 1.3)), bar.clone().add(V3(0.25, -0.42, 1.08)), 24);   // across the barrel at its height: the glowing arm dips, both faces (heads apart, not one double blob)
 });
 // ---- s018 (44.44-46.96) level close on Bram through drifting steam: "Angry metal cracks." - then a beat of stillness
 shot(44.44, 46.96, 'forge:fire', (k, d) => {
