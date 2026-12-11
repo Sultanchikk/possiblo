@@ -369,7 +369,7 @@ function frameC06(tIn) {
   // cast: pose who is in this set, hide the rest
   for (const [n, ch] of Object.entries(CASTS)) { const on = here.includes(n) && !((n === 'kid' || n === 'kmom') && (t < 18.6 || t > 20.75)); if (!on) { showC(ch, false); continue; } }
   if (here.includes('vey')) { withLips(vey, VLINE, t); vey.ht = null;
-    if (st >= TAKE0 - 0.05 && st < TAKE1) CK.hold(vey, 'R', (tt) => [rimAt(tt).addScaledVector(DIRC, 0.05).add(V3(0, 0, 0.05 * vScale(tt))), ss((tt - TAKE0 + 0.05) / 0.12) * (1 - ss((tt - TAKE1 + 0.1) / 0.2))]);
+    if (st >= TAKE0 - 0.05 && st < TAKE1) CK.hold(vey, 'R', (tt) => [rimAt(tt).addScaledVector(DIRC, 0.03).add(V3(0, 0, -0.06 + 0.035 * vScale(tt))),   /* the wrist sits just above the rim top (z 1.90) so the flat palm lies on it; it hovered 15 cm up */ ss((tt - TAKE0 + 0.05) / 0.12) * (1 - ss((tt - TAKE1 + 0.1) / 0.2))]);
     CK.pose(vey, st); vey.face = vey._face0; showC(vey, true); }
   if (here.includes('lil')) { CK.pose(lil, t); showC(lil, true); const h = lil.hands.L.frame; book.visible = true; book.position.copy(h.Wr).addScaledVector(h.d, 0.08).addScaledVector(h.n, 0.03); book.quaternion.setFromRotationMatrix(mul(CK.rigC(lil, t).Y, Ry(Math.PI / 2 - 0.4))); } else book.visible = false;
   for (const n of ['vey13', 'vmom', 'bram', 'kid', 'kmom', 'kid2']) if (here.includes(n) && !((n === 'kid' || n === 'kmom') && (t < 18.6 || t > 20.75))) { const ch = CASTS[n]; CK.pose(ch, n === 'bram' ? t : t); showC(ch, true); }
