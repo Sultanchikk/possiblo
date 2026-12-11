@@ -38,7 +38,8 @@ const VS = V3(-12.5, -4.0, 0), VE = V3(-3.05, -0.95, 0), VYAW = Math.atan2(VE.y 
 const VL = VS.distanceTo(VE);
 const V_ARRIVE = 10.6;                    // he reaches the fountain side
 const TAKE0 = 27.62, TAKE1 = 37.0;        // palm on the rim .. he lets go (3 m tall)
-const RIM = V3(-2.4, -0.76, 0.7);         // the rim point under his palm
+const RIM = V3(-2.4, -0.76, 0.7);         // the rim point under his palm (before the basin sinks)
+const rimAt = st => V3(RIM.x, RIM.y, RIM.z * Math.max(0.02, fountK(st)));   // the rim sinks with the fountain
 const vScale = t => t < TAKE0 + 0.5 ? 1.08 : 1.08 + 0.85 * EASE.io(clamp((t - TAKE0 - 0.5) / (TAKE1 - TAKE0 - 0.8), 0, 1));
 const KX0 = V3(-9.5, -7.4, 0), KSTOP = V3(-4.75, -2.6, 0);   // Kirito walks in (s017) and stops ~2 m in front of Vey
 const KSTALL = V3(-5.15, -4.3, 0), LSTALL = V3(-5.7, -4.55, 0), HSTALL = V3(-4.37, -5.72, 0);   // the hardware stall (pans and keys) and the siblings beside it
@@ -87,15 +88,21 @@ const vWalk = CK.walkKeys(0.0, 0, 14, { L: VL / 1.08 / 13.5, T: V_ARRIVE / 14, b
 { const last = vWalk[vWalk.length - 1][1], f = (VL / 1.08) / ((last.LF[0] + last.RF[0]) / 2); for (const [, k] of vWalk) { k.hx *= f; k.LF = [k.LF[0] * f, k.LF[1]]; k.RF = [k.RF[0] * f, k.RF[1]]; } }
 const VSTAND = PK(VB, { hx: 0, LF: [0, 0.11], RF: [0, -0.11], LH: [0.04, 0.21, 0.72], RH: [0.04, -0.21, 0.72] });
 const VK = kw => PK(VSTAND, kw);
+const FLEX = 0.9;   // wrist bent back: the palm lies flat on the rim
 vey.keys = vWalk.concat([
-  [11.0, VSTAND], [19.55, VK({ hp: 0.25, hyw: -0.5, RH: [0.3, -0.3, 0.86], RHc: CURL.open, RHr: 0.3 }), 'io'], [19.95, VK({ hp: 0.25, hyw: -0.5, RH: [0.32, -0.3, 0.88], RHc: CURL.open })],
+  [11.0, VSTAND], [11.5, VK({ RH: [0.34, -0.2, 1.02], RHc: CURL.open, puR: 1, RHf: 0.2 }), 'io'], [12.9, VK({ RH: [0.35, -0.2, 1.03], RHc: CURL.open, puR: 1, RHf: 0.2 })], [13.4, VSTAND, 'io'], [19.0, VSTAND], [19.55, VK({ hp: 0.25, hyw: -0.5, RH: [0.3, -0.3, 0.86], RHc: CURL.open, RHr: 0.3 }), 'io'], [19.95, VK({ hp: 0.25, hyw: -0.5, RH: [0.32, -0.3, 0.88], RHc: CURL.open })],
   [20.6, VK({ hp: 0.3, hyw: -0.4, RH: [0.28, -0.3, 0.86], RHc: CURL.fist }), 'io'], [21.4, VK({ hp: 0.1, RHc: CURL.fist })], [22.6, VK({ hp: -0.05 })],
   [23.7, VK({ hp: -0.02, hyw: 0.0 })], [27.0, VK({})],
-  [27.4, VK({ RH: [0.45, -0.18, 0.84], lean: 0.25, hp: 0.25, RHc: CURL.open, RHr: 1.4, LF: [0.1, 0.11] }), 'io'], [TAKE0, VK({ RH: [0.48, -0.18, 0.82], lean: 0.28, hp: 0.28, RHc: CURL.open, RHr: 1.4, LF: [0.1, 0.11] })],
-  [TAKE1 - 0.2, VK({ RH: [0.42, -0.18, 0.78], lean: 0.2, hp: 0.2, RHc: CURL.open, RHr: 1.4, LF: [0.1, 0.11] })], [TAKE1 + 0.3, VK({ hp: -0.1, LF: [0.1, 0.11], RH: [0.1, -0.24, 0.8] }), 'io'],
-  [37.9, VK({ hp: 0.2, yaw: -1.4, LF: [0.12, 0.02], RF: [-0.02, -0.06] }), 'io'], [38.5, VK({ hp: 0.42, yaw: -2.68, LF: [0.05, -0.1], RF: [-0.05, 0.1] }), 'io'], [40.3, VK({ hp: 0.5, yaw: -2.68, hr: 0.18, LF: [0.05, -0.1], RF: [-0.05, 0.1] }), 'io'], [49.4, VK({ hp: 0.45, yaw: -2.68, LF: [0.05, -0.1], RF: [-0.05, 0.1] })],
+  [27.4, VK({ RH: [0.58, -0.12, 0.8], hz: 0.76, lean: 0.4, hp: 0.32, RHc: CURL.open, RHr: 0, RHf: FLEX, LF: [0.12, 0.12], RF: [-0.04, -0.12] }), 'io'], [TAKE0, VK({ RH: [0.6, -0.12, 0.76], hz: 0.75, lean: 0.42, hp: 0.34, RHc: CURL.open, RHr: 0, RHf: FLEX, LF: [0.12, 0.12], RF: [-0.04, -0.12] })],
+  // he grows while the basin sinks: he folds down after the sinking rim into a deep crouch, palm flat on what is left of it
+  // (hand z is relative to the hip drop: world z = (RH.z + hz - 0.8) * scale, so the keys follow rimAt(t) / vScale(t))
+  [29.6, VK({ RH: [0.58, -0.12, 0.77], hz: 0.66, lean: 0.55, hp: 0.4, RHc: CURL.open, RHr: 0, RHf: FLEX, LF: [0.18, 0.13], RF: [-0.06, -0.13], LH: [0.2, 0.26, 0.82] }), 'io'],
+  [32.3, VK({ RH: [0.46, -0.11, 0.57], hz: 0.55, lean: 0.72, hp: 0.5, RHc: CURL.open, RHr: 0, RHf: FLEX, LF: [0.24, 0.13], RF: [-0.08, -0.13], LH: [0.22, 0.26, 0.82] }), 'io'],
+  [TAKE1 - 0.2, VK({ RH: [0.35, -0.1, 0.5], hz: 0.4, lean: 0.85, hp: 0.6, RHc: CURL.open, RHr: 0, RHf: FLEX, LF: [0.28, 0.14], RF: [-0.1, -0.14], LH: [0.24, 0.27, 0.82] }), 'io'],
+  [TAKE1 + 0.6, VK({ hp: -0.1, LF: [0.1, 0.11], RH: [0.1, -0.24, 0.8] }), 'io'],
+  [37.9, VK({ hp: 0.2, yaw: -1.4, LF: [0.12, 0.02], RF: [-0.02, -0.06] }), 'io'], [38.5, VK({ hp: 0.42, yaw: -2.68, LF: [0.05, -0.1], RF: [-0.05, 0.1] }), 'io'], [40.3, VK({ hp: 0.5, yaw: -2.68, hr: 0.18, LF: [0.05, -0.1], RF: [-0.05, 0.1] }), 'io'], [45.9, VK({ hp: 0.5, yaw: -2.68, hr: 0.18, LF: [0.05, -0.1], RF: [-0.05, 0.1] })], [46.5, VK({ hp: 0.55, yaw: -2.68, LF: [0.05, -0.1], RF: [-0.05, 0.1], LH: [0.44, 0.27, 0.96], LHc: CURL.relax }), 'io'], [48.4, VK({ hp: 0.55, yaw: -2.68, LF: [0.05, -0.1], RF: [-0.05, 0.1], LH: [0.45, 0.27, 0.97], LHc: CURL.relax })], [49.4, VK({ hp: 0.45, yaw: -2.68, LF: [0.05, -0.1], RF: [-0.05, 0.1] })],
   // forge door: crouching outside, pointing in past Bram at the hammer (home moves to the lane, see vHome)
-  [49.45, P0({ hz: 0.45, lean: 0.55, hp: -0.3, LF: [0.2, 0.18], RF: [-0.25, -0.18], RH: [0.55, -0.12, 1.0], RHc: CURL.point, LH: [0.3, 0.25, 0.5] })], [54.0, P0({ hz: 0.45, lean: 0.55, hp: -0.2, LF: [0.2, 0.18], RF: [-0.25, -0.18], LH: [0.3, 0.25, 0.5], RH: [0.3, -0.25, 0.5] })],
+  [49.45, P0({ hz: 0.4, lean: 0.85, hp: -0.55, LF: [0.22, 0.18], RF: [-0.28, -0.18], RH: [0.78, -0.06, 1.12], RHc: CURL.point, LH: [0.28, 0.26, 0.85] })], [52.3, P0({ hz: 0.4, lean: 0.85, hp: -0.5, LF: [0.22, 0.18], RF: [-0.28, -0.18], RH: [0.76, -0.06, 1.1], RHc: CURL.point, LH: [0.28, 0.26, 0.85] })], [53.1, P0({ hz: 0.4, lean: 0.75, hp: -0.3, LF: [0.22, 0.18], RF: [-0.28, -0.18], LH: [0.28, 0.26, 0.85], RH: [0.3, -0.25, 0.85] }), 'out'], [54.0, P0({ hz: 0.42, lean: 0.72, hp: -0.25, LF: [0.22, 0.18], RF: [-0.28, -0.18], LH: [0.28, 0.26, 0.85], RH: [0.3, -0.25, 0.85] })],
   [54.05, P0({ lean: 0.08 })]]);
 // the walk up the road (s026) is its own short walk
 { const wk = CK.walkKeys(54.05, 0, 4, { L: 0.8, T: 0.42, base: P0({ lean: 0.08 }), arm: 0.5 }); vey.keys = vey.keys.concat(wk.slice(1)); }
@@ -137,7 +144,7 @@ lil.face = [[[0, 'normal, level, dash'], [2.3, 'normal, raised, o'], [3.3, 'norm
 kid.keys = [[0, P0({ hz: 0.7 })], [19.4, P0({ hz: 0.7, RH: [0.3, -0.1, 0.95], RHc: CURL.open, lean: 0.2, hp: -0.3, LH: [0.0, 0.2, 0.9], LHc: CURL.grip })], [19.75, P0({ hz: 0.7, RH: [0.42, -0.06, 1.12], RHc: CURL.open, lean: 0.28, hp: -0.35, LH: [0.0, 0.2, 0.95], LHc: CURL.grip }), 'io'],
   [19.95, P0({ hz: 0.7, RH: [0.2, -0.1, 1.2], RHc: CURL.open, lean: -0.2, hp: 0.1, air: 0.7, LFa: [0.05, 0.1, -0.55], RFa: [0.05, -0.1, -0.55], LH: [0.0, 0.3, 1.1], LHc: CURL.open }), 'out'], [21, P0({ hz: 0.7, air: 0.7, lean: -0.2, LFa: [0.05, 0.1, -0.55], RFa: [0.05, -0.1, -0.55] })]];
 kid.face = [[[0, 'happy, raised, smile'], [19.9, 'wide, raised, o']], [19.5], [[19.4, 0.3, 0.3]]];
-kid.home = t => { const k = EASE.out(clamp((t - 19.9) / 0.35, 0, 1)); return [V3(-2.2 - 0.3 * k, -2.45 - 0.4 * k, 1.3 * k), 1.9]; };
+kid.home = t => { const k = EASE.out(clamp((t - 19.9) / 0.35, 0, 1)); return [V3(-2.2 - 0.3 * k, -2.45 - 0.4 * k, 0.62 * k), 1.9]; };
 kmom.keys = [[0, P0()], [19.7, P0({ hp: 0.2 })], [19.9, P0({ lean: 0.5, hp: 0.3, LH: [0.55, 0.15, 0.6], RH: [0.55, -0.15, 0.6], LHc: CURL.grip, RHc: CURL.grip }), 'snap'], [20.2, P0({ lean: -0.1, hp: -0.1, LH: [0.25, 0.15, 1.2], RH: [0.25, -0.15, 1.2] }), 'out'], [21, P0({ lean: -0.1, LH: [0.25, 0.15, 1.2], RH: [0.25, -0.15, 1.2] })]];
 kmom.face = [[[0, 'normal, level, dash'], [19.7, 'wide, raised, o']], [], []];
 const BB = CK.P0({ lean: 0.12, hp: -0.12, hz: 0.77, LH: [0.06, 0.26, 0.72], RH: [0.06, -0.26, 0.72] });
@@ -184,7 +191,7 @@ const PARTS = {};
   const cm2 = CK.CONC(); PARTS.flow = Array.from({ length: 26 }, () => { const m = M(CK.lumpGeo(0.05, 0.045, 0.04, Math.floor(r() * 999), 0.3, 10, 7), cm2, 0.003); m.visible = false; return { m, ph: r(), k: 0.6 + r() * 0.8 }; });
   PARTS.crack = M(new THREE.BufferGeometry(), flatM('#1a1816'), 0, false);
   { const dT = texCanvas(64, 64, (c) => { const gg = c.createRadialGradient(32, 32, 0, 32, 32, 32); gg.addColorStop(0, 'rgba(255,255,255,.8)'); gg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gg; c.fillRect(0, 0, 64, 64); });
-    PARTS.puffs = Array.from({ length: 30 }, () => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: dT, color: hex('#8a8680'), transparent: true, depthWrite: false, opacity: 0 })); sp.visible = false; scene.add(sp); return { sp, a: r() * 6.28, d: r(), h: r(), s: 0.4 + r() * 0.6 }; }); }
+    PARTS.puffs = Array.from({ length: 30 }, () => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: dT, color: hex('#2a2622'), transparent: true, depthWrite: false, opacity: 0 })); sp.visible = false; scene.add(sp); return { sp, a: r() * 6.28, d: r(), h: r(), s: 0.4 + r() * 0.6 }; }); }
   // the child's ice cream on the bridge (s028)
   PARTS.ice = (() => { const G2 = new THREE.Group(); scene.add(G2); const cone = M(new THREE.ConeGeometry(0.035, 0.11, 12).rotateX(-Math.PI / 2), toon('#d8a050', '#6a4010', { rim: '#ffe0b0' }), 0.003); scene.remove(cone); cone.position.z = -0.03; G2.add(cone);
     const sc = M(new THREE.SphereGeometry(0.042, 12, 10), toon('#ffc0d0', '#a85a70', { rim: '#ffffff' }), 0.003); scene.remove(sc); sc.position.z = 0.04; G2.add(sc); return G2; })();
@@ -204,25 +211,25 @@ const kidPos = () => CK.rigC(kid, 19.6).hc;
 // s001 TOP-DOWN crane over the stalls, tilting down as the crowd opens in a V around the long dark coat
 S(0.0, 2.1, 'c06_s001', 'square', { cam: (t, u) => { const e = EASE.io(u), p = VS.clone().addScaledVector(VDIR, VL * clamp(t / V_ARRIVE, 0, 1)); look(V3(p.x + 1.5 - 1.0 * e, p.y - 1.5 - 2.5 * e, 15 - 3.5 * e), p.clone().add(V3(0.5, 0.5, 0)), 20 + 2 * e); } });
 // s002 over the shoulder from behind the hardware stall: Kirito and Lilia turn as the coat passes behind them
-S(2.1, 3.6, 'c06_s002', 'square', { cam: (t, u) => look(V3(-4.62, -6.15, 1.62), V3(-5.25, -3.9, 1.4), 30), dof: 2, fg: () => K_ALL().concat(C_ALL(lil), [book]) });
+S(2.1, 3.6, 'c06_s002', 'square', { cam: (t, u) => look(V3(-4.62, -6.15, 1.36), V3(-5.25, -3.9, 1.3), 30), dof: 2, fg: () => K_ALL().concat(C_ALL(lil), [book]) });
 // s003 THE REVEAL: low, below his chin; the head turns with a grind; grit trickles; push to the eyes
 S(3.6, 5.7, 'c06_s003', 'square', { cam: (t, u) => { const J = vAt(t), f = ap(J.Mh, 1, 0, 0), sdv = ap(J.Mh, 0, 1, 0); look(J.hc.clone().addScaledVector(sdv, 0.35).addScaledVector(f, 1.3 - 0.35 * EASE.io(u)).add(V3(0, 0, -0.42 + 0.2 * u)), J.hc.clone().add(V3(0, 0, 0.02)), 34 + 8 * EASE.io(u)); }, dof: 4, fg: () => C_ALL(vey) });
 // s004 profile track at hip height alongside him; the name pops
-S(5.7, 7.3, 'c06_s004', 'square', { cam: (t, u) => { const J = vAt(t), sd = V3(-VDIR.y, VDIR.x, 0); look(J.hip.clone().addScaledVector(sd, 3.4).addScaledVector(VDIR, 0.4).add(V3(0, 0, 0.1)), J.hip.clone().addScaledVector(VDIR, 0.4).add(V3(0, 0, 0.55)), 28); }, dof: 1,
+S(5.7, 7.3, 'c06_s004', 'square', { cam: (t, u) => { const J = vAt(t), sd = V3(-VDIR.y, VDIR.x, 0); look(J.hip.clone().addScaledVector(sd, 1.2).addScaledVector(VDIR, 3.2).add(V3(0, 0, -0.2)), J.hip.clone().add(V3(0, 0, 0.6)), 30); }, dof: 1,
   ov: (t) => popText(t, 5.85, 'VEY', (() => { const J = vAt(t); return FX.project(J.hc.clone().add(V3(0, 0, 0.45))); })(), 120) });
 // s005 insert: his hand swinging as he walks: concrete, a bolt through one knuckle, a glass sliver for a nail; "19"
-S(7.3, 8.4, 'c06_s005', 'square', { cam: (t, u) => { const J = vAt(t), sd = V3(-VDIR.y, VDIR.x, 0); look(J.wrR.clone().addScaledVector(sd, -0.95).add(V3(0, 0, 0.1)), J.wrR.clone().addScaledVector(VDIR, 0.05), 32); }, dof: 6, fg: () => C_ALL(vey),
+S(7.3, 8.4, 'c06_s005', 'square', { cam: (t, u) => { const J = vAt(t), sd = V3(-VDIR.y, VDIR.x, 0); const pc = vey.hands.R.frame.Wr.clone().add(V3(0, 0, -0.07)); look(pc.clone().addScaledVector(sd, -0.95).addScaledVector(VDIR, 0.35).add(V3(0, 0, -0.25)), pc.clone().add(V3(0, 0, -0.14)), 32); }, dof: 6, fg: () => C_ALL(vey),
   ov: (t) => popText(t, 7.45, '19', [W * 0.72, H * 0.3], 150) });
 // s006 track at hand height: every hand that comes near curves away; odometer "6 YEARS"
 S(8.4, 10.78, 'c06_s006', 'square', { cam: (t, u) => { const J = vAt(t), sd = V3(-VDIR.y, VDIR.x, 0); look(J.wrR.clone().addScaledVector(sd, -1.6).add(V3(0, 0, 0.15)), J.wrR.clone().addScaledVector(VDIR, 0.5), 26); }, dof: 3, fg: () => C_ALL(vey),
   ov: (t) => FX.odometer(t, { t0: 9.0, value: 6, suffix: ' YEARS', at: [W * 0.6, H * 0.22], anchor: vAt(t).wrR.clone(), size: 100, dur: 0.9, hold: 0.8 }) });
 // s007 TOUCH COUNT, inverted: his open stone palm, a cold grey ring ticks once and waits
-S(10.78, 13.07, 'c06_s007', 'square', { cam: (t, u) => { const h = vey.hands.R.frame; look(h.Wr.clone().addScaledVector(h.n, -0.55).addScaledVector(h.d, 0.12).add(V3(0, 0, 0.1)), h.Wr.clone().addScaledVector(h.d, 0.1), 38); }, dof: 7, fg: () => C_ALL(vey),
-  ov: (t) => { const h = vey.hands.R.frame; FX.touchCount(t, { t0: 11.0, at: h.Wr.clone().addScaledVector(h.d, 0.1), r: 190, color: 'grey', mode: 'empty', ticks: [0.45, 9, 9], fadeAt: 1.55 }); } });
+S(10.78, 13.07, 'c06_s007', 'square', { cam: (t, u) => { const h = vey.hands.R.frame, J = vAt(t), pc = h.Wr.clone().addScaledVector(h.d, 0.08); look(pc.clone().add(ap(J.Y, 0.45, -0.55, 0.42 - 0.05 * u)), pc, 36 + 4 * u); }, dof: 7, fg: () => C_ALL(vey),
+  ov: (t) => { const h = vey.hands.R.frame; FX.touchCount(t, { t0: 11.6, at: h.Wr.clone().addScaledVector(h.d, 0.08), r: 190, color: 'grey', mode: 'empty', ticks: [0.45, 9, 9], fadeAt: 1.55 }); } });
 // s008 flashback, desaturated, low from under the kitchen table: Vey at 13 holds out his hand; his mother holds it; the count fails; she lets go and turns to the sink
-S(13.07, 15.95, 'c06_s008', 'home', { cam: (t, u) => look(V3(1.55, 1.05, 0.35), V3(2.0, 1.95, 0.95), 22), dof: 1, ov: (t) => flashTint(t, 0) });
+S(13.07, 15.95, 'c06_s008', 'home', { cam: (t, u) => look(V3(2.95 - 0.1 * u, 3.25, 1.45), V3(2.0, 1.85, 1.08), 42), dof: 1, ov: (t) => flashTint(t, 0) });
 // s009 timelapse on the young face: warm ghost hand-prints glow one by one and the concrete crawls over each
-S(15.95, 19.34, 'c06_s009', 'home', { cam: (t, u) => { const J = CK.rigC(vey13, t); look(J.hc.clone().add(ap(J.Mh, 0.95 - 0.3 * EASE.io(u), 0.25, 0.02)), J.hc.clone(), 34); }, dof: 4, fg: () => C_ALL(vey13), ov: (t) => { ghostPrints(t); flashTint(t, 1); } });
+S(15.95, 19.34, 'c06_s009', 'home', { cam: (t, u) => { const J = CK.rigC(vey13, t); look(J.hc.clone().add(ap(J.Mh, 0.95 - 0.3 * EASE.io(u), 0.1, 0.02)), J.hc.clone(), 34); }, dof: 4, fg: () => C_ALL(vey13), ov: (t) => { ghostPrints(t); flashTint(t, 1); } });
 // s010 low at the child's height: she toddles to him and reaches; her mother snatches her up; the balloon floats away
 S(19.34, 20.2, 'c06_s010', 'square', { cam: (t, u) => look(V3(-1.15, -3.55, 0.6), V3(-2.6, -1.6, 0.95), 24), dof: 1 });
 // s010b insert: his stone fingers, half-open toward the child, close slowly on nothing; grit falls from the knuckles
@@ -239,11 +246,11 @@ S(27.39, 27.95, 'c06_s014a', 'square', { cam: (t, u) => look(RIM.clone().add(V3(
 // s014 very low at the basin: the carved stone flows up his arm; he grows; the camera tilts up to keep the head
 S(27.95, 29.49, 'c06_s014', 'square', { cam: (t, u) => { const J = vAt(storyT(t)); look(V3(-1.2, -2.9, 0.22), J.hc.clone().lerp(J.hip, 0.35 - 0.3 * u), 22); }, dof: 0 });
 // s015 the world freezes mid-take: the ring wound back shows the rule on the real palm: 1-2-3, a pale ghost of the hand lifts away and turns to stone in the air
-S(29.49, 30.7, 'c06_s015', 'square', { cam: (t, u) => look(RIM.clone().add(V3(-0.32, -0.55, 0.42)), RIM.clone().add(V3(0, 0, 0.12)), 36), dof: 5, fg: () => C_ALL(vey).concat(PARTS.ghost ? [PARTS.ghost.palm, ...PARTS.ghost.f.flat(), ...PARTS.ghost.th] : []),
+S(29.49, 30.7, 'c06_s015', 'square', { cam: (t, u) => look(RIM.clone().add(V3(0.3, 0.62, 0.36)), RIM.clone().add(V3(-0.04, 0, 0.1)), 36), dof: 5, fg: () => C_ALL(vey).concat(PARTS.ghost ? [PARTS.ghost.palm, ...PARTS.ghost.f.flat(), ...PARTS.ghost.th] : []),
   ov: (t) => { FX.touchCount(t, { t0: 29.5, at: RIM.clone().add(V3(0, 0, 0.04)), r: 170, color: 'grey', ticks: [0.12, 0.34, 0.56], tint: '#d8d4cc', fadeAt: 1.1 }); freezeEdge(t); } });
 // s016 unfreeze: the palm stays down; the ring spins past three, faster; the fountain sinks like sand in an hourglass; push in on the arm
-S(30.7, 33.4, 'c06_s016', 'square', { cam: (t, u) => { const J = vAt(storyT(t)), e = EASE.io(u); look(J.elR.clone().add(V3(-1.6 + 0.5 * e, -2.5 + 0.8 * e, 0.6)), J.elR.clone().lerp(RIM, 0.3), 26 + 6 * e); }, dof: 2, fg: () => C_ALL(vey),
-  ov: (t) => FX.touchCount(t, { t0: 30.7 - 0.42, at: RIM.clone().add(V3(0, 0, 0.04)), r: 150, color: 'grey', pace: 'snap', mode: 'spin', tint: '#d8d4cc', fadeAt: 3.0 }) });
+S(30.7, 33.4, 'c06_s016', 'square', { cam: (t, u) => { const J = vAt(storyT(t)), e = EASE.io(u), r = rimAt(storyT(t)), sd = V3(-VDIR.y, VDIR.x, 0), m = J.shR.clone().lerp(r, 0.5); look(m.clone().addScaledVector(sd, -2.2 - 1.4 * e).addScaledVector(VDIR, 0.3).add(V3(0, 0, 0.2)), m, 32); }, dof: 2, fg: () => C_ALL(vey),
+  ov: (t) => FX.touchCount(t, { t0: 30.7 - 0.42, at: rimAt(t).add(V3(0, 0, 0.04)), r: 150, color: 'grey', pace: 'snap', mode: 'spin', tint: '#d8d4cc', fadeAt: 3.0 }) });
 // s017 crane up from the stump to a high wide: 3 m tall, the square empty, an apple rolls into a puddle; far on the edge a small purple figure walks in; odometer 3 m
 S(33.4, 38.9, 'c06_s017', 'square', { cam: (t, u) => { const e = EASE.io(clamp(u * 1.4, 0, 1)); look(V3(lerp(-0.6, 4.5, e), lerp(-1.6, -9.5, e), lerp(0.5, 9.5, e)), V3(lerp(-1.5, -3.6, e), lerp(-0.8, -2.2, e), lerp(1.2, 1.4, e)), lerp(26, 20, e)); },
   ov: (t) => FX.odometer(t, { t0: 37.3, value: 3, suffix: ' m', at: [W * 0.66, H * 0.2], anchor: vAt(storyT(t)).hc.clone().add(V3(0, 0, 0.35)), size: 100, dur: 0.8, hold: 0.7 }) });
@@ -257,20 +264,21 @@ S(41.8, 43.3, 'c06_s020', 'square', { cam: (t, u) => { const KJ = rig('K', t), J
 // s021 profile two-shot at ground level, the puddle reflecting both; the scale gap reads at once
 S(43.3, 46.4, 'c06_s021', 'square', { cam: (t, u) => { const m = VE.clone().lerp(KSTOP, 0.5), d = VE.clone().sub(KSTOP).normalize(), pr = V3(-d.y, d.x, 0); look(m.clone().addScaledVector(pr, -6.2).add(V3(0, 0, 0.3)), m.clone().add(V3(0, 0, 1.25)), 22); } });
 // s022 the two hands in one frame: Kirito's gloved right hand foreground left, Vey's stone hand behind right; a warm ghost of Lilia's small hand fades onto Kirito's
-S(46.4, 48.53, 'c06_s022', 'square', { cam: (t, u) => { const KJ = rig('K', t), kh = KC.o.glR.position, vh = vey.hands.L.frame.Wr, e = EASE.io(u); look(KJ.hip.clone().add(ap(KJ.Y, -0.55 + 0.2 * e, -0.55, 0.05)), kh.clone().lerp(vh, 0.55), 28 + 4 * e); }, dof: 3, fg: () => K_ALL().concat(C_ALL(vey)),
+S(46.4, 48.53, 'c06_s022', 'square', { cam: (t, u) => { const kh = KC.o.glR.position.clone(), vh = vey.hands.L.frame.Wr.clone(), e = EASE.io(u), d = vh.clone().sub(kh).setZ(0).normalize(), pr = V3(-d.y, d.x, 0); look(kh.clone().addScaledVector(d, -1.05 + 0.15 * e).addScaledVector(pr, -0.62).add(V3(0, 0, 0.12)), kh.clone().lerp(vh, 0.38).add(V3(0, 0, -0.06)), 40); }, dof: 3, fg: () => K_ALL().concat(C_ALL(vey)),
   ov: (t) => lilGhostRing(t) });
 // s023 the eye strip and the cracked brow: one blink; a dart to Kirito's right hand (hungry), then soft (sad)
-S(48.53, 49.43, 'c06_s023', 'square', { cam: (t, u) => { const J = vAt(storyT(t)), f = ap(J.Mh, 1, 0, 0); look(J.hc.clone().addScaledVector(f, 0.75).add(ap(J.Mh, 0, 0, 0.03)), J.hc.clone().add(ap(J.Mh, 0, 0, 0.03)), 52); }, dof: 3, fg: () => C_ALL(vey).concat([PARTS.crack]) });
+S(48.53, 49.43, 'c06_s023', 'square', { cam: (t, u) => { const J = vAt(storyT(t)), f = ap(J.Mh, 1, 0, 0); look(J.hc.clone().addScaledVector(f, 1.55).add(ap(J.Mh, 0, 0, 0.03)), J.hc.clone().add(ap(J.Mh, 0, 0, 0.03)), 40); }, dof: 3, fg: () => C_ALL(vey).concat([PARTS.crack]) });
 // s024 from inside the forge, low, past the sky-iron hammer: Bram small in the orange doorway; Vey crouching outside, his face filling the door, pointing at the hammer
-S(49.43, 52.5, 'c06_s024', 'forge', { cam: (t, u) => look(V3(0.05, 5.65, 1.95), V3(4.4, 1.85, 1.35), 24), dof: 3, fg: () => C_ALL(bram).concat(C_ALL(vey)) });
+S(49.43, 52.5, 'c06_s024', 'forge', { cam: (t, u) => look(V3(0.05, 5.65, 1.95), V3(4.4, 1.85, 1.35), 24), dof: 3, fg: () => C_ALL(bram) });
 // s025 level close on Bram, unimpressed: one word; he shuts the orange door in the giant's face
 S(52.5, 53.3, 'c06_s025', 'forge', { hide: ['vey'], cam: (t, u) => look(V3(4.75, 1.72, 1.32), V3(3.75, 1.82, 1.3), 30), dof: 3, fg: () => C_ALL(bram) });
 // s025b outside: the slam knocks a puff of soot off the sign BRAM. IRON. onto Vey's nose
-S(53.3, 54.04, 'c06_s025b', 'forge', { cam: (t, u) => { const J = vAt(t); const fw = ap(J.Y, 1, 0, 0), sd = ap(J.Y, 0, 1, 0); look(J.hc.clone().addScaledVector(fw, 0.95).addScaledVector(sd, -0.55).add(V3(0, 0, 0.1)), J.hc.clone().addScaledVector(fw, 0.15), 30); }, dof: 1 });
+S(53.3, 54.04, 'c06_s025b', 'forge', { cam: (t, u) => { const J = vAt(t); const fw = ap(J.Y, 1, 0, 0), sd = ap(J.Y, 0, 1, 0); look(J.hc.clone().addScaledVector(fw, 0.7).addScaledVector(sd, -1.8).add(V3(0, 0, 0.15)), J.hc.clone().addScaledVector(fw, 0.2), 30); }, dof: 1 });
 // s026 dusk, from the end of the main road behind him: 3 m tall, he walks up the road away from us; roofs; the volcano fills the top of the frame
 S(54.04, 55.44, 'c06_s026', 'town', { cam: (t, u) => look(V3(0.9, 11.0, townZ(11) + 1.3), V3(0.3, 60, townZ(60) + 9), 22) });
 // s027 tilt up the slope to the rim: thin smoke, stones clattering down; for one frame the smoke glows orange from below
-S(55.44, 56.94, 'c06_s027', 'town', { cam: (t, u) => { const e = EASE.io(u), P0v = TOWN_VOLC.peak; look(V3(60, 470, townTerrainH(60, 470) + 6), V3(P0v.x + 10, P0v.y - 20, lerp(220, 352, e)), 24); }, ov: (t) => { if (Math.abs(t - 56.3) < 0.035) { g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = 'rgba(255,120,40,0.35)'; g.fillRect(0, 0, W, H * 0.45); g.restore(); } } });
+S(55.44, 56.94, 'c06_s027', 'town', { cam: (t, u) => { const e = EASE.io(u), P0v = TOWN_VOLC.peak; look(V3(60, 470, townTerrainH(60, 470) + 6), V3(P0v.x + 10, P0v.y - 20, lerp(220, 352, e)), 24); }, ov: (t) => { { const [px, py] = FX.project(TOWN_VOLC.peak.clone().add(V3(0, 0, -10))); g.save(); g.globalCompositeOperation = 'screen'; const gr = g.createRadialGradient(px, py, 0, px, py, W * 0.35); gr.addColorStop(0, 'rgba(255,120,50,0.42)'); gr.addColorStop(0.4, 'rgba(200,70,40,0.16)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore(); }
+    if (Math.abs(t - 56.3) < 0.035) { g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = 'rgba(255,120,40,0.35)'; g.fillRect(0, 0, W, H * 0.45); g.restore(); } } });
 // s028 pan along the parapet: the old carved plaque (a mountain with flames, a year, half under moss); a child on it eating ice cream, back to the mountain
 S(56.94, 59.38, 'c06_s028', 'river', { cam: (t, u) => { const e = EASE.io(u); look(V3(-6.4, lerp(15.6, 17.6, e), RIVER_DECK + 0.9), V3(-3.6, lerp(17.5, 21.5, e), RIVER_DECK + lerp(0.5, 1.4, e)), 30); }, dof: 1, fg: () => C_ALL(kid2).concat([PARTS.ice]) });
 
@@ -282,9 +290,9 @@ function flashTint(t, kind) { g.save(); g.globalCompositeOperation = 'saturation
   g.save(); const vg = g.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.95); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(230,236,244,0.35)'); g.fillStyle = vg; g.fillRect(0, 0, W, H); g.restore(); }
 function freezeEdge(t) { g.save(); g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 5; g.strokeRect(22, 22, W - 44, H - 44); g.restore(); }
 function ghostPrints(t) {   // the mother's hand-prints glow warm one after another and fade as the concrete crawls over each
-  const J = CK.rigC(vey13, t), spots = [[0.16, 0.12, -0.02], [0.05, 0.17, 0.12], [-0.02, -0.05, 0.2]];
+  const J = CK.rigC(vey13, t), spots = [[0.19, 0.09, -0.03], [0.18, -0.04, 0.09], [0.17, 0.11, 0.07]];
   spots.forEach(([fx, fy, fz], i) => { const t0 = 16.2 + i * 0.95, k = t - t0; if (k < 0 || k > 1.3) return; const a = Math.sin(Math.PI * clamp(k / 1.3, 0, 1)), p = FX.project(J.hc.clone().add(ap(J.Mh, fx * 1.0, fy, fz)));
-    g.save(); g.globalCompositeOperation = 'lighter'; g.translate(p[0], p[1]); const R = 70; const gr = g.createRadialGradient(0, 0, 0, 0, 0, R); gr.addColorStop(0, `rgba(255,200,120,${0.75 * a})`); gr.addColorStop(1, 'rgba(255,170,80,0)'); g.fillStyle = gr;
+    g.save(); g.globalCompositeOperation = 'lighter'; g.translate(p[0], p[1]); const R = 170; const gr = g.createRadialGradient(0, 0, 0, 0, 0, R); gr.addColorStop(0, `rgba(255,214,150,${1.0 * a})`); gr.addColorStop(1, 'rgba(255,170,80,0)'); g.fillStyle = gr;
     g.beginPath(); g.ellipse(0, 6, R * 0.5, R * 0.6, 0, 0, 7); for (let f = 0; f < 4; f++) g.ellipse(-R * 0.36 + f * R * 0.24, -R * 0.5, R * 0.1, R * 0.32, 0, 0, 7); g.ellipse(R * 0.55, 0, R * 0.1, R * 0.28, -0.8, 0, 7); g.fill(); g.restore(); }); }
 function lilGhostRing(t) { const k = t - 46.9; if (k < 0) return; const a = Math.min(1, k / 0.4) * (1 - clamp((t - 48.2) / 0.3, 0, 1)); const [x, y] = FX.project(KC.o.glR.position.clone());
   g.save(); g.globalAlpha = a * 0.5; g.lineWidth = 6; g.strokeStyle = FX.COL.yellow.c; g.shadowColor = FX.COL.yellow.c; g.shadowBlur = 20; g.beginPath(); g.arc(x, y, 120, -Math.PI / 2, -Math.PI / 2 + Math.min(1, k / 1.0) * 2 * Math.PI); g.stroke(); g.restore(); }
@@ -323,12 +331,12 @@ function frameC06(tIn) {
   else showK(false);
   // flashback: Vey at 13, half concrete; the stone creeps over the places she used to hold
   if (here.includes('vey13')) { if (!vey13._km) { vey13._km = kmatMaterial(vey13.o.head.material.userData.U, false); vey13.o.head.material = vey13._km; }
-    setMat('concrete', null); const J = CK.rigC(vey13, t); SPREAD.uOrigin.value.copy(J.hc.clone().add(ap(J.Mh, 0.0, -0.32, 0.05))); SPREAD.uSeam.value = 0;
-    SPREAD.uRadius.value = 0.3 + 0.2 * EASE.io(clamp((t - 15.95) / 3.2, 0, 1)); }
+    setMat('concrete', null); const J = CK.rigC(vey13, t); SPREAD.uOrigin.value.copy(J.hc.clone().add(ap(J.Mh, 0.0, 0.22, 0.04))); SPREAD.uSeam.value = 0;
+    SPREAD.uRadius.value = 0.1 + 0.16 * EASE.io(clamp((t - 15.95) / 3.2, 0, 1)); }
   // cast: pose who is in this set, hide the rest
   for (const [n, ch] of Object.entries(CASTS)) { const on = here.includes(n) && !((n === 'kid' || n === 'kmom') && (t < 18.6 || t > 20.75)); if (!on) { showC(ch, false); continue; } }
   if (here.includes('vey')) { withLips(vey, VLINE, t); vey.ht = null;
-    if (st >= TAKE0 - 0.05 && st < TAKE1) CK.hold(vey, 'R', (tt) => [RIM.clone().add(V3(-0.06, -0.02, 0.07 * vScale(tt))), ss((tt - TAKE0 + 0.05) / 0.12) * (1 - ss((tt - TAKE1 + 0.1) / 0.2))]);
+    if (st >= TAKE0 - 0.05 && st < TAKE1) CK.hold(vey, 'R', (tt) => [rimAt(tt).add(V3(-0.06, -0.02, 0.07 * vScale(tt))), ss((tt - TAKE0 + 0.05) / 0.12) * (1 - ss((tt - TAKE1 + 0.1) / 0.2))]);
     CK.pose(vey, st); vey.face = vey._face0; showC(vey, true); }
   if (here.includes('lil')) { CK.pose(lil, t); showC(lil, true); const h = lil.hands.L.frame; book.visible = true; book.position.copy(h.Wr).addScaledVector(h.d, 0.08).addScaledVector(h.n, 0.03); book.quaternion.setFromRotationMatrix(mul(CK.rigC(lil, t).Y, Ry(Math.PI / 2 - 0.4))); } else book.visible = false;
   for (const n of ['vey13', 'vmom', 'bram', 'kid', 'kmom', 'kid2']) if (here.includes(n) && !((n === 'kid' || n === 'kmom') && (t < 18.6 || t > 20.75))) { const ch = CASTS[n]; CK.pose(ch, n === 'bram' ? t : t); showC(ch, true); }
@@ -349,10 +357,11 @@ function frameC06(tIn) {
   if (Sh.set === 'square') squareGrade(seed); else if (Sh.set === 'home') homeGrade(seed); else if (Sh.set === 'forge') forgeGrade(seed); else if (Sh.set === 'town') townGrade(seed); else riverGrade(seed);
   if (Sh.ov) Sh.ov(t, st);
 }
-const fountK = st => st < TAKE0 + 0.6 ? 1 : 1 - 0.92 * EASE.io(clamp((st - TAKE0 - 0.6) / (TAKE1 - TAKE0 - 1.2), 0, 1));
+function fountK(st) { return st < TAKE0 + 0.6 ? 1 : 1 - 0.92 * EASE.io(clamp((st - TAKE0 - 0.6) / (TAKE1 - TAKE0 - 1.2), 0, 1)); }
+const fountK_unused = st => st < TAKE0 + 0.6 ? 1 : 1 - 0.92 * EASE.io(clamp((st - TAKE0 - 0.6) / (TAKE1 - TAKE0 - 1.2), 0, 1));
 function squareState(t, st) {
   const k = fountK(st);
-  { const G2 = SQUARE_FOUNTAIN.group, xy = 0.6 + 0.4 * k; G2.scale.set(xy, xy, Math.max(0.02, k)); G2.visible = k > 0.03; }
+  { const G2 = SQUARE_FOUNTAIN.group, xy = 1; G2.scale.set(xy, xy, Math.max(0.02, k)); G2.visible = k > 0.03; }
   PARTS.pipe.visible = k < 0.6;
   { const P2 = PARTS.plume.geometry.attributes.position, on = k < 0.6; PARTS.plume.visible = on;
     if (on) PARTS.plumeSeeds.forEach(([a, b, c2], i) => { const life = (st * 0.8 + a) % 1, v = 3.2 + b * 1.2, ang = c2 * 6.283, rr = 0.25 * life * (0.5 + b); P2.setXYZ(i, Math.cos(ang) * rr, Math.sin(ang) * rr, Math.max(0.05, 0.3 + v * life - 4.9 * life * life)); }); P2.needsUpdate = true; }
@@ -362,7 +371,7 @@ function squareState(t, st) {
   PARTS.umb.visible = t > 33.4 && t < 39; PARTS.umb.position.set(3.8, -6.5, 0.3); PARTS.umb.rotation.set(1.4, 0, t * 0.6);
   // the stone flows up his arm while he holds on
   const J = CK.rigC(vey, st), taking = st >= TAKE0 && st < TAKE1 - 0.2;
-  for (const f of PARTS.flow) { f.m.visible = taking; if (!taking) continue; const s = ((st - TAKE0) * 0.9 * f.k + f.ph) % 1, path = [RIM, J.wrR, J.elR, J.shR];
+  for (const f of PARTS.flow) { f.m.visible = taking; if (!taking) continue; const s = ((st - TAKE0) * 0.9 * f.k + f.ph) % 1, path = [rimAt(st), J.wrR, J.elR, J.shR];
     const L = s * 3, i = Math.min(2, Math.floor(L)), p = path[i].clone().lerp(path[i + 1], L - i); f.m.position.copy(p).add(V3(0, 0, 0.04 * vScale(st))); f.m.scale.setScalar(vScale(st) * (0.6 + 0.6 * Math.sin(Math.PI * s))); f.m.rotation.set(st * 3 + f.ph * 9, st * 2, 0); }
   // the new crack on his jaw (from s012)
   PARTS.crack.visible = st >= 22.85; if (PARTS.crack.visible) { const sc = vScale(st) * vey.D.headR / R_HEAD, g1 = clamp((st - 22.85) / 0.08, 0, 1);
@@ -385,7 +394,7 @@ function sootAt(t) { const k = t - 53.32; for (const p of PARTS.puffs) { p.sp.vi
 const CUES = [];
 { const a = arr => arr.forEach(([x, y]) => CUES.push([+x.toFixed(3), y]));
   a([[0, 'market_crowd'], [0.8, 'market_crowd_to_whispers'], [1.0, 'pigeons_take_off'], [0.2, 'stone_footsteps'], [2.1, 'stall_radio_muffled'], [3.7, 'stone_grinding'], [4.0, 'grit_trickle'], [5.85, 'pop'], [7.45, 'pop'], [9.0, 'shopping_bag_rustle']]);
-  a(FX.cues('odometer', { t0: 9.0, value: 6, dur: 0.9 })); a(FX.cues('touch_count', { t0: 11.0, mode: 'empty', ticks: [0.45, 9, 9] }));
+  a(FX.cues('odometer', { t0: 9.0, value: 6, dur: 0.9 })); a(FX.cues('touch_count', { t0: 11.6, mode: 'empty', ticks: [0.45, 9, 9] }));
   a([[13.1, 'tap_drip'], [13.2, 'tv_muffled'], [13.5, 'clock_tick'], [15.3, 'chair_scrape'], [16.2, 'stone_creak_soft'], [19.5, 'balloon_squeak'], [19.9, 'gasp_sharp'], [20.3, 'grit_trickle'], [21.0, 'shutters_rattle_down'], [21.35, 'shutters_rattle_down'], [21.7, 'shutters_rattle_down'], [21.3, 'cat_hiss'], [22.85, 'tick'], [23.0, 'low_boom']]);
   a(FX.cues('touch_count', { t0: 27.4, pace: 'snap', mode: 'spin' })); a([[27.6, 'rock_grinding'], [27.8, 'water_spray'], [29.49, 'hum_drop'], [30.0, 'tick'], [30.25, 'tick'], [30.45, 'stone_set'], [30.7, 'tick_fast'], [31.0, 'rock_grinding'], [32.5, 'pipe_burst'], [33.0, 'water_gush'], [34.0, 'fountain_gurgle'], [35.0, 'wind_empty_square'], [36.5, 'distant_dog']]);
   a(FX.cues('odometer', { t0: 37.3, value: 3, dur: 0.8 })); a([[38.9, 'footsteps_wet'], [39.0, 'fountain_gurgle'], [40.3, 'stone_grinding_soft'], [43.3, 'water_drip'], [44.5, 'heartbeat_soft'], [48.53, 'room_tone'], [49.43, 'chimney_crackle'], [49.6, 'wind'], [52.2, 'stone_creak'], [53.05, 'door_slam'], [53.3, 'sparks_burst'], [54.05, 'distant_rumble'], [54.2, 'stone_footsteps_far'], [54.8, 'dog_bark_far'], [55.44, 'wind_high'], [55.8, 'stones_clatter'], [56.94, 'river_flow'], [57.0, 'street_lamp_buzz']]);
