@@ -206,9 +206,9 @@ const CF_TOY = (tt = curT) => { const J = CK.rigC(CF, tt); return J.wrL.clone().
 // Lilia at the bench (no gloves now): writes No. 148, underlines it, glances across the forge; later shows the empty line; laughs at the end
 const LIL = CK.person('lilia14', { home: [LB, 0], bare: ['L', 'R'] });
 const LS = P0({ hz: 0.53, lean: 0.25, hp: 0.45, LF: [0.38, 0.12], RF: [0.4, -0.12], LH: [0.42, 0.14, 0.95], RH: [0.44, -0.08, 0.96], RHc: CURL.pinch, LHc: CURL.relax, poleR: [-0.3, -1, -0.6], poleL: [-0.3, 1, -0.6] });
-const wr = (t, a, b) => { const u = tr(t, a, b); return [0.44 + 0.0 * u, -0.14 + 0.18 * u + 0.008 * Math.sin(t * 40), 0.955 + 0.006 * Math.abs(Math.sin(t * 22))]; };
+const wr = (t, a, b) => { const u = tr(t, a, b); return [0.44 + 0.0 * u, -0.14 + 0.09 * u + 0.008 * Math.sin(t * 40), 0.955 + 0.006 * Math.abs(Math.sin(t * 22))]; };
 LIL.keys = t => {
-  if (t < 26) { const look = env(t, 20.45, 21.75, 0.25); let RH = t < 18.9 ? wr(t, 17.6, 18.85) : t < 19.6 ? [0.44 + 0.0, -0.14 + 0.18 * tr(t, 19.0, 19.45), 0.952] : [0.4, -0.06, 0.96];
+  if (t < 26) { const look = env(t, 20.45, 21.75, 0.25); let RH = t < 18.9 ? wr(t, 17.6, 18.85) : t < 19.6 ? [0.44 + 0.0, -0.14 + 0.09 * tr(t, 19.0, 19.45), 0.952] : [0.4, -0.06, 0.96];
     const wr2 = env(t, 17.4, 19.55, 0.3); return PK(LS, { RH, hp: 0.45 - 0.55 * look, hyw: 1.0 * look, twist: 0.2 * look, lean: 0.25 - 0.12 * look }); }
   if (t < 41) { const up = ss((t - 38.6) / 0.35); return PK(LS, { hz: lerp(0.53, 0.82, up), lean: lerp(0.25, 0.05, up), hp: lerp(0.3, -0.05, up), yaw: -1.5 * up, LF: [lerp(0.38, 0.04, up), 0.12], RF: [lerp(0.4, -0.04, up), -0.12], LFz: 0.06 * Math.sin(Math.PI * up), RFz: 0.06 * Math.sin(Math.PI * up), ...(up > 0.001 && up < 0.999 ? { _stepL: [[0, 0], [1, 0], 0], _stepR: [[0, 0], [1, 0], 0] } : {}),   /* QA: a step, not a slide */   /* the feet step off the rung (no slide) */
     LH: [lerp(0.42, 0.34, up), lerp(0.14, 0.15, up), lerp(0.95, 1.32, up)], RH: [lerp(0.44, 0.34, up), lerp(-0.08, -0.15, up), lerp(0.96, 1.32, up)], RHc: up > 0.5 ? CURL.hold : CURL.pinch, LHc: up > 0.5 ? CURL.hold : CURL.relax }); }
@@ -278,7 +278,7 @@ const SHOTS = [
   { id: 's009', a: 13.77, b: 15.87, set: 'forge', v: 'day', who: ['VH', 'CF', 'K'], cam: u => [VP.clone().add(V3(-0.95, 1.75, 1.55)), VP.clone().add(V3(0.0, -0.35, 1.12)), 34] },
   { id: 's010', a: 15.87, b: 16.7, set: 'forge', v: 'day', who: ['VH', 'CF'], dof: 1, cam: u => { const e = CF_TOY(curT); return [e.clone().add(V3(0.45, 0.62, 0.22)), e.clone().add(V3(-0.1, 0.0, 0.1)), 38]; } },
   { id: 's011', a: 16.7, b: 17.52, set: 'forge', v: 'day', who: ['VH', 'CF'], dof: 1, cam: u => { const p = PR.horse.position.clone(); return [p.clone().add(V3(0.8, 0.85, 0.05)), p.clone().add(V3(0, 0, -0.05)), 30]; } },   /* round 1 (ch-c): wider, side-on: the child's hands, the toy and his open palm under it in one frame */
-  { id: 's012', a: 17.52, b: 18.92, set: 'forge', v: 'day', who: ['LIL'], dof: 1, cam: u => [BOOK.clone().add(V3(0.2, 0.0, 0.46)), BOOK.clone().add(V3(0.035, 0.0, 0)), 34] },
+  { id: 's012', a: 17.52, b: 18.92, set: 'forge', v: 'day', who: ['LIL'], dof: 1, cam: u => [BOOK.clone().add(V3(0.36, -0.34, 0.32)), BOOK.clone().add(V3(-0.01, 0.06, 0.03)), 28] },   /* round 6 (ch-c): low three-quarter on the page so the pinch, the pencil and its tip on the line read (from above the hand was a blob) */
   { id: 's013', a: 18.92, b: 20.4, set: 'forge', v: 'day', who: ['LIL'], cam: u => [LB.clone().add(V3(-0.25, -1.55, 1.2)), LB.clone().add(V3(0.3, 0.05, 0.92)), 28] },
   { id: 's014', a: 20.4, b: 21.8, set: 'forge', v: 'day', who: ['LIL'], dof: 1, cam: u => { const h = CK.rigC(LIL, 21.1).hc; return [BOOK.clone().add(V3(0.28, 0.7, 0.34)), h.clone().lerp(BOOK, 0.35).add(V3(0, 0, 0.02)), 30]; } },   /* round 4 (ch-c): from across the bench: the bench top and her hand on the notebook in the foreground, her glance behind it */   /* round 1 (ch-c): a little higher and tilted down so the bench top under the notebook is in frame */
   { id: 's015', a: 21.8, b: 23.25, set: 'forge', v: 'day', who: ['K', 'VH', 'LILH'], cam: u => [V3(2.55, 5.15, 1.4), V3(-1.75, 3.85, 1.05), 24] },   /* round 3 (ch-c): from the far end of the bench: Vey at the bellows and Kirito at the anvil separate (they lined up), the raised hammer clears his head */
@@ -294,7 +294,7 @@ const SHOTS = [
   { id: 's025', a: 36.8, b: 39.0, set: 'forge', v: 'day', who: ['K'], cam: u => { const h = KH.T[0].clone().add(V3(0, 0, 1.45)); return [h.clone().add(V3(0, -lerp(2.3, 1.45, EASE.io(u)), -0.02)), h.clone().add(V3(0, 0, -0.08)), 30]; } },
   { id: 's026', a: 39.0, b: 40.4, set: 'forge', v: 'day', who: ['LIL'], dof: 1, cam: u => { const b = PR.book.position.clone(); return [b.clone().add(V3(0, -0.52, 0.04)), b, 36]; } },
   { id: 's027', a: 40.4, b: 42.0, set: 'forge', v: 'day', who: ['K', 'LIL'], dof: 1, cam: u => [BTN.clone().add(V3(0.1, 0.62, 0.5)), BTN.clone().add(V3(-0.06, 0, 0.16)), 30] },
-  { id: 's028', a: 42.0, b: 43.4, set: 'forge', v: 'day', who: ['K', 'LIL'], dof: 1, cam: u => { const tip = BTN_TIP(42.6); return [tip.clone().add(V3(0.3, 0.5, 0.32)), tip.clone().add(V3(-0.02, -0.04, -0.04)), lerp(30, 38, EASE.out(tr(u, 0, 0.1)))]; } },
+  { id: 's028', a: 42.0, b: 43.4, set: 'forge', v: 'day', who: ['K', 'LIL'], dof: 1, cam: u => { const tip = BTN_TIP(42.6); return [tip.clone().add(V3(0.4, 0.3, 0.26)), tip.clone().add(V3(-0.02, -0.03, -0.06)), lerp(30, 36, EASE.out(tr(u, 0, 0.1)))]; } },   /* round 6 (ch-c): low side view, button sharp in the same pass as the hand: the index fingertip on the dome reads (from above it was a fist over a blurred red blob) */
   { id: 's029', a: 43.4, b: 45.08, set: 'forge', v: 'day', who: ['K', 'LIL'], cam: u => [V3(4.35, 3.05, 1.35), V3(2.88, 4.0, 1.1), 30] },
   { id: 'end', a: 45.08, b: 51.1, end: 1 },
 ];
@@ -302,7 +302,7 @@ const shotAt = t => SHOTS.find(s2 => t >= s2.a && t < s2.b) || SHOTS[SHOTS.lengt
 // ================================================================ render
 const ALLC = { VH: [VH], CF: [CF], LIL: [LIL], BR: [BR], KIDS: KIDS, TW: [TW.roofer, TW.kid] };
 const FGC = () => [...Object.values(KC.o).filter(o => o && o.isObject3D), ...Object.values(MARK), ...Object.values(ALLC).flat().flatMap(c => [...c.all, c.o.face, ...c.skirts.map(k => k.mesh), ...c.skirts.filter(k => k.hemMesh).map(k => k.hemMesh)]),
-  PR.tongs, PR.ham, PR.blade, PR.horse, PR.book, PR.pencil, PR.benchTop, PR.water, ...(typeof SPR !== 'undefined' ? SPR.slice(0, 18) : [])].filter(Boolean);
+  PR.tongs, PR.ham, PR.blade, PR.horse, PR.book, PR.pencil, PR.benchTop, PR.water, ...(PR.button ? (() => { const a = []; PR.button.traverse(m => { if (m.isMesh) a.push(m); }); return a; })() : []), ...(typeof SPR !== 'undefined' ? SPR.slice(0, 18) : [])].filter(Boolean);
 function props(t, S) {
   const ph = kPhase(t), inF = S.who.includes('K');
   // tongs + bar: in the left hand 21.6 .. 28.2; the bar glows until the quench, then cools
@@ -324,7 +324,7 @@ function props(t, S) {
   else { PR.book.position.copy(BOOK); PR.book.rotation.set(0, 0, Math.PI / 2 - 0.08); drawPage(t < 17.62 ? 0 : tr(t, 17.62, 18.3), t < 19.0 ? 0 : tr(t, 19.0, 19.45), false); }
   PR.book.visible = curSet === 'forge'; PR.benchTop.visible = curSet === 'forge';
   const pen = t > 17.0 && t < 21.0; PR.pencil.visible = pen && S.who.some(w => w.startsWith('LIL'));
-  if (pen) { const H2 = LIL.hands.R.frame; if (H2) { PR.pencil.position.copy(H2.Wr).addScaledVector(H2.d, 0.08).addScaledVector(H2.n, 0.03); PR.pencil.quaternion.setFromUnitVectors(ZUP, H2.d.clone().multiplyScalar(0.3).add(V3(0, 0, -1)).normalize()); } }
+  if (pen) { const H2 = LIL.hands.R.frame; if (H2) { const grip = H2.Wr.clone().addScaledVector(H2.d, 0.07).addScaledVector(H2.n, 0.015), tip = grip.clone().addScaledVector(H2.d, 0.035).setZ(BOOK.z + 0.016), dir = grip.clone().sub(tip).normalize(); PR.pencil.position.copy(tip); PR.pencil.quaternion.setFromUnitVectors(ZUP, dir); } }   /* round 6 (ch-c): the pencil runs from its tip on the page up through her pinch */
   PR.button.userData.cap.position.z = 0.06 - 0.02 * env(t, 42.25, 43.45, 0.06);
 }
 function renderFrame(t) {
@@ -337,7 +337,7 @@ function renderFrame(t) {
   for (const [k, list] of Object.entries(ALLC)) for (const c of list) { c._c.clear(); const on = S.who.includes(k) || (k === 'LIL' && S.who.includes('LILH')); setVis(c, on); if (on) CK.pose(c, t); }
   if (S.who.includes('LILH')) setVis(LIL, false);
   if (S.who.includes('VH')) { BTOP.position.z = 0.16 - 0.1 * pump(t); BBAG.scale.z = 1 - 0.6 * pump(t); CK.pose(VH, t); }
-  if (S.who.includes('LIL') && t > 17.5 && t < 19.5) { const w = t < 18.9 ? tr(t, 17.62, 18.3) : tr(t, 19.0, 19.45), off = t < 18.9 ? ss((t - 18.32) / 0.22) : 0, pt = BOOK.clone().add(V3(0.045 - 0.32 * off, -0.07 + 0.12 * w - 0.08 * off, 0.05 + 0.14 * off));   /* after the line the hand lifts back off the page so it reads */ CK.fit(LIL, 'R', t, pt, CK.palmAt(LIL, 'R'), 1); }
+  if (S.who.includes('LIL') && t > 17.5 && t < 19.5) { const w = t < 18.9 ? tr(t, 17.62, 18.3) : tr(t, 19.0, 19.45), off = t < 18.9 ? ss((t - 18.55) / 0.3) : 0, pt = BOOK.clone().add(V3(0.045 - 0.12 * off, -0.07 + 0.12 * w - 0.04 * off, 0.05 + 0.07 * off));   /* round 6 (ch-c): the hand stays on the line a beat after the last letter, then lifts a little (it left the frame) */   /* after the line the hand lifts back off the page so it reads */ CK.fit(LIL, 'R', t, pt, CK.palmAt(LIL, 'R'), 1); }
   props(t, S);
   // the bar in the tongs lies ON the anvil face while he hammers (it hung in the air over the barrel): shift the left wrist by the tip error, re-pose
   if (PR.tongs.visible && t >= 23.0 && t < 24.85 && S.who.includes('K')) { const at = FORGE_ANVIL.clone().add(V3(-0.02, 0, 0.86)), d = V3(), w = env(t, 23.0, 24.85, 0.15);
