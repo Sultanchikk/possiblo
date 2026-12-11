@@ -1,0 +1,439 @@
+# Sound map: every `sfx` name used in shots/c01..c13.yml -> how to make it. Read by tools/mix_chunk.py.
+#
+# Entry fields
+#   L: [layers]       layers summed into one cue (below)
+#   g: dB             gain of the whole cue (one-shots are peak-normalised to 0 dBFS first, beds to -18 dBFS RMS)
+#   bed: true         ambience: loops to cover the whole shot; the same bed in consecutive shots plays on without a restart
+#   use: other_name   alias of another entry (fields given here override it)
+#   duck_world: dB    while this shot plays, music and beds drop by this much (touch count: "the world drops to a hum")
+#   mute_world: true  music and beds are cut dead (`silence` = whole shot, `hard_cut_silence` = from its cue time to the shot end)
+#   at: s | end       default time inside the shot (else: spread in list order, see tools/mix_chunk.py)
+# Layer fields
+#   f: path           file under sfx_library/ (a unique prefix is enough), or a repo path starting with film/
+#   syn: name, p: {}  procedural sound from tools/sound_synth.py (SFX) with parameters
+#   ss: s             start inside the file; pk: [lo, hi] start at the loudest moment in that window (minus 30 ms)
+#   len: s            keep this long (fade-out 30 ms); rate: playback speed (0.5 = an octave down and twice as long)
+#   lp/hp: Hz         filters; g: dB layer gain; at: s offset inside the cue; rev: reverb wet 0-1
+#   rep: [n, every]   repeat the layer n times, every s seconds (small random variation)
+# Licences: every file is CC0/public domain (sfx_library/LICENSES.tsv); every syn layer is generated from scratch.
+
+# ---------------------------------------------------------------- touch count, devices, transitions
+tick: {L: [{syn: tick, p: {pitch: 1.0, magic: 0.3}}], g: -9}
+tick_1: {L: [{syn: tick, p: {pitch: 0.9, magic: 0.35}}, {syn: chime, p: {f0: A5, dur: 0.6, rev: 0.1}, g: -20}], g: -8}
+tick_2: {L: [{syn: tick, p: {pitch: 1.0, magic: 0.35}}, {syn: chime, p: {f0: C#6, dur: 0.6, rev: 0.1}, g: -20}], g: -8}
+tick_3: {L: [{syn: tick, p: {pitch: 1.12, magic: 0.45}}, {syn: chime, p: {f0: E6, dur: 0.9, rev: 0.2}, g: -16}], g: -7}
+tick_fast: {L: [{syn: tick_fast, p: {n: 3, dur: 0.3}}], g: -9}
+tick_snap: {L: [{syn: tick, p: {pitch: 1.2, magic: 0.5}}, {syn: slap, p: {low: 160, bright: 6000}, g: -8}], g: -8}
+count_one_slow: {L: [{syn: count_slow}], g: -8}
+hum_drop: {L: [{syn: hum, p: {f0: 52, dur: 3.0}}], g: -16, duck_world: 14, at: 0}
+world_hum: {L: [{syn: hum, p: {f0: 60, dur: 4.0, tremolo: 0.1}}], g: -22, bed: true}
+low_hum: {L: [{syn: hum, p: {f0: 48, dur: 3.0}}], g: -18, bed: true}
+deep_hum: {use: low_hum, g: -16}
+heat_hum: {L: [{syn: heat, p: {dur: 4.0}}], g: -18, bed: true}
+low_tone: {L: [{syn: hum, p: {f0: 73, dur: 3.0, tremolo: 0.05}}], g: -18}
+odometer_tick: {L: [{syn: odometer, p: {dur: 1.0}}], g: -12}
+sticker_slap: {L: [{syn: slap, p: {low: 120, bright: 4500}}, {f: house/fs272015, len: 0.25, g: -10}], g: -9}
+title_stamp_slam: {L: [{syn: stamp}], g: -4}
+tape_whirr_rewind: {L: [{syn: rewind, p: {dur: 1.1}}], g: -8, at: 0}
+end_sting: {L: [{syn: end_sting}], g: -9}
+hard_cut_silence: {L: [], mute_world: true, at: end}
+silence: {L: [], mute_world: true, at: 0}
+whoosh: {L: [{f: whoosh/fs812685}], g: -9}
+whoosh_short: {L: [{f: whoosh/fs812689}], g: -10}
+swoosh_fast: {L: [{syn: whoosh, p: {dur: 0.35, lo: 600, hi: 6000, peak: 0.5}}], g: -9}
+giant_swoosh: {L: [{f: whoosh/fs812666, rate: 0.7}, {syn: whoosh, p: {dur: 1.0, lo: 80, hi: 900}, g: -4}], g: -6}
+heavy_whoosh: {L: [{f: whoosh/fs812666, rate: 0.8}], g: -7}
+meteor_whoosh_soft: {L: [{syn: whoosh, p: {dur: 1.4, lo: 150, hi: 2500, peak: 0.7}}, {syn: crackle, p: {dur: 1.4, density: 20}, g: -14}], g: -12}
+fire_whoosh: {L: [{f: whoosh/fs812685}, {f: fire/fs483323, ss: 10, len: 1.2, g: -6}], g: -8}
+
+# ---------------------------------------------------------------- chimes, bells, clicks
+chime: {L: [{syn: chime, p: {f0: E6, dur: 1.6}}], g: -12}
+chime_soft: {L: [{syn: chime, p: {f0: C6, dur: 1.8, soft: 0.01}}], g: -16}
+soft_chime: {use: chime_soft}
+soft_ding: {L: [{syn: chime, p: {f0: G5, dur: 1.4, partials: [1, 2, 3.01], soft: 0.004}}], g: -14}
+warm_chime: {L: [{syn: chime, p: {f0: A5, dur: 2.2, partials: [1, 2, 3.01, 4.2], soft: 0.006}}, {syn: chime, p: {f0: E5, dur: 2.2, partials: [1, 2, 3.01]}, at: 0.04, g: -6}], g: -13}
+warm_chime_tail: {use: warm_chime, g: -16}
+high_chime: {L: [{syn: chime, p: {f0: B6, dur: 1.2}}], g: -14}
+glass_chime: {L: [{f: glass/fs730951, pk: [5, 6.5], len: 1.5}], g: -12}
+glassy_chime: {L: [{syn: chime, p: {f0: F#6, dur: 1.6, partials: [1, 2.32, 4.25, 6.8]}}, {f: glass/fs730951, pk: [22, 23], len: 1.0, g: -8}], g: -11}
+glassy_shimmer: {L: [{syn: chime, p: {f0: D7, dur: 1.4}}, {syn: chime, p: {f0: A6, dur: 1.4}, at: 0.07}, {syn: chime, p: {f0: F#7, dur: 1.2}, at: 0.14}], g: -15}
+button_click: {L: [{syn: tick, p: {pitch: 1.8, magic: 0.0}}, {syn: slap, p: {low: 300, bright: 8000}, g: -12}], g: -10}
+finger_tap: {L: [{syn: slap, p: {dur: 0.12, low: 200, bright: 2500}}], g: -14}
+tap: {L: [{syn: tick, p: {pitch: 0.7, magic: 0.0}}], g: -13}
+bell_ring_long: {L: [{syn: bell, p: {f0: D4, dur: 7.0}}], g: -10}
+bell_tone_decay: {L: [{syn: bell, p: {f0: A3, dur: 6.0}}], g: -12}
+bell_underwater: {L: [{syn: bell, p: {f0: D3, dur: 6.0, lpf: 700, rev: 0.5}}], g: -10}
+deep_bell_tone: {L: [{syn: bell, p: {f0: D2, dur: 7.0}}, {f: impact/fs578543, rate: 0.5, g: -10}], g: -8}
+doorbell: {L: [{syn: doorbell}], g: -11}
+clock_tick: {L: [{f: gym/fs790019, ss: 2.5, len: 12, lp: 6000}], g: -12, bed: true}
+clock_wind_up: {L: [{f: ui/fs634325, pk: [6.5, 8], len: 0.5, rep: [5, 0.12]}], g: -12}
+radiator_tick: {L: [{syn: tick, p: {pitch: 0.6, magic: 0.0}, rep: [3, 0.7], lp: 3000}], g: -18}
+
+# ---------------------------------------------------------------- metal
+metal_ring: {L: [{syn: metal_ring, p: {f0: 620, dur: 2.5}}], g: -11}
+metal_ring_rising: {L: [{syn: metal_ring, p: {f0: 300, dur: 2.5, glide: 1.0, hit: 0.2}}], g: -13}
+metal_ring_spread: {L: [{syn: metal_ring, p: {f0: 240, dur: 2.2, glide: 0.6, hit: 0.3}}, {f: metal/Door_handle, ss: 0.3, len: 1.5, rate: 0.7, g: -10}], g: -11}
+metal_spread_ring: {use: metal_ring_spread}
+clean_ring: {L: [{syn: metal_ring, p: {f0: 880, dur: 3.0, hit: 0.5}}], g: -12}
+hammer_ring_clean: {L: [{f: metal/fs726486}, {syn: metal_ring, p: {f0: 1046, dur: 2.5}, g: -4}], g: -8}
+impact_ring_tail: {L: [{syn: metal_ring, p: {f0: 440, dur: 3.5, hit: 0.1, rev: 0.5}}], g: -14}
+metal_clink: {L: [{f: glass/fs730951, pk: [10, 11], len: 0.6, rate: 0.85}], g: -13}
+metal_tick: {L: [{syn: tick, p: {pitch: 1.5, magic: 0.6}}], g: -15}
+metal_ticking_cooling: {L: [{syn: crackle, p: {dur: 3.0, density: 4, lo: 2500}}], g: -16, bed: true}
+iron_tick_cooling: {use: metal_ticking_cooling}
+metal_knock: {L: [{f: metal/fs406489, len: 1.5}], g: -11}
+metal_dent_bonk: {L: [{f: metal/fs406489, len: 2.0, rate: 0.8}, {syn: boing, p: {f0: 140, dur: 0.6}, g: -10}], g: -9}
+metal_bin_bang: {L: [{f: metal/fs718749}], g: -8}
+bin_clang_memory: {L: [{f: metal/fs718749, lp: 2500, rev: 0.6}], g: -14}
+bin_rolling: {L: [{f: metal/fs689251, ss: 9.5, len: 2.5, lp: 4000}], g: -12}
+metal_clang_bucket: {L: [{f: metal/fs406489, rate: 1.2}], g: -10}
+metal_creak: {L: [{f: metal/Door_handle, ss: 0.2, len: 2.0}], g: -13}
+dull_metal_creak: {L: [{f: metal/Door_handle, ss: 1.5, len: 2.0, rate: 0.7, lp: 2000}], g: -14}
+faint_metal_creak: {L: [{f: metal/Door_handle, ss: 3.0, len: 1.6, lp: 3000}], g: -20}
+low_metal_groan: {L: [{f: metal/fs689251, pk: [3.5, 5], len: 2.5, rate: 0.6}], g: -12}
+metal_groan_short: {L: [{f: metal/fs689251, pk: [15, 16.5], len: 1.0, rate: 0.75}], g: -13}
+metal_groan_soft: {L: [{f: metal/fs689251, pk: [10, 11.5], len: 1.8, rate: 0.7, lp: 2000}], g: -16}
+angry_metal_cracks_echoes: {L: [{f: metal/fs669692, len: 2.5}, {syn: metal_ring, p: {f0: 330, dur: 3.0, rev: 0.6}, g: -8}], g: -8}
+deep_metal_resonance: {L: [{syn: metal_ring, p: {f0: 98, dur: 4.0, hit: 0.2, rev: 0.5}}], g: -11}
+iron_spread_creak: {L: [{f: metal/Door_handle, ss: 0.2, len: 1.8, rate: 0.6}, {syn: metal_ring, p: {f0: 180, dur: 1.8, glide: 0.4, hit: 0.0}, g: -10}], g: -11}
+anvil_clang: {L: [{f: metal/fs726486}, {syn: metal_ring, p: {f0: 1318, dur: 2.0, hit: 0.6}, g: -3}], g: -7}
+anvil_groan: {L: [{f: metal/fs689251, pk: [3.5, 5], len: 1.8, rate: 0.45}], g: -12}
+huge_clang: {L: [{f: metal/fs726486, rate: 0.7}, {f: metal/fs718749, rate: 0.7, g: -4}, {syn: metal_ring, p: {f0: 196, dur: 4.0, rev: 0.5}, g: -4}, {syn: boom, p: {f0: 80, f1: 36}, g: -6}], g: -4}
+heavy_metal_thunk: {L: [{f: mech/fs813053}], g: -8}
+heavy_metal_footsteps: {L: [{f: mech/fs813054, rate: 0.9, rep: [3, 0.6]}], g: -10}
+punch_on_metal: {L: [{f: boxing/fs348243}, {f: metal/fs726486, rate: 0.8, g: -3}], g: -7}
+fist_on_steel_boom: {L: [{f: boxing/fs348243}, {f: metal/fs726486, rate: 0.6}, {syn: boom, p: {f0: 90, f1: 38}, g: -3}, {syn: metal_ring, p: {f0: 150, dur: 3.0, rev: 0.5}, g: -8}], g: -4}
+wet_slap_on_metal: {L: [{f: impact/fs753425, pk: [0, 6], len: 0.4}, {f: metal/fs406489, len: 1.0, g: -6}, {f: water/fs718503, g: -4}], g: -9}
+metal_scrape: {L: [{f: metal/fs351366}], g: -11}
+blade_shing: {L: [{f: metal/fs351367}, {syn: metal_ring, p: {f0: 2093, dur: 1.2, hit: 0.2}, g: -6}], g: -10}
+pen_tap_metal: {L: [{syn: tick, p: {pitch: 1.6, magic: 0.8}, rep: [2, 0.18]}], g: -14}
+glove_on_nail: {L: [{f: gym/fs734598, pk: [0, 6], len: 0.6}, {syn: tick, p: {pitch: 1.4, magic: 0.5}, g: -6}], g: -13}
+nail_creak: {L: [{f: metal/Door_handle, ss: 3.2, len: 1.2, rate: 1.3}], g: -15}
+shutter_slam: {L: [{f: metal/Metal_cabinet, pk: [11, 12.5], len: 1.2}], g: -9}
+shutters_rattle_down: {L: [{f: metal/Metal_cabinet, ss: 1.0, len: 3.0}, {f: metal/Metal_cabinet, pk: [3, 4], len: 1.5, at: 1.1, lp: 3000, g: -6}], g: -13}
+truck_door_rattle: {L: [{f: metal/Metal_cabinet, pk: [8, 9.5], len: 1.6}], g: -11}
+gate_creak: {L: [{f: metal/fs399449}], g: -12}
+door_bar_clunk: {L: [{f: metal/Rusty, pk: [20, 21], len: 1.0}, {f: impact/Dull_thud, g: -4}], g: -9}
+scale_clunk: {L: [{f: metal/Rusty, pk: [12, 13], len: 0.8}, {f: impact/Dull_thud, g: -6}], g: -11}
+ring_break: {L: [{syn: metal_ring, p: {f0: 523, dur: 0.8, rev: 0.4}}, {f: glass/fs503000, pk: [0.5, 1.2], len: 1.2, g: -4}], g: -10}
+
+# ---------------------------------------------------------------- forge
+hammer_on_hot_iron: {L: [{f: metal/fs726486}, {syn: metal_ring, p: {f0: 1174, dur: 1.4, hit: 0.5}, g: -6}, {syn: sizzle, p: {dur: 0.8}, at: 0.03, g: -14}], g: -8}
+hammer_on_hot_iron_soft: {use: hammer_on_hot_iron, g: -15}
+hammer_on_iron_rhythm: {L: [{f: metal/fs726486, rep: [6, 0.62]}, {syn: metal_ring, p: {f0: 1174, dur: 1.0, hit: 0.3}, rep: [6, 0.62], g: -8}], g: -12}
+hammer_on_metal_echo: {L: [{f: metal/fs726486, rev: 0.6}, {syn: metal_ring, p: {f0: 988, dur: 3.0, rev: 0.6}, g: -6}], g: -9}
+hammer_stroke: {L: [{f: metal/fs726486, rate: 0.9}, {syn: metal_ring, p: {f0: 1046, dur: 1.0}, g: -8}], g: -9}
+hammer_tap: {L: [{f: metal/fs726486, rate: 1.2, len: 0.6}], g: -14}
+hammering_far: {L: [{f: metal/fs726486, rep: [8, 0.7], lp: 2500, rev: 0.6}], g: -20, bed: true}
+hammer_set_down: {L: [{f: metal/Rusty, pk: [16, 17], len: 0.8}, {f: impact/Dull_thud, g: -4}], g: -11}
+hammer_set_down_soft: {use: hammer_set_down, g: -16}
+quench_hiss: {L: [{f: mech/fs479295, len: 2.5}, {syn: bubble, p: {n: 8, dur: 1.5, low: 150, high: 400}, g: -8}], g: -8}
+bellows_breath: {L: [{syn: bellows, p: {dur: 2.8}}, {f: house/fs734549, pk: [12, 14], len: 1.4, g: -10}], g: -13}
+bellows_breathing: {use: bellows_breath, bed: true, g: -15}
+grindstone_whine: {L: [{syn: grind, p: {dur: 2.0}}], g: -15}
+file_screech: {L: [{syn: grind, p: {dur: 1.0, f0: 2400, lo: 2500, hi: 9000}}, {f: metal/fs351366, g: -6}], g: -13}
+saw: {L: [{syn: scratch, p: {dur: 1.6, strokes: 5, lo: 900, hi: 5000}}], g: -13}
+forge_fire: {L: [{f: fire/fs554855, ss: 4}, {syn: rumble, p: {dur: 6.0, sub: 42, lpf: 220}, g: -6}], g: -9, bed: true}
+forge_fire_low: {use: forge_fire, g: -14}
+forge_crackle: {L: [{f: fire/fs483323, ss: 20}], g: -12, bed: true}
+forge_fire_crackle: {L: [{f: fire/fs554855, ss: 15}, {f: fire/fs483323, ss: 30, g: -6}], g: -10, bed: true}
+coal_fizzle: {L: [{syn: sizzle, p: {dur: 1.2}}], g: -15}
+coal_hiss: {L: [{syn: hiss, p: {dur: 1.5, lo: 2000, hi: 9000}}], g: -16}
+ember_crackle: {L: [{syn: crackle, p: {dur: 2.0, density: 18}}], g: -16}
+ember_tick: {L: [{syn: crackle, p: {dur: 1.0, density: 6, lo: 3000}}], g: -16}
+sparks: {L: [{syn: crackle, p: {dur: 0.8, density: 60, lo: 3000}}, {syn: hiss, p: {dur: 0.5, lo: 5000, hi: 12000}, g: -10}], g: -13}
+sparks_burst: {L: [{f: electric/fs87976, len: 1.0}, {syn: crackle, p: {dur: 0.9, density: 120, lo: 2500}, g: -4}], g: -10}
+spark_scatter: {L: [{syn: crackle, p: {dur: 1.2, density: 70, lo: 3500}}], g: -13}
+chimney_crackle: {L: [{f: fire/fs554855, ss: 25, lp: 3000}], g: -16, bed: true}
+chimney_sparks_crackle: {L: [{f: fire/fs554855, ss: 30}, {syn: crackle, p: {dur: 3.0, density: 30, lo: 3000}, g: -8}], g: -13, bed: true}
+torch_flutter: {L: [{f: fire/fs734665, ss: 2}], g: -14, bed: true}
+flame_lick: {L: [{f: fire/fs483323, pk: [40, 50], len: 1.4}], g: -12}
+fire_crackle: {L: [{f: fire/fs554855, ss: 6}], g: -11, bed: true}
+fire_flare: {L: [{f: whoosh/fs812689, rate: 0.7, lp: 3000}, {f: fire/fs483323, ss: 12, len: 1.5, g: -4}], g: -9}
+fire_roar: {L: [{f: fire/fs483323, ss: 2}, {syn: rumble, p: {dur: 6.0, sub: 45, lpf: 300}, g: -3}], g: -7, bed: true}
+fire_roar_low: {use: fire_roar, g: -12}
+wood_fire: {use: fire_crackle}
+trees_igniting: {L: [{f: whoosh/fs812666, rate: 0.6, lp: 2500}, {f: fire/fs483323, ss: 30, len: 4.0, g: -2}], g: -8}
+
+# ---------------------------------------------------------------- lava, heat, steam, giants
+deep_rumble: {L: [{syn: rumble, p: {dur: 6.0, sub: 36, lpf: 130}}], g: -8, bed: true}
+distant_rumble: {L: [{syn: rumble, p: {dur: 6.0, sub: 32, lpf: 100}}, {f: thunder/fs534023, ss: 2, lp: 400, g: -10}], g: -13, bed: true}
+distant_rumble_faint: {use: distant_rumble, g: -19}
+rumble_low: {use: deep_rumble, g: -11}
+volcano_rumble: {L: [{f: water/fs675731, ss: 1, lp: 2000}, {syn: rumble, p: {dur: 6.0}, g: -3}], g: -8, bed: true}
+lava_bubble: {L: [{syn: bubble, p: {n: 4, dur: 1.6}}], g: -12}
+magma_bubbling: {L: [{syn: bubble, p: {n: 10, dur: 4.0, low: 55, high: 160, thick: 1.3}}], g: -13, bed: true}
+magma_ooze: {L: [{syn: bubble, p: {n: 3, dur: 2.0, low: 45, high: 90, thick: 2.0}}, {syn: sizzle, p: {dur: 2.0}, g: -14}], g: -12}
+lava_drip_sizzle: {L: [{f: water/fs792927}, {syn: sizzle, p: {dur: 0.9}, at: 0.04, g: -3}], g: -12}
+drip_sizzle: {use: lava_drip_sizzle}
+lava_foot_crunch: {L: [{syn: crunch, p: {dur: 0.6, lpf: 2500}}, {f: mech/fs813053, rate: 0.6, g: -2}, {syn: sizzle, p: {dur: 1.2}, at: 0.1, g: -8}], g: -5}
+asphalt_bubble: {L: [{syn: bubble, p: {n: 6, dur: 1.2, low: 90, high: 260}}, {syn: sizzle, p: {dur: 1.2}, g: -10}], g: -12}
+asphalt_crack: {L: [{f: rock/fs677717, pk: [2, 9], len: 0.8, rate: 0.7}, {syn: crunch, p: {dur: 0.4}, g: -6}], g: -9}
+asphalt_cracking: {use: asphalt_crack, L: [{f: rock/fs677718, pk: [2, 9], len: 1.5, rate: 0.7}, {syn: crunch, p: {dur: 1.0}, g: -6}]}
+crust_crack: {L: [{f: rock/fs677716, pk: [7.5, 8.5], len: 1.0, rate: 0.6}, {syn: crunch, p: {dur: 0.5, lpf: 1800}, g: -4}], g: -8}
+sizzling_hiss: {L: [{syn: sizzle, p: {dur: 2.0}}], g: -13}
+steam_hiss: {L: [{f: mech/fs479295}], g: -12}
+big_hiss: {L: [{f: mech/fs479295, rate: 0.8}, {syn: hiss, p: {dur: 2.5, lo: 900, hi: 9000}, g: -4}], g: -8}
+gentle_hiss: {L: [{syn: hiss, p: {dur: 2.0, lo: 3000, hi: 10000, a: 0.3}}], g: -18}
+soft_steam_hiss: {use: gentle_hiss, g: -16}
+tiny_hiss: {L: [{f: door/fs512470}], g: -17}
+hissing: {L: [{f: mech/fs479295, ss: 1.0, len: 3.0}], g: -13}
+steam_blast: {L: [{f: mech/fs479295, rate: 0.9}, {f: whoosh/fs812689, g: -6}], g: -7}
+steam_burst: {L: [{f: door/fs512470, rate: 0.8}, {syn: hiss, p: {dur: 1.0, lo: 1500, hi: 10000, a: 0.005}, g: -4}], g: -10}
+steam_explosion: {L: [{syn: boom, p: {f0: 100, f1: 40}}, {f: mech/fs479295, rate: 0.7}, {f: whoosh/fs812666, rate: 0.8, g: -4}], g: -5}
+steam_shriek: {L: [{syn: hiss, p: {dur: 1.6, lo: 1500, hi: 9000, whistle: 0.5}}], g: -10}
+thermal_whine: {L: [{syn: thermal, p: {dur: 1.5}}], g: -16}
+giant_footstep: {L: [{f: mech/fs813053, rate: 0.55}, {syn: boom, p: {f0: 70, f1: 34, nz: 0.4}, g: -2}, {f: debris/fs132929, ss: 0.4, len: 1.5, lp: 1500, g: -10}], g: -5}
+giant_footstep_far: {use: giant_footstep, g: -14, L: [{f: mech/fs813053, rate: 0.55, lp: 600, rev: 0.4}, {syn: boom, p: {f0: 60, f1: 30, nz: 0.2}, g: -2}]}
+heavy_step: {L: [{f: mech/fs813054, rate: 0.7}, {syn: boom, p: {f0: 80, f1: 40, dur: 1.0, nz: 0.2}, g: -6}], g: -8}
+heavy_thud: {L: [{f: impact/Dull_thud}, {syn: boom, p: {f0: 90, f1: 45, dur: 1.0}, g: -6}], g: -8}
+heavy_stone_footsteps: {L: [{f: impact/fs422754, rate: 0.7, rep: [3, 0.65]}, {syn: boom, p: {f0: 70, f1: 40, dur: 0.8, nz: 0.1}, rep: [3, 0.65], g: -8}], g: -9}
+giant_roar: {L: [{f: creature/fs650592, pk: [12, 13.5], len: 2.5, rate: 0.6}, {syn: rumble, p: {dur: 2.5, lpf: 200}, g: -4}], g: -5}
+roar: {use: giant_roar}
+colossal_impact: {L: [{f: impact/fs755054}, {f: debris/fs132929}, {syn: boom, p: {f0: 85, f1: 30, dur: 3.0}}], g: -3}
+huge_impact: {use: colossal_impact, g: -4}
+impact_boom: {L: [{f: impact/fs749465}, {syn: boom, p: {f0: 90, f1: 38}, g: -4}], g: -5}
+deep_impact_boom: {L: [{syn: boom, p: {f0: 70, f1: 30, dur: 3.0}}, {f: impact/fs879283, lp: 800, g: -6}], g: -5}
+thud: {L: [{f: impact/Dull_thud}, {syn: boom, p: {f0: 100, f1: 50, dur: 0.8, nz: 0.2}, g: -8}], g: -10}
+thud_short: {L: [{f: impact/Dull_thud, len: 0.3}], g: -12}
+grain_flood_ring: {L: [{syn: metal_ring, p: {f0: 330, dur: 2.5, glide: 0.5, hit: 0.1}}, {syn: whoosh, p: {dur: 1.0, lo: 200, hi: 2000, peak: 0.3}, g: -6}, {syn: chime, p: {f0: E6, dur: 1.5}, g: -8}], g: -11}
+low_boom: {L: [{syn: boom, p: {f0: 75, f1: 36, dur: 2.5, nz: 0.3}}], g: -8}
+
+# ---------------------------------------------------------------- stone, earth, dust
+stone_creak: {L: [{f: rock/fs545562, pk: [33, 35], len: 1.4, rate: 0.6, lp: 2500}], g: -12}
+stone_creak_soft: {use: stone_creak, g: -18}
+stone_grind: {L: [{f: rock/fs545562, pk: [37.5, 39.5], len: 2.0, rate: 0.7}], g: -11}
+stone_grinding: {use: stone_grind, bed: true, g: -13}
+stone_grinding_soft: {use: stone_grind, g: -18}
+stone_lid_grind: {L: [{f: rock/fs545562, pk: [45, 47], len: 2.2, rate: 0.6}], g: -11}
+rock_grind_voice: {L: [{f: rock/fs545562, pk: [40, 42], len: 1.3, rate: 0.5, lp: 1500}, {syn: rumble, p: {dur: 1.3, sub: 55, lpf: 250}, g: -6}], g: -14}
+rock_grinding: {use: stone_grind, g: -12}
+stone_scrape: {L: [{f: rock/fs545562, pk: [33.5, 34.5], len: 1.2}], g: -12}
+stone_set: {L: [{f: impact/fs422754}, {f: impact/Dull_thud, g: -4}], g: -10}
+stone_footsteps: {L: [{f: impact/fs435837, ss: 10.2, len: 4.0}], g: -13}
+stone_footsteps_far: {use: stone_footsteps, g: -20}
+rock_crack: {L: [{f: rock/fs677716, pk: [7.5, 8.5], len: 1.0}], g: -10}
+rock_crack_deep: {L: [{f: rock/fs677716, pk: [7.5, 8.5], len: 1.2, rate: 0.55}, {syn: boom, p: {f0: 80, f1: 40, dur: 1.2, nz: 0.2}, g: -6}], g: -8}
+rock_strain: {L: [{f: rock/fs545562, pk: [41, 43], len: 2.0, rate: 0.45, lp: 1500}], g: -12}
+rock_ticking: {L: [{f: impact/fs435837, pk: [0, 4], len: 0.15, rep: [4, 0.55], hp: 1500}], g: -16}
+concrete_crack: {L: [{f: rock/fs677717, pk: [2, 9], len: 0.9, rate: 0.75}, {f: impact/fs422754, g: -6}], g: -9}
+slab_thud: {L: [{f: impact/fs369981, pk: [4, 5], len: 1.5, rate: 0.7}, {syn: boom, p: {f0: 80, f1: 40, dur: 1.2, nz: 0.2}, g: -6}], g: -8}
+soft_crumble: {L: [{f: rock/fs144161, ss: 5, len: 2.0, lp: 3000}], g: -14}
+debris_settle: {L: [{f: debris/fs132929, ss: 2.5, len: 4.0}], g: -12}
+earth_slide: {L: [{f: rock/fs144161, ss: 10, len: 3.0}, {syn: rumble, p: {dur: 3.0}, g: -4}], g: -9}
+dust_rush: {L: [{syn: whoosh, p: {dur: 1.2, lo: 150, hi: 2500}}, {f: rock/fs144161, ss: 3, len: 1.2, g: -6}], g: -10}
+dust_trickle: {L: [{f: rock/fs144161, ss: 15, len: 2.0, hp: 1200}], g: -18}
+grit_trickle: {use: dust_trickle}
+chalk_dust_trickle: {use: dust_trickle, g: -20}
+floor_crack: {L: [{f: rock/fs677718, pk: [2, 9], len: 1.0, rate: 0.8}, {f: ship/fs452106, ss: 2, len: 1.0, g: -6}], g: -9}
+floor_crash: {L: [{f: debris/fs132929}, {f: boxing/fs438306, pk: [0, 4], len: 1.5, g: -4}], g: -5}
+crack_pop: {L: [{f: rock/fs677716, pk: [5, 6], len: 0.4}], g: -12}
+crack_sharp: {L: [{f: rock/fs677716, pk: [7.5, 8.5], len: 0.5, rate: 1.1}], g: -10}
+sharp_crack: {use: crack_sharp}
+moss_creak: {L: [{f: ship/fs452106, ss: 5, len: 1.5, lp: 2000}], g: -16}
+
+# ---------------------------------------------------------------- glass, ice
+glass_burst: {L: [{f: glass/fs502999, pk: [14, 15], len: 2.0}], g: -7}
+glass_crack: {L: [{f: rock/fs677717, pk: [2, 9], len: 0.6, rate: 1.4}], g: -11}
+glass_crunch: {L: [{f: house/fs696595, pk: [5, 6.5], len: 0.8}], g: -11}
+glass_rattle: {L: [{f: glass/fs730951, pk: [17, 18.5], len: 1.5}], g: -14}
+glass_splintering: {L: [{f: glass/fs503000, pk: [11, 12.5], len: 1.6}], g: -9}
+glass_tink: {L: [{f: glass/fs730951, pk: [26, 27], len: 0.7}], g: -14}
+glass_tinkle: {L: [{f: glass/fs730951, pk: [22, 23], len: 1.6}], g: -13}
+cup_smash: {L: [{f: glass/fs503000, pk: [0.3, 1.5], len: 1.5}], g: -7}
+jar_smash: {L: [{f: glass/fs503000, pk: [3.5, 5], len: 1.6}], g: -7}
+jar_wobble: {L: [{f: glass/fs730951, pk: [9.5, 11], len: 0.5, rep: [3, 0.18]}], g: -15}
+ice_crackle: {L: [{f: rock/fs677716, ss: 1.5, len: 2.0}], g: -12}
+crackle_flake: {L: [{syn: crackle, p: {dur: 1.0, density: 25, lo: 2500}}], g: -15}
+diamond_scritch: {L: [{syn: scratch, p: {dur: 0.6, strokes: 2, lo: 5000, hi: 12000}}, {syn: chime, p: {f0: C8, dur: 0.6}, g: -10}], g: -13}
+
+# ---------------------------------------------------------------- wood, doors, house
+wood_creak: {L: [{f: ship/fs452106, ss: 0.5, len: 1.8}], g: -12}
+long_wood_groan: {L: [{f: ship/fs452104, pk: [30, 37], len: 3.0}], g: -10}
+floorboard_creak: {L: [{f: room/fs728717, pk: [19, 21], len: 1.2, rate: 0.8}], g: -14}
+door_creak: {L: [{f: room/fs728717, pk: [32, 34], len: 2.0}], g: -12}
+door_hinge_creak: {L: [{f: room/fs728717, pk: [38, 40], len: 1.6}], g: -13}
+door_open: {L: [{f: door/fs403898, ss: 0.2, len: 1.6}], g: -12}
+door_click: {L: [{f: door/fs403898, pk: [4.5, 5.5], len: 0.4}], g: -13}
+door_close_soft: {L: [{f: door/fs403898, pk: [9, 10], len: 0.8, lp: 3000}], g: -15}
+door_slam: {L: [{f: door/fs403898, pk: [9, 10], len: 1.0}, {f: impact/Dull_thud, g: -4}], g: -7}
+door_bang: {use: door_slam}
+door_explode: {L: [{f: debris/fs132929}, {f: ship/fs452106, ss: 2, len: 1.2, g: -3}, {syn: boom, p: {f0: 90, f1: 40}, g: -4}], g: -4}
+wood_crack: {L: [{f: fire/Bones, pk: [24, 25], len: 0.8}], g: -10}
+wood_split: {L: [{f: fire/Bones, pk: [44, 45], len: 1.0}, {f: ship/fs452106, ss: 8, len: 0.6, g: -6}], g: -9}
+splinters: {L: [{f: fire/Bones, pk: [10, 11], len: 1.0}], g: -12}
+wood_debris: {L: [{f: debris/fs132929, ss: 1.5, len: 2.0, lp: 4000}], g: -10}
+board_fall: {L: [{f: boxing/fs438306, pk: [0, 3], len: 1.0}], g: -9}
+knee_on_wood: {L: [{f: impact/fs346694, len: 0.6}], g: -13}
+glove_slap_wood: {L: [{f: impact/fs395357}, {f: body/fs798870, pk: [5, 5.4], len: 0.3, g: -6}], g: -12}
+chair_scrape: {L: [{f: rock/fs545562, pk: [33, 34], len: 0.8, rate: 1.3}], g: -15}
+drawer_open: {L: [{f: rock/fs545562, pk: [33, 34], len: 0.6, rate: 1.5, lp: 3000}, {f: metal/Rusty, pk: [12, 13], len: 0.3, g: -6}], g: -14}
+car_creak: {L: [{f: metal/Door_handle, ss: 1.6, len: 1.5, rate: 0.8}], g: -15}
+roof_crumple: {L: [{f: metal/fs669692, len: 2.0, rate: 0.8}, {f: debris/fs132929, ss: 0.5, len: 1.5, g: -6}], g: -7}
+roof_tiles_rattle: {L: [{f: glass/fs730951, pk: [17, 18], len: 1.0, rate: 0.7, lp: 3000}, {f: rock/fs144161, ss: 3, len: 1.0, g: -6}], g: -13}
+windows_opening: {L: [{f: door/fs403898, ss: 0.2, len: 1.0, rate: 1.2, rep: [3, 0.45]}], g: -15}
+fridge_hum: {L: [{f: house/fs200979}], g: -16, bed: true}
+fan_whir: {L: [{f: house/fs328725, lp: 4000}], g: -18, bed: true}
+bulb_buzz: {L: [{f: room/fs776265}, {f: electric/fs222679, g: -10}], g: -18, bed: true}
+street_lamp_buzz: {L: [{f: electric/fs677736}], g: -20, bed: true}
+room_tone: {L: [{f: room/fs637805}], g: -18, bed: true}
+room_tone_wind: {L: [{f: room/fs637805}, {f: wind/fs575243, lp: 1200, g: -4}], g: -15, bed: true}
+tv_cartoons: {L: [{syn: boing, p: {f0: 300, dur: 0.6}, rep: [3, 1.3], g: -6}, {syn: quack, at: 0.6, g: -8}, {syn: squeak, p: {f0: 1400}, at: 1.8, g: -6}, {syn: whisper, p: {dur: 4.0, voiced: 0.6, f0: 240, rate: 7}, g: -6}], g: -20, bed: true}
+tv_cartoon_muffled: {use: tv_cartoons, g: -24}
+tv_muffled: {use: tv_cartoons, g: -24}
+stall_radio_muffled: {L: [{f: gym/fs667576, ss: 5, lp: 1800, hp: 300}], g: -22, bed: true}
+locker_chatter: {L: [{f: body/fs627214, ss: 10, lp: 2200}], g: -18, bed: true}
+lockers_slamming: {L: [{f: metal/Metal_cabinet, pk: [11, 12.5], len: 1.0, rep: [3, 0.8]}], g: -12}
+
+# ---------------------------------------------------------------- water, rain
+rain: {L: [{f: rain/fs768870}], g: -9, bed: true}
+rain_heavy: {L: [{f: rain/fs768870}, {f: rain/Killiney, ss: 10, g: -4}], g: -6, bed: true}
+rain_soft: {L: [{f: rain/fs344721}], g: -14, bed: true}
+rain_outside: {L: [{f: rain/fs768870, lp: 1800}], g: -12, bed: true}
+rain_on_window: {L: [{f: rain/fs344721, lp: 3500}, {f: water/fs792924, rep: [3, 1.1], g: -14}], g: -12, bed: true}
+rain_on_roofs: {L: [{f: rain/Rain_1_}], g: -9, bed: true}
+tiles_rain: {use: rain_on_roofs}
+rain_on_metal: {L: [{f: rain/fs768870}, {f: water/fs787950, g: -3}], g: -9, bed: true}
+rain_on_leather: {L: [{f: water/fs787950, lp: 5000}], g: -11, bed: true}
+rain_on_raincoat: {use: rain_on_leather}
+rain_hiss_hot_stone: {L: [{f: rain/fs768870}, {syn: hiss, p: {dur: 5.0, lo: 2500, hi: 11000, a: 1.0, shape: flat}, g: -6}], g: -9, bed: true}
+rain_burst: {L: [{f: rain/fs592483}], g: -7, bed: true}
+rain_starting: {L: [{f: rain/fs344721, fi: 2.0}], g: -12, bed: true}
+rain_thinning: {L: [{f: rain/fs592483, ss: 12}], g: -14, bed: true}
+rain_drip: {L: [{f: water/fs792924, rep: [3, 0.9]}], g: -15}
+rain_drip_roof: {L: [{f: water/fs464251, lp: 5000}], g: -16, bed: true}
+gutter_overflow: {L: [{f: water/fs493076}], g: -14, bed: true}
+river_flow: {L: [{f: water/fs493077}, {f: water/fs735355, g: -6}], g: -12, bed: true}
+lapping_water: {L: [{f: water/fs517945, lp: 3000}], g: -14, bed: true}
+fountain_gurgle: {L: [{f: water/fs493076, hp: 300}], g: -15, bed: true}
+drip: {L: [{f: water/fs792927, rep: [2, 1.0]}], g: -15}
+water_drip: {use: drip}
+tap_drip: {L: [{f: water/fs792924}], g: -15}
+brine_drip: {L: [{f: water/fs792927, rate: 0.8, rep: [3, 0.7]}], g: -17}
+water_boil: {L: [{syn: bubble, p: {n: 20, dur: 3.0, low: 300, high: 900, thick: 0.5}}], g: -16, bed: true}
+water_flick: {L: [{f: water/fs718503, rate: 1.4, len: 0.4}, {f: water/fs792927, at: 0.15, g: -4}], g: -14}
+water_gush: {L: [{f: water/Bathtub, pk: [3, 5], len: 2.5}, {f: water/fs735355, ss: 5, len: 3.0, g: -4}], g: -9}
+water_slap: {L: [{f: water/fs718503}], g: -10}
+water_spray: {L: [{f: water/fs735355, ss: 10, len: 2.5, hp: 800}], g: -12}
+heavy_splash: {L: [{f: water/fs666549}, {f: water/Bathtub, pk: [24, 26], len: 1.5, g: -3}], g: -6}
+body_splash: {L: [{f: water/Bathtub, pk: [16, 18], len: 1.5}], g: -8}
+body_roll_wet: {L: [{f: water/Bathtub, pk: [20, 22], len: 1.2}, {f: boxing/fs438306, pk: [0, 3], len: 0.8, lp: 2500, g: -6}], g: -9}
+bubbles: {L: [{syn: bubble, p: {n: 10, dur: 1.5, low: 300, high: 900, thick: 0.4}}], g: -14}
+pipe_burst: {L: [{f: mech/fs479295, rate: 0.9}, {f: metal/fs406489, len: 0.8, g: -4}, {f: water/fs735355, ss: 2, len: 2.0, g: -6}], g: -8}
+kettle_far: {L: [{syn: kettle, p: {dur: 4.0}, lp: 2500}], g: -22, bed: true}
+kettle_heating: {L: [{syn: bubble, p: {n: 14, dur: 3.0, low: 200, high: 600, thick: 0.6}}, {syn: hiss, p: {dur: 3.0, lo: 2000, hi: 7000, a: 2.0, shape: flat}, g: -8}], g: -17, bed: true}
+kettle_whistle: {L: [{syn: kettle, p: {dur: 2.5}}], g: -15}
+
+# ---------------------------------------------------------------- outdoors, animals, wind
+birds: {L: [{f: nature/fs546794, ss: 20, hp: 1500}], g: -14, bed: true}
+birds_outside: {L: [{f: nature/fs546794, ss: 5, hp: 1500, lp: 6000}], g: -17, bed: true}
+birds_dawn: {L: [{f: nature/fs434024}, {f: nature/fs546794, ss: 40, hp: 1800, g: -6}], g: -14, bed: true}
+birdsong: {L: [{f: nature/fs434024}], g: -14, bed: true}
+cicadas: {L: [{f: outdoor/fs268962}], g: -16, bed: true}
+crows: {L: [{syn: caw, p: {n: 3, dur: 1.6}}], g: -16}
+pigeons_take_off: {L: [{syn: flutter, p: {dur: 1.4, rate: 12}}, {syn: flutter, p: {dur: 1.2, rate: 14, seed: 40}, at: 0.12, g: -3}], g: -11}
+pigeons_wings: {use: pigeons_take_off, g: -14}
+wing_flaps: {L: [{syn: flutter, p: {dur: 0.9, rate: 9, lo: 200, hi: 2500}}], g: -12}
+duck_quack: {L: [{syn: quack, p: {n: 2}}], g: -12}
+distant_dog: {L: [{syn: dog, p: {n: 2, dur: 1.0}}], g: -20}
+dog_bark_far: {use: distant_dog, g: -18}
+dog_barking: {L: [{syn: dog, p: {n: 3, dur: 1.2, far: false}}], g: -14}
+dog_barking_distant: {use: distant_dog, L: [{syn: dog, p: {n: 4, dur: 2.2}}]}
+cartoon_dog_bark: {L: [{syn: dog, p: {n: 2, dur: 0.6, pitch: 1.5, far: false}, lp: 3000}], g: -18}
+wind: {L: [{f: wind/fs518090}], g: -13, bed: true}
+wind_high: {L: [{f: wind/fs575243, hp: 600}], g: -13, bed: true}
+wind_desert: {L: [{f: wind/fs518090, lp: 1500}], g: -13, bed: true}
+wind_empty_square: {L: [{f: wind/fs575243, lp: 2500}], g: -14, bed: true}
+street_wind: {use: wind_empty_square}
+wind_broken_door: {L: [{f: wind/fs575243}, {f: wind/fs513596, ss: 5, g: -8}], g: -14, bed: true}
+wind_through_door: {use: wind_broken_door, g: -16}
+siren_loop: {L: [{syn: siren, p: {dur: 7.0}}], g: -18, bed: true}
+siren_start: {L: [{syn: siren, p: {dur: 5.0, far: false}}], g: -16}
+sirens_far: {L: [{syn: siren, p: {dur: 7.0}}, {syn: siren, p: {dur: 7.0, seed: 9}, at: 1.3, g: -4}], g: -22, bed: true}
+car_alarm_far: {L: [{f: alarm/fs584287, lp: 2000, rev: 0.4}], g: -22}
+market_murmur: {L: [{f: body/fs627214, ss: 20, lp: 2500}, {f: nature/fs546794, ss: 60, lp: 3000, g: -6}], g: -15, bed: true}
+market_crowd: {use: market_murmur, g: -13}
+market_whispers: {L: [{syn: whisper, p: {dur: 4.0, rate: 5}}, {syn: whisper, p: {dur: 4.0, rate: 6.5, seed: 50}, at: 0.7, g: -3}], g: -17, bed: true}
+market_crowd_to_whispers: {L: [{f: body/fs627214, ss: 30, len: 2.5, lp: 2500}, {syn: whisper, p: {dur: 3.0, rate: 5}, at: 1.5, g: -2}], g: -15}
+crowd_murmur: {use: market_murmur}
+murmur_crowd: {use: market_murmur}
+chatter: {L: [{f: body/fs627214, ss: 40, lp: 3000}], g: -16, bed: true}
+gossip_murmur: {L: [{syn: whisper, p: {dur: 3.0, rate: 6, voiced: 0.4}}], g: -17}
+whispers: {L: [{syn: whisper, p: {dur: 3.0, rate: 5}}], g: -18}
+murmured_prayer: {L: [{syn: whisper, p: {dur: 4.0, rate: 4, voiced: 0.5, f0: 120}}], g: -18}
+crowd_gasp: {L: [{f: arena/fs763993}], g: -10}
+crowd_panic: {L: [{f: crowd/fs480802, ss: 1}, {f: body/fs627214, ss: 50, g: -4}], g: -11, bed: true}
+kids_playing_far: {L: [{f: crowd/fs675105, lp: 2500, rev: 0.4}], g: -22, bed: true}
+kids_laughing: {L: [{f: crowd/fs675105}], g: -15}
+
+# ---------------------------------------------------------------- small foley
+page_flip: {L: [{f: house/fs272015, len: 0.4, hp: 1000}], g: -15}
+page_turn: {use: page_flip}
+paper_flip: {use: page_flip}
+paper_crumple: {L: [{f: house/fs272015}], g: -13}
+paper_bag_rustle: {L: [{f: room/fs272015, rate: 0.85}], g: -15}
+shopping_bag_rustle: {use: paper_bag_rustle}
+notebook_slap: {L: [{syn: slap, p: {low: 150, bright: 3000}}, {f: house/fs272015, len: 0.2, g: -8}], g: -11}
+pencil: {L: [{syn: scratch, p: {dur: 1.0, strokes: 4}}], g: -17}
+pencil_scratch: {L: [{syn: scratch, p: {dur: 1.4, strokes: 6}}], g: -16}
+pencil_circle: {L: [{syn: scratch, p: {dur: 0.9, strokes: 1}}], g: -16}
+crayon_scrawl: {L: [{syn: scratch, p: {dur: 1.2, strokes: 5, lo: 1200, hi: 5000}}], g: -15}
+chalk_scratch: {L: [{f: room/fs232418, ss: 0.8, len: 1.6}, {f: room/fs447925, g: -4}], g: -13}
+comb_scratch: {L: [{syn: scratch, p: {dur: 0.5, strokes: 1, lo: 3000, hi: 10000}}], g: -17}
+cutlery: {L: [{f: coin/fs425473, pk: [6, 7], len: 1.0}, {f: glass/fs730951, pk: [10, 11], len: 0.4, g: -6}], g: -16}
+spoon_clink: {L: [{f: glass/fs730951, pk: [5, 6], len: 0.6, rate: 1.2}], g: -14}
+coins_spill: {L: [{f: coin/fs235480}], g: -11}
+checker_clacks: {L: [{f: drum/fs742278, rate: 1.6, rep: [3, 0.35]}], g: -15}
+leather: {L: [{f: gym/fs734598, ss: 3, len: 1.5}], g: -15}
+leather_creak: {L: [{f: house/fs734549, pk: [13, 15], len: 1.2}], g: -15}
+leather_rip: {L: [{f: boxing/fs447378, len: 0.8}], g: -11}
+leather_slide: {L: [{f: gym/fs734598, ss: 8, len: 1.2}], g: -15}
+leather_stretch: {L: [{f: house/fs734549, pk: [24, 25], len: 1.2, rate: 0.85}], g: -14}
+cloth_sliding: {L: [{f: gym/fs241351, ss: 2, len: 1.2, lp: 5000}], g: -17}
+fabric_rustle: {L: [{f: gym/fs241351, ss: 5, len: 1.0, lp: 5000}], g: -17}
+fabric_rip: {L: [{f: boxing/fs447378, len: 1.0, rate: 0.9}], g: -11}
+coat_flap: {L: [{syn: flutter, p: {dur: 0.6, rate: 6, lo: 150, hi: 1500}}], g: -15}
+rag_wipe: {L: [{f: gym/fs241351, ss: 10, len: 1.0}], g: -16}
+skin_flow: {L: [{syn: whoosh, p: {dur: 1.0, lo: 200, hi: 1500, peak: 0.4}}, {syn: chime, p: {f0: A5, dur: 1.0, soft: 0.05}, g: -10}], g: -14}
+soft_contact: {L: [{f: gym/fs734598, ss: 1, len: 0.4}, {syn: chime, p: {f0: E5, dur: 1.2, soft: 0.01}, g: -8}], g: -16}
+tiny_squeeze: {L: [{syn: squeak, p: {f0: 900, dur: 0.2}}], g: -17}
+glove_snatch: {L: [{f: boxing/fs447378, len: 0.3}, {f: whoosh/fs394181, g: -6}], g: -13}
+footsteps_cobble: {L: [{f: impact/fs435837, ss: 10.2, len: 4.0}], g: -14}
+footsteps_wet: {L: [{f: house/fs696595, ss: 1.0, len: 6.0, lp: 4000}, {f: water/Bathtub, pk: [7, 8], len: 0.3, rep: [3, 0.6], g: -12}], g: -15}
+footsteps_wet_far: {use: footsteps_wet, g: -21}
+footsteps_running_wet: {L: [{f: house/fs696595, ss: 1.0, len: 4.0, rate: 1.4, lp: 4000}, {f: water/Bathtub, pk: [7, 8], len: 0.25, rep: [5, 0.3], g: -10}], g: -13}
+footsteps_wood: {L: [{f: body/fs565716, ss: 2}], g: -15}
+footsteps_small: {L: [{f: body/fs565716, ss: 5, rate: 1.3, lp: 5000}], g: -17}
+tiny_footsteps: {use: footsteps_small, g: -19}
+sneakers_run: {L: [{f: gym/fs235713, ss: 5, rate: 1.3}], g: -14}
+sneakers_squeak: {L: [{f: gym/fs68247, pk: [0, 10], len: 0.6}], g: -14}
+balloon_squeak: {L: [{syn: squeak, p: {f0: 700, dur: 0.5, glide: 0.8, rough: 0.6}}], g: -14}
+rubber_squeak: {L: [{syn: squeak, p: {f0: 1200, dur: 0.3}}], g: -14}
+rubber_stretch: {L: [{syn: stretch, p: {dur: 0.8}}], g: -14}
+rubber_stretch_long: {L: [{syn: stretch, p: {dur: 1.8, f0: 120, f1: 500}}], g: -14}
+boing: {L: [{syn: boing}], g: -11}
+thumb_suck: {L: [{f: body/fs370869, len: 0.5}], g: -17}
+
+# ---------------------------------------------------------------- bodies and voices (non-speech)
+breath: {L: [{f: body/fs542078, pk: [7, 8], len: 1.2, lp: 6000}], g: -17}
+deep_breath: {L: [{f: body/fs542078, pk: [19, 20.5], len: 1.8, lp: 6000}], g: -16}
+long_sigh: {L: [{f: body/fs542078, pk: [21, 22.5], len: 2.0, rate: 0.9, lp: 5000}], g: -16}
+nervous_breath: {L: [{f: crowd/fs844843, ss: 2, len: 2.0, lp: 5000}], g: -18}
+breath_shaky: {use: nervous_breath}
+gasp_sharp: {L: [{f: arena/fs764102, pk: [0, 2], len: 0.8}], g: -14}
+heartbeat: {L: [{f: heartbeat/fs232481}], g: -9}
+heartbeat_soft: {use: heartbeat, g: -15}
+low_heartbeat: {L: [{f: heartbeat/fs232481, lp: 300}], g: -10}
+giggle: {L: [{f: crowd/fs660407, pk: [4, 5], len: 1.4}], g: -16}
+toddler_laugh: {L: [{f: crowd/fs660407, pk: [17, 18.5], len: 2.0}], g: -14}
+child_laugh: {L: [{f: crowd/fs675105, pk: [6, 7.5], len: 1.6}], g: -15}
+laugh: {L: [{f: crowd/fs675105, pk: [9.5, 10.5], len: 1.5}], g: -17}
+scream: {L: [{f: crowd/fs826716, pk: [0, 4], len: 1.2, lp: 4000}], g: -14}
+yelp: {L: [{f: boxing/fs555457, pk: [0, 3], len: 0.6}], g: -14}
+father_grunt: {L: [{f: creature/fs500555, pk: [2, 3.5], len: 0.8, lp: 4000}], g: -14}
+mother_calling: {L: [{syn: hum_voice, p: {dur: 1.4, notes: [A4, E4]}, lp: 1500, rev: 0.3}], g: -20}
+mother_humming: {L: [{syn: hum_voice, p: {dur: 6.0}}], g: -21, bed: true}
+sneeze: {L: [{syn: sneeze}], g: -13}
+low_choir_hum: {L: [{syn: hum_voice, p: {dur: 4.0, notes: [D3, D3, F3, E3]}, rev: 0.5}, {syn: hum_voice, p: {dur: 4.0, notes: [A3, A3, A3, A3]}, g: -3}], g: -16}
+lilia_counting_whisper: {L: [{f: film/absorb_touch/sound/voc/lilia_counting_whisper.mp3}], g: -15, fallback: {L: [{syn: whisper, p: {dur: 1.2, rate: 3}}], g: -16}}
+lilia_shout: {L: [{f: film/absorb_touch/sound/voc/lilia_shout.mp3}], g: -9, fallback: {L: [{f: crowd/fs613579, pk: [4, 5], len: 0.8}], g: -14}}
