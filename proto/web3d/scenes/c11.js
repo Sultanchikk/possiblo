@@ -338,7 +338,7 @@ SHOT.s024 = (t, tl) => { kUse('s024'); useGiant('river'); const hd = gHead(t), f
   const u = EASE.io(tl / 2.63); return { k: false, cam: [V3(-6.5, -20 + 3 * u, 3.5), hd.clone().lerp(flank, 0.5), 26 + 8 * u], giantXF: giantLie }; };
 STICKERS = [{ t0: 51.55, t1: 53.4, big: 'GLASS SKIN', cap: 'lava + cold water', src: 'USGS Volcano Hazards Program', w: 820 }];
 SHOT.s025 = (t, tl) => { kUse('s025'); useGiant('river'); GIANT.face = [[[0, 'normal, sad, dash']], [54.2, 54.9], [[53.7, 0.2, 0.5]]]; const hd = gHead(t);
-  const fw = gFwd(t); return { k: false, cam: [hd.clone().addScaledVector(fw, 7.5).add(V3(0, 0, 0.3 - 0.3 * tl)), hd.clone(), 30], giantXF: giantLie }; };
+  const fw = gFwd(t); return { k: false, cam: [hd.clone().addScaledVector(fw, 12.5).add(V3(0, 0, 0.6 - 0.4 * tl)), hd.clone(), 30], giantXF: giantLie }; };
 SHOT.s026 = (t, tl) => { kUse('s026'); const J = kJ(t), w = J.wrR.clone().lerp(J.elR, 0.5); HEATUR.uO.value.copy(J.shR); HEATUR.uR.value = 1; HEATUR.uK.value = 0.75;
   steamUp(() => w.clone(), 55, 56.28, { n: 12, size: 0.06, spread: 0.06, rise: 0.4, op: 0.5 });
   const f = facing(J), rt = V3(f.y, -f.x, 0); return { cam: [w.clone().addScaledVector(rt, 0.35).addScaledVector(f, -0.55).add(V3(0, 0, 0.4)), w, 30], heatR: 1, over: [t2 => FX.odometer(t2, { t0: 55.25, dur: 0.7, value: 1100, suffix: '°C', sep: ',', at: [W - 560, 180], size: 84, hold: 0.4 })] }; };
@@ -375,7 +375,7 @@ SHOT.s033 = (t, tl) => { kUse('s033'); useGiant('river'); GIANT.face = [[[0, 'no
 SHOT.s034a = (t, tl) => { kUse('s034a'); useGiant('river'); LIL_ON = true; LIL.home = [LILB, Math.PI]; LIL.keys = [[0, LILPOSE2]]; LIL.face = [[[0, 'normal, sad, dash']], [], []]; BCROWD_ON = true;
   const J = kJ(t), c = J.hip.clone().lerp(gHead(t), 0.5), u = EASE.io(tl / 1.7); return { cam: [c.clone().add(V3(4, -16 - 3 * u, 30 + 6 * u)), c.clone().add(V3(4, 14, 0)), 30], crackR: 1, giantXF: giantLie }; };
 SHOT.s034b = (t, tl) => { kUse('s034b'); useGiant('river'); GIANT.face = [[[0, 'normal, sad, dash']], [71.0], [[70.4, 0.0, 0.7]]]; const hd = gHead(t), J = kJ(t), d = J.hc.clone().sub(hd).normalize();
-  const fw = gFwd(t); return { k: false, cam: [hd.clone().addScaledVector(fw, 9.0).add(V3(0, 0, 0.3)), hd.clone().add(V3(0, 0, 0.2)), 30], giantXF: giantLie }; };
+  const fw = gFwd(t); return { k: false, cam: [hd.clone().addScaledVector(fw, 14).add(V3(0, 0, 0.5)), hd.clone().add(V3(0, 0, 0.3)), 30], giantXF: giantLie }; };
 SHOT.s034c = (t, tl) => { kUse('s034c'); useGiant('river'); const J = kJ(t), f = facing(J), right = V3(f.y, -f.x, 0), fist = KC.o.glR.position.clone(); HEATUR.uO.value.copy(J.shR); HEATUR.uR.value = 1; HEATUR.uK.value = 0.25;
   steamUp(() => KC.o.glR.position.clone().lerp(rig('K', t).elR, 0.5), 71.8, 73.42, { n: 10, size: 0.07, spread: 0.05, rise: 0.4, op: 0.4 });
   return { cam: [fist.clone().addScaledVector(f, 0.95).addScaledVector(right, -0.3).add(V3(0, 0, -0.1)), J.hc.clone().lerp(fist, 0.4), 32], heatR: 1, crackR: 1, giantXF: giantLie }; };
