@@ -1,7 +1,8 @@
 // web3d core: renderer, cel materials, ink outlines, geometry, characters (makeChar), IK, rig, faces, posing, camera, post canvases.
 // Built into every scene page by render3d.mjs (core + scenes/<name>.js). Scenes ASSIGN the defaults below, they never redeclare them.
 
-const W = 1920, H = 1080, FPS = 30, DUR = 10.0;
+const W = 1920, H = 1080, FPS = 30;
+let DUR = 10.0;   // a scene sets its own length: DUR = 42.5;
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const clamp = (x, a, b) => x < a ? a : x > b ? b : x, lerp = (a, b, u) => a + (b - a) * u;
 const ss = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
