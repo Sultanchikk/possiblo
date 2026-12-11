@@ -110,7 +110,7 @@ let RAM = { contact: V3(), home: V3(), x: 0 };
 function ramPose(tl) { // tl = chunk time
   const run = kRun(tl - RUN_T0, RUNO);
   const pre = add(run, { twist: run.twist * 0.5 - 0.25, lean: 0.42 });
-  const hitP = KA({ hx: RAM.x, hz: 0.7, lean: 0.55, twist: -0.95, roll: 0.35, hp: -0.2, hyw: 0.6, LF: [RAM.x + 0.25, 0.16], RF: [RAM.x - 0.75, -0.12], cL: 1, cR: 1, LH: [RAM.x - 0.05, 0.3, 0.95], RH: [RAM.x + 0.1, -0.1, 1.15], poleL: [-0.6, 1, -0.2], poleR: [-0.6, -0.4, -0.4], idle: 0 });
+  const hitP = KA({ hx: RAM.x, hz: 0.7, lean: 0.55, twist: -0.95, roll: 0.35, hp: -0.2, hyw: 0.6, LF: [RAM.x + 0.25, 0.16], RF: [RAM.x - 0.75, -0.12], cL: 1, cR: 1, LH: [-0.28, 0.32, 0.72], RH: [-0.45, -0.28, 0.82], poleL: [-0.6, 1, -0.2], poleR: [-0.6, -0.4, -0.4], idle: 0 });   // arms swept back: the left shoulder leads
   if (tl < T_RAM - 0.12) return run;
   if (tl < T_RAM - 0.066) return pre;
   if (tl < T_RAM) return keyed0([[T_RAM - 0.066, pre], [T_RAM, hitP, 'snap']], tl);
@@ -197,8 +197,8 @@ function runFx(t, a, b) { // sparks + splashes at Kirito's touchdowns
   return t2 => footStrikes(t2, a, b, (td, s) => { const J = rig('K', story(td + 0.01)), p = J['an' + s], [x, y, z] = prj(p); if (z < 1) sparks2d(x, y + 8, t2 - td, Math.floor(td * 100), 16); }); }
 function runEmit(a, b) { footStrikes(b, a, b, (td, s) => { const J = rig('K', story(td + 0.01)), p = J['an' + s].clone(); EMIT.push({ at: () => p, t0: td, t1: td + 0.05, n: 4, life: 0.5, rise: 0.3, spread: 0.25, size: 0.35, grow: 1.5, op: 0.35, col: '#e0d0d0', seed: Math.floor(td * 77) }); }); }
 SHOT.s005 = (t, tl) => { kUse('s005'); GIANT_ON = true; GIANT.home = [GH0, -Math.PI / 2]; GIANT.keys = gKeysRam; runEmit(8.6, t);
-  const J = kJ(t), y = J.hip.y; const cy = y - 1.9 + 0.2 * tl;
-  return { cam: [V3(-3.3, cy, townZ(cy) + 0.45), V3(-0.8, y + 9, townZ(y + 9) + 7.5), 17], post: [runFx(t, 8.6, 10.3)] }; };
+  const J = kJ(t), y = J.hip.y, cy = y + 0.4;
+  return { cam: [V3(J.hip.x + 3.4, cy, townZ(cy) + 0.55), V3(J.hip.x, y + 2.2, townZ(y + 2.2) + 1.6), 20], post: [runFx(t, 8.6, 10.3)] }; };
 SHOT.s006 = (t, tl) => { kUse('s006'); GIANT_ON = true; GIANT.home = [GH0, -Math.PI / 2]; GIANT.keys = gKeysRam;
   const J = kJ(t), f = facing(J), left = V3(-f.y, f.x, 0); const tgt = J.hc.clone().add(V3(0, 0, -0.18)).addScaledVector(left, 0.05);
   return { cam: [tgt.clone().addScaledVector(left, 0.78).addScaledVector(f, 0.62).add(V3(0, 0, 0.05)), tgt, 34],
