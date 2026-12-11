@@ -44,6 +44,9 @@ const zr = TOWN.zr;
 // ================================================================ characters
 const KC = makeChar('K'); kmatChar(KC);
 kmarks(KC, CK, { freckle: true, rubber: true, bark: true, tungsten: true, steelShoulder: true, glassFingers: true, wornGlove: true });
+// critic: a whole steel upper arm read as a plank he carries; keep the steel to the deltoid cap (the patch + ragged rip), the sleeve stays on the arm
+KC.o.uaL.material = KC.o.uaR.material; if (KC.marks.partMats) KC.marks.partMats = KC.marks.partMats.filter(([o]) => o !== KC.o.uaL);
+const noElbowFray = () => { if (KC.marks.parts.elbowFray) KC.marks.parts.elbowFray.visible = false; };
 setBare(KC, 'L', true);
 GRP.K = Object.values(KC.o).filter(m => m && m.isObject3D);
 EMO.grim = { lid: 0.3, tilt: 0.32, lidB: 0.1, open: 1, pup: 0.85, lx: 0, ly: 0, by: 0.095, bin: -0.022, bout: 0.008, arch: 0, mouth: 'line' };
@@ -143,7 +146,7 @@ for (const k of ['bed', 'cat', 'fx3d']) for (const o of GRP[k]) o.visible = fals
 // ================================================================ helpers
 const ALL = () => Object.keys(GRP);
 for (const n in GRP) GRP[n] = GRP[n].filter(Boolean);
-function show(...names) { const on = new Set(names); for (const n of ALL()) for (const o of GRP[n]) o.visible = on.has(n); showMarks(KC, on.has('K')); if (!on.has('fx3d')) for (const o of GRP.fx3d) o.visible = false; }
+function show(...names) { const on = new Set(names); for (const n of ALL()) for (const o of GRP[n]) o.visible = on.has(n); showMarks(KC, on.has('K')); noElbowFray(); if (!on.has('fx3d')) for (const o of GRP.fx3d) o.visible = false; }
 function setLook(name, fogMul = 1) { const L = LOOKS[name]; scene.background = L.bg; scene.fog = L.fog ? L.fog.clone() : null; if (scene.fog && scene.fog.density) scene.fog.density *= fogMul; }
 const out3d = () => { gl.render(scene, cam); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.filter = 'none'; g.drawImage(gl.domElement, 0, 0); };
 const tipR = () => { const f = KC.o.f0bR, d = V3(0, 0, 1).applyQuaternion(f.quaternion); return f.position.clone().addScaledVector(d, 0.04); };
@@ -336,7 +339,7 @@ shot(29.3, 30.8, 's014', (k, t) => {
   setLook('garage'); show('garage', 'K', 'lim');
   setBare(KC, 'R', true);
   const kp = [V3(-0.15, 2.7, 0), 0.25], kk = PK(KS, { RH: [0.4, -0.02, 0.92], cR: 0.55, prR: 0.3, poleR: [-0.3, -0.8, -0.6], hp: -0.3, hyw: -0.2 });   // same hold as the c02 s031 match cut
-  poseK(t, kp, [[0, kk]]); showMarks(KC, true); setBare(KC, 'R', true);
+  poseK(t, kp, [[0, kk]]); showMarks(KC, true); noElbowFray(); setBare(KC, 'R', true);
   const palm = KC.o.glR.position.clone();
   LIM.home = [V3(0.62, 2.96, 0), Math.PI + 0.25]; LIM.keys = [[0, P0({ LH: [0.3, 0.05, 0.92], LHc: CURL.grip, hp: -0.3, hyw: 0.2 })]];
   CK.hold(LIM, 'L', () => [palm.clone().add(V3(0.035, 0.0, -0.01)), 1]); LIM._c.clear(); CK.pose(LIM, t);
