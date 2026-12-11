@@ -8,6 +8,7 @@
   - Every line is levelled to the same speech RMS, with a high-pass at 85 Hz, a +3 dB bump at 3.2 kHz and −2 dB at 250 Hz.
   - The user complained that the narrator was buried and sounded "lowered". The cause was effects masking him and saturation on the master. Never saturate the master: use a peak limiter, then `loudnorm I=-16 TP=-1.5`.
 - **Ducking:** the SFX bus goes down 14 dB while anyone speaks (30 ms attack, 350 ms release). Check with `tools/voicecheck.py` that every line is at least 12 dB above the background.
+  - `voicecheck.py` measures only where the voice sounds (lead, 2026-12-11): a hit in a short pause between words or lines is an editing device, not masking.
 - **Hand-pick every cue.** Never pick a sample by folder automatically: folders contain wrong things, for example cymbals in `metal/`. Use `S(file, t, gain, peak=(lo, hi))`, which starts the sample at its loudest point inside that window of the file, so the hit lands on the frame.
 - **Underwater:** low-pass the dry sound at about 700 Hz, plus `water/` bubbles and a deep rumble bed.
 - **Three beats:** before a big hit the sound drops to a single heartbeat (`heartbeat/fs232481_RWHeart`), then the hit (an explosion or impact layered with a 35–42 Hz sine thump), then the bed returns.
