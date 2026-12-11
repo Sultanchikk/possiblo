@@ -656,8 +656,11 @@ function render3(fg, px) {
   const sc = satC.getContext('2d'); sc.clearRect(0, 0, W, H); sc.drawImage(gl.domElement, 0, 0);
   g.drawImage(satC, 0, 0); g.filter = `blur(${px}px)`; g.drawImage(satC, 0, 0); g.filter = 'none';
   if (!GL2) { GL2 = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); GL2.setSize(W, H, false); GL2.setPixelRatio(1); GL2.outputColorSpace = gl.outputColorSpace; GL2.shadowMap.enabled = true; GL2.shadowMap.type = gl.shadowMap.type; }
-  for (const [m] of all) if (!fgSet.has(m)) m.visible = false;
+  // pass 2: the foreground in colour; everything else only fills the depth buffer, so walls in front still hide it
+  const bgOnly = [...bgMats].filter(x => x && !fgMats.has(x)); for (const x of bgOnly) { x.userData._cw2 = x.colorWrite; x.colorWrite = false; }
+  for (const [m] of all) if (!fgSet.has(m) && (m.isPoints || m.isSprite || m.isLine || (m.material && m.material.transparent) || [].concat(m.material).some(x => fgMats.has(x)))) m.visible = false;
   const bg = scene.background; scene.background = null; GL2.setClearColor(0x000000, 0); GL2.render(scene, cam); scene.background = bg;
+  for (const x of bgOnly) x.colorWrite = x.userData._cw2;
   for (const [m, v] of all) m.visible = v;
   g.drawImage(GL2.domElement, 0, 0);
 }

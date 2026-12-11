@@ -47,7 +47,7 @@ const VL = VS.distanceTo(VE);
 const V_ARRIVE = 10.6;                    // he reaches the fountain side
 const TAKE0 = 27.62, TAKE1 = 37.0;        // palm on the rim .. he lets go (3 m tall)
 const RIM = V3(-2.4, -0.76, 0.7);         // the rim point under his palm
-const vScale = t => t < TAKE0 + 0.5 ? 1.08 : 1.08 + 0.6 * EASE.io(clamp((t - TAKE0 - 0.5) / (TAKE1 - TAKE0 - 0.8), 0, 1));
+const vScale = t => t < TAKE0 + 0.5 ? 1.08 : 1.08 + 0.85 * EASE.io(clamp((t - TAKE0 - 0.5) / (TAKE1 - TAKE0 - 0.8), 0, 1));
 const KX0 = V3(-9.5, -7.4, 0), KSTOP = V3(-4.75, -2.6, 0);   // Kirito walks in (s017) and stops ~2 m in front of Vey
 const KSTALL = V3(-5.15, -4.3, 0), LSTALL = V3(-5.7, -4.55, 0), HSTALL = V3(-4.37, -5.72, 0);   // the hardware stall (pans and keys) and the siblings beside it
 
@@ -110,7 +110,7 @@ vey.keys = vWalk.concat([
   [54.05, P0({ lean: 0.08 })]]);
 // the walk up the road (s026) is its own short walk
 { const wk = CK.walkKeys(54.05, 0, 4, { L: 0.8, T: 0.42, base: P0({ lean: 0.08 }), arm: 0.5 }); vey.keys = vey.keys.concat(wk.slice(1)); }
-vey.home = t => t < 10.95 ? [VS.clone(), VYAW] : t < 49.43 ? [VE.clone(), VYAW] : t < 54.04 ? [V3(5.95, 1.85, 0), Math.PI] : [V3(0.4, 21.5, townZ(21.5)), Math.PI / 2];
+vey.home = t => t < 10.95 ? [VS.clone(), VYAW] : t < 49.43 ? [VE.clone(), VYAW] : t < 54.04 ? [V3(5.5, 0.35, 0), 2.37] : [V3(0.4, 21.5, townZ(21.5)), Math.PI / 2];
 vey.face = [[[0, 'normal, level, dash'], [4.0, 'normal, level, dash'], [10.7, 'normal, sad, dash'], [19.5, 'normal, raised, dash'], [20.2, 'normal, sad, dash'], [22.6, 'rage, frown, zigzag'],
   [27.3, 'rage, frown, zigzag'], [TAKE1, 'rage, frown, dash'], [38.9, 'normal, raised, dash'], [41.0, 'normal, level, dash'], [48.55, 'normal, sad, dash'], [49.45, 'normal, level, dash'], [53.2, 'normal, frown, dash'], [54.04, 'normal, level, dash']],
   [2.0, 5.1, 8.5, 12.0, 17.5, 21.9, 25.9, 30.4, 39.6, 44.0, 48.8, 51.1, 53.6], [[3.9, 0.5, 0.1], [4.6, 0.0, 0.0], [19.5, 0.3, -0.6], [22.6, 0.0, 0.0], [38.9, 0.0, -0.6], [48.6, 0.6, -0.4], [48.95, 0.0, -0.1], [49.6, 0.4, 0.2]]];
@@ -268,7 +268,7 @@ S(41.8, 43.3, 'c06_s020', 'square', { cam: (t, u) => { const KJ = rig('K', t), J
 // s021 profile two-shot at ground level, the puddle reflecting both; the scale gap reads at once
 S(43.3, 46.4, 'c06_s021', 'square', { cam: (t, u) => { const m = VE.clone().lerp(KSTOP, 0.5), d = VE.clone().sub(KSTOP).normalize(), pr = V3(-d.y, d.x, 0); look(m.clone().addScaledVector(pr, -6.2).add(V3(0, 0, 0.3)), m.clone().add(V3(0, 0, 1.25)), 22); } });
 // s022 the two hands in one frame: Kirito's gloved right hand foreground left, Vey's stone hand behind right; a warm ghost of Lilia's small hand fades onto Kirito's
-S(46.4, 48.53, 'c06_s022', 'square', { cam: (t, u) => { const kh = KC.o.glR.position, vh = vey.hands.R.frame.Wr, e = EASE.io(u), d = vh.clone().sub(kh).normalize(), pr = V3(-d.y, d.x, 0); look(kh.clone().lerp(vh, 0.5).addScaledVector(pr, -1.4 + 0.3 * e).add(V3(0, 0, -0.05)), kh.clone().lerp(vh, 0.5), 30 + 4 * e); }, dof: 3, fg: () => K_ALL().concat(C_ALL(vey)),
+S(46.4, 48.53, 'c06_s022', 'square', { cam: (t, u) => { const KJ = rig('K', t), kh = KC.o.glR.position, vh = vey.hands.L.frame.Wr, e = EASE.io(u); look(KJ.hip.clone().add(ap(KJ.Y, -0.55 + 0.2 * e, -0.55, 0.05)), kh.clone().lerp(vh, 0.55), 28 + 4 * e); }, dof: 3, fg: () => K_ALL().concat(C_ALL(vey)),
   ov: (t) => lilGhostRing(t) });
 // s023 the eye strip and the cracked brow: one blink; a dart to Kirito's right hand (hungry), then soft (sad)
 S(48.53, 49.43, 'c06_s023', 'square', { cam: (t, u) => { const J = vAt(storyT(t)), f = ap(J.Mh, 1, 0, 0); look(J.hc.clone().addScaledVector(f, 0.75).add(ap(J.Mh, 0, 0, 0.03)), J.hc.clone().add(ap(J.Mh, 0, 0, 0.03)), 52); }, dof: 3, fg: () => C_ALL(vey).concat([PARTS.crack]) });
@@ -277,7 +277,7 @@ S(49.43, 52.5, 'c06_s024', 'forge', { cam: (t, u) => look(V3(0.05, 5.65, 1.95), 
 // s025 level close on Bram, unimpressed: one word; he shuts the orange door in the giant's face
 S(52.5, 53.3, 'c06_s025', 'forge', { hide: ['vey'], cam: (t, u) => look(V3(4.75, 1.72, 1.32), V3(3.75, 1.82, 1.3), 30), dof: 3, fg: () => C_ALL(bram) });
 // s025b outside: the slam knocks a puff of soot off the sign BRAM. IRON. onto Vey's nose
-S(53.3, 54.04, 'c06_s025b', 'forge', { cam: (t, u) => { const J = vAt(t); look(V3(4.85, 0.35, 2.3), J.hc.clone().add(V3(-0.2, 0, 0.0)), 30); }, dof: 1 });
+S(53.3, 54.04, 'c06_s025b', 'forge', { cam: (t, u) => { const J = vAt(t); const fw = ap(J.Y, 1, 0, 0), sd = ap(J.Y, 0, 1, 0); look(J.hc.clone().addScaledVector(fw, 0.95).addScaledVector(sd, -0.55).add(V3(0, 0, 0.1)), J.hc.clone().addScaledVector(fw, 0.15), 30); }, dof: 1 });
 // s026 dusk, from the end of the main road behind him: 3 m tall, he walks up the road away from us; roofs; the volcano fills the top of the frame
 S(54.04, 55.44, 'c06_s026', 'town', { cam: (t, u) => look(V3(0.9, 11.0, townZ(11) + 1.3), V3(0.3, 60, townZ(60) + 9), 22) });
 // s027 tilt up the slope to the rim: thin smoke, stones clattering down; for one frame the smoke glows orange from below
@@ -313,8 +313,11 @@ function render3(fg, px) {
   const sc = satC.getContext('2d'); sc.clearRect(0, 0, W, H); sc.drawImage(gl.domElement, 0, 0);
   g.drawImage(satC, 0, 0); g.filter = `blur(${px}px)`; g.drawImage(satC, 0, 0); g.filter = 'none';
   if (!GL2) { GL2 = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); GL2.setSize(W, H, false); GL2.setPixelRatio(1); GL2.outputColorSpace = gl.outputColorSpace; GL2.shadowMap.enabled = true; GL2.shadowMap.type = gl.shadowMap.type; }
-  for (const [m] of all) if (!fgSet.has(m)) m.visible = false;
+  // pass 2: the foreground in colour; everything else only fills the depth buffer, so walls in front still hide it
+  const bgOnly = [...bgMats].filter(x => x && !fgMats.has(x)); for (const x of bgOnly) { x.userData._cw2 = x.colorWrite; x.colorWrite = false; }
+  for (const [m] of all) if (!fgSet.has(m) && (m.isPoints || m.isSprite || m.isLine || (m.material && m.material.transparent) || [].concat(m.material).some(x => fgMats.has(x)))) m.visible = false;
   const bg = scene.background; scene.background = null; GL2.setClearColor(0x000000, 0); GL2.render(scene, cam); scene.background = bg;
+  for (const x of bgOnly) x.colorWrite = x.userData._cw2;
   for (const [m, v] of all) m.visible = v;
   g.drawImage(GL2.domElement, 0, 0);
 }
