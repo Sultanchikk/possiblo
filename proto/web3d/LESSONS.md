@@ -212,3 +212,8 @@ Every session adds what it learned here, so the next session starts smarter. New
 - mix_chunk.py in a fresh cloud box needs `pip install pyloudnorm soundfile`.
 - ch-e: drive count ticks from the spoken words (timing.json) and frame the ring's anchor in the shot where the word falls; moving a tick to dodge a cut desyncs it from the voice.
 - ch-e: segPlace sets position/rotation only; scaling a limb after the pose multiplies every frame → keep the base scale in userData and re-apply from it.
+- Two bodies in a punch, camera "side-on to the forearm" still put one body in front of the contact (c08 s002d, three rounds) → for any contact between two characters, frame the true profile: camera perpendicular to the line hip A → hip B, at the contact height.
+- A spotlight target moved but the lit patch stayed put (c09 s004): the patch was the door opening's shadow, not the cone → when a moon/door beam must land on a word, add a small dedicated spot for it (CHALKSPOT) instead of steering the occluded key.
+- A "memory" beat staged in one fixed camera lost both halves (exit and stroke off-screen) → split it: a wide cut for the exit, a cut-in on the hand at the contact; IK the hand (CK.fit) to the exact texel of the new mark.
+- Same-colour props on the same-colour anvil vanish (c09 bars) → props that carry the story get a value/temperature that contrasts with what they lie on (hot glow vs cold dark), and nothing that matters leaves frame before the cut.
+- A line names a place ("one bridge") that the set does not have → build the cheapest real object (river ribbon + deck box) in the scene file and frame it in the bottom third under the chalk circle.
