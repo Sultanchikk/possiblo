@@ -21,7 +21,7 @@ const GARAGE = Object.assign({ build: GARAGE_SET.build, lighting: GARAGE_SET.lig
 const SCHOOL = Object.assign({ build: SCHOOL_SET.build, lighting: SCHOOL_SET.lighting, live: schoolLive, grade: schoolGrade }, envOf(SCHOOL_SET));
 const LAKE = Object.assign({ build: LAKE_SET.build, lighting: LAKE_SET.lighting, live: lakeLive, glitter: () => {}, dragonflies: t => lakeOverlay(t, { dragonflies: true }), grade: lakeGrade }, envOf(LAKE_SET));
 //#include lib/kmat.js
-KMAT.iron = { b: '#a29ea8', m: '#76727c', s: '#46424c', sp: '#dff0ff', k: 0.05, pat: 10, e: 0.08 };   // cast iron: mid-grey, ribbed (pattern 8 = rings), cool sheen; always lighter than his skin   // cast iron (the radiator Friday)
+KMAT.iron = { b: '#8e8a94', m: '#625e68', s: '#3a363e', sp: '#c8d0dc', k: 0.02, pat: 4, e: 0.0 };   // matte dark-grey cast iron (still lighter than black skin)   // cast iron: mid-grey, ribbed (pattern 8 = rings), cool sheen; always lighter than his skin   // cast iron (the radiator Friday)
 
 // ---------------------------------------------------------------- small helpers
 const R = rng(303);
@@ -164,13 +164,11 @@ function buildProps() {
   PROP.pullK = M(geo(...ellipGeo(0.016, 0.016, 0.022)), mat('#d8c098', '#7a6440'), 0.002); G0.add(PROP.pullK);
   // the radiator Friday: socks, a mug
   PROP.socks = new THREE.Group(); scene.add(PROP.socks);
-  { const WH = mat('#f4f0f6', '#a09ab0', { rim: '#ffffff' });   /* a pair of striped socks folded over his shoulder: one hangs in front, one behind */
-    const cap = (r, l, m, p, rx, ry) => { const c = M(new THREE.CapsuleGeometry(r, l, 4, 10), m, 0.003); c.position.copy(p); c.rotation.set(rx, ry, 0); PROP.socks.add(c); return c; };
-    for (const [sx, col, sh] of [[0.055, '#e85a8a', '#9a3a5c'], [-0.055, '#5ab8e8', '#3a7aa0']]) { const m = mat(col, sh, { rim: '#ffffff' });
-      cap(0.024, 0.1, m, V3(sx, 0, -0.07), Math.PI / 2, 0);                         // leg, hanging
-      cap(0.025, 0.04, m, V3(sx + Math.sign(sx) * 0.03, 0, -0.14), 0, Math.PI / 2);  // foot, turned out
-      for (const zz of [-0.03, -0.07]) { const b = M(new THREE.CylinderGeometry(0.0265, 0.0265, 0.012, 12), WH, 0.002); b.rotation.x = Math.PI / 2; b.position.set(sx, 0, zz); PROP.socks.add(b); } }
-    cap(0.024, 0.08, mat('#c86a9a', '#6a3a5a', { rim: '#ffffff' }), V3(0, 0, 0.005), 0, Math.PI / 2); }   // the fold over the shoulder top
+  { const WH = mat('#f4f0f6', '#a09ab0', { rim: '#ffffff' });   /* a pair of striped socks laid FLAT over his shoulder like a towel: flat strips, front-to-back, toes hanging down his back */
+    for (const [sy, col, sh] of [[0.035, '#e85a8a', '#9a3a5c'], [-0.035, '#5ab8e8', '#3a7aa0']]) { const m = mat(col, sh, { rim: '#ffffff' }), G = new THREE.Group(); G.position.set(0, sy, 0); PROP.socks.add(G);
+      const top = M(new RoundedBoxGeometry(0.16, 0.055, 0.012, 2, 0.005), m, 0.003); top.position.set(0.0, 0, 0.0); top.rotation.y = 0.12; G.add(top);
+      const toe = M(new RoundedBoxGeometry(0.012, 0.055, 0.09, 2, 0.005), m, 0.003); toe.position.set(-0.085, 0, -0.045); G.add(toe);   // flat toe end hanging down the back
+      for (const xx of [0.035, -0.02]) { const b = M(new RoundedBoxGeometry(0.014, 0.057, 0.014, 1, 0.003), WH, 0.002); b.position.set(xx, 0, 0.0 + xx * -0.12); G.add(b); } } }
   // the dog (driveway): simple cartoon mutt
   PROP.dog = new THREE.Group(); scene.add(PROP.dog);
   { const fur = mat('#c8945a', '#5a3418', { mid: '#a0703e', rim: '#fff0d0' }), dk = mat('#3a2414', '#140804');
@@ -317,7 +315,7 @@ const LOCK = new THREE.Group(); SETG.school.add(LOCK); LOCK.position.set(-1.4, 6
 { const ld = box(0.03, 0.4, 1.78, toon('#4a7ab0', '#1e3a5a', { rim: '#ffffff', rimAmt: 0.4, mid: '#3a6a9a' }), [0.02, 0.2, 0.9], 0.003); LOCK.add(ld);
   for (let i = 0; i < 5; i++) LOCK.add(box(0.01, 0.26, 0.02, flatM('#244a76'), [0.04, 0.2, 1.55 - i * 0.06], 0)); }
 const STU = [   // [kid, home x, y, yaw, walk speed (m/s, along +y), phase]
-  [0, -0.95, 7.3, -Math.PI / 2, -1.0], [1, 1.0, 8.6, -Math.PI / 2, -1.1], [2, 1.2, 5.2, 0, 0], [3, -0.82, 6.35, Math.PI, 0], [4, 0.55, 12.5, -Math.PI / 2, -0.9], [5, -0.35, 14.0, Math.PI / 2, 0.8], [6, 1.0, 16.0, Math.PI, 0], [7, -0.9, 18, 0, 0]];
+  [0, -0.95, 7.3, -Math.PI / 2, -1.0], [1, 1.0, 8.6, -Math.PI / 2, -1.1], [2, 1.15, 5.2, Math.PI / 2 + 0.5, 0], [3, -0.62, 6.35, Math.PI / 2 - 0.6, 0], [4, 0.55, 12.5, -Math.PI / 2, -0.9], [5, -0.35, 14.0, Math.PI / 2, 0.8], [6, 1.0, 16.0, Math.PI, 0], [7, -0.9, 18, 0, 0]];
 function students(k, which, o = {}) {
   for (const [i, x, y, yaw, v] of STU) { if (which && !which.includes(i)) continue; const ch = PROP.kids[i];
     ch.home = [V3(x, y, 0), yaw]; ch._c.clear();
@@ -533,6 +531,7 @@ shot(16.5, 19.37, 'garage', (k0, d) => {
 });
 // ---- s011 (19.37-21.24) "Your shirt does not." close: the sleeve seam rips at the shoulder and the sleeve slides off the rubber arm; reaction close: Lilia snorts
 shot(19.37, 20.4, 'garage', (k, d) => {
+  window.BULBL.intensity = 0.0; window.BULB.material.color.set('#3a3020'); pre(() => { g.fillStyle = 'rgba(2,2,10,0.6)'; g.fillRect(0, 0, W, H); });   /* the light stays off after the yank: moonlight only */
   const arm = sitFace({ LH: [0.45, 0.32, hz2(0.97)], RH: [0.4, -0.2, hz2(0.97)], cL: 0.1, prL: 0.2, hp: 0.25, hyw: 0.55, twist: 0.12 });
   const J = K(k, KSEAT, [[0, add(arm, { LH: [0.52, 0.36, hz2(1.05)] })], [0.25, arm, 'out']], [[[0, 'calm'], [0.2, 'shock', 0.06], [0.6, 'oops', 0.15]], [], [[0, -0.2, -0.3], [0.2, 0.7, -0.4], [0.55, 0.9, -0.6]]], { bareL: true, mat: RUB, cloth: 0 });
   const rip = 0.2, sl = clamp((k - rip) / 0.55, 0, 1);
@@ -550,6 +549,7 @@ shot(19.37, 20.4, 'garage', (k, d) => {
   over(() => GARAGE.moths(19.37 + k));
 });
 shot(20.4, 21.24, 'garage', (k, d) => {
+  window.BULBL.intensity = 0.0; window.BULB.material.color.set('#3a3020'); pre(() => { g.fillStyle = 'rgba(2,2,10,0.6)'; g.fillRect(0, 0, W, H); });   /* the light stays off after the yank: moonlight only */
   const lp = P0({ hp: 0.1, hyw: 0.25, lean: 0.1, RH: [0.32, -0.04, 1.3], RHc: CURL.relax, RHr: 1.2, LHc: CURL.hold, poleR: [0.2, -1, -0.8] });
   const J = L(k, LBOOK, [[0, P0({ lean: 0.05, LHc: CURL.hold })], [0.12, lp, 'snap'], [0.84, add(lp, { lean: 0.16, hp: 0.22, hz: 0.77 }), 'io']], [[[0, 'normal, raised, o'], [0.1, 'happy, raised, smile', 0.05]], [], [[0, 0.5, -0.2]]], { ht: { L: holdBook().L } });
   placeBook(J, { pencil: false }); const sh = Math.sin(k * 38) * 0.012 * env(k, 0.12, 0.84); LIL.o.head.position.z += sh; LIL.o.face.position.z += sh;
@@ -723,8 +723,7 @@ shot(38.62, 41.82, 'garage', (k, d) => {
   CRATE.visible = true; CRATE.position.set(-0.42, 4.48, 0.2);
   const J = K(k, [KSEAT[0], KSEAT[1] + 0.25], [[0, sitFace({ LH: [0.32, 0.22, hz2(0.62)], RH: [0.32, -0.22, hz2(0.62)], hp: 0.08, cL: 0.5, cR: 0.5 })]], [[[0, 'bliss']], [2.2], [[0, -0.6, -0.2]]], { bareL: true, bareR: true, mat: ['iron', null, 60, V3(0, 0, -9)] });
   const wh = J.hip.clone().add(V3(0, 0, 0.3));
-  L(k, [V3(-0.42, 4.48, 0.4), 0.75], [[0, P0({ hz: 0.12, hx: -0.06, lean: 0.25, LF: [0.38, 0.13], RF: [0.36, -0.13], LFz: -0.38, RFz: -0.38, hp: 0.12, LHc: CURL.open, RHc: CURL.open })]], [[[0, 'happy, level, smile']], [1.6], []],
-    { ht: { L: () => [wh.clone().add(V3(-0.36, -0.12, 0.2 + 0.02 * Math.sin(k * 3))), 1], R: () => [wh.clone().add(V3(-0.38, 0.1, 0.16 + 0.02 * Math.sin(k * 3 + 1))), 1] } });   // palms held up to the warmth, not touching
+  L(k, [V3(-0.42, 4.48, 0.4), 0.75], [[0, P0({ hz: 0.12, hx: -0.06, lean: 0.25, LF: [0.38, 0.13], RF: [0.36, -0.13], LFz: -0.38, RFz: -0.38, hp: 0.12, LH: [0.42, 0.12, 1.12 + 0.01 * Math.sin(k * 3)], RH: [0.42, -0.08, 1.14], LHc: CURL.open, RHc: CURL.open, LHr: -1.3, RHr: 1.3 })]], [[[0, "happy, level, smile"]], [1.6], []]);   /* palms held out toward him at chest height, warming, not touching */
   PROP.socks.visible = true; PROP.socks.position.copy(J.shL.clone().add(V3(0, 0, 0.035))); PROP.socks.rotation.z = KSEAT[1];
   steam(k, J.shL.clone().add(V3(0, 0, 0.0)), [0.15, 0.15], 8, { size: 0.12, rise: 0.4, op: 0.35, rate: 0.7 });
   PROP.ball.visible = false; camL(k, d, [V3(-0.3, 5.75, 1.55), V3(-0.05, 4.6, 0.95)], [V3(-0.27, 5.68, 1.52), V3(-0.05, 4.6, 0.96)], 26);   // 3/4 front across the bench
@@ -733,7 +732,7 @@ shot(38.62, 41.82, 'garage', (k, d) => {
   over(() => GARAGE.moths(38.62 + k));
 });
 // ---- s025 (41.82-43.92) montage of returns: joined right hands, the yellow ring fills, skin floods back from her hand; rubber, glass, ice, wood in turn
-const HOLD_AT = V3(0.49, 4.97, 0.99);   // within his reach (the ring and the flood sit on the real clasp)
+const HOLD_AT = V3(0.55, 5.02, 0.84);   // within his reach (the ring and the flood sit on the real clasp)
 const KHOLD = sitFace({ LH: [0.32, 0.22, hz2(0.97)], RH: [0.4, -0.3, hz2(1.0)], cR: 0.55, prR: 0.3, hp: 0.15, hyw: -0.4, twist: -0.1 });
 { cache.clear(); HOME.K = KSEAT; KEYS.K = [[0, KHOLD]]; KHOLD.RH = toKey(KSEAT, KHOLD, HOLD_AT.clone().add(V3(-0.07, -0.02, 0))); }
 const CLASPL = new THREE.PointLight(0xfff0d0, 3.0, 0.9, 2); CLASPL.visible = false; scene.add(CLASPL);   // key light on the joined hands
@@ -744,7 +743,7 @@ shot(41.82, 43.92, 'garage', (k, d) => {
   L(k, [V3(0.8, 5.07, 0), Math.PI - 0.25], [[0, P0({ lean: 0.18, hp: 0.25, RHc: CURL.hold })]], [[[0, 'normal, level, dash']], [], [[0, 0, -0.5]]], { bareR: true, ht: { R: () => [KC.o.glR.position.clone().add(V3(0.01, 0.0, 0.04)), 1] } });   /* her hand lies over his (not inside it) */
   const marks = [MARK.freckle.position, KC.o.nl0L.position, MARK.knuckle.position, J.elL];
   const c = HOLD_AT.clone().lerp(i === 3 ? J.hc : marks[i], 0.25 * clamp(kk / 0.5, 0, 1));
-  const HP = KC.o.glR.position.clone(); look(HP.clone().add(V3(0.5, -0.72, 0.18)), HP.clone().add(V3(0.04, 0.02, 0.02)), 34);   /* side-on, perpendicular to the line between them: two arms meeting in a clasp */   /* tight on the real clasp */
+  const HP = KC.o.glR.position.clone(); look(HP.clone().add(V3(0.32, -0.62, 0.5)), HP.clone().add(V3(0.02, 0.02, 0.06)), 32);   /* side-on, perpendicular to the line between them: two arms meeting in a clasp */   /* tight on the real clasp */
   CLASPL.position.copy(HOLD_AT.clone().add(V3(0.15, -0.25, 0.25))); CLASPL.visible = true; POST.push(() => { CLASPL.visible = false; });
   over(() => FXC.touchCount(kk, { t0: 0, at: HP, r: 120, color: 'yellow', ticks: [0.07, 0.17, 0.27], pace: 'snap', tint: '#fff2b8' }));
   // ghost of the previous material on the frame edge (time-lapse look)

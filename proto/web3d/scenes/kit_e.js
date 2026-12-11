@@ -123,8 +123,9 @@ const HEATS = HEAT_PARTS.map(k => { const m = new THREE.Mesh(KC.o[k].geometry, H
 const HEATT = new THREE.Mesh(TOFFEE.geometry, HEATM); HEATT.visible = false; HEATT.renderOrder = 5; scene.add(HEATT);
 const HEATUR = { uO: { value: V3() }, uR: { value: 0 }, uK: { value: 0 }, uA: { value: 0 } };
 const HEATMR = HEATM.clone(); HEATMR.uniforms = HEATUR;
-const HEATSR = HEAT_PARTS.map(k => k.replace(/L$/, 'R')).map(k => { const m = new THREE.Mesh(KC.o[k].geometry, HEATMR); m.visible = false; m.renderOrder = 5; scene.add(m); return [k, m]; });
-function placeHeatR(on) { for (const [k, m] of HEATSR) { const o = KC.o[k]; m.visible = on && o.visible; if (m.visible) { m.position.copy(o.position); m.quaternion.copy(o.quaternion); m.scale.copy(o.scale).multiplyScalar(1.04); } } }
+const HEATSR = [...HEAT_PARTS.map(k => k.replace(/L$/, 'R')), 'gcfR'].map(k => { const m = new THREE.Mesh(KC.o[k].geometry, HEATMR); m.visible = false; m.renderOrder = 5; scene.add(m); return [k, m]; });
+const EMBERGL = toon('#5a2414', '#1e0804', { rim: '#ff9a50', rimAmt: 0.7 }), GLR_M = {};   /* the heated right glove goes ember-dark under the glow shell: a white glove under it blew out to a white blob with orange fingers */
+function placeHeatR(on) { const cf = KC.o.gcfR; if (cf) { if (!('gcfR' in GLR_M)) GLR_M.gcfR = cf.material; cf.material = on ? EMBERGL : GLR_M.gcfR; } /* the glove cuff joins hand and wrist: ember + glow like the hand (white, it read as a disc) */ for (const [k, m] of HEATSR) { const o = KC.o[k]; const ud = o.userData.mats; if (ud) { if (!(k in GLR_M)) GLR_M[k] = ud.glove; ud.glove = on ? EMBERGL : GLR_M[k]; if (!o.userData.bare && KC.o.glR.userData.bare === false) o.material = ud.glove; } m.visible = on && o.visible; if (m.visible) { m.position.copy(o.position); m.quaternion.copy(o.quaternion); m.scale.copy(o.scale).multiplyScalar(1.04); } } }
 function placeHeat(on) { for (const [k, m] of HEATS) { const o = KC.o[k]; m.visible = on && o.visible; if (m.visible) { m.position.copy(o.position); m.quaternion.copy(o.quaternion); m.scale.copy(o.scale).multiplyScalar(1.04); } }
   HEATT.visible = false;   /* the drooping arm is in the sleeve: no heat noise on cloth */ if (HEATT.visible) { HEATT.position.copy(TOFFEE.position); HEATT.quaternion.copy(TOFFEE.quaternion); } }
 function setKVis(v) { for (const o of KPARTS) o.visible = v; HAMMER.visible = v; if (v) { setBare(KC, 'L', true); setBare(KC, 'R', false); KC.o.nl0L.material = GLASSM; for (const n of ['band', 'tail1', 'tail2']) if (KC.o[n]) KC.o[n].visible = false; } if (!v) { for (const m of Object.values(MARKS)) m.visible = false; if (KC.marks) showMarks(KC, false); TOFFEE.visible = false; } }
@@ -220,11 +221,12 @@ function popText(t, o) { const k = t - o.t0, t1 = o.t1 - o.t0; if (k < 0 || k > 
   g.restore(); }
 // cracks on the diamond chest: polylines in chest-local space on the ellipsoid front (chest mesh: ellipsoid a .125 b .175 c .27 centred z .25, y squashed)
 function chestPt(y, zz, lift = 0.004) { const k = 0.86 + 0.14 * (zz + 0.27) / 0.54, q = 1 - (y / (0.175 * k)) ** 2 - (zz / 0.27) ** 2; const x = 0.125 * Math.sqrt(Math.max(q, 0.02)); return V3(x + lift, y, zz + 0.25); }
-const CRACKS = []; { const r = rng(41); const branch = (y, z, a, n, lv) => { const pts = [[y, z]]; for (let i = 0; i < n; i++) { a += (r() - 0.5) * 0.9; y += Math.cos(a) * 0.016; z += Math.sin(a) * 0.016; if (Math.abs(y) > 0.15 || Math.abs(z) > 0.24) break; pts.push([y, z]);
+const CRACKS = []; { const r = rng(41); const branch = (y, z, a, n, lv) => { const pts = [[y, z]]; for (let i = 0; i < n; i++) { a += (r() - 0.5) * 0.38; y += Math.cos(a) * 0.02; z += Math.sin(a) * 0.02; if (Math.abs(y) > 0.15 || Math.abs(z) > 0.24 || z < 0.085) break; pts.push([y, z]);
       if (lv < 2 && r() < 0.18) branch(y, z, a + (r() < 0.5 ? 1 : -1) * (0.6 + r() * 0.6), Math.floor(n * 0.5), lv + 1); } CRACKS.push({ pts, lv, d0: CRACKS.length }); };
-  for (let i = 0; i < 7; i++) branch(0.015, 0.06, i * 0.9 + r() * 0.4, 9 + Math.floor(r() * 6), 0); const ok = CRACKS.filter(c => c.pts.length >= 3); CRACKS.length = 0; CRACKS.push(...ok); }
-const CRACKM = flatM('#9ccaf2', 1.0), CRACKD = toon('#2a4a7a', '#0c1830', { rimAmt: 0 });
-const CRACK_MESH = CRACKS.map(c => { const m = M(new THREE.BufferGeometry(), CRACKM, 0.0025, false); m.visible = false; return m; });
+  /* critic: cracks read as scribbled wire over the eyes -> radiate from a point on the brow-temple, upward and sideways only, shorter, finer ink */
+  for (let i = 0; i < 6; i++) branch(-0.1, 0.13, -0.35 + i * 0.6 + r() * 0.15, 5 + Math.floor(r() * 3), 0); const ok = CRACKS.filter(c => c.pts.length >= 3); CRACKS.length = 0; CRACKS.push(...ok); }
+const CRACKM = flatM('#35587e', 1.0), CRACKD = toon('#2a4a7a', '#0c1830', { rimAmt: 0 });
+const CRACK_MESH = CRACKS.map(c => { const m = M(new THREE.BufferGeometry(), CRACKM, 0.0012, false); m.visible = false; return m; });
 // the cracks live on his skin (lead 05:38: face, not the hoodie): crack paths mapped onto the front of the head sphere
 const KHR = (() => { const gm = KC.o.head.geometry; if (!gm.boundingSphere) gm.computeBoundingSphere(); return gm.boundingSphere.radius * KC.o.head.scale.x; })();
 function headPt(y, z, lift = 0.004) { const yy = y * 0.95 * KHR / 0.2, zz = (z * 0.62 - 0.035) * KHR / 0.2, q = KHR * KHR - yy * yy - zz * zz; return V3(Math.sqrt(Math.max(q, KHR * KHR * 0.05)) + lift, yy, zz); }
@@ -330,8 +332,8 @@ function renderFrame(t0) {
   // camera, set life, render
   if (globalThis.DBGCAM) res.cam = globalThis.DBGCAM(t, res.cam);
   // never film from inside the 30 m giant: if a giant mesh lies between the target and the camera, pull the camera in front of it
-  if (GIANT_ON && !res.noClear) { const tg = res.cam[1], cp = res.cam[0], d = cp.clone().sub(tg), L = d.length(); if (L > 0.05) { d.divideScalar(L);
-    CLEARRC.set(tg, d); CLEARRC.far = L; for (const m of GIANT.all) m.updateMatrixWorld(); const h = CLEARRC.intersectObjects(GIANT.all.filter(m => m.isMesh && m.visible), false)[0];
+  if (GIANT_ON && !res.noClear && res.k !== false) {   /* only shots aimed at Kirito: a target inside the giant (its overlapping lumps) would drag the camera in */ const tg = res.cam[1], cp = res.cam[0], d = cp.clone().sub(tg), L = d.length(); if (L > 0.05) { d.divideScalar(L);
+    CLEARRC.set(tg, d); CLEARRC.far = L; for (const m of GIANT.all) m.updateMatrixWorld(); const h = CLEARRC.intersectObjects(GIANT.all.filter(m => m.isMesh && m.visible), false).find(x => x.face && x.face.normal.clone().transformDirection(x.object.matrixWorld).dot(d) < 0);   /* only a surface facing the target occludes it (a target inside the head exits through back faces) */
     if (h && h.distance > 0.2) res.cam = [tg.clone().addScaledVector(d, h.distance - 0.25), tg, ...res.cam.slice(2)]; } }
   look(...res.cam);
   const shake = res.shake || 0; if (shake > 0) { cam.updateMatrixWorld(); const r2 = V3().setFromMatrixColumn(cam.matrixWorld, 0), u2 = V3().setFromMatrixColumn(cam.matrixWorld, 1); cam.position.addScaledVector(r2, Math.sin(t0 * 97) * shake).addScaledVector(u2, Math.cos(t0 * 83) * shake * 0.7); }

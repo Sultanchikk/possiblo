@@ -59,7 +59,7 @@ EMO.breath = { lid: 0.32, tilt: 0.25, lidB: 0.1, open: 1, pup: 0.85, lx: 0, ly: 
 const gBase = P0({ hz: 0.7, lean: 0.14, hp: 0.12, stepH: 0.2, LH: [0.1, 0.36, 0.66], RH: [0.1, -0.36, 0.66], LHc: CURL.fist, RHc: CURL.fist });
 const GKEYS = CK.walkKeys(0.3, 0, 24, { L: 0.6, T: 1.5, sw: 0.14, base: gBase, lift: 0.05 });
 const GSAD = { lid: 0.3, tilt: -0.7, lidB: 0.12, open: 1, pup: 1, lx: 0, ly: -0.1, by: 0.115, bin: 0.03, bout: -0.016, arch: 0.004, mouth: 'down', tears: 0 };   // lonely: inner brows up, lids heavy, mouth down
-const G1 = CK.lavaGiant({ home: [V3(0, 70, zr(70)), -Math.PI / 2], keys: GKEYS, cool: () => 0,
+const G1 = CK.lavaGiant({ lonely: true, home: [V3(0, 70, zr(70)), -Math.PI / 2], keys: GKEYS, cool: () => 0,
   face: [[[0, GSAD], [40, GSAD]], [5.75, 9.4, 37.9, 39.6, 41.2], [[0, 0, -0.35], [38.6, 0.1, -0.5]]] });
 GRP.giant = G1.all.concat([G1.light, G1.light2]);
 // the giant is the brightest thing in every night shot: fog never greys him out (his crust, joints and ink), a 2D glow sits around him instead
@@ -158,7 +158,7 @@ const KS = P0({ hz: 0.8, lean: 0.02, LH: [0.04, 0.21, 0.72], RH: [0.04, -0.21, 0
 K_FACE = [[[0, 'grim'], [17.3, 'grim'], [18.4, 'breath', 0.3], [19.2, 'grim', 0.3], [20.1, 'grim'], [22.2, 'sadK', 0.4], [24.3, 'grim', 0.3], [26.3, 'grim'],
   [27.6, 'sadK', 0.3], [29.1, 'soft', 0.2], [30.8, 'grim', 0.3], [34.3, 'grim'], [36.6, 'irrit', 0.3], [40.3, 'grim', 0.3], [43.96, 'grim'], [44.6, 'soft', 0.25], [45.6, 'sadK', 0.3], [47.2, 'grim', 0.15], [47.9, 'irrit', 0.1]],
   [17.9, 19.0, 21.4, 23.6, 25.5, 27.2, 28.9, 33.0, 35.6, 39.0, 42.4, 45.2, 47.0],
-  [[17.3, 0.1, 0.3], [19.36, 0.25, 0.15], [20.0, 0.75, -0.5], [22.0, 0.55, -0.55], [24.1, 0.8, -0.6], [26.2, -0.2, -0.7], [27.5, -0.35, -0.75], [29.3, 0.1, 0.0], [30.9, 0.15, 0.35],
+  [[17.3, 0.1, 0.3], [19.36, -0.25, 0.35], [20.0, 0.75, -0.5], [22.0, 0.55, -0.55], [24.1, 0.8, -0.6], [26.2, -0.2, -0.7], [27.5, -0.35, -0.75], [29.3, 0.1, 0.0], [30.9, 0.15, 0.35],
    [34.3, 0.1, 0.35], [36.6, 0.0, 0.45], [40.2, -0.1, 0.4], [43.96, 0, 0.1], [44.3, -0.6, 0.05], [45.4, -0.2, 0.0], [47.3, 0.05, 0.35]]];
 function poseK(t, home, keys, o = {}) { HOME.K = home; KEYS.K = keys; poseChar(KC, t); poseMarks(KC, t); for (const n of ['band', 'tail1', 'tail2']) if (KC.o[n]) KC.o[n].visible = false; }
 function poseG(gt, home) { G1.home = home; G1._c.clear(); const J = CK.poseGiant(G1, gt); G1.faceM.scale.multiplyScalar(1.17); return J; }   // the face sits proud of the rock lumps so both eyes read
@@ -381,7 +381,7 @@ for (const [i, M2] of MONT.entries()) shot(M2.t0, M2.t1, 's016' + 'abc'[i], (k, 
   if (i === 0) { setLook('home'); show('home', 'K'); } else { setLook('forge'); show('forge', 'K'); }
   for (const m of KC.marks.all) m.visible = false;
   const home = i === 0 ? [V3(0.36, 0.3, 0), -Math.PI / 2 - 0.45] : [at.clone().add(V3(0.45, -0.32, -at.z)), 2.45];
-  const kk = PK(KS, i === 0 ? { RH: [0.4, -0.05, 1.35], hz: 0.86, lean: 0.14, hp: 0.35, aR: 1, cR: 0.75, ixR: 1, prR: 0.3, wfR: 0.2, poleR: [-0.3, -0.8, -0.6] } : { RH: [0.4, -0.05, 0.95], aR: 1, cR: 0.75, ixR: 1, prR: 0.3, wfR: 0.25, poleR: [-0.3, -0.8, -0.6], hp: -0.35, lean: 0.08 });
+  const kk = PK(KS, i === 0 ? { RH: [0.4, -0.05, 1.35], hz: 0.86, lean: 0.14, hp: 0.35, aR: 1, cR: 0.3, ixR: 1, prR: 0.3, wfR: 0.2, poleR: [-0.3, -0.8, -0.6] } : { RH: [0.4, -0.05, 0.95], aR: 1, cR: 0.3, ixR: 1, prR: 0.3, wfR: 0.25, poleR: [-0.3, -0.8, -0.6], hp: -0.35, lean: 0.08 });
   // the fingertip sits on the contact point: iterate the reach target (the rig aims the wrist; the tip is found after posing)
   let tgt = at.clone(); const s = i === 0 ? 0.6 : 1;
   for (let it = 0; it < 8; it++) { bagSurface = () => tgt; cache.clear(); poseK(t, home, [[0, kk]]); if (i === 0) kidScale(KC, home[0], s, 1.3);
@@ -442,7 +442,7 @@ shot(43.96, 45.5, 's020a', (k, t) => {
 shot(45.5, 47.71, 's020b', (k, t) => {
   setLook('town'); show('town', 'lilia');
   const cup = t < 46.35; LIL.home = LIL_FAR;
-  LIL.keys = [[0, P0({ LH: [0.3, 0.13, 1.36], RH: [0.3, -0.13, 1.36], hp: 0.08, lean: 0.06 })], [47.0, P0({ LH: [0.3, 0.13, 1.36], RH: [0.3, -0.13, 1.36], hp: 0.08, lean: 0.06 })], [47.35, P0({ LH: [0.12, 0.2, 0.8], RH: [0.12, -0.2, 0.8], LHc: CURL.fist, RHc: CURL.fist, hp: 0.12, lean: 0.12, hx: 0.06 }), 'out']];
+  LIL.keys = [[0, P0({ LH: [0.4, 0.15, 1.32], RH: [0.4, -0.15, 1.32], LHc: CURL.cup, RHc: CURL.cup, LHr: -1.0, RHr: 1.0, hp: -0.06, lean: 0.16, LF: [0.12, 0.11] })], [47.0, P0({ LH: [0.4, 0.15, 1.32], RH: [0.4, -0.15, 1.32], LHc: CURL.cup, RHc: CURL.cup, LHr: -1.0, RHr: 1.0, hp: -0.06, lean: 0.16, LF: [0.12, 0.11] })], [47.35, P0({ LH: [0.12, 0.2, 0.8], RH: [0.12, -0.2, 0.8], LHc: CURL.fist, RHc: CURL.fist, hp: 0.12, lean: 0.12, hx: 0.06 }), 'out']];
   LIL.face = [[[0, lilFace(t)]], [46.1], [[45.5, 0.1, 0.25]]]; LIL._c.clear(); CK.pose(LIL, t); void cup;
   const J = CK.rigC(LIL, t), f = ap(J.Y, 1, 0, 0);
   look(J.hc.clone().addScaledVector(f, 2.4).add(ap(J.Y, 0, 1.7, 0.05)), J.hc.clone().add(ap(J.Y, 0, 0.35, -0.22)), 42);   // from the side, so the houses (not the end of the road) fill the background

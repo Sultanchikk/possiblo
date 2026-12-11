@@ -56,10 +56,11 @@ const PORCH = new THREE.Group(); scene.add(PORCH); { const wood = toon('#9a6a3e'
 PORCH.position.set(-(TOWN_BX - 0.75), 9.0, townZ(9.0)); PORCH.visible = false; SETS.town.objs.push(PORCH);
 const CRACKR = M(new THREE.BufferGeometry(), flatM('#e8eef8', 1.1), 0.004, false); CRACKR.visible = false;
 const crackRPts = (() => { const r = rng(77), out = []; for (let i = 0; i <= 14; i++) out.push([i / 14, (r() - 0.5) * 0.5]); return out; })();
-function crackR(J, grow) { if (grow <= 0) { CRACKR.visible = false; return; } const o = KC.o, a = o.glR.position.clone(), b = J.elR.clone(), d = b.clone().sub(a), up = V3(0, 0, 1).applyQuaternion(o.glR.quaternion).normalize();
-  const side = d.clone().normalize().cross(up).normalize(), pts = [];
-  for (const [u, w] of crackRPts) { if (u > grow) break; pts.push(a.clone().addScaledVector(d, u).addScaledVector(up, 0.052 - 0.01 * u).addScaledVector(side, w * 0.03)); }
-  if (pts.length < 2) { CRACKR.visible = false; return; } const [vs, fs] = tubeGeo(pts, 0.006, 5); setGeo(CRACKR, vs, fs); CRACKR.visible = true; }
+function crackR(J, grow, camP) { if (grow <= 0) { CRACKR.visible = false; return; } const a = J.wrR.clone(), b = J.elR.clone(), d = b.clone().sub(a), dn = d.clone().normalize();
+  /* the crack runs wrist to elbow on the bare forearm, on the side that faces the camera (a crack on the far side never read) */
+  const toC = (camP ? camP.clone() : a.clone().add(V3(0, -1, 0))).sub(a.clone().lerp(b, 0.5)); const up = toC.addScaledVector(dn, -toC.dot(dn)).normalize(), side = dn.clone().cross(up).normalize(), pts = [];
+  for (const [u, w] of crackRPts) { if (u > grow) break; pts.push(a.clone().addScaledVector(d, 0.04 + 0.86 * u).addScaledVector(up, 0.058).addScaledVector(side, w * 0.03)); }
+  if (pts.length < 2) { CRACKR.visible = false; return; } const [vs, fs] = tubeGeo(pts, 0.0055, 5); setGeo(CRACKR, vs, fs); CRACKR.visible = true; }
 // the hammer head in meteorite iron: Widmanstätten crosshatch painted in code
 const WIDM = texCanvas(512, 512, (c, w, h) => { c.fillStyle = '#8a929c'; c.fillRect(0, 0, w, h); const r = rng(9);
   for (const a of [0.3, 1.35, 2.4]) { c.save(); c.translate(w / 2, h / 2); c.rotate(a); for (let i = -40; i < 40; i++) { c.fillStyle = r() < 0.5 ? 'rgba(220,230,240,.55)' : 'rgba(40,46,54,.45)'; c.fillRect(-w, i * 14 + r() * 6, 2 * w, 3 + r() * 4); } c.restore(); }
@@ -86,14 +87,16 @@ function kMaterial(t) {
   else KM = { name: 'meteor', prev: 'tungsten', r: t < 39.9 ? 2.1 * EASE.io(clamp((t - 39.15) / 0.5, 0, 1)) : 9, seam: t < 39.7 ? 1 : 0, org: 'palmL' };
 }
 FRAME.set = (sh, t) => [SETOF(sh), SETOF(sh) === 'river' && t > 56.3 ? 'cooling' : undefined];
-FRAME.pre = (t, sh) => { GT = t; kMaterial(t); marksAfter = true; ROD.visible = false; LAVAPOOL.visible = false; PORCH.visible = curSet === 'town'; CRACKR.visible = false; setVis(BRAM, false);
-  for (const c of BCROWD) { setVis(c, false); if (c.phone) c.phone.visible = false; } HAMMER_IN_HAND = t > 36.1 && t < 40.15; };
+FRAME.pre = (t, sh) => { GT = t; kMaterial(t); marksAfter = true; ROD.visible = false; LAVAPOOL.visible = false; PORCH.visible = curSet === 'town'; CRACKR.visible = false; setVis(BRAM, false); BIN.visible = false; if (BIN_SET) for (const o of BIN_SET) o.visible = true;
+  for (const c of BCROWD) { setVis(c, false); if (c.phone) c.phone.visible = false; } HAMMER_IN_HAND = t > 36.1 && t < 40.15; setSleevesUp(KC, t >= 55.0); /* sleeves rolled up from the crack on: the forearm crack sits on bare skin */ };
 let BCROWD_ON = false, RES = {};
 FRAME.crowd = t => { for (const c of BCROWD) { setVis(c, BCROWD_ON); if (BCROWD_ON) { CK.pose(c, t); if (c.phone) { c.phone.visible = true; const f = c.hands.R.frame; c.phone.position.copy(f.Wr).addScaledVector(f.d, 0.08); c.phone.quaternion.setFromRotationMatrix(CK.rigC(c, t).Mc); } } } };
 FRAME.live = t => { if (curSet === 'river') for (const m of RIVER_LIVE.hill) m.visible = false; };   // the live giant replaces the set's basalt hill (ch-F c12/c13 continue with the same rig)
 FRAME.post3d = (t, res) => { const J = rig('K', story(t));
   if (res.rod) { ROD.visible = true; const o = KC.o.glL, Y = V3(0, 1, 0).applyQuaternion(o.quaternion); ROD.position.copy(o.position).addScaledVector(Y, -0.21); ROD.quaternion.setFromUnitVectors(ZUP, Y); }
-  crackR(J, res.crackR || 0);
+  crackR(J, res.crackR || 0, res.cam && res.cam[0]);
+  if (KC.marks && KC.marks.sleevesUp) { const MK = KC.marks, P = MK.parts; KC.o.faL.material = MK.faMat.L; if (MK.roll) MK.roll.L.visible = false; KC.o.cuffL.visible = KC.o.faL.visible;   /* only the right sleeve is pushed up (c12 continues so) */
+    for (const k of ['bark', 'barkRip', 'barkFray']) if (P[k]) P[k].visible = false; if (MK.mossP) for (const m of MK.mossP) m.visible = false; }
   if (res.bram) { setVis(BRAM, true); CK.pose(BRAM, t); } };
 
 // ================================================================ giant
@@ -316,7 +319,7 @@ SHOT.s019 = (t, tl) => { kUse('s019'); useGiant('river'); const p = PHIT || KP; 
     for (let i = 0; i < 12 * k; i++) { px -= 40 + r() * 30; py += (r() - 0.4) * 30; g.lineTo(px, py); } g.stroke(); g.restore(); }] }; };
 SHOT.s020 = (t, tl) => { kUse('s020'); useGiant('river'); KXF = FLIGHT; BCROWD_ON = true; LIL_ON = true; LIL.home = [LILB, Math.PI]; LIL.keys = [[0, LILPOSE], [42.7, LILPOSE], [43.0, PK(LILPOSE, { LH: [0.1, 0.25, 1.55], RH: [0.1, -0.25, 1.55] }), 'out']];
   if (t > 42.35) { steamUp(V3(-14, 2, 0), 42.35, 42.9, { n: 60, size: 6, spread: 14, rise: 12, grow: 2.5, op: 0.6, life: 2.0, col: '#f4ecea' }); }
-  const u = EASE.io(tl / 1.03); return { cam: [V3(14 + 8 * u, -28 - 10 * u, 13 + 5 * u), V3(-12, 4, 5), 22], giantXF: giantLie,
+  const u = EASE.io(tl / 1.03); return { noClear: true, cam: [V3(8 + 4 * u, -22 - 6 * u, 10 + 4 * u), V3(-12, 4, 5), 26], giantXF: giantLie,
     over: [t2 => { const k = t2 - 42.45; if (k > 0 && k < 0.5) { g.save(); g.globalAlpha = 0.7 * (1 - k / 0.5); g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); g.restore(); } }] }; };
 // ---- s021: flash: steel leaned on him (chunk 10); then back: he stares from the far bank
 SHOT.s021a = (t, tl) => { kUse('s021a'); GIANT_ON = true; GIANT.home = [V3(0, 37, townZ(37) - 0.4), -Math.PI / 2]; GIANT.keys = [[0, PK(gBase, { LF: [0.303, 0.14], RF: [-0.303, -0.14] })]]; TOFF = () => ss((t - 43.1) / 0.6);
@@ -335,7 +338,7 @@ SHOT.s023 = (t, tl) => { kUse('s023'); useGiant('river'); const J = kJ(t), f = f
 // ---- s024-s026: the giant crusts over in the river; his face; the hot iron arm
 SHOT.s024 = (t, tl) => { kUse('s024'); useGiant('river'); const hd = gHead(t), flank = V3(-14.5, 3.5, 0.3);
   steamUp(flank.clone(), 50.97, 53.6, { n: 40, size: 2.2, spread: 9, rise: 5, op: 0.4, life: 2.0 });
-  const u = EASE.io(tl / 2.63); return { k: false, cam: [V3(-6.5, -20 + 3 * u, 3.5), hd.clone().lerp(flank, 0.5), 26 + 8 * u], giantXF: giantLie }; };
+  const u = EASE.io(tl / 2.63); return { k: false, cam: [V3(-3.5, -30 + 3 * u, 5), hd.clone().lerp(flank, 0.5), 28 + 6 * u], giantXF: giantLie }; };
 STICKERS = [{ t0: 51.55, t1: 53.4, big: 'GLASS SKIN', cap: 'lava + cold water', src: 'USGS Volcano Hazards Program', w: 820 }];
 SHOT.s025 = (t, tl) => { kUse('s025'); useGiant('river'); GIANT.face = [[[0, 'normal, sad, dash']], [54.2, 54.9], [[53.7, 0.2, 0.5]]]; const hd = gHead(t);
   const fw = gFwd(t); return { k: false, cam: [hd.clone().addScaledVector(fw, 12.5).add(V3(0, 0, 0.6 - 0.4 * tl)), hd.clone(), 30], giantXF: giantLie }; };
@@ -363,10 +366,22 @@ SHOT.s030 = (t, tl) => { BRAM.home = [V3(-0.3, 4.3, 0), 0]; BRAM.keys = [[0, P0(
 // ---- s031: the cracked fist trembling in the foreground, his face behind it
 SHOT.s031 = (t, tl) => { kUse('s031'); const J = kJ(t), f = facing(J), right = V3(f.y, -f.x, 0), fist = KC.o.glR.position.clone(); HEATUR.uO.value.copy(J.shR); HEATUR.uR.value = 1; HEATUR.uK.value = 0.35;
   return { cam: [fist.clone().addScaledVector(f, 0.95 - 0.08 * tl).addScaledVector(right, -0.3).add(V3(0, 0, -0.1)), J.hc.clone().lerp(fist, 0.55), 38], heatR: 1, crackR: 1 }; };
+// the school bin, dented over the years (each dent a temper he swallowed); the set's plain bin hides while this one is on
+const BIN_P = V3(1.0, 16.5, 0), BIN_DENTS = [[0.45, 0.32, 0.06, 0.045], [-0.5, 0.4, 0.055, 0.04], [0.9, 0.14, 0.06, 0.04], [-1.0, 0.2, 0.055, 0.035], [2.4, 0.36, 0.06, 0.04], [2.85, 0.15, 0.06, 0.0]];
+const BIN = M(new THREE.CylinderGeometry(0.2, 0.17, 0.56, 40, 16, true), toon('#b8bec6', '#40454d', { rim: '#ffffff', rimAmt: 0.8, mid: '#7a8088' }), 0.006); BIN.visible = false; BIN.rotation.order = 'ZXY'; BIN.material.side = THREE.DoubleSide;
+BIN.add(M(new THREE.TorusGeometry(0.2, 0.013, 8, 40), toon('#d0d4da', '#50555c', { rim: '#ffffff', rimAmt: 0.8 }), 0.004)); BIN.children[BIN.children.length - 1].position.y = 0.28; BIN.children[BIN.children.length - 1].rotation.x = Math.PI / 2;
+BIN.geometry.userData.p0 = BIN.geometry.attributes.position.array.slice();
+let BIN_SET = null;
+function binDent(k) { const g = BIN.geometry, p0 = g.userData.p0, P = g.attributes.position.array; BIN_DENTS[5][3] = 0.07 * k;
+  for (let i = 0; i < P.length; i += 3) { const x = p0[i], y = p0[i + 1], z = p0[i + 2], a = Math.atan2(x, z), h = y + 0.28, r = Math.hypot(x, z); let d = 0;
+    for (const [da, dh, rad, dep] of BIN_DENTS) { let aa = a - da; aa = Math.atan2(Math.sin(aa), Math.cos(aa)); const dd = (aa * 0.19) ** 2 + (h - dh) ** 2; d += dep * Math.exp(-dd / (rad * rad)); }
+    const s = Math.max(0.3, (r - d) / r); P[i] = x * s; P[i + 2] = z * s; } g.attributes.position.needsUpdate = true; g.computeVertexNormals(); }
 // ---- s032: memory flash: the dented school bin, one more dent pops in
 SHOT.s032 = (t, tl) => { const b = V3(1.0, 16.5, 0.35); const kick = t > 66.3 ? Math.exp(-(t - 66.3) * 14) : 0;
+  if (BIN_SET === null) { BIN_SET = []; scene.traverse(o => { if (o.isMesh && o !== BIN && o.parent !== BIN && o.geometry) { const w = new THREE.Vector3(); o.getWorldPosition(w); if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); if (o.geometry.boundingSphere.radius < 0.6 && Math.hypot(w.x - BIN_P.x, w.y - BIN_P.y) < 0.52 && w.z < 1.0) BIN_SET.push(o); } }); }
+  for (const o of BIN_SET) o.visible = false; BIN.visible = true; BIN.position.set(BIN_P.x, BIN_P.y, 0.28); BIN.rotation.set(Math.PI / 2, 0, Math.PI - 0.35); binDent(t > 66.3 ? EASE.out(clamp((t - 66.3) / 0.06, 0, 1)) : 0);
   return { k: false, cam: [b.clone().add(V3(-1.3 + 0.02 * Math.sin(t * 90) * kick, -0.9, 0.3)), b.clone().add(V3(0, 0, -0.05)), 34], shake: kick * 0.02,
-    over: [t2 => { flashLook(t2, 65.83, 0.55); const k = t2 - 66.3; if (k > 0 && k < 0.4) { const [x, y] = FX.project(b.clone().add(V3(-0.2, 0, 0.05))); g.save(); g.strokeStyle = '#ffffff'; g.lineWidth = 4; g.globalAlpha = 1 - k / 0.4;
+    over: [t2 => { flashLook(t2, 65.83, 0.55); const k = t2 - 66.3; if (k > 0 && k < 0.4) { BIN.updateMatrixWorld(true); const [x, y] = FX.project(BIN.localToWorld(V3(Math.sin(2.85) * 0.19, 0.15 - 0.28, Math.cos(2.85) * 0.19)));   /* the pop sits on the new dent */ g.save(); g.strokeStyle = '#ffffff'; g.lineWidth = 4; g.globalAlpha = 1 - k / 0.4;
       for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283; g.beginPath(); g.moveTo(x + Math.cos(a) * 20, y + Math.sin(a) * 20); g.lineTo(x + Math.cos(a) * (40 + 120 * k), y + Math.sin(a) * (40 + 120 * k)); g.stroke(); } g.restore(); } }] }; };
 // ---- s033-s034: the fist over a beaten giant; top-down with the bridge and tiny Lilia; his eyes; the fist hesitates
 const LILPOSE2 = PK(LILPOSE, { hp: 0.2, LH: [0.3, 0.2, 1.05] });
@@ -375,7 +390,7 @@ SHOT.s033 = (t, tl) => { kUse('s033'); useGiant('river'); GIANT.face = [[[0, 'no
 SHOT.s034a = (t, tl) => { kUse('s034a'); useGiant('river'); LIL_ON = true; LIL.home = [LILB, Math.PI]; LIL.keys = [[0, LILPOSE2]]; LIL.face = [[[0, 'normal, sad, dash']], [], []]; BCROWD_ON = true;
   const J = kJ(t), c = J.hip.clone().lerp(gHead(t), 0.5), u = EASE.io(tl / 1.7); return { cam: [c.clone().add(V3(4, -16 - 3 * u, 30 + 6 * u)), c.clone().add(V3(4, 14, 0)), 30], crackR: 1, giantXF: giantLie }; };
 SHOT.s034b = (t, tl) => { kUse('s034b'); useGiant('river'); GIANT.face = [[[0, 'normal, sad, dash']], [71.0], [[70.4, 0.0, 0.7]]]; const hd = gHead(t), J = kJ(t), d = J.hc.clone().sub(hd).normalize();
-  const fw = gFwd(t); return { k: false, cam: [hd.clone().addScaledVector(fw, 14).add(V3(0, 0, 0.5)), hd.clone().add(V3(0, 0, 0.3)), 30], giantXF: giantLie }; };
+  const fw = gFwd(t); return { k: false, cam: [hd.clone().addScaledVector(fw, 22).add(V3(0, 0, 1.0)), hd.clone().add(V3(0, 0, 0.3)), 24], giantXF: giantLie }; };
 SHOT.s034c = (t, tl) => { kUse('s034c'); useGiant('river'); const J = kJ(t), f = facing(J), right = V3(f.y, -f.x, 0), fist = KC.o.glR.position.clone(); HEATUR.uO.value.copy(J.shR); HEATUR.uR.value = 1; HEATUR.uK.value = 0.25;
   steamUp(() => KC.o.glR.position.clone().lerp(rig('K', t).elR, 0.5), 71.8, 73.42, { n: 10, size: 0.07, spread: 0.05, rise: 0.4, op: 0.4 });
   return { cam: [fist.clone().addScaledVector(f, 0.95).addScaledVector(right, -0.3).add(V3(0, 0, -0.1)), J.hc.clone().lerp(fist, 0.4), 32], heatR: 1, crackR: 1, giantXF: giantLie }; };

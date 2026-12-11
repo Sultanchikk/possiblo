@@ -120,7 +120,7 @@ BR.keys = [[0, BSIT], [T.burst, BSIT], [T.burst + 0.1, PK(BSIT, { hp: -0.25, lea
   [T.swing, PK(BPUN, { RH: [0.4, -0.12, 1.2], twist: 0.1, lean: 0.12, hx: 0.0 }), 'io'], [99, PK(BPUN, { RH: [0.4, -0.12, 1.2], twist: 0.1, lean: 0.12, hx: 0.0 })]];
 BR.home = t => t < at('s002a') ? [STOOL, -0.35] : B_HOME;
 BR.held.R = SKY; BR.held.L = null;
-const B_FACE = [[[0, 'closed, level, dash'], [T.burst + 0.05, 'normal, raised, dash', 0.05], [T.bramUp, 'normal, frown, dash', 0.3], [at('s002a'), 'normal, frown, dash'], [T.strike - 0.2, 'rage, frown, zigzag', 0.05],
+const B_FACE = [[[0, 'closed, level, dash'], [T.burst + 0.05, 'normal, raised, dash', 0.05], [T.bramUp, 'normal, level, dash', 0.3], [at('s002a'), 'normal, level, dash'], [T.strike - 0.2, 'rage, frown, zigzag', 0.05],
   [T.strike + 0.3, 'normal, frown, dash', 0.2], [T.punch - 0.2, 'rage, frown, zigzag', 0.05], [T.punch + 0.4, 'normal, frown, dash', 0.3], [at('s007'), 'normal, frown, dash']],
   [at('s002a', 0.5), at('s007', 1.4)], [[0, 0, -0.5], [T.burst + 0.06, 0.6, 0.1], [at('s002a'), 0.5, 0.4], [T.strike, 0.5, 0.2], [at('s007'), 0.2, -0.6]]];
 // ---------------------------------------------------------------- Kirito at dawn: through the door, looks round, kneels, gloves off, the hammer; Lilia beside him
@@ -159,7 +159,7 @@ function setVey(t, on) { chdVis(VY, on); if (!on) return; castFace(VY, V_FACE, [
 function setBram(t, on) { chdVis(BR, on); if (!on) return; castFace(BR, B_FACE, [], t); BR._c.clear();
   const pun = t >= T.punch - 0.35; BR.held.R = pun || t < at('s002a') ? null : SKY; SKY.visible = t >= at('s002a'); BR.held.L = pun ? SKY : null; BR.grip = { R: !pun, L: pun };
   CK.pose(BR, t);
-  if (t >= T.strike - 0.01 && t < T.strike + 0.45) { const J = CK.rigC(VY, T.strike); CK.fit(BR, 'R', t, J.elR.clone().lerp(J.wrR, 0.5).add(V3(0, 0, 0.12)), () => SKY.userData.inner.children[0].getWorldPosition(V3())); }
+  if (t >= T.strike - 0.01 && t < T.strike + 0.45) { const J = CK.rigC(VY, T.strike); CK.fit(BR, 'R', t, J.elR.clone().lerp(J.wrR, 0.3).add(V3(0, 0, 0.12)), () => SKY.userData.inner.children[0].getWorldPosition(V3())); }
   if (t >= T.punch - 0.01 && t < T.punch + 0.5) { const J = CK.rigC(VY, T.punch); CK.fit(BR, 'R', t, J.elR.clone().lerp(J.wrR, 0.35).add(V3(0, 0, 0.1)), CK.fistAt(BR, 'R')); }
 }
 function kitiro(t, on, home, keys) { chdVisK(KC, on); if (!on) { showMarks(KC, false); return; } setK(home, keys);
@@ -168,7 +168,10 @@ function kitiro(t, on, home, keys) { chdVisK(KC, on); if (!on) { showMarks(KC, f
 function hideAll() { chdVis(VY, false); chdVis(BR, false); chdVis(LI, false); for (const f of FOLK) chdVis(f, false); chdVisK(KC, false); showMarks(KC, false);
   DENT.children[0].material.depthTest = true;   // the close inserts switch it off (the curved forearm pokes through the flat decal)
   SKY.visible = SNAP.visible = PIECE.visible = SLAB.visible = DENT.visible = false; for (const p of PLANKS) p.visible = false; for (const h of Object.values(OLD_BRAM_HANDS)) CK.handVisible(h, false); for (const sn of ['L', 'R']) OLD_ARMS[sn].visible = OLD_CUFFS[sn].visible = false; gloveHide(GLV.L); gloveHide(GLV.R); }
-function forgeOut(t, seed, o = {}) { FORGE.fireK = FORGE_VAR === FORGE_VARIANTS.embers ? 2.6 : 1; DAWNFILL.visible = FORGE_VAR === FORGE_VARIANTS.dawn; forgeLive(t); FORGE_LIVE.front.visible = cam.position.y > FORGE_Y0 + 0.05 || !!o.front; FORGE_LIVE.bar.visible = false; FORGE_LIVE.hammer.visible = !o.nailEmpty;
+const COB_U = () => FORGE_LIVE.cobM && FORGE_LIVE.cobM.userData.U, COB0 = {};
+function cobDawn(on) { const U = COB_U(); if (!U) return; if (!COB0.s) { COB0.s = U.uShade.value.clone(); COB0.m = U.uMid.value.clone(); }   /* the lane outside the door: pale wet stone at dawn, not the night-black shadow tone */
+  U.uShade.value.copy(on ? hex('#7a7c86') : COB0.s); U.uMid.value.copy(on ? hex('#9c9ea8') : COB0.m); }
+function forgeOut(t, seed, o = {}) { FORGE.fireK = FORGE_VAR === FORGE_VARIANTS.embers ? 2.6 : 1; DAWNFILL.visible = FORGE_VAR === FORGE_VARIANTS.dawn; cobDawn(DAWNFILL.visible); forgeLive(t); FORGE_LIVE.front.visible = cam.position.y > FORGE_Y0 + 0.05 || !!o.front; FORGE_LIVE.bar.visible = false; FORGE_LIVE.hammer.visible = !o.nailEmpty;
   chdOut(); if (o.rain) chdRain(t, o.rain, seed, 0.22); forgeGrade(seed); }
 function townOut(t, seed) { townLive(t); chdOut(); townRain2d(seed); townGrade(seed); }
 function stamp(text) { g.save(); g.font = `700 40px ${FX.FONT.mono}`; g.fillStyle = 'rgba(255,255,255,.85)'; g.textAlign = 'right'; g.fillText(text, W - 60, H - 60); g.restore(); }
@@ -202,10 +205,10 @@ shot('s002a', 0, (t, k) => {
 // s002b: close: the one clean ring: 2-frame strike + swoosh + impact frame on the forearm; a slab shears off and slams down
 shot('s002b', 0, (t, k) => {
   useSet('forge', 'embers'); hideAll(); setBram(t, true); setVey(t, true); slab(t);
-  const J = CK.rigC(VY, T.strike), hit = J.elR.clone().lerp(J.wrR, 0.5);
+  const J = CK.rigC(VY, T.strike), hit = J.elR.clone().lerp(J.wrR, 0.3);
   const imp = FX.impactFrame(k, { t0: T.strike - at('s002b'), at: hit, sparkColor: '#ffffff' }) || { shake: [0, 0] };
   { const sh = V3((imp.shake || [0, 0])[0] * 0.002, 0, (imp.shake || [0, 0])[1] * 0.002);   // along the wall from the window end: Bram's back and swing in front, the hammer meets the iron forearm, Vey's face beyond
-    look(V3(-1.15, hit.y - 0.2, 1.55).add(sh), hit.clone().add(V3(0.25, 0.05, -0.2)), 24); }
+    look(V3(-1.0, hit.y - 0.85, 1.5).add(sh), hit.clone().add(V3(0.2, 0.15, -0.25)), 24); }   /* diagonal: Bram's face clear of his own swing */
   forgeOut(t, 3, { nailEmpty: true });
   FX.swoosh(k, { t0: T.strike - 0.09 - at('s002b'), t1: T.strike - at('s002b'), path: s => { BR._c.clear(); CK.pose(BR, lerp(T.strike - 0.09, T.strike, s)); const p = SKY.userData.inner.children[0].getWorldPosition(V3()); BR._c.clear(); return p; }, w: 70 });
   BR._c.clear(); CK.pose(BR, t);
