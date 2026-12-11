@@ -488,7 +488,7 @@ shot(14.38, 14.95, 'garage', (k, d) => {
 });
 // ---- s008b (14.95-16.50) wide crane, the driveway at night: he steps off the garage roof, lands flat, BOING up past the gutter, BOING again; Lilia counts the bounces
 const FLAT = P({ pitch: Math.PI / 2, air: 1, hz: 0.16, lean: 0, twist: 0, hp: -0.25, LH: [0.75, 0.42, 0.85], RH: [0.75, -0.42, 0.85], cL: 0.1, cR: 0.1, LFa: [0.06, 0.16, -0.84], RFa: [0.06, -0.16, -0.84], idle: 0, poleL: [-1, 1, 0], poleR: [-1, -1, 0] });
-const BOUNCE = [[0, 3.0, 0], [0.13, 3.0, 0], [0.47, 0, 0.55], [0.8, 2.75, 1.0], [1.1, 0, 1.45], [1.27, 0.9, 1.7], [1.42, 0, 1.92]];   // [k, height of the body, distance out from the roof edge]
+const BOUNCE = [[0, 3.0, 0], [0.13, 3.0, 0], [0.47, 0, 1.2], [0.8, 2.75, 1.8], [1.1, 0, 2.4], [1.27, 0.9, 2.7], [1.42, 0, 2.95]];   // lands out on the driveway, clear of the door   // [k, height of the body, distance out from the roof edge]
 function bounceAt(k) { let i = 1; while (i < BOUNCE.length - 1 && k > BOUNCE[i][0]) i++; const [t0, z0, y0] = BOUNCE[i - 1], [t1, z1, y1] = BOUNCE[i], u = clamp((k - t0) / (t1 - t0), 0, 1);
   const down = z1 < z0; return [lerp(z0, z1, down ? u * u : 1 - (1 - u) * (1 - u)), lerp(y0, y1, u), i]; }
 shot(14.95, 16.5, 'garage', (k, d) => {
@@ -500,10 +500,10 @@ shot(14.95, 16.5, 'garage', (k, d) => {
   if (sq < 1) squash(V3(0.15, -0.3 - out, 0), 1 + (1 - sq) * 0.5, 1 + (1 - sq) * 0.5, sq);
   // Lilia on the driveway counting on her fingers: 1 on the first landing, 2 on the second
   L(k, [V3(1.7, -2.9, 0), Math.PI / 2 + 0.55], CK.countKeys(P0({ hp: -0.15 }), 'L', [land[0] + 0.08, land[1] + 0.08, 9]), [[[0, 'normal, raised, o'], [land[0], 'happy, raised, smile', 0.1]], [1.3], [[0, -0.2, 0.5], [0.5, -0.4, -0.2]]]);
-  const u = EASE.io(clamp(k / d, 0, 1)); look(V3(-2.9, -6.6, lerp(4.2, 1.6, u)), V3(0.5, -0.8, lerp(2.6, 1.4, u)), 20);
+  const u = EASE.io(clamp(k / d, 0, 1)); look(V3(-3.2, -5.4, lerp(3.6, 1.5, u)), V3(0.3, -1.4, lerp(2.2, 0.8, u)), 24);   /* closer: he is big enough to read */
   // arcs: dotted trail of the body's path (the ghost line), BOING on every landing
   pre(() => { g.save(); g.setLineDash([6, 14]); g.lineWidth = 4; g.strokeStyle = 'rgba(255,230,220,0.55)'; g.beginPath(); for (let kk = 0.13; kk <= k; kk += 0.02) { const [z2, o2] = bounceAt(kk), [x, y] = P2(V3(0.15, -0.3 - o2, z2 + 0.25)); kk < 0.15 ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke(); g.restore(); });
-  over(() => { land.slice(0, 2).forEach((tl, i) => popText(k, { t0: tl, dur: 0.45, text: 'BOING', at: P2(V3(0.15, -0.3 - (i ? 1.45 : 0.55), 0.8)).map((v, j) => j < 2 ? v + (j ? -80 : 90) : v), px: 88, col: '#ff7a5a', ang: i ? 0.12 : -0.1 })); });
+  over(() => { land.slice(0, 2).forEach((tl, i) => popText(k, { t0: tl, dur: 0.45, text: 'BOING', at: P2(V3(0.15, -0.3 - (i ? 2.4 : 1.2), 1.1)).map((v, j) => j < 2 ? v + (j ? -150 : 160) : v), px: 88, col: '#ff7a5a', ang: i ? 0.12 : -0.1 })); });
 });
 // ---- s008c (16.50-19.37) medium track: from the workbench his arm stretches across the garage to the light cord; freeze, sticker "×7" (FACT), then the yank: the light goes out
 const CORD_AT = V3(-2.25, 1.15, 2.7), KNOB0 = V3(-2.25, 1.15, 1.72);
