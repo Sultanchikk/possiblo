@@ -765,11 +765,14 @@ shot(44.55, 45.6, 'garage', (k, d) => {
   over(() => { const [x, y] = P2(n.position); g.save(); g.globalCompositeOperation = 'lighter'; softDot(x, y, 90, 'rgba(255,210,140,A)', 0.55); g.strokeStyle = 'rgba(255,240,190,0.95)'; g.lineWidth = 4; g.beginPath();
     for (let i = 0; i <= 12; i++) { const u = i / 12; g.lineTo(x - 30 + u * 60, y + 6 * Math.sin(u * Math.PI * 4)); } g.stroke(); g.restore(); });
 });
+const KNL = new THREE.PointLight(0xfff0d8, 2.5, 0.6, 2); KNL.visible = false; scene.add(KNL);   // key light on the rubber knuckle (s026c)
 shot(45.6, 47.5, 'garage', (k, d) => {
-  const sq = (u) => add(NAILPOSE, { cL: 0.35 + 0.45 * Math.max(0, Math.sin(u)), ixL: 0, prL: 2.0 });
+  const sq = (u) => add(NAILPOSE, { LH: [0.45, 0.38, hz2(1.05)], cL: 0.15 + 0.5 * Math.max(0, Math.sin(u)), ixL: 0, prL: 0.4 });   /* hand out to his side, back of the hand up and away from his head */
   K(k, KSEAT, [[0, sq(0)], [0.35, sq(Math.PI / 2), 'io'], [0.65, sq(0), 'io'], [1.0, sq(Math.PI / 2), 'io'], [1.35, sq(0), 'io']], [[[0, 'sadK']], [], []], { bareL: true });
   const kn = MARK.knuckle.position.clone(), bz = V3(0, 0, 1).applyQuaternion(KC.o.glL.quaternion);
-  look(kn.clone().addScaledVector(bz, 0.32).add(V3(0.08, 0.05, 0.05)), kn, 40);
+  MARK.knuckle.position.addScaledVector(bz, 0.006); kn.copy(MARK.knuckle.position);   /* the rubber cap on the back of the ring finger, the fingers nearly open so the curl doesn't hide it */
+  { const hx = V3(1, 0, 0).applyQuaternion(KC.o.glL.quaternion), sd = bz.clone().cross(hx).normalize(); look(kn.clone().addScaledVector(bz, 0.3).addScaledVector(sd, -0.2).addScaledVector(hx, 0.08), kn, 34); }
+  MARK.knuckle.scale.setScalar(2.2); KNL.visible = true; KNL.position.copy(kn).addScaledVector(bz, 0.18).add(V3(0, 0, 0.1)); POST.push(() => { KNL.visible = false; });
   over(() => { for (const tt of [0.35, 1.0]) popText(k, { t0: tt, dur: 0.4, text: 'squeak', at: P2(kn.clone().add(V3(0, 0, 0.09))), px: 58, col: '#ffd0c4', ang: -0.2 }); });
 });
 // the elbow out under the half-open door, in the rain
