@@ -126,9 +126,9 @@ const KEYS_C = [
   [25.5, KP({ lean: 0.1, hp: 0.12, hyw: -0.15, RH: [0.22, -0.02, 1.47], cR: 0.7, prR: 1.2, LH: [-0.33, 0.33, 0.88], cL: 0.55, poleL: [-0.2, 0.9, -0.6], poleR: [-0.3, -1, -0.2] }), 'out'],
   [25.62, KP({ lean: 0.08, hp: -0.12, hyw: -0.32, RH: [0.32, -0.3, 1.38], cR: 0.3, prR: 1.0, LH: [-0.33, 0.33, 0.88], cL: 0.55, poleL: [-0.2, 0.9, -0.6], poleR: [-0.3, -1, -0.2] }), 'snap'],
   [25.95, KP({ lean: 0.1, hp: 0.05, hyw: 0, RH: [0.3, -0.18, 1.2], cR: 0.2, prR: 0.2, LH: [-0.3, 0.32, 0.9], cL: 0.55, poleL: [-0.2, 0.9, -0.6] }), 'io'],
-  [27.0, add(C0, { cR: 0.25 }), 'io'], [28.3, add(C0, { lean: 0.14, cR: 0.15 }), 'io'], [28.6, add(C0, { lean: 0.16, cR: 0.12, hp: 0.08 }), 'out'],
-  [36.0, add(C0, { lean: 0.15, cR: 0.12, hp: 0.12, hz: 0.78 })], [41.0, add(C0, { lean: 0.18, cR: 0.12, hp: 0.15, hz: 0.77 })], [50.4, add(C0, { lean: 0.16, cR: 0.12, hp: 0.12, hz: 0.78 })],
-  [53.0, add(C0, { lean: 0.1, cR: 0.12, hp: 0.04 }), 'io'], [58, add(C0, { lean: 0.1, cR: 0.12, hp: 0.04 })]];
+  [27.0, add(C0, { cR: 0.0 }), 'io'], [28.3, add(C0, { lean: 0.14, cR: 0.0 }), 'io'], [28.6, add(C0, { lean: 0.16, cR: 0.0, hp: 0.08 }), 'out'],
+  [36.0, add(C0, { lean: 0.15, cR: 0.0, hp: 0.12, hz: 0.78 })], [41.0, add(C0, { lean: 0.18, cR: 0.0, hp: 0.15, hz: 0.77 })], [50.4, add(C0, { lean: 0.16, cR: 0.0, hp: 0.12, hz: 0.78 })],
+  [53.0, add(C0, { lean: 0.1, cR: 0.0, hp: 0.04 }), 'io'], [58, add(C0, { lean: 0.1, cR: 0.0, hp: 0.04 })]];
 // right palm on the stone cheek: approach 25.95 -> 28.6 (hesitant: stops, then goes), held after
 const CHEEK = cheek(), CN = CHEEK.clone().sub(VHC).normalize();
 const PALM_AT = t => { const near = CHEEK.clone().addScaledVector(CN, 0.03), far = CHEEK.clone().addScaledVector(CN, 0.34).add(V3(0, 0, -0.04)), mid = CHEEK.clone().addScaledVector(CN, 0.14);
@@ -294,8 +294,8 @@ const SHOTS = [
   { id: 's016', a: 24.08, b: 26.18, v: 'cooling', cam: u => { const k = EASE.io(u); return [(c => { c.z = Math.max(c.z, topAt(c.x, c.y) + 0.5); return c; })(KC_AT.clone().addScaledVector(VF, 3.6).addScaledVector(VL, 0.9).add(V3(0, 0, lerp(-0.3, 0.8, k)))), KC_AT.clone().addScaledVector(VL, lerp(0.7, 0.2, k)).add(V3(0, 0, lerp(0.4, 1.1, k))), 30]; } },
   { id: 's017', a: 26.18, b: 27.68, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 1.1).addScaledVector(VL, 0.35).add(V3(0, 0, -0.04)), VHC.clone().addScaledVector(VL, 0.12), 36] },
   { id: 's018', a: 27.68, b: 28.6, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 0.62).addScaledVector(VL, 0.08).add(V3(0, 0, 0.04)), VHC.clone().add(V3(0, 0, 0.04)), 44] },
-  { id: 's019', a: 28.6, b: 30.0, v: 'cooling', dof: 1, cam: u => [CHEEK.clone().addScaledVector(VF, 0.62).addScaledVector(VL, 0.22).add(V3(0, 0, 0.05)), CHEEK.clone().addScaledVector(VL, -0.06), 36] },
-  { id: 's020', a: 30.0, b: 32.6, v: 'cooling', dof: 1, ring: ['P'], cam: u => [CHEEK.clone().addScaledVector(VF, 0.5).addScaledVector(VL, 0.2).add(V3(0, 0, 0.04 + 0.02 * u)), CHEEK, 40] },
+  { id: 's019', a: 28.6, b: 30.0, v: 'cooling', dof: 1, cam: u => [CHEEK.clone().addScaledVector(VF, 0.62).addScaledVector(VL, -0.3).add(V3(0, 0, -0.08)), CHEEK.clone().addScaledVector(VL, 0.04), 34] },
+  { id: 's020', a: 30.0, b: 32.6, v: 'cooling', dof: 1, ring: ['P'], cam: u => [CHEEK.clone().addScaledVector(VF, 0.52).addScaledVector(VL, -0.22).add(V3(0, 0, -0.06 + 0.02 * u)), CHEEK.clone().addScaledVector(VL, 0.03), 38] },
   { id: 's021', a: 32.6, b: 34.52, v: 'cooling', cam: u => [MIDC().addScaledVector(VF, 3.8).add(V3(0, 0, 1.0)), MIDC().add(V3(0, 0, -0.3)), 28] },
   { id: 's022', a: 34.52, b: 36.02, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const h = LC_AT.clone().add(V3(0, 0, 1.38)); return [h.clone().addScaledVector(VF, 0.7).addScaledVector(VL, -0.8).add(V3(0, 0, 0.02)), h.clone().add(V3(0, 0, -0.12)), 36]; } },
   { id: 's023a', a: 36.02, b: 37.22, v: 'cooling', dof: 1, cam: u => { const J = rig('K', 36.5), p = J.wrR.clone().lerp(J.elR, EASE.io(u)); return [p.clone().addScaledVector(VF, 0.78).add(V3(0, 0, 0.12)), p, 34]; } },
