@@ -92,7 +92,7 @@ const vKeys = [[0, PK(VB, { lean: 0.75, hz: 0.48, hp: -0.1 })], [T.crouch + 0.4,
 VY.keys = vKeys;
 VY.home = t => t < at('s002a') ? [V3(3.6, 1.95, 0), Math.PI - 0.2] : [V_POS, V_YAW];
 VY.s = t => t < T.take ? 1.7 : lerp(1.7, 1.88, ss((t - T.take) / 0.45));
-const V_FACE = [[[0, 'normal, level, dash'], [T.strike + 0.03, 'wide, raised, o', 0.04], [T.strike + 0.5, 'rage, frown, zigzag', 0.2], [T.take, 'normal, frown, dash', 0.3], [T.punch + 0.03, 'wide, raised, o', 0.04],
+const V_FACE = [[[0, 'normal, level, dash'], [T.strike + 0.03, 'wide, raised, o', 0.04], [T.strike + 0.5, 'rage, frown, zigzag', 0.2], [T.take, 'normal, frown, dash', 0.3], [T.punch + 0.03, { open: 1.5, lid: 0, lidB: 0, tilt: 0, pup: 0.45, by: 0.135, bin: 0.012, bout: 0.004, arch: 0.02, mouth: 'o' }, 0.04],
   [T.punch + 0.45, 'normal, sad, dash', 0.3], [at('s009'), 'normal, sad, sad'], [at('s013', 1.2), 'normal, sad, sad'], [at('s013', 2.2), 'normal, sad, dash', 0.4]],
   [1.9, at('s003', 1.0), at('s010', 1.0), at('s013', 0.8), at('s013', 3.0)], [[0, 0.3, -0.2], [T.reach - 0.1, -0.2, 0.6], [T.strike, 0.4, -0.3], [T.slap - 0.15, 0.3, -0.7], [T.punch, 0.2, -0.4], [at('s013', 0.9), -0.7, 0], [at('s013', 2.0), 0.3, 0.3]]];
 // ---------------------------------------------------------------- Bram: dozing on the stool, up, the hammer off the nail (time-compressed), guard, the strike, the punch, down

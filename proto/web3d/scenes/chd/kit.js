@@ -54,7 +54,13 @@ function bramFg(F, G2, t) {
   const r = rng(77); for (let i = 0; i < 40; i++) { const u = (r() - 0.5) * 0.16, v = -0.148 - 0.028 * r() + 0.9 * u * u; F.fan(ell(u, v, 0.0026, 0.002, 5), 9, 0.0048); }
   for (const s of [-1, 1]) { F.stroke([[s * 0.118, 0.02], [s * 0.135, 0.008]], 0.004, 0.003, 8, 0.0046); F.stroke([[s * 0.118, 0.032], [s * 0.138, 0.034]], 0.004, 0.003, 8, 0.0046); F.stroke(quad([s * 0.06, -0.04], [s * 0.085, -0.07], [s * 0.08, -0.1]), 0.005, 0.003, 8, 0.0046); }
 }
+// Vey: the shared stone brows sit at a fixed height and hide the "wide" eyes; lift them with the brow height and drop them inward for rage
+function veyBg(F, G2) {
+  const lift = clamp(((G2.by || 0.1) - 0.1) * 1.6 + ((G2.open || 1) > 1.05 ? 0.022 : 0), -0.02, 0.06);
+  for (const s of [-1, 1]) { F.fan(ell(s * 0.074, 0.02, 0.05, 0.058 + Math.max(0, lift) * 0.4, 20), 1, 0.0022); F.stroke(quad([s * 0.025, 0.088 + lift + (G2.bin || 0) * 0.6], [s * 0.075, 0.1 + lift + (G2.arch || 0)], [s * 0.125, 0.082 + lift + (G2.bout || 0)]), 0.03, 0.02, 9, 0.0035); }
+}
 function castFaceSetup(ch) {
+  if (/^vey/.test(ch.name) && ch.spec.faceBg) ch.spec = Object.assign({}, ch.spec, { faceBg: veyBg });
   const fg = ch.name === 'bram' ? bramFg : ch.spec.faceFg;
   ch.spec = Object.assign({}, ch.spec, { faceFg(F, G2, t, c) { if (fg) fg(F, G2, t, c); if (G2.mouth0 && G2.talkC) talkMouth(F, G2.talkC, G2); } });
 }
