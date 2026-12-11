@@ -19,6 +19,7 @@
 //     hold_after_impact   story = t => FX.holdWarp(t, tHit, { hold: 1.0, slow: 0.02 })
 //     speed_insert / reaction_insert   FX.split([character meshes], () => FX.speedBG(t) | FX.bokehBG(t)); FX.windLines(t, [x, y, w, h])
 //     plank_flight   const pl = FX.plank(t, { t0, from: V3, vel: V3 }); after poseChar: FX.rigid(meshes, pivot, pl.pos, quaternion)
+//     crowd_payoff   const cp = FX.crowdPayoff(t, { t0, heads: [V3 head positions], thrown: 6 });  cp.arms -> raise the crowd's arms, cp.push -> slow camera push
 //   Sound cues for the mix: FX.cues('touch_count'|'sticker_fact'|'odometer'|..., opts) -> [[time, sfx], ...]
 //   Every device is a pure function of t (render any frame in any order). Examples of every call: scenes/fx_devices.js.
 // ============================================================================================================================
@@ -500,6 +501,30 @@ export function makeFX(E) {
   function plank(t, o) { const k = Math.max(0, t - o.t0), v = o.vel, gz = o.g ?? 9.8; const pos = o.from.clone().add(v.clone().multiplyScalar(k)); pos.z += -0.5 * gz * k * k; return { pos, k, spin: (o.spin ?? 0.3) * k }; }
   function rigid(objs, pivot, offset, quat) { for (const ob of objs) { ob.position.sub(pivot).applyQuaternion(quat).add(pivot).add(offset); ob.quaternion.premultiply(quat); } }
 
+  // crowd_payoff(t, {t0, dur 3, heads: [V3...] (head positions of the crowd), lift 0.45 (m above a head for a raised phone), flashes 1 (rate), thrown 6 (caps/hats), seed})
+  // after the finishing blow: arms go up, phones are held high and glow, camera flashes pop, a few caps fly; returns
+  // { arms 0..1 (drive the crowd's raise-arms pose), push 0..1 (eased slow push for the camera, e.g. lens += 6 * push) }
+  function crowdPayoff(t, o) {
+    const k = t - o.t0, D = o.dur ?? 3; if (k < 0) return { arms: 0, push: 0 }; const heads = o.heads || [], arms = ss(k / 0.35), push = ss(k / D), r0 = rng(o.seed || 5);
+    const ph = heads.map(h => { const lift = (o.lift ?? 0.45) * (0.8 + r0() * 0.4); return { p: project(h.clone().add(new THREE.Vector3((r0() - 0.5) * 0.15, (r0() - 0.5) * 0.15, lift * arms))), has: r0() < 0.6, d: cam.position.distanceTo(h) }; });
+    g.save();
+    // phone screens: small cold rectangles held up, slight sway
+    for (const [i, q] of ph.entries()) { if (!q.has || q.p[2] > 1) continue; const sz = clamp(260 / q.d, 3, 26), sw = Math.sin(t * 3 + i) * sz * 0.1;
+      g.globalAlpha = arms; g.fillStyle = '#0c0c10'; g.fillRect(q.p[0] - sz * 0.32 + sw, q.p[1] - sz * 0.55, sz * 0.64, sz * 1.1); g.fillStyle = '#cfe6ff'; g.fillRect(q.p[0] - sz * 0.25 + sw, q.p[1] - sz * 0.47, sz * 0.5, sz * 0.94);
+      g.globalCompositeOperation = 'lighter'; const gr = g.createRadialGradient(q.p[0], q.p[1], 0, q.p[0], q.p[1], sz * 2.2); gr.addColorStop(0, 'rgba(160,200,255,0.35)'); gr.addColorStop(1, 'rgba(160,200,255,0)'); g.fillStyle = gr; g.fillRect(q.p[0] - sz * 2.2, q.p[1] - sz * 2.2, sz * 4.4, sz * 4.4); g.globalCompositeOperation = 'source-over'; }
+    // camera flashes: each frame a few phones fire (2-frame star bursts with a soft bloom)
+    const fr = Math.floor(t * FPS), rate = o.flashes ?? 1;
+    for (let back = 0; back < 2; back++) { const rf = rng(fr - back + 17), n = Math.round((2 + rf() * 3) * rate * arms);
+      for (let j = 0; j < n; j++) { const q = ph[Math.floor(rf() * ph.length)]; if (!q || !q.has || q.p[2] > 1) continue; const sz = clamp(900 / q.d, 14, 120) * (back ? 0.55 : 1);
+        g.globalCompositeOperation = 'lighter'; g.globalAlpha = back ? 0.45 : 1; const gr = g.createRadialGradient(q.p[0], q.p[1], 0, q.p[0], q.p[1], sz); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.2, 'rgba(230,240,255,0.6)'); gr.addColorStop(1, 'rgba(200,220,255,0)'); g.fillStyle = gr; g.fillRect(q.p[0] - sz, q.p[1] - sz, sz * 2, sz * 2);
+        star4(g, q.p[0], q.p[1], sz * 0.9, '#ffffff'); g.globalCompositeOperation = 'source-over'; } }
+    // thrown caps and hats: short ballistic arcs out of the crowd
+    const rt = rng((o.seed || 5) + 99); for (let j = 0; j < (o.thrown ?? 6); j++) { const h = heads[Math.floor(rt() * heads.length)]; if (!h) break; const t1 = 0.15 + rt() * 0.6, s2 = k - t1; if (s2 < 0 || s2 > 1.4) continue;
+      const P3 = h.clone().add(new THREE.Vector3((rt() - 0.5) * 2 * s2, (rt() - 0.5) * 2 * s2, 0.3 + 4.2 * s2 - 4.9 * s2 * s2)); const q = project(P3); if (q[2] > 1) continue; const sz = clamp(180 / cam.position.distanceTo(P3), 3, 30), rot = s2 * (6 + rt() * 6);
+      g.save(); g.translate(q[0], q[1]); g.rotate(rot); g.fillStyle = ['#d83a2a', '#3a7ad8', '#f2c234', '#2a2a30'][j % 4]; g.beginPath(); g.ellipse(0, 0, sz, sz * 0.55, 0, Math.PI, 0); g.fill(); g.fillRect(0, -sz * 0.1, sz * 1.3, sz * 0.2); g.restore(); }
+    g.restore(); return { arms, push };
+  }
+
   // ------------------------------------------------------------ sound cues for the mix (engine3/post): [[time, sfx name], ...]
   function cues(name, o) {
     if (name === 'touch_count') { const tk = tickTimes(o), m = o.mode || 'fill'; if (m === 'stall') return [[o.t0, 'hum_drop'], [o.t0 + 0.65, 'thud_muffled']]; if (m === 'empty') return [[o.t0, 'hum_drop'], [o.t0 + tk[0], 'tick']];
@@ -511,8 +536,9 @@ export function makeFX(E) {
     if (name === 'impact_frame') return [[o.t0, 'impact_big']];
     if (name === 'swoosh') return [[o.t0, 'swoosh']];
     if (name === 'end_card') return [[o.t0, 'end_card_sting']];
+    if (name === 'crowd_payoff') return [[o.t0, 'crowd_roar'], [o.t0 + 0.2, 'camera_shutters']];
     return [];
   }
 
-  return { ready, FONT, COL, project, touchCount, sticker, odometer, odoValue, titleStamp, rewind, timeCard, endCard, blueprint, thermal, impactFrame, swoosh, holdWarp, split, speedBG, bokehBG, windLines, plank, rigid, cues, star4, star5, bolt, vignette };
+  return { ready, FONT, COL, project, crowdPayoff, touchCount, sticker, odometer, odoValue, titleStamp, rewind, timeCard, endCard, blueprint, thermal, impactFrame, swoosh, holdWarp, split, speedBG, bokehBG, windLines, plank, rigid, cues, star4, star5, bolt, vignette };
 }
