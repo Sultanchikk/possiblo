@@ -252,7 +252,7 @@ S(27.95, 29.49, 'c06_s014', 'square', { cam: (t, u) => { const J = vAt(storyT(t)
 S(29.49, 30.7, 'c06_s015', 'square', { cam: (t, u) => look(RIM.clone().add(V3(0.3, 0.62, 0.36)), RIM.clone().add(V3(-0.04, 0, 0.1)), 36), dof: 5, fg: () => C_ALL(vey).concat(PARTS.ghost ? [PARTS.ghost.palm, ...PARTS.ghost.f.flat(), ...PARTS.ghost.th] : []),
   ov: (t) => { FX.touchCount(t, { t0: 29.5, at: RIM.clone().add(V3(0, 0, 0.04)), r: 170, color: 'grey', ticks: [0.12, 0.34, 0.56], tint: '#d8d4cc', fadeAt: 1.1 }); freezeEdge(t); } });
 // s016 unfreeze: the palm stays down; the ring spins past three, faster; the fountain sinks like sand in an hourglass; push in on the arm
-S(30.7, 33.4, 'c06_s016', 'square', { cam: (t, u) => { const J = vAt(storyT(t)), e = EASE.io(u), r = rimAt(storyT(t)), sd = V3(-VDIR.y, VDIR.x, 0), m = J.shR.clone().lerp(r, 0.5); look(m.clone().addScaledVector(sd, -2.2 - 1.4 * e).addScaledVector(VDIR, 0.3).add(V3(0, 0, 0.2)), m, 32); }, dof: 2, fg: () => C_ALL(vey),
+S(30.7, 33.4, 'c06_s016', 'square', { cam: (t, u) => { const J = vAt(storyT(t)), e = EASE.io(u), r = rimAt(storyT(t)), sd = V3(-VDIR.y, VDIR.x, 0), m = J.shR.clone().lerp(r, 0.5); look(m.clone().addScaledVector(sd, -2.9).addScaledVector(VDIR, 0.3).add(V3(0, 0, 0.2)), m, 32); }, dof: 2, fg: () => C_ALL(vey),
   ov: (t) => FX.touchCount(t, { t0: 30.7 - 0.42, at: rimAt(t).add(V3(0, 0, 0.04)), r: 150, color: 'grey', pace: 'snap', mode: 'spin', tint: '#d8d4cc', fadeAt: 3.0 }) });
 // s017 crane up from the stump to a high wide: 3 m tall, the square empty, an apple rolls into a puddle; far on the edge a small purple figure walks in; odometer 3 m
 S(33.4, 38.9, 'c06_s017', 'square', { cam: (t, u) => { const e = EASE.io(clamp(u * 1.4, 0, 1)); look(V3(lerp(-0.6, 4.5, e), lerp(-1.6, -9.5, e), lerp(0.5, 9.5, e)), V3(lerp(-1.5, -3.6, e), lerp(-0.8, -2.2, e), lerp(1.2, 1.4, e)), lerp(26, 20, e)); },
@@ -326,7 +326,8 @@ const CASTS = { vey, vey13, vmom, lil, bram, kid, kmom, kid2 };
 const IN_SET = { square: ['vey', 'lil', 'kid', 'kmom', 'K', 'folk'], squareLate: ['vey', 'lil', 'K'], home: ['vey13', 'vmom'], forge: ['vey', 'bram'], town: ['vey'], river: ['kid2'] };
 function frameC06(tIn) {
   const t = clamp(tIn, 0, DUR - 1e-4), Sh = SH[shotAt(t)], u = (t - Sh.a) / (Sh.b - Sh.a), st = storyT(t);
-  useSet(Sh.set); const here = IN_SET[Sh.set === 'square' && t > 22.6 ? 'squareLate' : Sh.set].filter(n => !Sh.hide.includes(n));
+  useSet(Sh.set); const here = IN_SET[Sh.set === 'square' && t > 22.6 ? 'squareLate' : Sh.set].filter(n => !Sh.hide.includes(n))
+    .filter(n => !(Sh.set === 'square' && ((n === 'K' && t >= 20.74 && t < 33.4) || (n === 'lil' && t >= 20.74 && t < 40.3))));   // the square empties around Vey; Kirito walks in on the crane, Lilia waits off in the shadows
   // Kirito (square only): gloves on; he walks in late
   const kOn = here.includes('K'); HOME.K = kHome(t); cache.clear();
   if (kOn) { for (const m of K_ALL()) m.visible = true; setBare(KC, 'L', false); setBare(KC, 'R', false); setMat('skin', null); SPREAD.uRadius.value = 0; poseChar(KC, t);
