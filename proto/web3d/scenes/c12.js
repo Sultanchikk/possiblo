@@ -86,9 +86,9 @@ const VB = CK.person('vey_human', { id: 'B', s: VB_S, home: [vbHome(), VYAW], ke
 CK.pose(VB, 0);
 { const fm = VB.o.face.material.slice(); VB.FACE_STONE = fm.map((m, i) => i === 0 ? flatM('#2c2c33') : m); VB.FACE_SKIN = fm; }   /* stone phase: brows, lids and mouth as dark grooves, not white bars (critic: read as stickers / second brows) */
 const VHC = VB.o.head.position.clone();                                   // the stone head centre
-const cheek = () => { const J = CK.rigC(VB, 0); return J.hc.clone().add(ap(J.Mh, 0.12 * VB_S, 0.15 * VB_S, -0.08 * VB_S)); };   /* the cheek, not the temple */
+const cheek = () => { const J = CK.rigC(VB, 0); return J.hc.clone().add(ap(J.Mh, 0.17 * VB_S, 0.1 * VB_S, -0.07 * VB_S)); };   /* the cheek, not the temple */
 // Kirito and Lilia on the summit: Kirito faces the stone face, a step from it; Lilia a step behind him
-const KC_AT = VHC.clone().addScaledVector(VL, 0.9).addScaledVector(VF, 0.14); KC_AT.z = Math.max(topAt(KC_AT.x, KC_AT.y), cheek().z - 1.42);
+const KC_AT = VHC.clone().addScaledVector(VL, 0.82).addScaledVector(VF, 0.26); KC_AT.z = Math.max(topAt(KC_AT.x, KC_AT.y), cheek().z - 1.42);
 const LC_AT = KC_AT.clone().addScaledVector(VL, 0.82).addScaledVector(VF, -0.1); LC_AT.z = Math.max(topAt(LC_AT.x, LC_AT.y) + 0.02, KC_AT.z - 0.22);   // on a ledge level with him, so the held hands meet
 console.log('summit', SUM.toArray().map(v => v.toFixed(2)), 'rockK', topAt(KC_AT.x, KC_AT.y).toFixed(2), 'rockL', topAt(LC_AT.x, LC_AT.y).toFixed(2), VHC.toArray().map(v => v.toFixed(2)), 'K', KC_AT.toArray().map(v => v.toFixed(2)), 'L', LC_AT.toArray().map(v => v.toFixed(2)));
 // ================================================================ Kirito: world targets for hands, foot heights (scene extension of the core rig; request ch-f #1)
@@ -417,6 +417,11 @@ function rings(t, S) {
   for (const k of S.ring || []) { const R = RING[k], tt = S.id === 's029' ? R.t0 + R.ticks[2] + 0.55 : t, pr = FX.project(R.at());
     const rad = { s020: 150, s022: 110, s023b: 160, s024: 140, s025: 160, s026: 70, s027: 120, s029: 120 }[S.id] || 120;
     const r = FX.touchCount(tt, { t0: R.t0, ticks: R.ticks, color: R.color, fadeAt: S.id === 's029' ? 99 : R.fadeAt, at: [pr[0], pr[1]], r: rad, labels: R.labels, tint: k === 'Y' ? '#fff2b8' : '#e6d8ff' }); shake = r.shake; }
+  // the push-back: a warm pulse runs from Lilia's clasp up his left arm, across the shoulders and down the right arm to the palm; it lands as the grey clears
+  for (const c of [37.5, 45.3, 47.2, COUNT[1], COUNT[2]]) { const k = (t - (c - 0.5)) / 0.55; if (k < 0 || k > 1.15) continue; const J = rig('K', t);
+    const path = [KC.o.glL.position, J.elL, J.shL, J.shR, J.elR, KC.o.glR.position].map(v => FX.project(v.clone())); const L = []; let tot = 0; for (let i = 1; i < path.length; i++) { const d = Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]); L.push(d); tot += d; }
+    let d = Math.min(k, 1) * tot, i = 0; while (i < L.length - 1 && d > L[i]) { d -= L[i]; i++; } const u = L[i] ? Math.min(1, d / L[i]) : 0, x = path[i][0] + (path[i + 1][0] - path[i][0]) * u, y = path[i][1] + (path[i + 1][1] - path[i][1]) * u, a = k > 1 ? 1 - (k - 1) / 0.15 : 1;
+    g.save(); g.globalCompositeOperation = 'lighter'; const gr = g.createRadialGradient(x, y, 4, x, y, 90); gr.addColorStop(0, `rgba(255,230,140,${0.9 * a})`); gr.addColorStop(1, 'rgba(255,200,80,0)'); g.fillStyle = gr; g.fillRect(x - 90, y - 90, 180, 180); g.restore(); }
   // each time the skin wins the grey back between the spoken counts, the yellow ring pulses ("the count goes on")
   if ((S.ring || []).includes('Y')) for (const c of [37.5, 45.3, 47.2]) { const k = t - c; if (k < 0 || k > 0.45) continue; const p = FX.project(RING.Y.at()), e = k / 0.45;
     g.save(); g.strokeStyle = `rgba(255,226,120,${0.9 * (1 - e)})`; g.lineWidth = 10 * (1 - e) + 2; g.beginPath(); g.arc(p[0], p[1], 90 + 160 * e, 0, 7); g.stroke();
