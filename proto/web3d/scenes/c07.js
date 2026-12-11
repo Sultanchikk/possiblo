@@ -267,7 +267,7 @@ const GHOSTS = [{ season: 'snow', tally: 40, ph: 0.0 }, { season: 'spring', tall
 const CHALK_T = {}; for (const G of GHOSTS) CHALK_T[G.tally] = null;
 shot(at('s006'), 's006', (t, k) => {
   setK([K_BENCH, K_BENCH_YAW], KT.benchK); common(t, true, true); sparks(t, []); roomVis(false);
-  variant('fire'); look(V3(1.45, 2.75, 1.5), V3(-0.55, 5.2, 1.35), 22);
+  variant('fire'); look(V3(0.85, 2.95, 1.45), V3(-0.75, 4.75, 1.3), 26);
   forgeLive(t); FORGE_LIVE.front.visible = true; FORGE_LIVE.bar.visible = false;
   const keepFace = BR.face; const keys0 = BR.keys;
   chdGhosts(GHOSTS.length, (i) => {
@@ -276,7 +276,7 @@ shot(at('s006'), 's006', (t, k) => {
     if (!FORGE_LIVE.views[G.season]) FORGE_LIVE.views[G.season] = forgeWindowView(G.season); FORGE_LIVE.view.map = FORGE_LIVE.views[G.season];
     // Bram at the anvil, each evening a different moment of the same line (head up, mouth on "Angry metal cracks")
     const tt = at('s005') + 0.9 + ((k + G.ph) % 2.2); BR._c.clear(); castFace(BR, [[[0, 'normal, frown, dash']], [], [[0, 0.5, 0.1]]], [talk('bram_07', at('s005') + 0.9 + 0, 0.025, 2.24)].map(w => Object.assign({}, w, { t0: w.t0 })), tt);
-    const ang = i % 2 ? 0.05 : -0.05; BR.home = [B_HOME[0].clone().add(V3(0.04 * i - 0.06, 0.05 * (i - 1.5), 0)), ang];
+    const ang = i % 2 ? 0.05 : -0.05; BR.home = [B_HOME[0].clone().add(V3(0.09 * i - 0.14, 0.12 * (i - 1.5), 0)), ang];
     CK.pose(BR, tt); HAM.visible = true;
   }, [1, 1, 1, 1]);
   BR.home = B_HOME; BR.face = keepFace; FORGE_LIVE.view.map = FORGE_LIVE.views.night || FORGE_LIVE.view.map;
