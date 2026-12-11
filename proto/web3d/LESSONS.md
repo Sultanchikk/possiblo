@@ -77,6 +77,7 @@ Every session adds what it learned here, so the next session starts smarter. New
 - **Motion QA must see the shot setup:** pass the per-frame setup as `pre` to CK.qa, or homes, kid scale and hold targets are stale and QA reports false OVERREACH. Wire QA into every chunk from day one (c01–c04, c09, c12, c13 went without it for a whole night).
 - **Cast design flaws show up in every chunk:** Bram's fringe read as a mouth on the back of his skull (now bald); the lava giant read as a blob with one eye; the whole steel upper arm read as a plank (now the deltoid cap only). Run a critic on the cast sheet before the chunks.
 - **Renders:** no 30 fps video until a chunk is at reference (clean critic + clean QA, user 03:42). Polish from stills and 3 fps still strips.
+- **Read the render log for 'Shader Error':** a failed shader does not stop the render; the mesh just vanishes (c11 had one all night). Geometry without normals compiles flat-shaded, so custom shaders must not assume vNormal (fixed in toon/kmat).
 - **Parallel renders:** a crashed job left a silent hole. render_par.sh now fails loudly; `node` in a loop needs `< /dev/null`.
 
 ## Chunks c01-c04 (ch-b, 2026-12-11): mistakes critics and QA caught, with the rule
