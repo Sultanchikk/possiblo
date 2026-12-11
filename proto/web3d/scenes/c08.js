@@ -409,14 +409,17 @@ shot('s018c', 0, (t, k) => {
   FX.touchCount(k, { t0: 0.2, at: p, r: 170, color: 'purple', pace: 'slow', fadeAt: 99, tint: '#e8eef8' });
   const sh = clamp((k - 0.6) / 0.4, 0, 1); if (sh > 0) { const [x, y] = chdXY(SNAP.localToWorld(V3(0, 0.3, 0))); const r = rng(Math.floor(k * 12)); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 12; i++) { g.globalAlpha = sh * r(); g.fillStyle = '#e8f0ff'; FX.star4(g, x + (r() - 0.5) * 200, y + (r() - 0.5) * 140, 6 + r() * 10, '#e8f0ff'); } g.restore(); }
 });
+const LIW = V3();
 // s018d: on "3" a small bare hand (Lilia's) closes on his LEFT wrist over the brass freckle; the ring snaps to her yellow; the shimmer dies
 shot('s018d', 0, (t, k) => {
   useSet('forge', 'dawn'); hideAll(); dawnRoom(t); kitiro(t, true, [K_KNEEL, K_KNEEL_YAW], kKneel); snapInHand(t);
   chdVis(LI, true); LI._c.clear(); const w = kWrist(t); CK.hold(LI, 'R', tt => [kWrist(tt).add(V3(0, 0, 0.05)), ss((tt - T.lilia + 0.15) / 0.15)]); castFace(LI, LI.face0 || [[[0, 'normal, sad, frown']], [], []], [], t); CK.pose(LI, t);
   if (t > T.lilia - 0.05) CK.fit(LI, 'R', t, w.clone().add(V3(0, 0, 0.035)), CK.palmAt(LI, 'R'));
-  look(w.clone().add(V3(-0.15, -0.5, 0.3)), w.clone(), 42);
+  { const tf = Math.max(t, T.lilia + 0.15), L = CK.rigC(LI, tf), K = rig('K', story(tf)), d = L.hip.clone().sub(kWrist(tf)); d.z = 0; d.normalize(); const pp = V3(-d.y, d.x, 0);
+    const cand = [1, -1].map(sd => w.clone().addScaledVector(pp, 0.32 * sd).addScaledVector(d, -0.05).add(V3(0, 0, 0.42))); const sc = c => Math.min(c.distanceTo(K.hip), c.distanceTo(L.hip), c.distanceTo(K.hc), c.distanceTo(L.hc));
+    const lw = L.wrR.clone(); LIW.copy(lw); const c2 = [1, -1].map(sd => lw.clone().addScaledVector(pp, 0.4 * sd).addScaledVector(d, 0.25).add(V3(0, 0, 0.3))); look(sc(c2[0]) > sc(c2[1]) ? c2[0] : c2[1], lw.clone().addScaledVector(d, -0.04), 36); }
   forgeOut(t, 26, { nailEmpty: true });
-  const tc = k < 0.25 ? 'purple' : 'yellow'; FX.touchCount(k + 1.1, { t0: 0.2 + (k < 0.25 ? 0 : 0.0), at: w, r: 150, color: tc, pace: 'slow', fadeAt: 99, labels: k < 0.25 });
+  const tc = k < 0.25 ? 'purple' : 'yellow'; FX.touchCount(k + 1.1, { t0: 0.2 + (k < 0.25 ? 0 : 0.0), at: LIW, r: 150, color: tc, pace: 'slow', fadeAt: 99, labels: k < 0.25 });
 });
 LI.face0 = [[[0, 'normal, sad, frown']], [at('s018e', 0.6)], [[0, 0.5, -0.3]]];
 // s018e: back to the high corner: two small figures kneeling in the light, the hammer at his chest, her hand on his wrist; the drip keeps time
