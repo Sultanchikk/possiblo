@@ -297,7 +297,7 @@ S(41.8, 43.3, 'c06_s020', 'square', { cam: (t, u) => { const KJ = rig('K', t), J
 // s021 profile two-shot at ground level, the puddle reflecting both; the scale gap reads at once
 S(43.3, 46.4, 'c06_s021', 'square', { cam: (t, u) => { const m = P_IN.clone().lerp(KSTOP, 0.5), d = P_IN.clone().sub(KSTOP).normalize(), pr = V3(-d.y, d.x, 0); look(m.clone().addScaledVector(pr, -6.2).add(V3(0, 0, 1.05)), m.clone().add(V3(0, 0, 1.45)), 22); }   /* from outside the basin at chest height: the rim sits below his knees; Kirito and the lamp post in frame for scale */ });
 // s022 the two hands in one frame: Kirito's gloved right hand foreground left, Vey's stone hand behind right; a warm ghost of Lilia's small hand fades onto Kirito's
-S(46.4, 48.53, 'c06_s022', 'square', { cam: (t, u) => { const kh = KC.o.glR.position.clone(), vh = vey.hands.L.frame.Wr.clone(), e = EASE.io(u), d = vh.clone().sub(kh).setZ(0).normalize(), pr = V3(-d.y, d.x, 0); look(kh.clone().addScaledVector(d, -0.6 + 0.08 * e).addScaledVector(pr, -0.36).add(V3(0, 0, 0.06)), kh.clone().lerp(vh, 0.24).add(V3(0, 0, -0.02)), 24); }   /* his hand with Lilia's ring big in the foreground, Vey's empty hand behind it in the same frame */, dof: 3, fg: () => K_ALL().concat(C_ALL(vey), PARTS.ghost ? [PARTS.ghost.palm, ...PARTS.ghost.f.flat()] : []),
+S(46.4, 48.53, 'c06_s022', 'square', { cam: (t, u) => { const kh = KC.o.glR.position.clone(), vh = vey.hands.L.frame.Wr.clone(), e = EASE.io(u), d = vh.clone().sub(kh).setZ(0).normalize(), pr = V3(-d.y, d.x, 0); look(kh.clone().addScaledVector(d, -0.6 + 0.08 * e).addScaledVector(pr, -0.36).add(V3(0, 0, 0.06)), kh.clone().lerp(vh, 0.24).add(V3(0, 0, -0.02)), 24); }   /* his hand with Lilia's ring big in the foreground, Vey's empty hand behind it in the same frame */, dof: 3, fg: () => K_ALL().concat(C_ALL(vey), PARTS.lghost ? [PARTS.lghost.palm, ...PARTS.lghost.f.flat()] : []),
   ov: (t) => lilGhostRing(t) });
 // s023 the eye strip and the cracked brow: one blink; a dart to Kirito's right hand (hungry), then soft (sad)
 S(48.53, 49.43, 'c06_s023', 'square', { cam: (t, u) => { const J = vAt(storyT(t)), f = ap(J.Mh, 1, 0, 0); look(J.hc.clone().addScaledVector(f, 1.55).add(ap(J.Mh, 0, 0, 0.03)), J.hc.clone().add(ap(J.Mh, 0, 0, 0.03)), 40); }, dof: 3, fg: () => C_ALL(vey).concat([PARTS.crack]) });
@@ -427,13 +427,11 @@ function squareState(t, st) {
 }
 function ghostAt(t, st) {
   const show = (H, on) => CK.handVisible(H, on);
-  const gK = t >= 46.75 && t < 48.53;   /* s022: Lilia's small warm ghost hand settles on Kirito's glove (on Vey's: nothing) */
-  const gOn = (t >= 30.1 && t < 30.7) || gK; show(PARTS.ghost, gOn);
-  if (gK) { const JK = rig('K', t), d = JK.wrR.clone().sub(JK.elR).normalize(), k = EASE.out(clamp((t - 46.75) / 0.4, 0, 1)); CK.poseHand(PARTS.ghost, JK.wrR.clone().addScaledVector(d, 0.02).add(V3(0, 0, 0.05 + 0.12 * (1 - k))), d, V3(0, 0, -1), -1, { RHc: CURL.relax }, 'R', 0.85); }
-  if (gOn && !gK) { const h = vey.hands.R.frame, k = EASE.out(clamp((t - 30.1) / 0.35, 0, 1)); CK.poseHand(PARTS.ghost, h.Wr.clone().add(V3(0, 0, 0.35 * k)), h.d, h.n.clone().negate(), -1, { RHc: CURL.open }, 'R', vScale(st) * 1.25);
+  const gOn = t >= 30.1 && t < 30.7; show(PARTS.ghost, gOn);
+  if (gOn) { const h = vey.hands.R.frame, k = EASE.out(clamp((t - 30.1) / 0.35, 0, 1)); CK.poseHand(PARTS.ghost, h.Wr.clone().add(V3(0, 0, 0.35 * k)), h.d, h.n.clone().negate(), -1, { RHc: CURL.open }, 'R', vScale(st) * 1.25);
     const c = clamp((t - 30.35) / 0.25, 0, 1); PARTS.ghostM.color.copy(hex('#e8eef8').lerp(hex('#a8a49a'), c)); PARTS.ghostM.opacity = 0.55 + 0.4 * c; }
   const lOn = t >= 46.7 && t < 48.53; show(PARTS.lghost, lOn);
-  if (lOn) { const k = EASE.out(clamp((t - 46.7) / 0.6, 0, 1)), J = rig('K', t), d = J.wrR.clone().sub(J.elR).normalize(); PARTS.lghostM.opacity = 0.45 * k * (1 - clamp((t - 48.2) / 0.3, 0, 1));
+  if (lOn) { const k = EASE.out(clamp((t - 46.7) / 0.6, 0, 1)), J = rig('K', t), d = J.wrR.clone().sub(J.elR).normalize(); PARTS.lghostM.opacity = 0.8 * k * (1 - clamp((t - 48.2) / 0.3, 0, 1));
     CK.poseHand(PARTS.lghost, J.wrR.clone().add(V3(0.0, 0.0, 0.02)).addScaledVector(ap(J.Y, 0, 1, 0), 0.05 * (1 - k)), d, ap(J.Y, 0, 1, 0), 1, { LHc: CURL.hold }, 'L', 0.85); }
 }
 function sootAt(t) { const k = t - 53.32; for (const p of PARTS.puffs) { p.sp.visible = k > 0 && k < 0.9; if (!p.sp.visible) continue; const J = CK.rigC(vey, t), nose = J.hc.clone().add(ap(J.Mh, 0.2 * vey.D.headR / 0.2 * vScale(t), 0, 0));
