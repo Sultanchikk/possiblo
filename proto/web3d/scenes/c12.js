@@ -354,6 +354,9 @@ function poseAll(t) {
   GLOVE.userData.p0 = GLOVE.userData.p0 || V3(); glove(t);
 }
 // giant details: ember seams, a crack going dark (s003), a finger that tries to move (s004)
+/* lead: summit rocks so s016 reads as the top of a climb: boulders round and below their feet on the hill's flank */
+const SUMROCKS = [[0.6, 1.2, -0.55, 0.55], [1.3, 0.5, -0.8, 0.7], [-0.3, 1.5, -0.35, 0.45], [1.6, 1.4, -1.1, 0.8]].map(([l, f, dz, r], i) => { const m = M(CK.lumpGeo(r, r * 0.85, r * 0.7, 901 + i, 0.22, 14, 10), BAS, 0.01);
+  const p = LC_AT.clone().addScaledVector(VL, l * 0.6).addScaledVector(VF, f); p.z = LC_AT.z + dz; m.position.copy(p); m.rotation.z = i * 1.3; m.visible = false; return m; });
 let CRACKG = null;
 const VEYARM = CK.toonT('#9a968e', '#4a4640', { map: CK.TX.concrete, ts: 3, rim: '#ffffff', rimAmt: 0.8, mid: '#706c66' });
 const INS_L = new THREE.PointLight(hex('#ffc890'), 0, 12, 1.4); scene.add(INS_L);
@@ -427,6 +430,7 @@ function renderFrame(t) {
   giantLive(t, S); moss(t); puffs(t);
   const cm = S.cam(u); look(cm[0], cm[1], cm[2], cm[3] || 0); cam.updateMatrixWorld();
   const INS = { s001: 260, s003: 40, s004: 40, s012: 6, s019: 5, s020: 5, s023a: 5, s023b: 5, s024: 5, s025: 5, s029: 4, s022: 22, s027: 22, s030: 28, s007: 90 * EASE.io(tr(u, 0.6, 1)) }; INS_L.intensity = INS[S.id] || 0; INS_L.distance = S.id === 's001' ? 45 : S.id < 's005' ? 12 : 3; if (S.id === 's001') INS_L.color.set('#9fb4ff'); else INS_L.color.set('#ffc890'); INS_L.position.copy(cm[0]).add(V3(0, 0, S.id < 's005' ? 2.5 : 0.6));
+  for (const m of SUMROCKS) m.visible = PHASE(t) === 'C';
   if (CRACKG) { CRACKG.visible = S.id === 's003'; if (CRACKG.visible) { const k = clamp((t - 3.25) / 0.45, 0, 1); CRACKG.material.color.set('#ffb050').lerp(new THREE.Color('#140806'), k); } }
   riverLive(t);
   g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.filter = 'none';
