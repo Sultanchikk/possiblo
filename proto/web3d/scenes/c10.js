@@ -157,7 +157,7 @@ const LCOUNT = CK.countKeys(LTALKP, 'R', [5.62, 5.82, 6.02], { down: 6.25 });
 const LRUN3 = runKeysC(6.42, { Tc: 0.56, v: 4.4 / LS, duty: 0.36, lift: 0.2, bob: 0.03, sw: 0.09, lean: 0.26 });
 function lilTalk(t) { if (t < 6.25) { const p = keyed0(LCOUNT, t); return p; }
   // pivot to face downhill (-y), then run: feet re-expressed in the run frame at 6.42
-  return t < 6.42 ? keyed0([[6.25, keyed0(LCOUNT, 6.25)], [6.42, PK(LSTAND, { yaw: -Math.PI / 2 - LYAW + 0.0, lean: 0.2, hz: 0.74, hp: -0.08, LF: [0.12, 0.05], RF: [-0.05, -0.14] }), 'in']], t) : LRUN3(t); }
+  return t < 6.42 ? keyed0([[6.25, (({ _stepL, _stepR, ...q }) => q)(keyed0(LCOUNT, 6.25))], [6.42, PK(LSTAND, { yaw: -Math.PI / 2 - LYAW + 0.0, lean: 0.2, hz: 0.74, hp: -0.08, LF: [0.12, 0.05], RF: [-0.05, -0.14] }), 'in']], t) : LRUN3(t); }
 const lilHomeTalk = t => t < 6.42 ? [LTALK.clone().setZ(GZ(LTALK.x, LTALK.y)), LYAW] : [LTALK.clone().setZ(GZ(LTALK.x, LTALK.y)), -Math.PI / 2];
 SHOT.s002 = (t, tl) => { kUse('s002'); CROWD_ON = 's002'; LIL_ON = true; LIL.home = lilHomeTalk; LIL.keys = lilTalk;
   LIL.face = [[[0, 'normal, frown, dash'], [2.05, 'normal, raised, dash', 0.15], [2.7, 'normal, frown, dash', 0.2], ...LTFACE.filter(k => k[0] > 3)], [2.4], [[1.45, 0.2, 0.3], [2.0, 0.8, -0.3], [2.75, 0.2, 0.3]]];
@@ -206,16 +206,13 @@ SHOT.s007 = (t, tl) => { kUse('s007'); GIANT_ON = true; GIANT.home = [GH0, -Math
   return { cam: [camP, V3(c.x - 0.1, c.y - 0.3, townZ(c.y) + 1.35), 24], shake: t > T_RAM && t < T_RAM + 0.3 ? 0.06 * (1 - (t - T_RAM) / 0.3) : 0,
     post: [runFx(t, 10.6, T_RAM), t2 => FX.swoosh(t2, RAMFX.swoosh), t2 => FX.impactFrame(t2, { t0: T_RAM, at: c, color: '#ffffff', sparkColor: '#ffd8a0' }), t2 => chips(t2, c, T_RAM)],
     over: [t2 => FX.odometer(t2, { t0: T_RAM + 0.12, dur: 0.95, value: 540, suffix: ' kg', at: (() => { const [x, y] = prj(kJ(t2).hc); return [x - 480, y - 210]; })(), size: 104, hold: 0.55 })] }; };
-function chips(t, c, t0) { const k = t - t0; if (k < 0.03 || k > 1.4) return; const [x, y] = prj(c), r = rng(5); g.save(); g.fillStyle = '#1a1210'; g.strokeStyle = '#ff7a2a'; g.lineWidth = 2;
-  for (let i = 0; i < 18; i++) { const an = -Math.PI * (0.1 + 0.8 * r()) + (r() < 0.5 ? 0 : 0), sp = 500 + r() * 900, px = x + Math.cos(an) * sp * k * (r() < 0.5 ? -1 : 1), py = y + Math.sin(an) * sp * k + 1200 * k * k, s = 8 + r() * 16;
-    g.save(); g.translate(px, py); g.rotate(k * (r() * 20 - 10)); g.beginPath(); g.moveTo(-s, -s * 0.4); g.lineTo(s * 0.6, -s * 0.8); g.lineTo(s, s * 0.5); g.lineTo(-s * 0.3, s * 0.7); g.closePath(); g.fill(); g.stroke(); g.restore(); } g.restore(); }
 // ---------------------------------------------------------------- s008: the giant's next step carries him on the shin
 KDEF.s008 = { home: KDEF.s005.home, ground: false, abs: true, pose: t => { const h = ramPose(12.6), k = ss((t - 12.75) / 0.6);
   return add(h, { air: 0.9 * k, LFa: [0.1, 0.12, -0.74], RFa: [-0.12, -0.12, -0.72], lean: h.lean + 0.05 * k, hp: h.hp + 0.2 * k * Math.sin((t - 12.6) * 3) }); } };
 function rideXF(t) { if (!RIDE0) return null; const F = shinFrame(t); const dq = F.q.clone().multiply(RIDE0.q.clone().invert()); return { pivot: RIDE0.a, q: dq, off: F.a.clone().sub(RIDE0.a) }; }
 SHOT.s008 = (t, tl) => { kUse('s008'); GIANT_ON = true; GIANT.home = [GH0, -Math.PI / 2]; GIANT.keys = gStep; KXF = rideXF;
   const gy = 37 - 6, gz = townZ(gy);
-  return { cam: [V3(2.6, 11.5, townZ(11.5) + 0.5), V3(-1.6, 31, gz + 7.5), 16] }; };
+  return { cam: [V3(4.8, 20, townZ(20) + 1.2), V3(-1.8, 33, townZ(33) + 6), 17] }; };
 // ---------------------------------------------------------------- s009a-d: heat climbs the steel arm, the arm sags like toffee
 KDEF.s009a = KDEF.s008;
 SHOT.s009a = (t, tl) => { kUse('s009a'); GIANT_ON = true; GIANT.home = [GH0, -Math.PI / 2]; GIANT.keys = gStep; KXF = rideXF;
@@ -290,9 +287,6 @@ SHOT.s012c = (t, tl) => { kUse('s012c'); TOFF = t2 => t2 < 24.93 ? 0.6 : 0.6 * (
   const f = facing(J), left = V3(-f.y, f.x, 0); const tg = J.wrL.clone().lerp(J.hc, 0.2);
   return { cam: [tg.clone().addScaledVector(f, 0.85).addScaledVector(left, 0.55).add(V3(0, 0, 0.05)), tg, 36], toffee: 1, heat: t < 25.1 ? 1 : 0, dia: pal,
     post: [t2 => { FX.touchCount(t2, Object.assign({ at: pal() }, TC2)); burst(t2, pal(), 24.94); }] }; };
-function burst(t, p, t0) { const k = t - t0; if (k < 0 || k > 0.6) return; const [x, y] = prj(p), r = rng(17); g.save(); g.globalCompositeOperation = 'lighter';
-  for (let i = 0; i < 16; i++) { const a = r() * 6.283, d = 60 + 520 * EASE.out(k / 0.6) * (0.5 + r()), s = (18 + r() * 30) * (1 - k / 0.6); FX.star4(g, x + Math.cos(a) * d, y + Math.sin(a) * d, s, `hsl(${Math.floor(r() * 360)},100%,80%)`); }
-  g.restore(); }
 // ---------------------------------------------------------------- s013-s014: he rises, a clear blazing figure; snap zoom on the faceted face
 KDEF.s013 = { home: [KROLL, KDYAW - 0.25], ground: true, pose: tl => keyed0([[0, add(KNEEL, { LH: [0.3, 0.2, 1.1], cL: 0.95 })], [0.2, add(KNEEL, { LH: [0.3, 0.2, 1.1], cL: 0.95 })], [0.75, KA({ hz: 0.82, lean: 0.06, LF: [0.12, 0.15], RF: [-0.12, -0.14], LH: [0.12, 0.3, 0.9], cL: 1, cR: 1, hp: -0.04 }), 'io']], tl) };
 SHOT.s013 = (t, tl) => { kUse('s013'); const J = kJ(t); flecks(t, J.hip, 4.5, 1); const u = EASE.io(tl / 0.89), f = facing(J), right = V3(f.y, -f.x, 0);
@@ -327,8 +321,6 @@ SHOT.s015b = (t, tl) => { kUse('s015b'); GIANT_ON = true; GIANT.home = [GH15, -M
   return { cam: [cp.clone().add(V3(3.2, -4.2, 10.5)), cp.clone().add(V3(0.1, 0.3, 0.5)), 28], shake: t > T_FIST && t < T_FIST + 0.3 ? 0.25 * (1 - (t - T_FIST) / 0.3) : 0,
     post: [t2 => FX.swoosh(t2, { t0: T_FIST - 0.07, t1: T_FIST, life: 0.45, w: 120, path: s => { GIANT._c.clear(); return CK.rigC(GIANT, T_FIST - 0.07 + 0.07 * s).wrR.clone(); } }), t2 => FX.impactFrame(t2, { t0: T_FIST, at: c, flat: 1, shake: 30 }),
       t2 => shockRing(t2, c, T_FIST)] }; };
-function shockRing(t, c, t0) { const k = (t - t0) / 0.5; if (k < 0 || k > 1) return; const [x, y] = prj(c); g.save(); g.globalAlpha = 1 - k; g.strokeStyle = '#d8ecff'; g.lineWidth = 30 * (1 - k) + 2; g.beginPath(); g.ellipse(x, y, 80 + 900 * EASE.out(k), 80 + 900 * EASE.out(k), 0, 0, 7); g.stroke();
-  const r = rng(9); g.fillStyle = 'rgba(220,235,255,0.8)'; for (let i = 0; i < 60; i++) { const a = r() * 6.283, d = 100 + 950 * EASE.out(k) * (0.6 + 0.4 * r()); g.beginPath(); g.ellipse(x + Math.cos(a) * d, y + Math.sin(a) * d, 6, 3, a, 0, 7); g.fill(); } g.restore(); }
 SHOT.s015c = (t, tl) => { kUse('s015c'); const J = kJ(t), cr = clamp((t - 27.85) / 0.75, 0, 1);
   EMIT.push({ at: () => J.hip.clone().add(ap(J.Mc, 0.15, 0, 0.38)), t0: 27.95, t1: 28.71, n: 12, life: 1.1, rise: 0.6, spread: 0.08, size: 0.08, grow: 4, op: 0.4, col: '#9a9aa4', seed: 55 });
   const f = facing(J), right = V3(f.y, -f.x, 0), tg = J.hip.clone().add(ap(J.Mc, 0.1, 0, 0.32));
@@ -425,7 +417,7 @@ function crowdExtras(t) {
     CASE.quaternion.setFromRotationMatrix(mul(Rz(Math.atan2(f.y, f.x)), Ry(-0.55))); }
 }
 // per-shot crowd filter: lanes that do not cross the two of them in s002 / s003
-const LANE_OK = { s001: ch => Math.abs(ch.rs.x - 0.7) > 0.9, s002: ch => ch.rs.x > 1.3, s003: ch => ch.rs.x > 1.3 || ch.rs.x < -1.7 };
+const LANE_OK = { s001: ch => Math.abs(ch.rs.x - 0.7) > 0.9, s002: ch => ch.rs.x > 1.3, s003: ch => ch.rs.x > 2.3 || ch.rs.x < -1.7 };
 const crowdHome0 = crowdHome;
 
 // ================================================================ load-time fits

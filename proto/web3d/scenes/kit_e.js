@@ -89,7 +89,9 @@ function placeMarks(t) {
 }
 // the sky-iron hammer on his belt (right hip)
 const HAMMER = CK.hammerProp({ len: 0.36 });
-function placeHammer(t) { const J = rig('K', story(t)); HAMMER.position.copy(J.hip).add(ap(J.Mp, 0.02, -0.17, -0.06)); HAMMER.quaternion.setFromRotationMatrix(mul(J.Mp, Rx(Math.PI / 2 + 0.15), Rz(0.2))); }
+let HAMMER_IN_HAND = false;
+function placeHammer(t) { const J = rig('K', story(t)); if (HAMMER_IN_HAND) { const o = KC.o.glL, X = V3(1, 0, 0).applyQuaternion(o.quaternion), Y = V3(0, 1, 0).applyQuaternion(o.quaternion), Z = V3(0, 0, 1).applyQuaternion(o.quaternion);
+    HAMMER.position.copy(o.position).addScaledVector(X, 0.035).addScaledVector(Z, -0.02); HAMMER.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z)); return; } HAMMER.position.copy(J.hip).add(ap(J.Mp, 0.02, -0.17, -0.06)); HAMMER.quaternion.setFromRotationMatrix(mul(J.Mp, Rx(Math.PI / 2 + 0.15), Rz(0.2))); }
 // the curved (toffee) forearm: a tube that replaces the straight forearm while the heated arm sags
 const TOFFEE = M(new THREE.BufferGeometry(), KC.o.faL.material, 0.011); TOFFEE.visible = false;
 // heat glow over the left arm (additive shell, a front that creeps from a contact point)
@@ -104,6 +106,10 @@ const HEATM = new THREE.ShaderMaterial({ uniforms: HEATU, transparent: true, dep
 const HEAT_PARTS = ['uaL', 'faL', 'cuffL', 'glL', 'thL', 'th2L', 'f0aL', 'f0bL', 'f1aL', 'f1bL', 'f2aL', 'f2bL', 'f3aL', 'f3bL'];
 const HEATS = HEAT_PARTS.map(k => { const m = new THREE.Mesh(KC.o[k].geometry, HEATM); m.visible = false; m.renderOrder = 5; scene.add(m); return [k, m]; });
 const HEATT = new THREE.Mesh(TOFFEE.geometry, HEATM); HEATT.visible = false; HEATT.renderOrder = 5; scene.add(HEATT);
+const HEATUR = { uO: { value: V3() }, uR: { value: 0 }, uK: { value: 0 }, uA: { value: 0 } };
+const HEATMR = HEATM.clone(); HEATMR.uniforms = HEATUR;
+const HEATSR = HEAT_PARTS.map(k => k.replace(/L$/, 'R')).map(k => { const m = new THREE.Mesh(KC.o[k].geometry, HEATMR); m.visible = false; m.renderOrder = 5; scene.add(m); return [k, m]; });
+function placeHeatR(on) { for (const [k, m] of HEATSR) { const o = KC.o[k]; m.visible = on && o.visible; if (m.visible) { m.position.copy(o.position); m.quaternion.copy(o.quaternion); m.scale.copy(o.scale); } } }
 function placeHeat(on) { for (const [k, m] of HEATS) { const o = KC.o[k]; m.visible = on && o.visible; if (m.visible) { m.position.copy(o.position); m.quaternion.copy(o.quaternion); m.scale.copy(o.scale); } }
   HEATT.visible = on && TOFFEE.visible; if (HEATT.visible) { HEATT.position.copy(TOFFEE.position); HEATT.quaternion.copy(TOFFEE.quaternion); } }
 function setKVis(v) { for (const o of KPARTS) o.visible = v; HAMMER.visible = v; if (v) { setBare(KC, 'L', true); setBare(KC, 'R', false); KC.o.nl0L.material = GLASSM; for (const n of ['band', 'tail1', 'tail2']) if (KC.o[n]) KC.o[n].visible = false; } if (!v) { for (const m of Object.values(MARKS)) m.visible = false; TOFFEE.visible = false; } }
@@ -174,8 +180,8 @@ function steamFx(t) {
   for (; k < STEAM.length; k++) STEAM[k].visible = false;
 }
 // flame points on Kirito: list of world points + size; flicker
-function flameFx(t, pts) { let k = 0; for (const [p, s, seed] of pts) { if (k >= FLAMES.length) break; const m = FLAMES[k++], fl = 0.75 + 0.25 * Math.sin(t * 31 + seed * 7) + 0.15 * Math.sin(t * 53 + seed * 3);
-    m.position.copy(p); m.scale.set(s * 0.6 * fl, s * (1.1 + 0.4 * Math.sin(t * 23 + seed)), 1); m.material.opacity = 0.85; m.visible = true; }
+function flameFx(t, pts) { let k = 0; for (const [p, s, seed, col] of pts) { if (k >= FLAMES.length) break; const m = FLAMES[k++], fl = 0.75 + 0.25 * Math.sin(t * 31 + seed * 7) + 0.15 * Math.sin(t * 53 + seed * 3);
+    m.position.copy(p); m.scale.set(s * 0.6 * fl, s * (1.1 + 0.4 * Math.sin(t * 23 + seed)), 1); m.material.opacity = 0.85; m.material.color.set(col || '#ffffff'); m.visible = true; }
   for (; k < FLAMES.length; k++) FLAMES[k].visible = false; }
 // rainbow flecks thrown by the diamond body onto the wet road
 const FLECK_N = 260, fleckPos = new Float32Array(FLECK_N * 3), fleckCol = new Float32Array(FLECK_N * 3);
@@ -259,6 +265,15 @@ let RIDE0 = null;
 const SHOT = {};
 SHOT._none = () => ({ cam: [V3(0, 0, 3), V3(0, 10, 3), 30] });
 
+// ---- 2D debris: chips, a sparkle burst, a shock ring over the water
+function chips(t, c, t0) { const k = t - t0; if (k < 0.03 || k > 1.4) return; const [x, y] = prj(c), r = rng(5); g.save(); g.fillStyle = '#1a1210'; g.strokeStyle = '#ff7a2a'; g.lineWidth = 2;
+  for (let i = 0; i < 18; i++) { const an = -Math.PI * (0.1 + 0.8 * r()) + (r() < 0.5 ? 0 : 0), sp = 500 + r() * 900, px = x + Math.cos(an) * sp * k * (r() < 0.5 ? -1 : 1), py = y + Math.sin(an) * sp * k + 1200 * k * k, s = 8 + r() * 16;
+    g.save(); g.translate(px, py); g.rotate(k * (r() * 20 - 10)); g.beginPath(); g.moveTo(-s, -s * 0.4); g.lineTo(s * 0.6, -s * 0.8); g.lineTo(s, s * 0.5); g.lineTo(-s * 0.3, s * 0.7); g.closePath(); g.fill(); g.stroke(); g.restore(); } g.restore(); }
+function burst(t, p, t0) { const k = t - t0; if (k < 0 || k > 0.6) return; const [x, y] = prj(p), r = rng(17); g.save(); g.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 16; i++) { const a = r() * 6.283, d = 60 + 520 * EASE.out(k / 0.6) * (0.5 + r()), s = (18 + r() * 30) * (1 - k / 0.6); FX.star4(g, x + Math.cos(a) * d, y + Math.sin(a) * d, s, `hsl(${Math.floor(r() * 360)},100%,80%)`); }
+  g.restore(); }
+function shockRing(t, c, t0) { const k = (t - t0) / 0.5; if (k < 0 || k > 1) return; const [x, y] = prj(c); g.save(); g.globalAlpha = 1 - k; g.strokeStyle = '#d8ecff'; g.lineWidth = 30 * (1 - k) + 2; g.beginPath(); g.ellipse(x, y, 80 + 900 * EASE.out(k), 80 + 900 * EASE.out(k), 0, 0, 7); g.stroke();
+  const r = rng(9); g.fillStyle = 'rgba(220,235,255,0.8)'; for (let i = 0; i < 60; i++) { const a = r() * 6.283, d = 100 + 950 * EASE.out(k) * (0.6 + 0.4 * r()); g.beginPath(); g.ellipse(x + Math.cos(a) * d, y + Math.sin(a) * d, 6, 3, a, 0, 7); g.fill(); } g.restore(); }
 // story time (no global warp: holds are authored in the keys; the two sticker freezes are applied in renderFrame)
 story = t => t;
 // Kirito's keys: one function for the whole chunk, dispatching to the shot's setup (local time unless abs)
@@ -269,7 +284,7 @@ function kUse(name) { const d = KDEF[name]; HOME.K = [d.home[0].clone(), d.home[
 let LIL_ON = false, GIANT_ON = false, CROWD_ON = null;
 // scene hooks (a chunk overrides what it needs): FRAME.set(sh, t) -> [set, variant]; FRAME.pre(t, sh) before the shot setup (materials, marks);
 // FRAME.crowd(t) poses background people; FRAME.live(t) after the set's live step; FRAME.over(t0) last overlays (stickers)
-const FRAME = { set: () => ['town'], pre: () => {}, crowd: () => {}, live: () => {}, over: () => {} };
+const FRAME = { set: () => ['town'], pre: () => {}, crowd: () => {}, post3d: () => {}, live: () => {}, over: () => {} };
 let FREEZES = [], POPS = [], STICKERS = [], CASTS = [];
 const twarp = t => { for (const [a, d] of FREEZES) if (t >= a && t < a + d) return a; return t; };
 let marksAfter = false;
@@ -281,19 +296,19 @@ function renderFrame(t0) {
   EMIT = []; LIL_ON = GIANT_ON = false; CROWD_ON = null; KGROUND = null; KXF = null; TOFF = () => 0; FLAMEL.intensity = 0;
   FLECKS.visible = false; DIA.visible = DRIP.visible = SPLINT.visible = FOOTPRINT.visible = PUDDLE.visible = CRATER.visible = BEAD.visible = false; for (const m of RINGS) m.visible = false;
   LIL.gl.R.on = 1; LIL.gl.L.on = 1; LIL.hoffV = {}; GIANT.hoffV = {};
-  FRAME.pre(t, sh);
+  HAMMER_IN_HAND = false; FRAME.pre(t, sh);
   const res = (SHOT[sh] || SHOT._none)(t, tl) || {};
   // Kirito
   const kOn = res.k !== false; setKVis(kOn);
   if (kOn) { const J = rig('K', story(t)); poseChar(KC, t); placeMarks(t); placeHammer(t); applyMaterial(t, J);
     const tf = TOFF(t); if (tf > 0) toffeeArm(J, tf); else TOFFEE.visible = false; KC.o.faL.visible = KC.o.cuffL.visible = !(tf > 0);
-    HEATU.uA.value = res.heat || 0; placeHeat((res.heat || 0) > 0); cracksFx((res.crack || 0) > 0, res.crack || 0, J);
+    HEATU.uA.value = res.heat || 0; placeHeat((res.heat || 0) > 0); HEATUR.uA.value = res.heatR || 0; placeHeatR((res.heatR || 0) > 0); cracksFx((res.crack || 0) > 0, res.crack || 0, J);
     if (res.dia) { DIA.visible = true; DIA.position.copy(res.dia()); DIA.rotation.set(t * 3, 0.4, 0.2); } }
-  else { placeHeat(false); cracksFx(false, 0, null); }
+  else { placeHeat(false); placeHeatR(false); cracksFx(false, 0, null); }
   if (res.hammer === false) HAMMER.visible = false;
   setVis(LIL, LIL_ON); if (LIL_ON) CK.pose(LIL, t);
   setVis(GIANT, GIANT_ON); if (GIANT_ON) { CK.poseGiant(GIANT, t); if (res.giantXF) res.giantXF(t); }
-  FRAME.crowd(t);
+  FRAME.crowd(t); FRAME.post3d(t, res);
   steamFx(t); flameFx(t, res.flames || []);
   // camera, set life, render
   if (globalThis.DBGCAM) res.cam = globalThis.DBGCAM(t, res.cam);
