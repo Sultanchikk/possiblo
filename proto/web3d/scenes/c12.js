@@ -300,7 +300,7 @@ const SHOTS = [
   { id: 's017', a: 26.18, b: 27.68, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 1.1).addScaledVector(VL, 0.35).add(V3(0, 0, -0.04)), VHC.clone().addScaledVector(VL, 0.12), 36] },
   { id: 's018', a: 27.68, b: 28.6, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 0.62).addScaledVector(VL, 0.08).add(V3(0, 0, 0.04)), VHC.clone().add(V3(0, 0, 0.04)), 44] },
   { id: 's019', a: 28.6, b: 30.0, v: 'cooling', dof: 1, cam: u => [CHEEK.clone().addScaledVector(VF, 0.62).addScaledVector(VL, -0.3).add(V3(0, 0, -0.08)), CHEEK.clone().addScaledVector(VL, 0.04), 34] },
-  { id: 's020', a: 30.0, b: 32.6, v: 'cooling', dof: 1, ring: ['P'], cam: u => [CHEEK.clone().addScaledVector(VF, 0.52).addScaledVector(VL, -0.22).add(V3(0, 0, -0.06 + 0.02 * u)), CHEEK.clone().addScaledVector(VL, 0.03), 38] },
+  { id: 's020', a: 30.0, b: 32.6, v: 'cooling', dof: 1, cam: u => [CHEEK.clone().addScaledVector(VF, 0.52).addScaledVector(VL, -0.22).add(V3(0, 0, -0.06 + 0.02 * u)), CHEEK.clone().addScaledVector(VL, 0.03), 38] },
   { id: 's021', a: 32.6, b: 34.52, v: 'cooling', cam: u => [MIDC().addScaledVector(VF, 3.8).add(V3(0, 0, 1.0)), MIDC().add(V3(0, 0, -0.3)), 28] },
   { id: 's022', a: 34.52, b: 36.02, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const h = LC_AT.clone().add(V3(0, 0, 1.38)), m = h.clone().lerp(JOIN(), 0.5); return [m.clone().addScaledVector(VF, 1.15).addScaledVector(VL, -1.2).add(V3(0, 0, 0.05)), m, 32]; } },   /* her face and the clasp: the ring's 'One' on screen */
   { id: 's023a', a: 36.02, b: 37.22, v: 'cooling', dof: 1, cam: u => { const J = rig('K', 36.5), p = J.wrR.clone().lerp(J.elR, EASE.io(u)); return [p.clone().addScaledVector(VF, 0.78).add(V3(0, 0, 0.12)), p, 34]; } },
@@ -386,7 +386,7 @@ function buildMoss() { const r = rng(77), pos = new THREE.Vector3(), n = new THR
   for (const L of GI.lumps) { if (!L.m.visible) continue; L.m.updateMatrixWorld(); const P2 = L.m.geometry.attributes.position, N2 = L.m.geometry.attributes.normal, nm = new THREE.Matrix3().getNormalMatrix(L.m.matrixWorld);
     for (let k = 0; k < 14; k++) { const i = Math.floor(r() * P2.count); pos.fromBufferAttribute(P2, i).applyMatrix4(L.m.matrixWorld); n.fromBufferAttribute(N2, i).applyMatrix3(nm).normalize(); if (n.z < 0.15 || pos.z < -0.2) continue;
       const m = new THREE.Mesh(new THREE.CircleGeometry(0.25 + r() * 0.7, 7), MOSSM); m.position.copy(pos).addScaledVector(n, 0.04); m.lookAt(pos.clone().add(n)); scene.add(m); m.visible = false; MOSS.push([m, pos.z]); } } }
-function moss(t) { const on = t >= 4.9 && t < 7.1, front = on ? lerp(-0.5, 15, EASE.io(tr(t, 5.0, 6.9))) : -9; MOSSM.opacity = on ? 0.42 : 0;
+function moss(t) { const on = false /* moss decals dropped in s005 (critic: read as stickers) */, front = on ? lerp(-0.5, 15, EASE.io(tr(t, 5.0, 6.9))) : -9; MOSSM.opacity = on ? 0.42 : 0;
   for (const [m, z] of MOSS) m.visible = on && z < front; }
 // breath fog at the human lips (s023e) and basalt flakes sliding off the softening face (s023d)
 const PUFF = texCanvas(128, 128, (c, w, h) => { const gg = c.createRadialGradient(64, 64, 0, 64, 64, 64); gg.addColorStop(0, 'rgba(255,255,255,.85)'); gg.addColorStop(0.5, 'rgba(255,255,255,.3)'); gg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gg; c.fillRect(0, 0, w, h); });
