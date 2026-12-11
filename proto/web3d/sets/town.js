@@ -9,7 +9,13 @@
 //   ground everywhere off the road: townTerrainH(x, y). Crater rim camera: TOWN_LIVE.rim (east rim, the burnt tree beside it).
 // Where Kirito stands: on the road HOME.K = [V3(x, y, townZ(y)), PI/2 (= uphill)]; on the crater rim z = townTerrainH(x, y).
 // Lava giant (bx-cast) light: TOWN_LIVE.lights.glow (point, high over the road) and .key (directional from uphill) carry the lava light; move them with the giant.
-scene.background = hex('#120810'); scene.fog = new THREE.FogExp2(hex('#3a1a1c'), 0.011);
+const TOWN_ROOT = new THREE.Group(); scene.add(TOWN_ROOT);   // everything the set builds (lights included); townShow(bool) toggles it
+let TOWN_BG = hex('#120810'); const TOWN_FOG = new THREE.FogExp2(hex('#3a1a1c'), 0.011);   // this set's own background and fog; townShow(true) puts them on the scene
+function townAdopt(n0) { for (const o of scene.children.slice(n0)) if (o !== TOWN_ROOT) TOWN_ROOT.add(o); }
+// townShow(v): show or hide the whole set (meshes, lights, live parts) together; showing also sets scene.background/fog and cam.far to this set's.
+//   Use it when a chunk includes several sets (they are built in the same space): hide the others per shot. Without any townShow call the set behaves as before.
+function townShow(v) { TOWN_ROOT.visible = v; if (v) { scene.background = TOWN_BG; scene.fog = TOWN_FOG; cam.far = 1400; cam.updateProjectionMatrix(); } }
+scene.background = TOWN_BG; scene.fog = TOWN_FOG;
 cam.far = 1400;
 const TOWN_SLOPE = 0.07, TOWN_RW = 3.5, TOWN_SW = 2.0, TOWN_BX = TOWN_RW + TOWN_SW;
 const townZ = y => TOWN_SLOPE * y;                               // road height at y
@@ -79,6 +85,19 @@ function townTerrainH(x, y) {
   return Math.max(town + rough * 0.3 * tw, cone + rough + ridge + fine);
 }
 // ---------------------------------------------------------------- the town
+const TOWN_SIDE_TEX = [];
+function townSideTex(k) {   // greyscale plaster for the house side walls (u along the depth, v up); tinted by the house colour
+  if (TOWN_SIDE_TEX[k]) return TOWN_SIDE_TEX[k];
+  return TOWN_SIDE_TEX[k] = texCanvas(512, 512, (c, w, h) => { const r = rng(500 + k); c.fillStyle = '#d8d4cc'; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2500; i++) { c.fillStyle = `rgba(${r() < 0.5 ? '40,34,30' : '255,250,240'},${r() * 0.07})`; c.fillRect(r() * w, r() * h, 2 + r() * 14, 2 + r() * 10); }
+    for (let i = 0; i < 6; i++) { const x = r() * w, y = r() * h * 0.6, rw = 30 + r() * 90; c.fillStyle = 'rgba(90,80,70,.16)'; c.fillRect(x, y, rw, 20 + r() * 50); }   // patched plaster
+    for (let i = 0; i < 24; i++) { const x = r() * w, L = 40 + r() * 200, g2 = c.createLinearGradient(0, 0, 0, L); g2.addColorStop(0, 'rgba(30,26,24,.3)'); g2.addColorStop(1, 'rgba(30,26,24,0)'); c.save(); c.translate(x, r() * h * 0.3); c.fillStyle = g2; c.fillRect(0, 0, 2 + r() * 5, L); c.restore(); }   // rain streaks
+    const dg = c.createLinearGradient(0, h * 0.82, 0, h); dg.addColorStop(0, 'rgba(40,34,30,0)'); dg.addColorStop(1, 'rgba(40,34,30,.55)'); c.fillStyle = dg; c.fillRect(0, h * 0.82, w, h * 0.18);   // damp at the foot
+    const nw = 1 + (k % 2); for (let j = 0; j < nw; j++) { const x = w * (0.3 + j * 0.35) + (r() - 0.5) * 30, y = h * (0.25 + r() * 0.25), ww = 34, wh = 52;
+      c.fillStyle = '#5a5048'; c.fillRect(x - 5, y - 5, ww + 10, wh + 10); c.fillStyle = '#1a1e28'; c.fillRect(x, y, ww, wh); c.fillStyle = '#6a6058'; c.fillRect(x + ww / 2 - 2, y, 4, wh); c.fillRect(x, y + wh / 2 - 2, ww, 4); c.fillStyle = '#efe8dc'; c.fillRect(x - 7, y + wh + 4, ww + 14, 5); }
+    c.fillStyle = 'rgba(30,28,26,.7)'; c.fillRect(w * 0.92, 0, 6, h);   // a downpipe line
+  });
+}
 function townHouse(side, y0, w, d, h, seed, o = {}) {
   const r = rng(seed * 7 + 1), zb = townZ(y0 + w / 2) - 0.25 - w * TOWN_SLOPE * 0.5, xf = side * (TOWN_BX + (o.inset || 0));
   const [tex, glowT] = townHouseTex(w, h + 0.4, seed, { shop: o.shop, litP: o.litP ?? 0.35, shopLit: o.shopLit ?? true });
@@ -86,7 +105,9 @@ function townHouse(side, y0, w, d, h, seed, o = {}) {
   const f = plane(w, h + 0.4, fm, V3(xf, y0 + w / 2, zb + (h + 0.4) / 2), V3(-side, 0, 0)); f.castShadow = true;
   const gm = new THREE.MeshBasicMaterial({ map: glowT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }); TOWN_LIVE.glowMats.push(gm);
   plane(w, h + 0.4, gm, V3(xf - side * 0.015, y0 + w / 2, zb + (h + 0.4) / 2), V3(-side, 0, 0));
-  const body = new THREE.Mesh(new THREE.BoxGeometry(d, w - 0.02, h), toon(TOWN_PAL[seed % TOWN_PAL.length][1], '#1e1418', { rimAmt: 0 })); body.position.set(xf + side * (d / 2 + 0.01), y0 + w / 2, zb + h / 2); body.castShadow = true; body.receiveShadow = true; scene.add(body);
+  const bodyM = toon(TOWN_PAL[seed % TOWN_PAL.length][1], '#1e1418', { rimAmt: 0 });
+  const sideM = toon(TOWN_PAL[seed % TOWN_PAL.length][0], '#241a1c', { map: townSideTex(seed % 5), rimAmt: 0, mid: '#7a6458', step: 0.34 });   // side walls (seen down the gaps and the cross lane): plaster, damp, a small window or two
+  const body = new THREE.Mesh(new THREE.BoxGeometry(d, w - 0.02, h), [bodyM, bodyM, sideM, sideM, bodyM, bodyM]); body.position.set(xf + side * (d / 2 + 0.01), y0 + w / 2, zb + h / 2); body.castShadow = true; body.receiveShadow = true; scene.add(body);
   // gable roof, ridge along the street, eaves over the pavement
   const pitch = 0.62 + r() * 0.15, ov = 0.45, half = d / 2 + ov, L = half / Math.cos(pitch), rh = Math.tan(pitch) * half, zt = zb + h + 0.4, xc = xf + side * d / 2;
   const tt = townTileTex(seed); tt.wrapS = tt.wrapT = THREE.RepeatWrapping; tt.repeat.set(w / 2.5, L / 2.5);
@@ -110,7 +131,7 @@ function townHouse(side, y0, w, d, h, seed, o = {}) {
   if (o.shop) { const sy = y0 + w * 0.5; box(1.3, w - 0.6, 0.06, toon(TOWN_SHUT[seed % TOWN_SHUT.length], '#140c08', { rim: '#ffd0a0' }), [xf - side * 0.65, sy, zb + 3.0], 0.006); }
   return zt + rh;
 }
-function buildTown() {
+function buildTown() { const n0__ = scene.children.length; try {
   const r = rng(13);
   // sky dome (variant gradient painted in townSetVariant)
   TOWN_LIVE.skyM = new THREE.MeshBasicMaterial({ side: THREE.BackSide, fog: false }); const sky = new THREE.Mesh(new THREE.SphereGeometry(1200, 32, 16), TOWN_LIVE.skyM); sky.rotation.x = Math.PI / 2; scene.add(sky);
@@ -204,6 +225,8 @@ function buildTown() {
   { const stT = texCanvas(64, 64, (c) => { const g2 = c.createRadialGradient(32, 32, 0, 32, 32, 32); g2.addColorStop(0, 'rgba(255,255,255,.55)'); g2.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g2; c.fillRect(0, 0, 64, 64); });
     for (let k = 0; k < 60; k++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: stT, transparent: true, depthWrite: false, opacity: 0.2, color: hex('#ffb090') })); scene.add(sp); TOWN_LIVE.steam.push([sp, r(), r(), r()]); }
     TOWN_LIVE.smokeT = stT; }
+
+} finally { townAdopt(n0__); }
 }
 function townHatchback(pos, yaw, col) {
   const G2 = new THREE.Group(); scene.add(G2); G2.position.copy(pos); G2.rotation.z = yaw; G2.rotation.y = 0; G2.rotation.x = 0;
@@ -218,7 +241,7 @@ function townHatchback(pos, yaw, col) {
   return G2;
 }
 // ---------------------------------------------------------------- the volcano + crater (set volcano_crater at the peak)
-function buildVolcano() {
+function buildVolcano() { const n0__ = scene.children.length; try {
   const r = rng(71), P0 = TOWN_VOLC.peak, cr = TOWN_VOLC.crater;
   // one heightfield for the whole backdrop: the slopes around the town rising into the volcano (ridges, gullies, the crater bowl);
   // vertex colours by height (scrub low, ash and rock high); fog-free so the mountain stands over the town at night
@@ -271,6 +294,8 @@ function buildVolcano() {
     { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glT, transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending })); sp.position.copy(P0).add(V3(0, 0, 30)); sp.scale.set(260, 200, 1); scene.add(sp); TOWN_LIVE.lavaExtra.push(sp); TOWN_LIVE.craterGlow = sp; } }
   // smoke column from the crater (lit from below in lava variants)
   for (let k = 0; k < 26; k++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: TOWN_LIVE.smokeT, transparent: true, depthWrite: false, fog: false, opacity: 0.5 })); scene.add(sp); TOWN_LIVE.smoke = (TOWN_LIVE.smoke || []).concat([[sp, r(), r()]]); }
+
+} finally { townAdopt(n0__); }
 }
 
 // ---------------------------------------------------------------- lights and variants
@@ -283,7 +308,7 @@ const TOWN_VARIANTS = {
   sunrise:  { sky: [[0, '#4a6a9a'], [0.42, '#a8b8d0'], [0.5, '#ffd8a0'], [0.53, '#d8b090'], [1, '#5a4a48']], fog: '#d8b8a0', fogD: 0.007, glow: 0, lavaFlow: 0, rain: 0, lamps: 0, wins: 0, warm: 0, sun: 1, grade: 'sunrise', volc: '#e8d0c0' },
 };
 let TOWN_VAR = TOWN_VARIANTS.lava;
-function townLights() {
+function townLights() { const n0__ = scene.children.length; try {
   const L = TOWN_LIVE.lights;
   // lava glow: a hard key from up the road and high (shadows of the houses across the road), plus a broad warm point over the town
   const key = new THREE.DirectionalLight(hex('#ff6a2a'), 2.4); key.position.set(6, 160, 120); key.target.position.set(0, 20, 0); scene.add(key); scene.add(key.target); L.key = key;
@@ -297,10 +322,12 @@ function townLights() {
   { const hT = texCanvas(16, 128, (c, w, h) => { const g2 = c.createLinearGradient(0, 0, 0, h); g2.addColorStop(0, 'rgba(255,255,255,0)'); g2.addColorStop(0.55, 'rgba(255,255,255,.75)'); g2.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g2; c.fillRect(0, 0, w, h); });
     TOWN_LIVE.hazeM = new THREE.MeshBasicMaterial({ map: hT, transparent: true, depthWrite: false, fog: false, opacity: 0 }); const hz = new THREE.Mesh(new THREE.PlaneGeometry(1400, 90), TOWN_LIVE.hazeM); hz.position.set(0, 330, 40); hz.up.set(0, 0, 1); hz.lookAt(V3(0, 0, 40)); scene.add(hz); TOWN_LIVE.haze = hz; }
   const crater = new THREE.PointLight(hex('#ff7a2a'), 0, 48, 1.2); crater.position.copy(TOWN_VOLC.peak).add(V3(0, 0, 2)); scene.add(crater); L.crater = crater;
+
+} finally { townAdopt(n0__); }
 }
 function townSetVariant(name) {
   TOWN_VAR = TOWN_VARIANTS[name]; TOWN.light = name;
-  scene.fog.color = hex(TOWN_VAR.fog); scene.fog.density = TOWN_VAR.fogD; scene.background = hex(TOWN_VAR.sky[1][1]);
+  TOWN_FOG.color = hex(TOWN_VAR.fog); TOWN_FOG.density = TOWN_VAR.fogD; TOWN_BG = hex(TOWN_VAR.sky[1][1]);
   TOWN_LIVE.skyM.map = townSkyTex(TOWN_VAR.sky); TOWN_LIVE.skyM.needsUpdate = true;
   const L = TOWN_LIVE.lights; L.key.intensity = 2.4 * TOWN_VAR.glow + 0.5 * (name === 'dusk' ? 1 : 0); L.key.color = hex(name === 'dusk' ? '#6a7ac8' : name === 'dawn' ? '#a8b0c8' : '#ff6a2a'); if (name === 'dawn') L.key.intensity = 0.9;
   L.glow.intensity = 1600 * TOWN_VAR.glow; L.sun.intensity = 3.2 * TOWN_VAR.sun; L.fill.intensity = name === 'sunrise' ? 0.5 : 0.25; L.vfill.intensity = { dusk: 0.9, dawn: 1.0, rain_red: 0.5, lava: 0, sunrise: 0 }[name]; L.vfill.visible = L.vfill.intensity > 0; for (const m of TOWN_LIVE.flows || []) m.visible = TOWN_VAR.lavaFlow > 0;   // the old flow tongues read as pale ribbons in cool light L.vfill.color = hex(name === 'dawn' ? '#b0b8c8' : '#7a88c8');
@@ -314,6 +341,7 @@ function townSetVariant(name) {
   TOWN_LIVE.rain.visible = TOWN_VAR.rain > 0; TOWN_LIVE.ringM.opacity = 0.18 * TOWN_VAR.rain;
   TOWN_LIVE.asphM.color = hex(name === 'sunrise' ? '#8a8690' : '#46424a'); TOWN_LIVE.asphM.opacity = 1; const wet = TOWN_VAR.rain > 0 || name === 'dawn'; TOWN_LIVE.refl.visible = wet; TOWN_LIVE.asphM.alphaMap = wet ? TOWN_LIVE.asphAlpha : null; TOWN_LIVE.asphM.transparent = wet; TOWN_LIVE.asphM.needsUpdate = true;
   TOWN_LIVE.ringM.color = hex(TOWN_VAR.glow > 0.3 ? '#ffd0c0' : '#c8d4ff'); TOWN_LIVE.rain.material.color = hex(TOWN_VAR.glow > 0.3 ? '#ffb8a0' : '#c0ccff');
+  if (TOWN_ROOT.visible) { scene.background = TOWN_BG; scene.fog = TOWN_FOG; }
 }
 const townNoise = (t, s) => 0.5 + 0.25 * Math.sin(t * 7.3 + s) + 0.15 * Math.sin(t * 13.1 + s * 2.3) + 0.1 * Math.sin(t * 23.7 + s * 0.7);
 function townLive(t) {

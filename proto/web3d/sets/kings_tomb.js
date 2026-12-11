@@ -10,6 +10,12 @@
 //   the sky-iron dagger on his chest (TOMB_LIVE.dagger, blade along x). Torches on the side walls at x = +-3.9.
 //   The balance scale stands on an offering table at (2.9, 2.2, 0.9) (insert c04_s027).
 // Where people stand: mourners kneel round the sarcophagus at |x| 1.4..2.2 or y -0.3; floor z = 0.
+const TOMB_ROOT = new THREE.Group(); scene.add(TOMB_ROOT);   // everything the set builds (lights included); tombShow(bool) toggles it
+let TOMB_BG = hex('#050304'); const TOMB_FOG = new THREE.FogExp2(hex('#1a0e08'), 0.045);   // this set's own background and fog; tombShow(true) puts them on the scene
+function tombAdopt(n0) { for (const o of scene.children.slice(n0)) if (o !== TOMB_ROOT) TOMB_ROOT.add(o); }
+// tombShow(v): show or hide the whole set (meshes, lights, live parts) together; showing also sets scene.background/fog to this set's.
+//   Use it when a chunk includes several sets (they are built in the same space): hide the others per shot. Without any tombShow call the set behaves as before.
+function tombShow(v) { TOMB_ROOT.visible = v; if (v) { scene.background = TOMB_BG; scene.fog = TOMB_FOG; } }
 const TOMB = { lid: 0, scaleTilt: 0 };
 const TOMB_CHEST = V3(0.15, 1.2, 0.92);
 const TOMB_LIVE = { torches: [], flames: [], lights: {} };
@@ -51,9 +57,9 @@ function tombWallTex(wm, hm, seed) {
     const gB = c.createLinearGradient(0, h * 0.7, 0, h); gB.addColorStop(0, 'rgba(40,30,20,0)'); gB.addColorStop(1, 'rgba(40,30,20,.45)'); c.fillStyle = gB; c.fillRect(0, h * 0.7, w, h * 0.3);
   });
 }
-function tombBuild() {
+function tombBuild() { const n0__ = scene.children.length; try {
   const r = rng(301);
-  scene.background = hex('#050304'); scene.fog = new THREE.FogExp2(hex('#1a0e08'), 0.045);
+  scene.background = TOMB_BG; scene.fog = TOMB_FOG;
   const XW = 4, Y0 = -3, Y1 = 5, HT = 4.2;
   const wall = (tex) => toon('#ffffff', '#24140c', { map: tex, rimAmt: 0, mid: '#6a4a30', step: 0.4 });
   // walls (planes facing in), painted on all four sides; the entrance wall has a doorway bricked up with rubble
@@ -139,6 +145,8 @@ function tombBuild() {
       vertexShader: 'varying vec3 vN; varying vec3 vV; varying float vY; void main(){ vY = uv.y; vec4 mv = modelViewMatrix * vec4(position, 1.0); vV = -mv.xyz; vN = normalMatrix * normal; gl_Position = projectionMatrix * mv; }',
       fragmentShader: 'uniform vec3 col; uniform float op; varying vec3 vN; varying vec3 vV; varying float vY; void main(){ float f = abs(dot(normalize(vN), normalize(vV))); float a = pow(f, 2.0) * mix(0.25, 1.0, vY) * op; gl_FragColor = vec4(col * a, 1.0); }' });
     const sh = new THREE.Mesh(cg, mat); sh.rotation.x = Math.PI / 2; sh.position.set(0.05, -1.7, (HT + 3) / 2 - 0.2); scene.add(sh); }
+
+} finally { tombAdopt(n0__); }
 }
 function tombLive(t) {
   // torch flicker, flames, the lid and the scale beam from TOMB, dust in the shaft and round the torches
