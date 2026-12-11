@@ -245,10 +245,10 @@ K_FACE = [[[0, 'calm'], [9.2, 'calm'], [12.9, 'soft', 0.4], [21.6, 'irrit', 0.3]
   [41.0, 'calm', 0.2], [42.25, 'joy', 0.15], [45, 'joy']], [10.2, 14.0, 22.4, 27.3, 29.5, 33.6, 37.0, 39.4, 41.6], [[9.1, 0.4, -0.6], [12.9, 0.3, 0], [21.7, 0.4, -0.6], [26.3, 0.2, -0.3], [36.85, 0.6, 0], [37.9, 0, 0], [40.5, 0.4, -0.7], [43.5, 0, 0]]];
 // ================================================================ live bits: sparks at the blows, steam at the quench, ash puff at the bellows, the falling-star ghost
 const SPK = [];
-function sparks(t) { for (const m of SPK) m.visible = false; const hit = BLOWS.filter(b => t >= b).pop(); if (hit == null || t - hit > 0.6) return; const r = rng(Math.round(hit * 100)), k = t - hit, at = FORGE_ANVIL.clone().add(V3(0.0, 0, 0.9));
+function sparks(t) { for (const m of SPK) m.visible = false; const hit = BLOWS.filter(b => t >= b).pop(); if (hit == null || t - hit > 0.32) return; const r = rng(Math.round(hit * 100)), k = t - hit, at = FORGE_ANVIL.clone().add(V3(0.0, 0, 0.9));
   for (let n = 0; n < 46; n++) { let m = SPK[n]; if (!m) { m = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 1, 4), flatM('#ffd070', 2.2)); scene.add(m); SPK.push(m); }
-    const a = r() * 6.28, sp = 1.5 + r() * 3.2, vz = 1 + r() * 2.6, v = V3(Math.cos(a) * sp, Math.sin(a) * sp, vz), pp = at.clone().addScaledVector(v, k).add(V3(0, 0, -4.9 * k * k)), vel = v.clone().add(V3(0, 0, -9.8 * k));
-    m.position.copy(pp); m.quaternion.setFromUnitVectors(V3(0, 1, 0), vel.clone().normalize()); m.scale.set(1, clamp(vel.length() * 0.02, 0.01, 0.08) * (1 - k * 1.5), 1); m.visible = k < 0.55 * (0.4 + r() * 0.6); } }
+    const a = r() * 6.28, sp = 0.8 + r() * 1.6, vz = 0.6 + r() * 1.6,   /* short, tight fan from the contact point */ v = V3(Math.cos(a) * sp, Math.sin(a) * sp, vz), pp = at.clone().addScaledVector(v, k).add(V3(0, 0, -4.9 * k * k)), vel = v.clone().add(V3(0, 0, -9.8 * k));
+    m.position.copy(pp); m.quaternion.setFromUnitVectors(V3(0, 1, 0), vel.clone().normalize()); m.scale.set(1, clamp(vel.length() * 0.02, 0.01, 0.08) * (1 - k * 1.5), 1); m.visible = k < 0.3 * (0.4 + r() * 0.6); } }
 const PUFF = texCanvas(128, 128, (c, w, h) => { const gg = c.createRadialGradient(64, 64, 0, 64, 64, 64); gg.addColorStop(0, 'rgba(255,255,255,.85)'); gg.addColorStop(0.5, 'rgba(255,255,255,.3)'); gg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gg; c.fillRect(0, 0, w, h); });
 const SPR = Array.from({ length: 30 }, () => { const s2 = new THREE.Sprite(new THREE.SpriteMaterial({ map: PUFF, transparent: true, depthWrite: false })); s2.visible = false; scene.add(s2); return s2; });
 function puffs(t) { SPR.forEach(s2 => s2.visible = false); const r = rng(9);
@@ -302,7 +302,7 @@ function props(t, S) {
   const hm = inF && ph === 'F' && t > 21.6 && t < 24.85; PR.ham.visible = hm; if (hm) inHand(PR.ham, 'R');
   // the blade: on the anvil from 28.25 (filed, then the hand rests by it), in his hand at the nail, then hanging beside the glove
   PR.blade.userData.hot.material.opacity = 0;
-  if (t >= 28.25 && t < 34.8) { PR.blade.visible = true; PR.blade.position.copy(FORGE_ANVIL).add(V3(-0.12, -0.02, 0.9)); PR.blade.rotation.set(0, 0, 0.25); }
+  if (t >= 28.25 && t < 34.8) { PR.blade.visible = true; PR.blade.position.copy(FORGE_ANVIL).add(V3(-0.12, -0.02, 0.848));   /* resting on the anvil face (z 0.84) */ PR.blade.rotation.set(0, 0, 0.25); }
   else if (t >= 34.8 && t < 35.75) { PR.blade.visible = inF; inHand(PR.blade, 'R'); }
   else if (t >= 35.75) { PR.blade.visible = true; PR.blade.position.copy(BLADE_ON_NAIL); PR.blade.rotation.set(Math.PI / 2, -Math.PI / 2 + 0.05, 0); }
   else PR.blade.visible = false;
@@ -331,7 +331,7 @@ function renderFrame(t) {
   if (S.who.includes('LIL') && t > 17.5 && t < 19.5) { const w = t < 18.9 ? tr(t, 17.62, 18.3) : tr(t, 19.0, 19.45), off = t < 18.9 ? ss((t - 18.32) / 0.22) : 0, pt = BOOK.clone().add(V3(0.045 - 0.32 * off, -0.07 + 0.12 * w - 0.08 * off, 0.05 + 0.14 * off));   /* after the line the hand lifts back off the page so it reads */ CK.fit(LIL, 'R', t, pt, CK.palmAt(LIL, 'R'), 1); }
   props(t, S);
   // the bar in the tongs lies ON the anvil face while he hammers (it hung in the air over the barrel): shift the left wrist by the tip error, re-pose
-  if (PR.tongs.visible && t >= 23.0 && t < 24.85 && S.who.includes('K')) { const at = FORGE_ANVIL.clone().add(V3(-0.02, 0, 0.93)), d = V3(), w = env(t, 23.0, 24.85, 0.15);
+  if (PR.tongs.visible && t >= 23.0 && t < 24.85 && S.who.includes('K')) { const at = FORGE_ANVIL.clone().add(V3(-0.02, 0, 0.86)), d = V3(), w = env(t, 23.0, 24.85, 0.15);
     for (let it = 0; it < 3; it++) { d.add(at.clone().sub(PR.tongs.userData.tip())); const dd = d.clone(); KX.ht.L = (tt, J) => [J.wrL.clone().add(dd), w]; cache.clear(); kPose(t); props(t, S); } KX.ht.L = null; }
   sparks(S.set === 'forge' ? t : -9); puffs(t);
   const cm = S.cam(u); let pos = cm[0].clone(); if (S.shake) pos.add(V3(Math.sin(t * 7.3) * 0.02, Math.sin(t * 5.1 + 1) * 0.02, Math.sin(t * 6.2 + 2) * 0.015));
