@@ -375,10 +375,10 @@ shot(at('s012'), 's012', (t, k) => {
     if (KC.marks && KC.marks.parts) for (const n of ['bark', 'barkRip', 'barkFray', 'tung', 'tungRip']) if (KC.marks.parts[n]) KC.marks.parts[n].visible = false;   // the elbow and rib marks read as stickers at this size
     const u = EASE.io((k - 1.9) / 1.48);
     { const B = CK.rigC(BR, t), mid = J.hc.clone().add(B.hc).multiplyScalar(0.5), tg = mid.clone().lerp(J.elL.clone().lerp(J.wrL, 0.28), 0.4);   /* same side as the s011 catch (window end, wall on screen left): no 180-degree jump */
-      look(V3(-0.85 + 0.15 * u, 5.55, 1.75), tg.clone().add(V3(0, 0, 0.02)), 26 + 6 * u); }
+      look(V3(-0.85 + 0.15 * u, 5.4, 1.22), tg.clone().add(V3(0, 0, 0.04)), 26 + 6 * u); }   /* low enough to see Bram's arm rise to the hand on top of the forearm */
     forgeFrame(t, 'night_rain', 14);
     const fl = 0.6 * Math.exp(-(((k - 2.7) / 0.45) ** 2)) * (0.8 + 0.2 * Math.sin(k * 40));   /* Lilia's ghost: clearly there for ~0.5 s */
-    if (fl > 0.02) { const [x, y] = chdXY(wr); g.save(); g.globalAlpha = fl; g.globalCompositeOperation = 'screen'; const gr = g.createRadialGradient(x, y, 0, x, y, 70); gr.addColorStop(0, 'rgba(255,220,120,.9)'); gr.addColorStop(1, 'rgba(255,200,60,0)'); g.fillStyle = gr; g.fillRect(x - 80, y - 80, 160, 160); g.restore();
+    if (fl > 0.02) { const [x, y] = chdXY(J.elL.clone().lerp(J.wrL, 0.28).add(V3(0, 0, 0.055))); g.save(); g.globalAlpha = fl; g.globalCompositeOperation = 'screen'; const gr = g.createRadialGradient(x, y, 0, x, y, 70); gr.addColorStop(0, 'rgba(255,220,120,.9)'); gr.addColorStop(1, 'rgba(255,200,60,0)'); g.fillStyle = gr; g.fillRect(x - 80, y - 80, 160, 160); g.restore();
       g.save(); g.globalAlpha = fl * 2; g.strokeStyle = '#ffc93a'; g.lineWidth = 6; g.shadowColor = '#ffc93a'; g.shadowBlur = 20; g.beginPath(); g.arc(x, y, 62, -1.57, -1.57 + 6.283 * clamp((k - 2.2) / 0.5, 0, 1)); g.stroke(); g.restore(); }
   }
 });
