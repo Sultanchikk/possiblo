@@ -346,8 +346,10 @@ shot('s015', 0, (t, k) => {
 // s016: high top-down over the town, almost a map: windows light up; odometer 4,000 over the roofs; a chalk circle on the bridge; a chalk line along the one road | tilt up the road to the crater, the chalk line racing up it
 function chalkStroke(pts, u, w = 10) { if (u <= 0) return; const n = Math.max(2, Math.floor(pts.length * u)); g.save(); g.strokeStyle = 'rgba(245,240,230,.9)'; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.shadowColor = 'rgba(255,255,255,.6)'; g.shadowBlur = 8;
   g.beginPath(); pts.slice(0, n).forEach(([x, y], i) => { const r = rng(i); const jx = x + (r() - 0.5) * 4, jy = y + (r() - 0.5) * 4; i ? g.lineTo(jx, jy) : g.moveTo(jx, jy); }); g.stroke(); g.restore(); }
+function noLavaYet() { for (const m of TOWN_LIVE.flows || []) m.visible = false; TOWN_LIVE.lava.visible = false; for (const m of TOWN_LIVE.lavaExtra) if (m !== TOWN_LIVE.craterGlow) m.visible = false; }   // s016 comes before the giant rises: only the crater glows
 shot('s016', 0, (t, k) => {
   useSet('town', 'lava'); hideAll();
+  noLavaYet(); TOWN_FOG.density = 0.0032;   /* before the giant rises: no lava on the slope yet; thin fog so the roofs sit on the ground from 120 m */
   const u = EASE.io(k / 4.0); look(V3(-2 + 1 * u, 30 - 2 * u, 120 - 12 * u), V3(0, 46, 0), 28, 0);
   for (const gm of TOWN_LIVE.glowMats) gm.opacity = clamp(k / 2.5, 0.15, 1);
   townOut(t, 16);
@@ -357,6 +359,7 @@ shot('s016', 0, (t, k) => {
 });
 shot('s016', 4.0, (t, k) => {
   useSet('town', 'lava'); hideAll();
+  noLavaYet();
   const u = EASE.io(k / 2.06); look(V3(0.5, -6, townZ(-6) + 6 + 10 * u), V3(0, lerp(40, 600, u), lerp(townZ(40), 330, u)), 24 - 4 * u);
   townOut(t, 17);
   const road = Array.from({ length: 80 }, (_, i) => { const y = -6 + i * 8; return chdXY(V3(0, y, Math.max(townZ(y), townTerrainH(0, y)) + 0.3)); }).filter(p => p[0] > -200 && p[0] < W + 200 && p[1] > -200);
