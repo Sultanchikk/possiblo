@@ -144,6 +144,11 @@ Every session adds what it learned here, so the next session starts smarter. New
 - **The forge exterior has no real volcano.** It is a painted band at r = 150. For "tilt up to the peak", cut to the town set.
 - **The tongs are longer than Bram's reach to the anvil.** With a level grip the handles go through his chest. `BR.gripDir = { L: () => dir }` brings them in from his side.
 - **Accumulated ghosts are 1/n opaque each.** Use 3 passes, not 4, when they must read.
+- (c04 s016, s015) Two black heads one behind the other merge into a two-headed blob; a helper standing between the lens and the hero hides the beat. → Place the second figure BESIDE the hero along the camera's right vector (not along its view line), 3/4 to the lens, and reach from there.
+- (c04 s007) A grindstone filmed along its axle is a flat blob, a blade seen edge-on is a skewer. → Film a wheel face-on to its disc, lay props so their wide side faces the lens, scale small props up for inserts, and put the hand in frame ON the handle (aim the wrist behind and below the grip point).
+- (c04 s019, s008) An object that "breaks" or "pops flat" must show it as geometry or a clear drawn state: two pieces with a gap, a crumpled bowl with lit rim and creases. A hairline or a dark disc reads as nothing (or as a wheel).
+- (c04 s028) A small prop that is the punchline gets lost in wall clutter → a hard light slit on it, the rest darkened, and ~25 % frame height. In `look()` the 3rd argument behaves like focal length: larger = tighter.
+
 ## Chunks c10–c12 (ch-e, 2026-12-11)
 - **Set bleed via include-time adopt:** a set file that adds its root to the scene when it is *included* makes every "grab what the build added" diff empty → the school/square showed in every street/river shot of c11/c12 (two critic rounds blamed "wrong set" before the cause was found) → register the set root explicitly (`SCHOOL_ROOT`, `SQUARE_SET.root`), and check one still per set after any set-file change.
 - **Hands are hip-relative, feet home-relative:** `RH: [RAM.x - 0.5, …]` put the ram hands 11 m ahead → a "two-arm push" instead of a shoulder ram for three rounds (c10 s007) → never put a travel distance into LH/RH.
