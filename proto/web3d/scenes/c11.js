@@ -48,6 +48,7 @@ const T_PUNCH = 40.95, T_TIP = 41.95;
 // ================================================================ props: the tungsten rod, the lava pool, the porch, a crack in the right forearm, the crowd on the bridge
 const ROD = M(geo(...capsuleGeo(0.42, 0.018, 0.018, 12, 3)), toon('#7c7e86', '#26272d', { rim: '#d8dbe4', rimAmt: 0.7, mid: '#55575f' }), 0.003); ROD.visible = false;
 const LAVAPOOL = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.MeshBasicMaterial({ color: hex('#ff6a1a'), transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false })); LAVAPOOL.visible = false; scene.add(LAVAPOOL);
+KNUCKLE_ONLY = true; HAMMER_BY_HEAD = true;   // lead: one glove look s018-s034 (white, orange glow at the knuckles)
 const PORCH = new THREE.Group(); scene.add(PORCH); { const wood = toon('#9a6a3e', '#3a220e', { rim: '#ffc890', rimAmt: 0.8, mid: '#6a4626' });
   const add = (g2, p) => { const m = M(g2, wood, 0.006); PORCH.add(m); m.position.set(...p); return m; };
   add(new THREE.BoxGeometry(1.6, 3.2, 0.12), [0, 0, 0.2]); for (const y of [-1.5, 1.5]) for (const x of [-0.75, 0.75]) add(new THREE.BoxGeometry(0.1, 0.1, 0.3), [x, y, 0.08]);   // deck on short legs on the pavement for (const y of [-1.5, 0, 1.5]) add(new THREE.BoxGeometry(0.1, 0.1, 2.6), [-0.75, y, 1.8]);
@@ -153,7 +154,7 @@ KDEF.s001 = { home: [KT, Math.PI / 2], ground: true, pose: tl => add(GRIP, { LH:
 KDEF.s002 = { home: [KT, Math.PI / 2], ground: true, pose: tl => add(STANDK, { LH: [0.12, 0.27, 0.86] }) };
 KDEF.s003 = KDEF.s002; KDEF.s004a = { home: [KT, Math.PI / 2], ground: true, pose: tl => add(LOOKUP, { LH: [0.12, 0.27, 0.86] }) }; KDEF.s004b = KDEF.s004a; KDEF.s004c = KDEF.s004a;
 // out of the foot: hand first (5.6), then the shoulder, then he walks out (south)
-KDEF.s004d = { home: [V3(KT.x, KT.y - 2.75, KT.z), -Math.PI / 2], ground: true, abs: true, pose: t => { if (t < 6.0) return KA({ hx: -2.5 + 0.9 * ss((t - 5.6) / 0.4), hz: 0.3 + 0.25 * ss((t - 5.6) / 0.4), lean: 0.6, hp: 0.3, LF: [0.25, 0.15], RF: [-0.2, -0.15], LH: [0.45, 0.2, 1.45], cL: 0.1, RH: [0.3, -0.2, 0.7], cR: 0.8, idle: 0 });   /* first: a grey hand breaks out from under the glowing sole, then the shoulder */
+KDEF.s004d = { home: [V3(KT.x, KT.y - 2.75, KT.z), -Math.PI / 2], ground: true, abs: true, pose: t => { if (t < 6.05) return KA({ hz: 0.55 + 0.25 * ss((t - 5.62) / 0.43), lean: 0.25, hp: -0.2, LF: [0.15, 0.15], RF: [-0.15, -0.15], LH: [0.35, 0.22, 1.75], cL: 0.0, RH: [0.25, -0.25, 1.3], cR: 0.5, idle: 0 });   /* first: a grey hand breaks out from under the glowing sole, then the shoulder */
     const w = kWalk(Math.max(0, t - 6.0), { v: 0.95, Tc: 1.15 }); return add(w, { LH: [0.55, 0.42, 1.05], cL: 0.0, lean: 0.22, hp: 0.05, twist: 0.25 }); } };
 KDEF.s004e = { home: KDEF.s004d.home, ground: true, abs: true, pose: t => { const w = kWalk(Math.max(0, t - 5.75), { v: 0.95, Tc: 1.15 }); return add(w, { lean: 0.12, hp: 0.06 }); } };
 const KOD = [KO, -Math.PI / 2 + 0.35];
@@ -167,7 +168,7 @@ KDEF.s010 = { home: KOD, ground: true, abs: true, pose: t => keyed0([[21.18, STA
 const SINKF = t => t < 21.9 ? 0 : -0.14 * ss((t - 21.9) / 0.15);
 KDEF.s011 = { home: [KO, Math.PI / 2], ground: true, abs: true, pose: t => keyed0([[25.56, add(LOOKUP, { hp: -0.7 })], [26.3, add(LOOKUP, { hp: -0.5, yaw: 0.0 })], [26.96, add(STANDK, { yaw: -2.2, hp: -0.1 }), 'io']], t) };
 KDEF.s012 = { home: [KT, Math.PI / 2], ground: true, pose: tl => add(STANDK, { hp: -0.2 }) };
-KDEF.s013 = { home: [V3(KT.x, KT.y - 1.0, KT.z), -Math.PI / 2], ground: true, pose: tl => { const r = kRun(tl, { v: 1.6, Tc: 0.65 }); return add(r, { lean: 0.45 + 0.1 * Math.abs(Math.sin(tl * Math.PI / 0.65)), hp: 0.15 }); } };   /* he runs after it, sinking a little at every step (heavy metal), falling behind */
+KDEF.s013 = { home: [V3(KT.x, KT.y - 1.0, KT.z), -Math.PI / 2], ground: true, pose: tl => { const r = kRun(tl, { v: 1.6, Tc: 0.65 }), ph = Math.sin(tl * 2 * Math.PI / 0.65); return add(r, { lean: 0.45 + 0.1 * Math.abs(ph), hp: 0.15, LH: [0.25 + 0.3 * ph, 0.26, 0.95 + 0.15 * Math.max(0, ph)], RH: [0.25 - 0.3 * ph, -0.26, 0.95 + 0.15 * Math.max(0, -ph)], cL: 0.8, cR: 0.8 }); } };   /* arms pump opposite the legs, hands in front */   /* he runs after it, sinking a little at every step (heavy metal), falling behind */
 KDEF.s014a = KDEF.s013; KDEF.s014b = KDEF.s013; KDEF.s014c = KDEF.s013;
 // river: looks down at the hammer, pulls it, holds it
 KDEF.s015 = { home: [KB0, -2.3], ground: true, abs: true, pose: t => keyed0([[35.53, add(STANDK, { hp: 0.5 })], [35.85, add(STANDK, { hp: 0.55, LH: [0.0, 0.18, 0.78], cL: 0.6 }), 'out'], [36.1, add(STANDK, { hp: 0.5, LH: [0.0, 0.18, 0.8], cL: 1 })], [36.45, add(STANDK, { hp: 0.35, LH: [0.3, 0.22, 1.1], cL: 1 }), 'out'], [99, add(STANDK, { hp: 0.3, LH: [0.32, 0.2, 1.12], cL: 1 })]], t) };
@@ -177,7 +178,7 @@ KDEF.s017 = KDEF.s016; KDEF.s018a = { home: [KB0, -2.3], ground: true, pose: tl 
 const PDIR = Math.atan2(KP.y - KB0.y, KP.x - KB0.x), PLEN = KB0.distanceTo(KP);
 const PUNCH0 = KA({ hx: PLEN, hz: 0.62, lean: 0.35, twist: 0.5, hp: 0.2, LF: [PLEN + 0.35, 0.2], RF: [PLEN - 0.45, -0.16], RH: [0.15, -0.35, 1.3], cR: 1, LH: [0.2, 0.3, 0.9], cL: 1, poleR: [-0.6, -1, 0.2], idle: 0 });
 const PUNCH1 = KA({ hx: PLEN + 0.1, hz: 0.4, lean: 1.0, twist: -0.4, hp: 0.35, LF: [PLEN + 0.35, 0.2], RF: [PLEN - 0.45, -0.16], RH: [0.58, -0.12, 0.1], cR: 1, LH: [-0.1, 0.35, 0.8], cL: 1, poleR: [-0.4, -0.8, -0.4], idle: 0,
-  wR: (() => { const q = KP.clone().add(V3(Math.cos(PDIR) * 0.8, Math.sin(PDIR) * 0.8, 0)); return [q.x, q.y, RGZ(q.x, q.y) - 0.16, 1]; })() });   // the fist goes into the bank to the wrist (world target; it read as hovering)
+  wR: (() => { const q = KP.clone().add(V3(Math.cos(PDIR) * 0.8, Math.sin(PDIR) * 0.8, 0)); return [q.x, q.y, RGZ(q.x, q.y) - 0.45, 1]; })() });   // the fist goes into the bank to the wrist (world target; it read as hovering)
 const punchPose = t => { if (t < 40.15) return add(STANDK, { hp: 0.1, LH: [0.25, 0.22, 1.05], cL: 1, RH: [-0.05, -0.28, 1.1], cR: 1 });
   if (t < 40.72) { const r = kRun(t - 40.15, { v: (PLEN - 0.2) / 0.57, Tc: 0.42 }); return add(r, { hx: Math.min(r.hx, PLEN - 0.2), RH: [-0.15, -0.28, 1.15], cR: 1 }); }
   return keyed0([[40.72, add(PUNCH0, { hx: PLEN - 0.2 })], [T_PUNCH - 0.066, PUNCH0, 'out'], [T_PUNCH, PUNCH1, 'snap'], [99, PUNCH1]], t); };
@@ -241,9 +242,11 @@ SHOT.s004c = (t, tl) => { useGiant('town'); KGROUND = null; HOME.K = [KT.clone()
   const pts = []; for (let i = 0; i < 26; i++) { const r = rng(i), a = r() * 6.28, d = 1.6 + r() * 0.9; pts.push([fp.clone().add(V3(Math.cos(a) * d, Math.sin(a) * d - 0.5, GZ(fp.x, fp.y) - fp.z + 0.2 + r() * 1.2)), 0.9 + r() * 0.7, i, '#ff8a2a']); }
   return { k: false, cam: [V3(fp.x + 3.2, fp.y - 6.5, GZ(fp.x, fp.y - 6.5) + 0.9), fp.clone().add(V3(0, 0, 1.8)), 24], flames: pts }; };
 // ---- s004d-e: a grey hand pushes out of the rock, then he walks out dripping fire
-SHOT.s004d = (t, tl) => { kUse('s004d'); useGiant('town'); const J = kJ(t), p = KC.o.glL.position.clone();
+SHOT.s004d = (t, tl) => { kUse('s004d'); useGiant('town'); const sink = t < 6.05 ? 1.25 * (1 - ss((t - 5.62) / 0.43)) : 0; if (sink > 0) { KGROUND = (x, y) => GZ(x, y) - sink; HOME.K[0].z -= sink; }   /* he climbs up out of the glowing rock: hand first, then the shoulder, then the head */
+  const J = kJ(t), p = KC.o.glL.position.clone();
+  if (t < 6.05) { const gp = V3(p.x, p.y, GZ(p.x, p.y) + 0.012); FOOTPRINT.visible = true; FOOTPRINT.position.copy(gp); FOOTPRINT.rotation.set(Math.atan(TOWN_SLOPE), 0, 0); FOOTPRINT.scale.set(0.9, 0.9, 1); FOOTPRINT.material.opacity = 0.85; }
   const drips = []; for (let i = 0; i < 10; i++) { const r = rng(i + 50); drips.push([p.clone().lerp(J.shL, r()).add(V3(0, 0, 0.05)), 0.12 + 0.08 * r(), i, '#ff7a1a']); }
-  if (t < 6.0) return { noClear: true, cam: [p.clone().add(V3(0.7, -1.3, -0.1)), p.clone().add(V3(0, 0.2, 0.1)), 30], flames: drips };   /* close on the hand coming out */
+  if (t < 6.05) { const gp = V3(p.x, p.y, GZ(p.x, p.y)); const up = ss((t - 5.62) / 0.43); return { noClear: true, cam: [gp.clone().add(V3(0.6, -1.6 - 0.8 * up, 0.45 + 0.5 * up)), gp.clone().add(V3(0, 0, 0.35 + 0.8 * up)), 30], flames: drips }; }   /* low and tight on the glowing rock: the grey hand breaks out of it */
   return { noClear: true, cam: [p.clone().add(V3(0.9, -2.7, 0.15)), p.clone().add(V3(0, 0.4, 0.2)), 30], flames: drips }; };   /* in front of him: the overhanging sole stays behind his head */
 SHOT.s004e = (t, tl) => { kUse('s004e'); useGiant('town'); const J = kJ(t), y = J.hip.y; const drips = []; for (let i = 0; i < 14; i++) { const r = rng(i + 70); drips.push([J.shL.clone().lerp(J.anR, r()).add(V3((r() - 0.5) * 0.2, 0, 0)), 0.1 + 0.08 * r(), i, '#ff7a1a']); }
   steamUp(() => KC.o.glR.position.clone(), 6.5, 7.7, { n: 8, size: 0.06, spread: 0.03, rise: 0.4, col: '#8a8a90' });
@@ -350,7 +353,7 @@ SHOT.s018c = (t, tl) => { MUD.visible = true; { const Jm = rig("K", story(t)); M
 // ---- s019: low side hold after impact: the foot above, the fist buried, a crack runs out; s020 the giant tips, steam, the crowd, he is thrown across
 SHOT.s019 = (t, tl) => { MUD.visible = true; { const Jm = rig("K", story(t)); MUD.position.set(KP.x, KP.y, Math.min(Jm.anL.z, Jm.anR.z) - 0.07); MUD.rotation.x = 0; } kUse('s019'); useGiant('river'); const p = PHIT || KP; steamUp(p.clone(), 41.23, 41.9, { n: 8, size: 0.25, spread: 0.3, rise: 0.5, col: '#6a5040' });
   const fr = KC.o.glR.position.clone(), rt = V3(Math.sin(PDIR), -Math.cos(PDIR), 0), fw = V3(Math.cos(PDIR), Math.sin(PDIR), 0);   /* low on his right side at fist height: the glove buried to the wrist under the sole */
-  return { noClear: true, cam: [fr.clone().addScaledVector(rt, 2.2).addScaledVector(fw, 0.3).add(V3(0, 0, 0.2)), fr.clone().addScaledVector(fw, 0.4).add(V3(0, 0, 0.8)), 20], over: [t2 => { const [x, y] = FX.project(p), k = clamp((t2 - 41.4) / 0.4, 0, 1); g.save(); g.strokeStyle = '#1a0e08'; g.lineWidth = 5; g.beginPath(); g.moveTo(x, y); let px = x, py = y, r = rng(3);
+  return { noClear: true, cam: [fr.clone().addScaledVector(rt, 2.2).addScaledVector(fw, 0.3).add(V3(0, 0, 0.2)), fr.clone().addScaledVector(fw, 0.4).add(V3(0, 0, 0.8)), 20], over: [t2 => chips(t2 + 0.25, fr, 41.23), t2 => {   /* mud and stones in the air from the strike */ const [x, y] = FX.project(p), k = clamp((t2 - 41.4) / 0.4, 0, 1); g.save(); g.strokeStyle = '#1a0e08'; g.lineWidth = 5; g.beginPath(); g.moveTo(x, y); let px = x, py = y, r = rng(3);
     for (let i = 0; i < 12 * k; i++) { px -= 40 + r() * 30; py += (r() - 0.4) * 30; g.lineTo(px, py); } g.stroke(); g.restore(); }] }; };
 SHOT.s020 = (t, tl) => { MUD.visible = true; { const Jm = rig("K", story(t)); MUD.position.set(KP.x, KP.y, Math.min(Jm.anL.z, Jm.anR.z) - 0.07); MUD.rotation.x = 0; } kUse('s020'); useGiant('river'); KXF = FLIGHT; BCROWD_ON = true; LIL_ON = true; LIL.home = [LILB, Math.PI]; LIL.keys = [[0, LILPOSE], [42.7, LILPOSE], [43.0, PK(LILPOSE, { LH: [0.1, 0.25, 1.55], RH: [0.1, -0.25, 1.55] }), 'out']];
   if (t > 42.35) { steamUp(V3(-14, 2, 0), 42.35, 42.9, { n: 60, size: 6, spread: 14, rise: 12, grow: 2.5, op: 0.6, life: 2.0, col: '#f4ecea' }); }
