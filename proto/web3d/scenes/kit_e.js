@@ -307,7 +307,8 @@ function renderFrame(t0) {
   // two passes: the first sets this shot's home and ground and poses Kirito, so the setup can read his hands (KC.o.*) of this very frame
   reset(); let res = (SHOT[sh] || SHOT._none)(t, tl) || {};
   if (res.k !== false) { cache.clear(); poseChar(KC, t); cache.clear(); for (const c of [LIL, GIANT, BRAM, ...CASTS]) c._c.clear(); reset(); res = (SHOT[sh] || SHOT._none)(t, tl) || {}; }
-  // Kirito
+  // Kirito (the hand smear only on real strikes: res.strike)
+  if (typeof SMEAR_MIN !== 'undefined') SMEAR_MIN = res.strike ? 4.5 : 9;
   const kOn = res.k !== false; setKVis(kOn);
   if (kOn) { const J = rig('K', story(t)); poseChar(KC, t); placeMarks(t); placeHammer(t); applyMaterial(t, J);
     const tf = TOFF(t); if (tf > 0) toffeeArm(J, tf); else TOFFEE.visible = false; KC.o.faL.visible = KC.o.cuffL.visible = !(tf > 0);

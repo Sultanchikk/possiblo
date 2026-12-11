@@ -300,7 +300,7 @@ const PIMP = () => { const J = rig('K', T_PUNCH); return KC.o.glR.position.clone
 let PHIT = null;
 SHOT.s018c = (t, tl) => { kUse('s018c'); useGiant('river'); const J = kJ(t); if (!PHIT) { const s0 = rig('K', T_PUNCH + 0.01); PHIT = s0.wrR.clone(); }
   if (t > T_PUNCH) { steamUp(PHIT.clone(), T_PUNCH, T_PUNCH + 0.2, { n: 22, size: 0.4, spread: 0.6, rise: 0.8, col: '#6a5040', op: 0.6, life: 0.9 }); }
-  const cp = above(KP.clone().add(V3(4.6, -2.4, 1.8)), 1.2); return { cam: [cp, J.hip.clone().lerp(RFOOT, 0.2).add(V3(0, 0, 0.9)), 26], shake: t > T_PUNCH && t < T_PUNCH + 0.3 ? 0.12 : 0,
+  const cp = above(KP.clone().add(V3(4.6, -2.4, 1.8)), 1.2); return { strike: 1, cam: [cp, J.hip.clone().lerp(RFOOT, 0.2).add(V3(0, 0, 0.9)), 26], shake: t > T_PUNCH && t < T_PUNCH + 0.3 ? 0.12 : 0,
     post: [t2 => FX.swoosh(t2, { t0: T_PUNCH - 0.066, t1: T_PUNCH, life: 0.4, w: 70, path: s => rig('K', T_PUNCH - 0.066 + 0.066 * s).wrR.clone() }), t2 => FX.impactFrame(t2, { t0: T_PUNCH, at: PHIT || J.wrR, sparkColor: '#d8c8a8' }), t2 => chips(t2, PHIT || J.wrR, T_PUNCH)] }; };
 // ---- s019: low side hold after impact: the foot above, the fist buried, a crack runs out; s020 the giant tips, steam, the crowd, he is thrown across
 SHOT.s019 = (t, tl) => { kUse('s019'); useGiant('river'); const p = PHIT || KP; steamUp(p.clone(), 41.23, 41.9, { n: 8, size: 0.25, spread: 0.3, rise: 0.5, col: '#6a5040' });
