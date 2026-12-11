@@ -323,10 +323,10 @@ shot(1.4, 3.83, 'school', (k, d) => {
   const kk = keys.filter(([tt]) => tt < 0.2 || tt > 0.75).concat([bump(0.32, -0.5), bump(0.5, -0.55), bump(0.72, -0.15)]).sort((x, y) => x[0] - y[0]);
   K(k, [V3(2.45, 10.0, 0), Math.PI], kk, [[[0, 'calm'], [0.25, 'focus', 0.15], [0.8, 'calm', 0.3]], [1.4], [[0, 0, -0.3], [0.9, 0.5, -0.2]]]);
   PROP.door.rotation.z = 1.6 * EASE.out(clamp((k - 0.3) / 0.25, 0, 1)) - 0.95 * ss((k - 1.2) / 0.45) + 0.8 * EASE.back(clamp((k - 1.75) / 0.2, 0, 1));
-  const girl = PROP.kids[0]; girl._c.clear(); girl.home = [V3(3.25, 10.1, 0), Math.PI];
+  const girl = PROP.kids[0]; girl._c.clear(); girl.home = [V3(2.85, 10.05, 0), Math.PI];   /* in the doorway behind him, not behind the leaf */
   const gw = CK.walkKeys(0.35, 0, 6, { L: 0.5, T: 0.42, base: P0({ LH: [0.05, 0.2, 0.9], LHc: CURL.hold }), arm: 0.6 });
   girl.keys = gw.filter(([tt]) => tt <= 1.55).concat([[1.8, PK(kAt(gw, 1.8), { RH: [0.5, -0.12, 1.12], RHc: CURL.open, RHr: 1.4, twist: -0.1 }), 'out'], [2.43, PK(kAt(gw, 2.4), { RH: [0.52, -0.1, 1.12], RHc: CURL.open, RHr: 1.4 })]]);
-  girl.face = [[[0, 'normal, level, dash'], [1.75, 'normal, raised, smile', 0.15]], [0.6, 2.1], [[0, 0, 0], [1.6, 0.3, 0.2]]]; showP(girl, true); CK.pose(girl, k); students(k, [2, 7]);
+  girl.face = [[[0, 'normal, level, dash'], [1.75, 'normal, raised, smile', 0.15]], [0.6, 2.1], [[0, 0, 0], [1.6, 0.3, 0.2]]]; showP(girl, true); CK.pose(girl, k); students(k, [2]);   /* no.7 walked through the door */
   camL(k, d, [V3(-0.95, 11.9, 0.32), V3(1.3, 9.9, 1.2)], [V3(-0.92, 11.8, 0.3), V3(1.0, 9.6, 1.25)], 19);
 });
 // ---------------------------------------------------------------- garage staging (shared by s003-s034)
@@ -688,7 +688,7 @@ function fanKid(i, x, y, yaw, sitting, k, ph) { const ch = PROP.kids[i]; ch._c.c
   ch.face = [[[0, 'normal, sad, o']], [0.9 + i * 0.2], [[0, 0.2, 0.3]]]; showP(ch, true); CK.pose(ch, k); }
 shot(35.02, 38.62, 'school', (k, d) => {
   K(k, SB_H, [[0, SITB]], [[[0, 'sadK']], [1.2, 2.9], [[0, 0.2, -0.6], [1.5, 0.6, -0.4], [2.4, 0.1, -0.7]]]);
-  fanKid(1, -0.4, 20.0, -Math.PI / 2, false, k, 0); fanKid(4, 0.95, 17.4, Math.PI, false, k, 2); fanKid(5, 1.0, 19.6, Math.PI + 0.3, false, k, 4); students(k, [0, 2]);
+  fanKid(1, -0.4, 20.0, -Math.PI / 2, false, k, 0); fanKid(4, 1.05, 19.2, Math.PI, false, k, 2); fanKid(5, 0.35, 20.6, Math.PI + 0.3, false, k, 4); students(k, [0, 2]);
   camL(k, d, [V3(0.95, 16.0, 1.35), V3(-0.95, 18.75, 1.05)], [V3(0.45, 17.2, 1.25), V3(-1.0, 18.65, 1.15)], 26, 32);
   pre(() => { g.save(); g.globalCompositeOperation = 'screen'; const gr = g.createLinearGradient(W, 0, W * 0.3, H); gr.addColorStop(0, 'rgba(255,230,170,0.35)'); gr.addColorStop(1, 'rgba(255,230,170,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore(); });
 });
@@ -791,11 +791,11 @@ shot(54.3, 57.63, 'garage', (k, d) => {
 const COMB = box(0.15, 0.03, 0.008, mat('#2a2a34', '#0a0a10', { rim: '#ffffff' }), [0, 0, 0], 0.002); SETG.school.add(COMB);
 const MIRROR = plane(0.22, 0.3, new THREE.MeshBasicMaterial({ color: hex('#cfe6f4') }), V3(1.38, 12.0, 1.55), V3(-1, 0, 0)); SETG.school.add(MIRROR);
 shot(57.63, 60.9, 'school', (k, d) => {
-  const ch = PROP.kids[3]; ch._c.clear(); ch.home = [V3(0.95, 12.0, 0), 0.05]; const cb = Math.sin(k * 5);
+  const ch = PROP.kids[3]; ch._c.clear(); ch.home = [V3(0.95, 12.0, 0), -1.15];   /* turned 3/4 to us, combing */ const cb = Math.sin(k * 5);
   ch.keys = [[0, P0({ RH: [0.1, -0.1, 1.68 + 0.04 * cb], RHc: CURL.grip, RHr: 0.3, poleR: [0.2, -1, 0.6], LH: [0.05, 0.22, 0.72], hp: -0.08 })]]; ch.face = [[[0, 'normal, level, smile']], [1.4], [[0, 0, 0.1]]]; showP(ch, true); const Jb = CK.pose(ch, k);
   COMB.visible = true; COMB.position.copy(ch.hands.R.palm.position.clone().add(V3(0.0, 0, 0.06))); COMB.rotation.set(0, 0.3, 0.2);
-  const kw = kWalk(0, 6, { T: 0.48, L: 0.55 }); K(k, [V3(-0.5, 15.8, 0), -Math.PI / 2], kw, [[[0, 'calm']], [1.0], [[0, 0, -0.3]]]);
-  look(V3(0.15, 10.6, 1.55), V3(0.6, 12.6, 1.45), 30);
+  const kw = kWalk(0, 6, { T: 0.48, L: 0.55 }); K(k, [V3(-1.5, 15.3, 0), 0.0], kw, [[[0, 'calm']], [1.0], [[0, 0, -0.3]]]);   /* small, crossing the corridor behind the boy */
+  look(V3(0.5, 11.2, 1.75), V3(0.95, 12.15, 1.55), 30);   /* 3/4 on his face, the corridor behind */
   over(() => { const hd = Jb.hc.clone().add(V3(0, 0, 0.1)); const r = rng(5); g.save(); g.strokeStyle = 'rgba(40,24,16,0.85)'; g.lineWidth = 2;
     for (let i = 0; i < 14; i++) { const t0 = (i * 0.21) % 2.6, u = clamp((k - t0) / 1.6, 0, 1); if (u <= 0 || u >= 1) continue; const p2 = hd.clone().add(V3(0.05 + r() * 0.1, (r() - 0.5) * 0.2, -u * 0.9)); const [x, y] = P2(p2);
       const sw = Math.sin(k * 3 + i) * 12; g.beginPath(); g.moveTo(x + sw, y); g.quadraticCurveTo(x + sw + 8, y + 10, x + sw - 4, y + 22); g.stroke(); } g.restore();
