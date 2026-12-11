@@ -435,14 +435,23 @@ SHOT.s032 = (t, tl) => { const b = V3(1.0, 16.5, 0.35); const kick = t > 66.3 ? 
       for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283; g.beginPath(); g.moveTo(x + Math.cos(a) * 20, y + Math.sin(a) * 20); g.lineTo(x + Math.cos(a) * (40 + 120 * k), y + Math.sin(a) * (40 + 120 * k)); g.stroke(); } g.restore(); } }] }; };
 // ---- s033-s034: the fist over a beaten giant; top-down with the bridge and tiny Lilia; his eyes; the fist hesitates
 const LILPOSE2 = PK(LILPOSE, { hp: 0.2, LH: [0.3, 0.2, 1.05] });
-SHOT.s033 = (t, tl) => { kUse('s033'); useGiant('river'); GIANT.face = [[[0, 'normal, sad, dash']], [68.2], [[67.4, 0.1, 0.8]]]; HEATUR.uO.value.copy(kJ(t).shR); HEATUR.uR.value = 1; HEATUR.uK.value = 0.3;
-  const oc = OTS(t, 1.5, 22, 1), fz = KC.o.glR.position.clone(); oc[0].add(V3(0, 0, -0.25)); oc[1] = fz.clone().lerp(gHead(t), 0.35);   /* the raised cracked fist in the top third, the giant's face beyond it */
-  return { cam: oc, heatR: 1, crackR: 1, giantXF: giantLie }; };
-SHOT.s034a = (t, tl) => { kUse('s034a'); useGiant('river'); LIL_ON = true; LIL.home = [LILB, Math.PI]; LIL.keys = [[0, LILPOSE2]]; LIL.face = [[[0, 'normal, sad, dash']], [], []]; BCROWD_ON = true;
-  const J = kJ(t), c = J.hip.clone().lerp(gHead(t), 0.5), u = EASE.io(tl / 1.7); return { cam: [J.hip.clone().add(V3(2.5, -9 - 2 * u, 13 + 3 * u)), J.hip.clone().lerp(gHead(t), 0.35), 30], crackR: 1, giantXF: giantLie }; };
-SHOT.s034b = (t, tl) => { kUse('s034b'); useGiant('river'); GIANT.face = [[[0, 'normal, sad, dash']], [71.0], [[70.4, 0.0, 0.7]]]; const hd = gHead(t), J = kJ(t), d = J.hc.clone().sub(hd).normalize();
-  const fw = gFwd(t); return { k: false, cam: [hd.clone().addScaledVector(fw, 22).add(V3(0, 0, 1.0)), hd.clone().add(V3(0, 0, 0.3)), 24], giantXF: giantLie }; };
-SHOT.s034c = (t, tl) => { kUse('s034c'); useGiant('river'); const J = kJ(t), f = facing(J), right = V3(f.y, -f.x, 0), fist = KC.o.glR.position.clone(); HEATUR.uO.value.copy(J.shR); HEATUR.uR.value = 1; HEATUR.uK.value = 0.25;
+// s033/s034: Kirito stands on the beaten giant's body near the jaw, looking down at its face (lead restage)
+let ONG = null;
+function onGiant() { if (ONG) return ONG; useGiant('river'); GIANT._c.clear(); CK.poseGiant(GIANT, 67.4); const hd = gHead(67.4); GIANT._c.clear(); CK.poseGiant(GIANT, 67.4);
+  const ms = GIANT.lumps.map(L => L.m); ms.forEach(m => m.updateMatrixWorld()); const rc = new THREE.Raycaster(); let best = null;
+  const fa = (() => { const f = gFwd(67.4); return Math.atan2(f.y, f.x); })(); for (let r = 2.5; r <= 10.0 && !best; r += 0.5) for (let i = 0; i < 24; i++) { const a = fa + (i / 23 - 0.5) * 2.0, o = V3(hd.x + Math.cos(a) * r, hd.y + Math.sin(a) * r, hd.z + 12); rc.set(o, V3(0, 0, -1)); const h = rc.intersectObjects(ms, false)[0];
+    if (!h || !h.face) continue; const n = h.face.normal.clone().transformDirection(h.object.matrixWorld); if (n.z < 0.45 || h.point.z > hd.z - 0.3 || h.point.z < hd.z - 9) continue; if (!best || h.point.distanceTo(hd) < best.distanceTo(hd)) best = h.point.clone(); }
+  { let nh = 0, zs = []; for (let i = 0; i < 24; i++) { const a = i / 24 * 6.283; rc.set(V3(hd.x + Math.cos(a) * 4, hd.y + Math.sin(a) * 4, hd.z + 12), V3(0, 0, -1)); const h = rc.intersectObjects(ms, false)[0]; if (h) { nh++; zs.push(h.point.z.toFixed(1)); } } console.log('ong dbg', ms.length, nh, zs.join(' ')); }
+  if (!best) best = hd.clone().add(V3(0, 0, -2)); ONG = { p: best, yaw: Math.atan2(hd.y - best.y, hd.x - best.x), hd }; console.log('onGiant', best.toArray().map(v => v.toFixed(2)).join(','), 'head', hd.toArray().map(v => v.toFixed(2)).join(',')); return ONG; }
+const standOnGiant = () => { const o = onGiant(); HOME.K = [o.p.clone(), o.yaw]; KGROUND = () => o.p.z; };
+SHOT.s033 = (t, tl) => { kUse('s033'); useGiant('river'); standOnGiant(); GIANT._c.clear(); GIANT.face = [[[0, 'normal, sad, dash']], [68.2], [[67.4, 0.1, 0.8]]]; HEATUR.uO.value.copy(kJ(t).shR); HEATUR.uR.value = 1; HEATUR.uK.value = 0.3;
+  const J3 = kJ(t), hd3 = gHead(t), f3 = hd3.clone().sub(J3.hc).setZ(0).normalize(), r3 = V3(f3.y, -f3.x, 0); const oc = [J3.hc.clone().addScaledVector(f3, -4.5).addScaledVector(r3, 2.2).add(V3(0, 0, 2.6)), hd3.clone().lerp(J3.hc, 0.55), 30];   /* high over his shoulder, down past the raised fist onto the beaten face */   /* the raised cracked fist in the top third, the giant's face beyond it */
+  return { cam: oc, noClear: true, heatR: 1, crackR: 1, giantXF: giantLie }; };
+SHOT.s034a = (t, tl) => { kUse('s034a'); useGiant('river'); standOnGiant(); GIANT._c.clear(); LIL_ON = true; LIL.home = [LILB, Math.PI]; LIL.keys = [[0, LILPOSE2]]; LIL.face = [[[0, 'normal, sad, dash']], [], []]; BCROWD_ON = true;
+  const J = kJ(t), c = J.hip.clone().lerp(gHead(t), 0.5), u = EASE.io(tl / 1.7); return { cam: [J.hip.clone().add(V3(16 + 3 * u, -20 - 3 * u, 6 + 2 * u)), J.hip.clone().lerp(gHead(t), 0.3).add(V3(0, 0, -1.5)), 28], noClear: true, crackR: 1, giantXF: giantLie }; };   /* low wide: Kirito tiny on top of the beaten body */
+SHOT.s034b = (t, tl) => { kUse('s034b'); useGiant('river'); standOnGiant(); GIANT._c.clear(); GIANT.face = [[[0, 'normal, sad, dash']], [71.0], [[70.4, 0.0, 0.7]]]; const hd = gHead(t), J = kJ(t), d = J.hc.clone().sub(hd).normalize();
+  const fw = gFwd(t); return { cam: [hd.clone().addScaledVector(fw, 14).add(V3(0, 0, 3.5)), hd.clone().lerp(J.hc, 0.45), 26], noClear: true, giantXF: giantLie }; };   /* the face, Kirito small above it on the body */
+SHOT.s034c = (t, tl) => { kUse('s034c'); useGiant('river'); standOnGiant(); GIANT._c.clear(); const J = kJ(t), f = facing(J), right = V3(f.y, -f.x, 0), fist = KC.o.glR.position.clone(); HEATUR.uO.value.copy(J.shR); HEATUR.uR.value = 1; HEATUR.uK.value = 0.25;
   steamUp(() => KC.o.glR.position.clone().lerp(rig('K', t).elR, 0.5), 71.8, 73.42, { n: 10, size: 0.07, spread: 0.05, rise: 0.4, op: 0.4 });
   return { cam: [fist.clone().addScaledVector(f, 0.95).addScaledVector(right, -0.3).add(V3(0, 0, -0.1)), J.hc.clone().lerp(fist, 0.4), 32], heatR: 1, crackR: 1, giantXF: giantLie }; };
 useGiant("town"); CK.qa([[GIANT, 0, 7.7]]); CK.qa(R14.map(c => [c, 34.0, 35.53])); GT = 0; useGiant("river"); CK.qa([[GIANT, 35.53, 41.9]]); GIANT_ON = false;
