@@ -142,6 +142,7 @@ function buildProps() {
   { const gm = new THREE.MeshBasicMaterial({ color: hex('#bfe6ff'), transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false }); const gp = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.7), gm); gp.position.z = 0.35; gp.rotation.x = Math.PI / 2; PROP.pane.add(gp);
     gp.add(new THREE.LineSegments(new THREE.EdgesGeometry(gp.geometry), new THREE.LineBasicMaterial({ color: hex('#f0fbff') }))); PROP.pane.rotation.x = -0.18; PROP.paneG = gp;
     for (const [x, z] of [[-0.12, 0.6], [0.15, 0.25]]) { const st = new THREE.Mesh(new THREE.PlaneGeometry(0.03, 0.22), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.35, side: THREE.DoubleSide })); st.position.set(x, -0.002, z); st.rotation.set(Math.PI / 2, 0, 0.6); PROP.pane.add(st); } }
+  PROP.paneStand = box(0.6, 0.12, 0.05, mat('#7a5232', '#2a1608'), [0, 0, 0], 0.003); G0.add(PROP.paneStand); PROP.paneStand.geometry.translate(0, 0, 0.025);
   PROP.plank = M(new RoundedBoxGeometry(0.62, 0.1, 0.025, 2, 0.006), mat('#c48a52', '#55331a', { mid: '#93603a' }), 0.003); G0.add(PROP.plank); PROP.plank.position.set(1.35, 5.4, 0.95);
   PROP.cal = new THREE.Group(); G0.add(PROP.cal); PROP.cal.position.set(-1.15, 5.97, 1.75);
   PROP.calT = [0, 1].map(m => texCanvas(256, 340, (c, w, h) => { c.fillStyle = '#f6f2e8'; c.fillRect(0, 0, w, h); c.fillStyle = m ? '#3a7ad8' : '#d83a2a'; c.fillRect(0, 0, w, 120); c.fillStyle = '#ffffff'; c.font = 'bold 64px "PB Display", sans-serif'; c.textAlign = 'center'; c.fillText(m ? 'JULY' : 'JUNE', w / 2, 86);
@@ -205,7 +206,7 @@ function buildProps() {
   PROP.extra = [PROP.flake, PROP.socks, PROP.dog, PROP.duck, PROP.ice, PROP.puddle, PROP.jplank, PROP.glove, PROP.sleeve, PROP.arm, BOOK, PENCIL, NBC];
 }
 function resetProps() { PROP.bag.position.set(0.78, 5.45, 1.08); PROP.ball.position.set(0.12, 5.3, 0.975); PROP.ball.visible = false; PROP.pane.position.set(0.42, 5.72, 0.95); PROP.pane.rotation.set(-0.18, 0, 0); PROP.pane.visible = true;
-  PROP.plank.position.set(1.38, 5.42, 0.96); PROP.plank.rotation.set(0, 0, 0); PROP.plank.visible = true; PROP.cal.visible = true; PROP.cal.position.set(-1.15, 5.97, 1.75); PROP.calP.visible = true; PROP.calP.scale.y = 1; PROP.calP.position.copy(PROP.calP0); PROP.calFlip.visible = false; PROP.calFlip.position.y = -0.005; CRATE.visible = false; COMB.visible = false; window.BULB && 0; KC.o.uaL.material = CLOTHM; KC.o.uaR.material = CLOTHM; glassMode(0); }
+  PROP.plank.position.set(1.38, 5.42, 0.96); PROP.plank.rotation.set(0, 0, 0); PROP.plank.visible = true; PROP.cal.visible = true; PROP.cal.position.set(-1.15, 5.97, 1.75); PROP.calP.visible = true; PROP.calP.scale.y = 1; PROP.calP.position.copy(PROP.calP0); PROP.calFlip.visible = false; PROP.calFlip.position.y = -0.005; CRATE.visible = false; PROP.paneStand.visible = false; COMB.visible = false; window.BULB && 0; KC.o.uaL.material = CLOTHM; KC.o.uaR.material = CLOTHM; glassMode(0); }
 function steam(k, base, spread, n = 14, o = {}) { const r = rng(o.seed || 5); for (let i = 0; i < PROP.steam.length; i++) { const sp = PROP.steam[i]; if (i >= n) { sp.visible = false; continue; }
   const ph = (k * (o.rate || 0.5) + r()) % 1, p = base.clone().add(V3((r() - 0.5) * spread[0], (r() - 0.5) * spread[1], 0));
   sp.position.copy(p.add(V3(Math.sin(k * 1.3 + i) * 0.05 + ph * (o.drift || 0.05), 0, ph * (o.rise || 0.6)))); const s = (o.size || 0.25) * (0.5 + ph); sp.scale.set(s, s, s);
@@ -312,12 +313,12 @@ shot(1.4, 3.83, 'school', (k, d) => {
   const bump = (tt, tw) => { const p0 = kAt(keys, tt); return [tt, add(p0, { twist: tw, RH: [0.12, -0.13, 0.88], poleR: [-0.7, -1.4, 0.3] }), 'io']; };
   const kk = keys.filter(([tt]) => tt < 0.2 || tt > 0.75).concat([bump(0.32, -0.5), bump(0.5, -0.55), bump(0.72, -0.15)]).sort((x, y) => x[0] - y[0]);
   K(k, [V3(2.45, 10.0, 0), Math.PI], kk, [[[0, 'calm'], [0.25, 'focus', 0.15], [0.8, 'calm', 0.3]], [1.4], [[0, 0, -0.3], [0.9, 0.5, -0.2]]]);
-  PROP.door.rotation.z = 1.45 * EASE.out(clamp((k - 0.42) / 0.3, 0, 1)) - 0.95 * ss((k - 1.2) / 0.45) + 0.8 * EASE.back(clamp((k - 1.75) / 0.2, 0, 1));
+  PROP.door.rotation.z = 1.6 * EASE.out(clamp((k - 0.3) / 0.25, 0, 1)) - 0.95 * ss((k - 1.2) / 0.45) + 0.8 * EASE.back(clamp((k - 1.75) / 0.2, 0, 1));
   const girl = PROP.kids[0]; girl._c.clear(); girl.home = [V3(3.25, 10.1, 0), Math.PI];
   const gw = CK.walkKeys(0.35, 0, 6, { L: 0.5, T: 0.42, base: P0({ LH: [0.05, 0.2, 0.9], LHc: CURL.hold }), arm: 0.6 });
   girl.keys = gw.filter(([tt]) => tt <= 1.55).concat([[1.8, PK(kAt(gw, 1.8), { RH: [0.5, -0.12, 1.12], RHc: CURL.open, RHr: 1.4, twist: -0.1 }), 'out'], [2.43, PK(kAt(gw, 2.4), { RH: [0.52, -0.1, 1.12], RHc: CURL.open, RHr: 1.4 })]]);
   girl.face = [[[0, 'normal, level, dash'], [1.75, 'normal, raised, smile', 0.15]], [0.6, 2.1], [[0, 0, 0], [1.6, 0.3, 0.2]]]; showP(girl, true); CK.pose(girl, k); students(k, [2, 7]);
-  camL(k, d, [V3(-0.75, 8.0, 0.32), V3(1.35, 9.95, 1.2)], [V3(-0.72, 8.1, 0.3), V3(1.3, 9.8, 1.25)], 19);
+  camL(k, d, [V3(-0.95, 11.9, 0.32), V3(1.3, 9.9, 1.2)], [V3(-0.92, 11.8, 0.3), V3(1.0, 9.6, 1.25)], 19);
 });
 // ---------------------------------------------------------------- garage staging (shared by s003-s034)
 const KSEAT = [V3(0.3, 4.72, 0), Math.PI / 2];            // Kirito on the stool facing the bench (+y)
@@ -462,12 +463,12 @@ shot(14.95, 16.5, 'garage', (k, d) => {
   const [z, out] = bounceAt(k), land = BOUNCE.filter(b => b[1] === 0 && b[0] > 0.2).map(b => b[0]);
   const step = k < 0.13, pitch = step ? 0 : Math.PI / 2 * ss((k - 0.13) / 0.25);
   const pose = step ? add(KST, { LF: [0.25 * k / 0.13, 0.12], lean: 0.15 * k / 0.13, LH: [0.25, 0.3, 0.95], RH: [0.15, -0.3, 1.0], cL: 0.2, cR: 0.2 }) : add(FLAT, { pitch, hz: lerp(0.8, 0.16, ss((k - 0.13) / 0.25)), air: ss((k - 0.13) / 0.12) });
-  K(k, [V3(0.15, -0.3 - out, z), -Math.PI / 2], [[0, pose]], [[[0, 'joy']], [], []], { bareL: true, mat: RUB, cloth: 0 });
+  K(k, [V3(0.15, 0.15 - out, z), -Math.PI / 2], [[0, pose]], [[[0, 'joy']], [], []], { bareL: true, mat: RUB, cloth: 0 });
   let sq = 1; for (const tl of land) { const dd = k - tl; if (dd > -0.04 && dd < 0.14) sq = Math.min(sq, 1 - 0.55 * Math.exp(-Math.abs(dd) * 30)); }
   if (sq < 1) squash(V3(0.15, -0.3 - out, 0), 1 + (1 - sq) * 0.5, 1 + (1 - sq) * 0.5, sq);
   // Lilia on the driveway counting on her fingers: 1 on the first landing, 2 on the second
   L(k, [V3(1.7, -2.9, 0), Math.PI / 2 + 0.55], CK.countKeys(P0({ hp: -0.15 }), 'L', [land[0] + 0.08, land[1] + 0.08, 9]), [[[0, 'normal, raised, o'], [land[0], 'happy, raised, smile', 0.1]], [1.3], [[0, -0.2, 0.5], [0.5, -0.4, -0.2]]]);
-  const u = EASE.io(clamp(k / d, 0, 1)); look(V3(-2.9, -6.6, lerp(2.6, 1.0, u)), V3(0.5, -0.8, lerp(2.3, 1.5, u)), 20);
+  const u = EASE.io(clamp(k / d, 0, 1)); look(V3(-2.9, -6.6, lerp(4.2, 1.6, u)), V3(0.5, -0.8, lerp(2.6, 1.4, u)), 20);
   // arcs: dotted trail of the body's path (the ghost line), BOING on every landing
   pre(() => { g.save(); g.setLineDash([6, 14]); g.lineWidth = 4; g.strokeStyle = 'rgba(255,230,220,0.55)'; g.beginPath(); for (let kk = 0.13; kk <= k; kk += 0.02) { const [z2, o2] = bounceAt(kk), [x, y] = P2(V3(0.15, -0.3 - o2, z2 + 0.25)); kk < 0.15 ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke(); g.restore(); });
   over(() => { land.slice(0, 2).forEach((tl, i) => popText(k, { t0: tl, dur: 0.45, text: 'BOING', at: P2(V3(0.15, -0.3 - (i ? 1.45 : 0.55), 0.8)).map((v, j) => j < 2 ? v + (j ? -80 : 90) : v), px: 88, col: '#ff7a5a', ang: i ? 0.12 : -0.1 })); });
@@ -515,7 +516,7 @@ shot(19.37, 20.4, 'garage', (k, d) => {
   over(() => GARAGE.moths(19.37 + k));
 });
 shot(20.4, 21.24, 'garage', (k, d) => {
-  const lp = P0({ hp: 0.1, hyw: 0.25, lean: 0.1, RH: [0.22, -0.03, 1.4], RHc: CURL.relax, RHr: 1.2, LHc: CURL.hold, poleR: [-0.4, -1, -0.5] });
+  const lp = P0({ hp: 0.1, hyw: 0.25, lean: 0.1, RH: [0.32, -0.04, 1.3], RHc: CURL.relax, RHr: 1.2, LHc: CURL.hold, poleR: [0.2, -1, -0.8] });
   const J = L(k, LBOOK, [[0, P0({ lean: 0.05, LHc: CURL.hold })], [0.12, lp, 'snap'], [0.84, add(lp, { lean: 0.16, hp: 0.22, hz: 0.77 }), 'io']], [[[0, 'normal, raised, o'], [0.1, 'happy, raised, smile', 0.05]], [], [[0, 0.5, -0.2]]], { ht: { L: holdBook().L } });
   placeBook(J, { pencil: false }); const sh = Math.sin(k * 38) * 0.012 * env(k, 0.12, 0.84); LIL.o.head.position.z += sh; LIL.o.face.position.z += sh;
   const fwd = ap(J.Mh, 1, 0, 0); fwd.z = 0; fwd.normalize(); const hc = J.hc;
@@ -528,7 +529,7 @@ shot(20.4, 21.24, 'garage', (k, d) => {
 const KGLASS_H = [V3(-0.5, 4.93, 0), Math.PI / 2], PANE_AT = V3(-0.62, 5.36, BENCH_Z), PANE_TOUCH = V3(-0.66, 5.355, 1.22);
 const KGT = [[0, add(KST, { LH: [0.42, 0.14, 1.2], cL: 0.85, ixL: 1, prL: 1.45, wfL: 0.1, lean: 0.12, hp: 0.12, hyw: 0.15, poleL: [-0.3, 1, -0.5] })], [9, KST]];
 fitTip(KGT, 0, 'L', KGLASS_H, PANE_TOUCH); KGT[1][1] = Object.assign({}, KGT[0][1]);
-function paneOn() { PROP.pane.visible = true; PROP.pane.position.copy(PANE_AT); PROP.pane.rotation.set(0.0, 0, 0); PROP.cal.position.set(-0.55, 5.965, 1.72); }
+function paneOn() { PROP.paneStand.visible = true; PROP.paneStand.position.copy(PANE_AT); PROP.pane.visible = true; PROP.pane.position.copy(PANE_AT); PROP.pane.rotation.set(0.0, 0, 0); PROP.cal.position.set(-0.55, 5.965, 1.72); }
 function bulbRainbow(cx, cy, r, a) { g.save(); g.globalCompositeOperation = 'screen'; const cols = ['255,60,60', '255,160,40', '255,240,80', '80,255,120', '60,160,255', '160,80,255'];
   cols.forEach((c, i) => { g.strokeStyle = `rgba(${c},${0.55 * a})`; g.lineWidth = r * 0.07; g.beginPath(); g.arc(cx, cy, r * (0.75 + i * 0.07), Math.PI * 1.05, Math.PI * 1.95); g.stroke(); }); g.restore(); }
 // refraction: the region behind the glass chest is redrawn magnified and bent
@@ -678,7 +679,7 @@ function fanKid(i, x, y, yaw, sitting, k, ph) { const ch = PROP.kids[i]; ch._c.c
   ch.face = [[[0, 'normal, sad, o']], [0.9 + i * 0.2], [[0, 0.2, 0.3]]]; showP(ch, true); CK.pose(ch, k); }
 shot(35.02, 38.62, 'school', (k, d) => {
   K(k, SB_H, [[0, SITB]], [[[0, 'sadK']], [1.2, 2.9], [[0, 0.2, -0.6], [1.5, 0.6, -0.4], [2.4, 0.1, -0.7]]]);
-  fanKid(1, -1.08, 20.2, 0, true, k, 0); fanKid(4, 0.95, 17.4, Math.PI, false, k, 2); fanKid(5, 1.0, 19.6, Math.PI + 0.3, false, k, 4); students(k, [0, 2]);
+  fanKid(1, -1.08, 19.3, 0, true, k, 0); fanKid(4, 0.95, 17.4, Math.PI, false, k, 2); fanKid(5, 1.0, 19.6, Math.PI + 0.3, false, k, 4); students(k, [0, 2]);
   camL(k, d, [V3(0.95, 16.0, 1.35), V3(-0.95, 18.75, 1.05)], [V3(0.45, 17.2, 1.25), V3(-1.0, 18.65, 1.15)], 26, 32);
   pre(() => { g.save(); g.globalCompositeOperation = 'screen'; const gr = g.createLinearGradient(W, 0, W * 0.3, H); gr.addColorStop(0, 'rgba(255,230,170,0.35)'); gr.addColorStop(1, 'rgba(255,230,170,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore(); });
 });
@@ -734,15 +735,15 @@ shot(45.6, 47.5, 'garage', (k, d) => {
   over(() => { for (const tt of [0.35, 1.0]) popText(k, { t0: tt, dur: 0.4, text: 'squeak', at: P2(kn.clone().add(V3(0, 0, 0.09))), px: 58, col: '#ffd0c4', ang: -0.2 }); });
 });
 // the elbow out under the half-open door, in the rain
-const DOOR_H = [V3(0.35, 0.55, 0), -Math.PI / 2];
+const DOOR_H = [V3(0.35, 0.6, 0), -Math.PI / 2 + 0.6];
 function rain(k, n = 160, a = 0.55) { const r = rng(Math.floor(k * 30) % 7 + 3); g.save(); g.strokeStyle = `rgba(200,215,255,${a})`; g.lineWidth = 2;
   for (let i = 0; i < n; i++) { const x = r() * W, y = ((r() * H + k * 2600) % (H + 200)) - 100; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 12, y + 60); g.stroke(); } g.restore(); }
 shot(47.5, 50.38, 'garage', (k, d) => {
-  const ext = add(KST, { LH: [0.55, 0.12, 1.08], cL: 0.4, prL: 1.0, lean: 0.12, hp: 0.15, hyw: 0.2, poleL: [-0.2, 1.2, -0.6] });
+  const ext = add(KST, { LH: [0.42, 0.32, 1.32], cL: 0.4, prL: 1.0, lean: 0.12, hp: 0.15, hyw: 0.2, poleL: [-0.6, 1.4, -0.2] });
   const J = K(k, DOOR_H, [[0, ext]], [[[0, 'sadK']], [1.6], [[0, 0.3, -0.5]]], { bareL: true, sleevesUp: true });
   const g2 = clamp((k - 0.4) / 2.2, 0, 1), r2 = rng(17), bz = MARK.bark.position, bq = MARK.bark.quaternion;
   MARK.moss.forEach((m, i) => { const s2 = clamp(g2 * 9 - i, 0, 1); m.visible = s2 > 0; m.scale.setScalar(EASE.back(s2)); const a = r2() * 6.28, rr = 0.012 + r2() * 0.03; m.position.copy(bz.clone().add(V3(Math.cos(a) * rr, Math.sin(a) * rr, 0.014).applyQuaternion(bq))); m.quaternion.copy(bq); });
-  const out = ap(J.Mc, 0, 1, 0); look(bz.clone().addScaledVector(out, 0.42).add(V3(0, -0.15, 0.12)), bz, 42 + 5 * k / d);
+  { const nz = V3(0, 0, 1).applyQuaternion(bq); look(bz.clone().addScaledVector(nz, 0.38).add(V3(0, 0, 0.08)), bz, 40 + 5 * k / d); }
   pre(() => rain(k, 140, 0.45)); over(() => { const [x, y] = P2(bz); g.save(); g.fillStyle = 'rgba(220,235,255,0.9)'; for (let i = 0; i < 4; i++) { const u = ((k * 1.7 + i * 0.27) % 1); g.beginPath(); g.ellipse(x - 40 + i * 30, y - 220 + u * 260, 5, 9, 0, 0, 7); g.fill(); } g.restore(); });
 });
 // ---- s030 (50.38-57.63) "Lilia keeps the list." the notebook cover | tilt down the packed pages, odometer 147 as she circles it | orbit around him under the swinging bulb, a ring pings on each mark
@@ -782,7 +783,7 @@ const COMB = box(0.15, 0.03, 0.008, mat('#2a2a34', '#0a0a10', { rim: '#ffffff' }
 const MIRROR = plane(0.22, 0.3, new THREE.MeshBasicMaterial({ color: hex('#cfe6f4') }), V3(1.38, 12.0, 1.55), V3(-1, 0, 0)); SETG.school.add(MIRROR);
 shot(57.63, 60.9, 'school', (k, d) => {
   const ch = PROP.kids[3]; ch._c.clear(); ch.home = [V3(0.95, 12.0, 0), 0.05]; const cb = Math.sin(k * 5);
-  ch.keys = [[0, P0({ RH: [0.2, -0.05, 1.5 + 0.03 * cb], RHc: CURL.grip, RHr: 0.3, LH: [0.05, 0.22, 0.72], hp: -0.08 })]]; ch.face = [[[0, 'normal, level, smile']], [1.4], [[0, 0, 0.1]]]; showP(ch, true); const Jb = CK.pose(ch, k);
+  ch.keys = [[0, P0({ RH: [0.1, -0.1, 1.68 + 0.04 * cb], RHc: CURL.grip, RHr: 0.3, poleR: [0.2, -1, 0.6], LH: [0.05, 0.22, 0.72], hp: -0.08 })]]; ch.face = [[[0, 'normal, level, smile']], [1.4], [[0, 0, 0.1]]]; showP(ch, true); const Jb = CK.pose(ch, k);
   COMB.visible = true; COMB.position.copy(ch.hands.R.palm.position.clone().add(V3(0.0, 0, 0.06))); COMB.rotation.set(0, 0.3, 0.2);
   const kw = kWalk(0, 6, { T: 0.48, L: 0.55 }); K(k, [V3(-0.5, 15.8, 0), -Math.PI / 2], kw, [[[0, 'calm']], [1.0], [[0, 0, -0.3]]]);
   look(V3(0.15, 10.6, 1.55), V3(0.6, 12.6, 1.45), 30);
