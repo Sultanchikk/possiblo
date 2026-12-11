@@ -43,3 +43,6 @@ Check with full-size stills per shot, a 3 fps strip rendered as stills and the m
 | ch-E | c10, c11, c12 (from ch-F) |
 | lead | core, merges, sound (from bx-sound), final assembly |
 Shut down: ch-A, ch-F, bx-sets, bx-cast, bx-fx, bx-sound (each pushed its work first). Chunk sessions run their own frame critics.
+
+## Video renders (user, 03:42)
+No full video renders until a chunk is at the reference level: a fresh critic round with no weak spots left, plus a clean motion QA. Until then, polish from stills and 3 fps still strips only. At reference: tell the lead, then render, mix, check the frame count and a 1 fps strip, and send it to the user.
