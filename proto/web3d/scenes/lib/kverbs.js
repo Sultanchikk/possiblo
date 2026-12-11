@@ -21,13 +21,13 @@
 // ============================================================================================================================
 export function kverbs(E) {
   const { P, add, V3, clamp, lerp, ss, setBare } = E;
-  const STAND = P({ cL: 0.35, cR: 0.35, hz: 0.85, lean: 0.04, twist: 0.0, hp: 0.04, hyw: 0, LF: [0.06, 0.13], RF: [-0.05, -0.13], LH: [0.04, 0.23, 0.75], RH: [0.04, -0.23, 0.75],
+  const STAND = P({ cL: 0.35, cR: 0.35, hz: 0.81, lean: 0.04, twist: 0.0, hp: 0.04, hyw: 0, LF: [0.06, 0.13], RF: [-0.05, -0.13], LH: [0.04, 0.23, 0.75], RH: [0.04, -0.23, 0.75],
     poleL: [-0.3, 0.6, -1], poleR: [-0.3, -0.6, -1], idle: 1, air: 0, LFa: [0.06, 0.1, -0.84], RFa: [-0.04, -0.1, -0.84] });
   const RELAX = { cL: 0.35, cR: 0.35, ixL: 0, ixR: 0, prL: 0, prR: 0, wfL: 0, wfR: 0, LFz: 0, RFz: 0, stepH: 0.09, air: 0, roll: 0 };
   const K = side => { const s = side || 'R', o = s === 'R' ? 'L' : 'R', sd = s === 'L' ? 1 : -1; return { s, o, sd, H: s + 'H', OH: o + 'H', c: 'c' + s, oc: 'c' + o, ix: 'ix' + s, pr: 'pr' + s, wf: 'wf' + s, opr: 'pr' + o, owf: 'wf' + o, pole: 'pole' + s, opole: 'pole' + o, F: s + 'F', OF: o + 'F' }; };
   // a sequence of poses: steps [[dt, changes, ease], ...] applied cumulatively from base
   function run(t0, base, steps) { let t = t0, p = base; const keys = []; for (const [dt, kw, e] of steps) { t += dt; p = add(p, kw); keys.push([t, p, e || 'io']); } return { keys, end: t, last: p }; }
-  const ft = (b, fwd, lat) => [b.hx + fwd, lat];   // a foot placed relative to where the hips are now
+  const ft = (b, fwd, lat) => [b.hx + fwd, (b.hy || 0) + lat];   // a foot placed relative to where the hips are now
   const R = (t0, base, steps, extra = {}) => Object.assign({ face: [], darts: [], blinks: [], events: [] }, run(t0, base, steps), extra);
   const mir = (v, sd) => [v[0], v[1] * -sd, v[2]];   // write hand targets for the right hand; mirrored for the left
 
@@ -35,9 +35,9 @@ export function kverbs(E) {
   V.stand = (t0, o = {}) => { const b = o.base || STAND; return R(t0, b, [[Math.min(0.5, o.dur ?? 1), Object.assign({}, RELAX, { LH: STAND.LH, RH: STAND.RH, hz: STAND.hz, lean: STAND.lean, hp: STAND.hp, hyw: 0, twist: 0 }), 'io'], [Math.max(0, (o.dur ?? 1) - 0.5), {}, 'lin']]); };
   V.walk = (t0, o = {}) => { const b = o.base || STAND, L = o.L ?? 0.7, T = o.T ?? 0.5, n = o.steps ?? 4, sw = 0.12, keys = []; let lf = b.LF[0], rf = b.RF[0], t = t0; const x0 = b.hx;
     for (let i = 0; i < n; i++) { const left = i % 2 === 0, stance = left ? rf : lf, old = left ? lf : rf, tgt = i === n - 1 ? stance : stance + (i === 0 ? L * 0.5 : L), sg = left ? 1 : -1;
-      keys.push([t + T * 0.5, add(b, Object.assign({}, RELAX, { hz: b.hz + 0.03, hx: x0 + stance + 0.03 - b.RF[0], LF: [left ? (old + tgt) / 2 : lf, sw], RF: [left ? rf : (old + tgt) / 2, -sw], twist: 0, LH: [0.04, 0.24, 0.76], RH: [0.04, -0.24, 0.76] }))]);
+      keys.push([t + T * 0.5, add(b, Object.assign({}, RELAX, { hz: b.hz + 0.03, hx: x0 + stance + 0.03 - b.RF[0], LF: [left ? (old + tgt) / 2 : lf, (b.hy || 0) + sw], RF: [left ? rf : (old + tgt) / 2, (b.hy || 0) - sw], twist: 0, LH: [0.04, 0.24, 0.76], RH: [0.04, -0.24, 0.76] }))]);
       if (left) lf = tgt; else rf = tgt; t += T;
-      keys.push([t, add(b, Object.assign({}, RELAX, { hx: x0 + (lf + rf) / 2 - b.RF[0], hz: b.hz - (i === n - 1 ? 0 : 0.03), LF: [lf, sw], RF: [rf, -sw], twist: i === n - 1 ? 0 : -sg * 0.08,
+      keys.push([t, add(b, Object.assign({}, RELAX, { hx: x0 + (lf + rf) / 2 - b.RF[0], hz: b.hz - (i === n - 1 ? 0 : 0.03), LF: [lf, (b.hy || 0) + sw], RF: [rf, (b.hy || 0) - sw], twist: i === n - 1 ? 0 : -sg * 0.08,
         LH: [i === n - 1 ? 0.04 : -sg * 0.3 + 0.05, 0.24, i === n - 1 ? 0.75 : 0.8], RH: [i === n - 1 ? 0.04 : sg * 0.3 + 0.05, -0.24, i === n - 1 ? 0.75 : 0.8] }))]); }
     return { keys, face: [], darts: [[t0 - 0.1, 0.1, -0.1]], blinks: [], events: [], end: t, last: keys[keys.length - 1][1] }; };
   // touch: bare index fingertip to a point (Kirito-local [fwd, left, height] of the WRIST target), approach slows in the last 0.15 s, hold
@@ -126,12 +126,12 @@ export function kverbs(E) {
     r.events = [{ t: t0 + 0.517, hit: 'swing' }]; r.face = [[t0 - 0.15, 'angry', 0.08]]; return r; };
   // charge: a real run (planted stance foot, the other swings through with a high arc), 15-20 deg lean, big arm pumps, fists
   V.charge = (t0, o = {}) => { const b = add(o.base || STAND, RELAX), n = o.steps ?? 6, L = (o.dist ?? 4) / n, T = 0.2, keys = []; let lf = b.LF[0], rf = b.RF[0], t = t0, x0 = b.hx - (b.LF[0] + b.RF[0]) / 2;
-    const run = { lean: 0.34, hz: b.hz - 0.05, cL: 1, cR: 1, stepH: 0.2, hp: -0.05 };
+    const run = { lean: 0.45, hz: b.hz - 0.06, cL: 1, cR: 1, stepH: 0.2, hp: -0.12 };
     keys.push([t + 0.18, add(b, Object.assign({}, run, { hz: b.hz - 0.1, LH: [-0.1, 0.24, 0.95], RH: [0.25, -0.2, 1.1] })), 'io']); t += 0.18;
     for (let i = 0; i < n; i++) { const left = i % 2 === 0, stance = left ? rf : lf, tgt = stance + (i === 0 ? L * 0.7 : L), sg = left ? 1 : -1;
       if (left) lf = tgt; else rf = tgt; t += T;
       keys.push([t, add(b, Object.assign({}, run, { hx: x0 + (left ? (tgt * 0.55 + stance * 0.45) : (tgt * 0.55 + stance * 0.45)), hz: b.hz - 0.04 + (i % 2) * 0.015, twist: -sg * 0.18,
-        LF: [lf, 0.1], RF: [rf, -0.1], LH: [-sg * 0.36 + 0.06, 0.24, 1.0 + (sg < 0 ? 0.18 : -0.08)], RH: [sg * 0.36 + 0.06, -0.24, 1.0 + (sg > 0 ? 0.18 : -0.08)] })), 'lin']); }
+        LF: [lf, (b.hy || 0) + 0.1], RF: [rf, (b.hy || 0) - 0.1], LH: [-sg * 0.36 + 0.08, 0.24, 0.9 + (sg < 0 ? 0.18 : -0.06)], RH: [sg * 0.36 + 0.08, -0.24, 0.9 + (sg > 0 ? 0.18 : -0.06)] })), 'lin']); }
     return { keys, face: [[t0 - 0.15, 'grit', 0.1]], darts: [[t0 - 0.15, 0, 0]], blinks: [], events: [], end: t, last: keys[keys.length - 1][1] }; };
   V.shoulder_ram = (t0, o = {}) => { const c = V.charge(t0, Object.assign({}, o, { steps: 3, dist: 1.8 })), b = c.last, k = K(o.side);
     const r = R(c.end, b, [[0.1, { twist: k.sd * 0.35, lean: 0.5, [k.H]: [0.12, k.sd * 0.05, 1.12], [k.OH]: [0.14, -k.sd * 0.12, 1.12], hp: 0.35, hyw: -k.sd * 0.2, hz: b.hz - 0.06 }, 'snap'],
@@ -156,7 +156,7 @@ export function kverbs(E) {
     for (let i = 0; i < n; i++) steps.push([0.15, { [k.wf]: 0.5, [k.H]: [0.3, k.sd * 0.2, 1.26] }, 'io'], [0.067, { [k.wf]: -0.6, [k.H]: [0.38, k.sd * 0.2, 1.16] }, 'snap']);
     steps.push([0.4, { [k.H]: STAND[k.H], [k.wf]: 0, [k.pr]: 0 }, 'io']); const r = R(t0, b, steps); r.events = Array.from({ length: n }, (_, i) => ({ t: t0 + 0.35 + i * 0.217 + 0.217, hit: 'flick' })); return r; };
   // float (rubber, helium): rises off the floor, legs dangle, arms out for balance
-  V.float = (t0, o = {}) => { const b = o.base || STAND, h = o.h ?? 0.5, dur = o.dur ?? 2;
+  V.float = (t0, o = {}) => { const b = o.base || STAND, h = o.h ?? 0.7, dur = o.dur ?? 2;
     const r = R(t0, b, [[0.5, { air: 1, hz: b.hz + h * 0.5, LFa: [0.06, 0.1, -0.76], RFa: [-0.02, -0.1, -0.74], LH: [0.1, 0.5, 1.2], RH: [0.1, -0.5, 1.18], cL: 0.2, cR: 0.2, lean: -0.04 }, 'out'],
       [dur * 0.5, { hz: b.hz + h, LFa: [0.08, 0.12, -0.78], RFa: [-0.1, -0.1, -0.82], LH: [0.05, 0.52, 1.26], RH: [0.15, -0.5, 1.12] }, 'io'], [dur * 0.5, { hz: b.hz + h * 0.9, LFa: [-0.02, 0.1, -0.83], RFa: [0.04, -0.12, -0.8], LH: [0.15, 0.5, 1.12], RH: [0.05, -0.52, 1.26] }, 'io']]);
     r.face = [[t0, 'shock', 0.1], [t0 + dur * 0.6, 'joy', 0.4]]; r.darts = [[t0 - 0.1, 0, -0.8]]; return r; };
@@ -168,10 +168,15 @@ export function kverbs(E) {
     const r = R(t0, b, [[0.2, { hz: b.hz - 0.06 }, 'io'], [0.08, { air: 1, LFa: [0.05, 0.12, -0.8], RFa: [-0.05, -0.12, -0.8], LH: [0.0, 0.32, 1.65], RH: [0.0, -0.32, 1.62], cL: 0, cR: 0, hz: b.hz }, 'snap'], [0.6, { LH: [-0.05, 0.36, 1.7], RH: [0.05, -0.34, 1.68] }, 'lin']]);
     r.depth = t => { const u = Math.max(0, t - t0 - 0.2); return Math.min(D, 4.9 * u * u + 0.6 * u); }; r.events = [{ t: t0 + 0.2, hit: 'crash' }]; r.face = [[t0 + 0.05, 'shock', 0.05]]; r.darts = [[t0 + 0.1, 0, 0.9]]; return r; };
 
+  V.settle = (t0, o = {}) => { const b = o.base || STAND, wantL = ft(b, 0.06, 0.13), wantR = ft(b, -0.05, -0.13), keys = []; let t = t0, p = b;
+    const off = (F, w) => Math.hypot(F[0] - w[0], F[1] - w[1]);
+    for (const [F, w] of [['RF', wantR], ['LF', wantL]].sort((x, y) => off(b[y[0]], y[1]) - off(b[x[0]], x[1]))) if (off(p[F], w) > 0.06) { t += 0.22; p = add(p, { [F]: w, hz: STAND.hz, stepH: 0.06 }); keys.push([t, p, 'io']); }
+    return { keys, face: [], darts: [], blinks: [], events: [], end: t, last: p }; };
   // ------------------------------------------------------------------ composing and applying
   function seq(t0, base, list) {
     const A = { keys: [[t0, base]], face: [[t0, 'calm']], darts: [], blinks: [], events: [], drives: [], depths: [], doors: [] }; let t = t0, last = base;
-    for (const [fn, o = {}] of list) { const r = fn(t, Object.assign({ base: last }, o)); A.keys.push(...r.keys); A.face.push(...((r.face && r.face.length) ? r.face : [[t, 'calm', 0.3]])); A.darts.push(...(r.darts || [])); A.blinks.push(...(r.blinks || []));
+    for (const [fn, o = {}] of list) { if (o.settle !== false && fn !== V.settle && last && t > t0) { const st = V.settle(t, { base: last }); if (st.keys.length) { A.keys.push(...st.keys); t = st.end; last = st.last; } }
+      const r = fn(t, Object.assign({ base: last }, o)); A.keys.push(...r.keys); A.face.push(...((r.face && r.face.length) ? r.face : [[t, 'calm', 0.3]])); A.darts.push(...(r.darts || [])); A.blinks.push(...(r.blinks || []));
       A.events.push(...(r.events || [])); if (r.drive) A.drives.push(r.drive); if (r.depth) A.depths.push(r.depth); if (r.door) A.doors.push(r.door); t = r.end + (o.gap ?? 0); last = r.last; }
     A.face.sort((a, b) => a[0] - b[0]); A.darts.sort((a, b) => a[0] - b[0]); A.end = t; A.last = last;
     // natural blinks every 2.5-4 s where none is keyed
@@ -190,9 +195,10 @@ export function kverbs(E) {
   // a pulled-off white glove hanging from the carrying hand (THREE + M + toon from the scene)
   function looseGlove(THREE, M, toon, geo, ellipGeo, capsuleGeo) {
     const W = toon('#f4f1f8', '#a9a2c4', { rim: '#ffe8c8', rimAmt: 0.5 }), g = new THREE.Group(); const add = m => { g.add(m); return m; };
-    add(M(geo(...ellipGeo(0.06, 0.055, 0.02, 18, 10)), W, 0.006)).position.set(0, 0, -0.07);
-    for (let i = 0; i < 4; i++) { const f = add(M(geo(...capsuleGeo(0.075, 0.015, 0.013, 8, 3)), W, 0.004)); f.position.set((i - 1.5) * 0.024, 0, -0.12); f.rotation.x = Math.PI + (i - 1.5) * 0.06; }
-    add(M(geo(...capsuleGeo(0.05, 0.016, 0.014, 8, 3)), W, 0.004)).position.set(0.05, 0, -0.06);
+    add(M(geo(...ellipGeo(0.022, 0.055, 0.06, 18, 10)), W, 0.006)).position.set(0, 0, -0.06);   // palm, upright (thin across x)
+    add(M(geo(...capsuleGeo(0.035, 0.05, 0.045, 12, 3)), W, 0.005)).position.set(0, 0, -0.04);    // cuff
+    for (let i = 0; i < 4; i++) { const f = add(M(geo(...capsuleGeo(0.07, 0.015, 0.013, 8, 3)), W, 0.004)); f.position.set(0.004 * i, (i - 1.5) * 0.026, -0.105); f.rotation.x = Math.PI + (i - 1.5) * 0.12; }
+    const th = add(M(geo(...capsuleGeo(0.05, 0.016, 0.014, 8, 3)), W, 0.004)); th.position.set(0, 0.055, -0.06); th.rotation.x = Math.PI * 0.75;
     return g;
   }
   // motion QA for Kirito (core rig): reach, legs, hand in head
