@@ -442,7 +442,7 @@ shot(43.96, 45.5, 's020a', (k, t) => {
 shot(45.5, 47.71, 's020b', (k, t) => {
   setLook('town'); show('town', 'lilia');
   const cup = t < 46.35; LIL.home = LIL_FAR;
-  LIL.keys = [[0, P0({ LH: [0.3, 0.13, 1.36], RH: [0.3, -0.13, 1.36], hp: 0.08, lean: 0.06 })], [47.0, P0({ LH: [0.3, 0.13, 1.36], RH: [0.3, -0.13, 1.36], hp: 0.08, lean: 0.06 })], [47.35, P0({ LH: [0.12, 0.2, 0.8], RH: [0.12, -0.2, 0.8], LHc: CURL.fist, RHc: CURL.fist, hp: 0.12, lean: 0.12, hx: 0.06 }), 'out']];
+  LIL.keys = [[0, P0({ LH: [0.4, 0.15, 1.32], RH: [0.4, -0.15, 1.32], LHc: CURL.cup, RHc: CURL.cup, LHr: -1.0, RHr: 1.0, hp: -0.06, lean: 0.16, LF: [0.12, 0.11] })], [47.0, P0({ LH: [0.4, 0.15, 1.32], RH: [0.4, -0.15, 1.32], LHc: CURL.cup, RHc: CURL.cup, LHr: -1.0, RHr: 1.0, hp: -0.06, lean: 0.16, LF: [0.12, 0.11] })], [47.35, P0({ LH: [0.12, 0.2, 0.8], RH: [0.12, -0.2, 0.8], LHc: CURL.fist, RHc: CURL.fist, hp: 0.12, lean: 0.12, hx: 0.06 }), 'out']];
   LIL.face = [[[0, lilFace(t)]], [46.1], [[45.5, 0.1, 0.25]]]; LIL._c.clear(); CK.pose(LIL, t); void cup;
   const J = CK.rigC(LIL, t), f = ap(J.Y, 1, 0, 0);
   look(J.hc.clone().addScaledVector(f, 2.4).add(ap(J.Y, 0, 1.7, 0.05)), J.hc.clone().add(ap(J.Y, 0, 0.35, -0.22)), 42);   // from the side, so the houses (not the end of the road) fill the background
