@@ -79,10 +79,10 @@ const stepFrom = gKeys[4][1].RF[0] ?? gKeys[4][1].RF[0], stepFoot = gKeys[6][1].
 const p4 = gKeys[4][1][stepFoot + 'F'][0], p6 = gKeys[6][1][stepFoot + 'F'][0], hy = GY0 + (p4 + p6) / 2 * GS, hxw = (stepFoot === 'L' ? -1 : 1) * 0.14 * GS;
 house(-hxw * 0.2, hy, 5.5, 4.5, 3.6, 0, 99);
 // people with umbrellas for scale (foreground, looking up)
-const PEOPLE = [0, 1, 2, 3].map(i => CK.townsfolk(20 + i, { umbrella: true, home: [V3(2.2 + i * 1.5 + (i % 2) * 0.4, hy + 21 + (i % 2) * 1.8, 0), -Math.PI / 2 + 0.5 + (i - 1.5) * 0.25],
+const PEOPLE = [0, 1, 2, 3].map(i => CK.townsfolk(20 + i, { umbrella: true, home: [V3(1.2 + i * 1.3 + (i % 2) * 0.4, hy + 27 + (i % 2) * 1.2, 0), -Math.PI / 2 - 0.25 + (i - 1.5) * 0.2],
   keys: (() => { const U = { RH: [0.22, -0.16, 1.12], RHc: CURL.grip, RHa: 1.35 }, a = P0(Object.assign({ hp: -0.45 }, U)), d = 0.05 * i;
     return [[0, a], [3.33 + d, a], [3.45 + d, P0(Object.assign({ hp: -0.6, lean: -0.15, hx: -0.12, RF: [-0.3, -0.12], LH: [0.2, 0.3, 1.0], LHc: CURL.open }, U)), 'snap'], [4.1 + d, P0(Object.assign({ hp: -0.55, lean: -0.06, hx: -0.15, RF: [-0.3, -0.12], LH: [0.1, 0.24, 0.85] }, U)), 'out']]; })(),
-  face: [[[0, 'wide, raised, o']], [], [[0, 0, 0.8]]] }));
+  face: [[[0, 'normal, raised, o'], [3.22 + 0.05 * i, 'wide, raised, shout', 0.06], [4.0 + 0.05 * i, 'wide, sad, o', 0.3]], [1.6 + i * 0.3], [[0, 0, 0.8], [3.2 + 0.05 * i, 0.3, 0.9]]] }));
 for (const p of PEOPLE) { p.held.R.userData.gz = 0.035; p.grip = { R: true }; }
 // Vey (3 m) by the lamppost, Kirito near; at 10.2 Vey grips the post and holds; by 12.2 the post is gone into him and he stands 4 m
 const VX = -6.5, VYp = 48;
@@ -112,7 +112,7 @@ const rigC2 = t => CK.rigC(G1, t);
 // ---------------------------------------------------------------- cameras, grade, render
 function camFor(t) {
   const J = CK.rigC(G1, t);
-  if (t < 4.6) return [V3(5.5, hy + 30, 1.2), V3(0, hy - 4, 11 + t * 0.3), 20];
+  if (t < 4.6) return [V3(5.5, hy + 34, 1.1), V3(-1.5, hy, 9 + t * 0.4), 22];
   if (t < 6.4) { const hc = J.hc, f = ap(J.Mh, 1, 0, 0); return [hc.clone().addScaledVector(f, 13).add(V3(1.5, 0, -2.5 - (t - 4.6) * 0.4)), hc.clone().add(V3(0, 0, 0.6)), 40]; }
   if (t < 9) { const hc = J.hc; return [hc.clone().add(V3(9, 27, -12)), hc.clone().add(V3(0, 0, -4.5)), 30]; }
   return [V3(VX + 1.5, VYp - 8.4, 1.3), V3(VX + 1.2, VYp - 0.6, 2.2), 25];
