@@ -288,11 +288,12 @@ function renderFrame(t0) {
   cache.clear(); for (const c of [LIL, GIANT, BRAM, ...CASTS]) c._c.clear();
   const [s0, s1, sh] = shotAt(t), tl = t - s0;
   const [setName, setVar] = FRAME.set(sh, t); useSet(setName, setVar);
-  EMIT = []; LIL_ON = GIANT_ON = false; CROWD_ON = null; KGROUND = null; KXF = null; TOFF = () => 0; FLAMEL.intensity = 0;
-  FLECKS.visible = false; DIA.visible = DRIP.visible = SPLINT.visible = FOOTPRINT.visible = PUDDLE.visible = CRATER.visible = BEAD.visible = false; for (const m of RINGS) m.visible = false;
-  LIL.gl.R.on = 1; LIL.gl.L.on = 1; LIL.hoffV = {}; GIANT.hoffV = {};
-  HAMMER_IN_HAND = false; FRAME.pre(t, sh);
-  const res = (SHOT[sh] || SHOT._none)(t, tl) || {};
+  const reset = () => { EMIT = []; LIL_ON = GIANT_ON = false; CROWD_ON = null; KGROUND = null; KXF = null; TOFF = () => 0; FLAMEL.intensity = 0;
+    FLECKS.visible = false; DIA.visible = DRIP.visible = SPLINT.visible = FOOTPRINT.visible = PUDDLE.visible = CRATER.visible = BEAD.visible = false; for (const m of RINGS) m.visible = false;
+    LIL.gl.R.on = 1; LIL.gl.L.on = 1; LIL.hoffV = {}; GIANT.hoffV = {}; HAMMER_IN_HAND = false; FRAME.pre(t, sh); };
+  // two passes: the first sets this shot's home and ground and poses Kirito, so the setup can read his hands (KC.o.*) of this very frame
+  reset(); let res = (SHOT[sh] || SHOT._none)(t, tl) || {};
+  if (res.k !== false) { cache.clear(); poseChar(KC, t); cache.clear(); for (const c of [LIL, GIANT, BRAM, ...CASTS]) c._c.clear(); reset(); res = (SHOT[sh] || SHOT._none)(t, tl) || {}; }
   // Kirito
   const kOn = res.k !== false; setKVis(kOn);
   if (kOn) { const J = rig('K', story(t)); poseChar(KC, t); placeMarks(t); placeHammer(t); applyMaterial(t, J);
