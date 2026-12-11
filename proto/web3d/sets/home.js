@@ -52,8 +52,14 @@ const HOME_SET = await (async () => {
       c.fillStyle = `rgba(255,255,255,${0.1 + r() * 0.1})`; c.fillRect(0, 0, w, h * 0.2); })),
     drawing: texCanvas(256, 256, (c, w, h) => { c.fillStyle = '#fbf6ea'; c.fillRect(0, 0, w, h); c.lineWidth = 6; c.strokeStyle = '#ffb400'; c.beginPath(); c.arc(60, 60, 30, 0, 7); c.stroke(); for (let i = 0; i < 8; i++) { const a = i * 0.785; c.beginPath(); c.moveTo(60 + Math.cos(a) * 40, 60 + Math.sin(a) * 40); c.lineTo(60 + Math.cos(a) * 55, 60 + Math.sin(a) * 55); c.stroke(); }
       c.strokeStyle = '#7b52dc'; c.beginPath(); c.moveTo(80, 220); c.lineTo(120, 140); c.lineTo(160, 220); c.stroke(); c.strokeStyle = '#1d1628'; c.beginPath(); c.arc(120, 120, 20, 0, 7); c.stroke(); c.strokeStyle = '#3a9a4a'; c.beginPath(); c.moveTo(0, 230); c.lineTo(w, 236); c.stroke(); }),
-    sky: texCanvas(256, 512, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#ffe8c0'); gr.addColorStop(0.6, '#fff6e0'); gr.addColorStop(1, '#f4d8a8'); c.fillStyle = gr; c.fillRect(0, 0, w, h);
-      c.fillStyle = 'rgba(150,140,130,0.35)'; for (let i = 0; i < 6; i++) c.fillRect(i * 46, h * 0.65 - (i % 3) * 30, 40, h); }),
+    sky: texCanvas(512, 512, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#ffe2b0'); gr.addColorStop(0.55, '#fff4dc'); gr.addColorStop(1, '#f0d4a0'); c.fillStyle = gr; c.fillRect(0, 0, w, h); const r = rng(77);
+    // the street across: a row of houses in morning haze, a tree, a lamp post, a parked car
+    for (let i = 0; i < 6; i++) { const x = i * 96 - 20, hh = 180 + r() * 90; c.fillStyle = ['#d8bc98', '#c8a888', '#e0cca8', '#bca88c'][i % 4]; c.fillRect(x, h - hh, 90, hh); c.fillStyle = '#9a6a50'; c.beginPath(); c.moveTo(x - 6, h - hh); c.lineTo(x + 45, h - hh - 40); c.lineTo(x + 96, h - hh); c.fill();
+      c.fillStyle = 'rgba(90,80,90,0.55)'; for (let f = 0; f < 3; f++) for (let k = 0; k < 2; k++) c.fillRect(x + 14 + k * 40, h - hh + 24 + f * 56, 22, 30); }
+    c.fillStyle = 'rgba(255,240,215,0.35)'; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#6a8a4a'; for (let i = 0; i < 14; i++) { c.beginPath(); c.arc(330 + Math.cos(i) * 50, 250 + Math.sin(i * 1.7) * 40, 36, 0, 7); c.fill(); } c.fillStyle = '#5a4030'; c.fillRect(325, 280, 14, 140);
+    c.fillStyle = '#3a6a9a'; c.beginPath(); c.roundRect(60, h - 70, 150, 50, 14); c.fill(); c.fillStyle = '#2a2a30'; for (const x of [90, 180]) { c.beginPath(); c.arc(x, h - 20, 14, 0, 7); c.fill(); }
+    c.fillStyle = '#bfb6a6'; c.fillRect(0, h - 22, w, 22); }),
   };
   TX.tv = new THREE.CanvasTexture(Object.assign(document.createElement('canvas'), { width: 320, height: 240 })); TX.tv.colorSpace = THREE.SRGBColorSpace;
   function drawTV(t) { const c = TX.tv.image.getContext('2d'), w = 320, h = 240; c.fillStyle = '#7ad0ff'; c.fillRect(0, 0, w, h); c.fillStyle = '#5ac060'; c.fillRect(0, h * 0.7, w, h * 0.3);
@@ -153,6 +159,20 @@ const HOME_SET = await (async () => {
     const spout = M(geo(...capsuleGeo(0.12, 0.022, 0.01)), kettle.material, 0.002); spout.position.set(2.32, 3.15, 0.99); spout.quaternion.setFromUnitVectors(V3(0, 0, 1), V3(0.7, -0.5, 0.55).normalize());
     const handle = M(new THREE.TorusGeometry(0.07, 0.012, 8, 20, Math.PI), MT.black, 0.002); handle.position.set(2.26, 3.18, 1.12); handle.rotation.x = Math.PI / 2;
     window.KETTLE_TIP = V3(2.4, 3.06, 1.08);
+    // breakfast table with two chairs, a checked cloth, cereal bowls, a mug and a jug of milk; upper cabinets; a wall clock at 7:40
+    { const cloth = texCanvas(256, 256, (c, w, h) => { c.fillStyle = '#f4eee2'; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(200,60,50,0.55)'; for (let i = 0; i < 8; i++) { c.fillRect(i * 32, 0, 14, h); c.fillRect(0, i * 32, w, 14); } });
+      const top = M(new RoundedBoxGeometry(1.0, 0.75, 0.05, 2, 0.01), toon('#ffffff', '#8a8272', { map: cloth, rimAmt: 0.2, mid: '#d8d0c0' }), 0.003); top.position.set(1.95, 1.75, 0.76);
+      for (const dx of [-0.42, 0.42]) for (const dy of [-0.3, 0.3]) box(0.05, 0.05, 0.74, MT.wood, [1.95 + dx, 1.75 + dy, 0.37], 0.002);
+      for (const sd of [-1, 1]) { const cx = 1.95 + sd * 0.72; box(0.42, 0.42, 0.04, MT.wood, [cx, 1.75, 0.46], 0.002); for (const dx of [-0.17, 0.17]) for (const dy of [-0.17, 0.17]) box(0.035, 0.035, 0.45, MT.wood, [cx + dx, 1.75 + dy, 0.22], 0.0015);
+        box(0.04, 0.42, 0.5, MT.wood, [cx + sd * 0.19, 1.75, 0.72], 0.002); }
+      const bowlG = new THREE.LatheGeometry([[0, 0], [0.04, 0], [0.075, 0.04], [0.08, 0.055]].map(([x, y]) => new THREE.Vector2(x, y)), 20); bowlG.rotateX(Math.PI / 2);
+      for (const [x, col] of [[1.7, '#ffcf3a'], [2.2, '#7b52dc']]) { const b2 = M(bowlG, toon(col, '#4a3010', { rim: '#ffffff', rimAmt: 0.6 }), 0.0015); b2.position.set(x, 1.75, 0.785); const sp = box(0.012, 0.15, 0.006, MT.steel, [x + 0.05, 1.82, 0.84], 0.001); sp.rotation.x = 0.4; }
+      const mug = cyl(0.04, 0.1, toon('#e86a4a', '#6a2010', { rim: '#ffffff', rimAmt: 0.6 }), [1.95, 1.55, 0.835], 0.0015, 16); mug.rotation.x = 0; mug.geometry = new THREE.CylinderGeometry(0.04, 0.04, 0.1, 16); mug.geometry.rotateX(Math.PI / 2); mug.children[0].geometry = mug.geometry;
+      const jug = cyl(0.05, 0.18, toon('#f8f6f0', '#9a968c', { rim: '#ffffff', rimAmt: 0.8 }), [2.0, 1.95, 0.875], 0.0015, 16); jug.rotation.x = 0; jug.geometry = new THREE.CylinderGeometry(0.045, 0.055, 0.18, 16); jug.geometry.rotateX(Math.PI / 2); jug.children[0].geometry = jug.geometry;
+      for (let i = 0; i < 3; i++) { const cab = M(new RoundedBoxGeometry(0.6, 0.34, 0.7, 2, 0.015), toon('#e8e0d0', '#8a8070', { rimAmt: 0.3, mid: '#c8beac' }), 0.003); cab.position.set(2.15 + i * 0.62, 3.42, 2.05); box(0.12, 0.02, 0.02, MT.brass, [2.15 + i * 0.62, 3.24, 1.78], 0.001); }
+      const clk = texCanvas(128, 128, (c, w, h) => { c.fillStyle = '#fbf6ea'; c.beginPath(); c.arc(64, 64, 60, 0, 7); c.fill(); c.strokeStyle = '#2a2a2a'; c.lineWidth = 6; c.stroke(); for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; c.fillStyle = '#2a2a2a'; c.fillRect(64 + Math.cos(a) * 48 - 3, 64 + Math.sin(a) * 48 - 3, 6, 6); }
+        c.lineWidth = 6; c.beginPath(); c.moveTo(64, 64); c.lineTo(64 + Math.cos(-Math.PI / 2 + 7.67 / 12 * 6.283) * 30, 64 + Math.sin(-Math.PI / 2 + 7.67 / 12 * 6.283) * 30); c.stroke(); c.lineWidth = 4; c.beginPath(); c.moveTo(64, 64); c.lineTo(64 + Math.cos(-Math.PI / 2 + 40 / 60 * 6.283) * 46, 64 + Math.sin(-Math.PI / 2 + 40 / 60 * 6.283) * 46); c.stroke(); });
+      plane(0.3, 0.3, new THREE.MeshBasicMaterial({ map: clk }), V3(1.6, 3.585, 2.1), V3(0, -1, 0)); }
     // pans hanging on a rail, fridge with a kid's drawing
     box(1.0, 0.02, 0.02, MT.steel, [2.6, 3.55, 1.75], 0.002); for (let i = 0; i < 4; i++) { const pan = cyl(0.1 + (i % 2) * 0.03, 0.02, MT.steel, [2.25 + i * 0.24, 3.54, 1.55 - (i % 2) * 0.05], 0.002, 24); pan.rotation.x = 0; pan.geometry = new THREE.CylinderGeometry(0.1 + (i % 2) * 0.03, 0.1 + (i % 2) * 0.03, 0.02, 24); pan.children[0].geometry = pan.geometry; }
     const fr = M(new RoundedBoxGeometry(0.7, 0.68, 1.8, 3, 0.04), MT.enamelW, 0.004); fr.position.set(3.15, 0.98, 0.9);
