@@ -582,10 +582,12 @@ function refract(cx, cy, r, mag) { const c2 = document.createElement('canvas'); 
   g.save(); g.beginPath(); g.ellipse(cx, cy, r, r * 1.15, 0, 0, 7); g.clip(); g.globalAlpha = 0.85; g.drawImage(c2, cx - r, cy - r * 1.15, 2 * r, 2.3 * r); g.restore(); }
 // ---- s012 (21.24-22.64) touch_count on the pane of glass, then he goes clear from the fingertips up; Lilia leans in
 shot(21.24, 22.64, 'garage', (k, d) => {
-  paneOn(); const xcu = k < 0.95, rad = k < 0.85 ? 0 : 2.1 * EASE.io(clamp((k - 0.85) / 0.55, 0, 1));
+  paneOn(); const xcu = k < 0.95, rad = k < 0.62 ? 0 : 2.1 * EASE.io(clamp((k - 0.62) / 0.6, 0, 1));   /* the clear runs up from the fingertip before the cut */
   K(k, KGLASS_H, KGT, [[[0, 'focus'], [0.86, 'shock', 0.06], [1.1, 'awe', 0.15]], [], [[0, 0.1, -0.3], [0.9, -0.3, -0.5]]], { bareL: true, mat: ['glass', null, rad, 'tipL'] }); GLASS2D = 0.55 * clamp(rad / 2.1, 0, 1);
-  if (xcu) { camL(k, 0.95, [PANE_TOUCH.clone().add(V3(0.38, 0.12, 0.05)), PANE_TOUCH.clone().add(V3(0, -0.04, -0.02))], [PANE_TOUCH.clone().add(V3(0.34, 0.1, 0.05)), PANE_TOUCH.clone().add(V3(0, -0.04, -0.02))], 40, 44);
-    over(() => FXC.touchCount(k, { t0: 0, at: PANE_TOUCH, r: 150, ticks: [0.25, 0.5, 0.75], tint: '#d8f4ff' })); }
+  if (xcu) { camL(k, 0.95, [PANE_TOUCH.clone().add(V3(0.46, -0.2, 0.06)), PANE_TOUCH.clone().add(V3(0, -0.09, -0.01))], [PANE_TOUCH.clone().add(V3(0.42, -0.19, 0.06)), PANE_TOUCH.clone().add(V3(0, -0.09, -0.01))], 36, 40);   /* from beside the pane: its lit sheet, the fingertip pressed on it with a flare */
+    over(() => { PROP.pane.updateMatrixWorld(true); const up = V3(0, 1, 0).applyQuaternion(PROP.pane.quaternion), a = P2(PANE_TOUCH.clone().addScaledVector(up, 0.5)), b = P2(PANE_TOUCH.clone().addScaledVector(up, -0.5)), [x, y] = P2(PANE_TOUCH);
+      void a; void b; g.save(); g.globalCompositeOperation = 'lighter'; softDot(x, y, 70, 'rgba(220,245,255,A)', 0.8); g.restore();   /* a flare where the fingertip meets the glass */
+      FXC.touchCount(k, { t0: 0, at: PANE_TOUCH, r: 150, ticks: [0.25, 0.5, 0.75], tint: '#d8f4ff' }); }); }
   else { const J = L(k, [V3(0.45, 4.55, 0), Math.PI - 0.35], [[0, add(LREAD, { lean: 0.1 })], [0.45, add(LREAD, { lean: 0.32, hp: 0.25, hz: 0.76 }), 'out']], [[[0, 'normal, raised, o']], [], [[0, 0.2, 0.1]]], { ht: holdBook() }); placeBook(J);
     camL(k - 0.95, 0.45, [V3(0.75, 6.0, 1.75), V3(-0.25, 4.85, 1.2)], [V3(0.72, 5.98, 1.73), V3(-0.25, 4.85, 1.22)], 22); over(() => GARAGE.moths(21.24 + k)); }
 });
