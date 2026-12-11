@@ -627,7 +627,10 @@ shot(44.44, 46.96, 'forge:fire', (k, d) => {
 });
 // ---- s019 (46.96-48.46) "It is real." push in on a rejected blade in the scrap bucket, split clean across the middle
 shot(46.96, 48.46, 'forge:fire', (k, d) => {
-  PROP.cracked.visible = true; const B0 = PROP.bucket.position.clone().add(V3(0.02, 0.0, 0.47)); PROP.cracked.position.copy(B0); PROP.cracked.rotation.set(0, 0, 0.5);
+  PROP.cracked.visible = true; const B0 = PROP.bucket.position.clone().add(V3(0.02, 0.0, 0.6)); PROP.cracked.position.copy(B0); PROP.cracked.rotation.set(0, 0, 0.5);   /* on top of the pile, clear of the other blades */
+  PROP.cracked.scale.setScalar(1.5); PROP.crackLine.visible = false; POST.push(() => { PROP.cracked.scale.setScalar(1); PROP.crackLine.visible = true; });
+  over(() => { PROP.cracked.updateMatrixWorld(true); const [x0, y0] = P2(PROP.cracked.localToWorld(V3(0.15, 0.0, 0))), [x1, y1] = P2(PROP.cracked.localToWorld(V3(0.15, 0.03, 0))); const r = rng(7);   /* the split: a dark zigzag gap clean across the blade */
+    void x1; void y1; g.save(); g.strokeStyle = '#120a06'; g.lineWidth = 12; g.lineJoin = 'miter'; g.beginPath(); for (let i = 0; i <= 6; i++) { const u = i / 6, w = (i % 2 ? 1 : -1) * 10 * r(); g[i ? 'lineTo' : 'moveTo'](x0 + w * 1.6, y0 - 55 + 110 * u); } g.stroke(); g.restore(); });
   camL(k, d, [B0.clone().add(V3(0.35, -0.45, 0.4)), B0.clone().add(V3(0.1, 0.03, 0))], [B0.clone().add(V3(0.18, -0.22, 0.22)), B0.clone().add(V3(0.13, 0.03, 0))], 34, 40);
 });
 // ---- s020 (48.46-52.47) blueprint: a hot bar dunked too fast; the shell goes dark and squeezes, the core stays hot; cracks open from the inside out; sticker (FACT)
