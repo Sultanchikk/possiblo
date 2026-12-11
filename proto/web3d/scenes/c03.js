@@ -415,7 +415,7 @@ shot(6.7, 8.95, 'garage', (k, d) => {
 // ---- s003c (8.95-10.40) "You touch it." close: he pulls the left glove off with his teeth (hand up in front of the mouth, fingers up, bite, pull down)
 const GC_REST = sitFace({ LH: [0.36, 0.2, hz2(0.97)], RH: [0.4, -0.18, hz2(0.97)], hp: 0.1 });
 const GC_BITE = sitFace({ RH: [0.4, -0.18, hz2(0.97)], cL: 0.1, hp: 0.05, prL: 1.3, poleL: [0.2, 1.2, -1.0], hyw: 0.05 });
-{ const [m, J] = mouthOf(KSEAT, GC_BITE); const fw = ap(J.Mh, 1, 0, 0); fw.z = 0; fw.normalize(); GC_BITE.LH = toKey(KSEAT, GC_BITE, m.clone().addScaledVector(fw, 0.07).add(V3(0, 0, -0.2))); }
+{ const [m, J] = mouthOf(KSEAT, GC_BITE); const fw = ap(J.Mh, 1, 0, 0); fw.z = 0; fw.normalize(); GC_BITE.LH = toKey(KSEAT, GC_BITE, m.clone().addScaledVector(fw, 0.05).add(V3(0, 0, -0.1)));   /* fingertips reach the teeth */ }
 const GC_PULL = add(GC_BITE, { LH: [GC_BITE.LH[0] + 0.06, GC_BITE.LH[1] + 0.12, GC_BITE.LH[2] - 0.2], cL: 0.35, hp: -0.12, hyw: -0.12, prL: 0.8 });
 shot(8.95, 10.4, 'garage', (k, d) => {
   const kk = [[0, GC_REST], [0.3, GC_BITE, 'io'], [0.42, add(GC_BITE, { hp: 0.12 })], [0.62, GC_PULL, 'out'], [1.0, add(GC_PULL, { LH: [0.4, 0.26, hz2(1.05)], ixL: 0.3, hp: 0.05, prL: 0.4 }), 'io'], [1.45, add(GC_PULL, { LH: [0.42, 0.24, hz2(1.0)], ixL: 0.6, hp: 0.15, hyw: 0.15, prL: 0.3 }), 'io']];
