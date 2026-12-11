@@ -87,6 +87,7 @@ FRAME.pre = (t, sh) => { kMaterial(t); marksAfter = true; ROD.visible = false; L
   for (const c of BCROWD) { setVis(c, false); if (c.phone) c.phone.visible = false; } HAMMER_IN_HAND = t > 36.1; };
 let BCROWD_ON = false, RES = {};
 FRAME.crowd = t => { for (const c of BCROWD) { setVis(c, BCROWD_ON); if (BCROWD_ON) { CK.pose(c, t); if (c.phone) { c.phone.visible = true; const f = c.hands.R.frame; c.phone.position.copy(f.Wr).addScaledVector(f.d, 0.08); c.phone.quaternion.setFromRotationMatrix(CK.rigC(c, t).Mc); } } } };
+FRAME.live = t => { if (curSet === 'river') for (const m of RIVER_LIVE.hill) m.visible = false; };   // the live giant replaces the set's basalt hill (ch-F c12/c13 continue with the same rig)
 FRAME.post3d = (t, res) => { const J = rig('K', story(t));
   if (res.rod) { ROD.visible = true; const o = KC.o.glL, Y = V3(0, 1, 0).applyQuaternion(o.quaternion); ROD.position.copy(o.position).addScaledVector(Y, -0.21); ROD.quaternion.setFromUnitVectors(ZUP, Y); }
   crackR(J, res.crackR || 0);
