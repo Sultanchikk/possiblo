@@ -56,10 +56,11 @@ const PORCH = new THREE.Group(); scene.add(PORCH); { const wood = toon('#9a6a3e'
 PORCH.position.set(-(TOWN_BX - 0.75), 9.0, townZ(9.0)); PORCH.visible = false; SETS.town.objs.push(PORCH);
 const CRACKR = M(new THREE.BufferGeometry(), flatM('#e8eef8', 1.1), 0.004, false); CRACKR.visible = false;
 const crackRPts = (() => { const r = rng(77), out = []; for (let i = 0; i <= 14; i++) out.push([i / 14, (r() - 0.5) * 0.5]); return out; })();
-function crackR(J, grow) { if (grow <= 0) { CRACKR.visible = false; return; } const o = KC.o, a = o.glR.position.clone(), b = J.elR.clone(), d = b.clone().sub(a), up = V3(0, 0, 1).applyQuaternion(o.glR.quaternion).normalize();
-  const side = d.clone().normalize().cross(up).normalize(), pts = [];
-  for (const [u, w] of crackRPts) { if (u > grow) break; pts.push(a.clone().addScaledVector(d, u).addScaledVector(up, 0.052 - 0.01 * u).addScaledVector(side, w * 0.03)); }
-  if (pts.length < 2) { CRACKR.visible = false; return; } const [vs, fs] = tubeGeo(pts, 0.006, 5); setGeo(CRACKR, vs, fs); CRACKR.visible = true; }
+function crackR(J, grow, camP) { if (grow <= 0) { CRACKR.visible = false; return; } const a = J.wrR.clone(), b = J.elR.clone(), d = b.clone().sub(a), dn = d.clone().normalize();
+  /* the crack runs wrist to elbow on the bare forearm, on the side that faces the camera (a crack on the far side never read) */
+  const toC = (camP ? camP.clone() : a.clone().add(V3(0, -1, 0))).sub(a.clone().lerp(b, 0.5)); const up = toC.addScaledVector(dn, -toC.dot(dn)).normalize(), side = dn.clone().cross(up).normalize(), pts = [];
+  for (const [u, w] of crackRPts) { if (u > grow) break; pts.push(a.clone().addScaledVector(d, 0.04 + 0.86 * u).addScaledVector(up, 0.058).addScaledVector(side, w * 0.03)); }
+  if (pts.length < 2) { CRACKR.visible = false; return; } const [vs, fs] = tubeGeo(pts, 0.0055, 5); setGeo(CRACKR, vs, fs); CRACKR.visible = true; }
 // the hammer head in meteorite iron: Widmanstätten crosshatch painted in code
 const WIDM = texCanvas(512, 512, (c, w, h) => { c.fillStyle = '#8a929c'; c.fillRect(0, 0, w, h); const r = rng(9);
   for (const a of [0.3, 1.35, 2.4]) { c.save(); c.translate(w / 2, h / 2); c.rotate(a); for (let i = -40; i < 40; i++) { c.fillStyle = r() < 0.5 ? 'rgba(220,230,240,.55)' : 'rgba(40,46,54,.45)'; c.fillRect(-w, i * 14 + r() * 6, 2 * w, 3 + r() * 4); } c.restore(); }
@@ -87,13 +88,13 @@ function kMaterial(t) {
 }
 FRAME.set = (sh, t) => [SETOF(sh), SETOF(sh) === 'river' && t > 56.3 ? 'cooling' : undefined];
 FRAME.pre = (t, sh) => { GT = t; kMaterial(t); marksAfter = true; ROD.visible = false; LAVAPOOL.visible = false; PORCH.visible = curSet === 'town'; CRACKR.visible = false; setVis(BRAM, false);
-  for (const c of BCROWD) { setVis(c, false); if (c.phone) c.phone.visible = false; } HAMMER_IN_HAND = t > 36.1 && t < 40.15; };
+  for (const c of BCROWD) { setVis(c, false); if (c.phone) c.phone.visible = false; } HAMMER_IN_HAND = t > 36.1 && t < 40.15; setSleevesUp(KC, t >= 55.0); /* sleeves rolled up from the crack on: the forearm crack sits on bare skin */ };
 let BCROWD_ON = false, RES = {};
 FRAME.crowd = t => { for (const c of BCROWD) { setVis(c, BCROWD_ON); if (BCROWD_ON) { CK.pose(c, t); if (c.phone) { c.phone.visible = true; const f = c.hands.R.frame; c.phone.position.copy(f.Wr).addScaledVector(f.d, 0.08); c.phone.quaternion.setFromRotationMatrix(CK.rigC(c, t).Mc); } } } };
 FRAME.live = t => { if (curSet === 'river') for (const m of RIVER_LIVE.hill) m.visible = false; };   // the live giant replaces the set's basalt hill (ch-F c12/c13 continue with the same rig)
 FRAME.post3d = (t, res) => { const J = rig('K', story(t));
   if (res.rod) { ROD.visible = true; const o = KC.o.glL, Y = V3(0, 1, 0).applyQuaternion(o.quaternion); ROD.position.copy(o.position).addScaledVector(Y, -0.21); ROD.quaternion.setFromUnitVectors(ZUP, Y); }
-  crackR(J, res.crackR || 0);
+  crackR(J, res.crackR || 0, res.cam && res.cam[0]);
   if (res.bram) { setVis(BRAM, true); CK.pose(BRAM, t); } };
 
 // ================================================================ giant
