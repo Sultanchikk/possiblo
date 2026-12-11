@@ -5,7 +5,7 @@ const CK = (await import('./scenes/lib/cast.js')).castKit({ THREE, scene, toon, 
   segPlace, place, Rz, Ry, Rx, mul, ap, ik, keyed, EASE, P, BASE, Face, proj, quad, ell, EMO, eye, brow, mouth, R_HEAD, DIM, texCanvas, ZUP, FACE_MATS });
 const { P0, PK, CURL } = CK;
 scene.background = hex('#0a0608'); scene.fog = new THREE.FogExp2(hex('#2a1418'), 0.006);
-K_BLIND = false; try { K_BAND = false; } catch (e) {}   // no head band in absorb_touch (user, 2026-12-11; core flag reaches main with the lead's push)
+K_BLIND = false; try { K_BAND = false; } catch (e) {} try { CALM = 1; } catch (e) {}   // no head band in absorb_touch (user, 2026-12-11; core flag reaches main with the lead's push)
 K_FACE = [[[0, 'calm'], [11.0, 'shock', 0.06]], [9.5, 12.2], [[10.9, 0.5, 0.3]]];
 const DURG = 13;
 const shotOf = t => t < 4.6 ? 'walk' : t < 6.4 ? 'face' : t < 9 ? 'cool' : 'vey';

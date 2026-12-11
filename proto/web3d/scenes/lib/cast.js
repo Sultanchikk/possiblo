@@ -236,8 +236,9 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     const key = t.toFixed(5); if (ch._c.has(key)) return ch._c.get(key);
     const p = typeof ch.keys === 'function' ? ch.keys(t) : keyed(ch.keys, t), D = ch.D, s = sOf(ch, t);
     const [home, yaw0] = typeof ch.home === 'function' ? ch.home(t) : ch.home, yaw = yaw0 + p.yaw, Y = Rz(yaw), idle = p.idle;
-    const bob = D.bob * s * Math.sin(t * 2 * Math.PI * D.bobF + ch.ph) * idle;
-    const hip = home.clone().add(ap(Y, p.hx * s, p.hy * s, 0)).add(V3(0, 0, p.hz * s + bob));
+    // calm idle (user rule, MOTION_RULES §2c): no bounce; a slow weight shift from foot to foot and a tiny settle, breathing below
+    const shift = Math.sin(t * 2 * Math.PI * 0.17 + ch.ph), bob = -0.004 * s * Math.abs(shift) * idle;
+    const hip = home.clone().add(ap(Y, p.hx * s, (p.hy + 0.014 * shift * idle) * s, 0)).add(V3(0, 0, p.hz * s + bob));
     const Mp = mul(Y, Ry(p.pitch + p.lean * 0.25), Rx(p.roll * 0.5));
     const Mc = mul(Y, Ry(p.pitch), Rz(p.twist), Ry(p.lean), Rx(p.roll));
     const breath = 0.006 * s * Math.sin(t * 2 * Math.PI * 0.6 + ch.ph);

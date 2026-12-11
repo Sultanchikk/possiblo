@@ -3,7 +3,7 @@
 const CK = (await import('./scenes/lib/cast.js')).castKit({ THREE, scene, toon, flatM, M, geo, setGeo, ellipGeo, capsuleGeo, tubeGeo, V3, clamp, lerp, ss, rng, hex,
   segPlace, place, Rz, Ry, Rx, mul, ap, ik, keyed, EASE, P, BASE, Face, proj, quad, ell, EMO, eye, brow, mouth, R_HEAD, DIM, texCanvas, ZUP, FACE_MATS });
 scene.background = hex('#120c0a'); scene.fog = new THREE.FogExp2(hex('#1a120e'), 0.03);
-K_BLIND = false; try { K_BAND = false; } catch (e) {}   // no head band in absorb_touch (user, 2026-12-11; core flag reaches main with the lead's push)
+K_BLIND = false; try { K_BAND = false; } catch (e) {} try { CALM = 1; } catch (e) {}   // no head band in absorb_touch (user, 2026-12-11; core flag reaches main with the lead's push)
 K_FACE = [[[0, 'calm']], [1.2, 3.4], []];
 
 

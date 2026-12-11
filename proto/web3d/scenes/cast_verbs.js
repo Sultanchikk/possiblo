@@ -4,7 +4,7 @@ const CK = (await import('./scenes/lib/cast.js')).castKit({ THREE, scene, toon, 
   segPlace, place, Rz, Ry, Rx, mul, ap, ik, keyed, EASE, P, BASE, Face, proj, quad, ell, EMO, eye, brow, mouth, R_HEAD, DIM, texCanvas, ZUP, FACE_MATS });
 const { P0, PK, CURL } = CK;
 scene.background = hex('#0a0606'); scene.fog = new THREE.FogExp2(hex('#140a08'), 0.045);
-K_BLIND = false; try { K_BAND = false; } catch (e) {}   // no head band in absorb_touch (user, 2026-12-11; core flag reaches main with the lead's push)
+K_BLIND = false; try { K_BAND = false; } catch (e) {} try { CALM = 1; } catch (e) {}   // no head band in absorb_touch (user, 2026-12-11; core flag reaches main with the lead's push)
 const DUR3 = 16.6;
 const SH = [[0, 'hammer'], [3.4, 'bellows'], [5.6, 'quench'], [7.8, 'catch'], [9.9, 'hands'], [12.6, 'stagger'], [14.4, 'climb']];
 const shotAt = t => { let i = 0; while (i + 1 < SH.length && SH[i + 1][0] <= t) i++; return SH[i][1]; };
