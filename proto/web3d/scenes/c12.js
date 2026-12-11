@@ -64,8 +64,8 @@ function stoneSkin(m0) {
       float d = distance(vWP, uO) + (vn(vWP * 16.0) - 0.5) * 0.06;
       float k = 1.0 - smoothstep(uR - 0.012, uR + 0.012, d);
       vec3 cc = mix(st, own, k);
-      float seam = (1.0 - smoothstep(0.0, 0.018, abs(d - uR))) * step(0.01, uR);
-      cc = mix(cc, vec3(1.0, 0.86, 0.62), seam * 0.08);   /* a faint seam: a bright one read as a crack or a hair across the face */
+      float seam = (1.0 - smoothstep(0.0, 0.007, abs(d - uR))) * step(0.01, uR);
+      cc = mix(cc, vec3(1.0, 0.78, 0.5), seam * 0.6);   /* a faint seam: a bright one read as a crack or a hair across the face */
       outgoingLight = cc;
       #include <opaque_fragment>`);
   };
@@ -350,7 +350,7 @@ function poseAll(t) {
   else if (ph === 'C') CK.fit(LIL, 'L', t, pL.clone().add(V3(0, 0, -0.035)).addScaledVector(VF, -CLASP_X), CK.palmAt(LIL, 'L'));   /* palm to palm beside his hand: inside it her black hand vanished */
   else CK.fit(LIL, 'R', t, pL.clone().add(V3(0, 0, 0.045)), CK.palmAt(LIL, 'R'));
   // Vey's stone face; at s030 his own (human) hand rises out of the rock and covers Kirito's
-  if (ph !== 'D') { const w = ss((t - 54.7) / 0.9); if (w > 0) CK.hold(VB, 'L', () => [KC.o.glR.position.clone().addScaledVector(CN, 0.09).add(V3(0, 0, 0.03)), w]); CK.pose(VB, t); veyStone(t); VB.o.face.material = VS.uR.value < 0.15 ? VB.FACE_STONE : VB.FACE_SKIN;
+  if (ph !== 'D') { const w = ss((t - 54.7) / 0.9); if (w > 0) CK.hold(VB, 'L', () => [CHEEK.clone().addScaledVector(CN, 0.075).addScaledVector(VF, 0.03), w]);   /* his palm on the back of Kirito's hand, on the cheek */ CK.pose(VB, t); veyStone(t); VB.o.face.material = VS.uR.value < 0.15 ? VB.FACE_STONE : VB.FACE_SKIN;
     const armOut = t > 54.4; for (const k of ['uaL', 'faL']) VB.o[k].visible = armOut; CK.handVisible(VB.hands.L, armOut); { const H = VB.hands.L; for (const m of [H.palm, ...H.f.flat(), ...H.th]) if (m) { m.userData.m0 = m.userData.m0 || m.material; m.material = armOut && VEYARM_ON ? VEYARM : m.userData.m0; } }   /* his stone hand reads grey over Kirito's black one */
     for (const k of ['uaR', 'faR', 'tgL', 'tgR', 'shL', 'shR', 'ftL', 'ftR', 'soL', 'soR', 'pelvis']) if (VB.o[k]) VB.o[k].visible = false; CK.handVisible(VB.hands.R, false); }
   else { CK.pose(VH, t); }
@@ -394,16 +394,17 @@ function moss(t) { const on = t >= 4.9 && t < 7.1, front = on ? lerp(-0.5, 15, E
 // breath fog at the human lips (s023e) and basalt flakes sliding off the softening face (s023d)
 const PUFF = texCanvas(128, 128, (c, w, h) => { const gg = c.createRadialGradient(64, 64, 0, 64, 64, 64); gg.addColorStop(0, 'rgba(255,255,255,.85)'); gg.addColorStop(0.5, 'rgba(255,255,255,.3)'); gg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gg; c.fillRect(0, 0, w, h); });
 const FOG = Array.from({ length: 10 }, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: PUFF, color: hex('#e8eef8'), transparent: true, depthWrite: false })); s.visible = false; scene.add(s); return s; });
-const FLAKES = Array.from({ length: 26 }, (_, i) => { const m = M(CK.lumpGeo(0.03, 0.025, 0.008, 300 + i, 0.3, 8, 6), BAS, 0.002); m.visible = false; return m; });
+const FLAKEM = toon('#9a98a0', '#55535c', { rim: '#ffffff', rimAmt: 0.6 });   /* light basalt chips, not dark ovals (critic: beetles) */
+const FLAKES = Array.from({ length: 26 }, (_, i) => { const m = M(CK.lumpGeo(0.03, 0.025, 0.008, 300 + i, 0.3, 8, 6), FLAKEM, 0.002); m.visible = false; return m; });
 function puffs(t) {
   const fo = t >= 40.6 && t < 41.42; FOG.forEach((s, i) => { const k = t - 40.75 - i * 0.05; s.visible = fo && k > 0; if (!s.visible) return; s.position.copy(mouthAt()).addScaledVector(VF, 0.05 + k * 0.25).add(V3((i % 3 - 1) * 0.01, 0, k * 0.05)); s.scale.setScalar(0.04 + k * 0.16); s.material.opacity = 0.45 * (1 - k / 0.8); });
-  const fl = t >= 39.32 && t < 41.42, r = rng(5); FLAKES.forEach((m, i) => { const t0 = 39.4 + r() * 1.6, k = t - t0, a = r() * 6.28, rad = 0.1 + r() * 0.22; m.visible = fl && k > 0 && k < 1.2; if (!m.visible) return;
-    m.position.copy(CHEEK).addScaledVector(VL, Math.cos(a) * rad * 0.6).add(V3(0, 0, Math.sin(a) * rad * 0.5 - 4.9 * k * k * 0.25)).addScaledVector(VF, 0.03 + k * 0.08); m.rotation.set(k * 4, k * 3, i); });
+  const fl = t >= 39.32 && t < 41.42, r = rng(5); FLAKES.forEach((m, i) => { const t0 = 39.4 + r() * 1.6, k = t - t0, a = r() * 6.28, rad = 0.1 + r() * 0.22; m.visible = fl && k > 0.12 && k < 1.2;   /* chips show only once they have slid off the face */ if (!m.visible) return;
+    m.position.copy(CHEEK).addScaledVector(VL, Math.cos(a) * rad * 0.6).add(V3(0, 0, Math.sin(a) * rad * 0.5 - 4.9 * k * k * 0.7)).addScaledVector(VF, 0.05 + k * 0.4); m.rotation.set(k * 4, k * 3, i); });
 }
 // ================================================================ the count rings (FX.touchCount): Lilia's yellow round the joined left hands, Kirito's purple round his palm on the stone
 const RING = {
   Y: { t0: 34.3, ticks: [COUNT[0] - 34.3, COUNT[1] - 34.3, COUNT[2] - 34.3], color: 'yellow', fadeAt: COUNT[2] - 34.3 + 0.85, at: () => KC.o.glL.position.clone() },
-  P: { t0: 29.9, ticks: [COUNT[0] - 29.9, COUNT[1] - 29.9, COUNT[2] - 29.9], color: 'purple', fadeAt: COUNT[2] - 29.9 + 0.85, at: () => KC.o.glR.position.clone().addScaledVector(CN, -0.02), labels: false },
+  P: { t0: 29.9, ticks: [COUNT[0] - 29.9, COUNT[1] - 29.9, COUNT[2] - 29.9], color: 'purple', fadeAt: COUNT[2] - 29.9 + 0.85, at: () => CHEEK.clone().addScaledVector(CN, 0.02), labels: false },
 };
 function rings(t, S) {
   let shake = [0, 0];
@@ -416,7 +417,8 @@ function rings(t, S) {
   if (S.id === 's010') { const r = FX.touchCount(t, { t0: T_LGRAB, pace: 'snap', color: 'yellow', at: KC.o.glL.position.clone(), r: 120, tint: '#ffe9b0' }); shake = r.shake; }
   for (const k of S.ring || []) { const R = RING[k], tt = S.id === 's029' ? R.t0 + R.ticks[2] + 0.55 : t, pr = FX.project(R.at());
     const rad = { s020: 150, s022: 110, s023b: 160, s024: 140, s025: 160, s026: 70, s027: 120, s029: 120 }[S.id] || 120;
-    const r = FX.touchCount(tt, { t0: R.t0, ticks: R.ticks, color: R.color, fadeAt: S.id === 's029' ? 99 : R.fadeAt, at: [pr[0], pr[1]], r: rad, labels: R.labels, tint: k === 'Y' ? '#fff2b8' : '#e6d8ff' }); shake = r.shake; }
+    const r = S.id === 's020' ? FX.touchCount(t, { t0: 30.0, mode: 'stall', color: 'purple', fadeAt: 2.4, at: [pr[0], pr[1]], r: rad, tint: '#e6d8ff' })   /* the cost starts: purple creeps a third of the way, held */
+      : FX.touchCount(tt, { t0: R.t0, ticks: R.ticks, color: R.color, fadeAt: S.id === 's029' ? 99 : R.fadeAt, at: [pr[0], pr[1]], r: rad, labels: R.labels, tint: k === 'Y' ? '#fff2b8' : '#e6d8ff' }); shake = r.shake; }
   // the push-back: a warm pulse runs from Lilia's clasp up his left arm, across the shoulders and down the right arm to the palm; it lands as the grey clears
   for (const c of [37.5, 45.3, 47.2, COUNT[1], COUNT[2]]) { const k = (t - (c - 0.5)) / 0.55; if (k < 0 || k > 1.15) continue; const J = rig('K', t);
     const path = [KC.o.glL.position, J.elL, J.shL, J.shR, J.elR, KC.o.glR.position].map(v => FX.project(v.clone())); const L = []; let tot = 0; for (let i = 1; i < path.length; i++) { const d = Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]); L.push(d); tot += d; }
