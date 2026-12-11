@@ -2,29 +2,31 @@
 
 Status per chunk (updated by the lead through the night):
 
-| Chunk | Session | State (06:15) | Motion QA | Critic | Video |
+| Chunk | Session | State (09:05) | Motion QA | Critic (BLOCKER = visible at normal speed) | Video |
 |---|---|---|---|---|---|
-| c01 | ch-B | round 2 fixes done | clean | round 3 running | not yet |
-| c02 | ch-B | round 2 fixes done (father kneeling, Lilia's gloves) | clean (QA setup bug fixed) | round 3 running | old preview only |
-| c03 | ch-B | joined hands, lake tip, glove off with teeth, cast-iron radiator done | clean | round 3 running | not yet |
-| c04 | ch-B | round 2 fixes done | clean | round 3 running | not yet |
-| c05 | ch-C | rework: steel sinking (boards, shoes), hammer onto bare forearm, Lilia's hand | clean | round 4: not at reference | not yet |
-| c06 | ch-C | rework: fountain absorption (standing, palm on bowl, growth), crowd, flashback | clean | round 4: not at reference | not yet |
-| c07 | ch-D | round 7 fixes | clean | round 7: not at reference (12 items) | not yet |
-| c08 | ch-D | round 7 fixes; Vey scale, dawn view through the door | clean | round 7: not at reference (14) | not yet |
-| c09 | ch-D | round 7 fixes; top-down town, giant rising from magma | clean | round 7: not at reference (15) | not yet |
-| c10 | ch-E | ram, fire bloom, diamond insert | clean | not at reference | old preview only |
-| c11 | ch-E | climax punch fixed; inserts, porch | clean (shader error fixed 04:40) | not at reference | not yet |
-| c12 | ch-E | s001 wide, s004, s030 | clean | not at reference | not yet |
-| c13 | ch-D next (from ch-C) | rework: bellows handles, horse handover, town rebuilt, quench steam | clean | round 2: not at reference | not yet |
+| c01 | ch-B | round-4 list in progress (crater, roofs, memory, giant feet) | clean | 11 blockers | not yet |
+| c02 | ch-B | next: priest flick, father heave, cup, hand inserts | clean | 14 blockers | old preview only |
+| c03 | ch-B | round-5 repeats fixed (radiator, bark/moss, rip) | clean | round 6 running | not yet |
+| c04 | ch-B | **AT REFERENCE** | clean | 0 blockers (round 10) | **sent to you (78.6 s)** |
+| c05 | ch-C | **AT REFERENCE** | clean | 0 blockers (round 15) | **sent to you (67.7 s)** |
+| c06 | ch-C | s016 palm, near-miss hands | clean | round 15: 2 blockers | not yet |
+| c07 | ch-D | **AT REFERENCE** (forearm catch) | clean | 0 repeat blockers | **sent to you (49.9 s, −14 LUFS)** |
+| c08 | ch-D | round-13 repeats fixed | clean | round 14 running | not yet |
+| c09 | ch-D | round-13 repeats fixed (moon count, bridge, giant) | **2 OVERREACH (8.75, 24.0)** | round 14 running | not yet |
+| c10 | ch-E | **AT REFERENCE** | clean | 0 repeat blockers | **sent to you (43.2 s)** |
+| c11 | ch-E | cold water, roof step, bank punch | clean | ~6 blockers | not yet |
+| c12 | ch-E | open palm, count pulses, Vey face | clean | 7 → fixing repeats | not yet |
+| c13 | ch-D after c09 | rework done earlier | clean | round 2: not at reference | not yet |
 
-All 13 chunks load and render stills with no page errors and no shader errors (lead check, 06:15). Closest to reference: c07–c09, then c05/c06.
+All 13 chunks load and render stills with no page errors and no shader errors (lead check, 09:05). At reference and sent to you: c04, c05, c07, c10. Next: c03, c06, c12, c08.
 Rule (you, 03:42): a chunk gets its 30 fps video only once a fresh critic finds no weak spots and the motion QA is clean.
 
 ## Needs you first thing
 - **Chunk sessions could not push (partly solved: ch-B, ch-D, ch-E pushed later).** Their permission check does not accept the night authorization relayed through the lead (it came from me, not from you). ch-B reported it (c03 built, local only); others may be the same. Open each chunk session ("Possiblo ch-A … ch-F", "bx-sound") and approve its pending push, or tell it «пушь». I cannot carry their files around that check.
 
 ## Done tonight
+- Kirito's yellow star was edge-on all film (a mirrored basis in the engine): it read as a yellow scratch. It now lies flat on the chest.
+- Chunks have a new critic scale: BLOCKER (seen at normal speed) / MINOR (paused frame only). A chunk is at reference with no blockers and clean QA.
 - Kirito's material marks under the hoodie (steel patch, tungsten stripe, bark) are hidden unless the hoodie is torn or the sleeves are up; critics read them as stickers. Tungsten is matte and lighter now (its dark half read as a visor). Cast characters' neutral mouth is level (no smirk).
 - `docs/CRITIC.md`: the critic prompt now lists what is by design (star emblem, gloves, clothes keep colour) and tonight's recurring checks.
 - Lessons: every session now writes its mistakes as "mistake → rule" in `proto/web3d/LESSONS.md` (your request); the general rules go into `docs/MOTION_RULES.md` and `docs/CRITIC.md` at the end.

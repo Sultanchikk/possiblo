@@ -88,6 +88,23 @@ Every session adds what it learned here, so the next session starts smarter. New
 - **My fix re-showed a mesh the scene had hidden:** to cut the hole I looked up "the floor plane" by size and toggled its visibility, but c05 had already replaced it with a floor cut for the plank patch; switching the old one back on covered the dented planks and his shoes ("stumps over unbroken boards") → before touching a set mesh, grep the scene for what already replaced or hid it; and fix the real occluder (here the lane's ground plane), not its neighbour.
 - **A contact target "near" the surface is not on it:** the take aimed the wrist 5 cm×scale above the bowl rim, so once Vey grew the palm hovered 15 cm over the stone and critics read "hands at his chest" → take the surface height from the set's own profile (the lathe points), put the palm on it, and probe palm vs surface at the biggest scale.
 - **gripDir is for grasping a bar, not for laying a palm flat:** on an open hand it turned the palm edge-on (thumb up) → a flat palm needs the wrist flex (RHf) and a target on the surface, not gripDir.
+- **Hit the limb the camera can see:** the hammer, its target and the crack were all on the right forearm, which lay behind the left one against the belly, so four critic rounds read "hammer on the hoodie" whatever the camera did → before staging a contact, check which side of the body faces the lens (render the target in red once) and put the contact on the visible limb.
+- **A screen-space overlay draws over everyone:** the chalk ladder (2D) crossed Lilia → put such overlays only on a patch of wall nobody stands in front of, or make them 3D.
+- **A face against a door frame:** decals are depth-tested, so an eye "on the jamb" means the head really is in front of the jamb plane → stage the character on the opening's axis, don't fight it with the camera.
+- Pointing hand aimed at the camera reads as a fist → for a side-on point keep the forearm across the body and turn the finger with wrist deviation (`RHu` ±1.4); `RHa` only acts on gripped tools.
+- A screen-edge prop was missed by a probe on the wrong geometry type → probe by screen position (project to NDC) and list every mesh there, then hide by world position.
+
+- A scratch insert where both hands met in front of the belly fused into one lump → hold the scratched forearm out level, shoot it side-on, and end the scratch line at the hand's projection on the forearm axis; a white line on a white highlight needs a dark edge.
+- A strip script given a relative output dir after a `cd` writes nowhere → pass absolute paths to render scripts.
+
+- New props in a shot whose `fg` lists the cast render behind the cast (the fg layer is drawn over everything) → add every new mesh that must sit in front to that shot's `fg` list.
+- A palm resting on a rim seen from above the rim plane reads as hovering or pointing → for contact on a thin edge put the camera at rim height so the edge is a line under the palm.
+
+- A seated child whose shoulders sat at table height had his reaching arm pass under the tabletop (only the hand showed, armless) → raise the seated character (home z) until the forearm can lie on the table; `hz` alone did not lift him.
+
+- Props aimed with `cam.position` jumped on a shot's first frame (the camera is still the previous shot's) → derive camera-relative directions from the shot's own camera formula.
+- Near-miss arms aimed at the lens overlapped the target hand on screen or filled the frame → move them parallel to the image plane, aim at the hand's middle (not the wrist), and make sleeves long enough to leave the frame.
+
 ## Chunks c07-c09 (ch-d, 2026-12-11)
 - A giant (Vey, 3 m) in a 3.6 m room blocks every camera placed "in front of the action" → put the camera behind the small character (Bram) and shoot past him at the giant; check each still for a foreground body filling the frame → `scenes/c08.js` s002b/s002d.
 - A dent/normal built from `armDir × up` breaks when the arm hangs straight down (zero cross product) → build normals from the body frame (`ap(J.Mc, 1, 0, 0)`) projected off the bone → c08 `DENT`.
@@ -192,7 +209,30 @@ Every session adds what it learned here, so the next session starts smarter. New
 - `CK.rigC(ch, T)` for a time other than the frame's re-poses the character (or returns the current pose): a camera "fixed at the end pose" followed the giant down under the magma, and the giant was drawn at the wrong height → derive fixed cameras from known keys (home + rise), and re-pose at `t` after any look-ahead `rigC`.
 - (ch-e) **Inline `//` comments in one-line scene code:** an edit that inserts `// note` into a long single-line statement comments out the rest of the line (page fails with "Unexpected end of input", twice tonight) → use `/* … */` inside one-liners and run the syntax check (node --check on the assembled page) after every scripted edit.
 - (c07 s011, 6 rounds) A catch staged with both figures facing a wall can't be filmed from the room (backs) or along the wall (heads stack). → Stage the bodies for the camera first: put the catcher BESIDE the reacher (not behind, not in front of the reach), then film from the wall the reach points at, wide and high, so both faces and the grip are between the lens and the bodies.
+- (lead, c07 s011) Prop placement vs character reach: the sky-iron hammer hung where only Kirito could reach, so "Bram catches his wrist an inch short of the handle" could not be staged or filmed (7 stagings failed). → Before hanging a prop for a beat, check with the rigs that every character in the beat can physically do their part at that height and that one camera can see it; else move the prop or change the beat (here: Bram catches the forearm below the elbow).
 - (ch-e) **Automatic camera-clear vs the giant:** a ray from the target to the camera fixes cameras behind the giant, but when the target is inside the giant (face close-ups) its overlapping lumps drag the camera inside → only auto-clear shots aimed at Kirito; giant-face shots need their own distances (re-check them after any giant redesign: the bigger head put 3 cameras inside it).
 - ch-e: a crack drawn on the far side of a limb never reads → place surface marks on the side facing the shot camera (res.cam[0] in post3d).
 - ch-e: a heat shell over a white glove blew out to a white blob; the glove cuff end-on read as a disc → under a glow shell darken the base (ember) and give every visible part of the hand, cuff included, the shell.
 - ch-e: hiding a joint-cover part (glove cuff) opened a gap between hand and wrist → recolour it, never hide it.
+- ch-e (round 6): a strong rim/point light next to a close-up of two hands blows the farther hand to white and the critic reads the hands as swapped → keep point lights off hand inserts; choose a camera where each arm visibly runs into its own hand.
+- ch-e: "flooded" checks must exclude the return to skin, or marks that should survive the revert (glass fingers) vanish at the very moment they must show.
+- ch-e: fit a fingertip touch along the finger's own line to the target surface (nearest-point fitting slides the tip along the face and past the edge); take the tip from the bone's far end, not a guessed offset.
+- ch-e: the camera auto-clear snaps onto any giant lump near the TARGET → pass noClear on shots whose path is already outside the giant.
+- ch-e: FX.thermal flattens ink hulls to cold; a hull with its inflation shader replaced by a flat material z-fights the body and wins → hide the character's hulls (and those of add-on meshes like the toffee arm) during the heat pass.
+- ch-e: FX.split keeps the full scene's depth: a mesh that swallows the lens (a descending sole) masks the character and the frame goes black → hide that mesh for those frames and paint its glow in 2D.
+- (c07 s011–s013) A grip reads only if the gripping hand is ON TOP of the held limb, in light, with its own arm visibly leading to it: a hand under the limb disappears, a hand on top whose arm is hidden reads as a loose claw. → Fit the grip target above the limb surface, add a small warm key on the knuckles, and choose a camera height that shows the gripping arm rising to the hand.
+- Fresh critics always find new things; a chunk converges when blockers stop REPEATING across rounds (lead rule) — fix repeats and clear contact/story failures first, log one-offs as MINOR.
+- mix_chunk.py in a fresh cloud box needs `pip install pyloudnorm soundfile`.
+- ch-e: drive count ticks from the spoken words (timing.json) and frame the ring's anchor in the shot where the word falls; moving a tick to dodge a cut desyncs it from the voice.
+- ch-e: segPlace sets position/rotation only; scaling a limb after the pose multiplies every frame → keep the base scale in userData and re-apply from it.
+- Two bodies in a punch, camera "side-on to the forearm" still put one body in front of the contact (c08 s002d, three rounds) → for any contact between two characters, frame the true profile: camera perpendicular to the line hip A → hip B, at the contact height.
+- A spotlight target moved but the lit patch stayed put (c09 s004): the patch was the door opening's shadow, not the cone → when a moon/door beam must land on a word, add a small dedicated spot for it (CHALKSPOT) instead of steering the occluded key.
+- A "memory" beat staged in one fixed camera lost both halves (exit and stroke off-screen) → split it: a wide cut for the exit, a cut-in on the hand at the contact; IK the hand (CK.fit) to the exact texel of the new mark.
+- Same-colour props on the same-colour anvil vanish (c09 bars) → props that carry the story get a value/temperature that contrasts with what they lie on (hot glow vs cold dark), and nothing that matters leaves frame before the cut.
+- A line names a place ("one bridge") that the set does not have → build the cheapest real object (river ribbon + deck box) in the scene file and frame it in the bottom third under the chalk circle.
+
+## ch-e (c11/c12, round 13)
+- **A raised hand behind a wall is no hand.** s023's "water on the red-hot arm" put the arm at chest height behind a parapet. Before you frame an action, check that the acting limb is above every foreground edge from the camera.
+- **Stone faces: ink goes dark.** White face strokes (brows, lids, mouth) on a stone or grey face read as stickers or second brows. Swap face material index 0 to a near-black groove colour while the face is stone (`VB.FACE_STONE`), and keep the rim on stone matte. A bright fresnel rim reads as a glass helmet.
+- **The arm makes the contact, not the head.** For a palm on someone's cheek, stand far enough away that the arm is nearly straight and lean the torso back slightly. If the heads overlap, the hand reads as a stub coming out of a face.
+- **Two black hands need a colour split.** When one hand covers another and both are black, give the covering hand the material of its arm (stone grey), or nobody can tell whose hand is on top.

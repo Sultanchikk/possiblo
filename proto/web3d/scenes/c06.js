@@ -41,10 +41,12 @@ const TAKE0 = 27.62, TAKE1 = 37.0;        // palm on the rim .. he lets go (3 m 
 const RIM = V3(-2.4, -0.76, 0.7);         // the rim point under his palm (before the basin sinks)
 // The take (rework after critic round 5): Vey steps into the basin and lays his palm on the middle bowl (r 1.2, lip z 1.9); he stays STANDING and grows
 // in three visible steps, so the bowl that was at his face ends at his hip; the water drains, the top bowl crumbles into him; a lamp post beside him for scale.
-const DIRC = VE.clone().setZ(0).normalize(), P_IN = DIRC.clone().multiplyScalar(1.6), BOWL = DIRC.clone().multiplyScalar(1.17).setZ(1.93);
+const DIRC = VE.clone().setZ(0).normalize(), P_IN = DIRC.clone().multiplyScalar(1.6), BOWL = DIRC.clone().multiplyScalar(1.12).setZ(1.96);   // on the top of the middle bowl's lip (r 1.1-1.2, z 1.90), not its outer edge
 const rimAt = st => BOWL.clone();
 const SIDE = window.SIDE ?? 1;   // which side of Vey the take cameras sit on (his right hand)
 const vScale = t => 1.08 + 0.29 * (ss((t - 31.0) / 0.3) + ss((t - 32.0) / 0.3) + ss((t - 33.0) / 0.3));   // three visible growth steps to x1.95 (~3.3 m, the script's 3 m; lead: x1.8-2.0)
+const RIMC = [0.25, 0.5, 0.55, 0.6, 0.62];   /* fingers hooked over the bowl rim */
+const LROLL = 1.45, SG = -1;   /* Vey's left palm turned up for the s022 hands insert */
 const KX0 = V3(-9.5, -7.4, 0), KSTOP = V3(-4.75, -2.6, 0);   // Kirito walks in (s017) and stops ~2 m in front of Vey
 const KSTALL = V3(-5.15, -4.3, 0), LSTALL = V3(-5.7, -4.55, 0), HSTALL = V3(-4.37, -5.72, 0);   // the hardware stall (pans and keys) and the siblings beside it
 
@@ -54,7 +56,7 @@ const vey = CK.person('vey', { home: [VS.clone(), VYAW], keys: [[0, P0()]] });
 // the coat closes over dark trousers (the open coat over bare stone hips read as a crotch in the inserts): stone stays in the hands, face and chest
 { vey.skirts[0].o.open = 0.22; const TROU = toon('#26242c', '#0c0b10', { rim: '#c8d0ff', rimAmt: 0.7, mid: '#1a181f' }); for (const k of ['pelvis', 'tgL', 'tgR', 'shL', 'shR']) if (vey.o[k]) vey.o[k].material = TROU; }
 vey.s = t => vScale(t);
-const vey13 = CK.person('vey13', { home: [V3(2.0, 1.55, 0), Math.PI / 2], keys: [[0, P0()]] });
+const vey13 = CK.person('vey13', { home: [V3(2.0, 1.55, 0.22), Math.PI / 2], keys: [[0, P0()]] });
 const vmom = CK.person('vey_mother', { home: [V3(2.0, 2.25, 0), -Math.PI / 2], keys: [[0, P0()]] });
 const lil = CK.person('lilia14', { home: [LSTALL.clone(), 1.9], keys: [[0, P0()]] });
 const bram = CK.person('bram', { home: [V3(3.75, 1.8, 0), 0], keys: [[0, P0()]] });
@@ -120,24 +122,24 @@ vey.keys = vWalk.concat([
   [11.0, VSTAND], [11.5, VK({ RH: [0.34, -0.2, 1.02], RHc: CURL.open, puR: 1, RHf: 0.2 }), 'io'], [12.9, VK({ RH: [0.35, -0.2, 1.03], RHc: CURL.open, puR: 1, RHf: 0.2 })], [13.4, VSTAND, 'io'], [19.0, VSTAND], [19.55, VK({ hp: 0.25, hyw: -0.5, RH: [0.3, -0.3, 0.86], RHc: CURL.open, RHr: 0.3 }), 'io'], [19.95, VK({ hp: 0.25, hyw: -0.5, RH: [0.32, -0.3, 0.88], RHc: CURL.open })],
   [20.6, VK({ hp: 0.3, hyw: -0.4, RH: [0.28, -0.3, 0.86], RHc: CURL.fist }), 'io'], [21.4, VK({ hp: 0.1, RHc: CURL.fist })], [22.6, VK({ hp: -0.05 })],
   [23.7, VK({ hp: -0.02, hyw: 0.0 })], [27.0, VK({})],
-  [27.38, VK({})], [27.62, VK({ RH: [0.36, -0.12, 1.76], RHc: CURL.open, RHr: 0, RHf: FLEX, lean: 0.2, hp: -0.25 }), 'io'],   // inside the basin (home P_IN): the palm up on the bowl lip
-  [31.0, VK({ RH: [0.36, -0.12, 1.76], RHc: CURL.open, RHr: 0, RHf: FLEX, lean: 0.2, hp: -0.25 })], [31.3, VK({ RH: [0.27, -0.12, 1.31], RHc: CURL.open, RHr: 0, RHf: FLEX, lean: 0.1, hp: -0.05 }), 'out'],
-  [32.0, VK({ RH: [0.27, -0.12, 1.31], RHc: CURL.open, RHr: 0, RHf: FLEX, lean: 0.1, hp: -0.05 })], [32.3, VK({ RH: [0.21, -0.12, 1.03], RHc: CURL.open, RHr: 0, RHf: FLEX, lean: 0.08, hp: 0.1 }), 'out'],
-  [33.0, VK({ RH: [0.21, -0.12, 1.03], RHc: CURL.open, RHr: 0, RHf: FLEX, lean: 0.08, hp: 0.1 })], [33.3, VK({ RH: [0.17, -0.12, 0.85], RHc: CURL.open, RHr: 0, RHf: FLEX, lean: 0.06, hp: 0.2 }), 'out'],
-  [TAKE1 - 0.2, VK({ RH: [0.17, -0.12, 0.85], RHc: CURL.open, RHr: 0, RHf: FLEX, lean: 0.06, hp: 0.2 })],
+  [27.38, VK({})], [27.62, VK({ RH: [0.36, -0.12, 1.76], RHc: RIMC, RHr: -1.45, RHf: FLEX, lean: 0.2, hp: -0.25 }), 'io'],   // inside the basin (home P_IN): the palm up on the bowl lip
+  [31.0, VK({ RH: [0.36, -0.12, 1.76], RHc: RIMC, RHr: -1.45, RHf: FLEX, lean: 0.2, hp: -0.25 })], [31.3, VK({ RH: [0.27, -0.12, 1.31], RHc: RIMC, RHr: -1.45, RHf: FLEX, lean: 0.1, hp: -0.05 }), 'out'],
+  [32.0, VK({ RH: [0.27, -0.12, 1.31], RHc: RIMC, RHr: -1.45, RHf: FLEX, lean: 0.1, hp: -0.05 })], [32.3, VK({ RH: [0.21, -0.12, 1.03], RHc: RIMC, RHr: -1.45, RHf: FLEX, lean: 0.08, hp: 0.1 }), 'out'],
+  [33.0, VK({ RH: [0.21, -0.12, 1.03], RHc: RIMC, RHr: -1.45, RHf: FLEX, lean: 0.08, hp: 0.1 })], [33.3, VK({ RH: [0.17, -0.12, 0.85], RHc: RIMC, RHr: -1.45, RHf: FLEX, lean: 0.06, hp: 0.2 }), 'out'],
+  [TAKE1 - 0.2, VK({ RH: [0.17, -0.12, 0.85], RHc: RIMC, RHr: -1.45, RHf: FLEX, lean: 0.06, hp: 0.2 })],
   [TAKE1 + 0.6, VK({ hp: -0.1, LF: [0.1, 0.11], RH: [0.1, -0.24, 0.8] }), 'io'],
-  [37.9, VK({ hp: 0.2, yaw: -1.4, LF: [0.12, 0.02], RF: [-0.02, -0.06] }), 'io'], [38.5, VK({ hp: 0.42, yaw: -2.68, LF: [0.05, -0.1], RF: [-0.05, 0.1] }), 'io'], [40.3, VK({ hp: 0.5, yaw: -2.68, hr: 0.18, LF: [0.05, -0.1], RF: [-0.05, 0.1] }), 'io'], [45.9, VK({ hp: 0.5, yaw: -2.68, hr: 0.18, LF: [0.05, -0.1], RF: [-0.05, 0.1] })], [46.5, VK({ hp: 0.55, yaw: -2.68, LF: [0.05, -0.1], RF: [-0.05, 0.1], LH: [0.44, 0.27, 0.96], LHc: CURL.relax }), 'io'], [48.4, VK({ hp: 0.55, yaw: -2.68, LF: [0.05, -0.1], RF: [-0.05, 0.1], LH: [0.45, 0.27, 0.97], LHc: CURL.relax })], [49.4, VK({ hp: 0.45, yaw: -2.68, LF: [0.05, -0.1], RF: [-0.05, 0.1] })],
+  [37.9, VK({ hp: 0.2, yaw: -1.4, LF: [0.12, 0.02], RF: [-0.02, -0.06] }), 'io'], [38.5, VK({ hp: 0.42, yaw: -2.68, LF: [0.05, -0.1], RF: [-0.05, 0.1] }), 'io'], [40.3, VK({ hp: 0.5, yaw: -2.68, hr: 0.18, LF: [0.05, -0.1], RF: [-0.05, 0.1] }), 'io'], [45.9, VK({ hp: 0.5, yaw: -2.68, hr: 0.18, LF: [0.05, -0.1], RF: [-0.05, 0.1] })], [46.5, VK({ hp: 0.55, yaw: -2.68, LF: [0.05, -0.1], RF: [-0.05, 0.1], LH: [0.44, 0.27, 0.96], LHc: CURL.open, LHr: LROLL }), 'io'], [48.4, VK({ hp: 0.55, yaw: -2.68, LF: [0.05, -0.1], RF: [-0.05, 0.1], LH: [0.45, 0.27, 0.97], LHc: CURL.open, LHr: LROLL })], [49.4, VK({ hp: 0.45, yaw: -2.68, LF: [0.05, -0.1], RF: [-0.05, 0.1] })],
   // forge door: crouching outside, pointing in past Bram at the hammer (home moves to the lane, see vHome)
-  [49.45, P0({ hz: 0.4, lean: 0.85, hp: -0.55, LF: [0.22, 0.18], RF: [-0.28, -0.18], RH: [0.78, -0.06, 1.12], RHc: CURL.point, LH: [0.28, 0.26, 0.85] })], [52.3, P0({ hz: 0.4, lean: 0.85, hp: -0.5, LF: [0.22, 0.18], RF: [-0.28, -0.18], RH: [0.76, -0.06, 1.1], RHc: CURL.point, LH: [0.28, 0.26, 0.85] })], [53.1, P0({ hz: 0.4, lean: 0.75, hp: -0.3, LF: [0.22, 0.18], RF: [-0.28, -0.18], LH: [0.28, 0.26, 0.85], RH: [0.3, -0.25, 0.85] }), 'out'], [54.0, P0({ hz: 0.42, lean: 0.72, hp: -0.25, LF: [0.22, 0.18], RF: [-0.28, -0.18], LH: [0.28, 0.26, 0.85], RH: [0.3, -0.25, 0.85] })],
+  [49.45, P0({ hz: 0.4, lean: 0.85, hp: -0.55, LF: [0.22, 0.18], RF: [-0.28, -0.18], RH: [0.72, -0.29, 1.24], RHc: CURL.point, RHu: 1.4, poleR: [0.3, -1, -1], LH: [0.28, 0.26, 0.85] })], [52.3, P0({ hz: 0.4, lean: 0.85, hp: -0.5, LF: [0.22, 0.18], RF: [-0.28, -0.18], RH: [0.74, -0.29, 1.2], RHc: CURL.point, RHu: 1.4, poleR: [0.3, -1, -1], LH: [0.28, 0.26, 0.85] })], [53.1, P0({ hz: 0.4, lean: 0.75, hp: -0.3, LF: [0.22, 0.18], RF: [-0.28, -0.18], LH: [0.28, 0.26, 0.85], RH: [0.3, -0.25, 0.85] }), 'out'], [54.0, P0({ hz: 0.42, lean: 0.72, hp: -0.25, LF: [0.22, 0.18], RF: [-0.28, -0.18], LH: [0.28, 0.26, 0.85], RH: [0.3, -0.25, 0.85] })],
   [54.05, P0({ lean: 0.08 })]]);
 // the walk up the road (s026) is its own short walk
 { const wk = CK.walkKeys(54.05, 0, 4, { L: 0.8, T: 0.42, base: P0({ lean: 0.08 }), arm: 0.5 }); vey.keys = vey.keys.concat(wk.slice(1)); }
 vey.fo = { L: () => [V3(), 0], R: () => [V3(), 0] };   // feet grow with him in the take (not a slide); QA skips feet with a foot override
 const FACE_IN = Math.atan2(-DIRC.y, -DIRC.x);   // facing the fountain's centre (VYAW moved with VS; at the basin he faces the fountain, not the walk direction)
-vey.home = t => t < 10.95 ? [VS.clone(), VYAW] : t < 27.385 ? [VE.clone(), FACE_IN] : t < 49.43 ? [DIRC.clone().multiplyScalar(1.6 + 0.42 * clamp((vScale(t) - 1.08) / 0.87, 0, 1)), FACE_IN] :   /* he leans back as he grows so the arm stays out to the rim instead of folding at his chest */ t < 54.04 ? [V3(5.5, 0.35, 0), 2.37] : [V3(0.4, 21.5, townZ(21.5)), Math.PI / 2];
+vey.home = t => t < 10.95 ? [VS.clone(), VYAW] : t < 27.385 ? [VE.clone(), FACE_IN] : t < 49.43 ? [DIRC.clone().multiplyScalar(1.6 + 0.42 * clamp((vScale(t) - 1.08) / 0.87, 0, 1)), FACE_IN] :   /* he leans back as he grows so the arm stays out to the rim instead of folding at his chest */ t < 54.04 ? [V3(5.55, 1.8, 0), Math.PI] :   /* on the door axis, facing straight in: his head sits inside the opening (from the side it went behind the jamb) */ [V3(0.4, 21.5, townZ(21.5)), Math.PI / 2];
 vey.face = [[[0, 'normal, level, dash'], [3.7, 'wide, sad, dash'], [5.6, 'normal, level, dash'], [10.7, 'normal, sad, dash'], [19.5, 'normal, raised, dash'], [20.2, 'normal, sad, dash'], [22.6, 'rage, frown, zigzag'],
-  [27.3, 'rage, frown, zigzag'], [TAKE1, 'rage, frown, dash'], [38.9, 'normal, raised, dash'], [41.0, 'normal, level, dash'], [48.55, 'normal, sad, dash'], [49.45, 'normal, level, dash'], [53.2, 'normal, frown, dash'], [54.04, 'normal, level, dash']],
-  [2.0, 5.1, 8.5, 12.0, 17.5, 21.9, 30.4, 39.6, 44.0, 48.8, 51.1, 53.6], [[3.9, 0.5, 0.1], [4.6, 0.0, 0.0], [19.5, 0.3, -0.6], [22.6, 0.0, 0.0], [38.9, 0.0, -0.6], [48.6, 0.6, -0.4], [48.95, 0.0, -0.1], [49.6, 0.4, 0.2]]];
+  [27.3, 'rage, frown, zigzag'], [TAKE1, 'rage, frown, dash'], [38.9, 'normal, raised, dash'], [41.0, 'normal, level, dash'], [48.55, 'wide, sad, frown'], [49.45, 'normal, level, dash'], [53.2, 'normal, frown, dash'], [54.04, 'normal, level, dash']],
+  [2.0, 5.1, 8.5, 12.0, 17.5, 21.9, 30.4, 39.6, 44.0, 51.1, 53.6], [[3.9, 0.5, 0.1], [4.6, 0.0, 0.0], [19.5, 0.3, -0.6], [22.6, 0.0, 0.0], [38.9, 0.0, -0.6], [48.6, 0.6, -0.4], [48.95, 0.0, -0.1], [49.6, 0.4, 0.2]]];
 const VLINE = [[23.73, 0.025, [0.0, 0.17, 0.28, 0.42, 0.44, 0.53, 0.58, 1.0, 1.0, 1.0, 1.0, 0.81, 0.36, 0.9, 1.0, 0.6, 0.65, 0.47, 0.14, 0.17, 0.19, 0.34, 0.69, 0.43, 0.08, 0.16, 0.22, 0.26, 0.23, 0.16, 0.18, 0.22, 0.23, 0.16, 0.1, 0.05, 0.07, 0.04, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.02, 0.18, 0.17, 0.22, 1.0, 0.86, 0.62, 0.55, 0.32, 0.17, 0.05, 0.01, 0.0, 0.0, 0.04, 0.01, 0.08, 0.24, 0.57, 0.78, 0.75, 0.13, 0.15, 0.33, 0.96, 0.82, 0.3, 0.18, 0.23, 0.83, 0.6, 0.83, 0.44, 0.15, 0.46, 0.74, 0.6, 0.16, 0.07, 0.28, 0.27, 0.19, 0.11, 0.09, 0.11, 0.08, 0.02, 0.0, 0.0, 0.0, 0.0]],
   [40.30, 0.025, [0.0, 0.0, 0.46, 0.74, 0.8, 1.0, 1.0, 0.84, 0.8, 0.97, 0.89, 0.96, 0.28, 0.18, 0.03, 0.75, 0.58, 0.82, 0.86, 0.62, 0.58, 0.6, 0.62, 0.49, 0.28, 0.27, 0.31, 0.19, 0.1, 0.02, 0.0, 0.0, 0.0, 0.0]]];
 const KLINE = [41.80, 0.025, [0.0, 0.01, 0.9, 1.0, 1.0, 0.96, 0.85, 0.89, 0.93, 0.72, 0.19, 0.66, 0.68, 0.41, 0.28, 0.33, 0.35, 0.9, 0.8, 0.48, 0.44, 0.34, 0.07, 0.27, 0.55, 0.48, 0.18, 0.14, 0.18, 0.16, 0.05, 0.01, 0.01, 0.0, 0.0, 0.0, 0.0]];
@@ -158,7 +160,7 @@ function kHome(t) { if (t < 30) return [KSTALL.clone(), 1.2]; return [KX0.clone(
     keys.push([t0 + (i + 0.5) * T, add(KB, { hx: stance + 0.03, hz: 0.87, LF: [left ? (lf + tgt) / 2 : lf, 0.13], RF: [left ? rf : (rf + tgt) / 2, -0.13], LH: [left ? -0.1 : 0.16, 0.21, 0.74], RH: [left ? 0.16 : -0.1, -0.21, 0.74] }), 'io']);
     if (left) lf = tgt; else rf = tgt; keys.push([t0 + (i + 1) * T, add(KB, { hx: (lf + rf) / 2, hz: 0.84, LF: [lf, 0.13], RF: [rf, -0.13] }), 'io']); }
   const tE = t0 + steps * T, at = (kw) => add(KB, Object.assign({ hx: lf, LF: [lf + 0.02, 0.13], RF: [lf - 0.04, -0.13] }, kw));
-  keys.push([38.9, at({ hp: -0.25 })], [40.3, at({ hp: -0.42, cL: 0.75, cR: 0.75 }), 'io'], [41.8, at({ hp: -0.55, cL: 0.85, cR: 0.85 })], [43.3, at({ hp: -0.5, cL: 0.85, cR: 0.85 })], [46.4, at({ hp: -0.5, RH: [0.16, -0.24, 0.92], cR: 0.6 }), 'io'], [60, at({ hp: -0.5, RH: [0.16, -0.24, 0.92], cR: 0.6 })]);
+  keys.push([38.9, at({ hp: -0.25 })], [40.3, at({ hp: -0.42, cL: 0.75, cR: 0.75 }), 'io'], [41.8, at({ hp: -0.55, cL: 0.85, cR: 0.85 })], [43.3, at({ hp: -0.5, cL: 0.85, cR: 0.85 })], [46.4, at({ hp: -0.5, RH: [0.16, -0.24, 0.92], cR: 0.6 })], [46.75, at({ hp: -0.5, RH: [0.32, -0.16, 1.12], cR: 0.25, prR: 1.2 }), 'io'], [60, at({ hp: -0.5, RH: [0.16, -0.24, 0.92], cR: 0.6 })]);
   KEYS = { K: keys }; }
 K_FACE = [[[0, 'calm'], [2.35, 'shock', 0.1], [3.4, 'irrit', 0.3], [35.4, 'grim', 0.2], [38.9, 'grim'], [48.5, 'grim']], [1.4, 4.0, 37.0, 40.9, 44.6, 47.9], [[2.3, -0.7, 0.0], [3.5, -0.4, 0.0], [38.9, 0.0, 0.8], [41.7, 0.0, 0.9]]];
 { const k = K_FACE[0]; for (let f = 0; f < KLINE[2].length; f++) { const v = KLINE[2][f]; k.push([KLINE[0] + f / 30 - KLINE[1], v > 0.3 ? 'grimO' : 'grim', 0.02]); } k.push([43.0, 'grim', 0.1]); k.sort((a, b) => a[0] - b[0]); }
@@ -180,7 +182,7 @@ bram.keys = [[0, BB], [52.3, CK.PK(BB, { hp: -0.18 })], [52.75, CK.PK(BB, { hp: 
 bram.face = [[[0, 'normal, frown, dash'], [52.85, 'normal, frown, o'], [53.0, 'normal, frown, dash']], [50.6, 53.6], [[49.5, 0.3, 0.3]]];
 vey13.keys = [[0, P0({ hz: 0.52, lean: 0.1, LF: [0.38, 0.12], RF: [0.36, -0.12], RH: [0.4, -0.06, 1.09], RHc: CURL.open, RHr: 0.5, LH: [0.3, 0.2, 0.95], hp: 0.1 })],
   [15.2, P0({ hz: 0.52, lean: 0.12, LF: [0.38, 0.12], RF: [0.36, -0.12], RH: [0.4, -0.06, 1.09], RHc: CURL.open, RHr: 0.5, LH: [0.3, 0.2, 0.95], hp: 0.15 })], [15.7, P0({ hz: 0.52, lean: 0.1, LF: [0.38, 0.12], RF: [0.36, -0.12], RH: [0.3, -0.1, 1.07], RHc: CURL.relax, LH: [0.3, 0.2, 0.95], hp: 0.3 }), 'io'], [60, P0({ hz: 0.52, lean: 0.1, LF: [0.38, 0.12], RF: [0.36, -0.12], RH: [0.3, -0.1, 1.07], LH: [0.3, 0.2, 0.95], hp: 0.3 })]];
-CK.hold(vey13, 'R', tt => [V3(2.04, 1.95, 0.81 + 0.06 * ss((tt - 15.3) / 0.5)), 1 - ss((tt - 15.4) / 0.6)]);   /* his open hand lies on the tabletop (the 13-year-old's scale put the keyed hand under it); it drifts back to his lap after she lets go */
+CK.hold(vey13, 'R', tt => [V3(2.1, 1.84 - 0.12 * ss((tt - 15.8) / 0.6), 0.8), 1]);   /* round 16: closer so the forearm lies on the table in view; after she lets go the hand stays out 0.5 s, then slides back */   /* after she lets go his hand slides back along the tabletop; lifting it off showed a hand floating over the table with the arm hidden behind it */   /* his open hand lies on the tabletop (the 13-year-old's scale put the keyed hand under it); it drifts back to his lap after she lets go */
 vey13.face = [[[0, 'normal, sad, dash'], [15.3, 'closed, sad, dash'], [15.8, 'normal, sad, dash']], [14.0, 17.6], [[13.1, 0.0, 0.5], [15.6, -0.4, -0.4]]];
 vmom.keys = [[0, P0({ lean: 0.2, hp: 0.25, RH: [0.45, -0.1, 0.95], RHc: CURL.hold, LH: [0.3, 0.2, 0.9] })], [14.9, P0({ lean: 0.2, hp: 0.25, RH: [0.45, -0.1, 0.95], RHc: CURL.hold, LH: [0.3, 0.2, 0.9] })],
   [15.3, P0({ lean: 0.1, hp: 0.1, RH: [0.2, -0.2, 0.8], RHc: CURL.relax })], [15.9, P0({ yaw: 2.6, lean: 0.05, hp: 0.3, RH: [0.1, -0.2, 0.8] }), 'io'], [60, P0({ yaw: 2.6, lean: 0.08, hp: 0.35, RH: [0.25, -0.15, 0.9], LH: [0.25, 0.15, 0.9] })]];
@@ -220,6 +222,11 @@ const PARTS = {};
   PARTS.ghost = CK.makeHand([], gm, null, 0.0); PARTS.ghostM = gm;
   const lm = toon('#ffe8a0', '#c89a30', { rim: '#ffffff', rimAmt: 1 }); lm.transparent = true; lm.opacity = 0.0; lm.depthWrite = false;
   PARTS.lghost = CK.makeHand([], lm, null, 0.0); PARTS.lghostM = lm;
+  // s006 near misses: five passers-by hands reach toward his stone hand and snap away a few cm short (people out of frame)
+  PARTS.miss = [['#f0c8a0', '#3a6a9a'], ['#c89068', '#7a3a2a'], ['#e8b890', '#4a4a4a'], ['#a87050', '#2a6a4a'], ['#f4d0b0', '#8a6a2a']].map(([sk, cl]) => {
+    const sm = toon(sk, '#6a4030', { rim: '#ffffff' }), slm = toon(cl, '#101820', { rim: '#ffffff' });
+    const sl = M(geo(...capsuleGeo(3.0, 0.042, 0.05, 12, 4)), slm, 0.004); sl.visible = false;
+    const H = CK.makeHand([], sm, null, 0.003); CK.handVisible(H, false); return { sl, H }; });
   // stone flowing up Vey's arm while he takes the fountain; the new crack on his jaw; grit and soot
   const cm2 = CK.CONC(); PARTS.flow = Array.from({ length: 26 }, () => { const m = M(CK.lumpGeo(0.05, 0.045, 0.04, Math.floor(r() * 999), 0.3, 10, 7), cm2, 0.003); m.visible = false; return { m, ph: r(), k: 0.6 + r() * 0.8 }; });
   PARTS.crack = M(new THREE.BufferGeometry(), flatM('#1a1816'), 0, false);
@@ -254,13 +261,13 @@ S(5.7, 7.3, 'c06_s004', 'square', { cam: (t, u) => { const J = vAt(t), sd = V3(-
 S(7.3, 8.4, 'c06_s005', 'square', { cam: (t, u) => { const J = vAt(t), sd = V3(-VDIR.y, VDIR.x, 0); const pc = vey.hands.R.frame.Wr.clone().add(V3(0, 0, -0.07)); look(pc.clone().addScaledVector(sd, -0.95).addScaledVector(VDIR, 0.35).add(V3(0, 0, -0.25)), pc.clone().add(V3(0, 0, -0.14)), 32); }, dof: 6, fg: () => C_ALL(vey),
   ov: (t) => popText(t, 7.45, '19', [W * 0.72, H * 0.3], 150) });
 // s006 track at hand height: every hand that comes near curves away; odometer "6 YEARS"
-S(8.4, 10.78, 'c06_s006', 'square', { cam: (t, u) => { const J = vAt(t), sd = V3(-VDIR.y, VDIR.x, 0); look(J.wrR.clone().addScaledVector(sd, -1.6).add(V3(0, 0, 0.15)), J.wrR.clone().addScaledVector(VDIR, 0.5), 26); }, dof: 3, fg: () => C_ALL(vey),
+S(8.4, 10.78, 'c06_s006', 'square', { cam: (t, u) => { const J = vAt(t), sd = V3(-VDIR.y, VDIR.x, 0); look(J.wrR.clone().addScaledVector(sd, -1.6).add(V3(0, 0, 0.15)), J.wrR.clone().addScaledVector(VDIR, 0.5), 26); }, dof: 3, fg: () => C_ALL(vey).concat(PARTS.miss ? PARTS.miss.flatMap(({ sl, H }) => [sl, H.palm, ...H.f.flat(), ...H.th]) : []),
   ov: (t) => FX.odometer(t, { t0: 9.0, value: 6, suffix: ' YEARS', at: [W * 0.6, H * 0.22], anchor: vAt(t).wrR.clone(), size: 100, dur: 0.9, hold: 0.8 }) });
 // s007 TOUCH COUNT, inverted: his open stone palm, a cold grey ring ticks once and waits
 S(10.78, 13.07, 'c06_s007', 'square', { cam: (t, u) => { const h = vey.hands.R.frame, J = vAt(t), pc = h.Wr.clone().addScaledVector(h.d, 0.08); look(pc.clone().add(ap(J.Y, 0.45, -0.55, 0.42 - 0.05 * u)), pc, 36 + 4 * u); }, dof: 7, fg: () => C_ALL(vey),
   ov: (t) => { const h = vey.hands.R.frame; FX.touchCount(t, { t0: 11.6, at: h.Wr.clone().addScaledVector(h.d, 0.08), r: 190, color: 'grey', mode: 'empty', ticks: [0.45, 9, 9], fadeAt: 1.55 }); } });
 // s008 flashback, desaturated, low from under the kitchen table: Vey at 13 holds out his hand; his mother holds it; the count fails; she lets go and turns to the sink
-S(13.07, 15.95, 'c06_s008', 'home', { cam: (t, u) => look(V3(2.8 - 0.04 * u, 2.2, 0.86), V3(2.0, 1.62, 1.0), 24)   /* low, from under the table edge on the mother's side: the boy's face, his held-out hand, her hands over it */, dof: 1, ov: (t) => flashTint(t, 0) });
+S(13.07, 15.95, 'c06_s008', 'home', { cam: (t, u) => look(V3(2.95 - 0.04 * u, 2.1, 1.28), V3(2.02, 1.66, 1.08), 22)   /* low, from under the table edge on the mother's side: the boy's face, his held-out hand, her hands over it */, dof: 1, ov: (t) => flashTint(t, 0) });
 // s009 timelapse on the young face: warm ghost hand-prints glow one by one and the concrete crawls over each
 S(15.95, 19.34, 'c06_s009', 'home', { cam: (t, u) => { const J = CK.rigC(vey13, t); look(J.hc.clone().add(ap(J.Mh, 0.95 - 0.3 * EASE.io(u), 0.1, 0.02)), J.hc.clone(), 34); }, dof: 4, fg: () => C_ALL(vey13), ov: (t) => { ghostPrints(t); flashTint(t, 1); } });
 // s010 low at the child's height: she toddles to him and reaches; her mother snatches her up; the balloon floats away
@@ -282,7 +289,7 @@ S(27.95, 29.49, 'c06_s014', 'square', { cam: (t, u) => { const J = vAt(storyT(t)
 S(29.49, 30.7, 'c06_s015', 'square', { cam: (t, u) => { const sd = V3(-DIRC.y, DIRC.x, 0); look(BOWL.clone().addScaledVector(sd, SIDE * 0.55).addScaledVector(DIRC, -0.25).add(V3(0, 0, 0.35)), BOWL.clone().add(V3(0, 0, 0.06)), 36); }, dof: 5, fg: () => C_ALL(vey).concat(PARTS.ghost ? [PARTS.ghost.palm, ...PARTS.ghost.f.flat(), ...PARTS.ghost.th] : []),
   ov: (t) => { FX.touchCount(t, { t0: 29.5, at: BOWL.clone().add(V3(0, 0, 0.05)), r: 170, color: 'grey', ticks: [0.12, 0.34, 0.56], tint: '#d8d4cc', fadeAt: 1.1 }); freezeEdge(t); } });
 // s016 unfreeze: the palm stays down; the ring spins past three, faster; the fountain sinks like sand in an hourglass; push in on the arm
-S(30.7, 33.4, 'c06_s016', 'square', { cam: (t, u) => { const J = vAt(storyT(t)), e = EASE.io(u), r = rimAt(storyT(t)), sd = V3(-DIRC.y, DIRC.x, 0), m = J.hc.clone().lerp(r, 0.55); look(m.clone().addScaledVector(sd, SIDE * (3.2 + 1.4 * e)).addScaledVector(DIRC, -1.3 - 0.5 * e).add(V3(0, 0, 0.1)), m, 28); }   /* profile (DIRC, not the walk direction): head, arm and the palm on the rim stay in frame as he grows */, dof: 2, fg: () => C_ALL(vey),
+S(30.7, 33.4, 'c06_s016', 'square', { cam: (t, u) => { const J = vAt(storyT(t)), e = EASE.io(u), r = rimAt(storyT(t)), sd = V3(-DIRC.y, DIRC.x, 0), m = J.hc.clone().lerp(r, 0.55); look(r.clone().addScaledVector(sd, SIDE * (2.5 - 0.35 * e)).addScaledVector(DIRC, -0.4).setZ(r.z + 0.06), r.clone().addScaledVector(DIRC, -0.15).add(V3(0, 0, 0.12)), 30); }   /* round 14: just above rim height, side-on: the flat palm resting on the rim with fingers hooked over the edge (from high above it read as pointing) */   /* from above the rim: the flat palm on the stone reads as contact (from below it read as a finger-gun in the air) */   /* profile (DIRC, not the walk direction): head, arm and the palm on the rim stay in frame as he grows */, dof: 2, fg: () => C_ALL(vey),
   ov: (t) => FX.touchCount(t, { t0: 30.7 - 0.42, at: rimAt(t).add(V3(0, 0, 0.04)), r: 150, color: 'grey', pace: 'snap', mode: 'spin', tint: '#d8d4cc', fadeAt: 3.0 }) });
 // s017 crane up from the stump to a high wide: 3 m tall, the square empty, an apple rolls into a puddle; far on the edge a small purple figure walks in; odometer 3 m
 S(33.4, 38.9, 'c06_s017', 'square', { cam: (t, u) => { const e = EASE.io(clamp(u * 1.4, 0, 1)); look(V3(lerp(0.9, 4.5, e), lerp(-3.4, -9.5, e), lerp(0.6, 9.5, e)), V3(lerp(-1.4, -2.6, e), lerp(-0.4, -1.6, e), lerp(2.6, 1.8, e)), lerp(30, 20, e));   /* from low at the basin rim (his full height) up to the high wide */ },
@@ -291,18 +298,18 @@ S(33.4, 38.9, 'c06_s017', 'square', { cam: (t, u) => { const e = EASE.io(clamp(u
 S(38.9, 40.3, 'c06_s018', 'square', { cam: (t, u) => { const J = vAt(storyT(t)), back = ap(J.Y, -1, 0, 0), sd = ap(J.Y, 0, 1, 0), KJ = rig('K', t), e = EASE.io(u); const tg = KJ.hip.clone().add(V3(0, 0, 0.4)).lerp(KJ.wrL, e * 0.8);
   look(J.hc.clone().addScaledVector(back, 1.2).addScaledVector(sd, -0.9).add(V3(0, 0, 0.45)).lerp(KJ.wrL.clone().add(V3(0.5, 0.5, 1.0)), e * 0.55), tg, 26 + 14 * e); }, dof: 2, fg: () => K_ALL() });
 // s019 low from Kirito's eye line past his shoulder: Vey's head against the grey sky: "You're like me."
-S(40.3, 41.8, 'c06_s019', 'square', { cam: (t, u) => { const KJ = rig('K', t), J = vAt(storyT(t)), back = ap(KJ.Y, -1, 0, 0), sd = ap(KJ.Y, 0, -1, 0); look(KJ.hc.clone().addScaledVector(back, 0.5).addScaledVector(sd, 0.38).add(V3(0, 0, -0.5)), J.hc.clone().add(V3(0, 0, -0.35)), 20); }   /* from below Kirito's shoulder, tilted steeply up: Vey's head against the sky, Kirito's head low in frame */, dof: 3, fg: () => C_ALL(vey) });
+S(40.3, 41.8, 'c06_s019', 'square', { cam: (t, u) => { const KJ = rig('K', t), J = vAt(storyT(t)), back = ap(KJ.Y, -1, 0, 0), sd = ap(KJ.Y, 0, -1, 0); look(KJ.hip.clone().addScaledVector(back, 0.35).addScaledVector(sd, 0.55).add(V3(0, 0, 0.05)), J.hc.clone().add(V3(0, 0, -0.25)), 20); }   /* from Kirito's hip, tilted up: only his shoulder low in the corner, Vey's head high against the sky */   /* from below Kirito's shoulder, tilted steeply up: Vey's head against the sky, Kirito's head low in frame */, dof: 3, fg: () => C_ALL(vey) });
 // s020 high, Vey's eye line: Kirito looks straight up into the lens: "I have a sister." Far behind, out of focus, Lilia in the shadow of a stall
 S(41.8, 43.3, 'c06_s020', 'square', { cam: (t, u) => { const KJ = rig('K', t), J = vAt(storyT(t)); look(J.hc.clone().lerp(KJ.hc, 0.35).add(V3(0, 0, -0.2)), KJ.hc.clone(), 32); }, dof: 5, fg: () => K_ALL() });
 // s021 profile two-shot at ground level, the puddle reflecting both; the scale gap reads at once
 S(43.3, 46.4, 'c06_s021', 'square', { cam: (t, u) => { const m = P_IN.clone().lerp(KSTOP, 0.5), d = P_IN.clone().sub(KSTOP).normalize(), pr = V3(-d.y, d.x, 0); look(m.clone().addScaledVector(pr, -6.2).add(V3(0, 0, 1.05)), m.clone().add(V3(0, 0, 1.45)), 22); }   /* from outside the basin at chest height: the rim sits below his knees; Kirito and the lamp post in frame for scale */ });
 // s022 the two hands in one frame: Kirito's gloved right hand foreground left, Vey's stone hand behind right; a warm ghost of Lilia's small hand fades onto Kirito's
-S(46.4, 48.53, 'c06_s022', 'square', { cam: (t, u) => { const kh = KC.o.glR.position.clone(), vh = vey.hands.L.frame.Wr.clone(), e = EASE.io(u), d = vh.clone().sub(kh).setZ(0).normalize(), pr = V3(-d.y, d.x, 0); look(kh.clone().addScaledVector(d, -0.6 + 0.08 * e).addScaledVector(pr, -0.36).add(V3(0, 0, 0.06)), kh.clone().lerp(vh, 0.24).add(V3(0, 0, -0.02)), 24); }   /* his hand with Lilia's ring big in the foreground, Vey's empty hand behind it in the same frame */, dof: 3, fg: () => K_ALL().concat(C_ALL(vey)),
+S(46.4, 48.53, 'c06_s022', 'square', { cam: (t, u) => { const kh = KC.o.glR.position.clone(), vh = vey.hands.L.frame.Wr.clone(), e = EASE.io(u), d = vh.clone().sub(kh).setZ(0).normalize(), pr = V3(-d.y, d.x, 0); const m = kh.clone().lerp(vh, 0.5); look(m.clone().addScaledVector(pr, SG * (3.6 - 0.5 * e)).addScaledVector(d, -0.25).add(V3(0, 0, -0.25)), m.clone().add(V3(0, 0, -0.06)), 29); }   /* his hand with Lilia's ring big in the foreground, Vey's empty hand behind it in the same frame */, dof: 3, fg: () => K_ALL().concat(C_ALL(vey), PARTS.lghost ? [PARTS.lghost.palm, ...PARTS.lghost.f.flat()] : []),
   ov: (t) => lilGhostRing(t) });
 // s023 the eye strip and the cracked brow: one blink; a dart to Kirito's right hand (hungry), then soft (sad)
 S(48.53, 49.43, 'c06_s023', 'square', { cam: (t, u) => { const J = vAt(storyT(t)), f = ap(J.Mh, 1, 0, 0); look(J.hc.clone().addScaledVector(f, 1.55).add(ap(J.Mh, 0, 0, 0.03)), J.hc.clone().add(ap(J.Mh, 0, 0, 0.03)), 40); }, dof: 3, fg: () => C_ALL(vey).concat([PARTS.crack]) });
 // s024 from inside the forge, low, past the sky-iron hammer: Bram small in the orange doorway; Vey crouching outside, his face filling the door, pointing at the hammer
-S(49.43, 52.5, 'c06_s024', 'forge', { cam: (t, u) => look(V3(2.1 + 0.12 * u, 2.75, 1.65), V3(4.8, 1.5, 1.55), 26), dof: 1, fg: () => C_ALL(bram).concat(C_ALL(vey)) });   /* closer, both sharp: Vey's face in the doorway lit by the forge glow */
+S(49.43, 52.5, 'c06_s024', 'forge', { cam: (t, u) => look(V3(2.1 + 0.1 * u, 2.3, 2.05), V3(4.8, 1.75, 1.6), 26), dof: 1, fg: () => C_ALL(bram).concat(C_ALL(vey)) });   /* closer, both sharp: Vey's face in the doorway lit by the forge glow */
 // s025 level close on Bram, unimpressed: one word; he shuts the orange door in the giant's face
 S(52.5, 53.3, 'c06_s025', 'forge', { hide: ['vey'], cam: (t, u) => look(V3(4.75, 1.72, 1.32), V3(3.75, 1.82, 1.3), 30), dof: 3, fg: () => C_ALL(bram) });
 // s025b outside: the slam knocks a puff of soot off the sign BRAM. IRON. onto Vey's nose
@@ -313,7 +320,7 @@ S(54.04, 55.44, 'c06_s026', 'town', { cam: (t, u) => look(V3(0.9, 11.0, townZ(11
 S(55.44, 56.94, 'c06_s027', 'town', { cam: (t, u) => { const e = EASE.io(u), P0v = TOWN_VOLC.peak; look(V3(60, 470, townTerrainH(60, 470) + 6), V3(P0v.x + 10, P0v.y - 20, lerp(220, 352, e)), 24); }, ov: (t) => { { const [px, py] = FX.project(TOWN_VOLC.peak.clone().add(V3(0, 0, -10))); g.save(); g.globalCompositeOperation = 'screen'; const gr = g.createRadialGradient(px, py, 0, px, py, W * 0.35); gr.addColorStop(0, 'rgba(255,120,50,0.42)'); gr.addColorStop(0.4, 'rgba(200,70,40,0.16)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore(); }
     if (Math.abs(t - 56.3) < 0.035) { g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = 'rgba(255,120,40,0.35)'; g.fillRect(0, 0, W, H * 0.45); g.restore(); } } });
 // s028 pan along the parapet: the old carved plaque (a mountain with flames, a year, half under moss); a child on it eating ice cream, back to the mountain
-S(56.94, 59.38, 'c06_s028', 'river', { cam: (t, u) => { const e = EASE.io(u); look(V3(-6.4, lerp(15.6, 17.6, e), RIVER_DECK + 0.9), V3(-3.6, lerp(17.5, 21.5, e), RIVER_DECK + lerp(0.5, 1.4, e)), 30); }, dof: 1, fg: () => C_ALL(kid2).concat([PARTS.ice]) });
+S(56.94, 59.38, 'c06_s028', 'river', { cam: (t, u) => { const e = EASE.io(u); look(V3(-6.4, lerp(15.6, 17.6, e), RIVER_DECK + 0.9), V3(-3.6, lerp(17.5, 21.5, e), RIVER_DECK + lerp(0.5, 2.6, e)), 28); }, dof: 1, fg: () => C_ALL(kid2).concat([PARTS.ice]) });
 
 // ================================================================ 2D devices
 function popText(t, t0, s, at, size) { const k = t - t0; if (k < 0) return; const [x, y] = at, sc = k < 0.12 ? 0.3 + 0.9 * (k / 0.12) : 1 + 0.15 * Math.exp(-(k - 0.12) * 14) * Math.cos((k - 0.12) * 40);
@@ -370,11 +377,11 @@ function frameC06(tIn) {
   // cast: pose who is in this set, hide the rest
   for (const [n, ch] of Object.entries(CASTS)) { const on = here.includes(n) && !((n === 'kid' || n === 'kmom') && (t < 18.6 || t > 20.75)); if (!on) { showC(ch, false); continue; } }
   if (here.includes('vey')) { withLips(vey, VLINE, t); vey.ht = null;
-    if (st >= TAKE0 - 0.05 && st < TAKE1) CK.hold(vey, 'R', (tt) => [rimAt(tt).addScaledVector(DIRC, 0.03).add(V3(0, 0, -0.06 + 0.035 * vScale(tt))),   /* the wrist sits just above the rim top (z 1.90) so the flat palm lies on it; it hovered 15 cm up */ ss((tt - TAKE0 + 0.05) / 0.12) * (1 - ss((tt - TAKE1 + 0.1) / 0.2))]);
+    if (st >= TAKE0 - 0.05 && st < TAKE1) CK.hold(vey, 'R', (tt) => [rimAt(tt).addScaledVector(DIRC, 0.03).add(V3(0, 0, -0.1 + 0.035 * vScale(tt))),   /* the wrist sits just above the rim top (z 1.90) so the flat palm lies on it; it hovered 15 cm up */ ss((tt - TAKE0 + 0.05) / 0.12) * (1 - ss((tt - TAKE1 + 0.1) / 0.2))]);
     CK.pose(vey, st); vey.face = vey._face0; showC(vey, true); }
   if (here.includes('lil')) { CK.pose(lil, t); showC(lil, true); const h = lil.hands.L.frame; book.visible = true; book.position.copy(h.Wr).addScaledVector(h.d, 0.08).addScaledVector(h.n, 0.03); book.quaternion.setFromRotationMatrix(mul(CK.rigC(lil, t).Y, Ry(Math.PI / 2 - 0.4))); } else book.visible = false;
   for (const n of ['vey13', 'vmom', 'bram', 'kid', 'kmom', 'kid2']) if (here.includes(n) && !((n === 'kid' || n === 'kmom') && (t < 18.6 || t > 20.75))) { const ch = CASTS[n]; CK.pose(ch, n === 'bram' ? t : t); showC(ch, true); }
-  if (here.includes('vmom')) { const w = 1 - ss((t - 15.0) / 0.3);   /* the mother's hand lies on the boy's open palm across the table, fitted palm to palm; she lets go at 15.0-15.3 */
+  if (here.includes('vmom')) { const w = 1 - ss((t - 15.0) / 0.65);   /* the mother's hand lies on the boy's open palm across the table, fitted palm to palm; she lets go at 15.0-15.3 */
     vmom.gripDir = w > 0.001 ? { R: (tt, JJ) => JJ.wrR.clone().sub(JJ.elR).setZ(0).normalize().cross(V3(0, 0, 1)) } : null;
     if (w > 0.001) CK.fit(vmom, 'R', t, CK.palmAt(vey13, 'R')().add(V3(0, 0, 0.03)), CK.palmAt(vmom, 'R'), w, 6); else { vmom.hoffV = null; CK.pose(vmom, t); } }
   balloon.visible = here.includes('kid') && t > 18.6 && t < 23.5; if (balloon.visible) { if (!kid.hands.L.frame || t > 20.75) { kid._c.clear(); CK.pose(kid, Math.min(t, 19.95)); showC(kid, t <= 20.75); } const h = kid.hands.L.frame, k = Math.max(0, t - 19.95); balloon.position.copy(h.Wr).add(V3(0.02 * k, 0.05 * k, 0.15 + 1.2 * k * k + 0.6 * k)); }
@@ -386,6 +393,11 @@ function frameC06(tIn) {
   ghostAt(t, st);
   // camera, live sets, render, grade, overlays
   if (!PARTS.endFill) { PARTS.endFill = new THREE.HemisphereLight(0x9fb0e0, 0x4a3020, 0); scene.add(PARTS.endFill); }
+  if (!PARTS.riverVolc) { const G2 = new THREE.Group(); const cone = new THREE.Mesh(new THREE.ConeGeometry(42, 30, 24, 1, true).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x2a2f45, fog: false })); cone.position.set(53, 135, RIVER_DECK + 6); G2.add(cone);
+    const glow = new THREE.Mesh(new THREE.CircleGeometry(2.2, 20), new THREE.MeshBasicMaterial({ color: 0xff7a3a, transparent: true, opacity: 0.6, fog: false })); glow.scale.set(1.8, 0.55, 1); glow.position.set(53, 136, RIVER_DECK + 21.0); glow.rotation.x = Math.PI / 2; G2.add(glow); scene.add(G2); PARTS.riverVolc = G2; }
+  PARTS.riverVolc.visible = Sh.id === 'c06_s028';   /* the closing image: the volcano far behind the child on the parapet */
+  if (!PARTS.eggProp) { PARTS.eggProp = []; scene.traverse(m => { if (m.isMesh) { const w = new THREE.Vector3(); m.getWorldPosition(w); if (w.distanceTo(V3(3.95, 2.9, 1.45)) < 0.06 || w.distanceTo(V3(4.0, 2.9, 1.92)) < 0.06) PARTS.eggProp.push([m, m.visible]); } }); }
+  for (const [m, v0] of PARTS.eggProp) m.visible = Sh.id === 'c06_s024' ? false : v0;   /* the hanging apron by the door read as a brown egg in the s024 foreground */
   if (!PARTS.doorGlow) { PARTS.doorGlow = new THREE.PointLight(0xffa050, 0, 4, 1.5); PARTS.doorGlow.position.set(3.7, 1.75, 1.9); scene.add(PARTS.doorGlow); }
   PARTS.doorGlow.intensity = Sh.id === 'c06_s024' ? 9 : 0;   /* the orange forge glow on Vey's face at the door */
   PARTS.endFill.intensity = Sh.id === 'c06_s027' ? 2.4 : Sh.id === 'c06_s028' ? 1.0 : 0;   /* the night slope and the river end read as black: a cool sky / warm ground fill for these two only */
@@ -408,7 +420,7 @@ const fountK_unused = st => st < TAKE0 + 0.6 ? 1 : 1 - 0.92 * EASE.io(clamp((st 
 function squareState(t, st) {
   const k = fountK(st);
   { const G2 = SQUARE_FOUNTAIN.group; G2.scale.set(1, 1, 1); G2.visible = true;   // the basin and the bowls stay while his palm is on the top bowl; the water drains; the top bowl crumbles after he lets go
-    for (const m of G2.children) { if (m.geometry && m.geometry.type === 'CircleGeometry') m.position.z = 0.05 + 0.45 * k; else if (m.position.z > 2.0 || (st >= TAKE1 && m.position.z > 1.0)) { const kk = st < TAKE1 ? 1 : k;   /* after he lets go both bowls and the lions are gone: one stump state in every later shot */ m.scale.setScalar(Math.max(0.01, kk)); m.visible = kk > 0.05; } } }   /* his palm is on the top bowl: it must not shrink out from under the hand while he holds it; it crumbles once he lets go */
+    for (const m of G2.children) { if (m.geometry && m.geometry.type === 'CircleGeometry') m.position.z = 0.05 + 0.45 * k; else if (m.position.z > 1.0) { const kk = 1 - 0.92 * ss((st - TAKE1) / 0.8);   /* round 14: the top bowl no longer shrinks during the take, it slid out from under his palm and left the hand in the air */   /* the top bowl shrinks with the take (his palm is on the middle one); the middle bowl and the lions sink after he lets go, on screen */   /* after he lets go both bowls and the lions are gone: one stump state in every later shot */ m.scale.setScalar(Math.max(0.01, kk)); m.visible = kk > 0.05; } } }   /* his palm is on the top bowl: it must not shrink out from under the hand while he holds it; it crumbles once he lets go */
   PARTS.pipe.visible = k < 0.6;
   { const P2 = PARTS.plume.geometry.attributes.position, on = k < 0.6; PARTS.plume.visible = on;
     if (on) PARTS.plumeSeeds.forEach(([a, b, c2], i) => { const life = (st * 0.8 + a) % 1, v = 3.2 + b * 1.2, ang = c2 * 6.283, rr = 0.25 * life * (0.5 + b); P2.setXYZ(i, Math.cos(ang) * rr, Math.sin(ang) * rr, Math.max(0.05, 0.3 + v * life - 4.9 * life * life)); }); P2.needsUpdate = true; }
@@ -430,9 +442,17 @@ function ghostAt(t, st) {
   const gOn = t >= 30.1 && t < 30.7; show(PARTS.ghost, gOn);
   if (gOn) { const h = vey.hands.R.frame, k = EASE.out(clamp((t - 30.1) / 0.35, 0, 1)); CK.poseHand(PARTS.ghost, h.Wr.clone().add(V3(0, 0, 0.35 * k)), h.d, h.n.clone().negate(), -1, { RHc: CURL.open }, 'R', vScale(st) * 1.25);
     const c = clamp((t - 30.35) / 0.25, 0, 1); PARTS.ghostM.color.copy(hex('#e8eef8').lerp(hex('#a8a49a'), c)); PARTS.ghostM.opacity = 0.55 + 0.4 * c; }
+  { const on6 = t >= 8.4 && t < 10.78, TI = [8.62, 9.05, 9.5, 9.92, 10.32], wr = vAt(t).wrR.clone().add(V3(0, 0, -0.11)),   /* aim at the hanging hand's middle, not the wrist */ sd = V3(-VDIR.y, VDIR.x, 0);
+    const DIRS = [[0, 0.97, 0.1], [0, -0.9, 0.35], [0, -0.75, 0.6], [0, -0.97, -0.1], [0, 0.6, 0.75]];   /* mostly across the frame: arms aimed at the lens overlapped his hand on screen */   /* from the camera side: from behind him they hid behind the coat */
+    PARTS.miss.forEach(({ sl, H }, i) => { const p = (t - TI[i]) / 0.5, vis = on6 && p > 0 && p < 1; sl.visible = vis; CK.handVisible(H, vis); if (!vis) return;
+      const [a1, b1, c1] = DIRS[i], toC = sd.clone().negate(),   /* from the s006 camera formula (cam.position is stale on a shot's first frame) */ rt = V3(-toC.y, toC.x, 0), dir = toC.clone().multiplyScalar(-a1).addScaledVector(rt, b1).add(V3(0, 0, c1)).normalize();   /* camera-relative: toward the lens and across the frame */
+      const gap = p < 0.62 ? 0.14 + 0.75 * (1 - ss(p / 0.62)) : 0.14 + 0.8 * EASE.out(clamp((p - 0.62) / 0.14, 0, 1));   // slow reach, 2-frame snap back
+      const tip = wr.clone().addScaledVector(dir, gap), wrst = tip.clone().addScaledVector(dir, 0.16);
+      sl.position.copy(wrst); sl.quaternion.setFromUnitVectors(V3(0, 0, 1), dir);
+      const side = i % 2 ? 'L' : 'R'; CK.poseHand(H, wrst, dir.clone().negate(), V3(0, 0, -1).addScaledVector(dir, -dir.z).normalize(), 1, { [side + 'Hc']: p < 0.62 ? CURL.relax : CURL.fist }, side, 1.0); }); }
   const lOn = t >= 46.7 && t < 48.53; show(PARTS.lghost, lOn);
-  if (lOn) { const k = EASE.out(clamp((t - 46.7) / 0.6, 0, 1)), J = rig('K', t), d = J.wrR.clone().sub(J.elR).normalize(); PARTS.lghostM.opacity = 0.45 * k * (1 - clamp((t - 48.2) / 0.3, 0, 1));
-    CK.poseHand(PARTS.lghost, J.wrR.clone().add(V3(0.0, 0.0, 0.02)).addScaledVector(ap(J.Y, 0, 1, 0), 0.05 * (1 - k)), d, ap(J.Y, 0, 1, 0), 1, { LHc: CURL.hold }, 'L', 0.85); }
+  if (lOn) { const k = EASE.out(clamp((t - 46.7) / 0.6, 0, 1)), J = rig('K', t), d = J.wrR.clone().sub(J.elR).normalize(); PARTS.lghostM.opacity = 0.8 * k * (1 - clamp((t - 48.2) / 0.3, 0, 1));
+    const gp = J.wrR.clone().add(V3(0, 0, 0.06 + 0.06 * (1 - k))), dh = d.clone().setZ(0).normalize().add(V3(0, 0, 0.35)).normalize(), gn = cam.position.clone().sub(gp).setZ(0).normalize(); gp.addScaledVector(gn, 0.08).addScaledVector(dh, 0.05); CK.poseHand(PARTS.lghost, gp, dh, gn, 1, { LHc: CURL.relax }, 'L', 0.95); }   /* Lilia's small ghost hand settles palm-down onto his open palm */
 }
 function sootAt(t) { const k = t - 53.32; for (const p of PARTS.puffs) { p.sp.visible = k > 0 && k < 0.9; if (!p.sp.visible) continue; const J = CK.rigC(vey, t), nose = J.hc.clone().add(ap(J.Mh, 0.2 * vey.D.headR / 0.2 * vScale(t), 0, 0));
     p.sp.position.set(4.5 + p.d * 0.2 - k * 0.2, 1.8 + (p.a - 3) * 0.1, 2.45 - k * 0.9 * (0.6 + p.h)).lerp(nose, clamp(k * 1.3, 0, 0.85)); p.sp.scale.setScalar(0.12 + 0.25 * k * p.s); p.sp.material.opacity = 0.7 * (1 - k / 0.9); } }

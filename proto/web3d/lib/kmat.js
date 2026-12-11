@@ -7,12 +7,12 @@
 // ---------------------------------------------------------------- KMAT: material palettes (cel base / mid / shade, spec, spec size, pattern)
 const KMAT = {
   skin:     null,
-  steel:    { b: '#aeb8c6', m: '#7a8494', s: '#4c5462', sp: '#ffffff', k: 0.06, pat: 1, e: 0.45 },
+  steel: { b: '#b2bcca', m: '#929cac', s: '#6e7888', sp: '#ffffff', k: 0.06, pat: 1, e: 0.3 },
   brass:    { b: '#e0a63c', m: '#a56e1e', s: '#55320c', sp: '#fff3c4', k: 0.12, pat: 0, e: 0.55 },
   glass:    { b: '#a8e2ee', m: '#6cb2c6', s: '#2c6278', sp: '#ffffff', k: 0.16, pat: 2, e: 0.3 },
   diamond:  { b: '#b8e2ff', m: '#78acdc', s: '#3e6496', sp: '#ffffff', k: 0.12, pat: 3, e: 0.25 },
   tungsten: { b: '#8a8c94', m: '#7c7e86', s: '#6c6e76', sp: '#d8dbe4', k: 0.03, pat: 4, e: 0.08 },
-  meteor:   { b: '#33363c', m: '#1e2024', s: '#0b0c0e', sp: '#dfe6f0', k: 0.07, pat: 5, e: 0.25 },   // black iron, the silver comes from the crosshatch (bible)
+  meteor:   { b: '#33363c', m: '#1e2024', s: '#0b0c0e', sp: '#8e98a8', k: 0.025, pat: 5, e: 0.25 },   // black iron, the silver comes from the crosshatch (bible); small dim spec: a big white disc on the black head read as a third eye (ch-E c11)
   rubber:   { b: '#e0503e', m: '#ac2e24', s: '#5e1410', sp: '#ffd0c4', k: 0.28, pat: 6, e: 0.0 },
   ice:      { b: '#d2eefc', m: '#94c6e6', s: '#4a84b8', sp: '#ffffff', k: 0.18, pat: 7, e: 0.2 },
   wood:     { b: '#c48a52', m: '#93603a', s: '#55331a', sp: '#f4d0a0', k: 0.0, pat: 8, e: 0 },

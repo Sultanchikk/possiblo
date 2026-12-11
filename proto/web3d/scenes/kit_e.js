@@ -86,7 +86,7 @@ function useKmarks(st) { const before = {}; for (const k of ['uaL', 'f0aL', 'f0b
 function placeMarks(t) {
   const o = KC.o, vis = o.head.visible;
   if (KC.marks) { poseMarks(KC, t); showMarks(KC, vis); for (const m of Object.values(MARKS)) m.visible = false;
-    const flooded = KM.name && KM.r >= 2.0, B = KMK.before, MT = KC.marks.mats;
+    const flooded = KM.name && KM.name !== 'skin' && KM.r >= 2.0, B = KMK.before   /* back to skin is not a flood: the glass fingers must stay (critic: they vanished after 3) */, MT = KC.marks.mats;
     const sh = KMK.st.steelShoulder || marksAfter, gf = KMK.st.glassFingers || marksAfter;
     o.uaL.material = B.uaL.m;   // the sleeve stays on: steel only on the deltoid cap (kmarks shoulder patch), matching c01 (a whole steel upper arm read as a carried plank)
     for (const k of ['f0aL', 'f0bL', 'f1aL', 'f1bL']) o[k].material = gf && !flooded ? MT.GLASS : (o.glL.userData.bare ? B[k].mats.bare : B[k].mats.glove);
@@ -167,7 +167,7 @@ function gait(tl, o) {
 function runKeysC(t0, o) { return t => { const G2 = gait(Math.max(0, t - t0), o), base = o.base || P0();
   return PK(base, { hx: G2.hx, hz: base.hz - (o.drop ?? 0.06) + G2.hzOff, lean: o.lean ?? 0.22, LF: G2.LF, RF: G2.RF, LFz: G2.lzL, RFz: G2.lzR, twist: -0.12 * G2.arm, hp: -0.05,
     _stepL: [[0, 0], G2.lzL > 1e-4 ? [1, 1] : [0, 0], 0], _stepR: [[0, 0], G2.lzR > 1e-4 ? [1, 1] : [0, 0], 0],   // marks the swing for the motion QA only (phase 0 = no extra lift)
-    LH: [0.04 + 0.26 * G2.arm, 0.2, 0.86 + 0.08 * Math.abs(G2.arm)], RH: [0.04 - 0.26 * G2.arm, -0.2, 0.86 + 0.08 * Math.abs(G2.arm)], LHc: CURL.hold, RHc: CURL.hold, poleL: [-0.5, 0.3, -0.6], poleR: [-0.5, -0.3, -0.6] }); }; }
+    LH: [0.04 + (o.armSw ?? 0.26) * G2.arm, 0.2, (o.armZ ?? 0.86) + 0.08 * Math.abs(G2.arm)], RH: [0.04 - (o.armSw ?? 0.26) * G2.arm, -0.2, (o.armZR ?? o.armZ ?? 0.86) + 0.08 * Math.abs(G2.arm)], LHc: CURL.hold, RHc: CURL.hold, poleL: [-0.5, 0.3, -0.6], poleR: [-0.5, -0.3, -0.6] }); }; }
 
 // ================================================================ Kirito poses (core rig schema, units of Kirito)
 const KST = P({ cL: 0.45, cR: 0.5, hz: 0.84, lean: 0.04, twist: 0, hp: 0.04, LF: [0.06, 0.13], RF: [-0.05, -0.13], LH: [0.05, 0.27, 0.8], RH: [0.05, -0.27, 0.8], poleL: [-0.3, 0.6, -1], poleR: [-0.3, -0.6, -1], idle: 1 });
@@ -184,7 +184,7 @@ const PUFF = texCanvas(128, 128, (c, w, h) => { const gg = c.createRadialGradien
 const FLAMET = texCanvas(64, 128, (c, w, h) => { const gg = c.createRadialGradient(32, 92, 2, 32, 80, 60); gg.addColorStop(0, 'rgba(255,255,255,1)'); gg.addColorStop(0.25, 'rgba(190,230,255,.95)'); gg.addColorStop(0.6, 'rgba(70,140,255,.5)'); gg.addColorStop(1, 'rgba(40,60,255,0)');
   c.fillStyle = gg; c.beginPath(); c.moveTo(32, 2); c.bezierCurveTo(58, 50, 62, 96, 32, 124); c.bezierCurveTo(2, 96, 6, 50, 32, 2); c.fill(); });
 const STEAM = Array.from({ length: 110 }, () => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: PUFF, color: hex('#e8dcd8'), transparent: true, depthWrite: false })); m.visible = false; scene.add(m); return m; });
-const FLAMES = Array.from({ length: 170 }, () => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: FLAMET, color: hex('#ffffff'), transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending })); m.renderOrder = 9; m.visible = false; m.center.set(0.5, 0.08); scene.add(m); return m; });
+const FLAMES = Array.from({ length: 170 }, () => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: FLAMET, color: hex('#ffffff'), transparent: true, depthWrite: false, depthTest: false, blending: THREE.NormalBlending })); m.renderOrder = 9;   /* normal blending: additive tongues vanished into glare on the white diamond */ m.visible = false; m.center.set(0.5, 0.08); scene.add(m); return m; });
 // steam emitters: {at: t => V3, t0, t1, n, life, rise, spread, size, grow, op, col, drift: V3}
 let EMIT = [];
 function steamFx(t) {
@@ -320,7 +320,7 @@ function renderFrame(t0) {
   if (kOn) { const J = rig('K', story(t)); poseChar(KC, t); placeMarks(t); placeHammer(t); applyMaterial(t, J);
     const tf = TOFF(t); if (tf > 0) toffeeArm(J, tf); else TOFFEE.visible = false; KC.o.faL.visible = KC.o.cuffL.visible = !(tf > 0);
     HEATU.uA.value = res.heat || 0; placeHeat((res.heat || 0) > 0); HEATUR.uA.value = res.heatR || 0; placeHeatR((res.heatR || 0) > 0); cracksFx((res.crack || 0) > 0, res.crack || 0, J);
-    if (res.dia) { DIA.visible = true; DIA.position.copy(res.dia()); DIA.rotation.set(t * 3, 0.4, 0.2); } }
+    if (res.dia) { DIA.visible = true; DIA.position.copy(res.dia()); DIA.rotation.set(t * 3, 0.4, 0.2); const k = res.diaK || 1; DIA.scale.set(k, k, 0.75 * k); } }
   else { placeHeat(false); placeHeatR(false); cracksFx(false, 0, null); }
   if (res.hammer === false) HAMMER.visible = false;
   setVis(LIL, LIL_ON); if (LIL_ON) CK.pose(LIL, t);
