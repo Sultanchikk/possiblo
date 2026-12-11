@@ -164,7 +164,7 @@ function setBram(t, on) { chdVis(BR, on); if (!on) return; castFace(BR, B_FACE, 
 function kitiro(t, on, home, keys) { chdVisK(KC, on); if (!on) { showMarks(KC, false); return; } setK(home, keys);
   const bare = t >= T.glOff + 0.02; /* the loose glove props take over the moment they start to slide */ if (KC.o.bareL !== bare) setBare(KC, 'L', bare); if (KC.o.bareR !== bare) setBare(KC, 'R', bare); kArmOnly(true); SPREAD.uRadius.value = 0;
   poseChar(KC, t); kMarks(t); }
-function hideAll() { chdVis(VY, false); chdVis(BR, false); chdVis(LI, false); for (const f of FOLK) chdVis(f, false); chdVisK(KC, false); showMarks(KC, false);
+function hideAll() { for (const c of [VY, BR, LI, ...FOLK]) c.hoffV = {};   /* CK.fit leaves its IK offsets in ch.hoffV: without this reset a fit in one shot bends the arm in every later frame of a sequential render */ chdVis(VY, false); chdVis(BR, false); chdVis(LI, false); for (const f of FOLK) chdVis(f, false); chdVisK(KC, false); showMarks(KC, false);
   DENT.children[0].material.depthTest = true;   // the close inserts switch it off (the curved forearm pokes through the flat decal)
   SKY.visible = SNAP.visible = PIECE.visible = SLAB.visible = DENT.visible = false; for (const p of PLANKS) p.visible = false; for (const h of Object.values(OLD_BRAM_HANDS)) CK.handVisible(h, false); for (const sn of ['L', 'R']) OLD_ARMS[sn].visible = OLD_CUFFS[sn].visible = false; gloveHide(GLV.L); gloveHide(GLV.R); }
 const COB_U = () => FORGE_LIVE.cobM && FORGE_LIVE.cobM.userData.U, COB0 = {};
