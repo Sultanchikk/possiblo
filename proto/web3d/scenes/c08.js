@@ -57,11 +57,23 @@ const SLAB = M(new THREE.BoxGeometry(0.55, 0.32, 0.09), CK.CONC(), 0.008);
 const PLANKS = Array.from({ length: 6 }, (_, i) => M(new THREE.BoxGeometry(0.06, 0.16, 0.9 + (i % 3) * 0.25), toon('#7a4a2a', '#2a1408', { rim: '#ffb070', mid: '#5a3420' }), 0.006));
 const IRON = toon('#565c68', '#0e1014', { rim: '#d8e2ff', rimAmt: 1.0, mid: '#2c3038' });
 // a dent in the iron forearm: a dark dished ellipse with 4 knuckle pits, glued to the forearm
-const DENT = new THREE.Group(); { const dm = toon('#2a2e36', '#0a0b0e', { rim: '#c8d0e0', rimAmt: 0.9 }); const d0 = M(geo(...ellipGeo(0.06, 0.08, 0.012, 18, 8)), dm, 0.004); scene.remove(d0); DENT.add(d0);
-  for (let i = 0; i < 4; i++) { const p = M(geo(...ellipGeo(0.016, 0.017, 0.008, 10, 6)), toon('#121418', '#040506', { rim: '#ffffff', rimAmt: 0.6 }), 0.002); scene.remove(p); p.position.set(0.012, -0.045 + i * 0.03, 0.006); DENT.add(p); } scene.add(DENT); }
+const DENT = new THREE.Group(); {   // a shallow fist-shaped dent: soft concave shading (shadow under the upper lip, lit lower rim), four knuckle troughs, a film of rain water
+  const tx = texCanvas(256, 320, (c, w, h) => { c.clearRect(0, 0, w, h);
+    const cx = w / 2, cy = h / 2, rx = w * 0.42, ry = h * 0.44;
+    c.save(); c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, 7); c.clip();
+    let g2 = c.createLinearGradient(0, cy - ry, 0, cy + ry); g2.addColorStop(0, 'rgba(4,5,8,.92)'); g2.addColorStop(0.55, 'rgba(20,22,28,.7)'); g2.addColorStop(1, 'rgba(120,130,150,.55)'); c.fillStyle = g2; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 4; i++) { const kx = cx - rx * 0.62 + i * rx * 0.42, ky = cy - ry * 0.12 + (i === 0 || i === 3 ? ry * 0.06 : 0); const kg = c.createRadialGradient(kx, ky, 2, kx, ky, rx * 0.24); kg.addColorStop(0, 'rgba(0,0,0,.8)'); kg.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = kg; c.beginPath(); c.ellipse(kx, ky, rx * 0.2, ry * 0.2, 0, 0, 7); c.fill();
+      c.fillStyle = 'rgba(160,170,190,.18)'; c.beginPath(); c.ellipse(kx + rx * 0.06, ky + ry * 0.12, rx * 0.12, ry * 0.07, 0, 0, 7); c.fill(); }
+    const wg = c.createLinearGradient(0, cy + ry * 0.35, 0, cy + ry); wg.addColorStop(0, 'rgba(150,170,210,0)'); wg.addColorStop(0.35, 'rgba(150,170,210,.28)'); wg.addColorStop(1, 'rgba(190,205,235,.42)'); c.fillStyle = wg; c.fillRect(0, cy + ry * 0.35, w, ry);
+    for (let i = 0; i < 5; i++) { c.fillStyle = 'rgba(235,240,255,.55)'; c.fillRect(cx - rx * 0.5 + i * rx * 0.24, cy + ry * 0.48 + (i % 2) * 6, rx * 0.12, 2); }
+    c.restore();
+    c.strokeStyle = 'rgba(200,210,230,.55)'; c.lineWidth = 5; c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0.2, 2.9); c.stroke();
+    c.strokeStyle = 'rgba(0,0,0,.6)'; c.lineWidth = 6; c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 3.4, 6.0); c.stroke(); });
+  const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.14, 0.18), new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }));
+  pl.rotation.z = Math.PI / 2; DENT.add(pl); scene.add(DENT); }
 
 const DAWNFILL = new THREE.DirectionalLight(hex('#9aa8c8'), 0.9); DAWNFILL.position.set(6, -2, 4); scene.add(DAWNFILL); SETS.forge.push(DAWNFILL);
-const GHOSTMARK = (() => { const tx = texCanvas(256, 512, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = 'rgba(235,215,190,.55)'; c.filter = 'blur(6px)'; c.fillRect(w * 0.12, h * 0.04, w * 0.76, h * 0.16); c.fillRect(w * 0.43, h * 0.18, w * 0.14, h * 0.74); });
+const GHOSTMARK = (() => { const tx = texCanvas(256, 512, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = 'rgba(235,215,190,.3)'; c.filter = 'blur(6px)'; c.fillRect(w * 0.12, h * 0.04, w * 0.76, h * 0.16); c.fillRect(w * 0.43, h * 0.18, w * 0.14, h * 0.74); });
   const m = plane(0.26, 0.52, new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false, color: hex('#c8b8a0') }), V3(FORGE_NAIL.x, FORGE_Y1 - 0.008, FORGE_NAIL.z - 0.24), V3(0, -1, 0)); FORGE_ROOT.add(m); return m; })();
 // ================================================================ characters
 setupKirito();
@@ -92,7 +104,7 @@ const vKeys = [[0, PK(VB, { lean: 0.75, hz: 0.48, hp: -0.1 })], [T.crouch + 0.4,
 VY.keys = vKeys;
 VY.home = t => t < at('s002a') ? [V3(3.6, 1.95, 0), Math.PI - 0.2] : [V_POS, V_YAW];
 VY.s = t => t < T.take ? 1.7 : lerp(1.7, 1.88, ss((t - T.take) / 0.45));
-const V_FACE = [[[0, 'normal, level, dash'], [T.strike + 0.03, 'wide, raised, o', 0.04], [T.strike + 0.5, 'rage, frown, zigzag', 0.2], [T.take, 'normal, frown, dash', 0.3], [T.punch + 0.03, 'wide, raised, o', 0.04],
+const V_FACE = [[[0, 'normal, level, dash'], [T.strike + 0.03, 'wide, raised, o', 0.04], [T.strike + 0.5, 'rage, frown, zigzag', 0.2], [T.take, 'normal, frown, dash', 0.3], [T.punch + 0.03, { open: 1.5, lid: 0, lidB: 0, tilt: 0, pup: 0.45, by: 0.135, bin: 0.012, bout: 0.004, arch: 0.02, mouth: 'o' }, 0.04],
   [T.punch + 0.45, 'normal, sad, dash', 0.3], [at('s009'), 'normal, sad, sad'], [at('s013', 1.2), 'normal, sad, sad'], [at('s013', 2.2), 'normal, sad, dash', 0.4]],
   [1.9, at('s003', 1.0), at('s010', 1.0), at('s013', 0.8), at('s013', 3.0)], [[0, 0.3, -0.2], [T.reach - 0.1, -0.2, 0.6], [T.strike, 0.4, -0.3], [T.slap - 0.15, 0.3, -0.7], [T.punch, 0.2, -0.4], [at('s013', 0.9), -0.7, 0], [at('s013', 2.0), 0.3, 0.3]]];
 // ---------------------------------------------------------------- Bram: dozing on the stool, up, the hammer off the nail (time-compressed), guard, the strike, the punch, down
@@ -141,14 +153,14 @@ function setVey(t, on) { chdVis(VY, on); if (!on) return; castFace(VY, V_FACE, [
   if (t >= T.slap - 0.02 && t < T.take + 0.55) { CK.fit(VY, 'R', t, ANV.clone().add(V3(0.0, 0, ANV_TOP + 0.03)), CK.palmAt(VY, 'R')); }
   // the dent and the missing slab
   const J = VY._c.get(t.toFixed(5)) || CK.rigC(VY, t); const el = J.elR, wr = J.wrR, d = wr.clone().sub(el);
-  DENT.visible = t >= T.punch; if (DENT.visible) { const p = el.clone().addScaledVector(d, 0.55), nrm = ap(J.Mc, 1, 0, 0).addScaledVector(ap(J.Mc, 0, -1, 0), 0.6); nrm.addScaledVector(d.clone().normalize(), -nrm.dot(d.clone().normalize())); nrm.normalize();
+  DENT.visible = t >= T.punch; if (DENT.visible) { const p = el.clone().addScaledVector(d, 0.35), nrm = ap(J.Mc, 1, 0, 0).addScaledVector(ap(J.Mc, 0, -1, 0), 0.6); nrm.addScaledVector(d.clone().normalize(), -nrm.dot(d.clone().normalize())); nrm.normalize();
     DENT.position.copy(p).addScaledVector(nrm, 0.07 * 1.3 * 0.93 * J.s); DENT.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(d.clone().normalize(), nrm.clone().cross(d).normalize(), nrm)); DENT.scale.setScalar(J.s / 1.4); }
 }
 function setBram(t, on) { chdVis(BR, on); if (!on) return; castFace(BR, B_FACE, [], t); BR._c.clear();
   const pun = t >= T.punch - 0.35; BR.held.R = pun || t < at('s002a') ? null : SKY; SKY.visible = t >= at('s002a'); BR.held.L = pun ? SKY : null; BR.grip = { R: !pun, L: pun };
   CK.pose(BR, t);
   if (t >= T.strike - 0.01 && t < T.strike + 0.45) { const J = CK.rigC(VY, T.strike); CK.fit(BR, 'R', t, J.elR.clone().lerp(J.wrR, 0.5).add(V3(0, 0, 0.12)), () => SKY.userData.inner.children[0].getWorldPosition(V3())); }
-  if (t >= T.punch - 0.01 && t < T.punch + 0.5) { const J = CK.rigC(VY, T.punch); CK.fit(BR, 'R', t, J.elR.clone().lerp(J.wrR, 0.55).add(V3(0, 0, 0.1)), CK.fistAt(BR, 'R')); }
+  if (t >= T.punch - 0.01 && t < T.punch + 0.5) { const J = CK.rigC(VY, T.punch); CK.fit(BR, 'R', t, J.elR.clone().lerp(J.wrR, 0.35).add(V3(0, 0, 0.1)), CK.fistAt(BR, 'R')); }
 }
 function kitiro(t, on, home, keys) { chdVisK(KC, on); if (!on) { showMarks(KC, false); return; } setK(home, keys);
   const bare = t >= T.glOff + 0.3; if (KC.o.bareL !== bare) setBare(KC, 'L', bare); if (KC.o.bareR !== bare) setBare(KC, 'R', bare); kArmOnly(true); SPREAD.uRadius.value = 0;
@@ -204,14 +216,15 @@ shot('s002c', 0, (t, k) => {
   const J = CK.rigC(VY, t);
   if (k < 0.72) { const pa = ANV.clone().add(V3(0, 0, ANV_TOP)); look(pa.clone().add(V3(-0.55, -0.85, 0.65)), pa.clone().add(V3(0.05, 0.05, 0.1)), 28);
     forgeOut(t, 4, { nailEmpty: true }); FX.touchCount(k, { t0: 0.12, at: pa, r: 150, color: 'grey', mode: 'spin', pace: 'snap', fadeAt: 0.7, labels: false }); }
-  else { look(V3(3.4, 1.4, 1.2), V3(0.6, 4.4, 1.9), 20); chdSteam(t, [{ p: () => J.neck.clone(), n: 14, life: 1.2, rise: 0.8, spread: 0.2, size: 0.35, op: 0.3, jit: 0.8, seed: 4 }]); forgeOut(t, 5, { nailEmpty: true }); }
+  else { look(J.hip.clone().add(V3(-2.3, -1.6, 0.5)), J.hip.clone().add(V3(0, 0, 0.75)), 22); chdSteam(t, [{ p: () => J.neck.clone(), n: 14, life: 1.2, rise: 0.8, spread: 0.2, size: 0.35, op: 0.3, jit: 0.8, seed: 4 }]); forgeOut(t, 5, { nailEmpty: true }); }
 });
 // s002d: Bram shifts the hammer to his left hand, a short right into the iron forearm: impact frame, the dent; 4-frame cut on Vey's eyes going wide
 shot('s002d', 0, (t, k) => {
   useSet('forge', 'embers'); hideAll(); anvil(0.6, false); setBram(t, true); setVey(t, true); SLAB.visible = true; slab(t);
-  const J = CK.rigC(VY, T.punch), hit = J.elR.clone().lerp(J.wrR, 0.55);
+  const J = CK.rigC(VY, T.punch), hit = J.elR.clone().lerp(J.wrR, 0.35);
   if (k > 0.5 && k < 0.64) { const V = CK.rigC(VY, t); look(V.hc.clone().add(ap(V.Mh, 1.0, 0.15, 0.0)), V.hc.clone(), 45); forgeOut(t, 6, { nailEmpty: true }); return; }
-  look(V3(-0.95, 4.45, 1.25), hit.clone().add(V3(0, 0, -0.1)), 24);
+  { const fa = J.wrR.clone().sub(J.elR); fa.z = 0; fa.normalize(); let pp = V3(-fa.y, fa.x, 0); const B = CK.rigC(BR, t); if (pp.dot(B.hip.clone().sub(hit)) < 0) pp.negate();   // side-on to Vey's forearm, from the side away from Bram's body
+    look(hit.clone().addScaledVector(pp, 1.7).addScaledVector(fa, -0.2).add(V3(0, 0, 0.15)), hit.clone().add(V3(0, 0, -0.05)), 28); }
   forgeOut(t, 6, { nailEmpty: true });
   FX.impactFrame(k, { t0: T.punch - at('s002d'), at: hit, sparkColor: '#ffd8a0' });
 });
@@ -254,7 +267,7 @@ shot('s003', 0, (t, k) => {
 });
 function freeze(fn, tf) { fn(tf); g.save(); g.filter = 'saturate(0.35) contrast(1.05) brightness(1.9)'; satC.getContext('2d').drawImage(cv, 0, 0); g.drawImage(satC, 0, 0); g.restore(); g.save(); g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 10; g.strokeRect(30, 30, W - 60, H - 60); g.restore(); }
 shot('s003', 1.8, (t, k) => freeze(tf => { const fn = SH.find(s => s[1] === 's002a')[2]; fn(tf, 0.45); }, at('s002a', 0.45)));
-shot('s003', 2.35, (t, k) => freeze(tf => { const fn = SH.find(s => s[1] === 's002d')[2]; fn(tf, 0.42); }, at('s002d', 0.42)));
+shot('s003', 2.35, (t, k) => freeze(tf => { const fn = SH.find(s => s[1] === 's002e')[2]; fn(tf, 0.2); }, at('s002e', 0.2)));
 // s006: the morning after, outside: townsfolk behind a rope at the broken door, whispering, a shrug, a slow swing mimed; crows on the gutter. Push in.
 const FOLK_AT = [[5.6, -0.4, 2.2], [6.1, 0.4, 2.5], [6.4, 1.4, 2.9], [5.8, 2.6, 3.0], [6.6, 3.3, 3.2], [7.2, 0.0, 2.6], [7.0, 2.2, 3.0]];
 FOLK.forEach((f, i) => { const [x, y, yaw] = FOLK_AT[i]; f.home = [V3(x, y, 0), yaw]; const b = P0({ lean: 0.06 });
@@ -284,7 +297,7 @@ shot('s007', 0, (t, k) => {
 });
 shot('s007', 2.1, (t, k) => {
   useSet('forge', 'embers'); hideAll(); anvil(0.6, false); const tf = T.punch - 0.12 + k * 0.12; setBram(tf, true); setVey(tf, true);
-  const J = CK.rigC(VY, T.punch), hit = J.elR.clone().lerp(J.wrR, 0.55);
+  const J = CK.rigC(VY, T.punch), hit = J.elR.clone().lerp(J.wrR, 0.35);
   look(V3(-0.95, 4.45, 1.25), hit.clone().add(V3(0, 0, -0.1)), 34);
   forgeOut(tf, 14, { nailEmpty: true }); g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(255,200,120,.35)'; g.fillRect(0, 0, W, H); g.restore();
   if (k > 1.0) FX.impactFrame(k, { t0: 1.0, at: hit, sparkColor: '#ffd8a0' });
@@ -294,7 +307,7 @@ function veyRoad(t, y0, speed) { VY.home = [V3(0.3, y0 + speed * (t - y0 * 0), t
 const VWALK = (t0, y0) => t => { const ph = (t - t0) * 1.6 * Math.PI, y = y0 + (t - t0) * 1.1; return { home: [V3(0.4, y, townZ(y)), Math.PI / 2], pose: PK(VB, { lean: 0.22, hz: 0.74 + 0.02 * Math.cos(2 * ph), hp: -0.15, LF: [0.25 * Math.sin(ph), 0.16], RF: [-0.25 * Math.sin(ph), -0.16], LFz: 0.08 * Math.max(0, Math.sin(ph)), RFz: 0.08 * Math.max(0, -Math.sin(ph)), LH: [0.1 - 0.15 * Math.sin(ph), 0.3, 0.7], RH: [0.1 + 0.15 * Math.sin(ph), -0.3, 0.7], LHc: CURL.relax, RHc: CURL.open }) }; };
 function veyOut(t, w) { const s = w(t); VY.home = s.home; VY.keys = [[0, s.pose]]; VY.s = 1.88; chdVis(VY, true); for (const m of VEY_CONC) m.material = IRON; castFace(VY, V_FACE, [], t); VY._c.clear(); CK.pose(VY, t);
   const J = CK.rigC(VY, t), el = J.elR, wr = J.wrR, d = wr.clone().sub(el), nrm = ap(J.Mc, 1, 0, 0).addScaledVector(ap(J.Mc, 0, -1, 0), 0.6); nrm.addScaledVector(d.clone().normalize(), -nrm.dot(d.clone().normalize())); nrm.normalize();
-  DENT.visible = true; DENT.position.copy(el.clone().addScaledVector(d, 0.55)).addScaledVector(nrm, 0.07 * 1.3 * 0.93 * J.s); DENT.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(d.clone().normalize(), nrm.clone().cross(d).normalize(), nrm)); DENT.scale.setScalar(J.s / 1.4);
+  DENT.visible = true; DENT.position.copy(el.clone().addScaledVector(d, 0.35)).addScaledVector(nrm, 0.07 * 1.3 * 0.93 * J.s); DENT.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(d.clone().normalize(), nrm.clone().cross(d).normalize(), nrm)); DENT.scale.setScalar(J.s / 1.4);
   chdSteam(t, [{ p: () => J.neck.clone(), n: 16, life: 1.6, rise: 1.0, spread: 0.25, size: 0.45, op: 0.3, jit: 0.9, seed: 8 }, { p: () => J.hip.clone(), n: 10, life: 1.4, rise: 0.9, spread: 0.2, size: 0.4, op: 0.25, jit: 0.7, seed: 12 }]);
   return J; }
 shot('s009', 0, (t, k) => {
@@ -341,7 +354,7 @@ shot('s013', 0, (t, k) => {
 });
 // s014: dawn, from deep inside, LOW on the floor: the snapped hammer in the foreground; the broken door swings in; Kirito in the shaft of light, gloves on, out of breath
 shot('s014', 0, (t, k) => {
-  useSet('forge', 'dawn'); hideAll(); anvil(0.6, false); SLAB.visible = true; SLAB.position.set(-0.3, 5.55, 0.045); SLAB.rotation.set(0, 0, 0.3);
+  useSet('forge', 'dawn'); hideAll(); anvil(1, true); SLAB.visible = true; SLAB.position.set(-0.3, 5.55, 0.045); SLAB.rotation.set(0, 0, 0.3);
   SNAP.visible = true; SNAP.position.copy(HAM_FLOOR); SNAP.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0, 0, 1).cross(V3(1, 0.25, 0).normalize()), V3(1, 0.25, 0).normalize(), V3(0, 0, 1)));
   PIECE.visible = true; PIECE.position.set(1.0, 4.6, 0.03); PIECE.rotation.set(0, Math.PI / 2, 0.7);
   
@@ -352,7 +365,7 @@ shot('s014', 0, (t, k) => {
 });
 // s015: level medium in the doorway, his breath fogs, he looks round for Bram | s016: close, his mouth opens on the first word and nothing comes out
 shot('s015', 0, (t, k) => {
-  useSet('forge', 'dawn'); hideAll(); anvil(0.6, false); SLAB.visible = true; SNAP.visible = true; PIECE.visible = true;
+  useSet('forge', 'dawn'); hideAll(); anvil(1, true); SLAB.visible = true; SNAP.visible = true; PIECE.visible = true;
   kitiro(t, true, [K_DOOR, Math.PI - 0.25], kDawn); const J = rig('K', story(t));
   if (k < 1.3) look(J.hc.clone().add(V3(-2.3, 0.75, -0.25)), J.hc.clone().add(V3(0, 0, -0.35)), 30 + 4 * k);
   else look(J.hc.clone().add(ap(J.Mh, 1.2, -0.2, 0.0)), J.hc.clone().add(V3(0, 0, -0.05)), 42);
@@ -380,7 +393,7 @@ const DRIP = V3(HAM_FLOOR.x - 0.75, HAM_FLOOR.y - 1.15, 0.006);
 const PUDDLE = new THREE.Mesh(new THREE.CircleGeometry(0.22, 28), new THREE.MeshBasicMaterial({ color: hex('#9aa4b4'), transparent: true, opacity: 0.35 })); PUDDLE.position.copy(DRIP); scene.add(PUDDLE);
 const RINGS = Array.from({ length: 3 }, () => { const m = new THREE.Mesh(new THREE.RingGeometry(0.03, 0.04, 24), new THREE.MeshBasicMaterial({ color: hex('#ffffff'), transparent: true, opacity: 0.6 })); m.position.copy(DRIP).add(V3(0, 0, 0.002)); scene.add(m); return m; });
 FORGE_ROOT.add(PUDDLE, ...RINGS);
-function dawnRoom(t) { anvil(0.6, false); SLAB.visible = true; SLAB.position.set(-0.3, 5.55, 0.045); SLAB.rotation.set(0, 0, 0.3); PIECE.visible = true; PUDDLE.visible = true;
+function dawnRoom(t) { anvil(1, true);   /* the anvil is gone (taken): only the stump is left */ SLAB.visible = true; SLAB.position.set(-0.3, 5.55, 0.045); SLAB.rotation.set(0, 0, 0.3); PIECE.visible = true; PUDDLE.visible = true;
   RINGS.forEach((m, i) => { const u = (t * 0.9 + i / 3) % 1; m.scale.setScalar(0.5 + u * 4); m.material.opacity = 0.6 * (1 - u); m.visible = true; }); }
 function snapInHand(t) { const J = rig('K', story(t)); const held = t >= T.grab + 0.15; SNAP.visible = true;
   if (!held) { SNAP.position.copy(HAM_FLOOR); SNAP.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0, 0, 1).cross(V3(1, 0.25, 0).normalize()), V3(1, 0.25, 0).normalize(), V3(0, 0, 1))); return; }
@@ -398,7 +411,7 @@ shot('s018b', 0, (t, k) => {
   for (const s of ['L', 'R']) { const H2 = GLV[s], u = clamp((t - T.glOff) / 0.35, 0, 1); if (u <= 0) continue; const d = J['wr' + s].clone().sub(J['el' + s]).normalize();
     const p = J['wr' + s].clone().addScaledVector(d, 0.08 + 0.1 * u).add(V3(0, 0, -0.5 * u * u)); p.z = Math.max(p.z, 0.03); poseGlove(H2, p, d.clone().lerp(V3(0, 0, -1), u).normalize(), V3(0, 0, -1), 0.25); }
   look(c.clone().add(ap(J.Y, 0.55, -0.35, 0.35)), c.clone().add(V3(0, 0, -0.05)), 40);
-  forgeOut(t, 24, { nailEmpty: true });
+  forgeOut(t, 24, { nailEmpty: true }); g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgb(186,182,196)'; g.fillRect(0, 0, W, H); g.restore();   // the close white gloves bloom flat: bring them down
 });
 // s018c: extreme close: bare right fingers close on the snapped handle; the purple ring ticks 1, 2..., the crosshatch begins to shimmer
 shot('s018c', 0, (t, k) => {
@@ -409,14 +422,17 @@ shot('s018c', 0, (t, k) => {
   FX.touchCount(k, { t0: 0.2, at: p, r: 170, color: 'purple', pace: 'slow', fadeAt: 99, tint: '#e8eef8' });
   const sh = clamp((k - 0.6) / 0.4, 0, 1); if (sh > 0) { const [x, y] = chdXY(SNAP.localToWorld(V3(0, 0.3, 0))); const r = rng(Math.floor(k * 12)); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 12; i++) { g.globalAlpha = sh * r(); g.fillStyle = '#e8f0ff'; FX.star4(g, x + (r() - 0.5) * 200, y + (r() - 0.5) * 140, 6 + r() * 10, '#e8f0ff'); } g.restore(); }
 });
+const LIW = V3();
 // s018d: on "3" a small bare hand (Lilia's) closes on his LEFT wrist over the brass freckle; the ring snaps to her yellow; the shimmer dies
 shot('s018d', 0, (t, k) => {
   useSet('forge', 'dawn'); hideAll(); dawnRoom(t); kitiro(t, true, [K_KNEEL, K_KNEEL_YAW], kKneel); snapInHand(t);
   chdVis(LI, true); LI._c.clear(); const w = kWrist(t); CK.hold(LI, 'R', tt => [kWrist(tt).add(V3(0, 0, 0.05)), ss((tt - T.lilia + 0.15) / 0.15)]); castFace(LI, LI.face0 || [[[0, 'normal, sad, frown']], [], []], [], t); CK.pose(LI, t);
   if (t > T.lilia - 0.05) CK.fit(LI, 'R', t, w.clone().add(V3(0, 0, 0.035)), CK.palmAt(LI, 'R'));
-  look(w.clone().add(V3(-0.15, -0.5, 0.3)), w.clone(), 42);
+  { const tf = Math.max(t, T.lilia + 0.15), L = CK.rigC(LI, tf), K = rig('K', story(tf)), d = L.hip.clone().sub(kWrist(tf)); d.z = 0; d.normalize(); const pp = V3(-d.y, d.x, 0);
+    const cand = [1, -1].map(sd => w.clone().addScaledVector(pp, 0.32 * sd).addScaledVector(d, -0.05).add(V3(0, 0, 0.42))); const sc = c => Math.min(c.distanceTo(K.hip), c.distanceTo(L.hip), c.distanceTo(K.hc), c.distanceTo(L.hc));
+    const lw = L.wrR.clone(); LIW.copy(lw); const c2 = [1, -1].map(sd => lw.clone().addScaledVector(pp, 0.4 * sd).addScaledVector(d, 0.25).add(V3(0, 0, 0.3))); look(sc(c2[0]) > sc(c2[1]) ? c2[0] : c2[1], lw.clone().addScaledVector(d, -0.04), 36); }
   forgeOut(t, 26, { nailEmpty: true });
-  const tc = k < 0.25 ? 'purple' : 'yellow'; FX.touchCount(k + 1.1, { t0: 0.2 + (k < 0.25 ? 0 : 0.0), at: w, r: 150, color: tc, pace: 'slow', fadeAt: 99, labels: k < 0.25 });
+  const tc = k < 0.25 ? 'purple' : 'yellow'; FX.touchCount(k + 1.1, { t0: 0.2 + (k < 0.25 ? 0 : 0.0), at: LIW, r: 150, color: tc, pace: 'slow', fadeAt: 99, labels: k < 0.25 });
 });
 LI.face0 = [[[0, 'normal, sad, frown']], [at('s018e', 0.6)], [[0, 0.5, -0.3]]];
 // s018e: back to the high corner: two small figures kneeling in the light, the hammer at his chest, her hand on his wrist; the drip keeps time

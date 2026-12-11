@@ -26,7 +26,7 @@ function setupBram() {
   BR.held.R = HAM; BR.grip = { R: true, L: true }; HAM.userData.gz = 0.035; TONGS.userData.gz = 0.035; BR.held.L = TONGS;
 }
 // ---------------------------------------------------------------- props: the gloves (Kirito's white cloth), trophies on the bench, checkers, bedroom
-const GLOVE_M = toon('#f4f1f8', '#a9a2c4', { rim: '#ffe8c8', rimAmt: 0.5 });
+const GLOVE_M = toon('#dcd8e6', '#8e88a8', { rim: '#ffe8c8', rimAmt: 0.3 });
 const GLV = { L: null, R: null };
 function makeGlove() { const list = []; const H = CK.makeHand(list, null, GLOVE_M, 0.006, { cuff: toon('#e8e2f0', '#9a92b4', { rimAmt: 0.3 }) }); H.list = list; return H; }
 // a limp glove at a world point: palm centre p, finger direction d, palm normal n (down when lying)
