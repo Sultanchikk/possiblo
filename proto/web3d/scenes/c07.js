@@ -147,7 +147,7 @@ function bramTrack() {
   const wipe = (k) => PK(BRAM0, { lean: 0.08, hp: -0.18, LH: [0.3, 0.08, 1.0], RH: [0.3, -0.06, 1.02 + 0.03 * Math.sin(k)], LHc: CURL.hold, RHc: CURL.hold, LHr: 0.6, RHr: 0.6, poleL: [-0.4, 0.8, -0.6], poleR: [-0.4, -0.8, -0.6] });
   keys.push([at('s009'), wipe(0)], [at('s009', 0.5), wipe(2)], [at('s009', 1.0), wipe(4)], [at('s009', 1.5), wipe(6)], [at('s011') - 0.01, wipe(7)]);
   const free = PK(BRAM0, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip, RHa: 0.1, LH: [0.1, 0.22, 0.78], LHc: CURL.relax });
-  const reach = PK(BRAM0, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip, hyw: 0.45, twist: 0.35, lean: 0.16, hx: 0.5, hy: 1.42, LF: [0.72, 1.59], RF: [0.16, 1.11], LH: [0.46, 0.42, 1.36], LHc: CURL.open, LHr: 1.4, hp: -0.25, poleL: [-0.5, 1, -0.2] });
+  const reach = PK(BRAM0, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip, hyw: 0.45, twist: 0.35, lean: 0.16, hx: 0.84, hy: 1.0, LF: [1.06, 1.17], RF: [0.5, 0.69], LH: [0.46, 0.42, 1.36], LHc: CURL.open, LHr: 1.4, hp: -0.25, poleL: [-0.5, 1, -0.2] });
   const settle = PK(reach, { hx: 0.5, hy: 0.42, LF: [0.72, 0.62], RF: [0.2, 0.14], hyw: 0.75, twist: 0.08, lean: 0.1, hp: -0.12, LH: [0.45, 0.1, 1.1], poleL: [-0.5, 1, -0.4], RH: [0.16, -0.34, 0.8], RHa: 0.05, poleR: [-0.3, -1, -0.3] });
   keys.push([at('s011'), free], [T.reach - 0.1, free], [T.catch - 0.04, reach, 'out'], [T.catch, PK(reach, { LHc: CURL.grip }), 'snap'],
     [at('s012', 1.8), PK(settle, { LHc: CURL.grip }), 'io'], [T.letgo - 0.2, PK(settle, { LHc: CURL.grip, LH: [0.44, 0.1, 1.08] })],
@@ -349,7 +349,7 @@ shot(at('s011'), 's011', (t, k) => {
   } else {
     const hh = chdHand(t, 1.4), w = J.wrL.clone(), B = CK.rigC(BR, t);
     { const u = clamp((k - 0.5) / 1.6, 0, 1);   /* profile at chest height from the door end, tilted up: the hammer, the inch of gap under its handle, Bram's grip on the forearm */
-      look(V3(-1.35 + 0.1 * u, 5.5, 1.95).add(hh), V3(0.32, 5.62, 1.66), 21);   /* from the window end, above Bram's head: hammer, gap, Bram's arm clamping the forearm, Kirito's face in profile */
+      look(V3(-1.2 + 0.1 * u, 5.84, 2.15).add(hh), V3(0.32, 5.58, 1.58), 21);   /* from the window end, above Bram's head: hammer, gap, Bram's arm clamping the forearm, Kirito's face in profile */
       if (frz) { g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = 'rgba(255,240,220,.08)'; g.fillRect(0, 0, W, H); g.restore(); } }
     forgeFrame(t, 'night_rain', 12);
   }
@@ -368,7 +368,7 @@ shot(at('s012'), 's012', (t, k) => {
   if (k < 1.9) {
     { const B = CK.rigC(BR, t), gp = J.elL.clone().lerp(J.wrL, 0.28), tip = J.wrL.clone().addScaledVector(J.wrL.clone().sub(J.elL).normalize(), 0.08), bd = B.hc.clone().sub(gp); bd.z = 0; bd.normalize();
       let pp = V3(-bd.y, bd.x, 0); if (gp.clone().addScaledVector(pp, 0.4).distanceTo(J.hc) < gp.clone().addScaledVector(pp, -0.4).distanceTo(J.hc)) pp.negate();   /* the side away from Kirito's head */
-      const tg = gp.clone().lerp(tip, 0.45); look(gp.clone().addScaledVector(bd, 0.22).addScaledVector(pp, 0.42).add(V3(0, 0, -0.1)).add(chdHand(t, 0.5)), tg, 30); }   /* from slightly below: Bram's fingers wrap the forearm in view */   /* Bram's hand on the forearm and the iron hand beyond it in one frame */
+      const tg = gp.clone().lerp(tip, 0.45), f = lerp(2.3, 1, EASE.out(clamp(k / 0.95, 0, 1))); look(gp.clone().addScaledVector(bd, 0.22 * f).addScaledVector(pp, 0.42 * f).add(V3(0, 0, -0.1 + 0.25 * (f - 1))).add(chdHand(t, 0.5)), tg, 30); }   /* opens wide and pushes in to the grip */   /* from slightly below: Bram's fingers wrap the forearm in view */   /* Bram's hand on the forearm and the iron hand beyond it in one frame */
     forgeFrame(t, 'night_rain', 13);
     FX.touchCount(k + 0.15, { t0: 0.15, at: J.elL.clone().lerp(J.wrL, 0.28), r: 170, color: 'orange', pace: 'mid', tint: '#ffd7a8' });
   } else {   // profile two-shot across the anvil, still holding; a ghost of a little girl's hand flickers over the grip
