@@ -73,7 +73,7 @@ const DENT = new THREE.Group(); {   // a shallow fist-shaped dent: soft concave 
   pl.rotation.z = Math.PI / 2; DENT.add(pl); scene.add(DENT); }
 
 const DAWNFILL = new THREE.DirectionalLight(hex('#9aa8c8'), 0.9); DAWNFILL.position.set(6, -2, 4); scene.add(DAWNFILL); SETS.forge.push(DAWNFILL);
-const GHOSTMARK = (() => { const tx = texCanvas(256, 512, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = 'rgba(235,215,190,.55)'; c.filter = 'blur(6px)'; c.fillRect(w * 0.12, h * 0.04, w * 0.76, h * 0.16); c.fillRect(w * 0.43, h * 0.18, w * 0.14, h * 0.74); });
+const GHOSTMARK = (() => { const tx = texCanvas(256, 512, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = 'rgba(235,215,190,.3)'; c.filter = 'blur(6px)'; c.fillRect(w * 0.12, h * 0.04, w * 0.76, h * 0.16); c.fillRect(w * 0.43, h * 0.18, w * 0.14, h * 0.74); });
   const m = plane(0.26, 0.52, new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false, color: hex('#c8b8a0') }), V3(FORGE_NAIL.x, FORGE_Y1 - 0.008, FORGE_NAIL.z - 0.24), V3(0, -1, 0)); FORGE_ROOT.add(m); return m; })();
 // ================================================================ characters
 setupKirito();
@@ -411,7 +411,7 @@ shot('s018b', 0, (t, k) => {
   for (const s of ['L', 'R']) { const H2 = GLV[s], u = clamp((t - T.glOff) / 0.35, 0, 1); if (u <= 0) continue; const d = J['wr' + s].clone().sub(J['el' + s]).normalize();
     const p = J['wr' + s].clone().addScaledVector(d, 0.08 + 0.1 * u).add(V3(0, 0, -0.5 * u * u)); p.z = Math.max(p.z, 0.03); poseGlove(H2, p, d.clone().lerp(V3(0, 0, -1), u).normalize(), V3(0, 0, -1), 0.25); }
   look(c.clone().add(ap(J.Y, 0.55, -0.35, 0.35)), c.clone().add(V3(0, 0, -0.05)), 40);
-  forgeOut(t, 24, { nailEmpty: true });
+  forgeOut(t, 24, { nailEmpty: true }); g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgb(186,182,196)'; g.fillRect(0, 0, W, H); g.restore();   // the close white gloves bloom flat: bring them down
 });
 // s018c: extreme close: bare right fingers close on the snapped handle; the purple ring ticks 1, 2..., the crosshatch begins to shimmer
 shot('s018c', 0, (t, k) => {
