@@ -306,7 +306,8 @@ shot('s007', 0, (t, k) => {
 shot('s007', 2.1, (t, k) => {
   useSet('forge', 'embers'); hideAll(); anvil(0.6, false); const tf = T.punch - 0.12 + k * 0.12; setBram(tf, true); setVey(tf, true);
   const J = CK.rigC(VY, T.punch), hit = J.elR.clone().lerp(J.wrR, 0.35);
-  look(V3(-0.95, 4.45, 1.25), hit.clone().add(V3(0, 0, -0.1)), 34);
+  { const fa = J.wrR.clone().sub(J.elR); fa.z = 0; fa.normalize(); let pp = V3(-fa.y, fa.x, 0); const B = CK.rigC(BR, tf); if (pp.dot(B.hip.clone().sub(hit)) < 0) pp.negate();   /* side-on to the forearm from beyond it: fist and forearm only, Bram's head behind the arm */
+    look(hit.clone().addScaledVector(pp, 1.15).addScaledVector(fa, -0.15).add(V3(0, 0, 0.12)), hit.clone().add(V3(0, 0, -0.04)), 34); }
   forgeOut(tf, 14, { nailEmpty: true }); g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(255,200,120,.35)'; g.fillRect(0, 0, W, H); g.restore();
   if (k > 1.0) FX.impactFrame(k, { t0: 1.0, at: hit, sparkColor: '#ffd8a0' });
 });
