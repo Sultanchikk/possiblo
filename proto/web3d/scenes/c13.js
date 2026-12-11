@@ -209,7 +209,7 @@ LIL.face = [[[0, 'normal, level, smile'], [17.6, 'normal, level, dash', 0.2], [1
   [19.8, 22.6, 39.5, 42.2], [[17.5, 0.2, -0.8], [20.5, -0.5, 0.2], [38.7, 0, 0], [43.9, -0.5, -0.2]]];
 // Bram in memory (s023): level and close, looking down at a blade, unimpressed
 const BR = CK.person('bram', { id: 'M', home: [V3(-0.35, 4.3, 0), 0], keys: [[0, P0({ lean: 0.18, hp: 0.32, hz: 0.77, LH: [0.4, 0.15, 0.95], RH: [0.42, -0.12, 0.92], LHc: CURL.relax, RHc: CURL.relax })]],
-  face: [[[0, 'normal, frown, dash'], [33.6, 'normal, level, dash', 0.4]], [33.3, 34.4], [[32.8, 0.1, -0.7], [33.9, 0.3, -0.6]]] });
+  face: [[[0, 'normal, level, dash'], [33.6, 'normal, sad, dash', 0.4]], [33.3, 34.4], [[32.8, 0.1, -0.7], [33.9, 0.3, -0.6]]] });
 // ================================================================ Kirito's keys (core rig; homes change between shots on the cuts)
 const KP = kw => P(Object.assign({ idle: 1, hz: 0.8, lean: 0.06, twist: 0, hp: 0.08, LF: [0.05, 0.13], RF: [-0.04, -0.13], LH: [0.04, 0.25, 0.76], RH: [0.05, -0.25, 0.75], cL: 0.4, cR: 0.4,
   poleL: [-0.3, 0.6, -1], poleR: [-0.3, -0.6, -1] }, kw));
