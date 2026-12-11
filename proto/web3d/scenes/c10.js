@@ -41,7 +41,7 @@ const gStand = P0({ hz: 0.66, lean: 0.16, hp: 0.14, LH: [0.1, 0.33, 0.68], RH: [
 const RUN = [];
 const RUNSPEC = [[-2.6, 1.0, 4.6], [2.4, 2.2, 4.2], [-1.5, 3.6, 5.0], [1.7, 0.2, 4.4], [3.0, 4.8, 3.9], [-3.0, 5.5, 4.3], [-0.5, 6.5, 4.8], [-2.0, 7.4, 4.0], [2.2, 8.2, 4.5], [-1.0, -1.0, 4.1], [2.0, 11.0, 4.7], [-3.2, 12.0, 3.8], [3.2, -1.5, 4.4], [-2.4, -2.5, 4.2]];
 RUNSPEC.forEach(([x, dy, v], i) => { const ch = CK.townsfolk(40 + i * 3, { umbrella: false, id: 'r' + i });
-  ch.rs = { x, dy, v, ph: (i * 0.37) % 1 }; const go = { Tc: 0.62 * (4.4 / v) ** 0.3, v: v / ch.s, duty: 0.36, lift: 0.2, bob: 0.03, sw: 0.1, lean: 0.24 };
+  ch.rs = { x, dy, v, ph: (i * 0.37) % 1 }; const go = { Tc: 0.62 * (4.4 / v) ** 0.3, v: v / ch.s, duty: 0.36, lift: 0.2, bob: 0.03, sw: 0.1, lean: 0.24, armSw: 0.34, armZ: [1.08, 1.5, 1.12, 1.18][i % 4], armZR: [1.08, 1.1, 1.12, 1.55][i % 4] };   /* pumping or shielding arms, not akimbo */
   const look = i % 3 === 0 ? 0.9 * (i % 2 ? 1 : -1) : 0;   // some look back over the shoulder at the danger
   ch.keys = t => { const ts = ch.ts || 0, ph = ch.rs.ph * go.Tc; return PK(runKeysC(ts - ph, Object.assign({ x0: -go.v * ph }, go))(t), { hyw: look * ss(Math.sin((t + i) * 1.3) * 2), hp: look ? 0.1 : -0.05 }); };
   if (ch.held.R) { ch.grip = { R: true }; ch.keys = (k0 => t => PK(k0(t), { RH: [0.18, -0.16, 1.15], RHc: CURL.grip, RHa: 1.35 }))(ch.keys); }
@@ -144,11 +144,11 @@ const KNEEL = KA({ hz: 0.47, lean: 0.12, hp: 0.05, LF: [0.34, 0.15], RF: [-0.32,
 const DROOP = KA({ hz: 0.83, lean: 0.06, hp: 0.16, hyw: 0.18, LF: [0.07, 0.13], RF: [-0.06, -0.13], LH: [0.52, 0.2, 1.24], cL: 0.15, wfL: 0.9, RH: [0.05, -0.26, 0.8], poleL: [-0.2, 0.9, -0.6] });
 // ---------------------------------------------------------------- s001: the crowd runs down, Kirito walks up, Lilia cuts across and skids beside him
 const L1A = V3(-3.1, KY1 + 5.6, 0), L1B = LTALK.clone(), L1DIR = L1B.clone().sub(L1A).setZ(0), L1LEN = L1DIR.length(); L1DIR.normalize();
-const L1YAW = Math.atan2(L1DIR.y, L1DIR.x), L1T0 = 0.05, L1V = 4.6, L1STOP = L1T0 + (L1LEN - 0.55) / L1V;
-const L1RUN = runKeysC(L1T0, { Tc: 0.56, v: L1V / LS, duty: 0.36, lift: 0.2, bob: 0.03, sw: 0.09, lean: 0.26 });
+const L1YAW = Math.atan2(L1DIR.y, L1DIR.x), L1T0 = 0.05, L1V = 4.6, L1STOP = L1T0 + (L1LEN - 0.95) / L1V;   /* stops a step short of him (she slid into his silhouette) */
+const L1RUN = runKeysC(L1T0, { Tc: 0.56, v: L1V / LS, duty: 0.46, lift: 0.12, bob: 0.03, sw: 0.09, lean: 0.18, armZ: 1.05, armSw: 0.32 });
 const LSTAND = P0({ lean: 0.04, hp: -0.04, LF: [0.03, 0.11], RF: [-0.03, -0.11] });
 function lilS1(t) { if (t < L1STOP) return L1RUN(t); const r = L1RUN(L1STOP), hx = r.hx;
-  const skid = PK(LSTAND, { hx: hx + 0.32 / LS, hz: 0.7, lean: -0.22, LF: [hx + 0.55 / LS, 0.13], RF: [r.RF[0], -0.1], yaw: 0.25, LH: [0.2, 0.3, 0.95], RH: [0.1, -0.32, 0.9] });
+  const skid = PK(LSTAND, { hx: hx + 0.32 / LS, hz: 0.74, lean: -0.18, LF: [hx + 0.55 / LS, 0.13], RF: [r.RF[0], -0.1], yaw: 0.25, LH: [0.05, 0.42, 1.1], RH: [0.0, -0.42, 1.0] });   /* leaning back into the skid, arms out for balance, clear of him */
   const st = PK(LSTAND, { hx: hx + 0.42 / LS, LF: [hx + 0.55 / LS, 0.1], RF: [hx + 0.3 / LS, -0.12], yaw: L1YAW > 0 ? 0 : -L1YAW + 0.35 - 0 , hp: -0.02 });
   return keyed0([[L1STOP, r], [L1STOP + 0.16, skid, 'out'], [L1STOP + 0.55, st, 'io']], t); }
 SHOT.s001 = (t, tl) => { kUse('s001'); CROWD_ON = 's001'; LIL_ON = true;
