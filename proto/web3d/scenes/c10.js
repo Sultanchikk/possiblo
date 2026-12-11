@@ -314,7 +314,7 @@ const GH15 = V3(-1.2, KHIT.y + 9.5, townZ(KHIT.y + 9.5) - 0.4);
 const gPunch0 = PK(gStand, { LF: [0.15, G_SW], RF: [-0.2, -G_SW], hz: 0.5, lean: 0.55, hp: 0.4, RH: [-0.25, -0.5, 1.4], RHc: CURL.fist, LH: [0.3, 0.45, 0.55] });
 const gPunch1 = PK(gStand, { LF: [0.15, G_SW], RF: [-0.2, -G_SW], hz: 0.42, lean: 0.9, hp: 0.6, RH: [0.55, -0.12, 0.05], RHc: CURL.fist, LH: [0.3, 0.45, 0.35] });
 const gPunch = t => keyed0([[26.3, gPunch0], [T_FIST - 0.07, gPunch0], [T_FIST, gPunch1, 'snap'], [27.8, gPunch1], [28.7, PK(gPunch1, { RH: [0.4, -0.3, 0.7], lean: 0.7, hz: 0.48 }), 'io']], t);
-function fistOnChest(t) { if (t < T_FIST - 0.07) return; const J = kJ(Math.min(t, 27.8)), tgt = J.hip.clone().add(ap(J.Mc, 0.14, 0, 0.32)).add(V3(0, 1.55, 1.0)); const w = t < T_FIST ? ss((t - T_FIST + 0.07) / 0.07) : t < 27.8 ? 1 : 1 - ss((t - 27.8) / 0.5); fitGiant('R', t, tgt, w); }
+function fistOnChest(t) { if (t < T_FIST - 0.07) return; const J = kJ(Math.min(t, 27.8)), tgt = J.hip.clone().add(ap(J.Mc, 0.14, 0, 0.32)).add(V3(0, 2.35, 1.0)); const w = t < T_FIST ? ss((t - T_FIST + 0.07) / 0.07) : t < 27.8 ? 1 : 1 - ss((t - 27.8) / 0.5); fitGiant('R', t, tgt, w); }
 const G_FIST = { R: GIANT.lumps.find(L => L.bn === 'fistR'), L: GIANT.lumps.find(L => L.bn === 'fistL') };
 function fitGiant(sn, t, target, w = 1) { GIANT.hoffV = GIANT.hoffV || {}; const acc = V3(); for (let i = 0; i < 3; i++) { GIANT.hoffV[sn] = acc.clone(); GIANT._c.clear(); CK.poseGiant(GIANT, t); acc.add(target.clone().sub(G_FIST[sn].m.position)); } GIANT.hoffV[sn] = acc.multiplyScalar(w); GIANT._c.clear(); }
 SHOT.s015a = (t, tl) => { kUse('s015a'); GIANT_ON = true; GIANT.home = [GH15, -Math.PI / 2]; GIANT.keys = gPunch; GIANT.hoffV = {};
@@ -326,7 +326,7 @@ SHOT.s015b = (t, tl) => { kUse('s015b'); GIANT_ON = true; GIANT.home = [GH15, -M
     EMIT.push({ at: () => c.clone(), t0: T_FIST, t1: T_FIST + 0.2, n: 26, life: 1.3, rise: 1.5, spread: 3.0, size: 0.8, grow: 2, op: 0.45, col: '#f0e0dc', seed: 51 }); }
   ripples(t, c, T_FIST + 0.01, 9);
   const J = kJ(t), cp = J.hip.clone();
-  return { cam: [cp.clone().add(V3(2.2, -6.5, 1.1)), cp.clone().add(V3(0, 0, 1.0)), 22], shake: t > T_FIST && t < T_FIST + 0.3 ? 0.25 * (1 - (t - T_FIST) / 0.3) : 0,
+  return { cam: [cp.clone().add(V3(1.6, -3.6, 4.6)), cp.clone().add(V3(0, 0.7, 0.4)), 30], shake: t > T_FIST && t < T_FIST + 0.3 ? 0.25 * (1 - (t - T_FIST) / 0.3) : 0,
     post: [t2 => FX.swoosh(t2, { t0: T_FIST - 0.07, t1: T_FIST, life: 0.45, w: 120, path: s => { GIANT._c.clear(); return CK.rigC(GIANT, T_FIST - 0.07 + 0.07 * s).wrR.clone(); } }), t2 => FX.impactFrame(t2, { t0: T_FIST, at: c, flat: 1, shake: 30 }),
       t2 => shockRing(t2, c, T_FIST)] }; };
 SHOT.s015c = (t, tl) => { kUse('s015c'); const J = kJ(t), cr = clamp((t - 27.85) / 0.75, 0, 1);
