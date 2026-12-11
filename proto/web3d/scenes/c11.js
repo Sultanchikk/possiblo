@@ -124,6 +124,9 @@ const GCOOL = t => t < T_TIP + 0.7 ? 0 : clamp((t - T_TIP - 0.7) / 26, 0, 0.78);
 GIANT.cool = GCOOL;
 const GSLUMP = P0({ idle: 0, hz: 0.78, lean: 0.62, hp: -0.12, twist: 0.1, roll: -0.08, LF: [0.1, 0.16], RF: [-0.05, -0.16], RH: [0.6, -0.3, 0.71], LH: [0.25, 0.62, 0.7], RHc: CURL.open, LHc: CURL.relax, poleR: [-0.4, -0.6, -1], poleL: [-0.4, 0.8, -1] });
 let GT = 0;
+// the walking-away giant follows the sloping street: shift its home by the road height under its hips (a fixed home left both soles in the air downhill)
+function fixAway(t) { GIANT.home = [GHT2.clone(), -Math.PI / 2]; GIANT._c.clear(); const J = CK.rigC(GIANT, t), ft = Math.min(J.anL ? J.anL.z : J.hip.z, J.anR ? J.anR.z : J.hip.z);
+  const g = Math.min(GZ(J.anL.x, J.anL.y), GZ(J.anR.x, J.anR.y)); GIANT.home[0].z += g - ft + 0.05 * GS; GIANT._c.clear(); }
 function useGiant(where) { GIANT_ON = true; if (where === 'town') { GIANT.home = [GHT, -Math.PI / 2]; GIANT.keys = gTownKeys; } else if (where === 'away') { GIANT.home = [GHT2, -Math.PI / 2]; GIANT.keys = gAway; }
   else if (GT >= T_SETTLE) { GIANT.home = [GPOS, GYAW]; GIANT.keys = [[0, GSLUMP]]; } else { GIANT.home = [GHR, 0]; GIANT.keys = gRiverKeys; } }
 // head of the fallen giant (for cameras and eyes)
@@ -269,16 +272,16 @@ SHOT.s011 = (t, tl) => { kUse('s011'); useGiant('town'); const J = kJ(t), u = EA
   return { cam: [J.hip.clone().add(V3(1.4, -2.6, 0.1 + 1.0 * u)), J.hip.clone().add(V3(-0.5, 4, 5.5 - 1.5 * u)), 18], shake: t > 26.75 ? 0.08 : 0,
     post: [t2 => chips(t2, ROOF, 26.76)] }; };
 // ---- s012-s014: the pit; he can't keep up; wood, glass, people
-SHOT.s012 = (t, tl) => { kUse('s012'); useGiant('away'); const c = KT.clone(); FOOTPRINT.visible = true; FOOTPRINT.position.set(c.x, c.y, GZ(c.x, c.y) + 0.01); FOOTPRINT.rotation.x = Math.atan(TOWN_SLOPE); FOOTPRINT.scale.set(2.4, 3.4, 1); FOOTPRINT.material.opacity = 0.55;
+SHOT.s012 = (t, tl) => { kUse('s012'); useGiant('away'); fixAway(t); const c = KT.clone(); FOOTPRINT.visible = true; FOOTPRINT.position.set(c.x, c.y, GZ(c.x, c.y) + 0.01); FOOTPRINT.rotation.x = Math.atan(TOWN_SLOPE); FOOTPRINT.scale.set(2.4, 3.4, 1); FOOTPRINT.material.opacity = 0.55;
   steamUp(c.clone().setZ(GZ(c.x, c.y)), 26.96, 28.3, { n: 14, size: 0.6, spread: 1.6, rise: 1.2, op: 0.3 });
   return { cam: [c.clone().add(V3(0.4, -1.2, 9 + 2 * tl)), c.clone(), 30] }; };
-SHOT.s013 = (t, tl) => { kUse('s013'); useGiant('away'); const J = kJ(t), f = facing(J);
+SHOT.s013 = (t, tl) => { kUse('s013'); useGiant('away'); fixAway(t); const J = kJ(t), f = facing(J);
   const s0 = -0.06 * Math.abs(Math.sin(tl * Math.PI / 0.65)); HOME.K[0].z += s0;
   const u = EASE.io(tl / 3.3); return { noClear: true, cam: [J.hip.clone().addScaledVector(f, -3.4 - 0.8 * u).add(V3(0.7, 0, 0.35)), J.hip.clone().addScaledVector(f, 10).add(V3(0, 0, 2.6)), 22] }; };
-SHOT.s014a = (t, tl) => { useGiant('away'); const p = PORCH.position.clone(), u = ss(tl / 1.2); const pts = []; for (let i = 0; i < 26; i++) { const r = rng(i + 3); if (r() > 0.25 + u) continue; pts.push([p.clone().add(V3(0.3 - r() * 0.9, -1.6 + r() * 3.2, 0.4 + r() * 2.2)), 0.7 + 0.6 * r(), i, '#ff9a3a']); }
+SHOT.s014a = (t, tl) => { useGiant('away'); fixAway(t); const p = PORCH.position.clone(), u = ss(tl / 1.2); const pts = []; for (let i = 0; i < 26; i++) { const r = rng(i + 3); if (r() > 0.25 + u) continue; pts.push([p.clone().add(V3(0.3 - r() * 0.9, -1.6 + r() * 3.2, 0.4 + r() * 2.2)), 0.7 + 0.6 * r(), i, '#ff9a3a']); }
   steamUp(p.clone().add(V3(0, 0, 3)), 31.8, 33.1, { n: 12, size: 0.8, spread: 1.0, rise: 3, col: '#5a4a48', op: 0.35 });
   return { k: false, cam: [p.clone().add(V3(4.0, -3.4, 0.8)), p.clone().add(V3(0, 0.4, 1.4)), 26], flames: pts }; };
-SHOT.s014b = (t, tl) => { useGiant('away'); const wall = V3(TOWN_BX, 15, townZ(15) + 4); return { k: false, cam: [wall.clone().add(V3(-5.0, -3.2, -2.2)), wall, 28],
+SHOT.s014b = (t, tl) => { useGiant('away'); fixAway(t); const wall = V3(TOWN_BX, 15, townZ(15) + 4); return { k: false, cam: [wall.clone().add(V3(-5.0, -3.2, -2.2)), wall, 28],
   post: [t2 => { const k = (t2 - 33.25) * 0.45; if (k < 0) return; const r = rng(5); g.save(); g.globalCompositeOperation = 'lighter';
     for (let i = 0; i < 90; i++) { const [x0, y0] = FX.project(wall.clone().add(V3(0, -3 + (i % 5) * 1.6, -1.5 + Math.floor(i / 35) * 2.9))); const a = Math.PI + (r() - 0.5) * 1.6, sp = 200 + r() * 700, x = x0 + Math.cos(a) * sp * k, y = y0 + Math.sin(a) * sp * k + 900 * k * k;
       g.fillStyle = r() < 0.5 ? '#ffffff' : '#ffd8a0'; g.globalAlpha = 0.9; g.save(); g.translate(x, y); g.rotate(r() * 6 + t2 * 6); g.beginPath(); g.moveTo(-10, -20); g.lineTo(12, -6); g.lineTo(-2, 22); g.closePath(); g.fill(); g.restore(); }
