@@ -227,7 +227,7 @@ SHOT.s004d = (t, tl) => { kUse('s004d'); useGiant('town'); const J = kJ(t), p = 
   return { cam: [p.clone().add(V3(1.0, -1.7, 0.25)), p.clone().add(V3(0, 0.45, 0.05)), 30], flames: drips }; };
 SHOT.s004e = (t, tl) => { kUse('s004e'); useGiant('town'); const J = kJ(t), y = J.hip.y; const drips = []; for (let i = 0; i < 14; i++) { const r = rng(i + 70); drips.push([J.shL.clone().lerp(J.anR, r()).add(V3((r() - 0.5) * 0.2, 0, 0)), 0.1 + 0.08 * r(), i, '#ff7a1a']); }
   steamUp(() => KC.o.glR.position.clone(), 6.5, 7.7, { n: 8, size: 0.06, spread: 0.03, rise: 0.4, col: '#8a8a90' });
-  const f = facing(J), rt = V3(f.y, -f.x, 0), c = J.hip.clone().addScaledVector(f, 2.4).addScaledVector(rt, 0.8); c.z = townZ(c.y) + 0.35; return { cam: [c, J.hip.clone().add(V3(0, 0, 0.45)), 26], flames: drips }; };
+  const f = facing(J), rt = V3(f.y, -f.x, 0), c = J.hip.clone().addScaledVector(rt, -2.6).addScaledVector(f, 0.9); c.z = townZ(c.y) + 0.45; return { cam: [c, J.hip.clone().add(V3(0, 0, 0.45)), 26], flames: drips }; };
 // ---- s005-s007: lava slides off; 1,200 / 3,422 °C; raindrops pop to steam on his head
 SHOT.s005 = (t, tl) => { kUse('s005'); const J = kJ(t), a = J.elL.clone(), b = KC.o.f1bL.position.clone(); const gobs = []; for (let i = 0; i < 4; i++) { const u = ((tl * 0.35 + i * 0.27) % 1); gobs.push([a.clone().lerp(b, u).add(V3(0, 0, 0.03 - 0.3 * Math.max(0, u - 0.95) * 10)), 0.06, i, '#ffa040']); }
   steamUp(b, 7.7, 10, { n: 10, size: 0.05, spread: 0.03, rise: 0.3 });

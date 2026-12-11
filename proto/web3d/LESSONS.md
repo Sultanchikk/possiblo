@@ -171,3 +171,4 @@ Every session adds what it learned here, so the next session starts smarter. New
 - A spot light strong enough to "read" turns black skin white (60 → 16) → check dark-skinned hands inside every new light.
 - A prop that switches from "on the floor" to "in the hand" in one frame teleports → blend position and rotation over the grab (0.3 s).
 - (×4 now) the mid-line `//` comment again: it silently disabled the giant's pose in c09 s021, its lights in s018, and Bram's hand scale in c08 → after any scripted edit, grep the touched files for `;   // ` followed by more code on the same line (`grep -n ';   //.*;' file`) before rendering.
+- (ch-e) **Inline `//` comments in one-line scene code:** an edit that inserts `// note` into a long single-line statement comments out the rest of the line (page fails with "Unexpected end of input", twice tonight) → use `/* … */` inside one-liners and run the syntax check (node --check on the assembled page) after every scripted edit.
