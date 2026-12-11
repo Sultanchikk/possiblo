@@ -174,13 +174,13 @@ const STANDS = add(STANDK, { RH: [0.1, -0.3, 0.85], cR: 1, LH: [0.1, 0.28, 0.82]
 KDEF.s021b = { home: KSF, ground: true, pose: tl => keyed0([[0, KA({ hz: 0.5, lean: 0.4, hp: 0.3, LF: [0.25, 0.16], RF: [-0.3, -0.12], LH: [0.3, 0.35, 0.5], RH: [0.3, -0.35, 0.5] })], [0.7, STANDS, 'io'], [1.66, add(STANDS, { hp: -0.25 })]], tl) };
 KDEF.s021a = { home: [V3(-2.1, 38.5 - 1.9, townZ(36.6)), Math.PI / 2], ground: true, pose: tl => KA({ hz: 0.72, lean: 0.5, twist: -0.8, hp: -0.1, hyw: 0.5, LF: [0.3, 0.16], RF: [-0.5, -0.12], LH: [0.5, 0.2, 1.1], cL: 0.2, wfL: 0.8, RH: [0.1, -0.1, 1.15], idle: 0 }) };
 KDEF.s022 = { home: [KB0, PDIR], ground: true, abs: true, pose: t => { const tt = 40.7 + (t - 45.76) * 0.09; const p = punchPose(Math.min(tt, T_PUNCH + 0.02)); if (t > 47.6) return keyed0([[47.6, PUNCH1], [48.3, add(PUNCH1, { RH: [0.45, -0.2, 0.5] }), 'out'], [99, add(PUNCH1, { RH: [0.4, -0.22, 0.55] })]], t); return p; } };
-const FISTUP = add(STANDS, { RH: [0.32, -0.22, 1.84], cR: 1, poleR: [-0.3, -1, -0.4], hp: -0.1 });
+const FISTUP = add(STANDS, { RH: [0.3, -0.42, 1.8], cR: 1, poleR: [-0.3, -1, -0.4], hp: -0.1 });
 KDEF.s023 = { home: KSF, ground: true, pose: tl => keyed0([[0, add(STANDS, { RH: [0.25, -0.25, 1.0], cR: 1 })], [0.18, add(STANDS, { RH: [0.12, -0.3, 1.05], cR: 1, twist: 0.3, lean: -0.15, hp: 0.3, hyw: -0.5, LH: [0.2, 0.3, 1.2] }), 'snap'], [1.4, add(STANDS, { RH: [0.2, -0.28, 1.0], cR: 1, twist: 0.2, hp: 0.2, hyw: -0.3 })]], tl) };
 for (const s of ['s024', 's025', 's026', 's027', 's028']) KDEF[s] = { home: KSF, ground: true, pose: tl => add(STANDS, { RH: [0.3, -0.2, 1.0], cR: 1, hp: s === 's028' ? 0.1 + 0.3 * ss(tl / 1.2) : 0.05, hyw: s === 's028' ? -0.25 * ss(tl / 1.2) : 0 }) };
 KDEF.s029a = { home: KSF, ground: true, pose: tl => add(STANDS, { RH: [0.3, -0.2, 1.0], cR: 1, hp: 0.4, hyw: -0.25 }) };
 KDEF.s029b = KDEF.s029a;
-for (const s of ['s029c', 's031', 's033', 's034a', 's034b', 's034c']) KDEF[s] = { home: KSF, ground: true, pose: tl => add(FISTUP, { RH: [0.32, -0.22, 1.84 + 0.008 * Math.sin(tl * 40) * (s === 's031' ? 1 : 0.3)] }) };
-KDEF.s034c = { home: KSF, ground: true, pose: tl => keyed0([[0, FISTUP], [0.9, add(FISTUP, { RH: [0.34, -0.24, 1.88], hp: -0.05 }), 'io'], [1.62, add(FISTUP, { RH: [0.33, -0.23, 1.86] })]], tl) };
+for (const s of ['s029c', 's031', 's033', 's034a', 's034b', 's034c']) KDEF[s] = { home: KSF, ground: true, pose: tl => add(FISTUP, { RH: [0.3, -0.42, 1.8 + 0.008 * Math.sin(tl * 40) * (s === 's031' ? 1 : 0.3)] }) };
+KDEF.s034c = { home: KSF, ground: true, pose: tl => keyed0([[0, FISTUP], [0.9, add(FISTUP, { RH: [0.32, -0.44, 1.84], hp: -0.05 }), 'io'], [1.62, add(FISTUP, { RH: [0.31, -0.43, 1.82] })]], tl) };
 story = t => t;
 KEYS = { K: t => { const s = shotAt(t), d = KDEF[s[2]] || KDEF.s002; return d.pose(t - (d.abs ? 0 : s[0])); } };
 function kUse(name) { const d = KDEF[name] || KDEF.s002; HOME.K = [d.home[0].clone(), d.home[1]]; const town = SETOF(name) === 'town';

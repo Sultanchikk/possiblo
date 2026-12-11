@@ -88,7 +88,7 @@ function placeMarks(t) {
   if (KC.marks) { poseMarks(KC, t); showMarks(KC, vis); for (const m of Object.values(MARKS)) m.visible = false;
     const flooded = KM.name && KM.r >= 2.0, B = KMK.before, MT = KC.marks.mats;
     const sh = KMK.st.steelShoulder || marksAfter, gf = KMK.st.glassFingers || marksAfter;
-    o.uaL.material = sh && !flooded ? MT.STEEL : B.uaL.m;
+    o.uaL.material = B.uaL.m;   // the sleeve stays on: steel only on the deltoid cap (kmarks shoulder patch), matching c01 (a whole steel upper arm read as a carried plank)
     for (const k of ['f0aL', 'f0bL', 'f1aL', 'f1bL']) o[k].material = gf && !flooded ? MT.GLASS : (o.glL.userData.bare ? B[k].mats.bare : B[k].mats.glove);
     if (gf) { o.nl0L.visible = false; o.nl1L.visible = false; }
     MARKS.steelSh.visible = vis && marksAfter && !KMK.st.steelShoulder; if (MARKS.steelSh.visible) { const J = rig('K', story(t)); MARKS.steelSh.material = MT.STEEL; MARKS.steelSh.position.copy(J.shL).add(ap(J.Mc, -0.005, 0.03, 0.03)); MARKS.steelSh.quaternion.setFromRotationMatrix(J.Mc); }
