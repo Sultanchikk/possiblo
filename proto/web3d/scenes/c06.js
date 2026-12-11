@@ -214,7 +214,7 @@ const kidPos = () => CK.rigC(kid, 19.6).hc;
 // s001 TOP-DOWN crane over the stalls, tilting down as the crowd opens in a V around the long dark coat
 S(0.0, 2.1, 'c06_s001', 'square', { cam: (t, u) => { const e = EASE.io(u), p = VS.clone().addScaledVector(VDIR, VL * clamp(t / V_ARRIVE, 0, 1)); look(V3(p.x + 1.5 - 1.0 * e, p.y - 1.5 - 2.5 * e, 15 - 3.5 * e), p.clone().add(V3(0.5, 0.5, 0)), 20 + 2 * e); } });
 // s002 over the shoulder from behind the hardware stall: Kirito and Lilia turn as the coat passes behind them
-S(2.1, 3.6, 'c06_s002', 'square', { cam: (t, u) => look(V3(-4.62, -6.15, 1.36), V3(-5.25, -3.9, 1.3), 30), dof: 2, fg: () => K_ALL().concat(C_ALL(lil), [book]) });
+S(2.1, 3.6, 'c06_s002', 'square', { cam: (t, u) => look(V3(-4.15, -2.95, 1.45), V3(-5.45, -4.5, 1.3), 30), dof: 2, fg: () => K_ALL().concat(C_ALL(lil), [book]) });
 // s003 THE REVEAL: low, below his chin; the head turns with a grind; grit trickles; push to the eyes
 S(3.6, 5.7, 'c06_s003', 'square', { cam: (t, u) => { const J = vAt(t), f = ap(J.Mh, 1, 0, 0), sdv = ap(J.Mh, 0, 1, 0); look(J.hc.clone().addScaledVector(sdv, 0.35).addScaledVector(f, 1.3 - 0.35 * EASE.io(u)).add(V3(0, 0, -0.42 + 0.2 * u)), J.hc.clone().add(V3(0, 0, 0.02)), 34 + 8 * EASE.io(u)); }, dof: 4, fg: () => C_ALL(vey) });
 // s004 profile track at hip height alongside him; the name pops
