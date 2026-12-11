@@ -66,3 +66,13 @@ Every session adds what it learned here, so the next session starts smarter. New
 - The `embers` forge variant reads black in a chunk → `FORGE.fireK = 2.6` for those shots; the `dawn` interior needs a dim directional fill to read walls → c08 `forgeOut`.
 - Hiding text in a texture with a 2D black box after the render misses (projection) → make a second texture without the word → c09 `CH_TEX.hid`.
 
+
+### ch-d, polish rounds 3-5 (stills + fresh critics)
+- **Give critics the real shot times.** The yml `t0` values are pre-merge and do not match the render; critics mapped frames to the wrong shots until handed `shots.js` times (dump them to a text file per chunk).
+- **Cameras on world coordinates hit walls.** Several "black" or "blank" frames were cameras inside a house, a prop or a leg. Derive the camera from the rigs (perpendicular to the line between two characters, beside a wrist) and check that the street half-width (town `|x| < 5.5`) contains it.
+- **Insert on contact: aim at the real hand.** `CK.fit` and kWrist-style helpers can place the target somewhere the hand never reaches. Frame on `rigC(ch).wrR` and lock the camera side to the contact moment, so it does not flip inside the shot.
+- **Close white gloves bloom to flat white.** A `multiply` fill (~rgb(180,176,190)) after the out pass brings the finger lines back. The loose glove material should be a light grey, not white.
+- **Decals that are ovals with dots read as faces.** Avoid a curved highlight under a row of dots (it reads as a smile and eyes). Keep a dent as soft shading, with knuckle troughs in one row and no stroke arcs.
+- **The forge exterior has no real volcano.** It is a painted band at r = 150. For "tilt up to the peak", cut to the town set.
+- **The tongs are longer than Bram's reach to the anvil.** With a level grip the handles go through his chest. `BR.gripDir = { L: () => dir }` brings them in from his side.
+- **Accumulated ghosts are 1/n opaque each.** Use 3 passes, not 4, when they must read.
