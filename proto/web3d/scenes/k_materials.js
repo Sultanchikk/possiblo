@@ -2,13 +2,13 @@
 // fingertips over skin and clothes with a glowing seam; then quick cuts through the film's materials, each a fast re-flood from the hand.
 // The material system (KMAT) is meant to move into core/engine.js once the user approves the look.
 scene.background = hex('#0d0a12'); scene.fog = new THREE.FogExp2(hex('#1a1424'), 0.06);
-K_BLIND = false;
+K_BLIND = false; K_BAND = false; CALM = 1;
 HOME.K = [V3(0, 0, 0), 0.0];
-const STAND = P({ hz: 0.85, lean: 0.04, twist: 0.0, hp: 0.04, hyw: 0, LF: [0.06, 0.13], RF: [-0.05, -0.13], LH: [0.05, 0.27, 0.8], RH: [0.05, -0.27, 0.8],
+const STAND = P({ cL: 0.45, cR: 0.45, hz: 0.85, lean: 0.04, twist: 0.0, hp: 0.04, hyw: 0, LF: [0.06, 0.13], RF: [-0.05, -0.13], LH: [0.05, 0.27, 0.8], RH: [0.05, -0.27, 0.8],
   poleL: [-0.3, 0.6, -1], poleR: [-0.3, -0.6, -1], idle: 1 });
-const PULL0 = add(STAND, { LH: [0.3, -0.02, 1.08], RH: [0.32, -0.14, 1.02], twist: -0.1, hp: 0.22, lean: 0.08, poleL: [-0.4, 0.3, -1], poleR: [-0.4, -0.5, -1] });
+const PULL0 = add(STAND, { cL: 0.85, cR: 0.2, prR: 0.9, LH: [0.3, -0.02, 1.08], RH: [0.32, -0.14, 1.02], twist: -0.1, hp: 0.22, lean: 0.08, poleL: [-0.4, 0.3, -1], poleR: [-0.4, -0.5, -1] });
 const PULL1 = add(PULL0, { LH: [0.22, 0.3, 1.0], RH: [0.33, -0.16, 1.0] });
-const REACH = add(STAND, { RH: [0.47, -0.31, 0.995], LH: [0.06, 0.27, 0.82], twist: -0.22, lean: 0.14, hyw: -0.25, hp: 0.2, LF: [0.1, 0.13], RF: [-0.02, -0.16], poleR: [-0.3, -1, -0.5] });
+const REACH = add(STAND, { cR: 0.8, ixR: 1, prR: 1.45, wfR: 0.75, RH: [0.43, -0.31, 1.05], LH: [0.06, 0.27, 0.82], twist: -0.22, lean: 0.14, hyw: -0.25, hp: 0.2, LF: [0.1, 0.13], RF: [-0.02, -0.16], poleR: [-0.3, -1, -0.5] });
 const HOLD = add(REACH, { hp: 0.02, hyw: -0.05, lean: 0.1 });
 KEYS = { K: [[0, STAND], [0.35, STAND], [0.6, PULL0, 'out'], [0.95, PULL1, 'out'], [1.25, STAND], [1.7, REACH, 'io'], [2.0, REACH], [3.4, HOLD, 'io'], [10, HOLD]] };
 K_FACE = [[[0, 'calm'], [2.05, 'shock', 0.12], [3.6, 'calm', 0.4], [5.0, 'smug', 0.3]], [1.1, 3.9, 6.4, 8.6], [[0.3, 0.2, -0.3], [1.3, 0.7, -0.6], [3.7, 0.3, 0], [6.0, 0.5, 0.1]]];
@@ -98,13 +98,12 @@ vec3 kshade(vec3 B, vec3 Mi, vec3 S, vec3 SP, float SK, int P, float lf, vec3 n,
 }
 const SKIN_PARTS = ['head', 'neck'];
 function kmatChar(ch) {
+  const conv = new Map(), kc = (m, cloth) => { if (!conv.has(m)) conv.set(m, kmatMaterial(m.userData.U, cloth)); return conv.get(m); };
   for (const k in ch.o) { const ob = ch.o[k]; if (!ob || !ob.isMesh || !ob.material || !ob.material.userData || !ob.material.userData.U) continue;
-    ob.material = kmatMaterial(ob.material.userData.U, !SKIN_PARTS.includes(k)); }
+    if (ob.userData.mats) { ob.userData.mats = { glove: kc(ob.userData.mats.glove, true), bare: kc(ob.userData.mats.bare, false) }; ob.material = ob.userData.mats.glove; }
+    else ob.material = kc(ob.material, !SKIN_PARTS.includes(k) && !/^nl/.test(k)); }
   ch.faceMats = FACE_MATS.map(m => m.clone()); ch.o.face.material = ch.faceMats; ch.faceBase = ch.faceMats.map(m => m.color.clone());
 }
-// bare hand = the head's dark skin; glove on = his white glove
-const SKIN_U = toon('#1d1628', '#0b0810', { rim: '#c9b8ff', rimAmt: 0.9 }).userData.U;
-function setBare(ch, s, bare) { for (const p of ['gl' + s, 'th' + s]) { const o = ch.o[p], key = bare ? 'bare' : 'glove'; o.userData.mats = o.userData.mats || { glove: o.material, bare: kmatMaterial(SKIN_U, false) }; o.material = o.userData.mats[key]; } }
 function setMat(name, prev) {
   const A = KMAT[name]; SPREAD.uPat.value = A.pat; SPREAD.uMB.value.set(A.b); SPREAD.uMM.value.set(A.m); SPREAD.uMS.value.set(A.s); SPREAD.uSpec.value.set(A.sp); SPREAD.uSpecK.value = A.k; SPREAD.uEnv.value = A.e;
   if (prev && KMAT[prev]) { const B = KMAT[prev]; SPREAD.uPPat.value = B.pat; SPREAD.uPB.value.set(B.b); SPREAD.uPM.value.set(B.m); SPREAD.uPS.value.set(B.s); SPREAD.uPSpec.value.set(B.sp); SPREAD.uPSpecK.value = B.k; SPREAD.uPEnv.value = B.e; }
@@ -148,7 +147,12 @@ function buildSet() {
   SET.bar = cyl(0.028, 0.5, toon('#c2ccd8', '#4c5664', { rim: '#ffffff', rimAmt: 1, mid: '#8d98a8' }), [0.6, -0.33, 0.915], 0.005, 20); SET.bar.rotation.set(0, 0, 0); SET.bar.rotation.x = 0;
   SET.bar.geometry.rotateX(-Math.PI / 2); SET.bar.geometry.rotateZ(Math.PI / 2 - 0.5);
   // the glove that drops
-  SET.glove = M(geo(...ellipGeo(0.082, 0.075, 0.09, 24, 14, null, [0, 0, 0.0])), toon('#f4f1f8', '#a9a2c4', { rim: '#ffe8c8', rimAmt: 0.5 }), 0.011);
+  { const gm = toon('#f4f1f8', '#a9a2c4', { rim: '#ffe8c8', rimAmt: 0.5 }), G0 = new THREE.Group(); scene.add(G0); SET.glove = G0;   // an empty glove: flat palm, limp fingers, open cuff
+    const pm = M(geo(...ellipGeo(0.065, 0.066, 0.022, 24, 12)), gm, 0.009); G0.add(pm);
+    [[0.038, 0.09, 0.15], [0.013, 0.1, 0.05], [-0.012, 0.093, -0.06], [-0.036, 0.075, -0.18]].forEach(([y, L, a2]) => { const f = M(geo(...capsuleGeo(L, 0.017, 0.015)), gm, 0.007); G0.add(f);
+      f.position.set(0.055, y, 0); f.quaternion.setFromUnitVectors(ZUP, V3(Math.cos(a2 * 0.5), Math.sin(a2 * 0.5), -0.12).normalize()); });
+    const th = M(geo(...capsuleGeo(0.06, 0.018, 0.016)), gm, 0.007); G0.add(th); th.position.set(0.0, 0.055, 0); th.quaternion.setFromUnitVectors(ZUP, V3(0.5, 0.86, -0.1).normalize());
+    const cf = M(geo(...capsuleGeo(0.035, 0.06, 0.066)), gm, 0.008); G0.add(cf); cf.position.set(-0.05, 0, 0); cf.quaternion.setFromUnitVectors(ZUP, V3(-1, 0, 0.05).normalize()); cf.scale.set(1, 0.55, 1); }
   // hanging bulb + dust
   const cord = M(geo(...tubeGeo([V3(1.2, 0.9, 3.5), V3(1.2, 0.9, 2.35)], 0.008, 6)), toon('#141018', '#060408'), 0);
   SET.bulb = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 12), flatM('#fff0c8', 2.6)); SET.bulb.position.set(1.2, 0.9, 2.3); scene.add(SET.bulb);
@@ -171,23 +175,23 @@ const CUTS = [[4.4, 'brass', 'steel', 0], [5.2, 'glass', 'brass', 1], [6.0, 'dia
 const ORBIT = [[0.15, 1.5, 2.7], [1.25, 1.8, 2.5], [0.45, 0.7, 1.8], [0.95, 1.3, 2.4], [-0.05, 1.0, 2.9], [1.45, 0.9, 2.4], [0.7, 1.6, 3.0]];   // [angle, cam height, distance]
 
 let CH, SHOTF = 'none';
-function handTip(J) { const d = J.wrR.clone().sub(J.elR).normalize(); return J.wrR.clone().addScaledVector(d, 0.1); }
+function handTip(ch) { const f = ch.o.f0bR; return f.position.clone().add(V3(0, 0, 1).applyQuaternion(f.quaternion).multiplyScalar(0.04)); }
 function renderFrame(t) {
   cache.clear(); const ch = CH[0], J = rig('K', t);
   // glove: comes off at 0.78, falls to the floor
   setBare(ch, 'R', t >= 0.78);
   if (t < 0.78) SET.glove.visible = false;
-  else { SET.glove.visible = true; const J0 = rig('K', 0.78), p0 = J0.wrR.clone().add(V3(0.02, 0.06, 0)), k = Math.min(t - 0.78, 0.5), z = Math.max(0.075, p0.z - 4.9 * k * k);
-    SET.glove.position.set(p0.x + 0.25 * k, p0.y + 0.35 * k, z); SET.glove.rotation.set(1.2 * k * 4, 0.6 * k * 4, 0); if (z <= 0.075) SET.glove.rotation.set(1.4, 0.3, 0.4); }
+  else { SET.glove.visible = true; const J0 = rig('K', 0.78), p0 = J0.wrR.clone().add(V3(0.02, 0.06, 0)), k = Math.min(t - 0.78, 0.5), z = Math.max(0.025, p0.z - 4.9 * k * k);
+    SET.glove.position.set(p0.x + 0.25 * k, p0.y + 0.35 * k, z); SET.glove.rotation.set(1.2 * k * 4, 0.6 * k * 4, 0); if (z <= 0.025) SET.glove.rotation.set(0, 0, 0.9); }
+  poseChar(ch, t);
   // the flood
   let name = 'steel', prev = null, u = 0, tc = 2.0, span = 1.6;
   for (const c of CUTS) if (t >= c[0]) { name = c[1]; prev = c[2]; tc = c[0]; span = 0.32; }
   u = clamp((t - tc) / span, 0, 1); setMat(name, prev);
-  const org = handTip(J); SPREAD.uOrigin.value.copy(org);
+  const org = handTip(ch); SPREAD.uOrigin.value.copy(org);
   SPREAD.uRadius.value = t < 2.0 ? 0 : (span > 1 ? 2.1 * EASE.io(u) ** 1.15 : 2.1 * EASE.out(u));
   SPREAD.uSeam.value = u < 1 ? 1 : 0;
   const headD = J.hc.distanceTo(org); faceMaterial(ch, t < 2 ? 0 : clamp((SPREAD.uRadius.value - headD + 0.1) / 0.25, 0, 1), name);
-  poseChar(ch, t);
   // dust drifts
   SET.dust.position.z = (t * 0.03) % 0.2; SET.dust.rotation.z = t * 0.01;
   // cameras
@@ -209,5 +213,11 @@ function grade(seed) {
   const r = rng(seed + 1); g.save(); g.globalCompositeOperation = 'overlay'; g.globalAlpha = 0.06; g.drawImage(grainC, -r() * 300, -r() * 300, W + 600, W + 600); g.restore();
 }
 buildSet(); lighting(); CH = [makeChar('K')]; kmatChar(CH[0]);
+// fit the reach so the bare index fingertip rests on the top of the steel bar (a few rounds of "measure the tip, move the wrist target")
+{ const ax = V3(-Math.sin(Math.PI / 2 - 0.5), Math.cos(Math.PI / 2 - 0.5), 0), c0 = V3(0.6, -0.33, 0.915 + 0.028 + 0.016);
+  for (const [K, tk] of [[REACH, 2.0], [HOLD, 5.0]]) for (let it = 0; it < 6; it++) { cache.clear(); setBare(CH[0], 'R', true); poseChar(CH[0], tk); const tip = handTip(CH[0]);
+    const q = c0.clone().addScaledVector(ax, clamp(tip.clone().sub(c0).dot(ax), -0.15, 0.15)), dd = q.sub(tip);
+    K.RH = [K.RH[0] + dd.x, K.RH[1] + dd.y, K.RH[2] + dd.z];
+    if (it === 5) console.log('tip fit error', tk, dd.length().toFixed(4)); } }
 renderFrame(0);
 window.renderFrame = renderFrame; window.DUR = DUR; window.READY = true;

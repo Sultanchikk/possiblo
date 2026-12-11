@@ -22,7 +22,7 @@ NARRATOR: Last week he was a boy made of stone, standing in the town square. Now
 ACTION (3 s): slow tilt up Kirito's body in the lava light. His left shoulder is steel. Two fingers are glass. Ribs of dull grey metal show through a torn hoodie. One brass freckle on his wrist. SFX: metal ticking as it cools.
 NARRATOR: You are not entirely a boy either.
 NARRATOR: Your shoulder is steel. Two fingers are glass. Your ribs are tungsten.
-ACTION (2 s): insert. His right hand in a worn leather glove. He flexes it. Under the leather is the only part of him still plain skin. SFX: leather creak.
+ACTION (2 s): insert. His right hand in a worn white glove. He flexes it. Under the glove is the only part of him still plain skin. SFX: glove creak.
 NARRATOR: One part of you is still yours. Your right palm.
 HOLD (1.5 s): the gloved fist, rain running off it, lava glow behind.
 NARRATOR: Everything you touch, you become.
@@ -56,7 +56,7 @@ NARRATOR: The freckle never leaves.
 NARRATOR: The piece always stays somewhere else. Never the spot she held.
 NARRATOR: She always takes your right hand. She still does.
 NARRATOR: The power only works through bare skin. A glove is a wall.
-ACTION (2 s): his father kneels and pulls a pair of small leather gloves onto his hands. SFX: leather.
+ACTION (2 s): his father kneels and pulls a pair of small white gloves onto his hands. SFX: glove rustle.
 NARRATOR: From that day you wear gloves.
 ACTION (2 s): Lilia grabs a second pair from the drawer and pulls them on too, grinning. SFX: a drawer.
 NARRATOR: So does she. Nobody asks her to.
