@@ -243,9 +243,9 @@ const VD0 = P0({ hz: 0.27, lean: 0.3, hp: 0.25, LF: [-0.4, 0.12], RF: [-0.38, -0
 VH.home = [DV, YAW_D]; VH.keys = t => { const sh = 0.006 * Math.sin(t * 41) + 0.004 * Math.sin(t * 27 + 1); return PK(VD0, { hz: VD0.hz + sh * 0.5, hp: VD0.hp + sh * 2 - (t > 59.4 ? 0.2 * ss((t - 59.4) / 0.3) : 0), hyw: t > 59.4 ? 0.25 * ss((t - 59.4) / 0.4) : 0 }); };
 VH.face = withLips([[[0, 'normal, sad, tears'], [59.3, 'normal, sad, tears', 0.2]], [58.2, 60.5], [[57.4, 0.2, -0.4], [59.35, 0.6, 0.1]]], 'vey');
 // ================================================================ faces
-VB.face = withLips([[[0, 'normal, sad, dash'], [7.1, 'normal, sad, dash'], [7.5, 'closed, sad, dash', 0.9], [14.3, 'normal, frown, dash', 0.25], [15.6, 'normal, sad, dash', 0.3],
-  [20.6, 'normal, sad, tears', 0.2], [22.0, 'normal, sad, dash', 0.3], [26.15, 'wide, raised, o', 0.08], [27.4, 'normal, raised, dash', 0.25], [28.7, 'closed, sad, dash', 0.35],
-  [39.3, 'closed, level, dash', 0.4], [40.55, 'closed, level, o', 0.25], [41.3, 'closed, level, dash', 0.3], [54.0, 'normal, sad, tears', 0.4]],
+VB.face = withLips([[[0, 'normal, sad, frown'], [7.1, 'normal, sad, frown'], [7.5, 'closed, sad, frown', 0.9], [14.3, 'normal, frown, frown', 0.25], [15.6, 'normal, sad, frown', 0.3],
+  [20.6, 'normal, sad, tears', 0.2], [22.0, 'normal, sad, frown', 0.3], [26.15, 'wide, raised, o', 0.08], [27.4, 'normal, raised, frown', 0.25], [28.7, 'closed, sad, frown', 0.35],
+  [39.3, 'closed, level, frown', 0.4], [40.55, 'closed, level, o', 0.25], [41.3, 'closed, level, frown', 0.3], [54.0, 'normal, sad, tears', 0.4]],
   [1.2, 4.6, 6.2, 10.0, 12.5, 16.9, 19.0, 21.4, 23.5, 25.5, 27.9, 28.2, 28.45], [[0, 0, 0.3], [9.0, 0.3, -0.3], [14.35, -0.7, -0.2], [17.0, -0.6, -0.4], [21.0, 0, -0.1], [26.2, -0.2, 0.1], [54.4, 0.0, 0.0]]], 'vey');
 LIL.face = withLips([[[0, 'normal, sad, dash'], [15.8, 'normal, frown, grim', 0.12], [16.2, 'normal, level, dash', 0.2], [17.3, 'normal, sad, dash', 0.3], [24.0, 'normal, frown, grim', 0.2],
   [28.6, 'normal, sad, dash', 0.3], [34.45, 'normal, level, dash', 0.15], [35.6, 'normal, frown, grim', 0.3], [48.8, 'normal, level, dash', 0.2], [50.45, 'normal, raised, smile', 0.25], [57.3, 'normal, sad, smile', 0.3]],
