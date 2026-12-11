@@ -779,8 +779,12 @@ shot(47.5, 50.38, 'garage', (k, d) => {
   const ext = add(KST, { LH: [0.42, 0.32, 1.32], cL: 0.4, prL: 1.0, lean: 0.12, hp: 0.15, hyw: 0.2, poleL: [-0.6, 1.4, -0.2] });
   const J = K(k, DOOR_H, [[0, ext]], [[[0, 'sadK']], [1.6], [[0, 0.3, -0.5]]], { bareL: true, sleevesUp: true });
   const g2 = clamp((k - 0.4) / 2.2, 0, 1), r2 = rng(17), bz = MARK.bark.position, bq = MARK.bark.quaternion;
-  KC.marks.moss = g2;
-  { const nz = V3(0, 0, 1).applyQuaternion(bq); look(bz.clone().addScaledVector(nz, 0.38).add(V3(0, 0, 0.08)), bz, 40 + 5 * k / d); }
+  KC.marks.moss = g2; kMarks();
+  { const dd = J.wrL.clone().sub(J.elL).normalize().multiplyScalar(0.15), mk = KC.marks;   /* the bark sits on the bare forearm below the sleeve roll, moss tufts big enough to read */
+    const nb = V3(0, 0, 1).applyQuaternion(mk.parts.bark.quaternion).multiplyScalar(0.012); dd.add(nb); for (const n of ['bark', 'barkRip', 'barkFray']) if (mk.parts[n]) mk.parts[n].position.add(dd);
+    if (mk.mossP) mk.mossP.forEach((m, i) => { m.position.add(dd); m.scale.multiplyScalar(1.3); });
+    }
+  { const nz = V3(0, 0, 1).applyQuaternion(bq), fd = J.wrL.clone().sub(J.elL).normalize(); look(bz.clone().addScaledVector(nz, 0.5).addScaledVector(fd, 0.12).add(V3(0, 0, 0.05)), bz.clone().addScaledVector(fd, -0.03), 40 + 5 * k / d); }   /* from the wrist side: the bark on bare skin, the sleeve roll behind it */
   pre(() => rain(k, 140, 0.45)); over(() => { const [x, y] = P2(bz); g.save(); g.fillStyle = 'rgba(220,235,255,0.9)'; for (let i = 0; i < 4; i++) { const u = ((k * 1.7 + i * 0.27) % 1); g.beginPath(); g.ellipse(x - 40 + i * 30, y - 220 + u * 260, 5, 9, 0, 0, 7); g.fill(); } g.restore(); });
 });
 // ---- s030 (50.38-57.63) "Lilia keeps the list." the notebook cover | tilt down the packed pages, odometer 147 as she circles it | orbit around him under the swinging bulb, a ring pings on each mark
