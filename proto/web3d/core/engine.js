@@ -263,7 +263,7 @@ function keyed(keys, t) {
     const t1 = keys[i][0];
     if (t <= t1) {
       const [t0, p0] = keys[i - 1], p1 = keys[i][1], e = keys[i][2] || 'io', r = clamp((t - t0) / Math.max(t1 - t0, 1e-6), 0, 1), u = EASE[e](r), out = {};
-      for (const k in p0) out[k] = Array.isArray(p0[k]) ? p0[k].map((x, j) => lerp(x, p1[k][j], u)) : lerp(p0[k], p1[k], u);
+      for (const k in p0) if (k[0] !== '_' && p1[k] !== undefined) out[k] = Array.isArray(p0[k]) ? p0[k].map((x, j) => lerp(x, p1[k][j], u)) : lerp(p0[k], p1[k], u);
       out._stepL = [p0.LF, p1.LF, r]; out._stepR = [p0.RF, p1.RF, r]; return out;
     }
   }
