@@ -301,7 +301,8 @@ function rig(who, t) {
     const hj = hip.clone().add(ap(Mp, 0, sd * DIM.hipW, -0.05));
     const fw = home.clone().add(ap(Rz(yaw0), p[s + 'F'][0], p[s + 'F'][1], DIM.ank));
     const st = p['_step' + s];
-    if (st && (st[0][0] !== st[1][0] || st[0][1] !== st[1][1])) fw.z += Math.sin(Math.PI * st[2]) * 0.09;
+    if (st && (st[0][0] !== st[1][0] || st[0][1] !== st[1][1])) fw.z += Math.sin(Math.PI * st[2]) * (p.stepH ?? 0.09);
+    fw.z += p[s + 'Fz'] || 0;   // one foot up: kick, step over, stair (m) (bx-cast request 5)
     const fa = hip.clone().add(ap(Mp, ...p[s + 'Fa']));
     const foot = fw.clone().lerp(fa, p.air);
     const [kn, an] = ik(hj, foot, DIM.th, DIM.sh, ap(Mp, 1, sd * 0.15, 0.1));
