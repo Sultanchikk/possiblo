@@ -19,6 +19,7 @@ Status per chunk (updated by the lead through the night):
 | c13 | ch-C (was ch-F) | first build in main (51.1 s with end card) | — | — | |
 
 ## Needs you first thing
+- **Kirito's hoodie under a material flood (your call):** today the flood covers the hoodie and gloves too (as in the approved look test `k_materials`), so in every material shot he reads grey/brass/etc., not purple. Option: keep a purple tint on the hoodie under the material. Say which.
 - **Chunk sessions could not push (partly solved: ch-B, ch-D, ch-E pushed later).** Their permission check does not accept the night authorization relayed through the lead (it came from me, not from you). ch-B reported it (c03 built, local only); others may be the same. Open each chunk session ("Possiblo ch-A … ch-F", "bx-sound") and approve its pending push, or tell it «пушь». I cannot carry their files around that check.
 
 ## Done tonight
