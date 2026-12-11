@@ -89,7 +89,7 @@ FORGE_ROOT.add(box(0.6, 0.22, 0.03, toon('#6a4a30', '#20140a', { rim: '#ffd0a0' 
 const BARS = new THREE.Group(); scene.add(BARS); FORGE_ROOT.add(BARS);
 const IRONB = toon('#3a3a42', '#0e0e12', { rim: '#ffb080', rimAmt: 1 }), HOTB = flatM('#ff7a20', 1.6);
 function barHalf(hot) { const g2 = new THREE.Group(); const m = M(new THREE.BoxGeometry(0.2, 0.026, 0.026), IRONB, 0.004); scene.remove(m); m.position.x = 0.1; g2.add(m); if (hot) { const h2 = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.028, 0.028), HOTB); h2.position.x = 0.17; g2.add(h2); } BARS.add(g2); return g2; }
-const BA1 = barHalf(false), BA2 = barHalf(true), BB1 = barHalf(false), BB2 = barHalf(false);
+const BA1 = barHalf(false), BA2 = barHalf(false), BA2b = barHalf(false), BA2c = barHalf(true), BB1 = barHalf(false), BB2 = barHalf(false);
 const BAR_A_OLD = new THREE.Group(), BAR_A = BAR_A_OLD, BAR_B = new THREE.Group();
 
 const GHOSTMARK = (() => { const tx = texCanvas(256, 512, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = 'rgba(235,215,190,.55)'; c.filter = 'blur(6px)'; c.fillRect(w * 0.12, h * 0.04, w * 0.76, h * 0.16); c.fillRect(w * 0.43, h * 0.18, w * 0.14, h * 0.74); });
@@ -223,7 +223,7 @@ shot('s005', 4.6, (t, k) => {
   const u = EASE.io(k / 2.61), r = ss((k - 1.0) / 0.9);   // he steps up to the wall; the left (gloved) hand reaches to brush the dust off the word
   kPose(t, [V3(CHALK_C.x + 0.3, CHALK_C.y - 1.05, 0), Math.PI / 2 + 0.15], [[0, add(KH, { lean: 0.06, hp: -0.1 - 0.25 * u, LH: [0.22 + 0.42 * r, 0.2 - 0.12 * r, 0.95 + 0.25 * r], cL: 0.5 - 0.3 * r, RH: [0.05, -0.24, 0.8] })]]);
   const J = rig('K', story(t));
-  look(J.hc.clone().add(ap(J.Y, -0.55, -0.48, 0.2)), CHALK_C.clone().add(V3(0.1, 0, lerp(0.2, -0.4, u))), 28);
+  look(J.hc.clone().add(ap(J.Y, -0.85, 0.75, 0.25)), CHALK_C.clone().add(V3(0.1, 0, lerp(0.2, -0.4, u))), 28);
   forgeOut(t, 7, { moon: V3(1.9, 3.4, 0) });
   
 });
@@ -253,14 +253,16 @@ const TROD1 = M(geo(...capsuleGeo(0.3, 0.007, 0.007, 8, 2)), toon('#4a4a52', '#1
 const BRH = CK.makeHand([], toon('#3a2c3e', '#120a14', { rim: '#ffd0a0', rimAmt: 1 }), null, 0.005), BRARM = M(geo(...capsuleGeo(0.3, 0.032, 0.028, 12, 3)), toon('#3a2c3e', '#120a14', { rim: '#ffd0a0', rimAmt: 1 }), 0.005);   // Bram's burned left hand on the tongs (memory insert)
 shot('s009', 2.16, (t, k) => {
   useSet('forge', 'fire'); hideAll(); FORGE_LIVE.doorG.rotation.z = 0.02;
-  // the horn tip (anvil +x end); bar A is bent round it by one blow at 0.6; bar B (quenched) snaps at 2.7
-  const horn = ANV.clone().add(V3(0.38, 0.0, 0.62)); BAR_A.visible = true; BAR_B.visible = k > 2.0;
-  BARS.visible = true; const bend = EASE.snap(clamp((k - 0.6) / 0.1, 0, 1)), tip = horn.clone().add(V3(0.02, 0, 0.075));
-  // bar A lies over the horn tip; one blow bends the outer half down round the horn in a smooth arc (no crack)
-  BA1.position.copy(tip); BA1.rotation.set(0, 0, Math.PI); BA2.position.copy(tip); BA2.rotation.set(0, 1.25 * bend, 0);
-  // bar B (quenched, brittle) on the anvil face beside it: at 2.7 it snaps in two, the end jumps off
-  const snp = clamp((k - 2.7) / 0.5, 0, 1), on = k > 1.9; BB1.visible = BB2.visible = on; const tb = horn.clone().add(V3(-0.25, -0.12, 0.075));
-  BB1.position.copy(tb); BB1.rotation.set(0, 0, Math.PI + 0.1 * snp); BB2.position.copy(tb).add(V3(0.004 + 0.25 * snp, -0.3 * snp, 0.12 * Math.sin(Math.PI * snp) - 0.07 * snp * snp)); BB2.rotation.set(2.5 * snp, 0.4 * snp, 0.1);
+  // anvil-local frame (this memory's anvil is the 0.67-scale copy: yaw 0.12, horn tip at local x -0.39 z 0.69, face z 0.728); bar A lies on the face and runs out over the horn,
+  // one blow at 0.6 bends its outer end down round the horn in a smooth three-segment arc; bar B (quenched, brittle) lies on the face and snaps at 2.7
+  const AY = 0.12, aw = (lx, ly, z) => V3(ANV.x + lx * Math.cos(AY) - ly * Math.sin(AY), ANV.y + lx * Math.sin(AY) + ly * Math.cos(AY), z);
+  const horn = aw(-0.3, 0, 0.7); BAR_A.visible = true; BAR_B.visible = k > 2.0;
+  BARS.visible = true; const bend = EASE.snap(clamp((k - 0.6) / 0.1, 0, 1)), tip = aw(-0.27, 0, 0.742);
+  BA1.position.copy(tip); BA1.rotation.set(0, 0, AY, 'ZYX'); BA1.scale.set(1.2, 0.8, 0.8);
+  { let p0 = tip.clone(), ang = 0; for (const [m, frac] of [[BA2, 0.34], [BA2b, 0.33], [BA2c, 0.33]]) { ang += 1.45 * bend * frac * 1.0; m.visible = true; m.position.copy(p0); m.rotation.set(0, ang, Math.PI + AY, 'ZYX'); m.scale.set(0.3, 0.8, 0.8);
+      p0 = p0.clone().add(V3(-Math.cos(AY) * Math.cos(ang), -Math.sin(AY) * Math.cos(ang), -Math.sin(ang)).multiplyScalar(0.06)); } }
+  const snp = clamp((k - 2.7) / 0.5, 0, 1), on = k > 1.9; BB1.visible = BB2.visible = on; const tb = aw(0.02, -0.03, 0.742);
+  BB1.position.copy(tb); BB1.rotation.set(0, 0, AY + 0.1 * snp, 'ZYX'); BB1.scale.set(0.6, 0.7, 0.7); BB2.scale.set(0.6, 0.7, 0.7); BB2.position.copy(tb).add(V3(0.004 + 0.25 * snp, -0.3 * snp, 0.12 * Math.sin(Math.PI * snp) - 0.07 * snp * snp)); BB2.rotation.set(2.5 * snp, 0.4 * snp, AY + Math.PI);
   // Bram's tongs hold the inner end of bar A; one hammer blow comes down on the outer half at 0.6 and lifts away
   TONGS.visible = false; { BA1.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(BA1); let far = tip.clone(), dm = 0;
     for (const x of [bb.min.x, bb.max.x]) for (const y of [bb.min.y, bb.max.y]) { const q = V3(x, y, tip.z); const dd = q.distanceTo(tip); if (dd > dm) { dm = dd; far = q; } }
@@ -269,13 +271,13 @@ shot('s009', 2.16, (t, k) => {
     CK.poseHand(BRH, hand, dir.clone().negate().add(V3(0, 0, -0.2)).normalize(), V3(0, 0, -1), 1, { LHc: CURL.grip, LHr: 0 }, 'L', 1.0); CK.handVisible(BRH, true);
     BRARM.visible = true; segPlace(BRARM, hand.clone().addScaledVector(dir, 0.34).add(V3(0, 0, 0.1)), hand.clone().addScaledVector(dir, 0.04)); }
   { const hz = k < 0.3 ? 0.5 : k < 0.6 ? lerp(0.5, 0.0, EASE.in((k - 0.3) / 0.3)) : k < 1.3 ? 0.18 * Math.sin(Math.PI * clamp((k - 0.6) / 0.7, 0, 1)) + 0.5 * clamp((k - 0.95) / 0.35, 0, 1) : 0.8;
-    const hit = tip.clone().add(V3(0.1 + 0.08 * bend, 0, 0.03 - 0.06 * bend + hz)); HAM.visible = k < 1.5; HAM.scale.setScalar(1.25);
-    HAM.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0, 0, -1), V3(0.92, -0.39, 0).normalize(), V3(0, 0, -1).cross(V3(0.92, -0.39, 0).normalize())));
+    const hit = aw(-0.27 - 0.08 - 0.03 * bend, 0, 0.742 + 0.025 - 0.05 * bend + hz); HAM.visible = k < 1.5; HAM.scale.setScalar(1.25);
+    HAM.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0, 0, -1), V3(-0.9, 0.42, 0).normalize(), V3(0, 0, -1).cross(V3(-0.9, 0.42, 0).normalize())));
     HAM.position.copy(hit); HAM.updateMatrixWorld(true); HAM.position.add(hit.clone().sub(HAM.userData.face())); }
-  look(horn.clone().add(V3(0.55, -0.62, 0.12)), horn.clone().add(V3(0, 0, 0.02)), 34);
+  look(aw(-0.02, -0.8, 1.0), aw(-0.18, 0, 0.7), 30);
   forgeOut(t, 10, { memory: true });
   if (k > 0.6 && k < 1.0) { const [x, y] = chdXY(horn.clone().add(V3(0, 0, 0.08))); const r = rng(4); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 28; i++) { const a = r() * 6.28, d = (k - 0.6) * (400 + r() * 500); g.fillStyle = '#ffd070'; g.fillRect(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.6 + 300 * (k - 0.6) ** 2, 5, 3); } g.restore(); }
-  if (k > 2.7 && k < 3.0) { const [x, y] = chdXY(horn.clone().add(V3(-0.25, -0.12, 0.09))); const r = rng(8); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 24; i++) { const a = r() * 6.28, d = (k - 2.7) * (300 + r() * 400); g.fillStyle = '#ffe0a0'; g.fillRect(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.6, 4, 3); } g.restore(); }
+  if (k > 2.7 && k < 3.0) { const [x, y] = chdXY(tb.clone().add(V3(0.05, 0, 0.02))); const r = rng(8); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 24; i++) { const a = r() * 6.28, d = (k - 2.7) * (300 + r() * 400); g.fillStyle = '#ffe0a0'; g.fillRect(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.6, 4, 3); } g.restore(); }
 });
 // s011: Lilia steps out of the shadow into the moonlight, the notebook under her arm: "He liked you. He just said it in metal."; on "metal" she points round: kid apron, low stool, wrapped tongs
 shot('s011', 0, (t, k) => {
@@ -295,7 +297,7 @@ shot('s012', 0, (t, k) => {
   const tw = k > 1.6 && k < 1.75; castFace(BR, [[[0, tw ? 'normal, level, smirk' : 'normal, level, dash']], [], [[0, 0.5, 0]]], [], t); BR._c.clear(); CK.pose(BR, t);
   LI.home = [L_BENCH, L_YAW - 0.6]; LI.keys = [[0, LSIT]]; lilia(t);
   FORGE_LIVE.chalkM.map = CH_TEX.week || (CH_TEX.week = chalkTex(4, '', {})); GHOSTMARK.visible = false;
-  if (k < 2.8) { const L = CK.rigC(LI, t), tg = V3(ANV.x * 0.5 - 0.35, (ANV.y + 2.9) * 0.5, 1.05); const d = tg.clone().sub(L.hc); d.z = 0; d.normalize(); look(L.hc.clone().addScaledVector(d, -0.8).add(V3(-d.y * 0.45, d.x * 0.45, 0.1)), tg, 28); }
+  if (k < 2.8) { const L = CK.rigC(LI, t), tg = V3(ANV.x * 0.5 - 0.35, (ANV.y + 2.9) * 0.5, 1.05); const d = tg.clone().sub(L.hc); d.z = 0; d.normalize(); look(L.hc.clone().addScaledVector(d, -1.25).add(V3(-d.y * 0.62, d.x * 0.62, 0.22)), tg, 28); }
   else { const L = CK.rigC(LI, t), u = EASE.io((k - 2.8) / 3.03); look(L.hc.clone().add(ap(L.Y, 1.3 - 0.3 * u, 0.5, 0.05)), L.hc.clone().add(V3(0, 0, -0.05)), 34 + 10 * u); }
   forgeOut(t, 12, { memory: true });
   if (k > 4.3) { const p = Math.sin(Math.PI * clamp((k - 4.3) / 0.6, 0, 1)); g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = `rgba(255,60,20,${0.18 * p})`; g.fillRect(0, 0, W, H); g.restore(); }
@@ -319,8 +321,9 @@ shot('s014', 0, (t, k) => {
   jars(t);
   const sh = k > 1.25 ? 0.012 * Math.sin(k * 55) * Math.min(1, (k - 1.25) * 3) : 0;
   look(nailP.clone().add(V3(-0.6 + sh, -1.15, -0.12 + sh)), nailP.clone().add(V3(0.18, 0, -0.28)), 30);
-  forgeOut(t, 13, { moon: V3(0.3, 5.5, 1.5) });
+  forgeOut(t, 13, { moon: V3(0.9, 5.2, 0.9) });   // the moon patch below the nail: the hung glove must not glow like a lamp
   chdDOF(W * 0.52, H * 0.45, W * 0.34, H * 0.42, 5);
+  if (t >= T.glOff) { const [gx, gy] = chdXY(GLV.L.position || nailP); g.save(); g.globalCompositeOperation = 'multiply'; const gr = g.createRadialGradient(gx, gy, 0, gx, gy, H * 0.16); gr.addColorStop(0, 'rgb(150,146,160)'); gr.addColorStop(1, 'rgb(255,255,255)'); g.fillStyle = gr; g.fillRect(gx - H * 0.2, gy - H * 0.2, H * 0.4, H * 0.4); g.restore(); }   // the white glove blooms in the moon patch: bring it down to the wall's value
   if (k > 1.25) { const r = rng(Math.floor(k * 20)); g.save(); g.fillStyle = 'rgba(240,236,226,.7)'; for (let i = 0; i < 40; i++) g.fillRect(W * (0.55 + r() * 0.45), H * r(), 2, 3); g.restore();
     g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = `rgba(255,50,20,${0.15 + 0.12 * Math.sin(k * 9)})`; g.fillRect(0, 0, W, H); g.restore(); }
 });
@@ -366,7 +369,7 @@ shot('s018', 0, (t, k) => {
   useSet('town', 'lava'); hideAll(); visG(GIANT, true);
   const P0c = TOWN_VOLC.peak, rise = EASE.out(clamp(k / 2.1, 0, 1));
   GIANT.home = [V3(P0c.x - 4, P0c.y + 2, P0c.z - 12 - 24 + 11 * rise), -0.4]; GIANT.keys = [[0, P0({ hz: 0.72, lean: 0.25, hp: 0.25, LH: [0.3, 0.4, 0.9], RH: [0.3, -0.4, 0.9], LHc: CURL.fist, RHc: CURL.fist })]]; GIANT.face = [[[0, 'closed, level, dash']], [], []];
-  GIANT._c.clear(); CK.poseGiant(GIANT, t); GIANT.faceM.visible = false;   // silhouette only: head and shoulders out of the magma, no face yet GIANT.light.position.copy(P0c).add(V3(0, 0, 6)); GIANT.light2.position.copy(P0c).add(V3(10, -10, 4));
+  GIANT._c.clear(); CK.poseGiant(GIANT, t); GIANT.faceM.visible = false; /* silhouette only: head and shoulders out of the magma, no face yet */ GIANT.light.position.copy(P0c).add(V3(0, 0, 6)); GIANT.light2.position.copy(P0c).add(V3(10, -10, 4));
   const R0 = TOWN_LIVE.rim; look(R0.clone().add(V3(1.5, -1.0, 0.4)), P0c.clone().add(V3(-5, 2, -4 + 4 * rise)), 20);
   townOut(t, 18);
   const r = rng(7); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 40; i++) { const ph = (k * 0.8 + r()) % 1; const x = W * (0.35 + r() * 0.3), y = H * (0.35 + r() * 0.2) + ph * ph * H * 0.5; g.fillStyle = `rgba(255,${120 + r() * 80},40,${1 - ph})`; g.beginPath(); g.arc(x, y, 3 + r() * 5, 0, 7); g.fill(); } g.restore();
@@ -420,18 +423,18 @@ const OOZE = M(geo(...ellipGeo(1, 1, 0.3, 20, 10)), LAVAM, 0.01); OOZE.castShado
 shot('s021', 0, (t, k) => {
   useSet('town', 'lava'); hideAll(); visG(GIANT, true); BIKE.visible = GLOWPRINT.visible = OOZE.visible = false;
   const gy0 = 120, wk = CK.walkKeys(at('s021') - 1.0, 0, 6, { L: 0.62, T: 1.25, sw: 0.14, base: P0({ hz: 0.7, lean: 0.14, hp: 0.12, stepH: 0.2, LH: [0.14, 0.24, 0.7], RH: [0.14, -0.24, 0.7], LHc: CURL.fist, RHc: CURL.fist }), lift: 0.05 });
-  GIANT.keys = wk; { const hx = keyed(wk, t).hx || 0, yy = gy0 - hx * 16.5; GIANT.home = [V3(0, gy0, townZ(yy) - 0.3), -Math.PI / 2]; } GIANT.face = [[[0, 'normal, level, dash']], [at('s021', 3.4)], [[0, 0, -0.3]]]; GIANT._c.clear(); CK.poseGiant(GIANT, t);
+  GIANT.keys = wk; { const hx = keyed(wk, t).hx || 0, yy = gy0 - hx * 16.5; GIANT.home = [V3(0, gy0, townZ(yy) - 0.3), -Math.PI / 2]; } GIANT.face = [[[0, 'sleepy, level, dash']], [at('s021', 3.0), at('s021', 3.9)], [[0, 0, -0.3]]]; /* calm, almost sleepy: half lids, slow blinks (Vey's eyes) */ GIANT._c.clear(); CK.poseGiant(GIANT, t);
   const J = CK.rigC(GIANT, t); GIANT.light.position.copy(J.neck).add(V3(0, -10, -4)); GIANT.light2.position.copy(J.hip).add(V3(0, -8, -6));
   if (k < 2.3) { const f = J.anR; GLOWPRINT.visible = true; GLOWPRINT.position.set(f.x, f.y, townZ(f.y) + 0.05); GLOWPRINT.scale.set(2.2, 3.4, 1);
     look(V3(2.8, f.y - 15, townZ(f.y - 15) + 0.5), f.clone().add(V3(0, 0, 5)), 20); townOut(t, 22); }
   else if (k < 4.3) { const hc = J.hc, fw = ap(J.Mh, 1, 0, 0); look(hc.clone().addScaledVector(fw, 11).add(ap(J.Mh, 0, 2.0, 0.2)), hc.clone().add(ap(J.Mh, 0, 0.6, 0.5)), 40); townOut(t, 23); }
   else if (k < 6.2) { const u = (k - 4.3) / 1.9, f = CK.rigC(GIANT, at('s021', 4.3)).anL.clone(), bp = V3(clamp(f.x + 3.2, -2.8, 2.8), f.y - 2.5, townZ(f.y - 2.5)); BIKE.visible = true; const sink = ss((u - 0.25) / 0.7); BIKE.position.copy(bp).add(V3(0, 0, 0.05 - 0.55 * sink)); BIKE.rotation.set(Math.PI / 2 - 0.1 - 0.35 * sink, 0.2 * sink, 0.3);
-    OOZE.visible = true; OOZE.position.copy(bp).add(V3(-1.1 + 1.2 * u, 0.2, -0.24 * (0.6 + 0.9 * u))); OOZE.scale.set(1.0 + 1.3 * u, 0.8 + 1.1 * u, 0.6 + 0.9 * u);
-    GIANT._c.clear(); CK.poseGiant(GIANT, t); look(bp.clone().add(V3(-1.6, -4.4, 1.2)), bp.clone().add(V3(-0.3, 0, 0.5)), 30); townOut(t, 24); }
+    OOZE.visible = true; OOZE.position.copy(bp).add(V3(-1.3 + 0.5 * u, 0.2, -0.06)); OOZE.scale.set(1.0 + 0.9 * u, 0.8 + 1.3 * u, 0.3 + 0.15 * u);   // a thin pool spreading on the asphalt, not a disc above it
+    GIANT._c.clear(); CK.poseGiant(GIANT, t); look(bp.clone().add(V3(-1.4, -3.6, 2.6)), bp.clone().add(V3(-0.4, 0.3, 0.2)), 28); townOut(t, 24); }
   else { const u = EASE.io((k - 6.2) / 1.76), base = V3(0, 20, townZ(20));
     kPose(t, [base.clone().add(V3(0.6, 0, 0)), Math.PI / 2], [[0, add(KH, { hp: -0.35, LH: [0.04, 0.22, 0.73], cL: 0.6 })]]);
     LI.home = [base.clone().add(V3(-0.5, 0.1, 0)), Math.PI / 2]; LI.keys = [[0, PK(LST, { hp: -0.35 })]]; lilia(t); LI.home = [L_BENCH, L_YAW]; LI.keys = LIKEYS;
-    look(base.clone().add(V3(1.0, -4.2 - 4 * u, 2.3 + 1.4 * u)), V3(0, gy0 - 20, townZ(gy0) + 6), 24 - 4 * u); townOut(t, 25); }
+    look(base.clone().add(V3(1.0, -4.2 - 4 * u, 2.3 + 1.4 * u)), V3(0, gy0 - 20, townZ(gy0) + 3.6), 22 - 4 * u); townOut(t, 25); }
 });
 
 // ================================================================ frame
