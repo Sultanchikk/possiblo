@@ -97,7 +97,7 @@ const vKeys = [[0, PK(VB, { lean: 0.75, hz: 0.48, hp: -0.1 })], [T.crouch + 0.1,
   [T.strike, vReach], [T.strike + 0.07, PK(vReach, { RH: [0.48, -0.25, 1.05], hp: -0.3, twist: -0.05, RHc: CURL.fist }), 'snap'], [T.strike + 0.5, PK(vReach, { RH: [0.45, -0.28, 0.98], RHc: CURL.fist })],
   [T.slap - 0.12, PK(VB, { RH: [0.55, -0.35, 0.72], RHc: CURL.open, lean: 0.62, hz: 0.56 }), 'io'], [T.slap, PK(VB, { RH: [0.52, -0.3, 0.66], RHc: CURL.open, RHr: 1.4, lean: 0.66, hz: 0.55 }), 'snap'],
   [T.take + 0.5, PK(VB, { RH: [0.52, -0.3, 0.66], RHc: CURL.grip, RHr: 1.4, lean: 0.6, hz: 0.58, hp: -0.1 })],
-  [T.punch - 0.25, PK(VB, { RH: [0.66, -0.2, 0.86], RHc: CURL.fist, lean: 0.55, hp: -0.4 }), 'io'], [T.punch, PK(VB, { RH: [0.68, -0.18, 0.87], RHc: CURL.fist, lean: 0.55, hp: -0.4 })],   /* the iron arm passes a head-width above Bram's head */
+  [T.punch - 0.25, PK(VB, { RH: [0.55, -0.12, 0.78], RHc: CURL.fist, lean: 0.55, hp: -0.4 }), 'io'], [T.punch, PK(VB, { RH: [0.57, -0.1, 0.8], RHc: CURL.fist, lean: 0.55, hp: -0.4 })],   /* the iron arm passes a head-width above Bram's head */
   [T.punch + 0.07, PK(VB, { RH: [0.36, -0.24, 0.95], RHc: CURL.fist, lean: 0.42, hp: -0.62, twist: 0.12 }), 'snap'], [T.punch + 0.5, PK(VB, { RH: [0.38, -0.26, 0.92], RHc: CURL.fist, lean: 0.44, hp: -0.5 })],
   [T.swing + 0.25, PK(VB, { RH: [0.6, 0.15, 0.85], RHc: CURL.fist, lean: 0.55, twist: 0.4 }), 'in'], [at('s003'), PK(VB, { RH: [0.1, -0.32, 0.62], RHc: CURL.fist, lean: 0.45 }), 'io'], [99, PK(VB, { RH: [0.1, -0.32, 0.62], RHc: CURL.fist, lean: 0.45 })]];
 VY.keys = vKeys;
@@ -458,7 +458,7 @@ shot('s018d', 0, (t, k) => {
   { const tf = Math.max(t, T.lilia + 0.15), L = CK.rigC(LI, tf), K = rig('K', story(tf)), d = L.hip.clone().sub(kWrist(tf)); d.z = 0; d.normalize(); const pp = V3(-d.y, d.x, 0);
     const cand = [1, -1].map(sd => w.clone().addScaledVector(pp, 0.32 * sd).addScaledVector(d, -0.05).add(V3(0, 0, 0.42))); const sc = c => Math.min(c.distanceTo(K.hip), c.distanceTo(L.hip), c.distanceTo(K.hc), c.distanceTo(L.hc));
     LIW.copy(w); const mid = K.hip.clone().lerp(L.hip, 0.5).setZ(0), ln = L.hip.clone().sub(K.hip).setZ(0).normalize(); let pr = V3(-ln.y, ln.x, 0); if (pr.dot(V3(-2.2, 1.6, 0).sub(mid)) > 0) pr.negate();   /* a medium two-shot across the line between them: her arm reaching from her body to his bare wrist, both faces in view */
-    look(mid.clone().addScaledVector(pr, 2.1).add(V3(0, 0, 1.25)), w.clone().lerp(mid.clone().setZ(0.6), 0.5), 28); }
+    look(w.clone().addScaledVector(pr, 0.55).addScaledVector(ln, -0.15).add(V3(0, 0, 0.5)), w.clone().add(V3(0, 0, 0.02)), 32); }   /* the hand insert: his bare left wrist, her small hand closing on it */
   forgeOut(t, 26, { nailEmpty: true });
   const tc = k < 0.25 ? 'purple' : 'yellow'; FX.touchCount(k + 1.1, { t0: 0.2 + (k < 0.25 ? 0 : 0.0), at: LIW, r: 150, color: tc, pace: 'slow', fadeAt: 99, labels: k < 0.25 });
 });

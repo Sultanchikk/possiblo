@@ -182,16 +182,16 @@ shot('s002', 2.6, (t, k) => {
   if (ins) look(ghc.clone().add(ap(J.Y, 0.9, -0.35, 0.05)), ghc.clone().add(V3(0, 0, -0.25)), 30); else look(J.hc.clone().add(ap(J.Y, 0.45, -0.95, -0.02)), hh.clone().lerp(J.hc, 0.45).lerp(ghc, 0.3 * ss((k - 0.4) / 0.6)).add(V3(0, 0, -0.06)), 28 + 6 * u - 4 * ss((k - 0.4) / 0.6));   /* drift toward the ghost as it appears so it sits inside the frame */
   forgeLive(t); FORGE_LIVE.hammer.visible = false; FORGE_LIVE.front.visible = true;
   // the ghost: Kirito as black meteorite iron standing on the floor; the boards splinter in a slow ring around him (two passes, the second at 35 %)
-  const g0 = ss((k - 0.6) / 0.6) * 0.62;
-  chdGhosts(2, i => { if (i === 0) { kArmOnly(true); SPREAD.uRadius.value = 0; return; } kPose(t, [GH, K_ANV_YAW]); kArmOnly(false); setMat('meteor', null); SPREAD.uOrigin.value.copy(rig('K', story(t)).hip); SPREAD.uRadius.value = 3; SPREAD.uSeam.value = 0; faceMaterial(KC, 1, 'meteor'); }, [1, g0 * 0.8 + 0.0001]);
-  kPose(t); kArmOnly(true); SPREAD.uRadius.value = 0; faceMaterial(KC, 0, null);
+  const g0 = ss((k - 0.95) / 0.5) * 0.62;   /* first the reflection in the striking face, then the ghost steps out of it */
+  chdGhosts(2, i => { if (i === 0) { kArmOnly(true); SPREAD.uRadius.value = 0; return; } kPose(t, [GH, K_ANV_YAW]); SNAP.visible = false; kArmOnly(false); setMat('meteor', null); SPREAD.uOrigin.value.copy(rig('K', story(t)).hip); SPREAD.uRadius.value = 3; SPREAD.uSeam.value = 0; faceMaterial(KC, 1, 'meteor'); }, [1, g0 * 0.8 + 0.0001]);
+  kPose(t); SNAP.visible = true; kArmOnly(true); SPREAD.uRadius.value = 0; faceMaterial(KC, 0, null);
   forgeGrade(3);
   if (g0 > 0.02) { const [hx, hy] = chdXY(ghc), [, hy2] = chdXY(ghc.clone().add(V3(0, 0, 0.17))), R = Math.abs(hy - hy2), r9 = rng(19);   /* the ghost's head as black meteorite iron: dark, silver crosshatch, metal eyes */
     g.save(); g.globalAlpha = Math.min(1, g0 * 1.25); g.beginPath(); g.arc(hx, hy, R, 0, 7); g.clip(); const ig = g.createRadialGradient(hx - R * 0.3, hy - R * 0.4, R * 0.1, hx, hy, R); ig.addColorStop(0, '#5a606c'); ig.addColorStop(1, '#14161c'); g.fillStyle = ig; g.fillRect(hx - R, hy - R, 2 * R, 2 * R);
     g.strokeStyle = 'rgba(220,228,245,.55)'; g.lineWidth = Math.max(1, R * 0.03); for (const a of [0.52, -0.52, 1.57]) for (let i = 0; i < 14; i++) { const ox = hx + (r9() - 0.5) * 2 * R, oy = hy + (r9() - 0.5) * 2 * R, L = R * (0.2 + r9() * 0.5); g.beginPath(); g.moveTo(ox - Math.cos(a) * L, oy - Math.sin(a) * L); g.lineTo(ox + Math.cos(a) * L, oy + Math.sin(a) * L); g.stroke(); }
     for (const ex of [-0.32, 0.18]) { const eg = g.createRadialGradient(hx + ex * R, hy - 0.05 * R, 0, hx + ex * R, hy - 0.05 * R, R * 0.16); eg.addColorStop(0, '#ffffff'); eg.addColorStop(0.5, '#c8d4ea'); eg.addColorStop(1, 'rgba(120,130,150,0)'); g.fillStyle = eg; g.beginPath(); g.ellipse(hx + ex * R, hy - 0.05 * R, R * 0.13, R * 0.17, 0, 0, 7); g.fill(); }
     g.restore(); }
-  { const rf = 0; if (rf > 0) {   /* the reflection card is retired: the ghost now stands in the room */ const [fx, fy] = chdXY(hw), sc = 1; g.save(); g.globalAlpha = rf; g.translate(fx, fy); g.scale(ins ? 3.4 : 0.8, ins ? 3.4 : 0.8);   /* the reflection card: in the polished striking face, Kirito stands as black meteorite iron */
+  { const rf = ss((k - 0.4) / 0.25) * (1 - ss((k - 1.0) / 0.25)); if (rf > 0) {   /* the reflection in the striking face comes first */ const [fx, fy] = chdXY(hw), sc = 1; g.save(); g.globalAlpha = rf; g.translate(fx, fy); g.scale(ins ? 3.4 : 0.8, ins ? 3.4 : 0.8);   /* the reflection card: in the polished striking face, Kirito stands as black meteorite iron */
       g.beginPath(); g.ellipse(0, 0, 46 * sc, 40 * sc, 0, 0, Math.PI * 2); g.clip(); const bg = g.createLinearGradient(-46, -40, 46, 40); bg.addColorStop(0, 'rgba(70,80,96,.85)'); bg.addColorStop(1, 'rgba(18,20,28,.9)'); g.fillStyle = bg; g.fillRect(-50, -45, 100, 90);
       g.fillStyle = '#0c0d12'; g.beginPath(); g.arc(0, -14, 15, 0, Math.PI * 2); g.fill(); g.beginPath(); g.moveTo(-8, 0); g.lineTo(8, 0); g.lineTo(7, 20); g.lineTo(-7, 20); g.closePath(); g.fill();   /* Kirito's shape: the big round head, a small body, arms out */
       g.lineCap = 'round'; g.strokeStyle = '#0c0d12'; g.lineWidth = 3.5; g.beginPath(); g.moveTo(-7, 4); g.lineTo(-17, 16); g.moveTo(7, 4); g.lineTo(17, 14); g.moveTo(-4, 20); g.lineTo(-6, 34); g.moveTo(4, 20); g.lineTo(6, 34); g.stroke();
@@ -214,7 +214,7 @@ const EVE = ['snow', 'night', 'autumn'];
 shot('s005', 0, (t, k) => {
   useSet('forge', 'fire'); hideAll(); FORGE_LIVE.doorG.rotation.z = 0.02;
   GHOSTMARK.visible = false;
-  forgeLive(t); FORGE_LIVE.hammer.visible = true; FORGE_LIVE.front.visible = true; FORGE_LIVE.bar.visible = false;
+  forgeLive(t); FORGE_LIVE.hammer.visible = true; FORGE_LIVE.front.visible = false;   /* one door only: the plank door in the wall */ FORGE_LIVE.bar.visible = false;
   const cyc = 1.02, i0 = Math.min(2, Math.floor(k / cyc)), kk = k - i0 * cyc; FORGE_LIVE.doorG.rotation.z = 1.1 * (kk < 0.5 ? ss((kk - 0.02) / 0.16) : 1 - ss((kk - 0.52) / 0.12));   /* the door swings open for him and bangs shut behind */
   const TC = 60 + i0 * 70, TGI = Math.floor((TC - 1) / 5), TSK = clamp((kk - 0.75) / 0.2, 0, 1), TPX = 40 + (TGI % 19) * 52 + 22, TPY = 432 + Math.floor(TGI / 19) * 56 + 6 + 34 * TSK, TG = V3(CHALK_C.x + (TPX / 1100 - 0.5) * 1.9, FORGE_Y1 - 0.06, CHALK_C.z + (0.5 - TPY / 640) * 1.1);
   if (kk < 0.6) look(V3(1.0, 4.9, 1.65), V3(3.7, 1.9, 1.15), 22);   /* from Bram's corner: the ghost Kirito sulks out through the door */
@@ -224,8 +224,8 @@ shot('s005', 0, (t, k) => {
   // Kirito walks out (0 .. 0.5), the door closes (0.5 .. 0.6), Bram turns to the wall and strokes (0.6 .. 1.0)
   chdGhosts(2, i => {
     if (i === 0) { chdVisK(KC, false); showMarks(KC, false); chdVis(BR, false); HAM.visible = false; return; }
-    const kx = kk < 0.5 ? EASE.io(kk / 0.5) : 1; const kp = V3(lerp(2.2, 3.9, kx), lerp(2.8, 1.85, kx), 0);
-    if (kk < 0.55) { chdVisK(KC, true); setK([kp, Math.atan2(1.85 - 2.8, 3.9 - 2.2)], [[0, add(KST, { lean: 0.18, hp: 0.3, LH: [0.0, 0.22, 0.75], RH: [0.0, -0.22, 0.75], cL: 0.9, cR: 0.9 })]]); if (KC.o.bareL) setBare(KC, 'L', false); kArmOnly(true); SPREAD.uRadius.value = 0; poseChar(KC, t); }
+    const kx = kk < 0.5 ? EASE.io(kk / 0.5) : 1; const kp = V3(lerp(2.2, 4.8, kx), lerp(2.8, 1.8, kx), 0);   /* out through the doorway and gone */
+    if (kk < 0.47) { chdVisK(KC, true); setK([kp, Math.atan2(1.85 - 2.8, 3.9 - 2.2)], [[0, add(KST, { lean: 0.18, hp: 0.3, LH: [0.0, 0.22, 0.75], RH: [0.0, -0.22, 0.75], cL: 0.9, cR: 0.9 })]]); if (KC.o.bareL) setBare(KC, 'L', false); kArmOnly(true); SPREAD.uRadius.value = 0; poseChar(KC, t); }
     else { chdVisK(KC, false); showMarks(KC, false); }
     chdVis(BR, true); BR.held.R = null; BR.held.L = null; HAM.visible = TONGS.visible = false; const st = kk > 0.6 ? ss((kk - 0.6) / 0.15) : 0, stroke = kk > 0.75 ? Math.sin(Math.PI * clamp((kk - 0.75) / 0.2, 0, 1)) : 0;
     BR.home = [V3(TG.x + 0.2, CHALK_C.y - 0.5, 0), lerp(-0.95, Math.PI / 2, st)]; BR.keys = [[0, P0({ lean: 0.05, LH: [0.34 * st, 0.18, 0.75 + 0.45 * st + 0.08 * stroke], LHc: CURL.pinch, LHr: 1.2 * st, hp: -0.15 * st, poleL: [-0.4, 1, -0.3] })]];
@@ -367,6 +367,8 @@ shot('s014', 0, (t, k) => {
     g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = `rgba(255,50,20,${0.15 + 0.12 * Math.sin(k * 9)})`; g.fillRect(0, 0, W, H); g.restore(); }
 });
 // s015: outside the broken door, crane up from the two of them to the peak behind the roofs: it flares red; the street flushes from blue to deep red; first drops
+let DOOR_SPILL9 = null; scene.traverse(o => { if (o.isMesh && o.geometry && o.geometry.parameters && o.geometry.parameters.width === 4.2 && o.geometry.parameters.height === 3.6 && o.material.blending === THREE.AdditiveBlending) DOOR_SPILL9 = o; });
+const deadForge = on => { for (const m of [DOOR_SPILL9, FORGE_LIVE.glowCard]) if (m) m.visible = !on; if (on) { deadForge.v = {}; for (const n of ['fire', 'lamp', 'lantern', 'bar', 'sparks']) { deadForge.v[n] = FORGE_VAR[n]; FORGE_VAR[n] = 0; } FORGE_LIVE.lights.doorGlow.intensity = 0; FORGE_LIVE.doorG.rotation.z = 1.15; FORGE_LIVE.doorG.rotation.x = -0.32; FORGE_LIVE.doorG.position.z = -0.12; } else if (deadForge.v) { for (const n in deadForge.v) FORGE_VAR[n] = deadForge.v[n]; deadForge.v = null; FORGE_LIVE.doorG.rotation.x = 0; FORGE_LIVE.doorG.position.z = 0; } };   /* dead fire, door hanging off its bottom hinge, no warm spill (matches s001 and s014) */
 shot('s015', 0, (t, k) => {
   if (k >= 0.8) {   // the tilt ends on the mountain: cut to the town side, the peak flares red over the roofs
     useSet('town', 'lava'); hideAll(); noLavaYet(); const u = EASE.out(clamp((k - 0.8) / 0.7, 0, 1));
@@ -374,13 +376,14 @@ shot('s015', 0, (t, k) => {
     const c = chdXY(TOWN_VOLC.peak.clone().add(V3(0, 0, 6))), f = 0.5 + 0.5 * Math.sin(Math.min(1, (k - 0.8) / 0.25) * Math.PI / 2);
     g.save(); g.globalCompositeOperation = 'lighter'; const gr = g.createRadialGradient(c[0], c[1], 0, c[0], c[1], 260); gr.addColorStop(0, `rgba(255,120,50,${0.75 * f})`); gr.addColorStop(1, 'rgba(255,60,20,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); g.restore();
     return; }
-  useSet('forge', 'ext_night', true); hideAll(); TOWN_LIVE.magM.color.setScalar(1);
+  useSet('forge', 'ext_night', true); hideAll(); TOWN_LIVE.magM.color.setScalar(1); deadForge(true);
   const u = EASE.io(k / 0.8), walk = 0.5 + k * 0.9;
   kPose(t, [V3(FORGE_X1 + 0.8 + walk * 0.8, 1.8 - walk * 0.2, 0), -0.25], [[0, add(KH, { hp: -0.2 * u, lean: 0.05 })]]);
   LI.home = [V3(FORGE_X1 + 0.5 + walk * 0.8, 2.6 - walk * 0.2, 0), -0.25]; LI.keys = [[0, PK(LST, { hp: -0.2 * u })]]; lilia(t); LI.home = [L_BENCH, L_YAW]; LI.keys = LIKEYS;
   const P = V3(FORGE_X1 + 1.3, 2.0, 0); look(P.clone().add(V3(0.6, -0.4, 3.6 + 2.2 * u)), P.clone().add(V3(0.2 - 0.4 * u, 0.2 + 1.2 * u, 0.3 + 0.8 * u)), 22 + 4 * u);
   forgeLive(t); FORGE_LIVE.front.visible = false; chdOut(); chdRain(t, 30 + 40 * u, 15, 0.2);
   g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = `rgba(255,${80 - 40 * u},40,${0.25 + 0.3 * u})`; g.fillRect(0, 0, W, H); g.restore(); forgeGrade(14);
+  deadForge(false);
 });
 // s016: high top-down over the town, almost a map: windows light up; odometer 4,000 over the roofs; a chalk circle on the bridge; a chalk line along the one road | tilt up the road to the crater, the chalk line racing up it
 function chalkStroke(pts, u, w = 10) { if (u <= 0) return; const n = Math.max(2, Math.floor(pts.length * u)); g.save(); g.strokeStyle = 'rgba(245,240,230,.9)'; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.shadowColor = 'rgba(255,255,255,.6)'; g.shadowBlur = 8;
