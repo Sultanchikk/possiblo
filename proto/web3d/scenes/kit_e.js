@@ -167,7 +167,7 @@ function gait(tl, o) {
 function runKeysC(t0, o) { return t => { const G2 = gait(Math.max(0, t - t0), o), base = o.base || P0();
   return PK(base, { hx: G2.hx, hz: base.hz - (o.drop ?? 0.06) + G2.hzOff, lean: o.lean ?? 0.22, LF: G2.LF, RF: G2.RF, LFz: G2.lzL, RFz: G2.lzR, twist: -0.12 * G2.arm, hp: -0.05,
     _stepL: [[0, 0], G2.lzL > 1e-4 ? [1, 1] : [0, 0], 0], _stepR: [[0, 0], G2.lzR > 1e-4 ? [1, 1] : [0, 0], 0],   // marks the swing for the motion QA only (phase 0 = no extra lift)
-    LH: [0.04 + 0.26 * G2.arm, 0.2, 0.86 + 0.08 * Math.abs(G2.arm)], RH: [0.04 - 0.26 * G2.arm, -0.2, 0.86 + 0.08 * Math.abs(G2.arm)], LHc: CURL.hold, RHc: CURL.hold, poleL: [-0.5, 0.3, -0.6], poleR: [-0.5, -0.3, -0.6] }); }; }
+    LH: [0.04 + (o.armSw ?? 0.26) * G2.arm, 0.2, (o.armZ ?? 0.86) + 0.08 * Math.abs(G2.arm)], RH: [0.04 - (o.armSw ?? 0.26) * G2.arm, -0.2, (o.armZR ?? o.armZ ?? 0.86) + 0.08 * Math.abs(G2.arm)], LHc: CURL.hold, RHc: CURL.hold, poleL: [-0.5, 0.3, -0.6], poleR: [-0.5, -0.3, -0.6] }); }; }
 
 // ================================================================ Kirito poses (core rig schema, units of Kirito)
 const KST = P({ cL: 0.45, cR: 0.5, hz: 0.84, lean: 0.04, twist: 0, hp: 0.04, LF: [0.06, 0.13], RF: [-0.05, -0.13], LH: [0.05, 0.27, 0.8], RH: [0.05, -0.27, 0.8], poleL: [-0.3, 0.6, -1], poleR: [-0.3, -0.6, -1], idle: 1 });
