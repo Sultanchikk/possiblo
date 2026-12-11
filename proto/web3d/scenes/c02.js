@@ -328,11 +328,11 @@ shot(60.5, 62.71, 's030', (k, t) => {
   draw(t); homeFrame(t, ['K', 'lil'], V3(0.1, 0.05 + k * 0.35, 0.8), V3(0.1, 4.0 + k * 0.5, 0.55), 22);   /* lower: the joined hands between them */ memoryTint(0.6); HOMES.grade(36); });
 // ---- s031 (62.71-64.21) match cut: the same grip, the hands now 17 and 14 (the garage, the bulb)
 shot(62.71, 64.21, 's031', (k, t) => { setLook('garage'); show('garage', 'K', 'lim'); setBare(KC, 'R', true); KC.marks.parts.freckle.visible = true;
-  HOME.K = [V3(-0.15, 2.7, 0), 0.25]; KEYS.K = [[0, PK(P0(), { RH: [0.4, -0.02, 0.92], cR: 0.55, prR: 0.3, poleR: [-0.3, -0.8, -0.6], hp: -0.3, hyw: -0.2 })]]; cache.clear(); poseChar(KC, t); poseMarks(KC, t); adultScale(KC); SPREAD.uRadius.value = 0; faceMaterial(KC, 0, null);
+  HOME.K = [V3(-0.15, 2.7, 0), 0.25]; KEYS.K = [[0, PK(P0(), { RH: [0.4, -0.02, 0.92], cR: 0.15, prR: 1.6, poleR: [-0.3, -0.8, -0.6], hp: -0.3, hyw: -0.2 })]];   /* his palm open, up */ cache.clear(); poseChar(KC, t); poseMarks(KC, t); adultScale(KC); SPREAD.uRadius.value = 0; faceMaterial(KC, 0, null);
   for (const n of ['band', 'tail1', 'tail2']) KC.o[n].visible = false;
   const palm = KC.o.glR.position.clone(); LIM.home = [V3(0.62, 2.96, 0), Math.PI + 0.25]; LIM.keys = [[0, P0({ LH: [0.3, 0.05, 0.92], LHc: CURL.grip, hp: -0.3, hyw: 0.2 })]];
-  CK.hold(LIM, 'L', () => [palm.clone().add(V3(0.035, 0.0, -0.01)), 1]); LIM._c.clear(); CK.pose(LIM, t);
-  GAR.live(t); look(palm.clone().add(V3(-0.12, 0.42, 0.42)), palm.clone().add(V3(0.04, 0.02, 0.0)), 30);   /* wider: his purple sleeve from one side, her yellow sleeve from the other, the two hands clasped between */ RIMH.position.copy(palm.clone().add(V3(0.2, -0.05, 0.22))); RIMH.intensity = 3.5; RIMH.visible = true; out3d(); RIMH.visible = false; RIMH.intensity = 2.5; GAR.overlay(t); GAR.grade(37); });
+  LIM.keys = [[0, P0({ LH: [0.3, 0.05, 0.92], LHc: CURL.hold, hp: -0.3, hyw: 0.2 })]]; LIM.ht = {}; LIM._c.clear(); CK.fit(LIM, 'L', t, palm.clone().add(V3(0, 0, 0.04)), CK.palmAt(LIM, 'L'), 1, 5);   /* her bare palm lying in his open palm: two hands, clearly hers on top */
+  GAR.live(t); look(palm.clone().add(V3(0.05, 0.32, 0.4)), palm.clone().add(V3(0.03, 0.0, 0.02)), 34);   /* wider: his purple sleeve from one side, her yellow sleeve from the other, the two hands clasped between */ RIMH.position.copy(palm.clone().add(V3(0.2, -0.05, 0.22))); RIMH.intensity = 3.5; RIMH.visible = true; out3d(); RIMH.visible = false; RIMH.intensity = 2.5; GAR.overlay(t); GAR.grade(37); });
 // ---- s032 (64.21-66.6) he pushes the brass handle through his hoodie sleeve: nothing happens, the door opens
 const SLEEVE = PK(AFTER, { LH: [0.44, 0.28, 1.78], cL: 0.9, aL: 1, lean: 0.18, hz: 0.86, poleL: [-0.3, 0.9, -0.5] });
 const KSLV = [[0, AFTER], [kT(64.6), PK(SLEEVE, { aL: 0.6 }), 'io'], [kT(65.1), SLEEVE, 'out'], [kT(65.5), PK(SLEEVE, { LH: [0.46, 0.3, 1.66] }), 'io'], [kT(66.6), PK(SLEEVE, { LH: [0.48, 0.3, 1.64] })]];
@@ -470,7 +470,20 @@ function ch_clear() { CK.hold(DAD, 'L', () => [V3(), 0]); CK.hold(DAD, 'R', () =
 // her borrowed gloves are far too big: scale her hand parts (from a stored base, never cumulative)
 function bigGloves(on) { if (!LIL.gloveH) return; for (const sd of ['L', 'R']) { const H = LIL.gloveH[sd]; if (!H) continue; const ms = new Set(); const walk = v => { if (!v || typeof v !== 'object') return; if (v.isMesh) { ms.add(v); return; } if (v.isObject3D) return; (Array.isArray(v) ? v : Object.values(v)).forEach(walk); }; walk(H);
     for (const m of ms) { if (!m.userData.s0) m.userData.s0 = m.scale.clone(); m.scale.copy(m.userData.s0).multiplyScalar(on ? (m === H.cuff ? 1.35 : 1.75) : 1); } } }
-redo('s036', (k, t) => { poseKid(t, { fit: false }); LIL.home = [V3(0.0, 2.3, 0), -Math.PI / 2 + 0.3];   /* faces down the hall so the camera can see her face */ LIL.keys = [[0, PK(LB, { LH: [0.28, 0.1, 0.8], RH: [0.28, -0.1, 0.82], LHc: CURL.fist, RHc: CURL.relax, hp: -0.2 })], [72.4, PK(LB, { LH: [0.25, 0.08, 1.05], RH: [0.25, -0.08, 1.1], hp: -0.1 }), 'io'], [72.88, PK(LB, { LH: [0.2, 0.18, 1.2], RH: [0.2, -0.18, 1.25], hp: 0.1 }), 'io']];
+const DRAWER = new THREE.Group(); scene.add(DRAWER); DRAWER.visible = false;
+{ const wd = toon('#9a6a3e', '#40220e', { rim: '#ffd8a0', rimAmt: 0.5 }), inn = toon('#6a4426', '#2a1408'); const f = box(0.022, 0.82, 0.2, wd, [0, 0, 0], 0.002); scene.remove(f); DRAWER.add(f);
+  for (const [w, h, d, x, y, z] of [[0.38, 0.02, 0.17, -0.2, -0.4, 0], [0.38, 0.02, 0.17, -0.2, 0.4, 0], [0.38, 0.8, 0.015, -0.2, 0, -0.08]]) { const b = box(w, h, d, inn, [x, y, z], 0.001); scene.remove(b); DRAWER.add(b); }
+  const kn = box(0.03, 0.05, 0.03, toon('#e0a63c', '#55320c', { rim: '#fff3c4' }), [0.025, 0, 0], 0.001); scene.remove(kn); DRAWER.add(kn);
+  for (const yy of [-0.12, 0.05]) { const gv = M(geo(...ellipGeo(0.07, 0.045, 0.025, 12, 8)), toon('#f6f2ea', '#a8a094', { rim: '#ffffff' }), 0.002); gv.position.set(-0.12, yy, -0.04); DRAWER.add(gv); } }   // the second pair of white gloves inside
+redo('s036', (k, t) => { if (k < 0.5) {   /* first: she yanks the drawer open and grabs the gloves (bare hands); the drawer follows her hand */
+    poseKid(t, { fit: false }); const pull = EASE.out(clamp((k - 0.08) / 0.15, 0, 1)), dip = clamp((k - 0.28) / 0.12, 0, 1);
+    LIL.home = [V3(0.22, 2.4, 0), Math.PI]; LIL.ht = {};
+    LIL.keys = [[0, PK(LB, { lean: 0.3 - 0.15 * pull, hp: 0.25, LH: [0.15, 0.15, 0.8], LHc: CURL.relax, RH: [0.5 - 0.28 * pull + 0.02 * dip, -0.06, 0.78 - 0.06 * dip], RHc: dip > 0.5 ? CURL.pinch : CURL.grip })]]; LIL.gl.L = { on: 0 }; LIL.gl.R = { on: 0 };
+    LIL.face = [[[0, 'normal, raised, o'], [0.3, 'happy, level, smile']], [], []]; poseLil(t);
+    homeK(t, ['lil'], () => { LIL._c.clear(); CK.pose(LIL, t); const pm = LIL.hands.R.palm.position; DRAWER.visible = true; DRAWER.position.set(Math.min(-0.3 + 0.3, Math.max(-0.3, pm.x - 0.05 - 0.12 * dip)), 2.4, pm.z - 0.02 * (1 - dip));
+      look(V3(0.75, 3.1, 1.05), V3(-0.05, 2.42, 0.68), 24); });   /* from beyond the dresser: her face, her hand on the drawer */
+    DRAWER.visible = false; HOMES.grade(42); return; }
+  poseKid(t, { fit: false }); LIL.home = [V3(0.0, 2.3, 0), -Math.PI / 2 + 0.3];   /* faces down the hall so the camera can see her face */ LIL.keys = [[0, PK(LB, { LH: [0.28, 0.1, 0.8], RH: [0.28, -0.1, 0.82], LHc: CURL.fist, RHc: CURL.relax, hp: -0.2 })], [72.4, PK(LB, { LH: [0.25, 0.08, 1.05], RH: [0.25, -0.08, 1.1], hp: -0.1 }), 'io'], [72.88, PK(LB, { LH: [0.2, 0.18, 1.2], RH: [0.2, -0.18, 1.25], hp: 0.1 }), 'io']];
   LIL.gl.L = { on: 1 }; LIL.gl.R = { on: 1 };   /* gloves already on: a half-pulled empty glove tip read as a raised finger */
   LIL.face = [[[0, 'happy, level, smile']], [72.3], [[71.5, -0.2, -0.6]]]; CK.hold(LIL, 'L', () => [V3(), 0]); poseLil(t); bigGloves(true);
   const J = CK.rigC(LIL, t), f = ap(J.Y, 1, 0, 0), sd = ap(J.Y, 0, 1, 0); homeK(t, ['lil'], () => look(J.hc.clone().addScaledVector(f, 1.0).addScaledVector(sd, 0.25).add(V3(0, 0, -0.15)), J.hc.clone().addScaledVector(f, 0.15).add(V3(0, 0, -0.12)), 30)); HOMES.grade(42); });   /* 3/4 front, low: her face and the floppy gloves */
