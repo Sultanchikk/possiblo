@@ -269,7 +269,7 @@ shot(34.43, 36.53, 's018', (k, t) => { poseKid(t); poseLil(t); poseVisitors(t, [
   const J = CK.rigC(LIL, t); homeFrame(t, ['K', 'lil', 'doc', 'plu', 'pri'], V3(0.05 + k * 0.05, J.hip.y + 1.3, 0.28), V3(-0.1, J.hip.y - 0.6, 0.4), 22); HOMES.grade(21); });
 // ---- s019 (36.53-37.4) low close at her height: the brass brother gleams in her eyes
 shot(36.53, 37.4, 's019', (k, t) => { poseKid(t); poseLil(t); const J = CK.rigC(LIL, t), f = ap(J.Y, 1, 0, 0);
-  homeFrame(t, ['K', 'lil'], J.hc.clone().addScaledVector(f, 1.0).add(V3(-0.15, 0, -0.1)), J.hc.clone().add(V3(0, 0, 0.02)), 40, () => { const [x, y] = FX.project(J.hc.clone().addScaledVector(f, 0.15)); g.save(); g.globalCompositeOperation = 'screen'; puff(x - 30, y, 26, 0.5, '255,210,110'); puff(x + 30, y, 26, 0.5, '255,210,110'); g.restore(); }); HOMES.grade(22); });
+  homeFrame(t, ['K', 'lil'], J.hc.clone().add(V3(-0.42, -0.5, -0.04)), J.hc.clone().add(V3(0, 0, 0.0)), 28, () => { const [x, y] = FX.project(J.hc.clone().addScaledVector(f, 0.15)); g.save(); g.globalCompositeOperation = 'screen'; puff(x - 30, y, 26, 0.5, '255,210,110'); puff(x + 30, y, 26, 0.5, '255,210,110'); g.restore(); }); HOMES.grade(22); });
 // ---- s020 (37.4-38.32) insert: tiny bare fingers wrapping around the brass right hand
 shot(37.4, 38.32, 's020', (k, t) => { poseKid(t); poseLil(t); const p = kidRightPalm.clone();
   homeFrame(t, ['K', 'lil'], p.clone().add(V3(-0.22, 0.12, 0.12)), p.clone(), 55); HOMES.grade(23); });
@@ -286,7 +286,7 @@ shot(42.38, 43.28, 's022b', (k, t) => { poseKid(t); poseLil(t); const hc = KC.o.
   homeFrame(t, ['K', 'lil', 'dust'], hc.clone().add(V3(0.12, 0.62, 0.05)), hc.clone().add(V3(0, 0, -0.02)), 40); HOMES.grade(26); });
 // ---- s022c (43.28-43.88) reaction: Lilia laughs
 shot(43.28, 43.88, 's022c', (k, t) => { poseKid(t); poseLil(t); const J = CK.rigC(LIL, t), f = ap(J.Y, 1, 0, 0);
-  homeFrame(t, ['K', 'lil'], J.hc.clone().addScaledVector(f, 0.9).add(V3(-0.2, 0, 0.0)), J.hc.clone(), 40); HOMES.grade(27); });
+  homeFrame(t, ['K', 'lil'], J.hc.clone().add(V3(-0.42, -0.5, 0.0)), J.hc.clone(), 28); HOMES.grade(27); });
 // ---- s022d (43.88-44.48) his left wrist: one small freckle stays brass
 shot(43.88, 44.48, 's022d', (k, t) => { poseKid(t); poseLil(t); const fp = KC.marks.parts.freckle.position.clone();
   homeFrame(t, ['K', 'lil'], fp.clone().add(V3(0.1 - k * 0.03, 0.16, 0.1)), fp, 60, () => { const [x, y] = FX.project(fp); g.save(); g.globalCompositeOperation = 'screen'; puff(x, y, 60 + 20 * Math.sin(t * 8), 0.45, '255,210,110'); g.restore(); }); HOMES.grade(28); });
@@ -296,7 +296,7 @@ shot(44.48, 46.4, 's023', (k, t) => { poseKid(t); poseLil(t); MOM.home = [V3(0.3
   homeFrame(t, ['K', 'lil', 'mom', 'dad'], V3(0.05, 3.1, 1.05), V3(0.0, 0.6, 0.65), 26); HOMES.grade(29); });
 // ---- s024 (46.4-47.7) Lilia beaming, pleased with herself
 shot(46.4, 47.7, 's024', (k, t) => { poseKid(t); poseLil(t); const J = CK.rigC(LIL, t), f = ap(J.Y, 1, 0, 0);
-  homeFrame(t, ['K', 'lil'], J.hc.clone().addScaledVector(f, 0.9).add(V3(-0.25, 0, 0.0)), J.hc.clone(), 40); HOMES.grade(30); });
+  homeFrame(t, ['K', 'lil'], J.hc.clone().add(V3(-0.42, -0.5, 0.0)), J.hc.clone(), 28); HOMES.grade(30); });
 // ---- s025 (47.7-51.25) insert: joined hands; a ghost of the ring fills again as a rule reminder; "3 s"
 const TC3 = { t0: 48.0, at: null, r: 200, color: 'yellow', pace: 'slow', ticks: [0.35, 1.15, 1.95], tint: '#fff2b8' };
 shot(47.7, 51.25, 's025', (k, t) => { poseKid(t); poseLil(t); const p = kidRightPalm.clone(); TC3.at = p;
@@ -379,7 +379,8 @@ shot(73.6, 74.38, 's038', (k, t) => { setBare(KC, 'L', false); setBare(KC, 'R', 
 const redo = (id, fn) => { const S = SHOTS.find(s => s.id === id); S.fn = fn; };
 const kidF = () => { const y = KHOME[1]; return [V3(Math.cos(y), Math.sin(y), 0), V3(-Math.sin(y), Math.cos(y), 0)]; };   // facing, his left
 function kidFace(dist, side, up, lens, tz = 0) { const hc = KC.o.head.position.clone(), [f, l] = kidF(); look(hc.clone().addScaledVector(f, dist).addScaledVector(l, side).add(V3(0, 0, up)), hc.clone().add(V3(0, 0, tz)), lens); }
-function homeK(t, names, camFn, post, hideHead = false) { home3(); show('home', ...names); if (hideHead) for (const n of ['head', 'face', 'neck', 'hood']) KC.o[n].visible = false; HOMES.live(t); camFn(); spotPose(t); out3d(); if (post) post(); HOMES.overlay(t); }
+function homeK(t, names, camFn, post, hideHead = false) { home3(); show('home', ...names); if (hideHead) for (const n of ['head', 'face', 'neck', 'hood']) KC.o[n].visible = false; HOMES.live(t); camFn(); spotPose(t); out3d(); if (post) post();
+  const kt = FX.project(window.KETTLE_TIP); if (cam.position.distanceTo(window.KETTLE_TIP) > 1.2 && names.indexOf('lil') < 0) HOMES.overlay(t); void kt; }   // kettle steam only where no close face sits in front of it
 const XCU = () => look(TOUCH.clone().add(V3(-0.2, 0.17, 0.07)), TOUCH.clone().add(V3(0.02, 0.0, -0.01)), 60, 0.03);
 redo('s003', (k, t) => { poseKid(t); const hc = KC.o.head.position.clone(); homeK(t, ['K'], () => look(hc.clone().add(V3(-0.12, 0.1, -0.08)), LEVER_TIP.clone().add(V3(-0.05, 0.0, 0.3 + k * 0.05)), 20), null, true); HOMES.grade(3); });
 redo('s002', (k, t) => { poseKid(t); homeK(t, ['K'], () => kidFace(0.55, -0.12, 0.28, 40, 0.02)); HOMES.grade(2); });
@@ -398,17 +399,17 @@ redo('s013a', (k, t) => { poseKid(t); poseVisitors(t, QUEUE2); const u = ss(k / 
 const DOC_AT2 = [V3(-0.22, 0.42, 0), 0.05];
 redo('s014', (k, t) => { poseKid(t); poseVisitors(t, [DOC_AT2, QUEUE2[1], QUEUE2[2]]); homeK(t, ['K', 'doc'], () => look(V3(0.15, 1.45, 1.05), V3(0.12, 0.4, 0.9), 30)); HOMES.grade(17); });
 redo('s015', (k, t) => { poseKid(t); poseVisitors(t, [DOC_AT2, QUEUE2[1], QUEUE2[2]]); const hc = KC.o.head.position.clone(), sh = Math.exp(-k * 3) * 0.006;
-  homeK(t, ['K', 'doc'], () => { kidFace(0.5, -0.55, 0.12, 34, 0.04); cam.position.x += Math.sin(t * 90) * sh; }, () => bellRing(t, 28.62, hc)); HOMES.grade(18); });
+  homeK(t, ['K'], () => { kidFace(0.42, -0.32, 0.08, 34, 0.02); cam.position.x += Math.sin(t * 90) * sh; }, () => bellRing(t, 28.62, hc)); HOMES.grade(18); });
 const PRI_AT2 = [V3(-0.3, 0.95, 0), -0.75], PLU_AT2 = [V3(0.35, 1.55, 0), -Math.PI / 2 - 0.3];
 redo('s016', (k, t) => { poseKid(t); poseVisitors(t, [[V3(2.0, 2.4, 0), Math.PI], PLU_AT2, PRI_AT2]);
   homeK(t, ['K', 'pri', 'plu'], () => look(V3(-0.65, 2.1, 1.35), V3(0.05, 0.6, 0.9), 26), () => { if (t > 30.75 && t < 31.9) { const [x, y] = FX.project(PRI.held.R.position); sunDrops(t, 12, x - 40, y - 40, 260, 120, 7); } }); HOMES.grade(19); });
 redo('s017', (k, t) => { poseKid(t); const u = ss(k / 2.2); homeK(t, ['K', 'spot'], () => kidFace(lerp(0.6, 0.4, u), lerp(-0.45, -0.3, u), -0.02, 45, -0.02)); HOMES.grade(20); });
 redo('s018', (k, t) => { poseKid(t); poseLil(t); poseVisitors(t, [[V3(-0.35, 1.2, 0), -0.3], [V3(0.45, 1.75, 0), -Math.PI / 2 - 0.4], [V3(-0.2, 2.3, 0), -Math.PI / 2 + 0.3]]);
   const J = CK.rigC(LIL, t); homeK(t, ['K', 'lil', 'doc', 'plu', 'pri'], () => look(V3(0.0, 0.25, 0.3), V3(0.15, J.hip.y + 0.3, 0.45), 24)); HOMES.grade(21); });
-const handCam = (p, lens = 50) => look(p.clone().add(V3(-0.3, 0.12, 0.22)), p.clone().add(V3(0, 0, 0.01)), lens);
+const handCam = (p, lens = 50) => look(p.clone().add(V3(-0.12, 0.1, 0.42)), p.clone().add(V3(0, 0, 0.01)), lens);
 redo('s020', (k, t) => { poseKid(t); poseLil(t); homeK(t, ['K', 'lil'], () => handCam(kidRightPalm.clone(), 55)); HOMES.grade(23); });
 redo('s021', (k, t) => { poseKid(t); poseLil(t); const p = kidRightPalm.clone(); TC2.at = p; homeK(t, ['K', 'lil'], () => look(p.clone().add(V3(0.45 - k * 0.05, 0.35, 0.3)), p.clone().add(V3(-0.02, 0.12, 0.12)), 36), () => FX.touchCount(t, TC2)); HOMES.grade(24); });
-redo('s022a', (k, t) => { poseKid(t); poseLil(t); const p = kidRightPalm.clone(); homeK(t, ['K', 'lil'], () => look(p.clone().add(V3(0.3, 0.05, 0.3)), p.clone().add(V3(0.04, -0.12, 0.12)), 42), () => { const [x, y] = FX.project(p); g.save(); g.globalCompositeOperation = 'screen'; puff(x, y, 160, 0.3, '255,220,140'); g.restore(); }); HOMES.grade(25); });
+redo('s022a', (k, t) => { poseKid(t); poseLil(t); const p = kidRightPalm.clone(); homeK(t, ['K', 'lil'], () => look(p.clone().add(V3(-0.15, 0.12, 0.42)), p.clone(), 42), () => { const [x, y] = FX.project(p); g.save(); g.globalCompositeOperation = 'screen'; puff(x, y, 160, 0.3, '255,220,140'); g.restore(); }); HOMES.grade(25); });
 redo('s022b', (k, t) => { poseKid(t); poseLil(t); const hc = KC.o.head.position.clone();
   DUST.forEach((s2, i) => { const r = rng(i + 3), ph = clamp((t - 42.85) / 0.7, 0, 1), [f] = kidF(); s2.visible = ph > 0 && ph < 1; s2.position.copy(hc).addScaledVector(f, 0.1 + ph * 0.4 * r()).add(V3((r() - 0.5) * 0.3 * ph, (r() - 0.5) * 0.3 * ph, (r() - 0.6) * 0.2 * ph)); s2.scale.setScalar(0.03 + ph * 0.08); s2.material.opacity = 0.8 * (1 - ph); });
   homeK(t, ['K', 'lil', 'dust'], () => kidFace(0.6, -0.15, 0.04, 38, -0.02)); HOMES.grade(26); });
@@ -425,7 +426,7 @@ redo('s029', (k, t) => { poseKid(t); poseLil(t); const p = kidRightPalm.clone();
 redo('s034', (k, t) => { const on = k > 0.8; setBare(KC, 'L', !on); setBare(KC, 'R', true);
   poseKid(t, { keys: [[0, PK(AFTER, { LH: [0.3, 0.12, 0.85], cL: 0.2, RH: [0.06, -0.22, 0.74] })]], fit: false }); SPREAD.uRadius.value = 0;
   DAD.home = [V3(-0.2, 0.5, 0), -0.25]; DAD.keys = [[0, KNEEL], [69.0, PK(KNEEL, { LH: [0.45, 0.06, 0.62], RH: [0.44, -0.04, 0.63] }), 'io'], [69.5, KNEEL, 'io'], [70, KNEEL]]; DAD._c.clear(); CK.pose(DAD, t);
-  homeK(t, ['K', 'dad'], () => look(V3(-0.6, 1.3, 1.0), V3(0.15, 0.42, 0.55), 28)); HOMES.grade(40); setBare(KC, 'L', true); });
+  homeK(t, ['K', 'dad'], () => look(V3(0.45, 1.5, 0.95), V3(0.1, 0.45, 0.55), 28)); HOMES.grade(40); setBare(KC, 'L', true); });
 redo('s036', (k, t) => { poseKid(t, { fit: false }); LIL.home = [V3(-0.05, 2.4, 0), Math.PI]; LIL.keys = [[0, PK(LB, { LH: [0.25, 0.1, 0.95], RH: [0.25, -0.1, 0.95], LHc: CURL.grip, RHc: CURL.relax, hp: -0.2 })], [72.4, PK(LB, { LH: [0.25, 0.08, 1.05], RH: [0.25, -0.08, 1.1], hp: -0.1 }), 'io'], [72.88, PK(LB, { LH: [0.2, 0.18, 1.2], RH: [0.2, -0.18, 1.25], hp: 0.1 }), 'io']];
   LIL.gl.L = { on: 1, slide: t2 => 1 - ss((t2 - 71.8) / 0.5) }; LIL.gl.R = { on: t2 => t2 > 72.1 ? 1 : 0, slide: t2 => 1 - ss((t2 - 72.2) / 0.5) };
   LIL.face = [[[0, 'happy, level, smile']], [72.3], [[71.5, -0.2, -0.6]]]; CK.hold(LIL, 'L', () => [V3(), 0]); poseLil(t);
