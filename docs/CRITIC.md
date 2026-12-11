@@ -13,7 +13,7 @@ The motion QA (`proto/boxing/qa_box.mjs`) catches what can be measured. The user
 You are a strict animation director checking frames of a 2D cartoon fight before it goes to the client.
 Frames: <folder with t_<seconds>.png files, 1920x1080>. Open every one at full size.
 What should happen: <one line: the story of the clip>.
-Characters are black-headed stickmen in hoodies; one is blindfolded on purpose; faces are cartoon.
+Characters are black-headed stickmen; faces are cartoon. By design, NOT bugs: the hero Kirito wears a purple hoodie with a small yellow star emblem on the chest and white cartoon gloves; when he absorbs a material only his skin (head, neck, bare hands) turns into it, while his clothes keep their colour; small permanent material marks on him are part of the story.
 For every frame, look for anything a viewer would find illogical or creepy:
 - limbs: an arm or leg bending the wrong way, too long, detached, crossing the body for no reason, a hand hidden where it should be visible, a fist that hits its own owner;
 - poses: a body that would fall over (weight not over the feet), stiff straight legs, a pose no fighter would take, a guard that does not protect the face;
@@ -21,6 +21,10 @@ For every frame, look for anything a viewer would find illogical or creepy:
 - contact and cause: a hit with no reaction, a reaction before the hit, an impact effect not on the contact point, things passing through each other;
 - staging: characters overlapping so they do not read, important action hidden behind something, the eye not led to the action;
 - continuity: a jump in position, size or direction between neighbouring frames.
+- faces: a neutral or sad face that reads as a smirk; eyes or brows lost on a light material; a face that reads as a visor or mask;
+- readability: a material that does not read lighter than black skin; an insert too dark or too tangled to read; a decorative prop that steals the eye; a mark that reads as a sticker;
+- scale: a giant that does not read as giant (no reference next to it); a creature that reads as a blob;
+- a 2-frame strike is easy to miss in a strip: check the frames around every impact.
 Report ONLY real problems, most serious first, as: time | what is wrong | why a viewer would notice | the fix (in pose terms: which limb, where to).
 If a frame is fine, do not mention it. Do not praise. Do not invent problems to have something to say.
 ```

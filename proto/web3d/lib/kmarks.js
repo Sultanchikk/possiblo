@@ -4,6 +4,7 @@
 //   showMarks(KC, on)              with the rest of Kirito's visibility
 //   poseMarks(KC, t)               every frame AFTER poseChar(KC, t) (reads the cached rig at story(t))
 //   kidScale(KC, home, s, headK)   every frame after poseMarks: shrinks Kirito about his home point (age 6: s 0.6, headK 1.32)
+//   KC.marks.showCovered = true   show the marks under the hoodie (patch, tungsten stripe, bark) for a shot that tears it; default hidden
 //   setSleevesUp(KC, bool)         sleeves pushed up: bare forearms (skin) with a hoodie roll at each elbow; the bark sits on skin (no rip)
 //   KC.marks.moss = 0..1           moss sprouts on the bark patch (needs { moss: true }), grows in with the value
 //   marksFlood(KC, bool)           true while a kmat flood (lib/kmat.js SPREAD) runs over him: every mark material is swapped for a kmat version,
@@ -71,6 +72,15 @@ function showMarks(ch, on) {
     if (MK.parts.freckle) MK.parts.freckle.visible = true;
   }
   if (MK.roll) { MK.roll.L.visible = on && MK.sleevesUp; MK.roll.R.visible = on && MK.sleevesUp; }
+  coverMarks(MK);
+}
+// marks under the hoodie stay hidden (user: clothes keep their colour; critics read a patch on the cloth as a sticker or a speaker).
+// The steel patch and the tungsten stripe show only with KC.marks.showCovered = true (a shot that tears the hoodie); the bark only on a bare forearm (setSleevesUp) or with showCovered.
+function coverMarks(MK) {
+  if (MK.showCovered) return; const P = MK.parts;
+  for (const k of ['patch', 'patchRip', 'tung', 'tungRip', 'tungFray']) if (P[k]) P[k].visible = false;
+  if (!MK.sleevesUp) for (const k of ['bark', 'barkRip', 'barkFray']) if (P[k]) P[k].visible = false;
+  if (MK.mossP && !MK.sleevesUp) for (const m of MK.mossP) m.visible = false;
 }
 function poseMarks(ch, t) {
   const MK = ch.marks; if (!MK) return; const P = MK.parts, o = ch.o, J = rig(ch.who, story(t)), Mc = J.Mc;
@@ -102,6 +112,7 @@ function poseMarks(ch, t) {
   if (MK.mossP && P.bark) { const b = P.bark, n = V3(0, 0, 1).applyQuaternion(b.quaternion), x = V3(1, 0, 0).applyQuaternion(b.quaternion), y = V3(0, 1, 0).applyQuaternion(b.quaternion);
     MK.mossP.forEach((m, i) => { const a = i * 2.4, r = 0.012 + 0.018 * ((i * 0.37) % 1), g = clamp(MK.moss * 1.6 - i * 0.07, 0, 1);
       m.position.copy(b.position).addScaledVector(x, Math.cos(a) * r).addScaledVector(y, Math.sin(a) * r * 0.8).addScaledVector(n, 0.01 + 0.006 * g); m.quaternion.setFromUnitVectors(ZUP, n); m.scale.setScalar(Math.max(g, 0.001)); m.visible = m.visible && g > 0.02; }); }
+  coverMarks(MK);
 }
 // age: shrink every part of Kirito about his home point; the head grows back toward a child's proportions (big head, short body)
 function kidScale(ch, home, s, headK = 1.3) {
