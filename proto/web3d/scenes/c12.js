@@ -270,7 +270,7 @@ function kMaterial(t, J) {
   setMat('skin'); SPREAD.uRadius.value = 0; SPREAD.uSeam.value = 0;
 }
 // Vey's stone face turns back to skin from Kirito's palm (s023d on), then down his neck and arm (s030: his human hand rises)
-function veyStone(t) { VS.uO.value.copy(CHEEK); VS.uR.value = t < 39.32 ? 0.0 : t < 41.42 ? lerp(0.02, 0.2, EASE.io(tr(t, 39.32, 41.0))) : t < 54.0 ? 0.2 + 0.04 * tr(t, 41.4, 54) : lerp(0.24, 1.35, EASE.io(tr(t, 54.0, 56.6)));   // cheek, jaw, lips first; the rest of him only at s030
+function veyStone(t) { VS.uO.value.copy(CHEEK); VS.uR.value = t < 39.32 ? 0.0 : t < 41.42 ? lerp(0.02, 0.27, EASE.io(tr(t, 39.32, 40.9))) : t < 54.0 ? 0.27 + 0.03 * tr(t, 41.4, 54) : lerp(0.3, 1.35, EASE.io(tr(t, 54.0, 56.6)));   // cheek, jaw, lips first; the rest of him only at s030
   VS.uEmb.value = lerp(0.14, 0.03, tr(t, 0, 14)); VS.uWet.value = 1; }
 // ================================================================ timeline: every shot of c12.yml (sub-shots split at the merged notes)
 const MIDC = () => KC_AT.clone().lerp(LC_AT, 0.3).lerp(VHC, 0.2).add(V3(0, 0, 0.9)), MID = KC_AT.clone().lerp(LC_AT, 0.35).lerp(VHC, 0.25), CAMSIDE = VF.clone();
@@ -302,7 +302,7 @@ const SHOTS = [
   { id: 's023b', a: 37.22, b: 38.12, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const p = JOIN(37.6); return [p.clone().addScaledVector(VF, 0.62).add(V3(0, 0, 0.2)), p, 40]; } },
   { id: 's023c', a: 38.12, b: 39.32, v: 'cooling', cam: u => [MIDC().addScaledVector(VF, 2.9).add(V3(0, 0, 0.3)), MIDC(), 32] },
   { id: 's023d', a: 39.32, b: 40.52, v: 'cooling', dof: 1, cam: u => [VHC.clone().addScaledVector(VF, 0.95 - 0.2 * EASE.io(u)).addScaledVector(VL, -0.28).add(V3(0, 0, -0.04)), VHC.clone().addScaledVector(VL, 0.1).add(V3(0, 0, -0.05)), 36] },
-  { id: 's023e', a: 40.52, b: 41.42, v: 'cooling', dof: 1, cam: u => { const m = mouthAt(); return [m.clone().addScaledVector(VF, 0.72).addScaledVector(VL, -0.18).add(V3(0, 0, 0.04)), m.clone().add(V3(0, 0, 0.06)), 36]; } },
+  { id: 's023e', a: 40.52, b: 41.42, v: 'cooling', dof: 1, cam: u => { const m = mouthAt(); return [m.clone().addScaledVector(VF, 0.75).addScaledVector(VL, -0.18).add(V3(0, 0, 0.02)), m.clone().add(V3(0, 0, -0.01)), 34]; } },
   { id: 's024', a: 41.42, b: 43.4, v: 'cooling', dof: 1, ring: ['P'], cam: u => [CHEEK.clone().addScaledVector(VF, 0.55).addScaledVector(VL, -0.45).add(V3(0, 0, 0.02)), CHEEK.clone().addScaledVector(VL, 0.08), 30] },
   { id: 's025', a: 43.4, b: 45.64, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const p = JOIN(44.5); return [p.clone().addScaledVector(VF, 0.45).add(V3(0, 0, -0.2)), p, 36]; } },
   { id: 's026', a: 45.64, b: 48.9, v: 'cooling', dof: 1, ring: ['Y'], cam: u => { const h = LC_AT.clone().add(V3(0, 0, 1.32)); return [h.clone().addScaledVector(VL, 0.5 - 0.12 * EASE.io(u)).addScaledVector(VF, 0.45).add(V3(0, 0, 0.2)), KC_AT.clone().addScaledVector(VL, -0.15).add(V3(0, 0, 1.25)), 30 + 4 * u]; } },
