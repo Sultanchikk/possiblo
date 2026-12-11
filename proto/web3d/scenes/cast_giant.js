@@ -72,16 +72,17 @@ const gKeys = CK.walkKeys(0.2, 0, 4, { L: 0.62, T: 1.05, sw: 0.14, base: gBase, 
 // step 3 (keys 5, 6): lift high over the roof, lean in, arms out for balance
 for (const i of [5, 6]) gKeys[i][1] = PK(gKeys[i][1], { stepH: 0.1, lean: 0.26 });
 gKeys[5][1] = PK(gKeys[5][1], { hz: 0.66, LFz: 0.44, LH: [0.05, 0.5, 0.95], RH: [0.3, -0.45, 0.9] });   // step 3 is the left foot: knee high over the roof
-const G1 = CK.lavaGiant({ home: [V3(0, GY0, 0), Math.PI / 2], keys: gKeys.concat([[6.4, PK(gBase, { hx: gKeys[gKeys.length - 1][1].hx, LF: gKeys[gKeys.length - 1][1].LF, RF: gKeys[gKeys.length - 1][1].RF })]]),
-  cool: t => clamp((t - 6.6) / 2.2, 0, 1), face: [[[0, 'normal, frown, grim'], [5.2, 'normal, sad, o', 0.3], [6.4, 'normal, sad, dash']], [5.0, 8.2], [[4.8, -0.3, 0.2]]] });
+const gEnd = gKeys[gKeys.length - 1][1], gStill = PK(gBase, { hx: gEnd.hx, LF: gEnd.LF, RF: gEnd.RF });
+const G1 = CK.lavaGiant({ home: [V3(0, GY0, 0), Math.PI / 2], keys: gKeys.concat([[6.4, gStill], [7.0, PK(gStill, { hp: -0.3, hr: 0.15, lean: 0.02, LH: [0.3, 0.4, 1.1], RH: [0.25, -0.4, 1.0] }), 'out'], [8.4, PK(gStill, { hp: -0.2, hr: 0.08, lean: 0.1 }), 'io']]),
+  cool: t => clamp((t - 6.6) / 2.2, 0, 1), face: [[[0, 'normal, frown, grim'], [5.2, 'normal, sad, o', 0.3], [6.4, 'normal, sad, dash'], [6.7, 'closed, sad, grim', 0.25], [8.3, 'normal, sad, dash', 0.4]], [5.0, 8.2], [[4.8, -0.3, 0.2]]] });
 // where is the over-step? put the house under the middle of that foot path
 const stepFrom = gKeys[4][1].RF[0] ?? gKeys[4][1].RF[0], stepFoot = gKeys[6][1].LF[0] !== gKeys[4][1].LF[0] ? 'L' : 'R';
 const p4 = gKeys[4][1][stepFoot + 'F'][0], p6 = gKeys[6][1][stepFoot + 'F'][0], hy = GY0 + (p4 + p6) / 2 * GS, hxw = (stepFoot === 'L' ? -1 : 1) * 0.14 * GS;
 house(-hxw * 0.2, hy, 5.5, 4.5, 3.6, 0, 99);
 // people with umbrellas for scale (foreground, looking up)
 const PEOPLE = [0, 1, 2, 3].map(i => CK.townsfolk(20 + i, { umbrella: true, home: [V3(1.2 + i * 1.3 + (i % 2) * 0.4, hy + 27 + (i % 2) * 1.2, 0), -Math.PI / 2 - 0.25 + (i - 1.5) * 0.2],
-  keys: (() => { const U = { RH: [0.22, -0.16, 1.12], RHc: CURL.grip, RHa: 1.35 }, a = P0(Object.assign({ hp: -0.45 }, U)), d = 0.05 * i;
-    return [[0, a], [3.33 + d, a], [3.45 + d, P0(Object.assign({ hp: -0.6, lean: -0.15, hx: -0.12, RF: [-0.3, -0.12], LH: [0.2, 0.3, 1.0], LHc: CURL.open }, U)), 'snap'], [4.1 + d, P0(Object.assign({ hp: -0.55, lean: -0.06, hx: -0.15, RF: [-0.3, -0.12], LH: [0.1, 0.24, 0.85] }, U)), 'out']]; })(),
+  keys: (() => { const U = { RH: [0.12, -0.3, 1.04], RHc: CURL.grip, RHa: 1.4 }, a = P0(Object.assign({ hp: -0.45 }, U)), d = 0.05 * i;
+    return [[0, a], [3.33 + d, a], [3.45 + d, P0(Object.assign({ hp: -0.75, lean: -0.3, hx: -0.25, RF: [-0.42, -0.12], LF: [-0.1, 0.12], LH: [0.25, 0.3, 1.15], LHc: CURL.open, RHa: 1.0 }, U)), 'snap'], [4.1 + d, P0(Object.assign({ hp: -0.65, lean: -0.12, hx: -0.28, RF: [-0.42, -0.12], LF: [-0.1, 0.12], LH: [0.12, 0.24, 0.9] }, U)), 'out']]; })(),
   face: [[[0, 'normal, raised, o'], [3.22 + 0.05 * i, 'wide, raised, shout', 0.06], [4.0 + 0.05 * i, 'wide, sad, o', 0.3]], [1.6 + i * 0.3], [[0, 0, 0.8], [3.2 + 0.05 * i, 0.3, 0.9]]] }));
 for (const p of PEOPLE) { p.held.R.userData.gz = 0.035; p.grip = { R: true }; }
 // Vey (3 m) by the lamppost, Kirito near; at 10.2 Vey grips the post and holds; by 12.2 the post is gone into him and he stands 4 m
@@ -90,12 +91,13 @@ const VEY = CK.person('vey', { home: [V3(VX + 0.72, VYp - 0.1, 0), -Math.PI / 2 
   keys: [[0, P0({ hp: -0.05 })], [9.8, P0({ hp: -0.05 })], [10.2, P0({ lean: 0.1, RH: [0.3, -0.3, 1.0], RHc: CURL.grip, RHr: 1.0, hp: 0.05, hyw: -0.35 }), 'io'], [12.4, P0({ lean: 0.04, RH: [0.25, -0.3, 0.95], RHc: CURL.grip, RHr: 1.0, hp: -0.1 })]],
   face: [[[0, 'normal, sad, dash'], [10.2, 'rage, frown, zigzag', 0.15], [12.3, 'normal, level, dash', 0.4]], [9.4], [[9.6, 0.4, 0]]] });
 const POST_AT = t => V3(VX, VYp, 1.55 + (VEY.s(t) - 1.62) * 0.5);
-CK.hold(VEY, 'R', t => { const w = ss((t - 9.9) / 0.3); return [POST_AT(t).add(V3(0.2, -0.05, -0.05)), w]; }); VEY.gripDir = { R: t => t > 9.9 ? V3(0, 0, 1) : null };
-HOME.K = [V3(VX + 2.5, VYp - 1.5, 0), 2.55];
+const TAKE_K = t => ss((t - 10.9) / 1.3);
+CK.hold(VEY, 'R', t => { const w = ss((t - 9.9) / 0.3); return [POST_AT(t).add(V3(0.2, -0.05, -0.05)).lerp(V3(VX + 0.6, VYp - 0.35, 1.9 + (VEY.s(t) - 1.62) * 0.9), TAKE_K(t) * 0.6), w]; }); VEY.gripDir = { R: t => t > 9.9 ? V3(0, 0, 1) : null };
+HOME.K = [V3(VX + 2.1, VYp + 1.3, 0), -2.4];   // behind Vey, facing him and three-quarter to the camera
 KEYS = { K: [[0, P({ twist: 0, lean: 0.02, hz: 0.8, hp: -0.2, LF: [0.02, 0.12], RF: [-0.04, -0.12], LH: [0.04, 0.21, 0.72], RH: [0.04, -0.21, 0.72], idle: 1, poleL: [-0.3, 0.3, -1], poleR: [-0.3, -0.3, -1] })],
   [10.95, P({ twist: 0, lean: 0.02, hz: 0.8, hp: -0.2, LF: [0.02, 0.12], RF: [-0.04, -0.12], LH: [0.04, 0.21, 0.72], RH: [0.04, -0.21, 0.72], idle: 1, poleL: [-0.3, 0.3, -1], poleR: [-0.3, -0.3, -1] })],
-  [11.08, P({ twist: 0.15, lean: -0.22, hz: 0.76, hp: -0.4, hx: -0.12, LF: [-0.2, 0.13], RF: [-0.04, -0.12], LH: [0.3, 0.2, 1.4], RH: [0.32, -0.16, 1.32], idle: 1, poleL: [-0.3, 0.6, -0.5], poleR: [-0.3, -0.6, -0.5] }), 'snap'],
-  [12.4, P({ twist: 0.1, lean: -0.1, hz: 0.78, hp: -0.35, hx: -0.12, LF: [-0.2, 0.13], RF: [-0.04, -0.12], LH: [0.25, 0.22, 1.25], RH: [0.26, -0.18, 1.2], idle: 1, poleL: [-0.3, 0.6, -0.5], poleR: [-0.3, -0.6, -0.5] }), 'out']] };
+  [11.1, P({ twist: 0.1, lean: -0.2, hz: 0.76, hp: -0.35, hx: -0.3, LF: [-0.22, 0.12], RF: [-0.48, -0.13], LH: [0.16, 0.2, 1.08], RH: [0.18, -0.18, 1.05], idle: 1, poleL: [-0.3, 0.6, -0.8], poleR: [-0.3, -0.6, -0.8] }), 'out'],
+  [12.4, P({ twist: 0.05, lean: -0.1, hz: 0.78, hp: -0.4, hx: -0.35, LF: [-0.22, 0.12], RF: [-0.48, -0.13], LH: [0.1, 0.22, 0.95], RH: [0.12, -0.2, 0.92], idle: 1, poleL: [-0.3, 0.6, -0.8], poleR: [-0.3, -0.6, -0.8] }), 'out']] };
 
 // ---------------------------------------------------------------- fx: steam from hot rock in the rain, lava drips
 const PUFF = texCanvas(128, 128, (c, w, h) => { const gg = c.createRadialGradient(64, 64, 0, 64, 64, 64); gg.addColorStop(0, 'rgba(255,255,255,.85)'); gg.addColorStop(0.5, 'rgba(255,255,255,.3)'); gg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gg; c.fillRect(0, 0, w, h); });
@@ -103,7 +105,7 @@ const STEAM = Array.from({ length: 70 }, () => { const m = new THREE.Sprite(new 
 const DRIPS = Array.from({ length: 24 }, () => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 8, 6), flatM('#ffb040', 2)); m.visible = false; scene.add(m); return m; });
 function giantFx(t) {
   const c = G1.cool(t), r = rng(3), amt = c < 1 ? 0.35 + 0.65 * Math.sin(Math.PI * clamp(c, 0, 1)) : 0.1;
-  STEAM.forEach((m, i) => { const L = G1.lumps[Math.floor(r() * G1.lumps.length)], ph = (t * (0.25 + r() * 0.2) + r()) % 1; m.position.copy(L.m.position).add(V3((r() - 0.5) * 5, (r() - 0.5) * 5, 2 + ph * 20)); m.scale.setScalar(1.2 + ph * 5);
+  const UP = G1.lumps.filter(L => ['head', 'brow', 'padL', 'padR', 'chest', 'uaL', 'uaR'].includes(L.bn)); STEAM.forEach((m, i) => { const L = UP[Math.floor(r() * UP.length)], ph = (t * (0.25 + r() * 0.2) + r()) % 1; m.position.copy(L.m.position).add(V3((r() - 0.5) * 4, (r() - 0.5) * 4, 3 + ph * 16)); m.scale.setScalar(1.5 + ph * 5);
     m.material.opacity = amt * 0.17 * Math.sin(Math.PI * ph); m.visible = true; });
   DRIPS.forEach((m, i) => { const sd = i % 2 ? 'L' : 'R', J = rigC2(t), ph = (t * 0.7 + i * 0.137) % 1, base = J['wr' + sd]; m.position.copy(base).add(V3((r() - 0.5) * 1.5, (r() - 0.5) * 1.5, -ph * ph * base.z)); m.scale.setScalar(0.18 * (1 - ph * 0.5)); m.visible = c < 0.4; });
 }
@@ -112,9 +114,9 @@ const rigC2 = t => CK.rigC(G1, t);
 // ---------------------------------------------------------------- cameras, grade, render
 function camFor(t) {
   const J = CK.rigC(G1, t);
-  if (t < 4.6) return [V3(5.5, hy + 34, 1.1), V3(-1.5, hy, 9 + t * 0.4), 22];
+  if (t < 4.6) return [V3(5.5, hy + 34, 1.1), V3(-1.5, hy, 12 + t * 1.1), 18];
   if (t < 6.4) { const hc = J.hc, f = ap(J.Mh, 1, 0, 0); return [hc.clone().addScaledVector(f, 13).add(V3(1.5, 0, -2.5 - (t - 4.6) * 0.4)), hc.clone().add(V3(0, 0, 0.6)), 40]; }
-  if (t < 9) { const hc = J.hc; return [hc.clone().add(V3(9, 27, -12)), hc.clone().add(V3(0, 0, -4.5)), 30]; }
+  if (t < 9) { const hc = J.hc; return [hc.clone().add(V3(9, 31, -11)), hc.clone().add(V3(0, 0, -3.6)), 30]; }
   return [V3(VX + 1.5, VYp - 8.4, 1.3), V3(VX + 1.2, VYp - 0.6, 2.2), 25];
 }
 function grade(seed) {
@@ -130,11 +132,11 @@ function renderFrame(t) {
   const sh = shotOf(t);
   setVis(G1, sh !== 'vey'); G1.light.visible = G1.light2.visible = sh !== 'vey'; if (sh !== 'vey') { CK.poseGiant(G1, t); giantFx(t); } else { for (const m of STEAM) m.visible = false; for (const m of DRIPS) m.visible = false; }
   for (const p of PEOPLE) { setVis(p, sh === 'walk'); if (sh === 'walk') CK.pose(p, t); }
-  setVis(VEY, sh === 'vey'); if (sh === 'vey') { CK.pose(VEY, t); if (t > 10.1) CK.fit(VEY, 'R', t, POST_AT(t), CK.fistAt(VEY, 'R'), ss((t - 10.1) / 0.15)); }
-  const kv = sh === 'vey'; for (const k in KC.o) KC.o[k].visible = kv; if (kv) { poseChar(KC, t); for (const n of ['band', 'tail1', 'tail2']) if (KC.o[n]) KC.o[n].visible = false; }
+  setVis(VEY, sh === 'vey'); if (sh === 'vey') { CK.pose(VEY, t); if (t > 10.1 && t < 10.9) CK.fit(VEY, 'R', t, POST_AT(t), CK.fistAt(VEY, 'R'), ss((t - 10.1) / 0.15)); VEY.fistNow = CK.fistAt(VEY, 'R')(); }
+  const kv = sh === 'vey'; for (const k in KC.o) if (KC.o[k] && KC.o[k].isObject3D) KC.o[k].visible = kv; if (kv) { poseChar(KC, t); for (const n of ['band', 'tail1', 'tail2']) if (KC.o[n]) KC.o[n].visible = false; }
   // the lamppost Vey takes: it greys out and sinks into his hand from 10.9 to 12.2
   // the post flows into his fist: it shrinks toward the grip point
-  const L0 = LAMPS[0], k = ss((t - 10.9) / 1.3), gp = POST_AT(t), sc = 1 - k; L0.G.position.set(gp.x + (L0.x - gp.x) * sc, gp.y + (L0.y - gp.y) * sc, gp.z * (1 - sc)); L0.G.scale.setScalar(Math.max(sc, 0.001)); L0.G.visible = k < 0.99;
+  const L0 = LAMPS[0], k = TAKE_K(t), gp = (k > 0 && VEY.fistNow) ? VEY.fistNow : POST_AT(t), sc = 1 - k; L0.G.position.set(gp.x + (L0.x - gp.x) * sc, gp.y + (L0.y - gp.y) * sc, gp.z * (1 - sc)); L0.G.scale.setScalar(Math.max(sc, 0.001)); L0.G.visible = k < 0.99;
   RAIN.position.set(sh === 'vey' ? VX : 0, sh === 'vey' ? VYp - 30 : 0, -((t * 14) % 14));
   look(...camFor(t));
   gl.render(scene, cam);

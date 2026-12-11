@@ -23,6 +23,7 @@ Never change Kirito's look. Match sizes and scale to `film/<slug>/shots/BIBLE.md
 - "Done" means **at the reference level** (`CLAUDE.md` quality bar: `proto/boxing/`, `look_test/59`; sets: `docs/MOTION_RULES.md` §7; motion: §2c), not "a first pass".
 - After every build, run your own critic (`docs/CRITIC.md`) on full-size stills, list the weak spots, **fix them yourself**, and repeat until the critic finds nothing you could still fix. Do not ask the user for permission to polish and do not wait for a reminder; report only what truly needs the user's decision.
 - Each weak spot you leave must be named in your report with the reason it is left (e.g. needs a core change: then file it in `docs/requests/<branch>.md`).
+- **Never stop after a report** (user, 2026-12-11: «отчёт дали, дальше пошли»). A report is not the end of a turn's work: after reporting, go straight to the next item on your list (next weak spot, next chunk, next request). Stop only when the list is empty and the critic finds nothing fixable, and then ask the lead for the next task.
 - The lead checks every delivery against the reference before merging and sends it back with the weak spots if it falls short.
 
 ## Getting better every chunk
