@@ -418,7 +418,8 @@ function planksAt(t, st) {
       if (Math.abs(pa.getZ(k) - (b[3 * k + 2] + dz)) > 1e-5) any = true; pa.setZ(k, b[3 * k + 2] + dz); }
     if (any) { pa.needsUpdate = true; pl.m.geometry.computeVertexNormals(); }
   }
-  for (const m of PARTS.trap) m.visible = !crash && !(st >= 9.4 && st < 19.3);   // the rigid trapdoor boards give way to the bending planks while the steel feet dent them
+  for (const m of PARTS.trap) m.visible = !crash && !(st >= 9.4 && st < 19.3);
+  PARTS.floorWhole.visible = !crash; PARTS.floorHoled.visible = crash;   // the rigid trapdoor boards give way to the bending planks while the steel feet dent them
   // falling chunks
   for (const d of PARTS.debris) { const k = st - TCUT; d.m.visible = crash && k < 2.5;
     if (d.m.visible) { const p = d.p0.clone().addScaledVector(d.v, k); p.z -= 4.9 * k * k; if (p.z < CEL_Z + 0.03) p.z = CEL_Z + 0.03; d.m.position.copy(p); d.m.rotation.set(d.w.x * k, d.w.y * k, d.w.z * k); } }
@@ -475,8 +476,8 @@ function puffsAt(st) {   // dust: the two steel drops (small rings at the feet),
   const ring = (t0, n, R, col, rise, size, life) => { const k = st - t0; if (k < 0 || k > life) return; for (let i = 0; i < n; i++) { const p = PARTS.puffs[i]; p.sp.visible = true; const e = 1 - Math.exp(-k * 4);
     p.sp.position.set(KX + Math.cos(p.a) * (0.2 + R * e * p.d), KY + Math.sin(p.a) * (0.25 + R * e * p.d), 0.03 + rise * k * p.h); p.sp.scale.setScalar(size * (0.5 + e) * p.s); p.sp.material.opacity = 0.55 * (1 - k / life); p.sp.material.color = hex(col); } };
   ring(9.62, 12, 0.4, '#b89878', 0.15, 0.16, 0.8); ring(9.98, 14, 0.5, '#b89878', 0.2, 0.18, 0.9); ring(13.5, 10, 0.3, '#b89878', 0.1, 0.12, 1.5);
-  { const k = st - TCUT; if (k >= 0 && k < 5) for (let i = 0; i < 40; i++) { const p = PARTS.puffs[i], e = 1 - Math.exp(-k * 2.2); p.sp.visible = true; p.sp.material.color = hex('#c8a88a');
-      p.sp.position.set(KX + Math.cos(p.a) * (0.1 + 0.6 * e * p.d), KY + Math.sin(p.a) * (0.15 + 0.7 * e * p.d), -0.1 + (0.3 + 1.0 * p.h) * e - (i % 3 === 0 ? 1.6 * e : 0)); p.sp.scale.setScalar((0.25 + 0.6 * e) * p.s); p.sp.material.opacity = 0.5 * Math.min(1, k * 6) * (1 - k / 5); } }
+  { const k = st - TCUT; if (k >= 0 && k < 3.2) for (let i = 0; i < 40; i++) { const p = PARTS.puffs[i], e = 1 - Math.exp(-k * 2.2); p.sp.visible = true; p.sp.material.color = hex('#c8a88a');
+      p.sp.position.set(KX + Math.cos(p.a) * (0.1 + 0.6 * e * p.d), KY + Math.sin(p.a) * (0.15 + 0.7 * e * p.d), -0.1 + (0.3 + 1.0 * p.h) * e - (i % 3 === 0 ? 1.6 * e : 0)); p.sp.scale.setScalar((0.25 + 0.6 * e) * p.s); p.sp.material.opacity = 0.5 * Math.min(1, k * 6) * Math.max(0, 1 - k / 3.2); } }
 }
 
 // ================================================================ the shots (t0 / t1 in chunk time; merged shot-table rows split at the narration)
@@ -537,7 +538,7 @@ S(30.55, 31.96, 'c05_s018b', { cam: (t, u) => look(V3(0.55, 0.42, 1.55), V3(2.6,
 S(31.96, 33.9, 'c05_s020', { cam: (t, u) => look(V3(0.55, 0.42, 1.55), V3(2.6, 1.7, 0.72), 19), dof: 0,
   ov: (t, st) => { freezeTint(t); const s = FX.sticker(t, { t0: 32.1, t1: 33.7, big: '19.3 g/cm³', cap: 'as dense as gold', src: 'Los Alamos National Laboratory', at: [W * 0.17, H * 0.24], ang: -0.1 }); goldBars(t, 32.1, 33.7, [W * 0.17, H * 0.24], -0.1); } });
 // s021 top-down from the rafters: the hole, Bram and Lilia over its rim, dust; one last plank drops; odometer 1,300 kg
-S(33.9, 35.98, 'c05_s021', { cel: true, cam: (t, u) => look(V3(2.26, 1.62, 3.32), V3(2.2, 1.86, 0), 21 + 3 * u), dof: 0,
+S(33.9, 35.98, 'c05_s021', { cel: true, cam: (t, u) => look(V3(KX + 0.03, KY - 0.03, 1.2 + 0.2 * u), V3(KX + 0.02, KY, -2.6), 15), dof: 0,
   ov: (t, st) => FX.odometer(t, { t0: 34.15, value: 1300, suffix: ' kg', at: [W * 0.58, H * 0.2], anchor: V3(KX, KY, -1.3), size: 100, dur: 1.15, hold: 0.6 }) });
 // s022 cellar, wide and low from the barrels' corner: he lies in the shaft of light, sits up and looks up; the camera tilts with him to the hole (Bram peering down)
 S(35.98, 38.0, 'c05_s022', { v: 'cellar', cel: true, cam: (t, u) => { const k = EASE.io(clamp((t - 36.75) / 0.8, 0, 1)); look(V3(3.0, 2.65, CEL_Z + 0.35), V3(2.1, 1.8, CEL_Z + 0.8 + 0.55 * k), 17); }, dof: 0 });
@@ -595,6 +596,14 @@ S(66.6, 67.72, 'c05_s036b', { v: 'c05night', cam: (t, u) => look(V3(2.9, 1.85, 1
   const spl = forgeDark('#6a4a30', '#1a0e06');
   PARTS.holePoly.forEach(([a, b], i) => { if (i % 2) return; const L = 0.12 + r() * 0.28, m = box(0.05 + r() * 0.06, 0.02, L, spl, [a + (a - KX) * 0.1, b + (b - KY) * 0.06, -0.05 - L / 2], 0.003); m.rotation.set((r() - 0.5) * 0.7, (r() - 0.5) * 0.7, Math.atan2(b - KY, a - KX)); FORGE_LIVE.cellar.push(m); });
   for (const m of FORGE_LIVE.cellar) m.visible = false; }
+// the forge's stone floor is one plane under the planks (one-sided, so the cellar shots never saw it): after the crash swap in a copy with Kirito's hole cut out, or the top shots look down onto stone
+{ let fl = null; scene.traverse(m => { if (m.isMesh && m.geometry.type === 'PlaneGeometry' && m.position.z === 0 && Math.abs(m.geometry.parameters.width - (FORGE_X1 - FORGE_X0)) < 1e-6 && Math.abs(m.geometry.parameters.height - (FORGE_Y1 - FORGE_Y0)) < 1e-6) fl = m; });
+  const w = FORGE_X1 - FORGE_X0, h = FORGE_Y1 - FORGE_Y0, cx = fl.position.x, cy = fl.position.y, s3 = new THREE.Shape();
+  s3.moveTo(-w / 2, -h / 2); s3.lineTo(w / 2, -h / 2); s3.lineTo(w / 2, h / 2); s3.lineTo(-w / 2, h / 2); s3.closePath();
+  const hp3 = new THREE.Path(); PARTS.holePoly.forEach(([a, b], i) => i ? hp3.lineTo(a - cx, b - cy) : hp3.moveTo(a - cx, b - cy)); hp3.closePath(); s3.holes.push(hp3);
+  const g3 = new THREE.ShapeGeometry(s3), uv3 = g3.attributes.uv, pp3 = g3.attributes.position; for (let i = 0; i < uv3.count; i++) uv3.setXY(i, pp3.getX(i) / w + 0.5, pp3.getY(i) / h + 0.5);
+  scene.traverse(m => { if (m.isMesh && m.geometry.type === 'PlaneGeometry' && m.geometry.parameters.width > 40 && m.position.z < 0 && m.position.z > -0.05) PARTS.ground = m; });   /* the lane's ground plane runs under the forge too: it caps the hole from above */
+  const fh = new THREE.Mesh(g3, fl.material); fh.position.copy(fl.position); fh.position.z -= 0.006; fh.receiveShadow = true; fh.visible = false; scene.add(fh); PARTS.floorWhole = fl; PARTS.floorHoled = fh; }
 const TORSO = M(geo(...ellipGeo(0.112, 0.16, 0.245, 24, 14)), kmatMaterial(toon('#1d1628', '#0b0810', { rim: '#c9b8ff', rimAmt: 0.9 }).userData.U, false), 0.008);
 const STRIPE = M(geo(...ellipGeo(0.034, 0.008, 0.11, 14, 8)), toon('#7c7e86', '#26272d', { rim: '#d8dbe4', rimAmt: 0.6, mid: '#55575f' }), 0.002);
 TORSO.visible = STRIPE.visible = false;
@@ -686,7 +695,7 @@ function frameC05(tIn) {
   const t = clamp(tIn, 0, DUR - 1e-4), si = shotAt(t), Sh = SH[si], u = (t - Sh.a) / (Sh.b - Sh.a);
   let st = storyT(t); if (Sh.id === 'c05_s017') st = replayT(t);
   if (curV !== Sh.v) { forgeSetVariant(Sh.v); curV = Sh.v; }
-  cellarVis(!!Sh.cel || Sh.v === 'cellar'); PARTS.bramKey.intensity = ['c05_s010', 'c05_s015'].includes(Sh.id) ? 14 : 0; for (const l of PARTS.nightL) l.intensity = Sh.v === 'c05night' ? l.userData.i : 0;
+  cellarVis(!!Sh.cel || Sh.v === 'cellar'); if (PARTS.ground) PARTS.ground.visible = Sh.id !== 'c05_s021'; if (Sh.id === 'c05_s021') { FORGE_LIVE.shafts.cellar.visible = false; PARTS.celFill.intensity = 20; }   /* looking down the shaft cone from above reads as grey blobs over him */ PARTS.bramKey.intensity = ['c05_s010', 'c05_s015'].includes(Sh.id) ? 14 : 0; for (const l of PARTS.nightL) l.intensity = Sh.v === 'c05night' ? l.userData.i : 0;
   FORGE_LIVE.lantern.position.set(...(Sh.v === 'c05night' && st < 62.45 ? [1.25, 4.95, FORGE_H - 0.42] : [2.62, 1.75, FORGE_H - 0.42]));
   // props
   clothAt(st); planksAt(t, st); mouseAt(st); puffsAt(st);
