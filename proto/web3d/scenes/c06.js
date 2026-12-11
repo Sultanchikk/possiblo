@@ -15,6 +15,7 @@ const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene,
 //#include sets/river.js
 K_BLIND = false; K_BAND = false; CALM = 1;
 //#include lib/kmat.js
+//#include lib/kmarks.js
 const { P0, PK, CURL } = CK;
 
 // ================================================================ the sets: one page, shown one at a time
@@ -83,14 +84,11 @@ const FOLK = [];
   } }
 // Kirito's marks at 17 (BIBLE): brass freckle L wrist (in the gap between glove cuff and sleeve), glass nail L index (through the worn glove tip), steel patch L shoulder,
 // diamond chip L eyebrow; gloves on both hands
-const MARK = {};
-MARK.brass = new THREE.Mesh(new THREE.CircleGeometry(0.009, 14), toon('#e0a63c', '#6a4410', { rim: '#fff3c4', rimAmt: 1 })); scene.add(MARK.brass);
-MARK.nail = new THREE.Mesh(geo(...ellipGeo(0.012, 0.01, 0.004, 12, 6)), toon('#bfeaf4', '#3c7890', { rim: '#ffffff', rimAmt: 1 })); scene.add(MARK.nail);
-MARK.chip = new THREE.Mesh(new THREE.OctahedronGeometry(0.012, 0), toon('#f0fbff', '#6a8cb8', { rim: '#ffffff', rimAmt: 1 })); scene.add(MARK.chip);
-const K_ALL = () => Object.values(KC.o).filter(m => m && m.isObject3D).concat(Object.values(MARK));
+kmarks(KC, CK, { freckle: 1, glassNail: 1, rubber: 1, bark: 1, steelPatch: 1, diamond: 1, tungsten: 1, wornGlove: 1 });   // shared marks (lib/kmarks.js): age 17 after c05
+const K_ALL = () => Object.values(KC.o).filter(m => m && m.isObject3D).concat(KC.marks.all);
 const C_ALL = ch => ch.all.concat(ch.o.face ? [ch.o.face] : [], ch.skirts.map(s => s.mesh), Object.values(ch.held).filter(Boolean));
 function showC(ch, on) { for (const m of C_ALL(ch)) m.visible = on; }
-function showK(on) { for (const m of K_ALL()) m.visible = on; }
+function showK(on) { for (const m of Object.values(KC.o)) if (m && m.isObject3D) m.visible = on; showMarks(KC, on); }
 
 // ================================================================ Vey: walk in, stand, speak, take the fountain, face Kirito
 const VB = P0({ lean: 0.06, hp: 0.0 });
@@ -330,10 +328,7 @@ function frameC06(tIn) {
   // Kirito (square only): gloves on; he walks in late
   const kOn = here.includes('K'); HOME.K = kHome(t); cache.clear();
   if (kOn) { for (const m of K_ALL()) m.visible = true; setBare(KC, 'L', false); setBare(KC, 'R', false); setMat('skin', null); SPREAD.uRadius.value = 0; poseChar(KC, t);
-    const J = rig('K', t), q = KC.o.glL.quaternion, X = V3(1, 0, 0).applyQuaternion(q), Z = V3(0, 0, 1).applyQuaternion(q);
-    MARK.brass.position.copy(J.wrL).addScaledVector(X, -0.012).addScaledVector(Z, 0.05); MARK.brass.lookAt(MARK.brass.position.clone().add(Z));
-    const tip = KC.o.f0bL; MARK.nail.position.copy(tip.position).add(V3(0, 0, 1).applyQuaternion(tip.quaternion).multiplyScalar(0.042)).addScaledVector(Z, 0.012); MARK.nail.quaternion.copy(q);
-    const p = proj(0.078, 0.122, 0.006); MARK.chip.position.copy(J.hc).add(ap(J.Mh, p.x, p.y, p.z)); MARK.chip.quaternion.setFromRotationMatrix(J.Mh); }
+    showMarks(KC, true); poseMarks(KC, t); }
   else showK(false);
   // flashback: Vey at 13, half concrete; the stone creeps over the places she used to hold
   if (here.includes('vey13')) { if (!vey13._km) { vey13._km = kmatMaterial(vey13.o.head.material.userData.U, false); vey13.o.head.material = vey13._km; }
