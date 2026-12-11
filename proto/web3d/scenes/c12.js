@@ -336,7 +336,7 @@ function setPhase(t) {
     KX.ht.L = (tt) => [MEET_A.clone().add(V3(0.06, 0.08, -0.02)), env(tt, 16.0, 17.45, 0.16)]; }
   else if (ph === 'C') { HOME.K = [KC_AT, YAW_C]; KEYS.K = KEYS_C; LIL.home = [LC_AT, LYAW_C]; LIL.keys = LKEYS_C;
     KX.ht.L = (tt, J) => [J.hip.clone().lerp(lHipAt(tt), 0.5).addScaledVector(CAMSIDE, 0.22).add(V3(0, 0, 0.1)), 1];   /* joined hands in front of his hip, toward camera (critic: hidden behind the hip) */
-    KX.ht.R = (tt, J) => { const pt = PALM_AT(tt); return [pt.clone().addScaledVector(pt.clone().sub(J.shR).normalize(), -0.06), tr(tt, 25.88, 26.35)]; }; }
+    KX.ht.R = (tt, J) => { const pt = PALM_AT(tt); return [pt.clone().add(V3(0, 0, -0.065)), tr(tt, 25.88, 26.35)]; }; }   /* wall-push wrist: the wrist sits just under the palm centre, so the palm lies on the cheek (no gap) */
   else { HOME.K = [DK, YAW_D]; KEYS.K = KEYS_D; LIL.home = [DL, YAW_D]; LIL.keys = [[0, LD0]];
     KX.ht.L = (tt, J) => [J.hip.clone().lerp(lHipAt(tt), 0.5).add(V3(0, 0, 0.12)).addScaledVector(DFWD, 0.2), 1]; }
 }
