@@ -42,6 +42,8 @@
 //   React 0.1-0.2 s BEFORE the body moves (a key + an eye dart); listeners react too.
 // LIP-SYNC: python3 tools/lips.py film/absorb_touch/lines/<clip>.mp3 <out.json>, then ch.lips = [{ t0: <scene time the clip starts>, fps: 30, mouth: json.mouth }, ...];
 //   the mouth follows the clip only while it plays (mm eh ah o oo), the face words drive it otherwise. Mouths move only on the speaker's own lines.
+// STAND-ALONE HANDS (inserts): CK.makeHand(list, mat, glove, ol) + CK.poseHand(H, wrist, dir, inward, sd, pose, side, k): poseHand places the parts for scale k but does not
+//   scale the meshes; set m.scale.setScalar(k) on [H.palm, ...H.f.flat(), ...H.th] yourself. Giant contact: CK.fit(G, 'R', t, target, CK.giantFistAt(G, 'R')).
 // QA: CK.qa([[ch, t0, t1], ...], 0, 0, t => setupShot(t)) prints OVERREACH / LEG_STRETCH / HAND_IN_HEAD / FOOT_SLIDE to the render log; fix all before a video.
 // ============================================================================================================================
 export function castKit(E) {
@@ -291,7 +293,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
       if (ch.hoff && ch.hoff[sn]) hand.add(ch.hoff[sn](t));
       if (ch.hoffV && ch.hoffV[sn]) hand.add(ch.hoffV[sn]);
       // soft reach: a target out of reach is pulled in to 97 % of the arm, so the elbow keeps a bend instead of locking (QA still reports the raw target)
-      const raw = hand.clone(), arm = (D.ua + D.fa) * s, vv = hand.clone().sub(sh); if (vv.length() > arm * 0.97) hand = sh.clone().addScaledVector(vv.normalize(), arm * 0.97);
+      const raw = hand.clone(), arm = (D.ua + D.fa) * s, vv = hand.clone().sub(sh), held = ch.ht && ch.ht[sn] && ch.ht[sn](t, J)[1] > 0.5, lim = held ? 0.999 : 0.97; if (vv.length() > arm * lim) hand = sh.clone().addScaledVector(vv.normalize(), arm * lim);
       const [el, wr] = ik(sh, hand, D.ua * s, D.fa * s, ap(Mc, ...p['pole' + sn]));
       J['sh' + sn] = sh; J['el' + sn] = el; J['wr' + sn] = wr; J['tg' + sn] = raw;
       const hj = hip.clone().add(ap(Mp, 0, sd * D.hipW * s, -0.05 * s));
@@ -349,7 +351,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
   function pose(ch, t) {
     const J = rigC(ch, t), o = ch.o, D = ch.D, s = J.s, wk = D.wk;
     for (const m of ch.all) m.scale.setScalar(s);
-    const hk = s * (ch.spec.handK || 1); for (const sn of ['L', 'R']) for (const H of [ch.hands[sn], ch.gloveH && ch.gloveH[sn]]) if (H) for (const m of [H.palm, ...H.f.flat(), ...H.th, H.cuff, H.snap, ...(H.nails || [])]) if (m) m.scale.setScalar(H === ch.hands[sn] ? hk : hk * 1.07);
+    const hk = s * (ch.spec.handK || 1); for (const sn of ['L', 'R']) for (const H of [ch.hands[sn], ch.gloveH && ch.gloveH[sn]]) if (H) for (const m of [H.palm, ...H.f.flat(), ...H.th, H.cuff, H.snap, ...(H.nails || [])]) if (m) m.scale.setScalar(H === ch.hands[sn] ? hk : hk * 1.03);
     place(o.pelvis, J.hip, J.Mp); place(o.chest, J.hip.clone().add(ap(J.Mc, 0, 0, 0.02 * s)), J.Mc);
     const hb = J.hc.clone().sub(ap(J.Mh, 0, 0, D.headR * 0.93 * s)); segPlace(o.neck, J.neck.clone().sub(ap(J.Mc, 0, 0, 0.04 * s)), hb);
     place(o.head, J.hc, J.Mh);
@@ -400,9 +402,9 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
   // cap: the back/top of the head, from the hairline at the brow to the nape; bangs over the forehead
   function hairCap(ch, mat, o = {}) {
     const R = ch.D.headR * (o.k ?? 1.06), front = o.front ?? 0.55, nape = o.nape ?? -0.35;
-    const g2 = G(ellipGeo(R, R * (o.w ?? 1.02), R * (o.h ?? 1.02), 72, 44, (x, y, z) => {
+    const g2 = G(ellipGeo(R, R * (o.w ?? 1.02), R * (o.h ?? 1.02), 96, 60, (x, y, z) => {
       const lim = lerp(front, -0.2, clamp((-x / R + 0.2), 0, 1));   // hairline: high at the face, low at the back
-      const zn = z / R, side = ss((Math.abs(y) / R - 0.78) / 0.12), w = x > 0 ? Math.max(ss((zn - lim + 0.04) / 0.08), side) : 1; if (w < 1) { const k = 0.93 + 0.07 * w; if (w < 0.5) return [x * k, y * k, z * k]; }
+      const zn = z / R, side = ss((Math.abs(y) / R - 0.78) / 0.12), w = x > 0 ? Math.max(ss((zn - lim + 0.04) / 0.08), side) : 1; if (w < 1) { const k = 0.9 + 0.1 * w; return [x * k, y * k, z * k]; }
       if (zn < nape && x <= 0) return [x * 0.95, y * 0.95, nape * R * 0.98]; return [x, y, z]; }));
     attach(ch, 'head', M(g2, mat, ch.spec.ol ?? 0.011), [o.dx ?? -0.004, 0, o.dz ?? 0.004]);
   }
@@ -429,7 +431,8 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
       // ponytail: a lagging tube from the crown, yellow scrunchie
       const tail = M(new THREE.BufferGeometry(), MATS.hairL, 0.007); ch.all.push(tail);
       const scr = attach(ch, 'head', M(G(tubeGeo(Array.from({ length: 17 }, (_, i) => V3(0.032 * Math.cos(i / 16 * 6.283), 0.032 * Math.sin(i / 16 * 6.283), 0)), 0.014, 8)), mt('scr', () => toon('#ffd23f', '#c07a10', { rim: '#ffffff' })), 0.004), [-0.212, 0, 0.1], Ry(-1.25));
-      ch.dyn.push((J, t, s) => { const pts = []; for (let i = 0; i < 9; i++) { const Jp = rigC(ch, Math.max(0, t - i * 0.035)); const base = Jp.hc.clone().add(ap(Jp.Mh, -0.225 * s, 0, 0.085 * s));
+      ch.dyn.push((J, t, s) => { const pts = []; for (let i = 0; i < 9; i++) { let Jp = rigC(ch, Math.max(0, t - i * 0.035)); if (Jp.hc.distanceTo(J.hc) > 0.12 * s * Math.max(i, 1)) Jp = J;   // a cut or a jump: no trail
+          const base = Jp.hc.clone().add(ap(Jp.Mh, -0.225 * s, 0, 0.085 * s));
           const sw = Math.sin(t * 5 - i * 0.7) * 0.012 * s * i / 8; pts.push(base.add(V3(0, 0, -0.05 * s * i)).add(ap(Jp.Mh, -0.022 * s * i * (1 - i / 14), sw, 0))); }
         tail.scale.setScalar(1); const [vs, fs] = tubeGeo(pts, 0.042 * s, 12, u => (0.62 + 0.55 * Math.sin(Math.PI * Math.min(u * 1.1, 1))) * (1 - 0.5 * u * u) + 0.05 * Math.sin(u * 40)); setGeo(tail, vs, fs); }); } };
   CAST.lilia14_rain = Object.assign({}, liliaBase, {
@@ -690,13 +693,16 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     const BONES = { chest: ['hip', 'neck', 6, 0.2, 1.0], pelvis: ['hip', 'hip', 3, 0.17, 1.0], uaL: ['shL', 'elL', 3, 0.11, 1], uaR: ['shR', 'elR', 3, 0.11, 1], faL: ['elL', 'wrL', 3, 0.1, 1], faR: ['elR', 'wrR', 3, 0.1, 1],
       tgL: ['hjL', 'knL', 3, 0.12, 1], tgR: ['hjR', 'knR', 3, 0.12, 1], shnL: ['knL', 'anL', 3, 0.1, 1], shnR: ['knR', 'anR', 3, 0.1, 1] };
     for (const [bn, [a, b, n, rad]] of Object.entries(BONES)) for (let i = 0; i < n; i++) {
-      const k = rad * (0.8 + r() * 0.45), m = M(lumpGeo(k * (0.9 + r() * 0.3), k * (0.85 + r() * 0.3), k * (0.75 + r() * 0.5), 500 + ch.lumps.length, 0.3, 16, 11), CR, 0.003);
-      ch.all.push(m); ch.lumps.push({ m, bn, a, b, u: n === 1 ? 0.5 : (i + 0.5) / n, off: [(r() - 0.5) * rad * 0.7, (r() - 0.5) * rad * 0.9, (r() - 0.5) * rad * 0.5], rot: [r() * 6, r() * 6, r() * 6] }); }
+      const limb = a !== b && bn !== 'chest', k = rad * (limb ? 0.85 + r() * 0.25 : 0.8 + r() * 0.45);
+      const m = M(lumpGeo(k * (0.9 + r() * 0.2), k * (0.85 + r() * 0.2), k * (limb ? 1.35 + r() * 0.3 : 0.75 + r() * 0.5), 500 + ch.lumps.length, limb ? 0.22 : 0.3, 16, 11), CR, 0.003);
+      ch.all.push(m); ch.lumps.push({ m, bn, a, b, limb, u: n === 1 ? 0.5 : (i + 0.5) / n, off: limb ? [(r() - 0.5) * rad * 0.3, (r() - 0.5) * rad * 0.3, 0] : [(r() - 0.5) * rad * 0.7, (r() - 0.5) * rad * 0.9, (r() - 0.5) * rad * 0.5], rot: [r() * 6, r() * 6, r() * 6], spin: r() * 6 }); }
     // shoulders, fists, feet, head, brow, crown
     const big = (bn, a, b, u, k, off, sq = [1, 1, 1]) => { const m = M(lumpGeo(k * sq[0], k * sq[1], k * sq[2], 900 + ch.lumps.length, 0.28, 18, 12), CR, 0.003); ch.all.push(m); ch.lumps.push({ m, bn, a, b, u, off, rot: [r() * 6, r() * 6, r() * 6] }); return m; };
     for (const s2 of ['L', 'R']) { big('pad' + s2, 'sh' + s2, 'el' + s2, 0.0, 0.16, [0, 0, 0.03], [1.1, 1, 0.9]); big('fist' + s2, 'wr' + s2, 'wr' + s2, 0, 0.12, [0.06, 0, 0], [1.2, 1, 1]);
       for (let f = 0; f < 3; f++) big('fing' + s2 + f, 'wr' + s2, 'wr' + s2, 0, 0.05, [0.14, (f - 1) * 0.06, -0.04], [1.3, 0.8, 0.8]);
-      big('foot' + s2, 'an' + s2, 'an' + s2, 0, 0.11, [0.08, 0, -0.04], [1.5, 1, 0.6]); }
+      { const m = M(lumpGeo(0.19, 0.11, 0.07, 950 + ch.lumps.length, 0.18, 18, 12).translate(0, 0, 0), CR, 0.003); { const pa = m.geometry.attributes.position; for (let q = 0; q < pa.count; q++) if (pa.getZ(q) < -0.02) pa.setZ(q, -0.02 - (pa.getZ(q) + 0.02) * 0.15); m.geometry.computeVertexNormals(); }
+        ch.all.push(m); ch.lumps.push({ m, bn: 'foot' + s2, a: 'an' + s2, b: 'an' + s2, u: 0, off: [0.07, 0, -0.035], sole: true });
+        for (let f = 0; f < 3; f++) big('toe' + s2 + f, 'an' + s2, 'an' + s2, 0, 0.045, [0.22, (f - 1) * 0.06, -0.06], [1.2, 0.9, 0.7]); } }
     ch.head = big('head', 'hc', 'hc', 0, D.headR * 1.05, [0, 0, 0], [1, 1.05, 1]);
     big('brow', 'hc', 'hc', 0, 0.12, [0.12, 0, 0.09], [0.55, 1.6, 0.4]); big('jaw', 'hc', 'hc', 0, 0.15, [0.03, 0, -0.12], [0.8, 1.45, 0.55]);
     // magma joints glowing between the rocks
@@ -711,10 +717,13 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     const P2 = n => n === 'hip' ? J.hip : n === 'neck' ? J.neck : n === 'hc' ? J.hc : J[n];
     for (const L of ch.lumps) { const a = P2(L.a), b = P2(L.b), M2 = L.bn === 'head' || L.bn.startsWith('brow') || L.bn.startsWith('jaw') || L.bn.startsWith('crown') ? J.Mh : L.bn === 'chest' ? J.Mc : L.bn === 'pelvis' ? J.Mp : J.Mc;
       const p = a.clone().lerp(b, L.u); let off = ap(M2, L.off[0] * s, L.off[1] * s, L.off[2] * s);
-      if (L.bn.startsWith('fist') || L.bn.startsWith('fing') || L.bn.startsWith('foot')) { const sd = L.bn.includes('L') ? 'L' : 'R'; const d = L.bn.startsWith('foot') ? J.fdir.clone() : J['wr' + sd].clone().sub(J['el' + sd]).normalize(); const side = ap(J.Mc, 0, 1, 0); const up = d.clone().cross(side).normalize().negate();
+      if (L.bn.startsWith('fist') || L.bn.startsWith('fing') || L.bn.startsWith('foot') || L.bn.startsWith('toe')) { const sd = L.bn.includes('L') ? 'L' : 'R'; const d = (L.bn.startsWith('foot') || L.bn.startsWith('toe')) ? J.fdir.clone() : J['wr' + sd].clone().sub(J['el' + sd]).normalize(); const side = ap(J.Mc, 0, 1, 0); const up = d.clone().cross(side).normalize().negate();
         off = d.clone().multiplyScalar(L.off[0] * s).addScaledVector(side, L.off[1] * s).addScaledVector(up, L.off[2] * s); }
       if (L.bn === 'chest') off.add(ap(J.Mc, 0, 0, 0)); if (L.bn === 'pelvis') off.add(ap(J.Mp, 0, 0, 0.02 * s));
-      L.m.position.copy(p).add(off); L.m.rotation.set(...L.rot); L.m.scale.setScalar(s); }
+      L.m.position.copy(p).add(off); L.m.scale.setScalar(s);
+      if (L.limb) { const bd = b.clone().sub(a).normalize(); L.m.quaternion.setFromUnitVectors(ZUP, bd); L.m.rotateZ(L.spin); }
+      else if (L.sole) { const fd = J.fdir.clone(), sdv = V3(0, 0, 1).cross(fd).normalize(); L.m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(fd, sdv, fd.clone().cross(sdv).normalize())); }
+      else L.m.rotation.set(...L.rot); }
     for (const [j, m] of ch.joints) { m.position.copy(P2(j)); m.scale.setScalar(s * 0.075 * (1 - c * 0.7) * (j === 'neck' ? 1.3 : 1)); m.visible = c < 0.97; }
     // cooling: magma fades, the crust turns to glassy black basalt with a cool rim and a glint
     const U = ch.mats.CR.userData.U; U.uEAmt.value = 1.35 * (1 - c) ** 1.4 * (0.9 + 0.1 * Math.sin(t * 7)); U.uBase.value.copy(hex('#3a2a26').lerp(hex('#16181e'), c)); U.uShade.value.copy(hex('#0c0606').lerp(hex('#040406'), c)); U.uRim.value.copy(hex('#ff9a50').lerp(hex('#7a90c8'), c)); U.uRimAmt.value = 0.85 - c * 0.25; U.uSpec.value = c * 0.1;
@@ -735,11 +744,13 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
   // contact: move a hand until pointFn() (a fist centre, a tool face, a tool tip) sits on target; w blends it in (0..1). Poses the character.
   function fit(ch, sn, t, target, pointFn, w = 1, iters = 3) {
     ch.hoffV = ch.hoffV || {}; const acc = V3();
-    for (let i = 0; i < iters; i++) { ch.hoffV[sn] = acc.clone(); ch._c.clear(); pose(ch, t); acc.add(target.clone().sub(pointFn())); }
-    ch.hoffV[sn] = acc.multiplyScalar(w); ch._c.clear(); return pose(ch, t);
+    const PO = ch.kind === 'lava_giant' ? poseGiant : pose;   // the giant too (ch-e request)
+    for (let i = 0; i < iters; i++) { ch.hoffV[sn] = acc.clone(); ch._c.clear(); PO(ch, t); acc.add(target.clone().sub(pointFn())); }
+    ch.hoffV[sn] = acc.multiplyScalar(w); ch._c.clear(); return PO(ch, t);
   }
   const fistAt = (ch, sn) => () => { const f = ch.hands[sn].frame, k = ch.hands[sn].palm.scale.x; return f.Wr.clone().addScaledVector(f.d, 0.07 * k).addScaledVector(f.n, 0.035 * k); };
   const palmAt = (ch, sn) => () => ch.hands[sn].palm.position.clone();
+  const giantFistAt = (ch, sn) => () => ch.lumps.find(L => L.bn === 'fist' + sn).m.position.clone();
   // motion QA (docs/MOTION_RULES.md §2) for cast characters: call once at load, it prints to the render log
   function qa(chars, t0, t1, pre = null, fps = 30) {   // chars: [ch, ...] or [[ch, t0, t1], ...]; pre(t) sets up the shot (e.g. Kirito's home) before each frame
     const out = [];
@@ -755,6 +766,6 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     for (let i = 0; i < uniq.length; i++) { const k = uniq[i].split(' t=')[0]; if (seen.get(k) > 1) uniq[i] += ` (+${seen.get(k) - 1} frames)`; }
     console.log(uniq.length ? 'QA:\n' + uniq.join('\n') : 'QA: NO PROBLEMS FOUND'); return uniq;
   }
-  return { lipAt, fit, fistAt, palmAt, qa, lavaGiant, poseGiant, toonT, TX, person, townsfolk, umbrella, pose, rigC, poseHand, makeHand, handVisible, CURL, faceWords, faceAt, mouthX, eyeHuman, tears, skirt, skirtVF, attach, hairCap, CAST, MATS, P0, PK, walkKeys, lumpGeo, frameQ, FM, SKIN, LEATHER, CONC,
+  return { lipAt, fit, fistAt, giantFistAt, palmAt, qa, lavaGiant, poseGiant, toonT, TX, person, townsfolk, umbrella, pose, rigC, poseHand, makeHand, handVisible, CURL, faceWords, faceAt, mouthX, eyeHuman, tears, skirt, skirtVF, attach, hairCap, CAST, MATS, P0, PK, walkKeys, lumpGeo, frameQ, FM, SKIN, LEATHER, CONC,
     hammerProp, tongsProp, notebookProp, hold, foot, env, countKeys, hammerKeys };
 }

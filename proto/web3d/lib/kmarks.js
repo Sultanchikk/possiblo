@@ -4,6 +4,10 @@
 //   showMarks(KC, on)              with the rest of Kirito's visibility
 //   poseMarks(KC, t)               every frame AFTER poseChar(KC, t) (reads the cached rig at story(t))
 //   kidScale(KC, home, s, headK)   every frame after poseMarks: shrinks Kirito about his home point (age 6: s 0.6, headK 1.32)
+//   setSleevesUp(KC, bool)         sleeves pushed up: bare forearms (skin) with a hoodie roll at each elbow; the bark sits on skin (no rip)
+//   KC.marks.moss = 0..1           moss sprouts on the bark patch (needs { moss: true }), grows in with the value
+//   marksFlood(KC, bool)           true while a kmat flood (lib/kmat.js SPREAD) runs over him: every mark material is swapped for a kmat version,
+//                                  so the flood front passes over the steel arm, glass fingers and patches too; false restores the textured marks
 // Marks by age (bible): age 6 after chunk 2: freckle. Age 17 (c03+): freckle, glassNail, rubber, bark. After c05: + steelPatch, diamond, tungsten.
 // Flash-forward c01 and c10+: freckle, rubber, bark, tungsten, steelShoulder, glassFingers (+ crack from c11). The right palm is always skin.
 function kmarks(ch, CK, st = {}) {
@@ -30,17 +34,32 @@ function kmarks(ch, CK, st = {}) {
   if (st.rubber) add('rubber', E(0.012, 0.012, 0.009, RUB, 0.002, 16, 8));
   if (st.bark) { add('barkRip', E(0.05, 0.042, 0.012, RIP, 0.002)); add('bark', E(0.042, 0.034, 0.012, BARK, 0.002)); ring('barkFray', 0.047, 0.007, 5); }
   if (st.steelShoulder) { add('shoulder', E(0.088, 0.082, 0.045, STEEL, 0.006, 28, 16)); add('shoulderRip', E(0.1, 0.092, 0.04, RIP, 0.003)); ring('shoulderFray', 0.098, 0.012, 9);
-    o.uaL.material = STEEL; ring('elbowFray', 0.062, 0.011, 13); }   // the sleeve is torn off above the elbow: the steel upper arm shows
+    o.uaL.material = STEEL; MK.partMats = (MK.partMats || []).concat([[o.uaL, STEEL]]); ring('elbowFray', 0.062, 0.011, 13); }   // the sleeve is torn off above the elbow: the steel upper arm shows
   else if (st.steelPatch) { add('patch', E(0.06, 0.05, 0.014, STEEL, 0.003)); add('patchRip', E(0.068, 0.058, 0.012, RIP, 0.002)); }
   if (st.tungsten) { add('tungRip', E(0.07, 0.15, 0.012, RIP, 0.003)); add('tung', E(0.05, 0.13, 0.022, TUNG, 0.003, 24, 18)); ring('tungFray', 1, 0.0, 3); P.tungFray.visible = false; }
   if (st.diamond) add('diamond', M(new THREE.OctahedronGeometry(0.012, 0), toon('#eef8ff', '#7090c0', { rim: '#ffffff', rimAmt: 1, mid: '#b8d0f0' }), 0.0015));
   if (st.crack) add('crack', M(new THREE.BufferGeometry(), CRACK, 0.0));
-  if (st.glassFingers) { for (const k of ['f0aL', 'f0bL', 'f1aL', 'f1bL']) { const m = o[k]; m.userData.mats = { glove: GLASS, bare: GLASS }; m.material = GLASS; if (m.children[0]) m.children[0].visible = true; } }
-  if (st.glassNail && !st.glassFingers) { MK.nailGlass = true; }
+  if (st.glassFingers) { for (const k of ['f0aL', 'f0bL', 'f1aL', 'f1bL']) { const m = o[k]; m.userData.mats = { glove: GLASS, bare: GLASS }; m.material = GLASS; if (m.children[0]) m.children[0].visible = true; MK.partMats = (MK.partMats || []).concat([[m, GLASS]]); } }
+  if (st.glassNail && !st.glassFingers) { MK.nailGlass = true; const NG = toon('#d8f4ff', '#6ab0cc', { rim: '#ffffff', rimAmt: 1.0, mid: '#a8dcef' }); MK.mats.NAILG = NG;
+    o.nl0L.material = NG; o.nl0L.scale.set(1.15, 1.15, 1.4); MK.partMats = (MK.partMats || []).concat([[o.nl0L, NG]]); }
+  if (st.moss) { MK.mossM = toon('#7ac04a', '#2a5a14', { rim: '#e8ffc0', rimAmt: 0.6 }); MK.mossP = [];
+    for (let i = 0; i < 9; i++) { const m = add('moss' + i, E(0.007, 0.007, 0.011, MK.mossM, 0.0015, 8, 6)); MK.mossP.push(m); } MK.moss = 0; }
+  // sleeves pushed up: a rolled hoodie ring at each elbow, forearms in skin (the core's neck material = his own skin, kmat-aware when kmatChar ran)
+  MK.roll = { L: add('rollL', M(new THREE.TorusGeometry(0.068, 0.03, 10, 24), o.cuffL.material, 0.006)), R: add('rollR', M(new THREE.TorusGeometry(0.068, 0.03, 10, 24), o.cuffR.material, 0.006)) };
+  MK.faMat = { L: o.faL.material, R: o.faR.material }; MK.sleevesUp = false;
   if (st.wornGlove) { const WG = CK.toonT('#e4e0e8', '#8e889e', { map: CK.TX.knit, ts: 44, rim: '#ffe8c8', rimAmt: 0.5, mid: '#bdb6c8' });
     for (const k of ['glR', 'thR', 'th2R', 'f0aR', 'f0bR', 'f1aR', 'f1bR', 'f2aR', 'f2bR', 'f3aR', 'f3bR']) if (o[k] && o[k].userData.mats) o[k].userData.mats.glove = WG;
     if (o.gcfR) o.gcfR.material = WG; if (!o.glR.userData.bare) setBare(ch, 'R', false); }
   MK.all = Object.values(P);
+}
+function setSleevesUp(ch, up) { const MK = ch.marks; if (MK) MK.sleevesUp = !!up; }
+// flood-aware marks: kmat versions of every mark material (built once), swapped in while a flood runs
+function marksFlood(ch, on) {
+  const MK = ch.marks; if (!MK || typeof kmatMaterial !== 'function') return;
+  if (!MK.fl) { MK.fl = new Map(); const conv = m => { if (!m || !m.userData || !m.userData.U) return m; if (!MK.fl.has(m)) MK.fl.set(m, kmatMaterial(m.userData.U, false)); return MK.fl.get(m); };
+    MK.flOrig = new Map(); for (const m of MK.all) MK.flOrig.set(m, m.material); for (const [pm, mat] of MK.partMats || []) MK.flOrig.set(pm, mat);
+    for (const [m, mat] of MK.flOrig) conv(mat); }
+  for (const [m, mat] of MK.flOrig) { const want = on ? MK.fl.get(mat) || mat : mat; if (m.userData && m.userData.mats && MK.partMats && MK.partMats.some(([pm]) => pm === m)) m.userData.mats = { glove: want, bare: want }; m.material = want; }
 }
 function showMarks(ch, on) {
   const MK = ch.marks; if (!MK) return;
@@ -51,6 +70,7 @@ function showMarks(ch, on) {
     if (MK.st.glassFingers) { ch.o.nl0L.visible = false; ch.o.nl1L.visible = false; }
     if (MK.parts.freckle) MK.parts.freckle.visible = true;
   }
+  if (MK.roll) { MK.roll.L.visible = on && MK.sleevesUp; MK.roll.R.visible = on && MK.sleevesUp; }
 }
 function poseMarks(ch, t) {
   const MK = ch.marks; if (!MK) return; const P = MK.parts, o = ch.o, J = rig(ch.who, story(t)), Mc = J.Mc;
@@ -75,6 +95,13 @@ function poseMarks(ch, t) {
     for (let i = 0; i <= 10; i++) { const u = 0.15 + 0.75 * i / 10; pts.push(a.clone().addScaledVector(d, u).addScaledVector(side, 0.012 * Math.sin(i * 2.3)).addScaledVector(n, 0.05)); }
     const [vs, fs] = tubeGeo(pts, 0.004, 5); setGeo(P.crack, vs, fs); }
   if (MK.st.glassFingers) { o.nl0L.visible = false; o.nl1L.visible = false; }
+  if (MK.roll) { const up = MK.sleevesUp, SK = o.neck.material;
+    for (const s of ['L', 'R']) { o['fa' + s].material = up ? SK : MK.faMat[s]; if (up) o['cuff' + s].visible = false;
+      if (up) { const e = J['el' + s], dd = J['wr' + s].clone().sub(e).normalize(); MK.roll[s].position.copy(e).addScaledVector(dd, 0.03); MK.roll[s].quaternion.setFromUnitVectors(ZUP, dd); } else MK.roll[s].visible = false; }
+    if (up && P.barkRip) { P.barkRip.visible = false; P.barkFray.visible = false; } }
+  if (MK.mossP && P.bark) { const b = P.bark, n = V3(0, 0, 1).applyQuaternion(b.quaternion), x = V3(1, 0, 0).applyQuaternion(b.quaternion), y = V3(0, 1, 0).applyQuaternion(b.quaternion);
+    MK.mossP.forEach((m, i) => { const a = i * 2.4, r = 0.012 + 0.018 * ((i * 0.37) % 1), g = clamp(MK.moss * 1.6 - i * 0.07, 0, 1);
+      m.position.copy(b.position).addScaledVector(x, Math.cos(a) * r).addScaledVector(y, Math.sin(a) * r * 0.8).addScaledVector(n, 0.01 + 0.006 * g); m.quaternion.setFromUnitVectors(ZUP, n); m.scale.setScalar(Math.max(g, 0.001)); m.visible = m.visible && g > 0.02; }); }
 }
 // age: shrink every part of Kirito about his home point; the head grows back toward a child's proportions (big head, short body)
 function kidScale(ch, home, s, headK = 1.3) {

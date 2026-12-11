@@ -13,8 +13,9 @@ const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene,
 //#include sets/forge.js
 //#include sets/town.js
 //#include sets/river.js
-K_BLIND = false; K_BAND = false; CALM = 1;
+K_BLIND = false; K_BAND = false; CALM = 1; SMEAR_MIN = 9;
 //#include lib/kmat.js
+//#include lib/kmarks.js
 const { P0, PK, CURL } = CK;
 
 // ================================================================ the sets: one page, shown one at a time
@@ -47,7 +48,7 @@ const VL = VS.distanceTo(VE);
 const V_ARRIVE = 10.6;                    // he reaches the fountain side
 const TAKE0 = 27.62, TAKE1 = 37.0;        // palm on the rim .. he lets go (3 m tall)
 const RIM = V3(-2.4, -0.76, 0.7);         // the rim point under his palm
-const vScale = t => t < TAKE0 + 0.5 ? 1.08 : 1.08 + 0.6 * EASE.io(clamp((t - TAKE0 - 0.5) / (TAKE1 - TAKE0 - 0.8), 0, 1));
+const vScale = t => t < TAKE0 + 0.5 ? 1.08 : 1.08 + 0.85 * EASE.io(clamp((t - TAKE0 - 0.5) / (TAKE1 - TAKE0 - 0.8), 0, 1));
 const KX0 = V3(-9.5, -7.4, 0), KSTOP = V3(-4.75, -2.6, 0);   // Kirito walks in (s017) and stops ~2 m in front of Vey
 const KSTALL = V3(-5.15, -4.3, 0), LSTALL = V3(-5.7, -4.55, 0), HSTALL = V3(-4.37, -5.72, 0);   // the hardware stall (pans and keys) and the siblings beside it
 
@@ -83,14 +84,11 @@ const FOLK = [];
   } }
 // Kirito's marks at 17 (BIBLE): brass freckle L wrist (in the gap between glove cuff and sleeve), glass nail L index (through the worn glove tip), steel patch L shoulder,
 // diamond chip L eyebrow; gloves on both hands
-const MARK = {};
-MARK.brass = new THREE.Mesh(new THREE.CircleGeometry(0.009, 14), toon('#e0a63c', '#6a4410', { rim: '#fff3c4', rimAmt: 1 })); scene.add(MARK.brass);
-MARK.nail = new THREE.Mesh(geo(...ellipGeo(0.012, 0.01, 0.004, 12, 6)), toon('#bfeaf4', '#3c7890', { rim: '#ffffff', rimAmt: 1 })); scene.add(MARK.nail);
-MARK.chip = new THREE.Mesh(new THREE.OctahedronGeometry(0.012, 0), toon('#f0fbff', '#6a8cb8', { rim: '#ffffff', rimAmt: 1 })); scene.add(MARK.chip);
-const K_ALL = () => Object.values(KC.o).filter(m => m && m.isObject3D).concat(Object.values(MARK));
+kmarks(KC, CK, { freckle: 1, glassNail: 1, rubber: 1, bark: 1, steelPatch: 1, diamond: 1, tungsten: 1, wornGlove: 1 });   // shared marks (lib/kmarks.js): age 17 after c05
+const K_ALL = () => Object.values(KC.o).filter(m => m && m.isObject3D).concat(KC.marks.all);
 const C_ALL = ch => ch.all.concat(ch.o.face ? [ch.o.face] : [], ch.skirts.map(s => s.mesh), Object.values(ch.held).filter(Boolean));
 function showC(ch, on) { for (const m of C_ALL(ch)) m.visible = on; }
-function showK(on) { for (const m of K_ALL()) m.visible = on; }
+function showK(on) { for (const m of Object.values(KC.o)) if (m && m.isObject3D) m.visible = on; showMarks(KC, on); }
 
 // ================================================================ Vey: walk in, stand, speak, take the fountain, face Kirito
 const VB = P0({ lean: 0.06, hp: 0.0 });
@@ -110,7 +108,7 @@ vey.keys = vWalk.concat([
   [54.05, P0({ lean: 0.08 })]]);
 // the walk up the road (s026) is its own short walk
 { const wk = CK.walkKeys(54.05, 0, 4, { L: 0.8, T: 0.42, base: P0({ lean: 0.08 }), arm: 0.5 }); vey.keys = vey.keys.concat(wk.slice(1)); }
-vey.home = t => t < 10.95 ? [VS.clone(), VYAW] : t < 49.43 ? [VE.clone(), VYAW] : t < 54.04 ? [V3(5.95, 1.85, 0), Math.PI] : [V3(0.4, 21.5, townZ(21.5)), Math.PI / 2];
+vey.home = t => t < 10.95 ? [VS.clone(), VYAW] : t < 49.43 ? [VE.clone(), VYAW] : t < 54.04 ? [V3(5.5, 0.35, 0), 2.37] : [V3(0.4, 21.5, townZ(21.5)), Math.PI / 2];
 vey.face = [[[0, 'normal, level, dash'], [4.0, 'normal, level, dash'], [10.7, 'normal, sad, dash'], [19.5, 'normal, raised, dash'], [20.2, 'normal, sad, dash'], [22.6, 'rage, frown, zigzag'],
   [27.3, 'rage, frown, zigzag'], [TAKE1, 'rage, frown, dash'], [38.9, 'normal, raised, dash'], [41.0, 'normal, level, dash'], [48.55, 'normal, sad, dash'], [49.45, 'normal, level, dash'], [53.2, 'normal, frown, dash'], [54.04, 'normal, level, dash']],
   [2.0, 5.1, 8.5, 12.0, 17.5, 21.9, 25.9, 30.4, 39.6, 44.0, 48.8, 51.1, 53.6], [[3.9, 0.5, 0.1], [4.6, 0.0, 0.0], [19.5, 0.3, -0.6], [22.6, 0.0, 0.0], [38.9, 0.0, -0.6], [48.6, 0.6, -0.4], [48.95, 0.0, -0.1], [49.6, 0.4, 0.2]]];
@@ -268,7 +266,7 @@ S(41.8, 43.3, 'c06_s020', 'square', { cam: (t, u) => { const KJ = rig('K', t), J
 // s021 profile two-shot at ground level, the puddle reflecting both; the scale gap reads at once
 S(43.3, 46.4, 'c06_s021', 'square', { cam: (t, u) => { const m = VE.clone().lerp(KSTOP, 0.5), d = VE.clone().sub(KSTOP).normalize(), pr = V3(-d.y, d.x, 0); look(m.clone().addScaledVector(pr, -6.2).add(V3(0, 0, 0.3)), m.clone().add(V3(0, 0, 1.25)), 22); } });
 // s022 the two hands in one frame: Kirito's gloved right hand foreground left, Vey's stone hand behind right; a warm ghost of Lilia's small hand fades onto Kirito's
-S(46.4, 48.53, 'c06_s022', 'square', { cam: (t, u) => { const kh = KC.o.glR.position, vh = vey.hands.R.frame.Wr, e = EASE.io(u), d = vh.clone().sub(kh).normalize(), pr = V3(-d.y, d.x, 0); look(kh.clone().lerp(vh, 0.5).addScaledVector(pr, -1.4 + 0.3 * e).add(V3(0, 0, -0.05)), kh.clone().lerp(vh, 0.5), 30 + 4 * e); }, dof: 3, fg: () => K_ALL().concat(C_ALL(vey)),
+S(46.4, 48.53, 'c06_s022', 'square', { cam: (t, u) => { const KJ = rig('K', t), kh = KC.o.glR.position, vh = vey.hands.L.frame.Wr, e = EASE.io(u); look(KJ.hip.clone().add(ap(KJ.Y, -0.55 + 0.2 * e, -0.55, 0.05)), kh.clone().lerp(vh, 0.55), 28 + 4 * e); }, dof: 3, fg: () => K_ALL().concat(C_ALL(vey)),
   ov: (t) => lilGhostRing(t) });
 // s023 the eye strip and the cracked brow: one blink; a dart to Kirito's right hand (hungry), then soft (sad)
 S(48.53, 49.43, 'c06_s023', 'square', { cam: (t, u) => { const J = vAt(storyT(t)), f = ap(J.Mh, 1, 0, 0); look(J.hc.clone().addScaledVector(f, 0.75).add(ap(J.Mh, 0, 0, 0.03)), J.hc.clone().add(ap(J.Mh, 0, 0, 0.03)), 52); }, dof: 3, fg: () => C_ALL(vey).concat([PARTS.crack]) });
@@ -277,7 +275,7 @@ S(49.43, 52.5, 'c06_s024', 'forge', { cam: (t, u) => look(V3(0.05, 5.65, 1.95), 
 // s025 level close on Bram, unimpressed: one word; he shuts the orange door in the giant's face
 S(52.5, 53.3, 'c06_s025', 'forge', { hide: ['vey'], cam: (t, u) => look(V3(4.75, 1.72, 1.32), V3(3.75, 1.82, 1.3), 30), dof: 3, fg: () => C_ALL(bram) });
 // s025b outside: the slam knocks a puff of soot off the sign BRAM. IRON. onto Vey's nose
-S(53.3, 54.04, 'c06_s025b', 'forge', { cam: (t, u) => { const J = vAt(t); look(V3(4.85, 0.35, 2.3), J.hc.clone().add(V3(-0.2, 0, 0.0)), 30); }, dof: 1 });
+S(53.3, 54.04, 'c06_s025b', 'forge', { cam: (t, u) => { const J = vAt(t); const fw = ap(J.Y, 1, 0, 0), sd = ap(J.Y, 0, 1, 0); look(J.hc.clone().addScaledVector(fw, 0.95).addScaledVector(sd, -0.55).add(V3(0, 0, 0.1)), J.hc.clone().addScaledVector(fw, 0.15), 30); }, dof: 1 });
 // s026 dusk, from the end of the main road behind him: 3 m tall, he walks up the road away from us; roofs; the volcano fills the top of the frame
 S(54.04, 55.44, 'c06_s026', 'town', { cam: (t, u) => look(V3(0.9, 11.0, townZ(11) + 1.3), V3(0.3, 60, townZ(60) + 9), 22) });
 // s027 tilt up the slope to the rim: thin smoke, stones clattering down; for one frame the smoke glows orange from below
@@ -313,8 +311,11 @@ function render3(fg, px) {
   const sc = satC.getContext('2d'); sc.clearRect(0, 0, W, H); sc.drawImage(gl.domElement, 0, 0);
   g.drawImage(satC, 0, 0); g.filter = `blur(${px}px)`; g.drawImage(satC, 0, 0); g.filter = 'none';
   if (!GL2) { GL2 = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); GL2.setSize(W, H, false); GL2.setPixelRatio(1); GL2.outputColorSpace = gl.outputColorSpace; GL2.shadowMap.enabled = true; GL2.shadowMap.type = gl.shadowMap.type; }
-  for (const [m] of all) if (!fgSet.has(m)) m.visible = false;
+  // pass 2: the foreground in colour; everything else only fills the depth buffer, so walls in front still hide it
+  const bgOnly = [...bgMats].filter(x => x && !fgMats.has(x)); for (const x of bgOnly) { x.userData._cw2 = x.colorWrite; x.colorWrite = false; }
+  for (const [m] of all) if (!fgSet.has(m) && (m.isPoints || m.isSprite || m.isLine || (m.material && m.material.transparent) || [].concat(m.material).some(x => fgMats.has(x)))) m.visible = false;
   const bg = scene.background; scene.background = null; GL2.setClearColor(0x000000, 0); GL2.render(scene, cam); scene.background = bg;
+  for (const x of bgOnly) x.colorWrite = x.userData._cw2;
   for (const [m, v] of all) m.visible = v;
   g.drawImage(GL2.domElement, 0, 0);
 }
@@ -327,10 +328,7 @@ function frameC06(tIn) {
   // Kirito (square only): gloves on; he walks in late
   const kOn = here.includes('K'); HOME.K = kHome(t); cache.clear();
   if (kOn) { for (const m of K_ALL()) m.visible = true; setBare(KC, 'L', false); setBare(KC, 'R', false); setMat('skin', null); SPREAD.uRadius.value = 0; poseChar(KC, t);
-    const J = rig('K', t), q = KC.o.glL.quaternion, X = V3(1, 0, 0).applyQuaternion(q), Z = V3(0, 0, 1).applyQuaternion(q);
-    MARK.brass.position.copy(J.wrL).addScaledVector(X, -0.012).addScaledVector(Z, 0.05); MARK.brass.lookAt(MARK.brass.position.clone().add(Z));
-    const tip = KC.o.f0bL; MARK.nail.position.copy(tip.position).add(V3(0, 0, 1).applyQuaternion(tip.quaternion).multiplyScalar(0.042)).addScaledVector(Z, 0.012); MARK.nail.quaternion.copy(q);
-    const p = proj(0.078, 0.122, 0.006); MARK.chip.position.copy(J.hc).add(ap(J.Mh, p.x, p.y, p.z)); MARK.chip.quaternion.setFromRotationMatrix(J.Mh); }
+    showMarks(KC, true); poseMarks(KC, t); }
   else showK(false);
   // flashback: Vey at 13, half concrete; the stone creeps over the places she used to hold
   if (here.includes('vey13')) { if (!vey13._km) { vey13._km = kmatMaterial(vey13.o.head.material.userData.U, false); vey13.o.head.material = vey13._km; }

@@ -2,7 +2,7 @@
 // the sky-iron hammer (planet core, a king's dagger), "Don't touch it." Shot table: film/absorb_touch/shots/c04.yml (26 shots, merged parts split into sub-shots).
 // Every sub-shot is one entry of SH: [start, end, set, fn(k)] in chunk time; fn poses everyone for local time k, sets the camera and returns the overlay.
 DUR = 78.58;
-K_BLIND = false; K_BAND = false; CALM = 1;
+K_BLIND = false; K_BAND = false; CALM = 1; SMEAR_MIN = 9;
 const CK = (await import('./scenes/lib/cast.js')).castKit({ THREE, scene, toon, flatM, M, geo, setGeo, ellipGeo, capsuleGeo, tubeGeo, V3, clamp, lerp, ss, rng, hex,
   segPlace, place, Rz, Ry, Rx, mul, ap, ik, keyed, EASE, P, BASE, Face, proj, quad, ell, EMO, eye, brow, mouth, R_HEAD, DIM, texCanvas, ZUP, FACE_MATS });
 const { P0, PK, CURL } = CK;

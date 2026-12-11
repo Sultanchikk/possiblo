@@ -9,7 +9,7 @@ const CK = (await import('./scenes/lib/cast.js')).castKit({ THREE, scene, toon, 
 const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;
 //#include sets/forge.js
 buildForge(); buildForgeExterior(); buildForgeCellar(); forgeLights(); const CH = [makeChar('K')];
-K_BLIND = false; K_BAND = false; CALM = 1;
+K_BLIND = false; K_BAND = false; CALM = 1; SMEAR_MIN = 9;
 //#include lib/kmat.js
 
 // ================================================================ plan (metres, Z up; the forge room x -4..4, y 0..6; FORGE_TRAP = trapdoor (1.7, 1.8))
@@ -140,7 +140,7 @@ function buildC05() {
   // sparks off the file (s016) and the white-hot coal (s025): additive streaks / an emissive lump with its own light
   { const n = 80, pos = new Float32Array(n * 6); const gS = new THREE.BufferGeometry(); gS.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     PARTS.sparks = new THREE.LineSegments(gS, new THREE.LineBasicMaterial({ color: hex('#ffd890'), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); PARTS.sparks.frustumCulled = false; scene.add(PARTS.sparks); PARTS.sparkSeeds = Array.from({ length: n }, () => [r(), r(), r(), r()]); PARTS.sparks.visible = false; }
-  { PARTS.coalM = new THREE.MeshBasicMaterial({ color: hex('#fff4c8') }); PARTS.coal = new THREE.Mesh(new THREE.IcosahedronGeometry(0.028, 1), PARTS.coalM); PARTS.coal.add(new THREE.Mesh(PARTS.coal.geometry, inkMat(0.003))); scene.add(PARTS.coal);
+  { PARTS.coalM = new THREE.MeshBasicMaterial({ color: hex('#fff4c8') }); PARTS.coal = new THREE.Mesh(new THREE.IcosahedronGeometry(0.045, 1), PARTS.coalM); PARTS.coal.add(new THREE.Mesh(PARTS.coal.geometry, inkMat(0.003))); scene.add(PARTS.coal);
     { const pa = PARTS.coal.geometry.attributes.position; for (let k = 0; k < pa.count; k++) { const v = V3(pa.getX(k), pa.getY(k), pa.getZ(k)); v.multiplyScalar(0.8 + 0.4 * Math.abs(Math.sin(v.x * 300 + v.y * 170))); pa.setXYZ(k, v.x, v.y * 0.85, v.z * 0.7); } PARTS.coal.geometry.computeVertexNormals(); }
     PARTS.coalL = new THREE.PointLight(hex('#ffb050'), 0, 1.6, 1.5); scene.add(PARTS.coalL); PARTS.coal.visible = false;
     PARTS.ash = Array.from({ length: 14 }, () => { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.006 + r() * 0.006, 0), flatM('#6a6460')); m.visible = false; scene.add(m); return { m, v: V3((r() - 0.5) * 0.4, (r() - 0.5) * 0.4, 0.1 + r() * 0.3) }; }); }
@@ -216,8 +216,8 @@ const KDROP = add(KST, { hp: 0.25, LH: [0.05, 0.3, 0.95], RH: [0.05, -0.3, 0.95]
 const KLIE = P({ hz: 0.13, lean: -1.25, hp: -0.15, hyw: 0.2, twist: 0.05, LF: [0.62, 0.17], RF: [0.55, -0.2], LH: [-0.05, 0.42, 0.72], RH: [0.0, -0.42, 0.72], cL: 0.3, cR: 0.3, idle: 1, poleL: [-0.5, 0.6, -0.4], poleR: [-0.5, -0.6, -0.4] });
 const KSIT = P({ hz: 0.16, lean: 0.12, hp: -0.1, twist: 0, LF: [0.5, 0.16], RF: [0.48, -0.16], LH: [0.2, 0.28, 0.72], RH: [0.25, -0.26, 0.72], cL: 0.35, cR: 0.35, idle: 1, poleL: [-0.5, 0.6, -0.4], poleR: [-0.5, -0.6, -0.4] });
 const KSIT_UP = add(KSIT, { hp: -0.62, lean: -0.05 });
-const KSIT_PALM = add(KSIT, { hp: 0.3, LH: [0.34, 0.1, 1.04], cL: 0.3, prL: 1.5, wfL: -0.2, poleL: [-0.5, 0.8, -0.3], lean: 0.18 });
-const KSIT_BLOW = add(KSIT_PALM, { lean: 0.34, hp: 0.36, LH: [0.3, 0.06, 1.12] });
+const KSIT_PALM = add(KSIT, { hp: 0.3, LH: [0.5, 0.2, 1.06], cL: 0.15, puL: 1, prL: 0, wfL: -0.2, poleL: [-0.5, 0.8, -0.3], lean: 0.18 });
+const KSIT_BLOW = add(KSIT_PALM, { lean: 0.36, hp: 0.42 });
 const KSIT_HOLD = add(KSIT, { RH: [0.34, -0.36, 1.14], cR: 0.4, prR: 0.3, hp: 0.15, hyw: -0.35, LH: [0.2, 0.28, 0.72] });
 const KSIT_GASP = add(KSIT_HOLD, { lean: -0.2, hp: -0.12, hyw: -0.45 });
 const KCST = add(KST, { hp: -0.25, hyw: 0.35 });   // cellar: standing, looking up at the chalk ladder on the wall to his left
@@ -258,7 +258,7 @@ KEYS = { K: [
   [28.9, KST, 'io'], [29.2, KT_TUNG, 'io'], [30.2, KT_TUNG], [30.45, add(KDROP, { idle: 1 }), 'out'], [30.9, add(KDROP, { hp: 0.4 }), 'io'], [31.3, KDROP],
   [31.6, add(KDROP, { LH: [0.0, 0.32, 1.3], RH: [0.0, -0.32, 1.3], cL: 0.1, cR: 0.1, hp: -0.3 }), 'out'], [32.0, KLIE, 'io'], [36.35, KLIE],
   [37.0, KSIT, 'io'], [37.3, KSIT_UP, 'io'], [38.1, KSIT_UP], [38.8, add(KSIT_UP, { hyw: 0.9, hp: -0.25 }), 'io'], [40.0, add(KSIT_UP, { hyw: 1.2, hp: -0.1 }), 'io'], [41.9, add(KSIT_UP, { hyw: 1.15 })],
-  [42.3, add(KSIT_PALM, { hp: -0.45 }), 'io'], [43.1, add(KSIT_PALM, { hp: -0.3 })], [43.4, KSIT_PALM, 'io'], [43.5, add(KSIT_PALM, { LH: [0.34, 0.1, 1.0] }), 'out'], [43.65, KSIT_PALM, 'io'], [46.0, KSIT_PALM],
+  [42.3, add(KSIT_PALM, { hp: -0.45 }), 'io'], [43.1, add(KSIT_PALM, { hp: -0.3 })], [43.4, KSIT_PALM, 'io'], [43.5, add(KSIT_PALM, { LH: [0.5, 0.2, 1.02] }), 'out'], [43.65, KSIT_PALM, 'io'], [46.0, KSIT_PALM],
   [46.25, KSIT_BLOW, 'io'], [46.6, KSIT_BLOW], [47.0, KSIT_HOLD, 'io'], [50.2, KSIT_HOLD], [50.3, KSIT_GASP, 'snap'], [50.93, KSIT_GASP],
   [50.94, KCST], [52.9, KCST], [53.2, KLIFT, 'io'], [54.3, KKNOCK0], [54.45, KKNOCK1, 'snap'], [54.55, KKNOCK0, 'out'], [54.75, KKNOCK1, 'snap'], [54.85, KKNOCK0, 'out'], [58.8, KLIFT],
   [58.82, KPEEK], [60.8, KPEEK], [60.95, KPEEK_L, 'io'], [61.25, KPEEK_L], [61.4, KPEEK_R, 'io'], [61.75, KPEEK_R], [62.0, KPEEK, 'io'], [62.44, KPEEK],
@@ -537,10 +537,10 @@ S(38.0, 40.2, 'c05_s023', { v: 'cellar', cel: true, cam: (t, u) => { const e = E
 // s024 comedy insert: two intact jars side by side; one wobbles, almost tips, settles
 S(40.2, 42.0, 'c05_s024', { v: 'cellar', cel: true, cam: (t, u) => { const j = PARTS.jar2[0].position.clone().lerp(PARTS.jar2[1].position, 0.5); look(j.clone().add(V3(0.02, -0.55, 0.16)), j.clone().add(V3(0, 0, 0.12)), 38); }, dof: 6, fg: () => PARTS.jar2 });
 // s025 Bram's arm reaches down through the hole with tongs and drops a white-hot coal into the grey left palm; tilt down; odometer 3,422 C
-S(42.0, 45.16, 'c05_s025', { v: 'cellar', cel: true, cam: (t, u) => { const k = EASE.io(clamp((t - 42.95) / 0.55, 0, 1)); const tg = V3(2.25, 2.12, -0.35).lerp(palmUpL().add(V3(0, 0, 0.12)), k); look(V3(1.6, 0.95, CEL_Z + 0.8 + 0.2 * (1 - k)), tg, 24 + 6 * k); }, dof: 1,
+S(42.0, 45.16, 'c05_s025', { v: 'cellar', cel: true, cam: (t, u) => { const k = EASE.io(clamp((t - 42.95) / 0.55, 0, 1)); const tg = V3(2.25, 2.12, -0.35).lerp(palmUpL().add(V3(0, 0, 0.12)), k); look(V3(3.1, 2.8, CEL_Z + 1.2 + 0.2 * (1 - k)), tg, 24 + 8 * k); }, dof: 1,
   ov: (t, st) => FX.odometer(t, { t0: 43.65, value: 3422, suffix: ' °C', at: [W * 0.6, H * 0.3], anchor: PARTS.coal.position.clone(), size: 100, dur: 1.15, hold: 0.25 }) });
 // s026 insert: the coal fades on the palm; he blows; it falls apart into ash; the palm unmarked
-S(45.16, 47.02, 'c05_s026', { v: 'cellar', cel: true, cam: (t, u) => { const p = palmUpL(); look(p.clone().add(V3(0.36, -0.34, 0.3)), p.clone().add(V3(-0.02, 0.02, 0.03)), 34); }, dof: 6, fg: () => K_ALL().concat([PARTS.coal], PARTS.ash.map(a => a.m)) });
+S(45.16, 47.02, 'c05_s026', { v: 'cellar', cel: true, cam: (t, u) => { const p = palmUpL(); look(p.clone().add(V3(0.36, 0.12, 0.32)), p.clone().add(V3(0.0, 0.0, 0.03)), 34); }, dof: 6, fg: () => K_ALL().concat([PARTS.coal], PARTS.ash.map(a => a.m)) });
 // s027 Lilia's bare right hand closes on his grey right hand; her yellow ring
 S(47.02, 48.42, 'c05_s027', { v: 'cellar', cel: true, cam: (t, u) => look(KRH.clone().add(V3(0.3, -0.38, 0.26)), KRH.clone().add(V3(0, 0, 0.01)), 36), dof: 6, fg: () => K_ALL().concat(C_ALL(lil)),
   ov: (t, st) => liliaRing(t) });
@@ -656,8 +656,11 @@ function render3(fg, px) {
   const sc = satC.getContext('2d'); sc.clearRect(0, 0, W, H); sc.drawImage(gl.domElement, 0, 0);
   g.drawImage(satC, 0, 0); g.filter = `blur(${px}px)`; g.drawImage(satC, 0, 0); g.filter = 'none';
   if (!GL2) { GL2 = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); GL2.setSize(W, H, false); GL2.setPixelRatio(1); GL2.outputColorSpace = gl.outputColorSpace; GL2.shadowMap.enabled = true; GL2.shadowMap.type = gl.shadowMap.type; }
-  for (const [m] of all) if (!fgSet.has(m)) m.visible = false;
+  // pass 2: the foreground in colour; everything else only fills the depth buffer, so walls in front still hide it
+  const bgOnly = [...bgMats].filter(x => x && !fgMats.has(x)); for (const x of bgOnly) { x.userData._cw2 = x.colorWrite; x.colorWrite = false; }
+  for (const [m] of all) if (!fgSet.has(m) && (m.isPoints || m.isSprite || m.isLine || (m.material && m.material.transparent) || [].concat(m.material).some(x => fgMats.has(x)))) m.visible = false;
   const bg = scene.background; scene.background = null; GL2.setClearColor(0x000000, 0); GL2.render(scene, cam); scene.background = bg;
+  for (const x of bgOnly) x.colorWrite = x.userData._cw2;
   for (const [m, v] of all) m.visible = v;
   g.drawImage(GL2.domElement, 0, 0);
 }
@@ -737,7 +740,7 @@ function bookAt(st) {
 }
 function coalAt(st) {
   const c = PARTS.coal; c.visible = st >= 42.0 && st < 46.5; PARTS.coalL.intensity = 0; for (const a of PARTS.ash) a.m.visible = false; if (!c.visible) return;
-  const tip = tongs.userData.tip(), palm = palmUpL().add(V3(0, 0, 0.022));
+  const tip = tongs.userData.tip(), palm = palmUpL().add(V3(0, 0, 0.04));
   let heat = st < 45.2 ? 1 : 1 - clamp((st - 45.2) / 1.0, 0, 1);
   if (st < 43.0) c.position.copy(tip); else if (st < 43.42) { const k = (st - 43.0) / 0.42; c.position.copy(tip.clone().lerp(palm, k * k)); } else c.position.copy(palm).add(V3(0, 0, st < 43.55 ? 0.02 * Math.sin((st - 43.42) / 0.13 * Math.PI) : 0));
   c.rotation.set(st * 0.3, st * 0.5, 0);

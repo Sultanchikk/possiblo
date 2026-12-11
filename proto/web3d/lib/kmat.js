@@ -78,7 +78,7 @@ vec3 kshade(vec3 B, vec3 Mi, vec3 S, vec3 SP, float SK, int P, float lf, vec3 n,
       vec3 own = cc;
       if (uPPat >= 0) cc = mix(cc, kshade(uPB, uPM, uPS, uPSpec, uPSpecK, uPPat, lf, nn, vv, fr, uPEnv), uCoat);
       float d = distance(vWPos, uOrigin) + (vn(vWPos * 22.0) - 0.5) * 0.05;
-      float mk = (1.0 - smoothstep(uRadius - 0.012, uRadius + 0.012, d)) * uCoat;
+      float mk = (1.0 - smoothstep(uRadius - 0.012, uRadius + 0.012, d)) * (uPat < 0 ? 1.0 : uCoat);   // back to skin restores cloth fully (no steel streaks left on jeans)
       if (mk > 0.001) cc = mix(cc, uPat < 0 ? own : kshade(uMB, uMM, uMS, uSpec, uSpecK, uPat, lf, nn, vv, fr, uEnv), mk);
       float seam = (1.0 - smoothstep(0.0, 0.022, abs(d - uRadius))) * step(0.02, uRadius) * uSeam * uCoat;
       cc = mix(cc, uSpec * 1.5 + vec3(0.25, 0.2, 0.1), seam);
