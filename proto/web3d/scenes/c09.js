@@ -201,7 +201,7 @@ shot('s005', 0, (t, k) => {
 shot('s005', 3.05, (t, k) => {
   useSet('forge', 'moon'); hideAll(); FORGE_LIVE.doorG.rotation.z = 1.4;
   const u = EASE.io(k / 1.55), x = lerp(CHALK_C.x - 1.0, CHALK_C.x + 0.55, u);
-  look(V3(x - 0.1, CHALK_C.y - 0.85, CHALK_C.z + 0.25), V3(x + 0.12, CHALK_C.y, CHALK_C.z + 0.15 - 0.3 * u), 34);
+  const zz = lerp(2.2, 1.55, u); look(V3(x - 0.1, CHALK_C.y - 1.0, zz + 0.05), V3(x + 0.12, CHALK_C.y, zz), 32);
   forgeOut(t, 6, { moon: V3(x, FORGE_Y1 - 0.4, 1.8) });
   const r = rng(Math.floor(k * 30)); if (r() < 0.25) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(W * (0.3 + r() * 0.4), 0, 30, H); g.restore(); }   // a group of five flashes as it passes
   FX.odometer(k, { t0: 0.6, value: 214, suffix: '', at: [W * 0.78, H * 0.62], size: 140, dur: 0.8, hold: 3 });

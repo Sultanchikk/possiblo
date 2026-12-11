@@ -39,3 +39,11 @@ Every session adds what it learned here, so the next session starts smarter. New
 - Steam as spheres looks like white balls → soft sprites with a radial gradient; create sprites hidden (`visible = false`), or unused ones sit at the origin as a white dome.
 - Contact shots: measure reach before rendering (`CK.qa`); a catch 1.3x out of reach looks like a miss in the insert → the catcher steps in (hips + front foot), the target moves along the forearm.
 - A 30 m character: thin ink (`ol` 0.003 × scale), magma = emissive layer + glowing joint spheres + a point light on the set; scale reads only with people and roofs in frame and a low camera.
+
+## Chunks c07-c09 (ch-d, 2026-12-11)
+- A giant (Vey, 3 m) in a 3.6 m room blocks every camera placed "in front of the action" → put the camera behind the small character (Bram) and shoot past him at the giant; check each still for a foreground body filling the frame → `scenes/c08.js` s002b/s002d.
+- A dent/normal built from `armDir × up` breaks when the arm hangs straight down (zero cross product) → build normals from the body frame (`ap(J.Mc, 1, 0, 0)`) projected off the bone → c08 `DENT`.
+- Stand-alone `CK.makeHand` with `k != 1` shows floating finger pills: poseHand scales positions, not meshes → scale the meshes once → c08 `VEY_HAND`.
+- The `embers` forge variant reads black in a chunk → `FORGE.fireK = 2.6` for those shots; the `dawn` interior needs a dim directional fill to read walls → c08 `forgeOut`.
+- Hiding text in a texture with a 2D black box after the render misses (projection) → make a second texture without the word → c09 `CH_TEX.hid`.
+
