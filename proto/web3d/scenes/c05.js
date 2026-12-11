@@ -44,7 +44,8 @@ function buildC05() {
   { const s2 = new THREE.Shape(); s2.moveTo(FORGE_X0, FORGE_Y0); s2.lineTo(FORGE_X1, FORGE_Y0); s2.lineTo(FORGE_X1, FORGE_Y1); s2.lineTo(FORGE_X0, FORGE_Y1); s2.closePath();
     const hp = new THREE.Path(); hp.moveTo(PATCH.x0, PATCH.y0); hp.lineTo(PATCH.x1, PATCH.y0); hp.lineTo(PATCH.x1, PATCH.y1); hp.lineTo(PATCH.x0, PATCH.y1); hp.closePath(); s2.holes.push(hp);
     const fg2 = new THREE.ShapeGeometry(s2), uv = fg2.attributes.uv, pp = fg2.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, (pp.getX(i) - FORGE_X0) / 8, (pp.getY(i) - FORGE_Y0) / 6);
-    const nf = new THREE.Mesh(fg2, floor.material); nf.receiveShadow = true; scene.add(nf); floor.visible = false; PARTS.floor = nf; }
+    const nf = new THREE.Mesh(fg2, floor.material); nf.receiveShadow = true; scene.add(nf); floor.visible = false; PARTS.floor = nf;
+    floor.position.z = -0.25; PARTS.underFloor = floor; }   /* the old full floor drops 25 cm and backs the plank patch until the crash: no lane ground through the gaps, and it never covers the dented planks or his shoes */
   // the old trapdoor lies in the plank patch; it goes down with Kirito
   PARTS.trap = hideNear(m => Math.abs(m.position.x - FORGE_TRAP.x) < 0.5 && Math.abs(m.position.y - FORGE_TRAP.y) < 0.45 && m.position.z > 0 && m.position.z < 0.04);
   for (const m of PARTS.trap) m.visible = true;
@@ -417,7 +418,7 @@ function planksAt(t, st) {
     if (any) { pa.needsUpdate = true; pl.m.geometry.computeVertexNormals(); }
   }
   for (const m of PARTS.trap) m.visible = !crash && !(st >= 9.4 && st < 19.3);
-  PARTS.floorWhole.visible = !crash; PARTS.floorHoled.visible = crash;   // the rigid trapdoor boards give way to the bending planks while the steel feet dent them
+  PARTS.underFloor.visible = !crash;   // the rigid trapdoor boards give way to the bending planks while the steel feet dent them
   // falling chunks
   for (const d of PARTS.debris) { const k = st - TCUT; d.m.visible = crash && k < 2.5;
     if (d.m.visible) { const p = d.p0.clone().addScaledVector(d.v, k); p.z -= 4.9 * k * k; if (p.z < CEL_Z + 0.03) p.z = CEL_Z + 0.03; d.m.position.copy(p); d.m.rotation.set(d.w.x * k, d.w.y * k, d.w.z * k); } }
@@ -594,14 +595,13 @@ S(66.6, 67.72, 'c05_s036b', { v: 'c05night', cam: (t, u) => look(V3(2.9, 1.85, 1
   const spl = forgeDark('#6a4a30', '#1a0e06');
   PARTS.holePoly.forEach(([a, b], i) => { if (i % 2) return; const L = 0.12 + r() * 0.28, m = box(0.05 + r() * 0.06, 0.02, L, spl, [a + (a - KX) * 0.1, b + (b - KY) * 0.06, -0.05 - L / 2], 0.003); m.rotation.set((r() - 0.5) * 0.7, (r() - 0.5) * 0.7, Math.atan2(b - KY, a - KX)); FORGE_LIVE.cellar.push(m); });
   for (const m of FORGE_LIVE.cellar) m.visible = false; }
-// the forge's stone floor is one plane under the planks (one-sided, so the cellar shots never saw it): after the crash swap in a copy with Kirito's hole cut out, or the top shots look down onto stone
-{ let fl = null; scene.traverse(m => { if (m.isMesh && m.geometry.type === 'PlaneGeometry' && m.position.z === 0 && Math.abs(m.geometry.parameters.width - (FORGE_X1 - FORGE_X0)) < 1e-6 && Math.abs(m.geometry.parameters.height - (FORGE_Y1 - FORGE_Y0)) < 1e-6) fl = m; });
-  const w = FORGE_X1 - FORGE_X0, h = FORGE_Y1 - FORGE_Y0, cx = fl.position.x, cy = fl.position.y, s3 = new THREE.Shape();
-  s3.moveTo(-w / 2, -h / 2); s3.lineTo(w / 2, -h / 2); s3.lineTo(w / 2, h / 2); s3.lineTo(-w / 2, h / 2); s3.closePath();
-  const hp3 = new THREE.Path(); PARTS.holePoly.forEach(([a, b], i) => i ? hp3.lineTo(a - cx, b - cy) : hp3.moveTo(a - cx, b - cy)); hp3.closePath(); s3.holes.push(hp3);
-  const g3 = new THREE.ShapeGeometry(s3), uv3 = g3.attributes.uv, pp3 = g3.attributes.position; for (let i = 0; i < uv3.count; i++) uv3.setXY(i, pp3.getX(i) / w + 0.5, pp3.getY(i) / h + 0.5);
-  scene.traverse(m => { if (m.isMesh && m.geometry.type === 'PlaneGeometry' && m.geometry.parameters.width > 40 && m.position.z < 0 && m.position.z > -0.05) PARTS.ground = m; });   /* the lane's ground plane runs under the forge too: it caps the hole from above */
-  const fh = new THREE.Mesh(g3, fl.material); fh.position.copy(fl.position); fh.position.z -= 0.006; fh.receiveShadow = true; fh.visible = false; scene.add(fh); PARTS.floorWhole = fl; PARTS.floorHoled = fh; }
+// the lane's ground plane runs under the whole forge, 1 cm below its floor: through the plank patch it showed as grey cobbles round his feet and capped the hole from above -> cut the forge's footprint out of it (same uv)
+{ let g = null; scene.traverse(m => { if (m.isMesh && m.geometry.type === 'PlaneGeometry' && m.geometry.parameters.width > 40 && m.position.z < 0 && m.position.z > -0.05) g = m; });
+  if (g) { const w = g.geometry.parameters.width, h = g.geometry.parameters.height, gx = g.position.x, gy = g.position.y, sh = new THREE.Shape();
+    sh.moveTo(-w / 2, -h / 2); sh.lineTo(w / 2, -h / 2); sh.lineTo(w / 2, h / 2); sh.lineTo(-w / 2, h / 2); sh.closePath();
+    const hp = new THREE.Path(); hp.moveTo(FORGE_X0 + 0.05 - gx, FORGE_Y0 + 0.05 - gy); hp.lineTo(FORGE_X1 - 0.05 - gx, FORGE_Y0 + 0.05 - gy); hp.lineTo(FORGE_X1 - 0.05 - gx, FORGE_Y1 - 0.05 - gy); hp.lineTo(FORGE_X0 + 0.05 - gx, FORGE_Y1 - 0.05 - gy); hp.closePath(); sh.holes.push(hp);
+    const gg = new THREE.ShapeGeometry(sh), uv = gg.attributes.uv, pp = gg.attributes.position; for (let k = 0; k < uv.count; k++) uv.setXY(k, pp.getX(k) / w + 0.5, pp.getY(k) / h + 0.5);
+    g.geometry.dispose(); g.geometry = gg; } }
 const TORSO = M(geo(...ellipGeo(0.112, 0.16, 0.245, 24, 14)), kmatMaterial(toon('#1d1628', '#0b0810', { rim: '#c9b8ff', rimAmt: 0.9 }).userData.U, false), 0.008);
 const STRIPE = M(geo(...ellipGeo(0.034, 0.008, 0.11, 14, 8)), toon('#7c7e86', '#26272d', { rim: '#d8dbe4', rimAmt: 0.6, mid: '#55575f' }), 0.002);
 TORSO.visible = STRIPE.visible = false;
@@ -693,7 +693,7 @@ function frameC05(tIn) {
   const t = clamp(tIn, 0, DUR - 1e-4), si = shotAt(t), Sh = SH[si], u = (t - Sh.a) / (Sh.b - Sh.a);
   let st = storyT(t); if (Sh.id === 'c05_s017') st = replayT(t);
   if (curV !== Sh.v) { forgeSetVariant(Sh.v); curV = Sh.v; }
-  cellarVis(!!Sh.cel || Sh.v === 'cellar'); if (PARTS.ground) PARTS.ground.visible = Sh.id !== 'c05_s021'; if (Sh.id === 'c05_s021') { FORGE_LIVE.shafts.cellar.visible = false; PARTS.celFill.intensity = 20; }   /* looking down the shaft cone from above reads as grey blobs over him */ PARTS.bramKey.intensity = ['c05_s010', 'c05_s015'].includes(Sh.id) ? 14 : 0; for (const l of PARTS.nightL) l.intensity = Sh.v === 'c05night' ? l.userData.i : 0;
+  cellarVis(!!Sh.cel || Sh.v === 'cellar'); if (Sh.id === 'c05_s021') { FORGE_LIVE.shafts.cellar.visible = false; PARTS.celFill.intensity = 20; }   /* looking down the shaft cone from above reads as grey blobs over him */ PARTS.bramKey.intensity = ['c05_s010', 'c05_s015'].includes(Sh.id) ? 14 : 0; for (const l of PARTS.nightL) l.intensity = Sh.v === 'c05night' ? l.userData.i : 0;
   FORGE_LIVE.lantern.position.set(...(Sh.v === 'c05night' && st < 62.45 ? [1.25, 4.95, FORGE_H - 0.42] : [2.62, 1.75, FORGE_H - 0.42]));
   // props
   clothAt(st); planksAt(t, st); mouseAt(st); puffsAt(st);
