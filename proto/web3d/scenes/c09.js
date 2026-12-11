@@ -94,6 +94,7 @@ const BARS = new THREE.Group(); scene.add(BARS); FORGE_ROOT.add(BARS);
 const IRONB = toon('#3a3a42', '#0e0e12', { rim: '#ffb080', rimAmt: 1 }), HOTB = flatM('#ff7a20', 1.6);
 function barHalf(hot) { const g2 = new THREE.Group(); const m = M(new THREE.BoxGeometry(0.2, 0.026, 0.026), IRONB, 0.004); scene.remove(m); m.position.x = 0.1; g2.add(m); if (hot) { const h2 = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.028, 0.028), HOTB); h2.position.x = 0.17; g2.add(h2); } BARS.add(g2); return g2; }
 const BA1 = barHalf(false), BA2 = barHalf(false), BA2b = barHalf(false), BA2c = barHalf(true), BB1 = barHalf(false), BB2 = barHalf(false);
+{ const HOTA = flatM('#e2541c', 1.25), COLDB = toon('#2a2a32', '#060608', { rim: '#b8c8ff', rimAmt: 1.2 }); for (const b of [BA1, BA2, BA2b, BA2c]) b.children[0].material = HOTA; for (const b of [BB1, BB2]) b.children[0].material = COLDB; }   /* bar A glows (hot: it bends), bar B is cold dark quenched iron (it snaps): both read against the anvil */
 const BAR_A_OLD = new THREE.Group(), BAR_A = BAR_A_OLD, BAR_B = new THREE.Group();
 
 const GHOSTMARK = (() => { const tx = texCanvas(256, 512, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = 'rgba(235,215,190,.16)'; c.filter = 'blur(12px)'; c.fillRect(w * 0.12, h * 0.04, w * 0.76, h * 0.16); c.fillRect(w * 0.43, h * 0.18, w * 0.14, h * 0.74); });
@@ -126,8 +127,11 @@ CHD.kFace = K_FACE9; CHD.kTalk = [];
 const LSIT = P0({ hz: 0.48, lean: 0.12, hp: 0.15, LF: [0.38, 0.12], RF: [0.36, -0.12], LH: [0.24, 0.1, 0.66], RH: [0.25, -0.09, 0.67], LHc: CURL.hold, RHc: CURL.relax, LHr: 0.6 });
 const LST = P0({ LH: [0.12, 0.18, 0.85], LHc: CURL.hold, LHr: 0.8, RH: [0.05, -0.2, 0.74] });
 const LPT = PK(LST, { RH: [0.45, -0.3, 1.3], RHc: CURL.point, RHr: 0.3, twist: -0.25, hyw: -0.4 });
-LI.keys = [[0, LSIT], [at('s011') - 0.4, LSIT], [at('s011', 0.1), PK(LST, { hx: 0.25 }), 'io'], [at('s011', 1.3), PK(LST, { hx: 0.4 }), 'io'], [at('s011', 1.55), PK(LPT, { hx: 0.4 }), 'out'],
-  [at('s011', 2.4), PK(LPT, { hx: 0.4, RH: [0.5, 0.1, 1.25], twist: 0.25, hyw: 0.3 }), 'io'], [at('s011', 3.0), PK(LST, { hx: 0.4 }), 'io'], [at('s014', 1.0), PK(LST, { hx: 0.4 })]];
+/* two real steps out of the shadow into the moon slab, then on "metal" the arm sweeps OUT: the low stool (her right), then across to the kid apron on the wall (her left) */
+const LW = (hx, lf, rf, o = {}) => PK(LST, Object.assign({ LF: [lf - hx, 0.12], RF: [rf - hx, -0.12] }, o));   /* hx = how far along her walk (the walk itself moves LI.home in s011) */
+LI.keys = [[0, LSIT], [at('s011') - 0.4, LSIT], [at('s011', 0.1), LW(0.1, 0.1, 0.05), 'io'], [at('s011', 0.45), LW(0.35, 0.55, 0.05, { LFz: 0 }), 'io'], [at('s011', 0.8), LW(0.62, 0.55, 0.75), 'io'], [at('s011', 1.3), LW(0.68, 0.62, 0.75), 'io'],
+  [at('s011', 1.55), LW(0.68, 0.62, 0.75, { RH: [0.5, -0.62, 1.15], RHc: CURL.point, RHr: 0.3, twist: -0.45, hyw: -0.7 }), 'out'],
+  [at('s011', 2.3), LW(0.68, 0.62, 0.75, { RH: [0.5, -0.4, 1.62], RHc: CURL.point, RHr: 0.3, twist: -0.35, hyw: -0.5 }), 'io'], [at('s011', 3.0), LW(0.68, 0.62, 0.75), 'io'], [at('s014', 1.0), LW(0.68, 0.62, 0.75)]];
 const LI_TALK = S9.s011.audio.map(([f, s, e, a]) => talk(f, at('s011') + a, s, e));
 const LI_FACE = [[[0, 'normal, sad, dash'], [at('s011', 0.1), 'normal, sad, smile', 0.3], [at('s011', 2.0), 'normal, raised, smile', 0.2], [at('s012', 3.5), 'normal, raised, o', 0.2], [at('s012', 4.6), 'normal, sad, sad', 0.3], [at('s015'), 'wide, raised, o', 0.1]],
   [at('s001', 0.6), at('s011', 1.0), at('s012', 5.0)], [[0, 0.4, 0], [at('s011'), 0.5, 0.1], [at('s011', 1.6), -0.5, 0.2], [at('s011', 2.4), 0.6, 0.3], [at('s011', 2.9), 0.5, 0.05]]];
@@ -278,10 +282,10 @@ shot('s009', 2.16, (t, k) => {
   const horn = aw(-0.3, 0, 0.7); BAR_A.visible = true; BAR_B.visible = k > 1.3;
   BARS.visible = true; const bend = EASE.snap(clamp((k - 0.6) / 0.1, 0, 1)), tip = aw(-0.27, 0, 0.742);
   BA1.position.copy(tip); BA1.rotation.set(0, 0, AY, 'ZYX'); BA1.scale.set(1.2, 0.8, 0.8);
-  { let p0 = tip.clone(), ang = 0; for (const [m, frac] of [[BA2, 0.34], [BA2b, 0.33], [BA2c, 0.33]]) { ang += 2.3 * bend * frac; m.visible = true; m.position.copy(p0); m.rotation.set(0, ang, Math.PI + AY, 'ZYX'); m.scale.set(0.3, 0.8, 0.8);
-      p0 = p0.clone().add(V3(-Math.cos(AY) * Math.cos(ang), -Math.sin(AY) * Math.cos(ang), -Math.sin(ang)).multiplyScalar(0.06)); } }
+  { let p0 = tip.clone(), ang = 0; for (const [m, frac] of [[BA2, 0.34], [BA2b, 0.33], [BA2c, 0.33]]) { ang += 2.3 * bend * frac; m.visible = true; m.position.copy(p0); m.rotation.set(0, ang, Math.PI + AY, 'ZYX'); m.scale.set(0.55, 0.8, 0.8);
+      p0 = p0.clone().add(V3(-Math.cos(AY) * Math.cos(ang), -Math.sin(AY) * Math.cos(ang), -Math.sin(ang)).multiplyScalar(0.11)); } }
   const snp = clamp((k - 2.0) / 0.45, 0, 1), on = k > 1.3; BB1.visible = BB2.visible = on; const tb = aw(0.02, -0.03, 0.742);
-  BB1.position.copy(tb); BB1.rotation.set(0, 0, AY + 0.1 * snp, 'ZYX'); BB1.scale.set(0.6, 0.7, 0.7); BB2.scale.set(0.6, 0.7, 0.7); BB2.position.copy(tb).add(V3(0.004 + 0.22 * snp, -0.34 * snp, 0.12 * Math.sin(Math.PI * snp) - 0.72 * snp * snp));   /* the broken end jumps off and drops to the floor */ BB2.rotation.set(2.5 * snp, 0.4 * snp, AY + Math.PI);
+  BB1.position.copy(tb); BB1.rotation.set(0, 0, AY + 0.1 * snp, 'ZYX'); BB1.scale.set(0.6, 0.7, 0.7); BB2.scale.set(0.6, 0.7, 0.7); BB2.position.copy(tb).add(V3(0.004 - 0.16 * snp, -0.05 * snp, 0.16 * Math.sin(Math.PI * snp)));   /* the broken end jumps, spins once and clatters down on the face beside its other half: it stays in frame */ BB2.rotation.set(0, 0, AY + Math.PI + 0.5 * snp + 2 * Math.PI * EASE.out(snp));
   // Bram's tongs hold the inner end of bar A; one hammer blow comes down on the outer half at 0.6 and lifts away
   TONGS.visible = false; { BA1.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(BA1); let far = tip.clone(), dm = 0;
     for (const x of [bb.min.x, bb.max.x]) for (const y of [bb.min.y, bb.max.y]) { const q = V3(x, y, tip.z); const dd = q.distanceTo(tip); if (dd > dm) { dm = dd; far = q; } }
@@ -300,10 +304,12 @@ shot('s009', 2.16, (t, k) => {
 });
 // s011: Lilia steps out of the shadow into the moonlight, the notebook under her arm: "He liked you. He just said it in metal."; on "metal" she points round: kid apron, low stool, wrapped tongs
 shot('s011', 0, (t, k) => {
-  useSet('forge', 'moon'); hideAll(); kPose(t); lilia(t); FORGE_LIVE.doorG.rotation.z = 1.4;
+  useSet('forge', 'moon'); hideAll(); kPose(t); FORGE_LIVE.doorG.rotation.z = 1.4;
+  { const w = ss((k - 0.1) / 0.75), p = L_BENCH.clone().lerp(V3(2.6, 3.4, 0), w); LI.home = [p, lerp(L_YAW, Math.atan2(3.75 - 3.4, 1.45 - 2.6), w)]; lilia(t); }   /* she walks out of the bench shadow to Kirito's side, into the moon */
   const J = rig('K', story(t)), L = CK.rigC(LI, t), mid = J.hc.clone().lerp(L.hc, 0.5);
-  look(mid.clone().add(V3(-2.3, -1.4, -0.05)), mid.clone().add(V3(0.15, 0.1, -0.15)), 28);
+  { const w = ss((k - 1.3) / 0.7); look(mid.clone().add(V3(-2.1, -1.5, 0.0)).lerp(V3(0.6, 1.0, 1.7), w), mid.clone().add(V3(0.1, 0.1, -0.15)).lerp(V3(2.3, 4.0, 1.0), w), 28 - 8 * w); }   /* on "metal" pull wide: the stool and the kid apron come into frame */
   forgeOut(t, 11, { moon: L.hip.clone().setZ(0) });
+  LI.home = [L_BENCH, L_YAW];
 });
 // s012: memory of the first week: Kirito hammers badly, back to camera; Bram, arms crossed, watches; his mouth twitches once; only Lilia sees it | close on Lilia: she opens her mouth, closes the notebook; the window pulses red
 shot('s012', 0, (t, k) => {
