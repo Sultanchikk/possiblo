@@ -31,6 +31,8 @@ const TESTS = [
   { v: 'ext_night', cam: [V3(FORGE_X1 + 5.6, -2.0, 1.6), V3(FORGE_X1, 2.0, 2.0), 22], k: false },
   // 10 forge_cellar: the shaft of firelight down through the broken floor, jars, the ladder
   { v: 'cellar', cam: [V3(FORGE_TRAP.x + 1.3, FORGE_TRAP.y - 1.25, -1.5), V3(FORGE_TRAP.x - 0.3, FORGE_TRAP.y + 0.9, -1.4), 18], k: false },
+  // 11 c07_s019: from the lane's far corner, the forge front, neighbour houses, mountains with the volcano dot
+  { v: 'ext_night', cam: [V3(FORGE_X1 + 5.2, -8.3, 3.1), V3(FORGE_X1 + 0.8, 0.2, 1.4), 20], k: true },
 ];
 let CH;
 function renderFrame(t) {

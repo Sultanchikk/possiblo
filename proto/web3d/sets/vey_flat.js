@@ -6,12 +6,18 @@
 //   Table 1.1 x 0.75 at (0.2, 1.1), top z 0.74 (camera under it: from (-0.4, 0.55, 0.3) looking up at the people, lens 18-22).
 //   Wall clock on the left wall (x = -1.6) at z 1.9. Doorway in the right wall (x = 1.6) at y 0.4..1.3 to the living room (TV at (3.6, 0.9)).
 // Where people stand: the mother at the sink, back to camera: V3(-0.2, 2.35, 0) facing +y; young Vey by the table: V3(0.55, 1.55, 0) facing the sink.
+const VEY_ROOT = new THREE.Group(); scene.add(VEY_ROOT);   // everything the set builds (lights included); veyShow(bool) toggles it
+let VEY_BG = hex('#0a0c10'); const VEY_FOG = new THREE.FogExp2(hex('#20262c'), 0.03);   // this set's own background and fog; veyShow(true) puts them on the scene
+function veyAdopt(n0) { for (const o of scene.children.slice(n0)) if (o !== VEY_ROOT) VEY_ROOT.add(o); }
+// veyShow(v): show or hide the whole set (meshes, lights, live parts) together; showing also sets scene.background/fog to this set's.
+//   Use it when a chunk includes several sets (they are built in the same space): hide the others per shot. Without any veyShow call the set behaves as before.
+function veyShow(v) { VEY_ROOT.visible = v; if (v) { scene.background = VEY_BG; scene.fog = VEY_FOG; } }
 const VEY_TAP = V3(-0.2, 2.62, 1.12);
 const VEY_LIVE = {};
 function veyRod(a, b, r0, mat, ol = 0.004) { const m = M(geo(...capsuleGeo(a.distanceTo(b), r0, r0, 10, 3)), mat, ol); segPlace(m, a, b); return m; }
-function veyBuild() {
+function veyBuild() { const n0__ = scene.children.length; try {
   const r = rng(808), X0 = -1.6, X1 = 1.6, Y1 = 2.8, HT = 2.45;
-  scene.background = hex('#0a0c10'); scene.fog = new THREE.FogExp2(hex('#20262c'), 0.03);
+  scene.background = VEY_BG; scene.fog = VEY_FOG;
   // walls: tired wallpaper (small faded pattern) above tiles behind the counter; lino floor; a stained ceiling
   const wpT = texCanvas(512, 512, (c, w, h) => { const rr = rng(3); c.fillStyle = '#b8b49a'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 40) for (let x = (y / 40) % 2 * 20; x < w; x += 40) { c.fillStyle = 'rgba(120,110,80,.35)'; c.beginPath(); c.ellipse(x, y, 6, 9, 0.6, 0, 7); c.fill(); c.fillStyle = 'rgba(90,120,100,.3)'; c.fillRect(x - 1, y + 6, 2, 10); }
     for (let i = 0; i < 40; i++) { c.fillStyle = `rgba(90,80,50,${rr() * 0.18})`; c.beginPath(); c.ellipse(rr() * w, rr() * h, 20 + rr() * 80, 10 + rr() * 50, rr() * 3, 0, 7); c.fill(); } for (let x = 0; x < w; x += 128) { c.fillStyle = 'rgba(60,50,30,.18)'; c.fillRect(x, 0, 2, h); } });
@@ -68,8 +74,8 @@ function veyBuild() {
   // the living room through the doorway: sofa back, a lamp off, the TV flickering blue (a light + an emissive screen)
   { const lr = toon('#4a4a56', '#141418', { rimAmt: 0.3, rim: '#8ab0ff' }); box(3, 3, 0.02, toon('#3a3a40', '#101014', { rimAmt: 0 }), [3.1, 0.85, 0], 0); plane(3, HT, toon('#6a6a70', '#18181c', { rimAmt: 0 }), V3(4.6, 0.85, HT / 2), V3(-1, 0, 0));
     box(0.9, 1.8, 0.75, lr, [2.6, 1.3, 0.4], 0.008); box(0.25, 1.8, 0.45, lr, [2.25, 1.3, 0.8], 0.006);
-    VEY_LIVE.tvM = new THREE.MeshBasicMaterial({ color: hex('#8ab8ff') }); const tv = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.42), VEY_LIVE.tvM); tv.position.set(4.505, 0.9, 0.95); tv.lookAt(V3(0, 0.9, 0.95)); scene.add(tv); box(0.2, 0.7, 0.5, toon('#1a1a1e', '#050506'), [4.62, 0.9, 0.95], 0.006);
-    const tvL = new THREE.PointLight(hex('#7aa8ff'), 14, 7, 1.3); tvL.position.set(4.2, 0.9, 1.0); scene.add(tvL); VEY_LIVE.tvL = tvL; }
+    VEY_LIVE.tvM = new THREE.MeshBasicMaterial({ color: hex('#8ab8ff') }); const tv = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.42), VEY_LIVE.tvM); tv.position.set(3.4, -0.4, 0.78); tv.lookAt(V3(1.6, 0.85, 0.78)); scene.add(tv); { const dir = V3(1.6 - 3.4, 0.85 + 0.4, 0).normalize(), cab = box(0.66, 0.14, 0.48, toon('#1a1a1e', '#050506'), [3.4 - dir.x * 0.08, -0.4 - dir.y * 0.08, 0.78], 0.006); cab.rotation.z = Math.atan2(dir.y, dir.x) + Math.PI / 2; box(0.9, 0.45, 0.52, toon('#3a3026', '#0e0a08', { rimAmt: 0.3, rim: '#8ab0ff' }), [3.45, -0.47, 0.26], 0.006); }
+    const tvL = new THREE.PointLight(hex('#7aa8ff'), 14, 7, 1.3); tvL.position.set(3.0, -0.05, 0.85); scene.add(tvL); VEY_LIVE.tvL = tvL; }
   // lights: one tired ceiling lamp (cool, slightly green), the window night fill; drip drops from the tap
   { const lamp = new THREE.SpotLight(hex('#dfeee0'), 26, 8, 1.35, 1.0, 1.4); lamp.position.set(0.1, 1.3, HT - 0.25); lamp.target.position.set(0.1, 1.3, 0); scene.add(lamp); scene.add(lamp.target); lamp.castShadow = true; lamp.shadow.mapSize.set(2048, 2048); lamp.shadow.bias = -0.0006; VEY_LIVE.lamp = lamp;
     const shade = M(new THREE.ConeGeometry(0.22, 0.16, 20, 1, true).rotateX(-Math.PI / 2), toon('#d8d8c8', '#5a5a50', { rim: '#ffffff' }), 0.004); shade.material.side = THREE.DoubleSide; shade.position.set(0.1, 1.3, HT - 0.32);
@@ -77,6 +83,8 @@ function veyBuild() {
     const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 8), new THREE.MeshBasicMaterial({ color: hex('#fffff0') })); bulb.position.set(0.1, 1.3, HT - 0.36); scene.add(bulb);
     const win = new THREE.DirectionalLight(hex('#6a7aa8'), 0.4); win.position.set(-1, 8, 3); scene.add(win);
     VEY_LIVE.drop = new THREE.Mesh(new THREE.SphereGeometry(0.008, 8, 6), new THREE.MeshBasicMaterial({ color: hex('#d8e8ff') })); VEY_LIVE.drop.scale.z = 1.6; scene.add(VEY_LIVE.drop); }
+
+} finally { veyAdopt(n0__); }
 }
 function veyLive(t) {
   // the clock ticks: second hand jumps each second, minute/hour hands creep; a drip falls every 1.4 s; the TV flickers; the lamp hums faintly

@@ -152,6 +152,7 @@ sets:            # built and lit
   - vey_flat          # Vey's small kitchen at night (c06_s008): dripping tap, ticking clock, under-table view, doorway with TV flicker (sets/vey_flat.js veyBuild/veyLive/veyGrade; scenes/set_vey_flat.js)
   - kings_tomb        # invented painted tomb: sarcophagus with sliding lid, wrapped king, dagger, grave goods, torches, shaft beam, balance scale TOMB.scaleTilt (sets/kings_tomb.js; scenes/set_tomb.js)
   - early_solar_system # young sun, dust band, planet A peels its crust plates and mantle, core chunks + hero chunk, planet B impact (sets/early_solar_system.js solarLive(t, hit); scenes/set_solar.js)
+  - bedroom           # Kirito's bedroom at night (c07_s020-021, from ch-D's c07): rain on the window + the mountain's orange dot, bed, red wind-up alarm clock insert, door with warm hall line, desk, chair (sets/bedroom.js bedroomBuild(o)/bedroomShow/bedroomLive/bedroomClock; scenes/set_bedroom.js)
   - blueprint         # quench blueprint insert drawn with bx-fx FX.blueprint (sets/blueprint.js blueprintQuench; scenes/set_blueprint.js)
 props:          # hand props: scenes/lib/cast_props.js drawProp(g, name, x, y, s, o); in a hand: drawCast(..., {hold: {R: 'coin', L: ['envelope', {open: true}]}}); sheet_cast_props.js
   - bike

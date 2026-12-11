@@ -211,12 +211,12 @@ function makeChar(who) {
     o.bow = E(0.03, 0.05, 0.022, toon('#141218', '#050406', { rim: '#c8c0ff' }), 0.004);
     for (const s of ['L', 'R']) o['strp' + s] = C(0.4, 0.01, 0.01, flatM('#2a2c38'), 0);
   } else if (who === 'K') {
-    o.hem = E(0.128, 0.178, 0.03, TOPD, 0.008);
+    o.hem = E(0.119, 0.156, 0.042, TOPD, 0.008);
     const star = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? 0.016 : 0.038; i ? star.lineTo(Math.cos(a) * rr, -Math.sin(a) * rr) : star.moveTo(Math.cos(a) * rr, -Math.sin(a) * rr); }
     o.emblem = new THREE.Mesh(new THREE.ShapeGeometry(star), flatM('#ffd23f')); scene.add(o.emblem);
     const WH = toon('#f4f1f8', '#b8b0c8', { rimAmt: 0.2 });
     for (const s of ['L', 'R']) o['str' + s] = C(0.13, 0.009, 0.009, WH, 0.004);
-    o.pocket = E(0.03, 0.12, 0.055, TOPD, 0.006);
+    o.pocket = E(0.02, 0.1, 0.048, TOPD, 0.005);
     tailM = toon('#2a2533', '#121018', { rim: '#ff9e63', rimAmt: 0.8 });
     o.band = M(geo(...tubeGeo([V3(0, 0, 0), V3(0, 0, 0.085)], R_HEAD * 1.035, 40)), tailM, 0.008);
   } else {
@@ -454,7 +454,7 @@ function poseChar(ch, t) {
   }
   if (who === 'K') {
     for (const [s, sd] of [['L', 1], ['R', -1]]) { const a = J.neck.clone().add(ap(J.Mc, 0.11, sd * 0.045, -0.03)); segPlace(o['str' + s], a.clone().sub(ap(J.Mc, 0, 0, 0.13)).add(ap(J.Mc, 0.012, 0, 0)), a); }
-    place(o.pocket, J.hip.clone().add(ap(J.Mc, 0.115, 0, 0.1)), J.Mc);
+    place(o.pocket, J.hip.clone().add(ap(J.Mc, 0.094, 0, 0.095)), J.Mc);
   }
   if (o.tail1) [['tail1', 0], ['tail2', 1]].forEach(([n, ti]) => {
     const pts = [];

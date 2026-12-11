@@ -20,6 +20,8 @@ const TESTS = [
   { v: 'dawn', cam: [V3(-52, -9, 0.8), V3(-14, 2, 6), 22], k: false },
   // 5 c13_s004 sunrise: mist off the river, the hill beside the bridge, moss
   { v: 'sunrise', cam: [V3(-3, -32, riverGroundH(-3, -32) + 1.5), V3(-14, 4, 5), 22], k: false },
+  // 6 c10_s022 as built in c10: low at the bridge foot (Kirito at (-4.02, -21.3)), up the parapet face to Lilia on the deck
+  { v: 'lava', cam: [V3(-6.32, -19.95, 4.13), V3(-3.53, -21.27, 5.97), 21], k: false },
 ];
 let CH;
 function renderFrame(t) {

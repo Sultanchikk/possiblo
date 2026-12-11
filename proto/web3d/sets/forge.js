@@ -10,7 +10,13 @@
 //   the hammer on the nail above it (FORGE_NAIL); door in the right wall x = 4, y 1.2..2.4 (FORGE_DOOR); barrel (-1.35, 3.85); trapdoor/cellar under (1.7, 1.8).
 // Where Kirito stands: in front of the anvil HOME.K = [V3(1.2, 3.6, 0), yaw]; in the doorway V3(3.5, 1.8, 0); Bram works the anvil from V3(-0.3, 4.3, 0) facing +x.
 //   Outside in the lane: x 5..9, z 0. In the cellar: floor z = -2.6 (HOME.K z = -2.6), under the hole at (1.7, 1.8).
-scene.background = hex('#050307'); scene.fog = new THREE.FogExp2(hex('#120a08'), 0.03);
+const FORGE_ROOT = new THREE.Group(); scene.add(FORGE_ROOT);   // everything the set builds (lights included); forgeShow(bool) toggles it
+let FORGE_BG = hex('#050307'); const FORGE_FOG = new THREE.FogExp2(hex('#120a08'), 0.03);   // this set's own background and fog; forgeShow(true) puts them on the scene
+function forgeAdopt(n0) { for (const o of scene.children.slice(n0)) if (o !== FORGE_ROOT) FORGE_ROOT.add(o); }
+// forgeShow(v): show or hide the whole set (meshes, lights, live parts) together; showing also sets scene.background/fog to this set's.
+//   Use it when a chunk includes several sets (they are built in the same space): hide the others per shot. Without any forgeShow call the set behaves as before.
+function forgeShow(v) { FORGE_ROOT.visible = v; if (v) { scene.background = FORGE_BG; scene.fog = FORGE_FOG; } }
+scene.background = FORGE_BG; scene.fog = FORGE_FOG;
 
 const FORGE = { light: 'fire', door: 0.0, broken: false, season: 'autumn', tally: 147, word: '', fireK: 1, trap: 'closed' };
 const FORGE_X0 = -4, FORGE_X1 = 4, FORGE_Y0 = 0, FORGE_Y1 = 6, FORGE_H = 3.6;
@@ -153,7 +159,7 @@ const forgeDark = (c1, c2, o = {}) => toon(c1, c2, Object.assign({ rim: '#ffb070
 function forgeRod(a, b, r0, mat, ol = 0.004) { const m = M(geo(...capsuleGeo(a.distanceTo(b), r0, r0, 10, 3)), mat, ol); segPlace(m, a, b); return m; }
 
 // ---------------------------------------------------------------- the set
-function buildForge() {
+function buildForge() { const n0__ = scene.children.length; try {
   const r = rng(5);
   // walls (thick boxes behind the painted faces so light leaks nowhere), floor, ceiling, beams
   const wallM = (tex) => { const m = toon('#a08a78', '#1c120c', { map: tex, rimAmt: 0, mid: '#4e382a', step: 0.42 }); m.shadowSide = THREE.DoubleSide; return m; };
@@ -426,6 +432,8 @@ function buildForge() {
   { const n = 700, pos = new Float32Array(n * 6), rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     FORGE_LIVE.rain = new THREE.LineSegments(rg, new THREE.LineBasicMaterial({ color: hex('#a8c0ff'), transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); FORGE_LIVE.rain.frustumCulled = false; scene.add(FORGE_LIVE.rain);
     FORGE_LIVE.rainSeeds = Array.from({ length: n }, () => [r(), r(), r(), r()]); }
+
+} finally { forgeAdopt(n0__); }
 }
 
 const FORGE_SKIES = {};
@@ -437,7 +445,7 @@ function forgeWinTex(lit) { return texCanvas(48, 72, (c, w, h) => { const g3 = c
 // ---------------------------------------------------------------- forge_exterior: the street side of the forge (door wall at x = 4.45)
 // Plan: the lane runs along y outside the door (x 4.45 .. 10), the house opposite at x = 10; the forge roof is a gable with the ridge
 // along y; the chimney stack over the hearth; the sign BRAM. IRON. above the door. Variants ext_dusk, ext_night (rain), ext_sunrise.
-function buildForgeExterior() {
+function buildForgeExterior() { const n0__ = scene.children.length; try {
   const r = rng(91), E = []; FORGE_LIVE.ext = E; const reg = m => { E.push(m); return m; };
   const stM = toon('#a08a78', '#1c1418', { map: forgeStoneTex(6.6, FORGE_H, 15, { sootTop: 0.35 }), rimAmt: 0, mid: '#4e3a34', step: 0.4 }); stM.shadowSide = THREE.DoubleSide;
   reg(forgeWallFace(V3(FORGE_X1 + 0.45, FORGE_Y0 - 0.5, 0), V3(1, 0, 0), 7.0, FORGE_H, [[FORGE_DOOR.y0 + 0.5, 0, FORGE_DOOR.y1 + 0.5, FORGE_DOOR.h]], stM));
@@ -460,7 +468,7 @@ function buildForgeExterior() {
   const pitch = 0.5, half = 4.9, L = half / Math.cos(pitch), rh = Math.tan(pitch) * half;
   for (const s2 of [-1, 1]) { const n = V3(s2 * Math.sin(pitch), 0, Math.cos(pitch)), up = V3(-s2 * Math.cos(pitch), 0, Math.sin(pitch));
     const m = reg(plane(7.4, L, rm, V3(s2 * half / 2, 3, FORGE_H + rh / 2 + 0.05), n, up)); m.castShadow = true; }
-  for (const yy of [FORGE_Y0 - 0.6, FORGE_Y1 + 0.6]) { const g2 = geo([V3(-4.5, yy, FORGE_H), V3(4.5, yy, FORGE_H), V3(0, yy, FORGE_H + rh * 4.5 / half)], [[0, 1, 2], [0, 2, 1]]); const gm = toon('#4a3e34', '#140e10', { rimAmt: 0, mid: '#2e241e' }); gm.side = THREE.DoubleSide; const m = new THREE.Mesh(g2, gm); scene.add(m); reg(m); }
+  for (const yy of [FORGE_Y0 - 0.6, FORGE_Y1 + 0.6]) { const g2 = geo([V3(-4.5, yy, FORGE_H), V3(4.5, yy, FORGE_H), V3(0, yy, FORGE_H + rh * 4.5 / half)], [[0, 1, 2], [0, 2, 1]]); const gm = toon('#3a2e28', '#0e0a0a', { rimAmt: 0, mid: '#221a16' }); gm.side = THREE.DoubleSide; const m = new THREE.Mesh(g2, gm); scene.add(m); reg(m); }
   const chM = toon('#8a7a6a', '#1a1210', { rim: '#ff9a50', rimAmt: 0.6, mid: '#4a3a30' });
   reg(box(0.8, 0.9, 7.0, chM, [FORGE_HEARTH.x - 0.15, FORGE_HEARTH.y, FORGE_H + 3.2], 0.01)); reg(box(1.0, 1.1, 0.12, chM, [FORGE_HEARTH.x - 0.15, FORGE_HEARTH.y, FORGE_H + 6.7], 0.006));
   for (const s2 of [-1, 1]) reg(box(0.12, 0.12, 0.35, chM, [FORGE_HEARTH.x - 0.15 + s2 * 0.25, FORGE_HEARTH.y, FORGE_H + 6.9], 0.004));
@@ -470,7 +478,7 @@ function buildForgeExterior() {
   cob.wrapS = cob.wrapT = THREE.RepeatWrapping; cob.repeat.set(3, 12);
   FORGE_LIVE.cobM = toon('#ffffff', '#1a1618', { map: cob, rimAmt: 0, mid: '#4a4446', step: 0.32 });
   FORGE_LIVE.oppWins = [];
-  { const gnd = reg(new THREE.Mesh(new THREE.PlaneGeometry(80, 80), toon('#3a3432', '#100c0c', { rimAmt: 0 }))); gnd.position.set(0, 3, -0.012); gnd.receiveShadow = true; scene.add(gnd);
+  { const cobG = cob.clone(); cobG.wrapS = cobG.wrapT = THREE.RepeatWrapping; cobG.repeat.set(36, 36); cobG.needsUpdate = true; const gnd = reg(new THREE.Mesh(new THREE.PlaneGeometry(80, 80), toon('#a8a0a0', '#100c0c', { map: cobG, rimAmt: 0, mid: '#3a3434', step: 0.32 }))); gnd.position.set(0, 3, -0.012); gnd.receiveShadow = true; scene.add(gnd);
     for (const yy of [-16, 22]) for (let k = 0; k < 6; k++) { const wm2 = reg(plane(0.9, 1.3, new THREE.MeshBasicMaterial({ map: forgeWinTex(k % 3 !== 1) }), V3(FORGE_X1 + 0.8 + (k % 3) * 2.4, yy + (yy < 0 ? 0.03 : -0.03), 1.8 + Math.floor(k / 3) * 3), V3(0, yy < 0 ? 1 : -1, 0))); FORGE_LIVE.oppWins.push(wm2); }
     { FORGE_LIVE.skyM = new THREE.MeshBasicMaterial({ side: THREE.BackSide, fog: false }); const sk = reg(new THREE.Mesh(new THREE.SphereGeometry(300, 24, 12), FORGE_LIVE.skyM)); sk.rotation.x = Math.PI / 2; scene.add(sk); FORGE_LIVE.skyDome = sk; }
     for (const yy of [-16, 22]) { const m = reg(plane(14, 9, toon('#ffffff', '#141014', { map: forgeStoneTex(14, 9, 40 + yy, { px: 40, sootTop: 0.3 }), rimAmt: 0, mid: '#3a3030' }), V3(FORGE_X1 + 3.5, yy, 4.5), V3(0, yy < 0 ? 1 : -1, 0))); m.castShadow = true; } }
@@ -497,10 +505,40 @@ function buildForgeExterior() {
     FORGE_LIVE.chimSmoke = []; for (let k = 0; k < 14; k++) { const sp = reg(new THREE.Sprite(new THREE.SpriteMaterial({ map: smT, transparent: true, depthWrite: false, color: hex('#6a6070'), opacity: 0.4 }))); scene.add(sp); FORGE_LIVE.chimSmoke.push([sp, r(), r()]); }
     FORGE_LIVE.chimSparks = reg(new THREE.LineSegments(sg, new THREE.LineBasicMaterial({ color: hex('#ffb050'), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }))); FORGE_LIVE.chimSparks.frustumCulled = false; scene.add(FORGE_LIVE.chimSparks);
     FORGE_LIVE.chimSeeds = Array.from({ length: n }, () => [r(), r(), r()]); }
+  // the town around the forge: a row of neighbour houses west of it (stone, slate gables, a few lit windows), garden walls, a tree;
+  // far off: the mountain range with the volcano's orange dot (a band round the whole lane, inside cam.far 200)
+  { const slate = toon('#3a3a46', '#0c0c10', { rim: '#8a9ac8', rimAmt: 0.4, mid: '#26262e' }), rr = rng(77);
+    for (let k = 0; k < 6; k++) {
+      const w2 = 5 + rr() * 2.5, d2 = 6 + rr() * 2, h2 = 4.5 + rr() * 3.5, x0 = FORGE_X0 - 1.6 - k * 6.6 - w2 / 2, y0 = 2.6 + rr() * 2.5 + (k % 2) * 1.5;
+      const hm = toon('#ffffff', '#141014', { map: forgeStoneTex(w2, h2, 120 + k, { px: 60, sootTop: 0.25 }), rimAmt: 0, mid: '#3e3434', step: 0.4 });
+      const hb = reg(box(w2, d2, h2, hm, [x0, y0, h2 / 2], 0.012)); hb.castShadow = true;
+      const rh2 = 1.6 + rr() * 1.2, rf = geo([V3(x0 - w2 / 2 - 0.25, y0 - d2 / 2 - 0.25, h2), V3(x0 + w2 / 2 + 0.25, y0 - d2 / 2 - 0.25, h2), V3(x0 + w2 / 2 + 0.25, y0 + d2 / 2 + 0.25, h2), V3(x0 - w2 / 2 - 0.25, y0 + d2 / 2 + 0.25, h2), V3(x0 - w2 / 2 - 0.25, y0, h2 + rh2), V3(x0 + w2 / 2 + 0.25, y0, h2 + rh2)],
+        [[0, 1, 5], [0, 5, 4], [3, 4, 5], [3, 5, 2], [0, 4, 3], [1, 2, 5]]); reg(M(rf, slate, 0.012));
+      if (k % 2 === 0) { const cx = x0 + w2 * 0.3; reg(box(0.5, 0.6, 2.2, hm, [cx, y0 + 0.8, h2 + rh2 * 0.4 + 0.9], 0.008)); }
+      for (let f = 0; f < (h2 > 6 ? 2 : 1); f++) for (let j = 0; j < 2; j++) { const lit = rr() < 0.45, wx = x0 - w2 / 2 + w2 * (0.28 + j * 0.44);
+        const wm2 = reg(plane(0.8, 1.15, new THREE.MeshBasicMaterial({ map: forgeWinTex(lit), color: hex(lit ? '#ffffff' : '#8a90a0') }), V3(wx, y0 - d2 / 2 - 0.02, 1.7 + f * 2.8), V3(0, -1, 0)));
+        reg(box(1.0, 0.12, 0.08, toon('#8a8078', '#1a1614'), [wx, y0 - d2 / 2 - 0.06, 1.08 + f * 2.8], 0.004)); if (lit) FORGE_LIVE.oppWins.push(wm2); }
+      if (k < 5) reg(box(1.6 + rr(), 0.35, 1.1, hm, [x0 - w2 / 2 - 0.9, y0 - d2 / 2 + 0.3, 0.55], 0.006));   // garden wall between the houses
+    }
+    // a bare tree between the forge and the first house
+    const bark = toon('#2a2220', '#08060a', { rim: '#8a9ac8', rimAmt: 0.6 }); const tb = V3(FORGE_X0 - 1.0, -1.6, 0);
+    const branch = (a, dir, len, rad, d) => { const b = a.clone().addScaledVector(dir, len); reg(forgeRod(a, b, rad, bark, 0.006)); if (d > 0) for (let i = 0; i < 2; i++) { const nd = dir.clone().add(V3((rr() - 0.5) * 1.4, (rr() - 0.5) * 1.4, 0.35 + rr() * 0.4)).normalize(); branch(b, nd, len * 0.68, rad * 0.62, d - 1); } };
+    branch(tb, V3(0.05, 0, 1), 2.6, 0.13, 4);
+    // the far range: mountains (dark blue) with the volcano and its orange dot, town lights at their foot
+    const mT = texCanvas(4096, 512, (c, w, h) => { c.clearRect(0, 0, w, h); const r3 = rng(5);
+      c.fillStyle = '#0e1220'; c.beginPath(); c.moveTo(0, h); for (let x = 0; x <= w; x += 16) c.lineTo(x, h * (0.55 - 0.18 * Math.sin(x / w * 18) * Math.sin(x / w * 7 + 1) - 0.06 * Math.sin(x / w * 61))); c.lineTo(w, h); c.fill();
+      const vx = w * 0.25; c.fillStyle = '#0a0d18'; c.beginPath(); c.moveTo(vx - 520, h); c.lineTo(vx - 60, h * 0.12); c.lineTo(vx + 60, h * 0.14); c.lineTo(vx + 560, h); c.fill();
+      const og = c.createRadialGradient(vx, h * 0.13, 0, vx, h * 0.13, 70); og.addColorStop(0, 'rgba(255,150,60,1)'); og.addColorStop(0.25, 'rgba(255,90,30,.7)'); og.addColorStop(1, 'rgba(255,60,20,0)'); c.fillStyle = og; c.fillRect(vx - 80, 0, 160, h * 0.4);
+      c.fillStyle = '#060810'; c.fillRect(0, h * 0.82, w, h * 0.18);
+      for (let i = 0; i < 260; i++) { c.fillStyle = r3() < 0.75 ? 'rgba(255,190,110,.9)' : 'rgba(170,190,255,.8)'; c.fillRect(r3() * w, h * (0.8 + r3() * 0.12), 3, 3); } });
+    const band = reg(new THREE.Mesh(new THREE.CylinderGeometry(150, 150, 60, 64, 1, true), new THREE.MeshBasicMaterial({ map: mT, transparent: true, side: THREE.BackSide, fog: false, depthWrite: false })));
+    band.rotation.x = Math.PI / 2; band.rotation.y = -0.9; band.position.set(0, 0, 12); scene.add(band); FORGE_LIVE.farBand = band; }
   for (const m of E) m.visible = false;
+
+} finally { forgeAdopt(n0__); }
 }
 // ---------------------------------------------------------------- forge_cellar: the stone cellar under the trapdoor (pickle jars, a ladder)
-function buildForgeCellar() {
+function buildForgeCellar() { const n0__ = scene.children.length; try {
   const r = rng(93), C = []; FORGE_LIVE.cellar = C; const reg = m => { C.push(m); return m; };
   const x0 = FORGE_TRAP.x - 1.6, x1 = FORGE_TRAP.x + 1.6, y0 = FORGE_TRAP.y - 1.4, y1 = FORGE_TRAP.y + 1.8, z0 = -2.6;
   const wm = toon('#9a8a7a', '#140e0c', { map: forgeStoneTex(3.2, 2.6, 17, { sootTop: 0.2 }), rimAmt: 0, mid: '#4a3a30', step: 0.4 });
@@ -531,6 +569,8 @@ function buildForgeCellar() {
   const brine = reg(new THREE.Mesh(new THREE.CircleGeometry(0.35, 20), toon('#6a6a3a', '#1a1a0a', { rim: '#ffffff', rimAmt: 0 }))); brine.position.set(x0 + 0.8, y1 - 0.6, z0 + 0.005); brine.scale.y = 0.6; scene.add(brine);
   FORGE_LIVE.cellarBox = [x0, x1, y0, y1, z0];
   for (const m of C) m.visible = false;
+
+} finally { forgeAdopt(n0__); }
 }
 // ---------------------------------------------------------------- light rigs (no ambient: spot/point lights only)
 function forgeShaft(from, to, r0, r1, col, op) {
@@ -541,7 +581,7 @@ function forgeShaft(from, to, r0, r1, col, op) {
     fragmentShader: 'uniform vec3 col; uniform float op; varying vec3 vN; varying vec3 vV; varying float vY; void main(){ float f = abs(dot(normalize(vN), normalize(vV))); float a = pow(f, 2.0) * mix(0.25, 1.0, vY) * op; gl_FragColor = vec4(col * a, 1.0); }' });
   const m = new THREE.Mesh(cg, mat); m.position.copy(from).add(to).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(V3(0, 1, 0), dir); scene.add(m); return m;
 }
-function forgeLights() {
+function forgeLights() { const n0__ = scene.children.length; try {
   const L = FORGE_LIVE.lights, add = (k, l, tgt) => { scene.add(l); if (tgt) { l.target.position.copy(tgt); scene.add(l.target); } L[k] = l; return l; };
   const ft = FORGE_LIVE.fireTop;
   // fire: a shadow-casting spot from the hearth across the room + a soft point for the hearth corner
@@ -567,6 +607,7 @@ function forgeLights() {
   add('lantern', new THREE.PointLight(hex('#ffc070'), 3, 4, 1.6));
   add('red', new THREE.PointLight(hex('#ff3a1a'), 0, 3.2, 1.4)).position.set((FORGE_WIN.x0 + FORGE_WIN.x1) / 2, FORGE_Y1 - 0.4, 1.8);
   // exterior: dusk sky key, the warm door glow spilling into the lane, the lane lamp; cellar: the firelight shaft down through the broken floor
+  const xf = add('extFill', new THREE.DirectionalLight(hex('#6a7ab8'), 0)); xf.position.set(-10, -40, 18);   // cool sky fill on the walls facing the lane/camera (exterior only)
   const sk = add('sky', new THREE.DirectionalLight(hex('#5a6ac8'), 0)); sk.position.set(30, -20, 25); sk.castShadow = true; sk.shadow.mapSize.set(2048, 2048); Object.assign(sk.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 5, far: 80 }); sk.shadow.bias = -0.0005;
   const dg = add('doorGlow', new THREE.SpotLight(hex('#ff9a40'), 0, 12, 0.7, 0.6, 1.2), V3(FORGE_X1 + 4, (FORGE_DOOR.y0 + FORGE_DOOR.y1) / 2, 0)); dg.position.set(FORGE_X1 - 0.4, (FORGE_DOOR.y0 + FORGE_DOOR.y1) / 2, 1.9); dg.target.position.set(FORGE_X1 + 2.2, (FORGE_DOOR.y0 + FORGE_DOOR.y1) / 2, 0);
   add('laneLamp', new THREE.PointLight(hex('#ffd8a0'), 0, 8, 1.4)).position.set(FORGE_X1 + 5.55, 9, 3.1);
@@ -575,6 +616,8 @@ function forgeLights() {
   add('cellarFill', new THREE.PointLight(hex('#ff9a50'), 0, 9, 0.6)).position.set(FORGE_TRAP.x + 0.3, FORGE_TRAP.y + 0.4, -2.2);
   // bar glow on the anvil
   add('bar', new THREE.PointLight(hex('#ff9a40'), 2.5, 1.6, 1.6)).position.set(FORGE_ANVIL.x - 0.25, FORGE_ANVIL.y - 0.1, 0.98);
+
+} finally { forgeAdopt(n0__); }
 }
 // per variant: light levels, which live details run, the window view, the forgeGrade
 const FORGE_VARIANTS = {
@@ -591,7 +634,7 @@ const FORGE_VARIANTS = {
 let FORGE_VAR = FORGE_VARIANTS.fire;
 function forgeSetVariant(name) {
   FORGE_VAR = FORGE_VARIANTS[name]; FORGE.light = name;
-  scene.fog.color = hex(FORGE_VAR.fog);
+  FORGE_FOG.color = hex(FORGE_VAR.fog);
   if (!FORGE_LIVE.views[FORGE_VAR.season]) FORGE_LIVE.views[FORGE_VAR.season] = forgeWindowView(FORGE_VAR.season);
   FORGE_LIVE.view.map = FORGE_LIVE.views[FORGE_VAR.season]; FORGE_LIVE.view.needsUpdate = true;
   FORGE_LIVE.doorG.rotation.order = 'ZXY'; FORGE_LIVE.doorG.rotation.z = FORGE_VAR.broken ? 1.15 : FORGE_VAR.doorAng;   // swings inward, into the forge
@@ -606,10 +649,11 @@ function forgeSetVariant(name) {
   for (const m of FORGE_LIVE.ext) m.visible = !m.userData.extOnly || !!FORGE_VAR.ext; FORGE_LIVE.skyDome.visible = !!FORGE_VAR.ext;
   FORGE_LIVE.skyM.map = forgeSkyTex(FORGE_VAR.ext ? (FORGE_VAR.sky > 0.5 ? 'dusk' : 'night') : 'night'); FORGE_LIVE.skyM.needsUpdate = true; for (const m of FORGE_LIVE.cellar) m.visible = !!FORGE_VAR.cellar; FORGE_LIVE.shafts.cellar.visible = !!FORGE_VAR.cellar;
   if (FORGE_VAR.ext) { FORGE_LIVE.oppWins.forEach((m, k) => m.visible = k % 3 !== 1); FORGE_LIVE.extWin.material.color = hex(FORGE_VAR.sky > 0.5 ? '#8a5a34' : '#c88040'); FORGE_LIVE.cobM.color = hex(FORGE_VAR.rain ? '#9a98a8' : '#c8bcb0'); }
-  FORGE_LIVE.lights.sky.intensity = 1.6 * (FORGE_VAR.sky || 0); FORGE_LIVE.lights.sky.visible = !!FORGE_VAR.ext; FORGE_LIVE.lights.doorGlow.intensity = FORGE_VAR.ext ? 110 : 0; FORGE_LIVE.lights.laneLamp.intensity = FORGE_VAR.ext ? 14 : (FORGE_VAR.doorAng > 0.5 && FORGE_VAR.grade !== 'dawn' ? 10 : 0);
+  FORGE_LIVE.lights.sky.intensity = 1.6 * (FORGE_VAR.sky || 0); FORGE_LIVE.lights.sky.visible = !!FORGE_VAR.ext; FORGE_LIVE.lights.extFill.intensity = FORGE_VAR.ext ? 0.9 : 0; FORGE_LIVE.lights.extFill.visible = !!FORGE_VAR.ext; FORGE_LIVE.lights.doorGlow.intensity = FORGE_VAR.ext ? 110 : 0; FORGE_LIVE.lights.laneLamp.intensity = FORGE_VAR.ext ? 14 : (FORGE_VAR.doorAng > 0.5 && FORGE_VAR.grade !== 'dawn' ? 10 : 0);
   FORGE_LIVE.lights.cellar.intensity = FORGE_VAR.cellar ? 30 : 0; FORGE_LIVE.lights.cellar.visible = !!FORGE_VAR.cellar; FORGE_LIVE.lights.cellarFill.intensity = FORGE_VAR.cellar ? 1.6 : 0; FORGE_LIVE.lights.cellarFill.visible = !!FORGE_VAR.cellar;
-  scene.background = hex(FORGE_VAR.ext ? (FORGE_VAR.sky > 0.5 ? '#2a3a70' : '#0c1020') : '#050307');
+  FORGE_BG = hex(FORGE_VAR.ext ? (FORGE_VAR.sky > 0.5 ? '#2a3a70' : '#0c1020') : '#050307');
   FORGE_LIVE.outM.color = hex(name === 'dawn' ? '#b0b4bc' : name === 'moon' ? '#8090c0' : '#ffffff');
+  if (FORGE_ROOT.visible) { scene.background = FORGE_BG; scene.fog = FORGE_FOG; }
 }
 
 // ---------------------------------------------------------------- live details, every frame
