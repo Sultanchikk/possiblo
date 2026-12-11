@@ -30,6 +30,7 @@ EMO.softO = Object.assign({}, EMO.calm, { lid: 0.3, mouth: 'o', by: 0.108 }); EM
 EMO.sadK = Object.assign({}, EMO.calm, { lid: 0.4, tilt: -0.5, by: 0.11, bin: 0.018, bout: -0.01, mouth: 'down' });
 EMO.closedK = Object.assign({}, EMO.calm, { lid: 1, tilt: 0.4, by: 0.094, bin: -0.02, bout: 0.01, mouth: 'flat' });
 EMO.gritK = Object.assign({}, EMO.grit, { mouth: 'flat' });
+EMO.holdK = Object.assign({}, EMO.calm, { lid: 0.2, tilt: -0.35, by: 0.112, bin: 0.012, bout: -0.006, mouth: 'flat' });   /* holding on: strained but tender, no angry brows (critic read a punch) */
 // ================================================================ places (metres, Z up; river set: river along x, bridge along y at x = 0, deck z = RIVER_DECK)
 const KA = V3(-2.75, 8.3, RIVER_DECK), LA = V3(-2.3, 7.55, RIVER_DECK);                              // on the bridge, by the west parapet, over the water
 const GPOS = V3(-17.6, 3.2, -10.9), GYAW = 0.14;                                           // the cooled giant: sunk in the river west of the bridge, slumped toward it
@@ -119,7 +120,7 @@ const KEYS_A = [[0, A0], [15.95, A0],
   [19.42, KP({ yaw: -0.5, hp: 0.45, hyw: -0.15, twist: -0.2, hx: 0.12, RF: [0.1, -0.13], RH: [0.72, -0.18, 1.2], prR: 0.9, cR: 0.08, LH: [0.1, 0.26, 0.82], cL: 0.45, lean: 0.28, poleR: [-0.2, -1, -0.3] }), 'out'],
   [20.6, KP({ yaw: -0.5, hp: 0.55, hyw: -0.1, twist: -0.15, hx: 0.12, RF: [0.1, -0.13], RH: [0.66, -0.2, 1.12], prR: 0.9, cR: 0.15, LH: [0.1, 0.26, 0.82], cL: 0.45, lean: 0.3, poleR: [-0.2, -1, -0.3] }), 'io']];
 // ---- B/C: the climb, the glove in his teeth, the palm on the stone cheek (home KC_AT, facing the stone face)
-const C0 = KP({ lean: 0.1, hp: 0.05, cL: 0.5, cR: 0.25, LH: [-0.28, 0.32, 0.92], RH: [0.45, -0.12, 1.32], prR: 0.0, poleL: [-0.2, 0.9, -0.6], poleR: [-0.4, -0.8, -0.5] });
+const C0 = KP({ lean: 0.1, hp: 0.05, cL: 0.5, cR: 0.25, LH: [-0.28, 0.32, 0.92], RH: [0.45, -0.12, 1.32], prR: -1.1, wfR: -0.3, poleL: [-0.2, 0.9, -0.6], poleR: [-0.4, -0.8, -0.5] });
 const KEYS_C = [
   [24.08, KP({ hx: -0.85, hz: 0.42, lean: 0.85, hp: -0.35, LFz: -0.62, RFz: -0.42, LF: [-0.75, 0.14], RF: [-0.5, -0.14], RH: [0.55, -0.2, 0.75], cR: 0.8, LH: [-0.95, 0.35, 0.3], cL: 0.55, poleL: [-0.1, 1, -0.2] })],
   [24.62, KP({ hx: -0.6, hz: 0.52, lean: 0.75, hp: -0.3, LFz: -0.62, RFz: -0.2, LF: [-0.75, 0.14], RF: [-0.25, -0.14], RH: [0.45, -0.2, 0.95], cR: 0.8, LH: [-0.8, 0.35, 0.4], cL: 0.55, poleL: [-0.1, 1, -0.2] }), 'io'],
@@ -253,7 +254,7 @@ LIL.face = withLips([[[0, 'normal, sad, dash'], [15.8, 'normal, frown, grim', 0.
   [28.6, 'normal, sad, dash', 0.3], [34.45, 'normal, level, dash', 0.15], [35.6, 'normal, frown, grim', 0.3], [48.8, 'normal, level, dash', 0.2], [50.45, 'normal, raised, smile', 0.25], [57.3, 'normal, sad, smile', 0.3]],
   [2.4, 6.1, 9.8, 13.0, 17.6, 21.5, 27.2, 31.0, 38.3, 44.0, 52.1, 55.8, 59.0], [[0, -0.4, -0.2], [15.8, 0.3, -0.6], [16.4, 0.4, -0.5], [17.4, -0.5, -0.2], [24.1, 0.2, 0.3], [34.5, 0.5, -0.1], [36.2, 0.4, 0.0], [48.9, 0.5, -0.1], [57.4, 0.6, 0.2]]], 'lilia');
 K_FACE = [[[0, 'sadK'], [15.98, 'shock', 0.1], [16.4, 'sadK', 0.3], [17.7, 'calm', 0.2], [18.25, 'irrit', 0.25], [19.1, 'sadK', 0.2], [24.0, 'gritK', 0.2], [25.95, 'calm', 0.3],
-  [28.62, 'sadK', 0.25], [30.1, 'gritK', 0.25], [38.12, 'closedK', 0.15], [39.35, 'gritK', 0.15], [50.3, 'calm', 0.3], [51.4, 'sadK', 0.5], [60.9, 'soft', 0.2]],
+  [28.62, 'sadK', 0.25], [30.1, 'gritK', 0.25], [38.12, 'closedK', 0.15], [39.35, 'holdK', 0.15], [50.3, 'calm', 0.3], [51.4, 'sadK', 0.5], [60.9, 'soft', 0.2]],
   [1.5, 5.6, 9.4, 13.2, 17.0, 20.3, 23.1, 27.1, 33.5, 44.9, 53.2, 56.3, 58.7, 60.4], [[0, -0.3, 0.1], [15.96, 0.6, -0.3], [17.3, -0.3, 0.1], [17.9, 0.2, -0.7], [19.4, 0.2, -0.8], [24.1, 0.1, 0.5], [26.0, 0, 0], [57.4, -0.5, -0.1], [60.95, 0.1, 0]]];
 for (const L of LIPS) if (L.who === 'kirito') L.env.forEach((e, i) => K_FACE[0].push([L.t0 + i / 30, e > 0.28 ? 'softO' : 'soft', 0.03])); K_FACE[0].sort((a, b) => a[0] - b[0]);
 // ================================================================ Kirito's material: meteorite iron -> skin (Lilia, s010) -> the stone fight on the right hand (s020-s027) -> skin
