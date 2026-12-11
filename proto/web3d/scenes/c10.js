@@ -314,7 +314,7 @@ const GH15 = V3(-1.2, KHIT.y + 9.5, townZ(KHIT.y + 9.5) - 0.4);
 const gPunch0 = PK(gStand, { LF: [0.15, G_SW], RF: [-0.2, -G_SW], hz: 0.5, lean: 0.55, hp: 0.4, RH: [-0.25, -0.5, 1.4], RHc: CURL.fist, LH: [0.3, 0.45, 0.55] });
 const gPunch1 = PK(gStand, { LF: [0.15, G_SW], RF: [-0.2, -G_SW], hz: 0.42, lean: 0.9, hp: 0.6, RH: [0.55, -0.12, 0.05], RHc: CURL.fist, LH: [0.3, 0.45, 0.35] });
 const gPunch = t => keyed0([[26.3, gPunch0], [T_FIST - 0.07, gPunch0], [T_FIST, gPunch1, 'snap'], [27.8, gPunch1], [28.7, PK(gPunch1, { RH: [0.4, -0.3, 0.7], lean: 0.7, hz: 0.48 }), 'io']], t);
-function fistOnChest(t) { if (t < T_FIST - 0.07) return; const J = kJ(Math.min(t, 27.8)), tgt = J.hip.clone().add(ap(J.Mc, 0.14, 0, 0.32)).add(V3(0, 0.9, 1.0)); const w = t < T_FIST ? ss((t - T_FIST + 0.07) / 0.07) : t < 27.8 ? 1 : 1 - ss((t - 27.8) / 0.5); fitGiant('R', t, tgt, w); }
+function fistOnChest(t) { if (t < T_FIST - 0.07) return; const J = kJ(Math.min(t, 27.8)), tgt = J.hip.clone().add(ap(J.Mc, 0.14, 0, 0.32)).add(V3(0, 1.55, 1.0)); const w = t < T_FIST ? ss((t - T_FIST + 0.07) / 0.07) : t < 27.8 ? 1 : 1 - ss((t - 27.8) / 0.5); fitGiant('R', t, tgt, w); }
 const G_FIST = { R: GIANT.lumps.find(L => L.bn === 'fistR'), L: GIANT.lumps.find(L => L.bn === 'fistL') };
 function fitGiant(sn, t, target, w = 1) { GIANT.hoffV = GIANT.hoffV || {}; const acc = V3(); for (let i = 0; i < 3; i++) { GIANT.hoffV[sn] = acc.clone(); GIANT._c.clear(); CK.poseGiant(GIANT, t); acc.add(target.clone().sub(G_FIST[sn].m.position)); } GIANT.hoffV[sn] = acc.multiplyScalar(w); GIANT._c.clear(); }
 SHOT.s015a = (t, tl) => { kUse('s015a'); GIANT_ON = true; GIANT.home = [GH15, -Math.PI / 2]; GIANT.keys = gPunch; GIANT.hoffV = {};
