@@ -126,7 +126,7 @@ const HEATMR = HEATM.clone(); HEATMR.uniforms = HEATUR;
 const HEATSR = HEAT_PARTS.map(k => k.replace(/L$/, 'R')).map(k => { const m = new THREE.Mesh(KC.o[k].geometry, HEATMR); m.visible = false; m.renderOrder = 5; scene.add(m); return [k, m]; });
 function placeHeatR(on) { for (const [k, m] of HEATSR) { const o = KC.o[k]; m.visible = on && o.visible; if (m.visible) { m.position.copy(o.position); m.quaternion.copy(o.quaternion); m.scale.copy(o.scale).multiplyScalar(1.04); } } }
 function placeHeat(on) { for (const [k, m] of HEATS) { const o = KC.o[k]; m.visible = on && o.visible; if (m.visible) { m.position.copy(o.position); m.quaternion.copy(o.quaternion); m.scale.copy(o.scale).multiplyScalar(1.04); } }
-  HEATT.visible = on && TOFFEE.visible; if (HEATT.visible) { HEATT.position.copy(TOFFEE.position); HEATT.quaternion.copy(TOFFEE.quaternion); } }
+  HEATT.visible = false;   /* the drooping arm is in the sleeve: no heat noise on cloth */ if (HEATT.visible) { HEATT.position.copy(TOFFEE.position); HEATT.quaternion.copy(TOFFEE.quaternion); } }
 function setKVis(v) { for (const o of KPARTS) o.visible = v; HAMMER.visible = v; if (v) { setBare(KC, 'L', true); setBare(KC, 'R', false); KC.o.nl0L.material = GLASSM; for (const n of ['band', 'tail1', 'tail2']) if (KC.o[n]) KC.o[n].visible = false; } if (!v) { for (const m of Object.values(MARKS)) m.visible = false; if (KC.marks) showMarks(KC, false); TOFFEE.visible = false; } }
 
 // Lilia (14, yellow raincoat), the crowd, the giant

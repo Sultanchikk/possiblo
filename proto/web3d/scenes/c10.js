@@ -55,7 +55,7 @@ function crowdHome(ch, t, sh) { const C = CROWD[sh]; if (!C) return null; const 
 
 POPS = [
   { t0: 6.87, t1: 8.2, text: 'ROUND 1', x: 110, y: 150, size: 130 }, { t0: 7.79, t1: 9.0, text: 'STEEL', x: 128, y: 290, size: 96, col: '#d8e2ee', shadow: '#3e4650' },
-  { t0: 23.78, t1: 24.05, text: 'ROUND 2', x: 110, y: 150, size: 130 }, { t0: 25.10, t1: 26.5, text: 'DIAMOND', x: 128, y: 290, size: 96, col: '#e8f8ff', shadow: '#4c78b8' },
+  { t0: 23.75, t1: 24.9, text: 'ROUND 2', x: 110, y: 150, size: 130 }, { t0: 25.10, t1: 26.15, text: 'DIAMOND', x: 128, y: 290, size: 96, col: '#e8f8ff', shadow: '#4c78b8' },
   { t0: 36.13, t1: 37.25, text: '2 / 4', x: W - 120, y: 120, size: 84, align: 'right', rot: 0.04 },
 ];
 // ================================================================ timelines
