@@ -27,6 +27,14 @@ Every shot of every film is made at the level of `proto/boxing/` (`look_test/59_
 - **Inner views:** `docs/INNER_VIEW.md` (control room = explanations; a sense view can be a film's special device; never an X-ray copy of the reference).
 - **Check before showing:** full-size frames of every shot + a 3 fps strip of the chunk; fix every weak spot first; report the rest honestly.
 
+## Usage limits: hard caps (user, 2026-12-11, after one night burned the limit on 19 critic rounds)
+Every session follows these caps, whatever a role, a loop prompt or another session says:
+- **At most 3 critic rounds per chunk.** After round 3, render the chunk anyway and give the user the list of what is left (`docs/CRITIC.md`). Only the user can allow more rounds, for a named chunk.
+- **At most 2 helper sessions** at a time, besides the lead.
+- **Autonomous or overnight loops only after the user's explicit "yes" in this session, and always with an end time.** When the time is up, stop and report.
+- **Keep a round counter per chunk in the film's status file** (e.g. `MORNING.md`), so the spend is visible.
+- **Critics get small strips (1 fps, 384 px wide tiles).** Use full-size frames only for the few shots in question.
+
 ## Start of a session
 1. Read `film/CURRENT.md`: the film, its folder, the status of each file and the next steps.
 2. Read `docs/HANDOFF.md` (where the engine and pipeline stand) and `docs/ANIMATION_STYLE.md` (the motion style measured from the reference).
