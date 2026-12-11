@@ -48,6 +48,12 @@ Every session adds what it learned here, so the next session starts smarter. New
 - Contact shots: measure reach before rendering (`CK.qa`); a catch 1.3x out of reach looks like a miss in the insert → the catcher steps in (hips + front foot), the target moves along the forearm.
 - A 30 m character: thin ink (`ol` 0.003 × scale), magma = emissive layer + glowing joint spheres + a point light on the set; scale reads only with people and roofs in frame and a low camera.
 
+## Chunk scenes (ch-f, c12/c13, 2026-12-11)
+- Several sets in one page (river + square, forge + town + river) clash at the origin → snapshot `scene.children` after each set's build and switch whole groups on per shot (lights included) → `scenes/c13.js` `SETS/useSet`, `scenes/c12.js` `memMode`.
+- `FX.split` (DOF) draws the foreground on top of everything: parts of a character that should be inside rock (a bust in a hill) show through → hide the buried parts per frame.
+- Making every Kirito part visible re-shows glove cuffs and smear on bare hands (a white blob) → call `setBare` again after → request ch-f #2.
+- A hand on a face or a held hand needs world targets on the core rig → scene wrapper `KX` (request ch-f #1).
+- Close shots on a summit or a parapet often put the camera inside a body or a wall: check every sub-shot still at full size before the first video.
 ## Chunk sessions (ch-c, c05/c06, 2026-12-11)
 - Insert cameras with offsets < 0.3 m kept ending up inside a hand, a head or a barrel (black or purple frames) → inserts stand 0.35–0.6 m off the subject with a 30–40 lens, and every shot gets a full-size still before the video → `scenes/c05.js` SH list.
 - A material flood with a fixed origin stays "outside" when the character later moves far (he fell 2.6 m into the cellar and turned back into diamond) → once a flood is complete set `uRadius` to 99 → `c05.js applyMat`.
