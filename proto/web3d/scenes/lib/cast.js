@@ -99,16 +99,17 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
   const FING = [[0.042, 0.032, 0.0098, 0.026], [0.046, 0.034, 0.0102, 0.009], [0.043, 0.032, 0.0098, -0.009], [0.034, 0.026, 0.0088, -0.025]];   // len1, len2, radius, across
   const CURL = { relax: [0.35, 0.3, 0.38, 0.45, 0.52], open: [0, 0, 0, 0, 0], fist: [1, 1, 1, 1, 1], grip: [0.8, 0.78, 0.82, 0.85, 0.88], one: [0.95, 0, 1, 1, 1], two: [0.95, 0, 0, 1, 1], three: [0.95, 0, 0, 0, 1],
     point: [0.85, 0, 1, 1, 1], cup: [0.25, 0.3, 0.3, 0.32, 0.35], hold: [0.55, 0.5, 0.55, 0.6, 0.65], pinch: [0.6, 0.55, 1, 1, 1], wave: [0.1, 0.05, 0.05, 0.08, 0.12] };
-  function makeHand(list, skin, glove, ol) {
+  function makeHand(list, skin, glove, ol, o = {}) {
     const mat = glove || skin, H = { mat };
     H.palm = M(G(ellipGeo(0.047, 0.043, 0.019, 20, 12)), mat, ol); list.push(H.palm);
     H.f = FING.map(([l1, l2, rr]) => [M(G(capsuleGeo(l1, rr, rr * 0.95, 10, 4)), mat, ol * 0.7), M(G(capsuleGeo(l2, rr * 0.95, rr * 0.85, 10, 4)), mat, ol * 0.7)]);
     H.th = [M(G(capsuleGeo(0.03, 0.0115, 0.011, 10, 4)), mat, ol * 0.7), M(G(capsuleGeo(0.028, 0.011, 0.0095, 10, 4)), mat, ol * 0.7)];
     for (const f of H.f) list.push(...f); list.push(...H.th);
-    if (glove) {   // cuff with a snap, a seam line across the back
-      H.cuff = M(G(capsuleGeo(0.045, 0.047, 0.05, 18, 3)), glove, ol); list.push(H.cuff);
+    if (glove) {   // cuff (o.cuff colour) with a button
+      H.cuff = M(G(capsuleGeo(0.045, 0.047, 0.05, 18, 3)), o.cuff || glove, ol); list.push(H.cuff);
       H.snap = M(G(ellipGeo(0.008, 0.008, 0.004, 10, 6)), toon('#e8e0d0', '#8a7a60', { rim: '#ffffff', rimAmt: 1 }), 0.002); list.push(H.snap);
     }
+    if (o.nails) H.nails = [...FING.map(() => 0), 0].map(() => { const m = M(G(ellipGeo(0.007, 0.006, 0.0022, 10, 6)), o.nails, 0.0012); list.push(m); return m; });
     return H;
   }
   // place a hand: wrist W, forearm direction d, inward vector (toward body midline), sd side sign, pose p, side key s ('L'/'R'), scale k
@@ -137,12 +138,14 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     const tm = tb.clone().addScaledVector(t1, 0.03 * k);
     const t2 = t1.clone().addScaledVector(d, 0.5).addScaledVector(wT, -tc * 0.9).addScaledVector(n, tc * 0.2).normalize();
     H.th[0].position.copy(tb); H.th[0].quaternion.setFromUnitVectors(ZUP, t1); H.th[1].position.copy(tm); H.th[1].quaternion.setFromUnitVectors(ZUP, t2);
+    if (H.nails) [...H.f.map((f, i) => [f[1], FING[i][1], FING[i][2]]), [H.th[1], 0.028, 0.011]].forEach(([seg, l2, rr], i) => { const dd = ZUP.clone().applyQuaternion(seg.quaternion), bn = n.clone().negate().addScaledVector(dd, n.dot(dd)).normalize();
+      H.nails[i].position.copy(seg.position).addScaledVector(dd, l2 * 0.78 * k).addScaledVector(bn, rr * 0.82 * k); H.nails[i].quaternion.copy(frameQ(dd, bn.clone().cross(dd), bn)); });
     if (H.cuff) { H.cuff.position.copy(Wr).addScaledVector(d0, -0.035 * k); H.cuff.quaternion.setFromUnitVectors(ZUP, d0);
       H.snap.position.copy(Wr).addScaledVector(d0, -0.01 * k).addScaledVector(n, -0.05 * k); H.snap.quaternion.setFromUnitVectors(ZUP, n.clone().negate()); }
     H.frame = { d, n, wT, Wr };
     return H;
   }
-  const handVisible = (H, v) => { for (const m of [H.palm, ...H.f.flat(), ...H.th, H.cuff, H.snap]) if (m) m.visible = v; };
+  const handVisible = (H, v) => { for (const m of [H.palm, ...H.f.flat(), ...H.th, H.cuff, H.snap, ...(H.nails || [])]) if (m) m.visible = v; };
 
   // ------------------------------------------------------------------ faces
   const FM = FACE_MATS.concat([flatM('#6a3a1e'), flatM('#2a1408'), flatM('#ffb35a', 1.4), flatM('#b8d8ff'), flatM('#e8e2d8'), flatM('#ff9a3a', 1.6)]);   // 10 iris brown, 11 iris dark, 12 lava glow, 13 tear, 14 stone white, 15 hot slit
@@ -291,8 +294,8 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
       o2['tg' + s] = C(D.th, D.rL * 1.08 * wk, D.rL * wk, PANT); o2['sh' + s] = C(D.sh, D.rL * wk, D.rL * 0.84 * wk, spec.shin ? spec.shin() : PANT);
       o2['ft' + s] = E3(0.125, 0.056 * Math.sqrt(wk), 0.048, SHOE, ol * 0.9, (x, y, z) => [x, y, z < 0 ? z : z * (0.8 - 0.4 * x / 0.125)], [0.05, 0, -0.035]);
       o2['so' + s] = E3(0.13, 0.06 * Math.sqrt(wk), 0.014, spec.sole ? spec.sole() : SHOE, ol * 0.5, null, [0.05, 0, -0.076]);
-      ch.hands[s] = makeHand(L, spec.handMat ? spec.handMat() : SK, null, ol * 0.55);
-      if (spec.gloves) { ch.gloveH = ch.gloveH || {}; ch.gloveH[s] = makeHand(L, null, spec.gloves(), ol * 0.55); }
+      ch.hands[s] = makeHand(L, spec.handMat ? spec.handMat() : SK, null, ol * 0.55, { nails: spec.nails ? spec.nails() : null });
+      if (spec.gloves) { ch.gloveH = ch.gloveH || {}; ch.gloveH[s] = makeHand(L, null, spec.gloves(), ol * 0.55, { cuff: spec.gloveCuff ? spec.gloveCuff() : null }); }
     }
     // hair, headwear, garments and extras come from the spec: a list of { at: 'head'|'chest'|'pelvis'|'neck', mesh, off, rot }
     if (spec.build) spec.build(ch, { E3, C, add, ol, SK, TOP, PANT, D, wk });
@@ -307,7 +310,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
   function pose(ch, t) {
     const J = rigC(ch, t), o = ch.o, D = ch.D, s = J.s, wk = D.wk;
     for (const m of ch.all) m.scale.setScalar(s);
-    const hk = s * (ch.spec.handK || 1); for (const sn of ['L', 'R']) for (const H of [ch.hands[sn], ch.gloveH && ch.gloveH[sn]]) if (H) for (const m of [H.palm, ...H.f.flat(), ...H.th, H.cuff, H.snap]) if (m) m.scale.setScalar(H === ch.hands[sn] ? hk : hk * 1.07);
+    const hk = s * (ch.spec.handK || 1); for (const sn of ['L', 'R']) for (const H of [ch.hands[sn], ch.gloveH && ch.gloveH[sn]]) if (H) for (const m of [H.palm, ...H.f.flat(), ...H.th, H.cuff, H.snap, ...(H.nails || [])]) if (m) m.scale.setScalar(H === ch.hands[sn] ? hk : hk * 1.07);
     place(o.pelvis, J.hip, J.Mp); place(o.chest, J.hip.clone().add(ap(J.Mc, 0, 0, 0.02 * s)), J.Mc);
     const hb = J.hc.clone().sub(ap(J.Mh, 0, 0, D.headR * 0.93 * s)); segPlace(o.neck, J.neck.clone().sub(ap(J.Mc, 0, 0, 0.04 * s)), hb);
     place(o.head, J.hc, J.Mh);
@@ -373,9 +376,12 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
   const lm = (b, s, o = {}) => () => toon(b, s, Object.assign({ rim: '#ffe2c0', rimAmt: 0.8 }, o));
   const SKIN = () => mt('skin', () => toon('#1d1628', '#0b0810', { rim: '#c9b8ff', rimAmt: 0.9 }));
   const LEATHER = () => mt('leather', () => toonT('#8a5a34', '#3e2412', { map: TX.leather, ts: 9, rim: '#ffcf9a', rimAmt: 0.75, mid: '#5e3a1e', spec: 0.35, specCol: '#e8b888' }));
+  const CLOTH = () => mt('clothW', () => toonT('#f6f3ee', '#b4aec4', { map: TX.knit, ts: 22, rim: '#ffffff', rimAmt: 0.5, mid: '#d8d2dc' }));
+  const CUFF_Y = () => mt('cuffY', () => toonT('#ffd23f', '#c08a10', { map: TX.knit, ts: 22, rim: '#fff4c8', rimAmt: 0.6 }));
+  const NAIL = () => mt('nail', () => toon('#c8b8c8', '#6a5a6a', { rim: '#ffffff', rimAmt: 0.8 }));
   const CAST = {};
   // Lilia, 14: ponytail, warm yellow; variants raincoat / casual / summer
-  const liliaBase = { s: 0.92, D: { headR: 0.205, torso: 0.46, rA: 0.044, rL: 0.054, wk: 0.92 }, skin: SKIN, lashes: true, face0: 'normal, level, dash',
+  const liliaBase = { nails: NAIL, s: 0.92, D: { headR: 0.205, torso: 0.46, rA: 0.044, rL: 0.054, wk: 0.92 }, skin: SKIN, lashes: true, face0: 'normal, level, dash',
     build(ch, k) { hairCap(ch, mt('hairL', () => toon('#5a3424', '#24120c', { rim: '#ffb890', rimAmt: 0.9, mid: '#3e2218' })), { front: 0.5, nape: -0.75 });
       // bangs: two swept locks over the forehead edge
       for (const sd of [-1, 1]) attach(ch, 'head', M(G(ellipGeo(0.06, 0.085, 0.035, 16, 10, (x, y, z) => [x, y, z + 0.4 * y * y * sd * 0])), MATS.hairL, 0.006), [0.16, sd * 0.07, 0.11], mul(Ry(-0.9), Rx(sd * 0.5)));
@@ -388,7 +394,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
   CAST.lilia14_rain = Object.assign({}, liliaBase, {
     top: () => mt('rainY', () => toonT('#ffd23f', '#c98a0e', { map: TX.rubber, ts: 6, rim: '#fffbe8', rimAmt: 0.9, mid: '#e8ac22', spec: 0.6, specCol: '#fffbe0' })),
     pant: () => mt('jeansL', () => toonT('#4a5a86', '#232a44', { map: TX.denim, ts: 10, mid: '#36426a' })), shoe: () => mt('bootR', () => toon('#c8283a', '#5a0a14', { rim: '#ffd0c0', spec: 0.4 })),
-    gloves: LEATHER,
+    gloves: CLOTH, gloveCuff: CUFF_Y, nails: NAIL,
     build(ch, k) { liliaBase.build(ch, k); const Y = MATS.rainY;
       skirt(ch, Y, { from: 0.62, top: 0.06, rx: 0.13, ry: 0.16, flare: 0.07, legR: 0.06 }, 0.012, mt('refl', () => toon('#e8eef8', '#8a90a0', { rim: '#ffffff', rimAmt: 1 })));
       attach(ch, 'neck', k.E3(0.1, 0.17, 0.09, Y, k.ol * 0.8), [-0.08, 0, -0.04], Ry(-0.45));    // hood down on the back
@@ -400,7 +406,7 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     } });
   CAST.lilia14 = Object.assign({}, liliaBase, {   // casual (chunks 3-9): mustard knit cardigan over a white tee, dark jeans, white sneakers
     top: () => mt('cardi', () => toonT('#f2b632', '#a86a12', { map: TX.knit, ts: 14, rim: '#fff0c8', mid: '#d08e22' })), pant: () => mt('jeansL', () => toonT('#4a5a86', '#232a44', { map: TX.denim, ts: 10, mid: '#36426a' })),
-    shoe: () => mt('snk', () => toon('#f4f1f8', '#a29bb8', { rimAmt: 0.3 })), gloves: LEATHER,
+    shoe: () => mt('snk', () => toon('#f4f1f8', '#a29bb8', { rimAmt: 0.3 })), gloves: CLOTH, gloveCuff: CUFF_Y, nails: NAIL,
     build(ch, k) { liliaBase.build(ch, k); attach(ch, 'chest', k.E3(0.02, 0.07, 0.2, mt('tee', () => toon('#f4f0ea', '#aaa298', { rimAmt: 0.4 })), 0.004), [0.12, 0, 0.3]);
       for (let i = 0; i < 4; i++) attach(ch, 'chest', k.E3(0.006, 0.01, 0.01, mt('btn', () => toon('#6a3a1a', '#2a1408', { rim: '#ffcf9a' })), 0.002), [0.135, 0.05, 0.4 - i * 0.09]);
       for (const sd of [-1, 1]) attach(ch, 'chest', k.E3(0.01, 0.055, 0.05, MATS.cardi, 0.004), [0.11, sd * 0.1, 0.06]); } });

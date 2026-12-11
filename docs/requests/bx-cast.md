@@ -30,7 +30,7 @@ A scene is a module, so it does `const CK = (await import('./scenes/lib/cast.js'
 
 ## 2. Core candidates (general, would help every scene)
 - `toonT(base, shade, {map, ts, emap, ecol, eAmt, spec})`: the cel material with **triplanar textures** (no UVs needed on `ellipGeo`/`capsuleGeo`) and an **emissive layer that survives the cel step** (lava cracks, hot metal, embers). The core `toon()` loses emissive light.
-- **Hands with five fingers** (`makeHand`/`poseHand`, curls `CURL.*`, pose keys `LHc/RHc`, `LHr`, `LHf`, `LHu`) and **grip mode** for tools (`ch.grip[side]`, key `<side>Ha` = tool pitch in the body frame). This film is about hands: Kirito's core hands are the big white mittens of the boxing film. For touch inserts, hold_hands and the glove rule (gloves on/off, left glove on Bram's nail) Kirito needs bare hands and leather gloves; the kit's hands can be posed on the core rig joints (`J.wrL`, `J.elL`) as they are: `poseHand(H, J.wrL, dir, inward, +1, pose, 'L', 1)`.
+- **Hands with five fingers** (`makeHand`/`poseHand`, nails on bare hands, cloth gloves with a coloured cuff, curls `CURL.*`, pose keys `LHc/RHc`, `LHr`, `LHf`, `LHu`) and **grip mode** for tools (`ch.grip[side]`, key `<side>Ha` = tool pitch in the body frame). This film is about hands: Kirito's core hands are the big white mittens of the boxing film. For touch inserts, hold_hands and the glove rule (gloves on/off, left glove on Bram's nail) Kirito needs bare hands and leather gloves; the kit's hands can be posed on the core rig joints (`J.wrL`, `J.elL`) as they are: `poseHand(H, J.wrL, dir, inward, +1, pose, 'L', 1)`.
 - **The core `EMO.angry`/`grit` still draw `teeth`**, against the user's rule (zigzag for every character). The kit has `mouthX(... 'zigzag')`; please switch the core faces too.
 - `faceWords('normal, sad, dash')` turns shot-table face words into face params (+ `tears`, `lashes`, `eyeHuman`).
 - Rig extras in `rigC`: any size (`ch.s`, also a function of t for growth), build dims per character (`ch.D`), **world targets for hands and feet** (`CK.hold`, `CK.foot`) for contact (holding hands, catching a wrist, levers, climbing holds), `stepH` for high steps, `<side>toe`.
@@ -38,3 +38,6 @@ A scene is a module, so it does `const CK = (await import('./scenes/lib/cast.js'
 
 ## 3. Cloud note
 In this container Playwright (engine3/node_modules, wants chromium 1255) did not find its browser; a symlink `/opt/pw-browsers/chromium_headless_shell-1255 -> chromium_headless_shell-1243` fixed it (outside the repo). If `setup.sh` should handle it, add the symlink there.
+
+## 4. Gloves (lead's note 2026-12-11: white cloth, not leather)
+Done in the kit: Lilia wears white cloth gloves with a yellow cuff (`spec.gloves`/`gloveCuff`), her bare hands are dark with nails. Glove state per side: `ch.gl[side] = { on, slide, by }` (each value can be a function of t): `on` 0/1, `slide` 0..1 pulls the glove toward the fingertips, `by: 'L'|'R'` = the other hand carries the pulled-off glove. A core `setBare(ch, side, bool)` for every character would simply set `ch.gl[side].on = !bool` for kit characters; no core change is needed for the cast.

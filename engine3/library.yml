@@ -117,7 +117,7 @@ characters:      # drawn and rigged
   - sparring_partner  # 20, the city gym: royal-blue headgear and gloves, grey tank, black shorts; outfit street: blue jacket, buzz cut
   # detail layer (STYLE 'Maximum detail'): scenes/lib/rig_detail.js, on by default in the rig; costume keys fabric/pantsFabric/shortsFabric/piping/crease/pantsStripe/shoe; refs film/blindfold_boxing/cast_refs.md
   # web3d cast for absorb_touch (proto/web3d/scenes/lib/cast.js CK.person(kind, {home, keys, face, s, bare}); tests scenes/cast_lineup.js, cast_verbs.js, cast_giant.js)
-  - lilia          # kinds lilia14 (mustard cardigan, jeans), lilia14_rain (yellow PVC raincoat, red boots), lilia3 (pyjamas, pigtails); ponytail, leather gloves (bare: ['R'], ch.gl[side].on/slide/by)
+  - lilia          # kinds lilia14 (mustard cardigan, jeans), lilia14_rain (yellow PVC raincoat, red boots), lilia3 (pyjamas, pigtails); ponytail, white cloth gloves with a yellow cuff (user 2026-12-11), dark bare hands with nails; glove state: bare: ['R'] or ch.gl[side] = {on, slide, by}
   - bram           # 74, small, bald with a grey fringe, heavy white brows, split-leather apron with bib and pocket, rolled plaid sleeves, rope-vein forearms, burn scars on the left hand
   - vey            # 3 m concrete statue (s 1.62; 4 m = 2.16), long dark coat, steel plates with rivets, glass shards, rebar, human brown eyes; vey_human (end of c12), vey13 (flashback)
   - lava_giant     # CK.lavaGiant({cool: t => 0..1}) + CK.poseGiant: 30 m rock lumps over magma joints, glowing cracks, small human eyes near the crown, crack mouth; cools to glassy basalt
