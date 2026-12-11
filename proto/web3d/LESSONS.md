@@ -167,3 +167,7 @@ Every session adds what it learned here, so the next session starts smarter. New
 - (ch-e) **Effects follow the skin rule too:** cracks and fire on the hoodie read as "a cracked sweater" once clothes keep their colour → cracks on the face (head-sphere mapping), fire on hands/forearms.
 - (ch-e) **Overlay fade timing:** a ring re-shown in a later insert with `fadeAt` measured from its first start had already faded (c12 s029 showed no rings) → for a recap insert set fadeAt beyond the shot.
 - (ch-e) **Black on black:** a close-up of two black hands on a black face reads as nothing (c12 s030 attempt) → keep such contacts in a medium shot against a lighter background, or rim-light the hands.
+- A `//` comment pasted into the middle of a one-line statement silently comments out the rest of the line (×2 in one round: the page hung; `setBare` never ran) → inline notes in one-liners are `/* … */`, and syntax-check plus look at the result after every scripted edit.
+- A spot light strong enough to "read" turns black skin white (60 → 16) → check dark-skinned hands inside every new light.
+- A prop that switches from "on the floor" to "in the hand" in one frame teleports → blend position and rotation over the grab (0.3 s).
+- (×4 now) the mid-line `//` comment again: it silently disabled the giant's pose in c09 s021, its lights in s018, and Bram's hand scale in c08 → after any scripted edit, grep the touched files for `;   // ` followed by more code on the same line (`grep -n ';   //.*;' file`) before rendering.
