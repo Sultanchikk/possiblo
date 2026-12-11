@@ -43,7 +43,7 @@ const CAST = [];
 const KFACE = { lilia3: 'happy, level, smile', lilia14: 'normal, raised, smile', lilia14_rain: 'normal, frown, dash', bram: 'normal, level, grim', vey: 'normal, sad, dash', vey_human: 'normal, sad, dash', mother: 'normal, level, smile',
   father: 'normal, level, smile', child: 'happy, raised, o', priest: 'normal, level, dash', plumber: 'normal, raised, dash', doctor: 'normal, level, dash', vey_mother: 'closed, sad, frown' };
 for (const [kind, x] of LINE) if (kind !== 'K') {
-  const base = kind === 'bram' ? CK.P0({ lean: 0.12, hp: -0.12, hz: 0.77, LH: [0.06, 0.26, 0.44], RH: [0.06, -0.26, 0.44] }) : CK.P0();
+  const base = kind === 'bram' ? CK.P0({ lean: 0.12, hp: -0.12, hz: 0.77 }) : CK.P0();
   CAST.push(CK.person(kind, { home: [V3(x, 0, 0), FACE_CAM], keys: [[0, base]], face: [[[0, KFACE[kind]]], [1.5 + x * 0.1, 4 + x * 0.2], []] }));
 }
 // lip-sync test: Lilia (14) says her first line in the face close-up (shot 3 starts at t=3)
