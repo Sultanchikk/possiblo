@@ -182,11 +182,11 @@ shot('s002', 2.6, (t, k) => {
   if (ins) look(ghc.clone().add(ap(J.Y, 0.9, -0.35, 0.05)), ghc.clone().add(V3(0, 0, -0.25)), 30); else look(J.hc.clone().add(ap(J.Y, 0.45, -0.95, -0.02)), hh.clone().lerp(J.hc, 0.45).lerp(ghc, 0.3 * ss((k - 0.4) / 0.6)).add(V3(0, 0, -0.06)), 28 + 6 * u - 4 * ss((k - 0.4) / 0.6));   /* drift toward the ghost as it appears so it sits inside the frame */
   forgeLive(t); FORGE_LIVE.hammer.visible = false; FORGE_LIVE.front.visible = true;
   // the ghost: Kirito as black meteorite iron standing on the floor; the boards splinter in a slow ring around him (two passes, the second at 35 %)
-  const g0 = ss((k - 0.95) / 0.5) * 0.62;   /* first the reflection in the striking face, then the ghost steps out of it */
+  const g0 = ss((k - 0.95) / 0.5) * 0.78;   /* first the reflection in the striking face, then the ghost steps out of it */
   chdGhosts(2, i => { if (i === 0) { kArmOnly(true); SPREAD.uRadius.value = 0; return; } kPose(t, [GH, K_ANV_YAW]); SNAP.visible = false; kArmOnly(false); setMat('meteor', null); SPREAD.uOrigin.value.copy(rig('K', story(t)).hip); SPREAD.uRadius.value = 3; SPREAD.uSeam.value = 0; faceMaterial(KC, 1, 'meteor'); }, [1, g0 * 0.8 + 0.0001]);
   kPose(t); SNAP.visible = true; kArmOnly(true); SPREAD.uRadius.value = 0; faceMaterial(KC, 0, null);
   forgeGrade(3);
-  if (g0 > 0.02) { const [hx, hy] = chdXY(ghc), [, hy2] = chdXY(ghc.clone().add(V3(0, 0, 0.17))), R = Math.abs(hy - hy2), r9 = rng(19);   /* the ghost's head as black meteorite iron: dark, silver crosshatch, metal eyes */
+  if (false && g0 > 0.02) { const [hx, hy] = chdXY(ghc),   /* round 1 (ch-c): the 2D crosshatch head disc read as a helmet; the 3D meteor-iron ghost carries it */ [, hy2] = chdXY(ghc.clone().add(V3(0, 0, 0.17))), R = Math.abs(hy - hy2), r9 = rng(19);   /* the ghost's head as black meteorite iron: dark, silver crosshatch, metal eyes */
     g.save(); g.globalAlpha = Math.min(1, g0 * 1.25); g.beginPath(); g.arc(hx, hy, R, 0, 7); g.clip(); const ig = g.createRadialGradient(hx - R * 0.3, hy - R * 0.4, R * 0.1, hx, hy, R); ig.addColorStop(0, '#5a606c'); ig.addColorStop(1, '#14161c'); g.fillStyle = ig; g.fillRect(hx - R, hy - R, 2 * R, 2 * R);
     g.strokeStyle = 'rgba(220,228,245,.55)'; g.lineWidth = Math.max(1, R * 0.03); for (const a of [0.52, -0.52, 1.57]) for (let i = 0; i < 14; i++) { const ox = hx + (r9() - 0.5) * 2 * R, oy = hy + (r9() - 0.5) * 2 * R, L = R * (0.2 + r9() * 0.5); g.beginPath(); g.moveTo(ox - Math.cos(a) * L, oy - Math.sin(a) * L); g.lineTo(ox + Math.cos(a) * L, oy + Math.sin(a) * L); g.stroke(); }
     for (const ex of [-0.32, 0.18]) { const eg = g.createRadialGradient(hx + ex * R, hy - 0.05 * R, 0, hx + ex * R, hy - 0.05 * R, R * 0.16); eg.addColorStop(0, '#ffffff'); eg.addColorStop(0.5, '#c8d4ea'); eg.addColorStop(1, 'rgba(120,130,150,0)'); g.fillStyle = eg; g.beginPath(); g.ellipse(hx + ex * R, hy - 0.05 * R, R * 0.13, R * 0.17, 0, 0, 7); g.fill(); }
@@ -359,7 +359,7 @@ shot('s014', 0, (t, k) => {
     poseGlove(GLV.L, nailP.clone().addScaledVector(d, 0.065), d, V3(0, -1, 0.1).normalize(), 0.75); }   /* hangs limp by the cuff, fingers folded: an empty glove, not a hand */
   jars(t);
   const sh = k > 1.25 ? 0.012 * Math.sin(k * 55) * Math.min(1, (k - 1.25) * 3) : 0;
-  look(V3(-0.15 + sh, 3.25, 1.55 + sh), V3(0.1, 5.7, 1.62), 26);   /* wide enough for all three: his hands stripping the glove, the nail, and the jar shelf that walks off in the quake */
+  look(V3(0.1 + sh, 3.95, 1.78 + sh), V3(0.2, 5.75, 1.92), 30);   /* round 1 (ch-c): tighter: the glove on the nail reads (it was a speck in the wide) */   /* wide enough for all three: his hands stripping the glove, the nail, and the jar shelf that walks off in the quake */
   forgeOut(t, 13, { moon: V3(0.9, 5.2, 0.9) });   // the moon patch below the nail: the hung glove must not glow like a lamp
   chdDOF(W * 0.5, H * 0.45, W * 0.45, H * 0.45, 4);
   if (t >= T.glOff) { const [gx, gy] = chdXY(GLV.L.position || nailP); g.save(); g.globalCompositeOperation = 'multiply'; const gr = g.createRadialGradient(gx, gy, 0, gx, gy, H * 0.16); gr.addColorStop(0, 'rgb(150,146,160)'); gr.addColorStop(1, 'rgb(255,255,255)'); g.fillStyle = gr; g.fillRect(gx - H * 0.2, gy - H * 0.2, H * 0.4, H * 0.4); g.restore(); }   // the white glove blooms in the moon patch: bring it down to the wall's value
