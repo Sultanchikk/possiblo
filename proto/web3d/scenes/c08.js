@@ -94,7 +94,7 @@ const T = {
 // ---------------------------------------------------------------- Vey: enters crouched, straightens hunched under the ceiling, reaches for the nail, flinches, takes the anvil, is punched
 const VB = P0({ lean: 0.5, hz: 0.62, hp: -0.35, LF: [0.18, 0.16], RF: [-0.2, -0.16], LH: [0.2, 0.25, 0.68], RH: [0.2, -0.25, 0.68] });
 const vReach = PK(VB, { RH: [0.62, -0.05, 1.22], RHc: CURL.open, RHr: 1.2, hp: -0.55, twist: -0.2 });
-const vKeys = [[0, PK(VB, { lean: 0.75, hz: 0.48, hp: -0.1 })], [T.crouch + 0.4, PK(VB, { lean: 0.75, hz: 0.48, hp: -0.1 })], [at('s002a') - 0.05, VB, 'io'], [T.reach + 0.35, vReach, 'out'],
+const vKeys = [[0, PK(VB, { lean: 0.75, hz: 0.48, hp: -0.1 })], [T.crouch + 0.1, PK(VB, { lean: 0.75, hz: 0.48, hp: -0.1 })], [at('s002a') - 0.05, VB, 'io'], [T.reach + 0.35, vReach, 'out'],
   [T.strike, vReach], [T.strike + 0.07, PK(vReach, { RH: [0.48, -0.25, 1.05], hp: -0.3, twist: -0.05, RHc: CURL.fist }), 'snap'], [T.strike + 0.5, PK(vReach, { RH: [0.45, -0.28, 0.98], RHc: CURL.fist })],
   [T.slap - 0.12, PK(VB, { RH: [0.55, -0.35, 0.72], RHc: CURL.open, lean: 0.62, hz: 0.56 }), 'io'], [T.slap, PK(VB, { RH: [0.52, -0.3, 0.66], RHc: CURL.open, RHr: 1.4, lean: 0.66, hz: 0.55 }), 'snap'],
   [T.take + 0.5, PK(VB, { RH: [0.52, -0.3, 0.66], RHc: CURL.grip, RHr: 1.4, lean: 0.6, hz: 0.58, hp: -0.1 })],
@@ -103,7 +103,7 @@ const vKeys = [[0, PK(VB, { lean: 0.75, hz: 0.48, hp: -0.1 })], [T.crouch + 0.4,
   [T.swing + 0.25, PK(VB, { RH: [0.6, 0.15, 0.85], RHc: CURL.fist, lean: 0.55, twist: 0.4 }), 'in'], [at('s003'), PK(VB, { RH: [0.1, -0.32, 0.62], RHc: CURL.fist, lean: 0.45 }), 'io'], [99, PK(VB, { RH: [0.1, -0.32, 0.62], RHc: CURL.fist, lean: 0.45 })]];
 VY.keys = vKeys;
 VY.home = t => t < at('s002a') ? [V3(3.6, 1.95, 0), Math.PI - 0.2] : [V_POS, V_YAW];
-VY.s = t => t < T.take ? 1.7 : lerp(1.7, 1.88, ss((t - T.take) / 0.45));
+VY.s = t => t < T.take ? 1.95 : lerp(1.95, 2.12, ss((t - T.take) / 0.45));   // ~3.4 m, ~3.7 m once iron: he has to stoop under the beams
 const V_FACE = [[[0, 'normal, level, dash'], [T.strike + 0.03, 'wide, raised, o', 0.04], [T.strike + 0.5, 'rage, frown, zigzag', 0.2], [T.take, 'normal, frown, dash', 0.3], [T.punch + 0.03, { open: 1.5, lid: 0, lidB: 0, tilt: 0, pup: 0.45, by: 0.135, bin: 0.012, bout: 0.004, arch: 0.02, mouth: 'o' }, 0.04],
   [T.punch + 0.45, 'normal, sad, dash', 0.3], [at('s009'), 'normal, sad, sad'], [at('s013', 1.2), 'normal, sad, sad'], [at('s013', 2.2), 'normal, sad, dash', 0.4]],
   [1.9, at('s003', 1.0), at('s010', 1.0), at('s013', 0.8), at('s013', 3.0)], [[0, 0.3, -0.2], [T.reach - 0.1, -0.2, 0.6], [T.strike, 0.4, -0.3], [T.slap - 0.15, 0.3, -0.7], [T.punch, 0.2, -0.4], [at('s013', 0.9), -0.7, 0], [at('s013', 2.0), 0.3, 0.3]]];
@@ -305,7 +305,7 @@ shot('s007', 2.1, (t, k) => {
 // s009: the town at night: LOW in a puddle behind him, the iron giant walks up the road toward the mountain, empty hands, steaming
 function veyRoad(t, y0, speed) { VY.home = [V3(0.3, y0 + speed * (t - y0 * 0), townZ(y0)), Math.PI / 2]; }
 const VWALK = (t0, y0) => t => { const ph = (t - t0) * 1.6 * Math.PI, y = y0 + (t - t0) * 1.1; return { home: [V3(0.4, y, townZ(y)), Math.PI / 2], pose: PK(VB, { lean: 0.22, hz: 0.74 + 0.02 * Math.cos(2 * ph), hp: -0.15, LF: [0.25 * Math.sin(ph), 0.16], RF: [-0.25 * Math.sin(ph), -0.16], LFz: 0.08 * Math.max(0, Math.sin(ph)), RFz: 0.08 * Math.max(0, -Math.sin(ph)), LH: [0.1 - 0.15 * Math.sin(ph), 0.3, 0.7], RH: [0.1 + 0.15 * Math.sin(ph), -0.3, 0.7], LHc: CURL.relax, RHc: CURL.open }) }; };
-function veyOut(t, w) { const s = w(t); VY.home = s.home; VY.keys = [[0, s.pose]]; VY.s = 1.88; chdVis(VY, true); for (const m of VEY_CONC) m.material = IRON; castFace(VY, V_FACE, [], t); VY._c.clear(); CK.pose(VY, t);
+function veyOut(t, w) { const s = w(t); VY.home = s.home; VY.keys = [[0, s.pose]]; VY.s = 2.12; chdVis(VY, true); for (const m of VEY_CONC) m.material = IRON; castFace(VY, V_FACE, [], t); VY._c.clear(); CK.pose(VY, t);
   const J = CK.rigC(VY, t), el = J.elR, wr = J.wrR, d = wr.clone().sub(el), nrm = ap(J.Mc, 1, 0, 0).addScaledVector(ap(J.Mc, 0, -1, 0), 0.6); nrm.addScaledVector(d.clone().normalize(), -nrm.dot(d.clone().normalize())); nrm.normalize();
   DENT.visible = true; DENT.position.copy(el.clone().addScaledVector(d, 0.35)).addScaledVector(nrm, 0.07 * 1.3 * 0.93 * J.s); DENT.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(d.clone().normalize(), nrm.clone().cross(d).normalize(), nrm)); DENT.scale.setScalar(J.s / 1.4);
   chdSteam(t, [{ p: () => J.neck.clone(), n: 16, life: 1.6, rise: 1.0, spread: 0.25, size: 0.45, op: 0.3, jit: 0.9, seed: 8 }, { p: () => J.hip.clone(), n: 10, life: 1.4, rise: 0.9, spread: 0.2, size: 0.4, op: 0.25, jit: 0.7, seed: 12 }]);
