@@ -639,7 +639,7 @@ shot(28.76, 30.27, 'driveway', (k, d) => {
 const JET = V3(-0.15, 2.6, 0.605), JPL_AT = V3(-0.45, 2.95, 0.63), JPL_TOUCH = V3(-0.32, 2.92, 0.655);
 const KJ = [[0, add(KST, { hz: 0.5, lean: 0.5, hp: 0.15, LF: [0.12, 0.16], RF: [-0.2, -0.14], LH: [0.45, 0.16, 0.55], RH: [0.2, -0.3, 0.62], cL: 0.85, ixL: 1, prL: 1.5, wfL: 0.2, poleL: [-0.2, 1, -0.6] })], [9, KST]];
 const JH = [JET, Math.PI / 2 + 0.4]; fitTip(KJ, 0, 'L', JH, JPL_TOUCH); KJ[1][1] = Object.assign({}, KJ[0][1]);
-const FLOAT_H = [V3(-1.45, 3.05, -0.08), Math.PI / 2 - 0.4];
+const FLOAT_H = [V3(-2.1, 3.1, -0.08), Math.PI / 2 - 0.4];
 const LJET = [V3(-0.62, 0.9, 0.605), Math.PI - 0.25];
 const LSIT_J = P0({ hz: 0.12, hx: -0.12, lean: 0.12, LF: [0.38, 0.13], RF: [0.36, -0.13], LFz: -0.5, RFz: -0.52, LH: [0.2, 0.2, 0.75], RH: [0.25, -0.18, 0.8], LHc: CURL.hold, RHc: CURL.pinch });
 // ---- s019 (30.27-31.67) wide: touch_count on a plank on the jetty, then he tips stiffly into the lake and floats face up
@@ -647,12 +647,12 @@ shot(30.27, 31.67, 'lake', (k, d) => {
   PROP.jplank.visible = true; PROP.jplank.position.copy(JPL_AT); PROP.jplank.rotation.z = 0.3;
   const flood = k < 0.6 ? 0 : 2.1 * EASE.io(clamp((k - 0.6) / 0.3, 0, 1));
   if (k < 0.85) K(k, JH, KJ, [[[0, 'focus'], [0.62, 'shock', 0.06]], [], [[0, 0.3, -0.8]]], { bareL: true, mat: ['wood', null, flood, 'tipL'] });
-  else { const u = clamp((k - 0.85) / 0.4, 0, 1), f = EASE.in(u); const H0 = JET.clone().lerp(FLOAT_H[0], f); H0.z = lerp(JET.z, -0.08, f) + Math.sin(Math.PI * u) * 0.2;
-    K(k, [H0, lerp(JH[1], FLOAT_H[1], f)], [[0, add(KJ[0][1], { pitch: -Math.PI / 2 * f, air: f, hz: lerp(0.5, 0.18, f), lean: lerp(0.5, 0, f) })]], [[[0, 'shock']], [], []], { bareL: true, mat: ['wood', null, 60, V3(0, 0, -9)] }); }
+  else { const u = clamp((k - 0.85) / 0.4, 0, 1), f = EASE.in(u); const H0 = JET.clone().lerp(FLOAT_H[0], f); H0.z = lerp(JET.z, -0.08, f) + Math.sin(Math.PI * u) * 0.45;   /* hops clear of the deck edge (x -0.95) */
+    K(k, [H0, lerp(JH[1], FLOAT_H[1], f)], [[0, add(KST, { pitch: -Math.PI / 2 * f, air: f, LH: [0.02, 0.22, 0.45], RH: [0.02, -0.22, 0.45] })]]   /* stiff as a plank: straight legs, arms at the sides */, [[[0, 'shock']], [], []], { bareL: true, mat: ['wood', null, 60, V3(0, 0, -9)] }); }
   const LJ = L(k, LJET, [[0, LSIT_J]], [[[0, 'normal, level, dash'], [0.9, 'normal, raised, o', 0.1]], [0.4], [[0, 0.6, -0.3]]], { ht: holdBook({ x: 0.3, z: 0.3 }) }); placeBook(LJ, { x: 0.3, z: 0.3 });
-  look(V3(2.6, -3.6, 1.5), V3(-0.6, 2.6, 0.6), 24);
+  { const u = EASE.io(clamp(k / 1.2, 0, 1)); look(V3(lerp(-3.9, -4.1, u), lerp(0.4, 0.5, u), lerp(1.3, 1.2, u)), V3(lerp(-0.7, -1.1, u), 2.85, 0.75), 21); }   /* from the water: he falls toward us, whole body in frame */
   if (k < 0.85) over(() => FXC.touchCount(k, { t0: 0, at: JPL_TOUCH, r: 90, ticks: [0.15, 0.35, 0.55], tint: '#e8c090' }));
-  if (k > 1.2) over(() => { const [x, y] = P2(FLOAT_H[0]), u = (k - 1.2) / 0.3; g.save(); g.fillStyle = `rgba(240,250,255,${0.9 * (1 - u)})`; for (let i = 0; i < 16; i++) { const a = -Math.PI * (i / 15), r = 40 + 160 * u; g.beginPath(); g.arc(x + Math.cos(a) * r, y + Math.sin(a) * r * 0.9 - 60 * u, 9 * (1 - u) + 3, 0, 7); g.fill(); } g.restore(); });
+  if (k > 1.25) over(() => { const [x, y] = P2(FLOAT_H[0]), u = (k - 1.25) / 0.3;   /* the splash starts when he hits the water */ g.save(); g.fillStyle = `rgba(240,250,255,${0.9 * (1 - u)})`; for (let i = 0; i < 16; i++) { const a = -Math.PI * (i / 15), r = 40 + 160 * u; g.beginPath(); g.arc(x + Math.cos(a) * r, y + Math.sin(a) * r * 0.9 - 60 * u, 9 * (1 - u) + 3, 0, 7); g.fill(); } g.restore(); });
   over(() => LAKE.glitter(30.27 + k));
 });
 // ---- s020 (31.67-35.02) insert: wood grain and a knot spread over his cheek | top-down from high: a tiny stiff wooden boy drifting in the glitter | close: a duck lands on his chest, turns twice, settles; his eyes slide to it
