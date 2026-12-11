@@ -142,10 +142,10 @@ const TW = {};
   for (let k = 1; k < 12; k++) { const u = k / 12; forgeRod(V3(-4.6 - 0.82 * u, ly - 0.22, townZ(ly) + 4.4 * u), V3(-4.6 - 0.82 * u, ly + 0.22, townZ(ly) + 4.4 * u), 0.018, wd, 0.003); }
   for (let k = 0; k < 6; k++) box(1.8, 0.16, 0.05, wd, [-3.9, 9.3 + k * 0.05, townZ(9.3) + 0.03 + k * 0.05], 0.004);
   TW.ladderY = ly; }
-TW.roofer = CK.townsfolk(81, { umbrella: false, female: false, home: [V3(-4.95, TW.ladderY + 0.05, townZ(TW.ladderY) + 2.6), Math.PI], keys: CK.hammerKeys(P0({ lean: 0.1, LH: [0.3, 0.2, 1.3], LHc: CURL.grip }), [2.3, 2.62, 2.94], { hit: [0.42, -0.08, 1.55], up: [0.15, -0.3, 1.95] }),
+TW.roofer = CK.townsfolk(81, { umbrella: false, female: false, home: [V3(-4.95, TW.ladderY + 0.05, townZ(TW.ladderY) + 2.6), Math.PI], keys: CK.hammerKeys(P0({ lean: 0.1, LH: [0.3, 0.2, 1.3], LHc: CURL.grip }), [2.3, 2.62, 2.94], { hit: [0.42, -0.08, 1.5], up: [0.15, -0.3, 1.78] }),
   face: [[[0, 'normal, level, smile']], [2.5], []] });
 TW.roofer.held.R = CK.hammerProp(); TW.roofer.grip = { R: true };
-TW.kid = CK.person('child', { id: 'T', home: [V3(-3.9, TW.ladderY - 0.6, townZ(TW.ladderY - 0.6)), Math.PI - 0.4], keys: [[0, P0({ RH: [0.1, -0.12, 1.55], RHc: CURL.pinch, LH: [0.05, 0.22, 0.7], hp: -0.5 })]], face: [[[0, 'happy, raised, smile']], [2.8], [[0, 0, 0.8]]] });
+TW.kid = CK.person('child', { id: 'T', home: [V3(-3.9, TW.ladderY - 0.6, townZ(TW.ladderY - 0.6)), Math.PI - 0.4], keys: [[0, P0({ hz: 0.76, RH: [0.22, -0.16, 1.22], RHc: CURL.pinch, LH: [0.05, 0.22, 0.7], hp: -0.5 })]], face: [[[0, 'happy, raised, smile']], [2.8], [[0, 0, 0.8]]] });
 SETS.town.push(...scene.children.filter(o => !before.has(o) && o.isMesh));
 // ================================================================ the stone hill in the river (same cooled giant as c12), moss now growing in its cracks
 const GI = CK.lavaGiant({ home: [V3(-17.6, 3.2, -10.9), 0.14], keys: [[0, P0({ idle: 0, hz: 0.78, lean: 0.62, hp: 0.5, twist: 0.1, roll: -0.08, LF: [0.1, 0.16], RF: [-0.05, -0.16],
@@ -166,8 +166,8 @@ for (const m of [...GI.all, ...GI.lumps.map(L => L.m)]) if (!SETS.river.includes
 const KIDS = [];
 { const spots = [[SUM.x + 1.2, SUM.y + 2.6, 'climb', 0], [SUM.x - 0.6, SUM.y + 3.6, 'climb', 0.5], [SUM.x, SUM.y, 'sit', 0]];
   spots.forEach(([x, y, kind, ph], i) => { const z = topAt(x, y), yaw = kind === 'sit' ? 0.14 + 1.9 : Math.atan2(SUM.y - y, SUM.x - x);
-    const keys = kind === 'sit' ? [[0, P0({ hz: 0.34, lean: 0.1, LF: [0.32, 0.12], RF: [0.3, -0.12], LH: [0.1, 0.25, 0.42], RH: [0.1, -0.25, 0.42], LHc: CURL.relax, RHc: CURL.relax, hp: -0.15 })]]
-      : (t => { const c = Math.sin((t + ph) * Math.PI * 2 * 0.9); return P0({ hz: 0.62, lean: 0.7, hp: -0.4, LH: [0.42, 0.18, 0.9 + 0.12 * c], RH: [0.42, -0.18, 0.9 - 0.12 * c], LHc: CURL.grip, RHc: CURL.grip, LF: [-0.1 + 0.08 * c, 0.1], RF: [-0.1 - 0.08 * c, -0.1], LFz: 0.08 * Math.max(0, c), RFz: 0.08 * Math.max(0, -c), poleL: [-0.2, 1, -1], poleR: [-0.2, -1, -1] }); });
+    const keys = kind === 'sit' ? [[0, P0({ hz: 0.34, lean: 0.1, LF: [0.32, 0.12], RF: [0.3, -0.12], LH: [0.28, 0.17, 0.8], RH: [0.28, -0.17, 0.8], LHc: CURL.relax, RHc: CURL.relax, hp: -0.15 })]]
+      : (t => { const c = Math.sin((t + ph) * Math.PI * 2 * 0.9); return P0({ hz: 0.62, lean: 0.7, hp: -0.4, LH: [0.42, 0.18, 0.9 + 0.12 * c], RH: [0.42, -0.18, 0.9 - 0.12 * c], LHc: CURL.grip, RHc: CURL.grip, LF: [-0.1 + 0.08 * clamp((c - 0.3) / 0.7, 0, 1), 0.1], RF: [-0.1 + 0.08 * clamp((-c - 0.3) / 0.7, 0, 1), -0.1], ...(c > 0.0 ? { _stepL: [[0, 0], [1, 0], 0] } : {}), ...(c < 0.0 ? { _stepR: [[0, 0], [1, 0], 0] } : {}),   /* a planted foot does not slide */ LFz: 0.08 * Math.max(0, c), RFz: 0.08 * Math.max(0, -c), poleL: [-0.2, 1, -1], poleR: [-0.2, -1, -1] }); });
     KIDS.push(CK.person('child', { id: 'K' + i, s: 0.62 + i * 0.03, home: [V3(x, y, z), yaw], keys, face: [[[0, kind === 'sit' ? 'happy, raised, smile' : 'normal, raised, smile']], [7.6 + i * 0.4], [[0, 0, 0.6]]] })); }); }
 // ================================================================ the forge cast
 // Vey at the bellows (human, bare hands, the concrete patch on his collarbone): pumps too hard, ash in his face, a child brings him a broken toy horse
@@ -176,21 +176,21 @@ const pump = t => { const k = t < 14.25 ? (t - 13.77) * 2.4 : t < 15.9 ? 1.15 + 
 const BEL_END = () => BEL.localToWorld(V3(0.9, 0, 0.21));
 const VH = CK.person('vey_human', { id: 'F', home: [VP, Math.PI + 0.12] });
 VH.keys = t => { const p = pump(t), puff = env(t, 14.3, 14.95, 0.1), turn = ss((t - 15.25) / 0.4);
-  return P0({ hz: 0.78 - 0.05 * p, lean: 0.32 + 0.12 * p - 0.25 * puff, hp: 0.3 - 0.3 * puff + 0.1 * turn, hyw: -0.9 * turn - 0.2 * puff, twist: -0.3 * turn, LHc: CURL.grip, RHc: t > 16.5 ? CURL.cup : CURL.grip,
+  return P0({ yaw: 2.25 * turn, hz: 0.78 - 0.05 * p - 0.1 * turn, lean: 0.32 + 0.12 * p - 0.25 * puff + 0.08 * turn, hp: 0.3 - 0.3 * puff + 0.25 * turn, hyw: 0.2 * turn - 0.2 * puff, twist: 0.1 * turn,   /* he turns his whole body to the child */ LHc: CURL.grip, RHc: t > 16.5 ? CURL.cup : CURL.grip,
     LH: [0.42, 0.14, 0.95], RH: [0.42, -0.14, 0.95], poleL: [-0.3, 0.8, -1], poleR: [-0.3, -0.8, -1], LF: [0.08, 0.12], RF: [-0.1, -0.12] }); };
 VH.face = [[[0, 'normal, level, dash'], [14.32, 'closed, frown, grim', 0.06], [14.95, 'normal, raised, dash', 0.2], [15.3, 'normal, raised, smile', 0.3], [16.8, 'normal, sad, smile', 0.3]], [13.9, 15.05, 15.2, 18.5, 22.4], [[13.8, 0.2, -0.5], [15.0, 0.6, -0.3], [15.4, 0.5, -0.6]]];
-CK.hold(VH, 'L', t => [BEL_END().add(V3(0.02, 0.06, 0.03)), 1]);
-CK.hold(VH, 'R', t => { const tk = ss((t - 15.45) / 0.45); return [lerpV(BEL_END().add(V3(0.02, -0.08, 0.03)), CF_TOY().add(V3(0.02, 0, -0.03)), tk), 1]; });
+CK.hold(VH, 'L', t => [BEL_END().add(V3(0.02, 0.06, 0.03)), 1 - ss((t - 15.25) / 0.4)]);   // lets go of the bellows as he turns
+CK.hold(VH, 'R', t => { const tk = ss((t - 15.45) / 0.45); return [lerpV(BEL_END().add(V3(0.02, -0.08, 0.03)), CF_TOY(Math.min(t, 16.95)).add(V3(0.02, 0, -0.03)).add(V3(0, 0, 0.12 * ss((t - 16.95) / 0.4))), tk), 1]; });   // after the hand-over he keeps the toy (lifts it a little)
 // the forge child: walks in from the middle of the room with the horse held up in both hands
 const CF = CK.person('child', { id: 'F' });
-const CF_HOME = V3(-1.55, 3.05, 0), CF_TO = V3(-2.38, 3.62, 0), CF_YAW = Math.atan2(CF_TO.y - CF_HOME.y, CF_TO.x - CF_HOME.x), CF_D = CF_TO.distanceTo(CF_HOME) / 0.6;
+const CF_HOME = V3(-1.55, 3.05, 0), CF_TO = V3(-2.62, 3.72, 0), CF_YAW = Math.atan2(CF_TO.y - CF_HOME.y, CF_TO.x - CF_HOME.x), CF_D = CF_TO.distanceTo(CF_HOME) / 0.6;
 CF.home = [CF_HOME, CF_YAW];
-CF.keys = CK.walkKeys(14.3, 0, 3, { L: CF_D * 0.42, T: 0.32, base: P0({ hp: -0.25, LH: [0.18, 0.06, 1.0], RH: [0.18, -0.06, 1.0], LHc: CURL.hold, RHc: CURL.hold }) })
+CF.keys = CK.walkKeys(14.3, 0, 4, { L: CF_D * 0.32, T: 0.25, base: P0({ hz: 0.73, hp: -0.25, LH: [0.18, 0.06, 1.0], RH: [0.18, -0.06, 1.0], LHc: CURL.hold, RHc: CURL.hold }) })
   .map(k => [k[0], PK(k[1], { LH: [0.2, 0.06, 1.02], RH: [0.2, -0.06, 1.02], LHc: CURL.hold, RHc: CURL.hold }), k[2]]);
-{ const last = CF.keys[CF.keys.length - 1][1]; CF.keys.push([15.5, PK(last, { LH: [0.34, 0.05, 1.22], RH: [0.34, -0.05, 1.22], hp: -0.45 })], [16.9, PK(last, { LH: [0.36, 0.05, 1.24], RH: [0.36, -0.05, 1.24], hp: -0.45 })],
+{ const last = CF.keys[CF.keys.length - 1][1]; CF.keys.push([15.5, PK(last, { LH: [0.36, 0.05, 1.28], RH: [0.36, -0.05, 1.28], hp: -0.5, lean: 0.08 })], [16.9, PK(last, { LH: [0.38, 0.05, 1.3], RH: [0.38, -0.05, 1.3], hp: -0.5, lean: 0.08 })],   /* the toy held up high to the tall man */
   [17.3, PK(last, { LH: [0.12, 0.2, 0.8], RH: [0.12, -0.2, 0.8], LHc: CURL.relax, RHc: CURL.relax, hp: -0.4 }), 'io']); }
 CF.face = [[[0, 'normal, raised, smile'], [16.9, 'happy, raised, smile', 0.2]], [14.6, 16.2], [[14.3, 0, 0.5], [15.4, 0.2, 0.9]]];
-const CF_TOY = () => { CK.rigC(CF, curT); const J = CK.rigC(CF, curT); return J.wrL.clone().lerp(J.wrR, 0.5).add(ap(J.Mc, 0.07, 0, 0.03)); };
+const CF_TOY = (tt = curT) => { const J = CK.rigC(CF, tt); return J.wrL.clone().lerp(J.wrR, 0.5).add(ap(J.Mc, 0.07, 0, 0.03)); };
 // Lilia at the bench (no gloves now): writes No. 148, underlines it, glances across the forge; later shows the empty line; laughs at the end
 const LIL = CK.person('lilia14', { home: [LB, 0], bare: ['L', 'R'] });
 const LS = P0({ hz: 0.53, lean: 0.25, hp: 0.45, LF: [0.38, 0.12], RF: [0.4, -0.12], LH: [0.42, 0.14, 0.95], RH: [0.44, -0.08, 0.96], RHc: CURL.pinch, LHc: CURL.relax, poleR: [-0.3, -1, -0.6], poleL: [-0.3, 1, -0.6] });
@@ -198,7 +198,7 @@ const wr = (t, a, b) => { const u = tr(t, a, b); return [0.44 + 0.0 * u, -0.14 +
 LIL.keys = t => {
   if (t < 26) { const look = env(t, 20.45, 21.75, 0.25); let RH = t < 18.9 ? wr(t, 17.6, 18.85) : t < 19.6 ? [0.44 + 0.0, -0.14 + 0.18 * tr(t, 19.0, 19.45), 0.952] : [0.4, -0.06, 0.96];
     return PK(LS, { RH, hp: 0.45 - 0.55 * look, hyw: 1.0 * look, twist: 0.2 * look, lean: 0.25 - 0.12 * look }); }
-  if (t < 41) { const up = ss((t - 38.6) / 0.35); return PK(LS, { hz: lerp(0.53, 0.82, up), lean: lerp(0.25, 0.05, up), hp: lerp(0.3, -0.05, up), yaw: -1.5 * up, LF: [lerp(0.38, 0.04, up), 0.12], RF: [lerp(0.4, -0.04, up), -0.12],
+  if (t < 41) { const up = ss((t - 38.6) / 0.35); return PK(LS, { hz: lerp(0.53, 0.82, up), lean: lerp(0.25, 0.05, up), hp: lerp(0.3, -0.05, up), yaw: -1.5 * up, LF: [lerp(0.38, 0.04, up), 0.12], RF: [lerp(0.4, -0.04, up), -0.12], LFz: 0.06 * Math.sin(Math.PI * up), RFz: 0.06 * Math.sin(Math.PI * up), ...(up > 0.001 && up < 0.999 ? { _stepL: [[0, 0], [1, 0], 0], _stepR: [[0, 0], [1, 0], 0] } : {}),   /* QA: a step, not a slide */   /* the feet step off the rung (no slide) */
     LH: [lerp(0.42, 0.34, up), lerp(0.14, 0.15, up), lerp(0.95, 1.32, up)], RH: [lerp(0.44, 0.34, up), lerp(-0.08, -0.15, up), lerp(0.96, 1.32, up)], RHc: up > 0.5 ? CURL.hold : CURL.pinch, LHc: up > 0.5 ? CURL.hold : CURL.relax }); }
   const lau = Math.max(0, Math.sin((t - 44.1) * 18)) * env(t, 44.0, 45.0, 0.1); return PK(LS, { hp: 0.1 - 0.15 * lau, hyw: -0.8, twist: -0.3, lean: 0.12 - 0.05 * lau, RH: [0.3, -0.2, 0.85], RHc: CURL.relax, LH: [0.1, 0.32, 1.12], LHc: CURL.relax }); };
 LIL.face = [[[0, 'normal, level, smile'], [17.6, 'normal, level, dash', 0.2], [19.0, 'normal, level, smile', 0.2], [20.45, 'normal, raised, smile', 0.25], [38.6, 'happy, raised, smile', 0.2], [43.9, 'happy, raised, o', 0.1], [44.5, 'happy, raised, smile', 0.15]],
@@ -263,8 +263,8 @@ const SHOTS = [
   { id: 's007', a: 10.49, b: 12.6, set: 'forge', v: 'day', who: ['K'], dof: 1, cam: u => { const J = rig('K', 11), m = J.wrR.clone().lerp(J.elR, 0.1 + 0.8 * EASE.io(u)); return [m.clone().add(V3(0.46, 0.6, 0.2)), m, 36]; } },
   { id: 's008', a: 12.6, b: 13.77, set: 'forge', v: 'day', who: ['K', 'VH', 'LIL'], cam: u => [KF.clone().add(V3(0.95, 1.85, 1.35)), KF.clone().add(V3(0, 0, 1.2)), 30] },
   { id: 's009', a: 13.77, b: 15.87, set: 'forge', v: 'day', who: ['VH', 'CF', 'K'], cam: u => [VP.clone().add(V3(-1.15, -1.45, 1.3)), VP.clone().add(V3(0.05, 0.05, 1.05)), 30] },
-  { id: 's010', a: 15.87, b: 16.7, set: 'forge', v: 'day', who: ['VH', 'CF'], dof: 1, cam: u => { const e = BEL_END(); return [e.clone().add(V3(0.6, -0.5, 0.38)), e, 36]; } },
-  { id: 's011', a: 16.7, b: 17.52, set: 'forge', v: 'day', who: ['VH', 'CF'], dof: 1, cam: u => { const p = PR.horse.position.clone(); return [p.clone().add(V3(0.45, -0.42, 0.2)), p, 40]; } },
+  { id: 's010', a: 15.87, b: 16.7, set: 'forge', v: 'day', who: ['VH', 'CF'], dof: 1, cam: u => { const e = CF_TOY(curT); return [e.clone().add(V3(0.45, 0.62, 0.22)), e.clone().add(V3(-0.1, 0.0, 0.1)), 38]; } },
+  { id: 's011', a: 16.7, b: 17.52, set: 'forge', v: 'day', who: ['VH', 'CF'], dof: 1, cam: u => { const p = PR.horse.position.clone(); return [p.clone().add(V3(0.32, 0.48, 0.26)), p, 40]; } },
   { id: 's012', a: 17.52, b: 18.92, set: 'forge', v: 'day', who: ['LIL'], dof: 1, cam: u => [BOOK.clone().add(V3(0.2, -0.02, 0.5)), BOOK.clone().add(V3(0, 0.02, 0)), 40] },
   { id: 's013', a: 18.92, b: 20.4, set: 'forge', v: 'day', who: ['LIL'], cam: u => [LB.clone().add(V3(-0.25, -1.55, 1.2)), LB.clone().add(V3(0.3, 0.05, 0.92)), 28] },
   { id: 's014', a: 20.4, b: 21.8, set: 'forge', v: 'day', who: ['LIL'], dof: 1, cam: u => { const h = CK.rigC(LIL, 21.1).hc; return [h.clone().add(V3(-0.45, 0.95, 0.04)), h.clone().add(V3(0, 0, -0.02)), 36]; } },
