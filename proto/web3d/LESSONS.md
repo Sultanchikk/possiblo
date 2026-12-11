@@ -78,3 +78,16 @@ Every session adds what it learned here, so the next session starts smarter. New
 - **Cast design flaws show up in every chunk:** Bram's fringe read as a mouth on the back of his skull (now bald); the lava giant read as a blob with one eye; the whole steel upper arm read as a plank (now the deltoid cap only). Run a critic on the cast sheet before the chunks.
 - **Renders:** no 30 fps video until a chunk is at reference (clean critic + clean QA, user 03:42). Polish from stills and 3 fps still strips.
 - **Parallel renders:** a crashed job left a silent hole. render_par.sh now fails loudly; `node` in a loop needs `< /dev/null`.
+
+## Chunks c01-c04 (ch-b, 2026-12-11): mistakes critics and QA caught, with the rule
+- A shot looked right in my own stills but the story beat was missing (cup fell UNDER the table; father "heaving" with hands at his sides; hammer 20-30 cm short of the arm on DONGG) → for every contact beat, check the contact point is in frame and touching; for strikes use a fit loop (pose, measure the tool face, correct the hand target) → c04 `Bhit`.
+- Hold targets must be on skin, not cloth: Lilia gripped the cuff → hold the palm, check the sleeve stays to the wrist in inserts (a rolled sleeve read as a band on a bare arm).
+- A mid-line `// comment` placed by a sed edit swallowed the rest of the line (keys, poses) twice → use `/* */` when appending notes to a code line, never `//`.
+- Foreground blockers: the subject's own huge head, a parent's back, a bench edge, a set prop near the lens → in every still ask "what fills the bottom/left third?"; reframe or hide.
+- Dark sets + dark skin + dark materials = unreadable inserts → add a local key/rim light (point light near the subject) for every hand insert; daylight shots need real sky light (HemisphereLight 0 made "July noon" read as night).
+- Reverse angles at the door: the camera ended inside a wall twice → check the set plan (a top view still) before placing a camera in a narrow room.
+- Continuity of a frozen pose: the brass statue's arm on the handle must be identical in every shot of the freeze; wide shots used the pre-freeze pose → lock the pose for the whole beat and verify in each camera.
+- A material front (sphere from a fingertip) leaks onto the torso/legs when the hand hangs at the hip → limit it to the arm (kmat `uArmA/B/C/R` capsule).
+- Walking a character by moving `home` without walk keys = FOOT_SLIDE; changing `home` when a weight switches on = FOOT_SLIDE → keep homes constant inside a shot.
+- Comedy needs scale: "far too big gloves" were normal size; Vey (3 m) next to nobody; giant only 2x Kirito → always put a scale reference in frame and exaggerate the prop.
+- Contact sheets: my 3x4 sheet cropped the last row (critics rebuilt it) → check the sheet size matches the grid before sending it to a critic.
