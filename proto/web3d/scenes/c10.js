@@ -181,8 +181,8 @@ SHOT.s003 = (t, tl) => { kUse('s003'); CROWD_ON = 's003'; LIL_ON = true; LIL.hom
 let CONTACT = V3();
 const TC1 = { t0: 6.85, ticks: [0.3, 0.62, 0.94], color: 'purple', tint: '#e8f0f8', r: 150 };
 SHOT.s004 = (t, tl) => { kUse('s004');
-  const camP = CONTACT.clone().add(V3(0.3, -0.62, 0.02)), tgt = CONTACT.clone().add(V3(0.06, 0.04, -0.02));
-  return { cam: [camP.addScaledVector(V3(0.3, -0.62, 0.02).normalize(), -0.05 * tl), tgt, 40],
+  const off = V3(-0.55, 0.25, 0.1), camP = CONTACT.clone().add(off), tgt = CONTACT.clone().add(V3(0.02, 0.06, -0.01));   // side-on to the post face he touches: post, fingertip, his hand in one line
+  return { cam: [camP.addScaledVector(off.clone().normalize(), -0.05 * tl), tgt, 36],
     post: [t2 => { const r = FX.touchCount(t2, Object.assign({ at: CONTACT }, TC1)); }] }; };
 SHOT.s004e = (t, tl) => { kUse('s004e'); const J = kJ(t), f = facing(J), right = V3(f.y, -f.x, 0);
   return { cam: [J.hc.clone().addScaledVector(f, 0.62).addScaledVector(right, 0.08).add(V3(0, 0, 0.0)), J.hc.clone().add(V3(0, 0, 0.0)), 52 + 10 * tl] }; };
