@@ -107,6 +107,7 @@ function drawPage(write, under, empty) { const c = PAGE.getContext('2d'), w = 76
   if (under > 0) { c.strokeStyle = '#1a1a2e'; c.lineWidth = 4; c.beginPath(); c.moveTo(112, 166 + 5 * 58 + 16); c.lineTo(112 + 420 * clamp(under, 0, 1), 166 + 5 * 58 + 14); c.stroke(); }
   if (empty) { c.font = '38px "Comic Sans MS", "Chalkboard", cursive'; c.fillStyle = 'rgba(40,40,60,.85)'; c.fillText('No. 149: ', 112, 166 + 6 * 58); c.fillStyle = '#7a5cc8'; c.fillText('?', 300, 166 + 6 * 58); }
   PAGE_T.needsUpdate = true; }
+PR.water = (() => { let w = null; scene.traverse(m => { if (!w && m.isMesh && m.geometry.type === 'CircleGeometry' && Math.hypot(m.position.x - FORGE_BARREL.x, m.position.y - FORGE_BARREL.y) < 0.05 && Math.abs(m.position.z - 0.66) < 0.03) w = m; }); return w; })();   // round 5 (ch-c): the barrel's water surface joins the sharp foreground pass, so the dipped bar disappears under it
 PR.benchTop = (() => { const tm = CK.toonT('#7a5434', '#24140a', { map: CK.TX.leather, ts: 3, rim: '#ffb070', mid: '#5a3c26' }); const m = M(new THREE.BoxGeometry(0.62, 0.95, 0.05), tm, 0.006); m.position.copy(BOOK).add(V3(0.08, 0.05, -0.04)); return m; })();   // round 4 (ch-c): the bench top under Lilia's notebook (it read as floating: nothing under it in frame)
 PR.book = (() => { const g2 = new THREE.Group(); scene.add(g2); const cov = toon('#2a5a8a', '#10243a', { rim: '#c8e0ff', rimAmt: 0.6 });
   const back = M(new THREE.BoxGeometry(0.22, 0.3, 0.012), cov, 0.003); g2.add(back); const pg = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.28), new THREE.MeshBasicMaterial({ map: PAGE_T })); pg.position.z = 0.0065; g2.add(pg); return g2; })();
@@ -232,8 +233,8 @@ KEYS_F.push([24.85, add(WORK, { LH: [0.32, 0.18, 1.12], hp: 0.15, yaw: 0.25, twi
   [31.62, add(WORK, { RH: [0.62, -0.05, 0.9], cR: 0.15, prR: 1.5, LH: [0.05, 0.25, 0.78], cL: 0.4, lean: 0.3, hp: 0.5 })], [33, add(WORK, { RH: [0.62, -0.05, 0.9], cR: 0.15, prR: 1.5, LH: [0.05, 0.25, 0.78], cL: 0.4, lean: 0.3, hp: 0.5 })]);
 // filing motion on the blade (s020)
 const fileOff = t => t > 28.25 && t < 31.0 ? Math.sin((t - 28.25) * Math.PI * 2 * 1.1) * 0.07 : 0;
-const QKEYS = [[25.0, KP({ lean: 0.2, hp: 0.5, LH: [0.42, 0.06, 0.92], cL: 0.9, prL: 0.5 })], [25.8, KP({ lean: 0.24, hp: 0.55, LH: [0.44, 0.06, 0.66], cL: 0.9, prL: 0.5 }), 'io'],
-  [26.15, KP({ lean: 0.2, hp: 0.5, LH: [0.44, 0.06, 0.64], cL: 0.9, prL: 0.5 })], [26.6, KP({ lean: 0.1, hp: 0.3, LH: [0.38, 0.1, 1.2], cL: 0.9, prL: 0.9, hyw: 0.1 }), 'io'], [28, KP({ lean: 0.1, hp: 0.3, LH: [0.38, 0.1, 1.2], cL: 0.9, prL: 1.6 })]];
+const QKEYS = [[25.0, KP({ lean: 0.2, hp: 0.5, LH: [0.42, 0.06, 0.92], cL: 0.9, prL: 0.5 })], [25.8, KP({ lean: 0.24, hp: 0.55, LH: [0.44, 0.06, 0.86], cL: 0.9, prL: 0.5 }), 'io'],
+  [26.15, KP({ lean: 0.2, hp: 0.5, LH: [0.44, 0.06, 0.83], cL: 0.9, prL: 0.5 })], [26.6, KP({ lean: 0.1, hp: 0.3, LH: [0.38, 0.1, 1.2], cL: 0.9, prL: 0.9, hyw: 0.1 }), 'io'], [28, KP({ lean: 0.1, hp: 0.3, LH: [0.38, 0.1, 1.2], cL: 0.9, prL: 1.6 })]];
 const NKEYS = [[34.8, KP({ RH: [0.1, -0.24, 0.95], cR: 0.85, hp: -0.1 })], [35.35, KP({ RH: [0.38, -0.05, 1.86], cR: 0.85, hp: -0.45, lean: -0.02, poleR: [-0.2, -1, 0.2] }), 'io'],
   [35.75, KP({ RH: [0.4, -0.04, 1.84], cR: 0.25, hp: -0.45, lean: -0.02, poleR: [-0.2, -1, 0.2] }), 'out'], [36.3, KP({ RH: [0.05, -0.25, 0.78], cR: 0.4, hp: -0.25 }), 'io']];
 const TKEYS = [[36.8, KP({ yaw: 0.9, hp: 0.1, hyw: 0.4, RF: [-0.04, -0.13] })], [37.35, KP({ yaw: 0.25, hp: 0.05, hyw: 0.0, RF: [0.1, -0.16], LF: [0.02, 0.13] }), 'io'],
@@ -260,7 +261,7 @@ const PUFF = texCanvas(128, 128, (c, w, h) => { const gg = c.createRadialGradien
 const SPR = Array.from({ length: 30 }, () => { const s2 = new THREE.Sprite(new THREE.SpriteMaterial({ map: PUFF, transparent: true, depthWrite: false })); s2.visible = false; scene.add(s2); return s2; });
 function puffs(t) { SPR.forEach(s2 => s2.visible = false); const r = rng(9);
   if (t > 25.6 && t < 28) SPR.slice(0, 18).forEach((s2, i) => { const k = t - 25.62 - i * 0.07; if (k < 0) return; const life = k % 1.4; s2.visible = true; s2.material.color.set('#f4eee8');
-    s2.position.copy(FORGE_BARREL).add(V3((r() - 0.5) * 0.2 + life * 0.05, (r() - 0.5) * 0.2, 0.68 + life * 0.6)); s2.scale.setScalar(0.12 + life * 0.45); s2.material.opacity = 0.85 * (1 - life / 1.4); });   /* a real hiss of steam */
+    const g0 = KC.o.glL.position, sp = V3(lerp(g0.x, FORGE_BARREL.x, 0.45), lerp(g0.y, FORGE_BARREL.y, 0.45), 0.67); s2.position.copy(sp).add(V3((r() - 0.5) * 0.08 + life * 0.04, (r() - 0.5) * 0.08, life * 0.55)); s2.scale.setScalar(0.05 + life * 0.3); s2.material.opacity = 0.7 * (1 - life / 1.4); });   /* round 5 (ch-c): thin wisps rising from where the bar enters the water (a big ball floated over the barrel centre) */   /* a real hiss of steam */
   if (t > 14.25 && t < 15.6) SPR.slice(18).forEach((s2, i) => { const k = t - 14.28 - i * 0.03; if (k < 0) return; s2.visible = true; s2.material.color.set('#6a6460');
     const h0 = FORGE_HEARTH.clone().add(V3(0.35, 0.55, 1.0)), to = CK.rigC(VH, 14.4).hc; s2.position.copy(h0.clone().lerp(to, clamp(k * 3, 0, 1))).add(V3((r() - 0.5) * 0.3 * k, (r() - 0.5) * 0.3 * k, k * 0.2)); s2.scale.setScalar(0.12 + k * 0.4); s2.material.opacity = 0.55 * (1 - k / 1.3); }); }
 // ================================================================ shots (c13.yml; merged notes split into their sub-shots)
@@ -301,11 +302,11 @@ const shotAt = t => SHOTS.find(s2 => t >= s2.a && t < s2.b) || SHOTS[SHOTS.lengt
 // ================================================================ render
 const ALLC = { VH: [VH], CF: [CF], LIL: [LIL], BR: [BR], KIDS: KIDS, TW: [TW.roofer, TW.kid] };
 const FGC = () => [...Object.values(KC.o).filter(o => o && o.isObject3D), ...Object.values(MARK), ...Object.values(ALLC).flat().flatMap(c => [...c.all, c.o.face, ...c.skirts.map(k => k.mesh), ...c.skirts.filter(k => k.hemMesh).map(k => k.hemMesh)]),
-  PR.tongs, PR.ham, PR.blade, PR.horse, PR.book, PR.pencil, PR.benchTop].filter(Boolean);
+  PR.tongs, PR.ham, PR.blade, PR.horse, PR.book, PR.pencil, PR.benchTop, PR.water, ...(typeof SPR !== 'undefined' ? SPR.slice(0, 18) : [])].filter(Boolean);
 function props(t, S) {
   const ph = kPhase(t), inF = S.who.includes('K');
   // tongs + bar: in the left hand 21.6 .. 28.2; the bar glows until the quench, then cools
-  const tg = inF && t > 21.6 && t < 28.25; PR.tongs.visible = tg; if (tg) inHand(PR.tongs, 'L', -0.02); PR.tongs.userData.heat(t < 25.8 ? 0.95 : clamp(1 - (t - 25.8) / 0.3, 0, 1) * 0.6);   // the water kills the glow at once
+  const tg = inF && t > 21.6 && t < 28.25; PR.tongs.visible = tg; if (tg) { inHand(PR.tongs, 'L', -0.02); if (t > 25.0 && t < 26.2) { const to = V3(FORGE_BARREL.x + 0.04, FORGE_BARREL.y + 0.02, 0.42).sub(PR.tongs.position).normalize(); PR.tongs.quaternion.setFromUnitVectors(V3(0, 1, 0), to); } }   /* round 5 (ch-c): at the quench the tongs point the bar down into the barrel (the wrist pose aimed it up and out) */ PR.tongs.userData.heat(t < 25.75 ? 0.95 : clamp(1 - (t - 25.75) / 0.9, 0, 1) * 0.85);   // round 5 (ch-c): still orange as it goes in, dies over ~1 s under the water   // the water kills the glow at once
   const hm = inF && ph === 'F' && t > 21.6 && t < 24.85; PR.ham.visible = hm; if (hm) inHand(PR.ham, 'R');
   // the blade: on the anvil from 28.25 (filed, then the hand rests by it), in his hand at the nail, then hanging beside the glove
   PR.blade.userData.hot.material.opacity = 0;
