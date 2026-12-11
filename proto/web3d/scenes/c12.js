@@ -447,7 +447,7 @@ function renderMemory(t, S, u) {
   for (const c of MEMC) if (c.gloveH) for (const sd of ['L', 'R']) { CK.handVisible(c.gloveH[sd], false); }
   squareLive(t);
   let cm; if (S.id === 's008') cm = [V3(6.2 + 0.3 * u, -9.6, 2.3), V3(1.0, -2.4, 1.7), 32];
-  else { const h = VS_HAND(); cm = [h.clone().add(V3(1.45, 0.75, 0.25)), h.clone().add(V3(0.2, -0.3, -0.12)), 30]; }
+  else { const h = VS_HAND(); cm = [h.clone().add(V3(1.25, 0.65, 1.0)), h.clone().add(V3(0.15, -0.25, -0.15)), 30]; }   /* from above: the open concrete palm reads (side-on it read as one pointing finger) */
   look(...cm); cam.updateMatrixWorld();
   g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.filter = 'none';
   if (S.id === 's015') FX.split(MEMC.flatMap(c => [...c.all, c.o.face, ...c.skirts.map(k => k.mesh)]).filter(Boolean), () => FX.bokehBG(t, { blur: 14, dark: 0.9, thr: 200 }));
