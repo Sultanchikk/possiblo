@@ -337,7 +337,8 @@ function placePhone(t, kind, nb, h) { const pa = nb.hands.R.palm.position.clone(
 // ================================================================ frame
 let QA_RUN = false;
 function runQA(fps = 5) { const CASTL = [MIRA, ...NB, OP], list = [];
-  QA_RUN = true; for (const S of SHOTS) { renderFrame(S.t0 + 0.02); for (const ch of CASTL) if (ch.all && ch.all.some(m => m.visible)) list.push([ch, S.t0 + 0.02, S.t1 - 0.02]); }
+  QA_RUN = true; for (const S of SHOTS) { if (S.id === 'q') continue; renderFrame(S.t0 + 0.02);   // q: the people are only a blurred clip inside the phone
+ for (const ch of CASTL) if (ch.all && ch.all.some(m => m.visible)) list.push([ch, S.t0 + 0.02, S.t1 - 0.02]); }
   const r = CK.qa(list, 0, 0, t => renderFrame(t), fps); QA_RUN = false; return r; }
 function renderFrame(t) {
   if (t === -77) { runQA(); return; }

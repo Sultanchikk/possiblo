@@ -19,7 +19,7 @@ function lifeApply(who, p, t, seed = 0) {
   const q = Object.assign({}, p), s = seed * 1.37 + who.length * 0.71;
   const seated = (q.hz ?? 0.8) < 0.66, walking = q._stepL && (q._stepL[0] && q._stepL[1]) && (q._stepL[0][0] !== q._stepL[1][0] || q._stepL[0][1] !== q._stepL[1][1]);
   // 1. the head leads: small yaw/pitch decisions every ~2-3 s
-  q.hyw = (q.hyw || 0) + 0.08 * lifeStep(t, 1.1 + (s % 0.4), s + 1, 0.26);
+  q.hyw = (q.hyw || 0) + 0.1 * lifeStep(t, 1.1 + (s % 0.4), s + 1, 0.26);
   q.hp = (q.hp || 0) + 0.045 * lifeStep(t + 0.8, 1.75 + (s % 0.6), s + 2, 0.32);
   q.hr = (q.hr || 0) + 0.035 * lifeStep(t, 3.7, s + 3, 0.5);
   q.hyw += 0.05 * Math.sin(t * 2 * Math.PI * 0.29 + s * 3.1 + 1.3); q.hyw += 0.035 * Math.sin(t * 2 * Math.PI * 0.61 + s * 1.7); q.hp += 0.025 * Math.sin(t * 2 * Math.PI * 0.53 + s * 2);   // a slow, continuous settle between the decisions
