@@ -357,7 +357,7 @@ shot('s018', 0, (t, k) => {
   const r = rng(7); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 40; i++) { const ph = (k * 0.8 + r()) % 1; const x = W * (0.35 + r() * 0.3), y = H * (0.35 + r() * 0.2) + ph * ph * H * 0.5; g.fillStyle = `rgba(255,${120 + r() * 80},40,${1 - ph})`; g.beginPath(); g.arc(x, y, 3 + r() * 5, 0, 7); g.fill(); } g.restore();
 });
 // s019: insert (minutes earlier): Vey's concrete palm flat on the magma crust; the grey ring spins past 3 and keeps going; orange floods up his wrist, the concrete flakes | his human eyes, wet, calm, as the orange reaches his chin | ground level on the slope, a pylon for scale, tilt up his full height, chalk scale bar 30 m + odometer
-const VPALM = CK.makeHand([], CK.CONC(), null, 0.008); for (const m of [VPALM.palm, ...VPALM.f.flat(), ...VPALM.th]) m.scale.setScalar(1.6);
+const VPALM = CK.makeHand([], CK.CONC(), null, 0.008); for (const m of [VPALM.palm, ...VPALM.f.flat(), ...VPALM.th]) m.scale.setScalar(3.4);
 const VARM = M(geo(...capsuleGeo(0.9, 0.1, 0.09, 16, 4)), CK.CONC(), 0.008);
 const MAGPOOL = new THREE.Mesh(new THREE.CircleGeometry(3.2, 40), new THREE.MeshBasicMaterial({ map: (() => { const tx = texCanvas(512, 512, (c, w, h) => { const r = rng(4); c.fillStyle = '#ff8a2a'; c.fillRect(0, 0, w, h); for (let i = 0; i < 60; i++) { c.fillStyle = r() < 0.5 ? '#1a0c08' : '#ffd070'; c.beginPath(); const x = r() * w, y = r() * h; c.moveTo(x, y); for (let k = 0; k < 6; k++) c.lineTo(x + (r() - 0.5) * 90, y + (r() - 0.5) * 90); c.fill(); } }); return tx; })(), fog: false })); scene.add(MAGPOOL); MAGPOOL.visible = false;
 const LAVAM = CK.toonT('#ff8a30', '#c0300a', { map: CK.TX.crust, ts: 6, emap: CK.TX.cracks, ecol: '#ffd070', eAmt: 1.2, rim: '#ffd0a0' });
@@ -365,12 +365,12 @@ shot('s019', 0, (t, k) => {
   useSet('town', 'lava'); hideAll(); visG(GIANT, false);
   const P0c = TOWN_VOLC.peak, spot = P0c.clone().add(V3(cr2(), 0, -11.95));
   if (k < 1.3) {
-    const hd = V3(-0.3, 0.2, -1).normalize(), wr = spot.clone().addScaledVector(hd, -0.12 * 1.6);
-    MAGPOOL.visible = true; MAGPOOL.position.copy(spot).add(V3(0, 0, -0.02)); CK.poseHand(VPALM, wr, hd, V3(0, 0, -1), -1, { RHc: CURL.open, RHr: 0, RHf: -0.6 }, 'R', 1.6); CK.handVisible(VPALM, true); VARM.visible = true; segPlace(VARM, wr.clone().add(V3(0.5, -0.3, 0.75)), wr);
+    const hd = V3(-0.45, 0.88, -0.12).normalize(), wr = spot.clone().addScaledVector(hd, -0.12 * 3.4).add(V3(0, 0, 0.06));
+    MAGPOOL.visible = true; MAGPOOL.position.copy(spot).add(V3(0, 0, -0.02)); CK.poseHand(VPALM, wr, hd, V3(0, 0, -1), -1, { RHc: CURL.open, RHr: 0, RHf: -0.6 }, 'R', 3.4); CK.handVisible(VPALM, true); VARM.visible = true; segPlace(VARM, wr.clone().addScaledVector(hd, -0.55).add(V3(0, 0, 0.7)), wr.clone().addScaledVector(hd, 0.12));
     const fl = clamp((k - 0.6) / 0.6, 0, 1); for (const m of [VPALM.palm, ...VPALM.f.flat(), ...VPALM.th]) m.material = fl > 0.3 ? LAVAM : CK.CONC(); VARM.material = fl > 0.8 ? LAVAM : CK.CONC();
-    look(spot.clone().add(V3(1.45, -0.55, 0.55)), spot.clone().add(V3(0.0, 0.1, 0.12)), 32);
+    look(spot.clone().add(V3(0.95, -0.45, 0.62)), spot.clone().add(V3(-0.05, 0.05, 0.08)), 32);
     townOut(t, 19);
-    FX.touchCount(k, { t0: 0.1, at: spot, r: 150, color: 'grey', mode: 'spin', pace: 'mid', fadeAt: 1.3, labels: false });
+    FX.touchCount(k, { t0: 0.1, at: spot.clone().addScaledVector(V3(-0.45, 0.88, 0), -0.08), r: 190, color: 'grey', mode: 'spin', pace: 'mid', fadeAt: 1.3, labels: false });
   } else if (k < 2.0) {
     CK.handVisible(VPALM, false); VARM.visible = false; chdVis(VEYP, true); VEYP.home = [spot.clone().add(V3(1.2, -0.8, 0.1)), 2.5]; VEYP.keys = [[0, P0({ lean: 0.4, hz: 0.7, hp: 0.2 })]];
     castFace(VEYP, [[[0, 'normal, level, dash']], [1e9], []], [], t); VEYP._c.clear(); CK.pose(VEYP, t); const J = CK.rigC(VEYP, t);
@@ -381,7 +381,7 @@ shot('s019', 0, (t, k) => {
     CK.handVisible(VPALM, false); VARM.visible = false; visG(GIANT, true);
     const gy = 215; GIANT.home = [V3(0, gy, townTerrainH(0, gy) - 0.6), -Math.PI / 2]; GIANT.keys = [[0, P0({ hz: 0.72, lean: 0.12, LH: [0.1, 0.36, 0.66], RH: [0.1, -0.36, 0.66], LHc: CURL.fist, RHc: CURL.fist })]]; GIANT.face = [[[0, 'normal, level, dash']], [], []];
     GIANT._c.clear(); CK.poseGiant(GIANT, t); const J = CK.rigC(GIANT, t); GIANT.light.position.copy(J.neck).add(V3(0, -8, 0)); GIANT.light2.position.copy(J.hip).add(V3(0, -6, 0));
-    const u = EASE.io((k - 2.0) / 1.79); look(V3(12, gy - 42, townTerrainH(12, gy - 42) + 1.2), V3(0, gy, townTerrainH(0, gy) + lerp(4, 26, u)), 22);
+    const u = EASE.io((k - 2.0) / 1.79); look(V3(3, gy - 27, townTerrainH(3, gy - 27) + 1.4), V3(-1, gy, townTerrainH(0, gy) + lerp(5, 24, u)), 22);
     townOut(t, 21);
     const base = chdXY(V3(-9, gy, townTerrainH(0, gy))), top = chdXY(V3(-9, gy, townTerrainH(0, gy) + 30)); const s = clamp((k - 2.1) / 0.8, 0, 1); const yTop = lerp(base[1], top[1], s);
     g.save(); g.strokeStyle = 'rgba(245,240,230,.9)'; g.lineWidth = 8; g.beginPath(); g.moveTo(base[0], base[1]); g.lineTo(base[0], yTop); g.moveTo(base[0] - 30, base[1]); g.lineTo(base[0] + 30, base[1]); if (s >= 1) { g.moveTo(base[0] - 30, yTop); g.lineTo(base[0] + 30, yTop); } g.stroke(); g.restore();
@@ -404,11 +404,11 @@ const GLOWPRINT = new THREE.Mesh(new THREE.CircleGeometry(1, 24), new THREE.Mesh
 const OOZE = M(geo(...ellipGeo(1, 1, 0.3, 20, 10)), LAVAM, 0.01); OOZE.castShadow = false; OOZE.receiveShadow = false;
 shot('s021', 0, (t, k) => {
   useSet('town', 'lava'); hideAll(); visG(GIANT, true); BIKE.visible = GLOWPRINT.visible = OOZE.visible = false;
-  const gy0 = 120, wk = CK.walkKeys(at('s021') - 1.0, 0, 6, { L: 0.62, T: 1.25, sw: 0.14, base: P0({ hz: 0.7, lean: 0.14, hp: 0.12, stepH: 0.2, LH: [0.1, 0.36, 0.66], RH: [0.1, -0.36, 0.66], LHc: CURL.fist, RHc: CURL.fist }), lift: 0.05 });
+  const gy0 = 120, wk = CK.walkKeys(at('s021') - 1.0, 0, 6, { L: 0.62, T: 1.25, sw: 0.14, base: P0({ hz: 0.7, lean: 0.14, hp: 0.12, stepH: 0.2, LH: [0.14, 0.24, 0.7], RH: [0.14, -0.24, 0.7], LHc: CURL.fist, RHc: CURL.fist }), lift: 0.05 });
   GIANT.keys = wk; { const hx = keyed(wk, t).hx || 0, yy = gy0 - hx * 16.5; GIANT.home = [V3(0, gy0, townZ(yy) - 0.3), -Math.PI / 2]; } GIANT.face = [[[0, 'normal, level, dash']], [at('s021', 3.4)], [[0, 0, -0.3]]]; GIANT._c.clear(); CK.poseGiant(GIANT, t);
   const J = CK.rigC(GIANT, t); GIANT.light.position.copy(J.neck).add(V3(0, -10, -4)); GIANT.light2.position.copy(J.hip).add(V3(0, -8, -6));
   if (k < 2.3) { const f = J.anR; GLOWPRINT.visible = true; GLOWPRINT.position.set(f.x, f.y, townZ(f.y) + 0.05); GLOWPRINT.scale.set(2.2, 3.4, 1);
-    look(V3(f.x + 7, f.y - 14, townZ(f.y - 14) + 0.5), f.clone().add(V3(0, 0, 4)), 18); townOut(t, 22); }
+    look(V3(2.8, f.y - 15, townZ(f.y - 15) + 0.5), f.clone().add(V3(0, 0, 5)), 20); townOut(t, 22); }
   else if (k < 4.3) { const hc = J.hc, fw = ap(J.Mh, 1, 0, 0); look(hc.clone().addScaledVector(fw, 11).add(ap(J.Mh, 0, 2.0, 0.2)), hc.clone().add(ap(J.Mh, 0, 0.6, 0.5)), 40); townOut(t, 23); }
   else if (k < 6.2) { const u = (k - 4.3) / 1.9, f = CK.rigC(GIANT, at('s021', 4.3)).anL.clone(), bp = V3(clamp(f.x + 3.2, -2.8, 2.8), f.y - 2.5, townZ(f.y - 2.5)); BIKE.visible = true; const sink = ss((u - 0.25) / 0.7); BIKE.position.copy(bp).add(V3(0, 0, 0.05 - 0.55 * sink)); BIKE.rotation.set(Math.PI / 2 - 0.1 - 0.35 * sink, 0.2 * sink, 0.3);
     OOZE.visible = true; OOZE.position.copy(bp).add(V3(-1.1 + 1.2 * u, 0.2, -0.24 * (0.6 + 0.9 * u))); OOZE.scale.set(1.0 + 1.3 * u, 0.8 + 1.1 * u, 0.6 + 0.9 * u);
