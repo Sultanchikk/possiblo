@@ -135,6 +135,7 @@ Object.assign(EMO, {
   focus: { lid: 0.3, tilt: 0.15, lidB: 0.1, open: 1, pup: 0.9, lx: 0, ly: -0.3, by: 0.1, bin: -0.008, bout: 0.004, arch: 0.004, mouth: 'line' },
   oops: { lid: 0.05, tilt: -0.3, lidB: 0, open: 1.1, pup: 0.7, lx: 0, ly: 0, by: 0.13, bin: 0.018, bout: -0.004, arch: 0.016, mouth: 'wobble' },
 });
+EMO.restK = Object.assign({}, EMO.calm, { lid: 0.97, lidB: 0.1, mouth: 'line' });   // the slow cooling: eyes closed, still
 EMO.angryZ = Object.assign({}, EMO.angry, { mouth: 'zigzag' }); EMO.gritZ = Object.assign({}, EMO.grit, { mouth: 'zigzag' });   // anger = zigzag mouth, never teeth (docs/STYLE.md)
 const hz2 = z => z + 0.25;
 const kAt = (keys, t) => { const p = keyed(keys, t); delete p._stepL; delete p._stepR; return p; };
@@ -552,9 +553,9 @@ shot(36.38, 37.22, 'forge:fire', (k, d) => {
 });
 shot(37.22, 38.06, 'forge:fire', (k, d) => {
   const bar = FORGE_BARREL.clone(); const dunk = EASE.in(clamp(k / 0.12, 0, 1));
-  const J = K(k, [bar.clone().add(V3(0.75, -0.45, 0)), 2.55], [[0, add(KST, { LH: [0.55, 0.08, 1.15 - 0.4 * dunk], cL: 0.6, lean: 0.35, hp: 0.25 })], [0.3, add(KST, { LH: [0.55, 0.08, 0.75], cL: 0.6, lean: 0.35, hp: 0.25 }), 'snap'], [0.45, add(KST, { LH: [0.55, 0.08, 0.75], cL: 0.6, lean: 0.2, hp: -0.1, hz: 0.88, LF: [0.04, 0.12], RF: [-0.03, -0.12] }), 'out']],
+  const J = K(k, [bar.clone().add(V3(0.5, -0.32, 0)), 2.55], [[0, add(KST, { LH: [0.55, 0.08, 1.15 - 0.4 * dunk], cL: 0.6, lean: 0.35, hp: 0.25 })], [0.3, add(KST, { LH: [0.55, 0.08, 0.75], cL: 0.6, lean: 0.35, hp: 0.25 }), 'snap'], [0.45, add(KST, { LH: [0.55, 0.08, 0.75], cL: 0.6, lean: 0.2, hp: -0.1, hz: 0.88, LF: [0.04, 0.12], RF: [-0.03, -0.12] }), 'out']],
     [[[0, 'gritZ'], [0.14, 'pain', 0.04]], [], []], { bareL: true, bareR: true, mat: IRON_ARM(0.62), clipShoulder: true });
-  const u = EASE.snap(clamp(k / 0.15, 0, 1)), c = bar.clone().add(V3(0.15, -0.1, 0.95)); look(bar.clone().add(V3(lerp(-1.15, -0.95, u), lerp(0.45, 0.38, u), lerp(1.3, 1.25, u))), bar.clone().add(V3(0.38, -0.3, 1.2)), 26);   // from across the barrel: his face over the steam
+  const u = EASE.snap(clamp(k / 0.15, 0, 1)), c = bar.clone().add(V3(0.15, -0.1, 0.95)); look(bar.clone().add(V3(lerp(-0.75, -0.6, u), lerp(0.55, 0.45, u), lerp(1.75, 1.65, u))), bar.clone().add(V3(0.2, -0.15, 0.92)), 30);   /* down onto the barrel rim: the arm plunges, steam beside it */   // from across the barrel: his face over the steam
   steam(k, bar.clone().add(V3(0, 0, 0.85)), [0.4, 0.4], 22, { size: 0.45, rise: 1.4, op: 0.6, rate: 1.4 });
   over(() => { const [x, y] = P2(J.elL.clone().lerp(J.wrL, 0.5)); if (k > 0.14) { g.save(); g.strokeStyle = '#fff4c0'; g.shadowColor = '#ffb040'; g.shadowBlur = 20; g.lineWidth = 5; g.beginPath(); const r = rng(5); let px = x - 60, py = y - 20; g.moveTo(px, py); for (let i = 0; i < 7; i++) { px += 18; py += (r() - 0.5) * 30; g.lineTo(px, py); } g.stroke(); g.restore(); }
     if (k > 0.14 && k < 0.14 + 1 / 30) { g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); } popText(k, { t0: 0.16, dur: 0.5, text: 'CRACK', at: [x + 200, y - 160], px: 96, col: '#ffffff' }); });
@@ -568,7 +569,7 @@ shot(38.06, 39.02, 'forge:fire', (k, d) => {
 });
 shot(39.02, 40.22, 'forge:fire', (k, d) => {
   season('summer'); const bar = FORGE_BARREL.clone(); const lift = EASE.out(clamp(k / 0.35, 0, 1));
-  const J = K(k, [bar.clone().add(V3(0.75, -0.45, 0)), 2.55], [[0, add(KST, { LH: [0.55, 0.08, 0.75 + 0.35 * lift], cL: 0.6, lean: 0.3, hp: 0.25 })]], [[[0, 'focus'], [0.45, 'awe', 0.12]], [], [[0, 0.1, -0.7], [0.5, 0.1, -0.8]]], { bareL: true, bareR: true, mat: IRON_ARM(0.62), clipShoulder: true });
+  const J = K(k, [bar.clone().add(V3(0.5, -0.32, 0)), 2.55], [[0, add(KST, { LH: [0.55, 0.08, 0.75 + 0.35 * lift], cL: 0.6, lean: 0.3, hp: 0.25 })]], [[[0, 'focus'], [0.45, 'awe', 0.12]], [], [[0, 0.1, -0.7], [0.5, 0.1, -0.8]]], { bareL: true, bareR: true, mat: IRON_ARM(0.62), clipShoulder: true });
   const tap = 0.55, fa = J.elL.clone().lerp(J.wrL, 0.55).add(V3(0, 0, 0.045)), tw = env(k, tap - 0.1, tap + 0.03) * (k < tap + 0.2 ? 1 : 0); Bhit(k, [bar.clone().add(V3(-0.15, -1.05, 0)), 0.9], [[0, P0({ RH: [0.35, -0.1, 1.25], RHc: CURL.grip, RHa: 1.0 })], [tap, P0({ RH: [0.5, 0.05, 1.08], RHc: CURL.grip, RHa: 0.0 }), 'in'], [0.75, P0({ RH: [0.4, -0.1, 1.05], RHc: CURL.grip, hp: 0.0 }), 'out'], [0.9, P0({ RH: [0.4, -0.1, 1.05], RHc: CURL.grip, hp: 0.18 }), 'io'], [1.1, P0({ RH: [0.4, -0.1, 1.05], RHc: CURL.grip, hp: 0.0 }), 'io']],
     [[[0, 'normal, level, dash']], [], [[0, 0.3, -0.3]]], {}, fa, tw);
   steam(k, J.wrL.clone(), [0.2, 0.2], 10, { size: 0.2, rise: 0.5, op: 0.4 });
@@ -588,7 +589,7 @@ shot(40.22, 41.9, 'forge:fire', (k, d) => {
 });
 shot(41.9, 44.44, 'forge:fire', (k, d) => {
   const bar = FORGE_BARREL.clone(); const dip = k2 => 0.06 * Math.floor(clamp(k2 / 0.55, 0, 4)) + 0.04 * Math.sin(Math.PI * ((k2 / 0.55) % 1));
-  const J = K(k, [bar.clone().add(V3(0.75, -0.45, 0)), 2.55], [[0, add(KST, { LH: [0.55, 0.08, 1.12], cL: 0.6, lean: 0.25, hp: 0.25 })]], [[[0, 'gritZ'], [1.4, 'calm', 0.5]], [1.0], [[0, 0.3, -0.5]]], { bareL: true, bareR: true, mat: ['hot', 'iron', 0.36, 'tipL'] , clipShoulder: true });
+  const J = K(k, [bar.clone().add(V3(0.5, -0.32, 0)), 2.55], [[0, add(KST, { LH: [0.5, 0.06, 0.96], cL: 0.6, lean: 0.3, hp: 0.3 })]], [[[0, 'gritZ'], [0.9, 'restK', 0.5]], [], [[0, 0.3, -0.5]]], { bareL: true, bareR: true, mat: ['hot', 'iron', 0.36, 'tipL'] , clipShoulder: true });
   // move the iron arm down in steps (Bram's hands guide it at the wrist and elbow)
   const z = dip(k); for (const n of ['glL', 'thL', 'th2L', 'nl0L', 'nl1L', 'nl2L', 'nl3L', 'f0aL', 'f0bL', 'f1aL', 'f1bL', 'f2aL', 'f2bL', 'f3aL', 'f3bL', 'faL', 'cuffL']) KC.o[n].position.z -= z;
   B(k, [bar.clone().add(V3(0.15, -0.8, 0)), 1.0], [[0, P0({ lean: 0.3, hp: 0.3, RHc: CURL.hold, LHc: CURL.hold })]], [[[0, 'normal, level, dash']], [1.8], [[0, 0, -0.6]]],
