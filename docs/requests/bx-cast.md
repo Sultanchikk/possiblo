@@ -18,3 +18,23 @@ Done in main by lead (8d28d97); bx-cast took main's parseFace rule.
 raglan seams, rib cuffs/hem, pocket topstitch, metal grommets, aglet glints, jogger rib cuffs, sneaker tread / sole edge / upper stitching / side heel tab.
 Kirito's design is unchanged (the user asked to raise his finish). Costume keys for the cast: `fabric`, `pantsFabric`, `shortsFabric` ('satin' = sheen + side splits), `piping`,
 `pantsCuff:false` (slacks), `cuffRib:false`, `crease:true`, `pantsStripe:'#hex'`, `shoe:'dress'`. Sheet: `sheet_detail_kirito.js`. Lead: please keep these lines when you edit the rig.
+
+
+# absorb_touch (web3d), 2026-12-11: the cast kit
+
+Everything is in **`proto/web3d/scenes/lib/cast.js`** (`castKit(core)`), tests `scenes/cast_lineup.js`, `scenes/cast_verbs.js`, `scenes/cast_giant.js`. No core file was changed.
+
+## 1. How a scene loads the kit (works today, no core change)
+A scene is a module, so it does `const CK = (await import('./scenes/lib/cast.js')).castKit({ THREE, scene, toon, ... })` (copy the line from any `cast_*.js`). render3d.mjs already serves `scenes/lib/`.
+**Request (optional):** let `buildPage()` inline libraries with a line like `// @lib cast` so the long argument list goes away; or move the kit into `core/engine.js` as a whole.
+
+## 2. Core candidates (general, would help every scene)
+- `toonT(base, shade, {map, ts, emap, ecol, eAmt, spec})`: the cel material with **triplanar textures** (no UVs needed on `ellipGeo`/`capsuleGeo`) and an **emissive layer that survives the cel step** (lava cracks, hot metal, embers). The core `toon()` loses emissive light.
+- **Hands with five fingers** (`makeHand`/`poseHand`, curls `CURL.*`, pose keys `LHc/RHc`, `LHr`, `LHf`, `LHu`) and **grip mode** for tools (`ch.grip[side]`, key `<side>Ha` = tool pitch in the body frame). This film is about hands: Kirito's core hands are the big white mittens of the boxing film. For touch inserts, hold_hands and the glove rule (gloves on/off, left glove on Bram's nail) Kirito needs bare hands and leather gloves; the kit's hands can be posed on the core rig joints (`J.wrL`, `J.elL`) as they are: `poseHand(H, J.wrL, dir, inward, +1, pose, 'L', 1)`.
+- **The core `EMO.angry`/`grit` still draw `teeth`**, against the user's rule (zigzag for every character). The kit has `mouthX(... 'zigzag')`; please switch the core faces too.
+- `faceWords('normal, sad, dash')` turns shot-table face words into face params (+ `tears`, `lashes`, `eyeHuman`).
+- Rig extras in `rigC`: any size (`ch.s`, also a function of t for growth), build dims per character (`ch.D`), **world targets for hands and feet** (`CK.hold`, `CK.foot`) for contact (holding hands, catching a wrist, levers, climbing holds), `stepH` for high steps, `<side>toe`.
+- Motion QA in the page: `CK.qa([[ch, t0, t1], ...], 0, 0, preFn)` prints OVERREACH / LEG_STRETCH / HAND_IN_HEAD / FOOT_SLIDE into the render log.
+
+## 3. Cloud note
+In this container Playwright (engine3/node_modules, wants chromium 1255) did not find its browser; a symlink `/opt/pw-browsers/chromium_headless_shell-1255 -> chromium_headless_shell-1243` fixed it (outside the repo). If `setup.sh` should handle it, add the symlink there.

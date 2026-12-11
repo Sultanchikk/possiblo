@@ -79,6 +79,18 @@ verbs:          # body actions (a verb may take an object: "reach:coin")
   - pull_blanket
   - stop_coin_foot
   - drag_chair
+  # web3d cast verbs (proto/web3d/scenes/lib/cast.js, tests scenes/cast_verbs.js, cast_giant.js); any character incl. Kirito's pose schema
+  - hold_hands     # CK.hold(ch, side, t => [world point, weight]): a hand follows another character's wrist; curls CURL.hold
+  - count          # CK.countKeys(base, side, [t1, t2, t3]): hand by the face, fingers 1-2-3 (CURL.one/two/three)
+  - hammer         # CK.hammerKeys(base, blowTimes, {hit}): wind-up past the head, 2-frame blow, bounce; hammerProp() in grip mode (ch.grip.R, pose key RHa = tool pitch)
+  - pump_bellows   # both hands on a lever end (CK.hold to the lever), hips bob with each pump
+  - quench         # tongsProp() in grip mode, plunge into the barrel, heat(k) cools the bar, steam puffs
+  - catch_wrist    # 2-frame snap of a hand onto the other's forearm (CK.hold with a 0.07 s weight ramp)
+  - climb          # hands and feet on world holds (CK.hold + CK.foot), hips rise per cycle
+  - stagger        # shoved: head snaps back, arms fly, three stumbling steps, catch
+  - step_over      # walkKeys + a high step (pose key stepH) over an obstacle; used by lava_giant
+  - take           # Vey: grip an object, it shrinks into him, ch.s grows (s can be a function of t)
+  - grip_tool      # any tool in a fist: ch.held[side] = prop group, ch.grip[side] = true, key <side>Ha = pitch
   # top views (scenes/lib/topview2d.js drawTop): relaxed, guard, jab, cross, hook, walk, sweep, skip, lie, lie_down — for shots looking down more than 45° (docs/STYLE.md)
 
 faces:
@@ -86,7 +98,7 @@ faces:
   brows: [level, frown, raised, sad]
   mouths: [none, dash, smile, smirk, frown, grim, o, shout, snarl, teeth, zigzag]
   speech: [mm, eh, ah, o, oo]                       # lip-sync visemes, driven by tools/lips.py, not written per shot
-  specials: [wrap, bandaged, tears]                 # any character, after the three face words (scenes/lib/cast2d.js faceSpecials): black blindfold wrap, eye bandages, tears; anger = zigzag mouth for everyone (parseFace)
+  specials: [wrap, bandaged, tears]   # web3d cast: CK.faceWords('eyes, brows, mouth') + tears, lashes, human eyes (Vey, giant)                 # any character, after the three face words (scenes/lib/cast2d.js faceSpecials): black blindfold wrap, eye bandages, tears; anger = zigzag mouth for everyone (parseFace)
 
 characters:      # drawn and rigged
   - kirito         # hero, purple hoodie (approved design, do not change)
@@ -104,6 +116,19 @@ characters:      # drawn and rigged
   - dex_friend     # opts.n 1..2: 1 lime windbreaker + navy cap; 2 mustard t-shirt, curly hair. age 13 or older
   - sparring_partner  # 20, the city gym: royal-blue headgear and gloves, grey tank, black shorts; outfit street: blue jacket, buzz cut
   # detail layer (STYLE 'Maximum detail'): scenes/lib/rig_detail.js, on by default in the rig; costume keys fabric/pantsFabric/shortsFabric/piping/crease/pantsStripe/shoe; refs film/blindfold_boxing/cast_refs.md
+  # web3d cast for absorb_touch (proto/web3d/scenes/lib/cast.js CK.person(kind, {home, keys, face, s, bare}); tests scenes/cast_lineup.js, cast_verbs.js, cast_giant.js)
+  - lilia          # kinds lilia14 (mustard cardigan, jeans), lilia14_rain (yellow PVC raincoat, red boots), lilia3 (pyjamas, pigtails); ponytail, leather gloves (bare: ['R'], ch.gl[side].on/slide/by)
+  - bram           # 74, small, bald with a grey fringe, heavy white brows, split-leather apron with bib and pocket, rolled plaid sleeves, rope-vein forearms, burn scars on the left hand
+  - vey            # 3 m concrete statue (s 1.62; 4 m = 2.16), long dark coat, steel plates with rivets, glass shards, rebar, human brown eyes; vey_human (end of c12), vey13 (flashback)
+  - lava_giant     # CK.lavaGiant({cool: t => 0..1}) + CK.poseGiant: 30 m rock lumps over magma joints, glowing cracks, small human eyes near the crown, crack mouth; cools to glassy basalt
+  - mother         # coral knit blouse, navy skirt, chestnut bob
+  - father         # blue plaid shirt, khakis, glasses
+  - child          # small, red rubber jacket, teal beanie with pompom, yellow boots
+  - priest         # black cassock to the ankle, white collar tab, gold chain and cross, grey hair
+  - plumber        # stout, denim overalls, red cap, moustache, wrench in the back pocket
+  - doctor_3d      # web3d doctor: white coat (open), stethoscope, hair bun
+  - vey_mother     # grey cardigan, long skirt, plaid headscarf
+  - townsfolk      # CK.townsfolk(seed, {umbrella}): seeded coats, hats/hoods/hair, umbrellas
   - fan            # one crowd member as a full figure for ringside rows: drawCast(..., {who: 'fan', seed}); t-shirts, seeded clothes and hair; never purple, red or teal
 
 sets:            # built and lit
@@ -134,6 +159,10 @@ props:          # hand props: scenes/lib/cast_props.js drawProp(g, name, x, y, s
   - mouthguard     # Kirito's, lilac
   - bandage_roll   # gauze; o.len trailing tail
   - earbud         # white bud + cable
+  - hammer_3d      # web3d: CK.hammerProp() (ash handle, steel head with peen and wedge), userData.face() = striking point
+  - tongs_3d       # web3d: CK.tongsProp() with a glowing bar, userData.heat(k 0..1)
+  - notebook_3d    # web3d: CK.notebookProp() "MATERIALS TRIED"
+  - umbrella       # web3d: CK.umbrella(seed)
   - pad            # focus pad; on both hands: drawCast(..., {pads: true}); Kirito's own boxing gloves: {who: 'kirito', gloves: true}
 
 sizes: [extreme_wide, wide, medium, close, extreme_close, insert]
