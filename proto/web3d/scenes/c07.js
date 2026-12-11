@@ -87,8 +87,8 @@ function kiritoTrack() {
     // s004: tungsten (right hand slaps the left ribs), diamond (left glove off with the teeth), ready (right glove off, both thrown behind onto the bench)
     [s4 + 0.05, add(KANG, { RH: [0.18, -0.05, 1.05], cR: 0.3 })], [T.slap, add(KANG, { RH: [0.12, 0.13, 1.02], cR: 0.15, prR: 0.4, lean: 0.17, twist: 0.12, hp: 0.12 }), 'snap'],
     [T.slap + 0.8, add(KANG, { RH: [0.13, 0.12, 1.02], cR: 0.2, prR: 0.4, lean: 0.16, twist: 0.1, hp: 0.1 })],
-    [T.teeth - 0.15, add(KANG, { LH: [0.24, 0.05, 1.42], cL: 0.4, RH: [0.08, -0.25, 0.82], poleL: [-0.4, 1, -0.4], hp: 0.15 }), 'io'],
-    [T.teeth, add(KANG, { LH: [0.2, 0.03, 1.46], cL: 0.45, prL: 0.6, RH: [0.08, -0.25, 0.82], poleL: [-0.4, 1, -0.4], hp: 0.18 }), 'out'],
+    [T.teeth - 0.15, add(KANG, { LH: [0.32, 0.02, 1.36], cL: 0.4, RH: [0.08, -0.25, 0.82], poleL: [-0.4, 1, -0.4], hp: 0.15 }), 'io'],
+    [T.teeth, add(KANG, { LH: [0.32, -0.04, 1.41], cL: 0.45, prL: 0.6, RH: [0.08, -0.25, 0.82], poleL: [-0.4, 1, -0.4], hp: 0.18 }), 'out'],
     [T.yank, add(KANG, { LH: [0.35, 0.36, 1.25], cL: 0.25, RH: [0.08, -0.25, 0.82], poleL: [-0.4, 1, -0.4], hp: -0.05, hyw: -0.35, twist: -0.1 }), 'snap'],
     [T.yank + 0.35, add(KANG, { LH: [0.26, 0.1, 1.32], cL: 0.7, RH: [0.08, -0.25, 0.82], hp: 0.05, hyw: -0.1 }), 'io'],
     [T.rip - 0.3, add(KANG, { LH: [0.3, -0.02, 1.08], cL: 0.8, RH: [0.32, -0.12, 1.05], cR: 0.2, prR: 0.8, hp: 0.15 }), 'io'],
@@ -129,7 +129,7 @@ CHD.kFace = [[[0, 'rage, frown, zigzag'], [at('s002', 0.1), 'rage, frown, zigzag
     [at('s005', 0.4), 0.55, 0.05], [at('s006'), 0.4, -0.1], [at('s006', 3.2), 0.6, 0], [T.fist - 0.2, 0.2, -0.6], [T.reach - 0.15, -0.3, 0.6], [T.catch + 0.05, 0.5, -0.4],
     [at('s012', 1.8), 0.6, -0.5], [at('s014'), 0.5, -0.05], [at('s014', 1.5), 0.2, -0.3], [at('s015'), 0.5, 0], [at('s016'), -0.5, 0], [at('s020'), 0, 0.6], [at('s020', 4.2), -0.6, 0], [at('s020', 5.2), 0.5, -0.5]]];
 const B_TALK = talksOf(['s003', 's005', 's015'], 'bram');
-const BFLAT = { lid: 0.42, by: 0.094, bin: -0.022, bout: 0.008, arch: -0.004, mouth: 'flat' };   // flat, half-lidded: 'Not yet' lands cold, never surprised
+const BFLAT = { lid: 0.22, by: 0.094, bin: -0.022, bout: 0.008, arch: -0.004, mouth: 'flat' };   // flat, half-lidded: 'Not yet' lands cold, never surprised
 const B_FACE = [[[0, 'normal, frown, dash'], [at('s003'), 'normal, frown, dash'], [at('s005', 0.4), BFLAT, 0.3], [T.catch - 0.12, 'normal, frown, grim', 0.05],
   [at('s012', 2.2), 'normal, level, dash', 0.4], [at('s014', 0.6), 'normal, sad, dash', 0.5], [at('s015'), BFLAT, 0.2], [at('s016', 0.4), 'normal, sad, dash', 0.4], [at('s018'), 'normal, sad, dash']],
   [1.0, at('s003', 1.2), at('s005', 1.9), at('s009', 1.2), at('s014', 2.0), at('s018', 0.7)],
