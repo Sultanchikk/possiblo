@@ -403,7 +403,7 @@ SHOT.s022 = (t, tl) => { kUse('s022'); HOME.K = [BR.k.clone(), BR.kyaw]; LIL_ON 
   LIL.face = [[[0, 'normal, frown, shout'], [39.5, 'normal, frown, grim', 0.1], [39.85, 'normal, frown, shout', 0.08], [40.3, 'normal, frown, dash', 0.2]], [40.1], [[39.5, 0.4, -0.8], [40.0, 0.2, -0.9]]];
   if (t > 40.25) CK.fit(LIL, 'R', t, KC.o.glL.position.clone().lerp(rig('K', t).wrL, 0.12), CK.palmAt(LIL, 'R'), ss((t - 40.25) / 0.3));
   const P2 = BR.k.clone(); KGROUND = () => BR.k.z; PUDDLE.visible = true; PUDDLE.position.set(P2.x - 0.35, P2.y, P2.z + 0.012); PUDDLE.scale.set(0.8, 1.2, 1);
-  EMIT.push({ at: () => P2.clone().add(V3(0, 0, 0.2)), t0: 39.41, t1: 39.7, n: 22, life: 1.3, rise: 2.0, spread: 1.0, size: 0.55, grow: 2.2, op: 0.28, col: '#e8dcdc', seed: 81 });
+  EMIT.push({ at: () => P2.clone().add(V3(0, 0, 0.2)), t0: 39.41, t1: 39.85, n: 46, life: 1.5, rise: 2.2, spread: 1.1, size: 0.8, grow: 2.4, op: 0.7, col: '#f2ecec', seed: 81 });   /* a big hiss of steam swallows the flames as he lands in the puddle */
   const fl = t < 39.6 ? bodyFlames(kJ(t), 1 - (t - 39.41) / 0.19, t) : [];
   return { cam: [P2.clone().add(BR.camOff.clone().multiplyScalar(0.82)), P2.clone().add(V3(0.2, 0, 1.3)).lerp(BR.l.clone().add(V3(0, 0, 0.9)), 0.5), 22], crack: 1, flames: fl }; };
 const TC3 = { t0: 40.75, ticks: [0.08, 0.95, 1.92], color: 'yellow', tint: '#ffe8a0', r: 170 };
