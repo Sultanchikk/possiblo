@@ -56,7 +56,7 @@ function K(k, home, keys, face, o = {}) {
   KC.o.smear.visible = false;
   SLEEVES_UP = !!o.sleevesUp; const J = kMarks();
   // material: o.mat = [name, prev, radius, origin(V3 or 'tipL'), seam]
-  if (o.mat) { const [name, prev, rad, org, seam] = o.mat; setMat(name, prev); SPREAD.uOrigin.value.copy(org === 'tipL' ? kTip('L') : org === 'tipR' ? kTip('R') : org); SPREAD.uRadius.value = rad; SPREAD.uSeam.value = seam ?? (rad > 0 && rad < 2 ? 1 : 0);
+  if (o.mat) { let [name, prev, rad, org, seam] = o.mat; setMat(name, prev); SPREAD.uOrigin.value.copy(org === 'tipL' ? kTip('L') : org === 'tipR' ? kTip('R') : org); if (o.clipShoulder) rad = Math.min(rad, SPREAD.uOrigin.value.distanceTo(J.shL) + 0.02); SPREAD.uRadius.value = rad; SPREAD.uSeam.value = seam ?? (rad > 0 && rad < 2 ? 1 : 0);
     const hd = J.hc.distanceTo(SPREAD.uOrigin.value); faceMaterial(KC, clamp((rad - hd + 0.1) / 0.25, 0, 1), name === 'skin' ? prev : name);
     if (name === 'skin') faceMaterial(KC, 1 - clamp((rad - hd + 0.1) / 0.25, 0, 1), prev); }
   else { setMat('steel', null); SPREAD.uRadius.value = 0; faceMaterial(KC, 0, null); }
@@ -439,10 +439,10 @@ shot(20.17, 23.19, 'forge:fire', (k, d) => {
 const ANV_TOUCH = V3(0.36, 4.12, 0.845);
 const KTA = [[0, add(KST, { LH: [0.5, 0.12, 0.95], cL: 0.85, ixL: 1, prL: 1.45, wfL: 0.3, lean: 0.3, hp: 0.25, hyw: 0.1, LF: [0.14, 0.13], poleL: [-0.3, 1, -0.5] })], [9, KST]];
 fitTip(KTA, 0, 'L', KANV, ANV_TOUCH); KTA[1][1] = Object.assign({}, KTA[0][1]);
-const IRON_ARM = k => ['iron', null, k, 'tipL'];
+const IRON_ARM = k => ['iron', null, k, 'tipL'];   // with { clipShoulder: true } the front stops at the left shoulder
 shot(23.19, 24.59, 'forge:fire', (k, d) => {
   const xcu = k < 0.92, rad = k < 0.75 ? 0 : 0.62 * EASE.io(clamp((k - 0.75) / 0.3, 0, 1));
-  K(k, KANV, KTA, [[[0, 'focus'], [0.78, 'shock', 0.06]], [], [[0, 0.3, -0.7], [0.95, 0.6, -0.6]]], { bareL: true, bareR: true, mat: IRON_ARM(rad) });
+  K(k, KANV, KTA, [[[0, 'focus'], [0.78, 'shock', 0.06]], [], [[0, 0.3, -0.7], [0.95, 0.6, -0.6]]], { bareL: true, bareR: true, mat: IRON_ARM(rad), clipShoulder: true });
   const tapT = 1.12; const bk = [[0, PK(TONGSHOLD, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip })], [1.0, PK(TONGSHOLD, { RH: [0.38, -0.05, 1.15], RHc: CURL.grip, RHa: 1.0 }), 'io'], [tapT, PK(TONGSHOLD, { RH: [0.58, 0.02, 1.0], RHc: CURL.grip, RHa: 0.0 }), 'in'], [1.4, PK(TONGSHOLD, { RH: [0.5, 0.0, 1.08], RHc: CURL.grip, RHa: 0.3 }), 'out']];
   B(k, BANV, bk, [[[0, 'normal, level, dash']], [], [[0, 0.5, -0.6]]], { tongs: true }); FORGE_LIVE.bar.visible = false;
   if (xcu) { look(ANV_TOUCH.clone().add(V3(0.08, -0.55, 0.12)), ANV_TOUCH.clone().add(V3(0, 0.0, 0.02)), 40); over(() => FXC.touchCount(k, { t0: 0, at: ANV_TOUCH, r: 150, ticks: [0.22, 0.48, 0.74], tint: '#c8c4cc' })); }
@@ -456,16 +456,16 @@ shot(24.59, 27.06, 'forge:fire', (k, d) => {
   const f = FWD(J); look(J.hc.clone().addScaledVector(f, 0.95).add(V3(0.2, -0.2, 0.0)), J.hc.clone().add(V3(0, 0, -0.05)), 32);
 });
 // ---- s012 (27.06-35.42) reaction close, SOFT -> WEAK | the iron fist rises, Bram's scarred finger presses it down | an hour of iron by the wall clock | home for dinner
-const IRONL = (J) => ['iron', null, 0.62, 'tipL'];
+const IRONL = (J) => ['iron', null, 0.75, 'tipL'];
 const KHANG = add(KST, { LH: [0.05, 0.26, 0.52], cL: 0.7, RH: [0.08, -0.24, 0.78], hp: 0.15, lean: 0.06, roll: 0.06 });
 shot(27.06, 29.2, 'forge:fire', (k, d) => {
-  const J = K(k, KANV, [[0, KHANG]], [[[0, 'sadK'], [1.3, 'irrit', 0.3]], [0.8], [[0, -0.4, -0.3], [1.2, 0.3, -0.5]]], { bareL: true, bareR: true, mat: IRONL() });
+  const J = K(k, KANV, [[0, KHANG]], [[[0, 'sadK'], [1.3, 'irrit', 0.3]], [0.8], [[0, -0.4, -0.3], [1.2, 0.3, -0.5]]], { bareL: true, bareR: true, mat: IRONL(), clipShoulder: true });
   faceCam(J, 0.95, 34, { side: -0.25 });
   over(() => { const [x, y] = P2(J.hc.clone().add(ap(J.Mh, 0, 0.35, 0.05))); const u = clamp((k - 0.9) / 0.35, 0, 1); chalkWord(k, u < 0.5 ? 'SOFT' : 'WEAK', [x + (u > 0 && u < 1 ? Math.sin(k * 80) * 8 : 0), y - 20 * u], { px: 110, a: clamp(k / 0.2, 0, 1) }); });
 });
 shot(29.2, 31.0, 'forge:fire', (k, d) => {
   const up = add(KHANG, { LH: [0.42, 0.22, 1.05], cL: 1, poleL: [-0.3, 1, -0.6] });
-  const J = K(k, KANV, [[0, KHANG], [0.55, up, 'in'], [0.9, up], [1.6, add(up, { LH: [0.42, 0.22, 0.6] }), 'io']], [[[0, 'irrit']], [], []], { bareL: true, bareR: true, mat: IRONL() });
+  const J = K(k, KANV, [[0, KHANG], [0.55, up, 'in'], [0.9, up], [1.6, add(up, { LH: [0.42, 0.22, 0.6] }), 'io']], [[[0, 'irrit']], [], []], { bareL: true, bareR: true, mat: IRONL(), clipShoulder: true });
   const fist = J.wrL.clone().add(J.wrL.clone().sub(J.elL).normalize().multiplyScalar(0.07)); const pr = clamp((k - 0.9) / 0.7, 0, 1);
   B(k, [fist.clone().add(V3(-0.62, 0.32, 0)).setZ(0), -0.45], [[0, P0({ lean: 0.2, hp: 0.25, RHc: CURL.open, RHr: 1.4 })]], [[[0, 'normal, level, dash']], [], [[0, 0.3, -0.6]]], { ht: { R: () => [fist.clone().add(V3(-0.02, 0, 0.11 - 0.0)), clamp((k - 0.75) / 0.2, 0, 1)] }, hammer: false });
   look(fist.clone().add(V3(-0.5, -0.45, 0.25)), fist.clone().add(V3(0, 0, 0.05)), 34); void pr;
@@ -495,20 +495,20 @@ const LOCKED = () => look(V3(2.6, 0.9, 2.2), V3(-1.1, 4.2, 0.95), 23);
 const KNEEL_ANV = add(KST, { hz: 0.42, lean: 0.25, LF: [0.25, 0.14], RF: [-0.35, -0.12], RFz: 0, LH: [0.48, 0.05, 0.98], RH: [0.1, -0.25, 0.6], cL: 0.4, hp: 0.0, poleL: [-0.3, 1, -0.4] });
 function ghosts(k, n, col) { pre(() => { g.save(); g.globalAlpha = 0.1; for (let i = 0; i < n; i++) { g.fillStyle = col; g.fillRect((i * 37 + k * 900) % W, 0, 6, H); } g.restore(); }); }
 shot(35.42, 36.38, 'forge:fire', (k, d) => {
-  season('autumn'); K(k, [V3(-2.55, 3.1, 0), Math.PI - 0.2], [[0, add(KST, { LH: [0.62, 0.1, 0.88], cL: 0.5, lean: 0.4, hp: 0.15, LF: [0.18, 0.13] })]], [[[0, 'gritZ']], [], []], { bareL: true, bareR: true, mat: IRON_ARM(0.62) });
+  season('autumn'); K(k, [V3(-2.55, 3.1, 0), Math.PI - 0.2], [[0, add(KST, { LH: [0.62, 0.1, 0.88], cL: 0.5, lean: 0.4, hp: 0.15, LF: [0.18, 0.13] })]], [[[0, 'gritZ']], [], []], { bareL: true, bareR: true, mat: IRON_ARM(0.62), clipShoulder: true });
   B(k, [V3(-2.4, 4.3, 0), -Math.PI / 2 - 0.3], [[0, P0({ lean: 0.3 + 0.1 * Math.sin(k * 12), RH: [0.4, -0.15, 0.9 + 0.08 * Math.sin(k * 12)], LH: [0.4, 0.15, 0.9 + 0.08 * Math.sin(k * 12)], RHc: CURL.grip, LHc: CURL.grip })]], [[[0, 'normal, level, dash']], [], []], { hammer: false });
   L(k, [V3(3.2, 1.0, 0), Math.PI - 0.5], [[0, P0({ hz: 0.5, hx: -0.04, lean: 0.15, LF: [0.38, 0.13], RF: [0.36, -0.13], hp: 0.25 })]], [[[0, 'normal, level, dash']], [], []], { ht: holdBook({ write: t => [0.05 + 0.01 * Math.sin(t * 20), -0.03] }) }); placeBook(LIL._c.get(k.toFixed(5)) || CK.rigC(LIL, k));
   LOCKED(); over(() => { const J = rig('K', story(k)); const [x, y] = P2(J.wrL); softDot(x, y, 120, 'rgba(255,110,40,A)', 0.6); });
 });
 shot(36.38, 37.22, 'forge:fire', (k, d) => {
-  season('snow'); const J = K(k, KANV, [[0, KNEEL_ANV]], [[[0, 'gritZ']], [], []], { bareL: true, bareR: true, mat: IRON_ARM(0.62) });
+  season('snow'); const J = K(k, KANV, [[0, KNEEL_ANV]], [[[0, 'gritZ']], [], []], { bareL: true, bareR: true, mat: IRON_ARM(0.62), clipShoulder: true });
   B(k, BANV, blowsKeys([0.15, 0.55]), [[[0, 'normal, level, dash']], [], []], { tongs: false }); FORGE_LIVE.bar.visible = false;
   LOCKED(); over(() => { sparkFan(k, J.wrL.clone().lerp(J.elL, 0.4), 0.15, { s: 0.6 }); sparkFan(k, J.wrL.clone().lerp(J.elL, 0.4), 0.55, { s: 0.6 }); });
 });
 shot(37.22, 38.06, 'forge:fire', (k, d) => {
   const bar = FORGE_BARREL.clone(); const dunk = EASE.in(clamp(k / 0.12, 0, 1));
   const J = K(k, [bar.clone().add(V3(0.75, -0.45, 0)), 2.55], [[0, add(KST, { LH: [0.55, 0.08, 1.15 - 0.4 * dunk], cL: 0.6, lean: 0.35, hp: 0.25 })], [0.3, add(KST, { LH: [0.55, 0.08, 0.75], cL: 0.6, lean: 0.35, hp: 0.25 }), 'snap'], [0.45, add(KST, { LH: [0.55, 0.08, 0.75], cL: 0.6, lean: 0.2, hp: -0.1, hz: 0.88, LF: [0.04, 0.12], RF: [-0.03, -0.12] }), 'out']],
-    [[[0, 'gritZ'], [0.14, 'pain', 0.04]], [], []], { bareL: true, bareR: true, mat: IRON_ARM(0.62) });
+    [[[0, 'gritZ'], [0.14, 'pain', 0.04]], [], []], { bareL: true, bareR: true, mat: IRON_ARM(0.62), clipShoulder: true });
   const u = EASE.snap(clamp(k / 0.15, 0, 1)), c = bar.clone().add(V3(0.15, -0.1, 0.95)); look(c.clone().add(V3(lerp(-1.3, -0.9, u), lerp(1.2, 0.8, u), 0.6)), c, 30);
   steam(k, bar.clone().add(V3(0, 0, 0.85)), [0.4, 0.4], 22, { size: 0.45, rise: 1.4, op: 0.6, rate: 1.4 });
   over(() => { const [x, y] = P2(J.elL.clone().lerp(J.wrL, 0.5)); if (k > 0.14) { g.save(); g.strokeStyle = '#fff4c0'; g.shadowColor = '#ffb040'; g.shadowBlur = 20; g.lineWidth = 5; g.beginPath(); const r = rng(5); let px = x - 60, py = y - 20; g.moveTo(px, py); for (let i = 0; i < 7; i++) { px += 18; py += (r() - 0.5) * 30; g.lineTo(px, py); } g.stroke(); g.restore(); }
@@ -523,7 +523,7 @@ shot(38.06, 39.02, 'forge:fire', (k, d) => {
 });
 shot(39.02, 40.22, 'forge:fire', (k, d) => {
   season('summer'); const bar = FORGE_BARREL.clone(); const lift = EASE.out(clamp(k / 0.35, 0, 1));
-  const J = K(k, [bar.clone().add(V3(0.75, -0.45, 0)), 2.55], [[0, add(KST, { LH: [0.55, 0.08, 0.75 + 0.35 * lift], cL: 0.6, lean: 0.3, hp: 0.25 })]], [[[0, 'calm'], [0.6, 'awe', 0.15]], [], [[0, 0.4, -0.4]]], { bareL: true, bareR: true, mat: IRON_ARM(0.62) });
+  const J = K(k, [bar.clone().add(V3(0.75, -0.45, 0)), 2.55], [[0, add(KST, { LH: [0.55, 0.08, 0.75 + 0.35 * lift], cL: 0.6, lean: 0.3, hp: 0.25 })]], [[[0, 'calm'], [0.6, 'awe', 0.15]], [], [[0, 0.4, -0.4]]], { bareL: true, bareR: true, mat: IRON_ARM(0.62), clipShoulder: true });
   const tap = 0.55; B(k, [bar.clone().add(V3(-0.15, -1.05, 0)), 0.9], [[0, P0({ RH: [0.35, -0.1, 1.25], RHc: CURL.grip, RHa: 1.0 })], [tap, P0({ RH: [0.5, 0.05, 1.08], RHc: CURL.grip, RHa: 0.0 }), 'in'], [0.75, P0({ RH: [0.4, -0.1, 1.05], RHc: CURL.grip, hp: 0.0 }), 'out'], [0.9, P0({ RH: [0.4, -0.1, 1.05], RHc: CURL.grip, hp: 0.18 }), 'io'], [1.1, P0({ RH: [0.4, -0.1, 1.05], RHc: CURL.grip, hp: 0.0 }), 'io']],
     [[[0, 'normal, level, dash']], [], [[0, 0.3, -0.3]]]);
   steam(k, J.wrL.clone(), [0.2, 0.2], 10, { size: 0.2, rise: 0.5, op: 0.4 });
