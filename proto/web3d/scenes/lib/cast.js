@@ -73,7 +73,12 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
       float lf = dot(outgoingLight, vec3(0.3333)) * 3.14159 / lum0;
       vec3 cc = lf > uStep ? uBase : ((uHasMid > 0.5 && lf > uStep * 0.4) ? uMid : uShade);
       cc *= diffuseColor.rgb;
-      float fr = 1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition)));
+      #ifdef FLAT_SHADED
+      vec3 nrmF = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition)));   // geometry without normals: three.js compiles it flat-shaded, no vNormal
+      #else
+      vec3 nrmF = normalize(vNormal);
+      #endif
+      float fr = 1.0 - abs(dot(nrmF, normalize(vViewPosition)));
       cc = mix(cc, uRim, step(0.62, fr) * step(uStep * 0.8, lf) * uRimAmt);
       if (uSpec > 0.0) cc = mix(cc, uSpecCol, smoothstep(uStep * 7.0, uStep * 9.0, lf) * uSpec);
       if (uHasE > 0.5) cc += tri(uEMap) * uECol * uEAmt;
@@ -126,6 +131,8 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     const r = rng(seed), k = Array.from({ length: 6 }, () => [r() * 6, r() * 6, r() * 6, 1.5 + r() * 2.5]);
     return G(ellipGeo(a, b, c, seg, rings, (x, y, z) => { let n = 0; for (const [p, q, s2, f] of k) n += Math.sin(x / a * f + p) * Math.sin(y / b * f + q) * Math.sin(z / c * f + s2); const s = 1 + amp * n / 3; return [x * s, y * s, z * s]; }));
   }
+  function rockGeo(a, b, c, seed) {   // a faceted rock plate (few segments, flat shading): reads as broken stone, not a blob
+    let g = lumpGeo(a, b, c, seed, 0.14, 7, 5); if (g.index) g = g.toNonIndexed(); g.computeVertexNormals(); return g; }
   const ZQ = new THREE.Quaternion();
   function frameQ(xa, ya, za) { return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(xa, ya, za)); }
 
@@ -473,8 +480,8 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
       // deep lines: crow's feet and the nasolabial fold
       for (const s of [-1, 1]) { F.stroke([[s * 0.118, 0.02], [s * 0.135, 0.008]], 0.004, 0.003, 8, 0.0046); F.stroke([[s * 0.118, 0.032], [s * 0.138, 0.034]], 0.004, 0.003, 8, 0.0046); F.stroke(quad([s * 0.06, -0.04], [s * 0.085, -0.07], [s * 0.08, -0.1]), 0.005, 0.003, 8, 0.0046); } },
     build(ch, k) {
-      // white fringe around the back of the bald head, ear to ear: a band of the head shell with a ragged lower edge
-      hairBand(ch, mt('fringe2', () => toon('#ece8e2', '#8a847c', { rim: '#ffffff', rimAmt: 0.6, mid: '#c4beb6' })), { lo: -0.52, hi: -0.24, front: -0.2, k: 1.025, tuft: 0, calm: 1 });   // soft white horseshoe, no rock texture
+      // (no fringe: from behind, any white band read as a toothy mouth on the back of his skull; bald Bram)
+      if (false) hairBand(ch, mt('fringe2', () => toon('#ece8e2', '#8a847c', { rim: '#ffffff', rimAmt: 0.6, mid: '#c4beb6' })), { lo: -0.52, hi: -0.24, front: -0.2, k: 1.025, tuft: 0, calm: 1 });   // soft white horseshoe, no rock texture
       for (const sd of [-1, 1]) attach(ch, 'head', k.E3(0.018, 0.012, 0.032, SKIN(), 0.004), [-0.015, sd * 0.195, -0.03]);   // ears
       // apron: split-leather bib + skirt to the knee, neck strap, waist ties, chest pocket with a pencil, rivets, scorch marks (texture)
       const AP = mt('apron', () => toonT('#7a5032', '#30190a', { map: TX.apron, ts: 3.2, rim: '#ffc890', rimAmt: 0.85, mid: '#583520' })); AP.side = THREE.DoubleSide;
@@ -700,21 +707,21 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     ch.mats = { CR, JOINT };
     const r = rng(o.seed || 91);
     // bone lumps: [bone, count, size (radius scale), fatness]
-    const BONES = { chest: ['hip', 'neck', 6, 0.2, 1.0], pelvis: ['hip', 'hip', 3, 0.17, 1.0], uaL: ['shL', 'elL', 3, 0.11, 1], uaR: ['shR', 'elR', 3, 0.11, 1], faL: ['elL', 'wrL', 3, 0.1, 1], faR: ['elR', 'wrR', 3, 0.1, 1],
+    const BONES = { chest: ['hip', 'neck', 6, 0.23, 1.0], pelvis: ['hip', 'hip', 3, 0.17, 1.0], uaL: ['shL', 'elL', 3, 0.11, 1], uaR: ['shR', 'elR', 3, 0.11, 1], faL: ['elL', 'wrL', 3, 0.1, 1], faR: ['elR', 'wrR', 3, 0.1, 1],
       tgL: ['hjL', 'knL', 3, 0.12, 1], tgR: ['hjR', 'knR', 3, 0.12, 1], shnL: ['knL', 'anL', 3, 0.1, 1], shnR: ['knR', 'anR', 3, 0.1, 1] };
     for (const [bn, [a, b, n, rad]] of Object.entries(BONES)) for (let i = 0; i < n; i++) {
       const limb = a !== b && bn !== 'chest', k = rad * (limb ? 0.85 + r() * 0.25 : 0.8 + r() * 0.45);
-      const m = M(lumpGeo(k * (0.9 + r() * 0.2), k * (0.85 + r() * 0.2), k * (limb ? 1.35 + r() * 0.3 : 0.75 + r() * 0.5), 500 + ch.lumps.length, limb ? 0.22 : 0.3, 16, 11), CR, 0.003);
+      const m = M(limb ? lumpGeo(k * (0.9 + r() * 0.2), k * (0.85 + r() * 0.2), k * (1.35 + r() * 0.3), 500 + ch.lumps.length, 0.22, 16, 11) : rockGeo(k * (1.0 + r() * 0.2), k * (1.05 + r() * 0.25), k * (0.8 + r() * 0.45), 500 + ch.lumps.length), CR, 0.003);
       ch.all.push(m); ch.lumps.push({ m, bn, a, b, limb, u: n === 1 ? 0.5 : (i + 0.5) / n, off: limb ? [(r() - 0.5) * rad * 0.3, (r() - 0.5) * rad * 0.3, 0] : [(r() - 0.5) * rad * 0.7, (r() - 0.5) * rad * 0.9, (r() - 0.5) * rad * 0.5], rot: [r() * 6, r() * 6, r() * 6], spin: r() * 6 }); }
     // shoulders, fists, feet, head, brow, crown
-    const big = (bn, a, b, u, k, off, sq = [1, 1, 1]) => { const m = M(lumpGeo(k * sq[0], k * sq[1], k * sq[2], 900 + ch.lumps.length, 0.28, 18, 12), CR, 0.003); ch.all.push(m); ch.lumps.push({ m, bn, a, b, u, off, rot: [r() * 6, r() * 6, r() * 6] }); return m; };
-    for (const s2 of ['L', 'R']) { big('pad' + s2, 'sh' + s2, 'el' + s2, 0.0, 0.16, [0, 0, 0.03], [1.1, 1, 0.9]); big('fist' + s2, 'wr' + s2, 'wr' + s2, 0, 0.12, [0.06, 0, 0], [1.2, 1, 1]);
-      for (let f = 0; f < 3; f++) big('fing' + s2 + f, 'wr' + s2, 'wr' + s2, 0, 0.05, [0.14, (f - 1) * 0.06, -0.04], [1.3, 0.8, 0.8]);
+    const big = (bn, a, b, u, k, off, sq = [1, 1, 1], round = false) => { const m = M(round ? lumpGeo(k * sq[0], k * sq[1], k * sq[2], 900 + ch.lumps.length, 0.28, 18, 12) : rockGeo(k * sq[0], k * sq[1], k * sq[2], 900 + ch.lumps.length), CR, 0.003); ch.all.push(m); ch.lumps.push({ m, bn, a, b, u, off, rot: [r() * 6, r() * 6, r() * 6] }); return m; };
+    for (const s2 of ['L', 'R']) { big('pad' + s2, 'sh' + s2, 'el' + s2, 0.0, 0.22, [0, 0, 0.05], [1.15, 1.1, 0.95]); big('trap' + s2, 'neck', 'sh' + s2, 0.55, 0.16, [0, 0, 0.06], [1.2, 1.0, 0.75]); big('fist' + s2, 'wr' + s2, 'wr' + s2, 0, 0.12, [0.06, 0, 0], [1.2, 1, 1], true);
+      for (let f = 0; f < 3; f++) big('fing' + s2 + f, 'wr' + s2, 'wr' + s2, 0, 0.05, [0.14, (f - 1) * 0.06, -0.04], [1.3, 0.8, 0.8], true);
       { const m = M(lumpGeo(0.19, 0.11, 0.07, 950 + ch.lumps.length, 0.18, 18, 12).translate(0, 0, 0), CR, 0.003); { const pa = m.geometry.attributes.position; for (let q = 0; q < pa.count; q++) if (pa.getZ(q) < -0.02) pa.setZ(q, -0.02 - (pa.getZ(q) + 0.02) * 0.15); m.geometry.computeVertexNormals(); }
         ch.all.push(m); ch.lumps.push({ m, bn: 'foot' + s2, a: 'an' + s2, b: 'an' + s2, u: 0, off: [0.07, 0, -0.035], sole: true });
-        for (let f = 0; f < 3; f++) big('toe' + s2 + f, 'an' + s2, 'an' + s2, 0, 0.045, [0.22, (f - 1) * 0.06, -0.06], [1.2, 0.9, 0.7]); } }
-    ch.head = big('head', 'hc', 'hc', 0, D.headR * 1.05, [0, 0, 0], [1, 1.05, 1]);
-    big('brow', 'hc', 'hc', 0, 0.12, [0.12, 0, 0.09], [0.55, 1.6, 0.4]); big('jaw', 'hc', 'hc', 0, 0.15, [0.03, 0, -0.12], [0.8, 1.45, 0.55]);
+        for (let f = 0; f < 3; f++) big('toe' + s2 + f, 'an' + s2, 'an' + s2, 0, 0.045, [0.22, (f - 1) * 0.06, -0.06], [1.2, 0.9, 0.7], true); } }
+    ch.head = big('head', 'hc', 'hc', 0, D.headR * 1.2, [-0.03, 0, 0.01], [0.95, 1.12, 1.0]);
+    big('brow', 'hc', 'hc', 0, 0.12, [0.13, 0, 0.115], [0.5, 1.9, 0.38]); big('jaw', 'hc', 'hc', 0, 0.16, [0.05, 0, -0.13], [0.85, 1.6, 0.6]);
     // magma joints glowing between the rocks
     ch.joints = ['shL', 'shR', 'elL', 'elR', 'knL', 'knR', 'hjL', 'hjR', 'neck', 'wrL', 'wrR', 'anL', 'anR'].map(j => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), JOINT); scene.add(m); ch.all.push(m); return [j, m]; });
     // the light the magma throws on the set
@@ -741,14 +748,14 @@ vec3 tri(sampler2D tx) { vec3 n = abs(normalize(vObjN)); n = pow(n, vec3(4.0)); 
     ch.light.position.copy(J.neck).add(ap(J.Mc, 0.3 * s, 0, -0.2 * s)); ch.light.intensity = 600 * (1 - c) * (0.92 + 0.08 * Math.sin(t * 11));
     ch.light2.position.copy(J.hip).add(ap(J.Mp, 0.25 * s, 0, 0)); ch.light2.intensity = 250 * (1 - c);
     // eyes: small human eyes in dark hollows, near the top of the head; the mouth a glowing crack
-    const F = new Face(), G2 = faceAt(ch.face, t);
-    for (const sd of [-1, 1]) { F.fan(ell(sd * 0.074, 0.02, 0.04, 0.044, 18), 1, 0.003); eyeHuman(F, sd, Object.assign({}, G2, { open: G2.open * 0.75, lid: G2.lid > 0.9 ? G2.lid : Math.min(G2.lid, 0.2) }), t); }
-    const nEye = F.vs.length, op = G2.mouth === 'o' ? 0.032 : 0.016, mc = c > 0.6 ? 1 : 15, mz = -0.06;
-    const top = [[-0.08, mz + 0.01], [-0.053, mz + 0.004], [-0.027, mz + 0.012], [0, mz + 0.002], [0.027, mz + 0.011], [0.053, mz + 0.003], [0.08, mz + 0.012]];
+    const F = new Face(), G2 = faceAt(ch.face, t), mc0 = c > 0.6 ? 1 : 15;
+    for (const sd of [-1, 1]) { F.fan(ell(sd * 0.074, 0.02, 0.0485, 0.0525, 18), mc0, 0.0025); F.fan(ell(sd * 0.074, 0.02, 0.045, 0.049, 18), 1, 0.003); eyeHuman(F, sd, Object.assign({}, G2, { open: G2.open * 0.9, lid: G2.lid > 0.9 ? G2.lid : Math.min(G2.lid, 0.2) }), t); }   // a glowing rim round each socket so both eyes read in the wides
+    const nEye = F.vs.length, op = G2.mouth === 'o' ? 0.03 : 0.009, mc = c > 0.6 ? 1 : 15, mz = -0.07;
+    const top = [[-0.07, mz + 0.002], [-0.047, mz - 0.002], [-0.023, mz + 0.003], [0, mz - 0.001], [0.023, mz + 0.003], [0.047, mz - 0.002], [0.07, mz + 0.002]];   // a level crack (calm), not a grin
     F.fan(top.concat(top.slice().reverse().map(([u, v], i) => [u, v - op * Math.sin(Math.PI * (1 - i / 6)) - 0.006])), mc, 0.004);
     // shrink the features and lift them toward the crown, then put them back on the sphere
-    setGeo(ch.faceM, F.vs.map((v, i) => { if (i >= nEye) return v; const rr = v.length(), k = 0.55, y = v.y * k, z = (v.z - 0.07) * k + 0.06; return V3(Math.sqrt(Math.max(rr * rr - y * y - z * z, 0)), y, z); }), F.fs, F.mi);
-    ch.faceM.position.copy(J.hc); ch.faceM.quaternion.setFromRotationMatrix(J.Mh); ch.faceM.scale.setScalar(s * ch.D.headR * 1.1 / R_HEAD);
+    setGeo(ch.faceM, F.vs.map((v, i) => { if (i >= nEye) return v; const rr = v.length(), k = 0.78, y = v.y * k, z = (v.z - 0.06) * k + 0.03; return V3(Math.sqrt(Math.max(rr * rr - y * y - z * z, 0)), y, z); }), F.fs, F.mi);
+    ch.faceM.position.copy(J.hc); ch.faceM.quaternion.setFromRotationMatrix(J.Mh); ch.faceM.scale.setScalar(s * ch.D.headR * 1.34 / R_HEAD);
     return J;
   }
   // contact: move a hand until pointFn() (a fist centre, a tool face, a tool tip) sits on target; w blends it in (0..1). Poses the character.

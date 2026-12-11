@@ -28,8 +28,10 @@ function talkMouth(F, ch, G2) {
   return true;
 }
 // face params at t from a words track and a talk list
+// neutral mouths (lead, main 4854288): the words 'dash' give 'line', which has a slight smile and reads smug; use 'flat', or 'down' under sad brows
+function neutralMouth(G2) { if (G2.mouth === 'line') G2.mouth = (G2.bout ?? 0) < -0.006 ? 'down' : 'flat'; return G2; }
 function faceG(track, tl, t) {
-  const G2 = CHD_CK.faceAt(track, t); G2.mouth0 = G2.mouth;
+  const G2 = neutralMouth(CHD_CK.faceAt(track, t)); G2.mouth0 = G2.mouth;
   const c = lipAt(tl || [], t); if (c && c !== '_') G2.mouth = 'talk_' + c;
   return G2;
 }
@@ -54,12 +56,18 @@ function bramFg(F, G2, t) {
   const r = rng(77); for (let i = 0; i < 40; i++) { const u = (r() - 0.5) * 0.16, v = -0.148 - 0.028 * r() + 0.9 * u * u; F.fan(ell(u, v, 0.0026, 0.002, 5), 9, 0.0048); }
   for (const s of [-1, 1]) { F.stroke([[s * 0.118, 0.02], [s * 0.135, 0.008]], 0.004, 0.003, 8, 0.0046); F.stroke([[s * 0.118, 0.032], [s * 0.138, 0.034]], 0.004, 0.003, 8, 0.0046); F.stroke(quad([s * 0.06, -0.04], [s * 0.085, -0.07], [s * 0.08, -0.1]), 0.005, 0.003, 8, 0.0046); }
 }
+// Vey: the shared stone brows sit at a fixed height and hide the "wide" eyes; lift them with the brow height and drop them inward for rage
+function veyBg(F, G2) {
+  const lift = clamp(((G2.by || 0.1) - 0.1) * 1.6 + ((G2.open || 1) > 1.05 ? 0.022 : 0), -0.02, 0.06);
+  for (const s of [-1, 1]) { F.fan(ell(s * 0.074, 0.02, 0.05, 0.058 + Math.max(0, lift) * 0.4, 20), 1, 0.0022); F.stroke(quad([s * 0.025, 0.088 + lift + (G2.bin || 0) * 0.6], [s * 0.075, 0.1 + lift + (G2.arch || 0)], [s * 0.125, 0.082 + lift + (G2.bout || 0)]), 0.03, 0.02, 9, 0.0035); }
+}
 function castFaceSetup(ch) {
+  if (/^vey/.test(ch.name) && ch.spec.faceBg) ch.spec = Object.assign({}, ch.spec, { faceBg: veyBg });
   const fg = ch.name === 'bram' ? bramFg : ch.spec.faceFg;
   ch.spec = Object.assign({}, ch.spec, { faceFg(F, G2, t, c) { if (fg) fg(F, G2, t, c); if (G2.mouth0 && G2.talkC) talkMouth(F, G2.talkC, G2); } });
 }
 function castFace(ch, track, tl, t) {
-  const G2 = CHD_CK.faceAt(track, t), m0 = G2.mouth, c = lipAt(tl || [], t);
+  const G2 = neutralMouth(CHD_CK.faceAt(track, t)), m0 = G2.mouth, c = lipAt(tl || [], t);
   if (c && c !== '_') { G2.mouth0 = m0; G2.talkC = c; G2.mouth = 'none_talk'; G2.talkK = ch.talkK || 1; }
   ch.face = [[[0, G2]], [], []];
 }

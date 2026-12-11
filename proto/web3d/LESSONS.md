@@ -66,3 +66,50 @@ Every session adds what it learned here, so the next session starts smarter. New
 - The `embers` forge variant reads black in a chunk → `FORGE.fireK = 2.6` for those shots; the `dawn` interior needs a dim directional fill to read walls → c08 `forgeOut`.
 - Hiding text in a texture with a 2D black box after the render misses (projection) → make a second texture without the word → c09 `CH_TEX.hid`.
 
+
+## Lead, night of 2026-12-11 (absorb_touch): mistakes that cost rounds
+- **Materials vs skin:** clothes keep their colour under a material flood; only skin (head, neck, bare hands) takes the material (user). A material must read LIGHTER than black skin (cast iron, wood, brass in shade read as "normal black Kirito").
+- **Mouths:** the 'line' mouth curves up and reads as smug in every critic report. Neutral = 'flat', sad/worried = 'down'.
+- **Marks on clothed parts** read as stickers unless the torn edge reads; hide them per shot when it doesn't.
+- **Set props under cameras:** a decorative prop on a work surface (the garage red ball) shows up as a "red disc" in every close shot there. Keep set clutter off the surfaces where the action happens.
+- **Shared sets:** add a set's root to the scene only on its first build, or chunk "grab what the build added" diffs come back empty and sets bleed into other chunks.
+- **Arm targets:** a world hand target beyond arm length (about 0.55 m from the shoulder) leaves the hand at full reach, short of the target. Move the body in.
+- **Motion QA must see the shot setup:** pass the per-frame setup as `pre` to CK.qa, or homes, kid scale and hold targets are stale and QA reports false OVERREACH. Wire QA into every chunk from day one (c01–c04, c09, c12, c13 went without it for a whole night).
+- **Cast design flaws show up in every chunk:** Bram's fringe read as a mouth on the back of his skull (now bald); the lava giant read as a blob with one eye; the whole steel upper arm read as a plank (now the deltoid cap only). Run a critic on the cast sheet before the chunks.
+- **Renders:** no 30 fps video until a chunk is at reference (clean critic + clean QA, user 03:42). Polish from stills and 3 fps still strips.
+- **Read the render log for 'Shader Error':** a failed shader does not stop the render; the mesh just vanishes (c11 had one all night). Geometry without normals compiles flat-shaded, so custom shaders must not assume vNormal (fixed in toon/kmat).
+- **Parallel renders:** a crashed job left a silent hole. render_par.sh now fails loudly; `node` in a loop needs `< /dev/null`.
+
+## Chunks c01-c04 (ch-b, 2026-12-11): mistakes critics and QA caught, with the rule
+- A shot looked right in my own stills but the story beat was missing (cup fell UNDER the table; father "heaving" with hands at his sides; hammer 20-30 cm short of the arm on DONGG) → for every contact beat, check the contact point is in frame and touching; for strikes use a fit loop (pose, measure the tool face, correct the hand target) → c04 `Bhit`.
+- Hold targets must be on skin, not cloth: Lilia gripped the cuff → hold the palm, check the sleeve stays to the wrist in inserts (a rolled sleeve read as a band on a bare arm).
+- A mid-line `// comment` placed by a sed edit swallowed the rest of the line (keys, poses) twice → use `/* */` when appending notes to a code line, never `//`.
+- Foreground blockers: the subject's own huge head, a parent's back, a bench edge, a set prop near the lens → in every still ask "what fills the bottom/left third?"; reframe or hide.
+- Dark sets + dark skin + dark materials = unreadable inserts → add a local key/rim light (point light near the subject) for every hand insert; daylight shots need real sky light (HemisphereLight 0 made "July noon" read as night).
+- Reverse angles at the door: the camera ended inside a wall twice → check the set plan (a top view still) before placing a camera in a narrow room.
+- Continuity of a frozen pose: the brass statue's arm on the handle must be identical in every shot of the freeze; wide shots used the pre-freeze pose → lock the pose for the whole beat and verify in each camera.
+- A material front (sphere from a fingertip) leaks onto the torso/legs when the hand hangs at the hip → limit it to the arm (kmat `uArmA/B/C/R` capsule).
+- Walking a character by moving `home` without walk keys = FOOT_SLIDE; changing `home` when a weight switches on = FOOT_SLIDE → keep homes constant inside a shot.
+- Comedy needs scale: "far too big gloves" were normal size; Vey (3 m) next to nobody; giant only 2x Kirito → always put a scale reference in frame and exaggerate the prop.
+- Contact sheets: my 3x4 sheet cropped the last row (critics rebuilt it) → check the sheet size matches the grid before sending it to a critic.
+### ch-d, polish rounds 3-5 (stills + fresh critics)
+- **Give critics the real shot times.** The yml `t0` values are pre-merge and do not match the render; critics mapped frames to the wrong shots until handed `shots.js` times (dump them to a text file per chunk).
+- **Cameras on world coordinates hit walls.** Several "black" or "blank" frames were cameras inside a house, a prop or a leg. Derive the camera from the rigs (perpendicular to the line between two characters, beside a wrist) and check that the street half-width (town `|x| < 5.5`) contains it.
+- **Insert on contact: aim at the real hand.** `CK.fit` and kWrist-style helpers can place the target somewhere the hand never reaches. Frame on `rigC(ch).wrR` and lock the camera side to the contact moment, so it does not flip inside the shot.
+- **Close white gloves bloom to flat white.** A `multiply` fill (~rgb(180,176,190)) after the out pass brings the finger lines back. The loose glove material should be a light grey, not white.
+- **Decals that are ovals with dots read as faces.** Avoid a curved highlight under a row of dots (it reads as a smile and eyes). Keep a dent as soft shading, with knuckle troughs in one row and no stroke arcs.
+- **The forge exterior has no real volcano.** It is a painted band at r = 150. For "tilt up to the peak", cut to the town set.
+- **The tongs are longer than Bram's reach to the anvil.** With a level grip the handles go through his chest. `BR.gripDir = { L: () => dir }` brings them in from his side.
+- **Accumulated ghosts are 1/n opaque each.** Use 3 passes, not 4, when they must read.
+## Chunks c10–c12 (ch-e, 2026-12-11)
+- **Set bleed via include-time adopt:** a set file that adds its root to the scene when it is *included* makes every "grab what the build added" diff empty → the school/square showed in every street/river shot of c11/c12 (two critic rounds blamed "wrong set" before the cause was found) → register the set root explicitly (`SCHOOL_ROOT`, `SQUARE_SET.root`), and check one still per set after any set-file change.
+- **Hands are hip-relative, feet home-relative:** `RH: [RAM.x - 0.5, …]` put the ram hands 11 m ahead → a "two-arm push" instead of a shoulder ram for three rounds (c10 s007) → never put a travel distance into LH/RH.
+- **Cameras inside the 30 m giant:** "front of the face" for a slumped/bowed giant pointed into its own arm and shoulder lumps (black or abstract frames at s025/s034b, c11; s001, c12) → use the head's full 3D forward (it looks down), or raise the head in the settled pose; for OTS on a giant, stand 2–3 m back and aim between the small character and the head, or the small character drops out of frame.
+- **Kirito on a bridge deck by the parapet:** any camera "in front of him" lands outside the parapet and the coping fills the frame (c11 s028, s026–s029a) → shoot over the shoulder from the deck side.
+- **Invisible strike:** a fist on the far side of the body, or a target beyond arm reach, never reads (c11 punch, 3 rounds; c10 s015b fist covers Kirito) → put the strike target in front of the feet within ~0.55 m of the shoulder and frame the strike from the striking side.
+- **Flames on the torso** rise through the face as a white streak, and many overlapping small flames on a crack become one white bloom (c10 s016–s019) → no flame emitters above the chest line; fewer, smaller crack flames.
+- **"Fist raised" at the head** crosses the face and the face decal (plaster) draws over the arm → raise the fist to the side, clear of the head.
+- **Chain of three hands:** the helper standing 1.3 m lower can never hold the hand → put both on a level ledge (with rock under the ledge so feet don't float), then IK the hands.
+- **Stone face on a hill read as a bust;** the human face turning back to skin too early made a second black "Kirito head" in top-downs (c12) → hood of rocks behind/around the head, collar up to the jaw; spread the skin to the lips first, the rest only at the payoff.
+- **Motion QA false/missed slides:** a lifted foot that comes down without a step key is flagged as FOOT_SLIDE (giant at c11 4.23); function-key gaits have no `_step` → mark swing phases (`_stepL/_stepR`) in function gaits and keep a landing foot in its step until it lands.
+- **Sticker source:** FX adds "Source:" itself → pass the source text without the prefix.

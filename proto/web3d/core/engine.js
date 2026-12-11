@@ -30,7 +30,12 @@ function toon(base, shade, o = {}) {
       float aa = fwidth(lf) * 1.5, kB = smoothstep(uStep - aa, uStep + aa, lf), kM = smoothstep(uStep * 0.4 - aa, uStep * 0.4 + aa, lf);   // 1-2 px anti-aliased cel steps (bx-fx request 5)
       vec3 cc = mix(uHasMid > 0.5 ? mix(uShade, uMid, kM) : uShade, uBase, kB);
       cc *= diffuseColor.rgb;
-      float fr = 1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition)));
+      #ifdef FLAT_SHADED
+      vec3 nrmF = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition)));   // geometry without normals: three.js compiles it flat-shaded, no vNormal
+      #else
+      vec3 nrmF = normalize(vNormal);
+      #endif
+      float fr = 1.0 - abs(dot(nrmF, normalize(vViewPosition)));
       cc = mix(cc, uRim, step(0.62, fr) * step(uStep * 0.8, lf) * uRimAmt);
       outgoingLight = cc;
       #include <opaque_fragment>`);
