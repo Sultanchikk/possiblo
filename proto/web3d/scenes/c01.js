@@ -388,7 +388,7 @@ for (const [i, M2] of MONT.entries()) shot(M2.t0, M2.t1, 's016' + 'abc'[i], (k, 
     const err = at.clone().sub(tipR()); if (i === 0) err.divideScalar(s); tgt = tgt.add(err); }
   if (Math.abs(k - 0.3) < 0.01) console.log('MDBG', i, JSON.stringify([at, tipR(), home[0]]));
   bagSurface = (t2, h) => h.clone();
-  const TC = { t0: M2.t0 + 0.04, at: at.clone(), r: 120, pace: 'snap', tint: M2.tint }; const tc = FX.touchCount(t, TC);
+  const TC = { t0: M2.t0 + 0.04, at: at.clone(), r: 120, pace: 'snap', ticks: [0.08, 0.36, 0.64], tint: M2.tint };   /* round 1 (ch-c): 1, 2, 3 spread over the shot so they read in order (snap pace stacked them) */ const tc = FX.touchCount(t, TC);
   setMat(M2.mat); SPREAD.uOrigin.value.copy(at); SPREAD.uRadius.value = tc.flood * (i === 0 ? 0.16 : 0.42); SPREAD.uSeam.value = 1;
   const dir = i === 0 ? V3(-0.45, 0.85, -0.05) : V3(0.32, 0.45, 0.18);
   look(at.clone().addScaledVector(dir.normalize(), i === 0 ? 0.75 : 0.55).add(V3(0, 0, 0.04)), at.clone().add(i === 0 ? V3(0.05, 0.04, -0.04) : V3(0.03, -0.02, 0.04)), i === 0 ? 95 : 50, 0.04 * (i - 1));
@@ -449,30 +449,30 @@ shot(45.5, 47.71, 's020b', (k, t) => {
   TOWN.live(t); out3d(); TOWN.rain2d(Math.floor(t * 30)); TOWN.grade(24); rainFG(t, 50, 0.3, '220,225,255');
 });
 // ---- c01_s021 (47.71-49.11) camera on the asphalt: Kirito steps forward as the giant's burning foot comes down over him; impact frame, then FREEZE
-const T_FREEZE = 48.62;
-const S21 = { home: [V3(0.4, 22.5, zr(22.5)), YAWK], gh: gHomeFoot(gLand(10), 'L', 30.5, -0.6) };
+let GLEAD = 0.3, FOOT_Y = 23.4, FOOT_X = -0.9;
+const T_FREEZE = 48.62, FOOT_LEAD = GLEAD;   // round 1 (ch-c): the freeze comes FOOT_LEAD giant-seconds before the footfall, with the sole right over Kirito
+const S21 = { home: [V3(0.4, 22.5, zr(22.5)), YAWK], gh: gHomeFoot(gLand(10), 'L', FOOT_Y, FOOT_X) };
 const STEP21 = [[47.71, PK(KS, { hp: 0.05, LF: [0.02, 0.1], RF: [-0.02, -0.1] })], [48.0, PK(KS, { hp: 0.1, lean: 0.12, hx: 0.12, hz: 0.79, LF: [0.34, 0.1], RF: [-0.02, -0.1], cR: 1, RH: [0.0, -0.22, 0.74], LH: [0.12, 0.22, 0.76] }), 'io'],
   [48.4, PK(KS, { hp: 0.16, lean: 0.16, hx: 0.26, hz: 0.78, LF: [0.38, 0.1], RF: [-0.02, -0.1], cR: 1, RH: [-0.06, -0.22, 0.74], LH: [0.2, 0.22, 0.78] }), 'out']];
 function s021Frame(t, freeze = false) {
   const tt = freeze ? Math.min(t, T_FREEZE) : t;
   setLook('town'); show('town', 'K', 'giant', 'fx3d');
-  poseK(tt, S21.home, STEP21); const gt = gLand(10) - 0.85 + (tt - 47.71), J = poseG(gt, S21.gh); giantDrips(tt, J);
+  poseK(tt, S21.home, STEP21); const gt = gLand(10) - 0.91 - FOOT_LEAD + (tt - 47.71), J = poseG(gt, S21.gh); giantDrips(tt, J);
   const foot = J.anL.clone(); footFx(gt - gLand(10), foot, tt);
   const Jk = rig('K', tt);
   look(V3(Jk.hip.x + 1.0, Jk.hip.y - 5.5, zr(Jk.hip.y - 5.5) + 0.15), V3(Jk.hip.x - 0.4, Jk.hip.y + 8, zr(Jk.hip.y) + 11), 16, -0.04);
-  const imp = FX.impactFrame(tt, { t0: T_FREEZE - 0.07, at: foot.clone(), sparkColor: '#ffb060' }); if (!freeze) { cam.position.x += imp.shake[0] * 0.003; cam.position.z += imp.shake[1] * 0.003; cam.updateMatrixWorld(); }
+  
   TOWN.live(tt); out3d(); steamAt(tt, foot.clone(), 14, 4, 3, 0.1, 21); TOWN.rain2d(Math.floor(tt * 30)); TOWN.grade(25); rainFG(tt, 40, 0.26);
-  if (!freeze) FX.impactFrame(tt, { t0: T_FREEZE - 0.07, at: foot.clone(), sparkColor: '#ffb060' });
 }
 shot(47.71, 49.11, 's021', (k, t) => s021Frame(t, t >= T_FREEZE));
 // ---- c01_s022 (49.11-51.01) the freeze holds; colour drains to grey except the lava and the purple hoodie; the "WHAT IF…" title slams in
 shot(49.11, 51.01, 's022', (k, t) => {
   s021Frame(t, true); drainColour(ss((t - T_FREEZE) / 0.5) * 0.9);
-  const sh = FX.titleStamp(t, { t0: 49.15, text: 'WHAT IF…', sub: 'you could absorb any material you touch?', at: [W / 2, H * 0.2] }); void sh;
+  const sh = FX.titleStamp(t, { t0: 49.15, text: 'WHAT IF…', sub: 'you could absorb any material you touch?', at: [W * 0.31, H * 0.34] });   /* round 1 (ch-c): off the giant's eyes, clear of the sole over Kirito */ void sh;
 });
 // ---- c01_s023 (51.01-53.04) VHS rewind: the chunk runs backwards; then "ELEVEN YEARS EARLIER" over a brass door handle shining in the morning sun
 shot(51.01, 53.04, 's023', (k, t) => {
-  if (k < 1.0) { const back = 49.0 - Math.pow(k / 1.0, 1.15) * 48.6; const S = SHOTS.find(s => back >= s.t0 && back < s.t1 && s.id !== 's023' && s.id !== 's022') || SHOTS[0]; S.fn(back - S.t0, back, S); FX.rewind(t, { t0: 51.01, dur: 1.0 }); return; }
+  if (k < 1.0) { const back = 49.0 - Math.pow(k / 1.0, 1.15) * 48.6; const S = SHOTS.find(s => back >= s.t0 && back < s.t1 && s.id !== 's023' && s.id !== 's022') || SHOTS[0]; S.fn(back - S.t0, back, S); FX.rewind(t, { t0: 51.01, dur: 1.0, from: 49, speed: 48.6 });   /* round 1 (ch-c): the counter runs back 0:00:49 -> 0:00:00 with the picture */ return; }
   setLook('home'); show('home'); HOMES.live(t);
   look(V3(0.36 + (k - 1) * 0.02, 0.42 - (k - 1) * 0.05, 1.08), V3(0.29, 0.05, 1.04), 42);
   out3d(); HOMES.overlay(t); HOMES.grade(26);

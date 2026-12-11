@@ -321,7 +321,7 @@ export function makeFX(E) {
     g.globalAlpha = Math.min(1, e * 2); g.font = `700 64px ${FONT.mono}`; g.textAlign = 'left'; g.textBaseline = 'top';
     const osd = (s, x, y) => { g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillText(s, x + 4, y + 4); g.fillStyle = '#f2f2f2'; g.fillText(s, x, y); };
     if (Math.floor(t * 3) % 2 === 0 || k < 0.1) osd('◀◀ REW', 90, 70);
-    const sec = Math.max(0, 5000 - k * 4200), hh2 = Math.floor(sec / 3600), mm = Math.floor(sec / 60) % 60, s2 = Math.floor(sec) % 60;
+    const sec = Math.max(0, (o.from ?? 5000) - k * (o.speed ?? 4200)),   /* o.from / o.speed (s, s per s): a believable counter for short rewinds */ hh2 = Math.floor(sec / 3600), mm = Math.floor(sec / 60) % 60, s2 = Math.floor(sec) % 60;
     osd(`${hh2}:${String(mm).padStart(2, '0')}:${String(s2).padStart(2, '0')}`, W - 420, 70);
     g.restore();
   }
