@@ -406,7 +406,7 @@ shot(at('s019'), 's019', (t, k) => {
   const ph = k * 2.4 * Math.PI, walk = add(KST, { lean: 0.12, hz: 0.78 + 0.015 * Math.cos(ph * 2), LF: [0.2 * Math.sin(ph), 0.12], RF: [-0.2 * Math.sin(ph), -0.12], LFz: 0.06 * Math.max(0, Math.sin(ph)), RFz: 0.06 * Math.max(0, -Math.sin(ph)), LH: [0.05 - 0.1 * Math.sin(ph), 0.22, 0.75], RH: [0.05 + 0.1 * Math.sin(ph), -0.22, 0.75], cL: 0.9, cR: 0.9 });
   setK([V3(FORGE_X1 + 2.4, -2.2 - 1.15 * k, 0), -Math.PI / 2], [[0, walk]]); common(t, true, false); sparks(t, []);
   const u = EASE.io(k / 2.53);
-  look(V3(FORGE_X1 + 5.6 + 0.4 * u, 1.6 + 1.2 * u, 2.6 + 0.6 * u), V3(FORGE_X1 + 2.0, -3.5 - 0.8 * u, 0.9), 24 - 3 * u);
+  look(V3(FORGE_X1 + 1.2 - 0.3 * u, -7.6 - 1.6 * u, 1.5 + 0.9 * u), V3(FORGE_X1 + 0.6 + 0.9 * u, 0.5, 1.4 + 0.1 * u), 30 - 6 * u);
   forgeFrame(t, 'ext_night', 20, { rain: 170 });
 });
 // ---------------------------------------------------------------- s020/s021: home: TOP-DOWN on the bed, gloves on; then the alarm clock insert (two tries at the knob, set to six)
