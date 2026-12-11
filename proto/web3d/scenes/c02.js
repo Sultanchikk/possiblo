@@ -329,14 +329,17 @@ shot(62.71, 64.21, 's031', (k, t) => { setLook('garage'); show('garage', 'K', 'l
   CK.hold(LIM, 'L', () => [palm.clone().add(V3(0.035, 0.0, -0.01)), 1]); LIM._c.clear(); CK.pose(LIM, t);
   GAR.live(t); look(palm.clone().add(V3(-0.22, 0.12, 0.42)), palm.clone(), 44); out3d(); GAR.overlay(t); GAR.grade(37); });
 // ---- s032 (64.21-66.6) he pushes the brass handle through his hoodie sleeve: nothing happens, the door opens
-const SLEEVE = PK(AFTER, { LH: [0.32, 0.1, 1.46], cL: 0.9, aL: 1, lean: 0.18, hz: 0.86, poleL: [-0.3, 0.9, -0.5] });
-const KSLV = [[0, AFTER], [kT(64.6), PK(SLEEVE, { aL: 0.6 }), 'io'], [kT(65.1), SLEEVE, 'out'], [kT(65.5), PK(SLEEVE, { LH: [0.32, 0.1, 1.36] }), 'io'], [kT(66.6), PK(SLEEVE, { LH: [0.32, 0.1, 1.36] })]];
-shot(64.21, 66.6, 's032', (k, t) => { TGT = LEVER_TIP.clone().add(V3(0.0, 0.1, 0.06)); poseKid(t, { keys: KSLV, fit: false });
-  bagSurface = () => LEVER_TIP.clone().add(V3(0.05, 0.12, 0.06)); cache.clear(); poseKid(t, { keys: KSLV, fit: false }); bagSurface = (t2, h) => h.clone();
+const SLEEVE = PK(AFTER, { LH: [0.44, 0.28, 1.78], cL: 0.9, aL: 1, lean: 0.18, hz: 0.86, poleL: [-0.3, 0.9, -0.5] });
+const KSLV = [[0, AFTER], [kT(64.6), PK(SLEEVE, { aL: 0.6 }), 'io'], [kT(65.1), SLEEVE, 'out'], [kT(65.5), PK(SLEEVE, { LH: [0.46, 0.3, 1.66] }), 'io'], [kT(66.6), PK(SLEEVE, { LH: [0.48, 0.3, 1.64] })]];
+const KH32 = [V3(0.4, 0.28, 0), Math.PI + 0.3];
+shot(64.21, 66.6, 's032', (k, t) => { const W = LEVER_TIP.clone().add(V3(0.035, 0.03, 0.035)), T2 = W.clone();   // the sleeve end rests on top of the lever (fit in pre-scale space)
+  for (let it = 0; it < 4; it++) { bagSurface = () => T2; cache.clear(); poseKid(t, { home: KH32, keys: KSLV, fit: false }); T2.add(W.clone().sub(KC.o.cuffL.position).divideScalar(KS6).multiplyScalar(0.9)); }
+  bagSurface = () => T2; cache.clear(); poseKid(t, { home: KH32, keys: KSLV, fit: false }); bagSurface = (t2, h) => h.clone();
   for (const k2 of ['glL', 'thL', 'th2L', 'f0aL', 'f0bL', 'f1aL', 'f1bL', 'f2aL', 'f2bL', 'f3aL', 'f3bL', 'nl0L', 'nl1L', 'nl2L', 'nl3L']) KC.o[k2].visible = false;   // the hand is pulled into the sleeve
   KC.o.cuffL.scale.multiplyScalar(1.35);
   const press = ss((k - 1.0) / 0.35), open = ss((k - 1.5) / 0.8); DOOR.rose.rotation.y = -0.6 * press * (1 - ss((k - 2.0) / 0.3)); DOOR.hinge.rotation.z = 0.35 * open; window.SUNIN.intensity = 40 * open;
-  homeFrame(t, ['K'], V3(-0.25, 0.75, 1.2), V3(0.25, 0.05, 1.0), 30); HOMES.grade(38); DOOR.rose.rotation.y = 0; DOOR.hinge.rotation.z = 0; window.SUNIN.intensity = 0; });
+  home3(); show('home', 'K'); for (const k2 of ['glL', 'thL', 'th2L', 'f0aL', 'f0bL', 'f1aL', 'f1bL', 'f2aL', 'f2bL', 'f3aL', 'f3bL', 'nl0L', 'nl1L', 'nl2L', 'nl3L']) if (KC.o[k2]) KC.o[k2].visible = false;
+  HOMES.live(t); look(V3(-0.48, 0.48, 1.18), V3(0.28, 0.1, 0.98), 26); out3d(); HOMES.overlay(t); HOMES.grade(38); DOOR.rose.rotation.y = 0; DOOR.hinge.rotation.z = 0; window.SUNIN.intensity = 0; });
 // ---- s033 (66.6-68.58) a gloved fingertip on the handle: the purple ring tries to fill, hits the glove and stops like a wall
 shot(66.6, 68.58, 's033', (k, t) => { setBare(KC, 'L', false); poseKid(t, { fit: true, keys: [[0, PK(REACH, { hz: 0.86 })]], iters: 3 }); setBare(KC, 'L', false); SPREAD.uRadius.value = 0; faceMaterial(KC, 0, null);
   home3(); show('home', 'K'); setBare(KC, 'L', false); setBare(KC, 'R', true); for (const n of ['head', 'face', 'neck', 'hood']) KC.o[n].visible = false; HOMES.live(t);
@@ -369,7 +372,7 @@ shot(72.88, 73.6, 's037', (k, t) => { LIL.home = [V3(-0.4, 2.35, 0), Math.PI]; L
 // ---- s038 (73.6-74.38) low, from inside: two small gloved kids step out into the sun holding hands; pull out
 shot(73.6, 74.38, 's038', (k, t) => { setBare(KC, 'L', false); setBare(KC, 'R', false); LIL.gl.L = { on: 1 }; LIL.gl.R = { on: 1 };
   poseKid(t, { home: [V3(0.2, 0.75, 0), -Math.PI / 2], keys: CK.walkKeys(73.3, 0, 4, { L: 0.42, T: 0.32, sw: 0.1, base: AFTER }).map(([tt, p, e]) => [kT(tt), p, e]), fit: false }); SPREAD.uRadius.value = 0;
-  LIL.home = [V3(-0.2, 0.8, 0), -Math.PI / 2]; LIL.keys = CK.walkKeys(73.3, 0, 5, { L: 0.42, T: 0.26, sw: 0.1, base: LHOLD }); CK.hold(LIL, 'L', () => [kidRightPalm.clone(), 1]); LIL.face = [[[0, 'happy, level, smile']], [], []]; poseLil(t);
+  LIL.home = [V3(-0.2, 0.8, 0), -Math.PI / 2]; LIL.keys = CK.walkKeys(73.3, 0, 5, { L: 0.42, T: 0.26, sw: 0.1, base: LHOLD }); const gR = KC.o.glR.position.clone(); CK.hold(LIL, 'L', () => [gR, 1]); LIL.face = [[[0, 'happy, level, smile']], [], []]; poseLil(t);
   DOOR.hinge.rotation.z = 1.3; window.SUNIN.intensity = 60;
   homeFrame(t, ['K', 'lil'], V3(0.0, 2.2 + k * 0.6, 0.35 + k * 0.2), V3(0.0, -1.0, 0.8), 24); HOMES.grade(44);
   g.save(); g.globalCompositeOperation = 'screen'; const [x, y] = FX.project(V3(0, -0.2, 1.0)); puff(x, y, 700, 0.55, '255,245,220'); g.restore();
