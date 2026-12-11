@@ -215,7 +215,7 @@ function buildProps() {
   PROP.extra = [PROP.flake, PROP.socks, PROP.dog, PROP.duck, PROP.ice, PROP.puddle, PROP.jplank, PROP.glove, PROP.sleeve, PROP.arm, BOOK, PENCIL, NBC];
 }
 // the garage set's own red ball sits on the bench right under our bench cameras (it read as a red disc over Lilia): hide it, PROP.ball is the one the story uses
-const SETBALL = []; scene.updateMatrixWorld(true); scene.traverse(m => { if (m.isMesh && m.geometry && m.geometry.type === 'SphereGeometry' && m.getWorldPosition(V3()).distanceTo(V3(-0.45, 5.35, 1.05)) < 0.06) SETBALL.push(m); });
+const SETNB = [], SETBALL = []; scene.updateMatrixWorld(true); scene.traverse(m => { if (m.isMesh && m.geometry && m.geometry.type === 'SphereGeometry' && m.getWorldPosition(V3()).distanceTo(V3(-0.45, 5.35, 1.05)) < 0.06) SETBALL.push(m); });
 SETBALL.forEach(m => { m.visible = false; m.userData.keepHidden = true; });
 function resetProps() { PROP.bag.position.set(0.78, 5.45, 1.08); PROP.ball.position.set(0.12, 5.3, 0.975); PROP.ball.visible = false; PROP.pane.position.set(0.42, 5.72, 0.95); PROP.pane.rotation.set(-0.18, 0, 0); PROP.pane.visible = false;   /* only where a shot shows it: through the glass composite it painted a red disc near the lens */
   PROP.plank.position.set(1.38, 5.42, 0.96); PROP.plank.rotation.set(0, 0, 0); PROP.plank.visible = true; PROP.cal.visible = true; PROP.cal.position.set(-1.15, 5.97, 1.75); PROP.calP.visible = true; PROP.calP.scale.y = 1; PROP.calP.position.copy(PROP.calP0); PROP.calFlip.visible = false; PROP.calFlip.position.y = -0.005; CRATE.visible = false; PROP.paneStand.visible = false; COMB.visible = false; window.BULB && 0; KC.o.uaL.material = CLOTHM; KC.o.uaR.material = CLOTHM; glassMode(0); }
@@ -293,7 +293,7 @@ function runQA(fps = 10) { const CAST = [LIL, ...PROP.kids].filter(Boolean), lis
 function renderFrame(t) {
   if (t === -77) { runQA(); return; }
   cache.clear(); const S = SH.find(s => t >= s.a && t < s.b) || SH[SH.length - 1], k = t - S.a;
-  showSet(S.set); if (!SETBALL.length) { scene.updateMatrixWorld(true); scene.traverse(m => { if (m.isMesh && m.geometry && m.geometry.type === 'SphereGeometry' && m.getWorldPosition(V3()).distanceTo(V3(-0.45, 5.35, 1.05)) < 0.06) SETBALL.push(m); }); } SETBALL.forEach(m => m.visible = false); hideK(); showP(LIL, false); for (const c of PROP.kids) showP(c, false); VIS(PROP.extra, false); noSteam(); squash(V3(), 1, 1, 1);
+  showSet(S.set); if (!SETBALL.length) { scene.updateMatrixWorld(true); scene.traverse(m => { if (m.isMesh && m.geometry && m.geometry.type === 'SphereGeometry' && m.getWorldPosition(V3()).distanceTo(V3(-0.45, 5.35, 1.05)) < 0.06) SETBALL.push(m); }); } SETBALL.forEach(m => m.visible = false); if (!SETNB.length) { scene.traverse(m => { if (m.isMesh && SETG.garage && m.getWorldPosition(V3()).distanceTo(V3(0.35, 5.4, 0.95)) < 0.03) SETNB.push(m); }); } SETNB.forEach(m => m.visible = false);   /* the set's own 4-line notebook: c03 uses its own notebooks (one notebook state per time) */ hideK(); showP(LIL, false); for (const c of PROP.kids) showP(c, false); VIS(PROP.extra, false); noSteam(); squash(V3(), 1, 1, 1);
   PROP.door.rotation.z = 0; story = u => u; POST = []; resetProps();
   if (SETG.garage.visible) GARAGE.live(t); if (SETG.school.visible) SCHOOL.live(t); if (SETG.lake.visible) LAKE.live(t);
   GLASS2D = 0; S.fn(k, S.b - S.a);
@@ -391,7 +391,7 @@ shot(3.83, 6.7, 'garage', (k, d) => {
   const lk = t2 => t2 < 1.6 ? keyed(walk, t2) : keyed(lkB, t2);
   const J = L(k, t2 => t2 < 1.6 ? H0 : H1, lk, [[[0, 'happy, level, smile'], [1.6, 'normal, raised, smile', 0.15], [2.0, 'happy, raised, smile', 0.1]], [0.9], [[0, 0.5, 0], [1.4, 0.7, -0.3], [2.1, 0.8, 0]]],
     { held: k < 1.95 ? { R: NBC } : {} });
-  if (k >= 1.95) { NBC.visible = true; NBC.position.set(-0.12, 5.36, BENCH_Z + 0.008); NBC.quaternion.setFromEuler(new THREE.Euler(0, 0, 0.25)); NBC.rotation.set(Math.PI / 2, 0, 0.3); NBC.children[0].rotation.set(0, Math.PI / 2, 0); }
+  if (k >= 1.95) { NBC.visible = true; NBC.position.set(-0.12, 5.36, BENCH_Z + 0.008); NBC.quaternion.setFromEuler(new THREE.Euler(0, 0, 0.25)); NBC.rotation.set(0, 0, 0.3); NBC.children[0].rotation.set(0, -Math.PI / 2, 0); }   /* lies flat on the bench */
   else { NBC.children[0].rotation.set(0, 0, Math.PI / 2); }
   void J; PROP.cal.visible = true;
   PROP.bag.position.set(1.6, 5.55, 1.08); camL(k, d, [V3(1.25, 5.86, 1.72), V3(-0.55, 4.35, 0.95)], [V3(1.2, 5.84, 1.7), V3(-0.45, 4.4, 0.98)], 22);
