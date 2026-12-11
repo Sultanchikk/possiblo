@@ -122,7 +122,7 @@ CHD.kTalk = talksOf(['s002', 's004', 's014', 's017'], 'kirito');
 CHD.kFace = [[[0, 'rage, frown, zigzag'], [at('s002', 0.1), 'rage, frown, zigzag'], [at('s003', 0.2), 'rage, frown, grim', 0.3], [at('s004'), 'rage, frown, zigzag', 0.1],
   [T.yank - 0.05, 'closed, frown, grim', 0.05], [T.yank + 0.2, 'rage, frown, zigzag', 0.1], [at('s005', 0.7), 'normal, frown, grim', 0.3], [at('s006', 3.1), 'rage, frown, grim', 0.2],
   [at('s009'), 'normal, frown, grim'], [T.fist - 0.15, 'rage, frown, zigzag', 0.05], [T.catch + 0.02, 'wide, raised, o', 0.05], [T.revert + 0.6, 'normal, raised, o', 0.3],
-  [at('s012', 2.0), 'normal, sad, dash', 0.5], [at('s014'), 'normal, sad, frown', 0.2], [at('s015', 0.35), 'wide, sad, o', 0.08], [at('s015', 0.9), 'rage, frown, zigzag', 0.15],
+  [at('s012', 2.0), 'normal, sad, dash', 0.5], [at('s014'), 'normal, sad, tears', 0.2], [at('s015', 0.35), 'wide, sad, o', 0.08], [at('s015', 0.9), 'rage, frown, zigzag', 0.15],
   [at('s018'), 'rage, frown, zigzag'], [at('s019', 1.6), 'normal, sad, grim', 0.4], [at('s020'), 'normal, sad, dash'], [at('s020', 3.4), 'closed, sad, dash', 0.4], [at('s020', 3.9), 'normal, sad, dash', 0.3]],
   [0.9, at('s002', 2.2), at('s004', 0.9), at('s006', 4.2), at('s009', 1.0), at('s012', 2.6), at('s017', 1.2), at('s020', 1.6), at('s020', 5.6)],
   [[0, -0.5, 0], [0.5, 0.4, 0.1], [at('s002'), 0.5, 0.05], [at('s002', 0.4), -0.6, 0.1], [at('s002', 1.6), 0.5, 0.05], [at('s004'), 0.3, 0], [at('s004', 0.2), 0.5, -0.4], [T.slap + 0.2, 0.5, 0.05],
@@ -306,11 +306,13 @@ shot(at('s006', 5.72), 's008', (t, k) => {
   chdDOF(W * 0.5, H * 0.55, W * 0.36, H * 0.45, 4);
 });
 // ---------------------------------------------------------------- s009: level close on Bram wiping his scarred hands on a rag, unimpressed
-const RAG = M(geo(...ellipGeo(0.15, 0.1, 0.035, 14, 8, (a, b2, cz) => [a, b2, cz + 0.015 * Math.sin(a * 40 + b2 * 20)])), toon('#d0c0a0', '#5a4a38', { rim: '#fff0d0' }), 0.004);
+const RAG_M = toon('#86705e', '#3a2c22', { rim: '#e8c8a0', rimAmt: 0.25 });   // a dirty oil rag, not a pale lump
+const RAG = M(geo(...ellipGeo(0.15, 0.1, 0.035, 14, 8, (a, b2, cz) => [a, b2, cz + 0.022 * Math.sin(a * 40 + b2 * 20)])), RAG_M, 0.004);
+{ const tail = M(geo(...ellipGeo(0.05, 0.11, 0.012, 10, 6, (a, b2, cz) => [a + 0.012 * Math.sin(b2 * 30), b2, cz])), RAG_M, 0.004); tail.position.set(0.12, -0.08, -0.06); tail.rotation.set(0.9, 0.3, 0.5); RAG.add(tail); }   // a corner hangs out of his hands
 shot(at('s009'), 's009', (t, k) => {
   setK([K_BENCH, K_BENCH_YAW], KT.benchK); common(t, false, true); sparks(t, []);
-  const J = CK.rigC(BR, t); RAG.visible = true; RAG.position.copy(J.wrL.clone().lerp(J.wrR, 0.5).add(ap(J.Mc, 0.07, 0, 0.03))); RAG.rotation.set(0.4 + 0.2 * Math.sin(t * 6), 0.2, t);
-  look(V3(0.75, 3.4, 1.2), J.hc.clone().add(V3(0, 0, -0.36)), 30);
+  const J = CK.rigC(BR, t); RAG.visible = true; RAG.position.copy(J.wrL.clone().lerp(J.wrR, 0.5).add(ap(J.Mc, 0.07, 0, 0.03))); RAG.rotation.set(0.4 + 0.2 * Math.sin(t * 6), 0.2, t); RAG.scale.setScalar(0.72);
+  look(V3(0.75, 3.4, 1.25), J.hc.clone().add(V3(0, 0, -0.28)), 27);
   forgeFrame(t, 'night_rain', 9);
 });
 // s010: TOP-DOWN on the checkers board on the keg: an old hand hops one black piece over three cream ones (clack clack clack)
