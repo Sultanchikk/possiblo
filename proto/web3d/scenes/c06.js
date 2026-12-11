@@ -44,7 +44,7 @@ const RIM = V3(-2.4, -0.76, 0.7);         // the rim point under his palm (befor
 const DIRC = VE.clone().setZ(0).normalize(), P_IN = DIRC.clone().multiplyScalar(1.6), BOWL = DIRC.clone().multiplyScalar(1.17).setZ(1.93);
 const rimAt = st => BOWL.clone();
 const SIDE = window.SIDE ?? 1;   // which side of Vey the take cameras sit on (his right hand)
-const vScale = t => 1.08 + 0.407 * (ss((t - 31.0) / 0.3) + ss((t - 32.0) / 0.3) + ss((t - 33.0) / 0.3));   // three visible growth steps
+const vScale = t => 1.08 + 0.29 * (ss((t - 31.0) / 0.3) + ss((t - 32.0) / 0.3) + ss((t - 33.0) / 0.3));   // three visible growth steps to x1.95 (~3.3 m, the script's 3 m; lead: x1.8-2.0)
 const KX0 = V3(-9.5, -7.4, 0), KSTOP = V3(-4.75, -2.6, 0);   // Kirito walks in (s017) and stops ~2 m in front of Vey
 const KSTALL = V3(-5.15, -4.3, 0), LSTALL = V3(-5.7, -4.55, 0), HSTALL = V3(-4.37, -5.72, 0);   // the hardware stall (pans and keys) and the siblings beside it
 
@@ -294,7 +294,7 @@ S(40.3, 41.8, 'c06_s019', 'square', { cam: (t, u) => { const KJ = rig('K', t), J
 // s020 high, Vey's eye line: Kirito looks straight up into the lens: "I have a sister." Far behind, out of focus, Lilia in the shadow of a stall
 S(41.8, 43.3, 'c06_s020', 'square', { cam: (t, u) => { const KJ = rig('K', t), J = vAt(storyT(t)); look(J.hc.clone().lerp(KJ.hc, 0.35).add(V3(0, 0, -0.2)), KJ.hc.clone(), 32); }, dof: 5, fg: () => K_ALL() });
 // s021 profile two-shot at ground level, the puddle reflecting both; the scale gap reads at once
-S(43.3, 46.4, 'c06_s021', 'square', { cam: (t, u) => { const m = P_IN.clone().lerp(KSTOP, 0.5), d = P_IN.clone().sub(KSTOP).normalize(), pr = V3(-d.y, d.x, 0); look(m.clone().addScaledVector(pr, -6.2).add(V3(0, 0, 0.3)), m.clone().add(V3(0, 0, 1.25)), 22); } });
+S(43.3, 46.4, 'c06_s021', 'square', { cam: (t, u) => { const m = P_IN.clone().lerp(KSTOP, 0.5), d = P_IN.clone().sub(KSTOP).normalize(), pr = V3(-d.y, d.x, 0); look(m.clone().addScaledVector(pr, -6.2).add(V3(0, 0, 1.05)), m.clone().add(V3(0, 0, 1.45)), 22); }   /* from outside the basin at chest height: the rim sits below his knees; Kirito and the lamp post in frame for scale */ });
 // s022 the two hands in one frame: Kirito's gloved right hand foreground left, Vey's stone hand behind right; a warm ghost of Lilia's small hand fades onto Kirito's
 S(46.4, 48.53, 'c06_s022', 'square', { cam: (t, u) => { const kh = KC.o.glR.position.clone(), vh = vey.hands.L.frame.Wr.clone(), e = EASE.io(u), d = vh.clone().sub(kh).setZ(0).normalize(), pr = V3(-d.y, d.x, 0); look(kh.clone().addScaledVector(d, -0.6 + 0.08 * e).addScaledVector(pr, -0.36).add(V3(0, 0, 0.06)), kh.clone().lerp(vh, 0.24).add(V3(0, 0, -0.02)), 24); }   /* his hand with Lilia's ring big in the foreground, Vey's empty hand behind it in the same frame */, dof: 3, fg: () => K_ALL().concat(C_ALL(vey)),
   ov: (t) => lilGhostRing(t) });
