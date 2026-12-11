@@ -110,7 +110,7 @@ let RAM = { contact: V3(), home: V3(), x: 0 };
 function ramPose(tl) { // tl = chunk time
   const run = kRun(tl - RUN_T0, RUNO);
   const pre = add(run, { twist: run.twist * 0.5 - 0.25, lean: 0.42 });
-  const hitP = KA({ hx: RAM.x, hz: 0.7, lean: 0.55, twist: -0.95, roll: 0.35, hp: -0.2, hyw: 0.6, LF: [RAM.x + 0.25, 0.16], RF: [RAM.x - 0.75, -0.12], cL: 1, cR: 1, LH: [0.12, 0.22, 1.02], RH: [0.18, -0.12, 0.98], poleL: [-0.6, 1, -0.2], poleR: [-0.6, -0.4, -0.4], idle: 0 });   // arms swept back: the left shoulder leads
+  const hitP = KA({ hx: RAM.x, hz: 0.64, lean: 0.68, twist: -0.75, roll: -0.12, hp: 0.12, hyw: 0.85, LF: [RAM.x + 0.25, 0.16], RF: [RAM.x - 0.75, -0.12], cL: 1, cR: 1, LH: [0.12, 0.22, 1.02], RH: [0.18, -0.12, 0.98], poleL: [-0.6, 1, -0.2], poleR: [-0.6, -0.4, -0.4], idle: 0 });   // arms swept back: the left shoulder leads
   if (tl < T_RAM - 0.12) return run;
   if (tl < T_RAM - 0.066) return pre;
   if (tl < T_RAM) return keyed0([[T_RAM - 0.066, pre], [T_RAM, hitP, 'snap']], tl);
@@ -181,7 +181,7 @@ SHOT.s003 = (t, tl) => { kUse('s003'); CROWD_ON = 's003'; LIL_ON = true; LIL.hom
 let CONTACT = V3();
 const TC1 = { t0: 6.85, ticks: [0.3, 0.62, 0.94], color: 'purple', tint: '#e8f0f8', r: 150 };
 SHOT.s004 = (t, tl) => { kUse('s004');
-  const off = V3(-0.55, 0.25, 0.1), camP = CONTACT.clone().add(off), tgt = CONTACT.clone().add(V3(0.02, 0.06, -0.01));   // side-on to the post face he touches: post, fingertip, his hand in one line
+  const off = V3(-0.2, 0.55, 0.12), camP = CONTACT.clone().add(off), tgt = CONTACT.clone().add(V3(0.02, 0.06, -0.01));
   return { cam: [camP.addScaledVector(off.clone().normalize(), -0.05 * tl), tgt, 36],
     post: [t2 => { const r = FX.touchCount(t2, Object.assign({ at: CONTACT }, TC1)); }] }; };
 SHOT.s004e = (t, tl) => { kUse('s004e'); const J = kJ(t), f = facing(J), right = V3(f.y, -f.x, 0);
@@ -225,9 +225,9 @@ SHOT.s008 = (t, tl) => { kUse('s008'); GIANT_ON = true; GIANT.home = [GH0, -Math
 KDEF.s009a = KDEF.s008;
 SHOT.s009a = (t, tl) => { kUse('s009a'); GIANT_ON = true; GIANT.home = [GH0, -Math.PI / 2]; GIANT.keys = gStep; KXF = rideXF;
   const J = kJ(t), a = J.shL.clone(), b = J.wrL.clone(), u = EASE.io(tl / 0.72), p = a.clone().lerp(b, 0.1 + 0.8 * u), out = ap(J.Mc, 0.2, 1, 0.3).normalize();
-  HEATU.uO.value.copy(a); HEATU.uR.value = 0.08 + 0.8 * u; HEATU.uK.value = 0.12;
+  const hd = KC.o.glL.position.clone(); HEATU.uO.value.copy(hd.clone().addScaledVector(b.clone().sub(a).normalize(), 0.08)); HEATU.uR.value = 0.03 + 0.16 * u; HEATU.uK.value = 0.12 + 0.3 * u;   /* the red climbs from the fingertips on the shin toward the cuff */
   EMIT.push({ at: () => p.clone(), t0: 14.49, t1: 15.21, n: 10, life: 0.5, rise: 0.25, spread: 0.12, size: 0.07, grow: 3, op: 0.6, col: '#f4e8e4', seed: 31 });
-  return { cam: [p.clone().addScaledVector(out, 0.42), p.clone().addScaledVector(b.clone().sub(a).normalize(), 0.08), 34], heat: 1 }; };
+  const tg = hd.clone().lerp(b, 0.35); const fwd = hd.clone().sub(b).normalize(); return { cam: [tg.clone().addScaledVector(fwd, 0.42 - 0.06 * u).addScaledVector(out, 0.22).add(V3(0, 0, 0.1)), tg, 34], heat: 1 }; };   /* the steel hand and wrist on the shin, sleeve at the edge */
 KDEF.s009b = { home: [KDROP, KDYAW], ground: true, pose: tl => add(KNEEL, { LH: [0.3 + 0.02 * tl, 0.22, 1.15 + 0.03 * tl] }) };
 const GH1 = GH0.clone().add(V3(0, -0.3 * GS, 0));   // the giant after the step (hips moved 5 m downhill)
 const gAfter = t => PK(gStand, { RF: [G_FRONT + 0.48 - 0.3, -G_SW], LF: [G_FRONT - 0.3, G_SW], hx: 0.02, lean: 0.17 });
@@ -306,7 +306,7 @@ SHOT.s014 = (t, tl) => { kUse('s014'); const J = kJ(t); flecks(t, J.hip, 4.5, 1)
 // ---------------------------------------------------------------- s015: the fist (speed insert), top-down impact, cracks race across the chest
 const KHIT = V3(-2.7, 16.6, townZ(16.6)), T_FIST = 27.13;
 const GUARD = KA({ hz: 0.76, lean: 0.12, hp: -0.25, LF: [0.18, 0.17], RF: [-0.2, -0.15], LH: [0.28, -0.02, 1.36], RH: [0.26, 0.04, 1.3], cL: 1, cR: 1, poleL: [-0.5, 0.8, -0.2], poleR: [-0.5, -0.8, -0.2] });
-const HITK = KA({ hz: 0.6, lean: -0.25, hp: -0.35, LF: [0.18, 0.2], RF: [-0.3, -0.16], LH: [0.05, 0.4, 1.1], RH: [0.05, -0.4, 1.05], cL: 0.6, cR: 0.6, poleL: [-0.5, 0.8, -0.2], poleR: [-0.5, -0.8, -0.2] });
+const HITK = KA({ hz: 0.47, lean: 0.3, hp: 0.25, LF: [0.22, 0.2], RF: [-0.32, -0.16], LH: [0.26, 0.12, 0.98], RH: [0.26, -0.12, 0.95], cL: 0.9, cR: 0.9, poleL: [-0.5, 0.8, -0.2], poleR: [-0.5, -0.8, -0.2] });
 const KFIST = t => keyed0([[26.6, GUARD], [T_FIST - 0.04, GUARD], [T_FIST, add(GUARD, { hz: 0.66, lean: -0.1 }), 'snap'], [T_FIST + 0.05, HITK, 'out'], [27.8, add(HITK, { hz: 0.58 })], [28.71, add(HITK, { hz: 0.62, lean: -0.15, hp: -0.15 }), 'io']], t);
 KDEF.s015a = { home: [KHIT, Math.PI / 2 + 0.1], ground: true, abs: true, pose: KFIST };
 KDEF.s015b = KDEF.s015a; KDEF.s015c = KDEF.s015a;
@@ -314,7 +314,7 @@ const GH15 = V3(-1.2, KHIT.y + 9.5, townZ(KHIT.y + 9.5) - 0.4);
 const gPunch0 = PK(gStand, { LF: [0.15, G_SW], RF: [-0.2, -G_SW], hz: 0.5, lean: 0.55, hp: 0.4, RH: [-0.25, -0.5, 1.4], RHc: CURL.fist, LH: [0.3, 0.45, 0.55] });
 const gPunch1 = PK(gStand, { LF: [0.15, G_SW], RF: [-0.2, -G_SW], hz: 0.42, lean: 0.9, hp: 0.6, RH: [0.55, -0.12, 0.05], RHc: CURL.fist, LH: [0.3, 0.45, 0.35] });
 const gPunch = t => keyed0([[26.3, gPunch0], [T_FIST - 0.07, gPunch0], [T_FIST, gPunch1, 'snap'], [27.8, gPunch1], [28.7, PK(gPunch1, { RH: [0.4, -0.3, 0.7], lean: 0.7, hz: 0.48 }), 'io']], t);
-function fistOnChest(t) { if (t < T_FIST - 0.07) return; const J = kJ(Math.min(t, 27.8)), tgt = J.hip.clone().add(ap(J.Mc, 0.14, 0, 0.32)).add(V3(0, 1.55, 1.0)); const w = t < T_FIST ? ss((t - T_FIST + 0.07) / 0.07) : t < 27.8 ? 1 : 1 - ss((t - 27.8) / 0.5); fitGiant('R', t, tgt, w); }
+function fistOnChest(t) { if (t < T_FIST - 0.07) return; const J = kJ(Math.min(t, 27.8)), tgt = J.hip.clone().add(ap(J.Mc, 0.14, 0, 0.32)).add(V3(0, 2.35, 1.0)); const w = t < T_FIST ? ss((t - T_FIST + 0.07) / 0.07) : t < 27.8 ? 1 : 1 - ss((t - 27.8) / 0.5); fitGiant('R', t, tgt, w); }
 const G_FIST = { R: GIANT.lumps.find(L => L.bn === 'fistR'), L: GIANT.lumps.find(L => L.bn === 'fistL') };
 function fitGiant(sn, t, target, w = 1) { GIANT.hoffV = GIANT.hoffV || {}; const acc = V3(); for (let i = 0; i < 3; i++) { GIANT.hoffV[sn] = acc.clone(); GIANT._c.clear(); CK.poseGiant(GIANT, t); acc.add(target.clone().sub(G_FIST[sn].m.position)); } GIANT.hoffV[sn] = acc.multiplyScalar(w); GIANT._c.clear(); }
 SHOT.s015a = (t, tl) => { kUse('s015a'); GIANT_ON = true; GIANT.home = [GH15, -Math.PI / 2]; GIANT.keys = gPunch; GIANT.hoffV = {};
@@ -322,16 +322,16 @@ SHOT.s015a = (t, tl) => { kUse('s015a'); GIANT_ON = true; GIANT.home = [GH15, -M
   return { cam: [fist.clone().addScaledVector(side, 9).add(V3(0, 0, 1.5)).addScaledVector(d, -2), fist.clone().addScaledVector(d, 2), 26], k: false,
     render: t2 => FX.split(GIANT.lumps.filter(L => /R/.test(L.bn) && /fa|fist|fing/.test(L.bn)).map(L => L.m), () => FX.speedBG(t2, { dir: -0.9, dark: 0.5 })) }; };
 SHOT.s015b = (t, tl) => { kUse('s015b'); GIANT_ON = true; GIANT.home = [GH15, -Math.PI / 2]; GIANT.keys = gPunch; GIANT.hoffV = {}; fistOnChest(t);
-  const c = KHIT.clone().add(V3(0, 0, 0.1)); if (t > T_FIST) { CRATER.visible = true; CRATER.position.set(c.x, c.y, GZ(c.x, c.y) + 0.015); CRATER.rotation.x = Math.atan(TOWN_SLOPE); CRATER.scale.setScalar(1);
+  const c = KHIT.clone().add(V3(0, 0, 0.1)), hitC = kJ(Math.min(t, 27.8)).hip.clone().add(V3(0, 0.25, 0.45)); if (t > T_FIST) { CRATER.visible = true; CRATER.position.set(c.x, c.y, GZ(c.x, c.y) + 0.015); CRATER.rotation.x = Math.atan(TOWN_SLOPE); CRATER.scale.setScalar(1);
     EMIT.push({ at: () => c.clone(), t0: T_FIST, t1: T_FIST + 0.2, n: 26, life: 1.3, rise: 1.5, spread: 3.0, size: 0.8, grow: 2, op: 0.45, col: '#f0e0dc', seed: 51 }); }
   ripples(t, c, T_FIST + 0.01, 9);
   const J = kJ(t), cp = J.hip.clone();
-  return { cam: [cp.clone().add(V3(2.2, -6.5, 1.1)), cp.clone().add(V3(0, 0, 1.0)), 22], shake: t > T_FIST && t < T_FIST + 0.3 ? 0.25 * (1 - (t - T_FIST) / 0.3) : 0,
-    post: [t2 => FX.swoosh(t2, { t0: T_FIST - 0.07, t1: T_FIST, life: 0.45, w: 120, path: s => { GIANT._c.clear(); return CK.rigC(GIANT, T_FIST - 0.07 + 0.07 * s).wrR.clone(); } }), t2 => FX.impactFrame(t2, { t0: T_FIST, at: c, flat: 1, shake: 30 }),
-      t2 => shockRing(t2, c, T_FIST)] }; };
+  return { cam: [cp.clone().add(V3(3.6, -1.6, 3.0)), cp.clone().add(V3(0, 0.8, 0.5)), 28], shake: t > T_FIST && t < T_FIST + 0.3 ? 0.25 * (1 - (t - T_FIST) / 0.3) : 0,
+    post: [t2 => FX.swoosh(t2, { t0: T_FIST - 0.07, t1: T_FIST, life: 0.45, w: 120, path: s => { GIANT._c.clear(); return CK.rigC(GIANT, T_FIST - 0.07 + 0.07 * s).wrR.clone(); } }), t2 => FX.impactFrame(t2, { t0: T_FIST, at: hitC, flat: 1, shake: 30 }),
+      t2 => shockRing(t2, hitC, T_FIST)] }; };
 SHOT.s015c = (t, tl) => { kUse('s015c'); const J = kJ(t), cr = clamp((t - 27.85) / 0.75, 0, 1);
   EMIT.push({ at: () => J.hc.clone().add(ap(J.Mh, 0.2, 0, 0.05)), t0: 27.95, t1: 28.71, n: 12, life: 1.1, rise: 0.6, spread: 0.08, size: 0.08, grow: 4, op: 0.4, col: '#9a9aa4', seed: 55 });
-  const f = facing(J), right = V3(f.y, -f.x, 0), tg = J.hc.clone();   // the cracks run over his diamond face (skin), not the hoodie
+  const f = facing(J), right = V3(f.y, -f.x, 0), tg = J.hc.clone().add(V3(0, 0, 0.05));   // the cracks run over his diamond face (skin), not the hoodie
   return { cam: [tg.clone().addScaledVector(f, 0.82 - 0.06 * tl).addScaledVector(right, 0.18).add(V3(0, 0, 0.02)), tg, 38], crack: EASE.out(cr) }; };
 // ---------------------------------------------------------------- s016-s018: Bram's ghost taps the same crack; the crack catches fire; flames over the body
 KDEF.s016 = { home: [KHIT, Math.PI / 2 + 0.1], ground: true, pose: tl => add(HITK, { hz: 0.74, lean: 0.12, hp: 0.25, LH: [0.12, 0.24, 0.86], RH: [0.1, -0.24, 0.84], cL: 0.5, cR: 0.5 }) };
@@ -352,8 +352,8 @@ SHOT.s016 = (t, tl) => { kUse('s016'); const J = kJ(t), f = facing(J), right = V
   return { cam: [tg.clone().addScaledVector(f, 2.1 - 0.7 * u).addScaledVector(right, 0.35).add(V3(0, 0, 0.2)), tg.clone().addScaledVector(right, 0.28).add(V3(0, 0, 0.12)), 30], crack: 1, render: ghostRender,
     post: [t2 => { const k = t2 - 29.3; if (k > 0 && k < 0.35) { const [x, y] = prj(crackWorld(kJ(t2), 0, 0)); g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 1 - k / 0.35; FX.star4(g, x, y, 60 + 200 * k, '#ffe0b0'); g.restore(); } }] }; };
 function crackFlames(J, u, t, step = 2) { const pts = []; CRACKS.forEach((c, i) => { const n = c.pts.length; for (let j = 0; j < n; j += step) { const v = j / (n - 1); if (v > u * (1.2 + c.lv * 0.4)) continue; pts.push([crackWorld(J, i, v).add(ap(J.Mc, 0.012, 0, 0)), 0.06 + 0.025 * Math.sin(i + j), i * 13 + j, (i + j) % 3 ? '#ffb45a' : '#9ac8ff']); } }); return pts; }
-function bodyFlames(J, u, t) { const pts = []; const segs = [['elL', 'wrL', 3], ['elR', 'wrR', 3]];   // fire on skin only (hands/forearms); the hoodie and jeans don't burn   // none on the face (they read as a streak through it)
-  let k = 0; for (const [a, b, n] of segs) for (let i = 0; i < n; i++) { k++; if ((k * 0.37) % 1 > u) continue; const v = (i + 0.5) / n, p = J[a].clone().lerp(J[b], v), r = rng(k * 7); p.add(V3((r() - 0.5) * 0.12, (r() - 0.5) * 0.12, (r() - 0.5) * 0.08)); pts.push([p, 0.16 + 0.1 * r(), k, k % 3 ? '#ff9a40' : '#a8ccff']); }
+function bodyFlames(J, u, t) { const pts = []; const segs = [['elL', 'wrL', 5], ['elR', 'wrR', 5]];   // fire on skin only (hands/forearms); the hoodie and jeans don't burn   // none on the face (they read as a streak through it)
+  let k = 0; for (const [a, b, n] of segs) for (let i = 0; i < n; i++) { k++; if ((k * 0.37) % 1 > u) continue; const v = (i + 0.5) / n, p = J[a].clone().lerp(J[b], v), r = rng(k * 7); p.add(V3((r() - 0.5) * 0.12, (r() - 0.5) * 0.12, (r() - 0.5) * 0.08)); pts.push([p, 0.26 + 0.12 * r(), k, k % 3 ? '#a8ccff' : '#ff9a40']); }
   return pts; }
 SHOT.s017 = (t, tl) => { kUse('s017'); const J = kJ(t), f = facing(J), right = V3(f.y, -f.x, 0), tg = crackWorld(J, 0, 0.3);
   const fu = clamp((t - 30.95) / 1.0, 0, 1), sm = clamp((t - 30.45) / 0.5, 0, 1);
@@ -375,7 +375,7 @@ const KSTAG = V3(-1.6, 14.6, townZ(14.6));
 KDEF.s020 = { home: [KSTAG, -Math.PI / 2 + 0.15], ground: true, pose: tl => { const w = kWalk(tl, { v: 1.2, Tc: 1.1, lift: 0.06 }); return add(w, { lean: 0.15, hp: 0.25, roll: 0.12 * Math.sin(tl * 2.6), LH: [0.2, 0.3, 1.0], cL: 0.3, RH: [0.15, -0.3, 0.95] }); } };
 const gFollow = t => { const k = (t - 35.95) / 1.3; return keyed0(CK.walkKeys(35.6, 0, 3, { L: 0.5, T: 1.0, sw: G_SW, base: gStand, lift: 0.06 }), t); };
 SHOT.s020 = (t, tl) => { kUse('s020'); GIANT_ON = true; GIANT.home = [V3(-0.6, KSTAG.y + 11, townZ(KSTAG.y + 11) - 0.4), -Math.PI / 2]; GIANT.keys = gFollow;
-  const J = kJ(t), u = EASE.io(tl / 1.3), c = J.hip.clone(); return { cam: [c.clone().add(V3(0.4, -5 - 5 * u, 12 + 14 * u)), c.clone().add(V3(0, 4.5 + 2 * u, 0)), 28], flames: bodyFlames(J, 1, t), crack: 1 }; };
+  const J = kJ(t), u = EASE.io(tl / 1.3), c = J.hip.clone(); return { noClear: true, cam: [c.clone().add(V3(0.4, -5 - 5 * u, 12 + 14 * u)), c.clone().add(V3(0, 4.5 + 2 * u, 0)), 28], flames: bodyFlames(J, 1, t), crack: 1 }; };   /* the path is clear of the giant; the auto-clear snapped onto its foot round the target */
 const DRIPP = V3(-1.7, 17.4, 0), SPLP = V3(-2.4, 18.5, 0), FOOTP = V3(-1.6, 21.8, 0);
 SHOT.s021 = (t, tl) => { const u = EASE.io(tl / 2.16); DRIP.visible = true; DRIP.scale.set(0.85, 0.55, 0.55); DRIP.position.set(DRIPP.x, DRIPP.y, GZ(DRIPP.x, DRIPP.y) + 0.005); DRIP.rotation.set(Math.atan(TOWN_SLOPE), 0, 0.7);
   SPLINT.visible = true; SPLINT.position.set(SPLP.x, SPLP.y, GZ(SPLP.x, SPLP.y) + 0.03); SPLINT.rotation.set(0.2, 0.1, 0.5);
@@ -431,15 +431,23 @@ const crowdHome0 = crowdHome;
 // ================================================================ load-time fits
 // 1. the index fingertip flat on the lamp post (s004): move the hand target until the tip sits on the post's skin facing Kirito
 { kUse('s004'); const tk = 7.2; const surf = (p) => { const d = V3(p.x - POST.x, p.y - POST.y, 0); const L = d.length() || 1; return V3(POST.x + d.x / L * 0.072, POST.y + d.y / L * 0.072, p.z); };
-  for (let it = 0; it < 8; it++) { cache.clear(); poseChar(KC, tk); const o = KC.o, tip = o.f1bL.position.clone().add(V3(0, 0, 1).applyQuaternion(o.f1bL.quaternion).multiplyScalar(0.04));
-    const want = surf(V3(tip.x, tip.y, POST.z + 1.22)), dd = want.sub(tip); TOUCH.LH = [TOUCH.LH[0] + (dd.x * Math.cos(KPYAW) + dd.y * Math.sin(KPYAW)), TOUCH.LH[1] + (-dd.x * Math.sin(KPYAW) + dd.y * Math.cos(KPYAW)), TOUCH.LH[2] + dd.z];
+  const fb = KC.o.f1bL.geometry; fb.computeBoundingBox();   // the drawn fingertip: the end of the last index bone farther from the palm
+  for (let it = 0; it < 8; it++) { cache.clear(); poseChar(KC, tk); const o = KC.o, zq = V3(0, 0, 1).applyQuaternion(o.f1bL.quaternion), sz = o.f1bL.scale.z, eA = o.f1bL.position.clone().addScaledVector(zq, fb.boundingBox.max.z * sz), eB = o.f1bL.position.clone().addScaledVector(zq, fb.boundingBox.min.z * sz);
+    const tip = eA.distanceTo(o.glL.position) > eB.distanceTo(o.glL.position) ? eA : eB, fdir = tip.clone().sub(o.glL.position).normalize();
+    /* the finger must point INTO the post: the tip goes where the finger's own line meets the post skin (nearest-point fitting slid it along the face and past the edge) */
+    const fh = fdir.clone().setZ(0).normalize(), want = V3(POST.x - fh.x * 0.075, POST.y - fh.y * 0.075, POST.z + 1.22), dd = want.sub(tip); TOUCH.LH = [TOUCH.LH[0] + (dd.x * Math.cos(KPYAW) + dd.y * Math.sin(KPYAW)), TOUCH.LH[1] + (-dd.x * Math.sin(KPYAW) + dd.y * Math.cos(KPYAW)), TOUCH.LH[2] + dd.z];
     if (it === 7) { CONTACT = surf(tip); console.log('post fit err', dd.length().toFixed(4)); } } }
 // 2. the ram: ray from Kirito's lane at shoulder height into the giant's right shin; contact point, his hip x at the hit, the run clock
 { GIANT.home = [GH0, -Math.PI / 2]; GIANT.keys = gKeysRam; poseGiantAt(T_RAM);
   const from = V3(-2.1, 33, townZ(33) + 1.34), hit = shinHit(from, V3(0, 1, TOWN_SLOPE).normalize()) || V3(-2.1, 40, townZ(40) + 1.3);
   RAM.contact = hit.clone(); RAM.x = hit.y - 0.38 - 26.0; console.log('ram contact', hit.x.toFixed(2), hit.y.toFixed(2), hit.z.toFixed(2), 'run x', RAM.x.toFixed(2));
   // the run reaches the hit at T_RAM: hx(t) = v (t - RUN_T0)  ->  RUN_T0 = T_RAM - (RAM.x - 0.1) / v
-  RUN_T0 = T_RAM - (RAM.x - 0.1) / RUNO.v; console.log('run clock', RUN_T0.toFixed(3)); }
+  RUN_T0 = T_RAM - (RAM.x - 0.1) / RUNO.v;
+  // the shoulder itself must land on the shin (critic: 'no contact', it stopped 0.37 m short): cast again from the posed left shoulder, move the run x until the deltoid touches
+  kUse('s007'); for (let it = 0; it < 5; it++) { cache.clear(); const sh = rig('K', T_RAM + 0.05).shL, h2 = shinHit(V3(sh.x, 33, sh.z + (33 - sh.y) * TOWN_SLOPE), V3(0, 1, TOWN_SLOPE).normalize());
+    if (!h2) break; const hc = rig('K', T_RAM + 0.05).hc, hh = shinHit(V3(hc.x, 33, hc.z + (33 - hc.y) * TOWN_SLOPE), V3(0, 1, TOWN_SLOPE).normalize());
+    const dy = Math.min(h2.y - 0.075 - sh.y, hh ? hh.y - 0.24 - hc.y : 9);   /* the head must stay outside the overhanging knee */ RAM.x += dy; RAM.contact = (hh && hh.y - 0.24 - hc.y < h2.y - 0.075 - sh.y) ? hh.clone().add(V3(0, 0, -0.12)) : h2.clone();   /* chips and impact where he actually touches */ RUN_T0 = T_RAM - (RAM.x - 0.1) / RUNO.v; if (it === 4) console.log('ram shoulder gap', dy.toFixed(3), 'shoulder to shin', (h2.y - sh.y).toFixed(3)); }
+  console.log('run clock', RUN_T0.toFixed(3)); }
 // 3. the shin ride: Kirito's frame at the hold end, relative to the shin
 { GIANT.keys = gStep; RIDE0 = shinFrame(12.62); }
 // 4. the bridge: Kirito at the south foot of the bridge (west side, under the parapet), Lilia on the deck leaning over
