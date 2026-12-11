@@ -771,8 +771,11 @@ const BL28 = [0.3, 0.95, 1.6];
 shot(74.75, 76.72, 'forge:fire', (k, d) => {
   B(k, BANV, blowsKeys(BL28), [[[0, 'normal, level, dash']], [], []], { tongs: true }); FORGE_LIVE.bar.visible = false;
   let sw = 0; for (const b of BL28) if (k > b) sw += Math.sin((k - b) * 14) * Math.exp(-(k - b) * 4) * 0.06; FORGE_LIVE.hammer.rotation.y = sw;
-  look(V3(1.0, 1.9, 1.55), V3(0.0, 5.0, 1.55), 26);   // the hammer on its nail top-frame, Bram striking below
-  over(() => { const a = P2(FORGE_NAIL.clone().add(V3(0.0, -0.02, -0.25))), b = P2(FORGE_NAIL.clone().add(V3(0.6, 0.0, 0.25))); g.save(); g.strokeStyle = 'rgba(230,230,240,0.45)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(a[0], a[1]); g.quadraticCurveTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 30 + sw * 200, b[0], b[1]); g.stroke(); g.restore();
+  look(V3(1.0, 2.0, 1.6), V3(0.2, 5.0, 1.75), 40);   // the hammer on its nail top-frame, Bram striking below
+  over(() => { { const [hx, hy] = P2(FORGE_NAIL.clone().add(V3(0, 0, -0.2))), sl = 95, cx = y => hx + (hy - y) * 0.6;   /* a hard slit of daylight on the hammer, the wall dark around it */
+      g.save(); g.fillStyle = 'rgba(8,4,2,0.5)'; g.beginPath(); g.rect(0, 0, W, H); g.moveTo(cx(-10) - sl, -10); g.lineTo(cx(H * 0.75) - sl, H * 0.75); g.lineTo(cx(H * 0.75) + sl, H * 0.75); g.lineTo(cx(-10) + sl, -10); g.closePath(); g.fill('evenodd');
+      g.globalCompositeOperation = 'lighter'; const gr = g.createLinearGradient(hx, hy - 200, hx, hy + 260); gr.addColorStop(0, 'rgba(255,225,170,0.28)'); gr.addColorStop(1, 'rgba(255,225,170,0)'); g.fillStyle = gr; g.beginPath(); g.moveTo(cx(-10) - sl, -10); g.lineTo(cx(H * 0.75) - sl, H * 0.75); g.lineTo(cx(H * 0.75) + sl, H * 0.75); g.lineTo(cx(-10) + sl, -10); g.closePath(); g.fill(); g.restore(); }
+    const a = P2(FORGE_NAIL.clone().add(V3(0.0, -0.02, -0.25))), b = P2(FORGE_NAIL.clone().add(V3(0.6, 0.0, 0.25))); g.save(); g.strokeStyle = 'rgba(230,230,240,0.45)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(a[0], a[1]); g.quadraticCurveTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 30 + sw * 200, b[0], b[1]); g.stroke(); g.restore();
     BL28.forEach(bb => sparkFan(k, HIT, bb, { s: 0.6, flash: false })); });
 });
 // ---- s029 (76.72-78.58) over Bram's shoulder: Kirito's bare left hand (glass nail, brass freckle) drifts up toward the hammer; "Don't touch it." without looking up, mid-strike; the hand freezes an inch away
