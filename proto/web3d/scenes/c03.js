@@ -315,7 +315,7 @@ const LOCK = new THREE.Group(); SETG.school.add(LOCK); LOCK.position.set(-1.4, 6
 { const ld = box(0.03, 0.4, 1.78, toon('#4a7ab0', '#1e3a5a', { rim: '#ffffff', rimAmt: 0.4, mid: '#3a6a9a' }), [0.02, 0.2, 0.9], 0.003); LOCK.add(ld);
   for (let i = 0; i < 5; i++) LOCK.add(box(0.01, 0.26, 0.02, flatM('#244a76'), [0.04, 0.2, 1.55 - i * 0.06], 0)); }
 const STU = [   // [kid, home x, y, yaw, walk speed (m/s, along +y), phase]
-  [0, -0.95, 7.3, -Math.PI / 2, -1.0], [1, 1.0, 8.6, -Math.PI / 2, -1.1], [2, 1.2, 5.2, 0, 0], [3, -0.82, 6.35, Math.PI, 0], [4, 0.55, 12.5, -Math.PI / 2, -0.9], [5, -0.35, 14.0, Math.PI / 2, 0.8], [6, 1.0, 16.0, Math.PI, 0], [7, -0.9, 18, 0, 0]];
+  [0, -0.95, 7.3, -Math.PI / 2, -1.0], [1, 1.0, 8.6, -Math.PI / 2, -1.1], [2, 1.15, 5.2, Math.PI / 2 + 0.5, 0], [3, -0.62, 6.35, Math.PI / 2 - 0.6, 0], [4, 0.55, 12.5, -Math.PI / 2, -0.9], [5, -0.35, 14.0, Math.PI / 2, 0.8], [6, 1.0, 16.0, Math.PI, 0], [7, -0.9, 18, 0, 0]];
 function students(k, which, o = {}) {
   for (const [i, x, y, yaw, v] of STU) { if (which && !which.includes(i)) continue; const ch = PROP.kids[i];
     ch.home = [V3(x, y, 0), yaw]; ch._c.clear();
