@@ -235,9 +235,11 @@ DAD.keys = [[0, P0()], [23.7, HEAVE], [24.0, PK(HEAVE, { lean: 0.2, hz: 0.66, hx
   [25.0, P0()], [44.4, P0({ hz: 0.55, lean: 0.35, LH: [0.3, 0.25, 0.7], RH: [0.3, -0.25, 0.7] })], [51.2, P0({ hz: 0.55, lean: 0.35, LH: [0.3, 0.25, 0.7], RH: [0.3, -0.25, 0.7] })],
   [52.0, P0({ hz: 0.6, lean: 0.4, LH: [0.45, 0.12, 0.75], RH: [0.45, -0.2, 0.8], LHc: CURL.open, RHc: CURL.open }), 'io'], [52.5, P0({ hz: 0.6, lean: 0.25, LH: [0.25, 0.2, 0.9], RH: [0.25, -0.2, 0.92], LHc: CURL.relax, RHc: CURL.relax }), 'snap'], [60, P0()]];
 DAD.face = [[[0, 'normal, frown, grim'], [23.8, 'rage, frown, zigzag', 0.1], [25, 'normal, sad, o', 0.3], [44.5, 'wide, raised, o', 0.2], [51.9, 'normal, raised, o', 0.1], [52.5, 'normal, sad, frown', 0.15], [68.5, 'normal, level, smile', 0.3]], [26, 47.1, 53.4, 69.6], [[23.8, 0, 0.6]]];
-shot(23.78, 24.68, 's012b', (k, t) => { poseKid(t); DAD.home = [V3(0.15, 0.95, 0), -Math.PI / 2]; DAD._c.clear(); CK.pose(DAD, t);
+shot(23.78, 24.68, 's012b', (k, t) => { poseKid(t); DAD.home = [V3(0.32, 0.82, 0), -Math.PI / 2 - 0.15]; DAD._c.clear();
+  { const hc = KC.o.head.position.clone(); CK.hold(DAD, 'L', () => [hc.clone().add(V3(0.13, 0.05, -0.2)), 1]); CK.hold(DAD, 'R', () => [hc.clone().add(V3(-0.13, 0.05, -0.2)), 1]); }   /* both hands on the statue's shoulders, heaving */
+  CK.pose(DAD, t);
   MOM.home = [V3(0.95, 2.15, 0), Math.PI]; MOM.keys = [[0, P0({ LH: [0.27, 0.07, 1.4], RH: [0.27, -0.07, 1.4], hp: 0.1 })]]; MOM._c.clear(); CK.pose(MOM, t);
-  const sh = V3(Math.sin(t * 23) * 0.015, 0, Math.cos(t * 19) * 0.012); homeFrame(t, ['K', 'dad', 'mom'], V3(0.66, 0.12, 1.75).add(sh), V3(-0.05, 1.0, 0.85), 20, () => {}); HOMES.grade(15); });
+  const sh = V3(Math.sin(t * 23) * 0.015, 0, Math.cos(t * 19) * 0.012); homeFrame(t, ['K', 'dad', 'mom'], V3(-0.25, 1.7, 1.3).add(sh), V3(0.45, 0.55, 0.75), 22, () => {});   /* from up the hall: the father heaving at the statue's shoulders, the mother in the doorway behind */ HOMES.grade(15); });
 // ---- s013 (24.68-26.6) comedy line-up: pan along the hall, three visitors queue at the door, each with a tool
 DOC.face = [[[0, 'normal, level, dash'], [26.7, 'normal, raised, o', 0.2], [28.6, 'wide, raised, o', 0.05]], [25.5, 29.6], [[26.6, 0, -0.6]]];
 PLU.face = [[[0, 'normal, raised, dash'], [31.2, 'wide, raised, o', 0.2]], [26.3, 32.4], [[30.2, 0.4, -0.1]]];
