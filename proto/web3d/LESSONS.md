@@ -25,6 +25,8 @@ Every session adds what it learned here, so the next session starts smarter. New
 - Kirito's band tails came back in one shot: `poseChar()` → `setGeo()` sets `visible = true` on every rebuilt mesh → hide band/tails after EVERY `poseChar` call (or use the core `K_BAND` flag) → `scenes/fx_devices.js` (bx-fx).
 - A `//` comment pasted mid-line swallowed a locker's `position.set` and every locker sat at the origin, invisible → comments only at the end of a line → `scenes/set_school.js` (bx-fx).
 
+- Four bugs in one day came from a `//` comment written in the middle of a code line: it hid the code after it (a light never added, a hull never built, a glass never added, lockers never placed) → scan before pushing: `grep -nE '\s// .*[A-Za-z_][\w.]*\(.*\);\s*$'` on changed files; comments go only at the end of a line → bx-fx.
+
 ## Motion (poses, timing, contact)
 - A character on a raised floor had hands at floor-0 height → hands relative to `home.z` → `core/engine.js` `rig()`.
 - Character faced away from the main camera → choose yaw so the main camera sees him 3/4 front → README gotcha.
@@ -52,3 +54,8 @@ Every session adds what it learned here, so the next session starts smarter. New
 - Making every Kirito part visible re-shows glove cuffs and smear on bare hands (a white blob) → call `setBare` again after → request ch-f #2.
 - A hand on a face or a held hand needs world targets on the core rig → scene wrapper `KX` (request ch-f #1).
 - Close shots on a summit or a parapet often put the camera inside a body or a wall: check every sub-shot still at full size before the first video.
+## Chunk sessions (ch-c, c05/c06, 2026-12-11)
+- Insert cameras with offsets < 0.3 m kept ending up inside a hand, a head or a barrel (black or purple frames) → inserts stand 0.35–0.6 m off the subject with a 30–40 lens, and every shot gets a full-size still before the video → `scenes/c05.js` SH list.
+- A material flood with a fixed origin stays "outside" when the character later moves far (he fell 2.6 m into the cellar and turned back into diamond) → once a flood is complete set `uRadius` to 99 → `c05.js applyMat`.
+- Character scale as a function of time (Vey growing) also scales the keyed hip/feet offsets → walk with home = start, then switch home to the arrival point and key hx = 0 before the growth → `c06.js vey.home`.
+- Hand targets in core/kit keys are relative to the ground under the hip, not to the home point (feet are relative to home) → never add the walk distance to LH/RH.

@@ -18,7 +18,7 @@ const TESTS = [
   // 3 c09_s016: high top-down over the town, almost a map (rain_red)
   { v: 'lava', cam: [V3(-34, -40, 58), V3(0, 160, 40), 24], k: false },
   // 4 c10_s004-like: curb height at the steel lamp post (the flickering one), rain (lava)
-  { v: 'lava', cam: [V3(-2.9, 27.1, townZ(27) + 1.35), V3(-3.95, 28, townZ(28) + 1.25), 45], k: false },
+  { v: 'lava', cam: [V3(-3.1, 27.3, townZ(27) + 0.85), V3(-4.6, 28, townZ(28) + 5.2), 22], k: false },
   // 5 c13_s002 sunrise: along the main road
   { v: 'sunrise', cam: [V3(3.0, 0, townZ(0) + 1.8), V3(-2, 50, townZ(50) + 4), 22], k: false },
   // 6 dawn: wet road, lamps still on

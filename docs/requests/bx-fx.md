@@ -35,3 +35,13 @@ In `scenes/fx_devices.js`: `makeHand(mat, cuffMat, {scale})` (palm, 4 three-bone
 ## 4. Small sets (test scenes, first pass): `scenes/set_home.js`, `set_garage.js`, `set_square.js`, `set_school.js`, `set_lake.js`
 Each is one scene file with its set, light, live details and 3–5 camera stills (`t = 0, 1, 2, …`, one camera per second; Kirito from the core for scale where the stills show him).
 Known weak spots (not fixed yet): `apartment_home` the sun shaft is faint and the mirror goes black at grazing angles; `garage_night` the bulb makes a hard round pool on the floor (cel step), no day/driveway variant yet; `town_square` houses are textured boxes (no depth in windows/balconies), the road gap north shows grey sky; `school_corridor` hard round light pools on the ceiling; `lake_day` the rowboat reads as an egg from low angles. The sets need the chunk's own characters (age 6 Kirito, Lilia, townsfolk) from bx-cast.
+
+## 5. Anti-aliased cel step in `toon()` (core)
+Shadow and light-pool edges on walls look torn or saw-toothed (two independent critics flagged it on every set). It is not the shadow map: a 4096 PCF map and a VSM map with blur give the same ragged edge. The cause is `toon()`'s hard `lf > uStep ? base : …` threshold applied to a slightly noisy shadow/falloff value.
+Proposal (keeps the cel look, removes the stair steps): replace the hard steps with a 1–2 px smooth step using screen-space derivatives:
+```glsl
+float aa = fwidth(lf) * 1.5;
+float kB = smoothstep(uStep - aa, uStep + aa, lf), kM = smoothstep(uStep * 0.4 - aa, uStep * 0.4 + aa, lf);
+vec3 cc = mix(uHasMid > 0.5 ? mix(uShade, uMid, kM) : uShade, uBase, kB);
+```
+Old scenes change only at the light/shade borders (check with `check_core.sh`).
