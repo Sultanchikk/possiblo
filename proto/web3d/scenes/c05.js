@@ -268,7 +268,7 @@ KEYS = { K: [
   [50.94, KCST], [52.9, KCST], [53.2, KLIFT, 'io'], [54.3, KKNOCK0], [54.45, KKNOCK1, 'snap'], [54.55, KKNOCK0, 'out'], [54.75, KKNOCK1, 'snap'], [54.85, KKNOCK0, 'out'], [58.8, KLIFT],
   [58.82, KPEEK], [60.8, KPEEK], [60.95, KPEEK_L, 'io'], [61.25, KPEEK_L], [61.4, KPEEK_R, 'io'], [61.75, KPEEK_R], [62.0, KPEEK, 'io'], [62.44, KPEEK],
   [62.46, KWARY], [63.85, KWARY], [64.0, KGLANCE, 'io'], [64.3, KGLANCE], [64.5, KPEEL0, 'io'], [64.75, KPEEL0], [65.05, KPEEL1, 'io'], [65.25, KTAP0, 'io'],
-  [65.6, add(KTAP0, { LH: [0.44, 0.0, 0.85] }), 'in'], [65.95, add(KTAP0, { LH: [0.44, 0.0, 0.85] })], [66.15, add(KTAP0, { LH: [0.36, 0.06, 0.98], ixL: 0.6, cL: 0.6 }), 'out'],
+  [65.6, add(KTAP0, { LH: [0.44, 0.0, 0.85] }), 'in'], [66.25, add(KTAP0, { LH: [0.44, 0.0, 0.85] })], [66.45, add(KTAP0, { LH: [0.36, 0.06, 0.98], ixL: 0.6, cL: 0.6 }), 'out'],   /* the fingertip stays on the button while the ring fills and fades */
   [66.6, KGRIN, 'io'], [68, KGRIN]] };
 // faces (core EMO: calm smug joy irrit shock pain dizzy; never angry/grit: teeth), blinks, eye darts toward the cause
 K_FACE = [[[0, 'calm'], [7.0, 'irrit', 0.2], [9.3, 'shock', 0.08], [10.6, 'calm', 0.5], [13.3, 'shock', 0.1], [14.5, 'irrit', 0.3], [18.3, 'shock', 0.08], [18.9, 'joy', 0.2],
