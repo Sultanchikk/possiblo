@@ -387,9 +387,16 @@ def mix(fdir, shots, cues, quiet=False, stems_dir=None, label='mix'):
     return out, info
 
 def true_peak_env(x):
-    up = signal.resample_poly(x, 4, 1, axis=0); n = len(up) // (BLK * 4) * BLK * 4
-    e = np.abs(up[:n]).max(1).reshape(-1, BLK * 4).max(1)
-    return np.concatenate([e, [np.abs(up[n:]).max() if len(up) > n else 0]])
+    """max |x| per 1 ms block on 4x oversampled audio, computed in 10 s pieces (memory)."""
+    n = len(x); nb = n // BLK + 1; e = np.zeros(nb); P = 480 * BLK; pad = 64
+    for a in range(0, n, P):
+        lo = max(0, a - pad); seg = x[lo:min(n, a + P + pad)]
+        up = np.abs(signal.resample_poly(seg, 4, 1, axis=0)).max(1)[(a - lo) * 4:]
+        k = min(P, n - a) * 4; up = up[:k]; m = len(up) // (BLK * 4)
+        b0 = a // BLK
+        if m: e[b0:b0 + m] = up[:m * BLK * 4].reshape(-1, BLK * 4).max(1)
+        if len(up) > m * BLK * 4: e[b0 + m] = max(e[b0 + m], up[m * BLK * 4:].max())
+    return e
 def limit(x, ceil_db):
     """look-ahead brickwall on 4x-oversampled peaks: 5 ms look-ahead, 80 ms release."""
     e = true_peak_env(x); c = db(ceil_db)
