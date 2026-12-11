@@ -454,7 +454,7 @@ redo('s034', (k, t) => { setBare(KC, 'R', true);
   DAD.home = [V3(-0.2, 0.5, 0), -0.25]; const hp = KC.o.glL.position.clone();
   DAD.keys = [[0, KNEEL], [70, KNEEL]]; DAD._c.clear();
   CK.hold(DAD, 'L', () => [hp.clone().add(V3(-0.06, -0.04, -0.03)), k > 0.4 ? 1 : 0]); CK.hold(DAD, 'R', () => [hp.clone().add(V3(-0.02, 0.06, 0.05 + 0.02 * Math.sin(k * 20))), k > 0.4 ? 1 : 0]); CK.pose(DAD, t);
-  if (k < 0.5) homeK(t, ['K', 'dad'], () => { gloveOn(); look(V3(0.45, 1.5, 0.95), V3(0.1, 0.45, 0.55), 28); });
+  if (k < 0.9) homeK(t, ['K', 'dad'], () => { gloveOn(); look(V3(0.2, 1.8, 0.95), V3(0.1, 0.43, 0.72), 18); });   /* side-on medium: father kneels, the boy's hand between them */
   else homeK(t, ['K', 'dad'], () => { gloveOn(); look(hp.clone().add(V3(0.08, -0.22, 0.3)), hp.clone(), 45); });
   HOMES.grade(40); ch_clear(); setBare(KC, 'L', true); });
 function ch_clear() { CK.hold(DAD, 'L', () => [V3(), 0]); CK.hold(DAD, 'R', () => [V3(), 0]); }
