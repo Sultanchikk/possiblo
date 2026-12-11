@@ -86,7 +86,7 @@ function useKmarks(st) { const before = {}; for (const k of ['uaL', 'f0aL', 'f0b
 function placeMarks(t) {
   const o = KC.o, vis = o.head.visible;
   if (KC.marks) { poseMarks(KC, t); showMarks(KC, vis); for (const m of Object.values(MARKS)) m.visible = false;
-    const flooded = KM.name && KM.r >= 2.0, B = KMK.before, MT = KC.marks.mats;
+    const flooded = KM.name && KM.name !== 'skin' && KM.r >= 2.0, B = KMK.before   /* back to skin is not a flood: the glass fingers must stay (critic: they vanished after 3) */, MT = KC.marks.mats;
     const sh = KMK.st.steelShoulder || marksAfter, gf = KMK.st.glassFingers || marksAfter;
     o.uaL.material = B.uaL.m;   // the sleeve stays on: steel only on the deltoid cap (kmarks shoulder patch), matching c01 (a whole steel upper arm read as a carried plank)
     for (const k of ['f0aL', 'f0bL', 'f1aL', 'f1bL']) o[k].material = gf && !flooded ? MT.GLASS : (o.glL.userData.bare ? B[k].mats.bare : B[k].mats.glove);

@@ -408,7 +408,7 @@ SHOT.s023 = (t, tl) => { kUse('s023'); HOME.K = [BR.k.clone(), BR.kyaw]; KGROUND
   LIL.face = [[[0, 'normal, frown, dash']], [], []];
   CK.fit(LIL, 'R', t, KC.o.glL.position.clone().lerp(rig('K', t).wrL, 0.12), CK.palmAt(LIL, 'R'), 1);
   const J = kJ(t), hp = KC.o.glL.position.clone().lerp(J.wrL, 0.5);
-  return { krim: 14, cam: [hp.clone().add(V3(-0.4, -0.85, 0.05)), hp.clone().add(V3(0.02, 0.02, 0.0)), 34], crack: t < 42.7 ? 1 : 0,
+  return { krim: 2.5, cam: [hp.clone().add(V3(-0.1, -0.7, -0.45)), hp.clone().add(V3(0.02, 0.02, 0.0)), 34], crack: t < 42.7 ? 1 : 0,
     post: [t2 => FX.touchCount(t2, Object.assign({ at: hp }, TC3))] }; };
 
 // ================================================================ the crowd's extras: a child on a man's shoulders, a dog under an arm, a suitcase dragged
