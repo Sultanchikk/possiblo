@@ -223,8 +223,8 @@ function buildRiver() { const n0__ = scene.children.length; try {
     // railing on the retaining wall: posts every 1.5 m, two rails, a little rust
     const iron = toon('#2a2a30', '#08080a', { rim: '#ffc8a0', rimAmt: 0.9 });
     for (const sx of [-1, 1]) { const xa = sx * 4.4, xb = sx * X; const n = Math.floor(Math.abs(xb - xa) / 1.5);
-      for (let k = 0; k <= n; k++) { const x = xa + sx * k * 1.5; riverRod(V3(x, 18.75, 4.3), V3(x, 18.75, 5.3), 0.025, iron, 0.003); if (k % 6 === 0) M(new THREE.SphereGeometry(0.05, 8, 6), iron, 0.003).position.set(x, 18.75, 5.33); }
-      for (const z of [5.25, 4.75]) riverRod(V3(xa, 18.75, z), V3(xb, 18.75, z), 0.02, iron, 0.003); }
+      for (let k = 0; k <= n; k++) { const x = xa + sx * k * 1.5; if (x > -20.5 && x < -15.5) continue; riverRod(V3(x, 18.75, 4.3), V3(x, 18.75, 5.3), 0.025, iron, 0.003); if (k % 6 === 0) M(new THREE.SphereGeometry(0.05, 8, 6), iron, 0.003).position.set(x, 18.75, 5.33); }
+      for (const z of [5.25, 4.75]) for (const [a, b] of (sx < 0 ? [[xa, -15.5], [-20.5, xb]] : [[xa, xb]])) { riverRod(V3(a, 18.75, z), V3(b, 18.75, z), 0.02, iron, 0.003); if (sx < 0) for (const e of [-15.5, -20.5]) riverRod(V3(e, 18.75, 4.3), V3(e, 18.75, 5.3), 0.03, iron, 0.003); } }   // a gap at x -20.5..-15.5 (c11: the giant tips over the wall there)
     // lamp posts with glowing heads (no lights: the bridge lamps carry the light)
     RIVER_LIVE.laneBulbs = [];
     for (let x = -64; x <= 64; x += 13) { if (Math.abs(x) < 6) continue; const z = zAt(x, 19.4); riverRod(V3(x, 19.4, z), V3(x, 19.4, z + 3.4), 0.06, iron, 0.004); box(0.18, 0.18, 0.3, iron, [x, 19.4, z + 0.15], 0.004);
