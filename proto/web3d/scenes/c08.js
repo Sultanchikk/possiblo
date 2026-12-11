@@ -89,7 +89,7 @@ const T = {
   burst: 0.75, crouch: 1.1, bramUp: 1.35,
   reach: at('s002a', 0.1), strike: at('s002b', 0.26), slab: at('s002b', 0.3),
   slap: at('s002c', 0.12), take: at('s002c', 0.5), punch: at('s002d', 0.3), swing: at('s002e', 0.1),
-  kIn: at('s014', 0.5), kneel: at('s018a', 0.5), glOff: at('s018b', 0.15), grab: at('s018c', 0.2), lilia: at('s018d', 0.25),
+  kIn: at('s014', 0.5), kneel: at('s018a', 0.5), glOff: at('s018b', 0.05), grab: at('s018c', 0.2), lilia: at('s018d', 0.25),
 };
 // ---------------------------------------------------------------- Vey: enters crouched, straightens hunched under the ceiling, reaches for the nail, flinches, takes the anvil, is punched
 const VB = P0({ lean: 0.5, hz: 0.62, hp: -0.35, LF: [0.18, 0.16], RF: [-0.2, -0.16], LH: [0.2, 0.25, 0.68], RH: [0.2, -0.25, 0.68] });
@@ -130,7 +130,7 @@ const KNEEL = add(KST, { hz: 0.42, lean: 0.25, hp: 0.35, LF: [0.32, 0.13], RF: [
 const kDawn = [[0, add(KST, { hx: -0.7, LF: [-0.7, 0.13], RF: [-0.75, -0.13], lean: 0.22, hz: 0.78, LH: [0.5, 0.3, 1.2], cL: 0.2 })], [at('s014', 0.5), add(KST, { hx: -0.35, LF: [-0.2, 0.13], RF: [-0.75, -0.13], lean: 0.2, hz: 0.8, LH: [0.45, 0.3, 1.15], cL: 0.2 }), 'io'], [at('s014', 1.0), add(KST, { lean: 0.12, hz: 0.79, hp: 0.1 }), 'io'],
   [at('s015', 0.2), add(KST, { hyw: 0.6, hp: 0.05 }), 'io'], [at('s015', 0.8), add(KST, { hyw: -0.55, hp: -0.05 }), 'io'], [at('s015', 1.3), add(KST, { hyw: 0.0, hp: 0.05 }), 'io'], [at('s018a') - 0.01, add(KST, {})]];
 const KH = { glOff: add(KNEEL, { LH: [0.38, 0.06, 0.62], RH: [0.4, -0.05, 0.64], cL: 0.3, cR: 0.3, prL: 0.3, prR: 0.3, hp: 0.5 }), grab: add(KNEEL, { RH: [0.48, -0.06, 0.12], cR: 0.85, prR: 1.0, LH: [0.3, 0.14, 0.48], cL: 0.4, lean: 0.45, hz: 0.38, hp: 0.6 }) };
-const kKneel = [[at('s018a'), add(KST, { hx: -0.6, lean: 0.12 })], [T.kneel, add(KST, { hx: -0.05, lean: 0.12 }), 'io'], [T.kneel + 0.4, KNEEL, 'io'], [T.glOff - 0.2, KNEEL], [T.glOff, KH.glOff, 'io'], [T.glOff + 0.6, KH.glOff],
+const kKneel = [[at('s018a'), add(KST, { hx: -0.6, lean: 0.12 })], [T.kneel, add(KST, { hx: -0.05, lean: 0.12 }), 'io'], [T.kneel + 0.4, KNEEL, 'io'], [T.glOff - 0.05, KNEEL], [T.glOff + 0.1, KH.glOff, 'io'], [T.glOff + 0.6, KH.glOff],
   [T.grab - 0.25, KH.grab, 'io'], [T.lilia + 0.6, KH.grab], [at('s018e', 0.5), add(KNEEL, { RH: [0.22, 0.0, 0.92], cR: 0.9, prR: 0.3, LH: [0.3, 0.2, 0.62], cL: 0.5, lean: 0.1, hp: 0.45, hz: 0.42, poleR: [-0.4, -1, -0.6] }), 'io'],
   [99, add(KNEEL, { RH: [0.22, 0.0, 0.92], cR: 0.9, prR: 0.3, LH: [0.3, 0.2, 0.62], cL: 0.5, lean: 0.1, hp: 0.45, hz: 0.42, poleR: [-0.4, -1, -0.6] })]];
 CHD.kTalk = [];
@@ -163,7 +163,7 @@ function setBram(t, on) { chdVis(BR, on); if (!on) return; castFace(BR, B_FACE, 
   if (t >= T.punch - 0.01 && t < T.punch + 0.5) { const J = CK.rigC(VY, T.punch); CK.fit(BR, 'R', t, J.elR.clone().lerp(J.wrR, 0.35).add(V3(0, 0, 0.1)), CK.fistAt(BR, 'R')); }
 }
 function kitiro(t, on, home, keys) { chdVisK(KC, on); if (!on) { showMarks(KC, false); return; } setK(home, keys);
-  const bare = t >= T.glOff + 0.3; if (KC.o.bareL !== bare) setBare(KC, 'L', bare); if (KC.o.bareR !== bare) setBare(KC, 'R', bare); kArmOnly(true); SPREAD.uRadius.value = 0;
+  const bare = t >= T.glOff + 0.02; /* the loose glove props take over the moment they start to slide */ if (KC.o.bareL !== bare) setBare(KC, 'L', bare); if (KC.o.bareR !== bare) setBare(KC, 'R', bare); kArmOnly(true); SPREAD.uRadius.value = 0;
   poseChar(KC, t); kMarks(t); }
 function hideAll() { chdVis(VY, false); chdVis(BR, false); chdVis(LI, false); for (const f of FOLK) chdVis(f, false); chdVisK(KC, false); showMarks(KC, false);
   DENT.children[0].material.depthTest = true;   // the close inserts switch it off (the curved forearm pokes through the flat decal)
@@ -247,7 +247,7 @@ shot('s002f', 0, (t, k) => {
   useSet('forge', 'embers'); hideAll(); anvil(0.6, false);
   const fall = EASE.in(clamp(k / 0.28, 0, 1)), z = lerp(0.6, 0.09, fall), c = V3(0.6, 5.1, z), d = V3(1, 0.25, 0).normalize();
   SKY.visible = true; SKY.position.copy(c).add(V3(0, 0, -0.02)); SKY.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0, 0, 1).cross(d).normalize(), d, V3(0, 0, 1)));
-  for (const [s, off, sd] of [['L', -0.05, 1], ['R', 0.06, -1]]) { const H2 = OLD_BRAM_HANDS[s]; const wr = c.clone().addScaledVector(d, off).add(V3(0, -0.075 * sd, 0.06)); { const ad = V3(-0.3 * sd, 0.9, 0.22).normalize(); OLD_ARMS[s].visible = OLD_CUFFS[s].visible = true; segPlace(OLD_ARMS[s], wr.clone().addScaledVector(ad, 0.36), wr.clone().addScaledVector(ad, 0.02)); segPlace(OLD_CUFFS[s], wr.clone().addScaledVector(ad, 0.44), wr.clone().addScaledVector(ad, 0.3)); } CK.poseHand(H2, wr, V3(0, sd * 0.7, -0.7).normalize(), d.clone().multiplyScalar(-sd), sd, { [s + 'Hc']: CURL.grip, [s + 'Hr']: 0 }, s, 1.12); CK.handVisible(H2, true); }
+  for (const [s, off, sd] of [['L', -0.1, 1], ['R', 0.09, -1]]) { const H2 = OLD_BRAM_HANDS[s]; const wr = c.clone().addScaledVector(d, off).add(V3(0, -0.075, 0.05)); { const ad = V3(0.25 * sd, -0.96, 0.08).normalize(); OLD_ARMS[s].visible = OLD_CUFFS[s].visible = true; segPlace(OLD_ARMS[s], wr.clone().addScaledVector(ad, 0.36), wr.clone().addScaledVector(ad, 0.02)); segPlace(OLD_CUFFS[s], wr.clone().addScaledVector(ad, 0.44), wr.clone().addScaledVector(ad, 0.3)); } CK.poseHand(H2, wr, V3(-0.2 * sd, 0.75, -0.65).normalize(), V3(0, 0.45, -0.9).normalize(), sd, { [s + 'Hc']: CURL.grip, [s + 'Hr']: 0 }, s, 1.12); CK.handVisible(H2, true); }
   look(c.clone().add(V3(-0.15, -0.65, 0.32)), V3(0.6, 5.1, 0.08), 36);
   forgeOut(t, 8, { nailEmpty: true });
   if (k > 0.28) { const r = rng(5); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 26; i++) { const kk = k - 0.28, x = W * 0.5 + (r() - 0.5) * 300 + (r() - 0.5) * 900 * kk, y = H * 0.75 - 200 * kk + 500 * kk * kk * r(); g.fillStyle = r() > 0.5 ? '#ffb050' : '#ff6a20'; g.globalAlpha = 1 - kk * 2; g.fillRect(x, y, 4, 4); } g.restore(); }
@@ -341,7 +341,7 @@ shot('s012', 0, (t, k) => {
   useSet('forge', 'embers'); hideAll(); anvil(0.6, false);
   const c = V3(0.6, 5.1, 0.09), d = V3(1, 0.25, 0).normalize();
   SKY.visible = true; SKY.position.copy(c).add(V3(0, 0, -0.02)); SKY.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0, 0, 1).cross(d).normalize(), d, V3(0, 0, 1)));
-  for (const [s, off, sd] of [['L', -0.05, 1], ['R', 0.06, -1]]) { const H2 = OLD_BRAM_HANDS[s]; const wr = c.clone().addScaledVector(d, off).add(V3(0, -0.075 * sd, 0.06)); { const ad = V3(-0.3 * sd, 0.9, 0.22).normalize(); OLD_ARMS[s].visible = OLD_CUFFS[s].visible = true; segPlace(OLD_ARMS[s], wr.clone().addScaledVector(ad, 0.36), wr.clone().addScaledVector(ad, 0.02)); segPlace(OLD_CUFFS[s], wr.clone().addScaledVector(ad, 0.44), wr.clone().addScaledVector(ad, 0.3)); } CK.poseHand(H2, wr, V3(0, sd * 0.7, -0.7).normalize(), d.clone().multiplyScalar(-sd), sd, { [s + 'Hc']: CURL.grip, [s + 'Hr']: 0 }, s, 1.12); CK.handVisible(H2, true); }
+  for (const [s, off, sd] of [['L', -0.1, 1], ['R', 0.09, -1]]) { const H2 = OLD_BRAM_HANDS[s]; const wr = c.clone().addScaledVector(d, off).add(V3(0, -0.075, 0.05)); { const ad = V3(0.25 * sd, -0.96, 0.08).normalize(); OLD_ARMS[s].visible = OLD_CUFFS[s].visible = true; segPlace(OLD_ARMS[s], wr.clone().addScaledVector(ad, 0.36), wr.clone().addScaledVector(ad, 0.02)); segPlace(OLD_CUFFS[s], wr.clone().addScaledVector(ad, 0.44), wr.clone().addScaledVector(ad, 0.3)); } CK.poseHand(H2, wr, V3(-0.2 * sd, 0.75, -0.65).normalize(), V3(0, 0.45, -0.9).normalize(), sd, { [s + 'Hc']: CURL.grip, [s + 'Hr']: 0 }, s, 1.12); CK.handVisible(H2, true); }
   const down = k < 1.4 ? EASE.io(k / 1.4) : k < 2.3 ? 1 : 1 - EASE.io((k - 2.3) / 0.8);
   const tip = c.clone().add(V3(0.0, -0.02, lerp(0.75, 0.13, down))), hd = V3(-0.2, 0.15, -1).normalize();
   CK.poseHand(VEY_HAND, tip.clone().addScaledVector(hd, -0.2 * 1.9), hd, V3(0, -1, 0), -1, { RHc: [0.3, 0.2, 0.25, 0.3, 0.35], RHr: 0 }, 'R', 1.9); CK.handVisible(VEY_HAND, true); VEY_ARM.visible = true; segPlace(VEY_ARM, tip.clone().addScaledVector(hd, -0.2 * 1.9 - 1.05), tip.clone().addScaledVector(hd, -0.2 * 1.9 + 0.02));
@@ -400,12 +400,19 @@ const DRIP = V3(HAM_FLOOR.x - 0.75, HAM_FLOOR.y - 1.15, 0.006);
 const PUDDLE = new THREE.Mesh(new THREE.CircleGeometry(0.22, 28), new THREE.MeshBasicMaterial({ color: hex('#9aa4b4'), transparent: true, opacity: 0.35 })); PUDDLE.position.copy(DRIP); scene.add(PUDDLE);
 const RINGS = Array.from({ length: 3 }, () => { const m = new THREE.Mesh(new THREE.RingGeometry(0.03, 0.04, 24), new THREE.MeshBasicMaterial({ color: hex('#ffffff'), transparent: true, opacity: 0.6 })); m.position.copy(DRIP).add(V3(0, 0, 0.002)); scene.add(m); return m; });
 FORGE_ROOT.add(PUDDLE, ...RINGS);
-function dawnRoom(t) { anvil(1, true);   /* the anvil is gone (taken): only the stump is left */ SLAB.visible = true; SLAB.position.set(-0.3, 5.55, 0.045); SLAB.rotation.set(0, 0, 0.3); PIECE.visible = true; PUDDLE.visible = true;
+// dawn: a grey shaft through the hole in the roof (the same hole the rain drips through) lands exactly on the kneel spot
+const ROOF_SRC = K_KNEEL.clone().add(V3(-0.55, -0.35, 3.3)), ROOF_SPOT = new THREE.SpotLight(hex('#d0d4dc'), 16, 7, 0.36, 0.55, 1.2); ROOF_SPOT.position.copy(ROOF_SRC); ROOF_SPOT.target.position.copy(K_KNEEL); ROOF_SPOT.castShadow = true; scene.add(ROOF_SPOT, ROOF_SPOT.target);
+const ROOF_BEAM = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.62, 1, 24, 1, true), new THREE.MeshBasicMaterial({ color: hex('#c8ccd8'), transparent: true, opacity: 0.075, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+{ const d = K_KNEEL.clone().sub(ROOF_SRC), L = d.length(); ROOF_BEAM.scale.set(1, L, 1); ROOF_BEAM.position.copy(ROOF_SRC).addScaledVector(d, 0.5); ROOF_BEAM.quaternion.setFromUnitVectors(V3(0, -1, 0), d.normalize()); scene.add(ROOF_BEAM); }
+ROOF_SPOT.visible = ROOF_BEAM.visible = false;
+function dawnRoom(t) { anvil(1, true); ROOF_SPOT.visible = ROOF_BEAM.visible = true;   /* the anvil is gone (taken): only the stump is left */ SLAB.visible = true; SLAB.position.set(-0.3, 5.55, 0.045); SLAB.rotation.set(0, 0, 0.3); PIECE.visible = true; PUDDLE.visible = true;
   RINGS.forEach((m, i) => { const u = (t * 0.9 + i / 3) % 1; m.scale.setScalar(0.5 + u * 4); m.material.opacity = 0.6 * (1 - u); m.visible = true; }); }
-function snapInHand(t) { const J = rig('K', story(t)); const held = t >= T.grab + 0.15; SNAP.visible = true;
+function snapInHand(t) { const J = rig('K', story(t)); const held = t >= T.grab - 0.1; SNAP.visible = true;
   if (!held) { SNAP.position.copy(HAM_FLOOR); SNAP.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0, 0, 1).cross(V3(1, 0.25, 0).normalize()), V3(1, 0.25, 0).normalize(), V3(0, 0, 1))); return; }
   const d = J.wrR.clone().sub(J.elR).normalize(), up = ap(J.Mc, 0, 0, 1); const y = t > at('s018e', 0.3) ? up.clone().lerp(ap(J.Mc, -0.3, 0.4, 1), 0.3).normalize() : V3(1, 0.25, 0).normalize().lerp(up, ss((t - T.grab - 0.15) / 0.6)).normalize();
-  const z = d.clone().addScaledVector(y, -d.dot(y)).normalize(), x = y.clone().cross(z); SNAP.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); SNAP.position.copy(J.wrR).addScaledVector(d, 0.08); }
+  const z = d.clone().addScaledVector(y, -d.dot(y)).normalize(), x = y.clone().cross(z); const qH = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)), pH = J.wrR.clone().addScaledVector(d, 0.08), u = ss((t - T.grab + 0.1) / 0.3);   // lifted off the floor into the closing hand, never teleported
+  const qF = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V3(0, 0, 1).cross(V3(1, 0.25, 0).normalize()), V3(1, 0.25, 0).normalize(), V3(0, 0, 1)));
+  SNAP.quaternion.copy(qF).slerp(qH, u); SNAP.position.copy(HAM_FLOOR).lerp(pH, u); }
 shot('s018a', 0, (t, k) => {
   useSet('forge', 'dawn'); hideAll(); dawnRoom(t); kitiro(t, true, [K_KNEEL, K_KNEEL_YAW], kKneel); snapInHand(t);
   look(V3(-2.2, 1.6, 3.1), V3(0.9, 4.6, 0.3), 22);
@@ -415,7 +422,7 @@ shot('s018a', 0, (t, k) => {
 shot('s018b', 0, (t, k) => {
   useSet('forge', 'dawn'); hideAll(); dawnRoom(t); kitiro(t, true, [K_KNEEL, K_KNEEL_YAW], kKneel); snapInHand(t);
   const J = rig('K', story(t)); const c = J.wrL.clone().lerp(J.wrR, 0.5);
-  for (const s of ['L', 'R']) { const H2 = GLV[s], u = clamp((t - T.glOff) / 0.35, 0, 1); if (u <= 0) continue; const d = J['wr' + s].clone().sub(J['el' + s]).normalize();
+  for (const s of ['L', 'R']) { const H2 = GLV[s], u = clamp((t - T.glOff) / 0.25, 0, 1); if (u <= 0) continue; const d = J['wr' + s].clone().sub(J['el' + s]).normalize();
     const p = J['wr' + s].clone().addScaledVector(d, 0.08 + 0.1 * u).add(V3(0, 0, -0.5 * u * u)); p.z = Math.max(p.z, 0.03); poseGlove(H2, p, d.clone().lerp(V3(0, 0, -1), u).normalize(), V3(0, 0, -1), 0.25); }
   look(c.clone().add(ap(J.Y, 0.85, -0.5, 0.5)), c.clone().add(V3(0, 0, -0.1)), 34);
   forgeOut(t, 24, { nailEmpty: true }); g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgb(186,182,196)'; g.fillRect(0, 0, W, H); g.restore();   // the close white gloves bloom flat: bring them down
@@ -424,7 +431,7 @@ shot('s018b', 0, (t, k) => {
 shot('s018c', 0, (t, k) => {
   useSet('forge', 'dawn'); hideAll(); dawnRoom(t); kitiro(t, true, [K_KNEEL, K_KNEEL_YAW], kKneel); snapInHand(t);
   const J = rig('K', story(t)); const p = J.wrR.clone().addScaledVector(J.wrR.clone().sub(J.elR).normalize(), 0.08);
-  look(p.clone().add(ap(J.Y, 0.25, -0.4, 0.2)), p.clone(), 38);
+  look(p.clone().add(ap(J.Y, 0.5, -0.62, 0.38)), p.clone().add(V3(0, 0, 0.04)), 32);
   forgeOut(t, 25, { nailEmpty: true });
   FX.touchCount(k, { t0: 0.2, at: p, r: 170, color: 'purple', pace: 'slow', fadeAt: 99, tint: '#e8eef8' });
   const sh = clamp((k - 0.6) / 0.4, 0, 1); if (sh > 0) { const [x, y] = chdXY(SNAP.localToWorld(V3(0, 0.3, 0))); const r = rng(Math.floor(k * 12)); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 12; i++) { g.globalAlpha = sh * r(); g.fillStyle = '#e8f0ff'; FX.star4(g, x + (r() - 0.5) * 200, y + (r() - 0.5) * 140, 6 + r() * 10, '#e8f0ff'); } g.restore(); }
@@ -465,7 +472,7 @@ SH.sort((a, b) => a[0] - b[0]);
 function renderFrame(t) {
   cache.clear(); for (const c of [BR, VY, LI, ...FOLK]) c._c.clear();
   const [i, k] = chdShot(SH, t); const [, , fn] = SH[i];
-  ROPE.visible = false; PUDDLE.visible = false; RINGS.forEach(m => m.visible = false); CK.handVisible(VEY_HAND, false); VEY_ARM.visible = false; anvil(0, false); FORGE_LIVE.hammer.visible = true;
+  ROPE.visible = false; PUDDLE.visible = false; ROOF_SPOT.visible = ROOF_BEAM.visible = false; RINGS.forEach(m => m.visible = false); CK.handVisible(VEY_HAND, false); VEY_ARM.visible = false; anvil(0, false); FORGE_LIVE.hammer.visible = true;
   fn(t, k);
 }
 GLV.L = makeGlove(); GLV.R = makeGlove(); gloveHide(GLV.L); gloveHide(GLV.R); CK.handVisible(VEY_HAND, false);

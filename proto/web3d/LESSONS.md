@@ -77,6 +77,9 @@ Every session adds what it learned here, so the next session starts smarter. New
 - Critics repeatedly reported Kirito's yellow hoodie star (engine `o.emblem`) as a stray FX → tell critics in the brief that the chest star is part of his look.
 - A bigger-but-crouching giant never reads as growing → keep a reference (Kirito, a stall) in the same frame and grow past it; scale relative keys again when the end scale changes (rim z / scale).
 - The same issues came back across rounds when a fix was framing-only: two-shots with merging heads, hands hidden behind props, faces turned away → for every story beat check: both faces visible, the contact point in frame, nothing between the lens and the hands.
+- **`look(pos, tgt, lens)`: the third argument is a lens in mm, not a fov.** I put 44-66 thinking "wide" and got telephoto close-ups of the back of his head → wide = 15-20, normal 28-35, tele 40+.
+- **A hole in the floor read from below but not from above:** the stone floor and the lane's 80 m ground plane are one-sided planes under the planks, invisible from the cellar, so from above they capped the hole ("grey blobs") → cut the hole in every floor layer (or hide the ground plane) and test a camera inside the hole looking down to find the occluder; the cellar light-shaft cone also reads as blobs when seen along its axis → hide it in top shots.
+- **Probe before guessing:** a temporary `console.log('PROBE', ...)` of joints / visible meshes near a point at one t found both problems in one render each → probe positions and occluders, never iterate cameras blind.
 ## Chunks c07-c09 (ch-d, 2026-12-11)
 - A giant (Vey, 3 m) in a 3.6 m room blocks every camera placed "in front of the action" → put the camera behind the small character (Bram) and shoot past him at the giant; check each still for a foreground body filling the frame → `scenes/c08.js` s002b/s002d.
 - A dent/normal built from `armDir × up` breaks when the arm hangs straight down (zero cross product) → build normals from the body frame (`ap(J.Mc, 1, 0, 0)`) projected off the bone → c08 `DENT`.
@@ -153,3 +156,14 @@ Every session adds what it learned here, so the next session starts smarter. New
 - Scale did not read (4 m Vey the size of a door, 30 m giant behind a house) (×2) → put a known-size object (door, house storey, the other character) in the same frame, and keep the camera low and close.
 - Story beats were missing although the shot "worked" (×many) → read the shot-table note clause by clause against the still. Each clause needs a visible picture.
 - Critics mapped frames to the wrong shots → always give the critic the real shot times from `shots.js`, not the yml `t0`.
+- A camera on the "far side" of a figure pressed against a wall ends behind the wall and renders through it (×2: c08 s002b, c07 s011) → when one figure stands at a wall, film along the wall from its end, not perpendicular to it.
+- `look(pos, target, N)`: N is the focal length in mm, not a field of view (bigger = tighter) → to widen, lower N.
+- A tracking insert whose side is chosen by a per-frame score flips mid-shot; a fully static one loses the moving hand → fix the offset vector once at a key moment, then follow the hand with it.
+- A wipe that starts near the end of its close-up is never seen (c07 s012 skin wipe) → time the transformation inside the close-up, with the cut after it finishes.
+- A flat decal on a curved limb gets cut by the limb (the "Pac-Man" notch on the dent) → depthTest off on close inserts where the decal faces the camera; never an arc path past 2π (the closing chord cuts a wedge).
+- A wet-road reflection makes anything not flush with the road look like it floats (lava pool) → make ground pools thin and flush, and film them from above.
+- A frame strip is labelled with yml ids that `shots.js` merged → check the time against `shots.js` before "fixing" a shot (c09 s011 vs s012).
+- (ch-e, round 3) **Heat glow on cloth:** a hand-heat shell over the sleeve meshes drew a noisy orange camouflage and z-fought (critics' #1 in c10 and c11) → heat shells on the hands only, inflated 4 %; frame hot-hand inserts on the raised fist, not the sleeve.
+- (ch-e) **Effects follow the skin rule too:** cracks and fire on the hoodie read as "a cracked sweater" once clothes keep their colour → cracks on the face (head-sphere mapping), fire on hands/forearms.
+- (ch-e) **Overlay fade timing:** a ring re-shown in a later insert with `fadeAt` measured from its first start had already faded (c12 s029 showed no rings) → for a recap insert set fadeAt beyond the shot.
+- (ch-e) **Black on black:** a close-up of two black hands on a black face reads as nothing (c12 s030 attempt) → keep such contacts in a medium shot against a lighter background, or rim-light the hands.

@@ -18,7 +18,7 @@ const BENCH = { x0: 2.42, x1: 3.0, y0: 1.3, y1: 2.4, top: 0.82 };
 const CLOTH = { x0: 2.5, x1: 2.86, y0: 1.42, y1: 2.28 };
 const ITEMZ = BENCH.top + 0.006;
 const ITEM = { steel: V3(2.64, 2.08, ITEMZ), diamond: V3(2.64, 1.85, ITEMZ), tungsten: V3(2.64, 1.62, ITEMZ) };
-const PATCH = { x0: 0.85, x1: 2.41, y0: 0.95, y1: 2.65 };    // plank floor over the cellar (the rest of the forge is flagstone)
+const PATCH = { x0: 0.85, x1: 2.72, y0: 0.95, y1: 2.65 };   /* wide enough that both steel feet stand on bending planks */    // plank floor over the cellar (the rest of the forge is flagstone)
 const CEL_Z = -2.6;                                           // cellar floor
 const BRAM_AT = [V3(2.82, 2.8, 0), -2.16], LIL_AT = [V3(3.55, 0.6, 0), 2.41];
 const TCUT = 31.30;                                           // tungsten: the floor gives way
@@ -56,7 +56,7 @@ function buildC05() {
     const xc = PATCH.x0 + (i + 0.5) * 0.155, L = PATCH.y1 - PATCH.y0;
     const tx = plT.clone(); tx.needsUpdate = true; tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(0.155 / 1.6, 1); tx.offset.set(i * 0.155 / 1.6, 0);
     const mat = toon('#ffffff', '#170d06', { map: tx, rimAmt: 0.25, rim: '#ffb070', mid: '#5a3a24', step: 0.4 });
-    const gB = new THREE.BoxGeometry(0.15, L, 0.04, 2, 34, 1); gB.translate(0, 0, -0.02);
+    const gB = new THREE.BoxGeometry(0.15, L, 0.04, 6, 60, 1); gB.translate(0, 0, -0.02);
     const m = M(gB, mat, 0.004); m.position.set(xc, (PATCH.y0 + PATCH.y1) / 2, 0); m.castShadow = true;
     const base = Float32Array.from(gB.attributes.position.array);
     PARTS.planks.push({ m, mat, base, xc, L, pieces: [] });
@@ -132,7 +132,7 @@ function buildC05() {
       if (wall === 0) { p = V3(FORGE_X1 - 0.02, 0.3 + r() * 5.4, 0.3 + r() * 2.6); n = V3(-1, 0, 0); } else if (wall === 1) { p = V3(-1 + r() * 4.8, FORGE_Y1 - 0.02, 0.3 + r() * 2.6); n = V3(0, -1, 0); } else { p = V3(0.5 + r() * 3.2, 0.2 + r() * 3.6, 0.012); n = V3(0, 0, 1); }
       m.position.copy(p); m.lookAt(p.clone().add(n)); m.rotateZ(r() * 3); scene.add(m); m.visible = false; PARTS.flecks.push({ m, p, n, ph: r() * 6.28, sp: 0.4 + r() }); } }
   // the crack across the diamond chest (white, jagged), branches after the replay
-  PARTS.crack = M(new THREE.BufferGeometry(), flatM('#ffffff', 1.3), 0.0, false); PARTS.crack2 = M(new THREE.BufferGeometry(), flatM('#ffffff', 1.3), 0.0, false);
+  PARTS.crack = M(new THREE.BufferGeometry(), flatM('#1c2a48'), 0.0, false); PARTS.crack2 = M(new THREE.BufferGeometry(), flatM('#1c2a48'), 0.0, false);   // dark ink: a white crack vanished on white diamond
   PARTS.chips = Array.from({ length: 7 }, (_, k) => { const m = M(new THREE.OctahedronGeometry(0.012 + r() * 0.01, 0), toon('#eaf8ff', '#6a8cb8', { rim: '#ffffff', rimAmt: 1 }), 0.002); m.visible = false; return { m, v: V3((r() - 0.2) * 1.2, (r() - 0.5) * 1.4, 0.4 + r() * 1.2), w: r() * 12 }; });
   // dust cloud (crash) + dust trickle in the cellar shaft: soft sprites
   { const dT = texCanvas(64, 64, (c) => { const gg = c.createRadialGradient(32, 32, 0, 32, 32, 32); gg.addColorStop(0, 'rgba(255,255,255,.75)'); gg.addColorStop(0.5, 'rgba(255,255,255,.3)'); gg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gg; c.fillRect(0, 0, 64, 64); });
@@ -210,8 +210,9 @@ const KTOUCH = (side, tgtY) => add(KST, { lean: 0.32, twist: side === 'L' ? -0.1
 const KT_STEEL = KTOUCH('L', 0.23), KT_DIA = KTOUCH('L', 0.0), KT_TUNG = KTOUCH('L', -0.23);
 const KSTIFF = add(KST, { hp: 0.32, hyw: 0.0, lean: 0.06, LH: [0.1, 0.3, 0.86], RH: [0.08, -0.3, 0.85], cL: 0.55, cR: 0.5, idle: 0 });   // steel statue, looking down at the floor
 const KADMIRE = add(KST, { hp: 0.3, lean: 0.08, LH: [0.3, 0.12, 1.12], RH: [0.3, -0.14, 1.1], cL: 0.15, cR: 0.15, prL: -0.9, prR: -0.9, poleL: [-0.4, 0.8, -0.6], poleR: [-0.4, -0.8, -0.6] });
-const KHIT = add(KST, { lean: -0.32, hp: -0.3, twist: 0.12, hz: 0.82, LH: [-0.08, 0.36, 0.95], RH: [-0.1, -0.36, 0.92], cL: 0.2, cR: 0.2, LF: [0.02, 0.14], RF: [-0.14, -0.14] });
-const KCRACK = add(KST, { lean: 0.12, hp: 0.45, twist: 0.05, LH: [0.18, 0.2, 1.0], RH: [0.12, -0.25, 0.86], cL: 0.3, cR: 0.4, prL: -0.6 });   // looks down at the crack
+const KHIT = add(KST, { lean: -0.32, hp: -0.3, twist: 0.12, hz: 0.82, LH: [-0.08, 0.36, 0.95], RH: [0.26, -0.12, 0.98], cR: 0.75, prR: -1.4, poleR: [-0.3, -1, -0.5], cL: 0.2, cR: 0.2, LF: [0.02, 0.14], RF: [-0.14, -0.14] });
+const KCRACK = add(KST, { lean: 0.12, hp: 0.45, twist: 0.05, LH: [0.18, 0.2, 1.0], RH: [0.3, -0.06, 1.1], cL: 0.3, cR: 0.7, prR: -1.2, poleR: [-0.3, -1, -0.5] });   // looks down at the crack on his forearm
+const KOFFER = add(KST, { hp: 0.25, lean: 0.06, LH: [0.1, 0.24, 0.9], RH: [0.34, -0.06, 1.0], cR: 0.75, prR: -1.4, cL: 0.3, poleR: [-0.3, -1, -0.5] });
 const KSCRATCH0 = add(KST, { hp: 0.42, lean: 0.12, LH: [0.3, 0.05, 1.05], cL: 0.35, prL: 0.2, poleL: [-0.2, 1, -0.4], RH: [0.36, -0.01, 1.12], cR: 0.85, ixR: 1, prR: 1.2, wfR: 0.4, poleR: [-0.3, -1, -0.3] });
 const KSCRATCH1 = add(KSCRATCH0, { RH: [0.3, 0.13, 1.11] });   // the nail drags across the back of the bare diamond hand (skin), not the sleeve
 const KFILE = add(KST, { lean: 0.3, hp: 0.4, twist: -0.12, hz: 0.83, LH: [0.5, 0.06, 0.88], cL: 0.4, prL: 0.25, poleL: [-0.2, 1, -0.2], RH: [0.12, -0.28, 0.84], LF: [0.1, 0.13] });
@@ -224,7 +225,7 @@ const KSIT_BLOW = add(KSIT_PALM, { lean: 0.36, hp: 0.42 });
 const KSIT_HOLD = add(KSIT, { RH: [0.34, -0.36, 1.14], cR: 0.4, prR: 0.3, hp: 0.12, hyw: -0.25, hr: 0, roll: 0, LH: [0.2, 0.28, 0.72] });
 const KSIT_GASP = add(KSIT_HOLD, { lean: -0.2, hp: -0.12, hyw: -0.45 });
 const KCST = add(KST, { hp: -0.25, hyw: 0.35 });   // cellar: standing, looking up at the chalk ladder on the wall to his left
-const KLIFT = add(KST, { hp: 0.35, hyw: 0.3, LH: [0.1, 0.2, 1.26], cL: 0.9, poleL: [-0.3, 1, -0.6], RH: [0.06, -0.3, 0.82], twist: -0.15, lean: 0.06 });   // lifts the hoodie on the left
+const KLIFT = add(KST, { hp: 0.35, hyw: 0.3, LH: [0.08, 0.24, 0.9], cL: 0.4, poleL: [-0.3, 1, -0.6], RH: [0.06, -0.3, 0.82], twist: -0.15, lean: 0.06 });   // lifts the hoodie on the left
 const KKNOCK0 = add(KLIFT, { RH: [0.24, 0.02, 0.96], cR: 1.0, prR: 0.4, poleR: [-0.3, -1, -0.3] }), KKNOCK1 = add(KKNOCK0, { RH: [0.16, 0.1, 0.95] });
 const KPEEK = add(KST, { hp: 0.05 }), KPEEK_L = add(KPEEK, { roll: -0.22, hx: 0.0, hy: 0.12, hyw: -0.15 }), KPEEK_R = add(KPEEK, { roll: 0.22, hy: -0.12, hyw: 0.15 });
 const KWARY = add(KST, { hp: 0.42, lean: 0.1, cL: 0.5, cR: 0.5 });
@@ -246,23 +247,23 @@ function sinkZ(t) {
   let z = 0;
   if (t >= 9.62) z = 0.04 * EASE.snap(clamp((t - 9.62) / 0.06, 0, 1));
   if (t >= 9.98) z = 0.04 + 0.03 * EASE.snap(clamp((t - 9.98) / 0.06, 0, 1));
-  if (t >= 10.1) z = 0.07 + 0.018 * clamp((t - 10.1) / 3.0, 0, 1);
-  if (t >= 13.4) z = 0.088 + 0.042 * EASE.io(clamp((t - 13.4) / 1.5, 0, 1));
-  if (t >= 18.8) z = 0.13 * (1 - EASE.io(clamp((t - 18.8) / 0.45, 0, 1)));   // diamond: light again, he steps up out of the holes
+  if (t >= 10.1) z = 0.07 + 0.005 * clamp((t - 10.1) / 3.0, 0, 1);
+  if (t >= 13.4) z = 0.075 + 0.015 * EASE.io(clamp((t - 13.4) / 1.5, 0, 1));   // ankle deep: the sneakers stay readable in the dented boards
+  if (t >= 18.8) z = 0.09 * (1 - EASE.io(clamp((t - 18.8) / 0.45, 0, 1)));   // diamond: light again, he steps up out of the holes
   if (t >= 30.85 && t < TCUT) z = 0.03 * EASE.in(clamp((t - 30.85) / 0.45, 0, 1));
   return z;
 }
 const RT = 19.72;   // hammer hits the diamond chest
 KEYS = { K: [
   [0, KST], [6.95, KST], [7.5, KT_STEEL, 'io'], [9.34, KT_STEEL], [9.5, add(KSTIFF, { idle: 1 }), 'out'], [10.2, KSTIFF, 'io'], [16.55, KSTIFF],
-  [17.25, KT_DIA, 'io'], [18.3, KT_DIA], [18.55, add(KT_DIA, { hp: 0.2 }), 'out'], [18.85, add(KADMIRE, { LF: [0.12, 0.13] }), 'io'], [19.3, KADMIRE, 'io'], [19.62, add(KADMIRE, { hp: 0.15 })],
+  [17.25, KT_DIA, 'io'], [18.3, KT_DIA], [18.55, add(KT_DIA, { hp: 0.2 }), 'out'], [18.85, add(KADMIRE, { LF: [0.12, 0.13] }), 'io'], [19.3, KOFFER, 'io'], [19.62, add(KOFFER, { hp: 0.2 })],   /* sleeve pushed up, the bare diamond forearm held out: 'go on' */
   [19.72, KHIT, 'snap'], [20.05, add(KHIT, { lean: -0.22 }), 'out'], [20.15, add(KHIT, { lean: -0.2 })], [20.9, KCRACK, 'io'], [21.9, KCRACK],
   [22.05, KSCRATCH0, 'io'], [22.15, KSCRATCH0], [22.75, KSCRATCH1, 'io'], [23.0, KSCRATCH1], [24.7, add(KCRACK, { hp: 0.3 }), 'io'], [25.15, KFILE, 'io'], [27.0, KFILE],
   [28.9, KST, 'io'], [29.2, KT_TUNG, 'io'], [30.35, KT_TUNG], [30.45, add(KDROP, { idle: 1 }), 'out'], [30.9, add(KDROP, { hp: 0.4 }), 'io'], [31.3, KDROP],
   [31.6, add(KDROP, { LH: [0.0, 0.32, 1.3], RH: [0.0, -0.32, 1.3], cL: 0.1, cR: 0.1, hp: -0.3 }), 'out'], [32.0, KLIE, 'io'], [36.35, KLIE],
   [37.0, KSIT, 'io'], [37.3, KSIT_UP, 'io'], [38.1, KSIT_UP], [38.8, add(KSIT_UP, { hyw: 0.9, hp: -0.25 }), 'io'], [40.0, add(KSIT_UP, { hyw: 1.2, hp: -0.1 }), 'io'], [41.9, add(KSIT_UP, { hyw: 1.15 })],
   [42.3, add(KSIT_PALM, { hp: -0.45 }), 'io'], [43.1, add(KSIT_PALM, { hp: -0.3 })], [43.4, KSIT_PALM, 'io'], [43.5, add(KSIT_PALM, { LH: [0.5, 0.2, 1.02] }), 'out'], [43.65, KSIT_PALM, 'io'], [46.0, KSIT_PALM],
-  [46.25, KSIT_BLOW, 'io'], [46.6, KSIT_BLOW], [47.0, KSIT_HOLD, 'io'], [50.2, KSIT_HOLD], [50.3, KSIT_GASP, 'snap'], [50.93, KSIT_GASP],
+  [46.25, KSIT_BLOW, 'io'], [46.6, KSIT_BLOW], [47.0, add(KSIT_HOLD, { cR: 0.08, puR: 1, prR: 0 }), 'io'], [47.5, add(KSIT_HOLD, { cR: 0.08, puR: 1, prR: 0 })], [47.68, add(KSIT_HOLD, { cR: 0.55, puR: 1, prR: 0 }), 'out'], [50.2, add(KSIT_HOLD, { cR: 0.55, puR: 1, prR: 0 })], [50.3, KSIT_GASP, 'snap'], [50.93, KSIT_GASP],
   [50.94, KCST], [52.9, KCST], [53.2, KLIFT, 'io'], [54.3, KKNOCK0], [54.45, KKNOCK1, 'snap'], [54.55, KKNOCK0, 'out'], [54.75, KKNOCK1, 'snap'], [54.85, KKNOCK0, 'out'], [58.8, KLIFT],
   [58.82, KPEEK], [60.8, KPEEK], [60.95, KPEEK_L, 'io'], [61.25, KPEEK_L], [61.4, KPEEK_R, 'io'], [61.75, KPEEK_R], [62.0, KPEEK, 'io'], [62.44, KPEEK],
   [62.46, KWARY], [63.85, KWARY], [64.0, KGLANCE, 'io'], [64.3, KGLANCE], [64.5, KPEEL0, 'io'], [64.75, KPEEL0], [65.05, KPEEL1, 'io'], [65.25, KTAP0, 'io'],
@@ -412,12 +413,13 @@ function planksAt(t, st) {
     if (!whole) continue;
     const pa = pl.m.geometry.attributes.position, b = pl.base; let any = false;
     for (let k = 0; k < pa.count; k++) { const x = b[3 * k] + pl.xc, y = b[3 * k + 1] + (PATCH.y0 + PATCH.y1) / 2; let dz = 0;
-      if (D > 0) for (const f of feet) { const dx = (x - f.x) / 0.16, dy = (y - f.y) / 0.32; dz -= D * Math.exp(-(dx * dx + dy * dy)); }
+      if (D > 0) for (const f of feet) { const dx = (x - f.x) / 0.24, dy = (y - f.y) / 0.42; dz -= D * Math.exp(-(dx * dx + dy * dy)); }
       if (groan) dz += groan * Math.exp(-(((x - KX) / 0.4) ** 2 + ((y - KY) / 0.6) ** 2));
       if (Math.abs(pa.getZ(k) - (b[3 * k + 2] + dz)) > 1e-5) any = true; pa.setZ(k, b[3 * k + 2] + dz); }
     if (any) { pa.needsUpdate = true; pl.m.geometry.computeVertexNormals(); }
   }
-  for (const m of PARTS.trap) m.visible = !crash;
+  for (const m of PARTS.trap) m.visible = !crash && !(st >= 9.4 && st < 19.3);
+  PARTS.floorWhole.visible = !crash; PARTS.floorHoled.visible = crash;   // the rigid trapdoor boards give way to the bending planks while the steel feet dent them
   // falling chunks
   for (const d of PARTS.debris) { const k = st - TCUT; d.m.visible = crash && k < 2.5;
     if (d.m.visible) { const p = d.p0.clone().addScaledVector(d.v, k); p.z -= 4.9 * k * k; if (p.z < CEL_Z + 0.03) p.z = CEL_Z + 0.03; d.m.position.copy(p); d.m.rotation.set(d.w.x * k, d.w.y * k, d.w.z * k); } }
@@ -455,7 +457,8 @@ function crackAt(st, t, J) {   // the white crack across the diamond chest: grow
   const show = st >= RT && st < 30.3, sh2 = show && t >= 27.78;
   PARTS.crack.visible = show; PARTS.crack2.visible = sh2; if (!show) return;
   // the crack runs over the diamond SKIN (face and jaw): the hoodie keeps its cloth (user rule: clothes never take the material)
-  const pt = (y, z, out = 0.004) => { const fy = y * 0.95, fz = (z - 0.27) * 0.62, R = R_HEAD * 1.0, k = Math.max(0, R * R - fy * fy - fz * fz); return J.hc.clone().add(ap(J.Mh, Math.sqrt(k) + out, -fy, fz)); };
+  const fa0 = J.elR, fa1 = J.wrR, dd = fa1.clone().sub(fa0), up = V3(0, 0, 1), sd = dd.clone().normalize().cross(up).normalize();
+  const pt = (y, z, out = 0.004) => fa0.clone().addScaledVector(dd, clamp(0.38 + 0.55 * (1 - (z - 0.1) / 0.33), 0.3, 0.95)).addScaledVector(sd, y * 0.28).add(V3(0, 0, 0.06 + out));   // along the top of the bare forearm, from the impact point
   const g1 = clamp((st - RT) / 0.07, 0, 1);
   const P1 = [[0.1, 0.42], [0.06, 0.38], [0.075, 0.33], [0.02, 0.29], [0.035, 0.24], [-0.02, 0.2], [-0.01, 0.15], [-0.07, 0.11]];
   const n1 = Math.max(2, Math.round(P1.length * g1)), pts = P1.slice(0, n1).map(([y, z]) => pt(y, z)); const [v, f] = tubeGeo(pts, 0.006, 5); setGeo(PARTS.crack, v, f);
@@ -473,8 +476,8 @@ function puffsAt(st) {   // dust: the two steel drops (small rings at the feet),
   const ring = (t0, n, R, col, rise, size, life) => { const k = st - t0; if (k < 0 || k > life) return; for (let i = 0; i < n; i++) { const p = PARTS.puffs[i]; p.sp.visible = true; const e = 1 - Math.exp(-k * 4);
     p.sp.position.set(KX + Math.cos(p.a) * (0.2 + R * e * p.d), KY + Math.sin(p.a) * (0.25 + R * e * p.d), 0.03 + rise * k * p.h); p.sp.scale.setScalar(size * (0.5 + e) * p.s); p.sp.material.opacity = 0.55 * (1 - k / life); p.sp.material.color = hex(col); } };
   ring(9.62, 12, 0.4, '#b89878', 0.15, 0.16, 0.8); ring(9.98, 14, 0.5, '#b89878', 0.2, 0.18, 0.9); ring(13.5, 10, 0.3, '#b89878', 0.1, 0.12, 1.5);
-  { const k = st - TCUT; if (k >= 0 && k < 5) for (let i = 0; i < 40; i++) { const p = PARTS.puffs[i], e = 1 - Math.exp(-k * 2.2); p.sp.visible = true; p.sp.material.color = hex('#c8a88a');
-      p.sp.position.set(KX + Math.cos(p.a) * (0.1 + 0.6 * e * p.d), KY + Math.sin(p.a) * (0.15 + 0.7 * e * p.d), -0.1 + (0.3 + 1.0 * p.h) * e - (i % 3 === 0 ? 1.6 * e : 0)); p.sp.scale.setScalar((0.25 + 0.6 * e) * p.s); p.sp.material.opacity = 0.5 * Math.min(1, k * 6) * (1 - k / 5); } }
+  { const k = st - TCUT; if (k >= 0 && k < 3.2) for (let i = 0; i < 40; i++) { const p = PARTS.puffs[i], e = 1 - Math.exp(-k * 2.2); p.sp.visible = true; p.sp.material.color = hex('#c8a88a');
+      p.sp.position.set(KX + Math.cos(p.a) * (0.1 + 0.6 * e * p.d), KY + Math.sin(p.a) * (0.15 + 0.7 * e * p.d), -0.1 + (0.3 + 1.0 * p.h) * e - (i % 3 === 0 ? 1.6 * e : 0)); p.sp.scale.setScalar((0.25 + 0.6 * e) * p.s); p.sp.material.opacity = 0.5 * Math.min(1, k * 6) * Math.max(0, 1 - k / 3.2); } }
 }
 
 // ================================================================ the shots (t0 / t1 in chunk time; merged shot-table rows split at the narration)
@@ -498,12 +501,12 @@ S(7.54, 9.45, 'c05_s006', { cam: (t, u) => look(C_STEEL.clone().add(V3(0.06, 0.3
 // s006b wide, low at floor level: the whole body steel, the boards bow and split, two sharp drops
 S(9.45, 10.2, 'c05_s006b', { cam: (t, u) => look(V3(2.6, 0.3, 0.22), V3(2.2, 1.85, 0.75), 20), dof: 0 });
 // s008 medium push in: odometer 540 kg
-S(10.2, 12.45, 'c05_s008', { cam: (t, u) => look(V3(3.25 - 0.2 * u, 0.3 + 0.18 * u, 1.3), V3(2.2, 1.88, 0.98), 24 + 6 * EASE.io(u)), dof: 2, fg: () => K_ALL(),
+S(10.2, 12.45, 'c05_s008', { cam: (t, u) => look(V3(3.4 - 0.2 * u, 0.2 + 0.18 * u, 1.2), V3(2.2, 1.88, 0.75), 34 + 4 * EASE.io(u)), dof: 2, fg: () => K_ALL(),
   ov: (t, st) => FX.odometer(t, { t0: 10.75, value: 540, suffix: ' kg', at: [W * 0.62, H * 0.34], anchor: V3(KX + 0.05, KY - 0.15, 1.15), size: 104, dur: 1.1, hold: 0.7 }) });
 // s008b insert: Lilia's notebook, STEEL - 540 KG, underlined twice
 S(12.45, 13.35, 'c05_s008b', { cam: (t, u) => { const J = CK.rigC(lil, t); look(book2.position.clone().add(ap(J.Y, 0.1, -0.32, 0.34)), book2.position.clone(), 30); }, dof: 6, fg: () => [book2, pencil].concat(C_ALL(lil)) });
 // s009 floor-level insert: steel sneakers slide down through the split boards; splinters; a mouse pops out
-S(13.35, 15.14, 'c05_s009', { cam: (t, u) => look(V3(2.72, 1.3, 0.38), V3(2.2, 1.88, -0.06), 32), dof: 4, fg: () => K_ALL().concat(PARTS.planks.map(p => p.m), [PARTS.mouse]) });
+S(13.35, 15.14, 'c05_s009', { cam: (t, u) => look(V3(1.6, 1.3, 0.85), V3(2.2, 1.88, -0.04), 34), dof: 4, fg: () => K_ALL().concat(PARTS.planks.map(p => p.m), [PARTS.mouse]) });
 // s010 Bram, level close: looks down at the floor, one long sigh, the shoulders drop
 S(15.14, 17.35, 'c05_s010', { cam: (t, u) => look(V3(2.95, 1.5, 1.45), V3(2.6, 2.62, 1.22), 30), dof: 4, fg: () => C_ALL(bram) });
 // s011 touch count, diamond (steel fingertip)
@@ -512,7 +515,7 @@ S(17.35, 18.75, 'c05_s011', { cam: (t, u) => look(C_DIA.clone().add(V3(0.08, 0.2
 // s011b medium: he steps up out of the holes, clear and blazing; rainbow flecks over the walls
 S(18.75, 19.45, 'c05_s011b', { cam: (t, u) => look(V3(3.25, 0.5, 1.1), V3(2.2, 1.88, 0.98), 23), dof: 1 });
 // s011c close: Bram swings the hammer into his chest; impact frame; a white crack
-S(19.45, 20.01, 'c05_s011c', { cam: (t, u) => look(V3(3.0, 1.3, 1.95), V3(2.35, 2.0, 1.3), 32), dof: 2, fg: () => K_ALL().concat(C_ALL(bram), [PARTS.crack]),
+S(19.45, 20.01, 'c05_s011c', { cam: (t, u) => look(V3(3.0, 1.3, 1.85), V3(2.42, 1.85, 1.08), 34), dof: 2, fg: () => K_ALL().concat(C_ALL(bram), [PARTS.crack]),
   ov: (t, st) => { const s = FX.impactFrame(t, { t0: RT, at: KCHEST.clone() }); return s; } });
 // s013 low angle: clear blazing Kirito, crack on the chest; freeze + sticker 10/10
 S(20.01, 21.95, 'c05_s013', { cam: (t, u) => look(V3(2.95, 0.95, 0.85), V3(2.2, 1.86, 1.35), 24), dof: 1,
@@ -524,7 +527,7 @@ S(22.94, 25.22, 'c05_s015', { cam: (t, u) => look(V3(2.62, 1.6, 1.42), V3(2.64, 
 // s016 insert: the file rasps across the diamond forearm; sparks; the arm stays perfect
 S(25.22, 27.0, 'c05_s016', { cam: (t, u) => look(V3(3.1, 1.42, 1.28), V3(2.66, 1.96, 0.92), 42), dof: 6, fg: () => K_ALL().concat([fileP], C_ALL(bram)) });
 // s017 slow-motion replay over Bram's shoulder: the hammer meets the chest, 3 frames frozen, the crack branches like ice, chips spin off
-S(27.0, 29.3, 'c05_s017', { cam: (t, u) => look(V3(3.2, 1.55, 2.05), V3(2.26, 1.92, 1.36), 36 + 6 * EASE.io(u)), dof: 3, fg: () => K_ALL().concat(C_ALL(bram), [PARTS.crack, PARTS.crack2]),
+S(27.0, 29.3, 'c05_s017', { cam: (t, u) => look(V3(3.2, 1.55, 1.95), V3(2.36, 1.85, 1.12), 38 + 6 * EASE.io(u)), dof: 3, fg: () => K_ALL().concat(C_ALL(bram), [PARTS.crack, PARTS.crack2]),
   ov: (t, st) => { if (t >= 27.68 && t < 27.78) { g.save(); g.globalCompositeOperation = 'difference'; g.fillStyle = 'rgba(255,255,255,0.85)'; g.fillRect(0, 0, W, H); g.restore(); } replayTag(t); } });
 // s018 touch count, tungsten (cracked diamond fingertip)
 S(29.3, 30.55, 'c05_s018', { cam: (t, u) => look(C_TUNG.clone().add(V3(0.08, -0.3, 0.17)), C_TUNG.clone().add(V3(-0.02, 0, 0.0)), 40), dof: 7, fg: () => K_ALL().concat(ITEMS()),
@@ -535,10 +538,10 @@ S(30.55, 31.96, 'c05_s018b', { cam: (t, u) => look(V3(0.55, 0.42, 1.55), V3(2.6,
 S(31.96, 33.9, 'c05_s020', { cam: (t, u) => look(V3(0.55, 0.42, 1.55), V3(2.6, 1.7, 0.72), 19), dof: 0,
   ov: (t, st) => { freezeTint(t); const s = FX.sticker(t, { t0: 32.1, t1: 33.7, big: '19.3 g/cm³', cap: 'as dense as gold', src: 'Los Alamos National Laboratory', at: [W * 0.17, H * 0.24], ang: -0.1 }); goldBars(t, 32.1, 33.7, [W * 0.17, H * 0.24], -0.1); } });
 // s021 top-down from the rafters: the hole, Bram and Lilia over its rim, dust; one last plank drops; odometer 1,300 kg
-S(33.9, 35.98, 'c05_s021', { cel: true, cam: (t, u) => look(V3(2.26, 1.62, 3.32), V3(2.2, 1.86, 0), 21 + 3 * u), dof: 0,
+S(33.9, 35.98, 'c05_s021', { cel: true, cam: (t, u) => look(V3(KX + 0.03, KY - 0.03, 1.2 + 0.2 * u), V3(KX + 0.02, KY, -2.6), 15), dof: 0,
   ov: (t, st) => FX.odometer(t, { t0: 34.15, value: 1300, suffix: ' kg', at: [W * 0.58, H * 0.2], anchor: V3(KX, KY, -1.3), size: 100, dur: 1.15, hold: 0.6 }) });
-// s022 cellar, low from the floor: he sits up in a crater of broken flags inside the shaft of light, looks up at the hole
-S(35.98, 38.0, 'c05_s022', { v: 'cellar', cel: true, cam: (t, u) => look(V3(2.5, 0.72, CEL_Z + 0.22), V3(2.15, 1.95, CEL_Z + 1.12), 34), dof: 0 });
+// s022 cellar, wide and low from the barrels' corner: he lies in the shaft of light, sits up and looks up; the camera tilts with him to the hole (Bram peering down)
+S(35.98, 38.0, 'c05_s022', { v: 'cellar', cel: true, cam: (t, u) => { const k = EASE.io(clamp((t - 36.75) / 0.8, 0, 1)); look(V3(3.0, 2.65, CEL_Z + 0.35), V3(2.1, 1.8, CEL_Z + 0.8 + 0.55 * k), 17); }, dof: 0 });
 // s023 pan along the shelves: jar after jar smashed, pickles on the floor, brine dripping; he turns his head to follow
 S(38.0, 40.2, 'c05_s023', { v: 'cellar', cel: true, cam: (t, u) => { const e = EASE.io(u); look(V3(1.7, 0.85, CEL_Z + 1.35), V3(lerp(0.6, 3.0, e), 3.4, CEL_Z + 0.75 + 0.2 * e), 24); }, dof: 1 });
 // s024 comedy insert: two intact jars side by side; one wobbles, almost tips, settles
@@ -549,7 +552,7 @@ S(42.0, 45.16, 'c05_s025', { v: 'cellar', cel: true, cam: (t, u) => { const k = 
 // s026 insert: the coal fades on the palm; he blows; it falls apart into ash; the palm unmarked
 S(45.16, 47.02, 'c05_s026', { v: 'cellar', cel: true, cam: (t, u) => { const p = palmUpL(); look(p.clone().add(V3(0.36, 0.12, 0.32)), p.clone().add(V3(0.0, 0.0, 0.03)), 34); }, dof: 6, fg: () => K_ALL().concat([PARTS.coal], PARTS.ash.map(a => a.m)) });
 // s027 Lilia's bare right hand closes on his grey right hand; her yellow ring
-S(47.02, 48.42, 'c05_s027', { v: 'cellar', cel: true, cam: (t, u) => look(KRH.clone().add(V3(0.5, 0.14, 0.16)), KRH.clone().add(V3(0, -0.02, 0.0)), 34), dof: 6, fg: () => K_ALL().concat(C_ALL(lil)),
+S(47.02, 48.42, 'c05_s027', { v: 'cellar', cel: true, cam: (t, u) => look(KRH.clone().add(V3(0.34, 0.12, 0.42)), KRH.clone().add(V3(0, -0.02, 0.0)), 34), dof: 6, fg: () => K_ALL().concat(C_ALL(lil)),
   ov: (t, st) => liliaRing(t) });
 // s028 two-shot: Lilia counts "one, two, three" on the fingers of her gloved hand; on three his eyes turn human, he gasps; the diamond chip catches the light
 S(48.42, 50.93, 'c05_s028', { v: 'cellar', cel: true, cam: (t, u) => look(V3(3.4, 2.4, CEL_Z + 1.12), V3(2.3, 1.62, CEL_Z + 0.8), 30), dof: 2, fg: () => K_ALL().concat(C_ALL(lil)),
@@ -593,6 +596,14 @@ S(66.6, 67.72, 'c05_s036b', { v: 'c05night', cam: (t, u) => look(V3(2.9, 1.85, 1
   const spl = forgeDark('#6a4a30', '#1a0e06');
   PARTS.holePoly.forEach(([a, b], i) => { if (i % 2) return; const L = 0.12 + r() * 0.28, m = box(0.05 + r() * 0.06, 0.02, L, spl, [a + (a - KX) * 0.1, b + (b - KY) * 0.06, -0.05 - L / 2], 0.003); m.rotation.set((r() - 0.5) * 0.7, (r() - 0.5) * 0.7, Math.atan2(b - KY, a - KX)); FORGE_LIVE.cellar.push(m); });
   for (const m of FORGE_LIVE.cellar) m.visible = false; }
+// the forge's stone floor is one plane under the planks (one-sided, so the cellar shots never saw it): after the crash swap in a copy with Kirito's hole cut out, or the top shots look down onto stone
+{ let fl = null; scene.traverse(m => { if (m.isMesh && m.geometry.type === 'PlaneGeometry' && m.position.z === 0 && Math.abs(m.geometry.parameters.width - (FORGE_X1 - FORGE_X0)) < 1e-6 && Math.abs(m.geometry.parameters.height - (FORGE_Y1 - FORGE_Y0)) < 1e-6) fl = m; });
+  const w = FORGE_X1 - FORGE_X0, h = FORGE_Y1 - FORGE_Y0, cx = fl.position.x, cy = fl.position.y, s3 = new THREE.Shape();
+  s3.moveTo(-w / 2, -h / 2); s3.lineTo(w / 2, -h / 2); s3.lineTo(w / 2, h / 2); s3.lineTo(-w / 2, h / 2); s3.closePath();
+  const hp3 = new THREE.Path(); PARTS.holePoly.forEach(([a, b], i) => i ? hp3.lineTo(a - cx, b - cy) : hp3.moveTo(a - cx, b - cy)); hp3.closePath(); s3.holes.push(hp3);
+  const g3 = new THREE.ShapeGeometry(s3), uv3 = g3.attributes.uv, pp3 = g3.attributes.position; for (let i = 0; i < uv3.count; i++) uv3.setXY(i, pp3.getX(i) / w + 0.5, pp3.getY(i) / h + 0.5);
+  scene.traverse(m => { if (m.isMesh && m.geometry.type === 'PlaneGeometry' && m.geometry.parameters.width > 40 && m.position.z < 0 && m.position.z > -0.05) PARTS.ground = m; });   /* the lane's ground plane runs under the forge too: it caps the hole from above */
+  const fh = new THREE.Mesh(g3, fl.material); fh.position.copy(fl.position); fh.position.z -= 0.006; fh.receiveShadow = true; fh.visible = false; scene.add(fh); PARTS.floorWhole = fl; PARTS.floorHoled = fh; }
 const TORSO = M(geo(...ellipGeo(0.112, 0.16, 0.245, 24, 14)), kmatMaterial(toon('#1d1628', '#0b0810', { rim: '#c9b8ff', rimAmt: 0.9 }).userData.U, false), 0.008);
 const STRIPE = M(geo(...ellipGeo(0.034, 0.008, 0.11, 14, 8)), toon('#7c7e86', '#26272d', { rim: '#d8dbe4', rimAmt: 0.6, mid: '#55575f' }), 0.002);
 TORSO.visible = STRIPE.visible = false;
@@ -674,19 +685,26 @@ function render3(fg, px) {
 function shotAt(t) { let i = 0; while (i + 1 < SH.length && t >= SH[i + 1].a) i++; return i; }
 function replayT(t) { if (t < 27.68) return 19.55 + (t - 27.0) * 0.25; if (t < 27.78) return RT; return RT + (t - 27.78) * 0.2; }
 let curV = null;
+const SLV = { fa: null, roll: null };
+function sleevesUp(on) {   // sleeves pushed up: bare forearms take his skin material (diamond), a hoodie roll at each elbow
+  const o = KC.o; if (!SLV.fa) { SLV.fa = { L: o.faL.material, R: o.faR.material }; SLV.roll = ['L', 'R'].map(sn => { const m = M(new THREE.TorusGeometry(0.066, 0.03, 10, 24), o['cuff' + sn].material, 0.006); m.visible = false; return m; }); }
+  ['L', 'R'].forEach((sn, i) => { o['fa' + sn].material = on ? o.neck.material : SLV.fa[sn]; if (on) o['cuff' + sn].visible = false; const r = SLV.roll[i]; r.visible = on;
+    if (on) { const J = rig('K', curST), e = J['el' + sn], d = J['wr' + sn].clone().sub(e).normalize(); r.position.copy(e).addScaledVector(d, 0.03); r.quaternion.setFromUnitVectors(V3(0, 0, 1), d); } }); }
+let curST = 0;
 function frameC05(tIn) {
   const t = clamp(tIn, 0, DUR - 1e-4), si = shotAt(t), Sh = SH[si], u = (t - Sh.a) / (Sh.b - Sh.a);
   let st = storyT(t); if (Sh.id === 'c05_s017') st = replayT(t);
   if (curV !== Sh.v) { forgeSetVariant(Sh.v); curV = Sh.v; }
-  cellarVis(!!Sh.cel || Sh.v === 'cellar'); PARTS.bramKey.intensity = ['c05_s010', 'c05_s015'].includes(Sh.id) ? 14 : 0; for (const l of PARTS.nightL) l.intensity = Sh.v === 'c05night' ? l.userData.i : 0;
+  cellarVis(!!Sh.cel || Sh.v === 'cellar'); if (PARTS.ground) PARTS.ground.visible = Sh.id !== 'c05_s021'; if (Sh.id === 'c05_s021') { FORGE_LIVE.shafts.cellar.visible = false; PARTS.celFill.intensity = 20; }   /* looking down the shaft cone from above reads as grey blobs over him */ PARTS.bramKey.intensity = ['c05_s010', 'c05_s015'].includes(Sh.id) ? 14 : 0; for (const l of PARTS.nightL) l.intensity = Sh.v === 'c05night' ? l.userData.i : 0;
   FORGE_LIVE.lantern.position.set(...(Sh.v === 'c05night' && st < 62.45 ? [1.25, 4.95, FORGE_H - 0.42] : [2.62, 1.75, FORGE_H - 0.42]));
   // props
   clothAt(st); planksAt(t, st); mouseAt(st); puffsAt(st);
   // Kirito
   const night = st >= 58.81; setBare(KC, 'L', !night || st >= 64.95); setBare(KC, 'R', !night);
   for (const k in KC.o) { const m = KC.o[k]; if (m && m.isObject3D && !/^(nl|gcf|band|tail|smear|face)/.test(k)) m.visible = true; }
-  poseK(st); const J = rig('K', st);
-  KRH.copy(KC.o.glR.position); KCHEST.copy(J.hip.clone().add(ap(J.Mc, 0.13, 0.04, 0.33)));
+  poseK(st); const J = rig('K', st); curST = st;
+  KRH.copy(KC.o.glR.position); KCHEST.copy(J.elR.clone().lerp(J.wrR, 0.55).add(V3(0, 0, 0.045)));   // the hit lands on the bare forearm (clothes never take the material)
+  sleevesUp(st >= 18.75 && st < 30.3);
   const mat = applyMat(st);
   // marks
   { const q = KC.o.glL.quaternion, X = V3(1, 0, 0).applyQuaternion(q), Y = V3(0, 1, 0).applyQuaternion(q), Z = V3(0, 0, 1).applyQuaternion(q), skin = mat === 'skin';
@@ -696,7 +714,7 @@ function frameC05(tIn) {
     if (after) { const n = ap(J.Mc, -0.1, 0.55, 1).normalize(); MARK.steel.position.copy(J.shL); MARK.steel.quaternion.setFromUnitVectors(V3(0, 1, 0), n);
       const p = proj(0.078, 0.122, 0.006); MARK.chip.position.copy(J.hc).add(ap(J.Mh, p.x, p.y, p.z)); MARK.chip.quaternion.setFromRotationMatrix(J.Mh); MARK.chip.rotateZ(0.6); } }
   // the hoodie lifted on the ribs (s030, s032c)
-  { const lift = st >= 53.2 && st < 58.81 ? 0.3 * EASE.io(clamp((st - 53.2) / 0.4, 0, 1)) : 0; TORSO.visible = STRIPE.visible = lift > 0.01;
+  { const lift = 0;   // lead: the lifted hem read as a sawn torso; the hoodie stays down and he knocks his ribs through it (the dull 'tonk' tells it) TORSO.visible = STRIPE.visible = lift > 0.01;
     if (lift > 0.01) { const sz = 1 - lift / 0.54; KC.o.chest.scale.set(1, 1, sz); KC.o.chest.position.add(ap(J.Mc, 0, 0, 0.52 * lift / 0.54)); KC.o.hem.position.add(ap(J.Mc, 0, 0, lift)); KC.o.pocket.visible = false;
       place(TORSO, J.hip.clone().add(ap(J.Mc, -0.005, 0, 0.27)), J.Mc); place(STRIPE, J.hip.clone().add(ap(J.Mc, 0.074, 0.124, 0.21)), mul(J.Mc, Rz(-0.64)));   /* front-left ribs, facing the insert camera */ }
     else { KC.o.chest.scale.set(1, 1, 1); KC.o.pocket.visible = true; } }
@@ -709,16 +727,18 @@ function frameC05(tIn) {
   const tapT = [4.6, 4.9, 5.2], tapI = ['steel', 'diamond', 'tungsten'];
   let bfit = null;
   for (let i = 0; i < 3; i++) { const k = st - tapT[i]; if (k > -0.16 && k < 0.14) bfit = [ITEM[tapI[i]].clone().add(V3(0, 0, 0.06 + 0.09 * Math.min(1, Math.abs(k) / 0.12) ** 2)), hammer.userData.face, 1]; }
-  if (st >= 19.5 && st < 20.4) { const Jk = rig('K', Math.min(st, RT - 0.005)); const tgt = Jk.hip.clone().add(ap(Jk.Mc, 0.15, 0.05, 0.33)); bfit = [st <= RT ? tgt : KCHEST.clone().add(V3(0.04, 0.03, 0)), hammer.userData.face, env(st, 19.6, 20.15, 0.1, 0.2)]; }
+  if (st >= 19.5 && st < 20.4) { const Jk = rig('K', Math.min(st, RT - 0.005)); const tgt = Jk.elR.clone().lerp(Jk.wrR, 0.55).add(V3(0, 0, 0.05)); bfit = [st <= RT ? tgt : KCHEST.clone().add(V3(0.04, 0.03, 0)), hammer.userData.face, env(st, 19.6, 20.15, 0.1, 0.2)]; }
   if (heldB === fileP) { const ph = (st - 25.35) / 0.48, s = 0.5 - 0.5 * Math.cos(ph * Math.PI), a = J.wrL.clone().lerp(KC.o.glL.position, 0.1), b = KC.o.glL.position.clone(); bfit = [a.lerp(b, s).add(V3(0, 0, 0.045)),   /* the file rasps the back of the bare hand */ fileP.userData.tip, env(st, 25.3, 26.95)]; }
   if (heldB === tongs) bfit = [V3(2.22, 2.02, -0.3 + 0.06 * Math.sin(st * 1.3)), tongs.userData.tip, 0.85];
   bram.ht = null; if (bfit && bfit[2] > 0.001) CK.fit(bram, 'R', st, bfit[0], bfit[1], bfit[2]); else { bram.hoffV = null; CK.pose(bram, st); }
   bram.face = bf;
   // Lilia: her right hand on his (cellar), the notebook and pencil, her lips on "one, two, three"
-  CK.hold(lil, 'R', (tt, JJ) => tt >= 47.45 && tt < 50.93 ? [KRH.clone().add(V3(0.0, -0.05, 0.035)), ss((tt - 47.45) / 0.17)] : [V3(), 0]);
   const lf = lil.face, lw2 = lipWord(LLINE, t), fw2 = faceAtWords(lf, st); lil.face = [[[0, lw2 ? fw2.replace(/,[^,]*$/, ', ' + lw2) : fw2]], lf[1], lf[2]];
   const writing = (st >= 12.45 && st < 13.35) || (st >= 55.3 && st < 56.6); lil.held.R = writing ? pencil : null; pencil.visible = writing; if (writing) { pencil.userData.gx = 0.06; }
-  CK.pose(lil, st); lil.face = lf;
+  { const wH = st >= 47.45 && st < 50.93 ? ss((st - 47.45) / 0.17) : 0;   /* his palm is up: her small bare hand lays into it (fitted on her palm, not the wrist), then his fingers close over it */
+    lil.gripDir = wH > 0.001 ? { R: (tt, JJ) => JJ.wrR.clone().sub(JJ.elR).setZ(0).normalize().cross(V3(0, 0, 1)) } : null;   /* her hand lies flat, palm down, across his palm */
+    if (wH > 0.001) { const o = KC.o.glR, Z = V3(0, 0, 1).applyQuaternion(o.quaternion), toL = V3(0, 0, 1); if (Z.dot(toL) < 0) Z.negate(); CK.fit(lil, 'R', st, KRH.clone().addScaledVector(Z, 0.045), CK.palmAt(lil, 'R'), wH); } else { lil.hoffV = null; CK.pose(lil, st); } }
+  lil.face = lf;
   bookAt(st);
   // coal: white-hot in the tongs, drops at 43.0, lands in the palm, fades, crumbles to ash when he blows
   coalAt(st);

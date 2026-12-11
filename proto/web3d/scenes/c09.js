@@ -223,7 +223,7 @@ shot('s005', 4.6, (t, k) => {
   const u = EASE.io(k / 2.61), r = ss((k - 1.0) / 0.9);   // he steps up to the wall; the left (gloved) hand reaches to brush the dust off the word
   kPose(t, [V3(CHALK_C.x + 0.3, CHALK_C.y - 1.05, 0), Math.PI / 2 + 0.15], [[0, add(KH, { lean: 0.06, hp: -0.1 - 0.25 * u, LH: [0.22 + 0.42 * r, 0.2 - 0.12 * r, 0.95 + 0.25 * r], cL: 0.5 - 0.3 * r, RH: [0.05, -0.24, 0.8] })]]);
   const J = rig('K', story(t));
-  look(J.hc.clone().add(ap(J.Y, -0.55, -0.48, 0.2)), CHALK_C.clone().add(V3(0.1, 0, lerp(0.2, -0.4, u))), 28);
+  look(J.hc.clone().add(ap(J.Y, -0.85, 0.75, 0.25)), CHALK_C.clone().add(V3(0.1, 0, lerp(0.2, -0.4, u))), 28);
   forgeOut(t, 7, { moon: V3(1.9, 3.4, 0) });
   
 });
@@ -295,7 +295,7 @@ shot('s012', 0, (t, k) => {
   const tw = k > 1.6 && k < 1.75; castFace(BR, [[[0, tw ? 'normal, level, smirk' : 'normal, level, dash']], [], [[0, 0.5, 0]]], [], t); BR._c.clear(); CK.pose(BR, t);
   LI.home = [L_BENCH, L_YAW - 0.6]; LI.keys = [[0, LSIT]]; lilia(t);
   FORGE_LIVE.chalkM.map = CH_TEX.week || (CH_TEX.week = chalkTex(4, '', {})); GHOSTMARK.visible = false;
-  if (k < 2.8) { const L = CK.rigC(LI, t), tg = V3(ANV.x * 0.5 - 0.35, (ANV.y + 2.9) * 0.5, 1.05); const d = tg.clone().sub(L.hc); d.z = 0; d.normalize(); look(L.hc.clone().addScaledVector(d, -0.8).add(V3(-d.y * 0.45, d.x * 0.45, 0.1)), tg, 28); }
+  if (k < 2.8) { const L = CK.rigC(LI, t), tg = V3(ANV.x * 0.5 - 0.35, (ANV.y + 2.9) * 0.5, 1.05); const d = tg.clone().sub(L.hc); d.z = 0; d.normalize(); look(L.hc.clone().addScaledVector(d, -1.25).add(V3(-d.y * 0.62, d.x * 0.62, 0.22)), tg, 28); }
   else { const L = CK.rigC(LI, t), u = EASE.io((k - 2.8) / 3.03); look(L.hc.clone().add(ap(L.Y, 1.3 - 0.3 * u, 0.5, 0.05)), L.hc.clone().add(V3(0, 0, -0.05)), 34 + 10 * u); }
   forgeOut(t, 12, { memory: true });
   if (k > 4.3) { const p = Math.sin(Math.PI * clamp((k - 4.3) / 0.6, 0, 1)); g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = `rgba(255,60,20,${0.18 * p})`; g.fillRect(0, 0, W, H); g.restore(); }
@@ -319,8 +319,9 @@ shot('s014', 0, (t, k) => {
   jars(t);
   const sh = k > 1.25 ? 0.012 * Math.sin(k * 55) * Math.min(1, (k - 1.25) * 3) : 0;
   look(nailP.clone().add(V3(-0.6 + sh, -1.15, -0.12 + sh)), nailP.clone().add(V3(0.18, 0, -0.28)), 30);
-  forgeOut(t, 13, { moon: V3(0.3, 5.5, 1.5) });
+  forgeOut(t, 13, { moon: V3(0.9, 5.2, 0.9) });   // the moon patch below the nail: the hung glove must not glow like a lamp
   chdDOF(W * 0.52, H * 0.45, W * 0.34, H * 0.42, 5);
+  if (t >= T.glOff) { const [gx, gy] = chdXY(GLV.L.position || nailP); g.save(); g.globalCompositeOperation = 'multiply'; const gr = g.createRadialGradient(gx, gy, 0, gx, gy, H * 0.16); gr.addColorStop(0, 'rgb(150,146,160)'); gr.addColorStop(1, 'rgb(255,255,255)'); g.fillStyle = gr; g.fillRect(gx - H * 0.2, gy - H * 0.2, H * 0.4, H * 0.4); g.restore(); }   // the white glove blooms in the moon patch: bring it down to the wall's value
   if (k > 1.25) { const r = rng(Math.floor(k * 20)); g.save(); g.fillStyle = 'rgba(240,236,226,.7)'; for (let i = 0; i < 40; i++) g.fillRect(W * (0.55 + r() * 0.45), H * r(), 2, 3); g.restore();
     g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = `rgba(255,50,20,${0.15 + 0.12 * Math.sin(k * 9)})`; g.fillRect(0, 0, W, H); g.restore(); }
 });
@@ -426,12 +427,12 @@ shot('s021', 0, (t, k) => {
     look(V3(2.8, f.y - 15, townZ(f.y - 15) + 0.5), f.clone().add(V3(0, 0, 5)), 20); townOut(t, 22); }
   else if (k < 4.3) { const hc = J.hc, fw = ap(J.Mh, 1, 0, 0); look(hc.clone().addScaledVector(fw, 11).add(ap(J.Mh, 0, 2.0, 0.2)), hc.clone().add(ap(J.Mh, 0, 0.6, 0.5)), 40); townOut(t, 23); }
   else if (k < 6.2) { const u = (k - 4.3) / 1.9, f = CK.rigC(GIANT, at('s021', 4.3)).anL.clone(), bp = V3(clamp(f.x + 3.2, -2.8, 2.8), f.y - 2.5, townZ(f.y - 2.5)); BIKE.visible = true; const sink = ss((u - 0.25) / 0.7); BIKE.position.copy(bp).add(V3(0, 0, 0.05 - 0.55 * sink)); BIKE.rotation.set(Math.PI / 2 - 0.1 - 0.35 * sink, 0.2 * sink, 0.3);
-    OOZE.visible = true; OOZE.position.copy(bp).add(V3(-1.1 + 1.2 * u, 0.2, -0.24 * (0.6 + 0.9 * u))); OOZE.scale.set(1.0 + 1.3 * u, 0.8 + 1.1 * u, 0.6 + 0.9 * u);
-    GIANT._c.clear(); CK.poseGiant(GIANT, t); look(bp.clone().add(V3(-1.6, -4.4, 1.2)), bp.clone().add(V3(-0.3, 0, 0.5)), 30); townOut(t, 24); }
+    OOZE.visible = true; OOZE.position.copy(bp).add(V3(-1.3 + 0.5 * u, 0.2, -0.06)); OOZE.scale.set(1.0 + 0.9 * u, 0.8 + 1.3 * u, 0.3 + 0.15 * u);   // a thin pool spreading on the asphalt, not a disc above it
+    GIANT._c.clear(); CK.poseGiant(GIANT, t); look(bp.clone().add(V3(-1.4, -3.6, 2.6)), bp.clone().add(V3(-0.4, 0.3, 0.2)), 28); townOut(t, 24); }
   else { const u = EASE.io((k - 6.2) / 1.76), base = V3(0, 20, townZ(20));
     kPose(t, [base.clone().add(V3(0.6, 0, 0)), Math.PI / 2], [[0, add(KH, { hp: -0.35, LH: [0.04, 0.22, 0.73], cL: 0.6 })]]);
     LI.home = [base.clone().add(V3(-0.5, 0.1, 0)), Math.PI / 2]; LI.keys = [[0, PK(LST, { hp: -0.35 })]]; lilia(t); LI.home = [L_BENCH, L_YAW]; LI.keys = LIKEYS;
-    look(base.clone().add(V3(1.0, -4.2 - 4 * u, 2.3 + 1.4 * u)), V3(0, gy0 - 20, townZ(gy0) + 6), 24 - 4 * u); townOut(t, 25); }
+    look(base.clone().add(V3(1.0, -4.2 - 4 * u, 2.3 + 1.4 * u)), V3(0, gy0 - 20, townZ(gy0) + 3.6), 22 - 4 * u); townOut(t, 25); }
 });
 
 // ================================================================ frame
