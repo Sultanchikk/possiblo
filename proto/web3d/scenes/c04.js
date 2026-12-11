@@ -600,7 +600,7 @@ shot(39.02, 40.22, 'forge:fire', (k, d) => {
   const tap = 0.55, fa = KC.o.glL.position.clone().add(V3(0, 0, 0.06)),   /* the tap lands on the bare iron fist, not on the sleeve */ tw = env(k, tap - 0.1, tap + 0.03) * (k < tap + 0.2 ? 1 : 0); Bhit(k, [bar.clone().add(V3(-0.15, -1.05, 0)), 0.9], [[0, P0({ RH: [0.35, -0.1, 1.25], RHc: CURL.grip, RHa: 1.0 })], [tap, P0({ RH: [0.5, 0.05, 1.08], RHc: CURL.grip, RHa: 0.0 }), 'in'], [0.75, P0({ RH: [0.4, -0.1, 1.05], RHc: CURL.grip, hp: 0.0 }), 'out'], [0.9, P0({ RH: [0.4, -0.1, 1.05], RHc: CURL.grip, hp: 0.18 }), 'io'], [1.1, P0({ RH: [0.4, -0.1, 1.05], RHc: CURL.grip, hp: 0.0 }), 'io']],
     [[[0, 'normal, level, dash']], [], [[0, 0.3, -0.3]]], { stepAt: fa.clone() }, fa, tw);   /* step in toward the fist he taps */
   steam(k, J.wrL.clone(), [0.2, 0.2], 10, { size: 0.2, rise: 0.5, op: 0.4 });
-  { const f = FWD(J), sd = V3(-f.y, f.x, 0); look(J.hc.clone().addScaledVector(f, 1.1).addScaledVector(sd, 0.7).add(V3(0, 0, -0.15)), J.hc.clone().lerp(J.wrL, 0.6), 30); }   /* from his left: the raised iron forearm and the tap on it in clear view */
+  LOCKED();   /* the same locked-off frame as the other three seasons: the window is the clock */
   over(() => { const dd = k - tap; if (dd < 0) return; const [x, y] = P2(KC.o.glL.position); g.save(); for (let i = 0; i < 4; i++) { const r = 40 + ((dd * 260 + i * 60) % 260); g.strokeStyle = `rgba(255,245,220,${0.8 * (1 - r / 300) * clamp(1 - dd / 0.65, 0, 1)})`; g.lineWidth = 4; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); } g.restore();
     popText(k, { t0: tap, dur: 0.6, text: 'TINNNG', at: [x + 220, y - 140], px: 70, col: '#fff6d8' }); });
 });
