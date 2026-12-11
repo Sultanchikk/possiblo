@@ -2,7 +2,7 @@
 // Shot table: film/absorb_touch/shots/c03.yml (19 shots, merged parts split into sub-shots), voice timing: lines/timing.json (narrator only).
 // Every sub-shot is one entry of SH: [start, end, set, fn(k)] in chunk time; fn poses everyone for local time k, sets the camera and returns the overlay.
 DUR = 67.59;
-K_BLIND = false; K_BAND = false; CALM = 1;
+K_BLIND = false; K_BAND = false; CALM = 1; SMEAR_MIN = 9;
 const CK = (await import('./scenes/lib/cast.js')).castKit({ THREE, scene, toon, flatM, M, geo, setGeo, ellipGeo, capsuleGeo, tubeGeo, V3, clamp, lerp, ss, rng, hex,
   segPlace, place, Rz, Ry, Rx, mul, ap, ik, keyed, EASE, P, BASE, Face, proj, quad, ell, EMO, eye, brow, mouth, R_HEAD, DIM, texCanvas, ZUP, FACE_MATS });
 const { P0, PK, CURL } = CK;

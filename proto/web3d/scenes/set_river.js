@@ -22,6 +22,8 @@ const TESTS = [
   { v: 'sunrise', cam: [V3(-3, -32, riverGroundH(-3, -32) + 1.5), V3(-14, 4, 5), 22], k: false },
   // 6 c10_s022 as built in c10: low at the bridge foot (Kirito at (-4.02, -21.3)), up the parapet face to Lilia on the deck
   { v: 'lava', cam: [V3(-6.32, -19.95, 4.13), V3(-3.53, -21.27, 5.97), 21], k: false },
+  // 7 close over the parapet copings (as c12_s011): the stones fill the lower half of the frame (cooling)
+  { v: 'cooling', cam: [V3(-3.0, 4.0, RIVER_DECK + 1.15), V3(-3.4, 8.0, RIVER_DECK + 1.3), 24], k: false },
 ];
 let CH;
 function renderFrame(t) {

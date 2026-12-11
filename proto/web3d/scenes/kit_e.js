@@ -171,7 +171,7 @@ const KST = P({ cL: 0.45, cR: 0.5, hz: 0.84, lean: 0.04, twist: 0, hp: 0.04, LF:
 const KA = kw => add(KST, kw);
 function kWalk(tl, o) { const G2 = gait(tl, Object.assign({ Tc: 1.05, v: 1.35, duty: 0.62, lift: 0.07, bob: 0.018, sw: 0.11 }, o));
   return KA({ hx: G2.hx, hz: 0.83 + G2.hzOff, LF: G2.LF, RF: G2.RF, _lzL: G2.lzL, _lzR: G2.lzR, twist: -0.08 * G2.arm, lean: 0.06, hp: 0.02, idle: 0.4,
-    LH: [0.05 + 0.13 * G2.arm, 0.24, 0.8], RH: [0.05 - 0.13 * G2.arm, -0.24, 0.8] }); }
+    LH: [0.05 + 0.15 * G2.arm, 0.2, 0.74], RH: [0.05 - 0.15 * G2.arm, -0.2, 0.74], cL: 0.55, cR: 0.55 }); }
 function kRun(tl, o) { const G2 = gait(tl, Object.assign({ Tc: 0.6, v: 5.0, duty: 0.34, lift: 0.26, bob: 0.035, sw: 0.1 }, o));
   return KA({ hx: G2.hx, hz: 0.74 + G2.hzOff, LF: G2.LF, RF: G2.RF, _lzL: G2.lzL, _lzR: G2.lzR, twist: -0.22 * G2.arm, lean: 0.36, hp: -0.12, idle: 0, cL: 0.95, cR: 0.95,
     LH: [0.12 + 0.3 * G2.arm, 0.22, 1.0 + 0.12 * Math.max(0, G2.arm)], RH: [0.12 - 0.3 * G2.arm, -0.22, 1.0 + 0.12 * Math.max(0, -G2.arm)], poleL: [-0.6, 0.4, -0.4], poleR: [-0.6, -0.4, -0.4] }); }
@@ -221,12 +221,12 @@ function chestPt(y, zz, lift = 0.004) { const k = 0.86 + 0.14 * (zz + 0.27) / 0.
 const CRACKS = []; { const r = rng(41); const branch = (y, z, a, n, lv) => { const pts = [[y, z]]; for (let i = 0; i < n; i++) { a += (r() - 0.5) * 0.9; y += Math.cos(a) * 0.016; z += Math.sin(a) * 0.016; if (Math.abs(y) > 0.15 || Math.abs(z) > 0.24) break; pts.push([y, z]);
       if (lv < 2 && r() < 0.18) branch(y, z, a + (r() < 0.5 ? 1 : -1) * (0.6 + r() * 0.6), Math.floor(n * 0.5), lv + 1); } CRACKS.push({ pts, lv, d0: CRACKS.length }); };
   for (let i = 0; i < 7; i++) branch(0.015, 0.06, i * 0.9 + r() * 0.4, 9 + Math.floor(r() * 6), 0); const ok = CRACKS.filter(c => c.pts.length >= 3); CRACKS.length = 0; CRACKS.push(...ok); }
-const CRACKM = flatM('#d8e8f6', 0.8), CRACKD = toon('#2a4a7a', '#0c1830', { rimAmt: 0 });
+const CRACKM = flatM('#9ccaf2', 1.0), CRACKD = toon('#2a4a7a', '#0c1830', { rimAmt: 0 });
 const CRACK_MESH = CRACKS.map(c => { const m = M(new THREE.BufferGeometry(), CRACKM, 0.0025, false); m.visible = false; return m; });
 function cracksFx(on, grow, J) { if (!on) { for (const m of CRACK_MESH) m.visible = false; return; } const R = J.Mc, o = J.hip.clone().add(ap(R, 0, 0, 0.02));
   CRACKS.forEach((c, i) => { const m = CRACK_MESH[i], n = c.pts.length, kk = clamp(grow * (1 + c.lv * 0.6) * 1.4 - c.lv * 0.35, 0, 1) * (n - 1); if (!on || kk < 0.5) { m.visible = false; return; }
     const pts = []; for (let j = 0; j <= Math.floor(kk); j++) pts.push(chestPt(...c.pts[j])); if (pts.length < 2) { m.visible = false; return; }
-    const [vs, fs] = tubeGeo(pts, 0.0032 * (c.lv ? 0.7 : 1), 5); setGeo(m, vs, fs); m.position.copy(o); m.quaternion.setFromRotationMatrix(R); m.visible = true; });
+    const [vs, fs] = tubeGeo(pts, 0.0017 * (c.lv ? 0.7 : 1), 4); setGeo(m, vs, fs); m.position.copy(o); m.quaternion.setFromRotationMatrix(R); m.visible = true; });
 }
 function crackWorld(J, i, u) { const c = CRACKS[i], n = c.pts.length, j = Math.min(n - 1, Math.floor(u * (n - 1))); return J.hip.clone().add(ap(J.Mc, 0, 0, 0.02)).add(chestPt(...c.pts[j]).applyMatrix4(J.Mc)); }
 // props: the diamond (pocket / palm), a steel drip on the road, a burning diamond splinter, a glowing footprint
@@ -295,6 +295,7 @@ const FRAME = { set: () => ['town'], pre: () => {}, crowd: () => {}, post3d: () 
 let FREEZES = [], POPS = [], STICKERS = [], CASTS = [];
 const twarp = t => { for (const [a, d] of FREEZES) if (t >= a && t < a + d) return a; return t; };
 let marksAfter = false;
+const KRIM = new THREE.PointLight(hex('#cfe0ff'), 0, 4, 1.2); scene.add(KRIM);
 function renderFrame(t0) {
   const t = twarp(t0);
   cache.clear(); for (const c of [LIL, GIANT, BRAM, ...CASTS]) c._c.clear();
@@ -306,7 +307,8 @@ function renderFrame(t0) {
   // two passes: the first sets this shot's home and ground and poses Kirito, so the setup can read his hands (KC.o.*) of this very frame
   reset(); let res = (SHOT[sh] || SHOT._none)(t, tl) || {};
   if (res.k !== false) { cache.clear(); poseChar(KC, t); cache.clear(); for (const c of [LIL, GIANT, BRAM, ...CASTS]) c._c.clear(); reset(); res = (SHOT[sh] || SHOT._none)(t, tl) || {}; }
-  // Kirito
+  // Kirito (the hand smear only on real strikes: res.strike)
+  if (typeof SMEAR_MIN !== 'undefined') SMEAR_MIN = res.strike ? 4.5 : 9;
   const kOn = res.k !== false; setKVis(kOn);
   if (kOn) { const J = rig('K', story(t)); poseChar(KC, t); placeMarks(t); placeHammer(t); applyMaterial(t, J);
     const tf = TOFF(t); if (tf > 0) toffeeArm(J, tf); else TOFFEE.visible = false; KC.o.faL.visible = KC.o.cuffL.visible = !(tf > 0);
@@ -317,6 +319,8 @@ function renderFrame(t0) {
   setVis(LIL, LIL_ON); if (LIL_ON) CK.pose(LIL, t);
   setVis(GIANT, GIANT_ON); if (GIANT_ON) { CK.poseGiant(GIANT, t); if (res.giantXF) res.giantXF(t); }
   FRAME.crowd(t); FRAME.post3d(t, res);
+  // a rim light that separates Kirito from a dark background (res.krim = intensity; it sits behind him, away from the camera)
+  KRIM.intensity = res.krim || 0; if (KRIM.intensity > 0) { const J = rig('K', story(t)), back = J.hip.clone().sub(V3(res.cam[0].x, res.cam[0].y, J.hip.z)).normalize(); KRIM.position.copy(J.neck).addScaledVector(back, 1.2).add(V3(0, 0, 0.6)); }
   steamFx(t); flameFx(t, res.flames || []);
   // camera, set life, render
   if (globalThis.DBGCAM) res.cam = globalThis.DBGCAM(t, res.cam);

@@ -28,6 +28,12 @@ function riverGroundH(x, y) {
   const north = y > 22 ? (y - 22) * 0.07 + Math.max(0, Math.abs(x) - 12) * 0.05 : 0;
   return bank + rough * clamp((ay - 11) / 6, 0.2, 1) + north;
 }
+const RIVER_WIN_T = [];
+function riverWinTex(curt) {   // a lit window: warm gradient, cross bars, a curtain on one side
+  const k = curt ? 1 : 0; if (RIVER_WIN_T[k]) return RIVER_WIN_T[k];
+  return RIVER_WIN_T[k] = texCanvas(48, 64, (c, w, h) => { const g3 = c.createLinearGradient(0, 0, 0, h); g3.addColorStop(0, '#ffd8a0'); g3.addColorStop(1, '#c86a30'); c.fillStyle = g3; c.fillRect(0, 0, w, h);
+    if (curt) { c.fillStyle = 'rgba(160,60,40,.75)'; c.fillRect(0, 0, w * 0.35, h); } c.fillStyle = '#2a1a12'; c.fillRect(w / 2 - 2, 0, 4, h); c.fillRect(0, h * 0.45, w, 4); });
+}
 function riverStoneTex(seed, o = {}) {
   return texCanvas(512, 512, (c, w, h) => { const r = rng(seed); c.fillStyle = '#3a3430'; c.fillRect(0, 0, w, h);
     let y = 0; while (y < h) { const rh = 34 + r() * 26; let x = -r() * 40; while (x < w) { const rw = 50 + r() * 70, v = 0.75 + r() * 0.35, k = r(), b = k < 0.5 ? [140, 132, 118] : k < 0.8 ? [122, 116, 108] : [150, 140, 120];
@@ -79,7 +85,15 @@ function buildRiver() { const n0__ = scene.children.length; try {
     const sett = texCanvas(256, 256, (c, w, h) => { const rr = rng(11); c.fillStyle = '#4a4440'; c.fillRect(0, 0, w, h); for (let row = 0; row < 8; row++) for (let k = 0; k < 6; k++) { const v = 0.7 + rr() * 0.4; c.fillStyle = `rgb(${Math.round(130 * v)},${Math.round(124 * v)},${Math.round(116 * v)})`; c.fillRect(k * 43 + (row % 2) * 21 + 2, row * 32 + 2, 39, 28); } });
     sett.wrapS = sett.wrapT = THREE.RepeatWrapping; sett.repeat.set(3, 18);
     const dk = new THREE.Mesh(new THREE.PlaneGeometry(RIVER_BW - 0.6, RIVER_BL + 10), toon('#ffffff', '#2a2428', { map: sett, rimAmt: 0, mid: '#6a6260' })); dk.position.set(0, 0, RIVER_DECK + 0.01); dk.receiveShadow = true; scene.add(dk);
-    const cop = toon('#9a9082', '#2e2a26', { rim: '#ffd0a8', rimAmt: 0.35, mid: '#6a6258' });
+    // coping stones: dressed granite (speckle, tool marks, worn dark edges, rain darkening, a little lichen), they fill the frame in low parapet shots
+    const copT = texCanvas(256, 512, (c, w, h) => { const rr = rng(88); c.fillStyle = '#b4aa9a'; c.fillRect(0, 0, w, h);
+      for (let i = 0; i < 5000; i++) { const v = rr(); c.fillStyle = v < 0.45 ? `rgba(40,36,32,${0.1 + rr() * 0.3})` : v < 0.9 ? `rgba(240,232,220,${rr() * 0.25})` : `rgba(120,90,70,${rr() * 0.3})`; c.fillRect(rr() * w, rr() * h, 1 + rr() * 2, 1 + rr() * 2); }
+      for (let i = 0; i < 40; i++) { c.strokeStyle = `rgba(60,54,48,${0.08 + rr() * 0.1})`; c.lineWidth = 1; const y = rr() * h; c.beginPath(); c.moveTo(0, y); c.lineTo(w, y + (rr() - 0.5) * 8); c.stroke(); }   // tool marks
+      for (let i = 0; i < 14; i++) { const x = rr() * w, y = rr() * h, R = 8 + rr() * 40, g2 = c.createRadialGradient(x, y, 0, x, y, R); g2.addColorStop(0, 'rgba(50,46,42,.28)'); g2.addColorStop(1, 'rgba(50,46,42,0)'); c.fillStyle = g2; c.fillRect(x - R, y - R, 2 * R, 2 * R); }   // wet patches
+      for (let i = 0; i < 6; i++) { const x = rr() * w, y = rr() * h; for (let q = 0; q < 30; q++) { c.fillStyle = `rgba(170,168,120,${0.25 + rr() * 0.3})`; c.fillRect(x + (rr() - 0.5) * 30, y + (rr() - 0.5) * 20, 2, 2); } }
+      const e = 14; for (const [x, y, ww, hh] of [[0, 0, w, e], [0, h - e, w, e], [0, 0, e, h], [w - e, 0, e, h]]) { c.fillStyle = 'rgba(30,26,22,.35)'; c.fillRect(x, y, ww, hh); }
+      for (let i = 0; i < 10; i++) { c.fillStyle = 'rgba(30,26,22,.5)'; const x = rr() < 0.5 ? rr() * 20 : w - rr() * 20; c.beginPath(); c.arc(x, rr() * h, 3 + rr() * 8, 0, 7); c.fill(); } });   // chipped edges
+    const cop = toon('#ffffff', '#2e2a26', { map: copT, rim: '#ffd0a8', rimAmt: 0.35, mid: '#6a6258', step: 0.34 });
     for (const sx of [-1, 1]) { const pm = toon('#ffffff', '#2e2826', { map: riverStoneTex(7 + sx, { moss: 25 }), rim: '#ffb890', rimAmt: 0.35, mid: '#6a605a' }); pm.map.wrapS = pm.map.wrapT = THREE.RepeatWrapping; pm.map.center.set(0.5, 0.5); pm.map.rotation = Math.PI / 2; pm.map.repeat.set(11.5, 0.25);   // box +/-x faces: u runs along z, v along y, so the stone courses are turned to run along the parapet
       { const endM = toon('#ffffff', '#2e2826', { map: riverStoneTex(9 + sx, { moss: 20 }), rim: '#ffb890', rimAmt: 0.35, mid: '#6a605a' }); endM.map.wrapS = endM.map.wrapT = THREE.RepeatWrapping; endM.map.repeat.set(0.1, 0.25);   // the end faces (+/-y) get an unrotated map
         box(0.4, RIVER_BL + 2, 1.0, [pm, pm, endM, endM, pm, pm], [sx * (RIVER_BW / 2 - 0.2), 0, RIVER_DECK + 0.5], 0.008); }
@@ -137,9 +151,24 @@ function buildRiver() { const n0__ = scene.children.length; try {
     for (const sx of [-1, 1]) { const b = new THREE.Mesh(new THREE.BoxGeometry(70, 1.2, 4.6), wall); b.position.set(sx * (RIVER_BW / 2 + 35.2), 18.2, 2.0); b.castShadow = true; b.receiveShadow = true; scene.add(b); }
     const PALC = ['#c8a878', '#d8c8a8', '#a8b4b8', '#c89a84', '#b8b090'];
     for (let k = 0; k < 22; k++) { const sx = k % 2 ? 1 : -1, x = sx * (8 + (k >> 1) * 6 + r() * 2), y = 24 + r() * 10, w = 5 + r() * 3, h = 6 + r() * 5, z0 = riverGroundH(x, y);
-      const b = new THREE.Mesh(new THREE.BoxGeometry(w, 6, h), toon(PALC[k % 5], '#22181c', { rimAmt: 0.3, rim: '#ffb890', mid: '#6a5650' })); b.position.set(x, y + 3, z0 + h / 2); b.castShadow = true; b.receiveShadow = true; scene.add(b);
+      // facade (the -y face toward the river): plaster with a string course, framed windows with shutters, a door; some windows lit (glow planes on the grid)
+      const cols = Math.max(2, Math.floor(w / 1.6)), fl = Math.max(1, Math.floor((h - 0.8) / 2.6)), PX = 48, fw = Math.round(w * PX), fh = Math.round(h * PX), shut = ['#4a6a4a', '#7a4a3a', '#4a5a7a', '#6a5a3a'][k % 4];
+      const fT = texCanvas(fw, fh, (c, cw, ch) => { c.fillStyle = PALC[k % 5]; c.fillRect(0, 0, cw, ch);
+        for (let i = 0; i < 600; i++) { c.fillStyle = `rgba(${r() < 0.5 ? '40,30,26' : '255,250,240'},${r() * 0.08})`; c.fillRect(r() * cw, r() * ch, 2 + r() * 10, 2 + r() * 8); }
+        const dg = c.createLinearGradient(0, ch * 0.8, 0, ch); dg.addColorStop(0, 'rgba(30,24,20,0)'); dg.addColorStop(1, 'rgba(30,24,20,.5)'); c.fillStyle = dg; c.fillRect(0, ch * 0.8, cw, ch * 0.2);
+        c.fillStyle = 'rgba(240,232,215,.6)'; c.fillRect(0, ch - 2.7 * PX, cw, 5);
+        for (let f = 0; f < fl; f++) for (let i = 0; i < cols; i++) { const cx = (i + 0.5) / cols * cw, cy = ch - (1.6 + f * 2.6) * PX, ww = 0.8 * PX, wh = 1.1 * PX;
+          if (f === 0 && i === Math.floor(cols / 2)) { c.fillStyle = '#3a2a22'; c.fillRect(cx - 0.45 * PX, ch - 2.1 * PX, 0.9 * PX, 2.1 * PX); c.fillStyle = '#e8dcc8'; c.fillRect(cx - 0.55 * PX, ch - 2.2 * PX, 1.1 * PX, 4); continue; }
+          c.fillStyle = '#e8e0d0'; c.fillRect(cx - ww / 2 - 4, cy - wh / 2 - 4, ww + 8, wh + 8); c.fillStyle = '#1a1c26'; c.fillRect(cx - ww / 2, cy - wh / 2, ww, wh);
+          c.fillStyle = shut; c.fillRect(cx - ww / 2 - 0.36 * PX, cy - wh / 2, 0.32 * PX, wh); c.fillRect(cx + ww / 2 + 0.04 * PX, cy - wh / 2, 0.32 * PX, wh);
+          c.fillStyle = 'rgba(0,0,0,.3)'; for (let q = 0; q < 5; q++) { c.fillRect(cx - ww / 2 - 0.36 * PX, cy - wh / 2 + q * wh / 5, 0.32 * PX, 2); c.fillRect(cx + ww / 2 + 0.04 * PX, cy - wh / 2 + q * wh / 5, 0.32 * PX, 2); }
+          c.fillStyle = '#efe8dc'; c.fillRect(cx - ww / 2 - 6, cy + wh / 2 + 3, ww + 12, 5); }
+        for (let i = 0; i < 8; i++) { const x = r() * cw, L = 20 + r() * 90, g2 = c.createLinearGradient(0, 0, 0, L); g2.addColorStop(0, 'rgba(30,24,20,.3)'); g2.addColorStop(1, 'rgba(30,24,20,0)'); c.save(); c.translate(x, r() * ch * 0.4); c.fillStyle = g2; c.fillRect(0, 0, 3, L); c.restore(); } });
+      const bm = toon(PALC[k % 5], '#22181c', { rimAmt: 0.3, rim: '#ffb890', mid: '#6a5650' }), fm2 = toon('#ffffff', '#22181c', { map: fT, rimAmt: 0.3, rim: '#ffb890', mid: '#6a5650', step: 0.34 });
+      const b = new THREE.Mesh(new THREE.BoxGeometry(w, 6, h), [bm, bm, bm, fm2, bm, bm]); b.position.set(x, y + 3, z0 + h / 2); b.castShadow = true; b.receiveShadow = true; scene.add(b);
       const rf = new THREE.Mesh(new THREE.ConeGeometry(w * 0.75, 2.4, 4).rotateX(Math.PI / 2), toon('#6a3a2e', '#1a0c0a', { rim: '#ff9a6a', rimAmt: 0.5 })); rf.rotation.z = Math.PI / 4; rf.scale.set(1, 6 / w, 1); rf.position.set(x, y + 3, z0 + h + 1.2); rf.castShadow = true; scene.add(rf);
-      for (let q = 0; q < 3; q++) { const lw = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 1.1), new THREE.MeshBasicMaterial({ color: hex(r() < 0.75 ? '#ffc070' : '#2a2a34') })); lw.position.set(x + (q - 1) * w * 0.3, y - 0.02, z0 + 2 + r() * (h - 3)); lw.up.set(0, 0, 1); lw.lookAt(lw.position.clone().add(V3(0, -1, 0))); scene.add(lw); RIVER_LIVE.wins = (RIVER_LIVE.wins || []).concat([lw]); } }
+      for (let f = 0; f < fl; f++) for (let i = 0; i < cols; i++) { if (f === 0 && i === Math.floor(cols / 2)) continue; if (r() > 0.5) continue;
+        const lw = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 1.1), new THREE.MeshBasicMaterial({ map: riverWinTex(r() < 0.5) })); lw.position.set(x - w / 2 + (i + 0.5) / cols * w, y - 0.02, z0 + 1.6 + f * 2.6); lw.up.set(0, 0, 1); lw.lookAt(lw.position.clone().add(V3(0, -1, 0))); scene.add(lw); RIVER_LIVE.wins = (RIVER_LIVE.wins || []).concat([lw]); } }
     const trunk = toon('#3a2a22', '#120a08', { rim: '#ff9a6a' }), crown = toon('#2e4a32', '#0c160e', { rim: '#ff9a6a', rimAmt: 0.6, mid: '#1e3222' });
     for (let k = 0; k < 16; k++) { const x = (r() - 0.5) * 120, y = -22 - r() * 30; if (Math.abs(x) < 8) continue; const z0 = riverGroundH(x, y), hh = 4 + r() * 3; riverRod(V3(x, y, z0), V3(x, y, z0 + hh), 0.18, trunk, 0.006);
       for (let q = 0; q < 4; q++) { const m = M(geo(...ellipGeo(1.6 + r(), 1.6 + r(), 1.3 + r() * 0.5, 14, 8)), crown, 0.012); m.position.set(x + (r() - 0.5) * 2, y + (r() - 0.5) * 2, z0 + hh + r() * 1.5); } } }

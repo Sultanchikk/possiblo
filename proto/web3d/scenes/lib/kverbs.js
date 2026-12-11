@@ -10,6 +10,7 @@
 //   opts of every verb: base (the pose it starts from; KV.seq passes the last one), side 'L'|'R' (default 'R'), and the times listed below.
 // POSE FIELDS (core, Kirito's metres; hands [forward, left, height]): LH RH, LF RF [forward, left], hx hy hz (hips), lean twist hp (head pitch, + = down) hyw (head yaw) hr,
 //   hands: cL cR (curl 0 open .. 1 fist), ixL ixR (index straight 0..1), prL prR (palm turns down, rad), wfL wfR (wrist flex toward the palm, rad); air + LFa RFa (feet hang from the hips).
+// SMEAR (core): fast hands leave a white streak above SMEAR_MIN m/s (default 4.5). Shots without real strikes (charge, run, pick_up, gloves) set SMEAR_MIN = 9; keep 4.5 for swing_fist, punch_ground, slam_door.
 // STANCE: CALM = 1 in every absorb_touch scene; KV.STAND is the calm stand (lead's k_materials.js). Faces lead the body by 0.1-0.2 s (each verb keys its face early).
 // VERBS (times in s): stand{dur} walk{steps, L, T} touch{at, hold} transform{mat, prev, origin, dur} revert{mat, origin, dur} pull_glove_off{} pull_glove_on{}
 //   pick_up{at} drop{} look_up{dur} write_notebook{dur} write_chalk{at, strokes} open_door{handle} slam_door{at} step_aside{dir} let_go{dur} hold_to_chest{dur}

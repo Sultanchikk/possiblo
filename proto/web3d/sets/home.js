@@ -1,5 +1,6 @@
 // sets/home.js: set `apartment_home` (film absorb_touch; helper bx-fx). Built in code, all names invented.
 // Include in a chunk scene:  //#include sets/home.js   then call once:  homeBuild();
+// Kitchen dressing (on by default): homeKitchen(false) hides the breakfast table, chairs, tableware, upper cabinets and the wall clock (group HOME_SET.kitchen.group).
 // Several sets in one chunk: every object of this set (lights too) lives under HOME_ROOT; per shot call homeShow(true|false):
 //   it toggles the whole set and, when shown, puts this set's background and fog back on the scene. homeOverlay draws nothing while hidden.   (sets background + fog, builds the set and its lights)
 // Every frame:  homeLive(t)  before gl.render (animated parts);  after drawing the render to the canvas:  homeOverlay(t)  then  homeGrade(seed).
@@ -20,6 +21,7 @@ const HOME_SET = await (async () => {
   const ROOT = new THREE.Group(); ROOT.name = 'home'; scene.add(ROOT); let BG = null, FOG = null;
   const adopt = n => { for (const o of scene.children.slice(n)) if (o !== ROOT) ROOT.add(o); };   // everything this set adds goes under ROOT
   const n00 = scene.children.length;
+  const KITCHEN = new THREE.Group(); KITCHEN.name = 'kitchen_table';
   const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;
   function env() { scene.background = hex('#2a1c14'); scene.fog = new THREE.FogExp2(hex('#c79a6a'), 0.012); BG = scene.background; FOG = scene.fog; }
   const HW = 0.75, HL = 5.2, CH_ = 2.6;
@@ -164,6 +166,7 @@ const HOME_SET = await (async () => {
     const spout = M(geo(...capsuleGeo(0.12, 0.022, 0.01)), kettle.material, 0.002); spout.position.set(2.32, 3.15, 0.99); spout.quaternion.setFromUnitVectors(V3(0, 0, 1), V3(0.7, -0.5, 0.55).normalize());
     const handle = M(new THREE.TorusGeometry(0.07, 0.012, 8, 20, Math.PI), MT.black, 0.002); handle.position.set(2.26, 3.18, 1.12); handle.rotation.x = Math.PI / 2;
     window.KETTLE_TIP = V3(2.4, 3.06, 1.08);
+    const nK = scene.children.length;   // breakfast table, chairs, tableware and the clock go into KITCHEN (optional)
     // breakfast table with two chairs, a checked cloth, cereal bowls, a mug and a jug of milk; upper cabinets; a wall clock at 7:40
     { const cloth = texCanvas(256, 256, (c, w, h) => { c.fillStyle = '#f4eee2'; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(200,60,50,0.55)'; for (let i = 0; i < 8; i++) { c.fillRect(i * 32, 0, 14, h); c.fillRect(0, i * 32, w, 14); } });
       const top = M(new RoundedBoxGeometry(1.0, 0.75, 0.05, 2, 0.01), toon('#ffffff', '#8a8272', { map: cloth, rimAmt: 0.2, mid: '#d8d0c0' }), 0.003); top.position.set(1.95, 1.75, 0.76);
@@ -178,6 +181,7 @@ const HOME_SET = await (async () => {
       const clk = texCanvas(128, 128, (c, w, h) => { c.fillStyle = '#fbf6ea'; c.beginPath(); c.arc(64, 64, 60, 0, 7); c.fill(); c.strokeStyle = '#2a2a2a'; c.lineWidth = 6; c.stroke(); for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; c.fillStyle = '#2a2a2a'; c.fillRect(64 + Math.cos(a) * 48 - 3, 64 + Math.sin(a) * 48 - 3, 6, 6); }
         c.lineWidth = 6; c.beginPath(); c.moveTo(64, 64); c.lineTo(64 + Math.cos(-Math.PI / 2 + 7.67 / 12 * 6.283) * 30, 64 + Math.sin(-Math.PI / 2 + 7.67 / 12 * 6.283) * 30); c.stroke(); c.lineWidth = 4; c.beginPath(); c.moveTo(64, 64); c.lineTo(64 + Math.cos(-Math.PI / 2 + 40 / 60 * 6.283) * 46, 64 + Math.sin(-Math.PI / 2 + 40 / 60 * 6.283) * 46); c.stroke(); });
       plane(0.3, 0.3, new THREE.MeshBasicMaterial({ map: clk }), V3(1.6, 3.585, 2.1), V3(0, -1, 0)); }
+    for (const o of scene.children.slice(nK)) KITCHEN.add(o); scene.add(KITCHEN);
     // pans hanging on a rail, fridge with a kid's drawing
     box(1.0, 0.02, 0.02, MT.steel, [2.6, 3.55, 1.75], 0.002); for (let i = 0; i < 4; i++) { const pan = cyl(0.1 + (i % 2) * 0.03, 0.02, MT.steel, [2.25 + i * 0.24, 3.54, 1.55 - (i % 2) * 0.05], 0.002, 24); pan.rotation.x = 0; pan.geometry = new THREE.CylinderGeometry(0.1 + (i % 2) * 0.03, 0.1 + (i % 2) * 0.03, 0.02, 24); pan.children[0].geometry = pan.geometry; }
     const fr = M(new RoundedBoxGeometry(0.7, 0.68, 1.8, 3, 0.04), MT.enamelW, 0.004); fr.position.set(3.15, 0.98, 0.9);
@@ -238,9 +242,11 @@ const HOME_SET = await (async () => {
   // ---------------------------------------------------------------- cameras (stills at t = 0, 1, 2, 3, 4)
   adopt(n00);   // objects made when the file was included (spray, glints...)
   const show = v => { ROOT.visible = v; if (v && BG) { scene.background = BG; scene.fog = FOG; } };
-  return { root: ROOT, show, adopt, env, build, lighting, live: t => { live(t); }, overlay: (t, o = {}) => { if (!ROOT.visible) return; steam(t); }, grade };
+  const kitchen = { group: KITCHEN, show(v) { KITCHEN.visible = v; } };
+  return { root: ROOT, show, adopt, kitchen, env, build, lighting, live: t => { live(t); }, overlay: (t, o = {}) => { if (!ROOT.visible) return; steam(t); }, grade };
 })();
 function homeBuild() { const n = scene.children.length; HOME_SET.env(); HOME_SET.build(); HOME_SET.lighting(); HOME_SET.adopt(n); }
+function homeKitchen(v) { HOME_SET.kitchen.show(v); }   // the breakfast table, two chairs, tableware, upper cabinets and wall clock (on by default)
 function homeShow(v) { HOME_SET.show(v); }   // hide/show the whole set (lights included) and put its background + fog on the scene
 const HOME_ROOT = HOME_SET.root;
 function homeLive(t) { HOME_SET.live(t); }

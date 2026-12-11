@@ -1,5 +1,6 @@
 // sets/square.js: set `town_square` (film absorb_touch; helper bx-fx). Built in code, all names invented.
 // Include in a chunk scene:  //#include sets/square.js   then call once:  squareBuild();
+// The fountain: SQUARE_FOUNTAIN = { group (basin, water, column, bowls, spouts; centre at the origin), meshes, spray (THREE.Points), show(bool), spraying(bool) }.
 // Several sets in one chunk: every object of this set (lights too) lives under SQUARE_ROOT; per shot call squareShow(true|false):
 //   it toggles the whole set and, when shown, puts this set's background and fog back on the scene. squareOverlay draws nothing while hidden.   (sets background + fog, builds the set and its lights)
 // Every frame:  squareLive(t)  before gl.render (animated parts);  after drawing the render to the canvas:  squareOverlay(t)  then  squareGrade(seed).
@@ -18,6 +19,7 @@ const SQUARE_SET = await (async () => {
   const ROOT = new THREE.Group(); ROOT.name = 'square'; scene.add(ROOT); let BG = null, FOG = null;
   const adopt = n => { for (const o of scene.children.slice(n)) if (o !== ROOT) ROOT.add(o); };   // everything this set adds goes under ROOT
   const n00 = scene.children.length;
+  const FOUNTAIN = new THREE.Group(); FOUNTAIN.name = 'fountain';   // basin, water, column, bowls, lion spouts (Vey takes the fountain in c06)
   const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;
   function env() { scene.background = hex('#b8bec4'); scene.fog = new THREE.FogExp2(hex('#aeb4ba'), 0.018); BG = scene.background; FOG = scene.fog; }
   const R0 = rng(303);
@@ -66,6 +68,7 @@ const SQUARE_SET = await (async () => {
     plane(80, 80, MT.cobble, V3(0, 0, 0), V3(0, 0, 1), V3(0, 1, 0));
     { const refl = new Reflector(new THREE.CircleGeometry(16, 48), { textureWidth: W / 3, textureHeight: H / 3, color: 0x6a6e72, clipBias: 0.003 }); refl.position.set(0, 0, -0.01); scene.add(refl); }
     const wetC = plane(80, 80, tmat(rep(TX.cobble.clone(), 36, 36), '#1e1e1e', { mid: '#4a4846' }), V3(0, 0, 0.002), V3(0, 0, 1), V3(0, 1, 0)); wetC.material.transparent = true; wetC.material.opacity = 0.78;
+    const nF = scene.children.length;   // the fountain's meshes are collected into FOUNTAIN below
     // the fountain: basin ring, water, a column with two bowls
     const STN = tmat(rep(TX.stone, 6, 1), '#4e483e', { mid: '#8a8272' });
     const lath = (pts, mat, pos, seg = 48) => { const lg = new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), seg); lg.rotateX(Math.PI / 2); const m = M(lg, mat, 0.006); m.position.copy(pos); return m; };
@@ -74,6 +77,7 @@ const SQUARE_SET = await (async () => {
     lath([[0, 0], [0.35, 0], [0.3, 0.3], [0.22, 1.3], [0.3, 1.4], [0.22, 1.5], [0.2, 2.3], [0, 2.3]], STN, V3(0, 0, 0.4));
     lath([[0, 0], [0.2, 0], [1.1, 0.25], [1.2, 0.35], [0.0, 0.2]], STN, V3(0, 0, 1.55)); lath([[0, 0], [0.12, 0], [0.6, 0.18], [0.65, 0.26], [0, 0.14]], STN, V3(0, 0, 2.45));
     for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + 0.4; const lion = M(geo(...ellipGeo(0.18, 0.14, 0.16)), STN, 0.004); lion.position.set(Math.cos(a) * 0.28, Math.sin(a) * 0.28, 1.15); }
+    for (const o of scene.children.slice(nF)) FOUNTAIN.add(o); scene.add(FOUNTAIN);
     // market stalls on a ring
     const goods = (k, x, y, a) => { const up = V3(Math.cos(a), Math.sin(a), 0);
       if (k === 0) for (let i = 0; i < 24; i++) { const ap2 = M(new THREE.SphereGeometry(0.06, 10, 8), i % 3 ? MT.red : MT.green, 0.002); ap2.position.set(x + (R0() - 0.5) * 1.4, y + (R0() - 0.5) * 0.4, 0.95 + R0() * 0.06); }
@@ -192,9 +196,11 @@ const SQUARE_SET = await (async () => {
   }
   adopt(n00);   // objects made when the file was included (spray, glints...)
   const show = v => { ROOT.visible = v; if (v && BG) { scene.background = BG; scene.fog = FOG; } };
-  return { root: ROOT, show, adopt, env, build, lighting, live: t => { spray(t); live(t); }, overlay: (t, o = {}) => { if (!ROOT.visible) return; pigeons(t); }, grade };
+  const fountain = { group: FOUNTAIN, get meshes() { const m = []; FOUNTAIN.traverse(o => { if (o.isMesh) m.push(o); }); return m; }, spray: SPRAY, show(v) { FOUNTAIN.visible = v; SPRAY.visible = v; }, spraying(v) { SPRAY.visible = v; } };
+  return { root: ROOT, show, adopt, fountain, env, build, lighting, live: t => { spray(t); live(t); }, overlay: (t, o = {}) => { if (!ROOT.visible) return; pigeons(t); }, grade };
 })();
 function squareBuild() { const n = scene.children.length; SQUARE_SET.env(); SQUARE_SET.build(); SQUARE_SET.lighting(); SQUARE_SET.adopt(n); }
+const SQUARE_FOUNTAIN = SQUARE_SET.fountain;   // { group, meshes, spray, show(bool), spraying(bool) }
 function squareShow(v) { SQUARE_SET.show(v); }   // hide/show the whole set (lights included) and put its background + fog on the scene
 const SQUARE_ROOT = SQUARE_SET.root;
 function squareLive(t) { SQUARE_SET.live(t); }
