@@ -349,14 +349,14 @@ shot(1.4, 3.83, 'school', (k, d) => {
   const base = add(POCKET, { lean: 0.06 });
   const keys = kWalk(0, 5, { T: 0.4, L: 0.58, base });
   // elbow bump: the torso twists so the right elbow leads into the push bar (k 0.3-0.5)
-  const bump = (tt, tw) => { const p0 = kAt(keys, tt); return [tt, add(p0, { twist: tw, RH: [0.12, -0.13, 0.88], poleR: [-0.7, -1.4, 0.3] }), 'io']; };
-  const kk = keys.filter(([tt]) => tt < 0.3 || tt > 0.9).concat([bump(0.42, -0.5), bump(0.62, -0.6), bump(0.86, -0.15)]).sort((x, y) => x[0] - y[0]);
+  const bump = (tt, tw, o = {}) => { const p0 = kAt(keys, tt); return [tt, add(p0, Object.assign({ twist: tw, RH: [0.06, -0.02, 1.18], RHc: CURL.fist, poleR: [1.4, -0.9, 0.25] }, o)), 'io']; };   /* forearm folded across the chest, the right elbow out front: it leads into the bar */
+  const kk = keys.filter(([tt]) => tt < 0.3 || tt > 0.9).concat([bump(0.4, -0.2), bump(0.52, -0.65), bump(0.58, -0.7, { lean: 0.15 }), bump(0.8, -0.3)]).sort((x, y) => x[0] - y[0]);
   K(k, [V3(2.12, 10.0, 0), Math.PI], kk, [[[0, 'calm'], [0.25, 'focus', 0.15], [0.8, 'calm', 0.3]], [1.4], [[0, 0, -0.3], [0.9, 0.5, -0.2]]]);
-  PROP.door.rotation.z = 1.6 * EASE.out(clamp((k - 0.56) / 0.25, 0, 1))   /* opens when his elbow reaches the bar: the elbow leads out through the gap */ - 0.95 * ss((k - 1.2) / 0.45) + 0.8 * EASE.back(clamp((k - 1.75) / 0.2, 0, 1));
+  PROP.door.rotation.z = 1.6 * EASE.out(clamp((k - 0.58) / 0.22, 0, 1))   /* opens when his elbow reaches the bar: the elbow leads out through the gap */ - 0.95 * ss((k - 1.2) / 0.45) + 0.8 * EASE.back(clamp((k - 1.75) / 0.2, 0, 1));
   const girl = PROP.kids[0]; girl._c.clear(); girl.home = [V3(2.85, 10.05, 0), Math.PI];   /* in the doorway behind him, not behind the leaf */
   const gw = CK.walkKeys(0.35, 0, 6, { L: 0.5, T: 0.42, base: P0({ LH: [0.05, 0.2, 0.9], LHc: CURL.hold }), arm: 0.6 });
   girl.keys = gw.filter(([tt]) => tt <= 1.55).concat([[1.8, PK(kAt(gw, 1.8), { RH: [0.5, -0.12, 1.12], RHc: CURL.open, RHr: 1.4, twist: -0.1 }), 'out'], [2.43, PK(kAt(gw, 2.4), { RH: [0.52, -0.1, 1.12], RHc: CURL.open, RHr: 1.4 })]]);
-  girl.face = [[[0, 'normal, level, dash'], [1.75, 'normal, raised, smile', 0.15]], [0.6, 2.1], [[0, 0, 0], [1.6, 0.3, 0.2]]]; showP(girl, true); CK.pose(girl, k);
+  girl.face = [[[0, 'normal, level, dash'], [1.75, 'normal, raised, smile', 0.15]], [0.6, 2.1], [[0, 0, 0], [1.6, 0.3, 0.2]]]; showP(girl, true); CK.pose(girl, k); if (k > 0.36 && k < 0.7) showP(girl, false);   /* out of the inside reverse */
   if (!window.SETDOOR10) { window.SETDOOR10 = []; scene.updateMatrixWorld(true); SETG.school.traverse(m => { if (m.isMesh && m.geometry && m.geometry.type === 'PlaneGeometry' && m !== PROP.doorHole) { const w = m.getWorldPosition(V3()); if (Math.abs(w.x - 1.58) < 0.03 && Math.abs(w.y - 10) < 0.05 && Math.abs(w.z - 1.05) < 0.05) window.SETDOOR10.push(m); } }); }
   window.SETDOOR10.forEach(m => m.visible = false);   /* the set's painted door at (1.58, 10): our hinged leaf replaces it (bodies poked through it) */
   students(k, [2]);   /* no.7 walked through the door */
@@ -664,7 +664,8 @@ shot(28.76, 30.27, 'driveway', (k, d) => {
   PROP.puddle.visible = true; PROP.puddle.position.set(J.hip.x + 0.5, J.hip.y, 0.012); PROP.puddle.scale.set(0.6 + 0.9 * m, 0.45 + 0.5 * m, 1);
   steam(k, J.hip.clone().add(V3(0.3, 0, 0.1)), [1.3, 0.5], 18, { size: 0.35, rise: 0.6, op: 0.5 });
   // Lilia sprints in from the lawn pulling her right glove off
-  const run = CK.walkKeys(0.35, 0, 5, { L: 0.85, T: 0.2, base: P0({ lean: 0.25, LH: [0.3, 0.05, 1.05], LHc: CURL.pinch, RH: [0.3, -0.12, 1.0], RHc: CURL.open }), arm: 0 });
+  const run = CK.walkKeys(0.35, 0, 3, { L: 0.8, T: 0.2, base: P0({ lean: 0.25, LH: [0.3, 0.05, 1.05], LHc: CURL.pinch, RH: [0.3, -0.12, 1.0], RHc: CURL.open }), arm: 0 });
+  { const e = run[run.length - 1]; run.push([e[0] + 0.3, P0({ hx: e[1].hx, LF: e[1].LF, RF: e[1].RF, hz: 0.72, lean: 0.35, hp: 0.3, LH: [0.3, 0.05, 1.0], LHc: CURL.pinch, RH: [0.3, -0.12, 0.95], RHc: CURL.open }), 'out']); }   /* she stops at the puddle's edge beside his shoulder and drops to a crouch (no running through him) */
   L(k, [V3(2.9, -0.1, 0), Math.PI + 0.75], run, [[[0, 'normal, raised, o']], [], [[0, 0, 0]]], { bareR: k > 0.9 });
   look(J.hc.clone().add(V3(1.4, -1.3, 0.9)), J.hc.clone().add(V3(0.5, 0, -0.1)), 26);
   over(() => popText(k, { t0: 0.2, dur: 1.2, text: '11:00', at: [W * 0.27, H * 0.24], px: 130, col: '#c8f0ff', ang: -0.08 }));
