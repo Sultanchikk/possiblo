@@ -23,7 +23,8 @@ Every shot of every film is made at the level of `proto/boxing/` (`look_test/59_
 - **Sets:** at the reference's realism (`docs/MOTION_RULES.md` §7, example `arena2.js`): clutter list first, ≥ 5 parallax layers, live details, depth of field.
 - **Editing:** the devices in `docs/MOTION_RULES.md` §4 (inserts, reaction close-ups, swooshes, impact frames, holds).
 - **Human logic:** idle, guard, steps and punches come from real motion capture (`docs/MOTION_RULES.md` §2b); the motion QA checks balance, legs, facing and reactions; a fresh frame critic (`docs/CRITIC.md`) checks every clip before the user sees it.
-- **Inner views:** `docs/INNER_VIEW.md` (sense view = the film's signature, control room = explanations; never an X-ray copy of the reference).
+- **Channel signatures (user, 2026-12-11):** every film uses the whole channel set in `docs/SIGNATURES.md` (cold-open freeze + title, VHS rewind, sticker fact, number odometer, explanations, action editing set, premise subscribe gag, closing turn to camera). A film's own special device is an occasional bonus.
+- **Inner views:** `docs/INNER_VIEW.md` (control room = explanations; a sense view can be a film's special device; never an X-ray copy of the reference).
 - **Check before showing:** full-size frames of every shot + a 3 fps strip of the chunk; fix every weak spot first; report the rest honestly.
 
 ## Start of a session

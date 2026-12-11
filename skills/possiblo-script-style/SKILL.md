@@ -48,6 +48,8 @@ These rules come from the two references measured on Dec 9 2026. Both have a med
   - real named public figures, brands or real tragedies with victims' names;
   - copying any competitor line, name or scene. Copy the engine, never the parts.
 
+**Channel signatures (user, 2026-12-11):** every script leaves room for the channel set in `docs/SIGNATURES.md`: a cold-open freeze on the climax with the title question, a time-jump card after it, a `FACT:` line for every sticker fact, spoken stat numbers for the odometer, a premise subscribe gag in the middle and at the end, and the closing question to the viewer. A film's own special device is optional.
+
 ## 2. The process (do not skip, do not reorder)
 0. **New film:** in the possiblo_cloud repo, run `python3 tools/new_film.py <slug> "<Title>" <genre>`. It creates `film/<slug>/` and points `film/CURRENT.md` at it. Never write a film's name into `CLAUDE.md` or `docs/`; the tool fails if the old one is still there. Outside the repo, for example on claude.ai, keep the same file names in one folder.
 1. **Premise card.** The user approves it before anything else. It has:

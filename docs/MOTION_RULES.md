@@ -64,7 +64,7 @@ Do not invent idle bounces, guards, steps and jabs: take them from real people. 
 | **Static camera** | each shot one framing with a slight drift; no shaky cam except the 0.3 s after impact | always |
 
 ## 5. Our fact device
-Inner views (what happens inside a character): `docs/INNER_VIEW.md` (chosen: sense view as the signature + control room for explanations). Number stamps for facts: `docs/FACT_DEVICE.md` (variant still open).
+Inner views (what happens inside a character): `docs/INNER_VIEW.md` (chosen: sense view as the signature + control room for explanations). Facts: the sticker fact (`docs/FACT_DEVICE.md`, variant A, chosen 2026-12-11). The whole channel set: `docs/SIGNATURES.md`.
 
 ## 6. Light "like 3D" (`proto/boxing/light3d.js`, `look_test/58_boks_svet3d.mp4`)
 Flat characters get 3D-looking light from their own silhouette. Every fighter is drawn into its own layer, then relit:
