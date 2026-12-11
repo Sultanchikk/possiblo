@@ -140,7 +140,12 @@ const SQUARE_SET = await (async () => {
     // lamp post + bunting
     const lp = cyl(0.07, 4, MT.dark, [3.4, -3.4, 2], 0.004, 10); lp.rotation.x = 0; lp.geometry = new THREE.CylinderGeometry(0.06, 0.09, 4, 10); lp.geometry.rotateX(Math.PI / 2); lp.children[0].geometry = lp.geometry;
     const lantern = M(new RoundedBoxGeometry(0.3, 0.3, 0.45, 2, 0.03), toon('#e8e0c0', '#6a6040', { rim: '#fff', rimAmt: 0.8 }), 0.004); lantern.position.set(3.4, -3.4, 4.2);
-    window.FLAGS = []; for (let i = 0; i < 26; i++) { const u = i / 25, p = V3(3.4, -3.4, 3.9).lerp(V3(-9, 10, 6), u); p.z -= Math.sin(u * Math.PI) * 1.2; const fl = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.3, 3), toon(['#d83a2a', '#f2c234', '#3a7ad8', '#3a9a4a'][i % 4], '#2a2020', { rimAmt: 0.3 })); fl.position.copy(p); fl.rotation.x = Math.PI; scene.add(fl); window.FLAGS.push(fl); }
+    // bunting: two strings sagging between the lamp post and house fronts, small cloth flags hanging from them
+    window.FLAGS = []; const strM = toon('#e8e2d4', '#6a6458', { rimAmt: 0.3 });
+    for (const [A, B, n] of [[V3(3.4, -3.4, 3.95), V3(-10.6, 8.2, 6.2), 30], [V3(3.4, -3.4, 3.95), V3(12.4, 7.6, 6.0), 26]]) {
+      const pts = []; for (let i = 0; i <= 40; i++) { const u = i / 40, p = A.clone().lerp(B, u); p.z -= Math.sin(u * Math.PI) * 1.1; pts.push(p); }
+      M(geo(...tubeGeo(pts, 0.008, 5)), strM, 0.002);
+      for (let i = 1; i < n; i++) { const u = i / n, p = A.clone().lerp(B, u); p.z -= Math.sin(u * Math.PI) * 1.1 + 0.15; const fl = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.3, 3), toon(['#d83a2a', '#f2c234', '#3a7ad8', '#3a9a4a'][i % 4], '#2a2020', { rimAmt: 0.3 })); fl.position.copy(p); fl.rotation.x = Math.PI; fl.userData.yaw = Math.atan2(B.y - A.y, B.x - A.x); scene.add(fl); window.FLAGS.push(fl); } }
   }
   function lighting() {
     const sky = new THREE.DirectionalLight(hex('#e8ecf0'), 1.5); sky.position.set(-6, -10, 20); sky.castShadow = true; sky.shadow.mapSize.set(4096, 4096); const sc = sky.shadow.camera; sc.left = sc.bottom = -20; sc.right = sc.top = 20; sc.far = 60; sky.shadow.bias = -0.0004; scene.add(sky);
@@ -152,7 +157,7 @@ const SQUARE_SET = await (async () => {
   const JETS = Array.from({ length: 4 }, (_, i) => i * Math.PI / 2 + 0.4);
   // spray as depth-tested 3D points (a 2D overlay drew the jets through the stone rim)
   const SPN = 4 * 60 + 90, SPP = new Float32Array(SPN * 3), SPG = new THREE.BufferGeometry(); SPG.setAttribute('position', new THREE.BufferAttribute(SPP, 3));
-  const SPRAY = new THREE.Points(SPG, new THREE.PointsMaterial({ color: hex('#eef6ff'), size: 0.1, transparent: true, opacity: 0.8, depthWrite: false })); scene.add(SPRAY);
+  const SPRAY = new THREE.Points(SPG, new THREE.PointsMaterial({ map: texCanvas(32, 32, (c) => { const gr = c.createRadialGradient(16, 16, 0, 16, 16, 15); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.5, 'rgba(235,245,255,0.6)'); gr.addColorStop(1, 'rgba(235,245,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, 32, 32); }), color: hex('#eef6ff'), size: 0.12, transparent: true, opacity: 0.8, depthWrite: false })); scene.add(SPRAY);
   function spray(t) { let n = 0; const r = rng(Math.floor(t * 30));
     for (const a of JETS) for (let k = 0; k < 60; k++) { const s = ((t * 0.9 + k / 60) % 1), d = 0.3 + s * 1.5, z = 1.15 + s * 0.9 - s * s * 1.45; SPP.set([Math.cos(a) * d + (r() - 0.5) * 0.03, Math.sin(a) * d + (r() - 0.5) * 0.03, Math.max(0.5, z)], n * 3); n++; }
     for (let k = 0; k < 90; k++) { const a = k / 90 * 6.283, s = (t * 1.2 + k * 0.37) % 1; SPP.set([Math.cos(a) * 0.66, Math.sin(a) * 0.66, 2.7 - s * 1.0], n * 3); n++; }
@@ -172,7 +177,7 @@ const SQUARE_SET = await (async () => {
       g.fillStyle = '#e8a040'; g.beginPath(); g.moveTo(s * 0.57, -s * (0.7 - peck)); g.lineTo(s * 0.7, -s * (0.66 - peck)); g.lineTo(s * 0.57, -s * (0.63 - peck)); g.fill();
       g.fillStyle = '#ff7a2a'; g.beginPath(); g.arc(s * 0.46, -s * (0.71 - peck), s * 0.035, 0, 7); g.fill(); g.restore(); } g.restore(); }
   function live(t) { for (const aw of STALLS) { const p = aw.geometry.attributes.position, b = aw.userData.base; for (let i = 0; i < p.count; i++) { const y = b[i * 3 + 1]; p.array[i * 3 + 2] = Math.sin(t * 3 + b[i * 3] * 2) * 0.03 * (0.65 - y) / 1.3; } p.needsUpdate = true; }
-    window.FLAGS.forEach((f, i) => { f.rotation.y = Math.sin(t * 4 + i) * 0.4; }); }
+    window.FLAGS.forEach((f, i) => { f.rotation.set(Math.PI + Math.sin(t * 4 + i) * 0.25, 0, f.userData.yaw || 0); }); }
   function grade(seed) {
     bg2.filter = 'brightness(0.7) contrast(2.2) blur(8px)'; bg2.clearRect(0, 0, W / 4, H / 4); bg2.drawImage(cv, 0, 0, W / 4, H / 4); bg2.filter = 'none';
     g.save(); g.globalCompositeOperation = 'screen'; g.globalAlpha = 0.2; g.drawImage(bloomC, 0, 0, W, H); g.restore();
