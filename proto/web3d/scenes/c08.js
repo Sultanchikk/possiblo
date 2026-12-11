@@ -58,16 +58,14 @@ const PLANKS = Array.from({ length: 6 }, (_, i) => M(new THREE.BoxGeometry(0.06,
 const IRON = toon('#565c68', '#0e1014', { rim: '#d8e2ff', rimAmt: 1.0, mid: '#2c3038' });
 // a dent in the iron forearm: a dark dished ellipse with 4 knuckle pits, glued to the forearm
 const DENT = new THREE.Group(); {   // a shallow fist-shaped dent: soft concave shading (shadow under the upper lip, lit lower rim), four knuckle troughs, a film of rain water
-  const tx = texCanvas(256, 320, (c, w, h) => { c.clearRect(0, 0, w, h);
-    const cx = w / 2, cy = h / 2, rx = w * 0.42, ry = h * 0.44;
-    c.save(); c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); c.clip();
-    let g2 = c.createLinearGradient(0, cy - ry, 0, cy + ry); g2.addColorStop(0, 'rgba(4,5,8,.92)'); g2.addColorStop(0.55, 'rgba(20,22,28,.7)'); g2.addColorStop(1, 'rgba(120,130,150,.55)'); c.fillStyle = g2; c.fillRect(0, 0, w, h);
-    for (let i = 0; i < 4; i++) { const kx = cx - rx * 0.62 + i * rx * 0.42, ky = cy - ry * 0.12 + (i === 0 || i === 3 ? ry * 0.06 : 0); const kg = c.createRadialGradient(kx, ky, 2, kx, ky, rx * 0.24); kg.addColorStop(0, 'rgba(0,0,0,.8)'); kg.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = kg; c.beginPath(); c.ellipse(kx, ky, rx * 0.2, ry * 0.2, 0, 0, Math.PI * 2); c.fill();
-      c.fillStyle = 'rgba(160,170,190,.18)'; c.beginPath(); c.ellipse(kx + rx * 0.06, ky + ry * 0.12, rx * 0.12, ry * 0.07, 0, 0, Math.PI * 2); c.fill(); }
-    const wg = c.createLinearGradient(0, cy + ry * 0.35, 0, cy + ry); wg.addColorStop(0, 'rgba(150,170,210,0)'); wg.addColorStop(0.35, 'rgba(150,170,210,.28)'); wg.addColorStop(1, 'rgba(190,205,235,.42)'); c.fillStyle = wg; c.fillRect(0, cy + ry * 0.35, w, ry);
-    c.restore();
-    c.strokeStyle = 'rgba(200,210,230,.55)'; c.lineWidth = 5; c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, -0.05, 3.19); c.stroke();
-    c.strokeStyle = 'rgba(0,0,0,.6)'; c.lineWidth = 6; c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 3.1, 6.34); c.stroke(); });
+  const tx = texCanvas(256, 320, (c, w, h) => { c.clearRect(0, 0, w, h);   /* a fist print: four overlapping knuckle pits in a row and the flat band of the fingers below them, no outline ring */
+    const cx = w / 2, cy = h / 2, r = rng(17);
+    for (let i = 0; i < 4; i++) { const kx = cx - w * 0.27 + i * w * 0.18 + (r() - 0.5) * 6, ky = cy - h * 0.12 + (i === 0 || i === 3 ? h * 0.025 : 0), kr = w * (0.12 + r() * 0.02);
+      const kg = c.createRadialGradient(kx, ky - kr * 0.25, 2, kx, ky, kr); kg.addColorStop(0, 'rgba(4,4,8,.85)'); kg.addColorStop(0.7, 'rgba(10,10,16,.55)'); kg.addColorStop(1, 'rgba(10,10,16,0)'); c.fillStyle = kg; c.beginPath(); c.arc(kx, ky, kr, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = 'rgba(190,200,220,.2)'; c.lineWidth = 2; c.beginPath(); c.arc(kx, ky, kr * 0.8, 0.7, 2.4); c.stroke(); }   /* lit lower lip of each pit */
+    const bg = c.createLinearGradient(0, cy, 0, cy + h * 0.2); bg.addColorStop(0, 'rgba(8,8,12,.5)'); bg.addColorStop(1, 'rgba(8,8,12,0)'); c.fillStyle = bg;
+    c.beginPath(); c.moveTo(cx - w * 0.36, cy); c.quadraticCurveTo(cx, cy + h * 0.03, cx + w * 0.36, cy); c.lineTo(cx + w * 0.3, cy + h * 0.17); c.quadraticCurveTo(cx, cy + h * 0.22, cx - w * 0.3, cy + h * 0.17); c.closePath(); c.fill();
+    for (let i = 0; i < 9; i++) { c.strokeStyle = 'rgba(20,20,26,.5)'; c.lineWidth = 2; const a = r() * 6.28, x0 = cx + (r() - 0.5) * w * 0.7, y0 = cy + (r() - 0.5) * h * 0.4; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0 + Math.cos(a) * 18, y0 + Math.sin(a) * 18); c.stroke(); } });   /* hairline cracks */
   const pl = new THREE.Mesh(new THREE.PlaneGeometry(0.14, 0.18), new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }));
   pl.rotation.z = Math.PI / 2; DENT.add(pl); scene.add(DENT); }
 
@@ -154,7 +152,7 @@ function setVey(t, on) { chdVis(VY, on); if (!on) return; castFace(VY, V_FACE, [
   // the dent and the missing slab
   const J = VY._c.get(t.toFixed(5)) || CK.rigC(VY, t); const el = J.elR, wr = J.wrR, d = wr.clone().sub(el);
   DENT.visible = t >= T.punch; if (DENT.visible) { const p = el.clone().addScaledVector(d, 0.35), nrm = ap(J.Mc, 1, 0, 0).addScaledVector(ap(J.Mc, 0, -1, 0), 0.6); nrm.addScaledVector(d.clone().normalize(), -nrm.dot(d.clone().normalize())); nrm.normalize();
-    DENT.position.copy(p).addScaledVector(nrm, 0.07 * 1.3 * 0.93 * J.s); DENT.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(d.clone().normalize(), nrm.clone().cross(d).normalize(), nrm)); DENT.scale.setScalar(J.s / 1.4); }
+    DENT.position.copy(p).addScaledVector(nrm, 0.07 * 1.3 * 0.93 * J.s); DENT.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(d.clone().normalize(), nrm.clone().cross(d).normalize(), nrm)); DENT.scale.setScalar(J.s / 1.1); }
 }
 function setBram(t, on) { chdVis(BR, on); if (!on) return; castFace(BR, B_FACE, [], t); BR._c.clear();
   const pun = t >= T.punch - 0.35; BR.held.R = pun || t < at('s002a') ? null : SKY; SKY.visible = t >= at('s002a'); BR.held.L = pun ? SKY : null; BR.grip = { R: !pun, L: pun };
@@ -316,7 +314,7 @@ function veyRoad(t, y0, speed) { VY.home = [V3(0.3, y0 + speed * (t - y0 * 0), t
 const VWALK = (t0, y0) => t => { const ph = (t - t0) * 1.6 * Math.PI, y = y0 + (t - t0) * 1.1; return { home: [V3(0.4, y, townZ(y)), Math.PI / 2], pose: PK(VB, { lean: 0.22, hz: 0.74 + 0.02 * Math.cos(2 * ph), hp: -0.15, LF: [0.25 * Math.sin(ph), 0.16], RF: [-0.25 * Math.sin(ph), -0.16], LFz: 0.08 * Math.max(0, Math.sin(ph)), RFz: 0.08 * Math.max(0, -Math.sin(ph)), LH: [0.1 - 0.15 * Math.sin(ph), 0.3, 0.7], RH: [0.1 + 0.15 * Math.sin(ph), -0.3, 0.7], LHc: CURL.relax, RHc: CURL.open }) }; };
 function veyOut(t, w) { const s = w(t); VY.home = s.home; VY.keys = [[0, s.pose]]; VY.s = 2.12; chdVis(VY, true); for (const m of VEY_CONC) m.material = IRON; castFace(VY, V_FACE, [], t); VY._c.clear(); CK.pose(VY, t);
   const J = CK.rigC(VY, t), el = J.elR, wr = J.wrR, d = wr.clone().sub(el), nrm = ap(J.Mc, 1, 0, 0).addScaledVector(ap(J.Mc, 0, -1, 0), 0.6); nrm.addScaledVector(d.clone().normalize(), -nrm.dot(d.clone().normalize())); nrm.normalize();
-  DENT.visible = true; DENT.position.copy(el.clone().addScaledVector(d, 0.35)).addScaledVector(nrm, 0.07 * 1.3 * 0.93 * J.s); DENT.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(d.clone().normalize(), nrm.clone().cross(d).normalize(), nrm)); DENT.scale.setScalar(J.s / 1.4);
+  DENT.visible = true; DENT.position.copy(el.clone().addScaledVector(d, 0.35)).addScaledVector(nrm, 0.07 * 1.3 * 0.93 * J.s); DENT.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(d.clone().normalize(), nrm.clone().cross(d).normalize(), nrm)); DENT.scale.setScalar(J.s / 1.1);
   chdSteam(t, [{ p: () => J.neck.clone(), n: 16, life: 1.6, rise: 1.0, spread: 0.25, size: 0.45, op: 0.3, jit: 0.9, seed: 8 }, { p: () => J.hip.clone(), n: 10, life: 1.4, rise: 0.9, spread: 0.2, size: 0.4, op: 0.25, jit: 0.7, seed: 12 }]);
   return J; }
 shot('s009', 0, (t, k) => {
@@ -328,7 +326,7 @@ shot('s009', 0, (t, k) => {
 shot('s010', 0, (t, k) => {
   useSet('town', 'rain_red'); hideAll(); const J = veyOut(t, VWALK(at('s009'), ROAD_Y));
   DENT.children[0].material.depthTest = false;
-  const p = DENT.position.clone(), nz = V3(0, 0, 1).applyQuaternion(DENT.quaternion), dx = V3(1, 0, 0).applyQuaternion(DENT.quaternion); look(p.clone().addScaledVector(nz, 0.75).addScaledVector(dx, 0.25 + 0.1 * k).add(V3(0, 0, 0.1)), p.clone(), 40);
+  const p = DENT.position.clone(), nz = V3(0, 0, 1).applyQuaternion(DENT.quaternion), dx = V3(1, 0, 0).applyQuaternion(DENT.quaternion); look(p.clone().addScaledVector(nz, 1.1).addScaledVector(dx, 0.3 + 0.1 * k).add(V3(0, 0, 0.12)), p.clone(), 36);   /* the whole forearm, wrist to elbow, with the dent in it */
   townOut(t, 16);
 
 });
