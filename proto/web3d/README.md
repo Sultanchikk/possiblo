@@ -41,3 +41,10 @@ Mac: Metal, about 0.1–0.5 s per frame. Cloud (or `GL=soft` on a Mac): software
 - Additive light shafts: use the fresnel shader of `scenes/metro.js` (soft edges); a plain additive cone washes out a low camera.
 - `const` reassignment inside a texture painter stops the whole page: watch for `[pageerror]` in the render log.
 - Yaw: Kirito faces `(cos yaw, sin yaw)`. Pick the yaw so that the main camera sees him 3/4 front.
+
+## Kirito's hands and pose fields (added 2026-12-11, absorb_touch)
+- Real hands under the white gloves: `setBare(ch, 'L'|'R', bool)`; parts `gl`, `th`, `th2`, `f<i>a/b`, `nl<i>`, `gcf` in `ch.o`; state in `ch.o.glL.userData.bare`.
+- Pose fields per side: `cL/cR` curl (a tight curl > 0.65 tucks the thumb), `ixL/ixR` index straight, `prL/prR` pronation, `wfL/wfR` wrist flex, `puL/puR` palm up (0..1), `wL/wR` world hand target `[x, y, z, weight]`, `LFz/RFz` foot height, `stepH`.
+- Globals a scene may set: `DUR`, `CALM = 1` (no fighter bounce), `K_BAND = false` (no head band), `SMEAR_MIN` (fast-hand smear threshold, 9 for scenes without strikes).
+- `kirVisible(ch, v)` shows/hides a whole character and keeps the bare/glove state, band and smear right.
+- Mouths: `'zigzag'` (EMO.angry) besides the others.
