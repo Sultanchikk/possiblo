@@ -55,7 +55,7 @@ const SKY = skyHammer(false), SNAP = skyHammer(true);
 const PIECE = new THREE.Group(); { const hm = M(geo(...capsuleGeo(0.19, 0.017, 0.017, 12, 3)), toon('#8a6a44', '#2e1e10', { mid: '#5a4228' }), 0.004); scene.remove(hm); PIECE.add(hm); scene.add(PIECE); }
 const SLAB = M(new THREE.BoxGeometry(0.55, 0.32, 0.09), CK.CONC(), 0.008);
 const PLANKS = Array.from({ length: 6 }, (_, i) => M(new THREE.BoxGeometry(0.06, 0.16, 0.9 + (i % 3) * 0.25), toon('#7a4a2a', '#2a1408', { rim: '#ffb070', mid: '#5a3420' }), 0.006));
-const IRON = CK.toonT('#4c525e', '#0c0e12', { map: CK.TX.steel, ts: 9, rim: '#c8d4ff', rimAmt: 1.0, mid: '#2a2e36', spec: 0.6, specCol: '#e8f0ff' });
+const IRON = toon('#565c68', '#0e1014', { rim: '#d8e2ff', rimAmt: 1.0, mid: '#2c3038' });
 // a dent in the iron forearm: a dark dished ellipse with 4 knuckle pits, glued to the forearm
 const DENT = new THREE.Group(); { const dm = toon('#2a2e36', '#0a0b0e', { rim: '#c8d0e0', rimAmt: 0.9 }); const d0 = M(geo(...ellipGeo(0.06, 0.08, 0.012, 18, 8)), dm, 0.004); scene.remove(d0); DENT.add(d0);
   for (let i = 0; i < 4; i++) { const p = M(geo(...ellipGeo(0.016, 0.017, 0.008, 10, 6)), toon('#121418', '#040506', { rim: '#ffffff', rimAmt: 0.6 }), 0.002); scene.remove(p); p.position.set(0.012, -0.045 + i * 0.03, 0.006); DENT.add(p); } scene.add(DENT); }
@@ -202,7 +202,7 @@ shot('s002c', 0, (t, k) => {
   useSet('forge', 'embers'); hideAll(); setBram(t, true); setVey(t, true); SLAB.visible = true; slab(t);
   anvil(clamp((t - T.take) / 0.5, 0, 1) * 0.6, false);
   const J = CK.rigC(VY, t);
-  if (k < 0.72) { const pa = ANV.clone().add(V3(0, 0, ANV_TOP)); look(pa.clone().add(V3(-0.75, 0.6, 0.5)), pa.clone().add(V3(0.05, -0.05, 0.12)), 28);
+  if (k < 0.72) { const pa = ANV.clone().add(V3(0, 0, ANV_TOP)); look(pa.clone().add(V3(-0.55, -0.85, 0.65)), pa.clone().add(V3(0.05, 0.05, 0.1)), 28);
     forgeOut(t, 4, { nailEmpty: true }); FX.touchCount(k, { t0: 0.12, at: pa, r: 150, color: 'grey', mode: 'spin', pace: 'snap', fadeAt: 0.7, labels: false }); }
   else { look(V3(3.4, 1.4, 1.2), V3(0.6, 4.4, 1.9), 20); chdSteam(t, [{ p: () => J.neck.clone(), n: 14, life: 1.2, rise: 0.8, spread: 0.2, size: 0.35, op: 0.3, jit: 0.8, seed: 4 }]); forgeOut(t, 5, { nailEmpty: true }); }
 });
@@ -232,7 +232,7 @@ shot('s002f', 0, (t, k) => {
   look(c.clone().add(V3(-0.15, -0.65, 0.32)), V3(0.6, 5.1, 0.08), 36);
   forgeOut(t, 8, { nailEmpty: true });
   if (k > 0.28) { const r = rng(5); g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 26; i++) { const kk = k - 0.28, x = W * 0.5 + (r() - 0.5) * 300 + (r() - 0.5) * 900 * kk, y = H * 0.75 - 200 * kk + 500 * kk * kk * r(); g.fillStyle = r() > 0.5 ? '#ffb050' : '#ff6a20'; g.globalAlpha = 1 - kk * 2; g.fillRect(x, y, 4, 4); } g.restore(); }
-  if (k < 0.4) { g.save(); g.globalAlpha = 0.25 * (1 - k / 0.4); g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); g.restore(); }
+
 });
 // s002g: outside: the forge window, the only warm square in the street, flares once and goes out. Then only rain.
 shot('s002g', 0, (t, k) => {
@@ -254,7 +254,7 @@ shot('s003', 0, (t, k) => {
 });
 function freeze(fn, tf) { fn(tf); g.save(); g.filter = 'saturate(0.35) contrast(1.05) brightness(1.9)'; satC.getContext('2d').drawImage(cv, 0, 0); g.drawImage(satC, 0, 0); g.restore(); g.save(); g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 10; g.strokeRect(30, 30, W - 60, H - 60); g.restore(); }
 shot('s003', 1.8, (t, k) => freeze(tf => { const fn = SH.find(s => s[1] === 's002a')[2]; fn(tf, 0.45); }, at('s002a', 0.45)));
-shot('s003', 2.35, (t, k) => freeze(tf => { const fn = SH.find(s => s[1] === 's002e')[2]; fn(tf, 0.32); }, at('s002e', 0.32)));
+shot('s003', 2.35, (t, k) => freeze(tf => { const fn = SH.find(s => s[1] === 's002d')[2]; fn(tf, 0.42); }, at('s002d', 0.42)));
 // s006: the morning after, outside: townsfolk behind a rope at the broken door, whispering, a shrug, a slow swing mimed; crows on the gutter. Push in.
 const FOLK_AT = [[5.6, -0.4, 2.2], [6.1, 0.4, 2.5], [6.4, 1.4, 2.9], [5.8, 2.6, 3.0], [6.6, 3.3, 3.2], [7.2, 0.0, 2.6], [7.0, 2.2, 3.0]];
 FOLK.forEach((f, i) => { const [x, y, yaw] = FOLK_AT[i]; f.home = [V3(x, y, 0), yaw]; const b = P0({ lean: 0.06 });
