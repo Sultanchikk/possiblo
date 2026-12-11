@@ -269,7 +269,7 @@ const SHOTS = [
   { id: 's009', a: 13.77, b: 15.87, set: 'forge', v: 'day', who: ['VH', 'CF', 'K'], cam: u => [VP.clone().add(V3(-0.95, 1.75, 1.55)), VP.clone().add(V3(0.0, -0.35, 1.12)), 34] },
   { id: 's010', a: 15.87, b: 16.7, set: 'forge', v: 'day', who: ['VH', 'CF'], dof: 1, cam: u => { const e = CF_TOY(curT); return [e.clone().add(V3(0.45, 0.62, 0.22)), e.clone().add(V3(-0.1, 0.0, 0.1)), 38]; } },
   { id: 's011', a: 16.7, b: 17.52, set: 'forge', v: 'day', who: ['VH', 'CF'], dof: 1, cam: u => { const p = PR.horse.position.clone(); return [p.clone().add(V3(0.32, 0.48, 0.26)), p, 40]; } },
-  { id: 's012', a: 17.52, b: 18.92, set: 'forge', v: 'day', who: ['LIL'], dof: 1, cam: u => [BOOK.clone().add(V3(0.2, -0.02, 0.5)), BOOK.clone().add(V3(0, 0.02, 0)), 40] },
+  { id: 's012', a: 17.52, b: 18.92, set: 'forge', v: 'day', who: ['LIL'], dof: 1, cam: u => [BOOK.clone().add(V3(0.2, 0.0, 0.46)), BOOK.clone().add(V3(0.035, 0.0, 0)), 34] },
   { id: 's013', a: 18.92, b: 20.4, set: 'forge', v: 'day', who: ['LIL'], cam: u => [LB.clone().add(V3(-0.25, -1.55, 1.2)), LB.clone().add(V3(0.3, 0.05, 0.92)), 28] },
   { id: 's014', a: 20.4, b: 21.8, set: 'forge', v: 'day', who: ['LIL'], dof: 1, cam: u => { const h = CK.rigC(LIL, 21.1).hc; return [h.clone().add(V3(-0.45, 0.95, 0.04)), h.clone().add(V3(0, 0, -0.02)), 36]; } },
   { id: 's015', a: 21.8, b: 23.25, set: 'forge', v: 'day', who: ['K', 'VH', 'LILH'], cam: u => [LB.clone().add(V3(-0.15, 0, 1.22)), V3(-1.6, 4.1, 1.0), 24] },
@@ -327,7 +327,7 @@ function renderFrame(t) {
   for (const [k, list] of Object.entries(ALLC)) for (const c of list) { c._c.clear(); const on = S.who.includes(k) || (k === 'LIL' && S.who.includes('LILH')); setVis(c, on); if (on) CK.pose(c, t); }
   if (S.who.includes('LILH')) setVis(LIL, false);
   if (S.who.includes('VH')) { BTOP.position.z = 0.16 - 0.07 * pump(t); BBAG.scale.z = 1 - 0.45 * pump(t); CK.pose(VH, t); }
-  if (S.who.includes('LIL') && t > 17.5 && t < 19.5) { const w = t < 18.9 ? tr(t, 17.62, 18.3) : tr(t, 19.0, 19.45), off = t < 18.9 ? ss((t - 18.32) / 0.22) : 0, pt = BOOK.clone().add(V3(0.045 + 0.1 * off, -0.07 + 0.12 * w + 0.1 * off, 0.05 + 0.05 * off)); CK.fit(LIL, 'R', t, pt, CK.palmAt(LIL, 'R'), 1); }
+  if (S.who.includes('LIL') && t > 17.5 && t < 19.5) { const w = t < 18.9 ? tr(t, 17.62, 18.3) : tr(t, 19.0, 19.45), off = t < 18.9 ? ss((t - 18.32) / 0.22) : 0, pt = BOOK.clone().add(V3(0.045 - 0.32 * off, -0.07 + 0.12 * w - 0.08 * off, 0.05 + 0.14 * off));   /* after the line the hand lifts back off the page so it reads */ CK.fit(LIL, 'R', t, pt, CK.palmAt(LIL, 'R'), 1); }
   props(t, S); sparks(S.set === 'forge' ? t : -9); puffs(t);
   const cm = S.cam(u); let pos = cm[0].clone(); if (S.shake) pos.add(V3(Math.sin(t * 7.3) * 0.02, Math.sin(t * 5.1 + 1) * 0.02, Math.sin(t * 6.2 + 2) * 0.015));
   look(pos, cm[1], cm[2], cm[3] || 0); cam.updateMatrixWorld();
