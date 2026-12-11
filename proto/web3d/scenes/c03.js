@@ -68,7 +68,7 @@ function K(k, home, keys, face, o = {}) {
     const hd = J.hc.distanceTo(SPREAD.uOrigin.value); faceMaterial(KC, clamp((rad - hd + 0.1) / 0.25, 0, 1), name === 'skin' ? prev : name);
     if (name === 'skin') faceMaterial(KC, 1 - clamp((rad - hd + 0.1) / 0.25, 0, 1), prev); }
   else { setMat('steel', null); SPREAD.uRadius.value = 0; faceMaterial(KC, 0, null); }
-  glassMode(window.NOGLASS ? 0 : (o.glass || 0)); SPREAD.uCloth.value = o.cloth ?? 0.88;
+  glassMode(window.NOGLASS ? 0 : (o.glass || 0)); SPREAD.uCloth.value = o.cloth ?? 0;
   return J;
 }
 function hideK() { VIS(KALL, false); MARK.hide(); }

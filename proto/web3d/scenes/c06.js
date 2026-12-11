@@ -206,7 +206,7 @@ S(0.0, 2.1, 'c06_s001', 'square', { cam: (t, u) => { const e = EASE.io(u), p = V
 // s002 over the shoulder from behind the hardware stall: Kirito and Lilia turn as the coat passes behind them
 S(2.1, 3.6, 'c06_s002', 'square', { cam: (t, u) => look(V3(-4.62, -6.15, 1.62), V3(-5.25, -3.9, 1.4), 30), dof: 2, fg: () => K_ALL().concat(C_ALL(lil), [book]) });
 // s003 THE REVEAL: low, below his chin; the head turns with a grind; grit trickles; push to the eyes
-S(3.6, 5.7, 'c06_s003', 'square', { cam: (t, u) => { const J = vAt(t), f = ap(J.Mh, 1, 0, 0); look(J.hc.clone().addScaledVector(f, 1.3 - 0.55 * EASE.io(u)).add(V3(0, 0, -0.42 + 0.2 * u)), J.hc.clone().add(V3(0, 0, 0.02)), 34 + 8 * EASE.io(u)); }, dof: 4, fg: () => C_ALL(vey) });
+S(3.6, 5.7, 'c06_s003', 'square', { cam: (t, u) => { const J = vAt(t), f = ap(J.Mh, 1, 0, 0), sdv = ap(J.Mh, 0, 1, 0); look(J.hc.clone().addScaledVector(sdv, 0.35).addScaledVector(f, 1.3 - 0.35 * EASE.io(u)).add(V3(0, 0, -0.42 + 0.2 * u)), J.hc.clone().add(V3(0, 0, 0.02)), 34 + 8 * EASE.io(u)); }, dof: 4, fg: () => C_ALL(vey) });
 // s004 profile track at hip height alongside him; the name pops
 S(5.7, 7.3, 'c06_s004', 'square', { cam: (t, u) => { const J = vAt(t), sd = V3(-VDIR.y, VDIR.x, 0); look(J.hip.clone().addScaledVector(sd, 3.4).addScaledVector(VDIR, 0.4).add(V3(0, 0, 0.1)), J.hip.clone().addScaledVector(VDIR, 0.4).add(V3(0, 0, 0.55)), 28); }, dof: 1,
   ov: (t) => popText(t, 5.85, 'VEY', (() => { const J = vAt(t); return FX.project(J.hc.clone().add(V3(0, 0, 0.45))); })(), 120) });
@@ -228,13 +228,13 @@ S(19.34, 20.2, 'c06_s010', 'square', { cam: (t, u) => look(V3(-1.15, -3.55, 0.6)
 // s010b insert: his stone fingers, half-open toward the child, close slowly on nothing; grit falls from the knuckles
 S(20.2, 20.74, 'c06_s010b', 'square', { cam: (t, u) => { const h = vey.hands.R.frame; look(h.Wr.clone().addScaledVector(h.n, -0.5).add(V3(0.0, 0, 0.12)), h.Wr.clone().addScaledVector(h.d, 0.1), 36); }, dof: 6, fg: () => C_ALL(vey) });
 // s011 wide pull-out: Vey small in an empty circle of cobbles; shutters rattle down; a cat runs
-S(20.74, 22.55, 'c06_s011', 'square', { cam: (t, u) => { const e = EASE.io(u); look(VE.clone().add(V3(-4.5 - 4 * e, -6 - 5 * e, 3 + 3 * e)), VE.clone().add(V3(0, 0, 0.9)), 24); } });
+S(20.74, 22.55, 'c06_s011', 'square', { cam: (t, u) => { const e = EASE.io(u); look(VE.clone().add(V3(3.2 + 2.5 * e, -4.2 - 3.5 * e, 3.0 + 3.0 * e)), VE.clone().add(V3(0, 0, 0.9)), 24); } });
 // s012 level close: his eyes harden; a new crack across the jaw with a tick; the mouth sets into the zigzag; the fountain soft behind
 S(22.55, 23.73, 'c06_s012', 'square', { cam: (t, u) => { const J = vAt(t), f = ap(J.Mh, 1, 0, 0); look(J.hc.clone().addScaledVector(f, 1.05 - 0.2 * u).add(V3(0, 0, -0.05)), J.hc.clone(), 38); }, dof: 5, fg: () => C_ALL(vey).concat([PARTS.crack]) });
 // s013 level close, slightly low: "Nobody touches me. So I touch everything."; grit falls from his lips on hard consonants
 S(23.73, 27.39, 'c06_s013', 'square', { cam: (t, u) => { const J = vAt(t), f = ap(J.Mh, 1, 0, 0), sd = ap(J.Mh, 0, 1, 0); look(J.hc.clone().addScaledVector(f, 1.15).addScaledVector(sd, 0.25).add(V3(0, 0, -0.22)), J.hc.clone(), 34); }, dof: 5, fg: () => C_ALL(vey).concat([PARTS.crack]) });
 // s014a TOUCH COUNT (Vey's, cold grey, 0.5 s): palm on the rim, 1-2-3, and the ring does not stop
-S(27.39, 27.95, 'c06_s014a', 'square', { cam: (t, u) => look(RIM.clone().add(V3(0.15, -0.75, 0.45)), RIM.clone().add(V3(0, 0, 0.03)), 34), dof: 6, fg: () => C_ALL(vey),
+S(27.39, 27.95, 'c06_s014a', 'square', { cam: (t, u) => look(RIM.clone().add(V3(0.6, -0.4, 0.45)), RIM.clone().add(V3(0, 0, 0.03)), 34), dof: 6, fg: () => C_ALL(vey),
   ov: (t) => FX.touchCount(t, { t0: 27.4, at: RIM.clone().add(V3(0, 0, 0.04)), r: 170, color: 'grey', pace: 'snap', mode: 'spin', tint: '#d8d4cc' }) });
 // s014 very low at the basin: the carved stone flows up his arm; he grows; the camera tilts up to keep the head
 S(27.95, 29.49, 'c06_s014', 'square', { cam: (t, u) => { const J = vAt(storyT(t)); look(V3(-1.2, -2.9, 0.22), J.hc.clone().lerp(J.hip, 0.35 - 0.3 * u), 22); }, dof: 0 });
@@ -326,14 +326,14 @@ function frameC06(tIn) {
     setMat('concrete', null); const J = CK.rigC(vey13, t); SPREAD.uOrigin.value.copy(J.hc.clone().add(ap(J.Mh, 0.0, -0.32, 0.05))); SPREAD.uSeam.value = 0;
     SPREAD.uRadius.value = 0.3 + 0.2 * EASE.io(clamp((t - 15.95) / 3.2, 0, 1)); }
   // cast: pose who is in this set, hide the rest
-  for (const [n, ch] of Object.entries(CASTS)) { const on = here.includes(n); if (!on) { showC(ch, false); continue; } }
+  for (const [n, ch] of Object.entries(CASTS)) { const on = here.includes(n) && !((n === 'kid' || n === 'kmom') && (t < 18.6 || t > 20.75)); if (!on) { showC(ch, false); continue; } }
   if (here.includes('vey')) { withLips(vey, VLINE, t); vey.ht = null;
     if (st >= TAKE0 - 0.05 && st < TAKE1) CK.hold(vey, 'R', (tt) => [RIM.clone().add(V3(-0.06, -0.02, 0.07 * vScale(tt))), ss((tt - TAKE0 + 0.05) / 0.12) * (1 - ss((tt - TAKE1 + 0.1) / 0.2))]);
     CK.pose(vey, st); vey.face = vey._face0; showC(vey, true); }
   if (here.includes('lil')) { CK.pose(lil, t); showC(lil, true); const h = lil.hands.L.frame; book.visible = true; book.position.copy(h.Wr).addScaledVector(h.d, 0.08).addScaledVector(h.n, 0.03); book.quaternion.setFromRotationMatrix(mul(CK.rigC(lil, t).Y, Ry(Math.PI / 2 - 0.4))); } else book.visible = false;
-  for (const n of ['vey13', 'vmom', 'bram', 'kid', 'kmom', 'kid2']) if (here.includes(n)) { const ch = CASTS[n]; CK.pose(ch, n === 'bram' ? t : t); showC(ch, true); }
-  balloon.visible = here.includes('kid') && t > 18.5; if (balloon.visible) { const h = kid.hands.L.frame, k = Math.max(0, t - 19.95); balloon.position.copy(h.Wr).add(V3(0.02 * k, 0.05 * k, 0.15 + 1.2 * k * k + 0.6 * k)); }
-  for (const f of FOLK) { const on = here.includes('folk') && t < 33.4 + (f.p0.x > -6 ? 0 : 0); if (!on) { showC(f, false); continue; } CK.pose(f, t); showC(f, true); }
+  for (const n of ['vey13', 'vmom', 'bram', 'kid', 'kmom', 'kid2']) if (here.includes(n) && !((n === 'kid' || n === 'kmom') && (t < 18.6 || t > 20.75))) { const ch = CASTS[n]; CK.pose(ch, n === 'bram' ? t : t); showC(ch, true); }
+  balloon.visible = here.includes('kid') && t > 18.6 && t < 23.5; if (balloon.visible) { if (!kid.hands.L.frame || t > 20.75) { kid._c.clear(); CK.pose(kid, Math.min(t, 19.95)); showC(kid, t <= 20.75); } const h = kid.hands.L.frame, k = Math.max(0, t - 19.95); balloon.position.copy(h.Wr).add(V3(0.02 * k, 0.05 * k, 0.15 + 1.2 * k * k + 0.6 * k)); }
+  for (const f of FOLK) { const on = here.includes('folk') && t < 33.4 && !(t > 20.74 && f.p0.distanceTo(VE) < 4.2); if (!on) { showC(f, false); continue; } CK.pose(f, t); showC(f, true); }
   if (Sh.set === 'square') squareState(t, st);
   if (Sh.set === 'forge') { const d = FORGE_LIVE.doorG; d.rotation.z = t < 52.95 ? 1.62 : 1.62 * (1 - EASE.in(clamp((t - 52.95) / 0.14, 0, 1))); }
   if (Sh.set === 'forge') sootAt(t); else for (const p of PARTS.puffs) p.sp.visible = false;

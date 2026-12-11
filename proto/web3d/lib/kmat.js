@@ -3,6 +3,7 @@
 // SPREAD.uSeam = 1 while spreading; faceMaterial(ch, u, name) turns the eyes. prev = the material he already is (or null = his own colours).
 // Back to skin (Lilia's touch): setMat('skin', 'brass') and grow uRadius from her touch: inside the front he is himself again, outside still brass.
 // One SPREAD per scene: one transforming character at a time. Materials: steel brass glass diamond tungsten meteor rubber ice wood concrete.
+// Clothes keep their own colour under a flood (user 2026-12-11: "the hoodie stays purple, the body takes the colour of what he turns into"): uCloth 0. Only skin (head, neck, bare hands, bare forearms) turns.
 // ---------------------------------------------------------------- KMAT: material palettes (cel base / mid / shade, spec, spec size, pattern)
 const KMAT = {
   skin:     null,
@@ -11,7 +12,7 @@ const KMAT = {
   glass:    { b: '#a8e2ee', m: '#6cb2c6', s: '#2c6278', sp: '#ffffff', k: 0.16, pat: 2, e: 0.3 },
   diamond:  { b: '#e4f4ff', m: '#9cbcdc', s: '#50709c', sp: '#ffffff', k: 0.22, pat: 3, e: 0.25 },
   tungsten: { b: '#7c7e86', m: '#55575f', s: '#26272d', sp: '#d8dbe4', k: 0.05, pat: 4, e: 0.35 },
-  meteor:   { b: '#98a0aa', m: '#5e656e', s: '#24282e', sp: '#f4f8ff', k: 0.09, pat: 5, e: 0.5 },
+  meteor:   { b: '#33363c', m: '#1e2024', s: '#0b0c0e', sp: '#dfe6f0', k: 0.07, pat: 5, e: 0.25 },   // black iron, the silver comes from the crosshatch (bible)
   rubber:   { b: '#e0503e', m: '#ac2e24', s: '#5e1410', sp: '#ffd0c4', k: 0.28, pat: 6, e: 0.0 },
   ice:      { b: '#d2eefc', m: '#94c6e6', s: '#4a84b8', sp: '#ffffff', k: 0.18, pat: 7, e: 0.2 },
   wood:     { b: '#c48a52', m: '#93603a', s: '#55331a', sp: '#f4d0a0', k: 0.0, pat: 8, e: 0 },
@@ -19,7 +20,7 @@ const KMAT = {
 };
 // shared uniforms of one transformation (every part of the character reads the same objects)
 const SPREAD = { uOrigin: { value: V3(0, 0, -9) }, uRadius: { value: 0 }, uPat: { value: 1 }, uMB: { value: hex('#ffffff') }, uMM: { value: hex('#ffffff') }, uMS: { value: hex('#ffffff') },
-  uSpec: { value: hex('#ffffff') }, uSpecK: { value: 0.1 }, uEnv: { value: 0.5 }, uPEnv: { value: 0 }, uSeam: { value: 1 }, uCloth: { value: 0.88 }, uPrev: { value: 0 } ,
+  uSpec: { value: hex('#ffffff') }, uSpecK: { value: 0.1 }, uEnv: { value: 0.5 }, uPEnv: { value: 0 }, uSeam: { value: 1 }, uCloth: { value: 0 }, uPrev: { value: 0 } ,
   uPB: { value: hex('#ffffff') }, uPM: { value: hex('#ffffff') }, uPS: { value: hex('#ffffff') }, uPSpec: { value: hex('#ffffff') }, uPSpecK: { value: 0 }, uPPat: { value: -1 },
   uArmA: { value: V3() }, uArmB: { value: V3() }, uArmC: { value: V3() }, uArmR: { value: 0 } };   // uArmR > 0: the front only takes inside the capsule shoulder A - elbow B - fingertip C (an arm turning, not the hip beside it)
 const NOISE_GLSL = `

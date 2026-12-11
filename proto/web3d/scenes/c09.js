@@ -119,7 +119,7 @@ const K_FACE9 = [[[0, 'normal, level, grim'], [at('s002', 1.6), 'normal, frown, 
   [at('s002', 1.0), at('s004', 0.8), at('s005', 5.5), at('s011', 1.4), at('s012', 4.0), at('s014', 0.6)], [[0, 0.2, -0.3], [T.look, 0.4, 0.2], [at('s004', 0.1), 0.8, 0.3], [T.brush - 0.3, 0.6, 0.3], [at('s008'), 0.5, 0.1], [T.turn - 0.1, -0.6, 0], [at('s012', 3.0), 0.5, 0.3], [at('s015'), 0, 0.8]]];
 CHD.kFace = K_FACE9; CHD.kTalk = [];
 // Lilia: sits on the crate in the shadow, notebook on her knees; stands into the moonlight for her line, points round the forge on "metal"
-const LSIT = P0({ hz: 0.48, lean: 0.12, hp: 0.15, LF: [0.38, 0.12], RF: [0.36, -0.12], LH: [0.3, 0.12, 0.6], RH: [0.32, -0.1, 0.62], LHc: CURL.hold, RHc: CURL.relax, LHr: 0.6 });
+const LSIT = P0({ hz: 0.48, lean: 0.12, hp: 0.15, LF: [0.38, 0.12], RF: [0.36, -0.12], LH: [0.24, 0.1, 0.66], RH: [0.25, -0.09, 0.67], LHc: CURL.hold, RHc: CURL.relax, LHr: 0.6 });
 const LST = P0({ LH: [0.12, 0.18, 0.85], LHc: CURL.hold, LHr: 0.8, RH: [0.05, -0.2, 0.74] });
 const LPT = PK(LST, { RH: [0.45, -0.3, 1.3], RHc: CURL.point, RHr: 0.3, twist: -0.25, hyw: -0.4 });
 LI.keys = [[0, LSIT], [at('s011') - 0.4, LSIT], [at('s011', 0.1), PK(LST, { hx: 0.25 }), 'io'], [at('s011', 1.3), PK(LST, { hx: 0.4 }), 'io'], [at('s011', 1.55), PK(LPT, { hx: 0.4 }), 'out'],
@@ -201,7 +201,7 @@ shot('s005', 0, (t, k) => {
     if (kk < 0.55) { chdVisK(KC, true); setK([kp, Math.atan2(1.85 - 2.8, 3.9 - 2.2)], [[0, add(KST, { lean: 0.18, hp: 0.3, LH: [0.0, 0.22, 0.75], RH: [0.0, -0.22, 0.75], cL: 0.9, cR: 0.9 })]]); if (KC.o.bareL) setBare(KC, 'L', false); kArmOnly(true); SPREAD.uRadius.value = 0; poseChar(KC, t); }
     else { chdVisK(KC, false); showMarks(KC, false); }
     chdVis(BR, true); BR.held.R = null; BR.held.L = null; HAM.visible = TONGS.visible = false; const st = kk > 0.6 ? ss((kk - 0.6) / 0.15) : 0, stroke = kk > 0.75 ? Math.sin(Math.PI * clamp((kk - 0.75) / 0.2, 0, 1)) : 0;
-    BR.home = [V3(CHALK_C.x - 0.2, CHALK_C.y - 0.85, 0), lerp(-0.4, Math.PI / 2, st)]; BR.keys = [[0, P0({ lean: 0.05, LH: [0.38 * st, 0.2, 0.75 + 0.9 * st + 0.15 * stroke], LHc: CURL.pinch, LHr: 1.2 * st, hp: -0.15 * st, poleL: [-0.4, 1, -0.3] })]];
+    BR.home = [V3(CHALK_C.x - 0.2, CHALK_C.y - 0.85, 0), lerp(-0.4, Math.PI / 2, st)]; BR.keys = [[0, P0({ lean: 0.05, LH: [0.36 * st, 0.18, 0.75 + 0.72 * st + 0.12 * stroke], LHc: CURL.pinch, LHr: 1.2 * st, hp: -0.15 * st, poleL: [-0.4, 1, -0.3] })]];
     castFace(BR, [[[0, 'normal, level, dash']], [], [[0, 0.3, 0.2]]], [], t); BR._c.clear(); CK.pose(BR, t);
   }, [1, 0.7]);
   BR.home = B_HOME; BR.held.R = HAM; BR.held.L = TONGS; FORGE_LIVE.chalkM.map = CH_TEX.full; FORGE_LIVE.view.map = FORGE_LIVE.views.red || FORGE_LIVE.view.map;
@@ -233,13 +233,14 @@ shot('s008', 0, (t, k) => {
   const r = rng(9); g.save(); g.fillStyle = 'rgba(240,236,226,.8)'; for (let i = 0; i < 16; i++) { const ph = (k * 0.35 + r()) % 1; g.fillRect(W * (0.25 + r() * 0.5), H * (0.1 + ph * 0.9), 3, 3); } g.restore();
 });
 // s009: memory: Bram taps memory-Kirito's iron arm: "Soft."; snap zoom on his jaw; SOFT scribbles out and rewrites as WEAK | insert on the horn: a bar bends round smooth, sparks; a quenched bar snaps
+const SIDE9 = 1;
 shot('s009', 0, (t, k) => {
   useSet('forge', 'fire'); hideAll(); FORGE_LIVE.doorG.rotation.z = 0.02;
   const kp = V3(ANV.x + 0.62, ANV.y - 0.25, 0); setK([kp, Math.PI - 0.3], [[0, add(KST, { LH: [0.4, 0.22, 0.95], cL: 1, lean: 0.12 })]]); chdVisK(KC, true); if (KC.o.bareL) setBare(KC, 'L', false);
   kArmOnly(true); setMat('iron', null); const J = rig('K', story(t)); SPREAD.uOrigin.value.copy(J.wrL); SPREAD.uRadius.value = 0.9; SPREAD.uSeam.value = 0; poseChar(KC, t); kMarks(t);
-  chdVis(BR, true); BR.held.R = null; BR.held.L = null; BR.home = B_HOME; BR.keys = [[0, P0({ lean: 0.12, hp: -0.05, LH: [0.5, 0.15, 1.0], LHc: CURL.point, poleL: [-0.4, 1, -0.4] })]]; castFace(BR, [[[0, 'normal, level, dash']], [], [[0, 0.5, 0.1]]], [talk('bram_08', at('s009', 0.2), 0.2, 0.7)], t); BR._c.clear(); CK.pose(BR, t);
+  chdVis(BR, true); BR.held.R = null; BR.held.L = null; BR.home = [B_HOME[0].clone().add(V3(0.38, -0.05, 0)), B_HOME[1] - 0.12]; BR.keys = [[0, P0({ lean: 0.12, hp: -0.05, LH: [0.5, 0.15, 1.0], LHc: CURL.point, poleL: [-0.4, 1, -0.4] })]]; castFace(BR, [[[0, 'normal, level, dash']], [], [[0, 0.5, 0.1]]], [talk('bram_08', at('s009', 0.2), 0.2, 0.7)], t); BR._c.clear(); CK.pose(BR, t);
   CK.fit(BR, 'L', t, J.elL.clone().lerp(J.wrL, 0.5).add(V3(0, 0, 0.04)), () => BR.hands.L.f[1][1].position.clone());
-  const z = EASE.snap(clamp((k - 0.7) / 0.15, 0, 1)); look(J.hc.clone().add(ap(J.Y, 1.3 - 0.5 * z, 0.55 - 0.2 * z, -0.1)), J.hc.clone().add(ap(J.Y, 0, 0.3 * (1 - z), -0.12)), 30 + 18 * z); GHOSTMARK.visible = false;
+  const z = EASE.snap(clamp((k - 0.7) / 0.15, 0, 1)); { const c0 = J.hc.clone().add(ap(J.Y, 0.55, SIDE9 * 2.1, -0.05)), t0 = J.hc.clone().add(ap(J.Y, 0.6, 0, -0.2)), c1 = J.hc.clone().add(ap(J.Y, 0.8, 0.35, -0.1)), t1 = J.hc.clone().add(ap(J.Y, 0, 0, -0.12)); look(c0.lerp(c1, z), t0.lerp(t1, z), 26 + 22 * z); } GHOSTMARK.visible = false;
   forgeOut(t, 9, { memory: true }); BR.held.R = HAM; BR.held.L = TONGS;
   if (k > 0.9) { const [x, y] = [W * 0.5, H * 0.18], s1 = clamp((k - 0.9) / 0.35, 0, 1), s2 = clamp((k - 1.4) / 0.4, 0, 1); g.save(); g.font = `900 120px ${FX.FONT.big}`; g.textAlign = 'center'; g.fillStyle = 'rgba(240,236,226,.92)';
     g.save(); g.beginPath(); g.rect(x - 260, y - 130, 520 * s1, 160); g.clip(); g.fillText('SOFT', x, y); g.restore();
@@ -394,7 +395,7 @@ const BIKE = new THREE.Group(); { const m = toon('#c8283a', '#5a0a14', { rim: '#
   for (const y of [-0.24, 0.24]) { const gr = M(geo(...capsuleGeo(0.08, 0.02, 0.02, 8, 2)), tm, 0.002); scene.remove(gr); segPlace(gr, HT.clone().add(V3(-0.04, y, 0.16)), HT.clone().add(V3(-0.04, y + Math.sign(y) * 0.08, 0.16))); BIKE.add(gr); }
   const ch = M(geo(...tubeGeo([V3(-0.52, 0.03, 0.35), V3(-0.05, 0.03, 0.4), V3(-0.05, 0.03, 0.25), V3(-0.52, 0.03, 0.3)], 0.006, 5)), cm, 0.001); scene.remove(ch); BIKE.add(ch); scene.add(BIKE); }
 const GLOWPRINT = new THREE.Mesh(new THREE.CircleGeometry(1, 24), new THREE.MeshBasicMaterial({ color: hex('#ff8a30'), transparent: true, opacity: 0.85 })); scene.add(GLOWPRINT);
-const OOZE = M(geo(...ellipGeo(1, 1, 0.3, 20, 10)), LAVAM, 0.01);
+const OOZE = M(geo(...ellipGeo(1, 1, 0.3, 20, 10)), LAVAM, 0.01); OOZE.castShadow = false; OOZE.receiveShadow = false;
 shot('s021', 0, (t, k) => {
   useSet('town', 'lava'); hideAll(); visG(GIANT, true); BIKE.visible = GLOWPRINT.visible = OOZE.visible = false;
   const gy0 = 120, wk = CK.walkKeys(at('s021') - 1.0, 0, 6, { L: 0.62, T: 1.25, sw: 0.14, base: P0({ hz: 0.7, lean: 0.14, hp: 0.12, stepH: 0.2, LH: [0.1, 0.36, 0.66], RH: [0.1, -0.36, 0.66], LHc: CURL.fist, RHc: CURL.fist }), lift: 0.05 });
@@ -403,9 +404,9 @@ shot('s021', 0, (t, k) => {
   if (k < 2.3) { const f = J.anR; GLOWPRINT.visible = true; GLOWPRINT.position.set(f.x, f.y, townZ(f.y) + 0.05); GLOWPRINT.scale.set(2.2, 3.4, 1);
     look(V3(f.x + 7, f.y - 14, townZ(f.y - 14) + 0.5), f.clone().add(V3(0, 0, 4)), 18); townOut(t, 22); }
   else if (k < 4.3) { const hc = J.hc, fw = ap(J.Mh, 1, 0, 0); look(hc.clone().addScaledVector(fw, 11).add(ap(J.Mh, 0, 2.0, 0.2)), hc.clone().add(ap(J.Mh, 0, 0.6, 0.5)), 40); townOut(t, 23); }
-  else if (k < 6.2) { const u = (k - 4.3) / 1.9, f = J.anL, bp = V3(f.x + 3.2, f.y - 2.5, townZ(f.y - 2.5)); BIKE.visible = true; const sink = ss((u - 0.25) / 0.7); BIKE.position.copy(bp).add(V3(0, 0, 0.05 - 0.55 * sink)); BIKE.rotation.set(Math.PI / 2 - 0.1 - 0.35 * sink, 0.2 * sink, 0.3);
-    OOZE.visible = true; OOZE.position.copy(bp).add(V3(-1.1 + 1.2 * u, 0.2, 0.0)); OOZE.scale.set(1.0 + 1.3 * u, 0.8 + 1.1 * u, 0.6 + 0.9 * u);
-    look(bp.clone().add(V3(3.0, -3.2, 1.0)), bp.clone().add(V3(0, 0, 0.4)), 30); townOut(t, 24); }
+  else if (k < 6.2) { const u = (k - 4.3) / 1.9, f = CK.rigC(GIANT, at('s021', 4.3)).anL.clone(), bp = V3(clamp(f.x + 3.2, -2.8, 2.8), f.y - 2.5, townZ(f.y - 2.5)); BIKE.visible = true; const sink = ss((u - 0.25) / 0.7); BIKE.position.copy(bp).add(V3(0, 0, 0.05 - 0.55 * sink)); BIKE.rotation.set(Math.PI / 2 - 0.1 - 0.35 * sink, 0.2 * sink, 0.3);
+    OOZE.visible = true; OOZE.position.copy(bp).add(V3(-1.1 + 1.2 * u, 0.2, -0.24 * (0.6 + 0.9 * u))); OOZE.scale.set(1.0 + 1.3 * u, 0.8 + 1.1 * u, 0.6 + 0.9 * u);
+    GIANT._c.clear(); CK.poseGiant(GIANT, t); look(bp.clone().add(V3(-1.6, -4.4, 1.2)), bp.clone().add(V3(-0.3, 0, 0.5)), 30); townOut(t, 24); }
   else { const u = EASE.io((k - 6.2) / 1.76), base = V3(0, 20, townZ(20));
     kPose(t, [base.clone().add(V3(0.6, 0, 0)), Math.PI / 2], [[0, add(KH, { hp: -0.35, LH: [0.04, 0.22, 0.73], cL: 0.6 })]]);
     LI.home = [base.clone().add(V3(-0.5, 0.1, 0)), Math.PI / 2]; LI.keys = [[0, PK(LST, { hp: -0.35 })]]; lilia(t); LI.home = [L_BENCH, L_YAW]; LI.keys = LIKEYS;
@@ -422,5 +423,6 @@ function renderFrame(t) {
   fn(t, k);
 }
 GLV.L = makeGlove(); GLV.R = makeGlove(); gloveHide(GLV.L); gloveHide(GLV.R);
+//QACK.qa([[BR, at('s005'), at('s005', 3.0)], [BR, at('s009'), at('s011')], [BR, at('s012'), at('s014')], [LI, 0, DUR]], 0, 0, t => renderFrame(t), 6);
 renderFrame(0);
 window.renderFrame = renderFrame; window.DUR = DUR; window.READY = true;
