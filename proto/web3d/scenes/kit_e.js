@@ -117,14 +117,15 @@ const HEATM = new THREE.ShaderMaterial({ uniforms: HEATU, transparent: true, dep
       vec3 c = mix(vec3(0.62, 0.06, 0.02), vec3(1.0, 0.42, 0.06), uK); c = mix(c, vec3(1.0, 0.86, 0.5), uK * uK * 0.45 * (1.0 - f));
       c *= 1.0 + 0.6 * uK * (1.0 - f) + 0.25 * sin(vW.z * 90.0 + vW.x * 40.0) * uK;
       gl_FragColor = vec4(c, m * uA * mix(0.55, 0.92, uK) * (0.75 + 0.25 * (1.0 - f))); }` });
-const HEAT_PARTS = ['uaL', 'faL', 'cuffL', 'glL', 'thL', 'th2L', 'f0aL', 'f0bL', 'f1aL', 'f1bL', 'f2aL', 'f2bL', 'f3aL', 'f3bL'];
+const HEAT_PARTS = ['glL',   // hands only: the sleeve keeps its colour (user rule); shells inflated 4% so they don't z-fight
+  'thL', 'th2L', 'f0aL', 'f0bL', 'f1aL', 'f1bL', 'f2aL', 'f2bL', 'f3aL', 'f3bL'];
 const HEATS = HEAT_PARTS.map(k => { const m = new THREE.Mesh(KC.o[k].geometry, HEATM); m.visible = false; m.renderOrder = 5; scene.add(m); return [k, m]; });
 const HEATT = new THREE.Mesh(TOFFEE.geometry, HEATM); HEATT.visible = false; HEATT.renderOrder = 5; scene.add(HEATT);
 const HEATUR = { uO: { value: V3() }, uR: { value: 0 }, uK: { value: 0 }, uA: { value: 0 } };
 const HEATMR = HEATM.clone(); HEATMR.uniforms = HEATUR;
 const HEATSR = HEAT_PARTS.map(k => k.replace(/L$/, 'R')).map(k => { const m = new THREE.Mesh(KC.o[k].geometry, HEATMR); m.visible = false; m.renderOrder = 5; scene.add(m); return [k, m]; });
-function placeHeatR(on) { for (const [k, m] of HEATSR) { const o = KC.o[k]; m.visible = on && o.visible; if (m.visible) { m.position.copy(o.position); m.quaternion.copy(o.quaternion); m.scale.copy(o.scale); } } }
-function placeHeat(on) { for (const [k, m] of HEATS) { const o = KC.o[k]; m.visible = on && o.visible; if (m.visible) { m.position.copy(o.position); m.quaternion.copy(o.quaternion); m.scale.copy(o.scale); } }
+function placeHeatR(on) { for (const [k, m] of HEATSR) { const o = KC.o[k]; m.visible = on && o.visible; if (m.visible) { m.position.copy(o.position); m.quaternion.copy(o.quaternion); m.scale.copy(o.scale).multiplyScalar(1.04); } } }
+function placeHeat(on) { for (const [k, m] of HEATS) { const o = KC.o[k]; m.visible = on && o.visible; if (m.visible) { m.position.copy(o.position); m.quaternion.copy(o.quaternion); m.scale.copy(o.scale).multiplyScalar(1.04); } }
   HEATT.visible = on && TOFFEE.visible; if (HEATT.visible) { HEATT.position.copy(TOFFEE.position); HEATT.quaternion.copy(TOFFEE.quaternion); } }
 function setKVis(v) { for (const o of KPARTS) o.visible = v; HAMMER.visible = v; if (v) { setBare(KC, 'L', true); setBare(KC, 'R', false); KC.o.nl0L.material = GLASSM; for (const n of ['band', 'tail1', 'tail2']) if (KC.o[n]) KC.o[n].visible = false; } if (!v) { for (const m of Object.values(MARKS)) m.visible = false; if (KC.marks) showMarks(KC, false); TOFFEE.visible = false; } }
 
