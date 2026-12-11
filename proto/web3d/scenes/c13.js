@@ -9,6 +9,7 @@ const { P0, PK, CURL } = CK;
 //#include sets/town.js
 //#include sets/river.js
 K_BLIND = false; K_BAND = false; CALM = 1;
+FORGE_VARIANTS.day = Object.assign({}, FORGE_VARIANTS.day, { bar: 0 });   // one hot bar only: the blade Kirito works (the set's hearth bar doubled it)
 DUR = 51.1;   // 45.08 of the chunk + the end card
 let curT = 0;
 const env = (t, a, b, r = 0.15) => ss((t - a) / r) * (1 - ss((t - b) / r));
@@ -24,15 +25,18 @@ buildTown(); buildVolcano(); townLights(); grab('town');
 buildRiver(); riverLights(); grab('river');
 let curSet = null, curVar = null;
 function useSet(name, variant) {
-  if (curSet !== name) { for (const k in SETS) for (const o of SETS[k]) o.visible = k === name; curSet = name; curVar = null; }
+  if (curSet !== name) { for (const k in SETS) for (const o of SETS[k]) o.visible = k === name; forgeShow(false); townShow(false); riverShow(false);   // the set roots (sets/*.js xShow) also switch fog and sky
+    if (name === 'forge') forgeShow(true); else if (name === 'town') townShow(true); else riverShow(true); curSet = name; curVar = null; }
   if (curVar !== variant) { curVar = variant;
     if (name === 'forge') { forgeSetVariant(variant); FORGE_LIVE.hammer.visible = false; if (variant === 'ext_dusk') sunriseLane(); }
     else if (name === 'town') townSetVariant(variant);
-    else { riverSetVariant(variant); for (const m of RIVER_LIVE.hill) m.visible = false; RIVER_LIVE.lights.hillGlow.visible = false; RIVER_LIVE.seamM.visible = false; } }
+    else { riverSetVariant(variant); RIVER_ROOT.traverse(m => { if (m.isMesh && /Dodecahedron|Cone/.test(m.geometry.type) && m.getWorldPosition(V3()).y < -20) m.visible = false; });   // rubble past the bridge end floats in the low river shot (s004)
+      for (const m of RIVER_LIVE.hill) m.visible = false; RIVER_LIVE.lights.hillGlow.visible = false; RIVER_LIVE.seamM.visible = false; } }
 }
 // the lane at sunrise: the dusk variant re-lit warm and low from the right, a gold sky
 const SUN_SKY = texCanvas(64, 512, (c, w, h) => { const g2 = c.createLinearGradient(0, 0, 0, h); [[0, '#5a7aaa'], [0.38, '#b8c4d8'], [0.5, '#ffd8a8'], [0.56, '#f0b080'], [1, '#5a4a48']].forEach(([u, col]) => g2.addColorStop(u, col)); c.fillStyle = g2; c.fillRect(0, 0, w, h); });
-function sunriseLane() { FORGE_LIVE.skyM.map = SUN_SKY; FORGE_LIVE.skyM.needsUpdate = true; scene.background = hex('#e8c8a0'); scene.fog.color = hex('#d8b898'); scene.fog.density = 0.02;
+function sunriseLane() { FORGE_ROOT.traverse(m => { if (m.isMesh && m.geometry.type === 'CylinderGeometry' && m.geometry.parameters.radiusTop >= 140) m.visible = false; });   // the painted night mountain band: off at sunrise
+  FORGE_LIVE.skyM.map = SUN_SKY; FORGE_LIVE.skyM.needsUpdate = true; scene.background = hex('#e8c8a0'); scene.fog.color = hex('#d8b898'); scene.fog.density = 0.02;
   const L = FORGE_LIVE.lights; L.sky.color = hex('#ffd09a'); L.sky.intensity = 2.6; if (L.laneLamp) L.laneLamp.intensity = 0; if (L.doorGlow) L.doorGlow.intensity = 40; FORGE_LIVE.oppWins.forEach(m => m.visible = false); }
 // ================================================================ Kirito (no gloves; right sleeve pushed up: the silver-black crack line from knuckle to elbow)
 const KC = makeChar('K'); setBare(KC, 'L', true); setBare(KC, 'R', true);
@@ -104,11 +108,11 @@ function drawPage(write, under, empty) { const c = PAGE.getContext('2d'), w = 76
   PAGE_T.needsUpdate = true; }
 PR.book = (() => { const g2 = new THREE.Group(); scene.add(g2); const cov = toon('#2a5a8a', '#10243a', { rim: '#c8e0ff', rimAmt: 0.6 });
   const back = M(new THREE.BoxGeometry(0.22, 0.3, 0.012), cov, 0.003); g2.add(back); const pg = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.28), new THREE.MeshBasicMaterial({ map: PAGE_T })); pg.position.z = 0.0065; g2.add(pg); return g2; })();
-PR.pencil = M(geo(...capsuleGeo(0.15, 0.006, 0.004)), toon('#e8b020', '#8a5a08', { rim: '#fff' }), 0.002);
+PR.pencil = M(geo(...capsuleGeo(0.13, 0.0042, 0.003)), toon('#e8b020', '#8a5a08', { rim: '#fff' }), 0.002);
 PR.button = (() => { const g2 = new THREE.Group(); scene.add(g2); const base = M(new THREE.CylinderGeometry(0.16, 0.17, 0.05, 32).rotateX(Math.PI / 2), toon('#2a2a30', '#0a0a0c', { rim: '#ffd0b0' }), 0.004); g2.add(base); base.position.z = 0.025;
   const capM = toon('#e8242e', '#7a0a12', { rim: '#ffffff', rimAmt: 1, mid: '#b81420' }); const cap = M(geo(...ellipGeo(0.13, 0.13, 0.05, 32, 12, (x, y, z) => [x, y, Math.max(z, -0.01)])), capM, 0.004); g2.add(cap); cap.position.z = 0.06; g2.userData.cap = cap;
   const lbl = texCanvas(256, 128, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = '#ffffff'; c.font = 'bold 40px "PB Inter", Arial'; c.textAlign = 'center'; c.fillText('SUBSCRIBE', w / 2, 78); });
-  const lp = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.1), new THREE.MeshBasicMaterial({ map: lbl, transparent: true, depthWrite: false })); lp.position.z = 0.112; cap.add(lp); lp.position.set(0, 0, 0.052); lp.rotation.z = Math.PI; g2.position.copy(BTN); return g2; })();
+  const lp = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.1), new THREE.MeshBasicMaterial({ map: lbl, transparent: true, depthWrite: false })); lp.position.z = 0.112; cap.add(lp); lp.position.set(0, 0, 0.052); lp.rotation.z = Math.PI / 2;   /* reads upright from the bench-side cameras */ g2.position.copy(BTN); return g2; })();
 PR.stool = (() => { const st = toon('#5a3a22', '#1c0e06', { rim: '#ffb070', mid: '#40281a' }); const s0 = M(new THREE.CylinderGeometry(0.17, 0.17, 0.05, 18).rotateX(Math.PI / 2), st, 0.006); s0.position.set(LB.x - 0.08, LB.y, 0.48);
   for (let k = 0; k < 3; k++) { const a = k * 2.09; M(geo(...capsuleGeo(0.48, 0.018, 0.018)), st, 0.004).position.set(LB.x - 0.08 + Math.cos(a) * 0.12, LB.y + Math.sin(a) * 0.12, 0); } return s0; })();
 // the left glove on Bram's nail, dusty; later the cooled blade hangs beside it
@@ -123,7 +127,9 @@ GLOVE.position.copy(FORGE_NAIL).add(V3(-0.05, -0.05, -0.12)); GLOVE.rotation.set
 const SOFT = plane(0.5, 0.22, new THREE.MeshBasicMaterial({ map: texCanvas(512, 224, (c, w, h) => { c.clearRect(0, 0, w, h); c.font = 'bold 120px "Comic Sans MS", "Chalkboard", cursive'; c.textAlign = 'center'; c.fillStyle = 'rgba(240,236,226,.9)'; c.fillText('SOFT.', w / 2, 160);
   c.globalCompositeOperation = 'destination-out'; const r = rng(3); for (let i = 0; i < 1400; i++) { c.fillStyle = `rgba(0,0,0,${r() * 0.6})`; c.fillRect(r() * w, r() * h, 1 + r() * 3, 1 + r() * 2); } }), transparent: true, depthWrite: false }), V3(FORGE_NAIL.x + 0.02, FORGE_Y1 - 0.013, 1.72), V3(0, -1, 0));
 SETS.forge.push(SOFT, GLOVE, PR.button, PR.stool);
-const BLADE_ON_NAIL = FORGE_NAIL.clone().add(V3(0.16, -0.03, -0.2));
+const BLADE_ON_NAIL = FORGE_NAIL.clone().add(V3(0.34, -0.03, -0.16));   // on its own nail, clear of the glove
+SETS.forge.push(M(new THREE.CylinderGeometry(0.006, 0.006, 0.06, 6).rotateX(Math.PI / 2), toon('#3a3a40', '#0a0a0c', { rim: '#ffffff' }), 0.002));
+SETS.forge[SETS.forge.length - 1].position.copy(FORGE_NAIL).add(V3(0.34, -0.03, 0));
 // town: a bent steel lamp post from round one with a flower basket; a ladder, a roofer, a kid with nails; fresh timber
 before = new Set(scene.children);
 const TW = {};
@@ -140,10 +146,10 @@ const TW = {};
   for (let k = 1; k < 12; k++) { const u = k / 12; forgeRod(V3(-4.6 - 0.82 * u, ly - 0.22, townZ(ly) + 4.4 * u), V3(-4.6 - 0.82 * u, ly + 0.22, townZ(ly) + 4.4 * u), 0.018, wd, 0.003); }
   for (let k = 0; k < 6; k++) box(1.8, 0.16, 0.05, wd, [-3.9, 9.3 + k * 0.05, townZ(9.3) + 0.03 + k * 0.05], 0.004);
   TW.ladderY = ly; }
-TW.roofer = CK.townsfolk(81, { umbrella: false, female: false, home: [V3(-4.95, TW.ladderY + 0.05, townZ(TW.ladderY) + 2.6), Math.PI], keys: CK.hammerKeys(P0({ lean: 0.1, LH: [0.3, 0.2, 1.3], LHc: CURL.grip }), [2.3, 2.62, 2.94], { hit: [0.42, -0.08, 1.55], up: [0.15, -0.3, 1.95] }),
+TW.roofer = CK.townsfolk(81, { umbrella: false, female: false, home: [V3(-4.95, TW.ladderY + 0.05, townZ(TW.ladderY) + 2.6), Math.PI], keys: CK.hammerKeys(P0({ lean: 0.1, LH: [0.3, 0.2, 1.3], LHc: CURL.grip }), [2.3, 2.62, 2.94], { hit: [0.42, -0.08, 1.5], up: [0.15, -0.3, 1.78] }),
   face: [[[0, 'normal, level, smile']], [2.5], []] });
 TW.roofer.held.R = CK.hammerProp(); TW.roofer.grip = { R: true };
-TW.kid = CK.person('child', { id: 'T', home: [V3(-3.9, TW.ladderY - 0.6, townZ(TW.ladderY - 0.6)), Math.PI - 0.4], keys: [[0, P0({ RH: [0.1, -0.12, 1.55], RHc: CURL.pinch, LH: [0.05, 0.22, 0.7], hp: -0.5 })]], face: [[[0, 'happy, raised, smile']], [2.8], [[0, 0, 0.8]]] });
+TW.kid = CK.person('child', { id: 'T', home: [V3(-3.9, TW.ladderY - 0.6, townZ(TW.ladderY - 0.6)), Math.PI - 0.4], keys: [[0, P0({ hz: 0.76, RH: [0.22, -0.16, 1.22], RHc: CURL.pinch, LH: [0.05, 0.22, 0.7], hp: -0.5 })]], face: [[[0, 'happy, raised, smile']], [2.8], [[0, 0, 0.8]]] });
 SETS.town.push(...scene.children.filter(o => !before.has(o) && o.isMesh));
 // ================================================================ the stone hill in the river (same cooled giant as c12), moss now growing in its cracks
 const GI = CK.lavaGiant({ home: [V3(-17.6, 3.2, -10.9), 0.14], keys: [[0, P0({ idle: 0, hz: 0.78, lean: 0.62, hp: 0.5, twist: 0.1, roll: -0.08, LF: [0.1, 0.16], RF: [-0.05, -0.16],
@@ -164,8 +170,8 @@ for (const m of [...GI.all, ...GI.lumps.map(L => L.m)]) if (!SETS.river.includes
 const KIDS = [];
 { const spots = [[SUM.x + 1.2, SUM.y + 2.6, 'climb', 0], [SUM.x - 0.6, SUM.y + 3.6, 'climb', 0.5], [SUM.x, SUM.y, 'sit', 0]];
   spots.forEach(([x, y, kind, ph], i) => { const z = topAt(x, y), yaw = kind === 'sit' ? 0.14 + 1.9 : Math.atan2(SUM.y - y, SUM.x - x);
-    const keys = kind === 'sit' ? [[0, P0({ hz: 0.34, lean: 0.1, LF: [0.32, 0.12], RF: [0.3, -0.12], LH: [0.1, 0.25, 0.42], RH: [0.1, -0.25, 0.42], LHc: CURL.relax, RHc: CURL.relax, hp: -0.15 })]]
-      : (t => { const c = Math.sin((t + ph) * Math.PI * 2 * 0.9); return P0({ hz: 0.62, lean: 0.7, hp: -0.4, LH: [0.42, 0.18, 0.9 + 0.12 * c], RH: [0.42, -0.18, 0.9 - 0.12 * c], LHc: CURL.grip, RHc: CURL.grip, LF: [-0.1 + 0.08 * c, 0.1], RF: [-0.1 - 0.08 * c, -0.1], LFz: 0.08 * Math.max(0, c), RFz: 0.08 * Math.max(0, -c), poleL: [-0.2, 1, -1], poleR: [-0.2, -1, -1] }); });
+    const keys = kind === 'sit' ? [[0, P0({ hz: 0.34, lean: 0.1, LF: [0.32, 0.12], RF: [0.3, -0.12], LH: [0.28, 0.17, 0.8], RH: [0.28, -0.17, 0.8], LHc: CURL.relax, RHc: CURL.relax, hp: -0.15 })]]
+      : (t => { const c = Math.sin((t + ph) * Math.PI * 2 * 0.9); return P0({ hz: 0.62, lean: 0.7, hp: -0.4, LH: [0.42, 0.18, 0.9 + 0.12 * c], RH: [0.42, -0.18, 0.9 - 0.12 * c], LHc: CURL.grip, RHc: CURL.grip, LF: [-0.1 + 0.08 * clamp((c - 0.3) / 0.7, 0, 1), 0.1], RF: [-0.1 + 0.08 * clamp((-c - 0.3) / 0.7, 0, 1), -0.1], ...(c > 0.0 ? { _stepL: [[0, 0], [1, 0], 0] } : {}), ...(c < 0.0 ? { _stepR: [[0, 0], [1, 0], 0] } : {}),   /* a planted foot does not slide */ LFz: 0.08 * Math.max(0, c), RFz: 0.08 * Math.max(0, -c), poleL: [-0.2, 1, -1], poleR: [-0.2, -1, -1] }); });
     KIDS.push(CK.person('child', { id: 'K' + i, s: 0.62 + i * 0.03, home: [V3(x, y, z), yaw], keys, face: [[[0, kind === 'sit' ? 'happy, raised, smile' : 'normal, raised, smile']], [7.6 + i * 0.4], [[0, 0, 0.6]]] })); }); }
 // ================================================================ the forge cast
 // Vey at the bellows (human, bare hands, the concrete patch on his collarbone): pumps too hard, ash in his face, a child brings him a broken toy horse
@@ -174,21 +180,21 @@ const pump = t => { const k = t < 14.25 ? (t - 13.77) * 2.4 : t < 15.9 ? 1.15 + 
 const BEL_END = () => BEL.localToWorld(V3(0.9, 0, 0.21));
 const VH = CK.person('vey_human', { id: 'F', home: [VP, Math.PI + 0.12] });
 VH.keys = t => { const p = pump(t), puff = env(t, 14.3, 14.95, 0.1), turn = ss((t - 15.25) / 0.4);
-  return P0({ hz: 0.78 - 0.05 * p, lean: 0.32 + 0.12 * p - 0.25 * puff, hp: 0.3 - 0.3 * puff + 0.1 * turn, hyw: -0.9 * turn - 0.2 * puff, twist: -0.3 * turn, LHc: CURL.grip, RHc: t > 16.5 ? CURL.cup : CURL.grip,
+  return P0({ yaw: 2.25 * turn, hz: 0.78 - 0.05 * p - 0.1 * turn, lean: 0.32 + 0.12 * p - 0.25 * puff + 0.08 * turn, hp: 0.3 - 0.3 * puff + 0.25 * turn, hyw: 0.2 * turn - 0.2 * puff, twist: 0.1 * turn,   /* he turns his whole body to the child */ LHc: CURL.grip, RHc: t > 16.5 ? CURL.cup : CURL.grip,
     LH: [0.42, 0.14, 0.95], RH: [0.42, -0.14, 0.95], poleL: [-0.3, 0.8, -1], poleR: [-0.3, -0.8, -1], LF: [0.08, 0.12], RF: [-0.1, -0.12] }); };
 VH.face = [[[0, 'normal, level, dash'], [14.32, 'closed, frown, grim', 0.06], [14.95, 'normal, raised, dash', 0.2], [15.3, 'normal, raised, smile', 0.3], [16.8, 'normal, sad, smile', 0.3]], [13.9, 15.05, 15.2, 18.5, 22.4], [[13.8, 0.2, -0.5], [15.0, 0.6, -0.3], [15.4, 0.5, -0.6]]];
-CK.hold(VH, 'L', t => [BEL_END().add(V3(0.02, 0.06, 0.03)), 1]);
-CK.hold(VH, 'R', t => { const tk = ss((t - 15.45) / 0.45); return [lerpV(BEL_END().add(V3(0.02, -0.08, 0.03)), CF_TOY().add(V3(0.02, 0, -0.03)), tk), 1]; });
+CK.hold(VH, 'L', t => [BEL_END().add(V3(0.02, 0.06, 0.03)), 1 - ss((t - 15.25) / 0.4)]);   // lets go of the bellows as he turns
+CK.hold(VH, 'R', t => { const tk = ss((t - 15.45) / 0.45); return [lerpV(BEL_END().add(V3(0.02, -0.08, 0.03)), CF_TOY(Math.min(t, 16.95)).add(V3(0.02, 0, -0.03)).add(V3(0, 0, 0.12 * ss((t - 16.95) / 0.4))), tk), 1]; });   // after the hand-over he keeps the toy (lifts it a little)
 // the forge child: walks in from the middle of the room with the horse held up in both hands
 const CF = CK.person('child', { id: 'F' });
-const CF_HOME = V3(-1.55, 3.05, 0), CF_TO = V3(-2.38, 3.62, 0), CF_YAW = Math.atan2(CF_TO.y - CF_HOME.y, CF_TO.x - CF_HOME.x), CF_D = CF_TO.distanceTo(CF_HOME) / 0.6;
+const CF_HOME = V3(-1.55, 3.05, 0), CF_TO = V3(-2.62, 3.72, 0), CF_YAW = Math.atan2(CF_TO.y - CF_HOME.y, CF_TO.x - CF_HOME.x), CF_D = CF_TO.distanceTo(CF_HOME) / 0.6;
 CF.home = [CF_HOME, CF_YAW];
-CF.keys = CK.walkKeys(14.3, 0, 3, { L: CF_D * 0.42, T: 0.32, base: P0({ hp: -0.25, LH: [0.18, 0.06, 1.0], RH: [0.18, -0.06, 1.0], LHc: CURL.hold, RHc: CURL.hold }) })
+CF.keys = CK.walkKeys(14.3, 0, 4, { L: CF_D * 0.32, T: 0.25, base: P0({ hz: 0.73, hp: -0.25, LH: [0.18, 0.06, 1.0], RH: [0.18, -0.06, 1.0], LHc: CURL.hold, RHc: CURL.hold }) })
   .map(k => [k[0], PK(k[1], { LH: [0.2, 0.06, 1.02], RH: [0.2, -0.06, 1.02], LHc: CURL.hold, RHc: CURL.hold }), k[2]]);
-{ const last = CF.keys[CF.keys.length - 1][1]; CF.keys.push([15.5, PK(last, { LH: [0.34, 0.05, 1.22], RH: [0.34, -0.05, 1.22], hp: -0.45 })], [16.9, PK(last, { LH: [0.36, 0.05, 1.24], RH: [0.36, -0.05, 1.24], hp: -0.45 })],
+{ const last = CF.keys[CF.keys.length - 1][1]; CF.keys.push([15.5, PK(last, { LH: [0.36, 0.05, 1.28], RH: [0.36, -0.05, 1.28], hp: -0.5, lean: 0.08 })], [16.9, PK(last, { LH: [0.38, 0.05, 1.3], RH: [0.38, -0.05, 1.3], hp: -0.5, lean: 0.08 })],   /* the toy held up high to the tall man */
   [17.3, PK(last, { LH: [0.12, 0.2, 0.8], RH: [0.12, -0.2, 0.8], LHc: CURL.relax, RHc: CURL.relax, hp: -0.4 }), 'io']); }
 CF.face = [[[0, 'normal, raised, smile'], [16.9, 'happy, raised, smile', 0.2]], [14.6, 16.2], [[14.3, 0, 0.5], [15.4, 0.2, 0.9]]];
-const CF_TOY = () => { CK.rigC(CF, curT); const J = CK.rigC(CF, curT); return J.wrL.clone().lerp(J.wrR, 0.5).add(ap(J.Mc, 0.07, 0, 0.03)); };
+const CF_TOY = (tt = curT) => { const J = CK.rigC(CF, tt); return J.wrL.clone().lerp(J.wrR, 0.5).add(ap(J.Mc, 0.07, 0, 0.03)); };
 // Lilia at the bench (no gloves now): writes No. 148, underlines it, glances across the forge; later shows the empty line; laughs at the end
 const LIL = CK.person('lilia14', { home: [LB, 0], bare: ['L', 'R'] });
 const LS = P0({ hz: 0.53, lean: 0.25, hp: 0.45, LF: [0.38, 0.12], RF: [0.4, -0.12], LH: [0.42, 0.14, 0.95], RH: [0.44, -0.08, 0.96], RHc: CURL.pinch, LHc: CURL.relax, poleR: [-0.3, -1, -0.6], poleL: [-0.3, 1, -0.6] });
@@ -196,7 +202,7 @@ const wr = (t, a, b) => { const u = tr(t, a, b); return [0.44 + 0.0 * u, -0.14 +
 LIL.keys = t => {
   if (t < 26) { const look = env(t, 20.45, 21.75, 0.25); let RH = t < 18.9 ? wr(t, 17.6, 18.85) : t < 19.6 ? [0.44 + 0.0, -0.14 + 0.18 * tr(t, 19.0, 19.45), 0.952] : [0.4, -0.06, 0.96];
     return PK(LS, { RH, hp: 0.45 - 0.55 * look, hyw: 1.0 * look, twist: 0.2 * look, lean: 0.25 - 0.12 * look }); }
-  if (t < 41) { const up = ss((t - 38.6) / 0.35); return PK(LS, { hz: lerp(0.53, 0.82, up), lean: lerp(0.25, 0.05, up), hp: lerp(0.3, -0.05, up), yaw: -1.5 * up, LF: [lerp(0.38, 0.04, up), 0.12], RF: [lerp(0.4, -0.04, up), -0.12],
+  if (t < 41) { const up = ss((t - 38.6) / 0.35); return PK(LS, { hz: lerp(0.53, 0.82, up), lean: lerp(0.25, 0.05, up), hp: lerp(0.3, -0.05, up), yaw: -1.5 * up, LF: [lerp(0.38, 0.04, up), 0.12], RF: [lerp(0.4, -0.04, up), -0.12], LFz: 0.06 * Math.sin(Math.PI * up), RFz: 0.06 * Math.sin(Math.PI * up), ...(up > 0.001 && up < 0.999 ? { _stepL: [[0, 0], [1, 0], 0], _stepR: [[0, 0], [1, 0], 0] } : {}),   /* QA: a step, not a slide */   /* the feet step off the rung (no slide) */
     LH: [lerp(0.42, 0.34, up), lerp(0.14, 0.15, up), lerp(0.95, 1.32, up)], RH: [lerp(0.44, 0.34, up), lerp(-0.08, -0.15, up), lerp(0.96, 1.32, up)], RHc: up > 0.5 ? CURL.hold : CURL.pinch, LHc: up > 0.5 ? CURL.hold : CURL.relax }); }
   const lau = Math.max(0, Math.sin((t - 44.1) * 18)) * env(t, 44.0, 45.0, 0.1); return PK(LS, { hp: 0.1 - 0.15 * lau, hyw: -0.8, twist: -0.3, lean: 0.12 - 0.05 * lau, RH: [0.3, -0.2, 0.85], RHc: CURL.relax, LH: [0.1, 0.32, 1.12], LHc: CURL.relax }); };
 LIL.face = [[[0, 'normal, level, smile'], [17.6, 'normal, level, dash', 0.2], [19.0, 'normal, level, smile', 0.2], [20.45, 'normal, raised, smile', 0.25], [38.6, 'happy, raised, smile', 0.2], [43.9, 'happy, raised, o', 0.1], [44.5, 'happy, raised, smile', 0.15]],
@@ -256,14 +262,14 @@ const SHOTS = [
   { id: 's002', a: 2.1, b: 3.2, set: 'town', v: 'sunrise', who: ['TW'], cam: u => [V3(1.6, 6.2 + u * 0.8, townZ(6) + 1.9), lerpV(V3(-5.2, 9.5, townZ(9.5) + 3.4), V3(-5.0, 14.5, townZ(14.5) + 2.6), EASE.io(u)), 26] },
   { id: 's003', a: 3.2, b: 4.33, set: 'town', v: 'sunrise', who: [], cam: u => [TW.basket.position.clone().add(V3(2.0 - 0.2 * u, -1.5, 0.35)), TW.basket.position.clone().add(V3(-0.35, 0, 0.5)), 32] },
   { id: 's004', a: 4.33, b: 7.0, set: 'river', v: 'sunrise', who: ['KIDS'], cam: u => [V3(-6.5 + 0.5 * u, -27, 3.6), V3(-15, 4, 6.5), 22] },
-  { id: 's005', a: 7.0, b: 9.09, set: 'river', v: 'sunrise', who: ['KIDS'], cam: u => [SUM.clone().add(V3(-5.5, 9.5, -0.6 + 0.3 * u)), SUM.clone().add(V3(0.1, 1.6, 0.5)), 32] },
-  { id: 's006', a: 9.09, b: 10.49, set: 'forge', v: 'day', who: ['K'], dof: 1, cam: u => { const J = rig('K', 9.6), m = J.wrR.clone().lerp(J.elR, 0.45); return [m.clone().add(V3(0.3, 0.42, 0.06)), m, 40]; } },
-  { id: 's007', a: 10.49, b: 12.6, set: 'forge', v: 'day', who: ['K'], dof: 1, cam: u => { const J = rig('K', 11), m = J.wrR.clone().lerp(J.elR, 0.1 + 0.8 * EASE.io(u)); return [m.clone().add(V3(0.36, 0.42, 0.16)), m, 40]; } },
+  { id: 's005', a: 7.0, b: 9.09, set: 'river', v: 'sunrise', who: ['KIDS'], cam: u => [SUM.clone().add(V3(1.6 - 0.2 * u, -4.6, 1.1)), SUM.clone().add(V3(0.1, 1.2, 0.35)), 30] },
+  { id: 's006', a: 9.09, b: 10.49, set: 'forge', v: 'day', who: ['K'], dof: 1, cam: u => { const J = rig('K', 9.6), m = J.wrR.clone().lerp(J.elR, 0.45); return [m.clone().add(V3(0.42, 0.62, 0.12)), m, 36]; } },
+  { id: 's007', a: 10.49, b: 12.6, set: 'forge', v: 'day', who: ['K'], dof: 1, cam: u => { const J = rig('K', 11), m = J.wrR.clone().lerp(J.elR, 0.1 + 0.8 * EASE.io(u)); return [m.clone().add(V3(0.46, 0.6, 0.2)), m, 36]; } },
   { id: 's008', a: 12.6, b: 13.77, set: 'forge', v: 'day', who: ['K', 'VH', 'LIL'], cam: u => [KF.clone().add(V3(0.95, 1.85, 1.35)), KF.clone().add(V3(0, 0, 1.2)), 30] },
-  { id: 's009', a: 13.77, b: 15.87, set: 'forge', v: 'day', who: ['VH', 'CF', 'K'], cam: u => [VP.clone().add(V3(-0.55, -1.75, 1.35)), VP.clone().add(V3(-0.2, 0.2, 1.1)), 28] },
-  { id: 's010', a: 15.87, b: 16.7, set: 'forge', v: 'day', who: ['VH', 'CF'], dof: 1, cam: u => { const e = BEL_END(); return [e.clone().add(V3(0.6, -0.5, 0.38)), e, 36]; } },
-  { id: 's011', a: 16.7, b: 17.52, set: 'forge', v: 'day', who: ['VH', 'CF'], dof: 1, cam: u => { const p = PR.horse.position.clone(); return [p.clone().add(V3(0.45, -0.42, 0.2)), p, 40]; } },
-  { id: 's012', a: 17.52, b: 18.92, set: 'forge', v: 'day', who: ['LIL'], dof: 1, cam: u => [BOOK.clone().add(V3(0.17, -0.02, 0.46)), BOOK.clone().add(V3(0, 0.0, 0)), 36] },
+  { id: 's009', a: 13.77, b: 15.87, set: 'forge', v: 'day', who: ['VH', 'CF', 'K'], cam: u => [VP.clone().add(V3(-0.95, 1.75, 1.55)), VP.clone().add(V3(0.0, -0.35, 1.12)), 34] },
+  { id: 's010', a: 15.87, b: 16.7, set: 'forge', v: 'day', who: ['VH', 'CF'], dof: 1, cam: u => { const e = CF_TOY(curT); return [e.clone().add(V3(0.45, 0.62, 0.22)), e.clone().add(V3(-0.1, 0.0, 0.1)), 38]; } },
+  { id: 's011', a: 16.7, b: 17.52, set: 'forge', v: 'day', who: ['VH', 'CF'], dof: 1, cam: u => { const p = PR.horse.position.clone(); return [p.clone().add(V3(0.32, 0.48, 0.26)), p, 40]; } },
+  { id: 's012', a: 17.52, b: 18.92, set: 'forge', v: 'day', who: ['LIL'], dof: 1, cam: u => [BOOK.clone().add(V3(0.2, -0.02, 0.5)), BOOK.clone().add(V3(0, 0.02, 0)), 40] },
   { id: 's013', a: 18.92, b: 20.4, set: 'forge', v: 'day', who: ['LIL'], cam: u => [LB.clone().add(V3(-0.25, -1.55, 1.2)), LB.clone().add(V3(0.3, 0.05, 0.92)), 28] },
   { id: 's014', a: 20.4, b: 21.8, set: 'forge', v: 'day', who: ['LIL'], dof: 1, cam: u => { const h = CK.rigC(LIL, 21.1).hc; return [h.clone().add(V3(-0.45, 0.95, 0.04)), h.clone().add(V3(0, 0, -0.02)), 36]; } },
   { id: 's015', a: 21.8, b: 23.25, set: 'forge', v: 'day', who: ['K', 'VH', 'LILH'], cam: u => [LB.clone().add(V3(-0.15, 0, 1.22)), V3(-1.6, 4.1, 1.0), 24] },
@@ -279,8 +285,8 @@ const SHOTS = [
   { id: 's025', a: 36.8, b: 39.0, set: 'forge', v: 'day', who: ['K'], cam: u => { const h = KH.T[0].clone().add(V3(0, 0, 1.45)); return [h.clone().add(V3(0, -lerp(2.3, 1.45, EASE.io(u)), -0.02)), h.clone().add(V3(0, 0, -0.08)), 30]; } },
   { id: 's026', a: 39.0, b: 40.4, set: 'forge', v: 'day', who: ['LIL'], dof: 1, cam: u => { const b = PR.book.position.clone(); return [b.clone().add(V3(0, -0.52, 0.04)), b, 36]; } },
   { id: 's027', a: 40.4, b: 42.0, set: 'forge', v: 'day', who: ['K', 'LIL'], dof: 1, cam: u => [BTN.clone().add(V3(0.1, 0.62, 0.5)), BTN.clone().add(V3(-0.06, 0, 0.16)), 30] },
-  { id: 's028', a: 42.0, b: 43.4, set: 'forge', v: 'day', who: ['K', 'LIL'], dof: 1, cam: u => { const tip = BTN_TIP(42.6); return [tip.clone().add(V3(0.08, 0.42, 0.2)), tip.clone().add(V3(0, 0, -0.02)), lerp(34, 50, EASE.out(tr(u, 0, 0.1)))]; } },
-  { id: 's029', a: 43.4, b: 45.08, set: 'forge', v: 'day', who: ['K', 'LIL'], cam: u => [V3(3.55, 2.35, 1.4), V3(2.85, 4.0, 1.1), 28] },
+  { id: 's028', a: 42.0, b: 43.4, set: 'forge', v: 'day', who: ['K', 'LIL'], dof: 1, cam: u => { const tip = BTN_TIP(42.6); return [tip.clone().add(V3(0.3, 0.5, 0.32)), tip.clone().add(V3(-0.02, -0.04, -0.04)), lerp(30, 38, EASE.out(tr(u, 0, 0.1)))]; } },
+  { id: 's029', a: 43.4, b: 45.08, set: 'forge', v: 'day', who: ['K', 'LIL'], cam: u => [V3(4.35, 3.05, 1.35), V3(2.88, 4.0, 1.1), 30] },
   { id: 'end', a: 45.08, b: 51.1, end: 1 },
 ];
 const shotAt = t => SHOTS.find(s2 => t >= s2.a && t < s2.b) || SHOTS[SHOTS.length - 1];
@@ -340,6 +346,9 @@ function renderFrame(t) {
 }
 window.CUES = [[0.4, 'birdsong'], [1.2, 'hammer_far'], ...BLOWS.map(b => [b, 'hammer_anvil']), [25.8, 'quench_hiss_long'], [42.25, 'tick'], [43.45, 'click'], [45.08, 'end_card_sting']];
 for (const k in SETS) for (const o of SETS[k]) o.visible = false;
+// motion QA (docs/MOTION_RULES.md): every cast person over the shots they appear in
+{ const win = k => { const sh = SHOTS.filter(S2 => S2.who && (S2.who.includes(k) || (k === 'LIL' && S2.who.includes('LILH')))); return sh.length ? [Math.min(...sh.map(S2 => S2.a)), Math.max(...sh.map(S2 => S2.b)) - 0.02] : null; };
+  const L = []; for (const [k, list] of Object.entries(ALLC)) { const w = win(k); if (w) for (const c of list) L.push([c, w[0], w[1]]); } CK.qa(L, 0, 0); }
 let KNOWN = null; KNOWN = new Set(scene.children);
 renderFrame(0);
 window.renderFrame = renderFrame; window.DUR = DUR; window.READY = true;
