@@ -155,3 +155,4 @@ Every session adds what it learned here, so the next session starts smarter. New
 - A spot light strong enough to "read" turns black skin white (60 → 16) → check dark-skinned hands inside every new light.
 - A prop that switches from "on the floor" to "in the hand" in one frame teleports → blend position and rotation over the grab (0.3 s).
 - (×4 now) the mid-line `//` comment again: it silently disabled the giant's pose in c09 s021, its lights in s018, and Bram's hand scale in c08 → after any scripted edit, grep the touched files for `;   // ` followed by more code on the same line (`grep -n ';   //.*;' file`) before rendering.
+- `CK.rigC(ch, T)` for a time other than the frame's re-poses the character (or returns the current pose): a camera "fixed at the end pose" followed the giant down under the magma, and the giant was drawn at the wrong height → derive fixed cameras from known keys (home + rise), and re-pose at `t` after any look-ahead `rigC`.

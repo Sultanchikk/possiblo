@@ -120,7 +120,7 @@ BR.keys = [[0, BSIT], [T.burst, BSIT], [T.burst + 0.1, PK(BSIT, { hp: -0.25, lea
   [T.swing, PK(BPUN, { RH: [0.4, -0.12, 1.2], twist: 0.1, lean: 0.12, hx: 0.0 }), 'io'], [99, PK(BPUN, { RH: [0.4, -0.12, 1.2], twist: 0.1, lean: 0.12, hx: 0.0 })]];
 BR.home = t => t < at('s002a') ? [STOOL, -0.35] : B_HOME;
 BR.held.R = SKY; BR.held.L = null;
-const B_FACE = [[[0, 'closed, level, dash'], [T.burst + 0.05, 'normal, raised, dash', 0.05], [T.bramUp, 'normal, frown, dash', 0.3], [at('s002a'), 'normal, frown, dash'], [T.strike - 0.2, 'rage, frown, zigzag', 0.05],
+const B_FACE = [[[0, 'closed, level, dash'], [T.burst + 0.05, 'normal, raised, dash', 0.05], [T.bramUp, 'normal, level, dash', 0.3], [at('s002a'), 'normal, level, dash'], [T.strike - 0.2, 'rage, frown, zigzag', 0.05],
   [T.strike + 0.3, 'normal, frown, dash', 0.2], [T.punch - 0.2, 'rage, frown, zigzag', 0.05], [T.punch + 0.4, 'normal, frown, dash', 0.3], [at('s007'), 'normal, frown, dash']],
   [at('s002a', 0.5), at('s007', 1.4)], [[0, 0, -0.5], [T.burst + 0.06, 0.6, 0.1], [at('s002a'), 0.5, 0.4], [T.strike, 0.5, 0.2], [at('s007'), 0.2, -0.6]]];
 // ---------------------------------------------------------------- Kirito at dawn: through the door, looks round, kneels, gloves off, the hammer; Lilia beside him
