@@ -269,7 +269,7 @@ SHOT.s012 = (t, tl) => { kUse('s012'); useGiant('away'); const c = KT.clone(); F
   return { cam: [c.clone().add(V3(0.4, -1.2, 9 + 2 * tl)), c.clone(), 30] }; };
 SHOT.s013 = (t, tl) => { kUse('s013'); useGiant('away'); const J = kJ(t), f = facing(J);
   const s0 = -0.06 * Math.abs(Math.sin(tl * Math.PI / 0.65)); HOME.K[0].z += s0;
-  return { cam: [J.hip.clone().addScaledVector(f, -2.4).add(V3(0.6, 0, 1.0)), J.hip.clone().addScaledVector(f, 12).add(V3(0, 0, 3.5)), 24] }; };
+  const u = EASE.io(tl / 3.3); return { cam: [J.hip.clone().addScaledVector(f, -3.4 - 0.8 * u).add(V3(0.7, 0, 0.35)), J.hip.clone().addScaledVector(f, 10).add(V3(0, 0, 2.6)), 22] }; };
 SHOT.s014a = (t, tl) => { useGiant('away'); const p = PORCH.position.clone(), u = ss(tl / 1.2); const pts = []; for (let i = 0; i < 26; i++) { const r = rng(i + 3); if (r() > 0.25 + u) continue; pts.push([p.clone().add(V3(0.3 - r() * 0.9, -1.6 + r() * 3.2, 0.5 + r() * 2.4)), 0.35 + 0.35 * r(), i, '#ff9a3a']); }
   steamUp(p.clone().add(V3(0, 0, 3)), 31.8, 33.1, { n: 12, size: 0.8, spread: 1.0, rise: 3, col: '#5a4a48', op: 0.35 });
   return { k: false, cam: [p.clone().add(V3(5.2, -4.5, 1.0)), p.clone().add(V3(0, 0.5, 1.5)), 26], flames: pts }; };
@@ -278,8 +278,8 @@ SHOT.s014b = (t, tl) => { useGiant('away'); const wall = V3(TOWN_BX, 15, townZ(1
     for (let i = 0; i < 140; i++) { const [x0, y0] = FX.project(wall.clone().add(V3(0, -3 + (i % 5) * 1.6, -1.5 + Math.floor(i / 35) * 2.9))); const a = Math.PI + (r() - 0.5) * 1.6, sp = 200 + r() * 700, x = x0 + Math.cos(a) * sp * k, y = y0 + Math.sin(a) * sp * k + 900 * k * k;
       g.fillStyle = r() < 0.5 ? '#ffffff' : '#ffd8a0'; g.globalAlpha = 0.9; g.save(); g.translate(x, y); g.rotate(r() * 6 + t2 * 6); g.fillRect(-4, -9, 8, 18); g.restore(); }
     if (t2 - 33.25 < 0.12) { g.globalAlpha = 0.6 * (1 - (t2 - 33.25) / 0.12); g.fillStyle = '#ffe8c0'; g.fillRect(0, 0, W, H); } g.restore(); }] }; };
-const R14 = [[-1.6, 0, 4.6], [1.4, 1.2, 4.2], [0.2, 2.6, 4.9], [-2.6, 3.6, 4.3], [2.5, 4.8, 4.5], [-0.8, 6.0, 4.1]].map(([x, dy, v], i) => { const ch = CK.townsfolk(140 + i * 7, { umbrella: false, id: 'p' + i });
-  const go = { Tc: 0.6, v: v / ch.s, duty: 0.36, lift: 0.2, bob: 0.03, sw: 0.1, lean: 0.25 }; ch.keys = runKeysC(34.0 - i * 0.11, go); ch.home = [V3(x, 21 + dy, GZ(x, 21 + dy)), -Math.PI / 2]; return ch; });
+const R14 = [[-1.6, 0, 4.6], [1.4, 1.2, 4.2], [0.2, 2.6, 4.9], [-2.6, 3.6, 4.3], [2.5, 4.8, 4.5], [-0.8, 6.0, 4.1]].map(([x, dy, v], i) => { const ch = CK.townsfolk(140 + i * 7, { umbrella: false, id: 'p' + i, face: [[[0, ['wide, raised, o', 'wide, frown, shout', 'normal, raised, o'][i % 3]]], [], [[0, (i % 2 ? 0.4 : -0.4), 0.2]]] });
+  const go = { Tc: 0.52 + 0.04 * (i % 4), v: v / ch.s, duty: 0.46, lift: 0.12, bob: 0.03, sw: 0.1 + 0.02 * (i % 3), lean: 0.2 + 0.04 * (i % 3) }; ch.keys = runKeysC(34.0 - i * 0.23, go); ch.home = [V3(x, 21 + dy, GZ(x, 21 + dy)), -Math.PI / 2]; return ch; });
 CASTS.push(...R14);
 const KID = CK.person('child', { id: 'k14', home: [V3(), 0], keys: [[0, P0({ hz: 0.5, air: 1, LFa: [0.25, 0.14, -0.22], RFa: [0.25, -0.14, -0.22], LH: [0.15, 0.2, 0.95], RH: [0.15, -0.2, 0.95], LHc: CURL.grip, RHc: CURL.grip })]], face: [[[0, 'wide, raised, o']], [], []] });
 CASTS.push(KID); R14[2].keys = (k0 => t => PK(k0(t), { LH: [0.02, 0.17, 1.62], RH: [0.02, -0.17, 1.62], LHc: CURL.grip, RHc: CURL.grip, poleL: [-0.3, 1, 0.2], poleR: [-0.3, -1, 0.2], lean: 0.12, twist: 0 }))(R14[2].keys);
