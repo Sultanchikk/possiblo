@@ -306,7 +306,7 @@ SHOT.s014 = (t, tl) => { kUse('s014'); const J = kJ(t); flecks(t, J.hip, 4.5, 1)
 // ---------------------------------------------------------------- s015: the fist (speed insert), top-down impact, cracks race across the chest
 const KHIT = V3(-2.7, 16.6, townZ(16.6)), T_FIST = 27.13;
 const GUARD = KA({ hz: 0.76, lean: 0.12, hp: -0.25, LF: [0.18, 0.17], RF: [-0.2, -0.15], LH: [0.28, -0.02, 1.36], RH: [0.26, 0.04, 1.3], cL: 1, cR: 1, poleL: [-0.5, 0.8, -0.2], poleR: [-0.5, -0.8, -0.2] });
-const HITK = KA({ hz: 0.6, lean: -0.25, hp: -0.35, LF: [0.18, 0.2], RF: [-0.3, -0.16], LH: [0.05, 0.4, 1.1], RH: [0.05, -0.4, 1.05], cL: 0.6, cR: 0.6, poleL: [-0.5, 0.8, -0.2], poleR: [-0.5, -0.8, -0.2] });
+const HITK = KA({ hz: 0.47, lean: 0.3, hp: 0.25, LF: [0.22, 0.2], RF: [-0.32, -0.16], LH: [0.26, 0.12, 0.98], RH: [0.26, -0.12, 0.95], cL: 0.9, cR: 0.9, poleL: [-0.5, 0.8, -0.2], poleR: [-0.5, -0.8, -0.2] });
 const KFIST = t => keyed0([[26.6, GUARD], [T_FIST - 0.04, GUARD], [T_FIST, add(GUARD, { hz: 0.66, lean: -0.1 }), 'snap'], [T_FIST + 0.05, HITK, 'out'], [27.8, add(HITK, { hz: 0.58 })], [28.71, add(HITK, { hz: 0.62, lean: -0.15, hp: -0.15 }), 'io']], t);
 KDEF.s015a = { home: [KHIT, Math.PI / 2 + 0.1], ground: true, abs: true, pose: KFIST };
 KDEF.s015b = KDEF.s015a; KDEF.s015c = KDEF.s015a;
@@ -322,13 +322,13 @@ SHOT.s015a = (t, tl) => { kUse('s015a'); GIANT_ON = true; GIANT.home = [GH15, -M
   return { cam: [fist.clone().addScaledVector(side, 9).add(V3(0, 0, 1.5)).addScaledVector(d, -2), fist.clone().addScaledVector(d, 2), 26], k: false,
     render: t2 => FX.split(GIANT.lumps.filter(L => /R/.test(L.bn) && /fa|fist|fing/.test(L.bn)).map(L => L.m), () => FX.speedBG(t2, { dir: -0.9, dark: 0.5 })) }; };
 SHOT.s015b = (t, tl) => { kUse('s015b'); GIANT_ON = true; GIANT.home = [GH15, -Math.PI / 2]; GIANT.keys = gPunch; GIANT.hoffV = {}; fistOnChest(t);
-  const c = KHIT.clone().add(V3(0, 0, 0.1)); if (t > T_FIST) { CRATER.visible = true; CRATER.position.set(c.x, c.y, GZ(c.x, c.y) + 0.015); CRATER.rotation.x = Math.atan(TOWN_SLOPE); CRATER.scale.setScalar(1);
+  const c = KHIT.clone().add(V3(0, 0, 0.1)), hitC = kJ(Math.min(t, 27.8)).hip.clone().add(V3(0, 0.25, 0.45)); if (t > T_FIST) { CRATER.visible = true; CRATER.position.set(c.x, c.y, GZ(c.x, c.y) + 0.015); CRATER.rotation.x = Math.atan(TOWN_SLOPE); CRATER.scale.setScalar(1);
     EMIT.push({ at: () => c.clone(), t0: T_FIST, t1: T_FIST + 0.2, n: 26, life: 1.3, rise: 1.5, spread: 3.0, size: 0.8, grow: 2, op: 0.45, col: '#f0e0dc', seed: 51 }); }
   ripples(t, c, T_FIST + 0.01, 9);
   const J = kJ(t), cp = J.hip.clone();
-  return { cam: [cp.clone().add(V3(1.6, -3.6, 4.6)), cp.clone().add(V3(0, 0.7, 0.4)), 30], shake: t > T_FIST && t < T_FIST + 0.3 ? 0.25 * (1 - (t - T_FIST) / 0.3) : 0,
-    post: [t2 => FX.swoosh(t2, { t0: T_FIST - 0.07, t1: T_FIST, life: 0.45, w: 120, path: s => { GIANT._c.clear(); return CK.rigC(GIANT, T_FIST - 0.07 + 0.07 * s).wrR.clone(); } }), t2 => FX.impactFrame(t2, { t0: T_FIST, at: c, flat: 1, shake: 30 }),
-      t2 => shockRing(t2, c, T_FIST)] }; };
+  return { cam: [cp.clone().add(V3(3.6, -1.6, 3.0)), cp.clone().add(V3(0, 0.8, 0.5)), 28], shake: t > T_FIST && t < T_FIST + 0.3 ? 0.25 * (1 - (t - T_FIST) / 0.3) : 0,
+    post: [t2 => FX.swoosh(t2, { t0: T_FIST - 0.07, t1: T_FIST, life: 0.45, w: 120, path: s => { GIANT._c.clear(); return CK.rigC(GIANT, T_FIST - 0.07 + 0.07 * s).wrR.clone(); } }), t2 => FX.impactFrame(t2, { t0: T_FIST, at: hitC, flat: 1, shake: 30 }),
+      t2 => shockRing(t2, hitC, T_FIST)] }; };
 SHOT.s015c = (t, tl) => { kUse('s015c'); const J = kJ(t), cr = clamp((t - 27.85) / 0.75, 0, 1);
   EMIT.push({ at: () => J.hc.clone().add(ap(J.Mh, 0.2, 0, 0.05)), t0: 27.95, t1: 28.71, n: 12, life: 1.1, rise: 0.6, spread: 0.08, size: 0.08, grow: 4, op: 0.4, col: '#9a9aa4', seed: 55 });
   const f = facing(J), right = V3(f.y, -f.x, 0), tg = J.hc.clone().add(V3(0, 0, 0.05));   // the cracks run over his diamond face (skin), not the hoodie
