@@ -750,10 +750,10 @@ shot(74.75, 76.72, 'forge:fire', (k, d) => {
 // ---- s029 (76.72-78.58) over Bram's shoulder: Kirito's bare left hand (glass nail, brass freckle) drifts up toward the hammer; "Don't touch it." without looking up, mid-strike; the hand freezes an inch away
 const K29 = [V3(0.55, 5.4, 0), Math.PI / 2 + 0.35];   // under the hammer: his hand can get an inch from it
 shot(76.72, 78.58, 'forge:fire', (k, d) => {
-  const up = add(KST, { cL: 0.18, prL: 1.4, hp: -0.45, hyw: 0.15, lean: 0.1, poleL: [-0.3, 1, -0.2] }); up.LH = toKey(K29, up, FORGE_NAIL.clone().add(V3(0.03, -0.1, -0.3)));   // an inch from the hammer head
+  const up = add(KST, { cL: 0.18, prL: 1.4, hp: -0.45, hyw: 0.15, lean: 0.1, poleL: [-0.3, 1, -0.2] }); up.LH = toKey(K29, up, FORGE_NAIL.clone().add(V3(0.03, -0.24, -0.4)));   // a hand-width below and beside the handle: clearly NOT touching
   const J = K(k, K29, [[0, add(KST, { hp: -0.3 })], [0.6, add(up, { LH: [0.45, 0.15, 1.5] }), 'io'], [0.95, up, 'out'], [1.86, up]], [[[0, 'awe'], [1.0, 'shock', 0.05]], [], [[0, 0, 0.7], [1.0, 0.4, 0.3]]], { bareL: true, bareR: true });
   const Jb = B(k, BANV, blowsKeys([0.35, 1.0]), [[[0, 'normal, level, dash']], [], [[0, 0.2, -0.7]]], { tongs: true, lips: ['bram_04g', 0.0] }); FORGE_LIVE.bar.visible = false;
-  look(V3(2.0, 4.45, 1.45), J.wrL.clone().lerp(J.hc, 0.5).add(V3(0, 0.05, 0.05)), 30);   /* behind him: the hand an inch from the hammer on its nail */   /* over Bram's shoulder (he strikes below, back to us): Kirito 3/4 front, his hand at the hammer */
+  { const f = FWD(J), sd = V3(-f.y, f.x, 0), hp = J.wrL.clone(); look(hp.clone().addScaledVector(sd, 1.3).addScaledVector(f, -0.15).add(V3(0, 0, -0.05)), hp.clone().lerp(FORGE_NAIL, 0.45).addScaledVector(f, -0.05), 26); }   /* side profile along the wall: the frozen hand and the gap to the handle read */   /* behind him: the hand an inch from the hammer on its nail */   /* over Bram's shoulder (he strikes below, back to us): Kirito 3/4 front, his hand at the hammer */
   over(() => { BL28.slice(0, 2).forEach((bb, i) => sparkFan(k, HIT, [0.35, 1.0][i], { s: 0.5, flash: false })); });
 });
 
