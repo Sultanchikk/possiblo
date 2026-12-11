@@ -287,7 +287,7 @@ SHOT.s012b = (t, tl) => { kUse('s012b'); TOFF = t2 => 0.75; const J = kJ(t), f =
   return { cam: [tg.clone().addScaledVector(f, 0.95).addScaledVector(left, 0.3).add(V3(0, 0, 0.32)), tg.clone().addScaledVector(left, 0.06).add(V3(0, 0, 0.08)), 30], toffee: 1, heat: 0.8,
     render: t2 => FX.split([...KPARTS, HAMMER, ...Object.values(MARKS), TOFFEE, ...HEATS.map(h => h[1]), HEATT], () => FX.speedBG(t2, { dir: -0.6, dark: 0.45 })) }; };
 const TC2 = { t0: 24.5, ticks: [0.12, 0.27, 0.44], pace: 'snap', color: 'purple', tint: '#f0fbff', r: 140 };
-KDEF.s012c = { home: [KROLL, KDYAW + 0.6], ground: true, pose: tl => keyed0([[0, add(KNEEL, { LH: [0.2, 0.08, 0.95], cL: 0.5, wfL: 0.4, hp: 0.3, lean: 0.2 })], [0.25, add(KNEEL, { LH: [0.34, 0.12, 1.12], cL: 0.55, prL: -1.2, wfL: 0.2, hp: 0.32, lean: 0.18 }), 'out'],
+KDEF.s012c = { home: [KROLL, KDYAW + 0.6], ground: true, pose: tl => keyed0([[0, add(KNEEL, { LH: [0.24, 0.1, 1.2], cL: 0.5, wfL: 0.4, hp: 0.3, lean: 0.2 })], [0.25, add(KNEEL, { LH: [0.36, 0.12, 1.45], cL: 0.55, prL: -1.2, wfL: 0.2, hp: 0.32, lean: 0.18 }), 'out'],
   [0.49, add(KNEEL, { LH: [0.34, 0.12, 1.14], cL: 0.8, prL: -1.2, wfL: 0, hp: 0.32, lean: 0.18 })], [0.56, add(KNEEL, { LH: [0.36, 0.14, 1.2], cL: 0.95, prL: -1.0, wfL: 0, hp: 0.25, lean: 0.14 }), 'snap']], tl) };
 SHOT.s012c = (t, tl) => { kUse('s012c'); TOFF = t2 => t2 < 24.93 ? 0.6 : 0.6 * (1 - ss((t2 - 24.93) / 0.07)); const J = kJ(t);
   HEATU.uO.value.copy(J.shL); HEATU.uR.value = 2; HEATU.uK.value = t < 24.94 ? 0.6 : 0.6 * (1 - ss((t - 24.94) / 0.12));
