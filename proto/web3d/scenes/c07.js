@@ -107,15 +107,15 @@ function kiritoTrack() {
     [T.fist, add(KANG, { hx: 0.24, LF: [0.38, 0.14], RF: [0.1, -0.14], LH: [0.42, 0.12, 0.93], aL: 1, cL: 1, lean: 0.3, hz: 0.75, twist: 0.12, hp: 0.25, poleL: [-0.3, 0.8, -1] }), 'snap'],
     [T.reach - 0.25, add(KANG, { hx: 0.24, LF: [0.38, 0.14], RF: [0.1, -0.14], LH: [0.44, 0.12, 0.93], aL: 1, cL: 1, lean: 0.28, hz: 0.75, twist: 0.1, hp: 0.2, poleL: [-0.3, 0.8, -1] })],
     [T.reach, turned(KANG, X * 0.45, SW.clone().multiplyScalar(0.3), { LH: [0.3, 0.3, 1.2], aL: 0, cL: 0.6, lean: 0.12, twist: 0.2, hp: 0.0, poleL: [-0.6, 0.7, -0.4] }), 'in'],
-    [T.catch - 0.04, turned(KANG, X, SW, { LH: [0.3, 0.2, 1.5], aL: 1, cL: 0.3, lean: 0.1, twist: 0.15, hp: -0.3, hz: 0.82, poleL: [-0.6, 0.8, -0.3] }), 'out'],
-    [T.catch, turned(KANG, X, SW, { LH: [0.3, 0.2, 1.5], aL: 0.93, cL: 0.35, lean: 0.08, twist: 0.12, hp: -0.25, hz: 0.82, poleL: [-0.6, 0.8, -0.3] }), 'snap'],
+    [T.catch - 0.04, turned(KANG, X, SW, { LH: [0.34, 0.2, 1.18], aL: 1, cL: 0.3, lean: 0.1, twist: 0.15, hp: -0.3, hz: 0.82, poleL: [-0.6, 0.8, -0.3] }), 'out'],
+    [T.catch, turned(KANG, X, SW, { LH: [0.34, 0.2, 1.18], aL: 0.93, cL: 0.35, lean: 0.08, twist: 0.12, hp: -0.25, hz: 0.82, poleL: [-0.6, 0.8, -0.3] }), 'snap'],
     [at('s012', 1.8), turned(KANG, -0.55, SW, { LH: [0.42, 0.06, 1.06], aL: 0, cL: 0.45, lean: 0.04, twist: -0.05, hp: 0.38, hyw: 0.0, hz: 0.81, poleL: [-0.6, 0.8, -0.3] }), 'io'],
     [T.letgo, turned(KST, -0.55, SW, { LH: [0.42, 0.06, 1.04], cL: 0.5, lean: 0.03, twist: -0.05, hyw: 0.0, poleL: [-0.6, 0.8, -0.3] })],
     [T.letgo + 0.3, turned(KST, -0.55, SW, { LH: [0.06, 0.24, 0.85], cL: 0.85, lean: 0.06, hyw: 0.0 }), 'io'], [T.out, turned(KST, -0.55, SW, { LH: [0.06, 0.24, 0.85], cL: 0.85 })]];
   return { doorK, benchK, fistK };
 }
 let KT;
-const REACH_T = V3(FORGE_NAIL.x + 0.03, FORGE_Y1 - 0.2, 1.66), SLAM_T = V3(ANV.x + 0.06, ANV.y + 0.06, ANV_TOP + 0.035);
+const REACH_T = V3(FORGE_NAIL.x + 0.03, FORGE_Y1 - 0.42, 1.42), SLAM_T = V3(ANV.x + 0.06, ANV.y + 0.06, ANV_TOP + 0.035);
 bagSurface = (t, h) => t >= at('s020') ? BEDROOM.knob.position.clone().add(V3(0.02, 0.0, 0.0)) : t < T.reach ? SLAM_T : REACH_T;
 // ---------------------------------------------------------------- faces (words per line and per event; darts lead the body by ~0.15 s)
 CHD.kTalk = talksOf(['s002', 's004', 's014', 's017'], 'kirito');
@@ -129,8 +129,9 @@ CHD.kFace = [[[0, 'rage, frown, zigzag'], [at('s002', 0.1), 'rage, frown, zigzag
     [at('s005', 0.4), 0.55, 0.05], [at('s006'), 0.4, -0.1], [at('s006', 3.2), 0.6, 0], [T.fist - 0.2, 0.2, -0.6], [T.reach - 0.15, -0.3, 0.6], [T.catch + 0.05, 0.5, -0.4],
     [at('s012', 1.8), 0.6, -0.5], [at('s014'), 0.5, -0.05], [at('s014', 1.5), 0.2, -0.3], [at('s015'), 0.5, 0], [at('s016'), -0.5, 0], [at('s020'), 0, 0.6], [at('s020', 4.2), -0.6, 0], [at('s020', 5.2), 0.5, -0.5]]];
 const B_TALK = talksOf(['s003', 's005', 's015'], 'bram');
-const B_FACE = [[[0, 'normal, frown, dash'], [at('s003'), 'normal, frown, dash'], [at('s005', 0.4), 'normal, frown, dash'], [T.catch - 0.12, 'normal, frown, grim', 0.05],
-  [at('s012', 2.2), 'normal, level, dash', 0.4], [at('s014', 0.6), 'normal, sad, dash', 0.5], [at('s015'), 'normal, level, dash', 0.2], [at('s016', 0.4), 'normal, sad, dash', 0.4], [at('s018'), 'normal, sad, dash']],
+const BFLAT = { lid: 0.42, by: 0.094, bin: -0.022, bout: 0.008, arch: -0.004, mouth: 'flat' };   // flat, half-lidded: 'Not yet' lands cold, never surprised
+const B_FACE = [[[0, 'normal, frown, dash'], [at('s003'), 'normal, frown, dash'], [at('s005', 0.4), BFLAT, 0.3], [T.catch - 0.12, 'normal, frown, grim', 0.05],
+  [at('s012', 2.2), 'normal, level, dash', 0.4], [at('s014', 0.6), 'normal, sad, dash', 0.5], [at('s015'), BFLAT, 0.2], [at('s016', 0.4), 'normal, sad, dash', 0.4], [at('s018'), 'normal, sad, dash']],
   [1.0, at('s003', 1.2), at('s005', 1.9), at('s009', 1.2), at('s014', 2.0), at('s018', 0.7)],
   [[0, 0.3, -0.6], [at('s003'), 0.3, -0.7], [at('s005', 0.35), 0.5, 0.15], [at('s009'), 0.2, -0.5], [T.reach - 0.1, 0.5, 0.4], [at('s012', 2.0), 0.5, 0], [at('s016'), 0.6, 0], [at('s018'), 0.0, -0.4]]];
 
@@ -145,7 +146,7 @@ function bramTrack() {
   const wipe = (k) => PK(BRAM0, { lean: 0.08, hp: -0.18, LH: [0.3, 0.08, 1.0], RH: [0.3, -0.06, 1.02 + 0.03 * Math.sin(k)], LHc: CURL.hold, RHc: CURL.hold, LHr: 0.6, RHr: 0.6, poleL: [-0.4, 0.8, -0.6], poleR: [-0.4, -0.8, -0.6] });
   keys.push([at('s009'), wipe(0)], [at('s009', 0.5), wipe(2)], [at('s009', 1.0), wipe(4)], [at('s009', 1.5), wipe(6)], [at('s011') - 0.01, wipe(7)]);
   const free = PK(BRAM0, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip, RHa: 0.1, LH: [0.1, 0.22, 0.78], LHc: CURL.relax });
-  const reach = PK(BRAM0, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip, hyw: 0.45, twist: 0.35, lean: 0.14, hx: 0.78, hy: 0.74, LF: [1.0, 0.92], RF: [0.45, 0.45], LH: [0.48, 0.44, 1.36], LHc: CURL.open, LHr: 1.4, hp: -0.25, poleL: [-0.5, 1, -0.2] });
+  const reach = PK(BRAM0, { RH: [0.3, -0.22, 0.95], RHc: CURL.grip, hyw: 0.45, twist: 0.35, lean: 0.16, hx: 0.84, hy: 1.0, LF: [1.06, 1.17], RF: [0.5, 0.69], LH: [0.46, 0.42, 1.36], LHc: CURL.open, LHr: 1.4, hp: -0.25, poleL: [-0.5, 1, -0.2] });
   const settle = PK(reach, { hx: 0.5, hy: 0.42, LF: [0.72, 0.62], RF: [0.2, 0.14], hyw: 0.75, twist: 0.08, lean: 0.1, hp: -0.12, LH: [0.45, 0.1, 1.1], poleL: [-0.5, 1, -0.4], RH: [0.16, -0.34, 0.8], RHa: 0.05, poleR: [-0.3, -1, -0.3] });
   keys.push([at('s011'), free], [T.reach - 0.1, free], [T.catch - 0.04, reach, 'out'], [T.catch, PK(reach, { LHc: CURL.grip }), 'snap'],
     [at('s012', 1.8), PK(settle, { LHc: CURL.grip }), 'io'], [T.letgo - 0.2, PK(settle, { LHc: CURL.grip, LH: [0.44, 0.1, 1.08] })],
@@ -342,7 +343,7 @@ shot(at('s011'), 's011', (t, k) => {
   } else {
     // along the wall from the window end: Bram, the caught iron wrist and Kirito's face spread left to right; the hammer on the nail at the edge
     const hh = chdHand(t, 1.4), u = clamp((k - 0.78) / 0.22, 0, 1), tg = J.neck.clone().lerp(J.wrL, 0.5).add(V3(0, 0, 0.12));
-    look(V3(-1.55 + 0.15 * u, J.neck.y + 0.2, 1.85).add(hh), tg.clone().add(V3(-0.05, 0.1, 0.22)), 26);
+    { const w = J.wrL; const hd = J.hc.clone().lerp(CK.rigC(BR, t).hc, 0.5); look(V3(w.x + 0.12, FORGE_Y1 - 0.07, w.z + 0.38).add(hh), w.clone().lerp(hd, 0.45), 18 + 2 * u); }   // insert along the wall: the iron fist reaching up to the hammer, Bram's hand clamped on the wrist
     forgeFrame(t, 'night_rain', 12);
   }
 });
