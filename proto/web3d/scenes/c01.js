@@ -49,7 +49,7 @@ GRP.K = Object.values(KC.o).filter(m => m && m.isObject3D);
 EMO.grim = { lid: 0.3, tilt: 0.32, lidB: 0.1, open: 1, pup: 0.85, lx: 0, ly: 0, by: 0.095, bin: -0.022, bout: 0.008, arch: 0, mouth: 'line' };
 EMO.sadK = { lid: 0.34, tilt: -0.5, lidB: 0.06, open: 0.96, pup: 1, lx: 0, ly: 0, by: 0.106, bin: 0.024, bout: -0.012, arch: 0.004, mouth: 'line' };
 EMO.soft = { lid: 0.18, tilt: -0.2, lidB: 0.04, open: 1.02, pup: 1, lx: 0, ly: 0, by: 0.11, bin: 0.012, bout: -0.004, arch: 0.01, mouth: 'line' };
-EMO.breath = { lid: 0.32, tilt: 0.25, lidB: 0.1, open: 1, pup: 0.85, lx: 0, ly: 0, by: 0.097, bin: -0.016, bout: 0.006, arch: 0, mouth: 'o' };
+EMO.breath = { lid: 0.32, tilt: 0.25, lidB: 0.1, open: 1, pup: 0.85, lx: 0, ly: 0, by: 0.097, bin: -0.016, bout: 0.006, arch: 0, mouth: 'line' };
 
 // the lava giant: 30 m, walks down the road (-y); slow heavy steps (one every 1.5 s)
 const gBase = P0({ hz: 0.7, lean: 0.14, hp: 0.12, stepH: 0.2, LH: [0.1, 0.36, 0.66], RH: [0.1, -0.36, 0.66], LHc: CURL.fist, RHc: CURL.fist });
@@ -65,7 +65,7 @@ const gHome = (gtRef, y, x = -0.8, z = null) => [V3(x, y + ghx(gtRef), z ?? zr(y
 const gHomeFoot = (gtLand, side, y, x = -0.8) => [V3(x, y + keyed(GKEYS, gtLand)[side + 'F'][0] * GS, zr(y)), -Math.PI / 2];   // home so that this footfall lands at y
 // Vey, a 3 m statue of concrete (flashback, town square)
 const VEY = CK.person('vey', { home: [V3(-1.4, -3.1, 0), Math.PI / 2 + 0.35], s: 1.62, keys: [[0, P0({ hp: -0.06 })], [20, P0({ hp: -0.06 })]],
-  face: [[[0, 'normal, sad, dash'], [8.6, 'normal, sad, dash']], [7.3, 9.9], [[6.4, 0.1, 0], [8.2, -0.5, -0.1], [9.6, 0.2, -0.2]]] });
+  face: [[[0, { lid: 0.12, tilt: -0.7, lidB: 0, open: 1.05, pup: 1, by: 0.11, bin: 0.03, bout: -0.014, arch: 0.006, mouth: 'sad' }]], [7.3, 9.9], [[6.4, 0.1, -0.3], [8.2, -0.6, -0.4], [9.6, 0.3, -0.5]]] });
 // townsfolk giving him a wide berth: they walk straight lines past, heads turned to him
 const FOLK = [];
 const folkPaths = [[V3(-9, -9, 0), 0.62, 0], [V3(6.5, -10.5, 0), 2.2, 1], [V3(-10, 3.5, 0), -0.35, 2], [V3(8, 2, 0), Math.PI + 0.45, 3], [V3(-3, -12.5, 0), 0.95, 4], [V3(10, -6, 0), 2.7, 5]];
@@ -288,7 +288,7 @@ shot(20.15, 22.15, 's009', (k, t) => {
   setLook('town'); show('town', 'K', 'giant');
   poseK(t, KH, KREV); poseG(10.5 + k * 0.3, gHome(10.5, 120, -4));
   const sp = KC.marks.parts.shoulder.position, J = rig('K', t), out = ap(J.Mc, -0.1, 1, 0.5).normalize();
-  look(sp.clone().addScaledVector(out, 0.7).add(ap(J.Mc, 0.45, 0, 0.18)).add(V3(0, 0, k * 0.015)), sp.clone().add(ap(J.Mc, 0, -0.08, 0.02)), 40, 0.06);
+  look(sp.clone().add(ap(J.Mc, 0.75, 0.45, 0.02)).add(V3(0, 0, k * 0.015)), sp.clone().add(ap(J.Mc, 0.0, -0.05, -0.12)), 36, 0.0);
   TOWN.live(t); out3d();
   // drops land on the steel and flash to steam; a few bounce off as beads
   const r = rng(Math.floor(t * 12)); g.save(); g.globalCompositeOperation = 'screen'; const [sx, sy] = FX.project(sp);
@@ -369,14 +369,14 @@ for (const [i, M2] of MONT.entries()) shot(M2.t0, M2.t1, 's016' + 'abc'[i], (k, 
   const kk = PK(KS, i === 0 ? { RH: [0.4, -0.05, 1.35], hz: 0.86, lean: 0.14, hp: 0.35, aR: 1, cR: 0.75, ixR: 1, prR: 0.3, wfR: 0.2, poleR: [-0.3, -0.8, -0.6] } : { RH: [0.4, -0.05, 0.95], aR: 1, cR: 0.75, ixR: 1, prR: 0.3, wfR: 0.25, poleR: [-0.3, -0.8, -0.6], hp: -0.35, lean: 0.08 });
   // the fingertip sits on the contact point: iterate the reach target (the rig aims the wrist; the tip is found after posing)
   let tgt = at.clone(); const s = i === 0 ? 0.6 : 1;
-  for (let it = 0; it < 4; it++) { bagSurface = () => tgt; cache.clear(); poseK(t, home, [[0, kk]]); if (i === 0) kidScale(KC, home[0], s, 1.3);
+  for (let it = 0; it < 8; it++) { bagSurface = () => tgt; cache.clear(); poseK(t, home, [[0, kk]]); if (i === 0) kidScale(KC, home[0], s, 1.3);
     const err = at.clone().sub(tipR()); if (i === 0) err.divideScalar(s); tgt = tgt.add(err); }
   if (Math.abs(k - 0.3) < 0.01) console.log('MDBG', i, JSON.stringify([at, tipR(), home[0]]));
   bagSurface = (t2, h) => h.clone();
   const TC = { t0: M2.t0 + 0.04, at: at.clone(), r: 120, pace: 'snap', tint: M2.tint }; const tc = FX.touchCount(t, TC);
   setMat(M2.mat); SPREAD.uOrigin.value.copy(at); SPREAD.uRadius.value = tc.flood * (i === 0 ? 0.16 : 0.42); SPREAD.uSeam.value = 1;
   const dir = i === 0 ? V3(-0.45, 0.85, -0.05) : V3(0.32, 0.45, 0.18);
-  look(at.clone().addScaledVector(dir.normalize(), i === 0 ? 0.75 : 0.36).add(V3(0, 0, 0.04)), at.clone().add(i === 0 ? V3(0.05, 0.04, -0.04) : V3(0.03, -0.02, 0.04)), i === 0 ? 95 : 50, 0.04 * (i - 1));
+  look(at.clone().addScaledVector(dir.normalize(), i === 0 ? 0.75 : 0.55).add(V3(0, 0, 0.04)), at.clone().add(i === 0 ? V3(0.05, 0.04, -0.04) : V3(0.03, -0.02, 0.04)), i === 0 ? 95 : 50, 0.04 * (i - 1));
   if (i === 0) for (const n of ['head', 'face', 'neck', 'hood']) KC.o[n].visible = false;   // XCU of the hand: the small head beside the handle stays out of the insert
   if (i === 0) HOMES.live(t); else FORGE_S.live(t);
   out3d(); FX.touchCount(t, TC);
@@ -387,9 +387,9 @@ for (const [i, M2] of MONT.entries()) shot(M2.t0, M2.t1, 's016' + 'abc'[i], (k, 
 const WALK = CK.walkKeys(34.0, 0, 18, { L: 0.62, T: 0.6, sw: 0.1, base: PK(KS, { hp: 0.06 }) });
 shot(34.32, 36.79, 's017a', (k, t) => {
   setLook('town'); show('town', 'K', 'giant');
-  const home = [V3(1.0, 14.5, zr(14.5)), YAWK + 0.05]; poseK(t, home, WALK); const J = poseG(15 + k * 0.6, gHome(15, 62, -1)); giantDrips(t, J);
+  const home = [V3(1.0, 14.5, zr(14.5)), YAWK + 0.05]; poseK(t, home, WALK); const J = poseG(15 + k * 0.6, gHome(15, 80, -1)); giantDrips(t, J);
   const Jk = rig('K', t), hip = Jk.hip;
-  look(V3(hip.x + 0.35, hip.y - 1.5, zr(hip.y - 1.5) + 0.28), V3(hip.x - 0.1, hip.y + 8, zr(hip.y + 8) + 2.2), 24, 0.0);
+  look(V3(hip.x + 0.35, hip.y - 2.4, zr(hip.y - 2.4) + 0.3), V3(hip.x - 0.1, hip.y + 8, zr(hip.y + 8) + 3.2), 22, 0.0);
   TOWN.live(t); out3d(); steamAt(t, V3(0.5, hip.y + 4, zr(hip.y + 4)), 22, 6, 2.2, 0.18, 14); TOWN.rain2d(Math.floor(t * 30)); TOWN.grade(20); rainFG(t, 40, 0.26);
 });
 // ---- c01_s018 (36.79-40.35) the giant's small human eyes, lonely; rain evaporating off the brow; low angle from the road
@@ -427,7 +427,7 @@ shot(43.96, 45.5, 's020a', (k, t) => {
 shot(45.5, 47.71, 's020b', (k, t) => {
   setLook('town'); show('town', 'lilia');
   const cup = t < 46.35; LIL.home = LIL_FAR;
-  LIL.keys = [[0, P0({ LH: [0.2, 0.12, 1.36], RH: [0.2, -0.12, 1.36], hp: 0.08, lean: 0.06 })], [46.25, P0({ LH: [0.2, 0.12, 1.36], RH: [0.2, -0.12, 1.36], hp: 0.08, lean: 0.06 })], [46.6, P0({ LH: [0.12, 0.2, 0.8], RH: [0.12, -0.2, 0.8], LHc: CURL.fist, RHc: CURL.fist, hp: 0.12, lean: 0.12, hx: 0.06 }), 'out']];
+  LIL.keys = [[0, P0({ LH: [0.2, 0.12, 1.36], RH: [0.2, -0.12, 1.36], hp: 0.08, lean: 0.06 })], [47.0, P0({ LH: [0.2, 0.12, 1.36], RH: [0.2, -0.12, 1.36], hp: 0.08, lean: 0.06 })], [47.35, P0({ LH: [0.12, 0.2, 0.8], RH: [0.12, -0.2, 0.8], LHc: CURL.fist, RHc: CURL.fist, hp: 0.12, lean: 0.12, hx: 0.06 }), 'out']];
   LIL.face = [[[0, lilFace(t)]], [46.1], [[45.5, 0.1, 0.25]]]; LIL._c.clear(); CK.pose(LIL, t); void cup;
   const J = CK.rigC(LIL, t), f = ap(J.Y, 1, 0, 0);
   look(J.hc.clone().addScaledVector(f, 2.6).add(ap(J.Y, 0, 0.55, -0.25)), J.hc.clone().add(V3(0, 0, -0.25)), 42);
@@ -453,7 +453,7 @@ shot(47.71, 49.11, 's021', (k, t) => s021Frame(t, t >= T_FREEZE));
 // ---- c01_s022 (49.11-51.01) the freeze holds; colour drains to grey except the lava and the purple hoodie; the "WHAT IF…" title slams in
 shot(49.11, 51.01, 's022', (k, t) => {
   s021Frame(t, true); drainColour(ss((t - T_FREEZE) / 0.5) * 0.9);
-  const sh = FX.titleStamp(t, { t0: 49.15, text: 'WHAT IF…', sub: 'you could absorb any material you touch?' }); void sh;
+  const sh = FX.titleStamp(t, { t0: 49.15, text: 'WHAT IF…', sub: 'you could absorb any material you touch?', at: [W / 2, H * 0.2] }); void sh;
 });
 // ---- c01_s023 (51.01-53.04) VHS rewind: the chunk runs backwards; then "ELEVEN YEARS EARLIER" over a brass door handle shining in the morning sun
 shot(51.01, 53.04, 's023', (k, t) => {

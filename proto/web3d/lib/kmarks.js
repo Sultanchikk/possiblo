@@ -32,7 +32,7 @@ function kmarks(ch, CK, st = {}) {
   if (st.steelShoulder) { add('shoulder', E(0.088, 0.082, 0.045, STEEL, 0.006, 28, 16)); add('shoulderRip', E(0.1, 0.092, 0.04, RIP, 0.003)); ring('shoulderFray', 0.098, 0.012, 9);
     o.uaL.material = STEEL; ring('elbowFray', 0.062, 0.011, 13); }   // the sleeve is torn off above the elbow: the steel upper arm shows
   else if (st.steelPatch) { add('patch', E(0.06, 0.05, 0.014, STEEL, 0.003)); add('patchRip', E(0.068, 0.058, 0.012, RIP, 0.002)); }
-  if (st.tungsten) { add('tungRip', E(0.068, 0.026, 0.15, RIP, 0.003)); add('tung', E(0.05, 0.03, 0.13, TUNG, 0.003, 24, 18)); ring('tungFray', 1, 0.0, 3); P.tungFray.visible = false; }
+  if (st.tungsten) { add('tungRip', E(0.07, 0.15, 0.012, RIP, 0.003)); add('tung', E(0.05, 0.13, 0.022, TUNG, 0.003, 24, 18)); ring('tungFray', 1, 0.0, 3); P.tungFray.visible = false; }
   if (st.diamond) add('diamond', M(new THREE.OctahedronGeometry(0.012, 0), toon('#eef8ff', '#7090c0', { rim: '#ffffff', rimAmt: 1, mid: '#b8d0f0' }), 0.0015));
   if (st.crack) add('crack', M(new THREE.BufferGeometry(), CRACK, 0.0));
   if (st.glassFingers) { for (const k of ['f0aL', 'f0bL', 'f1aL', 'f1bL']) { const m = o[k]; m.userData.mats = { glove: GLASS, bare: GLASS }; m.material = GLASS; if (m.children[0]) m.children[0].visible = true; } }
@@ -68,8 +68,8 @@ function poseMarks(ch, t) {
   if (P.elbowFray) { const d = J.wrL.clone().sub(J.elL).normalize(); P.elbowFray.position.copy(J.elL).addScaledVector(d, 0.03); P.elbowFray.quaternion.setFromUnitVectors(V3(0, 0, 1), d); }
   if (P.patch) { const out = ap(Mc, -0.05, 1, 0.55).normalize(), c = J.shL.clone().addScaledVector(out, 0.06); P.patch.position.copy(c); P.patch.quaternion.copy(qOf(ap(Mc, 1, 0, 0), out)); P.patchRip.position.copy(c).addScaledVector(out, -0.004); P.patchRip.quaternion.copy(P.patch.quaternion); }
   if (P.tung) { const side = ap(Mc, 0.12, 1, 0).normalize(), c = J.hip.clone().add(ap(Mc, 0.035, 0.148, 0.3));
-    P.tung.position.copy(c).addScaledVector(side, 0.016); P.tung.quaternion.copy(qOf(ap(Mc, 1, -0.12, 0), side)); P.tungRip.position.copy(c); P.tungRip.quaternion.copy(P.tung.quaternion);
-    P.tung.scale.set(1, 1, 1 + 0.04 * Math.sin(t * 2 * Math.PI * 0.6)); }
+    P.tung.position.copy(c).addScaledVector(side, 0.006); P.tung.quaternion.copy(qOf(ap(Mc, 1, -0.12, 0), side)); P.tungRip.position.copy(c); P.tungRip.quaternion.copy(P.tung.quaternion);
+    P.tung.scale.set(1, 1 + 0.04 * Math.sin(t * 2 * Math.PI * 0.6), 1); }
   if (P.diamond) { P.diamond.position.copy(J.hc).add(ap(J.Mh, R_HEAD * 0.93, 0.085, 0.105)); P.diamond.quaternion.setFromRotationMatrix(J.Mh); }
   if (P.crack) { const a = J.elR, b = J.wrR, d = b.clone().sub(a), n = ap(Mc, 0, 0, 1); const side = d.clone().cross(n).normalize(), pts = [];
     for (let i = 0; i <= 10; i++) { const u = 0.15 + 0.75 * i / 10; pts.push(a.clone().addScaledVector(d, u).addScaledVector(side, 0.012 * Math.sin(i * 2.3)).addScaledVector(n, 0.05)); }
