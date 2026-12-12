@@ -11,6 +11,6 @@ for n in "$@"; do c=$(printf %02d $n); mkdir -p out/lm$c
       echo "lm$c: QA FAILED, not rendered (see out/lm$c/qa.log)"; grep -E "STILL|OVERREACH|HAND_IN_HEAD|LEG_STRETCH|FOOT_SLIDE" out/lm$c/qa.log | head -20; continue; fi
   fi
   bash render_par.sh lm$c out/lm$c/lm$c.mp4 4 > out/lm$c/render.log 2>&1 && \
-  python3 /home/user/possiblo/film/loyalty_meter/post/mix_chunk.py $n out/lm$c/lm$c.mp4 out/lm$c/lm${c}_mix.mp4 >> out/lm$c/render.log 2>&1
+  if [ "$n" = "1" ]; then python3 /home/user/possiblo/film/loyalty_meter/post/mix_lm01.py out/lm$c/lm$c.mp4 out/lm$c/lm${c}_mix.mp4 >> out/lm$c/render.log 2>&1; else python3 /home/user/possiblo/film/loyalty_meter/post/mix_chunk.py $n out/lm$c/lm$c.mp4 out/lm$c/lm${c}_mix.mp4 >> out/lm$c/render.log 2>&1; fi
   echo "lm$c: $(tail -1 out/lm$c/render.log)"
 done

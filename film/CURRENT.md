@@ -20,10 +20,9 @@ This file is the only place that names the film being made now. `CLAUDE.md` and 
 | `proto/web3d/scenes/lm01.js` … `lm11.js` | one scene per chunk (3D cel engine), shared kit `proto/web3d/lib/lmkit.js`, set `sets/gym.js`; sound `film/loyalty_meter/post/` (`timeline.py`, `mix_chunk.py`, `sfx_lmNN.json`, `queue.sh`) | all 11 chunks animated; critic rounds per chunk: 1/1 each (lm01–lm11), every listed blocker fixed in one pass; renders + mixes in `proto/web3d/out/lmNN/lmNN_mix.mp4` (not in git) |
 
 ## Next steps
-1. User watches chunks 1–11; fixes on request.
-2. Assemble the full film from `out/lmNN/lmNN_mix.mp4` (cheaper on the Mac with `--gpu` for any re-render).
-3. Motion QA (`-77` stills) was run only on lm01; run it on lm02–lm11 before the final assembly.
-
+Film state (2026-12-12): all 11 chunks animated, acted (every phrase acted on the words, listener reactions, lip-sync from the audio, shoulders, blush/tears) and rendered; the user says the film is fine ("фильм текущий норм"). Full film: `proto/web3d/out/film/loyalty_meter_full.mp4` + `loyalty_meter_partN.mp4` (not in git; rebuild with `bash film/loyalty_meter/post/queue.sh 1..11` then `bash film/loyalty_meter/post/assemble.sh`). Loudness −15.8 LUFS (target −14).
+1. **Next session: art-style tests (user 2026-12-12: "доработать стиль рисовки … потестить со стилем рисовки").** Test the drawing style of the 3D cel engine (`proto/web3d/`: toon shading, ink lines, faces, colour, light, textures) against the reference (`ref/sheet_*.jpg`, `ref/scenes/`) on a short piece of this film (e.g. the acted confession, lm10 28–48 s, or the lm09 climax), not a new film. Show test frames/clips; change nothing in the film until the user picks a style. Kirito's look is the user's design: ask before changing it.
+2. Known weak spots to keep in mind: a few reactions seen from behind (lm06 rain, lm09/lm10 71→100 pill), some close-ups crop the top of the head (lm05), small gestures lost in wide shots; faces simpler than the reference.
 ## Next films (pre-production; production sessions ignore these)
 | Title | Folder | Genre | State |
 |---|---|---|---|
