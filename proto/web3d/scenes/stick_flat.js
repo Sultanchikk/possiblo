@@ -1,6 +1,6 @@
 // stick_flat (2026-12-13): the "kflat" body (lib/kref_char.js) in the proportions of the user's 2026-12-13 reference (tall thin stickman, long boxy hoodie),
 // purple hoodie, bored live face, a sharp warm rim on one side of the silhouette (as in the ref), on the soft rainy street of stick_street.js. A test.
-// Stills: t=0 medium 3/4, t=1 full body front, t=2 full body back 3/4, t=3 profile. Render with STYLE=E.
+// Stills: t=0 medium 3/4, t=1 full body front, t=2 full body back 3/4, t=3 profile, t=4 close-up with the real hand (palm up). Render with STYLE=E.
 const CK = (await import('./scenes/lib/cast.js')).castKit({ THREE, scene, toon, flatM, M, geo, setGeo, ellipGeo, capsuleGeo, tubeGeo, V3, clamp, lerp, ss, rng, hex,
   segPlace, place, Rz, Ry, Rx, mul, ap, ik, keyed, EASE, P, BASE, Face, proj, quad, ell, EMO, eye, brow, mouth, R_HEAD, DIM, texCanvas, ZUP, FACE_MATS });
 scene.background = hex('#1e2450'); scene.fog = new THREE.FogExp2(hex('#4a5490'), 0.022);
@@ -131,8 +131,9 @@ function lighting() {
 const KPOS = V3(0.6, 3.2, 0), KYAW = -Math.PI / 2 + 0.45;
 const FD = CK.CAST.kflat.D, fz = (FD.th + FD.sh) * 0.985 + 0.125, fsh = fz + FD.torso - 0.06, farm = FD.ua + FD.fa;
 const FIDLE = CK.P0({ hz: fz, LF: [0.01, 0.05], RF: [-0.01, -0.05], LHr: 0.9, RHr: 0.9, LH: [0.1, FD.shW - 0.005, hl(fsh - farm * 0.88, fz)], RH: [0.1, -FD.shW + 0.005, hl(fsh - farm * 0.88, fz)] });
-LIVE.tl = [[0, 'bored']];
-const KIR = CK.person('kflat', { id: 'K1', home: [KPOS, KYAW], keys: (t) => Object.assign({}, FIDLE, liveHead(t)) }); KIR.fstyle = 4;
+LIVE.tl = [[0, 'serious']];   // (F5 timeline unused: the head angles come from the F6 preset)
+const HOLD = { LH: [0.3, 0.06, hl(fsh - 0.12, fz)], LHr: 1.3, LHc: [0.35, 0.4, 0.45, 0.5, 0.3], hp: 0.25 };   // t >= 4: close-up, palm up in front of the chest (real hand mode)
+const KIR = CK.person('kflat', { id: 'K1', home: [KPOS, KYAW], keys: (t) => Object.assign({}, FIDLE, dotHead(KIR), t >= 4 ? HOLD : {}) }); KIR.fstyle = 5; KIR.dotEmo = 'serious';   // the approved dot face F6
 const headZ = fz + FD.torso + FD.neck + FD.headR * 0.93;
 // ---------------------------------------------------------------- 2D: rain, glow, grade
 function rain2d(seed) { const r = rng(seed); g.save(); g.lineCap = 'round';
@@ -154,9 +155,9 @@ function keyOut() {
 const BGSET = [];   // everything but Kirito
 const FACE_I = [0, 1, 2, 3];
 function renderFrame(t) {
-  cache.clear(); EXPR = 0;
+  cache.clear(); EXPR = 0; kflatHands(KIR, t >= 4 ? 'real' : 'mitten');
   CK.pose(KIR, t);
-  const sh = Math.floor(t), A = [KYAW - 0.12, KYAW + 0.05, KYAW + Math.PI - 0.6, KYAW + Math.PI / 2][sh], Dd = [3.0, 5.2, 5.2, 5.0][sh], Z = [1.6, 1.15, 1.15, 1.15][sh], TZ = [1.55, 1.1, 1.1, 1.1][sh], LN = [30, 30, 30, 30][sh];
+  const sh = Math.floor(t), A = [KYAW - 0.12, KYAW + 0.05, KYAW + Math.PI - 0.6, KYAW + Math.PI / 2, KYAW - 0.3][sh], Dd = [3.0, 5.2, 5.2, 5.0, 1.7][sh], Z = [1.6, 1.15, 1.15, 1.15, 1.55][sh], TZ = [1.55, 1.1, 1.1, 1.1, 1.45][sh], LN = [30, 30, 30, 30, 30][sh];
   const cpos = KPOS.clone().add(V3(Math.cos(A) * Dd, Math.sin(A) * Dd, 0)); cpos.z = Z;
   look(cpos, V3(KPOS.x, KPOS.y, TZ), LN);
   // 1) background without Kirito, soft
@@ -176,4 +177,4 @@ lighting();
 { const before = new Set(scene.children); buildStreet(); for (const o of scene.children) if (!before.has(o) && !o.isLight) BGSET.push(o); }
 for (const m of KIR.all) m.traverse(o => o.userData.__kir = true);
 renderFrame(0);
-window.renderFrame = renderFrame; window.DUR = 4; window.READY = true;
+window.renderFrame = renderFrame; window.DUR = 5; window.READY = true;

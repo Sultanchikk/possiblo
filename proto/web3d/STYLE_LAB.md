@@ -24,6 +24,15 @@ Start here when continuing the style work in a new session.
 - Face: F6 dot face (`dotFace`, presets `DOTS`): solid cream eye dots without pupils, thin cream brows and mouths, sizes measured from the user's sheet. User: "имба", "остальное вообще не меняй"; some unfinished-looking strokes are a deliberate feature.
 - Earlier (live face F5): smile = cat ":3" (grin style 5), smug = smirk "A" (style 8). The tooth-line grin was rejected as creepy.
 
+## Rule: emotions (user 2026-12-13)
+Kirito uses ONLY the 12 emotions of the approved sheet (`DOTS` in `lib/kref_char.js`, shown by `stick_dots.js`):
+serious, smile, laugh, surprised, shocked, angry, sad, worried, determined, smug, kind, cry. Set one with `ch.fstyle = 5; ch.dotEmo = '<name>'`.
+Do not use the older faces F1-F5 or their presets (bored, lazy, cocky, ...) for him any more.
+
+## Body update (2026-12-13)
+Narrower hoodie (`AY 0.178`, `shW 0.138`), shoulder caps over the body edge. Hands: `kflatHands(ch, 'mitten')` (default) = the sleeve end painted black,
+same thickness as the arm; `kflatHands(ch, 'real')` = real black wrist and fingers, only for close-ups of holding, lifting or using fingers (stick_flat t = 4).
+
 ## Open weak spots
 - Serious mouth: a tiny dark tick from the outline in the middle.
 - Cry: the tear has a dark outline, reads weaker than the reference.

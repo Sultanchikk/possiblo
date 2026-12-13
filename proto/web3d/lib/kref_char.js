@@ -196,7 +196,6 @@ FACES.push(liveFace);
 // One preset per emotion; eye: dot / arc (closed happy) / ring (shocked) / squint ("> <"); lid = flat cut from the top (0 none .. 1 shut), lt = lid tilt (+ inner side lower)
 const DOTC = 14;   // cream (FM 14 #e8e2d8)
 const DOTS = {
-  neutral:    { eye: 'dot', mouth: 'line', mw: 0.03 },
   serious:    { eye: 'dot', lid: 0.5, lt: 0.12, lidLine: 1, mouth: 'line', mw: 0.034, solid: 1 },
   smile:      { eye: 'dot', mouth: 'curve', mw: 0.045, mc: 0.02 },
   laugh:      { eye: 'arc', mouth: 'open', mw: 0.046, mo: 0.04, hp: 0.06 },
@@ -209,13 +208,12 @@ const DOTS = {
   smug:       { eye: 'dot', lid: 0.52, lt: -0.1, lidLine: 1, mouth: 'smirk', mw: 0.038, hr: 0.08, hyw: 0.06 },
   kind:       { eye: 'dot', brow: [0.084, -0.008, 0.012], mouth: 'curve', mw: 0.05, mc: 0.022, blush: 1, hr: 0.05 },
   cry:        { eye: 'cry', brow: [0.07, -0.022, 0.004], mouth: 'curve', mw: 0.03, mc: -0.018, tear: 1, hp: -0.06 },
-  bored:      { eye: 'dot', lid: 0.55, lt: 0, lidLine: 1, mouth: 'line', mw: 0.024 },
 };
-const DOT = { emo: 'neutral' };
-function dotHead(ch) { const p = DOTS[(ch && ch.dotEmo) || DOT.emo] || DOTS.neutral; return { hp: p.hp || 0, hyw: p.hyw || 0, hr: p.hr || 0 }; }
+const DOT = { emo: 'serious' };   // user 2026-12-13: Kirito uses ONLY these 12 emotions from now on (the approved sheet, stick_dots.js)
+function dotHead(ch) { const p = DOTS[(ch && ch.dotEmo) || DOT.emo] || DOTS.serious; return { hp: p.hp || 0, hyw: p.hyw || 0, hr: p.hr || 0 }; }
 function ringPts(cx, cy, rx, ry, n) { const o = ell(cx, cy, rx, ry, n); o.push(o[0], o[1], o[2]); return o; }
 function dotFace(F, e0, t, ch) {
-  const p = DOTS[(ch && ch.dotEmo) || DOT.emo] || DOTS.neutral, C = DOTC, LW = 0.017;   // sizes measured on the user's sheet: eye dot r 0.13 head-R, eyes at +-0.31 R, brows 0.33 R long, lines 0.07 R thick
+  const p = DOTS[(ch && ch.dotEmo) || DOT.emo] || DOTS.serious, C = DOTC, LW = 0.017;   // sizes measured on the user's sheet: eye dot r 0.13 head-R, eyes at +-0.31 R, brows 0.33 R long, lines 0.07 R thick
   const bl = blinkAt(t + ((ch && ch.blinkOff) || 0)), R = 0.031 * (p.er || 1), cy = 0.01;
   for (const sd of [-1, 1]) { const cx = sd * 0.07;
     let kind = p.eye; if (kind === 'cry') kind = sd < 0 ? 'squint' : 'dot';
@@ -291,12 +289,20 @@ CK.CAST.kref = { s: 1, skin: () => BLACK, top: () => HOOD, pant: () => JOG, shoe
 // ---------------------------------------------------------------- "kflat": the proportions of the user's 2026-12-13 reference (a tall thin stickman in a long boxy hoodie):
 // a big round head on a short thin neck, a straight narrow hoodie to the crotch (a little narrower than the head), long thin sleeves with the hands at the hem,
 // small black mitten hands, thin dark-grey legs, small black shoes. Purple hoodie, Kirito's bolt. Face: the live face (fstyle 4), 'bored' by default.
+// kflat hands: 'mitten' = the sleeve end painted black (default, every normal shot); 'real' = real black wrist + fingers (close-ups of holding, lifting, using fingers)
+function kflatHands(ch, mode) { const real = mode === 'real';
+  for (const sn of ['L', 'R']) { const H = ch.hands[sn]; if (!H._g0) continue;
+    reshape(ch.o['fa' + sn], real ? H._slvLong : H._slvShort); H._tip.visible = !real; H._tip.traverse(c => c.visible = !real);
+    reshape(H.palm, H._g0.palm); H.f.flat().forEach((m, i) => reshape(m, H._g0.f[i])); H.th.forEach((m, i) => reshape(m, H._g0.th[i]));
+    for (const m of [H.palm, ...H.f.flat(), ...H.th]) { m.visible = real; m.traverse(c => c.visible = real); } }
+  ch.handMode = mode; }
+
 CK.CAST.kflat = { s: 1, skin: () => BLACK, top: () => HOOD, pant: () => JOG, shoe: () => BLACK, handMat: () => BLACK, forearm: () => HOOD, handK: 1.0, face0: 'normal, level, smile',
   // measured on the ref in head diameters (Hd = 0.42 m): height ~5 Hd, hoodie 2.3 Hd (hem to shoulder), legs below the hem 1.8 Hd, hoodie 0.8-0.87 Hd wide,
   // the head sits almost on the shoulders (the neck shows only inside the hood opening), sleeves hug the body, hands end at the hem, legs 0.18 Hd thick, nearly touching
-  D: { headR: 0.21, torso: 0.8, neck: 0.1, ua: 0.42, fa: 0.4, th: 0.375, sh: 0.37, rA: 0.026, rL: 0.036, wk: 1, shW: 0.148, hipW: 0.046, ank: 0.07 },
-  drawFace(F, G2, t, ch) { FACES[ch.fstyle ?? 4](F, EXPR, t, ch); },
-  build(ch, k) { const T = k.D.torso, BOT = -0.1, hh = (T - BOT) / 2, AX = 0.122, AY = 0.208, FX = AX * Math.pow(0.6, 0.38);   // FX/FY: the real half depth / width of the box
+  D: { headR: 0.21, torso: 0.8, neck: 0.1, ua: 0.42, fa: 0.4, th: 0.375, sh: 0.37, rA: 0.026, rL: 0.036, wk: 1, shW: 0.138, hipW: 0.046, ank: 0.07 },
+  drawFace(F, G2, t, ch) { FACES[ch.fstyle ?? 5](F, EXPR, t, ch); },   // default: the approved dot face F6
+  build(ch, k) { const T = k.D.torso, BOT = -0.1, hh = (T - BOT) / 2, AX = 0.122, AY = 0.178, FX = AX * Math.pow(0.6, 0.38);   // FX/FY: the real half depth / width of the box
     reshape(ch.o.chest, G2g(ellipGeo(AX, AY, hh, 32, 24, (x, y, z) => { const u = (z + hh) / (2 * hh), n = 0.38;   // a straight box, a touch wider at the hem, rounded shoulders
       const zn = Math.min(1, Math.abs(z / hh)), cyl = u < 0.9 ? 0.6 / Math.max(Math.sqrt(1 - zn * zn), 1e-3) : 1;
       const xc = Math.min(1, Math.abs(x * cyl / AX)), yc = Math.min(1, Math.abs(y * cyl / AY)), sx = Math.sign(x) * Math.pow(xc, n) * AX, sy = Math.sign(y) * Math.pow(yc, n) * AY;
@@ -306,24 +312,36 @@ CK.CAST.kflat = { s: 1, skin: () => BLACK, top: () => HOOD, pant: () => JOG, sho
     reshape(ch.o.neck, G2g(capsuleGeo(k.D.neck + 0.06, 0.021, 0.021)));   // a thin black neck stick, clearly visible between the hood and the head (ref)
     CK.attach(ch, 'chest', k.E3(0.03, 0.07, 0.06, BLACK, 0), [0.03, 0, T - 0.03]);   // the dark hood opening behind the neck
     for (const sn of ['L', 'R']) { const D = k.D;
-      reshape(ch.o['ua' + sn], G2g(capsuleGeo(D.ua, 0.05, 0.048))); reshape(ch.o['fa' + sn], G2g(capsuleGeo(D.fa - 0.03, 0.048, 0.045)));
-      const H = ch.hands[sn]; reshape(H.palm, G2g(ellipGeo(0.048, 0.03, 0.036, 16, 10)));   // a black mitten blob
-      for (const m of [...H.f.flat(), ...H.th]) { reshape(m, G2g(ellipGeo(0.001, 0.001, 0.001, 4, 3))); m.visible = false; m.traverse(c => c.visible = false); }
-      const sd = sn === 'L' ? 1 : -1; CK.attach(ch, 'chest', k.E3(0.05, 0.05, 0.05, HOOD, k.ol), [0.012, sd * D.shW, T - 0.065]); }
+      reshape(ch.o['ua' + sn], G2g(capsuleGeo(D.ua, 0.05, 0.048)));
+      // hands (user 2026-12-13): by default no hand, the sleeve's end is just "painted black" (a black tip of the same thickness, continuing the arm);
+      // in close-ups where he holds or uses something, kflatHands(ch, 'real') shows the real black wrist and fingers
+      const H = ch.hands[sn]; H._g0 = { palm: H.palm.geometry, f: H.f.flat().map(m => m.geometry), th: H.th.map(m => m.geometry) };
+      H._slvShort = G2g(capsuleGeo(D.fa - 0.115, 0.048, 0.046)); H._slvLong = G2g(capsuleGeo(D.fa - 0.03, 0.048, 0.045));
+      reshape(ch.o['fa' + sn], H._slvShort);
+      const tip = M(G2g(capsuleGeo(0.085, 0.0445, 0.042)), BLACK, k.ol); ch.o['fa' + sn].add(tip); tip.position.set(0, 0, D.fa - 0.118); H._tip = tip;
+      const sd = sn === 'L' ? 1 : -1; CK.attach(ch, 'chest', k.E3(0.054, 0.054, 0.056, HOOD, k.ol), [0.034, sd * D.shW, T - 0.06]);   // shoulder caps sit over the body edge
+    }
+    kflatHands(ch, 'mitten');
     // pocket: 0.47 Hd wide, 0.34 Hd tall, a darker patch with slanted openings, ink-lined
-    { const sh = new THREE.Shape(); sh.moveTo(-0.1, 0); sh.lineTo(0.1, 0); sh.lineTo(0.1, 0.085); sh.lineTo(0.068, 0.142); sh.lineTo(-0.068, 0.142); sh.lineTo(-0.1, 0.085); sh.closePath();
+    { const sh = new THREE.Shape(); sh.moveTo(-0.088, 0); sh.lineTo(0.088, 0); sh.lineTo(0.088, 0.085); sh.lineTo(0.058, 0.138); sh.lineTo(-0.058, 0.138); sh.lineTo(-0.088, 0.085); sh.closePath();
       const pg = new THREE.ExtrudeGeometry(sh, { depth: 0.008, bevelEnabled: false }); pg.applyMatrix4(new THREE.Matrix4().set(0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1)); pg.computeVertexNormals();
       const at = [FX * 1.03 + 0.002, 0, BOT + 0.07]; CK.attach(ch, 'chest', M(pg, POCK, 0.003), at);
       const ln = (pts) => CK.attach(ch, 'chest', M(G2g(tubeGeo(pts.map(q => V3(0.0095, q[0], q[1])), 0.0026, 5)), INK, 0), at);
-      ln([[-0.1, 0], [0.1, 0], [0.1, 0.085], [0.068, 0.142], [-0.068, 0.142], [-0.1, 0.085], [-0.1, 0], [0.098, 0]]); }
+      ln([[-0.088, 0], [0.088, 0], [0.088, 0.085], [0.058, 0.138], [-0.058, 0.138], [-0.088, 0.085], [-0.088, 0], [0.086, 0]]); }
     // hood: a big hood behind the lower half of the head (its edges frame the neck from the front), lying on the upper back with a V seam
-    CK.attach(ch, 'chest', k.E3(0.07, 0.15, 0.17, HOOD, k.ol), [-FX + 0.02, 0, T - 0.04]);
+    CK.attach(ch, 'chest', k.E3(0.07, 0.13, 0.17, HOOD, k.ol), [-FX + 0.02, 0, T - 0.04]);
     for (const sd of [-1, 1]) CK.attach(ch, 'chest', M(G2g(tubeGeo([V3(-FX - 0.05, sd * 0.08, T + 0.04), V3(-FX - 0.045, 0, T - 0.14)], 0.003, 5)), INK, 0));
     { const ring = Array.from({ length: 33 }, (_, i) => { const a = i / 32 * 6.283, c = Math.cos(a); return V3(0.012 + 0.07 * c, 0.088 * Math.sin(a), c > 0 ? -0.075 * c : 0.07 * -c); });
       CK.attach(ch, 'chest', M(G2g(tubeGeo(ring, 0.028, 10)), HOOD, 0.004), [0, 0, T - 0.005]); }   // the hood edge: dips low in front (the neck shows), rises at the back
     for (const sd of [-1, 1]) { CK.attach(ch, 'chest', M(G2g(tubeGeo([V3(FX + 0.008, sd * 0.026, T - 0.07), V3(FX + 0.012, sd * 0.03, T - 0.24)], 0.0045, 5)), GLV, 0.0015));
       CK.attach(ch, 'chest', k.E3(0.008, 0.008, 0.016, GLV, 0.0015), [FX + 0.012, sd * 0.03, T - 0.25]); }
   } };
+
+// kflatEgg (test, user 2026-12-13 "форма лица как тут"): the same Kirito with a longer, inverted-egg head: a fuller cranium, a narrower jaw.
+// The face is drawn on the sphere and bent by the same function, so the features stay on the surface.
+const eggSq = (R) => (x, y, z) => { const zn = z / R, k = 0.955 + 0.075 * zn - 0.05 * Math.max(0, -zn) * Math.max(0, -zn); return [x * k, y * k, z * 1.16]; };
+CK.CAST.kflatEgg = Object.assign({}, CK.CAST.kflat, { headSq: eggSq(CK.CAST.kflat.D.headR),
+  drawFace(F, G2, t, ch) { FACES[ch.fstyle ?? 5](F, EXPR, t, ch); const f = eggSq(R_HEAD); for (const v of F.vs) { const [x, y, z] = f(v.x, v.y, v.z); v.set(x, y, z); } } });
 
 const D0 = CK.CAST.kref.D, arm = D0.ua + D0.fa, hz = (D0.th + D0.sh) * 0.985 + 0.125, shZ = hz + D0.torso - 0.06, hl = (z, h) => z - h + 0.8;
 const RELAX = [0.25, 0.12, 0.14, 0.17, 0.2];   /* relaxed, nearly straight fingers (a tight curl reads as a claw from the front) */

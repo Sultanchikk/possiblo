@@ -15,7 +15,7 @@ const headZ = fz + FD.torso + FD.neck + FD.headR * 0.93, YAW = -Math.PI / 2, GAP
 const ROWS = [['serious', 'smile', 'laugh', 'surprised', 'shocked', 'angry'], ['sad', 'worried', 'determined', 'smug', 'kind', 'cry']];
 const RU = { serious: 'СЕРЬЁЗНЫЙ', smile: 'УЛЫБКА', laugh: 'СМЕХ', surprised: 'УДИВЛЁН', shocked: 'В ШОКЕ', angry: 'ЗЛОЙ', sad: 'ГРУСТНЫЙ', worried: 'ВОЛНУЕТСЯ', determined: 'РЕШИТЕЛЕН', smug: 'САМОДОВОЛЕН', kind: 'ДОБРЫЙ', cry: 'ПЛАЧЕТ' };
 const KS = [];
-for (let i = 0; i < 6; i++) { const ch = CK.person('kflat', { id: 'K' + i, home: [V3((i - 2.5) * GAP, 0, 0), YAW], keys: (t) => Object.assign({}, FIDLE, dotHead(ch)) }); ch.fstyle = 5; ch.blinkOff = 0.9 + i * 0.37; KS.push(ch); }
+for (let i = 0; i < 6; i++) { const ch = CK.person(window.KIND || 'kflat', { id: 'K' + i, home: [V3((i - 2.5) * GAP, 0, 0), YAW], keys: (t) => Object.assign({}, FIDLE, dotHead(ch)) }); ch.fstyle = 5; ch.blinkOff = 0.9 + i * 0.37; KS.push(ch); }
 scene.add(new THREE.AmbientLight(hex('#8a7a90'), 0.7));
 { const key = new THREE.DirectionalLight(hex('#ffeede'), 1.8); key.position.set(-2, -6, 5); scene.add(key);
   const rim = new THREE.DirectionalLight(hex('#ffb060'), 1.4); rim.position.set(3, 5, 3); scene.add(rim); }
