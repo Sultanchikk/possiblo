@@ -33,6 +33,9 @@ Do not use the older faces F1-F5 or their presets (bored, lazy, cocky, ...) for 
 Narrower hoodie (`AY 0.178`, `shW 0.138`), shoulder caps over the body edge. Hands: `kflatHands(ch, 'mitten')` (default) = the sleeve end painted black,
 same thickness as the arm; `kflatHands(ch, 'real')` = real black wrist and fingers, only for close-ups of holding, lifting or using fingers (stick_flat t = 4).
 
+## Rejected
+- Egg head (`kflatEgg`, `stick_dots_egg.js`, 2026-12-13): user prefers the round head. Keep the round head; the egg cast stays only as an archived test.
+
 ## Open weak spots
 - Serious mouth: a tiny dark tick from the outline in the middle.
 - Cry: the tear has a dark outline, reads weaker than the reference.
