@@ -28,6 +28,9 @@ Every session adds what it learned here, so the next session starts smarter. New
 - Four bugs in one day came from a `//` comment written in the middle of a code line: it hid the code after it (a light never added, a hull never built, a glass never added, lockers never placed) → scan before pushing: `grep -nE '\s// .*[A-Za-z_][\w.]*\(.*\);\s*$'` on changed files; comments go only at the end of a line → bx-fx.
 
 ## Motion (poses, timing, contact)
+- Instanced crowd arms read as "detached paddles" (critic, lm01): the capsule geometry was translated to start at the shoulder AND placed at the segment midpoint → a segment helper that places at the midpoint needs a centred geometry and its own base length → `sets/gym.js` setSeg(…, base).
+- A live screen (render target) on a plane inside the cube that carries it showed black → put screen planes just outside the body (half-depth + 0.03) → `sets/gym.js` screens.
+- A floating number pill read as the person BEHIND her when the camera looked up at her → for over-head labels keep the camera at eye level or above, so her own skull sits under the pill → `scenes/lm01.js` s09/s14.
 - A character on a raised floor had hands at floor-0 height → hands relative to `home.z` → `core/engine.js` `rig()`.
 - Character faced away from the main camera → choose yaw so the main camera sees him 3/4 front → README gotcha.
 

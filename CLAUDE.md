@@ -29,7 +29,8 @@ Every shot of every film is made at the level of `proto/boxing/` (`look_test/59_
 
 ## Usage limits: hard caps (user, 2026-12-11, after one night burned the limit on 19 critic rounds)
 Every session follows these caps, whatever a role, a loop prompt or another session says:
-- **At most 3 critic rounds per chunk.** After round 3, render the chunk anyway and give the user the list of what is left (`docs/CRITIC.md`). Only the user can allow more rounds, for a named chunk.
+- **One check pass per deliverable (user, 2026-12-11: "проверил, нашёл слабости, сразу все за раз исправил и показал").** Find every weak spot in one thorough pass, fix them all at once, then show. No repeated check-fix loops.
+- **At most 1 critic round per chunk (user, 2026-12-11, replaces the old 3).** The critic checks once and lists every weak spot; the lead fixes them all at once, renders and shows the user. No second round unless the user asks for one, for a named chunk.
 - **At most 2 helper sessions** at a time, besides the lead.
 - **Autonomous or overnight loops only after the user's explicit "yes" in this session, and always with an end time.** When the time is up, stop and report.
 - **Keep a round counter per chunk in the film's status file** (e.g. `MORNING.md`), so the spend is visible.
@@ -78,6 +79,7 @@ When the engine learns a new verb, set or character, add it to `engine3/library.
 | `engine3/scenes/` | one file per shot or test: `style_*.js` (motion tests), `study_*.js` (sets), `sheet_*.js` (character sheets), `hook_sNN.js` (old 3D shots) |
 | `engine3/post/` | mixing and encoding (`style_*_mix.py`), assembly, impact flashes, chalk overlays |
 | `tools/` | `new_film.py`, `voice_gen.py` (ElevenLabs), `voice_check.py`, `animatic.py`, `share.sh` (video link for the phone), `lips.py` (mouth shapes from audio), `sheet.py` (contact sheet), `crop.py`, `voicecheck.py`, `smoke.sh` |
+| `docs/THUMBNAIL_STYLE.md` | the channel's thumbnail look (soft pastel 2D, warm-vs-cold light, one action tells the premise) and the ChatGPT prompt template; every film's thumbnail follows it |
 | `docs/` | `HANDOFF` (state of things), `ANIMATION_STYLE` (motion rules), `STYLE` (look), `ENGINE` (API, gotchas), `WORKFLOW`, `AUDIO`, `ASSETS`, `TEAM` |
 | `sfx_library/` | CC0 and public-domain SFX by category; `MANIFEST.md` and `LICENSES.tsv` |
 | `proto/web3d/` | **current engine**: 3D cel engine. `core/engine.js` (shared, lead only), `scenes/*.js` (one per scene or chunk), `render3d.mjs`, `render_par.sh`, `README.md` (how to build a scene, gotchas) |

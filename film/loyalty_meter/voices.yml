@@ -1,0 +1,13 @@
+# ElevenLabs voices for this film. Kirito is carried over from earlier films.
+# 2026-12-11: narrator Grant (user's choice); other roles cast by Claude from the account's voices, no auditions (budget).
+defaults:
+  model_id: eleven_v4                   # the newest model in the account (GET /v1/models, 2026-12-11)
+  voice_settings: {stability: 0.5}
+speakers:
+  narrator: {voice_id: uul2KsESjcZ9vnXYlxbZ}         # Grant - Confident, Charismatic, Engaging (user's choice 2026-12-11)
+  kirito: {voice_id: bIHbv24MWmeRgasZH58o}           # Will: low, quiet, young
+  mira: {voice_id: eXpIbVcVbLo8ZJQDlDnl}             # Siren - natural, realistic, young: tired, guarded
+  bram: {voice_id: UgBBYS2sOqTuMpoF3BR0}             # Mark - Natural Conversations: dry teen best friend
+  dax: {voice_id: N2lVS1w4EtoT3dr4eOWO}              # Callum - Husky Trickster: senior, flat shrug
+  mom: {voice_id: oCPWCqvWZNZ2Enj4auIw}              # Cathy - Relaxed & Motherly
+  crowd: {voice_id: TX3LPaxmHKxFdv7VOQHJ}            # Liam - Energetic: chant lead; layer with crowd SFX in post

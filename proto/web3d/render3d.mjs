@@ -50,9 +50,9 @@ const exe = fs.existsSync(chromium.executablePath()) ? undefined : (fs.existsSyn
 const browser = await chromium.launch({ executablePath: exe, args: [...gpu, '--enable-unsafe-swiftshader'] });
 const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
 page.on('console', m => console.log('[page]', m.text()));
-page.on('pageerror', e => console.log('[pageerror]', e.message));
+page.on('pageerror', e => console.log('[pageerror]', e.message, (e.stack || '').split('\n').slice(1, 3).join(' | ')));
 await page.goto(`http://localhost:${port}/${isHtml ? path.relative(here, path.resolve(sceneArg)) : '__scene.html'}`);
-await page.waitForFunction(() => window.READY === true, null, { timeout: 300000 });
+await page.waitForFunction(() => window.READY === true, null, { timeout: +(process.env.READY_TIMEOUT || 300000) });
 const DUR = await page.evaluate(() => window.DUR);
 const grab = async (t, type, q) => { const url = await page.evaluate(([t, type, q]) => { renderFrame(t); return document.getElementById('c').toDataURL(type, q); }, [t, type, q]); return Buffer.from(url.split(',')[1], 'base64'); };
 const t0 = Date.now();
