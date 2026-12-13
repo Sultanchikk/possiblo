@@ -2,6 +2,7 @@
 //   node render3d.mjs <scene> out.mp4 [f0] [f1]        -> video, 30 fps (frames f0..f1-1, default the whole DUR)
 //   node render3d.mjs <scene> --stills dir t1 t2 ...   -> PNG stills at times t (seconds)
 //   node render3d.mjs <scene> --frames dir f0 f1       -> PNG sequence
+//   STYLE=B|C|D node render3d.mjs ...                -> same, through the art-style test layer lib/style.js
 // <scene> = a name in scenes/ (metro, street, ...) or a path to a standalone .html (legacy/gym.html).
 // GPU: Metal on macOS; software GL (SwiftShader) elsewhere, e.g. in the cloud (GL=soft forces it on a Mac). Split long renders with render_par.sh.
 import { createRequire } from 'module';
@@ -21,7 +22,8 @@ if (!sceneArg) { console.log('usage: node render3d.mjs <scene> (out.mp4 [f0] [f1
 export function buildPage(name) {
   const core = fs.readFileSync(path.join(here, 'core/engine.js'), 'utf8');
   const expand = (src) => src.replace(/^\/\/#include (\S+)\s*$/gm, (_, f) => expand(fs.readFileSync(path.join(here, f), 'utf8')));   // '//#include sets/forge.js' pulls a shared file into the page
-  const sc = expand(fs.readFileSync(path.join(here, 'scenes', name + '.js'), 'utf8'));
+  let sc = expand(fs.readFileSync(path.join(here, 'scenes', name + '.js'), 'utf8'));
+  if (process.env.STYLE && process.env.STYLE !== 'A') sc += `\n// ================================================================ style test layer\nconst STYLE_NAME = '${process.env.STYLE}';\n` + fs.readFileSync(path.join(here, 'lib/style.js'), 'utf8');   // STYLE=B|C|D: art-style tests (lib/style.js); unset = the film's look
   return `<!doctype html>
 <html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
 <body><canvas id="c" width="1920" height="1080"></canvas>
