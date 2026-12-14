@@ -70,7 +70,17 @@ function wardrobe(J,index,t,jog){
  const o=heroZ.o
  for(let e of heroZ.extra)e.mesh.visible=false
  for(let n of ['chest','uaL','uaR','faL','faR'])o[n].visible=false
- if(!o.head.userData.changed){o.head.userData.changed=true;o.head.material=paint(['#302b40','#373447','#252139'][mode],['#1c1928','#191827','#100e20'][mode])}
+ if(!o.head.userData.changed){o.head.userData.changed=true;o.head.material=paint(['#302b40','#373447','#252139'][mode],['#1c1928','#191827','#100e20'][mode])
+  for(const hand of Object.values(heroZ.hands)){
+   hand.wrist=new THREE.Mesh(new THREE.SphereGeometry(1,20,12),o.head.material)
+   hand.wrist.scale.set(.033,.033,.052)
+   scene.add(hand.wrist)
+   for(const piece of [hand.palm,...hand.f.flat(),...hand.th]){
+    piece.material=o.head.material
+    for(const child of piece.children)if(child.material?.uniforms?.w)child.material.uniforms.w.value=.00135
+   }
+  }
+ }
  for(let child of o.head.children)if(child.material?.uniforms?.w)child.material.uniforms.w.value=bold
  const coat=new THREE.Group();outfit.add(coat);coat.position.copy(o.chest.position);coat.quaternion.copy(o.chest.quaternion)
  coat.scale.set(1,1.1,.90)
@@ -106,13 +116,16 @@ function wardrobe(J,index,t,jog){
  for(let s of [-1,1]){
  let sn=s>0?'L':'R',sh=J['sh'+sn].clone(),el=J['el'+sn].clone(),wr=J['wr'+sn].clone()
  sh.add(ap(J.Mc,.01,s*(wide-.15),.014));el.add(ap(J.Mc,0,s*(wide-.15)*.84,0))
- let axis=new THREE.CatmullRomCurve3([wr.clone().lerp(el,.034+(s>0?pull(t):0)),wr.clone().lerp(el,.48),el.clone().lerp(wr,.19),el,el.clone().lerp(sh,.19),el.clone().lerp(sh,.58),sh,sh.clone().add(V3(0,0,.063))],false,'catmullrom',.42)
+ let axis=new THREE.CatmullRomCurve3([wr.clone().lerp(el,.137+(s>0?pull(t):0)),wr.clone().lerp(el,.48),el.clone().lerp(wr,.19),el,el.clone().lerp(sh,.19),el.clone().lerp(sh,.58),sh,sh.clone().add(V3(0,0,.063))],false,'catmullrom',.42)
  cloth((u,a)=>{
  let p=axis.getPoint(u),d=axis.getTangent(u),x=V3(0,1,0).cross(d).normalize(),y=d.clone().cross(x)
  let r=[.058,.074,.086][mode]*(.94+.11*Math.sin(4*u))*(1-.99*smoothstep2(u,.835,1))
  r*=1+(.058+.04*mode)*Math.cos(72*u+9*(s>0?pull(t):0)+2*Math.cos(a+u*3))*Math.exp(-((u-.425)**2)/.006)
  return p.addScaledVector(x,r*Math.cos(a)).addScaledVector(y,r*Math.sin(a))
  },outfit,hood,low)
+ const joint=heroZ.hands[sn].wrist
+ joint.position.copy(wr)
+ joint.quaternion.setFromUnitVectors(ZUP,el.clone().sub(wr).normalize())
  let wrist=axis.getPoint(0),dir=axis.getTangent(0);let cuff=egg(outfit,wrist,[.053,.053,.047],low,low);cuff.quaternion.setFromUnitVectors(ZUP,dir);J['palm'+sn]=heroZ.hands[sn].palm.position.clone()
  let collar=[V3(-.13,0,.823),V3(-.074,s*wide*.85,.813),V3(.047,s*wide*.74,.771),V3(depth*.91,s*.076,.712),V3(depth*.96,0,.68)]
  cord(coat,collar,mode===0?.032:.046,hood,low,bold*.64)

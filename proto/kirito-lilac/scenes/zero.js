@@ -100,11 +100,6 @@ const heroZ=CK.person('kflat',{id:'lead',home:()=>[V3(-1.74,28-xxZ,0),yawZ],keys
 //#include lib/runners.js
 heroZ.spec.handK=1.13
 kflatHands(heroZ,'real')
-for(const hand of Object.values(heroZ.hands)){
- for(const piece of [hand.palm,...hand.f.flat(),...hand.th]){
- piece.material=toon('#49405d','#1e192d',{rim:'#b4b5eb',rimAmt:0})
- for(const child of piece.children)if(child.material?.uniforms?.w)child.material.uniforms.w.value=.00135
- }}
 lighting();buildStreet()
 //#include lib/district.js
 const rainZ=scene.children.findLast(m=>m.isLineSegments)
