@@ -64,7 +64,12 @@ const grab = async (t, type, q) => { const url = await page.evaluate(([t, type, 
 const t0 = Date.now();
 if (args[0] === '--stills') {
   fs.mkdirSync(args[1], { recursive: true });
-  for (const ts of args.slice(2)) fs.writeFileSync(path.join(args[1], `t_${ts}.png`), await grab(+ts, 'image/png'));
+  for (const ts of args.slice(2)) {
+    const [seconds,angle]=ts.split('@')
+    if(!Number.isFinite(+seconds)||(angle!==undefined&&!Number.isFinite(+angle)))throw Error('Expected seconds or seconds@radians')
+    await page.evaluate(a=>{window.orbitZ=a},angle===undefined?null:+angle)
+    fs.writeFileSync(path.join(args[1], `t_${ts}.png`), await grab(+seconds, 'image/png'))
+  }
 } else if (args[0] === '--frames') {
   fs.mkdirSync(args[1], { recursive: true });
   for (let f = +args[2]; f < +args[3]; f++) { fs.writeFileSync(path.join(args[1], `f${String(f).padStart(4, '0')}.png`), await grab(f / FPS, 'image/png')); if (f % 30 === 0) console.log(`frame ${f}  ${((Date.now() - t0) / 1000).toFixed(1)}s`); }

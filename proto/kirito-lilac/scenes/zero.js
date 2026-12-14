@@ -115,16 +115,18 @@ function renderFrame(t){
  const mix=(a,b,k)=>a.map((v,i)=>lerp(v,b[i],k))
  function arm(s){
  const swing=s*wave,theta=-.48-swing*1.04,fore=theta+1.48-.29*swing
- let hand=mix([.073+.024*sinT(t*3+s),s*.226,.782],[.25-.36*s,s*.26,1.15-.14*s],prep)
- hand=mix(hand,[.236+.357*sinT(theta)+.336*sinT(fore),s*(.225+.036*swing),1.39-.357*cosT(theta)-.336*cosT(fore)],jog)
- return mix(hand,[.15+s*.36,s*.34,1.09+.12*s],brake)}
+ let hand=mix([.073+.024*sinT(t*3+s),s*.252,.814],[.25-.36*s,s*.32,1.15-.14*s],prep)
+ hand=mix(hand,[.246+.334*sinT(theta)+.31*sinT(fore),s*(.272+.028*swing),1.39-.334*cosT(theta)-.31*cosT(fore)],jog)
+ return mix(hand,[.14+s*.32,s*.33,1.12+.12*s],brake)}
  const curls=k=>mix([.24,.1,.19,.3,.39],[.84,.92,.96,.98,.98],k)
  heroZ.dotEmo=t<.61?'serious':t<4.53?'determined':t<5.33?'serious':'smug'
  const step=s=>s>0?fl.x:fr.x
  poseZ={...FIDLE,...dotHead(heroZ),idle:0,hz:1.02-.032*smooth(t,4.08,4.45)+.004*breath-.212*prep-.182*brake-jog*(.138+.043*cosT(phase*2-1.22)),lean:.041+.358*jog+.48*prep-.27*brake+.17*pulse(t,4.45,4.82,4.92,5.41),twist:.236*wave*jog+.24*prep-.18*brake,hipYaw:-.16*wave*jog,roll:.045*jog*wave+.021*breath,
  hp:-.205*jog-.148*prep+.028*breath+.14*brake,hyw:.28*smooth(t,4.92,5.54),hr:.092*smooth(t,5.3,5.72),
- LF:[step(1),.108],RF:[step(-1),-.108],LFz:fl.z,RFz:fr.z,LH:arm(1),RH:arm(-1),LHc:curls(.76*jog+.22*prep),RHc:curls(.76*jog+.22*prep),LHr:.69,RHr:.68,LHf:0,RHf:0,poleL:[-.76,.38,-.68],poleR:[-.76,-.38,-.68]}
- const J=CK.pose(heroZ,t);wardrobe(J,0,t,jog);leftZ(J,fl.pitch);rightZ(J,fr.pitch)
+ LF:[step(1),.108],RF:[step(-1),-.108],LFz:fl.z,RFz:fr.z,LH:arm(1),RH:arm(-1),LHc:curls(.76*jog+.22*prep),RHc:curls(.76*jog+.22*prep),LHr:.69,RHr:.68,LHf:0,RHf:0,poleL:[-.76,.59,-.68],poleR:[-.76,-.59,-.68]}
+ const J=CK.pose(heroZ,t);
+ if(window.inspectMotion){window.inspectMotion(J,t,fl,fr);return}
+ wardrobe(J,0,t,jog);leftZ(J,fl.pitch);rightZ(J,fr.pitch)
  shadowZ.position.set(-1.62,y+.14,.021);shadowZ.rotation.z=1.2
  const lift=Math.min(fl.z,fr.z)
  shadowZ.material.opacity=.63-.29*smooth(lift,0,.13)
@@ -156,4 +158,6 @@ function renderFrame(t){
  window.velocityPass=.41*jog*(t<2.5?.52:t<3.7?1:.54)
  gl.render(scene,cam);g.drawImage(gl.domElement,0,0)
 }
+//#include lib/check-motion.js
+window.kiritoProbe=inspectPose
 window.renderFrame=renderFrame;window.DUR=6;window.READY=true

@@ -9,33 +9,28 @@ try{
  await once(server.stdout,'data')
  browser=await chromium.launch({executablePath:process.env.CHROME_PATH || (process.platform==='linux'?await bundled.executablePath():undefined),...(process.platform==='darwin'&&!process.env.CHROME_PATH?{channel:'chrome'}:{}),args:['--no-sandbox','--enable-unsafe-swiftshader']})
  const page=await browser.newPage()
- await page.route('**/__scene.html',async route=>{
- const resp=await route.fetch()
- const html=(await resp.text()).replace('const J=CK.pose(heroZ,t);',`
- const joints=CK.rigC(heroZ,t)
- for(const [side,foot] of [['L',fl],['R',fr]]){
-  const requested=V3(-1.74+(side==='L'?.108:-.108),28-xxZ-foot.x,FD.ank+foot.z)
-  const actual=joints['an'+side]
-  window.results.push({t,side,error:actual.distanceTo(requested),ground:foot.z===0,world:actual.toArray()})
- }
- return;
- const J=CK.pose(heroZ,t);`)
- await route.fulfill({response:resp,body:html})
- })
  await page.goto('http://127.0.0.1:8415/__scene.html')
  await page.waitForFunction(()=>window.READY,null,{timeout:5000})
  const data=await page.evaluate(()=>{
+  window.inspectMotion=window.kiritoProbe
   window.results=[]
-  for(let i=0;i<180;i++)window.renderFrame(i/30)
+  for(let i=0;i<Math.round(window.DUR*30);i++)window.renderFrame(i/30)
   return window.results
  })
- assert.equal(data.length,360)
+ assert.equal(data.length,2*await page.evaluate(()=>Math.round(window.DUR*30)))
  let drift=0
  for(let i=2;i<data.length;i++){
   const a=data[i-2],b=data[i]
-  if(a.ground&&b.ground)drift=Math.max(drift,Math.abs(a.world[1]-b.world[1]))
+  if(a.ground&&b.ground)drift=Math.max(drift,Math.hypot(...a.world.map((x,j)=>x-b.world[j])))
  }
- const maxError=Math.max(...data.map(d=>d.error))
- console.log({maxError,drift,peak:data.find(d=>d.error===maxError)})
- assert(maxError<.001&&drift<.001)
+ const failures=[]
+ for(const [key,limit] of Object.entries({hand:0,forearm:0,elbow:155,knee:160,error:.001,reach:.005})){
+  const bad=data.filter(d=>!Number.isFinite(d[key])||d[key]>limit)
+  const peak=data.reduce((a,b)=>a[key]>b[key]?a:b)
+  console.log(key,peak[key].toFixed(4),peak.side,Math.round(peak.t*30),bad.length)
+  if(bad.length)failures.push(key)
+ }
+ console.log('drift',drift)
+ assert(drift<.001)
+ assert.deepEqual(failures,[])
 }finally{await browser?.close();server.kill()}

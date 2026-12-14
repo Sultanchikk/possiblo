@@ -6,6 +6,8 @@
   },
   "scripts": {
     "start": "node run.mjs --view",
-    "render": "node run.mjs"
+    "render": "node run.mjs",
+    "test": "node motion-test.mjs",
+    "review": "node review.mjs"
   }
 }
