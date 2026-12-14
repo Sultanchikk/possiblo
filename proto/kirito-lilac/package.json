@@ -1,0 +1,11 @@
+{
+  "dependencies": {
+    "@sparticuz/chromium": "^133.0.0",
+    "playwright-core": "1.51",
+    "three": "^0.180.0"
+  },
+  "scripts": {
+    "start": "node run.mjs --view",
+    "render": "node run.mjs"
+  }
+}

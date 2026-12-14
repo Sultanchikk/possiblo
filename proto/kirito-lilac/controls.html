@@ -1,0 +1,35 @@
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font:16px system-ui;color:#edeef9;background:#101322;margin:0 auto;max-width:1280px}
+canvas{width:100%;max-height:78vh;object-fit:contain}
+section{display:flex;align-items:center;gap:12px;padding:14px;flex-wrap:wrap}
+input{accent-color:#b38bff;min-width:120px;flex:1}button{color:white;background:#574193;border:0;padding:10px;border-radius:6px;font:inherit}
+</style>
+<section><button id="play">▶</button><input type="range" min="0" max="179" value="0" id="frame"><output id="count"></output></section>
+<section><button id="auto">Камера сцены</button>Ракурс<input aria-label="Угол" type="range" min="-180" max="180" value="-70" id="orbit"></section>
+<audio id="rain" preload="auto"></audio>
+<section><button id="prev">−1 кадр</button><button id="next">+1 кадр</button><button id="pull">Старт</button><button id="sprint">Шаг</button><button id="stop">Торможение</button></section>
+<script>
+const el=id=>document.getElementById(id)
+let active=false,base=0,dirty=true
+const audio=el('rain')
+fetch("/corridor.wav").then(r=>r.blob()).then(blob=>{audio.src=URL.createObjectURL(blob)})
+function seek(n){reset();el('frame').value=n}
+el('prev').onclick=()=>seek(+el('frame').value-1)
+el('next').onclick=()=>seek(+el('frame').value+1)
+el('pull').onclick=()=>seek(36)
+el('sprint').onclick=()=>seek(92)
+el('stop').onclick=()=>seek(132)
+function reset(){audio.pause();active=false;el('play').textContent='▶';dirty=true}
+el('frame').oninput=reset
+el('orbit').oninput=()=>{window.orbitZ=el('orbit').value*Math.PI/180;dirty=true}
+el('auto').onclick=()=>{window.orbitZ=null;dirty=true}
+el('play').onclick=()=>{if(active)return reset();if(+el('frame').value===179)el('frame').value=0;audio.currentTime=+el('frame').value/30;audio.play().catch(()=>{});active=true;el('play').textContent='Ⅱ';base=performance.now()-el('frame').value*1000/30}
+function step(ms){
+ if(window.READY&&(dirty||active)){
+ if(active){el('frame').value=Math.floor((ms-base)*.03);if(+el('frame').value===179)reset()}
+ const n=+el('frame').value;window.renderFrame(n/30);el('count').textContent=(n/30).toFixed(2)+' с · '+(n+1)+'/180';dirty=false}
+ requestAnimationFrame(step)
+}
+requestAnimationFrame(step)
+</script>
