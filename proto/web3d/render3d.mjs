@@ -20,7 +20,11 @@ if (!sceneArg) { console.log('usage: node render3d.mjs <scene> (out.mp4 [f0] [f1
 
 export function buildPage(name) {
   const core = fs.readFileSync(path.join(here, 'core/engine.js'), 'utf8');
-  const expand = (src) => src.replace(/^\/\/#include (\S+)\s*$/gm, (_, f) => expand(fs.readFileSync(path.join(here, f), 'utf8')));   // '//#include sets/forge.js' pulls a shared file into the page
+  const readInclude = f => {
+    const body=fs.readFileSync(path.join(here,f),'utf8');
+    return f.endsWith('.ts') ? require('node:module').stripTypeScriptTypes(body) : body;
+  };
+  const expand = (src) => src.replace(/^\/\/#include (\S+)\s*$/gm, (_, f) => expand(readInclude(f)));   // '//#include sets/forge.js' pulls a shared file into the page
   const sc = expand(fs.readFileSync(path.join(here, 'scenes', name + '.js'), 'utf8'));
   return `<!doctype html>
 <html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
