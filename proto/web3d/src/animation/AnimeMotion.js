@@ -32,15 +32,16 @@ function breakoutMotion(lead,team,hits){
   function pose(ch,time){
     const id=ch.who,sample=mixer.sample(id,time),cfg=sample.cfg;
     const routeAt=f=>routes417.find(r=>f>=r.start&&f<=r.end);
+    const performing=ch===lead&&ch.actionTrack;
     const flowing=ch===lead&&cfg.enabled&&routeAt(time);
     const exited=ch===lead&&cfg.enabled&&routes417.findLast(r=>r.end<time);
-    const t=flowing?time:Math.max(exited?.end??0,sample.time);
+    const t=performing||flowing?time:Math.max(exited?.end??0,sample.time);
     const poses=new Map();
     function history(f){
       const stamp=Math.max(0,f);
       if(!poses.has(stamp)){
         const raw=rig(id,stamp);
-        poses.set(stamp,ch===lead&&cfg.enabled?locomotion417(raw,stamp,routeAt(stamp)):raw);
+        poses.set(stamp,performing?ch.actionTrack(raw,stamp):ch===lead&&cfg.enabled?locomotion417(raw,stamp,routeAt(stamp)):raw);
       }
       return poses.get(stamp);
     }
@@ -62,7 +63,7 @@ function breakoutMotion(lead,team,hits){
     const age=Math.max(0,sample.age-held);
     const hit=cfg.enabled?SquashStretchModifier.pulse(age,Math.max(3,cfg.resetFrames-held)):0;
     if(sample.age<cfg.resetFrames){axis=V3(1,0,.13);amount=-hit;}
-    if(flowing)amount=0;
+    if(flowing||performing)amount=0;
     const pivot=J.p.air>.5?J.hip:J.hip.clone().setZ(0);
     const matrix=squash.apply(pivot,axis,cfg.intensity*cfg.stretchFactor*amount);
     const inv=ch.o.chest.quaternion.clone().invert();

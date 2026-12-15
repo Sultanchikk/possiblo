@@ -1,6 +1,6 @@
 // The page builder supplies THREE. The type import disappears when Node strips types.
 import type {PerspectiveCamera,Vector3} from 'three';
-type Shot417 = 'LOW_ANGLE_HERO'|'TOP_DOWN_TACTICAL'|'EXTREME_CLOSEUP'|'DYNAMIC_ACTION_3Q';
+type Shot417 = 'EXTREME_CLOSEUP_EYES'|'HAND_INSERT'|'OVER_SHOULDER'|'WIDE_ESTABLISHING'|'LOW_ANGLE_HERO'|'TOP_DOWN_TACTICAL'|'EXTREME_CLOSEUP'|'DYNAMIC_ACTION_3Q';
 type Hit417 = {time:number, direction:Vector3, trauma:number, hold:number};
 type CameraSettings417 = {
   baseFov:number, anticipationFov:number, whipFovMax:number, shakeFrequency:number,
@@ -75,7 +75,7 @@ export class AnimeCameraRig {
     cam.up.set(0,0,1);
     cam.lookAt(center);
     cam.rotateZ(roll);
-    cam.fov=Math.min(c.whipFovMax,Math.max(25,fov));
+    cam.fov=Math.min(c.whipFovMax,Math.max(8,fov));
     cam.updateProjectionMatrix();
     cam.updateMatrixWorld();
   }

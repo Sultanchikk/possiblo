@@ -1,5 +1,7 @@
 // Frames are output frames. Distances are in rig units. Override individual fields per actor or action.
 const AnimeMotionConfig = {
+  body:{enabled:true, iterations:6, kneeReserve:.004, rootTravel:.16, shoulderTravel:.055,
+    walkShift:.047,runShift:.029, shoulderLag:.36, headLag:.42, drive:.032},
   camera:{
     baseFov:50, anticipationFov:42, whipFovMax:78, punchIn:5,
     shakeFrequency:27, shakeDistance:.121, shakeDecay:7.2, rollMax:.046,

@@ -1,3 +1,4 @@
+//#include src/animation/BodyContacts.js
 // Continuous locomotion in the film's Z-up, +X-forward coordinate system.
 // A stance foot stays on one world-space mark until toe-off.
 const gait417={
@@ -43,18 +44,21 @@ function locomotion417(base,t,route){
   const w=route?gaitWeight417(t,route):0;
   const run=route?.kind==='run', cfg=gait417[route?.kind||'walk'];
   const phase=route?2*Math.PI*(t-route.start)/cfg.period:0;
+  const body=AnimeMotionConfig.body,active=body.enabled,anchors={};
   const J={...base,p:{...base.p},gaitWeight:w};
   const swing=Math.cos(phase+.19), bounce=Math.cos(2*phase-(run?1.99:.84));
-  const yaw=cfg.twist*swing, lean=run?.37+.047*bounce:.053+.012*bounce;
+  const yaw=cfg.twist*(active?Math.cos(phase+.19-body.shoulderLag):swing), lean=run?.37+.047*bounce:.053+.012*bounce;
   const dodge=globalThis.rushLean417?.(t)??0;
   const roll=(run?.066:.042)*Math.sin(phase-.22)+.65*dodge;
   if(w>0){
     const height=run?.821-.062*bounce:.885-.017*bounce;
-    const lateral=(run?.018:.031)*Math.sin(phase+.13)-.18*dodge;
-    J.hip=base.hip.clone().lerp(V3(route.x+route.speed*(t-route.start),lateral,height-.095*dodge),w);
-    J.Mp=mixRotation417(base.Mp,mul(Rz(-yaw*.53),Rx(-roll*.6)),w);
-    J.Mc=mixRotation417(base.Mc,mul(Rz(yaw),Ry(lean),Rx(roll)),w);
-    J.Mh=mixRotation417(base.Mh,mul(Rz(.14*yaw),Ry((run?.077:.016)+.018*Math.sin(2*phase)),Rx(-.28*roll)),w);
+    const load=Math.cos(phase-Math.PI*cfg.stance);
+    const lateral=(active?(run?body.runShift:body.walkShift)*load:(run?.018:.031)*Math.sin(phase+.13))-.18*dodge;
+    const push=active?body.drive*(run?1:.45)*Math.sin(2*phase-2*Math.PI*cfg.stance):0;
+    J.hip=base.hip.clone().lerp(V3(route.x+route.speed*(t-route.start)+push,lateral,height-.095*dodge),w);
+    J.Mp=mixRotation417(base.Mp,mul(Rz(active?-cfg.twist*swing*.68:-yaw*.53),Rx(-roll*.6)),w);
+    J.Mc=mixRotation417(base.Mc,mul(Rz(yaw),Ry(lean),Rx(roll+(active?.056*load:0))),w);
+    J.Mh=mixRotation417(base.Mh,mul(Rz(.14*yaw),Ry((run?.077:.016)+.018*Math.sin(2*phase-(active?body.headLag:0))),Rx(-.28*roll)),w);
     J.neck=J.hip.clone().add(ap(J.Mc,0,0,DIM.torso+.003*Math.sin(4*t)));
     J.hc=J.neck.clone().add(ap(J.Mc,.015,0,DIM.neck)).add(ap(J.Mh,0,0,R_HEAD*.93));
   }
@@ -63,6 +67,7 @@ function locomotion417(base,t,route){
       const foot=step417(t,route,side);
       const hip=J.hip.clone().add(ap(J.Mp,0,side*DIM.hipW,-.05));
       const ankle=base['an'+s].clone().lerp(foot.point,w);
+      anchors['foot'+s]=ankle;
       const [knee,solved]=ik(hip,ankle,DIM.th,DIM.sh,V3(1,side*.1,.08));
       J['hj'+s]=hip;J['kn'+s]=knee;J['an'+s]=solved;J['footRoll'+s]=w*foot.roll;
     }
@@ -70,14 +75,14 @@ function locomotion417(base,t,route){
     const rest=(1-ease(base.p[s+'H'][2],.72,.93))*(1-ease(Math.abs(base.p.lean),.13,.43));
     const free=Math.max(rest,w);
     if(free<1e-6)continue;
-    const a=phase+(side<0?Math.PI:0);
+    const a=phase-(active?body.shoulderLag:0)+(side<0?Math.PI:0);
     const back=Math.cos(a), driven=w*cfg.arm;
     const shoulder=J.neck.clone().add(ap(J.Mc,-.026*w*Math.cos(a+.28),side*.174,
         -.065+.017*w*Math.cos(a+.47)+.003*Math.sin(4*t)));
     const sh=base['sh'+s].clone().lerp(shoulder,free);
-    const upper=-.115-(run?.53:.01)*w-driven*back+.026*Math.sin(4.2*t+side);
-    const fore=.169+(run?.782:.04)*w-driven*Math.cos(a-cfg.lag)*(run?.89:1.13);
-    const spread=.135+.045*w*back;
+    const upper=(active?w*(run?.18:.09)*Math.sin(2*a-.37):0)-.115-(run?.53:.01)*w-driven*back+.026*Math.sin(4.2*t+side);
+    const fore=(active?w*(run?.27:.16)*Math.sin(a-.72):0)+.169+(run?.782:.04)*w-driven*Math.cos(a-cfg.lag)*(run?.89:1.13);
+    const spread=.135+(active?.085*w*Math.sin(a-.25):0)+.045*w*back;
     const upperAxis=V3(Math.sin(upper),side*spread,-Math.cos(upper));
     const foreAxis=V3(Math.sin(fore),-side*(.018+w*(run?.12:.028)*(1-back)*.5),-Math.cos(fore));
     const el=sh.clone().addScaledVector(swingDirection417(base['el'+s].clone().sub(base['sh'+s]),upperAxis,free),DIM.ua);
@@ -87,5 +92,7 @@ function locomotion417(base,t,route){
     J.p['pr'+s]=lerp(base.p['pr'+s],.12+.17*w*Math.cos(a-.48),free);
     J.p['c'+s]=lerp(base.p['c'+s],.29+(run?.42:.05)*w+.04*Math.sin(a-.4),free);
   }
+  const interaction=active&&route?.contacts?.(t,J);
+  if(active&&(w>0||interaction))return bodyContacts417(J,{...anchors,...interaction},body);
   return J;
 }

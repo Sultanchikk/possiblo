@@ -15,7 +15,7 @@ window.renderFrame=time=>{
   const J=motion417.pose(hero417,time);
   face417(hero417.o.face,run?'run':'idle');
   const x=J.hip.x;
-  const angle=run?.12+.52*ease(time,4.5,6.1):.61-.56*ease(time,0,2.4);
+  const angle=globalThis.bodyStudy?(run?.11+1.19*ease(time,4.33,6.1):1.32-1.23*ease(time,.2,2.53)):run?.12+.52*ease(time,4.5,6.1):.61-.56*ease(time,0,2.4);
   const cameraPos=V3(x+4*Math.sin(angle),-3.5*Math.cos(angle),1.06);
   look(cameraPos,V3(x+(run?.23:.05),0,run?.94:1.02),27);
   air417(time);grade417(time,0);

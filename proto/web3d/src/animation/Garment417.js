@@ -26,7 +26,7 @@ function fabricGrid417(mesh,rows,sides){
 // Fade the two edges of each fold to a point. Match the same local deformation as the fabric.
 function foldLine417(parent){
   const g=new THREE.PlaneGeometry(1,1,22,1);
-  const ink=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x5a627f,side:THREE.DoubleSide,
+  const ink=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:parent.userData.creaseInk??0x5a627f,side:THREE.DoubleSide,
     transparent:true,opacity:.72,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}));
   parent.add(ink);
   const attr=g.attributes.position;

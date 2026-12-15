@@ -1,36 +1,56 @@
-// 417 close-up sheet. Local coordinates on the forward hemisphere.
-const facePalette417=['#f5f1e6','#100d1b','#dee0f3','#ffffff'].map(c=>flatM(c));
+// Facial geometry only, adapted from claude/kirito-lysyi-lico:
+// lib/Kirito.js dotFace and lib/kirito_lysyi/kfilm.js addPupils.
+const facePalette417=['#e8e2d8','#15111d','#ffffff','#91c9ef'].map(c=>flatM(c));
+const kiritoLooks417={
+  serious:    { eye: 'dot', lid: 0.5, lt: 0.12, lidLine: 1, mouth: 'line', mw: 0.034, solid: 1 },
+  surprised:  { eye: 'dot', er: 0.9, brow: [0.098, -0.006, 0.01], mouth: 'o', mw: 0.013, mh: 0.018 },
+  angry:      { eye: 'dot', lid: 0.36, lt: 0.5, brow: [0.062, 0.03, -0.004], mouth: 'line', mw: 0.03, ma: -0.004 },
+  sad:        { eye: 'dot', er: 0.92, brow: [0.068, -0.022, 0.004], mouth: 'curve', mw: 0.03, mc: -0.016 },
+  worried:    { eye: 'dot', brow: [0.074, -0.024, 0.006], mouth: 'wavy', mw: 0.032 },
+  determined: { eye: 'dot', lid: 0.24, lt: 0.4, brow: [0.06, 0.036, -0.006], mouth: 'smirk', mw: 0.036 },
+  smug:       { eye: 'dot', lid: 0.52, lt: -0.1, lidLine: 1, mouth: 'smirk', mw: 0.038 },
+};
 function face417(mesh,state){
-  const face=new Face(), idle=state==='idle', hit=state==='hit';
-  for(const s of [-1,1]){
-    const x=.071*s, y=idle?-.031:.031;
-    const lid=u=>y+(idle?-.045:-s*.39)*(u-x);
-    if(!idle){
-      face.stroke(quad([x-s*.04,.055],[x,.077],[x+s*.051,.088]),.017,.009,0,.002);
+  const anim=typeof state==='object'?state:null;
+  state=anim?.state??state;
+  const key=({idle:'serious',run:'determined',punch:'determined',palm_strike:'angry',hit:'surprised',dodge:'determined',crouch:'determined'})[state]||state;
+  const p=kiritoLooks417[key]||kiritoLooks417.serious;
+  const F=new Face(), C=0, BK=1, LW=.017, R=(anim ? .027 : .031)*(p.er||1), cy=.01;
+  for(const sd of [-1,1]){
+    const cx=sd*.07, ry=R*1.08, lid=Math.max(p.lid||0,1-(anim?.open??1));
+    const lidAt=u=>cy+ry-2*ry*lid+(u-cx)*sd*-(p.lt||0)*.6;
+    if(anim&&anim.open<.5){
+      F.stroke(quad([cx-R,cy-.006],[cx,cy-.016],[cx+R,cy-.006]),.009,.009,C,.004);
+    }else{
+    F.fan(ell(cx,cy,R,ry,30).map(([u,v])=>[u,Math.min(v,lidAt(u))]),C,.004);
+    if (p.lidLine) F.stroke([[cx - R * 1.45, lidAt(cx - R * 1.45) + 0.003], [cx + R * 1.45, lidAt(cx + R * 1.45) + 0.003]], LW, LW, C, 0.0042);
+
     }
-    if(hit){
-      face.stroke(quad([x-.029,y],[x,y-.014],[x+.029,y]),.01,.009,0,.003);
-      continue;
+    if (p.brow) { const [y, tilt, arch] = p.brow, by=y+sd*(anim?.brow||0), ui = cx - sd * 0.036, uo = cx + sd * 0.039;   // tilt + : inner end lower (angry); - : inner end higher (sad)
+      F.stroke(quad([ui, by + 0.008 - tilt], [cx, by + 0.008 + arch - tilt * 0.1], [uo, by + 0.008 + tilt * 0.4]), LW * 1.05, LW * 0.9, C, 0.0042); }
+    if(anim?.tear&&sd===-1){
+      const v=cy-ry-.006-.083*anim.tear**3,r=.009*Math.min(1,anim.tear*4);
+      F.fan(ell(cx,v,r,r*1.45),3,.005);
+      F.fan(ell(cx-.002,v+.003,r*.36,r*.36),2,.0058);
     }
-    const white=ell(x,y-.003,.035,idle?.039:.046,48).map(([u,v])=>[u,Math.min(v,lid(u))]);
-    face.fan(white,0,.0016);
-    if(idle){
-      face.stroke(quad([x-.05,y+.002],[x-.028,y+.001],[x-.011,y]),.013,.009,0,.002);
-      face.stroke(quad([x+.009,y+.003],[x+.024,y+.002],[x+.046,y+.001]),.005,.0006,0,.002);
-    }
-    const px=x-s*.003, py=y-(idle?.023:.025);
-    face.fan(ell(px,py,.0215,.022,36),2,.0027);
-    face.fan(ell(px,py,.0178,.018,36),1,.0035);
-    face.fan(ell(px+s*.0055,py+.004,.0044,.0044,18),3,.0042);
+    if(anim&&anim.open<.5)continue;
+    const top = Math.min(cy + ry, lidAt(cx)), bot = cy - ry, h = top - bot, rp = Math.min(R * (anim ? .41 : .56), h * (anim ? .35 : .47)), vc = bot + h * 0.5 - h * 0.04, uc = cx - sd * 0.004+(anim?.gaze||0);
+      const pts = []; for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2; let u = uc + Math.cos(a) * rp, v = vc + Math.sin(a) * rp * 1.08; v = Math.min(v, lidAt(u) - 0.001);
+        const du = (u - cx) / R, dv = (v - cy) / ry, dd = Math.hypot(du, dv); if (dd > 0.93) { u = cx + (u - cx) * 0.93 / dd; v = cy + (v - cy) * 0.93 / dd; } pts.push([u, v]); }
+      F.fan(pts,1,.0052);
+      const g = []; for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; g.push([uc + sd * rp * 0.35 + Math.cos(a) * rp * 0.26, vc + rp * 0.3 + Math.sin(a) * rp * 0.26]); }
+      if (vc + rp * 0.56 < lidAt(uc)) F.fan(g,2,.0058);
   }
-  if(idle){
-    face.stroke(quad([-.05,-.139],[0,-.145],[.05,-.142]),.014,.014,0,.002);
-    for(const x of [-.05,.05])face.fan(ell(x,x<0?-.139:-.142,.006,.006),0,.0021);
-  }else{
-    face.stroke(quad([-.04,-.094],[0,-.095],[.041,-.096]),.014,.0006,0,.002);
-  }
-  setGeo(mesh,face.vs,face.fs,face.mi);
+  const my=-.098,w=p.mw*1.35,m=p.mouth;
+  if (m === 'line' && p.solid) { F.stroke(Array.from({ length: 9 }, (_, i) => [-w + i / 8 * 2 * w, my]), LW, LW, C, 0.0044); for (const u of [-w, w]) F.fan(ell(u, my, LW * 0.5, LW * 0.5, 12), C, 0.0045); }   // serious: a whole even bar (it rendered broken)
+  else if (m === 'line') F.stroke([[-w, my + (p.ma || 0)], [w, my - (p.ma || 0) * 0.3]], LW, LW, C, 0.004);
+  else if (m === 'curve') { const c = p.mc; F.stroke(quad([-w, my + c * 0.55], [0, my - c * 0.75], [w, my + c * 0.55], 15), LW, LW, C, 0.004); }
+  else if (m === 'smirk') F.stroke(quad([-w * 0.75, my - 0.002], [w * 0.15, my - 0.018], [w, my + 0.016], 15), LW * 0.9, LW * 1.1, C, 0.004);
+  else if (m === 'wavy') F.stroke(Array.from({ length: 17 }, (_, i) => { const u = -w + i / 16 * 2 * w; return [u, my + 0.006 * Math.sin(i / 16 * Math.PI * 4)]; }), LW * 0.85, LW * 0.85, C, 0.004);
+  else if (m === 'o') { F.fan(ell(0, my, p.mw * 1.15 + 0.006, p.mh * 1.15 + 0.006, 24), C, 0.004); F.fan(ell(0, my, p.mw * 1.15 - 0.005, p.mh * 1.15 - 0.005, 24), BK, 0.0046); }
+  setGeo(mesh,F.vs,F.fs,F.mi);
 }
+
 function actor417(who, enemy=false, expression=()=>"idle"){
   const o={}, skin=cel417(enemy?'#0D0F12':'#15171C','#0b0d15',null,1);
   const shirt=enemy?cel417('#252c39','#0D0F12',null,.88):cel417('#E6E7F2','#9FA6BC');

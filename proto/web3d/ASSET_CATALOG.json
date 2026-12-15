@@ -1,0 +1,136 @@
+{
+  "units": "metres",
+  "up": "+Z",
+  "forward": "+X",
+  "include": "src/vehicles/Fleet.js",
+  "vehicles": [
+    {
+      "id": "Atlas_S90",
+      "style": "long sports sedan",
+      "preview": "ASSET_PREVIEWS/Atlas_S90.jpg",
+      "length": 4.92,
+      "width": 1.91
+    },
+    {
+      "id": "Sakura_C11",
+      "style": "compact commuter sedan",
+      "preview": "ASSET_PREVIEWS/Sakura_C11.jpg",
+      "length": 4.46,
+      "width": 1.76
+    }
+  ],
+  "environments": [
+    {
+      "id": "japanese_suburb",
+      "include": "src/city/Street.js",
+      "factory": "city.createStreet",
+      "time": [
+        "day",
+        "sunset",
+        "night"
+      ],
+      "lengthRange": [
+        32,
+        240
+      ],
+      "detail": [
+        "low",
+        "high"
+      ],
+      "previews": [
+        "ASSET_PREVIEWS/StreetSunset.jpg",
+        "ASSET_PREVIEWS/StreetNight.jpg"
+      ],
+      "props": [
+        "tree",
+        "lamp",
+        "bench",
+        "vending"
+      ],
+      "laneY": [
+        -1.88,
+        1.88
+      ],
+      "sidewalkZ": 0.16
+    }
+  ],
+  "interiors": [
+    {
+      "type": "apartment",
+      "anchor": "table",
+      "include": "src/interiors/Rooms.js",
+      "factory": "interiors.createRoom",
+      "preview": "ASSET_PREVIEWS/apartment.jpg",
+      "contents": "sofa, coffee table, lamp, rug, art, bookshelf"
+    },
+    {
+      "type": "classroom",
+      "anchor": "board",
+      "include": "src/interiors/Rooms.js",
+      "factory": "interiors.createRoom",
+      "preview": "ASSET_PREVIEWS/classroom.jpg",
+      "contents": "eight desks, chairs, teacher desk, board"
+    },
+    {
+      "type": "hospital",
+      "anchor": "bed",
+      "include": "src/interiors/Rooms.js",
+      "factory": "interiors.createRoom",
+      "preview": "ASSET_PREVIEWS/hospital.jpg",
+      "contents": "two beds, stands, monitor"
+    },
+    {
+      "type": "office",
+      "anchor": "desktop",
+      "include": "src/interiors/Rooms.js",
+      "factory": "interiors.createRoom",
+      "preview": "ASSET_PREVIEWS/office.jpg",
+      "contents": "four workstations, seating, skyline"
+    },
+    {
+      "type": "laboratory",
+      "anchor": "core",
+      "include": "src/interiors/Rooms.js",
+      "factory": "interiors.createRoom",
+      "preview": "ASSET_PREVIEWS/laboratory.jpg",
+      "contents": "display chamber, consoles, specimen racks"
+    }
+  ],
+  "interactions": [
+    {
+      "action": "sit",
+      "include": "src/animation/InteractionTrack.js",
+      "preview": "ASSET_PREVIEWS/sit.jpg",
+      "demo": "scenes/interact417.js",
+      "duration": 3
+    },
+    {
+      "action": "pickUp",
+      "include": "src/animation/InteractionTrack.js",
+      "preview": "ASSET_PREVIEWS/pickUp.jpg",
+      "demo": "scenes/interact417.js",
+      "duration": 3
+    },
+    {
+      "action": "openDoor",
+      "include": "src/animation/InteractionTrack.js",
+      "preview": "ASSET_PREVIEWS/openDoor.jpg",
+      "demo": "scenes/interact417.js",
+      "duration": 3
+    },
+    {
+      "action": "lieDown",
+      "include": "src/animation/InteractionTrack.js",
+      "preview": "ASSET_PREVIEWS/lieDown.jpg",
+      "demo": "scenes/interact417.js",
+      "duration": 3
+    },
+    {
+      "action": "enterCar",
+      "include": "src/animation/InteractionTrack.js",
+      "preview": "ASSET_PREVIEWS/enterCar.jpg",
+      "demo": "scenes/interact417.js",
+      "duration": 3
+    }
+  ]
+}
