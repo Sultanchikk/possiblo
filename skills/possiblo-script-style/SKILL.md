@@ -19,6 +19,7 @@ The level is not reached by talent on the day. It is reached by doing **every st
 | `genres/social_comedy.md` | a social power with a visible stat: charisma, IQ, hearing thoughts (ref: IFNation, ConChaser) |
 | `references/devices.md` | the core devices with short annotated examples from the references. **Always read.** |
 | `references/format.md` | the exact script format, TTS sheets and shot table. **Always read.** |
+| `references/scene_breakdown.md` | **how every scene is described**: shot-by-shot director's breakdown, 3–6 s beats, diegetic graphics, transitions, visual anchors. **Always read.** |
 | `references/rubric.md` | how the critic scores a script |
 | `scripts/script_lint.py` | the numeric checks; a script with lint errors is not finished |
 | `scripts/retime.py` | rewrites the chunk header times from the estimate after every edit |
@@ -70,7 +71,7 @@ These rules come from the two references measured on Dec 9 2026. Both have a med
    - the facts it needs.
    Use the genre's structure table. The user approves it.
 3. **Verify every fact** by web search before writing it in. Record the source URL in a `FACT:` line (see `format.md`). A fact that cannot be verified is cut, not softened.
-4. **Write the script** in the exact format of `references/format.md`, chunk by chunk.
+4. **Write the script** in the exact format of `references/format.md`, chunk by chunk, and describe every scene as the shot-by-shot breakdown in `references/scene_breakdown.md` (user, 2026-12-15).
 5. **Lint:** `python3 scripts/script_lint.py <script.md>`. Fix every ERROR. Keep a WARN only with a reason written in the script header (`LINT-OK: <rule>: <reason>`).
 6. **Critic, a fresh reader.**
    - In Claude Code, spawn a new agent. Give it only `references/rubric.md`, the genre file and the script: not the outline, and not your reasoning.
@@ -97,6 +98,7 @@ The user approves at steps 1 and 2 and sees the scores at step 6. Do not ask for
 - **Laugh or shock by 10 s.** The rule, said plainly, by 0:45.
 
 ## 4. Writing for the animation
+- **Scene descriptions follow `references/scene_breakdown.md`** (user, 2026-12-15): 3–6 s micro-beats, physics instead of abstractions, numbers inside the world, a named transition after every beat, 2–3 visual anchors planted early and paid off in the climax.
 - Every verb and noun the narrator says is visible on screen. "Everyone laughs" means every visible character laughs.
 - Every ACTION beat has a duration and an `SFX:`. Name the camera moments: wide, close-up, insert of hands, top-down, over-the-shoulder, slow-mo.
 - Write all on-screen text explicitly: counters, captions, number tags, maps.
