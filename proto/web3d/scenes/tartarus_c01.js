@@ -46,6 +46,7 @@ const SPEC = [prisonerRock417, prisonerInsect417, prisonerFourarm417];
 const CROWD = Array.from({ length: 12 }, (_, i) => SPEC[i % 3]('C' + i, { seed: 10 + i, lod: 'low' }));
 const ALL = [K, ...G, WD, R0, I0, F0, ...CROWD];
 for (const a of ALL) a.root.traverse(m => { if (m.isMesh && !m.material.transparent && m.material.side !== THREE.BackSide) m.layers.enable(1); });   // Sobel crease lines inside the silhouettes (collars, folds, plates)
+tkInk2(scene);   // ink2 line weight on every hull built so far (module 2)
 const SLASH = [vfxSlash(), vfxSlash()], PUFF = vfxCombo(90, 420), SPK = vfxSparks(500), GLS = vfxGlass(700), paperFx = vfxPaper(w, h);
 const KF = new FaceActing417(SY, 'kirito', { director: AS });
 const KL = new AnimeLipSyncController(SY, 'kirito', { director: AS, map: LIP_417, emotion: t => KF.emotionAt(t) }); KF.o.lips = KL;
@@ -423,7 +424,7 @@ window.renderFrame = T => {
   K.face = KF.sample(T);
   for (const a of [R0, I0, F0, ...CROWD]) a.live = { open: .4 + .4 * Math.sin(T * 9 + a.id.length), blink: 0 };
   for (const a of ALL) if (a.root.visible) { const at = a.freezeAt ?? T; tkPose(a, at); }
-  PUFF.ink();
+  PUFF.ink(); tkInk2Tick(T);
   grade(T, r.speed || 0);
   if (r.after) r.after(T);
   paperFx(g, T, r.set === 'space' ? .6 : 1);

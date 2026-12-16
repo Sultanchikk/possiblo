@@ -40,3 +40,42 @@ function cel417(base, shade='#7D879E', mid=null, rim=0, map=null) {
   mat.customProgramCacheKey = () => ink2 ? '417-ink2-v1' : '417-rim-v1';
   return mat;
 }
+// ---------------------------------------------------------------- ink2 outlines (module 2, lead 2026-12-16): hand-drawn line weight on the ink hulls
+// Plan: width w' = w * kLight * kDist * kBoil. kLight = mix(1.45, .6, smoothstep(-.35, .65, n.L)) with a painted key light fixed in camera space
+// (upper left, toward the lens): lines swell on the shadow side and thin out in the light. kDist = clamp(depth / 3.2, .75, 2.0) keeps far lines
+// alive and near lines from ballooning. kBoil = .82 + .36 * noise(object position * 9 + step(time on twos)): the line breathes like a drawn one.
+// tkInk2(root): swaps every ink hull under root (ShaderMaterial with uniforms w + ink) for the ink2 shader, sharing the same w and ink uniform
+// objects (ghost and colour swaps keep working). tkInk2Tick(t) once per frame before the render. Colour only: no geometry, no rig changes.
+const INK2_T = { value: 0 };
+function tkInk2(root = scene) {
+  let n = 0;
+  root.traverse(m => { const U = m.material && m.material.uniforms; if (!m.isMesh || !U || !U.w || !U.ink || m.material.userData.ink2) return;
+    const mat = new THREE.ShaderMaterial({ uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog]), fog: true, side: THREE.BackSide,
+      vertexShader: `uniform float w; uniform float uT;
+        #include <fog_pars_vertex>
+        float h3(vec3 p) { p = fract(p * .3183099 + .1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+        float n3(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+          return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y),
+                     mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z); }
+        void main() {
+          vec4 p0 = vec4(position, 1.0);
+          #ifdef USE_INSTANCING
+          p0 = instanceMatrix * p0;
+          #endif
+          vec3 nV = normalize(normalMatrix * normal); vec4 mv0 = modelViewMatrix * p0;
+          float kL = mix(2.2, .62, smoothstep(-.4, .7, dot(nV, normalize(vec3(-.45, .75, .5)))));
+          float kD = clamp(-mv0.z / 2.6, .8, 2.4);
+          float kB = .7 + .6 * n3(position * 9.0 + vec3(floor(uT * 15.0) * 3.7));
+          vec4 p = vec4(position + normal * w * kL * kD * kB, 1.0);
+          #ifdef USE_INSTANCING
+          p = instanceMatrix * p;
+          #endif
+          vec4 mvPosition = modelViewMatrix * p; gl_Position = projectionMatrix * mvPosition;
+          #include <fog_vertex>
+        }`,
+      fragmentShader: `uniform vec3 ink;\n#include <fog_pars_fragment>\nvoid main(){ gl_FragColor = vec4(ink, 1.0);\n#include <colorspace_fragment>\n#include <fog_fragment>\n}` });
+    mat.uniforms.w = U.w; mat.uniforms.ink = U.ink; mat.uniforms.uT = INK2_T; mat.userData.ink2 = true;
+    m.material = mat; n++; });
+  console.log('ink2 hulls', n); return n;
+}
+const tkInk2Tick = t => { INK2_T.value = t; };
