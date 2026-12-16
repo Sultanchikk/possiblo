@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "fps": 30,
+  "actor": "417",
+  "scenes": [
+    {
+      "frames": 150,
+      "set": "laboratory",
+      "lighting": "cold",
+      "vfx": [
+        "dust",
+        "breath"
+      ],
+      "beats": [
+        {
+          "at": 0,
+          "action": "study_hands",
+          "emotion": "neutral",
+          "gesture": "shiver"
+        },
+        {
+          "at": 16,
+          "action": "study_hands",
+          "emotion": "neutral",
+          "gesture": "rub"
+        },
+        {
+          "at": 52,
+          "action": "study_hands",
+          "emotion": "neutral",
+          "gesture": "hold"
+        },
+        {
+          "at": 88,
+          "action": "study_hands",
+          "emotion": "determined",
+          "gesture": "grip"
+        },
+        {
+          "at": 103,
+          "action": "study_hands",
+          "emotion": "determined",
+          "gesture": "point"
+        },
+        {
+          "at": 119,
+          "action": "study_hands",
+          "emotion": "determined",
+          "gesture": "trace"
+        }
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "camera": "WIDE_ESTABLISHING"
+        },
+        {
+          "at": 24,
+          "camera": "HAND_INSERT"
+        },
+        {
+          "at": 91,
+          "camera": "EXTREME_CLOSEUP_EYES"
+        },
+        {
+          "at": 105,
+          "camera": "HAND_INSERT"
+        }
+      ],
+      "render": {
+        "band": 0.67,
+        "ink": 0.84,
+        "maxBlur": 0.003,
+        "bloom": 0.32
+      }
+    }
+  ]
+}

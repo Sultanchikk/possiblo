@@ -444,6 +444,7 @@ function smear(ch, t) {
 }
 function poseChar(ch, t) {
   const st = story(t), J = rig(ch.who, st), o = ch.o, who = ch.who;
+  if (ch.poseVisual) return ch.poseVisual(J, st);
   place(o.pelvis, J.hip, J.Mp); place(o.chest, J.hip.clone().add(ap(J.Mc, 0, 0, 0.02)), J.Mc);
   place(o.hood, J.neck.clone().add(ap(J.Mc, -0.075, 0, -0.03)), mul(J.Mc, Ry(-0.4)));
   const hb = J.hc.clone().sub(ap(J.Mh, 0, 0, R_HEAD * 0.93)); segPlace(o.neck, J.neck.clone().sub(ap(J.Mc, 0, 0, 0.04)), hb);

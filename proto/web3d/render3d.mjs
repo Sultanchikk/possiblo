@@ -18,10 +18,22 @@ const FPS = 30;
 const [sceneArg, ...args] = process.argv.slice(2);
 if (!sceneArg) { console.log('usage: node render3d.mjs <scene> (out.mp4 [f0] [f1] | --stills dir t... | --frames dir f0 f1)'); process.exit(1); }
 
+const scriptApi=sceneArg.endsWith('.json')?await import('./src/scene/SceneSequencer.ts'):null;
 export function buildPage(name) {
   const core = fs.readFileSync(path.join(here, 'core/engine.js'), 'utf8');
-  const expand = (src) => src.replace(/^\/\/#include (\S+)\s*$/gm, (_, f) => expand(fs.readFileSync(path.join(here, f), 'utf8')));   // '//#include sets/forge.js' pulls a shared file into the page
-  const sc = expand(fs.readFileSync(path.join(here, 'scenes', name + '.js'), 'utf8'));
+  const readInclude = f => {
+    const body=fs.readFileSync(path.join(here,f),'utf8');
+    return f.endsWith('.ts') ? require('node:module').stripTypeScriptTypes(body) : body;
+  };
+  const expand = (src) => src.replace(/^\/\/#include (\S+)\s*$/gm, (_, f) => expand(readInclude(f)));   // '//#include sets/forge.js' pulls a shared file into the page
+  let scriptData='';
+  if(name.endsWith('.json')){
+    const input=JSON.parse(fs.readFileSync(path.resolve(name),'utf8'));
+    scriptApi.validateSceneScript(input);
+    scriptData='const episodeData417='+JSON.stringify(input).replaceAll('<','\\u003c')+';\n';
+    name='episode417';
+  }
+  const sc = scriptData+expand(fs.readFileSync(path.join(here, 'scenes', name + '.js'), 'utf8'));
   return `<!doctype html>
 <html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
 <body><canvas id="c" width="1920" height="1080"></canvas>

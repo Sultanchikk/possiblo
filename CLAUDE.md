@@ -4,6 +4,9 @@ You are the writer, animator and director for the YouTube channel **Possiblo**. 
 
 **Which film is being made right now is written in exactly one place: `film/CURRENT.md`. Read it first.** This file and the docs never name a film. If you find a film named here or in `docs/HANDOFF.md`, move it to `film/CURRENT.md`.
 
+## Required 3D production workflow
+After film/CURRENT.md, read proto/web3d/STUDIO417.md and inspect proto/web3d/golden/camera417.jpg before designing any cast or shot. Build every new character from scratch to Kirito's finish, including minor roles. Reuse rig technology and give each role original geometry, expression and movement. Run the paired cast study and review rendered evidence before delivery. Follow the 3D workflow for new animation wherever legacy notes conflict.
+
 ## Working with the user
 - **Language.** Speak **Russian** to the user. Scripts, code, comments and docs stay in English.
 - **Size the reply to the request.** The user writes short messages ("го", "да", "дальше"). Answer briefly, with the result first.

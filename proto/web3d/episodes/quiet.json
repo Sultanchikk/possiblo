@@ -1,0 +1,31 @@
+{
+  "version":1,"fps":30,"actor":"417","scenes":[
+    {
+      "frames":120,"set":"laboratory","lighting":"cold","vfx":["dust","breath"],
+      "beats":[
+        {"at":0,"action":"self_hug","emotion":"worried","gesture":"shiver"},
+        {"at":49,"action":"study_hands","emotion":"worried","gesture":"relaxed"},
+        {"at":95,"action":"study_hands","emotion":"determined","gesture":"grip","step":2}
+      ],
+      "shots":[
+        {"at":0,"camera":"WIDE_ESTABLISHING"},
+        {"at":37,"camera":"EXTREME_CLOSEUP_EYES"},
+        {"at":72,"camera":"HAND_INSERT"}
+      ]
+    },
+    {
+      "frames":120,"set":"apartment","lighting":"sunset","vfx":["dust"],
+      "beats":[
+        {"at":0,"action":"study_hands","emotion":"neutral","gesture":"grip"},
+        {"at":23,"action":"reach","emotion":"neutral","gesture":"point"},
+        {"at":68,"action":"stand","emotion":"determined","gesture":"relaxed"}
+      ],
+      "shots":[
+        {"at":0,"camera":"TOP_DOWN_TACTICAL"},
+        {"at":30,"camera":"OVER_SHOULDER"},
+        {"at":63,"camera":"LOW_ANGLE_HERO"},
+        {"at":94,"camera":"EXTREME_CLOSEUP_EYES"}
+      ]
+    }
+  ]
+}
