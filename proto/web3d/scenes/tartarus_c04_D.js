@@ -46,7 +46,7 @@ SH.c04_s026 = (T, u) => {
   use(KA, KAD.x, KAD.y, KADY, [[0, tkAt(0, hold)], [wt('sector', 63.4), tkAt(0, { ...hold, LH: [.42, .04, 1.2] }), 'out'], [67.41, tkAt(0, { ...hold, lean: .25, hp: .4 })], [67.7, tkAt(0, { ...hold, lean: .3, hp: .45, LH: [.45, .05, 1.15] }), 'out']]);
   const tw = (T > 64.4 && T < 64.55) || (T > 66.2 && T < 66.3) || (T > 67.9 && T < 68.0);
   KA.face = 'rage, frown, grim'; KA.live = { open: mouthOpen('kael', T), blink: tw ? .55 : blinkAt(T, 6), gaze: [0, -.5] };
-  lookF(V3(KD.x + .45, KD.y + .5, .85), V3(KAD.x, KAD.y + .1, 2.25), 30);
+  lookF(V3(KD.x + .85, KD.y + .3, .8), V3(KAD.x - .1, KAD.y + .05, 2.2), 30);
   return { set: 'rings', speed: 0, post: () => { chainOverShoulder(T); FILE.visible = true; FILE.position.copy(KA.W.wrL).add(V3(0, .05, .02)); FILE.rotation.set(-1.0, 0, 0); FILE.glow.intensity = 2.2; } };
 };
 // ---------------------------------------------------------------- s028 (68.76-71.80) the collar: "No." Kael grabs him, lifts him off the ground one-armed and slams him into the wall; the panel dents; feet dangle
@@ -99,8 +99,8 @@ SH.c04_s030 = (T, u) => {
   use(KA, KAD.x, KAD.y + .55, KADY, [[0, kaelHold(T, { LF: [.42, .14], RF: [.05, -.16], lean: .3 })]]); KA.face = 'normal, sad, grim';
   const pull = ss((T - 77.1) / 2.2);
   return { set: 'rings', speed: 0, post: () => {
-    const hc = K.W.hc, eye = hc.clone().add(V3(.07, -.2, .03)), d = lerp(.32, 2.2, pull);
-    lookF(eye.clone().add(V3(.25 * pull + .02, -d, -.05 - .55 * pull)), eye.clone().add(V3(0, 0, -.55 * pull)), lerp(55, 30, pull)); },
+    const hc = K.W.hc, eye = hc.clone().add(V3(.07, -.2, .03)), d = lerp(.6, 2.3, pull);
+    lookF(eye.clone().add(V3(-.78 * d, -.62 * d, -.05 - .45 * pull)), eye.clone().add(V3(0, 0, -.5 * pull)), lerp(55, 30, pull)); },
     after: () => vignette(.7 * (1 - pull) + .25) };
 };
 // ---------------------------------------------------------------- s032 (79.68-85.60) behind Kael: he lets go; picks up the dropped chain one-handed, tosses it back to him, walks away
@@ -119,7 +119,7 @@ SH.c04_s032 = (T, u) => {
     [tPick - .2, tkAtYaw(0, -.6, { ...base, LF: [.05, .18], RF: [-.1, -.1] })], [tPick, tkAtYaw(0, -.6, { ...base, hz: .72, lean: .75, wR: [chL.x, chL.y, chL.z + .05, 1], cR: 1, LF: [.05, .18], RF: [-.1, -.1] })], [tToss - .15, tkAtYaw(0, -.2, { ...base, lean: .05, RH: [-.15, -.3, 1.0], cR: 1, LF: [.05, .18], RF: [-.1, -.1] })], [tToss, tkAtYaw(0, 0, { ...base, lean: .2, RH: [.45, -.1, 1.25], cR: .2, LF: [.05, .18], RF: [-.1, -.1] }), 'snap'],
     [tToss + .5, tkAtYaw(0, Math.PI * .95, { ...base, LF: [-.1, .1], RF: [.05, -.1] }), 'out'], ...tkWalk(tToss + .6, 0, 8, -.62, .5, base).map(([t, p, e]) => [t, { ...p, yaw: Math.PI }, e])]);
   KA.face = 'normal, frown, grim'; KA.live = { open: mouthOpen('kael', T), blink: blinkAt(T, 8) };
-  lookF(V3(1.15, -1.0, 1.75), V3(2.25, 2.9, 1.25), 30);
+  lookF(V3(3.75, -.6, 1.7), V3(2.2, 3.0, 1.2), 30);
   return { set: 'rings', speed: 0, post: () => {
     const hand = KA.W.wrR, arms = K.W.wrL.clone().lerp(K.W.wrR, .5);
     if (T < tPick) setChain([V3(KD.x - .25, KD.y - .1, .05), V3(KD.x + .1, KD.y + .1, .05), V3(KD.x + .5, KD.y + .3, .05), V3(3.1, 2.4, .06), HEAP], 34);
@@ -155,7 +155,7 @@ SH.c04_s034 = (T, u) => {
   const ang = T < tDown ? 0 : T < tPlank ? 1.2 * eo((T - tDown) / (tPlank - tDown)) : 1.2 + .3 * ei((hs - tPlank - .2) / (tFace - tPlank - .2));
   if (ang > 0) { const R = new THREE.Quaternion().setFromAxisAngle(V3(1, 0, 0), ang); K.root.quaternion.copy(R); K.root.position.set(kp.x, kp.y + .3, 0); }
   if (T > tFace) PUFF.burst(T - tFace, V3(kp.x, kp.y - 1.25, 0), { count: 8, r0: .05, r1: .45, size: .07, life: .5, up: .03, flat: .9, seed: 97 });
-  lookF(V3(kp.x + .55, kp.y - 2.05, .42).add(shake(T, decay(T - hs, .03, 12) * (T > tFace ? 1 : 0))), V3(kp.x, kp.y - .75, .55), 30);
+  lookF(V3(kp.x + 1.0, kp.y - 3.0, .6).add(shake(T, decay(T - hs, .03, 12) * (T > tFace ? 1 : 0))), V3(kp.x, kp.y - .75, .55), 30);
   return { set: 'rings', speed: 0, post: () => { if (T < tDown) { const arms = K.W.wrL.clone().lerp(K.W.wrR, .5); setChain([arms.clone().add(V3(-.2, 0, .05)), arms.clone().add(V3(0, -.05, .1)), arms.clone().add(V3(.2, 0, .02)), arms.clone().add(V3(.2, .1, -.3)), V3(KD.x + .4, PIN.y - .3, .05)], 30); }
       else setChain([V3(kp.x - .35, kp.y - .2, .05), V3(kp.x - .3, kp.y - .5, .05), V3(kp.x - .1, kp.y - .4, .05), V3(kp.x + .2, kp.y - .3, .05), V3(kp.x + .45, kp.y - .1, .05)], 26); },
     after: () => { if (T > tFace && T < tFace + .25) { const c = proj(V3(kp.x, kp.y - 1.25, .1)); hitSpark(c[0], c[1], T < tFace + .07 ? .02 : T - tFace - .05, .5, 47); }

@@ -48,7 +48,7 @@ SH.c04_s007 = (T, u) => {
   const W0 = rig('K', T), hip = V3(W7.x0, W7.y, 0).add(V3(-W0.hip.x * 0 - (W0.hip.clone().sub(V3()).length() > 0 ? 0 : 0), 0, 0));
   // the ghost passenger: a second slim build on his back (hips behind his shoulder blades, arms round his neck, knees round his waist), rocking with each step
   const kh = V3(W7.x0, W7.y, 0).add(V3(W0.hip.x, W0.hip.y, 0)), ph = Math.sin((T - W7.t0) / W7.dt * Math.PI);
-  use(KG, kh.x + .3, kh.y, Math.PI, [[0, tkAt(0, { hz: .9, lean: .3, hp: .2, LH: [.42, .1, 1.08], RH: [.42, -.1, 1.08], cL: .6, cR: .6, LF: [.3, .17], RF: [.3, -.17], LFz: .32, RFz: .32, idle: 1 })]], .5 + .03 * Math.abs(ph));
+  use(KG, kh.x + .22, kh.y, Math.PI, [[0, tkAt(0, { hz: .9, lean: .45, hp: .3, LH: [.36, .12, .98], RH: [.36, -.12, .98], cL: .6, cR: .6, LF: [.32, .2], RF: [.32, -.2], LFz: .25, RFz: .25, idle: 1 })]], .28 + .03 * Math.abs(ph));
   KG.root.rotation.set(0, .04 * ph, 0); KG.face = 'closed'; const gk = ss((T - 17.0) / .5) * (1 - ss((T - 19.3) / .25));
   const cx = kh.x - .1;
   lookF(V3(cx + .2, -6.15, 1.25), V3(cx, -3.1, 1.05), 30);
@@ -252,7 +252,7 @@ SH.c04_s015 = (T, u) => {
   // the floor montage: low camera, he stands with his eyes on the plates, feet of every shape stomp across the foreground
   const t0 = [0, 35.6, 36.85, 38.1][sub], set = ['corr', 'mess', 'rings', 'corr'][sub], q = T - t0;
   if (set === 'mess') { MH.light(T); MH.nearWall.visible = false; } else if (set === 'rings') IRG.light(T); else CB.alarm(T, 12, { gain: 0, redGain: 0, lit: 1.05 });
-  const kp = sub === 1 ? V3(-4, -6.0, 0) : sub === 2 ? V3(-1.0, 1.5, 0) : V3(14, .3, 0), yaw = sub === 3 ? Math.PI : -Math.PI / 2 + (sub === 2 ? Math.PI : 0);
+  const kp = sub === 1 ? V3(-4, -6.0, 0) : sub === 2 ? V3(-1.0, 2.6, 0) : V3(14, .3, 0), yaw = sub === 3 ? Math.PI : -Math.PI / 2;
   use(K, kp.x, kp.y, yaw, [[0, tkAt(0, { ...headDown, hp: .62 })], [t0 + .6, tkAt(0, { ...headDown, hp: .66, hyw: .05 })]]); K.face = 'sad'; K.bandOn = true;
   const f = fwdOf(yaw), lf = leftOf(yaw), walkers = [CROWD[sub * 3], CROWD[sub * 3 + 1], G[1]];
   walkers.forEach((a, i) => { const st = kp.clone().addScaledVector(f, .9 + i * .35).addScaledVector(lf, 2.4 + i * .6), wy = yaw - Math.PI / 2;

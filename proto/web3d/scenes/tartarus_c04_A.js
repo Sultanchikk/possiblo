@@ -101,7 +101,7 @@ SH.c04_s004 = (T, u) => {
   }
   const push = ss((T - 5.72) / 4.8), late = ss((T - 10.15) / .37);
   const vis = WD.o.slit.getWorldPosition(V3());
-  const cp = lv(V3(3.45, -9.15, 1.05), V3(1.9, -1.5, 3.4), push * .55).lerp(vis.clone().add(V3(0, -1.2, -.05)), late), tg2 = lv(V3(.4, 12.4, 10.9), vis, Math.max(late, push * .3));
+  const cp = lv(V3(4.35, -10.3, .7), V3(1.9, -1.5, 3.4), push * .55).lerp(vis.clone().add(V3(0, -1.2, -.05)), late), tg2 = lv(V3(.4, 12.4, 10.9), vis, Math.max(late, push * .3));
   lookF(cp, tg2, lerp(34, 46, push) + 20 * late);
   return { set: 'ring', speed: late * .5, after: () => { if (T > tTurn && T < tTurn + .9) { const p = proj(WD.o.slit.getWorldPosition(V3()).add(V3(0, .5, -.6))); } } };
 };

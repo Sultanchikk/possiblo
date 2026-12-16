@@ -30,11 +30,12 @@
 //#include src/animation/FaceActing417.js
 //#include lib/tartarusVFX417.js
 //#include lib/tartarusFight417.js
+//#include src/animation/ProceduralAnimeMotionPipeline.js
 {
 const w = globalThis.testFilm ? 960 : W, h = Math.round(w * 9 / 16);
 gl.setSize(w, h, false); cv.width = w; cv.height = h; gl.shadowMap.enabled = true;
 K_BLIND = false; K_BAND = false; CALM = 1;
-INKC.set('#0E1015'); anime.outline = .0065; anime.edge = .9; anime.grain = .026; anime.bloom = .4; anime.rim = 1;
+anime.ink2 = true; INKC.set('#0E1015'); anime.outline = .0065; anime.edge = .9; anime.grain = .026; anime.bloom = .4; anime.rim = 1;
 const FXL = (await import('/lib/fx.js')).makeFX({ THREE, g, W: w, H: h, cam, gl, scene, cv }); await FXL.ready;
 const lookF = (p, t, lens, roll = 0) => look(p, t, Math.max(lens, 29.4), roll);
 const SY = SYNC_TARTARUS_C04, AS = new AudioSyncDirector(SY);
@@ -61,7 +62,9 @@ const SPEC = [prisonerRock417, prisonerInsect417, prisonerFourarm417];
 const CROWD = Array.from({ length: 18 }, (_, i) => SPEC[i % 3]('C' + i, { seed: 20 + i, lod: 'low' }));
 const ALL = [K, KG, IG, ...G, WD, GR, KA, KM, KB, ...SOL, ...GDS, DE, R0, R1, R2, F0, I0, ...CROWD];
 for (const a of ALL) a.root.traverse(m => { if (m.isMesh && !m.material.transparent && m.material.side !== THREE.BackSide) m.layers.enable(1); });
-const SLASH = [vfxSlash(), vfxSlash()], PUFF = vfxCombo(90, 420), SPK = vfxSparks(500), GLS = vfxGlass(300), paperFx = vfxPaper(w, h);
+for (const a of ALL) tkWarp(a, a === K || a === KG ? .045 : .06, a === K || a === KG ? [a.o.head] : []);   // ink2 module 3: irregular volumes (Kirito's head stays round)
+const MOTION = new ProceduralAnimeMotionPipeline();   // universal procedural motion (cadence, chain delay, springs, anticipation, alive layer, smears)
+const SLASH = [vfxSlash(), vfxSlash()], PUFF = vfxCombo(90, 420), SPK = vfxSparks(500), GLS = vfxGlass(300), paperFx = vfxPaper(w, h), finishFx = vfxFinish(w, h);
 const KF = new FaceActing417(SY, 'kirito', { director: AS });
 const KL = new AnimeLipSyncController(SY, 'kirito', { director: AS, map: LIP_417, emotion: t => KF.emotionAt(t) }); KF.o.lips = KL;
 const LIPS = {}; for (const who of ['guard', 'warden', 'grunt', 'kael']) LIPS[who] = new AnimeLipSyncController(SY, who, { director: AS });
@@ -116,6 +119,7 @@ const SH = {};
 //#include scenes/tartarus_c04_B.js
 //#include scenes/tartarus_c04_C.js
 //#include scenes/tartarus_c04_D.js
+tkInk2(scene);   // ink2 line weight on every hull built so far (cast, sets, props)
 SH._stub = T => { IR.light(T); lookF(V3(0, -12, 2), V3(0, 0, 3), 30); return { set: 'ring' }; };
 // ---------------------------------------------------------------- frame
 const GHOSTED = new Set();
@@ -137,11 +141,12 @@ window.renderFrame = T => {
   if (r.set === 'void') { scene.background = hex('#06070a'); scene.fog = null; tkLook('#ffffff', [.5, .5, .5]); for (const o of [FAC, SLAB, ...r.ghost || []]) { tkGhost(o.root || o, true); GHOSTED.add(o.root || o); } }
   for (const o of r.ghosts || []) { tkGhost(o.root || o, true, o.col || '#ffffff'); GHOSTED.add(o.root || o); }
   for (const o of r.paper || []) { tkPaper(o.root || o, true); GHOSTED.add(o.root || o); }
-  for (const a of ALL) if (a.root.visible) { const at = a.freezeAt ?? T; tkPose(a, at); }
+  MOTION.begin(); for (const a of ALL) if (a.root.visible) MOTION.pose(a, a.freezeAt ?? T);
   if (r.post) r.post(T);   // props that follow posed hands
   PUFF.ink();
   grade(T, r.speed || 0);
   if (r.after) r.after(T);
+  if (r.set !== 'void') finishFx(g, T);
   paperFx(g, T, r.set === 'void' ? .35 : 1);
 };
 window.renderFrame(0); window.DUR = 90.4; window.READY = true;

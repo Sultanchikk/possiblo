@@ -29,11 +29,11 @@ SH.c04_s016 = (T, u) => {
 SH.c04_s017 = (T, u) => {
   CB.night(T); CB.tallyFresh(7, .5);
   use(KA, KAEL_BARS.x, KAEL_BARS.y, Math.PI / 2, [[0, kaelLean(T)]]); KA.face = 'normal, frown, grim'; KA.live = { blink: blinkAt(T, 2), gaze: [.3, -.2] };
-  const kp = V3(-2.78, 4.35, 0);
+  const kp = V3(-2.55, 3.3, 0);
   use(K, kp.x, kp.y, -Math.PI / 2, [[0, floorSit({ LH: [.3, .18, .5], RH: [.32, -.06, .55], cR: .8 })], [41.0, floorSit({ LH: [.3, .18, .5], RH: [.32, -.06, .55], cR: .8 })], [41.9, tkAt(0, { hz: .88, lean: .1, hp: -.1, RH: [.25, -.12, .95], cR: .8, LH: [.06, .22, .72] }), 'io'], [42.71, tkAt(0, { hz: .9, hp: -.15, RH: [.27, -.12, 1.0], cR: .8, LH: [.06, .22, .72] })]]);
   K.face = KF.sample(T); K.bandOn = true;
   const tilt = ss(u / 1.8);
-  lookF(V3(-3.25, 5.35, .38), V3(C417 - .05, -3.4, lerp(.8, 2.1, tilt)), 30);
+  lookF(V3(-2.88, 4.6, .45), V3(C417 - .2, -3.4, lerp(.8, 2.1, tilt)), 30);
   return { set: 'corr', speed: 0, post: () => { BREAD.visible = true; BREAD.position.copy(K.W.wrR).add(V3(0, -.04, .04)); BREAD.rotation.set(0, 0, .4); } };
 };
 // ---------------------------------------------------------------- s018 (42.71-49.27) close on Kael: he never looks at him; the chin-point at "my cell"; chalk arrows link the doors; he turns his back and sits down
@@ -45,7 +45,7 @@ SH.c04_s018 = (T, u) => {
   const turnP = tkAtYaw(.0, Math.PI * .5, { hz: .9, lean: .05, LF: [-.1, .05], RF: [.05, -.15], LH: [.04, .25, .66], RH: [.04, -.25, .66], idle: 1 });
   const sitK = tkAtYaw(0, Math.PI * .5, sitP(.6, KA.scale, { hx: 0, lean: .3, hp: .3, LH: [.32, .2, .55], RH: [.32, -.2, .55], LF: [.35, .14], RF: [.35, -.14] }), 0);
   sitK.hx = sp.x; sitK.hy = sp.y; sitK.LF = [sp.x + .3, sp.y + .14]; sitK.RF = [sp.x + .3, sp.y - .14];   // hips over the bunk edge, feet toward +X
-  use(KA, KAEL_BARS.x, KAEL_BARS.y, Math.PI / 2, [[0, lean], [tChin - .12, lean], [tChin, chin, 'snap'], [tChin + .45, chin2, 'out'], [tTurn, chin2], [tTurn + .4, turnP, 'out'], [tSit, sitK, 'io'], [49.4, { ...sitK, hp: .4 }]]);
+  use(KA, KAEL_BARS.x, KAEL_BARS.y, Math.PI / 2, [[0, lean], [tChin - .12, lean], [tChin, chin, 'snap'], [tChin + .45, chin2, 'out'], [tTurn, chin2], [tTurn + .4, turnP, 'out'], [49.4, { ...turnP, hp: .3 }]]);   // he turns his back; s019 finds him already sitting on the bunk
   KA.face = T < tChin ? 'normal, frown, grim' : T < tTurn ? 'closed, frown, grim' : 'normal, frown, grim';
   KA.live = { open: mouthOpen('kael', T), blink: blinkAt(T, 5), gaze: [-.6, -.1] };
   const wide = ss((T - tChin - .3) / .9);
@@ -53,11 +53,12 @@ SH.c04_s018 = (T, u) => {
   lookF(cp, tg2, lerp(40, 30, wide));
   return { set: 'corr', speed: 0 };
 };
+const KSEAT = V3(C417 - .22, -4.3, 0);
+const kaelSit = (e = {}) => sitP(.6, KA.scale, { lean: .3, hp: .3, LH: [.32, .2, .55], RH: [.32, -.2, .55], LF: [.32, .14], RF: [.32, -.14], ...e });
 // ---------------------------------------------------------------- s019 (49.27-50.77) macro: the cracked badge held by one pin
 SH.c04_s019 = (T, u) => {
-  CB.night(T); const sitPos = V3(C417 - .3, -4.3, 0), sp = loc(KA, sitPos);
-  const sitK = tkAtYaw(0, Math.PI * .5, sitP(.6, KA.scale, { lean: .3, hp: .3, LH: [.32, .2, .55], RH: [.32, -.2, .55] }), 0); sitK.hx = sp.x; sitK.hy = sp.y; sitK.LF = [sp.x + .3, sp.y + .14]; sitK.RF = [sp.x + .3, sp.y - .14];
-  use(KA, KAEL_BARS.x, KAEL_BARS.y, Math.PI / 2, [[0, sitK], [50.2, { ...sitK, hp: .35, lean: .32 }]]); KA.face = 'normal, frown, grim';
+  CB.night(T);
+  use(KA, KSEAT.x, KSEAT.y, 0, [[0, kaelSit()], [50.2, kaelSit({ hp: .35, lean: .32 })]]); KA.face = 'normal, frown, grim';
   return { set: 'corr', speed: 0, post: () => {
     const b = KA.o.badge.getWorldPosition(V3()), n = V3(1, 0, 0).applyQuaternion(KA.o.badge.getWorldQuaternion(new THREE.Quaternion())), push = ss(u / 1.5);
     lookF(b.clone().addScaledVector(n, lerp(.42, .3, push)).add(V3(0, 0, .03)), b, 50); },
@@ -107,10 +108,9 @@ SH.c04_s021 = (T, u) => {
 // ---------------------------------------------------------------- s022 (55.54-58.45) Kael on his bunk, seen through 417's bars: he glances across, scowls, spits through the bars
 SH.c04_s022 = (T, u) => {
   CB.night(T); CB.tallyFresh(7, .5);
-  const sitPos = V3(C417 - .3, -4.3, 0), sp = loc(KA, sitPos), tLook = 56.05, tSpit = 57.35;
-  const sitK = tkAtYaw(0, Math.PI * .5, sitP(.6, KA.scale, { lean: .3, hp: .3, LH: [.32, .2, .55], RH: [.32, -.2, .55] }), 0); sitK.hx = sp.x; sitK.hy = sp.y; sitK.LF = [sp.x + .3, sp.y + .14]; sitK.RF = [sp.x + .3, sp.y - .14];
+  const tLook = 56.05, tSpit = 57.35, sitK = kaelSit();
   const look = { ...sitK, hyw: 1.15, hp: .05, lean: .2 }, spit = { ...look, hp: -.2, lean: .3 };
-  use(KA, KAEL_BARS.x, KAEL_BARS.y, Math.PI / 2, [[0, sitK], [tLook - .2, sitK], [tLook + .15, look, 'out'], [tSpit - .2, { ...look, hp: .15 }], [tSpit, spit, 'snap'], [tSpit + .5, look, 'out'], [58.5, look]]);
+  use(KA, KSEAT.x, KSEAT.y, 0, [[0, sitK], [tLook - .2, sitK], [tLook + .15, look, 'out'], [tSpit - .2, { ...look, hp: .15 }], [tSpit, spit, 'snap'], [tSpit + .5, look, 'out'], [58.5, look]]);
   KA.face = T < tLook ? 'normal, frown, grim' : T < tSpit - .2 ? 'rage, frown, grim' : T < tSpit + .1 ? 'normal, frown, o' : 'rage, frown, grim';
   KA.live = { blink: blinkAt(T, 7), gaze: T > tLook ? [.8, 0] : [0, -.3] };
   const push = ss(u / 2.9);
@@ -128,7 +128,7 @@ SH.c04_s023 = (T, u) => {
   const sitB = sitP(.6, 1, { lean: .15, hp: .05, LF: [.38, .14], RF: [.38, -.14], LH: [.3, .1, .78], RH: [.3, -.1, .78], cL: .9, cR: .9 });
   use(K, kp.x, kp.y, -Math.PI / 2, [[0, sitB], [tTear, { ...sitB, LH: [.3, .16, .8], RH: [.3, -.16, .8] }, 'snap'], [tEat, { ...sitB, LH: [.3, .16, .8], RH: [.14, -.05, 1.08], hp: -.05 }, 'out'], [tEat + .35, { ...sitB, LH: [.3, .16, .8], RH: [.24, -.12, .86] }, 'out']]);
   K.face = T < tEat ? 'serious' : 'determined'; K.bandOn = true;
-  lookF(V3(-2.75, 3.62, 1.05), V3(-3.05, 5.25, .95), 34);
+  lookF(V3(-2.6, 3.35, 1.3), V3(-3.1, 5.2, 1.0), 30);
   return { set: 'corr', speed: 0, post: () => {
     if (T < tTear) { BREAD.visible = true; BREAD.position.copy(K.W.wrL.clone().lerp(K.W.wrR, .5)).add(V3(0, -.05, .03)); }
     else { BREAD.visible = true; BREAD2.visible = T < tEat + .2; BREAD.position.copy(K.W.wrL).add(V3(0, -.05, .03)); BREAD.scale.set(.6, 1, 1); BREAD2.position.copy(K.W.wrR).add(V3(0, -.05, .03)); } },
