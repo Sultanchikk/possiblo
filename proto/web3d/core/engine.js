@@ -395,10 +395,12 @@ function mouth(F, G2, t, side = 1) {
     F.fan(quad([-W2, my - 0.012], [0, my + 0.028], [W2, my - 0.012], 14).concat(quad([W2 * 0.85, my - 0.03], [0, my - 0.008], [-W2 * 0.85, my - 0.03], 14)), 0, 0.003);
     for (let k = -3; k <= 3; k++) { const u = k * W2 * 0.25; F.stroke([[u, my + 0.02 - Math.abs(k) * 0.004], [u, my - 0.03 + Math.abs(k) * 0.002]], 0.004, 0.004, 1, 0.005); }
     F.stroke(quad([-W2 * 0.95, my - 0.018], [0, my], [W2 * 0.95, my - 0.018]), 0.004, 0.004, 1, 0.005);
-  } else if (m === 'grin' || m === 'o' || m === 'ouch') {
+  } else if (m === 'grin' || m === 'o' || m === 'ouch' || m === 'half' || m === 'wide') {   // half/wide: lip-sync opens (src/animation/AnimeLipSyncController.js)
     let sh;
     if (m === 'grin') sh = quad([-W2, my + 0.01], [0, my], [W2, my + 0.01], 12).concat(quad([W2 * 0.75, my - 0.03], [0, my - 0.07], [-W2 * 0.75, my - 0.03], 12));
     else if (m === 'o') sh = ell(0, my - 0.012, W2 * 0.42, 0.04, 22);
+    else if (m === 'half') sh = ell(0, my - 0.006, W2 * 0.5, 0.017, 22);
+    else if (m === 'wide') sh = ell(0, my - 0.016, W2 * 0.56, 0.046, 22);
     else sh = ell(0, my - 0.018, W2 * 0.55, 0.05, 22).map(([u, v], i) => [u + 0.006 * Math.sin(i * 2.1 + t * 30), v]);
     F.fan(sh.map(([u, v]) => [u * 1.12, my + (v - my) * 1.12]), 0, 0.0025); F.fan(sh, 2, 0.004);
     F.fan(ell(0, Math.min(...sh.map(p => p[1])) + 0.016, W2 * 0.35, 0.015, 14), 3, 0.0048);

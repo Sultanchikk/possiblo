@@ -5,7 +5,8 @@ starts or a silent scene; otherwise let him talk").
 usage: python3 tools/tighten_narration.py film/<slug> [--max 0.15] [--min-silence 0.2] [--db -50]
 
 Every silence longer than --min-silence inside lines/nNN.mp3 is cut down to --max seconds. The untouched files are
-kept in lines/raw/ (never overwritten once there), and timing.json is remapped to the new times. Pauses before a
+kept in lines/raw/ (never overwritten once there), and timing.json is remapped to the new times. The removed spans
+(raw seconds) go to lines/cuts.json, so word times from nNN.align.json can be remapped too (tools/audio_sync.py). Pauses before a
 dialogue line or a silent scene are added later at assembly (shot_table.py timing `gap`), so nothing is lost here.
 Safe to rerun, and run it again after every re-voice: it always starts again from lines/raw/ and keeps fresh takes.
 """
@@ -51,6 +52,7 @@ def tighten(x, keep, min_sil, db):
             if t >= b: shift += b - a
             elif t > a: return a - shift
         return t - shift
+    remap.cuts = [[round(a, 4), round(b, 4)] for a, b in cuts]
     return np.concatenate(parts), remap, sum(b - a for a, b in cuts), len(cuts)
 
 def main():
@@ -92,6 +94,8 @@ def main():
             for k in ('start', 'end', 'start_raw', 'end_raw'):
                 if k in t: t[k] = round(m(t[k]), 3)
     json.dump(T, open(tpath, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+    # the cuts, so raw-time data (the .align.json word times) can be mapped to the tightened files exactly
+    json.dump({n: m.cuts for n, m in maps.items()}, open(os.path.join(ldir, 'cuts.json'), 'w'), indent=0)
     print(f'narration {total:.1f} s shorter; timing.json remapped (originals in {rdir})')
 
 if __name__ == '__main__':

@@ -51,3 +51,13 @@ Mac: Metal, about 0.1–0.5 s per frame. Cloud (or `GL=soft` on a Mac): software
 
 ### Neutral mouths
 `mouth: 'line'` has a slight smile (it can read as smug). For a neutral face use `mouth: 'flat'` (level line); for sad or worried, `mouth: 'down'` (slight frown). Set it in a chunk's own EMO presets, e.g. `EMO.sadK = {..., mouth: 'down'}`.
+
+## Audio sync (voice-driven animation, 2026-12-16)
+1. `python3 tools/audio_sync.py film/<slug> <chunk>` writes `scenes/data/sync_<slug>_cNN.js` (`SYNC_<SLUG>_CNN`): shots, sentences, words with times on the chunk clock, per-speaker loudness per frame. Schema in the tool's docstring. Needs the timed shot table and `lines/cuts.json` (from `tools/tighten_narration.py`).
+2. In the scene: `//#include` the data, `src/audio/AudioSyncDirector.js` and `src/animation/AnimeLipSyncController.js`.
+   - `AS = new AudioSyncDirector(SYNC, {wordTriggers:[{match:'fourteen thousand', fire:'counter'}, {match:'NUMBER', fire:'odometer', all:true}]})`
+   - `AS.beatAt(t)`: a camera/action beat every 1.5–4.0 s, never across a cut. `AS.fired(t)`: word cues live now (fire at `word.start + offset`).
+   - `AS.acting(who,t)`: `antic`/`inhale`/`headTurn`/`brow` in the 0.2 s before a dialogue line, `accent` on its stressed word (or `stress:{shotId:'word'}`).
+   - `AS.idleAt(t)`: handheld drift, breath and blinks; `amount` = 1 in narration gaps over 0.5 s.
+   - `KL = new AnimeLipSyncController(SYNC, 'kirito', {director:AS})`: CLOSED / HALF_OPEN / OPEN_WIDE / EMOTION_ALT on twos, shut in gaps over 120 ms. Use `K_LIPS = KL.engineMouth()` (core faces; mouths `half`, `wide`), `ch.lips = KL.lipsTrack()` (cast faces), or `face417(mesh,{state, open, mouth: KL.paramsAt(t)})` (417 faces).
+3. Check: `node tests/audioSync.mjs [scenes/data/sync_<slug>_cNN.js]`, `node render3d.mjs lipCheck417 --stills dir 0 1 2 3` (the four mouth shapes).

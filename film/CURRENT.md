@@ -21,10 +21,11 @@ This file is the only place that names the film being made now. `CLAUDE.md` and 
 
 ## Next steps
 State (2026-12-16): script, voices (narrator runs on, `tools/tighten_narration.py`), shot bible and timed shot tables are done. User decisions: Kirito's clothes and body follow the place/situation (slim → toned from c05_s061 → athletic from c07); no title anywhere; subscribe gag is the wordless `c05_s070`; the pharmacist is male (re-voiced).
-1. **Next session = animation (lead).** Models (`docs/TEAM.md`): Opus only; the hook at effort high, everything else medium; at most 2 helpers.
+1. **Next session = animation (lead).** Before animating, read `docs/MODULE_RULES.md` (rules for changing engine modules). Models (`docs/TEAM.md`): Opus only; the hook at effort high, everything else medium; at most 2 helpers.
 2. First the cast for the hook (`proto/web3d/STUDIO417.md`: every role a full original build + paired cast study with Kirito): Kirito in `jumpsuit_417` with the bracelet-timer, `warden`, `tartarus_guard`, `prisoner_rock`, `prisoner_insect`, `prisoner_fourarm`, `prisoner_crowd`; sets `space_tartarus`, `cell_block_corridor`, `cell_417`; fx per `c01.yml` (`shot_table.py lint … --only 1` lists the 33 NEW items).
-3. Then animate c01 (the hook, Opus high) from `film/tartarus/shots/c01.yml`, then the other chunks in order.
-4. Open points (BIBLE §8): Grunt's height vs the "×3" chalk; "42 years at 20 G" vs the year-40 transfer; Lyra's ship name in Parts 10–11; the old woman in 10.63 is a different woman; no FACT/sticker lines in the verbatim text; c09 keeps six short wordless fight beats (≈10 s).
+3. Voice sync data is ready for every chunk: `proto/web3d/scenes/data/sync_tartarus_cNN.js` (`tools/audio_sync.py`). Every chunk scene drives cuts/beats, word cues, dialogue acting, dead-air life and lip-sync from it (`proto/web3d/README.md` → Audio sync).
+4. Then animate c01 (the hook, Opus high) from `film/tartarus/shots/c01.yml`, then the other chunks in order.
+5. Open points (BIBLE §8): Grunt's height vs the "×3" chalk; "42 years at 20 G" vs the year-40 transfer; Lyra's ship name in Parts 10–11; the old woman in 10.63 is a different woman; no FACT/sticker lines in the verbatim text; c09 keeps six short wordless fight beats (≈10 s).
 ## Next films (pre-production; production sessions ignore these)
 | Title | Folder | Genre | State |
 |---|---|---|---|
