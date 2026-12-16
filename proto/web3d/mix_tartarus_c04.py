@@ -161,7 +161,7 @@ duck = 1 - .8 * np.clip(env * 2, 0, 1)
 bed *= duck[:, None]
 sfx *= (1 - .25 * np.clip(env * 2, 0, 1))[:, None]   # event hits stay crisp under lines; the bed ducks hard
 
-mix = voice * 1.0 + sfx * .8 + bed * .5
+mix = voice * 1.25 + sfx * .7 + bed * .3   # user 2026-12-16: lines louder, background quieter
 mix /= max(1.0, np.abs(mix).max() / .95)
 
 if __name__ == '__main__':

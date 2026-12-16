@@ -117,7 +117,8 @@ SH.c04_s032 = (T, u) => {
   const base = { hz: .9, lean: .1, LH: [.04, .26, .68], RH: [.04, -.26, .68], idle: 1 };
   use(KA, KAD.x, KAD.y + .55, KADY, [[0, kaelHold(T, { LF: [.42, .14], RF: [.05, -.16], lean: .3 })], [tDrop, kaelHold(T, { LF: [.42, .14], RF: [.05, -.16], lean: .3, cR: .2 })], [tDrop + .3, tkAt(0, base), 'out'],
     [tPick - .2, tkAtYaw(0, -.6, { ...base, LF: [.05, .18], RF: [-.1, -.1] })], [tPick, tkAtYaw(0, -.6, { ...base, hz: .72, lean: .75, wR: [chL.x, chL.y, chL.z + .05, 1], cR: 1, LF: [.05, .18], RF: [-.1, -.1] })], [tToss - .15, tkAtYaw(0, -.2, { ...base, lean: .05, RH: [-.15, -.3, 1.0], cR: 1, LF: [.05, .18], RF: [-.1, -.1] })], [tToss, tkAtYaw(0, 0, { ...base, lean: .2, RH: [.45, -.1, 1.25], cR: .2, LF: [.05, .18], RF: [-.1, -.1] }), 'snap'],
-    [tToss + .5, tkAtYaw(0, Math.PI * .95, { ...base, LF: [-.1, .1], RF: [.05, -.1] }), 'out'], ...tkWalk(tToss + .6, 0, 8, -.62, .5, base).map(([t, p, e]) => [t, { ...p, yaw: Math.PI }, e])]);
+    [tToss + .5, tkAtYaw(0, Math.PI / 2, { ...base, LF: [-.114, .085], RF: [.114, -.085] }), 'out']]);   // turns to walk off along the wall (-X), feet planted for the walk frame
+  if (T > tToss + .55) use(KA, KAD.x, KAD.y + .55, Math.PI, [[0, tkAt(0, base)], ...tkWalk(tToss + .6, 0, 8, .62, .5, base)]);   // walks away along -X (screen left), never into the wall
   KA.face = 'normal, frown, grim'; KA.live = { open: mouthOpen('kael', T), blink: blinkAt(T, 8) };
   lookF(V3(3.75, -.6, 1.7), V3(2.2, 3.0, 1.2), 30);
   return { set: 'rings', speed: 0, post: () => {
