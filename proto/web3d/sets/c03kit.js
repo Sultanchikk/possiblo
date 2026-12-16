@@ -76,7 +76,7 @@ function c03kit(){
     const r=rng(seed);
     const mask=texCanvas(512,512,(c,W2,H2)=>{c.fillStyle='#d0d0d0';c.fillRect(0,0,W2,H2);for(let i=0;i<260;i++){c.fillStyle=r()<.55?'rgba(255,255,255,.25)':'rgba(0,0,0,.22)';c.beginPath();c.ellipse(r()*W2,r()*H2,8+r()*60,3+r()*14,r()*3,0,7);c.fill();}});
     mask.wrapS=mask.wrapT=THREE.RepeatWrapping;mask.repeat.set(w/3,h/3);
-    const m=toon(base,shade,{map:mapTex,rimAmt:0,step:.5});m.transparent=true;m.alphaMap=mask;m.opacity=op;m.depthWrite=false;
+    const m=toon(base,shade,{map:mapTex,rimAmt:0,step:.5});m.transparent=true;m.alphaMap=mask;m.opacity=Math.max(op,.93);m.depthWrite=false;
     const f=part(root,new THREE.PlaneGeometry(w,h),m,x,y,0);f.renderOrder=-2;f.layers.disable(1);
     return {mirror,floor:f};
   }

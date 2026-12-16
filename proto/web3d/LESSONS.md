@@ -270,3 +270,16 @@ Every session adds what it learned here, so the next session starts smarter. New
 - A blur trail drawn as an additive full ring on the bloom layer read as a white disc → partial arc (≤ 150°), normal blending, no bloom → `tartarus_c03.js setClock`.
 - Pose strings (emotion names) inside pose keys break `keyed()` (it lerps every key) → keep faces in a separate `o.state` object, never in pose keys.
 - Close shots with a seated hero and an over-the-shoulder camera kept ending inside his head (s009, s029) → place the camera from the facing vector 30–40° off the face axis, ≥ 0.6 m from the head; check a still per shot before the strip.
+
+## tartarus c02 (chunk session c02, 2026-12-16)
+- **Hands of sitting and lying people sink into desks and floors:** `rig()` puts hand height at `hl[2] + (hz - 0.8)`, so a seated (hz 0.5) or prone (hz 0.14) pose drops every hand 0.3-0.7 m. c02 tags such poses with `_dz` and adds it to LH/RH before keyed() (request filed for a core option).
+- **A `yaw` key after a walk swings the hip around the old home** (again): the 77th-floor walk ended 3 m to the side. c02 rehomes per shot (`sh.rehome`) at the end of the walk, then keys from hx 0.
+- **Cameras at the actor:** five inserts first rendered black because the lens sat inside the speaker's own head or body (over-the-shoulder at 0.3 m with a 0.43 m head). Compute OTS from `headOf(ch)` and keep >= 0.6 m, or hide the actor for a POV (`hideK`).
+- **A phone screen insert never reads over the shoulder** of a big-headed character: draw the phone in 2D in the POV (bezel + live render of a second camera into a scissor region + UI canvas).
+- **A crack you can see through needs geometry for it:** an ajar leaf opening into the room blocked every POV; check the ray from the eye to the target against both leaves (or open the leaf wider) before framing.
+- **Head roll (hr) does not turn a face that looks at the floor:** for a prone character turn the cheek with `hyw` (about the body axis).
+- **Screens on render targets:** MeshBasic + bloom layer + toneMapped:false blows a white UI to pure white; keep UI screens out of layer 2 and multiply them down (0.7).
+- (c02, user) Seated or resting arms: elbow IK poles must point back, out and down (`[-.35, ±.55, -1]`). A forward or up pole bends the elbow the wrong way and reads as a broken arm.
+- (c02) Keys with world targets (`wL/wR` weight 0) must still carry the xyz of the nearest weighted target, or the blend sweeps the hand in from the world origin (`fixWorldTargets`).
+- (c02, user) Clothing is never two rigid tubes per limb: one continuous sleeve or trouser tube with a rounded bend, inner-side compression and a lagged hem (`EK.limbTube/updateLimb`). Skirts, coat tails, ties and scarf ends follow `SPR.lag` and `EK.CL.wind`; streets get wind 1.
+- (c02, user) Bodies must never pass through each other. Run a capsule check per frame (BODY_THROUGH, HEAD_CLASH; see `scenes/tartarus_c02.js` QA) before every render; stage squads with spacing and time grabs so palms touch the surface, not the inside.
