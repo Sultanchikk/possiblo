@@ -14,7 +14,7 @@ function face417(mesh,state){
   const anim=typeof state==='object'?state:null;
   state=anim?.state??state;
   const key=({idle:'serious',run:'determined',punch:'determined',palm_strike:'angry',hit:'surprised',dodge:'determined',crouch:'determined'})[state]||state;
-  const p=Object.assign({},kiritoLooks417[key]||kiritoLooks417.serious,anim?.mouth||{});   // anim.mouth: lip-sync overrides (AnimeLipSyncController.paramsAt)
+  const p=Object.assign({},kiritoLooks417[key]||kiritoLooks417.serious,anim?.look||{},anim?.mouth||{});   // anim.look: blended expression (FaceActing417), anim.mouth: lip-sync (AnimeLipSyncController.paramsAt)
   const F=new Face(), C=0, BK=1, LW=.017, R=(anim ? .027 : .031)*(p.er||1), cy=.01;
   for(const sd of [-1,1]){
     const cx=sd*.07, ry=R*1.08, lid=Math.max(p.lid||0,1-(anim?.open??1));

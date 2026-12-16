@@ -6,9 +6,10 @@ const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const data=process.argv[2]||'scenes/data/sync_tartarus_c01.js';
 const src=read(data), name=src.match(/const (SYNC_\w+)/)[1];
 const ctx={};
-vm.runInNewContext(src+read('src/audio/AudioSyncDirector.js')+read('src/animation/AnimeLipSyncController.js')+
-  `;this.R={S:${name},AudioSyncDirector,AnimeLipSyncController}`,ctx);
-const {S,AudioSyncDirector,AnimeLipSyncController}=ctx.R;
+const looks=read('characters/protagonist417.js').split('function face417')[0].replace(/^const facePalette417.*$/m,'');
+vm.runInNewContext(src+looks+read('src/audio/AudioSyncDirector.js')+read('src/animation/AnimeLipSyncController.js')+read('src/animation/FaceActing417.js')+
+  `;this.R={S:${name},AudioSyncDirector,AnimeLipSyncController,FaceActing417,LIP_417,kiritoLooks417}`,ctx);
+const {S,AudioSyncDirector,AnimeLipSyncController,FaceActing417,LIP_417,kiritoLooks417}=ctx.R;
 const AS=new AudioSyncDirector(S,{wordTriggers:[{match:'NUMBER',fire:'odometer',all:true},{match:'fourteen thousand',fire:'counter',hold:1.6}]});
 // 1. beats: cover the chunk, never cross a cut, 1.5-4.0 s except shots shorter than 1.5 s
 let prev=0;const durs=[];
@@ -45,6 +46,26 @@ for(const who of Object.keys(S.rms)){
   rep.push(`${who}: ${JSON.stringify(st.count)} minHold ${st.minHold}`);
   if(who!=='narrator'){const m=KL.engineMouth();const quiet=Array.from({length:S.duration*30|0},(_,f)=>f/30).find(t=>!KL.words.some(w=>t>w.start-0.4&&t<w.end+0.3));if(quiet!=null)assert.equal(m(quiet),null);const tr=KL.lipsTrack();assert(tr.length>0);}
 }
+// faces: every shot-table face parses; blends anticipate, run on twos, overshoot; cuts snap; seekable; no shared state mutated
+const lip0=JSON.stringify(LIP_417);
+const whos=[...new Set(S.shots.flatMap(s=>(s.cast||[]).map(c=>c.who)))];
+let blends=0;
+for(const who of whos){
+  const KF=new FaceActing417(S,who,{director:AS});
+  const KL=new AnimeLipSyncController(S,who,{director:AS,map:LIP_417,emotion:t=>KF.emotionAt(t)});KF.o.lips=KL;
+  for(const k of KF.keys){const P=KF.parse(k.face);assert(kiritoLooks417[P.state],k.face);assert(P.look.brow.length===3&&P.look.brow.every(Number.isFinite),k.face);}
+  const KB=new FaceActing417(S,who,{});                       // blend check without voice acting on top
+  const tm=S.duration*0.5+0.013,pf=KB.keys[KB._keyAt(tm)].face;
+  KB.add(tm,/rage/.test(pf)?'happy, level, smile':'rage, frown, zigzag');
+  const k=KB.keys.find(x=>x.t===tm);{blends++;const KF=KB;const t=k.t,f=n=>KF.sample(t+(n+0.5)/30).look;
+    assert.notDeepEqual(f(0).brow,f(2).brow,'anticipation frame');
+    assert.deepEqual(f(2).brow,f(3).brow,'on twos');
+    const A=KF.parse(KF.keys[KF.keys.indexOf(k)-1].face).look.brow[0],B=KF.parse(k.face).look.brow[0];
+    if(Math.abs(B-A)>0.005){const mid=f(4).brow[0];assert(Math.abs(mid-(A+(B-A)*0.5))>0.0005,'not linear');}}
+  for(let n=0;n<100;n++){const t=Math.random()*S.duration;assert.deepEqual(JSON.stringify(KF.sample(t)),JSON.stringify(KF.sample(t)));}
+}
+assert.equal(JSON.stringify(LIP_417),lip0,'LIP_417 mutated');
+rep.push(`faces: ${whos.length} characters, ${blends} blend checks`);
 console.log(rep.join('\n'));
 console.log(`beats ${AS.beats.length} (median ${durs.sort((a,b)=>a-b)[durs.length>>1].toFixed(2)} s), triggers ${AS.triggers.length}, lines ${AS.lines.length} (accents: ${AS.lines.map(l=>l.accent.word).join(', ')}), dead-air gaps ${AS.gaps.length}, blinks ${blinks}`);
 console.log('PASS audio sync: beats, word triggers, acting, dead air, lip-sync holds and gaps, seek');

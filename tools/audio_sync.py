@@ -11,7 +11,7 @@ Reads (all made earlier in the pipeline):
 Writes a JS data file a web3d scene includes with `//#include scenes/data/sync_<slug>_cNN.js`. It defines
 `SYNC_<SLUG>_CNN` with this schema (seconds on the chunk timeline, t = 0 at the chunk's first frame):
   { version: 1, film, chunk, fps: 30, duration,
-    shots:     [{ id, t0, t1, kind, set }],
+    shots:     [{ id, t0, t1, kind, set, cast: [{ who, face }] }],   // face = the shot table's 'eyes, brows, mouth' words
     sentences: [{ speaker, text, start, end, shot }],
     words:     [{ word, start, end, speaker, sentence, p? }],  // word = the spoken token, punctuation stripped; p = trailing punctuation
     rms:       { <speaker>: [0..99 per frame] } }               // loudness per 1/30 s, 0 = silent, 99 = this clip's peak
@@ -102,7 +102,8 @@ def main():
     for w in W:                                    # sentence index of each word
         w['sentence'] = max((i for i, s in enumerate(S) if s['speaker'] == w['speaker'] and s['start'] - 0.05 <= w['start'] < s['end'] + 0.05), default=-1)
     data = dict(version=1, film=slug, chunk=n, fps=FPS, duration=duration,
-                shots=[dict(id=s['id'], t0=round(float(s['t0']), 3), t1=round(float(s['t0']) + float(s['dur']), 3), kind=s.get('kind'), set=s.get('set')) for s in shots],
+                shots=[dict(id=s['id'], t0=round(float(s['t0']), 3), t1=round(float(s['t0']) + float(s['dur']), 3), kind=s.get('kind'), set=s.get('set'),
+                           cast=[dict(who=m.get('who'), face=m.get('face')) for m in s.get('cast') or [] if m.get('face')]) for s in shots],
                 sentences=S, words=W, rms={k: [int(round(v * 99)) for v in e] for k, e in rms.items()})
     os.makedirs(os.path.dirname(out), exist_ok=True)
     name = f'SYNC_{slug.upper()}_C{n:02d}'
