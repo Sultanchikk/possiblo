@@ -129,6 +129,20 @@ characters:      # drawn and rigged
   - doctor_3d      # web3d doctor: white coat (open), stethoscope, hair bun
   - vey_mother     # grey cardigan, long skirt, plaid headscarf
   - townsfolk      # CK.townsfolk(seed, {umbrella}): seeded coats, hats/hoods/hair, umbrellas
+  # web3d Earth cast for tartarus (c02, reused by c03/c10/c11): proto/web3d/characters/earthkit417.js (EK.person on the 417 rig) + characters/<id>.js; studies scenes/cast_<id>.js, line-up scenes/cast_lineup_c02.js
+  - kirito_office  # kirito417(who, 'office' | 'office_slept' | 'hoodie'): approved actor417 head/body, clothes only (white shirt, tie, Helix lanyard; untucked; purple hoodie)
+  - director       # director417(): 1.06, silver swept-back hair, charcoal three-piece pinstripe suit, silver planet tie pin (o.pin), manicured nails
+  - broker         # broker417(): 1.14 grey alien, tall skull, black almond eyes, plum robe, glowing collar (ch.collarLevel(t)), long fingers (ch.drum(t, i, side))
+  - supervisor     # supervisor417(): short-sleeve blue shirt with coffee stain, maroon tie, ID badge, khakis, horseshoe hair
+  - pharmacist     # pharmacist417(): male, white lab coat, teal shirt, glasses, moustache, name tag
+  - old_woman      # oldWoman417(): 0.84, red/cream zigzag knitted scarf (callback), brown coat, bun, round glasses, bag; ch.shake(t)
+  - officer        # officer417(): open-face helmet, plate carrier, silver Helix sleeve patch, rifle with laser and torch (ch.laser, ch.rifleOn)
+  - swat           # swat417(who, seed): closed visor helmets, shoulder cups, seeded pouches (built on officer417)
+  - helix_security # helixSecurity417(who, 0 bulky | 1 lanky): navy blazer, earpiece coil, Helix lapel pin
+  - commuter       # commuter417(who, seed): seeded winter coats (overcoat, puffer, parka with fur hood, trench), headwear, scarves, props
+  - father_kid     # father417() parka + beanie + stubble; kid417() yellow raincoat with hood ears, red boots
+  - anchor         # anchor417(): TV news anchor, red blazer, bob; rendered into screens through a render target
+  - scientist      # scientist417(): white high-collar lab coat, grey gloves, curly hair, safety specs
   - fan            # one crowd member as a full figure for ringside rows: drawCast(..., {who: 'fan', seed}); t-shirts, seeded clothes and hair; never purple, red or teal
 
 sets:            # built and lit
@@ -154,6 +168,14 @@ sets:            # built and lit
   - early_solar_system # young sun, dust band, planet A peels its crust plates and mantle, core chunks + hero chunk, planet B impact (sets/early_solar_system.js solarLive(t, hit); scenes/set_solar.js)
   - bedroom           # Kirito's bedroom at night (c07_s020-021, from ch-D's c07): rain on the window + the mountain's orange dot, bed, red wind-up alarm clock insert, door with warm hall line, desk, chair (sets/bedroom.js bedroomBuild(o)/bedroomShow/bedroomLive/bedroomClock; scenes/set_bedroom.js)
   - blueprint         # quench blueprint insert drawn with bx-fx FX.blueprint (sets/blueprint.js blueprintQuench; scenes/set_blueprint.js)
+  # web3d Earth sets for tartarus (chunk c02): proto/web3d/sets/tartarus/<file>.js on sets/tartarus/kit.js (SK.build: one root group per set with its lights); check scenes/setcheck_c02.js
+  - kirito_apartment  # apartment.js apartmentSet(): bed, nightstand + LED alarm clock (apartmentClock), fridge with payslips, laptop (apartmentLaptop), fogged bathroom mirror "22", door
+  - corner_shop       # shop.js shopSet(): aisle, products, flip price tag (shopTag), empty bread shelf, SOLD OUT, TV on a bracket (render-target screen), cooler
+  - pharmacy          # pharmacy.js pharmacySet(): counter behind glass, register COMPANY POLICY, Helix box shelves, price board, queue posts, door + wall clock (pharmacyClock)
+  - city_street       # street.js streetSet(): winter Helix city, wet road mirror, facades + shopfronts, bus stop + bus, WE ALL SACRIFICE billboard, Helix tower, snow
+  - helix_office      # helix.js helixOfficeSet(): night open plan, logo screensavers, his lit desk + lamp, folder, wall clock 7:04 PM
+  - helix_top_floor   # helix.js helixTopSet(): marble hall, glass walls with etched logo, Director's double door (ajar), side security door, guard room monitors, exit, alarm light
+  - director_office   # helix.js directorOfficeSet(): glass desk + hologram well, leather chair, Broker's seat, night-city window, lamp; docks onto the hall door (root at 17.4, 1.6)
 props:          # hand props: scenes/lib/cast_props.js drawProp(g, name, x, y, s, o); in a hand: drawCast(..., {hold: {R: 'coin', L: ['envelope', {open: true}]}}); sheet_cast_props.js
   - bike
   - coin           # the old worn coin; o.view face|tilt|edge, o.spin, o.glint
@@ -182,4 +204,6 @@ cameras: [static, push_in, pull_out, pan, track, tilt, crane, orbit, handheld, s
 fx: [ring, sparkles, pop_text, glow, slowmo, freeze, flash, chalk_line, timelapse_ghost,
      # web3d channel devices (proto/web3d/lib/fx.js, test scene scenes/fx_devices.js; bx-fx):
      touch_count, sticker_fact, odometer, title_stamp, rewind, end_card, blueprint, thermal,
-     impact_frame, swoosh, hold_after_impact, speed_insert, reaction_insert, plank_flight, crowd_payoff]
+     impact_frame, swoosh, hold_after_impact, speed_insert, reaction_insert, plank_flight, crowd_payoff,
+     # tartarus c02 (scenes/tartarus_c02.js; candidates to move to lib/fx.js): ghost_outline (white self-drawing outline), chalk_text, stamp_text,
+     # hologram (crates / chart / earth with lines and beads, holoMode), phone_banner (POV phone with live render), counter_roll, laser_dots, pov_vignette]

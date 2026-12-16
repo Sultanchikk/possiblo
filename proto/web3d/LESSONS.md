@@ -262,3 +262,12 @@ Every session adds what it learned here, so the next session starts smarter. New
 - A memory shot set TONGS.visible = true and restored keys/home/held but not the prop's visibility, so the tongs appeared in Bram's hand in the next shot's reprise (c08) → every prop a shot shows must be hidden in hideAll (or restored at the end of the shot), not only the character state.
 - chdGhosts renders only the GL pass, so the 2D head fill of chd characters is missing in ghosts and heads read as empty rings (c09 s005) → for ghosts, fill the heads yourself after chdGhosts (or blend the whole layer as one opaque render).
 - Fresh critics did not converge after six rounds of fixes on c08/c09: each round re-raised the same hard beats in new words → after two rounds, fix only repeats and clear contact/story failures, then let the lead render and hand the rest to the user as a list.
+
+## tartarus c02 (chunk session c02, 2026-12-16)
+- **Hands of sitting and lying people sink into desks and floors:** `rig()` puts hand height at `hl[2] + (hz - 0.8)`, so a seated (hz 0.5) or prone (hz 0.14) pose drops every hand 0.3-0.7 m. c02 tags such poses with `_dz` and adds it to LH/RH before keyed() (request filed for a core option).
+- **A `yaw` key after a walk swings the hip around the old home** (again): the 77th-floor walk ended 3 m to the side. c02 rehomes per shot (`sh.rehome`) at the end of the walk, then keys from hx 0.
+- **Cameras at the actor:** five inserts first rendered black because the lens sat inside the speaker's own head or body (over-the-shoulder at 0.3 m with a 0.43 m head). Compute OTS from `headOf(ch)` and keep >= 0.6 m, or hide the actor for a POV (`hideK`).
+- **A phone screen insert never reads over the shoulder** of a big-headed character: draw the phone in 2D in the POV (bezel + live render of a second camera into a scissor region + UI canvas).
+- **A crack you can see through needs geometry for it:** an ajar leaf opening into the room blocked every POV; check the ray from the eye to the target against both leaves (or open the leaf wider) before framing.
+- **Head roll (hr) does not turn a face that looks at the floor:** for a prone character turn the cheek with `hyw` (about the body axis).
+- **Screens on render targets:** MeshBasic + bloom layer + toneMapped:false blows a white UI to pure white; keep UI screens out of layer 2 and multiply them down (0.7).
