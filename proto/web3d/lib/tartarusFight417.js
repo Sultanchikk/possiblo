@@ -12,22 +12,37 @@ function impactFrame(cx, cy, invert = true, seed = 1) {   // black-and-white sil
   g.save(); g.globalCompositeOperation = 'saturation'; g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
   g.globalCompositeOperation = 'source-over'; const img = g.getImageData(0, 0, w, h), D = img.data; let mean = 0; for (let i = 0; i < D.length; i += 64) mean += D[i]; mean /= D.length / 64;
   for (let i = 0; i < D.length; i += 4) { const v = D[i] > mean * .78 ? 255 : 0, o = invert ? 255 - v : v; D[i] = D[i + 1] = D[i + 2] = o; }
-  g.putImageData(img, 0, 0); const r = rng(seed); g.fillStyle = invert ? '#000' : '#fff';
-  for (let k = 0; k < 70; k++) { const a = r() * Math.PI * 2, da = .004 + r() * .012, r0 = (.12 + r() * .25) * w; g.beginPath(); g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); g.lineTo(cx + Math.cos(a - da) * w * 1.2, cy + Math.sin(a - da) * w * 1.2); g.lineTo(cx + Math.cos(a + da) * w * 1.2, cy + Math.sin(a + da) * w * 1.2); g.fill(); }
+  g.putImageData(img, 0, 0);
+  // ink2 module 4: radial speed lines as brush strokes (tapered, wobbly, dry-brush gaps), new drawing every 2 frames via the seed
+  const r = rng(seed), col = invert ? '#000' : '#fff';
+  for (let k = 0; k < 64; k++) { const a = r() * Math.PI * 2, r0 = (.12 + r() * .24) * w, r1 = w * (.75 + r() * .6), bend = (r() - .5) * .08, n = 7, pts = [];
+    for (let i = 0; i <= n; i++) { const u = i / n, rr = lerp(r1, r0, u), aa = a + bend * Math.sin(u * Math.PI); pts.push([cx + Math.cos(aa) * rr, cy + Math.sin(aa) * rr]); }
+    brush(pts, (14 + r() * 30) * PX, .8 * PX, col, seed * 31 + k, r() < .45); }
   g.restore(); }
-// fight contact kit (user 2026-12-16: every hit crisp): a 2D anime hit spark, a hit-stop actor clock, floor gouges
-function hitSpark(cx, cy, age, size = 1, seed = 1) {   // white tapered spikes + core with ink edge; 0.2 s life; hold it by passing a fixed age
-  if (age < 0 || age > .2) return; const q = age / .2, r = rng(seed), R = 150 * PX * size * (.55 + .45 * eo(q * 2.2)), wd = (1 - q) ** 1.4;
-  const spikes = []; for (let k = 0; k < 11; k++) spikes.push([k / 11 * Math.PI * 2 + (r() - .5) * .4, R * (.45 + .75 * r()), .07 + .06 * r()]);
-  g.save(); g.lineJoin = 'round';
-  for (const pass of [0, 1]) {   // 0: ink underlay, 1: white
-    g.fillStyle = pass ? '#ffffff' : '#0E1015';
-    for (const [a, L, th] of spikes) { const e = pass ? 0 : 5 * PX, Lq = L * (1 - .25 * q) + e, t2 = th * wd + (pass ? 0 : .02);
-      g.beginPath(); g.moveTo(cx + Math.cos(a + 1.57) * R * .16 * wd, cy + Math.sin(a + 1.57) * R * .16 * wd); g.lineTo(cx + Math.cos(a - t2) * Lq * .35, cy + Math.sin(a - t2) * Lq * .35);
-      g.lineTo(cx + Math.cos(a) * Lq, cy + Math.sin(a) * Lq); g.lineTo(cx + Math.cos(a + t2) * Lq * .35, cy + Math.sin(a + t2) * Lq * .35); g.lineTo(cx + Math.cos(a - 1.57) * R * .16 * wd, cy + Math.sin(a - 1.57) * R * .16 * wd); g.fill(); }
-    const cr = R * .3 * (1 - q * .8) + (pass ? 0 : 5 * PX); g.beginPath(); g.arc(cx, cy, Math.max(cr, 0), 0, 7); g.fill(); }
+// ink2 module 4 (VFXSystem, lead 2026-12-16): hand-drawn brush effects instead of geometric shapes.
+// brush(pts, w0, w1, col, seed, dry): a stroke along a polyline, width tapering w0 -> w1 (with a pointed start), edges jittered +-18 %,
+// dry-brush gaps (thin lengthwise slits) when dry. Pure function of its seed: stills, QA and parallel renders agree.
+function brush(pts, w0, w1, col, seed = 1, dry = false) {
+  if (pts.length < 2) return; const r = rng(seed), n = pts.length, L = [], R = [];
+  for (let i = 0; i < n; i++) { const p = pts[i], q = pts[Math.min(i + 1, n - 1)], o = pts[Math.max(i - 1, 0)], dx = q[0] - o[0], dy = q[1] - o[1], d = Math.hypot(dx, dy) || 1;
+    const u = i / (n - 1), wd = lerp(w0, w1, u) * Math.min(1, u * 4 + .15) * (.82 + .36 * r()) * .5, nx = -dy / d, ny = dx / d;
+    L.push([p[0] + nx * wd, p[1] + ny * wd]); R.push([p[0] - nx * wd * (.8 + .4 * r()), p[1] - ny * wd * (.8 + .4 * r())]); }
+  g.save(); g.fillStyle = col; g.beginPath(); g.moveTo(L[0][0], L[0][1]); for (let i = 1; i < n; i++) g.quadraticCurveTo(L[i - 1][0], L[i - 1][1], (L[i - 1][0] + L[i][0]) / 2, (L[i - 1][1] + L[i][1]) / 2);
+  g.lineTo(L[n - 1][0], L[n - 1][1]); for (let i = n - 1; i >= 0; i--) g.lineTo(R[i][0], R[i][1]); g.closePath(); g.fill();
+  if (dry) { g.globalCompositeOperation = 'destination-out'; g.strokeStyle = 'rgba(0,0,0,.85)'; for (let k = 0; k < 3; k++) { const off = (r() - .5) * .7, s0 = .3 + r() * .4; g.lineWidth = Math.max(1, Math.abs(w0) * .07); g.beginPath();
+      for (let i = Math.floor(n * s0); i < n; i++) { const x = L[i][0] * (.5 + off) + R[i][0] * (.5 - off), y = L[i][1] * (.5 + off) + R[i][1] * (.5 - off); i === Math.floor(n * s0) ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke(); } }
   g.restore(); }
-// actor clock with a hit-stop of d seconds at each contact time (contacts given in actor time)
+function blob(cx, cy, rad, col, seed, k = 7) { const r = rng(seed), n = k * 2, P = []; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, rr = rad * (.74 + .46 * r()); P.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]); }
+  g.save(); g.fillStyle = col; g.beginPath(); const m = (i, j) => [(P[i % n][0] + P[j % n][0]) / 2, (P[i % n][1] + P[j % n][1]) / 2]; let s0 = m(0, 1); g.moveTo(s0[0], s0[1]);
+  for (let i = 1; i <= n; i++) { const c = P[i % n], e = m(i, i + 1); g.quadraticCurveTo(c[0], c[1], e[0], e[1]); } g.closePath(); g.fill(); g.restore(); }   // a soft ragged ink blot
+function hitSpark(cx, cy, age, size = 1, seed = 1) {   // brush burst: ragged core, curved brush rays of mixed length, ink rim, flying flecks; redrawn on twos; 0.2 s life
+  if (age < 0 || age > .2) return; const q = age / .2, sd = seed * 97 + Math.floor(age * 15), r = rng(sd), R0 = 150 * PX * size * (.55 + .45 * eo(q * 2.2)), wd = (1 - q) ** 1.2;
+  const rays = []; for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2 + (r() - .5) * .55, len = R0 * (.5 + .8 * r()), bend = (r() - .5) * .5; rays.push([a, len, bend, (10 + 14 * r()) * PX * size * wd]); }
+  const ray = (a, len, bend, w0, grow) => { const pts = []; for (let i = 0; i <= 6; i++) { const u = i / 6, rr = len * (1 - .25 * q) * u + grow, aa = a + bend * u * u; pts.push([cx + Math.cos(aa) * rr, cy + Math.sin(aa) * rr]); } return pts.reverse(); };
+  for (const [a, len, bend, w0] of rays) brush(ray(a, len, bend, w0, 6 * PX), w0 * .15, w0 + 7 * PX, '#0E1015', sd + a * 10, false);   // ink underlay (thicker)
+  for (const [a, len, bend, w0] of rays) brush(ray(a, len, bend, w0, 0), w0 * .1, w0, '#ffffff', sd + a * 10, r() < .4);
+  const cr = R0 * .32 * (1 - q * .75); if (cr > 1) { blob(cx, cy, cr + 6 * PX, '#0E1015', sd + 3, 11); blob(cx, cy, cr, '#ffffff', sd + 3, 11); blob(cx + cr * .15, cy - cr * .1, cr * .45, '#fff6e0', sd + 5, 5); }
+  for (let k = 0; k < 5; k++) { const a = r() * Math.PI * 2, d = R0 * (.7 + .9 * r()) * eo(q * 1.6), s = (3 + 5 * r()) * PX * size * wd; if (s < .6) continue; blob(cx + Math.cos(a) * d, cy + Math.sin(a) * d, s + 2 * PX, '#0E1015', sd + 20 + k, 4); blob(cx + Math.cos(a) * d, cy + Math.sin(a) * d, s, '#ffffff', sd + 20 + k, 4); } }
 function hitClock(T, hits, d) { let lag = 0; for (const c of hits) { if (T < c + lag) break; if (T < c + lag + d) return c; lag += d; } return T - lag; }
 const gougeM = new THREE.MeshBasicMaterial({ color: hex('#16181f'), transparent: true, opacity: .85, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 });
 const gouges = Array.from({ length: 4 }, () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), gougeM); m.visible = false; scene.add(m); return m; });
@@ -45,7 +60,11 @@ function ghostHuman(fx, fy, hh, a) {   // white outline of a standing human of s
   g.beginPath(); g.moveTo(fx - 3 * u, fy); g.lineTo(fx + 3 * u, fy); g.moveTo(fx + 3.4 * u, fy); g.lineTo(fx + 3.4 * u, fy - 10 * u); g.stroke(); g.restore(); }
 function dashedPath(pts, a, prog = 1) { if (a <= 0 || pts.length < 2) return; g.save(); g.strokeStyle = `rgba(255,255,255,${a})`; g.lineWidth = 3 * PX; g.setLineDash([12 * PX, 8 * PX]); g.shadowColor = '#fff'; g.shadowBlur = 8 * PX; g.beginPath(); const n = Math.max(2, Math.round(pts.length * prog)); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < n; i++) g.lineTo(pts[i][0], pts[i][1]); g.stroke();
   const [x1, y1] = pts[n - 1], [x0, y0] = pts[n - 2], an = Math.atan2(y1 - y0, x1 - x0); g.setLineDash([]); g.beginPath(); g.moveTo(x1 + Math.cos(an - 2.6) * 18 * PX, y1 + Math.sin(an - 2.6) * 18 * PX); g.lineTo(x1, y1); g.lineTo(x1 + Math.cos(an + 2.6) * 18 * PX, y1 + Math.sin(an + 2.6) * 18 * PX); g.stroke(); g.restore(); }
-function strikeArc(pts, a) { if (a <= 0 || pts.length < 3) return; g.save(); g.lineCap = 'round'; for (let i = 1; i < pts.length; i++) { const u = i / (pts.length - 1); g.strokeStyle = `rgba(255,255,255,${a * u})`; g.lineWidth = (2 + 16 * u) * PX; g.beginPath(); g.moveTo(pts[i - 1][0], pts[i - 1][1]); g.lineTo(pts[i][0], pts[i][1]); g.stroke(); } g.restore(); }
+function strikeArc(pts, a) {   // brush swoosh: a white stroke growing toward the head with dry-brush streaks and an ink edge; redrawn on twos by the caller's frame
+  if (a <= 0 || pts.length < 3) return; g.save(); g.globalAlpha = Math.min(1, a * 1.2); const sd = Math.floor(pts[0][0] + pts[0][1]) % 997;
+  brush(pts, 2 * PX, 26 * PX, '#0E1015', sd, false); brush(pts, 1 * PX, 20 * PX, '#ffffff', sd, true);
+  for (let k = 0; k < 3; k++) { const off = (k - 1) * 9 * PX; brush(pts.map(([x, y], i) => [x + off * (i / pts.length), y - off * (i / pts.length)]), .5 * PX, 3 * PX, 'rgba(255,255,255,.8)', sd + k + 1, true); }
+  g.restore(); }
 function vhs(k, T) {   // rewind: scan lines, tracking tear, chroma shift
   if (k <= 0) return; tg.clearRect(0, 0, w, h); tg.drawImage(cv, 0, 0); const r = rng(Math.floor(T * 30) + 7);
   g.save(); g.globalAlpha = .55 * k; g.globalCompositeOperation = 'lighter'; g.drawImage(tmp, 6 * PX * k, 0); g.restore();
@@ -54,7 +73,7 @@ function vhs(k, T) {   // rewind: scan lines, tracking tear, chroma shift
   g.font = `700 ${34 * PX}px "DejaVu Sans Mono", monospace`; g.fillStyle = `rgba(255,255,255,${.9 * k})`; g.fillText('◀◀', 40 * PX, 60 * PX); g.restore(); }
 // ---------------------------------------------------------------- camera helpers
 const shake = (T, amp, f = 1) => V3(amp * (Math.sin(T * 13.1 * f) * .6 + Math.sin(T * 29.3 * f + 1) * .4), amp * .5 * Math.sin(T * 17.7 * f + 2), amp * .7 * (Math.sin(T * 21.1 * f + .5) * .6 + Math.sin(T * 7.3 * f) * .4));
-return { S2, PX, brackets, impactFrame, hitSpark, hitClock, gougeM, gouges, setGouge, desat, tmp, tg, smear, vignette, ring2, ghostHuman, dashedPath, strikeArc, vhs, shake };
+return { brush, blob, S2, PX, brackets, impactFrame, hitSpark, hitClock, gougeM, gouges, setGouge, desat, tmp, tg, smear, vignette, ring2, ghostHuman, dashedPath, strikeArc, vhs, shake };
 }
 // ---------------------------------------------------------------- 3D ghost outline and paper cut-out (c04, lead 2026-12-16)
 // tkGhost(obj, on, col): the film's ghost_outline device on 3D geometry. Bodies write depth only (the background shows through), ink hulls turn
