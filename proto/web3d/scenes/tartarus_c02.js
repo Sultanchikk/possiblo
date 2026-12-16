@@ -32,25 +32,21 @@ globalThis.DBG = false; globalThis.TOPV = false;
 //#include src/vehicles/Fleet.js
 //#include characters/tartarus417_kit.js
 //#include lib/tartarusVFX417.js
+//#include lib/tartarusFight417.js
+//#include src/animation/ProceduralAnimeMotionPipeline.js
 const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;
 const SYNC = SYNC_TARTARUS_C02, DURC = SYNC.duration;
 K_BLIND = false; K_BAND = false; CALM = 1; SMEAR_MIN = 9;
 // the Tartarus flat look (lead brief, user 2026-12-16): dark ink, crisp outlines, rim capped by tkLook every frame, Sobel creases, light grain; set before any material
-INKC.set('#0E1015'); anime.outline = .0065; anime.edge = .9; anime.grain = .026; anime.bloom = .4; anime.rim = 1;
+anime.ink2 = true; INKC.set('#0E1015'); anime.outline = .0065; anime.edge = .9; anime.grain = .026; anime.bloom = .4; anime.rim = 1;
 cam.far = 600; cam.updateProjectionMatrix();
-const finish = compose417(W, H), paperFx = vfxPaper(W, H);
+const finish = compose417(W, H), paperFx = vfxPaper(W, H), finishFx = vfxFinish(W, H);
 const PUFF = vfxCombo(90, 300), SPK = vfxSparks(400), GLS = vfxGlass(300);   // toon smoke (opaque 2-tone, inked), sparks, glass (lib/tartarusVFX417.js)
 // hit-stop: the story clock holds `n` frames at the contact time tc, then runs on (late by n frames)
 const hitStop = (tc, n = 3) => t => t < tc ? t : t < tc + n / 30 ? tc : t - n / 30;
 const camShake = (k, amp) => k < 0 || k > .3 ? V3() : V3(Math.sin(k * 120), Math.cos(k * 97) * .6, Math.sin(k * 83 + 1) * .5).multiplyScalar(amp * (1 - k / .3));
-// impact frame (2 frames at contact): black-and-white silhouette with radial lines toward the contact point; no rings
-function hitFrame(cx, cy, invert = true, seed = 1) {
-  g.save(); g.globalCompositeOperation = 'saturation'; g.fillStyle = '#808080'; g.fillRect(0, 0, W, H);
-  g.globalCompositeOperation = 'source-over'; const img = g.getImageData(0, 0, W, H), D = img.data; let mean = 0; for (let i = 0; i < D.length; i += 64) mean += D[i]; mean /= D.length / 64;
-  for (let i = 0; i < D.length; i += 4) { const v = D[i] > mean * .78 ? 255 : 0, o = invert ? 255 - v : v; D[i] = D[i + 1] = D[i + 2] = o; }
-  g.putImageData(img, 0, 0); const r = rng(seed); g.fillStyle = invert ? '#000' : '#fff';
-  for (let k = 0; k < 70; k++) { const a = r() * Math.PI * 2, da = .004 + r() * .012, r0 = (.12 + r() * .25) * W; g.beginPath(); g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); g.lineTo(cx + Math.cos(a - da) * W * 1.2, cy + Math.sin(a - da) * W * 1.2); g.lineTo(cx + Math.cos(a + da) * W * 1.2, cy + Math.sin(a + da) * W * 1.2); g.fill(); }
-  g.restore(); }
+const TKO = tkOverlay(W, H);   // shared brush fight overlays (docs/INK2.md 5)
+const hitFrame = (cx, cy, inv, seed) => TKO.impactFrame(cx, cy, inv, seed), hitSpark = TKO.hitSpark;
 const ease = (x, a, b) => ss(clamp((x - a) / (b - a), 0, 1));
 const outE = u => 1 - (1 - clamp(u, 0, 1)) ** 3;
 const spring = u => FaceActing417.spring(clamp(u, 0, 1));
@@ -71,18 +67,15 @@ FACES.director.add(78.44, 'normal, level, grim').add(85.9, 'happy, level, smile'
 FACES.old_woman.add(29.0, 'normal, sad, dash').add(31.2, 'closed, sad, smile').add(31.6, 'normal, sad, dash');
 
 // ================================================================ cast (every role is a full build: characters/<id>.js)
-// live pupils (user 2026-12-16): held glances that jump in 2 frames (saccades), seeded per 0.5-1.3 s step; gaze, gazeY in eye radii
-const hash01 = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-function saccade(t) { let t0 = 0, i = 0; while (true) { const d = .5 + .8 * hash01(i * 3 + 1); if (t0 + d > t) break; t0 += d; i++; }
-  const at = k => k < 0 ? [0, 0] : [(hash01(k * 3 + 2) - .5) * .5, (hash01(k * 3 + 3) - .5) * .28], a = at(i - 1), b = at(i), u = Math.min(1, (t - t0) / .066);
-  return { gaze: a[0] + (b[0] - a[0]) * u, gazeY: a[1] + (b[1] - a[1]) * u }; }
-const KFL = t => Object.assign(KF.sample(t), saccade(t));
+const KFL = t => Object.assign(KF.sample(t), tkSaccade(t));   // live pupils (shared since c02)
 const KH = kirito417('KH', 'hoodie', KFL), KO = kirito417('K', 'office', KFL), KS = kirito417('KS', 'office_slept', KFL);
 const DIR = director417('D'), BRK = broker417('B'), SUP = supervisor417('S'), PHA = pharmacist417('F'), OLD = oldWoman417('W'), SCI = scientist417('SC'), ANC = anchor417('AN');
 const OFF = officer417('O'), SWAT = [0, 1, 2, 3, 4].map(i => swat417('SW' + i, i)), SEC = [helixSecurity417('H0', 0), helixSecurity417('H1', 1)];
 const COM = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => commuter417('C' + i, i)), FAT = father417('FA'), KID = kid417('KD');
 const ALL = [KH, KO, KS, DIR, BRK, SUP, PHA, OLD, SCI, ANC, OFF, ...SWAT, ...SEC, ...COM, FAT, KID];
 for (const a of ALL) a.root.traverse(m => { if (m.isMesh && !m.material.transparent && m.material.side !== THREE.BackSide) m.layers.enable(1); });   // crease lines inside silhouettes
+for (const a of ALL) { a.id = a.who; const k = a === KH || a === KO || a === KS; tkWarp(a, k ? .045 : .06, k ? [a.o.head] : []); }   // ink2 module 3: hand-drawn volumes; Kirito's head stays round
+const MOTION = new ProceduralAnimeMotionPipeline();   // ink2 module 3b: twos/threes, chain delay, springs, anticipation, alive layer, smears
 DIR.faceAt = t => FACES.director.sample(t); BRK.faceAt = t => FACES.broker.sample(t); SUP.faceAt = t => FACES.supervisor.sample(t); PHA.faceAt = t => FACES.pharmacist.sample(t);
 OLD.faceAt = t => FACES.old_woman.sample(t); OFF.faceAt = t => FACES.officer.sample(t); SCI.faceAt = t => FACES.scientist.sample(t);
 const ANF = new FaceActing417(SYNC, 'anchor', { keys: [{ t: 0, face: 'normal, level, smile' }, { t: 15.0, face: 'normal, raised, dash' }] }); ANC.faceAt = t => { const s = ANF.sample(t); s.mouth = Math.sin(t * 17) > .1 ? { mouth: 'o', mw: .016, mh: .009 } : null; return s; };
@@ -626,12 +619,12 @@ SD.c02_s031 = { contact: [['K', 'H1']], sets: ['top'], cast: [KO, ...SEC], light
     GLS.emit(k, at, { count: 60, speed: 2.4, scale: .9, floor: .01, seed: 32 });
     PUFF.clump(k - .02, at.clone().add(V3(-.05, -.05, 0)), { count: 6, r: .35, size: .09, life: .55, seed: 33 }); },
   frame(u, t, sh) { const hip = rig('K', story(t)).hip; return { eye: V3(Math.min(hip.x, 21.5) - 2.0, 1.35, 1.5).add(camShake(u - .78, .05)), tgt: V3(Math.min(hip.x, 21.5) + 1.5, -.9, 1.0), lens: 16, speed: .45 * (1 - ease(u, .2, .3)) }; },
-  post(u, t, sh) { if (u >= .78 && u < .78 + 2 / 30) { const c = toXY(V3(22.72, -.93, 1.36)); hitFrame(c[0], c[1], false, 7); }
+  post(u, t, sh) { if (u >= .78 && u < .78 + 2 / 30) { const c = toXY(V3(22.72, -.93, 1.36)); hitFrame(c[0], c[1], false, 7); } else if (u >= .78 && u < .78 + .3) { const c = toXY(V3(22.72, -.93, 1.36)); hitSpark(c[0], c[1], u - .78, 1, 7); }
     if (u > .95) { const c = toXY(V3(22.6, -1.58, 1.3)); g.save(); g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 3; const r = rng(7), k = ease(u, .95, 1.15); for (let i = 0; i < 14; i++) { const a = r() * 6.283; let x = c[0], y = c[1]; g.beginPath(); g.moveTo(x, y); for (let j = 0; j < 5; j++) { x += Math.cos(a + (r() - .5) * .5) * 50 * k; y += Math.sin(a + (r() - .5) * .5) * 50 * k; g.lineTo(x, y); } g.stroke(); }
       g.restore(); }
     if (u < .5) { const pts = []; for (let i = 0; i <= 20; i++) { const x = 20.0 + i * .24; pts.push(V3(x, .1 - .4 * Math.sin(i / 20 * Math.PI) * (i > 10 ? 1 : 0), .9 - .3 * Math.sin(i / 20 * Math.PI))); } g.save(); ghost(pts, ease(u, 0, .45), false, 3); g.restore(); } } };
 // ---- s033: CCTV freezes his face, IDENTIFIED; in the hall he slams the emergency exit open shoulder-first into the rain
-SD.c02_s033 = { sets: ['top'], cast: [KO], light: 'alarm',
+SD.c02_s033 = { rawMotion: true, sets: ['top'], cast: [KO], light: 'alarm',
   init(sh) { home(KO, V3(23.4, -.05, 0), 0);
     const [R, tE, xE] = steps(0, 0, 4, .65, .12, true);
     const bash = stand(xE, 0, { hz: .78, lean: .3, twist: .9, hyw: -.6, LH: [.0, .35, .95], RH: [-.1, -.3, .9], cL: .9, cR: .9 });
@@ -643,7 +636,7 @@ SD.c02_s033 = { sets: ['top'], cast: [KO], light: 'alarm',
   story: sh => hitStop(sh.t0 + 1.25, 3),   // shoulder meets the exit bar on the exact frame
   vfx(u) { PUFF.clump(u - 1.25, V3(25.4, -.5, 1.2), { count: 6, r: .3, size: .055, life: .5, seed: 51 }); SPK.emit(u - 1.25, V3(25.35, -.45, 1.05), { count: 30, speed: 3, cone: .7, dir: V3(1, -.3, .3), life: .4, seed: 52 }); },
   post(u, t, sh) { if (u < .66) { stamp('IDENTIFIED', W * .5, H * .52, u - .25, 130, -.06); }
-    if (u >= 1.25 && u < 1.25 + 2 / 30) { const c = toXY(V3(25.35, -.45, 1.15)); hitFrame(c[0], c[1], false, 13); }
+    if (u >= 1.25 && u < 1.25 + 2 / 30) { const c = toXY(V3(25.35, -.45, 1.15)); hitFrame(c[0], c[1], false, 13); } else if (u >= 1.25 && u < 1.25 + .3) { const c = toXY(V3(25.35, -.45, 1.15)); hitSpark(c[0], c[1], u - 1.25, 1, 13); }
     if (u > 1.3) { g.save(); g.globalAlpha = .55; g.strokeStyle = '#cfe0ff'; g.lineWidth = 2; const r = rng(Math.floor(t * 30)); const d = toXY(V3(26, 0, 1.1)); for (let i = 0; i < 70; i++) { const x = d[0] - 120 + r() * 420, y = r() * H; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 8, y + 40); g.stroke(); } g.restore(); } } };
 // ---- s035: night; he types to the police, attaches, sends; UPLOADING... SENT; his shoulders drop for the first time all day
 SD.c02_s035 = { sets: ['apt'], cast: [KO], light: 'night',
@@ -687,7 +680,7 @@ SD.c02_s038 = { sets: ['apt'], cast: [KS, ...SQUAD], light: 'raid',
     squadKeys(sh, 'hold'); SQUAD.forEach((c, i) => { const e = sh['end' + c.who]; const aim = { LH: [.55, -.02, 1.22], RH: [.25, -.12, 1.15], cL: .8, cR: .9, lean: .12, hp: .05, noLife: true }; const adv = [2, 2, 0, 2, 0, 0][i]; const [Wk] = steps(.3 + i * .1, e, adv, .25, .5, false, aim); sh.K[c.who] = at0(sh, [[0, stand(e, 0, aim)], ...Wk]); }); },
   frame(u, t) { const h = headOf(KS); return { eye: V3(1.8, 1.7, 1.62), tgt: h.clone().add(V3(.1, -.35, -.3)), lens: 29.4, noDolly: true }; } };
 // ---- s039: "They know.": slammed to the floor; the clock bounces off the nightstand by his face; the silver patch on the officer's sleeve
-SD.c02_s039 = { noDots: true, contact: [['KS', 'O']], sets: ['apt'], cast: [KS, OFF], light: 'raid',
+SD.c02_s039 = { rawMotion: true, noDots: true, contact: [['KS', 'O']], sets: ['apt'], cast: [KS, OFF], light: 'raid',
   init(sh) { home(KS, V3(1.55, 2.02, 0), Math.PI); home(OFF, V3(1.92, 1.72, 0), Math.PI - .5);
     sh.K = { KS: at0(sh, [[0, stand(0, 0, { hz: .7, lean: .9, hp: -.3, LH: [.3, .3, .9], RH: [.3, -.3, .9] })], [.12, prone({ LH: [-.05, .32, .22], RH: [-.05, -.32, .22] }), 'in'], [1.5, prone({ LH: [-.05, .32, .2], RH: [-.05, -.32, .2] })]]),
       O: at0(sh, [[0, stand(0, 0, { lean: .7, hz: .75, LH: [.55, .1, 1.0], RH: [.5, -.15, 1.0], cL: .1, cR: .1 })], [.14, stand(0, 0, { hz: .48, lean: .55, LF: [.25, .2], RF: [-.35, -.15], wL: wT(OFF, V3(1.75, 2.0, .3), 1), cL: 0, wR: wT(OFF, V3(2.0, 2.15, .3), 1), cR: 0 }), 'in'], [1.5, stand(0, 0, { hz: .46, lean: .58, LF: [.25, .2], RF: [-.35, -.15], wL: wT(OFF, V3(1.75, 2.0, .28), 1), cL: 0, wR: wT(OFF, V3(2.0, 2.15, .28), 1), cR: 0 })]]) };
@@ -700,7 +693,7 @@ SD.c02_s039 = { noDots: true, contact: [['KS', 'O']], sets: ['apt'], cast: [KS, 
   vfx(u, t, sh) { PUFF.burst(u - .12, V3(1.45, 2.25, 0), { count: 12, r0: .25, r1: .75, size: .045, life: .7, up: .05, flat: .8, arc: [0, Math.PI], seed: 41 });   // floor dust from the body slam
     PUFF.burst(u - .44, V3(.6, 1.9, 0), { count: 6, r0: .03, r1: .25, size: .05, life: .5, up: .04, seed: 42 });   // the clock's bounce
     GLS.emit(u - .44, V3(.6, 1.9, .04), { count: 18, speed: 1.2, scale: .45, floor: .01, seed: 43 }); },   // its cover cracks off
-  post(u, t, sh) { if (u >= .12 && u < .12 + 2 / 30) { const c = toXY(V3(1.2, 2.05, .15)); hitFrame(c[0], c[1], true, 9); } } };
+  post(u, t, sh) { if (u >= .12 && u < .12 + 2 / 30) { const c = toXY(V3(1.2, 2.05, .15)); hitFrame(c[0], c[1], true, 9); } else if (u >= .12 && u < .12 + .3) { const c = toXY(V3(1.2, 2.05, .15)); hitSpark(c[0], c[1], u - .12, .8, 9); } } };
 // ---- s040: "That's why they're here.": the cuffs close, one wrist, then the other; the chain pulls tight (anchor 1's origin)
 SD.c02_s040 = { noDots: true, contact: [['KS', 'O']], sets: ['apt'], cast: [KS, OFF], light: 'raid',
   init(sh) { home(KS, V3(1.55, 2.02, 0), Math.PI); home(OFF, V3(1.78, 1.88, 0), Math.PI - .5);
@@ -720,10 +713,10 @@ SD.c02_s040 = { noDots: true, contact: [['KS', 'O']], sets: ['apt'], cast: [KS, 
 // Every visible person gets a seeded, slow inner life on top of its keys: the head looks around in small held steps (eye line first,
 // eased in 0.35 s, held 1.8-3.2 s), the weight shifts, the free hands drift. Pure function of (who, t): stills and parallel renders agree.
 const lifeHash = (n, s) => { const x = Math.sin(n * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
-const LIFE_AMT = { K: .45, KS: .3, KH: 0, D: .5, B: .45 };
+const LIFE_AMT = { K: .25, KS: .15, KH: 0, D: .25, B: .22, _: .5 };   // halved: the motion pipeline adds breath and head micro-motion
 POSE_LIFE = (who, p, t) => {
   if (p.air || p.noLife) return p;
-  const amt = LIFE_AMT[who] ?? 1; if (!amt) return p;
+  const amt = LIFE_AMT[who] ?? LIFE_AMT._; if (!amt) return p;
   const r = lifeHash(who.length * 3.1 + who.charCodeAt(0), 7.7), per = 1.1 + r * .9, x = (t + r * 7) / per, k = Math.floor(x), f = (x - k) * per, e = ss(clamp(f / .35, 0, 1));
   const ty = n => (lifeHash(n, r) - .5) * .38, tp = n => (lifeHash(n + .5, r) - .5) * .12;
   const q = Object.assign({}, p);
@@ -827,6 +820,7 @@ function setupFrame(t) {
   cache.clear(); T_NOW = t;
   const S0 = shotAt(t), sh = SD[S0.id]; sh.t0 = S0.t0; sh.t1 = S0.t1; const u = t - sh.t0;
   story = sh.story ? sh.story(sh) : (x => x);
+  for (const c of ALL) c.motion = sh.rawMotion ? false : undefined;   // body contacts on the exact frame: no chain delay or springs (docs/INK2.md: a.motion = false)
   for (const k in SETS) SETS[k].root.visible = sh.sets.includes(k);
   STUDIO.root.visible = !!sh.tv; for (const c of ALL) vis(c, sh.cast.includes(c)); for (const m of PROPS) m.visible = false; P3.folder.visible = false;
   LIMO.root.visible = S0.id === 'c02_s009'; OFF.rifleOn = true; KS.o.slvL.visible = KS.o.slvR.visible = true; HOLO.visible = !!sh.holo; if (!sh.holo) holoMode(null, t);
@@ -841,7 +835,7 @@ function setupFrame(t) {
 function renderFrame(t) {
   const { sh, u, lk } = setupFrame(t), S0 = { id: SHOT_IDS.find(id => SD[id] === sh) };
   PUFF.begin(); SPK.begin(); GLS.begin();
-  for (const c of sh.cast) if (c.root.visible) poseChar(c, t);
+  MOTION.begin(); for (const c of sh.cast) if (c.root.visible) MOTION.pose(c, story(t));   // story(): hit-stops
   const C = sh.frame(u, t, sh);
   if (sh.vfx) sh.vfx(u, t, sh); SPK.end(); GLS.end();
   if (globalThis.DBG) for (const c of sh.cast) { const J = rig(c.who, t); console.log(c.who, 'face', ap(J.Mh, 1, 0, 0).toArray().map(v => v.toFixed(2)).join(','), 'hc', J.hc.toArray().map(v => v.toFixed(2)).join(','), 'wrL', J.wrL.toArray().map(v => v.toFixed(2)).join(','), 'fwd', ap(J.Mc, 1, 0, 0).toArray().map(v => v.toFixed(2)).join(','), 'hip', J.hip.toArray().map(v => v.toFixed(2)).join(',')); }
@@ -855,7 +849,7 @@ function renderFrame(t) {
   if (C.hideK) KO.root.visible = false;
   if (C.lens < 29.4 && !C.noDolly) { const d = C.eye.clone().sub(C.tgt); C.eye = C.tgt.clone().addScaledVector(d, Math.min(29.4 / C.lens, C.dollyMax || 1.45)); }   // fov <= 38 deg: longer lens, camera backs off
   look(C.eye, C.tgt, Math.max(C.lens, 29.4), C.roll || 0); if (globalThis.DBG) console.log('cam', C.eye.toArray().map(v => v.toFixed(2)).join(','), C.tgt.toArray().map(v => v.toFixed(2)).join(','), C.lens, 'vis', scene.children.filter(m => m.visible).length, cam.fov);
-  PUFF.ink();
+  PUFF.ink(); tkInk2Tick(t);
   finish(t, C.speed || 0);
   if (C.phone2d) drawPhone2d(C.phone2d, t);
   if (sh.post) sh.post(u, t, sh);
@@ -863,6 +857,7 @@ function renderFrame(t) {
     for (const c of SQUAD) { if (!c.root.visible || !c.o.lens) continue; const L = toXY(c.o.lens.getWorldPosition(V3())); if (L[2] > 1) continue; const dx = tgtB[0] - L[0], dy = tgtB[1] - L[1], d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d, wd = 60 + d * .18;
       const gr = g.createLinearGradient(L[0], L[1], tgtB[0], tgtB[1]); gr.addColorStop(0, 'rgba(240,248,255,.32)'); gr.addColorStop(1, 'rgba(240,248,255,0)'); g.fillStyle = gr; g.beginPath(); g.moveTo(L[0], L[1]); g.lineTo(tgtB[0] + nx * wd + dx * .3, tgtB[1] + ny * wd + dy * .3); g.lineTo(tgtB[0] - nx * wd + dx * .3, tgtB[1] - ny * wd + dy * .3); g.closePath(); g.fill(); }
     g.restore(); }
-  paperFx(g, t, 1);   // paper grain over the whole frame (lead brief)
+  finishFx(g, t); paperFx(g, t, 1);   // painted flats + misregistration, then paper grain (docs/INK2.md)
 }
+tkInk2(scene);   // ink2 module 2: line weight on every hull built so far
 window.renderFrame = renderFrame; window.DUR = DURC; window.READY = true;
