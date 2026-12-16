@@ -15,12 +15,17 @@
 //#include characters/prisoner_fourarm.js
 //#include characters/grunt.js
 //#include characters/kael.js
+//#include characters/nox.js
+//#include characters/lyra.js
+//#include characters/nox_drone.js
+//#include characters/level9_inmate.js
 //#include sets/mess_hall.js
 //#include sets/tartarus_corridor.js
 //#include sets/industrial_rings.js
 //#include sets/warden_control.js
 //#include sets/cargo_elevator.js
 //#include sets/level_nine.js
+//#include sets/junk_corner.js
 //#include scenes/data/sync_tartarus_c07.js
 //#include src/audio/AudioSyncDirector.js
 //#include src/animation/AnimeLipSyncController.js
@@ -42,18 +47,18 @@ const SHOTS = SY.shots.map(s => [s.id, s.t0, s.t1]);
 const spring = u => u <= 0 ? 0 : u >= 1 ? 1 : 1 - Math.exp(-6 * u * 1.6) * (Math.cos(9 * u * 1.6) + .66 * Math.sin(9 * u * 1.6));
 const DUR = 104.26;   // sync data duration (render_par reads this literal)
 // ---------------------------------------------------------------- build
-const MH = messHall(), CB = tartarusCorridor(), IRG = industrialRings(), WC = wardenControl(), CE = cargoElevator(), L9 = levelNine(), grade = compose417(w, h);
-const SETS = { mess: MH.root, corr: CB.root, rings: IRG.root, warden: WC.root, cargo: CE.root, l9: L9.root };
+const MH = messHall(), CB = tartarusCorridor(), IRG = industrialRings(), WC = wardenControl(), CE = cargoElevator(), L9 = levelNine(), JC = junkCorner(), grade = compose417(w, h);
+const SETS = { mess: MH.root, corr: CB.root, rings: IRG.root, warden: WC.root, cargo: CE.root, l9: L9.root, junk: JC.root };
 const K = kiritoJumpsuit417({ home: [V3(), 0], wear: .55 });
 const G = [1, 2].map(i => tartarusGuard417('G' + i, { seed: i === 1 ? 7 : 2 }));   // G1 young and twitchy, G2 old with the scarred visor
 const WD = warden417('W');
 const GR = grunt417('GR');
-const KA = kael417('KA');
+const KA = kael417('KA'), NX = nox417('NX'), LY = lyra417('LY');
 const R = [0, 1, 2, 3].map(i => prisonerRock417('R' + i, { seed: 3 + i * 2, scale: 1.2 + .03 * i }));
 const F0 = prisonerFourarm417('F0', { seed: 4, scale: 1.18 }), I = [0, 1].map(i => prisonerInsect417('I' + i, { seed: 2 + i * 3, scale: 1.05 }));
 const SPEC = [prisonerRock417, prisonerInsect417, prisonerFourarm417];
 const CROWD = Array.from({ length: 12 }, (_, i) => SPEC[i % 3]('C' + i, { seed: 30 + i, lod: 'low' }));
-const ALL = [K, ...G, WD, GR, KA, ...R, F0, ...I, ...CROWD];
+const ALL = [K, ...G, WD, GR, KA, NX, LY, ...R, F0, ...I, ...CROWD];
 for (const a of ALL) a.root.traverse(m => { if (m.isMesh && !m.material.transparent && m.material.side !== THREE.BackSide) m.layers.enable(1); });
 for (const a of ALL) tkWarp(a, a === K ? .045 : .06, a === K ? [a.o.head] : []);   // ink2 module 3 (Kirito's head stays round)
 const MOTION = new ProceduralAnimeMotionPipeline();
@@ -121,6 +126,8 @@ const SH = {};
 //#include scenes/tartarus_c07_B.js
 //#include scenes/tartarus_c07_C.js
 //#include scenes/tartarus_c07_D.js
+//#include scenes/tartarus_c07_D2.js
+//#include scenes/tartarus_c07_E.js
 tkInk2(scene);
 SH._stub = T => { IRG.light(T); lookF(V3(0, -8, 2), V3(0, 0, 1.5), 30); return { set: 'rings', after: () => { g.save(); g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(0, h * .42, w, h * .16); g.fillStyle = '#fff'; g.font = `700 ${40 * PX}px "DejaVu Sans", sans-serif`; g.textAlign = 'center'; g.fillText('c07 ' + (SHOTS.find(s => T >= s[1] && T < s[2]) || ['?'])[0] + ' (not built yet)', w / 2, h / 2 + 14 * PX); g.restore(); } }; };
 // ---------------------------------------------------------------- frame
@@ -134,7 +141,7 @@ window.renderFrame = T => {
   K.display('', 0); K.bandOn = true; K.face = 'idle';
   for (const o of RESET) { o.visible = false; o.rotation.set(0, 0, 0); o.scale.set(1, 1, 1); }
   IRG.dent(0); MH.dentDecal.visible = false; WC.stamp.position.copy(WC.stampHome); WC.stamp.rotation.set(0, 0, 0); WC.slip.visible = true; WC.slip.position.set(4.4, 1.95, 1.052); WC.slip.rotation.set(0, 0, .08); WC.slip.scale.setScalar(1); STAMPMARK.visible = false; MH.nearWall.visible = true;
-  CE.shaft.visible = false; CRATE.visible = false; BOLT.visible = false; HOLE.visible = false; SLAB7.visible = false; L9.beam.visible = false; L9.housing(0); L9.turbines[0].hous.visible = true;
+  CE.shaft.visible = false; CRATE.visible = false; BOLT.visible = false; HOLE.visible = false; SLAB7.visible = false; for (const m of CEIL) m.visible = false; HOOK9.visible = false; L9.barrier(0); L9.lever(0); L9.crack(0); L9.readout('CONTAINMENT\nNOMINAL', '#40ff70'); if (NX.o.cube.parent === scene) { NX.o.cube.scale.setScalar(1); } INM.root.visible = false; ND.root.visible = false; BOWL.visible = false; DRIVER.visible = false; NX.cubeGlow = 0; if (NX.o.cube.parent === scene) NX.o.cube.visible = true; JC.mean.visible = true; for (const b of [...BAG, ...SLIPS]) { b.visible = false; b.scale.set(1, 1, 1); } NX.cubeAt = 'belt'; NX.wrenchAt = 'belt'; LY.cup = null; L9.beam.visible = false; L9.housing(0); L9.turbines[0].hous.visible = true;
   PUFF.begin(); SPK.begin(); GLS.begin(); for (const x of SLASH) x.hide();
   const r = (SH[S[0]] || SH._stub)(T, u);
   if (K.face && typeof K.face === 'object') Object.assign(K.face, tkSaccade(T));   // live pupils

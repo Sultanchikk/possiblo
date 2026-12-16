@@ -152,6 +152,7 @@ characters:      # drawn and rigged
   - scientist      # scientist417(): white high-collar lab coat, grey gloves, curly hair, safety specs
   - fan            # one crowd member as a full figure for ringside rows: drawCast(..., {who: 'fan', seed}); t-shirts, seeded clothes and hair; never purple, red or teal
 
+  - level9_inmate     # proto/web3d/characters/level9_inmate.js level9Inmate417(): hunched burnt convict, chain-wrapped right arm (c07_s024); cast study scenes/cast_level9_inmate.js
 sets:            # built and lit
   # web3d, tartarus c03 (branch c03-tartarus); shared helpers sets/c03kit.js
   - interrogation_room  # sets/interrogation_room.js: table + ring, observation glass (see-through reflector, crack), lamp, holo projector
@@ -189,6 +190,10 @@ sets:            # built and lit
   - helix_office      # helix.js helixOfficeSet(): night open plan, logo screensavers, his lit desk + lamp, folder, wall clock 7:04 PM
   - helix_top_floor   # helix.js helixTopSet(): marble hall, glass walls with etched logo, Director's double door (ajar), side security door, guard room monitors, exit, alarm light
   - director_office   # helix.js directorOfficeSet(): glass desk + hologram well, leather chair, Broker's seat, night-city window, lamp; docks onto the hall door (root at 17.4, 1.6)
+  # web3d tartarus sets (lead, c07): proto/web3d/sets/<name>.js
+  - warden_control    # warden_control.js wardenControl(): 12 green monitors with the 417 feed (WC.feed(t,{dead,mode})), crumpling console edge (WC.crush), stamp desk + slip + stamp, pneumatic tube, racks
+  - cargo_elevator    # cargo_elevator.js cargoElevator() (c07 version; c05's file is canonical at merge): landing, sliding doors CE.doors(u), call button, gGauge() shared G dial, crane + hook, corridor backlight; area core_shaft CE.shaft + CE.shaftLight
+  - level_nine        # level_nine.js levelNine(): hell around the black sphere (rings, crack L9.crack), lightning, turbines (L9.housing), intake board, gauge + thermometer (L9.thermoSet), flat steam, containment bay: lever, readout, glass barrier, support beam
 props:          # hand props: scenes/lib/cast_props.js drawProp(g, name, x, y, s, o); in a hand: drawCast(..., {hold: {R: 'coin', L: ['envelope', {open: true}]}}); sheet_cast_props.js
   - bike
   - coin           # the old worn coin; o.view face|tilt|edge, o.spin, o.glint
