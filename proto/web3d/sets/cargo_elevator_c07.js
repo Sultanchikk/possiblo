@@ -9,7 +9,7 @@
 // Plan in metres (Z up): the landing x -6..6, y -4..4, ceiling 6; the door wall at y 4 (faces -Y), doors x -1.6..1.6, z 0..3.2; the car
 // interior y 4..7.5; the call button at (2.15, 3.94, 1.35); the gauge at (-2.3, 3.94, 1.9); the gantry beam along X at y .6, z 5.4,
 // the trolley at x -1 (cable down to S.hook); the corridor mouth at y -4 (x -1.5..1.5). Shaft: centre (200, 0), radius 7, z -130..0.
-// API: const CE = cargoElevator(); CE.light(t, o); CE.doors(u) 0 shut .. 1 open; CE.button(on); CE.gauge(v) (needle 0..1); CE.shaft (group);
+// API: const CE = cargoElevatorC07(); CE.light(t, o); CE.doors(u) 0 shut .. 1 open; CE.button(on); CE.gauge(v) (needle 0..1); CE.shaft (group);
 // CE.shaftLight(t, o); CE.lightning(t, seed) (shaft); CE.hookAt(p) puts the hook block at a world point; CE.SPHERE (world centre of the shaft's sphere).
 
 function gGaugeC07(size = .32, seed = 1) {   // the shared round analogue G dial (BIBLE §2): white face, stencilled G, red needle; g.set(u) 0..1

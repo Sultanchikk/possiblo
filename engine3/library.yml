@@ -156,7 +156,13 @@ characters:      # drawn and rigged
   - elena             # proto/web3d/characters/elena.js elena417(): journalist, bun + pencil, olive canvas jacket, bag strap, mug (ch.mugIn), scarf (ch.scarf); cast_elena.js
   - helix_soldier     # characters/helix_soldier.js helixSoldier417(who, seed): alien-tech armour, cyan core + visor (ch.aim, ch.core), rifle (ch.rifleIn/rifleFree); cast_helix_soldier.js
   - kirito_earth_c10  # characters/kirito_earth_c10.js kiritoEarth417(who, outfit): coat_old | summit | summit_tee on kirito417 (K.setOutfit, K.seam)
+  # web3d tartarus c05 (branch c05-tartarus): proto/web3d/characters/<file>.js, cast study scenes/cast_nox_bots.js (nox, lyra, nox_drone, junk_corner: c06's versions, branch c06-tartarus)
+  - nox_robot      # nox_robot.js: vacuumFists417 (fistPos, switchPos), forkliftMean417 "MEAN" (forkTip), fistBot417 x3 seeds (fistPos, corePos, broken), toaster417 (lever, toastZ)
 sets:            # built and lit
+  # web3d tartarus c05 (branch c05-tartarus): proto/web3d/sets/<file>.js, study scenes scenes/study_c05_<set>.js
+  - gravity_chamber   # gravityChamber(): round room r 5, dial + screen + lever (dial, screen, lever, leverGrip), dust wipe, wrapper pile, floor/ceiling star cracks with dent, work lamps, Nox upgrade; presets beam/lamps/red10/door
+  - cargo_elevator    # cargoElevator(): cage platform with gate, gauge, stretching cable, stencil; ring shaft scrolling with depth (depth, ringZ), landings punish/tunnel, cage hideable
+  - med_pod_bay       # medPodBay(): repair pods with lids, stitching arms, Helix monitor, muscle-knit macro prop (muscle(u, t)), exit to training
   # web3d, tartarus c03 (branch c03-tartarus); shared helpers sets/c03kit.js
   - interrogation_room  # sets/interrogation_room.js: table + ring, observation glass (see-through reflector, crack), lamp, holo projector
   - transport_cell      # sets/transport_cell.js: porthole + outside, barred door + 417 plate, clock hook, med-scan screen, nav console corner
@@ -195,7 +201,7 @@ sets:            # built and lit
   - director_office   # helix.js directorOfficeSet(): glass desk + hologram well, leather chair, Broker's seat, night-city window, lamp; docks onto the hall door (root at 17.4, 1.6)
   # web3d tartarus sets (lead, c07): proto/web3d/sets/<name>.js
   - warden_control    # warden_control.js wardenControl(): 12 green monitors with the 417 feed (WC.feed(t,{dead,mode})), crumpling console edge (WC.crush), stamp desk + slip + stamp, pneumatic tube, racks
-  - cargo_elevator    # cargo_elevator.js cargoElevator() (c07 version; c05's file is canonical at merge): landing, sliding doors CE.doors(u), call button, gGauge() shared G dial, crane + hook, corridor backlight; area core_shaft CE.shaft + CE.shaftLight
+  - cargo_elevator_c07  # cargo_elevator_c07.js cargoElevatorC07() (lead c07 version; c05 cargo_elevator.js is canonical): landing, sliding doors CE.doors(u), call button, gGaugeC07() shared G dial, crane + hook, corridor backlight; area core_shaft CE.shaft + CE.shaftLight; used by c07, c09, level_nine
   - level_nine        # level_nine.js levelNine(): hell around the black sphere (rings, crack L9.crack), lightning, turbines (L9.housing), intake board, gauge + thermometer (L9.thermoSet), flat steam, containment bay: lever, readout, glass barrier, support beam
   - summit_hall       # sets/tartarus/summit.js summitSet(): stage + glass podium, giant canvas screen SU.screen(mode,t,{draw}), tiered red seats (SU.seatPos), broadcast cams with LIVE, crane, booth, truss pars; light(t,{house,exposed,dark,aisle})
   - elena_apartment   # sets/tartarus/c10sets.js elenaSet(): red-string photo wall, calendar, desk + 3 canvas monitors (EA.monitors(draw)), swinging lamp, door with 8 FT mark, rain window

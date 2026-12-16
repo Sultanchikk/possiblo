@@ -1,5 +1,5 @@
 // tartarus c07 block C (included by scenes/tartarus_c07.js): the core shaft s009 and the cargo elevator s013-s019.
-// Marks (sets/cargo_elevator.js): Kirito on the landing at (-.6, 1.0) facing -Y (the corridor) for s013, the crate falls from the hook at
+// Marks (sets/cargo_elevator_c07.js): Kirito on the landing at (-.6, 1.0) facing -Y (the corridor) for s013, the crate falls from the hook at
 // (-.6, .9, 3.9); the guard on the gantry at (2.6, .6, 5.6).
 const CRATE = M(new THREE.BoxGeometry(.8, .7, .6).translate(0, 0, .3), cel417('#8a6a3e', '#2c1e0c', '#5c4626', .2, tkPlate('#86683e', 7301, { chips: 50 })), .006); CRATE.visible = false; scene.add(CRATE); CRATE.castShadow = true;
 // ---------------------------------------------------------------- s009 (19.77-21.27) crash zoom down the core shaft: LEVEL 7, 8, 9; the sphere; a lightning arc across the lens
