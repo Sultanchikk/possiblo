@@ -105,6 +105,10 @@ on('calendar_flurry', 69.88 + .35, .7); cue('sticker_slap', 69.88 + 1.4, 1.0)
 on('laser_burn', 78.42 + .2, .7); cue('door_punch', PUN, 1.3)
 # s031 jaw doors; s032 ramp, shove, chain snap
 cue('jaw_clang', 83.12 + .62, 1.2, fout=.2); cue('ramp_slam', 86.31, 1.2); cue('shove', 86.42, .9); cue('chain_snap', 86.85, 1.1)
+# MOTION_RULES §4b: every contact also gets the tight punch layer (lead's t01_hit_sweet), peak-aligned on the contact frame
+SW = L('generated/t01_hit_sweet.mp3'); SW = SW * (.71 / max(1e-6, float(np.abs(SW).max())))
+for at, gn in [(CH[2], .5), (HB, .8), (49.12, .6), (51.05, .4), (PUN, .8), (86.31, .5), (86.85, .6), (59.7 + .35, .5), (59.7 + 2 * 3.93 / 3 + .35, .5)]:
+    place(sfx, SW, at, gn, align='peak')
 # silences: the black before the memory, the dot
 def mute(buf, t0, t1, ramp=.03):
     a, b, r = int(t0 * SR), int(t1 * SR), int(ramp * SR)

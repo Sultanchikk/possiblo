@@ -165,6 +165,14 @@ function sticker(u,dur,num,cap,src){const a=clamp(u/.12,0,1),out=clamp((u-(dur-.
   function star5(x,y,r){g.beginPath();for(let i=0;i<10;i++){const rr=i%2?r*.45:r,a=i/10*6.283-1.57;g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr);}g.closePath();g.fill();}}
 function brackets(cx,cy,size,k,col='rgba(255,255,255,.95)'){const s=size*(2.2-1.2*spring(k,0,1));g.save();g.strokeStyle=col;g.lineWidth=6;const L=s*.32;
   for(const [sx,sy] of [[-1,-1],[1,-1],[1,1],[-1,1]]){g.beginPath();g.moveTo(cx+sx*s,cy+sy*(s-L));g.lineTo(cx+sx*s,cy+sy*s);g.lineTo(cx+sx*(s-L),cy+sy*s);g.stroke();}g.restore();}
+const PXS=RW/1920;
+function hitSpark(cx,cy,age,size=1,seed=1){if(age<0||age>.2)return;const q=age/.2,r=rng(seed),R0=150*PXS*size*(.55+.45*(1-(1-Math.min(1,q*2.2))**3)),wd=(1-q)**1.4;
+  const sp=[];for(let k=0;k<11;k++)sp.push([k/11*Math.PI*2+(r()-.5)*.4,R0*(.45+.75*r()),.07+.06*r()]);g.save();g.lineJoin='round';
+  for(const pass of [0,1]){g.fillStyle=pass?'#ffffff':'#0E1015';for(const [a,L,th] of sp){const e=pass?0:5*PXS,Lq=L*(1-.25*q)+e,t2=th*wd+(pass?0:.02);
+    g.beginPath();g.moveTo(cx+Math.cos(a+1.57)*R0*.16*wd,cy+Math.sin(a+1.57)*R0*.16*wd);g.lineTo(cx+Math.cos(a-t2)*Lq*.35,cy+Math.sin(a-t2)*Lq*.35);g.lineTo(cx+Math.cos(a)*Lq,cy+Math.sin(a)*Lq);g.lineTo(cx+Math.cos(a+t2)*Lq*.35,cy+Math.sin(a+t2)*Lq*.35);g.lineTo(cx+Math.cos(a-1.57)*R0*.16*wd,cy+Math.sin(a-1.57)*R0*.16*wd);g.fill();}
+    const cr=R0*.3*(1-q*.8)+(pass?0:5*PXS);g.beginPath();g.arc(cx,cy,Math.max(cr,0),0,7);g.fill();}g.restore();}
+const sparkAge=(t,a,n=2)=>t<a?-1:t<a+n/30?.03:t-(a+n/30)+.03;   // held through the freeze, bursts on the release
+function sparkAt(p,t,a,n,size,seed){const [x,y,z]=project(p);if(z<1)hitSpark(x,y,sparkAge(t,a,n),size,seed);}
 function project(p){const v=p.clone().project(cam);return [(v.x+1)/2*RW,(1-v.y)/2*RH,v.z];}
 
 // ------------------------------------------------------------------ Kirito keys (chunk clock). Interrogation: HOME at the chair, facing +X.
@@ -245,12 +253,12 @@ const repLips=t=>{const ph=Math.sin(t*17)*Math.sin(t*6.3+1);return {open:clamp(.
 // ------------------------------------------------------------------ shots
 const S={};for(const s of SY.shots)S[s.id]=s;
 const T=id=>S[id].t0;
-function hideAll(){JUDGE.root.scale.setScalar(1);kirShow(false);drone.update(0,{visible:false,pos:V3(),aim:V3(1,0,0)});for(const w of WIT)w.update(0,{on:0});JUDGE.root.visible=false;EK.visible(DIR,false);for(const a of [GUARD,GUARD2,...PRIS])a.root.visible=false;for(const m of [CLK_ST,CLK_EA,CELLWIN.root])m.visible=false;
+function hideAll(){IR.rings&&IR.rings.forEach(r=>r.visible=true);JUDGE.root.scale.setScalar(1);kirShow(false);drone.update(0,{visible:false,pos:V3(),aim:V3(1,0,0)});for(const w of WIT)w.update(0,{on:0});JUDGE.root.visible=false;EK.visible(DIR,false);for(const a of [GUARD,GUARD2,...PRIS])a.root.visible=false;for(const m of [CLK_ST,CLK_EA,CELLWIN.root])m.visible=false;
   for(const c of [patA,patB,rep])for(const m of Object.values(c.o))if(m&&m.isObject3D&&m.parent===scene)m.visible=false;hideHolo();NEWS.visible=false;}
 function showRig(c,v=true){for(const m of Object.values(c.o))if(m&&m.isObject3D&&m.parent===scene)m.visible=v;}
 let POST=null;   // per-shot 2D overlay
 const LOOKS={interrogation_room:['#eef1f8',[.5,.54,.7]],bar:['#fff0e0',[.6,.5,.55]],space_transit:['#ffffff',[.5,.54,.7]],transport_cell:['#eef0fa',[.52,.56,.72]],
-  docking_bay:['#ffe0d8',[.62,.44,.5]],space_tartarus:['#ffffff',[.55,.5,.62]],hull_window:['#fff0e6',[.6,.5,.56]],news:['#ffffff',[.55,.58,.72]]};
+  docking_bay:['#ffe0d8',[.62,.44,.5]],space_tartarus:['#ffffff',[.55,.5,.62]],hull_window:['#fff0e6',[.6,.5,.56]],jaw:['#fff4f0',[.72,.56,.6]],news:['#ffffff',[.55,.58,.72]]};
 // wild walls: a wall between the lens and the room is struck for the shot (film-set practice); found once per set from the box panels
 const WALLS=[];function tagWalls(root,c){root.traverse(m=>{if(!m.isMesh||!m.geometry.parameters)return;const P2=m.geometry.parameters;const d=[P2.width,P2.height,P2.depth];if(d.some(x=>x===undefined))return;
   const thin=d.findIndex(x=>x<=.16),big=d.filter(x=>x>=1.0).length;if(thin<0||big<2)return;const ax='xyz'[thin];const v=m.getWorldPosition(V3())[ax];WALLS.push({m,ax,v,inside:Math.sign(c[ax]-v)||1,root});});}
@@ -310,7 +318,7 @@ SHOT.c03_s002=(t,u,d)=>{useSet('interrogation_room');IR.update(t,{});kir.setChai
     for(let i=0;i<burn;i++){x.fillStyle='rgba(20,0,0,.85)';x.fillRect(16,120+i*110,W2-32,80);x.fillStyle='#ff4a3a';x.font='800 36px "DejaVu Sans", sans-serif';x.fillText(lines[i],30,172+i*110);}});
   const sz=t>=CH[0]-.2?ez(t,CH[0]-.2,CH[0]):0;
   const hitAge=t-CH[2];SPK.emit(hitAge,IR.ringWorld(),{count:30,speed:2.4,cone:1.3,life:.35,seed:4});
-  POST=(t,u,d)=>{if(hitAge>=0&&hitAge<2/30)impactFrame();if(t>=CH[2]+.05){const [x,y]=project(V3(.72,.15,.79));chalkText('11',x,y,70,ez(t,CH[2]+.05,CH[2]+.4),-.1);}};
+  POST=(t,u,d)=>{sparkAt(IR.ringWorld(),t,CH[2],2,.7,4);if(hitAge>=0&&hitAge<2/30)impactFrame();if(t>=CH[2]+.05){const [x,y]=project(V3(.72,.15,.79));chalkText('11',x,y,70,ez(t,CH[2]+.05,CH[2]+.4),-.1);}};
   return {eye:V3(1.75-.45*sz,-.18,1.18),tgt:V3(.05,0,1.1),lens:32+14*sz,shake:hitAge>=0&&hitAge<.3?shake(t,.02*(1-hitAge/.3)):null};};
 // ---- s004: insert, a wall of transaction slips stamping signatures, flying at the lens in rows; the last stamp hits the lens
 SHOT.c03_s004=(t,u,d)=>{useSet('interrogation_room');IR.update(t,{lamp:.6});kir.setChain({mode:'anchor',point:IR.ringWorld(),slack:.04});kirPose(t);
@@ -392,26 +400,26 @@ SHOT.c03_s011=(t,u,d)=>{useSet('interrogation_room');
   EK.home(DIR,V3(-3.0,.25,0),0);EK.visible(DIR,u<off+.05);if(u<off+.05)poseChar(DIR,t);
   const ha0=t-HB[1];if(ha0>=0){const cp=V3(-1.33,IR.crack.position.y,IR.crack.position.z);VGLASS.emit(ha0,cp,{count:70,speed:2.4,life:.9,seed:11});SPK.emit(ha0,cp,{count:26,speed:3,cone:1.4,life:.35,g:0,streak:.03,seed:12,dir:V3(1,0,0)});}
   const ha=t-HB[1];
-  POST=(t,u,d)=>{if(ha>=0&&ha<2/30)impactFrame();};
+  POST=(t,u,d)=>{sparkAt(V3(-1.33,IR.crack.position.y,IR.crack.position.z),t,HB[1],3,1.2,7);if(ha>=0&&ha<2/30)impactFrame();};
   return {eye:V3(-1.05,-2.15,1.42),tgt:V3(-1.22,-.5,1.35),lens:30,shake:ha>=0&&ha<.35?shake(t,.03*(1-ha/.35)):null};};
 // ---- s013: low angle up at the hologram judge above the table, Kirito tiny at the bottom; "TRANSFER: IMMEDIATE" stamps
 const JUDGE_POS=V3(2.05,0,0);
 function judgeState(t,extra={}){const lp=JL.paramsAt(t-.12);const open=lp&&lp.mouth==='o'?clamp((lp.mh||.01)/.02,0,1):0;
   return Object.assign({pos:JUDGE_POS,yaw:Math.PI,lid:.38,talk:{open},glitch:(Math.sin(t*3.1)>.92||Math.sin(t*5.7+1)>.95)?1:0,tilt:.12,gavel:ez(t,33.83,34.0)-ez(t,34.4,34.8)},extra);}
-SHOT.c03_s013=(t,u,d)=>{useSet('interrogation_room');IR.update(t,{lamp:.5,chairY:chairOff(t).y});kir.setChain({mode:'anchor',point:IR.ringWorld(),slack:.05});kirPose(t);
+SHOT.c03_s013=(t,u,d)=>{useSet('interrogation_room');IR.rings[1].visible=false;IR.update(t,{lamp:.5,chairY:chairOff(t).y});kir.setChain({mode:'anchor',point:IR.ringWorld(),slack:.05});kirPose(t);
   JUDGE.root.visible=true;JUDGE.root.scale.setScalar(1.25);JUDGE.update(t,judgeState(t));
   const st=33.9;POST=(t,u,d)=>{if(t>=st){const k=spring(t,st,st+.25);g.save();g.translate(RW*.5,RH*.82);g.rotate(-.06);g.scale(1.6-.6*k,1.6-.6*k);g.globalAlpha=Math.min(1,(t-st)*8);g.strokeStyle='#ff4a3a';g.lineWidth=8;g.strokeRect(-330,-52,660,104);textC('TRANSFER: IMMEDIATE',0,4,62,'#ff4a3a','900');g.restore();}
     if(u>d-.22){const k=(u-(d-.22))/.22;g.fillStyle=`rgba(0,0,0,${k*.7})`;g.fillRect(0,0,RW,RH);}};
   const push=ez(u,0,d);
   return {eye:V3(-1.2+.15*push,1.7,.32),tgt:V3(2.05,-.1,2.05+.1*push),lens:30,speed:ez(u,d-.22,d)};};
 // ---- s014: close-up, the hero half out of his chair: "Tartarus? I don't even know what that is!"; judge glitch light on his face
-SHOT.c03_s014=(t,u,d)=>{useSet('interrogation_room');IR.update(t,{lamp:.7,chairY:chairOff(t).y});kir.setChain({mode:'anchor',point:IR.ringWorld(),slack:.0,tense:1});const J=kirPose(t);
+SHOT.c03_s014=(t,u,d)=>{useSet('interrogation_room');IR.rings[1].visible=false;IR.update(t,{lamp:.7,chairY:chairOff(t).y});kir.setChain({mode:'anchor',point:IR.ringWorld(),slack:.0,tense:1});const J=kirPose(t);
   JUDGE.root.visible=true;JUDGE.update(t,judgeState(t,{talk:{open:0}}));
   const zm=ez(u,d-.2,d);
   return {eye:V3(.95,-.42,1.3),tgt:J.hc.clone().add(V3(0,0,-.05)),lens:36+10*zm,speed:zm,
     shake:t>37.15&&t<37.45?shake(t,.012):null};};
 // ---- s015: extreme close-up, the judge's glitching mouth: "You will." -> collapses into a horizontal line of light, then a dot
-SHOT.c03_s015=(t,u,d)=>{useSet('interrogation_room');IR.update(t,{lamp:.4});JUDGE.root.visible=true;
+SHOT.c03_s015=(t,u,d)=>{useSet('interrogation_room');IR.rings[1].visible=false;IR.update(t,{lamp:.4});JUDGE.root.visible=true;
   const c=ez(u,.95,1.2)*.5+ez(u,1.22,1.42)*.5;JUDGE.update(t,judgeState(t,{collapse:c,glitch:u<.95?(Math.sin(t*23)>.3?1:0):0,lid:.5}));
   const H=V3(2.05,0,2.45);
   POST=(t,u,d)=>{if(u>d-.08){g.fillStyle='#000';g.fillRect(0,0,RW,RH);const r=8;g.fillStyle='#e8ffff';g.beginPath();g.arc(RW/2,RH/2,r,0,7);g.fill();}};
@@ -432,7 +440,8 @@ function tvFrame(t,mode,useRT){const k=mode+(useRT?1:0)+Math.floor(t*15);const x
 SHOT.c03_s016=(t,u,d)=>{useSet('bar');const flip=wordAt('earth',40.6)+.1;const mode=t<flip?'search':'news';
   tvFrame(t,mode,false);BR.update(t,{tvFlick:t>=flip&&t<flip+.06?.8:0,tvColor:mode==='search'?'#e8eeff':'#9cc4ff'});
   showRig(patA);showRig(patB);patA.o.state={mouth:'down',lid:.5,gz:-.01};patB.o.state={browUp:t>flip+.1,mouth:'flat'};poseChar(patA,t);poseChar(patB,t);
-  return {eye:V3(.1,-1.2,1.45),tgt:V3(2.1,1.1,1.95),lens:24};};
+  if(t<flip)return {eye:V3(.1,-1.2,1.45),tgt:V3(2.1,1.1,1.95),lens:24};
+  return {eye:V3(1.55,.55,1.7),tgt:V3(-.1,-.05,1.45),lens:30};};
 // ---- s017: close-up, the TV news: his employee photo with a black ribbon, the reporter mouthing, the ticker; the screen goes black and reflects stars
 SHOT.c03_s017=(t,u,d)=>{useSet('bar');tvFrame(t,'news',true);const off=u>d-.35;BR.update(t,{useRT:!off,tvFlick:off?1:0});
   BR.root.updateMatrixWorld(true);const P2=BR.tvWorld();const n=V3(0,0,1).applyQuaternion(BR.tvScreen.getWorldQuaternion(new THREE.Quaternion()));
@@ -457,7 +466,7 @@ SHOT.c03_s020=(t,u,d)=>{useSet('transport_cell');TC.update(t,{earth:V3(-1.9,-40,
   kir.setChain({mode:'wrists',sag:.05});kirPose(t);
   const bang=t-49.12;SPK.emit(bang,grip(.45),{count:34,speed:2.6,cone:1.2,life:.35,seed:5});
   const jab=t-50.62;SPK.emit(t-51.05,grip(.35),{count:14,speed:1.4,cone:1.4,life:.25,seed:6});
-  POST=(t,u,d)=>{if(bang>=0&&bang<2/30)impactFrame(.6);};
+  const gB=grip(.45),gC=grip(.35);POST=(t,u,d)=>{sparkAt(gB,t,49.12,2,.9,5);sparkAt(gC,t,51.05,0,.6,6);if(bang>=0&&bang<2/30)impactFrame(.6);};
   return {eye:V3(2.45,1.15,1.75),tgt:V3(.95,-.1,1.4),lens:24,shake:(bang>=0&&bang<.25)?shake(t,.02*(1-bang/.25)):null,
     before:()=>{if(jab>-.12&&jab<.25){const pts=[];for(let i=8;i>=0;i--){cache.clear();const tt=Math.max(50.4,t-i*.02);tkPose(GUARD,tt);GUARD.root.updateMatrixWorld(true);pts.push(GUARD.o.baton.getWorldPosition(V3()).addScaledVector(bd,.5));}cache.clear();tkPose(GUARD,t);poseChar(kir,t);SLASH.draw(pts,.07,.9*(1-clamp(jab/.25,0,1)));}}};};
 // ---- s021/s022/s024: space_tartarus (STAND-IN until the lead's set arrives)
@@ -483,8 +492,8 @@ SHOT.c03_s024=(t,u,d)=>{useSet('none');CELLWIN.root.visible=true;const seg=d/3,k
   CELLWIN.bars.forEach((b,i)=>{b.visible=!(k===1&&i===2&&uk>1.0);});
   if(k!==1&&ha>=0){SPK.emit(ha,V3(600,-1.2,1.55),{count:40,speed:3,cone:1.4,life:.4,seed:20+k,dir:V3(0,-1,0)});PUFF.clump(ha,V3(600,-1.0,1.4),{count:7,r:.35,size:.16,life:.6,seed:21+k});}
   if(k===1&&uk>.95&&uk<1.4)SPK.emit(uk-.95,V3(600,-1.25,1.6),{count:24,speed:1.5,cone:1.5,life:.3,seed:23});
-  POST=(t,u,d)=>{if(k!==1&&ha>=0&&ha<2/30)impactFrame(.8);};
-  return {eye:V3(600.4-(k-1)*.3,-5.2,1.75),tgt:V3(600,-1.2,1.5),lens:34,shake:k!==1&&ha>=0&&ha<.3?shake(t,.04*(1-ha/.3)):null,look:'hull_window'};};
+  POST=(t,u,d)=>{if(k!==1)sparkAt(V3(600,-1.25,1.55),t,t0k+hitT,0,1.1,20+k);if(k!==1&&ha>=0&&ha<2/30)impactFrame(.8);};
+  return {eye:V3(600.25-(k-1)*.2,-3.7,1.62),tgt:V3(600,-.6,1.4),lens:32,shake:k!==1&&ha>=0&&ha<.3?shake(t,.04*(1-ha/.3)):null,look:'hull_window'};};
 // ---- s023: the pilot's star chart: coordinates black out one digit at a time; the redaction bar fills the frame
 SHOT.c03_s023=(t,u,d)=>{useSet('transport_cell');TC.update(t,{});TC.drawNav(eo(u,.15,d-.5));
   POST=(t,u,d)=>{textC('LOCATION: ████████',RW*.5,RH*.12,44,'#ffffff','800');if(u>d-.35){const k=eo(u,d-.35,d);g.fillStyle='#000';g.fillRect(RW*.5-RW*.5*k,RH*.5-RH*.5*k*1.1,RW*k,RH*k*1.1);}};
@@ -541,7 +550,7 @@ SHOT.c03_s029=(t,u,d)=>{useSet('transport_cell');const b=ez(u,.2,2.6);TC.drawPla
   kir.setChain({mode:'wrists',sag:.05});const J=kirPose(t);
   const pw=TC.plateWorld();
   const ha=t-PUN;if(ha>=0){const fp=V3(1.11,.42,1.18);SPK.emit(ha,fp,{count:28,speed:2.2,cone:1.3,life:.3,seed:41,dir:V3(-1,0,0)});PUFF.clump(ha,fp.clone().add(V3(-.05,0,0)),{count:5,r:.15,size:.07,life:.5,seed:42});}
-  POST=(t,u,d)=>{if(ha>=0&&ha<2/30)impactFrame(.7);if(u<2.6){const [x,y]=project(pw.clone().add(V3(-.01,.2-.4*b,0)));g.save();g.fillStyle='rgba(255,180,90,.95)';const r=rng(Math.floor(t*30));for(let i=0;i<24;i++){g.fillRect(x+(r()-.5)*40,y+(r()-.3)*40,3,3);}g.beginPath();g.arc(x,y,10,0,7);g.fill();g.restore();}
+  POST=(t,u,d)=>{if(!close)sparkAt(V3(1.11,.42,1.18),t,PUN,2,.9,41);if(ha>=0&&ha<2/30)impactFrame(.7);if(u<2.6){const [x,y]=project(pw.clone().add(V3(-.01,.2-.4*b,0)));g.save();g.fillStyle='rgba(255,180,90,.95)';const r=rng(Math.floor(t*30));for(let i=0;i<24;i++){g.fillRect(x+(r()-.5)*40,y+(r()-.3)*40,3,3);}g.beginPath();g.arc(x,y,10,0,7);g.fill();g.restore();}
     if(!close){const [x,y]=project(pw.clone().add(V3(-.01,0,-.11)));g.save();g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=4;g.beginPath();g.ellipse(x,y,110*ez(t,inf,inf+.2)+30,40,0,0,7);g.stroke();g.restore();}
     if(u>d-.2){const k=(u-(d-.2))/.2;g.fillStyle=`rgba(0,0,0,${k})`;g.fillRect(0,0,RW,RH);}};
   if(close)return {eye:pw.clone().add(V3(-.5,-.42,.08)),tgt:pw.clone().add(V3(0,0,-.02)),lens:34};
@@ -556,16 +565,22 @@ SHOT.c03_s031=(t,u,d)=>{
   if(u<1.0){useSet('docking_bay');DB.update(t,{jaw:eo(u,.15,.62),sparks:-1,shipX:-12+12*eo(u,0,.6),ramp:0});
     for(let i=0;i<4;i++){SPK.emit(u-.62,V3(-15.4,-6+i*4,.05),{count:30,speed:4,cone:1.5,life:.5,seed:50+i,dir:V3(1,0,.3)});PUFF.clump(u-.62,V3(-15.2,-6+i*4,0),{count:5,r:.6,size:.35,life:.7,seed:60+i});}
     POST=(t,u,d)=>{if(u>.62&&u<.68)impactFrame(.5);if(u>.8){g.fillStyle=`rgba(0,0,0,${(u-.8)/.2})`;g.fillRect(0,0,RW,RH);}};
-    return {eye:V3(-5,-5.5,2.4),tgt:V3(-16,0,3),lens:26,shake:u>.6&&u<.85?shake(t,.08*(1-(u-.6)/.25)):null};}
+    DB.update(t,{jaw:eo(u,.15,.62),sparks:-1,shipX:-12+12*eo(u,0,.6),ramp:0,redK:2.2});
+    return {look:'jaw',eye:V3(-5,-5.5,2.4),tgt:V3(-16,0,3),lens:26,shake:u>.6&&u<.85?shake(t,.08*(1-(u-.6)/.25)):null};}
   useSet('outline_void');MEMORY.visible=true;scene.background=hex('#000000');
   // memory mode: everything black, the ink hulls white
-  INKC._saved=INKC.clone();INKC.set('#f4f8ff');
+  INKC._saved=INKC.clone();INKC.set('#000000');MEMO_LINES=true;
   kir.setChain({mode:'none'});const J=kirPose(t);
-  const blackM=flatM('#000000');const swap=[];for(const m of kirParts())if(m.material&&!Array.isArray(m.material)&&!m.material.isShaderMaterial){swap.push([m,m.material]);m.material=blackM;}
+  const whiteM=flatM('#d8dce4');const swap=[];for(const m of kirParts().concat(MEMORY.children))if(m.material&&!Array.isArray(m.material)&&!m.material.isShaderMaterial&&m.material!==whiteM){swap.push([m,m.material]);m.material=whiteM;}
   const sh=ez(u,2.3,2.85);
-  POST=(t,u,d)=>{if(u<1.25){g.fillStyle=`rgba(0,0,0,${1-(u-1)/.25})`;g.fillRect(0,0,RW,RH);}if(sh>0)particleWipe(sh,'rgba(255,255,255,',11);};
+  POST=(t,u,d)=>{memoLines(ez(u,1.0,1.9));if(u<1.25){g.fillStyle=`rgba(0,0,0,${1-(u-1)/.25})`;g.fillRect(0,0,RW,RH);}if(sh>0)particleWipe(sh,'rgba(255,255,255,',11);};
   return {eye:V3(1.9,-1.4,1.55),tgt:V3(.3,0,.95),lens:30,before:()=>{finishMemo=swap;}};};
-let finishMemo=null;
+let finishMemo=null,MEMO_LINES=false;
+// ghost_outline: edges of the white-on-black frame become thin glowing white lines (silhouettes + the ink creases), drawn on stroke by stroke (k)
+function memoLines(k){const im=g.getImageData(0,0,RW,RH),a=im.data,out=g.createImageData(RW,RH),o=out.data,L=i=>a[i]*.3+a[i+1]*.59+a[i+2]*.11;
+  for(let y=1;y<RH-1;y++)for(let x=1;x<RW-1;x++){const i=(y*RW+x)*4;const gx=L(i+4)-L(i-4),gy=L(i+RW*4)-L(i-RW*4);let v=Math.min(255,Math.abs(gx)+Math.abs(gy));
+    const reveal=((x*7+y*13)%97)/97<k*1.15||x/RW<k*1.2;v=v>70&&reveal?255:0;o[i]=o[i+1]=o[i+2]=v;o[i+3]=255;}
+  g.putImageData(out,0,0);g.save();g.filter='blur(3px)';g.globalCompositeOperation='lighter';g.globalAlpha=.6;g.drawImage(cv,0,0);g.restore();}
 // ---- s032: medium: the ramp slams down into red light; guards (STAND-IN) shove him out; he jerks free, the chain snaps (impact frame 1 f), stands on the stencil
 const SNAP=86.85;
 SHOT.c03_s032=(t,u,d)=>{useSet('docking_bay');DB.update(t,{jaw:1,ramp:eo(u,0,.3),redK:1});MEMORY.visible=false;
@@ -578,7 +593,7 @@ SHOT.c03_s032=(t,u,d)=>{useSet('docking_bay');DB.update(t,{jaw:1,ramp:eo(u,0,.3)
   PUFF.burst(t-86.31,V3(-1.3,-3.45,0),{count:10,r0:.25,r1:1.1,size:.1,life:.55,up:.06,flat:.85,seed:31});SPK.emit(t-86.31,V3(-1.3,-3.4,.05),{count:30,speed:2.5,cone:1.3,life:.35,seed:32});
   if(t>=SNAP)SPK.emit(t-SNAP,kir.cuff.L.position.clone(),{count:36,speed:2.8,cone:1.6,life:.35,seed:33});
   const ha=t-SNAP;
-  POST=(t,u,d)=>{if(ha>=0&&ha<1/30)impactFrame();if(u<.3){}};
+  const cL=kir.cuff.L.position.clone();POST=(t,u,d)=>{sparkAt(V3(-1.3,-3.42,.05),t,86.31,0,1.1,31);sparkAt(cL,t,SNAP,2,.8,33);if(ha>=0&&ha<1/30)impactFrame();};
   return {eye:V3(-1.3+1.8,-7.6,1.5),tgt:V3(-1.3,-3.4,1.1),lens:30,shake:u>.28&&u<.5?shake(t,.05*(1-(u-.28)/.22)):(ha>=0&&ha<.15?shake(t,.02):null)};};
 // restore memory-mode materials after the frame is drawn
 const _finish=finish;

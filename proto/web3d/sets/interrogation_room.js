@@ -100,7 +100,7 @@ function interrogationRoom417(){
   const drainT=texCanvas(128,128,(c,W2,H2)=>{c.fillStyle='#202328';c.beginPath();c.arc(64,64,62,0,7);c.fill();c.fillStyle='#050506';for(let i=0;i<7;i++)c.fillRect(22+i*13,24,6,80);});
   K.sign(root,drainT,.25,.25,V3(2.1,-1.2,.012),V3(0,0,1),.9,{transparent:true,glow:false,up:V3(0,1,0)});
   // hologram projector rings (judge, file): floor and ceiling at x = 2.05
-  for(const z of [.01,ZC-.02]){const ring=new THREE.Mesh(new THREE.TorusGeometry(.42,.03,8,48),flatM('#79e6ff',1.6));ring.position.set(2.05,0,z);root.add(ring);ring.layers.enable(2);}
+  live.rings=[];for(const z of [.01,ZC-.02]){const ring=new THREE.Mesh(new THREE.TorusGeometry(.42,.03,8,48),flatM('#79e6ff',1.6));ring.position.set(2.05,0,z);root.add(ring);ring.layers.enable(2);live.rings.push(ring);}
   K.cylZ(root,.45,.04,darkM,2.05,0,.02);
   // table: top, thick edge, legs bolted down, the welded ring, a cyan emitter strip on the far edge
   const table=new THREE.Group();table.position.set(.62,0,0);root.add(table);live.table=table;
