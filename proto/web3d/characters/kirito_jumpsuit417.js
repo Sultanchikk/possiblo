@@ -7,6 +7,7 @@
 const KJ_SKIN = () => cel417('#15171C', '#0b0d15', null, 1);
 function kiritoJumpsuit417(opt = {}) {
   const wear = opt.wear ?? 1;   // 0 new and baggy (c04) .. 1 year 100: faded, patched, sleeves rolled
+  const slim = opt.build === 'slim';   // BIBLE: slim in Parts 3-4 (narrow shoulders, thin arms; the suit hangs loose), toned from c05_s061, athletic from c07
   const a = tkActor((o, mk) => {
     const skin = KJ_SKIN();
     const suitTex = tkFabric('#8d939b', 417, { stains: 22, fade: 12, seams: [256] });
@@ -23,7 +24,7 @@ function kiritoJumpsuit417(opt = {}) {
     o.earLed = new THREE.Mesh(new THREE.SphereGeometry(.0045, 8, 6), flatM('#9fe8ff', 2.2)); o.earLed.layers.enable(2); o.ear.add(o.earLed); o.earLed.position.set(.008, -.016, .004);
     o.neck = mk.cap(.13, .047, .044, skin);
     // torso: lean V (wider at the shoulders), chest a little forward; the jumpsuit top
-    o.chest = mk.rbox(.25, .335, .6, .085, suit, 1, (x, y, z) => { const u = (z + .3) / .6; return [x * (1 + .1 * Math.max(0, u - .45)), y * (.86 + .26 * u ** 1.4), z]; });
+    o.chest = mk.rbox(.25, .335, .6, .085, suit, 1, (x, y, z) => { const u = (z + .3) / .6; return slim ? [x * .92, y * (.84 + .16 * u ** 1.4), z] : [x * (1 + .1 * Math.max(0, u - .45)), y * (.86 + .26 * u ** 1.4), z]; });
     o.collar = mk.torus(.085, .02, suitD, .6); o.chest.add(o.collar); o.collar.position.z = .3; o.collar.scale.set(1.05, 1.25, 1);
     for (const sd of [-1, 1]) { const lap = mk.rbox(.012, .075, .11, .005, suitD, .5); o.chest.add(lap); lap.position.set(.122, sd * .045, .25); lap.rotation.set(sd * .5, -.25, 0); }
     o.zip = mk.rbox(.006, .012, .42, .003, suitD, 0); o.chest.add(o.zip); o.zip.position.set(.131, 0, .02);
@@ -36,10 +37,10 @@ function kiritoJumpsuit417(opt = {}) {
     o.pelvis = mk.oval(.13, .155, .12, suit, .8);
     for (const s of ['L', 'R']) {
       o['shp' + s] = mk.oval(.088, .085, .07, suit);
-      o['ua' + s] = mk.cap(.29, .05, .043, skin);   // under the sleeve: biceps
-      o['sleeve' + s] = mk.tube(.084, .07, wear > .5 ? .2 : .44, suit);
+      o['ua' + s] = mk.cap(.29, slim ? .04 : .05, slim ? .035 : .043, skin);   // under the sleeve: biceps
+      o['sleeve' + s] = mk.tube(slim ? .088 : .084, slim ? .078 : .07, wear > .5 ? .2 : .44, suit);
       o['roll' + s] = mk.torus(.066, .022, suitD, .55); o['roll' + s].scale.set(1, 1, 1.5);
-      o['fa' + s] = mk.cap(.27, .043, .03, skin);   // lean forearm: thick near the elbow
+      o['fa' + s] = mk.cap(.27, slim ? .035 : .043, slim ? .027 : .03, skin);   // lean forearm: thick near the elbow
       buildHand(o, s, skin, skin, (l, a1, b1, m) => mk.cap(l, a1, b1, m), (a1, b1, c1, m, ol, sq, off) => mk.oval(a1, b1, c1, m, .78, sq, off)); o['gcf' + s].visible = false;
       o['tg' + s] = mk.cap(.4, .095, .078, suit); o['sh' + s] = mk.cap(.38, .074, .062, suit);
       o['ank' + s] = mk.torus(.064, .017, suitD, .5);
@@ -98,6 +99,7 @@ function kiritoJumpsuit417(opt = {}) {
       o.links.forEach((l, i) => { const dir = hang.clone().lerp(d.clone().negate(), .12 * (2 - i)).normalize(); const c = p0.clone().addScaledVector(dir, .02 + i * .03);
         l.position.copy(c); const q = new THREE.Quaternion().setFromUnitVectors(V3(0, 1, 0), dir); l.quaternion.copy(q); if (i % 2) l.rotateY(Math.PI / 2); });
       o.glowLight.position.copy(o.band.position).add(ap(J.Mc, .08, .02, .05));
+      o.band.visible = a.bandOn ?? true;   // c04: the band goes on in c04_s005; before that only the old cuff ring and its three links
       return J;
     };
   }, { id: 'K', home: opt.home || [V3(), 0], keys: opt.keys });
