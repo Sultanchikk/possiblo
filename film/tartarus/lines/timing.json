@@ -2632,11 +2632,22 @@
   "chunk": 6,
   "line": 7,
   "speaker": "nox",
-  "text": "So… I may have hacked the prison's shipping archive.",
+  "text": "So…",
   "file": "nox_03.mp3",
   "start": 0.0,
-  "end": 4.106,
+  "end": 0.974,
   "start_raw": 0.0,
+  "end_raw": 1.04
+ },
+ {
+  "chunk": 6,
+  "line": 7,
+  "speaker": "nox",
+  "text": "I may have hacked the prison's shipping archive.",
+  "file": "nox_03.mp3",
+  "start": 0.974,
+  "end": 4.106,
+  "start_raw": 1.16,
   "end_raw": 4.04
  },
  {
@@ -4392,12 +4403,12 @@
   "chunk": 9,
   "line": 33,
   "speaker": "narrator",
-  "text": "Instead… Nox built this ship for twenty G.",
+  "text": "Instead…",
   "file": "n09.mp3",
   "start": 25.055,
-  "end": 27.935,
+  "end": 25.9,
   "start_raw": 25.35,
-  "end_raw": 27.935
+  "end_raw": 25.9
  },
  {
   "chunk": 9,
@@ -4469,23 +4480,23 @@
   "chunk": 9,
   "line": 41,
   "speaker": "narrator",
+  "text": "Nox built this ship for twenty G.",
+  "file": "n09.mp3",
+  "start": 25.9,
+  "end": 27.935,
+  "start_raw": 25.91,
+  "end_raw": 27.935
+ },
+ {
+  "chunk": 9,
+  "line": 42,
+  "speaker": "narrator",
   "text": "The patrol fleet wasn't built for anything heavier than two.",
   "file": "n09.mp3",
   "start": 27.935,
   "end": 30.77,
   "start_raw": 27.96,
   "end_raw": 30.77
- },
- {
-  "chunk": 9,
-  "line": 42,
-  "speaker": "narrator",
-  "text": "Tartarus was built so that nobody could ever escape.",
-  "file": "n09.mp3",
-  "start": 30.77,
-  "end": 33.69,
-  "start_raw": 30.8,
-  "end_raw": 33.69
  },
  {
   "chunk": 9,
@@ -4502,6 +4513,17 @@
   "chunk": 9,
   "line": 44,
   "speaker": "narrator",
+  "text": "Tartarus was built so that nobody could ever escape.",
+  "file": "n09.mp3",
+  "start": 30.77,
+  "end": 33.69,
+  "start_raw": 30.8,
+  "end_raw": 33.69
+ },
+ {
+  "chunk": 9,
+  "line": 45,
+  "speaker": "narrator",
   "text": "Its builders just never imagined someone would spend a hundred years learning how it works.",
   "file": "n09.mp3",
   "start": 33.69,
@@ -4511,7 +4533,7 @@
  },
  {
   "chunk": 9,
-  "line": 45,
+  "line": 46,
   "speaker": "narrator",
   "text": "For the first time in its history, Tartarus reports missing prisoners.",
   "file": "n09.mp3",

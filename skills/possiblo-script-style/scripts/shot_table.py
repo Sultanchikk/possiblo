@@ -4,6 +4,7 @@
   python3 shot_table.py skeleton script.md out_dir        one skeleton YAML per chunk (c01.yml …), in story order
   python3 shot_table.py timing table_dir lines/timing.json [--gap 0.2]   real durations from the voice, reference pace
   python3 shot_table.py merge table_dir [--target 6]   join short narrator shots (after timing; then timing again)
+                                                       NOT for films from a shot-by-shot breakdown (user 2026-12-15): it folds designed shots
   python3 shot_table.py lint script.md table_dir [--library engine3/library.yml] [--only 1,2,3]
 
 The skeleton has one entry per spoken sentence, dialogue line, ACTION, SILENT SCENE and HOLD, with its estimated duration.

@@ -22,7 +22,7 @@ NUMWORDS = r'\b(\d[\d,.]*|one|two|three|four|five|six|seven|eight|nine|ten|eleve
 out = {'ERROR': [], 'WARN': [], 'INFO': []}
 def rep(level, where, msg): out[level].append(f'{level:5} {where}: {msg}')
 
-def sentences(t): return [s for s in re.split(r'(?<=[.?!:;])\s+(?=[A-Z"“])', t.strip()) if s.strip()]
+def sentences(t): return [s for s in re.split(r'(?<=[.?!:;…])\s+(?=[A-Z"“])', t.strip()) if s.strip()]
 def wc(t): return len(re.findall(r"[A-Za-z0-9][A-Za-z0-9'’,.-]*", t))
 
 def lint_tts(path):
