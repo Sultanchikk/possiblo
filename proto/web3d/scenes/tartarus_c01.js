@@ -48,7 +48,7 @@ const ALL = [K, ...G, WD, R0, I0, F0, ...CROWD];
 for (const a of ALL) a.root.traverse(m => { if (m.isMesh && !m.material.transparent && m.material.side !== THREE.BackSide) m.layers.enable(1); });   // Sobel crease lines inside the silhouettes (collars, folds, plates)
 for (const a of ALL) tkWarp(a, a === K ? .045 : .06, a === K ? [K.o.head] : []);   // ink2 module 3: hand-drawn irregular volumes (Kirito's head stays round)
 tkInk2(scene);   // ink2 line weight on every hull built so far (module 2)
-const SLASH = [vfxSlash(), vfxSlash()], PUFF = vfxCombo(90, 420), SPK = vfxSparks(500), GLS = vfxGlass(700), paperFx = vfxPaper(w, h);
+const SLASH = [vfxSlash(), vfxSlash()], PUFF = vfxCombo(90, 420), SPK = vfxSparks(500), GLS = vfxGlass(700), paperFx = vfxPaper(w, h), finishFx = vfxFinish(w, h);
 const KF = new FaceActing417(SY, 'kirito', { director: AS });
 const KL = new AnimeLipSyncController(SY, 'kirito', { director: AS, map: LIP_417, emotion: t => KF.emotionAt(t) }); KF.o.lips = KL;
 KF.add(13.31, 'normal, level, dash', true).add(19.05, 'closed, level, dash', true).add(19.2, 'normal, sad, dash').add(29.13, 'normal, level, dash', true).add(29.55, 'rage, frown, dash').add(30.63, 'rage, frown, grim', true).add(32.66, 'normal, level, dash', true);
@@ -428,6 +428,7 @@ window.renderFrame = T => {
   PUFF.ink(); tkInk2Tick(T);
   grade(T, r.speed || 0);
   if (r.after) r.after(T);
+  finishFx(g, T);   // ink2 module 5: painted flats + print registration
   paperFx(g, T, r.set === 'space' ? .6 : 1);
 };
 window.renderFrame(0); window.DUR = 39.99; window.READY = true;

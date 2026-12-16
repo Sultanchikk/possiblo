@@ -237,3 +237,17 @@ function vfxCombo(nPuff = 120, nSmoke = 300, col = '#d6d0cc') {
   };
   return S;
 }
+// ---------------------------------------------------------------- ink2 module 5 (frame finish, lead 2026-12-16): painted flats + print registration
+// Plan: luma Y = .299R + .587G + .114B is quantised to `bands` steps with a soft knee (width .25 of a step), the pixel colour is scaled by Y'/Y
+// (hue and saturation kept), blended with the original at `k`: smooth 3D gradients (fog, light falloff, vignette) become stepped flats like painted
+// backgrounds; lines and cel edges stay. Then the red channel is offset by 1 px at `mis` (print misregistration). Pure per frame; ~60 ms at 1080p.
+function vfxFinish(w, h) {
+  return (g, T, k = .55, bands = 12, mis = .25) => {
+    if (k <= 0) return; const img = g.getImageData(0, 0, w, h), D = img.data, N = D.length, knee = .25;
+    for (let i = 0; i < N; i += 4) {
+      const r = D[i], gg = D[i + 1], b = D[i + 2], Y = (.299 * r + .587 * gg + .114 * b) / 255; if (Y < .02) continue;
+      const s = Y * bands, f = Math.floor(s), fr = s - f, q = (f + (fr > 1 - knee ? (fr - (1 - knee)) / knee : 0)) / bands + .5 / bands, m = 1 + k * (Math.max(q, .01) / Y - 1);
+      D[i] = Math.min(255, r * m); D[i + 1] = Math.min(255, gg * m); D[i + 2] = Math.min(255, b * m); }
+    if (mis > 0) for (let y = 0; y < h; y++) { const row = y * w * 4; for (let x = w - 1; x > 0; x--) { const j = row + x * 4; D[j] = D[j] * (1 - mis) + D[j - 4] * mis; } }
+    g.putImageData(img, 0, 0); };
+}
