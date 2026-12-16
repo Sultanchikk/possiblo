@@ -23,7 +23,7 @@
 //#include sets/tartarus_corridor.js
 //#include sets/industrial_rings.js
 //#include sets/warden_control.js
-//#include sets/cargo_elevator.js
+//#include sets/cargo_elevator_c07.js
 //#include sets/level_nine.js
 //#include sets/junk_corner.js
 //#include scenes/data/sync_tartarus_c07.js
@@ -47,7 +47,7 @@ const SHOTS = SY.shots.map(s => [s.id, s.t0, s.t1]);
 const spring = u => u <= 0 ? 0 : u >= 1 ? 1 : 1 - Math.exp(-6 * u * 1.6) * (Math.cos(9 * u * 1.6) + .66 * Math.sin(9 * u * 1.6));
 const DUR = 104.26;   // sync data duration (render_par reads this literal)
 // ---------------------------------------------------------------- build
-const MH = messHall(), CB = tartarusCorridor(), IRG = industrialRings(), WC = wardenControl(), CE = cargoElevator(), L9 = levelNine(), JC = junkCorner(), grade = compose417(w, h);
+const MH = messHall(), CB = tartarusCorridor(), IRG = industrialRings(), WC = wardenControl(), CE = cargoElevatorC07(), L9 = levelNine(), JC = junkCorner(), grade = compose417(w, h);
 const SETS = { mess: MH.root, corr: CB.root, rings: IRG.root, warden: WC.root, cargo: CE.root, l9: L9.root, junk: JC.root };
 const K = kiritoJumpsuit417({ home: [V3(), 0], wear: .55 });
 const G = [1, 2].map(i => tartarusGuard417('G' + i, { seed: i === 1 ? 7 : 2 }));   // G1 young and twitchy, G2 old with the scarred visor

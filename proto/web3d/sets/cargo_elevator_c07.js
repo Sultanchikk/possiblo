@@ -1,4 +1,4 @@
-// cargo_elevator (tartarus, BIBLE §4; c07_s009, s013-s019; later chunks reuse it). Built once.
+// cargo_elevator_c07 (lead's c07 version; c05's sets/cargo_elevator.js is the canonical cargo_elevator) (tartarus, BIBLE §4; c07_s009, s013-s019; later chunks reuse it). Built once.
 // Clutter list: a landing deck in the rings in front of an open cage elevator: the car behind a scissor gate and two heavy sliding doors,
 // the gap at the threshold glowing red from the core below; the stencil "INDUSTRIAL RINGS · ALL INMATES" over the doors, the Level Nine call
 // button (green, blinking), the shared G gauge (round dial, red needle), hazard stripes on the threshold; a crane gantry overhead with a trolley,
@@ -12,7 +12,7 @@
 // API: const CE = cargoElevator(); CE.light(t, o); CE.doors(u) 0 shut .. 1 open; CE.button(on); CE.gauge(v) (needle 0..1); CE.shaft (group);
 // CE.shaftLight(t, o); CE.lightning(t, seed) (shaft); CE.hookAt(p) puts the hook block at a world point; CE.SPHERE (world centre of the shaft's sphere).
 
-function gGauge(size = .32, seed = 1) {   // the shared round analogue G dial (BIBLE §2): white face, stencilled G, red needle; g.set(u) 0..1
+function gGaugeC07(size = .32, seed = 1) {   // the shared round analogue G dial (BIBLE §2): white face, stencilled G, red needle; g.set(u) 0..1
   const grp = new THREE.Group(), steel = cel417('#878a8e', '#26282c', '#55585d', .5);
   const body = M(new THREE.CylinderGeometry(size, size, .08, 28).rotateX(Math.PI / 2), steel, .004); grp.add(body);
   const faceT = texCanvas(256, 256, (c, w2, h2) => { c.fillStyle = '#ece6d4'; c.beginPath(); c.arc(128, 128, 120, 0, 7); c.fill(); c.strokeStyle = '#1a1a1a'; c.lineWidth = 6; for (let i = 0; i <= 10; i++) { const a = Math.PI * (.75 + 1.5 * i / 10); c.beginPath(); c.moveTo(128 + Math.cos(a) * 95, 128 + Math.sin(a) * 95); c.lineTo(128 + Math.cos(a) * 112, 128 + Math.sin(a) * 112); c.stroke(); }
@@ -22,7 +22,7 @@ function gGauge(size = .32, seed = 1) {   // the shared round analogue G dial (B
   grp.set = u => { nd.rotation.z = Math.PI * (1.25 - 1.5 * clamp(u, 0, 1.15)); }; grp.set(.3);
   return grp; }
 
-function cargoElevator() {
+function cargoElevatorC07() {
   const R = rng(5417), root = new THREE.Group(); scene.add(root); const S = { root };
   const add = (m, p = root) => { p.add(m); return m; };
   const deckT = tkPlate('#6f6a62', 5101, { chips: 140, rivets: [[.04, .04], [.96, .04], [.04, .96], [.96, .96]] }); deckT.wrapS = deckT.wrapT = THREE.RepeatWrapping; deckT.repeat.set(6, 4);
@@ -60,7 +60,7 @@ function cargoElevator() {
   S.btn = add(new THREE.Mesh(new THREE.CircleGeometry(.07, 18), new THREE.MeshBasicMaterial({ color: hex('#40ff70'), toneMapped: false }))); S.btn.position.set(2.15, 3.915, 1.42); S.btn.rotation.set(Math.PI / 2, 0, 0); S.btn.layers.enable(2);
   const b9T = tkStencil('LVL 9'), b9 = add(new THREE.Mesh(new THREE.PlaneGeometry(.28, .1), new THREE.MeshBasicMaterial({ map: b9T, transparent: true, depthWrite: false }))); b9.position.set(2.15, 3.914, 1.24); b9.rotation.set(Math.PI / 2, 0, 0);
   S.button = on => { S.btn.material.color.set(on ? '#7dff9a' : '#0c3a18'); };
-  S.g = add(gGauge(.3, 2)); S.g.position.set(-2.3, 3.94, 1.9); S.g.rotation.set(Math.PI / 2, 0, 0); S.gauge = u => S.g.set(u);
+  S.g = add(gGaugeC07(.3, 2)); S.g.position.set(-2.3, 3.94, 1.9); S.g.rotation.set(Math.PI / 2, 0, 0); S.gauge = u => S.g.set(u);
   // the crane gantry, trolley, cage lamp, cable and hook block
   const gb = add(M(new THREE.BoxGeometry(12, .3, .4), cel417('#c9a227', '#4a3a0c', '#8a7018', .4), .008)); gb.position.set(0, .6, 5.4);
   S.trolley = add(M(new THREE.BoxGeometry(.7, .6, .35), dark, .006)); S.trolley.position.set(-1, .6, 5.05);

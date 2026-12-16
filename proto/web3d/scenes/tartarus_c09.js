@@ -20,7 +20,7 @@
 //#include sets/tartarus_corridor.js
 //#include sets/tartarus_space.js
 //#include sets/industrial_rings.js
-//#include sets/cargo_elevator.js
+//#include sets/cargo_elevator_c07.js
 //#include sets/level_nine.js
 //#include sets/warden_control.js
 //#include characters/nox_ship.js

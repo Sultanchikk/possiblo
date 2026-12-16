@@ -6,7 +6,7 @@ const spring = u => u <= 0 ? 0 : u >= 1 ? 1 : 1 - Math.exp(-6 * u * 1.6) * (Math
 const KD = V3(-1.6, 0, 0), WDP = V3(-.1, 0, 0);
 const PANEL = new THREE.Group(); scene.add(PANEL); PANEL.position.set(.7, -2.93, 1.7); PANEL.rotation.z = Math.PI / 2; CB.root.add(PANEL);
 { PANEL.add(M(new THREE.BoxGeometry(.06, .7, .55), cel417('#5d636c', '#1a1c21', '#3a3f47', .5), .005));
-  const gg = gGauge(.2, 9); gg.position.set(.04, -.12, .05); gg.rotation.set(0, Math.PI / 2, 0); gg.rotateX(Math.PI / 2); PANEL.add(gg); PANEL.userData.g = gg;
+  const gg = gGaugeC07(.2, 9); gg.position.set(.04, -.12, .05); gg.rotation.set(0, Math.PI / 2, 0); gg.rotateX(Math.PI / 2); PANEL.add(gg); PANEL.userData.g = gg;
   const grille = M(new THREE.BoxGeometry(.03, .18, .14), cel417('#2a2d33', '#0a0b0d', null, .3), .003); grille.position.set(.04, .2, .1); PANEL.add(grille); PANEL.userData.grille = grille;
   const crack = new THREE.Mesh(new THREE.PlaneGeometry(.5, .5), crackM); crack.position.set(.035, 0, -.05); crack.rotation.set(Math.PI / 2, Math.PI / 2, 0); crack.visible = false; PANEL.add(crack); PANEL.userData.crack = crack; }
 const WW = wardenWreck417({ pos: WDP.clone(), yaw: Math.PI, seed: 3 }); WW.root.visible = false;
