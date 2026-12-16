@@ -32,8 +32,10 @@
 //#include characters/earthkit417.js
 //#include characters/director.js
 //#include lib/tartarusVFX417.js
+//#include lib/tartarusFight417.js
+//#include src/animation/ProceduralAnimeMotionPipeline.js
 // flat 2D anime look (lead brief, user 2026-12-16): dark ink, crisp outlines, rim capped by tkLook each frame, stronger creases, light grain
-INKC.set('#0E1015');anime.outline=.0065;anime.edge=.9;anime.grain=.026;anime.bloom=.4;anime.rim=1;
+INKC.set('#0E1015');anime.ink2=true;anime.outline=.0065;anime.edge=.9;anime.grain=.026;anime.bloom=.4;anime.rim=1;
 const SY=SYNC_TARTARUS_C03;cam.far=2500;cam.updateProjectionMatrix();
 const RW=globalThis.c03Preview?960:1920, RH=RW*9/16;gl.setSize(RW,RH,false);cv.width=RW;cv.height=RH;
 const finish=compose417(RW,RH);
@@ -59,7 +61,7 @@ let CUR='interrogation_room';
 function useSet(name){CUR=name;for(const [k,S] of Object.entries(SETS)){const r=S.root||S;r.visible=k===name;}VOID.visible=name==='outline_void';}
 
 // ------------------------------------------------------------------ cast
-const kir=kiritoOfficeTorn417(t=>KF.sample(t));
+const kir=kiritoOfficeTorn417(t=>Object.assign(KF.sample(t),tkSaccade(t)));
 for(const m of Object.values(kir.o))if(m&&m.isObject3D)m.traverse(x=>{if(x.isMesh)x.layers.enable(1);});
 const kirParts=()=>Object.values(kir.o).filter(m=>m&&m.isObject3D&&m.parent===scene).concat([kir.cuff.L,kir.cuff.R,...kir.links]);
 function kirShow(v){for(const m of kirParts())m.visible=v;}
@@ -118,6 +120,14 @@ const CELLWIN=(()=>{const root=KIT3.group('hull_window');root.visible=false;
   return {root,tag,tagT,door,bars:root.userData.bars};})();
 const PUFF=vfxCombo(80,320),SPK=vfxSparks(500),VGLASS=vfxGlass(500),SLASH=vfxSlash(),paperFx=vfxPaper(RW,RH);
 let LIFE={};POSE_LIFE=(who,p,t)=>LIFE[who]?LIFE[who](p,t):p;
+// ink2 (docs/INK2.md): roots for actors built without one (their meshes already live in world space), warped volumes, the motion pipeline
+for(const [a,id] of [[kir,'K'],[patA,'patA'],[patB,'patB'],[DIR,'D']]){a.id=id;if(!a.root){a.root=new THREE.Group();scene.add(a.root);}}
+const partsOf=a=>{const L=[];for(const m of Object.values(a.o))if(m&&m.isObject3D)m.traverse(x=>{if(x.isMesh)L.push(x);});return L;};
+for(const a of [kir,patA,patB])tkWarp({id:a.id,root:{traverse:f=>partsOf(a).forEach(f)}},a===kir?.045:.06,a===kir?[kir.o.head]:[]);
+for(const a of [DIR,GUARD,GUARD2,...PRIS])tkWarp(a,.06);
+const MOTION=new ProceduralAnimeMotionPipeline();
+const MPOSE=(a,t)=>{const st=story(t);if(!a.root.parent||a.root.parent===scene)a.root.visible=a.root.visible;const W=MOTION.pose(a,st);return a.W||W;};
+const finishFx=vfxFinish(RW,RH);
 // ------------------------------------------------------------------ hologram panels (file, crimes, phone, star map, the two outcomes)
 function holoPanel(root,w,h,res=512){const c=document.createElement('canvas');c.width=res;c.height=Math.round(res*h/w);const x=c.getContext('2d');const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
   const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,toneMapped:false}));
@@ -145,7 +155,7 @@ const SLIPS=Array.from({length:42},(_,i)=>{const p=holoPanel(null,.26,.15,256);p
 function hideHolo(){for(const p of Object.values(HP))p.m.visible=false;for(const s of SLIPS)s.m.visible=false;}
 
 // ------------------------------------------------------------------ 2D overlays (drawn on the output canvas after the 3D frame)
-function impactFrame(k=1){g.save();g.globalCompositeOperation='difference';g.fillStyle=`rgba(255,255,255,${k})`;g.fillRect(0,0,RW,RH);g.restore();radial(RW/2,RH/2,.9);}
+function impactFrame(k=1,seed=1){OV.impactFrame(RW/2,RH/2,true,seed);}
 function radial(cx,cy,a=.6,n=70){g.save();g.strokeStyle=`rgba(10,10,14,${a})`;const r=rng(Math.floor(cx+cy));for(let i=0;i<n;i++){const an=r()*6.283,r0=RW*(.22+r()*.12);g.lineWidth=1+r()*5;g.beginPath();g.moveTo(cx+Math.cos(an)*r0,cy+Math.sin(an)*r0);g.lineTo(cx+Math.cos(an)*RW,cy+Math.sin(an)*RW);g.stroke();}g.restore();}
 function wipeBar(k,col='#000',dir=1){g.fillStyle=col;if(dir>0)g.fillRect(0,0,RW*k,RH);else g.fillRect(RW*(1-k),0,RW*k,RH);}
 function redBeamWipe(k){const x=RW*(1.2-k*1.4);const gr=g.createLinearGradient(x-120,0,x+120,0);gr.addColorStop(0,'rgba(255,40,30,0)');gr.addColorStop(.5,'rgba(255,90,70,.95)');gr.addColorStop(1,'rgba(255,40,30,0)');g.fillStyle=gr;g.fillRect(x-120,0,240,RH);g.fillStyle='rgba(0,0,0,.9)';g.fillRect(x+60,0,RW,RH);}
@@ -165,12 +175,7 @@ function sticker(u,dur,num,cap,src){const a=clamp(u/.12,0,1),out=clamp((u-(dur-.
   function star5(x,y,r){g.beginPath();for(let i=0;i<10;i++){const rr=i%2?r*.45:r,a=i/10*6.283-1.57;g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr);}g.closePath();g.fill();}}
 function brackets(cx,cy,size,k,col='rgba(255,255,255,.95)'){const s=size*(2.2-1.2*spring(k,0,1));g.save();g.strokeStyle=col;g.lineWidth=6;const L=s*.32;
   for(const [sx,sy] of [[-1,-1],[1,-1],[1,1],[-1,1]]){g.beginPath();g.moveTo(cx+sx*s,cy+sy*(s-L));g.lineTo(cx+sx*s,cy+sy*s);g.lineTo(cx+sx*(s-L),cy+sy*s);g.stroke();}g.restore();}
-const PXS=RW/1920;
-function hitSpark(cx,cy,age,size=1,seed=1){if(age<0||age>.2)return;const q=age/.2,r=rng(seed),R0=150*PXS*size*(.55+.45*(1-(1-Math.min(1,q*2.2))**3)),wd=(1-q)**1.4;
-  const sp=[];for(let k=0;k<11;k++)sp.push([k/11*Math.PI*2+(r()-.5)*.4,R0*(.45+.75*r()),.07+.06*r()]);g.save();g.lineJoin='round';
-  for(const pass of [0,1]){g.fillStyle=pass?'#ffffff':'#0E1015';for(const [a,L,th] of sp){const e=pass?0:5*PXS,Lq=L*(1-.25*q)+e,t2=th*wd+(pass?0:.02);
-    g.beginPath();g.moveTo(cx+Math.cos(a+1.57)*R0*.16*wd,cy+Math.sin(a+1.57)*R0*.16*wd);g.lineTo(cx+Math.cos(a-t2)*Lq*.35,cy+Math.sin(a-t2)*Lq*.35);g.lineTo(cx+Math.cos(a)*Lq,cy+Math.sin(a)*Lq);g.lineTo(cx+Math.cos(a+t2)*Lq*.35,cy+Math.sin(a+t2)*Lq*.35);g.lineTo(cx+Math.cos(a-1.57)*R0*.16*wd,cy+Math.sin(a-1.57)*R0*.16*wd);g.fill();}
-    const cr=R0*.3*(1-q*.8)+(pass?0:5*PXS);g.beginPath();g.arc(cx,cy,Math.max(cr,0),0,7);g.fill();}g.restore();}
+const OV=tkOverlay(RW,RH);const hitSpark=OV.hitSpark;
 const sparkAge=(t,a,n=2)=>t<a?-1:t<a+n/30?.03:t-(a+n/30)+.03;   // held through the freeze, bursts on the release
 function sparkAt(p,t,a,n,size,seed){const [x,y,z]=project(p);if(z<1)hitSpark(x,y,sparkAge(t,a,n),size,seed);}
 function project(p){const v=p.clone().project(cam);return [(v.x+1)/2*RW,(1-v.y)/2*RH,v.z];}
@@ -266,7 +271,7 @@ tagWalls(IR.root,V3(.95,0,1.6));tagWalls(TC.root,V3(-.07,0,1.15));tagWalls(BR.ro
 WALLS.push({m:TC.pw,ax:'y',v:-.85,inside:1,root:TC.root},{m:TC.pwBack,ax:'y',v:-.85,inside:1,root:TC.root});
 function strikeWalls(eye,keep){for(const w of WALLS){w.m.visible=keep||!(w.root.visible)?true:((eye[w.ax]-w.v)*w.inside>.05);}}
 function renderFrame(t){
-  cache.clear();hideAll();POST=null;LIFE={};PUFF.begin();SPK.begin();VGLASS.begin();SLASH.hide();hbDX();
+  cache.clear();hideAll();POST=null;LIFE={};MOTION.begin();PUFF.begin();SPK.begin();VGLASS.begin();SLASH.hide();hbDX();
   const sh=shotAt(t), u=t-sh.t0, d=sh.t1-sh.t0, idle=AS.idleAt(t,1);
   HOME.K=kHome(t);
   let cam0=null;
@@ -280,13 +285,13 @@ function renderFrame(t){
   if(cam0.before)cam0.before();
   SPK.end();VGLASS.end();
   if(!INKC._saved){const L=LOOKS[cam0.look||CUR]||LOOKS.interrogation_room;tkLook(L[0],L[1],.15);}
-  PUFF.ink();
+  PUFF.ink();tkInk2Tick(t);
   finish(t,cam0.speed||0);
   if(INKC._saved){INKC.copy(INKC._saved);INKC._saved=null;}
   if(POST)POST(t,u,d);
-  paperFx(g,t,cam0.paper??1);
+  if(!MEMO)finishFx(g,t);paperFx(g,t,cam0.paper??1);MEMO=false;
 }
-function kirPose(t){kirShow(true);return poseChar(kir,t);}
+function kirPose(t){kirShow(true);return MPOSE(kir,t);}
 const SHOT={};
 SHOT._default=(t,u)=>{useSet('interrogation_room');return {eye:V3(2,0,1.4),tgt:V3(0,0,1),lens:30};};
 // ---- s001: top-down on the table, slow pull up; the file builds item by item; drone scans the face (red line)
@@ -356,11 +361,11 @@ SHOT.c03_s006=(t,u,d)=>{useSet('interrogation_room');IR.update(t,{chairY:chairOf
   return {eye:V3(1.75,-.12,1.2),tgt:V3(.1,-.02,1.14),lens:36};};
 // ---- s007: wide from behind the hero onto the observation glass: the Director in the doorway behind it (STAND-IN), reflections overlap
 SHOT.c03_s007=(t,u,d)=>{useSet('interrogation_room');IR.update(t,{obs:9,chairY:chairOff(t).y,glassAlpha:.5});kir.setChain({mode:'anchor',point:IR.ringWorld(),slack:.05});kirPose(t);
-  EK.visible(DIR,true);EK.home(DIR,V3(-3.85,.9,0),-.15);poseChar(DIR,t);
+  EK.visible(DIR,true);EK.home(DIR,V3(-3.85,.9,0),-.15);MPOSE(DIR,t);
   POST=(t,u,d)=>{if(u>d-.3){g.fillStyle=`rgba(0,0,0,${(u-(d-.3))/.3*.8})`;g.fillRect(0,0,RW,RH);}};
   return {eye:V3(1.25,.55,1.5),tgt:V3(-1.3,.2,1.45),lens:26};};
 // ---- s008: over the Director's shoulder (STAND-IN), a star map: red question marks pop over planets, outline lines converge on Earth
-SHOT.c03_s008=(t,u,d)=>{useSet('interrogation_room');IR.update(t,{obs:7,glassAlpha:.4});EK.visible(DIR,true);EK.home(DIR,V3(-2.45,.35,0),Math.PI+.35);poseChar(DIR,t);
+SHOT.c03_s008=(t,u,d)=>{useSet('interrogation_room');IR.update(t,{obs:7,glassAlpha:.4});EK.visible(DIR,true);EK.home(DIR,V3(-2.45,.35,0),Math.PI+.35);MPOSE(DIR,t);
   HP.map.m.visible=true;HP.map.at(V3(-3.3,-.6,1.65),V3(0,-.6,1.65));
   const n=Math.floor(eo(u,.2,d-.6)*9);
   HP.map.draw('mp'+n+'_'+Math.floor(u*6),(x,W2,H2)=>{holoFrame(x,W2,H2,'TRADE ROUTES · EARTH EXPORTS');const r=rng(9);const E=[W2*.5,H2*.55];
@@ -397,7 +402,7 @@ SHOT.c03_s011=(t,u,d)=>{useSet('interrogation_room');
     POST=(t,u,d)=>{if(u>.45&&u<.95){const [x,y]=[RW*.62,RH*.5];g.save();g.strokeStyle='rgba(245,245,240,.95)';g.lineWidth=16;g.lineCap='round';const k=ez(u,.45,.75);g.beginPath();g.moveTo(x-90,y);g.lineTo(x-90+60*Math.min(1,k*2),y+60*Math.min(1,k*2));if(k>.5)g.lineTo(x-30+150*(k-.5)*2,y+60-170*(k-.5)*2);g.stroke();g.restore();}};
     return {eye:V3(1.2,.25,1.3),tgt:V3(.6,.25,1.0),lens:36};}
   kir.setChain({mode:'anchor',point:IR.ringWorld(),slack:.0,tense:1});const J=kirPose(t);
-  EK.home(DIR,V3(-3.0,.25,0),0);EK.visible(DIR,u<off+.05);if(u<off+.05)poseChar(DIR,t);
+  EK.home(DIR,V3(-3.0,.25,0),0);EK.visible(DIR,u<off+.05);if(u<off+.05)MPOSE(DIR,t);
   const ha0=t-HB[1];if(ha0>=0){const cp=V3(-1.33,IR.crack.position.y,IR.crack.position.z);VGLASS.emit(ha0,cp,{count:70,speed:2.4,life:.9,seed:11});SPK.emit(ha0,cp,{count:26,speed:3,cone:1.4,life:.35,g:0,streak:.03,seed:12,dir:V3(1,0,0)});}
   const ha=t-HB[1];
   POST=(t,u,d)=>{sparkAt(V3(-1.33,IR.crack.position.y,IR.crack.position.z),t,HB[1],3,1.2,7);if(ha>=0&&ha<2/30)impactFrame();};
@@ -439,7 +444,7 @@ function tvFrame(t,mode,useRT){const k=mode+(useRT?1:0)+Math.floor(t*15);const x
     gl.setRenderTarget(BR.newsRT);gl.render(scene,newsCam);gl.setRenderTarget(null);scene.background=bg;for(const [r,v] of vis)r.visible=v;NEWS.visible=false;showRig(rep,false);}}
 SHOT.c03_s016=(t,u,d)=>{useSet('bar');const flip=wordAt('earth',40.6)+.1;const mode=t<flip?'search':'news';
   tvFrame(t,mode,false);BR.update(t,{tvFlick:t>=flip&&t<flip+.06?.8:0,tvColor:mode==='search'?'#e8eeff':'#9cc4ff'});
-  showRig(patA);showRig(patB);patA.o.state={mouth:'down',lid:.5,gz:-.01};patB.o.state={browUp:t>flip+.1,mouth:'flat'};poseChar(patA,t);poseChar(patB,t);
+  showRig(patA);showRig(patB);patA.o.state={mouth:'down',lid:.5,gz:-.01};patB.o.state={browUp:t>flip+.1,mouth:'flat'};MPOSE(patA,t);MPOSE(patB,t);
   if(t<flip)return {eye:V3(.1,-1.2,1.45),tgt:V3(2.1,1.1,1.95),lens:24};
   return {eye:V3(1.55,.55,1.7),tgt:V3(-.1,-.05,1.45),lens:30};};
 // ---- s017: close-up, the TV news: his employee photo with a black ribbon, the reporter mouthing, the ticker; the screen goes black and reflects stars
@@ -459,7 +464,7 @@ SHOT.c03_s019=(t,u,d)=>{useSet('transport_cell');TC.update(t,{earth:V3(-.25+(-1.
 // ---- s020: medium, the guard (STAND-IN) bangs the bars, jabs the baton through; he springs up, grabs the bars, catches the baton; the guard laughs
 SHOT.c03_s020=(t,u,d)=>{useSet('transport_cell');TC.update(t,{earth:V3(-1.9,-40,.6),doorShake:u<.3?.012*Math.sin(u*90)*(1-u/.3):0});
   GUARD.root.visible=true;GUARD.root.position.set(1.75,-.1,0);HOME.G1=[V3(),Math.PI];GUARD.batonDir=t>50.5&&t<52.15?V3(-1,0,-.08):null;GUARD.visor={lock:t>49.5?1:.3,aim:[0,0],scan:0,on:1};
-  tkPose(GUARD,t);GUARD.root.updateMatrixWorld(true);
+  MPOSE(GUARD,t);GUARD.root.updateMatrixWorld(true);
   const bt=GUARD.o.baton,bp=bt.getWorldPosition(V3()),bd=V3(0,0,1).applyQuaternion(bt.getWorldQuaternion(new THREE.Quaternion()));
   const grip=k=>bp.clone().addScaledVector(bd,k);
   if(t>=51.05&&t<52.1){const a=grip(.3),b=grip(.4);LIFE.K=(p)=>add(p,{wL:[a.x,a.y+.02,a.z,1],wR:[b.x,b.y-.02,b.z,1],cL:1,cR:1});}
@@ -468,7 +473,7 @@ SHOT.c03_s020=(t,u,d)=>{useSet('transport_cell');TC.update(t,{earth:V3(-1.9,-40,
   const jab=t-50.62;SPK.emit(t-51.05,grip(.35),{count:14,speed:1.4,cone:1.4,life:.25,seed:6});
   const gB=grip(.45),gC=grip(.35);POST=(t,u,d)=>{sparkAt(gB,t,49.12,2,.9,5);sparkAt(gC,t,51.05,0,.6,6);if(bang>=0&&bang<2/30)impactFrame(.6);};
   return {eye:V3(2.45,1.15,1.75),tgt:V3(.95,-.1,1.4),lens:24,shake:(bang>=0&&bang<.25)?shake(t,.02*(1-bang/.25)):null,
-    before:()=>{if(jab>-.12&&jab<.25){const pts=[];for(let i=8;i>=0;i--){cache.clear();const tt=Math.max(50.4,t-i*.02);tkPose(GUARD,tt);GUARD.root.updateMatrixWorld(true);pts.push(GUARD.o.baton.getWorldPosition(V3()).addScaledVector(bd,.5));}cache.clear();tkPose(GUARD,t);poseChar(kir,t);SLASH.draw(pts,.07,.9*(1-clamp(jab/.25,0,1)));}}};};
+    before:()=>{if(jab>-.12&&jab<.25){const pts=[];for(let i=8;i>=0;i--){cache.clear();const tt=Math.max(50.4,t-i*.02);tkPose(GUARD,tt);GUARD.root.updateMatrixWorld(true);pts.push(GUARD.o.baton.getWorldPosition(V3()).addScaledVector(bd,.5));}cache.clear();MPOSE(GUARD,t);MPOSE(kir,t);SLASH.draw(pts,.07,.9*(1-clamp(jab/.25,0,1)));}}};};
 // ---- s021/s022/s024: space_tartarus (STAND-IN until the lead's set arrives)
 SHOT.c03_s021=(t,u,d)=>{useSet('space_tartarus');TSP.update(t,{});const e=ez(u,0,d);
   POST=(t,u,d)=>{if(u<.2){g.fillStyle=`rgba(255,40,20,${.85*(1-u/.2)})`;g.fillRect(0,0,RW,RH);}};
@@ -487,7 +492,7 @@ SHOT.c03_s024=(t,u,d)=>{useSet('none');CELLWIN.root.visible=true;const seg=d/3,k
   if(k===0)KEYS.PF=[[0,base],[t0k+hitT-.25,add(base,{lean:-.15,RH:[.0,-.3,1.4]})],[t0k+hitT,add(base,{lean:.35,RH:[.8,-.08,1.5],LH:[.75,.12,1.45]}),'snap'],[t0k+hitT+.4,add(base,{lean:.2,RH:[.65,-.1,1.4]})],[90,base]];
   if(k===1)KEYS.PI=[[0,add(base,{lean:.3,hp:.2,LH:[.6,.12,1.5],RH:[.6,-.12,1.5]})],[90,add(base,{lean:.32,hp:.24,LH:[.6,.12,1.5],RH:[.6,-.12,1.5]})]];
   if(k===2)KEYS.PR=[[0,base],[t0k+hitT-.3,add(base,{lean:-.2,hp:-.3})],[t0k+hitT,add(base,{lean:.5,hp:.45}),'snap'],[t0k+hitT+.4,add(base,{lean:.35,hp:.3})],[90,base]];
-  P0.face='rage, frown, zigzag';P0.live={open:.5+.4*Math.sin(t*14),blink:0};if(k===1)P0.buzz=1;tkPose(P0,t);
+  P0.face='rage, frown, zigzag';P0.live={open:.5+.4*Math.sin(t*14),blink:0};if(k===1)P0.buzz=1;MPOSE(P0,t);
   CELLWIN.tag.material.map=CELLWIN.tagT[k];const ha=uk-hitT;
   CELLWIN.bars.forEach((b,i)=>{b.visible=!(k===1&&i===2&&uk>1.0);});
   if(k!==1&&ha>=0){SPK.emit(ha,V3(600,-1.2,1.55),{count:40,speed:3,cone:1.4,life:.4,seed:20+k,dir:V3(0,-1,0)});PUFF.clump(ha,V3(600,-1.0,1.4),{count:7,r:.35,size:.16,life:.6,seed:21+k});}
@@ -505,7 +510,7 @@ SHOT.c03_s025=(t,u,d)=>{useSet('transport_cell');TC.update(t,{earth:null,red:.6}
   const T0=sw-1.7,T1=sw-1.2,T2=sw-.75,T3=sw-.3;
   KEYS.G1=[[0,add(GB,{wR:[...low.toArray(),0],wL:[...stIn.toArray(),0]})],[T0,add(GB,{wR:[...hk.toArray(),1],wL:[...stIn.toArray(),1]})],[T1,add(GB,{wR:[...low.toArray(),1],wL:[...stIn.toArray(),1]})],
     [T2,add(GB,{wR:[...low.toArray(),1],wL:[...hk.toArray(),1]})],[T3,add(GB,{wR:[...low.toArray(),1],wL:[...hk.toArray(),1]})],[sw+.3,add(GB,{wR:[...low.toArray(),1],wL:[...stIn.toArray(),0]})],[90,GB]];
-  const W=tkPose(GUARD,t);GUARD.batonVisible=undefined;
+  const W=MPOSE(GUARD,t);GUARD.batonVisible=undefined;
   CLK_EA.visible=CLK_ST.visible=true;CLK_EA.rotation.set(Math.PI/2,0,0);CLK_ST.rotation.set(Math.PI/2,0,0);
   if(t<T0)CLK_EA.position.copy(hook);else CLK_EA.position.copy(W.wrR).add(V3(0,.04,-.08));
   if(t<T2)CLK_ST.position.copy(W.wrL).add(V3(0,.04,-.08));else CLK_ST.position.copy(hook);
@@ -518,7 +523,7 @@ SHOT.c03_s026=(t,u,d)=>{useSet('transport_cell');TC.update(t,{earth:null,red:.6}
   const spin=ez(u,.6,1.6)*40;setClock(CLK_ST,3*3600+(u>.6?(u-.6)**2*9000:0),spin);
   GUARD2.root.visible=true;GUARD2.root.position.set(.72,.02,0);HOME.G2=[V3(),2.3];GUARD2.batonVisible=false;
   const tg=gLocal(GUARD2,V3(.32,.4,1.7));KEYS.G2=[[0,add(GB,{wR:[...tg.toArray(),1],cR:.8})],[90,add(GB,{wR:[...tg.toArray(),1],cR:.8})]];
-  const W2=tkPose(GUARD2,t);CLK_EA.position.copy(W2.wrR).add(V3(-.02,.04,.07));CLK_EA.rotation.set(Math.PI/2,0,-.35);setClock(CLK_EA,8*3600+20*60+(u>.4?1:0));
+  const W2=MPOSE(GUARD2,t);CLK_EA.position.copy(W2.wrR).add(V3(-.02,.04,.07));CLK_EA.rotation.set(Math.PI/2,0,-.35);setClock(CLK_EA,8*3600+20*60+(u>.4?1:0));
   POST=(t,u,d)=>{if(u>d-.3){const k=(u-(d-.3))/.3;g.fillStyle=`rgba(255,255,255,${k*.6})`;g.fillRect(0,0,RW,RH);}};
   return {eye:V3(.2,.18,1.78),tgt:V3(.08,.84,1.92),lens:30};};
 // ---- s027: split frame: one Earth calendar page turns once; a stack of station calendars flips like a deck, counter rolls to 20; chalk; sticker
@@ -569,13 +574,13 @@ SHOT.c03_s031=(t,u,d)=>{
     return {look:'jaw',eye:V3(-5,-5.5,2.4),tgt:V3(-16,0,3),lens:26,shake:u>.6&&u<.85?shake(t,.08*(1-(u-.6)/.25)):null};}
   useSet('outline_void');MEMORY.visible=true;scene.background=hex('#000000');
   // memory mode: everything black, the ink hulls white
-  INKC._saved=INKC.clone();INKC.set('#000000');MEMO_LINES=true;
+  INKC._saved=INKC.clone();INKC.set('#000000');MEMO_LINES=true;MEMO=true;
   kir.setChain({mode:'none'});const J=kirPose(t);
   const whiteM=flatM('#d8dce4');const swap=[];for(const m of kirParts().concat(MEMORY.children))if(m.material&&!Array.isArray(m.material)&&!m.material.isShaderMaterial&&m.material!==whiteM){swap.push([m,m.material]);m.material=whiteM;}
   const sh=ez(u,2.3,2.85);
   POST=(t,u,d)=>{memoLines(ez(u,1.0,1.9));if(u<1.25){g.fillStyle=`rgba(0,0,0,${1-(u-1)/.25})`;g.fillRect(0,0,RW,RH);}if(sh>0)particleWipe(sh,'rgba(255,255,255,',11);};
   return {eye:V3(1.9,-1.4,1.55),tgt:V3(.3,0,.95),lens:30,before:()=>{finishMemo=swap;}};};
-let finishMemo=null,MEMO_LINES=false;
+let finishMemo=null,MEMO_LINES=false,MEMO=false;
 // ghost_outline: edges of the white-on-black frame become thin glowing white lines (silhouettes + the ink creases), drawn on stroke by stroke (k)
 function memoLines(k){const im=g.getImageData(0,0,RW,RH),a=im.data,out=g.createImageData(RW,RH),o=out.data,L=i=>a[i]*.3+a[i+1]*.59+a[i+2]*.11;
   for(let y=1;y<RH-1;y++)for(let x=1;x<RW-1;x++){const i=(y*RW+x)*4;const gx=L(i+4)-L(i-4),gy=L(i+RW*4)-L(i-RW*4);let v=Math.min(255,Math.abs(gx)+Math.abs(gy));
@@ -589,7 +594,7 @@ SHOT.c03_s032=(t,u,d)=>{useSet('docking_bay');DB.update(t,{jaw:1,ramp:eo(u,0,.3)
   for(const [G,s,id] of [[GUARD,1,'G1'],[GUARD2,-1,'G2']]){G.root.visible=true;const gy=-1.5-.45*ez(t,86.2,SHV);G.root.position.set(-1.3+s*.42,gy,.72-.34*clamp((-1.45-gy)/2,0,1)*0+.0);HOME[id]=[V3(),-Math.PI/2];G.batonVisible=false;
     const Js=rig('K',Math.min(t,SHV+.12)),back=Js.neck.clone().add(ap(Js.Mc,-.16,s*.11,-.18));const bk=gLocal(G,back);
     const w=t<SHV-.18?0:t<SHV+.15?1:Math.max(0,1-(t-SHV-.15)/.3);KEYS[id]=[[0,add(GB,{lean:.2})],[90,add(GB,{lean:.2})]];
-    LIFE[id]=(p)=>add(p,{wR:[bk.x,bk.y-.03*s,bk.z,w],wL:[bk.x,bk.y+.05*s,bk.z-.05,w],lean:.2+.25*w,cR:.2,cL:.2});tkPose(G,t);}
+    LIFE[id]=(p)=>add(p,{wR:[bk.x,bk.y-.03*s,bk.z,w],wL:[bk.x,bk.y+.05*s,bk.z-.05,w],lean:.2+.25*w,cR:.2,cL:.2});MPOSE(G,t);}
   PUFF.burst(t-86.31,V3(-1.3,-3.45,0),{count:10,r0:.25,r1:1.1,size:.1,life:.55,up:.06,flat:.85,seed:31});SPK.emit(t-86.31,V3(-1.3,-3.4,.05),{count:30,speed:2.5,cone:1.3,life:.35,seed:32});
   if(t>=SNAP)SPK.emit(t-SNAP,kir.cuff.L.position.clone(),{count:36,speed:2.8,cone:1.6,life:.35,seed:33});
   const ha=t-SNAP;
@@ -598,4 +603,5 @@ SHOT.c03_s032=(t,u,d)=>{useSet('docking_bay');DB.update(t,{jaw:1,ramp:eo(u,0,.3)
 // restore memory-mode materials after the frame is drawn
 const _finish=finish;
 window.renderFrame=t=>{renderFrame(t);if(finishMemo){for(const [m,mat] of finishMemo)m.material=mat;finishMemo=null;MEMORY.visible=false;scene.background=null;}};
+tkInk2(scene);   // INK2 module 2: line weight on every ink hull, once, after the whole build
 window.DUR=SY.duration;window.READY=true;

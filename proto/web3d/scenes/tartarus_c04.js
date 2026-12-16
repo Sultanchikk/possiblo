@@ -126,7 +126,7 @@ const GHOSTED = new Set();
 window.renderFrame = T => {
   cache.clear();
   const S = SHOTS.find(s => T >= s[1] - 1e-6 && T < s[2] - 1e-6) || SHOTS[SHOTS.length - 1], u = T - S[1];
-  for (const a of ALL) { a.root.visible = false; a.used = false; a.freezeAt = undefined; a.root.rotation.set(0, 0, 0); a.root.scale.setScalar(a.scale); a.live = {}; a.screenFace = null; a.chainAway = null; }
+  for (const a of ALL) { a.root.visible = false; a.used = false; a.freezeAt = undefined; a.motion = undefined; a.root.rotation.set(0, 0, 0); a.root.scale.setScalar(a.scale); a.live = {}; a.screenFace = null; a.chainAway = null; }
   for (const o of GHOSTED) { tkGhost(o, false); tkPaper(o, false); } GHOSTED.clear();
   K.display('', 0); K.bandOn = false; K.face = 'idle';
   for (const o of [stool, TRAY, TRAY2, TRAYG, pebble, BREAD, BREAD2, SPOON, BAND, FILE, SLAB, FAC, chainIM, ...FLOORCHALK]) o.visible = false;
