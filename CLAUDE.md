@@ -84,6 +84,7 @@ When the engine learns a new verb, set or character, add it to `engine3/library.
 | `engine3/scenes/` | one file per shot or test: `style_*.js` (motion tests), `study_*.js` (sets), `sheet_*.js` (character sheets), `hook_sNN.js` (old 3D shots) |
 | `engine3/post/` | mixing and encoding (`style_*_mix.py`), assembly, impact flashes, chalk overlays |
 | `tools/` | `new_film.py`, `voice_gen.py` (ElevenLabs), `voice_check.py`, `animatic.py`, `share.sh` (video link for the phone), `lips.py` (mouth shapes from audio), `sheet.py` (contact sheet), `crop.py`, `voicecheck.py`, `smoke.sh` |
+| `docs/DESCRIPTION_STYLE.md` | the YouTube description of every film: a prose biography of the film (no timestamps), real science facts behind the premise, a question to the viewer, the title options (user 2026-12-16) |
 | `docs/THUMBNAIL_STYLE.md` | the channel's thumbnail look (soft pastel 2D, warm-vs-cold light, one action tells the premise) and the ChatGPT prompt template; every film's thumbnail follows it |
 | `docs/` | `HANDOFF` (state of things), `ANIMATION_STYLE` (motion rules), `STYLE` (look), `ENGINE` (API, gotchas), `WORKFLOW`, `AUDIO`, `ASSETS`, `TEAM` |
 | `sfx_library/` | CC0 and public-domain SFX by category; `MANIFEST.md` and `LICENSES.tsv` |
