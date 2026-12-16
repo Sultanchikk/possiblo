@@ -153,6 +153,9 @@ characters:      # drawn and rigged
   - fan            # one crowd member as a full figure for ringside rows: drawCast(..., {who: 'fan', seed}); t-shirts, seeded clothes and hair; never purple, red or teal
 
   - level9_inmate     # proto/web3d/characters/level9_inmate.js level9Inmate417(): hunched burnt convict, chain-wrapped right arm (c07_s024); cast study scenes/cast_level9_inmate.js
+  - elena             # proto/web3d/characters/elena.js elena417(): journalist, bun + pencil, olive canvas jacket, bag strap, mug (ch.mugIn), scarf (ch.scarf); cast_elena.js
+  - helix_soldier     # characters/helix_soldier.js helixSoldier417(who, seed): alien-tech armour, cyan core + visor (ch.aim, ch.core), rifle (ch.rifleIn/rifleFree); cast_helix_soldier.js
+  - kirito_earth_c10  # characters/kirito_earth_c10.js kiritoEarth417(who, outfit): coat_old | summit | summit_tee on kirito417 (K.setOutfit, K.seam)
 sets:            # built and lit
   # web3d, tartarus c03 (branch c03-tartarus); shared helpers sets/c03kit.js
   - interrogation_room  # sets/interrogation_room.js: table + ring, observation glass (see-through reflector, crack), lamp, holo projector
@@ -194,6 +197,11 @@ sets:            # built and lit
   - warden_control    # warden_control.js wardenControl(): 12 green monitors with the 417 feed (WC.feed(t,{dead,mode})), crumpling console edge (WC.crush), stamp desk + slip + stamp, pneumatic tube, racks
   - cargo_elevator    # cargo_elevator.js cargoElevator() (c07 version; c05's file is canonical at merge): landing, sliding doors CE.doors(u), call button, gGauge() shared G dial, crane + hook, corridor backlight; area core_shaft CE.shaft + CE.shaftLight
   - level_nine        # level_nine.js levelNine(): hell around the black sphere (rings, crack L9.crack), lightning, turbines (L9.housing), intake board, gauge + thermometer (L9.thermoSet), flat steam, containment bay: lever, readout, glass barrier, support beam
+  - summit_hall       # sets/tartarus/summit.js summitSet(): stage + glass podium, giant canvas screen SU.screen(mode,t,{draw}), tiered red seats (SU.seatPos), broadcast cams with LIVE, crane, booth, truss pars; light(t,{house,exposed,dark,aisle})
+  - elena_apartment   # sets/tartarus/c10sets.js elenaSet(): red-string photo wall, calendar, desk + 3 canvas monitors (EA.monitors(draw)), swinging lamp, door with 8 FT mark, rain window
+  - coffee_shop       # c10sets.js cafeSet(): glass front + neon, door handle that snaps (CS.handle), counter, espresso machine, pastry case, menu, TV
+  - city_skyline      # c10sets.js skylineSet(): layered night skyline, billboard tower (SKY.board / canvas SKY.bcv), rooftops, rain field, lightning light
+  - kael_homeworld    # c10sets.js homeworldSet(): amber alien hall, columns, high windows, record crystal (KH.crystal), banners, memorial stone
 props:          # hand props: scenes/lib/cast_props.js drawProp(g, name, x, y, s, o); in a hand: drawCast(..., {hold: {R: 'coin', L: ['envelope', {open: true}]}}); sheet_cast_props.js
   - bike
   - coin           # the old worn coin; o.view face|tilt|edge, o.spin, o.glint

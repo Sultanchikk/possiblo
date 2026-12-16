@@ -27,6 +27,16 @@ State (2026-12-16): script, voices (narrator runs on, `tools/tighten_narration.p
 3. Voice sync data is ready for every chunk: `proto/web3d/scenes/data/sync_tartarus_cNN.js` (`tools/audio_sync.py`). Every chunk scene drives cuts/beats, word cues, dialogue acting, dead-air life and lip-sync from it (`proto/web3d/README.md` → Audio sync).
 4. Then animate c01 (the hook, Opus high) from `film/tartarus/shots/c01.yml`, then the other chunks in order.
 5. Open points (BIBLE §8): Grunt's height vs the "×3" chalk; "42 years at 20 G" vs the year-40 transfer; Lyra's ship name in Parts 10–11; the old woman in 10.63 is a different woman; no FACT/sticker lines in the verbatim text; c09 keeps six short wordless fight beats (≈10 s).
+
+## Status 2026-12-16 evening (lead 2, session_01UkEx9KSviBUacspUMZw5mJ)
+- c01 hook v7 re-rendered with Kirito face option B (sent). c02, c03 approved; c04 v2 sent (s013/s028 raw motion fix committed).
+- c05 (helper, origin/c05-tartarus aa0810e) switched to c06's Nox/Lyra/drone/junk_corner; v3 render was running; then c08 (helper, c08-tartarus).
+- c06 (origin/c06-tartarus a3c448f) and c09 (origin/c09-tartarus 6b0ce52): c09 approved by the user and merged here (766c155, brings c06 with it). The film keeps c06's Nox, Lyra, nox_drone, junk_corner.
+- c07 (lead): all 41 shots, v3 sent (scenes/tartarus_c07*.js, mix_tartarus_c07.py; new sets warden_control, cargo_elevator (c05's file is canonical at merge), level_nine; level9_inmate). Critic rounds 0/1.
+- c10 (lead): all 63 shots built (scenes/tartarus_c10*.js, sets/tartarus/summit.js + c10sets.js, elena.js, helix_soldier.js, kirito_earth_c10.js, mix_tartarus_c10.py); full render was running at wrap-up (out/tartarus/c10_v1_silent.mp4, then `python3 mix_tartarus_c10.py` for the sound). Not yet seen by the user. Weak spots: s063/s064 are flat 2D montage cards, s065 billboard fall barely moves, Kael has no Part 10 coat, some dark summit frames.
+- c11: started by the c09 session on c11-tartarus; it needs the c10 Earth assets from this branch.
+- Next: render/mix c10, show the user; merge c05 (and c08) when approved; finish c11; assemble the film.
+
 ## Next films (pre-production; production sessions ignore these)
 | Title | Folder | Genre | State |
 |---|---|---|---|
