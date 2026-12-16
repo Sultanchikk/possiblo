@@ -112,11 +112,14 @@ cue('target_lock', 13.6, .7, dur=1.0)
 # -- s007 the fight (14.81-19.05): baton over the head, wrist caught, throw, two guards into the wall, guard 4 sprints at the lens
 cue('baton_swing', 15.33, 1.0, dur=1.0)
 cue('wrist_catch', 16.31, 1.0, dur=.9)
+cue('hit_sweet', 16.31, .45, dur=.5, fout=.1)                                 # every contact gets a tight punch layer (user 2026-12-16: fights crisp)
 cue('whip_pan', 16.62, .6)
-cue('body_wall', 16.96, 1.0, dur=1.6)
+cue('body_wall', 17.06, 1.0, dur=1.6)                                        # the wall hit lands 0.1 s later: 3-frame hit-stop at the catch
+cue('hit_sweet', 17.06, .7, dur=.6, fout=.1)
 cue('guard_sprint', 18.98, 1.0, dur=1.5)
 # -- s008 the palm (19.05-20.93): vacuum + hit, frozen ring, slow-motion flight, the door breaks
 cue('palm_hit', 19.35, 1.2, dur=1.4)
+cue('hit_sweet', 19.35, .8, dur=.6, fout=.1)
 TB = 20.05 + (-5.65 + 6.62) / 9.5 / .25                                       # the guard's back meets the door
 place(sfx, G('slowmo_flight'), 20.05, .7, dur=TB - 20.05 + .1, fin=.05, fout=.05, align=False)
 cue('wall_break_b', TB, 1.2, dur=2.4, fout=.5)
@@ -137,7 +140,10 @@ cue('floor_creak', 29.95, 1.0, dur=1.0)
 # -- s012 (30.63-32.66): dash, contact, freeze (silence), release: shockwave and the lamp chain, black = silence
 cue('dash_charge', 31.08, .9, dur=.9)
 cue('palm_hit', 31.13, .9, dur=.4, fout=.05)
+cue('hit_sweet', 31.13, .9, dur=.4, fout=.05)
 cue('fist_shockwave', 31.83, 1.3, dur=.75, fout=.08)
+place(sfx, G('metal_skid'), 31.86, .85, dur=.7, fout=.15, align=False, pan=.35)    # the Warden skids back on his heels (screen right)
+place(sfx, G('metal_skid'), 31.86, .3, dur=.5, fout=.15, align=False, pan=-.4)    # Kirito's shorter skid
 # -- s013 cell 417 (32.66-35.33): dying sparks, chalk "100 YEARS" on 'hundred'
 place(bed, G('ember_sparks'), 32.72, .9, dur=2.6, fin=.15, fout=.4, align=False)
 place(sfx, G('chalk_write'), 33.3, .9, dur=1.6, fout=.2, align=False)
