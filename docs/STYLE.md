@@ -17,6 +17,7 @@ Approved 2026-12-08, drawn by `engine3/scenes/lib/kirito2d_hoodie.js` (body) and
 - black stickman with a round head and the white lightning bolt; **plain purple hoodie** (no muscles), clean flat style with minimal fold lines; dark joggers; white sneakers;
 - **slim** build, not bulky; the neck is thin, short, barely visible, centred in the hood opening;
 - face: white brows fused to the eyes; eyes = style D (round eyes cut by the brow); mouth = style B (wide line); rage = a clean zigzag mouth plus the anime vein (no teeth; see the anger rule below);
+- **clothes follow the place (user, 2026-12-16):** the outfit fits where he is in the story: prison = prison uniform, work = work clothes, home = the purple hoodie, and so on. Face, head, lightning bolt and build never change; only the costume does. Each film lists its costumes per location in `film/<slug>/shots/BIBLE.md`;
 - options and poses: `docs/HANDOFF.md` §3 and `docs/ANIMATION_STYLE.md` §7.
 The user rejected: "too simple", muscles, a bulky body, a thick neck, the earlier rage face.
 

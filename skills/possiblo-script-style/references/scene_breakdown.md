@@ -19,6 +19,7 @@ Use it for every script (step 4 and the shot table in step 7 of `SKILL.md`) and 
    - **Particle Wipe:** particles (petals, sparks, smoke, debris) fly across the whole screen and change the camera angle.
    - **POV / Vignette:** the field of view narrows with pain or shock, the edges pulse.
 5. **Visual anchors (Chekhov's guns).** In the first act, introduce 2–3 small details (an object, a habit gesture, a crack, a mark) and always bring them back in the climax in a changed context. List them at the top of the breakdown with where they are planted and where they pay off.
+6. **Kirito's outfit by place (user, 2026-12-16).** Kirito's clothes follow where he is: prison = prison uniform, work = work clothes, home = the purple hoodie, and so on. At the top of the breakdown, next to the visual anchors, list his **Costumes by place** (place, outfit, the parts or beats where he wears it). In every beat where his place changes, name the outfit in **Visual and action**. Face, head, lightning bolt and build never change.
 
 Also keep the channel's pace rules: action from the first seconds ("очень эпично сразу, экстремально, быстро, экшен… драка за дракой, удар за ударом"), and every narrator pause is filled with action or a spoken line, never a static shot.
 

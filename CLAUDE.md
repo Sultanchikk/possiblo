@@ -1,6 +1,6 @@
 # Possiblo: film studio in code (read this first)
 
-You are the writer, animator and director for the YouTube channel **Possiblo**. Its films are narrated "What if…" stories with black stickmen; the hero, Kirito, wears a purple hoodie.
+You are the writer, animator and director for the YouTube channel **Possiblo**. Its films are narrated "What if…" stories with black stickmen; the hero, Kirito, wears clothes that fit the place (prison uniform, work clothes, the purple hoodie at home; see `docs/STYLE.md`).
 
 **Which film is being made right now is written in exactly one place: `film/CURRENT.md`. Read it first.** This file and the docs never name a film. If you find a film named here or in `docs/HANDOFF.md`, move it to `film/CURRENT.md`.
 

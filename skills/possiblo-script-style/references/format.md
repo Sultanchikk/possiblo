@@ -9,9 +9,10 @@ GENRE: action_saga | science_power | social_comedy
 RULE: Most people have about 10 charisma. You have 500.
 COST: (what the power takes, and when)
 MOTIFS: plum stone; not ready; three flashes
+COSTUMES: home = purple hoodie; office = work shirt and lanyard; prison = grey jumpsuit "417"
 LINT-OK: <rule>: <reason>          (optional, one per kept warning)
 ```
-`MOTIFS` lists short phrases separated by `;`. The lint checks that each phrase appears at least 3 times: plant, middle, payoff.
+`COSTUMES` lists Kirito's outfit for every place he appears, `place = outfit` separated by `;` (user, 2026-12-16: his clothes follow the place). `MOTIFS` lists short phrases separated by `;`. The lint checks that each phrase appears at least 3 times: plant, middle, payoff.
 
 ## Chunks
 ```

@@ -5,7 +5,7 @@ description: "Write \"What if…\" narrated YouTube scripts in the Possiblo styl
 
 # Possiblo script style (v3, Dec 9 2026: genres + fixed process + lint + critic)
 
-Possiblo makes narrated "What if…" films with cinematic black stickmen; the hero Kirito wears a purple hoodie.
+Possiblo makes narrated "What if…" films with cinematic black stickmen; the hero Kirito wears clothes that fit the place (prison uniform in prison, work clothes at work, the purple hoodie at home; user 2026-12-16). **Every script names his outfit for each place** (`references/scene_breakdown.md` rule 6, and a `COSTUMES:` header line in `references/format.md`).
 - **Languages.** The user writes Russian; answer in Russian. The script, on-screen text and voice-over are **English**. The Russian twin channel Vozmozhno gets a translation only after the English version is approved.
 - **Production.** Voices are made with ElevenLabs (in the repo: `tools/voice_gen.py`, which also returns exact timing per sentence). The film is animated shot by shot: **every sentence is its own picture**.
 

@@ -1,0 +1,416 @@
+
+## PART 1 — THE ESCAPE (0:00–0:54)
+
+- **1.3** Fourteen thousand prisoners.
+- **1.4** Some of them burned cities. Some of them owned planets.
+- **1.5** And right now, every guard on this station is ignoring all of them… to stop one human.
+- **1.6** You.
+- **1.7** KAEL (over the comm, out of breath): Ship's warm! We're leaving with or without you!
+- **1.8** KAEL: Where are you?!
+- **1.9** YOU (calm): Two minutes. Don't leave. KAEL: You said that a hundred years ago!
+- **1.10** WARDEN: Four-one-seven. On your knees.
+- **1.11** YOU: You first.
+- **1.13** Nobody has ever escaped Tartarus. You've had a hundred years to find out why.
+- **1.14** But here's the strangest part of your story… you never committed the crime that put you here.
+
+## PART 2 — THE WRONG DOOR (0:54–3:21)
+
+- **2.1** A hundred years earlier, your biggest enemy was this alarm clock.
+- **2.2** You're twenty-two.
+- **2.3** You work for Helix Dynamics, one of the biggest corporations on Earth.
+- **2.4** Your salary hasn't gone up in three years.
+- **2.5** The price of your breakfast has gone up six times.
+- **2.6** Every night on the news, they say the world is running out of everything.
+- **2.7** Food. Energy. Medicine.
+- **2.8** Everyone has to make sacrifices.
+- **2.9** Somehow, it's always the same people making them.
+- **2.11** OLD WOMAN (quietly): Could I buy just half? Just the pills for this week?
+- **2.12** PHARMACIST (not meeting her eyes): I'm sorry. Company policy. Full packs only.
+- **2.14** You'll think about that one second for a very long time.
+- **2.15** SUPERVISOR: The Director wants this signed tonight. Top floor. Then go home, you look terrible.
+- **2.16** YOU: Thanks. I try.
+- **2.18** UNKNOWN VOICE (from inside): The new shipment is ready. Ten million doses. That's enough to end the outbreak in a month.
+- **2.19** DIRECTOR: Hold it.
+- **2.20** UNKNOWN VOICE: Hold it? People are—
+- **2.21** DIRECTOR: Revenue is up four hundred percent since the shortage started. Why would I end the best quarter in our history?
+- **2.22** And this is the moment you see your first alien. Not in a spaceship. Not in a movie. In your boss's office, discussing the budget.
+- **2.23** BROKER: Your population grows… restless.
+- **2.24** DIRECTOR: People complain. Then they get used to it.
+- **2.25** BROKER: And the human allocation for next quarter?
+- **2.26** DIRECTOR: Raise it twelve percent. Start with the ones nobody will look for.
+- **2.27** BROKER: Your government approves of this?
+- **2.28** DIRECTOR (smiling, tapping the tie pin): Who do you think writes their checks?
+- **2.30** DIRECTOR: Who's there?
+- **2.34** You don't understand half of what you heard. But you understand enough.
+- **2.35** You send the recording to the police. Then, for the first time that day, you feel safe.
+- **2.36** That feeling lasts until 6 AM.
+- **2.37** OFFICER: Hands behind your head! Now!
+- **2.38** YOU: Wait, wait! I'm the one who sent you the video!
+- **2.40** They know. That's why they're here.
+
+## PART 3 — A PRISON WITHOUT A SKY (3:21–5:24)
+
+- **3.1** Your name. Your photo. Your employee badge.
+- **3.2** And under them, a list of crimes you can't even pronounce.
+- **3.4** Every transaction carries your digital signature.
+- **3.5** Every witness swears it was you.
+- **3.6** And the video you sent last night? It doesn't exist anymore. Neither does the email.
+- **3.7** Here's what you'll only understand much later.
+- **3.8** Other planets have started asking questions about where Earth's shipments come from.
+- **3.9** Someone has to take the blame.
+- **3.10** A dead whistleblower makes people curious.
+- **3.11** A convicted trafficker makes the questions stop.
+- **3.13** JUDGE: The accused is sentenced to permanent incarceration at Tartarus Correctional Station. Transfer is immediate.
+- **3.14** YOU: Tartarus? I don't even know what that is!
+- **3.15** JUDGE: You will.
+- **3.16** Neither does anyone else on Earth.
+- **3.17** Officially, you died resisting arrest.
+- **3.18** Unofficially, you're already leaving the solar system.
+- **3.20** GUARD: Enjoy the view, Earthling. It's the last one you'll get.
+- **3.21** Tartarus.
+- **3.22** A prison built inside the gravity of an artificial black hole.
+- **3.23** Its location is classified.
+- **3.24** Its prisoners are some of the most dangerous beings in the known universe.
+- **3.25** But the walls aren't what keeps them inside. Time is.
+- **3.26** The singularity's field bends time the wrong way.
+- **3.27** Every year that passes on Earth is twenty years in here.
+- **3.28** And the prison's medical systems keep your body from aging, so you don't even get the mercy of growing old.
+- **3.29** In Tartarus, "life sentence" isn't a figure of speech. It means forever.
+- **3.31** Yesterday you asked the police to investigate a corporation.
+- **3.32** Today you've been removed from the planet.
+
+## PART 4 — THE WEAKEST PRISONER (5:24–7:27)
+
+- **4.1** GUARD (bored, typing): Species?
+- **4.2** YOU: Human.
+- **4.3** GUARD: Another one. Give him a week.
+- **4.4** WARDEN: Number four-one-seven. Names are for people with a future.
+- **4.5** That's how you lose your name. The next thing you notice is the gravity.
+- **4.6** Tartarus runs at twice Earth's gravity.
+- **4.7** Every step feels like you're carrying someone on your back.
+- **4.8** And the other prisoners? Most of them grew up on planets heavier than this.
+- **4.9** To them, you're made of paper.
+- **4.10** YOU: Hey. That's mine.
+- **4.12** GRUNT: Was.
+- **4.13** Your first fight in Tartarus lasts about two seconds.
+- **4.14** Your second fight lasts one.
+- **4.15** By the end of the first week, you've learned the most important skill in prison: looking at the floor.
+- **4.16** VOICE (from outside): Eat.
+- **4.17** YOU: Why are you helping me?
+- **4.18** KAEL: I'm not helping you. Watching you starve is annoying, and my cell faces yours.
+- **4.19** His name is Kael.
+- **4.20** Former military commander.
+- **4.21** Sentenced to forever after he attacked a government facility on his home world.
+- **4.22** He doesn't like humans. He likes you even less.
+- **4.23** You just don't know why yet.
+- **4.24** KAEL: You're from Earth.
+- **4.25** YOU: Yeah.
+- **4.26** KAEL: Sector Nine. Biological exports. That was you?
+- **4.27** YOU: No. I don't even know what that—
+- **4.29** KAEL (quiet, which is worse than shouting): My little brother was on one of those ships. He never came home.
+- **4.30** YOU (struggling for breath): Then… we're looking for the same people.
+- **4.32** KAEL: If you're lying, I'll know. And then I won't bring you bread anymore.
+- **4.33** KAEL: Can you even do a push-up, human?
+- **4.34** YOU: …Define "do."
+
+## PART 5 — LEARNING TO SURVIVE (7:27–11:12)
+
+- **5.1** In Tartarus, three things kill more prisoners than anything else.
+- **5.2** Other prisoners. The work. And the gravity chambers.
+- **5.3** Every inmate works in the industrial rings.
+- **5.4** The deeper you go, the heavier everything gets.
+- **5.5** The guards use the bottom levels as punishment.
+- **5.6** Most prisoners would do anything to avoid them.
+- **5.7** Kael has a different idea.
+- **5.8** KAEL: You want to stop getting thrown across the cafeteria?
+- **5.9** YOU: That would be nice, yeah.
+- **5.10** KAEL: Then stop living where it's comfortable.
+- **5.11** YOU: Comfortable? Nothing here is—
+- **5.12** SYSTEM (cold female voice): Gravity: three G.
+- **5.13** KAEL: Stand up.
+- **5.14** YOU (muffled, face on the floor): I'm… trying.
+- **5.15** KAEL: Try faster. I'm getting old.
+- **5.16** On Earth, you couldn't do ten pull-ups.
+- **5.17** Here, standing up counts as a workout.
+- **5.18** For six months, that's all you do. Stand. Fall. Stand again.
+- **5.19** And here's the loophole.
+- **5.20** The prison repairs every prisoner's body after each shift.
+- **5.21** It's not kindness; broken prisoners don't work.
+- **5.22** But it means you can push your body past anything a human could survive, and wake up fixed.
+- **5.23** Every single day.
+- **5.24** Year two.
+- **5.26** Year five. You can jog. Badly. But you jog.
+- **5.27** Year seven.
+- **5.28** SYSTEM: Gravity: five G.
+- **5.29** YOU (face down): I hate you.
+- **5.30** KAEL: Good. Hate gets you up faster than hope. Stand.
+- **5.31** But muscles aren't enough in a place like this.
+- **5.32** Some of these prisoners can bend steel.
+- **5.33** Some have four arms.
+- **5.34** Some can see in total darkness.
+- **5.35** You need more than strength. You need a team.
+- **5.36** NOX: Ow! No. Bad drone. We talked about this.
+- **5.37** This is Nox.
+- **5.38** He used to design warships for an empire that no longer exists.
+- **5.39** He can fix almost anything, including several things that should never be fixed.
+- **5.40** NOX (to you, without looking up): You're the human Kael feeds. You need a sparring partner that doesn't get bored? Give me a week and some scrap.
+- **5.41** And this is Lyra.
+- **5.42** Smuggler, pilot, and the only being in the galaxy who has flown through a gravity storm and come out the other side.
+- **5.43** Twice.
+- **5.44** Her reflexes are faster than most targeting computers.
+- **5.45** LYRA: Catch.
+- **5.46** YOU: You could warn me first!
+- **5.47** LYRA: I did. I said "catch."
+- **5.48** YOU: After you threw it!
+- **5.49** LYRA: Hm. Then you'd better get faster.
+- **5.50** Lyra trains your reflexes.
+- **5.51** Nox builds you enemies out of garbage.
+- **5.52** Kael teaches you to beat things twice your size.
+- **5.53** And every few years, the gravity goes up.
+- **5.54** Year ten.
+- **5.56** Year fifteen.
+- **5.57** You learn to fight without knowing which way is down.
+- **5.58** Year twenty.
+- **5.59** Ten times Earth's gravity.
+- **5.60** No human body was ever meant to move in this.
+- **5.61** But yours has spent twenty years changing for exactly this.
+- **5.65** KAEL (on his back, staring at the ceiling): …Again.
+- **5.66** YOU: Tomorrow. You're getting old, remember?
+- **5.68** Twenty years ago, he wanted to kill you.
+- **5.69** Now he's the closest thing you have to a brother.
+
+## PART 6 — WHAT EARTH IS REALLY SELLING (11:12–13:36)
+
+- **6.1** You never forgot Earth.
+- **6.2** Every year, you asked the same question.
+- **6.3** What did the Director mean by "human allocation"?
+- **6.4** In year twenty-six, Nox finally finds the answer.
+- **6.5** NOX: So… I may have hacked the prison's shipping archive. Don't be mad. Actually, you're going to be mad, but not at me.
+- **6.6** Medicine. Clean energy. Farming machines.
+- **6.7** Enough alien technology to end hunger on Earth.
+- **6.8** All of it delivered.
+- **6.9** Almost none of it reached ordinary people.
+- **6.10** The corporations sold a few drops of it at insane prices and kept the rest for the people who signed the contracts.
+- **6.11** Then Nox opens another folder. Biological material: Earth origin.
+- **6.12** YOU: These are people.
+- **6.13** NOX (quietly, the joke gone from his voice): Missing people.
+- **6.14** The elderly. The homeless.
+- **6.15** People with no family to file a report. People nobody would look for.
+- **6.16** The medical tech that keeps you alive in Tartarus, the same tech that rich people on Earth would pay anything for, isn't built from minerals.
+- **6.17** It's grown from living cells.
+- **6.18** The aliens needed new cells.
+- **6.19** The richest people on Earth wanted to live forever.
+- **6.20** Both sides got exactly what they wanted.
+- **6.22** The woman from the pharmacy.
+- **6.23** The one who couldn't afford a full pack.
+- **6.24** Her file has a date. Three weeks after your arrest. Status: processed.
+- **6.26** One second. That's how long you hesitated at the pharmacy door.
+- **6.27** You've had twenty-six years to think about it.
+- **6.28** KAEL (behind you, his voice strange): Keep scrolling.
+- **6.30** Different planets. Different species. The same machine.
+- **6.32** KAEL: Forty years. I tore apart a government building looking for him. And he was in a shipping file the whole time.
+- **6.34** YOU: Nox, can you copy all of this?
+- **6.35** NOX: Already copying. Why?
+- **6.36** YOU: Because we're taking it with us.
+- **6.37** KAEL (bitter laugh): You still think we're getting out of here?
+- **6.38** YOU: I used to hope we would. Now we have to.
+
+## PART 7 — THE PRICE OF GETTING STRONGER (13:36–16:03)
+
+- **7.1** Year forty. You're not the weakest prisoner anymore.
+- **7.2** Most inmates leave you alone.
+- **7.3** Some come to you for protection.
+- **7.4** And the guards have started to notice.
+- **7.5** GUARD 1 (whispering): What is wrong with that human?
+- **7.6** GUARD 2: Don't look at him. He remembers faces.
+- **7.7** WARDEN: Transfer four-one-seven to Level Nine.
+- **7.8** WARDEN: Let's see what the human is made of.
+- **7.9** Level Nine.
+- **7.10** Twenty times Earth's gravity, right next to the singularity.
+- **7.11** A place where even the toughest prisoners last a few weeks.
+- **7.12** The Warden isn't punishing you.
+- **7.13** He's trying to get rid of you.
+- **7.14** But you don't go alone.
+- **7.15** YOU: What are you doing?
+- **7.16** NOX: We requested a transfer. Turns out nobody ever asks to go down there, so they said yes immediately.
+- **7.17** YOU: This is a terrible idea.
+- **7.18** LYRA: Most of your ideas are. We're used to it.
+- **7.19** KAEL: Get in the elevator.
+- **7.20** For the next decades, you work at the edge of the singularity that powers the station.
+- **7.21** Gravity surges without warning.
+- **7.22** Machines explode.
+- **7.23** The temperature swings from freezing to burning in a single shift.
+- **7.24** Every day is a new way to die.
+- **7.25** And every day, you get a little harder to kill.
+- **7.26** NOX: Containment's failing! Everybody out! Now!
+- **7.29** Someone has to hold the containment field by hand while everyone else gets out.
+- **7.30** Nox knows what that means. So do you.
+- **7.31** YOU (still holding the beam): Nox! Leave it! We'll find another way!
+- **7.32** NOX (smiling, a little sad): There isn't one. I checked. Twice. That's my job.
+- **7.34** NOX: Everything's in there. The ship, the station, the records.
+- **7.35** NOX: You'll need a way home, remember? I built you one.
+- **7.36** YOU: NOX!
+- **7.39** He spent sixty years in Tartarus building things out of garbage.
+- **7.40** And the last thing he built was a way out… for everyone but himself.
+- **7.42** Nobody touches his tools.
+
+## PART 8 — THE PLAN (16:03–18:07)
+
+- **8.1** Year ninety-nine.
+- **8.2** On Earth, not even five years have passed.
+- **8.3** In here, you've lived almost a century.
+- **8.4** The prison kept your face exactly the same.
+- **8.5** The person behind it is someone else.
+- **8.6** For forty years, you've been studying what Nox left behind.
+- **8.7** A full map of the station.
+- **8.8** Every guard rotation.
+- **8.9** And the plans for a ship he spent decades hiding in plain sight, piece by piece, built to survive twenty G.
+- **8.10** Lyra can fly it.
+- **8.11** Kael knows every weapon on this station.
+- **8.12** And you?
+- **8.13** You're the one who makes sure nothing stands between them and the hangar.
+- **8.14** LYRA: Say we reach the ship. Say we get out. There are forty patrol ships out there.
+- **8.15** LYRA: I'm good, but I'm not that good.
+- **8.16** YOU: We don't fight them.
+- **8.17** YOU: We use that.
+- **8.18** KAEL: The singularity.
+- **8.19** YOU: Nox's ship was built for twenty G. Their patrol ships weren't.
+- **8.20** YOU: We crack the containment for ten seconds, the gravity spikes, and everything without Nox's engines gets stuck in place.
+- **8.21** YOU: We don't outrun them. We let the station hold them for us.
+- **8.22** For a hundred years, that black hole kept you inside.
+- **8.23** Now it's going to hold the door open.
+- **8.24** But escaping isn't enough.
+- **8.25** You need someone on Earth who will believe you.
+- **8.26** Lyra finds her.
+- **8.27** Elena Ruiz, an independent journalist who has spent years chasing a story nobody will publish: people disappearing without a trace.
+- **8.28** ELENA (typing, voice over): Who is this? How did you get this channel?
+- **8.29** YOU (typing back): Long story.
+- **8.30** LYRA: She types slow. YOU: She's not slow. We're fast.
+- **8.31** ELENA: I've got time.
+- **8.33** YOU (typing, smiling for the first time in years): Funny you should say that.
+
+## PART 9 — BREAKING TARTARUS (18:07–20:48)
+
+- **9.1** Year one hundred.
+- **9.2** For the first time since you arrived, every door between you and the sky is open.
+- **9.3** The guards were trained to control prisoners.
+- **9.4** Nobody trained them to fight someone who spent a hundred years learning their prison inside out.
+- **9.5** KAEL (over comm): Ship's warm! We're leaving with or without you!
+- **9.6** KAEL: Where are you?!
+- **9.7** YOU: Two minutes. Don't leave.
+- **9.8** KAEL: You said that a hundred years ago!
+- **9.9** YOU (small smile): And I'm still on time.
+- **9.10** WARDEN: Four-one-seven. On your knees.
+- **9.11** YOU: You first.
+- **9.17** WARDEN (breathing hard for the first time): You're property of this station. You belong here!
+- **9.18** SYSTEM: Corridor gravity: twenty G.
+- **9.20** WARDEN (leaning over you): Let's see you stand now, human.
+- **9.21** Twenty times Earth's gravity.
+- **9.22** The Warden thinks he just ended this fight.
+- **9.23** He has no idea that you spent forty-two years living in exactly this.
+- **9.25** YOU: That's it? This is what Level Nine feels like on a good day.
+- **9.29** You could finish him.
+- **9.30** A hundred years ago, you might have wanted to.
+- **9.31** Instead…
+- **9.32** YOU: I've spent enough time here.
+- **9.33** WARDEN: All units… hangar… stop him.
+- **9.35** KAEL: One hundred years late.
+- **9.36** YOU: I said two minutes. I never said whose minutes.
+- **9.37** LYRA: Now would be good!
+- **9.39** Nox built this ship for twenty G.
+- **9.40** The patrol fleet wasn't built for anything heavier than two.
+- **9.41** LYRA: Hold on to something!
+- **9.42** Tartarus was built so that nobody could ever escape.
+- **9.43** Its builders just never imagined someone would spend a hundred years learning how it works.
+- **9.44** For the first time in its history, Tartarus reports missing prisoners.
+
+## PART 10 — THE MAN WHO CAME BACK (20:48–24:40)
+
+- **10.1** On Earth, five years have passed.
+- **10.2** Your apartment belongs to someone else.
+- **10.3** Your employee file has been deleted.
+- **10.4** Most people have forgotten your name.
+- **10.5** The Director hasn't.
+- **10.6** He just thinks you're dead.
+- **10.7** After a century at twenty G, Earth feels like it's made of paper.
+- **10.8** You'll have to be very careful with doors.
+- **10.9** And hands. And people.
+- **10.10** ELENA: You're younger than I expected.
+- **10.11** YOU: I get that a lot.
+- **10.12** ELENA: I've spent five years trying to prove this story.
+- **10.13** YOU: I've spent a hundred.
+- **10.14** ELENA: …Okay. A hundred. Sure.
+- **10.15** Tomorrow the Director speaks at the biggest economic summit of the year.
+- **10.16** Every news network on Earth will be there.
+- **10.17** Millions of people watching live.
+- **10.18** You could leak the files anonymously, but Helix would call them fake.
+- **10.19** You could go to the police.
+- **10.20** You already know how that ends.
+- **10.21** So you decide to let the Director present the evidence himself.
+- **10.23** ELENA: What if they recognize you?
+- **10.24** YOU: That's the whole idea.
+- **10.26** DIRECTOR: We understand how hard these times are for ordinary families. Unfortunately, the global shortage of essential resources—
+- **10.27** YOU (from the back of the hall, not loud, but it carries): What shortage?
+- **10.28** DIRECTOR (polite smile): I'm sorry, sir, this isn't a question session—
+- **10.29** DIRECTOR: That's… not possible. You haven't aged a day.
+- **10.30** YOU: Funny. I feel about a hundred and twenty-two.
+- **10.31** DIRECTOR (to security, quietly): Remove him.
+- **10.32** Five years ago, you ran from his guards through his office.
+- **10.33** Today, you don't even slow down.
+- **10.34** DIRECTOR: Cut the broadcast! Cut it now!
+- **10.35** DIRECTOR: Thank you. Now, as I was saying—
+- **10.37** But this hall isn't the only place broadcasting anymore.
+- **10.38** Elena has already sent the files to newsrooms, hospitals and investigators in forty countries.
+- **10.39** And Lyra has added the matching records from the alien side.
+- **10.40** Two sources. Two worlds that never met.
+- **10.41** The same transactions. The same signatures.
+- **10.42** DIRECTOR (sweating): These are fabricated! This is an attack on our company!
+- **10.43** KAEL: Then explain why our records match yours. To the signature.
+- **10.44** For decades, the Director decided what people were allowed to see.
+- **10.45** Now he's surrounded by cameras he doesn't own.
+- **10.46** And there's no prison far enough away to send all of them.
+- **10.47** DIRECTOR: Do you have any idea who you're dealing with?
+- **10.48** YOU: Do you have any idea where I've been?
+- **10.50** Their armor cost billions.
+- **10.51** Their strength was stolen from other worlds.
+- **10.52** They're everything the Director bought with other people's suffering.
+- **10.53** But not one of them has spent a century learning how to survive.
+- **10.54** DIRECTOR: Wait. I can give you anything. Money. Technology. A new name. A new life.
+- **10.55** YOU: I had a name. I had a life. You took both.
+- **10.56** DIRECTOR: Then what do you want?
+- **10.57** YOU: I want everyone to know what you did.
+- **10.59** You could have killed him.
+- **10.60** You could have disappeared with his money.
+- **10.61** You could have become more powerful than the people who sent you away.
+- **10.62** But you didn't survive a hundred years just to become another one of them.
+- **10.63** The world doesn't change overnight.
+- **10.64** But for the first time in decades, the people responsible have to answer questions.
+- **10.65** And this time, the evidence isn't disappearing.
+
+## PART 11 — LEARNING TO LIVE (24:40–26:26)
+
+- **11.1** You've survived twenty times Earth's gravity.
+- **11.2** You've fought things that could tear a tank in half.
+- **11.3** You escaped a prison that was built to hold you forever.
+- **11.4** And somehow, ordering two coffees still makes your heart race.
+- **11.6** Kael went home.
+- **11.7** His people built a memorial for everyone the ships took, and his brother's name is carved at the very top.
+- **11.8** Lyra is flying again.
+- **11.9** Legally, this time. Mostly.
+- **11.10** And Nox?
+- **11.11** You keep him in your wallet.
+- **11.12** Some people deserve to see the world they helped fix.
+- **11.13** Even if the only way they can is by coming along with you.
+- **11.14** ELENA: Guess who.
+- **11.15** ELENA: Sorry, sorry. Have you been waiting long?
+- **11.16** YOU: Only five minutes.
+- **11.17** YOU: I think I'll survive.
+- **11.19** For a hundred years, every morning was about surviving until the next one.
+- **11.20** Every meal was about having enough strength for the next fight.
+- **11.21** Every friend was someone the prison could take away.
+- **11.23** But today, nobody is chasing you.
+- **11.24** Nobody is counting your steps.
+- **11.25** Nobody is calling you by a number.
+- **11.26** And for the first time in a hundred years… you have somewhere to be tomorrow.
+- **11.27** Not because you have to.
+- **11.28** Because you want to.
