@@ -1,0 +1,879 @@
+- id: c07_s001
+  beat: '7.1'
+  kind: narrator
+  lines:
+  - Year forty.
+  - You're not the weakest prisoner anymore.
+  dur: 4.0
+  shot: Macro on a fingernail, then a hard pull out down the corridor
+  src: 'a black finger with a light outline scratches one more line into the cell wall and closes a bundle of five. The camera rips backward out
+    of the cell: you (bald, lightning mark on the forehead, gray jumpsuit with "417" on the back, lines already thicker than in Part 4) walk across
+    the industrial ring carrying a reactor component the size of a car on one shoulder. The floor plates flex under each step and spring back.'
+  fx_note: 'white chalk on the wall beside the tally bundles writes itself: "YEAR 40". A white outline ghost of a car traces over the component,
+    then a chalk "≈ 1 CAR" on the floor beside your feet.'
+  sfx_note: 'scratch of the nail, then deep metal groans under the load, a steady heavy footstep rhythm. - Voice-over: Year forty. You''re not
+    the weakest prisoner anymore.'
+  transition: the component's shadow sweeps across the lens (shadow wipe) and lifts off on the cafeteria.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s002
+  beat: '7.2'
+  kind: narrator
+  lines:
+  - Most inmates leave you alone.
+  dur: 3.0
+  shot: Medium, camera gliding sideways past the cafeteria tables
+  src: prisoners in the line flatten themselves against the wall to let you pass. Grunt, the rock-skinned giant from Part 4, sees you, snaps his
+    tray behind his back so fast the gray paste flies off it and splats on the ceiling. He stares at the floor, the move you once learned from
+    him.
+  fx_note: a faint white outline ghost of the Part 4 moment (Grunt flicking a tiny you over the bench) flashes over the frame for half a second
+    and breaks apart.
+  sfx_note: 'tray clatter, paste splat, a nervous throat clear. - Voice-over: Most inmates leave you alone.'
+  transition: a drop of paste falls from the ceiling straight down past the lens (Whip-Pan following it) and lands in front of a kneeling prisoner.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s003
+  beat: '7.3'
+  kind: narrator
+  lines:
+  - Some come to you for protection.
+  dur: 3.0
+  shot: Low angle, quick push in
+  src: a four-armed prisoner and two insect inmates drop their rations at your feet like an offering. Behind them, a gang of thugs that was closing
+    in turns around and walks away. You push the rations back with one foot without breaking stride.
+  fx_note: speed lines on the thugs' hasty retreat.
+  sfx_note: 'shuffling feet, a hissing insect whisper of thanks. - Voice-over: Some come to you for protection.'
+  transition: the camera rises up to a ceiling security camera, which swivels to lock on you; the lens iris closes on us (Match Cut into the camera's
+    view).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s004
+  beat: '7.4'
+  kind: narrator
+  lines:
+  - And the guards have started to notice.
+  dur: 3.0
+  shot: Security camera POV, grainy feed, zooming
+  src: you, seen from above in green night-vision, set down the reactor component with one hand. Plates dent around its base. On the feed, a tracking
+    box sits on your head.
+  fx_note: 'on-screen camera overlay in the world: "SUBJECT 417 · THREAT: RECLASSIFIED", the word "LOW" crossed out by a red line.'
+  sfx_note: 'camera servo whine, a feed hum. - Voice-over: And the guards have started to notice.'
+  transition: feed static fills the frame (Particle Wipe of static dots) and clears on two guards behind a pillar.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s005
+  beat: '7.5'
+  kind: dialogue
+  lines:
+  - 'Guard 1: What is wrong with that human?'
+  dur: 3.0
+  shot: Two-shot, tight, handheld
+  src: two armored guards peek around a pillar at you. One raises his baton halfway out of reflex, then lowers it. In the background you bend
+    a crooked pipe back into shape with your bare hands while walking.
+  fx_note: a small white outline of the pipe's original bend overlaying the straightened one.
+  sfx_note: 'creaking metal, armor rustling. - Voice-over: GUARD 1 (whispering): What is wrong with that human?'
+  transition: the second guard grabs his partner's visor and twists it away; the whip of the head becomes a Whip-Pan.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s006
+  beat: '7.6'
+  kind: dialogue
+  lines:
+  - 'Guard 2: Don''t look at him. He remembers faces.'
+  dur: 3.0
+  shot: Close-up on the second guard, shallow focus
+  src: the guard keeps his own visor locked on the floor. Behind him, out of focus, you turn your head and look straight at them. Both guards
+    stiffen.
+  fx_note: a POV vignette tightens on the guards' side of the frame, pulsing once when your eyes land on them.
+  sfx_note: 'one heavy heartbeat, a nervous swallow through a helmet speaker. - Voice-over: GUARD 2: Don''t look at him. He remembers faces.'
+  transition: your eyes fill the frame and Match Cut to a red visor light igniting in the dark.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s007
+  beat: '7.7'
+  kind: dialogue
+  lines:
+  - 'Warden: Transfer four-one-seven to Level Nine.'
+  dur: 3.0
+  shot: Slow push in on the Warden from behind
+  src: 'a dark control room. The Warden stands in front of a dozen monitors, each one showing you: lifting, carrying, walking through a parting
+    crowd. His hydraulic fist closes and the console edge under it crumples.'
+  fx_note: the monitors' glow outlines his huge armor in green; his red visor narrows into a slit.
+  sfx_note: 'hydraulic hiss, bending metal, monitor hum. - Voice-over: WARDEN: Transfer four-one-seven to Level Nine.'
+  transition: he slams a stamp onto a transfer slip; Impact Frame on the stamp hit.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s008
+  beat: '7.8'
+  kind: dialogue
+  lines:
+  - 'Warden: Let''s see what the human is made of.'
+  dur: 3.0
+  shot: Insert, top-down on the transfer slip
+  src: 'the stamp lifts off: "417 → LEVEL 9", in the corner the Helix double-helix logo pressed into the paper. The slip is sucked into a pneumatic
+    tube and shoots away.'
+  fx_note: fresh ink smoke curling off the stamp.
+  sfx_note: 'stamp thud, a pneumatic whoosh. - Voice-over: WARDEN: Let''s see what the human is made of.'
+  transition: Whip-Pan following the slip through the tube, down, down, into the dark.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s009
+  beat: '7.9'
+  kind: narrator
+  lines:
+  - Level Nine.
+  dur: 2.0
+  shot: Extreme wide, vertical crash zoom down a shaft
+  src: the station's core shaft drops away beneath the camera. At the bottom, the black sphere of the singularity, wrapped in machinery and crawling
+    lightning.
+  fx_note: 'stencil letters on the shaft wall race past: "LEVEL 7… LEVEL 8… LEVEL 9".'
+  sfx_note: 'a falling wind roar, low thunder from below. - Voice-over: Level Nine.'
+  transition: a lightning arc snaps across the lens (Impact Frame flash) and leaves us on the floor of Level Nine.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s010
+  beat: '7.10'
+  kind: narrator
+  lines:
+  - Twenty times Earth's gravity, right next to the singularity.
+  dur: 4.0
+  shot: Low wide, floor level, slow push
+  src: a bolt dropped from a crane hits the floor and punches straight through the plate like a bullet. Steam hangs low and doesn't rise; it is
+    pressed flat to the floor.
+  fx_note: 'white chalk on the floor plate beside the hole: "20 G". A ghost blueprint of a human silhouette with twenty outline copies stacked
+    on its shoulders.'
+  sfx_note: 'a sharp crack of the bolt, a deep vibrating hum from the sphere. - Voice-over: Twenty times Earth''s gravity, right next to the singularity.'
+  transition: Particle Wipe of flattened steam rolling across the frame, revealing a wall board.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s011
+  beat: '7.11'
+  kind: narrator
+  lines:
+  - A place where even the toughest prisoners last a few weeks.
+  dur: 4.0
+  shot: Medium, track along a scratched metal board
+  src: 'an intake board for Level Nine: names of prisoners scratched into it, most of them already crossed out. A prisoner''s hand scratches out
+    one more as we pass. A huge rock-skinned convict drags himself past the board on his knees.'
+  fx_note: 'chalk under the board: "AVG. SURVIVAL: 3 WEEKS", with a tally of crossed-out names beside it.'
+  sfx_note: 'scraping metal, heavy dragging, a cough. - Voice-over: A place where even the toughest prisoners last a few weeks.'
+  transition: the scratch of the crossing-out line becomes a Match Cut to the line of the Warden's narrowing visor.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s012
+  beat: '7.12'
+  kind: narrator
+  lines:
+  - The Warden isn't punishing you.
+  dur: 3.0
+  shot: Close-up on the Warden's visor, reflections of the monitors
+  src: in the visor's reflection, you are led toward the Level Nine elevator in chains. The Warden turns off monitor after monitor with his fist,
+    smashing each one.
+  fx_note: glass shards and screen sparks fly at the lens.
+  sfx_note: 'screen crunches one after another, like a slow drum. - Voice-over: The Warden isn''t punishing you.'
+  transition: the last monitor shatters into the lens (Particle Wipe of glass).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s013
+  beat: '7.13'
+  kind: narrator
+  lines:
+  - He's trying to get rid of you.
+  dur: 3.0
+  shot: Medium on you at the elevator, camera tilting with a crate
+  src: a crate falls from a "careless" overhead crane straight at your head. You catch it one-handed without looking up and set it on the ground.
+    A guard on the gantry swears and walks away.
+  fx_note: a white outline trajectory of the crate's fall; a red guard visor glinting above.
+  sfx_note: 'the whoosh of the fall, a dead stop, a muttered curse. - Voice-over: He''s trying to get rid of you.'
+  transition: the crate's dust puffs out into a Particle Wipe; footsteps come through it from behind.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s014
+  beat: '7.14'
+  kind: narrator
+  lines:
+  - But you don't go alone.
+  dur: 3.0
+  shot: Over-the-shoulder, you in foreground, three silhouettes behind
+  src: 'through the dust, three figures walk up with bags on their shoulders: tall Kael with the scar and broken rank badge, slim Lyra with swept-back
+    fins and her pilot''s jacket, small Nox with goggles on his forehead and a wrench in his hand.'
+  fx_note: backlight from the corridor gives them hard white rims.
+  sfx_note: 'three sets of footsteps falling into one rhythm. - Voice-over: But you don''t go alone.'
+  transition: you spin round to face them; the turn becomes a Whip-Pan into the reverse shot.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s015
+  beat: '7.15'
+  kind: dialogue
+  lines:
+  - 'Kirito: What are you doing?'
+  dur: 2.0
+  shot: Medium, quick reverse shot
+  src: you stare at them, face shifting from calm to angry. Nox drops his bag and it lands with a heavy clank of tools.
+  fx_note: none.
+  sfx_note: 'tool clank. - Voice-over: YOU: What are you doing?'
+  transition: cut on motion as Nox pops up a transfer slip between two fingers.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s016
+  beat: '7.16'
+  kind: dialogue
+  lines:
+  - 'Nox: We requested a transfer. Turns out nobody ever asks to go down there, so they said yes immediately.'
+  dur: 5.0
+  shot: Close-up on Nox, camera bobbing with his gestures
+  src: 'Nox waves four transfer slips like a winning hand of cards; on each, the same stamp: "→ LEVEL 9". He talks fast, juggling the wrench in
+    his other hand.'
+  fx_note: the stamped "APPROVED" on the slips; a white outline tick mark flicks across each one.
+  sfx_note: 'paper flaps, wrench spinning, nervous chatter. - Voice-over: NOX: We requested a transfer. Turns out nobody ever asks to go down
+    there, so they said yes immediately.'
+  transition: Nox flicks one slip at you; it smacks into your chest and the camera Whip-Pans with it.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s017
+  beat: '7.17'
+  kind: dialogue
+  lines:
+  - 'Kirito: This is a terrible idea.'
+  dur: 3.0
+  shot: Medium on you, slip stuck to your chest
+  src: you peel the slip off, crush it in your fist, and it powders. Your angry face holds for a second.
+  fx_note: paper dust falling in a slow cone.
+  sfx_note: 'a dry crunch. - Voice-over: YOU: This is a terrible idea.'
+  transition: the dust falls through the frame and Lyra's hand catches a flake (Match Cut on the falling flake).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s018
+  beat: '7.18'
+  kind: dialogue
+  lines:
+  - 'Lyra: Most of your ideas are. We''re used to it.'
+  dur: 3.0
+  shot: Two-shot, Lyra leaning on the wall
+  src: Lyra blows the dust off her fingers into your face. Behind her, Kael is already hammering the elevator call button with one big knuckle.
+  fx_note: a small puff of dust in front of your face.
+  sfx_note: 'a soft puff, the elevator button beeping. - Voice-over: LYRA: Most of your ideas are. We''re used to it.'
+  transition: the elevator doors open behind them; light spills across the floor (light wipe).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s019
+  beat: '7.19'
+  kind: dialogue
+  lines:
+  - 'Kael: Get in the elevator.'
+  dur: 2.0
+  shot: Medium, Kael in the doorway
+  src: Kael grabs you by the collar and throws you into the elevator, the way he once lifted you against the wall in Part 4, but this time you
+    land on your feet.
+  fx_note: a white arc of the throw.
+  sfx_note: 'a thump, a grunt. - Voice-over: KAEL: Get in the elevator.'
+  transition: the doors slam shut on the lens; Impact Frame on the slam.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s020
+  beat: '7.20'
+  kind: narrator
+  lines:
+  - For the next decades, you work at the edge of the singularity that powers the station.
+  dur: 5.0
+  shot: Wide, the elevator doors opening, slow push in
+  src: 'the doors grind open on a glowing hell: machinery bolted around the black sphere, lightning crawling along the walls, steam everywhere.
+    The four of you step out together; the floor groans and dents under every foot. You roll your neck once.'
+  fx_note: heat haze, lightning branches, a white ghost blueprint of the singularity's rings bending the light.
+  sfx_note: 'a rolling thunder, groaning metal, hissing steam. - Voice-over: For the next decades, you work at the edge of the singularity that
+    powers the station.'
+  transition: the floor drops under them; Whip-Pan downward with the gravity.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s021
+  beat: '7.21'
+  kind: narrator
+  lines:
+  - Gravity surges without warning.
+  dur: 3.0
+  shot: Medium, shaky, the camera itself slammed downward
+  src: a gravity surge hits mid-step. Every tool on the workbenches slaps flat. Kael and Lyra drop to a knee; you catch a falling prisoner by
+    the arm before he hits the floor and swing him onto a ledge in one smooth arc.
+  fx_note: a wall gauge needle jumps from "20 G" to "27 G"; downward speed lines across the frame.
+  sfx_note: 'a deep bass thump, clattering tools. - Voice-over: Gravity surges without warning.'
+  transition: an engine housing behind you bulges; Impact Frame as it bursts.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s022
+  beat: '7.22'
+  kind: narrator
+  lines:
+  - Machines explode.
+  dur: 2.0
+  shot: Wide, explosion
+  src: a turbine explodes. You spin and kick a flying slab of housing back into the wall where it sticks like a dart.
+  fx_note: fire bloom, debris with speed lines.
+  sfx_note: 'a blast, a heavy clang. - Voice-over: Machines explode.'
+  transition: the fire flash turns white and freezes (Match Cut from fire to frost).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s023
+  beat: '7.23'
+  kind: narrator
+  lines:
+  - The temperature swings from freezing to burning in a single shift.
+  dur: 4.0
+  shot: 'Medium, split light: blue on one side, orange on the other'
+  src: frost grows over your shoulders as you lift a pipe; the same shift, the pipe glows red and steam bursts off your skin. Nox wipes frost
+    off his goggles, then fans himself with them.
+  fx_note: a wall thermometer in frame swinging from "−80" to "+90".
+  sfx_note: 'ice crackle, then a steam hiss. - Voice-over: The temperature swings from freezing to burning in a single shift.'
+  transition: steam fills the frame (Particle Wipe) and blows away on a fight.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s024
+  beat: '7.24'
+  kind: narrator
+  lines:
+  - Every day is a new way to die.
+  dur: 3.0
+  shot: Fast cuts, one hit per cut
+  src: a crazed Level Nine inmate swings a chain at your head. You duck, step in, redirect the chain around his own arm, and drop him without
+    hitting him. A falling crane hook misses Lyra by a hand; you shove her clear with your palm.
+  fx_note: white strike arcs, an outline path of the hook.
+  sfx_note: 'chain whistle, a thud, a hook slamming the floor. - Voice-over: Every day is a new way to die.'
+  transition: the hook's impact shakes the camera into a Whip-Pan to the cell wall.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s025
+  beat: '7.25'
+  kind: narrator
+  lines:
+  - And every day, you get a little harder to kill.
+  dur: 4.0
+  shot: Close-up, time-lapse on the wall by your Level Nine bunk
+  src: your fingernail scratches tally marks in a blur, bundle after bundle; between scratches your arm grows thicker, the light outline of your
+    body sharper. Scars appear on the knuckles and fade.
+  fx_note: 'white chalk above the tally rows rolls up: "YEAR 41… 48… 53… 57" and stops.'
+  sfx_note: 'scratching that speeds up into a buzz, then stops dead. - Voice-over: And every day, you get a little harder to kill.'
+  transition: the "57" chalk cracks right through the middle as the wall splits (Impact Frame on the crack).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s026
+  beat: '7.26'
+  kind: dialogue
+  lines:
+  - 'Nox: Containment''s failing! Everybody out! Now!'
+  dur: 4.0
+  shot: Wide, handheld, red alarm strobes
+  src: the black sphere pulses. A containment ring cracks with a sound like ice breaking. Huge sections of ceiling start to fall. Nox runs past
+    the camera waving his arms, goggles bouncing.
+  fx_note: a white outline of the containment ring with a red crack spreading through it; falling debris with speed lines.
+  sfx_note: 'ice-cracking groan, alarms, falling steel. - Voice-over: NOX: Containment''s failing! Everybody out! Now!'
+  transition: Whip-Pan following a falling support beam.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s027
+  beat: '7.27'
+  kind: action
+  lines: []
+  dur: 4.0
+  shot: Low angle, slow motion at the catch
+  src: the support beam drops toward a group of trapped prisoners. You dive in under it and catch it on your shoulders. Your knees punch into
+    the floor plates and they fold around them. The prisoners look up at you, frozen.
+  fx_note: 'Impact Frame for 3 frames at the catch; a chalk note on the beam: "40 T"; floor plates cracking out in a star.'
+  sfx_note: 'the vacuum before the catch, then a crushing bass thud. - Voice-over: (silent)'
+  transition: a hard push in on your face (crash zoom).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s028
+  beat: '7.28'
+  kind: action
+  lines: []
+  dur: 3.0
+  shot: Close-up on your face, then a fast lateral track under the beam
+  src: teeth clenched, veins standing out, angry expression locked. Under your arms, Kael and Lyra drag prisoners out one after another, sliding
+    them across the floor like sacks.
+  fx_note: POV vignette pulsing at the edges with each drag.
+  sfx_note: 'your breath through teeth, scraping bodies, creaking beam. - Voice-over: (silent)'
+  transition: Whip-Pan across the chamber to the emergency panel.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s029
+  beat: '7.29'
+  kind: narrator
+  lines:
+  - Someone has to hold the containment field by hand while everyone else gets out.
+  dur: 5.0
+  shot: Medium on Nox at the emergency panel, slow push in
+  src: 'Nox slaps the panel; a red read-out flashes. He reads it. His ears drop. A manual lever beside it glows: it can only be held from inside
+    the chamber.'
+  fx_note: 'the panel display in frame: "MANUAL HOLD REQUIRED · OPERATOR: 1"; a white outline of the blast barrier that will drop between him
+    and everyone else.'
+  sfx_note: 'a slow warning beep under the alarm. - Voice-over: Someone has to hold the containment field by hand while everyone else gets out.'
+  transition: Match Cut from Nox's drooping ear to the curve of your lowered head under the beam.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s030
+  beat: '7.30'
+  kind: narrator
+  lines:
+  - Nox knows what that means.
+  - So do you.
+  dur: 3.0
+  shot: Two-shot across the chamber, rack focus
+  src: focus snaps from Nox's back to your face and back. You both understand at the same time. Debris keeps falling between you.
+  fx_note: falling sparks drawing vertical lines between the two of you.
+  sfx_note: 'one heartbeat under the alarm. - Voice-over: Nox knows what that means. So do you.'
+  transition: your shout carries a shockwave of dust off the beam (Particle Wipe).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s031
+  beat: '7.31'
+  kind: dialogue
+  lines:
+  - 'Kirito: Nox! Leave it! We''ll find another way!'
+  dur: 4.0
+  shot: Medium on you, still holding the beam
+  src: you shove the beam up another inch and roar across the chamber. The last trapped prisoner scrambles out from under your legs.
+  fx_note: dust shaken off the beam in a ring.
+  sfx_note: 'your voice echoing, groaning metal. - Voice-over: YOU (still holding the beam): Nox! Leave it! We''ll find another way!'
+  transition: Whip-Pan to Nox turning around.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s032
+  beat: '7.32'
+  kind: dialogue
+  lines:
+  - 'Nox: There isn''t one. I checked. Twice. That''s my job.'
+  dur: 5.0
+  shot: Close-up on Nox, gentle handheld
+  src: Nox smiles, a little sad, and taps the panel twice with his wrench, as if checking his own math. Behind him the sphere pulses brighter.
+  fx_note: 'a white chalk scrawl of his calculation on the panel: two ticks, both circled.'
+  sfx_note: 'two small taps of the wrench. - Voice-over: NOX (smiling, a little sad): There isn''t one. I checked. Twice. That''s my job.'
+  transition: Nox's hand goes into his pocket and the camera dives in with it (Match Cut into the pocket's darkness).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s033
+  beat: '7.33'
+  kind: action
+  lines: []
+  dur: 3.0
+  shot: Slow motion, the cube's flight across the chamber
+  src: Nox throws a small metal cube covered in scratches and hand-drawn doodles (a tiny smiling robot among them). It tumbles across the chamber
+    over falling debris; Lyra leaps and snatches it out of the air.
+  fx_note: a white outline arc of the throw; the doodles catch the red light.
+  sfx_note: 'the vacuum hush of slow motion, then a sharp snap of the catch. - Voice-over: (silent)'
+  transition: Match Cut from the cube in Lyra's fist to Nox's empty fist lowering.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s034
+  beat: '7.34'
+  kind: dialogue
+  lines:
+  - 'Nox: Everything''s in there. The ship, the station, the records.'
+  dur: 4.0
+  shot: Medium on Nox, the panel light flickering on his face
+  src: Nox grips the manual lever with both hands and pulls it down; his feet slide on the floor from the force. The ceiling stops falling over
+    the exit.
+  fx_note: a blue containment ripple pushes back the red cracks in the outline ring.
+  sfx_note: 'a huge lever clunk, the crack sound stopping. - Voice-over: NOX: Everything''s in there. The ship, the station, the records.'
+  transition: a whip of light from the ring sweeps the frame (light wipe) to the exit.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s035
+  beat: '7.35'
+  kind: dialogue
+  lines:
+  - 'Nox: You''ll need a way home, remember? I built you one.'
+  dur: 4.0
+  shot: Wide, the exit, everyone running
+  src: you drop the beam behind the last prisoner. Kael grabs you by the arm and drags you toward the exit; you fight him off and turn back.
+  fx_note: the beam's slam throws up a ring of dust.
+  sfx_note: 'a slam, running feet. - Voice-over: NOX: You''ll need a way home, remember? I built you one.'
+  transition: a hard push in as you turn back.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s036
+  beat: '7.36'
+  kind: dialogue
+  lines:
+  - 'Kirito: NOX!'
+  dur: 2.0
+  shot: Close-up on you, angry face
+  src: you lunge back toward the chamber, one arm outstretched.
+  fx_note: POV vignette slamming inward.
+  sfx_note: 'your shout cracking. - Voice-over: YOU: NOX!'
+  transition: an emergency barrier slams down between you and the lens; Impact Frame on the slam.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s037
+  beat: '7.37'
+  kind: action
+  lines: []
+  dur: 4.0
+  shot: Through scorched glass, static camera pushing slowly in
+  src: your fists pound the barrier; the glass stars but holds. Behind it, Nox turns, gives a small two-finger salute (the same one Kael uses),
+    then turns back to the panel.
+  fx_note: frost and soot on the glass; each of your punches leaves a white crack ring.
+  sfx_note: 'muffled punches, an alarm drowned to nothing. - Voice-over: (silent)'
+  transition: the light behind Nox flares white and eats the frame (white-out wipe).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s038
+  beat: '7.38'
+  kind: action
+  lines: []
+  dur: 3.0
+  shot: Full white, then outlines bleeding back
+  src: a white flash swallows the chamber behind the barrier. Only your silhouette and Kael's hand on your shoulder read as black outlines on
+    the white.
+  fx_note: a slow outward ripple; the music cuts out entirely.
+  sfx_note: 'only a high, thin ringing. - Voice-over: (silent)'
+  transition: the white fades down into the glow of a soldering iron (Match Cut on light).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s039
+  beat: '7.39'
+  kind: narrator
+  lines:
+  - He spent sixty years in Tartarus building things out of garbage.
+  dur: 5.0
+  shot: Slow track along Nox's workbench
+  src: 'a gallery of Nox''s junk creations: the vacuum cleaner with fists, the forklift with an attitude, a half-finished drone. One by one their
+    little status lights go dark as the camera passes.'
+  fx_note: 'a chalk scrawl on the bench edge in Nox''s hand: "60 YRS OF JUNK – STILL WORKS".'
+  sfx_note: 'the ringing fading, soft power-down chirps. - Voice-over: He spent sixty years in Tartarus building things out of garbage.'
+  transition: the last status light dims and Match Cuts to the cube's indicator light blinking on in Lyra's palm.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s040
+  beat: '7.40'
+  kind: narrator
+  lines:
+  - And the last thing he built was a way out… for everyone but himself.
+  dur: 5.0
+  shot: Close-up on the cube in Lyra's palm, slow push in
+  src: the scratched cube blinks once and projects a tiny white outline of a ship, unfinished, one engine missing. Lyra's fingers close around
+    it.
+  fx_note: the outline ship turning slowly, a thin hologram line ending in the word "EXIT".
+  sfx_note: 'a single soft beep. - Voice-over: And the last thing he built was a way out… for everyone but himself.'
+  transition: her fingers close over the light (iris wipe to black and up on the workshop).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s041
+  beat: '7.41'
+  kind: action
+  lines: []
+  dur: 5.0
+  shot: Wide, slow lateral track around the table
+  src: the workshop, days later. Three of you sit at a table with a fourth, empty stool. Lyra's hand drifts toward Nox's screwdriver, then stops.
+    Kael pushes a bowl of paste in front of the empty stool out of habit, freezes, and leaves it there. You flex your bruised knuckles slowly.
+  fx_note: the tally wall behind you in soft focus; one bundle is crossed through.
+  sfx_note: 'a bowl scraping on metal, then quiet. - Voice-over: (silent)'
+  transition: a rack focus to the bench where a small light blinks.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s042
+  beat: '7.42'
+  kind: narrator
+  lines:
+  - Nobody touches his tools.
+  dur: 4.0
+  shot: Close-up on the bench, slow pull out
+  src: Nox's tools lie exactly where he left them. His broken guard drone sits among them, beeping softly, turning its little head toward the
+    door, waiting for him.
+  fx_note: a thin layer of dust settling on the tools; a white outline of Nox's hand hovering over the screwdriver, fading.
+  sfx_note: 'the drone''s soft beep, repeating. - Voice-over: Nobody touches his tools.'
+  transition: the drone's red eye blinks and Match Cuts into the red second hand of a cracked mirror clock in Part 8.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null

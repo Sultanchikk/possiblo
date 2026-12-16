@@ -1,0 +1,701 @@
+- id: c04_s001
+  beat: '4.1'
+  kind: dialogue
+  lines:
+  - 'Guard: Species?'
+  dur: 3.0
+  shot: Extreme wide, crane rising inside a huge circular hall
+  src: 'cells stacked twenty floors high in a ring. Hundreds of alien prisoners lean over the railings to look down at the new arrival: four-armed,
+    rock-skinned, insect-like. He walks in, small and thin in a gray jumpsuit with "417" on the back; each step lands heavy, knees trembling,
+    but he keeps moving. A bored guard types at a desk.'
+  fx_note: 'a floor counter painted on the hall: "INTAKE TODAY: 1".'
+  sfx_note: 'hundreds of murmuring voices echoing, his steps thudding too loud. - Voice-over: GUARD (bored, typing): Species?'
+  transition: snap zoom down to his face.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s002
+  beat: '4.2'
+  kind: dialogue
+  lines:
+  - 'Kirito: Human.'
+  dur: 2.0
+  shot: Close-up, the hero
+  src: calm face, chin up, sweat on the bald head from the heavy air.
+  fx_note: a thin white outline ghost of an ordinary human flashes beside him, tiny against the twenty-floor ring.
+  sfx_note: 'silence for a beat. - Voice-over: YOU: Human.'
+  transition: Whip-Pan up the railings as the laughter starts.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s003
+  beat: '4.3'
+  kind: dialogue
+  lines:
+  - 'Guard: Another one. Give him a week.'
+  dur: 3.0
+  shot: Wide, the railings shaking with laughter
+  src: the guard snorts. Somewhere above, prisoners laugh and bang on the railings; a rock-skinned one drops a pebble that hits the hero's shoulder.
+  fx_note: 'the guard''s screen inside the frame: "HUMAN · EST. SURVIVAL: 7 DAYS".'
+  sfx_note: 'laughter, metal banging, a pebble tick. - Voice-over: GUARD: Another one. Give him a week.'
+  transition: a red light sweeps across the hall; the camera follows it up (tilt).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s004
+  beat: '4.4'
+  kind: dialogue
+  lines:
+  - 'Warden: Number four-one-seven. Names are for people with a future.'
+  dur: 5.0
+  shot: Low angle to a balcony, slow push
+  src: on a balcony overhead stands the Warden, huge in mechanical armor. His red visor holds on the hero for one second, then moves on, uninterested.
+    Pistons hiss as he turns away. In the corner of the balcony railing, the Helix logo stamped in the steel (anchor 3).
+  fx_note: a white target bracket flashes on the hero from the visor's point of view, then clears.
+  sfx_note: 'hydraulic hiss, the Warden''s flat metallic voice echoing across the hall. - Voice-over: WARDEN: Number four-one-seven. Names are
+    for people with a future.'
+  transition: 'Match Cut: the red visor dot becomes a red laser engraving "417" onto a plate.'
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s005
+  beat: '4.5'
+  kind: narrator
+  lines:
+  - That's how you lose your name.
+  - The next thing you notice is the gravity.
+  dur: 5.0
+  shot: Close-up, a laser burning out a name
+  src: a laser burns his name off his file plate letter by letter and replaces it with "417". Then a guard shoves a cafeteria tray into his hands.
+  fx_note: the letters of his name turning to smoke.
+  sfx_note: 'a laser sizzle, then a clatter of a tray. - Voice-over: That''s how you lose your name. The next thing you notice is the gravity.'
+  transition: the tray drops out of frame; Whip-Pan following its fall.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s006
+  beat: '4.6'
+  kind: narrator
+  lines:
+  - Tartarus runs at twice Earth's gravity.
+  dur: 4.0
+  shot: Medium, the tray yanking his arm down
+  src: he lifts the tray; his arm drops as if it holds a brick, the soup jumps and splashes. He grabs it with both hands and hauls it up again,
+    shoulders straining.
+  fx_note: 'chalk on the floor between his feet: "2G", and a white outline ghost of a second tray stacked on top of the real one.'
+  sfx_note: 'a deep heavy thunk, soup splash. - Voice-over: Tartarus runs at twice Earth''s gravity.'
+  transition: pull back as he starts walking (camera move cut).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s007
+  beat: '4.7'
+  kind: narrator
+  lines:
+  - Every step feels like you're carrying someone on your back.
+  dur: 4.0
+  shot: Side track, walking across the cafeteria
+  src: he walks across the cafeteria and every step presses his soles into the floor plates. A white outline ghost of a second man rides on his
+    back, arms around his neck.
+  fx_note: the ghost passenger outline, swaying with each step.
+  sfx_note: 'heavy, slow footsteps. - Voice-over: Every step feels like you''re carrying someone on your back.'
+  transition: Whip-Pan to a table of huge prisoners.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s008
+  beat: '4.8'
+  kind: narrator
+  lines:
+  - And the other prisoners?
+  - Most of them grew up on planets heavier than this.
+  dur: 5.0
+  shot: Medium, a table of heavyweights
+  src: a table of rock-skinned and armored prisoners eat with ease; one tosses a full tray into the air and catches it with a finger. Another
+    arm-wrestles and slams his opponent's hand through the table top.
+  fx_note: 'chalk on the floor under their table: "HOME WORLD 4G · 6G · 9G", one number under each prisoner.'
+  sfx_note: 'a table cracking, laughter. - Voice-over: And the other prisoners? Most of them grew up on planets heavier than this.'
+  transition: a sheet of paper blows off the table and flies to the lens (Particle Wipe of paper).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s009
+  beat: '4.9'
+  kind: narrator
+  lines:
+  - To them, you're made of paper.
+  dur: 3.0
+  shot: Close-up, the hero; paper outline
+  src: he sits down with his tray. For a moment his whole body flattens into a white paper cut-out outline that flutters in the breath of the
+    prisoner beside him.
+  fx_note: the white paper-outline overlay on his figure.
+  sfx_note: 'a paper rustle. - Voice-over: To them, you''re made of paper.'
+  transition: a huge shadow falls across the frame and darkens it (shadow wipe).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s010
+  beat: '4.10'
+  kind: dialogue
+  lines:
+  - 'Kirito: Hey. That''s mine.'
+  dur: 3.0
+  shot: Low angle, a giant hand taking the tray
+  src: a massive rock-skinned prisoner (Grunt) plucks the tray out of his hands like a napkin. The hero stands up to face him; his head reaches
+    Grunt's belt.
+  fx_note: a white outline ghost of the hero's height against Grunt, with a chalk "×3" on the floor.
+  sfx_note: 'gravel-like grinding of Grunt''s skin. - Voice-over: YOU: Hey. That''s mine.'
+  transition: Grunt's finger fills the frame (body wipe).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s011
+  beat: '4.11'
+  kind: action
+  lines: []
+  dur: 2.0
+  shot: Medium, the flick
+  src: Grunt flicks him with one finger. The hero flies backward over the bench in a clean arc, spins once and lands on the floor sliding.
+  fx_note: Impact Frame for 2 frames on the flick; a white outline of the flight arc.
+  sfx_note: 'a cartoonishly small "tik", then a heavy crash. - Voice-over: (silent)'
+  transition: Whip-Pan back to Grunt.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s012
+  beat: '4.12'
+  kind: dialogue
+  lines:
+  - 'Grunt: Was.'
+  dur: 2.0
+  shot: Close-up, Grunt eating from the tray
+  src: Grunt tips the whole tray into his mouth in one swallow.
+  fx_note: crumbs fall in slow motion; Grunt's thumbnail scratches a chalk tally "1" into the table, his tray count.
+  sfx_note: 'a deep gulp. - Voice-over: GRUNT: Was.'
+  transition: cut on motion as the empty tray is thrown and spins into the next shot.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s013
+  beat: '4.13'
+  kind: narrator
+  lines:
+  - Your first fight in Tartarus lasts about two seconds.
+  dur: 4.0
+  shot: Quick montage, fight one
+  src: the hero, back on his feet, swings a punch at a four-armed prisoner; two of the four arms catch his fist, the other two lift him and throw
+    him into a wall. He bounces off and slides down.
+  fx_note: 'a chalk stopwatch on the wall: "0:02".'
+  sfx_note: 'a comedic thud. - Voice-over: Your first fight in Tartarus lasts about two seconds.'
+  transition: Impact Frame on the wall hit.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s014
+  beat: '4.14'
+  kind: narrator
+  lines:
+  - Your second fight lasts one.
+  dur: 2.0
+  shot: Quick montage, fight two
+  src: he steps up to an insect prisoner; it swats him with one wing and he spins off-frame.
+  fx_note: 'a chalk stopwatch: "0:01".'
+  sfx_note: 'a quieter thud. - Voice-over: Your second fight lasts one.'
+  transition: Whip-Pan following his spin.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s015
+  beat: '4.15'
+  kind: narrator
+  lines:
+  - 'By the end of the first week, you''ve learned the most important skill in prison: looking at the floor.'
+  dur: 6.0
+  shot: Quick montage, the third humiliation, then the floor
+  src: 'a prisoner just looks at him and he steps aside to let him pass. Then a series of fast shots of him in queues, corridors and the work
+    line: eyes always down on the floor plates, while feet of every shape stomp past.'
+  fx_note: 'a chalk stopwatch with no time left: "0:00". The floor plates come with painted numbers he stares at: "7, 7, 7".'
+  sfx_note: 'the thuds get quieter, ending in silence. - Voice-over: By the end of the first week, you''ve learned the most important skill in
+    prison: looking at the floor.'
+  transition: 'Match Cut: the floor plate he stares at becomes the gray wall of his cell.'
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s016
+  beat: '4.16'
+  kind: dialogue
+  lines:
+  - 'Kael: Eat.'
+  dur: 4.0
+  shot: Medium, his cell at night, slow push
+  src: 'he sits in the corner holding his ribs, staring at the wall. With a bent spoon he scratches marks into the gray paint: one, two… seven.
+    The very first tally marks on the wall (anchor 2). A piece of bread flies through the bars and bounces off his head into his lap.'
+  fx_note: the seven fresh scratches glow faintly white in the dark.
+  sfx_note: 'the scrape of the spoon, a soft bread thump. - Voice-over: VOICE (from outside): Eat.'
+  transition: Whip-Pan to the bars.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s017
+  beat: '4.17'
+  kind: dialogue
+  lines:
+  - 'Kirito: Why are you helping me?'
+  dur: 4.0
+  shot: Low angle through the bars, slow tilt up
+  src: 'a tall alien leans on the bars of the cell opposite: long limbs, a scar across his left eye, a broken rank badge on his chest. The hero
+    slowly stands, bread in hand.'
+  fx_note: the dim corridor light cuts a stripe across Kael's scar.
+  sfx_note: 'distant snoring, a drip. - Voice-over: YOU: Why are you helping me?'
+  transition: rack focus onto Kael's face.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s018
+  beat: '4.18'
+  kind: dialogue
+  lines:
+  - 'Kael: I''m not helping you. Watching you starve is annoying, and my cell faces yours.'
+  dur: 5.0
+  shot: Close-up, Kael
+  src: Kael doesn't look at him; he points with his chin at his own cell, directly across the corridor. Then he turns his back and sits down.
+  fx_note: chalk arrows on the corridor floor linking the two cell doors.
+  sfx_note: 'his heavy sit-down on the bunk. - Voice-over: KAEL: I''m not helping you. Watching you starve is annoying, and my cell faces yours.'
+  transition: push into Kael's broken badge.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s019
+  beat: '4.19'
+  kind: narrator
+  lines:
+  - His name is Kael.
+  dur: 2.0
+  shot: Macro, the broken rank badge
+  src: the badge is cracked in half, held by one pin.
+  fx_note: a glint across the crack.
+  sfx_note: 'a faint metal tink. - Voice-over: His name is Kael.'
+  transition: 'Match Cut: the badge becomes the same badge on a full military uniform, in a memory.'
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s020
+  beat: '4.20'
+  kind: narrator
+  lines:
+  - Former military commander.
+  dur: 3.0
+  shot: 'Memory, white outline style: Kael commanding troops'
+  src: Kael in full uniform, badge intact, swings his arm forward and a column of soldiers charges behind him.
+  fx_note: the whole memory drawn in thin white outlines on black.
+  sfx_note: 'a distant war drum. - Voice-over: Former military commander.'
+  transition: Whip-Pan with the charge.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s021
+  beat: '4.21'
+  kind: narrator
+  lines:
+  - Sentenced to forever after he attacked a government facility on his home world.
+  dur: 5.0
+  shot: Memory, Kael smashing into a government facility
+  src: Kael alone tears a blast door off a government building, throws it aside and kicks down three guards one after the other with clean, fluid
+    kicks.
+  fx_note: Impact Frame on the door tear; white outlines of flying debris.
+  sfx_note: 'screaming metal, an explosion. - Voice-over: Sentenced to forever after he attacked a government facility on his home world.'
+  transition: the memory shatters into white particles (Particle Wipe) back to the cell corridor.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s022
+  beat: '4.22'
+  kind: narrator
+  lines:
+  - He doesn't like humans.
+  - He likes you even less.
+  dur: 4.0
+  shot: Medium, Kael on his bunk
+  src: Kael glances at the hero across the corridor, scowls and spits through the bars.
+  fx_note: a faint white outline sneer drawn over Kael's silhouette, gone in a blink.
+  sfx_note: 'a dry "tch". - Voice-over: He doesn''t like humans. He likes you even less.'
+  transition: push into the hero's eyes.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s023
+  beat: '4.23'
+  kind: narrator
+  lines:
+  - You just don't know why yet.
+  dur: 3.0
+  shot: Close-up, the hero eating the bread
+  src: 'he tears the bread in half and eats, watching Kael. Behind him, the wall''s tally marks multiply in fast motion: seven, then fifteen,
+    then twenty-five.'
+  fx_note: the tally marks scratch themselves onto the wall in a fast time-lapse (anchor 2).
+  sfx_note: 'quick scratching sounds. - Voice-over: You just don''t know why yet.'
+  transition: 'Match Cut: the last tally mark becomes the line of a guard''s stylus on a table.'
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s024
+  beat: '4.24'
+  kind: dialogue
+  lines:
+  - 'Kael: You''re from Earth.'
+  dur: 4.0
+  shot: Medium, the work line; a file slapped down
+  src: days later, in the work line. A guard drops a prisoner file on a table; it lights up. Kael, next in line, glances at the screen; his face
+    changes.
+  fx_note: 'the file inside the frame: "417 · CRIME: SECTOR NINE BIOLOGICAL EXPORTS" with the Helix logo in the corner (anchor 3).'
+  sfx_note: 'a slap, a scanner beep. - Voice-over: KAEL: You''re from Earth.'
+  transition: Whip-Pan to the hero.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s025
+  beat: '4.25'
+  kind: dialogue
+  lines:
+  - 'Kirito: Yeah.'
+  dur: 2.0
+  shot: Close-up, the hero
+  src: he shrugs, hauling a chain of cargo.
+  fx_note: the chain links strain against his forearms; chalk "2G" on the floor under his feet.
+  sfx_note: 'clinking chain. - Voice-over: YOU: Yeah.'
+  transition: Kael steps into frame and blocks the light (body wipe).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s026
+  beat: '4.26'
+  kind: dialogue
+  lines:
+  - 'Kael: Sector Nine. Biological exports. That was you?'
+  dur: 4.0
+  shot: Low angle, Kael towering
+  src: Kael stands over him, scar eye twitching. The file's glow lights his face from below.
+  fx_note: the words "SECTOR NINE" reflected in his eye.
+  sfx_note: 'the hum of the screen. - Voice-over: KAEL: Sector Nine. Biological exports. That was you?'
+  transition: Whip-Pan back to the hero.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s027
+  beat: '4.27'
+  kind: dialogue
+  lines:
+  - 'Kirito: No. I don''t even know what that—'
+  dur: 3.0
+  shot: Medium, the hero backing up
+  src: he drops the chain, hands up, shaking his head.
+  fx_note: white motion arcs trail his raised hands.
+  sfx_note: 'the chain clanging to the floor. - Voice-over: YOU: No. I don''t even know what that—'
+  transition: Kael's hand shoots into frame and the camera jerks up with the hero (motion cut).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s028
+  beat: '4.28'
+  kind: action
+  lines: []
+  dur: 4.0
+  shot: Medium, the hero pinned to the wall
+  src: Kael grabs him by the collar and lifts him off the ground with one arm, slamming him against the wall; a panel dents behind his back. His
+    feet dangle.
+  fx_note: Impact Frame for 2 frames on the slam; dust falls from the dent.
+  sfx_note: 'a heavy thud, the creak of metal. - Voice-over: (silent)'
+  transition: extreme push into Kael's eye.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s029
+  beat: '4.29'
+  kind: dialogue
+  lines:
+  - 'Kael: My little brother was on one of those ships. He never came home.'
+  dur: 5.0
+  shot: Extreme close-up, Kael's scarred eye
+  src: his voice drops to almost nothing. The scarred eye trembles.
+  fx_note: 'a ghost image in his pupil: a young alien waving from a ship''s ramp, drawn in white outline.'
+  sfx_note: 'all background sound drains away. - Voice-over: KAEL (quiet, which is worse than shouting): My little brother was on one of those
+    ships. He never came home.'
+  transition: Match Cut from Kael's eye to the hero's eye.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s030
+  beat: '4.30'
+  kind: dialogue
+  lines:
+  - 'Kirito: Then… we''re looking for the same people.'
+  dur: 4.0
+  shot: Extreme close-up, the hero's eye, then pull back
+  src: his face turns from scared to angry; he doesn't look away, even with his feet off the floor.
+  fx_note: POV vignette pulsing at the edges from lack of air.
+  sfx_note: 'his strained breath. - Voice-over: YOU (struggling for breath): Then… we''re looking for the same people.'
+  transition: 'cut on motion: Kael''s grip tightens.'
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s031
+  beat: '4.31'
+  kind: action
+  lines: []
+  dur: 3.0
+  shot: Medium, two-shot
+  src: Kael's grip tightens; his eyes flick to the file, then back to the hero. Then he lets go and the hero drops, landing on his feet and catching
+    himself on one knee.
+  fx_note: a chalk "2G" under his landing; dust jumps around his knee.
+  sfx_note: 'a thump. - Voice-over: (silent)'
+  transition: Whip-Pan to Kael walking off.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s032
+  beat: '4.32'
+  kind: dialogue
+  lines:
+  - 'Kael: If you''re lying, I''ll know. And then I won''t bring you bread anymore.'
+  dur: 5.0
+  shot: Medium, Kael's back
+  src: Kael picks up the dropped cargo chain one-handed, tosses it back to the hero, and walks away.
+  fx_note: a white outline arc of the chain's throw.
+  sfx_note: 'the chain landing in the hero''s arms. - Voice-over: KAEL: If you''re lying, I''ll know. And then I won''t bring you bread anymore.'
+  transition: the camera holds as Kael stops (freeze in motion).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s033
+  beat: '4.33'
+  kind: dialogue
+  lines:
+  - 'Kael: Can you even do a push-up, human?'
+  dur: 3.0
+  shot: Medium, Kael stopped, not turning
+  src: Kael stops without turning around and speaks over his shoulder.
+  fx_note: the corridor lamp above Kael flickers once.
+  sfx_note: 'footsteps stop. - Voice-over: KAEL: Can you even do a push-up, human?'
+  transition: Whip-Pan to the hero.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c04_s034
+  beat: '4.34'
+  kind: dialogue
+  lines:
+  - 'Kirito: …Define "do."'
+  dur: 3.0
+  shot: Close-up, the hero
+  src: he hugs the heavy chain to his chest, considers it, and drops to the floor for a push-up; his face hits the plates.
+  fx_note: a chalk "0" scratched on the floor beside his face.
+  sfx_note: 'a flat smack. - Voice-over: YOU: …Define "do."'
+  transition: 'Match Cut: his face on the floor plates becomes his face on the scorched floor of a training chamber, then the camera drops through
+    the floor into the industrial rings.'
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null

@@ -1,0 +1,782 @@
+- id: c06_s001
+  beat: '6.1'
+  kind: narrator
+  lines:
+  - You never forgot Earth.
+  dur: 4.0
+  shot: Medium, a quiet corner of the industrial ring
+  src: the four sit on cargo crates. Kael bends his spoon into a better shape for scooping gray paste. Lyra flicks a blob of paste at the hero's
+    forehead; he tilts his head and it flies past without him even looking, splatting on a pipe behind him.
+  fx_note: a white outline ghost of the paste's path missing his head by a finger.
+  sfx_note: 'a spoon creak, a wet splat. - Voice-over: You never forgot Earth.'
+  transition: 'Match Cut: the blob on the pipe becomes the blue dot of Earth scratched on his cell wall.'
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s002
+  beat: '6.2'
+  kind: narrator
+  lines:
+  - Every year, you asked the same question.
+  dur: 4.0
+  shot: Close-up, the cell wall at night
+  src: among the endless tally marks (anchor 2), a small circle scratched for Earth. Every year he scratches one more question mark beside it;
+    they fan out in a ring.
+  fx_note: the question marks scratch themselves on, year by year.
+  sfx_note: 'scratching in a slow rhythm. - Voice-over: Every year, you asked the same question.'
+  transition: push into the last question mark.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s003
+  beat: '6.3'
+  kind: narrator
+  lines:
+  - What did the Director mean by "human allocation"?
+  dur: 4.0
+  shot: Memory flash in white outline
+  src: 'the hologram line from Part 2 flickers back: tiny human silhouettes flowing like beads from Earth to other planets.'
+  fx_note: 'the old label: "HUMAN ALLOCATION".'
+  sfx_note: 'the Broker''s click echo. - Voice-over: What did the Director mean by "human allocation"?'
+  transition: the beads scatter into sparks (Particle Wipe), back to the crates.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s004
+  beat: '6.4'
+  kind: narrator
+  lines:
+  - In year twenty-six, Nox finally finds the answer.
+  dur: 4.0
+  shot: Medium, Nox and an ancient terminal
+  src: Nox pounds an ancient terminal dug out of a scrap pile with his fist; it boots with a cough of dust. His glowing data cube is plugged into
+    its side.
+  fx_note: 'a tally board scratched into the crate he sits on: "YEAR 26".'
+  sfx_note: 'a thump, an old boot-up chime. - Voice-over: In year twenty-six, Nox finally finds the answer.'
+  transition: snap zoom on Nox's guilty face.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s005
+  beat: '6.5'
+  kind: dialogue
+  lines:
+  - 'Nox: So… I may have hacked the prison''s shipping archive. Don''t be mad. Actually, you''re going to be mad, but not at me.'
+  dur: 6.0
+  shot: Close-up, Nox grinning nervously
+  src: Nox pushes his goggles up, grins, then stops grinning. Behind him a guard drone floats past; Lyra catches it by one fin without looking
+    and turns it to face the wall.
+  fx_note: the terminal screen behind him reads "SHIPPING ARCHIVE · ACCESS GRANTED".
+  sfx_note: 'nervous keyboard tapping. - Voice-over: NOX: So… I may have hacked the prison''s shipping archive. Don''t be mad. Actually, you''re
+    going to be mad, but not at me.'
+  transition: the terminal fires a projection straight at the lens (light burst wipe).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s006
+  beat: '6.6'
+  kind: narrator
+  lines:
+  - Medicine.
+  - Clean energy.
+  - Farming machines.
+  dur: 4.0
+  shot: Wide, a storm of hologram documents
+  src: the terminal projects thousands of floating cargo manifests stamped with the Helix logo (anchor 3). He swipes through them faster and faster,
+    documents flying past like a shuffled deck; the others crowd over his shoulders.
+  fx_note: 'each manifest has one big stamp inside the frame: "MEDICINE", "CLEAN ENERGY", "FARMING MACHINES".'
+  sfx_note: 'rapid swish of documents. - Voice-over: Medicine. Clean energy. Farming machines.'
+  transition: Whip-Pan following a flying manifest.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s007
+  beat: '6.7'
+  kind: narrator
+  lines:
+  - Enough alien technology to end hunger on Earth.
+  dur: 4.0
+  shot: Close-up, a manifest with a pile of machines
+  src: the manifest unfolds into a white outline mountain of alien machines, crates of food and seeds towering over a tiny outline of Earth.
+  fx_note: 'a chalk-white label: "ENOUGH FOR 8 BILLION".'
+  sfx_note: 'a deep chime. - Voice-over: Enough alien technology to end hunger on Earth.'
+  transition: the mountain drops onto Earth (Match Cut on the drop).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s008
+  beat: '6.8'
+  kind: narrator
+  lines:
+  - All of it delivered.
+  dur: 2.0
+  shot: Insert, a delivery stamp
+  src: a giant stamp slams onto the manifest.
+  fx_note: '"DELIVERED ✓".'
+  sfx_note: 'a heavy stamp. - Voice-over: All of it delivered.'
+  transition: Impact Frame on the stamp.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s009
+  beat: '6.9'
+  kind: narrator
+  lines:
+  - Almost none of it reached ordinary people.
+  dur: 4.0
+  shot: Hologram map, the shipments not reaching people
+  src: the delivery lines hit Earth and curve away from the cities, pouring into a few glowing towers with the Helix logo.
+  fx_note: a tiny trickle reaches a white outline crowd; the crowd's outline reaches for it.
+  sfx_note: 'a draining sound. - Voice-over: Almost none of it reached ordinary people.'
+  transition: push into one of the towers.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s010
+  beat: '6.10'
+  kind: narrator
+  lines:
+  - The corporations sold a few drops of it at insane prices and kept the rest for the people who signed the contracts.
+  dur: 6.0
+  shot: 'Close-up on Nox''s terminal: two lines climbing'
+  src: 'on the terminal two glowing lines climb: medicine delivered goes up, price climbs even faster. Nox taps the price line and it shoots off
+    the top of the hologram and through the roof of the terminal projection.'
+  fx_note: the price line leaves a white streak and a chalk "?!" where it exits.
+  sfx_note: 'a rising whistle, then a pop. - Voice-over: The corporations sold a few drops of it at insane prices and kept the rest for the people
+    who signed the contracts.'
+  transition: Whip-Pan following the line up and back down into a new folder icon.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s011
+  beat: '6.11'
+  kind: narrator
+  lines:
+  - Then Nox opens another folder.
+  - 'Biological material:'
+  - Earth origin.
+  dur: 4.0
+  shot: Close-up, Nox opening a folder
+  src: Nox's finger hesitates over a folder, then opens it.
+  fx_note: 'the folder label: "BIOLOGICAL MATERIAL: EARTH ORIGIN".'
+  sfx_note: 'a cold click. - Voice-over: Then Nox opens another folder. Biological material: Earth origin.'
+  transition: the folder spills open into a grid (grid wipe).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s012
+  beat: '6.12'
+  kind: dialogue
+  lines:
+  - 'Kirito: These are people.'
+  dur: 3.0
+  shot: Wide, the screen filling with photos
+  src: thousands of small ID photos tile across the hologram, row after row, until they wall in all four of them.
+  fx_note: 'the counter in the folder corner rolls: "12,408… 40,117…".'
+  sfx_note: 'a soft tile-click repeated thousands of times. - Voice-over: YOU: These are people.'
+  transition: snap to Nox.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s013
+  beat: '6.13'
+  kind: dialogue
+  lines:
+  - 'Nox: Missing people.'
+  dur: 2.0
+  shot: Close-up, Nox
+  src: the joke is gone from his face; his ears drop.
+  fx_note: the photos reflected in his goggles.
+  sfx_note: 'silence. - Voice-over: NOX (quietly, the joke gone from his voice): Missing people.'
+  transition: rack focus back onto the photos.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s014
+  beat: '6.14'
+  kind: narrator
+  lines:
+  - The elderly.
+  - The homeless.
+  dur: 3.0
+  shot: Slow pan across the photo wall
+  src: elderly faces, then people in worn coats and hats, faces of people photographed on the street.
+  fx_note: 'small tags under the photos: "AGE 81", "NO FIXED ADDRESS".'
+  sfx_note: 'a low drone. - Voice-over: The elderly. The homeless.'
+  transition: the pan speeds up into a Whip-Pan.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s015
+  beat: '6.15'
+  kind: narrator
+  lines:
+  - People with no family to file a report.
+  - People nobody would look for.
+  dur: 4.0
+  shot: Continuing pan, empty "next of kin" fields
+  src: under every photo, the "next of kin" field reads empty. The hero's jaw tightens.
+  fx_note: '"NEXT OF KIN: —" repeated down the rows.'
+  sfx_note: 'the drone deepens. - Voice-over: People with no family to file a report. People nobody would look for.'
+  transition: 'Match Cut: an empty field becomes the glass of a medical pod.'
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s016
+  beat: '6.16'
+  kind: narrator
+  lines:
+  - The medical tech that keeps you alive in Tartarus, the same tech that rich people on Earth would pay anything for, isn't built from minerals.
+  dur: 6.0
+  shot: Medium, a medical pod in the prison medbay, then a luxury clinic on Earth
+  src: the blue pod from Part 5 repairs a prisoner. The pod morphs into a golden clinic bed on Earth where a rich old man in a silk robe is treated
+    by the same robotic arms.
+  fx_note: 'a white outline ghost blueprint of the pod''s core: not rock or metal ore, but living cells. A chalk "≠ MINERALS" over a crossed-out
+    rock icon.'
+  sfx_note: 'the same medical hum in both places. - Voice-over: The medical tech that keeps you alive in Tartarus, the same tech that rich people
+    on Earth would pay anything for, isn''t built from minerals.'
+  transition: push into the cells.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s017
+  beat: '6.17'
+  kind: narrator
+  lines:
+  - It's grown from living cells.
+  dur: 3.0
+  shot: Macro, cells dividing
+  src: glowing cells divide inside the pod's core.
+  fx_note: each cell carries a tiny ID number.
+  sfx_note: 'a wet pulse. - Voice-over: It''s grown from living cells.'
+  transition: the cells scatter (Particle Wipe).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s018
+  beat: '6.18'
+  kind: narrator
+  lines:
+  - The aliens needed new cells.
+  dur: 3.0
+  shot: Hologram, an alien ship loading tanks
+  src: the Broker's ship loads tanks of glowing cells.
+  fx_note: a chalk arrow from the tanks to an alien planet.
+  sfx_note: 'pumps. - Voice-over: The aliens needed new cells.'
+  transition: Whip-Pan along the arrow.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s019
+  beat: '6.19'
+  kind: narrator
+  lines:
+  - The richest people on Earth wanted to live forever.
+  dur: 3.0
+  shot: Hologram, a penthouse on Earth
+  src: a billionaire in a penthouse raises a glass; his face smooths and gets younger as we watch.
+  fx_note: 'a white outline age counter over him rolling backward: "80… 60… 40".'
+  sfx_note: 'a glass clink. - Voice-over: The richest people on Earth wanted to live forever.'
+  transition: split screen with the Broker (split wipe).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s020
+  beat: '6.20'
+  kind: narrator
+  lines:
+  - Both sides got exactly what they wanted.
+  dur: 3.0
+  shot: Split screen, the Broker and the billionaire shake hands
+  src: across the split, the Broker's long fingers and the billionaire's hand shake; the Helix logo forms between them.
+  fx_note: the logo glows in the seam (anchor 3).
+  sfx_note: 'a deal chime. - Voice-over: Both sides got exactly what they wanted.'
+  transition: Whip-Pan back to the hero's hand swiping.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s021
+  beat: '6.21'
+  kind: action
+  lines: []
+  dur: 3.0
+  shot: Close-up, his hand scrolling, faster
+  src: he scrolls through the photos faster and faster; the rows streak by. Then his hand stops.
+  fx_note: motion blur on the photos.
+  sfx_note: 'the swipe sounds speeding up, then silence. - Voice-over: (silent)'
+  transition: hard stop into a slow zoom.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s022
+  beat: '6.22'
+  kind: narrator
+  lines:
+  - The woman from the pharmacy.
+  dur: 4.0
+  shot: Slow zoom on one photo
+  src: an elderly woman in a knitted scarf.
+  fx_note: the photo's knitted scarf pattern sharpens as we zoom.
+  sfx_note: 'the single held piano note from Part 2 returns. - Voice-over: The woman from the pharmacy.'
+  transition: 'Match Cut: the photo becomes the Part 2 shot of her counting coins.'
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s023
+  beat: '6.23'
+  kind: narrator
+  lines:
+  - The one who couldn't afford a full pack.
+  dur: 4.0
+  shot: Memory, her coins at the counter
+  src: 'a white outline memory: her hand counting coins, the price sign "FULL PACK · 89.00".'
+  fx_note: the outline coins fall through her fingers.
+  sfx_note: 'coin clicks. - Voice-over: The one who couldn''t afford a full pack.'
+  transition: the coins fall into the photo frame (object wipe).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s024
+  beat: '6.24'
+  kind: narrator
+  lines:
+  - Her file has a date.
+  - Three weeks after your arrest.
+  - 'Status: processed.'
+  dur: 5.0
+  shot: Close-up, her file
+  src: 'under her photo the file opens: date, and a red status stamp.'
+  fx_note: '"PROCESSED" stamped in red; a small calendar icon with "ARREST +21 DAYS".'
+  sfx_note: 'a stamp. - Voice-over: Her file has a date. Three weeks after your arrest. Status: processed.'
+  transition: pull back slowly to the hero.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s025
+  beat: '6.25'
+  kind: action
+  lines: []
+  dur: 3.0
+  shot: Medium, the hero frozen
+  src: he doesn't move. Around him the hologram keeps flickering.
+  fx_note: POV vignette narrowing at the edges.
+  sfx_note: 'one heartbeat. - Voice-over: (silent)'
+  transition: Match Cut to the pharmacy wall clock's second hand.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s026
+  beat: '6.26'
+  kind: narrator
+  lines:
+  - One second.
+  - That's how long you hesitated at the pharmacy door.
+  dur: 4.0
+  shot: Close-up, the pharmacy clock's single tick
+  src: the pharmacy clock from Part 2, the second hand ticking once.
+  fx_note: the second hand casts a long shadow like a tally mark.
+  sfx_note: 'one loud tick. - Voice-over: One second. That''s how long you hesitated at the pharmacy door.'
+  transition: 'Match Cut: the second hand becomes the first tally mark on his cell wall.'
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s027
+  beat: '6.27'
+  kind: narrator
+  lines:
+  - You've had twenty-six years to think about it.
+  dur: 4.0
+  shot: Wide, pull back across the whole tally wall
+  src: from that first mark the camera pulls back across walls and ceiling covered in tally marks (anchor 2).
+  fx_note: 'chalk counts itself up on the wall: "26 YEARS".'
+  sfx_note: 'scratching swelling. - Voice-over: You''ve had twenty-six years to think about it.'
+  transition: Whip-Pan back to the crates.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s028
+  beat: '6.28'
+  kind: dialogue
+  lines:
+  - 'Kael: Keep scrolling.'
+  dur: 2.0
+  shot: Over-the-shoulder, Kael behind him
+  src: Kael leans in behind him, one hand gripping the hero's shoulder hard enough to crease the jumpsuit.
+  fx_note: the photo wall's glow on Kael's scar.
+  sfx_note: 'low drone. - Voice-over: KAEL (behind you, his voice strange): Keep scrolling.'
+  transition: swipe on motion.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s029
+  beat: '6.29'
+  kind: action
+  lines: []
+  dur: 4.0
+  shot: Close-up, another photo
+  src: he scrolls. A young alien with Kael's eyes and no scar.
+  fx_note: '"PROCESSED" stamp.'
+  sfx_note: 'stamp. - Voice-over: (silent)'
+  transition: 'Match Cut: the young alien''s eyes into Kael''s scarred eye.'
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s030
+  beat: '6.30'
+  kind: narrator
+  lines:
+  - Different planets.
+  - Different species.
+  - The same machine.
+  dur: 4.0
+  shot: Hologram map, different planets
+  src: the photos spread out on the map, each planet with its own species, all connected by the same glowing lines to one Helix logo.
+  fx_note: white outline lines converging (anchor 3).
+  sfx_note: 'a grinding machine sound underneath. - Voice-over: Different planets. Different species. The same machine.'
+  transition: the map dims (fade to near-black), then up on Kael.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s031
+  beat: '6.31'
+  kind: action
+  lines: []
+  dur: 5.0
+  shot: Medium, Kael sits slowly
+  src: Kael sits down on a crate. He reaches out and touches his brother's photo with one finger; the hologram flickers around it. Nox turns the
+    brightness down without being asked. Lyra puts one hand on Kael's shoulder.
+  fx_note: the photo glows only where Kael's finger touches it.
+  sfx_note: 'silence, a small hologram flicker. - Voice-over: (silent)'
+  transition: push into Kael's face.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s032
+  beat: '6.32'
+  kind: dialogue
+  lines:
+  - 'Kael: Forty years. I tore apart a government building looking for him. And he was in a shipping file the whole time.'
+  dur: 6.0
+  shot: Close-up, Kael
+  src: Kael's fist clenches; the crate under him splinters.
+  fx_note: a white outline memory of Kael tearing the government blast door off (Part 4).
+  sfx_note: 'wood cracking. - Voice-over: KAEL: Forty years. I tore apart a government building looking for him. And he was in a shipping file
+    the whole time.'
+  transition: 'Match Cut: Kael''s eye closing becomes the hero''s eyes closing.'
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s033
+  beat: '6.33'
+  kind: action
+  lines: []
+  dur: 3.0
+  shot: Extreme close-up, the hero's eyes
+  src: he closes his eyes. When he opens them, the face has changed from calm to angry, brows dropping, the lightning mark catching the hologram
+    light.
+  fx_note: POV vignette clears at once.
+  sfx_note: 'one deep heartbeat. - Voice-over: (silent)'
+  transition: Whip-Pan to Nox.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s034
+  beat: '6.34'
+  kind: dialogue
+  lines:
+  - 'Kirito: Nox, can you copy all of this?'
+  dur: 3.0
+  shot: Medium, the hero rising
+  src: he rises in one motion; in 2G the crate he sat on springs back up with a creak. He turns his back on the photo wall and walks to Nox.
+  fx_note: the photo wall's glow throws his long shadow across the tally-marked floor.
+  sfx_note: 'the crate''s creak, one heavy footstep. - Voice-over: YOU: Nox, can you copy all of this?'
+  transition: Whip-Pan to Nox.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s035
+  beat: '6.35'
+  kind: dialogue
+  lines:
+  - 'Nox: Already copying. Why?'
+  dur: 3.0
+  shot: Close-up, the data cube
+  src: Nox's data cube is already glowing, filling with light.
+  fx_note: 'a progress bar on the cube: "COPYING 34%".'
+  sfx_note: 'a soft whirr. - Voice-over: NOX: Already copying. Why?'
+  transition: push in on the cube.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s036
+  beat: '6.36'
+  kind: dialogue
+  lines:
+  - 'Kirito: Because we''re taking it with us.'
+  dur: 3.0
+  shot: Close-up, the hero picks up the cube
+  src: he pulls the cube out and holds it up in his fist.
+  fx_note: the cube's light spills through his fingers.
+  sfx_note: 'a click. - Voice-over: YOU: Because we''re taking it with us.'
+  transition: Whip-Pan to Kael.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s037
+  beat: '6.37'
+  kind: dialogue
+  lines:
+  - 'Kael: You still think we''re getting out of here?'
+  dur: 3.0
+  shot: Medium, Kael's bitter laugh
+  src: Kael laughs once, bitterly, and points at the ceiling, at the weight of the whole station above them.
+  fx_note: a white outline ghost of the station's levels stacks above them, nine floors of weight.
+  sfx_note: 'a dry laugh. - Voice-over: KAEL (bitter laugh): You still think we''re getting out of here?'
+  transition: cut on motion to the hero.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c06_s038
+  beat: '6.38'
+  kind: dialogue
+  lines:
+  - 'Kirito: I used to hope we would. Now we have to.'
+  dur: 5.0
+  shot: Close-up, the hero
+  src: he grips the cube tighter; the floor plate under his foot bends as he shifts his weight toward the far wall of the ring, where the station's
+    core glows. Kael stops laughing. Lyra slowly smiles. Nox swallows.
+  fx_note: a thin white outline ghost of an escape route draws itself for a second across the rings up to the hangar, then fades.
+  sfx_note: 'a low swell, the plate creaking. - Voice-over: YOU: I used to hope we would. Now we have to.'
+  transition: 'Match Cut: his fist around the glowing cube becomes his hands gripping the edge of a car-sized reactor component, years later,
+    as he lifts it onto his shoulders in Part 7.'
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null

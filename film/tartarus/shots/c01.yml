@@ -1,0 +1,300 @@
+- id: c01_s001
+  beat: '1.1'
+  kind: action
+  lines: []
+  dur: 4.0
+  shot: Extreme wide, slow push in from deep space
+  src: a dying red star fills half the frame, swollen and flickering. In front of it hangs a black cage-shaped station wrapped around a perfect
+    sphere of darkness, the singularity. The star's light bends around the sphere in slow rings. Red emergency lights blink across the hull.
+  fx_note: 'a thin white outline "ghost blueprint" of the light-bending rings traces over the sphere and fades after a second. Big white stencil
+    letters on the hull: "TARTARUS · LEVEL 9".'
+  sfx_note: 'low cello drone; a distant alarm that grows louder as we push in. - Voice-over: (silent)'
+  transition: an escape pod bursts out of the hangar and a hull turret blows it apart. The debris flies straight at the lens (Particle Wipe),
+    and through it we are already close to the hull.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c01_s002
+  beat: '1.2'
+  kind: action
+  lines: []
+  dur: 3.0
+  shot: Medium, camera drifting among flying debris
+  src: burning pieces of the pod tumble past the camera. The hangar door jerks open a metre and slams shut again with a clang. A fountain of sparks
+    sprays from a broken panel.
+  fx_note: speed lines behind the debris, glowing sparks.
+  sfx_note: 'a muffled explosion in vacuum; the door''s clang carried through the hull. - Voice-over: (silent)'
+  transition: Whip-Pan following the biggest burning piece as it smashes into a lit window; motion blur, and we are inside.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c01_s003
+  beat: '1.3'
+  kind: narrator
+  lines:
+  - Fourteen thousand prisoners.
+  dur: 3.0
+  shot: Wide shot of the corridor, shaky handheld camera
+  src: red strobe light. Endless rows of cell doors, all hanging open. Prisoners of every shape (four-armed, rock-skinned, insect-like) stampede
+    toward the hangar.
+  fx_note: 'a counter board above the corridor, digits rolling up: "CELLS OPEN: 13,998… 13,999… 14,000", then freezing.'
+  sfx_note: 'hundreds of running feet, the alarm now loud, locks clicking open. - Voice-over: Fourteen thousand prisoners.'
+  transition: the camera drops to floor level in a hard tilt, motion blur.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c01_s004
+  beat: '1.4'
+  kind: narrator
+  lines:
+  - Some of them burned cities.
+  - Some of them owned planets.
+  dur: 4.0
+  shot: Low close-up, a river of legs rushing past
+  src: a rock-skinned prisoner stamps on a floor plate and it cracks in a star. Insect prisoners run behind him, wings buzzing. A wall of wanted
+    posters streams past the camera.
+  fx_note: 'text on the posters inside the frame: "BURNED 3 CITIES", "OWNED 2 PLANETS". The wind of the runners tears them off the wall.'
+  sfx_note: 'crunch of the plate, buzzing wings, rustling paper. - Voice-over: Some of them burned cities. Some of them owned planets.'
+  transition: a torn poster flies into the lens and covers the frame. When it slides away, we are facing against the flow.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c01_s005
+  beat: '1.5'
+  kind: narrator
+  lines:
+  - And right now, every guard on this station is ignoring all of them… to stop one human.
+  dur: 6.0
+  shot: Medium, camera tracking slowly against the flow
+  src: a squad of armored guards marches through the crowd. Prisoners run right past them; the guards touch no one and shoulder them aside. Every
+    visor points at one spot ahead.
+  fx_note: white outline target brackets on the guards' visors, all converging on one point deep in the corridor.
+  sfx_note: 'steady marching boots on top of the chaos, targeting beeps. - Voice-over: And right now, every guard on this station is ignoring
+    all of them… to stop one human.'
+  transition: Whip-Pan down the line of the target brackets along the corridor.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c01_s006
+  beat: '1.6'
+  kind: narrator
+  lines:
+  - You.
+  dur: 2.0
+  shot: Medium shot from behind, the camera stops dead
+  src: a lone figure in a gray jumpsuit stands with his back to us, "417" on the back. On his left wrist, a bracelet with a broken handcuff chain
+    (anchor 1); an earpiece in his ear.
+  fx_note: all the white target brackets snap together on his back into one point.
+  sfx_note: 'the alarm drops out for half a second; only breathing. - Voice-over: You.'
+  transition: 'cut on motion: the first guard swings his baton, and the swing carries into the next shot.'
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c01_s007
+  beat: '1.7'
+  kind: dialogue
+  lines:
+  - 'Kael: Ship''s warm! We''re leaving with or without you!'
+  dur: 4.0
+  shot: Fast cuts, one hit per cut, camera circling the hero
+  src: the baton passes over his head and the wind ripples his jumpsuit. He catches the second guard's arm and spins him into the third; both
+    slam into the wall and the panel dents. Arms move freely in smooth arcs, no stiff hinge bends.
+  fx_note: white arcs along the strike paths, an outline ghost of the throw's trajectory over the frame.
+  sfx_note: 'baton whistle, heavy thuds, metal screech. - Voice-over: KAEL (over the comm, out of breath): Ship''s warm! We''re leaving with or
+    without you!'
+  transition: a fourth guard runs straight at the lens; his body fills and blacks out the frame (body wipe).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c01_s008
+  beat: '1.8'
+  kind: dialogue
+  lines:
+  - 'Kael: Where are you?!'
+  dur: 4.0
+  shot: Medium, slow motion on the hit
+  src: he plants a palm on the fourth guard's chest. The guard flies backward through a steel door; the door folds around him and leaves a guard-shaped
+    hole. The hero's face is calm and tired; he is not even pleased.
+  fx_note: Impact Frame for 2–3 frames at the moment the palm lands (black-and-white silhouette, radial lines). Then slow motion as the door bounces
+    down the corridor.
+  sfx_note: 'a vacuum pause before the hit, a heavy thud, the screech and clang of the door on the floor. - Voice-over: KAEL: Where are you?!'
+  transition: push in on the hero's hand as it rises to his ear.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c01_s009
+  beat: '1.9'
+  kind: dialogue
+  lines:
+  - 'Kirito: Two minutes. Don''t leave.'
+  - 'Kael: You said that a hundred years ago!'
+  dur: 4.0
+  shot: Close-up of hand and face, gentle push in
+  src: he touches the earpiece. The bracelet lights up "02:00" and starts counting down (anchor 1).
+  fx_note: a soft white glow from the bracelet digits, reflected on his cheek.
+  sfx_note: 'a quiet bracelet beep, comm static. - Voice-over: YOU (calm): Two minutes. Don''t leave. KAEL: You said that a hundred years ago!'
+  transition: a blast door drops from above straight into frame in front of his face.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c01_s010
+  beat: '1.10'
+  kind: dialogue
+  lines:
+  - 'Warden: Four-one-seven. On your knees.'
+  dur: 4.0
+  shot: Low angle, slow tilt up
+  src: 'the blast door slams. In its corner, a stamped Helix logo (double helix around a planet, anchor 3). The floor shakes under heavy steps:
+    dust on the plates jumps in rings, the broken chain on the bracelet rattles. Hydraulic hiss. High in the dark, a red visor light switches
+    on. The Warden steps out: twice the hero''s height, all armor and pistons.'
+  fx_note: a white outline ghost of the hero's height beside the Warden's silhouette, and a chalk mark "×2" on the floor between them.
+  sfx_note: 'the door''s slam, footsteps like hammer blows, pistons hissing. - Voice-over: WARDEN: Four-one-seven. On your knees.'
+  transition: a hard zoom from the Warden's visor onto the hero's eyes.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c01_s011
+  beat: '1.11'
+  kind: dialogue
+  lines:
+  - 'Kirito: You first.'
+  dur: 3.0
+  shot: Extreme close-up on the eyes, then pull out
+  src: his eyes slowly lift; the face changes from calm to angry, brows dropping. The lightning mark on his forehead catches the red light of
+    the visor. Both take one step forward; the plate under his foot bends.
+  fx_note: POV vignette narrowing at the edges, pulsing with each step.
+  sfx_note: 'one heartbeat, the floor creaking. - Voice-over: YOU: You first.'
+  transition: Whip-Pan out to the wide shot of the corridor; both are already running.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c01_s012
+  beat: '1.12'
+  kind: action
+  lines: []
+  dur: 3.0
+  shot: Wide side shot, camera at the centre of the corridor
+  src: they charge at each other; floor plates buckle under every step. His fist meets the Warden's armored fist in the centre of the frame. A
+    white shockwave rolls out in a ring and every light in the corridor bursts in a chain; glass falls like rain.
+  fx_note: Impact Frame for 3 frames (inverted, radial lines from the point of impact), then the shockwave ring and speed lines from the shards.
+  sfx_note: 'the vacuum before the hit, one huge bass hit, then total silence. - Voice-over: (silent)'
+  transition: the last lamp dies and the frame goes dark.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c01_s013
+  beat: '1.13'
+  kind: narrator
+  lines:
+  - Nobody has ever escaped Tartarus.
+  - You've had a hundred years to find out why.
+  dur: 5.0
+  shot: Near darkness, slow side track along the wall
+  src: 'sparks from the broken lamps rain down and for a split second light up the cell wall: hundreds of tally marks in bundles of five (anchor
+    2). As the sparks fall lower, new rows appear.'
+  fx_note: 'white chalk writing over the tally marks, drawing itself: "100 YEARS".'
+  sfx_note: 'hissing sparks, a distant creak of metal. - Voice-over: Nobody has ever escaped Tartarus. You''ve had a hundred years to find out
+    why.'
+  transition: 'the camera settles on the hero''s bracelet in the dark; only its digits glow: 01:54.'
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c01_s014
+  beat: '1.14'
+  kind: narrator
+  lines:
+  - But here's the strangest part of your story… you never committed the crime that put you here.
+  dur: 5.0
+  shot: Macro on the bracelet digits
+  src: the bracelet digits blink in the dark, then blur and rearrange themselves.
+  fx_note: the bracelet digits morph into the digits of an alarm clock.
+  sfx_note: 'ticking that turns into an alarm beep. - Voice-over: But here''s the strangest part of your story… you never committed the crime
+    that put you here.'
+  transition: 'Match Cut: the bracelet digits become the alarm clock on Earth in Part 2, and the alarm rings.'
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null

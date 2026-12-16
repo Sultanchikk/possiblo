@@ -1,0 +1,889 @@
+- id: c09_s001
+  beat: '9.1'
+  kind: narrator
+  lines:
+  - Year one hundred.
+  dur: 3.0
+  shot: Wide, rows of cells, slow drift
+  src: night cycle. Rows of sleeping prisoners. In your cell, you're already awake, sitting on the edge of the bunk; you scratch the last tally
+    mark into the wall and close the final bundle.
+  fx_note: the wall of tally marks fills the cell behind you; white chalk over it writes "100 YEARS" (anchor 2, the exact chalk from Part 1).
+  sfx_note: 'breathing, one scratch. - Voice-over: Year one hundred.'
+  transition: every light turns red at once (Impact Frame in red).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s002
+  beat: '9.2'
+  kind: narrator
+  lines:
+  - For the first time since you arrived, every door between you and the sky is open.
+  dur: 5.0
+  shot: Long tracking shot down the cell block
+  src: every cell door slides open with a loud clank, a chain of doors flying past the camera. Confused prisoners step out, look around, then
+    start running. You walk out of your cell and the camera turns to follow you.
+  fx_note: 'the counter board above the corridor from Part 1 rolls: "CELLS OPEN: 1… 4,000… 14,000".'
+  sfx_note: 'a cascade of clanks, then running feet, the alarm. - Voice-over: For the first time since you arrived, every door between you and
+    the sky is open.'
+  transition: the frame splits into three vertical panels (panel wipe).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s003
+  beat: '9.3'
+  kind: narrator
+  lines:
+  - The guards were trained to control prisoners.
+  dur: 4.0
+  shot: Three-panel split, each panel tracking
+  src: 'left: Kael leads a crowd through the industrial ring, an injured prisoner over one shoulder, kicking a jammed gate off its rails. Center:
+    Lyra pulls a tarp off Nox''s ship and touches the scratched doodle of a smiling robot on the hull. Right: you, alone, walking against the
+    crowd toward the guard barracks.'
+  fx_note: guard target brackets appearing in the right panel, all swinging onto you.
+  sfx_note: 'three soundtracks mixing: running crowd, a tarp snap, your steady steps. - Voice-over: The guards were trained to control prisoners.'
+  transition: Lyra hits the ignition; the center panel's engine flash blows the other two away (light wipe), leaving only your panel.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s004
+  beat: '9.4'
+  kind: narrator
+  lines:
+  - Nobody trained them to fight someone who spent a hundred years learning their prison inside out.
+  dur: 5.0
+  shot: Medium, low angle, you walking at the camera
+  src: a guard squad rounds the corner ahead. You don't slow down. A guard swings; you're already somewhere else.
+  fx_note: a white outline floor plan flicks across your path for a second, every guard route you memorised from Nox's cube.
+  sfx_note: 'boots, the swing whistling past. - Voice-over: Nobody trained them to fight someone who spent a hundred years learning their prison
+    inside out.'
+  transition: cut on motion into the corridor from the opening; the camera lands exactly in Part 1's framing.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s005
+  beat: '9.5'
+  kind: dialogue
+  lines:
+  - 'Kael: Ship''s warm! We''re leaving with or without you!'
+  dur: 4.0
+  shot: Fast cuts, one hit per cut, camera circling (Part 1 framing, beat 1.7)
+  src: 'the same fight from the opening, but wider. You move through the squad like water: duck under the baton, redirect a guard into his partner,
+    throw a third over your hip in a smooth arc. Arms flow, no stiff hinges.'
+  fx_note: white arcs along every strike path; outline ghosts of throws.
+  sfx_note: 'baton whistle, thuds, metal screech. - Voice-over: KAEL (over comm): Ship''s warm! We''re leaving with or without you!'
+  transition: a guard flies past the lens (body wipe).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s006
+  beat: '9.6'
+  kind: dialogue
+  lines:
+  - 'Kael: Where are you?!'
+  dur: 3.0
+  shot: Medium, slow motion on the palm (Part 1 framing, beat 1.8)
+  src: 'your palm on a guard''s chest; he flies backward through the steel door and leaves the guard-shaped hole. Now we see what we didn''t:
+    he slides down the wall on the other side, dazed, alive, and you nudge his baton away with your foot.'
+  fx_note: Impact Frame on the palm (2–3 frames), then slow motion.
+  sfx_note: 'the vacuum, a heavy thud, the door clanging away. - Voice-over: KAEL: Where are you?!'
+  transition: push in on your hand rising to the earpiece.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s007
+  beat: '9.7'
+  kind: dialogue
+  lines:
+  - 'Kirito: Two minutes. Don''t leave.'
+  dur: 4.0
+  shot: Close-up of hand and face (Part 1 framing, beat 1.9)
+  src: you touch the earpiece. The bracelet on your left wrist with the broken handcuff chain lights up "02:00" and starts counting down (anchor
+    1).
+  fx_note: the bracelet's glow on your cheek.
+  sfx_note: 'the bracelet beep, comm static. - Voice-over: YOU: Two minutes. Don''t leave.'
+  transition: a guard lunges into frame and you catch him without looking (cut on motion).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s008
+  beat: '9.8'
+  kind: dialogue
+  lines:
+  - 'Kael: You said that a hundred years ago!'
+  dur: 3.0
+  shot: Medium, you holding a guard at arm's length
+  src: you hold the struggling guard off the floor by his collar while listening, like Kael once held you, then set him down gently on his backside.
+  fx_note: speed lines on his flailing legs.
+  sfx_note: 'armor rattle, Kael''s voice crackling. - Voice-over: KAEL: You said that a hundred years ago!'
+  transition: push in to your mouth as it curls.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s009
+  beat: '9.9'
+  kind: dialogue
+  lines:
+  - 'Kirito: And I''m still on time.'
+  dur: 2.0
+  shot: Close-up, a small smile
+  src: a small smile, calm face. Behind you, the shadow of a blast door drops across the wall.
+  fx_note: the bracelet reads "01:51".
+  sfx_note: 'the bracelet tick. - Voice-over: YOU (small smile): And I''m still on time.'
+  transition: the blast door drops straight into frame in front of your face (Part 1, beat 1.10).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s010
+  beat: '9.10'
+  kind: dialogue
+  lines:
+  - 'Warden: Four-one-seven. On your knees.'
+  dur: 4.0
+  shot: Low angle, slow tilt up (Part 1 framing, beat 1.10)
+  src: the blast door slams. The stamped Helix logo in its corner (anchor 3). Dust on the plates jumps in rings with each heavy step; the broken
+    chain on your bracelet rattles. Hydraulic hiss. The red visor lights up high in the dark, exactly as in the opening.
+  fx_note: the outline of your height beside the Warden's silhouette and the chalk "×2" on the floor, as in Part 1.
+  sfx_note: 'footsteps like hammer blows, pistons hissing. - Voice-over: WARDEN: Four-one-seven. On your knees.'
+  transition: hard zoom from the visor onto your eyes.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s011
+  beat: '9.11'
+  kind: dialogue
+  lines:
+  - 'Kirito: You first.'
+  dur: 3.0
+  shot: Extreme close-up on the eyes, then pull out (Part 1 framing, beat 1.11)
+  src: your face goes from calm to angry; the lightning mark catches the red light. Both take one step forward; the plate bends under your foot.
+  fx_note: POV vignette pulsing with each step.
+  sfx_note: 'one heartbeat. - Voice-over: YOU: You first.'
+  transition: Whip-Pan out to the wide shot; both already running.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s012
+  beat: '9.12'
+  kind: action
+  lines: []
+  dur: 3.0
+  shot: Wide side shot (Part 1 framing, beat 1.12)
+  src: 'fist meets armored fist at the centre of the frame. The white shockwave rolls out and every light bursts in a chain. This time we don''t
+    cut to black: the shockwave cracks the walls in long spiderwebs down the whole hall.'
+  fx_note: Impact Frame for 3 frames, the shockwave ring, cracks racing along the walls with speed lines.
+  sfx_note: 'the vacuum, one huge bass hit, and this time the sound keeps rolling: cracking concrete, bursting glass. - Voice-over: (silent)'
+  transition: the Warden's second fist comes through the dust at the lens; Impact Frame.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s013
+  beat: '9.13'
+  kind: action
+  lines: []
+  dur: 4.0
+  shot: Wide, camera flying backward with you
+  src: the Warden's amplified punch hammers you through a security barrier. The barrier wraps around you and tears apart. You skid on your back
+    across the floor, sparks spraying from the plates.
+  fx_note: speed lines, sparks, a white outline ghost of your flight path.
+  sfx_note: 'a piston blast, tearing metal, a long scrape. - Voice-over: (silent)'
+  transition: Whip-Pan as he charges after you.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s014
+  beat: '9.14'
+  kind: action
+  lines: []
+  dur: 4.0
+  shot: Side tracking, then the wall bursts
+  src: 'he grabs you and drives you shoulder-first through a second wall: the cell wall with the tally marks. A hundred years of marks shatter
+    into flying chunks around you; the chalk "100 YEARS" breaks apart in mid-air (anchor 2 payoff).'
+  fx_note: Impact Frame on the hit; the tally-marked fragments spin in slow motion past the lens, each chunk still carrying its bundles of five.
+  sfx_note: 'an explosion of concrete, then a beat of slow-motion silence. - Voice-over: (silent)'
+  transition: Particle Wipe of tally-marked debris into the storage room.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s015
+  beat: '9.15'
+  kind: action
+  lines: []
+  dur: 4.0
+  shot: Wide, storage room, crates exploding
+  src: you crash into a storage room full of crates; they burst like popcorn. A second later you rise out of the wreckage, roll your shoulder,
+    brush a chunk with tally marks off it, and walk back in.
+  fx_note: splinters and dust hanging in the air; the angry face locks in.
+  sfx_note: 'crate bursts, then calm footsteps; drums start building. - Voice-over: (silent)'
+  transition: cut on motion into the exchange of blows.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s016
+  beat: '9.16'
+  kind: action
+  lines: []
+  dur: 4.0
+  shot: Fast cuts, a hit per cut, the camera swinging with each fist
+  src: you trade blows. His fist comes down; you slip it, and it craters the floor. Your elbow dents his chest plate; his knee throws you into
+    the ceiling, and you land on your feet. Each time you get up a little faster. Steam blows from his joints, pieces of armor fly.
+  fx_note: white arcs, sparks, armor fragments with speed lines; an Impact Frame on every third hit.
+  sfx_note: 'heavy drums building with every hit, metal clangs, steam bursts. - Voice-over: (silent)'
+  transition: a last clash throws both apart; Whip-Pan to the Warden.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s017
+  beat: '9.17'
+  kind: dialogue
+  lines:
+  - 'Warden: You''re property of this station. You belong here!'
+  dur: 4.0
+  shot: Medium on the Warden, his visor flickering
+  src: the Warden stands breathing hard for the first time, chest pistons heaving, one shoulder plate hanging off.
+  fx_note: red warning glyphs flicker on his armor.
+  sfx_note: 'ragged hydraulic breathing. - Voice-over: WARDEN (breathing hard for the first time): You''re property of this station. You belong
+    here!'
+  transition: he slams his fist on a wall panel; Impact Frame.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s018
+  beat: '9.18'
+  kind: dialogue
+  lines:
+  - 'System: Corridor gravity: twenty G.'
+  dur: 3.0
+  shot: Close-up on the wall panel
+  src: the panel cracks under his fist and a dial spins to its maximum.
+  fx_note: the dial reads "20 G"; red light floods the corridor.
+  sfx_note: 'a deep power-up whine. - Voice-over: SYSTEM: Corridor gravity: twenty G.'
+  transition: the air ripples outward from the panel (distortion wipe).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s019
+  beat: '9.19'
+  kind: action
+  lines: []
+  dur: 4.0
+  shot: Low wide, gravity hitting
+  src: the air ripples. Floor plates crack in a spiderweb around your feet. Dust falls straight down like heavy rain. You drop to one knee; the
+    plate under it caves.
+  fx_note: 'downward speed lines; chalk on the floor, smeared by the falling dust: "20 G".'
+  sfx_note: 'a crushing bass drone, cracking plates, the hiss of falling dust. - Voice-over: (silent)'
+  transition: the Warden's shadow falls over you; tilt up (shadow wipe).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s020
+  beat: '9.20'
+  kind: dialogue
+  lines:
+  - 'Warden: Let''s see you stand now, human.'
+  dur: 3.0
+  shot: Low angle, the Warden leaning over you
+  src: the Warden leans over you, his visor inches from your face.
+  fx_note: the red visor glow on your skin.
+  sfx_note: 'hydraulic hiss. - Voice-over: WARDEN (leaning over you): Let''s see you stand now, human.'
+  transition: tilt down to your hand (Whip-Pan down).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s021
+  beat: '9.21'
+  kind: narrator
+  lines:
+  - Twenty times Earth's gravity.
+  dur: 4.0
+  shot: Close-up on your hand flat on the floor, then your face
+  src: 'your hand presses flat against the floor, fingers relaxed. Then your face: not in pain. Almost bored. You blink slowly.'
+  fx_note: 'a white outline gauge in frame: "LEVEL 9 · 20 G" from Part 7, ghosting over the corridor''s own "20 G".'
+  sfx_note: 'the drone drops away; only your calm breathing. - Voice-over: Twenty times Earth''s gravity.'
+  transition: Match Cut from your blink to the Warden's visor narrowing.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s022
+  beat: '9.22'
+  kind: narrator
+  lines:
+  - The Warden thinks he just ended this fight.
+  dur: 3.0
+  shot: Close-up on the Warden's visor
+  src: the visor narrows in satisfaction; he raises his fist for a final blow.
+  fx_note: the visor brightening.
+  sfx_note: 'a piston charging. - Voice-over: The Warden thinks he just ended this fight.'
+  transition: Match Cut to Level Nine years ago, same pose.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s023
+  beat: '9.23'
+  kind: narrator
+  lines:
+  - He has no idea that you spent forty-two years living in exactly this.
+  dur: 5.0
+  shot: Quick flash montage, three cuts
+  src: you on Level Nine catching the beam; you on Level Nine doing push-ups in a gravity surge; you on Level Nine sleeping peacefully on a floor
+    that bends under you.
+  fx_note: 'the tally wall chalk counting along: "42 YEARS".'
+  sfx_note: 'three thuds, matched to the cuts. - Voice-over: He has no idea that you spent forty-two years living in exactly this.'
+  transition: Match Cut back to the corridor on the same kneeling pose.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s024
+  beat: '9.24'
+  kind: action
+  lines: []
+  dur: 4.0
+  shot: Low angle, slow push in as you rise
+  src: you straighten your back. Slowly. The cracks under your feet spread outward. You stand. The Warden's fist stays raised, frozen.
+  fx_note: a chalk "20 G" under your foot cracking in half.
+  sfx_note: 'grinding concrete. - Voice-over: (silent)'
+  transition: push in to your face.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s025
+  beat: '9.25'
+  kind: dialogue
+  lines:
+  - 'Kirito: That''s it? This is what Level Nine feels like on a good day.'
+  dur: 4.0
+  shot: Medium close-up on you
+  src: you roll your neck once, as on your first day on Level Nine.
+  fx_note: dust still raining straight down, missing you.
+  sfx_note: 'a neck crack. - Voice-over: YOU: That''s it? This is what Level Nine feels like on a good day.'
+  transition: you step forward; cut on motion.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s026
+  beat: '9.26'
+  kind: action
+  lines: []
+  dur: 3.0
+  shot: Wide side shot
+  src: you step forward. The Warden steps back. You step again. He throws a punch; you catch it in one hand.
+  fx_note: Impact Frame on the catch.
+  sfx_note: 'a hard slap of metal into palm. - Voice-over: (silent)'
+  transition: crash zoom on the gauntlet.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s027
+  beat: '9.27'
+  kind: action
+  lines: []
+  dur: 3.0
+  shot: Close-up on the gauntlet
+  src: you squeeze. His armored gauntlet crumples like a soda can; pistons pop out of it.
+  fx_note: a white outline of a soda can overlaying the crushed gauntlet.
+  sfx_note: 'a crunch of crushed aluminium, a hydraulic squeal. - Voice-over: (silent)'
+  transition: your other fist winds back (Whip-Pan with the arm).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s028
+  beat: '9.28'
+  kind: action
+  lines: []
+  dur: 3.0
+  shot: Medium, one blow
+  src: one more blow to the chest plate. The whole suit splits open with a hiss of steam.
+  fx_note: Impact Frame with radial lines; steam jets.
+  sfx_note: 'a vacuum pause, one hit, a long hiss. - Voice-over: (silent)'
+  transition: the steam clears (Particle Wipe of steam).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s029
+  beat: '9.29'
+  kind: narrator
+  lines:
+  - You could finish him.
+  dur: 4.0
+  shot: Low angle down onto the floor
+  src: inside the broken armor, the Warden is small, gray and scared. He lies among the pieces of his suit, looking up at you.
+  fx_note: the red visor rolls away on the floor and dies.
+  sfx_note: 'fading hiss, the visor rattling. - Voice-over: You could finish him.'
+  transition: push in on your raised fist.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s030
+  beat: '9.30'
+  kind: narrator
+  lines:
+  - A hundred years ago, you might have wanted to.
+  dur: 3.0
+  shot: Close-up on your fist, clenched
+  src: your fist hangs over him, trembling slightly. Behind it, the broken wall with fragments of the tally marks.
+  fx_note: POV vignette narrowing.
+  sfx_note: 'a heartbeat. - Voice-over: A hundred years ago, you might have wanted to.'
+  transition: your fist opens (Match Cut on the open palm).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s031
+  beat: '9.31'
+  kind: narrator
+  lines:
+  - Instead…
+  dur: 2.0
+  shot: Medium
+  src: your hand opens.
+  fx_note: none.
+  sfx_note: 'quiet. - Voice-over: Instead…'
+  transition: you step forward; cut on motion.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s032
+  beat: '9.32'
+  kind: dialogue
+  lines:
+  - 'Kirito: I''ve spent enough time here.'
+  dur: 3.0
+  shot: Low angle as you step over him
+  src: you step over him. As you pass the broken tally wall, you run your palm across the last surviving marks; dust falls from them (anchor 2
+    payoff, second touch).
+  fx_note: 'the bracelet glows: "00:43".'
+  sfx_note: 'footsteps. - Voice-over: YOU: I''ve spent enough time here.'
+  transition: hold on the Warden's face as your footsteps fade (slow focus pull).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s033
+  beat: '9.33'
+  kind: dialogue
+  lines:
+  - 'Warden: All units… hangar… stop him.'
+  dur: 4.0
+  shot: Close-up on the Warden, crawling
+  src: he crawls to a cracked comm panel and rasps into it.
+  fx_note: the panel's lights dead except one.
+  sfx_note: 'static only answers. - Voice-over: WARDEN: All units… hangar… stop him.'
+  transition: a static burst fills the frame (Particle Wipe of static) to the hangar.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s034
+  beat: '9.34'
+  kind: action
+  lines: []
+  dur: 4.0
+  shot: Wide, tracking sprint
+  src: you sprint into the hangar as Nox's ship lifts off the floor. Two guards block you; you go between them without breaking stride, and they
+    spin like doors. Kael reaches out of the open hatch.
+  fx_note: blue engine glow, speed lines, the bracelet "00:03… 00:02".
+  sfx_note: 'engine roar, pounding footsteps. - Voice-over: (silent)'
+  transition: you jump; slow motion.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s035
+  beat: '9.35'
+  kind: dialogue
+  lines:
+  - 'Kael: One hundred years late.'
+  dur: 3.0
+  shot: Slow motion, close on the hands
+  src: Kael catches your left wrist and pulls you in. His fingers close right over the bracelet and its broken chain.
+  fx_note: the bracelet hits "00:00" in Kael's grip.
+  sfx_note: 'a clasp of hands, the bracelet''s final beep. - Voice-over: KAEL: One hundred years late.'
+  transition: the hatch closes behind you; push in on the bracelet.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s036
+  beat: '9.36'
+  kind: dialogue
+  lines:
+  - 'Kirito: I said two minutes. I never said whose minutes.'
+  dur: 4.0
+  shot: Macro on the bracelet
+  src: 'the zeros flicker and the bracelet reads something else: the digits roll over into your inside clock, a century in prison time.'
+  fx_note: 'the bracelet display: "INSIDE: 100 Y · OUTSIDE: 5 Y" (anchor 1 payoff: different reading). The broken chain swings.'
+  sfx_note: 'a tick that turns into a soft chime. - Voice-over: YOU: I said two minutes. I never said whose minutes.'
+  transition: Whip-Pan to the cockpit window.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s037
+  beat: '9.37'
+  kind: dialogue
+  lines:
+  - 'Lyra: Now would be good!'
+  dur: 3.0
+  shot: Cockpit, over-the-shoulder
+  src: Lyra at the controls, Kael at weapons. Through the window, forty patrol ships swing around to block them.
+  fx_note: 'target brackets on every patrol ship; a counter on the canopy HUD: "40".'
+  sfx_note: 'lock-on beeps. - Voice-over: LYRA: Now would be good!'
+  transition: crash zoom on Nox's cube.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s038
+  beat: '9.38'
+  kind: action
+  lines: []
+  dur: 4.0
+  shot: Close-up on Nox's cube
+  src: Kael presses a button on Nox's scratched cube. Deep in the station, the containment rings around the singularity open.
+  fx_note: a chalk-style "10" on the cube's tiny screen, counting down.
+  sfx_note: 'one click, then a rising sub-bass. - Voice-over: (silent)'
+  transition: a wave of bent light (distortion wipe).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s039
+  beat: '9.39'
+  kind: narrator
+  lines:
+  - Nox built this ship for twenty G.
+  dur: 4.0
+  shot: Extreme wide, space
+  src: a wave of bent light ripples out from the black sphere. Every patrol ship it touches freezes in place, engines straining, stuck like flies
+    in honey. Nox's ship shudders but keeps flying, its engines glowing blue.
+  fx_note: 'white outline ghost blueprints: "20 G" next to Nox''s ship, "2 G" next to a frozen patrol ship.'
+  sfx_note: 'a deep hum, straining engines. - Voice-over: Nox built this ship for twenty G.'
+  transition: push in on a frozen patrol ship (crash zoom).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s040
+  beat: '9.40'
+  kind: narrator
+  lines:
+  - The patrol fleet wasn't built for anything heavier than two.
+  dur: 4.0
+  shot: Medium on a frozen patrol ship
+  src: the patrol ship's hull folds slowly inward; the pilot inside presses against the glass.
+  fx_note: '"MAX 2 G" stenciled on its hull, cracking.'
+  sfx_note: 'creaking hull. - Voice-over: The patrol fleet wasn''t built for anything heavier than two.'
+  transition: Whip-Pan to the cockpit.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s041
+  beat: '9.41'
+  kind: dialogue
+  lines:
+  - 'Lyra: Hold on to something!'
+  dur: 2.0
+  shot: Cockpit, Lyra
+  src: Lyra slams the throttle forward.
+  fx_note: the smiling-robot doodle on the dashboard bounces.
+  sfx_note: 'an engine roar. - Voice-over: LYRA: Hold on to something!'
+  transition: stars stretch into long white lines (hyperspace streak wipe).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s042
+  beat: '9.42'
+  kind: narrator
+  lines:
+  - Tartarus was built so that nobody could ever escape.
+  dur: 5.0
+  shot: Wide, the ship diving through the distortion
+  src: the ship dives straight through the distortion. Stars stretch into long white lines. The ship disappears.
+  fx_note: white light streaks.
+  sfx_note: 'a whoosh that cuts to silence. - Voice-over: Tartarus was built so that nobody could ever escape.'
+  transition: the light streaks become the bars of a cell door (Match Cut).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s043
+  beat: '9.43'
+  kind: narrator
+  lines:
+  - Its builders just never imagined someone would spend a hundred years learning how it works.
+  dur: 5.0
+  shot: Slow track along the empty cell block
+  src: empty, open cells; the broken corridor; the shattered tally wall. One last chunk with tally marks falls from the ceiling and bounces.
+  fx_note: the dust settling in beams of red light.
+  sfx_note: 'an echoing bounce. - Voice-over: Its builders just never imagined someone would spend a hundred years learning how it works.'
+  transition: a red screen blinks; Whip-Pan to the control room.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s044
+  beat: '9.44'
+  kind: narrator
+  lines:
+  - For the first time in its history, Tartarus reports missing prisoners.
+  dur: 5.0
+  shot: Dark control room, slow push in
+  src: the Warden drags himself up to a console as a single screen blinks red.
+  fx_note: 'on the console: "PRISONER COUNT: 13,212 / 14,000. STATUS: UNKNOWN."'
+  sfx_note: 'an alarm, his ragged breath. - Voice-over: For the first time in its history, Tartarus reports missing prisoners.'
+  transition: the red blinking screen becomes rain-soaked red neon on Earth (Match Cut on red light).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null

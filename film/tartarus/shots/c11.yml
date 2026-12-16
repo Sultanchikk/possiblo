@@ -1,0 +1,592 @@
+- id: c11_s001
+  beat: '11.1'
+  kind: narrator
+  lines:
+  - You've survived twenty times Earth's gravity.
+  dur: 4.0
+  shot: Wide, sunny park, the camera gliding through falling leaves
+  src: months later. Autumn leaves, children chasing pigeons, a dog snatching a sandwich from a man and sprinting off with it. You sit on a bench
+    in a plain sweater, holding two paper coffee cups very, very carefully, elbows locked.
+  fx_note: a chalk hopscotch on the path in the foreground, the kids' numbers 1 to 10, and someone has chalked "20" on the last square.
+  sfx_note: 'the light piano from Part 2, warmer and fuller; kids laughing, a barking dog. - Voice-over: You''ve survived twenty times Earth''s
+    gravity.'
+  transition: a pigeon flaps across the lens (wing wipe) and lands on your knee.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c11_s002
+  beat: '11.2'
+  kind: narrator
+  lines:
+  - You've fought things that could tear a tank in half.
+  dur: 4.0
+  shot: Medium, you frozen with the pigeon
+  src: the pigeon lands on your knee; you freeze so you don't crush the cups, eyes wide. A kid points and laughs at you.
+  fx_note: a white outline ghost of a Level Nine monster swiping at you, flashing over the pigeon for half a second.
+  sfx_note: 'a coo, a kid''s giggle. - Voice-over: You''ve fought things that could tear a tank in half.'
+  transition: you nudge the pigeon away with your elbow; it flaps off and the camera Whip-Pans with it.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c11_s003
+  beat: '11.3'
+  kind: narrator
+  lines:
+  - You escaped a prison that was built to hold you forever.
+  dur: 4.0
+  shot: Wide, the pigeon flying over the park gate
+  src: the pigeon flies over the open park gate. The gate's bars throw long shadows on the path, and the kids run through them.
+  fx_note: the bar shadows briefly resemble Tartarus cell bars, then the sun moves and they shorten.
+  sfx_note: 'flapping wings, a gate creak. - Voice-over: You escaped a prison that was built to hold you forever.'
+  transition: Match Cut from the bar shadows to the stripes on a coffee cup sleeve.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c11_s004
+  beat: '11.4'
+  kind: narrator
+  lines:
+  - And somehow, ordering two coffees still makes your heart race.
+  dur: 4.0
+  shot: Close-up on the two cups in your hands
+  src: the cups tremble slightly in your grip. You loosen your fingers a millimetre; a tiny dent in one cup pops back out.
+  fx_note: 'a POV vignette pulsing faintly with your heartbeat; the order receipt taped to one cup: "2 × FLAT WHITE".'
+  sfx_note: 'a quickening heartbeat, the paper pop. - Voice-over: And somehow, ordering two coffees still makes your heart race.'
+  transition: your phone lights up in your pocket (light wipe).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c11_s005
+  beat: '11.5'
+  kind: action
+  lines: []
+  dur: 3.0
+  shot: Insert on the phone, then on your face
+  src: you check the time on your phone. Two minutes late. You check it again.
+  fx_note: the phone clock "10:02" next to a calendar entry "10:00".
+  sfx_note: 'a soft tap, a sigh. - Voice-over: (silent)'
+  transition: you look up, and the camera Whip-Pans with your eyeline across the path.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c11_s006
+  beat: '11.6'
+  kind: narrator
+  lines:
+  - Kael went home.
+  dur: 4.0
+  shot: Medium, a café TV across the path
+  src: 'on a café TV, a news report from Kael''s home world: a crowd around a new memorial, Kael standing beside it with his broken rank badge
+    polished.'
+  fx_note: a news ticker in the world, scrolling.
+  sfx_note: 'muffled news audio. - Voice-over: Kael went home.'
+  transition: the TV camera pushes up the memorial (Match Cut into the TV image).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c11_s007
+  beat: '11.7'
+  kind: narrator
+  lines:
+  - His people built a memorial for everyone the ships took, and his brother's name is carved at the very top.
+  dur: 5.0
+  shot: Slow tilt up the memorial
+  src: a tall stone memorial carved with thousands of names. At the very top, Kael's brother's name. Kael touches it with one finger, as he touched
+    the hologram in Part 6.
+  fx_note: the carved names glowing faintly.
+  sfx_note: 'wind, a low horn. - Voice-over: His people built a memorial for everyone the ships took, and his brother''s name is carved at the
+    very top.'
+  transition: your phone buzzes and the frame Whip-Pans down to it.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c11_s008
+  beat: '11.8'
+  kind: narrator
+  lines:
+  - Lyra is flying again.
+  dur: 3.0
+  shot: Insert, a video message from Lyra
+  src: Lyra in a cockpit, winking. A small smiling-robot doodle is stuck on her dashboard. She pulls a barrel roll mid-message.
+  fx_note: 'a stamped flight licence clipped to her visor: "LICENSED PILOT".'
+  sfx_note: 'engine hum, a wink click. - Voice-over: Lyra is flying again.'
+  transition: the barrel roll spins the video (spin wipe).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c11_s009
+  beat: '11.9'
+  kind: narrator
+  lines:
+  - Legally, this time.
+  - Mostly.
+  dur: 3.0
+  shot: Same video, wide
+  src: Lyra's ship slips between two police cruisers that chase her briefly, then give up. She shrugs into the camera.
+  fx_note: a speed counter on her HUD nudging past a red line.
+  sfx_note: 'a siren that fades. - Voice-over: Legally, this time. Mostly.'
+  transition: you smile and put the phone away; push in on your pocket.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c11_s010
+  beat: '11.10'
+  kind: narrator
+  lines:
+  - And Nox?
+  dur: 2.0
+  shot: Medium on you
+  src: your smile fades into thought. You put a cup down very gently on the bench.
+  fx_note: none; leaves blow past.
+  sfx_note: 'a breeze. - Voice-over: And Nox?'
+  transition: your hand slides out your wallet (cut on motion).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c11_s011
+  beat: '11.11'
+  kind: narrator
+  lines:
+  - You keep him in your wallet.
+  dur: 4.0
+  shot: Close-up, the wallet opening
+  src: 'inside, a faded photo: four prisoners in gray jumpsuits, Nox in the middle with his goggles on, doing bunny ears behind Kael''s head.'
+  fx_note: the photo's colors drift back a little in the sunlight.
+  sfx_note: 'a soft creak of leather. - Voice-over: You keep him in your wallet.'
+  transition: push in on Nox's grinning face in the photo.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c11_s012
+  beat: '11.12'
+  kind: narrator
+  lines:
+  - Some people deserve to see the world they helped fix.
+  dur: 4.0
+  shot: Close-up, you lifting the photo to the park
+  src: 'you hold the photo up toward the park: kids, leaves, a pharmacy across the street with no line.'
+  fx_note: a white outline of Nox appears beside you on the bench, looking around, goggles up.
+  sfx_note: 'kids laughing. - Voice-over: Some people deserve to see the world they helped fix.'
+  transition: the outline Nox fades into leaves (Particle Wipe).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c11_s013
+  beat: '11.13'
+  kind: narrator
+  lines:
+  - Even if the only way they can is by coming along with you.
+  dur: 4.0
+  shot: Medium, the wallet closing
+  src: you slide the photo back, close the wallet, and put it in the pocket over your heart.
+  fx_note: none.
+  sfx_note: 'a soft pat. - Voice-over: Even if the only way they can is by coming along with you.'
+  transition: two hands cover your eyes from behind (hand wipe to black).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c11_s014
+  beat: '11.14'
+  kind: dialogue
+  lines:
+  - 'Elena: Guess who.'
+  dur: 2.0
+  shot: Black, then the inside of her hands
+  src: darkness, warm light between fingers.
+  fx_note: finger silhouettes against the sun.
+  sfx_note: 'a laugh behind you. - Voice-over: ELENA: Guess who.'
+  transition: the hands open (iris wipe out).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c11_s015
+  beat: '11.15'
+  kind: dialogue
+  lines:
+  - 'Elena: Sorry, sorry. Have you been waiting long?'
+  dur: 4.0
+  shot: Medium, Elena around the bench
+  src: you smile without turning around. Elena walks around the bench, out of breath, scarf flying, camera bag bumping.
+  fx_note: leaves swirling in her wake.
+  sfx_note: 'quick footsteps, breathless laugh. - Voice-over: ELENA: Sorry, sorry. Have you been waiting long?'
+  transition: a cup moves into frame (cut on motion).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c11_s016
+  beat: '11.16'
+  kind: dialogue
+  lines:
+  - 'Kirito: Only five minutes.'
+  dur: 3.0
+  shot: Two-shot
+  src: you look at her for a moment. Then you hand her the second coffee.
+  fx_note: 'the phone in your other hand: "10:05".'
+  sfx_note: 'quiet. - Voice-over: YOU: Only five minutes.'
+  transition: push in on Elena's eyebrow.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c11_s017
+  beat: '11.17'
+  kind: dialogue
+  lines:
+  - 'Kirito: I think I''ll survive.'
+  dur: 3.0
+  shot: Medium two-shot
+  src: Elena raises an eyebrow. You glance down at the coffee in your hand, then back at her, and shrug.
+  fx_note: none.
+  sfx_note: 'a shrug creak of the bench. - Voice-over: YOU: I think I''ll survive.'
+  transition: she laughs; Whip-Pan as you both stand.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c11_s018
+  beat: '11.18'
+  kind: action
+  lines: []
+  dur: 3.0
+  shot: Medium two-shot, the camera rising as they stand
+  src: she laughs, takes the coffee and drops onto the bench next to you; the old bench creaks under you, not her. Then the two of you stand and
+    start walking down the path, kicking up leaves.
+  fx_note: a swirl of leaves trailing behind your feet.
+  sfx_note: 'her laugh, the bench creak, crunching leaves. - Voice-over: (silent)'
+  transition: a slow crane up and back through the branches (Particle Wipe of falling leaves).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c11_s019
+  beat: '11.19'
+  kind: narrator
+  lines:
+  - For a hundred years, every morning was about surviving until the next one.
+  dur: 5.0
+  shot: Wide, two small stick figures under golden trees
+  src: two small stick figures walking under golden trees. A jogger passes; a kid's ball rolls to your feet and you tap it back so softly it barely
+    rolls.
+  fx_note: a faint white outline ghost of the Tartarus wake-up siren light sweeping the path once and dissolving in the sunlight.
+  sfx_note: 'the piano theme, a distant siren that turns into birdsong. - Voice-over: For a hundred years, every morning was about surviving until
+    the next one.'
+  transition: Match Cut from the rolling ball to a round tray on a food cart.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c11_s020
+  beat: '11.20'
+  kind: narrator
+  lines:
+  - Every meal was about having enough strength for the next fight.
+  dur: 4.0
+  shot: Medium, a food cart by the path
+  src: Elena buys a pretzel and breaks it in half for you. You take your half with two careful fingers.
+  fx_note: a ghost outline of a gray prison tray with paste overlays the pretzel for a second, then dissolves.
+  sfx_note: 'coins, the soft tear of bread. - Voice-over: Every meal was about having enough strength for the next fight.'
+  transition: Whip-Pan following a crumb that falls to a pigeon.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c11_s021
+  beat: '11.21'
+  kind: narrator
+  lines:
+  - Every friend was someone the prison could take away.
+  dur: 4.0
+  shot: Low, slow lateral track
+  src: a group of friends laughing on a picnic blanket as you pass. You glance at them, a little longer than needed.
+  fx_note: for one frame, three white outlines (tall Kael, slim Lyra, small Nox) sit among them, then vanish.
+  sfx_note: 'laughter, then the high ringing from Part 7, brief. - Voice-over: Every friend was someone the prison could take away.'
+  transition: Match Cut from your glance to Elena's hand reaching for yours.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c11_s022
+  beat: '11.22'
+  kind: action
+  lines: []
+  dur: 4.0
+  shot: Close-up on the hands, slow push in
+  src: Elena takes your hand. You look down at it, surprised, and very gently, so you don't crush anything, you hold it back. Your bare left wrist,
+    where the bracelet and its chain used to be.
+  fx_note: a soft white outline traces your fingers as they close, barely.
+  sfx_note: 'the piano holds one warm note. - Voice-over: (silent)'
+  transition: the camera rises from the hands up to the path (tilt up through a leaf curtain).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c11_s023
+  beat: '11.23'
+  kind: narrator
+  lines:
+  - But today, nobody is chasing you.
+  dur: 4.0
+  shot: Wide, a street crossing at the park edge, slow track
+  src: a police car rolls past slowly with its lights off. In Part 2 you would have flinched; now you don't even turn your head. Elena tugs your
+    hand and you both jog across on the green light, leaves spinning up behind you.
+  fx_note: a faint white outline ghost of Part 2's flashlights sweeping across your face, washing out in the sun.
+  sfx_note: 'tyres on wet leaves, a crossing signal ticking. - Voice-over: But today, nobody is chasing you.'
+  transition: Match Cut from the ticking crossing signal to your footsteps.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c11_s024
+  beat: '11.24'
+  kind: narrator
+  lines:
+  - Nobody is counting your steps.
+  dur: 3.0
+  shot: Low tracking on your feet
+  src: your steps on the pavement, unhurried and out of rhythm with any march. You reach a kids' chalk hopscotch and skip a square on one foot;
+    Elena copies you.
+  fx_note: the chalk numbers on the squares scuffing away under your soles, uncounted.
+  sfx_note: 'footsteps, a little hop, Elena''s laugh. - Voice-over: Nobody is counting your steps.'
+  transition: a barista's knock on glass; Whip-Pan to the café window.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c11_s025
+  beat: '11.25'
+  kind: narrator
+  lines:
+  - Nobody is calling you by a number.
+  dur: 4.0
+  shot: Medium through a café window
+  src: a barista who knows you writes your name on a cup and holds it up to the glass, waving. You lift your free hand back, carefully, and the
+    window doesn't crack.
+  fx_note: your name in marker on the cup; a white outline "417" ghosts behind it for one frame and is gone.
+  sfx_note: 'a cheerful call muffled by glass. - Voice-over: Nobody is calling you by a number.'
+  transition: the sun flares across the glass (light wipe).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c11_s026
+  beat: '11.26'
+  kind: narrator
+  lines:
+  - And for the first time in a hundred years… you have somewhere to be tomorrow.
+  dur: 5.0
+  shot: Wide, the path toward the sunset, tracking behind
+  src: the two of you walk on toward the low sun, long shadows stretching back toward the camera. Elena talks with her hands; you listen, sip
+    your coffee, and for once nothing in your body is braced.
+  fx_note: golden dust motes; your shadow on the path is a light outline, no chain at the wrist.
+  sfx_note: 'the piano rising, birds. - Voice-over: And for the first time in a hundred years… you have somewhere to be tomorrow.'
+  transition: a slow crane up begins through the branches (leaf curtain wipe).
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c11_s027
+  beat: '11.27'
+  kind: narrator
+  lines:
+  - Not because you have to.
+  dur: 3.0
+  shot: Crane up and away
+  src: the camera rises over the treetops; you and Elena shrink into two small figures on a golden path. A flock of pigeons lifts off around them.
+  fx_note: leaves drifting past the lens.
+  sfx_note: 'wings, wind. - Voice-over: Not because you have to.'
+  transition: the pigeons sweep across the lens (wing wipe) and the crane keeps rising.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c11_s028
+  beat: '11.28'
+  kind: narrator
+  lines:
+  - Because you want to.
+  dur: 3.0
+  shot: Extreme wide, the city at sunset
+  src: the park, the city, and on the skyline the empty steel frame where the Helix billboard used to hang (anchor 3, final echo). Birds sit along
+    its bare edge.
+  fx_note: the empty frame silhouetted against the sun.
+  sfx_note: 'the piano theme, full. - Voice-over: Because you want to.'
+  transition: a phone buzz cuts in; crash zoom back down to your pocket.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c11_s029
+  beat: '11.29'
+  kind: action
+  lines: []
+  dur: 4.0
+  shot: Close-up on the phone in your hand
+  src: 'a phone buzzes in your pocket. You take it out: the same reminder style as in Part 2. You smile, the calm face, and put it away; your
+    hand finds Elena''s again.'
+  fx_note: 'on screen: "Tomorrow: coffee with Elena. Don''t be late." The screen''s glow is the last light in frame.'
+  sfx_note: 'the buzz, then a single warm piano note. - Voice-over: (silent)'
+  transition: the phone screen goes dark in your hand and the whole frame cuts to black. END.
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
