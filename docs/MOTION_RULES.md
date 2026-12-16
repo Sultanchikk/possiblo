@@ -72,6 +72,15 @@ Do not invent idle bounces, guards, steps and jabs: take them from real people. 
 | **Crowd payoff** | things thrown from the stands, camera flashes, arms up, slow push on the wide shot | after the finishing blow |
 | **Static camera** | each shot one framing with a slight drift; no shaky cam except the 0.3 s after impact | always |
 
+### 4b. Fight contacts: crisp, always (user, 2026-12-16: "драки это очень важно")
+Every hit, catch or clash in a fight gets all of these, in one pass, before the user sees it:
+- **Readable contact.** The camera sees the hand on the target at the contact frame: no body, crowd runner or prop between the lens and the contact. If one angle cannot show both the contact and its consequence (a wall breaking), cut on the unfreeze (contact in profile, flight down the axis), keeping screen direction.
+- **Hit-stop.** 2–3 frames of frozen actors at every contact (`hitClock(T, hits, d)` in `scenes/tartarus_c01.js`); the big hits hold 0.6 s. Sound cues land on the real (delayed) contact times.
+- **Hit spark.** A 2D anime spark at the contact point (`hitSpark`: white tapered spikes with an ink edge, 0.2 s). It is held through a freeze and bursts on the release. Add the impact frame on the 1–3 biggest hits.
+- **Real knockback.** The body that takes the hit moves with physics: thrown in an arc with spin, or skidding back on the heels with ease-out deceleration, leaving gouges and grinding sparks; whatever it hits reacts (dent, crack, debris). Never a reaction pose alone.
+- **Camera.** A shake that decays exponentially from the contact (about 0.3 s); nothing shakes before it.
+- **Sound.** Every contact gets its own peak-aligned hit plus a tight punch layer (`t01_hit_sweet`); skids, scrapes and breaks are their own cues.
+
 ## 5. Our fact device
 Inner views (what happens inside a character): `docs/INNER_VIEW.md` (chosen: sense view as the signature + control room for explanations). Facts: the sticker fact (`docs/FACT_DEVICE.md`, variant A, chosen 2026-12-11). The whole channel set: `docs/SIGNATURES.md`.
 
