@@ -24,7 +24,7 @@ function kiritoJumpsuit417(opt = {}) {
     o.earLed = new THREE.Mesh(new THREE.SphereGeometry(.0045, 8, 6), flatM('#9fe8ff', 2.2)); o.earLed.layers.enable(2); o.ear.add(o.earLed); o.earLed.position.set(.008, -.016, .004);
     o.neck = mk.cap(.13, .047, .044, skin);
     // torso: lean V (wider at the shoulders), chest a little forward; the jumpsuit top
-    o.chest = mk.rbox(.25, .335, .6, .085, suit, 1, (x, y, z) => { const u = (z + .3) / .6; return slim ? [x * .92, y * (.84 + .16 * u ** 1.4), z] : [x * (1 + .1 * Math.max(0, u - .45)), y * (.86 + .26 * u ** 1.4), z]; });
+    o.chest = mk.rbox(.25, .335, .6, .085, suit, 1, (x, y, z) => { const u = Math.max(0, (z + .3) / .6); return slim ? [x * .92, y * (.84 + .16 * u ** 1.4), z] : [x * (1 + .1 * Math.max(0, u - .45)), y * (.86 + .26 * u ** 1.4), z]; });
     o.collar = mk.torus(.085, .02, suitD, .6); o.chest.add(o.collar); o.collar.position.z = .3; o.collar.scale.set(1.05, 1.25, 1);
     for (const sd of [-1, 1]) { const lap = mk.rbox(.012, .075, .11, .005, suitD, .5); o.chest.add(lap); lap.position.set(.122, sd * .045, .25); lap.rotation.set(sd * .5, -.25, 0); }
     o.zip = mk.rbox(.006, .012, .42, .003, suitD, 0); o.chest.add(o.zip); o.zip.position.set(.131, 0, .02);

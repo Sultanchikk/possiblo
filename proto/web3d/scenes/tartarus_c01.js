@@ -22,6 +22,7 @@
 //#include src/animation/FaceActing417.js
 //#include lib/tartarusVFX417.js
 //#include lib/tartarusFight417.js
+//#include src/animation/ProceduralAnimeMotionPipeline.js
 {
 const w = globalThis.testFilm ? 960 : W, h = Math.round(w * 9 / 16);
 gl.setSize(w, h, false); cv.width = w; cv.height = h; gl.shadowMap.enabled = true;
@@ -47,6 +48,7 @@ const CROWD = Array.from({ length: 12 }, (_, i) => SPEC[i % 3]('C' + i, { seed: 
 const ALL = [K, ...G, WD, R0, I0, F0, ...CROWD];
 for (const a of ALL) a.root.traverse(m => { if (m.isMesh && !m.material.transparent && m.material.side !== THREE.BackSide) m.layers.enable(1); });   // Sobel crease lines inside the silhouettes (collars, folds, plates)
 for (const a of ALL) tkWarp(a, a === K ? .045 : .06, a === K ? [K.o.head] : []);   // ink2 module 3: hand-drawn irregular volumes (Kirito's head stays round)
+const MOTION = new ProceduralAnimeMotionPipeline();   // universal procedural anime motion: cadence on twos/threes, chain delay, springs, anticipation, alive layer, smears
 tkInk2(scene);   // ink2 line weight on every hull built so far (module 2)
 const SLASH = [vfxSlash(), vfxSlash()], PUFF = vfxCombo(90, 420), SPK = vfxSparks(500), GLS = vfxGlass(700), paperFx = vfxPaper(w, h), finishFx = vfxFinish(w, h);
 const KF = new FaceActing417(SY, 'kirito', { director: AS });
@@ -424,7 +426,7 @@ window.renderFrame = T => {
   // faces and per-frame acting
   K.face = KF.sample(T);
   for (const a of [R0, I0, F0, ...CROWD]) a.live = { open: .4 + .4 * Math.sin(T * 9 + a.id.length), blink: 0 };
-  for (const a of ALL) if (a.root.visible) { const at = tkTwos(a.freezeAt ?? T); tkPose(a, at); }   // poses on twos (ink2 module 3)
+  MOTION.begin(); for (const a of ALL) if (a.root.visible) MOTION.pose(a, a.freezeAt ?? T);   // ProceduralAnimeMotionPipeline (replaces the plain on-twos tkPose)
   PUFF.ink(); tkInk2Tick(T);
   grade(T, r.speed || 0);
   if (r.after) r.after(T);

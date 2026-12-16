@@ -219,6 +219,7 @@ function tkWarp(a, amp = .06, skip = []) {
     if (!m.isMesh || !m.geometry || done.has(m.geometry) || skip.includes(m)) return;
     if (Array.isArray(m.material) || m.material.isMeshBasicMaterial || m.material.transparent || (m.material.uniforms && m.material.uniforms.ink)) return;
     const G = m.geometry, P = G.attributes.position, N = G.attributes.normal; if (!P || !N || P.count < 24) return; done.add(G);
+    for (let i = 0; i < P.count; i++) if (!Number.isFinite(P.getX(i) + P.getY(i) + P.getZ(i))) P.setXYZ(i, 0, 0, 0);   // never let one bad vertex poison the bounds
     G.computeBoundingBox(); const bb = G.boundingBox, sz = bb.getSize(V3()), size = Math.max(sz.x, sz.y, sz.z), k = 2.2 / Math.max(size, .02), off = r() * 100;
     if (Math.min(sz.x, sz.y, sz.z) < .045) { done.delete(G); return; }   // thin parts (stripes, straps, plates) keep their shape
     const ax = sz.x >= sz.y && sz.x >= sz.z ? 0 : sz.y >= sz.z ? 1 : 2, lng = size > 1.8 * Math.min(sz.x, sz.y, sz.z) ? ax : -1, ctr = bb.getCenter(V3()).toArray();
