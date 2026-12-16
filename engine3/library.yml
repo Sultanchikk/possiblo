@@ -152,7 +152,13 @@ characters:      # drawn and rigged
   - scientist      # scientist417(): white high-collar lab coat, grey gloves, curly hair, safety specs
   - fan            # one crowd member as a full figure for ringside rows: drawCast(..., {who: 'fan', seed}); t-shirts, seeded clothes and hair; never purple, red or teal
 
+  # web3d tartarus c05 (branch c05-tartarus): proto/web3d/characters/<file>.js, cast study scenes/cast_nox_bots.js (nox, lyra, nox_drone, junk_corner: c06's versions, branch c06-tartarus)
+  - nox_robot      # nox_robot.js: vacuumFists417 (fistPos, switchPos), forkliftMean417 "MEAN" (forkTip), fistBot417 x3 seeds (fistPos, corePos, broken), toaster417 (lever, toastZ)
 sets:            # built and lit
+  # web3d tartarus c05 (branch c05-tartarus): proto/web3d/sets/<file>.js, study scenes scenes/study_c05_<set>.js
+  - gravity_chamber   # gravityChamber(): round room r 5, dial + screen + lever (dial, screen, lever, leverGrip), dust wipe, wrapper pile, floor/ceiling star cracks with dent, work lamps, Nox upgrade; presets beam/lamps/red10/door
+  - cargo_elevator    # cargoElevator(): cage platform with gate, gauge, stretching cable, stencil; ring shaft scrolling with depth (depth, ringZ), landings punish/tunnel, cage hideable
+  - med_pod_bay       # medPodBay(): repair pods with lids, stitching arms, Helix monitor, muscle-knit macro prop (muscle(u, t)), exit to training
   # web3d, tartarus c03 (branch c03-tartarus); shared helpers sets/c03kit.js
   - interrogation_room  # sets/interrogation_room.js: table + ring, observation glass (see-through reflector, crack), lamp, holo projector
   - transport_cell      # sets/transport_cell.js: porthole + outside, barred door + 417 plate, clock hook, med-scan screen, nav console corner
