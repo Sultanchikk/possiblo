@@ -1,3 +1,5 @@
+> **Note (user 2026-12-16):** this file is the layout idea of one film's thumbnail (the touch-and-transform shot), not a rule for every film. The channel-wide rules are in `docs/THUMBNAIL_STYLE.md`; Kirito's prompt description there is taken from this file.
+
 # Possiblo thumbnail template (channel signature)
 
 Every thumbnail uses the same layout, so a viewer knows the channel before reading the title. Only the slots in [BRACKETS] change per film.
