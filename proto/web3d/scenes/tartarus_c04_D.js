@@ -56,7 +56,7 @@ SH.c04_s028 = (T, u) => {
   // Kirito: drops the chain at "No." with his hands up; caught at tGrab; driven back and up to the pin in 0.3 s; the back hits; dangles
   const up = kHaul({ lean: 0, hp: -.3, RH: [.25, -.2, 1.3], LH: [.25, .2, 1.3], cL: .3, cR: .3, twist: 0 });
   use(K, KD.x, KD.y, KDY, [[0, kHaul({ lean: .1, hp: -.4 })], [68.95, up, 'snap'], [tGrab, up], [tGrab + .08, kDangle(T, { hp: -.1 }), 'snap'], [tSlam, kDangle(T, { hp: .15, lean: .1 })], [tSlam + .08, kDangle(T, { hp: -.35, lean: -.15 }), 'snap'], [71.8, kDangle(T)]]);
-  K.face = KF.sample(T); K.bandOn = true; K.freezeAt = at;
+  K.face = KF.sample(T); K.bandOn = true; K.freezeAt = at; K.motion = KA.motion = false;   // slam on the exact frame, as c02
   const drive = ss((hs - tGrab) / (tSlam - tGrab)), P = KD.clone().lerp(PIN, drive); K.root.position.set(P.x, P.y, PINZ * eo(Math.min(1, (hs - tGrab) / (tSlam - tGrab + .02))) * (T > tGrab ? 1 : 0));
   // Kael: steps in, the right hand shoots to the collar (tGrab), lifts and drives him back into the wall
   const col0 = loc(KA, KD.clone().add(V3(0, -.17, 1.52)));
