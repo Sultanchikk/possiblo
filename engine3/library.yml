@@ -208,6 +208,10 @@ sets:            # built and lit
   - coffee_shop       # c10sets.js cafeSet(): glass front + neon, door handle that snaps (CS.handle), counter, espresso machine, pastry case, menu, TV
   - city_skyline      # c10sets.js skylineSet(): layered night skyline, billboard tower (SKY.board / canvas SKY.bcv), rooftops, rain field, lightning light
   - kael_homeworld    # c10sets.js homeworldSet(): amber alien hall, columns, high windows, record crystal (KH.crystal), banners, memorial stone
+  # web3d tartarus c08 (lead): scenes/tartarus_c08_holo.js (scene-local hologram kit, reuse by copying)
+  - station_hologram  # tartarus_c08_holo.js: wire station STN (black sphere + photon ring, STN.cont(k) containment rings, prison/industrial rings, STN.corr(k) corridors, STN.routes red guard loops with dots, hangar + bay), PATROL ring of 40 (patrolSet red/freeze/streak), WAVE gravity shell, holoize(root) turns any cel model into hologram light, TUN corridor tunnel (POV dive), WALLW weapons wall, PCARDS profile cards; holoAtTable / holoAtSpace
+  - cell_417_props    # tartarus_c08.js: smuggled news screen (tvPaint), guard calendar with flipping/torn pages, cracked mirror (Reflector + crack decal, mirror-POV shots), intake photo rendered from Kirito into a render target (photoRender), drone keypad (padPaint), strippable rifle (RIFLE.strip), blindfold
+  - split_screen      # tartarus_c08.js renderFrame: fn.split = [left, right] renders two shots into halves (fn.seam, fn.after); cornerClock() two-clocks overlay
 props:          # hand props: scenes/lib/cast_props.js drawProp(g, name, x, y, s, o); in a hand: drawCast(..., {hold: {R: 'coin', L: ['envelope', {open: true}]}}); sheet_cast_props.js
   - bike
   - coin           # the old worn coin; o.view face|tilt|edge, o.spin, o.glint

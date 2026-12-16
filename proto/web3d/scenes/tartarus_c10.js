@@ -58,7 +58,9 @@ const KA = kael417('KA');
 const ALL = [K, DIR, EL, OFF, ...SEC, ...SOL, ...COM, KA];
 for (const a of ALL) a.root.traverse(m => { if (m.isMesh && !m.material.transparent && m.material.side !== THREE.BackSide) m.layers.enable(1); });
 for (const a of ALL) { if (!a.id) a.id = a.who; const k = a === K; tkWarp(a, k ? .045 : .06, k ? [a.o.head] : []); }
-DIR.faceAt = t => FACES.director.sample(t); EL.faceAt = t => FACES.elena.sample(t);
+// the Earth rig reads S.open as EYES open (FaceActing's open is the mouth): eyes open with blinks, the mouth from the lip-sync (fixed in c08)
+const ekFace = (who, seed) => t => { const f = FACES[who].sample(t), st = LIPS[who].stateAt(t), m = st === 'OPEN_WIDE' ? .9 : st === 'HALF_OPEN' ? .5 : st === 'EMOTION_ALT' ? .7 : 0; return Object.assign({}, f, { open: blinkAt(t, seed) ? 0 : 1, look: Object.assign({}, f.look, m > 0 ? { mh: .018 + .034 * m, mc: .5 } : {}) }); };
+DIR.faceAt = ekFace('director', 3); EL.faceAt = ekFace('elena', 5);
 for (const c of [...COM, OFF, ...SEC]) c.faceAt = t => ({ open: (t * 7 + c.who.length) % 4.3 < .12 ? 0 : 1, look: { brow: [.072, -.012, .004], mouth: 'line', mw: .024 } });
 const MOTION = new ProceduralAnimeMotionPipeline();
 // ---------------------------------------------------------------- sets

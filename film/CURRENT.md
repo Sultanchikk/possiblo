@@ -34,6 +34,9 @@ State (2026-12-16): script, voices (narrator runs on, `tools/tighten_narration.p
 - c06 (origin/c06-tartarus a3c448f) and c09 (origin/c09-tartarus 6b0ce52): c09 approved by the user and merged here (766c155, brings c06 with it). The film keeps c06's Nox, Lyra, nox_drone, junk_corner.
 - c07 (lead): all 41 shots, v3 sent (scenes/tartarus_c07*.js, mix_tartarus_c07.py; new sets warden_control, cargo_elevator (c05's file is canonical at merge), level_nine; level9_inmate). Critic rounds 0/1.
 - c10 (lead): all 63 shots built (scenes/tartarus_c10*.js, sets/tartarus/summit.js + c10sets.js, elena.js, helix_soldier.js, kirito_earth_c10.js, mix_tartarus_c10.py); full render was running at wrap-up (out/tartarus/c10_v1_silent.mp4, then `python3 mix_tartarus_c10.py` for the sound). Not yet seen by the user. Weak spots: s063/s064 are flat 2D montage cards, s065 billboard fall barely moves, Kael has no Part 10 coat, some dark summit frames.
+- c05 approved and merged here (dae8d1e); c05's sets/cargo_elevator.js is canonical, the lead's c07 elevator is sets/cargo_elevator_c07.js (c07, c09, level_nine use it).
+- c08 (lead, 2026-12-17): all 33 shots built (scenes/tartarus_c08*.js + _holo, mix_tartarus_c08.py); render out/tartarus/c08_v1.mp4. Critic rounds 0/1.
+- Earth rig faces: FaceActing's `open` is the mouth, the Earth rig reads it as eyes open, so Elena and the Director had closed eyes; fixed in c08 and in c10's code (c10 video needs a re-render to show it).
 - c11: started by the c09 session on c11-tartarus; it needs the c10 Earth assets from this branch.
 - Next: render/mix c10, show the user; merge c05 (and c08) when approved; finish c11; assemble the film.
 
