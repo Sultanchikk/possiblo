@@ -33,5 +33,5 @@ Reference: "What If You Had INFINITE Cortisol?" (Miko). It runs 13:20, has about
 - **Ritual motif:** planted in the childhood scene, used in the climax.
 - **Signal motif:** a light code or a word that the climax depends on ("three flashes, then one").
 - **The guide:** a real-feeling expert character with one rule quote (a real public quote may be used if it is widely published and attributed generically, e.g. "one famous climber's rule"; no living person's name).
-- **Silent beats:** 4–6, at the save, the ice collapse, the descent and the reunion video.
+- **Silent beats:** rare and 2 s or less (user, 2026-12-16): the action plays under the voice; see `SKILL.md`.
 - **Tone:** warm, honest, no villain needed. The antagonist is the bill.

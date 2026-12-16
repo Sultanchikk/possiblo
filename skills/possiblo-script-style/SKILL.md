@@ -88,11 +88,12 @@ The user approves at steps 1 and 2 and sees the scores at step 6. Do not ask for
 
 ## 3. Length and pace (all genres)
 - **Reference pace (measured 2026-12-09, the user wants it matched):** about 180 spoken words per film minute, median shot 2.0–2.2 s, mean 2.8 s, 7 % of shots over 6 s, about 8.5 spoken words per shot. Keep wordless time short. After voicing, `shot_table.py timing` + `merge` enforce it.
-- **Length:** 11–15 min. That is about **1,700–2,400 spoken words**, estimated at **145 words per minute**: the user found the narrator too fast on Dec 1 2026. Add the silent scenes and holds on top.
+- **Length:** 11–15 min. That is about **1,700–2,400 spoken words**, estimated at **145 words per minute**: the user found the narrator too fast on Dec 1 2026. Silent beats and holds add almost nothing on top (they are rare and 2 s or less).
 - **Air:** 0.3–0.6 s between sentences.
 - **Chunks:** 10–14 chunks of about 1 min each, one TTS file each.
 - **Pictures:** a new picture every 1.5–3 s. Quiet emotional talks may run 4–6 s per shot.
-- **Silent scenes:** 4–8 per film (`SILENT`), 5–20 s each. Each is readable without words, then explained in one or two lines.
+- **The narrator runs on (user, 2026-12-16: "нужна пауза только если реплика начнется или немая сцена, а так пусть говорит").** No pauses between narrator sentences: after voicing run `python3 tools/tighten_narration.py film/<slug>` (shrinks every pause inside the narrator files to 0.15 s, keeps the originals in `lines/raw/`); `shot_table.py timing` adds no air between narrator sentences. Air only where a dialogue line starts or ends, or before a wordless beat.
+- **Silent scenes: almost none (user, 2026-12-16: "слишком долгих немых сцен не надо… пусть весь экшен происходит пока голос звучит").** Action plays under the narration and dialogue. Wordless beats are rare (about one per chunk at most) and short (2 s or less: an impact, a freeze, a gag landing). Never a 5–20 s silent scene; the film must not get long.
 - **A question every chunk.** It opens with a question the viewer wants answered and answers it at the end, opening the next one.
 - **A turn every chunk.** It ends on a turn, a punchline or a quiet image, never mid-idea.
 - **Laugh or shock by 10 s.** The rule, said plainly, by 0:45.

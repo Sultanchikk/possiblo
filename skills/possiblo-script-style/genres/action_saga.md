@@ -27,6 +27,6 @@ Reference: "What If You Wore 1,000-Pound Weights for 10 Years?". It runs 14:37, 
 - **Each rival:** one signature skill, one real-world limit, set up in part 2, used in the crime, turned back on its owner in part 11.
 - **The mentor:** one ritual, one catchphrase, one secret (he is the strongest), and one tender weakness (a pet, a tree, a jar).
 - **Facts:** 6–10 in the film. These are body and physics numbers (bone loading, reaction time, choke time, bullet speed), each one sentence, each followed by a "Yours" turn.
-- **Silent beats:** 6–10. Use them for every impact, the time-lapse, the discovery and each weight removal.
+- **Silent beats:** rare and 2 s or less (user, 2026-12-16): the action plays under the voice; see `SKILL.md`.
 - **Humour:** dry and sparing, mostly from the mentor and from understatement ("He is annoyed.").
 - **Violence:** stylised and off-screen at the deaths. No blood pools and no gore.

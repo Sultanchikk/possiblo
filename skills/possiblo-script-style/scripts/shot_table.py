@@ -114,7 +114,9 @@ def lint(script, tdir, libpath, only=None):
 
 def timing(tdir, tpath, gap=0.2, prelap=2.0, action=0.7, silent=0.6):
     """Set every shot's dur from the real voice, paced like the reference (about 180 spoken words per film minute):
-    - the voice runs on with `gap` seconds between sentences;
+    - the narrator runs on without pauses (user 2026-12-16): no air between two narrator sentences (run
+      tools/tighten_narration.py first, which shrinks the pauses inside the narrator files); `gap` seconds of air only
+      where the speaker changes (a dialogue line starts or ends);
     - ACTION shots without lines do not stop the voice: the next narrator line starts under them (up to `prelap` s);
     - DIALOGUE starts on its own shot (lip sync); SILENT, HOLD and CARD shots stop the voice;
     - a spoken shot lasts until its last sentence ends + gap (at least 1.5 s, or its planned dur for an action shot);
@@ -125,6 +127,7 @@ def timing(tdir, tpath, gap=0.2, prelap=2.0, action=0.7, silent=0.6):
     T = json.load(open(tpath, encoding='utf-8')); norm = lambda x: re.sub(r'\W+', ' ', x).strip().lower()
     byc = {}
     for t in T: byc.setdefault(t['chunk'], []).append(t)
+    run_on = {id(a) for a, b in zip(T, T[1:]) if a['speaker'] == b['speaker'] == 'narrator' and a['file'] == b['file']}
     total = words = 0.0
     for p in sorted(glob.glob(f'{tdir}/c[0-9][0-9].yml')):
         num = int(re.search(r'c(\d+)\.yml', p)[1]); shots = yaml.safe_load(open(p, encoding='utf-8')); q = list(byc.get(num, []))
@@ -151,7 +154,7 @@ def timing(tdir, tpath, gap=0.2, prelap=2.0, action=0.7, silent=0.6):
                 aud, x = [], s0
                 for z in sent:
                     aud.append(dict(file=z['file'], start=z['start'], end=z['end'], at=round(x - t, 2)))
-                    x += z['end'] - z['start'] + gap; words += len(z['text'].split())
+                    x += z['end'] - z['start'] + (0 if id(z) in run_on else gap); words += len(z['text'].split())
                 end = max(x, t + (plan if kind not in ('narrator', 'dialogue') else 1.5))
                 sh['audio'] = aud; sh['dur'] = round(end - t, 2); t = round(t + sh['dur'], 2); v = x
             else:

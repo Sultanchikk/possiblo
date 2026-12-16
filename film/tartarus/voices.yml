@@ -1,0 +1,29 @@
+# ElevenLabs voices for this film (2026-12-16).
+# narrator and kirito: the user's choice after auditions; the rest cast by Claude from the shared library
+# (user: "not the very popular ones, choose well"): characterful voices with a few thousand clones, not the default set.
+# Auditions: film/tartarus/auditions/ (cast_reel.mp3 = one line per main role, in the order below).
+defaults:
+  model_id: eleven_v4                   # the newest model in the account (GET /v1/models, 2026-12-16)
+  voice_settings: {stability: 0.5}
+speakers:
+  narrator: {voice_id: cBTYF7NiJbR8Bvmdeuse}    # Mike - Animation, Explainers & Gaming (user's choice 2026-12-16)
+  kirito: {voice_id: smcnzJiVTsKPqRjwHBaY}      # Smrtymcfly - Casual, Relaxed (user's choice 2026-12-16): YOU, calm
+  kael: {voice_id: htZQqY7WtacRNV7s62Iy}        # Daniel - Gruff Old British Wizard: old cellmate, dry wit, gruff, caring underneath
+  director: {voice_id: WzVKtqQpTUUQ2JNx8YxI}    # Silas - Weathered Villain: low, unhurried, amused; never shouts
+  nox: {voice_id: u5CLDuTTFBRqALkkuvtX}         # Felix - Calm, Nerdy, Lightly Lisped: deadpan tinkerer, jokes that turn sad
+  lyra: {voice_id: W3C2vBPukr5b5jvoXhPK}        # Kira - Video Game, Bold & Cinematic: terse, teasing fighter
+  elena: {voice_id: ZswvODxwIaNVszyBPqBF}       # Irene - Reflective thinking: serious, honest journalist
+  warden: {voice_id: 6qtlupOXBYtv2nYY2VgL}      # Grav - Deep, Dark & Sinister: slow, cold; add armour/helmet filter in post
+  broker: {voice_id: CVP7d0EDsPO8YR2fweYp}      # Victor Hale: calm, controlled, faint accent; alien clicks layered in post
+  judge: {voice_id: 2T5ZPBNNBaWnngKJGkGw}       # Gunnar Qualen: authoritative judge
+  system: {voice_id: yJLlp2SHBZbo4wKGgSUY}      # Octavia - Nonchalant, Cold and Clear: station PA, radio filter in post
+  grunt: {voice_id: 3VkFsBHdRPqWKsitgYhJ}       # Azgar - Intimidating Orc Troll: rock prisoner, one word
+  # minor roles (no audition)
+  guard: {voice_id: kVBPcEMsUF1nsAO1oNWw}       # Andy: gruff, high-energy; GUARD
+  guard_1: {voice_id: kVBPcEMsUF1nsAO1oNWw}     # Andy, whispering (same guards as GUARD)
+  guard_2: {voice_id: BIDecpCwOWfm9O9hqJ2Q}     # Connery - Grumpy, Angry Character
+  officer: {voice_id: 2vubyVoGjNJ5HPga4SkV}     # Chris - Tough, Sarcastic and Brash: arrest at 6 AM
+  supervisor: {voice_id: 74s0ZNaUEOKhDHSxgJZq}  # Darren - Direct, Clear Corporate Worker
+  scientist: {voice_id: TN1kP6pZcw9FN1fZzGwC}   # Brandon - Warm, Calm American, 50s: UNKNOWN VOICE inside the Director's office
+  pharmacist: {voice_id: LNVXn1lnKVIQThBEHgdF}  # Nina - Calm, Soft
+  old_woman: {voice_id: cTRaP9Gz8AOGyHrWjMIi}   # Grandma Omy - Warm, Gentle

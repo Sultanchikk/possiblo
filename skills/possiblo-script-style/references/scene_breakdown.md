@@ -7,6 +7,7 @@ Use it for every script (step 4 and the shot table in step 7 of `SKILL.md`) and 
 ## Strict rules
 
 1. **Micro-beats of 3–6 seconds.** Every voice-over sentence gets its own visual shot. Never fold a whole minute into one paragraph. Silent stretches are split into beats too.
+   **Action plays under the voice (user, 2026-12-16: "слишком долгих немых сцен не надо… пусть весь экшен происходит пока голос звучит").** Fights, chases and stunts happen while the narrator or a character is speaking; do not stop the story for a wordless beat. A beat with no voice is rare and short: at most 2 s (an impact frame, a freeze, a punch line landing), and at most about one per chunk. A longer wordless action is cut into the neighbouring spoken beats instead.
 2. **No abstract descriptions.** Never write "he trained for a long time" or "he showed his strength". Write it through physics, scale and the world's reaction: how metal bends, how the ground cracks under the soles, how dust or petals react to the shockwave.
 3. **Diegetic infographics (graphics inside the frame).** Every number, comparison, piece of biomechanics or time count lives inside the scene:
    - weight or speed comparisons: white chalk writing on the ground, or white outline "ghost blueprints" over the frame;

@@ -11,9 +11,9 @@ import re, sys, statistics
 
 WPM = 145
 GENRES = {  # words (min, max), silent scenes (min, max), facts min
-    'action_saga':   dict(words=(1700, 2600), silent=(6, 16), facts=6),
-    'science_power': dict(words=(1700, 2500), silent=(4, 10), facts=8),
-    'social_comedy': dict(words=(1400, 1900), silent=(3, 6), facts=2),
+    'action_saga':   dict(words=(1700, 2600), silent=(0, 11), facts=6),
+    'science_power': dict(words=(1700, 2500), silent=(0, 11), facts=8),
+    'social_comedy': dict(words=(1400, 1900), silent=(0, 11), facts=2),
 }
 BANNED = [r'\bimagine\b', r'have you ever wondered', r'\bwow\b', r'\bsuddenly\b', r'\bin a world where\b',
           r'\blittle did\b', r'\bfelt (sad|happy|angry|scared)\b', r'\bvery\b', r'\breally really\b']
@@ -83,8 +83,10 @@ def lint_script(path, genre_arg, partial=False):
                 if first_spoken_t is None: first_spoken_t = ci
             elif kind == 'ACTION':
                 no_dur += not m[3]; no_sfx += 'SFX' not in body_t
+                if m[3] and float(re.split(r'[–-]', m[3])[-1]) > 2: rep('WARN', loc, 'wordless ACTION over 2 s; play it under the voice (user 2026-12-16)')
             elif kind == 'SILENT SCENE':
                 n_silent += 1
+                if m[4] and float(re.split(r'[–-]', m[4])[-1]) > 2: rep('WARN', loc, 'silent scene over 2 s; play the action under the voice (user 2026-12-16)')
                 if m[4]: n_silent_s += float(re.split(r'[–-]', m[4])[-1])
                 else: rep('ERROR', loc, 'SILENT SCENE without a duration')
                 nxt = [b for b in beats[bi + 1:] if not b.startswith(('CARD', 'HOLD', 'ACTION'))][:1]

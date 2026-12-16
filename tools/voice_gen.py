@@ -19,10 +19,13 @@ Units whose text and voice settings have not changed are skipped (cache.json), s
 """
 import sys, os, re, json, hashlib, base64, urllib.request, urllib.error
 import ssl
-try:
-    import certifi; CTX = ssl.create_default_context(cafile=certifi.where())   # python.org builds ship without CA certs
-except ImportError:
-    CTX = ssl.create_default_context()
+if os.environ.get('SSL_CERT_FILE'):   # cloud sessions: the proxy CA bundle
+    CTX = ssl.create_default_context(cafile=os.environ['SSL_CERT_FILE'])
+else:
+    try:
+        import certifi; CTX = ssl.create_default_context(cafile=certifi.where())   # python.org builds ship without CA certs
+    except ImportError:
+        CTX = ssl.create_default_context()
 import yaml
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skills', 'possiblo-script-style', 'scripts'))
 import script_lint as L

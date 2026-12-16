@@ -47,5 +47,5 @@ References: IFNation "What If You Had 500 Charisma?" (1.3M views, about 1,600 wo
   - a golden glow when the power works;
   - a desaturated purple grade for sad beats.
 - **Facts:** 2–4.
-- **Silent scenes:** 3–5.
+- **Silent beats:** rare and 2 s or less (user, 2026-12-16): the action plays under the voice; see `SKILL.md`.
 - **Length:** these films may be shorter, 9:30–13:00 (about 1,400–1,800 words). Lint with `--genre social_comedy`.
