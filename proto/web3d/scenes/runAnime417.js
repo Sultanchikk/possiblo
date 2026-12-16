@@ -7,8 +7,8 @@ globalThis.motionPreview=true;
 
 // ---------- run parameters ----------
 const RUNA={
-  period:.36,          // seconds per left-right cycle (reference ~.30; user 2026-12-16: a little slower)
-  speed:2.7,           // metres per second
+  period:.42,          // seconds per left-right cycle (reference ~.30; user 2026-12-16: slower, twice)
+  speed:2.35,           // metres per second
   snap:.78,            // 0 = even spacing, 1 = strong pose-to-pose (hold on keys, snap between)
   lean:.22, height:.90, bounce:.035,
   arm:.70, twist:.32, roll:.13, lift:.34, lag:.42, stance:.36
@@ -39,6 +39,11 @@ step417=function(t,route,side){
   const toeClearance=Math.max(0,.155*Math.sin(roll)+.074*(Math.cos(roll)-1));
   return {u,roll,point:V3(forward,side*(.075+.015*arch),DIM.ank+Math.max(toeClearance,height))};
 };
+
+// Loose clothing (user 2026-12-16: the shirt should hang on him, not read as part of the body).
+// Wider hem, hem and sleeves trail the body and settle a beat after each footfall.
+Object.assign(cloth417,{flare:.085,wind:.115,flutter:.034,sleeveLag:.55,cuffLag:.30});
+Object.assign(AnimeMotionConfig.actors.K.states.run,{springStiffness:85,springDamping:7.5,springGain:.95,springLimit:.2});
 
 // Pose-to-pose spacing: inside every step the pose clock slows at contact and passing and rushes between.
 function animeClock(t){
@@ -93,9 +98,9 @@ locomotion417=function(base,t,route){
     const sw=-back, shaped=Math.sign(sw)*Math.pow(Math.abs(sw),.7);
     const upper=-.08+cfg.arm*w*shaped;
     const fore=upper+w*(1.5+.16*shaped)+(1-w)*.169;
-    const spread=.13+.03*w*shaped;
+    const spread=.20+.03*w*shaped;   // elbows clear of the shirt: air between arm and body
     const upperAxis=V3(Math.sin(upper),side*spread,-Math.cos(upper));
-    const foreAxis=V3(Math.sin(fore),-side*w*(.06+.13*Math.max(0,shaped)),-Math.cos(fore));
+    const foreAxis=V3(Math.sin(fore),-side*w*(.02+.09*Math.max(0,shaped)),-Math.cos(fore));
     const el=sh.clone().addScaledVector(swingDirection417(base['el'+s].clone().sub(base['sh'+s]),upperAxis,free),DIM.ua);
     const wr=el.clone().addScaledVector(swingDirection417(base['wr'+s].clone().sub(base['el'+s]),foreAxis,free),DIM.fa);
     J['sh'+s]=sh;J['el'+s]=el;J['wr'+s]=wr;
