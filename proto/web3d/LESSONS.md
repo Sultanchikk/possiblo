@@ -263,6 +263,14 @@ Every session adds what it learned here, so the next session starts smarter. New
 - chdGhosts renders only the GL pass, so the 2D head fill of chd characters is missing in ghosts and heads read as empty rings (c09 s005) → for ghosts, fill the heads yourself after chdGhosts (or blend the whole layer as one opaque render).
 - Fresh critics did not converge after six rounds of fixes on c08/c09: each round re-raised the same hard beats in new words → after two rounds, fix only repeats and clear contact/story failures, then let the lead render and hand the rest to the user as a list.
 
+## Chunk sessions (c03 tartarus, 2026-12-16)
+- A cast face drawn with `Face`/`proj` sits at radius R_HEAD: a head mesh built bigger than R_HEAD hid the whole face (patron A) → build heads as an R_HEAD sphere and give the shape with `head.scale` (the face mesh is its child and follows) → `characters/bar_patron.js`, `reporter.js`.
+- Hologram (additive) bodies with every mesh on the bloom layer blew out to a white block → only the bright edge lines on layer 2, body fill ≤ 0.1 + fresnel edge → `characters/c03kit.js holoMat`, `judge.js`.
+- The core camera far plane is 200 m: space shots went black → set `cam.far` per scene (c03: 2500) → request c03 #3.
+- A blur trail drawn as an additive full ring on the bloom layer read as a white disc → partial arc (≤ 150°), normal blending, no bloom → `tartarus_c03.js setClock`.
+- Pose strings (emotion names) inside pose keys break `keyed()` (it lerps every key) → keep faces in a separate `o.state` object, never in pose keys.
+- Close shots with a seated hero and an over-the-shoulder camera kept ending inside his head (s009, s029) → place the camera from the facing vector 30–40° off the face axis, ≥ 0.6 m from the head; check a still per shot before the strip.
+
 ## tartarus c02 (chunk session c02, 2026-12-16)
 - **Hands of sitting and lying people sink into desks and floors:** `rig()` puts hand height at `hl[2] + (hz - 0.8)`, so a seated (hz 0.5) or prone (hz 0.14) pose drops every hand 0.3-0.7 m. c02 tags such poses with `_dz` and adds it to LH/RH before keyed() (request filed for a core option).
 - **A `yaw` key after a walk swings the hip around the old home** (again): the 77th-floor walk ended 3 m to the side. c02 rehomes per shot (`sh.rehome`) at the end of the walk, then keys from hx 0.

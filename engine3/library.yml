@@ -101,6 +101,13 @@ faces:
   specials: [wrap, bandaged, tears]   # web3d cast: CK.faceWords('eyes, brows, mouth') + tears, lashes, human eyes (Vey, giant)                 # any character, after the three face words (scenes/lib/cast2d.js faceSpecials): black blindfold wrap, eye bandages, tears; anger = zigzag mouth for everyone (parseFace)
 
 characters:      # drawn and rigged
+  # web3d, tartarus c03 (branch c03-tartarus): 417-contract builds, paired studies scenes/cast_<id>.js
+  - kirito_office_torn  # characters/kirito_office_torn.js: actor417 K + bolt, torn shirt, office shoes, handcuffs with chain modes (wrists/anchor/snapped)
+  - scan_drone          # characters/scan_drone.js: lens-pod drone, red scan fan + line
+  - witness_hologram    # characters/witness_hologram.js: 5 bust builds, pointing arm (seeded i)
+  - judge               # characters/judge.js: 2.9 m hologram judge, glitch, delayed mouth, collapse to line and dot
+  - bar_patron          # characters/bar_patron.js: variant A (Hal, flannel, cap, remote) and B (June, raincoat, scrubs)
+  - reporter            # characters/reporter.js: news anchor (teal blazer, bob), rendered into the bar TV
   - kirito         # hero, purple hoodie (approved design, do not change)
   - passer         # generic background people (scenes/lib/people.js)
   # film cast on the same rig: scenes/lib/cast2d.js drawCast(g, x, y, s, {who, age, outfit, face, ...rig opts}); design sheets scenes/sheet_cast_<who>.js
@@ -146,6 +153,12 @@ characters:      # drawn and rigged
   - fan            # one crowd member as a full figure for ringside rows: drawCast(..., {who: 'fan', seed}); t-shirts, seeded clothes and hair; never purple, red or teal
 
 sets:            # built and lit
+  # web3d, tartarus c03 (branch c03-tartarus); shared helpers sets/c03kit.js
+  - interrogation_room  # sets/interrogation_room.js: table + ring, observation glass (see-through reflector, crack), lamp, holo projector
+  - transport_cell      # sets/transport_cell.js: porthole + outside, barred door + 417 plate, clock hook, med-scan screen, nav console corner
+  - space_transit       # sets/space_transit.js: Moon, Earth, Mars, orbit outlines, streaks; helixTransport417() ship
+  - bar                 # sets/bar.js: counter, back bar, TV with canvas + render-target screen, rainy window, neon
+  - docking_bay         # sets/docking_bay.js: jaw doors with teeth + sparks, ramp, INTAKE · LEVEL 1 stencil, ship parked
   - street_bluehour   # European street at blue hour, café, bikes (scenes/lib/set_bluehour.js)
   - kitchen           # scenes/study_kitchen.js
   # film sets (bx-sets). Shared kit: scenes/lib/set_kit.js (lit person cards, top views, billboards, crossed cards, glows, dust, crisp look)
@@ -205,5 +218,7 @@ fx: [ring, sparkles, pop_text, glow, slowmo, freeze, flash, chalk_line, timelaps
      # web3d channel devices (proto/web3d/lib/fx.js, test scene scenes/fx_devices.js; bx-fx):
      touch_count, sticker_fact, odometer, title_stamp, rewind, end_card, blueprint, thermal,
      impact_frame, swoosh, hold_after_impact, speed_insert, reaction_insert, plank_flight, crowd_payoff,
+     # web3d tartarus c03 (scenes/tartarus_c03.js 2D overlays + holo panels): hologram, target_brackets, stamp_text, chalk_text, split_screen, counter_roll, red_beam_wipe, particle_wipe, ghost_outline (memory mode: black materials, white ink)
      # tartarus c02 (scenes/tartarus_c02.js; candidates to move to lib/fx.js): ghost_outline (white self-drawing outline), chalk_text, stamp_text,
      # hologram (crates / chart / earth with lines and beads, holoMode), phone_banner (POV phone with live render), counter_roll, laser_dots, pov_vignette]
+     hologram, target_brackets, stamp_text, chalk_text, split_screen, counter_roll, ghost_outline, phone_banner, laser_dots, pov_vignette]
