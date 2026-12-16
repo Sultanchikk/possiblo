@@ -50,13 +50,14 @@ const KF = new FaceActing417(SY, 'kirito', { director: AS });
 const KL = new AnimeLipSyncController(SY, 'kirito', { director: AS, map: LIP_417, emotion: t => KF.emotionAt(t) }); KF.o.lips = KL;
 KF.add(13.31, 'normal, level, dash', true).add(19.05, 'closed, level, dash', true).add(19.2, 'normal, sad, dash').add(29.13, 'normal, level, dash', true).add(29.55, 'rage, frown, dash').add(30.63, 'rage, frown, grim', true).add(32.66, 'normal, level, dash', true);
 // props made for this chunk: crack decals, the wall dent, the chalk x2, the foreground slab, glass and spark clouds, the backlight beyond the steel door
-const crackTex = texCanvas(512, 512, (c, w2) => { const r = rng(77); c.translate(w2 / 2, w2 / 2); c.strokeStyle = 'rgba(10,8,8,.95)'; c.lineCap = 'round';
-  for (let k = 0; k < 9; k++) { let x = 0, y = 0, a = k / 9 * 7 + r() * .4; c.lineWidth = 7; c.beginPath(); c.moveTo(0, 0); for (let j = 0; j < 7; j++) { a += (r() - .5) * .7; x += Math.cos(a) * 32; y += Math.sin(a) * 32; c.lineTo(x, y); c.lineWidth *= .8; } c.stroke(); }
+const makeCrackTex = tapered => texCanvas(512, 512, (c, w2) => { const r = rng(77); c.translate(w2 / 2, w2 / 2); c.strokeStyle = 'rgba(10,8,8,.95)'; c.lineCap = 'round';
+  for (let k = 0; k < 9; k++) { let x = 0, y = 0, a = k / 9 * 7 + r() * .4; c.lineWidth = 7; c.beginPath(); c.moveTo(0, 0); for (let j = 0; j < 7; j++) { a += (r() - .5) * .7; x += Math.cos(a) * 32; y += Math.sin(a) * 32; c.lineTo(x, y); if (tapered) { c.stroke(); c.beginPath(); c.moveTo(x, y); } c.lineWidth *= .8; } if (!tapered) c.stroke(); }
   c.strokeStyle = 'rgba(240,240,250,.55)'; c.lineWidth = 2; for (let k = 0; k < 9; k++) { const a = k / 9 * 7; c.beginPath(); c.moveTo(Math.cos(a) * 6, Math.sin(a) * 6); c.lineTo(Math.cos(a) * 60, Math.sin(a) * 60); c.stroke(); }
   c.fillStyle = 'rgba(0,0,0,.7)'; c.beginPath(); c.arc(0, 0, 26, 0, 7); c.fill(); });
-const crackM = new THREE.MeshBasicMaterial({ map: crackTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 });
+const crackM = new THREE.MeshBasicMaterial({ map: makeCrackTex(false), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 });
 const mkCrack = () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), crackM); m.visible = false; scene.add(m); return m; };
-const crackA = mkCrack(), crackB = mkCrack();
+const crackA = mkCrack(), crackB = mkCrack(), clashCrack = mkCrack();
+clashCrack.material = crackM.clone(); clashCrack.material.map = makeCrackTex(true);
 const dent = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.6), crackM); dent.rotation.set(Math.PI / 2, 0, 0); dent.visible = false; scene.add(dent);
 const chalkT = texCanvas(512, 256, (c, w2, h2) => { c.font = '700 190px "DejaVu Sans", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.strokeStyle = 'rgba(250,250,245,.95)'; c.lineWidth = 13; c.lineJoin = 'round'; c.strokeText('×2', w2 / 2, h2 / 2 + 8);
   const r = rng(5); c.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 900; i++) { c.fillStyle = `rgba(0,0,0,${r() * .6})`; c.fillRect(r() * w2, r() * h2, 2 + r() * 5, 1 + r() * 2); } });
@@ -257,10 +258,27 @@ SH.c01_s006 = (T, u) => {
     for (let i = 0; i < 6; i++) { const sx = -60 * PX, sy = h * (.2 + i * .12); brackets(lerp(sx, b[0], k), lerp(sy, b[1], k), (30 - 8 * k) * PX, 1); }
     if (k >= 1) { const pulse = 1 - ss((T - ty - .22) / .4); brackets(b[0], b[1], (26 + 40 * pulse) * PX, pulse * .8); } } };
 };
+// Broken brush strokes on ones, with clear space around the hand.
+function strikeInk(p, age, seed, scale = 1) {
+  const f = Math.floor(age * 30);
+  if (f < 0 || f >= 4) return;
+  const r = rng(seed * 83 + f), k = PX * scale;
+  g.save(); g.translate(p[0], p[1]); g.scale(k, k);
+  for (let i = 0; i < 15; i++) {
+    const x = 65 + f * 29 + r() * 58, l = (55 + r() * 165) * (1 - f * .19), b = 3 + r() * 9;
+    g.save(); g.rotate((i + r() * .75) * Math.PI * 2 / 15);
+    g.fillStyle = i % 3 === 0 ? '#0E1015' : '#fff9e6';
+    g.beginPath(); g.moveTo(x, 0); g.lineTo(x + .39*l, -b); g.lineTo(x + .34*l, -b*.32);
+    g.lineTo(x + l, -b*1.6); g.lineTo(x + .47*l, b*.35); g.lineTo(x + .51*l, -b*.22); g.fill();
+    g.fillRect(x + l + 6, -b*1.8, l*.09, 2); g.restore();
+  }
+  g.restore();
+}
+const kick417 = d => d < 0 || d >= .3 ? 0 : Math.exp(-14 * d);
 // s007: three cuts, one hit each, camera orbiting a quarter turn per cut
 SH.c01_s007 = (T, u) => {
   const t0 = 14.81, cA = t0 + 1.2, cB = t0 + 2.6;
-  const lanes = [-2.6, 2.6, -2.4, 2.5]; if (T < cA || T >= cB) crowdRun(CROWD.slice(0, 4).map((a, i) => [a, 2 + i * .8, lanes[i], Math.PI, t0 - .5 + i * .45, 1.6, .16]), T, 1.8);
+  const lanes = [-2.6, 2.6, -2.4, 2.5]; if (T >= cB) crowdRun(CROWD.slice(0, 4).map((a, i) => [a, 2 + i * .8, lanes[i], Math.PI, t0 - .5 + i * .45, 1.6, .16]), T, 1.8);
   const kStand = tkAt(0, { hz: .88, LH: [.12, .2, .95], RH: [.12, -.2, .95], cL: .7, cR: .7, idle: 1 });
   if (T < cA) {   // (a) speed insert on the baton, then the swing passes over the ducked head
     const td = t0 + .52;
@@ -268,34 +286,41 @@ SH.c01_s007 = (T, u) => {
     use(G[0], -5.4, -.15, 0, [[0, tkAt(0, { hz: .88, RH: [-.25, -.25, 1.9], cR: .9, lean: -.15, twist: .45 })], [td - .05, tkAt(0, { hz: .88, RH: [-.2, -.3, 1.95], cR: .9, lean: -.1, twist: .5 })], [td + .12, tkAt(.3, { hz: .8, RH: [.75, .25, 1.35], cR: .9, lean: .35, twist: -.6, LF: [.45, .12] }), 'snap'], [td + .7, tkAt(.35, { hz: .82, RH: [.6, .35, 1.0], cR: .9, lean: .25, twist: -.5, LF: [.45, .12] })]]);
     G[0].stun = 1; G[0].visor = { lock: 1, on: 1 };
     if (T < t0 + .4) { const J = rig('G1', T); G[0].root.updateMatrixWorld(true); const wr = G[0].root.localToWorld(J.wrR.clone()); lookF(wr.clone().add(V3(.35, -1.1, .15)), wr.clone().add(V3(.1, 0, .05)), 36); }   // the speed insert: the raised baton
-    else lookF(V3(-4.7, -2.55, 1.15).add(shake(T, .02)), V3(-4.9, 0, 1.25), 30);
+    else lookF(V3(-4.7, -2.55, 1.15), V3(-4.9, 0, 1.19), 34);
     CB.alarm(T, -4.5);
     { const pts = []; G[0].root.updateMatrixWorld(true); for (let k = 10; k >= 0; k--) { const q = T - k / 75, J = rig('G1', q); pts.push(G[0].root.localToWorld(J.wrR.clone().add(J.wrR.clone().sub(J.elR).normalize().multiplyScalar(.5)))); }
       const a = T > td - .05 && T < td + .35 ? 1 - ss((T - td) / .35) : 0; if (a > 0) SLASH[0].draw(pts, .16, a, [1, 1, 1]); }
     return { set: 'corridor', speed: T < t0 + .3 ? .9 : 0 };
   }
   if (T < cB) {   // (b) catch the wrist, redirect the throw into guard 3, both hit the wall; the panel dents
-    const tc = cA + .3, tw = cA + .95, kx = -4.5, A = hitClock(T, [tc, tw], .1), TW = tw + .1;   // A: actor clock with a 3-frame hit-stop at the catch and at the wall; TW: real time of the wall hit
+    const tc = 16.31, tw = 16.96, kx = -4.5, A = hitClock(T, [tc, tw], .1), TW = 17.06;   // A: actor clock with a 3-frame hit-stop at the catch and at the wall; TW: real time of the wall hit
     use(K, kx, 0, Math.PI, [[0, tkAt(0, { hz: .84, LH: [.2, .2, 1.0], RH: [.25, -.2, 1.05], cL: .7, cR: .7 })], [tc - .08, tkAt(0, { hz: .82, RH: [.5, -.12, 1.25], cR: .3, twist: .25 })], [tc, tkAt(.05, { hz: .8, RH: [.55, -.05, 1.25], cR: .9, LH: [.35, .25, 1.15], twist: .3, lean: .15 }), 'snap'],
       [tc + .3, tkAtYaw(.05, -1.2, { hz: .74, RH: [.45, .1, 1.3], LH: [.4, .3, 1.2], cR: .9, cL: .7, lean: .3, twist: -.5, LF: [.1, .2], RF: [-.15, -.15] }), 'out'], [cB, tkAtYaw(.05, -1.2, { hz: .8, RH: [.3, -.1, 1.0], LH: [.3, .2, 1.0], lean: .1, LF: [.1, .2], RF: [-.15, -.15] })]]);
     // G2 lunges from -X; after the catch his root rides an arc to the +Y wall (thrown), rotating
-    const g2 = G[1], g3 = G[2], thr = ss((A - (tc + .05)) / (tw - tc - .05)), wallY = 2.45;
-    const p0 = V3(kx - .95, -.15, 0), p1 = V3(kx - .35, wallY - .1, .55);
-    use(g2, p0.x, p0.y, 0, [[0, tkAt(0, { hz: .86, RH: [.3, -.25, 1.5], cR: .9, lean: .2 })], [tc, tkAt(.15, { hz: .84, RH: [.55, -.1, 1.35], cR: .9, lean: .35, LF: [.35, .1] }), 'out'], [tc + .2, tkAt(.15, { hz: .8, RH: [.6, 0, 1.5], LH: [.2, .4, 1.4], lean: -.3, air: .5, LF: [.35, .1] })], [tw + .5, tkAt(.15, { hz: .7, lean: -.5, LH: [.1, .4, .9], RH: [.1, -.4, .9], air: .6, LF: [.35, .1] })]]);
-    if (A > tc + .05) { const q = Math.min(thr, 1); g2.root.position.copy(lv(p0, p1, q)).add(V3(0, 0, Math.sin(Math.PI * q) * .45)); g2.root.rotation.set(-1.1 * q, 0, 1.4 * q); if (A > tw) g2.root.position.z = .55 - 1.6 * ei((A - tw - .1) / .5) * .5; }
+    const g2 = G[1], g3 = G[2], thr = Math.max(0, Math.min(1, (A - tc - .05) / (tw - tc - .05))) ** 1.35, wallY = 2.45;
+    const p0 = V3(kx - 1.21, .14, 0), p1 = V3(kx - .64, wallY - .72, .55);
+    use(g2, p0.x, p0.y, 0, [[0, tkAt(0, { hz: .86, RH: [.3, -.25, 1.5], cR: .9, lean: .2 })], [tc, tkAt(.15, { hz: .84, RH: [.46, -.08, 1.12], cR: .9, lean: .35, LF: [.35, .1] }), 'out'], [tc + .2, tkAt(.15, { hz: .8, RH: [.6, 0, 1.5], LH: [.2, .4, 1.4], lean: -.3, air: .5, LF: [.35, .1] })], [tw + .5, tkAt(.15, { hz: .7, lean: -.5, LH: [.1, .4, .9], RH: [.1, -.4, .9], air: .6, LF: [.35, .1] })]]);
+    if (A > tc + .05) { const q = Math.min(thr, 1); g2.root.position.copy(lv(p0, p1, q)).add(V3(0, 0, 1.8 * q * (1 - q))); g2.root.rotation.set(-.55 * q, .42 * q, 1.4 * q); if (A > tw) g2.root.position.z = .55 - 1.6 * ei((A - tw - .1) / .5) * .5; }
     const p3 = V3(kx - .3, 1.45, 0);
     use(g3, p3.x, p3.y, -Math.PI / 2, [[0, tkAt(0, { hz: .88, RH: [.3, -.25, 1.2], cR: .9, LH: [.25, .2, 1.1] })], [tw - .05, tkAt(.15, { hz: .86, RH: [.35, -.25, 1.3], cR: .9, LH: [.3, .2, 1.2] })], [tw + .08, tkAt(-.1, { hz: .82, lean: -.4, LH: [-.1, .4, 1.2], RH: [-.1, -.4, 1.2], air: .3 }), 'snap'], [tw + .7, tkAt(-.2, { hz: .6, lean: -.5, LH: [-.2, .4, .8], RH: [-.2, -.4, .8], air: .2 })]]);
-    if (A > tw - .05) { const q = ss((A - tw + .05) / .2); g3.root.position.copy(lv(p3, V3(kx - .2, wallY - .15, 0), q)); g3.root.rotation.set(-.4 * q, 0, 0); }
+    if (A > tw - .17) { const q = ss((A - tw + .17) / .17); g3.root.position.copy(lv(p3, V3(kx - .2, wallY - .15, 0), q)); g3.root.rotation.set(-.23 * q, 0, 0); }
     K.freezeAt = g2.freezeAt = g3.freezeAt = A; g2.batonVisible = A < tc + .1; g2.visor = g3.visor = { lock: 1, on: 1 };
     dent.visible = A >= tw; dent.position.set(kx - .3, 2.98, 1.35); dent.scale.setScalar(eo((T - TW) / .06));
-    { const q = Math.min(thr, 1), pts = []; for (let i = 0; i <= 18; i++) { const qq = Math.max(0, q - .55 + .55 * i / 18); pts.push(lv(p0, p1, qq).add(V3(0, 0, 1.15 + Math.sin(Math.PI * qq) * .45))); }
-      const a = A > tc + .05 && T < TW + .35 ? 1 - ss((T - TW) / .35) : 0; if (a > 0) SLASH[1].draw(pts, .26, .9 * a); }
+    { const q = Math.min(thr, 1), pts = []; for (let i = 0; i <= 18; i++) { const qq = Math.max(0, q - .55 + .55 * i / 18); pts.push(lv(p0, p1, qq).add(V3(1.15 * Math.sin(.42 * qq), 1.15 * Math.sin(.55 * qq) * Math.cos(.42 * qq), 1.15 * Math.cos(.55 * qq) * Math.cos(.42 * qq) + 1.8 * qq * (1 - qq)))); }
+      const a = A > tc + .05 && T < TW + .35 ? 1 - ss((T - TW) / .35) : 0; if (a > 0) {
+        SLASH[1].draw(pts, .32, .94 * a);
+        SLASH[0].draw(pts.map((p, i) => p.clone().add(V3(.09, 0, .12 + .15 * Math.sin(i * Math.PI / 18)))), .046, a);
+      } }
     PUFF.clump(T - TW, V3(kx - .3, 2.75, 1.3), { count: 9, r: .6, size: .22, life: .7, seed: 8 }); PUFF.burst(T - TW - .15, V3(kx - .25, 2.5, 0), { count: 10, r1: 1.1, size: .2, life: .7, arc: [Math.PI, Math.PI * 2], seed: 9 });
-    lookF(V3(-2.5, -2.45, 1.35).add(shake(T, T > TW ? .015 + .1 * Math.exp(-(T - TW) * 14) : .015)), V3(-4.75, .6, 1.2), 26);
+    // Track across the corridor on release to separate both guards in projection.
+    const follow = ss((A - tc - .05) / .42), lift = Math.sin(Math.PI * thr);
+    lookF(V3(-2.5 + .96 * follow, -2.45 + 2.57 * follow, 1.35 + .45 * follow).add(shake(T, .055 * kick417(T - tc) + .1 * kick417(T - TW), 2)), V3(-4.85, .55 + .78 * follow, 1.2 + .37 * lift + .14 * follow), 32 - 2.4 * follow);
     CB.alarm(T, kx);
     return { set: 'corridor', speed: 0, after: () => {
       const d = S2(V3(kx - .3, 2.9, 1.35)); if (T >= TW && T < TW + 2 / 30) impactFrame(d[0], d[1], false, 11);
-      hitSpark(d[0], d[1], T - TW, 1.25, 11); const c = S2(K.W.wrR); hitSpark(c[0], c[1], T - tc, 1.0, 5); } };
+      const c = S2(K.W.wrR);
+      strikeInk(d, T - TW, 11); strikeInk(c, T - tc, 5, .64);
+      hitSpark(d[0], d[1], A - tw, 1.25, 11); hitSpark(c[0], c[1], A - tc, .8, 5); } };
   }
   // (c) guard 4 sprints straight at the lens and fills it (body wipe)
   // guard 4 comes through the bulkhead's side gap (y 1.4..3), not the closed steel door, and runs straight down the lens axis
@@ -309,7 +334,7 @@ SH.c01_s007 = (T, u) => {
 };
 // s008: profile; palm on guard 4's chest; impact frame 3f; hold 0.6 s; slow motion through the steel door; the guard-shaped hole
 SH.c01_s008 = (T, u) => {
-  const t0 = 19.05, tc = t0 + .3, tH = tc + .1, tS = tH + .6, kx = -4.9;
+  const t0 = 19.05, tc = 19.35, tH = 19.45, tS = 20.05, kx = -4.9;
   const at = T < tc ? T : T < tS ? tc : tc + (T - tS) * .25;   // actor clock: live, frozen at contact, then slow motion
   use(K, kx, 0, Math.PI, [[0, tkAt(0, { hz: .86, LH: [.2, .2, 1.0], RH: [.2, -.2, 1.05], cL: .7, cR: .7 })], [tc - .12, tkAt(0, { hz: .84, RH: [.05, -.15, 1.2], cR: .2, twist: .3, LH: [.15, .22, 1.0] })], [tc, tkAt(.12, { hz: .8, RH: [.62, -.02, 1.3], cR: 0, twist: -.35, lean: .2, LH: [-.05, .25, .95], LF: [.3, .12] }), 'snap'], [tc + .5, tkAt(.12, { hz: .82, RH: [.58, -.02, 1.28], cR: .1, twist: -.3, lean: .15, LH: [-.05, .25, .95], LF: [.3, .12] })]]);
   // the run comes in on a diagonal from the bulkhead's side gap (s007c) and ends on the corridor axis at contact
@@ -317,21 +342,24 @@ SH.c01_s008 = (T, u) => {
   use(g4, P0.x, P0.y, Math.atan2(-P0.y, xg - P0.x), [[0, tkAt(0, { hz: .8, lean: .35 })], ...runK(t0 - .2, 5, st4, .15).slice(1)]);
   K.freezeAt = g4.freezeAt = at;
   const flight = Math.max(0, at - tc);   // slow-motion seconds of flight
-  if (at >= tc) { g4.root.position.set(xg - flight * 9.5, 0, Math.sin(Math.min(flight * 9.5 / 3, 1) * Math.PI) * .35); g4.root.rotation.set(0, -.5 * Math.min(1, flight * 4), 0); HOME.G4[1] = 0; KEYS.G4 = [[0, tkAt(0, { hz: .82, lean: -.45, hp: -.3, LH: [.25, .45, 1.3], RH: [.25, -.45, 1.3], air: .7, LF: [.3, .1], RF: [.25, -.1] })]]; }
+  if (at >= tc) { g4.root.position.set(xg - flight * 9.5, 0, Math.sin(Math.min(flight * 9.5 / 3, 1) * Math.PI) * .35); g4.root.rotation.set(0, -.5 * Math.min(1, flight * 4), 0); HOME.G4[1] = 0; KEYS.G4 = [[0, tkAt(0, { hz: .82, lean: -.45, hp: -.3, LH: [-.12, .41, 1.05], RH: [-.18, -.4, 1.13], air: .7, LF: [.3, .1], RF: [.25, -.1] })]]; }
   g4.visor = { lock: 1, on: 1 }; g4.batonVisible = false;
   // the guard's back hits the door when his root passes x -6.62: from then the door really breaks (CB.doorBreak, actor clock = slow motion)
   const ageB = at >= tc ? flight - (xg + 6.62) / 9.5 : -1; CB.doorBreak(ageB); back.visible = true;
   g4.root.visible = g4.root.position.x > -12;
-  const shk = shake(T, (T > tc && T < tc + .25 ? .05 : 0) + (ageB > 0 ? .07 * Math.exp(-ageB * 18) : 0));
-  if (T < tS) lookF(V3(-5.25, 2.3, 1.3).add(shk), V3(-5.3, 0, 1.3), 38);   // profile two-shot from Kirito's right: the palm lands on the chest in full view
-  else lookF(V3(-3.3, 1.6, 1.4).add(shk), V3(-7, -.35, 1.2), 28);   // cut on the unfreeze: down the corridor axis from behind Kirito's right shoulder, the guard flies into depth and breaks the door
+  const shk = shake(T, (.065 * kick417(T - tc)) + (ageB > 0 ? .07 * Math.exp(-ageB * 18) : 0));
+  const entry = 1 - ss((T - t0) / .3);
+  if (T < tS) lookF(V3(-5.83 - .23 * entry, 2.65 + .23 * entry, 1.32).add(shk), V3(-5.42 - .54 * entry, 0, 1.28), 33);   // profile two-shot from Kirito's right: the palm lands on the chest in full view
+  else lookF(V3(-4.25, 2.18, 1.54).add(shk), V3(-6.64, 0, 1.16), 34);   // cut on the unfreeze: down the corridor axis from behind Kirito's right shoulder, the guard flies into depth and breaks the door
   if (ageB >= 0) { const tt = ageB * 1.8;   // effects a little faster than the slowed actors so the burst reads
-    PUFF.clump(tt, V3(-7.6, .1, 1.0), { count: 9, r: .8, size: .2, life: .9, seed: 12 });   // behind the door: the hole stays clear against the backlight PUFF.burst(tt, V3(-6.9, 0, 0), { count: 10, r0: .3, r1: 1.4, size: .2, life: .8, up: .2, flat: .8, seed: 14 });
+    PUFF.clump(tt, V3(-7.6, .1, 1.0), { count: 9, r: .8, size: .2, life: .9, seed: 12 });   // behind the door: the hole stays clear against the backlight
+    PUFF.burst(tt, V3(-6.9, 0, 0), { count: 10, r0: .3, r1: 1.4, size: .2, life: .8, up: .2, flat: .8, seed: 14 });
     SPK.emit(tt, V3(-7.0, 0, 1.3), { count: 90, speed: 6, dir: V3(-1, 0, .15), cone: 1.1, life: .7, floor: .01, seed: 13 }); SPK.emit(tt, V3(-6.95, 0, 1.3), { count: 35, speed: 4, dir: V3(1, -.3, .2), cone: .8, life: .45, floor: .01, seed: 15 }); }
   CB.alarm(at, -5.8, { hold: T >= tc && T < tS ? .9 : undefined });
   return { set: 'corridor', speed: 0, after: () => {
     const c = S2(K.W.wrR); if (T >= tc && T < tH) impactFrame(c[0], c[1], false, 3);
     else if (T >= tH && T < tS) desat(.25);
+    strikeInk(c, T - tc, 3); strikeInk(S2(V3(-6.95, 0, 1.3)), ageB * 4, 13, .72);
     hitSpark(c[0], c[1], T < tH ? T - tc : T < tS ? .05 : .05 + (T - tS), 1, 3); } };   // the spark holds through the freeze
 };
 // s009: close on hand and face; touches the earpiece; bracelet 02:00 on "Two minutes", ticks down; slow blink; the blast slab drops into frame
@@ -384,7 +412,7 @@ SH.c01_s011 = (T, u) => {
 // s012: wide side; charge; fists meet at frame centre; impact frame 3f inverted; freeze 0.6 s (desaturated, stamp hit, no title); shockwave; lamp chain burst; glass rain; black
 const XC = 4.0;
 SH.c01_s012 = (T, u) => {
-  const t0 = 30.63, tc = t0 + .5, tF = tc + .1, tU = tF + .6;
+  const t0 = 30.63, tc = 31.13, tF = 31.23, tU = 31.83;
   const at = T < tc ? T : T < tU ? tc : T - .7;   // actors freeze at contact through the impact and freeze frames
   const kRun = runK(t0 - .02, 3, 1.9, .16, { hz: .78 }).map(([t, p, e]) => [t, { ...p, hx: p.hx + .3 }, e]);
   const punch = tkAt(XC - KX2 - .78, { hz: .78, lean: .35, RH: [.75, -.05, 1.38], cR: 1, LH: [-.1, .25, 1.05], cL: .9, twist: -.45, LF: [XC - KX2 - .45, .14], RF: [XC - KX2 - 1.25, -.14] });
@@ -396,23 +424,35 @@ SH.c01_s012 = (T, u) => {
   const dW = q => 1.9 * eo(q / .6), dK = q => -.9 * eo(q / .45), qU = T - tU;
   if (qU > 0) { WD.root.position.x = WX + dW(qU); K.root.position.x = KX2 + dK(qU);
     setGouge(gouges[0], 4.66, 4.66 + dW(qU), .36, .09); setGouge(gouges[1], 5.5, 5.5 + dW(qU), -.36, .09); setGouge(gouges[2], XC - .45, XC - .45 + dK(qU), .14, .05); setGouge(gouges[3], XC - 1.25, XC - 1.25 + dK(qU), -.14, .05);
-    crackA.visible = true; crackA.position.set(XC + .3, 0, .006); crackA.rotation.set(0, 0, .4); crackA.scale.setScalar(2.8 * eo(qU / .07));
+    clashCrack.visible = true; clashCrack.position.set(XC + .3, 0, .006); clashCrack.rotation.set(0, 0, .4); clashCrack.scale.setScalar(3.65 * eo(qU / .11));
     for (let k = 0; k < 8; k++) { const tk = tU + .02 + k * .05; if (T < tk) break; const xw = dW(tk - tU), xk = dK(tk - tU);
       SPK.emit(T - tk, V3(5.5 + xw, -.36, .05), { count: 12, speed: 2.6, dir: V3(1, 0, .55), cone: .55, life: .35, floor: .01, seed: 300 + k });
       SPK.emit(T - tk, V3(4.66 + xw, .36, .05), { count: 12, speed: 2.6, dir: V3(1, 0, .55), cone: .55, life: .35, floor: .01, seed: 320 + k });
       if (k < 6) SPK.emit(T - tk, V3(XC - 1.25 + xk, -.14, .04), { count: 6, speed: 2, dir: V3(-1, 0, .5), cone: .5, life: .3, floor: .01, seed: 340 + k }); } }
   WD.slit = 1.2;
-  lookF(V3(XC, -5.6, 1.62).add(shake(T, (T > tc && T < tF ? .06 : 0) + (qU > 0 ? .16 * Math.exp(-qU * 7) : 0))), V3(XC + .7 * eo(qU / .5), 0, 1.75), 24);   // pans with the Warden's skid
+  const pull = eo(Math.max(0, qU) / .42);
+  cam.near = 3.72 + .58 * pull;   // cut through the near wall for this exterior angle
+  lookF(V3(XC + .86 * pull, -5.65 - .78 * pull, 1.85 + 1.05 * pull).add(shake(T, .07 * kick417(T - tc) + .145 * kick417(qU), 2)), V3(XC + .66 * pull, 0, 1.68 + .12 * pull), 32 - 2.5 * pull);   // pans with the Warden's skid
   const burstAt = x => tU + .02 + Math.abs(x - XC) * .028, alive = CB.lamps.filter(L => T < burstAt(L.x)).length / CB.lamps.length;
   CB.alarm(T < tU ? tc : T, XC, { hold: T >= tc && T < tU ? 1 : undefined, dead: x => T >= burstAt(x), gain: T < tU ? 1 : Math.max(alive, 0) * (T > 32.58 ? 0 : 1) });
   const pts = []; if (T > tU) { const R = rng(31); for (const L of CB.lamps) { const tb = burstAt(L.x); if (T < tb) continue; const q = T - tb; for (let k = 0; k < 18; k++) { const v = V3(R() - .5, R() - .5, -R() * .3).multiplyScalar(3); pts.push(V3(L.x, 0, CB.HH - .35).addScaledVector(v, q).add(V3(0, 0, -4.9 * q * q))); } } }
   setCloud(glass, []); if (T > tU) CB.lamps.forEach((L, i) => { const tb = burstAt(L.x), lp = V3(L.x, 0, CB.HH - .35); if (T < tb) return; GLS.emit(T - tb, lp, { count: 26, speed: 2.6, seed: 100 + i }); SPK.emit(T - tb, lp, { count: 16, speed: 3.2, dir: V3(0, 0, -.3), cone: 1, life: .75, floor: .01, seed: 200 + i }); });
   if (T > tU) SPK.emit(T - tU, V3(XC, 0, 1.45), { count: 60, speed: 6, cone: 1.2, life: .6, floor: .01, seed: 33 });
-  PUFF.burst(T - tU, V3(XC, 0, 0), { count: 16, r0: .5, r1: 3.2, size: .22, life: .7, up: .15, flat: .8, seed: 31 }); PUFF.clump(T - tU, V3(XC + .1, 0, 1.45), { count: 8, r: .6, size: .18, life: .5, seed: 32 });   // low ring + small core: the skid and the heels stay readable
+  // One moving pressure front. Each paired clump stays anchored to the same expanding ellipse.
+  if (qU > 0 && qU < .75) {
+    const radius = .34 + 2.64 * eo(qU / .55);
+    for (let i = 0; i < 38; i++) {
+      const a = i * Math.PI / 19, r = radius + .055 * Math.sin(7 * a);
+      PUFF.clump(qU, V3(XC + r * Math.cos(a), .82 * r * Math.sin(a), .045),
+        { count: 1, size: .33 + .04 * Math.sin(11 * a), r: .065, life: .68, seed: 411 + i });
+    }
+  }
+  PUFF.clump(T - tU, V3(XC + .1, 0, 1.45), { count: 8, r: .6, size: .18, life: .5, seed: 32 });   // low ring + small core: the skid and the heels stay readable
   return { set: 'corridor', speed: T > tU && T < tU + .3 ? .8 * (1 - (T - tU) / .3) : 0, after: () => {
     const c = S2(V3(XC, 0, 1.45));
     if (T >= tc && T < tF) impactFrame(c[0], c[1], true, 7);
     else if (T >= tF && T < tU) desat(.85);
+    strikeInk(c, T - tc, 7, 1.45); strikeInk(c, qU, 17, 1.75);
     hitSpark(c[0], c[1], T < tF ? T - tc : T < tU ? .05 : .05 + (T - tU) * .8, 1.5, 7);   // held through the freeze, bursts on the unfreeze
     if (T > 32.58) { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); } } };
 };
@@ -455,10 +495,11 @@ SH.c01_s014 = (T, u) => {
 // ---------------------------------------------------------------- frame
 window.renderFrame = T => {
   cache.clear();
+  cam.near = .08;
   const S = SHOTS.find(s => T >= s[1] - 1e-6 && T < s[2] - 1e-6) || SHOTS[SHOTS.length - 1], u = T - S[1];
   for (const a of ALL) { a.root.visible = false; a.used = false; a.screenFace = null; a.screenFlip = false; a.chainAway = null; a.freezeAt = undefined; }
   K.display('', 0); CB.posterBug.visible = S[0] <= 'c01_s004';
-  for (const m of gouges) m.visible = false; crackA.rotation.set(0, 0, 0); crackA.visible = crackB.visible = dent.visible = chalkX2.visible = slab.visible = back.visible = false; glass.visible = embers.visible = false;
+  for (const m of gouges) m.visible = false; crackA.rotation.set(0, 0, 0); clashCrack.visible = crackA.visible = crackB.visible = dent.visible = chalkX2.visible = slab.visible = back.visible = false; glass.visible = embers.visible = false;
   CB.doorBreak(S[0] > 'c01_s008' ? 6 : -1); CB.blast(S[0] >= 'c01_s010' ? 1 : 0); CB.chalk(0); CB.counter(14000, 1);
   if (CB.posterBug.userData.home) { CB.posterBug.position.copy(CB.posterBug.userData.home.p); CB.posterBug.rotation.copy(CB.posterBug.userData.home.r); }
   for (const D of TS.debris) D.m.visible = false; TS.sparks.visible = false; PUFF.begin(); SPK.begin(); GLS.begin(); for (const x of SLASH) x.hide();
