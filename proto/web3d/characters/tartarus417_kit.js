@@ -202,3 +202,29 @@ function tkLook(base = '#ffffff', shadeK = [.54, .58, .72], rimMax = .15, rimCol
       else if (mat.isMeshBasicMaterial && mat.color) { const g0 = mat.userData.c0 || (mat.userData.c0 = mat.color.clone()); mat.color.copy(g0).multiply(B); }
     } });
 }
+
+// ---------------------------------------------------------------- ink2 module 3 (CharacterAnimation, lead 2026-12-16): on twos + hand-drawn irregular volumes
+// Plan: poses sample the rig at tkTwos(T) = floor(T * 15) / 15 (15 poses a second, the camera, VFX and root flights stay at 30 fps);
+// tkWarp(actor, amp): once after the build, every body part's vertices move inward, radially from the part's centre, by amp * size * noise(p * k),
+// k = 2.2 / size (a few soft bumps per part), seeded per part; only across the part (the component along the part's long axis is kept), so joints
+// never open. Hulls share the geometry, so the ink follows. Skipped: faces (rebuilt per frame), MeshBasic decals, Kirito's head (his approved design).
+const tkTwos = (T, fps = 15) => Math.floor(T * fps + 1e-6) / fps;
+function tkWarp(a, amp = .06, skip = []) {
+  const done = new Set(), r = rng(a.id.length * 131 + 7);
+  const h3 = (x, y, z) => { const s = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return s - Math.floor(s); };
+  const n3 = (x, y, z) => { const ix = Math.floor(x), iy = Math.floor(y), iz = Math.floor(z), fx = x - ix, fy = y - iy, fz = z - iz, sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy), sz = fz * fz * (3 - 2 * fz);
+    const L = (a1, b1, t) => a1 + (b1 - a1) * t, c = (dx, dy, dz) => h3(ix + dx, iy + dy, iz + dz);
+    return L(L(L(c(0, 0, 0), c(1, 0, 0), sx), L(c(0, 1, 0), c(1, 1, 0), sx), sy), L(L(c(0, 0, 1), c(1, 0, 1), sx), L(c(0, 1, 1), c(1, 1, 1), sx), sy), sz); };
+  a.root.traverse(m => {
+    if (!m.isMesh || !m.geometry || done.has(m.geometry) || skip.includes(m)) return;
+    if (Array.isArray(m.material) || m.material.isMeshBasicMaterial || m.material.transparent || (m.material.uniforms && m.material.uniforms.ink)) return;
+    const G = m.geometry, P = G.attributes.position, N = G.attributes.normal; if (!P || !N || P.count < 24) return; done.add(G);
+    G.computeBoundingBox(); const bb = G.boundingBox, sz = bb.getSize(V3()), size = Math.max(sz.x, sz.y, sz.z), k = 2.2 / Math.max(size, .02), off = r() * 100;
+    if (Math.min(sz.x, sz.y, sz.z) < .045) { done.delete(G); return; }   // thin parts (stripes, straps, plates) keep their shape
+    const ax = sz.x >= sz.y && sz.x >= sz.z ? 0 : sz.y >= sz.z ? 1 : 2, lng = size > 1.8 * Math.min(sz.x, sz.y, sz.z) ? ax : -1, ctr = bb.getCenter(V3()).toArray();
+    for (let i = 0; i < P.count; i++) { const v = [P.getX(i), P.getY(i), P.getZ(i)];
+      const d = -n3(v[0] * k + off, v[1] * k, v[2] * k) * amp * size;   // dents only: welded (a pure function of the position), never covers a decal
+      const rv = [v[0] - ctr[0], v[1] - ctr[1], v[2] - ctr[2]]; if (lng >= 0) rv[lng] = 0; const L = Math.hypot(...rv); if (L < 1e-5) continue;
+      P.setXYZ(i, v[0] + rv[0] / L * d, v[1] + rv[1] / L * d, v[2] + rv[2] / L * d); }
+    P.needsUpdate = true; G.computeBoundingSphere(); });
+}
