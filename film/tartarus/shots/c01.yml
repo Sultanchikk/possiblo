@@ -2,65 +2,118 @@
   beat: '1.1'
   kind: action
   lines: []
-  dur: 4.0
+  dur: 2.9
   shot: Extreme wide, slow push in from deep space
   src: a dying red star fills half the frame, swollen and flickering. In front of it hangs a black cage-shaped station wrapped around a perfect
     sphere of darkness, the singularity. The star's light bends around the sphere in slow rings. Red emergency lights blink across the hull.
   fx_note: 'a thin white outline "ghost blueprint" of the light-bending rings traces over the sphere and fades after a second. Big white stencil
     letters on the hull: "TARTARUS · LEVEL 9".'
   sfx_note: 'low cello drone; a distant alarm that grows louder as we push in. - Voice-over: (silent)'
-  transition: an escape pod bursts out of the hangar and a hull turret blows it apart. The debris flies straight at the lens (Particle Wipe),
-    and through it we are already close to the hull.
-  set: null
-  size: null
-  camera: null
-  light: null
+  transition: 'particle_wipe: an escape pod bursts out of the hangar and a hull turret blows it apart. The debris flies straight at the lens (Particle
+    Wipe), and through it we are already close to the hull.'
+  set: space_tartarus
+  size: extreme_wide
+  camera: push_in
+  light: 'escape: the swollen dying red star fills the right half as a flickering key from behind; red hull blinkers; a bright lensing rim on
+    the pure black sphere, the star light bent around it in slow concentric rings'
   cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  fx:
+  - ghost_outline:rings
+  - flash
+  - speed_lines
+  text: TARTARUS · LEVEL 9
+  sfx:
+  - drone_cello_low
+  - alarm_station_klaxon_distant
+  - explosion_vacuum_muffled
+  music: tartarus_drone
+  note: 'Wordless, 2 s (rule 0). Composition for phone: star = right half, the black cage station dead centre-left with the black sphere inside
+    its ribs, stencil "TARTARUS · LEVEL 9" big and readable on the nearest rib. 0.0-1.1 slow push, the white ghost rings trace over the sphere
+    and fade; 1.1 an escape pod (small bright capsule) shoots out of the hangar mouth screen left to right; 1.4 a hull turret hits it, flash;
+    1.6-2.0 burning debris flies straight at the lens (particle_wipe). The narrator''s "Fourteen thousand prisoners." may prelap from here (the
+    rows of tiny lit cell windows on the hull are the 14,000). [lead: dur 2.9 so timing (x0.7) lands at 2.0 s]'
 - id: c01_s002
   beat: '1.2'
   kind: action
   lines: []
-  dur: 3.0
+  dur: 1.2
   shot: Medium, camera drifting among flying debris
   src: burning pieces of the pod tumble past the camera. The hangar door jerks open a metre and slams shut again with a clang. A fountain of sparks
     sprays from a broken panel.
   fx_note: speed lines behind the debris, glowing sparks.
   sfx_note: 'a muffled explosion in vacuum; the door''s clang carried through the hull. - Voice-over: (silent)'
-  transition: Whip-Pan following the biggest burning piece as it smashes into a lit window; motion blur, and we are inside.
-  set: null
-  size: null
-  camera: null
-  light: null
+  transition: 'whip_pan: Whip-Pan following the biggest burning piece as it smashes into a lit window; motion blur, and we are inside.'
+  set: space_tartarus
+  size: medium
+  camera: track -> pan
+  light: 'escape (area hull_close): red star key raking the hull plates, red blinkers, orange fire glow from the burning debris, white spark fountain'
   cast: []
-  fx: []
+  fx:
+  - speed_lines
+  - spark_rain
+  - swoosh
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - debris_burning_tumble
+  - door_hangar_clang
+  - electric_spark_fountain
+  - whoosh_whip_pan
+  music: tartarus_drone
+  note: 'Wordless, 1.2 s (rule 0). Camera drifts among the debris along the hull (area hull_close): a burning pod chunk tumbles past the lens
+    left to right, behind it the hangar door jerks open a metre and slams (one clang), sparks spray from a broken panel. At 0.7 s whip_pan following
+    the biggest burning piece into a lit cell window; the round window is the shape match for the red cage lamp that opens c01_s003.'
 - id: c01_s003
   beat: '1.3'
   kind: narrator
   lines:
   - Fourteen thousand prisoners.
-  dur: 3.0
+  dur: 2.5
   shot: Wide shot of the corridor, shaky handheld camera
   src: red strobe light. Endless rows of cell doors, all hanging open. Prisoners of every shape (four-armed, rock-skinned, insect-like) stampede
     toward the hangar.
   fx_note: 'a counter board above the corridor, digits rolling up: "CELLS OPEN: 13,998… 13,999… 14,000", then freezing.'
   sfx_note: 'hundreds of running feet, the alarm now loud, locks clicking open. - Voice-over: Fourteen thousand prisoners.'
-  transition: the camera drops to floor level in a hard tilt, motion blur.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'tilt_cut: the camera drops to floor level in a hard tilt, motion blur.'
+  set: cell_block_corridor
+  size: wide
+  camera: handheld
+  light: 'alarm: red strobe at 2 Hz from the cage lamps, deep red haze down the corridor, black gaps between flashes; cold white spill from the
+    counter board; Kirito keeps a thin cool rim light on the far side so his black silhouette reads on red'
+  cast:
+  - who: prisoner_crowd
+    do:
+    - run_away
+    face: normal, raised, shout
+    n: 60
+    note: seeded mix of all five types; out of every open cell door, pouring from the deep end toward the lens and out frame left (toward the
+      hangar)
+  - who: prisoner_fourarm
+    do:
+    - run_away
+    - shove
+    face: rage, frown, zigzag
+    note: 'foreground hero of the crowd: crosses the lens right to left, all four arms pumping, shoves an insect prisoner aside'
+  - who: prisoner_insect
+    do:
+    - run_away
+    - stagger
+    face: normal, raised, o
+    note: shoved, stumbles, wings buzzing, keeps running
+  fx:
+  - counter_roll
+  - odometer
+  text: 'CELLS OPEN: 13,998… 13,999… 14,000'
+  sfx:
+  - crowd_stampede_feet
+  - alarm_station_klaxon
+  - metal_lock_click_chain
+  - ui_odometer_tick
+  music: tartarus_drone
+  note: 'One-point perspective down the endless corridor; rows of open cell doors on both walls; the CELLS OPEN board hangs right above the vanishing
+    point, big enough to read on a phone. Digits roll in Kirito purple (odometer) and freeze on 14,000 exactly on the word "prisoners". Screen
+    direction for the whole chunk: the crowd flows right/deep to left/lens (to the hangar); guards, Kirito and the Warden face left to right.
+    Ends with a hard tilt down to the floor (tilt_cut) with motion blur.'
+  prelap: 0.5
 - id: c01_s004
   beat: '1.4'
   kind: narrator
@@ -73,16 +126,48 @@
     posters streams past the camera.
   fx_note: 'text on the posters inside the frame: "BURNED 3 CITIES", "OWNED 2 PLANETS". The wind of the runners tears them off the wall.'
   sfx_note: 'crunch of the plate, buzzing wings, rustling paper. - Voice-over: Some of them burned cities. Some of them owned planets.'
-  transition: a torn poster flies into the lens and covers the frame. When it slides away, we are facing against the flow.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'body_wipe: a torn poster flies into the lens and covers the frame. When it slides away, we are facing against the flow.'
+  set: cell_block_corridor
+  size: close
+  camera: static -> track
+  light: 'alarm: red strobe at 2 Hz from the cage lamps, deep red haze down the corridor, black gaps between flashes; cold white spill from the
+    counter board; Kirito keeps a thin cool rim light on the far side so his black silhouette reads on red; low angle: strobe flashes between
+    the legs, plates glint'
+  cast:
+  - who: prisoner_rock
+    do:
+    - run_away
+    - stomp
+    face: rage, frown, grim
+    note: 'line 1: a huge stone foot stamps a plate right in front of the lens; the plate cracks in a star; his mugshot is on the BURNED 3 CITIES
+      poster behind him'
+  - who: prisoner_insect
+    do:
+    - run_away
+    face: normal, raised, o
+    n: 3
+    note: 'line 2: chitin legs skitter past, wings buzzing; the lead insect''s mugshot is on the OWNED 2 PLANETS poster'
+  - who: prisoner_crowd
+    do:
+    - run_away
+    face: normal, raised, shout
+    n: 20
+    note: a river of legs right to left, blurred
+  fx:
+  - floor_crack_star
+  - paper_burst
+  - speed_lines
+  text: BURNED 3 CITIES | OWNED 2 PLANETS
+  sfx:
+  - rock_plate_crunch
+  - body_insect_wings_buzz
+  - paper_poster_rustle
+  - crowd_stampede_feet
+  music: tartarus_drone
+  note: 'Camera at floor level. Line 1 ("burned cities"): static low close, the rock foot stamps, the star crack, poster BURNED 3 CITIES sharp
+    behind with the same rock face as the runner. Line 2 ("owned planets"): the camera tracks right to left with the flow along the wall of wanted
+    posters to OWNED 2 PLANETS (insect mugshot) just as the runners'' wind tears it off the wall. Each poster readable for at least 1 s. The torn
+    poster flies into the lens and covers the frame; when it slides away we face against the flow (c01_s005).'
 - id: c01_s005
   beat: '1.5'
   kind: narrator
@@ -95,16 +180,47 @@
   fx_note: white outline target brackets on the guards' visors, all converging on one point deep in the corridor.
   sfx_note: 'steady marching boots on top of the chaos, targeting beeps. - Voice-over: And right now, every guard on this station is ignoring
     all of them… to stop one human.'
-  transition: Whip-Pan down the line of the target brackets along the corridor.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'whip_pan: Whip-Pan down the line of the target brackets along the corridor.'
+  set: cell_block_corridor
+  size: medium
+  camera: track
+  light: 'alarm: red strobe at 2 Hz from the cage lamps, deep red haze down the corridor, black gaps between flashes; cold white spill from the
+    counter board; Kirito keeps a thin cool rim light on the far side so his black silhouette reads on red; the visors'' white bracket glow is
+    the brightest thing in frame'
+  cast:
+  - who: tartarus_guard
+    do:
+    - march
+    - shove
+    n: 6
+    note: 'a squad in lockstep moving left to right against the flow, heads locked forward; they never look at a prisoner, they just shoulder
+      through. Visored helmets: no face; the visors'' brackets are the expression'
+  - who: prisoner_fourarm
+    do:
+    - run_away
+    - hands_up
+    - flinch
+    face: normal, raised, o
+    note: 'the gag that makes "ignoring" readable: on "ignoring all of them" he freezes in front of the lead guard with all four hands up; the
+      guard shoulders past without a glance; the prisoner blinks at his own hands, then runs'
+  - who: prisoner_crowd
+    do:
+    - run_away
+    face: normal, raised, shout
+    n: 40
+    note: pouring right to left past and between the guards
+  fx:
+  - target_brackets
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - body_boots_march
+  - ui_target_beep
+  - crowd_stampede_feet
+  - alarm_station_klaxon
+  music: escape_drums
+  note: 'Camera tracks slowly beside the squad (3/4 front, guards left to right). "every guard on this station": six visors in a row; "ignoring
+    all of them…": the four-armed hands-up gag; the pause in the line = one beat of marching; "to stop one human": every visor turns a few degrees
+    in sync and the white brackets converge on one point off frame right. Whip_pan right along the line of brackets.'
 - id: c01_s006
   beat: '1.6'
   kind: narrator
@@ -116,16 +232,40 @@
     (anchor 1); an earpiece in his ear.
   fx_note: all the white target brackets snap together on his back into one point.
   sfx_note: 'the alarm drops out for half a second; only breathing. - Voice-over: You.'
-  transition: 'cut on motion: the first guard swings his baton, and the swing carries into the next shot.'
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'motion_cut: cut on motion: the first guard swings his baton, and the swing carries into the next shot.'
+  set: cell_block_corridor
+  size: medium
+  camera: static
+  light: 'alarm: red strobe at 2 Hz from the cage lamps, deep red haze down the corridor, black gaps between flashes; cold white spill from the
+    counter board; Kirito keeps a thin cool rim light on the far side so his black silhouette reads on red; the strobe stops on one red flash
+    and holds; his rim light outlines "417" and the bracelet'
+  cast:
+  - who: kirito
+    outfit: jumpsuit_417
+    do:
+    - stand
+    - breathe_in
+    face: normal, level, dash
+    note: 'back to the camera, slightly right of centre, facing right/deep down the corridor; feet planted, arms loose. Left wrist (frame left):
+      black bracelet over the old Earth cuff ring, three broken chain links hanging. Black earpiece in the right ear. Face unseen: the stillness
+      is the acting'
+  - who: prisoner_crowd
+    do:
+    - run_away
+    face: normal, raised, shout
+    n: 12
+    note: flowing past him on both sides, motion-blurred, none touching him
+  fx:
+  - target_brackets
+  text: '417'
+  sfx:
+  - alarm_dropout
+  - body_breath_slow
+  - ui_target_lock
+  music: silence
+  note: 'The camera stops dead. On "You." every white bracket from frame left snaps together into one point on the big "417" on his back. Alarm
+    and music drop out for 0.5 s: only his breathing; the blurred crowd is the only motion. Out: motion_cut, the first guard''s baton swing enters
+    frame left.'
 - id: c01_s007
   beat: '1.7'
   kind: dialogue
@@ -138,59 +278,145 @@
   fx_note: white arcs along the strike paths, an outline ghost of the throw's trajectory over the frame.
   sfx_note: 'baton whistle, heavy thuds, metal screech. - Voice-over: KAEL (over the comm, out of breath): Ship''s warm! We''re leaving with or
     without you!'
-  transition: a fourth guard runs straight at the lens; his body fills and blacks out the frame (body wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'body_wipe: a fourth guard runs straight at the lens; his body fills and blacks out the frame (body wipe).'
+  set: cell_block_corridor
+  size: medium
+  camera: orbit
+  light: 'alarm: red strobe at 2 Hz from the cage lamps, deep red haze down the corridor, black gaps between flashes; cold white spill from the
+    counter board; Kirito keeps a thin cool rim light on the far side so his black silhouette reads on red'
+  cast:
+  - who: kirito
+    outfit: jumpsuit_417
+    do:
+    - duck
+    - catch_wrist
+    - redirect_throw
+    face: normal, level, dash
+    note: 'never squares up: ducks the baton without turning (it passes over his head, the wind ripples the jumpsuit), catches guard 2''s wrist
+      and spins him into guard 3 in one smooth arc, free-swinging arms, no hinge bends. Face reacts to Kael: on "with or without you!" one brow
+      lifts a hair, eyes half-lidded: he has heard this before'
+  - who: tartarus_guard
+    do:
+    - swing_baton
+    - stagger
+    - fall_flat
+    n: 3
+    note: guard 1 swings from frame left and over-rotates; guards 2 and 3 slam into the wall together, the panel dents
+  - who: prisoner_crowd
+    do:
+    - run_away
+    - duck
+    face: normal, raised, o
+    n: 6
+    note: background, scattering away from the fight
+  fx:
+  - speed_insert
+  - swoosh
+  - strike_arc
+  - ghost_outline:path
+  - impact_frame
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - whoosh_baton_swing
+  - body_thud_heavy
+  - metal_panel_dent_screech
+  - ui_comm_static
+  music: escape_drums
+  note: 'Three cuts, one hit per cut, the camera orbiting a quarter turn between them: (a) 0-1.2 s: 0.4 s speed_insert of the baton, then the
+    swing passes over his ducked head, white strike_arc; (b) 1.2-2.6 s: catch_wrist and redirect_throw, white ghost_outline of the throw path,
+    both guards hit the wall, 2-frame impact_frame on the dent; (c) 2.6-4.0 s: guard 4 sprints straight at the lens and fills it (body_wipe).
+    Kael''s line sits over (a)-(b) with comm static; cut (c) is clean so the line ends before the body wipe.'
 - id: c01_s008
   beat: '1.8'
   kind: dialogue
   lines:
   - 'Kael: Where are you?!'
-  dur: 4.0
+  dur: 3.5
   shot: Medium, slow motion on the hit
   src: he plants a palm on the fourth guard's chest. The guard flies backward through a steel door; the door folds around him and leaves a guard-shaped
     hole. The hero's face is calm and tired; he is not even pleased.
   fx_note: Impact Frame for 2–3 frames at the moment the palm lands (black-and-white silhouette, radial lines). Then slow motion as the door bounces
     down the corridor.
   sfx_note: 'a vacuum pause before the hit, a heavy thud, the screech and clang of the door on the floor. - Voice-over: KAEL: Where are you?!'
-  transition: push in on the hero's hand as it rises to his ear.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'hard_cut: push in on the hero''s hand as it rises to his ear.'
+  set: cell_block_corridor
+  size: medium
+  camera: static
+  light: 'alarm: red strobe at 2 Hz from the cage lamps, deep red haze down the corridor, black gaps between flashes; cold white spill from the
+    counter board; Kirito keeps a thin cool rim light on the far side so his black silhouette reads on red; a white backlight from the corridor
+    beyond the steel door'
+  cast:
+  - who: kirito
+    outfit: jumpsuit_417
+    do:
+    - palm_strike
+    - stand
+    face: normal, level, dash
+    note: one short step and an open palm to the chest, no wind-up; the arm stays out through the hold. Calm and tired, heavy lids; not even pleased
+  - who: tartarus_guard
+    do:
+    - sprint
+    - knockdown
+    note: 'guard 4: runs in from the body wipe, is struck and flies backward rigid (plank flight) screen left through the steel bulkhead door,
+      which folds around him; his limbs stay still in the air (whether he lives is shown only in c09_s006)'
+  fx:
+  - impact_frame
+  - hold_after_impact
+  - slowmo
+  - plank_flight
+  - shockwave_ring
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - impact_bass_vacuum
+  - body_thud_heavy
+  - metal_door_tear
+  - metal_door_clang_bounce
+  music: escape_drums
+  note: 'Profile, Kirito frame right facing left, the door frame left. Vacuum pause (all sound drops), the palm lands: impact_frame 3 frames (black-and-white
+    silhouette, radial lines), hold_after_impact 0.6 s, then slowmo as the guard and the torn door bounce away down the corridor. Payoff image
+    held 0.5 s: the guard-shaped hole in the steel door. "Where are you?!" lands over the slowmo, on his tired face. Out: push in on his right
+    hand rising to the ear.'
 - id: c01_s009
   beat: '1.9'
   kind: dialogue
   lines:
   - 'Kirito: Two minutes. Don''t leave.'
   - 'Kael: You said that a hundred years ago!'
-  dur: 4.0
+  dur: 4.5
   shot: Close-up of hand and face, gentle push in
   src: he touches the earpiece. The bracelet lights up "02:00" and starts counting down (anchor 1).
   fx_note: a soft white glow from the bracelet digits, reflected on his cheek.
   sfx_note: 'a quiet bracelet beep, comm static. - Voice-over: YOU (calm): Two minutes. Don''t leave. KAEL: You said that a hundred years ago!'
-  transition: a blast door drops from above straight into frame in front of his face.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'motion_cut: a blast door drops from above straight into frame in front of his face.'
+  set: cell_block_corridor
+  size: close
+  camera: push_in
+  light: 'alarm: red strobe at 2 Hz from the cage lamps, deep red haze down the corridor, black gaps between flashes; cold white spill from the
+    counter board; Kirito keeps a thin cool rim light on the far side so his black silhouette reads on red, dimmed behind him (shallow depth of
+    field, red bokeh); key = the soft white glow of the bracelet digits on his cheek and jaw'
+  cast:
+  - who: kirito
+    outfit: jumpsuit_417
+    do:
+    - touch_earpiece
+    - talk
+    - blink
+    face: normal, level, dash
+    note: right hand to the earpiece (right ear); left forearm lifted into the lower foreground, the bracelet facing the lens with the broken
+      chain swinging. Says "Two minutes. Don't leave." flat and calm. On Kael's "a hundred years ago!" one slow blink, no smile (the smile is
+      saved for c09_s009)
+  fx:
+  - timer_display:02:00
+  - glow
+  text: 02:00 → 01:58
+  sfx:
+  - ui_bracelet_beep
+  - ui_bracelet_tick
+  - ui_comm_static
+  music: escape_drums
+  note: 'The bracelet beeps and lights "02:00" exactly on "Two minutes", then ticks down one second per tick (01:59, 01:58 by the end). Digits
+    large, monospace LED, readable on a phone. Gentle push in from hand+face to the eyes. Out: a blast door drops from above straight into frame
+    in front of his face.'
 - id: c01_s010
   beat: '1.10'
   kind: dialogue
@@ -203,16 +429,43 @@
     on. The Warden steps out: twice the hero''s height, all armor and pistons.'
   fx_note: a white outline ghost of the hero's height beside the Warden's silhouette, and a chalk mark "×2" on the floor between them.
   sfx_note: 'the door''s slam, footsteps like hammer blows, pistons hissing. - Voice-over: WARDEN: Four-one-seven. On your knees.'
-  transition: a hard zoom from the Warden's visor onto the hero's eyes.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'hard_cut: a hard zoom from the Warden''s visor onto the hero''s eyes.'
+  set: cell_block_corridor
+  size: wide
+  camera: static -> tilt
+  light: 'alarm: red strobe at 2 Hz from the cage lamps, deep red haze down the corridor, black gaps between flashes; cold white spill from the
+    counter board; Kirito keeps a thin cool rim light on the far side so his black silhouette reads on red falling off into black at the top of
+    frame; the Warden is a black block lit only by the red visor slit and a hard red rim on the pistons'
+  cast:
+  - who: kirito
+    outfit: jumpsuit_417
+    do:
+    - stand
+    face: normal, level, dash
+    note: small at frame left, facing right, chin level, does not look up at once. The broken chain on his left wrist rattles with each step of
+      the Warden
+  - who: warden
+    do:
+    - heavy_walk
+    - talk
+    note: steps out of the dark at frame right, twice Kirito's height, a wide block of armour and pistons; steam from the joints; the red visor
+      slit switches on high in the dark and pulses with each syllable of "Four-one-seven. On your knees."
+  fx:
+  - shockwave_ring
+  - ghost_outline:human
+  - chalk_text:×2
+  - glow
+  text: ×2
+  sfx:
+  - door_blast_slam
+  - mech_footstep_hammer
+  - hydraulic_piston_hiss
+  - metal_chain_rattle
+  music: escape_drums
+  note: 'Floor-level low angle. 0-1 s: the blast door slams down at frame right; the stamped Helix logo (anchor 3) in its lower corner, in focus.
+    Each Warden step: dust on the plates jumps in rings (shockwave_ring of dust), the chain rattles. 1-4 s: tilt up from Kirito''s small silhouette
+    to the visor light high in the dark. The white ghost outline of Kirito''s height stands beside the Warden; chalk "×2" on the floor between
+    them. Clean greyscale read: small black figure left, huge black block right, one red slit. Out: snap_zoom from the visor to his eyes.'
 - id: c01_s011
   beat: '1.11'
   kind: dialogue
@@ -224,36 +477,86 @@
     the visor. Both take one step forward; the plate under his foot bends.
   fx_note: POV vignette narrowing at the edges, pulsing with each step.
   sfx_note: 'one heartbeat, the floor creaking. - Voice-over: YOU: You first.'
-  transition: Whip-Pan out to the wide shot of the corridor; both are already running.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'whip_pan: Whip-Pan out to the wide shot of the corridor; both are already running.'
+  set: cell_block_corridor
+  size: extreme_close
+  camera: snap_zoom -> pull_out
+  light: red visor light from frame right raking across his face, catching the white lightning mark; everything else dark
+  cast:
+  - who: kirito
+    outfit: jumpsuit_417
+    do:
+    - stare
+    - walk
+    face: rage, frown, zigzag
+    note: starts calm (normal, level, dash), eyes slowly lift to the visor; on "You first." the brows drop to anger, zigzag mouth. Then one step
+      forward, the plate bends under his foot
+  - who: warden
+    do:
+    - heavy_walk
+    note: revealed by the pull-out at frame right, facing left; takes his one step in sync with Kirito
+  fx:
+  - pov_vignette
+  - glow
+  - floor_crack_star
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - heartbeat_single
+  - metal_plate_creak_bend
+  music: escape_drums
+  note: 'ECU on the eyes (both eyes and the lightning mark fill the frame), the red light glints in the pupils; the pov_vignette narrows and pulses
+    with each step. Pull out to a medium two-shot in profile: Kirito left facing right, the Warden right facing left, one step each in sync. Out:
+    whip_pan to the wide; both already running.'
 - id: c01_s012
   beat: '1.12'
   kind: action
   lines: []
-  dur: 3.0
+  dur: 2.9
   shot: Wide side shot, camera at the centre of the corridor
   src: they charge at each other; floor plates buckle under every step. His fist meets the Warden's armored fist in the centre of the frame. A
     white shockwave rolls out in a ring and every light in the corridor bursts in a chain; glass falls like rain.
   fx_note: Impact Frame for 3 frames (inverted, radial lines from the point of impact), then the shockwave ring and speed lines from the shards.
   sfx_note: 'the vacuum before the hit, one huge bass hit, then total silence. - Voice-over: (silent)'
-  transition: the last lamp dies and the frame goes dark.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'hard_cut: the last lamp dies and the frame goes dark.'
+  set: cell_block_corridor
+  size: wide
+  camera: static
+  light: 'alarm: red strobe at 2 Hz from the cage lamps, deep red haze down the corridor, black gaps between flashes; cold white spill from the
+    counter board; Kirito keeps a thin cool rim light on the far side so his black silhouette reads on red; at contact every lamp bursts in a
+    chain from the centre outward, the frame falls to black, the last light is glass glinting as it falls'
+  cast:
+  - who: kirito
+    outfit: jumpsuit_417
+    do:
+    - sprint
+    - fist_clash
+    face: rage, frown, zigzag
+    note: charges left to right, the plates buckle under each step; fist rising on an upward diagonal
+  - who: warden
+    do:
+    - sprint
+    - fist_clash
+    note: charges right to left, punching down on a diagonal; the two arms make one clean Λ at frame centre
+  fx:
+  - impact_frame
+  - freeze
+  - title_stamp
+  - shockwave_ring
+  - light_chain_burst
+  - spark_rain
+  - speed_lines
+  text: WHAT IF…
+  sfx:
+  - impact_bass_vacuum
+  - ui_title_stamp
+  - glass_lamp_burst_chain
+  - glass_shard_rain
+  music: silence
+  note: 'The one kept wordless beat (the silence is the point), 2.0 s. Side wide from the corridor centre, both enter from the frame edges. 0-0.5
+    s charge; 0.5 s the fists meet at exact frame centre: impact_frame 3 frames (inverted, radial lines from the contact); COLD-OPEN FREEZE 0.6
+    s on the contact pose, desaturated, and "WHAT IF…" slams in as white hull-stencil letters above the fists with the stamp sound; unfreeze:
+    the shockwave ring rolls out, the lamps burst in a chain both ways, glass rains with speed lines, total silence after the bass hit; the last
+    lamp dies to black. Same framing as c09_s012. [lead: dur 2.9 so timing (x0.7) lands at 2.0 s]'
 - id: c01_s013
   beat: '1.13'
   kind: narrator
@@ -267,16 +570,34 @@
   fx_note: 'white chalk writing over the tally marks, drawing itself: "100 YEARS".'
   sfx_note: 'hissing sparks, a distant creak of metal. - Voice-over: Nobody has ever escaped Tartarus. You''ve had a hundred years to find out
     why.'
-  transition: 'the camera settles on the hero''s bracelet in the dark; only its digits glow: 01:54.'
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'hard_cut: the camera settles on the hero''s bracelet in the dark; only its digits glow: 01:54.'
+  set: cell_417
+  size: medium
+  camera: track
+  light: 'spark-lit: near darkness; each falling spark is a moving warm-white point light that reveals a patch of the wall and dies; lower sparks
+    reveal lower rows'
+  cast:
+  - who: kirito
+    outfit: jumpsuit_417
+    do:
+    - stand
+    - breathe_in
+    face: normal, level, dash
+    note: 'only at the end: a dark silhouette in the corridor outside the open cell door, left hand hanging, chain still; the bracelet digits
+      are the only glow'
+  fx:
+  - spark_rain
+  - chalk_text:100 YEARS
+  text: 100 YEARS
+  sfx:
+  - electric_spark_hiss
+  - metal_creak_distant
+  - chalk_scratch
+  music: tartarus_drone
+  note: 'Slow side track along the back wall of cell 417 (its door hangs open like every cell; sparks from the burst corridor lamps fall in through
+    the bars). "Nobody has ever escaped Tartarus.": the sparks light bundles of five white tally scratches (anchor 2), rows and rows; "You''ve
+    had a hundred years": the white chalk "100 YEARS" writes itself over the marks (same lettering as c09_s001), big and centred. The track continues
+    out through the open door and settles on his left wrist in the dark: the digits read 01:54. Same wall as c09_s001 and c09_s014.'
 - id: c01_s014
   beat: '1.14'
   kind: narrator
@@ -288,13 +609,29 @@
   fx_note: the bracelet digits morph into the digits of an alarm clock.
   sfx_note: 'ticking that turns into an alarm beep. - Voice-over: But here''s the strangest part of your story… you never committed the crime
     that put you here.'
-  transition: 'Match Cut: the bracelet digits become the alarm clock on Earth in Part 2, and the alarm rings.'
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'match_cut: Match Cut: the bracelet digits become the alarm clock on Earth in Part 2, and the alarm rings.'
+  set: cell_block_corridor
+  size: insert
+  camera: push_in
+  light: black; the only light is the bracelet's white LED glow on his knuckles and on the old steel cuff ring
+  cast:
+  - who: kirito
+    outfit: jumpsuit_417
+    do:
+    - stand
+    face: normal, level, dash
+    note: left hand and wrist only, hanging still; the three chain links sway slower and slower like a pendulum
+  fx:
+  - timer_display:01:54
+  - glow
+  - rewind
+  text: 01:54 → 6:00
+  sfx:
+  - ui_bracelet_tick
+  - ui_vhs_rewind
+  - alarm_clock_beep
+  music: tartarus_drone
+  note: 'Macro push from the hanging hand to the digits. "But here''s the strangest part of your story…": 01:54 blinks, each tick in time with
+    the swinging chain; on "the crime that put you here" the push passes over the old Earth handcuff ring under the band (plants c02_s040). Last
+    second: VHS rewind (scan lines, tape whirr), the digits blur and run backward and rearrange into the plastic alarm clock''s "6:00"; the tick
+    becomes the alarm beep. Out: match_cut to the alarm clock on Earth (c02_s001).'

@@ -117,7 +117,8 @@ def timing(tdir, tpath, gap=0.2, prelap=2.0, action=0.7, silent=0.6):
     - the narrator runs on without pauses (user 2026-12-16): no air between two narrator sentences (run
       tools/tighten_narration.py first, which shrinks the pauses inside the narrator files); `gap` seconds of air only
       where the speaker changes (a dialogue line starts or ends);
-    - ACTION shots without lines do not stop the voice: the next narrator line starts under them (up to `prelap` s);
+    - ACTION shots without lines do not stop the voice: the next narrator line starts under them (up to `prelap` s;
+      a shot's own `prelap:` key overrides it, e.g. 0.5 when the line must land on that shot's picture);
     - DIALOGUE starts on its own shot (lip sync); SILENT, HOLD and CARD shots stop the voice;
     - a spoken shot lasts until its last sentence ends + gap (at least 1.5 s, or its planned dur for an action shot);
     - planned durs of ACTION shots are scaled by `action`, of SILENT and HOLD shots by `silent` (the reference keeps
@@ -150,7 +151,7 @@ def timing(tdir, tpath, gap=0.2, prelap=2.0, action=0.7, silent=0.6):
                 sent += q[hit[0]:hit[1] + 1]; del q[hit[0]:hit[1] + 1]
             sh.pop('audio', None); sh['t0'] = round(t, 2)
             if sent:
-                s0 = max(v, t) if kind == 'dialogue' else max(v, t - prelap)
+                s0 = max(v, t) if kind == 'dialogue' else max(v, t - float(sh.get('prelap', prelap)))   # per-shot `prelap:` overrides
                 aud, x = [], s0
                 for z in sent:
                     aud.append(dict(file=z['file'], start=z['start'], end=z['end'], at=round(x - t, 2)))
