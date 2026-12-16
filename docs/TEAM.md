@@ -7,6 +7,12 @@ The GitHub repo is the **only shared state**: anything not pushed is lost. Every
 - **Chunk session** (branch `cNN`): renders one chunk from `film/<slug>/shots/cNN.yml` once its items exist.
 - **Lead session** (`main`): merges finished branches, resolves conflicts, keeps one style, assembles chunks and the film. The user starts it with «ты lead».
 
+## Models and effort (user, 2026-12-16)
+Every session and helper runs on **Opus**; no Sonnet, Haiku or other models, for any part of a film.
+- **The hook** (the cold open, chunk 1 up to the title): Opus at effort **high**.
+- **Everything else** (all other chunks, builds, critics, sound): Opus at effort **medium**.
+- At most **2 helper sessions or agents at a time** besides the lead (same cap as in `CLAUDE.md`). Pass `model` and `effort` explicitly when starting each one (Agent tool or `create_session`).
+
 ## Who may write where
 | Path | Owner |
 |---|---|

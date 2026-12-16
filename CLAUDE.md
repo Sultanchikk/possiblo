@@ -35,6 +35,7 @@ Every session follows these caps, whatever a role, a loop prompt or another sess
 - **One check pass per deliverable (user, 2026-12-11: "проверил, нашёл слабости, сразу все за раз исправил и показал").** Find every weak spot in one thorough pass, fix them all at once, then show. No repeated check-fix loops.
 - **At most 1 critic round per chunk (user, 2026-12-11, replaces the old 3).** The critic checks once and lists every weak spot; the lead fixes them all at once, renders and shows the user. No second round unless the user asks for one, for a named chunk.
 - **At most 2 helper sessions** at a time, besides the lead.
+- **Models (user, 2026-12-16):** Opus only. The hook (cold open) at effort high; everything else at effort medium (`docs/TEAM.md`).
 - **Autonomous or overnight loops only after the user's explicit "yes" in this session, and always with an end time.** When the time is up, stop and report.
 - **Keep a round counter per chunk in the film's status file** (e.g. `MORNING.md`), so the spend is visible.
 - **Critics get small strips (1 fps, 384 px wide tiles).** Use full-size frames only for the few shots in question.
