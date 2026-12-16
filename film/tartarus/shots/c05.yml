@@ -5,20 +5,33 @@
   - In Tartarus, three things kill more prisoners than anything else.
   dur: 4.0
   shot: Extreme wide, crane dropping down a shaft of rusty rings
-  src: a vast factory floor built in rings around a glowing core far below. Prisoners haul cargo on chains; a chain snaps and a crate falls three
-    rings, smashing into sparks. Each ring going down glows a deeper red.
+  src: a vast factory floor built in rings around a glowing core far below. Prisoners haul cargo on chains; a chain snaps and a crate falls three rings,
+    smashing into sparks. Each ring going down glows a deeper red.
   fx_note: sparks and heat haze rising past the lens.
   sfx_note: 'hammering, groaning chains, a distant crash. - Voice-over: In Tartarus, three things kill more prisoners than anything else.'
   transition: Whip-Pan following the falling crate.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: industrial_rings
+  size: extreme_wide
+  camera: crane
+  light: sodium amber + red core glow from below, sparks, heat haze; each ring down redder
+  cast:
+  - who: prisoner_crowd
+    do:
+    - haul_chain
+    face: blink, sad, dash
+    n: 40
+    note: haul cargo on chains ring after ring
+  fx:
+  - heat_haze
+  - spark_rain
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - metal_chain_snap
+  - impact_crate_smash
+  - drone_factory_rumble
+  music: intake_low
+  note: 'crane dropping down the shaft of rusty rings round the glowing core; a chain snaps and a crate falls three rings into sparks | out: whip-pan with
+    the falling crate'
 - id: c05_s002
   beat: '5.2'
   kind: narrator
@@ -28,20 +41,49 @@
   - And the gravity chambers.
   dur: 5.0
   shot: Three fast cuts, one per killer
-  src: a prisoner is slammed into a railing by another prisoner; a cargo chain whips across the ring and knocks a worker off his feet; a gravity
-    chamber door opens and a prisoner is crushed to his knees by the pressure inside.
+  src: a prisoner is slammed into a railing by another prisoner; a cargo chain whips across the ring and knocks a worker off his feet; a gravity chamber
+    door opens and a prisoner is crushed to his knees by the pressure inside.
   fx_note: 'chalk numbers scrawled beside each shot on a wall: "1", "2", "3".'
   sfx_note: 'three hits: a punch, a whip crack, a deep bass push. - Voice-over: Other prisoners. The work. And the gravity chambers.'
   transition: the gravity chamber door slams across the frame (wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: industrial_rings
+  size: medium
+  camera: static
+  light: sodium amber + red core glow from below, sparks, heat haze; each ring down redder
+  cast:
+  - who: prisoner_rock
+    do:
+    - shove
+    face: rage, frown, zigzag
+    note: 'cut 1: slams another prisoner into a railing'
+  - who: prisoner_insect
+    do:
+    - stagger
+    face: normal, raised, o
+    note: 'cut 1: the victim'
+  - who: prisoner_fourarm
+    do:
+    - fall_flat
+    face: normal, raised, o
+    note: 'cut 2: a whipping cargo chain knocks him off his feet'
+  - who: prisoner_darkeye
+    do:
+    - kneel
+    face: closed, frown, teeth
+    note: 'cut 3: crushed to his knees in a gravity chamber door'
+  fx:
+  - chalk_text
+  text:
+  - '1'
+  - '2'
+  - '3'
+  sfx:
+  - impact_body_railing
+  - metal_chain_whip
+  - hydraulic_door_open
+  - body_knees_hit
+  music: intake_low
+  note: 'three fast cuts, one per killer, a chalk number beside each | out: the chamber door slams across the frame (wipe)'
 - id: c05_s003
   beat: '5.3'
   kind: narrator
@@ -53,15 +95,35 @@
   fx_note: 'a stencil on the elevator: "INDUSTRIAL RINGS · ALL INMATES".'
   sfx_note: 'the clunk of the brake release. - Voice-over: Every inmate works in the industrial rings.'
   transition: push into the elevator control panel.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  set: cargo_elevator
+  size: wide
+  camera: static
+  light: red light rising from below through the cage elevator floor
+  cast:
+  - who: kirito
+    do:
+    - stand
+    face: normal, level, dash
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist
+  - who: kael
+    do:
+    - stand
+    face: normal, level, dash
+    note: beside him, a head and a half taller
+  - who: prisoner_crowd
+    do:
+    - stand
+    face: blink, sad, dash
+    n: 12
+    note: packed in the cage
   fx: []
-  text: null
-  sfx: []
-  music: null
+  text: INDUSTRIAL RINGS · ALL INMATES
+  sfx:
+  - metal_cable_groan
+  - mech_elevator_start
+  music: intake_low
+  note: 'the elevator starts down through the rings | out: push into the control panel'
 - id: c05_s004
   beat: '5.4'
   kind: narrator
@@ -69,20 +131,45 @@
   - The deeper you go, the heavier everything gets.
   dur: 4.0
   shot: Close-up on an old needle gauge, then the prisoners
-  src: the needle creeps from 2G to 5G to 20G. With every level the prisoners sag lower; the hero drops to one knee, Kael leans on the wall. The
-    cable above groans and stretches.
+  src: the needle creeps from 2G to 5G to 20G. With every level the prisoners sag lower; the hero drops to one knee, Kael leans on the wall. The cable above
+    groans and stretches.
   fx_note: the gauge itself is the number; a white outline ghost of the cable stretching.
   sfx_note: 'a deep groan from the cable, creaking knees. - Voice-over: The deeper you go, the heavier everything gets.'
   transition: the elevator lurches; Whip-Pan down the shaft.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: cargo_elevator
+  size: close
+  camera: static->tilt
+  light: red light rising from below through the cage elevator floor
+  cast:
+  - who: kirito
+    do:
+    - kneel
+    face: closed, frown, teeth
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist; drops to one knee
+  - who: kael
+    do:
+    - lean_wall
+    face: normal, frown, dash
+    note: leans on the wall
+  - who: prisoner_crowd
+    do:
+    - kneel
+    face: closed, frown, teeth
+    n: 12
+    note: sag lower each level
+  fx:
+  - ghost_outline:path
+  text:
+  - 2G
+  - 5G
+  - 20G
+  sfx:
+  - metal_gauge_needle
+  - metal_cable_stretch_groan
+  music: intake_low
+  note: 'the shared round analogue gauge (red needle, stencilled G) creeps 2G -> 5G -> 20G, then tilt to the sagging bodies; a white outline of the cable
+    stretching | out: the elevator lurches, whip-pan down the shaft'
 - id: c05_s005
   beat: '5.5'
   kind: narrator
@@ -94,15 +181,29 @@
   fx_note: 'a sign over the ring: "PUNISHMENT LEVEL".'
   sfx_note: 'the clang of the gate. - Voice-over: The guards use the bottom levels as punishment.'
   transition: Whip-Pan back up to the faces in the elevator.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  set: industrial_rings
+  size: medium
+  camera: static
+  light: deep red glow of the punishment ring
+  cast:
+  - who: tartarus_guard
+    do:
+    - shove
+    face: normal, level, dash
+    n: 2
+    note: two guards shove a prisoner off the elevator
+  - who: prisoner_fourarm
+    do:
+    - fall_flat
+    face: closed, frown, teeth
+    note: can't lift his head
   fx: []
-  text: null
-  sfx: []
-  music: null
+  text: PUNISHMENT LEVEL
+  sfx:
+  - body_thud_floor
+  - hydraulic_gate_hiss
+  music: intake_low
+  note: 'the bottom ring | out: whip-pan back up to the faces in the elevator'
 - id: c05_s006
   beat: '5.6'
   kind: narrator
@@ -110,20 +211,39 @@
   - Most prisoners would do anything to avoid them.
   dur: 3.0
   shot: Fast pan across prisoners' faces
-  src: the prisoners in the elevator flatten themselves against the back wall, away from the open gate; one hands a guard his food ration to stay
-    on top.
+  src: the prisoners in the elevator flatten themselves against the back wall, away from the open gate; one hands a guard his food ration to stay on top.
   fx_note: 'chalk on the gate: "20G".'
   sfx_note: 'nervous murmuring. - Voice-over: Most prisoners would do anything to avoid them.'
   transition: the camera stops on Kael, the only one looking down into the gate.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: cargo_elevator
+  size: medium
+  camera: pan
+  light: red light rising from below through the cage elevator floor
+  cast:
+  - who: prisoner_crowd
+    do:
+    - flinch
+    - lean_wall
+    face: normal, raised, o
+    n: 10
+    note: flatten against the back wall away from the open gate; one hands a guard his ration
+  - who: tartarus_guard
+    do:
+    - take
+    face: normal, level, dash
+    note: takes the ration
+  - who: kael
+    do:
+    - stare
+    face: normal, level, dash
+    note: the only one looking down into the gate
+  fx:
+  - chalk_text
+  text: 20G
+  sfx:
+  - crowd_nervous_shuffle
+  music: intake_low
+  note: fast pan across faces, stops on Kael
 - id: c05_s007
   beat: '5.7'
   kind: narrator
@@ -135,15 +255,30 @@
   fx_note: the red light from below on Kael's scar.
   sfx_note: 'his boots on gravel. - Voice-over: Kael has a different idea.'
   transition: the tunnel's darkness swallows the frame (dark wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  set: cargo_elevator
+  size: close
+  camera: static
+  light: red light rising from below through the cage elevator floor on Kael's scar
+  cast:
+  - who: kael
+    do:
+    - lift_by_collar
+    - walk
+    face: normal, level, dash
+    note: grabs the hero by the collar, steps off into a dark side tunnel, dragging him
+  - who: kirito
+    do:
+    - stagger
+    face: normal, raised, o
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist
   fx: []
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - body_collar_grab
+  - body_footsteps_tunnel
+  music: intake_low
+  note: 'out: the tunnel darkness swallows the frame (dark wipe)'
 - id: c05_s008
   beat: '5.8'
   kind: dialogue
@@ -151,20 +286,36 @@
   - 'Kael: You want to stop getting thrown across the cafeteria?'
   dur: 4.0
   shot: Medium, an abandoned round chamber
-  src: a round, empty room with scorched floor plates and an old control panel covered in dust. Kael wipes the panel with his sleeve, revealing
-    a gravity dial.
+  src: a round, empty room with scorched floor plates and an old control panel covered in dust. Kael wipes the panel with his sleeve, revealing a gravity
+    dial.
   fx_note: dust clouds in a flashlight beam; the dial's numbers show "1G… 20G".
   sfx_note: 'echoes, a sleeve swiping glass. - Voice-over: KAEL: You want to stop getting thrown across the cafeteria?'
   transition: Whip-Pan to the hero.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  set: gravity_chamber
+  size: medium
+  camera: static
+  light: one flashlight beam in dust, the rest dark; dial panel faint
+  cast:
+  - who: kael
+    do:
+    - talk
+    - wipe_panel
+    face: normal, level, dash
+    note: wipes the dusty panel with his sleeve, revealing the gravity dial
+  - who: kirito
+    do:
+    - stand
+    - stare
+    face: normal, raised, dash
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist
   fx: []
-  text: null
-  sfx: []
-  music: null
+  text: 1G… 20G
+  sfx:
+  - room_dust_wipe
+  - room_chamber_echo
+  music: kael_theme
+  note: 'the abandoned round chamber: scorched plates, dust clouds in the flashlight beam | out: whip-pan to the hero'
 - id: c05_s009
   beat: '5.9'
   kind: dialogue
@@ -176,15 +327,24 @@
   fx_note: 'a chalk tally on his cheek bruise count: "|||".'
   sfx_note: 'a dry sniff. - Voice-over: YOU: That would be nice, yeah.'
   transition: Kael's hand slides onto the lever (cut on motion).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
+  set: gravity_chamber
+  size: close
+  camera: static
+  light: one flashlight beam in dust, the rest dark; dial panel faint
+  cast:
+  - who: kirito
+    do:
+    - talk
+    - rub_jaw
+    face: blink, sad, dash
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist; rubs a fresh bruise on his jaw
+  fx:
+  - chalk_tally
+  text: '|||'
   sfx: []
-  music: null
+  music: kael_theme
+  note: 'bruise count tally (anchor 2 echo) | out: Kael''s hand slides onto the lever (cut on motion)'
 - id: c05_s010
   beat: '5.10'
   kind: dialogue
@@ -196,15 +356,23 @@
   fx_note: the dial needle trembles at "1G".
   sfx_note: 'the lever''s rusty creak. - Voice-over: KAEL: Then stop living where it''s comfortable.'
   transition: Whip-Pan to the hero.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  set: gravity_chamber
+  size: medium
+  camera: static
+  light: one flashlight beam in dust, the rest dark; dial panel faint
+  cast:
+  - who: kael
+    do:
+    - grip_tool
+    - talk
+    face: normal, level, dash
+    note: grips the lever, looking at the hero
   fx: []
-  text: null
-  sfx: []
-  music: null
+  text: 1G
+  sfx:
+  - metal_lever_creak
+  music: kael_theme
+  note: 'the needle trembles at 1G | out: whip-pan to the hero'
 - id: c05_s011
   beat: '5.11'
   kind: dialogue
@@ -216,15 +384,23 @@
   fx_note: dust drifting in the flashlight beam.
   sfx_note: 'his voice echoing round the empty chamber. - Voice-over: YOU: Comfortable? Nothing here is—'
   transition: Kael slams the lever; Impact Frame for 2 frames.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  set: gravity_chamber
+  size: close
+  camera: static
+  light: one flashlight beam in dust, the rest dark; dial panel faint
+  cast:
+  - who: kirito
+    do:
+    - shrug
+    - talk
+    face: normal, raised, dash
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist; opens his arms at the dead chamber; cut off on "is—"
   fx: []
   text: null
   sfx: []
-  music: null
+  music: kael_theme
+  note: 'dust drifting in the beam | out: Kael slams the lever, impact frame 2 f'
 - id: c05_s012
   beat: '5.12'
   kind: dialogue
@@ -236,15 +412,29 @@
   fx_note: the panel inside the frame reads "3G"; a white shockwave ring of dust.
   sfx_note: 'the vacuum before the hit, then a deep bass thud. - Voice-over: SYSTEM (cold female voice): Gravity: three G.'
   transition: low angle from the floor up at Kael (tilt).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: gravity_chamber
+  size: wide
+  camera: static
+  light: one flashlight beam in dust, the rest dark; dial panel faint
+  cast:
+  - who: kirito
+    do:
+    - drop_flat_g:g=3
+    face: closed, frown, teeth
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist; drops flat on his face at once
+  fx:
+  - impact_frame
+  - shockwave_ring
+  text: 3G
+  sfx:
+  - impact_bass_vacuum
+  - body_thud_floor
+  - debris_dust_ring
+  - news_pa_voice_system
+  music: kael_theme
+  note: 'top-down: dust jumps off the floor in a ring (3 G reading, BIBLE §1); the panel reads 3G; System voice from the speaker grille | out: tilt to low
+    angle up at Kael'
 - id: c05_s013
   beat: '5.13'
   kind: dialogue
@@ -256,15 +446,23 @@
   fx_note: a chalk "3G" on the floor between them.
   sfx_note: 'the hum of the gravity field. - Voice-over: KAEL: Stand up.'
   transition: cut to the floor at the hero's face.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
+  set: gravity_chamber
+  size: medium
+  camera: static
+  light: one flashlight beam in dust, the rest dark; dial panel faint
+  cast:
+  - who: kael
+    do:
+    - stand
+    - talk
+    face: normal, level, dash
+    note: totally unbothered, arms crossed, looking down
+  fx:
+  - chalk_text
+  text: 3G
   sfx: []
-  music: null
+  music: kael_theme
+  note: 'low angle from the floor | out: cut to the hero''s face on the floor'
 - id: c05_s014
   beat: '5.14'
   kind: dialogue
@@ -276,15 +474,25 @@
   fx_note: POV vignette pressing in from the edges.
   sfx_note: 'a muffled grunt. - Voice-over: YOU (muffled, face on the floor): I''m… trying.'
   transition: Whip-Pan up to Kael.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: gravity_chamber
+  size: close
+  camera: static
+  light: one flashlight beam in dust, the rest dark; dial panel faint
+  cast:
+  - who: kirito
+    do:
+    - stand_heavy_g:g=3,ok=no
+    - talk
+    face: closed, frown, teeth
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist; face squashed on the plate; fingers claw, one arm lifts a centimetre and drops
+  fx:
+  - pov_vignette
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - body_strain_breath
+  music: kael_theme
+  note: 'floor level | out: whip-pan up to Kael'
 - id: c05_s015
   beat: '5.15'
   kind: dialogue
@@ -296,15 +504,26 @@
   fx_note: the first bread wrapper lands at the crate's foot, the start of a pile that will count the months.
   sfx_note: 'the crate scraping, a bite. - Voice-over: KAEL: Try faster. I''m getting old.'
   transition: the camera locks off into a wide shot (static frame snap).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  set: gravity_chamber
+  size: medium
+  camera: static
+  light: one flashlight beam in dust, the rest dark; dial panel faint
+  cast:
+  - who: kael
+    do:
+    - drag_chair
+    - sit_crate
+    - eat_bread
+    - talk
+    face: normal, level, dash
+    note: drags a crate over, sits, pulls out bread
   fx: []
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - room_crate_drag
+  - room_wrapper_rustle
+  music: kael_theme
+  note: 'the first bread wrapper lands at the crate foot: the pile that counts months | out: the camera locks off into the wide'
 - id: c05_s016
   beat: '5.16'
   kind: narrator
@@ -312,20 +531,39 @@
   - On Earth, you couldn't do ten pull-ups.
   dur: 5.0
   shot: Wide locked-off shot of the chamber, time-lapse
-  src: he pushes up, arms shake, collapses. Again. One knee. Collapse. Kael on his crate eats bread, pointing at him to get up. In each loop the
-    crate changes and the pile of bread wrappers around Kael grows.
+  src: he pushes up, arms shake, collapses. Again. One knee. Collapse. Kael on his crate eats bread, pointing at him to get up. In each loop the crate changes
+    and the pile of bread wrappers around Kael grows.
   fx_note: 'the wrapper pile is the clock: it climbs from three to thirty.'
   sfx_note: 'a slow, steady drum like a heartbeat. - Voice-over: On Earth, you couldn''t do ten pull-ups.'
   transition: a time-lapse jump cut on the drum.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: gravity_chamber
+  size: wide
+  camera: static
+  light: work lamps on stands, dust in the beams, scorched plates
+  cast:
+  - who: kirito
+    do:
+    - stand_heavy_g:g=3,ok=no
+    - fall_flat
+    face: closed, frown, teeth
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist; pushes up, arms shake, collapses; again; one knee; collapse
+  - who: kael
+    do:
+    - sit_crate
+    - eat_bread
+    - point
+    face: normal, level, dash
+    note: points at him to get up; the crate changes each loop
+  fx:
+  - timelapse_ghost
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - body_thud_floor
+  - room_wrapper_rustle
+  - drum_loop_beat
+  music: training_montage
+  note: 'locked-off time-lapse; the wrapper pile is the clock: 3 -> 30 | out: time-lapse jump cut on the drum'
 - id: c05_s017
   beat: '5.17'
   kind: narrator
@@ -337,15 +575,33 @@
   fx_note: 'chalk on the floor beside him: "STANDING = 1 REP".'
   sfx_note: 'the heartbeat drum. - Voice-over: Here, standing up counts as a workout.'
   transition: Match Cut on the drum beat to his cell wall.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: gravity_chamber
+  size: wide
+  camera: static
+  light: work lamps on stands, dust in the beams, scorched plates
+  cast:
+  - who: kirito
+    do:
+    - stand_heavy_g:g=3,ok=half
+    - fall_flat
+    - laugh
+    face: closed, sad, dash
+    outfit: jumpsuit_417
+    note: 'jumpsuit worn; bracelet + 3 chain links on the left wrist; to one knee, holds it, shaking, first time; collapses and laughs into the floor (face
+      hidden, no smile: BIBLE)'
+  - who: kael
+    do:
+    - sit_crate
+    - eat_bread
+    face: normal, level, dash
+    note: unimpressed
+  fx:
+  - chalk_text
+  text: STANDING = 1 REP
+  sfx:
+  - body_laugh_muffled
+  music: training_montage
+  note: 'same wide | out: match cut on the drum beat to the cell wall'
 - id: c05_s018
   beat: '5.18'
   kind: narrator
@@ -356,20 +612,33 @@
   - Stand again.
   dur: 6.0
   shot: Close-up, the cell wall tally marks, then the chamber
-  src: 'the tally marks multiply across the wall in bundles of five, half a year of them (anchor 2). Intercut on every drum beat: stand, fall,
-    stand again.'
+  src: 'the tally marks multiply across the wall in bundles of five, half a year of them (anchor 2). Intercut on every drum beat: stand, fall, stand again.'
   fx_note: the marks scratch themselves on; a calendar taped to the wall flips through six months.
   sfx_note: 'scratching in rhythm with the drum. - Voice-over: For six months, that''s all you do. Stand. Fall. Stand again.'
   transition: he falls and the frame drops with him into a blue glow (motion cut).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: cell_417
+  size: close
+  camera: static
+  light: night blue; dim corridor stripe light across the tally wall
+  cast:
+  - who: kirito
+    do:
+    - scratch_tally
+    - stand_heavy_g:g=3
+    - fall_flat
+    face: blink, sad, dash
+    outfit: jumpsuit_417
+    note: 'jumpsuit worn; bracelet + 3 chain links on the left wrist; intercuts in the chamber, one per word: stand, fall, stand again'
+  fx:
+  - chalk_tally
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - tally_scratch_spoon
+  - room_page_flip
+  - body_thud_floor
+  music: training_montage
+  note: 'the marks multiply in bundles of five, half a year (anchor 2); a taped calendar flips six months; intercut on each drum beat to gravity_chamber
+    | out: he falls and the frame drops with him into blue glow'
 - id: c05_s019
   beat: '5.19'
   kind: narrator
@@ -381,15 +650,24 @@
   fx_note: blue light rippling over his face.
   sfx_note: 'a medical hum. - Voice-over: And here''s the loophole.'
   transition: push into his arm.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  set: med_pod_bay
+  size: medium
+  camera: static
+  light: blue rippling pod light
+  cast:
+  - who: kirito
+    do:
+    - lie_in_bed
+    - grip_tool
+    face: closed, frown, teeth
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist; grits his teeth, grips the pod edges
   fx: []
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - electric_pod_hum
+  music: training_montage
+  note: 'top-down on the glowing blue pod; blue light rippling over his face | out: push into his arm'
 - id: c05_s020
   beat: '5.20'
   kind: narrator
@@ -401,15 +679,21 @@
   fx_note: a white outline anatomical ghost of the muscle, its torn fibers glowing then closing.
   sfx_note: 'a laser hiss. - Voice-over: The prison repairs every prisoner''s body after each shift.'
   transition: Whip-Pan to the monitor.
-  set: null
-  size: null
-  camera: null
-  light: null
+  set: med_pod_bay
+  size: insert
+  camera: static
+  light: blue rippling pod light
   cast: []
-  fx: []
+  fx:
+  - paper_flap
+  - ghost_outline:memory
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - electric_light_thread_stitch
+  - mech_robot_arm_whir
+  music: training_montage
+  note: 'macro: thin robotic arms stitch a torn muscle with threads of light, fibers zip closed; white outline anatomical ghost of the muscle; optional
+    paper_flap explanation (BIBLE §3.5) | out: whip-pan to the monitor'
 - id: c05_s021
   beat: '5.21'
   kind: narrator
@@ -421,15 +705,17 @@
   fx_note: '"TISSUE REPAIR: 100%. RETURN TO WORK." with the Helix logo in the corner (anchor 3).'
   sfx_note: 'a curt beep. - Voice-over: It''s not kindness; broken prisoners don''t work.'
   transition: the lid hisses open and steam fills the frame (smoke wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
+  set: med_pod_bay
+  size: close
+  camera: static
+  light: blue rippling pod light + green monitor
   cast: []
   fx: []
-  text: null
-  sfx: []
-  music: null
+  text: 'TISSUE REPAIR: 100%. RETURN TO WORK.'
+  sfx:
+  - ui_monitor_beep_green
+  music: training_montage
+  note: 'Helix logo in the monitor corner (anchor 3) | out: the lid hisses open, steam fills the frame'
 - id: c05_s022
   beat: '5.22'
   kind: narrator
@@ -440,18 +726,34 @@
   src: the moment the lid opens he climbs out, rolls his healed shoulder and walks straight back toward the training chamber, firm steps, no hesitation.
     He slams the lever himself.
   fx_note: a white outline ghost of a human skeleton overlay with a red "LIMIT" line on it; he walks right through it.
-  sfx_note: 'the lid''s hiss, his footsteps, the lever slam. - Voice-over: But it means you can push your body past anything a human could survive,
-    and wake up fixed.'
+  sfx_note: 'the lid''s hiss, his footsteps, the lever slam. - Voice-over: But it means you can push your body past anything a human could survive, and
+    wake up fixed.'
   transition: Impact Frame on the lever slam.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: med_pod_bay
+  size: wide
+  camera: track
+  light: blue rippling pod light -> chamber work lamps
+  cast:
+  - who: kirito
+    do:
+    - climb
+    - walk
+    - pull_lever
+    face: normal, frown, grim
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist; climbs out, rolls the healed shoulder, firm steps straight to the chamber, slams the
+      lever himself
+  fx:
+  - ghost_outline:human
+  - impact_frame
+  text: LIMIT
+  sfx:
+  - hydraulic_pod_lid_hiss
+  - body_footsteps_firm
+  - metal_lever_slam
+  music: training_montage
+  note: 'tracking: a white outline human skeleton with a red "LIMIT" line; he walks right through it; ends in gravity_chamber on the lever slam (impact
+    frame) | out: fast loop'
 - id: c05_s023
   beat: '5.23'
   kind: narrator
@@ -463,54 +765,68 @@
   fx_note: a day counter in the pod display ticking "DAY 211, 212, 213".
   sfx_note: 'pod hiss and body thud in rhythm. - Voice-over: Every single day.'
   transition: 'Match Cut: the pod lid closing becomes the cell wall where he scratches a new mark.'
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  set: med_pod_bay
+  size: close
+  camera: static
+  light: blue rippling pod light
+  cast:
+  - who: kirito
+    do:
+    - lie_in_bed
+    - climb
+    - fall_flat
+    face: blink, sad, dash
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist
   fx: []
-  text: null
-  sfx: []
-  music: null
+  text: DAY 211, 212, 213
+  sfx:
+  - hydraulic_pod_lid_hiss
+  - body_thud_floor
+  music: training_montage
+  note: 'four ultra-fast cuts: in the pod, out, falling (gravity_chamber), in the pod | out: match cut the pod lid closing -> the cell wall, a new mark'
 - id: c05_s024
   beat: '5.24'
   kind: narrator
   lines:
   - Year two.
-  dur: 3.0
+  dur: 4.0
   shot: Close-up, the tally wall, then wide of the 3G chamber
   src: two full years of tally marks cover a third of the wall. In the chamber, he walks the full length of the 3G room without stopping.
   fx_note: the tally marks are the year count (anchor 2); a chalk line he walks along on the floor, start to end.
   sfx_note: 'steady footsteps, each one heavy. - Voice-over: Year two.'
   transition: Whip-Pan to Kael.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
-- id: c05_s025
-  beat: '5.25'
-  kind: action
-  lines: []
-  dur: 3.0
-  shot: Close-up, Kael on his crate
-  src: Kael raises one eyebrow. That's his version of applause. Then he hands the hero half his bread.
-  fx_note: a chalk check mark on the floor at the end of his walk.
-  sfx_note: 'a tiny "hm". - Voice-over: (silent)'
-  transition: the camera drops into a circular track (move cut).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: cell_417
+  size: wide
+  camera: static
+  light: night blue; dim corridor stripe light across the tally wall -> gravity_chamber work lamps
+  cast:
+  - who: kirito
+    do:
+    - walk:g=3
+    face: normal, level, dash
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist; walks the full length of the 3G room without stopping
+  - who: kael
+    do:
+    - sit_crate
+    - raise_eyebrow
+    - tear_bread_half
+    face: normal, level, dash
+    note: one eyebrow up (his applause), hands him half his bread
+  fx:
+  - chalk_tally
+  - chalk_text
+  text: ✓
+  sfx:
+  - tally_scratch_spoon
+  - body_heavy_step
+  - body_bread_tear
+  music: training_montage
+  note: 'tally wall: two years, a third of the wall (anchor 2) | then (gravity_chamber, wide): he walks along a chalk line start to end, chalk check at
+    the end | then (c05_s025, close on Kael, under the line end): the eyebrow, half the bread (callback c11_s020) | out: drop into a circular track'
+  merged:
+  - c05_s025
 - id: c05_s026
   beat: '5.26'
   kind: narrator
@@ -521,20 +837,37 @@
   - But you jog.
   dur: 5.0
   shot: Circular tracking around the chamber
-  src: the tally wall fills to half; he jogs a wobbly circle around the chamber, arms pumping. Kael throws a bread crust at the back of his head
-    to speed him up; he speeds up.
+  src: the tally wall fills to half; he jogs a wobbly circle around the chamber, arms pumping. Kael throws a bread crust at the back of his head to speed
+    him up; he speeds up.
   fx_note: 'chalk laps counted on the floor: "|||| |||| ||".'
   sfx_note: 'jogging thuds, a crust tink. - Voice-over: Year five. You can jog. Badly. But you jog.'
   transition: Whip-Pan with his loop into the next lap.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: gravity_chamber
+  size: wide
+  camera: orbit
+  light: work lamps on stands, dust in the beams, scorched plates
+  cast:
+  - who: kirito
+    do:
+    - jog:g=3
+    face: normal, raised, dash
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist; wobbly circle, arms pumping; speeds up when hit
+  - who: kael
+    do:
+    - sit_crate
+    - throw_crumb
+    face: normal, level, dash
+    note: throws a crust at the back of his head
+  fx:
+  - chalk_tally
+  text: '|||| |||| ||'
+  sfx:
+  - body_jog_heavy
+  - body_crust_bonk
+  music: training_montage
+  note: 'opens on the tally wall half full (insert, 0.4 s); circular track; one beat per word: Year five / jog / Badly (stumble) / But you jog | out: whip-pan
+    with the loop'
 - id: c05_s027
   beat: '5.27'
   kind: narrator
@@ -546,15 +879,18 @@
   fx_note: fast scratching time-lapse (anchor 2).
   sfx_note: 'scratching. - Voice-over: Year seven.'
   transition: 'Match Cut: a tally mark becomes the lever.'
-  set: null
-  size: null
-  camera: null
-  light: null
+  set: cell_417
+  size: close
+  camera: static
+  light: night blue; dim corridor stripe light across the tally wall
   cast: []
-  fx: []
+  fx:
+  - chalk_tally
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - tally_scratch_spoon
+  music: training_montage
+  note: 'the marks crawl over the corner onto the next wall (anchor 2) | out: match cut a tally mark -> the lever'
 - id: c05_s028
   beat: '5.28'
   kind: dialogue
@@ -566,15 +902,34 @@
   fx_note: the panel reads "5G"; Impact Frame for 2 frames on the floor hit.
   sfx_note: 'a vacuum, then a heavy crunch. - Voice-over: SYSTEM: Gravity: five G.'
   transition: cut to floor level.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: gravity_chamber
+  size: medium
+  camera: static
+  light: work lamps on stands, dust in the beams, scorched plates
+  cast:
+  - who: kael
+    do:
+    - pull_lever
+    face: normal, level, dash
+    note: pulls the lever again
+  - who: kirito
+    do:
+    - jog:g=3
+    - drop_flat_g:g=5
+    face: closed, frown, teeth
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist; mid-stride, face first into the floor
+  fx:
+  - impact_frame
+  - floor_crack_star
+  text: 5G
+  sfx:
+  - metal_lever_slam
+  - impact_bass_vacuum
+  - metal_plate_crack_star
+  - news_pa_voice_system
+  music: training_montage
+  note: 'plates crack in a star under the face (5 G reading) | out: cut to floor level'
 - id: c05_s029
   beat: '5.29'
   kind: dialogue
@@ -586,15 +941,24 @@
   fx_note: the star crack around his face glows white for a frame.
   sfx_note: 'a grunt. - Voice-over: YOU (face down): I hate you.'
   transition: Whip-Pan up to Kael.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: gravity_chamber
+  size: close
+  camera: static
+  light: work lamps on stands, dust in the beams, scorched plates
+  cast:
+  - who: kirito
+    do:
+    - fall_flat
+    - talk
+    face: rage, frown, zigzag
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist; cheek on the cracked plate
+  fx:
+  - glow
   text: null
   sfx: []
-  music: null
+  music: training_montage
+  note: 'the star crack glows white for a frame | out: whip-pan up to Kael'
 - id: c05_s030
   beat: '5.30'
   kind: dialogue
@@ -602,20 +966,40 @@
   - 'Kael: Good. Hate gets you up faster than hope. Stand.'
   dur: 4.0
   shot: Low angle, Kael standing over him
-  src: Kael crouches, eye to eye, then rises. The hero plants his palms and pushes; the plate bends under them; he gets up to one knee, then all
-    the way up.
+  src: Kael crouches, eye to eye, then rises. The hero plants his palms and pushes; the plate bends under them; he gets up to one knee, then all the way
+    up.
   fx_note: a white outline ghost of his weight pushing down at "×5"; chalk on the floor "5G".
   sfx_note: 'creaking metal, a long exhale. - Voice-over: KAEL: Good. Hate gets you up faster than hope. Stand.'
   transition: Whip-Pan out the chamber door to the workshop.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: gravity_chamber
+  size: medium
+  camera: static
+  light: work lamps on stands, dust in the beams, scorched plates
+  cast:
+  - who: kael
+    do:
+    - kneel
+    - talk
+    - get_up
+    face: normal, frown, grim
+    note: crouches eye to eye, then rises
+  - who: kirito
+    do:
+    - stand_heavy_g:g=5,ok=yes
+    face: rage, frown, zigzag
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist; plants the palms, the plate bends under them, one knee, all the way up on "Stand."
+  fx:
+  - ghost_outline:weight
+  - chalk_text
+  text:
+  - ×5
+  - 5G
+  sfx:
+  - metal_plate_buckle
+  - body_strain_breath
+  music: training_montage
+  note: 'low angle | out: whip-pan out of the chamber door to the workshop'
 - id: c05_s031
   beat: '5.31'
   kind: narrator
@@ -627,15 +1011,24 @@
   fx_note: sparks from the bar's surface.
   sfx_note: 'screeching steel. - Voice-over: But muscles aren''t enough in a place like this.'
   transition: the knot flies across frame (object wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: industrial_rings
+  size: medium
+  camera: static
+  light: sodium amber + red core glow from below, sparks, heat haze; each ring down redder
+  cast:
+  - who: prisoner_rock
+    do:
+    - bend_bar
+    - throw
+    face: normal, level, dash
+    note: bends a steel bar into a knot like licorice and tosses it
+  fx:
+  - spark_rain
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - metal_bar_bend_squeal
+  music: training_montage
+  note: 'sparks off the bar | out: the knot flies across frame (object wipe)'
 - id: c05_s032
   beat: '5.32'
   kind: narrator
@@ -647,15 +1040,23 @@
   fx_note: 'a chalk label on the bar: "STEEL".'
   sfx_note: 'a clang. - Voice-over: Some of these prisoners can bend steel.'
   transition: Whip-Pan to a juggler.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: industrial_rings
+  size: close
+  camera: static
+  light: sodium amber + red core glow from below, sparks, heat haze; each ring down redder
+  cast:
+  - who: prisoner_fourarm
+    do:
+    - stomp
+    face: normal, level, dash
+    note: stomps the knot flat
+  fx:
+  - chalk_text
+  text: STEEL
+  sfx:
+  - metal_stomp_flat
+  music: training_montage
+  note: 'out: whip-pan to the juggler'
 - id: c05_s033
   beat: '5.33'
   kind: narrator
@@ -667,15 +1068,23 @@
   fx_note: white arcs tracing the crates.
   sfx_note: 'soft thumps of catches. - Voice-over: Some have four arms.'
   transition: one crate flies up and blacks out a lamp (dark wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: industrial_rings
+  size: medium
+  camera: static
+  light: sodium amber + red core glow from below, sparks, heat haze; each ring down redder
+  cast:
+  - who: prisoner_fourarm
+    do:
+    - juggle
+    face: normal, level, dash
+    note: four arms juggle four crates in rhythm
+  fx:
+  - strike_arc
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - room_crate_catch_rhythm
+  music: training_montage
+  note: white arcs trace the crates; one flies up and blacks out a lamp (dark wipe)
 - id: c05_s034
   beat: '5.34'
   kind: narrator
@@ -687,15 +1096,24 @@
   fx_note: only the eyes catch a faint glint.
   sfx_note: 'quiet, sure footsteps. - Voice-over: Some can see in total darkness.'
   transition: a work-light snaps on (light wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: industrial_rings
+  size: medium
+  camera: track
+  light: pitch dark (area dark_corridor); only the eyes catch a glint
+  cast:
+  - who: prisoner_darkeye
+    do:
+    - walk
+    - step_over
+    face: normal, level, dash
+    note: walks confidently over every obstacle
+  fx:
+  - glow
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - body_footsteps_soft
+  music: training_montage
+  note: 'out: a work light snaps on (light wipe)'
 - id: c05_s035
   beat: '5.35'
   kind: narrator
@@ -708,15 +1126,32 @@
   fx_note: a white outline ghost of three figures fades in around him for a second, then disappears.
   sfx_note: 'the workshop''s hum. - Voice-over: You need more than strength. You need a team.'
   transition: a drone laser zaps across the frame (light wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: industrial_rings
+  size: wide
+  camera: static
+  light: sodium amber + red core glow from below, sparks, heat haze; each ring down redder; work light
+  cast:
+  - who: kirito
+    do:
+    - stand
+    - turn
+    face: normal, level, dash
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist; the smallest figure in frame; turns his head to the junk pile in the corner
+  - who: prisoner_crowd
+    do:
+    - walk
+    - haul_chain
+    face: normal, level, dash
+    n: 8
+    note: giants around him
+  fx:
+  - ghost_outline:friend
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - drone_factory_rumble
+  music: team_theme
+  note: 'a white outline of three figures fades in around him for a second (Kael, Lyra, Nox silhouettes) | out: a drone laser zaps across the frame'
 - id: c05_s036
   beat: '5.36'
   kind: dialogue
@@ -724,21 +1159,38 @@
   - 'Nox: Ow! No. Bad drone. We talked about this.'
   dur: 4.0
   shot: Medium, Nox in his junk corner
-  src: a short, round-headed alien with goggles on his forehead sits among piles of junk, three tools in his four-fingered hands at once, repairing
-    a broken guard drone. It beeps happily, then shoots a tiny laser at his foot. He hops, shaking the foot. On his belt hangs a small glowing
-    data cube.
+  src: a short, round-headed alien with goggles on his forehead sits among piles of junk, three tools in his four-fingered hands at once, repairing a broken
+    guard drone. It beeps happily, then shoots a tiny laser at his foot. He hops, shaking the foot. On his belt hangs a small glowing data cube.
   fx_note: the laser's tiny red line; a smoking dot on his boot.
   sfx_note: 'a cheerful beep, a zap. - Voice-over: NOX: Ow! No. Bad drone. We talked about this.'
   transition: push in on his goggles.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: junk_corner
+  size: medium
+  camera: static
+  light: warm work lamp + cold cyan from the drone eye
+  cast:
+  - who: nox
+    do:
+    - tinker
+    - talk
+    - hop
+    face: normal, frown, o
+    note: three tools in four-fingered hands at once; hops shaking the foot; data cube glowing on his belt
+  - who: nox_drone
+    do:
+    - beep
+    - shoot_laser
+    face: happy, level, none
+    note: beeps happily, then zaps his foot
+  fx:
+  - glow
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - ui_drone_beep_happy
+  - electric_laser_zap_tiny
+  - body_hop
+  music: team_theme
+  note: 'the tiny red laser line, a smoking dot on his boot | out: push in on the goggles'
 - id: c05_s037
   beat: '5.37'
   kind: narrator
@@ -750,15 +1202,23 @@
   fx_note: the goggle lenses flare white.
   sfx_note: 'a click. - Voice-over: This is Nox.'
   transition: 'Match Cut: the reflection in the goggles becomes a warship blueprint.'
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: junk_corner
+  size: close
+  camera: push_in
+  light: warm work lamp + cold cyan from the drone eye
+  cast:
+  - who: nox
+    do:
+    - goggles_down
+    face: normal, level, dash
+    note: flips the brass goggles down; the amber lenses reflect the drone
+  fx:
+  - flash
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - metal_goggles_click
+  music: team_theme
+  note: 'lenses flare white | out: match cut the reflection -> a warship blueprint'
 - id: c05_s038
   beat: '5.38'
   kind: narrator
@@ -770,15 +1230,20 @@
   fx_note: the ghost blueprint with Nox's tiny signature in the corner.
   sfx_note: 'a pencil scratch, then a fire whoosh. - Voice-over: He used to design warships for an empire that no longer exists.'
   transition: Particle Wipe of ash.
-  set: null
-  size: null
-  camera: null
-  light: null
+  set: outline_void
+  size: wide
+  camera: static
+  light: 'none: white lines on black'
   cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  fx:
+  - ghost_outline:memory
+  text: Nox
+  sfx:
+  - room_pencil_draw
+  - room_paper_burn
+  music: team_theme
+  note: 'a white outline blueprint of a huge warship draws itself with Nox''s tiny signature; the empire flag behind it burns to ash | out: particle wipe
+    of ash'
 - id: c05_s039
   beat: '5.39'
   kind: narrator
@@ -790,15 +1255,30 @@
   fx_note: speed lines on the toast.
   sfx_note: 'a pop, a crash, a scream. - Voice-over: He can fix almost anything, including several things that should never be fixed.'
   transition: Whip-Pan back to Nox at the bench.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: junk_corner
+  size: medium
+  camera: static
+  light: warm work lamp + cold cyan from the drone eye
+  cast:
+  - who: nox_robot
+    do:
+    - chase
+    face: happy, level, none
+    note: 'vacuum_fists: a repaired vacuum chases a guard'
+  - who: tartarus_guard
+    do:
+    - run_away
+    face: normal, raised, o
+    note: chased by the vacuum
+  fx:
+  - speed_lines
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - mech_toaster_launch
+  - mech_vacuum_whine
+  - body_footsteps_fleeing
+  music: team_theme
+  note: 'quick cuts: a toaster launches toast through the ceiling (speed lines), then the vacuum chase | out: whip-pan back to Nox'
 - id: c05_s040
   beat: '5.40'
   kind: dialogue
@@ -808,18 +1288,36 @@
   shot: Medium, Nox and the hero
   src: Nox keeps working on the drone without looking up, then points a screwdriver at the hero. He tosses a scrap of metal in his other hand.
   fx_note: a chalk sketch on the bench of a robot with fists.
-  sfx_note: 'clanging tools. - Voice-over: NOX (to you, without looking up): You''re the human Kael feeds. You need a sparring partner that doesn''t
-    get bored? Give me a week and some scrap.'
+  sfx_note: 'clanging tools. - Voice-over: NOX (to you, without looking up): You''re the human Kael feeds. You need a sparring partner that doesn''t get
+    bored? Give me a week and some scrap.'
   transition: a metal cup falls from a shelf; Whip-Pan with it.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: junk_corner
+  size: medium
+  camera: static
+  light: warm work lamp + cold cyan from the drone eye
+  cast:
+  - who: nox
+    do:
+    - tinker
+    - point
+    - talk
+    face: normal, level, dash
+    note: never looks up; points a screwdriver; tosses a metal scrap in the other hand
+  - who: kirito
+    do:
+    - stand
+    - listen
+    face: normal, raised, dash
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist
+  fx:
+  - chalk_text
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - metal_scrap_toss
+  - ui_drone_beep
+  music: team_theme
+  note: 'chalk sketch on the bench of a robot with fists | out: a metal cup falls from a shelf, whip-pan with it'
 - id: c05_s041
   beat: '5.41'
   kind: narrator
@@ -827,20 +1325,31 @@
   - And this is Lyra.
   dur: 3.0
   shot: Cafeteria, a slim alien catching a cup behind her back
-  src: the cup falls from a high shelf; a slim alien with swept-back head fins and a pilot's jacket catches it behind her back without looking,
-    takes a sip and keeps walking.
+  src: the cup falls from a high shelf; a slim alien with swept-back head fins and a pilot's jacket catches it behind her back without looking, takes a
+    sip and keeps walking.
   fx_note: a white outline ghost of the cup's fall path.
   sfx_note: 'a soft catch, a sip. - Voice-over: And this is Lyra.'
   transition: 'Match Cut: the swirl in her cup becomes a gravity storm.'
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: mess_hall
+  size: medium
+  camera: static
+  light: flat sickly fluorescent, amber spill from the hatch
+  cast:
+  - who: lyra
+    do:
+    - catch_blind
+    - sip_coffee
+    - walk
+    face: normal, level, dash
+    note: catches the falling cup behind her back without looking, sips, keeps walking
+  fx:
+  - ghost_outline:path
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - metal_cup_catch
+  - body_sip
+  music: team_theme
+  note: 'swept-back head fins, teal pilot jacket | out: match cut the swirl in her cup -> a gravity storm'
 - id: c05_s042
   beat: '5.42'
   kind: narrator
@@ -850,18 +1359,25 @@
   shot: Memory in white outline, a ship through a gravity storm
   src: a tiny ship weaves through a spiral of lightning and crushing clouds and shoots out the other side.
   fx_note: 'white outline ghost of the storm; chalk lettering: "GRAVITY STORM".'
-  sfx_note: 'howling wind, thunder. - Voice-over: Smuggler, pilot, and the only being in the galaxy who has flown through a gravity storm and
-    come out the other side.'
+  sfx_note: 'howling wind, thunder. - Voice-over: Smuggler, pilot, and the only being in the galaxy who has flown through a gravity storm and come out the
+    other side.'
   transition: Whip-Pan following the ship as it banks around.
-  set: null
-  size: null
-  camera: null
-  light: null
+  set: outline_void
+  size: wide
+  camera: track
+  light: 'none: white lines on black'
   cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  fx:
+  - ghost_outline:memory
+  - chalk_text
+  text: GRAVITY STORM
+  sfx:
+  - wind_storm_roar
+  - electric_lightning_crack
+  - engine_small_ship_whine
+  music: team_theme
+  note: 'a tiny ship weaves through a spiral of lightning and crushing clouds and shoots out; one beat per job title: smuggler, pilot, storm | out: whip-pan
+    as it banks'
 - id: c05_s043
   beat: '5.43'
   kind: narrator
@@ -873,15 +1389,19 @@
   fx_note: 'a second chalk tally beside "GRAVITY STORM": "||".'
   sfx_note: 'a thunderclap. - Voice-over: Twice.'
   transition: the ship flashes into the lens and the frame becomes a targeting reticle (Match Cut).
-  set: null
-  size: null
-  camera: null
-  light: null
+  set: outline_void
+  size: wide
+  camera: track
+  light: 'none: white lines on black'
   cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  fx:
+  - ghost_outline:memory
+  - chalk_tally
+  text: '||'
+  sfx:
+  - engine_small_ship_whine
+  music: team_theme
+  note: 'the ship loops back and dives through again | out: it flashes into the lens and becomes a targeting reticle'
 - id: c05_s044
   beat: '5.44'
   kind: narrator
@@ -893,15 +1413,28 @@
   fx_note: white reticles snapping and missing; a chalk race between "LYRA" and "TARGET CPU".
   sfx_note: 'lock-on beeps that keep failing. - Voice-over: Her reflexes are faster than most targeting computers.'
   transition: Whip-Pan to her hand flicking a bolt.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: mess_hall
+  size: medium
+  camera: static
+  light: flat sickly fluorescent, amber spill from the hatch; white reticles
+  cast:
+  - who: lyra
+    do:
+    - walk
+    - slip
+    face: normal, level, dash
+    note: sidesteps each lock before it closes, unhurried
+  fx:
+  - target_brackets
+  - chalk_text
+  text:
+  - LYRA
+  - TARGET CPU
+  sfx:
+  - ui_lock_on_beep
+  - ui_lock_miss
+  music: team_theme
+  note: 'a turret reticle tries to lock on; a chalk race between LYRA and TARGET CPU | out: whip-pan to her hand flicking a bolt'
 - id: c05_s045
   beat: '5.45'
   kind: dialogue
@@ -913,15 +1446,24 @@
   fx_note: a white trail behind the bolt.
   sfx_note: 'a whistle. - Voice-over: LYRA: Catch.'
   transition: follow the bolt in flight (Whip-Pan).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: mess_hall
+  size: medium
+  camera: static
+  light: flat sickly fluorescent, amber spill from the hatch
+  cast:
+  - who: lyra
+    do:
+    - toss_bolt
+    - talk
+    face: normal, level, smirk
+    note: flick of the wrist, cup in the other hand
+  fx:
+  - strike_arc
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - whoosh_bolt_small
+  music: team_theme
+  note: 'white trail behind the bolt | out: follow the bolt (whip-pan)'
 - id: c05_s046
   beat: '5.46'
   kind: dialogue
@@ -933,15 +1475,26 @@
   fx_note: Impact Frame for 1 frame; a cartoon spark.
   sfx_note: '"tink". - Voice-over: YOU: You could warn me first!'
   transition: Whip-Pan to Lyra.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: mess_hall
+  size: close
+  camera: static
+  light: flat sickly fluorescent, amber spill from the hatch
+  cast:
+  - who: kirito
+    do:
+    - flinch
+    - reach
+    - talk
+    face: rage, frown, zigzag
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist; the bolt tinks off the lightning mark; grabs the air a second late
+  fx:
+  - impact_frame
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - metal_bolt_tink
+  music: team_theme
+  note: 'impact frame 1 f, a cartoon spark | out: whip-pan to Lyra'
 - id: c05_s047
   beat: '5.47'
   kind: dialogue
@@ -953,15 +1506,25 @@
   fx_note: a third bolt already spinning between her fingers.
   sfx_note: 'a sip. - Voice-over: LYRA: I did. I said "catch."'
   transition: Whip-Pan back.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  set: mess_hall
+  size: close
+  camera: static
+  light: flat sickly fluorescent, amber spill from the hatch
+  cast:
+  - who: lyra
+    do:
+    - walk
+    - sip_coffee
+    - talk
+    - spin_bolt
+    face: normal, level, smirk
+    note: doesn't stop walking; a third bolt spinning between her fingers
   fx: []
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - body_sip
+  music: team_theme
+  note: 'out: whip-pan back'
 - id: c05_s048
   beat: '5.48'
   kind: dialogue
@@ -973,15 +1536,30 @@
   fx_note: a red bump rising on the lightning mark.
   sfx_note: 'footsteps. - Voice-over: YOU: After you threw it!'
   transition: she turns; cut on motion.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  set: mess_hall
+  size: medium
+  camera: track
+  light: flat sickly fluorescent, amber spill from the hatch
+  cast:
+  - who: kirito
+    do:
+    - jog
+    - talk
+    - rub_head
+    face: rage, frown, zigzag
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist; jogs after her rubbing his forehead; a red bump on the mark
+  - who: lyra
+    do:
+    - walk
+    face: normal, level, dash
+    note: ahead of him
   fx: []
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - body_footsteps_jog
+  music: team_theme
+  note: 'out: she turns, cut on motion'
 - id: c05_s049
   beat: '5.49'
   kind: dialogue
@@ -993,15 +1571,32 @@
   fx_note: a freeze frame on the caught bolt.
   sfx_note: 'a slap of the catch. - Voice-over: LYRA: Hm. Then you''d better get faster.'
   transition: the frame splits into four panels (split-screen wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: mess_hall
+  size: close
+  camera: static
+  light: flat sickly fluorescent, amber spill from the hatch
+  cast:
+  - who: lyra
+    do:
+    - turn
+    - talk
+    - toss_bolt
+    face: normal, level, smirk
+    note: tosses a second bolt over her shoulder without looking
+  - who: kirito
+    do:
+    - catch_blind
+    face: normal, raised, o
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist; catches it an inch from his eye
+  fx:
+  - freeze
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - whoosh_bolt_small
+  - metal_bolt_catch
+  music: team_theme
+  note: 'freeze frame on the caught bolt | out: the frame splits into four panels'
 - id: c05_s050
   beat: '5.50'
   kind: narrator
@@ -1013,15 +1608,32 @@
   fx_note: 'a chalk scoreboard on the wall: "DODGED 3… 11… 27".'
   sfx_note: 'whistling bolts, upbeat music kicking in. - Voice-over: Lyra trains your reflexes.'
   transition: the camera slides into panel 2 (panel slide).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: junk_corner
+  size: medium
+  camera: static
+  light: warm work lamp + cold cyan from the drone eye
+  cast:
+  - who: lyra
+    do:
+    - toss_bolt
+    face: normal, level, dash
+    note: from every angle
+  - who: kirito
+    do:
+    - dodge_bolt
+    face: normal, level, dash
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist; head tilting, torso twisting in smooth arcs
+  fx:
+  - split_screen
+  - strike_arc
+  - chalk_text
+  text: DODGED 3… 11… 27
+  sfx:
+  - whoosh_bolt_small
+  - whoosh_bolt_small
+  music: team_theme
+  note: 'panel 1 of 4 | out: slide into panel 2'
 - id: c05_s051
   beat: '5.51'
   kind: narrator
@@ -1029,20 +1641,43 @@
   - Nox builds you enemies out of garbage.
   dur: 3.0
   shot: 'Panel 2: Nox''s junk robots'
-  src: a vacuum cleaner with fists and a forklift with an attitude charge him; he ducks the fists, vaults the forks and slaps the vacuum's power
-    switch.
+  src: a vacuum cleaner with fists and a forklift with an attitude charge him; he ducks the fists, vaults the forks and slaps the vacuum's power switch.
   fx_note: 'speed lines; a hand-painted sign on the forklift: "MEAN".'
   sfx_note: 'whirring motors, metal hits. - Voice-over: Nox builds you enemies out of garbage.'
   transition: panel slide to panel 3.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: junk_corner
+  size: medium
+  camera: static
+  light: warm work lamp + cold cyan from the drone eye
+  cast:
+  - who: nox_robot
+    do:
+    - charge
+    - punch
+    face: happy, level, none
+    note: vacuum_fists and forklift_mean charge
+  - who: kirito
+    do:
+    - duck
+    - vault_desk
+    face: normal, level, dash
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist; ducks the fists, vaults the forks, slaps the vacuum power switch
+  - who: nox
+    do:
+    - tinker
+    face: normal, level, dash
+    note: background, remote in hand
+  fx:
+  - split_screen
+  - speed_lines
+  text: MEAN
+  sfx:
+  - mech_vacuum_whine
+  - mech_forklift_rev
+  - electric_switch_off
+  music: team_theme
+  note: 'panel 2 | out: slide to panel 3'
 - id: c05_s052
   beat: '5.52'
   kind: narrator
@@ -1054,15 +1689,36 @@
   fx_note: a white outline ghost arrow showing Kael's momentum redirected; chalk "×2 SIZE".
   sfx_note: 'a sweep, a thud. - Voice-over: Kael teaches you to beat things twice your size.'
   transition: panel slide to panel 4.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: gravity_chamber
+  size: medium
+  camera: static
+  light: work lamps on stands, dust in the beams, scorched plates
+  cast:
+  - who: kael
+    do:
+    - charge
+    - fall_flat
+    - roll_under
+    - get_up
+    face: normal, level, dash
+    note: charges, lands, rolls straight back up
+  - who: kirito
+    do:
+    - duck
+    - sweep
+    face: normal, frown, grim
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist; drops low, uses Kael's weight, sweeps the knees
+  fx:
+  - split_screen
+  - ghost_outline:path
+  - chalk_text
+  text: ×2 SIZE
+  sfx:
+  - body_thud_floor
+  - whoosh_sweep
+  music: team_theme
+  note: 'panel 3: a white outline arrow shows Kael''s momentum redirected | out: slide to panel 4'
 - id: c05_s053
   beat: '5.53'
   kind: narrator
@@ -1074,55 +1730,77 @@
   fx_note: the dial is the number.
   sfx_note: 'a ratcheting click on each step. - Voice-over: And every few years, the gravity goes up.'
   transition: the four panels collapse into one (split-screen merge).
-  set: null
-  size: null
-  camera: null
-  light: null
+  set: gravity_chamber
+  size: medium
+  camera: static
+  light: work lamps on stands, dust in the beams, scorched plates
   cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  fx:
+  - split_screen
+  text:
+  - 5G
+  - 6G
+  - 7G
+  sfx:
+  - metal_gauge_needle
+  - ui_dial_click
+  music: training_montage
+  note: 'panel 4: the dial creeps 5G, 6G, 7G (the dial is the number); in the other three panels the fights keep the same speed | out: the panels collapse
+    into one'
 - id: c05_s054
   beat: '5.54'
   kind: narrator
   lines:
   - Year ten.
-  dur: 2.0
+  dur: 3.5
   shot: The tally wall, two walls full
   src: tally marks cover two full walls and start on the ceiling (anchor 2).
   fx_note: scratch time-lapse.
   sfx_note: 'scratching. - Voice-over: Year ten.'
   transition: Whip-Pan into the chamber.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: gravity_chamber
+  size: wide
+  camera: static
+  light: work lamps on stands, dust in the beams, scorched plates
+  cast:
+  - who: kirito
+    do:
+    - duck
+    - palm_strike
+    - shoulder_throw
+    - tear_core
+    face: normal, frown, grim
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist; ducks a fist, palms one robot into the second, flips over the third, tears out its
+      power cable
+  - who: nox_robot
+    do:
+    - charge
+    - punch
+    - fall_flat
+    face: happy, level, none
+    n: 3
+    note: fist_bot x3 attack at once, collapse in a smoking heap
+  - who: nox
+    do:
+    - stare
+    face: normal, frown, frown
+    note: stares at the wreckage, offended
+  fx:
+  - chalk_tally
+  - impact_frame
+  - strike_arc
   text: null
-  sfx: []
-  music: null
-- id: c05_s055
-  beat: '5.55'
-  kind: action
-  lines: []
-  dur: 4.0
-  shot: Wide, three robots attack at once
-  src: three of Nox's robots attack at once. He ducks a fist, palms one robot into the second, flips over the third and tears out its power cable.
-    All three collapse in a smoking heap. Nox stares at the wreckage, offended.
-  fx_note: Impact Frame on the palm strike; white arcs along his free-flowing arms.
-  sfx_note: 'three clanks, sparks, a sad powering-down whine. - Voice-over: (silent)'
-  transition: a spring flies from the wreck toward the lens (object wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  sfx:
+  - tally_scratch_spoon
+  - impact_metal_palm
+  - electric_cable_rip
+  - debris_metal_heap
+  music: training_montage
+  note: 'opens on the tally wall (cell_417 insert, 0.5 s): two walls full, onto the ceiling (anchor 2) | then (c05_s055, wide in the chamber): three robots
+    at once, impact frame on the palm strike, white arcs on the free arms | out: a spring flies at the lens (object wipe)'
+  merged:
+  - c05_s055
 - id: c05_s056
   beat: '5.56'
   kind: narrator
@@ -1134,15 +1812,18 @@
   fx_note: scratch time-lapse.
   sfx_note: 'scratching. - Voice-over: Year fifteen.'
   transition: 'Match Cut: the ceiling becomes the floor as the frame flips.'
-  set: null
-  size: null
-  camera: null
-  light: null
+  set: cell_417
+  size: close
+  camera: tilt
+  light: night blue; dim corridor stripe light across the tally wall
   cast: []
-  fx: []
+  fx:
+  - chalk_tally
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - tally_scratch_spoon
+  music: training_montage
+  note: 'marks spread across the ceiling (anchor 2) | out: match cut the ceiling becomes the floor as the frame flips'
 - id: c05_s057
   beat: '5.57'
   kind: narrator
@@ -1150,20 +1831,39 @@
   - You learn to fight without knowing which way is down.
   dur: 5.0
   shot: Rotating camera, gravity flipping
-  src: Nox's upgraded chamber flips gravity without warning. The floor becomes the ceiling; he lands on his feet, then on the wall, then on the
-    ceiling, fighting a robot the whole time, kicking it off each surface.
+  src: Nox's upgraded chamber flips gravity without warning. The floor becomes the ceiling; he lands on his feet, then on the wall, then on the ceiling,
+    fighting a robot the whole time, kicking it off each surface.
   fx_note: a white outline arrow "DOWN" that spins on the wall and changes direction every second.
   sfx_note: 'heavy thuds on every surface, a warning beep before each flip. - Voice-over: You learn to fight without knowing which way is down.'
   transition: the camera rolls 180° and lands on a control panel (roll transition).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: gravity_chamber
+  size: wide
+  camera: orbit
+  light: work lamps on stands, dust in the beams, scorched plates
+  cast:
+  - who: kirito
+    do:
+    - wall_run
+    - kick
+    face: normal, frown, grim
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist; lands on his feet, then the wall, then the ceiling, kicking a robot off each surface
+  - who: nox_robot
+    do:
+    - charge
+    - fall_flat
+    face: happy, level, none
+    note: fist_bot
+  fx:
+  - ghost_outline:path
+  text: DOWN
+  sfx:
+  - hydraulic_gravity_flip
+  - impact_kick
+  - body_land_heavy
+  music: training_montage
+  note: 'Nox''s upgraded chamber flips gravity; a white outline arrow DOWN spins on the wall every second | out: the camera rolls 180° onto the control
+    panel'
 - id: c05_s058
   beat: '5.58'
   kind: narrator
@@ -1175,15 +1875,18 @@
   fx_note: '"TEN G" on the panel.'
   sfx_note: 'a warning siren. - Voice-over: Year twenty.'
   transition: Whip-Pan to the chamber door.
-  set: null
-  size: null
-  camera: null
-  light: null
+  set: gravity_chamber
+  size: close
+  camera: static
+  light: 'red_10g: the panel red, work lamps, air shimmering'
   cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  fx:
+  - glow
+  text: TEN G
+  sfx:
+  - alarm_panel_beep
+  music: training_montage
+  note: 'the panel flashes red | out: whip-pan to the chamber door'
 - id: c05_s059
   beat: '5.59'
   kind: narrator
@@ -1195,15 +1898,27 @@
   fx_note: 'chalk on the floor: "10G = 10 × EARTH"; heat-haze distortion.'
   sfx_note: 'a deep pressure hum, metal groaning. - Voice-over: Ten times Earth''s gravity.'
   transition: push in to his body.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: gravity_chamber
+  size: medium
+  camera: static
+  light: 'red_10g: the panel red, work lamps, air shimmering'
+  cast:
+  - who: kirito
+    do:
+    - heavy_walk:g=10
+    face: normal, frown, grim
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist; steps in; the plates sag under his foot
+  fx:
+  - heat_haze
+  - chalk_text
+  - odometer
+  text: 10G = 10 × EARTH
+  sfx:
+  - metal_plate_sag
+  - drone_pressure_hum
+  music: training_montage
+  note: 'dust pinned flat, air shimmering (10 G reading); "10" rolls in purple (odometer) | out: push in to his body'
 - id: c05_s060
   beat: '5.60'
   kind: narrator
@@ -1215,73 +1930,69 @@
   fx_note: the ghost crumples like paper.
   sfx_note: 'a soft crunch. - Voice-over: No human body was ever meant to move in this.'
   transition: Particle Wipe of the crumpled ghost.
-  set: null
-  size: null
-  camera: null
-  light: null
+  set: gravity_chamber
+  size: close
+  camera: static
+  light: 'red_10g: the panel red, work lamps, air shimmering'
   cast: []
-  fx: []
+  fx:
+  - ghost_outline:human
+  - heat_haze
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - room_paper_crumple
+  music: training_montage
+  note: 'a white outline human skeleton beside him crumples like paper under the pressure | out: particle wipe of the crumpled ghost'
 - id: c05_s061
   beat: '5.61'
   kind: narrator
   lines:
   - But yours has spent twenty years changing for exactly this.
-  dur: 5.0
+  dur: 5.6
   shot: Medium, his body; thicker outlines
   src: he rolls his shoulders; his outline is visibly thicker than in Part 2, his stance solid. He takes three easy steps in 10G.
   fx_note: a ghost of his skinny Part 4 silhouette beside him for comparison.
   sfx_note: 'firm, even steps. - Voice-over: But yours has spent twenty years changing for exactly this.'
   transition: Kael steps in across from him; Whip-Pan to Kael.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: gravity_chamber
+  size: wide
+  camera: static
+  light: 'red_10g: the panel red, work lamps, air shimmering'
+  cast:
+  - who: kirito
+    do:
+    - roll_neck
+    - walk:g=10
+    - block_combo
+    face: normal, frown, grim
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist; heavier ink outline, lower wider stance (BIBLE §5 proposal); three easy steps in 10G,
+      then blocks one-two-three in flowing arcs
+  - who: kael
+    do:
+    - walk
+    - jab
+    - hook
+    - right_hand
+    face: rage, frown, zigzag
+    note: steps in across and launches a fast heavy combination
+  fx:
+  - ghost_outline:human
+  - strike_arc
+  - impact_frame
+  - heat_haze
   text: null
-  sfx: []
-  music: null
-- id: c05_s062
-  beat: '5.62'
-  kind: action
-  lines: []
-  dur: 3.0
-  shot: Wide side shot, Kael attacks
-  src: Kael launches a fast, heavy combination. The hero blocks one, two, three strikes in smooth, flowing arcs.
-  fx_note: white arcs along each strike.
-  sfx_note: 'three heavy blocks. - Voice-over: (silent)'
-  transition: Impact Frame on the third block.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
-- id: c05_s063
-  beat: '5.63'
-  kind: action
-  lines: []
-  dur: 3.0
-  shot: Slow motion, the throw
-  src: he catches Kael's arm and throws him over his shoulder. Kael hits the floor so hard the plates crack in a star.
-  fx_note: Impact Frame for 3 frames; shockwave ring of dust.
-  sfx_note: 'a vacuum, a huge bass hit. - Voice-over: (silent)'
-  transition: Whip-Pan to the doorway.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  sfx:
+  - body_shoulder_roll
+  - whoosh_strike
+  - impact_block
+  - impact_block
+  - impact_block
+  music: training_montage
+  note: 'a ghost of his skinny Part 4 silhouette beside him | then (c05_s062, wide side, under the line end): Kael attacks, three blocks, impact frame on
+    the third | out: into the throw'
+  merged:
+  - c05_s062
 - id: c05_s064
   beat: '5.64'
   kind: action
@@ -1292,15 +2003,49 @@
   fx_note: a crumb hangs in the air.
   sfx_note: 'total silence. - Voice-over: (silent)'
   transition: cut on motion down to Kael.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: gravity_chamber
+  size: medium
+  camera: static
+  light: 'red_10g: the panel red, work lamps, air shimmering'
+  cast:
+  - who: kirito
+    do:
+    - catch_wrist
+    - shoulder_throw
+    face: normal, frown, grim
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist
+  - who: kael
+    do:
+    - fall_flat
+    face: normal, raised, o
+    note: thrown over the shoulder, hits the floor so hard the plates star
+  - who: lyra
+    do:
+    - eat_bread
+    face: normal, raised, o
+    note: 'in the doorway: freeze mid-bite'
+  - who: nox
+    do:
+    - eat_bread
+    face: normal, raised, o
+    note: 'in the doorway: freeze mid-bite, ears up'
+  fx:
+  - slowmo
+  - impact_frame
+  - shockwave_ring
+  - floor_crack_star
+  - reaction_insert
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - impact_bass_vacuum
+  - impact_body_floor_heavy
+  - metal_plate_crack_star
+  music: silence
+  note: 'kept wordless (BIBLE rule 0): first (c05_s063, slow motion, 1.2 s) he catches the arm and throws, impact frame 3 f, dust ring | then 0.8 s reaction
+    insert: Lyra and Nox in the doorway frozen mid-bite, a crumb hangs in the air | out: cut on motion down to Kael'
+  merged:
+  - c05_s063
 - id: c05_s065
   beat: '5.65'
   kind: dialogue
@@ -1312,15 +2057,24 @@
   fx_note: the crater's crack lines radiate from his body like a star.
   sfx_note: 'a long breath. - Voice-over: KAEL (on his back, staring at the ceiling): …Again.'
   transition: the hero's hand enters frame from above (hand wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: gravity_chamber
+  size: wide
+  camera: static
+  light: 'red_10g: the panel red, work lamps, air shimmering'
+  cast:
+  - who: kael
+    do:
+    - fall_flat
+    - talk
+    face: normal, raised, dash
+    note: on his back in the crater, staring at the ceiling
+  fx:
+  - floor_crack_star
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - debris_dust_settle
+  music: kael_theme
+  note: 'top-down: crack lines radiate from his body like a star | out: the hero''s hand enters from above (hand wipe)'
 - id: c05_s066
   beat: '5.66'
   kind: dialogue
@@ -1332,54 +2086,63 @@
   fx_note: the 10G heat haze bends the light around the outstretched hand.
   sfx_note: 'the pressure hum, softer now. - Voice-over: YOU: Tomorrow. You''re getting old, remember?'
   transition: push in on Kael's face.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: gravity_chamber
+  size: close
+  camera: static
+  light: 'red_10g: the panel red, work lamps, air shimmering'
+  cast:
+  - who: kirito
+    do:
+    - offer_hand
+    - talk
+    face: normal, raised, dash
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist; reaches down, dry
+  fx:
+  - heat_haze
   text: null
   sfx: []
-  music: null
-- id: c05_s067
-  beat: '5.67'
-  kind: action
-  lines: []
-  dur: 3.0
-  shot: Close-up, Kael smiling
-  src: Kael looks at the hand. Then takes it and is pulled up. For the first time, he smiles.
-  fx_note: a warm light over their clasped hands.
-  sfx_note: 'a soft musical swell. - Voice-over: (silent)'
-  transition: 'Match Cut: their clasped hands become the memory of Kael''s hand on the hero''s collar from Part 4.'
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  music: kael_theme
+  note: 'the haze bends the light around the outstretched hand | out: push in on Kael''s face'
 - id: c05_s068
   beat: '5.68'
   kind: narrator
   lines:
   - Twenty years ago, he wanted to kill you.
-  dur: 3.0
+  dur: 4.0
   shot: Memory flash, Kael pinning him to the wall
   src: 'a white outline memory of Part 4: Kael lifting him by the collar against the wall.'
   fx_note: the outline memory fades.
   sfx_note: 'an echo of the wall slam. - Voice-over: Twenty years ago, he wanted to kill you.'
   transition: the memory dissolves into particles (Particle Wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: gravity_chamber
+  size: close
+  camera: static
+  light: work lamps on stands, dust in the beams, scorched plates -> outline_void
+  cast:
+  - who: kael
+    do:
+    - pull_up_by_hand
+    - smile
+    face: happy, level, smile
+    note: looks at the hand, takes it, is pulled up; smiles for the first time
+  - who: kirito
+    do:
+    - pull_up_by_hand
+    face: normal, level, dash
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist
+  fx:
+  - glow
+  - ghost_outline:memory
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - body_hand_clasp
+  music: kael_theme
+  note: 'first (c05_s067, close, warm light on the clasped hands): the smile | then the clasped hands match-cut to the white outline memory of c04_s028
+    (Kael lifting him by the collar), it fades | out: particle wipe'
+  merged:
+  - c05_s067
 - id: c05_s069
   beat: '5.69'
   kind: narrator
@@ -1391,12 +2154,52 @@
   fx_note: the four figures framed in the doorway light.
   sfx_note: 'laughter. - Voice-over: Now he''s the closest thing you have to a brother.'
   transition: Whip-Pan to a quiet corner of the industrial ring, the four already on cargo crates.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: gravity_chamber
+  size: wide
+  camera: static
+  light: work lamps on stands, dust in the beams, scorched plates; warm doorway light
+  cast:
+  - who: kael
+    do:
+    - slap_shoulder
+    - sit
+    face: happy, level, dash
+    note: slaps the hero's shoulder
+  - who: kirito
+    do:
+    - sit
+    face: normal, level, dash
+    outfit: jumpsuit_417
+    note: jumpsuit worn; bracelet + 3 chain links on the left wrist
+  - who: lyra
+    do:
+    - walk
+    - laugh
+    - sit
+    face: happy, level, smile
+    note: walks in laughing
+  - who: nox
+    do:
+    - walk
+    - laugh
+    - sit
+    - bunny_ears
+    face: happy, level, smile
+    note: does bunny ears behind Kael for the photo
+  - who: nox_drone
+    do:
+    - hover
+    - photo_flash
+    face: happy, level, none
+    note: 'flashes once: the photo of the four'
+  fx:
+  - flash
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - body_shoulder_slap
+  - crowd_laugh_small
+  - ui_camera_flash
+  music: team_theme
+  note: 'the four sit on the cracked floor framed by the doorway light; PLANT (BIBLE §2): Nox''s drone flashes a photo, Nox doing bunny ears behind Kael
+    (pays off in the wallet, c11_s011) | subscribe gag after this shot needs a user line (BIBLE §3.7) | out: whip-pan to the quiet corner, the four on cargo
+    crates (c06_s001)'

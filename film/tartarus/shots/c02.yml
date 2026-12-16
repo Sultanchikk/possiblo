@@ -5,22 +5,38 @@
   - A hundred years earlier, your biggest enemy was this alarm clock.
   dur: 4.0
   shot: Close-up of the nightstand, hard tilt up into a top-down shot
-  src: 'a cheap plastic alarm clock blares "6:00". A hand shoots out from under the blanket, slaps, misses, and knocks the clock off the nightstand;
-    it bounces twice on the floor. The hand gropes down, finds it and stabs snooze. We see him for the first time on Earth: Kirito, black skin
-    with a light outline, bald, the lightning mark on his forehead, eyes still shut, calm face squashed into the pillow.'
+  src: 'a cheap plastic alarm clock blares "6:00". A hand shoots out from under the blanket, slaps, misses, and knocks the clock off the nightstand; it
+    bounces twice on the floor. The hand gropes down, finds it and stabs snooze. We see him for the first time on Earth: Kirito, black skin with a light
+    outline, bald, the lightning mark on his forehead, eyes still shut, calm face squashed into the pillow.'
   fx_note: a small white outline ghost of the clock's bounce arc over the floor.
-  sfx_note: 'the bass hit from Part 1 squeezes into a tinny alarm buzz; a plastic clatter. Light, slightly sad piano begins. - Voice-over: A hundred
-    years earlier, your biggest enemy was this alarm clock.'
+  sfx_note: 'the bass hit from Part 1 squeezes into a tinny alarm buzz; a plastic clatter. Light, slightly sad piano begins. - Voice-over: A hundred years
+    earlier, your biggest enemy was this alarm clock.'
   transition: he throws the blanket off; the blanket flies straight at the lens and covers the frame (body wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: kirito_apartment
+  size: close
+  camera: static->tilt
+  light: 'dawn: grey-blue 6:00 window light, the clock red LED as the only warm point'
+  cast:
+  - who: kirito
+    do:
+    - lie_in_bed
+    - slap_snooze
+    - reach
+    face: closed, level, dash
+    outfit: hoodie
+    note: 'first Earth look: calm face squashed in the pillow, eyes shut the whole time; only the arm acts (slap, miss, grope, stab snooze)'
+  fx:
+  - rewind
+  - ghost_outline:path
+  text: '6:00'
+  sfx:
+  - impact_bass_vacuum_squeeze
+  - ui_alarm_clock_buzz
+  - room_plastic_clatter
+  - ui_snooze_click
+  music: earth_morning
+  note: 'opens on the VHS rewind from c01_s014 (bracelet 01:54 rolls back into the clock face 6:00, 0.5 s); close on the nightstand, the clock bounces twice
+    on the floor with a white outline arc, hard tilt up to top-down on his face | out: he throws the blanket at the lens (body wipe)'
 - id: c02_s002
   beat: '2.2'
   kind: narrator
@@ -28,20 +44,32 @@
   - You're twenty-two.
   dur: 3.0
   shot: Medium, bathroom mirror, quick push in
-  src: he brushes his teeth with one hand and buttons a white office shirt with the other, a lanyard swinging from his neck. Toothpaste foam flies
-    as he spins to grab a shoe.
+  src: he brushes his teeth with one hand and buttons a white office shirt with the other, a lanyard swinging from his neck. Toothpaste foam flies as he
+    spins to grab a shoe.
   fx_note: fog on the mirror; a finger has already written "22" in it, half evaporated, like a birthday he forgot to celebrate.
   sfx_note: 'brushing, a faucet sputtering, a button popping off and pinging on the sink. - Voice-over: You''re twenty-two.'
   transition: 'Match Cut: the round faucet handle he twists becomes the round Helix logo on his lanyard badge.'
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  set: kirito_apartment
+  size: medium
+  camera: push_in
+  light: 'dawn: cold bathroom tube over the mirror, fogged glass'
+  cast:
+  - who: kirito
+    do:
+    - brush_and_button
+    - turn
+    face: blink, level, dash
+    outfit: office
+    note: toothbrush in one hand, buttons the white shirt with the other, lanyard swinging; foam flies when he spins for the shoe; a button pings off
   fx: []
-  text: null
-  sfx: []
-  music: null
+  text: '22'
+  sfx:
+  - body_toothbrush_scrub
+  - room_faucet_sputter
+  - ui_button_ping_sink
+  music: earth_morning
+  note: 'mirror shot: "22" finger-written in the fog, half evaporated, frame left of his reflection | out: match cut the round faucet handle he twists ->
+    the round Helix badge (c02_s003)'
 - id: c02_s003
   beat: '2.3'
   kind: narrator
@@ -49,22 +77,42 @@
   - You work for Helix Dynamics, one of the biggest corporations on Earth.
   dur: 4.0
   shot: Macro on the badge, then whip out to a wide street
-  src: 'the badge flips on its lanyard as he runs out the door: his photo, "HELIX DYNAMICS", and the logo, a double helix wrapped around a planet
-    (anchor 3). He sprints down the street and leaps onto a moving bus step at the last second. Behind him, a glass tower with the same logo fills
-    the skyline.'
+  src: 'the badge flips on its lanyard as he runs out the door: his photo, "HELIX DYNAMICS", and the logo, a double helix wrapped around a planet (anchor
+    3). He sprints down the street and leaps onto a moving bus step at the last second. Behind him, a glass tower with the same logo fills the skyline.'
   fx_note: speed lines behind him; a thin white outline ghost of the tower's height stacked over the street, dwarfing everything.
-  sfx_note: 'sneakers slapping wet asphalt, the bus doors hissing shut on his shirt tail. - Voice-over: You work for Helix Dynamics, one of the
-    biggest corporations on Earth.'
+  sfx_note: 'sneakers slapping wet asphalt, the bus doors hissing shut on his shirt tail. - Voice-over: You work for Helix Dynamics, one of the biggest
+    corporations on Earth.'
   transition: Whip-Pan with the bus as it roars off; motion blur into his fridge door.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: city_street
+  size: wide
+  camera: pull_out->pan
+  light: 'winter_morning: cold grey overcast, breath steam, wet asphalt reflections'
+  cast:
+  - who: kirito
+    do:
+    - run_for_bus
+    - sprint
+    face: normal, raised, dash
+    outfit: office
+    note: badge flips on the lanyard; leaps onto the moving bus step at the last second, shirt tail caught in the doors
+  - who: commuter
+    do:
+    - walk
+    - stand
+    face: normal, level, dash
+    n: 6
+    note: seeded coats, step out of his way
+  fx:
+  - speed_lines
+  - ghost_outline:scale
+  text: HELIX DYNAMICS
+  sfx:
+  - body_sneakers_wet_asphalt
+  - door_bus_hiss_shut
+  - engine_bus_pull_away
+  music: earth_morning
+  note: 'macro on the badge (photo, HELIX DYNAMICS, logo) then whip out wide: the glass Helix tower fills the skyline, a white outline of its height stacked
+    over the street | out: whip-pan with the bus into the fridge door'
 - id: c02_s004
   beat: '2.4'
   kind: narrator
@@ -76,15 +124,26 @@
   fx_note: 'white chalk scrawl appears across the payslips, writing itself: "+0% · +0% · +0%".'
   sfx_note: 'the magnet clack, a dry flat piano note. - Voice-over: Your salary hasn''t gone up in three years.'
   transition: the fridge door swings shut toward the lens and opens again as a supermarket cooler door (Match Cut on the door).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: kirito_apartment
+  size: close
+  camera: snap_zoom
+  light: 'dawn: grey kitchen light, fridge door white'
+  cast:
+  - who: kirito
+    do:
+    - reach
+    face: blink, sad, dash
+    outfit: office
+    note: 'only the hand and forearm in frame: slaps the newest payslip under a magnet next to the other two'
+  fx:
+  - chalk_text
+  text: +0% · +0% · +0%
+  sfx:
+  - room_magnet_clack
+  - chalk_scratch
+  music: earth_morning
+  note: 'three identical payslips, one per year; chalk writes itself across them | out: the fridge door swings to the lens and opens as the shop cooler
+    door (match cut)'
 - id: c02_s005
   beat: '2.5'
   kind: narrator
@@ -96,15 +155,30 @@
   fx_note: 'chalk arithmetic on the shelf edge: an old receipt "1.09" crossed out next to "6.49" and a chalk "×6".'
   sfx_note: 'a small "ka-ching" with each flipped digit. - Voice-over: The price of your breakfast has gone up six times.'
   transition: hard pull back from the tag, motion blur.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: corner_shop
+  size: extreme_close
+  camera: static
+  light: flat fluorescent, his face soft out of focus behind the tag
+  cast:
+  - who: kirito
+    do:
+    - stare
+    face: normal, raised, dash
+    outfit: office
+    note: his nose a few cm behind the tag, soft focus
+  fx:
+  - chalk_text
+  text:
+  - '4.99'
+  - '6.49'
+  - '1.09'
+  - ×6
+  sfx:
+  - ui_price_flip_ching
+  - chalk_scratch
+  music: earth_morning
+  note: 'mechanical tag flips digit by digit 4.99 -> 6.49 (callback c10_s063 flips to 0.99); chalk on the shelf edge: old receipt 1.09 crossed out, "×6"
+    | out: hard pull back, motion blur'
 - id: c02_s006
   beat: '2.6'
   kind: narrator
@@ -112,21 +186,37 @@
   - Every night on the news, they say the world is running out of everything.
   dur: 4.0
   shot: Medium, his face and both hands
-  src: cereal in one hand, coffee in the other. He opens a thin wallet with his teeth, sighs and slides the cereal back on the shelf. Coffee wins.
-    Above him a TV on a bracket shows a news anchor in front of an empty-shelf graphic.
+  src: cereal in one hand, coffee in the other. He opens a thin wallet with his teeth, sighs and slides the cereal back on the shelf. Coffee wins. Above
+    him a TV on a bracket shows a news anchor in front of an empty-shelf graphic.
   fx_note: 'the TV ticker inside the frame: "SHORTAGE DAY 312".'
-  sfx_note: 'the cereal box sliding back, a muffled news voice under the narration. - Voice-over: Every night on the news, they say the world
-    is running out of everything.'
+  sfx_note: 'the cereal box sliding back, a muffled news voice under the narration. - Voice-over: Every night on the news, they say the world is running
+    out of everything.'
   transition: push into the TV screen until its pixels fill the frame and break apart (Particle Wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  set: corner_shop
+  size: medium
+  camera: static->push_in
+  light: flat fluorescent + TV flicker from the bracket above
+  cast:
+  - who: kirito
+    do:
+    - take
+    - shrug
+    - pocket
+    face: blink, sad, dash
+    outfit: office
+    note: cereal in one hand, coffee in the other; opens the thin wallet with his teeth, sighs, slides the cereal back. Coffee wins
+  - who: anchor
+    do:
+    - talk
+    face: normal, level, dash
+    note: on the TV, in front of an empty-shelf graphic
   fx: []
-  text: null
-  sfx: []
-  music: null
+  text: SHORTAGE DAY 312
+  sfx:
+  - room_cereal_box_slide
+  - news_muffled_voice
+  music: earth_morning
+  note: he stands under the TV bracket; push into the TV until pixels fill the frame (particle wipe) -> c02_s007
 - id: c02_s007
   beat: '2.7'
   kind: narrator
@@ -140,15 +230,30 @@
   fx_note: 'each shot carries one diegetic sign: "SOLD OUT", "POWER RATIONED 18:00–06:00", "LIMIT 1 PER PERSON".'
   sfx_note: 'three heavy stamps, one on each cut. - Voice-over: Food. Energy. Medicine.'
   transition: the last stamp lands as a Whip-Pan along the pharmacy line.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: corner_shop
+  size: insert
+  camera: static
+  light: 'three looks: shop fluorescent / dead streetlamp over a dark block / pharmacy door cold white'
+  cast:
+  - who: commuter
+    do:
+    - stand
+    face: normal, sad, dash
+    n: 6
+    note: the pharmacy line, coats, only in the third cut
+  fx:
+  - stamp_text
+  text:
+  - SOLD OUT
+  - POWER RATIONED 18:00–06:00
+  - LIMIT 1 PER PERSON
+  sfx:
+  - ui_stamp_slam
+  - ui_stamp_slam
+  - ui_stamp_slam
+  music: shortage_piano
+  note: 'three hard cuts, one per word: empty bread shelf with one crumb (corner_shop), streetlamp flickers and dies (city_street), pharmacy door with a
+    line (pharmacy); each sign stamps on with the word | out: whip-pan along the line'
 - id: c02_s008
   beat: '2.8'
   kind: narrator
@@ -156,61 +261,100 @@
   - Everyone has to make sacrifices.
   dur: 3.0
   shot: Slow track along a line of people in the cold
-  src: stick figures in coats stamp their feet in the cold, breath steaming. A father lifts his kid onto his shoulders to keep him out of the
-    slush. He is in line too, coffee cup in hand.
+  src: stick figures in coats stamp their feet in the cold, breath steaming. A father lifts his kid onto his shoulders to keep him out of the slush. He
+    is in line too, coffee cup in hand.
   fx_note: 'a billboard over the street inside the frame: "WE ALL SACRIFICE · HELIX DYNAMICS" with the logo.'
   sfx_note: 'wind, shuffling boots, the hum of the billboard. - Voice-over: Everyone has to make sacrifices.'
   transition: headlights sweep across the line and flare the lens white.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  set: city_street
+  size: wide
+  camera: track
+  light: 'winter_morning: cold grey overcast, breath steam, wet asphalt reflections; billboard hum light'
+  cast:
+  - who: commuter
+    do:
+    - stand
+    - stamp_feet
+    face: normal, sad, dash
+    n: 14
+    note: breath steaming
+  - who: father_kid
+    do:
+    - stand
+    - lift_kid_shoulders
+    face: normal, sad, dash
+    note: lifts his kid out of the slush onto his shoulders
+  - who: kirito
+    do:
+    - stand
+    - sip_coffee
+    face: normal, level, dash
+    outfit: office
+    note: in the line too, coffee cup in hand
   fx: []
-  text: null
-  sfx: []
-  music: null
+  text: WE ALL SACRIFICE · HELIX DYNAMICS
+  sfx:
+  - wind_street_cold
+  - body_boots_shuffle
+  - electric_billboard_hum
+  music: shortage_piano
+  note: 'slow track along the queue; billboard with the logo over the street | out: headlights sweep the line and flare the lens white'
 - id: c02_s009
   beat: '2.9'
   kind: narrator
   lines:
   - Somehow, it's always the same people making them.
-  dur: 4.0
+  dur: 5.0
   shot: Low angle from the gutter, the limo passing in the foreground
-  src: 'a shiny black limousine glides past without slowing. On its door, a silver logo: the double helix around a planet (anchor 3). Through
-    the tinted window, a silhouette in a neat suit with a planet-shaped tie pin doesn''t look up from his tablet.'
+  src: 'a shiny black limousine glides past without slowing. On its door, a silver logo: the double helix around a planet (anchor 3). Through the tinted
+    window, a silhouette in a neat suit with a planet-shaped tie pin doesn''t look up from his tablet.'
   fx_note: a reflection of the whole line slides across the limo's polished side, warped and tiny.
   sfx_note: 'a deep, expensive engine purr; tires hissing through water. - Voice-over: Somehow, it''s always the same people making them.'
   transition: the front wheel hits the puddle and a wall of water sprays toward the lens (Particle Wipe of water drops).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: city_street
+  size: wide
+  camera: static
+  light: 'winter_morning: cold grey overcast, breath steam, wet asphalt reflections; red taillights in the slow-motion drops'
+  cast:
+  - who: director
+    do:
+    - sit
+    face: normal, level, dash
+    note: silhouette behind tinted glass, neat suit, planet tie pin, eyes on a tablet, never looks up
+  - who: kirito
+    do:
+    - stand
+    - sip_coffee
+    face: normal, level, dash
+    outfit: office
+    note: 'in the splash: lifts the coffee cup out of the spray at the last moment'
+  - who: father_kid
+    do:
+    - stand
+    - flinch
+    face: normal, sad, dash
+    note: the kid pulls his feet up
+  - who: commuter
+    do:
+    - flinch
+    - stand
+    face: normal, sad, dash
+    n: 10
+    note: wipe faces, keep waiting; nobody shouts
+  fx:
+  - slowmo
   text: null
-  sfx: []
-  music: null
-- id: c02_s010
-  beat: '2.10'
-  kind: action
-  lines: []
-  dur: 3.0
-  shot: Slow motion, side view of the splash
-  src: the water wave rolls over the whole line in slow motion; coats darken, the kid on his father's shoulders pulls his feet up. He lifts his
-    coffee cup out of the spray at the last moment. Nobody shouts. Everyone just wipes their faces and keeps waiting.
-  fx_note: individual drops frozen in the air, each catching the red taillights.
-  sfx_note: 'a long, slowed-down splash, then silence and dripping. - Voice-over: (silent)'
-  transition: a drip falls from his sleeve; Match Cut to a coin dropping onto a pharmacy counter.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  sfx:
+  - engine_limo_purr
+  - water_tires_hiss
+  - water_splash_slow
+  - water_drip
+  music: shortage_piano
+  note: 'low angle from the gutter: the black limo glides past, silver logo on the door, the whole line reflected tiny on its side; the front wheel hits
+    the puddle | then (c02_s010, wide side, slow motion, under the line end): the wave rolls over the line, drops frozen catching the red taillights | out:
+    a drip from his sleeve, match cut to a coin on the pharmacy counter'
+  merged:
+  - c02_s010
 - id: c02_s011
   beat: '2.11'
   kind: dialogue
@@ -218,21 +362,35 @@
   - 'Old woman: Could I buy just half? Just the pills for this week?'
   dur: 4.0
   shot: Close-up over the counter, coins in an old palm
-  src: an elderly woman in a knitted scarf counts coins into her palm, then counts them again with a shaking finger. Behind her he waits next
-    in line.
+  src: an elderly woman in a knitted scarf counts coins into her palm, then counts them again with a shaking finger. Behind her he waits next in line.
   fx_note: 'a price sign on the counter: "FULL PACK · 89.00", and next to it her coins, which barely cover a corner of the sign.'
-  sfx_note: 'soft coin clicks; the pharmacy''s fluorescent hum. - Voice-over: OLD WOMAN (quietly): Could I buy just half? Just the pills for this
-    week?'
+  sfx_note: 'soft coin clicks; the pharmacy''s fluorescent hum. - Voice-over: OLD WOMAN (quietly): Could I buy just half? Just the pills for this week?'
   transition: hard rack focus from her hands to the pharmacist's face.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  set: pharmacy
+  size: close
+  camera: static
+  light: cold white fluorescent, one hum; wall clock above the door
+  cast:
+  - who: old_woman
+    do:
+    - count_coins
+    - talk
+    face: normal, sad, dash
+    note: knitted scarf with the clear pattern (callback c06_s022); counts the coins twice with a shaking finger
+  - who: kirito
+    do:
+    - stand
+    - listen
+    face: normal, raised, dash
+    outfit: office
+    note: next in line behind her, soft focus
   fx: []
-  text: null
-  sfx: []
-  music: null
+  text: FULL PACK · 89.00
+  sfx:
+  - metal_coin_click
+  - electric_fluorescent_hum
+  music: shortage_piano
+  note: 'over the counter: her coins cover only a corner of the price sign | out: rack focus from her hands to the pharmacist'
 - id: c02_s012
   beat: '2.12'
   kind: dialogue
@@ -244,35 +402,69 @@
   fx_note: 'a sticker on the register inside the frame: "COMPANY POLICY".'
   sfx_note: 'the register drawer slides shut. - Voice-over: PHARMACIST (not meeting her eyes): I''m sorry. Company policy. Full packs only.'
   transition: Whip-Pan following her as she turns to the door.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  set: pharmacy
+  size: medium
+  camera: static
+  light: cold white fluorescent, one hum; wall clock above the door
+  cast:
+  - who: pharmacist
+    do:
+    - stare
+    - talk
+    face: normal, level, dash
+    note: eyes on the register, never on her; gender open (BIBLE §8.6)
+  - who: old_woman
+    do:
+    - listen
+    - nod
+    - walk
+    face: normal, sad, dash
+    note: nods, too polite to argue, turns and walks out empty-handed at the line end
+  - who: kirito
+    do:
+    - stand
+    - stare
+    face: normal, raised, dash
+    outfit: office
+    note: edge of frame
   fx: []
-  text: null
-  sfx: []
-  music: null
+  text: COMPANY POLICY
+  sfx:
+  - metal_register_drawer_shut
+  music: shortage_piano
+  note: 'behind the glass: shelves of white Helix boxes to the ceiling, "COMPANY POLICY" sticker on the register; her exit (from c02_s013) plays under the
+    line end | out: whip-pan with her to the door'
 - id: c02_s013
   beat: '2.13'
   kind: action
   lines: []
-  dur: 4.0
+  dur: 2.0
   shot: Close-up on his hand, then the door
-  src: 'she nods, too polite to argue, and walks out empty-handed. He looks at the coins in his own palm, then at the door. On the wall clock
-    above the door, the second hand ticks exactly once. He finally pushes through the door: the street is empty, the scarf is gone.'
+  src: 'she nods, too polite to argue, and walks out empty-handed. He looks at the coins in his own palm, then at the door. On the wall clock above the
+    door, the second hand ticks exactly once. He finally pushes through the door: the street is empty, the scarf is gone.'
   fx_note: POV vignette narrows on the clock's second hand during that one tick.
   sfx_note: 'the piano holds one note; one loud tick. - Voice-over: (silent)'
   transition: the door swings shut and its glass reflects his face (Match Cut on the reflection).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: pharmacy
+  size: close
+  camera: static->tilt
+  light: cold white fluorescent, one hum; wall clock above the door; vignette on the clock
+  cast:
+  - who: kirito
+    do:
+    - stare
+    - fist
+    face: normal, sad, dash
+    outfit: office
+    note: looks at the coins in his own palm, then up at the door
+  fx:
+  - pov_vignette
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - room_clock_tick_loud
+  music: shortage_piano
+  note: 'the chunk''s one wordless beat (silence is the point): his palm of coins -> tilt to the wall clock, the second hand ticks exactly once (callback
+    c06_s026) | out: he pushes the door; its glass reflects his face (match cut)'
 - id: c02_s014
   beat: '2.14'
   kind: narrator
@@ -282,18 +474,35 @@
   shot: Close-up, his reflection in the pharmacy glass
   src: his reflection stands on the glass, coins still in his fist. Behind the glass, the line moves forward as if nothing happened.
   fx_note: a thin white chalk line ticks once on the glass beside his reflection, a single mark, like a first tally.
-  sfx_note: 'the held piano note fades into the click of an office light switch. - Voice-over: You''ll think about that one second for a very
-    long time.'
+  sfx_note: 'the held piano note fades into the click of an office light switch. - Voice-over: You''ll think about that one second for a very long time.'
   transition: 'Match Cut: the chalk mark becomes the minute hand of an office wall clock.'
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: pharmacy
+  size: close
+  camera: static
+  light: grey street daylight on the door glass, pharmacy cold white behind
+  cast:
+  - who: kirito
+    do:
+    - stand
+    - fist
+    face: normal, sad, dash
+    outfit: office
+    note: his reflection on the door glass, coins still in his fist; the street behind is empty, the scarf gone
+  - who: commuter
+    do:
+    - walk
+    face: normal, level, dash
+    n: 5
+    note: the line moves forward behind the glass as if nothing happened
+  fx:
+  - chalk_tally
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - chalk_scratch
+  - room_light_switch_click
+  music: shortage_piano
+  note: 'one chalk tick appears on the glass beside the reflection: the first tally (anchor 2) | out: match cut the chalk mark -> the minute hand of the
+    office clock'
 - id: c02_s015
   beat: '2.15'
   kind: dialogue
@@ -301,21 +510,39 @@
   - 'Supervisor: The Director wants this signed tonight. Top floor. Then go home, you look terrible.'
   dur: 5.0
   shot: Wide, dark open-plan office, one lamp over his desk
-  src: the wall clock reads 7:04 PM. Every desk is dark except his. His supervisor walks past and drops a thick folder onto his keyboard; the
-    keys mash and the screen fills with "jjjjjjjjj".
+  src: the wall clock reads 7:04 PM. Every desk is dark except his. His supervisor walks past and drops a thick folder onto his keyboard; the keys mash
+    and the screen fills with "jjjjjjjjj".
   fx_note: a Helix logo screensaver drifts on the monitors in the dark.
-  sfx_note: 'the heavy thump of the folder, a keyboard spasm. - Voice-over: SUPERVISOR: The Director wants this signed tonight. Top floor. Then
-    go home, you look terrible.'
+  sfx_note: 'the heavy thump of the folder, a keyboard spasm. - Voice-over: SUPERVISOR: The Director wants this signed tonight. Top floor. Then go home,
+    you look terrible.'
   transition: snap zoom onto his face.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  set: helix_office
+  size: wide
+  camera: static
+  light: dark open plan, one warm desk lamp + blue monitor glow, logo screensavers drift
+  cast:
+  - who: supervisor
+    do:
+    - walk
+    - talk
+    face: normal, level, dash
+    note: drops the thick folder onto his keyboard in passing, never stops walking
+  - who: kirito
+    do:
+    - sit
+    - type_fast
+    face: blink, sad, dash
+    outfit: office
+    note: the only lit desk; the keys mash under the folder
   fx: []
-  text: null
-  sfx: []
-  music: null
+  text:
+  - 7:04 PM
+  - jjjjjjjjj
+  sfx:
+  - room_folder_thump
+  - room_keyboard_mash
+  music: office_pulse
+  note: 'wall clock 7:04 PM; every desk dark except his | out: snap zoom onto his face'
 - id: c02_s016
   beat: '2.16'
   kind: dialogue
@@ -327,56 +554,71 @@
   fx_note: none; the monitor glow on his face.
   sfx_note: 'his chair rolls back and bumps the desk behind. - Voice-over: YOU: Thanks. I try.'
   transition: Whip-Pan to the elevator doors closing.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  set: helix_office
+  size: close
+  camera: snap_zoom
+  light: dark open plan, one warm desk lamp + blue monitor glow, logo screensavers drift
+  cast:
+  - who: kirito
+    do:
+    - thumbs_up
+    - talk
+    - stand
+    face: normal, level, dash
+    outfit: office
+    note: tired thumbs-up without looking away from the screen; tucks the folder under his arm and stands
   fx: []
   text: null
-  sfx: []
-  music: null
-- id: c02_s017
-  beat: '2.17'
-  kind: action
-  lines: []
-  dur: 4.0
-  shot: Inside the elevator, then tracking down a marble hall
-  src: 'the floor counter races up: "12… 40… 77… TOP". The doors slide open on marble floors and glass walls. He walks the long hall; at the end,
-    the Director''s door is open a crack and light spills out in a thin blade across the floor. He raises his hand to knock… and freezes.'
-  fx_note: the blade of light on the floor points at his feet like an arrow.
-  sfx_note: 'an elevator ding, footsteps echoing on marble, then voices behind the door. - Voice-over: (silent)'
-  transition: hard push into his raised hand, motion blur.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  sfx:
+  - room_chair_roll_bump
+  music: office_pulse
+  note: 'monitor glow on his face | out: whip-pan to the elevator doors'
 - id: c02_s018
   beat: '2.18'
   kind: dialogue
   lines:
   - 'Scientist: The new shipment is ready. Ten million doses. That''s enough to end the outbreak in a month.'
-  dur: 5.0
+  dur: 6.5
   shot: Close-up on his raised fist, not knocking; voices from inside
   src: 'his fist hangs a centimetre from the door. Through the crack we see only a slice of the room: a hologram of medicine crates turning slowly.'
   fx_note: 'a hologram label inside the room: "10,000,000 DOSES · READY".'
-  sfx_note: 'the voices are muffled by the door, the room tone is cold and quiet. - Voice-over: UNKNOWN VOICE (from inside): The new shipment
-    is ready. Ten million doses. That''s enough to end the outbreak in a month.'
+  sfx_note: 'the voices are muffled by the door, the room tone is cold and quiet. - Voice-over: UNKNOWN VOICE (from inside): The new shipment is ready.
+    Ten million doses. That''s enough to end the outbreak in a month.'
   transition: jump in closer to the crack.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: helix_top_floor
+  size: close
+  camera: track->push_in
+  light: cold white marble, the warm blade of light from the Director door across the floor
+  cast:
+  - who: kirito
+    do:
+    - walk
+    - knock_freeze
+    - listen
+    face: normal, raised, dash
+    outfit: office
+    note: walks the long marble hall, raises the fist to knock and freezes a centimetre from the door
+  - who: scientist
+    do:
+    - talk
+    face: normal, level, dash
+    note: 'off screen: voice from inside; at most a white-coat sleeve in the crack'
+  fx:
+  - odometer
+  - hologram
+  text:
+  - 12… 40… 77… TOP
+  - 10,000,000 DOSES · READY
+  sfx:
+  - ui_elevator_ding
+  - body_footsteps_marble
+  - room_voices_muffled
+  music: office_pulse
+  note: 'first (c02_s017, folded under the line start): elevator counter races 12… 40… 77… TOP, doors open on marble and glass, the blade of light on the
+    floor points at his feet; then close on the raised fist; through the crack a slice of the room: hologram crates turning, the label rolls up in purple
+    (odometer 10,000,000) | out: jump closer to the crack'
+  merged:
+  - c02_s017
 - id: c02_s019
   beat: '2.19'
   kind: dialogue
@@ -388,15 +630,24 @@
   fx_note: the hologram flickers to "HOLD".
   sfx_note: 'a soft electronic lock tone. - Voice-over: DIRECTOR: Hold it.'
   transition: Whip-Pan to the other side of the desk.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: director_office
+  size: insert
+  camera: static
+  light: hologram cyan key from the desk, warm desk light under the Director, seen through the door crack
+  cast:
+  - who: director
+    do:
+    - touch_hologram
+    - talk
+    face: normal, level, dash
+    note: only the manicured hand flat on the glass desk
+  fx:
+  - hologram
+  text: HOLD
+  sfx:
+  - ui_lock_tone_soft
+  music: office_pulse
+  note: 'the crate hologram freezes mid-turn and flickers to HOLD | out: whip-pan across the desk'
 - id: c02_s020
   beat: '2.20'
   kind: dialogue
@@ -408,15 +659,25 @@
   fx_note: hologram glitch lines.
   sfx_note: 'a sharp click, the visitor''s voice cut off. - Voice-over: UNKNOWN VOICE: Hold it? People are—'
   transition: 'Match Cut: the scattered crates reassemble into a rising bar chart.'
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: director_office
+  size: medium
+  camera: static
+  light: hologram cyan key from the desk, warm desk light under the Director, seen through the door crack
+  cast:
+  - who: scientist
+    do:
+    - talk
+    - point
+    face: normal, raised, o
+    note: 'jerks forward into the crack light: a white-coat sleeve and a hand jab the frozen hologram; face stays out of frame'
+  fx:
+  - hologram_glitch
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - ui_hologram_scatter_click
+  music: office_pulse
+  note: 'the crates scatter like startled fish; the voice is cut off | breakdown says "a long gray finger": that reads as the Broker before his reveal (c02_s022);
+    here it is the scientist''s human hand (lead to confirm) | out: match cut scattered crates -> rising bar chart'
 - id: c02_s021
   beat: '2.21'
   kind: dialogue
@@ -424,21 +685,32 @@
   - 'Director: Revenue is up four hundred percent since the shortage started. Why would I end the best quarter in our history?'
   dur: 6.0
   shot: Close-up on the hologram chart, then the Director's smile
-  src: a revenue chart climbs above the desk, each bar higher than the last until the top one pierces the ceiling of the hologram. The Director
-    leans back in his chair, perfect posture, and smiles at it like at a child's drawing.
+  src: a revenue chart climbs above the desk, each bar higher than the last until the top one pierces the ceiling of the hologram. The Director leans back
+    in his chair, perfect posture, and smiles at it like at a child's drawing.
   fx_note: 'the chart''s own label inside the room: "+400% SINCE SHORTAGE · BEST QUARTER".'
-  sfx_note: 'a rising synth chime with each bar. - Voice-over: DIRECTOR: Revenue is up four hundred percent since the shortage started. Why would
-    I end the best quarter in our history?'
+  sfx_note: 'a rising synth chime with each bar. - Voice-over: DIRECTOR: Revenue is up four hundred percent since the shortage started. Why would I end
+    the best quarter in our history?'
   transition: he leans in to the crack; POV through the gap, the frame narrows to a slit (POV / Vignette).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: director_office
+  size: close
+  camera: push_in
+  light: hologram cyan key from the desk, warm desk light under the Director, seen through the door crack
+  cast:
+  - who: director
+    do:
+    - sit_relax
+    - talk
+    - smile
+    face: normal, level, smile
+    note: leans back, perfect posture, smiles at the chart like at a child's drawing
+  fx:
+  - hologram
+  - odometer
+  text: +400% SINCE SHORTAGE · BEST QUARTER
+  sfx:
+  - ui_synth_chime_rising
+  music: office_pulse
+  note: 'bars climb, the top one pierces the hologram ceiling; the "+400%" rolls in purple | out: POV through the gap, the frame narrows to a slit'
 - id: c02_s022
   beat: '2.22'
   kind: narrator
@@ -449,21 +721,46 @@
   - In your boss's office, discussing the budget.
   dur: 6.0
   shot: POV through the door crack, slow push
-  src: 'across from the Director sits something that is not human: thin, gray, fingers far too long, a glowing collar on its neck. This is the
-    Broker. Behind them a hologram of Earth hangs in the air, tied by glowing lines to dozens of distant planets. His pupils shrink.'
+  src: 'across from the Director sits something that is not human: thin, gray, fingers far too long, a glowing collar on its neck. This is the Broker. Behind
+    them a hologram of Earth hangs in the air, tied by glowing lines to dozens of distant planets. His pupils shrink.'
   fx_note: a white outline ghost silhouette of a normal human drawn over the Broker for a second; the fingers are twice as long as the ghost's.
-  sfx_note: 'the Broker''s clicking speech, translated half a beat later by the collar. - Voice-over: And this is the moment you see your first
-    alien. Not in a spaceship. Not in a movie. In your boss''s office, discussing the budget.'
+  sfx_note: 'the Broker''s clicking speech, translated half a beat later by the collar. - Voice-over: And this is the moment you see your first alien. Not
+    in a spaceship. Not in a movie. In your boss''s office, discussing the budget.'
   transition: rack focus onto the glowing collar.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: director_office
+  size: medium
+  camera: push_in
+  light: hologram cyan key from the desk, warm desk light under the Director, seen through the door crack; the Broker collar glow
+  cast:
+  - who: broker
+    do:
+    - sit
+    - drum_fingers
+    face: normal, level, dash
+    note: 'first alien: thin, grey, fingers twice human length, glowing collar; sits across the desk'
+  - who: director
+    do:
+    - sit_relax
+    face: normal, level, dash
+    note: back to the door
+  - who: kirito
+    do:
+    - stare
+    face: normal, raised, o
+    outfit: office
+    note: '0.4 s reaction insert at the end: his eye at the crack, the pupil shrinks'
+  fx:
+  - pov_vignette
+  - ghost_outline:human
+  - hologram
+  - reaction_insert
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - body_broker_clicks
+  - ui_collar_translate
+  music: office_pulse
+  note: 'POV through the door crack, slow push: Earth hologram tied by glowing lines to dozens of planets; a white outline of a normal human drawn over
+    the Broker for a second, his fingers twice the ghost''s; lines 3-4 on the reaction insert | out: rack focus onto the collar'
 - id: c02_s023
   beat: '2.23'
   kind: dialogue
@@ -475,15 +772,26 @@
   fx_note: a waveform glows on the collar.
   sfx_note: 'clicks, then the flat robotic translation. - Voice-over: BROKER: Your population grows… restless.'
   transition: Whip-Pan to the Director.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: director_office
+  size: close
+  camera: static
+  light: hologram cyan key from the desk, warm desk light under the Director, seen through the door crack
+  cast:
+  - who: broker
+    do:
+    - talk
+    - drum_fingers
+    face: normal, level, dash
+    note: collar glows with each syllable, fingers drum one after another like spider legs
+  fx:
+  - glow
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - body_broker_clicks
+  - ui_collar_translate
+  - room_finger_drum_glass
+  music: office_pulse
+  note: 'collar waveform | out: whip-pan to the Director'
 - id: c02_s024
   beat: '2.24'
   kind: dialogue
@@ -495,15 +803,29 @@
   fx_note: tiny red alert dots on the globe, swiped off one by one.
   sfx_note: 'the soft swish of the hologram. - Voice-over: DIRECTOR: People complain. Then they get used to it.'
   transition: push in on the Broker's long finger as it taps a line on the hologram.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: director_office
+  size: medium
+  camera: static
+  light: hologram cyan key from the desk, warm desk light under the Director, seen through the door crack
+  cast:
+  - who: director
+    do:
+    - talk
+    - touch_hologram
+    face: normal, level, dash
+    note: waves a hand through the Earth hologram, flicks a city riot away like dust
+  - who: broker
+    do:
+    - listen
+    face: normal, level, dash
+    note: edge of frame
+  fx:
+  - hologram
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - ui_hologram_swish
+  music: office_pulse
+  note: 'tiny red alert dots on the globe swiped off one by one | out: push in on the Broker finger tapping a line'
 - id: c02_s025
   beat: '2.25'
   kind: dialogue
@@ -515,15 +837,24 @@
   fx_note: 'a label floats on the line: "HUMAN ALLOCATION · Q3".'
   sfx_note: 'a cold data chime. - Voice-over: BROKER: And the human allocation for next quarter?'
   transition: 'Match Cut: one bead on the line becomes the Director''s planet-shaped tie pin.'
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: director_office
+  size: close
+  camera: push_in
+  light: hologram cyan key from the desk, warm desk light under the Director, seen through the door crack
+  cast:
+  - who: broker
+    do:
+    - touch_hologram
+    - talk
+    face: normal, level, dash
+    note: only the long finger on one glowing line
+  fx:
+  - hologram
+  text: HUMAN ALLOCATION · Q3
+  sfx:
+  - ui_data_chime_cold
+  music: office_pulse
+  note: 'tiny human silhouettes flow along the line like beads (callback c06_s003) | out: match cut one bead -> the planet tie pin'
 - id: c02_s026
   beat: '2.26'
   kind: dialogue
@@ -535,15 +866,26 @@
   fx_note: the hologram counter "+12%" ticks up in place.
   sfx_note: 'three soft keystrokes. - Voice-over: DIRECTOR: Raise it twelve percent. Start with the ones nobody will look for.'
   transition: hard cut on motion to his own hand pulling a phone out of his pocket.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: director_office
+  size: close
+  camera: static
+  light: hologram light from below on the Director face
+  cast:
+  - who: director
+    do:
+    - talk
+    - type_fast
+    face: normal, level, dash
+    note: types the number without looking, never blinks
+  fx:
+  - hologram
+  text: +12%
+  sfx:
+  - ui_hologram_key
+  - ui_hologram_key
+  - ui_hologram_key
+  music: office_pulse
+  note: 'the bead flow thickens | out: cut on motion to his own hand pulling the phone out (c02_s027)'
 - id: c02_s027
   beat: '2.27'
   kind: dialogue
@@ -551,20 +893,41 @@
   - 'Broker: Your government approves of this?'
   dur: 4.0
   shot: Over-the-shoulder, the phone screen in the foreground
-  src: his thumb stabs Record; the red dot appears. On the phone screen the Director and the Broker are tiny and sharp. His hand trembles slightly
-    and he steadies it against the door frame.
+  src: his thumb stabs Record; the red dot appears. On the phone screen the Director and the Broker are tiny and sharp. His hand trembles slightly and he
+    steadies it against the door frame.
   fx_note: 'the recording timer on the phone: "00:01… 00:02… 00:03".'
   sfx_note: 'the soft record tone, his held breath. - Voice-over: BROKER: Your government approves of this?'
   transition: zoom into the phone screen until the Director's image fills the frame.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  set: helix_top_floor
+  size: close
+  camera: static
+  light: cold white marble, the warm blade of light from the Director door across the floor; phone screen light on his fingers
+  cast:
+  - who: kirito
+    do:
+    - record_phone
+    face: normal, frown, dash
+    outfit: office
+    note: thumb stabs Record; the hand trembles and he steadies it on the door frame
+  - who: broker
+    do:
+    - talk
+    face: normal, level, dash
+    note: tiny and sharp on the phone screen
+  - who: director
+    do:
+    - listen
+    face: normal, level, dash
+    note: tiny on the phone screen
   fx: []
-  text: null
-  sfx: []
-  music: null
+  text:
+  - REC
+  - 00:01… 00:02… 00:03
+  sfx:
+  - ui_phone_record_tone
+  - body_breath_held
+  music: office_pulse
+  note: 'over the shoulder, the phone screen in the foreground | out: zoom into the screen until the Director fills the frame'
 - id: c02_s028
   beat: '2.28'
   kind: dialogue
@@ -576,161 +939,207 @@
   fx_note: a glint travels across the tie pin.
   sfx_note: 'two metallic taps. - Voice-over: DIRECTOR (smiling, tapping the tie pin): Who do you think writes their checks?'
   transition: 'Match Cut: the glint on the tie pin becomes the flash of the phone''s notification.'
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: director_office
+  size: close
+  camera: static
+  light: hologram cyan key from the desk, warm desk light under the Director, seen through the door crack
+  cast:
+  - who: director
+    do:
+    - talk
+    - smile
+    - tap_tie_pin
+    face: normal, level, smile
+    note: taps the silver planet tie pin twice
+  - who: broker
+    do:
+    - laugh
+    face: normal, level, dash
+    note: collar flickers as if it laughs
+  fx:
+  - glow
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - metal_tie_pin_tap
+  - metal_tie_pin_tap
+  - ui_collar_laugh
+  music: office_pulse
+  note: 'a glint travels across the tie pin | out: match cut the glint -> the phone notification flash'
 - id: c02_s029
   beat: '2.29'
-  kind: action
-  lines: []
-  dur: 3.0
-  shot: Macro on the phone screen
-  src: 'the phone vibrates in his hand. A reminder drops over the recording: "Tomorrow: wake up early. Seriously." Inside the room, the Director''s
-    head snaps toward the door.'
-  fx_note: the vibration shakes the frame in short jolts.
-  sfx_note: 'BZZT-BZZT, too loud in the silent hall. - Voice-over: (silent)'
-  transition: Whip-Pan from the phone to the Director's eyes through the crack.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
-- id: c02_s030
-  beat: '2.30'
   kind: dialogue
   lines:
   - 'Director: Who''s there?'
-  dur: 2.0
-  shot: Close-up, the Director's eyes; then the folder hitting the floor
-  src: the Director rises. Outside the door, the folder slips from the hero's other arm and hits the marble; papers explode across the floor.
-  fx_note: paper sheets fly up across the lens.
-  sfx_note: 'a slap of paper on marble. - Voice-over: DIRECTOR: Who''s there?'
-  transition: Particle Wipe of flying paper; when it clears, he is already running.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  dur: 3.5
+  shot: Macro on the phone screen
+  src: 'the phone vibrates in his hand. A reminder drops over the recording: "Tomorrow: wake up early. Seriously." Inside the room, the Director''s head
+    snaps toward the door.'
+  fx_note: the vibration shakes the frame in short jolts.
+  sfx_note: 'BZZT-BZZT, too loud in the silent hall. - Voice-over: (silent)'
+  transition: Whip-Pan from the phone to the Director's eyes through the crack.
+  set: helix_top_floor
+  size: close
+  camera: static->pan
+  light: cold white marble, the warm blade of light from the Director door across the floor
+  cast:
+  - who: kirito
+    do:
+    - phone
+    - flinch
+    face: normal, raised, o
+    outfit: office
+    note: the phone jolts in his hand; the folder slips from his other arm
+  - who: director
+    do:
+    - turn
+    - stand
+    - talk
+    face: normal, frown, dash
+    note: head snaps to the door, rises; "Who's there?"
+  fx:
+  - phone_banner
+  - paper_burst
+  text: 'Tomorrow: wake up early. Seriously.'
+  sfx:
+  - ui_phone_buzz_reminder
+  - room_paper_slap_marble
+  music: office_pulse
+  note: 'macro: the reminder banner slides down over the recording, BZZT jolts the frame; whip-pan to the Director eyes through the crack for the line;
+    the folder hits the marble, papers burst across the lens (particle wipe) | callback c11_s029: same banner, same buzz'
+  merged:
+  - c02_s030
 - id: c02_s031
   beat: '2.31'
-  kind: action
-  lines: []
-  dur: 3.0
-  shot: Tracking side shot down the hall, fast
-  src: he sprints down the hallway. Two security guards burst out of a side door right in front of him. He ducks under the first one's grab, plants
-    a hand on the second one's chest and shoves him into the first; both tumble into a glass wall that spiderwebs.
-  fx_note: speed lines; white arcs along his arms as they swing freely.
-  sfx_note: 'fast drums kick in; the crack of the glass; shoes squeaking. - Voice-over: (silent)'
-  transition: Impact Frame on the glass cracking, 2 frames.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
-- id: c02_s032
-  beat: '2.32'
-  kind: action
-  lines: []
-  dur: 3.0
-  shot: Low angle, a reception desk and a closing glass door
-  src: he vaults the reception desk one-handed, scatters a cup of pens, lands and drops into a slide under a glass security door that is sliding
-    shut. It closes a hair behind his heels.
-  fx_note: a white outline ghost of the door's closing path, and the narrow gap between it and the floor.
-  sfx_note: 'the hiss of the door, a squeak of his slide on marble, an alarm starting. - Voice-over: (silent)'
-  transition: Whip-Pan up to a ceiling camera turning to follow him.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
-- id: c02_s033
-  beat: '2.33'
-  kind: action
-  lines: []
-  dur: 3.0
-  shot: Security monitor, then the emergency exit
-  src: 'on a guard-room monitor, his face freezes mid-run and a label stamps over it: "IDENTIFIED". In the real hallway, he slams through the
-    emergency exit shoulder-first into the rain.'
-  fx_note: the monitor's red frame around his frozen face.
-  sfx_note: 'an alarm, the exit bar''s bang, rain. - Voice-over: (silent)'
-  transition: the exit door slams; Match Cut to his apartment door slamming shut.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
-- id: c02_s034
-  beat: '2.34'
   kind: narrator
   lines:
   - You don't understand half of what you heard.
-  - But you understand enough.
-  dur: 5.0
-  shot: Low, on the floor of his apartment, back against the door
-  src: he sits on the floor in the dark, breathing hard, shirt soaked. Headlights sweep across the ceiling and he flinches each time. The upload
-    bar crawls on the phone; twice his thumb hovers over Cancel.
-  fx_note: 'the upload bar inside the phone: "UPLOADING… 37%", the headlights drawing moving white rectangles over the walls.'
-  sfx_note: 'rain on the window, a car passing below, his breathing. - Voice-over: You don''t understand half of what you heard. But you understand
-    enough.'
-  transition: push into the phone; the bar fills to 100%.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  dur: 3.5
+  shot: Tracking side shot down the hall, fast
+  src: he sprints down the hallway. Two security guards burst out of a side door right in front of him. He ducks under the first one's grab, plants a hand
+    on the second one's chest and shoves him into the first; both tumble into a glass wall that spiderwebs.
+  fx_note: speed lines; white arcs along his arms as they swing freely.
+  sfx_note: 'fast drums kick in; the crack of the glass; shoes squeaking. - Voice-over: (silent)'
+  transition: Impact Frame on the glass cracking, 2 frames.
+  set: helix_top_floor
+  size: wide
+  camera: track
+  light: cold white marble, the warm blade of light from the Director door across the floor; alarm red starts at the glass door
+  cast:
+  - who: kirito
+    do:
+    - sprint
+    - duck
+    - palm_strike
+    - vault_desk
+    - slide_under
+    face: normal, frown, grim
+    outfit: office
+    note: free swinging arms; ducks the first grab, plants a hand on the second guard's chest, shoves him into the first
+  - who: helix_security
+    do:
+    - sprint
+    - reach
+    - stagger
+    - fall_flat
+    face: normal, frown, shout
+    n: 2
+    note: two guards burst out of a side door, tumble into the glass wall
+  fx:
+  - speed_lines
+  - strike_arc
+  - impact_frame
+  - ghost_outline:path
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - body_shoes_squeak
+  - glass_wall_spiderweb
+  - room_pen_cup_scatter
+  - door_glass_slide_hiss
+  - alarm_building
+  music: chase_drums
+  note: 'side track, fast: guards burst out, duck, shove, glass spiderwebs (impact frame 2 f) | then (c02_s032, low angle): one-hand vault over reception,
+    pens scatter, slide under the closing glass security door, a white outline of its closing path; it shuts a hair behind his heels | out: whip-pan up
+    to a ceiling camera turning'
+  merged:
+  - c02_s032
+- id: c02_s033
+  beat: '2.33'
+  kind: narrator
+  lines:
+  - But you understand enough.
+  dur: 3.0
+  shot: Security monitor, then the emergency exit
+  src: 'on a guard-room monitor, his face freezes mid-run and a label stamps over it: "IDENTIFIED". In the real hallway, he slams through the emergency
+    exit shoulder-first into the rain.'
+  fx_note: the monitor's red frame around his frozen face.
+  sfx_note: 'an alarm, the exit bar''s bang, rain. - Voice-over: (silent)'
+  transition: the exit door slams; Match Cut to his apartment door slamming shut.
+  set: helix_top_floor
+  size: medium
+  camera: static->track
+  light: 'guard-room monitor red frame; then exit_alley: night rain, wet neon'
+  cast:
+  - who: kirito
+    do:
+    - shoulder_bash_door
+    - sprint
+    face: normal, frown, grim
+    outfit: office
+    note: slams the emergency exit shoulder-first into the rain
+  fx:
+  - stamp_text
+  text: IDENTIFIED
+  sfx:
+  - alarm_building
+  - ui_stamp_slam
+  - door_exit_bar_bang
+  - rain_heavy_street
+  music: chase_drums
+  note: 'on the guard-room monitor his face freezes mid-run, red frame, IDENTIFIED stamps over it; cut to the real exit (city_street:exit_alley) | out:
+    the exit door slams; match cut to his apartment door slamming'
 - id: c02_s035
   beat: '2.35'
   kind: narrator
   lines:
   - You send the recording to the police.
   - Then, for the first time that day, you feel safe.
-  dur: 5.0
+  dur: 6.0
   shot: Close-up on the phone, then his face
-  src: he types an email to the police, attaches the video, and presses Send. The paper-plane icon flies off the screen. His shoulders drop for
-    the first time all day; the face goes calm.
+  src: he types an email to the police, attaches the video, and presses Send. The paper-plane icon flies off the screen. His shoulders drop for the first
+    time all day; the face goes calm.
   fx_note: 'the screen: "SENT ✓".'
-  sfx_note: 'the whoosh of the sent email, a long exhale. - Voice-over: You send the recording to the police. Then, for the first time that day,
-    you feel safe.'
+  sfx_note: 'the whoosh of the sent email, a long exhale. - Voice-over: You send the recording to the police. Then, for the first time that day, you feel
+    safe.'
   transition: he lays the phone on the nightstand; the camera follows it down (tilt).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  set: kirito_apartment
+  size: medium
+  camera: static->push_in
+  light: 'night_dark: headlights sweep the ceiling as moving white rectangles; phone glow on his face'
+  cast:
+  - who: kirito
+    do:
+    - sit
+    - flinch
+    - phone
+    face: normal, raised, dash
+    outfit: office
+    note: back against the door on the floor, shirt soaked, breathing hard; flinches at each headlight; twice his thumb hovers over Cancel; then types,
+      Send, shoulders drop, face goes calm
   fx: []
-  text: null
-  sfx: []
-  music: null
+  text:
+  - UPLOADING… 37%
+  - SENT ✓
+  sfx:
+  - rain_window
+  - engine_car_pass_below
+  - body_breath_hard
+  - ui_email_whoosh
+  - body_exhale_long
+  music: night_strings
+  note: 'first (c02_s034, low on the floor): the upload bar crawls, headlights draw rectangles; push into the phone, bar fills; the paper-plane flies off
+    the screen on "police" | out: he lays the phone on the nightstand, tilt down with it'
+  merged:
+  - c02_s034
 - id: c02_s036
   beat: '2.36'
   kind: narrator
@@ -738,20 +1147,31 @@
   - That feeling lasts until 6 AM.
   dur: 4.0
   shot: Top-down, phone next to the alarm clock
-  src: 'the phone lies next to the alarm clock. He lies back, eyes closed. The clock''s digits roll fast through the night: "1:12… 3:40… 5:59"
-    and then "6:00".'
+  src: 'the phone lies next to the alarm clock. He lies back, eyes closed. The clock''s digits roll fast through the night: "1:12… 3:40… 5:59" and then
+    "6:00".'
   fx_note: the clock digits are the time count, flipping faster and faster.
   sfx_note: 'soft ticking that speeds up, then stops dead. - Voice-over: That feeling lasts until 6 AM.'
   transition: a heavy fist pounds the door and the frame jolts with each knock (screen shake cut).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: kirito_apartment
+  size: medium
+  camera: static
+  light: 'night_dark -> dawn: the clock LED only'
+  cast:
+  - who: kirito
+    do:
+    - lie_in_bed
+    face: closed, level, dash
+    outfit: office
+    note: lies back, eyes closed, calm
+  fx:
+  - counter_roll
+  text: 1:12… 3:40… 5:59… 6:00
+  sfx:
+  - room_tick_speeding
+  - room_tick_stop
+  music: night_strings
+  note: 'top-down: phone next to the alarm clock; digits roll faster and faster, stop dead on 6:00 (rhymes with c02_s001) | out: a fist pounds the door,
+    screen-shake cut'
 - id: c02_s037
   beat: '2.37'
   kind: dialogue
@@ -759,20 +1179,45 @@
   - 'Officer: Hands behind your head! Now!'
   dur: 3.0
   shot: Medium, the door bursts open; handheld
-  src: he opens the door half-asleep and six armed officers flood in, rifles up, flashlights in his face. The beams turn the room into a white
-    cage.
+  src: he opens the door half-asleep and six armed officers flood in, rifles up, flashlights in his face. The beams turn the room into a white cage.
   fx_note: lens flares from the flashlights; laser sights draw red lines across his chest.
   sfx_note: 'boots, rifle clacks, shouting. - Voice-over: OFFICER: Hands behind your head! Now!'
   transition: Whip-Pan to his face as he steps back.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: kirito_apartment
+  size: medium
+  camera: handheld
+  light: 'raid: flashlight beams make a white cage, red laser dots, lens flares'
+  cast:
+  - who: officer
+    do:
+    - aim_rifle
+    - talk
+    - walk
+    face: normal, frown, shout
+    note: first through the door, silver Helix patch on the sleeve (framed later)
+  - who: swat
+    do:
+    - aim_rifle
+    - walk
+    face: normal, frown, grim
+    n: 5
+    note: flood in behind, flashlights up
+  - who: kirito
+    do:
+    - walk
+    - stagger
+    face: blink, level, dash
+    outfit: office_slept
+    note: opens the door half-asleep, steps back
+  fx:
+  - laser_dots
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - body_boots_flood
+  - metal_rifle_clack
+  - crowd_shouting_squad
+  music: night_strings
+  note: 'handheld (story shock): door bursts, six officers flood in | out: whip-pan to his face (callback c11_s023 flashlights)'
 - id: c02_s038
   beat: '2.38'
   kind: dialogue
@@ -784,54 +1229,104 @@
   fx_note: the red laser dots cluster on his forehead around the lightning mark.
   sfx_note: 'the hum of the flashlights, his voice cracking. - Voice-over: YOU: Wait, wait! I''m the one who sent you the video!'
   transition: an officer's arm swings into frame and the camera drops with him to the floor.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: kirito_apartment
+  size: close
+  camera: static
+  light: 'raid: flashlights straight in his face, red dots on the forehead'
+  cast:
+  - who: kirito
+    do:
+    - hands_up
+    - talk
+    face: normal, raised, o
+    outfit: office_slept
+    note: palms out, stepping back to the wall, voice cracking
+  - who: officer
+    do:
+    - aim_rifle
+    - walk
+    face: normal, frown, grim
+    note: keeps coming, soft foreground
+  fx:
+  - laser_dots
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - electric_flashlight_hum
+  music: night_strings
+  note: 'red laser dots cluster around the lightning mark | out: an officer arm swings in, the camera drops with him to the floor'
 - id: c02_s039
   beat: '2.39'
-  kind: action
-  lines: []
-  dur: 3.0
+  kind: narrator
+  lines:
+  - They know.
+  dur: 2.2
   shot: Floor level, his cheek on the carpet
-  src: 'an officer slams him to the floor; the cheek hits the carpet and the alarm clock bounces off the nightstand next to his face. From there,
-    at eye level, he sees the officer''s sleeve: a small silver patch with a double helix wrapped around a planet (anchor 3).'
+  src: 'an officer slams him to the floor; the cheek hits the carpet and the alarm clock bounces off the nightstand next to his face. From there, at eye
+    level, he sees the officer''s sleeve: a small silver patch with a double helix wrapped around a planet (anchor 3).'
   fx_note: Impact Frame for 2 frames at the slam (inverted, radial lines); then the patch in sharp focus, everything else soft.
   sfx_note: 'the vacuum before the slam, a heavy thud, a knee on his back. - Voice-over: (silent)'
   transition: rack focus from the patch to his wrists behind his back.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: kirito_apartment
+  size: close
+  camera: static
+  light: 'raid: flashlight spill on the carpet, everything soft but the patch'
+  cast:
+  - who: kirito
+    do:
+    - pinned_floor
+    face: normal, frown, grim
+    outfit: office_slept
+    note: 'cheek on the carpet; eyes find the patch: realisation'
+  - who: officer
+    do:
+    - pin_down
+    face: normal, frown, grim
+    note: knee on his back; sleeve with the silver Helix patch in sharp focus
+  fx:
+  - impact_frame
+  - hold_after_impact
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - impact_bass_vacuum
+  - body_thud_floor
+  - room_alarm_clock_bounce
+  music: night_strings
+  note: 'floor level: the slam (impact frame 2 f, inverted), the alarm clock bounces off the nightstand by his face; "They know." lands on the patch (anchor
+    3) | out: rack focus from the patch to his wrists'
 - id: c02_s040
   beat: '2.40'
   kind: narrator
   lines:
-  - They know.
   - That's why they're here.
-  dur: 4.0
+  dur: 2.5
   shot: Macro on his wrists
-  src: steel handcuffs close around his wrists, one, then the other. The chain between them pulls tight (the origin of anchor 1, the handcuff
-    chain he will still wear a hundred years later).
+  src: steel handcuffs close around his wrists, one, then the other. The chain between them pulls tight (the origin of anchor 1, the handcuff chain he will
+    still wear a hundred years later).
   fx_note: a thin white outline ghost of the bracelet from Part 1 flickers over his left wrist for a single frame, then vanishes.
   sfx_note: 'two sharp handcuff clicks, louder than everything else. - Voice-over: They know. That''s why they''re here.'
   transition: 'Match Cut: the metal ring of the handcuff becomes the round white lamp of an interrogation room.'
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: kirito_apartment
+  size: insert
+  camera: static
+  light: 'raid: one flashlight on the wrists'
+  cast:
+  - who: kirito
+    do:
+    - pinned_floor
+    face: normal, frown, grim
+    outfit: office_slept
+    note: wrists behind his back
+  - who: officer
+    do:
+    - cuff_wrists
+    face: normal, level, dash
+    note: hands only
+  fx:
+  - ghost_outline:memory
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - metal_handcuff_click
+  - metal_handcuff_click
+  music: night_strings
+  note: 'macro: left wrist first; a 1-frame white outline of the Part 1 bracelet over the left wrist (anchor 1 origin); the chain pulls tight | out: match
+    cut the cuff ring -> the round white lamp of the interrogation room'
