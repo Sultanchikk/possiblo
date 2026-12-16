@@ -262,3 +262,11 @@ Every session adds what it learned here, so the next session starts smarter. New
 - A memory shot set TONGS.visible = true and restored keys/home/held but not the prop's visibility, so the tongs appeared in Bram's hand in the next shot's reprise (c08) → every prop a shot shows must be hidden in hideAll (or restored at the end of the shot), not only the character state.
 - chdGhosts renders only the GL pass, so the 2D head fill of chd characters is missing in ghosts and heads read as empty rings (c09 s005) → for ghosts, fill the heads yourself after chdGhosts (or blend the whole layer as one opaque render).
 - Fresh critics did not converge after six rounds of fixes on c08/c09: each round re-raised the same hard beats in new words → after two rounds, fix only repeats and clear contact/story failures, then let the lead render and hand the rest to the user as a list.
+
+## Chunk sessions (c03 tartarus, 2026-12-16)
+- A cast face drawn with `Face`/`proj` sits at radius R_HEAD: a head mesh built bigger than R_HEAD hid the whole face (patron A) → build heads as an R_HEAD sphere and give the shape with `head.scale` (the face mesh is its child and follows) → `characters/bar_patron.js`, `reporter.js`.
+- Hologram (additive) bodies with every mesh on the bloom layer blew out to a white block → only the bright edge lines on layer 2, body fill ≤ 0.1 + fresnel edge → `characters/c03kit.js holoMat`, `judge.js`.
+- The core camera far plane is 200 m: space shots went black → set `cam.far` per scene (c03: 2500) → request c03 #3.
+- A blur trail drawn as an additive full ring on the bloom layer read as a white disc → partial arc (≤ 150°), normal blending, no bloom → `tartarus_c03.js setClock`.
+- Pose strings (emotion names) inside pose keys break `keyed()` (it lerps every key) → keep faces in a separate `o.state` object, never in pose keys.
+- Close shots with a seated hero and an over-the-shoulder camera kept ending inside his head (s009, s029) → place the camera from the facing vector 30–40° off the face axis, ≥ 0.6 m from the head; check a still per shot before the strip.
