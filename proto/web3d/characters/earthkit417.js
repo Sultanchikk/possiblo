@@ -255,6 +255,9 @@ const EK = (() => {
 function kirito417(who, outfit, expression) {
   const before = new Set(scene.children), root = new THREE.Group();
   const K = actor417(who, false, expression), o = K.o; scene.add(root);
+  { const F = new Face(), x = -0.104, y = 0.146, s = 0.95;   // the white lightning mark high on his right temple (same geometry as kirito_jumpsuit417.js)
+    F.fan([[x, y + .05 * s], [x + .03 * s, y + .05 * s], [x + .012 * s, y + .012 * s], [x + .035 * s, y + .012 * s], [x - .012 * s, y - .05 * s], [x + .004 * s, y - .006 * s], [x - .018 * s, y - .006 * s]].reverse(), 0, .0042);
+    o.bolt = new THREE.Mesh(new THREE.BufferGeometry(), facePalette417); setGeo(o.bolt, F.vs, F.fs, F.mi); o.head.add(o.bolt); }
   const C = EK.C, M2 = (g2, m, w = 1) => M(g2, m, anime.outline * w);
   for (const c of o.chest.children) if (c.material && c.material.isMeshBasicMaterial) c.visible = false;   // the prison "417" patch is Tartarus-only
   const shirtWhite = C('#E6E7F2', '#9FA6BC', null, .5, EK.cloth('shirt', '#ffffff', { weave: 1, rep: [3, 3] }));
