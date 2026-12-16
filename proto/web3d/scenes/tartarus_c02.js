@@ -71,7 +71,13 @@ FACES.director.add(78.44, 'normal, level, grim').add(85.9, 'happy, level, smile'
 FACES.old_woman.add(29.0, 'normal, sad, dash').add(31.2, 'closed, sad, smile').add(31.6, 'normal, sad, dash');
 
 // ================================================================ cast (every role is a full build: characters/<id>.js)
-const KH = kirito417('KH', 'hoodie', t => KF.sample(t)), KO = kirito417('K', 'office', t => KF.sample(t)), KS = kirito417('KS', 'office_slept', t => KF.sample(t));
+// live pupils (user 2026-12-16): held glances that jump in 2 frames (saccades), seeded per 0.5-1.3 s step; gaze, gazeY in eye radii
+const hash01 = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+function saccade(t) { let t0 = 0, i = 0; while (true) { const d = .5 + .8 * hash01(i * 3 + 1); if (t0 + d > t) break; t0 += d; i++; }
+  const at = k => k < 0 ? [0, 0] : [(hash01(k * 3 + 2) - .5) * .5, (hash01(k * 3 + 3) - .5) * .28], a = at(i - 1), b = at(i), u = Math.min(1, (t - t0) / .066);
+  return { gaze: a[0] + (b[0] - a[0]) * u, gazeY: a[1] + (b[1] - a[1]) * u }; }
+const KFL = t => Object.assign(KF.sample(t), saccade(t));
+const KH = kirito417('KH', 'hoodie', KFL), KO = kirito417('K', 'office', KFL), KS = kirito417('KS', 'office_slept', KFL);
 const DIR = director417('D'), BRK = broker417('B'), SUP = supervisor417('S'), PHA = pharmacist417('F'), OLD = oldWoman417('W'), SCI = scientist417('SC'), ANC = anchor417('AN');
 const OFF = officer417('O'), SWAT = [0, 1, 2, 3, 4].map(i => swat417('SW' + i, i)), SEC = [helixSecurity417('H0', 0), helixSecurity417('H1', 1)];
 const COM = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => commuter417('C' + i, i)), FAT = father417('FA'), KID = kid417('KD');

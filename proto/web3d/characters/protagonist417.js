@@ -10,12 +10,22 @@ const kiritoLooks417={
   determined: { eye: 'dot', lid: 0.24, lt: 0.4, brow: [0.06, 0.036, -0.006], mouth: 'smirk', mw: 0.036 },
   smug:       { eye: 'dot', lid: 0.52, lt: -0.1, lidLine: 1, mouth: 'smirk', mw: 0.038 },
 };
+// a "sausage" (user 2026-12-16): an even-width band along pts (no taper) with round caps; used for brows and mouths
+function sausage417(F, pts, T, m, lift) {
+  const n = pts.length, b = F.vs.length, h = T / 2;
+  pts.forEach(([u, v], i) => { const a = pts[Math.max(i - 1, 0)], c = pts[Math.min(i + 1, n - 1)], du = c[0] - a[0], dv = c[1] - a[1], L = Math.hypot(du, dv) || 1;
+    F.vs.push(proj(u - dv / L * h, v + du / L * h, lift)); F.vs.push(proj(u + dv / L * h, v - du / L * h, lift)); });
+  for (let i = 0; i < n - 1; i++) { F.fs.push([b + 2 * i, b + 2 * i + 1, b + 2 * i + 3, b + 2 * i + 2]); F.mi.push(m); }
+  for (const [u, v] of [pts[0], pts[n - 1]]) F.fan(ell(u, v, h, h, 16), m, lift + .0001);
+}
+// face proportions (user 2026-12-16: "make the features more natural"): brow and mouth thickness, brow length, eye and pupil size
+const FACE417_STYLE = { browT: .013, browL: .9, mouthT: .011, eyeK: .9, pupK: .55, mouthL: .72, mouthTalk: .92 };   // user 2026-12-16: option B; a shorter mouth at rest, a little wider while he speaks
 function face417(mesh,state){
   const anim=typeof state==='object'?state:null;
   state=anim?.state??state;
   const key=({idle:'serious',run:'determined',punch:'determined',palm_strike:'angry',hit:'surprised',dodge:'determined',crouch:'determined'})[state]||state;
   const p=Object.assign({},kiritoLooks417[key]||kiritoLooks417.serious,anim?.look||{},anim?.mouth||{});   // anim.look: blended expression (FaceActing417), anim.mouth: lip-sync (AnimeLipSyncController.paramsAt)
-  const F=new Face(), C=0, BK=1, LW=.017, R=(anim ? .027 : .031)*(p.er||1), cy=.01;
+  const FS=FACE417_STYLE, F=new Face(), C=0, BK=1, LW=.017, R=(anim ? .027 : .031)*(p.er||1)*FS.eyeK, cy=.01;
   for(const sd of [-1,1]){
     const cx=sd*.07, ry=R*1.08, lid=Math.max(p.lid||0,1-(anim?.open??1));
     const lidAt=u=>cy+ry-2*ry*lid+(u-cx)*sd*-(p.lt||0)*.6;
@@ -26,28 +36,27 @@ function face417(mesh,state){
     if (p.lidLine) F.stroke([[cx - R * 1.45, lidAt(cx - R * 1.45) + 0.003], [cx + R * 1.45, lidAt(cx + R * 1.45) + 0.003]], LW, LW, C, 0.0042);
 
     }
-    if (p.brow) { const [y, tilt, arch] = p.brow, by=y+sd*(anim?.brow||0), ui = cx - sd * 0.036, uo = cx + sd * 0.039;   // tilt + : inner end lower (angry); - : inner end higher (sad)
-      F.stroke(quad([ui, by + 0.008 - tilt], [cx, by + 0.008 + arch - tilt * 0.1], [uo, by + 0.008 + tilt * 0.4]), LW * 1.05, LW * 0.9, C, 0.0042); }
+    if (p.brow) { const [, tilt, arch] = p.brow, T = FS.browT, top = cy + ry - 2 * ry * (p.lid || 0) + T * .42 + (anim?.brow || 0) * .3, ui = cx - sd * 0.036 * FS.browL, uo = cx + sd * 0.04 * FS.browL;   // user 2026-12-16: a thick even "sausage" brow resting on the eye; tilt + : inner end lower (angry), - : inner end higher (sad); arch bends it gently
+      const yi = top - tilt * .5, yo = top + tilt * .25; sausage417(F, quad([ui, yi], [(ui + uo) / 2, (yi + yo) / 2 + (arch || 0) * .8 + .003], [uo, yo], 9), T, C, 0.0042); }
     if(anim?.tear&&sd===-1){
       const v=cy-ry-.006-.083*anim.tear**3,r=.009*Math.min(1,anim.tear*4);
       F.fan(ell(cx,v,r,r*1.45),3,.005);
       F.fan(ell(cx-.002,v+.003,r*.36,r*.36),2,.0058);
     }
     if(anim&&anim.open<.5)continue;
-    const top = Math.min(cy + ry, lidAt(cx)), bot = cy - ry, h = top - bot, rp = Math.min(R * (anim ? .41 : .56), h * (anim ? .35 : .47)), vc = bot + h * 0.5 - h * 0.04, uc = cx - sd * 0.004+(anim?.gaze||0);
+    const top = Math.min(cy + ry, lidAt(cx)), bot = cy - ry, h = top - bot, rp = Math.min(R * FS.pupK, h * .5), vc = bot + h * 0.5 - h * 0.04 + (anim?.gazeY || 0) * ry, uc = cx - sd * 0.004 + (anim?.gaze || 0) * R;   // user 2026-12-16: big live pupils that move where he looks (gaze, gazeY in eye radii)
       const pts = []; for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2; let u = uc + Math.cos(a) * rp, v = vc + Math.sin(a) * rp * 1.08; v = Math.min(v, lidAt(u) - 0.001);
         const du = (u - cx) / R, dv = (v - cy) / ry, dd = Math.hypot(du, dv); if (dd > 0.93) { u = cx + (u - cx) * 0.93 / dd; v = cy + (v - cy) * 0.93 / dd; } pts.push([u, v]); }
       F.fan(pts,1,.0052);
       const g = []; for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; g.push([uc + sd * rp * 0.35 + Math.cos(a) * rp * 0.26, vc + rp * 0.3 + Math.sin(a) * rp * 0.26]); }
       if (vc + rp * 0.56 < lidAt(uc)) F.fan(g,2,.0058);
   }
-  const my=-.098,w=p.mw*1.35,m=p.mouth;
-  if (m === 'line' && p.solid) { F.stroke(Array.from({ length: 9 }, (_, i) => [-w + i / 8 * 2 * w, my]), LW, LW, C, 0.0044); for (const u of [-w, w]) F.fan(ell(u, my, LW * 0.5, LW * 0.5, 12), C, 0.0045); }   // serious: a whole even bar (it rendered broken)
-  else if (m === 'line') F.stroke([[-w, my + (p.ma || 0)], [w, my - (p.ma || 0) * 0.3]], LW, LW, C, 0.004);
-  else if (m === 'curve') { const c = p.mc; F.stroke(quad([-w, my + c * 0.55], [0, my - c * 0.75], [w, my + c * 0.55], 15), LW, LW, C, 0.004); }
-  else if (m === 'smirk') F.stroke(quad([-w * 0.75, my - 0.002], [w * 0.15, my - 0.018], [w, my + 0.016], 15), LW * 0.9, LW * 1.1, C, 0.004);
-  else if (m === 'wavy') F.stroke(Array.from({ length: 17 }, (_, i) => { const u = -w + i / 16 * 2 * w; return [u, my + 0.006 * Math.sin(i / 16 * Math.PI * 4)]; }), LW * 0.85, LW * 0.85, C, 0.004);
-  else if (m === 'o') { F.fan(ell(0, my, p.mw * 1.15 + 0.006, p.mh * 1.15 + 0.006, 24), C, 0.004); F.fan(ell(0, my, p.mw * 1.15 - 0.005, p.mh * 1.15 - 0.005, 24), BK, 0.0046); }
+  const ML=anim?.mouth?FS.mouthTalk:FS.mouthL, my=-.098,w=p.mw*1.35*ML,m=p.mouth,MT=FS.mouthT;   // anim.mouth = lip-sync params: he is speaking   // user 2026-12-16: every mouth line is an even "sausage" (round ends, no taper)
+  if (m === 'line') sausage417(F, [[-w, my + (p.ma || 0)], [0, my + (p.ma || 0) * .35], [w, my - (p.ma || 0) * 0.3]], MT, C, 0.004);
+  else if (m === 'curve') { const c = p.mc; sausage417(F, quad([-w, my + c * 0.55], [0, my - c * 0.75], [w, my + c * 0.55], 15), MT, C, 0.004); }
+  else if (m === 'smirk') sausage417(F, quad([-w * 0.75, my - 0.002], [w * 0.15, my - 0.018], [w, my + 0.016], 15), MT, C, 0.004);
+  else if (m === 'wavy') sausage417(F, Array.from({ length: 17 }, (_, i) => { const u = -w + i / 16 * 2 * w; return [u, my + 0.006 * Math.sin(i / 16 * Math.PI * 4)]; }), MT * .9, C, 0.004);
+  else if (m === 'o') { const ow = p.mw * 1.15 * ML; F.fan(ell(0, my, ow + 0.007, p.mh * 1.15 + 0.007, 24), C, 0.004); F.fan(ell(0, my, Math.max(.002, ow - 0.004), Math.max(.002, p.mh * 1.15 - 0.004), 24), BK, 0.0046); }
   setGeo(mesh,F.vs,F.fs,F.mi);
 }
 

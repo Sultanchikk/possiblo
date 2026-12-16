@@ -164,8 +164,8 @@ const EK = (() => {
         if (FD.lidLine || (look.lid || 0) > .3) F.stroke([[cx - eyeR * 1.2, lidAt(cx - eyeR * 1.2) + .003], [cx + eyeR * 1.2, lidAt(cx + eyeR * 1.2) + .003]], LW * .9, LW * .9, 0, .0045);
         if (FD.bags) F.stroke(quad([cx - eyeR * .9, cy - ry - .012], [cx, cy - ry - .02], [cx + eyeR * .9, cy - ry - .012]), LW * .5, LW * .5, 0, .004);
       }
-      if (!FD.noBrow) { const [by0, tilt, arch] = look.brow, by = by0 + (FD.browY || 0) + sd * (S.brow || 0), bw = FD.browW || .04, ui = cx - sd * bw * .9, uo = cx + sd * bw;
-      F.stroke(quad([ui, by + .008 - tilt], [cx, by + .008 + arch - tilt * .1 + (FD.browArch || 0)], [uo, by + .008 + tilt * .4 - (FD.browDrop || 0)]), (FD.browT || LW) * 1.05, (FD.browT || LW) * .8, 0, .0042); }
+      if (!FD.noBrow) { const [, tilt] = look.brow, bt = FD.browT || LW, top = cy + ry - 2 * ry * Math.max(look.lid || 0, FD.lid || 0) + (S.brow || 0) * .25, yc = top + bt * .3, bw = FD.browW || .04, ui = cx - sd * bw * .9, uo = cx + sd * bw;   // user 2026-12-16: straight brows joined to the top of the eye
+      F.stroke([[ui, yc - tilt * .55], [uo, yc + tilt * .3 - (FD.browDrop || 0) * .5]], bt * 1.1, bt * 1.1, 0, .0042); }
       if (FD.crow) for (const k of [0, 1]) F.stroke([[cx + sd * (eyeR + .01), cy + .004 - k * .012], [cx + sd * (eyeR + .026), cy + .008 - k * .02]], LW * .45, LW * .3, 0, .004);
       if (FD.cheek) F.fan(ell(cx + sd * .01, cy - ry - .03, .018, .009, 14), 4, .0034);
     }
