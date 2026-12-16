@@ -5,9 +5,9 @@
   - 'Guard: Species?'
   dur: 3.0
   shot: Extreme wide, crane rising inside a huge circular hall
-  src: 'cells stacked twenty floors high in a ring. Hundreds of alien prisoners lean over the railings to look down at the new arrival: four-armed, rock-skinned,
-    insect-like. He walks in, small and thin in a gray jumpsuit with "417" on the back; each step lands heavy, knees trembling, but he keeps moving. A bored
-    guard types at a desk.'
+  src: 'cells stacked twenty floors high in a ring. Hundreds of alien prisoners lean over the railings to look down at the new arrival: four-armed,
+    rock-skinned, insect-like. He walks in, small and thin in a gray jumpsuit with "417" on the back; each step lands heavy, knees trembling,
+    but he keeps moving. A bored guard types at a desk.'
   fx_note: 'a floor counter painted on the hall: "INTAKE TODAY: 1".'
   sfx_note: 'hundreds of murmuring voices echoing, his steps thudding too loud. - Voice-over: GUARD (bored, typing): Species?'
   transition: snap zoom down to his face.
@@ -21,8 +21,9 @@
     - heavy_walk:g=2
     face: normal, level, dash
     outfit: jumpsuit_417
-    note: jumpsuit new and baggy, "417" big on the back; small and thin, knees tremble, keeps moving; the broken cuff chain (3 links) swings from the left
-      wrist
+    note: jumpsuit new and baggy, "417" big on the back; small and thin, knees tremble, keeps moving; the broken cuff chain (3 links) swings from
+      the left wrist
+    build: slim
   - who: intake_guard
     do:
     - type_fast
@@ -67,6 +68,7 @@
     face: normal, level, dash
     outfit: jumpsuit_417
     note: chin up, sweat on the bald head from the heavy air
+    build: slim
   fx:
   - ghost_outline:scale
   text: null
@@ -114,6 +116,7 @@
     face: normal, raised, dash
     outfit: jumpsuit_417
     note: the pebble hits his shoulder; he doesn't step back
+    build: slim
   fx: []
   text: 'HUMAN · EST. SURVIVAL: 7 DAYS'
   sfx:
@@ -129,11 +132,11 @@
   - 'Warden: Number four-one-seven. Names are for people with a future.'
   dur: 5.0
   shot: Low angle to a balcony, slow push
-  src: on a balcony overhead stands the Warden, huge in mechanical armor. His red visor holds on the hero for one second, then moves on, uninterested. Pistons
-    hiss as he turns away. In the corner of the balcony railing, the Helix logo stamped in the steel (anchor 3).
+  src: on a balcony overhead stands the Warden, huge in mechanical armor. His red visor holds on the hero for one second, then moves on, uninterested.
+    Pistons hiss as he turns away. In the corner of the balcony railing, the Helix logo stamped in the steel (anchor 3).
   fx_note: a white target bracket flashes on the hero from the visor's point of view, then clears.
-  sfx_note: 'hydraulic hiss, the Warden''s flat metallic voice echoing across the hall. - Voice-over: WARDEN: Number four-one-seven. Names are for people
-    with a future.'
+  sfx_note: 'hydraulic hiss, the Warden''s flat metallic voice echoing across the hall. - Voice-over: WARDEN: Number four-one-seven. Names are
+    for people with a future.'
   transition: 'Match Cut: the red visor dot becomes a red laser engraving "417" onto a plate.'
   set: intake_ring
   size: wide
@@ -154,6 +157,7 @@
     face: normal, raised, dash
     outfit: jumpsuit_417
     note: tiny far below, back to camera
+    build: slim
   fx:
   - target_brackets
   text: null
@@ -161,7 +165,8 @@
   - hydraulic_piston_hiss
   - mech_visor_whine
   music: intake_low
-  note: 'low angle to the balcony, Helix logo stamped on the railing corner (anchor 3) | out: match cut the red visor dot -> a red laser engraving 417'
+  note: 'low angle to the balcony, Helix logo stamped on the railing corner (anchor 3) | out: match cut the red visor dot -> a red laser engraving
+    417'
 - id: c04_s005
   beat: '4.5'
   kind: narrator
@@ -192,6 +197,7 @@
     face: normal, raised, dash
     outfit: jumpsuit_417
     note: left wrist into frame for the band; takes the tray
+    build: slim
   fx:
   - timer_display
   text:
@@ -202,9 +208,9 @@
   - metal_bracelet_clamp
   - ui_bracelet_beep
   music: intake_low
-  note: 'a laser burns his name off the file plate letter by letter (letters turn to smoke), replaced by "417" | then (insert, under line 2): the guard
-    clamps the bracelet band over the cuff ring, display lights "417" once (BIBLE §2 gap fix: band goes on here) | out: the tray drops out of frame, whip-pan
-    with its fall'
+  note: 'a laser burns his name off the file plate letter by letter (letters turn to smoke), replaced by "417" | then (insert, under line 2):
+    the guard clamps the bracelet band over the cuff ring, display lights "417" once (BIBLE §2 gap fix: band goes on here) | out: the tray drops
+    out of frame, whip-pan with its fall'
 - id: c04_s006
   beat: '4.6'
   kind: narrator
@@ -212,8 +218,8 @@
   - Tartarus runs at twice Earth's gravity.
   dur: 4.0
   shot: Medium, the tray yanking his arm down
-  src: he lifts the tray; his arm drops as if it holds a brick, the soup jumps and splashes. He grabs it with both hands and hauls it up again, shoulders
-    straining.
+  src: he lifts the tray; his arm drops as if it holds a brick, the soup jumps and splashes. He grabs it with both hands and hauls it up again,
+    shoulders straining.
   fx_note: 'chalk on the floor between his feet: "2G", and a white outline ghost of a second tray stacked on top of the real one.'
   sfx_note: 'a deep heavy thunk, soup splash. - Voice-over: Tartarus runs at twice Earth''s gravity.'
   transition: pull back as he starts walking (camera move cut).
@@ -227,8 +233,9 @@
     - carry_tray:g=2
     face: closed, frown, teeth
     outfit: jumpsuit_417
-    note: jumpsuit new and baggy; bracelet band over the cuff ring, 3 chain links (from c04_s005); the arm drops as if it holds a brick, soup splashes;
-      both hands haul it up, shoulders straining
+    note: jumpsuit new and baggy; bracelet band over the cuff ring, 3 chain links (from c04_s005); the arm drops as if it holds a brick, soup
+      splashes; both hands haul it up, shoulders straining
+    build: slim
   fx:
   - chalk_text
   - ghost_outline:weight
@@ -241,8 +248,8 @@
   - body_soup_splash
   - chalk_scratch
   music: intake_low
-  note: 'chalk "2G" between his feet, a white outline of a second tray stacked on the real one; sticker "Tartarus rule" (BIBLE §3.3) | out: pull back as
-    he starts walking'
+  note: 'chalk "2G" between his feet, a white outline of a second tray stacked on the real one; sticker "Tartarus rule" (BIBLE §3.3) | out: pull
+    back as he starts walking'
 - id: c04_s007
   beat: '4.7'
   kind: narrator
@@ -250,8 +257,8 @@
   - Every step feels like you're carrying someone on your back.
   dur: 4.0
   shot: Side track, walking across the cafeteria
-  src: he walks across the cafeteria and every step presses his soles into the floor plates. A white outline ghost of a second man rides on his back, arms
-    around his neck.
+  src: he walks across the cafeteria and every step presses his soles into the floor plates. A white outline ghost of a second man rides on his
+    back, arms around his neck.
   fx_note: the ghost passenger outline, swaying with each step.
   sfx_note: 'heavy, slow footsteps. - Voice-over: Every step feels like you''re carrying someone on your back.'
   transition: Whip-Pan to a table of huge prisoners.
@@ -267,6 +274,7 @@
     face: closed, frown, teeth
     outfit: jumpsuit_417
     note: jumpsuit new and baggy; bracelet band over the cuff ring, 3 chain links (from c04_s005); each step presses the soles into the plates
+    build: slim
   - who: prisoner_crowd
     do:
     - sit
@@ -281,8 +289,8 @@
   - body_heavy_step
   - metal_plate_creak
   music: intake_low
-  note: 'side track across the cafeteria: the ghost passenger rides his back, arms round his neck, swaying with each step | out: whip-pan to the heavyweights
-    table'
+  note: 'side track across the cafeteria: the ghost passenger rides his back, arms round his neck, swaying with each step | out: whip-pan to the
+    heavyweights table'
 - id: c04_s008
   beat: '4.8'
   kind: narrator
@@ -291,8 +299,8 @@
   - Most of them grew up on planets heavier than this.
   dur: 5.0
   shot: Medium, a table of heavyweights
-  src: a table of rock-skinned and armored prisoners eat with ease; one tosses a full tray into the air and catches it with a finger. Another arm-wrestles
-    and slams his opponent's hand through the table top.
+  src: a table of rock-skinned and armored prisoners eat with ease; one tosses a full tray into the air and catches it with a finger. Another
+    arm-wrestles and slams his opponent's hand through the table top.
   fx_note: 'chalk on the floor under their table: "HOME WORLD 4G · 6G · 9G", one number under each prisoner.'
   sfx_note: 'a table cracking, laughter. - Voice-over: And the other prisoners? Most of them grew up on planets heavier than this.'
   transition: a sheet of paper blows off the table and flies to the lens (Particle Wipe of paper).
@@ -335,8 +343,8 @@
   - To them, you're made of paper.
   dur: 3.0
   shot: Close-up, the hero; paper outline
-  src: he sits down with his tray. For a moment his whole body flattens into a white paper cut-out outline that flutters in the breath of the prisoner beside
-    him.
+  src: he sits down with his tray. For a moment his whole body flattens into a white paper cut-out outline that flutters in the breath of the
+    prisoner beside him.
   fx_note: the white paper-outline overlay on his figure.
   sfx_note: 'a paper rustle. - Voice-over: To them, you''re made of paper.'
   transition: a huge shadow falls across the frame and darkens it (shadow wipe).
@@ -350,8 +358,9 @@
     - sit
     face: normal, raised, dash
     outfit: jumpsuit_417
-    note: jumpsuit new and baggy; bracelet band over the cuff ring, 3 chain links (from c04_s005); for a moment his whole body flattens into a white paper
-      cut-out that flutters in the breath of the prisoner beside him
+    note: jumpsuit new and baggy; bracelet band over the cuff ring, 3 chain links (from c04_s005); for a moment his whole body flattens into a
+      white paper cut-out that flutters in the breath of the prisoner beside him
+    build: slim
   - who: prisoner_rock
     do:
     - eat_bread
@@ -372,8 +381,8 @@
   - 'Kirito: Hey. That''s mine.'
   dur: 3.0
   shot: Low angle, a giant hand taking the tray
-  src: a massive rock-skinned prisoner (Grunt) plucks the tray out of his hands like a napkin. The hero stands up to face him; his head reaches Grunt's
-    belt.
+  src: a massive rock-skinned prisoner (Grunt) plucks the tray out of his hands like a napkin. The hero stands up to face him; his head reaches
+    Grunt's belt.
   fx_note: a white outline ghost of the hero's height against Grunt, with a chalk "×3" on the floor.
   sfx_note: 'gravel-like grinding of Grunt''s skin. - Voice-over: YOU: Hey. That''s mine.'
   transition: Grunt's finger fills the frame (body wipe).
@@ -393,7 +402,9 @@
     - talk
     face: normal, frown, grim
     outfit: jumpsuit_417
-    note: jumpsuit new and baggy; bracelet band over the cuff ring, 3 chain links (from c04_s005); stands to face him; his head reaches Grunt's belt
+    note: jumpsuit new and baggy; bracelet band over the cuff ring, 3 chain links (from c04_s005); stands to face him; his head reaches Grunt's
+      belt
+    build: slim
   fx:
   - ghost_outline:scale
   - chalk_text
@@ -402,8 +413,8 @@
   - rock_skin_grind
   - metal_tray_lift
   music: intake_low
-  note: 'low angle; white outline of his height against Grunt, chalk "×3" on the floor (size open: BIBLE §8.5, Grunt 2.4×) | out: Grunt''s finger fills
-    the frame (body wipe)'
+  note: 'low angle; white outline of his height against Grunt, chalk "×3" on the floor (size open: BIBLE §8.5, Grunt 2.4×) | out: Grunt''s finger
+    fills the frame (body wipe)'
 - id: c04_s011
   beat: '4.11'
   kind: action
@@ -430,6 +441,7 @@
     face: normal, raised, o
     outfit: jumpsuit_417
     note: flies back over the bench in a clean arc, spins once, lands sliding (plank flight)
+    build: slim
   fx:
   - impact_frame
   - ghost_outline:path
@@ -481,8 +493,8 @@
   - Your first fight in Tartarus lasts about two seconds.
   dur: 4.0
   shot: Quick montage, fight one
-  src: the hero, back on his feet, swings a punch at a four-armed prisoner; two of the four arms catch his fist, the other two lift him and throw him into
-    a wall. He bounces off and slides down.
+  src: the hero, back on his feet, swings a punch at a four-armed prisoner; two of the four arms catch his fist, the other two lift him and throw
+    him into a wall. He bounces off and slides down.
   fx_note: 'a chalk stopwatch on the wall: "0:02".'
   sfx_note: 'a comedic thud. - Voice-over: Your first fight in Tartarus lasts about two seconds.'
   transition: Impact Frame on the wall hit.
@@ -499,6 +511,7 @@
     face: rage, frown, zigzag
     outfit: jumpsuit_417
     note: jumpsuit new and baggy; bracelet band over the cuff ring, 3 chain links (from c04_s005); swings a punch
+    build: slim
   - who: prisoner_fourarm
     do:
     - catch_punch
@@ -538,6 +551,7 @@
     face: normal, frown, grim
     outfit: jumpsuit_417
     note: steps up and spins off frame
+    build: slim
   - who: prisoner_insect
     do:
     - swat_wing
@@ -559,11 +573,11 @@
   - 'By the end of the first week, you''ve learned the most important skill in prison: looking at the floor.'
   dur: 6.0
   shot: Quick montage, the third humiliation, then the floor
-  src: 'a prisoner just looks at him and he steps aside to let him pass. Then a series of fast shots of him in queues, corridors and the work line: eyes
-    always down on the floor plates, while feet of every shape stomp past.'
+  src: 'a prisoner just looks at him and he steps aside to let him pass. Then a series of fast shots of him in queues, corridors and the work
+    line: eyes always down on the floor plates, while feet of every shape stomp past.'
   fx_note: 'a chalk stopwatch with no time left: "0:00". The floor plates come with painted numbers he stares at: "7, 7, 7".'
-  sfx_note: 'the thuds get quieter, ending in silence. - Voice-over: By the end of the first week, you''ve learned the most important skill in prison: looking
-    at the floor.'
+  sfx_note: 'the thuds get quieter, ending in silence. - Voice-over: By the end of the first week, you''ve learned the most important skill in
+    prison: looking at the floor.'
   transition: 'Match Cut: the floor plate he stares at becomes the gray wall of his cell.'
   set: cell_block_corridor
   size: medium
@@ -583,8 +597,9 @@
     - stare
     face: blink, sad, dash
     outfit: jumpsuit_417
-    note: 'jumpsuit new and baggy; bracelet band over the cuff ring, 3 chain links (from c04_s005); steps aside; then queues, corridors, work line: eyes
-      always on the floor plates'
+    note: 'jumpsuit new and baggy; bracelet band over the cuff ring, 3 chain links (from c04_s005); steps aside; then queues, corridors, work
+      line: eyes always on the floor plates'
+    build: slim
   - who: prisoner_crowd
     do:
     - walk
@@ -602,8 +617,8 @@
   - body_feet_stomp_mixed
   - room_corridor_echo
   music: intake_low
-  note: 'a prisoner just looks at him, he steps aside (chalk stopwatch 0:00) | then 4 fast cuts (queue, corridor, industrial_rings:work_line, mess_hall):
-    his eyes on the plate numbers 7, 7, 7 | out: match cut the floor plate -> the grey wall of his cell'
+  note: 'a prisoner just looks at him, he steps aside (chalk stopwatch 0:00) | then 4 fast cuts (queue, corridor, industrial_rings:work_line,
+    mess_hall): his eyes on the plate numbers 7, 7, 7 | out: match cut the floor plate -> the grey wall of his cell'
 - id: c04_s016
   beat: '4.16'
   kind: dialogue
@@ -611,8 +626,8 @@
   - 'Kael: Eat.'
   dur: 4.0
   shot: Medium, his cell at night, slow push
-  src: 'he sits in the corner holding his ribs, staring at the wall. With a bent spoon he scratches marks into the gray paint: one, two… seven. The very
-    first tally marks on the wall (anchor 2). A piece of bread flies through the bars and bounces off his head into his lap.'
+  src: 'he sits in the corner holding his ribs, staring at the wall. With a bent spoon he scratches marks into the gray paint: one, two… seven.
+    The very first tally marks on the wall (anchor 2). A piece of bread flies through the bars and bounces off his head into his lap.'
   fx_note: the seven fresh scratches glow faintly white in the dark.
   sfx_note: 'the scrape of the spoon, a soft bread thump. - Voice-over: VOICE (from outside): Eat.'
   transition: Whip-Pan to the bars.
@@ -628,8 +643,9 @@
     - catch_blind
     face: blink, sad, dash
     outfit: jumpsuit_417
-    note: jumpsuit new and baggy; bracelet band over the cuff ring, 3 chain links (from c04_s005); in the corner holding his ribs; scratches seven marks
-      with a bent spoon; the bread bounces off his head into his lap
+    note: jumpsuit new and baggy; bracelet band over the cuff ring, 3 chain links (from c04_s005); in the corner holding his ribs; scratches seven
+      marks with a bent spoon; the bread bounces off his head into his lap
+    build: slim
   - who: kael
     do:
     - throw_crumb
@@ -651,8 +667,8 @@
   - 'Kirito: Why are you helping me?'
   dur: 4.0
   shot: Low angle through the bars, slow tilt up
-  src: 'a tall alien leans on the bars of the cell opposite: long limbs, a scar across his left eye, a broken rank badge on his chest. The hero slowly stands,
-    bread in hand.'
+  src: 'a tall alien leans on the bars of the cell opposite: long limbs, a scar across his left eye, a broken rank badge on his chest. The hero
+    slowly stands, bread in hand.'
   fx_note: the dim corridor light cuts a stripe across Kael's scar.
   sfx_note: 'distant snoring, a drip. - Voice-over: YOU: Why are you helping me?'
   transition: rack focus onto Kael's face.
@@ -673,6 +689,7 @@
     face: normal, raised, dash
     outfit: jumpsuit_417
     note: jumpsuit new and baggy; bracelet band over the cuff ring, 3 chain links (from c04_s005); slowly stands, bread in hand
+    build: slim
   fx: []
   text: null
   sfx:
@@ -776,7 +793,8 @@
   - Sentenced to forever after he attacked a government facility on his home world.
   dur: 5.0
   shot: Memory, Kael smashing into a government facility
-  src: Kael alone tears a blast door off a government building, throws it aside and kicks down three guards one after the other with clean, fluid kicks.
+  src: Kael alone tears a blast door off a government building, throws it aside and kicks down three guards one after the other with clean, fluid
+    kicks.
   fx_note: Impact Frame on the door tear; white outlines of flying debris.
   sfx_note: 'screaming metal, an explosion. - Voice-over: Sentenced to forever after he attacked a government facility on his home world.'
   transition: the memory shatters into white particles (Particle Wipe) back to the cell corridor.
@@ -847,7 +865,8 @@
   - You just don't know why yet.
   dur: 3.0
   shot: Close-up, the hero eating the bread
-  src: 'he tears the bread in half and eats, watching Kael. Behind him, the wall''s tally marks multiply in fast motion: seven, then fifteen, then twenty-five.'
+  src: 'he tears the bread in half and eats, watching Kael. Behind him, the wall''s tally marks multiply in fast motion: seven, then fifteen,
+    then twenty-five.'
   fx_note: the tally marks scratch themselves onto the wall in a fast time-lapse (anchor 2).
   sfx_note: 'quick scratching sounds. - Voice-over: You just don''t know why yet.'
   transition: 'Match Cut: the last tally mark becomes the line of a guard''s stylus on a table.'
@@ -864,6 +883,7 @@
     face: normal, raised, dash
     outfit: jumpsuit_417
     note: jumpsuit new and baggy; bracelet band over the cuff ring, 3 chain links (from c04_s005); eats, watching Kael
+    build: slim
   fx:
   - chalk_tally
   text: null
@@ -871,8 +891,8 @@
   - tally_scratch_spoon
   - body_bread_tear
   music: kael_theme
-  note: 'behind him the tally marks multiply in a fast time-lapse: 7, 15, 25 (anchor 2) | out: match cut the last mark -> the line of a guard''s stylus
-    on a table'
+  note: 'behind him the tally marks multiply in a fast time-lapse: 7, 15, 25 (anchor 2) | out: match cut the last mark -> the line of a guard''s
+    stylus on a table'
 - id: c04_s024
   beat: '4.24'
   kind: dialogue
@@ -880,7 +900,8 @@
   - 'Kael: You''re from Earth.'
   dur: 4.0
   shot: Medium, the work line; a file slapped down
-  src: days later, in the work line. A guard drops a prisoner file on a table; it lights up. Kael, next in line, glances at the screen; his face changes.
+  src: days later, in the work line. A guard drops a prisoner file on a table; it lights up. Kael, next in line, glances at the screen; his face
+    changes.
   fx_note: 'the file inside the frame: "417 · CRIME: SECTOR NINE BIOLOGICAL EXPORTS" with the Helix logo in the corner (anchor 3).'
   sfx_note: 'a slap, a scanner beep. - Voice-over: KAEL: You''re from Earth.'
   transition: Whip-Pan to the hero.
@@ -930,8 +951,9 @@
     - talk
     face: normal, level, dash
     outfit: jumpsuit_417
-    note: jumpsuit new and baggy; bracelet band over the cuff ring, 3 chain links (from c04_s005); hauling a cargo chain, chain links strain against the
-      forearms
+    note: jumpsuit new and baggy; bracelet band over the cuff ring, 3 chain links (from c04_s005); hauling a cargo chain, chain links strain against
+      the forearms
+    build: slim
   fx:
   - chalk_text
   text: 2G
@@ -968,6 +990,7 @@
     face: normal, raised, dash
     outfit: jumpsuit_417
     note: foreground, looking up
+    build: slim
   fx: []
   text: SECTOR NINE
   sfx:
@@ -981,7 +1004,8 @@
   - 'Kirito: No. I don''t even know what that—'
   dur: 3.5
   shot: Medium, the hero pinned to the wall
-  src: Kael grabs him by the collar and lifts him off the ground with one arm, slamming him against the wall; a panel dents behind his back. His feet dangle.
+  src: Kael grabs him by the collar and lifts him off the ground with one arm, slamming him against the wall; a panel dents behind his back. His
+    feet dangle.
   fx_note: Impact Frame for 2 frames on the slam; dust falls from the dent.
   sfx_note: 'a heavy thud, the creak of metal. - Voice-over: (silent)'
   transition: extreme push into Kael's eye.
@@ -998,8 +1022,9 @@
     - dangle
     face: normal, raised, o
     outfit: jumpsuit_417
-    note: jumpsuit new and baggy; bracelet band over the cuff ring, 3 chain links (from c04_s005); drops the chain, hands up, shaking his head; cut off
-      mid-word by the grab; feet dangle
+    note: jumpsuit new and baggy; bracelet band over the cuff ring, 3 chain links (from c04_s005); drops the chain, hands up, shaking his head;
+      cut off mid-word by the grab; feet dangle
+    build: slim
   - who: kael
     do:
     - lift_by_collar
@@ -1016,8 +1041,9 @@
   - metal_panel_dent
   - debris_dust_fall
   music: intake_low
-  note: 'first (c04_s027 line, medium): he backs up, white arcs trail his raised hands; the line is cut on "that—" by Kael''s hand; the slam: impact frame
-    2 f, a panel dents behind his back, dust falls (callback chain c05_s068, c07_s019, c09_s008) | out: extreme push into Kael''s eye'
+  note: 'first (c04_s027 line, medium): he backs up, white arcs trail his raised hands; the line is cut on "that—" by Kael''s hand; the slam:
+    impact frame 2 f, a panel dents behind his back, dust falls (callback chain c05_s068, c07_s019, c09_s008) | out: extreme push into Kael''s
+    eye'
   merged:
   - c04_s027
 - id: c04_s029
@@ -1029,8 +1055,8 @@
   shot: Extreme close-up, Kael's scarred eye
   src: his voice drops to almost nothing. The scarred eye trembles.
   fx_note: 'a ghost image in his pupil: a young alien waving from a ship''s ramp, drawn in white outline.'
-  sfx_note: 'all background sound drains away. - Voice-over: KAEL (quiet, which is worse than shouting): My little brother was on one of those ships. He
-    never came home.'
+  sfx_note: 'all background sound drains away. - Voice-over: KAEL (quiet, which is worse than shouting): My little brother was on one of those
+    ships. He never came home.'
   transition: Match Cut from Kael's eye to the hero's eye.
   set: industrial_rings
   size: extreme_close
@@ -1049,7 +1075,8 @@
   sfx:
   - heartbeat_single
   music: kael_theme
-  note: 'in his pupil a white outline ghost: a young alien (kael_brother) waving from a ship ramp | out: match cut Kael''s eye -> the hero''s eye'
+  note: 'in his pupil a white outline ghost: a young alien (kael_brother) waving from a ship ramp | out: match cut Kael''s eye -> the hero''s
+    eye'
 - id: c04_s030
   beat: '4.30'
   kind: dialogue
@@ -1073,6 +1100,7 @@
     face: normal, frown, grim
     outfit: jumpsuit_417
     note: scared turns to angry; doesn't look away, feet off the floor
+    build: slim
   - who: kael
     do:
     - lift_by_collar
@@ -1116,8 +1144,9 @@
     - catch_blind
     face: normal, frown, grim
     outfit: jumpsuit_417
-    note: jumpsuit new and baggy; bracelet band over the cuff ring, 3 chain links (from c04_s005); drops, lands on his feet and catches himself on one knee;
-      catches the chain
+    note: jumpsuit new and baggy; bracelet band over the cuff ring, 3 chain links (from c04_s005); drops, lands on his feet and catches himself
+      on one knee; catches the chain
+    build: slim
   fx:
   - chalk_text
   - ghost_outline:path
@@ -1127,8 +1156,8 @@
   - debris_dust_puff
   - metal_chain_throw
   music: kael_theme
-  note: 'first (c04_s031, two-shot): the grip, the look to the file, the drop, dust jumps round the knee on the chalk "2G"; the line starts on the drop;
-    white outline arc of the chain throw | out: the camera holds as Kael stops'
+  note: 'first (c04_s031, two-shot): the grip, the look to the file, the drop, dust jumps round the knee on the chalk "2G"; the line starts on
+    the drop; white outline arc of the chain throw | out: the camera holds as Kael stops'
   merged:
   - c04_s031
 - id: c04_s033
@@ -1170,8 +1199,8 @@
   src: he hugs the heavy chain to his chest, considers it, and drops to the floor for a push-up; his face hits the plates.
   fx_note: a chalk "0" scratched on the floor beside his face.
   sfx_note: 'a flat smack. - Voice-over: YOU: …Define "do."'
-  transition: 'Match Cut: his face on the floor plates becomes his face on the scorched floor of a training chamber, then the camera drops through the floor
-    into the industrial rings.'
+  transition: 'Match Cut: his face on the floor plates becomes his face on the scorched floor of a training chamber, then the camera drops through
+    the floor into the industrial rings.'
   set: industrial_rings
   size: close
   camera: static
@@ -1185,8 +1214,9 @@
     - fall_flat
     face: normal, level, dash
     outfit: jumpsuit_417
-    note: jumpsuit new and baggy; bracelet band over the cuff ring, 3 chain links (from c04_s005); hugs the chain, considers it, drops for a push-up; face
-      hits the plates
+    note: jumpsuit new and baggy; bracelet band over the cuff ring, 3 chain links (from c04_s005); hugs the chain, considers it, drops for a push-up;
+      face hits the plates
+    build: slim
   fx:
   - chalk_text
   text: '0'
@@ -1194,5 +1224,5 @@
   - body_face_plate_thud
   - chalk_scratch
   music: kael_theme
-  note: 'chalk "0" scratched beside his face | out: match cut his face on the plates -> his face on the scorched floor of the training chamber, then the
-    camera drops through the floor into the industrial rings (c05_s001)'
+  note: 'chalk "0" scratched beside his face | out: match cut his face on the plates -> his face on the scorched floor of the training chamber,
+    then the camera drops through the floor into the industrial rings (c05_s001)'

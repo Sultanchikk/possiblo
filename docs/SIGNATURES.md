@@ -5,7 +5,7 @@ Every Possiblo film uses **all** of the channel devices below, so the channel is
 ## Channel devices (always)
 | # | Device | How | Where in the film |
 |---|---|---|---|
-| 1 | **Cold-open freeze + title** | The most absurd frame of the climax, frozen; the narrator says the title question; a "WHAT IF…" title slams in with a stamp sound | 0:00–0:45, once |
+| 1 | **Cold-open freeze** | The most absurd frame of the climax, frozen for a beat. **No title (user, 2026-12-16: "не упоминай название, чтобы не мешать зрителям"):** no spoken title question and no title text on screen | 0:00–0:45, once |
 | 2 | **Time-jump rewind** | VHS rewind (scan lines, frames run backwards, a tape whirr), then a card like "11 YEARS EARLIER" | after the cold open, and at any later jump |
 | 3 | **Sticker fact** | Freeze 0.6 s; a pink star-print plaster (Kirito's cheek plaster) slaps onto the frame at an angle with one big number and a caption of at most 6 words; it peels off on exit. Sound: a sticker slap. On screen ≥ 1.5 s. Every number is a verified `FACT:` line. A small source caption may sit bottom-left. | every `FACT:` line |
 | 4 | **Number odometer** | Big spoken numbers (weights, temperatures, counts) roll up in Kirito's purple like an odometer next to the thing they measure, with a tick sound | 4–10 times per film, on the "stat line" beats |

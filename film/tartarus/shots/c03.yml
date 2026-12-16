@@ -7,9 +7,9 @@
   - Your employee badge.
   dur: 4.0
   shot: Top-down on a metal table under one white lamp, slow pull up
-  src: 'he sits cuffed to a metal table in a black room, still in the office shirt, the lanyard ripped off. He yanks at the cuffs; the chain snaps tight
-    against a steel ring and the table jumps. A small drone circles his head, scanning his face with a red beam. A holographic file opens in front of him:
-    his name, his photo, his Helix employee badge.'
+  src: 'he sits cuffed to a metal table in a black room, still in the office shirt, the lanyard ripped off. He yanks at the cuffs; the chain snaps
+    tight against a steel ring and the table jumps. A small drone circles his head, scanning his face with a red beam. A holographic file opens
+    in front of him: his name, his photo, his Helix employee badge.'
   fx_note: the red scan line slides down his face and over the lightning mark; the file builds itself line by line.
   sfx_note: 'the drone''s whine, the chain''s clank, the lamp''s buzz. - Voice-over: Your name. Your photo. Your employee badge.'
   transition: the drone swings in front of the lens and its red beam wipes across the frame.
@@ -24,8 +24,9 @@
     - strain_cuffs
     face: normal, raised, dash
     outfit: office_torn
-    note: still in the office shirt, lanyard ripped off; yanks the cuffs, the chain snaps tight on the steel ring, the table jumps; cuffed to the table
-      ring (chain over the steel ring)
+    note: still in the office shirt, lanyard ripped off; yanks the cuffs, the chain snaps tight on the steel ring, the table jumps; cuffed to
+      the table ring (chain over the steel ring)
+    build: slim
   - who: scan_drone
     do:
     - hover
@@ -44,8 +45,8 @@
   - electric_scan_drone_whir
   - ui_hologram_build
   music: frame_job
-  note: 'top-down on the metal table under the one lamp, slow pull up; the hologram file builds line by line, one item per word (name, photo, badge with
-    the logo: anchor 3) | out: the drone swings across the lens, red beam wipe'
+  note: 'top-down on the metal table under the one lamp, slow pull up; the hologram file builds line by line, one item per word (name, photo,
+    badge with the logo: anchor 3) | out: the drone swings across the lens, red beam wipe'
 - id: c03_s002
   beat: '3.2'
   kind: narrator
@@ -53,8 +54,8 @@
   - And under them, a list of crimes you can't even pronounce.
   dur: 4.8
   shot: Close-up, his face behind the hologram
-  src: a long column of text unrolls under the badge, too long for the hologram; it scrolls off the bottom of the table. He leans forward to read it and
-    his lips move without finding the words.
+  src: a long column of text unrolls under the badge, too long for the hologram; it scrolls off the bottom of the table. He leans forward to read
+    it and his lips move without finding the words.
   fx_note: the text is tiny and dense, in alien legal scripts mixed with English.
   sfx_note: 'a soft data clicking with each new line. - Voice-over: And under them, a list of crimes you can''t even pronounce.'
   transition: snap zoom into the first glowing line.
@@ -70,8 +71,9 @@
     - strain_cuffs
     face: normal, raised, dash
     outfit: office_torn
-    note: leans in, lips move without finding the words; on each red charge he lunges against the cuffs, on the third the chain bites and the table bolts
-      groan; cuffed to the table ring (chain over the steel ring)
+    note: leans in, lips move without finding the words; on each red charge he lunges against the cuffs, on the third the chain bites and the
+      table bolts groan; cuffed to the table ring (chain over the steel ring)
+    build: slim
   fx:
   - hologram
   - chalk_text
@@ -88,8 +90,9 @@
   - heartbeat_single
   - metal_bolt_groan
   music: frame_job
-  note: 'the column of tiny alien/English legal script unrolls off the table edge | then (c03_s003, hologram macro, under the line end): snap zoom; three
-    charges burn red one per heartbeat, a chalk "11" scratched into the table under the last; impact frame 2 f on the third lunge | out: the stamp wall'
+  note: 'the column of tiny alien/English legal script unrolls off the table edge | then (c03_s003, hologram macro, under the line end): snap
+    zoom; three charges burn red one per heartbeat, a chalk "11" scratched into the table under the last; impact frame 2 f on the third lunge
+    | out: the stamp wall'
   merged:
   - c03_s003
 - id: c03_s004
@@ -99,8 +102,8 @@
   - Every transaction carries your digital signature.
   dur: 4.0
   shot: Insert, a wall of transaction records
-  src: the hologram multiplies into hundreds of transaction slips; each one carries the same glowing signature, his signature, stamping itself over and
-    over like a machine gun.
+  src: the hologram multiplies into hundreds of transaction slips; each one carries the same glowing signature, his signature, stamping itself
+    over and over like a machine gun.
   fx_note: the stamp marks fly at the lens in rows.
   sfx_note: 'a rapid stamping rhythm. - Voice-over: Every transaction carries your digital signature.'
   transition: the last stamp hits the lens and becomes a face (Match Cut on shape).
@@ -115,6 +118,7 @@
     face: normal, raised, dash
     outfit: office_torn
     note: his face soft behind the hologram wall
+    build: slim
   fx:
   - hologram
   - stamp_text
@@ -122,8 +126,8 @@
   sfx:
   - ui_stamp_machine_gun
   music: frame_job
-  note: 'hundreds of transaction slips, each with his glowing signature stamping like a machine gun, flying at the lens in rows | out: the last stamp hits
-    the lens and becomes a face (match cut on shape)'
+  note: 'hundreds of transaction slips, each with his glowing signature stamping like a machine gun, flying at the lens in rows | out: the last
+    stamp hits the lens and becomes a face (match cut on shape)'
 - id: c03_s005
   beat: '3.5'
   kind: narrator
@@ -131,8 +135,8 @@
   - Every witness swears it was you.
   dur: 3.0
   shot: Fast montage of hologram witnesses
-  src: a row of glitchy hologram faces snap on one after another, each pointing straight at him. He throws his weight sideways in the chair and the chair
-    skids a metre on its bolts.
+  src: a row of glitchy hologram faces snap on one after another, each pointing straight at him. He throws his weight sideways in the chair and
+    the chair skids a metre on its bolts.
   fx_note: 'each witness has a tag inside the hologram: "WITNESS 1… 2… 3… 14".'
   sfx_note: 'a chorus of distorted "It was him", layered under the narrator. - Voice-over: Every witness swears it was you.'
   transition: Whip-Pan from the pointing fingers to the phone icon in the hologram.
@@ -154,6 +158,7 @@
     face: normal, raised, grim
     outfit: office_torn
     note: throws his weight sideways; the chair skids a metre on its bolts
+    build: slim
   fx:
   - hologram
   - hologram_glitch
@@ -172,8 +177,8 @@
   - Neither does the email.
   dur: 5.0
   shot: Close-up on the hologram of his phone and inbox
-  src: a hologram of his phone shows the video file; it crumbles into pixels and blows away. The sent email beside it does the same. He watches, angry face
-    for the first time, brows dropping.
+  src: a hologram of his phone shows the video file; it crumbles into pixels and blows away. The sent email beside it does the same. He watches,
+    angry face for the first time, brows dropping.
   fx_note: '"FILE NOT FOUND" and "0 MESSAGES" glow where they were; the pixels drift across the frame.'
   sfx_note: 'a dry digital crumble, like sand. - Voice-over: And the video you sent last night? It doesn''t exist anymore. Neither does the email.'
   transition: 'Particle Wipe: the drifting pixels sweep across the frame and reveal the dark glass behind him.'
@@ -189,6 +194,7 @@
     face: rage, frown, zigzag
     outfit: office_torn
     note: 'first angry face: brows drop as the video crumbles; cuffed to the table ring (chain over the steel ring)'
+    build: slim
   fx:
   - hologram
   text:
@@ -198,8 +204,8 @@
   - ui_pixel_crumble
   - wind_pixel_drift
   music: frame_job
-  note: 'the hologram phone shows the video file, it crumbles into pixels and blows away; the sent email does the same, one per line | out: drifting pixels
-    sweep the frame and reveal the dark glass behind him'
+  note: 'the hologram phone shows the video file, it crumbles into pixels and blows away; the sent email does the same, one per line | out: drifting
+    pixels sweep the frame and reveal the dark glass behind him'
 - id: c03_s007
   beat: '3.7'
   kind: narrator
@@ -207,8 +213,8 @@
   - Here's what you'll only understand much later.
   dur: 4.0
   shot: Wide, from behind the hero, the observation glass
-  src: behind a pane of dark glass, a light comes on. The Director stands in the doorway behind it, hands in pockets, the silver planet-shaped tie pin catching
-    the light. He doesn't come in. The hero twists round in the chair to see him.
+  src: behind a pane of dark glass, a light comes on. The Director stands in the doorway behind it, hands in pockets, the silver planet-shaped
+    tie pin catching the light. He doesn't come in. The hero twists round in the chair to see him.
   fx_note: the Director's reflection overlaps the hero's on the glass.
   sfx_note: 'the click of the light switch, then quiet. - Voice-over: Here''s what you''ll only understand much later.'
   transition: rack focus through the glass into a hologram behind the Director.
@@ -229,6 +235,7 @@
     face: normal, frown, grim
     outfit: office_torn
     note: twists round in the chair to see him
+    build: slim
   fx: []
   text: null
   sfx:
@@ -243,8 +250,8 @@
   - Other planets have started asking questions about where Earth's shipments come from.
   dur: 5.0
   shot: Over the Director's shoulder, a star map
-  src: on a screen behind the Director, a map of planets; red question marks pop up over one planet after another, all pointing at the shipping lines leading
-    to Earth.
+  src: on a screen behind the Director, a map of planets; red question marks pop up over one planet after another, all pointing at the shipping
+    lines leading to Earth.
   fx_note: white outline ghost lines from each question mark converge on Earth.
   sfx_note: 'soft alert pings, one per planet. - Voice-over: Other planets have started asking questions about where Earth''s shipments come from.'
   transition: Whip-Pan along a converging line back to the hero's face.
@@ -266,8 +273,8 @@
   - ui_hologram_pop
   - ui_hologram_pop
   music: frame_job
-  note: 'red question marks pop over planet after planet; white outline lines from each converge on Earth | out: whip-pan along a converging line to the
-    hero'
+  note: 'red question marks pop over planet after planet; white outline lines from each converge on Earth | out: whip-pan along a converging line
+    to the hero'
 - id: c03_s009
   beat: '3.9'
   kind: narrator
@@ -275,8 +282,8 @@
   - Someone has to take the blame.
   dur: 3.0
   shot: Close-up, the hero; a target bracket closing on him
-  src: the hero throws himself at the glass, chair and all; the cuffs stop him a hand's width short. The red question marks gather into one target bracket
-    over his chest.
+  src: the hero throws himself at the glass, chair and all; the cuffs stop him a hand's width short. The red question marks gather into one target
+    bracket over his chest.
   fx_note: the bracket snaps shut over him, the same white brackets as in Part 1.
   sfx_note: 'the chair''s scream on the floor, the chain jerking tight. - Voice-over: Someone has to take the blame.'
   transition: hard tilt down onto the table.
@@ -291,6 +298,7 @@
     face: rage, frown, zigzag
     outfit: office_torn
     note: throws himself at the glass, chair and all; cuffs stop him a hand short
+    build: slim
   fx:
   - target_brackets
   text: null
@@ -298,8 +306,8 @@
   - metal_chain_snap_tight
   - ui_bracket_snap
   music: frame_job
-  note: 'the question marks gather into one white target bracket over his chest, snapping shut (same brackets as Part 1) | out: hard tilt down onto the
-    table'
+  note: 'the question marks gather into one white target bracket over his chest, snapping shut (same brackets as Part 1) | out: hard tilt down
+    onto the table'
 - id: c03_s010
   beat: '3.10'
   kind: narrator
@@ -307,8 +315,8 @@
   - A dead whistleblower makes people curious.
   dur: 3.0
   shot: Insert, two holograms side by side on the table
-  src: 'the hologram shows two outcomes side by side: on the left a chalk-white outline of a body on the floor surrounded by journalists'' camera flashes;
-    on the right a cell door closing, and the flashes stop.'
+  src: 'the hologram shows two outcomes side by side: on the left a chalk-white outline of a body on the floor surrounded by journalists'' camera
+    flashes; on the right a cell door closing, and the flashes stop.'
   fx_note: on the left, a swarm of question marks rises above the outline.
   sfx_note: 'camera shutters clicking, louder and louder. - Voice-over: A dead whistleblower makes people curious.'
   transition: the right hologram's cell door slams across the frame (wipe).
@@ -324,8 +332,8 @@
   sfx:
   - ui_camera_flash_burst
   music: frame_job
-  note: 'two holograms side by side on the table: left a chalk-white outline of a body with journalists'' flashes and a swarm of rising "?"; right a cell
-    door closing and the flashes stop | out: the right door slams across the frame (wipe)'
+  note: 'two holograms side by side on the table: left a chalk-white outline of a body with journalists'' flashes and a swarm of rising "?"; right
+    a cell door closing and the flashes stop | out: the right door slams across the frame (wipe)'
 - id: c03_s011
   beat: '3.11'
   kind: narrator
@@ -354,6 +362,7 @@
     face: rage, frown, zigzag
     outfit: office_torn
     note: headbutts the glass in rage; a star crack blooms around the reflection of his lightning mark
+    build: slim
   fx:
   - hologram
   - chalk_text
@@ -365,8 +374,8 @@
   - room_light_switch_off
   - glass_crack_star
   music: frame_job
-  note: 'the cell door clangs, every "?" pops like a soap bubble, a chalk check mark | then (c03_s012, medium on the glass, under the line end and 1 s after):
-    the nod, lights off, the headbutt (impact frame 2 f) | out: crack lines spread and become hologram glitch lines (match cut)'
+  note: 'the cell door clangs, every "?" pops like a soap bubble, a chalk check mark | then (c03_s012, medium on the glass, under the line end
+    and 1 s after): the nod, lights off, the headbutt (impact frame 2 f) | out: crack lines spread and become hologram glitch lines (match cut)'
   merged:
   - c03_s012
 - id: c03_s013
@@ -376,11 +385,11 @@
   - 'Judge: The accused is sentenced to permanent incarceration at Tartarus Correctional Station. Transfer is immediate.'
   dur: 6.0
   shot: Low angle, a flickering hologram judge
-  src: 'a hologram judge flickers to life above the table, three times his size. It''s not even a real person: the face glitches between frames, the mouth
-    a beat behind the voice.'
+  src: 'a hologram judge flickers to life above the table, three times his size. It''s not even a real person: the face glitches between frames,
+    the mouth a beat behind the voice.'
   fx_note: 'scan lines and dropped frames on the judge; a stamp in the air: "TRANSFER: IMMEDIATE".'
-  sfx_note: 'a gavel sample that skips like a broken record. - Voice-over: JUDGE: The accused is sentenced to permanent incarceration at Tartarus Correctional
-    Station. Transfer is immediate.'
+  sfx_note: 'a gavel sample that skips like a broken record. - Voice-over: JUDGE: The accused is sentenced to permanent incarceration at Tartarus
+    Correctional Station. Transfer is immediate.'
   transition: Whip-Pan down to the hero.
   set: interrogation_room
   size: medium
@@ -399,6 +408,7 @@
     face: normal, frown, grim
     outfit: office_torn
     note: tiny at the bottom of frame
+    build: slim
   fx:
   - hologram_glitch
   - stamp_text
@@ -431,6 +441,7 @@
     face: rage, frown, zigzag
     outfit: office_torn
     note: half out of the chair, chair legs lift off the floor
+    build: slim
   fx: []
   text: null
   sfx:
@@ -547,16 +558,16 @@
   - engine_transport_burn
   - whoosh_planet_pass
   music: frame_job
-  note: 'the black Helix transport (logo on the hull) tears past the Moon, Mars streaks in the corner; a white outline of the solar-system orbits, the ship
-    crossing them one after another | out: push through a small round hull window'
+  note: 'the black Helix transport (logo on the hull) tears past the Moon, Mars streaks in the corner; a white outline of the solar-system orbits,
+    the ship crossing them one after another | out: push through a small round hull window'
 - id: c03_s019
   beat: '3.19'
   kind: action
   lines: []
   dur: 2.0
   shot: Close-up through the round window, the hero's palms on the glass
-  src: in a narrow cell, he presses both palms against the small round window. Earth shrinks to a blue dot; he slides sideways along the glass to keep it
-    in view until it disappears behind the rim. He slowly sinks down onto the bench, hands still cuffed.
+  src: in a narrow cell, he presses both palms against the small round window. Earth shrinks to a blue dot; he slides sideways along the glass
+    to keep it in view until it disappears behind the rim. He slowly sinks down onto the bench, hands still cuffed.
   fx_note: his breath fogs the glass around the dot.
   sfx_note: 'a single sustained string note. - Voice-over: (silent)'
   transition: a baton bangs the cell door and the frame jolts (screen shake cut).
@@ -572,14 +583,15 @@
     face: normal, sad, dash
     outfit: office_torn
     note: both palms on the round window, slides sideways to keep the dot in view until it slips behind the rim; sinks onto the bench, cuffed
+    build: slim
   fx: []
   text: null
   sfx:
   - wind_breath_on_glass
   - ship_hull_hum
   music: last_view
-  note: 'the chunk''s one wordless beat (last view of Earth): through the window, his breath fogs the glass around the dot | out: a baton bangs the door,
-    screen-shake cut'
+  note: 'the chunk''s one wordless beat (last view of Earth): through the window, his breath fogs the glass around the dot | out: a baton bangs
+    the door, screen-shake cut'
 - id: c03_s020
   beat: '3.20'
   kind: dialogue
@@ -587,8 +599,8 @@
   - 'Guard: Enjoy the view, Earthling. It''s the last one you''ll get.'
   dur: 4.0
   shot: Medium, a guard at the cell door
-  src: an armored guard bangs his baton on the bars. The hero springs up and grabs the bars; the guard jabs the baton through and he catches it in both
-    cuffed hands. They wrestle for it for a second; the guard wrenches it free and laughs.
+  src: an armored guard bangs his baton on the bars. The hero springs up and grabs the bars; the guard jabs the baton through and he catches it
+    in both cuffed hands. They wrestle for it for a second; the guard wrenches it free and laughs.
   fx_note: a white arc along the baton's swing.
   sfx_note: 'clang, grunt, a metal scrape. - Voice-over: GUARD: Enjoy the view, Earthling. It''s the last one you''ll get.'
   transition: the guard slams the window shutter open; red light floods in (light wipe).
@@ -612,6 +624,7 @@
     face: rage, frown, zigzag
     outfit: office_torn
     note: springs up, grabs the bars, catches the baton in both cuffed hands, a second of tug
+    build: slim
   fx:
   - strike_arc
   text: null
@@ -643,7 +656,8 @@
   - drone_low_cello
   - alarm_distant
   music: tartarus_drone
-  note: 'through the porthole: the red star rises and in front of it the black cage station: the same image as c01_s001 | out: slow push toward the sphere'
+  note: 'through the porthole: the red star rises and in front of it the black cage station: the same image as c01_s001 | out: slow push toward
+    the sphere'
 - id: c03_s022
   beat: '3.22'
   kind: narrator
@@ -668,8 +682,8 @@
   - ship_hull_groan
   - drone_gravity_hum
   music: tartarus_drone
-  note: 'starlight bends like water around the sphere; the transport is pulled into a curving path and leans; BLUEPRINT explanation: a funnel of white grid
-    lines sinking into the sphere (gravity well) | out: whip-pan to the star chart'
+  note: 'starlight bends like water around the sphere; the transport is pulled into a curving path and leans; BLUEPRINT explanation: a funnel
+    of white grid lines sinking into the sphere (gravity well) | out: whip-pan to the star chart'
 - id: c03_s023
   beat: '3.23'
   kind: narrator
@@ -699,8 +713,8 @@
   - Its prisoners are some of the most dangerous beings in the known universe.
   dur: 4.0
   shot: Hard cuts through the station's outer cell windows
-  src: 'as the transport skims the hull, we flash past lit cell windows: a four-armed prisoner punches his door so hard it bulges; an insect prisoner chews
-    through a bar; a rock-skinned prisoner headbutts a wall and the wall cracks.'
+  src: 'as the transport skims the hull, we flash past lit cell windows: a four-armed prisoner punches his door so hard it bulges; an insect prisoner
+    chews through a bar; a rock-skinned prisoner headbutts a wall and the wall cracks.'
   fx_note: 'wanted-poster tags on the windows: "BURNED 3 CITIES", "OWNED 2 PLANETS".'
   sfx_note: 'three muffled impacts through the hull. - Voice-over: Its prisoners are some of the most dangerous beings in the known universe.'
   transition: Whip-Pan back into the transport's cell.
@@ -733,8 +747,8 @@
   - metal_bar_chew
   - rock_wall_crack
   music: tartarus_drone
-  note: 'area hull_close: hard cuts through three windows as the transport skims the hull; wanted-poster tags on the windows | out: whip-pan back into the
-    cell'
+  note: 'area hull_close: hard cuts through three windows as the transport skims the hull; wanted-poster tags on the windows | out: whip-pan back
+    into the cell'
 - id: c03_s025
   beat: '3.25'
   kind: narrator
@@ -743,8 +757,8 @@
   - Time is.
   dur: 5.0
   shot: Medium inside the transport, a clock on the wall
-  src: an ordinary wall clock ticks over the hero's bench. A guard pulls it down and hangs up the station clock in its place. The hero watches from the
-    bench, chained.
+  src: an ordinary wall clock ticks over the hero's bench. A guard pulls it down and hangs up the station clock in its place. The hero watches
+    from the bench, chained.
   fx_note: a faint white outline ghost of bars drawn over the walls of the station, then fading away, while the clock stays sharp.
   sfx_note: 'an ordinary clock tick. - Voice-over: But the walls aren''t what keeps them inside. Time is.'
   transition: push into the two clocks.
@@ -760,6 +774,7 @@
     face: normal, frown, grim
     outfit: office_torn
     note: on the bench, chained, watches
+    build: slim
   - who: tartarus_guard
     do:
     - reach
@@ -773,8 +788,8 @@
   - room_clock_tick
   - metal_clock_hook
   music: tartarus_drone
-  note: 'a faint white outline of bars over the walls fades away while the clock stays sharp (line 2 "Time is." on the new clock) | out: push into the two
-    clocks'
+  note: 'a faint white outline of bars over the walls fades away while the clock stays sharp (line 2 "Time is." on the new clock) | out: push
+    into the two clocks'
 - id: c03_s026
   beat: '3.26'
   kind: narrator
@@ -803,8 +818,8 @@
   - room_clock_tick_once
   - whoosh_clock_spin
   music: tartarus_drone
-  note: 'THE time image (BIBLE §1): old clock in the hand ticks once; the wall clock hand spins to a blur with a white trail | out: match cut the spinning
-    hand -> calendars flipping'
+  note: 'THE time image (BIBLE §1): old clock in the hand ticks once; the wall clock hand spins to a blur with a white trail | out: match cut
+    the spinning hand -> calendars flipping'
 - id: c03_s027
   beat: '3.27'
   kind: narrator
@@ -834,8 +849,8 @@
   - room_pages_shuffle
   - chalk_scratch
   music: tartarus_drone
-  note: 'split frame: one Earth calendar page turns once; a stack of station calendars flips like a shuffled deck, counter rolls to 20; chalk on the cell
-    floor between; sticker "Tartarus rule" (BIBLE §3.3) | out: particle wipe of calendar pages'
+  note: 'split frame: one Earth calendar page turns once; a stack of station calendars flips like a shuffled deck, counter rolls to 20; chalk
+    on the cell floor between; sticker "Tartarus rule" (BIBLE §3.3) | out: particle wipe of calendar pages'
 - id: c03_s028
   beat: '3.28'
   kind: narrator
@@ -843,11 +858,11 @@
   - And the prison's medical systems keep your body from aging, so you don't even get the mercy of growing old.
   dur: 6.0
   shot: Close-up, the hero's face reflected in the window
-  src: the pages settle and he sees his reflection in the window. Behind the glass, a medical scanner's blue light sweeps the cell and over him; his face
-    stays the same while a white outline ghost of him ages beside it, wrinkling and stooping, then dissolving.
+  src: the pages settle and he sees his reflection in the window. Behind the glass, a medical scanner's blue light sweeps the cell and over him;
+    his face stays the same while a white outline ghost of him ages beside it, wrinkling and stooping, then dissolving.
   fx_note: 'the ghost''s age counter inside the scanner screen: "AGE: 22 · 22 · 22".'
-  sfx_note: 'a soft medical chime, steady like a pulse. - Voice-over: And the prison''s medical systems keep your body from aging, so you don''t even get
-    the mercy of growing old.'
+  sfx_note: 'a soft medical chime, steady like a pulse. - Voice-over: And the prison''s medical systems keep your body from aging, so you don''t
+    even get the mercy of growing old.'
   transition: the scanner's blue line sweeps across the lens (light wipe).
   set: transport_cell
   size: close
@@ -861,6 +876,7 @@
     face: normal, frown, grim
     outfit: office_torn
     note: his reflection in the window stays exactly the same
+    build: slim
   fx:
   - ghost_outline:human
   text: 'AGE: 22 · 22 · 22'
@@ -868,8 +884,8 @@
   - electric_scanner_sweep
   - ui_scanner_beep
   music: tartarus_drone
-  note: 'a white outline ghost of him ages beside the reflection (wrinkles, stoop) and dissolves; the scanner screen keeps reading 22 (the rule, BIBLE §1)
-    | out: the blue line sweeps across the lens (light wipe)'
+  note: 'a white outline ghost of him ages beside the reflection (wrinkles, stoop) and dissolves; the scanner screen keeps reading 22 (the rule,
+    BIBLE §1) | out: the blue line sweeps across the lens (light wipe)'
 - id: c03_s029
   beat: '3.29'
   kind: narrator
@@ -878,8 +894,8 @@
   - It means forever.
   dur: 5.0
   shot: Close-up, his sentence stamped on the cell door
-  src: the prisoner number "417" is stamped into the door plate by a machine arm, deep into the metal; next to it the sentence line ends in an infinity
-    sign. He punches the door once; it doesn't even shake.
+  src: the prisoner number "417" is stamped into the door plate by a machine arm, deep into the metal; next to it the sentence line ends in an
+    infinity sign. He punches the door once; it doesn't even shake.
   fx_note: '"SENTENCE: ∞" burned into the plate.'
   sfx_note: 'a hydraulic stamp, then his fist''s dull thud. - Voice-over: In Tartarus, "life sentence" isn''t a figure of speech. It means forever.'
   transition: Whip-Pan out the window to the docking bay.
@@ -894,6 +910,7 @@
     face: rage, frown, zigzag
     outfit: office_torn
     note: punches the door once; it doesn't even shake
+    build: slim
   fx:
   - stamp_text
   text:
@@ -904,7 +921,8 @@
   - electric_laser_burn
   - impact_fist_steel_dull
   music: tartarus_drone
-  note: 'a machine arm burns 417 deep into the door plate; "It means forever." lands on the ∞ | out: whip-pan out of the window to the docking bay'
+  note: 'a machine arm burns 417 deep into the door plate; "It means forever." lands on the ∞ | out: whip-pan out of the window to the docking
+    bay'
 - id: c03_s031
   beat: '3.31'
   kind: narrator
@@ -928,6 +946,7 @@
     face: normal, level, dash
     outfit: office
     note: 'memory in white outline only: at his desk under the single lamp, pressing Send'
+    build: slim
   fx:
   - ghost_outline:memory
   text: null
@@ -936,8 +955,8 @@
   - metal_teeth_lock
   - ui_email_whoosh_ghost
   music: tartarus_drone
-  note: 'first (c03_s030, wide, 1 s): the transport slides in, bay doors close like a jaw, steel teeth lock with sparks, over the lens to black | then (outline_void):
-    the white outline memory of c02_s035, then it shatters into particles'
+  note: 'first (c03_s030, wide, 1 s): the transport slides in, bay doors close like a jaw, steel teeth lock with sparks, over the lens to black
+    | then (outline_void): the white outline memory of c02_s035, then it shatters into particles'
   merged:
   - c03_s030
 - id: c03_s032
@@ -947,8 +966,8 @@
   - Today you've been removed from the planet.
   dur: 4.0
   shot: Medium, the transport ramp drops
-  src: the ramp slams down and he is shoved out by two guards into blinding red light. He jerks free of one hand, stumbles, catches himself and stands straight
-    on his own.
+  src: the ramp slams down and he is shoved out by two guards into blinding red light. He jerks free of one hand, stumbles, catches himself and
+    stands straight on his own.
   fx_note: 'a stencil on the floor where he stands: "INTAKE · LEVEL 1".'
   sfx_note: 'the ramp''s clang, the hiss of the airlock. - Voice-over: Today you''ve been removed from the planet.'
   transition: Whip-Pan up the walls of the intake hall as the camera rises over hundreds of cells.
@@ -963,8 +982,9 @@
     - stand
     face: normal, frown, grim
     outfit: office_torn
-    note: 'shoved out; jerks free of one hand, the cuff chain snaps (3 links stay on the left cuff ring: anchor 1 origin), stumbles, stands straight on
-      his own'
+    note: 'shoved out; jerks free of one hand, the cuff chain snaps (3 links stay on the left cuff ring: anchor 1 origin), stumbles, stands straight
+      on his own'
+    build: slim
   - who: tartarus_guard
     do:
     - shove
@@ -979,5 +999,5 @@
   - metal_chain_snap
   - body_stumble
   music: tartarus_drone
-  note: 'the ramp slams down into red light; impact frame 1 f on the chain snap (BIBLE §2 gap fix); he stands on the floor stencil | out: whip-pan up the
-    walls of the intake hall as the camera rises over hundreds of cells (c04_s001)'
+  note: 'the ramp slams down into red light; impact frame 1 f on the chain snap (BIBLE §2 gap fix); he stands on the floor stencil | out: whip-pan
+    up the walls of the intake hall as the camera rises over hundreds of cells (c04_s001)'

@@ -5,8 +5,8 @@
   - You never forgot Earth.
   dur: 4.0
   shot: Medium, a quiet corner of the industrial ring
-  src: the four sit on cargo crates. Kael bends his spoon into a better shape for scooping gray paste. Lyra flicks a blob of paste at the hero's forehead;
-    he tilts his head and it flies past without him even looking, splatting on a pipe behind him.
+  src: the four sit on cargo crates. Kael bends his spoon into a better shape for scooping gray paste. Lyra flicks a blob of paste at the hero's
+    forehead; he tilts his head and it flies past without him even looking, splatting on a pipe behind him.
   fx_note: a white outline ghost of the paste's path missing his head by a finger.
   sfx_note: 'a spoon creak, a wet splat. - Voice-over: You never forgot Earth.'
   transition: 'Match Cut: the blob on the pipe becomes the blue dot of Earth scratched on his cell wall.'
@@ -39,7 +39,9 @@
     - tilt_head
     face: normal, level, dash
     outfit: jumpsuit_417
-    note: jumpsuit worn (year 26); bracelet + 3 chain links on the left wrist; tilts the head without looking; the blob splats on a pipe behind him
+    note: jumpsuit worn (year 26); bracelet + 3 chain links on the left wrist; tilts the head without looking; the blob splats on a pipe behind
+      him
+    build: toned
   fx:
   - ghost_outline:path
   text: null
@@ -47,8 +49,8 @@
   - body_paste_splat
   - metal_spoon_bend
   music: team_theme
-  note: 'the four on cargo crates; a white outline of the paste path misses his head by a finger | out: match cut the blob on the pipe -> the Earth circle
-    scratched on his cell wall'
+  note: 'the four on cargo crates; a white outline of the paste path misses his head by a finger | out: match cut the blob on the pipe -> the
+    Earth circle scratched on his cell wall'
 - id: c06_s002
   beat: '6.2'
   kind: narrator
@@ -56,8 +58,8 @@
   - Every year, you asked the same question.
   dur: 4.0
   shot: Close-up, the cell wall at night
-  src: among the endless tally marks (anchor 2), a small circle scratched for Earth. Every year he scratches one more question mark beside it; they fan
-    out in a ring.
+  src: among the endless tally marks (anchor 2), a small circle scratched for Earth. Every year he scratches one more question mark beside it;
+    they fan out in a ring.
   fx_note: the question marks scratch themselves on, year by year.
   sfx_note: 'scratching in a slow rhythm. - Voice-over: Every year, you asked the same question.'
   transition: push into the last question mark.
@@ -72,14 +74,15 @@
     face: normal, level, dash
     outfit: jumpsuit_417
     note: jumpsuit worn (year 26); bracelet + 3 chain links on the left wrist; only the hand with the spoon
+    build: toned
   fx:
   - chalk_tally
   text: '?'
   sfx:
   - tally_scratch_spoon
   music: shortage_piano
-  note: 'among the tally marks (anchor 2) a small circle for Earth; one "?" per year scratches itself on, fanning into a ring | out: push into the last
-    "?"'
+  note: 'among the tally marks (anchor 2) a small circle for Earth; one "?" per year scratches itself on, fanning into a ring | out: push into
+    the last "?"'
 - id: c06_s003
   beat: '6.3'
   kind: narrator
@@ -104,8 +107,8 @@
   - ui_data_chime_cold
   - ui_hologram_flicker
   music: shortage_piano
-  note: 'memory flash in white outline of c02_s025: tiny silhouettes flow like beads from Earth to other planets | out: the beads scatter into sparks (particle
-    wipe), back to the crates'
+  note: 'memory flash in white outline of c02_s025: tiny silhouettes flow like beads from Earth to other planets | out: the beads scatter into
+    sparks (particle wipe), back to the crates'
 - id: c06_s004
   beat: '6.4'
   kind: narrator
@@ -113,7 +116,8 @@
   - In year twenty-six, Nox finally finds the answer.
   dur: 4.0
   shot: Medium, Nox and an ancient terminal
-  src: Nox pounds an ancient terminal dug out of a scrap pile with his fist; it boots with a cough of dust. His glowing data cube is plugged into its side.
+  src: Nox pounds an ancient terminal dug out of a scrap pile with his fist; it boots with a cough of dust. His glowing data cube is plugged into
+    its side.
   fx_note: 'a tally board scratched into the crate he sits on: "YEAR 26".'
   sfx_note: 'a thump, an old boot-up chime. - Voice-over: In year twenty-six, Nox finally finds the answer.'
   transition: snap zoom on Nox's guilty face.
@@ -145,11 +149,11 @@
   - 'Nox: So… I may have hacked the prison''s shipping archive. Don''t be mad. Actually, you''re going to be mad, but not at me.'
   dur: 6.0
   shot: Close-up, Nox grinning nervously
-  src: Nox pushes his goggles up, grins, then stops grinning. Behind him a guard drone floats past; Lyra catches it by one fin without looking and turns
-    it to face the wall.
+  src: Nox pushes his goggles up, grins, then stops grinning. Behind him a guard drone floats past; Lyra catches it by one fin without looking
+    and turns it to face the wall.
   fx_note: the terminal screen behind him reads "SHIPPING ARCHIVE · ACCESS GRANTED".
-  sfx_note: 'nervous keyboard tapping. - Voice-over: NOX: So… I may have hacked the prison''s shipping archive. Don''t be mad. Actually, you''re going to
-    be mad, but not at me.'
+  sfx_note: 'nervous keyboard tapping. - Voice-over: NOX: So… I may have hacked the prison''s shipping archive. Don''t be mad. Actually, you''re
+    going to be mad, but not at me.'
   transition: the terminal fires a projection straight at the lens (light burst wipe).
   set: junk_corner
   size: close
@@ -188,8 +192,8 @@
   - Farming machines.
   dur: 4.0
   shot: Wide, a storm of hologram documents
-  src: the terminal projects thousands of floating cargo manifests stamped with the Helix logo (anchor 3). He swipes through them faster and faster, documents
-    flying past like a shuffled deck; the others crowd over his shoulders.
+  src: the terminal projects thousands of floating cargo manifests stamped with the Helix logo (anchor 3). He swipes through them faster and faster,
+    documents flying past like a shuffled deck; the others crowd over his shoulders.
   fx_note: 'each manifest has one big stamp inside the frame: "MEDICINE", "CLEAN ENERGY", "FARMING MACHINES".'
   sfx_note: 'rapid swish of documents. - Voice-over: Medicine. Clean energy. Farming machines.'
   transition: Whip-Pan following a flying manifest.
@@ -204,6 +208,7 @@
     face: normal, frown, grim
     outfit: jumpsuit_417
     note: jumpsuit worn (year 26); bracelet + 3 chain links on the left wrist; swipes faster and faster
+    build: toned
   - who: kael
     do:
     - stand
@@ -233,7 +238,8 @@
   - ui_hologram_swipe
   - ui_stamp_slam
   music: archive_dread
-  note: 'thousands of manifests stamped with the Helix logo (anchor 3) fly like a shuffled deck; one big stamp per word | out: whip-pan with a flying manifest'
+  note: 'thousands of manifests stamped with the Helix logo (anchor 3) fly like a shuffled deck; one big stamp per word | out: whip-pan with a
+    flying manifest'
 - id: c06_s007
   beat: '6.7'
   kind: narrator
@@ -258,8 +264,8 @@
   sfx:
   - ui_hologram_unfold
   music: archive_dread
-  note: 'the manifest unfolds into a white outline mountain of alien machines, food crates, seeds over a tiny outline Earth | out: the mountain drops onto
-    Earth (match cut)'
+  note: 'the manifest unfolds into a white outline mountain of alien machines, food crates, seeds over a tiny outline Earth | out: the mountain
+    drops onto Earth (match cut)'
 - id: c06_s008
   beat: '6.8'
   kind: narrator
@@ -307,8 +313,8 @@
   sfx:
   - ui_hologram_flow
   music: archive_dread
-  note: 'delivery lines hit Earth and curve away from the cities into a few glowing Helix towers; a tiny trickle reaches a white outline crowd that reaches
-    for it | out: push into a tower'
+  note: 'delivery lines hit Earth and curve away from the cities into a few glowing Helix towers; a tiny trickle reaches a white outline crowd
+    that reaches for it | out: push into a tower'
 - id: c06_s010
   beat: '6.10'
   kind: narrator
@@ -316,11 +322,11 @@
   - The corporations sold a few drops of it at insane prices and kept the rest for the people who signed the contracts.
   dur: 6.0
   shot: 'Close-up on Nox''s terminal: two lines climbing'
-  src: 'on the terminal two glowing lines climb: medicine delivered goes up, price climbs even faster. Nox taps the price line and it shoots off the top
-    of the hologram and through the roof of the terminal projection.'
+  src: 'on the terminal two glowing lines climb: medicine delivered goes up, price climbs even faster. Nox taps the price line and it shoots off
+    the top of the hologram and through the roof of the terminal projection.'
   fx_note: the price line leaves a white streak and a chalk "?!" where it exits.
-  sfx_note: 'a rising whistle, then a pop. - Voice-over: The corporations sold a few drops of it at insane prices and kept the rest for the people who signed
-    the contracts.'
+  sfx_note: 'a rising whistle, then a pop. - Voice-over: The corporations sold a few drops of it at insane prices and kept the rest for the people
+    who signed the contracts.'
   transition: Whip-Pan following the line up and back down into a new folder icon.
   set: junk_corner
   size: close
@@ -340,8 +346,8 @@
   - ui_synth_chime_rising
   - whoosh_line_shoot
   music: archive_dread
-  note: 'two lines climb: medicine delivered, price faster; the price line shoots through the top of the projection leaving a white streak and a chalk "?!"
-    | out: whip-pan with the line into a new folder icon'
+  note: 'two lines climb: medicine delivered, price faster; the price line shoots through the top of the projection leaving a white streak and
+    a chalk "?!" | out: whip-pan with the line into a new folder icon'
 - id: c06_s011
   beat: '6.11'
   kind: narrator
@@ -395,6 +401,7 @@
     face: normal, frown, grim
     outfit: jumpsuit_417
     note: jumpsuit worn (year 26); bracelet + 3 chain links on the left wrist
+    build: toned
   - who: kael
     do:
     - stare
@@ -494,6 +501,7 @@
     face: normal, frown, grim
     outfit: jumpsuit_417
     note: jumpsuit worn (year 26); bracelet + 3 chain links on the left wrist; jaw tightens at the end of the pan
+    build: toned
   fx:
   - hologram
   text: 'NEXT OF KIN: —'
@@ -508,11 +516,12 @@
   - The medical tech that keeps you alive in Tartarus, the same tech that rich people on Earth would pay anything for, isn't built from minerals.
   dur: 6.0
   shot: Medium, a medical pod in the prison medbay, then a luxury clinic on Earth
-  src: the blue pod from Part 5 repairs a prisoner. The pod morphs into a golden clinic bed on Earth where a rich old man in a silk robe is treated by the
-    same robotic arms.
-  fx_note: 'a white outline ghost blueprint of the pod''s core: not rock or metal ore, but living cells. A chalk "≠ MINERALS" over a crossed-out rock icon.'
-  sfx_note: 'the same medical hum in both places. - Voice-over: The medical tech that keeps you alive in Tartarus, the same tech that rich people on Earth
-    would pay anything for, isn''t built from minerals.'
+  src: the blue pod from Part 5 repairs a prisoner. The pod morphs into a golden clinic bed on Earth where a rich old man in a silk robe is treated
+    by the same robotic arms.
+  fx_note: 'a white outline ghost blueprint of the pod''s core: not rock or metal ore, but living cells. A chalk "≠ MINERALS" over a crossed-out
+    rock icon.'
+  sfx_note: 'the same medical hum in both places. - Voice-over: The medical tech that keeps you alive in Tartarus, the same tech that rich people
+    on Earth would pay anything for, isn''t built from minerals.'
   transition: push into the cells.
   set: med_pod_bay
   size: medium
@@ -539,8 +548,8 @@
   - electric_pod_hum
   - mech_robot_arm_whir
   music: archive_dread
-  note: 'the blue pod morphs into a golden clinic bed on Earth (penthouse); BLUEPRINT explanation: the pod core is not ore but living cells, chalk "≠ MINERALS"
-    over a crossed-out rock icon | out: push into the cells'
+  note: 'the blue pod morphs into a golden clinic bed on Earth (penthouse); BLUEPRINT explanation: the pod core is not ore but living cells, chalk
+    "≠ MINERALS" over a crossed-out rock icon | out: push into the cells'
 - id: c06_s017
   beat: '6.17'
   kind: narrator
@@ -680,6 +689,7 @@
     face: normal, sad, dash
     outfit: jumpsuit_417
     note: jumpsuit worn (year 26); bracelet + 3 chain links on the left wrist; scrolls faster and faster, then the hand stops dead
+    build: toned
   fx:
   - hologram
   - speed_lines
@@ -688,8 +698,8 @@
   - ui_hologram_swipe_fast
   - ui_hologram_stop
   music: shortage_piano
-  note: 'first (c06_s021, close on the hand, under the line start): rows streak by with motion blur, dead stop | then slow zoom on one photo: an elderly
-    woman in the knitted scarf, the pattern sharpens (callback c02_s011, c10_s037) | out: match cut the photo -> her coins at the counter'
+  note: 'first (c06_s021, close on the hand, under the line start): rows streak by with motion blur, dead stop | then slow zoom on one photo:
+    an elderly woman in the knitted scarf, the pattern sharpens (callback c02_s011, c10_s037) | out: match cut the photo -> her coins at the counter'
   merged:
   - c06_s021
 - id: c06_s023
@@ -744,6 +754,7 @@
     face: normal, sad, dash
     outfit: jumpsuit_417
     note: jumpsuit worn (year 26); bracelet + 3 chain links on the left wrist; reached in the pull back
+    build: toned
   fx:
   - hologram
   - stamp_text
@@ -775,6 +786,7 @@
     face: normal, sad, dash
     outfit: jumpsuit_417
     note: jumpsuit worn (year 26); bracelet + 3 chain links on the left wrist; doesn't move
+    build: toned
   - who: nox
     do:
     - still
@@ -786,8 +798,8 @@
   sfx:
   - heartbeat_single
   music: grief_silence
-  note: 'kept wordless (the chunk''s one silence): the hologram keeps flickering around him, vignette narrows | out: match cut to the pharmacy clock second
-    hand'
+  note: 'kept wordless (the chunk''s one silence): the hologram keeps flickering around him, vignette narrows | out: match cut to the pharmacy
+    clock second hand'
 - id: c06_s026
   beat: '6.26'
   kind: narrator
@@ -811,8 +823,8 @@
   sfx:
   - room_clock_tick_loud
   music: shortage_piano
-  note: 'the Part 2 clock (c02_s013), the second hand ticks once; its long shadow becomes a tally mark | out: match cut the hand -> the first tally mark
-    on his cell wall'
+  note: 'the Part 2 clock (c02_s013), the second hand ticks once; its long shadow becomes a tally mark | out: match cut the hand -> the first
+    tally mark on his cell wall'
 - id: c06_s027
   beat: '6.27'
   kind: narrator
@@ -864,6 +876,7 @@
     face: normal, sad, dash
     outfit: jumpsuit_417
     note: jumpsuit worn (year 26); bracelet + 3 chain links on the left wrist
+    build: toned
   fx:
   - hologram
   - stamp_text
@@ -872,8 +885,8 @@
   - ui_hologram_swipe
   - ui_stamp_slam_red
   music: grief_silence
-  note: 'over the shoulder, the photo glow on Kael''s scar | then (c06_s029, close, under and after the line): he scrolls, a young alien with Kael''s eyes,
-    no scar (kael_brother photo), PROCESSED | out: match cut the young eyes -> Kael''s scarred eye'
+  note: 'over the shoulder, the photo glow on Kael''s scar | then (c06_s029, close, under and after the line): he scrolls, a young alien with
+    Kael''s eyes, no scar (kael_brother photo), PROCESSED | out: match cut the young eyes -> Kael''s scarred eye'
   merged:
   - c06_s029
 - id: c06_s030
@@ -901,8 +914,8 @@
   sfx:
   - ui_hologram_flow
   music: grief_silence
-  note: 'the photos spread onto the map, each planet its own species, all tied by glowing lines to one Helix logo (anchor 3), one reveal per line | out:
-    the map dims to near black, then up on Kael'
+  note: 'the photos spread onto the map, each planet its own species, all tied by glowing lines to one Helix logo (anchor 3), one reveal per line
+    | out: the map dims to near black, then up on Kael'
 - id: c06_s032
   beat: '6.32'
   kind: dialogue
@@ -912,8 +925,8 @@
   shot: Close-up, Kael
   src: Kael's fist clenches; the crate under him splinters.
   fx_note: a white outline memory of Kael tearing the government blast door off (Part 4).
-  sfx_note: 'wood cracking. - Voice-over: KAEL: Forty years. I tore apart a government building looking for him. And he was in a shipping file the whole
-    time.'
+  sfx_note: 'wood cracking. - Voice-over: KAEL: Forty years. I tore apart a government building looking for him. And he was in a shipping file
+    the whole time.'
   transition: 'Match Cut: Kael''s eye closing becomes the hero''s eyes closing.'
   set: junk_corner
   size: close
@@ -945,8 +958,8 @@
   sfx:
   - room_crate_splinter
   music: grief_silence
-  note: 'first (c06_s031, medium, under the line start): Kael sits, the one-finger touch (callback c11_s007), Nox dims, Lyra''s hand | then close: a white
-    outline memory of Kael tearing the blast door (c04_s021) | out: match cut Kael''s eye closing -> the hero''s eyes closing'
+  note: 'first (c06_s031, medium, under the line start): Kael sits, the one-finger touch (callback c11_s007), Nox dims, Lyra''s hand | then close:
+    a white outline memory of Kael tearing the blast door (c04_s021) | out: match cut Kael''s eye closing -> the hero''s eyes closing'
   merged:
   - c06_s031
 - id: c06_s034
@@ -974,16 +987,17 @@
     - talk
     face: rage, frown, zigzag
     outfit: jumpsuit_417
-    note: jumpsuit worn (year 26); bracelet + 3 chain links on the left wrist; eyes close, open angry (brows drop, the mark catches the light); rises in
-      one motion, the crate springs up with a creak; turns his back on the photo wall, walks to Nox
+    note: jumpsuit worn (year 26); bracelet + 3 chain links on the left wrist; eyes close, open angry (brows drop, the mark catches the light);
+      rises in one motion, the crate springs up with a creak; turns his back on the photo wall, walks to Nox
+    build: toned
   fx:
   - pov_vignette
   text: null
   sfx:
   - room_crate_creak
   music: resolve
-  note: 'first (c06_s033, extreme close on the eyes, vignette clears at once); then medium: his long shadow across the tally-marked floor | out: whip-pan
-    to Nox'
+  note: 'first (c06_s033, extreme close on the eyes, vignette clears at once); then medium: his long shadow across the tally-marked floor | out:
+    whip-pan to Nox'
   merged:
   - c06_s033
 - id: c06_s035
@@ -1038,6 +1052,7 @@
     face: normal, frown, grim
     outfit: jumpsuit_417
     note: jumpsuit worn (year 26); bracelet + 3 chain links on the left wrist; pulls the cube out and holds it up in his fist
+    build: toned
   fx:
   - glow
   text: null
@@ -1082,12 +1097,12 @@
   - 'Kirito: I used to hope we would. Now we have to.'
   dur: 5.0
   shot: Close-up, the hero
-  src: he grips the cube tighter; the floor plate under his foot bends as he shifts his weight toward the far wall of the ring, where the station's core
-    glows. Kael stops laughing. Lyra slowly smiles. Nox swallows.
+  src: he grips the cube tighter; the floor plate under his foot bends as he shifts his weight toward the far wall of the ring, where the station's
+    core glows. Kael stops laughing. Lyra slowly smiles. Nox swallows.
   fx_note: a thin white outline ghost of an escape route draws itself for a second across the rings up to the hangar, then fades.
   sfx_note: 'a low swell, the plate creaking. - Voice-over: YOU: I used to hope we would. Now we have to.'
-  transition: 'Match Cut: his fist around the glowing cube becomes his hands gripping the edge of a car-sized reactor component, years later, as he lifts
-    it onto his shoulders in Part 7.'
+  transition: 'Match Cut: his fist around the glowing cube becomes his hands gripping the edge of a car-sized reactor component, years later,
+    as he lifts it onto his shoulders in Part 7.'
   set: junk_corner
   size: close
   camera: static
@@ -1100,8 +1115,9 @@
     - turn
     face: normal, frown, grim
     outfit: jumpsuit_417
-    note: jumpsuit worn (year 26); bracelet + 3 chain links on the left wrist; grips the cube tighter, the plate bends under his foot as he shifts toward
-      the core glow
+    note: jumpsuit worn (year 26); bracelet + 3 chain links on the left wrist; grips the cube tighter, the plate bends under his foot as he shifts
+      toward the core glow
+    build: toned
   - who: kael
     do:
     - stare
@@ -1125,5 +1141,5 @@
   - metal_plate_buckle
   - heartbeat_single
   music: resolve
-  note: 'a white outline escape route draws itself across the rings up to the hangar and fades; reaction beats on the three after "Now we have to." | out:
-    match cut his fist round the glowing cube -> his hands on a car-sized reactor component, Part 7'
+  note: 'a white outline escape route draws itself across the rings up to the hangar and fades; reaction beats on the three after "Now we have
+    to." | out: match cut his fist round the glowing cube -> his hands on a car-sized reactor component, Part 7'

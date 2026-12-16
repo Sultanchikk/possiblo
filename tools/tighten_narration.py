@@ -7,7 +7,7 @@ usage: python3 tools/tighten_narration.py film/<slug> [--max 0.15] [--min-silenc
 Every silence longer than --min-silence inside lines/nNN.mp3 is cut down to --max seconds. The untouched files are
 kept in lines/raw/ (never overwritten once there), and timing.json is remapped to the new times. Pauses before a
 dialogue line or a silent scene are added later at assembly (shot_table.py timing `gap`), so nothing is lost here.
-Safe to rerun: it always starts again from lines/raw/.
+Safe to rerun, and run it again after every re-voice: it always starts again from lines/raw/ and keeps fresh takes.
 """
 import sys, os, json, glob, shutil, subprocess
 import numpy as np
@@ -61,12 +61,27 @@ def main():
     keep, min_sil, db = opt('--max', 0.15), opt('--min-silence', 0.2), opt('--db', -50)   # -40 dB ate quiet short words
     ldir = os.path.join(fdir, 'lines'); rdir = os.path.join(ldir, 'raw'); os.makedirs(rdir, exist_ok=True)
     tpath = os.path.join(ldir, 'timing.json'); traw = os.path.join(rdir, 'timing.json')
+    cur = json.load(open(tpath, encoding='utf-8'))
     if not os.path.exists(traw): shutil.copy2(tpath, traw)
-    T = json.load(open(traw, encoding='utf-8'))
+    old = json.load(open(traw, encoding='utf-8'))
+    # After a re-voice, voice_gen rewrites timing.json for every file. A narrator file it re-voiced (its .align.json is
+    # newer than the raw copy) is a new raw take: copy it to raw/ and keep its fresh timing. For the other narrator files
+    # the fresh timing is wrong (measured on the tightened audio), so take theirs from raw/timing.json.
+    fresh = set()
+    for f in glob.glob(os.path.join(ldir, 'n[0-9][0-9].mp3')):
+        name = os.path.basename(f); raw = os.path.join(rdir, name); al = f[:-4] + '.align.json'
+        ral = os.path.join(rdir, os.path.basename(al))       # the alignment the raw copy was voiced with
+        new_take = os.path.exists(al) and os.path.exists(ral) and open(al).read() != open(ral).read()
+        if not os.path.exists(raw) or new_take:
+            shutil.copy2(f, raw); fresh.add(name)
+        if os.path.exists(al): shutil.copy2(al, ral)
+    isn = lambda t: t['file'].startswith('n') and t['file'][1:3].isdigit()
+    T = [t for t in cur if not isn(t) or t['file'] in fresh] + [t for t in old if isn(t) and t['file'] not in fresh]
+    T.sort(key=lambda t: (t['chunk'], t['line'], t['start']))
+    json.dump(T, open(traw, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     maps, total = {}, 0.0
     for f in sorted(glob.glob(os.path.join(ldir, 'n[0-9][0-9].mp3'))):
         name = os.path.basename(f); raw = os.path.join(rdir, name)
-        if not os.path.exists(raw): shutil.copy2(f, raw)
         x = load(raw)
         y, remap, cut, k = tighten(x, keep, min_sil, db)
         save(y, f); maps[name] = remap; total += cut

@@ -540,12 +540,11 @@
   fx:
   - impact_frame
   - freeze
-  - title_stamp
   - shockwave_ring
   - light_chain_burst
   - spark_rain
   - speed_lines
-  text: WHAT IF…
+  text: null
   sfx:
   - impact_bass_vacuum
   - ui_title_stamp
@@ -556,7 +555,8 @@
     s charge; 0.5 s the fists meet at exact frame centre: impact_frame 3 frames (inverted, radial lines from the contact); COLD-OPEN FREEZE 0.6
     s on the contact pose, desaturated, and "WHAT IF…" slams in as white hull-stencil letters above the fists with the stamp sound; unfreeze:
     the shockwave ring rolls out, the lamps burst in a chain both ways, glass rains with speed lines, total silence after the bass hit; the last
-    lamp dies to black. Same framing as c09_s012. [lead: dur 2.9 so timing (x0.7) lands at 2.0 s]'
+    lamp dies to black. Same framing as c09_s012. [lead: dur 2.9 so timing (x0.7) lands at 2.0 s] [user 2026-12-16: NO title text, no "WHAT IF…";
+    keep the freeze and the stamp hit only]'
 - id: c01_s013
   beat: '1.13'
   kind: narrator
