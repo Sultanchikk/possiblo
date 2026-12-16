@@ -149,6 +149,8 @@ const PLANETS = [], LINES = [], BEADS = [];
     const pm = new THREE.Mesh(new THREE.SphereGeometry(.03 + r() * .03, 12, 8), holoM(.6)); pm.position.copy(p); HE.add(pm); PLANETS.push(pm);
     const curve = new THREE.QuadraticBezierCurve3(earth.position.clone(), earth.position.clone().lerp(p, .5).add(V3(0, 0, .12)), p);
     const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(30)), holoL(.6)); HE.add(ln); LINES.push({ ln, curve }); } }
+{ const p = V3(.46, -.59, .55), pm = new THREE.Mesh(new THREE.SphereGeometry(.045, 12, 8), holoM(.6)); pm.position.copy(p); HE.add(pm); PLANETS.push(pm);   // the line toward the Broker's seat (he touches it in s025)
+  const curve = new THREE.QuadraticBezierCurve3(earth.position.clone(), earth.position.clone().lerp(p, .5).add(V3(0, 0, .1)), p); const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(30)), holoL(.6)); HE.add(ln); LINES.push({ ln, curve }); }
 const beadM = holoM(.95); for (let i = 0; i < 60; i++) { const b = new THREE.Mesh(new THREE.CapsuleGeometry(.006, .012, 3, 6).rotateX(Math.PI / 2), beadM); HE.add(b); BEADS.push(b); }
 const riot = new THREE.Mesh(new THREE.CircleGeometry(.03, 12), new THREE.MeshBasicMaterial({ color: 0xff5a3a, transparent: true, opacity: .9, depthWrite: false, blending: THREE.AdditiveBlending })); HE.add(riot);
 const holoText = (txt, w = .5, col2 = '#bffaff') => { const t2 = texCanvas(512, 96, (c, ww, hh) => { c.clearRect(0, 0, ww, hh); c.fillStyle = col2; c.font = 'bold 54px monospace'; c.textAlign = 'center'; c.fillText(txt, ww / 2, 68); });
@@ -183,7 +185,7 @@ function holoMode(mode, t, opt = {}) {
 // ================================================================ pose helpers (rig units; hands [forward, left, height] from the ground under the hip)
 const PX = ST.root.userData.pharmacyX;
 const stand = (x = 0, y = 0, e = {}) => P(Object.assign({ hz: .9, lean: .02, twist: 0, hp: 0, hx: x, hy: y, LF: [x + .06, y + .11], RF: [x - .06, y - .11], LH: [.05, .22, .72], RH: [.05, -.22, .72], cL: .3, cR: .3, stepH: .08, idle: 1 }, e));
-const seat = (x = 0, e = {}) => stand(x, 0, Object.assign({ _dz: .1, hz: .53, lean: .12, LF: [x + .42, .12], RF: [x + .42, -.12], LH: [.32, .2, .75], RH: [.32, -.2, .75], poleL: [1, .2, .3], poleR: [1, -.2, .3] }, e));
+const seat = (x = 0, e = {}) => stand(x, 0, Object.assign({ _dz: .1, hz: .53, lean: .12, LF: [x + .42, .12], RF: [x + .42, -.12], LH: [.32, .2, .75], RH: [.32, -.2, .75], poleL: [-.35, .55, -1], poleR: [-.35, -.55, -1] }, e));   /* elbows back, out and down: never forward (a forward pole reads as a broken arm) */
 const lieBack = (e = {}) => P(Object.assign({ air: 1, pitch: -1.5, hz: .6, lean: 0, twist: 0, hp: .15, LFa: [0, .1, -.84], RFa: [0, -.1, -.84], LH: [.0, .24, .72], RH: [.0, -.24, .72], cL: .4, cR: .4, idle: .3 }, e));
 const prone = (e = {}) => P(Object.assign({ _dz: .62, air: 1, pitch: 1.5, hz: .14, lean: 0, twist: 0, hp: -.1, hr: 0, hyw: 1.3, LFa: [0, .12, -.84], RFa: [0, -.12, -.84], LH: [-.1, .3, .2], RH: [-.1, -.3, .2], cL: .4, cR: .4, idle: .2 }, e));
 // walking / running along the home frame's +X: n steps from x0 with stride L and step time T; returns [keys, end time]
@@ -304,7 +306,7 @@ SD.c02_s002 = { sets: ['apt'], cast: [KO], light: 'bath',
     A.root.userData.faucetHandle.rotation.z = u * 2;
     const k = ease(u, 0, 1.5); return { eye: V3(4.7, 2.95, 1.72).lerp(V3(4.85, 2.92, 1.7), k), tgt: V3(5.99, 2.45, 1.5), lens: lerp(24, 29, k) }; } };
 // ---- s003: badge macro, whip out wide: sprint for the bus, leap on the step; the Helix tower and its ghost outline
-SD.c02_s003 = { sets: ['st'], cast: [KO, ...COM.slice(0, 6)], light: 'winter',
+SD.c02_s003 = { ride: true, sets: ['st'], cast: [KO, ...COM.slice(0, 6)], light: 'winter',
   init(sh) { home(KO, V3(-4.2, 4.7, .15), 0);
     const [R1, tE, xE] = steps(.75, 0, 14, .8, .132, true);
     sh.runEnd = tE; sh.runX = xE;
@@ -396,18 +398,18 @@ function queueKeys(sh, flinchAt = null) {
 }
 function kidOnShoulders(u, lift) {   // the kid sits on the father's shoulders (or is lifted from the ground)
   const J = rig('FA', story(T_NOW)), s = FAT.s, sh = J.neck.clone().multiplyScalar(s), ks = KID.s;
-  const ground = QUEUE(2).clone().add(V3(.35, -.2, 0)), top = sh.clone().add(V3(0, 0, .06));
+  const ground = QUEUE(2).clone().add(V3(.35, -.2, 0)), top = sh.clone().add(ap(J.Mc, -.2, 0, .16).multiplyScalar(s));
   const p = ground.clone().lerp(top, lift); HOME.KD = [V3(p.x / ks, p.y / ks, p.z / ks), Math.PI];
   KEYS.KD = [[0, P({ hz: lerp(.9, .25, lift), lean: lerp(.02, .1, lift), twist: 0, hp: 0, LF: lift > .5 ? [.25, .32] : [.06, .11], RF: lift > .5 ? [.25, -.32] : [-.06, -.11], LFz: lift * .2, RFz: lift * .2, LH: [.1, .25, lerp(.72, 1.25, lift)], RH: [.1, -.25, lerp(.72, 1.25, lift)], cL: .6, cR: .6, air: lift > .5 ? 1 : 0, LFa: [.32, .3, -.25], RFa: [.32, -.3, -.25] })]];
 }
-SD.c02_s008 = { sets: ['st'], cast: [COM[0], COM[1], COM[2], COM[3], COM[4], COM[5], COM[6], FAT, KID, KO], light: 'winter',
+SD.c02_s008 = { contact: [['FA', 'KD']], sets: ['st'], cast: [COM[0], COM[1], COM[2], COM[3], COM[4], COM[5], COM[6], FAT, KID, KO], light: 'winter',
   init(sh) { queueKeys(sh); },
   pre(u) { kidOnShoulders(u, ease(u, .45, 1.1)); },
   frame(u, t) { EK.ride(P3.cup, KO.o.glR, [.02, .03, .0], [0, -Math.PI / 2, 0]); P3.cup.visible = true;
     return { eye: V3(PX + 1.6 + u * 1.2, 2.6, 1.5), tgt: V3(PX + 3.4 + u * 1.2, 6.5, 2.4), lens: 20 }; },
   post(u, t) { [COM[0], COM[1], FAT, COM[3], KO, COM[4]].forEach((c, i) => puff(headOf(c).add(V3(-.25, 0, -.05)), t + i * .3, i + 2)); } };
 // ---- s009: the limo glides past in slow motion; the Director behind the tinted glass; the queue flinches
-SD.c02_s009 = { sets: ['st'], cast: [COM[0], COM[1], COM[2], COM[3], COM[4], COM[5], COM[6], FAT, KID, KO, DIR], light: 'winter',
+SD.c02_s009 = { contact: [['FA', 'KD']], sets: ['st'], cast: [COM[0], COM[1], COM[2], COM[3], COM[4], COM[5], COM[6], FAT, KID, KO, DIR], light: 'winter',
   init(sh) { queueKeys(sh, 1.0); },
   pre(u, t) { kidOnShoulders(u, 1);
     const x = PX - 8 + 5.2 * u; LIMO.root.position.set(x, 2.0, 0); LIMO.drive(x, 0); LIMO.root.updateMatrixWorld(true);
@@ -501,14 +503,14 @@ SD.c02_s018 = { sets: ['top', 'dir'], cast: [KO, DIR, SCI], light: 'top', holo: 
 // ---- s019: "Hold it.": a manicured hand flat on the glass; the crates freeze mid-turn
 SD.c02_s019 = { sets: ['dir'], cast: [DIR], light: 'dir', holo: 'crates',
   init(sh) { home(DIR, DOW(0, 4.95), -Math.PI / 2); const b = seat(0, { lean: .05, hp: .1, RH: [.35, -.15, .9], LH: [.35, .15, .9] });
-    sh.K = { D: at0(sh, [[0, b], [.12, add(b, { wL: wT(DIR, DOW(-.32, 4.28, .79), 1), cL: 0, lean: .12 }), 'in'], [1.5, add(b, { wL: wT(DIR, DOW(-.32, 4.28, .79), 1), cL: 0, lean: .12 })]]) }; },
+    sh.K = { D: at0(sh, [[0, b], [.12, add(b, { wL: wT(DIR, DOW(-.2, 4.5, .79), 1), cL: 0, lean: .3 }), 'in'], [1.5, add(b, { wL: wT(DIR, DOW(-.2, 4.5, .79), 1), cL: 0, lean: .3 })]]) }; },
   frame(u, t, sh) { holoMode('crates', t, { frozen: sh.t0 + .15, face: V3(-.4, -1, 0) }); return { eye: DOW(-.72, 3.55, 1.12), tgt: DOW(-.22, 4.2, .86), lens: 36 }; } };
 // ---- s020: "Hold it? People are-": the grey finger jabs the frozen hologram; the crates scatter
 SD.c02_s020 = { sets: ['dir'], cast: [DIR, SCI], light: 'dir', holo: 'crates',
   init(sh) { home(DIR, DOW(0, 4.95), -Math.PI / 2); home(SCI, DOW(-.78, 3.3), Math.PI / 2 - .45);
     sh.K = { D: at0(sh, [[0, seat(0, { lean: .02, hp: .05, LH: [.38, .15, .9], RH: [.38, -.15, .9] })]]),
       SC: at0(sh, [[0, stand(0, 0, { RH: [.3, -.12, 1.1], cR: .6, hp: .05, LH: [.2, .15, .95], cL: .7 })], [.5, stand(0, 0, { RH: [.25, -.18, 1.25], cR: .9, ixR: 1, lean: .05, LH: [.2, .15, .95], cL: .7 }), 'out'],
-        [.7, stand(0, 0, { wR: wT(SCI, DOW(-.12, 3.98, 1.2), 1), cR: .9, ixR: 1, lean: .2, LH: [.2, .15, .95], cL: .7 }), 'snap'], [2.24, stand(0, 0, { wR: wT(SCI, DOW(-.14, 3.96, 1.2), 1), cR: .9, ixR: 1, lean: .22, hp: -.05, LH: [.2, .15, .95], cL: .7 })]]) }; },
+        [.7, stand(0, 0, { wR: wT(SCI, DOW(-.38, 3.78, 1.2), 1), cR: .9, ixR: 1, lean: .2, LH: [.2, .15, .95], cL: .7 }), 'snap'], [2.24, stand(0, 0, { wR: wT(SCI, DOW(-.4, 3.76, 1.2), 1), cR: .9, ixR: 1, lean: .22, hp: -.05, LH: [.2, .15, .95], cL: .7 })]]) }; },
   frame(u, t, sh) { holoMode('crates', t, { frozen: shotT('c02_s019').t0 + .15, scatter: ease(u, .7, 1.4), glitch: u > .7 && u < 1.6, face: V3(.6, -1, 0) }); return { eye: DOW(1.05, 2.55, 1.45), tgt: DOW(-.32, 3.85, 1.12), lens: 25 }; } };
 // ---- s021: revenue +400 %; the chart pierces the hologram's ceiling; he leans back and smiles at it like at a child's drawing
 SD.c02_s021 = { sets: ['dir'], cast: [DIR], light: 'dir', holo: 'chart',
@@ -546,10 +548,10 @@ SD.c02_s024 = { sets: ['dir'], cast: [DIR, BRK], light: 'dir', holo: 'earth',
 // ---- s025: "And the human allocation for next quarter?": a finger on a line; tiny people flow along it like beads
 SD.c02_s025 = { sets: ['dir'], cast: [BRK, DIR], light: 'dir', holo: 'earth',
   init(sh) { home(BRK, DOW(.7, 2.92), Math.PI / 2 - .25); home(DIR, DOW(0, 4.95), -Math.PI / 2);
-    const L = LINES[3].curve.getPoint(.55).clone().applyMatrix4(HOLO.matrixWorld);
-    sh.K = { B: at0(sh, [[0, seat(0, { hz: .45, lean: .2, LH: [.5, .15, .78], RH: [.5, -.15, .8], LF: [.5, .14], RF: [.5, -.14] })], [.6, seat(0, { hz: .45, lean: .32, LH: [.5, .15, .78], wR: wT(BRK, L, 1), cR: .2, LF: [.5, .14], RF: [.5, -.14] }), 'io'], [2.76, seat(0, { hz: .45, lean: .32, LH: [.5, .15, .78], wR: wT(BRK, L, 1), cR: .2, LF: [.5, .14], RF: [.5, -.14] })]]),
+    DO.root.updateMatrixWorld(true); const li = LINES.length - 1, L = LINES[li].curve.getPoint(.95).applyMatrix4(HOLO.matrixWorld); sh.li = li;
+    sh.K = { B: at0(sh, [[0, seat(0, { hz: .45, lean: .2, LH: [.5, .15, .78], RH: [.5, -.15, .8], LF: [.5, .14], RF: [.5, -.14] })], [.6, seat(0, { hz: .52, lean: .48, LH: [.5, .15, .78], wR: wT(BRK, L, 1), cR: .2, LF: [.5, .14], RF: [.5, -.14] }), 'io'], [2.76, seat(0, { hz: .52, lean: .48, LH: [.5, .15, .78], wR: wT(BRK, L, 1), cR: .2, LF: [.5, .14], RF: [.5, -.14] })]]),
       D: at0(sh, [[0, seat(0, { lean: -.15, LH: [.25, .2, .95], RH: [.25, -.2, .95] })]]) }; sh.L = L; },
-  frame(u, t, sh) { holoMode('earth', t, { flow: .7, line: 3, alloc: u > .8, face: V3(.3, -1, 0) }); const k = ease(u, 0, 2.76); return { eye: DOW(1.25, 3.3, 1.3).lerp(DOW(1.05, 3.55, 1.28), k), tgt: sh.L.clone(), lens: lerp(30, 38, k) }; } };
+  frame(u, t, sh) { holoMode('earth', t, { flow: .7, line: sh.li, alloc: u > .8, face: V3(.3, -1, 0) }); const k = ease(u, 0, 2.76); return { eye: DOW(1.75, 3.95, 1.5).lerp(DOW(1.6, 3.9, 1.48), k), tgt: sh.L.clone().add(V3(0, -.1, 0)), lens: lerp(28, 34, k) }; } };
 // ---- s026: "Raise it twelve percent. Start with the ones nobody will look for.": he types +12 % without looking; the flow thickens
 SD.c02_s026 = { sets: ['dir'], cast: [DIR], light: 'dir', holo: 'earth',
   init(sh) { home(DIR, DOW(0, 4.95), -Math.PI / 2); const b = seat(0, { lean: -.06, hp: -.08, LH: [.3, .18, .92] });
@@ -583,20 +585,20 @@ SD.c02_s029 = { sets: ['top', 'dir'], cast: [KO, DIR, BRK], light: 'top', holo: 
     const k = ease(u, .72, .9); return { hideK: true, eye: headOf(KO).add(V3(0, .26, -.02)), tgt: DOW(-.35, 4.9, 1.3).lerp(DOW(-.35, 4.9, 1.45), k), lens: 30 }; },
   post(u) { if (u > .72) vign(.8); } };
 // ---- s031: the chase: he sprints; two guards burst out; duck under the grab, palm on the chest, shove; both into the glass, spiderweb
-SD.c02_s031 = { sets: ['top'], cast: [KO, ...SEC], light: 'alarm',
-  init(sh) { home(KO, V3(19.6, .1, 0), 0); home(SEC[0], V3(22.45, -1.05, 0), Math.PI / 2 + .6); home(SEC[1], V3(22.9, -1.35, 0), Math.PI / 2 + .9);
-    const [R, tE, xE] = steps(0, 0, 4, .75, .11, true);
-    const dip = stand(3.0, 0, { hz: .55, lean: .9, hp: -.3, LF: [3.3, .14], RF: [2.6, -.14], LH: [.3, .3, .8], RH: [-.2, -.3, .8], cL: .7, cR: .7 });
-    const palm = stand(3.55, 0, { hz: .72, lean: .5, twist: -.4, LF: [3.75, .12], RF: [3.15, -.14], wR: [23.3, -.62, 1.3, 1], cR: 0, puR: 0, wfR: .5, LH: [-.2, .3, .9] });
-    const [R2] = steps(1.05, 3.6, 4, .75, .11, true);
-    sh.K = { K: at0(sh, [[0, stand(0, 0, { hz: .82, lean: .42 })], ...R, [.5, dip, 'out'], [.62, add(dip, { hx: 3.2 })], [.78, palm, 'snap'], [.92, add(palm, { lean: .55 })], ...R2]),
-      H0: at0(sh, [[0, stand(0, 0, { lean: .1 })], [.25, stand(.5, 0, { lean: .35, LH: [.5, .2, 1.25], RH: [.55, -.15, 1.3], cL: .6, cR: .6 }), 'out'], [.55, stand(.7, 0, { lean: .5, LH: [.62, .15, 1.15], RH: [.66, -.15, 1.2], cL: .9, cR: .9 })], [.86, stand(.72, 0, { lean: .45, LH: [.62, .15, 1.15], RH: [.66, -.15, 1.2] })],
-        [1.05, stand(.1, 0, { lean: -.6, hz: .65, hp: .4, LH: [-.2, .45, 1.4], RH: [-.2, -.45, 1.4], cL: 0, cR: 0 }), 'out'], [1.55, stand(-.1, 0, { lean: -.4, hz: .4, hp: .3, LH: [-.3, .45, .7], RH: [-.3, -.45, .7] })]]),
-      H1: at0(sh, [[0, stand(0, 0, { lean: .1 })], [.3, stand(.4, 0, { lean: .3, LH: [.5, .2, 1.25], RH: [.5, -.2, 1.25], cL: .6, cR: .6 }), 'out'], [.78, stand(.5, 0, { lean: .3, LH: [.5, .2, 1.25], RH: [.5, -.2, 1.25] })],
-        [.98, stand(-.5, 0, { lean: -.7, hz: .7, hp: .5, LH: [-.2, .5, 1.5], RH: [-.2, -.5, 1.5], cL: 0, cR: 0 }), 'out'], [1.55, stand(-.75, 0, { lean: -.5, hz: .45, hp: .35, LH: [-.3, .45, .7], RH: [-.3, -.45, .7] })]]) }; },
+SD.c02_s031 = { contact: [['K', 'H1']], sets: ['top'], cast: [KO, ...SEC], light: 'alarm',
+  init(sh) { home(KO, V3(19.6, -.15, 0), 0); home(SEC[0], V3(22.55, -1.42, 0), Math.PI / 2 + .6); home(SEC[1], V3(23.1, -1.4, 0), Math.PI / 2 + .9);
+    const [R, tE, xE] = steps(0, 0, 3, .75, .11, true);
+    const dip = stand(2.6, .18, { hz: .55, lean: .9, hp: -.3, LF: [2.9, .32], RF: [2.2, .04], LH: [.3, .3, .8], RH: [-.2, -.3, .8], cL: .7, cR: .7 });
+    const palm = stand(3.0, -.4, { hz: .72, lean: .5, twist: -.4, LF: [3.2, -.28], RF: [2.6, -.52], wR: [22.72, -.93, 1.36, 1], cR: 0, puR: 0, wfR: .5, LH: [-.2, .3, .9] });
+    const [R2] = steps(1.05, 3.1, 4, .75, .11, true);
+    sh.K = { K: at0(sh, [[0, stand(0, 0, { hz: .82, lean: .42 })], ...R, [.45, dip, 'out'], [.62, add(dip, { hx: 2.8, LF: [3.0, .32], RF: [2.5, .04] })], [.78, palm, 'snap'], [.92, add(palm, { lean: .55 })], [1.05, stand(3.1, 0, { hz: .82, lean: .42 })], ...R2]),
+      H0: at0(sh, [[0, stand(0, 0, { lean: .1 })], [.4, stand(.5, 0, { lean: .35, LH: [.5, .2, 1.45], RH: [.55, -.15, 1.5], cL: .6, cR: .6 }), 'out'], [.6, stand(.6, 0, { lean: .5, LH: [.62, .15, 1.4], RH: [.66, -.15, 1.45], cL: .9, cR: .9 })], [.76, stand(.6, 0, { lean: .4, LH: [.6, .15, 1.3], RH: [.62, -.15, 1.3] })],
+        [1.05, stand(.0, 0, { lean: -.6, hz: .65, hp: .4, LH: [-.2, .45, 1.4], RH: [-.2, -.45, 1.4], cL: 0, cR: 0 }), 'out'], [1.55, stand(-.2, 0, { lean: -.4, hz: .4, hp: .3, LH: [-.3, .45, .7], RH: [-.3, -.45, .7] })]]),
+      H1: at0(sh, [[0, stand(0, 0, { lean: .1 })], [.35, stand(0, 0, { lean: .1 })], [.6, stand(.4, 0, { lean: .3, LH: [.5, .2, 1.25], RH: [.5, -.2, 1.25], cL: .6, cR: .6 }), 'out'], [.78, stand(.4, 0, { lean: .3, LH: [.5, .2, 1.25], RH: [.5, -.2, 1.25] })],
+        [.98, stand(-.45, 0, { lean: -.7, hz: .7, hp: .5, LH: [-.2, .5, 1.5], RH: [-.2, -.5, 1.5], cL: 0, cR: 0 }), 'out'], [1.55, stand(-.65, 0, { lean: -.5, hz: .45, hp: .35, LH: [-.3, .45, .7], RH: [-.3, -.45, .7] })]]) }; },
   pre(u) { TP.root.userData.sideDoor.rotation.z = -1.6 * ease(u, .15, .32); TP.root.userData.alarm.intensity = 25 * (.5 + .5 * Math.sin(T_NOW * 12)); },
   frame(u, t) { const hip = rig('K', story(t)).hip; return { eye: V3(Math.min(hip.x, 21.5) - 2.0, 1.35, 1.5), tgt: V3(Math.min(hip.x, 21.5) + 1.5, -.9, 1.0), lens: 16, speed: .45 }; },
-  post(u, t, sh) { if (u > .78 && u < 1.0) FX.impactFrame(t, { t0: sh.t0 + .8, at: V3(23.25, -.6, 1.3) });
+  post(u, t, sh) { if (u > .78 && u < 1.0) FX.impactFrame(t, { t0: sh.t0 + .8, at: V3(22.66, -1.0, 1.36) });
     if (u > .95) { const c = toXY(V3(22.6, -1.58, 1.3)); g.save(); g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 3; const r = rng(7), k = ease(u, .95, 1.15); for (let i = 0; i < 14; i++) { const a = r() * 6.283; let x = c[0], y = c[1]; g.beginPath(); g.moveTo(x, y); for (let j = 0; j < 5; j++) { x += Math.cos(a + (r() - .5) * .5) * 50 * k; y += Math.sin(a + (r() - .5) * .5) * 50 * k; g.lineTo(x, y); } g.stroke(); }
       for (let rr = 1; rr < 4; rr++) { g.beginPath(); g.arc(c[0], c[1], rr * 60 * k, 0, 6.283); g.stroke(); } g.restore(); }
     if (u < .5) { const pts = []; for (let i = 0; i <= 20; i++) { const x = 20.0 + i * .24; pts.push(V3(x, .1 - .4 * Math.sin(i / 20 * Math.PI) * (i > 10 ? 1 : 0), .9 - .3 * Math.sin(i / 20 * Math.PI))); } g.save(); g.setLineDash([12, 10]); ghost(pts, ease(u, 0, .45), false, 3); g.restore(); } } };
@@ -624,61 +626,123 @@ SD.c02_s035 = { sets: ['apt'], cast: [KO], light: 'night',
     const k = ease(u, 2.3, 4.74); return { hideK: u < 3.95, eye: V3(.72, 1.02, 1.08).lerp(V3(.7, .96, 1.06), k), tgt: V3(.62, .62, .9), lens: lerp(30, 36, k) }; },
   post(u) { if (u > 3.85 && u < 4.6) { const s = toXY(V3(.62, .66, .98)), k = ease(u, 3.85, 4.5); g.save(); g.translate(s[0] + k * 900, s[1] - k * 500); g.rotate(-.5); g.fillStyle = '#fff'; g.strokeStyle = '#2a6fd6'; g.lineWidth = 5; g.beginPath(); g.moveTo(-40, 0); g.lineTo(40, -20); g.lineTo(-10, 25); g.closePath(); g.fill(); g.stroke(); g.restore(); } } };
 // ---- s036: "That feeling lasts until 6 AM.": he lies back; the clock rolls through the night 1:12... 3:40... 5:59... 6:00
-SD.c02_s036 = { sets: ['apt'], cast: [KO], light: 'night',
+SD.c02_s036 = { sleep: true, sets: ['apt'], cast: [KO], light: 'night',
   init(sh) { home(KO, V3(1.49, 2.85, 0), 0); sh.K = { K: at0(sh, [[0, lieBack({ hp: .2, hr: -.3, RH: [.05, -.24, .75], LH: [.2, .2, .82] })]]) }; },
   frame(u, t) { const c = A.root.userData.clock; c.position.set(.68, 2.26, .5); c.rotation.set(0, 0, 0); P3.phone.visible = true; P3.phone.position.set(.85, 2.18, .505); P3.phone.rotation.set(0, 0, .4); phoneScreen('off', 0, t); P3.phoneScreen.material.color.setHex(0x111216);
     const seq = ['1:12', '2:07', '3:40', '4:26', '5:31', '5:59', '6:00']; apartmentClock(A, seq[Math.min(6, Math.floor(ease(u, .2, 2.0) * 6.99))]);
     return { eye: V3(1.12, 1.72, 1.1), tgt: V3(.85, 2.55, .58), lens: 27 }; } };
 // ---- s037: 6:00; he opens the door half asleep; the squad floods in; flashlights make a white cage; "Hands behind your head! Now!"
 const SQUAD = [OFF, ...SWAT];
-function squadKeys(sh, phase) {   // the squad's entry: positions over time in the flat (door at x 2.7..3.6, y 0)
-  const spots = [[3.0, 1.25], [3.6, .75], [2.4, .9], [3.9, 1.5], [2.0, 1.6], [3.3, 2.1]];
-  SQUAD.forEach((c, i) => { const [x, y] = spots[i], from = V3(3.15 + (i % 2) * .3, -.9 - i * .45, 0), to = V3(x, y, 0), d = to.clone().sub(from), yaw = Math.atan2(d.y, d.x);
-    home(c, from, yaw); const n = Math.max(2, Math.round(d.length() / .55)), L = d.length() / n, aim = { LH: [.55, -.02, 1.22], RH: [.25, -.12, 1.15], cL: .8, cR: .9, lean: .12, hp: .05 };
-    const tIn = phase === 'enter' ? .3 + i * .12 : -9; const [Wk, tE, xE] = steps(tIn, 0, n, L, .22, false, aim);
-    sh.K[c.who] = at0(sh, phase === 'enter' ? [[0, stand(0, 0, aim)], ...Wk] : [[0, stand(xE, 0, aim)]]); sh['end' + c.who] = xE; });
+function squadKeys(sh, phase) {   // the squad's entry through the door (x 2.7..3.6, y 0), one by one, each to its own spot with a real gap (>= 0.8 m)
+  const spots = [[3.15, .35], [2.3, .5], [3.9, .5], [1.75, 1.05], [3.95, 1.12], [2.85, -.35]];
+  SQUAD.forEach((c, i) => { const [x, y] = spots[i], from = V3(3.15, -1.2 - i * .9, 0), to = V3(x, y, 0), d = to.clone().sub(from), yaw = Math.atan2(d.y, d.x);
+    home(c, from, yaw); const n = Math.max(2, Math.round(d.length() / .55)), L = d.length() / n, aim = { LH: [.55, -.02, 1.22], RH: [.25, -.12, 1.15], cL: .8, cR: .9, lean: .12, hp: .05, noLife: true };
+    const tIn = phase === 'enter' ? .6 + i * .28 : -9; const [Wk, tE, xE] = steps(tIn, 0, n, L, .2, false, aim);
+    sh.K[c.who] = at0(sh, phase === 'enter' ? [[0, stand(0, 0, aim)], ...Wk] : [[0, stand(xE, 0, aim)]]); sh['end' + c.who] = xE; sh['yaw' + c.who] = yaw; sh['spot' + c.who] = to; });
 }
 SD.c02_s037 = { sets: ['apt'], cast: [KS, ...SQUAD], light: 'raid',
   init(sh) { home(KS, V3(3.15, .62, 0), -Math.PI / 2);
-    sh.K = { KS: at0(sh, [[0, stand(0, 0, { hp: .2, slump: .3, RH: [.35, -.05, 1.0], cR: .8 })], [.6, stand(0, 0, { hp: .15, slump: .2, RH: [.35, .15, 1.0], cR: .8 })], [.95, stand(-.25, 0, { hp: -.15, lean: -.1, LF: [-.25, .11], RF: [-.4, -.11], RH: [.25, -.2, 1.35], LH: [.2, .25, 1.35], cR: .2, cL: .2 }), 'out'], [2.4, stand(-.4, 0, { hp: -.1, lean: -.08, LF: [-.35, .11], RF: [-.5, -.11], RH: [.25, -.22, 1.4], LH: [.2, .25, 1.4], cR: .1, cL: .1 })]]) };
+    const [Bk] = steps(.8, -.25, 3, -.25, .4, false, { hp: -.12, lean: -.1, RH: [.25, -.22, 1.38], LH: [.2, .25, 1.38], cR: .15, cL: .15 });
+    sh.K = { KS: at0(sh, [[0, stand(0, 0, { hp: .2, slump: .3, RH: [.35, -.05, 1.0], cR: .8 })], [.6, stand(0, 0, { hp: .15, slump: .2, RH: [.35, .15, 1.0], cR: .8 })], [.8, stand(-.25, 0, { hp: -.15, lean: -.1, LF: [-.25, .11], RF: [-.4, -.11], RH: [.25, -.2, 1.35], LH: [.2, .25, 1.35], cR: .2, cL: .2 }), 'out'], ...Bk, [2.4, stand(-1.0, 0, { hp: -.1, lean: -.08, LF: [-.95, .11], RF: [-1.05, -.11], RH: [.25, -.22, 1.4], LH: [.2, .25, 1.4], cR: .1, cL: .1 })]]) };
     squadKeys(sh, 'enter'); },
   pre(u) { A.root.userData.door.rotation.z = 1.45 * ease(u, .25, .75); },
   frame(u, t) { const sh2 = .03 * Math.sin(t * 13) + .02 * Math.sin(t * 29); return { eye: V3(1.25 + sh2, 2.55, 1.62 + sh2), tgt: V3(3.05, .3, 1.35), lens: 22, roll: sh2 * .5 }; } };
 // ---- s038: "Wait, wait! I'm the one who sent you the video!": hands up, palms out, back to the wall; they keep coming
 SD.c02_s038 = { sets: ['apt'], cast: [KS, ...SQUAD], light: 'raid',
-  init(sh) { home(KS, V3(2.75, 1.55, 0), -Math.PI / 2 - .3);
+  init(sh) { home(KS, V3(3.15, 1.62, 0), -Math.PI / 2);
     const up = stand(0, 0, { hp: .05, LH: [.18, .3, 1.55], RH: [.18, -.3, 1.55], cL: 0, cR: 0, puL: 0, puR: 0, wfL: -.4, wfR: -.4 });
     const [Bk] = steps(.3, 0, 4, -.25, .55, false, { LH: [.18, .3, 1.55], RH: [.18, -.3, 1.55], cL: 0, cR: 0, hp: .05, lean: -.08 });
     sh.K = { KS: at0(sh, [[0, up], ...Bk, [3.44, stand(-1.0, 0, { hp: .08, lean: -.12, LH: [.14, .32, 1.6], RH: [.14, -.32, 1.6], cL: 0, cR: 0, LF: [-.95, .11], RF: [-1.05, -.11] })]]) };
-    squadKeys(sh, 'hold'); SQUAD.forEach((c, i) => { const e = sh['end' + c.who]; const aim = { LH: [.55, -.02, 1.22], RH: [.25, -.12, 1.15], cL: .8, cR: .9, lean: .12, hp: .05 }; const [Wk] = steps(.3 + i * .1, e, 3, .3, .45, false, aim); sh.K[c.who] = at0(sh, [[0, stand(e, 0, aim)], ...Wk]); }); },
-  frame(u, t) { const h = headOf(KS); return { eye: V3(3.05, .55, 1.68), tgt: h.clone().add(V3(0, 0, -.25)), lens: 30 }; } };
+    squadKeys(sh, 'hold'); SQUAD.forEach((c, i) => { const e = sh['end' + c.who]; const aim = { LH: [.55, -.02, 1.22], RH: [.25, -.12, 1.15], cL: .8, cR: .9, lean: .12, hp: .05, noLife: true }; const adv = [2, 2, 0, 2, 0, 0][i]; const [Wk] = steps(.3 + i * .1, e, adv, .25, .5, false, aim); sh.K[c.who] = at0(sh, [[0, stand(e, 0, aim)], ...Wk]); }); },
+  frame(u, t) { const h = headOf(KS); return { eye: V3(1.8, 1.7, 1.62), tgt: h.clone().add(V3(.1, -.35, -.3)), lens: 24 }; } };
 // ---- s039: "They know.": slammed to the floor; the clock bounces off the nightstand by his face; the silver patch on the officer's sleeve
-SD.c02_s039 = { sets: ['apt'], cast: [KS, OFF], light: 'raid',
-  init(sh) { home(KS, V3(1.55, 2.02, 0), Math.PI); home(OFF, V3(2.05, 1.55, 0), Math.PI - .5);
+SD.c02_s039 = { noDots: true, contact: [['KS', 'O']], sets: ['apt'], cast: [KS, OFF], light: 'raid',
+  init(sh) { home(KS, V3(1.55, 2.02, 0), Math.PI); home(OFF, V3(1.92, 1.72, 0), Math.PI - .5);
     sh.K = { KS: at0(sh, [[0, stand(0, 0, { hz: .7, lean: .9, hp: -.3, LH: [.3, .3, .9], RH: [.3, -.3, .9] })], [.12, prone({ LH: [-.05, .32, .22], RH: [-.05, -.32, .22] }), 'in'], [1.5, prone({ LH: [-.05, .32, .2], RH: [-.05, -.32, .2] })]]),
       O: at0(sh, [[0, stand(0, 0, { lean: .7, hz: .75, LH: [.55, .1, 1.0], RH: [.5, -.15, 1.0], cL: .1, cR: .1 })], [.14, stand(0, 0, { hz: .48, lean: .55, LF: [.25, .2], RF: [-.35, -.15], wL: wT(OFF, V3(1.75, 2.0, .3), 1), cL: 0, wR: wT(OFF, V3(2.0, 2.15, .3), 1), cR: 0 }), 'in'], [1.5, stand(0, 0, { hz: .46, lean: .58, LF: [.25, .2], RF: [-.35, -.15], wL: wT(OFF, V3(1.75, 2.0, .28), 1), cL: 0, wR: wT(OFF, V3(2.0, 2.15, .28), 1), cR: 0 })]]) };
     OFF.rifleOn = false; },
   frame(u, t, sh) { const c = A.root.userData.clock; const k = u - .14; let p = V3(.68, 2.26, .5), rz = 0;
-    if (k > 0) { if (k < .3) { const v = k / .3; p = V3(.68, 2.26, .5).lerp(V3(.72, 1.98, 0), v); p.z = lerp(.5, 0, v * v) + .15 * Math.sin(Math.PI * v); rz = v * 3; } else if (k < .5) { const v = (k - .3) / .2; p = V3(.72, 1.98, 0).lerp(V3(.74, 1.9, 0), v); p.z = .08 * Math.sin(Math.PI * v); rz = 3 + v; } else { p = V3(.74, 1.9, 0); rz = 4; } }
+    if (k > 0) { if (k < .3) { const v = k / .3; p = V3(.68, 2.26, .5).lerp(V3(.6, 1.9, 0), v); p.z = lerp(.5, 0, v * v) + .15 * Math.sin(Math.PI * v); rz = v * 3; } else if (k < .5) { const v = (k - .3) / .2; p = V3(.6, 1.9, 0).lerp(V3(.55, 1.78, 0), v); p.z = .08 * Math.sin(Math.PI * v); rz = 3 + v; } else { p = V3(.55, 1.78, 0); rz = 4; } }
     c.position.copy(p); c.rotation.set(0, 0, rz); apartmentClock(A, '6:01');
     { const h = headOf(KS); return { eye: h.clone().add(V3(-.05, -.75, .04)), tgt: h.clone().add(V3(.15, 0, 0)), lens: 26 }; } },
   post(u, t, sh) { if (u > .1 && u < .7) FX.impactFrame(t, { t0: sh.t0 + .12, at: V3(1.0, 2.05, .1), shake: 16 }); } };
 // ---- s040: "That's why they're here.": the cuffs close, one wrist, then the other; the chain pulls tight (anchor 1's origin)
-SD.c02_s040 = { sets: ['apt'], cast: [KS, OFF], light: 'raid',
-  init(sh) { home(KS, V3(1.55, 2.02, 0), Math.PI); home(OFF, V3(2.05, 1.55, 0), Math.PI - .5);
+SD.c02_s040 = { noDots: true, contact: [['KS', 'O']], sets: ['apt'], cast: [KS, OFF], light: 'raid',
+  init(sh) { home(KS, V3(1.55, 2.02, 0), Math.PI); home(OFF, V3(1.78, 1.88, 0), Math.PI - .5);
     const back = prone({ LH: [.25, .08, .3], RH: [.25, -.08, .3], cL: .6, cR: .6, prL: .5, prR: .5, poleL: [0, 1, 1], poleR: [0, -1, 1] });
     sh.K = { KS: at0(sh, [[0, back], [.7, add(back, { LH: [.25, .05, .32], RH: [.25, -.05, .32] })], [1.0, add(back, { LH: [.24, .04, .32], RH: [.24, -.04, .32] }), 'snap']]),
-      O: at0(sh, [[0, stand(0, 0, { hz: .46, lean: .6, LF: [.25, .2], RF: [-.35, -.15], LH: [.5, .2, .55], RH: [.5, -.1, .55], cL: .7, cR: .7 })]]) };
+      O: at0(sh, [[0, stand(0, 0, { hz: .4, lean: .72, LF: [.25, .2], RF: [-.35, -.15], LH: [.48, .2, .6], RH: [.48, -.1, .6], cL: .7, cR: .7 })]]) };
     OFF.rifleOn = false; },
   frame(u, t) { const J = rig('KS', story(t)); P3.cuffs.visible = true;
     const wl = wpos(KS.o.glL), wr = wpos(KS.o.glR), dL = J.wrL.clone().sub(J.elL).normalize(), dR = J.wrR.clone().sub(J.elR).normalize();
     const cl = (m, p, d, k) => { m.position.copy(p).addScaledVector(d, -.045); m.quaternion.setFromUnitVectors(ZUP, d); m.scale.setScalar(lerp(1.6, 1, outE(k))); m.visible = k > 0; };
     cl(P3.cuffL, wl, dL, ease(u, .25, .38)); cl(P3.cuffR, wr, dR, ease(u, .7, .83));
     P3.chain.forEach((l, i) => { l.position.copy(P3.cuffL.position.clone().lerp(P3.cuffR.position, (i + .5) / 4)).add(V3(0, 0, -.02 * Math.sin(Math.PI * (i + .5) / 4) * (1 - ease(u, .95, 1.05)))); l.rotation.set(i % 2 ? Math.PI / 2 : 0, 0, 0); l.visible = u > .7; });
-    const mid = wl.clone().lerp(wr, .5); KS.o.fslL.visible = KS.o.fslR.visible = false; return { eye: mid.clone().add(V3(.05, -.32, .62)), tgt: mid, lens: 34 }; },
+    const mid = wl.clone().lerp(wr, .5); KS.o.slvL.visible = KS.o.slvR.visible = false; return { eye: mid.clone().add(V3(.05, .62, .5)), tgt: mid, lens: 32 }; },
   post(u) { if (u > 1.2 && u < 1.27) { const p = toXY(wpos(KS.o.glL)); g.save(); g.strokeStyle = '#fff'; g.lineWidth = 3; g.shadowColor = '#cfe8ff'; g.shadowBlur = 12; g.beginPath(); g.ellipse(p[0], p[1], 90, 50, .3, 0, 7); g.stroke(); g.restore(); } } };
 
+// ================================================================ life (docs/MOTION_RULES.md STILL rule): nobody stands frozen
+// Every visible person gets a seeded, slow inner life on top of its keys: the head looks around in small held steps (eye line first,
+// eased in 0.35 s, held 1.8-3.2 s), the weight shifts, the free hands drift. Pure function of (who, t): stills and parallel renders agree.
+const lifeHash = (n, s) => { const x = Math.sin(n * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
+const LIFE_AMT = { K: .45, KS: .3, KH: 0, D: .5, B: .45 };
+POSE_LIFE = (who, p, t) => {
+  if (p.air || p.noLife) return p;
+  const amt = LIFE_AMT[who] ?? 1; if (!amt) return p;
+  const r = lifeHash(who.length * 3.1 + who.charCodeAt(0), 7.7), per = 1.1 + r * .9, x = (t + r * 7) / per, k = Math.floor(x), f = (x - k) * per, e = ss(clamp(f / .35, 0, 1));
+  const ty = n => (lifeHash(n, r) - .5) * .38, tp = n => (lifeHash(n + .5, r) - .5) * .12;
+  const q = Object.assign({}, p);
+  q.hyw = (p.hyw || 0) + (lerp(ty(k - 1), ty(k), e) + .05 * Math.sin(t * 1.3 + r * 5)) * amt; q.hp = (p.hp || 0) + lerp(tp(k - 1), tp(k), e) * amt;
+  q.hx = (p.hx || 0) + .012 * amt * Math.sin(t * .5 + r * 6); q.lean = (p.lean || 0) + .01 * amt * Math.sin(t * .37 + r * 3);
+  const dr = (ph) => [.018 * Math.sin(t * .7 + ph), .012 * Math.sin(t * .53 + 2 * ph), .014 * Math.sin(t * .61 + 3 * ph)];
+  if (!(p.wL && p.wL[3] > 0)) { const d = dr(r * 9); q.LH = p.LH.map((v, i) => v + d[i] * amt); }
+  if (!(p.wR && p.wR[3] > 0)) { const d = dr(r * 13 + 1); q.RH = p.RH.map((v, i) => v + d[i] * amt); }
+  return q;
+};
+
+// ================================================================ motion QA (docs/MOTION_RULES.md §2): run with scenes/qa_tartarus_c02.js
+function segDist(p1, q1, p2, q2) {   // closest distance between segments p1q1 and p2q2
+  const d1 = q1.clone().sub(p1), d2 = q2.clone().sub(p2), r = p1.clone().sub(p2), a = d1.dot(d1), e = d2.dot(d2), f = d2.dot(r);
+  let s2, t2; if (a < 1e-9 && e < 1e-9) return r.length(); if (a < 1e-9) { s2 = 0; t2 = clamp(f / e, 0, 1); } else { const c = d1.dot(r); if (e < 1e-9) { t2 = 0; s2 = clamp(-c / a, 0, 1); } else { const b = d1.dot(d2), den = a * e - b * b; s2 = den !== 0 ? clamp((b * f - c * e) / den, 0, 1) : 0; t2 = (b * s2 + f) / e; if (t2 < 0) { t2 = 0; s2 = clamp(-c / a, 0, 1); } else if (t2 > 1) { t2 = 1; s2 = clamp((b - c) / a, 0, 1); } } }
+  return p1.clone().addScaledVector(d1, s2).distanceTo(p2.clone().addScaledVector(d2, t2));
+}
+function bodyParts(ch, t) {
+  const J = rig(ch.who, t), s = ch.s || 1, off = ch.root.position, w = v => v.clone().multiplyScalar(s).add(off), P2 = [];
+  P2.push(['torso', w(J.hip), w(J.neck), .15 * s], ['head', w(J.hc), w(J.hc), R_HEAD * .95 * s]);
+  for (const sd of ['L', 'R']) P2.push(['thigh' + sd, w(J['hj' + sd]), w(J['kn' + sd]), .08 * s], ['shin' + sd, w(J['kn' + sd]), w(J['an' + sd]), .065 * s], ['uarm' + sd, w(J['sh' + sd]), w(J['el' + sd]), .055 * s], ['farm' + sd, w(J['el' + sd]), w(J['wr' + sd]), .05 * s]);
+  return { J, P: P2, w, s };
+}
+window.QA = (t0 = 0, t1 = DURC, fps = 15) => {
+  const ev = [], last = {}, still = {};
+  for (let f = Math.round(t0 * fps); f < t1 * fps; f++) {
+    const t = f / fps; const { sh, u } = setupFrame(t); if (u < .07) { for (const k in last) delete last[k]; }
+    const cast = sh.cast.filter(c => c.root.visible && KEYS[c.who]), B = cast.map(c => [c, bodyParts(c, t)]), ok = sh.contact || [];
+    for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) {
+      const [ca, A] = B[i], [cb, Bb] = B[j]; if (ok.some(([x, y]) => (x === ca.who && y === cb.who) || (y === ca.who && x === cb.who))) continue;
+      let worst = 0, wp = ''; for (const pa of A.P) for (const pb of Bb.P) { const pen = pa[3] + pb[3] - segDist(pa[1], pa[2], pb[1], pb[2]); if (pen > worst) { worst = pen; wp = pa[0] + '/' + pb[0]; } }
+      if (worst > .03) ev.push([t, sh === SD[SHOT_IDS[0]] ? '' : SHOT_IDS.find(id => SD[id] === sh), worst > .03 && wp.includes('head/head') ? 'HEAD_CLASH' : 'BODY_THROUGH', ca.who + '+' + cb.who, wp, +worst.toFixed(3)]);
+    }
+    for (const [c, A] of B) {
+      const J = A.J, id = SHOT_IDS.find(x => SD[x] === sh), fw = ap(J.Mc, 1, 0, 0), up = V3(0, 0, 1);
+      for (const sd of ['L', 'R']) {
+        const m = J['sh' + sd].clone().lerp(J['wr' + sd], .5), e = J['el' + sd].clone().sub(m), L = e.length();
+        if (L > .03 && e.dot(fw) > .55 * L && e.dot(up) > .1 * L) ev.push([t, id, 'ELBOW_FWD', c.who + sd, '', +L.toFixed(3)]);
+        { const p2 = J.p, hl = p2[sd + 'H'], g0 = V3(J.hip.x, J.hip.y, HOME[c.who][0].z); let want = g0.add(ap(J.Y, hl[0], hl[1], hl[2] + (p2.hz - .8))); const wt = p2['w' + sd]; if (wt && wt[3] > 0) want.lerp(V3(wt[0], wt[1], wt[2]), Math.min(wt[3], 1));
+          const ratio = J['sh' + sd].distanceTo(want) / (DIM.ua + DIM.fa); if (ratio > 1.15) ev.push([t, id, 'OVERREACH', c.who + sd, '', +ratio.toFixed(2)]); }
+        const km = J['hj' + sd].clone().lerp(J['an' + sd], .5), kv = J['kn' + sd].clone().sub(km), kl = kv.length(); if (kl > .03 && kv.dot(ap(J.Mp, 1, 0, 0)) < -.4 * kl && !J.p.air) ev.push([t, id, 'KNEE_BACK', c.who + sd, '', +kl.toFixed(3)]);
+        const an = A.w(J['an' + sd]), key = c.who + sd, gz = (HOME[c.who][0].z) * A.s, hk = HOME[c.who][0].toArray().join();
+        if (last[key] && last[key].hk === hk && an.z < gz + .1 && last[key].p.z < gz + .1) { const mv = Math.hypot(an.x - last[key].p.x, an.y - last[key].p.y); const st = J.p['_step' + sd]; const stepping = st && (st[0][0] !== st[1][0] || st[0][1] !== st[1][1]); if (mv > .025 && !stepping && !sh.ride) ev.push([t, id, 'FOOT_SLIDE', key, '', +mv.toFixed(3)]); }
+        last[key] = { p: an, hk };
+      }
+      const sk = id + c.who, hd = A.w(J.hc), wr = A.w(J.wrL).add(A.w(J.wrR)), yaw = Math.atan2(ap(J.Mh, 1, 0, 0).y, ap(J.Mh, 1, 0, 0).x);
+      if (!still[sk]) still[sk] = { t, wr, yaw, max: 0, ymax: 0, id, who: c.who, t1: t }; const S = still[sk]; S.max = Math.max(S.max, wr.distanceTo(S.wr) / 2); S.ymax = Math.max(S.ymax, Math.abs(yaw - S.yaw)); S.t1 = t;
+    }
+  }
+  for (const k in still) { const S = still[k]; if (S.t1 - S.t > 1.5 && S.max < .015 && S.ymax < .06 && !SD[S.id].sleep) ev.push([S.t, S.id, 'STILL', S.who, '', +(S.t1 - S.t).toFixed(1)]); }
+  return ev;
+};
 // ================================================================ light states (every set keeps its own rig; a state only sets levels)
+const DOTS = [0, 1, 2, 3].map(() => { const m = new THREE.Mesh(new THREE.SphereGeometry(.011, 10, 8), new THREE.MeshBasicMaterial({ color: 0xff2020 })); m.layers.enable(2); m.visible = false; scene.add(m); return m; });   // laser sight dots, real 3D (depth-tested)
 const FLASH = [0, 1, 2].map(() => { const s = new THREE.SpotLight(0xf4f8ff, 0, 9, .32, .55, 1.1); scene.add(s, s.target); return s; });
 function lightFor(key, u, t) {
   const a = A.root.userData;
@@ -689,7 +753,7 @@ function lightFor(key, u, t) {
     a.fill.intensity = night ? .05 : .35; a.redLight.intensity = night ? 1.4 : 1.6; a.bathLight.intensity = key === 'bath' ? 2.2 : 0; a.dust.visible = key === 'dawn';
     a.laptopLight.intensity = night ? 3.2 : 0; a.bulb.material.color.set(night || raid ? 0x30302a : 0xfff4d8);
     a.headlight.intensity = night ? 40 * Math.max(0, Math.sin(t * .9)) : 0; a.headlight.target.position.set(1.5 + 2 * Math.sin(t * .9), 2.2, 2.6);
-    if (raid) SQUAD.slice(0, 3).forEach((c, i) => { if (!c.root.visible) return; const L = c.o.lens.getWorldPosition(V3()); FLASH[i].position.copy(L); FLASH[i].target.position.copy(headOf(KS)); FLASH[i].intensity = 26; });
+    if (raid) SQUAD.slice(0, 3).forEach((c, i) => { if (!c.root.visible) return; const L = c.o.lens.getWorldPosition(V3()); FLASH[i].position.copy(L); FLASH[i].target.position.copy(headOf(KS)).add(V3(0, 0, -.35)); FLASH[i].intensity = 9; });
   }
   if (key === 'winter' || key === 'dusk') { const s = ST.root.userData; s.hemi.intensity = key === 'dusk' ? .35 : 1.7; s.key.intensity = key === 'dusk' ? .15 : 1.5; s.snow.position.z = -((t * .6) % 12); s.snow.position.x = Math.sin(t * .3) * .5; }
   if (key === 'top' || key === 'alarm') { if (key === 'top') TP.root.userData.alarm.intensity = 0; }
@@ -712,17 +776,30 @@ function drawPhone2d(o, t) {
 // ================================================================ frame
 const PROPS = Object.values(P3).filter(m => m && m.isObject3D);
 function shotAt(t) { let s = SYNC.shots[0]; for (const x of SYNC.shots) if (t >= x.t0 - 1e-6) s = x; return s; }
-function renderFrame(t) {
+// a world hand target blends in by its weight only: keys with weight 0 take the xyz of the nearest key that has the target
+// (otherwise the xyz itself is interpolated from 0,0,0 and the hand swoops toward the world origin during the blend)
+function fixWorldTargets(K) {
+  const out = K.map(([t, p, e]) => [t, p, e]);
+  for (const w of ['wL', 'wR']) for (let i = 0; i < out.length; i++) { const v = out[i][1][w]; if (v && v[3] > 0) continue;
+    let src = null; for (let d = 1; d < out.length && !src; d++) for (const j of [i - d, i + d]) { const q = out[j] && out[j][1][w]; if (q && q[3] > 0) { src = q; break; } }
+    if (src) out[i] = [out[i][0], Object.assign({}, out[i][1], { [w]: [src[0], src[1], src[2], 0] }), out[i][2]]; }
+  return out;
+}
+function setupFrame(t) {
   cache.clear(); T_NOW = t;
   const S0 = shotAt(t), sh = SD[S0.id]; sh.t0 = S0.t0; sh.t1 = S0.t1; const u = t - sh.t0;
   for (const k in SETS) SETS[k].root.visible = sh.sets.includes(k);
   STUDIO.root.visible = !!sh.tv; for (const c of ALL) vis(c, sh.cast.includes(c)); for (const m of PROPS) m.visible = false; P3.folder.visible = false;
-  LIMO.root.visible = S0.id === 'c02_s009'; OFF.rifleOn = true; KS.o.fslL.visible = KS.o.fslR.visible = true; HOLO.visible = !!sh.holo; if (!sh.holo) holoMode(null, t);
-  sh.lightKey = sh.light; sh.K = {}; sh.rehome = null; sh.init(sh); for (const w in sh.K) KEYS[w] = sh.K[w].map(([tt, p, e]) => [tt, p._dz ? Object.assign({}, p, { LH: [p.LH[0], p.LH[1], p.LH[2] + p._dz], RH: [p.RH[0], p.RH[1], p.RH[2] + p._dz] }) : p, e]);
+  LIMO.root.visible = S0.id === 'c02_s009'; OFF.rifleOn = true; KS.o.slvL.visible = KS.o.slvR.visible = true; HOLO.visible = !!sh.holo; if (!sh.holo) holoMode(null, t);
+  EK.CL.wind = sh.sets.includes('st') ? 1 : 0; sh.lightKey = sh.light; sh.K = {}; sh.rehome = null; sh.init(sh); for (const w in sh.K) KEYS[w] = fixWorldTargets(sh.K[w]).map(([tt, p, e]) => [tt, p._dz ? Object.assign({}, p, { LH: [p.LH[0], p.LH[1], p.LH[2] + p._dz], RH: [p.RH[0], p.RH[1], p.RH[2] + p._dz] }) : p, e]);
   if (sh.rehome) for (const [us, ch, v, yw] of sh.rehome) if (u >= us) home(ch, v, yw);
   if (sh.pre) sh.pre(u, t, sh);
   const lk = sh.lightKey || sh.light, L = LOOK[LIGHT_LOOK[lk]]; scene.background = hex(lk === 'dusk' ? '#2a3448' : L.bg); scene.fog = L.fog ? new THREE.FogExp2(L.fog[0], L.fog[1]) : null;
   lightFor(lk, u, t);
+  return { sh, u, lk };
+}
+function renderFrame(t) {
+  const { sh, u, lk } = setupFrame(t), S0 = { id: SHOT_IDS.find(id => SD[id] === sh) };
   for (const c of sh.cast) if (c.root.visible) poseChar(c, t);
   const C = sh.frame(u, t, sh);
   if (globalThis.DBG) for (const c of sh.cast) { const J = rig(c.who, t); console.log(c.who, 'face', ap(J.Mh, 1, 0, 0).toArray().map(v => v.toFixed(2)).join(','), 'hc', J.hc.toArray().map(v => v.toFixed(2)).join(','), 'wrL', J.wrL.toArray().map(v => v.toFixed(2)).join(','), 'fwd', ap(J.Mc, 1, 0, 0).toArray().map(v => v.toFixed(2)).join(','), 'hip', J.hip.toArray().map(v => v.toFixed(2)).join(',')); }
@@ -731,6 +808,8 @@ function renderFrame(t) {
     phoneCam.position.copy(wpos(P3.phone)).add(V3(0, .02, .02)); phoneCam.lookAt(DOW(.3, 3.9, 1.15)); const pv = P3.phone.visible; P3.phone.visible = false; gl.setRenderTarget(PRT); gl.render(scene, phoneCam); gl.setRenderTarget(null); P3.phone.visible = pv; }
   if (C.cctv) { const kv = KO.root.visible; KO.root.visible = true; HOME.K = [V3(23.4, -.05, 0), 0]; cctvCam.position.set(25.6, 1.3, 2.7); cctvCam.lookAt(V3(23.0, -.2, 1.2)); poseChar(KO, sh.t0 + .2); gl.setRenderTarget(CRT); gl.render(scene, cctvCam); gl.setRenderTarget(null); KO.root.visible = kv; }
   if (globalThis.TOPV) { C.eye = C.tgt.clone().add(V3(.01, -2.2, 2.2)); C.lens = 18; }
+  { const on = lk === 'raid' && !sh.noDots && KS.root.visible; DOTS.forEach((m, i) => { m.visible = on; if (!on) return; const J = rig('KS', story(t));
+    m.position.copy(J.hip).add(ap(J.Mc, .145, (i - 1.5) * .07 + .004 * Math.sin(t * 23 + i), .25 + (i % 2) * .12 + .004 * Math.cos(t * 19 + i))); }); }
   if (C.hideK) KO.root.visible = false;
   look(C.eye, C.tgt, C.lens, C.roll || 0); if (globalThis.DBG) console.log('cam', C.eye.toArray().map(v => v.toFixed(2)).join(','), C.tgt.toArray().map(v => v.toFixed(2)).join(','), C.lens, 'vis', scene.children.filter(m => m.visible).length, cam.fov);
   finish(t, C.speed || 0);
@@ -738,8 +817,7 @@ function renderFrame(t) {
   if (sh.post) sh.post(u, t, sh);
   if (lk === 'raid') { const tgtB = toXY(headOf(KS)); g.save(); g.globalCompositeOperation = 'screen';
     for (const c of SQUAD) { if (!c.root.visible || !c.o.lens) continue; const L = toXY(c.o.lens.getWorldPosition(V3())); if (L[2] > 1) continue; const dx = tgtB[0] - L[0], dy = tgtB[1] - L[1], d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d, wd = 60 + d * .18;
-      const gr = g.createLinearGradient(L[0], L[1], tgtB[0], tgtB[1]); gr.addColorStop(0, 'rgba(240,248,255,.55)'); gr.addColorStop(1, 'rgba(240,248,255,.05)'); g.fillStyle = gr; g.beginPath(); g.moveTo(L[0], L[1]); g.lineTo(tgtB[0] + nx * wd + dx * .3, tgtB[1] + ny * wd + dy * .3); g.lineTo(tgtB[0] - nx * wd + dx * .3, tgtB[1] - ny * wd + dy * .3); g.closePath(); g.fill(); }
+      const gr = g.createLinearGradient(L[0], L[1], tgtB[0], tgtB[1]); gr.addColorStop(0, 'rgba(240,248,255,.32)'); gr.addColorStop(1, 'rgba(240,248,255,0)'); g.fillStyle = gr; g.beginPath(); g.moveTo(L[0], L[1]); g.lineTo(tgtB[0] + nx * wd + dx * .3, tgtB[1] + ny * wd + dy * .3); g.lineTo(tgtB[0] - nx * wd + dx * .3, tgtB[1] - ny * wd + dy * .3); g.closePath(); g.fill(); }
     g.restore(); }
-  if (lk === 'raid') { const J = rig('KS', story(t)); for (let i = 0; i < 4; i++) { const p = toXY(J.hip.clone().add(ap(J.Mc, .14, (i - 1.5) * .07, .25 + (i % 2) * .12)).add(V3(.004 * Math.sin(t * 23 + i), 0, .004 * Math.cos(t * 19 + i)))); if (p[2] < 1) { g.save(); g.fillStyle = '#ff2a2a'; g.shadowColor = '#ff0000'; g.shadowBlur = 16; g.beginPath(); g.arc(p[0], p[1], 7, 0, 7); g.fill(); g.restore(); } } }
 }
 window.renderFrame = renderFrame; window.DUR = DURC; window.READY = true;

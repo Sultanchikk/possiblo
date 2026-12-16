@@ -271,3 +271,7 @@ Every session adds what it learned here, so the next session starts smarter. New
 - **A crack you can see through needs geometry for it:** an ajar leaf opening into the room blocked every POV; check the ray from the eye to the target against both leaves (or open the leaf wider) before framing.
 - **Head roll (hr) does not turn a face that looks at the floor:** for a prone character turn the cheek with `hyw` (about the body axis).
 - **Screens on render targets:** MeshBasic + bloom layer + toneMapped:false blows a white UI to pure white; keep UI screens out of layer 2 and multiply them down (0.7).
+- (c02, user) Seated or resting arms: elbow IK poles must point back, out and down (`[-.35, ±.55, -1]`). A forward or up pole bends the elbow the wrong way and reads as a broken arm.
+- (c02) Keys with world targets (`wL/wR` weight 0) must still carry the xyz of the nearest weighted target, or the blend sweeps the hand in from the world origin (`fixWorldTargets`).
+- (c02, user) Clothing is never two rigid tubes per limb: one continuous sleeve or trouser tube with a rounded bend, inner-side compression and a lagged hem (`EK.limbTube/updateLimb`). Skirts, coat tails, ties and scarf ends follow `SPR.lag` and `EK.CL.wind`; streets get wind 1.
+- (c02, user) Bodies must never pass through each other. Run a capsule check per frame (BODY_THROUGH, HEAD_CLASH; see `scenes/tartarus_c02.js` QA) before every render; stage squads with spacing and time grabs so palms touch the surface, not the inside.

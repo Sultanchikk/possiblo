@@ -30,8 +30,8 @@ function oldWoman417(who = 'W') {
       const gl2 = k.glasses(o, C('#c8a060', '#6a5028', null, 1), .03, .062, .016, 1);
       // the scarf: a thick wrapped roll round the neck plus two hanging ends with tassels
       o.scarfRoll = k.M2(new THREE.TorusGeometry(.085, .036, 12, 32), scarf, .7); o.scarfRoll.position.set(.0, 0, .3); o.chest.add(o.scarfRoll);
-      for (const sd of [-1, 1]) { const end = k.boxR(.03, .07, .26, .012, scarf, .6); end.position.set(.12, sd * .05, .17 - (sd > 0 ? .03 : 0)); end.rotation.x = sd * .08; o.chest.add(end);
-        for (let i = 0; i < 4; i++) { const ts = k.cap(.035, .006, .005, C('#f1e4cc', '#9a8a70'), .3); ts.position.set(.12, sd * .05 + (i - 1.5) * .016, .04 - (sd > 0 ? .03 : 0)); ts.rotation.y = Math.PI; end.parent.add(ts); } }
+      for (const sd of [-1, 1]) { const end = k.boxR(.03, .07, .26, .012, scarf, .6); end.geometry.translate(0, 0, -.12); end.position.set(.12, sd * .05, .29 - (sd > 0 ? .03 : 0)); end.rotation.x = sd * .08; o.chest.add(end); k.swing(end, 5);
+        for (let i = 0; i < 4; i++) { const ts = k.cap(.035, .006, .005, C('#f1e4cc', '#9a8a70'), .3); ts.position.set(0, (i - 1.5) * .016, -.25); ts.rotation.y = Math.PI; end.add(ts); } }
       for (let i = 0; i < 3; i++) { const b = k.M2(new THREE.CylinderGeometry(.016, .016, .01, 16).rotateZ(Math.PI / 2), i === 1 ? C('#2a2a30', '#0a0a0e') : C('#5a3a22', '#2a1a0a'), .3); b.position.set(.128, .0, -.0 - i * .1); o.chest.add(b); }
       o.coatTail = k.skirt(.2, .3, .4, C('#8a6648', '#3e2818', '#644530', .45, coatT), .3, .7);
       o.bag = new THREE.Group(); scene.add(o.bag);

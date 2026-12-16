@@ -26,7 +26,7 @@ function supervisor417(who = 'S') {
       o.hair = k.shell(R_HEAD * 1.018, hair, -1.9, 3.8, .95, .75); o.hair.scale.set(1.02, 1.04, .97); o.head.add(o.hair);       // horseshoe: back and sides only
       for (const sd of [-1, 1]) { const ear = k.oval(.024, .013, .038, k.skin, .6); ear.position.set(-.005, sd * .215, -.015); o.head.add(ear); }
       const knot = k.M2(new THREE.BoxGeometry(.03, .032, .03), tie, .5); knot.position.set(.16, 0, .225); knot.rotation.x = .12; o.chest.add(knot);
-      const tb = k.plate([[-.014, 0], [.014, 0], [.024, -.21], [0, -.235], [-.024, -.21]], .007, tie, .5); tb.position.set(.158, .012, .21); tb.rotation.x = .08; o.chest.add(tb);
+      const tb = k.plate([[-.014, 0], [.014, 0], [.024, -.21], [0, -.235], [-.024, -.21]], .007, tie, .5); tb.position.set(.158, .012, .21); tb.rotation.x = .08; o.chest.add(tb); k.swing(tb, 6);
       for (const sd of [-1, 1]) { const cp = k.M2(new THREE.BoxGeometry(.012, .06, .045), shirt, .5); cp.position.set(.13, sd * .045, .25); cp.rotation.set(sd * .6, 0, sd * .5); o.chest.add(cp); }
       const pocket = k.M2(new THREE.BoxGeometry(.008, .08, .09), shirt, .4); pocket.position.set(.157, .1, .1); o.chest.add(pocket);
       const pen = k.cap(.07, .005, .005, C('#20306a', '#0a1030'), .3); pen.position.set(.162, .12, .1); o.chest.add(pen);

@@ -27,7 +27,7 @@ function helixSecurity417(who, variant = 0) {
       for (const sd of [-1, 1]) { const ear = k.oval(.024, .013, .038, k.skin, .6); ear.position.set(-.005, sd * (bulky ? .222 : .195), -.01); o.head.add(ear); }
       k.earpiece(o, C('#c8d8e8', '#7890a8', null, 1), -1);
       const v = k.plate([[-.06, 0], [.06, 0], [.01, -.22], [-.01, -.22]], .006, white, .45); v.position.set(D.chest[0] / 2 - .003, 0, .3); o.chest.add(v);
-      const tb = k.plate([[-.012, 0], [.012, 0], [.018, -.2], [-.018, -.2]], .006, tie, .45); tb.position.set(D.chest[0] / 2 + .002, 0, .29); o.chest.add(tb);
+      const tb = k.plate([[-.012, 0], [.012, 0], [.018, -.2], [-.018, -.2]], .006, tie, .45); tb.position.set(D.chest[0] / 2 + .002, 0, .29); o.chest.add(tb); k.swing(tb, 5);
       for (const sd of [-1, 1]) { const lap = k.plate([[0, 0], [sd * .02, 0], [sd * .09, .2], [sd * .11, .25], [sd * .08, .25], [sd * .06, .28]], .008, navy, .55, .002); lap.position.set(D.chest[0] / 2, 0, .02); o.chest.add(lap); }
       for (let i = 0; i < 2; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(.009, 8, 6), C('#1a1e28', '#05060a')); b.position.set(D.chest[0] / 2 + .006, 0, -.02 - i * .1); o.chest.add(b); }
       const pinT = texCanvas(64, 64, (c) => { c.fillStyle = '#1a1c22'; c.beginPath(); c.arc(32, 32, 30, 0, 7); c.fill(); helixLogo417(c, 32, 32, 16, '#e0e6ef'); });

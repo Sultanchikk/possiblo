@@ -40,7 +40,7 @@ function commuter417(who, seed = 0) {
       if (cut !== 1) o.tail = k.skirt(.2 + wide, .26 + wide, cut === 2 ? .18 : .5, coat2, .35, .7);
       if (cut === 3) { const belt = k.M2(new THREE.TorusGeometry(.18 + wide, .016, 6, 36), coat, .5); belt.scale.set(.8, 1.12, 1); belt.position.z = -.2; o.chest.add(belt); }
       if (seed % 2 === 0) { const sc = k.M2(new THREE.TorusGeometry(.08, .035, 10, 30), accM, .6); sc.position.z = .3; o.chest.add(sc);
-        const end = k.boxR(.03, .07, .2, .012, accM, .5); end.position.set(.14, .05, .15); o.chest.add(end); }
+        const end = k.boxR(.03, .07, .2, .012, accM, .5); end.geometry.translate(0, 0, -.1); end.position.set(.14, .05, .25); o.chest.add(end); k.swing(end, 5); }
       else { const col = k.tube(.13, .12, .09, coat, .6); col.position.z = .27; o.chest.add(col); }
       for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(.009, 8, 6), C('#1a1414', '#050404')); b.position.set(D.chest[0] / 2 + .004, .03, .15 - i * .11); o.chest.add(b); }
       o.prop = null;
