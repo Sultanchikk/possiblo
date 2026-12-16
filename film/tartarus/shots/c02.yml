@@ -3,7 +3,7 @@
   kind: narrator
   lines:
   - A hundred years earlier, your biggest enemy was this alarm clock.
-  dur: 4.0
+  dur: 4.07
   shot: Close-up of the nightstand, hard tilt up into a top-down shot
   src: 'a cheap plastic alarm clock blares "6:00". A hand shoots out from under the blanket, slaps, misses, and knocks the clock off the nightstand;
     it bounces twice on the floor. The hand gropes down, finds it and stabs snooze. We see him for the first time on Earth: Kirito, black skin
@@ -38,12 +38,19 @@
   music: earth_morning
   note: 'opens on the VHS rewind from c01_s014 (bracelet 01:54 rolls back into the clock face 6:00, 0.5 s); close on the nightstand, the clock
     bounces twice on the floor with a white outline arc, hard tilt up to top-down on his face | out: he throws the blanket at the lens (body wipe)'
+  dur_plan: 4.0
+  t0: 0.0
+  audio:
+  - file: n02.mp3
+    start: 0.0
+    end: 4.07
+    at: 0.0
 - id: c02_s002
   beat: '2.2'
   kind: narrator
   lines:
   - You're twenty-two.
-  dur: 3.0
+  dur: 1.5
   shot: Medium, bathroom mirror, quick push in
   src: he brushes his teeth with one hand and buttons a white office shirt with the other, a lanyard swinging from his neck. Toothpaste foam flies
     as he spins to grab a shoe.
@@ -73,12 +80,19 @@
   music: earth_morning
   note: 'mirror shot: "22" finger-written in the fog, half evaporated, frame left of his reflection | out: match cut the round faucet handle he
     twists -> the round Helix badge (c02_s003)'
+  dur_plan: 3.0
+  t0: 4.07
+  audio:
+  - file: n02.mp3
+    start: 4.07
+    end: 4.945
+    at: 0.0
 - id: c02_s003
   beat: '2.3'
   kind: narrator
   lines:
   - You work for Helix Dynamics, one of the biggest corporations on Earth.
-  dur: 4.0
+  dur: 3.16
   shot: Macro on the badge, then whip out to a wide street
   src: 'the badge flips on its lanyard as he runs out the door: his photo, "HELIX DYNAMICS", and the logo, a double helix wrapped around a planet
     (anchor 3). He sprints down the street and leaps onto a moving bus step at the last second. Behind him, a glass tower with the same logo fills
@@ -118,12 +132,19 @@
   music: earth_morning
   note: 'macro on the badge (photo, HELIX DYNAMICS, logo) then whip out wide: the glass Helix tower fills the skyline, a white outline of its
     height stacked over the street | out: whip-pan with the bus into the fridge door'
+  dur_plan: 4.0
+  t0: 5.57
+  audio:
+  - file: n02.mp3
+    start: 4.945
+    end: 8.73
+    at: -0.62
 - id: c02_s004
   beat: '2.4'
   kind: narrator
   lines:
   - Your salary hasn't gone up in three years.
-  dur: 3.0
+  dur: 2.34
   shot: Close-up of a fridge door, snap zoom
   src: three payslips held by magnets, one per year. He slaps the newest next to the others; the numbers on all three are identical.
   fx_note: 'white chalk scrawl appears across the payslips, writing itself: "+0% · +0% · +0%".'
@@ -150,12 +171,19 @@
   music: earth_morning
   note: 'three identical payslips, one per year; chalk writes itself across them | out: the fridge door swings to the lens and opens as the shop
     cooler door (match cut)'
+  dur_plan: 3.0
+  t0: 8.73
+  audio:
+  - file: n02.mp3
+    start: 8.73
+    end: 11.07
+    at: 0.0
 - id: c02_s005
   beat: '2.5'
   kind: narrator
   lines:
   - The price of your breakfast has gone up six times.
-  dur: 3.0
+  dur: 2.72
   shot: Extreme close-up of a price tag
   src: 'a mechanical price tag on a shelf flips digit by digit right in front of his nose: "4.99" to "6.49".'
   fx_note: 'chalk arithmetic on the shelf edge: an old receipt "1.09" crossed out next to "6.49" and a chalk "×6".'
@@ -186,12 +214,19 @@
   music: earth_morning
   note: 'mechanical tag flips digit by digit 4.99 -> 6.49 (callback c10_s063 flips to 0.99); chalk on the shelf edge: old receipt 1.09 crossed
     out, "×6" | out: hard pull back, motion blur'
+  dur_plan: 3.0
+  t0: 11.07
+  audio:
+  - file: n02.mp3
+    start: 11.07
+    end: 13.795
+    at: 0.0
 - id: c02_s006
   beat: '2.6'
   kind: narrator
   lines:
   - Every night on the news, they say the world is running out of everything.
-  dur: 4.0
+  dur: 3.45
   shot: Medium, his face and both hands
   src: cereal in one hand, coffee in the other. He opens a thin wallet with his teeth, sighs and slides the cereal back on the shelf. Coffee wins.
     Above him a TV on a bracket shows a news anchor in front of an empty-shelf graphic.
@@ -225,6 +260,13 @@
   - news_muffled_voice
   music: earth_morning
   note: he stands under the TV bracket; push into the TV until pixels fill the frame (particle wipe) -> c02_s007
+  dur_plan: 4.0
+  t0: 13.79
+  audio:
+  - file: n02.mp3
+    start: 13.795
+    end: 17.235
+    at: 0.01
 - id: c02_s007
   beat: '2.7'
   kind: narrator
@@ -232,7 +274,7 @@
   - Food.
   - Energy.
   - Medicine.
-  dur: 3.0
+  dur: 2.12
   shot: Three hard cuts, one per word
   src: an empty bread shelf with a single crumb; a streetlamp flickering and dying over a dark block; a pharmacy door with a line out the front.
   fx_note: 'each shot carries one diegetic sign: "SOLD OUT", "POWER RATIONED 18:00–06:00", "LIMIT 1 PER PERSON".'
@@ -262,12 +304,27 @@
   music: shortage_piano
   note: 'three hard cuts, one per word: empty bread shelf with one crumb (corner_shop), streetlamp flickers and dies (city_street), pharmacy door
     with a line (pharmacy); each sign stamps on with the word | out: whip-pan along the line'
+  dur_plan: 3.0
+  t0: 17.24
+  audio:
+  - file: n02.mp3
+    start: 17.235
+    end: 17.81
+    at: -0.0
+  - file: n02.mp3
+    start: 17.81
+    end: 18.602
+    at: 0.57
+  - file: n02.mp3
+    start: 18.602
+    end: 19.355
+    at: 1.36
 - id: c02_s008
   beat: '2.8'
   kind: narrator
   lines:
   - Everyone has to make sacrifices.
-  dur: 3.0
+  dur: 1.93
   shot: Slow track along a line of people in the cold
   src: stick figures in coats stamp their feet in the cold, breath steaming. A father lifts his kid onto his shoulders to keep him out of the
     slush. He is in line too, coffee cup in hand.
@@ -308,12 +365,19 @@
   - electric_billboard_hum
   music: shortage_piano
   note: 'slow track along the queue; billboard with the logo over the street | out: headlights sweep the line and flare the lens white'
+  dur_plan: 3.0
+  t0: 19.36
+  audio:
+  - file: n02.mp3
+    start: 19.355
+    end: 21.29
+    at: -0.0
 - id: c02_s009
   beat: '2.9'
   kind: narrator
   lines:
   - Somehow, it's always the same people making them.
-  dur: 5.0
+  dur: 3.0
   shot: Low angle from the gutter, the limo passing in the foreground
   src: 'a shiny black limousine glides past without slowing. On its door, a silver logo: the double helix around a planet (anchor 3). Through
     the tinted window, a silhouette in a neat suit with a planet-shaped tie pin doesn''t look up from his tablet.'
@@ -365,12 +429,19 @@
     red taillights | out: a drip from his sleeve, match cut to a coin on the pharmacy counter'
   merged:
   - c02_s010
+  dur_plan: 5.0
+  t0: 21.29
+  audio:
+  - file: n02.mp3
+    start: 21.29
+    end: 24.095
+    at: 0.0
 - id: c02_s011
   beat: '2.11'
   kind: dialogue
   lines:
   - 'Old woman: Could I buy just half? Just the pills for this week?'
-  dur: 4.0
+  dur: 3.92
   shot: Close-up over the counter, coins in an old palm
   src: an elderly woman in a knitted scarf counts coins into her palm, then counts them again with a shaking finger. Behind her he waits next
     in line.
@@ -404,12 +475,23 @@
   - electric_fluorescent_hum
   music: shortage_piano
   note: 'over the counter: her coins cover only a corner of the price sign | out: rack focus from her hands to the pharmacist'
+  dur_plan: 4.0
+  t0: 24.29
+  audio:
+  - file: old_woman_01.mp3
+    start: 0.0
+    end: 1.704
+    at: 0.0
+  - file: old_woman_01.mp3
+    start: 1.704
+    end: 3.52
+    at: 1.91
 - id: c02_s012
   beat: '2.12'
   kind: dialogue
   lines:
   - 'Pharmacist: I''m sorry. Company policy. Full packs only.'
-  dur: 4.0
+  dur: 4.04
   shot: Medium, the pharmacist behind the glass
   src: the pharmacist stares at the register, not at her. Behind him, shelves of white boxes stamped with the Helix logo, stacked to the ceiling.
   fx_note: 'a sticker on the register inside the frame: "COMPANY POLICY".'
@@ -448,11 +530,26 @@
   music: shortage_piano
   note: 'behind the glass: shelves of white Helix boxes to the ceiling, "COMPANY POLICY" sticker on the register; her exit (from c02_s013) plays
     under the line end | out: whip-pan with her to the door'
+  dur_plan: 4.0
+  t0: 28.21
+  audio:
+  - file: pharmacist_01.mp3
+    start: 0.0
+    end: 0.966
+    at: 0.0
+  - file: pharmacist_01.mp3
+    start: 0.966
+    end: 2.076
+    at: 1.17
+  - file: pharmacist_01.mp3
+    start: 2.076
+    end: 3.44
+    at: 2.48
 - id: c02_s013
   beat: '2.13'
   kind: action
   lines: []
-  dur: 2.0
+  dur: 1.4
   shot: Close-up on his hand, then the door
   src: 'she nods, too polite to argue, and walks out empty-handed. He looks at the coins in his own palm, then at the door. On the wall clock
     above the door, the second hand ticks exactly once. He finally pushes through the door: the street is empty, the scarf is gone.'
@@ -480,12 +577,14 @@
   music: shortage_piano
   note: 'the chunk''s one wordless beat (silence is the point): his palm of coins -> tilt to the wall clock, the second hand ticks exactly once
     (callback c06_s026) | out: he pushes the door; its glass reflects his face (match cut)'
+  dur_plan: 2.0
+  t0: 32.25
 - id: c02_s014
   beat: '2.14'
   kind: narrator
   lines:
   - You'll think about that one second for a very long time.
-  dur: 4.0
+  dur: 2.01
   shot: Close-up, his reflection in the pharmacy glass
   src: his reflection stands on the glass, coins still in his fist. Behind the glass, the line moves forward as if nothing happened.
   fx_note: a thin white chalk line ticks once on the glass beside his reflection, a single mark, like a first tally.
@@ -520,12 +619,19 @@
   music: shortage_piano
   note: 'one chalk tick appears on the glass beside the reflection: the first tally (anchor 2) | out: match cut the chalk mark -> the minute hand
     of the office clock'
+  dur_plan: 4.0
+  t0: 33.65
+  audio:
+  - file: n02.mp3
+    start: 24.095
+    end: 27.295
+    at: -1.4
 - id: c02_s015
   beat: '2.15'
   kind: dialogue
   lines:
   - 'Supervisor: The Director wants this signed tonight. Top floor. Then go home, you look terrible.'
-  dur: 5.0
+  dur: 5.88
   shot: Wide, dark open-plan office, one lamp over his desk
   src: the wall clock reads 7:04 PM. Every desk is dark except his. His supervisor walks past and drops a thick folder onto his keyboard; the
     keys mash and the screen fills with "jjjjjjjjj".
@@ -561,12 +667,27 @@
   - room_keyboard_mash
   music: office_pulse
   note: 'wall clock 7:04 PM; every desk dark except his | out: snap zoom onto his face'
+  dur_plan: 5.0
+  t0: 35.66
+  audio:
+  - file: supervisor_01.mp3
+    start: 0.0
+    end: 1.981
+    at: 0.0
+  - file: supervisor_01.mp3
+    start: 1.981
+    end: 2.971
+    at: 2.18
+  - file: supervisor_01.mp3
+    start: 2.971
+    end: 5.28
+    at: 3.37
 - id: c02_s016
   beat: '2.16'
   kind: dialogue
   lines:
   - 'Kirito: Thanks. I try.'
-  dur: 2.0
+  dur: 2.08
   shot: Close-up, his calm face
   src: he gives a tired thumbs-up without looking away from the screen, tucks the folder under his arm and stands.
   fx_note: none; the monitor glow on his face.
@@ -592,12 +713,23 @@
   - room_chair_roll_bump
   music: office_pulse
   note: 'monitor glow on his face | out: whip-pan to the elevator doors'
+  dur_plan: 2.0
+  t0: 41.54
+  audio:
+  - file: kirito_03.mp3
+    start: 0.0
+    end: 0.777
+    at: 0.0
+  - file: kirito_03.mp3
+    start: 0.777
+    end: 1.68
+    at: 0.98
 - id: c02_s018
   beat: '2.18'
   kind: dialogue
   lines:
   - 'Scientist: The new shipment is ready. Ten million doses. That''s enough to end the outbreak in a month.'
-  dur: 6.5
+  dur: 6.44
   shot: Close-up on his raised fist, not knocking; voices from inside
   src: 'his fist hangs a centimetre from the door. Through the crack we see only a slice of the room: a hologram of medicine crates turning slowly.'
   fx_note: 'a hologram label inside the room: "10,000,000 DOSES · READY".'
@@ -639,12 +771,27 @@
     rolls up in purple (odometer 10,000,000) | out: jump closer to the crack'
   merged:
   - c02_s017
+  dur_plan: 6.5
+  t0: 43.62
+  audio:
+  - file: scientist_01.mp3
+    start: 0.0
+    end: 1.559
+    at: 0.0
+  - file: scientist_01.mp3
+    start: 1.559
+    end: 3.671
+    at: 1.76
+  - file: scientist_01.mp3
+    start: 3.671
+    end: 5.84
+    at: 4.07
 - id: c02_s019
   beat: '2.19'
   kind: dialogue
   lines:
   - 'Director: Hold it.'
-  dur: 2.0
+  dur: 1.5
   shot: Insert, the Director's hand flat on the desk
   src: a manicured hand presses flat on the glass desk; the hologram of crates freezes mid-turn.
   fx_note: the hologram flickers to "HOLD".
@@ -668,12 +815,19 @@
   - ui_lock_tone_soft
   music: office_pulse
   note: 'the crate hologram freezes mid-turn and flickers to HOLD | out: whip-pan across the desk'
+  dur_plan: 2.0
+  t0: 50.06
+  audio:
+  - file: director_01.mp3
+    start: 0.0
+    end: 0.96
+    at: 0.0
 - id: c02_s020
   beat: '2.20'
   kind: dialogue
   lines:
   - 'Scientist: Hold it? People are—'
-  dur: 2.0
+  dur: 2.24
   shot: Medium, the visitor jerks forward
   src: a long gray finger jabs into the frozen hologram; the crates scatter like startled fish.
   fx_note: hologram glitch lines.
@@ -698,12 +852,23 @@
   music: office_pulse
   note: 'the crates scatter like startled fish; the voice is cut off | breakdown says "a long gray finger": that reads as the Broker before his
     reveal (c02_s022); here it is the scientist''s human hand (lead to confirm) | out: match cut scattered crates -> rising bar chart'
+  dur_plan: 2.0
+  t0: 51.56
+  audio:
+  - file: scientist_02.mp3
+    start: 0.0
+    end: 0.749
+    at: 0.0
+  - file: scientist_02.mp3
+    start: 0.749
+    end: 1.84
+    at: 0.95
 - id: c02_s021
   beat: '2.21'
   kind: dialogue
   lines:
   - 'Director: Revenue is up four hundred percent since the shortage started. Why would I end the best quarter in our history?'
-  dur: 6.0
+  dur: 7.2
   shot: Close-up on the hologram chart, then the Director's smile
   src: a revenue chart climbs above the desk, each bar higher than the last until the top one pierces the ceiling of the hologram. The Director
     leans back in his chair, perfect posture, and smiles at it like at a child's drawing.
@@ -732,6 +897,17 @@
   music: office_pulse
   note: 'bars climb, the top one pierces the hologram ceiling; the "+400%" rolls in purple | out: POV through the gap, the frame narrows to a
     slit'
+  dur_plan: 6.0
+  t0: 53.8
+  audio:
+  - file: director_02.mp3
+    start: 0.0
+    end: 3.824
+    at: 0.0
+  - file: director_02.mp3
+    start: 3.824
+    end: 6.8
+    at: 4.02
 - id: c02_s022
   beat: '2.22'
   kind: narrator
@@ -740,7 +916,7 @@
   - Not in a spaceship.
   - Not in a movie.
   - In your boss's office, discussing the budget.
-  dur: 6.0
+  dur: 7.36
   shot: POV through the door crack, slow push
   src: 'across from the Director sits something that is not human: thin, gray, fingers far too long, a glowing collar on its neck. This is the
     Broker. Behind them a hologram of Earth hangs in the air, tied by glowing lines to dozens of distant planets. His pupils shrink.'
@@ -783,12 +959,31 @@
   music: office_pulse
   note: 'POV through the door crack, slow push: Earth hologram tied by glowing lines to dozens of planets; a white outline of a normal human drawn
     over the Broker for a second, his fingers twice the ghost''s; lines 3-4 on the reaction insert | out: rack focus onto the collar'
+  dur_plan: 6.0
+  t0: 61.0
+  audio:
+  - file: n02.mp3
+    start: 27.295
+    end: 30.035
+    at: 0.0
+  - file: n02.mp3
+    start: 30.035
+    end: 31.052
+    at: 2.74
+  - file: n02.mp3
+    start: 31.052
+    end: 31.99
+    at: 3.76
+  - file: n02.mp3
+    start: 31.99
+    end: 34.46
+    at: 4.69
 - id: c02_s023
   beat: '2.23'
   kind: dialogue
   lines:
   - 'Broker: Your population grows… restless.'
-  dur: 3.0
+  dur: 3.56
   shot: Close-up, the Broker's collar
   src: the collar glows with each syllable; the long fingers drum on the desk one after another, like legs of a spider.
   fx_note: a waveform glows on the collar.
@@ -814,12 +1009,19 @@
   - room_finger_drum_glass
   music: office_pulse
   note: 'collar waveform | out: whip-pan to the Director'
+  dur_plan: 3.0
+  t0: 68.36
+  audio:
+  - file: broker_01.mp3
+    start: 0.0
+    end: 3.36
+    at: 0.0
 - id: c02_s024
   beat: '2.24'
   kind: dialogue
   lines:
   - 'Director: People complain. Then they get used to it.'
-  dur: 4.0
+  dur: 3.76
   shot: Medium, the Director, calm
   src: he waves a hand through the Earth hologram; a riot on one city flickers and he flicks it away like dust.
   fx_note: tiny red alert dots on the globe, swiped off one by one.
@@ -848,12 +1050,23 @@
   - ui_hologram_swish
   music: office_pulse
   note: 'tiny red alert dots on the globe swiped off one by one | out: push in on the Broker finger tapping a line'
+  dur_plan: 4.0
+  t0: 71.92
+  audio:
+  - file: director_03.mp3
+    start: 0.0
+    end: 1.409
+    at: 0.0
+  - file: director_03.mp3
+    start: 1.409
+    end: 3.36
+    at: 1.61
 - id: c02_s025
   beat: '2.25'
   kind: dialogue
   lines:
   - 'Broker: And the human allocation for next quarter?'
-  dur: 3.0
+  dur: 2.76
   shot: Close-up on the hologram lines
   src: the finger touches one of the glowing lines between Earth and another planet; tiny human silhouettes flow along it like beads.
   fx_note: 'a label floats on the line: "HUMAN ALLOCATION · Q3".'
@@ -877,12 +1090,19 @@
   - ui_data_chime_cold
   music: office_pulse
   note: 'tiny human silhouettes flow along the line like beads (callback c06_s003) | out: match cut one bead -> the planet tie pin'
+  dur_plan: 3.0
+  t0: 75.68
+  audio:
+  - file: broker_02.mp3
+    start: 0.0
+    end: 2.56
+    at: 0.0
 - id: c02_s026
   beat: '2.26'
   kind: dialogue
   lines:
   - 'Director: Raise it twelve percent. Start with the ones nobody will look for.'
-  dur: 5.0
+  dur: 4.88
   shot: Close-up, the Director's face lit from below
   src: he types a number into the hologram without looking; the flow of silhouettes thickens. He doesn't blink.
   fx_note: the hologram counter "+12%" ticks up in place.
@@ -908,12 +1128,23 @@
   - ui_hologram_key
   music: office_pulse
   note: 'the bead flow thickens | out: cut on motion to his own hand pulling the phone out (c02_s027)'
+  dur_plan: 5.0
+  t0: 78.44
+  audio:
+  - file: director_04.mp3
+    start: 0.0
+    end: 1.787
+    at: 0.0
+  - file: director_04.mp3
+    start: 1.787
+    end: 4.48
+    at: 1.99
 - id: c02_s027
   beat: '2.27'
   kind: dialogue
   lines:
   - 'Broker: Your government approves of this?'
-  dur: 4.0
+  dur: 2.44
   shot: Over-the-shoulder, the phone screen in the foreground
   src: his thumb stabs Record; the red dot appears. On the phone screen the Director and the Broker are tiny and sharp. His hand trembles slightly
     and he steadies it against the door frame.
@@ -951,12 +1182,19 @@
   - body_breath_held
   music: office_pulse
   note: 'over the shoulder, the phone screen in the foreground | out: zoom into the screen until the Director fills the frame'
+  dur_plan: 4.0
+  t0: 83.32
+  audio:
+  - file: broker_03.mp3
+    start: 0.0
+    end: 2.24
+    at: 0.0
 - id: c02_s028
   beat: '2.28'
   kind: dialogue
   lines:
   - 'Director: Who do you think writes their checks?'
-  dur: 4.0
+  dur: 2.2
   shot: Close-up, the Director tapping his tie pin
   src: he smiles and taps the silver planet-shaped tie pin twice. The Broker's collar flickers, as if it laughs.
   fx_note: a glint travels across the tie pin.
@@ -988,12 +1226,19 @@
   - ui_collar_laugh
   music: office_pulse
   note: 'a glint travels across the tie pin | out: match cut the glint -> the phone notification flash'
+  dur_plan: 4.0
+  t0: 85.76
+  audio:
+  - file: director_05.mp3
+    start: 0.0
+    end: 2.0
+    at: 0.0
 - id: c02_s029
   beat: '2.29'
   kind: dialogue
   lines:
   - 'Director: Who''s there?'
-  dur: 3.5
+  dur: 1.5
   shot: Macro on the phone screen
   src: 'the phone vibrates in his hand. A reminder drops over the recording: "Tomorrow: wake up early. Seriously." Inside the room, the Director''s
     head snaps toward the door.'
@@ -1032,12 +1277,19 @@
     the line; the folder hits the marble, papers burst across the lens (particle wipe) | callback c11_s029: same banner, same buzz'
   merged:
   - c02_s030
+  dur_plan: 3.5
+  t0: 87.96
+  audio:
+  - file: director_06.mp3
+    start: 0.0
+    end: 0.96
+    at: 0.0
 - id: c02_s031
   beat: '2.31'
   kind: narrator
   lines:
   - You don't understand half of what you heard.
-  dur: 3.5
+  dur: 1.55
   shot: Tracking side shot down the hall, fast
   src: he sprints down the hallway. Two security guards burst out of a side door right in front of him. He ducks under the first one's grab, plants
     a hand on the second one's chest and shoves him into the first; both tumble into a glass wall that spiderwebs.
@@ -1087,12 +1339,19 @@
     | out: whip-pan up to a ceiling camera turning'
   merged:
   - c02_s032
+  dur_plan: 3.5
+  t0: 89.46
+  audio:
+  - file: n02.mp3
+    start: 34.46
+    end: 36.345
+    at: -0.34
 - id: c02_s033
   beat: '2.33'
   kind: narrator
   lines:
   - But you understand enough.
-  dur: 3.0
+  dur: 1.5
   shot: Security monitor, then the emergency exit
   src: 'on a guard-room monitor, his face freezes mid-run and a label stamps over it: "IDENTIFIED". In the real hallway, he slams through the
     emergency exit shoulder-first into the rain.'
@@ -1123,13 +1382,20 @@
   music: chase_drums
   note: 'on the guard-room monitor his face freezes mid-run, red frame, IDENTIFIED stamps over it; cut to the real exit (city_street:exit_alley)
     | out: the exit door slams; match cut to his apartment door slamming'
+  dur_plan: 3.0
+  t0: 91.01
+  audio:
+  - file: n02.mp3
+    start: 36.345
+    end: 37.685
+    at: -0.0
 - id: c02_s035
   beat: '2.35'
   kind: narrator
   lines:
   - You send the recording to the police.
   - Then, for the first time that day, you feel safe.
-  dur: 6.0
+  dur: 4.74
   shot: Close-up on the phone, then his face
   src: he types an email to the police, attaches the video, and presses Send. The paper-plane icon flies off the screen. His shoulders drop for
     the first time all day; the face goes calm.
@@ -1167,12 +1433,23 @@
     flies off the screen on "police" | out: he lays the phone on the nightstand, tilt down with it'
   merged:
   - c02_s034
+  dur_plan: 6.0
+  t0: 92.51
+  audio:
+  - file: n02.mp3
+    start: 37.685
+    end: 39.455
+    at: -0.16
+  - file: n02.mp3
+    start: 39.455
+    end: 42.585
+    at: 1.61
 - id: c02_s036
   beat: '2.36'
   kind: narrator
   lines:
   - That feeling lasts until 6 AM.
-  dur: 4.0
+  dur: 2.32
   shot: Top-down, phone next to the alarm clock
   src: 'the phone lies next to the alarm clock. He lies back, eyes closed. The clock''s digits roll fast through the night: "1:12… 3:40… 5:59"
     and then "6:00".'
@@ -1200,12 +1477,19 @@
   music: night_strings
   note: 'top-down: phone next to the alarm clock; digits roll faster and faster, stop dead on 6:00 (rhymes with c02_s001) | out: a fist pounds
     the door, screen-shake cut'
+  dur_plan: 4.0
+  t0: 97.25
+  audio:
+  - file: n02.mp3
+    start: 42.585
+    end: 44.705
+    at: 0.0
 - id: c02_s037
   beat: '2.37'
   kind: dialogue
   lines:
   - 'Officer: Hands behind your head! Now!'
-  dur: 3.0
+  dur: 2.4
   shot: Medium, the door bursts open; handheld
   src: he opens the door half-asleep and six armed officers flood in, rifles up, flashlights in his face. The beams turn the room into a white
     cage.
@@ -1248,12 +1532,23 @@
   - crowd_shouting_squad
   music: night_strings
   note: 'handheld (story shock): door bursts, six officers flood in | out: whip-pan to his face (callback c11_s023 flashlights)'
+  dur_plan: 3.0
+  t0: 99.57
+  audio:
+  - file: officer_01.mp3
+    start: 0.0
+    end: 1.261
+    at: 0.0
+  - file: officer_01.mp3
+    start: 1.261
+    end: 2.0
+    at: 1.46
 - id: c02_s038
   beat: '2.38'
   kind: dialogue
   lines:
   - 'Kirito: Wait, wait! I''m the one who sent you the video!'
-  dur: 4.0
+  dur: 3.44
   shot: Close-up, his face in the flashlights
   src: he raises his hands, palms out, eyes wide, stepping back against the wall. The officers keep coming.
   fx_note: the red laser dots cluster on his forehead around the lightning mark.
@@ -1285,12 +1580,23 @@
   - electric_flashlight_hum
   music: night_strings
   note: 'red laser dots cluster around the lightning mark | out: an officer arm swings in, the camera drops with him to the floor'
+  dur_plan: 4.0
+  t0: 101.97
+  audio:
+  - file: kirito_04.mp3
+    start: 0.0
+    end: 1.041
+    at: 0.0
+  - file: kirito_04.mp3
+    start: 1.041
+    end: 3.04
+    at: 1.24
 - id: c02_s039
   beat: '2.39'
   kind: narrator
   lines:
   - They know.
-  dur: 2.2
+  dur: 1.5
   shot: Floor level, his cheek on the carpet
   src: 'an officer slams him to the floor; the cheek hits the carpet and the alarm clock bounces off the nightstand next to his face. From there,
     at eye level, he sees the officer''s sleeve: a small silver patch with a double helix wrapped around a planet (anchor 3).'
@@ -1325,12 +1631,19 @@
   music: night_strings
   note: 'floor level: the slam (impact frame 2 f, inverted), the alarm clock bounces off the nightstand by his face; "They know." lands on the
     patch (anchor 3) | out: rack focus from the patch to his wrists'
+  dur_plan: 2.2
+  t0: 105.41
+  audio:
+  - file: n02.mp3
+    start: 44.705
+    end: 45.43
+    at: 0.0
 - id: c02_s040
   beat: '2.40'
   kind: narrator
   lines:
   - That's why they're here.
-  dur: 2.5
+  dur: 1.5
   shot: Macro on his wrists
   src: steel handcuffs close around his wrists, one, then the other. The chain between them pulls tight (the origin of anchor 1, the handcuff
     chain he will still wear a hundred years later).
@@ -1363,3 +1676,10 @@
   music: night_strings
   note: 'macro: left wrist first; a 1-frame white outline of the Part 1 bracelet over the left wrist (anchor 1 origin); the chain pulls tight
     | out: match cut the cuff ring -> the round white lamp of the interrogation room'
+  dur_plan: 2.5
+  t0: 106.91
+  audio:
+  - file: n02.mp3
+    start: 45.43
+    end: 46.6
+    at: -0.78

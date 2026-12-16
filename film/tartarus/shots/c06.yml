@@ -3,7 +3,7 @@
   kind: narrator
   lines:
   - You never forgot Earth.
-  dur: 4.0
+  dur: 1.54
   shot: Medium, a quiet corner of the industrial ring
   src: the four sit on cargo crates. Kael bends his spoon into a better shape for scooping gray paste. Lyra flicks a blob of paste at the hero's
     forehead; he tilts his head and it flies past without him even looking, splatting on a pipe behind him.
@@ -51,12 +51,19 @@
   music: team_theme
   note: 'the four on cargo crates; a white outline of the paste path misses his head by a finger | out: match cut the blob on the pipe -> the
     Earth circle scratched on his cell wall'
+  dur_plan: 4.0
+  t0: 0.0
+  audio:
+  - file: n06.mp3
+    start: 0.0
+    end: 1.545
+    at: 0.0
 - id: c06_s002
   beat: '6.2'
   kind: narrator
   lines:
   - Every year, you asked the same question.
-  dur: 4.0
+  dur: 2.39
   shot: Close-up, the cell wall at night
   src: among the endless tally marks (anchor 2), a small circle scratched for Earth. Every year he scratches one more question mark beside it;
     they fan out in a ring.
@@ -83,12 +90,19 @@
   music: shortage_piano
   note: 'among the tally marks (anchor 2) a small circle for Earth; one "?" per year scratches itself on, fanning into a ring | out: push into
     the last "?"'
+  dur_plan: 4.0
+  t0: 1.54
+  audio:
+  - file: n06.mp3
+    start: 1.545
+    end: 3.93
+    at: 0.0
 - id: c06_s003
   beat: '6.3'
   kind: narrator
   lines:
   - What did the Director mean by "human allocation"?
-  dur: 4.0
+  dur: 2.98
   shot: Memory flash in white outline
   src: 'the hologram line from Part 2 flickers back: tiny human silhouettes flowing like beads from Earth to other planets.'
   fx_note: 'the old label: "HUMAN ALLOCATION".'
@@ -109,12 +123,19 @@
   music: shortage_piano
   note: 'memory flash in white outline of c02_s025: tiny silhouettes flow like beads from Earth to other planets | out: the beads scatter into
     sparks (particle wipe), back to the crates'
+  dur_plan: 4.0
+  t0: 3.93
+  audio:
+  - file: n06.mp3
+    start: 3.93
+    end: 6.91
+    at: 0.0
 - id: c06_s004
   beat: '6.4'
   kind: narrator
   lines:
   - In year twenty-six, Nox finally finds the answer.
-  dur: 4.0
+  dur: 3.52
   shot: Medium, Nox and an ancient terminal
   src: Nox pounds an ancient terminal dug out of a scrap pile with his fist; it boots with a cough of dust. His glowing data cube is plugged into
     its side.
@@ -142,12 +163,19 @@
   - debris_dust_cough
   music: archive_dread
   note: '"YEAR 26" scratched into the crate he sits on (the chalk year label) | out: snap zoom on his guilty face'
+  dur_plan: 4.0
+  t0: 6.91
+  audio:
+  - file: n06.mp3
+    start: 6.91
+    end: 10.225
+    at: 0.0
 - id: c06_s005
   beat: '6.5'
   kind: dialogue
   lines:
   - 'Nox: So… I may have hacked the prison''s shipping archive. Don''t be mad. Actually, you''re going to be mad, but not at me.'
-  dur: 6.0
+  dur: 9.28
   shot: Close-up, Nox grinning nervously
   src: Nox pushes his goggles up, grins, then stops grinning. Behind him a guard drone floats past; Lyra catches it by one fin without looking
     and turns it to face the wall.
@@ -183,6 +211,25 @@
   - metal_fin_grab
   music: archive_dread
   note: 'out: the terminal fires a projection straight at the lens (light burst wipe)'
+  dur_plan: 6.0
+  t0: 10.43
+  audio:
+  - file: nox_03.mp3
+    start: 0.0
+    end: 0.974
+    at: 0.0
+  - file: nox_03.mp3
+    start: 0.974
+    end: 4.106
+    at: 1.17
+  - file: nox_03.mp3
+    start: 4.106
+    end: 5.221
+    at: 4.51
+  - file: nox_03.mp3
+    start: 5.221
+    end: 8.48
+    at: 5.82
 - id: c06_s006
   beat: '6.6'
   kind: narrator
@@ -190,7 +237,7 @@
   - Medicine.
   - Clean energy.
   - Farming machines.
-  dur: 4.0
+  dur: 2.66
   shot: Wide, a storm of hologram documents
   src: the terminal projects thousands of floating cargo manifests stamped with the Helix logo (anchor 3). He swipes through them faster and faster,
     documents flying past like a shuffled deck; the others crowd over his shoulders.
@@ -240,12 +287,27 @@
   music: archive_dread
   note: 'thousands of manifests stamped with the Helix logo (anchor 3) fly like a shuffled deck; one big stamp per word | out: whip-pan with a
     flying manifest'
+  dur_plan: 4.0
+  t0: 19.71
+  audio:
+  - file: n06.mp3
+    start: 10.225
+    end: 10.91
+    at: 0.0
+  - file: n06.mp3
+    start: 10.91
+    end: 11.755
+    at: 0.69
+  - file: n06.mp3
+    start: 11.755
+    end: 12.88
+    at: 1.53
 - id: c06_s007
   beat: '6.7'
   kind: narrator
   lines:
   - Enough alien technology to end hunger on Earth.
-  dur: 4.0
+  dur: 3.29
   shot: Close-up, a manifest with a pile of machines
   src: the manifest unfolds into a white outline mountain of alien machines, crates of food and seeds towering over a tiny outline of Earth.
   fx_note: 'a chalk-white label: "ENOUGH FOR 8 BILLION".'
@@ -266,12 +328,19 @@
   music: archive_dread
   note: 'the manifest unfolds into a white outline mountain of alien machines, food crates, seeds over a tiny outline Earth | out: the mountain
     drops onto Earth (match cut)'
+  dur_plan: 4.0
+  t0: 22.37
+  audio:
+  - file: n06.mp3
+    start: 12.88
+    end: 16.18
+    at: -0.0
 - id: c06_s008
   beat: '6.8'
   kind: narrator
   lines:
   - All of it delivered.
-  dur: 2.0
+  dur: 1.5
   shot: Insert, a delivery stamp
   src: a giant stamp slams onto the manifest.
   fx_note: '"DELIVERED ✓".'
@@ -290,12 +359,19 @@
   - ui_stamp_slam
   music: archive_dread
   note: a giant stamp slams onto the manifest, impact frame
+  dur_plan: 2.0
+  t0: 25.66
+  audio:
+  - file: n06.mp3
+    start: 16.18
+    end: 17.67
+    at: 0.0
 - id: c06_s009
   beat: '6.9'
   kind: narrator
   lines:
   - Almost none of it reached ordinary people.
-  dur: 4.0
+  dur: 2.25
   shot: Hologram map, the shipments not reaching people
   src: the delivery lines hit Earth and curve away from the cities, pouring into a few glowing towers with the Helix logo.
   fx_note: a tiny trickle reaches a white outline crowd; the crowd's outline reaches for it.
@@ -315,12 +391,19 @@
   music: archive_dread
   note: 'delivery lines hit Earth and curve away from the cities into a few glowing Helix towers; a tiny trickle reaches a white outline crowd
     that reaches for it | out: push into a tower'
+  dur_plan: 4.0
+  t0: 27.16
+  audio:
+  - file: n06.mp3
+    start: 17.67
+    end: 19.93
+    at: -0.0
 - id: c06_s010
   beat: '6.10'
   kind: narrator
   lines:
   - The corporations sold a few drops of it at insane prices and kept the rest for the people who signed the contracts.
-  dur: 6.0
+  dur: 6.24
   shot: 'Close-up on Nox''s terminal: two lines climbing'
   src: 'on the terminal two glowing lines climb: medicine delivered goes up, price climbs even faster. Nox taps the price line and it shoots off
     the top of the hologram and through the roof of the terminal projection.'
@@ -348,6 +431,13 @@
   music: archive_dread
   note: 'two lines climb: medicine delivered, price faster; the price line shoots through the top of the projection leaving a white streak and
     a chalk "?!" | out: whip-pan with the line into a new folder icon'
+  dur_plan: 6.0
+  t0: 29.41
+  audio:
+  - file: n06.mp3
+    start: 19.93
+    end: 26.165
+    at: 0.0
 - id: c06_s011
   beat: '6.11'
   kind: narrator
@@ -355,7 +445,7 @@
   - Then Nox opens another folder.
   - 'Biological material:'
   - Earth origin.
-  dur: 4.0
+  dur: 4.38
   shot: Close-up, Nox opening a folder
   src: Nox's finger hesitates over a folder, then opens it.
   fx_note: 'the folder label: "BIOLOGICAL MATERIAL: EARTH ORIGIN".'
@@ -378,12 +468,27 @@
   - ui_folder_open
   music: archive_dread
   note: 'the label reads in two beats with the lines | out: the folder spills into a grid (grid wipe)'
+  dur_plan: 4.0
+  t0: 35.65
+  audio:
+  - file: n06.mp3
+    start: 26.165
+    end: 28.1
+    at: 0.0
+  - file: n06.mp3
+    start: 28.1
+    end: 29.407
+    at: 1.94
+  - file: n06.mp3
+    start: 29.407
+    end: 30.35
+    at: 3.24
 - id: c06_s012
   beat: '6.12'
   kind: dialogue
   lines:
   - 'Kirito: These are people.'
-  dur: 3.0
+  dur: 1.56
   shot: Wide, the screen filling with photos
   src: thousands of small ID photos tile across the hologram, row after row, until they wall in all four of them.
   fx_note: 'the counter in the folder corner rolls: "12,408… 40,117…".'
@@ -425,12 +530,19 @@
   - ui_photo_tile_ticks
   music: archive_dread
   note: 'thousands of ID photos tile row after row until they wall in all four | out: snap to Nox'
+  dur_plan: 3.0
+  t0: 40.03
+  audio:
+  - file: kirito_20.mp3
+    start: 0.0
+    end: 1.36
+    at: 0.0
 - id: c06_s013
   beat: '6.13'
   kind: dialogue
   lines:
   - 'Nox: Missing people.'
-  dur: 2.0
+  dur: 1.5
   shot: Close-up, Nox
   src: the joke is gone from his face; his ears drop.
   fx_note: the photos reflected in his goggles.
@@ -452,13 +564,20 @@
   sfx: []
   music: archive_dread
   note: 'out: rack focus back onto the photos'
+  dur_plan: 2.0
+  t0: 41.59
+  audio:
+  - file: nox_04.mp3
+    start: 0.0
+    end: 1.2
+    at: 0.0
 - id: c06_s014
   beat: '6.14'
   kind: narrator
   lines:
   - The elderly.
   - The homeless.
-  dur: 3.0
+  dur: 1.5
   shot: Slow pan across the photo wall
   src: elderly faces, then people in worn coats and hats, faces of people photographed on the street.
   fx_note: 'small tags under the photos: "AGE 81", "NO FIXED ADDRESS".'
@@ -478,13 +597,24 @@
   - ui_hologram_hum
   music: archive_dread
   note: 'slow pan across the photo wall: elderly faces, then worn coats and hats, street photos | out: the pan speeds into a whip-pan'
+  dur_plan: 3.0
+  t0: 43.09
+  audio:
+  - file: n06.mp3
+    start: 30.35
+    end: 31.05
+    at: -0.1
+  - file: n06.mp3
+    start: 31.05
+    end: 31.91
+    at: 0.6
 - id: c06_s015
   beat: '6.15'
   kind: narrator
   lines:
   - People with no family to file a report.
   - People nobody would look for.
-  dur: 4.0
+  dur: 4.08
   shot: Continuing pan, empty "next of kin" fields
   src: under every photo, the "next of kin" field reads empty. The hero's jaw tightens.
   fx_note: '"NEXT OF KIN: —" repeated down the rows.'
@@ -509,12 +639,23 @@
   - ui_hologram_hum
   music: archive_dread
   note: 'the empty field repeats down the rows, then his face | out: match cut an empty field -> the glass of a med pod'
+  dur_plan: 4.0
+  t0: 44.59
+  audio:
+  - file: n06.mp3
+    start: 31.91
+    end: 34.29
+    at: -0.04
+  - file: n06.mp3
+    start: 34.29
+    end: 36.025
+    at: 2.34
 - id: c06_s016
   beat: '6.16'
   kind: narrator
   lines:
   - The medical tech that keeps you alive in Tartarus, the same tech that rich people on Earth would pay anything for, isn't built from minerals.
-  dur: 6.0
+  dur: 7.19
   shot: Medium, a medical pod in the prison medbay, then a luxury clinic on Earth
   src: the blue pod from Part 5 repairs a prisoner. The pod morphs into a golden clinic bed on Earth where a rich old man in a silk robe is treated
     by the same robotic arms.
@@ -550,12 +691,19 @@
   music: archive_dread
   note: 'the blue pod morphs into a golden clinic bed on Earth (penthouse); BLUEPRINT explanation: the pod core is not ore but living cells, chalk
     "≠ MINERALS" over a crossed-out rock icon | out: push into the cells'
+  dur_plan: 6.0
+  t0: 48.67
+  audio:
+  - file: n06.mp3
+    start: 36.025
+    end: 43.215
+    at: -0.0
 - id: c06_s017
   beat: '6.17'
   kind: narrator
   lines:
   - It's grown from living cells.
-  dur: 3.0
+  dur: 2.13
   shot: Macro, cells dividing
   src: glowing cells divide inside the pod's core.
   fx_note: each cell carries a tiny ID number.
@@ -573,12 +721,19 @@
   - body_cell_squelch_soft
   music: archive_dread
   note: 'macro: glowing cells divide, each carries a tiny ID number | out: the cells scatter (particle wipe)'
+  dur_plan: 3.0
+  t0: 55.86
+  audio:
+  - file: n06.mp3
+    start: 43.215
+    end: 45.345
+    at: -0.0
 - id: c06_s018
   beat: '6.18'
   kind: narrator
   lines:
   - The aliens needed new cells.
-  dur: 3.0
+  dur: 1.9
   shot: Hologram, an alien ship loading tanks
   src: the Broker's ship loads tanks of glowing cells.
   fx_note: a chalk arrow from the tanks to an alien planet.
@@ -602,12 +757,19 @@
   - hydraulic_tank_load
   music: archive_dread
   note: 'the Broker''s ship loads tanks of glowing cells; a chalk arrow from the tanks to an alien planet | out: whip-pan along the arrow'
+  dur_plan: 3.0
+  t0: 57.99
+  audio:
+  - file: n06.mp3
+    start: 45.345
+    end: 47.244
+    at: -0.0
 - id: c06_s019
   beat: '6.19'
   kind: narrator
   lines:
   - The richest people on Earth wanted to live forever.
-  dur: 3.0
+  dur: 2.59
   shot: Hologram, a penthouse on Earth
   src: a billionaire in a penthouse raises a glass; his face smooths and gets younger as we watch.
   fx_note: 'a white outline age counter over him rolling backward: "80… 60… 40".'
@@ -633,12 +795,19 @@
   - glass_clink
   music: archive_dread
   note: 'age counter rolls backward | out: split screen with the Broker (split wipe)'
+  dur_plan: 3.0
+  t0: 59.89
+  audio:
+  - file: n06.mp3
+    start: 47.244
+    end: 49.835
+    at: -0.0
 - id: c06_s020
   beat: '6.20'
   kind: narrator
   lines:
   - Both sides got exactly what they wanted.
-  dur: 3.0
+  dur: 2.59
   shot: Split screen, the Broker and the billionaire shake hands
   src: across the split, the Broker's long fingers and the billionaire's hand shake; the Helix logo forms between them.
   fx_note: the logo glows in the seam (anchor 3).
@@ -667,12 +836,19 @@
   - ui_logo_chime
   music: archive_dread
   note: 'the handshake across the seam; the Helix logo forms and glows in the seam (anchor 3) | out: whip-pan back to the hero''s hand swiping'
+  dur_plan: 3.0
+  t0: 62.48
+  audio:
+  - file: n06.mp3
+    start: 49.835
+    end: 52.42
+    at: -0.0
 - id: c06_s022
   beat: '6.22'
   kind: narrator
   lines:
   - The woman from the pharmacy.
-  dur: 4.6
+  dur: 1.5
   shot: Slow zoom on one photo
   src: an elderly woman in a knitted scarf.
   fx_note: the photo's knitted scarf pattern sharpens as we zoom.
@@ -702,12 +878,19 @@
     an elderly woman in the knitted scarf, the pattern sharpens (callback c02_s011, c10_s037) | out: match cut the photo -> her coins at the counter'
   merged:
   - c06_s021
+  dur_plan: 4.6
+  t0: 65.07
+  audio:
+  - file: n06.mp3
+    start: 52.42
+    end: 53.665
+    at: -0.0
 - id: c06_s023
   beat: '6.23'
   kind: narrator
   lines:
   - The one who couldn't afford a full pack.
-  dur: 4.0
+  dur: 1.75
   shot: Memory, her coins at the counter
   src: 'a white outline memory: her hand counting coins, the price sign "FULL PACK · 89.00".'
   fx_note: the outline coins fall through her fingers.
@@ -730,6 +913,13 @@
   - metal_coin_click_soft
   music: shortage_piano
   note: 'the outline coins fall through her fingers | out: the coins fall into the photo frame (object wipe)'
+  dur_plan: 4.0
+  t0: 66.57
+  audio:
+  - file: n06.mp3
+    start: 53.665
+    end: 55.67
+    at: -0.26
 - id: c06_s024
   beat: '6.24'
   kind: narrator
@@ -737,7 +927,7 @@
   - Her file has a date.
   - Three weeks after your arrest.
   - 'Status: processed.'
-  dur: 5.0
+  dur: 4.59
   shot: Close-up, her file
   src: 'under her photo the file opens: date, and a red status stamp.'
   fx_note: '"PROCESSED" stamped in red; a small calendar icon with "ARREST +21 DAYS".'
@@ -765,11 +955,26 @@
   - ui_stamp_slam_red
   music: shortage_piano
   note: 'her file: a date, calendar icon, red PROCESSED stamp on "Status: processed." | out: pull back to the hero'
+  dur_plan: 5.0
+  t0: 68.32
+  audio:
+  - file: n06.mp3
+    start: 55.67
+    end: 56.89
+    at: -0.0
+  - file: n06.mp3
+    start: 56.89
+    end: 58.775
+    at: 1.22
+  - file: n06.mp3
+    start: 58.775
+    end: 60.27
+    at: 3.1
 - id: c06_s025
   beat: '6.25'
   kind: action
   lines: []
-  dur: 1.5
+  dur: 1.05
   shot: Medium, the hero frozen
   src: he doesn't move. Around him the hologram keeps flickering.
   fx_note: POV vignette narrowing at the edges.
@@ -800,13 +1005,15 @@
   music: grief_silence
   note: 'kept wordless (the chunk''s one silence): the hologram keeps flickering around him, vignette narrows | out: match cut to the pharmacy
     clock second hand'
+  dur_plan: 1.5
+  t0: 72.91
 - id: c06_s026
   beat: '6.26'
   kind: narrator
   lines:
   - One second.
   - That's how long you hesitated at the pharmacy door.
-  dur: 4.0
+  dur: 2.61
   shot: Close-up, the pharmacy clock's single tick
   src: the pharmacy clock from Part 2, the second hand ticking once.
   fx_note: the second hand casts a long shadow like a tally mark.
@@ -825,12 +1032,23 @@
   music: shortage_piano
   note: 'the Part 2 clock (c02_s013), the second hand ticks once; its long shadow becomes a tally mark | out: match cut the hand -> the first
     tally mark on his cell wall'
+  dur_plan: 4.0
+  t0: 73.96
+  audio:
+  - file: n06.mp3
+    start: 60.27
+    end: 61.315
+    at: -1.05
+  - file: n06.mp3
+    start: 61.315
+    end: 63.93
+    at: -0.0
 - id: c06_s027
   beat: '6.27'
   kind: narrator
   lines:
   - You've had twenty-six years to think about it.
-  dur: 4.0
+  dur: 2.79
   shot: Wide, pull back across the whole tally wall
   src: from that first mark the camera pulls back across walls and ceiling covered in tally marks (anchor 2).
   fx_note: 'chalk counts itself up on the wall: "26 YEARS".'
@@ -848,12 +1066,19 @@
   - chalk_scratch
   music: shortage_piano
   note: 'from that first mark the camera pulls back across walls and ceiling covered in tally marks (anchor 2) | out: whip-pan back to the crates'
+  dur_plan: 4.0
+  t0: 76.57
+  audio:
+  - file: n06.mp3
+    start: 63.93
+    end: 66.515
+    at: 0.0
 - id: c06_s028
   beat: '6.28'
   kind: dialogue
   lines:
   - 'Kael: Keep scrolling.'
-  dur: 3.5
+  dur: 1.5
   shot: Over-the-shoulder, Kael behind him
   src: Kael leans in behind him, one hand gripping the hero's shoulder hard enough to crease the jumpsuit.
   fx_note: the photo wall's glow on Kael's scar.
@@ -889,6 +1114,13 @@
     Kael''s eyes, no scar (kael_brother photo), PROCESSED | out: match cut the young eyes -> Kael''s scarred eye'
   merged:
   - c06_s029
+  dur_plan: 3.5
+  t0: 79.36
+  audio:
+  - file: kael_17.mp3
+    start: 0.0
+    end: 1.28
+    at: 0.0
 - id: c06_s030
   beat: '6.30'
   kind: narrator
@@ -896,7 +1128,7 @@
   - Different planets.
   - Different species.
   - The same machine.
-  dur: 4.0
+  dur: 3.68
   shot: Hologram map, different planets
   src: the photos spread out on the map, each planet with its own species, all connected by the same glowing lines to one Helix logo.
   fx_note: white outline lines converging (anchor 3).
@@ -916,12 +1148,27 @@
   music: grief_silence
   note: 'the photos spread onto the map, each planet its own species, all tied by glowing lines to one Helix logo (anchor 3), one reveal per line
     | out: the map dims to near black, then up on Kael'
+  dur_plan: 4.0
+  t0: 80.86
+  audio:
+  - file: n06.mp3
+    start: 66.515
+    end: 67.544
+    at: -0.02
+  - file: n06.mp3
+    start: 67.544
+    end: 68.7
+    at: 1.01
+  - file: n06.mp3
+    start: 68.7
+    end: 70.01
+    at: 2.17
 - id: c06_s032
   beat: '6.32'
   kind: dialogue
   lines:
   - 'Kael: Forty years. I tore apart a government building looking for him. And he was in a shipping file the whole time.'
-  dur: 7.0
+  dur: 9.0
   shot: Close-up, Kael
   src: Kael's fist clenches; the crate under him splinters.
   fx_note: a white outline memory of Kael tearing the government blast door off (Part 4).
@@ -962,12 +1209,27 @@
     a white outline memory of Kael tearing the blast door (c04_s021) | out: match cut Kael''s eye closing -> the hero''s eyes closing'
   merged:
   - c06_s031
+  dur_plan: 7.0
+  t0: 84.54
+  audio:
+  - file: kael_18.mp3
+    start: 0.0
+    end: 1.647
+    at: 0.0
+  - file: kael_18.mp3
+    start: 1.647
+    end: 5.538
+    at: 1.85
+  - file: kael_18.mp3
+    start: 5.538
+    end: 8.4
+    at: 5.94
 - id: c06_s034
   beat: '6.34'
   kind: dialogue
   lines:
   - 'Kirito: Nox, can you copy all of this?'
-  dur: 4.0
+  dur: 2.44
   shot: Medium, the hero rising
   src: he rises in one motion; in 2G the crate he sat on springs back up with a creak. He turns his back on the photo wall and walks to Nox.
   fx_note: the photo wall's glow throws his long shadow across the tally-marked floor.
@@ -1000,12 +1262,19 @@
     whip-pan to Nox'
   merged:
   - c06_s033
+  dur_plan: 4.0
+  t0: 93.54
+  audio:
+  - file: kirito_21.mp3
+    start: 0.0
+    end: 2.24
+    at: 0.0
 - id: c06_s035
   beat: '6.35'
   kind: dialogue
   lines:
   - 'Nox: Already copying. Why?'
-  dur: 3.0
+  dur: 2.72
   shot: Close-up, the data cube
   src: Nox's data cube is already glowing, filling with light.
   fx_note: 'a progress bar on the cube: "COPYING 34%".'
@@ -1028,12 +1297,23 @@
   - electric_cube_fill_hum
   music: resolve
   note: 'the data cube fills with light | out: push in on the cube'
+  dur_plan: 3.0
+  t0: 95.98
+  audio:
+  - file: nox_05.mp3
+    start: 0.0
+    end: 1.459
+    at: 0.0
+  - file: nox_05.mp3
+    start: 1.459
+    end: 2.32
+    at: 1.66
 - id: c06_s036
   beat: '6.36'
   kind: dialogue
   lines:
   - 'Kirito: Because we''re taking it with us.'
-  dur: 3.0
+  dur: 2.28
   shot: Close-up, the hero picks up the cube
   src: he pulls the cube out and holds it up in his fist.
   fx_note: the cube's light spills through his fingers.
@@ -1060,12 +1340,19 @@
   - metal_cube_unplug
   music: resolve
   note: 'cube light spills through his fingers | out: whip-pan to Kael'
+  dur_plan: 3.0
+  t0: 98.7
+  audio:
+  - file: kirito_22.mp3
+    start: 0.0
+    end: 2.08
+    at: 0.0
 - id: c06_s037
   beat: '6.37'
   kind: dialogue
   lines:
   - 'Kael: You still think we''re getting out of here?'
-  dur: 3.0
+  dur: 2.2
   shot: Medium, Kael's bitter laugh
   src: Kael laughs once, bitterly, and points at the ceiling, at the weight of the whole station above them.
   fx_note: a white outline ghost of the station's levels stacks above them, nine floors of weight.
@@ -1090,12 +1377,19 @@
   - body_laugh_single
   music: resolve
   note: 'a white outline of the station levels stacks above them, nine floors of weight | out: cut on motion to the hero'
+  dur_plan: 3.0
+  t0: 100.98
+  audio:
+  - file: kael_19.mp3
+    start: 0.0
+    end: 2.0
+    at: 0.0
 - id: c06_s038
   beat: '6.38'
   kind: dialogue
   lines:
   - 'Kirito: I used to hope we would. Now we have to.'
-  dur: 5.0
+  dur: 3.92
   shot: Close-up, the hero
   src: he grips the cube tighter; the floor plate under his foot bends as he shifts his weight toward the far wall of the ring, where the station's
     core glows. Kael stops laughing. Lyra slowly smiles. Nox swallows.
@@ -1143,3 +1437,14 @@
   music: resolve
   note: 'a white outline escape route draws itself across the rings up to the hangar and fades; reaction beats on the three after "Now we have
     to." | out: match cut his fist round the glowing cube -> his hands on a car-sized reactor component, Part 7'
+  dur_plan: 5.0
+  t0: 103.18
+  audio:
+  - file: kirito_23.mp3
+    start: 0.0
+    end: 1.902
+    at: 0.0
+  - file: kirito_23.mp3
+    start: 1.902
+    end: 3.52
+    at: 2.1

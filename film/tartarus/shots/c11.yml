@@ -3,590 +3,1186 @@
   kind: narrator
   lines:
   - You've survived twenty times Earth's gravity.
-  dur: 4.0
+  dur: 2.73
   shot: Wide, sunny park, the camera gliding through falling leaves
   src: months later. Autumn leaves, children chasing pigeons, a dog snatching a sandwich from a man and sprinting off with it. You sit on a bench
     in a plain sweater, holding two paper coffee cups very, very carefully, elbows locked.
   fx_note: a chalk hopscotch on the path in the foreground, the kids' numbers 1 to 10, and someone has chalked "20" on the last square.
   sfx_note: 'the light piano from Part 2, warmer and fuller; kids laughing, a barking dog. - Voice-over: You''ve survived twenty times Earth''s
     gravity.'
-  transition: a pigeon flaps across the lens (wing wipe) and lands on your knee.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'body_wipe: a pigeon flaps across the lens (wing wipe) and lands on your knee.'
+  set: park_autumn
+  size: wide
+  camera: track
+  light: 'park_autumn: low golden sun, long shadows, leaves and dust motes'
+  cast:
+  - who: kirito
+    outfit: sweater
+    build: athletic
+    do:
+    - sit
+    - hold_cups_careful
+    face: normal, level, dash
+    note: on the bench, two paper cups held very carefully, elbows locked; bare left wrist
+  - who: kid
+    do:
+    - run
+    - chase_pigeons
+    face: happy, raised, smile
+    n: 3
+    note: chasing pigeons
+  - who: commuter
+    do:
+    - chase_dog
+    face: rage, raised, shout
+    note: a man whose sandwich a dog snatches
+  fx:
+  - chalk_text:20
+  text: 1 2 3 4 5 6 7 8 9 10 20
+  sfx:
+  - nature_kids_laughing
+  - nature_dog_bark
+  - nature_leaves_rustle
+  music: learning_to_live
+  note: 'Hard cut, months later (no rewind, BIBLE §3.2). Glide through falling leaves past the hopscotch in the foreground (1 to 10, and a "20"
+    chalked on the last square, BIBLE callback) to him on the bench. "twenty times Earth''s gravity" lands on the "20". Out: a pigeon flaps across
+    the lens and lands on his knee.'
+  dur_plan: 4.0
+  t0: 0.0
+  audio:
+  - file: n11.mp3
+    start: 0.0
+    end: 2.73
+    at: 0.0
 - id: c11_s002
   beat: '11.2'
   kind: narrator
   lines:
   - You've fought things that could tear a tank in half.
-  dur: 4.0
+  dur: 2.6
   shot: Medium, you frozen with the pigeon
   src: the pigeon lands on your knee; you freeze so you don't crush the cups, eyes wide. A kid points and laughs at you.
   fx_note: a white outline ghost of a Level Nine monster swiping at you, flashing over the pigeon for half a second.
   sfx_note: 'a coo, a kid''s giggle. - Voice-over: You''ve fought things that could tear a tank in half.'
-  transition: you nudge the pigeon away with your elbow; it flaps off and the camera Whip-Pans with it.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'whip_pan: you nudge the pigeon away with your elbow; it flaps off and the camera Whip-Pans with it.'
+  set: park_autumn
+  size: medium
+  camera: static
+  light: 'park_autumn: golden sun'
+  cast:
+  - who: kirito
+    outfit: sweater
+    build: athletic
+    do:
+    - freeze
+    - hold_cups_careful
+    face: normal, raised, o
+    note: frozen so he doesn't crush the cups, eyes wide
+  - who: kid
+    do:
+    - point
+    - laugh
+    face: happy, raised, smile
+    note: points and laughs at him
+  fx:
+  - ghost_outline:memory
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - nature_pigeon_coo
+  - nature_kid_giggle
+  music: learning_to_live
+  note: 'The pigeon on his knee; half a second of a white Level Nine monster ghost swiping at him over the pigeon on "tear a tank in half". He
+    nudges it off with his elbow. Out: whip_pan with the pigeon.'
+  dur_plan: 4.0
+  t0: 2.73
+  audio:
+  - file: n11.mp3
+    start: 2.73
+    end: 5.325
+    at: 0.0
 - id: c11_s003
   beat: '11.3'
   kind: narrator
   lines:
   - You escaped a prison that was built to hold you forever.
-  dur: 4.0
+  dur: 3.05
   shot: Wide, the pigeon flying over the park gate
   src: the pigeon flies over the open park gate. The gate's bars throw long shadows on the path, and the kids run through them.
   fx_note: the bar shadows briefly resemble Tartarus cell bars, then the sun moves and they shorten.
   sfx_note: 'flapping wings, a gate creak. - Voice-over: You escaped a prison that was built to hold you forever.'
-  transition: Match Cut from the bar shadows to the stripes on a coffee cup sleeve.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'match_cut: Match Cut from the bar shadows to the stripes on a coffee cup sleeve.'
+  set: park_autumn
+  size: wide
+  camera: pan
+  light: 'park_autumn: low sun, long bar shadows of the open park gate'
+  cast:
+  - who: kid
+    do:
+    - run
+    face: happy, raised, smile
+    n: 3
+    note: run through the bar shadows
+  fx:
+  - ghost_outline:memory
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - nature_wings_flap
+  - metal_gate_creak
+  music: learning_to_live
+  note: 'The pigeon flies over the open gate; the bar shadows briefly read as Tartarus cell bars on "built to hold you forever", then the sun
+    moves and they shorten. Out: match_cut from the bar shadows to the stripes on a cup sleeve.'
+  dur_plan: 4.0
+  t0: 5.33
+  audio:
+  - file: n11.mp3
+    start: 5.325
+    end: 8.385
+    at: -0.0
 - id: c11_s004
   beat: '11.4'
   kind: narrator
   lines:
   - And somehow, ordering two coffees still makes your heart race.
-  dur: 4.0
+  dur: 3.75
   shot: Close-up on the two cups in your hands
   src: the cups tremble slightly in your grip. You loosen your fingers a millimetre; a tiny dent in one cup pops back out.
   fx_note: 'a POV vignette pulsing faintly with your heartbeat; the order receipt taped to one cup: "2 × FLAT WHITE".'
   sfx_note: 'a quickening heartbeat, the paper pop. - Voice-over: And somehow, ordering two coffees still makes your heart race.'
-  transition: your phone lights up in your pocket (light wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'light_wipe: your phone lights up in your pocket (light wipe).'
+  set: park_autumn
+  size: insert
+  camera: static
+  light: 'park_autumn: warm sun on the cups'
+  cast:
+  - who: kirito
+    outfit: sweater
+    build: athletic
+    do:
+    - hold_cups_careful
+    face: normal, level, dash
+    note: hands only; loosens his fingers a millimetre, a dent pops back out
+  fx:
+  - pov_vignette
+  text: 2 × FLAT WHITE
+  sfx:
+  - heartbeat_quickening
+  - paper_cup_pop
+  music: learning_to_live
+  note: 'The cups tremble; vignette pulses with the heartbeat; the receipt "2 × FLAT WHITE"; the dent pops out on "heart race". Out: his phone
+    lights in his pocket.'
+  dur_plan: 4.0
+  t0: 8.38
+  audio:
+  - file: n11.mp3
+    start: 8.385
+    end: 12.135
+    at: 0.0
 - id: c11_s005
   beat: '11.5'
   kind: action
   lines: []
-  dur: 3.0
+  dur: 1.4
   shot: Insert on the phone, then on your face
   src: you check the time on your phone. Two minutes late. You check it again.
   fx_note: the phone clock "10:02" next to a calendar entry "10:00".
   sfx_note: 'a soft tap, a sigh. - Voice-over: (silent)'
-  transition: you look up, and the camera Whip-Pans with your eyeline across the path.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'whip_pan: you look up, and the camera Whip-Pans with your eyeline across the path.'
+  set: park_autumn
+  size: insert
+  camera: static
+  light: 'park_autumn: phone glow under sun'
+  cast:
+  - who: kirito
+    outfit: sweater
+    build: athletic
+    do:
+    - check_phone
+    face: normal, raised, dash
+    note: checks the time, then checks again
   fx: []
-  text: null
-  sfx: []
-  music: null
+  text: 10:02 | 10:00
+  sfx:
+  - ui_phone_tap
+  - body_sigh
+  music: learning_to_live
+  note: 'Wordless, 2.0 s (rule 0); "Two minutes" callback (BIBLE §2): the phone reads "10:02" next to the calendar entry "10:00"; 0-1.0 insert,
+    1.0-2.0 his face, second check. Out: he looks up; whip_pan along his eyeline.'
+  dur_plan: 2.0
+  t0: 12.13
 - id: c11_s006
   beat: '11.6'
   kind: narrator
   lines:
   - Kael went home.
-  dur: 4.0
+  dur: 1.5
   shot: Medium, a café TV across the path
   src: 'on a café TV, a news report from Kael''s home world: a crowd around a new memorial, Kael standing beside it with his broken rank badge
     polished.'
   fx_note: a news ticker in the world, scrolling.
   sfx_note: 'muffled news audio. - Voice-over: Kael went home.'
-  transition: the TV camera pushes up the memorial (Match Cut into the TV image).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'match_cut: the TV camera pushes up the memorial (Match Cut into the TV image).'
+  set: coffee_shop
+  size: medium
+  camera: push_in
+  light: 'coffee_shop day: morning sun on the window, the TV glow inside'
+  cast:
+  - who: kael
+    do:
+    - stand
+    face: normal, level, smile
+    note: on the TV, beside a new memorial, his half badge polished
+  - who: kael_official
+    do:
+    - stand
+    n: 10
+    note: crowd round the memorial on the TV
   fx: []
-  text: null
-  sfx: []
-  music: null
+  text: (news ticker scrolling)
+  sfx:
+  - news_audio_muffled
+  music: learning_to_live
+  note: 'A café TV across the path shows the report from Kael''s home world on "Kael went home." Out: the TV camera pushes up the memorial.'
+  dur_plan: 4.0
+  t0: 13.53
+  audio:
+  - file: n11.mp3
+    start: 12.135
+    end: 13.02
+    at: -1.39
 - id: c11_s007
   beat: '11.7'
   kind: narrator
   lines:
   - His people built a memorial for everyone the ships took, and his brother's name is carved at the very top.
-  dur: 5.0
+  dur: 3.37
   shot: Slow tilt up the memorial
   src: a tall stone memorial carved with thousands of names. At the very top, Kael's brother's name. Kael touches it with one finger, as he touched
     the hologram in Part 6.
   fx_note: the carved names glowing faintly.
   sfx_note: 'wind, a low horn. - Voice-over: His people built a memorial for everyone the ships took, and his brother''s name is carved at the
     very top.'
-  transition: your phone buzzes and the frame Whip-Pans down to it.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'whip_pan: your phone buzzes and the frame Whip-Pans down to it.'
+  set: kael_homeworld
+  size: wide
+  camera: tilt
+  light: 'kael_homeworld: warm amber alien sun'
+  cast:
+  - who: kael
+    do:
+    - touch_name
+    face: normal, sad, smile
+    note: touches his brother's name with one finger (as the photo in c06_s031)
+  fx:
+  - glow
+  text: (carved names; at the top his brother's name)
+  sfx:
+  - wind_soft
+  - ui_alien_horn_low
+  music: kael_theme
+  note: 'Slow tilt up the memorial of thousands of glowing carved names; at the very top on "at the very top" Kael''s brother''s name; Kael''s
+    one-finger touch. Out: his phone buzzes; whip_pan down to it.'
+  dur_plan: 5.0
+  t0: 15.03
+  audio:
+  - file: n11.mp3
+    start: 13.02
+    end: 18.39
+    at: -2.0
 - id: c11_s008
   beat: '11.8'
   kind: narrator
   lines:
   - Lyra is flying again.
-  dur: 3.0
+  dur: 1.5
   shot: Insert, a video message from Lyra
   src: Lyra in a cockpit, winking. A small smiling-robot doodle is stuck on her dashboard. She pulls a barrel roll mid-message.
   fx_note: 'a stamped flight licence clipped to her visor: "LICENSED PILOT".'
   sfx_note: 'engine hum, a wink click. - Voice-over: Lyra is flying again.'
-  transition: the barrel roll spins the video (spin wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'spin_wipe: the barrel roll spins the video (spin wipe).'
+  set: cockpit
+  size: insert
+  camera: static
+  light: 'cockpit sunny: daylight through the canopy'
+  cast:
+  - who: lyra
+    do:
+    - wink
+    - barrel_roll_sit
+    face: happy, level, smirk
+    note: winks into the message; barrel roll mid-message
   fx: []
-  text: null
-  sfx: []
-  music: null
+  text: LICENSED PILOT
+  sfx:
+  - engine_hum
+  - ui_wink_click
+  music: learning_to_live
+  note: 'Video on his phone. The robot doodle stuck on her dashboard (BIBLE §2); the stamped licence clipped to her visor on "flying again". Out:
+    the barrel roll spins the video.'
+  dur_plan: 3.0
+  t0: 18.4
+  audio:
+  - file: n11.mp3
+    start: 18.39
+    end: 19.71
+    at: 0.0
 - id: c11_s009
   beat: '11.9'
   kind: narrator
   lines:
   - Legally, this time.
   - Mostly.
-  dur: 3.0
+  dur: 1.68
   shot: Same video, wide
   src: Lyra's ship slips between two police cruisers that chase her briefly, then give up. She shrugs into the camera.
   fx_note: a speed counter on her HUD nudging past a red line.
   sfx_note: 'a siren that fades. - Voice-over: Legally, this time. Mostly.'
-  transition: you smile and put the phone away; push in on your pocket.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'hard_cut: you smile and put the phone away; push in on your pocket.'
+  set: cockpit
+  size: wide
+  camera: static
+  light: cockpit sunny
+  cast:
+  - who: lyra
+    do:
+    - fly
+    - shrug
+    face: happy, raised, smirk
+    note: slips between two police cruisers, shrugs into the camera
   fx: []
-  text: null
-  sfx: []
-  music: null
+  text: (HUD speed nudging past the red line)
+  sfx:
+  - alarm_siren_fading
+  music: learning_to_live
+  note: '"Legally, this time.": the cruisers chase her briefly and give up; "Mostly.": the speed needle past the red line and her shrug. Out:
+    he smiles and pockets the phone.'
+  dur_plan: 3.0
+  t0: 19.9
+  audio:
+  - file: n11.mp3
+    start: 19.71
+    end: 20.845
+    at: -0.18
+  - file: n11.mp3
+    start: 20.845
+    end: 21.565
+    at: 0.95
 - id: c11_s010
   beat: '11.10'
   kind: narrator
   lines:
   - And Nox?
-  dur: 2.0
+  dur: 1.5
   shot: Medium on you
   src: your smile fades into thought. You put a cup down very gently on the bench.
   fx_note: none; leaves blow past.
   sfx_note: 'a breeze. - Voice-over: And Nox?'
-  transition: your hand slides out your wallet (cut on motion).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'motion_cut: your hand slides out your wallet (cut on motion).'
+  set: park_autumn
+  size: medium
+  camera: static
+  light: 'park_autumn: golden sun, a cloud passes'
+  cast:
+  - who: kirito
+    outfit: sweater
+    build: athletic
+    do:
+    - set_down
+    - think
+    face: normal, sad, dash
+    note: the smile fades; sets a cup down very gently on the bench
   fx: []
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - wind_breeze
+  music: learning_to_live
+  note: 'Leaves blow past on "And Nox?" Out: his hand slides out the wallet.'
+  dur_plan: 2.0
+  t0: 21.58
+  audio:
+  - file: n11.mp3
+    start: 21.565
+    end: 22.215
+    at: -0.0
 - id: c11_s011
   beat: '11.11'
   kind: narrator
   lines:
   - You keep him in your wallet.
-  dur: 4.0
+  dur: 1.5
   shot: Close-up, the wallet opening
   src: 'inside, a faded photo: four prisoners in gray jumpsuits, Nox in the middle with his goggles on, doing bunny ears behind Kael''s head.'
   fx_note: the photo's colors drift back a little in the sunlight.
   sfx_note: 'a soft creak of leather. - Voice-over: You keep him in your wallet.'
-  transition: push in on Nox's grinning face in the photo.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'hard_cut: push in on Nox''s grinning face in the photo.'
+  set: park_autumn
+  size: insert
+  camera: push_in
+  light: 'park_autumn: sun on the faded photo'
+  cast:
+  - who: kirito
+    outfit: sweater
+    build: athletic
+    do:
+    - open_wallet
+    face: normal, sad, dash
+    note: hands only
+  fx:
+  - glow
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - cloth_leather_creak
+  music: learning_to_live
+  note: The faded photo of the four in grey jumpsuits, Nox in the middle with goggles on doing bunny ears behind Kael (planted in c05_s069). Colours
+    drift back a little in the sun. Push in on Nox's grin.
+  dur_plan: 4.0
+  t0: 23.08
+  audio:
+  - file: n11.mp3
+    start: 22.215
+    end: 23.405
+    at: -0.86
 - id: c11_s012
   beat: '11.12'
   kind: narrator
   lines:
   - Some people deserve to see the world they helped fix.
-  dur: 4.0
+  dur: 1.54
   shot: Close-up, you lifting the photo to the park
   src: 'you hold the photo up toward the park: kids, leaves, a pharmacy across the street with no line.'
   fx_note: a white outline of Nox appears beside you on the bench, looking around, goggles up.
   sfx_note: 'kids laughing. - Voice-over: Some people deserve to see the world they helped fix.'
-  transition: the outline Nox fades into leaves (Particle Wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'particle_wipe: the outline Nox fades into leaves (Particle Wipe).'
+  set: park_autumn
+  size: close
+  camera: static
+  light: 'park_autumn: golden sun, the outline Nox glowing faintly'
+  cast:
+  - who: kirito
+    outfit: sweater
+    build: athletic
+    do:
+    - hold_photo
+    face: normal, level, smile
+    note: holds the photo up toward the park
+  - who: kid
+    do:
+    - run
+    face: happy, raised, smile
+    n: 2
+    note: background
+  fx:
+  - ghost_outline:friend
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - nature_kids_laughing
+  music: learning_to_live
+  note: 'Behind the photo: kids, leaves, the pharmacy across the street with no line. On "the world they helped fix" a white outline of Nox sits
+    beside him on the bench, goggles up, looking around. Out: the outline fades into leaves.'
+  dur_plan: 4.0
+  t0: 24.58
+  audio:
+  - file: n11.mp3
+    start: 23.405
+    end: 26.115
+    at: -1.16
 - id: c11_s013
   beat: '11.13'
   kind: narrator
   lines:
   - Even if the only way they can is by coming along with you.
-  dur: 4.0
+  dur: 3.12
   shot: Medium, the wallet closing
   src: you slide the photo back, close the wallet, and put it in the pocket over your heart.
   fx_note: none.
   sfx_note: 'a soft pat. - Voice-over: Even if the only way they can is by coming along with you.'
-  transition: two hands cover your eyes from behind (hand wipe to black).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'body_wipe: two hands cover your eyes from behind (hand wipe to black).'
+  set: park_autumn
+  size: medium
+  camera: static
+  light: 'park_autumn: golden sun'
+  cast:
+  - who: kirito
+    outfit: sweater
+    build: athletic
+    do:
+    - close_wallet
+    - pocket
+    face: normal, level, smile
+    note: puts the wallet in the pocket over his heart, a soft pat
   fx: []
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - body_pat_soft
+  music: learning_to_live
+  note: 'The pat on "coming along with you". Out: two hands cover his eyes from behind (hand wipe to black).'
+  dur_plan: 4.0
+  t0: 26.12
+  audio:
+  - file: n11.mp3
+    start: 26.115
+    end: 29.035
+    at: 0.0
 - id: c11_s014
   beat: '11.14'
   kind: dialogue
   lines:
   - 'Elena: Guess who.'
-  dur: 2.0
+  dur: 1.5
   shot: Black, then the inside of her hands
   src: darkness, warm light between fingers.
   fx_note: finger silhouettes against the sun.
   sfx_note: 'a laugh behind you. - Voice-over: ELENA: Guess who.'
-  transition: the hands open (iris wipe out).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'iris: the hands open (iris wipe out).'
+  set: park_autumn
+  size: extreme_close
+  camera: static
+  light: 'park_autumn: warm sun glowing red between her fingers'
+  cast:
+  - who: elena
+    do:
+    - cover_eyes
+    - talk
+    face: happy, raised, smile
+    note: her finger silhouettes
   fx: []
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - body_laugh_behind
+  music: learning_to_live
+  note: 'Darkness and warm light between fingers on "Guess who." Out: the hands open (iris out).'
+  dur_plan: 2.0
+  t0: 29.24
+  audio:
+  - file: elena_07.mp3
+    start: 0.0
+    end: 1.04
+    at: 0.0
 - id: c11_s015
   beat: '11.15'
   kind: dialogue
   lines:
   - 'Elena: Sorry, sorry. Have you been waiting long?'
-  dur: 4.0
+  dur: 3.36
   shot: Medium, Elena around the bench
   src: you smile without turning around. Elena walks around the bench, out of breath, scarf flying, camera bag bumping.
   fx_note: leaves swirling in her wake.
   sfx_note: 'quick footsteps, breathless laugh. - Voice-over: ELENA: Sorry, sorry. Have you been waiting long?'
-  transition: a cup moves into frame (cut on motion).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'motion_cut: a cup moves into frame (cut on motion).'
+  set: park_autumn
+  size: medium
+  camera: static
+  light: 'park_autumn: golden backlight on her flying red scarf'
+  cast:
+  - who: kirito
+    outfit: sweater
+    build: athletic
+    do:
+    - smile
+    face: happy, level, smile
+    note: smiles without turning round
+  - who: elena
+    do:
+    - walk
+    - talk
+    face: happy, raised, smile
+    note: around the bench, out of breath, red scarf flying, camera bag bumping
   fx: []
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - body_footsteps_quick
+  - body_laugh_breathless
+  music: learning_to_live
+  note: 'Leaves swirl in her wake. Out: a cup moves into frame.'
+  dur_plan: 4.0
+  t0: 30.74
+  audio:
+  - file: elena_08.mp3
+    start: 0.0
+    end: 1.456
+    at: 0.0
+  - file: elena_08.mp3
+    start: 1.456
+    end: 2.96
+    at: 1.66
 - id: c11_s016
   beat: '11.16'
   kind: dialogue
   lines:
   - 'Kirito: Only five minutes.'
-  dur: 3.0
+  dur: 1.64
   shot: Two-shot
   src: you look at her for a moment. Then you hand her the second coffee.
   fx_note: 'the phone in your other hand: "10:05".'
   sfx_note: 'quiet. - Voice-over: YOU: Only five minutes.'
-  transition: push in on Elena's eyebrow.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'hard_cut: push in on Elena''s eyebrow.'
+  set: park_autumn
+  size: medium
+  camera: static
+  light: 'park_autumn: golden'
+  cast:
+  - who: kirito
+    outfit: sweater
+    build: athletic
+    do:
+    - look
+    - hand_cup
+    face: normal, level, smile
+    note: looks at her a beat, hands her the second coffee
+  - who: elena
+    do:
+    - take_cup
+    face: happy, raised, smile
+    note: ''
   fx: []
-  text: null
-  sfx: []
-  music: null
+  text: 605
+  sfx:
+  - room_quiet
+  music: learning_to_live
+  note: 'Two-shot; the phone in his other hand reads "10:05" on "five minutes". Out: push in on her eyebrow.'
+  dur_plan: 3.0
+  t0: 34.1
+  audio:
+  - file: kirito_50.mp3
+    start: 0.0
+    end: 1.44
+    at: 0.0
 - id: c11_s017
   beat: '11.17'
   kind: dialogue
   lines:
   - 'Kirito: I think I''ll survive.'
-  dur: 3.0
+  dur: 1.8
   shot: Medium two-shot
   src: Elena raises an eyebrow. You glance down at the coffee in your hand, then back at her, and shrug.
   fx_note: none.
   sfx_note: 'a shrug creak of the bench. - Voice-over: YOU: I think I''ll survive.'
-  transition: she laughs; Whip-Pan as you both stand.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'whip_pan: she laughs; Whip-Pan as you both stand.'
+  set: park_autumn
+  size: medium
+  camera: static
+  light: 'park_autumn: golden'
+  cast:
+  - who: kirito
+    outfit: sweater
+    build: athletic
+    do:
+    - shrug
+    - talk
+    - sit
+    face: happy, level, smirk
+    note: glances at his coffee, back at her, shrugs; the bench creaks under him when she sits
+  - who: elena
+    do:
+    - raise_eyebrow
+    - laugh
+    - sit
+    face: happy, raised, teeth
+    note: eyebrow up, then laughs, takes the coffee and drops onto the bench beside him
   fx: []
   text: null
-  sfx: []
-  music: null
-- id: c11_s018
-  beat: '11.18'
-  kind: action
-  lines: []
-  dur: 3.0
-  shot: Medium two-shot, the camera rising as they stand
-  src: she laughs, takes the coffee and drops onto the bench next to you; the old bench creaks under you, not her. Then the two of you stand and
-    start walking down the path, kicking up leaves.
-  fx_note: a swirl of leaves trailing behind your feet.
-  sfx_note: 'her laugh, the bench creak, crunching leaves. - Voice-over: (silent)'
-  transition: a slow crane up and back through the branches (Particle Wipe of falling leaves).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  sfx:
+  - metal_bench_creak
+  - body_laugh
+  music: learning_to_live
+  note: 'Folds c11_s018''s gag: "I think I''ll survive." with the shrug; she laughs and drops onto the bench; it creaks under him, not her (his
+    weight). Their standing up and walking off opens c11_s019. Out: whip_pan as they stand.'
+  dur_plan: 4.0
+  t0: 35.74
+  audio:
+  - file: kirito_51.mp3
+    start: 0.0
+    end: 1.6
+    at: 0.0
 - id: c11_s019
   beat: '11.19'
   kind: narrator
   lines:
   - For a hundred years, every morning was about surviving until the next one.
-  dur: 5.0
+  dur: 3.96
   shot: Wide, two small stick figures under golden trees
   src: two small stick figures walking under golden trees. A jogger passes; a kid's ball rolls to your feet and you tap it back so softly it barely
     rolls.
   fx_note: a faint white outline ghost of the Tartarus wake-up siren light sweeping the path once and dissolving in the sunlight.
   sfx_note: 'the piano theme, a distant siren that turns into birdsong. - Voice-over: For a hundred years, every morning was about surviving until
     the next one.'
-  transition: Match Cut from the rolling ball to a round tray on a food cart.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'match_cut: Match Cut from the rolling ball to a round tray on a food cart.'
+  set: park_autumn
+  size: extreme_wide
+  camera: crane
+  light: 'park_autumn: golden trees, a white siren-light ghost washing out'
+  cast:
+  - who: kirito
+    outfit: sweater
+    build: athletic
+    do:
+    - walk
+    - tap_ball
+    face: normal, level, smile
+    note: small figure, taps a kid's ball back so softly it barely rolls
+  - who: elena
+    do:
+    - walk
+    face: happy, level, smile
+    note: ''
+  - who: jogger
+    do:
+    - run
+    face: normal, level, dash
+    note: passes
+  fx:
+  - ghost_outline:memory
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - nature_birdsong
+  - alarm_siren_to_birds
+  music: learning_to_live
+  note: 'Crane up and back as they stand and walk off kicking up leaves (folded from c11_s018). A white ghost of the Tartarus wake-up siren light
+    sweeps the path once and dissolves in the sun on "every morning was about surviving"; the siren turns into birdsong. Out: the rolling ball
+    match_cuts to a round tray on a food cart.'
+  dur_plan: 5.0
+  t0: 37.54
+  audio:
+  - file: n11.mp3
+    start: 29.035
+    end: 33.0
+    at: 0.0
 - id: c11_s020
   beat: '11.20'
   kind: narrator
   lines:
   - Every meal was about having enough strength for the next fight.
-  dur: 4.0
+  dur: 3.08
   shot: Medium, a food cart by the path
   src: Elena buys a pretzel and breaks it in half for you. You take your half with two careful fingers.
   fx_note: a ghost outline of a gray prison tray with paste overlays the pretzel for a second, then dissolves.
   sfx_note: 'coins, the soft tear of bread. - Voice-over: Every meal was about having enough strength for the next fight.'
-  transition: Whip-Pan following a crumb that falls to a pigeon.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'whip_pan: Whip-Pan following a crumb that falls to a pigeon.'
+  set: park_autumn
+  size: medium
+  camera: static
+  light: 'park_autumn: golden sun on the cart'
+  cast:
+  - who: elena
+    do:
+    - tear_bread_half
+    face: happy, level, smile
+    note: buys a pretzel and breaks it in half for him
+  - who: kirito
+    outfit: sweater
+    build: athletic
+    do:
+    - take
+    face: normal, level, smile
+    note: takes his half with two careful fingers
+  fx:
+  - ghost_outline:memory
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - metal_coins
+  - body_bread_tear
+  music: learning_to_live
+  note: 'Half-a-bread callback (BIBLE §2): the ghost of a grey prison tray with paste over the pretzel for a second on "the next fight", then
+    gone. Out: whip_pan with a crumb to a pigeon.'
+  dur_plan: 4.0
+  t0: 41.5
+  audio:
+  - file: n11.mp3
+    start: 33.0
+    end: 36.075
+    at: 0.0
 - id: c11_s021
   beat: '11.21'
   kind: narrator
   lines:
   - Every friend was someone the prison could take away.
-  dur: 4.0
+  dur: 2.8
   shot: Low, slow lateral track
   src: a group of friends laughing on a picnic blanket as you pass. You glance at them, a little longer than needed.
   fx_note: for one frame, three white outlines (tall Kael, slim Lyra, small Nox) sit among them, then vanish.
   sfx_note: 'laughter, then the high ringing from Part 7, brief. - Voice-over: Every friend was someone the prison could take away.'
-  transition: Match Cut from your glance to Elena's hand reaching for yours.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'match_cut: Match Cut from your glance to Elena''s hand reaching for yours.'
+  set: park_autumn
+  size: medium
+  camera: track
+  light: 'park_autumn: low sun'
+  cast:
+  - who: picnic_friend
+    do:
+    - laugh
+    - sit
+    face: happy, raised, teeth
+    n: 4
+    note: on a picnic blanket
+  - who: kirito
+    outfit: sweater
+    build: athletic
+    do:
+    - walk
+    - look
+    face: normal, sad, dash
+    note: glances a little longer than needed
+  fx:
+  - ghost_outline:friend
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - crowd_laughter_small
+  - ringing_high_thin
+  music: learning_to_live
+  note: 'Low slow lateral track. For one frame three white outlines (tall Kael, slim Lyra, small Nox) sit among the friends on "someone the prison
+    could take away", with the brief ring of c07_s038. Out: his glance match_cuts to Elena''s hand reaching for his.'
+  dur_plan: 4.0
+  t0: 44.58
+  audio:
+  - file: n11.mp3
+    start: 36.075
+    end: 38.88
+    at: 0.0
 - id: c11_s022
   beat: '11.22'
   kind: action
   lines: []
-  dur: 4.0
+  dur: 1.4
   shot: Close-up on the hands, slow push in
   src: Elena takes your hand. You look down at it, surprised, and very gently, so you don't crush anything, you hold it back. Your bare left wrist,
     where the bracelet and its chain used to be.
   fx_note: a soft white outline traces your fingers as they close, barely.
   sfx_note: 'the piano holds one warm note. - Voice-over: (silent)'
-  transition: the camera rises from the hands up to the path (tilt up through a leaf curtain).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'tilt_cut: the camera rises from the hands up to the path (tilt up through a leaf curtain).'
+  set: park_autumn
+  size: insert
+  camera: push_in
+  light: 'park_autumn: warm sun on the hands'
+  cast:
+  - who: elena
+    do:
+    - hold_hands
+    face: happy, level, smile
+    note: hand only, takes his
+  - who: kirito
+    outfit: sweater
+    build: athletic
+    do:
+    - hold_hand_gentle
+    face: normal, raised, dash
+    note: looks down surprised, closes the fingers barely; bare left wrist with a faint pale ring
+  fx:
+  - ghost_outline:path
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - piano_note_warm
+  music: learning_to_live
+  note: 'The kept wordless beat of c11 (BIBLE §0), 2.0 s. A soft white outline traces his fingers closing barely; the bare wrist where the bracelet
+    was (anchor 1). Out: the camera tilts up through a leaf curtain.'
+  dur_plan: 2.0
+  t0: 47.38
 - id: c11_s023
   beat: '11.23'
   kind: narrator
   lines:
   - But today, nobody is chasing you.
-  dur: 4.0
+  dur: 1.5
   shot: Wide, a street crossing at the park edge, slow track
   src: a police car rolls past slowly with its lights off. In Part 2 you would have flinched; now you don't even turn your head. Elena tugs your
     hand and you both jog across on the green light, leaves spinning up behind you.
   fx_note: a faint white outline ghost of Part 2's flashlights sweeping across your face, washing out in the sun.
   sfx_note: 'tyres on wet leaves, a crossing signal ticking. - Voice-over: But today, nobody is chasing you.'
-  transition: Match Cut from the ticking crossing signal to your footsteps.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'match_cut: Match Cut from the ticking crossing signal to your footsteps.'
+  set: park_autumn
+  size: wide
+  camera: track
+  light: 'park_autumn: sun; a white flashlight ghost washing out'
+  cast:
+  - who: kirito
+    outfit: sweater
+    build: athletic
+    do:
+    - walk
+    - jog
+    face: normal, level, smile
+    note: does not turn his head at the police car
+  - who: elena
+    do:
+    - tug_hand
+    - jog
+    face: happy, raised, smile
+    note: tugs his hand; they jog across on the green
+  - who: police_real
+    do:
+    - drive
+    note: a police car rolls past slowly, lights off
+  fx:
+  - ghost_outline:memory
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - engine_tyres_wet_leaves
+  - ui_crossing_tick
+  music: learning_to_live
+  note: 'Flashlights callback (c02_s037): a white ghost of the raid''s flashlights sweeps his face and washes out in the sun on "nobody is chasing
+    you". Out: the crossing tick matches his footsteps.'
+  dur_plan: 4.0
+  t0: 48.78
+  audio:
+  - file: n11.mp3
+    start: 38.88
+    end: 40.755
+    at: -1.4
 - id: c11_s024
   beat: '11.24'
   kind: narrator
   lines:
   - Nobody is counting your steps.
-  dur: 3.0
+  dur: 1.5
   shot: Low tracking on your feet
   src: your steps on the pavement, unhurried and out of rhythm with any march. You reach a kids' chalk hopscotch and skip a square on one foot;
     Elena copies you.
   fx_note: the chalk numbers on the squares scuffing away under your soles, uncounted.
   sfx_note: 'footsteps, a little hop, Elena''s laugh. - Voice-over: Nobody is counting your steps.'
-  transition: a barista's knock on glass; Whip-Pan to the café window.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'whip_pan: a barista''s knock on glass; Whip-Pan to the café window.'
+  set: park_autumn
+  size: close
+  camera: track
+  light: 'park_autumn: sun on the pavement'
+  cast:
+  - who: kirito
+    outfit: sweater
+    build: athletic
+    do:
+    - walk
+    - hop_scotch
+    face: happy, level, smile
+    note: feet; unhurried, out of rhythm; skips a square on one foot
+  - who: elena
+    do:
+    - hop_scotch
+    - laugh
+    face: happy, raised, teeth
+    note: copies him
   fx: []
-  text: null
-  sfx: []
-  music: null
+  text: (chalk numbers scuffing away)
+  sfx:
+  - body_footsteps
+  - body_hop
+  - body_laugh
+  music: learning_to_live
+  note: 'Low tracking on the feet. The chalk numbers scuff away under their soles, uncounted (tally echo, BIBLE §2) on "counting your steps".
+    Out: a knock on glass.'
+  dur_plan: 3.0
+  t0: 50.28
+  audio:
+  - file: n11.mp3
+    start: 40.755
+    end: 42.43
+    at: -1.02
 - id: c11_s025
   beat: '11.25'
   kind: narrator
   lines:
   - Nobody is calling you by a number.
-  dur: 4.0
+  dur: 1.5
   shot: Medium through a café window
   src: a barista who knows you writes your name on a cup and holds it up to the glass, waving. You lift your free hand back, carefully, and the
     window doesn't crack.
   fx_note: your name in marker on the cup; a white outline "417" ghosts behind it for one frame and is gone.
   sfx_note: 'a cheerful call muffled by glass. - Voice-over: Nobody is calling you by a number.'
-  transition: the sun flares across the glass (light wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'light_wipe: the sun flares across the glass (light wipe).'
+  set: coffee_shop
+  size: medium
+  camera: static
+  light: 'coffee_shop day: morning sun on the window'
+  cast:
+  - who: barista
+    do:
+    - write_name
+    - wave_through_glass
+    face: happy, level, smile
+    note: holds up a cup with his name
+  - who: kirito
+    outfit: sweater
+    build: athletic
+    do:
+    - wave_through_glass
+    face: happy, level, smile
+    note: lifts his free hand carefully; the window doesn't crack
+  fx:
+  - ghost_outline:memory
+  text: KIRITO
+  sfx:
+  - body_call_muffled
+  music: learning_to_live
+  note: 'Through the café window: his name on the cup; a white outline "417" ghosts behind it for one frame on "by a number" and is gone. Out:
+    the sun flares across the glass.'
+  dur_plan: 4.0
+  t0: 51.78
+  audio:
+  - file: n11.mp3
+    start: 42.43
+    end: 44.495
+    at: -0.85
 - id: c11_s026
   beat: '11.26'
   kind: narrator
   lines:
   - And for the first time in a hundred years… you have somewhere to be tomorrow.
-  dur: 5.0
+  dur: 3.67
   shot: Wide, the path toward the sunset, tracking behind
   src: the two of you walk on toward the low sun, long shadows stretching back toward the camera. Elena talks with her hands; you listen, sip
     your coffee, and for once nothing in your body is braced.
   fx_note: golden dust motes; your shadow on the path is a light outline, no chain at the wrist.
   sfx_note: 'the piano rising, birds. - Voice-over: And for the first time in a hundred years… you have somewhere to be tomorrow.'
-  transition: a slow crane up begins through the branches (leaf curtain wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'body_wipe: a slow crane up begins through the branches (leaf curtain wipe).'
+  set: park_autumn
+  size: wide
+  camera: track
+  light: 'park_autumn: low sunset ahead, long shadows toward the camera'
+  cast:
+  - who: kirito
+    outfit: sweater
+    build: athletic
+    do:
+    - walk
+    - listen
+    - sip_coffee
+    face: happy, level, smile
+    note: nothing in his body braced
+  - who: elena
+    do:
+    - walk
+    - talk_hands
+    face: happy, raised, smile
+    note: talks with her hands
+  fx:
+  - ghost_outline:path
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - piano_rising
+  - nature_birds
+  music: learning_to_live
+  note: 'Tracking behind them; his shadow on the path is a light outline with no chain at the wrist; golden dust motes. "somewhere to be tomorrow"
+    on the sip. Out: a slow crane up through the branches.'
+  dur_plan: 5.0
+  t0: 53.28
+  audio:
+  - file: n11.mp3
+    start: 44.495
+    end: 48.45
+    at: -0.28
 - id: c11_s027
   beat: '11.27'
   kind: narrator
   lines:
   - Not because you have to.
-  dur: 3.0
+  dur: 1.5
   shot: Crane up and away
   src: the camera rises over the treetops; you and Elena shrink into two small figures on a golden path. A flock of pigeons lifts off around them.
   fx_note: leaves drifting past the lens.
   sfx_note: 'wings, wind. - Voice-over: Not because you have to.'
-  transition: the pigeons sweep across the lens (wing wipe) and the crane keeps rising.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'wing_wipe: the pigeons sweep across the lens (wing wipe) and the crane keeps rising.'
+  set: park_autumn
+  size: extreme_wide
+  camera: crane
+  light: 'park_autumn: sunset'
+  cast:
+  - who: kirito
+    outfit: sweater
+    build: athletic
+    do:
+    - walk
+    face: happy, level, smile
+    note: tiny figure
+  - who: elena
+    do:
+    - walk
+    face: happy, level, smile
+    note: tiny figure
   fx: []
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - nature_wings_flock
+  - wind_soft
+  music: learning_to_live
+  note: 'The camera rises over the treetops; the two shrink on the golden path; pigeons lift off round them on "have to". Out: the pigeons sweep
+    across the lens.'
+  dur_plan: 3.0
+  t0: 56.95
+  audio:
+  - file: n11.mp3
+    start: 48.45
+    end: 49.64
+    at: 0.0
 - id: c11_s028
   beat: '11.28'
   kind: narrator
   lines:
   - Because you want to.
-  dur: 3.0
+  dur: 1.5
   shot: Extreme wide, the city at sunset
   src: the park, the city, and on the skyline the empty steel frame where the Helix billboard used to hang (anchor 3, final echo). Birds sit along
     its bare edge.
   fx_note: the empty frame silhouetted against the sun.
   sfx_note: 'the piano theme, full. - Voice-over: Because you want to.'
-  transition: a phone buzz cuts in; crash zoom back down to your pocket.
-  set: null
-  size: null
-  camera: null
-  light: null
+  transition: 'hard_cut: a phone buzz cuts in; crash zoom back down to your pocket.'
+  set: city_skyline
+  size: extreme_wide
+  camera: crane
+  light: 'city_skyline: sunset backlight'
   cast: []
-  fx: []
+  fx:
+  - glow
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - piano_theme_full
+  music: learning_to_live
+  note: 'Anchor 3 final echo: the empty steel billboard frame silhouetted against the sun, birds along its bare edge, on "Because you want to."
+    Out: a phone buzz cuts in; crash zoom back down to his pocket.'
+  dur_plan: 3.0
+  t0: 58.45
+  audio:
+  - file: n11.mp3
+    start: 49.64
+    end: 50.79
+    at: -0.31
 - id: c11_s029
   beat: '11.29'
   kind: action
   lines: []
-  dur: 4.0
+  dur: 2.52
   shot: Close-up on the phone in your hand
   src: 'a phone buzzes in your pocket. You take it out: the same reminder style as in Part 2. You smile, the calm face, and put it away; your
     hand finds Elena''s again.'
   fx_note: 'on screen: "Tomorrow: coffee with Elena. Don''t be late." The screen''s glow is the last light in frame.'
   sfx_note: 'the buzz, then a single warm piano note. - Voice-over: (silent)'
-  transition: the phone screen goes dark in your hand and the whole frame cuts to black. END.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'hard_cut: the phone screen goes dark in your hand and the whole frame cuts to black. END.'
+  set: park_autumn
+  size: close
+  camera: static
+  light: 'park_autumn: dusk; the phone screen''s glow is the last light in frame'
+  cast:
+  - who: kirito
+    outfit: sweater
+    build: athletic
+    do:
+    - check_phone
+    - smile
+    - pocket
+    - hold_hands
+    - look_at_camera
+    face: happy, level, smile
+    note: reads the banner, smiles, pockets the phone, his hand finds Elena's; then a calm glance into the lens
+  - who: elena
+    do:
+    - hold_hands
+    note: hand only
+  fx:
+  - phone_banner
+  - end_card
+  text: 'Tomorrow: coffee with Elena. Don''t be late.'
+  sfx:
+  - ui_phone_buzz_reminder
+  - piano_note_warm
+  music: learning_to_live
+  note: 'Wordless, the last shot; dur 3.6 so timing ×0.7 gives 2.5 s of reading time for the reminder banner (lead, 2026-12-16); BIBLE §3.8 closing
+    turn to camera. 0-2.5 the banner (same UI and buzz as c02_s029) "Tomorrow: coffee with Elena. Don''t be late." over his smile; 2.5-3.6 the
+    phone goes in the pocket, his hand finds Elena''s, a calm glance into the lens. The screen glow is the last light; cut to black, then the
+    fixed end card (its own channel card, not counted here). No title text (user 2026-12-16).'
+  dur_plan: 3.6
+  t0: 59.95

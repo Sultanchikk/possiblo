@@ -3,292 +3,583 @@
   kind: narrator
   lines:
   - Year ninety-nine.
-  dur: 3.0
+  dur: 1.5
   shot: Low side shot, floor level, fast push in
   src: your cell. You pump one-arm push-ups so fast your body blurs; each push cracks the floor plate a little more under your palm. On the last
     one you push off and land standing.
   fx_note: 'the tally wall fills the background, almost all of it covered now; white chalk over it: "YEAR 99". Speed lines on each push.'
   sfx_note: 'rhythmic floor cracks like a drum, then one sharp landing thud. - Voice-over: Year ninety-nine.'
-  transition: Whip-Pan up with your rise to a small TV feed hanging outside the bars.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'whip_pan: Whip-Pan up with your rise to a small TV feed hanging outside the bars.'
+  set: cell_417
+  size: medium
+  camera: push_in
+  light: 'cell_417: dim corridor stripe light through the bars, cool rim on his back'
+  cast:
+  - who: kirito
+    outfit: jumpsuit_417
+    build: athletic
+    do:
+    - push_up
+    - land_standing
+    face: normal, level, dash
+    note: one-arm push-ups so fast the body blurs; each push cracks the plate under the palm; on the last he pushes off and lands standing
+  fx:
+  - speed_lines
+  - floor_crack_star
+  - chalk_text:YEAR 99
+  text: YEAR 99
+  sfx:
+  - rock_plate_crack_rhythm
+  - body_landing_thud
+  music: tartarus_drone
+  note: 'Low side shot at floor level. The tally wall behind fills almost everything (anchor 2: almost full); chalk "YEAR 99" writes itself on
+    "ninety-nine". The cracks under his palm grow push by push like a drum. Out: whip_pan up with his rise to the junk screen by the bars.'
+  dur_plan: 3.0
+  t0: 0.0
+  audio:
+  - file: n08.mp3
+    start: 0.0
+    end: 1.365
+    at: 0.0
 - id: c08_s002
   beat: '8.2'
   kind: narrator
   lines:
   - On Earth, not even five years have passed.
-  dur: 4.0
+  dur: 2.59
   shot: Medium, two clocks in one frame
   src: a smuggled Earth news feed on a junk screen by the bars shows a calendar date barely changed. Beside it, a guard's wall calendar flips
     pages so fast they tear off and swirl past you; you catch one without looking.
   fx_note: 'a white chalk line between the two: "EARTH: < 5 YRS" against "HERE: 99 YRS".'
   sfx_note: 'a slow tick from the Earth screen, a rattle of flipping pages from the wall. - Voice-over: On Earth, not even five years have passed.'
-  transition: the calendar pages fly at the lens (Particle Wipe of paper).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'particle_wipe: the calendar pages fly at the lens (Particle Wipe of paper).'
+  set: cell_417
+  size: medium
+  camera: static
+  light: 'cell_417: cold blue glow of the smuggled news screen left, warm stripe light on the guard calendar right'
+  cast:
+  - who: kirito
+    outfit: jumpsuit_417
+    build: athletic
+    do:
+    - catch_blind
+    - stand
+    face: normal, level, dash
+    note: between the two clocks; catches a flying calendar page without looking
+  fx:
+  - chalk_line
+  - paper_burst
+  text: 'EARTH: < 5 YRS | HERE: 99 YRS'
+  sfx:
+  - ui_clock_tick_slow
+  - paper_pages_flip_rattle
+  music: tartarus_drone
+  note: 'The two-clocks image of the time rule (BIBLE §1): left, the Earth news feed date barely moves (one tick); right, the guard calendar flips
+    so fast the pages tear off and swirl. White chalk line between them "EARTH: < 5 YRS" vs "HERE: 99 YRS" on "not even five years". Out: pages
+    fly at the lens.'
+  dur_plan: 4.0
+  t0: 1.5
+  audio:
+  - file: n08.mp3
+    start: 1.365
+    end: 4.095
+    at: -0.14
 - id: c08_s003
   beat: '8.3'
   kind: narrator
   lines:
   - In here, you've lived almost a century.
-  dur: 3.0
+  dur: 2.4
   shot: Close-up on your hand crumpling the page
   src: you crush the calendar page; it doesn't crumple, it turns to powder. Your forearm is thick now, the light outline of your body sharp and
     heavy.
   fx_note: a faint white ghost of your thin Part 4 arm laid over the current one, half its width.
   sfx_note: 'a dry grinding crunch. - Voice-over: In here, you''ve lived almost a century.'
-  transition: the dust blows into a cracked mirror and the camera follows it (Match Cut onto the mirror surface).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'match_cut: the dust blows into a cracked mirror and the camera follows it (Match Cut onto the mirror surface).'
+  set: cell_417
+  size: insert
+  camera: static
+  light: 'cell_417: stripe light across the forearm, the outline sharp and heavy'
+  cast:
+  - who: kirito
+    outfit: jumpsuit_417
+    build: athletic
+    do:
+    - crush_grip
+    face: normal, level, dash
+    note: hand and forearm only; crushes the page and it turns to powder
+  fx:
+  - ghost_outline:human
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - paper_crunch_grind
+  music: tartarus_drone
+  note: 'On "almost a century" the white ghost of his thin Part 4 arm lies over the current forearm, half its width (build per BIBLE §5: lean
+    athletic, dry and defined, never bulky). Out: the powder blows onto the cracked mirror.'
+  dur_plan: 3.0
+  t0: 4.09
+  audio:
+  - file: n08.mp3
+    start: 4.095
+    end: 6.49
+    at: 0.0
 - id: c08_s004
   beat: '8.4'
   kind: narrator
   lines:
   - The prison kept your face exactly the same.
-  dur: 4.0
+  dur: 2.44
   shot: Medium, the cracked mirror, slow push
   src: you stand in front of the cracked mirror and lift your original prisoner photo next to your face, turning it slowly between your fingers.
     Same bald head, same lightning mark, same face.
   fx_note: a white outline traces your jawline in the mirror and in the photo; the two outlines match exactly.
   sfx_note: 'a quiet hum of the cell light. - Voice-over: The prison kept your face exactly the same.'
-  transition: a push in to the eyes, split between photo and mirror.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'hard_cut: a push in to the eyes, split between photo and mirror.'
+  set: cell_417
+  size: medium
+  camera: push_in
+  light: 'cell_417: the cell lamp above the cracked mirror, flat and cold'
+  cast:
+  - who: kirito
+    outfit: jumpsuit_417
+    build: athletic
+    do:
+    - hold_photo
+    - turn_photo
+    - stare
+    face: normal, level, dash
+    note: lifts his intake photo next to his face, turns it slowly between his fingers
+  fx:
+  - ghost_outline:human
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - room_lamp_hum
+  music: tartarus_drone
+  note: 'Proof shot of the never-ageing rule. On "exactly the same" a white outline traces the jaw in the mirror and in the photo; the two outlines
+    match exactly. Out: push in to the eyes.'
+  dur_plan: 4.0
+  t0: 6.49
+  audio:
+  - file: n08.mp3
+    start: 6.49
+    end: 8.925
+    at: 0.0
 - id: c08_s005
   beat: '8.5'
   kind: narrator
   lines:
   - The person behind it is someone else.
-  dur: 4.0
+  dur: 2.29
   shot: 'Extreme close-up, split frame: photo left, mirror right'
   src: in the photo, scared eyes, the calm expression barely holding. In the mirror, calm eyes that don't blink. You flick the photo away; it
     spins into the dark.
   fx_note: the crack in the mirror runs exactly along the seam between the two halves.
   sfx_note: 'one heartbeat. - Voice-over: The person behind it is someone else.'
-  transition: the spinning photo becomes a spinning cube (Match Cut on rotation).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'match_cut: the spinning photo becomes a spinning cube (Match Cut on rotation).'
+  set: cell_417
+  size: extreme_close
+  camera: static
+  light: 'cell_417: cold lamp; the mirror crack catches a white line'
+  cast:
+  - who: kirito
+    outfit: jumpsuit_417
+    build: athletic
+    do:
+    - stare
+    - flick_photo
+    face: normal, level, dash
+    note: 'photo half: the intake photo, scared eyes (normal, raised, dash); mirror half: calm eyes that do not blink; flicks the photo away'
+  fx:
+  - split_screen
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - heartbeat_single
+  music: tartarus_drone
+  note: 'Split frame: photo eyes left, mirror eyes right; the mirror crack runs exactly along the seam. "someone else": the heartbeat; he flicks
+    the photo away and it spins into the dark. Out: the spinning photo match_cuts to the spinning cube.'
+  dur_plan: 4.0
+  t0: 8.93
+  audio:
+  - file: n08.mp3
+    start: 8.925
+    end: 11.225
+    at: -0.0
 - id: c08_s006
   beat: '8.6'
   kind: narrator
   lines:
   - For forty years, you've been studying what Nox left behind.
-  dur: 5.0
+  dur: 3.14
   shot: Top-down on the workshop table, then crane down
   src: Lyra sets Nox's scratched cube on the table. It hums and throws a hologram of the whole station into the air. Lyra spins it with one finger
     and dives the view down the corridors.
   fx_note: 'a white outline hologram of Tartarus; the tally of years on a strip of tape on the table edge: forty bundles of marks.'
   sfx_note: 'hologram chime, a whoosh as the view dives. - Voice-over: For forty years, you''ve been studying what Nox left behind.'
-  transition: camera flies into the hologram corridor (POV dive).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'match_cut: camera flies into the hologram corridor (POV dive).'
+  set: junk_corner
+  size: wide
+  camera: crane
+  light: 'junk_corner: warm work lamp + cold cyan hologram key from the table'
+  cast:
+  - who: lyra
+    do:
+    - set_down_cube
+    - spin_hologram
+    face: normal, level, dash
+    note: sets the cube down, spins the station with one finger and dives the view
+  - who: kael
+    do:
+    - lean
+    - stare
+    face: normal, level, grim
+    note: leans on the table edge
+  - who: kirito
+    outfit: jumpsuit_417
+    build: athletic
+    do:
+    - stand
+    - stare
+    face: normal, level, dash
+    note: across the table
+  fx:
+  - hologram
+  - ghost_outline:path
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - ui_hologram_chime
+  - whoosh_dive
+  music: plan_clockwork
+  note: 'Top-down on the table, then crane down. The cube hums and throws a white-cyan hologram of the whole station. The tally tape on the table
+    edge carries forty bundles (forty years of study) read on "For forty years". Out: the camera flies into the hologram corridor.'
+  dur_plan: 5.0
+  t0: 11.22
+  audio:
+  - file: n08.mp3
+    start: 11.225
+    end: 14.365
+    at: 0.0
 - id: c08_s007
   beat: '8.7'
   kind: narrator
   lines:
   - A full map of the station.
-  dur: 3.0
+  dur: 1.52
   shot: POV flying through the hologram corridors
   src: we race through outline corridors, around corners, down shafts, faster and faster.
   fx_note: each corridor lights up white as we pass, building the map.
   sfx_note: 'a rising whoosh. - Voice-over: A full map of the station.'
-  transition: we exit the hologram straight into Kael's stylus tip (Match Cut on the glowing point).
-  set: null
-  size: null
-  camera: null
-  light: null
+  transition: 'match_cut: we exit the hologram straight into Kael''s stylus tip (Match Cut on the glowing point).'
+  set: hologram_space
+  size: wide
+  camera: track
+  light: 'hologram_space: self-lit cyan-white, corridors lighting up as we pass'
   cast: []
-  fx: []
+  fx:
+  - hologram
+  - speed_lines
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - whoosh_rising
+  music: plan_clockwork
+  note: 'POV dive through outline corridors, round corners, down shafts, faster; each corridor lights white as we pass and the map builds. Out:
+    we exit straight into Kael''s stylus tip.'
+  dur_plan: 3.0
+  t0: 14.36
+  audio:
+  - file: n08.mp3
+    start: 14.365
+    end: 15.88
+    at: 0.01
 - id: c08_s008
   beat: '8.8'
   kind: narrator
   lines:
   - Every guard rotation.
-  dur: 3.0
+  dur: 1.5
   shot: Close-up on Kael's hand and stylus
   src: Kael drags glowing lines along the hologram; tiny guard dots march along them on loops. He flicks one guard dot off the map with a fingernail.
   fx_note: 'guard routes in red outline with timing chalked beside them: "02:00", "04:30", "07:15".'
   sfx_note: 'stylus scratch, tiny ticks. - Voice-over: Every guard rotation.'
-  transition: the camera rides one red route line down to a forgotten bay (Whip-Pan along the line).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'whip_pan: the camera rides one red route line down to a forgotten bay (Whip-Pan along the line).'
+  set: junk_corner
+  size: close
+  camera: static
+  light: 'junk_corner: cyan hologram key on Kael''s long fingers'
+  cast:
+  - who: kael
+    do:
+    - draw_route
+    - flick_finger
+    face: normal, level, grim
+    note: drags glowing lines with the stylus; flicks one guard dot off with a fingernail
+  fx:
+  - hologram
+  text: 02:00 | 04:30 | 07:15
+  sfx:
+  - ui_stylus_scratch
+  - ui_tick_tiny
+  music: plan_clockwork
+  note: 'Guard routes in red outline, dots march on loops; chalked timings "02:00" "04:30" "07:15". On "rotation" he flicks a dot off. Out: whip_pan
+    along one red route to a forgotten bay.'
+  dur_plan: 3.0
+  t0: 15.88
+  audio:
+  - file: n08.mp3
+    start: 15.88
+    end: 17.28
+    at: 0.0
 - id: c08_s009
   beat: '8.9'
   kind: narrator
   lines:
   - And the plans for a ship he spent decades hiding in plain sight, piece by piece, built to survive twenty G.
-  dur: 6.0
+  dur: 6.55
   shot: Wide, hologram maintenance bay, slow orbit
   src: 'in a forgotten maintenance bay on the hologram, a small, sharp ship assembles itself piece by piece: a hull plate from a junk pile, an
     engine from a broken loader, a cockpit from a scrapped drone. Nox''s little smiling-robot doodle appears on the hull last.'
   fx_note: 'white outline ghost blueprints of each salvaged part flying into place; chalk on the hologram floor: "RATED 20 G".'
   sfx_note: 'clicks and clunks of parts locking into place, building to a chord. - Voice-over: And the plans for a ship he spent decades hiding
     in plain sight, piece by piece, built to survive twenty G.'
-  transition: the finished hologram ship shoots forward through the lens (Whip-Pan with it) into Lyra's hands.
-  set: null
-  size: null
-  camera: null
-  light: null
+  transition: 'whip_pan: the finished hologram ship shoots forward through the lens (Whip-Pan with it) into Lyra''s hands.'
+  set: hologram_space
+  size: wide
+  camera: orbit
+  light: 'hologram_space: self-lit cyan-white, parts flaring as they lock'
   cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  fx:
+  - hologram
+  - ghost_outline:path
+  - chalk_text:RATED 20 G
+  text: RATED 20 G
+  sfx:
+  - metal_parts_lock_click
+  - ui_chord_build
+  music: plan_clockwork
+  note: 'Slow orbit. The ship builds piece by piece: hull plate from a junk pile ("piece by piece"), engine from a loader, cockpit from a drone;
+    white ghost blueprints fly into place. On "twenty G": chalk "RATED 20 G" on the hologram floor; the smiling robot doodle appears on the hull
+    last (callback). Out: the ship shoots through the lens into Lyra''s hands.'
+  dur_plan: 6.0
+  t0: 17.38
+  audio:
+  - file: n08.mp3
+    start: 17.28
+    end: 23.925
+    at: -0.1
 - id: c08_s010
   beat: '8.10'
   kind: narrator
   lines:
   - Lyra can fly it.
-  dur: 3.0
+  dur: 1.5
   shot: Medium on Lyra, low angle
   src: Lyra grabs two pipes like flight sticks and pulls a hard imaginary barrel roll, swinging her chair through a full circle. The hologram
     ship mirrors her move in the air.
   fx_note: a white outline flight path looping around her.
   sfx_note: 'an engine whine from her mouth, a chair squeak. - Voice-over: Lyra can fly it.'
-  transition: her chair spins past the lens (body wipe) and stops on Kael.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'body_wipe: her chair spins past the lens (body wipe) and stops on Kael.'
+  set: junk_corner
+  size: medium
+  camera: static
+  light: 'junk_corner: cyan hologram from above, warm lamp rim'
+  cast:
+  - who: lyra
+    do:
+    - barrel_roll_sit
+    face: happy, raised, smirk
+    note: two pipes as flight sticks, swings the chair through a full circle; makes the engine whine with her mouth
+  fx:
+  - hologram
+  - ghost_outline:path
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - body_mouth_engine_whine
+  - metal_chair_squeak
+  music: plan_clockwork
+  note: 'Low angle. "Lyra can fly it.": the barrel roll; the hologram ship mirrors it; a white flight path loops round her. Out: her chair spins
+    past the lens and stops on Kael.'
+  dur_plan: 3.0
+  t0: 23.93
+  audio:
+  - file: n08.mp3
+    start: 23.925
+    end: 25.06
+    at: -0.0
 - id: c08_s011
   beat: '8.11'
   kind: narrator
   lines:
   - Kael knows every weapon on this station.
-  dur: 4.0
+  dur: 1.93
   shot: Medium on Kael, rapid inserts
   src: Kael strips a guard rifle blindfolded, part by part, in one continuous motion, and slams it back together. Behind him a wall of guard weapons
     in hologram, each one ticked off.
   fx_note: white outline exploded diagram of the rifle following his hands.
   sfx_note: 'rapid metallic clicks ending in one hard slam. - Voice-over: Kael knows every weapon on this station.'
-  transition: the slam becomes an Impact Frame; Whip-Pan to you.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'whip_pan: the slam becomes an Impact Frame; Whip-Pan to you.'
+  set: junk_corner
+  size: medium
+  camera: static -> push_in
+  light: 'junk_corner: warm lamp; a cyan wall of hologram weapons behind'
+  cast:
+  - who: kael
+    do:
+    - strip_rifle
+    face: closed, level, grim
+    note: blindfolded with a rag, strips and reassembles a guard rifle in one motion
+  fx:
+  - ghost_outline:path
+  - hologram
+  - impact_frame
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - metal_rifle_clicks_rapid
+  - metal_slam_hard
+  music: plan_clockwork
+  note: 'Two rapid inserts of his hands inside the medium; the white exploded diagram follows them; the wall of hologram weapons ticks off one
+    by one. The slam on "station" = impact_frame. Out: whip_pan to Kirito.'
+  dur_plan: 4.0
+  t0: 25.43
+  audio:
+  - file: n08.mp3
+    start: 25.06
+    end: 27.36
+    at: -0.37
 - id: c08_s012
   beat: '8.12'
   kind: narrator
   lines:
   - And you?
-  dur: 2.0
+  dur: 1.5
   shot: Medium on you, still
   src: Lyra and Kael both turn their heads to look at you. You're balancing on one finger on the edge of the table, upside down.
   fx_note: none.
   sfx_note: 'one creak from the table. - Voice-over: And you?'
-  transition: you flip off the table and land, Whip-Pan with the flip.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'whip_pan: you flip off the table and land, Whip-Pan with the flip.'
+  set: junk_corner
+  size: medium
+  camera: static
+  light: 'junk_corner: warm lamp, cyan from below'
+  cast:
+  - who: kirito
+    outfit: jumpsuit_417
+    build: athletic
+    do:
+    - handstand_one_finger
+    face: normal, level, dash
+    note: balancing upside down on one finger on the table edge, perfectly still
+  - who: lyra
+    do:
+    - turn_head
+    face: normal, raised, dash
+    note: ''
+  - who: kael
+    do:
+    - turn_head
+    face: normal, raised, dash
+    note: ''
   fx: []
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - metal_table_creak
+  music: plan_clockwork
+  note: '"And you?": both heads turn; reveal him upside down on one finger. The table creaks. Out: he flips off and lands (whip_pan with the flip).'
+  dur_plan: 2.0
+  t0: 27.36
+  audio:
+  - file: n08.mp3
+    start: 27.36
+    end: 27.905
+    at: 0.0
 - id: c08_s013
   beat: '8.13'
   kind: narrator
   lines:
   - You're the one who makes sure nothing stands between them and the hangar.
-  dur: 5.0
+  dur: 2.84
   shot: Wide, hologram corridor laid over the workshop
   src: you walk through the hologram of the corridor to the hangar. Every guard dot that lights up in your path, you swipe aside with the back
     of your hand, and it bounces off the hologram walls. The path to the hangar clears.
   fx_note: 'white outline of the hangar door at the end of the path; chalk on the floor: "YOU → THEM".'
   sfx_note: 'soft pings as each dot is knocked away. - Voice-over: You''re the one who makes sure nothing stands between them and the hangar.'
-  transition: Lyra zooms the hologram out with both hands; the frame zooms out with it (Match Cut on scale).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'match_cut: Lyra zooms the hologram out with both hands; the frame zooms out with it (Match Cut on scale).'
+  set: junk_corner
+  size: wide
+  camera: track
+  light: 'junk_corner: the hologram corridor laid over the room, cyan lines across his body'
+  cast:
+  - who: kirito
+    outfit: jumpsuit_417
+    build: athletic
+    do:
+    - walk
+    - sweep_aside
+    face: normal, level, dash
+    note: walks the hologram path to the hangar; swipes each guard dot aside with the back of his hand
+  fx:
+  - hologram
+  - ghost_outline:path
+  - chalk_text:YOU → THEM
+  text: YOU → THEM
+  sfx:
+  - ui_ping_soft
+  music: plan_clockwork
+  note: 'Track beside him left to right (his screen direction toward the hangar door outline at frame right). Dots bounce off the hologram walls
+    with pings; on "nothing stands between them" the path clears; chalk "YOU → THEM" on "the hangar". Out: Lyra zooms the hologram out with both
+    hands.'
+  dur_plan: 5.0
+  t0: 28.86
+  audio:
+  - file: n08.mp3
+    start: 27.905
+    end: 31.5
+    at: -0.95
 - id: c08_s014
   beat: '8.14'
   kind: dialogue
   lines:
   - 'Lyra: Say we reach the ship. Say we get out. There are forty patrol ships out there.'
-  dur: 5.0
+  dur: 6.2
   shot: Wide, the station hologram ringed by ships
   src: the hologram shows the station surrounded by a ring of armed patrol ships. Lyra flicks them one by one; each one lights up red.
   fx_note: 'a counter on the hologram edge ticks up with each flick: "1… 12… 40".'
   sfx_note: 'a red ping for each ship. - Voice-over: LYRA: Say we reach the ship. Say we get out. There are forty patrol ships out there.'
-  transition: push in on Lyra through the red ring.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'hard_cut: push in on Lyra through the red ring.'
+  set: hologram_space
+  size: wide
+  camera: pull_out
+  light: 'hologram_space: cyan station, red patrol ships'
+  cast:
+  - who: lyra
+    do:
+    - flick_hologram
+    - talk
+    face: normal, frown, dash
+    note: hand in frame flicking ships one by one
+  fx:
+  - hologram
+  - counter_roll
+  - odometer
+  text: 1… 12… 40
+  sfx:
+  - ui_ping_red
+  music: plan_clockwork
+  note: 'The station ringed by patrol ships. Each flick turns one red; the counter on the hologram edge rolls in purple (odometer) and lands on
+    "40" on "forty patrol ships". Out: push in on Lyra through the red ring.'
+  dur_plan: 5.0
+  t0: 31.7
+  audio:
+  - file: lyra_05.mp3
+    start: 0.0
+    end: 1.275
+    at: 0.0
+  - file: lyra_05.mp3
+    start: 1.275
+    end: 2.994
+    at: 1.47
+  - file: lyra_05.mp3
+    start: 2.994
+    end: 5.6
+    at: 3.39
 - id: c08_s015
   beat: '8.15'
   kind: dialogue
@@ -299,400 +590,796 @@
   src: Lyra shrugs, smiles one-sided, and flicks one patrol ship off the table. It bounces back into place.
   fx_note: a red outline of the ship snapping back.
   sfx_note: 'a little rubber-band twang. - Voice-over: LYRA: I''m good, but I''m not that good.'
-  transition: your hand enters frame and pushes the red ring apart (hand wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'hand_wipe: your hand enters frame and pushes the red ring apart (hand wipe).'
+  set: junk_corner
+  size: close
+  camera: static
+  light: 'junk_corner: red glow of the hologram ships on her face'
+  cast:
+  - who: lyra
+    do:
+    - shrug
+    - flick_hologram
+    - talk
+    face: normal, raised, smirk
+    note: one-sided smile, flicks a ship off the table; it twangs back
+  fx:
+  - hologram
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - ui_rubber_band_twang
+  music: plan_clockwork
+  note: 'Shrug on "I''m good"; the flick and twang-back on "not that good". Out: Kirito''s hand pushes the red ring apart.'
+  dur_plan: 3.0
+  t0: 37.9
+  audio:
+  - file: lyra_06.mp3
+    start: 0.0
+    end: 2.8
+    at: 0.0
 - id: c08_s016
   beat: '8.16'
   kind: dialogue
   lines:
   - 'Kirito: We don''t fight them.'
-  dur: 2.0
+  dur: 1.64
   shot: Medium on you
   src: you stand up and walk into the hologram.
   fx_note: red ships sliding off your shoulders as you pass through them.
   sfx_note: 'hologram static crackle. - Voice-over: YOU: We don''t fight them.'
-  transition: your arm swings toward the centre; Whip-Pan following the finger.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'whip_pan: your arm swings toward the centre; Whip-Pan following the finger.'
+  set: junk_corner
+  size: medium
+  camera: static
+  light: 'junk_corner: red ships sliding over him'
+  cast:
+  - who: kirito
+    outfit: jumpsuit_417
+    build: athletic
+    do:
+    - stand_up
+    - walk
+    - talk
+    face: normal, level, dash
+    note: stands and walks into the hologram
+  fx:
+  - hologram_glitch
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - ui_hologram_static
+  music: plan_clockwork
+  note: 'Red ships slide off his shoulders on "We don''t fight them." Out: his arm swings to the centre.'
+  dur_plan: 2.0
+  t0: 40.9
+  audio:
+  - file: kirito_28.mp3
+    start: 0.0
+    end: 1.44
+    at: 0.0
 - id: c08_s017
   beat: '8.17'
   kind: dialogue
   lines:
   - 'Kirito: We use that.'
-  dur: 3.0
+  dur: 1.5
   shot: Close-up, your finger in the black sphere
   src: you reach into the hologram and point at the black sphere in the center. The hologram bends around your finger as if it had gravity of
     its own.
   fx_note: a white outline of the sphere's rings warping around the fingertip.
   sfx_note: 'a deep, low hum. - Voice-over: YOU: We use that.'
-  transition: Match Cut from the black sphere to Kael's pupil widening.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'match_cut: Match Cut from the black sphere to Kael''s pupil widening.'
+  set: hologram_space
+  size: close
+  camera: push_in
+  light: 'hologram_space: cyan; the black sphere bending the light round his fingertip'
+  cast:
+  - who: kirito
+    outfit: jumpsuit_417
+    build: athletic
+    do:
+    - touch_hologram
+    face: normal, level, dash
+    note: points into the black sphere
+  fx:
+  - hologram
+  - ghost_outline:rings
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - drone_low_hum
+  music: plan_clockwork
+  note: 'On "that" his finger enters the sphere; the hologram bends round it (white rings warping). Out: match_cut from the black sphere to Kael''s
+    pupil.'
+  dur_plan: 3.0
+  t0: 42.54
+  audio:
+  - file: kirito_29.mp3
+    start: 0.0
+    end: 1.2
+    at: 0.0
 - id: c08_s018
   beat: '8.18'
   kind: dialogue
   lines:
   - 'Kael: The singularity.'
-  dur: 2.0
+  dur: 1.88
   shot: Extreme close-up on Kael's eye with the scar
   src: Kael's eye narrows; a slow grin starts at the corner of his mouth.
   fx_note: the sphere reflected in his eye.
   sfx_note: 'none but the hum. - Voice-over: KAEL: The singularity.'
-  transition: pull out fast (crash zoom out) to the whole table.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'match_cut: pull out fast (crash zoom out) to the whole table.'
+  set: junk_corner
+  size: extreme_close
+  camera: static
+  light: 'junk_corner: the black sphere reflected in his eye'
+  cast:
+  - who: kael
+    do:
+    - squint
+    - smile
+    face: normal, frown, smirk
+    note: eye narrows, slow grin starts at the corner of the mouth
+  fx:
+  - glow
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - drone_low_hum
+  music: plan_clockwork
+  note: 'Scarred eye fills the frame. "The singularity.": the grin. Out: crash zoom out to the whole table.'
+  dur_plan: 2.0
+  t0: 44.04
+  audio:
+  - file: kael_21.mp3
+    start: 0.0
+    end: 1.68
+    at: 0.0
 - id: c08_s019
   beat: '8.19'
   kind: dialogue
   lines:
   - 'Kirito: Nox''s ship was built for twenty G. Their patrol ships weren''t.'
-  dur: 4.0
+  dur: 4.56
   shot: Wide over the table, the hologram as a stage
   src: 'you hold the hologram ship in one hand and a red patrol ship in the other, like toys. You squeeze: the patrol ship crumples, Nox''s ship
     doesn''t.'
   fx_note: 'chalk on the table under each hand: "20 G" under Nox''s ship, "2 G" under the patrol ship.'
   sfx_note: 'a crunch of crumpling metal in miniature. - Voice-over: YOU: Nox''s ship was built for twenty G. Their patrol ships weren''t.'
-  transition: you drop the patrol ship into the sphere and the camera dives after it (Whip-Pan down).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'whip_pan: you drop the patrol ship into the sphere and the camera dives after it (Whip-Pan down).'
+  set: junk_corner
+  size: wide
+  camera: snap_zoom -> static
+  light: 'junk_corner: cyan hologram stage, warm lamp rim'
+  cast:
+  - who: kirito
+    outfit: jumpsuit_417
+    build: athletic
+    do:
+    - hold_toys
+    - crush_grip
+    - talk
+    face: normal, level, dash
+    note: hologram ship in one hand, red patrol ship in the other; squeezes both
+  - who: kael
+    do:
+    - lean
+    face: normal, level, smirk
+    note: ''
+  - who: lyra
+    do:
+    - lean
+    face: normal, raised, dash
+    note: ''
+  fx:
+  - hologram
+  - chalk_text:20 G / 2 G
+  text: 20 G | 2 G
+  sfx:
+  - metal_crunch_miniature
+  music: plan_clockwork
+  note: 'Chalk "20 G" under Nox''s ship, "2 G" under the patrol ship. On "weren''t" the patrol ship crumples, Nox''s does not. Out: he drops the
+    crumpled ship into the sphere, whip_pan down after it.'
+  dur_plan: 4.0
+  t0: 45.92
+  audio:
+  - file: kirito_30.mp3
+    start: 0.0
+    end: 2.537
+    at: 0.0
+  - file: kirito_30.mp3
+    start: 2.537
+    end: 4.16
+    at: 2.74
 - id: c08_s020
   beat: '8.20'
   kind: dialogue
   lines:
   - 'Kirito: We crack the containment for ten seconds, the gravity spikes, and everything without Nox''s engines gets stuck in place.'
-  dur: 6.0
+  dur: 7.24
   shot: Hologram close-up, containment rings opening
   src: you pull the hologram's containment rings apart with both hands. A wave of bent light ripples out; every red patrol ship it touches freezes
     in place, while Nox's ship slides through.
   fx_note: 'a white outline countdown chalked on the table: "10 SEC"; a ghost blueprint of the gravity wave.'
   sfx_note: 'a sub-bass swell, then silence on the frozen ships. - Voice-over: YOU: We crack the containment for ten seconds, the gravity spikes,
     and everything without Nox''s engines gets stuck in place.'
-  transition: the wave hits the lens (Particle Wipe of bent light).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'particle_wipe: the wave hits the lens (Particle Wipe of bent light).'
+  set: hologram_space
+  size: close
+  camera: static
+  light: 'hologram_space: cyan rings, a wave of bent white light'
+  cast:
+  - who: kirito
+    outfit: jumpsuit_417
+    build: athletic
+    do:
+    - pull_rings_apart
+    - talk
+    face: normal, level, dash
+    note: both hands open the containment rings
+  fx:
+  - gravity_ripple
+  - chalk_text:10 SEC
+  - ghost_outline:path
+  text: 10 SEC
+  sfx:
+  - drone_subbass_swell
+  - ui_silence_drop
+  music: plan_clockwork
+  note: '"We crack the containment": the rings open; "for ten seconds": chalk "10 SEC"; "the gravity spikes": the ripple rolls out; "gets stuck
+    in place": every red ship it touches freezes; Nox''s ship slides through. Silence on the frozen ships. Out: the wave hits the lens.'
+  dur_plan: 6.0
+  t0: 50.48
+  audio:
+  - file: kirito_31.mp3
+    start: 0.0
+    end: 7.04
+    at: 0.0
 - id: c08_s021
   beat: '8.21'
   kind: dialogue
   lines:
   - 'Kirito: We don''t outrun them. We let the station hold them for us.'
-  dur: 4.0
+  dur: 4.08
   shot: Medium on you, the frozen hologram fleet behind
   src: you let go and the rings snap shut; the red ships stay frozen like flies in honey. You lean on the table.
   fx_note: the hologram ships trailing white stretch lines.
   sfx_note: 'a hum settling. - Voice-over: YOU: We don''t outrun them. We let the station hold them for us.'
-  transition: push through the hologram to the real singularity outside the window (Match Cut hologram to real).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'match_cut: push through the hologram to the real singularity outside the window (Match Cut hologram to real).'
+  set: junk_corner
+  size: medium
+  camera: static
+  light: 'junk_corner: cyan; frozen red ships behind him trailing white stretch lines'
+  cast:
+  - who: kirito
+    outfit: jumpsuit_417
+    build: athletic
+    do:
+    - lean
+    - talk
+    face: normal, level, dash
+    note: lets go, leans on the table
+  fx:
+  - hologram
+  - speed_lines
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - ui_hum_settle
+  music: plan_clockwork
+  note: 'The rings snap shut; the red ships stay frozen like flies in honey. "We let the station hold them for us." flat, leaning. Out: push through
+    the hologram to the real singularity outside the porthole.'
+  dur_plan: 4.0
+  t0: 57.72
+  audio:
+  - file: kirito_32.mp3
+    start: 0.0
+    end: 1.584
+    at: 0.0
+  - file: kirito_32.mp3
+    start: 1.584
+    end: 3.68
+    at: 1.78
 - id: c08_s022
   beat: '8.22'
   kind: narrator
   lines:
   - For a hundred years, that black hole kept you inside.
-  dur: 4.0
+  dur: 2.96
   shot: Wide, through a porthole, the real black sphere
   src: through a scratched porthole, the real singularity bends the dying red star's light. A patrol ship drifts past outside.
   fx_note: a faint white outline of a closed door laid over the sphere.
   sfx_note: 'the low cello drone from Part 1. - Voice-over: For a hundred years, that black hole kept you inside.'
-  transition: the outline door on the sphere swings open (graphic wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
+  transition: 'graphic_wipe: the outline door on the sphere swings open (graphic wipe).'
+  set: junk_corner
+  size: wide
+  camera: static
+  light: 'junk_corner: through the scratched porthole, the dying red star bent round the pure black sphere'
   cast: []
-  fx: []
+  fx:
+  - ghost_outline:path
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - drone_cello_low
+  music: tartarus_drone
+  note: 'The real sphere through the porthole; a patrol ship drifts past. A white outline of a closed door lies over the sphere on "kept you inside".
+    The Part 1 cello. Out: the outline door swings open.'
+  dur_plan: 4.0
+  t0: 61.8
+  audio:
+  - file: n08.mp3
+    start: 31.5
+    end: 34.46
+    at: 0.0
 - id: c08_s023
   beat: '8.23'
   kind: narrator
   lines:
   - Now it's going to hold the door open.
-  dur: 4.0
+  dur: 1.96
   shot: Close-up on your hand on the glass
   src: you press your palm flat on the porthole. The glass creaks under it.
   fx_note: the white outline door fully open over the sphere.
   sfx_note: 'a soft creak, the cello rising. - Voice-over: Now it''s going to hold the door open.'
-  transition: a spark of welding from behind you flares across the glass (light wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'light_wipe: a spark of welding from behind you flares across the glass (light wipe).'
+  set: junk_corner
+  size: close
+  camera: static
+  light: 'junk_corner: red star light through the glass on his palm'
+  cast:
+  - who: kirito
+    outfit: jumpsuit_417
+    build: athletic
+    do:
+    - press_window
+    face: normal, level, dash
+    note: presses his palm flat on the porthole; the glass creaks
+  fx:
+  - ghost_outline:path
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - glass_creak_soft
+  - drone_cello_rise
+  music: tartarus_drone
+  note: 'The white door fully open over the sphere on "hold the door open". Out: a welding spark flares across the glass.'
+  dur_plan: 4.0
+  t0: 64.76
+  audio:
+  - file: n08.mp3
+    start: 34.46
+    end: 36.425
+    at: 0.0
 - id: c08_s024
   beat: '8.24'
   kind: narrator
   lines:
   - But escaping isn't enough.
-  dur: 3.0
+  dur: 1.5
   shot: Medium on Lyra at the bench
   src: Lyra rewires Nox's old drone; it squeaks indignantly, shoots its tiny laser at her foot, and she dodges without looking.
   fx_note: sparks with speed lines.
   sfx_note: 'the drone''s angry beep, a laser zap, a welding hiss. - Voice-over: But escaping isn''t enough.'
-  transition: the drone's antenna fires a signal and the camera rides it (Whip-Pan out through the hull).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'whip_pan: the drone''s antenna fires a signal and the camera rides it (Whip-Pan out through the hull).'
+  set: junk_corner
+  size: medium
+  camera: static
+  light: 'junk_corner: welding sparks, warm lamp'
+  cast:
+  - who: lyra
+    do:
+    - tinker
+    - dodge_bolt
+    face: normal, level, smirk
+    note: rewires Nox's drone; dodges its laser without looking
+  - who: nox_drone
+    do:
+    - beep
+    - shoot_laser
+    note: squeaks indignantly, zaps at her foot
+  fx:
+  - spark_rain
+  - speed_lines
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - ui_drone_beep_angry
+  - electric_laser_zap
+  - electric_weld_hiss
+  music: team_theme
+  note: 'The drone''s tantrum on "isn''t enough". Out: its antenna fires a signal; whip_pan out through the hull with it.'
+  dur_plan: 3.0
+  t0: 66.72
+  audio:
+  - file: n08.mp3
+    start: 36.425
+    end: 37.905
+    at: 0.0
 - id: c08_s025
   beat: '8.25'
   kind: narrator
   lines:
   - You need someone on Earth who will believe you.
-  dur: 4.0
+  dur: 2.27
   shot: Extreme wide, deep space, the signal streaking out
   src: a tiny signal shoots out past the station's edge, slipping between patrol ships, toward a blue dot.
   fx_note: a white dashed outline line from the station to Earth.
   sfx_note: 'a thin signal whistle stretching out. - Voice-over: You need someone on Earth who will believe you.'
-  transition: the blue dot rushes up into the frame (crash zoom) and becomes a city at night.
-  set: null
-  size: null
-  camera: null
-  light: null
+  transition: 'hard_cut: the blue dot rushes up into the frame (crash zoom) and becomes a city at night.'
+  set: space_transit
+  size: extreme_wide
+  camera: track -> snap_zoom
+  light: 'space_transit: black sky, hard white sun, the red star behind the station'
   cast: []
-  fx: []
+  fx:
+  - ghost_outline:path
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - ui_signal_whistle
+  music: team_theme
+  note: A tiny signal slips between patrol ships toward a blue dot; a white dashed line from the station to Earth. On "on Earth" the blue dot
+    rushes up (snap_zoom) and becomes a city at night.
+  dur_plan: 4.0
+  t0: 68.22
+  audio:
+  - file: n08.mp3
+    start: 37.905
+    end: 40.185
+    at: -0.02
 - id: c08_s026
   beat: '8.26'
   kind: narrator
   lines:
   - Lyra finds her.
-  dur: 2.0
+  dur: 1.5
   shot: Hologram over the workbench
   src: Lyra swipes through faces at high speed and stops on one, slamming her palm on the bench.
   fx_note: a stack of outline profile cards fanning out and stopping.
   sfx_note: 'card flicks, one slap. - Voice-over: Lyra finds her.'
-  transition: Match Cut from the profile photo to the real woman.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'match_cut: Match Cut from the profile photo to the real woman.'
+  set: junk_corner
+  size: close
+  camera: static
+  light: 'junk_corner: cyan profile cards over the bench'
+  cast:
+  - who: lyra
+    do:
+    - scroll_hologram
+    - slap_bench
+    face: normal, frown, dash
+    note: swipes faces at high speed, stops, slaps the bench
+  fx:
+  - hologram
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - ui_card_flick
+  - body_slap
+  music: team_theme
+  note: 'Cards fan and stop dead on "finds her". Out: match_cut from the profile photo to the real woman.'
+  dur_plan: 2.0
+  t0: 70.49
+  audio:
+  - file: n08.mp3
+    start: 40.185
+    end: 41.22
+    at: -0.0
 - id: c08_s027
   beat: '8.27'
   kind: narrator
   lines:
   - 'Elena Ruiz, an independent journalist who has spent years chasing a story nobody will publish: people disappearing without a trace.'
-  dur: 6.0
+  dur: 7.5
   shot: Medium, Elena's apartment, slow push in
   src: Elena (short jacket, hair tied up, camera bag on the chair, coffee in hand) pins one more photo to a wall of missing people tied with red
     string. The pin goes in hard enough to crack the plaster.
   fx_note: 'a name card on the wall in her handwriting: "ELENA RUIZ – STORY #??"; on the string wall, "MISSING" scribbled again and again.'
   sfx_note: 'rain on the window, the thunk of the pin. - Voice-over: Elena Ruiz, an independent journalist who has spent years chasing a story
     nobody will publish: people disappearing without a trace.'
-  transition: her laptop pings; the frame splits down the middle (split-screen wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'split_wipe: her laptop pings; the frame splits down the middle (split-screen wipe).'
+  set: elena_apartment
+  size: medium
+  camera: push_in
+  light: 'elena_apartment night_rain: swinging lamp + laptop glow, rain on the window'
+  cast:
+  - who: elena
+    do:
+    - pin_photo
+    - sip_coffee
+    face: rage, frown, grim
+    note: pins a photo hard enough to crack the plaster
   fx: []
-  text: null
-  sfx: []
-  music: null
+  text: ELENA RUIZ – STORY
+  sfx:
+  - rain_window
+  - impact_pin_thunk
+  music: elena_theme
+  note: 'Slow push. "Elena Ruiz": her name card on the wall; "people disappearing": the wall of missing faces tied with red string, "MISSING"
+    scribbled again and again; the pin thunk on "nobody will publish". The swinging lamp ticks light between faces. Out: laptop ping, the frame
+    splits.'
+  dur_plan: 6.0
+  t0: 71.99
+  audio:
+  - file: n08.mp3
+    start: 41.22
+    end: 48.99
+    at: -0.47
 - id: c08_s028
   beat: '8.28'
   kind: dialogue
   lines:
   - 'Elena: Who is this? How did you get this channel?'
-  dur: 4.0
+  dur: 3.36
   shot: 'Split screen: Elena left, workshop right'
   src: 'left: Elena stares at a strange message on her laptop and types fast. Right: you, Lyra and Kael huddled around the drone.'
   fx_note: 'a little clock in each corner: hers barely moves, yours spins a full hour as her line arrives.'
   sfx_note: 'keyboard clicks left, a fast ticking right. - Voice-over: ELENA (typing, voice over): Who is this? How did you get this channel?'
-  transition: your fingers hit the drone's keypad (Match Cut on the typing).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'match_cut: your fingers hit the drone''s keypad (Match Cut on the typing).'
+  set: elena_apartment
+  size: medium
+  camera: static
+  light: 'split: left elena_apartment night_rain lamp; right junk_corner warm lamp and cyan'
+  cast:
+  - who: elena
+    do:
+    - type_fast
+    - talk
+    face: normal, frown, dash
+    note: left panel
+  - who: kirito
+    outfit: jumpsuit_417
+    build: athletic
+    do:
+    - lean
+    - stare
+    face: normal, level, dash
+    note: right panel, huddled over the drone with Lyra and Kael
+  - who: lyra
+    do:
+    - lean
+    face: normal, raised, dash
+    note: right panel
+  - who: kael
+    do:
+    - lean
+    face: normal, level, grim
+    note: right panel
+  fx:
+  - split_screen
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - ui_keyboard_clicks
+  - ui_clock_tick_fast
+  music: elena_theme
+  note: 'Split screen (BIBLE §1 two clocks): a small clock in each corner; hers moves one minute, ours spins a full hour while her line arrives.
+    Out: his finger hits the drone''s keypad.'
+  dur_plan: 4.0
+  t0: 79.49
+  audio:
+  - file: elena_01.mp3
+    start: 0.0
+    end: 1.137
+    at: 0.0
+  - file: elena_01.mp3
+    start: 1.137
+    end: 2.96
+    at: 1.34
 - id: c08_s029
   beat: '8.29'
   kind: dialogue
   lines:
   - 'Kirito: Long story.'
-  dur: 2.0
+  dur: 1.5
   shot: Close-up on your fingers on the drone's keys
   src: you type carefully with one finger so you don't break the keys.
   fx_note: the message lifting off the screen as white outline letters.
   sfx_note: 'two careful clicks. - Voice-over: YOU (typing back): Long story.'
-  transition: the message flies off the screen into the clock, which starts spinning (Whip-Pan following it).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'whip_pan: the message flies off the screen into the clock, which starts spinning (Whip-Pan following it).'
+  set: junk_corner
+  size: insert
+  camera: static
+  light: 'junk_corner: drone screen glow on his finger'
+  cast:
+  - who: kirito
+    outfit: jumpsuit_417
+    build: athletic
+    do:
+    - type_one_finger
+    face: normal, level, dash
+    note: one careful finger so the keys survive
+  fx:
+  - ghost_outline:path
+  text: LONG STORY.
+  sfx:
+  - ui_key_click_careful
+  music: elena_theme
+  note: 'Two careful clicks; the message lifts off the screen as white outline letters. Out: it flies into the spinning clock.'
+  dur_plan: 2.0
+  t0: 82.85
+  audio:
+  - file: kirito_33.mp3
+    start: 0.0
+    end: 1.275
+    at: 0.0
 - id: c08_s030
   beat: '8.30'
   kind: dialogue
   lines:
   - 'Lyra: She types slow.'
   - 'Kirito: She''s not slow. We''re fast.'
-  dur: 4.0
+  dur: 5.0
   shot: Time-lapse, wide on the workshop side
   src: the clock in your corner spins round and round. Kael falls asleep on a crate and slides off it. You do pull-ups on a pipe to pass the time.
     Lyra drums her fingers on the drone.
   fx_note: the clock hands blurring into a disc; on Elena's side her clock moves one minute.
   sfx_note: 'fast ticking, Kael''s snore, finger drumming. - Voice-over: LYRA: She types slow. YOU: She''s not slow. We''re fast.'
-  transition: the drone pings; everyone's heads snap to it (Whip-Pan).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'whip_pan: the drone pings; everyone''s heads snap to it (Whip-Pan).'
+  set: junk_corner
+  size: wide
+  camera: static
+  light: 'junk_corner: time-lapse flicker of the lamp'
+  cast:
+  - who: kael
+    do:
+    - sleep
+    - slide_off
+    face: closed, level, o
+    note: falls asleep on a crate and slides off it
+  - who: kirito
+    outfit: jumpsuit_417
+    build: athletic
+    do:
+    - pull_up
+    - talk
+    face: normal, level, dash
+    note: pull-ups on a pipe to pass the time
+  - who: lyra
+    do:
+    - drum_fingers
+    - talk
+    face: normal, frown, frown
+    note: drums her fingers on the drone
+  fx:
+  - split_screen
+  - timelapse_ghost
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - ui_clock_tick_fast
+  - body_snore
+  - body_finger_drum
+  music: elena_theme
+  note: 'Time-lapse on the workshop side, clock hands blur into a disc; Elena''s corner clock moves one minute. "She types slow." Lyra, bored;
+    "She''s not slow. We''re fast." Kirito mid pull-up. Out: the drone pings; all heads snap.'
+  dur_plan: 4.0
+  t0: 84.35
+  audio:
+  - file: lyra_07.mp3
+    start: 0.0
+    end: 1.84
+    at: 0.0
+  - file: kirito_34.mp3
+    start: 0.0
+    end: 1.391
+    at: 2.04
+  - file: kirito_34.mp3
+    start: 1.391
+    end: 2.56
+    at: 3.63
 - id: c08_s031
   beat: '8.31'
   kind: dialogue
   lines:
   - 'Elena: I''ve got time.'
-  dur: 3.0
+  dur: 1.5
   shot: Split screen, Elena's side
   src: Elena leans back, sips her coffee, and types one short line.
   fx_note: the line arriving on your side as outline letters.
   sfx_note: 'a sip, three clicks, a ping. - Voice-over: ELENA: I''ve got time.'
-  transition: push in on the workshop side.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
-- id: c08_s032
-  beat: '8.32'
-  kind: action
-  lines: []
-  dur: 3.0
-  shot: Workshop side, three faces
-  src: you look at Kael and Lyra. Lyra snorts and nearly falls off her crate; Kael shakes his head slowly.
-  fx_note: the clock in your corner spinning on.
-  sfx_note: 'a snort, a groan. - Voice-over: (silent)'
-  transition: a push in on your face as it changes.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'hard_cut: push in on the workshop side.'
+  set: elena_apartment
+  size: medium
+  camera: static
+  light: 'elena_apartment night_rain: lamp swing, laptop glow'
+  cast:
+  - who: elena
+    do:
+    - lean_back
+    - sip_coffee
+    - type
+    face: normal, level, smirk
+    note: leans back, sips, types one short line
+  fx:
+  - split_screen
+  text: I'VE GOT TIME.
+  sfx:
+  - body_sip
+  - ui_key_click
+  - ui_ping
+  music: elena_theme
+  note: 'Elena''s side. The line arrives on our side as outline letters. Out: push in on the workshop side.'
+  dur_plan: 3.0
+  t0: 89.35
+  audio:
+  - file: elena_02.mp3
+    start: 0.0
+    end: 1.12
+    at: 0.0
 - id: c08_s033
   beat: '8.33'
   kind: dialogue
   lines:
   - 'Kirito: Funny you should say that.'
-  dur: 3.0
+  dur: 1.72
   shot: Close-up on you typing
   src: you type, and for the first time in years your face breaks into a real smile.
   fx_note: a warm glow from the screen on your face.
   sfx_note: 'clicks, a soft send chime. - Voice-over: YOU (typing, smiling for the first time in years): Funny you should say that.'
-  transition: the split screen slides over to Elena's half (slide wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'slide_wipe: the split screen slides over to Elena''s half (slide wipe).'
+  set: junk_corner
+  size: medium
+  camera: push_in
+  light: 'junk_corner: warm screen glow on his face'
+  cast:
+  - who: lyra
+    do:
+    - snort
+    - wobble
+    face: happy, raised, teeth
+    note: snorts and nearly falls off her crate (folded from c08_s032)
+  - who: kael
+    do:
+    - shake_head
+    face: closed, level, smirk
+    note: shakes his head slowly
+  - who: kirito
+    outfit: jumpsuit_417
+    build: athletic
+    do:
+    - look
+    - type
+    - smile
+    face: happy, level, smile
+    note: looks at the two, then types; his first real smile in years
+  fx:
+  - glow
+  text: FUNNY YOU SHOULD SAY THAT.
+  sfx:
+  - body_snort
+  - body_groan
+  - ui_send_chime
+  music: elena_theme
+  note: 'Folds c08_s032 in: 0-1.2 s three faces (Lyra snorts, Kael shakes his head, Kirito glances at them), then push in on him as he types "Funny
+    you should say that." and the smile breaks (BIBLE: smile only here before c11). Out: the split slides to Elena''s half.'
+  dur_plan: 3.5
+  t0: 90.85
+  audio:
+  - file: kirito_35.mp3
+    start: 0.0
+    end: 1.52
+    at: 0.0
 - id: c08_s034
   beat: '8.34'
   kind: action
   lines: []
-  dur: 4.0
+  dur: 1.4
   shot: Elena's side, slow push in
   src: Elena reads the reply, frowns, puts down the coffee and leans closer to the screen. She grabs a pen and circles the channel address on
     a notepad. She's hooked.
   fx_note: the reflection of the message on her eyes.
   sfx_note: 'rain, a pen squeak. - Voice-over: (silent)'
-  transition: the laptop's glow turns red; every light in frame goes red at once (color wipe) into Part 9.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'light_wipe: the laptop''s glow turns red; every light in frame goes red at once (color wipe) into Part 9.'
+  set: elena_apartment
+  size: close
+  camera: push_in
+  light: 'elena_apartment night_rain: laptop glow on her eyes, turns red at the end'
+  cast:
+  - who: elena
+    do:
+    - read
+    - put_down_mug
+    - circle_note
+    face: normal, frown, dash
+    note: reads, frowns, puts down the coffee, leans in, circles the channel address on a notepad
   fx: []
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - rain_window
+  - ui_pen_squeak
+  music: elena_theme
+  note: 'Wordless, 2.0 s (rule 0), the chunk''s one wordless beat. The message reflected on her eyes; mug down, the pen circle: she is hooked.
+    Out: the laptop glow turns red, every light in frame goes red (colour wipe into c09).'
+  dur_plan: 2.0
+  t0: 92.57

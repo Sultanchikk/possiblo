@@ -3,430 +3,799 @@
   kind: narrator
   lines:
   - On Earth, five years have passed.
-  dur: 4.0
+  dur: 2.4
   shot: Extreme wide, crane down through rain
   src: 'a rainy city at night: umbrellas hurrying along the sidewalks, a delivery drone weaving between buildings. A giant billboard of the Director
     smiling: "HELIX DYNAMICS — CARING FOR TOMORROW", the double-helix logo beside his face (anchor 3, set up for its payoff).'
   fx_note: 'rain streaks; a shop-window TV below reads: "Global Economic Summit begins tomorrow".'
   sfx_note: 'rain, traffic, a drone''s buzz. - Voice-over: On Earth, five years have passed.'
-  transition: the drone zips across the lens (body wipe) to an apartment window.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'body_wipe: the drone zips across the lens (body wipe) to an apartment window.'
+  set: city_skyline
+  size: extreme_wide
+  camera: crane
+  light: 'city_skyline night_rain: wet neon, rain streaks, the billboard self-lit white'
+  cast:
+  - who: commuter
+    do:
+    - walk
+    face: normal, level, dash
+    n: 30
+    note: umbrellas hurrying along the sidewalks far below
   fx: []
-  text: null
-  sfx: []
-  music: null
+  text: HELIX DYNAMICS — CARING FOR TOMORROW | Global Economic Summit begins tomorrow
+  sfx:
+  - rain_city_heavy
+  - engine_traffic_wet
+  - engine_drone_buzz
+  music: earth_return
+  note: 'Crane down through the rain past the giant billboard of the smiling Director with the Helix logo beside his face (anchor 3, set up for
+    c10_s065). Hard cut, no rewind (BIBLE §3.2): "five years have passed" is carried by the shop-window TV ticker below. A delivery drone weaves
+    between towers. Out: the drone zips across the lens to an apartment window.'
+  dur_plan: 4.0
+  t0: 0.0
+  audio:
+  - file: n10.mp3
+    start: 0.0
+    end: 2.405
+    at: 0.0
 - id: c10_s002
   beat: '10.2'
   kind: narrator
   lines:
   - Your apartment belongs to someone else.
-  dur: 3.0
+  dur: 1.93
   shot: Medium, through a lit window
   src: 'your old apartment: a stranger slaps an alarm clock on the nightstand where yours used to be.'
   fx_note: 'a new name on the mailbox by the window: your name scratched off.'
   sfx_note: 'an alarm buzz, cut short. - Voice-over: Your apartment belongs to someone else.'
-  transition: the alarm clock digits Match Cut to an office screen.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'match_cut: the alarm clock digits Match Cut to an office screen.'
+  set: kirito_apartment
+  size: medium
+  camera: static
+  light: 'kirito_apartment night_dark: warm bedside lamp of the new tenant, rain on the window'
+  cast:
+  - who: tenant
+    do:
+    - slap_snooze
+    face: blink, level, frown
+    note: a stranger slaps the alarm clock on the nightstand where Kirito's used to be (same spot as c02_s001)
   fx: []
-  text: null
-  sfx: []
-  music: null
+  text: (mailbox) new name, old name scratched off
+  sfx:
+  - alarm_clock_buzz_cut
+  music: earth_return
+  note: 'Through the lit window; the mailbox by the window shows a new name with his scratched off. Same bed position as c02_s001 for the echo.
+    Out: the clock digits match_cut to an office screen.'
+  dur_plan: 3.0
+  t0: 2.4
+  audio:
+  - file: n10.mp3
+    start: 2.405
+    end: 4.33
+    at: 0.0
 - id: c10_s003
   beat: '10.3'
   kind: narrator
   lines:
   - Your employee file has been deleted.
-  dur: 3.0
+  dur: 2.05
   shot: Insert, a Helix office screen
   src: an employee file with your photo; a cursor drags it into a trash icon, which crunches it.
   fx_note: '"FILE DELETED" in Helix branding.'
   sfx_note: 'a cheerful delete sound. - Voice-over: Your employee file has been deleted.'
-  transition: the trash icon's crunch becomes a Particle Wipe of pixels.
-  set: null
-  size: null
-  camera: null
-  light: null
+  transition: 'particle_wipe: the trash icon''s crunch becomes a Particle Wipe of pixels.'
+  set: helix_office
+  size: insert
+  camera: static
+  light: 'helix_office: monitor glow only'
   cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  fx:
+  - stamp_text:FILE DELETED
+  text: FILE DELETED
+  sfx:
+  - ui_delete_cheerful
+  - ui_trash_crunch
+  music: earth_return
+  note: 'His employee file with his Part 2 photo; the cursor drags it to the trash on "deleted"; the trash icon crunches; "FILE DELETED" in Helix
+    branding with the logo. Out: the crunch scatters into pixels.'
+  dur_plan: 3.0
+  t0: 4.33
+  audio:
+  - file: n10.mp3
+    start: 4.33
+    end: 6.385
+    at: 0.0
 - id: c10_s004
   beat: '10.4'
   kind: narrator
   lines:
   - Most people have forgotten your name.
-  dur: 3.0
+  dur: 1.74
   shot: Wide, the street
   src: people flow past a faded "MISSING" poster with your face on it; a passing umbrella tears it off and the wind carries it into a gutter.
   fx_note: rain streaking across the poster.
   sfx_note: 'rain, a wet tear. - Voice-over: Most people have forgotten your name.'
-  transition: Whip-Pan up to the billboard.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'whip_pan: Whip-Pan up to the billboard.'
+  set: city_street
+  size: wide
+  camera: static
+  light: 'city_street night_rain: neon reflections in puddles'
+  cast:
+  - who: commuter
+    do:
+    - walk
+    - umbrella_brush
+    face: normal, level, dash
+    n: 12
+    note: flow past; one umbrella tears the poster off
   fx: []
-  text: null
-  sfx: []
-  music: null
+  text: MISSING
+  sfx:
+  - rain_city
+  - paper_wet_tear
+  music: earth_return
+  note: 'A faded "MISSING" poster with his face; on "forgotten your name" a passing umbrella tears it off and the wind carries it into the gutter.
+    Out: whip_pan up to the billboard.'
+  dur_plan: 3.0
+  t0: 6.38
+  audio:
+  - file: n10.mp3
+    start: 6.385
+    end: 8.115
+    at: 0.0
 - id: c10_s005
   beat: '10.5'
   kind: narrator
   lines:
   - The Director hasn't.
-  dur: 3.0
+  dur: 1.5
   shot: Low angle on the billboard
   src: the Director's giant smile. Lightning flashes behind it.
   fx_note: the silver planet-shaped tie pin glinting.
   sfx_note: 'thunder. - Voice-over: The Director hasn''t.'
-  transition: the lightning flash turns into a photo flash (Match Cut).
-  set: null
-  size: null
-  camera: null
-  light: null
+  transition: 'match_cut: the lightning flash turns into a photo flash (Match Cut).'
+  set: city_skyline
+  size: wide
+  camera: static
+  light: 'city_skyline night storm: lightning flash behind the billboard'
   cast: []
-  fx: []
+  fx:
+  - flash
+  - glow
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - nature_thunder
+  music: earth_return
+  note: 'Low angle on the billboard: the Director''s giant smile, the silver planet tie pin glints on "hasn''t", lightning behind it. Out: the
+    lightning becomes a photo flash.'
+  dur_plan: 3.0
+  t0: 8.12
+  audio:
+  - file: n10.mp3
+    start: 8.115
+    end: 9.155
+    at: -0.0
 - id: c10_s006
   beat: '10.6'
   kind: narrator
   lines:
   - He just thinks you're dead.
-  dur: 3.0
+  dur: 1.5
   shot: Insert, a file on the Director's desk
   src: a manicured hand stamps your Tartarus file; the photo is the face from Part 8.
   fx_note: 'the stamp: "DECEASED (PROJECTED)".'
   sfx_note: 'a stamp thud. - Voice-over: He just thinks you''re dead.'
-  transition: a puddle splash across the lens (splash wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'body_wipe: a puddle splash across the lens (splash wipe).'
+  set: director_office
+  size: insert
+  camera: static
+  light: 'director_office: warm desk light, a cyan hologram edge'
+  cast:
+  - who: director
+    do:
+    - stamp
+    note: only the manicured hand and the silver cufflink
+  fx:
+  - stamp_text:DECEASED (PROJECTED)
+  text: DECEASED (PROJECTED)
+  sfx:
+  - ui_stamp_slam
+  music: earth_return
+  note: 'His Tartarus file, the intake photo from c08_s004 (scared eyes); the stamp lands on "dead". Out: a puddle splash wipes the lens.'
+  dur_plan: 3.0
+  t0: 9.62
+  audio:
+  - file: n10.mp3
+    start: 9.155
+    end: 10.405
+    at: -0.46
 - id: c10_s007
   beat: '10.7'
   kind: narrator
   lines:
   - After a century at twenty G, Earth feels like it's made of paper.
-  dur: 4.0
+  dur: 2.97
   shot: Medium tracking, you on the wet street
   src: you walk down the wet street in an old coat. You stop at a coffee-shop door; the bright colors and noise make you squint.
   fx_note: a soft glow and blur around every neon sign.
   sfx_note: 'street noise amplified, then muffled. - Voice-over: After a century at twenty G, Earth feels like it''s made of paper.'
-  transition: push in on your hand reaching for the handle.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'hard_cut: push in on your hand reaching for the handle.'
+  set: city_street
+  size: medium
+  camera: track
+  light: 'city_street night_rain: neon blooming soft around every sign'
+  cast:
+  - who: kirito
+    outfit: coat_old
+    build: athletic
+    do:
+    - walk
+    - squint
+    face: normal, frown, dash
+    note: walks the wet street in the old coat, stops at the café door; the colours and noise make him squint
+  - who: commuter
+    do:
+    - walk
+    face: normal, level, dash
+    n: 8
+    note: brushing past
+  fx:
+  - glow
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - engine_street_noise_amplified
+  music: earth_return
+  note: 'Tracking beside him. "After a century at twenty G": the street sound swells then muffles; neon glows and blurs (his eyes adjusting);
+    "made of paper": he slows at the café door. Out: push in on his hand reaching for the handle.'
+  dur_plan: 4.0
+  t0: 11.12
+  audio:
+  - file: n10.mp3
+    start: 10.405
+    end: 14.09
+    at: -0.71
 - id: c10_s008
   beat: '10.8'
   kind: narrator
   lines:
   - You'll have to be very careful with doors.
-  dur: 3.0
+  dur: 2.25
   shot: Close-up on the handle
   src: you grab the door handle. It snaps off in your hand. You look at it. Carefully put it in your pocket.
   fx_note: a white outline of the handle at its old spot.
   sfx_note: 'a small snap, a pause. - Voice-over: You''ll have to be very careful with doors.'
-  transition: a hand reaching out to shake yours (Match Cut on hands).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'match_cut: a hand reaching out to shake yours (Match Cut on hands).'
+  set: coffee_shop
+  size: insert
+  camera: static
+  light: 'coffee_shop night: warm inside light through the glass door, neon outside'
+  cast:
+  - who: kirito
+    outfit: coat_old
+    build: athletic
+    do:
+    - grab_handle
+    - look
+    - pocket
+    face: normal, raised, dash
+    note: the handle snaps off; he looks at it; carefully pockets it
+  fx:
+  - ghost_outline:path
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - metal_handle_snap
+  - room_pause
+  music: earth_return
+  note: 'The snap on "very careful"; a white outline of the handle stays at its old spot; the pocket on "doors". Earth is paper (BIBLE §1). Out:
+    a hand reaches to him (match_cut on hands).'
+  dur_plan: 3.0
+  t0: 14.09
+  audio:
+  - file: n10.mp3
+    start: 14.09
+    end: 16.34
+    at: 0.0
 - id: c10_s009
   beat: '10.9'
   kind: narrator
   lines:
   - And hands.
   - And people.
-  dur: 3.0
+  dur: 2.03
   shot: Close-up, barista's hand and yours
   src: a barista hands you a paper cup; you take it with two fingers so lightly your hand barely touches it.
   fx_note: a white outline of a crushed cup ghosting over the real one, a warning.
   sfx_note: 'a tiny squeak of paper. - Voice-over: And hands. And people.'
-  transition: Whip-Pan down the street to a door.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'whip_pan: Whip-Pan down the street to a door.'
+  set: coffee_shop
+  size: close
+  camera: static
+  light: 'coffee_shop night: warm counter light'
+  cast:
+  - who: barista
+    do:
+    - hand_cup
+    face: happy, level, smile
+    note: hands over a paper cup
+  - who: kirito
+    outfit: coat_old
+    build: athletic
+    do:
+    - hold_cups_careful
+    face: normal, level, dash
+    note: takes it with two fingers so lightly his hand barely touches it
+  fx:
+  - ghost_outline:path
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - paper_cup_squeak
+  music: earth_return
+  note: '"And hands.": the two-finger take; "And people.": the white ghost of a crushed cup flickers over the real one as a warning. Out: whip_pan
+    down the street to a door.'
+  dur_plan: 3.0
+  t0: 16.34
+  audio:
+  - file: n10.mp3
+    start: 16.34
+    end: 17.245
+    at: 0.0
+  - file: n10.mp3
+    start: 17.245
+    end: 18.17
+    at: 0.91
 - id: c10_s010
   beat: '10.10'
   kind: dialogue
   lines:
   - 'Elena: You''re younger than I expected.'
-  dur: 3.0
+  dur: 2.36
   shot: Medium, Elena's door opening
   src: Elena opens the door before you knock, coffee in hand. Behind her, a cramped apartment covered in photos, maps and red string. She stares
     at you.
   fx_note: none.
   sfx_note: 'a door creak, rain behind you. - Voice-over: ELENA: You''re younger than I expected.'
-  transition: reverse shot.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'hard_cut: reverse shot.'
+  set: elena_apartment
+  size: medium
+  camera: static
+  light: 'elena_apartment night_rain: swinging lamp, laptop glow; rain behind Kirito in the hall'
+  cast:
+  - who: elena
+    do:
+    - open_door
+    - stare
+    - talk
+    face: normal, raised, dash
+    note: opens before he knocks, coffee in hand
+  - who: kirito
+    outfit: coat_old
+    build: athletic
+    do:
+    - knock_freeze
+    face: normal, level, dash
+    note: fist a centimetre from the door that is no longer there
   fx: []
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - door_creak
+  - rain_hallway
+  music: elena_theme
+  note: 'His knock stops in mid-air as the door opens. Behind her, the red-string wall. "You''re younger than I expected." with a look up and
+    down. Out: reverse shot.'
+  dur_plan: 3.0
+  t0: 18.37
+  audio:
+  - file: elena_03.mp3
+    start: 0.0
+    end: 2.16
+    at: 0.0
 - id: c10_s011
   beat: '10.11'
   kind: dialogue
   lines:
   - 'Kirito: I get that a lot.'
-  dur: 2.0
+  dur: 1.64
   shot: Medium on you
   src: you shrug.
   fx_note: none.
   sfx_note: 'rain dripping off your coat. - Voice-over: YOU: I get that a lot.'
-  transition: Elena turns into the apartment; the camera follows (Whip-Pan).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'whip_pan: Elena turns into the apartment; the camera follows (Whip-Pan).'
+  set: elena_apartment
+  size: medium
+  camera: static
+  light: 'elena_apartment night_rain: lamp light from inside on his face'
+  cast:
+  - who: kirito
+    outfit: coat_old
+    build: athletic
+    do:
+    - shrug
+    - talk
+    face: normal, level, dash
+    note: dry; rain drips off the coat
   fx: []
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - rain_drip_coat
+  music: elena_theme
+  note: 'The shrug on "a lot". Out: Elena turns into the flat; whip_pan.'
+  dur_plan: 2.0
+  t0: 20.73
+  audio:
+  - file: kirito_42.mp3
+    start: 0.0
+    end: 1.44
+    at: 0.0
 - id: c10_s012
   beat: '10.12'
   kind: dialogue
   lines:
   - 'Elena: I''ve spent five years trying to prove this story.'
-  dur: 3.0
+  dur: 3.64
   shot: Medium, inside
   src: Elena taps the red-string wall with her mug.
   fx_note: a calendar on the wall with five years of crossed-off months.
   sfx_note: 'a mug clink. - Voice-over: ELENA: I''ve spent five years trying to prove this story.'
-  transition: a hand puts a cube on the desk (cut on motion).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'motion_cut: a hand puts a cube on the desk (cut on motion).'
+  set: elena_apartment
+  size: medium
+  camera: static
+  light: 'elena_apartment night_rain: swinging lamp'
+  cast:
+  - who: elena
+    do:
+    - tap_wall
+    - talk
+    face: normal, frown, dash
+    note: taps the red-string wall with her mug
+  - who: kirito
+    outfit: coat_old
+    build: athletic
+    do:
+    - walk
+    - look
+    face: normal, level, dash
+    note: follows her in, looks at the wall
   fx: []
-  text: null
-  sfx: []
-  music: null
+  text: (calendar) five years of months crossed off
+  sfx:
+  - metal_mug_clink
+  music: elena_theme
+  note: 'The calendar with five years crossed off on "five years". Out: a hand puts a cube on the desk.'
+  dur_plan: 3.0
+  t0: 22.37
+  audio:
+  - file: elena_04.mp3
+    start: 0.0
+    end: 3.44
+    at: 0.0
 - id: c10_s013
   beat: '10.13'
   kind: dialogue
   lines:
   - 'Kirito: I''ve spent a hundred.'
-  dur: 3.0
+  dur: 1.8
   shot: Close-up, Nox's cube on the desk
   src: you put Nox's scratched cube on her desk, next to her coffee.
   fx_note: the smiling-robot doodle on the cube.
   sfx_note: 'a small, heavy thud. - Voice-over: YOU: I''ve spent a hundred.'
-  transition: push in on Elena's face.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'hard_cut: push in on Elena''s face.'
+  set: elena_apartment
+  size: insert
+  camera: static
+  light: 'elena_apartment: laptop glow on the scratched metal'
+  cast:
+  - who: kirito
+    outfit: coat_old
+    build: athletic
+    do:
+    - set_down
+    face: normal, level, dash
+    note: hand only, sets Nox's cube next to her coffee
   fx: []
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - metal_thud_small_heavy
+  music: elena_theme
+  note: 'The cube with the smiling robot doodle beside her mug (BIBLE §2, cube on Elena''s desk). "a hundred" lands with the thud. Out: push in
+    on Elena.'
+  dur_plan: 3.0
+  t0: 26.01
+  audio:
+  - file: kirito_43.mp3
+    start: 0.0
+    end: 1.6
+    at: 0.0
 - id: c10_s014
   beat: '10.14'
   kind: dialogue
   lines:
   - 'Elena: …Okay. A hundred. Sure.'
-  dur: 4.0
+  dur: 3.32
   shot: Medium, Elena, then the doorway
   src: she laughs, waiting for the punchline. It doesn't come. Kael ducks through the doorway behind you, eight feet tall. Elena's coffee cup
     freezes halfway to her mouth.
   fx_note: 'a white outline height mark on the door frame: "8 FT".'
   sfx_note: 'her laugh, then Kael''s head scraping the frame. - Voice-over: ELENA: …Okay. A hundred. Sure.'
-  transition: Kael bumps the ceiling lamp; it swings across the lens (light wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'light_wipe: Kael bumps the ceiling lamp; it swings across the lens (light wipe).'
+  set: elena_apartment
+  size: medium
+  camera: static
+  light: 'elena_apartment: swinging lamp; doorway dark'
+  cast:
+  - who: elena
+    do:
+    - laugh
+    - freeze
+    face: happy, raised, smile
+    note: laughs waiting for the punchline; the cup freezes halfway to her mouth (normal, raised, o)
+  - who: kael
+    do:
+    - duck_doorway
+    face: normal, level, grim
+    note: ducks through the doorway behind Kirito, eight feet, long dark coat, polished half badge
+  - who: kirito
+    outfit: coat_old
+    build: athletic
+    do:
+    - stand
+    face: normal, level, dash
+    note: deadpan
+  fx:
+  - ghost_outline:human
+  text: 8 FT
+  sfx:
+  - body_laugh
+  - body_head_scrape_frame
+  music: elena_theme
+  note: '"…Okay. A hundred. Sure." with a laugh; on "Sure." Kael ducks in, the white height mark "8 FT" on the door frame; her cup freezes. Out:
+    Kael bumps the ceiling lamp; it swings across the lens.'
+  dur_plan: 4.0
+  t0: 27.81
+  audio:
+  - file: elena_05.mp3
+    start: 0.0
+    end: 0.849
+    at: 0.0
+  - file: elena_05.mp3
+    start: 0.849
+    end: 1.844
+    at: 1.05
+  - file: elena_05.mp3
+    start: 1.844
+    end: 2.72
+    at: 2.24
 - id: c10_s015
   beat: '10.15'
   kind: narrator
   lines:
   - Tomorrow the Director speaks at the biggest economic summit of the year.
-  dur: 4.0
+  dur: 3.54
   shot: Medium, pacing
   src: Elena paces, pinning new photos onto the red-string wall. The swinging lamp sweeps light across the Director's face on her laptop.
   fx_note: 'on her laptop: "SUMMIT — TOMORROW 10:00".'
   sfx_note: 'lamp creak, pins. - Voice-over: Tomorrow the Director speaks at the biggest economic summit of the year.'
-  transition: the lamp swings and the frame Whip-Pans to TV screens.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'whip_pan: the lamp swings and the frame Whip-Pans to TV screens.'
+  set: elena_apartment
+  size: medium
+  camera: static
+  light: 'elena_apartment night_rain: the swinging lamp sweeps the Director''s face on the laptop'
+  cast:
+  - who: elena
+    do:
+    - pace
+    - pin_photo
+    face: normal, frown, dash
+    note: pacing, pinning new photos
   fx: []
-  text: null
-  sfx: []
-  music: null
+  text: SUMMIT — TOMORROW 10:00
+  sfx:
+  - room_lamp_creak
+  - impact_pin_thunk
+  music: elena_theme
+  note: 'Her laptop reads "SUMMIT — TOMORROW 10:00" on "Tomorrow". Out: the lamp swings and whip_pans to the screens.'
+  dur_plan: 4.0
+  t0: 31.13
+  audio:
+  - file: n10.mp3
+    start: 18.17
+    end: 21.705
+    at: 0.0
 - id: c10_s016
   beat: '10.16'
   kind: narrator
   lines:
   - Every news network on Earth will be there.
-  dur: 3.0
+  dur: 2.21
   shot: Wall of news feeds on Elena's monitors
   src: a dozen news channels all show the same summit stage.
   fx_note: network logos and "LIVE" stickers.
   sfx_note: 'overlapping news jingles. - Voice-over: Every news network on Earth will be there.'
-  transition: zoom out through a crowd of screens (Particle Wipe of pixels).
-  set: null
-  size: null
-  camera: null
-  light: null
+  transition: 'particle_wipe: zoom out through a crowd of screens (Particle Wipe of pixels).'
+  set: elena_apartment
+  size: medium
+  camera: static
+  light: 'elena_apartment: a dozen monitors'' glow'
   cast: []
   fx: []
-  text: null
-  sfx: []
-  music: null
+  text: LIVE
+  sfx:
+  - news_jingles_overlap
+  music: elena_theme
+  note: 'A wall of news feeds, all showing the same summit stage with network logos and "LIVE" stickers (invented networks, no real brands). Out:
+    zoom out through pixels.'
+  dur_plan: 3.0
+  t0: 34.67
+  audio:
+  - file: n10.mp3
+    start: 21.705
+    end: 23.922
+    at: -0.01
 - id: c10_s017
   beat: '10.17'
   kind: narrator
   lines:
   - Millions of people watching live.
-  dur: 3.0
+  dur: 2.08
   shot: Graphics on a monitor, the view counter
   src: Elena taps a viewer counter on one stream.
   fx_note: '"EXPECTED VIEWERS: 1,000,000… 40,000,000" rolling up.'
   sfx_note: 'fast ticking. - Voice-over: Millions of people watching live.'
-  transition: Elena pins a "LEAK" card; push in on it.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'hard_cut: Elena pins a "LEAK" card; push in on it.'
+  set: elena_apartment
+  size: insert
+  camera: push_in
+  light: 'elena_apartment: monitor glow'
+  cast:
+  - who: elena
+    do:
+    - tap_screen
+    face: normal, level, dash
+    note: finger in frame
+  fx:
+  - counter_roll
+  - odometer
+  text: 'EXPECTED VIEWERS: 1,000,000… 40,000,000'
+  sfx:
+  - ui_odometer_tick
+  music: elena_theme
+  note: 'The viewer counter rolls in purple (odometer, BIBLE §3.4) and stops on 40,000,000 on "watching live". Out: she pins a "LEAK" card.'
+  dur_plan: 3.0
+  t0: 36.88
+  audio:
+  - file: n10.mp3
+    start: 23.922
+    end: 25.995
+    at: 0.0
 - id: c10_s018
   beat: '10.18'
   kind: narrator
   lines:
   - You could leak the files anonymously, but Helix would call them fake.
-  dur: 4.0
+  dur: 3.81
   shot: Close-up, the red-string wall
   src: 'a card "ANONYMOUS LEAK" pinned and immediately covered by a newspaper clipping: "HELIX: FAKE NEWS".'
   fx_note: a red X chalked over it.
   sfx_note: 'a marker squeak. - Voice-over: You could leak the files anonymously, but Helix would call them fake.'
-  transition: Whip-Pan to the next card.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'whip_pan: Whip-Pan to the next card.'
+  set: elena_apartment
+  size: close
+  camera: static
+  light: 'elena_apartment: lamp swing across the wall'
+  cast:
+  - who: elena
+    do:
+    - pin_photo
+    - draw_x
+    face: rage, frown, grim
+    note: pins the card, covers it with a clipping, marks an X
+  fx:
+  - chalk_text:X
+  text: 'ANONYMOUS LEAK | HELIX: FAKE NEWS'
+  sfx:
+  - impact_pin_thunk
+  - ui_marker_squeak
+  music: elena_theme
+  note: '"ANONYMOUS LEAK" pinned on "leak the files"; covered at once by the clipping "HELIX: FAKE NEWS" on "call them fake"; a red X. Out: whip_pan
+    to the next card.'
+  dur_plan: 4.0
+  t0: 38.96
+  audio:
+  - file: n10.mp3
+    start: 25.995
+    end: 29.81
+    at: -0.0
 - id: c10_s019
   beat: '10.19'
   kind: narrator
   lines:
   - You could go to the police.
-  dur: 3.0
+  dur: 1.55
   shot: Close-up, a police badge photo
   src: Elena pins a photo of a police officer; you reach over and tap the silver Helix patch on his sleeve.
   fx_note: the patch circled in white chalk.
   sfx_note: 'a tap. - Voice-over: You could go to the police.'
-  transition: a flashback flash (Match Cut on the patch to Part 2's patch).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'match_cut: a flashback flash (Match Cut on the patch to Part 2''s patch).'
+  set: elena_apartment
+  size: close
+  camera: static
+  light: 'elena_apartment: lamp swing'
+  cast:
+  - who: elena
+    do:
+    - pin_photo
+    face: normal, level, dash
+    note: pins a police officer's photo
+  - who: kirito
+    outfit: coat_old
+    build: athletic
+    do:
+    - tap
+    face: normal, level, dash
+    note: reaches over and taps the silver Helix patch on the sleeve
+  fx:
+  - chalk_line
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - body_tap
+  music: elena_theme
+  note: 'The patch is circled in white chalk on "police". Out: match_cut on the patch to Part 2''s patch.'
+  dur_plan: 3.0
+  t0: 42.77
+  audio:
+  - file: n10.mp3
+    start: 29.81
+    end: 31.355
+    at: 0.0
 - id: c10_s020
   beat: '10.20'
   kind: narrator
   lines:
   - You already know how that ends.
-  dur: 2.0
+  dur: 1.5
   shot: Flash, Part 2 raid
   src: your cheek on the carpet, the officer's patch in front of you.
   fx_note: desaturated, grainy.
   sfx_note: 'handcuffs clicking. - Voice-over: You already know how that ends.'
-  transition: the click hard-cuts back to the lamp swinging (Impact Frame).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'hard_cut: the click hard-cuts back to the lamp swinging (Impact Frame).'
+  set: kirito_apartment
+  size: close
+  camera: static
+  light: 'kirito_apartment raid: flashlight beams, desaturated and grainy'
+  cast:
+  - who: kirito
+    outfit: office_slept
+    build: slim
+    do:
+    - pinned_floor
+    face: rage, frown, teeth
+    note: memory of c02_s039, cheek on the carpet
+  - who: officer
+    do:
+    - kneel_on_back
+    note: the silver Helix patch filling the foreground
+  fx:
+  - ghost_outline:memory
+  - impact_frame
   text: null
-  sfx: []
-  music: null
-- id: c10_s021
-  beat: '10.21'
+  sfx:
+  - metal_handcuff_click
+  music: elena_theme
+  note: 'Desaturated grainy flash (BIBLE §3.2: memory, no rewind), same framing as c02_s039. The cuff click on "how that ends" hard-cuts back
+    (impact_frame).'
+  dur_plan: 2.0
+  t0: 44.32
+  audio:
+  - file: n10.mp3
+    start: 31.355
+    end: 32.855
+    at: -0.0
+- id: c10_s022
+  beat: '10.22'
   kind: narrator
   lines:
   - So you decide to let the Director present the evidence himself.
-  dur: 4.0
-  shot: Medium, you at the laptop
-  src: you turn the laptop to face everyone. The Director's face lit by the swinging lamp. Kael grins.
-  fx_note: the summit stage diagram with a giant screen behind the podium, circled.
-  sfx_note: 'the lamp creak. - Voice-over: So you decide to let the Director present the evidence himself.'
-  transition: quick cuts begin (Whip-Pan).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
-- id: c10_s022
-  beat: '10.22'
-  kind: action
-  lines: []
-  dur: 4.0
+  dur: 3.69
   shot: Fast montage, three cuts, the camera whipping between them
   src: Elena hammers keys and fires encrypted files to dozens of journalists, doctors and investigators. Lyra, on a cracked video feed from a
     cockpit, plugs Nox's cube into a console and links it to an alien satellite. Kael at the door ducks under the frame, gives you the two-finger
@@ -434,895 +803,1947 @@
   fx_note: upload bars filling on Elena's screen with a recipient counter rolling "12… 48… 140"; a white outline of the satellite unfolding its
     dish; the cube's light pulsing in sync.
   sfx_note: 'keyboard rattle, a satellite chirp, the door clicking shut. - Voice-over: (silent)'
-  transition: a dark jacket swings across the lens (cloth wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'body_wipe: a dark jacket swings across the lens (cloth wipe).'
+  set: elena_apartment
+  size: medium
+  camera: static -> pan
+  light: elena_apartment night_rain lamp swing + laptop; cut 2 cockpit instrument glow on a cracked feed; cut 3 the dark doorway
+  cast:
+  - who: kirito
+    outfit: coat_old
+    build: athletic
+    do:
+    - turn_laptop
+    face: normal, level, dash
+    note: turns the laptop to face everyone; the Director's face lit by the swinging lamp
+  - who: kael
+    do:
+    - smile
+    - duck_doorway
+    - two_finger_salute
+    face: normal, level, smirk
+    note: grins at the plan; in cut 3 ducks under the frame, gives Kirito the two-finger salute (Nox's last gesture) and is gone
+  - who: elena
+    do:
+    - type_fast
+    face: rage, frown, grim
+    note: hammers keys, fires files to dozens of recipients
+  - who: lyra
+    do:
+    - plug_in_cube
+    face: normal, level, smirk
+    note: on a cracked video feed from a cockpit, plugs Nox's cube into a console
+  fx:
+  - counter_roll
+  - ghost_outline:path
+  - glow
+  text: 12… 48… 140
+  sfx:
+  - room_lamp_creak
+  - ui_keyboard_rattle
+  - ui_satellite_chirp
+  - door_click_shut
+  music: elena_theme
+  note: 'Folds c10_s021 (its line) over the wordless montage. 0-2.4 s: "So you decide": he turns the laptop to them, the summit diagram with the
+    giant screen behind the podium circled; Kael grins on "present the evidence himself". Then the montage whips between three cuts (1.2 s each):
+    Elena''s upload bars and recipient counter "12… 48… 140"; Lyra plugs the cube, the white outline of an alien satellite unfolding, the cube
+    pulsing in sync; Kael at the door, salute (BIBLE §2), gone home. Out: a dark jacket swings across the lens.'
+  dur_plan: 6.0
+  t0: 45.82
+  audio:
+  - file: n10.mp3
+    start: 32.855
+    end: 36.345
+    at: -0.01
 - id: c10_s023
   beat: '10.23'
   kind: dialogue
   lines:
   - 'Elena: What if they recognize you?'
-  dur: 3.0
+  dur: 1.96
   shot: Medium, you shrugging into the jacket
   src: you pull on a dark jacket; a seam pops at the shoulder and you freeze, then move slower. Elena watches from the desk, mug against her lip.
     Under your cuff, the dead bracelet with its broken chain stub still circles your left wrist.
   fx_note: a thin white outline of the bracelet glowing once through the sleeve.
   sfx_note: 'fabric rustle, a small rip. - Voice-over: ELENA: What if they recognize you?'
-  transition: cut on motion as you turn to her.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'motion_cut: cut on motion as you turn to her.'
+  set: elena_apartment
+  size: medium
+  camera: static
+  light: 'elena_apartment night_rain: swinging lamp'
+  cast:
+  - who: kirito
+    outfit: summit
+    build: athletic
+    do:
+    - put_on_jacket
+    - freeze
+    face: normal, raised, dash
+    note: a seam pops at the shoulder; he freezes, then moves slower
+  - who: elena
+    do:
+    - sit
+    - sip_coffee
+    - talk
+    face: normal, frown, dash
+    note: watching from the desk, mug against her lip
+  fx:
+  - ghost_outline:path
   text: null
-  sfx: []
-  music: null
-- id: c10_s024
-  beat: '10.24'
+  sfx:
+  - cloth_rustle
+  - cloth_rip_small
+  music: elena_theme
+  note: 'The rip on "What if"; under the cuff the dead bracelet glows once in white outline through the sleeve (anchor 1). Out: he turns to her.'
+  dur_plan: 3.0
+  t0: 49.51
+  audio:
+  - file: elena_06.mp3
+    start: 0.0
+    end: 1.76
+    at: 0.0
+- id: c10_s025
+  beat: '10.25'
   kind: dialogue
   lines:
   - 'Kirito: That''s the whole idea.'
-  dur: 2.0
-  shot: Close-up on you
-  src: calm face; the lightning mark catches the swinging lamp's light.
-  fx_note: the lamp's light sweeps across your face in one pass.
-  sfx_note: 'rain on the window. - Voice-over: YOU: That''s the whole idea.'
-  transition: Elena's hands enter frame from below (hand wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
-- id: c10_s025
-  beat: '10.25'
-  kind: action
-  lines: []
-  dur: 4.0
+  dur: 1.64
   shot: Two-shot, close, slow push
   src: she straightens your collar without thinking. Then notices what she's doing and steps back. A tiny awkward beat. You both look away in
     opposite directions; the swinging lamp keeps passing between your faces.
   fx_note: the lamp's light and shadow ticking back and forth like a metronome.
   sfx_note: 'lamp creak, rain, nothing else. - Voice-over: (silent)'
-  transition: the lamp swings into the lens and blooms into a stage spotlight (Match Cut on light).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'match_cut: the lamp swings into the lens and blooms into a stage spotlight (Match Cut on light).'
+  set: elena_apartment
+  size: close
+  camera: push_in
+  light: 'elena_apartment night_rain: the lamp''s light and shadow ticking between the two faces like a metronome'
+  cast:
+  - who: kirito
+    outfit: summit
+    build: athletic
+    do:
+    - talk
+    - look_away
+    face: normal, level, dash
+    note: calm; the lightning mark catches the lamp; then looks away
+  - who: elena
+    do:
+    - straighten_collar
+    - step_back
+    - look_away
+    face: normal, raised, dash
+    note: straightens his collar without thinking, notices, steps back
   fx: []
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - room_lamp_creak
+  - rain_window
+  music: elena_theme
+  note: 'Folds c10_s024 (his line). 0-1.4 s: the lamp sweeps his face once, "That''s the whole idea."; 1.4-4.0 her hands enter from below, straighten
+    his collar, she notices, steps back; a tiny awkward beat; both look away in opposite directions. Out: the lamp swings into the lens and blooms
+    into a stage spotlight.'
+  dur_plan: 4.0
+  t0: 51.47
+  audio:
+  - file: kirito_44.mp3
+    start: 0.0
+    end: 1.44
+    at: 0.0
 - id: c10_s026
   beat: '10.26'
   kind: dialogue
   lines:
   - 'Director: We understand how hard these times are for ordinary families. Unfortunately, the global shortage of essential resources—'
-  dur: 5.0
+  dur: 8.8
   shot: Extreme wide, the summit hall, slow crane down
   src: a huge hall, blinding stage lights, rows of cameras. The Director stands at a glass podium, calm and polished, silver planet tie pin gleaming.
     Behind him, a giant screen with the Helix double-helix logo (anchor 3).
   fx_note: red "LIVE" lights on every camera; a world map on a side screen dotted with broadcast pins.
   sfx_note: 'a respectful murmur, camera shutters. - Voice-over: DIRECTOR: We understand how hard these times are for ordinary families. Unfortunately,
     the global shortage of essential resources—'
-  transition: a voice cuts him off and the camera Whip-Pans down the aisle to the back of the hall.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'whip_pan: a voice cuts him off and the camera Whip-Pans down the aisle to the back of the hall.'
+  set: summit_hall
+  size: extreme_wide
+  camera: crane
+  light: 'summit_hall: blinding hard stage key, red LIVE lights, dark house'
+  cast:
+  - who: director
+    do:
+    - talk
+    - tap_tie_pin
+    face: normal, level, smile
+    note: at the glass podium, calm and polished; taps the tie pin twice
+  - who: audience
+    do:
+    - sit
+    - listen
+    face: normal, level, dash
+    n: 200
+    note: rows
+  - who: reporter
+    do:
+    - film_phone
+    face: normal, level, dash
+    n: 20
+    note: rows of cameras
+  fx:
+  - glow
+  text: LIVE
+  sfx:
+  - crowd_murmur_respectful
+  - ui_camera_shutters
+  music: summit_build
+  note: 'Slow crane down from the giant screen with the Helix logo (anchor 3) to the podium. The side screen world map dotted with broadcast pins.
+    The line is cut off on "—". Out: whip_pan down the aisle to the back.'
+  dur_plan: 5.0
+  t0: 53.11
+  audio:
+  - file: director_07.mp3
+    start: 0.0
+    end: 4.227
+    at: 0.0
+  - file: director_07.mp3
+    start: 4.227
+    end: 8.4
+    at: 4.43
 - id: c10_s027
   beat: '10.27'
   kind: dialogue
   lines:
   - 'Kirito: What shortage?'
-  dur: 2.0
+  dur: 1.5
   shot: Wide, from the stage looking back
   src: a single figure stands in the dark at the back of the aisle, hands loose at the sides.
   fx_note: the hall's mic levels jumping on a sound desk in the foreground.
   sfx_note: 'your voice carrying through the whole hall without effort. - Voice-over: YOU (from the back of the hall, not loud, but it carries):
     What shortage?'
-  transition: heads turn in a wave row by row; the camera rides the wave forward (Whip-Pan).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'whip_pan: heads turn in a wave row by row; the camera rides the wave forward (Whip-Pan).'
+  set: summit_hall
+  size: wide
+  camera: static
+  light: 'summit_hall: dark house; a thin cool rim on the figure at the back'
+  cast:
+  - who: kirito
+    outfit: summit
+    build: athletic
+    do:
+    - stand
+    - talk
+    face: normal, level, dash
+    note: alone at the back of the aisle, hands loose
   fx: []
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - room_voice_carry
+  music: summit_build
+  note: 'From the stage looking back, the sound desk in the foreground: its mic levels jump on "What shortage?" Out: heads turn in a wave; the
+    camera rides it forward.'
+  dur_plan: 2.0
+  t0: 61.91
+  audio:
+  - file: kirito_45.mp3
+    start: 0.0
+    end: 1.28
+    at: 0.0
 - id: c10_s028
   beat: '10.28'
   kind: dialogue
   lines:
   - 'Director: I''m sorry, sir, this isn''t a question session—'
-  dur: 4.0
+  dur: 3.56
   shot: Tracking with you down the central aisle
   src: the whole audience turns. You walk slowly down the central aisle; cameras swing off the stage one by one to follow you. On stage, the Director
     keeps a polite smile.
   fx_note: '"LIVE" lights following you like eyes.'
   sfx_note: 'your steady footsteps, a rising murmur. - Voice-over: DIRECTOR (polite smile): I''m sorry, sir, this isn''t a question session—'
-  transition: you step into a spotlight; it flares on the lens (light wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'light_wipe: you step into a spotlight; it flares on the lens (light wipe).'
+  set: summit_hall
+  size: wide
+  camera: track
+  light: 'summit_hall: LIVE lights swinging onto him one by one'
+  cast:
+  - who: kirito
+    outfit: summit
+    build: athletic
+    do:
+    - walk
+    face: normal, level, dash
+    note: walks slowly down the central aisle
+  - who: director
+    do:
+    - smile
+    - talk
+    face: normal, level, smile
+    note: polite smile on stage, far end
+  - who: audience
+    do:
+    - turn_head
+    face: normal, raised, o
+    n: 120
+    note: turn row by row
+  - who: reporter
+    do:
+    - swing_camera
+    face: normal, raised, dash
+    n: 12
+    note: cameras swing off the stage to him
+  fx:
+  - glow
+  text: LIVE
+  sfx:
+  - body_footsteps_steady
+  - crowd_murmur_rising
+  music: summit_build
+  note: 'Tracking with him; the red LIVE lights follow him like eyes. Out: he steps into a spotlight; it flares.'
+  dur_plan: 4.0
+  t0: 63.41
+  audio:
+  - file: director_08.mp3
+    start: 0.0
+    end: 3.36
+    at: 0.0
 - id: c10_s029
   beat: '10.29'
   kind: dialogue
   lines:
   - 'Director: That''s… not possible. You haven''t aged a day.'
-  dur: 4.0
+  dur: 4.64
   shot: Close-up on the Director, a slow push in
   src: his smile freezes, then disappears. His hand finds the tie pin and grips it.
   fx_note: a white outline ghost of your Part 8 prisoner photo laid over your face, matching it exactly; a POV vignette closing on his eyes.
   sfx_note: 'one heartbeat; the hall falls silent. - Voice-over: DIRECTOR: That''s… not possible. You haven''t aged a day.'
-  transition: reverse shot on the eyeline (cut on eyeline).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'hard_cut: reverse shot on the eyeline (cut on eyeline).'
+  set: summit_hall
+  size: close
+  camera: push_in
+  light: 'summit_hall: hard stage key on the Director'
+  cast:
+  - who: director
+    do:
+    - grip_tie_pin
+    - talk
+    face: normal, raised, frown
+    note: the smile freezes and disappears; hand grips the tie pin
+  fx:
+  - ghost_outline:memory
+  - pov_vignette
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - heartbeat_single
+  - room_silence
+  music: summit_build
+  note: 'Slow push. "You haven''t aged a day.": the white ghost of the c08_s004 intake photo lies over Kirito''s face (seen past the Director''s
+    shoulder in soft focus) and matches exactly (BIBLE §1 proof shot). Out: reverse on the eyeline.'
+  dur_plan: 4.0
+  t0: 66.97
+  audio:
+  - file: director_09.mp3
+    start: 0.0
+    end: 2.253
+    at: 0.0
+  - file: director_09.mp3
+    start: 2.253
+    end: 4.24
+    at: 2.45
 - id: c10_s030
   beat: '10.30'
   kind: dialogue
   lines:
   - 'Kirito: Funny. I feel about a hundred and twenty-two.'
-  dur: 3.0
+  dur: 3.68
   shot: Medium on you, low angle
   src: you tilt your head, calm face. Behind you, reporters raise their phones.
   fx_note: 'chalk on the aisle carpet at your feet: "22 + 100".'
   sfx_note: 'a few nervous laughs in the audience. - Voice-over: YOU: Funny. I feel about a hundred and twenty-two.'
-  transition: the Director turns his head to the wings (Whip-Pan).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'whip_pan: the Director turns his head to the wings (Whip-Pan).'
+  set: summit_hall
+  size: medium
+  camera: static
+  light: 'summit_hall: the spotlight on him, phones glowing behind'
+  cast:
+  - who: kirito
+    outfit: summit
+    build: athletic
+    do:
+    - tilt_head
+    - talk
+    face: normal, level, dash
+    note: calm, head tilted
+  - who: reporter
+    do:
+    - film_phone
+    face: normal, raised, dash
+    n: 6
+    note: raise phones behind him
+  - who: audience
+    do:
+    - laugh
+    face: happy, raised, smile
+    n: 6
+    note: a few nervous laughs
+  fx:
+  - chalk_text:22 + 100
+  text: 22 + 100
+  sfx:
+  - crowd_laugh_nervous
+  music: summit_build
+  note: 'Low angle. Chalk "22 + 100" on the aisle carpet on "a hundred and twenty-two". Out: the Director turns his head to the wings.'
+  dur_plan: 3.0
+  t0: 71.61
+  audio:
+  - file: kirito_46.mp3
+    start: 0.0
+    end: 0.976
+    at: 0.0
+  - file: kirito_46.mp3
+    start: 0.976
+    end: 3.28
+    at: 1.18
 - id: c10_s031
   beat: '10.31'
   kind: dialogue
   lines:
   - 'Director: Remove him.'
-  dur: 2.0
+  dur: 1.5
   shot: Close-up on the Director, side profile
   src: he speaks without moving his lips much, eyes still on you.
   fx_note: none; his reflection in the glass podium does the same.
   sfx_note: 'a whisper picked up by the podium mic. - Voice-over: DIRECTOR (to security, quietly): Remove him.'
-  transition: four guards burst from the wings; the camera Whip-Pans with them.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'whip_pan: four guards burst from the wings; the camera Whip-Pans with them.'
+  set: summit_hall
+  size: close
+  camera: static
+  light: 'summit_hall: stage key, profile'
+  cast:
+  - who: director
+    do:
+    - talk
+    face: normal, frown, dash
+    note: barely moves his lips, eyes on Kirito; his reflection in the glass podium does the same
   fx: []
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - room_mic_whisper
+  music: summit_build
+  note: 'Side profile; "Remove him." picked up by the podium mic. Out: four guards burst from the wings.'
+  dur_plan: 2.0
+  t0: 75.29
+  audio:
+  - file: director_10.mp3
+    start: 0.0
+    end: 1.04
+    at: 0.0
 - id: c10_s032
   beat: '10.32'
   kind: narrator
   lines:
   - Five years ago, you ran from his guards through his office.
-  dur: 4.0
+  dur: 2.87
   shot: Wide, guards converging
   src: 'four guards grab you: two by the arms, one round the waist, one by the collar. Flash cut to Part 2: you sprinting from the Director''s
     guards down the marble hall.'
   fx_note: the Part 2 shot in grainy, desaturated outline for half a second.
   sfx_note: 'a scuffle, then the Part 2 chase drums for a beat. - Voice-over: Five years ago, you ran from his guards through his office.'
-  transition: Match Cut from your running feet in Part 2 to your walking feet now.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'match_cut: Match Cut from your running feet in Part 2 to your walking feet now.'
+  set: summit_hall
+  size: wide
+  camera: static
+  light: 'summit_hall: house lights half up; flash cut helix_top_floor cold marble, desaturated'
+  cast:
+  - who: summit_security
+    do:
+    - grab
+    n: 4
+    note: two by the arms, one round the waist, one by the collar
+  - who: kirito
+    outfit: summit
+    build: athletic
+    do:
+    - stand
+    face: normal, level, dash
+    note: does not resist
+  - who: kirito
+    outfit: office
+    build: slim
+    do:
+    - sprint
+    face: rage, frown, teeth
+    note: 0.5 s flash cut of c02_s031, grainy outline
+  - who: helix_security
+    do:
+    - run
+    n: 2
+    note: in the flash
+  fx:
+  - ghost_outline:memory
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - body_scuffle
+  - drum_chase_beat
+  music: summit_build
+  note: 'The four grab him on "Five years ago"; on "ran from his guards" a 0.5 s grainy desaturated flash of c02_s031 (BIBLE guards callback).
+    Out: match_cut from the running feet then to his walking feet now.'
+  dur_plan: 4.0
+  t0: 76.79
+  audio:
+  - file: n10.mp3
+    start: 36.345
+    end: 39.475
+    at: -0.26
 - id: c10_s033
   beat: '10.33'
   kind: narrator
   lines:
   - Today, you don't even slow down.
-  dur: 4.0
+  dur: 2.09
   shot: Tracking, low, along the aisle
   src: you keep walking, dragging all four along the aisle behind you like a bridal train, gently peeling them off one by one and setting them
     down in empty seats. One tries to hold your ankle; you lift your foot, and he comes along for two steps before you set him down too.
   fx_note: 'a chalk scoreboard on the aisle floor ticking: "GUARDS: 4… 3… 2… 1… 0".'
   sfx_note: 'shoes squeaking, seats thumping. - Voice-over: Today, you don''t even slow down.'
-  transition: Whip-Pan to the stage.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'whip_pan: Whip-Pan to the stage.'
+  set: summit_hall
+  size: medium
+  camera: track
+  light: 'summit_hall: aisle lights, LIVE lights on him'
+  cast:
+  - who: kirito
+    outfit: summit
+    build: athletic
+    do:
+    - walk
+    - peel_off
+    face: normal, level, dash
+    note: keeps walking dragging all four like a train, peels them off one by one into empty seats, lifts the ankle-grabber two steps
+  - who: summit_security
+    do:
+    - drag
+    - sit
+    n: 4
+    note: set down gently
+  fx:
+  - chalk_text:GUARDS 4…0
+  text: 'GUARDS: 4… 3… 2… 1… 0'
+  sfx:
+  - body_shoe_squeak
+  - metal_seat_thump
+  music: summit_build
+  note: 'Low tracking along the aisle. The chalk scoreboard on the floor ticks down; "don''t even slow down" lands as the last one sits. Out:
+    whip_pan to the stage.'
+  dur_plan: 4.0
+  t0: 79.66
+  audio:
+  - file: n10.mp3
+    start: 39.475
+    end: 41.365
+    at: 0.0
 - id: c10_s034
   beat: '10.34'
   kind: dialogue
   lines:
   - 'Director: Cut the broadcast! Cut it now!'
-  dur: 3.0
+  dur: 2.96
   shot: Medium on the Director, shouting to the booth
   src: the Director slaps the podium so hard its glass cracks, shouting at the control booth.
   fx_note: crack lines across the podium.
   sfx_note: 'glass cracking, his voice raised for the first time. - Voice-over: DIRECTOR: Cut the broadcast! Cut it now!'
-  transition: the giant screen behind him goes black (black wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'hard_cut: the giant screen behind him goes black (black wipe).'
+  set: summit_hall
+  size: medium
+  camera: static
+  light: 'summit_hall: stage key, the cracked glass flaring'
+  cast:
+  - who: director
+    do:
+    - slap_podium
+    - shout
+    face: rage, frown, shout
+    note: first time his voice rises
+  fx:
+  - floor_crack_star
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - glass_crack
+  - body_shout
+  music: summit_build
+  note: 'The slap cracks the podium glass on "Cut the broadcast!". Out: the giant screen goes black.'
+  dur_plan: 3.0
+  t0: 81.75
+  audio:
+  - file: director_11.mp3
+    start: 0.0
+    end: 1.186
+    at: 0.0
+  - file: director_11.mp3
+    start: 1.186
+    end: 2.56
+    at: 1.39
 - id: c10_s035
   beat: '10.35'
   kind: dialogue
   lines:
   - 'Director: Thank you. Now, as I was saying—'
-  dur: 4.0
+  dur: 3.44
   shot: Wide, the dark screen
   src: the Director exhales, straightens his tie, smooths his hair. Then, behind him, the screen switches back on, brighter than before.
   fx_note: a white outline of Nox's cube flickers on the screen for a single frame.
   sfx_note: 'a sigh, then a rising electrical hum. - Voice-over: DIRECTOR: Thank you. Now, as I was saying—'
-  transition: documents pour across the screen (Particle Wipe of documents).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'particle_wipe: documents pour across the screen (Particle Wipe of documents).'
+  set: summit_hall
+  size: wide
+  camera: static
+  light: 'summit_hall: the screen dark, then flaring brighter than before'
+  cast:
+  - who: director
+    do:
+    - exhale
+    - straighten_tie
+    - smooth_hair
+    - talk
+    face: normal, level, smile
+    note: composes himself
+  fx:
+  - ghost_outline:path
+  - flash
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - body_sigh
+  - electric_hum_rising
+  music: summit_build
+  note: '"Thank you." the exhale; "Now, as I was saying—" and the screen behind him switches back on; one frame of the white outline of Nox''s
+    cube flickers on it (BIBLE §2). Out: documents pour across the screen.'
+  dur_plan: 4.0
+  t0: 84.71
+  audio:
+  - file: director_12.mp3
+    start: 0.0
+    end: 0.979
+    at: 0.0
+  - file: director_12.mp3
+    start: 0.979
+    end: 3.04
+    at: 1.18
 - id: c10_s036
   beat: '10.36'
   kind: action
   lines: []
-  dur: 4.0
+  dur: 1.4
   shot: Wide, the giant screen filling
   src: 'the screen fills with documents: hidden medicine warehouses, payments, signed contracts, the Director''s signature. The documents come
     in a flood, flipping like a shuffled deck, the same way you scrolled them in Part 6.'
   fx_note: 'each document stamped with the Helix logo; the source tag in the corner: Nox''s smiling-robot doodle.'
   sfx_note: 'paper flutter, a gasp from the crowd. - Voice-over: (silent)'
-  transition: the documents part like a curtain and photos take their place (slide wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'slide_wipe: the documents part like a curtain and photos take their place (slide wipe).'
+  set: summit_hall
+  size: wide
+  camera: static
+  light: 'summit_hall exposed: the screen light floods the stage'
+  cast:
+  - who: director
+    do:
+    - turn
+    - freeze
+    face: normal, raised, o
+    note: small, turned to the screen
+  - who: audience
+    do:
+    - gasp
+    face: normal, raised, o
+    n: 80
+    note: ''
+  fx:
+  - stamp_text
+  - glow
+  text: (documents) Helix logo · signature · source tag with the robot doodle
+  sfx:
+  - paper_flutter
+  - crowd_gasp
+  music: summit_build
+  note: 'Wordless, 2.0 s (rule 0); the next narrator line may prelap at 1.5 s. Documents flood the screen flipping like a shuffled deck (as he
+    scrolled them in Part 6): warehouses, payments, contracts, the signature; each stamped with the Helix logo; source tag = Nox''s smiling robot
+    doodle in the corner. Out: the documents part like a curtain to photos.'
+  dur_plan: 2.0
+  t0: 88.15
 - id: c10_s037
   beat: '10.37'
   kind: narrator
   lines:
   - But this hall isn't the only place broadcasting anymore.
-  dur: 4.0
+  dur: 1.55
   shot: Medium, faces on the giant screen
   src: missing-person photos, thousands of them. The woman in the knitted scarf. Kael's brother. A man in the front row stands up slowly, pointing
     at one face.
   fx_note: a counter in the corner of the screen rolling into the thousands.
   sfx_note: 'the piano note from Part 2, one held note. - Voice-over: But this hall isn''t the only place broadcasting anymore.'
-  transition: the photos fly off the screen toward the lens and become screens all over the world (Particle Wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'particle_wipe: the photos fly off the screen toward the lens and become screens all over the world (Particle Wipe).'
+  set: summit_hall
+  size: medium
+  camera: push_in
+  light: 'summit_hall exposed: photo light on the front rows'
+  cast:
+  - who: audience
+    do:
+    - stand_up
+    - point
+    face: normal, sad, o
+    note: a man in the front row stands slowly, pointing at one face
+  fx:
+  - counter_roll
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - piano_note_held
+  music: summit_build
+  note: 'Missing-person photos by the thousand; the woman in the knitted scarf (pattern must match c02_s011) and Kael''s brother; the counter
+    rolls into thousands. The one held piano note of Part 2. Out: photos fly at the lens and become screens worldwide.'
+  dur_plan: 4.0
+  t0: 89.55
+  audio:
+  - file: n10.mp3
+    start: 41.365
+    end: 44.315
+    at: -1.4
 - id: c10_s038
   beat: '10.38'
   kind: narrator
   lines:
   - Elena has already sent the files to newsrooms, hospitals and investigators in forty countries.
-  dur: 4.0
+  dur: 5.44
   shot: Fast mosaic of screens across Earth
   src: 'newsrooms, hospital monitors, investigators'' desks: the same files popping up. Elena in her apartment hits send one last time and slams
     the laptop shut.'
   fx_note: 'a world map with broadcast pins lighting up; chalk count beside it: "40 COUNTRIES".'
   sfx_note: 'a chorus of notification pings. - Voice-over: Elena has already sent the files to newsrooms, hospitals and investigators in forty
     countries.'
-  transition: a satellite beam from space (Whip-Pan up into orbit).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'whip_pan: a satellite beam from space (Whip-Pan up into orbit).'
+  set: city_skyline
+  size: medium
+  camera: static
+  light: 'montage: newsroom fluorescents, hospital blue, Elena''s lamp'
+  cast:
+  - who: anchor
+    do:
+    - read
+    face: normal, raised, o
+    n: 2
+    note: newsrooms
+  - who: elena
+    do:
+    - type_fast
+    - slam_laptop
+    face: rage, frown, grim
+    note: hits send one last time, slams the laptop
+  fx:
+  - split_screen
+  - chalk_text:40 COUNTRIES
+  text: 40 COUNTRIES
+  sfx:
+  - ui_notification_chorus
+  music: summit_build
+  note: 'Fast mosaic (area newsrooms) of the same files popping up: newsrooms, hospital monitors, investigators. A world map with pins lighting,
+    chalk "40 COUNTRIES" on "forty countries"; Elena''s laptop slam ends it. Out: whip_pan up into orbit.'
+  dur_plan: 4.0
+  t0: 91.1
+  audio:
+  - file: n10.mp3
+    start: 44.315
+    end: 49.75
+    at: 0.0
 - id: c10_s039
   beat: '10.39'
   kind: narrator
   lines:
   - And Lyra has added the matching records from the alien side.
-  dur: 3.0
+  dur: 2.93
   shot: Orbit, the alien satellite
   src: the alien satellite fires a beam down; Lyra in her cockpit pulls Nox's cube out of a console, done.
   fx_note: alien-script documents unspooling in a white outline stream.
   sfx_note: 'a deep satellite thrum. - Voice-over: And Lyra has added the matching records from the alien side.'
-  transition: the stream lands on the summit screen (Match Cut).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'match_cut: the stream lands on the summit screen (Match Cut).'
+  set: space_transit
+  size: wide
+  camera: static
+  light: 'space_transit (Earth orbit): hard white sun, the alien satellite''s beam'
+  cast:
+  - who: lyra
+    do:
+    - pull_out_cube
+    face: normal, level, smirk
+    note: inset through the cockpit canopy, pulls Nox's cube out, done
+  fx:
+  - ghost_outline:path
+  - hologram
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - electric_satellite_thrum
+  music: summit_build
+  note: 'The satellite fires a beam down; alien-script records unspool in a white outline stream on "matching records". Out: the stream lands
+    on the summit screen.'
+  dur_plan: 3.0
+  t0: 96.54
+  audio:
+  - file: n10.mp3
+    start: 49.75
+    end: 52.685
+    at: -0.01
 - id: c10_s040
   beat: '10.40'
   kind: narrator
   lines:
   - Two sources.
   - Two worlds that never met.
-  dur: 4.0
+  dur: 2.59
   shot: 'Split giant screen: Earth records left, alien records right'
   src: two columns of records side by side.
   fx_note: 'white outline lines draw themselves between matching rows; chalk under the screen: "SOURCE 1 / SOURCE 2".'
   sfx_note: 'a click for each match. - Voice-over: Two sources. Two worlds that never met.'
-  transition: push in on a single matched row.
-  set: null
-  size: null
-  camera: null
-  light: null
+  transition: 'hard_cut: push in on a single matched row.'
+  set: summit_hall
+  size: wide
+  camera: static
+  light: 'summit_hall exposed: two-tone screen light'
   cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  fx:
+  - split_screen
+  - ghost_outline:path
+  - chalk_text:SOURCE 1 / SOURCE 2
+  text: SOURCE 1 / SOURCE 2
+  sfx:
+  - ui_click_match
+  music: summit_build
+  note: '"Two sources.": Earth records left, alien right; "Two worlds that never met.": white lines draw between matching rows, a click each.
+    Out: push in on one row.'
+  dur_plan: 4.0
+  t0: 99.47
+  audio:
+  - file: n10.mp3
+    start: 52.685
+    end: 53.63
+    at: 0.0
+  - file: n10.mp3
+    start: 53.63
+    end: 55.275
+    at: 0.94
 - id: c10_s041
   beat: '10.41'
   kind: narrator
   lines:
   - The same transactions.
   - The same signatures.
-  dur: 4.0
+  dur: 2.91
   shot: Close-up on the matched rows
   src: the same transaction numbers on both sides; then the same signature, the Director's, sliding over itself and matching perfectly.
   fx_note: the two signatures overlap in white and lock.
   sfx_note: 'a lock clunk. - Voice-over: The same transactions. The same signatures.'
-  transition: Whip-Pan to the Director.
-  set: null
-  size: null
-  camera: null
-  light: null
+  transition: 'whip_pan: Whip-Pan to the Director.'
+  set: summit_hall
+  size: insert
+  camera: push_in
+  light: 'summit_hall exposed: screen light'
   cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  fx:
+  - ghost_outline:path
+  text: (matching transaction numbers, the Director's signature)
+  sfx:
+  - ui_lock_clunk
+  music: summit_build
+  note: '"The same transactions.": the numbers match; "The same signatures.": the two signatures slide over each other and lock in white. Out:
+    whip_pan to the Director.'
+  dur_plan: 4.0
+  t0: 102.06
+  audio:
+  - file: n10.mp3
+    start: 55.275
+    end: 56.585
+    at: -0.0
+  - file: n10.mp3
+    start: 56.585
+    end: 57.99
+    at: 1.31
 - id: c10_s042
   beat: '10.42'
   kind: dialogue
   lines:
   - 'Director: These are fabricated! This is an attack on our company!'
-  dur: 4.0
+  dur: 4.24
   shot: Medium on the Director, sweat on his face
   src: he sweats, pointing at the screen, his tie crooked now.
   fx_note: sweat beads catching the stage light.
   sfx_note: 'murmurs turning to shouts. - Voice-over: DIRECTOR (sweating): These are fabricated! This is an attack on our company!'
-  transition: the screen splits down the middle (split wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'split_wipe: the screen splits down the middle (split wipe).'
+  set: summit_hall
+  size: medium
+  camera: static
+  light: 'summit_hall: hard key, sweat catching it'
+  cast:
+  - who: director
+    do:
+    - point
+    - shout
+    face: rage, frown, teeth
+    note: sweating, tie crooked now
+  - who: audience
+    do:
+    - shout
+    face: rage, frown, shout
+    n: 20
+    note: background
   fx: []
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - crowd_murmur_to_shouts
+  music: summit_build
+  note: 'Points at the screen on "fabricated!" Out: the screen splits down the middle.'
+  dur_plan: 4.0
+  t0: 104.97
+  audio:
+  - file: director_13.mp3
+    start: 0.0
+    end: 1.617
+    at: 0.0
+  - file: director_13.mp3
+    start: 1.617
+    end: 3.84
+    at: 1.82
 - id: c10_s043
   beat: '10.43'
   kind: dialogue
   lines:
   - 'Kael: Then explain why our records match yours. To the signature.'
-  dur: 4.0
+  dur: 4.81
   shot: The giant screen, Kael on his home world
   src: Kael appears, standing in a grand hall on his home world, surrounded by officials of his civilization. He holds up a record crystal.
   fx_note: the alien hall's light flooding the summit stage.
   sfx_note: 'an alien horn, then silence. - Voice-over: KAEL: Then explain why our records match yours. To the signature.'
-  transition: the audience erupts (crowd wipe as people jump up across the frame).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'body_wipe: the audience erupts (crowd wipe as people jump up across the frame).'
+  set: kael_homeworld
+  size: wide
+  camera: static
+  light: 'kael_homeworld: warm amber alien sun through high windows, flooding the summit stage'
+  cast:
+  - who: kael
+    do:
+    - hold_up
+    - talk
+    face: normal, level, grim
+    note: long dark military coat, polished half badge; holds up a record crystal
+  - who: kael_official
+    do:
+    - stand
+    face: normal, level, dash
+    n: 8
+    note: officials of his civilization around him
+  fx:
+  - glow
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - ui_alien_horn
+  - room_silence
+  music: summit_build
+  note: 'Seen on the giant screen (screen edge in frame). The crystal up on "match yours"; "To the signature." flat. Out: the audience erupts,
+    people jump up across the frame.'
+  dur_plan: 4.0
+  t0: 109.21
+  audio:
+  - file: kael_26.mp3
+    start: 0.0
+    end: 3.164
+    at: 0.0
+  - file: kael_26.mp3
+    start: 3.164
+    end: 4.4
+    at: 3.37
 - id: c10_s044
   beat: '10.44'
   kind: narrator
   lines:
   - For decades, the Director decided what people were allowed to see.
-  dur: 4.0
+  dur: 3.3
   shot: Wide, the hall in chaos
   src: reporters shout questions. Phones are raised everywhere, hundreds of little screens all aimed at the Director.
   fx_note: every phone screen shows the Director's face.
   sfx_note: 'shouting, camera shutters. - Voice-over: For decades, the Director decided what people were allowed to see.'
-  transition: Whip-Pan from phone to phone.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'whip_pan: Whip-Pan from phone to phone.'
+  set: summit_hall
+  size: wide
+  camera: push_in
+  light: 'summit_hall: hundreds of phone screens glowing'
+  cast:
+  - who: reporter
+    do:
+    - shout
+    - film_phone
+    face: rage, raised, shout
+    n: 30
+    note: ''
+  - who: audience
+    do:
+    - film_phone
+    face: normal, raised, o
+    n: 100
+    note: phones up
+  fx:
+  - crowd_payoff
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - crowd_shouting
+  - ui_camera_shutters
+  music: summit_build
+  note: 'Crowd payoff (BIBLE §3.6): every phone screen shows the Director''s face; slow push. Out: whip_pan phone to phone.'
+  dur_plan: 4.0
+  t0: 114.02
+  audio:
+  - file: n10.mp3
+    start: 57.99
+    end: 61.3
+    at: -0.0
 - id: c10_s045
   beat: '10.45'
   kind: narrator
   lines:
   - Now he's surrounded by cameras he doesn't own.
-  dur: 3.0
+  dur: 2.54
   shot: POV from the Director's eyes
   src: phones and lenses on every side, getting closer.
   fx_note: a vignette of lenses closing in.
   sfx_note: 'shutters like rain. - Voice-over: Now he''s surrounded by cameras he doesn''t own.'
-  transition: pull out to wide (crash zoom out).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'hard_cut: pull out to wide (crash zoom out).'
+  set: summit_hall
+  size: close
+  camera: handheld
+  light: 'summit_hall: lenses and phone glow closing in'
+  cast:
+  - who: reporter
+    do:
+    - film_phone
+    face: normal, raised, dash
+    n: 15
+    note: phones and lenses on every side, closing in
+  fx:
+  - pov_vignette
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - ui_camera_shutters_rain
+  music: summit_build
+  note: 'POV of the Director; a vignette of lenses closes in on "cameras he doesn''t own". Out: crash zoom out.'
+  dur_plan: 3.0
+  t0: 117.32
+  audio:
+  - file: n10.mp3
+    start: 61.3
+    end: 63.835
+    at: 0.0
 - id: c10_s046
   beat: '10.46'
   kind: narrator
   lines:
   - And there's no prison far enough away to send all of them.
-  dur: 4.0
+  dur: 3.18
   shot: Wide, overhead
   src: the Director alone in a ring of light and lenses; on side screens, newsrooms across the world.
   fx_note: a white outline of the far-away Tartarus behind the stage, too small to hold them all.
   sfx_note: 'the crowd''s roar. - Voice-over: And there''s no prison far enough away to send all of them.'
-  transition: a side door bursts open; Impact Frame.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'hard_cut: a side door bursts open; Impact Frame.'
+  set: summit_hall
+  size: extreme_wide
+  camera: pull_out
+  light: 'summit_hall: the Director alone in a ring of light'
+  cast:
+  - who: director
+    do:
+    - stand
+    face: normal, raised, frown
+    note: alone in a ring of lenses
+  - who: audience
+    do:
+    - film_phone
+    face: normal, level, dash
+    n: 150
+    note: the ring
+  fx:
+  - ghost_outline:path
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - crowd_roar
+  music: summit_build
+  note: 'Overhead. A white outline of the far-away Tartarus behind the stage, too small to hold them all, on "no prison far enough". Out: a side
+    door bursts open (impact_frame).'
+  dur_plan: 4.0
+  t0: 119.86
+  audio:
+  - file: n10.mp3
+    start: 63.835
+    end: 66.82
+    at: -0.0
 - id: c10_s047
   beat: '10.47'
   kind: dialogue
   lines:
   - 'Director: Do you have any idea who you''re dealing with?'
-  dur: 4.0
+  dur: 3.24
   shot: Wide, soldiers entering
   src: the Director steps back behind the stage. A squad of corporate soldiers in glowing alien-tech armor marches in. The audience screams and
     scatters.
   fx_note: a Helix logo glowing on each soldier's chest.
   sfx_note: 'heavy boots, screams. - Voice-over: DIRECTOR: Do you have any idea who you''re dealing with?'
-  transition: push in on you.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'hard_cut: push in on you.'
+  set: summit_hall
+  size: wide
+  camera: static
+  light: 'summit_hall: cyan cores glowing in the soldiers'' chests'
+  cast:
+  - who: director
+    do:
+    - step_back
+    - talk
+    face: rage, frown, snarl
+    note: backs behind the stage
+  - who: helix_soldier
+    do:
+    - march
+    n: 6
+    note: glowing Helix logo on each chest
+  - who: audience
+    do:
+    - run_away
+    face: normal, raised, shout
+    n: 60
+    note: scream and scatter
+  fx:
+  - impact_frame
+  - glow
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - body_boots_heavy
+  - crowd_screams
+  - electric_servo_crackle
+  music: summit_fight
+  note: 'The door bursts (impact_frame); the squad marches in on "Do you have any idea". Out: push in on Kirito.'
+  dur_plan: 4.0
+  t0: 123.04
+  audio:
+  - file: director_14.mp3
+    start: 0.0
+    end: 3.04
+    at: 0.0
 - id: c10_s048
   beat: '10.48'
   kind: dialogue
   lines:
   - 'Kirito: Do you have any idea where I''ve been?'
-  dur: 4.0
+  dur: 2.44
   shot: Medium, you folding your jacket
   src: you take off your jacket and fold it neatly over a chair. The left sleeve slides back; the dead bracelet with the broken chain shows on
     your wrist.
   fx_note: none.
   sfx_note: 'fabric, silence. - Voice-over: YOU: Do you have any idea where I''ve been?'
-  transition: the first soldier fires a punch; cut on motion.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'motion_cut: the first soldier fires a punch; cut on motion.'
+  set: summit_hall
+  size: medium
+  camera: push_in
+  light: 'summit_hall: stage key and cyan from the soldiers'
+  cast:
+  - who: kirito
+    outfit: summit
+    build: athletic
+    do:
+    - fold_jacket
+    - talk
+    face: normal, level, dash
+    note: takes off the jacket, folds it neatly over a chair; the left sleeve slides back over the dead bracelet and chain stub
   fx: []
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - cloth_fold
+  - room_silence
+  music: summit_fight
+  note: 'The question mirrors the Director''s; the fold is unhurried; the bracelet shows on "where I''ve been" (anchor 1). From here: t-shirt,
+    no jacket. Out: the first soldier fires a punch.'
+  dur_plan: 4.0
+  t0: 126.28
+  audio:
+  - file: kirito_47.mp3
+    start: 0.0
+    end: 2.24
+    at: 0.0
 - id: c10_s049
   beat: '10.49'
   kind: action
   lines: []
-  dur: 4.0
+  dur: 1.4
   shot: Fast cuts, one hit per cut, camera spinning around you
   src: three soldiers attack at once. Their armored punches land on your chest, your jaw, your back, and stop dead, like hitting a wall; the third
     soldier's gauntlet cracks and sparks. You don't move your feet. Your arms swing up in one loose, smooth arc and sweep all three fists aside.
   fx_note: Impact Frame on the first punch, inverted silhouettes; white shock rings that hit your body and die without moving you.
   sfx_note: 'three dead thuds like fists on a bank vault, a crackle of broken servos. - Voice-over: (silent)'
-  transition: cut on motion as your hand plunges into a soldier's chest plate.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'motion_cut: cut on motion as your hand plunges into a soldier''s chest plate.'
+  set: summit_hall
+  size: medium
+  camera: orbit
+  light: 'summit_hall: stage key, cyan cores, servo sparks'
+  cast:
+  - who: kirito
+    outfit: summit
+    build: athletic
+    do:
+    - stand
+    - sweep_aside
+    face: normal, level, dash
+    note: does not move his feet; arms swing up in one loose arc and sweep three fists aside
+  - who: helix_soldier
+    do:
+    - punch
+    n: 3
+    note: punches stop dead on chest, jaw, back; one gauntlet cracks and sparks
+  fx:
+  - impact_frame
+  - shockwave_ring
+  - strike_arc
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - impact_thud_vault
+  - electric_servo_break
+  music: summit_fight
+  note: 'Wordless, 2.0 s (rule 0). Three dead thuds in 1.2 s (impact_frame on the first, white rings that die on his body), then the sweep. The
+    next line may prelap. Out: his hand plunges into a chest plate.'
+  dur_plan: 2.0
+  t0: 128.72
 - id: c10_s050
   beat: '10.50'
   kind: narrator
   lines:
   - Their armor cost billions.
-  dur: 4.0
+  dur: 1.5
   shot: Medium, slow motion then snap to speed
   src: you tear the glowing power core out of a soldier's chest like a plug. His armor dims and he sits down heavily on the stage steps. You toss
     the core over your shoulder into a fire bucket.
   fx_note: 'a white outline ghost blueprint of the core''s price tag hanging in the air: "$ 1,000,000,000".'
   sfx_note: 'a power-down whine dropping in pitch, a hiss in the bucket. - Voice-over: Their armor cost billions.'
-  transition: a soldier's energy rifle swings into frame; Whip-Pan with the barrel.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'whip_pan: a soldier''s energy rifle swings into frame; Whip-Pan with the barrel.'
+  set: summit_hall
+  size: medium
+  camera: static
+  light: 'summit_hall: the core''s cyan dimming'
+  cast:
+  - who: kirito
+    outfit: summit
+    build: athletic
+    do:
+    - tear_core
+    - toss
+    face: normal, level, dash
+    note: pulls the core out like a plug, tosses it over his shoulder into the fire bucket
+  - who: helix_soldier
+    do:
+    - sit
+    note: armour dims; sits down heavily on the stage steps
+  fx:
+  - slowmo
+  - odometer
+  - ghost_outline:path
+  text: $ 1,000,000,000
+  sfx:
+  - electric_powerdown_whine
+  - body_hiss_bucket
+  music: summit_fight
+  note: 'Slow motion on the pull, snap to speed on the toss. The white price-tag ghost rolls in purple (odometer, BIBLE §3.4) to "$ 1,000,000,000"
+    on "billions". Out: a rifle swings into frame.'
+  dur_plan: 4.0
+  t0: 130.12
+  audio:
+  - file: n10.mp3
+    start: 66.82
+    end: 68.594
+    at: -1.4
 - id: c10_s051
   beat: '10.51'
   kind: narrator
   lines:
   - Their strength was stolen from other worlds.
-  dur: 4.0
+  dur: 1.5
   shot: Close-up, rifle in your fist
   src: you grab the rifle by the barrel and close your fist. It crumples like foil; alien circuitry spills out glowing. You flick the soldier
     back with two fingers, the way Grunt once flicked you, and he flies over three rows of seats.
   fx_note: alien-script markings glowing on the crushed parts; a white outline arc of his flight.
   sfx_note: 'a crunch, a spark pop, seats crashing. - Voice-over: Their strength was stolen from other worlds.'
-  transition: the seats' crash jars a camera crane loose; Whip-Pan up with it.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'whip_pan: the seats'' crash jars a camera crane loose; Whip-Pan up with it.'
+  set: summit_hall
+  size: close
+  camera: static -> track
+  light: 'summit_hall: alien circuitry glowing in his fist'
+  cast:
+  - who: kirito
+    outfit: summit
+    build: athletic
+    do:
+    - crush_grip
+    - flick_finger
+    face: normal, level, dash
+    note: crumples the rifle like foil; flicks the soldier with two fingers (Grunt's flick, same arc)
+  - who: helix_soldier
+    do:
+    - knockdown
+    note: flies over three rows of seats (plank flight)
+  fx:
+  - impact_frame
+  - plank_flight
+  - ghost_outline:path
+  - glow
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - metal_crunch_foil
+  - electric_spark_pop
+  - metal_seats_crash
+  music: summit_fight
+  note: 'The crumple on "stolen"; the flick on "other worlds" = Grunt callback (c04_s011 arc, same impact_frame); camera follows the plank flight
+    over three rows. Out: the crash jars the camera crane loose.'
+  dur_plan: 4.0
+  t0: 131.62
+  audio:
+  - file: n10.mp3
+    start: 68.594
+    end: 70.965
+    at: -1.12
 - id: c10_s052
   beat: '10.52'
   kind: narrator
   lines:
   - They're everything the Director bought with other people's suffering.
-  dur: 4.0
+  dur: 2.96
   shot: Low angle, slow motion on the catch
   src: the camera crane topples toward a group of reporters huddled under it. You slide across the floor and catch it one-handed a metre above
     their heads, then set it down gently on its side. A reporter keeps filming the whole time.
   fx_note: Impact Frame on the catch; a white outline of the crane's would-be fall path.
   sfx_note: 'a metal groan, then a soft set-down. - Voice-over: They''re everything the Director bought with other people''s suffering.'
-  transition: two soldiers charge from both sides; cut on motion.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'motion_cut: two soldiers charge from both sides; cut on motion.'
+  set: summit_hall
+  size: wide
+  camera: static
+  light: 'summit_hall: the crane''s lamp swinging'
+  cast:
+  - who: kirito
+    outfit: summit
+    build: athletic
+    do:
+    - slide
+    - catch_blind
+    - set_down
+    face: normal, level, dash
+    note: slides across the floor, catches the crane one-handed a metre above the reporters, sets it down on its side
+  - who: reporter
+    do:
+    - cover
+    - film_phone
+    face: normal, raised, o
+    n: 4
+    note: huddled; one keeps filming the whole time (reaction_insert)
+  fx:
+  - impact_frame
+  - slowmo
+  - ghost_outline:path
+  - reaction_insert
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - metal_groan
+  - metal_set_down_soft
+  music: summit_fight
+  note: 'Low angle, slowmo on the catch (impact_frame); the white would-be fall path; "suffering" on the set-down; 0.5 s reaction_insert of the
+    reporter still filming. Out: two soldiers charge from both sides.'
+  dur_plan: 4.0
+  t0: 133.12
+  audio:
+  - file: n10.mp3
+    start: 70.965
+    end: 74.175
+    at: -0.25
 - id: c10_s053
   beat: '10.53'
   kind: narrator
   lines:
   - But not one of them has spent a century learning how to survive.
-  dur: 4.0
+  dur: 3.67
   shot: Wide, a flowing combination
   src: you step between the two charging soldiers; they collide into each other with a clang. You spin, catch the last soldier's flying kick,
     and turn him in the air like a dancer before laying him flat. Free-flowing arms, no wasted motion.
   fx_note: 'white arcs looping around you; the chalk scoreboard on the floor: "SOLDIERS: 3… 1… 0".'
   sfx_note: 'a double clang, a whoosh, a soft thud. - Voice-over: But not one of them has spent a century learning how to survive.'
-  transition: the last soldier's helmet rolls across the stage and stops at the Director's feet (Whip-Pan following it).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'whip_pan: the last soldier''s helmet rolls across the stage and stops at the Director''s feet (Whip-Pan following it).'
+  set: summit_hall
+  size: wide
+  camera: static
+  light: 'summit_hall: stage key'
+  cast:
+  - who: kirito
+    outfit: summit
+    build: athletic
+    do:
+    - step_between
+    - catch_kick
+    - spin
+    - lay_down
+    face: normal, level, dash
+    note: steps aside, the two collide; catches the last flying kick, turns him in the air like a dancer and lays him flat
+  - who: helix_soldier
+    do:
+    - charge
+    - fall_flat
+    n: 3
+    note: ''
+  fx:
+  - strike_arc
+  - chalk_text:SOLDIERS 3…0
+  text: 'SOLDIERS: 3… 1… 0'
+  sfx:
+  - metal_clang_double
+  - whoosh
+  - body_thud_soft
+  music: summit_fight
+  note: 'One flowing combination; white arcs loop round him; the chalk scoreboard hits 0 on "survive". Out: the last helmet rolls to the Director''s
+    feet.'
+  dur_plan: 4.0
+  t0: 136.08
+  audio:
+  - file: n10.mp3
+    start: 74.175
+    end: 77.645
+    at: -0.0
 - id: c10_s054
   beat: '10.54'
   kind: dialogue
   lines:
   - 'Director: Wait. I can give you anything. Money. Technology. A new name. A new life.'
-  dur: 4.0
+  dur: 8.48
   shot: Medium, you walking up, the Director backing away
   src: the hall goes quiet. You walk up to the Director. He backs into the podium and the cracked glass groans.
   fx_note: your shadow climbing the giant screen behind him over the photos of the missing.
   sfx_note: 'your footsteps, his shoes squeaking. - Voice-over: DIRECTOR: Wait. I can give you anything. Money. Technology. A new name. A new
     life.'
-  transition: push in on your face (crash zoom).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'hard_cut: push in on your face (crash zoom).'
+  set: summit_hall
+  size: medium
+  camera: track
+  light: 'summit_hall exposed: his shadow on the giant screen'
+  cast:
+  - who: director
+    do:
+    - back_away
+    - talk
+    face: normal, raised, o
+    note: backs into the cracked podium
+  - who: kirito
+    outfit: summit
+    build: athletic
+    do:
+    - walk
+    face: rage, frown, grim
+    note: walks up, no hurry
   fx: []
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - body_footsteps
+  - body_shoe_squeak
+  - glass_groan
+  music: summit_build
+  note: 'The hall goes quiet. His shadow climbs the screen over the photos of the missing as the Director lists "Money. Technology. A new name.
+    A new life." Out: crash zoom on Kirito.'
+  dur_plan: 4.0
+  t0: 139.75
+  audio:
+  - file: director_15.mp3
+    start: 0.0
+    end: 0.734
+    at: 0.0
+  - file: director_15.mp3
+    start: 0.734
+    end: 2.647
+    at: 0.93
+  - file: director_15.mp3
+    start: 2.647
+    end: 3.589
+    at: 3.05
+  - file: director_15.mp3
+    start: 3.589
+    end: 4.759
+    at: 4.19
+  - file: director_15.mp3
+    start: 4.759
+    end: 5.981
+    at: 5.56
+  - file: director_15.mp3
+    start: 5.981
+    end: 7.28
+    at: 6.98
 - id: c10_s055
   beat: '10.55'
   kind: dialogue
   lines:
   - 'Kirito: I had a name. I had a life. You took both.'
-  dur: 4.0
+  dur: 4.6
   shot: Close-up on you
   src: angry face, very still.
   fx_note: 'on the screen behind you: your deleted employee file and your Tartarus number "417" side by side.'
   sfx_note: 'silence. - Voice-over: YOU: I had a name. I had a life. You took both.'
-  transition: cut on eyeline to the Director.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'hard_cut: cut on eyeline to the Director.'
+  set: summit_hall
+  size: close
+  camera: static
+  light: 'summit_hall exposed: screen light from behind'
+  cast:
+  - who: kirito
+    outfit: summit
+    build: athletic
+    do:
+    - talk
+    face: rage, frown, grim
+    note: very still
   fx: []
-  text: null
-  sfx: []
-  music: null
+  text: '417'
+  sfx:
+  - room_silence
+  music: summit_build
+  note: 'Behind him on the screen: his deleted employee file and "417" side by side ("I had a name" / "You took both"). Out: cut on eyeline.'
+  dur_plan: 4.0
+  t0: 148.23
+  audio:
+  - file: kirito_48.mp3
+    start: 0.0
+    end: 1.237
+    at: 0.0
+  - file: kirito_48.mp3
+    start: 1.237
+    end: 2.739
+    at: 1.44
+  - file: kirito_48.mp3
+    start: 2.739
+    end: 4.0
+    at: 3.14
 - id: c10_s056
   beat: '10.56'
   kind: dialogue
   lines:
   - 'Director: Then what do you want?'
-  dur: 3.0
+  dur: 1.8
   shot: Close-up on the Director
   src: his hand tears the tie pin off and holds it out like a bribe.
   fx_note: the silver planet pin catching light.
   sfx_note: 'a tiny metal clink. - Voice-over: DIRECTOR: Then what do you want?'
-  transition: you turn; Whip-Pan with your head to the camera.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'whip_pan: you turn; Whip-Pan with your head to the camera.'
+  set: summit_hall
+  size: close
+  camera: static
+  light: 'summit_hall: the pin catching the stage key'
+  cast:
+  - who: director
+    do:
+    - tear_tie_pin
+    - offer
+    - talk
+    face: normal, sad, frown
+    note: tears the pin off and holds it out like a bribe
+  fx:
+  - glow
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - metal_clink_tiny
+  music: summit_build
+  note: 'The pin out on "what do you want?" (the logo''s planet, anchor 3). Out: Kirito turns to the camera.'
+  dur_plan: 3.0
+  t0: 152.83
+  audio:
+  - file: director_16.mp3
+    start: 0.0
+    end: 1.6
+    at: 0.0
 - id: c10_s057
   beat: '10.57'
   kind: dialogue
   lines:
   - 'Kirito: I want everyone to know what you did.'
-  dur: 4.0
+  dur: 2.44
   shot: Straight into the lens, the nearest broadcast camera
   src: you turn and look straight into the nearest camera. Your eyes fill the frame and calm returns to your face.
   fx_note: the "LIVE" light on the camera reflected in your pupils.
   sfx_note: 'a single camera beep. - Voice-over: YOU: I want everyone to know what you did.'
-  transition: you step aside; the frame slides with you (side wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'slide_wipe: you step aside; the frame slides with you (side wipe).'
+  set: summit_hall
+  size: extreme_close
+  camera: push_in
+  light: 'summit_hall: the LIVE light reflected in his pupils'
+  cast:
+  - who: kirito
+    outfit: summit
+    build: athletic
+    do:
+    - turn_head
+    - talk
+    face: normal, level, dash
+    note: looks straight into the nearest broadcast camera; calm returns
+  fx:
+  - glow
+  text: LIVE
+  sfx:
+  - ui_camera_beep
+  music: summit_build
+  note: 'In-story look into the summit camera (not the channel turn, BIBLE §3.8). Eyes fill the frame on "everyone". Out: he steps aside, the
+    frame slides with him.'
+  dur_plan: 4.0
+  t0: 154.63
+  audio:
+  - file: kirito_49.mp3
+    start: 0.0
+    end: 2.24
+    at: 0.0
 - id: c10_s058
   beat: '10.58'
   kind: action
   lines: []
-  dur: 4.0
+  dur: 1.4
   shot: Medium, police pushing through the crowd
   src: investigators and police (real ones, sleeves with no silver patches) push through the crowd and put the Director in handcuffs. As the cuffs
     click, you unclip the dead bracelet with the broken chain from your left wrist and set it on the cracked podium beside him.
   fx_note: 'a macro insert of the cuffs closing; a white outline ghost of Part 2''s cuffs on your own wrists flashes and fades (anchor 1 payoff:
     the click and the chain).'
   sfx_note: 'the handcuff click, the same sound as in Part 2, then the soft clink of the bracelet''s chain on glass. - Voice-over: (silent)'
-  transition: Match Cut from the empty bracelet to your bare wrist.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'match_cut: Match Cut from the empty bracelet to your bare wrist.'
+  set: summit_hall
+  size: insert
+  camera: static
+  light: 'summit_hall: stage key on the cracked podium glass'
+  cast:
+  - who: police_real
+    do:
+    - handcuff
+    note: sleeve framed, no patch (BIBLE rule)
+  - who: director
+    do:
+    - hands_cuffed
+    note: hands only
+  - who: kirito
+    outfit: summit
+    build: athletic
+    do:
+    - unclip_bracelet
+    - set_down
+    face: normal, level, dash
+    note: unclips the dead bracelet with the chain and sets it on the podium
+  fx:
+  - ghost_outline:memory
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - metal_handcuff_click
+  - metal_chain_clink_glass
+  music: verdict
+  note: 'The kept wordless beat of c10 (BIBLE §0), 2.0 s; anchor 1 payoff. 0-0.7 macro: the cuffs close on the Director''s wrists (the c02_s040
+    click, identical sfx) with a 1-frame white ghost of Part 2''s cuffs on Kirito''s wrists; 0.7-2.0 his hand unclips the bracelet and lays it
+    on the cracked glass, the chain clinks. The police pushing through the crowd play in c10_s059''s background. Out: match_cut to his bare wrist.
+    Never draw the bracelet on him after this shot.'
+  dur_plan: 2.0
+  t0: 157.07
 - id: c10_s059
   beat: '10.59'
   kind: narrator
   lines:
   - You could have killed him.
-  dur: 3.0
+  dur: 1.5
   shot: Close-up on your bare left wrist
   src: you rub the bare wrist once. The Director is led past in the background.
   fx_note: a faint light-outline ring where the bracelet was.
   sfx_note: 'footsteps of the police. - Voice-over: You could have killed him.'
-  transition: Whip-Pan to the crowd.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'whip_pan: Whip-Pan to the crowd.'
+  set: summit_hall
+  size: close
+  camera: static
+  light: 'summit_hall: house lights up'
+  cast:
+  - who: kirito
+    outfit: summit
+    build: athletic
+    do:
+    - rub_wrist
+    face: normal, level, dash
+    note: rubs the bare left wrist once; a faint pale ring
+  - who: police_real
+    do:
+    - push_through
+    - lead_away
+    n: 4
+    note: background, through the crowd, leading the Director past
+  - who: director
+    do:
+    - walk
+    face: normal, sad, frown
+    note: led past, cuffed
+  fx:
+  - ghost_outline:path
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - body_footsteps_police
+  music: verdict
+  note: 'Bare wrist from here on (BIBLE §2). "You could have killed him." as the Director passes behind. Out: whip_pan to the crowd.'
+  dur_plan: 3.0
+  t0: 158.47
+  audio:
+  - file: n10.mp3
+    start: 77.645
+    end: 78.645
+    at: -1.4
 - id: c10_s060
   beat: '10.60'
   kind: narrator
   lines:
   - You could have disappeared with his money.
-  dur: 3.0
+  dur: 1.5
   shot: Medium, an open briefcase of money on the floor
   src: a briefcase that fell from the Director's aide lies open, money spilling out. You step past it without looking.
   fx_note: the bills scattering in your wake.
   sfx_note: 'fluttering paper. - Voice-over: You could have disappeared with his money.'
-  transition: the bills fly across the lens (Particle Wipe of money).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'particle_wipe: the bills fly across the lens (Particle Wipe of money).'
+  set: summit_hall
+  size: medium
+  camera: static
+  light: 'summit_hall: house lights'
+  cast:
+  - who: kirito
+    outfit: summit
+    build: athletic
+    do:
+    - walk
+    face: normal, level, dash
+    note: steps past without looking
+  - who: aide
+    do:
+    - scramble
+    face: normal, raised, o
+    note: scrambles after the briefcase
+  fx:
+  - paper_burst
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - paper_flutter
+  music: verdict
+  note: 'The open briefcase, money spilling; the bills scatter in his wake on "disappeared with his money". Out: bills fly across the lens.'
+  dur_plan: 3.0
+  t0: 159.97
+  audio:
+  - file: n10.mp3
+    start: 78.645
+    end: 80.225
+    at: -1.9
 - id: c10_s061
   beat: '10.61'
   kind: narrator
   lines:
   - You could have become more powerful than the people who sent you away.
-  dur: 4.0
+  dur: 1.53
   shot: Wide, the empty stage
   src: you pass the empty podium; the spotlights all swing to you as if offering it. You walk out of their light.
   fx_note: a white outline ghost of you standing at the podium in the Director's pose, fading.
   sfx_note: 'spotlights clunking round. - Voice-over: You could have become more powerful than the people who sent you away.'
-  transition: the doors open on daylight (light wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'light_wipe: the doors open on daylight (light wipe).'
+  set: summit_hall
+  size: wide
+  camera: static
+  light: 'summit_hall: every spotlight swinging onto him; he walks out of them into dark'
+  cast:
+  - who: kirito
+    outfit: summit
+    build: athletic
+    do:
+    - walk
+    face: normal, level, dash
+    note: passes the empty podium, walks out of the light
+  fx:
+  - ghost_outline:human
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - metal_spotlight_clunk
+  music: verdict
+  note: 'The spotlights swing to him as if offering the podium; a white ghost of him at the podium in the Director''s pose fades on "more powerful".
+    Out: the doors open on daylight.'
+  dur_plan: 4.0
+  t0: 161.47
+  audio:
+  - file: n10.mp3
+    start: 80.225
+    end: 83.575
+    at: -1.82
 - id: c10_s062
   beat: '10.62'
   kind: narrator
   lines:
   - But you didn't survive a hundred years just to become another one of them.
-  dur: 5.0
+  dur: 3.6
   shot: Wide, you walking out into the morning
   src: you walk out of the summit hall into morning light; behind you the crowd is still filming.
   fx_note: sun flare.
   sfx_note: 'city noise. - Voice-over: But you didn''t survive a hundred years just to become another one of them.'
-  transition: a warehouse door rolls up across the frame (shutter wipe).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  transition: 'shutter_wipe: a warehouse door rolls up across the frame (shutter wipe).'
+  set: city_street
+  size: wide
+  camera: static
+  light: 'city_street morning_sun: low warm sun, flare'
+  cast:
+  - who: kirito
+    outfit: summit
+    build: athletic
+    do:
+    - walk
+    face: normal, level, dash
+    note: walks out into the morning, t-shirt, jacket over his arm
+  - who: reporter
+    do:
+    - film_phone
+    face: normal, raised, dash
+    n: 10
+    note: behind him, still filming
+  fx:
+  - glow
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - engine_city_morning
+  music: verdict
+  note: 'Sun flare as he walks out of the doors on "another one of them". Out: a warehouse door rolls up across the frame.'
+  dur_plan: 5.0
+  t0: 163.0
+  audio:
+  - file: n10.mp3
+    start: 83.575
+    end: 87.175
+    at: 0.0
 - id: c10_s063
   beat: '10.63'
   kind: narrator
   lines:
   - The world doesn't change overnight.
-  dur: 4.0
+  dur: 1.88
   shot: Montage, warehouse doors opening
   src: hidden warehouses opened; crates of medicine handed out at a free clinic; a long pharmacy line now moving fast. An old woman at the counter
     is handed a full pack.
   fx_note: a price tag flipping down from 6.49 to 0.99.
   sfx_note: 'shutter rattle, the Part 2 "ka-ching" playing in reverse. - Voice-over: The world doesn''t change overnight.'
-  transition: Match Cut on a photo in a family's hands.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'match_cut: Match Cut on a photo in a family''s hands.'
+  set: pharmacy
+  size: medium
+  camera: static
+  light: 'pharmacy day_free: warm'
+  cast:
+  - who: old_woman_2
+    do:
+    - take_pack
+    - smile
+    face: happy, level, smile
+    note: a different woman from Part 2 (BIBLE), handed a full pack
+  - who: pharmacist
+    do:
+    - hand_over
+    - smile
+    face: happy, level, smile
+    note: eyes on the customer this time
+  - who: commuter
+    do:
+    - walk
+    face: normal, level, smile
+    n: 10
+    note: the line moving fast
+  fx:
+  - split_screen
+  text: 6.49 → 0.99
+  sfx:
+  - metal_shutter_rattle
+  - ui_kaching_reverse
+  music: verdict
+  note: 'Montage: warehouse doors open (area free clinic), crates of medicine handed out, then the pharmacy line moving fast; the price tag flips
+    from 6.49 to 0.99 (callback c02_s005). Out: match_cut on a photo in a family''s hands.'
+  dur_plan: 4.0
+  t0: 166.6
+  audio:
+  - file: n10.mp3
+    start: 87.175
+    end: 89.055
+    at: 0.0
 - id: c10_s064
   beat: '10.64'
   kind: narrator
   lines:
   - But for the first time in decades, the people responsible have to answer questions.
-  dur: 4.0
+  dur: 4.55
   shot: Montage, families and executives
   src: a family holding a photo hears news about a missing relative. Executives are led out of glass towers in cuffs.
   fx_note: news tickers in shop windows.
   sfx_note: 'reporters'' voices overlapping. - Voice-over: But for the first time in decades, the people responsible have to answer questions.'
-  transition: Whip-Pan up to the billboard.
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
+  transition: 'whip_pan: Whip-Pan up to the billboard.'
+  set: city_skyline
+  size: medium
+  camera: static
+  light: 'city_skyline day: glass towers, cold daylight'
+  cast:
+  - who: commuter
+    do:
+    - hold_photo
+    - listen
+    face: normal, sad, o
+    n: 3
+    note: a family holding a photo hears news of a missing relative
+  - who: billionaire
+    do:
+    - walk
+    - hands_cuffed
+    face: normal, sad, frown
+    n: 3
+    note: executives led out of glass towers in cuffs
+  - who: police_real
+    do:
+    - lead_away
+    n: 2
+    note: ''
   fx: []
-  text: null
-  sfx: []
-  music: null
+  text: (news tickers in shop windows)
+  sfx:
+  - news_reporters_overlap
+  music: verdict
+  note: 'Two cuts: the family on "for the first time in decades"; the executives on "answer questions". Out: whip_pan up to the billboard.'
+  dur_plan: 4.0
+  t0: 168.48
+  audio:
+  - file: n10.mp3
+    start: 89.055
+    end: 93.605
+    at: 0.0
 - id: c10_s065
   beat: '10.65'
   kind: narrator
   lines:
   - And this time, the evidence isn't disappearing.
-  dur: 5.0
+  dur: 2.88
   shot: Wide, the Helix billboard being taken down
   src: workers on cranes take down the Helix billboard piece by piece; the double-helix logo comes down last and swings on its cables (anchor
     3 payoff).
   fx_note: the logo's panels fall into a dump truck in slow motion.
   sfx_note: 'crane hum, panels clanging. - Voice-over: And this time, the evidence isn''t disappearing.'
-  transition: the last panel falls past the lens; through the empty frame, autumn leaves (Particle Wipe of leaves).
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  transition: 'particle_wipe: the last panel falls past the lens; through the empty frame, autumn leaves (Particle Wipe of leaves).'
+  set: city_skyline
+  size: wide
+  camera: static
+  light: 'city_skyline day: clear sky'
+  cast:
+  - who: commuter
+    do:
+    - operate_crane
+    n: 3
+    note: workers on cranes
+  fx:
+  - slowmo
+  text: HELIX DYNAMICS
+  sfx:
+  - engine_crane_hum
+  - metal_panels_clang
+  music: verdict
+  note: 'Anchor 3 payoff: the billboard comes down panel by panel; the logo last, swinging on its cables, then falling into a dump truck in slow
+    motion on "isn''t disappearing". Out: the last panel falls past the lens; autumn leaves through the empty frame.'
+  dur_plan: 5.0
+  t0: 173.03
+  audio:
+  - file: n10.mp3
+    start: 93.605
+    end: 96.28
+    at: 0.0

@@ -2,7 +2,7 @@
   beat: '1.1'
   kind: action
   lines: []
-  dur: 2.9
+  dur: 2.03
   shot: Extreme wide, slow push in from deep space
   src: a dying red star fills half the frame, swollen and flickering. In front of it hangs a black cage-shaped station wrapped around a perfect
     sphere of darkness, the singularity. The star's light bends around the sphere in slow rings. Red emergency lights blink across the hull.
@@ -32,11 +32,13 @@
     and fade; 1.1 an escape pod (small bright capsule) shoots out of the hangar mouth screen left to right; 1.4 a hull turret hits it, flash;
     1.6-2.0 burning debris flies straight at the lens (particle_wipe). The narrator''s "Fourteen thousand prisoners." may prelap from here (the
     rows of tiny lit cell windows on the hull are the 14,000). [lead: dur 2.9 so timing (x0.7) lands at 2.0 s]'
+  dur_plan: 2.9
+  t0: 0.0
 - id: c01_s002
   beat: '1.2'
   kind: action
   lines: []
-  dur: 1.2
+  dur: 0.84
   shot: Medium, camera drifting among flying debris
   src: burning pieces of the pod tumble past the camera. The hangar door jerks open a metre and slams shut again with a clang. A fountain of sparks
     sprays from a broken panel.
@@ -62,12 +64,14 @@
   note: 'Wordless, 1.2 s (rule 0). Camera drifts among the debris along the hull (area hull_close): a burning pod chunk tumbles past the lens
     left to right, behind it the hangar door jerks open a metre and slams (one clang), sparks spray from a broken panel. At 0.7 s whip_pan following
     the biggest burning piece into a lit cell window; the round window is the shape match for the red cage lamp that opens c01_s003.'
+  dur_plan: 1.2
+  t0: 2.03
 - id: c01_s003
   beat: '1.3'
   kind: narrator
   lines:
   - Fourteen thousand prisoners.
-  dur: 2.5
+  dur: 1.67
   shot: Wide shot of the corridor, shaky handheld camera
   src: red strobe light. Endless rows of cell doors, all hanging open. Prisoners of every shape (four-armed, rock-skinned, insect-like) stampede
     toward the hangar.
@@ -114,13 +118,20 @@
     direction for the whole chunk: the crowd flows right/deep to left/lens (to the hangar); guards, Kirito and the Warden face left to right.
     Ends with a hard tilt down to the floor (tilt_cut) with motion blur.'
   prelap: 0.5
+  dur_plan: 2.5
+  t0: 2.87
+  audio:
+  - file: n01.mp3
+    start: 0.0
+    end: 2.165
+    at: -0.5
 - id: c01_s004
   beat: '1.4'
   kind: narrator
   lines:
   - Some of them burned cities.
   - Some of them owned planets.
-  dur: 4.0
+  dur: 3.58
   shot: Low close-up, a river of legs rushing past
   src: a rock-skinned prisoner stamps on a floor plate and it cracks in a star. Insect prisoners run behind him, wings buzzing. A wall of wanted
     posters streams past the camera.
@@ -168,12 +179,23 @@
     behind with the same rock face as the runner. Line 2 ("owned planets"): the camera tracks right to left with the flow along the wall of wanted
     posters to OWNED 2 PLANETS (insect mugshot) just as the runners'' wind tears it off the wall. Each poster readable for at least 1 s. The torn
     poster flies into the lens and covers the frame; when it slides away we face against the flow (c01_s005).'
+  dur_plan: 4.0
+  t0: 4.54
+  audio:
+  - file: n01.mp3
+    start: 2.165
+    end: 3.815
+    at: -0.0
+  - file: n01.mp3
+    start: 3.815
+    end: 5.745
+    at: 1.65
 - id: c01_s005
   beat: '1.5'
   kind: narrator
   lines:
   - And right now, every guard on this station is ignoring all of them… to stop one human.
-  dur: 6.0
+  dur: 5.19
   shot: Medium, camera tracking slowly against the flow
   src: a squad of armored guards marches through the crowd. Prisoners run right past them; the guards touch no one and shoulder them aside. Every
     visor points at one spot ahead.
@@ -221,12 +243,19 @@
   note: 'Camera tracks slowly beside the squad (3/4 front, guards left to right). "every guard on this station": six visors in a row; "ignoring
     all of them…": the four-armed hands-up gag; the pause in the line = one beat of marching; "to stop one human": every visor turns a few degrees
     in sync and the white brackets converge on one point off frame right. Whip_pan right along the line of brackets.'
+  dur_plan: 6.0
+  t0: 8.12
+  audio:
+  - file: n01.mp3
+    start: 5.745
+    end: 10.94
+    at: -0.0
 - id: c01_s006
   beat: '1.6'
   kind: narrator
   lines:
   - You.
-  dur: 2.0
+  dur: 1.5
   shot: Medium shot from behind, the camera stops dead
   src: a lone figure in a gray jumpsuit stands with his back to us, "417" on the back. On his left wrist, a bracelet with a broken handcuff chain
     (anchor 1); an earpiece in his ear.
@@ -266,12 +295,19 @@
   note: 'The camera stops dead. On "You." every white bracket from frame left snaps together into one point on the big "417" on his back. Alarm
     and music drop out for 0.5 s: only his breathing; the blurred crowd is the only motion. Out: motion_cut, the first guard''s baton swing enters
     frame left.'
+  dur_plan: 2.0
+  t0: 13.31
+  audio:
+  - file: n01.mp3
+    start: 10.94
+    end: 11.6
+    at: -0.0
 - id: c01_s007
   beat: '1.7'
   kind: dialogue
   lines:
   - 'Kael: Ship''s warm! We''re leaving with or without you!'
-  dur: 4.0
+  dur: 4.24
   shot: Fast cuts, one hit per cut, camera circling the hero
   src: the baton passes over his head and the wind ripples his jumpsuit. He catches the second guard's arm and spins him into the third; both
     slam into the wall and the panel dents. Arms move freely in smooth arcs, no stiff hinge bends.
@@ -326,12 +362,23 @@
     swing passes over his ducked head, white strike_arc; (b) 1.2-2.6 s: catch_wrist and redirect_throw, white ghost_outline of the throw path,
     both guards hit the wall, 2-frame impact_frame on the dent; (c) 2.6-4.0 s: guard 4 sprints straight at the lens and fills it (body_wipe).
     Kael''s line sits over (a)-(b) with comm static; cut (c) is clean so the line ends before the body wipe.'
+  dur_plan: 4.0
+  t0: 14.81
+  audio:
+  - file: kael_01.mp3
+    start: 0.0
+    end: 1.396
+    at: 0.0
+  - file: kael_01.mp3
+    start: 1.396
+    end: 3.84
+    at: 1.6
 - id: c01_s008
   beat: '1.8'
   kind: dialogue
   lines:
   - 'Kael: Where are you?!'
-  dur: 3.5
+  dur: 1.88
   shot: Medium, slow motion on the hit
   src: he plants a palm on the fourth guard's chest. The guard flies backward through a steel door; the door folds around him and leaves a guard-shaped
     hole. The hero's face is calm and tired; he is not even pleased.
@@ -376,13 +423,20 @@
     silhouette, radial lines), hold_after_impact 0.6 s, then slowmo as the guard and the torn door bounce away down the corridor. Payoff image
     held 0.5 s: the guard-shaped hole in the steel door. "Where are you?!" lands over the slowmo, on his tired face. Out: push in on his right
     hand rising to the ear.'
+  dur_plan: 3.5
+  t0: 19.05
+  audio:
+  - file: kael_02.mp3
+    start: 0.0
+    end: 1.68
+    at: 0.0
 - id: c01_s009
   beat: '1.9'
   kind: dialogue
   lines:
   - 'Kirito: Two minutes. Don''t leave.'
   - 'Kael: You said that a hundred years ago!'
-  dur: 4.5
+  dur: 5.24
   shot: Close-up of hand and face, gentle push in
   src: he touches the earpiece. The bracelet lights up "02:00" and starts counting down (anchor 1).
   fx_note: a soft white glow from the bracelet digits, reflected on his cheek.
@@ -417,12 +471,27 @@
   note: 'The bracelet beeps and lights "02:00" exactly on "Two minutes", then ticks down one second per tick (01:59, 01:58 by the end). Digits
     large, monospace LED, readable on a phone. Gentle push in from hand+face to the eyes. Out: a blast door drops from above straight into frame
     in front of his face.'
+  dur_plan: 4.5
+  t0: 20.93
+  audio:
+  - file: kirito_01.mp3
+    start: 0.0
+    end: 0.964
+    at: 0.0
+  - file: kirito_01.mp3
+    start: 0.964
+    end: 2.08
+    at: 1.16
+  - file: kael_03.mp3
+    start: 0.0
+    end: 2.56
+    at: 2.48
 - id: c01_s010
   beat: '1.10'
   kind: dialogue
   lines:
   - 'Warden: Four-one-seven. On your knees.'
-  dur: 4.0
+  dur: 2.96
   shot: Low angle, slow tilt up
   src: 'the blast door slams. In its corner, a stamped Helix logo (double helix around a planet, anchor 3). The floor shakes under heavy steps:
     dust on the plates jumps in rings, the broken chain on the bracelet rattles. Hydraulic hiss. High in the dark, a red visor light switches
@@ -466,12 +535,23 @@
     Each Warden step: dust on the plates jumps in rings (shockwave_ring of dust), the chain rattles. 1-4 s: tilt up from Kirito''s small silhouette
     to the visor light high in the dark. The white ghost outline of Kirito''s height stands beside the Warden; chalk "×2" on the floor between
     them. Clean greyscale read: small black figure left, huge black block right, one red slit. Out: snap_zoom from the visor to his eyes.'
+  dur_plan: 4.0
+  t0: 26.17
+  audio:
+  - file: warden_01.mp3
+    start: 0.0
+    end: 1.302
+    at: 0.0
+  - file: warden_01.mp3
+    start: 1.302
+    end: 2.56
+    at: 1.5
 - id: c01_s011
   beat: '1.11'
   kind: dialogue
   lines:
   - 'Kirito: You first.'
-  dur: 3.0
+  dur: 1.5
   shot: Extreme close-up on the eyes, then pull out
   src: his eyes slowly lift; the face changes from calm to angry, brows dropping. The lightning mark on his forehead catches the red light of
     the visor. Both take one step forward; the plate under his foot bends.
@@ -507,11 +587,18 @@
   note: 'ECU on the eyes (both eyes and the lightning mark fill the frame), the red light glints in the pupils; the pov_vignette narrows and pulses
     with each step. Pull out to a medium two-shot in profile: Kirito left facing right, the Warden right facing left, one step each in sync. Out:
     whip_pan to the wide; both already running.'
+  dur_plan: 3.0
+  t0: 29.13
+  audio:
+  - file: kirito_02.mp3
+    start: 0.0
+    end: 0.96
+    at: 0.0
 - id: c01_s012
   beat: '1.12'
   kind: action
   lines: []
-  dur: 2.9
+  dur: 2.03
   shot: Wide side shot, camera at the centre of the corridor
   src: they charge at each other; floor plates buckle under every step. His fist meets the Warden's armored fist in the centre of the frame. A
     white shockwave rolls out in a ring and every light in the corridor bursts in a chain; glass falls like rain.
@@ -557,13 +644,15 @@
     the shockwave ring rolls out, the lamps burst in a chain both ways, glass rains with speed lines, total silence after the bass hit; the last
     lamp dies to black. Same framing as c09_s012. [lead: dur 2.9 so timing (x0.7) lands at 2.0 s] [user 2026-12-16: NO title text, no "WHAT IF…";
     keep the freeze and the stamp hit only]'
+  dur_plan: 2.9
+  t0: 30.63
 - id: c01_s013
   beat: '1.13'
   kind: narrator
   lines:
   - Nobody has ever escaped Tartarus.
   - You've had a hundred years to find out why.
-  dur: 5.0
+  dur: 2.67
   shot: Near darkness, slow side track along the wall
   src: 'sparks from the broken lamps rain down and for a split second light up the cell wall: hundreds of tally marks in bundles of five (anchor
     2). As the sparks fall lower, new rows appear.'
@@ -598,12 +687,23 @@
     the bars). "Nobody has ever escaped Tartarus.": the sparks light bundles of five white tally scratches (anchor 2), rows and rows; "You''ve
     had a hundred years": the white chalk "100 YEARS" writes itself over the marks (same lettering as c09_s001), big and centred. The track continues
     out through the open door and settles on his left wrist in the dark: the digits read 01:54. Same wall as c09_s001 and c09_s014.'
+  dur_plan: 5.0
+  t0: 32.66
+  audio:
+  - file: n01.mp3
+    start: 11.6
+    end: 13.755
+    at: -2.0
+  - file: n01.mp3
+    start: 13.755
+    end: 16.27
+    at: 0.16
 - id: c01_s014
   beat: '1.14'
   kind: narrator
   lines:
   - But here's the strangest part of your story… you never committed the crime that put you here.
-  dur: 5.0
+  dur: 4.66
   shot: Macro on the bracelet digits
   src: the bracelet digits blink in the dark, then blur and rearrange themselves.
   fx_note: the bracelet digits morph into the digits of an alarm clock.
@@ -635,3 +735,10 @@
     the swinging chain; on "the crime that put you here" the push passes over the old Earth handcuff ring under the band (plants c02_s040). Last
     second: VHS rewind (scan lines, tape whirr), the digits blur and run backward and rearrange into the plastic alarm clock''s "6:00"; the tick
     becomes the alarm beep. Out: match_cut to the alarm clock on Earth (c02_s001).'
+  dur_plan: 5.0
+  t0: 35.33
+  audio:
+  - file: n01.mp3
+    start: 16.27
+    end: 20.73
+    at: 0.0

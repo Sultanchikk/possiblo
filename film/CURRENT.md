@@ -17,14 +17,14 @@ This file is the only place that names the film being made now. `CLAUDE.md` and 
 | `film/tartarus/script.md` | the script, built by a converter from `source/breakdown.md`: 11 chunks, every beat (silent beats as ACTION with duration and SFX), narration and dialogue verbatim; 2,971 spoken words | done 2026-12-16; lint: 20 errors = exclamation marks in the user's dialogue (ai33 rule; kept on purpose for ElevenLabs), warnings for length/silent/facts covered by LINT-OK, 13 dialogue lines over 12 words (verbatim) |
 | `film/tartarus/tts.md` | TTS sheets | generated |
 | `film/tartarus/voices.yml`, `lines/` | ElevenLabs `eleven_v4`, 159 units, 16,814 characters | voiced 2026-12-16 (user: "озвучивай"): 159 clips, 517 sentences, 17.7 min of speech; whisper check: every text matches (the only "misses" are digits/spelling, e.g. 417, 3G, NOX); narrator 168 wpm while speaking; preview `auditions/tartarus_voice_preview.mp3` (21.6 min) sent; not yet listened to by the user |
-| `film/tartarus/shots/` | shot tables and BIBLE.md | not started |
+| `film/tartarus/shots/` | `BIBLE.md` (36 sets, ~40 characters with costumes and body by place, shared verbs/fx/music, anchors, channel devices) and `c01.yml`…`c11.yml`: 412 shots, every field filled, lint 0 errors, timed to the voice (`t0`, `audio`): 18:55, median shot 2.4 s, mean 2.8 s, 27 wordless shots (all ≤ 2.5 s). NEW build list: `shot_table.py lint film/tartarus/script.md film/tartarus/shots` (414 items) | done 2026-12-16 (designers: c01 Opus high, the rest Opus medium); `merge` deliberately NOT run |
 
 ## Next steps
-1. Voices cast (`film/tartarus/voices.yml`, 2026-12-16): narrator Mike (Animation, Explainers & Gaming) and Kirito Smrtymcfly (Casual, Relaxed) are the user's choice; the other 16 roles cast by Claude from the shared library, audition reel `auditions/cast_reel.mp3` sent to the user.
-2. Script and voices done; next: the user's listen-check, then shot timing from `lines/timing.json`.
-3. Silent beats (user 2026-12-16: the action plays under the voice, no long wordless scenes): the script has 58 wordless ACTION beats, 203 s in all, from the breakdown. At the timing step fold them under the neighbouring narration and dialogue; keep at most about one wordless beat per chunk, 2 s or less. Target length: about 18–19 min instead of 25.
-4. Cast designs: every role gets a hero-quality build (`proto/web3d/STUDIO417.md`). Hero: Kirito, clothes by place (user 2026-12-16, `docs/STYLE.md`): prison = grey jumpsuit "417" with the bracelet-timer and broken chain; Helix office (Part 2) = work clothes; home = purple hoodie; other places as the story needs.
-
+State (2026-12-16): script, voices (narrator runs on, `tools/tighten_narration.py`), shot bible and timed shot tables are done. User decisions: Kirito's clothes and body follow the place/situation (slim → toned from c05_s061 → athletic from c07); no title anywhere; subscribe gag is the wordless `c05_s070`; the pharmacist is male (re-voiced).
+1. **Next session = animation (lead).** Models (`docs/TEAM.md`): Opus only; the hook at effort high, everything else medium; at most 2 helpers.
+2. First the cast for the hook (`proto/web3d/STUDIO417.md`: every role a full original build + paired cast study with Kirito): Kirito in `jumpsuit_417` with the bracelet-timer, `warden`, `tartarus_guard`, `prisoner_rock`, `prisoner_insect`, `prisoner_fourarm`, `prisoner_crowd`; sets `space_tartarus`, `cell_block_corridor`, `cell_417`; fx per `c01.yml` (`shot_table.py lint … --only 1` lists the 33 NEW items).
+3. Then animate c01 (the hook, Opus high) from `film/tartarus/shots/c01.yml`, then the other chunks in order.
+4. Open points (BIBLE §8): Grunt's height vs the "×3" chalk; "42 years at 20 G" vs the year-40 transfer; Lyra's ship name in Parts 10–11; the old woman in 10.63 is a different woman; no FACT/sticker lines in the verbatim text; c09 keeps six short wordless fight beats (≈10 s).
 ## Next films (pre-production; production sessions ignore these)
 | Title | Folder | Genre | State |
 |---|---|---|---|

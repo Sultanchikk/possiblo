@@ -5,7 +5,7 @@
   - Your name.
   - Your photo.
   - Your employee badge.
-  dur: 4.0
+  dur: 2.98
   shot: Top-down on a metal table under one white lamp, slow pull up
   src: 'he sits cuffed to a metal table in a black room, still in the office shirt, the lanyard ripped off. He yanks at the cuffs; the chain snaps
     tight against a steel ring and the table jumps. A small drone circles his head, scanning his face with a red beam. A holographic file opens
@@ -47,12 +47,27 @@
   music: frame_job
   note: 'top-down on the metal table under the one lamp, slow pull up; the hologram file builds line by line, one item per word (name, photo,
     badge with the logo: anchor 3) | out: the drone swings across the lens, red beam wipe'
+  dur_plan: 4.0
+  t0: 0.0
+  audio:
+  - file: n03.mp3
+    start: 0.0
+    end: 0.85
+    at: 0.0
+  - file: n03.mp3
+    start: 0.85
+    end: 1.59
+    at: 0.85
+  - file: n03.mp3
+    start: 1.59
+    end: 2.98
+    at: 1.59
 - id: c03_s002
   beat: '3.2'
   kind: narrator
   lines:
   - And under them, a list of crimes you can't even pronounce.
-  dur: 4.8
+  dur: 3.26
   shot: Close-up, his face behind the hologram
   src: a long column of text unrolls under the badge, too long for the hologram; it scrolls off the bottom of the table. He leans forward to read
     it and his lips move without finding the words.
@@ -95,12 +110,19 @@
     | out: the stamp wall'
   merged:
   - c03_s003
+  dur_plan: 4.8
+  t0: 2.98
+  audio:
+  - file: n03.mp3
+    start: 2.98
+    end: 6.24
+    at: 0.0
 - id: c03_s004
   beat: '3.4'
   kind: narrator
   lines:
   - Every transaction carries your digital signature.
-  dur: 4.0
+  dur: 2.72
   shot: Insert, a wall of transaction records
   src: the hologram multiplies into hundreds of transaction slips; each one carries the same glowing signature, his signature, stamping itself
     over and over like a machine gun.
@@ -128,12 +150,19 @@
   music: frame_job
   note: 'hundreds of transaction slips, each with his glowing signature stamping like a machine gun, flying at the lens in rows | out: the last
     stamp hits the lens and becomes a face (match cut on shape)'
+  dur_plan: 4.0
+  t0: 6.24
+  audio:
+  - file: n03.mp3
+    start: 6.24
+    end: 8.965
+    at: 0.0
 - id: c03_s005
   beat: '3.5'
   kind: narrator
   lines:
   - Every witness swears it was you.
-  dur: 3.0
+  dur: 2.16
   shot: Fast montage of hologram witnesses
   src: a row of glitchy hologram faces snap on one after another, each pointing straight at him. He throws his weight sideways in the chair and
     the chair skids a metre on its bolts.
@@ -168,6 +197,13 @@
   - metal_chair_skid
   music: frame_job
   note: 'fast row of faces snapping on, fingers all converge on him | out: whip-pan from the fingers to the phone icon'
+  dur_plan: 3.0
+  t0: 8.96
+  audio:
+  - file: n03.mp3
+    start: 8.965
+    end: 11.12
+    at: 0.0
 - id: c03_s006
   beat: '3.6'
   kind: narrator
@@ -175,7 +211,7 @@
   - And the video you sent last night?
   - It doesn't exist anymore.
   - Neither does the email.
-  dur: 5.0
+  dur: 4.0
   shot: Close-up on the hologram of his phone and inbox
   src: a hologram of his phone shows the video file; it crumbles into pixels and blows away. The sent email beside it does the same. He watches,
     angry face for the first time, brows dropping.
@@ -206,12 +242,27 @@
   music: frame_job
   note: 'the hologram phone shows the video file, it crumbles into pixels and blows away; the sent email does the same, one per line | out: drifting
     pixels sweep the frame and reveal the dark glass behind him'
+  dur_plan: 5.0
+  t0: 11.12
+  audio:
+  - file: n03.mp3
+    start: 11.12
+    end: 12.635
+    at: 0.0
+  - file: n03.mp3
+    start: 12.635
+    end: 13.93
+    at: 1.52
+  - file: n03.mp3
+    start: 13.93
+    end: 15.115
+    at: 2.81
 - id: c03_s007
   beat: '3.7'
   kind: narrator
   lines:
   - Here's what you'll only understand much later.
-  dur: 4.0
+  dur: 2.46
   shot: Wide, from behind the hero, the observation glass
   src: behind a pane of dark glass, a light comes on. The Director stands in the doorway behind it, hands in pockets, the silver planet-shaped
     tie pin catching the light. He doesn't come in. The hero twists round in the chair to see him.
@@ -243,12 +294,19 @@
   - room_hum_low
   music: frame_job
   note: 'from behind the hero: the Director reflection overlaps his on the glass | out: rack focus through the glass into a star map hologram'
+  dur_plan: 4.0
+  t0: 15.12
+  audio:
+  - file: n03.mp3
+    start: 15.115
+    end: 17.575
+    at: -0.0
 - id: c03_s008
   beat: '3.8'
   kind: narrator
   lines:
   - Other planets have started asking questions about where Earth's shipments come from.
-  dur: 5.0
+  dur: 4.01
   shot: Over the Director's shoulder, a star map
   src: on a screen behind the Director, a map of planets; red question marks pop up over one planet after another, all pointing at the shipping
     lines leading to Earth.
@@ -275,12 +333,19 @@
   music: frame_job
   note: 'red question marks pop over planet after planet; white outline lines from each converge on Earth | out: whip-pan along a converging line
     to the hero'
+  dur_plan: 5.0
+  t0: 17.58
+  audio:
+  - file: n03.mp3
+    start: 17.575
+    end: 21.59
+    at: -0.0
 - id: c03_s009
   beat: '3.9'
   kind: narrator
   lines:
   - Someone has to take the blame.
-  dur: 3.0
+  dur: 1.6
   shot: Close-up, the hero; a target bracket closing on him
   src: the hero throws himself at the glass, chair and all; the cuffs stop him a hand's width short. The red question marks gather into one target
     bracket over his chest.
@@ -308,12 +373,19 @@
   music: frame_job
   note: 'the question marks gather into one white target bracket over his chest, snapping shut (same brackets as Part 1) | out: hard tilt down
     onto the table'
+  dur_plan: 3.0
+  t0: 21.59
+  audio:
+  - file: n03.mp3
+    start: 21.59
+    end: 23.19
+    at: 0.0
 - id: c03_s010
   beat: '3.10'
   kind: narrator
   lines:
   - A dead whistleblower makes people curious.
-  dur: 3.0
+  dur: 2.45
   shot: Insert, two holograms side by side on the table
   src: 'the hologram shows two outcomes side by side: on the left a chalk-white outline of a body on the floor surrounded by journalists'' camera
     flashes; on the right a cell door closing, and the flashes stop.'
@@ -334,12 +406,19 @@
   music: frame_job
   note: 'two holograms side by side on the table: left a chalk-white outline of a body with journalists'' flashes and a swarm of rising "?"; right
     a cell door closing and the flashes stop | out: the right door slams across the frame (wipe)'
+  dur_plan: 3.0
+  t0: 23.19
+  audio:
+  - file: n03.mp3
+    start: 23.19
+    end: 25.645
+    at: 0.0
 - id: c03_s011
   beat: '3.11'
   kind: narrator
   lines:
   - A convicted trafficker makes the questions stop.
-  dur: 4.2
+  dur: 2.97
   shot: Insert, the right hologram
   src: the cell door clangs shut; every question mark pops out like a soap bubble. Silence.
   fx_note: a chalk check mark over the closed door.
@@ -378,12 +457,19 @@
     and 1 s after): the nod, lights off, the headbutt (impact frame 2 f) | out: crack lines spread and become hologram glitch lines (match cut)'
   merged:
   - c03_s012
+  dur_plan: 4.2
+  t0: 25.64
+  audio:
+  - file: n03.mp3
+    start: 25.645
+    end: 28.415
+    at: 0.0
 - id: c03_s013
   beat: '3.13'
   kind: dialogue
   lines:
   - 'Judge: The accused is sentenced to permanent incarceration at Tartarus Correctional Station. Transfer is immediate.'
-  dur: 6.0
+  dur: 7.29
   shot: Low angle, a flickering hologram judge
   src: 'a hologram judge flickers to life above the table, three times his size. It''s not even a real person: the face glitches between frames,
     the mouth a beat behind the voice.'
@@ -418,12 +504,23 @@
   - ui_stamp_slam
   music: frame_job
   note: 'low angle up at the hologram judge above the table | out: whip-pan down to the hero'
+  dur_plan: 6.0
+  t0: 28.61
+  audio:
+  - file: judge_01.mp3
+    start: 0.0
+    end: 5.014
+    at: 0.0
+  - file: judge_01.mp3
+    start: 5.014
+    end: 6.88
+    at: 5.22
 - id: c03_s014
   beat: '3.14'
   kind: dialogue
   lines:
   - 'Kirito: Tartarus? I don''t even know what that is!'
-  dur: 3.0
+  dur: 3.2
   shot: Close-up, the hero half out of his chair
   src: he strains up against the cuffs, chair legs lifting off the floor.
   fx_note: none; the glitching judge light flickers on his face.
@@ -448,12 +545,23 @@
   - metal_chair_scrape
   music: frame_job
   note: 'judge glitch light flickers on his face | out: snap zoom up into the judge face'
+  dur_plan: 3.0
+  t0: 35.9
+  audio:
+  - file: kirito_05.mp3
+    start: 0.0
+    end: 1.051
+    at: 0.0
+  - file: kirito_05.mp3
+    start: 1.051
+    end: 2.8
+    at: 1.25
 - id: c03_s015
   beat: '3.15'
   kind: dialogue
   lines:
   - 'Judge: You will.'
-  dur: 2.0
+  dur: 1.5
   shot: Extreme close-up, the judge's glitching mouth
   src: the hologram freezes on the last word and clicks off mid-sentence, leaving the room black.
   fx_note: the judge collapses into a single horizontal line of light, then a dot.
@@ -476,12 +584,19 @@
   - electric_power_off_click
   music: frame_job
   note: 'the judge collapses into a horizontal line of light, then a dot | out: match cut the dot -> a TV screen on Earth'
+  dur_plan: 2.0
+  t0: 39.1
+  audio:
+  - file: judge_02.mp3
+    start: 0.0
+    end: 0.88
+    at: 0.0
 - id: c03_s016
   beat: '3.16'
   kind: narrator
   lines:
   - Neither does anyone else on Earth.
-  dur: 3.0
+  dur: 1.5
   shot: Medium, a street TV on Earth
   src: in a bar, people watch the news without interest; one of them changes the channel.
   fx_note: 'the TV ticker: "TARTARUS? — NO RESULTS".'
@@ -507,12 +622,19 @@
   - ui_tv_channel_click
   music: frame_job
   note: the remote click flips the channel to his photo
+  dur_plan: 3.0
+  t0: 40.6
+  audio:
+  - file: n03.mp3
+    start: 28.415
+    end: 30.19
+    at: -0.42
 - id: c03_s017
   beat: '3.17'
   kind: narrator
   lines:
   - Officially, you died resisting arrest.
-  dur: 3.0
+  dur: 2.3
   shot: Close-up, the TV news
   src: his employee photo on the news with a black ribbon in the corner; a reporter's hologram mouths silently.
   fx_note: 'the TV caption: "HELIX EMPLOYEE KILLED RESISTING ARREST".'
@@ -534,12 +656,19 @@
   - news_muffled_voice
   music: frame_job
   note: 'his employee photo with a black ribbon in the corner | out: the screen goes black and reflects a starfield (match cut)'
+  dur_plan: 3.0
+  t0: 42.1
+  audio:
+  - file: n03.mp3
+    start: 30.19
+    end: 32.635
+    at: -0.15
 - id: c03_s018
   beat: '3.18'
   kind: narrator
   lines:
   - Unofficially, you're already leaving the solar system.
-  dur: 4.0
+  dur: 3.23
   shot: Wide, a transport ship tearing away from Earth
   src: a black transport ship fires its engines past the Moon, Mars streaking by in the corner. On its hull, the Helix logo (anchor 3).
   fx_note: speed lines; a white outline ghost of the solar system's orbits, the ship crossing them one after another.
@@ -560,11 +689,18 @@
   music: frame_job
   note: 'the black Helix transport (logo on the hull) tears past the Moon, Mars streaks in the corner; a white outline of the solar-system orbits,
     the ship crossing them one after another | out: push through a small round hull window'
+  dur_plan: 4.0
+  t0: 44.4
+  audio:
+  - file: n03.mp3
+    start: 32.635
+    end: 35.665
+    at: -0.0
 - id: c03_s019
   beat: '3.19'
   kind: action
   lines: []
-  dur: 2.0
+  dur: 1.4
   shot: Close-up through the round window, the hero's palms on the glass
   src: in a narrow cell, he presses both palms against the small round window. Earth shrinks to a blue dot; he slides sideways along the glass
     to keep it in view until it disappears behind the rim. He slowly sinks down onto the bench, hands still cuffed.
@@ -592,12 +728,14 @@
   music: last_view
   note: 'the chunk''s one wordless beat (last view of Earth): through the window, his breath fogs the glass around the dot | out: a baton bangs
     the door, screen-shake cut'
+  dur_plan: 2.0
+  t0: 47.63
 - id: c03_s020
   beat: '3.20'
   kind: dialogue
   lines:
   - 'Guard: Enjoy the view, Earthling. It''s the last one you''ll get.'
-  dur: 4.0
+  dur: 4.72
   shot: Medium, a guard at the cell door
   src: an armored guard bangs his baton on the bars. The hero springs up and grabs the bars; the guard jabs the baton through and he catches it
     in both cuffed hands. They wrestle for it for a second; the guard wrenches it free and laughs.
@@ -634,12 +772,23 @@
   - crowd_guard_laugh
   music: last_view
   note: 'the white arc along the baton swing | out: the guard slams the window shutter open, red light floods in (light wipe)'
+  dur_plan: 4.0
+  t0: 49.03
+  audio:
+  - file: guard_01.mp3
+    start: 0.0
+    end: 2.198
+    at: 0.0
+  - file: guard_01.mp3
+    start: 2.198
+    end: 4.32
+    at: 2.4
 - id: c03_s021
   beat: '3.21'
   kind: narrator
   lines:
   - Tartarus.
-  dur: 2.0
+  dur: 1.5
   shot: Extreme wide, the red star appears
   src: 'a dying red star rises in the window, and in front of it, a black cage-shaped station: the same image as the start of Part 1.'
   fx_note: 'white stencil letters on the station hull: "TARTARUS".'
@@ -658,12 +807,19 @@
   music: tartarus_drone
   note: 'through the porthole: the red star rises and in front of it the black cage station: the same image as c01_s001 | out: slow push toward
     the sphere'
+  dur_plan: 2.0
+  t0: 53.75
+  audio:
+  - file: n03.mp3
+    start: 35.665
+    end: 36.35
+    at: 0.0
 - id: c03_s022
   beat: '3.22'
   kind: narrator
   lines:
   - A prison built inside the gravity of an artificial black hole.
-  dur: 4.0
+  dur: 2.76
   shot: Wide, the station around the singularity
   src: around the black sphere, starlight bends like water. The transport is pulled into a curving path; the whole ship groans and leans.
   fx_note: a white outline ghost blueprint of the gravity well, a funnel of grid lines sinking into the sphere.
@@ -684,12 +840,19 @@
   music: tartarus_drone
   note: 'starlight bends like water around the sphere; the transport is pulled into a curving path and leans; BLUEPRINT explanation: a funnel
     of white grid lines sinking into the sphere (gravity well) | out: whip-pan to the star chart'
+  dur_plan: 4.0
+  t0: 55.25
+  audio:
+  - file: n03.mp3
+    start: 36.35
+    end: 39.92
+    at: -0.81
 - id: c03_s023
   beat: '3.23'
   kind: narrator
   lines:
   - Its location is classified.
-  dur: 3.0
+  dur: 1.69
   shot: Close-up, a navigation screen in the cockpit
   src: the pilot's star chart shows the station's coordinates; they black out one digit at a time.
   fx_note: '"LOCATION: ████████".'
@@ -706,12 +869,19 @@
   - ui_redact_beep
   music: tartarus_drone
   note: 'the pilot''s star chart: coordinates black out one digit at a time | out: the redaction bar expands and fills the frame'
+  dur_plan: 3.0
+  t0: 58.01
+  audio:
+  - file: n03.mp3
+    start: 39.92
+    end: 41.615
+    at: -0.0
 - id: c03_s024
   beat: '3.24'
   kind: narrator
   lines:
   - Its prisoners are some of the most dangerous beings in the known universe.
-  dur: 4.0
+  dur: 3.93
   shot: Hard cuts through the station's outer cell windows
   src: 'as the transport skims the hull, we flash past lit cell windows: a four-armed prisoner punches his door so hard it bulges; an insect prisoner
     chews through a bar; a rock-skinned prisoner headbutts a wall and the wall cracks.'
@@ -749,13 +919,20 @@
   music: tartarus_drone
   note: 'area hull_close: hard cuts through three windows as the transport skims the hull; wanted-poster tags on the windows | out: whip-pan back
     into the cell'
+  dur_plan: 4.0
+  t0: 59.7
+  audio:
+  - file: n03.mp3
+    start: 41.615
+    end: 45.545
+    at: 0.0
 - id: c03_s025
   beat: '3.25'
   kind: narrator
   lines:
   - But the walls aren't what keeps them inside.
   - Time is.
-  dur: 5.0
+  dur: 3.11
   shot: Medium inside the transport, a clock on the wall
   src: an ordinary wall clock ticks over the hero's bench. A guard pulls it down and hangs up the station clock in its place. The hero watches
     from the bench, chained.
@@ -790,12 +967,23 @@
   music: tartarus_drone
   note: 'a faint white outline of bars over the walls fades away while the clock stays sharp (line 2 "Time is." on the new clock) | out: push
     into the two clocks'
+  dur_plan: 5.0
+  t0: 63.63
+  audio:
+  - file: n03.mp3
+    start: 45.545
+    end: 47.78
+    at: 0.0
+  - file: n03.mp3
+    start: 47.78
+    end: 48.65
+    at: 2.24
 - id: c03_s026
   beat: '3.26'
   kind: narrator
   lines:
   - The singularity's field bends time the wrong way.
-  dur: 4.0
+  dur: 3.14
   shot: Close-up, the old clock in the guard's hand and the new clock on the wall
   src: in the guard's hand, the old clock ticks once. On the wall, the new clock's hand spins around and around in a blur.
   fx_note: the new clock's hand leaves a white motion trail.
@@ -820,12 +1008,19 @@
   music: tartarus_drone
   note: 'THE time image (BIBLE §1): old clock in the hand ticks once; the wall clock hand spins to a blur with a white trail | out: match cut
     the spinning hand -> calendars flipping'
+  dur_plan: 4.0
+  t0: 66.74
+  audio:
+  - file: n03.mp3
+    start: 48.65
+    end: 51.79
+    at: -0.0
 - id: c03_s027
   beat: '3.27'
   kind: narrator
   lines:
   - Every year that passes on Earth is twenty years in here.
-  dur: 4.0
+  dur: 3.32
   shot: Split frame, Earth calendar vs. station calendar
   src: a single Earth calendar page turns once; next to it a stack of station calendars flips like a deck shuffled by wind.
   fx_note: 'chalk on the cell floor between them: "1 YEAR = 20 YEARS". The station calendar counter rolls up to "20".'
@@ -851,12 +1046,19 @@
   music: tartarus_drone
   note: 'split frame: one Earth calendar page turns once; a stack of station calendars flips like a shuffled deck, counter rolls to 20; chalk
     on the cell floor between; sticker "Tartarus rule" (BIBLE §3.3) | out: particle wipe of calendar pages'
+  dur_plan: 4.0
+  t0: 69.88
+  audio:
+  - file: n03.mp3
+    start: 51.79
+    end: 55.11
+    at: -0.0
 - id: c03_s028
   beat: '3.28'
   kind: narrator
   lines:
   - And the prison's medical systems keep your body from aging, so you don't even get the mercy of growing old.
-  dur: 6.0
+  dur: 5.22
   shot: Close-up, the hero's face reflected in the window
   src: the pages settle and he sees his reflection in the window. Behind the glass, a medical scanner's blue light sweeps the cell and over him;
     his face stays the same while a white outline ghost of him ages beside it, wrinkling and stooping, then dissolving.
@@ -886,13 +1088,20 @@
   music: tartarus_drone
   note: 'a white outline ghost of him ages beside the reflection (wrinkles, stoop) and dissolves; the scanner screen keeps reading 22 (the rule,
     BIBLE §1) | out: the blue line sweeps across the lens (light wipe)'
+  dur_plan: 6.0
+  t0: 73.2
+  audio:
+  - file: n03.mp3
+    start: 55.11
+    end: 60.335
+    at: -0.0
 - id: c03_s029
   beat: '3.29'
   kind: narrator
   lines:
   - In Tartarus, "life sentence" isn't a figure of speech.
   - It means forever.
-  dur: 5.0
+  dur: 4.7
   shot: Close-up, his sentence stamped on the cell door
   src: the prisoner number "417" is stamped into the door plate by a machine arm, deep into the metal; next to it the sentence line ends in an
     infinity sign. He punches the door once; it doesn't even shake.
@@ -923,12 +1132,23 @@
   music: tartarus_drone
   note: 'a machine arm burns 417 deep into the door plate; "It means forever." lands on the ∞ | out: whip-pan out of the window to the docking
     bay'
+  dur_plan: 5.0
+  t0: 78.42
+  audio:
+  - file: n03.mp3
+    start: 60.335
+    end: 63.695
+    at: 0.0
+  - file: n03.mp3
+    start: 63.695
+    end: 65.035
+    at: 3.36
 - id: c03_s031
   beat: '3.31'
   kind: narrator
   lines:
   - Yesterday you asked the police to investigate a corporation.
-  dur: 4.8
+  dur: 2.89
   shot: Black, then a flash of the office
   src: 'in the dark, a split-second memory: him at his desk under the single lamp, pressing Send on the email.'
   fx_note: the memory is drawn in thin white outline only, like a ghost blueprint.
@@ -959,12 +1179,19 @@
     | then (outline_void): the white outline memory of c02_s035, then it shatters into particles'
   merged:
   - c03_s030
+  dur_plan: 4.8
+  t0: 83.12
+  audio:
+  - file: n03.mp3
+    start: 65.035
+    end: 67.92
+    at: 0.0
 - id: c03_s032
   beat: '3.32'
   kind: narrator
   lines:
   - Today you've been removed from the planet.
-  dur: 4.0
+  dur: 2.55
   shot: Medium, the transport ramp drops
   src: the ramp slams down and he is shoved out by two guards into blinding red light. He jerks free of one hand, stumbles, catches himself and
     stands straight on his own.
@@ -1001,3 +1228,10 @@
   music: tartarus_drone
   note: 'the ramp slams down into red light; impact frame 1 f on the chain snap (BIBLE §2 gap fix); he stands on the floor stencil | out: whip-pan
     up the walls of the intake hall as the camera rises over hundreds of cells (c04_s001)'
+  dur_plan: 4.0
+  t0: 86.01
+  audio:
+  - file: n03.mp3
+    start: 67.92
+    end: 70.27
+    at: -0.0
