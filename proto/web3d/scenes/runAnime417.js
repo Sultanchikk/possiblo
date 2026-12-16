@@ -23,22 +23,45 @@ vfx417(0,-1,V3(),0,false);atmosphere417(0,-1,V3());
 AnimeMotionConfig.actors.K.contacts=[];
 AnimeMotionConfig.actors.K.states.run={stepRate:1};
 
-// Swing path measured from the reference: after toe-off the knee drives forward and up
-// (shin hangs near vertical under a high knee), then the leg reaches and lands just ahead of the hip.
+// Running leg mechanics (user 2026-12-16: "study how it is done"; the landing leg must not lock straight).
+// Stance: the foot lands a little ahead of the hips on a slightly bent knee (~20 deg), the knee keeps
+// bending to ~40 deg at mid-stance (hips lowest), then the leg extends and the heel peels off (push-off).
+// Swing: the heel folds up behind, the thigh drives the knee forward, the shin unfolds forward and
+// pulls back a touch before the next contact. The swing path is keyed relative to the hips.
+function keyed417(keys,f){            // Catmull-Rom through [f,value] keys
+  let i=1;while(i<keys.length-1&&keys[i][0]<f)i++;
+  const [f0,v0]=keys[Math.max(0,i-2)],[f1,v1]=keys[i-1],[f2,v2]=keys[i],[f3,v3]=keys[Math.min(keys.length-1,i+1)];
+  const u=clamp((f-f1)/(f2-f1),0,1);
+  const m1=(v2-v0)/(f2-f0||1)*(f2-f1), m2=(v3-v1)/(f3-f1||1)*(f2-f1);
+  const u2=u*u,u3=u2*u;
+  return (2*u3-3*u2+1)*v1+(u3-2*u2+u)*m1+(-2*u3+3*u2)*v2+(u3-u2)*m2;
+}
 step417=function(t,route,side){
   const {kind,start,speed,x}=route;
-  const {period,stance,lift}=gait417[kind], stride=speed*period;
+  const {period,stance}=gait417[kind], stride=speed*period;
   const cycles=(t-start)/period+(side<0?.5:0);
   const u=cycles-Math.floor(cycles), swing=clamp((u-stance)/(1-stance),0,1);
-  const mark=x+speed*(t-start-u*period)+stride*stance*.48;
-  const drive=ss(Math.pow(swing,.72));                       // forward early: knee leads
-  const arch=Math.sin(Math.PI*Math.pow(swing,.82));          // peak a little after mid-swing
-  const forward=mark+drive*stride-.05*Math.sin(Math.PI*clamp(swing/.35,0,1));
-  const height=lift*arch;
-  const roll=.95*Math.sin(Math.PI*clamp(swing/.55,0,1))-.25*Math.sin(Math.PI*clamp((swing-.7)/.3,0,1));
+  const ahead=stride*stance*.48, behind=stride*stance-ahead;
+  let forward,height,roll;
+  if(u<stance){
+    const us=u/stance;                                       // 0 contact .. 1 toe-off
+    forward=x+speed*(t-start-u*period)+ahead;                // planted mark
+    height=.05*ease(us,.62,1);                               // heel peels up before toe-off
+    roll=-.22*(1-ease(us,0,.22))+.62*ease(us,.6,1);          // heel strike -> flat -> push-off
+  }else{
+    const hipX=x+speed*(t-start);
+    const L=route.lift??1;
+    forward=hipX+keyed417([[0,-behind],[.28,-behind-.05],[.52,-.02],[.78,ahead+.13],[.92,ahead+.05],[1,ahead]],swing);
+    height=L*keyed417([[0,.05],[.28,.24],[.52,.27],[.78,.13],[.92,.04],[1,0]],swing);
+    roll=keyed417([[0,.62],[.25,1.0],[.52,.45],[.8,-.12],[1,-.22]],swing);
+  }
   const toeClearance=Math.max(0,.155*Math.sin(roll)+.074*(Math.cos(roll)-1));
-  return {u,roll,point:V3(forward,side*(.075+.015*arch),DIM.ank+Math.max(toeClearance,height))};
+  const arch=u<stance?0:Math.sin(Math.PI*swing);
+  return {u,roll,point:V3(forward,side*(.075+.012*arch),DIM.ank+Math.max(toeClearance,height))};
 };
+// Hip height over one step (0 = a foot lands): a little dip on landing, lowest at mid-stance,
+// rising through push-off to a short flight peak. Values give ~20 deg knee at contact, ~40 at mid-stance.
+const hipKeys417=[[0,.888],[.36,.872],[.72,.897],[.86,.906],[1,.888]];
 
 // Loose clothing (user 2026-12-16: the shirt should hang on him, not read as part of the body).
 // Wider hem, hem and sleeves trail the body and settle a beat after each footfall.
@@ -65,7 +88,8 @@ locomotion417=function(base,t,route){
   const lean=run?RUNA.lean+.05*bounce:.053+.012*bounce;
   const roll=(run?RUNA.roll:.042)*Math.sin(phase-.22);
   if(w>0){
-    const height=run?RUNA.height-RUNA.bounce*bounce:.885-.017*bounce;
+    const stepF=((t-route.start)/(cfg.period/2))%1;
+    const height=run?keyed417(hipKeys417,stepF):.885-.017*bounce;
     const load=Math.cos(phase-Math.PI*cfg.stance);
     const lateral=active?(run?body.runShift*2.2:body.walkShift)*load:(run?.018:.031)*Math.sin(phase+.13);
     const push=active?body.drive*(run?1:.45)*Math.sin(2*phase-2*Math.PI*cfg.stance):0;
