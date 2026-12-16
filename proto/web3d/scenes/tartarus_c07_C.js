@@ -57,7 +57,7 @@ function bagsPost(T, o = {}) {
 }
 // ---------------------------------------------------------------- s014 (30.11-31.61) over his shoulder: the three walk out of the corridor dust in a line, footsteps fall into one rhythm
 SH.c07_s014 = (T, u) => {
-  CE.light(T, { back: 12, fog: .022 }); CE.doors(0);
+  CE.light(T, { back: 12, fog: .016, mouth: .75 }); CE.doors(0);
   use(K, K_P.x, K_P.y, -Math.PI / 2, [[0, standK()], [31.38, standK()], [31.55, standK({ hyw: .9, twist: .4 }), 'snap']]); K.face = 'serious';
   const walkIn = (a, P, x0, t0, n, step, dt, base) => { const yaw = yawTo(V3(P.x, -3.0, 0), P); use(a, P.x, -3.0, yaw, tkWalk(t0, 0, n, step, dt, base)); a.root.position.x = P.x; };
   walkIn(KA, KA_P, 0, 29.95, 6, .6, .42, { hz: .9, LH: [.04, .25, .66], RH: [.1, -.2, 1.25], cR: 1 }); KA.face = 'normal, level, grim';
@@ -69,7 +69,7 @@ SH.c07_s014 = (T, u) => {
 };
 // ---------------------------------------------------------------- s015 (31.61-33.17) reverse: "What are you doing?" Nox's bag drops with a clank of tools
 SH.c07_s015 = (T, u) => {
-  CE.light(T, { back: 18 }); CE.doors(0);
+  CE.light(T, { back: 18, mouth: .8 }); CE.doors(0);
   const tDrop = wt('doing', 32.4);
   use(K, K_P.x, K_P.y, -Math.PI / 2, [[0, standK({ hp: 0 })]]); K.face = KF.sample(T);
   threeStand(T, { nx: [[0, tkAt(0, { hz: .9, LH: [.1, .26, .7], RH: [.05, -.26, .72], cR: 1, idle: 1 })], [tDrop, tkAt(0, { hz: .88, LH: [.1, .26, .7], RH: [.2, -.3, .62], cR: 0, idle: 1 }), 'snap']] });
@@ -78,7 +78,7 @@ SH.c07_s015 = (T, u) => {
 };
 // ---------------------------------------------------------------- s016 (33.17-40.53) close on Nox, camera bobbing: slips fanned like a winning hand, APPROVED ticks, the wrench juggled; he flicks one slip at Kirito
 SH.c07_s016 = (T, u) => {
-  CE.light(T, { back: 5 }); CE.doors(0);
+  CE.light(T, { back: 5, mouth: .55 }); CE.doors(0);
   const tFlick = 40.2, nxB = { hz: .9, lean: .05, hp: .25, LH: [.3, .1, 1.08], cL: .4, RH: [.22, -.22, .95], cR: .8, idle: 1 };
   threeStand(T, { nx: [[0, tkAt(0, nxB)], [36.4, tkAt(0, { ...nxB, RH: [.25, -.22, 1.2] }), 'out'], [36.7, tkAt(0, nxB), 'out'], [37.6, tkAt(0, { ...nxB, RH: [.25, -.22, 1.25] }), 'out'], [37.9, tkAt(0, nxB), 'out'], [tFlick - .15, tkAt(0, { ...nxB, LH: [.15, .2, 1.0] })], [tFlick, tkAt(0, { ...nxB, LH: [.5, .05, 1.15], cL: .1 }), 'snap']], nxFace: T < 35.1 ? 'normal, level, smirk' : 'normal, raised, dash' });
   NX.live.gaze = [0, -.6]; NX.wrenchAt = 'R';

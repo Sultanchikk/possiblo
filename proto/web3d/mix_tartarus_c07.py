@@ -200,9 +200,9 @@ idx = np.arange(N)
 env = ((c[np.minimum(N, idx + k // 2)] - c[np.maximum(0, idx - k // 2)]) / k).astype(np.float32)
 duck = 1 - .8 * np.clip(env * 2, 0, 1)
 bed *= duck[:, None]
-sfx *= (1 - .25 * np.clip(env * 2, 0, 1))[:, None]   # event hits stay crisp under lines; the bed ducks hard
+sfx *= (1 - .45 * np.clip(env * 2, 0, 1))[:, None]   # event hits stay crisp under lines; the bed ducks hard
 
-mix = voice * 1.25 + sfx * .7 + bed * .3   # user 2026-12-16: lines louder, background quieter
+mix = voice * 1.4 + sfx * .55 + bed * .22   # user 2026-12-16 (via c05): quieter SFX and bed
 mix /= max(1.0, np.abs(mix).max() / .95)
 
 if __name__ == '__main__':
@@ -219,7 +219,7 @@ if __name__ == '__main__':
     out = mix.copy()
     for _ in range(3):   # the soft clip lowers loudness a little: iterate the gain
         out = mix * 10 ** ((-14 - lufs(mix)) / 20) if _ == 0 else out * 10 ** ((-14 - lufs(out)) / 20)
-        t, c = .5, .7; a_ = np.abs(out); k = a_ > t
+        t, c = .45, .62; a_ = np.abs(out); k = a_ > t
         out[k] = np.sign(out[k]) * (t + (c - t) * np.tanh((a_[k] - t) / (c - t)))
     raw.write_bytes(out.astype(np.float32).tobytes())
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', sys.argv[1], '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', str(raw),

@@ -38,7 +38,7 @@ function cargoElevator() {
   mkWall(3, 2.6, [0, -4, 4.7], [Math.PI / 2, Math.PI, 0]);
   const ceil = add(new THREE.Mesh(new THREE.PlaneGeometry(12, 8), dark)); ceil.position.z = 6; ceil.rotation.x = Math.PI;
   // the corridor mouth behind (white backlight)
-  const mouth = add(new THREE.Mesh(new THREE.PlaneGeometry(3, 3.4), new THREE.MeshBasicMaterial({ color: hex('#fff4e6').multiplyScalar(1.4), toneMapped: false }))); mouth.position.set(0, -4.6, 1.7); mouth.rotation.set(-Math.PI / 2, 0, Math.PI); mouth.layers.enable(2);
+  const mouth = add(new THREE.Mesh(new THREE.PlaneGeometry(3, 3.4), new THREE.MeshBasicMaterial({ color: hex('#fff4e6').multiplyScalar(1.4), toneMapped: false }))); S.mouth = mouth; mouth.position.set(0, -4.6, 1.7); mouth.rotation.set(-Math.PI / 2, 0, Math.PI); mouth.layers.enable(2);
   S.back = new THREE.SpotLight(hex('#fff2e0'), 0, 14, .7, .5, 1.2); S.back.position.set(0, -4.4, 2.2); S.back.target.position.set(0, 2, 1.2); add(S.back); add(S.back.target);
   // the car: interior box, a red-glowing grate floor, a scissor gate, two sliding doors; the threshold gap glows red
   const car = new THREE.Group(); add(car); car.position.set(0, 4, 0);
@@ -102,7 +102,7 @@ function cargoElevator() {
   // ---------------------------------------------------------------- light
   S.light = (t, o = {}) => {
     scene.background = hex('#140a08'); scene.fog = scene.fog && scene.fog.isFogExp2 ? scene.fog : new THREE.FogExp2(hex('#4a2418'), .03); scene.fog.color.set('#4a2418'); scene.fog.density = o.fog ?? .028;
-    S.red.intensity = (o.red ?? 7) * (1 + .12 * Math.sin(t * 4.1)); S.cageL.intensity = o.cage ?? 16; S.back.intensity = o.back ?? 0; S.lamp.intensity = o.lamp ?? 3;
+    S.red.intensity = (o.red ?? 7) * (1 + .12 * Math.sin(t * 4.1)); S.cageL.intensity = o.cage ?? 16; S.back.intensity = o.back ?? 0; S.mouth.material.color.set('#fff4e6').multiplyScalar(o.mouth ?? 1.4); S.lamp.intensity = o.lamp ?? 3;
     S.btn.visible = (o.blink ? Math.sin(t * 12) > 0 : true); S.dust.rotation.z = t * .01; S.dust.position.z = -.05 * Math.sin(t * .4);
     tkLook(o.base || '#fff0e2', o.shade || [.52, .46, .52], .15);
   };
