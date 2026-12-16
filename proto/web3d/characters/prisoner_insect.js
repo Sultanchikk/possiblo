@@ -58,7 +58,10 @@ function prisonerInsect417(id, opt = {}) {
       const buzz = a.buzz ?? 0, flap = buzz > 0 ? Math.sin(t * 2 * Math.PI * 14.7) : 0;   // 14.7 Hz aliases on 30 fps into a visible flutter
       o.wings.forEach((m, i) => { const sd = i % 2 ? -1 : 1, up = i < 2 ? .15 : -.1; m.position.copy(J.neck.clone().add(ap(J.Mc, -.15, sd * .04, -.12 + up)));
         m.quaternion.setFromRotationMatrix(mul(J.Mc, Rz(sd * (2.6 - .35 * buzz * flap)), Rx(sd * (.3 + .9 * buzz * (.5 + .5 * flap))), Ry(-up * 2)));
-        m.material.opacity = 1 - .45 * buzz; });
+        m.material.opacity = 1 - .45 * buzz;
+        if (a.swat != null && i === (a.swatSide > 0 ? 0 : 1)) {   // c04_s014: one wing swings forward round the body like a blade (a.swat 0 back .. 1 forward), grown to full span
+          m.quaternion.setFromRotationMatrix(mul(J.Mc, Rz(sd * (2.6 - 2.45 * a.swat)), Rx(sd * (.25 - .2 * a.swat)), Ry(.05))); m.scale.setScalar(2.4); m.material.opacity = 1; }
+        else m.scale.setScalar(1); });
       for (const [s, sd] of [['L', 1], ['R', -1]]) {
         const sh = J['sh' + s], el = J['el' + s], wr = J['wr' + s], d = d0(wr.clone().sub(el));
         segPlace(o['ua' + s], sh, el); segPlace(o['fa' + s], el, wr); along(o['spur' + s], el.clone().lerp(wr, .4), el.clone().lerp(wr, .4).add(ap(J.Mc, -.06, sd * .03, .05)));

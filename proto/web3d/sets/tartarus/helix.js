@@ -62,7 +62,7 @@ function helixTopSet() {
   return SK.build('helix_top_floor', root => {
     const { T, mat, col, B, sign, rep } = SK, r = rng(91);
     // hall along +X: x -2..26, y -1.6..1.6; Director's door at the far end on the right wall (y = +1.6, x = 18); side door (security) at x = 9, y = -1.6
-    const marble = mat(rep(T.marble('#e6e4e0', '#8a8680', 92, 4), 7, 1), '#7a7a80', { rim: .2 }); marble.transparent = true; marble.opacity = .86; marble.depthWrite = false;
+    const marble = mat(rep(T.marble('#e6e4e0', '#8a8680', 92, 4), 7, 1), '#7a7a80', { rim: .2 }); marble.transparent = true; marble.opacity = .95;   // matte floor, only a faint reflection marble.depthWrite = false;
     const refl = new Reflector(new THREE.PlaneGeometry(30, 3.2), { textureWidth: 1024, textureHeight: 256, color: 0x9a9aa0, clipBias: .003 }); refl.position.set(12, 0, -.004); refl.userData.mirror = true; scene.add(refl);
     const fl = new THREE.Mesh(new THREE.PlaneGeometry(30, 3.2), marble); fl.position.set(12, 0, 0); scene.add(fl);
     B(30, 3.2, .05, col('#e8eaee', '#8a8e96'), [12, 0, 3.0]);

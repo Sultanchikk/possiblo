@@ -30,11 +30,27 @@ globalThis.DBG = false; globalThis.TOPV = false;
 //#include sets/tartarus/street.js
 //#include sets/tartarus/helix.js
 //#include src/vehicles/Fleet.js
+//#include characters/tartarus417_kit.js
+//#include lib/tartarusVFX417.js
 const FX = (await import('/lib/fx.js')).makeFX({ THREE, g, W, H, cam, gl, scene, cv }); await FX.ready;
 const SYNC = SYNC_TARTARUS_C02, DURC = SYNC.duration;
 K_BLIND = false; K_BAND = false; CALM = 1; SMEAR_MIN = 9;
+// the Tartarus flat look (lead brief, user 2026-12-16): dark ink, crisp outlines, rim capped by tkLook every frame, Sobel creases, light grain; set before any material
+INKC.set('#0E1015'); anime.outline = .0065; anime.edge = .9; anime.grain = .026; anime.bloom = .4; anime.rim = 1;
 cam.far = 600; cam.updateProjectionMatrix();
-const finish = compose417(W, H);
+const finish = compose417(W, H), paperFx = vfxPaper(W, H);
+const PUFF = vfxCombo(90, 300), SPK = vfxSparks(400), GLS = vfxGlass(300);   // toon smoke (opaque 2-tone, inked), sparks, glass (lib/tartarusVFX417.js)
+// hit-stop: the story clock holds `n` frames at the contact time tc, then runs on (late by n frames)
+const hitStop = (tc, n = 3) => t => t < tc ? t : t < tc + n / 30 ? tc : t - n / 30;
+const camShake = (k, amp) => k < 0 || k > .3 ? V3() : V3(Math.sin(k * 120), Math.cos(k * 97) * .6, Math.sin(k * 83 + 1) * .5).multiplyScalar(amp * (1 - k / .3));
+// impact frame (2 frames at contact): black-and-white silhouette with radial lines toward the contact point; no rings
+function hitFrame(cx, cy, invert = true, seed = 1) {
+  g.save(); g.globalCompositeOperation = 'saturation'; g.fillStyle = '#808080'; g.fillRect(0, 0, W, H);
+  g.globalCompositeOperation = 'source-over'; const img = g.getImageData(0, 0, W, H), D = img.data; let mean = 0; for (let i = 0; i < D.length; i += 64) mean += D[i]; mean /= D.length / 64;
+  for (let i = 0; i < D.length; i += 4) { const v = D[i] > mean * .78 ? 255 : 0, o = invert ? 255 - v : v; D[i] = D[i + 1] = D[i + 2] = o; }
+  g.putImageData(img, 0, 0); const r = rng(seed); g.fillStyle = invert ? '#000' : '#fff';
+  for (let k = 0; k < 70; k++) { const a = r() * Math.PI * 2, da = .004 + r() * .012, r0 = (.12 + r() * .25) * W; g.beginPath(); g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); g.lineTo(cx + Math.cos(a - da) * W * 1.2, cy + Math.sin(a - da) * W * 1.2); g.lineTo(cx + Math.cos(a + da) * W * 1.2, cy + Math.sin(a + da) * W * 1.2); g.fill(); }
+  g.restore(); }
 const ease = (x, a, b) => ss(clamp((x - a) / (b - a), 0, 1));
 const outE = u => 1 - (1 - clamp(u, 0, 1)) ** 3;
 const spring = u => FaceActing417.spring(clamp(u, 0, 1));
@@ -55,11 +71,18 @@ FACES.director.add(78.44, 'normal, level, grim').add(85.9, 'happy, level, smile'
 FACES.old_woman.add(29.0, 'normal, sad, dash').add(31.2, 'closed, sad, smile').add(31.6, 'normal, sad, dash');
 
 // ================================================================ cast (every role is a full build: characters/<id>.js)
-const KH = kirito417('KH', 'hoodie', t => KF.sample(t)), KO = kirito417('K', 'office', t => KF.sample(t)), KS = kirito417('KS', 'office_slept', t => KF.sample(t));
+// live pupils (user 2026-12-16): held glances that jump in 2 frames (saccades), seeded per 0.5-1.3 s step; gaze, gazeY in eye radii
+const hash01 = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+function saccade(t) { let t0 = 0, i = 0; while (true) { const d = .5 + .8 * hash01(i * 3 + 1); if (t0 + d > t) break; t0 += d; i++; }
+  const at = k => k < 0 ? [0, 0] : [(hash01(k * 3 + 2) - .5) * .5, (hash01(k * 3 + 3) - .5) * .28], a = at(i - 1), b = at(i), u = Math.min(1, (t - t0) / .066);
+  return { gaze: a[0] + (b[0] - a[0]) * u, gazeY: a[1] + (b[1] - a[1]) * u }; }
+const KFL = t => Object.assign(KF.sample(t), saccade(t));
+const KH = kirito417('KH', 'hoodie', KFL), KO = kirito417('K', 'office', KFL), KS = kirito417('KS', 'office_slept', KFL);
 const DIR = director417('D'), BRK = broker417('B'), SUP = supervisor417('S'), PHA = pharmacist417('F'), OLD = oldWoman417('W'), SCI = scientist417('SC'), ANC = anchor417('AN');
 const OFF = officer417('O'), SWAT = [0, 1, 2, 3, 4].map(i => swat417('SW' + i, i)), SEC = [helixSecurity417('H0', 0), helixSecurity417('H1', 1)];
 const COM = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => commuter417('C' + i, i)), FAT = father417('FA'), KID = kid417('KD');
 const ALL = [KH, KO, KS, DIR, BRK, SUP, PHA, OLD, SCI, ANC, OFF, ...SWAT, ...SEC, ...COM, FAT, KID];
+for (const a of ALL) a.root.traverse(m => { if (m.isMesh && !m.material.transparent && m.material.side !== THREE.BackSide) m.layers.enable(1); });   // crease lines inside silhouettes
 DIR.faceAt = t => FACES.director.sample(t); BRK.faceAt = t => FACES.broker.sample(t); SUP.faceAt = t => FACES.supervisor.sample(t); PHA.faceAt = t => FACES.pharmacist.sample(t);
 OLD.faceAt = t => FACES.old_woman.sample(t); OFF.faceAt = t => FACES.officer.sample(t); SCI.faceAt = t => FACES.scientist.sample(t);
 const ANF = new FaceActing417(SYNC, 'anchor', { keys: [{ t: 0, face: 'normal, level, smile' }, { t: 15.0, face: 'normal, raised, dash' }] }); ANC.faceAt = t => { const s = ANF.sample(t); s.mouth = Math.sin(t * 17) > .1 ? { mouth: 'o', mw: .016, mh: .009 } : null; return s; };
@@ -294,7 +317,7 @@ SD.c02_s001 = { sets: ['apt'], cast: [KH], light: 'dawn',
     if (u > 1.2 && u < 2.9) { const path = []; for (let i = 0; i <= 40; i++) { const k = i / 40 * .82, b = [V3(.68, 2.26, .5), V3(.85, 1.98, 0), V3(.95, 2.2, 0), V3(1.0, 2.32, 0)];
         let p; if (k < .32) { const v = k / .32; p = b[0].clone().lerp(b[1], v); p.z = lerp(.5, 0, v * v) + .25 * Math.sin(Math.PI * v); } else if (k < .62) { const v = (k - .32) / .3; p = b[1].clone().lerp(b[2], v); p.z = .22 * Math.sin(Math.PI * v); } else { const v = (k - .62) / .2; p = b[2].clone().lerp(b[3], v); p.z = .07 * Math.sin(Math.PI * v); }
         path.push(p.add(V3(0, 0, .05))); }
-      g.save(); g.globalAlpha = 1 - ease(u, 2.5, 2.9); g.setLineDash([14, 12]); ghost(path, ease(u, 1.2, 2.05), false, 4); g.restore(); }
+      g.save(); g.globalAlpha = 1 - ease(u, 2.5, 2.9); ghost(path, ease(u, 1.2, 2.05), false, 4); g.restore(); }
     if (u > 3.96) { const k = ease(u, 3.96, 4.07); g.save(); g.fillStyle = '#3a4050'; g.beginPath(); g.ellipse(W / 2, H / 2 + (1 - k) * H, W * (.2 + .8 * k), H * (.2 + .9 * k), .2, 0, 7); g.fill(); g.restore(); }   // body wipe: the blanket hits the lens
   } };
 // ---- s002: "You're twenty-two." bathroom mirror, brushing and buttoning; fog "22"
@@ -325,15 +348,15 @@ SD.c02_s003 = { ride: true, sets: ['st'], cast: [KO, ...COM.slice(0, 6)], light:
   frame(u, t, sh) {
     if (u < .62) { const J = rig('K', story(t)), b = KO.o.badge.getWorldPosition(V3()); KO.o.badge.rotation.y = Math.sin(u * 14) * .6; return { eye: b.clone().add(V3(.32, -.18, .02)), tgt: b, lens: 46 }; }
     const hip = rig('K', story(t)).hip, kx = hip.x, w = ease(u, .62, .8);
-    if (u < 1.75) return { eye: V3(-3.5, -6.5, 4.8), tgt: V3(4, 6, 6.5), lens: 17 + 3 * (1 - w), roll: (1 - w) * .2, speed: .3 };
-    return { eye: V3(kx + 4.5, 3.55, 1.3), tgt: V3(kx - .3, 5.1, 1.35), lens: 22, speed: .55 * (1 - ease(u, 2.8, 3.1)) };
+    if (u < 1.75) return { eye: V3(-3.5, -6.5, 4.8), tgt: V3(9, 10, 9 + 4 * w), lens: 29.4, noDolly: true, roll: (1 - w) * .2, speed: .3 * (1 - ease(u, .82, .92)) };
+    return { eye: V3(kx + 4.5, 3.55, 1.3), tgt: V3(kx - .3, 5.1, 1.35), lens: 22, speed: 0 };
   },
   post(u, t, sh) {
     if (u > .58 && u < .8) { const src = FX; g.save(); g.globalAlpha = .7; g.filter = 'blur(18px)'; g.drawImage(cv, -60, 0, W + 120, H); g.restore(); }
     if (u > .9) { const tw = ST.root.userData.tower, c0 = V3(14, 13, 0), k = ease(u, 1.1, 2.4), Hh = 150;   // the tower's height laid down along the street as a white outline
       const pts = [c0.clone(), c0.clone().add(V3(0, 0, Hh)), c0.clone().add(V3(13, 0, Hh)), c0.clone().add(V3(13, 0, 0))]; ghost(pts, k, false, 3);
       if (u > 1.6) { const tv = toXY(V3(14, 13, 40)); chalk('HELIX DYNAMICS', tv[0] - 180, 120, ease(u, 1.7, 2.3), 46, 0); } }
-    if (u > .8 && u < 2.9) FX.windLines(t, [0, H * .35, W, H * .4], { color: 'rgba(255,255,255,.6)' });
+    if (u > .8 && u < 1.1) FX.windLines(t, [0, H * .35, W, H * .4], { color: 'rgba(255,255,255,.6)' });   // speed lines only 0.3 s on the dash
   } };
 // ---- s004: three identical payslips; the newest slapped on; chalk +0% x3
 SD.c02_s004 = { sets: ['apt'], cast: [KO], light: 'dawn',
@@ -597,11 +620,16 @@ SD.c02_s031 = { contact: [['K', 'H1']], sets: ['top'], cast: [KO, ...SEC], light
       H1: at0(sh, [[0, stand(0, 0, { lean: .1 })], [.35, stand(0, 0, { lean: .1 })], [.6, stand(.4, 0, { lean: .3, LH: [.5, .2, 1.25], RH: [.5, -.2, 1.25], cL: .6, cR: .6 }), 'out'], [.78, stand(.4, 0, { lean: .3, LH: [.5, .2, 1.25], RH: [.5, -.2, 1.25] })],
         [.98, stand(-.45, 0, { lean: -.7, hz: .7, hp: .5, LH: [-.2, .5, 1.5], RH: [-.2, -.5, 1.5], cL: 0, cR: 0 }), 'out'], [1.55, stand(-.65, 0, { lean: -.5, hz: .45, hp: .35, LH: [-.3, .45, .7], RH: [-.3, -.45, .7] })]]) }; },
   pre(u) { TP.root.userData.sideDoor.rotation.z = -1.6 * ease(u, .15, .32); TP.root.userData.alarm.intensity = 25 * (.5 + .5 * Math.sin(T_NOW * 12)); },
-  frame(u, t) { const hip = rig('K', story(t)).hip; return { eye: V3(Math.min(hip.x, 21.5) - 2.0, 1.35, 1.5), tgt: V3(Math.min(hip.x, 21.5) + 1.5, -.9, 1.0), lens: 16, speed: .45 }; },
-  post(u, t, sh) { if (u > .78 && u < 1.0) FX.impactFrame(t, { t0: sh.t0 + .8, at: V3(22.66, -1.0, 1.36) });
+  story: sh => hitStop(sh.t0 + .78, 3),   // the palm meets the alarm on the exact frame: 3-frame hit-stop
+  vfx(u, t, sh) { const k = u - .78, at = V3(22.72, -.93, 1.36);
+    SPK.emit(k, at, { count: 70, speed: 5, cone: .9, dir: V3(-.3, -1, .4), life: .6, streak: .04, seed: 31 });
+    GLS.emit(k, at, { count: 60, speed: 2.4, scale: .9, floor: .01, seed: 32 });
+    PUFF.clump(k - .02, at.clone().add(V3(-.05, -.05, 0)), { count: 6, r: .35, size: .09, life: .55, seed: 33 }); },
+  frame(u, t, sh) { const hip = rig('K', story(t)).hip; return { eye: V3(Math.min(hip.x, 21.5) - 2.0, 1.35, 1.5).add(camShake(u - .78, .05)), tgt: V3(Math.min(hip.x, 21.5) + 1.5, -.9, 1.0), lens: 16, speed: .45 * (1 - ease(u, .2, .3)) }; },
+  post(u, t, sh) { if (u >= .78 && u < .78 + 2 / 30) { const c = toXY(V3(22.72, -.93, 1.36)); hitFrame(c[0], c[1], false, 7); }
     if (u > .95) { const c = toXY(V3(22.6, -1.58, 1.3)); g.save(); g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 3; const r = rng(7), k = ease(u, .95, 1.15); for (let i = 0; i < 14; i++) { const a = r() * 6.283; let x = c[0], y = c[1]; g.beginPath(); g.moveTo(x, y); for (let j = 0; j < 5; j++) { x += Math.cos(a + (r() - .5) * .5) * 50 * k; y += Math.sin(a + (r() - .5) * .5) * 50 * k; g.lineTo(x, y); } g.stroke(); }
-      for (let rr = 1; rr < 4; rr++) { g.beginPath(); g.arc(c[0], c[1], rr * 60 * k, 0, 6.283); g.stroke(); } g.restore(); }
-    if (u < .5) { const pts = []; for (let i = 0; i <= 20; i++) { const x = 20.0 + i * .24; pts.push(V3(x, .1 - .4 * Math.sin(i / 20 * Math.PI) * (i > 10 ? 1 : 0), .9 - .3 * Math.sin(i / 20 * Math.PI))); } g.save(); g.setLineDash([12, 10]); ghost(pts, ease(u, 0, .45), false, 3); g.restore(); } } };
+      g.restore(); }
+    if (u < .5) { const pts = []; for (let i = 0; i <= 20; i++) { const x = 20.0 + i * .24; pts.push(V3(x, .1 - .4 * Math.sin(i / 20 * Math.PI) * (i > 10 ? 1 : 0), .9 - .3 * Math.sin(i / 20 * Math.PI))); } g.save(); ghost(pts, ease(u, 0, .45), false, 3); g.restore(); } } };
 // ---- s033: CCTV freezes his face, IDENTIFIED; in the hall he slams the emergency exit open shoulder-first into the rain
 SD.c02_s033 = { sets: ['top'], cast: [KO], light: 'alarm',
   init(sh) { home(KO, V3(23.4, -.05, 0), 0);
@@ -611,8 +639,11 @@ SD.c02_s033 = { sets: ['top'], cast: [KO], light: 'alarm',
   pre(u) { TP.root.userData.alarm.intensity = 25 * (.5 + .5 * Math.sin(T_NOW * 12)); TP.root.userData.exitDoor.rotation.z = u > 1.25 ? -1.3 * outE((u - 1.25) / .15) : 0; },
   frame(u, t) { if (u < .66) { const mon = TP.root.userData.guardRoom.children.find(m => m.material && m.material.map === TP.root.userData.monTex); if (mon) mon.material.map = CRT.texture;
       return { eye: V3(22.8, -3.25, 1.32), tgt: V3(22.8, -4.2, 1.3), lens: 34, cctv: true }; }
-    return { eye: V3(23.6, .95, 1.45), tgt: V3(25.8, -.3, 1.15), lens: 22, speed: .35 }; },
+    return { eye: V3(23.6, .95, 1.45).add(camShake(u - 1.25, .07)), tgt: V3(25.8, -.3, 1.15), lens: 22, speed: u > 1.25 && u < 1.55 ? .4 : 0 }; },
+  story: sh => hitStop(sh.t0 + 1.25, 3),   // shoulder meets the exit bar on the exact frame
+  vfx(u) { PUFF.clump(u - 1.25, V3(25.4, -.5, 1.2), { count: 6, r: .3, size: .055, life: .5, seed: 51 }); SPK.emit(u - 1.25, V3(25.35, -.45, 1.05), { count: 30, speed: 3, cone: .7, dir: V3(1, -.3, .3), life: .4, seed: 52 }); },
   post(u, t, sh) { if (u < .66) { stamp('IDENTIFIED', W * .5, H * .52, u - .25, 130, -.06); }
+    if (u >= 1.25 && u < 1.25 + 2 / 30) { const c = toXY(V3(25.35, -.45, 1.15)); hitFrame(c[0], c[1], false, 13); }
     if (u > 1.3) { g.save(); g.globalAlpha = .55; g.strokeStyle = '#cfe0ff'; g.lineWidth = 2; const r = rng(Math.floor(t * 30)); const d = toXY(V3(26, 0, 1.1)); for (let i = 0; i < 70; i++) { const x = d[0] - 120 + r() * 420, y = r() * H; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 8, y + 40); g.stroke(); } g.restore(); } } };
 // ---- s035: night; he types to the police, attaches, sends; UPLOADING... SENT; his shoulders drop for the first time all day
 SD.c02_s035 = { sets: ['apt'], cast: [KO], light: 'night',
@@ -654,7 +685,7 @@ SD.c02_s038 = { sets: ['apt'], cast: [KS, ...SQUAD], light: 'raid',
     const [Bk] = steps(.3, 0, 4, -.25, .55, false, { LH: [.18, .3, 1.55], RH: [.18, -.3, 1.55], cL: 0, cR: 0, hp: .05, lean: -.08 });
     sh.K = { KS: at0(sh, [[0, up], ...Bk, [3.44, stand(-1.0, 0, { hp: .08, lean: -.12, LH: [.14, .32, 1.6], RH: [.14, -.32, 1.6], cL: 0, cR: 0, LF: [-.95, .11], RF: [-1.05, -.11] })]]) };
     squadKeys(sh, 'hold'); SQUAD.forEach((c, i) => { const e = sh['end' + c.who]; const aim = { LH: [.55, -.02, 1.22], RH: [.25, -.12, 1.15], cL: .8, cR: .9, lean: .12, hp: .05, noLife: true }; const adv = [2, 2, 0, 2, 0, 0][i]; const [Wk] = steps(.3 + i * .1, e, adv, .25, .5, false, aim); sh.K[c.who] = at0(sh, [[0, stand(e, 0, aim)], ...Wk]); }); },
-  frame(u, t) { const h = headOf(KS); return { eye: V3(1.8, 1.7, 1.62), tgt: h.clone().add(V3(.1, -.35, -.3)), lens: 24 }; } };
+  frame(u, t) { const h = headOf(KS); return { eye: V3(1.8, 1.7, 1.62), tgt: h.clone().add(V3(.1, -.35, -.3)), lens: 29.4, noDolly: true }; } };
 // ---- s039: "They know.": slammed to the floor; the clock bounces off the nightstand by his face; the silver patch on the officer's sleeve
 SD.c02_s039 = { noDots: true, contact: [['KS', 'O']], sets: ['apt'], cast: [KS, OFF], light: 'raid',
   init(sh) { home(KS, V3(1.55, 2.02, 0), Math.PI); home(OFF, V3(1.92, 1.72, 0), Math.PI - .5);
@@ -664,8 +695,12 @@ SD.c02_s039 = { noDots: true, contact: [['KS', 'O']], sets: ['apt'], cast: [KS, 
   frame(u, t, sh) { const c = A.root.userData.clock; const k = u - .14; let p = V3(.68, 2.26, .5), rz = 0;
     if (k > 0) { if (k < .3) { const v = k / .3; p = V3(.68, 2.26, .5).lerp(V3(.6, 1.9, 0), v); p.z = lerp(.5, 0, v * v) + .15 * Math.sin(Math.PI * v); rz = v * 3; } else if (k < .5) { const v = (k - .3) / .2; p = V3(.6, 1.9, 0).lerp(V3(.55, 1.78, 0), v); p.z = .08 * Math.sin(Math.PI * v); rz = 3 + v; } else { p = V3(.55, 1.78, 0); rz = 4; } }
     c.position.copy(p); c.rotation.set(0, 0, rz); apartmentClock(A, '6:01');
-    { const h = headOf(KS); return { eye: h.clone().add(V3(-.05, -.75, .04)), tgt: h.clone().add(V3(.15, 0, 0)), lens: 26 }; } },
-  post(u, t, sh) { if (u > .1 && u < .7) FX.impactFrame(t, { t0: sh.t0 + .12, at: V3(1.0, 2.05, .1), shake: 16 }); } };
+    { const h = headOf(KS); return { eye: h.clone().add(V3(-.12, -.82, .2)).add(camShake(u - .12, .06)).add(camShake(u - .44, .015)), tgt: h.clone().add(V3(.32, .04, -.04)), lens: 29.4, noDolly: true }; } },
+  story: sh => hitStop(sh.t0 + .12, 3),   // chest meets the floor on the exact frame: 3-frame hit-stop
+  vfx(u, t, sh) { PUFF.burst(u - .12, V3(1.45, 2.25, 0), { count: 12, r0: .25, r1: .75, size: .045, life: .7, up: .05, flat: .8, arc: [0, Math.PI], seed: 41 });   // floor dust from the body slam
+    PUFF.burst(u - .44, V3(.6, 1.9, 0), { count: 6, r0: .03, r1: .25, size: .05, life: .5, up: .04, seed: 42 });   // the clock's bounce
+    GLS.emit(u - .44, V3(.6, 1.9, .04), { count: 18, speed: 1.2, scale: .45, floor: .01, seed: 43 }); },   // its cover cracks off
+  post(u, t, sh) { if (u >= .12 && u < .12 + 2 / 30) { const c = toXY(V3(1.2, 2.05, .15)); hitFrame(c[0], c[1], true, 9); } } };
 // ---- s040: "That's why they're here.": the cuffs close, one wrist, then the other; the chain pulls tight (anchor 1's origin)
 SD.c02_s040 = { noDots: true, contact: [['KS', 'O']], sets: ['apt'], cast: [KS, OFF], light: 'raid',
   init(sh) { home(KS, V3(1.55, 2.02, 0), Math.PI); home(OFF, V3(1.78, 1.88, 0), Math.PI - .5);
@@ -679,7 +714,7 @@ SD.c02_s040 = { noDots: true, contact: [['KS', 'O']], sets: ['apt'], cast: [KS, 
     cl(P3.cuffL, wl, dL, ease(u, .25, .38)); cl(P3.cuffR, wr, dR, ease(u, .7, .83));
     P3.chain.forEach((l, i) => { l.position.copy(P3.cuffL.position.clone().lerp(P3.cuffR.position, (i + .5) / 4)).add(V3(0, 0, -.02 * Math.sin(Math.PI * (i + .5) / 4) * (1 - ease(u, .95, 1.05)))); l.rotation.set(i % 2 ? Math.PI / 2 : 0, 0, 0); l.visible = u > .7; });
     const mid = wl.clone().lerp(wr, .5); KS.o.slvL.visible = KS.o.slvR.visible = false; return { eye: mid.clone().add(V3(.05, .62, .5)), tgt: mid, lens: 32 }; },
-  post(u) { if (u > 1.2 && u < 1.27) { const p = toXY(wpos(KS.o.glL)); g.save(); g.strokeStyle = '#fff'; g.lineWidth = 3; g.shadowColor = '#cfe8ff'; g.shadowBlur = 12; g.beginPath(); g.ellipse(p[0], p[1], 90, 50, .3, 0, 7); g.stroke(); g.restore(); } } };
+  post(u) { if (u > 1.2 && u < 1.27) { const p = toXY(wpos(KS.o.glL)); const k = 1 - Math.abs((u - 1.235) / .035); g.save(); g.fillStyle = '#fff'; g.shadowColor = '#cfe8ff'; g.shadowBlur = 14; for (const [a, L] of [[0, 70], [Math.PI / 2, 70], [Math.PI / 4, 30], [-Math.PI / 4, 30]]) { const l = L * k, w2 = 5 * k; g.beginPath(); g.moveTo(p[0] + Math.cos(a) * l, p[1] + Math.sin(a) * l); g.lineTo(p[0] - Math.sin(a) * w2, p[1] + Math.cos(a) * w2); g.lineTo(p[0] - Math.cos(a) * l, p[1] - Math.sin(a) * l); g.lineTo(p[0] + Math.sin(a) * w2, p[1] - Math.cos(a) * w2); g.fill(); } g.restore(); } } };   // steel glint on the cuff (no ring)
 
 // ================================================================ life (docs/MOTION_RULES.md STILL rule): nobody stands frozen
 // Every visible person gets a seeded, slow inner life on top of its keys: the head looks around in small held steps (eye line first,
@@ -759,6 +794,9 @@ function lightFor(key, u, t) {
   if (key === 'top' || key === 'alarm') { if (key === 'top') TP.root.userData.alarm.intensity = 0; }
   if (key === 'night_office') { OF.root.userData.deskLamp.intensity = 26; OF.root.userData.hemi.intensity = .95; }
 }
+// flat 2-step cel per light: [base tint, shade multiplier] (one hard slate-lavender shadow band)
+const TK_BASE = { dawn: ['#fff1e2'], bath: ['#f4f6ff'], night: ['#8f98c4', [.42, .46, .66]], raid: ['#cfd4ec', [.46, .5, .7]], winter: ['#eef2fa'], dusk: ['#b4b8d8', [.46, .5, .7]],
+  shop: ['#fffaf0'], pharm: ['#f2fbf4'], night_office: ['#c8c2dc', [.46, .48, .7]], top: ['#ffffff'], alarm: ['#ffd0cc', [.6, .5, .62]], dir: ['#e6def0', [.5, .52, .7]] };
 const LIGHT_LOOK = { dawn: 'apt', bath: 'apt', night: 'apt', raid: 'apt', winter: 'st', dusk: 'st', shop: 'shop', pharm: 'ph', night_office: 'off', top: 'top', alarm: 'top', dir: 'dir' };
 
 // ================================================================ the phone in his hand, drawn over the POV (live recording inside the bezel)
@@ -788,6 +826,7 @@ function fixWorldTargets(K) {
 function setupFrame(t) {
   cache.clear(); T_NOW = t;
   const S0 = shotAt(t), sh = SD[S0.id]; sh.t0 = S0.t0; sh.t1 = S0.t1; const u = t - sh.t0;
+  story = sh.story ? sh.story(sh) : (x => x);
   for (const k in SETS) SETS[k].root.visible = sh.sets.includes(k);
   STUDIO.root.visible = !!sh.tv; for (const c of ALL) vis(c, sh.cast.includes(c)); for (const m of PROPS) m.visible = false; P3.folder.visible = false;
   LIMO.root.visible = S0.id === 'c02_s009'; OFF.rifleOn = true; KS.o.slvL.visible = KS.o.slvR.visible = true; HOLO.visible = !!sh.holo; if (!sh.holo) holoMode(null, t);
@@ -796,12 +835,15 @@ function setupFrame(t) {
   if (sh.pre) sh.pre(u, t, sh);
   const lk = sh.lightKey || sh.light, L = LOOK[LIGHT_LOOK[lk]]; scene.background = hex(lk === 'dusk' ? '#2a3448' : L.bg); scene.fog = L.fog ? new THREE.FogExp2(L.fog[0], L.fog[1]) : null;
   lightFor(lk, u, t);
+  const TB = TK_BASE[lk] || TK_BASE.top; tkLook(TB[0], TB[1] || [.54, .58, .72], .15);
   return { sh, u, lk };
 }
 function renderFrame(t) {
   const { sh, u, lk } = setupFrame(t), S0 = { id: SHOT_IDS.find(id => SD[id] === sh) };
+  PUFF.begin(); SPK.begin(); GLS.begin();
   for (const c of sh.cast) if (c.root.visible) poseChar(c, t);
   const C = sh.frame(u, t, sh);
+  if (sh.vfx) sh.vfx(u, t, sh); SPK.end(); GLS.end();
   if (globalThis.DBG) for (const c of sh.cast) { const J = rig(c.who, t); console.log(c.who, 'face', ap(J.Mh, 1, 0, 0).toArray().map(v => v.toFixed(2)).join(','), 'hc', J.hc.toArray().map(v => v.toFixed(2)).join(','), 'wrL', J.wrL.toArray().map(v => v.toFixed(2)).join(','), 'fwd', ap(J.Mc, 1, 0, 0).toArray().map(v => v.toFixed(2)).join(','), 'hip', J.hip.toArray().map(v => v.toFixed(2)).join(',')); }
   if (sh.tv) { ANC.root.visible = true; KEYS.AN = KEYS.AN || [[0, seat(0)]]; poseChar(ANC, t); SH.root.userData.tvScreen.material.map = TVRT.texture; SH.root.userData.tvScreen.material.needsUpdate = true; gl.setRenderTarget(TVRT); gl.render(scene, tvCam); gl.setRenderTarget(null); }
   if (sh.phone) { P3.phoneScreen.material.map = PRT.texture; P3.phoneScreen.material.needsUpdate = true; P3.phoneScreen.material.color.setHex(0xffffff);
@@ -811,7 +853,9 @@ function renderFrame(t) {
   { const on = lk === 'raid' && !sh.noDots && KS.root.visible; DOTS.forEach((m, i) => { m.visible = on; if (!on) return; const J = rig('KS', story(t));
     m.position.copy(J.hip).add(ap(J.Mc, .145, (i - 1.5) * .07 + .004 * Math.sin(t * 23 + i), .25 + (i % 2) * .12 + .004 * Math.cos(t * 19 + i))); }); }
   if (C.hideK) KO.root.visible = false;
-  look(C.eye, C.tgt, C.lens, C.roll || 0); if (globalThis.DBG) console.log('cam', C.eye.toArray().map(v => v.toFixed(2)).join(','), C.tgt.toArray().map(v => v.toFixed(2)).join(','), C.lens, 'vis', scene.children.filter(m => m.visible).length, cam.fov);
+  if (C.lens < 29.4 && !C.noDolly) { const d = C.eye.clone().sub(C.tgt); C.eye = C.tgt.clone().addScaledVector(d, Math.min(29.4 / C.lens, C.dollyMax || 1.45)); }   // fov <= 38 deg: longer lens, camera backs off
+  look(C.eye, C.tgt, Math.max(C.lens, 29.4), C.roll || 0); if (globalThis.DBG) console.log('cam', C.eye.toArray().map(v => v.toFixed(2)).join(','), C.tgt.toArray().map(v => v.toFixed(2)).join(','), C.lens, 'vis', scene.children.filter(m => m.visible).length, cam.fov);
+  PUFF.ink();
   finish(t, C.speed || 0);
   if (C.phone2d) drawPhone2d(C.phone2d, t);
   if (sh.post) sh.post(u, t, sh);
@@ -819,5 +863,6 @@ function renderFrame(t) {
     for (const c of SQUAD) { if (!c.root.visible || !c.o.lens) continue; const L = toXY(c.o.lens.getWorldPosition(V3())); if (L[2] > 1) continue; const dx = tgtB[0] - L[0], dy = tgtB[1] - L[1], d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d, wd = 60 + d * .18;
       const gr = g.createLinearGradient(L[0], L[1], tgtB[0], tgtB[1]); gr.addColorStop(0, 'rgba(240,248,255,.32)'); gr.addColorStop(1, 'rgba(240,248,255,0)'); g.fillStyle = gr; g.beginPath(); g.moveTo(L[0], L[1]); g.lineTo(tgtB[0] + nx * wd + dx * .3, tgtB[1] + ny * wd + dy * .3); g.lineTo(tgtB[0] - nx * wd + dx * .3, tgtB[1] - ny * wd + dy * .3); g.closePath(); g.fill(); }
     g.restore(); }
+  paperFx(g, t, 1);   // paper grain over the whole frame (lead brief)
 }
 window.renderFrame = renderFrame; window.DUR = DURC; window.READY = true;

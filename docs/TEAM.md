@@ -10,6 +10,7 @@ The GitHub repo is the **only shared state**: anything not pushed is lost. Every
 ## Models and effort (user, 2026-12-16)
 Every session and helper runs on **Opus**; no Sonnet, Haiku or other models, for any part of a film.
 - **The hook** (the cold open, chunk 1 up to the title): Opus at effort **high**.
+- **Fights** (user, 2026-12-16): the fight blocks of any chunk (strikes, throws, catches, slams; `docs/MOTION_RULES.md` §4b) are animated at effort **high**.
 - **Everything else** (all other chunks, builds, critics, sound): Opus at effort **medium**.
 - At most **2 helper sessions or agents at a time** besides the lead (same cap as in `CLAUDE.md`). Pass `model` and `effort` explicitly when starting each one (Agent tool or `create_session`).
 

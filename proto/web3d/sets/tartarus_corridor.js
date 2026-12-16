@@ -236,6 +236,46 @@ function tartarusCorridor() {
     S.chalkPlane.visible = true; for (const m of S.tallyMeshes) m.material = S.tallySoft;
     tkLook(o.base || '#ffc890', o.shadeK || [.06, .045, .05], .15, '#ffb070');
   };
+  // ---------------------------------------------------------------- c04 additions (lead): fresh tally (the first marks), Kael's cell opposite 417, night preset
+  // S.tallyFresh(n, glow): the cell walls go bare grey with only n marks (bundles of five) low on the back wall by the bunk; null restores the year-100 wall.
+  const frc = document.createElement('canvas'); frc.width = 2048; frc.height = 1024; const frt = new THREE.CanvasTexture(frc); frt.colorSpace = THREE.SRGBColorSpace;
+  const freshMat = cel417('#ffffff', '#3a3d42', '#8a8f97', 0, frt); let freshN = -1;
+  S.tallyFresh = (n, glow = 0) => { if (n == null) { for (const m of S.tallyMeshes) m.material = S.tallyMat; return; }
+    const key = n + ':' + glow.toFixed(2); if (key !== freshN) { freshN = key; const c = frc.getContext('2d'), r = rng(100); c.fillStyle = '#868c94'; c.fillRect(0, 0, 2048, 1024); for (let i = 0; i < 3000; i++) { c.fillStyle = `rgba(0,0,0,${r() * .08})`; c.fillRect(r() * 2048, r() * 1024, 3, 3); }
+      c.strokeStyle = `rgba(250,250,245,${.92})`; c.shadowColor = `rgba(220,240,255,${glow})`; c.shadowBlur = 18 * glow; c.lineCap = 'round'; const r2 = rng(4);
+      for (let i = 0; i < n; i++) { const b = Math.floor(i / 5), k = i % 5, bx = 1250 + (b % 5) * 150, by = 640 + Math.floor(b / 5) * 120; c.lineWidth = 7;
+        if (k < 4) { const xx = bx + k * 24 + (r2() - .5) * 4; c.beginPath(); c.moveTo(xx, by); c.lineTo(xx + (r2() - .5) * 6, by + 78); c.stroke(); } else { c.beginPath(); c.moveTo(bx - 14, by + 66); c.lineTo(bx + 92, by + 10); c.stroke(); } }
+      frt.needsUpdate = true; }
+    for (const m of S.tallyMeshes) m.material = freshMat; };
+  // Kael's cell: the -Y cell straight across from 417 (door at the same x), furnished; its door and 417's are shut at night
+  const KC = new THREE.Group(); add(KC); KC.position.set(X417 + .28, -HW, 0); S.cellKael = KC;
+  const kIn = new THREE.Mesh(new THREE.BoxGeometry(1.44, 2.6, 2.4), cel417('#5d636c', '#1a1c21', '#3a3f47', 0, wallT)); kIn.material.side = THREE.BackSide; kIn.position.set(0, -1.32, 1.2); KC.add(kIn);
+  const kb = M(new THREE.BoxGeometry(.62, 2.0, .1), steel, .004); kb.position.set(-.38, -1.5, .55); KC.add(kb);
+  const kbl = M(new THREE.BoxGeometry(.56, 1.5, .07), cel417('#5d6a58', '#232a22', null, 0), .003); kbl.position.set(-.38, -1.7, .63); KC.add(kbl);
+  const kcrate = M(new THREE.BoxGeometry(.45, .45, .45).translate(0, 0, .225), cel417('#8a7a5a', '#3a2c18', null, .2), .004); kcrate.position.set(.42, -2.25, 0); KC.add(kcrate);
+  const kcup = M(new THREE.CylinderGeometry(.04, .035, .1, 10).rotateX(Math.PI / 2), steel, .003); kcup.position.set(.42, -2.2, .5); KC.add(kcup);
+  S.kaelLamp = new THREE.Mesh(new THREE.BoxGeometry(.3, .12, .06), flatM('#dfe8ff', 1.6)); S.kaelLamp.position.set(X417 + .28, -HW + .3, 2.75); S.kaelLamp.layers.enable(2); add(S.kaelLamp);
+  S.kaelL = new THREE.PointLight(hex('#cfe0ff'), 0, 5, 1.6); S.kaelL.position.set(X417 + .28, -HW + .6, 2.5); add(S.kaelL);
+  S.cellL = new THREE.PointLight(hex('#9fb8ff'), 0, 4, 1.6); S.cellL.position.set(X417 + .28, HW + 1.2, 2.2); add(S.cellL);
+  // chalk arrows on the corridor floor linking the two doors (c04_s018)
+  const arT = texCanvas(512, 256, (c, w, h) => { c.clearRect(0, 0, w, h); c.strokeStyle = 'rgba(250,250,245,.9)'; c.lineWidth = 12; c.lineCap = 'round'; c.lineJoin = 'round';
+    c.beginPath(); c.moveTo(40, 128); c.lineTo(470, 128); c.moveTo(400, 70); c.lineTo(470, 128); c.lineTo(400, 186); c.moveTo(110, 70); c.lineTo(40, 128); c.lineTo(110, 186); c.stroke();
+    const r = rng(3); c.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 900; i++) { c.fillStyle = `rgba(0,0,0,${r() * .6})`; c.fillRect(r() * w, r() * h, 2 + r() * 5, 1 + r() * 2); } });
+  S.arrows = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 2.1), new THREE.MeshBasicMaterial({ map: arT, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3 })); S.arrows.position.set(X417 + .28, 0, .006); S.arrows.rotation.z = Math.PI / 2; S.arrows.visible = false; add(S.arrows);
+  const doorsAt = S.doors.filter(d => Math.abs(d.x - X417) < .01);
+  const generic = root.children.filter(m => m.isMesh && Math.abs(m.position.x - (X417 + .28)) < .01 && m.position.y < -HW - .5);   // the plain cell + bunk built in the loop
+  KC.visible = false; S.kaelLamp.visible = false;
+  S.kaelCell = on => { KC.visible = on; S.kaelLamp.visible = on; for (const m of generic) m.visible = !on; };
+  S.night = (t, o = {}) => {   // blue night cycle: lamps off, one flickering lamp over Kael's door, a cool fill in 417; both doors shut
+    scene.background = hex('#05070d'); scene.fog = S.fog; S.fog.color.set('#1a2238'); S.fog.density = o.fog ?? .03;
+    S.hemi.color.set('#9fb4e8'); S.hemi.groundColor.set('#2a3048'); S.hemi.intensity = .55; S.key.color.set('#b8c8ff'); S.key.intensity = .9; S.rim.intensity = .3; S.boardLight.intensity = 0;
+    for (const L of S.lamps) L.bulb.material.color.set('#202838'); S.reds.forEach(l => l.intensity = 0); for (const st of S.status) st.material.color.set('#401010');
+    const fl = (Math.sin(t * 23) > .85 || Math.sin(t * 2.3 + 1) > .97) ? .35 : 1; S.kaelLamp.material.color.set('#dfe8ff').multiplyScalar(1.6 * fl); S.kaelL.intensity = 7 * fl * (o.kael ?? 1); S.cellL.intensity = 1.6 * (o.cell ?? 1);
+    S.sparkL.forEach(l => l.intensity = 0); S.chalkPlane.visible = false; S.arrows.visible = !!o.arrows;
+    for (const d of doorsAt) d.door.rotation.z = 0; S.kaelCell(true);
+    tkLook(o.base || '#b4c4ea', o.shade || [.34, .38, .56], .15, '#cfe0ff');
+  };
+  S.restoreDoors = () => { S.kaelCell(false); for (const d of doorsAt) d.door.rotation.z = d.ang; S.arrows.visible = false; S.kaelL.intensity = 0; S.cellL.intensity = 0; };
   root.traverse(m => { if (m.isMesh && !m.material.transparent && !m.userData.mirror) m.layers.enable(1); });
   S.root = root; S.HW = HW; S.HH = HH; S.x417 = X417 + .28; S.bay = [BAY0, BAY1];
   return S;

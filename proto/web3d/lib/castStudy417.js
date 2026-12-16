@@ -25,7 +25,7 @@ function castStudy417(cfg) {
   const grade = compose417(w, h);
   const H = cfg.height || 1.75, sep = Math.max(.75, .45 + H * .32);
   const yawFor = t => t < 1 ? -Math.PI / 2 : t < 2 ? -Math.PI / 2 + .8 : t < 3 ? 0 : t < 4 ? Math.PI / 2 : -Math.PI / 2;
-  const K = kiritoJumpsuit417({ home: [V3(-sep, 0, 0), -Math.PI / 2] });
+  const K = kiritoJumpsuit417({ home: [V3(-sep, 0, 0), -Math.PI / 2], ...(cfg.kirito || {}) });   // cfg.kirito: { wear, build } for the chunk's Kirito
   const C = cfg.make([V3(sep, 0, 0), -Math.PI / 2]);
   // keys: turnaround (0-4), close-up poses (4-7), walk 7-8.2, stop, turn 8.6-9.6 (feet step around)
   const stand = tkAt(0), walkStart = 7.0;

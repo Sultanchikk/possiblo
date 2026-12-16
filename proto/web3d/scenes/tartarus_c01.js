@@ -21,12 +21,14 @@
 //#include src/animation/AnimeLipSyncController.js
 //#include src/animation/FaceActing417.js
 //#include lib/tartarusVFX417.js
+//#include lib/tartarusFight417.js
+//#include src/animation/ProceduralAnimeMotionPipeline.js
 {
 const w = globalThis.testFilm ? 960 : W, h = Math.round(w * 9 / 16);
 gl.setSize(w, h, false); cv.width = w; cv.height = h; gl.shadowMap.enabled = true;
 K_BLIND = false; K_BAND = false; CALM = 1;
 // flat 2D anime look (user 2026-12-16): dark ink #0E1015, crisp outlines, rim capped (tkLook), stronger Sobel creases, light grain; set before any material
-INKC.set('#0E1015'); anime.outline = .0065; anime.edge = .9; anime.grain = .026; anime.bloom = .4; anime.rim = 1;
+anime.ink2 = true; INKC.set('#0E1015'); anime.outline = .0065; anime.edge = .9; anime.grain = .026; anime.bloom = .4; anime.rim = 1;
 // lens: never wider than a 38 deg vertical fov (anime telephoto compression); closer framings keep their longer lens
 const lookF = (p, t, lens, roll = 0) => look(p, t, Math.max(lens, 29.4), roll);
 const SY = SYNC_TARTARUS_C01, AS = new AudioSyncDirector(SY);
@@ -45,7 +47,10 @@ const SPEC = [prisonerRock417, prisonerInsect417, prisonerFourarm417];
 const CROWD = Array.from({ length: 12 }, (_, i) => SPEC[i % 3]('C' + i, { seed: 10 + i, lod: 'low' }));
 const ALL = [K, ...G, WD, R0, I0, F0, ...CROWD];
 for (const a of ALL) a.root.traverse(m => { if (m.isMesh && !m.material.transparent && m.material.side !== THREE.BackSide) m.layers.enable(1); });   // Sobel crease lines inside the silhouettes (collars, folds, plates)
-const SLASH = [vfxSlash(), vfxSlash()], PUFF = vfxCombo(90, 420), SPK = vfxSparks(500), GLS = vfxGlass(700), paperFx = vfxPaper(w, h);
+for (const a of ALL) tkWarp(a, a === K ? .045 : .06, a === K ? [K.o.head] : []);   // ink2 module 3: hand-drawn irregular volumes (Kirito's head stays round)
+const MOTION = new ProceduralAnimeMotionPipeline();   // universal procedural anime motion: cadence on twos/threes, chain delay, springs, anticipation, alive layer, smears
+tkInk2(scene);   // ink2 line weight on every hull built so far (module 2)
+const SLASH = [vfxSlash(), vfxSlash()], PUFF = vfxCombo(90, 420), SPK = vfxSparks(500), GLS = vfxGlass(700), paperFx = vfxPaper(w, h), finishFx = vfxFinish(w, h);
 const KF = new FaceActing417(SY, 'kirito', { director: AS });
 const KL = new AnimeLipSyncController(SY, 'kirito', { director: AS, map: LIP_417, emotion: t => KF.emotionAt(t) }); KF.o.lips = KL;
 KF.add(13.31, 'normal, level, dash', true).add(19.05, 'closed, level, dash', true).add(19.2, 'normal, sad, dash').add(29.13, 'normal, level, dash', true).add(29.55, 'rage, frown, dash').add(30.63, 'rage, frown, grim', true).add(32.66, 'normal, level, dash', true);
@@ -76,56 +81,8 @@ const GUARD_IDLE = tkAt(0, { hz: .9, RH: [.14, -.26, .86], LH: [.16, .2, .86], c
 // crowd lanes for a shot: [actor, x, y, yaw, t0, stride, dt]
 function crowdRun(list, T, period = 0) { for (let [a, x, y, yaw, t0, stride = 1.5, dt = .17, n = 40] of list) { if (period) t0 += Math.max(0, Math.floor((T - t0) / period)) * period; use(a, x, y, yaw, runK(t0, n, stride, dt)); a.root.visible = T >= t0 - .01; a.buzz = 1; a.face = 'normal, raised, shout'; } }
 // ---------------------------------------------------------------- 2D overlay helpers (on g, after grading)
-const S2 = v => { const p = v.clone().project(cam); return [(p.x + 1) / 2 * w, (1 - p.y) / 2 * h, p.z]; };
-const PX = w / 1280;
-function brackets(x, y, s, a = 1, col = '255,255,255', lw = 3) { g.save(); g.strokeStyle = `rgba(${col},${a})`; g.lineWidth = lw * PX; g.shadowColor = `rgba(${col},${a})`; g.shadowBlur = 8 * PX;
-  for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { g.beginPath(); g.moveTo(x + sx * s, y + sy * s * .55); g.lineTo(x + sx * s, y + sy * s); g.lineTo(x + sx * s * .55, y + sy * s); g.stroke(); } g.restore(); }
-function impactFrame(cx, cy, invert = true, seed = 1) {   // black-and-white silhouette frame with radial lines (2-3 frames)
-  g.save(); g.globalCompositeOperation = 'saturation'; g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
-  g.globalCompositeOperation = 'source-over'; const img = g.getImageData(0, 0, w, h), D = img.data; let mean = 0; for (let i = 0; i < D.length; i += 64) mean += D[i]; mean /= D.length / 64;
-  for (let i = 0; i < D.length; i += 4) { const v = D[i] > mean * .78 ? 255 : 0, o = invert ? 255 - v : v; D[i] = D[i + 1] = D[i + 2] = o; }
-  g.putImageData(img, 0, 0); const r = rng(seed); g.fillStyle = invert ? '#000' : '#fff';
-  for (let k = 0; k < 70; k++) { const a = r() * Math.PI * 2, da = .004 + r() * .012, r0 = (.12 + r() * .25) * w; g.beginPath(); g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); g.lineTo(cx + Math.cos(a - da) * w * 1.2, cy + Math.sin(a - da) * w * 1.2); g.lineTo(cx + Math.cos(a + da) * w * 1.2, cy + Math.sin(a + da) * w * 1.2); g.fill(); }
-  g.restore(); }
-// fight contact kit (user 2026-12-16: every hit crisp): a 2D anime hit spark, a hit-stop actor clock, floor gouges
-function hitSpark(cx, cy, age, size = 1, seed = 1) {   // white tapered spikes + core with ink edge; 0.2 s life; hold it by passing a fixed age
-  if (age < 0 || age > .2) return; const q = age / .2, r = rng(seed), R = 150 * PX * size * (.55 + .45 * eo(q * 2.2)), wd = (1 - q) ** 1.4;
-  const spikes = []; for (let k = 0; k < 11; k++) spikes.push([k / 11 * Math.PI * 2 + (r() - .5) * .4, R * (.45 + .75 * r()), .07 + .06 * r()]);
-  g.save(); g.lineJoin = 'round';
-  for (const pass of [0, 1]) {   // 0: ink underlay, 1: white
-    g.fillStyle = pass ? '#ffffff' : '#0E1015';
-    for (const [a, L, th] of spikes) { const e = pass ? 0 : 5 * PX, Lq = L * (1 - .25 * q) + e, t2 = th * wd + (pass ? 0 : .02);
-      g.beginPath(); g.moveTo(cx + Math.cos(a + 1.57) * R * .16 * wd, cy + Math.sin(a + 1.57) * R * .16 * wd); g.lineTo(cx + Math.cos(a - t2) * Lq * .35, cy + Math.sin(a - t2) * Lq * .35);
-      g.lineTo(cx + Math.cos(a) * Lq, cy + Math.sin(a) * Lq); g.lineTo(cx + Math.cos(a + t2) * Lq * .35, cy + Math.sin(a + t2) * Lq * .35); g.lineTo(cx + Math.cos(a - 1.57) * R * .16 * wd, cy + Math.sin(a - 1.57) * R * .16 * wd); g.fill(); }
-    const cr = R * .3 * (1 - q * .8) + (pass ? 0 : 5 * PX); g.beginPath(); g.arc(cx, cy, Math.max(cr, 0), 0, 7); g.fill(); }
-  g.restore(); }
-// actor clock with a hit-stop of d seconds at each contact time (contacts given in actor time)
-function hitClock(T, hits, d) { let lag = 0; for (const c of hits) { if (T < c + lag) break; if (T < c + lag + d) return c; lag += d; } return T - lag; }
-const gougeM = new THREE.MeshBasicMaterial({ color: hex('#16181f'), transparent: true, opacity: .85, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 });
-const gouges = Array.from({ length: 4 }, () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), gougeM); m.visible = false; scene.add(m); return m; });
-const setGouge = (m, x0, x1, y, wd = .07) => { m.visible = Math.abs(x1 - x0) > .02; m.position.set((x0 + x1) / 2, y, .007); m.scale.set(Math.abs(x1 - x0), wd, 1); };
-function desat(k) { g.save(); g.globalAlpha = k; g.globalCompositeOperation = 'saturation'; g.fillStyle = '#808080'; g.fillRect(0, 0, w, h); g.restore(); }
-const tmp = document.createElement('canvas'); tmp.width = w; tmp.height = h; const tg = tmp.getContext('2d');
-function smear(dx, dy, n = 8) { if (Math.abs(dx) + Math.abs(dy) < 1) return; tg.clearRect(0, 0, w, h); tg.drawImage(cv, 0, 0); g.save(); for (let i = 1; i <= n; i++) { g.globalAlpha = .5 / i ** .6; g.drawImage(tmp, dx * i / n, dy * i / n); } g.restore(); }
-function vignette(k) { if (k <= 0) return; const r = g.createRadialGradient(w / 2, h / 2, h * (.62 - .3 * k), w / 2, h / 2, w * .62); r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(1, `rgba(0,0,0,${.95 * clamp(k, 0, 1)})`); g.fillStyle = r; g.fillRect(0, 0, w, h); }
-function ring2(x, y, r, a, lw = 6) { if (a <= 0) return; g.save(); g.strokeStyle = `rgba(255,255,255,${a})`; g.lineWidth = lw * PX; g.shadowColor = '#fff'; g.shadowBlur = 14 * PX; g.beginPath(); g.ellipse(x, y, r, r * .32, 0, 0, 7); g.stroke(); g.restore(); }
-function ghostHuman(fx, fy, hh, a) {   // white outline of a standing human of screen height hh with feet at (fx, fy)
-  if (a <= 0) return; g.save(); g.strokeStyle = `rgba(255,255,255,${a})`; g.lineWidth = 4 * PX; g.lineJoin = 'round'; g.shadowColor = '#fff'; g.shadowBlur = 4 * PX; const u = hh / 10;
-  g.beginPath(); g.arc(fx, fy - 9 * u, u * 1.05, 0, 7); g.stroke();
-  g.beginPath(); g.moveTo(fx - .6 * u, fy - 7.8 * u); g.lineTo(fx - 2.1 * u, fy - 7.3 * u); g.lineTo(fx - 2.4 * u, fy - 4.3 * u); g.lineTo(fx - 1.6 * u, fy - 4.4 * u); g.lineTo(fx - 1.4 * u, fy - 6.3 * u); g.lineTo(fx - 1.3 * u, fy - 4.1 * u); g.lineTo(fx - 1.2 * u, fy); g.lineTo(fx - .2 * u, fy); g.lineTo(fx, fy - 3.6 * u);
-  g.lineTo(fx + .2 * u, fy); g.lineTo(fx + 1.2 * u, fy); g.lineTo(fx + 1.3 * u, fy - 4.1 * u); g.lineTo(fx + 1.4 * u, fy - 6.3 * u); g.lineTo(fx + 1.6 * u, fy - 4.4 * u); g.lineTo(fx + 2.4 * u, fy - 4.3 * u); g.lineTo(fx + 2.1 * u, fy - 7.3 * u); g.lineTo(fx + .6 * u, fy - 7.8 * u); g.closePath(); g.stroke();
-  g.beginPath(); g.moveTo(fx - 3 * u, fy); g.lineTo(fx + 3 * u, fy); g.moveTo(fx + 3.4 * u, fy); g.lineTo(fx + 3.4 * u, fy - 10 * u); g.stroke(); g.restore(); }
-function dashedPath(pts, a, prog = 1) { if (a <= 0 || pts.length < 2) return; g.save(); g.strokeStyle = `rgba(255,255,255,${a})`; g.lineWidth = 3 * PX; g.setLineDash([12 * PX, 8 * PX]); g.shadowColor = '#fff'; g.shadowBlur = 8 * PX; g.beginPath(); const n = Math.max(2, Math.round(pts.length * prog)); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < n; i++) g.lineTo(pts[i][0], pts[i][1]); g.stroke();
-  const [x1, y1] = pts[n - 1], [x0, y0] = pts[n - 2], an = Math.atan2(y1 - y0, x1 - x0); g.setLineDash([]); g.beginPath(); g.moveTo(x1 + Math.cos(an - 2.6) * 18 * PX, y1 + Math.sin(an - 2.6) * 18 * PX); g.lineTo(x1, y1); g.lineTo(x1 + Math.cos(an + 2.6) * 18 * PX, y1 + Math.sin(an + 2.6) * 18 * PX); g.stroke(); g.restore(); }
-function strikeArc(pts, a) { if (a <= 0 || pts.length < 3) return; g.save(); g.lineCap = 'round'; for (let i = 1; i < pts.length; i++) { const u = i / (pts.length - 1); g.strokeStyle = `rgba(255,255,255,${a * u})`; g.lineWidth = (2 + 16 * u) * PX; g.beginPath(); g.moveTo(pts[i - 1][0], pts[i - 1][1]); g.lineTo(pts[i][0], pts[i][1]); g.stroke(); } g.restore(); }
-function vhs(k, T) {   // rewind: scan lines, tracking tear, chroma shift
-  if (k <= 0) return; tg.clearRect(0, 0, w, h); tg.drawImage(cv, 0, 0); const r = rng(Math.floor(T * 30) + 7);
-  g.save(); g.globalAlpha = .55 * k; g.globalCompositeOperation = 'lighter'; g.drawImage(tmp, 6 * PX * k, 0); g.restore();
-  for (let i = 0; i < 7; i++) { const y = r() * h, hh = (4 + r() * 26) * PX, dx = (r() - .5) * 90 * PX * k; g.drawImage(tmp, 0, y, w, hh, dx, y, w, hh); }
-  g.save(); g.fillStyle = `rgba(0,0,0,${.28 * k})`; for (let y = 0; y < h; y += 4 * PX) g.fillRect(0, y, w, 2 * PX); g.fillStyle = `rgba(255,255,255,${.5 * k})`; const by = (T * 900) % h; g.fillRect(0, by, w, 10 * PX);
-  g.font = `700 ${34 * PX}px "DejaVu Sans Mono", monospace`; g.fillStyle = `rgba(255,255,255,${.9 * k})`; g.fillText('◀◀', 40 * PX, 60 * PX); g.restore(); }
-// ---------------------------------------------------------------- camera helpers
-const shake = (T, amp, f = 1) => V3(amp * (Math.sin(T * 13.1 * f) * .6 + Math.sin(T * 29.3 * f + 1) * .4), amp * .5 * Math.sin(T * 17.7 * f + 2), amp * .7 * (Math.sin(T * 21.1 * f + .5) * .6 + Math.sin(T * 7.3 * f) * .4));
+// ---------------------------------------------------------------- 2D overlay + fight kit (lib/tartarusFight417.js), camera shake
+const { S2, PX, brackets, impactFrame, hitSpark, hitClock, gougeM, gouges, setGouge, desat, tmp, tg, smear, vignette, ring2, ghostHuman, dashedPath, strikeArc, vhs, shake } = tkOverlay(w, h);
 // ---------------------------------------------------------------- shots: each returns { set, speed, after(T) } and sets actors and camera
 const SH = {};
 // s001: deep space push-in; ghost rings; pod out of the hangar; turret kill; debris into the lens (particle wipe)
@@ -467,12 +424,13 @@ window.renderFrame = T => {
   TS.root.visible = r.set === 'space'; CB.root.visible = r.set !== 'space';
   if (r.set === 'space') { scene.fog = null; }
   // faces and per-frame acting
-  K.face = KF.sample(T);
+  K.face = Object.assign(KF.sample(T), tkSaccade(T));   // live pupils (c02, user 2026-12-16)
   for (const a of [R0, I0, F0, ...CROWD]) a.live = { open: .4 + .4 * Math.sin(T * 9 + a.id.length), blink: 0 };
-  for (const a of ALL) if (a.root.visible) { const at = a.freezeAt ?? T; tkPose(a, at); }
-  PUFF.ink();
+  MOTION.begin(); for (const a of ALL) if (a.root.visible) MOTION.pose(a, a.freezeAt ?? T);   // ProceduralAnimeMotionPipeline (replaces the plain on-twos tkPose)
+  PUFF.ink(); tkInk2Tick(T);
   grade(T, r.speed || 0);
   if (r.after) r.after(T);
+  finishFx(g, T);   // ink2 module 5: painted flats + print registration
   paperFx(g, T, r.set === 'space' ? .6 : 1);
 };
 window.renderFrame(0); window.DUR = 39.99; window.READY = true;
