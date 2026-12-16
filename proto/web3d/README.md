@@ -14,6 +14,9 @@ A page is built in memory: `core/engine.js` + `scenes/<name>.js`. A scene **assi
 `story`, `bagSurface`, `T_BIG/T_CATCH/T_PUSH`, `KEYS`, `K_BLIND` (true = blindfold, the film default), `K_FACE` (`[[t, emotion, blend]...], [blink times], [[t, lx, ly] eye darts]`), `HOME.K`.
 Every scene ends with `window.renderFrame = renderFrame; window.DUR = DUR; window.READY = true;`.
 
+## ink2: the Tartarus 2D look (user, 2026-12-16)
+Every Tartarus chunk turns on the five ink2 modules and the motion pipeline: see `docs/INK2.md` (what to add to a scene, what each module does).
+
 ## Getting better
 `LESSONS.md` is the engine's memory: read it first, add a line for every user note. Core changes are checked with `bash check_core.sh` against the golden stills in `golden/`.
 

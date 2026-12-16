@@ -424,7 +424,7 @@ window.renderFrame = T => {
   TS.root.visible = r.set === 'space'; CB.root.visible = r.set !== 'space';
   if (r.set === 'space') { scene.fog = null; }
   // faces and per-frame acting
-  K.face = KF.sample(T);
+  K.face = Object.assign(KF.sample(T), tkSaccade(T));   // live pupils (c02, user 2026-12-16)
   for (const a of [R0, I0, F0, ...CROWD]) a.live = { open: .4 + .4 * Math.sin(T * 9 + a.id.length), blink: 0 };
   MOTION.begin(); for (const a of ALL) if (a.root.visible) MOTION.pose(a, a.freezeAt ?? T);   // ProceduralAnimeMotionPipeline (replaces the plain on-twos tkPose)
   PUFF.ink(); tkInk2Tick(T);

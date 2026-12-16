@@ -136,6 +136,7 @@ window.renderFrame = T => {
   CB.restoreDoors(); CB.tallyFresh(null); CB.board.visible = false; IRG.dent(0); MH.dentDecal.visible = false; MH.nearWall.visible = true;
   PUFF.begin(); SPK.begin(); GLS.begin(); for (const x of SLASH) x.hide();
   const r = (SH[S[0]] || SH._stub)(T, u);
+  if (K.face && typeof K.face === 'object') Object.assign(K.face, tkSaccade(T));   // live pupils (c02, user 2026-12-16)
   SPK.end(); GLS.end();
   for (const k in SETS) SETS[k].visible = r.set === k;
   if (r.set === 'void') { scene.background = hex('#06070a'); scene.fog = null; tkLook('#ffffff', [.5, .5, .5]); for (const o of [FAC, SLAB, ...r.ghost || []]) { tkGhost(o.root || o, true); GHOSTED.add(o.root || o); } }

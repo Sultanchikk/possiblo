@@ -36,7 +36,7 @@ SH.c04_s025 = (T, u) => {
   use(K, KD.x, KD.y, KDY, [[0, kHaul()], [tSh, kHaul({ shrug: 0 })], [tSh + .15, kHaul({ shrug: .9, hp: -.05, hyw: .25 }), 'snap'], [tSh + .6, kHaul({ shrug: 0, hyw: .1 }), 'out'], [63.44, kHaul({ lean: .32 })]]);
   K.face = KF.sample(T); K.bandOn = true;
   lookF(V3(KD.x - .95, KD.y - 1.15, 1.58), V3(KD.x - .05, KD.y, 1.42), 36);
-  return { set: 'rings', speed: 0, post: () => chainOverShoulder(T), after: () => tkChalk(g, '2G', w * .84, h * .8, 110 * PX, ss((T - 62.4) / .2), -.1, ss((T - 62.4) / .35)) };
+  return { set: 'rings', speed: 0, post: () => chainOverShoulder(T), after: () => tkChalk(g, '2G', w * .76, h * .8, 110 * PX, ss((T - 62.4) / .2), -.1, ss((T - 62.4) / .35)) };
 };
 // ---------------------------------------------------------------- s026 (63.44-68.76) low angle: Kael towers over him; the file's glow lights his face from below; the scarred eye twitches
 SH.c04_s026 = (T, u) => {

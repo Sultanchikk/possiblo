@@ -229,3 +229,10 @@ function tkWarp(a, amp = .06, skip = []) {
       P.setXYZ(i, v[0] + rv[0] / L * d, v[1] + rv[1] / L * d, v[2] + rv[2] / L * d); }
     P.needsUpdate = true; G.computeBoundingSphere(); });
 }
+
+// live pupils for Kirito's 417 face (from c02, user 2026-12-16): held glances that jump in 2 frames (saccades), a new target every 0.5-1.3 s;
+// returns { gaze, gazeY } in eye radii for face417: K.face = Object.assign(KF.sample(t), tkSaccade(t)).
+const tkHash01 = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+function tkSaccade(t, seed = 0) { let t0 = 0, i = 0; while (true) { const d = .5 + .8 * tkHash01(i * 3 + 1 + seed); if (t0 + d > t) break; t0 += d; i++; }
+  const at = k => k < 0 ? [0, 0] : [(tkHash01(k * 3 + 2 + seed) - .5) * .5, (tkHash01(k * 3 + 3 + seed) - .5) * .28], a = at(i - 1), b = at(i), u = Math.min(1, (t - t0) / .066);
+  return { gaze: a[0] + (b[0] - a[0]) * u, gazeY: a[1] + (b[1] - a[1]) * u }; }
