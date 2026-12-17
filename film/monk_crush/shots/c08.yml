@@ -1,0 +1,1379 @@
+- id: c08_s001
+  kind: action
+  lines:
+  - The temple has eleven monks.
+  dur: 2.17
+  prelap: 0.0
+  shot: Wide, courtyard, whip-pan lands and settles
+  src: 'Morning roll call in the courtyard: eleven monks in grey robes stand in one long row on the raked gravel under the maple, brooms upright
+    like rifles, from tallest (Brother Stone) to smallest (Pip). Kirito, the new novice, stands at the end of the row a full head too straight.
+    The abbot walks the row with his scroll. On "eleven" every broom taps the gravel at once.'
+  fx_note: 'chalk_text: a white chalk number "11" drawn in three quick strokes on the bell frame post beside the row; leaves drifting across the
+    frame.'
+  sfx_note: 'a whoosh as the camera lands, eleven broom taps in one hit, birds. Voice-over: The temple has eleven monks.'
+  transition: 'whip_pan: the camera whips right along the row and lands on the round monk eating a rice cracker.'
+  set: temple_courtyard
+  size: wide
+  camera: pan -> static
+  light: 'courtyard_day: clear mountain sun high screen left, hard short shadows on the raked gravel lines; the maple leaves glow red translucent
+    against the sun; the bronze bell carries a hot specular; cool blue mist haze over the far ridges; soft sky fill; contact shadows under feet'
+  cast:
+  - who: monk_extra
+    do:
+    - stand
+    - sweep
+    face: closed, level, dash
+    n: 8
+    note: seeded heights and ages; brooms upright, then one synchronised tap
+  - who: brother_tofu
+    do:
+    - stand
+    - chopsticks_eat
+    face: happy, level, smile
+    note: third in the row, munching a rice cracker, crumbs on his robe
+  - who: brother_stone
+    do:
+    - stand
+    face: normal, level, dash
+    note: first in the row, a head taller than everyone, square head
+  - who: pip
+    do:
+    - stand
+    face: normal, raised, smile
+    note: last monk before Kirito, oversized robe, sleeves rolled three times
+  - who: abbot_sora
+    do:
+    - walk
+    - write_scroll
+    face: normal, level, dash
+    note: walks the row from screen right, scroll and brush in hand, does not look up
+  - who: kirito
+    do:
+    - stand
+    face: normal, level, dash
+    outfit: novice_robe
+    note: end of the row, broom held perfectly vertical, chin up; beads on the RIGHT wrist
+  fx:
+  - chalk_text
+  - leaves
+  text: '11'
+  sfx:
+  - whoosh
+  - broom_tap
+  - tweet_birds
+  music: comedy_pizzicato
+  note: 'Geography shot for the chunk: the gate screen left, the bell centre, the dining hall screen right. Monk count on screen = 8 extras +
+    Tofu + Stone + abbot = 11.'
+  dur_plan: 3.0
+  t0: 0.0
+  audio:
+  - file: n08.mp3
+    start: 0.0
+    end: 2.165
+    at: 0.0
+- id: c08_s003
+  kind: narrator
+  lines:
+  - Brother Tofu, the round one, spreads any secret through the temple in four minutes.
+  dur: 4.99
+  shot: Medium on Tofu, then a fast pan along the corridor following the rumour
+  src: 'Brother Tofu, round and rosy, rice cracker in hand, cups his mouth and whispers into one monk''s ear. The whisper travels: that monk turns
+    and whispers to the next, who slides a shoji open and whispers inside, who leans out of a window to the next... a chain of turning heads runs
+    down the long corridor like dominoes. A white chalk name tag "BROTHER TOFU" and a little chalk stopwatch "4:00" are scrawled on the pillar
+    beside him.'
+  fx_note: chalk_text name tag on the pillar (drawn in 6 frames); the chain of heads turns in a 4-frame rhythm.
+  sfx_note: 'whispers passing down the corridor, shoji slides, his cracker crunch. Voice-over: Brother Tofu, the round one, spreads any secret
+    through the temple in four minutes.'
+  transition: 'whip_pan: the pan ends on the last head in the chain, which turns into the huge silent monk.'
+  set: temple_corridor
+  size: medium
+  camera: static -> pan
+  light: 'corridor_day: even diffuse daylight through the paper doors screen right, the lattice printing soft lines on the floor; the polished
+    wood floor carries long reflections down the vanishing point; lanterns unlit; warm bounce from the wood onto faces'
+  cast:
+  - who: brother_tofu
+    do:
+    - stand
+    - talk
+    - chopsticks_eat
+    face: happy, raised, smirk
+    note: 'signature: hand cupped beside his mouth, little hop on his quick feet'
+  - who: monk_extra
+    do:
+    - listen
+    - turn
+    - slide_shoji
+    face: normal, raised, o
+    n: 6
+    note: each one turns, leans and passes the whisper on; seeded faces
+  fx:
+  - chalk_text
+  text: BROTHER TOFU · 4:00
+  sfx:
+  - whisper_breath
+  - shoji_slide
+  - cracker_crunch
+  music: comedy_pizzicato
+  note: Plant for the gag "four minutes" (c08_s033, c09_s069, c11_s026, c12_s018). Keep the stopwatch doodle the same in every callback.
+  dur_plan: 6.2
+  t0: 2.17
+  audio:
+  - file: n08.mp3
+    start: 2.165
+    end: 7.16
+    at: -0.0
+- id: c08_s004
+  kind: narrator
+  lines:
+  - Brother Stone has not spoken for twenty years.
+  dur: 3.05
+  shot: Medium close-up, low angle, static
+  src: Brother Stone, huge and square-headed, carries two full water barrels on his shoulders without a sound. His mouth is a perfectly straight
+    line; a tiny spider has spun a small web across one corner of it. Chalk name tag "BROTHER STONE" and "20 YRS" on the water barrel.
+  fx_note: chalk_text name tag on the barrel; the cobweb catches a glint of sun.
+  sfx_note: 'heavy slow footsteps, water sloshing, a single cricket. Voice-over: Brother Stone has not spoken for twenty years.'
+  transition: 'push_in: the camera pushes into his eyebrows for the next shot.'
+  set: temple_courtyard
+  size: medium
+  camera: static
+  light: 'courtyard_day: clear mountain sun high screen left, hard short shadows on the raked gravel lines; the maple leaves glow red translucent
+    against the sun; the bronze bell carries a hot specular; cool blue mist haze over the far ridges; soft sky fill; contact shadows under feet'
+  cast:
+  - who: brother_stone
+    do:
+    - walk
+    - carry_bucket
+    face: normal, level, dash
+    note: slow, weighty walk; the barrels do not slosh over
+  fx:
+  - chalk_text
+  text: BROTHER STONE · 20 YRS
+  sfx:
+  - footstep_heavy
+  - water_slosh
+  - cricket
+  music: comedy_pizzicato
+  note: 'The cobweb is planted for c12_s021: it snaps when he finally speaks. Cute, not gross: a tiny neat web.'
+  dur_plan: 3.7
+  t0: 7.16
+  audio:
+  - file: n08.mp3
+    start: 7.16
+    end: 10.21
+    at: 0.0
+- id: c08_s005
+  kind: narrator
+  lines:
+  - He talks with his eyebrows.
+  dur: 1.55
+  shot: Close-up on Stone's face, Kirito's back in the foreground
+  src: 'Kirito bows to him: "good morning" (mimed). Stone answers with his eyebrows only: both up, one down, a wiggle, both down. Kirito nods
+    as if he understood every word.'
+  fx_note: none; the eyebrows move in clean pose-to-pose holds (4 poses, 8 frames each).
+  sfx_note: 'a creak for each eyebrow move. Voice-over: He talks with his eyebrows.'
+  transition: 'match_cut: the last eyebrow wiggle matches the steam curl rising from a ladle in the kitchen.'
+  set: temple_courtyard
+  size: close
+  camera: static
+  light: 'courtyard_day: clear mountain sun high screen left, hard short shadows on the raked gravel lines; the maple leaves glow red translucent
+    against the sun; the bronze bell carries a hot specular; cool blue mist haze over the far ridges; soft sky fill; contact shadows under feet'
+  cast:
+  - who: brother_stone
+    do:
+    - stare
+    face: normal, raised, dash
+    note: 'only the eyebrows act: up, left down, wiggle, level'
+  - who: kirito
+    do:
+    - bow
+    - nod
+    face: normal, level, dash
+    outfit: novice_robe
+    note: foreground, back of his head and shoulder, soft; bows 30 deg, nods politely
+  fx: []
+  text: null
+  sfx:
+  - eyebrow_creak
+  music: comedy_pizzicato
+  note: Stone's signature; the eyebrows must be readable at phone size (thick, white-rimmed).
+  dur_plan: 2.5
+  t0: 10.21
+  audio:
+  - file: n08.mp3
+    start: 10.21
+    end: 11.765
+    at: 0.0
+- id: c08_s006
+  kind: narrator
+  lines:
+  - Grandma Mori runs the kitchen.
+  dur: 1.68
+  shot: Medium, through the kitchen hatch, steam
+  src: 'Grandma Mori, round and small, white headscarf, rice-stained apron, stirs a giant pot with a ladle, taps it twice on the rim and opens
+    the rice cooker: a column of steam rises. She hums. Chalk name tag "GRANDMA MORI" on the dining hall menu board beside her.'
+  fx_note: chalk_text name tag; steam rolling up through the lantern light.
+  sfx_note: 'a ladle tap tap, rice cooker hiss, her hum. Voice-over: Grandma Mori runs the kitchen.'
+  transition: 'particle_wipe: the rice-cooker steam fills the lens and clears on her peeking face.'
+  set: temple_dining
+  size: medium
+  camera: static
+  light: 'dining_morning: cool soft morning light through the shoji screen right (key), warm steam glow from the rice cooker screen left; the
+    long table wood gives a warm bounce; lanterns unlit; the forty bowls glint on the shelf; contact occlusion under bowls and knees'
+  cast:
+  - who: grandma_mori
+    do:
+    - stand
+    - stir
+    - talk
+    face: happy, level, smile
+    note: humming with closed mouth; ladle signature
+  fx:
+  - chalk_text
+  - steam
+  text: GRANDMA MORI
+  sfx:
+  - ladle_tap
+  - steam_hiss
+  - hum
+  music: comedy_pizzicato
+  dur_plan: 2.5
+  t0: 11.76
+  audio:
+  - file: n08.mp3
+    start: 11.765
+    end: 13.44
+    at: 0.01
+- id: c08_s007
+  kind: narrator
+  lines:
+  - She is Yuna's grandmother, and she has plans.
+  dur: 3.02
+  shot: Close-up, Grandma Mori at the hatch, rack focus to the courtyard
+  src: 'She peeks through the hatch: across the courtyard Kirito sweeps at one end and Yuna sweeps at the other. Grandma Mori picks up two chopsticks
+    and walks them toward each other on the counter like two little people until they touch. Matchmaker smile.'
+  fx_note: rack focus from her face to the two sweepers far away and back to the chopsticks touching; a tiny pink sparkle where they touch.
+  sfx_note: 'two tiny chopstick taps, a sly hum. Voice-over: She is Yuna''s grandmother, and she has plans.'
+  transition: 'motion_cut: the chopsticks touch; cut on the touch to a small figure tapping two fingers together on a cushion.'
+  set: temple_dining
+  size: close
+  camera: static
+  light: 'dining_morning: cool soft morning light through the shoji screen right (key), warm steam glow from the rice cooker screen left; the
+    long table wood gives a warm bounce; lanterns unlit; the forty bowls glint on the shelf; contact occlusion under bowls and knees'
+  cast:
+  - who: grandma_mori
+    do:
+    - stare
+    - point
+    face: happy, raised, smirk
+    note: walks the chopsticks with two fingers, eyes over the counter edge
+  - who: kirito
+    do:
+    - sweep_broom
+    face: normal, level, dash
+    outfit: novice_robe
+    note: far background screen left, tiny, sweeping in a perfect line
+  - who: yuna
+    do:
+    - sweep_broom
+    face: normal, level, dash
+    outfit: temple_plain
+    note: far background screen right, tiny, the yellow hair tie a dot of colour
+  fx:
+  - pink_sparkles
+  text: null
+  sfx:
+  - chopstick_tap
+  - hum
+  music: comedy_pizzicato
+  dur_plan: 3.7
+  t0: 13.44
+  audio:
+  - file: n08.mp3
+    start: 13.44
+    end: 16.46
+    at: 0.0
+- id: c08_s008
+  kind: narrator
+  lines:
+  - Pip is nine and says what everyone else is thinking.
+  dur: 3.02
+  shot: Medium, Pip on his cushion, monks behind
+  src: Pip, nine, shaved head, oversized robe, gap tooth, stands up on his cushion and points straight at Kirito's glowing cheeks, mouth open
+    to ask. Two monks behind him freeze and slowly press his arm down. Chalk name tag "PIP · 9" on the little slate he carries.
+  fx_note: chalk_text on Pip's slate; blush_glow on Kirito in the foreground.
+  sfx_note: 'a small cushion squeak, two monks "shh". Voice-over: Pip is nine and says what everyone else is thinking.'
+  transition: 'whip_pan: Pip''s pointing arm swings screen right and the camera follows it to the doorway.'
+  set: temple_hall
+  size: medium
+  camera: static
+  light: 'hall_morning: low 9 a.m. sun through the high paper windows screen left, long gold shafts slanting 25 deg down left to right through
+    incense haze; warm gold rim on his crown, left ear and cheek; cool blue-grey soft fill from the paper screens screen right; the dark polished
+    floor mirrors the shafts; rafters fall off to deep brown; contact occlusion under his knees on the straw mat; the blush ovals are self-lit
+    with bloom so they read on the cool fill side'
+  cast:
+  - who: pip
+    do:
+    - read_aloud_standing
+    - point
+    face: normal, raised, o
+    note: stands on his cushion, gap tooth visible, curious eyes
+  - who: monk_extra
+    do:
+    - kneel
+    - reach
+    face: normal, raised, grim
+    n: 2
+    note: press his arm down gently, like closing a door
+  - who: kirito
+    do:
+    - kneel
+    face: normal, level, dash
+    outfit: novice_robe
+    note: foreground screen left, soft, cheeks glowing
+  fx:
+  - chalk_text
+  - blush_glow
+  text: PIP · 9
+  sfx:
+  - cushion_squeak
+  - shh
+  music: comedy_pizzicato
+  dur_plan: 4.5
+  t0: 16.46
+  audio:
+  - file: n08.mp3
+    start: 16.46
+    end: 19.485
+    at: 0.0
+- id: c08_s009
+  kind: narrator
+  lines:
+  - And the cat sits wherever it is most awkward.
+  dur: 2.97
+  shot: Medium, the hall doorway, static
+  src: Kirito and Yuna arrive at the same narrow doorway from opposite sides. Exactly in the middle of the threshold, the fat orange temple cat
+    with the bent tail sits down and starts washing its paw. Both step left, both step right, both stop. The cat yawns. Chalk tag "CAT" with a
+    paw print on the door frame.
+  fx_note: chalk_text tag; sweat_drop pops on Kirito's head on the second step.
+  sfx_note: 'two shuffle-steps in sync, a long cat yawn, a meow. Voice-over: And the cat sits wherever it is most awkward.'
+  transition: 'whip_pan: a whip to the right lands on the dining table.'
+  set: temple_hall
+  size: medium
+  camera: static
+  light: 'hall_morning: low 9 a.m. sun through the high paper windows screen left, long gold shafts slanting 25 deg down left to right through
+    incense haze; warm gold rim on his crown, left ear and cheek; cool blue-grey soft fill from the paper screens screen right; the dark polished
+    floor mirrors the shafts; rafters fall off to deep brown; contact occlusion under his knees on the straw mat; the blush ovals are self-lit
+    with bloom so they read on the cool fill side'
+  cast:
+  - who: temple_cat
+    do:
+    - sit
+    face: happy, level, smile
+    note: washing its paw, tail bent, perfectly centred
+  - who: kirito
+    do:
+    - walk
+    - stop
+    face: normal, raised, dash
+    outfit: novice_robe
+    note: stiff side steps, mirror of Yuna
+  - who: yuna
+    do:
+    - walk
+    - stop
+    face: normal, level, smirk
+    outfit: temple_plain
+    note: mirrors him on purpose on the second step
+  fx:
+  - chalk_text
+  - sweat_drop
+  text: CAT
+  sfx:
+  - shuffle_step
+  - cat_yawn
+  - meow
+  music: comedy_pizzicato
+  dur_plan: 4.1
+  t0: 19.48
+  audio:
+  - file: n08.mp3
+    start: 19.485
+    end: 22.255
+    at: 0.0
+- id: c08_s010
+  kind: action
+  lines:
+  - 'Grandma Mori: We''re short of bowls today.'
+  dur: 2.8
+  prelap: 0.0
+  shot: Medium wide, the dining table from the end, static
+  src: 'Dinner. The long low table, everyone kneeling in two rows. Kirito and Yuna kneel directly opposite each other in the middle. Grandma Mori
+    sets a single huge bowl of udon down exactly between them (clunk), says the line, and walks away humming. Pill tag over Kirito: "VOW · DAY
+    1".'
+  fx_note: pill_tag over Kirito; steam rises from the bowl between their faces.
+  sfx_note: 'a heavy bowl clunk, her hum. Dialogue: Grandma Mori: We''re short of bowls today.'
+  transition: 'pull_out -> rack: the camera eases back and focus pulls to the shelf behind her.'
+  set: temple_dining
+  size: medium
+  camera: static
+  light: 'dining_evening: warm paper lanterns hung low over the long table (key, 2700 K), cool blue dusk behind the shoji; rice-cooker steam glows
+    gold in the lantern light; warm bounce from the table wood onto faces from below; the forty bowls on the shelf catch small specular glints;
+    contact occlusion under bowls, cushions and knees'
+  cast:
+  - who: grandma_mori
+    do:
+    - stand
+    - present
+    - walk
+    - talk
+    face: happy, level, smile
+    note: sets the bowl with both hands, then walks off screen right humming
+  - who: kirito
+    do:
+    - kneel
+    - stare
+    face: normal, raised, dash
+    outfit: novice_robe
+    note: screen left of the bowl, profile, posture perfect, eyes on the bowl
+  - who: yuna
+    do:
+    - kneel
+    - smile
+    face: normal, level, smirk
+    outfit: temple_plain
+    note: screen right of the bowl, profile, blank face, one tiny smirk
+  - who: monk_extra
+    do:
+    - kneel
+    - chopsticks_eat
+    face: normal, level, dash
+    n: 8
+    note: both sides of the table, eating
+  - who: brother_tofu
+    do:
+    - kneel
+    - chopsticks_eat
+    face: happy, level, smile
+  - who: pip
+    do:
+    - kneel
+    - stare
+    face: normal, raised, o
+  fx:
+  - pill_tag
+  - steam
+  text: VOW · DAY 1
+  sfx:
+  - bowl_clunk
+  - hum
+  music: comedy_pizzicato
+  note: 'ANCHOR 10 planted: ONE bowl. Keep the shelf of forty bowls visible but soft behind her from this shot on.'
+  dur_plan: 4.0
+  t0: 22.45
+  audio:
+  - file: grandma_mori_01.mp3
+    start: 0.0
+    end: 2.08
+    at: 0.0
+- id: c08_s012
+  kind: narrator
+  lines:
+  - There are forty bowls on the shelf behind her.
+  dur: 1.79
+  shot: Medium, rack focus to the shelf, slow push in
+  src: 'Focus pulls past Grandma Mori to the shelf behind her serving spot: forty clean bowls stacked in neat rows, gleaming. She takes one more
+    clean bowl from the drying rack, polishes it and adds it to the stack, humming.'
+  fx_note: rack focus; a sparkle glint runs along the bowls.
+  sfx_note: 'a bowl clink, her hum. Voice-over: There are forty bowls on the shelf behind her.'
+  transition: 'whip_pan: back to the table along the steam.'
+  set: temple_dining
+  size: medium
+  camera: push_in
+  light: 'dining_evening: warm paper lanterns hung low over the long table (key, 2700 K), cool blue dusk behind the shoji; rice-cooker steam glows
+    gold in the lantern light; warm bounce from the table wood onto faces from below; the forty bowls on the shelf catch small specular glints;
+    contact occlusion under bowls, cushions and knees'
+  cast:
+  - who: grandma_mori
+    do:
+    - stand
+    - stack_bowl
+    face: happy, level, smile
+    note: polishes, stacks, glances back at the pair with a sly smile
+  fx:
+  - sparkles
+  text: null
+  sfx:
+  - bowl_clink
+  - hum
+  music: comedy_pizzicato
+  note: Forty bowls must read as a full shelf on a phone (5 rows of 8).
+  dur_plan: 4.1
+  t0: 25.25
+  audio:
+  - file: n08.mp3
+    start: 22.255
+    end: 24.555
+    at: -0.52
+- id: c08_s013
+  kind: action
+  lines:
+  - One noodle.
+  dur: 1.54
+  prelap: 0.0
+  shot: Close two-shot in profile, both faces at the frame edges, the bowl centre
+  src: They both lift chopsticks at the same time and pick up the same noodle from two ends. It lifts out of the bowl in one long strand between
+    them.
+  fx_note: pill_tag above Kirito trembles.
+  sfx_note: 'a slurp start, then dead silence. Voice-over: One noodle.'
+  transition: 'snap_zoom: snap in on the taut noodle.'
+  set: temple_dining
+  size: close
+  camera: static
+  light: 'dining_evening: warm paper lanterns hung low over the long table (key, 2700 K), cool blue dusk behind the shoji; rice-cooker steam glows
+    gold in the lantern light; warm bounce from the table wood onto faces from below; the forty bowls on the shelf catch small specular glints;
+    contact occlusion under bowls, cushions and knees'
+  cast:
+  - who: kirito
+    do:
+    - kneel
+    - chopsticks_eat
+    face: normal, level, dash
+    outfit: novice_robe
+  - who: yuna
+    do:
+    - kneel
+    - chopsticks_eat
+    face: normal, level, smirk
+    outfit: temple_plain
+  fx:
+  - pill_tag
+  text: VOW · DAY 1
+  sfx:
+  - slurp
+  music: comedy_pizzicato
+  dur_plan: 2.2
+  t0: 27.04
+  audio:
+  - file: n08.mp3
+    start: 24.555
+    end: 25.385
+    at: 0.0
+- id: c08_s015
+  kind: narrator
+  lines:
+  - Two people.
+  dur: 1.5
+  shot: Insert, the noodle taut as a guitar string
+  src: The noodle between two chopstick tips, taut; both start slurping, it shortens from both ends; it twangs.
+  fx_note: none
+  sfx_note: 'a guitar-string twang. Voice-over: Two people.'
+  transition: 'whip_pan: to the monks.'
+  set: temple_dining
+  size: insert
+  camera: static
+  light: 'dining_evening: warm paper lanterns hung low over the long table (key, 2700 K), cool blue dusk behind the shoji; rice-cooker steam glows
+    gold in the lantern light; warm bounce from the table wood onto faces from below; the forty bowls on the shelf catch small specular glints;
+    contact occlusion under bowls, cushions and knees'
+  cast:
+  - who: kirito
+    do:
+    - noodle_pull
+    face: normal, level, o
+    outfit: novice_robe
+    note: only his lips and chopsticks screen left
+  - who: yuna
+    do:
+    - noodle_pull
+    face: normal, level, o
+    outfit: temple_plain
+    note: only her lips and chopsticks screen right
+  fx: []
+  text: null
+  sfx:
+  - string_twang
+  music: comedy_pizzicato
+  dur_plan: 1.4
+  t0: 28.58
+  audio:
+  - file: n08.mp3
+    start: 25.385
+    end: 26.18
+    at: -0.71
+- id: c08_s016
+  kind: narrator
+  lines:
+  - Forty centimetres.
+  dur: 1.5
+  shot: Close two-shot in profile, chalk ruler
+  src: 'Their faces drift closer along the noodle. A white chalk ruler draws itself in the air between their noses: "40".'
+  fx_note: chalk_ruler between the noses, number "40".
+  sfx_note: 'a chalk scratch. Voice-over: Forty centimetres.'
+  transition: reaction_insert cut on the ruler tick.
+  set: temple_dining
+  size: close
+  camera: static
+  light: 'dining_evening: warm paper lanterns hung low over the long table (key, 2700 K), cool blue dusk behind the shoji; rice-cooker steam glows
+    gold in the lantern light; warm bounce from the table wood onto faces from below; the forty bowls on the shelf catch small specular glints;
+    contact occlusion under bowls, cushions and knees'
+  cast:
+  - who: kirito
+    do:
+    - noodle_pull
+    face: normal, raised, o
+    outfit: novice_robe
+  - who: yuna
+    do:
+    - noodle_pull
+    face: normal, level, smirk
+    outfit: temple_plain
+  fx:
+  - chalk_ruler
+  - blush_glow
+  - pill_tag
+  text: '40'
+  sfx:
+  - chalk_scratch
+  music: comedy_pizzicato
+  dur_plan: 1.4
+  t0: 30.08
+  audio:
+  - file: n08.mp3
+    start: 26.18
+    end: 27.395
+    at: -1.41
+- id: c08_s017
+  kind: narrator
+  lines:
+  - Thirty.
+  dur: 1.5
+  shot: Medium wide, reaction insert on the monks
+  src: Every monk stops chewing at once, chopsticks frozen in mid-air; one rice grain falls from Tofu's mouth.
+  fx_note: reaction_insert.
+  sfx_note: 'dead silence, one floorboard creaks. Voice-over: Thirty.'
+  transition: 'whip_pan: back to the pair.'
+  set: temple_dining
+  size: medium
+  camera: static
+  light: 'dining_evening: warm paper lanterns hung low over the long table (key, 2700 K), cool blue dusk behind the shoji; rice-cooker steam glows
+    gold in the lantern light; warm bounce from the table wood onto faces from below; the forty bowls on the shelf catch small specular glints;
+    contact occlusion under bowls, cushions and knees'
+  cast:
+  - who: monk_extra
+    do:
+    - kneel
+    - stare
+    face: normal, raised, o
+    n: 8
+  - who: brother_tofu
+    do:
+    - kneel
+    - stare
+    face: normal, raised, o
+  - who: brother_stone
+    do:
+    - kneel
+    - stare
+    face: normal, raised, dash
+    note: both eyebrows halfway up
+  - who: pip
+    do:
+    - kneel
+    - stare
+    face: happy, raised, o
+  fx:
+  - reaction_insert
+  text: null
+  sfx:
+  - floor_creak
+  music: comedy_pizzicato
+  note: The ruler number "30" is carried by the voice; the next shot shows "20".
+  dur_plan: 1.0
+  t0: 31.58
+  audio:
+  - file: n08.mp3
+    start: 27.395
+    end: 28.518
+    at: -1.7
+- id: c08_s018
+  kind: narrator
+  lines:
+  - Twenty.
+  dur: 1.5
+  shot: Close two-shot in profile, the cat between them below
+  src: Their noses are a hand apart; the chalk ruler ticks to "20". Between them, at table level, the cat pops its head up and watches. His blush
+    is at maximum; the pill tag shakes.
+  fx_note: chalk_ruler "20"; blush_glow peak; pill_tag shaking 3 px.
+  sfx_note: 'heartbeat, the cat''s tiny "mrr". Voice-over: Twenty.'
+  transition: 'motion_cut: on his jaw snapping shut.'
+  set: temple_dining
+  size: close
+  camera: static
+  light: 'dining_evening: warm paper lanterns hung low over the long table (key, 2700 K), cool blue dusk behind the shoji; rice-cooker steam glows
+    gold in the lantern light; warm bounce from the table wood onto faces from below; the forty bowls on the shelf catch small specular glints;
+    contact occlusion under bowls, cushions and knees'
+  cast:
+  - who: kirito
+    do:
+    - noodle_pull
+    face: normal, raised, o
+    outfit: novice_robe
+  - who: yuna
+    do:
+    - noodle_pull
+    face: happy, level, smirk
+    outfit: temple_plain
+    note: calm, almost amused
+  - who: temple_cat
+    do:
+    - stare
+    face: normal, level, dash
+    note: head pops up between them, bottom of frame
+  fx:
+  - chalk_ruler
+  - blush_glow
+  - pill_tag
+  text: '20'
+  sfx:
+  - heartbeat
+  - cat_mrr
+  music: comedy_pizzicato
+  dur_plan: 1.0
+  t0: 33.08
+  audio:
+  - file: n08.mp3
+    start: 28.518
+    end: 28.525
+    at: -2.0
+- id: c08_s019
+  kind: action
+  lines:
+  - You bite through it like a man cutting the red wire.
+  dur: 3.85
+  prelap: 0.0
+  shot: Medium, side, static, camera shake on the fall
+  src: 'He bites the noodle in half with a snap. The cut end recoils like a red wire (tinted red for 4 frames, a tiny spark) and the chalk ruler
+    stops like a bomb timer. He falls straight backwards off his cushion, legs in the air, still holding the chopsticks perfectly level. The pill
+    tag is knocked: digit spins 1-0-1 and settles on 0 with a bounce. Yuna slurps her half calmly.'
+  fx_note: impact_frame 3 frames on the snap; the noodle end tinted red with a spark; pill_tag slot spin to 0; hold_after_impact 8 frames on the
+    legs.
+  sfx_note: 'a snap, a crash, a wire "ping". Voice-over: You bite through it like a man cutting the red wire.'
+  transition: impact_frame -> hold, then whip_pan to Pip.
+  set: temple_dining
+  size: medium
+  camera: static
+  light: 'dining_evening: warm paper lanterns hung low over the long table (key, 2700 K), cool blue dusk behind the shoji; rice-cooker steam glows
+    gold in the lantern light; warm bounce from the table wood onto faces from below; the forty bowls on the shelf catch small specular glints;
+    contact occlusion under bowls, cushions and knees'
+  cast:
+  - who: kirito
+    do:
+    - bite_through
+    - fall_back_cushion
+    face: normal, raised, o
+    outfit: novice_robe
+    note: legs straight up, robe stays covering; beads clack
+  - who: yuna
+    do:
+    - kneel
+    - chopsticks_eat
+    face: normal, level, dash
+    outfit: temple_plain
+    note: finishes her half of the noodle, blank
+  fx:
+  - impact_frame
+  - pill_tag
+  - hold_after_impact
+  - speed_lines
+  text: VOW · DAY 0
+  sfx:
+  - noodle_snap
+  - crash
+  - wire_ping
+  music: comedy_pizzicato
+  dur_plan: 5.5
+  t0: 34.58
+  audio:
+  - file: n08.mp3
+    start: 28.525
+    end: 31.31
+    at: 0.0
+- id: c08_s021
+  kind: dialogue
+  lines:
+  - 'Pip: Is he always like this?'
+  dur: 2.2
+  shot: Medium, Pip on his cushion, Kirito's legs in the foreground
+  src: Pip stands on his cushion and points at Kirito's legs sticking up behind the table. He asks Yuna directly.
+  fx_note: none
+  sfx_note: 'a cushion squeak. Dialogue: Pip: Is he always like this?'
+  transition: 'whip_pan: to Yuna.'
+  set: temple_dining
+  size: medium
+  camera: static
+  light: 'dining_evening: warm paper lanterns hung low over the long table (key, 2700 K), cool blue dusk behind the shoji; rice-cooker steam glows
+    gold in the lantern light; warm bounce from the table wood onto faces from below; the forty bowls on the shelf catch small specular glints;
+    contact occlusion under bowls, cushions and knees'
+  cast:
+  - who: pip
+    do:
+    - read_aloud_standing
+    - point
+    face: normal, raised, o
+  - who: kirito
+    do:
+    - fall_back_cushion
+    face: normal, raised, o
+    outfit: novice_robe
+    note: legs only, foreground, toes twitching
+  fx: []
+  text: null
+  sfx:
+  - cushion_squeak
+  music: comedy_pizzicato
+  dur_plan: 2.5
+  t0: 38.43
+  audio:
+  - file: pip_01.mp3
+    start: 0.0
+    end: 2.0
+    at: 0.0
+- id: c08_s022
+  kind: dialogue
+  lines:
+  - 'Yuna: I don''t know. We''ve never met.'
+  dur: 2.8
+  shot: Close-up on Yuna, static
+  src: Yuna wipes her mouth with a napkin, perfectly blank, and gives a tiny receptionist bow as she answers. Behind her Grandma Mori hums and
+    raises one eyebrow.
+  fx_note: sweat_drop pops on Kirito's soft legs at the edge of frame.
+  sfx_note: 'her napkin dab, a hum. Dialogue: Yuna: I don''t know. We''ve never met.'
+  transition: 'particle_wipe: incense smoke wipes into the morning hall.'
+  set: temple_dining
+  size: close
+  camera: static
+  light: 'dining_evening: warm paper lanterns hung low over the long table (key, 2700 K), cool blue dusk behind the shoji; rice-cooker steam glows
+    gold in the lantern light; warm bounce from the table wood onto faces from below; the forty bowls on the shelf catch small specular glints;
+    contact occlusion under bowls, cushions and knees'
+  cast:
+  - who: yuna
+    do:
+    - kneel
+    - talk
+    - bow_receptionist
+    face: normal, level, dash
+    outfit: temple_plain
+    note: the signature blank face
+  - who: grandma_mori
+    do:
+    - stand
+    - smile
+    face: happy, raised, smirk
+    note: background, soft
+  fx:
+  - sweat_drop
+  text: null
+  sfx:
+  - napkin_dab
+  - hum
+  music: comedy_pizzicato
+  dur_plan: 2.9
+  t0: 40.63
+  audio:
+  - file: yuna_06.mp3
+    start: 0.0
+    end: 1.111
+    at: 0.0
+  - file: yuna_06.mp3
+    start: 1.111
+    end: 2.4
+    at: 1.31
+- id: c08_s023
+  kind: action
+  lines:
+  - The next morning you lead the prayer.
+  dur: 2.45
+  prelap: 0.0
+  shot: Wide, the hall from the back, static
+  src: Morning prayers. Kirito stands at the low lectern before the altar with an open scroll; the eleven monks and Pip kneel in rows facing him.
+    He bows and begins. At the back of the hall, Yuna kneels by the door with her broom.
+  fx_note: pill_tag "VOW · DAY 1" over him, small in the wide.
+  sfx_note: 'one bell strike, a breath. Voice-over: The next morning you lead the prayer.'
+  transition: 'push_in: a fast push to his mouth.'
+  set: temple_hall
+  size: wide
+  camera: static
+  light: 'hall_morning: low 9 a.m. sun through the high paper windows screen left, long gold shafts slanting 25 deg down left to right through
+    incense haze; warm gold rim on his crown, left ear and cheek; cool blue-grey soft fill from the paper screens screen right; the dark polished
+    floor mirrors the shafts; rafters fall off to deep brown; contact occlusion under his knees on the straw mat; the blush ovals are self-lit
+    with bloom so they read on the cool fill side'
+  cast:
+  - who: kirito
+    do:
+    - stand
+    - bow
+    - read_aloud_standing
+    face: normal, level, dash
+    outfit: novice_robe
+  - who: monk_extra
+    do:
+    - kneel
+    - meditate
+    face: closed, level, dash
+    n: 8
+  - who: brother_tofu
+    do:
+    - kneel
+    face: closed, level, dash
+  - who: brother_stone
+    do:
+    - kneel
+    face: closed, level, dash
+  - who: pip
+    do:
+    - kneel
+    face: normal, level, dash
+  - who: abbot_sora
+    do:
+    - kneel
+    - write_scroll
+    face: normal, level, dash
+  - who: yuna
+    do:
+    - kneel
+    face: normal, level, dash
+    outfit: temple_plain
+    note: back of the hall, nearest to camera, broom across her knees
+  fx:
+  - pill_tag
+  text: VOW · DAY 1
+  sfx:
+  - bell_temple_deep
+  music: temple_calm
+  note: 'Sutra scroll: abstract brush strokes only (bible §8).'
+  dur_plan: 3.5
+  t0: 43.43
+  audio:
+  - file: n08.mp3
+    start: 31.31
+    end: 33.195
+    at: 0.0
+- id: c08_s025
+  kind: narrator
+  lines:
+  - Out loud.
+  dur: 1.5
+  shot: Close-up on Kirito reading, push in
+  src: He reads in a deep, proper voice; the candle flames on the altar lean away from his breath.
+  fx_note: none
+  sfx_note: 'a deep chant (abstract syllables, low). Voice-over: Out loud.'
+  transition: 'whip_pan: reverse to the hall.'
+  set: temple_hall
+  size: close
+  camera: push_in
+  light: 'hall_morning: low 9 a.m. sun through the high paper windows screen left, long gold shafts slanting 25 deg down left to right through
+    incense haze; warm gold rim on his crown, left ear and cheek; cool blue-grey soft fill from the paper screens screen right; the dark polished
+    floor mirrors the shafts; rafters fall off to deep brown; contact occlusion under his knees on the straw mat; the blush ovals are self-lit
+    with bloom so they read on the cool fill side'
+  cast:
+  - who: kirito
+    do:
+    - read_aloud_standing
+    face: normal, level, o
+    outfit: novice_robe
+  fx:
+  - pill_tag
+  text: VOW · DAY 1
+  sfx:
+  - chant_low
+  music: temple_calm
+  dur_plan: 1.4
+  t0: 45.88
+  audio:
+  - file: n08.mp3
+    start: 33.195
+    end: 33.9
+    at: -0.57
+- id: c08_s026
+  kind: narrator
+  lines:
+  - In front of everyone.
+  dur: 1.5
+  shot: Wide reverse from behind Kirito, his shoulder in the foreground
+  src: 'Over his shoulder: every face turned toward him, rows of bald heads in the gold shafts. At the very back, Yuna. His eyes drift to her.'
+  fx_note: pill_tag shivers.
+  sfx_note: 'a breath. Voice-over: In front of everyone.'
+  transition: 'snap_zoom: on his eyes drifting.'
+  set: temple_hall
+  size: wide
+  camera: static
+  light: 'hall_morning: low 9 a.m. sun through the high paper windows screen left, long gold shafts slanting 25 deg down left to right through
+    incense haze; warm gold rim on his crown, left ear and cheek; cool blue-grey soft fill from the paper screens screen right; the dark polished
+    floor mirrors the shafts; rafters fall off to deep brown; contact occlusion under his knees on the straw mat; the blush ovals are self-lit
+    with bloom so they read on the cool fill side'
+  cast:
+  - who: kirito
+    do:
+    - read_aloud_standing
+    face: normal, level, o
+    outfit: novice_robe
+    note: foreground shoulder and head, soft
+  - who: monk_extra
+    do:
+    - kneel
+    face: normal, level, dash
+    n: 8
+  - who: pip
+    do:
+    - kneel
+    face: normal, raised, dash
+  - who: yuna
+    do:
+    - kneel
+    face: normal, level, smile
+    outfit: temple_plain
+    note: far back in a shaft of light, the yellow hair tie glowing
+  fx:
+  - pill_tag
+  text: VOW · DAY 1
+  sfx:
+  - breath
+  music: temple_calm
+  dur_plan: 2.1
+  t0: 47.38
+  audio:
+  - file: n08.mp3
+    start: 33.9
+    end: 35.275
+    at: -1.36
+- id: c08_s027
+  kind: dialogue
+  lines:
+  - 'Kirito: May Yuna fill every heart.'
+  dur: 2.6
+  shot: Close-up on Kirito, static
+  src: He reads the line with total conviction. On "Yuna" his cheeks flare; the pill tag is knocked and spins to 0.
+  fx_note: blush_glow flares on "Yuna"; pill_tag slot spin to 0.
+  sfx_note: 'the chant. Dialogue: Kirito: May Yuna fill every heart.'
+  transition: 'hard silence cut: all sound drops out on "heart".'
+  set: temple_hall
+  size: close
+  camera: static
+  light: 'hall_morning: low 9 a.m. sun through the high paper windows screen left, long gold shafts slanting 25 deg down left to right through
+    incense haze; warm gold rim on his crown, left ear and cheek; cool blue-grey soft fill from the paper screens screen right; the dark polished
+    floor mirrors the shafts; rafters fall off to deep brown; contact occlusion under his knees on the straw mat; the blush ovals are self-lit
+    with bloom so they read on the cool fill side'
+  cast:
+  - who: kirito
+    do:
+    - read_aloud_standing
+    - talk
+    face: normal, level, o
+    outfit: novice_robe
+  fx:
+  - blush_glow
+  - pill_tag
+  text: VOW · DAY 0
+  sfx:
+  - chant_low
+  music: temple_calm
+  dur_plan: 2.5
+  t0: 48.88
+  audio:
+  - file: kirito_05.mp3
+    start: 0.0
+    end: 2.4
+    at: 0.0
+- id: c08_s028
+  kind: narrator
+  lines:
+  - The word was "light".
+  dur: 1.5
+  shot: Insert on the scroll, his finger
+  src: 'His finger rests under a brush glyph on the scroll: an abstract round sun sign with rays (a pictogram, not real script). It glows faintly.'
+  fx_note: glow on the sun glyph.
+  sfx_note: 'silence. Voice-over: The word was "light".'
+  transition: 'tilt_cut: tilt up to the rafters.'
+  set: temple_hall
+  size: insert
+  camera: static
+  light: 'hall_morning: low 9 a.m. sun through the high paper windows screen left, long gold shafts slanting 25 deg down left to right through
+    incense haze; warm gold rim on his crown, left ear and cheek; cool blue-grey soft fill from the paper screens screen right; the dark polished
+    floor mirrors the shafts; rafters fall off to deep brown; contact occlusion under his knees on the straw mat; the blush ovals are self-lit
+    with bloom so they read on the cool fill side'
+  cast:
+  - who: kirito
+    do:
+    - point
+    face: normal, level, dash
+    outfit: novice_robe
+    note: only his index finger
+  fx:
+  - glow
+  text: null
+  sfx:
+  - silence
+  music: none
+  note: 'No readable scripture: the glyph is an invented sun pictogram.'
+  dur_plan: 2.1
+  t0: 51.48
+  audio:
+  - file: n08.mp3
+    start: 35.275
+    end: 36.635
+    at: 0.0
+- id: c08_s029
+  kind: narrator
+  lines:
+  - You hear a leaf land.
+  dur: 1.5
+  shot: Extreme wide, the hall from the rafters, static
+  src: 'Total stillness: eleven monks, Pip and Yuna frozen. One red maple leaf drifts in through the open screen, down a gold shaft, and lands
+    on the floor in the middle of the hall: tick. Brother Stone''s eyebrows rise in the silence.'
+  fx_note: 'leaves: one leaf only.'
+  sfx_note: 'one tiny leaf tick, nothing else. Voice-over: You hear a leaf land.'
+  transition: 'particle_wipe: a gust blows leaves across the lens onto the steps outside.'
+  set: temple_hall
+  size: extreme_wide
+  camera: static
+  light: 'hall_morning: low 9 a.m. sun through the high paper windows screen left, long gold shafts slanting 25 deg down left to right through
+    incense haze; warm gold rim on his crown, left ear and cheek; cool blue-grey soft fill from the paper screens screen right; the dark polished
+    floor mirrors the shafts; rafters fall off to deep brown; contact occlusion under his knees on the straw mat; the blush ovals are self-lit
+    with bloom so they read on the cool fill side'
+  cast:
+  - who: kirito
+    do:
+    - stand
+    face: normal, raised, dash
+    outfit: novice_robe
+  - who: monk_extra
+    do:
+    - kneel
+    - stare
+    face: normal, raised, o
+    n: 8
+  - who: brother_stone
+    do:
+    - kneel
+    - stare
+    face: normal, raised, dash
+  - who: yuna
+    do:
+    - kneel
+    - stare
+    face: normal, level, o
+    outfit: temple_plain
+    note: a pink wash on her cheeks
+  fx:
+  - leaves
+  text: null
+  sfx:
+  - leaf_tick
+  music: none
+  dur_plan: 2.5
+  t0: 52.98
+  audio:
+  - file: n08.mp3
+    start: 36.635
+    end: 37.91
+    at: -0.14
+- id: c08_s030
+  kind: action
+  lines: []
+  dur: 1.26
+  prelap: 0.0
+  shot: Wide, the gate steps, static, camera on a tripod
+  src: 'The temple photo for the website: everyone lines up on the top steps under the gate. A camera on a tripod in the foreground blinks its
+    timer. Kirito steps toward Yuna to stand beside her; she steps toward him at the same moment; their foreheads bonk. Flash. The frame freezes:
+    both cross-eyed, a red bump on each forehead, the monks around them grinning.'
+  fx_note: flash; impact_frame 2 frames on the bonk; freeze as a photo with a white border; bumps gone next shot.
+  sfx_note: 'a timer beep beep beep, a bonk, a shutter. Voice-over: (silent)'
+  transition: 'freeze -> match_cut: the frozen photo becomes the photo on a laptop screen.'
+  set: temple_gate
+  size: wide
+  camera: static
+  light: 'steps_morning: clear morning sun low screen left over the mist sea, gold rim on everyone at the gate, the stone steps warm grey with
+    long blue shadows, pines dark green, mist sea white below; contact shadows on the stone'
+  cast:
+  - who: kirito
+    do:
+    - walk
+    - flinch
+    face: normal, raised, o
+    outfit: novice_robe
+    note: cross-eyed in the freeze
+  - who: yuna
+    do:
+    - walk
+    - flinch
+    face: normal, raised, o
+    outfit: temple_plain
+    note: cross-eyed in the freeze
+  - who: monk_extra
+    do:
+    - stand
+    - smile
+    face: happy, level, smile
+    n: 8
+  - who: brother_tofu
+    do:
+    - stand
+    - smile
+    face: happy, level, smile
+  - who: brother_stone
+    do:
+    - stand
+    face: normal, raised, dash
+  - who: pip
+    do:
+    - stand
+    - smile
+    face: happy, raised, teeth
+  - who: abbot_sora
+    do:
+    - stand
+    face: normal, level, dash
+  - who: grandma_mori
+    do:
+    - stand
+    - smile
+    face: happy, level, smile
+    note: front row centre
+  fx:
+  - flash
+  - impact_frame
+  - freeze
+  text: null
+  sfx:
+  - timer_beep
+  - bonk
+  - shutter
+  music: comedy_pizzicato
+  note: 'The one short wordless beat of the chunk (1.8 s). Group order (left to right): Stone, extras, Tofu, abbot, Grandma Mori, Pip, Kirito,
+    Yuna, extras.'
+  dur_plan: 1.8
+  t0: 54.48
+- id: c08_s031
+  kind: narrator
+  lines:
+  - Grandma Mori puts that photo on the front page.
+  dur: 1.5
+  shot: Insert on an old laptop, then over her shoulder
+  src: 'An old laptop in the kitchen. Grandma Mori types with one finger; the cross-eyed bonk photo becomes the big header of the temple''s little
+    website: "TEMPLE OF A THOUSAND STEPS · WELCOME". She clicks "publish" with great satisfaction.'
+  fx_note: phone_banner style UI on the laptop screen (in-world, flat, warm).
+  sfx_note: 'one-finger typing, a click, a cheerful chime. Voice-over: Grandma Mori puts that photo on the front page.'
+  transition: 'push_in: into the screen.'
+  set: temple_dining
+  size: insert
+  camera: static
+  light: 'dining_morning: cool soft morning light through the shoji screen right (key), warm steam glow from the rice cooker screen left; the
+    long table wood gives a warm bounce; lanterns unlit; the forty bowls glint on the shelf; contact occlusion under bowls and knees'
+  cast:
+  - who: grandma_mori
+    do:
+    - type_laptop
+    - smile
+    face: happy, level, smile
+    note: 'over the shoulder: one finger, scarf, a satisfied nod'
+  fx:
+  - phone_banner
+  text: TEMPLE OF A THOUSAND STEPS · WELCOME
+  sfx:
+  - typing
+  - click
+  - chime
+  music: comedy_pizzicato
+  dur_plan: 4.1
+  t0: 55.74
+  audio:
+  - file: n08.mp3
+    start: 37.91
+    end: 40.605
+    at: -1.62
+- id: c08_s032
+  kind: narrator
+  lines:
+  - Subscribe.
+  dur: 1.5
+  shot: Insert, the website, push in on a button
+  src: Under the photo on the website, a small red "SUBSCRIBE" button with a little bell. Grandma Mori's cursor lands on it. Click.
+  fx_note: the button pulses once.
+  sfx_note: 'a click. Voice-over: Subscribe.'
+  transition: 'whip_pan: out of the kitchen window to the courtyard.'
+  set: temple_dining
+  size: insert
+  camera: push_in
+  light: 'dining_morning: cool soft morning light through the shoji screen right (key), warm steam glow from the rice cooker screen left; the
+    long table wood gives a warm bounce; lanterns unlit; the forty bowls glint on the shelf; contact occlusion under bowls and knees'
+  cast:
+  - who: grandma_mori
+    do:
+    - type_laptop
+    face: happy, level, smile
+    note: only her finger on the trackpad
+  fx: []
+  text: SUBSCRIBE
+  sfx:
+  - click
+  music: comedy_pizzicato
+  note: CHANNEL DEVICE 7 (premise subscribe gag), part 1.
+  dur_plan: 1.2
+  t0: 57.24
+  audio:
+  - file: n08.mp3
+    start: 40.605
+    end: 41.48
+    at: -0.43
+- id: c08_s033
+  kind: narrator
+  lines:
+  - Brother Tofu will tell everyone in four minutes anyway.
+  dur: 2.24
+  shot: Wide through the kitchen window, the courtyard, static
+  src: Brother Tofu, who was reading over her shoulder, is already jogging off across the courtyard with a grin and a rice cracker, waving to
+    every door he passes. Shoji slide open behind him one after another; heads pop out. A chalk stopwatch "4:00" is scribbled on the window frame.
+  fx_note: chalk_text stopwatch; speed_lines behind his quick feet.
+  sfx_note: 'quick sandal patter, shoji slides in rhythm, crunch. Voice-over: Brother Tofu will tell everyone in four minutes anyway.'
+  transition: 'match_cut: the round stopwatch doodle becomes the round flame of a candle at dawn.'
+  set: temple_courtyard
+  size: wide
+  camera: static
+  light: 'courtyard_day: clear mountain sun high screen left, hard short shadows on the raked gravel lines; the maple leaves glow red translucent
+    against the sun; the bronze bell carries a hot specular; cool blue mist haze over the far ridges; soft sky fill; contact shadows under feet'
+  cast:
+  - who: brother_tofu
+    do:
+    - run_away
+    - wave
+    face: happy, raised, smile
+    note: quick little feet, snack held high
+  - who: monk_extra
+    do:
+    - slide_shoji
+    - stare
+    face: normal, raised, o
+    n: 5
+    note: heads popping out of doors in sequence
+  - who: grandma_mori
+    do:
+    - stand
+    - smile
+    face: happy, level, smirk
+    note: foreground soft, inside the window, watching him go
+  fx:
+  - chalk_text
+  - speed_lines
+  text: '4:00'
+  sfx:
+  - sandal_patter
+  - shoji_slide
+  - cracker_crunch
+  music: comedy_pizzicato
+  note: 'CHANNEL DEVICE 7, part 2: "Brother Tofu already jogging off with a grin" (bible §3).'
+  dur_plan: 4.1
+  t0: 58.74
+  audio:
+  - file: n08.mp3
+    start: 41.48
+    end: 44.57
+    at: -1.05

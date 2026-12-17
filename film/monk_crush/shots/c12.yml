@@ -1,0 +1,1246 @@
+- id: c12_s001
+  kind: action
+  lines:
+  - Two hundred and three days in the temple.
+  dur: 2.8
+  prelap: 0.0
+  shot: Extreme close-up, locked off, long lens (MASTER FRAME A repeated)
+  src: The last morning. Kirito sits cross-legged on the straw mat in the dim meditation hall, grey novice robe, eyes shut, perfectly upright.
+    His cheeks glow (two glowing ovals). A real drop of sweat slides down his left temple; the anime sweat drop pops beside it. Behind him, out
+    of focus, Yuna kneels and smiles at the back of his head; beside her knee, soft, her packed travel bag. Incense smoke curls between them.
+    The lower edge of the pill tag glows at the top of frame.
+  fx_note: blush_glow from frame 0; sweat_drop pops at 1.2 s and slides 10 cm; pill_tag "VOW · DAY 0" peeks into the top edge (lower third only).
+  sfx_note: 'a deep temple bell far away (frame 0), a cicada, his heartbeat loud. Voice-over: Two hundred and three days in the temple.'
+  transition: 'tilt_cut: on the sweat drop sliding down, the camera snaps up against its motion and lands on the pill tag.'
+  set: temple_hall
+  size: extreme_close
+  camera: static
+  light: 'hall_morning: low 9 a.m. sun through the high paper windows screen left, long gold shafts slanting 25 deg down left to right through
+    incense haze; warm gold rim on his crown, left ear and cheek; cool blue-grey soft fill from the paper screens screen right; the dark polished
+    floor mirrors the shafts; rafters fall off to deep brown; contact occlusion under his knees on the straw mat; the blush ovals are self-lit
+    with bloom so they read on the cool fill side'
+  cast:
+  - who: kirito
+    do:
+    - meditate
+    face: closed, level, dash
+    outfit: novice_robe
+    note: front, head fills 80 % of frame height; breathing 3 mm; beads on the RIGHT wrist
+  - who: yuna
+    do:
+    - kneel
+    - smile
+    face: happy, raised, smile
+    outfit: temple_plain
+    note: 1.2 m behind him, defocused; the yellow hair tie the one sharp accent; tilts her head 5 deg at 2.5 s
+  fx:
+  - blush_glow
+  - sweat_drop
+  - pill_tag
+  text: VOW · DAY 0
+  sfx:
+  - bell_temple_deep
+  - cicada
+  - heartbeat
+  music: temple_calm
+  note: 'COPY OF MASTER FRAME A (c01_s001): identical set, size, 85 mm feel at f/1.8, eye-height camera 5 deg to his right, composition (nose
+    on the left third, chin at the bottom edge, crown 6 % below the top), light (hall_morning), smoke direction and Yuna''s defocused position
+    in the upper right quarter. ONLY NEW ELEMENT: her packed bag (a soft cloth travel bag, tied, the yellow strap matching her hair tie) beside
+    her right knee, in the lower right of the defocused background. Render both frames side by side for the lead to check the match.'
+  dur_plan: 4.0
+  t0: 0.0
+  audio:
+  - file: n12.mp3
+    start: 0.0
+    end: 2.255
+    at: 0.0
+- id: c12_s003
+  kind: narrator
+  lines:
+  - Not one day of the vow.
+  dur: 1.5
+  shot: Insert on the pill tag, end of a fast tilt up (copy of c01_s003)
+  src: 'The red pill tag floats 20 cm above his crown and bobs gently: "VOW · DAY 0". A thread of incense smoke parts around it.'
+  fx_note: pill_tag in full; the "0" does the same 2-frame squash on "day" as in c01_s003.
+  sfx_note: 'a soft UI blip; heartbeat. Voice-over: Not one day of the vow.'
+  transition: 'tilt_cut: tilt back down onto the two of them as she leans in.'
+  set: temple_hall
+  size: insert
+  camera: tilt -> static
+  light: 'hall_morning: low 9 a.m. sun through the high paper windows screen left, long gold shafts slanting 25 deg down left to right through
+    incense haze; warm gold rim on his crown, left ear and cheek; cool blue-grey soft fill from the paper screens screen right; the dark polished
+    floor mirrors the shafts; rafters fall off to deep brown; contact occlusion under his knees on the straw mat; the blush ovals are self-lit
+    with bloom so they read on the cool fill side; the pill tag lit from inside like a game label'
+  cast:
+  - who: kirito
+    do:
+    - meditate
+    face: closed, level, dash
+    outfit: novice_robe
+    note: only his crown and the lightning mark at the bottom of frame
+  fx:
+  - pill_tag
+  text: VOW · DAY 0
+  sfx:
+  - ui_blip
+  - heartbeat
+  music: temple_calm
+  note: Same framing as c01_s003.
+  dur_plan: 2.9
+  t0: 2.8
+  audio:
+  - file: n12.mp3
+    start: 2.255
+    end: 4.01
+    at: -0.54
+- id: c12_s004
+  kind: dialogue
+  lines:
+  - 'Yuna: You''re thinking about me again.'
+  dur: 2.28
+  shot: Close-up, front, the cold-open frame (MASTER FRAME B repeated), no tilt
+  src: 'Yuna leans forward into focus and whispers into his ear. This time no soul leaves: his mouth stays closed; he only swallows, once.'
+  fx_note: rack focus from Kirito to Yuna as she enters his plane; blush_glow.
+  sfx_note: 'her whisper (lip-synced); heartbeat. Dialogue: Yuna: You''re thinking about me again.'
+  transition: 'rack_focus: focus pulls back to him for his answer.'
+  set: temple_hall
+  size: close
+  camera: static
+  light: 'hall_morning: low 9 a.m. sun through the high paper windows screen left, long gold shafts slanting 25 deg down left to right through
+    incense haze; warm gold rim on his crown, left ear and cheek; cool blue-grey soft fill from the paper screens screen right; the dark polished
+    floor mirrors the shafts; rafters fall off to deep brown; contact occlusion under his knees on the straw mat; the blush ovals are self-lit
+    with bloom so they read on the cool fill side'
+  cast:
+  - who: kirito
+    do:
+    - meditate
+    face: closed, level, dash
+    outfit: novice_robe
+    note: upright; a single visible swallow
+  - who: yuna
+    do:
+    - kneel
+    - talk
+    face: normal, level, smile
+    outfit: temple_plain
+    note: face beside his left ear (screen right of his head), hand cupped, softer smile than in c01
+  fx:
+  - blush_glow
+  - pill_tag
+  text: VOW · DAY 0
+  sfx:
+  - whisper_breath
+  - heartbeat
+  music: temple_calm
+  note: 'COPY OF MASTER FRAME B (c01_s012, the frame before its tilt): same camera, 85 mm feel, one size wider than A (mid-chest to 12 cm above
+    the pill tag), his face centre-left, hers entering upper right to his ear height, yellow hair tie visible. No tilt and no soul this time (the
+    difference is the point). The c01 note says "copied by c12_s003": in the skeleton her line is c12_s004.'
+  dur_plan: 2.7
+  t0: 4.3
+  audio:
+  - file: yuna_15.mp3
+    start: 0.0
+    end: 2.08
+    at: 0.0
+- id: c12_s005
+  kind: dialogue
+  lines:
+  - 'Kirito: I am thinking about nothing.'
+  dur: 2.6
+  shot: Close-up, front, static (copy of c01_s014)
+  src: 'He says the line calmly, eyes shut, back straight; his cheeks glow brighter with every word. Over his shoulder Yuna does not raise her
+    eyebrow this time: she looks sad, and smiles anyway.'
+  fx_note: blush_glow brightens on each word; sweat_drop slides.
+  sfx_note: 'heartbeat. Dialogue: Kirito: I am thinking about nothing.'
+  transition: 'motion_cut: her arms swing forward round him on the cut.'
+  set: temple_hall
+  size: close
+  camera: static
+  light: 'hall_morning: low 9 a.m. sun through the high paper windows screen left, long gold shafts slanting 25 deg down left to right through
+    incense haze; warm gold rim on his crown, left ear and cheek; cool blue-grey soft fill from the paper screens screen right; the dark polished
+    floor mirrors the shafts; rafters fall off to deep brown; contact occlusion under his knees on the straw mat; the blush ovals are self-lit
+    with bloom so they read on the cool fill side'
+  cast:
+  - who: kirito
+    do:
+    - meditate
+    - talk
+    face: closed, level, dash
+    outfit: novice_robe
+  - who: yuna
+    do:
+    - kneel
+    - smile
+    face: normal, sad, smile
+    outfit: temple_plain
+    note: behind his left shoulder, slightly soft
+  fx:
+  - blush_glow
+  - sweat_drop
+  - pill_tag
+  text: VOW · DAY 0
+  sfx:
+  - heartbeat
+  music: temple_calm
+  note: Same framing as c01_s014 (MASTER FRAME B). The c01 note says c12_s004; it is this shot.
+  dur_plan: 2.7
+  t0: 6.58
+  audio:
+  - file: kirito_15.mp3
+    start: 0.0
+    end: 2.4
+    at: 0.0
+- id: c12_s006
+  kind: action
+  lines:
+  - Your hand goes up.
+  dur: 1.82
+  prelap: 0.0
+  shot: Close-up, the cold-open frame (MASTER FRAME C repeated), no freeze
+  src: 'She wraps both arms around him from behind and rests her cheek against his: a goodbye hug. His eyes open. His right hand rises from his
+    lap for the slap, as it has four thousand eight hundred and twelve times, and stops one inch from his cheek, fingers spread, quivering.'
+  fx_note: blush_glow; NO freeze, NO duotone (the colours stay warm and alive).
+  sfx_note: 'all ambience drops on the hug; one held string note. Voice-over: Your hand goes up.'
+  transition: 'hold: the next shot is an insert of the same hand.'
+  set: temple_hall
+  size: close
+  camera: static
+  light: 'hall_morning: low 9 a.m. sun through the high paper windows screen left, long gold shafts slanting 25 deg down left to right through
+    incense haze; warm gold rim on his crown, left ear and cheek; cool blue-grey soft fill from the paper screens screen right; the dark polished
+    floor mirrors the shafts; rafters fall off to deep brown; contact occlusion under his knees on the straw mat; the blush ovals are self-lit
+    with bloom so they read on the cool fill side'
+  cast:
+  - who: yuna
+    do:
+    - hug_from_behind
+    face: closed, sad, smile
+    outfit: temple_plain
+    note: arms over his shoulders, crossed on his chest; her right cheek against the left side of his head
+  - who: kirito
+    do:
+    - meditate
+    - hand_rise_stop
+    face: normal, raised, o
+    outfit: novice_robe
+    note: eyes snap open on the hug; the right hand rises in 8 frames and stops 2.5 cm from the right cheek; no contact
+  fx:
+  - blush_glow
+  - pill_tag
+  text: VOW · DAY 0
+  sfx:
+  - string_hold
+  music: string_hold
+  note: 'COPY OF MASTER FRAME C (c01_s017): same camera, lens (85 mm feel), light and size (close: mid-chest to 12 cm above the pill tag, the
+    tag fully in frame top centre-left); Kirito centre-left facing the lens; Yuna''s face screen right of his head; her forearms across his chest
+    in the bottom third; his RIGHT hand enters from the bottom LEFT and stops level with his eye, palm toward his cheek, the beads catching the
+    gold rim; the gold-lit sliver of background between palm and cheek reads on a phone. Same timing as c01 up to 0.9 s (arms close, eyes open,
+    hand rises, stop); from there it holds alive instead of freezing. The c01 note says "copied by c12_s005"; it is this shot. Collision: hug
+    contact declared (yuna.armL/armR with kirito.torso, yuna.head with kirito.head); the hand must NOT touch the cheek.'
+  dur_plan: 2.6
+  t0: 9.18
+  audio:
+  - file: n12.mp3
+    start: 4.01
+    end: 4.935
+    at: 0.0
+- id: c12_s008
+  kind: narrator
+  lines:
+  - Out of habit.
+  dur: 1.5
+  shot: Insert, the hand beside his cheek, static
+  src: The hand hangs one inch from the cheek, quivering 1 px; the wooden beads on the wrist sway and settle; her hair at the edge of frame.
+  fx_note: none
+  sfx_note: 'the held string note, the beads clicking once. Voice-over: Out of habit.'
+  transition: 'pull_out: back to MASTER FRAME C.'
+  set: temple_hall
+  size: insert
+  camera: static
+  light: 'hall_morning: low 9 a.m. sun through the high paper windows screen left, long gold shafts slanting 25 deg down left to right through
+    incense haze; warm gold rim on his crown, left ear and cheek; cool blue-grey soft fill from the paper screens screen right; the dark polished
+    floor mirrors the shafts; rafters fall off to deep brown; contact occlusion under his knees on the straw mat; the blush ovals are self-lit
+    with bloom so they read on the cool fill side'
+  cast:
+  - who: kirito
+    do:
+    - hand_rise_stop
+    face: normal, raised, o
+    outfit: novice_robe
+    note: hand, wrist and cheek only
+  fx: []
+  text: null
+  sfx:
+  - string_hold
+  - beads_click
+  music: string_hold
+  dur_plan: 1.8
+  t0: 11.0
+  audio:
+  - file: n12.mp3
+    start: 4.935
+    end: 5.77
+    at: -0.89
+- id: c12_s009
+  kind: narrator
+  lines:
+  - And for the first time in two hundred and three days, it goes back to your lap.
+  dur: 2.67
+  shot: Close-up, MASTER FRAME C, static
+  src: 'In the master frame: the hand slowly lowers, past his chin, past her crossed arms, and rests on his lap. He breathes out. He does not
+    slap. Her eyes open in surprise against his cheek. Above him the pill tag stays on 0 and, for the first time, does not tremble.'
+  fx_note: blush_glow settles to a soft steady glow; pill_tag still.
+  sfx_note: 'the string note resolves into the first warm chord; a cicada returns. Voice-over: And for the first time in two hundred and three
+    days, it goes back to your lap.'
+  transition: 'motion_cut: she lets go and rises; cut on the rise.'
+  set: temple_hall
+  size: close
+  camera: static
+  light: 'hall_morning: low 9 a.m. sun through the high paper windows screen left, long gold shafts slanting 25 deg down left to right through
+    incense haze; warm gold rim on his crown, left ear and cheek; cool blue-grey soft fill from the paper screens screen right; the dark polished
+    floor mirrors the shafts; rafters fall off to deep brown; contact occlusion under his knees on the straw mat; the blush ovals are self-lit
+    with bloom so they read on the cool fill side'
+  cast:
+  - who: kirito
+    do:
+    - hand_to_lap
+    face: normal, level, dash
+    outfit: novice_robe
+    note: hand lowers in 2 s, pose-to-pose with a 6-frame hesitation at chest height, then lands on the lap
+  - who: yuna
+    do:
+    - hug_from_behind
+    face: normal, raised, o
+    outfit: temple_plain
+    note: eyes open at the landing
+  fx:
+  - blush_glow
+  - pill_tag
+  text: VOW · DAY 0
+  sfx:
+  - chord_warm
+  - cicada
+  music: finale_warm
+  note: 'ANCHOR 1 paid: the hand goes back to his lap. Same framing as c12_s006 so the difference is the only change.'
+  dur_plan: 7.4
+  t0: 12.5
+  audio:
+  - file: n12.mp3
+    start: 5.77
+    end: 9.995
+    at: -1.56
+- id: c12_s010
+  kind: action
+  lines:
+  - For the first time in your life, you run toward a girl.
+  dur: 4.2
+  prelap: 0.0
+  shot: Wide, the hall from his side, static, then a fast track
+  src: She lets go, picks up her packed bag and walks out of the hall toward the steps without looking back. He sits for one heartbeat. Then he
+    stands up so fast his cushion flies into the air, and he runs after her down the hall, speed lines streaming.
+  fx_note: speed_lines; dust motes burst from the mat; the cushion spins in the air.
+  sfx_note: 'her footsteps on wood, one heartbeat, a cushion whump, running feet. Voice-over: For the first time in your life, you run toward
+    a girl.'
+  transition: 'whip_pan: out of the hall door into the sunlight.'
+  set: temple_hall
+  size: wide
+  camera: static -> track
+  light: 'hall_morning: low 9 a.m. sun through the high paper windows screen left, long gold shafts slanting 25 deg down left to right through
+    incense haze; warm gold rim on his crown, left ear and cheek; cool blue-grey soft fill from the paper screens screen right; the dark polished
+    floor mirrors the shafts; rafters fall off to deep brown; contact occlusion under his knees on the straw mat; the blush ovals are self-lit
+    with bloom so they read on the cool fill side'
+  cast:
+  - who: yuna
+    do:
+    - stand
+    - take
+    - walk
+    face: normal, sad, dash
+    outfit: temple_plain
+    note: bag over her shoulder, does not look back
+  - who: kirito
+    do:
+    - meditate
+    - get_up
+    - run
+    face: normal, raised, o
+    outfit: novice_robe
+    note: 'first run TOWARD her: forward, not the spin-and-flee'
+  fx:
+  - speed_lines
+  text: null
+  sfx:
+  - footsteps_wood
+  - heartbeat
+  - cushion_whump
+  - run_feet
+  music: finale_warm
+  note: 'Contrast with every sprint_away: same speed, opposite direction.'
+  dur_plan: 6.0
+  t0: 15.17
+  audio:
+  - file: n12.mp3
+    start: 9.995
+    end: 13.09
+    at: 0.0
+- id: c12_s012
+  kind: action
+  lines:
+  - 'Kirito: Where are you going?'
+  dur: 2.52
+  prelap: 0.0
+  shot: Wide from below on the steps (her position), static
+  src: 'The top of the thousand steps, morning sun. Kirito skids to a stop at the top, out of breath. Ten steps below, Yuna. Behind him, every
+    resident peeks from behind the gate: Tofu, Stone, Pip, Grandma Mori, the abbot with his scroll, the father, the cat. He calls the line down
+    to her.'
+  fx_note: crowd_payoff.
+  sfx_note: 'skidding sandals, wind, his panting. Dialogue: Kirito: Where are you going?'
+  transition: 'reverse: over his shoulder onto her.'
+  set: temple_gate
+  size: wide
+  camera: static
+  light: 'steps_morning: clear morning sun low screen left over the mist sea, gold rim on everyone at the gate, the stone steps warm grey with
+    long blue shadows, pines dark green, mist sea white below; contact shadows on the stone'
+  cast:
+  - who: kirito
+    do:
+    - stop
+    - talk
+    face: normal, raised, o
+    outfit: novice_robe
+  - who: yuna
+    do:
+    - walk
+    - stop
+    face: normal, sad, dash
+    outfit: temple_plain
+    note: back to camera, bottom of frame, ten steps below
+  - who: brother_tofu
+    do:
+    - peek_gate
+    face: happy, raised, o
+  - who: brother_stone
+    do:
+    - peek_gate
+    face: normal, raised, dash
+  - who: pip
+    do:
+    - peek_gate
+    face: happy, raised, o
+  - who: grandma_mori
+    do:
+    - peek_gate
+    face: happy, raised, smile
+  - who: abbot_sora
+    do:
+    - peek_gate
+    - write_scroll
+    face: normal, level, dash
+  - who: father
+    do:
+    - peek_gate
+    face: normal, raised, o
+  - who: temple_cat
+    do:
+    - peek_gate
+    face: normal, level, dash
+  - who: monk_extra
+    do:
+    - peek_gate
+    face: normal, raised, o
+    n: 8
+  fx:
+  - crowd_payoff
+  text: null
+  sfx:
+  - skid
+  - wind
+  - panting
+  music: finale_warm
+  note: 'ANCHOR 3 paid: his line "Where are you going?". crowd_payoff (bible §3).'
+  dur_plan: 3.6
+  t0: 19.37
+  audio:
+  - file: kirito_16.mp3
+    start: 0.0
+    end: 1.2
+    at: 0.0
+- id: c12_s014
+  kind: action
+  lines:
+  - 'Kirito: Sorry I ran. Hi.'
+  dur: 2.64
+  prelap: 0.0
+  shot: Medium over his shoulder onto her, static
+  src: 'She stops and turns. Her blank receptionist face is gone: surprise, then a real smile. He says the line, and bows a little too deep.'
+  fx_note: blush_glow on both (pink wash on her).
+  sfx_note: 'a soft chime. Dialogue: Kirito: Sorry I ran. Hi.'
+  transition: 'reverse: close on her.'
+  set: thousand_steps
+  size: medium
+  camera: static
+  light: 'steps_morning: clear morning sun low screen left over the mist sea, gold rim on everyone at the gate, the stone steps warm grey with
+    long blue shadows, pines dark green, mist sea white below; contact shadows on the stone'
+  cast:
+  - who: yuna
+    do:
+    - turn
+    face: normal, raised, smile
+    outfit: temple_plain
+  - who: kirito
+    do:
+    - stand
+    - talk
+    - bow
+    face: normal, raised, smile
+    outfit: novice_robe
+    note: foreground shoulder and head
+  fx:
+  - blush_glow
+  text: null
+  sfx:
+  - chime
+  music: finale_warm
+  dur_plan: 3.0
+  t0: 21.89
+  audio:
+  - file: kirito_17.mp3
+    start: 0.0
+    end: 1.362
+    at: 0.0
+  - file: kirito_17.mp3
+    start: 1.362
+    end: 2.24
+    at: 1.56
+- id: c12_s016
+  kind: dialogue
+  lines:
+  - 'Yuna: Finally. I climbed for you. Well, I took the cable car.'
+  dur: 5.64
+  shot: Close-up on Yuna, static
+  src: She says it deadpan, then grins. On "cable car" the red cable car glides past behind her on its cable with a cheerful ding.
+  fx_note: none
+  sfx_note: 'a cable hum, a ding. Dialogue: Yuna: Finally. I climbed for you. Well, I took the cable car.'
+  transition: 'pull_out: to the wide for the hand.'
+  set: thousand_steps
+  size: close
+  camera: static
+  light: 'steps_morning: clear morning sun low screen left over the mist sea, gold rim on everyone at the gate, the stone steps warm grey with
+    long blue shadows, pines dark green, mist sea white below; contact shadows on the stone'
+  cast:
+  - who: yuna
+    do:
+    - stand
+    - talk
+    face: happy, raised, smirk
+    outfit: temple_plain
+  fx: []
+  text: null
+  sfx:
+  - cable_hum
+  - ding
+  music: finale_warm
+  dur_plan: 5.0
+  t0: 24.53
+  audio:
+  - file: yuna_16.mp3
+    start: 0.0
+    end: 1.231
+    at: 0.0
+  - file: yuna_16.mp3
+    start: 1.231
+    end: 2.716
+    at: 1.43
+  - file: yuna_16.mp3
+    start: 2.716
+    end: 5.04
+    at: 3.12
+- id: c12_s017
+  kind: action
+  lines:
+  - Brother Tofu needs only three minutes this time.
+  dur: 2.94
+  prelap: 0.0
+  shot: Wide, static, camera at her chest height (the c04_s018 / c10_s027b layout)
+  src: She holds out her RIGHT hand, the same hand left in the air at the crossing and in the courtyard. This time he steps down into the frame
+    from screen left and takes it. Behind the gate, Brother Stone raises both eyebrows; Brother Tofu is already running inside.
+  fx_note: crowd_payoff; a petal drifts across where the tumbleweed rolled.
+  sfx_note: 'a soft chime, sandals sprinting. Voice-over: Brother Tofu needs only three minutes this time.'
+  transition: 'push_in: to the tags over his head.'
+  set: thousand_steps
+  size: wide
+  camera: static
+  light: 'steps_morning: clear morning sun low screen left over the mist sea, gold rim on everyone at the gate, the stone steps warm grey with
+    long blue shadows, pines dark green, mist sea white below; contact shadows on the stone'
+  cast:
+  - who: yuna
+    do:
+    - reach
+    - hold_hands
+    face: happy, level, smile
+    outfit: temple_plain
+    note: right third, 3/4 facing screen left, right arm out
+  - who: kirito
+    do:
+    - walk
+    - hold_hands
+    face: happy, raised, smile
+    outfit: novice_robe
+    note: enters from screen left
+  - who: brother_stone
+    do:
+    - peek_gate
+    face: normal, raised, o
+    note: background top left, both eyebrows up
+  - who: brother_tofu
+    do:
+    - run
+    face: happy, raised, smile
+    note: background, already running inside
+  fx:
+  - crowd_payoff
+  - petals
+  text: null
+  sfx:
+  - chime
+  - sandal_patter
+  music: finale_warm
+  note: 'ANCHOR 2 paid: same layout as c10_s027b (and c04_s018): wide, about 35 mm feel, camera at her chest height, she on the right third with
+    the right arm out toward screen left, the empty left two thirds now filled by him. The steps run down from screen left to right.'
+  dur_plan: 4.2
+  t0: 30.17
+  audio:
+  - file: n12.mp3
+    start: 13.09
+    end: 15.68
+    at: 0.0
+- id: c12_s019
+  kind: action
+  lines:
+  - Brother Stone says his first word in twenty years.
+  dur: 3.12
+  prelap: 0.0
+  shot: Medium, the two hand in hand, the gate behind
+  src: 'Above Kirito''s head the nickname tag flips back like a departure board: "BROTHER KIRITO". Behind them at the gate, Brother Stone''s mouth
+    slowly opens for the first time in twenty years; the little spider web at its corner snaps.'
+  fx_note: nickname_tag flip.
+  sfx_note: 'a flap-board clatter, a tiny web "tink". Voice-over: Brother Stone says his first word in twenty years.'
+  transition: 'push_in: on Stone.'
+  set: temple_gate
+  size: medium
+  camera: static
+  light: 'steps_morning: clear morning sun low screen left over the mist sea, gold rim on everyone at the gate, the stone steps warm grey with
+    long blue shadows, pines dark green, mist sea white below; contact shadows on the stone'
+  cast:
+  - who: kirito
+    do:
+    - hold_hands
+    face: happy, raised, smile
+    outfit: novice_robe
+  - who: yuna
+    do:
+    - hold_hands
+    face: happy, level, smile
+    outfit: temple_plain
+  - who: brother_stone
+    do:
+    - peek_gate
+    - talk
+    face: normal, raised, o
+  fx:
+  - nickname_tag
+  text: BROTHER KIRITO
+  sfx:
+  - flapboard_clatter
+  - web_tink
+  music: finale_warm
+  note: 'ANCHOR: nickname tag back to "BROTHER KIRITO". Cobweb from c08_s004.'
+  dur_plan: 4.3
+  t0: 33.11
+  audio:
+  - file: n12.mp3
+    start: 15.68
+    end: 18.8
+    at: 0.0
+- id: c12_s021
+  kind: narrator
+  lines:
+  - It is "finally".
+  dur: 1.53
+  shot: Close-up on Stone
+  src: His mouth shapes one word (narrated, no voice). Every head around him at the gate turns to stare at him.
+  fx_note: none
+  sfx_note: 'silence, then a crow. Voice-over: It is "finally".'
+  transition: 'whip_pan: to the dining hall.'
+  set: temple_gate
+  size: close
+  camera: static
+  light: 'steps_morning: clear morning sun low screen left over the mist sea, gold rim on everyone at the gate, the stone steps warm grey with
+    long blue shadows, pines dark green, mist sea white below; contact shadows on the stone'
+  cast:
+  - who: brother_stone
+    do:
+    - talk
+    face: normal, raised, o
+  - who: monk_extra
+    do:
+    - turn
+    - stare
+    face: normal, raised, o
+    n: 3
+  fx: []
+  text: null
+  sfx:
+  - crows
+  music: finale_warm
+  note: 'Stone has no voice (bible §5): the word lives in the narration.'
+  dur_plan: 1.8
+  t0: 36.23
+  audio:
+  - file: n12.mp3
+    start: 18.8
+    end: 20.325
+    at: 0.0
+- id: c12_s022
+  kind: narrator
+  lines:
+  - Grandma Mori is still short of bowls.
+  dur: 2.37
+  shot: Medium, the dining table, the forty bowls behind
+  src: Grandma Mori sets down ONE bowl and two pairs of chopsticks in front of Kirito and Yuna, now side by side. The forty bowls gleam on the
+    shelf behind her.
+  fx_note: none
+  sfx_note: 'a bowl clunk, chopsticks, her hum. Voice-over: Grandma Mori is still short of bowls.'
+  transition: 'whip_pan: to Tofu.'
+  set: temple_dining
+  size: medium
+  camera: static
+  light: 'dining_evening: warm paper lanterns hung low over the long table (key, 2700 K), cool blue dusk behind the shoji; rice-cooker steam glows
+    gold in the lantern light; warm bounce from the table wood onto faces from below; the forty bowls on the shelf catch small specular glints;
+    contact occlusion under bowls, cushions and knees'
+  cast:
+  - who: grandma_mori
+    do:
+    - present
+    face: happy, level, smirk
+  - who: kirito
+    do:
+    - kneel
+    face: happy, raised, smile
+    outfit: novice_robe
+  - who: yuna
+    do:
+    - kneel
+    face: happy, level, smile
+    outfit: temple_plain
+  fx: []
+  text: null
+  sfx:
+  - bowl_clunk
+  - hum
+  music: finale_warm
+  note: ANCHOR 10 paid (one bowl, two pairs of chopsticks; same framing as c08_s010).
+  dur_plan: 3.3
+  t0: 37.76
+  audio:
+  - file: n12.mp3
+    start: 20.325
+    end: 22.7
+    at: -0.0
+- id: c12_s023
+  kind: narrator
+  lines:
+  - Brother Tofu finally gives her his letter.
+  dur: 2.38
+  shot: Medium, the serving hatch
+  src: Brother Tofu kneels at the hatch and holds out the folded letter in both hands. Grandma Mori takes it, reads one line, and taps him on
+    the head with her ladle, blushing.
+  fx_note: blush_glow (pink wash on her).
+  sfx_note: 'a paper unfold, a ladle "tok". Voice-over: Brother Tofu finally gives her his letter.'
+  transition: 'whip_pan: down to the cushions.'
+  set: temple_dining
+  size: medium
+  camera: static
+  light: 'dining_evening: warm paper lanterns hung low over the long table (key, 2700 K), cool blue dusk behind the shoji; rice-cooker steam glows
+    gold in the lantern light; warm bounce from the table wood onto faces from below; the forty bowls on the shelf catch small specular glints;
+    contact occlusion under bowls, cushions and knees'
+  cast:
+  - who: brother_tofu
+    do:
+    - kneel
+    - present
+    face: happy, raised, smile
+  - who: grandma_mori
+    do:
+    - take
+    - read_letter_glow
+    face: happy, raised, smile
+  fx:
+  - blush_glow
+  text: null
+  sfx:
+  - paper_unfold
+  - ladle_tok
+  music: finale_warm
+  note: ANCHOR 11 paid (Tofu's letter, c10_s010).
+  dur_plan: 3.3
+  t0: 40.13
+  audio:
+  - file: n12.mp3
+    start: 22.7
+    end: 25.085
+    at: 0.0
+- id: c12_s024
+  kind: narrator
+  lines:
+  - The cat stays exactly where it is awkward.
+  dur: 2.43
+  shot: Close two-shot, the cushions
+  src: The orange cat squeezes in between them on their cushions and settles; they look at each other over it and laugh.
+  fx_note: none
+  sfx_note: 'a meow, a laugh. Voice-over: The cat stays exactly where it is awkward.'
+  transition: 'dissolve: to the gate.'
+  set: temple_dining
+  size: close
+  camera: static
+  light: 'dining_evening: warm paper lanterns hung low over the long table (key, 2700 K), cool blue dusk behind the shoji; rice-cooker steam glows
+    gold in the lantern light; warm bounce from the table wood onto faces from below; the forty bowls on the shelf catch small specular glints;
+    contact occlusion under bowls, cushions and knees'
+  cast:
+  - who: temple_cat
+    do:
+    - sit
+    face: happy, level, smile
+  - who: kirito
+    do:
+    - kneel
+    - laugh
+    face: happy, raised, smile
+    outfit: novice_robe
+  - who: yuna
+    do:
+    - kneel
+    - laugh
+    face: happy, raised, smile
+    outfit: temple_plain
+  fx: []
+  text: null
+  sfx:
+  - meow
+  - laugh
+  music: finale_warm
+  dur_plan: 3.7
+  t0: 42.51
+  audio:
+  - file: n12.mp3
+    start: 25.085
+    end: 27.505
+    at: 0.01
+- id: c12_s025
+  kind: action
+  lines:
+  - You try to give back the beads.
+  dur: 2.52
+  prelap: 0.0
+  shot: Medium, the gate, static
+  src: Kirito slips grandpa's wooden prayer beads off his right wrist and holds them out to the abbot. The abbot closes Kirito's fingers back
+    over them and shakes his head.
+  fx_note: none
+  sfx_note: 'beads clicking. Voice-over: You try to give back the beads.'
+  transition: 'match_cut: the beads in his fist to a phone buzzing in a bonsai garden.'
+  set: temple_gate
+  size: medium
+  camera: static
+  light: 'steps_morning: clear morning sun low screen left over the mist sea, gold rim on everyone at the gate, the stone steps warm grey with
+    long blue shadows, pines dark green, mist sea white below; contact shadows on the stone'
+  cast:
+  - who: kirito
+    do:
+    - present
+    face: normal, raised, dash
+    outfit: novice_robe
+  - who: abbot_sora
+    do:
+    - reach
+    - nod
+    face: normal, level, smile
+  fx: []
+  text: null
+  sfx:
+  - beads_click
+  music: finale_warm
+  dur_plan: 3.6
+  t0: 44.94
+  audio:
+  - file: n12.mp3
+    start: 27.505
+    end: 29.05
+    at: 0.0
+- id: c12_s027
+  kind: narrator
+  lines:
+  - Grandpa says to keep them.
+  dur: 1.5
+  shot: Medium, grandpa's porch, static
+  src: 'Far away, in the bonsai garden, grandpa''s phone buzzes: a voice message, the right chat this time. He listens, smiles, and winks at the
+    bonsai.'
+  fx_note: phone_banner "KIRITO".
+  sfx_note: 'a phone buzz, a tiny "ding", wind chimes. Voice-over: Grandpa says to keep them.'
+  transition: 'match_cut: back to the steps on the wink.'
+  set: grandpa_house
+  size: medium
+  camera: static
+  light: 'bonsai_morning: soft green morning, sun through the paper screens and the garden trees, dappled light on the porch boards, wind chimes
+    catching glints; warm bounce from the wood'
+  cast:
+  - who: grandpa
+    do:
+    - phone
+    - wink_smooth
+    face: happy, raised, smile
+  fx:
+  - phone_banner
+  text: KIRITO
+  sfx:
+  - phone_buzz
+  - ding
+  - wind_chime
+  music: finale_warm
+  dur_plan: 2.5
+  t0: 47.46
+  audio:
+  - file: n12.mp3
+    start: 29.05
+    end: 30.39
+    at: -0.98
+- id: c12_s028
+  kind: action
+  lines:
+  - Your father said one is not enough.
+  dur: 2.52
+  prelap: 0.0
+  shot: Extreme wide down the thousand steps, crane up
+  src: Wide, warm sunrise. The two of them walk down the thousand steps hand in hand, small in the frame. At the top by the gate the father watches,
+    hands in his pockets. The camera begins to crane up.
+  fx_note: mist.
+  sfx_note: 'wind, a slow bell. Voice-over: Your father said one is not enough.'
+  transition: crane continues into the dissolve.
+  set: thousand_steps
+  size: extreme_wide
+  camera: crane
+  light: 'steps_morning: clear morning sun low screen left over the mist sea, gold rim on everyone at the gate, the stone steps warm grey with
+    long blue shadows, pines dark green, mist sea white below; contact shadows on the stone'
+  cast:
+  - who: kirito
+    do:
+    - walk
+    - hold_hands
+    face: happy, level, smile
+    outfit: novice_robe
+  - who: yuna
+    do:
+    - walk
+    - hold_hands
+    face: happy, level, smile
+    outfit: temple_plain
+  - who: father
+    do:
+    - stand
+    face: normal, sad, smile
+  fx:
+  - mist
+  text: null
+  sfx:
+  - wind
+  - bell_far
+  music: finale_warm
+  dur_plan: 3.6
+  t0: 48.96
+  audio:
+  - file: n12.mp3
+    start: 30.39
+    end: 32.555
+    at: 0.0
+- id: c12_s030
+  kind: narrator
+  lines:
+  - He found out too late.
+  dur: 1.5
+  shot: Close-up on the father at the gate
+  src: He watches them go, smiles, and tucks the dull chain inside his shirt. His hair wave lifts in the wind.
+  fx_note: none
+  sfx_note: 'wind. Voice-over: He found out too late.'
+  transition: 'crane: back to the wide.'
+  set: temple_gate
+  size: close
+  camera: static
+  light: 'steps_morning: clear morning sun low screen left over the mist sea, gold rim on everyone at the gate, the stone steps warm grey with
+    long blue shadows, pines dark green, mist sea white below; contact shadows on the stone'
+  cast:
+  - who: father
+    do:
+    - stand
+    - turn_chain
+    face: normal, sad, smile
+  fx: []
+  text: null
+  sfx:
+  - wind
+  music: finale_warm
+  dur_plan: 2.5
+  t0: 51.48
+  audio:
+  - file: n12.mp3
+    start: 32.555
+    end: 33.84
+    at: -0.35
+- id: c12_s031
+  kind: narrator
+  lines:
+  - Your grandfather knew the rest.
+  dur: 1.5
+  shot: Extreme wide, crane up, dissolve to sepia
+  src: The crane reaches its top; the living image of the two on the steps dissolves into the sepia photo of young grandpa and young grandma on
+    the same steps, in the same place in frame.
+  fx_note: sepia dissolve with VHS lines.
+  sfx_note: 'the music box joins the strings. Voice-over: Your grandfather knew the rest.'
+  transition: 'pull_out: from the photo.'
+  set: thousand_steps
+  size: extreme_wide
+  camera: crane
+  light: 'sepia_flashback: sepia grade, soft warm key from the high hall windows, lifted blacks, VHS scan lines and a slight tracking wobble,
+    film grain; contact occlusion still present'
+  cast:
+  - who: young_grandpa
+    do:
+    - walk
+    - hold_hands
+    face: happy, raised, smile
+  - who: young_grandma
+    do:
+    - walk
+    - hold_hands
+    face: happy, raised, smile
+  fx:
+  - sepia
+  text: null
+  sfx:
+  - music_box
+  music: finale_warm
+  note: ANCHOR 7 paid. The photo (c06_s008 showed grandpa alone) shows both.
+  dur_plan: 2.5
+  t0: 52.98
+  audio:
+  - file: n12.mp3
+    start: 33.84
+    end: 35.41
+    at: -0.57
+- id: c12_s032
+  kind: narrator
+  lines:
+  - One is enough, if you stop running.
+  dur: 1.88
+  shot: Medium, pull out from the photo to grandpa's porch
+  src: 'The photo is in grandpa''s hands on his porch; the same photo as c06_s008, but the empty misty left third now holds young grandma beside
+    him. By his door: two pairs of slippers.'
+  fx_note: sepia fades to bonsai green.
+  sfx_note: 'wind chimes. Voice-over: One is enough, if you stop running.'
+  transition: 'match_cut: to the city.'
+  set: grandpa_house
+  size: medium
+  camera: pull_out
+  light: 'bonsai_morning: soft green morning, sun through the paper screens and the garden trees, dappled light on the porch boards, wind chimes
+    catching glints; warm bounce from the wood'
+  cast:
+  - who: grandpa
+    do:
+    - sit
+    - smile
+    face: happy, raised, smile
+  fx: []
+  text: null
+  sfx:
+  - wind_chime
+  music: finale_warm
+  dur_plan: 3.3
+  t0: 54.48
+  audio:
+  - file: n12.mp3
+    start: 35.41
+    end: 37.785
+    at: -0.5
+- id: c12_s033
+  kind: narrator
+  lines:
+  - Haru still thinks the temple was an excuse.
+  dur: 2.38
+  shot: Medium, the bright café, static
+  src: 'Back in the city café: Haru, phone up as always, scrolls the temple website: the cross-eyed bonk photo on its front page. He zooms in
+    on Kirito and Yuna, squints, and rolls his eyes. Ben, huge and gentle in his beanie, looks over his shoulder and smiles.'
+  fx_note: phone_banner (the website header, same as c08_s031).
+  sfx_note: 'a scroll tick, café murmur, a cup clink. Voice-over: Haru still thinks the temple was an excuse.'
+  transition: 'whip_pan: a whip back to the bottom of the steps.'
+  set: cafe_groupdate
+  size: medium
+  camera: static
+  light: 'cafe_day: bright flat café daylight from a big window screen left, warm wood interior, soft shadows'
+  cast:
+  - who: haru
+    do:
+    - phone
+    - sit
+    face: normal, frown, smirk
+    note: orange hoodie, phone held high
+  - who: ben
+    do:
+    - sit
+    - smile
+    face: happy, level, smile
+    note: beanie, coffee in a huge hand
+  fx:
+  - phone_banner
+  text: TEMPLE OF A THOUSAND STEPS · WELCOME
+  sfx:
+  - scroll_tick
+  - cafe_murmur
+  - cup_clink
+  music: finale_warm
+  note: Callback to Haru's "Group date Friday?" (c10_s047) and the website photo (c08_s031).
+  dur_plan: 3.7
+  t0: 56.36
+  audio:
+  - file: n12.mp3
+    start: 37.785
+    end: 40.17
+    at: -0.01
+- id: c12_s034
+  kind: action
+  lines:
+  - So, who did you run away from, instead of just saying hi?
+  dur: 3.92
+  prelap: 0.0
+  shot: Medium close-up at the bottom of the steps, slow push in
+  src: At the bottom of the thousand steps, Yuna a step ahead, still holding his hand, Kirito stops, turns, and looks straight into the lens.
+    A faint cartoon handprint still glows on his cheek. Behind him the steps climb into the morning mist toward the tiny gate.
+  fx_note: handprint (faint, steady glow); blush_glow soft.
+  sfx_note: 'one last temple bell far above. Voice-over: So, who did you run away from, instead of just saying hi?'
+  transition: push_in continues into the next shot.
+  set: thousand_steps
+  size: close
+  camera: push_in
+  light: 'steps_morning: clear morning sun low screen left over the mist sea, gold rim on everyone at the gate, the stone steps warm grey with
+    long blue shadows, pines dark green, mist sea white below; contact shadows on the stone'
+  cast:
+  - who: kirito
+    do:
+    - turn
+    - look_lens
+    face: normal, level, smile
+    outfit: novice_robe
+    note: straight into the lens on "you"; beads on the RIGHT wrist
+  - who: yuna
+    do:
+    - hold_hands
+    - turn
+    face: happy, level, smile
+    outfit: temple_plain
+    note: soft, screen right, looks back at him
+  fx:
+  - handprint
+  - blush_glow
+  text: null
+  sfx:
+  - bell_temple_deep
+  music: finale_warm
+  note: 'CHANNEL DEVICE 8: the closing turn to camera on the question to the viewer (bible §3). ANCHOR 1 echo: the faint handprint.'
+  dur_plan: 5.6
+  t0: 58.74
+  audio:
+  - file: n12.mp3
+    start: 40.17
+    end: 43.16
+    at: 0.0
+- id: c12_s036
+  kind: narrator
+  lines:
+  - And if your cheeks went red even once watching this, subscribe.
+  dur: 2.56
+  shot: Close-up, static
+  src: Kirito, still looking at us, lifts his right palm toward the lens, slowly; his own cheeks start to glow. Over his shoulder Yuna leans into
+    frame, smirking at the viewer.
+  fx_note: blush_glow grows; the palm comes into focus.
+  sfx_note: 'heartbeat. Voice-over: And if your cheeks went red even once watching this, subscribe.'
+  transition: 'motion_cut: the palm closes on the lens.'
+  set: thousand_steps
+  size: close
+  camera: static
+  light: 'steps_morning: clear morning sun low screen left over the mist sea, gold rim on everyone at the gate, the stone steps warm grey with
+    long blue shadows, pines dark green, mist sea white below; contact shadows on the stone'
+  cast:
+  - who: kirito
+    do:
+    - look_lens
+    - cover_lens_palm
+    face: normal, level, smile
+    outfit: novice_robe
+  - who: yuna
+    do:
+    - stand
+    - smile
+    face: happy, raised, smirk
+    outfit: temple_plain
+  fx:
+  - blush_glow
+  text: null
+  sfx:
+  - heartbeat
+  music: finale_warm
+  note: CHANNEL DEVICE 7 (end subscribe gag), part 1.
+  dur_plan: 5.0
+  t0: 62.66
+  audio:
+  - file: n12.mp3
+    start: 43.16
+    end: 46.655
+    at: -0.93
+- id: c12_s037
+  kind: narrator
+  lines:
+  - We won't tell Brother Tofu.
+  dur: 1.64
+  shot: Extreme close-up, the palm on the lens, then end card
+  src: 'His palm covers the lens: dark, with a glowing pink handprint outline. At the very edge of frame, before it closes, Brother Tofu''s round
+    head peeks round the steps, grinning. Then the fixed end card.'
+  fx_note: handprint outline on the dark; end_card after the line.
+  sfx_note: 'a soft palm "pat" on the lens, a tiny Tofu giggle. Voice-over: We won''t tell Brother Tofu.'
+  transition: end_card.
+  set: thousand_steps
+  size: extreme_close
+  camera: static
+  light: 'steps_morning: clear morning sun low screen left over the mist sea, gold rim on everyone at the gate, the stone steps warm grey with
+    long blue shadows, pines dark green, mist sea white below; contact shadows on the stone'
+  cast:
+  - who: kirito
+    do:
+    - cover_lens_palm
+    face: happy, level, smile
+    outfit: novice_robe
+  - who: brother_tofu
+    do:
+    - peek_gate
+    face: happy, raised, smile
+  fx:
+  - handprint
+  - end_card
+  text: null
+  sfx:
+  - palm_pat
+  - giggle
+  music: finale_warm
+  note: CHANNEL DEVICE 7 part 2 (palm over the lens, handprint motif) + end card (device 8).
+  dur_plan: 3.0
+  t0: 65.22
+  audio:
+  - file: n12.mp3
+    start: 46.655
+    end: 48.09
+    at: 0.0

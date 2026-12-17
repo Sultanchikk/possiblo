@@ -751,9 +751,20 @@
   "chunk": 4,
   "line": 8,
   "speaker": "narrator",
-  "text": "In nineteen years, no girl has said \"I owe you.\" So you do the polite thing.",
+  "text": "In nineteen years, no girl has said \"I owe you.\"",
   "file": "n04.mp3",
   "start": 4.415,
+  "end": 7.88,
+  "start_raw": 4.415,
+  "end_raw": 9.435
+ },
+ {
+  "chunk": 4,
+  "line": 8,
+  "speaker": "narrator",
+  "text": "So you do the polite thing.",
+  "file": "n04.mp3",
+  "start": 7.88,
   "end": 9.435,
   "start_raw": 4.415,
   "end_raw": 9.435
@@ -2467,9 +2478,20 @@
   "chunk": 10,
   "line": 9,
   "speaker": "narrator",
-  "text": "\"I have loved you for a long time.\" No name.",
+  "text": "\"I have loved you for a long time.\"",
   "file": "n10.mp3",
   "start": 9.045,
+  "end": 11.24,
+  "start_raw": 9.045,
+  "end_raw": 11.88
+ },
+ {
+  "chunk": 10,
+  "line": 9,
+  "speaker": "narrator",
+  "text": "No name.",
+  "file": "n10.mp3",
+  "start": 11.24,
   "end": 11.88,
   "start_raw": 9.045,
   "end_raw": 11.88

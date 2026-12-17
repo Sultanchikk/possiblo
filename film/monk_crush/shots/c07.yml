@@ -1,0 +1,1000 @@
+- id: c07_s001
+  kind: action
+  lines: []
+  dur: 1.4
+  shot: Wide, static, low from step 999
+  src: the top of the staircase. A massive wooden temple gate with dragon carvings and iron rings. Kirito, panting, robe soaked in sweat, steps
+    onto step 1,000. He takes a breath of pure air and grips an iron ring.
+  fx_note: mist rolling at his feet
+  sfx_note: 'a deep wooden creak, his panting, wind. - Voice-over: (silent, the next line prelaps)'
+  transition: 'tilt_cut: tilt down to his sandal.'
+  set: temple_gate
+  size: wide
+  camera: static
+  light: 'temple gate, morning: gold sun raking the dragon carvings from screen right, cool mist behind him on the stairs, warm incense haze and
+    dawn gold spilling out of the courtyard when the door opens'
+  cast:
+  - who: kirito
+    do:
+    - climb_steps_gasping
+    - stand
+    - reach:iron_ring
+    face: normal, sad, o
+    outfit: novice_robe
+    note: robe darkened with sweat at the back and chest
+  fx:
+  - mist
+  text: null
+  sfx:
+  - wood_creak
+  - panting
+  - wind
+  music: temple_calm
+  note: Over the gate, through the gap, the great bronze bell in the courtyard. Gate fills the frame top to bottom.
+  dur_plan: 2.0
+  t0: 0.0
+- id: c07_s002
+  kind: narrator
+  lines:
+  - Step one thousand.
+  dur: 1.5
+  shot: Insert, static
+  src: his straw sandal lands on the carved white "1000". The purple odometer from the climb rolls the last digits and locks on 1,000.
+  fx_note: odometer locks
+  sfx_note: 'a stone step thud, odometer tick. - Voice-over: Step one thousand.'
+  transition: 'tilt_cut: tilt up his body to his face.'
+  set: temple_gate
+  size: insert
+  camera: static
+  light: 'temple gate, morning: gold sun raking the dragon carvings from screen right, cool mist behind him on the stairs, warm incense haze and
+    dawn gold spilling out of the courtyard when the door opens'
+  cast:
+  - who: kirito
+    do:
+    - walk
+    face: normal, level, dash
+    outfit: novice_robe
+    note: only his foot
+  fx:
+  - odometer
+  text: '1000'
+  sfx:
+  - step_thud
+  - odometer_tick
+  music: temple_calm
+  note: 'ANCHOR 7: the carved "1000" (same step as the photo c06_s008 and the father in c11_s009). Odometer use (1,000 steps) closes here.'
+  dur_plan: 1.6
+  t0: 1.4
+  audio:
+  - file: n07.mp3
+    start: 0.0
+    end: 1.61
+    at: -1.4
+- id: c07_s003
+  kind: narrator
+  lines:
+  - The door to a new life.
+  dur: 1.5
+  shot: Close, slow push in
+  src: 'he pulls; the heavy door swings open toward him and gold dawn light and incense haze pour over his face. He closes his eyes in bliss.
+    A small red pill tag pops above his head: "VOW · DAY 0".'
+  fx_note: pill_tag pops in with a little bounce; light shafts
+  sfx_note: 'a deep creak, a soft temple bell. - Voice-over: The door to a new life.'
+  transition: 'reverse_cut: hard reverse into the doorway on the creak''s last note.'
+  set: temple_gate
+  size: close
+  camera: push_in
+  light: 'temple gate, morning: gold sun raking the dragon carvings from screen right, cool mist behind him on the stairs, warm incense haze and
+    dawn gold spilling out of the courtyard when the door opens; his face fully lit gold'
+  cast:
+  - who: kirito
+    do:
+    - open_door
+    - smile
+    face: closed, level, smile
+    outfit: novice_robe
+  fx:
+  - pill_tag
+  text: VOW · DAY 0
+  sfx:
+  - door_creak_deep
+  - bell_temple_deep
+  music: temple_calm
+  note: First appearance of the pill tag (game label over his head in the temple).
+  dur_plan: 2.9
+  t0: 2.9
+  audio:
+  - file: n07.mp3
+    start: 1.61
+    end: 3.355
+    at: -1.29
+- id: c07_s004
+  kind: action
+  lines: []
+  dur: 1.4
+  shot: Medium, static, reverse (his POV height)
+  src: 'in the doorway: Yuna. Grey apron, a bamboo broom, hair tied up. The same face. Pink sparkles try to appear around her and glitch out.'
+  fx_note: pink_sparkles from c04_s013 (same petal layout and vignette) bloom for 10 frames, then stutter into glitch blocks and snap off; the
+    pill tag flickers
+  sfx_note: 'the choir "aaah" starts and cuts off with a record scratch. - Voice-over: (silent)'
+  transition: 'cut_on_motion: a gust blows the last glitch blocks away; cut to Kirito.'
+  set: temple_gate
+  size: medium
+  camera: static
+  light: 'shoujo frame (the c04_s013 layout) that stutters: pink bloom flickers with VHS glitch blocks and drops back to cool gate light'
+  cast:
+  - who: yuna
+    do:
+    - stand
+    - sweep_broom:still
+    face: normal, level, dash
+    note: 'temple: grey work apron over a simple dark top and trousers, bamboo broom, high ponytail with the yellow hair tie'
+  fx:
+  - pink_sparkles
+  - glitch
+  text: null
+  sfx:
+  - love_choir_aaah
+  - record_scratch
+  music: love_choir
+  note: 'ANCHOR (pink sparkles glitch): Yuna framed exactly as in c04_s013 (same eye line, same size) so the rhyme reads; her face perfectly blank.
+    Wordless beat, voice prelaps from c07_s006 under s005.'
+  dur_plan: 2.0
+  t0: 4.4
+- id: c07_s005
+  kind: action
+  lines: []
+  dur: 0.7
+  shot: Medium, static
+  src: he calmly closes the door in her face, then stands staring at the wood. A giant sweat drop slides down the back of his head.
+  fx_note: sweat_drop (big)
+  sfx_note: 'a door thud, a crow caw. - Voice-over: (silent, the next line prelaps)'
+  transition: 'pull_out: pull out wide to the closed gate.'
+  set: temple_gate
+  size: medium
+  camera: static
+  light: 'temple gate, morning: gold sun raking the dragon carvings from screen right, cool mist behind him on the stairs, warm incense haze and
+    dawn gold spilling out of the courtyard when the door opens'
+  cast:
+  - who: kirito
+    do:
+    - close_door
+    - stare
+    face: normal, level, dash
+    outfit: novice_robe
+  fx:
+  - sweat_drop
+  text: null
+  sfx:
+  - door_thud
+  - crows
+  music: comedy_pizzicato
+  note: Calm, polite, mechanical.
+  dur_plan: 1.0
+  t0: 5.8
+- id: c07_s006
+  kind: narrator
+  lines:
+  - You close the door.
+  dur: 1.5
+  shot: Wide, static
+  src: Kirito tiny in front of the huge closed gate; one iron ring still swings and clinks against the wood. A crow on the roof tilts its head
+    at him.
+  fx_note: none
+  sfx_note: 'iron ring clinks. - Voice-over: You close the door.'
+  transition: 'snap_zoom: snap into his bow.'
+  set: temple_gate
+  size: wide
+  camera: static
+  light: 'temple gate, morning: gold sun raking the dragon carvings from screen right, cool mist behind him on the stairs, warm incense haze and
+    dawn gold spilling out of the courtyard when the door opens'
+  cast:
+  - who: kirito
+    do:
+    - stand
+    - stare
+    face: normal, level, dash
+    outfit: novice_robe
+  - who: birds
+    do:
+    - sit
+    - turn
+    face: normal, level, none
+    note: one crow on the gate roof
+  fx: []
+  text: null
+  sfx:
+  - ring_clink
+  music: comedy_pizzicato
+  note: Wide for scale; mist at his heels.
+  dur_plan: 2.1
+  t0: 6.5
+  audio:
+  - file: n07.mp3
+    start: 3.355
+    end: 4.385
+    at: -2.0
+- id: c07_s007
+  kind: narrator
+  lines:
+  - Politely.
+  dur: 1.5
+  shot: Medium, profile, static
+  src: he gives the closed door a small, correct bow.
+  fx_note: none
+  sfx_note: 'a fabric rustle. - Voice-over: Politely.'
+  transition: 'cut_on_motion: the door opens on his bow.'
+  set: temple_gate
+  size: medium
+  camera: static
+  light: 'temple gate, morning: gold sun raking the dragon carvings from screen right, cool mist behind him on the stairs, warm incense haze and
+    dawn gold spilling out of the courtyard when the door opens'
+  cast:
+  - who: kirito
+    do:
+    - bow
+    face: closed, level, dash
+    outfit: novice_robe
+  fx: []
+  text: null
+  sfx:
+  - fabric_rustle
+  music: comedy_pizzicato
+  note: Profile; the door fills screen right.
+  dur_plan: 0.8
+  t0: 8.0
+  audio:
+  - file: n07.mp3
+    start: 4.385
+    end: 5.08
+    at: -2.0
+- id: c07_s008
+  kind: action
+  lines:
+  - 'Yuna: Good morning. Someone lost this. Is it yours?'
+  dur: 3.96
+  shot: Medium two-shot, static
+  src: 'the door opens again. Yuna, perfectly polite, perfectly blank, bows like a receptionist and holds up a crumpled takeaway bag with the
+    ramen shop''s logo and a stapled receipt: "Good morning. Someone lost this. Is it yours?"'
+  fx_note: none
+  sfx_note: 'a creak, a paper rustle, then her line. - Voice-over: (Yuna) Good morning. Someone lost this. Is it yours?'
+  transition: 'snap_zoom: snap onto the bag.'
+  set: temple_gate
+  size: medium
+  camera: static
+  light: 'temple gate, morning: gold sun raking the dragon carvings from screen right, cool mist behind him on the stairs, warm incense haze and
+    dawn gold spilling out of the courtyard when the door opens'
+  cast:
+  - who: yuna
+    do:
+    - open_door
+    - bow_receptionist
+    - talk
+    - hold:bag
+    face: normal, level, smile
+    note: 'temple: grey work apron over a simple dark top and trousers, bamboo broom, high ponytail with the yellow hair tie'
+  - who: kirito
+    do:
+    - bow
+    - stare
+    face: normal, raised, o
+    outfit: novice_robe
+  fx: []
+  text: null
+  sfx:
+  - door_creak
+  - paper_rustle
+  music: comedy_pizzicato
+  note: 'ANCHOR 9 RETURN: the same MOON RAMEN bag as c04_s021, crumpled, receipt still stapled. Her blank receptionist face is her signature.
+    Folded: c07_s009 plays here (lip sync from frame 0).'
+  prelap: 0
+  dur_plan: 4.2
+  t0: 9.5
+  audio:
+  - file: yuna_05.mp3
+    start: 0.0
+    end: 0.911
+    at: 0.0
+  - file: yuna_05.mp3
+    start: 0.911
+    end: 2.359
+    at: 1.11
+  - file: yuna_05.mp3
+    start: 2.359
+    end: 3.36
+    at: 2.76
+- id: c07_s010
+  kind: narrator
+  lines:
+  - She kept it for nine days.
+  dur: 1.75
+  shot: Insert, static
+  src: 'the bag in her hands: crumpled, patched with nine strips of tape; the receipt shows the date and "TUE".'
+  fx_note: none
+  sfx_note: 'tape crinkle. - Voice-over: She kept it for nine days.'
+  transition: 'cut_on_motion: she opens the bag a crack.'
+  set: temple_gate
+  size: insert
+  camera: static
+  light: 'temple gate, morning: gold sun raking the dragon carvings from screen right, cool mist behind him on the stairs, warm incense haze and
+    dawn gold spilling out of the courtyard when the door opens'
+  cast:
+  - who: yuna
+    do:
+    - hold:bag
+    face: normal, level, dash
+    note: only her hands
+  fx: []
+  text: MOON RAMEN · receipt TUE
+  sfx:
+  - tape_crinkle
+  music: comedy_pizzicato
+  note: Nine tape strips = nine days, countable.
+  dur_plan: 2.9
+  t0: 13.46
+  audio:
+  - file: n07.mp3
+    start: 5.08
+    end: 6.825
+    at: 0.0
+- id: c07_s011
+  kind: narrator
+  lines:
+  - The ramen did not survive.
+  dur: 2.12
+  shot: Medium, static
+  src: 'she opens the bag a crack: a little green cartoon cloud puffs out. The crow on the gate roof falls off backwards. Her face stays blank.'
+  fx_note: a small green stink cloud, cartoon
+  sfx_note: 'a puff, a crow squawk and a thump. - Voice-over: The ramen did not survive.'
+  transition: 'whip_pan: whip to Kirito.'
+  set: temple_gate
+  size: medium
+  camera: static
+  light: 'temple gate, morning: gold sun raking the dragon carvings from screen right, cool mist behind him on the stairs, warm incense haze and
+    dawn gold spilling out of the courtyard when the door opens'
+  cast:
+  - who: yuna
+    do:
+    - open:bag
+    face: normal, level, dash
+    note: 'temple: grey work apron over a simple dark top and trousers, bamboo broom, high ponytail with the yellow hair tie'
+  - who: birds
+    do:
+    - fall
+    face: closed, level, none
+    note: the crow
+  fx:
+  - cartoon_cloud
+  text: null
+  sfx:
+  - puff
+  - crow_squawk
+  - thump
+  music: comedy_pizzicato
+  note: PG, cartoon.
+  dur_plan: 2.5
+  t0: 15.21
+  audio:
+  - file: n07.mp3
+    start: 6.825
+    end: 8.755
+    at: -0.0
+- id: c07_s012
+  kind: dialogue
+  lines:
+  - 'Kirito: Why is there a girl in a temple?'
+  dur: 2.37
+  shot: Close, static
+  src: Kirito, rigid, eyes fixed on the sky above her head, hands clamped at his sides. A blush flickers; his right hand twitches; he presses
+    it flat against his thigh. The pill tag wobbles.
+  fx_note: blush_glow flicker; pill_tag wobble
+  sfx_note: 'a tiny heartbeat. - Voice-over: (Kirito) Why is there a girl in a temple?'
+  transition: 'pan: pan past her shoulder to the courtyard behind.'
+  set: temple_gate
+  size: close
+  camera: static
+  light: 'temple gate, morning: gold sun raking the dragon carvings from screen right, cool mist behind him on the stairs, warm incense haze and
+    dawn gold spilling out of the courtyard when the door opens'
+  cast:
+  - who: kirito
+    do:
+    - talk
+    - hold_still_trembling
+    face: normal, raised, dash
+    outfit: novice_robe
+  fx:
+  - blush_glow
+  - pill_tag
+  text: VOW · DAY 0
+  sfx:
+  - heartbeat
+  music: comedy_pizzicato
+  note: He talks to the sky, not to her.
+  dur_plan: 3.7
+  t0: 17.33
+  audio:
+  - file: kirito_04.mp3
+    start: 0.0
+    end: 2.16
+    at: 0.01
+- id: c07_s013
+  kind: action
+  lines:
+  - 'Abbot Sora: Because her grandfather runs it.'
+  dur: 2.28
+  shot: Medium, static, over Yuna's shoulder
+  src: behind her, a tiny old monk with a long white beard shuffles up with a scroll and a brush and bows. Without looking up from the scroll
+    he says, "Because her grandfather runs it."
+  fx_note: none
+  sfx_note: 'sandals shuffling, a wind chime, then his line. - Voice-over: (Abbot Sora) Because her grandfather runs it.'
+  transition: 'push_in: push onto the abbot.'
+  set: temple_courtyard
+  size: medium
+  camera: static
+  light: 'temple courtyard morning: gold dawn shafts through incense haze, the bronze bell glinting behind, red maple leaves falling'
+  cast:
+  - who: abbot_sora
+    do:
+    - walk
+    - bow
+    - talk
+    - write_scroll
+    face: normal, level, dash
+  - who: yuna
+    do:
+    - stand
+    - turn
+    face: normal, level, dash
+    note: 'temple: grey work apron over a simple dark top and trousers, bamboo broom, high ponytail with the yellow hair tie'
+  fx:
+  - leaves
+  text: null
+  sfx:
+  - sandals_shuffle
+  - wind_chimes
+  music: comedy_pizzicato
+  note: 'ANCHOR 5 PLANT (the scroll): a long cream paper scroll on a dark wooden roller with a red cord, a fat brush with a bamboo handle; he
+    writes without looking, always. The abbot is shorter than Yuna''s shoulder. Folded: c07_s014 plays here.'
+  prelap: 0
+  dur_plan: 3.0
+  t0: 19.7
+  audio:
+  - file: abbot_sora_01.mp3
+    start: 0.0
+    end: 2.08
+    at: 0.0
+- id: c07_s015
+  kind: narrator
+  lines:
+  - Abbot Sora.
+  dur: 1.5
+  shot: Close, static
+  src: 'the abbot''s face: round glasses glint, the beard to his belt sways in the breeze.'
+  fx_note: glasses glint
+  sfx_note: 'a soft wind. - Voice-over: Abbot Sora.'
+  transition: 'pull_out: pull out to include Yuna.'
+  set: temple_courtyard
+  size: close
+  camera: static
+  light: 'temple courtyard morning: gold dawn shafts through incense haze'
+  cast:
+  - who: abbot_sora
+    do:
+    - stand
+    - write_scroll
+    face: normal, level, dash
+  fx: []
+  text: null
+  sfx:
+  - wind_soft
+  music: comedy_pizzicato
+  note: Dry and calm.
+  dur_plan: 1.2
+  t0: 21.98
+  audio:
+  - file: n07.mp3
+    start: 8.755
+    end: 9.635
+    at: 0.0
+- id: c07_s016
+  kind: narrator
+  lines:
+  - Her grandfather.
+  dur: 1.5
+  shot: Medium two-shot, static
+  src: Yuna straightens his glasses with one finger; he keeps writing.
+  fx_note: none
+  sfx_note: 'a tiny glasses click. - Voice-over: Her grandfather.'
+  transition: 'cut_on_motion: the abbot''s eyes drop to Kirito''s wrist.'
+  set: temple_courtyard
+  size: medium
+  camera: static
+  light: 'temple courtyard morning: gold dawn shafts through incense haze'
+  cast:
+  - who: yuna
+    do:
+    - reach:glasses
+    face: happy, level, smile
+    note: 'temple: grey work apron over a simple dark top and trousers, bamboo broom, high ponytail with the yellow hair tie'
+  - who: abbot_sora
+    do:
+    - write_scroll
+    face: normal, level, dash
+  fx: []
+  text: null
+  sfx:
+  - glasses_click
+  music: comedy_pizzicato
+  note: A warm family beat in one gesture.
+  dur_plan: 1.2
+  t0: 23.48
+  audio:
+  - file: n07.mp3
+    start: 9.635
+    end: 10.47
+    at: -0.62
+- id: c07_s017
+  kind: narrator
+  lines:
+  - And your grandfather's oldest friend.
+  dur: 1.5
+  shot: Insert, static
+  src: the abbot's old finger touches the wooden beads on Kirito's wrist, the one lighter bead; he recognises them and a small smile moves his
+    beard.
+  fx_note: none
+  sfx_note: 'a bead click. - Voice-over: And your grandfather''s oldest friend.'
+  transition: 'push_in: push into the receipt on the bag in Yuna''s hand (flashback in).'
+  set: temple_gate
+  size: insert
+  camera: static
+  light: 'temple gate, morning: gold sun raking the dragon carvings from screen right, cool mist behind him on the stairs, warm incense haze and
+    dawn gold spilling out of the courtyard when the door opens'
+  cast:
+  - who: abbot_sora
+    do:
+    - touch:beads
+    - smile
+    face: happy, level, smile
+    note: only his hand and beard
+  - who: kirito
+    do:
+    - stand
+    face: normal, raised, dash
+    outfit: novice_robe
+    note: only his wrist
+  fx: []
+  text: null
+  sfx:
+  - bead_click
+  music: comedy_pizzicato
+  note: Grandpa's beads (c06_s011) recognised.
+  dur_plan: 2.5
+  t0: 24.98
+  audio:
+  - file: n07.mp3
+    start: 10.47
+    end: 12.635
+    at: -1.29
+- id: c07_s018
+  kind: action
+  lines: []
+  dur: 1.4
+  shot: Insert, push in
+  src: 'the receipt on the bag fills the frame: "MOON RAMEN", the shop''s address. The paper texture becomes a warm-faded flashback.'
+  fx_note: 'flashback grade: warm fade, a soft paper-flap wipe'
+  sfx_note: 'paper rustle. - Voice-over: (silent, the next line prelaps)'
+  transition: 'paper_flap: the receipt flips like a page into the city at dusk.'
+  set: temple_gate
+  size: insert
+  camera: push_in
+  light: 'temple gate, morning: gold sun raking the dragon carvings from screen right, cool mist behind him on the stairs, warm incense haze and
+    dawn gold spilling out of the courtyard when the door opens'
+  cast:
+  - who: yuna
+    do:
+    - hold:bag
+    face: normal, level, dash
+    note: only her fingers
+  fx:
+  - paper_flap
+  text: MOON RAMEN · 3-7 Kawa Lane
+  sfx:
+  - paper_rustle
+  music: comedy_pizzicato
+  note: Quick flashback inserts follow, one per line.
+  dur_plan: 2.0
+  t0: 26.48
+- id: c07_s019
+  kind: narrator
+  lines:
+  - The receipt led her to the shop.
+  dur: 1.5
+  shot: Medium, static (flashback)
+  src: 'flashback: Yuna in the yellow raincoat outside the ramen shop at dusk, holding the receipt up beside the matching shop sign, the bag in
+    her other hand.'
+  fx_note: warm fade grade
+  sfx_note: 'street hum, a door bell. - Voice-over: The receipt led her to the shop.'
+  transition: 'whip_pan: whip through the shop door to the chef.'
+  set: ramen_shop
+  size: medium
+  camera: static
+  light: 'flashback city at dusk, slightly warm-faded: warm steam yellow from the ramen shop door, blue street'
+  cast:
+  - who: yuna
+    do:
+    - stand
+    - hold:receipt
+    face: normal, raised, dash
+    note: 'city: yellow raincoat'
+  fx:
+  - paper_flap
+  text: MOON RAMEN
+  sfx:
+  - street_hum
+  - door_bell
+  music: comedy_pizzicato
+  note: Same logo on the sign and the bag.
+  dur_plan: 3.3
+  t0: 27.88
+  audio:
+  - file: n07.mp3
+    start: 12.635
+    end: 14.345
+    at: -2.0
+- id: c07_s020
+  kind: narrator
+  lines:
+  - The chef sent her to your grandfather.
+  dur: 1.5
+  shot: Medium, static (flashback)
+  src: the chef draws a little map and grandpa's address on a napkin and points at it with his ladle; Yuna bows.
+  fx_note: warm fade grade
+  sfx_note: 'napkin scribble, a ladle tap. - Voice-over: The chef sent her to your grandfather.'
+  transition: 'match_cut: the napkin map dissolves into grandpa''s garden gate.'
+  set: ramen_shop
+  size: medium
+  camera: static
+  light: 'flashback city at dusk, slightly warm-faded: warm steam yellow from the ramen shop door, steam inside the shop'
+  cast:
+  - who: chef
+    do:
+    - point_napkin
+    face: normal, level, dash
+  - who: yuna
+    do:
+    - bow
+    face: normal, level, dash
+    note: 'city: yellow raincoat'
+  fx:
+  - paper_flap
+  text: null
+  sfx:
+  - napkin_scribble
+  - ladle_tap
+  music: comedy_pizzicato
+  note: The chef is silent; his gesture tells it.
+  dur_plan: 3.3
+  t0: 29.38
+  audio:
+  - file: n07.mp3
+    start: 14.345
+    end: 16.23
+    at: -1.79
+- id: c07_s021
+  kind: narrator
+  lines:
+  - Of all the temples on all the mountains, he sent you to hers.
+  dur: 2.43
+  shot: Medium -> close, slow push in (flashback)
+  src: 'Yuna at grandpa''s gate an hour after Kirito left. Grandpa looks at her, then at the bag, then at the sky; he smiles, winks at his bonsai,
+    and picks up his old phone. Last beat: in the temple, the abbot answers the same call with his free hand, still writing.'
+  fx_note: warm fade grade
+  sfx_note: 'a gate bell, a dial tone, a far phone ring. - Voice-over: Of all the temples on all the mountains, he sent you to hers.'
+  transition: 'paper_flap: flip back to the present, onto the mountain.'
+  set: grandpa_house
+  size: medium
+  camera: push_in
+  light: 'grandpa house, late morning: soft green light through the screens, warm wood, wind chimes'
+  cast:
+  - who: yuna
+    do:
+    - stand
+    - bow
+    face: normal, level, dash
+    note: 'city: yellow raincoat'
+  - who: grandpa
+    do:
+    - smile
+    - wink_smooth
+    - phone
+    face: happy, raised, smirk
+  - who: abbot_sora
+    do:
+    - phone
+    - write_scroll
+    face: normal, level, dash
+    note: last 1.2 s, in the temple
+  fx:
+  - paper_flap
+  text: null
+  sfx:
+  - gate_bell
+  - dial_tone
+  - phone_ring
+  music: comedy_pizzicato
+  note: 'The matchmaking is grandpa''s; he calls his oldest friend. (Script gap noted to the lead: why she did not find Kirito at the shop during
+    the nine days.)'
+  dur_plan: 5.8
+  t0: 30.88
+  audio:
+  - file: n07.mp3
+    start: 16.23
+    end: 20.06
+    at: -1.4
+- id: c07_s022
+  kind: action
+  lines: []
+  dur: 1.4
+  shot: Wide, static
+  src: a red cable car glides up past the stone staircase. Inside, Yuna sips a juice box and waves at a tiny gasping Kirito on step 600 (the carved
+    "600" visible).
+  fx_note: none
+  sfx_note: 'a cable hum, a slurp. - Voice-over: (silent, the next line prelaps)'
+  transition: 'push_in: push through the car window to her.'
+  set: thousand_steps
+  size: wide
+  camera: static
+  light: 'mountain morning: cool mist, gold sun from screen right, the red cable car the brightest thing in frame'
+  cast:
+  - who: yuna
+    do:
+    - sit
+    - sip_juicebox
+    - wave
+    face: happy, level, smile
+    note: 'city: yellow raincoat (she changes into the temple apron before he arrives)'
+  - who: kirito
+    do:
+    - climb_steps_gasping
+    face: closed, sad, o
+    outfit: novice_robe
+    note: tiny, on step 600
+  fx:
+  - mist
+  text: 600 (carved)
+  sfx:
+  - cable_hum
+  - slurp
+  music: temple_calm
+  note: 'ANCHOR 7: the cable car passes the stairs (empty again in c11_s009). The takeaway bag on her lap.'
+  dur_plan: 2.0
+  t0: 33.31
+- id: c07_s023
+  kind: narrator
+  lines:
+  - She followed you.
+  dur: 1.5
+  shot: Close, static (inside the car)
+  src: Yuna in the cable car, the takeaway bag on her lap, looks down out of the window with a tiny smile.
+  fx_note: none
+  sfx_note: 'cable hum. - Voice-over: She followed you.'
+  transition: 'whip_pan: whip out of the window down the cable.'
+  set: thousand_steps
+  size: close
+  camera: static
+  light: 'mountain morning: cool mist, gold sun from screen right, the red cable car the brightest thing in frame; window light on her face'
+  cast:
+  - who: yuna
+    do:
+    - sit
+    - smile
+    face: happy, level, smile
+    note: 'city: yellow raincoat'
+  fx: []
+  text: null
+  sfx:
+  - cable_hum
+  music: temple_calm
+  note: Her smile is private (she pretends not to know him later).
+  dur_plan: 1.6
+  t0: 34.71
+  audio:
+  - file: n07.mp3
+    start: 20.06
+    end: 21.025
+    at: -1.41
+- id: c07_s024
+  kind: narrator
+  lines:
+  - She took the cable car.
+  dur: 1.5
+  shot: Extreme wide, static
+  src: 'the mountain side: the red car slides smoothly up its cable beside the endless stairs; a dot of Kirito crawls up the steps below it.'
+  fx_note: mist
+  sfx_note: 'cable hum. - Voice-over: She took the cable car.'
+  transition: 'snap_zoom: snap into the car''s inside sign.'
+  set: thousand_steps
+  size: extreme_wide
+  camera: static
+  light: 'mountain morning: cool mist, gold sun from screen right, the red cable car the brightest thing in frame'
+  cast:
+  - who: kirito
+    do:
+    - climb_steps_gasping
+    face: closed, sad, o
+    outfit: novice_robe
+    note: a dot
+  fx:
+  - mist
+  text: null
+  sfx:
+  - cable_hum
+  music: temple_calm
+  note: 'Scale: the car is effortless.'
+  dur_plan: 2.5
+  t0: 36.21
+  audio:
+  - file: n07.mp3
+    start: 21.025
+    end: 22.15
+    at: -1.94
+- id: c07_s025
+  kind: narrator
+  lines:
+  - It takes nine minutes.
+  dur: 1.5
+  shot: Insert, static
+  src: 'a small enamel sign inside the car: "SUMMIT · 9 MIN". Her juice-box straw slurps empty under it.'
+  fx_note: none
+  sfx_note: 'a slurp. - Voice-over: It takes nine minutes.'
+  transition: 'match_cut: from the sign to the sun''s position over the gate.'
+  set: thousand_steps
+  size: insert
+  camera: static
+  light: 'mountain morning: cool mist, gold sun from screen right, the red cable car the brightest thing in frame'
+  cast:
+  - who: yuna
+    do:
+    - sip_juicebox
+    face: happy, level, smile
+    note: only her hand
+  fx: []
+  text: SUMMIT · 9 MIN
+  sfx:
+  - slurp
+  music: temple_calm
+  note: Number lives in the world.
+  dur_plan: 2.1
+  t0: 37.71
+  audio:
+  - file: n07.mp3
+    start: 22.15
+    end: 23.47
+    at: -2.0
+- id: c07_s026
+  kind: narrator
+  lines:
+  - You took three hours.
+  dur: 1.5
+  shot: Medium two-shot, static, back at the gate
+  src: 'present: Kirito, soaked and still panting, beside Yuna, fresh and dry, sipping the same juice box. A crow sits on his head.'
+  fx_note: sweat_drop
+  sfx_note: 'panting, a slurp. - Voice-over: You took three hours.'
+  transition: 'pan: pan to the abbot writing.'
+  set: temple_gate
+  size: medium
+  camera: static
+  light: 'temple gate, morning: gold sun raking the dragon carvings from screen right, cool mist behind him on the stairs, warm incense haze and
+    dawn gold spilling out of the courtyard when the door opens'
+  cast:
+  - who: kirito
+    do:
+    - stand
+    - pant
+    face: normal, sad, o
+    outfit: novice_robe
+  - who: yuna
+    do:
+    - stand
+    - sip_juicebox
+    face: normal, level, dash
+    note: 'temple: grey work apron over a simple dark top and trousers, bamboo broom, high ponytail with the yellow hair tie'
+  - who: birds
+    do:
+    - sit
+    face: normal, level, none
+    note: one crow on his head
+  fx:
+  - sweat_drop
+  - pill_tag
+  text: VOW · DAY 0
+  sfx:
+  - panting
+  - slurp
+  music: comedy_pizzicato
+  note: Contrast in one frame.
+  dur_plan: 2.1
+  t0: 39.21
+  audio:
+  - file: n07.mp3
+    start: 23.47
+    end: 25.15
+    at: -2.0
+- id: c07_s027
+  kind: narrator
+  lines:
+  - The abbot writes something in his scroll.
+  dur: 1.5
+  shot: Insert, from behind the paper
+  src: 'the scroll seen from its back: the brush moves; black ink bleeds through the paper as unreadable mirror strokes. The abbot does not look
+    down.'
+  fx_note: none
+  sfx_note: 'a brush whisper. - Voice-over: The abbot writes something in his scroll.'
+  transition: 'pull_out: pull out to the whole courtyard.'
+  set: temple_courtyard
+  size: insert
+  camera: static
+  light: 'temple courtyard morning: gold dawn through the paper, so the ink reads as shadow'
+  cast:
+  - who: abbot_sora
+    do:
+    - write_scroll
+    face: normal, level, dash
+  fx: []
+  text: null
+  sfx:
+  - brush_whisper
+  music: comedy_pizzicato
+  note: 'ANCHOR 5: never readable until c11_s025.'
+  dur_plan: 3.3
+  t0: 40.71
+  audio:
+  - file: n07.mp3
+    start: 25.15
+    end: 27.19
+    at: -1.82
+- id: c07_s028
+  kind: narrator
+  lines:
+  - He will do that a lot.
+  dur: 1.5
+  shot: Wide, static
+  src: 'the courtyard: the abbot writes, Yuna sweeps the gravel calmly, Kirito stands stiff in the open gate with the pill tag "VOW · DAY 0" over
+    his head. The great bronze bell sounds once.'
+  fx_note: pill_tag; leaves
+  sfx_note: 'a deep bronze bong. - Voice-over: He will do that a lot.'
+  transition: 'particle_wipe: maple leaves blow across the lens into chunk 8.'
+  set: temple_courtyard
+  size: wide
+  camera: static
+  light: 'temple courtyard morning: gold dawn shafts, incense haze, red maple leaves falling'
+  cast:
+  - who: abbot_sora
+    do:
+    - write_scroll
+    face: normal, level, dash
+  - who: yuna
+    do:
+    - sweep_broom
+    face: normal, level, dash
+    note: 'temple: grey work apron over a simple dark top and trousers, bamboo broom, high ponytail with the yellow hair tie'
+  - who: kirito
+    do:
+    - stand
+    face: normal, level, dash
+    outfit: novice_robe
+  fx:
+  - pill_tag
+  - leaves
+  text: VOW · DAY 0
+  sfx:
+  - bong_bronze
+  music: temple_calm
+  note: Establishes the courtyard (bell, maple, stone lantern, laundry line) for chunk 8.
+  dur_plan: 2.9
+  t0: 42.21
+  audio:
+  - file: n07.mp3
+    start: 27.19
+    end: 28.32
+    at: -1.28

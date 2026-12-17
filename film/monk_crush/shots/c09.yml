@@ -1,0 +1,2233 @@
+- id: c09_s001
+  kind: action
+  lines:
+  - Without girls, you are a genius.
+  dur: 2.77
+  prelap: 0.0
+  shot: Wide, symmetrical down the hall, static
+  src: Dawn. Thirty candles stand in one straight row down the middle of the long hall, from the lens to the far end. At the far end Kirito sits
+    cross-legged, eyes shut, calm as a statue; the abbot kneels to one side with his scroll rolled up. No Yuna anywhere. Pill tag "VOW · DAY 2".
+  fx_note: pill_tag small at the far end; the candle flames stand perfectly still.
+  sfx_note: 'a low taiko hit, a calm breath. Voice-over: Without girls, you are a genius.'
+  transition: 'match_cut: from the flame nearest the lens to a slotted number tile on a pillar.'
+  set: temple_hall
+  size: wide
+  camera: static
+  light: 'hall_dawn: first sun through the high paper windows screen left, low pale-gold shafts almost horizontal through thick incense haze;
+    cool blue-grey fill from the paper screens right; warm rims on every bald crown; the polished floor mirrors the shafts and candle points;
+    rafters deep brown; contact occlusion under knees and mats'
+  cast:
+  - who: kirito
+    do:
+    - meditate
+    face: closed, level, smile
+    outfit: novice_robe
+    note: far end, centred, perfectly upright; first calm smile of the film
+  - who: abbot_sora
+    do:
+    - kneel
+    face: normal, level, dash
+    note: screen right of him, scroll rolled, watching
+  fx:
+  - pill_tag
+  text: VOW · DAY 2
+  sfx:
+  - taiko_hit
+  - breath
+  music: training_drums
+  note: 'Training montage (c09_s001-c09_s012) runs on training_drums. The candle row is the depth line: nearest candle large and sharp, the far
+    ones tiny.'
+  dur_plan: 3.4
+  t0: 0.0
+  audio:
+  - file: n09.mp3
+    start: 0.0
+    end: 2.775
+    at: 0.0
+- id: c09_s003
+  kind: narrator
+  lines:
+  - Day twelve.
+  dur: 1.5
+  shot: Insert on the day board on a pillar
+  src: 'A small wooden day board hangs on a hall pillar: the abbot''s hand slides a new wooden tile in: "DAY 12".'
+  fx_note: none
+  sfx_note: 'a wooden tile clack in time with the drum. Voice-over: Day twelve.'
+  transition: 'whip_pan: back down the candle row.'
+  set: temple_hall
+  size: insert
+  camera: static
+  light: 'hall_dawn: first sun through the high paper windows screen left, low pale-gold shafts almost horizontal through thick incense haze;
+    cool blue-grey fill from the paper screens right; warm rims on every bald crown; the polished floor mirrors the shafts and candle points;
+    rafters deep brown; contact occlusion under knees and mats'
+  cast:
+  - who: abbot_sora
+    do:
+    - reach
+    face: normal, level, dash
+    note: only his hand and sleeve
+  fx: []
+  text: DAY 12
+  sfx:
+  - wood_clack
+  music: training_drums
+  note: 'New prop day_board: counts days in the temple (separate from the pill tag, which counts the vow). Reused for DAY 20, DAY 74, DAY 80.'
+  dur_plan: 1.4
+  t0: 2.77
+  audio:
+  - file: n09.mp3
+    start: 2.775
+    end: 3.63
+    at: 0.0
+- id: c09_s004
+  kind: narrator
+  lines:
+  - You blow out thirty candles from nine metres away.
+  dur: 2.42
+  shot: Wide, low along the candle row, track from the far end to the lens
+  src: Kirito breathes out once. The flames go out one after another like dominoes, racing toward the lens, each leaving a thread of smoke. A
+    chalk line on the floor beside the row reads "9 m". The purple odometer beside the row rolls up to 30 as the last flame dies. The abbot nods.
+  fx_note: odometer "30" in Kirito purple rolling with the flames; chalk_text "9 m" on the floor; smoke threads rising in a row.
+  sfx_note: 'one long breath, thirty tiny fizzles in a run, odometer ticks, a drum hit on the last flame. Voice-over: You blow out thirty candles
+    from nine metres away.'
+  transition: 'particle_wipe: the thirty smoke threads drift across the lens into the dining hall.'
+  set: temple_hall
+  size: wide
+  camera: track
+  light: 'hall_dawn: first sun through the high paper windows screen left, low pale-gold shafts almost horizontal through thick incense haze;
+    cool blue-grey fill from the paper screens right; warm rims on every bald crown; the polished floor mirrors the shafts and candle points;
+    rafters deep brown; contact occlusion under knees and mats'
+  cast:
+  - who: kirito
+    do:
+    - meditate
+    - blow_candles
+    face: closed, level, o
+    outfit: novice_robe
+    note: one long smooth breath, cheeks not puffed
+  - who: abbot_sora
+    do:
+    - kneel
+    - nod
+    face: normal, level, dash
+  fx:
+  - odometer
+  - chalk_text
+  - pill_tag
+  text: '30'
+  sfx:
+  - breath_long
+  - candle_fizzle
+  - odometer_tick
+  - taiko_hit
+  music: training_drums
+  note: 'ODOMETER: 30 candles (bible §3 maps it to c09_s001; it sits on the stat line here).'
+  dur_plan: 4.1
+  t0: 4.27
+  audio:
+  - file: n09.mp3
+    start: 3.63
+    end: 6.69
+    at: -0.64
+- id: c09_s005
+  kind: action
+  lines:
+  - Day twenty.
+  dur: 1.82
+  prelap: 0.0
+  shot: Medium, Kirito from behind at breakfast, the abbot behind him
+  src: Breakfast. Kirito kneels eating rice, eyes shut. Behind him the abbot, without looking up from his scroll, flicks a small pebble at the
+    back of his head with his thumb. On the pillar behind them the day board reads "DAY 20".
+  fx_note: pill_tag "VOW · DAY 7"; the pebble leaves a tiny speed line.
+  sfx_note: 'a thumb flick, the drum. Voice-over: Day twenty.'
+  transition: 'snap_zoom: snap onto the chopsticks.'
+  set: temple_dining
+  size: medium
+  camera: static
+  light: 'dining_morning: cool soft morning light through the shoji screen right (key), warm steam glow from the rice cooker screen left; the
+    long table wood gives a warm bounce; lanterns unlit; the forty bowls glint on the shelf; contact occlusion under bowls and knees'
+  cast:
+  - who: kirito
+    do:
+    - kneel
+    - chopsticks_eat
+    face: closed, level, dash
+    outfit: novice_robe
+  - who: abbot_sora
+    do:
+    - kneel
+    - flick
+    face: normal, level, dash
+    note: flicks without looking up
+  fx:
+  - pill_tag
+  - speed_lines
+  text: DAY 20 / VOW · DAY 7
+  sfx:
+  - flick
+  - taiko_hit
+  music: training_drums
+  dur_plan: 2.6
+  t0: 6.69
+  audio:
+  - file: n09.mp3
+    start: 6.69
+    end: 7.5
+    at: 0.0
+- id: c09_s007
+  kind: narrator
+  lines:
+  - You catch a pebble with chopsticks.
+  dur: 1.5
+  shot: Insert, the chopstick tips, static
+  src: Without turning, his chopsticks snap up behind his own head and pinch the pebble in mid-air; a grain of rice still sits on one stick.
+  fx_note: speed_lines on the chopsticks; hold_after_impact 6 frames.
+  sfx_note: 'a tiny clack. Voice-over: You catch a pebble with chopsticks.'
+  transition: 'push_in: to his face.'
+  set: temple_dining
+  size: insert
+  camera: static
+  light: 'dining_morning: cool soft morning light through the shoji screen right (key), warm steam glow from the rice cooker screen left; the
+    long table wood gives a warm bounce; lanterns unlit; the forty bowls glint on the shelf; contact occlusion under bowls and knees'
+  cast:
+  - who: kirito
+    do:
+    - catch_chopsticks
+    face: closed, level, dash
+    outfit: novice_robe
+    note: hand and chopsticks only, beads on the right wrist
+  fx:
+  - speed_lines
+  - hold_after_impact
+  text: null
+  sfx:
+  - clack
+  music: training_drums
+  dur_plan: 2.9
+  t0: 8.51
+  audio:
+  - file: n09.mp3
+    start: 7.5
+    end: 9.42
+    at: -1.01
+- id: c09_s008
+  kind: narrator
+  lines:
+  - With your eyes shut.
+  dur: 1.5
+  shot: Close-up on Kirito, the abbot soft behind
+  src: 'His face: eyes shut, calm, chewing slowly. Behind him the abbot gives one small approving nod and does NOT open his scroll.'
+  fx_note: none
+  sfx_note: 'a drum roll building. Voice-over: With your eyes shut.'
+  transition: 'particle_wipe: waterfall spray across the lens.'
+  set: temple_dining
+  size: close
+  camera: static
+  light: 'dining_morning: cool soft morning light through the shoji screen right (key), warm steam glow from the rice cooker screen left; the
+    long table wood gives a warm bounce; lanterns unlit; the forty bowls glint on the shelf; contact occlusion under bowls and knees'
+  cast:
+  - who: kirito
+    do:
+    - kneel
+    - chopsticks_eat
+    face: closed, level, smile
+    outfit: novice_robe
+  - who: abbot_sora
+    do:
+    - nod
+    face: normal, level, dash
+  fx:
+  - pill_tag
+  text: VOW · DAY 7
+  sfx:
+  - drum_roll
+  music: training_drums
+  note: While he is a genius, the scroll stays rolled (it opens only after misunderstandings).
+  dur_plan: 2.1
+  t0: 10.01
+  audio:
+  - file: n09.mp3
+    start: 9.42
+    end: 10.98
+    at: -0.59
+- id: c09_s009
+  kind: action
+  lines:
+  - Day thirty-one.
+  dur: 1.68
+  prelap: 0.0
+  shot: Extreme wide, the waterfall, static
+  src: 'A tall waterfall thunders onto his shoulders; he sits cross-legged on a flat rock in it, perfectly still, a calm white glow around him.
+    On a wet rock beside the pool: chalk "1,000 L / s" and "DAY 31".'
+  fx_note: glow around him; mist at two depths; chalk_text on the rock.
+  sfx_note: 'roaring water, the drums. Voice-over: Day thirty-one.'
+  transition: 'push_in: through the spray to his face.'
+  set: waterfall_pool
+  size: extreme_wide
+  camera: static
+  light: 'waterfall_day: high sun through the spray, a soft rainbow in the mist, wet black rocks with hard white speculars, the falling water
+    self-bright white, cool green-blue shade under the cliff, the pool reflects the sky; mist drifts across the lens at two depths'
+  cast:
+  - who: kirito
+    do:
+    - sit_waterfall
+    face: closed, level, dash
+    outfit: robe_soaked
+  fx:
+  - glow
+  - mist
+  - chalk_text
+  - pill_tag
+  text: 1,000 L / s · DAY 31
+  sfx:
+  - water_roar
+  - taiko_hit
+  music: training_drums
+  dur_plan: 2.4
+  t0: 11.51
+  audio:
+  - file: n09.mp3
+    start: 10.98
+    end: 12.015
+    at: 0.0
+- id: c09_s011
+  kind: narrator
+  lines:
+  - Six hours under a waterfall.
+  dur: 1.5
+  shot: Medium, his face and shoulders under the water, chest-height camera, time-lapse
+  src: 'Time-lapse: the sun swings across the sky, rock shadows sweep round him like clock hands; he does not move. The purple odometer beside
+    him rolls up to "6 HOURS". Pill tag "VOW · DAY 9".'
+  fx_note: odometer "6 HOURS"; timelapse light sweep.
+  sfx_note: 'odometer ticks under the roar. Voice-over: Six hours under a waterfall.'
+  transition: 'match_cut: his still face to the still pool surface.'
+  set: waterfall_pool
+  size: medium
+  camera: static
+  light: 'waterfall_day: high sun through the spray, a soft rainbow in the mist, wet black rocks with hard white speculars, the falling water
+    self-bright white, cool green-blue shade under the cliff, the pool reflects the sky; mist drifts across the lens at two depths'
+  cast:
+  - who: kirito
+    do:
+    - sit_waterfall
+    face: closed, level, dash
+    outfit: robe_soaked
+  fx:
+  - odometer
+  - pill_tag
+  text: 6 HOURS · VOW · DAY 9
+  sfx:
+  - water_roar
+  - odometer_tick
+  music: training_drums
+  note: 'ODOMETER: 6 hours (bible §3). Tag peaks at 9 (never higher).'
+  dur_plan: 2.5
+  t0: 13.19
+  audio:
+  - file: n09.mp3
+    start: 12.015
+    end: 14.15
+    at: -0.64
+- id: c09_s012
+  kind: narrator
+  lines:
+  - Your mind is a calm lake.
+  dur: 2.01
+  shot: Close-up on the pool surface and his reflection
+  src: The downstream pool, mirror-smooth, holds his perfect reflection; a dragonfly lands on his bald head and stays.
+  fx_note: none
+  sfx_note: 'the roar softens; a single drum. Voice-over: Your mind is a calm lake.'
+  transition: 'whip_pan: to a wooden bucket swinging into frame.'
+  set: waterfall_pool
+  size: close
+  camera: static
+  light: 'waterfall_day: high sun through the spray, a soft rainbow in the mist, wet black rocks with hard white speculars, the falling water
+    self-bright white, cool green-blue shade under the cliff, the pool reflects the sky; mist drifts across the lens at two depths'
+  cast:
+  - who: kirito
+    do:
+    - sit_waterfall
+    face: closed, level, smile
+    outfit: robe_soaked
+    note: reflection, chest up
+  fx:
+  - pill_tag
+  text: VOW · DAY 9
+  sfx:
+  - taiko_hit
+  music: training_drums
+  dur_plan: 2.9
+  t0: 14.69
+  audio:
+  - file: n09.mp3
+    start: 14.15
+    end: 16.165
+    at: -0.01
+- id: c09_s013
+  kind: action
+  lines:
+  - Then she comes to fetch water.
+  dur: 2.38
+  prelap: 0.0
+  shot: Wide, the pool bank, static
+  src: 'Yuna walks up the rocks with a wooden bucket. The pill tag is knocked: 9 spins and settles on 0. Kirito leaps to his feet on the rock.'
+  fx_note: pill_tag slot spin 9-0; the drums cut.
+  sfx_note: 'a record scratch kills the drums; a pop. Voice-over: Then she comes to fetch water.'
+  transition: 'motion_cut: on his leap the current grabs the robe.'
+  set: waterfall_pool
+  size: wide
+  camera: static
+  light: 'waterfall_day: high sun through the spray, a soft rainbow in the mist, wet black rocks with hard white speculars, the falling water
+    self-bright white, cool green-blue shade under the cliff, the pool reflects the sky; mist drifts across the lens at two depths'
+  cast:
+  - who: yuna
+    do:
+    - walk
+    - carry_bucket
+    face: normal, level, dash
+    outfit: temple_plain
+  - who: kirito
+    do:
+    - stand_up_polite
+    face: normal, raised, o
+    outfit: robe_soaked
+  fx:
+  - pill_tag
+  text: VOW · DAY 0
+  sfx:
+  - record_scratch
+  - pop
+  music: comedy_pizzicato
+  dur_plan: 3.4
+  t0: 16.7
+  audio:
+  - file: n09.mp3
+    start: 16.165
+    end: 17.94
+    at: 0.0
+- id: c09_s015
+  kind: narrator
+  lines:
+  - The river takes your robe.
+  dur: 1.5
+  shot: Insert, the river, track downstream
+  src: The soaked grey robe rips free and tumbles downriver like a flag, over a small fall; a fish jumps clean over it.
+  fx_note: speed_lines on the water.
+  sfx_note: 'a rip, rushing water. Voice-over: The river takes your robe.'
+  transition: 'whip_pan: back upstream to the wide.'
+  set: waterfall_pool
+  size: insert
+  camera: track
+  light: 'waterfall_day: high sun through the spray, a soft rainbow in the mist, wet black rocks with hard white speculars, the falling water
+    self-bright white, cool green-blue shade under the cliff, the pool reflects the sky; mist drifts across the lens at two depths'
+  cast: []
+  fx:
+  - speed_lines
+  text: null
+  sfx:
+  - cloth_rip
+  - water_rush
+  music: comedy_pizzicato
+  note: The camera stays on the robe in the water, never on him.
+  dur_plan: 2.5
+  t0: 19.08
+  audio:
+  - file: n09.mp3
+    start: 17.94
+    end: 19.465
+    at: -0.6
+- id: c09_s016
+  kind: narrator
+  lines:
+  - The rice balls on your shorts stay.
+  dur: 1.64
+  shot: Wide, chest-height camera, static (the only wide of this beat)
+  src: He stands upright on the rock, small in the frame, hands at his sides, in knee-length shorts printed with little rice balls; waterfall
+    mist around him. Yuna on the bank, bucket in hand, frozen. Her anger vein pops.
+  fx_note: anger_vein on Yuna; mist softens him.
+  sfx_note: 'a pop of the vein, the waterfall. Voice-over: The rice balls on your shorts stay.'
+  transition: 'snap_zoom: onto her face.'
+  set: waterfall_pool
+  size: wide
+  camera: static
+  light: 'waterfall_day: high sun through the spray, a soft rainbow in the mist, wet black rocks with hard white speculars, the falling water
+    self-bright white, cool green-blue shade under the cliff, the pool reflects the sky; mist drifts across the lens at two depths'
+  cast:
+  - who: kirito
+    do:
+    - stand
+    face: normal, raised, dash
+    outfit: robe_soaked
+    note: rice-ball shorts, knee length; posture perfect
+  - who: yuna
+    do:
+    - stand
+    - stare
+    face: normal, frown, zigzag
+    outfit: temple_plain
+    note: looks firmly at his face
+  fx:
+  - anger_vein
+  - mist
+  text: null
+  sfx:
+  - vein_pop
+  music: comedy_pizzicato
+  note: 'PG (bible §0): the shorts read only in this one wide shot, camera at chest height.'
+  dur_plan: 3.3
+  t0: 20.58
+  audio:
+  - file: n09.mp3
+    start: 19.465
+    end: 21.485
+    at: -0.58
+- id: c09_s017
+  kind: dialogue
+  lines:
+  - 'Yuna: Why are you standing up?'
+  dur: 1.96
+  shot: Close-up on Yuna
+  src: She stares up at the sky, pink wash on her cheeks, anger vein throbbing, and asks through her teeth.
+  fx_note: anger_vein throbs twice; blush_glow (her pink wash).
+  sfx_note: 'vein throb "doon". Dialogue: Yuna: Why are you standing up?'
+  transition: 'whip_pan: to him.'
+  set: waterfall_pool
+  size: close
+  camera: static
+  light: 'waterfall_day: high sun through the spray, a soft rainbow in the mist, wet black rocks with hard white speculars, the falling water
+    self-bright white, cool green-blue shade under the cliff, the pool reflects the sky; mist drifts across the lens at two depths'
+  cast:
+  - who: yuna
+    do:
+    - stand
+    - talk
+    face: normal, frown, teeth
+    outfit: temple_plain
+    note: eyes on the sky, not on him
+  fx:
+  - anger_vein
+  - blush_glow
+  text: null
+  sfx:
+  - vein_throb
+  music: comedy_pizzicato
+  dur_plan: 2.5
+  t0: 22.22
+  audio:
+  - file: yuna_07.mp3
+    start: 0.0
+    end: 1.76
+    at: 0.0
+- id: c09_s018
+  kind: dialogue
+  lines:
+  - 'Kirito: It is polite to stand when a lady arrives.'
+  dur: 3.08
+  shot: Close-up on Kirito, chest-height camera, face and shoulders
+  src: Water drips off his head; he answers with the posture of a butler. His cheeks glow; a sweat drop joins the water drops.
+  fx_note: blush_glow; sweat_drop.
+  sfx_note: 'drips. Dialogue: Kirito: It is polite to stand when a lady arrives.'
+  transition: 'motion_cut: on her bucket swinging up.'
+  set: waterfall_pool
+  size: close
+  camera: static
+  light: 'waterfall_day: high sun through the spray, a soft rainbow in the mist, wet black rocks with hard white speculars, the falling water
+    self-bright white, cool green-blue shade under the cliff, the pool reflects the sky; mist drifts across the lens at two depths'
+  cast:
+  - who: kirito
+    do:
+    - stand
+    - talk
+    face: normal, level, dash
+    outfit: robe_soaked
+  fx:
+  - blush_glow
+  - sweat_drop
+  text: null
+  sfx:
+  - drip
+  music: comedy_pizzicato
+  dur_plan: 4.1
+  t0: 24.18
+  audio:
+  - file: kirito_06.mp3
+    start: 0.0
+    end: 2.88
+    at: 0.0
+- id: c09_s019
+  kind: action
+  lines:
+  - Your calm lake lasted six hours.
+  dur: 2.52
+  prelap: 0.0
+  shot: Wide, static, camera shake on the bonk
+  src: Her bucket swings and bonks his head; he flips backwards off the rock high into the air and into the pool below. A twinkle star glints
+    in the sky above the splash.
+  fx_note: impact_frame 2 frames on the bonk; speed_lines; twinkle_star; splash.
+  sfx_note: 'a bonk, a whoosh, a splash, a "ting". Voice-over: Your calm lake lasted six hours.'
+  transition: 'match_cut: the splash ring to the ring of calm water.'
+  set: waterfall_pool
+  size: wide
+  camera: static
+  light: 'waterfall_day: high sun through the spray, a soft rainbow in the mist, wet black rocks with hard white speculars, the falling water
+    self-bright white, cool green-blue shade under the cliff, the pool reflects the sky; mist drifts across the lens at two depths'
+  cast:
+  - who: yuna
+    do:
+    - swing_bucket
+    face: normal, frown, zigzag
+    outfit: temple_plain
+  - who: kirito
+    do:
+    - fly_back
+    face: normal, raised, o
+    outfit: robe_soaked
+  fx:
+  - impact_frame
+  - speed_lines
+  - twinkle_star
+  text: null
+  sfx:
+  - bonk
+  - whoosh
+  - splash
+  - sparkle_ting
+  music: comedy_pizzicato
+  dur_plan: 3.4
+  t0: 27.26
+  audio:
+  - file: n09.mp3
+    start: 21.485
+    end: 24.0
+    at: 0.0
+- id: c09_s021
+  kind: narrator
+  lines:
+  - The real one lasts one second.
+  dur: 2.25
+  shot: Medium, the pool surface, static
+  src: The splash ring spreads and the surface goes flat again in exactly one second. A few bubbles. Then the pill tag "VOW · DAY 0" bobs up out
+    of the water alone and floats there.
+  fx_note: pill_tag floating on the water.
+  sfx_note: 'bubbles, a tiny blip. Voice-over: The real one lasts one second.'
+  transition: 'particle_wipe: bubbles rise across the lens into the hall at dawn.'
+  set: waterfall_pool
+  size: medium
+  camera: static
+  light: 'waterfall_day: high sun through the spray, a soft rainbow in the mist, wet black rocks with hard white speculars, the falling water
+    self-bright white, cool green-blue shade under the cliff, the pool reflects the sky; mist drifts across the lens at two depths'
+  cast:
+  - who: kirito
+    do:
+    - swim_under
+    face: closed, level, dash
+    outfit: robe_soaked
+    note: 'only bubbles: he is under'
+  fx:
+  - pill_tag
+  text: VOW · DAY 0
+  sfx:
+  - bubbles
+  - ui_blip
+  music: comedy_pizzicato
+  dur_plan: 2.9
+  t0: 29.78
+  audio:
+  - file: n09.mp3
+    start: 24.0
+    end: 26.05
+    at: -0.0
+- id: c09_s022
+  kind: action
+  lines:
+  - 'Abbot Sora: Today you walk blind. Feel the world.'
+  dur: 4.08
+  prelap: 0.0
+  shot: Medium, the hall at dawn, static
+  src: 'The abbot ties a black blindfold over Kirito''s eyes with one neat knot and says the line. A white nickname tag pops above the pill tag
+    like a game label: "BROTHER KIRITO".'
+  fx_note: nickname_tag pops in (2 frames) above the pill_tag.
+  sfx_note: 'a cloth knot, birdsong. Dialogue: Abbot Sora: Today you walk blind. Feel the world.'
+  transition: 'whip_pan: into the corridor.'
+  set: temple_hall
+  size: medium
+  camera: static
+  light: 'hall_dawn: first sun through the high paper windows screen left, low pale-gold shafts almost horizontal through thick incense haze;
+    cool blue-grey fill from the paper screens right; warm rims on every bald crown; the polished floor mirrors the shafts and candle points;
+    rafters deep brown; contact occlusion under knees and mats'
+  cast:
+  - who: abbot_sora
+    do:
+    - tie_blindfold
+    - talk
+    face: normal, level, dash
+  - who: kirito
+    do:
+    - stand
+    face: closed, level, dash
+    outfit: novice_robe
+    note: blindfolded, chin up
+  fx:
+  - nickname_tag
+  - pill_tag
+  text: BROTHER KIRITO / VOW · DAY 1
+  sfx:
+  - cloth_knot
+  - tweet_birds
+  music: comedy_pizzicato
+  note: 'ANCHOR: nickname tag planted ("BROTHER KIRITO").'
+  dur_plan: 4.0
+  t0: 32.03
+  audio:
+  - file: abbot_sora_02.mp3
+    start: 0.0
+    end: 2.13
+    at: 0.0
+  - file: abbot_sora_02.mp3
+    start: 2.13
+    end: 3.68
+    at: 2.33
+- id: c09_s024
+  kind: narrator
+  lines:
+  - You are an excellent student.
+  dur: 1.91
+  shot: Wide, the corridor down the vanishing point, static
+  src: He walks down the long corridor, arms out, blindfolded, perfect posture. He meets a pillar, feels it, and bows to it politely.
+  fx_note: nickname_tag and pill_tag over him.
+  sfx_note: 'careful footsteps, a polite murmur. Voice-over: You are an excellent student.'
+  transition: 'push_in: to his fingertips.'
+  set: temple_corridor
+  size: wide
+  camera: static
+  light: 'corridor_day: even diffuse daylight through the paper doors screen right, the lattice printing soft lines on the floor; the polished
+    wood floor carries long reflections down the vanishing point; lanterns unlit; warm bounce from the wood onto faces'
+  cast:
+  - who: kirito
+    do:
+    - walk_blind
+    - bow
+    face: closed, level, dash
+    outfit: novice_robe
+  fx:
+  - nickname_tag
+  - pill_tag
+  text: BROTHER KIRITO / VOW · DAY 1
+  sfx:
+  - footsteps_wood
+  music: comedy_pizzicato
+  dur_plan: 2.5
+  t0: 36.11
+  audio:
+  - file: n09.mp3
+    start: 26.05
+    end: 27.965
+    at: 0.0
+- id: c09_s025
+  kind: narrator
+  lines:
+  - You feel the world with great care.
+  dur: 2.35
+  shot: Insert, his fingertips on the shoji
+  src: His fingertips read the paper door like braille, then a room number tile, then a sleeping cat's tail on the floor; he bows to the cat.
+    The cat watches him go.
+  fx_note: none
+  sfx_note: 'paper whisper, a sleepy meow. Voice-over: You feel the world with great care.'
+  transition: 'motion_cut: on his hand sliding a door.'
+  set: temple_corridor
+  size: insert
+  camera: track
+  light: 'corridor_day: even diffuse daylight through the paper doors screen right, the lattice printing soft lines on the floor; the polished
+    wood floor carries long reflections down the vanishing point; lanterns unlit; warm bounce from the wood onto faces'
+  cast:
+  - who: kirito
+    do:
+    - walk_blind
+    face: closed, level, dash
+    outfit: novice_robe
+    note: hands only
+  - who: temple_cat
+    do:
+    - lie_in_bed
+    - stare
+    face: normal, level, dash
+  fx: []
+  text: null
+  sfx:
+  - paper_whisper
+  - meow
+  music: comedy_pizzicato
+  dur_plan: 3.3
+  t0: 38.02
+  audio:
+  - file: n09.mp3
+    start: 27.965
+    end: 30.115
+    at: 0.0
+- id: c09_s026
+  kind: action
+  lines:
+  - 'Kirito: Strange. This corridor has a duck in it.'
+  dur: 3.45
+  prelap: 0.0
+  shot: Medium wide from inside Yuna's room toward the door, static
+  src: 'He slides the door open. Inside, Yuna sits on her futon in fully covering duck pyjamas, a green face mask, pink curlers, frozen mid-comb.
+    His outstretched hand lands on the rubber duck on her shelf: squeak. He says the line, thoughtfully.'
+  fx_note: none
+  sfx_note: 'a shoji slide, a rubber squeak. Dialogue: Kirito: Strange. This corridor has a duck in it.'
+  transition: 'push_in: to his blindfold.'
+  set: temple_corridor
+  size: medium
+  camera: static
+  light: 'corridor_day: even diffuse daylight through the paper doors screen right, the lattice printing soft lines on the floor; the polished
+    wood floor carries long reflections down the vanishing point; lanterns unlit; warm bounce from the wood onto faces'
+  cast:
+  - who: kirito
+    do:
+    - slide_shoji
+    - walk_blind
+    - talk
+    face: closed, level, dash
+    outfit: novice_robe
+    note: hand squeezing the duck
+  - who: yuna
+    do:
+    - sit
+    - stare
+    face: normal, raised, o
+    outfit: duck_pyjamas
+    note: green face mask, pink curlers, comb frozen in her hair
+  fx:
+  - nickname_tag
+  - pill_tag
+  text: BROTHER KIRITO / VOW · DAY 1
+  sfx:
+  - shoji_slide
+  - duck_squeak
+  music: comedy_pizzicato
+  note: Yuna's room is behind a corridor door (bible §4).
+  dur_plan: 4.4
+  t0: 40.37
+  audio:
+  - file: kirito_07.mp3
+    start: 0.0
+    end: 1.356
+    at: 0.01
+  - file: kirito_07.mp3
+    start: 1.356
+    end: 3.04
+    at: 1.56
+- id: c09_s028
+  kind: action
+  lines:
+  - The blindfold has one job.
+  dur: 2.1
+  prelap: 0.0
+  shot: Close-up on Kirito, static
+  src: The blindfold slowly slides down his nose, millimetre by millimetre, uncovering his eyes.
+  fx_note: none
+  sfx_note: 'a slow cloth slide. Voice-over: The blindfold has one job.'
+  transition: 'snap_zoom: onto her face.'
+  set: temple_corridor
+  size: close
+  camera: static
+  light: 'corridor_day: even diffuse daylight through the paper doors screen right, the lattice printing soft lines on the floor; the polished
+    wood floor carries long reflections down the vanishing point; lanterns unlit; warm bounce from the wood onto faces'
+  cast:
+  - who: kirito
+    do:
+    - stand
+    face: normal, raised, dash
+    outfit: novice_robe
+  fx:
+  - pill_tag
+  text: VOW · DAY 1
+  sfx:
+  - cloth_slide
+  music: comedy_pizzicato
+  dur_plan: 3.0
+  t0: 43.82
+  audio:
+  - file: n09.mp3
+    start: 30.115
+    end: 31.94
+    at: 0.0
+- id: c09_s030
+  kind: narrator
+  lines:
+  - It quits.
+  dur: 1.5
+  shot: Close-up on Yuna
+  src: Their eyes meet. Her face goes red under the green mask; a throbbing anger vein pops on her forehead. Off screen his pill tag snaps to
+    0.
+  fx_note: anger_vein; blush_glow (her pink under the green).
+  sfx_note: 'vein throb "doon". Voice-over: It quits.'
+  transition: 'motion_cut: on her hand rising.'
+  set: temple_corridor
+  size: close
+  camera: static
+  light: 'corridor_day: even diffuse daylight through the paper doors screen right, the lattice printing soft lines on the floor; the polished
+    wood floor carries long reflections down the vanishing point; lanterns unlit; warm bounce from the wood onto faces'
+  cast:
+  - who: yuna
+    do:
+    - sit
+    - stare
+    face: normal, frown, zigzag
+    outfit: duck_pyjamas
+  fx:
+  - anger_vein
+  - blush_glow
+  text: null
+  sfx:
+  - vein_throb
+  music: comedy_pizzicato
+  dur_plan: 1.2
+  t0: 45.92
+  audio:
+  - file: n09.mp3
+    start: 31.94
+    end: 32.67
+    at: -0.27
+- id: c09_s032
+  kind: action
+  lines:
+  - 'Kirito: I apologise.'
+  dur: 1.54
+  prelap: 0.0
+  shot: Medium from inside her room, whip-pan out through the wall
+  src: 'He bows deeply: "I apologise." On the last syllable she slaps him. He flies backwards through the paper wall (leaving a Kirito-shaped
+    hole), across the courtyard in an arc, and into the great bronze bell: BONG. A twinkle star in the sky.'
+  fx_note: impact_frame 3 frames on the slap; speed_lines; pill_tag slot spin to 0; twinkle_star.
+  sfx_note: 'SLAP, paper tear, a huge BONG, a "ting". Dialogue: Kirito: I apologise.'
+  transition: impact_frame -> whip_pan through the hole down to the leaves.
+  set: temple_corridor
+  size: medium
+  camera: static -> pan
+  light: 'corridor_day: even diffuse daylight through the paper doors screen right, the lattice printing soft lines on the floor; the polished
+    wood floor carries long reflections down the vanishing point; lanterns unlit; warm bounce from the wood onto faces'
+  cast:
+  - who: kirito
+    do:
+    - bow
+    - fly_back
+    face: normal, raised, o
+    outfit: novice_robe
+  - who: yuna
+    do:
+    - slap_other
+    face: rage, frown, zigzag
+    outfit: duck_pyjamas
+  fx:
+  - impact_frame
+  - speed_lines
+  - pill_tag
+  - twinkle_star
+  - swoosh
+  text: VOW · DAY 0
+  sfx:
+  - slap_cartoon
+  - paper_tear
+  - bong_bronze
+  - sparkle_ting
+  music: comedy_pizzicato
+  dur_plan: 2.2
+  t0: 47.42
+  audio:
+  - file: kirito_08.mp3
+    start: 0.0
+    end: 1.28
+    at: 0.0
+- id: c09_s033
+  kind: silent
+  lines: []
+  dur: 0.6
+  prelap: 0.0
+  shot: Medium, the leaf pile under the bell, static
+  src: He lies in a pile of leaves under the still-humming bell. A cartoon bump rises on his head like a loaf; three tiny birds circle it. A monk
+    sweeping nearby does not look up.
+  fx_note: bump_birds; the bell vibrates 1 px.
+  sfx_note: 'tweet tweet tweet, a broom swish, the bell hum. Voice-over: (silent)'
+  transition: 'hold_after_impact -> pov_vignette: the frame irises in on his eyes.'
+  set: temple_courtyard
+  size: medium
+  camera: static
+  light: 'courtyard_day: clear mountain sun high screen left, hard short shadows on the raked gravel lines; the maple leaves glow red translucent
+    against the sun; the bronze bell carries a hot specular; cool blue mist haze over the far ridges; soft sky fill; contact shadows under feet'
+  cast:
+  - who: kirito
+    do:
+    - fall_flat
+    face: closed, raised, o
+    outfit: novice_robe
+  - who: monk_extra
+    do:
+    - sweep_broom
+    face: closed, level, dash
+    note: sweeps on, unbothered
+  fx:
+  - bump_birds
+  - hold_after_impact
+  text: null
+  sfx:
+  - tweet_birds
+  - broom_swish
+  - bell_hum
+  music: comedy_pizzicato
+  note: Wordless beat (bible §0). The bump is gone by the next shot.
+  dur_plan: 1.0
+  t0: 48.96
+- id: c09_s034
+  kind: narrator
+  lines:
+  - For the first time in your life, the slap was not yours.
+  dur: 3.53
+  shot: Close-up, his face in the leaves, top-down
+  src: 'No bump. A slim handprint (smaller than his own) glows on his cheek and fades as he lies there. His right hand rises out of habit, stops,
+    and he looks at his own palm, puzzled: wrong size.'
+  fx_note: handprint fading over 3 s.
+  sfx_note: 'leaves rustle, a bird. Voice-over: For the first time in your life, the slap was not yours.'
+  transition: 'smash_cut: a chopstick clack cuts to dinner.'
+  set: temple_courtyard
+  size: close
+  camera: static
+  light: 'courtyard_day: clear mountain sun high screen left, hard short shadows on the raked gravel lines; the maple leaves glow red translucent
+    against the sun; the bronze bell carries a hot specular; cool blue mist haze over the far ridges; soft sky fill; contact shadows under feet'
+  cast:
+  - who: kirito
+    do:
+    - fall_flat
+    - look_palm
+    face: normal, raised, dash
+    outfit: novice_robe
+  fx:
+  - handprint
+  text: null
+  sfx:
+  - leaf_rustle
+  music: comedy_pizzicato
+  dur_plan: 5.4
+  t0: 49.56
+  audio:
+  - file: n09.mp3
+    start: 32.67
+    end: 36.0
+    at: 0.0
+- id: c09_s035
+  kind: action
+  lines:
+  - 'Pip: Why was Yuna screaming?'
+  dur: 2.52
+  prelap: 0.0
+  shot: Medium wide, the dinner table, static
+  src: Same evening. No bump. He kneels with a perfectly straight back. Yuna, opposite, slides her bowl thirty centimetres away from him. Above
+    his head the nickname tag now reads "BROTHER SUSPICIOUS". Pip leans in from his cushion and asks loudly.
+  fx_note: nickname_tag "BROTHER SUSPICIOUS".
+  sfx_note: 'chopsticks, crickets, a bowl scrape. Dialogue: Pip: Why was Yuna screaming?'
+  transition: 'whip_pan: to Kirito.'
+  set: temple_dining
+  size: medium
+  camera: static
+  light: 'dining_evening: warm paper lanterns hung low over the long table (key, 2700 K), cool blue dusk behind the shoji; rice-cooker steam glows
+    gold in the lantern light; warm bounce from the table wood onto faces from below; the forty bowls on the shelf catch small specular glints;
+    contact occlusion under bowls, cushions and knees'
+  cast:
+  - who: kirito
+    do:
+    - kneel
+    face: normal, level, dash
+    outfit: novice_robe
+  - who: yuna
+    do:
+    - kneel
+    - push_bowl
+    face: normal, level, dash
+    outfit: temple_plain
+  - who: pip
+    do:
+    - kneel
+    - talk
+    face: normal, raised, o
+  - who: monk_extra
+    do:
+    - kneel
+    - chopsticks_eat
+    face: normal, level, dash
+    n: 6
+  fx:
+  - nickname_tag
+  - pill_tag
+  text: BROTHER SUSPICIOUS / VOW · DAY 0
+  sfx:
+  - chopsticks
+  - crickets
+  - bowl_scrape
+  music: comedy_pizzicato
+  note: 'ANCHOR: nickname tag 2.'
+  dur_plan: 3.6
+  t0: 53.09
+  audio:
+  - file: pip_02.mp3
+    start: 0.0
+    end: 2.08
+    at: 0.0
+- id: c09_s037
+  kind: dialogue
+  lines:
+  - 'Kirito: Meditation.'
+  dur: 1.5
+  shot: Close-up on Kirito
+  src: One word, eyes forward, chopsticks perfectly level. His cheeks glow.
+  fx_note: blush_glow.
+  sfx_note: 'crickets. Dialogue: Kirito: Meditation.'
+  transition: 'snap_zoom: onto Stone.'
+  set: temple_dining
+  size: close
+  camera: static
+  light: 'dining_evening: warm paper lanterns hung low over the long table (key, 2700 K), cool blue dusk behind the shoji; rice-cooker steam glows
+    gold in the lantern light; warm bounce from the table wood onto faces from below; the forty bowls on the shelf catch small specular glints;
+    contact occlusion under bowls, cushions and knees'
+  cast:
+  - who: kirito
+    do:
+    - kneel
+    - talk
+    face: normal, level, dash
+    outfit: novice_robe
+  fx:
+  - blush_glow
+  - nickname_tag
+  text: BROTHER SUSPICIOUS
+  sfx:
+  - crickets
+  music: comedy_pizzicato
+  dur_plan: 1.2
+  t0: 55.61
+  audio:
+  - file: kirito_09.mp3
+    start: 0.0
+    end: 1.2
+    at: 0.0
+- id: c09_s038
+  kind: narrator
+  lines:
+  - Brother Stone raises one eyebrow.
+  dur: 1.98
+  shot: Extreme close-up on Stone's eyebrow
+  src: One eyebrow rises slowly like a drawbridge.
+  fx_note: none
+  sfx_note: 'a drawbridge creak. Voice-over: Brother Stone raises one eyebrow.'
+  transition: 'whip_pan: to the abbot.'
+  set: temple_dining
+  size: extreme_close
+  camera: static
+  light: 'dining_evening: warm paper lanterns hung low over the long table (key, 2700 K), cool blue dusk behind the shoji; rice-cooker steam glows
+    gold in the lantern light; warm bounce from the table wood onto faces from below; the forty bowls on the shelf catch small specular glints;
+    contact occlusion under bowls, cushions and knees'
+  cast:
+  - who: brother_stone
+    do:
+    - kneel
+    - stare
+    face: normal, raised, dash
+  fx: []
+  text: null
+  sfx:
+  - eyebrow_creak
+  music: comedy_pizzicato
+  dur_plan: 2.5
+  t0: 57.11
+  audio:
+  - file: n09.mp3
+    start: 36.0
+    end: 38.075
+    at: -0.1
+- id: c09_s039
+  kind: narrator
+  lines:
+  - The abbot writes in his scroll.
+  dur: 1.73
+  shot: Insert, the scroll and brush, static
+  src: The abbot's brush writes a short line on his scroll without him looking down; the writing faces away from us (unreadable).
+  fx_note: none
+  sfx_note: 'a brush stroke. Voice-over: The abbot writes in his scroll.'
+  transition: 'whip_pan: to the courtyard.'
+  set: temple_dining
+  size: insert
+  camera: static
+  light: 'dining_evening: warm paper lanterns hung low over the long table (key, 2700 K), cool blue dusk behind the shoji; rice-cooker steam glows
+    gold in the lantern light; warm bounce from the table wood onto faces from below; the forty bowls on the shelf catch small specular glints;
+    contact occlusion under bowls, cushions and knees'
+  cast:
+  - who: abbot_sora
+    do:
+    - write_scroll
+    face: normal, level, dash
+  fx: []
+  text: null
+  sfx:
+  - brush_stroke
+  music: comedy_pizzicato
+  note: 'ANCHOR 5: scroll writing (unreadable until c11_s028).'
+  dur_plan: 2.9
+  t0: 59.09
+  audio:
+  - file: n09.mp3
+    start: 38.075
+    end: 39.81
+    at: -0.01
+- id: c09_s040
+  kind: action
+  lines:
+  - You watch birds.
+  dur: 1.54
+  prelap: 0.0
+  shot: Medium, courtyard, bird-watching lesson
+  src: 'The abbot''s bird-watching lesson: monks in a row with binoculars. Kirito raises his binoculars to the eaves.'
+  fx_note: none
+  sfx_note: 'birdsong. Voice-over: You watch birds.'
+  transition: 'pov_vignette: into binocular view.'
+  set: temple_courtyard
+  size: medium
+  camera: static
+  light: 'courtyard_day: clear mountain sun high screen left, hard short shadows on the raked gravel lines; the maple leaves glow red translucent
+    against the sun; the bronze bell carries a hot specular; cool blue mist haze over the far ridges; soft sky fill; contact shadows under feet'
+  cast:
+  - who: kirito
+    do:
+    - look_binoculars
+    face: normal, level, dash
+    outfit: novice_robe
+  - who: monk_extra
+    do:
+    - look_binoculars
+    face: normal, level, dash
+    n: 3
+  - who: abbot_sora
+    do:
+    - point
+    face: normal, level, dash
+  fx:
+  - nickname_tag
+  - pill_tag
+  text: BROTHER SUSPICIOUS / VOW · DAY 2
+  sfx:
+  - tweet_birds
+  music: comedy_pizzicato
+  dur_plan: 2.2
+  t0: 60.82
+  audio:
+  - file: n09.mp3
+    start: 39.81
+    end: 41.015
+    at: 0.0
+- id: c09_s042
+  kind: narrator
+  lines:
+  - The bird sits on her window.
+  dur: 1.5
+  shot: POV binocular vignette, then a reverse medium with a reaction insert
+  src: 'Binocular view: a sparrow lands on a windowsill; the shutter opens and Yuna leans out to hang a towel. Reverse: three monks walk past
+    behind Kirito, see where his binoculars point, stop and stare. His tag snaps to 0.'
+  fx_note: pov_vignette (binocular double circle); reaction_insert on the three monks; pill_tag slot spin to 0.
+  sfx_note: 'a sparrow chirp, a shutter. Voice-over: The bird sits on her window.'
+  transition: 'whip_pan: down to a snapped sandal strap.'
+  set: temple_courtyard
+  size: medium
+  camera: static
+  light: 'courtyard_day: clear mountain sun high screen left, hard short shadows on the raked gravel lines; the maple leaves glow red translucent
+    against the sun; the bronze bell carries a hot specular; cool blue mist haze over the far ridges; soft sky fill; contact shadows under feet'
+  cast:
+  - who: yuna
+    do:
+    - hang_laundry
+    face: normal, level, dash
+    outfit: temple_plain
+  - who: birds
+    do:
+    - sit
+    face: normal, level, dash
+    note: one sparrow
+  - who: monk_extra
+    do:
+    - walk
+    - stare
+    face: normal, raised, o
+    n: 3
+  - who: kirito
+    do:
+    - look_binoculars
+    face: normal, raised, o
+    outfit: novice_robe
+  fx:
+  - pov_vignette
+  - reaction_insert
+  - pill_tag
+  text: VOW · DAY 0
+  sfx:
+  - sparrow
+  - shutter
+  music: comedy_pizzicato
+  note: reaction_insert on the monks (bible §3).
+  dur_plan: 2.9
+  t0: 62.36
+  audio:
+  - file: n09.mp3
+    start: 41.015
+    end: 42.65
+    at: -0.34
+- id: c09_s043
+  kind: narrator
+  lines:
+  - You fix her sandal.
+  dur: 1.5
+  shot: Medium, the veranda, low
+  src: Her sandal strap snaps; he kneels like a knight on one knee and ties it with great care.
+  fx_note: none
+  sfx_note: 'a strap snap. Voice-over: You fix her sandal.'
+  transition: 'pan: to the corner.'
+  set: temple_corridor
+  size: medium
+  camera: static
+  light: 'corridor_day: even diffuse daylight through the paper doors screen right, the lattice printing soft lines on the floor; the polished
+    wood floor carries long reflections down the vanishing point; lanterns unlit; warm bounce from the wood onto faces'
+  cast:
+  - who: kirito
+    do:
+    - kneel_fix_sandal
+    face: normal, level, dash
+    outfit: novice_robe
+  - who: yuna
+    do:
+    - stand
+    face: normal, raised, dash
+    outfit: temple_plain
+    note: one hand on a pillar
+  fx:
+  - pill_tag
+  text: VOW · DAY 1
+  sfx:
+  - strap_snap
+  music: comedy_pizzicato
+  note: Camera on his hands and the sandal at floor level; her foot stays in the sandal.
+  dur_plan: 2.1
+  t0: 63.86
+  audio:
+  - file: n09.mp3
+    start: 42.65
+    end: 43.82
+    at: -0.2
+- id: c09_s044
+  kind: narrator
+  lines:
+  - The abbot walks in.
+  dur: 1.5
+  shot: Medium wide, same veranda, the abbot round the corner
+  src: The abbot steps round the corner, sees the knight pose, and writes in his scroll without breaking stride.
+  fx_note: sweat_drop on Kirito.
+  sfx_note: 'sandal shuffle, a brush stroke. Voice-over: The abbot walks in.'
+  transition: 'whip_pan: to a wet floor.'
+  set: temple_corridor
+  size: medium
+  camera: static
+  light: 'corridor_day: even diffuse daylight through the paper doors screen right, the lattice printing soft lines on the floor; the polished
+    wood floor carries long reflections down the vanishing point; lanterns unlit; warm bounce from the wood onto faces'
+  cast:
+  - who: abbot_sora
+    do:
+    - walk
+    - write_scroll
+    face: normal, level, dash
+  - who: kirito
+    do:
+    - kneel_fix_sandal
+    face: normal, raised, o
+    outfit: novice_robe
+  - who: yuna
+    do:
+    - stand
+    face: normal, level, dash
+    outfit: temple_plain
+  fx:
+  - sweat_drop
+  text: null
+  sfx:
+  - sandal_shuffle
+  - brush_stroke
+  music: comedy_pizzicato
+  dur_plan: 2.1
+  t0: 65.36
+  audio:
+  - file: n09.mp3
+    start: 43.82
+    end: 45.015
+    at: -0.53
+- id: c09_s045
+  kind: narrator
+  lines:
+  - You mop the floor.
+  dur: 1.5
+  shot: Wide, side-on along the corridor floor
+  src: He mops; she walks past with a tea tray, slips on the wet boards and goes down on her back; he lunges and slips too and freezes in a push-up
+    one hand-width above her, the mop bucket wedged between them. No contact.
+  fx_note: speed_lines on the slip.
+  sfx_note: 'a squeak, a splash, a tray clatter. Voice-over: You mop the floor.'
+  transition: 'motion_cut: on the shoji sliding.'
+  set: temple_corridor
+  size: wide
+  camera: static
+  light: 'corridor_day: even diffuse daylight through the paper doors screen right, the lattice printing soft lines on the floor; the polished
+    wood floor carries long reflections down the vanishing point; lanterns unlit; warm bounce from the wood onto faces'
+  cast:
+  - who: kirito
+    do:
+    - mop_floor
+    - slip
+    - push_up_hover
+    face: normal, raised, o
+    outfit: novice_robe
+  - who: yuna
+    do:
+    - walk
+    - slip
+    face: normal, raised, o
+    outfit: temple_plain
+    note: flat on her back, arms out
+  fx:
+  - speed_lines
+  text: null
+  sfx:
+  - squeak
+  - splash
+  - tray_clatter
+  music: comedy_pizzicato
+  note: 'PG (bible §0): side-on, no contact, the bucket clearly between them; collision allowCollisionPairs none.'
+  dur_plan: 2.1
+  t0: 66.86
+  audio:
+  - file: n09.mp3
+    start: 45.015
+    end: 46.155
+    at: -0.83
+- id: c09_s046
+  kind: narrator
+  lines:
+  - The abbot walks in again.
+  dur: 1.5
+  shot: Wide, same, the shoji slides open
+  src: 'The shoji beside them slides open: the abbot. He looks, writes, slides it shut. Kirito''s arms tremble.'
+  fx_note: sweat_drop.
+  sfx_note: 'a shoji slide, a brush stroke, a shoji slide. Voice-over: The abbot walks in again.'
+  transition: 'particle_wipe: a gust of wind with laundry across the lens.'
+  set: temple_corridor
+  size: wide
+  camera: static
+  light: 'corridor_day: even diffuse daylight through the paper doors screen right, the lattice printing soft lines on the floor; the polished
+    wood floor carries long reflections down the vanishing point; lanterns unlit; warm bounce from the wood onto faces'
+  cast:
+  - who: abbot_sora
+    do:
+    - slide_shoji
+    - write_scroll
+    face: normal, level, dash
+  - who: kirito
+    do:
+    - push_up_hover
+    face: normal, raised, o
+    outfit: novice_robe
+  - who: yuna
+    do:
+    - lie_in_bed
+    face: normal, frown, dash
+    outfit: temple_plain
+    note: flat on the floor, staring up at him
+  fx:
+  - sweat_drop
+  text: null
+  sfx:
+  - shoji_slide
+  - brush_stroke
+  music: comedy_pizzicato
+  dur_plan: 2.5
+  t0: 68.36
+  audio:
+  - file: n09.mp3
+    start: 46.155
+    end: 47.62
+    at: -1.19
+- id: c09_s047
+  kind: action
+  lines:
+  - 'Yuna: Are you smelling my apron?'
+  dur: 3.15
+  prelap: 0.0
+  shot: Wide, the laundry line, static
+  src: A gust tears Yuna's grey apron off the line; it flies across the yard and wraps around Kirito's face. He pulls at it blindly with both
+    hands. Yuna turns round with her laundry basket and asks flatly.
+  fx_note: leaves gusting.
+  sfx_note: 'a gust, a flap. Dialogue: Yuna: Are you smelling my apron?'
+  transition: freeze -> chalk replay.
+  set: temple_courtyard
+  size: wide
+  camera: static
+  light: 'courtyard_day: clear mountain sun high screen left, hard short shadows on the raked gravel lines; the maple leaves glow red translucent
+    against the sun; the bronze bell carries a hot specular; cool blue mist haze over the far ridges; soft sky fill; contact shadows under feet'
+  cast:
+  - who: kirito
+    do:
+    - catch_apron_face
+    face: normal, raised, o
+    outfit: novice_robe
+  - who: yuna
+    do:
+    - hang_laundry
+    - turn
+    - talk
+    face: normal, level, dash
+    outfit: temple_plain
+    note: blank receptionist face
+  fx:
+  - leaves
+  text: null
+  sfx:
+  - gust
+  - cloth_flap
+  music: comedy_pizzicato
+  dur_plan: 4.5
+  t0: 69.86
+  audio:
+  - file: yuna_08.mp3
+    start: 0.0
+    end: 1.92
+    at: 0.0
+- id: c09_s049
+  kind: narrator
+  lines:
+  - You were catching it.
+  dur: 1.5
+  shot: Freeze-frame replay with chalk
+  src: 'The frame freezes; white chalk arrows draw the apron''s flight path and circle his hands: "CATCH". The replay rewinds two frames and plays
+    again.'
+  fx_note: freeze; chalk_line arrows; chalk_text "CATCH".
+  sfx_note: 'a chalk squeak, a tape blip. Voice-over: You were catching it.'
+  transition: unfreeze -> push_in.
+  set: temple_courtyard
+  size: wide
+  camera: static
+  light: 'courtyard_day: clear mountain sun high screen left, hard short shadows on the raked gravel lines; the maple leaves glow red translucent
+    against the sun; the bronze bell carries a hot specular; cool blue mist haze over the far ridges; soft sky fill; contact shadows under feet'
+  cast:
+  - who: kirito
+    do:
+    - catch_apron_face
+    face: normal, raised, o
+    outfit: novice_robe
+  fx:
+  - freeze
+  - chalk_line
+  - chalk_text
+  text: CATCH
+  sfx:
+  - chalk_squeak
+  music: comedy_pizzicato
+  dur_plan: 2.1
+  t0: 73.01
+  audio:
+  - file: n09.mp3
+    start: 47.62
+    end: 48.71
+    at: -1.03
+- id: c09_s050
+  kind: action
+  lines:
+  - You have never held a girl's hand.
+  dur: 2.31
+  prelap: 0.0
+  shot: Medium close-up on Kirito, push in
+  src: The apron slides off his face. He holds it out at arm's length by two corners, like a bomb, his empty hands trembling. Above his head the
+    nickname tag starts clattering like a train departure board.
+  fx_note: nickname_tag flaps start spinning.
+  sfx_note: 'flap-board clatter. Voice-over: You have never held a girl''s hand.'
+  transition: 'tilt_cut: up to the tag.'
+  set: temple_courtyard
+  size: medium
+  camera: push_in
+  light: 'courtyard_day: clear mountain sun high screen left, hard short shadows on the raked gravel lines; the maple leaves glow red translucent
+    against the sun; the bronze bell carries a hot specular; cool blue mist haze over the far ridges; soft sky fill; contact shadows under feet'
+  cast:
+  - who: kirito
+    do:
+    - hold_out_apron
+    face: normal, raised, dash
+    outfit: novice_robe
+  fx:
+  - nickname_tag
+  text: null
+  sfx:
+  - flapboard_clatter
+  music: comedy_pizzicato
+  dur_plan: 3.3
+  t0: 74.51
+  audio:
+  - file: n09.mp3
+    start: 48.71
+    end: 50.785
+    at: 0.0
+- id: c09_s052
+  kind: narrator
+  lines:
+  - The temple has given you a new name.
+  dur: 2.07
+  shot: Medium, tag in focus, monks behind
+  src: 'The board settles: "BROTHER SHAMELESS". Behind him three passing monks read it and nod slowly; Tofu is already jogging off.'
+  fx_note: nickname_tag lands.
+  sfx_note: 'a final clack. Voice-over: The temple has given you a new name.'
+  transition: 'whip_pan: to a wooden sign.'
+  set: temple_courtyard
+  size: medium
+  camera: static
+  light: 'courtyard_day: clear mountain sun high screen left, hard short shadows on the raked gravel lines; the maple leaves glow red translucent
+    against the sun; the bronze bell carries a hot specular; cool blue mist haze over the far ridges; soft sky fill; contact shadows under feet'
+  cast:
+  - who: kirito
+    do:
+    - stand
+    face: normal, raised, dash
+    outfit: novice_robe
+  - who: monk_extra
+    do:
+    - walk
+    - nod
+    face: normal, raised, dash
+    n: 3
+  - who: brother_tofu
+    do:
+    - run_away
+    face: happy, raised, smile
+  fx:
+  - nickname_tag
+  text: BROTHER SHAMELESS
+  sfx:
+  - flapboard_clack
+  music: comedy_pizzicato
+  note: 'ANCHOR: nickname tag 3 (flips back in c12_s019).'
+  dur_plan: 3.7
+  t0: 76.82
+  audio:
+  - file: n09.mp3
+    start: 50.785
+    end: 53.09
+    at: -0.23
+- id: c09_s053
+  kind: action
+  lines:
+  - Week six.
+  dur: 1.4
+  prelap: 0.0
+  shot: Medium, the veranda, static
+  src: 'Kirito kneels on the veranda, a wooden sign on a cord round his neck: "VOW OF SILENCE · 7 DAYS". Yuna sits down next to him with a feather.'
+  fx_note: none
+  sfx_note: 'a wind chime. Voice-over: Week six.'
+  transition: 'push_in: to the sign.'
+  set: temple_corridor
+  size: medium
+  camera: static
+  light: 'corridor_day: even diffuse daylight through the paper doors screen right, the lattice printing soft lines on the floor; the polished
+    wood floor carries long reflections down the vanishing point; lanterns unlit; warm bounce from the wood onto faces'
+  cast:
+  - who: kirito
+    do:
+    - kneel
+    face: normal, level, dash
+    outfit: novice_robe
+  - who: yuna
+    do:
+    - sit
+    face: happy, level, smirk
+    outfit: temple_plain
+  fx:
+  - nickname_tag
+  text: VOW OF SILENCE · 7 DAYS
+  sfx:
+  - wind_chime
+  music: comedy_pizzicato
+  dur_plan: 2.0
+  t0: 78.89
+  audio:
+  - file: n09.mp3
+    start: 53.09
+    end: 53.94
+    at: 0.0
+- id: c09_s055
+  kind: narrator
+  lines:
+  - A vow of silence.
+  dur: 1.5
+  shot: Insert on the sign and his sealed lips
+  src: His lips pressed together; the sign sways.
+  fx_note: none
+  sfx_note: 'creak of the cord. Voice-over: A vow of silence.'
+  transition: 'whip_pan: to the tally.'
+  set: temple_corridor
+  size: insert
+  camera: static
+  light: 'corridor_day: even diffuse daylight through the paper doors screen right, the lattice printing soft lines on the floor; the polished
+    wood floor carries long reflections down the vanishing point; lanterns unlit; warm bounce from the wood onto faces'
+  cast:
+  - who: kirito
+    do:
+    - kneel
+    face: normal, level, dash
+    outfit: novice_robe
+  fx: []
+  text: VOW OF SILENCE
+  sfx:
+  - cord_creak
+  music: comedy_pizzicato
+  dur_plan: 2.1
+  t0: 80.29
+  audio:
+  - file: n09.mp3
+    start: 53.94
+    end: 55.47
+    at: -0.55
+- id: c09_s056
+  kind: narrator
+  lines:
+  - Seven days.
+  dur: 1.5
+  shot: Insert, seven chalk boxes on the sign
+  src: Seven little chalk boxes along the sign's edge.
+  fx_note: chalk_text.
+  sfx_note: 'a tick. Voice-over: Seven days.'
+  transition: 'motion_cut: on the feather.'
+  set: temple_corridor
+  size: insert
+  camera: static
+  light: 'corridor_day: even diffuse daylight through the paper doors screen right, the lattice printing soft lines on the floor; the polished
+    wood floor carries long reflections down the vanishing point; lanterns unlit; warm bounce from the wood onto faces'
+  cast: []
+  fx:
+  - chalk_text
+  text: 7 DAYS
+  sfx:
+  - tick
+  music: comedy_pizzicato
+  dur_plan: 1.2
+  t0: 81.79
+  audio:
+  - file: n09.mp3
+    start: 55.47
+    end: 56.575
+    at: -0.52
+- id: c09_s057
+  kind: narrator
+  lines:
+  - She has decided to make you talk.
+  dur: 1.5
+  shot: Close-up, two-shot
+  src: She tickles his ear with the feather; he trembles; a black-and-white crack runs across his face.
+  fx_note: bw_crack on his face only.
+  sfx_note: 'a feather swish, her giggle, a glass crack. Voice-over: She has decided to make you talk.'
+  transition: whip_pan.
+  set: temple_corridor
+  size: close
+  camera: static
+  light: 'corridor_day: even diffuse daylight through the paper doors screen right, the lattice printing soft lines on the floor; the polished
+    wood floor carries long reflections down the vanishing point; lanterns unlit; warm bounce from the wood onto faces'
+  cast:
+  - who: yuna
+    do:
+    - tickle_feather
+    face: happy, raised, smile
+    outfit: temple_plain
+  - who: kirito
+    do:
+    - hold_still_trembling
+    face: closed, frown, dash
+    outfit: novice_robe
+  fx:
+  - bw_crack
+  text: null
+  sfx:
+  - feather_swish
+  - giggle
+  - glass_crack
+  music: comedy_pizzicato
+  dur_plan: 3.3
+  t0: 83.29
+  audio:
+  - file: n09.mp3
+    start: 56.575
+    end: 58.555
+    at: -0.91
+- id: c09_s058
+  kind: narrator
+  lines:
+  - Six days and twenty-three hours.
+  dur: 1.78
+  shot: Medium, the incense clock in the foreground
+  src: 'Days later: she pulls faces and reads jokes from a book, laughing herself. Six chalk boxes ticked on his sign; the incense clock in the
+    foreground burns through its last thread but one.'
+  fx_note: sweat_drop.
+  sfx_note: 'her laughter, a page turn. Voice-over: Six days and twenty-three hours.'
+  transition: 'snap_zoom: onto his mouth.'
+  set: temple_corridor
+  size: medium
+  camera: static
+  light: 'corridor_day: even diffuse daylight through the paper doors screen right, the lattice printing soft lines on the floor; the polished
+    wood floor carries long reflections down the vanishing point; lanterns unlit; warm bounce from the wood onto faces'
+  cast:
+  - who: yuna
+    do:
+    - read_aloud_standing
+    - laugh
+    face: happy, raised, teeth
+    outfit: temple_plain
+  - who: kirito
+    do:
+    - hold_still_trembling
+    face: closed, frown, dash
+    outfit: novice_robe
+  fx:
+  - sweat_drop
+  text: null
+  sfx:
+  - laugh
+  - page_turn
+  music: comedy_pizzicato
+  dur_plan: 2.5
+  t0: 84.79
+  audio:
+  - file: n09.mp3
+    start: 58.555
+    end: 60.77
+    at: -0.43
+- id: c09_s059
+  kind: narrator
+  lines:
+  - Not one sound.
+  dur: 1.63
+  shot: Extreme close-up on his mouth
+  src: Lips clamped, cheeks puffed, trembling.
+  fx_note: bw_crack.
+  sfx_note: 'silence. Voice-over: Not one sound.'
+  transition: 'motion_cut: to her nose twitching.'
+  set: temple_corridor
+  size: extreme_close
+  camera: static
+  light: 'corridor_day: even diffuse daylight through the paper doors screen right, the lattice printing soft lines on the floor; the polished
+    wood floor carries long reflections down the vanishing point; lanterns unlit; warm bounce from the wood onto faces'
+  cast:
+  - who: kirito
+    do:
+    - hold_still_trembling
+    face: closed, frown, dash
+    outfit: novice_robe
+  fx:
+  - bw_crack
+  text: null
+  sfx:
+  - silence
+  music: comedy_pizzicato
+  dur_plan: 1.6
+  t0: 86.57
+  audio:
+  - file: n09.mp3
+    start: 60.77
+    end: 62.2
+    at: 0.0
+- id: c09_s060
+  kind: action
+  lines:
+  - 'Kirito: Bless you.'
+  dur: 1.4
+  prelap: 0.0
+  shot: Medium two-shot
+  src: She sneezes, a tiny "achoo". He says "Bless you" instantly, then claps his own hand over his mouth, too late.
+  fx_note: none
+  sfx_note: 'a small achoo. Dialogue: Kirito: Bless you.'
+  transition: 'whip_pan: to the incense clock.'
+  set: temple_corridor
+  size: medium
+  camera: static
+  light: 'corridor_day: even diffuse daylight through the paper doors screen right, the lattice printing soft lines on the floor; the polished
+    wood floor carries long reflections down the vanishing point; lanterns unlit; warm bounce from the wood onto faces'
+  cast:
+  - who: yuna
+    do:
+    - sneeze
+    face: closed, raised, o
+    outfit: temple_plain
+  - who: kirito
+    do:
+    - talk
+    - cover
+    face: normal, raised, o
+    outfit: novice_robe
+  fx: []
+  text: null
+  sfx:
+  - achoo
+  music: comedy_pizzicato
+  dur_plan: 2.0
+  t0: 88.2
+  audio:
+  - file: kirito_10.mp3
+    start: 0.0
+    end: 0.8
+    at: 0.0
+- id: c09_s062
+  kind: narrator
+  lines:
+  - Seven days, minus one minute.
+  dur: 1.68
+  shot: Insert, the incense clock
+  src: The last brass ball still hangs on its thread; the seventh chalk box on his sign stays empty.
+  fx_note: none
+  sfx_note: 'the ember crackle. Voice-over: Seven days, minus one minute.'
+  transition: 'rack_focus: to the abbot.'
+  set: temple_corridor
+  size: insert
+  camera: static
+  light: 'corridor_day: even diffuse daylight through the paper doors screen right, the lattice printing soft lines on the floor; the polished
+    wood floor carries long reflections down the vanishing point; lanterns unlit; warm bounce from the wood onto faces'
+  cast: []
+  fx: []
+  text: null
+  sfx:
+  - ember_crackle
+  music: comedy_pizzicato
+  dur_plan: 2.5
+  t0: 89.6
+  audio:
+  - file: n09.mp3
+    start: 62.2
+    end: 64.28
+    at: -0.4
+- id: c09_s063
+  kind: narrator
+  lines:
+  - The abbot writes it down.
+  dur: 1.5
+  shot: Medium, the abbot behind the pair
+  src: The abbot passes behind them and writes, unhurried.
+  fx_note: none
+  sfx_note: 'a brush stroke. Voice-over: The abbot writes it down.'
+  transition: 'flash: a lightning flash whites out the frame.'
+  set: temple_corridor
+  size: medium
+  camera: static
+  light: 'corridor_day: even diffuse daylight through the paper doors screen right, the lattice printing soft lines on the floor; the polished
+    wood floor carries long reflections down the vanishing point; lanterns unlit; warm bounce from the wood onto faces'
+  cast:
+  - who: abbot_sora
+    do:
+    - walk
+    - write_scroll
+    face: normal, level, dash
+  - who: kirito
+    do:
+    - kneel
+    face: normal, raised, dash
+    outfit: novice_robe
+  - who: yuna
+    do:
+    - sit
+    face: happy, level, smile
+    outfit: temple_plain
+  fx: []
+  text: null
+  sfx:
+  - brush_stroke
+  music: comedy_pizzicato
+  dur_plan: 2.5
+  t0: 91.28
+  audio:
+  - file: n09.mp3
+    start: 64.28
+    end: 65.675
+    at: 0.0
+- id: c09_s064
+  kind: action
+  lines:
+  - She is afraid of thunder.
+  dur: 2.24
+  prelap: 0.0
+  shot: Wide down the corridor at night, static, lightning
+  src: Night, a thunderstorm. Kirito pads down the corridor in his sleeping robe with a cup of water. Lightning, a crash. Yuna's door bursts open;
+    in duck pyjamas she shoots out and leaps straight into his arms. He catches her; the cup flies, the water hangs in the air.
+  fx_note: flash 2 frames (lattice shadows slam across them); rain shadows behind the paper; speed_lines on her leap.
+  sfx_note: 'thunder, a crash, her scream, the cup clatter. Voice-over: She is afraid of thunder.'
+  transition: 'push_in: a fast push into the two-shot.'
+  set: temple_corridor
+  size: wide
+  camera: static
+  light: 'corridor_storm: deep blue night, one paper lantern warm; lightning flashes blue-white through the shoji for 2 frames and throws the
+    lattice shadow hard across the figures; rain streaks visible as moving shadows behind the paper; contact occlusion under feet'
+  cast:
+  - who: yuna
+    do:
+    - leap_into_arms
+    face: closed, frown, shout
+    outfit: duck_pyjamas
+    note: fully covering pyjamas, curlers out
+  - who: kirito
+    do:
+    - walk
+    - catch_carry
+    face: normal, raised, o
+    outfit: sleep_robe
+    note: catches her cradled, arms rigid
+  fx:
+  - flash
+  - rain
+  - speed_lines
+  text: null
+  sfx:
+  - thunder
+  - scream
+  - cup_clatter
+  music: storm
+  note: 'Collision: declared carry contact kirito.armL/armR with yuna.torso/legs. Plants her fear of thunder for the bridge (c10_s050).'
+  dur_plan: 3.2
+  t0: 92.78
+  audio:
+  - file: n09.mp3
+    start: 65.675
+    end: 67.225
+    at: 0.0
+- id: c09_s066
+  kind: narrator
+  lines:
+  - Nobody told you.
+  dur: 1.5
+  shot: Close-up two-shot, static
+  src: He holds her stiff as a plank, eyes wide, staring straight ahead; she clings with her eyes squeezed shut. Steam shoots from his ears; the
+    pill tag spins and settles on 0.
+  fx_note: steam_ears; blush_glow; pill_tag slot spin to 0.
+  sfx_note: 'a kettle whistle, rain. Voice-over: Nobody told you.'
+  transition: 'motion_cut: the shoji beside them slides on the cut.'
+  set: temple_corridor
+  size: close
+  camera: static
+  light: 'corridor_storm: deep blue night, one paper lantern warm; lightning flashes blue-white through the shoji for 2 frames and throws the
+    lattice shadow hard across the figures; rain streaks visible as moving shadows behind the paper; contact occlusion under feet'
+  cast:
+  - who: kirito
+    do:
+    - catch_carry
+    face: normal, raised, o
+    outfit: sleep_robe
+  - who: yuna
+    do:
+    - leap_into_arms
+    face: closed, frown, grim
+    outfit: duck_pyjamas
+  fx:
+  - steam_ears
+  - blush_glow
+  - pill_tag
+  text: VOW · DAY 0
+  sfx:
+  - kettle_whistle
+  - rain
+  music: storm
+  dur_plan: 1.8
+  t0: 95.02
+  audio:
+  - file: n09.mp3
+    start: 67.225
+    end: 68.195
+    at: -0.69
+- id: c09_s067
+  kind: dialogue
+  lines:
+  - 'Brother Tofu: I saw nothing.'
+  dur: 1.64
+  shot: Medium, the doorway beside them, static
+  src: 'The shoji beside them slides open: Brother Tofu in his sleeping robe, a lantern in one hand and a rice cracker in the other. He looks,
+    says the line with a straight face, and slides the door shut.'
+  fx_note: his lantern swings warm light over them.
+  sfx_note: 'a shoji slide, a crunch, a shoji slide. Dialogue: Brother Tofu: I saw nothing.'
+  transition: 'whip_pan: a whip into the morning dining hall.'
+  set: temple_corridor
+  size: medium
+  camera: static
+  light: 'corridor_storm: deep blue night, one paper lantern warm; lightning flashes blue-white through the shoji for 2 frames and throws the
+    lattice shadow hard across the figures; rain streaks visible as moving shadows behind the paper; contact occlusion under feet'
+  cast:
+  - who: brother_tofu
+    do:
+    - slide_shoji
+    - talk
+    face: happy, raised, smirk
+    note: lantern up, cracker mid-bite
+  - who: kirito
+    do:
+    - catch_carry
+    face: normal, raised, o
+    outfit: sleep_robe
+    note: screen left edge, soft
+  - who: yuna
+    do:
+    - leap_into_arms
+    face: closed, frown, grim
+    outfit: duck_pyjamas
+    note: screen left edge, soft
+  fx: []
+  text: null
+  sfx:
+  - shoji_slide
+  - cracker_crunch
+  music: storm
+  dur_plan: 1.8
+  t0: 96.52
+  audio:
+  - file: brother_tofu_01.mp3
+    start: 0.0
+    end: 1.44
+    at: 0.0
+- id: c09_s068
+  kind: narrator
+  lines:
+  - By breakfast all eleven monks know.
+  dur: 2.57
+  shot: Wide, the dining hall from the door, static
+  src: Morning. Kirito steps into the dining hall; eleven heads at the long table turn toward him at once, like sunflowers, chopsticks frozen.
+    Yuna, at the far end, keeps eating, blank.
+  fx_note: reaction_insert (the turn of heads in one 4-frame move).
+  sfx_note: 'whispers stop dead, one chopstick drops. Voice-over: By breakfast all eleven monks know.'
+  transition: 'snap_zoom: onto the menu board.'
+  set: temple_dining
+  size: wide
+  camera: static
+  light: 'dining_morning: cool soft morning light through the shoji screen right (key), warm steam glow from the rice cooker screen left; the
+    long table wood gives a warm bounce; lanterns unlit; the forty bowls glint on the shelf; contact occlusion under bowls and knees'
+  cast:
+  - who: kirito
+    do:
+    - walk
+    - stop
+    face: normal, raised, dash
+    outfit: novice_robe
+  - who: monk_extra
+    do:
+    - kneel
+    - turn
+    - stare
+    face: normal, raised, o
+    n: 8
+  - who: brother_stone
+    do:
+    - kneel
+    - turn
+    face: normal, raised, dash
+  - who: abbot_sora
+    do:
+    - kneel
+    - write_scroll
+    face: normal, level, dash
+  - who: yuna
+    do:
+    - kneel
+    - chopsticks_eat
+    face: normal, level, dash
+    outfit: temple_plain
+  fx:
+  - reaction_insert
+  - nickname_tag
+  text: BROTHER SHAMELESS
+  sfx:
+  - whispers
+  - chopstick_drop
+  music: comedy_pizzicato
+  dur_plan: 2.9
+  t0: 98.16
+  audio:
+  - file: n09.mp3
+    start: 68.195
+    end: 70.765
+    at: 0.0
+- id: c09_s069
+  kind: narrator
+  lines:
+  - Three minutes.
+  dur: 1.5
+  shot: Insert, the chalk menu board, static
+  src: On the dining hall menu board, beside "BROTHER TOFU", the chalk stopwatch "4:00" is crossed out and "3:00" written underneath with a flourish.
+  fx_note: chalk_text.
+  sfx_note: 'a chalk scratch, a tap. Voice-over: Three minutes.'
+  transition: 'whip_pan: to Tofu.'
+  set: temple_dining
+  size: insert
+  camera: static
+  light: 'dining_morning: cool soft morning light through the shoji screen right (key), warm steam glow from the rice cooker screen left; the
+    long table wood gives a warm bounce; lanterns unlit; the forty bowls glint on the shelf; contact occlusion under bowls and knees'
+  cast:
+  - who: brother_tofu
+    do:
+    - chalk_mark
+    face: happy, level, smile
+    note: only his round hand with the chalk
+  fx:
+  - chalk_text
+  text: '3:00'
+  sfx:
+  - chalk_scratch
+  music: comedy_pizzicato
+  note: Same stopwatch doodle as c08_s003.
+  dur_plan: 1.4
+  t0: 100.73
+  audio:
+  - file: n09.mp3
+    start: 70.765
+    end: 71.755
+    at: 0.0
+- id: c09_s070
+  kind: narrator
+  lines:
+  - A new record.
+  dur: 1.5
+  shot: Medium, the table, static
+  src: Brother Tofu stands and bows to a little round of applause from two monks; behind him Kirito sinks forward until his face is in his rice
+    bowl.
+  fx_note: none
+  sfx_note: 'small applause, a soft "plop". Voice-over: A new record.'
+  transition: 'whip_pan: into the sunny courtyard.'
+  set: temple_dining
+  size: medium
+  camera: static
+  light: 'dining_morning: cool soft morning light through the shoji screen right (key), warm steam glow from the rice cooker screen left; the
+    long table wood gives a warm bounce; lanterns unlit; the forty bowls glint on the shelf; contact occlusion under bowls and knees'
+  cast:
+  - who: brother_tofu
+    do:
+    - stand
+    - bow
+    face: happy, level, smile
+  - who: monk_extra
+    do:
+    - kneel
+    - clap
+    face: happy, level, smile
+    n: 2
+  - who: kirito
+    do:
+    - kneel
+    face: closed, level, dash
+    outfit: novice_robe
+    note: face slowly down into the rice
+  fx: []
+  text: null
+  sfx:
+  - applause_small
+  - plop
+  music: comedy_pizzicato
+  dur_plan: 1.6
+  t0: 102.23
+  audio:
+  - file: n09.mp3
+    start: 71.755
+    end: 72.88
+    at: -0.51

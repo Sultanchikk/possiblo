@@ -1,0 +1,1040 @@
+- id: c02_s001
+  kind: action
+  lines: []
+  dur: 1.4
+  shot: Medium-wide, static, camera at a five-year-old's eye height
+  src: 'out of the VHS rewind: tracking lines clear over a small flat. Little Kirito (5, tiny purple hoodie) sits at the cereal table, legs dangling,
+    spoon in mouth. Behind him the father struts in front of the hall mirror in a shiny shirt, combing his hair into a tall wave with three flicks.'
+  fx_note: VHS tracking lines and a "PLAY" tremble fade in the first 6 frames (the end of the c01_s019 rewind); one sparkle on the finished wave
+  sfx_note: 'cheesy saxophone lick; comb squeak on each flick; spoon clink. - Voice-over: (silent, "This is your father." prelaps)'
+  transition: 'snap_zoom: on the third flick the wave locks with a sparkle ting and the camera snap-zooms onto the father''s grin in the mirror.'
+  set: childhood_flat
+  size: wide
+  camera: static
+  light: 'childhood flat, evening: warm yellow lamp key from a fringed ceiling shade, orange bounce off the flowered wallpaper, deep blue night
+    in the window; the father''s shiny shirt throws small gold glints'
+  cast:
+  - who: little_kirito
+    do:
+    - sit
+    - chopsticks_eat:spoon
+    face: normal, level, none
+    outfit: hoodie_small
+    note: spoon in mouth the whole shot, watches father over the bowl
+  - who: father
+    do:
+    - stand
+    - comb_hair
+    face: happy, raised, smirk
+    note: three comb flicks, hip pop on each, admires himself
+  fx:
+  - sparkle_ting
+  - vhs_lines
+  text: null
+  sfx:
+  - peacock_sax_lick
+  - comb_squeak
+  - spoon_clink
+  - vhs_whirr
+  music: peacock_sax
+  note: 'ANCHOR 8 PLANT (the comb): a long black tail comb with a gold-painted spine and ONE MISSING TOOTH third from the tip; hold it in profile
+    against the mirror light for 8 frames so the missing tooth reads. Same comb in c02_s014, c02_s017, c02_s021 and the match cut c02_s024 (same
+    diagonal, top-left to bottom-right). Kid screen left in the foreground, father screen right in the mirror and in person.'
+  dur_plan: 2.0
+  t0: 0.0
+- id: c02_s002
+  kind: narrator
+  lines:
+  - This is your father.
+  dur: 1.5
+  shot: Close, mirror shot, static
+  src: 'the father''s face in the mirror: sunglasses pushed up on the wave, one eyebrow up. He points two finger-guns at his own reflection and
+    clicks his tongue.'
+  fx_note: a star glint on one front tooth
+  sfx_note: 'tongue click; sax holds a note. - Voice-over: This is your father.'
+  transition: 'tilt_cut: hard tilt down from the grin to his chest; motion blur.'
+  set: childhood_flat
+  size: close
+  camera: static
+  light: 'childhood flat, evening: warm yellow lamp key from a fringed ceiling shade, orange bounce off the flowered wallpaper, deep blue night
+    in the window; the father''s shiny shirt throws small gold glints; mirror adds a soft halo behind his head'
+  cast:
+  - who: father
+    do:
+    - point:finger_guns
+    - smile
+    face: happy, raised, teeth
+  fx:
+  - sparkle_ting
+  text: null
+  sfx:
+  - tongue_click
+  - sparkle_ting
+  music: peacock_sax
+  note: Shot through the mirror frame (gilt plastic) so the mirror is the frame within the frame. Little Kirito's small head is soft-focus in
+    the mirror corner, still chewing.
+  dur_plan: 2.1
+  t0: 1.4
+  audio:
+  - file: n02.mp3
+    start: 0.0
+    end: 1.225
+    at: -1.4
+- id: c02_s003
+  kind: narrator
+  lines:
+  - He owns three gold chains, nine shiny shirts and one rule.
+  dur: 2.64
+  shot: Insert -> medium, pan along the wardrobe
+  src: 'three gold chains swing on his chest and clink (0.0-1.4 s). He flings open a wardrobe like a game-show prize door: nine identical shiny
+    shirts in nine colours slide past on the rail (1.4-3.6 s). He spins to camera and raises one finger (3.6-5.0 s).'
+  fx_note: each chain catches one glint as it is named; the shirts slide with tiny motion streaks
+  sfx_note: 'chain clinks x3; wardrobe door bang; hanger rattle x9; a "ding" on the raised finger. - Voice-over: He owns three gold chains, nine
+    shiny shirts and one rule.'
+  transition: 'whip_pan: from his raised finger whip-pan to the cereal table; motion blur.'
+  set: childhood_flat
+  size: insert
+  camera: tilt -> pan
+  light: 'childhood flat, evening: warm yellow lamp key from a fringed ceiling shade, orange bounce off the flowered wallpaper, deep blue night
+    in the window; the father''s shiny shirt throws small gold glints'
+  cast:
+  - who: father
+    do:
+    - open_door:wardrobe
+    - turn
+    - point:one_finger
+    face: happy, raised, smirk
+  fx:
+  - swoosh
+  text: null
+  sfx:
+  - chain_clink
+  - wardrobe_bang
+  - hanger_rattle
+  - ding
+  music: peacock_sax
+  note: 'Counts are visual, no numbers on screen: 3 chains, then exactly 9 shirts on the rail, then 1 finger. Land each item on its word.'
+  dur_plan: 5.0
+  t0: 2.9
+  audio:
+  - file: n02.mp3
+    start: 1.225
+    end: 5.34
+    at: -1.67
+- id: c02_s004
+  kind: dialogue
+  lines:
+  - 'Father: A real man needs many girlfriends, son.'
+  dur: 2.84
+  shot: Medium two-shot, slow push in
+  src: the father sits on the edge of the table, an arm around little Kirito, and sweeps his other hand across the window and the city lights
+    as if presenting a kingdom. Little Kirito chews, milk on his lip, follows the hand with his eyes.
+  fx_note: city lights in the window twinkle on "many"
+  sfx_note: 'sax under; a spoon clink. - Voice-over: (Father) A real man needs many girlfriends, son.'
+  transition: 'push_through: the push in ends on the father''s raised hand; the next shot opens on that hand.'
+  set: childhood_flat
+  size: medium
+  camera: push_in
+  light: 'childhood flat, evening: warm yellow lamp key from a fringed ceiling shade, orange bounce off the flowered wallpaper, deep blue night
+    in the window; the father''s shiny shirt throws small gold glints'
+  cast:
+  - who: father
+    do:
+    - sit
+    - talk
+    - point:sweep_window
+    face: happy, level, smirk
+  - who: little_kirito
+    do:
+    - sit
+    - chopsticks_eat:spoon
+    - stare
+    face: normal, raised, none
+    outfit: hoodie_small
+  fx: []
+  text: null
+  sfx:
+  - spoon_clink
+  music: peacock_sax
+  note: Father screen right, kid screen left (keep for the whole chunk). Game-show-host arm, palm up.
+  dur_plan: 3.3
+  t0: 5.54
+  audio:
+  - file: father_01.mp3
+    start: 0.0
+    end: 2.64
+    at: 0.0
+- id: c02_s005
+  kind: dialogue
+  lines:
+  - 'Father: One is not enough.'
+  dur: 1.96
+  shot: Close, static
+  src: 'the father holds up one finger, then wags it slowly: no, no. Reverse in the same shot via rack focus: little Kirito''s spoon stops halfway
+    to his mouth, a drop of milk falls.'
+  fx_note: rack focus from the finger to the kid
+  sfx_note: 'a single milk drip "plip". - Voice-over: (Father) One is not enough.'
+  transition: 'match_cut: the wagging finger becomes the swinging front door, on the same arc.'
+  set: childhood_flat
+  size: close
+  camera: static
+  light: 'childhood flat, evening: warm yellow lamp key from a fringed ceiling shade, orange bounce off the flowered wallpaper, deep blue night
+    in the window; the father''s shiny shirt throws small gold glints'
+  cast:
+  - who: father
+    do:
+    - talk
+    - point:wag_finger
+    face: happy, raised, smirk
+  - who: little_kirito
+    do:
+    - sit
+    - stare
+    face: normal, raised, o
+    outfit: hoodie_small
+    note: spoon frozen mid-air
+  fx: []
+  text: null
+  sfx:
+  - milk_drip
+  music: peacock_sax
+  note: 'MOTIF "one is not enough": the finger shape is reused in c08 (Grandma Mori''s one bowl). Finger big in the foreground left, kid small
+    and soft at right.'
+  dur_plan: 2.1
+  t0: 8.38
+  audio:
+  - file: father_02.mp3
+    start: 0.0
+    end: 1.76
+    at: 0.0
+- id: c02_s006
+  kind: action
+  lines: []
+  dur: 1.4
+  shot: Wide, static from inside the flat toward the front door
+  src: the doorbell rings; the front door swings open on five women in a row, each holding a cake. The father spreads his arms like a game-show
+    host. Little Kirito, in the foreground, looks from the cakes to his father and nods slowly, spoon in mouth.
+  fx_note: the five cakes each get a tiny sparkle
+  sfx_note: 'doorbell ding-dong; a studio audience "ooh". - Voice-over: (silent, "You are five." prelaps)'
+  transition: 'snap_zoom: snap zoom over his shoulder onto his face.'
+  set: childhood_flat
+  size: wide
+  camera: static
+  light: 'childhood flat, evening: warm yellow lamp key from a fringed ceiling shade, orange bounce off the flowered wallpaper, deep blue night
+    in the window; the father''s shiny shirt throws small gold glints; the stairwell outside is a cooler white so the five women read as a lit
+    row'
+  cast:
+  - who: little_kirito
+    do:
+    - sit
+    - nod
+    face: normal, raised, none
+    outfit: hoodie_small
+    note: slow nod, spoon bobbing
+  - who: father
+    do:
+    - open_door
+    - wave:game_show_arms
+    face: happy, raised, teeth
+  - who: father_girlfriend
+    do:
+    - stand
+    - smile
+    face: happy, level, smile
+    note: five in a row, seeded colours and hair, each holds a different cake; none of them looks at each other
+  fx:
+  - sparkle_ting
+  text: null
+  sfx:
+  - doorbell
+  - audience_ooh
+  music: peacock_sax
+  note: Women stand in a perfect row like contestants; fully dressed everyday clothes. Kid foreground left, back of his head and spoon visible.
+  dur_plan: 2.0
+  t0: 10.34
+- id: c02_s007
+  kind: narrator
+  lines:
+  - You are five.
+  dur: 1.5
+  shot: Close, static
+  src: little Kirito counts the cakes on his fingers, one by one, and ends holding up five fingers at the camera.
+  fx_note: none
+  sfx_note: 'tiny finger taps. - Voice-over: You are five.'
+  transition: 'cut_on_motion: his five fingers fold into a fist that drops out of frame; the next shot is on his face.'
+  set: childhood_flat
+  size: close
+  camera: static
+  light: 'childhood flat, evening: warm yellow lamp key from a fringed ceiling shade, orange bounce off the flowered wallpaper, deep blue night
+    in the window; the father''s shiny shirt throws small gold glints'
+  cast:
+  - who: little_kirito
+    do:
+    - sit
+    - point:count_fingers
+    face: normal, level, none
+    outfit: hoodie_small
+  fx: []
+  text: null
+  sfx:
+  - finger_tap
+  music: peacock_sax
+  note: The number five is his hand, not text.
+  dur_plan: 1.6
+  t0: 11.74
+  audio:
+  - file: n02.mp3
+    start: 5.34
+    end: 6.465
+    at: -1.4
+- id: c02_s008
+  kind: narrator
+  lines:
+  - You nod.
+  dur: 1.5
+  shot: Extreme close, profile, static
+  src: one slow, serious nod; the spoon in his mouth bobs like a lever.
+  fx_note: none
+  sfx_note: 'a soft "boing" on the spoon. - Voice-over: You nod.'
+  transition: 'tilt_cut: tilt down the spoon to the table.'
+  set: childhood_flat
+  size: extreme_close
+  camera: static
+  light: 'childhood flat, evening: warm yellow lamp key from a fringed ceiling shade, orange bounce off the flowered wallpaper, deep blue night
+    in the window; the father''s shiny shirt throws small gold glints'
+  cast:
+  - who: little_kirito
+    do:
+    - nod
+    face: normal, level, none
+    outfit: hoodie_small
+  fx: []
+  text: null
+  sfx:
+  - spoon_boing
+  music: peacock_sax
+  note: Profile against the lamp so the round head reads.
+  dur_plan: 1.2
+  t0: 13.24
+  audio:
+  - file: n02.mp3
+    start: 6.465
+    end: 7.145
+    at: -1.78
+- id: c02_s009
+  kind: narrator
+  lines:
+  - There is cake.
+  dur: 1.5
+  shot: Insert, top-down, static
+  src: five cakes land on the cereal table in a row around his bowl, plonk-plonk-plonk-plonk-plonk; a fork stabs upright in front of him. His
+    eyes sparkle above the table edge.
+  fx_note: eye sparkle
+  sfx_note: 'five plonks; a fork "thwack". - Voice-over: There is cake.'
+  transition: 'match_cut: the round cake top becomes the round lens of the father''s sunglasses.'
+  set: childhood_flat
+  size: insert
+  camera: static
+  light: 'childhood flat, evening: warm yellow lamp key from a fringed ceiling shade, orange bounce off the flowered wallpaper, deep blue night
+    in the window; the father''s shiny shirt throws small gold glints'
+  cast:
+  - who: little_kirito
+    do:
+    - sit
+    - stare
+    face: happy, raised, o
+    outfit: hoodie_small
+  fx:
+  - sparkle_ting
+  text: null
+  sfx:
+  - plonk
+  - fork_thwack
+  music: peacock_sax
+  note: Kid's eyes only peek over the table edge at frame bottom.
+  dur_plan: 1.6
+  t0: 14.74
+  audio:
+  - file: n02.mp3
+    start: 7.145
+    end: 8.04
+    at: -2.0
+- id: c02_s010
+  kind: action
+  lines:
+  - 'Father: Lesson two. The wink.'
+  dur: 2.56
+  shot: Medium two-shot, static, both at the kid's eye height
+  src: 'the father kneels in front of little Kirito and says "Lesson two. The wink." Then he winks, slow and smooth, with a sparkle. Little Kirito
+    tries it: both eyes squeeze shut and his whole face crumples.'
+  fx_note: a sparkle on the father's wink
+  sfx_note: 'a sparkle ting on the wink, a squeak on the kid''s try. - Voice-over: (Father) Lesson two. The wink.'
+  transition: 'match_cut: the kid''s crumpled face cuts to the same crumpled face in the hallway mirror.'
+  set: childhood_flat
+  size: medium
+  camera: static
+  light: 'childhood flat, evening: warm yellow lamp key from a fringed ceiling shade, orange bounce off the flowered wallpaper, deep blue night
+    in the window; the father''s shiny shirt throws small gold glints'
+  cast:
+  - who: father
+    do:
+    - kneel
+    - talk
+    - wink_smooth
+    face: blink, raised, smirk
+  - who: little_kirito
+    do:
+    - wink_both_eyes
+    face: closed, frown, dash
+    outfit: hoodie_small
+  fx:
+  - sparkle_ting
+  text: null
+  sfx:
+  - sparkle_ting
+  - squeak
+  music: peacock_sax
+  note: 'Folded: the dialogue line c02_s011 now plays here (lip sync from frame 0). Father''s line 0.0-1.6, wink 1.6-2.0, kid''s try 2.0-2.6.'
+  prelap: 0
+  dur_plan: 2.6
+  t0: 16.24
+  audio:
+  - file: father_03.mp3
+    start: 0.0
+    end: 1.109
+    at: 0.0
+  - file: father_03.mp3
+    start: 1.109
+    end: 2.16
+    at: 1.31
+- id: c02_s012
+  kind: narrator
+  lines:
+  - You practise for a week.
+  dur: 1.55
+  shot: Medium, static, mirror
+  src: little Kirito on a stool at the hall mirror tries the wink again and again; a tear-off day calendar on the wall drops seven sheets, one
+    per try.
+  fx_note: the calendar sheets flutter down like leaves
+  sfx_note: 'a squeak per try, paper flutter. - Voice-over: You practise for a week.'
+  transition: 'particle_wipe: the falling calendar sheets fill the frame.'
+  set: childhood_flat
+  size: medium
+  camera: static
+  light: 'childhood flat, evening: warm yellow lamp key from a fringed ceiling shade, orange bounce off the flowered wallpaper, deep blue night
+    in the window; the father''s shiny shirt throws small gold glints; daylight and lamp alternate on each sheet (days passing)'
+  cast:
+  - who: little_kirito
+    do:
+    - stand:on_stool
+    - wink_both_eyes
+    face: closed, frown, dash
+    outfit: hoodie_small
+  fx:
+  - petals:calendar_sheets
+  text: null
+  sfx:
+  - squeak
+  - paper_flutter
+  music: peacock_sax
+  note: Seven sheets = a week, in the world. The light flickers day/night per sheet.
+  dur_plan: 2.5
+  t0: 18.8
+  audio:
+  - file: n02.mp3
+    start: 8.04
+    end: 9.585
+    at: 0.0
+- id: c02_s013
+  kind: narrator
+  lines:
+  - You can only do both eyes at once.
+  dur: 2.27
+  shot: Extreme close, slow push in
+  src: 'his face fills the frame: one more try. Both eyes shut, nose wrinkles, cheeks puff. He opens one eye to check: both pop open at once.'
+  fx_note: a tiny sweat_drop slides on the second try
+  sfx_note: 'squeak; a "pop" when both eyes open. - Voice-over: You can only do both eyes at once.'
+  transition: 'iris: the background falls to black around his wide eyes; the next shot opens in the dark hallway.'
+  set: childhood_flat
+  size: extreme_close
+  camera: push_in
+  light: 'childhood flat, evening: warm yellow lamp key from a fringed ceiling shade, orange bounce off the flowered wallpaper, deep blue night
+    in the window; the father''s shiny shirt throws small gold glints'
+  cast:
+  - who: little_kirito
+    do:
+    - wink_both_eyes
+    - stare
+    face: closed, frown, dash / normal, raised, o
+    outfit: hoodie_small
+  fx:
+  - sweat_drop
+  text: null
+  sfx:
+  - squeak
+  - pop
+  music: peacock_sax
+  note: This "two-eyed wink" returns as little Kirito's signature; keep the crumple identical to c02_s010.
+  dur_plan: 3.7
+  t0: 20.35
+  audio:
+  - file: n02.mp3
+    start: 9.585
+    end: 11.66
+    at: -0.0
+- id: c02_s014
+  kind: action
+  lines:
+  - 'Father: That''s it, son. I''m off.'
+  dur: 2.16
+  shot: Medium-wide, static, low (kid height)
+  src: the hallway at night. The father in sunglasses, a suitcase in one hand, the comb in the other. A red sports car honks outside. He ruffles
+    little Kirito's hair with the comb hand and says "That's it, son. I'm off."
+  fx_note: none
+  sfx_note: 'zipper, a car horn (two short toots), then his line. - Voice-over: (Father) That''s it, son. I''m off.'
+  transition: 'track: the camera drifts after him toward the door into the next shot.'
+  set: childhood_flat
+  size: wide
+  camera: static
+  light: 'night hallway: cool blue moonlight from the window, one warm strip from the half-open front door, red tail-light spill sweeping the
+    wall from the street; cooler than before'
+  cast:
+  - who: father
+    do:
+    - carry_suitcase
+    - ruffle_hair
+    - talk
+    face: normal, level, smirk
+  - who: little_kirito
+    do:
+    - stand
+    - stare
+    face: normal, raised, none
+    outfit: hoodie_small
+  fx: []
+  text: null
+  sfx:
+  - zipper
+  - car_horn
+  music: peacock_sax
+  note: 'Folded: c02_s015 plays here (lip sync from frame 0). The comb is in his left hand (camera side) so it reads before he pockets it.'
+  prelap: 0
+  dur_plan: 2.8
+  t0: 22.62
+  audio:
+  - file: father_04.mp3
+    start: 0.0
+    end: 1.006
+    at: 0.0
+  - file: father_04.mp3
+    start: 1.006
+    end: 1.76
+    at: 1.21
+- id: c02_s016
+  kind: dialogue
+  lines:
+  - 'Father: From now on, I live for myself.'
+  dur: 3.0
+  shot: Low angle, wide, static (from the kid)
+  src: the father in the doorway, backlit by red tail lights. He flicks his sunglasses down, finger-guns, spins on his heel and walks out. As
+    he spins, the comb slips out of his shirt pocket and clatters onto the shoe shelf. He does not notice.
+  fx_note: none
+  sfx_note: 'a comb clatter, the door clicks shut. - Voice-over: (Father) From now on, I live for myself.'
+  transition: 'tilt_cut: tilt down from the closed door to the shoe shelf.'
+  set: childhood_flat
+  size: wide
+  camera: static
+  light: 'night hallway: cool blue moonlight from the window, one warm strip from the half-open front door, red tail-light spill sweeping the
+    wall from the street; cooler than before; he is a silhouette with a red rim'
+  cast:
+  - who: father
+    do:
+    - talk
+    - point:finger_guns
+    - turn
+    - walk
+    face: normal, level, smirk
+  fx: []
+  text: null
+  sfx:
+  - comb_clatter
+  - door_click
+  music: peacock_sax
+  note: 'ANCHOR 8: physical cause of "he leaves you a comb": it falls out of his pocket. Kid is the camera (POV height).'
+  dur_plan: 3.3
+  t0: 24.78
+  audio:
+  - file: father_05.mp3
+    start: 0.0
+    end: 2.8
+    at: 0.0
+- id: c02_s017
+  kind: narrator
+  lines:
+  - He leaves you a comb and your grandfather's phone number.
+  dur: 2.9
+  shot: Insert, static, then a small hand enters
+  src: 'the shoe shelf: the comb with the missing tooth lies next to a torn sticky note in a messy hand: "GRANDPA · 04-2271-0386". A small hand
+    enters, picks up the note and leaves the comb.'
+  fx_note: none
+  sfx_note: 'door latch rattles; a car engine pulls away outside. - Voice-over: He leaves you a comb and your grandfather''s phone number.'
+  transition: 'whip_pan: whip-pan from the shelf to the window following the engine sound.'
+  set: childhood_flat
+  size: insert
+  camera: static
+  light: 'night hallway: cool blue moonlight from the window, one warm strip from the half-open front door, red tail-light spill sweeping the
+    wall from the street; cooler than before'
+  cast:
+  - who: little_kirito
+    do:
+    - reach
+    face: normal, sad, none
+    outfit: hoodie_small
+    note: only his hand in frame
+  fx: []
+  text: GRANDPA · 04-2271-0386
+  sfx:
+  - door_rattle
+  - engine_pull_away
+  music: peacock_sax_slow
+  note: 'ANCHORS: this sticky note returns pinned on Kirito''s corkboard (c05_s018). The comb stays on the shelf, missing tooth toward camera.'
+  dur_plan: 4.5
+  t0: 27.78
+  audio:
+  - file: n02.mp3
+    start: 11.66
+    end: 14.36
+    at: 0.0
+- id: c02_s018
+  kind: action
+  lines:
+  - 'Little Kirito: Dad, I''ll be just like you.'
+  dur: 2.68
+  shot: Medium, static, through the window from outside
+  src: little Kirito at the window, palm pressed to the glass, watching the red tail lights shrink into the rain. He says softly, "Dad, I'll be
+    just like you." His breath fogs a small circle on the glass.
+  fx_note: rain streaks over the glass; the breath fog grows and fades
+  sfx_note: 'engine fading, rain on glass. - Voice-over: (Little Kirito) Dad, I''ll be just like you.'
+  transition: 'match_cut: the fogged circle on the glass becomes the round paper lamp in grandpa''s house.'
+  set: childhood_flat
+  size: medium
+  camera: static
+  light: cold blue night, rain streaks on the glass throwing moving shadows on his face, two red tail lights the only warm colour, shrinking
+  cast:
+  - who: little_kirito
+    do:
+    - press_palm_glass
+    - talk
+    face: normal, sad, dash
+    outfit: hoodie_small
+  fx:
+  - rain
+  text: null
+  sfx:
+  - engine_fade
+  - rain_glass
+  music: peacock_sax_slow
+  note: 'Folded: c02_s019 plays here (lip sync from frame 0). The PROMISE: the narrator calls it back in c02_s022. Keep it quiet, a single slow
+    sax note, no sobbing.'
+  prelap: 0
+  dur_plan: 3.2
+  t0: 30.68
+  audio:
+  - file: little_kirito_01.mp3
+    start: 0.0
+    end: 2.48
+    at: 0.0
+- id: c02_s020
+  kind: narrator
+  lines:
+  - Your grandfather raises you after that.
+  dur: 2.09
+  shot: Medium-wide, static
+  src: grandpa's house in the morning. Grandpa slides open the paper door; little Kirito stands outside with a tiny backpack, holding up the sticky
+    note. Grandpa bends down, eyebrows like white clouds, and takes his hand.
+  fx_note: a few leaves drift across
+  sfx_note: 'wind chimes, a shoji slide. - Voice-over: Your grandfather raises you after that.'
+  transition: 'dissolve_timelapse: the light cycles fast and we are inside at the low table.'
+  set: grandpa_house
+  size: wide
+  camera: static
+  light: 'grandpa house: soft green morning through paper screens, dappled leaf shadows from the bonsai garden, warm wood bounce, wind chimes
+    catching glints'
+  cast:
+  - who: grandpa
+    do:
+    - slide_shoji
+    - kneel
+    - reach
+    face: happy, raised, smile
+  - who: little_kirito
+    do:
+    - stand
+    - reach
+    face: normal, sad, none
+    outfit: hoodie_small
+  fx:
+  - leaves
+  text: null
+  sfx:
+  - wind_chimes
+  - shoji_slide
+  music: temple_calm
+  note: Introduce grandpa warm and sly; wooden prayer beads on his wrist (he gives them away in c06_s011).
+  dur_plan: 2.9
+  t0: 33.36
+  audio:
+  - file: n02.mp3
+    start: 14.36
+    end: 16.45
+    at: 0.0
+- id: c02_s021
+  kind: action
+  lines: []
+  dur: 1.4
+  shot: Medium, locked-off time-lapse
+  src: 'time-lapse at grandpa''s low table: little Kirito grows taller in four jumps (5, 9, 14, 19), from the tiny hoodie to the full purple hoodie.
+    A drawer in the table stands half open; the comb lies untouched inside, dust settling on it. On the porch the bonsai grows a little.'
+  fx_note: light cycles day/night every few frames; dust motes thicken on the comb
+  sfx_note: 'a clock ticking fast, wind chimes. - Voice-over: (silent, the next line prelaps)'
+  transition: 'push_in: the push in ends on the comb in the drawer.'
+  set: grandpa_house
+  size: medium
+  camera: static
+  light: 'grandpa house: soft green morning through paper screens, dappled leaf shadows from the bonsai garden, warm wood bounce, wind chimes
+    catching glints; cycling fast between morning green and lamp-lit night'
+  cast:
+  - who: little_kirito
+    do:
+    - sit
+    - grow
+    face: normal, level, dash
+    outfit: hoodie_small
+    note: stages 5 and 9
+  - who: kirito
+    do:
+    - sit
+    face: normal, level, dash
+    outfit: hoodie
+    note: stages 14 and 19, slim
+  fx:
+  - timelapse
+  text: null
+  sfx:
+  - clock_fast
+  - wind_chimes
+  music: temple_calm
+  note: 'ANCHOR 8: the comb in the drawer, same orientation as c02_s017. Grandpa passes in the background twice in the time-lapse, watering the
+    bonsai.'
+  dur_plan: 2.0
+  t0: 35.45
+- id: c02_s022
+  kind: narrator
+  lines:
+  - You keep that promise for fourteen years.
+  dur: 1.5
+  shot: Medium, static
+  src: 'the doorframe of grandpa''s kitchen: pencil height marks climb from knee height to shoulder height, a year written beside each. Nineteen-year-old
+    Kirito stands against it, upright as a ruler; grandpa draws the last mark with his bonsai scissors'' tip.'
+  fx_note: the pencil marks tick on in order with the line
+  sfx_note: 'pencil scratch per mark. - Voice-over: You keep that promise for fourteen years.'
+  transition: 'whip_pan: Kirito steps away from the frame; whip-pan with him into the living room.'
+  set: grandpa_house
+  size: medium
+  camera: static
+  light: 'grandpa house: soft green morning through paper screens, dappled leaf shadows from the bonsai garden, warm wood bounce, wind chimes
+    catching glints'
+  cast:
+  - who: kirito
+    do:
+    - stand
+    face: normal, level, dash
+    outfit: hoodie
+  - who: grandpa
+    do:
+    - reach
+    - write:pencil_mark
+    face: happy, raised, smile
+  fx:
+  - chalk_text:height_marks
+  text: 5 · 6 · 7 · … · 19 (beside the marks)
+  sfx:
+  - pencil_scratch
+  music: temple_calm
+  note: 'Fourteen years as fourteen marks: a world count, no card.'
+  dur_plan: 3.3
+  t0: 36.85
+  audio:
+  - file: n02.mp3
+    start: 16.45
+    end: 18.965
+    at: -1.4
+- id: c02_s023
+  kind: narrator
+  lines:
+  - Exactly backwards.
+  dur: 1.5
+  shot: Medium, static
+  src: grandpa watches a romance drama on a small TV (two silhouettes about to kiss). Kirito walks through frame, switches the TV off without
+    looking, and turns the bonsai on the shelf so it faces the wall. Grandpa's cloud eyebrows rise.
+  fx_note: none
+  sfx_note: 'a TV "blip" off. - Voice-over: Exactly backwards.'
+  transition: 'match_cut: the comb from the drawer, then on the same diagonal the scrubbing brush.'
+  set: grandpa_house
+  size: medium
+  camera: static
+  light: 'grandpa house: soft green morning through paper screens, dappled leaf shadows from the bonsai garden, warm wood bounce, wind chimes
+    catching glints'
+  cast:
+  - who: kirito
+    do:
+    - walk
+    - reach:tv_switch
+    face: normal, level, dash
+    outfit: hoodie
+  - who: grandpa
+    do:
+    - sit
+    - stare
+    face: normal, raised, o
+  fx: []
+  text: null
+  sfx:
+  - tv_off_blip
+  music: temple_calm
+  note: '"Backwards": the father wants many, the son switches love off. Drama on the TV is abstract silhouettes only.'
+  dur_plan: 1.2
+  t0: 38.35
+  audio:
+  - file: n02.mp3
+    start: 18.965
+    end: 20.49
+    at: -0.38
+- id: c02_s024
+  kind: action
+  lines: []
+  dur: 1.4
+  shot: Medium, push in through steam
+  src: 'match cut on the comb: it becomes nineteen-year-old Kirito''s scrubbing brush. He stands at a ramen-shop sink in a white apron over the
+    purple hoodie and a paper cap, scrubbing a mountain of bowls. Steam everywhere.'
+  fx_note: steam drifts across the lens
+  sfx_note: 'running water, clinking bowls. - Voice-over: (silent, the next line prelaps)'
+  transition: 'tilt_cut: tilt up from the sink to the tiles above it.'
+  set: ramen_shop
+  size: medium
+  camera: push_in
+  light: 'ramen shop: warm steam yellow from one bare bulb over the sink, steam glowing in the light, cool blue alley light from the back door,
+    wet tiles shining'
+  cast:
+  - who: kirito
+    do:
+    - stand
+    - scrub
+    face: normal, level, dash
+    outfit: ramen_apron
+  - who: chef
+    do:
+    - stand
+    - stir_pot
+    face: normal, frown, grim
+    note: background, soft focus
+  fx:
+  - steam
+  text: null
+  sfx:
+  - water_run
+  - bowl_clink
+  music: comedy_pizzicato
+  note: 'ANCHOR 8 PAYOFF: the brush sits at exactly the comb''s screen position and diagonal from c02_s021 on the first frame, bristles where
+    the teeth were.'
+  dur_plan: 2.0
+  t0: 39.85
+- id: c02_s025
+  kind: narrator
+  lines:
+  - Your father has many girlfriends.
+  dur: 1.5
+  shot: Insert, static
+  src: 'a postcard taped on the tiles above the sink: the father on a beach in sunglasses with five women around him, all waving. Gold pen: "WISH
+    YOU WERE HERE · DAD".'
+  fx_note: water droplets run down over the postcard
+  sfx_note: 'a faint beach-sax sting. - Voice-over: Your father has many girlfriends.'
+  transition: 'cut_on_motion: a soapy finger enters and flips the postcard to face the tiles.'
+  set: ramen_shop
+  size: insert
+  camera: static
+  light: 'ramen shop: warm steam yellow from one bare bulb over the sink, steam glowing in the light, cool blue alley light from the back door,
+    wet tiles shining'
+  cast:
+  - who: father
+    do:
+    - wave
+    face: happy, raised, teeth
+    note: on the postcard photo only
+  - who: father_girlfriend
+    do:
+    - wave
+    face: happy, level, smile
+    note: five on the postcard, the same five colours as c02_s006
+  fx: []
+  text: WISH YOU WERE HERE · DAD
+  sfx:
+  - sax_sting
+  music: comedy_pizzicato
+  note: The postcard is a photo prop, flat; everyone in it is clothed for a beach walk (no swimwear focus).
+  dur_plan: 2.5
+  t0: 41.25
+  audio:
+  - file: n02.mp3
+    start: 20.49
+    end: 22.44
+    at: -1.76
+- id: c02_s026
+  kind: narrator
+  lines:
+  - You have one rule.
+  dur: 1.5
+  shot: Close, static
+  src: Kirito flips the postcard to face the tiles with one soapy finger, then wipes the steamed tile beside it with his sleeve, clearing a clean
+    square like a blackboard.
+  fx_note: the condensation clears in a square
+  sfx_note: 'a squeak of sleeve on tile. - Voice-over: You have one rule.'
+  transition: 'push_in: push in on the clean tile.'
+  set: ramen_shop
+  size: close
+  camera: static
+  light: 'ramen shop: warm steam yellow from one bare bulb over the sink, steam glowing in the light, cool blue alley light from the back door,
+    wet tiles shining'
+  cast:
+  - who: kirito
+    do:
+    - reach
+    - wipe
+    face: normal, level, dash
+    outfit: ramen_apron
+  fx:
+  - steam
+  text: null
+  sfx:
+  - tile_squeak
+  music: comedy_pizzicato
+  note: His reflection is faint in the wet tile.
+  dur_plan: 2.1
+  t0: 42.75
+  audio:
+  - file: n02.mp3
+    start: 22.44
+    end: 23.855
+    at: -1.31
+- id: c02_s027
+  kind: narrator
+  lines:
+  - Not many.
+  dur: 1.5
+  shot: Insert, static
+  src: his fingertip writes "MANY" in the condensation and strikes it through in one line.
+  fx_note: none
+  sfx_note: 'finger squeak. - Voice-over: Not many.'
+  transition: 'match_cut: same tile, steam refills, next word.'
+  set: ramen_shop
+  size: insert
+  camera: static
+  light: 'ramen shop: warm steam yellow from one bare bulb over the sink, steam glowing in the light, cool blue alley light from the back door,
+    wet tiles shining'
+  cast:
+  - who: kirito
+    do:
+    - write:finger_on_glass
+    face: normal, level, dash
+    outfit: ramen_apron
+    note: only his hand
+  fx:
+  - chalk_text:condensation
+  text: MANY (struck through)
+  sfx:
+  - finger_squeak
+  music: comedy_pizzicato
+  note: Three inserts, identical framing, rhythm of the triplet.
+  dur_plan: 1.2
+  t0: 44.25
+  audio:
+  - file: n02.mp3
+    start: 23.855
+    end: 24.555
+    at: -1.39
+- id: c02_s028
+  kind: narrator
+  lines:
+  - Not one.
+  dur: 1.5
+  shot: Insert, static
+  src: '"ONE" written under it, struck through.'
+  fx_note: none
+  sfx_note: 'finger squeak. - Voice-over: Not one.'
+  transition: 'match_cut: same framing, next word.'
+  set: ramen_shop
+  size: insert
+  camera: static
+  light: 'ramen shop: warm steam yellow from one bare bulb over the sink, steam glowing in the light, cool blue alley light from the back door,
+    wet tiles shining'
+  cast:
+  - who: kirito
+    do:
+    - write:finger_on_glass
+    face: normal, level, dash
+    outfit: ramen_apron
+    note: only his hand
+  fx:
+  - chalk_text:condensation
+  text: ONE (struck through)
+  sfx:
+  - finger_squeak
+  music: comedy_pizzicato
+  note: Same framing as c02_s027.
+  dur_plan: 1.2
+  t0: 45.75
+  audio:
+  - file: n02.mp3
+    start: 24.555
+    end: 25.415
+    at: -2.0
+- id: c02_s029
+  kind: narrator
+  lines:
+  - None.
+  dur: 1.5
+  shot: Close, snap zoom out
+  src: '"NONE" written and circled with one tap; snap out to Kirito nodding once, cap straight, brush back in hand. Behind him the chef shrugs.'
+  fx_note: none
+  sfx_note: 'one finger tap "tok"; pizzicato button. - Voice-over: None.'
+  transition: 'steam_wipe: a burst of steam from the sink fills the frame and clears on the back door.'
+  set: ramen_shop
+  size: close
+  camera: snap_zoom
+  light: 'ramen shop: warm steam yellow from one bare bulb over the sink, steam glowing in the light, cool blue alley light from the back door,
+    wet tiles shining'
+  cast:
+  - who: kirito
+    do:
+    - nod
+    face: normal, level, dash
+    outfit: ramen_apron
+  - who: chef
+    do:
+    - shrug
+    face: normal, raised, dash
+  fx:
+  - steam
+  text: NONE (circled)
+  sfx:
+  - tap
+  - pizzicato_button
+  music: comedy_pizzicato
+  note: Chunk end on his rule.
+  dur_plan: 1.0
+  t0: 47.25
+  audio:
+  - file: n02.mp3
+    start: 25.415
+    end: 26.22
+    at: -2.0

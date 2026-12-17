@@ -1,0 +1,703 @@
+- id: c01_s001
+  kind: action
+  lines:
+  - Day two hundred and three in the temple.
+  dur: 2.8
+  prelap: 0.0
+  shot: Extreme close-up, locked off, long lens
+  src: Kirito sits cross-legged on a straw mat in the dim meditation hall, grey novice robe, eyes shut, perfectly upright. His cheeks glow tomato
+    red (two glowing ovals). A real drop of sweat slides down his left temple; a big anime sweat drop pops beside it. Behind him, out of focus,
+    Yuna kneels and smiles at the back of his head. Incense smoke curls between them. The lower edge of the red pill tag glows at the top of frame.
+  fx_note: blush_glow on his cheeks from frame 0 (the film's colour signal); sweat_drop pops on 2 frames at 1.2 s and slides 10 cm; pill_tag "VOW
+    · DAY 0" just peeks into the top edge (only its lower third), it is read in the next shot.
+  sfx_note: 'a deep temple bell far away (on frame 0), a cicada outside, his heartbeat loud and fast under everything. Voice-over: Day two hundred
+    and three in the temple.'
+  transition: 'tilt_cut: on the sweat drop sliding down, the camera snaps up against its motion (motion blur) and lands on the pill tag.'
+  set: temple_hall
+  size: extreme_close
+  camera: static
+  light: 'hall_morning: low 9 a.m. sun through the high paper windows screen left, long gold shafts slanting 25 deg down left to right through
+    incense haze; warm gold rim on his crown, left ear and cheek; cool blue-grey soft fill from the paper screens screen right; the dark polished
+    floor mirrors the shafts; rafters fall off to deep brown; contact occlusion under his knees on the straw mat; the blush ovals are self-lit
+    with bloom so they read on the cool fill side'
+  cast:
+  - who: kirito
+    do:
+    - meditate
+    face: closed, level, dash
+    outfit: novice_robe
+    note: front, head fills 80 % of frame height; breathing is tiny but visible (shoulders 3 mm); blush ovals pulse with the heartbeat
+  - who: yuna
+    do:
+    - kneel
+    - smile
+    face: happy, raised, smile
+    outfit: temple_plain
+    note: 1.2 m behind him, defocused to a soft shape; the yellow hair tie is the one sharp colour accent in the blur; she tilts her head 5 deg
+      once at 2.5 s
+  fx:
+  - blush_glow
+  - sweat_drop
+  - pill_tag
+  text: VOW · DAY 0
+  sfx:
+  - bell_temple_deep
+  - cicada
+  - heartbeat
+  music: temple_calm
+  note: 'MASTER FRAME A (copied by c12_s001). Lens feel: long portrait lens (about 85 mm full-frame equivalent), f/1.8-shallow: only his face
+    is sharp. Camera at his eye height, straight on, 5 deg to his right; horizon level. Composition: his face centre-left (nose on the left third
+    line), chin at the bottom edge, crown 6 % below the top edge so the pill tag''s lower edge peeks in at top centre-left. Yuna''s defocused
+    face sits in the upper right quarter, about one third his head size, eye line aimed at the back of his head; her yellow hair tie is a soft
+    yellow blob right of her head. One gold light shaft crosses the background diagonally from upper left behind Yuna; incense smoke drifts right
+    to left between their planes. Background: soft round pillar right, paper screen glow. Her packed bag is NOT in frame (out of frame right behind
+    her); c12_s001 adds it beside her knee as the only new element. 0.0 bell; 0.0-2.2 the narrator line; 1.2 sweat drop pops; hold to the cut.
+    Nothing moves but breath, smoke, sweat and blush.'
+  dur_plan: 4.0
+  t0: 0.0
+  audio:
+  - file: n01.mp3
+    start: 0.0
+    end: 2.175
+    at: 0.0
+- id: c01_s003
+  kind: narrator
+  lines:
+  - Day zero of the vow.
+  dur: 1.5
+  shot: Insert on the pill tag, end of a fast tilt up
+  src: 'The red rounded pill tag floats 20 cm above his shaved crown and bobs gently, white monospace letters: "VOW · DAY 0". A thread of incense
+    smoke passes through it and parts around it as if it were solid. The gold shaft is behind it.'
+  fx_note: 'pill_tag in full: the "0" does a tiny 2-frame squash on "zero" (a game label being read), then sits still.'
+  sfx_note: 'a soft UI blip on "zero"; heartbeat continues. Voice-over: Day zero of the vow.'
+  transition: 'match_cut: push into the round "0"; its oval becomes the shape of his shut left eye in the next insert.'
+  set: temple_hall
+  size: insert
+  camera: tilt -> static
+  light: 'hall_morning: low 9 a.m. sun through the high paper windows screen left, long gold shafts slanting 25 deg down left to right through
+    incense haze; warm gold rim on his crown, left ear and cheek; cool blue-grey soft fill from the paper screens screen right; the dark polished
+    floor mirrors the shafts; rafters fall off to deep brown; contact occlusion under his knees on the straw mat; the blush ovals are self-lit
+    with bloom so they read on the cool fill side; the pill tag is lit from inside like a game label, with a thin warm rim from the shaft behind
+    it'
+  cast:
+  - who: kirito
+    do:
+    - meditate
+    face: closed, level, dash
+    outfit: novice_robe
+    note: only his crown and the lightning mark at the bottom of frame, gold rim on the scalp
+  fx:
+  - pill_tag
+  text: VOW · DAY 0
+  sfx:
+  - ui_blip
+  - heartbeat
+  music: temple_calm
+  note: 'The tag is part of the world (it casts no shadow but smoke parts around it). Tag readable on a phone: it takes 45 % of the frame width.'
+  dur_plan: 2.0
+  t0: 2.8
+  audio:
+  - file: n01.mp3
+    start: 2.175
+    end: 3.765
+    at: -0.62
+- id: c01_s004
+  kind: action
+  lines:
+  - The vow is one thousand days without a single thought of a girl.
+  dur: 3.77
+  prelap: 0.0
+  shot: Insert on his left eye, slow push in
+  src: 'His shut left eyelid. It twitches once, then twice, then a third time, harder each time. On "a girl" a thought bubble pops beside his
+    head for six frames: Yuna laughing, holding his hand.'
+  fx_note: 'eyelid twitch escalates (1 px, 2 px, 4 px); on the word "girl" a white ink thought bubble pops (2 frames in) with a flat pastel drawing
+    inside: Yuna laughing, their hands held; it holds 6 frames and bursts into pink sparkles.'
+  sfx_note: 'three tiny eyelid ticks in rhythm with the voice; a soft sparkle "ting" on the bubble; his heartbeat speeds up. Voice-over: The vow
+    is one thousand days without a single thought of a girl.'
+  transition: 'particle_wipe: the bubble bursts into pink sparkles that fly across the lens and clear on the medium close-up.'
+  set: temple_hall
+  size: insert
+  camera: push_in
+  light: 'hall_morning: low 9 a.m. sun through the high paper windows screen left, long gold shafts slanting 25 deg down left to right through
+    incense haze; warm gold rim on his crown, left ear and cheek; cool blue-grey soft fill from the paper screens screen right; the dark polished
+    floor mirrors the shafts; rafters fall off to deep brown; contact occlusion under his knees on the straw mat; the blush ovals are self-lit
+    with bloom so they read on the cool fill side; on the eye: warm rim along the brow from the shaft, cool fill on the lid, the blush oval glows
+    at the bottom edge'
+  cast:
+  - who: kirito
+    do:
+    - meditate_twitch
+    face: closed, level, dash
+    outfit: novice_robe
+    note: eye, brow and the top of the glowing blush oval only; the brow stays perfectly level while the lid betrays him
+  fx:
+  - thought_bubble
+  - pink_sparkles
+  - blush_glow
+  text: null
+  sfx:
+  - eyelid_tick
+  - sparkle_ting
+  - heartbeat
+  music: temple_calm
+  note: 'Sync: the bubble must pop exactly on the word "girl" (end of the line); the twitches land on "thousand", "single", "thought". Pacing:
+    three escalating twitches keep a 3.8 s insert alive. The bubble image is the 2D sticker layer, not 3D.'
+  dur_plan: 4.5
+  t0: 4.3
+  audio:
+  - file: n01.mp3
+    start: 3.765
+    end: 7.54
+    at: 0.0
+- id: c01_s006
+  kind: narrator
+  lines:
+  - Every thought, the count starts again.
+  dur: 2.0
+  shot: Medium close-up, front, slow push in
+  src: 'Kirito from the front, waist up, eyes shut, blush flaring brighter. His right hand lifts off his lap by itself, trembling, as if it had
+    its own will: it rises slowly to shoulder height, palm open, while the rest of him stays perfectly still. Behind him Yuna, soft, rests her
+    chin on her fists and watches with interest.'
+  fx_note: blush_glow flares one step brighter; the pill tag above his head shivers 2 px (it knows).
+  sfx_note: 'a creaking-rope tension sound as the hand rises; the heartbeat now very fast. Voice-over: Every thought, the count starts again.'
+  transition: 'motion_cut: the open palm reaches the top of its wind-up and the swoosh of the strike starts on the cut.'
+  set: temple_hall
+  size: medium
+  camera: push_in
+  light: 'hall_morning: low 9 a.m. sun through the high paper windows screen left, long gold shafts slanting 25 deg down left to right through
+    incense haze; warm gold rim on his crown, left ear and cheek; cool blue-grey soft fill from the paper screens screen right; the dark polished
+    floor mirrors the shafts; rafters fall off to deep brown; contact occlusion under his knees on the straw mat; the blush ovals are self-lit
+    with bloom so they read on the cool fill side'
+  cast:
+  - who: kirito
+    do:
+    - meditate
+    - self_slap:antic
+    face: closed, frown, dash
+    outfit: novice_robe
+    note: 'anticipation pose: right hand rises from the lap to beside the right ear, fingers spread, trembling 2 px; the head and torso do not
+      move; the brows pinch for the first time'
+  - who: yuna
+    do:
+    - kneel
+    - stare
+    face: normal, raised, smirk
+    outfit: temple_plain
+    note: behind him, a little soft; chin on her fists, she watches the hand like a cat watches a toy
+  fx:
+  - blush_glow
+  - pill_tag
+  text: VOW · DAY 0
+  sfx:
+  - tension_creak
+  - heartbeat
+  music: temple_calm
+  note: 'Pose to pose: lap (0.0) -> hand at chest (1.2, hold 4 frames, it hesitates) -> hand beside the ear (2.4) and hold to the cut. The beads
+    on his right wrist swing late and settle.'
+  dur_plan: 2.9
+  t0: 8.07
+  audio:
+  - file: n01.mp3
+    start: 7.54
+    end: 9.535
+    at: 0.0
+- id: c01_s007
+  kind: action
+  lines:
+  - And every thought costs one slap.
+  dur: 2.29
+  prelap: 0.0
+  shot: Close-up, front, locked off, camera shake on impact
+  src: 'His right hand flies the last 30 cm and slaps his own right cheek. Speed lines, a 2-frame impact frame, his head snaps 15 deg and settles.
+    A cartoon handprint blooms on the cheek. The pill tag is knocked: its digit spins 0-1-0 like a struck slot wheel and settles back on 0 with
+    a little bounce.'
+  fx_note: 2-frame strike landing exactly on "slap"; impact_frame (inverted black-and-white silhouette, radial lines) for 3 frames; speed_lines
+    behind the hand; handprint blooms red-pink and glows; pill tag digit spins and bounces back to 0; hold_after_impact 8 frames.
+  sfx_note: 'a whoosh, then SLAP (cartoon, crisp) on "slap"; the beads clack on his wrist. Voice-over: And every thought costs one slap.'
+  transition: impact_frame -> hold_after_impact, then cut to the side view while the hand is still up.
+  set: temple_hall
+  size: close
+  camera: static
+  light: 'hall_morning: low 9 a.m. sun through the high paper windows screen left, long gold shafts slanting 25 deg down left to right through
+    incense haze; warm gold rim on his crown, left ear and cheek; cool blue-grey soft fill from the paper screens screen right; the dark polished
+    floor mirrors the shafts; rafters fall off to deep brown; contact occlusion under his knees on the straw mat; the blush ovals are self-lit
+    with bloom so they read on the cool fill side; the impact frame drops the light to pure black-and-white for 3 frames'
+  cast:
+  - who: kirito
+    do:
+    - self_slap
+    face: closed, frown, zigzag
+    outfit: novice_robe
+    note: 'head and shoulders, front: the strike is 2 frames from beside the ear to contact; the head snaps 15 deg to screen left and settles
+      in 6 frames back to perfectly upright; after the settle his face is proper again (closed, level, dash)'
+  fx:
+  - speed_lines
+  - swoosh
+  - impact_frame
+  - handprint
+  - pill_tag
+  - hold_after_impact
+  text: VOW · DAY 0
+  sfx:
+  - whoosh
+  - slap_cartoon
+  - beads_click
+  music: temple_calm
+  note: 'ANCHOR 1 planted: the slap hand is his RIGHT hand, wooden prayer beads on the right wrist (they click on every slap; c12 keeps them there).
+    The tag never shows a real increase: the slot spin reads as "knocked", the number stays 0. Pure cartoon: no tears, no pain acting; he is calm
+    again within 6 frames. Wind-up was in c01_s006, so this shot starts on the strike.'
+  dur_plan: 3.2
+  t0: 10.07
+  audio:
+  - file: n01.mp3
+    start: 9.535
+    end: 11.82
+    at: 0.0
+- id: c01_s009
+  kind: narrator
+  lines:
+  - From your own hand.
+  dur: 1.5
+  shot: Wide, from his right side, 3/4 from behind so the hall recedes screen left, static
+  src: 'Side view across the hall: Kirito in profile in the foreground, his right hand still raised beside the glowing handprint, palm quivering
+    like a tuning fork; then he lowers it, primly, back to his lap. Behind him Yuna kneels, unbothered. In the back row two monks jump a foot
+    straight up off their mats and land; a pigeon bursts out of the rafters.'
+  fx_note: handprint still glowing on the near cheek, then fading; reaction_insert of the two monks hopping as one beat in the background.
+  sfx_note: 'a startled pigeon flapping, two thumps as the monks land, the hand quiver "bwoing". Voice-over: From your own hand.'
+  transition: 'whip_pan: the camera follows a pigeon feather drifting down from the rafters into the floor insert.'
+  set: temple_hall
+  size: wide
+  camera: static
+  light: 'hall_morning: low 9 a.m. sun through the high paper windows screen left, long gold shafts slanting 25 deg down left to right through
+    incense haze; warm gold rim on his crown, left ear and cheek; cool blue-grey soft fill from the paper screens screen right; the dark polished
+    floor mirrors the shafts; rafters fall off to deep brown; contact occlusion under his knees on the straw mat; the blush ovals are self-lit
+    with bloom so they read on the cool fill side; side view: the shafts cross the frame between the rows, every bald head gets a gold top light'
+  cast:
+  - who: kirito
+    do:
+    - self_slap:recoil_hold
+    - hand_to_lap
+    face: closed, level, dash
+    outfit: novice_robe
+    note: foreground right of centre, profile facing screen right, right cheek (handprint) to the lens; the raised right hand is a clean silhouette
+      against the gold shaft; it quivers 0.6 s, then goes to the lap in a neat arc
+  - who: yuna
+    do:
+    - kneel
+    - smile
+    face: happy, level, smile
+    outfit: temple_plain
+    note: a metre behind him (screen left, a little deeper), chin on her fists, does not even blink (she has seen it 23 times this morning)
+  - who: monk_extra
+    do:
+    - meditate
+    - flinch
+    face: normal, raised, o
+    n: 2
+    note: 'back row: two monks hop 30 cm straight up out of the cross-legged pose (cartoon hop), land, re-settle and shut their eyes'
+  - who: monk_extra
+    do:
+    - meditate
+    face: closed, level, dash
+    n: 6
+    note: the other monks in two rows, eyes shut, unmoved; seeded heights and ages
+  - who: birds
+    do:
+    - fly_off
+    note: one grey pigeon bursts from the beam in the rafters and out through a high window; a feather falls
+  fx:
+  - handprint
+  - reaction_insert
+  text: null
+  sfx:
+  - pigeon_flap
+  - body_thump
+  - hand_quiver
+  music: temple_calm
+  note: 'This is the only wide of the hall in the chunk: it shows the geography (Kirito front row facing the camera side, Yuna behind him, monks
+    in two rows behind her, altar off screen toward the lens side of s001). Keep her bag out of frame.'
+  dur_plan: 2.1
+  t0: 12.36
+  audio:
+  - file: n01.mp3
+    start: 11.82
+    end: 13.295
+    at: -0.0
+- id: c01_s010
+  kind: narrator
+  lines:
+  - Twenty-three this morning.
+  dur: 1.5
+  shot: Insert on the floorboard beside his mat
+  src: 'The feather lands beside a neat chalk tally on the dark floorboard next to his mat: four bundles of five and two strokes. Yuna''s hand,
+    a stub of chalk between her fingers, draws the twenty-third stroke with a crisp scratch.'
+  fx_note: chalk_text strokes in white on the dark polished wood; a small puff of chalk dust on the last stroke.
+  sfx_note: 'a chalk scratch on "three". Voice-over: Twenty-three this morning.'
+  transition: 'whip_pan: the camera whips along the floor to the altar, the chalk dust puff smearing into motion blur.'
+  set: temple_hall
+  size: insert
+  camera: static
+  light: 'hall_morning: low 9 a.m. sun through the high paper windows screen left, long gold shafts slanting 25 deg down left to right through
+    incense haze; warm gold rim on his crown, left ear and cheek; cool blue-grey soft fill from the paper screens screen right; the dark polished
+    floor mirrors the shafts; rafters fall off to deep brown; contact occlusion under his knees on the straw mat; the blush ovals are self-lit
+    with bloom so they read on the cool fill side; the shaft lies across the floorboard, the chalk strokes glow white in it'
+  cast:
+  - who: yuna
+    do:
+    - kneel
+    - chalk_mark
+    face: normal, level, smirk
+    outfit: temple_plain
+    note: only her hand and wrist (the yellow hair tie is NOT here; it stays in her hair); she draws the stroke and taps the chalk once
+  fx:
+  - chalk_text
+  text: null
+  sfx:
+  - feather_land
+  - chalk_scratch
+  music: temple_calm
+  note: 'Tally reads 23 at a glance: four groups of five, then three strokes after hers. Her keeping score is the cheeky tell that she is in on
+    it (she teases, he suffers).'
+  dur_plan: 1.6
+  t0: 13.86
+  audio:
+  - file: n01.mp3
+    start: 13.295
+    end: 14.395
+    at: -0.03
+- id: c01_s011
+  kind: narrator
+  lines:
+  - It is nine o'clock.
+  dur: 1.5
+  shot: Insert on the incense clock at the altar, rack focus
+  src: 'An incense clock at the altar: a long incense stick lying on a brass tray, nine threads across it, each with a small brass ball. The ember
+    burns through the ninth thread and its ball drops into the brass dish with a bright "ting". Behind it, soft, the small stone statue of an
+    old sage.'
+  fx_note: none; a thin smoke ribbon rises and curls toward the lens.
+  sfx_note: 'the brass ball "ting" on "nine"; the cicada outside. Voice-over: It is nine o''clock.'
+  transition: 'particle_wipe: the incense smoke ribbon drifts across the lens and clears on the two of them.'
+  set: temple_hall
+  size: insert
+  camera: static
+  light: 'hall_morning: low 9 a.m. sun through the high paper windows screen left, long gold shafts slanting 25 deg down left to right through
+    incense haze; warm gold rim on his crown, left ear and cheek; cool blue-grey soft fill from the paper screens screen right; the dark polished
+    floor mirrors the shafts; rafters fall off to deep brown; contact occlusion under his knees on the straw mat; the blush ovals are self-lit
+    with bloom so they read on the cool fill side; the ember is a tiny orange point light; the statue in soft back light'
+  cast: []
+  fx: []
+  text: null
+  sfx:
+  - brass_ting
+  - cicada
+  music: temple_calm
+  note: 'The sage statue is generic (bible §8: no real religious figure, no real script). Prop: incense_clock (new prop).'
+  dur_plan: 2.1
+  t0: 15.36
+  audio:
+  - file: n01.mp3
+    start: 14.395
+    end: 15.495
+    at: -0.43
+- id: c01_s012
+  kind: action
+  lines:
+  - 'Yuna: You''re thinking about me again.'
+  dur: 2.8
+  prelap: 0.0
+  shot: Close-up, front, the cold-open frame, then a tilt up to the rafters
+  src: Yuna leans forward into focus and whispers into his ear. On "again" his soul, a little white ghost with his face, slides out of his open
+    mouth and floats up; the camera tilts up with it to the rafters, where it hugs a beam beside a chalk tally that reads 4,812.
+  fx_note: rack focus from Kirito to Yuna as she enters his plane; soul_out (white translucent ghost with his face, wobbling) from 2.1 s; the
+    chalk tally "4,812" on the beam with the odometer roll in Kirito purple beside it, ticking up to 4,812 as the camera arrives.
+  sfx_note: 'her whisper (lip-synced); a soft ghostly "whoo" as the soul slides out; odometer ticks. Dialogue: Yuna: You''re thinking about me
+    again.'
+  transition: 'tilt_cut: a hard tilt back down from the rafters (motion blur); the soul zips down with the camera.'
+  set: temple_hall
+  size: close
+  camera: static -> tilt
+  light: 'hall_morning: low 9 a.m. sun through the high paper windows screen left, long gold shafts slanting 25 deg down left to right through
+    incense haze; warm gold rim on his crown, left ear and cheek; cool blue-grey soft fill from the paper screens screen right; the dark polished
+    floor mirrors the shafts; rafters fall off to deep brown; contact occlusion under his knees on the straw mat; the blush ovals are self-lit
+    with bloom so they read on the cool fill side; up in the rafters: the shafts enter under the roof, dust glitters, the beam is warm brown,
+    the chalk is bright white'
+  cast:
+  - who: kirito
+    do:
+    - meditate
+    face: closed, raised, o
+    outfit: novice_robe
+    note: stays upright, eyes shut; on "again" his mouth falls open in a round "o" and the soul slides out; the body keeps sitting
+  - who: yuna
+    do:
+    - kneel
+    - talk
+    face: normal, level, smirk
+    outfit: temple_plain
+    note: leans forward from her kneel, her face beside his left ear (screen right of his head), hand cupped by her mouth, eyes on his cheek
+  fx:
+  - soul_out
+  - blush_glow
+  - odometer
+  - chalk_text
+  - pill_tag
+  text: 4,812
+  sfx:
+  - whisper_breath
+  - ghost_whoo
+  - odometer_tick
+  music: temple_calm
+  note: 'MASTER FRAME B (copied by c12_s004, her same line): same camera, lens and light as c01_s001 but one size wider (close: from mid-chest
+    to 12 cm above the pill tag), so both heads fit; his face centre-left, her face enters from upper right and stops beside his left ear at the
+    same height, her head turned 3/4 toward him, yellow hair tie visible; focus pulls to her for the line. The tilt up starts at 2.3 s on the
+    soul and ends on the beam (ANCHOR: tally 4,812, payoff c04 "four thousand eight hundred and twelve times" and c12). Beam tally: written as
+    a big chalk number "4,812" with a row of tally bundles trailing off the beam into the dark (the number reads on a phone). The soul holds the
+    beam with both arms, cheeks still glowing. In c12 the tilt can be skipped; the frame before the tilt is the one to copy.'
+  dur_plan: 4.0
+  t0: 16.86
+  audio:
+  - file: yuna_01.mp3
+    start: 0.0
+    end: 2.08
+    at: 0.0
+- id: c01_s014
+  kind: dialogue
+  lines:
+  - 'Kirito: I am thinking about nothing.'
+  dur: 2.36
+  shot: Close-up, front, static
+  src: Back on his face. The soul zips back down into his mouth like a tape measure. He says the line perfectly calmly, eyes shut, back straight.
+    His cheeks glow brighter with every word; the sweat drop slides. Over his shoulder, Yuna raises one eyebrow.
+  fx_note: soul_out reversed in 4 frames at the start (zip); blush_glow brightens on each word; sweat_drop slides 10 cm.
+  sfx_note: 'a tape-measure zip as the soul snaps back; the heartbeat. Dialogue: Kirito: I am thinking about nothing.'
+  transition: 'particle_wipe: incense smoke rolls across the lens and opens on the mountain outside.'
+  set: temple_hall
+  size: close
+  camera: static
+  light: 'hall_morning: low 9 a.m. sun through the high paper windows screen left, long gold shafts slanting 25 deg down left to right through
+    incense haze; warm gold rim on his crown, left ear and cheek; cool blue-grey soft fill from the paper screens screen right; the dark polished
+    floor mirrors the shafts; rafters fall off to deep brown; contact occlusion under his knees on the straw mat; the blush ovals are self-lit
+    with bloom so they read on the cool fill side'
+  cast:
+  - who: kirito
+    do:
+    - meditate
+    - talk
+    face: closed, level, dash
+    outfit: novice_robe
+    note: lip sync on a calm, too-formal delivery; nothing moves but the mouth and the glowing cheeks
+  - who: yuna
+    do:
+    - kneel
+    - stare
+    face: normal, raised, smirk
+    outfit: temple_plain
+    note: 'behind his left shoulder, slightly soft, one eyebrow up: she does not believe a word'
+  fx:
+  - soul_out
+  - blush_glow
+  - sweat_drop
+  text: null
+  sfx:
+  - tape_zip
+  - heartbeat
+  music: temple_calm
+  note: 'Same framing as the frame before the tilt in c01_s012 (MASTER FRAME B); c12_s005 copies it. The joke is the contrast: the calm voice
+    and the brightest blush of the chunk.'
+  dur_plan: 2.5
+  t0: 19.66
+  audio:
+  - file: kirito_01.mp3
+    start: 0.0
+    end: 2.16
+    at: 0.0
+- id: c01_s015
+  kind: narrator
+  lines:
+  - You climbed a thousand steps to get away from her.
+  dur: 2.56
+  shot: Extreme wide, crane up and pull out from the temple down the mountain
+  src: 'Outside: the camera starts at the open hall screens, cranes up over the courtyard''s bronze bell and the great gate and pulls back down
+    the mountain: an endless stone staircase snakes down through the mist and pines, white numbers on every tenth step flicking past (990, 980,
+    970...). Crows lift off the pines. A waterfall glints far away.'
+  fx_note: mist layers drifting at three depths; the white step numbers are carved in the world (no overlay).
+  sfx_note: 'wind, crows, the bell hum fading. Voice-over: You climbed a thousand steps to get away from her.'
+  transition: 'particle_wipe: a bank of mountain mist rolls over the lens and clears back inside the hall on her face.'
+  set: thousand_steps
+  size: extreme_wide
+  camera: crane -> pull_out
+  light: 'mountain_morning: low warm sun from screen left above the mist sea, the temple roofs gold-rimmed on top of the peak, cool blue mist
+    in the valleys, long pine shadows across the steps'
+  cast: []
+  fx:
+  - mist
+  text: null
+  sfx:
+  - wind_mountain
+  - crows
+  - bell_hum
+  music: temple_calm
+  note: 'ANCHOR 7 (the thousand steps) shown early for scale: the stair must read as absurdly long on a phone (a white zigzag of steps from the
+    top third down to the bottom corner). Keep the red cable car OUT of this shot (it is chunk 7''s joke). At least 5 depth layers: temple roofs,
+    gate, steps with pines, mist sea, distant peaks.'
+  dur_plan: 4.0
+  t0: 22.02
+  audio:
+  - file: n01.mp3
+    start: 15.495
+    end: 18.055
+    at: 0.0
+- id: c01_s016
+  kind: narrator
+  lines:
+  - She followed you.
+  dur: 1.5
+  shot: Close-up on Yuna past his soft face, rack focus, long lens
+  src: 'Back in the hall, from the master side on a longer lens: his face is a soft glowing blur at the left edge of frame; behind him Yuna kneels
+    with her chin on her folded hands and smiles at the back of his head, then tilts her head. The focus pulls from him to her.'
+  fx_note: rack focus from his soft blushing face (foreground) to her face in 8 frames; a little pink wash rises on her cheeks.
+  sfx_note: 'a tiny wind chime outside. Voice-over: She followed you.'
+  transition: 'motion_cut: she rises from her heels, her arms swing forward toward him, and the cut lands on her arms entering the master frame.'
+  set: temple_hall
+  size: close
+  camera: static
+  light: 'hall_morning: low 9 a.m. sun through the high paper windows screen left, long gold shafts slanting 25 deg down left to right through
+    incense haze; warm gold rim on his crown, left ear and cheek; cool blue-grey soft fill from the paper screens screen right; the dark polished
+    floor mirrors the shafts; rafters fall off to deep brown; contact occlusion under his knees on the straw mat; the blush ovals are self-lit
+    with bloom so they read on the cool fill side; on her: the gold shaft from upper left gives her a warm rim on the hair and the yellow hair
+    tie, the incense haze glows between them'
+  cast:
+  - who: yuna
+    do:
+    - kneel
+    - smile
+    - tilt_head
+    face: happy, raised, smile
+    outfit: temple_plain
+    note: her first clean look in the film; she watches the back of his head as if it were a TV show
+  - who: kirito
+    do:
+    - meditate
+    face: closed, level, dash
+    outfit: novice_robe
+    note: 'foreground screen left, out of focus: a dark shape with two glowing blush blobs, the soft pill tag above it'
+  fx:
+  - blush_glow
+  text: null
+  sfx:
+  - wind_chime
+  music: temple_calm
+  note: Same camera side and screen direction as the master frame (she is always screen right of his head, i.e. behind his left shoulder); the
+    camera slides 40 cm to screen right and goes longer (about 135 mm feel) so she fills the right two thirds. The yellow hair tie must be visible.
+  dur_plan: 1.6
+  t0: 24.58
+  audio:
+  - file: n01.mp3
+    start: 18.055
+    end: 19.065
+    at: 0.0
+- id: c01_s017
+  kind: silent
+  lines: []
+  dur: 1.2
+  shot: Close-up, the cold-open frame, freeze
+  src: 'She wraps both arms around him from behind and rests her cheek against his. His right hand rises for another slap and freezes one inch
+    from his cheek. Freeze frame: the colours drain to a pink duotone.'
+  fx_note: freeze at 1.2 s; the pink duotone drains in over 6 frames (highlights pale pink, shadows deep magenta-black, the blush ovals and the
+    pill tag stay the brightest spots); a faint film grain; NO title, no text.
+  sfx_note: 'all ambience cuts on the hug; one held string note under the freeze; at the very end the first VHS whirr starts. Voice-over: (silent)'
+  transition: 'freeze -> rewind: the frozen pink frame gets VHS tracking noise and starts running backwards.'
+  set: temple_hall
+  size: close
+  camera: static
+  light: 'hall_morning: low 9 a.m. sun through the high paper windows screen left, long gold shafts slanting 25 deg down left to right through
+    incense haze; warm gold rim on his crown, left ear and cheek; cool blue-grey soft fill from the paper screens screen right; the dark polished
+    floor mirrors the shafts; rafters fall off to deep brown; contact occlusion under his knees on the straw mat; the blush ovals are self-lit
+    with bloom so they read on the cool fill side'
+  cast:
+  - who: yuna
+    do:
+    - hug_from_behind
+    face: closed, level, smile
+    outfit: temple_plain
+    note: arms come over his shoulders and cross on his chest, her right cheek against the left side of his head, eyes shut, content
+  - who: kirito
+    do:
+    - meditate
+    - hand_rise_stop
+    face: normal, raised, o
+    outfit: novice_robe
+    note: eyes snap open on the hug (the first time we see them), mouth a small "o"; the right hand rises from the lap in 8 frames and stops dead
+      2.5 cm from his right cheek, fingers spread, quivering 1 px; no contact
+  fx:
+  - freeze
+  - blush_glow
+  - pill_tag
+  text: VOW · DAY 0
+  sfx:
+  - string_hold
+  - vhs_whirr
+  music: string_hold
+  note: 'MASTER FRAME C, THE COLD-OPEN FREEZE (copied by c12_s006; in c12 the same hand rise, then the hand goes back to the lap). Same camera,
+    lens (85 mm feel) and light as c01_s001, same size as c01_s012 (close: mid-chest to 12 cm above the pill tag, the tag fully in frame at top
+    centre-left). Kirito centre-left, facing the lens; Yuna''s face screen right of his head, cheek to his temple; her forearms cross his chest
+    in the bottom third; his right hand enters from the bottom LEFT of frame and stops level with his eye, palm toward his cheek, the beads on
+    his wrist catching the gold rim light. The gap between palm and cheek must read on a phone: a clean gold-lit sliver of background between
+    them. Timing: 0.0-0.5 her arms close, 0.5 his eyes open, 0.5-0.9 the hand rises, 0.9 stop, 1.2 freeze, 1.2-2.0 the duotone hold. Wordless
+    (bible §0). No title (user 2026-12-16). Collision: hug contact declared (allowCollisionPairs yuna.armL/armR with kirito.torso, yuna.head with
+    kirito.head); the hand must NOT touch the cheek.'
+  dur_plan: 2.0
+  t0: 26.08
+- id: c01_s019
+  kind: action
+  lines:
+  - It all started with a man in a shiny shirt.
+  dur: 2.8
+  prelap: 0.0
+  shot: VHS rewind montage, then an insert on the tape label
+  src: 'VHS rewind: scan lines; the hug unfolds backwards; a tiny Kirito in the robe walks backwards down the thousand steps; the city rises out
+    of the fog; the image lands, blurry, on a warm yellow lamp and the glint of a shiny shirt sleeve. A video cassette slides up into frame: its
+    white paper label is handwritten in marker: "FOURTEEN YEARS EARLIER". Clunk.'
+  fx_note: 'rewind: horizontal scan lines, a tracking band rolling up, the frozen pink fades back to colour as the frames run backwards, 4x speed;
+    the "shiny shirt" glint (a sparkle) lands on "shiny shirt"; the cassette and its label are a real object pushed up into frame for the last
+    0.7 s.'
+  sfx_note: 'tape whirr (rewinding pitch), then a clunk as the tape stops. Voice-over: It all started with a man in a shiny shirt.'
+  transition: 'clunk_cut: on the clunk the picture blinks on the warm yellow lamp of c02_s001; the VHS lines fade off in 6 frames.'
+  set: thousand_steps
+  size: wide
+  camera: crane
+  light: 'rewind: plates keep their own light (pink-to-colour hall, mountain morning, blue-grey city fog, then the warm yellow lamp of the childhood
+    flat); the cassette is lit flat and warm, the label bright white'
+  cast:
+  - who: yuna
+    do:
+    - hug_from_behind:reverse
+    face: closed, level, smile
+    outfit: temple_plain
+    note: 'plate 1, 0.0-0.6: the hug unfolds backwards'
+  - who: kirito
+    do:
+    - hand_rise_stop:reverse
+    - walk:reverse
+    face: closed, level, dash
+    outfit: novice_robe
+    note: 'plate 1: the hand goes back down; plate 2 (0.6-1.6): a tiny figure in the robe walking backwards down the steps as the camera cranes
+      down the mountain'
+  fx:
+  - rewind
+  - sparkles
+  text: FOURTEEN YEARS EARLIER
+  sfx:
+  - vhs_whirr
+  - tape_clunk
+  music: none
+  note: 'CHANNEL DEVICE 2 (time-jump rewind). Plates: temple_hall (0.0-0.6), thousand_steps (0.6-1.6), city_crossing in fog (1.6-2.3), the childhood_flat
+    lamp and the shirt glint (2.3-3.0), the cassette label (3.0-4.0). The card is ONLY the tape label, in the world, readable on a phone (label
+    fills 60 % of the frame width); no overlay title. The shirt glint on "shiny shirt" pre-shows the father of c02_s001 without his face.'
+  dur_plan: 4.0
+  t0: 27.28
+  audio:
+  - file: n01.mp3
+    start: 19.065
+    end: 21.6
+    at: 0.0

@@ -331,7 +331,7 @@ NARRATOR: Fifty years ago your grandfather ran up this mountain from a girl.
 NARRATOR: She followed him. One thousand steps. With lunch.
 NARRATOR: The face under his thumb on the map was hers.
 DIALOGUE (Father): I taught you nonsense, son. One is enough.
-ACTION (2 s): that night. The abbot calls Kirito in and unrolls his scroll across the floor, metres long. In neat brush strokes: "Day 41: carried her water. Day 57: fixed her sandal. Day 63: mopped the floor so she would not slip. Day 90: did not let go." SFX: paper unrolling, a long soft hiss.
+ACTION (2 s): that night. The abbot calls Kirito in and unrolls his scroll across the floor, metres long. In neat brush strokes: "Day 33: carried her water. Day 36: fixed her sandal. Day 38: mopped the floor so she would not slip. Day 90: did not let go." SFX: paper unrolling, a long soft hiss.
 NARRATOR: Brother Tofu had told him about the bridge in four minutes.
 NARRATOR: It is not a list of your crimes. It is a list of everything you did for her.
 DIALOGUE (Abbot Sora): A rascal does not blush like that.

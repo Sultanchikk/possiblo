@@ -1,0 +1,1023 @@
+- id: c11_s001
+  kind: action
+  lines:
+  - She keeps her word.
+  dur: 1.82
+  prelap: 0.0
+  shot: Wide down the long dining table, static, time-lapse, purple grade
+  src: 'Time-lapse of meals: monks flicker in and out like ghosts; Kirito always kneels at one end of the long table, Yuna always at the far end.
+    The top caption bar ticks "DAY 91, 92, 93..."; his pill tag flickers 1, 2... 9, 0.'
+  fx_note: purple_grade; timelapse_ghost; caption_bar counting; pill_tag flicker (never above 9).
+  sfx_note: 'a clock ticking, distant chanting. Voice-over: She keeps her word.'
+  transition: 'dissolve: to the corridor.'
+  set: temple_dining
+  size: wide
+  camera: static
+  light: 'dining_evening: warm paper lanterns hung low over the long table (key, 2700 K), cool blue dusk behind the shoji; rice-cooker steam glows
+    gold in the lantern light; warm bounce from the table wood onto faces from below; the forty bowls on the shelf catch small specular glints;
+    contact occlusion under bowls, cushions and knees; purple_grade over everything'
+  cast:
+  - who: kirito
+    do:
+    - kneel
+    - chopsticks_eat
+    face: normal, sad, dash
+    outfit: novice_robe
+  - who: yuna
+    do:
+    - kneel
+    - chopsticks_eat
+    face: normal, level, dash
+    outfit: temple_plain
+    note: far end, never looks up
+  - who: monk_extra
+    do:
+    - kneel
+    - chopsticks_eat
+    face: normal, level, dash
+    n: 8
+    note: time-lapse ghosts
+  fx:
+  - purple_grade
+  - timelapse_ghost
+  - caption_bar
+  - pill_tag
+  text: DAY 91
+  sfx:
+  - clock_tick
+  - chant_far
+  music: quiet_days
+  note: 'The table length is the distance between them: lens on his end, she is tiny at the far end.'
+  dur_plan: 2.6
+  t0: 0.0
+  audio:
+  - file: n11.mp3
+    start: 0.0
+    end: 1.215
+    at: 0.0
+- id: c11_s003
+  kind: narrator
+  lines:
+  - For a hundred and ten days, she only says good morning.
+  dur: 2.7
+  shot: Medium, the corridor, static, time-lapse through the seasons
+  src: 'The same corridor every morning: she passes him and gives the blank receptionist bow, he bows back. Through the open screens behind them
+    the maple goes bare, snow falls, blossoms come. The caption bar runs up to "DAY 200".'
+  fx_note: purple_grade; timelapse_ghost; caption_bar; leaves/snow/petals outside.
+  sfx_note: 'the same "good morning" murmur repeated, a clock. Voice-over: For a hundred and ten days, she only says good morning.'
+  transition: 'match_cut: her bow into a falling chalk bar.'
+  set: temple_corridor
+  size: medium
+  camera: static
+  light: 'corridor_day: even diffuse daylight through the paper doors screen right, the lattice printing soft lines on the floor; the polished
+    wood floor carries long reflections down the vanishing point; lanterns unlit; warm bounce from the wood onto faces; purple_grade'
+  cast:
+  - who: yuna
+    do:
+    - walk
+    - bow_receptionist
+    face: normal, level, dash
+    outfit: temple_plain
+  - who: kirito
+    do:
+    - stand
+    - bow
+    face: normal, sad, dash
+    outfit: novice_robe
+  fx:
+  - purple_grade
+  - timelapse_ghost
+  - caption_bar
+  - leaves
+  - petals
+  text: DAY 200
+  sfx:
+  - clock_tick
+  music: quiet_days
+  note: Caption bar use 3 of max 4.
+  dur_plan: 5.0
+  t0: 1.82
+  audio:
+  - file: n11.mp3
+    start: 1.215
+    end: 4.52
+    at: -0.6
+- id: c11_s004
+  kind: narrator
+  lines:
+  - Your slaps go down.
+  dur: 1.5
+  shot: Insert, a chalk bar chart on his room wall
+  src: 'On the wall of his small room, a white chalk bar chart of slaps per day: the bars shrink, day after day, his hand drawing each shorter
+    bar.'
+  fx_note: purple_grade; chalk_line.
+  sfx_note: 'chalk scratches. Voice-over: Your slaps go down.'
+  transition: 'pull_out: to him.'
+  set: temple_corridor
+  size: insert
+  camera: static
+  light: 'room_purple: purple_grade; one small oil lamp warm on the floor, cool purple night through the shoji; long soft shadow of him and the
+    pumpkin on the paper wall'
+  cast:
+  - who: kirito
+    do:
+    - chalk_mark
+    face: normal, sad, dash
+    outfit: novice_robe
+    note: hand only
+  fx:
+  - purple_grade
+  - chalk_line
+  text: null
+  sfx:
+  - chalk_scratch
+  music: quiet_days
+  dur_plan: 2.1
+  t0: 4.52
+  audio:
+  - file: n11.mp3
+    start: 4.52
+    end: 5.975
+    at: 0.0
+- id: c11_s005
+  kind: narrator
+  lines:
+  - That is the worst part.
+  dur: 2.0
+  shot: Close-up, Kirito in his room
+  src: He touches his clean cheek with his right hand, as if something were missing. The pill tag above him reads 9 and does not move.
+  fx_note: purple_grade; pill_tag "VOW · DAY 9" still.
+  sfx_note: 'a single piano note. Voice-over: That is the worst part.'
+  transition: 'pan: to a pumpkin.'
+  set: temple_corridor
+  size: close
+  camera: static
+  light: 'room_purple: purple_grade; one small oil lamp warm on the floor, cool purple night through the shoji; long soft shadow of him and the
+    pumpkin on the paper wall'
+  cast:
+  - who: kirito
+    do:
+    - sit
+    - touch_cheek
+    face: normal, sad, dash
+    outfit: novice_robe
+  fx:
+  - purple_grade
+  - pill_tag
+  text: VOW · DAY 9
+  sfx:
+  - piano_note
+  music: quiet_days
+  dur_plan: 2.5
+  t0: 6.02
+  audio:
+  - file: n11.mp3
+    start: 5.975
+    end: 7.815
+    at: -0.04
+- id: c11_s006
+  kind: dialogue
+  lines:
+  - 'Kirito: Yuna, I... no. Yuna, you are... no.'
+  dur: 5.44
+  shot: Medium, his room, static
+  src: He kneels facing a pumpkin with a face drawn on it in ink and rehearses, bowing to it, starting over each time.
+  fx_note: purple_grade; blush_glow on "Yuna".
+  sfx_note: 'crickets. Dialogue: Kirito: Yuna, I... no. Yuna, you are... no.'
+  transition: 'motion_cut: the door behind him slides.'
+  set: temple_corridor
+  size: medium
+  camera: static
+  light: 'room_purple: purple_grade; one small oil lamp warm on the floor, cool purple night through the shoji; long soft shadow of him and the
+    pumpkin on the paper wall'
+  cast:
+  - who: kirito
+    do:
+    - rehearse_pumpkin
+    - talk
+    face: normal, sad, o
+    outfit: novice_robe
+  fx:
+  - purple_grade
+  - blush_glow
+  text: null
+  sfx:
+  - crickets
+  music: quiet_days
+  note: 'Prop: pumpkin with a drawn face.'
+  dur_plan: 3.5
+  t0: 8.02
+  audio:
+  - file: kirito_14.mp3
+    start: 0.0
+    end: 2.695
+    at: 0.0
+  - file: kirito_14.mp3
+    start: 2.695
+    end: 5.04
+    at: 2.89
+- id: c11_s007
+  kind: action
+  lines:
+  - 'Pip: Did the pumpkin say yes?'
+  dur: 2.1
+  prelap: 0.0
+  shot: Medium, the same, door behind him
+  src: 'The shoji behind him slides open: only Pip, holding a cup of tea in both hands, looking at the pumpkin with real interest.'
+  fx_note: purple_grade; sweat_drop on Kirito.
+  sfx_note: 'a door slide. Dialogue: Pip: Did the pumpkin say yes?'
+  transition: 'smash_cut: a crow caw to the steps.'
+  set: temple_corridor
+  size: medium
+  camera: static
+  light: 'room_purple: purple_grade; one small oil lamp warm on the floor, cool purple night through the shoji; long soft shadow of him and the
+    pumpkin on the paper wall'
+  cast:
+  - who: pip
+    do:
+    - slide_shoji
+    - talk
+    face: normal, raised, o
+    note: cup of tea in both hands
+  - who: kirito
+    do:
+    - rehearse_pumpkin
+    - turn
+    face: normal, raised, o
+    outfit: novice_robe
+  fx:
+  - purple_grade
+  - sweat_drop
+  text: null
+  sfx:
+  - shoji_slide
+  music: quiet_days
+  dur_plan: 3.0
+  t0: 13.46
+  audio:
+  - file: pip_05.mp3
+    start: 0.0
+    end: 1.84
+    at: 0.0
+- id: c11_s009
+  kind: action
+  lines:
+  - The day before the end of the season, your father climbs the thousand steps.
+  dur: 4.48
+  prelap: 0.0
+  shot: Wide down the steps from the gate, static, purple grade
+  src: 'The father, sixty now, climbs the last steps toward the gate: shiny shirt open one button, three dull gold chains, sunglasses pushed up,
+    hair wave flattened by sweat. He gasps on every step. Behind him on its cable the red cable car glides past upward, empty.'
+  fx_note: purple_grade; mist.
+  sfx_note: 'wheezing, a cable hum, a crow laughing. Voice-over: The day before the end of the season, your father climbs the thousand steps.'
+  transition: 'match_cut: the carved step number into a shot of the step numbers.'
+  set: thousand_steps
+  size: wide
+  camera: static
+  light: 'steps_late_afternoon: purple_grade; low hazy sun behind the gate, the stone steps cold violet-grey, the gate a dark silhouette with
+    rimmed edges; crows black against the sky; mist in the valley'
+  cast:
+  - who: father
+    do:
+    - climb_steps_gasping
+    face: normal, sad, o
+    note: 'sixty: same clothes, chains dull, no comb'
+  fx:
+  - purple_grade
+  - mist
+  text: null
+  sfx:
+  - wheeze
+  - cable_hum
+  - crows
+  music: peacock_sax_slow
+  note: 'ANCHOR 7: the cable car passes the stairs, empty (bible).'
+  dur_plan: 6.4
+  t0: 15.56
+  audio:
+  - file: n11.mp3
+    start: 7.815
+    end: 11.78
+    at: 0.0
+- id: c11_s011
+  kind: narrator
+  lines:
+  - It takes him four hours.
+  dur: 1.5
+  shot: Insert, the carved step numbers, time-lapse
+  src: 'Time-lapse: his shadow crawls up the carved numbers "960, 970, 980, 990" while the sun drops behind him.'
+  fx_note: purple_grade; timelapse_ghost.
+  sfx_note: 'a slow clock. Voice-over: It takes him four hours.'
+  transition: whip_pan up to the gate.
+  set: thousand_steps
+  size: insert
+  camera: static
+  light: 'steps_late_afternoon: purple_grade; low hazy sun behind the gate, the stone steps cold violet-grey, the gate a dark silhouette with
+    rimmed edges; crows black against the sky; mist in the valley'
+  cast:
+  - who: father
+    do:
+    - climb_steps_gasping
+    face: normal, sad, o
+    note: feet and shadow
+  fx:
+  - purple_grade
+  - timelapse_ghost
+  text: '990'
+  sfx:
+  - clock_slow
+  music: peacock_sax_slow
+  dur_plan: 2.5
+  t0: 20.04
+  audio:
+  - file: n11.mp3
+    start: 11.78
+    end: 13.6
+    at: -0.52
+- id: c11_s012
+  kind: narrator
+  lines:
+  - Nobody is waiting for him at the top.
+  dur: 1.7
+  shot: Wide, the gate, static
+  src: He reaches step 1,000 and throws his arms wide, game-show host style, to nobody. One crow on the gate roof looks at him.
+  fx_note: purple_grade.
+  sfx_note: 'a crow caw like a laugh, wind. Voice-over: Nobody is waiting for him at the top.'
+  transition: 'motion_cut: the cable car glides through.'
+  set: temple_gate
+  size: wide
+  camera: static
+  light: 'steps_late_afternoon: purple_grade; low hazy sun behind the gate, the stone steps cold violet-grey, the gate a dark silhouette with
+    rimmed edges; crows black against the sky; mist in the valley'
+  cast:
+  - who: father
+    do:
+    - stand
+    - present
+    face: happy, raised, smile
+  - who: birds
+    do:
+    - sit
+    face: normal, level, dash
+    note: one crow
+  fx:
+  - purple_grade
+  text: '1000'
+  sfx:
+  - crows
+  - wind
+  music: peacock_sax_slow
+  dur_plan: 3.7
+  t0: 21.54
+  audio:
+  - file: n11.mp3
+    start: 13.6
+    end: 15.49
+    at: -0.2
+- id: c11_s013
+  kind: narrator
+  lines:
+  - Nobody told him about the cable car.
+  dur: 1.76
+  shot: Medium, the father with the cable car behind
+  src: 'His arms still wide, he turns slowly: the empty red cable car docks at the station beside the gate with a cheerful ding.'
+  fx_note: purple_grade.
+  sfx_note: 'a cable hum, a ding. Voice-over: Nobody told him about the cable car.'
+  transition: push_in.
+  set: temple_gate
+  size: medium
+  camera: static
+  light: 'steps_late_afternoon: purple_grade; low hazy sun behind the gate, the stone steps cold violet-grey, the gate a dark silhouette with
+    rimmed edges; crows black against the sky; mist in the valley'
+  cast:
+  - who: father
+    do:
+    - turn
+    face: normal, sad, o
+  fx:
+  - purple_grade
+  text: null
+  sfx:
+  - cable_hum
+  - ding
+  music: peacock_sax_slow
+  dur_plan: 3.3
+  t0: 23.24
+  audio:
+  - file: n11.mp3
+    start: 15.49
+    end: 17.255
+    at: -0.0
+- id: c11_s014
+  kind: narrator
+  lines:
+  - Nobody tells him anything anymore.
+  dur: 2.37
+  shot: Close-up on the father
+  src: 'He checks his phone: no messages. He lowers it. The hair wave droops one more centimetre.'
+  fx_note: purple_grade; phone_banner "0 new messages".
+  sfx_note: 'a soft sax note. Voice-over: Nobody tells him anything anymore.'
+  transition: 'dissolve: purple melting to gold on the steps.'
+  set: temple_gate
+  size: close
+  camera: static
+  light: 'steps_late_afternoon: purple_grade; low hazy sun behind the gate, the stone steps cold violet-grey, the gate a dark silhouette with
+    rimmed edges; crows black against the sky; mist in the valley'
+  cast:
+  - who: father
+    do:
+    - phone
+    face: normal, sad, dash
+  fx:
+  - purple_grade
+  - phone_banner
+  text: null
+  sfx:
+  - sax_note
+  music: peacock_sax_slow
+  dur_plan: 2.5
+  t0: 25.0
+  audio:
+  - file: n11.mp3
+    start: 17.255
+    end: 19.425
+    at: 0.0
+- id: c11_s015
+  kind: action
+  lines:
+  - 'Father: Five girlfriends. Not one of them calls.'
+  dur: 3.68
+  prelap: 0.0
+  shot: Medium two-shot from below, on the steps, static
+  src: Sunset. Kirito and his father sit side by side on the top steps. The purple drains to gold while they sit. The father turns a gold chain
+    in his fingers. No mirror, no comb.
+  fx_note: purple_grade fading to gold over 3 s.
+  sfx_note: 'wind, a distant bell. Dialogue: Father: Five girlfriends. Not one of them calls.'
+  transition: push_in.
+  set: thousand_steps
+  size: medium
+  camera: static
+  light: 'steps_sunset: low sun straight ahead over the mist sea, the purple grade drains to warm gold during the shot; long shadows run up the
+    steps behind the two of them; warm rims on both heads; contact shadows on the stone'
+  cast:
+  - who: father
+    do:
+    - sit_steps
+    - turn_chain
+    - talk
+    face: normal, sad, dash
+  - who: kirito
+    do:
+    - sit_steps
+    face: normal, level, dash
+    outfit: novice_robe
+  fx:
+  - purple_grade
+  text: null
+  sfx:
+  - wind
+  - bell_far
+  music: peacock_sax_slow
+  note: Purple ends here (bible §1).
+  dur_plan: 3.6
+  t0: 27.37
+  audio:
+  - file: father_06.mp3
+    start: 0.0
+    end: 1.491
+    at: 0.0
+  - file: father_06.mp3
+    start: 1.491
+    end: 3.28
+    at: 1.69
+- id: c11_s017
+  kind: dialogue
+  lines:
+  - 'Father: Your grandpa had one. She climbed these steps for him.'
+  dur: 3.76
+  shot: Close-up on the father, Kirito soft
+  src: He nods up at the gate; Kirito turns his head to him, surprised.
+  fx_note: none
+  sfx_note: 'wind. Dialogue: Father: Your grandpa had one. She climbed these steps for him.'
+  transition: 'rewind: VHS tracking lines roll in.'
+  set: thousand_steps
+  size: close
+  camera: static
+  light: 'steps_sunset: low sun straight ahead over the mist sea, the purple grade drains to warm gold during the shot; long shadows run up the
+    steps behind the two of them; warm rims on both heads; contact shadows on the stone'
+  cast:
+  - who: father
+    do:
+    - sit_steps
+    - talk
+    face: normal, sad, smile
+  - who: kirito
+    do:
+    - sit_steps
+    - turn
+    face: normal, raised, o
+    outfit: novice_robe
+  fx: []
+  text: null
+  sfx:
+  - wind
+  music: peacock_sax_slow
+  dur_plan: 4.5
+  t0: 31.05
+  audio:
+  - file: father_07.mp3
+    start: 0.0
+    end: 1.464
+    at: 0.0
+  - file: father_07.mp3
+    start: 1.464
+    end: 3.36
+    at: 1.66
+- id: c11_s018
+  kind: action
+  lines:
+  - Fifty years ago your grandfather ran up this mountain from a girl.
+  dur: 4.06
+  prelap: 0.0
+  shot: Insert tape label, then the hall in sepia, MASTER FRAME A angle
+  src: 'VHS rewind for 0.6 s; a cassette label in marker: "FIFTY YEARS EARLIER". Then sepia: young grandpa, shaved head, grey robe, prayer beads,
+    meditates in this same hall, from the same angle and lens as the cold open.'
+  fx_note: rewind; sepia; VHS lines.
+  sfx_note: 'tape whirr, a soft bell. Voice-over: Fifty years ago your grandfather ran up this mountain from a girl.'
+  transition: hold for the door.
+  set: temple_hall
+  size: close
+  camera: static
+  light: 'sepia_flashback: sepia grade, soft warm key from the high hall windows, lifted blacks, VHS scan lines and a slight tracking wobble,
+    film grain; contact occlusion still present'
+  cast:
+  - who: young_grandpa
+    do:
+    - meditate
+    face: closed, level, dash
+  fx:
+  - rewind
+  - sepia
+  text: FIFTY YEARS EARLIER
+  sfx:
+  - vhs_whirr
+  - bell_temple_deep
+  music: sepia_memory
+  note: CHANNEL DEVICE 2 (short flashback). The hall composition copies MASTER FRAME A (c01_s001) so the rhyme is felt.
+  dur_plan: 5.8
+  t0: 34.81
+  audio:
+  - file: n11.mp3
+    start: 19.425
+    end: 23.01
+    at: 0.0
+- id: c11_s020
+  kind: narrator
+  lines:
+  - She followed him.
+  dur: 1.5
+  shot: Medium, the hall door, sepia
+  src: 'The hall door slides open behind him: a young woman with a picnic basket, panting from the climb, smiles.'
+  fx_note: sepia.
+  sfx_note: 'a door slide, panting. Voice-over: She followed him.'
+  transition: 'push_in: to her face.'
+  set: temple_hall
+  size: medium
+  camera: static
+  light: 'sepia_flashback: sepia grade, soft warm key from the high hall windows, lifted blacks, VHS scan lines and a slight tracking wobble,
+    film grain; contact occlusion still present'
+  cast:
+  - who: young_grandma
+    do:
+    - open_door
+    - stand
+    face: happy, raised, smile
+  - who: young_grandpa
+    do:
+    - meditate
+    face: closed, level, dash
+  fx:
+  - sepia
+  text: null
+  sfx:
+  - shoji_slide
+  - panting
+  music: sepia_memory
+  dur_plan: 1.8
+  t0: 38.87
+  audio:
+  - file: n11.mp3
+    start: 23.01
+    end: 23.925
+    at: -0.47
+- id: c11_s021
+  kind: narrator
+  lines:
+  - One thousand steps.
+  dur: 1.5
+  shot: Insert, her dusty sandals on the threshold, sepia
+  src: Her dusty sandals on the threshold; behind her, through the gate, the step carved "1000".
+  fx_note: sepia.
+  sfx_note: 'a tired sigh. Voice-over: One thousand steps.'
+  transition: 'tilt_cut: up to the basket.'
+  set: temple_hall
+  size: insert
+  camera: static
+  light: 'sepia_flashback: sepia grade, soft warm key from the high hall windows, lifted blacks, VHS scan lines and a slight tracking wobble,
+    film grain; contact occlusion still present'
+  cast:
+  - who: young_grandma
+    do:
+    - stand
+    face: happy, raised, smile
+    note: feet only
+  fx:
+  - sepia
+  text: '1000'
+  sfx:
+  - sigh
+  music: sepia_memory
+  dur_plan: 1.8
+  t0: 40.37
+  audio:
+  - file: n11.mp3
+    start: 23.925
+    end: 25.59
+    at: -1.06
+- id: c11_s022
+  kind: narrator
+  lines:
+  - With lunch.
+  dur: 1.5
+  shot: Insert, the picnic basket, sepia
+  src: 'She lifts the cloth off the basket: rice balls and two pairs of chopsticks.'
+  fx_note: sepia.
+  sfx_note: 'a cloth rustle. Voice-over: With lunch.'
+  transition: cut to his reaction.
+  set: temple_hall
+  size: insert
+  camera: static
+  light: 'sepia_flashback: sepia grade, soft warm key from the high hall windows, lifted blacks, VHS scan lines and a slight tracking wobble,
+    film grain; contact occlusion still present'
+  cast:
+  - who: young_grandma
+    do:
+    - present
+    face: happy, raised, smile
+    note: hands only
+  fx:
+  - sepia
+  text: null
+  sfx:
+  - cloth_rustle
+  music: sepia_memory
+  note: Rhymes with the rice-ball shorts and the final "one bowl, two pairs of chopsticks".
+  dur_plan: 1.4
+  t0: 41.87
+  audio:
+  - file: n11.mp3
+    start: 25.59
+    end: 26.44
+    at: -0.89
+- id: c11_s023
+  kind: narrator
+  lines:
+  - The face under his thumb on the map was hers.
+  dur: 1.5
+  shot: Close-up on young grandma, then match-dissolve to the map insert
+  src: Young grandpa's ears go red and his right hand rises toward his cheek. Close on her smiling face; it match-dissolves into the tiny ink
+    drawing of the same face on grandpa's hand-drawn map, and an old thumb lifts off it.
+  fx_note: sepia; match dissolve.
+  sfx_note: 'the music box, a paper rustle. Voice-over: The face under his thumb on the map was hers.'
+  transition: 'dissolve: back to gold sunset.'
+  set: temple_hall
+  size: close
+  camera: static
+  light: 'sepia_flashback: sepia grade, soft warm key from the high hall windows, lifted blacks, VHS scan lines and a slight tracking wobble,
+    film grain; contact occlusion still present'
+  cast:
+  - who: young_grandpa
+    do:
+    - meditate
+    - hand_rise_stop
+    face: normal, raised, o
+  - who: young_grandma
+    do:
+    - smile
+    face: happy, raised, smile
+  fx:
+  - sepia
+  text: null
+  sfx:
+  - music_box
+  - paper_rustle
+  music: sepia_memory
+  note: 'ANCHOR 6 paid. c06_s011 is not written yet: the face must match. Proposed design: round face, short bob held by one white clip, a small
+    mole under the left eye, smile with dimples; the map doodle copies these four features in 6 ink lines; match the dissolve on the eyes and
+    smile.'
+  dur_plan: 4.5
+  t0: 43.37
+  audio:
+  - file: n11.mp3
+    start: 26.44
+    end: 29.15
+    at: -1.54
+- id: c11_s024
+  kind: dialogue
+  lines:
+  - 'Father: I taught you nonsense, son. One is enough.'
+  dur: 3.76
+  shot: Medium two-shot on the steps, gold
+  src: Back on the steps, gold light. The father tucks the chain inside his shirt and puts his hand on Kirito's shoulder.
+  fx_note: none
+  sfx_note: 'wind, a bell. Dialogue: Father: I taught you nonsense, son. One is enough.'
+  transition: 'iris to lamp light: night.'
+  set: thousand_steps
+  size: medium
+  camera: static
+  light: 'steps_sunset: low sun straight ahead over the mist sea, the purple grade drains to warm gold during the shot; long shadows run up the
+    steps behind the two of them; warm rims on both heads; contact shadows on the stone'
+  cast:
+  - who: father
+    do:
+    - sit_steps
+    - talk
+    face: normal, sad, smile
+  - who: kirito
+    do:
+    - sit_steps
+    - nod
+    face: normal, level, dash
+    outfit: novice_robe
+  fx: []
+  text: null
+  sfx:
+  - wind
+  - bell_far
+  music: peacock_sax_slow
+  dur_plan: 3.7
+  t0: 44.87
+  audio:
+  - file: father_08.mp3
+    start: 0.0
+    end: 1.939
+    at: 0.0
+  - file: father_08.mp3
+    start: 1.939
+    end: 3.36
+    at: 2.14
+- id: c11_s025
+  kind: action
+  lines:
+  - Brother Tofu had told him about the bridge in four minutes.
+  dur: 3.64
+  prelap: 0.0
+  shot: Medium, the abbot's room at night, static
+  src: Night. Brother Tofu hurries out of the abbot's room bowing, snack in hand. The abbot calls Kirito in with one finger; Kirito kneels. The
+    abbot lifts the scroll. A chalk stopwatch "4:00" on the doorframe.
+  fx_note: chalk_text.
+  sfx_note: 'sandals hurrying, the lamp flame. Voice-over: Brother Tofu had told him about the bridge in four minutes.'
+  transition: 'motion_cut: the scroll drops and rolls.'
+  set: temple_abbot_room
+  size: medium
+  camera: static
+  light: 'abbot_room_night: one tall paper lamp warm (key) beside the abbot, the rest of the room in warm brown dark; cool moonlight through the
+    shoji behind; the scroll paper glows cream in the lamp light; contact occlusion under knees and the scroll'
+  cast:
+  - who: brother_tofu
+    do:
+    - walk
+    - bow
+    face: happy, level, smile
+  - who: abbot_sora
+    do:
+    - kneel
+    - point
+    face: normal, level, dash
+  - who: kirito
+    do:
+    - kneel
+    face: normal, raised, dash
+    outfit: novice_robe
+  fx:
+  - chalk_text
+  text: '4:00'
+  sfx:
+  - sandal_patter
+  music: temple_calm
+  dur_plan: 5.2
+  t0: 48.63
+  audio:
+  - file: n11.mp3
+    start: 29.15
+    end: 32.29
+    at: 0.0
+- id: c11_s027
+  kind: narrator
+  lines:
+  - It is not a list of your crimes.
+  dur: 1.5
+  shot: Wide, top-down, the scroll unrolls
+  src: 'The abbot lets the scroll go: it unrolls across the floor, past Kirito''s knees, out of the door and down the corridor, metres long.'
+  fx_note: none
+  sfx_note: 'paper unrolling, a long soft hiss. Voice-over: It is not a list of your crimes.'
+  transition: 'push_in: down to the paper.'
+  set: temple_abbot_room
+  size: wide
+  camera: static
+  light: 'abbot_room_night: one tall paper lamp warm (key) beside the abbot, the rest of the room in warm brown dark; cool moonlight through the
+    shoji behind; the scroll paper glows cream in the lamp light; contact occlusion under knees and the scroll'
+  cast:
+  - who: abbot_sora
+    do:
+    - unroll_scroll
+    face: normal, level, dash
+  - who: kirito
+    do:
+    - kneel
+    face: normal, raised, o
+    outfit: novice_robe
+  fx: []
+  text: null
+  sfx:
+  - paper_unroll
+  music: temple_calm
+  dur_plan: 3.7
+  t0: 52.27
+  audio:
+  - file: n11.mp3
+    start: 32.29
+    end: 34.029
+    at: -0.5
+- id: c11_s028
+  kind: narrator
+  lines:
+  - It is a list of everything you did for her.
+  dur: 2.19
+  shot: Insert, the scroll, track along it
+  src: 'Neat brush lines, readable: "Day 33: carried her water. Day 36: fixed her sandal. Day 38: mopped the floor so she would not slip. Day
+    90: did not let go."'
+  fx_note: none
+  sfx_note: 'a soft hiss. Voice-over: It is a list of everything you did for her.'
+  transition: 'tilt_cut: to the abbot.'
+  set: temple_abbot_room
+  size: insert
+  camera: track
+  light: 'abbot_room_night: one tall paper lamp warm (key) beside the abbot, the rest of the room in warm brown dark; cool moonlight through the
+    shoji behind; the scroll paper glows cream in the lamp light; contact occlusion under knees and the scroll'
+  cast: []
+  fx: []
+  text: 'Day 33: carried her water. Day 36: fixed her sandal. Day 38: mopped the floor so she would not slip. Day 90: did not let go.'
+  sfx:
+  - paper_hiss
+  music: temple_calm
+  note: ANCHOR 5 paid (bible c11_s025; the unroll spans c11_s025-s028).
+  dur_plan: 4.5
+  t0: 53.77
+  audio:
+  - file: n11.mp3
+    start: 34.029
+    end: 36.275
+    at: -0.26
+- id: c11_s029
+  kind: dialogue
+  lines:
+  - 'Abbot Sora: A rascal does not blush like that.'
+  dur: 2.84
+  shot: Close-up on the abbot
+  src: For the first time he looks up from the scroll, over his round glasses, at Kirito.
+  fx_note: none
+  sfx_note: 'lamp flame. Dialogue: Abbot Sora: A rascal does not blush like that.'
+  transition: 'whip_pan: to Kirito''s glowing cheeks.'
+  set: temple_abbot_room
+  size: close
+  camera: static
+  light: 'abbot_room_night: one tall paper lamp warm (key) beside the abbot, the rest of the room in warm brown dark; cool moonlight through the
+    shoji behind; the scroll paper glows cream in the lamp light; contact occlusion under knees and the scroll'
+  cast:
+  - who: abbot_sora
+    do:
+    - kneel
+    - talk
+    face: normal, raised, smile
+  fx: []
+  text: null
+  sfx: []
+  music: temple_calm
+  dur_plan: 3.3
+  t0: 55.96
+  audio:
+  - file: abbot_sora_03.mp3
+    start: 0.0
+    end: 2.64
+    at: 0.0
+- id: c11_s030
+  kind: narrator
+  lines:
+  - Darwin called blushing the most peculiar and the most human of all expressions.
+  dur: 4.72
+  shot: Close-up on Kirito, the sticker
+  src: 'His blush glows so brightly that it tints the paper lamp pink. Freeze 0.6 s: the pink star sticker slaps on.'
+  fx_note: blush_glow at its brightest; sticker_fact "1872 · DARWIN / THE MOST HUMAN EXPRESSION"; source caption bottom-left.
+  sfx_note: 'a sticker slap. Voice-over: Darwin called blushing the most peculiar and the most human of all expressions.'
+  transition: sticker peel -> pan to the scroll end.
+  set: temple_abbot_room
+  size: close
+  camera: static
+  light: 'abbot_room_night: one tall paper lamp warm (key) beside the abbot, the rest of the room in warm brown dark; cool moonlight through the
+    shoji behind; the scroll paper glows cream in the lamp light; contact occlusion under knees and the scroll'
+  cast:
+  - who: kirito
+    do:
+    - kneel
+    face: normal, raised, dash
+    outfit: novice_robe
+  fx:
+  - blush_glow
+  - sticker_fact
+  text: 1872 · DARWIN
+  sfx:
+  - sticker_slap
+  music: temple_calm
+  note: CHANNEL DEVICE 3 (Darwin). No likeness of Darwin; text only.
+  dur_plan: 5.8
+  t0: 58.8
+  audio:
+  - file: n11.mp3
+    start: 36.275
+    end: 40.995
+    at: 0.0
+- id: c11_s031
+  kind: narrator
+  lines:
+  - You have done it four thousand eight hundred times.
+  dur: 2.85
+  shot: Insert, the end of the scroll, track along it
+  src: 'The camera tracks along the last metre of the scroll: a whole field of tiny neat tally strokes in bundles of five, the abbot''s count
+    of every blush, running off the end of the paper. A small purple odometer at the edge of the paper rolls toward 4,800.'
+  fx_note: odometer (small, Kirito purple) to 4,800.
+  sfx_note: 'paper rustle, odometer ticks. Voice-over: You have done it four thousand eight hundred times.'
+  transition: 'tilt_cut: up to the abbot.'
+  set: temple_abbot_room
+  size: insert
+  camera: track
+  light: 'abbot_room_night: one tall paper lamp warm (key) beside the abbot, the rest of the room in warm brown dark; cool moonlight through the
+    shoji behind; the scroll paper glows cream in the lamp light; contact occlusion under knees and the scroll'
+  cast: []
+  fx:
+  - odometer
+  text: 4,800
+  sfx:
+  - paper_rustle
+  - odometer_tick
+  music: temple_calm
+  note: Echoes the beam tally 4,812 (c01_s012); the spoken number is 4,800.
+  dur_plan: 4.1
+  t0: 63.52
+  audio:
+  - file: n11.mp3
+    start: 40.995
+    end: 43.845
+    at: 0.0
+- id: c11_s032
+  kind: narrator
+  lines:
+  - The abbot has decided that is a recommendation.
+  dur: 2.98
+  shot: Medium, the abbot and Kirito across the scroll, static
+  src: The abbot presses his red seal at the very end of the scroll (an abstract round seal, no readable script), rolls it up in one move, and
+    nods at the door, toward Yuna's room. Kirito stares at the door.
+  fx_note: none
+  sfx_note: 'a stamp thud, a scroll roll-up snap. Voice-over: The abbot has decided that is a recommendation.'
+  transition: 'dissolve: the lamp light becomes the gold dawn of the hall.'
+  set: temple_abbot_room
+  size: medium
+  camera: static
+  light: 'abbot_room_night: one tall paper lamp warm (key) beside the abbot, the rest of the room in warm brown dark; cool moonlight through the
+    shoji behind; the scroll paper glows cream in the lamp light; contact occlusion under knees and the scroll'
+  cast:
+  - who: abbot_sora
+    do:
+    - stamp
+    - unroll_scroll
+    - nod
+    face: normal, level, smile
+  - who: kirito
+    do:
+    - kneel
+    - turn
+    face: normal, raised, o
+    outfit: novice_robe
+  fx: []
+  text: null
+  sfx:
+  - stamp_thud
+  - scroll_snap
+  music: temple_calm
+  dur_plan: 3.7
+  t0: 66.37
+  audio:
+  - file: n11.mp3
+    start: 43.845
+    end: 46.63
+    at: 0.0

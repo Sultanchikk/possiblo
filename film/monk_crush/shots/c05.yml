@@ -1,0 +1,568 @@
+- id: c05_s001
+  kind: action
+  lines: []
+  dur: 1.4
+  shot: Close, static, over the sink
+  src: the ramen-shop sink. Kirito scrubs a bowl. The foam in the bowl slowly forms her face, smiling. He blinks; it is foam again.
+  fx_note: a faint sparkle on the foam face
+  sfx_note: 'bubbles, a faint sparkle. - Voice-over: (silent, the next line prelaps)'
+  transition: 'push_in: push into his eyes.'
+  set: ramen_shop
+  size: close
+  camera: static
+  light: 'ramen shop: warm steam yellow from one bare bulb over the sink, steam glowing, wet tiles shining; the tiled wall behind the sink is
+    dark green so white chalk reads'
+  cast:
+  - who: kirito
+    do:
+    - scrub
+    - stare
+    face: normal, raised, o
+    outfit: ramen_apron
+  fx:
+  - steam
+  text: null
+  sfx:
+  - bubbles
+  - sparkle_ting
+  music: white_bear
+  note: Match-cut entry from the rain drop of c04_s022. Foam face = the same smile as c04_s013.
+  dur_plan: 2.0
+  t0: 0.0
+- id: c05_s002
+  kind: narrator
+  lines:
+  - You decide not to think about her.
+  dur: 1.5
+  shot: Close, push in
+  src: Kirito squeezes his eyes shut, shakes his head hard, and scrubs twice as fast, jaw set.
+  fx_note: none
+  sfx_note: 'fast scrubbing, a ticking xylophone starts. - Voice-over: You decide not to think about her.'
+  transition: 'cut_on_motion: he opens his eyes onto the bowl.'
+  set: ramen_shop
+  size: close
+  camera: push_in
+  light: 'ramen shop: warm steam yellow from one bare bulb over the sink, steam glowing, wet tiles shining; the tiled wall behind the sink is
+    dark green so white chalk reads'
+  cast:
+  - who: kirito
+    do:
+    - scrub
+    face: closed, frown, grim
+    outfit: ramen_apron
+  fx: []
+  text: null
+  sfx:
+  - scrub_fast
+  music: white_bear
+  note: Determined, formal.
+  dur_plan: 3.3
+  t0: 1.4
+  audio:
+  - file: n05.mp3
+    start: 0.0
+    end: 2.0
+    at: -1.4
+- id: c05_s004
+  kind: action
+  lines:
+  - That is the mistake.
+  dur: 1.61
+  shot: Medium, static
+  src: 'the foam face comes back, winking. His cheeks glow. His right hand rises and slaps his own cheek in two frames: a cartoon handprint blooms.
+    Behind him the chef drops a ladle.'
+  fx_note: blush_glow, then impact_frame (2 frames) on the slap, handprint bloom, speed_lines
+  sfx_note: 'SLAP, a ladle clang. - Voice-over: That is the mistake.'
+  transition: 'whip_pan: whip from the dropped ladle to the tiled wall.'
+  set: ramen_shop
+  size: medium
+  camera: static
+  light: 'ramen shop: warm steam yellow from one bare bulb over the sink, steam glowing, wet tiles shining; the tiled wall behind the sink is
+    dark green so white chalk reads'
+  cast:
+  - who: kirito
+    do:
+    - scrub
+    - self_slap
+    face: normal, raised, o / closed, frown, zigzag
+    outfit: ramen_apron
+  - who: chef
+    do:
+    - drop:ladle
+    - stare
+    face: normal, raised, o
+  fx:
+  - blush_glow
+  - impact_frame
+  - speed_lines
+  text: null
+  sfx:
+  - slap_cartoon
+  - ladle_clang
+  music: white_bear
+  note: 'ANCHOR 1: first city slap; right hand, 2-frame strike, head snaps 15°, settles. No pain beat; handprint fades by the next shot. Folded:
+    c05_s003 plays here (the slap lands on "mistake").'
+  dur_plan: 2.3
+  t0: 2.9
+  audio:
+  - file: n05.mp3
+    start: 2.0
+    end: 3.405
+    at: -0.9
+- id: c05_s005
+  kind: narrator
+  lines:
+  - In nineteen eighty-seven, psychologists asked people not to think about a white bear for five minutes.
+  dur: 4.47
+  shot: Wide, slow pan from Kirito to the wall
+  src: 'white chalk lines draw themselves on the dark tiles beside the sink: a small lab, a stick figure at a desk, a wall clock marked 5:00,
+    a bell on the desk. A pink star-print sticker slaps onto the frame at an angle.'
+  fx_note: 'chalk_text draws the lab; sticker_fact: "5 MINUTES · 1 WHITE BEAR", small source caption bottom-left "Wegner et al., 1987"; freeze
+    0.6 s on the slap-on'
+  sfx_note: 'chalk scratching, a sticker slap. - Voice-over: In nineteen eighty-seven, psychologists asked people not to think about a white bear
+    for five minutes.'
+  transition: 'push_in: push into the chalk figure''s head.'
+  set: ramen_shop
+  size: wide
+  camera: pan
+  light: 'ramen shop: warm steam yellow from one bare bulb over the sink, steam glowing, wet tiles shining; the tiled wall behind the sink is
+    dark green so white chalk reads'
+  cast:
+  - who: kirito
+    do:
+    - scrub
+    - turn
+    face: normal, raised, dash
+    outfit: ramen_apron
+    note: foreground left, watching the wall
+  fx:
+  - chalk_text
+  - sticker_fact
+  text: 5 MINUTES · 1 WHITE BEAR
+  sfx:
+  - chalk_scratch
+  - sticker_slap
+  music: white_bear
+  note: 'DEVICE 3 (sticker fact, Wegner, FACT line) and DEVICE 5 (chalk lab, explanation). Kirito stays in apron here: he is still at the shop
+    sink.'
+  dur_plan: 7.0
+  t0: 4.51
+  audio:
+  - file: n05.mp3
+    start: 3.405
+    end: 8.98
+    at: -1.1
+- id: c05_s006
+  kind: narrator
+  lines:
+  - Every time the bear came back, they had to ring a bell.
+  dur: 2.72
+  shot: Medium on the chalk lab, static
+  src: 'a thought bubble pops over the chalk figure: a white bear. The figure rings the bell: ding. The bear fades, then pops back.'
+  fx_note: chalk_text animation
+  sfx_note: 'ding. - Voice-over: Every time the bear came back, they had to ring a bell.'
+  transition: 'snap_zoom: snap tighter on the bell.'
+  set: ramen_shop
+  size: medium
+  camera: static
+  light: 'ramen shop: warm steam yellow from one bare bulb over the sink, steam glowing, wet tiles shining; the tiled wall behind the sink is
+    dark green so white chalk reads'
+  cast:
+  - who: kirito
+    do:
+    - stare
+    face: normal, raised, dash
+    outfit: ramen_apron
+    note: soft at frame edge
+  fx:
+  - chalk_text
+  text: null
+  sfx:
+  - bell_ding
+  music: white_bear
+  note: Chalk bear is a simple white outline.
+  dur_plan: 5.4
+  t0: 8.98
+  audio:
+  - file: n05.mp3
+    start: 8.98
+    end: 11.705
+    at: 0.0
+- id: c05_s007
+  kind: action
+  lines: []
+  dur: 1.4
+  shot: Close on the chalk lab, static
+  src: the bell rings again and again; the chalk bear keeps coming back, first one, then five bears crowding the bubble, one sitting on the figure's
+    head.
+  fx_note: chalk_text animation, speed lines on the bell
+  sfx_note: 'ding, ding, ding. - Voice-over: (silent, the next line prelaps)'
+  transition: 'pull_out: pull out to include Kirito.'
+  set: ramen_shop
+  size: close
+  camera: static
+  light: 'ramen shop: warm steam yellow from one bare bulb over the sink, steam glowing, wet tiles shining; the tiled wall behind the sink is
+    dark green so white chalk reads'
+  cast:
+  - who: kirito
+    do:
+    - stare
+    face: normal, raised, o
+    outfit: ramen_apron
+    note: reflection in the wet tile
+  fx:
+  - chalk_text
+  text: null
+  sfx:
+  - bell_ding_x5
+  music: white_bear
+  note: Escalation in 2 s.
+  dur_plan: 2.0
+  t0: 11.7
+- id: c05_s008
+  kind: narrator
+  lines:
+  - They kept ringing it.
+  dur: 1.5
+  shot: Medium, static
+  src: the chalk figure rings two bells at once, frantic; Kirito in the foreground nods grimly, as if at a sad documentary.
+  fx_note: none
+  sfx_note: 'frantic dings. - Voice-over: They kept ringing it.'
+  transition: 'cut_on_motion: Kirito looks down; cut to his hands.'
+  set: ramen_shop
+  size: medium
+  camera: static
+  light: 'ramen shop: warm steam yellow from one bare bulb over the sink, steam glowing, wet tiles shining; the tiled wall behind the sink is
+    dark green so white chalk reads'
+  cast:
+  - who: kirito
+    do:
+    - stand
+    - nod
+    face: normal, sad, grim
+    outfit: ramen_apron
+  fx:
+  - chalk_text
+  text: null
+  sfx:
+  - bell_ding_fast
+  music: white_bear
+  note: Kirito foreground right, chalk lab left.
+  dur_plan: 2.1
+  t0: 13.1
+  audio:
+  - file: n05.mp3
+    start: 11.705
+    end: 12.86
+    at: -1.39
+- id: c05_s009
+  kind: narrator
+  lines:
+  - You don't have a bell.
+  dur: 1.5
+  shot: Medium, static
+  src: 'Kirito looks at the chalk bell, then at the sink: bowls, brush, no bell. He shrugs.'
+  fx_note: none
+  sfx_note: 'a dull "tonk" of a bowl. - Voice-over: You don''t have a bell.'
+  transition: 'tilt_cut: tilt to his empty right hand.'
+  set: ramen_shop
+  size: medium
+  camera: static
+  light: 'ramen shop: warm steam yellow from one bare bulb over the sink, steam glowing, wet tiles shining; the tiled wall behind the sink is
+    dark green so white chalk reads'
+  cast:
+  - who: kirito
+    do:
+    - look
+    - shrug
+    face: normal, raised, dash
+    outfit: ramen_apron
+  fx: []
+  text: null
+  sfx:
+  - bowl_tonk
+  music: white_bear
+  note: Set-up for the hand.
+  dur_plan: 2.5
+  t0: 14.6
+  audio:
+  - file: n05.mp3
+    start: 12.86
+    end: 13.87
+    at: -1.74
+- id: c05_s010
+  kind: narrator
+  lines:
+  - You have a hand.
+  dur: 1.5
+  shot: Extreme close, static
+  src: his right hand rises into frame, wet, fingers spread, backlit by the bulb.
+  fx_note: a short glint on the wet fingers
+  sfx_note: 'a low "dun". - Voice-over: You have a hand.'
+  transition: 'whip_pan: the hand swings; whip-pan into the library.'
+  set: ramen_shop
+  size: extreme_close
+  camera: static
+  light: 'ramen shop: warm steam yellow from one bare bulb over the sink, steam glowing, wet tiles shining; the tiled wall behind the sink is
+    dark green so white chalk reads; strong back light on the hand'
+  cast:
+  - who: kirito
+    do:
+    - hand_rise_stop
+    face: normal, level, dash
+    outfit: ramen_apron
+    note: only his hand
+  fx: []
+  text: null
+  sfx:
+  - dun_low
+  music: white_bear
+  note: 'ANCHOR 1: the slap hand rises in the same way as the cold-open freeze (c01_s017), here it does NOT stop.'
+  dur_plan: 2.1
+  t0: 16.1
+  audio:
+  - file: n05.mp3
+    start: 13.87
+    end: 14.9
+    at: -2.0
+- id: c05_s011
+  kind: action
+  lines:
+  - The library.
+  dur: 1.4
+  shot: Medium, static
+  src: 'the library: Kirito reads; the page of his book becomes her face. Slap. A thin top caption bar appears: "SLAPS THIS WEEK: 1".'
+  fx_note: caption_bar (top, white text on a dark strip); impact_frame 2 frames; handprint bloom; blush_glow before the slap
+  sfx_note: 'page turn, SLAP. - Voice-over: The library.'
+  transition: 'whip_pan: on the head snap, whip to dinner.'
+  set: library
+  size: medium
+  camera: static
+  light: 'library: warm reading lamps in pools, tall dark shelves, dust in a window shaft'
+  cast:
+  - who: kirito
+    do:
+    - sit
+    - read
+    - self_slap
+    face: normal, raised, o / closed, frown, zigzag
+    outfit: hoodie
+  - who: commuter
+    do:
+    - read
+    - turn
+    face: normal, raised, o
+    note: two library readers look up
+  fx:
+  - caption_bar
+  - blush_glow
+  - impact_frame
+  text: 'SLAPS THIS WEEK: 1'
+  sfx:
+  - page_turn
+  - slap_cartoon
+  music: white_bear
+  note: 'DEVICE caption_bar use 1 of 4. Montage rhythm: one slap per line, on the beat of the ticking xylophone. Folded: c05_s012 plays here.
+    Hoodie from here on.'
+  dur_plan: 2.0
+  t0: 17.6
+  audio:
+  - file: n05.mp3
+    start: 14.9
+    end: 15.705
+    at: -2.0
+- id: c05_s013
+  kind: narrator
+  lines:
+  - Dinner.
+  dur: 1.5
+  shot: Close, static
+  src: 'dinner at his desk: his rice bowl forms her smile. Slap. The caption jumps to 96. Chopsticks fly up and stick in the ceiling.'
+  fx_note: caption_bar ticks; impact_frame; blush_glow
+  sfx_note: 'SLAP, chopsticks "thunk". - Voice-over: Dinner.'
+  transition: 'whip_pan: whip to the bus.'
+  set: kirito_room
+  size: close
+  camera: static
+  light: 'his small room at night: one desk lamp, cool blue window, a white wall calendar lit by the lamp'
+  cast:
+  - who: kirito
+    do:
+    - sit
+    - chopsticks_eat
+    - self_slap
+    face: closed, frown, zigzag
+    outfit: hoodie
+  fx:
+  - caption_bar
+  - impact_frame
+  - blush_glow
+  text: 'SLAPS THIS WEEK: 96'
+  sfx:
+  - slap_cartoon
+  - chopsticks_thunk
+  music: white_bear
+  note: Same framing size as s011 for rhythm.
+  dur_plan: 1.0
+  t0: 19.0
+  audio:
+  - file: n05.mp3
+    start: 15.705
+    end: 16.255
+    at: -2.0
+- id: c05_s014
+  kind: narrator
+  lines:
+  - The bus.
+  dur: 1.5
+  shot: Close, static
+  src: on the bus, the window fog draws her face by itself. Slap. The caption jumps to 204.
+  fx_note: caption_bar ticks; impact_frame; blush_glow
+  sfx_note: 'bus brakes, SLAP. - Voice-over: The bus.'
+  transition: 'pull_out: snap out down the aisle.'
+  set: bus_interior
+  size: close
+  camera: static
+  light: 'bus interior at dusk: cold fluorescent strips, fogged windows, city lights smearing past'
+  cast:
+  - who: kirito
+    do:
+    - sit
+    - self_slap
+    face: closed, frown, zigzag
+    outfit: hoodie
+  fx:
+  - caption_bar
+  - impact_frame
+  - blush_glow
+  text: 'SLAPS THIS WEEK: 204'
+  sfx:
+  - bus_brakes
+  - slap_cartoon
+  music: white_bear
+  note: Fogged window = her face, then his handprint smeared on the fog too.
+  dur_plan: 1.2
+  t0: 20.5
+  audio:
+  - file: n05.mp3
+    start: 16.255
+    end: 16.965
+    at: -2.0
+- id: c05_s015
+  kind: narrator
+  lines:
+  - The whole bus turns around.
+  dur: 1.5
+  shot: Wide, static down the aisle
+  src: every passenger turns their head toward him at once, in perfect unison; one drops an umbrella. Kirito sits upright, handprint glowing,
+    a sweat drop sliding down.
+  fx_note: sweat_drop; caption_bar holds
+  sfx_note: 'a single umbrella clatter, silence. - Voice-over: The whole bus turns around.'
+  transition: 'particle_wipe: the caption numbers spin and blur across the frame into his room.'
+  set: bus_interior
+  size: wide
+  camera: static
+  light: 'bus interior at dusk: cold fluorescent strips, fogged windows, city lights smearing past'
+  cast:
+  - who: kirito
+    do:
+    - sit
+    face: normal, level, dash
+    outfit: hoodie
+  - who: commuter
+    do:
+    - turn
+    - stare
+    face: normal, raised, o
+    note: twelve passengers, seeded
+  fx:
+  - sweat_drop
+  - caption_bar
+  - crowd_payoff
+  text: 'SLAPS THIS WEEK: 204'
+  sfx:
+  - umbrella_clatter
+  music: white_bear
+  note: Kirito at the back, centred; passengers in rows facing him.
+  dur_plan: 2.5
+  t0: 22.0
+  audio:
+  - file: n05.mp3
+    start: 16.965
+    end: 18.835
+    at: -2.0
+- id: c05_s016
+  kind: action
+  lines:
+  - Three hundred and twelve slaps in one week.
+  dur: 2.73
+  shot: Medium, static
+  src: his room. A wall calendar, Sunday circled in red; a purple number rolls up beside it to 312. His cheeks puff up like two buns.
+  fx_note: odometer in Kirito purple, locks on 312; cheeks inflate cartoon-style
+  sfx_note: 'odometer ticks, a balloon squeak. - Voice-over: Three hundred and twelve slaps in one week.'
+  transition: 'pan: pan from the calendar to the corkboard.'
+  set: kirito_room
+  size: medium
+  camera: static
+  light: 'his small room at night: one desk lamp, cool blue window, a white wall calendar lit by the lamp'
+  cast:
+  - who: kirito
+    do:
+    - stand
+    - puff_cheeks
+    face: normal, sad, dash
+    outfit: hoodie
+  fx:
+  - odometer
+  text: '312'
+  sfx:
+  - odometer_tick
+  - balloon_squeak
+  music: white_bear
+  note: 'DEVICE: odometer (312). Folded: c05_s017 plays here (prelap 0.5 so "Three hundred and twelve" lands on the lock). Bun cheeks gone by
+    the next shot.'
+  prelap: 0.5
+  dur_plan: 3.9
+  t0: 23.5
+  audio:
+  - file: n05.mp3
+    start: 18.835
+    end: 21.66
+    at: -0.5
+- id: c05_s018
+  kind: narrator
+  lines:
+  - There is one man left who might know what to do.
+  dur: 2.55
+  shot: Close, slow push in
+  src: 'on his corkboard: the old sticky note "GRANDPA · 04-2271-0386", faded, pinned in the middle. Kirito''s hand unpins it; he picks up his
+    phone. Wind chimes start faintly, as if from the other end of the call.'
+  fx_note: none
+  sfx_note: 'a pin pulled, phone dial beeps, wind chimes. - Voice-over: There is one man left who might know what to do.'
+  transition: 'match_cut: the chime on the phone becomes the real wind chimes on grandpa''s porch.'
+  set: kirito_room
+  size: close
+  camera: push_in
+  light: 'his small room at night: one desk lamp, cool blue window, a white wall calendar lit by the lamp'
+  cast:
+  - who: kirito
+    do:
+    - reach
+    - phone
+    face: normal, level, dash
+    outfit: hoodie
+  fx: []
+  text: GRANDPA · 04-2271-0386
+  sfx:
+  - pin_pull
+  - dial_beeps
+  - wind_chimes
+  music: white_bear
+  note: 'ANCHOR callback: the same note from c02_s017, now faded.'
+  dur_plan: 5.0
+  t0: 26.23
+  audio:
+  - file: n05.mp3
+    start: 21.66
+    end: 24.42
+    at: -0.41

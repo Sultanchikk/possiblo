@@ -1,0 +1,954 @@
+- id: c03_s001
+  kind: action
+  lines:
+  - 'Haru: Three girls, Friday. We need one more.'
+  dur: 3.76
+  shot: Medium, static, from inside the kitchen toward the back door
+  src: 'the back door swings open. Haru (spiky hair, orange hoodie) and Ben (huge, gentle, beanie) lean in, Ben''s head ducking under the frame.
+    Haru holds his phone at Kirito''s nose: a group-chat banner "GROUP DATE · FRIDAY · 3 vs 3". He says "Three girls, Friday. We need one more."'
+  fx_note: the phone banner pops in with a bounce
+  sfx_note: 'a phone ping, the door creak, then Haru''s line. - Voice-over: (Haru) Three girls, Friday. We need one more.'
+  transition: 'snap_zoom: snap onto Kirito''s face over the bowl.'
+  set: ramen_shop
+  size: medium
+  camera: static
+  light: 'ramen back door at dusk: warm yellow spill from the kitchen on Kirito, cool blue alley light and a wet-brick glint on the friends; Haru''s
+    phone lights his face white'
+  cast:
+  - who: kirito
+    do:
+    - stand
+    - scrub
+    - turn
+    face: normal, level, dash
+    outfit: ramen_apron
+  - who: haru
+    do:
+    - lean
+    - phone
+    - talk
+    face: happy, raised, smirk
+  - who: ben
+    do:
+    - lean
+    - wave
+    face: happy, level, smile
+  fx:
+  - phone_banner
+  text: GROUP DATE · FRIDAY · 3 vs 3
+  sfx:
+  - phone_ping
+  - door_creak
+  music: comedy_pizzicato
+  note: 'Folded: c03_s002 plays here (lip sync from frame 0). Kirito screen left at the sink, the friends screen right in the doorway; keep this
+    axis through s009.'
+  prelap: 0
+  dur_plan: 3.8
+  t0: 0.0
+  audio:
+  - file: haru_01.mp3
+    start: 0.0
+    end: 1.969
+    at: 0.0
+  - file: haru_01.mp3
+    start: 1.969
+    end: 3.36
+    at: 2.17
+- id: c03_s003
+  kind: dialogue
+  lines:
+  - 'Kirito: I''m washing bowls on Friday.'
+  dur: 2.12
+  shot: Close, static
+  src: Kirito raises a bowl and the brush between his face and the phone like a shield and says it without blinking.
+  fx_note: none
+  sfx_note: 'one squeak of the brush. - Voice-over: (Kirito) I''m washing bowls on Friday.'
+  transition: 'cut_on_motion: Haru pushes the bowl down with one finger; cut on the push.'
+  set: ramen_shop
+  size: close
+  camera: static
+  light: 'ramen shop: warm steam yellow from one bare bulb over the sink, steam glowing, wet tiles shining'
+  cast:
+  - who: kirito
+    do:
+    - talk
+    - hold:bowl_shield
+    face: normal, level, dash
+    outfit: ramen_apron
+  fx: []
+  text: null
+  sfx:
+  - brush_squeak
+  music: comedy_pizzicato
+  note: Painfully formal, upright.
+  dur_plan: 2.5
+  t0: 3.76
+  audio:
+  - file: kirito_02.mp3
+    start: 0.0
+    end: 1.92
+    at: 0.0
+- id: c03_s004
+  kind: dialogue
+  lines:
+  - 'Ben: You said that about Christmas.'
+  dur: 2.04
+  shot: Close, static
+  src: 'Ben gently holds up his own phone: a photo of Kirito at this sink in a Santa hat, scrubbing bowls, alone.'
+  fx_note: a tiny tinsel twinkle on the photo
+  sfx_note: 'a jingle-bell tinkle. - Voice-over: (Ben) You said that about Christmas.'
+  transition: 'pull_out: pull out to the whole kitchen.'
+  set: ramen_shop
+  size: close
+  camera: static
+  light: 'ramen back door at dusk: warm yellow spill from the kitchen on Kirito, cool blue alley light and a wet-brick glint on the friends; Haru''s
+    phone lights his face white'
+  cast:
+  - who: ben
+    do:
+    - phone
+    - talk
+    face: normal, sad, smile
+  fx: []
+  text: null
+  sfx:
+  - jingle_bell
+  music: comedy_pizzicato
+  note: The Santa-hat photo is the joke; keep it readable on a phone.
+  dur_plan: 2.5
+  t0: 5.88
+  audio:
+  - file: ben_01.mp3
+    start: 0.0
+    end: 1.84
+    at: 0.0
+- id: c03_s005
+  kind: narrator
+  lines:
+  - You took this job so you would never have a free evening.
+  dur: 3.1
+  shot: Wide, slow pull out
+  src: 'the whole small shop: on the wall a whiteboard shift plan, Monday to Sunday, every evening slot says KIRITO in marker. The chef taps it
+    with the ladle and shrugs. Kirito keeps scrubbing.'
+  fx_note: none
+  sfx_note: 'ladle tap, water. - Voice-over: You took this job so you would never have a free evening.'
+  transition: 'crane: crane up from the board to the bowl mountain.'
+  set: ramen_shop
+  size: wide
+  camera: pull_out
+  light: 'ramen shop: warm steam yellow from one bare bulb over the sink, steam glowing, wet tiles shining'
+  cast:
+  - who: kirito
+    do:
+    - scrub
+    face: normal, level, dash
+    outfit: ramen_apron
+  - who: chef
+    do:
+    - point:ladle
+    - shrug
+    face: normal, raised, dash
+  - who: haru
+    do:
+    - lean
+    face: normal, frown, dash
+  - who: ben
+    do:
+    - lean
+    face: normal, level, dash
+  fx: []
+  text: MON KIRITO · TUE KIRITO · WED KIRITO · THU KIRITO · FRI KIRITO · SAT KIRITO · SUN KIRITO
+  sfx:
+  - ladle_tap
+  - water_run
+  music: comedy_pizzicato
+  note: Shift board text big and readable.
+  dur_plan: 5.4
+  t0: 7.92
+  audio:
+  - file: n03.mp3
+    start: 0.0
+    end: 3.1
+    at: 0.0
+- id: c03_s006
+  kind: narrator
+  lines:
+  - You have washed eleven thousand bowls.
+  dur: 2.54
+  shot: Wide, crane up
+  src: the clean-bowl tower behind him, taller than the room's shelf, stacked to the ceiling. A purple number rolls up beside it.
+  fx_note: odometer in Kirito purple rolls 0 → 11,000 beside the tower and locks on "thousand"
+  sfx_note: 'odometer ticks, one bowl clink at the top. - Voice-over: You have washed eleven thousand bowls.'
+  transition: 'tilt_cut: tilt down the tower back to a single bowl in his hands.'
+  set: ramen_shop
+  size: wide
+  camera: crane
+  light: 'ramen shop: warm steam yellow from one bare bulb over the sink, steam glowing, wet tiles shining'
+  cast:
+  - who: kirito
+    do:
+    - stand
+    - stack_bowl
+    face: normal, level, smile
+    outfit: ramen_apron
+  fx:
+  - odometer
+  text: 11,000
+  sfx:
+  - odometer_tick
+  - bowl_clink
+  music: comedy_pizzicato
+  note: 'DEVICE: odometer (11,000 bowls).'
+  dur_plan: 2.9
+  t0: 11.02
+  audio:
+  - file: n03.mp3
+    start: 3.1
+    end: 5.64
+    at: 0.0
+- id: c03_s007
+  kind: narrator
+  lines:
+  - Not one of them has asked for your number.
+  dur: 2.1
+  shot: Close, static
+  src: Kirito holds a clean bowl up at eye level and looks into it. Silence. One drip falls from the rim. He nods, satisfied, and sets it down.
+  fx_note: none
+  sfx_note: 'a single drip "plink". - Voice-over: Not one of them has asked for your number.'
+  transition: 'whip_pan: whip-pan to Haru.'
+  set: ramen_shop
+  size: close
+  camera: static
+  light: 'ramen shop: warm steam yellow from one bare bulb over the sink, steam glowing, wet tiles shining'
+  cast:
+  - who: kirito
+    do:
+    - hold:bowl
+    - stare
+    - nod
+    face: normal, level, dash
+    outfit: ramen_apron
+  fx: []
+  text: null
+  sfx:
+  - drip
+  music: comedy_pizzicato
+  note: The bowl is framed like a date across a table.
+  dur_plan: 4.1
+  t0: 13.56
+  audio:
+  - file: n03.mp3
+    start: 5.64
+    end: 7.74
+    at: -0.0
+- id: c03_s008
+  kind: narrator
+  lines:
+  - Haru says that is the problem.
+  dur: 1.75
+  shot: Medium, static
+  src: Haru, leaning in the doorway, points his phone at Kirito like an accusing finger and sighs; Ben nods behind him.
+  fx_note: none
+  sfx_note: 'Haru''s sigh. - Voice-over: Haru says that is the problem.'
+  transition: 'whip_pan: whip back to Kirito.'
+  set: ramen_shop
+  size: medium
+  camera: static
+  light: 'ramen back door at dusk: warm yellow spill from the kitchen on Kirito, cool blue alley light and a wet-brick glint on the friends; Haru''s
+    phone lights his face white'
+  cast:
+  - who: haru
+    do:
+    - point:phone
+    face: normal, frown, frown
+  - who: ben
+    do:
+    - nod
+    face: normal, sad, dash
+  fx: []
+  text: null
+  sfx:
+  - sigh
+  music: comedy_pizzicato
+  note: Same axis as c03_s001.
+  dur_plan: 2.9
+  t0: 15.66
+  audio:
+  - file: n03.mp3
+    start: 7.74
+    end: 9.485
+    at: 0.0
+- id: c03_s009
+  kind: narrator
+  lines:
+  - You say that is the plan.
+  dur: 1.75
+  shot: Close, static
+  src: Kirito places the bowl on top of the tower with a precise click and allows himself a tiny proud smile. Ben gets a sweat drop.
+  fx_note: sweat_drop on Ben
+  sfx_note: 'a precise "click", pizzicato button. - Voice-over: You say that is the plan.'
+  transition: 'match_cut: the round bowl rim becomes the round café wall clock.'
+  set: ramen_shop
+  size: close
+  camera: static
+  light: 'ramen shop: warm steam yellow from one bare bulb over the sink, steam glowing, wet tiles shining'
+  cast:
+  - who: kirito
+    do:
+    - stack_bowl
+    - smile
+    face: normal, level, smile
+    outfit: ramen_apron
+  - who: ben
+    do:
+    - stare
+    face: normal, raised, dash
+  fx:
+  - sweat_drop
+  text: null
+  sfx:
+  - click
+  - pizzicato_button
+  music: comedy_pizzicato
+  note: Ben in the soft background right.
+  dur_plan: 2.9
+  t0: 17.41
+  audio:
+  - file: n03.mp3
+    start: 9.485
+    end: 11.235
+    at: -0.0
+- id: c03_s010
+  kind: action
+  lines: []
+  dur: 1.4
+  shot: Wide, static from inside the café
+  src: Friday, a bright café. Haru pushes Kirito through the door; three girls wave from a table. Kirito sits down and raises a menu like a shield;
+    the wall clock spins.
+  fx_note: the clock hands spin; light outside the window shifts toward evening
+  sfx_note: 'café chatter, door bell, a clock whirring. - Voice-over: (silent, the next line prelaps)'
+  transition: 'paper_flap: the menu flips closed into a phone screen.'
+  set: cafe_groupdate
+  size: wide
+  camera: static
+  light: 'bright café: big window daylight from the left, warm pendant lamps over the table, pastel walls; through the window the street goes
+    from late afternoon to night over the scene'
+  cast:
+  - who: kirito
+    do:
+    - walk
+    - sit
+    - hold:menu_shield
+    face: normal, level, dash
+    outfit: hoodie
+  - who: haru
+    do:
+    - push
+    face: happy, raised, smirk
+  - who: ben
+    do:
+    - walk
+    - wave
+    face: happy, level, smile
+  - who: cafe_girl
+    do:
+    - sit
+    - wave
+    face: happy, level, smile
+    note: three, seeded, everyday clothes
+  fx: []
+  text: null
+  sfx:
+  - cafe_chatter
+  - door_bell
+  - clock_whirr
+  music: comedy_pizzicato
+  note: Kirito in the hoodie from here to the end of the chunk.
+  dur_plan: 2.0
+  t0: 19.16
+- id: c03_s011
+  kind: narrator
+  lines:
+  - So on Friday, Haru tells you it is a study group.
+  dur: 1.59
+  shot: Insert -> medium, static
+  src: 'insert: Haru''s text on Kirito''s phone, "STUDY GROUP · FRI 7PM · bring books". Cut within the shot to Kirito outside the café door hugging
+    a tall stack of textbooks, eager and upright.'
+  fx_note: the text bubble pops
+  sfx_note: 'phone chime. - Voice-over: So on Friday, Haru tells you it is a study group.'
+  transition: 'push_through: the café door opens toward the lens.'
+  set: cafe_groupdate
+  size: insert
+  camera: static
+  light: 'bright café: big window daylight from the left, warm pendant lamps over the table, pastel walls; through the window the street goes
+    from late afternoon to night over the scene'
+  cast:
+  - who: kirito
+    do:
+    - stand
+    - hold:textbooks
+    face: happy, raised, smile
+    outfit: hoodie
+  fx:
+  - phone_banner
+  text: STUDY GROUP · FRI 7PM · bring books
+  sfx:
+  - phone_chime
+  music: comedy_pizzicato
+  note: A small time-back beat before s012.
+  dur_plan: 5.0
+  t0: 20.56
+  audio:
+  - file: n03.mp3
+    start: 11.235
+    end: 14.225
+    at: -1.4
+- id: c03_s012
+  kind: narrator
+  lines:
+  - There are three girls and no books.
+  dur: 2.43
+  shot: Wide, static
+  src: 'reverse: the table of six. Three girls with milkshakes wave. The textbooks slide out of Kirito''s arms one by one and thud to the floor.
+    Haru grins, Ben gives a small wave.'
+  fx_note: none
+  sfx_note: 'three book thuds. - Voice-over: There are three girls and no books.'
+  transition: 'snap_zoom: snap into Kirito behind his menu.'
+  set: cafe_groupdate
+  size: wide
+  camera: static
+  light: 'bright café: big window daylight from the left, warm pendant lamps over the table, pastel walls; through the window the street goes
+    from late afternoon to night over the scene'
+  cast:
+  - who: kirito
+    do:
+    - stand
+    - drop:textbooks
+    face: normal, raised, o
+    outfit: hoodie
+  - who: cafe_girl
+    do:
+    - sit
+    - wave
+    face: happy, level, smile
+  - who: haru
+    do:
+    - sit
+    - smile
+    face: happy, raised, smirk
+  - who: ben
+    do:
+    - sit
+    - wave
+    face: happy, level, smile
+  fx: []
+  text: null
+  sfx:
+  - book_thud
+  music: comedy_pizzicato
+  note: 'Three girls readable at a glance: seeded colours.'
+  dur_plan: 3.3
+  t0: 22.15
+  audio:
+  - file: n03.mp3
+    start: 14.225
+    end: 16.655
+    at: -0.0
+- id: c03_s013
+  kind: narrator
+  lines:
+  - You read the menu for two hours.
+  dur: 2.12
+  shot: Medium, static, locked-off time-lapse
+  src: 'Kirito holds the menu up in front of his face. Around him the table lives at time-lapse speed: drinks come and go, girls chat, laugh,
+    check phones; the wall clock spins two full turns; the window goes from day to night. Kirito does not move.'
+  fx_note: time-lapse blur on everyone but him
+  sfx_note: 'time-lapse chatter, clock whirr. - Voice-over: You read the menu for two hours.'
+  transition: 'push_in: push over his shoulder onto the menu.'
+  set: cafe_groupdate
+  size: medium
+  camera: static
+  light: 'bright café: big window daylight from the left, warm pendant lamps over the table, pastel walls; through the window the street goes
+    from late afternoon to night over the scene'
+  cast:
+  - who: kirito
+    do:
+    - sit
+    - hold:menu_shield
+    face: normal, level, dash
+    outfit: hoodie
+  - who: cafe_girl
+    do:
+    - sit
+    - talk
+    - laugh
+    face: happy, level, smile
+  - who: haru
+    do:
+    - sit
+    - talk
+    face: happy, raised, smirk
+  - who: ben
+    do:
+    - sit
+    - chopsticks_eat:straw
+    face: normal, level, dash
+  fx:
+  - timelapse
+  text: null
+  sfx:
+  - cafe_chatter
+  - clock_whirr
+  music: comedy_pizzicato
+  note: He is the only still thing in the frame.
+  dur_plan: 3.3
+  t0: 24.58
+  audio:
+  - file: n03.mp3
+    start: 16.655
+    end: 18.78
+    at: -0.0
+- id: c03_s014
+  kind: narrator
+  lines:
+  - It has nine items.
+  dur: 1.77
+  shot: Insert, over the shoulder
+  src: 'the menu: nine items. His finger traces down them; beside each item a neat pencil tally of how many times he has read it.'
+  fx_note: none
+  sfx_note: 'finger whisper on paper. - Voice-over: It has nine items.'
+  transition: 'tilt_cut: tilt up from the menu to the table.'
+  set: cafe_groupdate
+  size: insert
+  camera: static
+  light: 'bright café: big window daylight from the left, warm pendant lamps over the table, pastel walls; through the window the street goes
+    from late afternoon to night over the scene'
+  cast:
+  - who: kirito
+    do:
+    - point:menu
+    face: normal, level, dash
+    outfit: hoodie
+    note: only his finger
+  fx: []
+  text: MENU · 9 items, a pencil tally beside each
+  sfx:
+  - paper_whisper
+  music: comedy_pizzicato
+  note: Nine items, countable.
+  dur_plan: 2.1
+  t0: 26.7
+  audio:
+  - file: n03.mp3
+    start: 18.78
+    end: 20.345
+    at: 0.0
+- id: c03_s015
+  kind: dialogue
+  lines:
+  - 'Haru: You ordered water. By pointing.'
+  dur: 3.28
+  shot: Medium two-shot, static
+  src: a glass of water sits in front of Kirito; his finger is still pointing at "WATER" on the menu. Haru, beside him, says it flat. The three
+    girls get one shared sweat drop.
+  fx_note: sweat_drop over the girls
+  sfx_note: 'an ice cube clink. - Voice-over: (Haru) You ordered water. By pointing.'
+  transition: 'particle_wipe: three split-screen panels slide in over the café.'
+  set: cafe_groupdate
+  size: medium
+  camera: static
+  light: 'bright café: big window daylight from the left, warm pendant lamps over the table, pastel walls; through the window the street goes
+    from late afternoon to night over the scene'
+  cast:
+  - who: haru
+    do:
+    - talk
+    face: normal, level, dash
+  - who: kirito
+    do:
+    - sit
+    - point:menu
+    face: normal, level, dash
+    outfit: hoodie
+  - who: cafe_girl
+    do:
+    - sit
+    - stare
+    face: normal, raised, dash
+  fx:
+  - sweat_drop
+  text: null
+  sfx:
+  - ice_clink
+  music: comedy_pizzicato
+  note: Haru screen right.
+  dur_plan: 2.5
+  t0: 28.47
+  audio:
+  - file: haru_02.mp3
+    start: 0.0
+    end: 1.531
+    at: 0.0
+  - file: haru_02.mp3
+    start: 1.531
+    end: 2.88
+    at: 1.73
+- id: c03_s016
+  kind: action
+  lines: []
+  dur: 1.4
+  shot: Split screen, three panels sliding in
+  src: 'three panels slide in side by side. Bus stop: a girl taps his shoulder, he spins and sprints off. Class: a classmate waves, he dives behind
+    a vending machine. Street: a girl drops her glove, he hands it back with his eyes shut and walks into a lamp post.'
+  fx_note: speed_lines and a dust_ghost in panel one; the panels slide in with swooshes
+  sfx_note: 'three whooshes, a vending-machine thunk, a lamp-post bong. - Voice-over: (silent, the next line prelaps)'
+  transition: 'snap_zoom: the first panel snaps to full frame.'
+  set: bus_stop
+  size: wide
+  camera: static
+  light: 'city day, light overcast: soft top light, wet pavement reflections, everyday colour'
+  cast:
+  - who: kirito
+    do:
+    - sprint_away
+    - hide
+    - walk_blind
+    face: normal, raised, o
+    outfit: hoodie
+    note: one Kirito per panel
+  - who: girl_busstop
+    do:
+    - tap_shoulder
+    face: normal, level, smile
+  - who: girl_class
+    do:
+    - wave
+    face: happy, level, smile
+  - who: girl_glove
+    do:
+    - drop:glove
+    - reach
+    face: normal, raised, o
+  fx:
+  - speed_lines
+  - dust_ghost
+  - swoosh
+  text: null
+  sfx:
+  - whoosh
+  - vending_thunk
+  - lamp_post_bong
+  music: comedy_pizzicato
+  note: 'Sets per panel: bus_stop, classroom_hall, street_lamp. Each panel is a 3D shot; all three escapes play at once.'
+  dur_plan: 2.0
+  t0: 31.75
+- id: c03_s017
+  kind: narrator
+  lines:
+  - The girl at the bus stop wanted to know the time.
+  dur: 1.5
+  shot: Medium, static
+  src: 'panel one full frame: the girl at the bus stop holds up her watchless wrist and taps it, asking; Kirito''s dust ghost hangs in front of
+    her, then blows apart. She shrugs and checks her phone instead.'
+  fx_note: dust_ghost dissolves
+  sfx_note: 'wind, a bus hiss. - Voice-over: The girl at the bus stop wanted to know the time.'
+  transition: 'whip_pan: whip to panel two.'
+  set: bus_stop
+  size: medium
+  camera: static
+  light: 'bus stop, grey afternoon: soft overcast top light, the shelter glass reflecting the street; white chalk pops on the dark wall'
+  cast:
+  - who: girl_busstop
+    do:
+    - point:wrist
+    - shrug
+    - phone
+    face: normal, raised, o
+  fx:
+  - dust_ghost
+  text: null
+  sfx:
+  - wind
+  - bus_hiss
+  music: comedy_pizzicato
+  note: The chalk tally on the bus-stop wall is already visible, soft, behind her (paid off in s020).
+  dur_plan: 5.0
+  t0: 33.15
+  audio:
+  - file: n03.mp3
+    start: 20.345
+    end: 22.62
+    at: -1.4
+- id: c03_s018
+  kind: narrator
+  lines:
+  - The girl in class said hi.
+  dur: 1.5
+  shot: Medium, static
+  src: 'panel two full frame: the classmate still waves "hi" with a small smile at the vending machine; only Kirito''s sneakers poke out behind
+    it. The machine drops a can: thunk.'
+  fx_note: none
+  sfx_note: 'a can thunk. - Voice-over: The girl in class said hi.'
+  transition: 'whip_pan: whip to panel three.'
+  set: classroom_hall
+  size: medium
+  camera: static
+  light: 'school corridor: bright fluorescent top light, window daylight on the floor'
+  cast:
+  - who: girl_class
+    do:
+    - wave
+    face: happy, level, smile
+  - who: kirito
+    do:
+    - hide
+    face: closed, frown, dash
+    outfit: hoodie
+    note: only his feet
+  fx: []
+  text: null
+  sfx:
+  - can_thunk
+  music: comedy_pizzicato
+  note: She keeps smiling, unbothered.
+  dur_plan: 2.9
+  t0: 34.65
+  audio:
+  - file: n03.mp3
+    start: 22.62
+    end: 24.285
+    at: -0.62
+- id: c03_s019
+  kind: narrator
+  lines:
+  - The girl with the glove said thank you.
+  dur: 1.58
+  shot: Medium, static
+  src: 'panel three full frame: the girl holds her returned glove and says thank you to his back. Kirito, eyes shut, walks straight into a lamp
+    post; it rings like a gong and wobbles.'
+  fx_note: impact_frame (2 frames) on the post; tiny stars
+  sfx_note: 'a lamp-post bong. - Voice-over: The girl with the glove said thank you.'
+  transition: 'whip_pan: whip back to the bus stop wall.'
+  set: street_lamp
+  size: medium
+  camera: static
+  light: 'city day, light overcast: soft top light, wet pavement reflections, everyday colour'
+  cast:
+  - who: girl_glove
+    do:
+    - hold:glove
+    - smile
+    face: happy, level, smile
+  - who: kirito
+    do:
+    - walk_blind
+    - bump
+    face: closed, raised, o
+    outfit: hoodie
+  fx:
+  - impact_frame
+  text: null
+  sfx:
+  - lamp_post_bong
+  music: comedy_pizzicato
+  note: Cartoon bonk, no pain beat; he walks on.
+  dur_plan: 3.7
+  t0: 36.15
+  audio:
+  - file: n03.mp3
+    start: 24.285
+    end: 26.32
+    at: -0.46
+- id: c03_s020
+  kind: action
+  lines:
+  - Forty-seven escapes this year.
+  dur: 1.82
+  shot: Insert, static
+  src: 'the chalk tally on the bus-stop wall counts up mark by mark like an odometer; a purple number rolls beside it and locks: 47.'
+  fx_note: odometer in Kirito purple rolls to 47 on "Forty-seven"; chalk marks appear in groups of five
+  sfx_note: 'a tick per mark. - Voice-over: Forty-seven escapes this year.'
+  transition: 'pan: pan right along the wall.'
+  set: bus_stop
+  size: insert
+  camera: static
+  light: 'bus stop, grey afternoon: soft overcast top light, the shelter glass reflecting the street; white chalk pops on the dark wall'
+  cast:
+  - who: kirito
+    do:
+    - write:chalk
+    face: normal, level, dash
+    outfit: hoodie
+    note: only his hand adds the last mark
+  fx:
+  - odometer
+  - chalk_text
+  text: '47'
+  sfx:
+  - odometer_tick
+  - chalk_tick
+  music: comedy_pizzicato
+  note: 'DEVICE: odometer (47). Folded: c03_s021 plays here; prelap 0.5 so "Forty-seven" lands on the lock.'
+  prelap: 0.5
+  dur_plan: 2.4
+  t0: 37.73
+  audio:
+  - file: n03.mp3
+    start: 26.32
+    end: 28.14
+    at: -0.0
+- id: c03_s022
+  kind: narrator
+  lines:
+  - Zero conversations.
+  dur: 1.64
+  shot: Insert, static
+  src: next to the tally, a second chalk heading "TALKS" with one lonely "0" under it. A pigeon pecks at it.
+  fx_note: none
+  sfx_note: 'a pigeon coo. - Voice-over: Zero conversations.'
+  transition: 'pull_out: pull out to Kirito at the shelter.'
+  set: bus_stop
+  size: insert
+  camera: pan
+  light: 'bus stop, grey afternoon: soft overcast top light, the shelter glass reflecting the street; white chalk pops on the dark wall'
+  cast:
+  - who: birds
+    do:
+    - peck
+    face: normal, level, none
+    note: one pigeon
+  fx:
+  - chalk_text
+  text: TALKS · 0
+  sfx:
+  - pigeon_coo
+  music: comedy_pizzicato
+  note: Same wall as s020.
+  dur_plan: 1.2
+  t0: 39.55
+  audio:
+  - file: n03.mp3
+    start: 28.14
+    end: 29.78
+    at: -0.0
+- id: c03_s023
+  kind: narrator
+  lines:
+  - Your father would call this a disaster.
+  dur: 2.09
+  shot: Medium, static
+  src: Kirito at the bus shelter; in the shelter glass his reflection becomes, for six frames, his father in sunglasses, both hands on his face
+    in horror.
+  fx_note: a glass shimmer on the swap
+  sfx_note: 'a sax "wah-wah". - Voice-over: Your father would call this a disaster.'
+  transition: 'cut_on_motion: Kirito turns from the glass.'
+  set: bus_stop
+  size: medium
+  camera: static
+  light: 'bus stop, grey afternoon: soft overcast top light, the shelter glass reflecting the street; white chalk pops on the dark wall'
+  cast:
+  - who: kirito
+    do:
+    - stand
+    - stare
+    face: normal, level, dash
+    outfit: hoodie
+  - who: father
+    do:
+    - facepalm
+    face: closed, sad, o
+    note: reflection only
+  fx: []
+  text: null
+  sfx:
+  - sax_wah
+  music: comedy_pizzicato
+  note: The father is a reflection gag, 6 frames.
+  dur_plan: 3.3
+  t0: 41.19
+  audio:
+  - file: n03.mp3
+    start: 29.78
+    end: 31.875
+    at: -0.0
+- id: c03_s024
+  kind: narrator
+  lines:
+  - You call it a perfect record.
+  dur: 1.87
+  shot: Close, static
+  src: Kirito underlines the 47 with a neat chalk line, dusts his hands, and stands up straight with a small proud smile.
+  fx_note: chalk dust puff
+  sfx_note: 'a chalk swipe, pizzicato button. - Voice-over: You call it a perfect record.'
+  transition: 'crane: crane up out of the shelter into the rain.'
+  set: bus_stop
+  size: close
+  camera: static
+  light: 'bus stop, grey afternoon: soft overcast top light, the shelter glass reflecting the street; white chalk pops on the dark wall'
+  cast:
+  - who: kirito
+    do:
+    - write:chalk
+    - stand
+    - smile
+    face: normal, level, smile
+    outfit: hoodie
+  fx:
+  - chalk_text
+  text: null
+  sfx:
+  - chalk_swipe
+  - pizzicato_button
+  music: comedy_pizzicato
+  note: Upright, proud.
+  dur_plan: 2.9
+  t0: 43.28
+  audio:
+  - file: n03.mp3
+    start: 31.875
+    end: 33.745
+    at: 0.0
+- id: c03_s025
+  kind: narrator
+  lines:
+  - Then, on a Tuesday, the record meets a girl who is not looking where she is going.
+  dur: 4.95
+  shot: Extreme wide crane -> track
+  src: 'part one (0-3.5 s): crane up over wet rooftops in the rain; a shop chalkboard reads "TUESDAY SPECIAL". Part two (3.5-7.4 s): the camera
+    drops into a crossing of black umbrellas and tracks one yellow raincoat moving fast against the flow, a phone glow under the hood.'
+  fx_note: rain
+  sfx_note: 'rain rising, a crossing beeper fades in. - Voice-over: Then, on a Tuesday, the record meets a girl who is not looking where she is
+    going.'
+  transition: 'whip_pan: whip-pan following the yellow raincoat into c04_s001.'
+  set: city_crossing
+  size: extreme_wide
+  camera: crane -> track
+  light: blue-grey rain, overcast top light, sodium street lamps and shop signs in the wet asphalt; her yellow raincoat is the warmest thing in
+    frame
+  cast:
+  - who: yuna
+    do:
+    - walk
+    - phone
+    face: normal, level, dash
+    note: 'city: yellow raincoat, face hidden under the hood, notebooks under one arm'
+  - who: commuter
+    do:
+    - walk
+    face: normal, level, dash
+    note: crowd with black umbrellas
+  fx:
+  - rain
+  text: TUESDAY SPECIAL
+  sfx:
+  - rain
+  - crossing_beeper
+  music: rain_city
+  note: Yuna's face is not shown yet (reveal c04_s002). Music changes on the word "Tuesday".
+  dur_plan: 7.4
+  t0: 45.15
+  audio:
+  - file: n03.mp3
+    start: 33.745
+    end: 38.49
+    at: 0.0

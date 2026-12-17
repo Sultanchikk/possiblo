@@ -1,0 +1,749 @@
+- id: c06_s001
+  kind: action
+  lines: []
+  dur: 1.4
+  shot: Wide, static, from the garden
+  src: a tiny old house with a garden of bonsai. Grandpa, small, bald, white eyebrows like clouds, trims a bonsai with tiny scissors. Kirito,
+    in the hoodie, kneels formally on the porch, waiting.
+  fx_note: leaves drifting
+  sfx_note: 'snip, snip, wind chimes. - Voice-over: (silent, the next line prelaps)'
+  transition: 'push_in: push onto grandpa.'
+  set: grandpa_house
+  size: wide
+  camera: static
+  light: 'grandpa house: soft green morning through paper screens, dappled leaf shadows from the bonsai garden, warm wood bounce, wind chimes
+    catching glints'
+  cast:
+  - who: grandpa
+    do:
+    - kneel
+    - trim_bonsai
+    face: happy, level, smile
+  - who: kirito
+    do:
+    - kneel
+    face: normal, level, dash
+    outfit: hoodie
+  fx:
+  - leaves
+  text: null
+  sfx:
+  - snip
+  - wind_chimes
+  music: temple_calm
+  note: Same house as c02_s020, older. The wooden prayer beads are on grandpa's wrist (given away in s011).
+  dur_plan: 2.0
+  t0: 0.0
+- id: c06_s002
+  kind: narrator
+  lines:
+  - Your grandfather.
+  dur: 1.5
+  shot: Close, static
+  src: 'grandpa''s face over the bonsai: the cloud eyebrows rise, one tiny snip.'
+  fx_note: none
+  sfx_note: 'snip. - Voice-over: Your grandfather.'
+  transition: 'tilt_cut: tilt down to his hands.'
+  set: grandpa_house
+  size: close
+  camera: static
+  light: 'grandpa house: soft green morning through paper screens, dappled leaf shadows from the bonsai garden, warm wood bounce, wind chimes
+    catching glints'
+  cast:
+  - who: grandpa
+    do:
+    - trim_bonsai
+    face: happy, raised, smile
+  fx: []
+  text: null
+  sfx:
+  - snip
+  music: temple_calm
+  note: Warm, sly.
+  dur_plan: 1.2
+  t0: 1.4
+  audio:
+  - file: n06.mp3
+    start: 0.0
+    end: 1.125
+    at: -1.4
+- id: c06_s003
+  kind: narrator
+  lines:
+  - Fifty years with one wife.
+  dur: 1.5
+  shot: Insert, static
+  src: 'his left hand on the bonsai pot: one thin gold wedding ring, worn smooth. His thumb turns it once, a habit.'
+  fx_note: a soft glint
+  sfx_note: 'a tiny ring click on the pot. - Voice-over: Fifty years with one wife.'
+  transition: 'pan: pan along the porch to the bonsai.'
+  set: grandpa_house
+  size: insert
+  camera: static
+  light: 'grandpa house: soft green morning through paper screens, dappled leaf shadows from the bonsai garden, warm wood bounce, wind chimes
+    catching glints'
+  cast:
+  - who: grandpa
+    do:
+    - touch:ring
+    face: happy, level, smile
+    note: only his hand
+  fx: []
+  text: null
+  sfx:
+  - ring_click
+  music: temple_calm
+  note: 'Do NOT show grandma''s face here: the face under the thumb (s011) pays off in c11_s018.'
+  dur_plan: 2.5
+  t0: 2.9
+  audio:
+  - file: n06.mp3
+    start: 1.125
+    end: 3.14
+    at: -1.77
+- id: c06_s004
+  kind: narrator
+  lines:
+  - One bonsai.
+  dur: 1.5
+  shot: Medium, static
+  src: the single ancient bonsai on the porch rail; grandpa winks at it.
+  fx_note: none
+  sfx_note: 'wind chimes. - Voice-over: One bonsai.'
+  transition: 'tilt_cut: tilt down to the step.'
+  set: grandpa_house
+  size: medium
+  camera: static
+  light: 'grandpa house: soft green morning through paper screens, dappled leaf shadows from the bonsai garden, warm wood bounce, wind chimes
+    catching glints'
+  cast:
+  - who: grandpa
+    do:
+    - wink_smooth
+    face: blink, raised, smile
+  fx: []
+  text: null
+  sfx:
+  - wind_chimes
+  music: temple_calm
+  note: He winks like the father did, but at a tree (one is enough).
+  dur_plan: 1.2
+  t0: 4.4
+  audio:
+  - file: n06.mp3
+    start: 3.14
+    end: 4.16
+    at: -1.26
+- id: c06_s005
+  kind: narrator
+  lines:
+  - One pair of shoes.
+  dur: 1.5
+  shot: Insert, static
+  src: one pair of worn wooden sandals on the stone step, mended many times; next to them, Kirito's sneakers, perfectly parallel.
+  fx_note: none
+  sfx_note: 'a sandal tap. - Voice-over: One pair of shoes.'
+  transition: 'tilt_cut: tilt up from the sneakers to Kirito.'
+  set: grandpa_house
+  size: insert
+  camera: static
+  light: 'grandpa house: soft green morning through paper screens, dappled leaf shadows from the bonsai garden, warm wood bounce, wind chimes
+    catching glints'
+  cast:
+  - who: kirito
+    do:
+    - kneel
+    face: normal, level, dash
+    outfit: hoodie
+    note: only the shoes; Kirito's knees at the frame top
+  fx: []
+  text: null
+  sfx:
+  - wood_tap
+  music: temple_calm
+  note: Countable "one".
+  dur_plan: 2.1
+  t0: 5.9
+  audio:
+  - file: n06.mp3
+    start: 4.16
+    end: 5.385
+    at: -1.74
+- id: c06_s006
+  kind: dialogue
+  lines:
+  - 'Kirito: Grandpa, I can''t stop thinking about a girl.'
+  dur: 3.4
+  shot: Medium two-shot, static
+  src: Kirito kneels formally and says it. On "girl" his cheeks glow and his right hand jerks up toward his cheek; his left hand grabs the right
+    wrist and pulls it down to his knee.
+  fx_note: blush_glow on "girl"
+  sfx_note: 'wind chimes stop. - Voice-over: (Kirito) Grandpa, I can''t stop thinking about a girl.'
+  transition: 'snap_zoom: snap into grandpa''s reaction.'
+  set: grandpa_house
+  size: medium
+  camera: static
+  light: 'grandpa house: soft green morning through paper screens, dappled leaf shadows from the bonsai garden, warm wood bounce, wind chimes
+    catching glints'
+  cast:
+  - who: kirito
+    do:
+    - kneel
+    - talk
+    - hold_still_trembling
+    face: normal, sad, dash
+    outfit: hoodie
+  - who: grandpa
+    do:
+    - kneel
+    - trim_bonsai
+    face: happy, level, smile
+  fx:
+  - blush_glow
+  text: null
+  sfx:
+  - wind_chimes_stop
+  music: temple_calm
+  note: 'ANCHOR 1: the slap hand held down by the other hand (an early rhyme of c12_s006, where it goes to his lap on its own). Kirito left, grandpa
+    right.'
+  dur_plan: 3.7
+  t0: 7.4
+  audio:
+  - file: kirito_03.mp3
+    start: 0.0
+    end: 3.2
+    at: 0.0
+- id: c06_s007
+  kind: dialogue
+  lines:
+  - 'Grandpa: Ah. Your face told me.'
+  dur: 2.72
+  shot: Close, static
+  src: grandpa looks up, studies Kirito's faintly glowing cheeks (and a faint old handprint), and smiles slyly.
+  fx_note: none
+  sfx_note: 'a soft chuckle. - Voice-over: (Grandpa) Ah. Your face told me.'
+  transition: 'cut_on_motion: grandpa reaches for the drawer.'
+  set: grandpa_house
+  size: close
+  camera: static
+  light: 'grandpa house: soft green morning through paper screens, dappled leaf shadows from the bonsai garden, warm wood bounce, wind chimes
+    catching glints'
+  cast:
+  - who: grandpa
+    do:
+    - talk
+    - smile
+    face: happy, raised, smirk
+  fx: []
+  text: null
+  sfx:
+  - chuckle
+  music: temple_calm
+  note: Over-the-shoulder on Kirito's cheek, soft.
+  dur_plan: 2.5
+  t0: 10.8
+  audio:
+  - file: grandpa_01.mp3
+    start: 0.0
+    end: 0.746
+    at: 0.0
+  - file: grandpa_01.mp3
+    start: 0.746
+    end: 2.32
+    at: 0.95
+- id: c06_s008
+  kind: action
+  lines: []
+  dur: 1.4
+  shot: Insert, top-down, static
+  src: 'grandpa pulls open the drawer of the low table (the same drawer: the father''s comb still lies inside) and lifts out an old sepia photo:
+    a young man with a shaved head, grey robe, prayer beads, standing alone at the top of an endless stone staircase on a misty mountain.'
+  fx_note: sepia photo with soft vignette
+  sfx_note: 'a drawer creak, a soft gong. - Voice-over: (silent, the next line prelaps)'
+  transition: 'push_in: push into the photo until it fills the frame.'
+  set: grandpa_house
+  size: insert
+  camera: static
+  light: 'grandpa house: soft green morning through paper screens, dappled leaf shadows from the bonsai garden, warm wood bounce, wind chimes
+    catching glints'
+  cast:
+  - who: grandpa
+    do:
+    - open_drawer
+    - hold:photo
+    face: happy, level, smile
+    note: only his hands
+  fx:
+  - sepia
+  text: null
+  sfx:
+  - drawer_creak
+  - gong_soft
+  music: temple_calm
+  note: 'ANCHOR 7 PLANT (the photo): young grandpa stands on the right third, full figure, step "1000" carved at his feet, the temple gate behind;
+    the LEFT THIRD is empty mist (in c12_s028 the dissolve lands on the same photo with young grandma in that space). Keep exact framing for the
+    payoff. ANCHOR 8: the comb visible in the drawer, missing tooth.'
+  dur_plan: 2.0
+  t0: 13.52
+- id: c06_s009
+  kind: narrator
+  lines:
+  - The young monk in the photo is him.
+  dur: 1.5
+  shot: Close, static, match
+  src: the photo held beside grandpa's face at the same angle; grandpa does the young monk's pose and his ears go a little red.
+  fx_note: a soft glow on his ears
+  sfx_note: 'a gong tail. - Voice-over: The young monk in the photo is him.'
+  transition: 'cut_on_motion: he taps the photo.'
+  set: grandpa_house
+  size: close
+  camera: static
+  light: 'grandpa house: soft green morning through paper screens, dappled leaf shadows from the bonsai garden, warm wood bounce, wind chimes
+    catching glints'
+  cast:
+  - who: grandpa
+    do:
+    - hold:photo
+    - smile
+    face: happy, raised, smile
+  fx: []
+  text: null
+  sfx:
+  - gong_tail
+  music: temple_calm
+  note: Same head shape and the same tilt as in the photo; ears red = young_grandpa signature.
+  dur_plan: 3.7
+  t0: 14.92
+  audio:
+  - file: n06.mp3
+    start: 5.385
+    end: 7.26
+    at: -1.4
+- id: c06_s010
+  kind: dialogue
+  lines:
+  - 'Grandpa: The Temple of a Thousand Steps. Tell them I sent you.'
+  dur: 4.08
+  shot: Medium two-shot, slow push in
+  src: grandpa taps the staircase in the photo twice; Kirito leans in to look, eyes wide.
+  fx_note: none
+  sfx_note: 'two taps on paper. - Voice-over: (Grandpa) The Temple of a Thousand Steps. Tell them I sent you.'
+  transition: 'cut_on_motion: grandpa slips the beads off his wrist.'
+  set: grandpa_house
+  size: medium
+  camera: push_in
+  light: 'grandpa house: soft green morning through paper screens, dappled leaf shadows from the bonsai garden, warm wood bounce, wind chimes
+    catching glints'
+  cast:
+  - who: grandpa
+    do:
+    - talk
+    - point:photo
+    face: happy, raised, smile
+  - who: kirito
+    do:
+    - kneel
+    - lean
+    - stare
+    face: normal, raised, o
+    outfit: hoodie
+  fx: []
+  text: null
+  sfx:
+  - paper_tap
+  music: temple_calm
+  note: '"Tell them I sent you" sets up the phone call in c07_s021.'
+  dur_plan: 5.0
+  t0: 16.42
+  audio:
+  - file: grandpa_02.mp3
+    start: 0.0
+    end: 2.368
+    at: 0.0
+  - file: grandpa_02.mp3
+    start: 2.368
+    end: 3.68
+    at: 2.57
+- id: c06_s011
+  kind: action
+  lines: []
+  dur: 1.4
+  shot: Insert, top-down, static
+  src: 'grandpa drops his wooden prayer beads into Kirito''s palm, then unfolds a hand-drawn map: a mountain, a zigzag staircase, a temple at
+    the top, and, in the bottom-left corner, a tiny drawing of a girl''s face that grandpa quickly covers with his thumb.'
+  fx_note: none
+  sfx_note: 'beads clicking, paper unfolding. - Voice-over: (silent, the next line prelaps)'
+  transition: 'pull_out: pull out to the two of them.'
+  set: grandpa_house
+  size: insert
+  camera: static
+  light: 'grandpa house: soft green morning through paper screens, dappled leaf shadows from the bonsai garden, warm wood bounce, wind chimes
+    catching glints'
+  cast:
+  - who: grandpa
+    do:
+    - give:beads
+    - unfold:map
+    - cover:thumb
+    face: happy, level, smile
+    note: only his hands
+  - who: kirito
+    do:
+    - reach
+    face: normal, level, dash
+    outfit: hoodie
+    note: only his palm
+  fx: []
+  text: null
+  sfx:
+  - beads_click
+  - paper_unfold
+  music: temple_calm
+  note: 'ANCHOR 6 PLANT (face under the thumb): the drawing is in the map''s bottom-left corner at the foot of the stairs: a young woman, round
+    face, short bob with a small white flower clip, a small mole under the left eye, dimples, smiling; we see it for 8 frames before his right
+    thumb covers it. This is young grandma (c11_s018 opens the door with the same face). Beads: dark brown wood with one lighter bead; they stay
+    on Kirito''s wrist for the rest of the film.'
+  dur_plan: 2.0
+  t0: 20.5
+- id: c06_s012
+  kind: narrator
+  lines:
+  - He gives you his beads, a map, and the vow.
+  dur: 1.72
+  shot: Medium, static
+  src: Kirito wraps the beads round his wrist and holds the folded map; grandpa lifts one finger, solemn, for the vow.
+  fx_note: none
+  sfx_note: 'beads clicking. - Voice-over: He gives you his beads, a map, and the vow.'
+  transition: 'push_in: push onto grandpa.'
+  set: grandpa_house
+  size: medium
+  camera: static
+  light: 'grandpa house: soft green morning through paper screens, dappled leaf shadows from the bonsai garden, warm wood bounce, wind chimes
+    catching glints'
+  cast:
+  - who: kirito
+    do:
+    - kneel
+    - hold:map
+    face: normal, level, dash
+    outfit: hoodie
+  - who: grandpa
+    do:
+    - kneel
+    - point:one_finger
+    face: normal, level, dash
+  fx: []
+  text: null
+  sfx:
+  - beads_click
+  music: temple_calm
+  note: His one finger rhymes with the father's one finger (c02_s005), the opposite meaning.
+  dur_plan: 4.5
+  t0: 21.9
+  audio:
+  - file: n06.mp3
+    start: 7.26
+    end: 10.175
+    at: -1.4
+- id: c06_s013
+  kind: dialogue
+  lines:
+  - 'Grandpa: One thousand days without one thought of a girl.'
+  dur: 4.12
+  shot: Close, slow push in
+  src: grandpa, serious for the first time; the wind chimes go still. Behind him a paper screen glows.
+  fx_note: none
+  sfx_note: 'silence, one far crow. - Voice-over: (Grandpa) One thousand days without one thought of a girl.'
+  transition: 'cut_on_motion: he lifts his hand to make a circle.'
+  set: grandpa_house
+  size: close
+  camera: push_in
+  light: 'grandpa house: soft green morning through paper screens, dappled leaf shadows from the bonsai garden, warm wood bounce, wind chimes
+    catching glints; the light cools a little'
+  cast:
+  - who: grandpa
+    do:
+    - talk
+    face: normal, level, dash
+  fx: []
+  text: null
+  sfx:
+  - crow_far
+  music: temple_calm
+  note: Vow stated.
+  dur_plan: 4.1
+  t0: 23.62
+  audio:
+  - file: grandpa_03.mp3
+    start: 0.0
+    end: 3.92
+    at: 0.0
+- id: c06_s014
+  kind: dialogue
+  lines:
+  - 'Grandpa: One thought, and you start again from zero.'
+  dur: 3.48
+  shot: Extreme close, static
+  src: 'grandpa makes a zero with finger and thumb and looks through it at Kirito: his eye fills the round hole.'
+  fx_note: none
+  sfx_note: 'a tiny "ting". - Voice-over: (Grandpa) One thought, and you start again from zero.'
+  transition: 'match_cut: through the zero, Kirito''s face.'
+  set: grandpa_house
+  size: extreme_close
+  camera: static
+  light: 'grandpa house: soft green morning through paper screens, dappled leaf shadows from the bonsai garden, warm wood bounce, wind chimes
+    catching glints'
+  cast:
+  - who: grandpa
+    do:
+    - talk
+    - point:zero_circle
+    face: normal, raised, smirk
+  fx: []
+  text: null
+  sfx:
+  - ting
+  music: temple_calm
+  note: The zero = the pill tag's 0 later.
+  dur_plan: 3.7
+  t0: 27.74
+  audio:
+  - file: grandpa_04.mp3
+    start: 0.0
+    end: 3.28
+    at: 0.0
+- id: c06_s015
+  kind: narrator
+  lines:
+  - Your record so far is nine seconds.
+  dur: 2.48
+  shot: Close, static
+  src: 'Kirito nods solemnly. The wall clock behind him ticks: one, two… nine. On the ninth tick a tiny pink sparkle appears at the corner of
+    his eye, his cheeks glow, and the right hand slaps. Grandpa does not even look up from the bonsai.'
+  fx_note: blush_glow, impact_frame 2 frames, handprint bloom
+  sfx_note: 'nine clock ticks, SLAP, one snip. - Voice-over: Your record so far is nine seconds.'
+  transition: 'impact_frame: the slap''s inverted frame cuts straight to the mountain at dawn.'
+  set: grandpa_house
+  size: close
+  camera: static
+  light: 'grandpa house: soft green morning through paper screens, dappled leaf shadows from the bonsai garden, warm wood bounce, wind chimes
+    catching glints'
+  cast:
+  - who: kirito
+    do:
+    - kneel
+    - nod
+    - self_slap
+    face: normal, level, dash / closed, frown, zigzag
+    outfit: hoodie
+  - who: grandpa
+    do:
+    - trim_bonsai
+    face: happy, level, smile
+    note: soft background
+  fx:
+  - blush_glow
+  - impact_frame
+  text: null
+  sfx:
+  - clock_tick
+  - slap_cartoon
+  - snip
+  music: temple_calm
+  note: Nine seconds counted by the clock in the world. ANCHOR 1 slap.
+  dur_plan: 3.3
+  t0: 31.22
+  audio:
+  - file: n06.mp3
+    start: 10.175
+    end: 12.655
+    at: 0.0
+- id: c06_s016
+  kind: action
+  lines: []
+  dur: 1.4
+  shot: Extreme wide, crane up
+  src: 'dawn. Kirito, now in the grey novice robe with a rope belt and grandpa''s beads on his wrist, starts up the stone staircase. White numbers
+    are carved on every tenth step: 10, 20, 30, rolling up like an odometer as he climbs. Mist, crows, a far waterfall.'
+  fx_note: odometer in Kirito purple tracks the carved numbers (10, 20, 30…) and keeps rolling toward 1,000
+  sfx_note: 'footsteps on stone, wind, crows. - Voice-over: (silent, the next line prelaps)'
+  transition: 'crane: keep craning up the mountain into s017.'
+  set: thousand_steps
+  size: extreme_wide
+  camera: crane
+  light: 'dawn on the mountain: cool blue mist, low gold sun breaking through the pines from screen right, long step shadows; something always
+    moves (mist, crows, pine needles)'
+  cast:
+  - who: kirito
+    do:
+    - climb_steps_gasping:light
+    - walk
+    face: normal, level, smile
+    outfit: novice_robe
+  - who: birds
+    do:
+    - fly
+    face: normal, level, none
+    note: three crows
+  fx:
+  - odometer
+  - mist
+  text: 10 · 20 · 30 (carved)
+  sfx:
+  - footsteps_stone
+  - wind
+  - crows
+  music: temple_calm
+  note: 'COSTUME change: novice_robe from here to the end of the film. ANCHOR 7 PLANT (the thousand steps): carved white numbers every tenth step.
+    CABLE CAR PLANT: at the foot of the stairs a small wooden sign "CABLE CAR →", half hidden by a pine branch, and the red car parked at the
+    lower station, empty. He walks past it without looking. DEVICE: odometer (1,000 steps).'
+  dur_plan: 2.0
+  t0: 33.7
+- id: c06_s017
+  kind: narrator
+  lines:
+  - One thousand steps up.
+  dur: 1.5
+  shot: Extreme wide, crane up
+  src: 'the staircase from below: it climbs into the clouds, Kirito a dot. The temple gate is a tiny shape at the very top.'
+  fx_note: mist drifting
+  sfx_note: 'wind. - Voice-over: One thousand steps up.'
+  transition: 'tilt_cut: tilt down to the map in his hand.'
+  set: thousand_steps
+  size: extreme_wide
+  camera: crane
+  light: 'dawn on the mountain: cool blue mist, low gold sun breaking through the pines from screen right, long step shadows; something always
+    moves (mist, crows, pine needles)'
+  cast:
+  - who: kirito
+    do:
+    - walk
+    face: normal, level, dash
+    outfit: novice_robe
+    note: a dot on the stairs
+  fx:
+  - mist
+  text: null
+  sfx:
+  - wind
+  music: temple_calm
+  note: Scale shot.
+  dur_plan: 2.1
+  t0: 35.1
+  audio:
+  - file: n06.mp3
+    start: 12.655
+    end: 14.285
+    at: -1.4
+- id: c06_s018
+  kind: narrator
+  lines:
+  - One thousand days ahead.
+  dur: 1.5
+  shot: Insert, static
+  src: 'the map in his hand: at the top, in grandpa''s brush hand, "1,000 DAYS · 0 THOUGHTS". His thumb rests below it; the bottom-left corner
+    of the map is folded under.'
+  fx_note: none
+  sfx_note: 'paper flutter in the wind. - Voice-over: One thousand days ahead.'
+  transition: 'pull_out: pull out to a high view over the valley.'
+  set: thousand_steps
+  size: insert
+  camera: static
+  light: 'dawn on the mountain: cool blue mist, low gold sun breaking through the pines from screen right, long step shadows; something always
+    moves (mist, crows, pine needles)'
+  cast:
+  - who: kirito
+    do:
+    - hold:map
+    face: normal, level, dash
+    outfit: novice_robe
+    note: only his hands and the beads on his wrist
+  fx: []
+  text: 1,000 DAYS · 0 THOUGHTS
+  sfx:
+  - paper_flutter
+  music: temple_calm
+  note: 'ANCHOR 6: the corner with the face is folded under (he never sees it).'
+  dur_plan: 2.1
+  t0: 36.6
+  audio:
+  - file: n06.mp3
+    start: 14.285
+    end: 16.01
+    at: -1.27
+- id: c06_s019
+  kind: narrator
+  lines:
+  - No girls for eleven kilometres.
+  dur: 1.5
+  shot: Extreme wide, static, high
+  src: 'from step 300, the view down: the valley, the river, the city tiny and grey in the distance. A white blueprint line draws from him to
+    the city, labelled "11 km".'
+  fx_note: blueprint line and label
+  sfx_note: 'wind, crows. - Voice-over: No girls for eleven kilometres.'
+  transition: 'push_in: push in on his face from the side.'
+  set: thousand_steps
+  size: extreme_wide
+  camera: static
+  light: 'dawn on the mountain: cool blue mist, low gold sun breaking through the pines from screen right, long step shadows; something always
+    moves (mist, crows, pine needles)'
+  cast:
+  - who: kirito
+    do:
+    - stand
+    - look
+    face: normal, level, smile
+    outfit: novice_robe
+    note: small, back to camera
+  fx:
+  - blueprint
+  text: 11 km
+  sfx:
+  - wind
+  - crows
+  music: temple_calm
+  note: The blueprint is the explanation device; keep it thin and white.
+  dur_plan: 2.5
+  t0: 38.1
+  audio:
+  - file: n06.mp3
+    start: 16.01
+    end: 18.145
+    at: -1.04
+- id: c06_s020
+  kind: narrator
+  lines:
+  - You smile for the first time in a week.
+  dur: 2.31
+  shot: Close, slow push in
+  src: Kirito turns to the sun and smiles, peaceful, eyes closed. Behind him, soft, the empty cable keeps humming on its pylons beside the stairs.
+  fx_note: gold lens bloom
+  sfx_note: 'a cable hum under the wind, one bird call. - Voice-over: You smile for the first time in a week.'
+  transition: 'match_cut: his calm breath out becomes the gust that opens c07 at the gate.'
+  set: thousand_steps
+  size: close
+  camera: push_in
+  light: 'dawn on the mountain: cool blue mist, low gold sun breaking through the pines from screen right, long step shadows; something always
+    moves (mist, crows, pine needles); gold sun on his face'
+  cast:
+  - who: kirito
+    do:
+    - stand
+    - smile
+    face: closed, level, smile
+    outfit: novice_robe
+  fx:
+  - mist
+  text: null
+  sfx:
+  - cable_hum
+  - bird_call
+  music: temple_calm
+  note: 'Irony plant: the cable hums behind him (he does not know). Do not show the car with Yuna yet (c07_s022 shows it).'
+  dur_plan: 4.1
+  t0: 39.6
+  audio:
+  - file: n06.mp3
+    start: 18.145
+    end: 20.66
+    at: -0.41

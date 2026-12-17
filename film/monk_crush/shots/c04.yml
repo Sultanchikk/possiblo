@@ -1,0 +1,815 @@
+- id: c04_s001
+  kind: action
+  lines: []
+  dur: 1.4
+  shot: Wide, static, crossing at eye height
+  src: 'a crowded crossing in light rain. Yuna in a yellow raincoat, hood down, eyes glued to her phone, nine notebooks under one arm, walks fast
+    from screen left. Kirito walks from screen right carrying a white takeaway bag. A message pops on her phone: "where are you going".'
+  fx_note: 'phone_banner pops over her phone, readable: "where are you going" (lowercase, grey incoming bubble, sender "MINA")'
+  sfx_note: 'rain, traffic, the crossing beeper, a phone chime. - Voice-over: (silent, "Her name is Yuna." prelaps)'
+  transition: 'push_in: push toward Yuna through the umbrellas.'
+  set: city_crossing
+  size: wide
+  camera: static
+  light: blue-grey rain, overcast top light, sodium street lamps and shop signs reflected in the wet asphalt; her yellow raincoat is the warmest
+    thing in frame
+  cast:
+  - who: yuna
+    do:
+    - walk
+    - phone
+    face: normal, level, dash
+    note: yellow raincoat, high ponytail with the yellow hair tie, notebooks under her left arm
+  - who: kirito
+    do:
+    - walk
+    - carry:takeaway_bag
+    face: normal, level, dash
+    outfit: hoodie
+    note: bag in his right hand
+  - who: commuter
+    do:
+    - walk
+    face: normal, level, dash
+    note: black umbrellas, crossing both ways
+  fx:
+  - phone_banner
+  - rain
+  text: where are you going
+  sfx:
+  - rain
+  - traffic
+  - crossing_beeper
+  - phone_chime
+  music: rain_city
+  note: 'ANCHOR 3 PLANT: the phone text "where are you going". Bubble design (grey bubble, lowercase, no punctuation, sender MINA) is reused in
+    c12_s012. ANCHOR 9 PLANT: the takeaway bag: white paper bag, red logo of a noodle bowl with three steam curls and "MOON RAMEN", a yellow receipt
+    stapled across the folded top. Screen direction: she moves left to right, he right to left; collision centre frame.'
+  dur_plan: 2.0
+  t0: 0.0
+- id: c04_s002
+  kind: narrator
+  lines:
+  - Her name is Yuna.
+  dur: 1.5
+  shot: Close, track alongside
+  src: 'first look at Yuna: high ponytail with a yellow hair tie bouncing, big eyes on the phone, rain on her hood rim. She bites her lip at the
+    screen.'
+  fx_note: none
+  sfx_note: 'her quick footsteps in puddles. - Voice-over: Her name is Yuna.'
+  transition: 'cut_on_motion: she lifts her wrist; cut to the watch.'
+  set: city_crossing
+  size: close
+  camera: track
+  light: blue-grey rain, overcast top light, sodium street lamps and shop signs reflected in the wet asphalt; her yellow raincoat is the warmest
+    thing in frame
+  cast:
+  - who: yuna
+    do:
+    - walk
+    - phone
+    face: normal, raised, dash
+  fx:
+  - rain
+  text: null
+  sfx:
+  - footsteps_puddle
+  music: rain_city
+  note: Her design (STUDIO417 cast study first). Yellow hair tie = her accent.
+  dur_plan: 2.1
+  t0: 1.4
+  audio:
+  - file: n04.mp3
+    start: 0.0
+    end: 1.17
+    at: -1.4
+- id: c04_s003
+  kind: narrator
+  lines:
+  - She is late.
+  dur: 1.5
+  shot: Insert, static
+  src: 'her wristwatch: the minute hand clicks from 8:59 to 9:00. She speeds up; a puddle splashes.'
+  fx_note: none
+  sfx_note: 'a watch click, a splash. - Voice-over: She is late.'
+  transition: 'snap_zoom: snap onto her phone screen.'
+  set: city_crossing
+  size: insert
+  camera: static
+  light: blue-grey rain, overcast top light, sodium street lamps and shop signs reflected in the wet asphalt; her yellow raincoat is the warmest
+    thing in frame
+  cast:
+  - who: yuna
+    do:
+    - walk
+    face: normal, frown, dash
+    note: only her wrist and sleeve
+  fx: []
+  text: '9:00'
+  sfx:
+  - watch_click
+  - splash
+  music: rain_city
+  note: World count, no card.
+  dur_plan: 1.6
+  t0: 2.9
+  audio:
+  - file: n04.mp3
+    start: 1.17
+    end: 2.15
+    at: -1.73
+- id: c04_s004
+  kind: narrator
+  lines:
+  - 'Her phone says: where are you going.'
+  dur: 1.5
+  shot: Insert, over her shoulder, slow push in
+  src: 'her phone screen: the grey bubble "where are you going" from MINA. Her thumb starts typing "on my w—". Rain drops land on the glass.'
+  fx_note: rain drops bead on the screen
+  sfx_note: 'typing taps. - Voice-over: Her phone says: where are you going.'
+  transition: 'whip_pan: she looks up too late; whip-pan forward onto Kirito''s chest.'
+  set: city_crossing
+  size: insert
+  camera: push_in
+  light: blue-grey rain, overcast top light, sodium street lamps and shop signs reflected in the wet asphalt; her yellow raincoat is the warmest
+    thing in frame; the phone lights her chin
+  cast:
+  - who: yuna
+    do:
+    - phone
+    face: normal, level, dash
+    note: only her hands and the phone
+  fx:
+  - phone_banner
+  text: where are you going
+  sfx:
+  - typing_tap
+  music: rain_city
+  note: 'ANCHOR 3: exact same bubble and lettering as c04_s001; c12_s012 mirrors it.'
+  dur_plan: 3.3
+  t0: 4.4
+  audio:
+  - file: n04.mp3
+    start: 2.15
+    end: 4.415
+    at: -2.0
+- id: c04_s005
+  part: 1
+  kind: action
+  lines: []
+  dur: 0.56
+  shot: Medium, static, side-on
+  src: 'impact: she walks straight into his chest. Notebooks explode into the air.'
+  fx_note: impact_frame (3 frames, inverted silhouettes, radial lines) on the contact; speed_lines
+  sfx_note: 'a soft thud, a flurry of paper. - Voice-over: (silent, impact)'
+  transition: 'impact_frame: the inverted frame snaps back to colour with the notebooks already in the air.'
+  set: city_crossing
+  size: medium
+  camera: static
+  light: blue-grey rain, overcast top light, sodium street lamps and shop signs reflected in the wet asphalt; her yellow raincoat is the warmest
+    thing in frame
+  cast:
+  - who: yuna
+    do:
+    - walk
+    - bump
+    face: closed, raised, o
+  - who: kirito
+    do:
+    - walk
+    - bump
+    face: normal, raised, o
+    outfit: hoodie
+  fx:
+  - impact_frame
+  - speed_lines
+  text: null
+  sfx:
+  - thud_soft
+  - paper_flurry
+  music: rain_city
+  note: 'Her fault: she is looking down. Contact is shoulder-to-chest, declared contact pair (collision rule 5). Part 1 of 2.'
+  dur_plan: 0.8
+  t0: 5.9
+- id: c04_s005
+  part: 2
+  kind: dialogue
+  lines:
+  - 'Yuna: Oh no. I''m so sorry. That was me.'
+  dur: 4.36
+  shot: Medium, slow crane down with the paper
+  src: 'nine notebooks flutter down around them like doves, slow. Yuna, hands over her mouth, then bowing a little: "Oh no. I''m so sorry. That
+    was me." Kirito stands rigid, eyes already on the pavement.'
+  fx_note: notebooks fall slower than the rain (soft slow motion)
+  sfx_note: 'paper flutter, rain. - Voice-over: (Yuna) Oh no. I''m so sorry. That was me.'
+  transition: 'cut_on_motion: the last notebook lands; cut to his eye-line.'
+  set: city_crossing
+  size: medium
+  camera: crane
+  light: blue-grey rain, overcast top light, sodium street lamps and shop signs reflected in the wet asphalt; her yellow raincoat is the warmest
+    thing in frame
+  cast:
+  - who: yuna
+    do:
+    - talk
+    - bow
+    face: normal, sad, o
+  - who: kirito
+    do:
+    - stand
+    - stare:pavement
+    face: normal, level, dash
+    outfit: hoodie
+  fx:
+  - petals:notebooks
+  text: null
+  sfx:
+  - paper_flutter
+  - rain
+  music: rain_city
+  note: 'Folded: c04_s006 plays here as part 2 of the collision. ANCHOR 12: each notebook a different pastel cover with a small cat doodle; they
+    land scattered in a fan.'
+  dur_plan: 3.7
+  t0: 6.46
+  audio:
+  - file: yuna_02.mp3
+    start: 0.0
+    end: 1.198
+    at: 0.0
+  - file: yuna_02.mp3
+    start: 1.198
+    end: 2.719
+    at: 1.4
+  - file: yuna_02.mp3
+    start: 2.719
+    end: 3.76
+    at: 3.12
+- id: c04_s007
+  kind: dialogue
+  lines:
+  - 'Yuna: Wait, can I buy you a coffee? I owe you.'
+  dur: 3.68
+  shot: Over the shoulder (Kirito), static
+  src: she bends down into his eye-line, smiling, and points across the street at a small café. He stares at the wet pavement between his shoes.
+  fx_note: none
+  sfx_note: 'rain, a café door bell far off. - Voice-over: (Yuna) Wait, can I buy you a coffee? I owe you.'
+  transition: 'push_in: push into his face.'
+  set: city_crossing
+  size: medium
+  camera: static
+  light: blue-grey rain, overcast top light, sodium street lamps and shop signs reflected in the wet asphalt; her yellow raincoat is the warmest
+    thing in frame
+  cast:
+  - who: yuna
+    do:
+    - talk
+    - point:cafe
+    - smile
+    face: happy, raised, smile
+  - who: kirito
+    do:
+    - stand
+    - stare:pavement
+    face: normal, level, dash
+    outfit: hoodie
+  fx:
+  - rain
+  text: null
+  sfx:
+  - rain
+  music: rain_city
+  note: Her warmth vs his rigid stillness.
+  dur_plan: 4.5
+  t0: 10.82
+  audio:
+  - file: yuna_03.mp3
+    start: 0.0
+    end: 2.274
+    at: 0.0
+  - file: yuna_03.mp3
+    start: 2.274
+    end: 3.28
+    at: 2.47
+- id: c04_s008
+  kind: narrator
+  lines:
+  - In nineteen years, no girl has said "I owe you."
+  dur: 3.46
+  shot: Extreme close, push in
+  src: his eye, wide; a rain drop slides off his brow. On "I owe you" the eye trembles and a sweat drop pops on his temple.
+  fx_note: sweat_drop
+  sfx_note: 'heartbeat, once, loud. - Voice-over: In nineteen years, no girl has said "I owe you."'
+  transition: 'whip_pan: he snaps down to the notebooks; whip down.'
+  set: city_crossing
+  size: extreme_close
+  camera: push_in
+  light: blue-grey rain, overcast top light, sodium street lamps and shop signs reflected in the wet asphalt; her yellow raincoat is the warmest
+    thing in frame
+  cast:
+  - who: kirito
+    do:
+    - stare
+    face: normal, raised, dash
+    outfit: hoodie
+  fx:
+  - sweat_drop
+  text: null
+  sfx:
+  - heartbeat
+  music: rain_city
+  note: Lightning mark on his head catches a sign light.
+  dur_plan: 4.5
+  t0: 14.5
+  audio:
+  - file: n04.mp3
+    start: 4.415
+    end: 7.88
+    at: 0.0
+- id: c04_s009
+  kind: action
+  lines: []
+  dur: 1.4
+  shot: Medium, static, low
+  src: he kneels and gathers the notebooks at superhuman speed, stacking them perfectly, eyes on the pavement. Every notebook has a small cat
+    doodle on the cover.
+  fx_note: speed_lines; afterimages of his hands
+  sfx_note: 'rapid paper shuffles, a cartoon zip. - Voice-over: (silent, the next line prelaps)'
+  transition: 'tilt_cut: tilt to top-down over the stack.'
+  set: city_crossing
+  size: medium
+  camera: static
+  light: blue-grey rain, overcast top light, sodium street lamps and shop signs reflected in the wet asphalt; her yellow raincoat is the warmest
+    thing in frame
+  cast:
+  - who: kirito
+    do:
+    - kneel
+    - gather_fast
+    face: normal, level, dash
+    outfit: hoodie
+  fx:
+  - speed_lines
+  text: null
+  sfx:
+  - paper_shuffle_fast
+  - cartoon_zip
+  music: rain_city
+  note: Yuna above him frozen mid-bow in the background.
+  dur_plan: 2.0
+  t0: 17.96
+- id: c04_s010
+  kind: narrator
+  lines:
+  - So you do the polite thing.
+  dur: 1.5
+  shot: Insert, top-down, static
+  src: 'top-down: the stack forms in his hands, edges aligned like a ruler, each notebook slapped on square.'
+  fx_note: none
+  sfx_note: 'paper taps. - Voice-over: So you do the polite thing.'
+  transition: 'match_cut: the top cover stays in frame; the next cover slides over it.'
+  set: city_crossing
+  size: insert
+  camera: static
+  light: blue-grey rain, overcast top light, sodium street lamps and shop signs reflected in the wet asphalt; her yellow raincoat is the warmest
+    thing in frame
+  cast:
+  - who: kirito
+    do:
+    - gather_fast
+    face: normal, level, dash
+    outfit: hoodie
+    note: only his hands
+  fx: []
+  text: null
+  sfx:
+  - paper_tap
+  music: rain_city
+  note: Perfect order = his character.
+  dur_plan: 2.9
+  t0: 19.36
+  audio:
+  - file: n04.mp3
+    start: 7.88
+    end: 9.435
+    at: -1.39
+- id: c04_s011
+  kind: narrator
+  lines:
+  - Nine notebooks.
+  dur: 1.5
+  shot: Insert, static
+  src: 'the nine covers flip past one by one: nine cat doodles, nine poses (sleeping, stretching, washing, loaf, yawning, pouncing, curled, sitting,
+    and a cat with a bent tail).'
+  fx_note: none
+  sfx_note: 'nine fast paper flicks. - Voice-over: Nine notebooks.'
+  transition: 'snap_zoom: snap out to Yuna.'
+  set: city_crossing
+  size: insert
+  camera: static
+  light: blue-grey rain, overcast top light, sodium street lamps and shop signs reflected in the wet asphalt; her yellow raincoat is the warmest
+    thing in frame
+  cast:
+  - who: kirito
+    do:
+    - gather_fast
+    face: normal, level, dash
+    outfit: hoodie
+    note: only his thumbs
+  fx: []
+  text: null
+  sfx:
+  - paper_flick
+  music: rain_city
+  note: 'ANCHOR 12 PLANT: "Nobody ever picked up all nine notebooks before" (c10_s060). The ninth cat has a bent tail (= the temple cat).'
+  dur_plan: 1.2
+  t0: 20.86
+  audio:
+  - file: n04.mp3
+    start: 9.435
+    end: 10.445
+    at: -1.34
+- id: c04_s012
+  kind: narrator
+  lines:
+  - Two seconds.
+  dur: 1.5
+  shot: Medium, static
+  src: Yuna blinks; the perfect stack is already held up under her nose. A strand of her hair is still floating down from the collision.
+  fx_note: none
+  sfx_note: 'one blink "tik". - Voice-over: Two seconds.'
+  transition: 'push_in: hard push into his face as he lifts his eyes.'
+  set: city_crossing
+  size: medium
+  camera: static
+  light: blue-grey rain, overcast top light, sodium street lamps and shop signs reflected in the wet asphalt; her yellow raincoat is the warmest
+    thing in frame
+  cast:
+  - who: yuna
+    do:
+    - stand
+    - stare
+    face: normal, raised, o
+  - who: kirito
+    do:
+    - kneel
+    - reach:stack
+    face: normal, level, dash
+    outfit: hoodie
+  fx: []
+  text: null
+  sfx:
+  - blink_tik
+  music: rain_city
+  note: Yuna's face blank-surprised.
+  dur_plan: 1.2
+  t0: 22.36
+  audio:
+  - file: n04.mp3
+    start: 10.445
+    end: 11.415
+    at: -1.83
+- id: c04_s013
+  kind: action
+  lines:
+  - Then you look up.
+  dur: 1.82
+  shot: Close POV, slow motion
+  src: 'he holds the stack out and finally looks up. Slow motion. Her face: rain on her lashes, a small smile. The background melts into pink
+    sparkles and floating petals. His pupils turn into hearts for six frames, then snap back.'
+  fx_note: pink_sparkles background melt (soft vignette); heart_eyes 6 frames on his reverse
+  sfx_note: 'the choir "aaah", a heartbeat. - Voice-over: Then you look up.'
+  transition: 'match_cut: from her face back to his face on the same eye-line.'
+  set: city_crossing
+  size: close
+  camera: push_in
+  light: 'shoujo frame: the city melts into soft pink bloom, back light through her wet lashes, a white rim on her ponytail'
+  cast:
+  - who: yuna
+    do:
+    - stand
+    - smile
+    face: happy, level, smile
+  - who: kirito
+    do:
+    - kneel
+    - stare
+    face: normal, raised, o
+    outfit: hoodie
+  fx:
+  - pink_sparkles
+  - heart_eyes
+  text: null
+  sfx:
+  - love_choir_aaah
+  - heartbeat
+  music: love_choir
+  note: 'Folded: c04_s014 plays here. ANCHOR: this exact pink_sparkles frame (petal layout, vignette, her framing) glitches out at the temple
+    door (c07_s004). Record the layout.'
+  dur_plan: 2.6
+  t0: 23.86
+  audio:
+  - file: n04.mp3
+    start: 11.415
+    end: 12.235
+    at: -2.0
+- id: c04_s015
+  kind: narrator
+  lines:
+  - Your cheeks go red in a little under one second.
+  dur: 1.5
+  shot: Close, static
+  src: 'Kirito''s face: red-pink glow fills his cheeks from the bottom up like a thermometer, three diagonal lines appear. Behind him a pedestrian
+    countdown signal ticks 1 → 0.'
+  fx_note: blush_glow blooming; countdown display soft behind
+  sfx_note: 'a rising kettle note. - Voice-over: Your cheeks go red in a little under one second.'
+  transition: 'snap_zoom: snap tighter as steam builds.'
+  set: city_crossing
+  size: close
+  camera: static
+  light: 'shoujo frame: the city melts into soft pink bloom, back light through her wet lashes, a white rim on her ponytail fading back to rain
+    blue'
+  cast:
+  - who: kirito
+    do:
+    - kneel
+    - stare
+    face: normal, raised, o
+    outfit: hoodie
+  fx:
+  - blush_glow
+  text: 1 → 0 (pedestrian countdown)
+  sfx:
+  - kettle_rise
+  music: love_choir
+  note: 'THE COLOUR SIGNAL: blush_glow must read on black skin on a phone (cast study test). Under one second = the countdown flick.'
+  dur_plan: 4.5
+  t0: 25.68
+  audio:
+  - file: n04.mp3
+    start: 12.235
+    end: 14.895
+    at: -2.0
+- id: c04_s016
+  part: 1
+  kind: action
+  lines: []
+  dur: 0.7
+  shot: Medium, static
+  src: steam shoots out of his ears. He shoves the notebooks into her arms, spins on one heel and sprints away. Speed lines; a dust cloud shaped
+    like him hangs in the air. The takeaway bag drops at her feet.
+  fx_note: steam_ears, speed_lines, dust_ghost
+  sfx_note: 'a kettle whistle, a whoosh, a soft paper "plop". - Voice-over: (silent)'
+  transition: 'cut_on_motion: the bag lands; cut to her.'
+  set: city_crossing
+  size: medium
+  camera: static
+  light: blue-grey rain, overcast top light, sodium street lamps and shop signs reflected in the wet asphalt; her yellow raincoat is the warmest
+    thing in frame
+  cast:
+  - who: kirito
+    do:
+    - stand
+    - sprint_away
+    face: closed, frown, teeth
+    outfit: hoodie
+  - who: yuna
+    do:
+    - catch:notebooks
+    face: normal, raised, o
+  fx:
+  - steam_ears
+  - speed_lines
+  - dust_ghost
+  text: null
+  sfx:
+  - kettle_whistle
+  - whoosh
+  - bag_plop
+  music: rain_city
+  note: 'Cut the love_choir on the kettle whistle. ANCHOR 9: the bag lands logo up at her right foot. Part 1 of 2.'
+  dur_plan: 1.0
+  t0: 27.18
+- id: c04_s016
+  part: 2
+  kind: dialogue
+  lines:
+  - 'Yuna: Where are you going?'
+  dur: 1.5
+  shot: Medium, static
+  src: Yuna, notebooks in one arm, speaks to the dust ghost of him, which slowly blows apart in the rain.
+  fx_note: dust_ghost dissolving
+  sfx_note: 'rain. - Voice-over: (Yuna) Where are you going?'
+  transition: 'pull_out: hard cut-back to a wide (the anchor frame).'
+  set: city_crossing
+  size: medium
+  camera: static
+  light: blue-grey rain, overcast top light, sodium street lamps and shop signs reflected in the wet asphalt; her yellow raincoat is the warmest
+    thing in frame
+  cast:
+  - who: yuna
+    do:
+    - talk
+    - reach
+    face: normal, raised, o
+  fx:
+  - dust_ghost
+  text: null
+  sfx:
+  - rain
+  music: rain_city
+  note: 'Folded: c04_s017 plays here. ANCHOR 3: her line. Part 2 of 2.'
+  dur_plan: 2.1
+  t0: 27.88
+  audio:
+  - file: yuna_04.mp3
+    start: 0.0
+    end: 1.28
+    at: 0.0
+- id: c04_s018
+  kind: silent
+  lines: []
+  dur: 1.2
+  shot: Wide, static (THE ANCHOR FRAME)
+  src: Yuna stands alone in the rain, notebooks in one arm, the other hand still stretched out after him. A plastic bag rolls past like tumbleweed.
+    Her face is completely blank.
+  fx_note: rain
+  sfx_note: 'rain, a single cartoon cricket; music drops out. - Voice-over: (silent)'
+  transition: 'hold: hold, then cut to a side angle on the same moment.'
+  set: city_crossing
+  size: wide
+  camera: static
+  light: blue-grey rain, overcast top light, sodium street lamps and shop signs reflected in the wet asphalt; her yellow raincoat is the warmest
+    thing in frame; the crowd has thinned to blurred umbrellas
+  cast:
+  - who: yuna
+    do:
+    - stand
+    - reach:hand_out
+    face: normal, level, dash
+  fx:
+  - rain
+  text: null
+  sfx:
+  - rain
+  - cricket
+  music: none
+  note: 'ANCHOR 2 PLANT, copied in c10_s027 and c12_s017: camera at her chest height, ~35 mm, level, no move. Yuna on the left third, full figure,
+    facing screen right; right arm out at shoulder height, palm half open and down, fingers slightly curled. Notebooks in her left arm. Crossing
+    stripes horizontal across the lower third. Takeaway bag at her right foot. Plastic bag rolls right to left through the foreground. Empty space
+    screen right where he was. Pure wordless 2 s (bible §0).'
+  dur_plan: 2.0
+  t0: 29.38
+- id: c04_s019
+  kind: narrator
+  lines:
+  - She stands there with her hand out for eleven seconds.
+  dur: 3.3
+  shot: Medium, profile, static
+  src: 'side profile on her outstretched hand: rain collects in her palm into a small puddle. The pedestrian countdown behind her ticks 11 → 0.'
+  fx_note: none
+  sfx_note: 'rain plinks in her palm, countdown beeps. - Voice-over: She stands there with her hand out for eleven seconds.'
+  transition: 'whip_pan: whip down the street after him.'
+  set: city_crossing
+  size: medium
+  camera: static
+  light: blue-grey rain, overcast top light, sodium street lamps and shop signs reflected in the wet asphalt; her yellow raincoat is the warmest
+    thing in frame
+  cast:
+  - who: yuna
+    do:
+    - stand
+    - reach:hand_out
+    face: normal, level, dash
+  fx:
+  - rain
+  text: 11 → 0 (pedestrian countdown)
+  sfx:
+  - rain_palm
+  - countdown_beep
+  music: rain_city
+  note: Eleven seconds counted in the world.
+  dur_plan: 4.5
+  t0: 30.58
+  audio:
+  - file: n04.mp3
+    start: 14.895
+    end: 17.99
+    at: 0.0
+- id: c04_s020
+  kind: narrator
+  lines:
+  - You left her there.
+  dur: 1.5
+  shot: Wide, track
+  src: far down the street Kirito sprints between umbrellas in a straight line, a dust trail behind, getting smaller.
+  fx_note: speed_lines
+  sfx_note: 'a distant whoosh. - Voice-over: You left her there.'
+  transition: 'whip_pan: whip back to her feet.'
+  set: city_crossing
+  size: wide
+  camera: track
+  light: blue-grey rain, overcast top light, sodium street lamps and shop signs reflected in the wet asphalt; her yellow raincoat is the warmest
+    thing in frame
+  cast:
+  - who: kirito
+    do:
+    - sprint_away
+    face: closed, frown, teeth
+    outfit: hoodie
+  - who: commuter
+    do:
+    - walk
+    - turn
+    face: normal, raised, o
+  fx:
+  - speed_lines
+  text: null
+  sfx:
+  - whoosh_far
+  music: rain_city
+  note: He runs in a straight line (his signature).
+  dur_plan: 2.1
+  t0: 33.88
+  audio:
+  - file: n04.mp3
+    start: 17.99
+    end: 18.94
+    at: -0.01
+- id: c04_s021
+  kind: narrator
+  lines:
+  - You also left your dinner.
+  dur: 1.5
+  shot: Insert, low, static
+  src: 'the takeaway bag at her feet in the rain: the logo, the stapled receipt. A drop runs down the paper. Her yellow boots step closer; her
+    hand reaches into frame and picks it up.'
+  fx_note: none
+  sfx_note: 'rain on paper, a paper rustle. - Voice-over: You also left your dinner.'
+  transition: 'match_cut: a rain drop falls off the bag; cut on the drop.'
+  set: city_crossing
+  size: insert
+  camera: static
+  light: blue-grey rain, overcast top light, sodium street lamps and shop signs reflected in the wet asphalt; her yellow raincoat is the warmest
+    thing in frame
+  cast:
+  - who: yuna
+    do:
+    - reach
+    - pick_up:bag
+    face: normal, level, dash
+    note: only her boots and hand
+  fx:
+  - rain
+  text: MOON RAMEN (logo) · receipt
+  sfx:
+  - rain_paper
+  - paper_rustle
+  music: rain_city
+  note: 'ANCHOR 9: logo and receipt clearly readable; she keeps it (returns it c07_s008).'
+  dur_plan: 2.5
+  t0: 35.38
+  audio:
+  - file: n04.mp3
+    start: 18.94
+    end: 20.315
+    at: -0.55
+- id: c04_s022
+  kind: narrator
+  lines:
+  - You will think about her four thousand eight hundred and twelve times.
+  dur: 3.16
+  shot: Medium, slow push in
+  src: Kirito stops under a shop awning, out of breath. Raindrops fall from the awning edge; each one holds a tiny reflection of her smiling face.
+    One lands on his head. His cheeks glow again.
+  fx_note: blush_glow; tiny faces in the drops
+  sfx_note: 'rain drips, heartbeat. - Voice-over: You will think about her four thousand eight hundred and twelve times.'
+  transition: 'match_cut: a drop falls into the frame and lands in a bowl of soap foam (c05_s001).'
+  set: city_crossing
+  size: medium
+  camera: push_in
+  light: blue-grey rain, overcast top light, sodium street lamps and shop signs reflected in the wet asphalt; her yellow raincoat is the warmest
+    thing in frame; awning shadow, one warm shop light on his face
+  cast:
+  - who: kirito
+    do:
+    - stand
+    - pant
+    - stare
+    face: normal, sad, o
+    outfit: hoodie
+  fx:
+  - blush_glow
+  - rain
+  text: null
+  sfx:
+  - rain_drip
+  - heartbeat
+  music: rain_city
+  note: 'No number on screen here: 4,812 already lives in the cold open''s chalk tally (c01_s012).'
+  dur_plan: 5.4
+  t0: 36.88
+  audio:
+  - file: n04.mp3
+    start: 20.315
+    end: 23.96
+    at: -0.68
