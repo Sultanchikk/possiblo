@@ -151,7 +151,7 @@ const SH = [
 const shotAt = t => { let s = SH[0]; for (const x of SH) if (t >= x.t0 - 1e-6) s = x; return s; };
 // ---------------------------------------------------------------- frame
 // pose clock: the freeze holds the pose from T_FREEZE; the rewind's first plate plays the hall backwards (the hug unfolds, the hand sinks)
-const R1 = 27.7, R2 = 28.45, R3 = 28.95, R4 = 29.5, T_CLUNK = 29.72;
+const R1 = 27.7, R2 = 28.45, R3 = 28.95, T_CLUNK = 29.72, R4 = T_CLUNK - ST.CLUNK;
 const poseT = t => t < T_FREEZE ? t : t < T_REW ? T_FREEZE : t < R1 ? T_FREEZE - (t - T_REW) * 2.2 : T_FREEZE;
 const tagText = 'VOW \u00b7 DAY 0';
 window.renderFrame = t => {
@@ -174,10 +174,11 @@ window.renderFrame = t => {
   let [p, q, lens] = S.id === 's019' ? (t < R1 ? SH[SH.length - 2].cam(0, tp) : STEPS.crane ? STEPS.crane(1 - sat((t - R1) / (R2 - R1))) : [V3(60, 380, 40), V3(20, 400, 20), 30]) : S.cam(t - S.t0, t);
   if (S.id === 's007' && t > T_SLAP) { const a = t - T_SLAP, k = Math.exp(-a * 9) * (a < .1 ? 1 : .6); p = p.clone().add(V3(0, Math.sin(a * 97) * .012 * k, Math.sin(a * 71 + 1) * .008 * k)); }
   if (S.id === 's007' && t > T_SLAP - .001 && t < T_SLAP + .1) lens += 4;   // punch-in during the hit-stop
+  cam.far = set === 'steps' ? 9000 : 200; cam.updateProjectionMatrix();
   look(p, q, lens);
   let dof = S.id === 's019' ? null : S.dof(t); if (dof && dof.focus === 'face') dof = { ...dof, focus: cam.position.distanceTo(head()) - R_HEAD * .85 };
   grade(t, 0, dof);
-  if (set === 'plate') { ST.rewindPlate(t < R3 ? 'city_fog' : 'flat_lamp', t - (t < R3 ? R2 : R3)); }
+  if (set === 'plate') { ST.rewindPlate(t < R3 ? 'city_fog' : 'flat_lamp', t - (t < R3 ? R2 : R3), { glintAt: 29.1 - R3 }); }
   // ---- 2D anime layer (stickers417): positions from the 3D head, so stickers stick to him through every camera
   if (set === 'hall') {
     const hd = KR.ch.o.head, hcw = hd.getWorldPosition(V3()), hw = (u, v, l = .01) => hd.localToWorld(proj(u, v, l).clone());
@@ -186,32 +187,31 @@ window.renderFrame = t => {
     const sc = rpx / 100;   // 1 = head radius 100 px
     // blush: pulses with the heartbeat; brighter while he lies (s014)
     if (front && hc[2] < 1) { const lie = win(t, 19.66, 22.02) ? .25 * sat((t - 19.66) / 2.2) : 0;
-      ST.blushGlow(cL, cR, 30 * sc, Math.min(1, .72 + lie + .18 * Math.max(0, Math.sin(t * 2 * Math.PI * 1.25)) ** 6)); }
+      ST.blushGlow(cL, cR, 26 * sc, Math.min(1.3, .72 + lie + .18 * Math.max(0, Math.sin(t * 2 * Math.PI * 1.25)) ** 6)); }
     // the vow tag 20 cm over his crown, bobbing; the slap knocks its digit (slot spin 0-1-0), it settles with a bounce
     const tagW = hcw.clone().add(V3(0, 0, R_HEAD + .2 + .01 * Math.sin(t * 2.1))), tg = S2(tagW), tgR = S2(tagW.clone().add(V3(0, .17, 0)));
     const tagPx = Math.abs(tgR[0] - tg[0]) * 2, spin = win(t, T_SLAP, T_SLAP + .6) ? (t - T_SLAP) / .6 : 0;
-    if (tg[2] < 1 && S.id !== 's009') ST.pillTag(tg[0], tg[1], tagPx / (180 * PXS), tagText, spin, Math.sin(t * 2.1));
+    if (tg[2] < 1 && S.id !== 's009') ST.pillTag(tg[0], tg[1], tagPx / (220 * PXS), tagText, spin, t);
     // sweat drop on his left temple (screen right in the front shots)
-    if (win(t, 1.2, 2.8) || win(t, 19.9, 22.02)) { const t0 = t < 3 ? 1.2 : 19.9, sp = S2(hw(-.16, .1, .03)); ST.sweatDrop(sp[0] + 18 * sc, sp[1], sc, t - t0, sat((t - t0) / 1.4)); }
+    if (win(t, 1.2, 2.8) || win(t, 19.9, 22.02)) { const t0 = t < 3 ? 1.2 : 19.9, sp = S2(hw(-.16, .1, .03)); ST.sweatDrop(sp[0] + 18 * sc, sp[1], .8 * sc, t - t0, 40 * PXS * sc); }
     // the thought bubble on "girl" (6 frames) and a breath of pink sparkles
-    if (win(t, 7.6, 7.82)) { ST.pinkSparkles(t - 7.6, 1); ST.thoughtBubble(w * .74, h * .32, 1.1 * PXS, t - 7.6); }
+    if (win(t, 7.6, 7.82)) { ST.pinkSparkles(t - 7.6, 1); ST.thoughtBubble(w * .72, h * .3, 1.1, t - 7.6, { from: [w * .5, h * .55] }); }
     // the handprint blooms on his right cheek at the slap and fades by the end of s009
-    if (win(t, T_SLAP, 13.86)) { const hp = S2(hw(.105, -.05, .012)); ST.handprint(hp[0], hp[1], sc, t - T_SLAP, -.3); }
+    if (win(t, T_SLAP, 13.86)) { const hp = S2(hw(.105, -.05, .012)); ST.handprint(hp[0], hp[1], .9 * sc, t - T_SLAP, -.3, { life: 2.0 }); }
     // the soul: out of the open mouth on "again", up to the rafters (the camera tilts with it), hugs the beam; zips back at s014
     const mouthW = hw(0, -.1, .02), beam = HALL.anchors.beamTally || V3(-.3, 0, 4.0);
-    if (win(t, 18.3, 19.9)) { const back = t > 19.66 ? sat((t - 19.66) / .24) : 0, up = sat((t - 18.3) / 1.2), k = eo(up) * (1 - eo(back));
-      const pW = mouthW.clone().lerp(beam.clone().add(V3(.25, .15, -.15)), k), pts = []; for (let i = 0; i < 6; i++) pts.push(S2(mouthW.clone().lerp(pW, i / 5)).slice(0, 2));
-      ST.soulOut(pts, sc * (1 + .4 * k), t - 18.3, { hug: up >= 1 && !back }); }
+    if (win(t, 18.3, 19.9)) { const path = []; for (let i = 0; i <= 8; i++) { const u = i / 8, pw = mouthW.clone().lerp(beam.clone().add(V3(.25, .15, -.15)), u); pw.x += .12 * Math.sin(u * Math.PI * 2); path.push(S2(pw).slice(0, 2)); }
+      if (t < 19.66) ST.soulOut(path, sc * .9, t - 18.3, true, { dur: 1.1, arms: t > 19.4 }); else ST.soulOut(path.slice().reverse(), sc * .9, t - 19.66, true, { dur: .22 }); }
     // the odometer 4,812 beside the beam tally (Kirito purple), rolls up while the camera arrives
-    if (win(t, 19.2, 19.66)) { const op = S2(beam.clone().add(V3(.1, -.35, .25))); ST.odometer(op[0], op[1], 4812, sat((t - 19.2) / .35), 1.2 * PXS); }
+    if (win(t, 19.2, 19.66)) { const op = S2(beam.clone().add(V3(.1, -.35, .25))); ST.odometer(op[0], op[1], 4812, sat((t - 19.2) / .35), .8); }
   }
   // ---- action editing: speed lines on the strike, a 3-frame impact frame on contact (s007)
   if (S.id === 's007' && win(t, T_SLAP - .07, T_SLAP)) ST.speedLines(w * .42, h * .45, t - T_SLAP + .07, 1, 'radial');
   if (S.id === 's007' && win(t, T_SLAP, T_SLAP + .1)) { const hp = S2(KR.ch.o.head.localToWorld(proj(.105, -.05, .01).clone())); FX.impactFrame(hp[0], hp[1], true, Math.floor(t * 15)); }
   // ---- the cold-open freeze: the colours drain to a pink duotone and hold
-  if (t >= T_FREEZE && t < T_REW + .12) ST.freezeDuotone(sat((t - T_FREEZE) / .1));
+  if (t >= T_FREEZE && t < T_REW + .12) { ST.freezeDuotone(sat((t - T_FREEZE) / .1)); const hd = KR.ch.o.head, c1 = S2(hd.localToWorld(proj(.105, -.055, .01).clone())), c2 = S2(hd.localToWorld(proj(-.105, -.055, .01).clone())), top = S2(hd.getWorldPosition(V3()).add(V3(0, 0, R_HEAD))), hc0 = S2(hd.getWorldPosition(V3())); ST.blushGlow(c1, c2, 26 * Math.hypot(top[0] - hc0[0], top[1] - hc0[1]) / 100, 1.2); }
   // ---- the rewind (channel device 2): VHS lines over every plate; the cassette slides up and stops on the label
   if (t >= T_REW) { ST.rewind(t - T_REW, t < R4 ? 1 : .5); if (t >= R4) ST.cassette(t - R4, sat((t - R4) / (T_CLUNK - R4))); }
 };
-window.renderFrame(0); window.DUR = DUR; window.READY = true;
+window.renderFrame(0); window.DUR = DUR; ST.ready.then(() => { window.READY = true; });
 }
