@@ -9,6 +9,7 @@ This file is the only place that names the film being made now. `CLAUDE.md` and 
 | **Genre** | action_saga (`skills/possiblo-script-style/genres/action_saga.md`) |
 | **Started** | 2026-12-16 |
 | **Hero** | Kirito (approved 2D hoodie design) |
+| **State** | finished 2026-12-17 |
 
 ## Files
 | Path | What | Status |
@@ -21,12 +22,8 @@ This file is the only place that names the film being made now. `CLAUDE.md` and 
 | `proto/web3d/scenes/tartarus_c01.js` | c01 hook, 14 shots, 39.99 s; flat 2-step look (`tkLook`, ink #0E1015, fov ≤ 38°), VFX `lib/tartarusVFX417.js` (slashes, toon smoke with screen-space silhouette ink, sparks, glass), mix `proto/web3d/mix_tartarus_c01.py` (−14 LUFS) | v6 2026-12-16: the door really breaks (s008), sound design without music (ai33 SFX, `sfx_library/generated/t01_*`), fight pass (hit-stop, hit sparks, s008 profile + axis cut, s012 Warden knockback with skid); own QA 1 pass per version; critic rounds: 0/1; v5 committed (4c48ea7), fight pass not committed |
 
 ## Next steps
-State (2026-12-16): script, voices (narrator runs on, `tools/tighten_narration.py`), shot bible and timed shot tables are done. User decisions: Kirito's clothes and body follow the place/situation (slim → toned from c05_s061 → athletic from c07); no title anywhere; subscribe gag is the wordless `c05_s070`; the pharmacist is male (re-voiced).
-1. **Next session = animation (lead).** Before animating, read `docs/MODULE_RULES.md` (rules for changing engine modules). Models (`docs/TEAM.md`): Opus only; the hook at effort high, everything else medium; at most 2 helpers.
-2. First the cast for the hook (`proto/web3d/STUDIO417.md`: every role a full original build + paired cast study with Kirito): Kirito in `jumpsuit_417` with the bracelet-timer, `warden`, `tartarus_guard`, `prisoner_rock`, `prisoner_insect`, `prisoner_fourarm`, `prisoner_crowd`; sets `space_tartarus`, `cell_block_corridor`, `cell_417`; fx per `c01.yml` (`shot_table.py lint … --only 1` lists the 33 NEW items).
-3. Voice sync data is ready for every chunk: `proto/web3d/scenes/data/sync_tartarus_cNN.js` (`tools/audio_sync.py`). Every chunk scene drives cuts/beats, word cues, dialogue acting, dead-air life and lip-sync from it (`proto/web3d/README.md` → Audio sync).
-4. Then animate c01 (the hook, Opus high) from `film/tartarus/shots/c01.yml`, then the other chunks in order.
-5. Open points (BIBLE §8): Grunt's height vs the "×3" chalk; "42 years at 20 G" vs the year-40 transfer; Lyra's ship name in Parts 10–11; the old woman in 10.63 is a different woman; no FACT/sticker lines in the verbatim text; c09 keeps six short wordless fight beats (≈10 s).
+**Production finished (user, 2026-12-17).** This film is done; the next `tools/new_film.py` run (without `--next`) makes the new film current and moves this one to "Past films": set its state there to `finished 2026-12-17`, not `paused`.
+
 ## Next films (pre-production; production sessions ignore these)
 | Title | Folder | Genre | State |
 |---|---|---|---|
@@ -35,7 +32,7 @@ State (2026-12-16): script, voices (narrator runs on, `tools/tighten_narration.p
 ## Past films
 | Title | Where | State |
 |---|---|---|
-| What If Everyone Had a Visible Loyalty Meter? | `film/loyalty_meter/` | paused |
+| What If Everyone Had a Visible Loyalty Meter? | `film/loyalty_meter/` | finished (user 2026-12-17) |
 | What If You Could Absorb Any Material You Touch? | `film/absorb_touch/` | finished 2026-12-11: all 13 chunks rendered, full film assembled |
 | What If You Boxed Blindfolded for 5 Years? | `film/blindfold_boxing/` | closed (user 2026-12-11: a past film) |
 | What If You Trained at the Bottom of the Mariana Trench for 10 Years? | `film/Mariana_Trench_script.md`, `film/Trench_TTS/`, `film/lines/`, `film/renders/`, `tasks/c2–c8.md`, `deliver/` | dropped (the studio moved to the 2D+3D style); the cloud team's work is in git branch `archive/mariana` |
