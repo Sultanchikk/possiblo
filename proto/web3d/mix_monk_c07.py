@@ -187,6 +187,27 @@ def ring_old(d=1.0):       # an old phone ring: two tones warbling at 20 Hz
     return st(x * np.minimum(1, t / .01) * np.minimum(1, (d - t) / .05) * .35)
 
 
+# ---------------------------------------------------------------- the retime (scenes/monk_c07.js WARP): event times below are on the old shot clock;
+# W(old) maps them to the picture's real clock (new start + (old - old start) / speed), voices and beds stay on the real clock
+WARP = [[0, .4, 1], [.9, 1.75, 1], [1.61, 2.9, .84], [3.4, 4.4, 1], [4.5, 5.8, 1], [5.3, 6.6, 1], [6.0, 8.0, .577], [8.6, 9.5, .815], [13.46, 13.46, 1], [15.21, 15.21, 1],
+        [17.33, 17.33, 1], [19.7, 19.7, 1], [21.98, 21.98, 1], [22.86, 23.55, 1], [23.69, 25.1, 1], [24.9, 26.9, 1], [25.88, 27.88, .877], [27.59, 29.38, .79], [29.48, 30.88, .5],
+        [31.9, 32.1, .86], [33.3, 33.31, 1], [34.27, 34.71, 1], [35.0, 36.21, 1], [35.71, 37.71, 1], [37.21, 39.21, .893], [38.89, 40.71, .735], [40.93, 42.21, .54]]
+
+
+def W(old):
+    for i, (n0, o0, k) in enumerate(WARP):
+        n1 = WARP[i + 1][0] if i + 1 < len(WARP) else DUR
+        if o0 - 1e-6 <= old <= o0 + (n1 - n0) * k + 1e-6:
+            return n0 + (old - o0) / k
+    best = min(WARP, key=lambda e: abs(e[1] - old))   # an event in a cut-away stretch: snap to the nearest shot start
+    return best[0]
+
+
+_place = place
+def place(buf, x, at, *a, **kw):
+    return _place(buf, x, W(at) if (buf is sfx or buf is globals().get('music')) else at, *a, **kw)
+
+
 # ---------------------------------------------------------------- voices (shot table audio blocks)
 shots = yaml.safe_load(open(FILM / 'shots/c07.yml'))
 for s in shots:
@@ -201,7 +222,7 @@ loop(bed, wind, 0, T_FB, .35, fin=.2, fout=.4); loop(bed, wind, T_STEPS, T_BACK,
 birds = L('nature/fs434024_Bird_Robin_Isolated.ogg', 'volume=0.6')
 for at in (1.0, 8.5, 14.0, 21.0, 40.0): place(bed, birds, at, .25, dur=2.5, pan=.4)
 music = np.zeros((N, 2), np.float32)
-calm = G('temple_calm_b')
+calm = G('temple_calm_b')   # music cue positions go through W() as well
 place(music, calm, 0.0, .3, dur=T_SHUT, fin=.6, fout=.05, align=False)                          # the calm until he shuts the door on her
 place(music, calm[int(14 * SR):], 9.5, .26, dur=T_FB - 9.5, fin=.8, fout=.3, align=False)        # back when she opens it again
 place(music, calm[int(30 * SR):], T_FB, .16, dur=T_STEPS - T_FB, fin=.3, fout=.2, align=False, pan=.2)   # the flashback, faded
@@ -258,7 +279,7 @@ for at in (40.9, 41.3, 41.7): place(sfx, L('house/fs272015_Crumpling_Paper.ogg',
 for at in (42.3, 42.75, 43.2): place(sfx, bandnoise(.3, 800, 6000)[:, None].repeat(2, 1) * env(tt(.3), .05, .1)[:, None], at, .12, align=False)   # s028 the broom on gravel
 place(sfx, L('whoosh/fs812689_Sound_Design_Elements_Whoosh_SFX_052.ogg', 'lowpass=f=5000'), 43.15, .3, dur=.5)   # the leaves blow across
 
-mix = voice * 1.0 + sfx * .8 + bed * .55 + music * .8
+mix = voice * 1.0 + sfx * .4 + bed * .55 + music * .15   # docs/AUDIO.md (user 2026-12-17): music barely audible, SFX 6 dB down
 mix /= max(1.0, np.abs(mix).max() / .95)
 
 if __name__ == '__main__':

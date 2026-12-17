@@ -3,7 +3,7 @@
 // Yuna = yuna417 in the temple apron (YT, broom, the MOON RAMEN bag, a juice box) and in her city raincoat in the cable car (YC);
 // Abbot Sora (characters/abbot_sora.js). Sets: sets/temple_gate.js (gate + courtyard), sets/thousand_steps.js (step 600, the red cable car).
 // Voice clock: scenes/data/sync_monk_crush_c07.js (tools/audio_sync.py).
-// s019-s021a are PLACEHOLDER paper inserts until the lead's ramen_shop, chef, grandpa and grandpa_house land (swap them in then).
+// The flashback s019-s021a uses the lead's sets/ramen_shop.js, sets/grandpa_house.js, characters/chef.js and characters/grandpa.js.
 //
 // Plan (Z up, metres; gate centre (0, 0), the doors face -X = the stair; leaf 0 is the -Y leaf, hinge (-.35, -1.97), opens outward):
 //   Kirito stands on the top tread (step 1000) at (-.82, .2) facing +X (clear of leaf 0's swing: 2.22 m from its hinge, the leaf is 1.95 wide).
@@ -33,8 +33,10 @@
 //  s016 23.48-24.98 | her grandfather: she straightens his glasses with one finger | her finger | — | — | reach | 35 mm two-shot
 //  s017 24.98-26.48 | grandpa's oldest friend: his finger finds the beads | the lighter bead | — | — | touch, smile | 45 mm insert
 //  s018 26.48-27.88 | the receipt: MOON RAMEN, 3-7 Kawa Lane | the receipt | — | — | — | push-in | paper flap -> flashback
-//  s019-s021a 27.88-32.10 PLACEHOLDER paper inserts (receipt -> shop, the napkin map, grandpa's gate); s021b 32.10-33.31 the abbot answers
-//        the call, still writing | 55 mm close | paper flap -> s022
+//  s019 27.88-29.38 | the receipt led her to the shop: Yuna (raincoat) holds it up beside the MOON RAMEN plaque | the two logos | 38 mm
+//  s020 29.38-30.88 | the chef taps a napkin map with his ladle; she bows | the napkin | 32 mm
+//  s021a 30.88-32.10 | at grandpa's garden: he looks at her, the bag, the sky; winks at his bonsai, picks up the phone | 35 mm push-in
+//  s021b 32.10-33.31 | the abbot answers the call, still writing | 45 mm close | paper flap -> s022
 //  s022 33.31-34.71 | the red cable car glides past step 600, Kirito gasping | the car | up the slope | — | climbing | 28 mm wide
 //  s023 34.71-36.21 | she followed you: Yuna in the car, bag on her lap, a private smile | her face | — | seated | smile | 40 mm close
 //  s024 36.21-37.71 | the car is effortless; Kirito is a dot | the car | — | — | — | 30 mm extreme wide
@@ -52,10 +54,15 @@
 //#include characters/yuna.js
 //#include characters/yuna_city.js
 //#include characters/abbot_sora.js
+//#include characters/earthkit417.js
+//#include characters/chef.js
+//#include characters/grandpa.js
 //#include sets/tartarus/kit.js
 //#include sets/temple_gate.js
 //#include sets/thousand_steps.js
 //#include sets/city_crossing.js
+//#include sets/ramen_shop.js
+//#include sets/grandpa_house.js
 //#include lib/tartarusFight417.js
 //#include lib/stickers417.js
 //#include scenes/data/sync_monk_crush_c07.js
@@ -75,7 +82,7 @@ const PXS = w / 1280, sat = x => clamp(x, 0, 1), win = (t, a, b) => t >= a && t 
 const PI = Math.PI, D2R = PI / 180;
 const openOf = st => st === 'OPEN_WIDE' || st === 'EMOTION_ALT' ? 1 : st === 'HALF_OPEN' ? .5 : 0;
 // ---------------------------------------------------------------- sets
-const TG = buildTempleGate(), TS = buildThousandSteps();
+const TG = buildTempleGate(), TS = buildThousandSteps(), RS = buildRamenShop(), GH = buildGrandpaHouse();
 const HINGE0 = V3(-.35, -1.97, 0);
 const leafPt = (u, r, z, side = -.1) => { const a = u * 100 * D2R, c = Math.cos(a), s = Math.sin(a); return V3(HINGE0.x + side * c - r * s, HINGE0.y + side * s + r * c, z); };   // a point on leaf 0's stair face
 const ringPt = u => leafPt(u, 1.55, 1.32, -.16);
@@ -144,7 +151,7 @@ void KP;
 POSE_LIFE = (who, p, t) => { if (who !== 'K') return p; if (t < 1.0 || win(t, 39.2, 40.75)) return { ...p, shrug: (p.shrug || 0) + .08 * Math.sin(t * 9), lean: p.lean + .03 * Math.sin(t * 9) };   // panting
   if (win(t, 17.5, 19.7)) return { ...p, hr: .006 * Math.sin(t * 37) }; return p; };   // trembling
 const KFACE = t => {
-  const sp = KL.paramsAt(t), gz = kiritoSaccade417(t);
+  const sp = KL.paramsAt(REALT), gz = kiritoSaccade417(t);
   let state = 'serious', open = 1, look = { brow: [.08, 0, .004] }, gaze = gz.gaze * .4, gazeY = gz.gazeY * .4, mouth = null;
   if (t < 1.0 || win(t, T_BACK, 40.75)) { state = 'sad'; look = { brow: [.068, -.022, .004], mouth: 'o', mw: .016, mh: .014 + .01 * Math.abs(Math.sin(t * 9)) }; }   // gasping
   if (win(t, 3.5, 4.4)) { open = 0; look = { brow: [.085, -.01, .004], mouth: 'curve', mw: .03, mc: .014 }; }   // eyes shut, bliss
@@ -194,7 +201,7 @@ const KJt = KR.pose(T_TOUCH), WR = KJt.wrR.clone(); KR.robe.reset && KR.robe.res
   KEYS.AB.push([31.65, ag({ x: bx, y: by, yaw: PI * .8, hp: .05, LH: ear, cL: .8, puL: .4, poleL: [-.2, .9, -.6] }), 'snap'], [T_STEPS, ag({ x: bx, y: by, yaw: PI * .8, hp: .05, LH: ear, cL: .8, puL: .4, poleL: [-.2, .9, -.6] })]);
   const ax = TG.anchors.abbot.x, ay = TG.anchors.abbot.y;   // s027-s028: writing in the yard, facing the gate
   KEYS.AB.push([T_STEPS + .02, ag({ x: ax, y: ay, yaw: PI * .9 }), 'snap'], [DUR, ag({ x: ax, y: ay, yaw: PI * .9 })]); }
-tkPose(AB, 24.3); const ABH = abbotHead(AB), ABF = ABH.clone().add(V3(-.09, .03, -.01));   // the glasses' bridge while she reaches
+tkPose(AB, 24.3); const ABH = abbotHead(AB), ABF = ABH.clone().add(V3(-(R_HEAD * .74 + .035), .03, -.005));   // the bridge of the glasses: on the face surface, not inside the head   // the glasses' bridge while she reaches
 // ---------------------------------------------------------------- Yuna keys (needs the abbot's head)
 const yawA = Math.atan2(ABH.y + .6, ABH.x + .05);
 KEYS.YT = [[0, yBroom()], [4.4, yBroom()], [6.2, yBroom()],
@@ -216,7 +223,7 @@ KEYS.YT = [[0, yBroom()], [4.4, yBroom()], [6.2, yBroom()],
 { const sx = 3.4, sy = -2.4; KEYS.YT.push([40.8, yBroom({ x: sx, y: sy, yaw: PI / 2, lean: .25, hp: .3 }), 'snap']);
   for (let i = 0; i < 5; i++) { const s = i % 2 ? 1 : -1; KEYS.YT.push([41.6 + i * .45, yBroom({ x: sx, y: sy, yaw: PI / 2, lean: .3, hp: .32, twist: s * .25, RHb: [.2, -.1 + s * .1, .9], LHb: [.24, s * .12, .62] }), 'io']); } }
 const yFace = t => {
-  const open = openOf(YL.stateAt(t)); let f = 'normal, level, dash', gaze = [0, 0], blush = 0;
+  const open = openOf(YL.stateAt(REALT)); let f = 'normal, level, dash', gaze = [0, 0], blush = 0;
   if (win(t, 9.5, 13.46)) f = open ? 'normal, level, talk' : 'normal, level, smile';
   if (win(t, 13.46, 17.33)) { f = 'normal, level, dash'; gaze = [0, -.5]; }
   if (win(t, 20.0, 23.48)) { f = 'normal, level, dash'; gaze = [.4, -.2]; }
@@ -257,16 +264,50 @@ const JUICE = new THREE.Group(); scene.add(JUICE);
   const bx = M(new THREE.BoxGeometry(.045, .03, .08), cel417('#ffffff', '#8a6a30', null, .3, jT), .003); JUICE.add(bx); JUICE.userData.box = bx;
   const straw = M(new THREE.CylinderGeometry(.003, .003, .07, 5).rotateX(PI / 2), C('#f4f0e8', '#8a8680'), 0, false); straw.position.set(.008, 0, .07); straw.rotation.y = .3; JUICE.add(straw); JUICE.traverse(x => { x.userData.noCollide = true; }); JUICE.visible = false; }
 const PHONE = M(new RoundedBoxGeometry(.06, .025, .13, 2, .008), C('#d8d2c4', '#6a665e', '#aaa498', .5), .004);   // grandpa-era flip phone, pale so it reads against the skin scene.add(PHONE); PHONE.userData.noCollide = true; PHONE.visible = false;
+// ---------------------------------------------------------------- the flashback (s019-s021a): the shop, the chef's napkin, grandpa's garden
+const CF = chef417('CF'), GP = grandpa417('GP');
+const placeEK = (ch, x, y, yaw) => { HOME[ch.who] = [V3(x / ch.s, y / ch.s, 0), yaw]; };
+const KPe = (e = {}) => P({ hz: .915, lean: 0, twist: 0, hp: 0, LH: [.06, .23, .704], RH: [.06, -.23, .704], LF: [.085, .114], RF: [-.085, -.114], idle: 1, stepH: .1, calm: 1, ...e });
+const look2 = (mouth, extra = {}) => ({ open: 1, look: { mouth, mw: .03, mc: .014, brow: [.078, 0, .006], ...extra } });
+const FLA = { YR: [V3(4.5, 1.2, 0), PI], YC2: [V3(4.45, 1.1, 0), 2.0], CF: [3.95, 2.2, -1.14], YG: [V3(2.4, 5.0, 0), -PI / 2], GP: [2.15, 3.45, PI / 2] };
+// the chef: the napkin in his left hand, the ladle taps it twice, then points at it
+KEYS.CF = [[0, KPe({ LH: [.36, .1, 1.02], cL: .7, RH: [.35, -.12, 1.15], cR: .9, lean: .1 })], [29.6, KPe({ LH: [.36, .1, 1.02], cL: .7, RH: [.35, -.12, 1.15], cR: .9, lean: .1 })],
+  [29.8, KPe({ LH: [.36, .1, 1.02], cL: .7, RH: [.37, .02, 1.07], cR: .9, lean: .14, hp: .25 }), 'snap'], [29.95, KPe({ LH: [.36, .1, 1.02], cL: .7, RH: [.37, -.02, 1.13], cR: .9, lean: .14, hp: .25 }), 'out'],
+  [30.05, KPe({ LH: [.36, .1, 1.02], cL: .7, RH: [.37, .02, 1.07], cR: .9, lean: .14, hp: .25 }), 'snap'], [30.4, KPe({ LH: [.38, .08, 1.06], cL: .7, RH: [.44, -.02, 1.2], cR: .9, lean: .12, hp: .1 }), 'io'], [DUR, KPe({ LH: [.38, .08, 1.06], cL: .7, RH: [.44, -.02, 1.2], cR: .9, lean: .12, hp: .1 })]];
+CF.faceAt = t => t > 30.4 ? look2('smirk', { brow: [.078, -.025, .006] }) : look2('curve', { mc: -.008, brow: [.078, .03, 0] });
+// grandpa: looks at her, at the bag, at the sky; the smile; winks at the bonsai (head right); the old phone to his ear
+KEYS.GP = [[0, KPe({ LH: [-.1, .12, .8], RH: [-.1, -.12, .8], cL: .6, cR: .6 })], [31.15, KPe({ LH: [-.1, .12, .8], RH: [-.1, -.12, .8], cL: .6, cR: .6, hp: .05 })],
+  [31.35, KPe({ LH: [-.1, .12, .8], RH: [-.1, -.12, .8], cL: .6, cR: .6, hp: .32 }), 'io'], [31.6, KPe({ LH: [-.1, .12, .8], RH: [-.1, -.12, .8], cL: .6, cR: .6, hp: -.32 }), 'io'],
+  [31.8, KPe({ LH: [-.1, .12, .8], RH: [-.1, -.12, .8], cL: .6, cR: .6, hp: 0, hyw: -.55 }), 'io'], [32.05, KPe({ LH: [-.1, .12, .8], RH: [.04, -.16, 1.42], cR: .8, hp: 0, hyw: -.2 }), 'io'], [DUR, KPe({ LH: [-.1, .12, .8], RH: [.04, -.16, 1.42], cR: .8, hyw: -.2 })]];
+GP.faceAt = t => win(t, 31.8, 32.0) ? { open: 1, wink: 1, look: { mouth: 'smirk', mw: .03, brow: [.078, 0, .006] } } : look2('curve', { mc: .018, mw: .028 });
+// Yuna in the raincoat: standing keys for the flashback (rig units, the root carries the place)
+{ const ys = (e = {}) => tkAt(0, { hz: .9, roll: -.03, hp: .05, LF: [.08, .1], RF: [-.02, -.09], LH: [.05, .2, .76], RH: [.08, -.16, .8], cL: .7, cR: .5, ...e });
+  KEYS.YC.push([27.7, ys({ RH: [.22, -.3, 1.5], cR: .6, puR: .2, hp: -.08 }), 'snap'], [29.3, ys({ RH: [.22, -.3, 1.5], cR: .6, puR: .2, hp: -.08 })],
+    [29.4, ys({ hp: .1 }), 'snap'], [29.95, ys({ hp: .1 })], [30.3, ys({ lean: .55, hp: .35, LH: [.12, .12, .72], RH: [.12, -.12, .72] }), 'io'], [30.7, ys({ lean: .55, hp: .35, LH: [.12, .12, .72], RH: [.12, -.12, .72] })],
+    [30.9, ys({ hp: .05 }), 'snap'], [31.1, ys({ lean: .25, hp: .2 }), 'io'], [31.5, ys({ hp: .0 }), 'io'], [T_STEPS - .02, ys({ hp: .0 })]);
+  KEYS.YC.sort((a, b) => a[0] - b[0]); }
+const ycFlash = t => ({ f: t < 29.38 ? 'normal, raised, dash' : t < 30.88 ? 'normal, level, dash' : 'normal, level, dash', live: { blink: [28.6, 31.3].some(b => t > b && t < b + .1) ? 1 : 0, gaze: t < 29.38 ? [.2, .1] : [0, 0], open: 0, blush: 0 } });
+const PLAQ = new THREE.Mesh(new THREE.PlaneGeometry(.5, .5), new THREE.MeshBasicMaterial({ map: texCanvas(256, 256, (c, W, H) => { c.fillStyle = '#ece8dc'; c.fillRect(0, 0, W, H); moonRamenLogo417(c, W, H); c.strokeStyle = '#3a2a1a'; c.lineWidth = 10; c.strokeRect(5, 5, W - 10, H - 10); }) }));
+PLAQ.position.set(4.94, 1.62, 1.75); PLAQ.rotation.set(PI / 2, -PI / 2, 0); scene.add(PLAQ);   // the MOON RAMEN plaque over the pass-through (the same logo as the bag)
+const RCPT = BAG.userData.receipt.clone(); RCPT.material = BAG.userData.receipt.material; scene.add(RCPT); RCPT.scale.setScalar(1.3);
+const NAPK = new THREE.Mesh(new THREE.PlaneGeometry(.22, .16), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, map: texCanvas(220, 160, (c, W, H) => { c.fillStyle = '#fbf8f0'; c.fillRect(0, 0, W, H); c.strokeStyle = '#2a2218'; c.lineWidth = 4; c.setLineDash([10, 7]); c.beginPath(); c.moveTo(20, 130); c.lineTo(60, 130); c.lineTo(60, 80); c.lineTo(120, 80); c.lineTo(120, 45); c.lineTo(185, 45); c.stroke(); c.setLineDash([]);
+  c.beginPath(); c.moveTo(172, 45); c.lineTo(185, 22); c.lineTo(198, 45); c.closePath(); c.stroke(); c.fillStyle = '#b8302a'; c.beginPath(); c.arc(20, 130, 8, 0, 7); c.fill(); c.fillStyle = '#2a2218'; c.font = '700 16px "DejaVu Sans", Arial'; c.fillText('GRANDPA', 140, 72); }) }));
+scene.add(NAPK); for (const m of [PLAQ, RCPT, NAPK]) m.userData.noCollide = true;
 // ---------------------------------------------------------------- the cable car: u where it passes step 600 (closest approach), its glide
 TS.cableCar(0, { show: false });
 let U600 = 0; { let best = 1e9; for (let i = 0; i <= 400; i++) { const u = i / 400, c = TS.cableCar(u, { show: false }); const d = Math.hypot(c.pos.x - SP600.pos.x, c.pos.y - SP600.pos.y); if (d < best) { best = d; U600 = u; } } }
 const carU = t => U600 - .004 + (t - T_STEPS) * .0016;
 let CARNOW = null;
+// the carved "600" on that step's riser (c07_s022 anchor 7), and a warm key for the profile bow (s007 read against the dark door)
+{ const h0 = SP600.heading, dn = V3(-Math.cos(h0), -Math.sin(h0), 0), pl = new THREE.Mesh(new THREE.PlaneGeometry(1.1, .17), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false,
+    map: texCanvas(256, 64, (c, W, H) => { c.font = '900 50px "DejaVu Sans", Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = 'rgba(40,36,30,.5)'; c.fillText('600', W / 2 + 3, H / 2 + 4); c.fillStyle = '#f6f3ea'; c.fillText('600', W / 2, H / 2); }) }));
+  pl.position.copy(SP600.pos).addScaledVector(dn, (SP600.run || .4) / 2 + .01).add(V3(0, 0, -(SP600.rise || .2) / 2)); pl.up.set(0, 0, 1); pl.lookAt(pl.position.clone().add(dn)); pl.userData.noCollide = true; TS.group.add(pl); }
+const KEYL = new THREE.PointLight(0xffd8a8, 0, 5, 1.2); scene.add(KEYL);
 tkInk2(scene);
 // ---------------------------------------------------------------- shots
 const yHead = a => yunaHead(a);
 const SH = [
-  { id: 's001', t0: 0, set: 'gate', cam: () => TG.cams.stairUp },
+  { id: 's001', t0: 0, set: 'gate', cam: () => [V3(-3.6, -1.35, -.45), V3(-.65, .1, 1.9), 28] },
   { id: 's002', t0: 1.4, set: 'gate', cam: () => [V3(-2.5, -.75, .02), V3(-.95, .1, .12), 35], dof: { focus: V3(-.7, .05, .05), aperture: .05 } },
   { id: 's003', t0: 2.9, set: 'gate', cam: u => { const hd = kHead(); return [V3(.6, -.75, 1.62), hd.clone().add(V3(0, 0, -.06)), lerp(52, 60, eio(u / 1.5))]; }, dof: { focus: 'kirito', aperture: .06 } },
   { id: 's004', t0: 4.4, set: 'gate', cam: u => { const hd = yHead(YT); return [V3(-.8, .12, 1.56), hd.clone().add(V3(0, 0, -.06)), 42]; }, dof: { focus: 'yuna', aperture: .07 }, hideK: true },
@@ -282,9 +323,11 @@ const SH = [
   { id: 's016', t0: 23.48, set: 'gate', cam: () => [V3(-.2, .8, 1.35), V3(.2, -.5, 1.25), 30], dof: { focus: 'abbot', aperture: .03 } },
   { id: 's017', t0: 24.98, set: 'gate', cam: () => [WR.clone().add(V3(-.4, -.6, .4)), WR.clone().add(V3(.04, -.02, .03)), 38], dof: { focus: WR, aperture: .03 } },
   { id: 's018', t0: 26.48, set: 'gate', cam: u => { const rc = BAG.userData.receipt.getWorldPosition(V3()), n = BAG.userData.receipt.getWorldDirection(V3()); return [rc.clone().addScaledVector(n, lerp(.42, .2, eio(u / 1.4))), rc, 40]; } },
-  { id: 's019', t0: T_FB, set: 'paper', cam: () => [V3(-1.55, -.85, .5), V3(-.62, .05, .06), 40] },
+  { id: 's019', t0: T_FB, set: 'ramen', cam: u => [V3(lerp(2.75, 2.95, eio(u / 1.5)), 1.05, 1.5), V3(4.6, 1.35, 1.62), 38], dof: { focus: 'yc', aperture: .025 } },
+  { id: 's020', t0: 29.38, set: 'ramen', cam: () => [V3(2.85, 2.65, 1.55), V3(4.2, 1.45, 1.22), 30], dof: { focus: 'napkin', aperture: .02 } },
+  { id: 's021a', t0: 30.88, set: 'grandpa', cam: u => [V3(lerp(3.4, 3.15, eio(u / 1.2)), lerp(6.9, 6.2, eio(u / 1.2)), 1.45), V3(2.4, 3.55, 1.05), 35], dof: { focus: 'gp', aperture: .02 } },
   { id: 's021b', t0: T_PHONE, set: 'gate', cam: () => { const hd = abbotHead(AB), f = V3(Math.cos(PI * .8), Math.sin(PI * .8), 0); return [hd.clone().addScaledVector(f, .6).add(V3(-f.y * .7, f.x * .7, .02)), hd.clone().add(V3(-f.y * .12, f.x * .12, -.05)), 45]; }, dof: { focus: 'abbot', aperture: .025 } },
-  { id: 's022', t0: T_STEPS, set: 'steps', cam: () => { const c = CARNOW, sp = SP600.pos; return [sp.clone().add(V3(-26, -55, 24)), c.pos.clone().lerp(sp, .55), 26]; } },
+  { id: 's022', t0: T_STEPS, set: 'steps', cam: () => { const c = CARNOW, sp = SP600.pos; return [sp.clone().add(V3(-11, -24, 10)), sp.clone().add(V3(0, 0, 1)).lerp(c.pos, .45), 30]; } },
   { id: 's023', t0: 34.71, set: 'steps', cam: (u, t) => { const hd = yHead(YC), c = CARNOW; const n = c.window.clone().sub(c.seat).setZ(0).normalize(), f = c.sign.clone().sub(c.seat).setZ(0).normalize(); return [hd.clone().addScaledVector(f, .7).addScaledVector(n, .28).add(V3(0, 0, -.02)), hd.clone().add(V3(0, 0, -.04)), 40]; }, dof: { focus: 'yc', aperture: .05 } },
   { id: 's024', t0: 36.21, set: 'steps', cam: () => { const sp = SP600.pos; return [sp.clone().add(V3(-120, -170, 40)), sp.clone().add(V3(40, 25, 30)), 30]; } },
   { id: 's025', t0: T_BACK, set: 'steps', cam: () => { const sg = CARNOW.sign, hd = yHead(YC), jb = JUICE.position.clone(); const f = sg.clone().sub(CARNOW.seat).setZ(0).normalize(); const n = CARNOW.window.clone().sub(CARNOW.seat).setZ(0).normalize(); return [jb.clone().addScaledVector(f, -.3).addScaledVector(n, .08).add(V3(0, 0, .1)), jb.clone().lerp(sg, .45), 24]; }, dof: { focus: 'sign', aperture: .02 } },
@@ -292,8 +335,16 @@ const SH = [
   { id: 's027', t0: 40.71, set: 'gate', cam: () => { const sp = abbotScrollPoint(AB), n = AB.o.sheet.getWorldDirection(V3()); return [sp.clone().addScaledVector(n, -.48).add(V3(0, 0, .03)), sp, 45]; }, dof: { focus: 'scroll', aperture: .05 } },
   { id: 's028', t0: 42.21, set: 'gate', cam: (u) => [V3(13.5, -1.5, 3.2), V3(.5, -.6, 1.3), lerp(28, 27, u / 1.5)] },
 ];
+// RETIME to the tightened narration (lead 2026-12-17: cut on the voice): [new start, shot, old start, speed]. The scene's keys, events and
+// cameras are written on the old shot clock (yml t0s); each shot plays an old window at `speed` so every cut lands on its sentence.
+let REALT = 0;
+const WARP = [[0, 's001', .4, 1], [.9, 's002', 1.75, 1], [1.61, 's003', 2.9, .84], [3.4, 's004', 4.4, 1], [4.5, 's005', 5.8, 1], [5.3, 's006', 6.6, 1], [6.0, 's007', 8.0, .577],
+  [8.6, 's008', 9.5, .815], [13.46, 's010', 13.46, 1], [15.21, 's011', 15.21, 1], [17.33, 's012', 17.33, 1], [19.7, 's013', 19.7, 1], [21.98, 's015', 21.98, 1], [22.86, 's016', 23.55, 1],
+  [23.69, 's017', 25.1, 1], [24.9, 's018', 26.9, 1], [25.88, 's019', 27.88, .877], [27.59, 's020', 29.38, .79], [29.48, 's021a', 30.88, .5], [31.9, 's021b', 32.1, .86],
+  [33.3, 's022', 33.31, 1], [34.27, 's023', 34.71, 1], [35.0, 's024', 36.21, 1], [35.71, 's025', 37.71, 1], [37.21, 's026', 39.21, .893], [38.89, 's027', 40.71, .735], [40.93, 's028', 42.21, .54]];
+const warpAt = tr => { let e = WARP[0]; for (const x of WARP) if (tr >= x[0] - 1e-6) e = x; return { id: e[1], o0: e[2], old: e[2] + (tr - e[0]) * e[3] }; };
 const shotAt = t => { let s = SH[0]; for (const x of SH) if (t >= x.t0 - 1e-6) s = x; return s; };
-// ---------------------------------------------------------------- 2D: the green cartoon cloud, the paper flap, the placeholder paper inserts, leaves wipe
+// ---------------------------------------------------------------- 2D: the green cartoon cloud, the paper flap, leaves wipe
 function greenCloud(x, y, s, age) { if (age < 0) return; const k = eo(age / .25), r = 34 * PXS * s * k, rise = age * 70 * PXS * s; g.save(); g.globalAlpha = sat(1.6 - age * .9);
   const P = [[0, 0, 1], [-.9, .2, .75], [.9, .25, .8], [-.4, -.6, .8], [.5, -.55, .75], [0, -1.0, .6]];
   for (const pass of [0, 1]) for (const [dx, dy, rr] of P) { g.beginPath(); g.arc(x + dx * r * 1.1, y - rise + dy * r * 1.1 + Math.sin(age * 6 + dx * 3) * 3 * PXS, r * rr + (pass ? 0 : 4 * PXS), 0, 7); g.fillStyle = pass ? '#8fd45a' : '#1e2a14'; g.fill(); }
@@ -304,36 +355,17 @@ function paperFlap(u, dir = 1) { if (u <= 0 || u >= 1) return; const a = u * PI,
   g.save(); g.fillStyle = u < .5 ? '#f3ead6' : '#e8dcc0'; g.beginPath(); const xa = dir > 0 ? x0 + (u < .5 ? w - wd : 0) : x0 - (u < .5 ? w - wd : 0), xb = dir > 0 ? (u < .5 ? w : wd) : (u < .5 ? 0 : w - wd);
   g.moveTo(Math.min(xa, xb), -sh * 30 * PXS); g.lineTo(Math.max(xa, xb), sh * 10 * PXS); g.lineTo(Math.max(xa, xb), h + sh * 10 * PXS); g.lineTo(Math.min(xa, xb), h + sh * 30 * PXS); g.closePath(); g.fill();
   g.strokeStyle = 'rgba(80,60,30,.5)'; g.lineWidth = 2 * PXS; g.stroke(); g.fillStyle = `rgba(0,0,0,${.25 * sh})`; g.fillRect(0, 0, w, h); g.restore(); }
-function paperCard(t) {   // PLACEHOLDER (s019-s021a) until the lead's ramen_shop / chef / grandpa_house: a warm-faded paper storyboard of the trail
-  g.save(); g.fillStyle = '#efe2c4'; g.fillRect(0, 0, w, h); const r = rng(7330); g.fillStyle = 'rgba(120,90,50,.06)'; for (let i = 0; i < 900; i++) g.fillRect(r() * w, r() * h, 2 * PXS, 2 * PXS);
-  const v = g.createRadialGradient(w / 2, h / 2, h * .3, w / 2, h / 2, w * .7); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(90,60,20,.35)'); g.fillStyle = v; g.fillRect(0, 0, w, h);
-  const u0 = t - T_FB, ink = '#2a2218';
-  if (u0 < 1.5) {   // s019: the receipt held up beside the shop sign
-    const k = eo(u0 / .3); g.translate(w * .5, h * .5); g.rotate(-.04); g.fillStyle = '#fbfaf4'; g.fillRect(-90 * PXS * k, -170 * PXS, 180 * PXS * k, 340 * PXS); g.strokeStyle = ink; g.lineWidth = 3 * PXS; g.strokeRect(-90 * PXS * k, -170 * PXS, 180 * PXS * k, 340 * PXS);
-    if (k > .9) { g.fillStyle = ink; g.textAlign = 'center'; g.font = `900 ${30 * PXS}px "DejaVu Sans", Arial`; g.fillText('MOON RAMEN', 0, -120 * PXS); g.font = `${18 * PXS}px "DejaVu Sans", Arial`; g.fillText('3-7 Kawa Lane', 0, -88 * PXS);
-      g.fillStyle = '#777'; for (let y = -60; y < 110; y += 20) g.fillRect(-60 * PXS, y * PXS, (60 + (y * 7) % 50) * PXS, 6 * PXS); g.fillStyle = ink; g.font = `700 ${26 * PXS}px "DejaVu Sans", Arial`; g.fillText('TUE', 0, 150 * PXS); }
-  } else if (u0 < 3.0) {   // s020: the chef's napkin map, drawn stroke by stroke
-    const p = sat((u0 - 1.5) / 1.2); g.translate(w * .5, h * .5); g.rotate(.03); g.fillStyle = '#fbf8f0'; g.fillRect(-260 * PXS, -180 * PXS, 520 * PXS, 360 * PXS); g.strokeStyle = 'rgba(80,60,30,.3)'; g.lineWidth = 2 * PXS; for (let k = -2; k <= 2; k++) { g.beginPath(); g.moveTo(-260 * PXS, k * 72 * PXS); g.lineTo(260 * PXS, k * 72 * PXS); g.stroke(); }
-    const path = [[-200, 120], [-120, 120], [-120, 20], [10, 20], [10, -60], [150, -60], [150, -110]]; g.strokeStyle = ink; g.lineWidth = 5 * PXS; g.lineCap = 'round'; g.setLineDash([14 * PXS, 10 * PXS]); g.beginPath();
-    let L = 0, tot = 0; for (let i = 1; i < path.length; i++) tot += Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]); g.moveTo(path[0][0] * PXS, path[0][1] * PXS);
-    for (let i = 1; i < path.length; i++) { const sl = Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]), q = sat((p * tot - L) / sl); if (q > 0) g.lineTo(lerp(path[i - 1][0], path[i][0], q) * PXS, lerp(path[i - 1][1], path[i][1], q) * PXS); L += sl; }
-    g.stroke(); g.setLineDash([]); if (p > .95) { g.beginPath(); g.moveTo(130 * PXS, -110 * PXS); g.lineTo(150 * PXS, -150 * PXS); g.lineTo(170 * PXS, -110 * PXS); g.closePath(); g.stroke(); g.strokeRect(132 * PXS, -110 * PXS, 36 * PXS, 30 * PXS);
-      g.fillStyle = ink; g.font = `700 ${22 * PXS}px "DejaVu Sans", Arial`; g.textAlign = 'center'; g.fillText('GRANDPA', 150 * PXS, -60 * PXS); }
-    g.beginPath(); g.arc(-200 * PXS, 120 * PXS, 14 * PXS, 0, 7); g.fillStyle = '#b8302a'; g.fill();
-  } else {   // s021a: the map dissolves into grandpa's garden gate (brush strokes)
-    const p = sat((u0 - 3.0) / 1.0); g.strokeStyle = ink; g.lineWidth = 7 * PXS; g.lineCap = 'round'; g.globalAlpha = p; g.beginPath();
-    g.moveTo(w * .3, h * .82); g.lineTo(w * .3, h * .3); g.moveTo(w * .7, h * .82); g.lineTo(w * .7, h * .3); g.moveTo(w * .25, h * .32); g.quadraticCurveTo(w * .5, h * .22, w * .75, h * .32); g.moveTo(w * .27, h * .4); g.lineTo(w * .73, h * .4); g.stroke();
-    g.globalAlpha = 1; }
-  g.restore(); }
 function leavesWipe(u) { if (u <= 0) return; const r = rng(7340); g.save(); for (let i = 0; i < 70; i++) { const y0 = r() * h, sp = .7 + r() * .6, x = (u * sp * 2.2 - .6 - r() * .5) * w, y = y0 + Math.sin(u * 8 + i) * 30 * PXS, s = (10 + r() * 16) * PXS;
   g.save(); g.translate(x, y); g.rotate(u * 9 + i); g.fillStyle = ['#d8462a', '#e86a2a', '#b8302a', '#f0a040'][i % 4]; g.beginPath(); for (let k = 0; k < 5; k++) { const a = k * PI * 2 / 5 - PI / 2; g.lineTo(Math.cos(a) * s, Math.sin(a) * s); g.lineTo(Math.cos(a + PI / 5) * s * .45, Math.sin(a + PI / 5) * s * .45); } g.closePath(); g.fill(); g.strokeStyle = 'rgba(60,20,10,.6)'; g.lineWidth = 1.5 * PXS; g.stroke(); g.restore(); }
   g.restore(); }
 // ---------------------------------------------------------------- frame
-window.renderFrame = t => {
+window.renderFrame = tReal => {
+  REALT = tReal; const WE = warpAt(tReal), t = WE.old;   // the story clock (all keys) runs on the shot's old window; voices stay on the real clock
   cache.clear();
-  const S = shotAt(t), u = t - S.t0, steps = S.set === 'steps';
-  TG.show(!steps); TS.show(steps);
-  if (steps) { TS.env(); TS.live(t); } else { TG.env(); TG.door(doorU(t), 0); }
+  const S = SH.find(x => x.id === WE.id), u = t - WE.o0, steps = S.set === 'steps';
+  const flash = S.set === 'ramen' || S.set === 'grandpa';
+  TG.show(!steps && !flash); TS.show(steps); RS.show(S.set === 'ramen'); GH.show(S.set === 'grandpa');
+  if (steps) { TS.env(); TS.live(t); } else if (S.set === 'ramen') { RS.env(); RS.postcard(0); RS.wipe(0); RS.live(t); } else if (S.set === 'grandpa') { GH.env(); GH.shoji(1); GH.night(0); GH.tv(0); GH.live(t); } else { TG.env(); TG.door(doorU(t), 0); }
   // the crow: roof; tilts at the closed gate; falls off on the cloud; sits on his head in s026
   const crowNow = () => { if (t < 6.5) TG.crow('roof', t, CROWP); else if (t < 8.0) TG.crow('tilt', t, CROWP); else if (t < T_FALL) TG.crow('roof', t, CROWP); else if (t < 17.4) TG.crow('fall', t - T_FALL, CROWP); else if (t < 39.21) TG.crow('hide', t); else if (t < 40.71) TG.crow('head', t, kHead().add(V3(-.02, 0, R_HEAD - .02))); else TG.crow('hide', t); TG.live(t); };
   // homes: Kirito on the gate step, or on step 600 during s022-s024
@@ -342,25 +374,32 @@ window.renderFrame = t => {
   if (car) { const yawC = Math.atan2(car.window.y - car.seat.y, car.window.x - car.seat.x) - PI / 2; YC.root.position.copy(car.seat).add(V3(0, 0, -.38)); HOME.YC = [V3(), Math.atan2(car.seat.y - car.sign.y, car.seat.x - car.sign.x) + PI]; void yawC; }   // tkActor: the root carries the home
   // cast
   SceneCollision.beat = { disableSeparation: true };
-  const kVis = !(S.hideK || S.set === 'paper' || S.id === 's021b' || S.id === 's025' || S.id === 's027' || (steps && S.id === 's023'));
+  const kVis = !(S.hideK || flash || S.id === 's021b' || S.id === 's025' || S.id === 's027' || (steps && S.id === 's023'));
   KR.robe.show(kVis); kirVisible(KR.ch, kVis); KR.ch.o.chest.visible = false; for (const sd of ['L', 'R']) { KR.ch.o['sleeve' + sd].visible = false; KR.ch.o['crop' + sd].visible = false; }   // the robe covers his shirt
   const KJ = KR.draw(t); void KJ; if (!steps) crowNow();
-  { const yf = yFace(t); YT.face = yf.f; YT.live = yf.live; } tkPose(YT, t); tkShow(YT, !steps && S.set !== 'paper' && S.id !== 's021b' && S.id !== 's012' && S.id !== 's003');
-  { const yf = ycFace(t); YC.face = yf.f; YC.live = yf.live; } tkPose(YC, t); tkShow(YC, steps && S.id !== 's024');
-  AB.eyes = win(t, 22.3, 22.6) ? 'calm' : 'calm'; AB.glint = win(t, 22.35, 22.75) ? sat(1 - Math.abs(t - 22.55) / .2) : 0; AB.mouth = openOf(AL.stateAt(t)) ? 'talk' : win(t, 25.9, 27) || win(t, 24.1, 24.6) ? 'smile' : null; AB.open = openOf(AL.stateAt(t));
+  { const yf = yFace(t); YT.face = yf.f; YT.live = yf.live; } tkPose(YT, t); tkShow(YT, !steps && !flash && S.id !== 's021b' && S.id !== 's012' && S.id !== 's003');
+  if (flash) { const H0 = S.id === 's019' ? FLA.YR : S.id === 's020' ? FLA.YC2 : FLA.YG; YC.root.position.copy(H0[0]); HOME.YC = [V3(), H0[1]]; }
+  { const yf = flash ? ycFlash(t) : ycFace(t); YC.face = yf.f; YC.live = yf.live; } tkPose(YC, t); tkShow(YC, (steps && S.id !== 's024') || flash);
+  CF.root.visible = S.set === 'ramen'; GP.root.visible = S.set === 'grandpa'; CF.ladle = true; GP.beads = false; GP.scissors = false;
+  if (S.set === 'ramen') { placeEK(CF, FLA.CF[0], FLA.CF[1], FLA.CF[2]); poseChar(CF, t); } if (S.set === 'grandpa') { placeEK(GP, FLA.GP[0], FLA.GP[1], FLA.GP[2]); poseChar(GP, t); }
+  PLAQ.visible = S.set === 'ramen'; RCPT.visible = S.id === 's019'; if (RCPT.visible) { RCPT.position.copy(YC.o.glR.getWorldPosition(V3())).add(V3(-.03, 0, .1)); RCPT.rotation.set(PI / 2, 0, -PI / 2); }
+  NAPK.visible = S.id === 's020'; if (NAPK.visible) { NAPK.position.copy(CF.o.glL.getWorldPosition(V3())).add(V3(0, 0, .03)); NAPK.rotation.set(-.9, 0, FLA.CF[2] + PI / 2); }
+  AB.eyes = win(t, 22.3, 22.6) ? 'calm' : 'calm'; AB.glint = win(t, 22.35, 22.75) ? sat(1 - Math.abs(t - 22.55) / .2) : 0; AB.mouth = openOf(AL.stateAt(REALT)) ? 'talk' : win(t, 25.9, 27) || win(t, 24.1, 24.6) ? 'smile' : null; AB.open = openOf(AL.stateAt(REALT));
   AB.writing = win(t, 20.5, 21.4) || win(t, 24.6, 26.7) ? 0 : 1; AB.ink = .3 + .5 * sat((t - 18) / 25); AB.scroll = !win(t, T_PHONE - .5, T_STEPS); AB.gaze = win(t, 25.0, 26.7) ? [.2, -.6] : [0, .3];
-  tkPose(AB, t); tkShow(AB, !steps && S.set !== 'paper');
+  tkPose(AB, t); tkShow(AB, !steps && !flash);
   // props
   const yL = YT.o.glL.getWorldPosition(V3()), yR = YT.o.glR.getWorldPosition(V3());
-  BAG.visible = !steps && S.set !== 'paper' && t >= 9.9 && t < T_FB; if (BAG.visible) { BAG.position.copy(yL).lerp(yR, win(t, 19.95, 26.45) ? 1 : .5).add(V3(0, 0, win(t, 19.95, 26.45) ? -.3 : -.2));   // one hand while the other fixes his glasses
+  BAG.visible = !steps && !flash && t >= 9.9 && t < T_FB; if (BAG.visible) { BAG.position.copy(yL).lerp(yR, win(t, 19.95, 26.45) ? 1 : .5).add(V3(0, 0, win(t, 19.95, 26.45) ? -.3 : -.2));   // one hand while the other fixes his glasses
  BAG.rotation.set(0, 0, Math.atan2(HK[0].y - BAG.position.y, HK[0].x - BAG.position.x) + PI / 2); }
-  if (steps && S.id !== 's024') { const sp = car.seat; BAG.visible = true; const hip = YC.o.glL.getWorldPosition(V3()); BAG.position.copy(sp).lerp(hip, .25).add(V3(0, 0, .02)); BAG.position.z = sp.z + .1; BAG.rotation.set(0, 0, HOME.YC[1]); BAG.scale.setScalar(.8); } else BAG.scale.setScalar(1);
-  BROOM.visible = !steps && S.set !== 'paper';
+  if (flash) { BAG.visible = true; BAG.position.copy(YC.o.glL.getWorldPosition(V3())).add(V3(0, 0, -.3)); BAG.rotation.set(0, 0, HOME.YC[1]); BAG.scale.setScalar(.85); }
+  else if (steps && S.id !== 's024') { const sp = car.seat; BAG.visible = true; const hip = YC.o.glL.getWorldPosition(V3()); BAG.position.copy(sp).lerp(hip, .25).add(V3(0, 0, .02)); BAG.position.z = sp.z + .1; BAG.rotation.set(0, 0, HOME.YC[1]); BAG.scale.setScalar(.8); } else BAG.scale.setScalar(1);
+  BROOM.visible = !steps && !flash;
   if (t < 9.3 || t >= 40.75) { const a = YT.o.glR.getWorldPosition(V3()), b = YT.o.glL.getWorldPosition(V3()), d = a.clone().sub(b).normalize(); BROOM.position.copy(b).addScaledVector(d, -.5); BROOM.quaternion.setFromUnitVectors(V3(0, 0, 1), d); if (BROOM.position.z < .2) BROOM.position.z = .2; }
   else { BROOM.position.set(-.05, -1.75, .0); BROOM.quaternion.setFromEuler(new THREE.Euler(.0, -.22, 0)); }   // leaned against the door post
   JUICE.visible = (steps && S.id !== 's024') || win(t, T_BACK, 40.71); if (JUICE.visible) { const hd = steps ? YC.o.glL.getWorldPosition(V3()) : YT.o.glL.getWorldPosition(V3()); JUICE.position.copy(hd).add(V3(0, 0, .03)); JUICE.rotation.set(0, 0, steps ? HOME.YC[1] : PI);
     const sq = S.id === 's025' ? 1 - .35 * sat((t - 38.3) / .5) : 1; JUICE.userData.box.scale.set(1, sq, 1); }
-  PHONE.visible = S.id === 's021b'; if (PHONE.visible) { PHONE.position.copy(AB.o.glL.getWorldPosition(V3())).lerp(abbotHead(AB), .25); PHONE.rotation.set(0, 0, PI * .8 + PI / 2); }
+  PHONE.visible = S.id === 's021b' || (S.id === 's021a' && t > 31.95); if (S.id === 's021a' && PHONE.visible) { PHONE.position.copy(GP.o.glR.getWorldPosition(V3())).add(V3(0, 0, .04)); PHONE.rotation.set(0, 0, PI / 2); } else if (PHONE.visible) { PHONE.position.copy(AB.o.glL.getWorldPosition(V3())).lerp(abbotHead(AB), .25); PHONE.rotation.set(0, 0, PI * .8 + PI / 2); }
+  KEYL.intensity = S.id === 's007' ? 3.5 : 0; if (S.id === 's007') KEYL.position.copy(kHead()).add(V3(-.2, -1.3, .3));
   // camera
   let [p, q, lens] = S.cam(u, t);
   if (S.id === 's011' && t > T_FALL && t < T_FALL + .3) p = p.clone().add(V3(0, 0, .01 * Math.sin(t * 90)));
@@ -369,7 +408,7 @@ window.renderFrame = t => {
   if (globalThis.DBGT && Math.abs(t - globalThis.DBGT) < .02) console.log('DBG', S.id, 'abL', AB.o.glL ? AB.o.glL.getWorldPosition(V3()).toArray().map(v => v.toFixed(2)).join(',') : 'none', 'abH', abbotHead(AB).toArray().map(v => v.toFixed(2)).join(','), 'ph', PHONE.visible, 'sign', CARNOW ? CARNOW.sign.toArray().map(v => v.toFixed(2)).join(',') : '-', 'ycL', YC.o.glL.getWorldPosition(V3()).toArray().map(v => v.toFixed(2)).join(','), 'jv', JUICE.visible, 'abR', AB.o.glR.getWorldPosition(V3()).toArray().map(v => v.toFixed(2)).join(','), 'WR', WR.toArray().map(v => v.toFixed(2)).join(','), 'kwr', KR.ch.o.glR.getWorldPosition(V3()).toArray().map(v => v.toFixed(2)).join(','), 'cam', p.toArray().map(v => v.toFixed(2)).join(','), 'q', q.toArray().map(v => v.toFixed(2)).join(','), 'juice', JUICE.position.toArray().map(v => v.toFixed(2)).join(','), 'seat', car ? car.seat.toArray().map(v => v.toFixed(2)).join(',') : '-', 'yc', yHead(YC).toArray().map(v => v.toFixed(2)).join(','));
   cam.near = steps && (S.id === 's022' || S.id === 's024') ? .5 : .03; cam.far = steps ? 9000 : 600; look(p, q, lens);
   let dof = S.dof ? { ...S.dof } : null;
-  if (dof && dof.focus) { const f = dof.focus, tgt = f.isVector3 ? f : { kirito: kHead(), yuna: yHead(YT), yc: yHead(YC), abbot: abbotHead(AB), bag: BAG.position, scroll: abbotScrollPoint(AB), sign: CARNOW ? CARNOW.sign : V3() }[f]; dof.focus = cam.position.distanceTo(tgt); }
+  if (dof && dof.focus) { const f = dof.focus, tgt = f.isVector3 ? f : { kirito: kHead(), yuna: yHead(YT), yc: yHead(YC), abbot: abbotHead(AB), bag: BAG.position, napkin: NAPK.position, gp: GP.o.head ? GP.o.head.getWorldPosition(V3()) : V3(2.4, 3.45, 1.2), scroll: abbotScrollPoint(AB), sign: CARNOW ? CARNOW.sign : V3() }[f]; dof.focus = cam.position.distanceTo(tgt); }
   grade(t, 0, dof);
   // ---------------------------------------------------------------- 2D layer
   const kh = KR.ch.o.head, kc = kh.getWorldPosition(V3()), khw = (a2, b2, l = .01) => kh.localToWorld(proj(a2, b2, l).clone());
@@ -383,10 +422,30 @@ window.renderFrame = t => {
   if (S.id === 's011' && t > T_CLOUD) { const bp = S2(BAG.position.clone().add(V3(0, 0, .35))); greenCloud(bp[0], bp[1], 1.1, t - T_CLOUD); }
   if (S.id === 's012') { if (kFront) { const cL = S2(khw(.105, -.055)), cR = S2(khw(-.105, -.055)); ST.blushGlow(cL, cR, 26 * kR, (Math.floor(t * 10) % 3 ? .9 : .3) * sat((t - 17.6) / .3)); } tagAt(win(t, 18.3, 18.9) ? (t - 18.3) / .6 : 0); }
   if (S.id === 's018' && t > T_FB - .2) paperFlap((t - T_FB + .2) / .4, 1);
-  if (S.set === 'paper') { paperCard(t); if (t > T_PHONE - .2) paperFlap((t - T_PHONE + .2) / .4, 1); }
+  if (flash) { g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgba(255,226,180,.55)'; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'source-over'; const v = g.createRadialGradient(w / 2, h / 2, h * .35, w / 2, h / 2, w * .7); v.addColorStop(0, 'rgba(60,40,20,0)'); v.addColorStop(1, 'rgba(60,40,20,.45)'); g.fillStyle = v; g.fillRect(0, 0, w, h); g.restore();   // warm-faded memory
+    if (t > T_PHONE - .2) paperFlap((t - T_PHONE + .2) / .4, 1); }
   if (S.id === 's021b' && t > T_STEPS - .2) paperFlap((t - T_STEPS + .2) / .4, -1);
   if (S.id === 's026') { tagAt(); if (kFront) { const sp = S2(khw(-.16, .1, .03)); ST.sweatDrop(sp[0] + 14 * kR, sp[1], .9 * kR, t - 39.21, 40 * PXS * kR); } }
   if (S.id === 's028') { tagAt(); leavesWipe((t - 43.1) / .6); }
 };
-window.renderFrame(0); window.DUR = DUR; ST.ready.then(() => { window.READY = true; });
+// ---------------------------------------------------------------- motion QA (rule 5): set globalThis.QA417 = true; every 1/6 s it renders the frame and logs
+// QA lines: BODY_THROUGH (a wrist, elbow or forearm point inside another actor's head sphere or torso capsule), SET_THROUGH (a wrist or head
+// inside a set collider), and the solver's residual penetrations (SceneCollision.report).
+function qa417() {
+  const segPt = (p, a, b) => { const ab = b.clone().sub(a), k = clamp(p.clone().sub(a).dot(ab) / Math.max(1e-9, ab.lengthSq()), 0, 1); return a.clone().addScaledVector(ab, k); };
+  const ev = [];
+  for (let f = 0; f <= Math.floor(DUR * 6); f++) { const tr = f / 6; window.renderFrame(tr); const t = warpAt(tr).old;
+    const A = [];
+    if (KR.ch.o.head.visible !== false && KR.ch.o.head.parent && KR.ch.o.head.parent.visible !== false) A.push({ id: 'K', W: KR.pose(t), sc: 1 });
+    for (const [id, a, sc] of [['YT', YT, .95], ['YC', YC, .95], ['AB', AB, .74]]) if (a.root.visible && a.W) A.push({ id, W: a.W, sc });
+    for (const a of A) for (const b of A) { if (a === b) continue;
+      for (const sd of ['L', 'R']) { const pts = [a.W['wr' + sd], a.W['el' + sd], a.W['el' + sd].clone().lerp(a.W['wr' + sd], .5)];
+        for (const p of pts) { const ph = R_HEAD * b.sc * 1.02 - p.distanceTo(b.W.hc), pt = .15 * b.sc - p.distanceTo(segPt(p, b.W.hip, b.W.neck));
+          if (ph > .02) ev.push([tr, a.id + sd, 'BODY_THROUGH', b.id + '.head', ph.toFixed(3)]); if (pt > .03) ev.push([tr, a.id + sd, 'BODY_THROUGH', b.id + '.torso', pt.toFixed(3)]); } } }
+    try { for (const x of SceneCollision.report({ allowCollisionPairs: [] })) ev.push([tr, x.a + '.' + x.part, 'SOLVER', x.b + '.' + x.bpart, (+x.pen).toFixed(3)]); } catch (e) { }
+    try { const boxes = SceneCollision.boxes ? SceneCollision.boxes() : []; for (const a of A) for (const k of ['wrL', 'wrR', 'hc']) { const p = a.W[k]; if (boxes.some(bx => bx.isBox3 && bx.clone().expandByScalar(-.04).containsPoint(p))) ev.push([tr, a.id + '.' + k, 'SET_THROUGH', '', '']); } } catch (e) { } }
+  console.log('QA417 events', ev.length); const byShot = {}; for (const e of ev) { const id = warpAt(e[0]).id + ' ' + e[2] + ' ' + e[1] + '>' + e[3]; (byShot[id] = byShot[id] || []).push(e[0]); }
+  for (const k in byShot) console.log('QA417', k, 'frames', byShot[k].length, 't', byShot[k][0].toFixed(2) + '-' + byShot[k][byShot[k].length - 1].toFixed(2));
+}
+window.renderFrame(0); window.DUR = DUR; ST.ready.then(() => { if (globalThis.QA417) setTimeout(() => { qa417(); window.READY = true; }, 10); else window.READY = true; });
 }
