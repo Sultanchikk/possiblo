@@ -209,7 +209,7 @@ for k in range(5): place(sfx, ting(2093 + 200 * k, .8), 37.4 + k * .55, .12, ali
 place(sfx, L('water/fs792927_Fine_Water_Drop.ogg'), 38.35, .6, dur=.5)                                      # the drop on his head
 for at in (38.6, 39.2, 39.7): place(sfx, hb, at, .45, dur=.5)
 
-mix = voice * 1.0 + sfx * .8 + bed * .55 + music * .8
+mix = voice * 1.0 + sfx * .4 + bed * .55 + music * .133   # user 2026-12-17: background music barely audible; sound effects 6 dB down
 mix /= max(1.0, np.abs(mix).max() / .95)
 
 if __name__ == '__main__':
