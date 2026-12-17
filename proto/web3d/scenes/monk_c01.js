@@ -37,6 +37,8 @@
 //#include characters/kirito_robe417.js
 //#include characters/yuna.js
 //#include characters/yuna_poses.js
+//#include characters/monk_extra.js
+//#include characters/pigeon417.js
 //#include sets/tartarus/kit.js
 //#include sets/temple_hall.js
 //#include sets/thousand_steps.js
@@ -119,6 +121,13 @@ const yunaFace = t => {   // shot-table faces; live: blink, gaze, lip-sync, blus
   const blink = [1.9, 6.2, 10.8, 15.1, 23.5, 25.0].some(b => t > b && t < b + .1) ? 1 : 0;
   return { f, live: { blink, gaze, open, blush, ...brow } };
 };
+// ---------------------------------------------------------------- the monks (two rows behind Yuna) and the pigeon on the rafter
+const MROW = [[-2.6, -1.8], [-2.6, -.6], [-2.6, .6], [-2.6, 1.8], [-3.8, -1.8], [-3.8, -.6], [-3.8, .6], [-3.8, 1.8]];
+const MONKS = MROW.map(([x, y], i) => { const m = monkExtra417('MK' + i, i, { home: [V3(x, y, 0), 0] }); return m; });
+MONKS[5].hops = [12.48]; MONKS[6].hops = [12.53];   // s009: two back-row monks jump a foot straight up at the slap's echo
+const PERCH = V3(-2.2, 1.9, 3.05), PEXIT = V3(-.4, -4.7, 3.7);
+const PG = pigeon417({ perch: PERCH, exit: PEXIT, t0: 12.55, dur: 1.0, seed: 7 });
+const FE = featherFall417({ from: PERCH.clone().add(V3(.05, -.05, -.05)), to: tally.clone().add(V3(.16, -.1, 0)), t0: 12.7, dur: 1.32, seed: 3 });
 // ---------------------------------------------------------------- shots: camera per cut (pos, target, lens, dof)
 const head = () => KR.ch.o.head.getWorldPosition(V3());
 const SH = [
@@ -156,8 +165,11 @@ window.renderFrame = t => {
   const J = KR.draw(tp);
   tkShow(YU, set === 'hall'); { const yf = yunaFace(tp); YU.face = yf.f; YU.live = yf.live; }
   SceneCollision.beat = win(tp, 26.2, DUR) ? { allowCollisionPairs: [['YU.handL', 'K.torso'], ['YU.handR', 'K.torso'], ['YU.forearmL', 'K.torso'], ['YU.forearmR', 'K.torso'], ['YU.forearmL', 'K.head'], ['YU.forearmR', 'K.head'], ['YU.handL', 'K.head'], ['YU.handR', 'K.head']], grapple: [['YU', 'K']] }
-    : win(tp, 16.6, 22.1) ? { grapple: [['YU', 'K']], allowCollisionPairs: [['YU.handR', 'YU.head'], ['YU.forearmR', 'YU.head']] } : {};
+    : win(tp, 12.3, 13.9) ? { disableSeparation: true } : win(tp, 16.6, 22.1) ? { grapple: [['YU', 'K']], allowCollisionPairs: [['YU.handR', 'YU.head'], ['YU.forearmR', 'YU.head']] } : {};
   const YWJ = tkPose(YU, tp);
+  for (const m of MONKS) { tkShow(m, set === 'hall'); if (set !== 'hall') continue; const air = m.hops ? monkHop417(m.hops, tp).air : 0;
+    m.eyes = air > .02 ? 'wide' : 'shut'; m.mouth = air > .02 ? 'o' : null; m.gaze = [0, 0]; tkPose(m, tp); }
+  if (set === 'hall') { PG.update(tp); FE.update(tp); } PG.root.visible = set === 'hall' && tp < 14; FE.root.visible = set === 'hall' && tp >= 12.7 && tp < 15.4;
   if (YU.o.chalk) YU.o.chalk.visible = win(tp, 13.95, 14.9); if (YU.o.chalk && YU.o.chalk.visible && typeof yunaChalkPose === 'function') yunaChalkPose(YU);
   let [p, q, lens] = S.id === 's019' ? (t < R1 ? SH[SH.length - 2].cam(0, tp) : STEPS.crane ? STEPS.crane(1 - sat((t - R1) / (R2 - R1))) : [V3(60, 380, 40), V3(20, 400, 20), 30]) : S.cam(t - S.t0, t);
   if (S.id === 's007' && t > T_SLAP) { const a = t - T_SLAP, k = Math.exp(-a * 9) * (a < .1 ? 1 : .6); p = p.clone().add(V3(0, Math.sin(a * 97) * .012 * k, Math.sin(a * 71 + 1) * .008 * k)); }
