@@ -4,6 +4,7 @@ RULE: The temple vow is one thousand days without a single thought of a girl; ev
 COST: Every thought of her costs one slap from your own hand and resets the vow; in the temple every slip happens in front of eleven monks, a nine-year-old, and an abbot with a scroll.
 MOTIFS: Where are you going; slap; one is not enough
 COSTUMES: childhood home = small purple hoodie; city and home = purple hoodie; ramen shop = white kitchen apron over the hoodie, paper cap; temple = grey novice robe with a rope belt and grandpa's wooden prayer beads; night in the temple = plain sleeping robe; final day = grey robe, beads on the wrist
+LINT-OK: length: the user asked for at least eleven minutes (2026-12-17), so the film runs past the genre's 1,900 words
 LINT-OK: silent: the cold-open freeze and two slapstick impact beats are 2 s or less each
 
 Story (user's outline, 2026-12-17, voice call + chat; v2 after critic round 1):
@@ -51,6 +52,9 @@ DIALOGUE (Father): A real man needs many girlfriends, son.
 DIALOGUE (Father): One is not enough.
 ACTION (2 s): wide. The doorbell rings; the door opens on five women in a row, each holding a cake. The father spreads his arms like a game-show host. Little Kirito looks from the cakes to his father and nods slowly, spoon in mouth. SFX: doorbell, a studio audience "ooh".
 NARRATOR: You are five. You nod. There is cake.
+ACTION (2 s): the father kneels in front of little Kirito and winks, slow and smooth, with a sparkle. Little Kirito tries it: both eyes squeeze shut, his whole face crumples. SFX: a sparkle "ting", a squeak.
+DIALOGUE (Father): Lesson two. The wink.
+NARRATOR: You practise for a week. You can only do both eyes at once.
 NARRATOR: By the time you are ten, there is no cake.
 ACTION (2 s): same flat, cooler light. In a time-lapse the cakes on the table are replaced by bills, the coat hooks empty one by one. The father, older, talks on two phones at once. Little Kirito, ten, eats alone. SFX: a clock ticking fast, phones buzzing.
 NARRATOR: Every one of them left. Every one of them had been told she was the only one.
@@ -71,6 +75,11 @@ NARRATOR: You took this job so you would never have a free evening.
 NARRATOR: You have washed eleven thousand bowls.
 NARRATOR: Not one of them has asked for your number.
 NARRATOR: Haru says that is the problem. You say that is the plan.
+ACTION (2 s): Friday, a bright café. Haru pushes Kirito through the door; three girls wave from a table. Kirito sits down and hides behind a menu held up like a shield, for the whole evening; a clock on the wall spins. SFX: café chatter, a clock spinning.
+NARRATOR: So on Friday, Haru tells you it is a study group.
+NARRATOR: There are three girls and no books.
+NARRATOR: You read the menu for two hours. It has nine items.
+DIALOGUE (Haru): You ordered water. By pointing.
 ACTION (2 s): split-screen montage, three panels sliding in. Panel one: a bus stop, a girl taps his shoulder, he spins and sprints off; speed lines. Panel two: a classmate waves, he dives behind a vending machine. Panel three: a girl drops her glove, he hands it back with his eyes shut and walks into a lamp post. SFX: three whooshes, a vending-machine thunk, a lamp-post bong.
 NARRATOR: The girl at the bus stop wanted to know the time.
 NARRATOR: The girl in class said hi.
@@ -181,10 +190,31 @@ ACTION (1 s): he bites the noodle in half and falls backwards off his cushion, l
 NARRATOR: You bite through it like a man cutting the red wire.
 DIALOGUE (Pip): Is he always like this?
 DIALOGUE (Yuna): I don't know. We've never met.
+ACTION (2 s): morning prayers. Kirito stands before all eleven monks, reading a sutra aloud from a scroll. His eyes drift to Yuna at the back. SFX: a bell, a single falling leaf.
+NARRATOR: The next morning you lead the prayer. Out loud. In front of everyone.
+DIALOGUE (Kirito): May Yuna fill every heart.
+NARRATOR: The word was "light". You hear a leaf land.
+ACTION (2 s): the temple photo for the website. Everyone lines up on the steps. Kirito steps toward Yuna to stand beside her; she steps toward him at the same moment; their foreheads bonk. Flash. The photo freezes: both cross-eyed, a red bump on each forehead. SFX: a camera beep, a bonk, a shutter.
+NARRATOR: Grandma Mori puts that photo on the front page.
 NARRATOR: Subscribe. Brother Tofu will tell everyone in four minutes anyway.
 
 ## Chunk 9 — Brother Shameless (7:00–8:15)
 QUESTION: How can a boy this proper look this guilty?
+
+ACTION (2 s): dawn, the long meditation hall. Thirty candles stand in a row. Kirito, at the far end, breathes out once. Thirty flames go out one after another like dominoes. The abbot nods. SFX: one long breath, thirty tiny fizzles.
+NARRATOR: Without girls, you are a genius.
+NARRATOR: Day twelve. You blow out thirty candles from nine metres away.
+ACTION (2 s): the abbot flicks a pebble at the back of Kirito's head. Without opening his eyes, Kirito catches it in his chopsticks. SFX: a flick, a tiny clack.
+NARRATOR: Day twenty. You catch a pebble with chopsticks. With your eyes shut.
+ACTION (2 s): a waterfall thunders onto his shoulders; he sits in it perfectly still, a calm glow around him. A chalk note on the rock: "1,000 L / s". SFX: roaring water.
+NARRATOR: Day thirty-one. Six hours under a waterfall. Your mind is a calm lake.
+ACTION (2 s): Yuna walks up with a wooden bucket. The pill tag over his head snaps to 0. He leaps to his feet; the current rips his robe away downriver. He stands in shorts printed with little rice balls. Her anger vein pops. SFX: a pop, a rip, a scream.
+NARRATOR: Then she comes to fetch water.
+NARRATOR: The river takes your robe. The rice balls on your shorts stay.
+DIALOGUE (Yuna): Why are you standing up?
+DIALOGUE (Kirito): It is polite to stand when a lady arrives.
+ACTION (1 s): her bucket bonks his head; he flips backwards into the pool below. A twinkle star. SFX: a bonk, a splash.
+NARRATOR: Your calm lake lasted six hours. The real one lasts one second.
 
 ACTION (2 s): the meditation hall, dawn. The abbot ties a black blindfold over Kirito's eyes. A white nickname tag floats over his head like a game label: "BROTHER KIRITO". SFX: cloth knot, birdsong.
 DIALOGUE (Abbot Sora): Today you walk blind. Feel the world.
@@ -210,6 +240,17 @@ DIALOGUE (Yuna): Are you smelling my apron?
 NARRATOR: You were catching it.
 ACTION (1 s): the tag over his head flips like a train departure board: "BROTHER SHAMELESS". SFX: a flap-board clatter.
 NARRATOR: You have never held a girl's hand. The temple has given you a new name.
+ACTION (2 s): a wooden sign hangs round his neck: "VOW OF SILENCE · 7 DAYS". Yuna tickles his ear with a feather, pulls faces, reads him jokes from a book. His face trembles; a black-and-white crack runs across it. SFX: a feather swish, her giggle.
+NARRATOR: Week six. A vow of silence. Seven days.
+NARRATOR: She has decided to make you talk.
+NARRATOR: Six days and twenty-three hours. Not one sound.
+ACTION (1 s): she sneezes, a tiny sneeze. SFX: a small "achoo".
+DIALOGUE (Kirito): Bless you.
+NARRATOR: Seven days, minus one minute. The abbot writes it down.
+ACTION (2 s): night, a thunderstorm. Lightning, a crash. Yuna in duck pyjamas bursts out of her room and leaps straight into Kirito's arms in the corridor. The paper door beside them slides open: Brother Tofu with a lantern. SFX: thunder, a scream, a door slide.
+NARRATOR: She is afraid of thunder. Nobody told you.
+DIALOGUE (Brother Tofu): I saw nothing.
+NARRATOR: By breakfast all eleven monks know. Three minutes. A new record.
 
 ## Chunk 10 — The bridge (8:15–9:25)
 QUESTION: Can he say one normal sentence to her?
@@ -219,6 +260,30 @@ NARRATOR: Brother Tofu waves back. You fix your hair for nine seconds.
 DIALOGUE (Yuna): Enjoy your meal.
 DIALOGUE (Kirito): You too. I mean, thanks. I mean, I love... rice.
 NARRATOR: Brother Stone slowly stops chewing.
+ACTION (2 s): a corridor. He finds a folded letter on the floor: "I have loved you for a long time." No name. He reads it four times. All day, flowers bloom behind him while he sweeps and smiles. SFX: a paper unfold, a soft choir.
+NARRATOR: Day seventy-four. A letter on the floor. "I have loved you for a long time."
+NARRATOR: No name. You smile for nine hours.
+ACTION (2 s): evening. Brother Tofu jogs up, takes the letter, bows and tucks it into his robe. SFX: hurried sandals.
+DIALOGUE (Brother Tofu): Ah, my letter. It's for Grandma Mori.
+ACTION (1 s): Kirito turns to grey stone and crumbles into dust; the wind blows him away. SFX: a crumble, wind.
+ACTION (2 s): dinner. Pip stands on his cushion and reads aloud from a small notebook with KIRITO on the cover. Every monk stops eating. SFX: a page turn.
+DIALOGUE (Pip): Day nine. She smiled at me. Thirty-eight slaps.
+NARRATOR: Pip has found your diary. Pip can read.
+DIALOGUE (Pip): Day ten. She said good morning. Fifty-two.
+NARRATOR: Yuna chokes on her tea. You leave your body again.
+ACTION (2 s): night. He dreams he is holding her under falling petals. He wakes up holding Brother Stone, who lies wide awake, staring at the ceiling. SFX: a dreamy harp, a record scratch.
+NARRATOR: You dream that you are holding her. You wake up holding Brother Stone.
+NARRATOR: His left eyebrow climbs higher than it has in twenty years.
+ACTION (2 s): the courtyard. Yuna steps in front of him, serious for once. He spins and sprints away, leaving a dust cloud shaped like himself. Her hand is in the air again. SFX: a whoosh.
+DIALOGUE (Yuna): Wait. I need to tell you something.
+NARRATOR: Forty-eight escapes.
+DIALOGUE (Yuna): Again?
+ACTION (2 s): the courtyard. Yuna walks out in Kirito's grey robe, sleeves hanging past her hands; Grandma Mori hums behind a pile of laundry. Kirito stares. Steam shoots from Yuna's ears this time. SFX: a door slide, a kettle whistle.
+NARRATOR: Day eighty. Grandma Mori mixes up the laundry. On purpose.
+NARRATOR: This time Yuna is the one who goes red.
+DIALOGUE (Kirito): It suits you.
+ACTION (1 s): she slaps him and runs; he spins like a top. SFX: SLAP, a top whirring.
+NARRATOR: You get slapped anyway. You still don't know why.
 ACTION (2 s): night, insert of his phone under the blanket. He records a whispered voice message for grandpa and taps send. The chat at the top reads YUNA. SFX: a send whoosh.
 NARRATOR: That night you send grandpa a voice message. To the wrong chat.
 ACTION (2 s): breakfast. Yuna's phone chimes on the table and plays on speaker in front of everyone. A top caption bar: "DAY 90 · SLAPS TODAY: 41". SFX: a phone chime, his recorded whisper.
@@ -293,6 +358,7 @@ NARRATOR: Brother Tofu needs only three minutes this time.
 ACTION (2 s): rapid-fire callbacks, one shot per line. The nickname tag flips back: "BROTHER KIRITO". Brother Stone opens his mouth for the first time in twenty years. Grandma Mori sets down one bowl and two pairs of chopsticks. The cat sits between them. SFX: a flap-board clatter, a bowl clunk, a meow.
 NARRATOR: Brother Stone says his first word in twenty years. It is "finally".
 NARRATOR: Grandma Mori is still short of bowls.
+NARRATOR: Brother Tofu finally gives her his letter.
 NARRATOR: The cat stays exactly where it is awkward.
 ACTION (2 s): Kirito holds out grandpa's prayer beads to the abbot. The abbot closes Kirito's fingers back over them and shakes his head. Far away, in the bonsai garden, grandpa's phone buzzes with a voice message, the right chat this time, and he winks at the bonsai. SFX: beads clicking, a phone buzz, a tiny "ding".
 NARRATOR: You try to give back the beads. Grandpa says to keep them.
