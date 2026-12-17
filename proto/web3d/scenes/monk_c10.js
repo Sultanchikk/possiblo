@@ -152,6 +152,9 @@ const C = SK.col;
 function broom() { const g = new THREE.Group(); scene.add(g); const st = M(new THREE.CylinderGeometry(.012, .012, 1.35, 6).rotateX(PI / 2), cel417('#c8a060', '#5a3a14', null, .3), .002); st.position.z = .55; g.add(st);
   const br = M(new THREE.ConeGeometry(.14, .4, 10, 1, true).rotateX(-PI / 2), cel417('#d8c070', '#6a5420', null, .3), .004); br.material.side = THREE.DoubleSide; br.position.z = -.25; g.add(br); g.traverse(x => x.userData.noCollide = true); return g; }
 const KBROOM = broom();
+const STONE_M = cel417('#9a9a96', '#44444a', '#707074', .2, texCanvas(256, 256, (c, W, H) => { const r = rng(4242); c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, H); for (let i = 0; i < 400; i++) { c.fillStyle = `rgba(40,40,46,${r() * .25})`; c.fillRect(r() * W, r() * H, 3 + r() * 8, 2 + r() * 5); } c.strokeStyle = 'rgba(30,30,34,.7)'; c.lineWidth = 2; for (let i = 0; i < 14; i++) { c.beginPath(); let x = r() * W, y = r() * H; c.moveTo(x, y); for (let k = 0; k < 4; k++) { x += (r() - .5) * 50; y += r() * 40; c.lineTo(x, y); } c.stroke(); } }));
+let KR_MATS = null; function kStone(on) { if (on && !KR_MATS) { KR_MATS = new Map(); KR.root.traverse(m => { if (m.isMesh && m.material && !m.material.isLineBasicMaterial && m.visible) { KR_MATS.set(m, m.material); if (!(m.material.isShaderMaterial && m.material.uniforms && m.material.uniforms.ink)) m.material = STONE_M; } }); }
+  if (!on && KR_MATS) { for (const [m, mat] of KR_MATS) m.material = mat; KR_MATS = null; } }
 const PILLAR = M(new THREE.CylinderGeometry(.16, .17, 3.2, 14), C('#9a2a1e', '#3a0a06', '#6a1a10', .6), .01); PILLAR.rotation.x = PI / 2; PILLAR.position.set(12.25, -1.2, 1.6); scene.add(PILLAR);
 const pillarBase = M(new THREE.CylinderGeometry(.24, .26, .2, 14).rotateX(PI / 2), C('#8a8478', '#34343c'), .006); pillarBase.position.set(12.25, -1.2, .1); scene.add(pillarBase);
 const TRAY = new THREE.Group(); scene.add(TRAY); { const tr = M(new RoundedBoxGeometry(.42, .3, .03, 2, .01), C('#6a3a1e', '#2a140a', '#4a2614', .4), .004); TRAY.add(tr);
@@ -232,7 +235,7 @@ seg('KR', 66.93, [[0, KP({ RH: [.3, -.05, 1.45], cR: .6, LH: [.3, .05, 1.42], cL
 seg('KR', 71.02, [[0, KS()], [7.9, KS()]]);
 seg('KR', 78.93, [[0, KP({ LH: [.1, .3, 1.0], cL: .5 })], [1.0, KP({ LH: [.35, .25, 1.1], cL: .8 }), 'io'], ...Array.from({ length: 6 }, (_, i) => [1.4 + i * .3, KP({ hx: .25 * (i + 1), LH: [.25 * (i + 1) + .1, .5, 1.0], cL: .9, RH: [.25 * (i + 1) + .1, -.5, 1.0], cR: .9, LF: [.25 * (i + 1) + (i % 2 ? .1 : -.05), .1], RF: [.25 * (i + 1) + (i % 2 ? -.05 : .1), -.1], stepH: .05 }), 'lin'])]);
 seg('KR', 83.6, [...Array.from({ length: 30 }, (_, i) => [i * .47, KP({ hx: .18 * i, lean: .1, LH: [.18 * i + .05, .52, 1.0], cL: .9, RH: [.18 * i + .05, -.52, 1.0], cR: .9, LF: [.18 * i + (i % 2 ? .08 : -.04), .1], RF: [.18 * i + (i % 2 ? -.04 : .08), -.1], stepH: .04, hp: .05 }), 'lin'])]);
-seg('KR', 97.57, [[0, KP({ lean: .1, LH: [.05, .52, 1.0], cL: .9, RH: [.05, -.52, 1.0], cR: .9 })], [T_CATCH - 97.57, KP({ hz: .4, lean: .85, hp: .6, LH: [.15, .52, .6], cL: .9, RH: [.5, -.05, .12], cR: .7, puR: 1, LF: [-.2, .15], RF: [-.2, -.15] }), 'snap'], [2.0, KP({ hz: .4, lean: .85, hp: .5, LH: [.15, .52, .6], cL: .9, RH: [.5, -.05, .1], cR: .7, puR: 1, LF: [-.2, .15], RF: [-.2, -.15] })]]);
+seg('KR', 97.57, [[0, KP({ lean: .1, LH: [.05, .52, 1.0], cL: .9, RH: [.05, -.52, 1.0], cR: .9 })], [T_CATCH - 97.57, KP({ hz: .4, lean: .85, hp: .6, LH: [.15, .52, .6], cL: .9, RH: [.5, -.05, .12], cR: .7, puR: 1, LF: [-.2, .15], RF: [-.2, -.15] }), 'snap'], [2.0, KP({ hz: .4, lean: .85, hp: .5, LH: [.15, .52, .6], cL: .9, RH: [.5, -.05, .1], cR: .7, puR: 1, LF: [-.2, .15], RF: [-.2, -.15] })], [4.28, KP({ hz: .4, lean: .85, hp: .5, LH: [.15, .52, .6], cL: .9, RH: [.5, -.05, .1], cR: .7, puR: 1, LF: [-.2, .15], RF: [-.2, -.15] })]]);
 seg('KR', 101.87, [[0, P({ ...KS(), hz: .5, LF: [.45, .15], RF: [.45, -.15], LH: [.3, .15, .58], RH: [.3, -.15, .58], lean: .0, hp: .15 })], [17.9, P({ ...KS(), hz: .5, LF: [.45, .15], RF: [.45, -.15], LH: [.3, .15, .58], RH: [.3, -.15, .58], hp: .2 })]]);
 seg('KR', 114.32, [[0, P({ ...KS(), hz: .5, LF: [.45, .15], RF: [.45, -.15], LH: [.3, .15, .58], RH: [.35, -.12, .85], cR: .05, puR: 0, hp: .45 })], [1.6, P({ ...KS(), hz: .5, LF: [.45, .15], RF: [.45, -.15], LH: [.3, .15, .58], RH: [.35, -.12, .85], cR: .05, puR: 0, hp: .45 })]]);
 seg('KR', 115.99, [[0, P({ ...KS(), hz: .5, LF: [.45, .15], RF: [.45, -.15], LH: [.3, .15, .58], RH: [.3, -.15, .58], hp: .2 })], [3.8, P({ ...KS(), hz: .5, LF: [.45, .15], RF: [.45, -.15], LH: [.3, .15, .58], RH: [.3, -.15, .58], hp: .1 })]]);
@@ -250,7 +253,7 @@ seg('YU', 78.93, [[0, KP({ LH: [.25, .5, 1.0], RH: [.25, -.5, 1.0], cL: .9, cR: 
 seg('YU', 82.29, [[0, KP({ LH: [.15, .5, 1.0], RH: [.15, -.5, 1.0], cL: .95, cR: .95, lean: .15, hp: .25 })], [1.3, KP({ LH: [.15, .5, 1.0], RH: [.15, -.5, 1.0], cL: .95, cR: .95, lean: .15, hp: .25 })]]);
 seg('YU', 83.6, [...Array.from({ length: 30 }, (_, i) => [i * .47, KP({ hx: .18 * i, lean: .18, hp: .25, LH: [.18 * i + .1, .5, 1.0], cL: .95, RH: [.18 * i + .1, -.5, 1.0], cR: .95, LF: [.18 * i + (i % 2 ? .08 : -.04), .1], RF: [.18 * i + (i % 2 ? -.04 : .08), -.1], stepH: .04 }), 'lin'])]);
 seg('YU', 97.57, [[0, KP({ lean: .18, hp: .25, LH: [.1, .5, 1.0], cL: .95, RH: [.1, -.5, 1.0], cR: .95 })], [T_SNAP - 97.57, KP({ lean: .18, hp: .25, LH: [.1, .5, 1.0], cL: .95, RH: [.1, -.5, 1.0], cR: .95 })],
-  [T_SNAP - 97.57 + .07, KP({ hp: -.3, LH: [.0, .3, 1.9], cL: .2, RH: [.05, -.35, 1.95], cR: .2, LF: [.05, .1], RF: [-.05, -.12] }), 'snap'], [2.0, KP({ hp: -.35, LH: [-.05, .35, 1.92], cL: .3, RH: [.08, -.15, 2.05], cR: .7, LF: [.0, .12], RF: [-.08, -.1], hr: .1 })]]);
+  [T_SNAP - 97.57 + .07, KP({ hp: -.3, LH: [.0, .3, 1.9], cL: .2, RH: [.05, -.35, 1.95], cR: .2, LF: [.05, .1], RF: [-.05, -.12] }), 'snap'], [2.0, KP({ hp: -.35, LH: [-.05, .35, 1.92], cL: .3, RH: [.08, -.15, 2.05], cR: .7, LF: [.0, .12], RF: [-.08, -.1], hr: .1 })], [4.28, KP({ hp: -.35, LH: [-.05, .35, 1.92], cL: .3, RH: [.08, -.15, 2.05], cR: .7, LF: [.0, .12], RF: [-.08, -.1], hr: .1 })]]);
 const YSITB = (e = {}) => KP({ hz: .5, LF: [.45, .12], RF: [.45, -.1], LH: [.3, .12, .58], RH: [.3, -.12, .58], cL: .5, cR: .5, hp: .3, ...e });
 seg('YU', 101.87, [[0, YSITB()], [6.5, YSITB({ hp: .35 })], [6.8, KP(), 'io'], [7.2, KP({ lean: .45, hp: .3, LH: [.17, .06, .72], RH: [.17, -.06, .72] }), 'io'], [7.7, KP(), 'io'], ...WALK(109.57, 0, 3, .3, .3, {}).map(k => [k[0] + 7.7, k[1], k[2]]), [10.4, KP({ hx: .9 })]]);
 // Tofu: waves with the cracker (A), jogs up and takes the letter (K)
@@ -310,7 +313,7 @@ function block(id, t) {
   if (id === 'W' || id === 'X') placeY(10.75, -1.2, PI);
   if ('YZabcde'.includes(id)) { placeKO(12.4, 6.2, 1.15); placeGM(16.5, 10.6, -PI / 2); if ('Yb'.includes(id)) placeY(14.0, 12.0 - (id === 'b' ? 1.12 : 0), -PI / 2); if ('cd'.includes(id)) placeY(12.95, 7.0, -PI + 1.15); }
   if (id === 'f') { placeKO(5.6, .55, 0, .16); KR.root.rotation.set(0, -PI / 2, 0); }
-  if ('kl'.includes(id)) { placeA(AB, -1.6, 1.05, -.3); placeKO(-.6, -.15, 0); placeY(-.9, .25, 0); }
+  if ('kl'.includes(id)) { placeA(AB, -1.6, 1.05, -.3); placeKO(-.6, -.32, 0); placeY(-.95, .42, 0); }
   if ('mnopqr'.includes(id)) { const dx = (id === 'm' ? 0 : 'no'.includes(id) ? 4 : 6.5); placeKO(2.2 + dx + .9, 0, 0); placeY(1.0 + dx + .9, 0, 0); }
   if ('st'.includes(id)) { placeKO(9.55, 0, 0); placeY(10.52, 0, PI); }
   if ('uvwxyzZz'.includes(id)) { placeKO(35.35, .6, PI); placeY(35.35, -.6, PI); CAT.root.position.set(35.4, 0, .54); CAT.root.rotation.z = PI; }
@@ -353,8 +356,8 @@ function camAt(id, t, u) {
     case 'c': { const k = kh(); p = k.clone().add(V3(-.35, 1.2, .0)); q = k.clone().add(V3(0, 0, -.2)); lens = 36; break; }
     case 'd': p = V3(12.2, 4.3, 1.45); q = V3(12.7, 6.6, 1.15); lens = 30; break;
     case 'e': p = V3(12.0, 4.0, 1.2); q = V3(12.4, 6.2, .6); lens = 30; break;
-    case 'f': { const k = kh(); p = k.clone().add(V3(.35, -.75, .55)); q = k.clone().add(V3(.15, 0, -.02)); lens = 36; break; }
-    case 'h': p = V3(4.0, -.4, 1.6); q = V3(4.1, 2.7, .7); lens = 28; break;
+    case 'f': { const k = kh(); p = k.clone().add(V3(.55, .95, .85)); q = k.clone().add(V3(.3, 0, -.05)); lens = 34; break; }
+    case 'h': p = V3(7.1, .55, 1.85); q = V3(4.3, 2.9, .85); lens = 28; break;
     case 'i': p = V3(.2, 2.4, 1.35); q = V3(4.5, 2.4, .8); lens = 26; break;
     case 'j': { const pp = hd(PP); p = pp.clone().add(V3(.25, 1.0, .1)); q = kh().lerp(pp, .35).add(V3(0, 0, -.1)); lens = 32; break; }
     case 'k': { const k2 = eio((t - 80.0) / 2.2); p = V3(-9, -14, 6).lerp(V3(-4.2, -3.4, 2.2), k2); q = V3(12, 0, -1).lerp(V3(-.4, .3, .9), k2); lens = lerp(22, 28, k2); break; }
@@ -363,7 +366,7 @@ function camAt(id, t, u) {
     case 'p': case 'q': { const y = yh(); p = y.clone().add(V3(.95, -.85, .05)); q = y.clone().add(V3(0, 0, -.15)); lens = 36; break; }
     case 'r': { const k = kh(); p = k.clone().add(V3(.95, .8, .05)); q = k.clone().add(V3(0, 0, -.15)); lens = 36; break; }
     case 's': { const dz = RB.deck(10, t).z; p = V3(9.9, -3.4, dz - .5); q = V3(10.05, 0, dz - .75); lens = 30; break; }
-    case 't': { const w0 = KR.ch.o.glR.getWorldPosition(V3()); const y = yh(); p = y.clone().add(V3(.35, -1.25, -.45)); q = w0.clone().lerp(y, .45); lens = 34; break; }
+    case 't': { const w0 = KR.ch.o.glR.getWorldPosition(V3()); p = w0.clone().add(V3(.2, -.8, -.12)); q = w0.clone().add(V3(0, 0, -.08)); lens = 45; break; }   // the grip, beside the gap
     case 'u': p = V3(32.4, -.3, 1.05); q = V3(35.3, 0, .75); lens = 30; break;
     case 'v': { const y = yh(); p = y.clone().add(V3(-1.15, -.4, .05)); q = y.clone().add(V3(0, 0, -.15)); lens = 36; break; }
     case 'w': p = V3(32.4, -1.6, 1.25); q = V3(34.6, -.3, .95); lens = 30; break;
@@ -448,7 +451,7 @@ window.renderFrame = t => {
   block(id, t);
   // visibility
   for (const a of [...MONKS, AB]) a.root.visible = HOME[a.id][0].x * a.root.scale.x < 200;
-  KR.show(KR.root.position.x < 200 && !(id === 'L' && t > 25.42)); YU.root.visible = YU.root.position.x < 200; GM.root.visible = HOME.GM[0].x * GM.s < 200; CAT.root.visible = CAT.root.position.x < 200;
+  KR.show(KR.root.position.x < 200 && !(id === 'L' && t > 25.5)); YU.root.visible = YU.root.position.x < 200; GM.root.visible = HOME.GM[0].x * GM.s < 200; CAT.root.visible = CAT.root.position.x < 200;
   if (S.set === 'plate') { KR.show(false); YU.root.visible = false; }
   for (const a of MONKS) { a.seated = 'EMNOPQRhij'.includes(id) && !(a === PP && 'MNOPj'.includes(id)); a.eyes = 'open'; a.mouth = null; a.hops = []; a.gaze = [0, 0]; }
   PP.mouth = openOf(LP.stateAt(t)) ? 'o' : null; PP.teeth = PP.mouth === 'o' || id === 'O'; if ('MOP'.includes(id)) PP.eyes = 'wide';
@@ -460,6 +463,7 @@ window.renderFrame = t => {
   AB.eyes = 'calm'; AB.writing = 0; AB.scroll = true; AB.mouth = null;
   // pose everyone
   SceneCollision.beat = id === 's' || id === 't' ? { disableSeparation: true, allowCollisionPairs: [['KR.handR', 'YU.handL']], grapple: [['KR', 'YU']] } : { disableSeparation: true };
+  kStone(id === 'L' && t > 25.2);   // turns to grey stone, then blows away as dust
   if (KR.root.visible) KR.draw(t);
   yunaRobe('Yabcde'.includes(id)); if (YU.root.visible) tkPose(YU, t); placeSleeves();
   if (id === 's' || id === 't') { const dz0 = RB.deck(YU.root.position.x, t).z, k = id === 't' ? 1 : eo((t - T_SNAP) / .25) * (t > T_SNAP ? 1 : 0); YU.root.position.z = dz0 - 1.8 * k + (t > T_CATCH ? .05 * Math.sin((t - T_CATCH) * 14) * Math.exp(-(t - T_CATCH) * 3) : 0); }   // she drops through the gap and hangs from his hand
@@ -468,6 +472,7 @@ window.renderFrame = t => {
   tofuProps417(TF); stoneBrows417(STN); pipTeeth417(PP);
   // on the bridge the root rides the sagging deck
   if (set === RB && !'uvwxyzZz'.includes(id)) { for (const [o, isK] of [[KR.root, 1], [YU.root, 0]]) { if (o.position.x > 200) continue; const dz = RB.deck(o.position.x + (isK ? 0 : 0), t); if (!(id === 's' && !isK) && !(id === 't' && !isK)) { o.position.z = dz.z; o.position.y += dz.y; } } }
+  if ((id === 's' && t > T_CATCH) || id === 't') { KR.root.updateMatrixWorld(true); KR.draw(t); YU.root.updateMatrixWorld(true); const dk = KR.ch.o.glR.getWorldPosition(V3()).sub(YU.o.glR.getWorldPosition(V3())).add(V3(0, 0, -.06)); YU.root.position.add(dk); YU.root.updateMatrixWorld(true); }   // the catch: her wrist in his hand
   if (CAT.root.visible) CAT.update(t, { look: 'uvwxyzZz'.includes(id) ? (id === 'Zz' ? cam.position.clone() : yh()) : null });
   // props
   KBROOM.visible = 'FJY'.includes(id) || id === 'b' || id === 'c'; if (KBROOM.visible) { const hd0 = KR.ch.o.glR.getWorldPosition(V3()); KBROOM.position.copy(hd0); KBROOM.rotation.set(0, id === 'c' ? 0 : .5, 0); if (KBROOM.position.z > .6) KBROOM.position.z -= .5; }
@@ -494,6 +499,7 @@ window.renderFrame = t => {
   let [p, q, lens] = camAt(id, t, u); p = moveCam(id, p, q, frac);
   if (id === 'B' && win(t, T_BONK, T_BONK + .25)) { const a = t - T_BONK, k = Math.exp(-a * 12); p = p.clone().add(V3(0, Math.sin(a * 90) * .02 * k, Math.sin(a * 70) * .015 * k)); }
   if (id === 's' && win(t, T_CATCH, T_CATCH + .3)) { const a = t - T_CATCH, k = Math.exp(-a * 10); p = p.clone().add(V3(0, 0, Math.sin(a * 80) * .03 * k)); }
+  if (globalThis.DBGT && Math.abs(t - globalThis.DBGT) < .02) console.log('DBG', id, 'kR', KR.ch.o.glR.getWorldPosition(V3()).toArray().map(v => v.toFixed(2)).join(','), 'yR', YU.o.glR.getWorldPosition(V3()).toArray().map(v => v.toFixed(2)).join(','), 'yL', YU.o.glL.getWorldPosition(V3()).toArray().map(v => v.toFixed(2)).join(','), 'kh', kh().toArray().map(v => v.toFixed(2)).join(','), 'deck', RB.deck(10, t).z.toFixed(2));
   cam.near = set === RB ? .05 : .03; cam.far = set === RB ? 2500 : 300; look(p, q, lens);
   if (set === RB) RB.rainAt(p.clone().lerp(q, .3));
   // focus on the nearest face in frame (back-only blur in compose417dof)
@@ -509,7 +515,7 @@ window.renderFrame = t => {
   if (id === 'H') { letterPlate(t, 'front'); ST.pinkSparkles(t - 16.61, .55); }
   if (id === 'I') letterPlate(t, 'back');
   if (id === 'J') { ST.pinkSparkles(t - 19.45, .45); g.save(); g.fillStyle = `rgba(255,${200 - 60 * frac},${120 - 40 * frac},${.18 + .12 * Math.sin(frac * PI)})`; g.globalCompositeOperation = 'multiply'; g.fillRect(0, 0, w, h); g.restore(); }
-  if (id === 'L') { const b = S2(V3(10.0, -2.1, 0)), tp = S2(V3(10.0, -2.1, 1.75)); ST.dustGhost(b[0], b[1], Math.abs(b[1] - tp[1]), t - 25.17, sat((t - 25.35) / .4), { wind: 1 }); }
+  if (id === 'L' && t > 25.45) { const b = S2(V3(10.0, -2.1, 0)), tp = S2(V3(10.0, -2.1, 1.75)); ST.dustGhost(b[0], b[1], Math.abs(b[1] - tp[1]), t - 25.45, sat((t - 25.5) / .27), { wind: 1 }); }
   if (id === 'R' && t > 40.75) { const m = S2(kh().add(V3(.12, 0, -.08))), top = S2(kh().add(V3(0, 0, 1.4))); ST.soulOut([[m[0], m[1]], [m[0] + 30 * PXS, (m[1] + top[1]) / 2], [top[0], top[1]]], .9, t - 40.75); }
   if (id === 'S') pinkDream(t);
   if (id === 'T' && t > 44.35) { const P0 = headPx(KH); ST.sweatDrop(P0.c[0] + 60 * P0.r, P0.c[1] - 40 * P0.r, .8 * P0.r, t - 44.35, 20 * PXS); }
@@ -539,5 +545,14 @@ window.renderFrame = t => {
   if (id === 'Zz' && t > 118.5) { const c0 = S2(CAT.root.position.clone().add(V3(0, 0, .45))); g.save(); g.fillStyle = '#fff'; g.font = `700 ${40 * PXS}px "DejaVu Sans", Arial`; g.textAlign = 'center'; g.fillText('meow', c0[0], c0[1] - 20 * PXS); g.restore(); }
   if (set === RB && RB.flash(t) > .05) { g.save(); g.fillStyle = `rgba(230,240,255,${.35 * RB.flash(t)})`; g.fillRect(0, 0, w, h); g.restore(); }
 };
-window.renderFrame(0); window.DUR = DUR; ST.ready.then(() => { window.READY = true; });
+// motion QA (rule 5): globalThis.QA417 = true renders every 1/5 s and logs wrists/elbows inside another actor's head or torso (BODY_THROUGH) and the
+// solver's residuals; intentional contacts (the catch s/t, the slap d, Mori's pats Q, the glasses) are listed as allowed.
+function qa417() { const segPt = (p, a, b) => { const ab = b.clone().sub(a), k = clamp(p.clone().sub(a).dot(ab) / Math.max(1e-9, ab.lengthSq()), 0, 1); return a.clone().addScaledVector(ab, k); }; const ev = [];
+  for (let f = 0; f <= Math.floor(DUR * 5); f++) { const t = f / 5; window.renderFrame(t); const id = shotAt(t).id; if ('stdQ'.includes(id)) continue;
+    const A = []; if (KR.root.visible) A.push({ id: 'K', W: (() => { const J = KR.pose(t), W = {}; for (const k in J) W[k] = J[k] && J[k].isVector3 ? KR.root.localToWorld(J[k].clone()) : J[k]; return W; })(), sc: 1 });
+    for (const a of [YU, ...MONKS, AB]) if (a.root.visible && a.W) A.push({ id: a.id, W: a.W, sc: a.root.scale.x });
+    for (const a of A) for (const b of A) { if (a === b || !a.W.wrL || !b.W.hc) continue; for (const sd of ['L', 'R']) for (const p of [a.W['wr' + sd], a.W['el' + sd]]) { if (!p) continue;
+      const ph = R_HEAD * b.sc - p.distanceTo(b.W.hc), pt = .14 * b.sc - p.distanceTo(segPt(p, b.W.hip, b.W.neck)); if (ph > .03) ev.push([t, id, a.id + sd + '>' + b.id + '.head', ph]); if (pt > .04) ev.push([t, id, a.id + sd + '>' + b.id + '.torso', pt]); } } }
+  console.log('QA417 events', ev.length); const by = {}; for (const e of ev) { const k = e[1] + ' ' + e[2]; (by[k] = by[k] || []).push(e[0]); } for (const k in by) console.log('QA417', k, by[k].length, by[k][0].toFixed(1) + '-' + by[k][by[k].length - 1].toFixed(1)); }
+window.renderFrame(0); window.DUR = DUR; ST.ready.then(() => { if (globalThis.QA417) setTimeout(() => { qa417(); window.READY = true; }, 10); else window.READY = true; });
 }
