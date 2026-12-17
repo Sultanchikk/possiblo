@@ -16,11 +16,13 @@
 //   ridges in mist, 6 sky. From inside: 1 gravel and bell, 2 maple + abbot, 3 the gate, 4 the stair falling away, 5 mist sea and ridges.
 //
 // Plan (Z up, metres): the gate centre (0, 0), its doors face -X (the stair side); threshold top z 0; courtyard x .8..40, y -18..18 at z 0.
-//   Step 1000's tread: x -.9..-.3 (z -.02 top), step n: z = -(1000 - n) * .22, x = -.6 - (1000 - n) * .42 (straight here).
-//   Doors: two leaves 1.95 wide, 4.2 tall, hinges at y +-1.97 on x -.35, open OUTWARD toward the stair: door(u) 0 closed .. 1 open (100 deg).
+//   Step 1000's tread: x -1.03..-.59, top z 0, a stone landing to the door line (-.33); "1000" is carved on its riser (x -1.03, z -.22..0);
+//   step n: top z = -(1000 - n) * .22, front x = -1.03 - (1000 - n) * .42 (straight here).
+//   Doors: two leaves 1.95 wide, 4.2 tall, hinges at y +-1.97 on x -.35, open OUTWARD toward the stair: door(u0, u1) 0 closed .. 1 open
+//   (100 deg); leaf 0 is the -Y leaf. Pull rings: centre z 1.46, bottom 1.32, y +-.42.
 //   Dawn sun low from +X (behind the gate seen from the stair): light pours through the open doors onto the climber.
 // API: const TG = buildTempleGate(); TG.group; TG.show(v); TG.env(); TG.live(t); TG.door(uL, uR) (0..1 each; the rings swing from the last
-//   change); TG.crow(state, t, pos?) state 'roof' | 'tilt' | 'fall' (t = time since the fall) | 'head' (pos = world point on a head) | 'hide';
+//   change); TG.crow(state, t, pos?) state 'roof' | 'tilt' | 'fall' (t = time since the fall; pos = the perch for roof/tilt/fall, default the top ridge) | 'head' (pos = world point on a head) | 'hide';
 //   TG.stepPoint(n) {pos, heading}; TG.anchors; TG.cams.
 function buildTempleGate() {
   const PI = Math.PI, R = rng(7070), S = { door: [0, 0], doorT: [-9, -9], doorPrev: [0, 0] };
@@ -63,7 +65,8 @@ function buildTempleGate() {
     for (const sd of [-1, 1]) { const cb = B(14.2, .35, .6, C('#bcb8aa', '#4a4c56', '#7a7a80'), [-6.9, sd * 1.88, -3.1], .008); cb.rotation.y = -Math.atan2(.22, .42); NC(cb); }
     const numT = n => texCanvas(256, 96, (c, w, h) => { c.clearRect(0, 0, w, h); c.font = '900 72px "DejaVu Sans", Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = 'rgba(40,36,30,.5)'; c.fillText(String(n), w / 2 + 3, h / 2 + 4); c.fillStyle = '#f6f3ea'; c.fillText(String(n), w / 2, h / 2); });
     for (let n = 990; n >= 970; n -= 10) { const sp = stepPoint(n); const pl = new THREE.Mesh(new THREE.PlaneGeometry(1.1, .2), new THREE.MeshBasicMaterial({ map: numT(n), transparent: true, depthWrite: false })); pl.position.set(sp.pos.x - .425, 0, sp.pos.z - .11); pl.up.set(0, 0, 1); pl.lookAt(pl.position.clone().add(V3(-1, 0, 0))); NC(pl); scene.add(pl); }
-    { const t1000 = new THREE.Mesh(new THREE.PlaneGeometry(.95, .36), new THREE.MeshBasicMaterial({ map: numT(1000), transparent: true, depthWrite: false })); t1000.position.set(-.45, 0, .003); t1000.rotation.z = -PI / 2; NC(t1000); scene.add(t1000); S.t1000 = t1000.position.clone(); }   // on the tread, reads from the stair side
+    { const sp = stepPoint(1000), t1000 = new THREE.Mesh(new THREE.PlaneGeometry(1.3, .21), new THREE.MeshBasicMaterial({ map: numT(1000), transparent: true, depthWrite: false })); t1000.position.set(sp.pos.x - .434, 0, -.11); t1000.up.set(0, 0, 1); t1000.lookAt(t1000.position.clone().add(V3(-1, 0, 0))); NC(t1000); scene.add(t1000); S.t1000 = t1000.position.clone();   // carved big on the top riser
+      NC(B(.27, 3.4, .3, stone, [-.465, 0, -.15], .006)); }   // the landing between the top tread and the door line   // on the tread, reads from the stair side
     for (const n of [1000, 980]) for (const sd of [-1, 1]) { const sp = stepPoint(n), b = V3(sp.pos.x - .2, sd * 2.2, sp.pos.z); B(.5, .5, .25, stone, [b.x, b.y, b.z + .12]); B(.18, .18, .8, stone, [b.x, b.y, b.z + .6]); B(.5, .5, .34, stone, [b.x, b.y, b.z + 1.15]);
       const cap = M(new THREE.ConeGeometry(.46, .3, 4).rotateX(PI / 2), stone, .006); cap.position.set(b.x, b.y, b.z + 1.47); cap.rotation.z = PI / 4; }
     // pines leaning over the stair
@@ -74,7 +77,7 @@ function buildTempleGate() {
     for (const sd of [-1, 1]) { B(1.0, 1.0, 7.2, lacq, [0, sd * 2.45, 3.6], .02); B(1.6, 1.6, .5, stone, [0, sd * 2.45, .25], .01);
       B(.8, .8, 6.0, lacq, [0, sd * 5.2, 3.0], .02); B(1.3, 1.3, .45, stone, [0, sd * 5.2, .22], .01);
       for (let k = 0; k < 3; k++) B(1.04, 1.04, .12, iron, [0, sd * 2.45, 1.2 + k * 2.2], .004); }
-    B(1.3, 12, 1.0, lacq, [0, 0, 7.6], .02); B(1.1, 11.4, .55, wood, [0, 0, 5.0], .02); B(1.2, 4.0, .3, wood, [-.1, 0, .15], .01);   // tie beams, the threshold
+    B(1.3, 12, 1.0, lacq, [0, 0, 7.6], .02); B(1.1, 11.4, .55, wood, [0, 0, 5.0], .02); B(.18, 4.0, .12, wood, [-.15, 0, .06], .01);   // tie beams, the threshold (just inside the door line: the leaves swing out over the tread)
     { const pl = SK.sign(2.6, 1.0, strokesT(520, 200, '#1e140e', '#e8c060', 7076), V3(-.62, 0, 6.2), V3(-1, 0, 0)); NC(pl); B(.1, 2.8, 1.2, C('#1e140e', '#080604'), [-.58, 0, 6.2], .006); }
     const carveT = texCanvas(1024, 128, (c, w, h) => { c.fillStyle = '#7a2218'; c.fillRect(0, 0, w, h); c.strokeStyle = '#e8b84a'; c.lineWidth = 5; for (let x = 30; x < w; x += 90) { c.beginPath(); for (let k = 0; k < 3; k++) c.arc(x + k * 4, h / 2, 34 - k * 10, PI * .2, PI * 1.9); c.stroke(); } c.fillStyle = '#e8b84a'; c.fillRect(0, 6, w, 5); c.fillRect(0, h - 11, w, 5); });
     NC(SK.sign(12, .9, carveT, V3(-.66, 0, 7.6), V3(-1, 0, 0)));
@@ -96,9 +99,9 @@ function buildTempleGate() {
     S.leaves = [-1, 1].map(sd => { const hinge = new THREE.Group(); hinge.position.set(-.35, sd * 1.97, 0); scene.add(hinge);
       const leaf = M(new RoundedBoxGeometry(.18, 1.95, 4.2, 2, .02), [wood, wood, wood, wood, wood, wood], .015); leaf.position.set(0, -sd * .975, 2.1); hinge.add(leaf);
       const face = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 4.1), doorM); face.position.set(-.092, -sd * .975, 2.1); face.rotation.set(PI / 2, -PI / 2, 0); hinge.add(face); const back = face.clone(); back.position.x = .092; back.rotation.set(PI / 2, PI / 2, 0); hinge.add(back);
-      const pivot = new THREE.Group(); pivot.position.set(-.12, -sd * 1.55, 2.2); hinge.add(pivot); const boss = M(new THREE.SphereGeometry(.07, 12, 8), iron, .004); pivot.add(boss);
-      const ring = M(new THREE.TorusGeometry(.2, .035, 10, 28), iron, .006); ring.position.set(-.04, 0, -.2); ring.rotation.set(0, PI / 2, 0); pivot.add(ring);
-      NC(hinge); return { hinge, pivot, sd }; });
+      const pivot = new THREE.Group(); pivot.position.set(-.12, -sd * 1.55, 1.6); hinge.add(pivot); const boss = M(new THREE.SphereGeometry(.07, 12, 8), iron, .004); pivot.add(boss);
+      const ring = M(new THREE.TorusGeometry(.14, .026, 10, 28), iron, .005); ring.position.set(-.04, 0, -.14); ring.rotation.set(0, PI / 2, 0); pivot.add(ring);
+      const edge = new THREE.Object3D(); edge.position.set(-.1, -sd * 1.9, 1.25); hinge.add(edge); NC(hinge); return { hinge, pivot, sd, ring, edge }; });
     // walls from the gate along Y, tile caps
     for (const sd of [-1, 1]) { NC(B(1.0, 12.5, 3.2, plaster, [0, sd * 12, 1.6], .01)); NC(B(1.5, 12.8, .35, tile, [0, sd * 12, 3.3], .008)); NC(B(1.2, 12.6, .4, stone, [0, sd * 12, .2], .006));
       NC(B(40, .9, 3.0, plaster, [20, sd * 18.2, 1.5], .01)); NC(B(40.4, 1.3, .35, tile, [20, sd * 18.2, 3.1], .008)); }
@@ -170,10 +173,12 @@ function buildTempleGate() {
     return {};
   });
   const T = { group: api.root, stepPoint, lights: S.lights, sun: SUN.clone() };
-  T.anchors = { threshold: V3(-.3, 0, 0), step1000: S.t1000.clone(), ringL: V3(-.47, 1.55, 2.2), ringR: V3(-.47, -1.55, 2.2), roofRidge: V3(0, 0, 13.4), bell: S.bell.position.clone(), striker: S.striker.position.clone(), maple: S.maple, abbot: V3(2.2, .8, 0), sweep: V3(5.5, -2, 0), yardView: V3(9, 2, 1.5) };
+  T.anchors = { threshold: V3(-.3, 0, 0), step1000: S.t1000.clone(), ringL: V3(-.51, .42, 1.46), ringR: V3(-.51, -.42, 1.46), roofRidge: V3(0, 0, 13.4), bell: S.bell.position.clone(), striker: S.striker.position.clone(), maple: S.maple, abbot: V3(2.2, .8, 0), sweep: V3(5.5, -2, 0), yardView: V3(9, 2, 1.5) };
   T.cams = { stairUp: [V3(-6, -1.2, -1.2), V3(0, 0, 3.2), 28], doorFace: [V3(-2.6, -.4, 1.6), V3(0, 0, 1.6), 40], inside: [V3(7, 1.5, 1.6), V3(-1, 0, 1.4), 32], tiny: [V3(-14, -3, -3), V3(0, 0, 3), 30], yard: [V3(2.2, -11, 2.6), V3(16, 4, 1.0), 26], step: [V3(-1.1, -.55, 1.1), V3(-.45, 0, 0), 40] };
   T.show = v => { api.root.visible = v; };
   T.env = () => { scene.background = hex('#e8dccc'); scene.fog = new THREE.FogExp2(hex('#e6dcd0'), .006); };
+  // leaf 0 = the -Y leaf (its ring is anchors.ringR), leaf 1 = the +Y leaf; T.ring(i) / T.edge(i): world grip points after the last live(t)
+  T.ring = i => S.leaves[i].ring.getWorldPosition(V3()).add(V3(0, 0, -.14)); T.edge = i => S.leaves[i].edge.getWorldPosition(V3());
   T.door = (uL, uR) => { [uL, uR].forEach((u, i) => { S.door[i] = u; }); };
   let crowSt = { state: 'roof', t: 0, pos: null };
   T.crow = (state, t = 0, pos = null) => { crowSt = { state, t, pos }; };
@@ -189,8 +194,9 @@ function buildTempleGate() {
     S.cloths.forEach((cl, k) => { cl.rotation.y = .08 * Math.sin(t * 2.1 + k); });
     // crow
     const cw = S.crow, st = crowSt; cw.g0.visible = st.state !== 'hide';
-    if (st.state === 'roof' || st.state === 'tilt') { cw.g0.position.set(-.2, .6, 13.45); cw.g0.rotation.set(0, 0, PI); cw.head.rotation.set(st.state === 'tilt' ? .5 : .1 * Math.sin(t * 1.3), 0, st.state === 'tilt' ? 0 : .3 * Math.sin(t * .7)); cw.wl.rotation.x = .1; cw.wr.rotation.x = -.1; }
-    else if (st.state === 'fall') { const a = st.t; cw.g0.position.set(-.2 + .4 * a, .6, 13.45 + 1.2 * a - 4.9 * a * a); cw.g0.rotation.set(0, -a * 6, PI); const fl = Math.sin(a * 30); cw.wl.rotation.x = .9 * fl; cw.wr.rotation.x = -.9 * fl; }
+    const perch = st.pos || V3(-.2, .6, 13.45);
+    if (st.state === 'roof' || st.state === 'tilt') { cw.g0.position.copy(perch); cw.g0.rotation.set(0, 0, PI); cw.head.rotation.set(st.state === 'tilt' ? .5 : .1 * Math.sin(t * 1.3), 0, st.state === 'tilt' ? 0 : .3 * Math.sin(t * .7)); cw.wl.rotation.x = .1; cw.wr.rotation.x = -.1; }
+    else if (st.state === 'fall') { const a = st.t; cw.g0.position.set(perch.x - .5 * a, perch.y, perch.z + 1.2 * a - 4.9 * a * a); cw.g0.rotation.set(0, -a * 6, PI); /* tips over backwards, off the edge */ const fl = Math.sin(a * 30); cw.wl.rotation.x = .9 * fl; cw.wr.rotation.x = -.9 * fl; }
     else if (st.state === 'head' && st.pos) { cw.g0.position.copy(st.pos).add(V3(0, 0, .12)); cw.g0.rotation.set(0, 0, PI * .1 + .1 * Math.sin(t)); cw.head.rotation.set(.2 * Math.sin(t * 1.7), 0, .4 * Math.sin(t * .9)); cw.wl.rotation.x = .1; cw.wr.rotation.x = -.1; }
   };
   T.live(0);
