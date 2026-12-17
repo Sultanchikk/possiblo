@@ -251,8 +251,8 @@ function yuna417(id = 'YU', opt = {}) {
         const N = V3(P.x / YU.HX ** 2, P.y / YU.HY ** 2, (P.z - .004) / YU.HZ ** 2).normalize(), B = N.clone().cross(T).normalize(), N2 = T.clone().cross(B).normalize();
         const w = Math.max(.0015, r * (1 - u) ** .7 * (.7 + .3 * Math.sin(Math.min(1, u * 2.5) * Math.PI / 2)));
         for (let k = 0; k < SEG; k++) { const an = 2 * Math.PI * k / SEG; vs.push(P.clone().addScaledVector(B, Math.cos(an) * w).addScaledVector(N2, Math.sin(an) * w * .32)); } }
-      for (let i = 0; i < n - 1; i++) for (let k = 0; k < SEG; k++) { const a0 = i * SEG + k, a1 = i * SEG + (k + 1) % SEG; fs.push([a0, a0 + SEG, a1 + SEG, a1]); }
-      const c0 = vs.length; vs.push(pts[0].clone()); for (let k = 0; k < SEG; k++) fs.push([c0, (k + 1) % SEG, k]);
+      for (let i = 0; i < n - 1; i++) for (let k = 0; k < SEG; k++) { const a0 = i * SEG + k, a1 = i * SEG + (k + 1) % SEG; fs.push([a0, a1, a1 + SEG, a0 + SEG]); }   // outward winding (the ribbon was inside-out)
+      const c0 = vs.length; vs.push(pts[0].clone()); for (let k = 0; k < SEG; k++) fs.push([c0, k, (k + 1) % SEG]);
       const m = mk.geom(geo(vs, fs), hair, .55); o.head.add(m); return m; };
     // fuller side-swept bangs: separate pointed locks, in a group that sways after the head (o.bangG, see poseVisual)
     o.bangG = new THREE.Group(); o.head.add(o.bangG); o.bangG.position.set(0, 0, YU.HZ * .95); const bangIn = new THREE.Group(); o.bangG.add(bangIn); bangIn.position.set(0, 0, -YU.HZ * .95);
@@ -323,6 +323,30 @@ function yuna417(id = 'YU', opt = {}) {
       o['bt' + s] = mk.oval(.03, .016, .02, sock, .5); o['ft' + s].add(o['bt' + s]); o['bt' + s].position.set(.142, -sdF * .016, -.03);
       o['toe' + s] = mk.rbox(.05, .006, .03, .002, cel417('#4a463f', '#1e1c18', null, 0), 0); o['ft' + s].add(o['toe' + s]); o['toe' + s].position.set(.13, -sdF * .001, -.026);
       o['sole' + s] = mk.oval(.1, .034, .008, sole, .3); o['ft' + s].add(o['sole' + s]); o['sole' + s].position.set(.05, 0, -.057);
+    }
+    // ---- outfit 'city' (c03-c04): a yellow raincoat (a live Robe417 shell in raincoat colours) with the hood up, notebooks under the left arm,
+    //      a phone glowing in the right hand; the apron, the ponytail and the side locks are hidden (the hood covers the hair)
+    const CITY = opt.outfit === 'city';
+    if (CITY) {
+      const before = new Set(scene.children);
+      o.coat = robe417({ o }, { base: '#ffcf3a', shade: '#c4860f', mid: '#efaa22', trim: '#e9b42c', inner: '#2d3346', inside: '#d9961c', rope: '#e2a21e', beads: null, seed: 941, length: .72, cuffR: .1 });   // inside = outside tone: the robe skirt shows its inside material from the front (see docs/requests note)
+      o.coatG = new THREE.Group(); for (const c of scene.children.slice()) if (!before.has(c)) o.coatG.add(c); scene.add(o.coatG);
+      const coatM = cel417('#ffcf3a', '#c4860f', '#efaa22', .6);
+      o.hood = mk.oval(HC[0] * 1.16, HC[1] * 1.14, HC[2] * 1.12, coatM, 1, (x, y, z) => { const nx = x / (HC[0] * 1.16), nz = z / (HC[2] * 1.12);
+        if (nx > .35 && nz < .55) return [x * .3 + HC[0] * .45, y * .97, z];   // the open front: the rim folds back into a brim around the face
+        return [x, y, z < 0 ? z * (1 - .25 * nx) : z]; }, [0, 0, .01], 40, 24);
+      o.head.add(o.hood); o.hood.position.set(-.02, 0, .01);
+      o.brim = mk.torus(.15, .016, coatM, .5); o.head.add(o.brim); o.brim.rotation.y = Math.PI / 2; o.brim.position.set(.11, 0, .02); o.brim.scale.set(1, 1.05, 1.15);
+      const covers = ['#c97b5e', '#6f9fbf', '#8fb26a'].map(c => cel417(c, '#3a3a3a', null, .3));
+      o.books = covers.map((m, i) => mk.rbox(.03, .22, .29, .004, m, .5)); o.books.forEach((b, i) => tkDecal(b, texCanvas(128, 160, (c, w, h) => { c.clearRect(0, 0, w, h); c.strokeStyle = 'rgba(30,25,20,.8)'; c.lineWidth = 4;
+        c.beginPath(); c.arc(w / 2, h / 2, 26, 0, 7); c.stroke(); c.beginPath(); c.moveTo(w / 2 - 22, h / 2 - 14); c.lineTo(w / 2 - 16, h / 2 - 36); c.lineTo(w / 2 - 4, h / 2 - 24); c.moveTo(w / 2 + 22, h / 2 - 14); c.lineTo(w / 2 + 16, h / 2 - 36); c.lineTo(w / 2 + 4, h / 2 - 24); c.stroke();
+        c.fillStyle = 'rgba(30,25,20,.8)'; c.fillRect(w / 2 - 12, h / 2 - 4, 5, 5); c.fillRect(w / 2 + 7, h / 2 - 4, 5, 5); }), .1, .12, [.017, 0, 0]));   // a cat doodle on each cover
+      o.phone = mk.rbox(.075, .012, .15, .008, cel417('#1d2230', '#0a0c12', null, .3), .4); o.screen = new THREE.Mesh(new THREE.PlaneGeometry(.065, .135), new THREE.MeshBasicMaterial({ color: hex('#cfe6ff') }));
+      o.screen.layers.enable(2); o.phone.add(o.screen); o.screen.rotation.x = Math.PI / 2; o.screen.position.y = -.007;
+      for (const k of ['skirt', 'skirtIn', 'bib', 'band', 'knot', 'collar']) if (o[k]) o[k].visible = false; for (const b of o.bow) b.visible = false;
+      o.hem.mesh.visible = false; o.tieL.mesh.visible = false; o.tieR.mesh.visible = false; o.tail.mesh.visible = false; o.tie.visible = false; o.tlocks.forEach(x => x.mesh.visible = false);
+      o.sideL.mesh.visible = false; o.sideR.mesh.visible = false; o.ring.forEach(m => m.visible = false); o.hair.visible = false;
+      for (const c of o.chest.children) c.visible = false; o.chest.visible = false; for (const s of ['L', 'R']) { o['ua' + s].visible = o['roll' + s].visible = o['roll2' + s].visible = o['shp' + s].visible = false; }
     }
     // ---------------------------------------------------------------- per frame
     const TAIL_REST = [[-.5, 0, .86], [-.92, 0, .05], [-.55, 0, -.83], [-.08, 0, -1], [.16, 0, -.99], [.12, 0, -.99], [-.05, 0, -1], [-.14, 0, -.99], [-.06, 0, -1]].map(v => V3(...v).normalize());
@@ -435,6 +459,12 @@ function yuna417(id = 'YU', opt = {}) {
         const v = grid[c][r].clone().addScaledVector(n, f); P0.setXYZ(r * C + c, v.x, v.y, v.z); }
       P0.needsUpdate = true; o.skirtG.computeVertexNormals(); o.skirtG.computeBoundingSphere();
       o.hem.update(Array.from({ length: C }, (_, c) => { const i = (Rw - 1) * C + c; return V3(P0.getX(i), P0.getY(i), P0.getZ(i)); }));
+      if (CITY) {   // the raincoat, the notebooks under the left arm, the phone in the right hand
+        o.coat.update(J, t, f => yunaJoints(a, f));
+        const sh = J.shL, el = J.elL, mid = sh.clone().lerp(el, .62).add(ap(J.Mc, .02, -.07, -.02));
+        o.books.forEach((b, i) => { place(b, mid.clone().add(ap(J.Mc, .0, -.012 * i, -.01 * i)), mul(J.Mc, Rz(.08 * i - .1), Ry(-.25))); });
+        const wr = J.wrR, d = d0(wr.clone().sub(J.elR)); place(o.phone, wr.clone().addScaledVector(d, .08).add(ap(J.Mc, 0, 0, .01)), mul(J.Mc, Rz(-.6), Rx(.4)));
+      }
       return J;
     };
   }, { id, home: opt.home, keys: opt.keys, scale: opt.scale ?? .95 });
