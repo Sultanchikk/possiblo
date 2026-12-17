@@ -34,7 +34,8 @@ const K = kiritoSlim417('K');
 HOME.K = [V3(), 0];
 K.root.traverse(m => { if (m.isMesh && !m.material.transparent && m.material.side !== THREE.BackSide) m.layers.enable(1); });
 // note: kiritoSlim417 is not a tkActor, so SceneCollision does not see it; registering it by hand makes the solver re-pose it into NaN (2026-12-17)
-const MOTION = new ProceduralAnimeMotionPipeline();
+const MOTION = new ProceduralAnimeMotionPipeline({ zeta: .9 });   // v3: critically damped follow-through (no wobble)
+K.cadence = 1;   // v3: on ones, like the reference (smooth, every frame a clean pose)
 tkInk2(scene);
 const paperFx = vfxPaper(w, h), finishFx = vfxFinish(w, h);
 const { hitSpark, shake } = tkOverlay(w, h);
@@ -75,33 +76,35 @@ key(6.55, at(XR - .4, 0, -Math.PI, { hz: .74, lean: -.3, hp: .1, twist: .1, LH: 
 key(6.9, at(XR - .45, 0, -Math.PI, { hz: .82, lean: -.05, twist: 0, LH: [.1, .26, .8], RH: [.05, -.26, .78] }, [.4, .15], [-.2, -.15]), 'io');
 // both turns swing through -Y (toward the camera side), so we see his face, not his back
 // pivot to face +X and drop into guard (left foot forward, fists by the chin), a small live bounce in the knees
-const GX = XR - .55;
-const guard = (e = {}, dx = 0) => at(GX + dx, 0, 0, { hz: .84, lean: .1, twist: -.15, hp: -.05, LH: [.3, .12, 1.36], RH: [.18, -.1, 1.33], cL: .95, cR: .95, poleL: [-.3, 1, -.6], poleR: [-.3, -1, -.6], idle: 0, ...e }, [.24, .13], [-.22, -.13]);
-key(7.12, at(GX + .05, 0, -Math.PI / 2, { hz: .82, lean: .05, twist: .1, LH: [.2, .2, 1.1], RH: [.15, -.15, 1.1] }, [.1, .14], [-.1, -.14]), 'io');
-key(7.38, guard({ hz: .83 }), 'out');
-key(7.56, guard({ hz: .845 }));
-key(7.72, guard({ hz: .835 }));
-// jab (left): the lead foot slides 8 cm, the fist goes out on 2 frames, snaps back faster than a hold
-key(7.83, guard({ twist: -.05, hz: .83, LH: [.26, .13, 1.34] }), 'in');
-key(7.9, guard({ twist: -.42, lean: .2, LH: [.8, .02, 1.42] }, .06), 'snap');
-key(7.98, guard({ twist: -.4, lean: .2, LH: [.78, .02, 1.42] }, .06));
-key(8.1, guard({}, .04), 'out');
-// cross (right): the rear heel turns in, the hips drive before the shoulders, the head slips off the centre line
-key(8.18, guard({ twist: -.25, hz: .83, RH: [.12, -.12, 1.32] }, .04), 'in');
-key(8.25, guard({ twist: .58, lean: .26, hz: .82, hy: .05, RH: [.84, -.0, 1.44], LH: [.16, .16, 1.38] }, .12), 'snap');
-key(8.34, guard({ twist: .55, lean: .26, hz: .82, hy: .05, RH: [.82, -.0, 1.44], LH: [.16, .16, 1.38] }, .12));
-// hook (left): the weight swings back to the lead leg, elbow up, the fist sweeps across at head height
-key(8.48, guard({ twist: .35, LH: [.3, .32, 1.38], poleL: [-.2, 1, 1] }, .1), 'out');
-key(8.55, guard({ twist: -.62, lean: .15, hy: -.04, LH: [.5, -.12, 1.42], poleL: [-.2, 1, 1] }, .1), 'snap');
-key(8.65, guard({ twist: -.6, lean: .15, hy: -.04, LH: [.48, -.14, 1.42], poleL: [-.2, 1, 1] }, .1));
-// uppercut (right): sit into the knees, then drive up through the legs
-key(8.8, guard({ hz: .77, twist: -.3, lean: .2, RH: [.22, -.12, 1.05] }, .1), 'out');
-key(8.87, guard({ hz: .88, twist: .45, lean: .02, RH: [.5, -.02, 1.64] }, .12), 'snap');
-key(8.98, guard({ hz: .88, twist: .42, lean: .02, RH: [.48, -.02, 1.62] }, .12));
-key(9.22, guard({}, .1), 'out');
+const GX = XR - .5;   // v3: no pivot, he fights facing -X, the way he ran (toward the camera)
+// v3 (user reference 2026-12-17: "более чистые"): big readable poses, deep knees, full extension, the whole body behind each blow;
+// the lead foot steps in and the rear foot stays planted (no two-foot slide); played on ones, no wobble.
+// guard(e, hip dx, lead foot dx, rear foot dx): fists by the chin, left foot forward, knees bent
+const guard = (e = {}, dh = 0, dl = 0, dr = 0) => at(GX - dh, 0, -Math.PI, { hz: .8, lean: .14, twist: -.18, hp: -.06, LH: [.3, .12, 1.34], RH: [.18, -.1, 1.31], cL: .95, cR: .95, poleL: [-.3, 1, -.6], poleR: [-.3, -1, -.6], idle: 0, ...e }, [.3 + dl, .14], [-.3 + dr, -.14]);
+key(7.15, guard({ hz: .76, lean: .2 }), 'out');
+key(7.4, guard({ hz: .79 }));
+key(7.6, guard({ hz: .8 }));
+// jab (left): a quick step-in with the lead foot, the arm shoots straight from the shoulder, back to the chin
+key(7.78, guard({ hz: .79, twist: -.08 }), 'in');
+key(7.86, guard({ hz: .76, twist: -.48, lean: .24, LH: [.86, .02, 1.42] }, .14, .22), 'snap');
+key(7.95, guard({ hz: .76, twist: -.46, lean: .24, LH: [.85, .02, 1.42] }, .14, .22));
+key(8.08, guard({ hz: .79 }, .12, .22, .1), 'out');
+// cross (right): a lunge, the rear leg drives straight, lead knee deep, hips square, the body leans into it, the head slips left
+key(8.16, guard({ hz: .78, twist: -.3, RH: [.1, -.14, 1.3] }, .12, .22, .1), 'in');
+key(8.24, guard({ hz: .7, twist: .66, lean: .4, hy: .06, RH: [.98, .0, 1.38], LH: [.2, .17, 1.32] }, .42, .5, .1), 'snap');
+key(8.34, guard({ hz: .7, twist: .64, lean: .4, hy: .06, RH: [.97, .0, 1.38], LH: [.2, .17, 1.32] }, .42, .5, .1));
+// hook (left): the weight rocks back onto the rear leg, the hips whip round, elbow up at shoulder height
+key(8.46, guard({ hz: .74, twist: .4, lean: .2, LH: [.32, .36, 1.36], poleL: [-.2, 1, 1] }, .34, .5, .16), 'out');
+key(8.53, guard({ hz: .74, twist: -.72, lean: .22, hy: -.05, LH: [.58, -.14, 1.4], poleL: [-.2, 1, 1] }, .34, .5, .16), 'snap');
+key(8.63, guard({ hz: .74, twist: -.7, lean: .22, hy: -.05, LH: [.56, -.16, 1.4], poleL: [-.2, 1, 1] }, .34, .5, .16));
+// uppercut (right): sink low, then drive up through the legs onto the toes
+key(8.78, guard({ hz: .66, twist: -.35, lean: .3, RH: [.22, -.12, .98] }, .34, .5, .16), 'out');
+key(8.85, guard({ hz: .88, twist: .5, lean: .0, RH: [.55, -.02, 1.7] }, .4, .5, .16), 'snap');
+key(8.97, guard({ hz: .88, twist: .48, lean: .0, RH: [.53, -.02, 1.68] }, .4, .5, .16));
+key(9.25, guard({ hz: .8 }, .36, .5, .2), 'out');
 // settle: hands drop, a breath out, the weight settles on both feet
-key(9.7, at(GX + .1, 0, 0, { hz: .9, lean: .02, twist: -.05, LH: [.08, .23, .72], RH: [.06, -.23, .72], cL: .4, cR: .4 }, [.2, .12], [-.12, -.12]), 'io');
-key(10, at(GX + .1, 0, 0, { hz: .905, LH: [.08, .23, .72], RH: [.06, -.23, .72], cL: .4, cR: .4 }, [.2, .12], [-.12, -.12]));
+key(9.7, at(GX - .4, 0, -Math.PI, { hz: .9, lean: .02, twist: -.05, LH: [.08, .23, .72], RH: [.06, -.23, .72], cL: .4, cR: .4 }, [.12, .13], [-.12, -.13]), 'io');
+key(10, at(GX - .4, 0, -Math.PI, { hz: .905, LH: [.08, .23, .72], RH: [.06, -.23, .72], cL: .4, cR: .4 }, [.12, .13], [-.12, -.13]));
 KEYS.K = dense(KK, 10);
 // gait on top of the keys: rig() is wrapped (scene-local, core untouched): inside a segment's weight the joints go into the
 // segment frame, locomotion417 lays the gait over them, and they come back. Cached in the core's per-frame cache.
@@ -118,7 +121,7 @@ rig = (who, t) => { const J = rig0(who, t); if (who !== 'K') return J;
     out = xfJ(locomotion417(xfJ(out, R, S.O, true), t, S.r), R, S.O, false); }
   cache.set(ck, out); return out; };
 // hits for the overlays (fist contact times and which hand)
-const HITS = [[7.9, 'wrL'], [8.25, 'wrR'], [8.55, 'wrL'], [8.87, 'wrR']];
+const HITS = [[7.86, 'wrL'], [8.24, 'wrR'], [8.53, 'wrL'], [8.85, 'wrR']];
 // expression: idle -> serious on the walk, surprised on the glance, determined from the run on
 const face = t => t < 3.25 ? (t < .7 ? 'calm' : 'serious') : t < 3.7 ? 'surprised' : t < 9.4 ? 'determined' : 'calm';
 const gaze = t => t > 3.22 && t < 3.66 ? 9 * ss((t - 3.22) / .08) : t > 6.95 && t < 7.2 ? -4 : 0;   // eyes go first, the head follows
@@ -131,18 +134,21 @@ window.renderFrame = T => {
   CB.alarm(T, 0); CB.counter(14000, 1); CB.blast(0); CB.doorBreak(-1);
   K.smear = T > 7.7; K.motion = !(T > 7.76 && T < 9.2);   // no foot smears on the run; crisp unsprung punches
   MOTION.begin(); MOTION.pose(K, T);
-  // camera inside the corridor (walls at y +-3): 3/4 front from the -Y side, leading the direction of travel; it follows a smoothed
-  // hip path (the stepped pose would make it judder) and swings round over 0.6 s when he turns; tighter for the punches
+  // v3 camera (from the reference): low and moving. Walk: low side-front tracking. Run: he runs straight at a low lens that backs away
+  // slower than he runs, so he grows in frame. Fight: low 3/4 front, slight dutch angle, a punch-in shake on every hit.
   let hx = 0; for (let k = -4; k <= 4; k++) hx += rig('K', clamp(T + k * .06, 0, 10)).hip.x / 9;
-  const toRun = ss((T - 3.55) / .7), toFight = ss((T - 6.85) / .7);
-  const lead = 1.9 * (1 - toRun) - 1.9 * toRun * (1 - toFight) + 1.5 * toFight;
-  const cp = V3(hx + lead + .4 * toFight, -2.45 - .05 * toFight, 1.2 + .08 * Math.sin(T * .7)), tgt = V3(hx + .35 * toFight, 0, .95);
-  const lens = 30;
+  const toRun = ss((T - 3.55) / .6), toFight = ss((T - 6.85) / .6);
+  const walkCam = [V3(hx + 2.1, -2.2, .62), V3(hx, 0, 1.0), 31];
+  const runCam = [V3(Math.max(-6.5, XW - 3.2 - 2.6 * (T - 3.9) - .9 * ss((T - 5.6) / .8)), -.55 - 1.7 * ss((T - 5.7) / .9), .55), V3(hx - .3, 0, 1.1), 30];   // camera x clamped: the bulkhead is at x -7
+  const fightCam = [V3(GX - 1.55, -2.55, .72), V3(GX - .35, 0, 1.02), 29.5];   // 3 m off, 3/4 front, low
+  const mix = (A, B, u) => [A[0].clone().lerp(B[0], u), A[1].clone().lerp(B[1], u), lerp(A[2], B[2], u)];
+  let [cp, tgt, lens] = mix(mix(walkCam, runCam, toRun), fightCam, toFight);
+  cp.y = Math.max(cp.y, -2.75);
   const hitAge = HITS.map(([t]) => T - t).filter(a => a >= 0 && a < .2)[0];
-  if (hitAge !== undefined) cp.add(shake(T, .03 * (1 - hitAge / .2)));
-  lookF(cp, tgt, lens);
+  if (hitAge !== undefined) cp.add(shake(T, .045 * (1 - hitAge / .2)));
+  lookF(cp, tgt, lens, .05 * toFight);
   tkInk2Tick(T);
-  grade(T, 0);
+  grade(T, .35 * toRun * (1 - toFight) * ss((6.3 - T) / .3));   // speed lines on the run
   for (const [t, j] of HITS) { const a = T - t; if (a >= 0 && a < .2) { const [x, y] = proj(K.W[j]); hitSpark(x, y, a, .7, Math.round(t * 100)); } }
   finishFx(g, T);
   paperFx(g, T, 1);
