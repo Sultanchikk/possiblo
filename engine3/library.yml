@@ -244,4 +244,7 @@ fx: [ring, sparkles, pop_text, glow, slowmo, freeze, flash, chalk_line, timelaps
      hologram, target_brackets, stamp_text, chalk_text, split_screen, counter_roll, ghost_outline, phone_banner, laser_dots, pov_vignette,
      # monk_crush anime sticker kit (proto/web3d/lib/stickers417.js, test scenes/fx_stickers417.js): blush_glow, sweat_drop, pill_tag, soul_out,
      # thought_bubble, pink_sparkles (+ glitch), handprint, speed_lines, impact_frame, odometer, freeze (pink duotone), rewind, rewind plates, cassette label, chalk_text
-     blush_glow, sweat_drop, pill_tag, soul_out, thought_bubble, pink_sparkles, handprint, speed_lines, cassette]
+     blush_glow, sweat_drop, pill_tag, soul_out, thought_bubble, pink_sparkles, handprint, speed_lines, cassette,
+     # monk_crush c03 (scene-local 2D in proto/web3d/scenes/monk_c03.js; candidates for lib/stickers417.js): dust_ghost (joint-shaped dust cloud that blows apart), split_screen3 (three
+     # vertical panels slide in, then the first snaps to full frame), timelapse_ghost (re-render t - 2/30 and blend), twinkle, bump_stars (three stars orbit the head), chalk_puff, phone_text_insert
+     dust_ghost, split_screen3, twinkle, bump_stars, chalk_puff, phone_text_insert]
