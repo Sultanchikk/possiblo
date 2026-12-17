@@ -356,6 +356,67 @@ function buildTempleHall() {
     const moteGeo = new THREE.BufferGeometry(); moteGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(S.motes.length * 3), 3));
     const moteT = texCanvas(32, 32, (c, w, h) => { const gg = c.createRadialGradient(16, 16, 0, 16, 16, 16); gg.addColorStop(0, 'rgba(255,255,255,1)'); gg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gg; c.fillRect(0, 0, w, h); });
     S.moteP = new THREE.Points(moteGeo, new THREE.PointsMaterial({ map: moteT, color: hex('#ffe3a8'), size: .018, transparent: true, opacity: .9, blending: THREE.AdditiveBlending, depthWrite: false })); S.moteP.frustumCulled = false; scene.add(S.moteP);
+    // ---------------------------------------------------------------- detail pass (lead note 2026-12-17: Tartarus-level clutter, no bare primitives)
+    const strawT = texCanvas(256, 256, (c, w, h) => { const r = rng(4160); c.fillStyle = '#c8b27a'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 4) { c.fillStyle = `rgba(${r() < .5 ? '110,85,40' : '235,215,160'},${.25 + r() * .2})`; c.fillRect(0, y, w, 2); } for (let x = 0; x < w; x += 24) { c.fillStyle = 'rgba(90,70,30,.4)'; c.fillRect(x, 0, 3, h); } SK.noise(c, w, h, 2000, .08, r); });
+    const strawM = Mt(strawT, '#6a5a3a', { mid: '#9a845a' }), cordM = C('#2a2420', '#0c0a08'), ivory = C('#efe6d0', '#8a8270', '#c4baa4');
+    // straw sandals: oval sole + thong strap
+    const sandal = (x, y, rot, k = 1) => { const g0 = new THREE.Group(); g0.position.set(x, y, 0); g0.rotation.z = rot;
+      for (const sd of [-1, 1]) { const so = M(new THREE.CylinderGeometry(.055 * k, .05 * k, .018, 16).rotateX(PI / 2), strawM, .002); so.scale.set(2.1, 1, 1); so.position.set(0, sd * .065 * k, .009); g0.add(so);
+        const st = M(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(.06 * k, sd * .065 * k - .03, .02), V3(.07 * k, sd * .065 * k, .045), V3(.06 * k, sd * .065 * k + .03, .02)]), 8, .006, 5), cordM, 0, false); g0.add(st);
+        const th = M(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(.07 * k, sd * .065 * k, .045), V3(.1 * k, sd * .065 * k, .02)]), 4, .005, 5), cordM, 0, false); g0.add(th); }
+      scene.add(g0); return g0; };
+    // the entrance: a worn stone step strip inside the door, a shoe shelf with sandals, pairs left on the floor
+    { const st = M(new THREE.BoxGeometry(.5, 2.2, .06), stone, .004); st.position.set(-6.88, 0, .03);
+      const sh0 = -1.75, shx = -6.98; B(.32, 1.3, .03, wood, [shx, sh0, .82]); for (const dy of [-.63, .63]) B(.32, .04, .84, wood, [shx, sh0 + dy, .42]); for (const z of [.06, .32, .58]) B(.32, 1.3, .025, wood, [shx, sh0, z]);
+      for (let k = 0; k < 9; k++) { const z = [.075, .335, .595][k % 3], yy = sh0 - .45 + Math.floor(k / 3) * .45; if (k === 4) continue; const sd = sandal(shx - .02, yy, PI / 2 + (R() - .5) * .2, .82); sd.position.z = z; }
+      for (const [y, rt] of [[.55, -.1], [1.0, .25], [-1.3, .05]]) sandal(-6.55, y, rt + PI, 1); }
+    // robes on a peg rail on the entrance wall
+    { const rail = B(.06, 1.6, .06, beamWood, [-7.06, 3.4, 1.85], .004); void rail;
+      for (const [y, colr] of [[2.95, cloth], [3.55, clothWarm], [3.95, cloth]]) { const shp = new THREE.Shape(); shp.moveTo(-.12, 0); shp.lineTo(.12, 0); shp.lineTo(.36, -.12); shp.lineTo(.3, -.26); shp.lineTo(.17, -.2); shp.lineTo(.2, -1.05); shp.lineTo(-.2, -1.05); shp.lineTo(-.17, -.2); shp.lineTo(-.3, -.26); shp.lineTo(-.36, -.12); shp.closePath();
+        const rb = M(new THREE.ExtrudeGeometry(shp, { depth: .05, bevelEnabled: true, bevelThickness: .015, bevelSize: .015, bevelSegments: 2 }), colr, .004); rb.rotation.set(PI / 2, PI / 2, 0); rb.position.set(-7.03, y, 1.86); B(.03, .03, .1, beamWood, [-7.0, y, 1.88], .002); } }
+    // round paper lanterns (ribbed, abstract stroke) hanging from the tie beams
+    const lanternT = texCanvas(256, 256, (c, w, h) => { const r = rng(4161); c.fillStyle = '#f0e2c0'; c.fillRect(0, 0, w, h); for (let y = 8; y < h; y += 16) { c.fillStyle = 'rgba(120,80,40,.35)'; c.fillRect(0, y, w, 2); }
+      c.strokeStyle = 'rgba(150,30,20,.85)'; c.lineCap = 'round'; c.lineWidth = 12; c.beginPath(); c.moveTo(w * .42, h * .2); c.quadraticCurveTo(w * .62, h * .5, w * .46, h * .82); c.stroke(); c.lineWidth = 6; c.beginPath(); c.arc(w * .58, h * .4, 18, .5, 4.6); c.stroke(); SK.noise(c, w, h, 1500, .05, r); });
+    const lanternM = Mt(lanternT, '#8a7a60', { mid: '#c8b490' });
+    for (const [x, y] of [[-3.6, -1.2], [-3.6, 1.2], [-1.2, -2.2], [-1.2, 2.2], [1.2, -2.2], [1.2, 2.2]]) { const lg = new THREE.Group(); lg.position.set(x, y, 4.07);
+      const cd = M(new THREE.CylinderGeometry(.005, .005, .6, 4).rotateX(PI / 2), black, 0, false); cd.position.z = -.3; lg.add(cd);
+      const body = M(new THREE.SphereGeometry(.2, 20, 14), lanternM, .004); body.scale.set(1, 1, 1.25); body.position.z = -.88; lg.add(body);
+      for (const dz of [-.62, -1.14]) { const rim = M(new THREE.CylinderGeometry(.08, .08, .045, 14).rotateX(PI / 2), black, .003); rim.position.z = dz; lg.add(rim); }
+      const tas = M(new THREE.CylinderGeometry(.012, .02, .16, 6).rotateX(PI / 2), C('#a82a20', '#3a0c08'), .002); tas.position.z = -1.24; lg.add(tas); scene.add(lg); S.lamps.push(lg); }
+    // pillar head brackets (stacked blocks and arms under the beams) and brass foot bands
+    for (const x of [-6, -3.6, -1.2, 1.2, 3.6]) for (const sd of [-1, 1]) { const y = sd * 3.0;
+      B(.4, .4, .14, beamWood, [x, y, 3.93], .004); B(.9, .16, .14, beamWood, [x, y, 3.79], .004); B(.16, .9, .14, beamWood, [x, y, 3.79], .004);
+      for (const d of [-.38, .38]) { B(.18, .18, .1, beamWood, [x + d, y, 3.91], .003); B(.18, .18, .1, beamWood, [x, y + d, 3.91], .003); }
+      const band = M(new THREE.CylinderGeometry(.245, .245, .08, 28, 1, true).rotateX(PI / 2), brass, .003); band.material = dbl(brass); band.position.set(x, y, .2); }
+    // altar dressing: a front cloth runner, rice offerings, flower vases, wax drips, a brass incense box
+    const runnerT = texCanvas(512, 256, (c, w, h) => { const r = rng(4162); c.fillStyle = '#7a1a16'; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(230,180,80,.85)'; c.lineWidth = 4;
+      for (let x = 20; x < w; x += 70) { c.beginPath(); c.arc(x, h * .55, 24, PI, 0); c.arc(x + 35, h * .55, 11, PI, 0, true); c.stroke(); } c.fillStyle = 'rgba(230,180,80,.85)'; c.fillRect(0, 10, w, 6); c.fillRect(0, h - 22, w, 6);
+      for (let x = 0; x < w; x += 8) c.fillRect(x, h - 10, 3, 10); SK.noise(c, w, h, 3000, .08, r); });
+    { const rn = SK.sign(1.2, .34, runnerT, V3(4.09, 0, .27), V3(-1, 0, 0)); rn.userData.noCollide = true;
+      for (const y of [-.25, .25]) { const bw = M(new THREE.SphereGeometry(.05, 14, 8, 0, 2 * PI, PI / 2, PI / 2).rotateX(PI / 2), ivory, .002); bw.material = dbl(ivory); bw.position.set(4.42, y, .5);
+        const rice = M(new THREE.SphereGeometry(.042, 12, 8), C('#fbf6ea', '#9a9484'), .002); rice.scale.z = .9; rice.position.set(4.42, y, .51); }
+      for (const y of [-1.45, 1.45]) { const vz = M(new THREE.LatheGeometry([[0, 0], [.04, 0], [.05, .05], [.03, .14], [.025, .18], [.035, .22]].map(([a, b]) => new THREE.Vector2(a, b)), 16).rotateX(PI / 2), brass, .002); vz.material = dbl(brass); vz.position.set(4.6, y, .47);
+        for (let k = 0; k < 9; k++) { const fl = M(new THREE.IcosahedronGeometry(.032, 1), k % 3 ? C('#f4f0e4', '#8a867a', '#c8c2b0') : C('#f0c84a', '#8a6a1a'), .002); const a = k * 2.4, rr = .02 + (k % 4) * .022; fl.position.set(4.6 + Math.cos(a) * rr, y + Math.sin(a) * rr, .74 + (k % 3) * .05); }
+        for (let k = 0; k < 5; k++) { const lf = M(new THREE.ConeGeometry(.018, .12, 5).rotateX(PI / 2), C('#4a7a3a', '#1a3418'), .002); lf.position.set(4.6 + Math.cos(k * 1.3) * .05, y + Math.sin(k * 1.3) * .05, .68); lf.rotation.set(Math.cos(k * 1.3) * .6, Math.sin(k * 1.3) * .6, 0); } }
+      for (const y of [-1.1, 1.1]) for (let k = 0; k < 6; k++) { const wx = M(new THREE.CylinderGeometry(.012 + R() * .012, .014 + R() * .012, .004, 10).rotateX(PI / 2), C('#f4ead2', '#9a8a70'), 0, false); wx.position.set(4.45 + (R() - .5) * .14, y + (R() - .5) * .14, .787); }
+      B(.18, .1, .07, brass, [4.75, .3, .5], .002); B(.19, .11, .015, C('#3a2418', '#120a06'), [4.75, .3, .54], .002); }
+    // a hanging bronze gong in a frame (+Y altar corner) and a barrel drum on a stand (-Y altar corner)
+    { const gx = 4.0, gy = 2.65; for (const d of [-.5, .5]) B(.08, .08, 1.3, lacquer, [gx, gy + d, .65], .004); B(.1, 1.16, .1, lacquer, [gx, gy, 1.32], .004); for (const d of [-.5, .5]) B(.3, .1, .06, lacquer, [gx, gy + d, .03], .003);
+      const gong = M(new THREE.CylinderGeometry(.3, .3, .025, 32).rotateZ(PI / 2), brass, .004); gong.position.set(gx, gy, .82); const boss = M(new THREE.SphereGeometry(.07, 14, 8), brass, .003); boss.scale.x = .5; boss.position.set(gx - .02, gy, .82);
+      for (const d of [-.18, .18]) { const cd = M(new THREE.CylinderGeometry(.005, .005, .36, 4).rotateX(PI / 2), cordM, 0, false); cd.position.set(gx, gy + d, 1.12); cd.rotation.x = d > 0 ? .5 : -.5; }
+      const mal = M(new THREE.CylinderGeometry(.012, .012, .5, 6).rotateX(PI / 2), wood, .002); mal.position.set(gx - .25, gy + .45, .25); mal.rotation.y = .5; const mh = M(new THREE.SphereGeometry(.05, 10, 8), clothWarm, .002); mh.position.set(gx - .37, gy + .45, .03); }
+    { const dx = 4.0, dy = -2.65, staves = texCanvas(512, 128, (c, w, h) => { const r = rng(4163); c.fillStyle = '#7a3a1e'; c.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 22) { c.fillStyle = `rgba(0,0,0,${.15 + r() * .2})`; c.fillRect(x, 0, 2, h); } c.fillStyle = '#c8a050'; for (const y of [14, h - 18]) for (let x = 6; x < w; x += 12) { c.beginPath(); c.arc(x, y, 3.5, 0, 7); c.fill(); } SK.noise(c, w, h, 2000, .07, r); });
+      const prof = [[.2, 0], [.25, .1], [.27, .22], [.25, .34], [.2, .44]].map(([a, b]) => new THREE.Vector2(a, b));
+      const drum = M(new THREE.LatheGeometry(prof, 24).rotateZ(PI / 2), Mt(staves, '#3a2018', { mid: '#5a3020' }), .004); drum.material = dbl(drum.material); drum.position.set(dx - .22, dy, .62);
+      for (const d of [0, .44]) { const hd = M(new THREE.CircleGeometry(.2, 24).rotateY(d ? PI / 2 : -PI / 2), ivory, .003); hd.material = dbl(ivory); hd.position.set(dx - .22 + d, dy, .62); }
+      for (const s2 of [-1, 1]) { const lg = B(.06, .06, .75, black, [dx, dy + s2 * .2, .33], .003); lg.rotation.x = s2 * .35; }
+      for (const s2 of [-1, 1]) { const st = M(new THREE.CylinderGeometry(.015, .015, .4, 6).rotateX(PI / 2), wood, .002); st.position.set(dx - .55, dy + s2 * .08, .2); st.rotation.y = .3; } }
+    // a low lectern with an open folding book of abstract strokes
+    { const lx = 3.0, ly = 1.15; B(.4, .5, .05, lacquer, [lx, ly, .3]); for (const d of [-.2, .2]) B(.35, .05, .28, lacquer, [lx, ly + d, .14], .003);
+      const bookT = strokesT(256, 192, '#efe4c8', '#1a1410', 4164, 3);
+      for (const sd of [-1, 1]) { const pg = new THREE.Mesh(new THREE.PlaneGeometry(.17, .24), Mt(bookT, '#8a8070', { mid: '#c0b49c' })); pg.position.set(lx, ly + sd * .088, .34); pg.rotation.set(0, 0, PI / 2); pg.rotateX(sd * .18); pg.userData.noCollide = true; scene.add(pg); } }
+    // wooden name plaques with abstract strokes on the altar wall
+    for (const s2 of [-1, 1]) for (let k = 0; k < 6; k++) { const y = s2 * (2.3 + k * .32), pl = SK.sign(.2, .5, strokesT(64, 160, '#c8a878', '#2a1a10', 4170 + k + (s2 > 0 ? 10 : 0), 1), V3(5.64, y, 2.85 + (k % 2) * .04), V3(-1, 0, 0)); pl.userData.noCollide = true; B(.03, .22, .52, beamWood, [5.66, y, 2.85 + (k % 2) * .04], .002); }
     // ---------------------------------------------------------------- lights: sun (shadows through the windows only), cool shoji fill, hemisphere
     const sun = new THREE.DirectionalLight(0xffc77a, 2.9); sun.position.copy(V3(0, 0, 1.5).addScaledVector(SUNDIR, 22)); sun.target.position.set(0, 0, 1.5); scene.add(sun.target);
     sun.castShadow = true; Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 9, bottom: -9, near: 4, far: 46 }); sun.shadow.camera.updateProjectionMatrix(); sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .02; scene.add(sun);
