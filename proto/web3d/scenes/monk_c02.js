@@ -200,20 +200,20 @@ function camAt(id, t, u) {
     case 'C': { const c = hd(FA.o).add(V3(0, 0, -.42)); return [c.clone().add(V3(.12, -.8, .1 - .22 * eo(u / 1.2))), c.clone().add(V3(0, 0, -.1 * eo(u / 1.2))), 50, { focus: .8, aperture: .05 }]; }
     case 'D': return [V3(3.1, 1.4 + .3 * u, 1.3), V3(5.0, 2.3 - .2 * u, 1.3), 32];
     case 'E': { const f = fh(); return [f.clone().add(V3(-1.6, .1, -.15)), f.clone().add(V3(0, 0, -.1)), 40, { focus: 1.5, aperture: .05 }]; }
-    case 'F': return [V3(1.95, .25 + .12 * u, 1.45), V3(1.95, 2.1, 1.22), 26];
+    case 'F': return [V3(1.95, .22 + .12 * u, 1.65), V3(1.95, 2.1, 1.32), 23];
     case 'G': { const k = ss(sat((t - 9.1) / .35)); return [V3(2.25, .85, 1.32), V3(1.6, 2.05, 1.05), 45, { focus: lerp(.55, 1.4, k), aperture: .12 }]; }
     case 'H': return [V3(3.35, 1.3, 1.25), V3(3.95, 4.6, 1.1), 28, { focus: 3.4, aperture: .03 }];
     case 'I': { const k = kh(); return [k.clone().add(V3(.1, -.95, -.08)), k.clone().add(V3(0, 0, -.12)), 40, { focus: .9, aperture: .05 }]; }
     case 'J': { const k = kh(); return [k.clone().add(V3(.5, -.68, .02)), k, 50, { focus: .85, aperture: .05 }]; }
     case 'K': return [V3(1.65, .75, 1.35), V3(1.62, 1.62, .8), 35];
     case 'L': { const k = kh(); return [k.clone().add(V3(.05, -.9, -.1)), k.clone().add(V3(0, 0, -.04)), 45, { focus: .85, aperture: .06 }]; }
-    case 'M': return [V3(1.95, .7, 1.0), V3(1.95, 2.07, .85), 34, { focus: 1.35, aperture: .04 }];
+    case 'M': return [V3(1.95, .45, 1.25), V3(1.95, 2.07, 1.0), 26, { focus: 1.65, aperture: .03 }];
     case 'N': { const k = kh(); return [V3(2.62, 4.12, k.z + .1), k.clone().add(V3(0, 0, -.1)), 30, { focus: .6, aperture: .03 }]; }
     case 'O': { const k = kh(); return [k.clone().add(V3(0, -.55 + .1 * u / 2.27, 0)), k, 50, { focus: .5, aperture: .06 }]; }
     case 'P': return [V3(2.8, 1.2, 1.2), V3(3.7, 3.6, 1.1), 26];
     case 'Q': return [V3(3.45, 1.55, .78), V3(3.95, 4.3, 1.3), 30];
     case 'R': return [V3(3.3, 3.45, .95), V3(3.05, 4.05, .47), 45];
-    case 'S': { const k = kh(); return [V3(2.25, 3.25, 1.0), k.clone().add(V3(-.2, .15, 0)), 38, { focus: 1.0, aperture: .04 }]; }
+    case 'S': { const k = kh(); return [V3(2.45, 2.95, 1.1), V3(1.35, 4.2, 1.05), 30, { focus: 1.4, aperture: .03 }]; }
     case 'T': return [V3(2.65, 5.7, 1.05), V3(2.4, 3.5, .85), 30];
     case 'U': return [V3(2.95, .95, 1.05), V3(1.85, 1.75, .55), 30];
     case 'V': return [V3(1.65, .45, 1.25), V3(.2, .9, 1.15), 30];
@@ -223,7 +223,7 @@ function camAt(id, t, u) {
     case 'Z': return [V3(2.55, 1.95, 1.62), V3(1.85, 3.35, 1.45), 34, { focus: 1.5, aperture: .04 }];
     case 'a': return [V3(1.55, 2.95, 1.62), V3(1.55, 3.4, 1.62), 40];
     case 'b': return [V3(1.55, 2.95, 1.55), V3(1.55, 3.4, 1.55), 40];
-    case 'c': { const k = eo((t - 47.25) / .18); return [V3(1.55, 2.95, 1.5).lerp(V3(2.7, 1.6, 1.55), k), V3(1.55, 3.4, 1.5).lerp(V3(2.4, 3.1, 1.2), k), lerp(40, 28, k)]; }
+    case 'c': { const k = eo((t - 47.25) / .18); return [V3(1.55, 2.95, 1.43).lerp(V3(1.3, .95, 1.6), k), V3(1.55, 3.4, 1.43).lerp(V3(2.7, 3.0, 1.15), k), lerp(40, 24, k)]; }
   }
 }
 // ---------------------------------------------------------------- frame
