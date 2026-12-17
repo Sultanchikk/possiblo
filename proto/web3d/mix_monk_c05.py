@@ -172,7 +172,7 @@ for i, (lo, hi) in enumerate([(697, 1209), (941, 1336), (770, 1477), (697, 1336)
 place(sfx, L('wind/fs406895_Rain_and_Chimes_Outside_.ogg', 'highpass=f=1500'), 27.6, .35, dur=1.2, fin=.6, fout=.2, align=False)   # wind chimes from the other end
 place(sfx, L('ui/fs879801_Celesta_Chime_Descending.ogg', 'highpass=f=1500'), 28.0, .2, dur=.78)
 
-mix = voice * 1.0 + sfx * .8 + bed * .5 + music * .9
+mix = voice * 1.0 + sfx * .8 + bed * .5 + music * .15   # user 2026-12-17: background music barely audible
 mix /= max(1.0, np.abs(mix).max() / .95)
 
 if __name__ == '__main__':
