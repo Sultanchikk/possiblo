@@ -20,7 +20,15 @@ function sausage417(F, pts, T, m, lift) {
 }
 // face proportions (user 2026-12-16: "make the features more natural"): brow and mouth thickness, brow length, eye and pupil size
 const FACE417_STYLE = { browT: .013, browL: .9, mouthT: .011, eyeK: .9, pupK: .55, mouthL: .72, mouthTalk: .92 };   // user 2026-12-16: option B; a shorter mouth at rest, a little wider while he speaks
-function face417(mesh,state){
+// The approved Kirito face (tartarus, user 2026-12-17: "черты лица утверждённого Кирито перенести в него"): a plain string state
+// becomes the live face the tartarus Kirito uses (the anim branch: eye size .027, live pupils that jump between gaze targets).
+// Deterministic in t (same hash and timing as tkSaccade in characters/tartarus417_kit.js), so frame seeks and parallel renders agree.
+const kiritoHash417 = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+function kiritoSaccade417(t, seed = 0) { let t0 = 0, i = 0; while (i < 400) { const d = .5 + .8 * kiritoHash417(i * 3 + 1 + seed); if (t0 + d > t) break; t0 += d; i++; }
+  const at = k => k < 0 ? [0, 0] : [(kiritoHash417(k * 3 + 2 + seed) - .5) * .5, (kiritoHash417(k * 3 + 3 + seed) - .5) * .28], a = at(i - 1), b = at(i), u = Math.min(1, (t - t0) / .066);
+  return { gaze: a[0] + (b[0] - a[0]) * u, gazeY: a[1] + (b[1] - a[1]) * u }; }
+function face417(mesh,state,t){
+  if(state!=null&&typeof state!=='object')state={state,open:1,...(t!=null?kiritoSaccade417(t):{})};
   const anim=typeof state==='object'?state:null;
   state=anim?.state??state;
   const key=({idle:'serious',run:'determined',punch:'determined',palm_strike:'angry',hit:'surprised',dodge:'determined',crouch:'determined'})[state]||state;
@@ -89,6 +97,10 @@ function actor417(who, enemy=false, expression=()=>"idle"){
     });
     const badge=new THREE.Mesh(new THREE.PlaneGeometry(.191,.084),new THREE.MeshBasicMaterial({map:patch}));
     badge.rotation.set(Math.PI/2,0,-Math.PI/2,'ZXY'); badge.position.set(-.134,0,.147); o.chest.add(badge);
+    // the approved white lightning bolt, high on his right temple (same shape and place as characters/kirito_jumpsuit417.js)
+    { const F = new Face(), x = -0.104, y = 0.146, s = 0.95;
+      F.fan([[x, y + .05 * s], [x + .03 * s, y + .05 * s], [x + .012 * s, y + .012 * s], [x + .035 * s, y + .012 * s], [x - .012 * s, y - .05 * s], [x + .004 * s, y - .006 * s], [x - .018 * s, y - .006 * s]].reverse(), 0, .0042);
+      o.bolt = new THREE.Mesh(new THREE.BufferGeometry(), facePalette417); setGeo(o.bolt, F.vs, F.fs, F.mi); o.head.add(o.bolt); }
   }else{
     const visor=mesh(new RoundedBoxGeometry(.074,.301,.067,3,.028),flatM('#C83232'));
     visor.position.set(.177,0,.013); o.head.add(visor); visor.layers.enable(2);

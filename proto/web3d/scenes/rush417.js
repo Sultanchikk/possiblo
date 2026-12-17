@@ -260,9 +260,8 @@ function rushFrame417(time){
   const [t,hit,age]=moment417(time);
   const J=motion417.pose(hero417,t);
   const idle=(t>=3.18&&t<7.71)||t>14.27;
-  face417(hero417.o.face,idle?'idle':t<1?'run':'punch');
-  for(const blink of [3.67,5.1,7.07,14.43])if(t>=blink&&t<blink+.091)
-    setGeo(hero417.o.face,closed417.vs,closed417.fs,closed417.mi);
+  const shut=[3.67,5.1,7.07,14.43].some(b=>t>=b&&t<b+.091);   // blinks on the approved face itself (the old closed417 card had the old layout)
+  face417(hero417.o.face,{state:idle?'idle':t<1?'run':'punch',open:shut?0:1,...kiritoSaccade417(t)});
   helmetGrip417(J,t);cast417(J,t);wall417(t);air417(t);trails417(t,J);
   const point=hit===2.6?V3(1.23,-.12,1.3):hit===8.98?V3(5.64,-.45,1.31):hit===9.12?V3(7.21,.45,1.33):
     hit===13.77?V3(11.75,.29,.22):contact417(J,hit===11.73?'L':'R');
