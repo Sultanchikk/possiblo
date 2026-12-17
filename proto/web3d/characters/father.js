@@ -48,7 +48,7 @@ function father417(who = 'FA') {
       for (const sd of [-1, 1]) { const arm = k.cap(.17, .004, .004, shade, .3); arm.rotation.set(0, -Math.PI / 2, 0); arm.position.set(-.005, sd * .1, .01); o.shades.add(arm); }
       // the open collar: a pointed collar spread wide, the under-layer showing in the V, three gold chains of different lengths
       for (const sd of [-1, 1]) { const col = EK.plate([[0, 0], [.085, -.02], [.12, -.11], [.03, -.03]], .008, shirt, .5); col.position.set(.12, sd * .045, .28); col.rotation.set(0, .25, sd * .5); col.scale.y = sd; o.chest.add(col); }
-      const vee = k.oval(.012, .06, .1, under, .4); vee.position.set(.14, 0, .2); o.chest.add(vee);
+      
       o.chains = [];
       for (let i = 0; i < 3; i++) { const ch = k.M2(new THREE.TorusGeometry(.075 + .018 * i, .0045 + .001 * i, 6, 40), gold, .35); ch.scale.set(.8, 1, 1.25 + .2 * i); ch.position.set(.12, 0, .25 - .045 * i); ch.rotation.set(0, Math.PI / 2 - .25, 0); o.chest.add(ch); k.swing(ch, 3 + i); o.chains.push(ch); }
       const pend = k.oval(.02, .02, .028, gold, .4); pend.position.set(.0, 0, -.13); o.chains[2].add(pend);

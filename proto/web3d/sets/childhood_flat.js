@@ -84,9 +84,9 @@ function buildChildhoodFlat() {
       for (let i = 0; i < 18; i++) { const x = (i * 53) % w, y = (i * 97) % h; c.fillStyle = '#d0202e'; c.beginPath(); c.arc(x, y, 7, 0, 7); c.arc(x + 10, y + 3, 7, 0, 7); c.fill(); c.strokeStyle = '#3a6a2a'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y - 6); c.lineTo(x + 6, y - 16); c.lineTo(x + 10, y - 3); c.stroke(); } });
     B(.98, .68, .04, cel417('#ffffff', '#8a8278', null, .2, rep(cherry, 2, 1.4)), [1.75, 1.5, .74]);
     for (const [x, y] of [[1.33, 1.24], [2.17, 1.24], [1.33, 1.76], [2.17, 1.76]]) B(.04, .04, .72, wood, [x, y, .36], .003);
-    const bowlM = col('#f8f4ec', '#9a948a', null, .4); const cb = M(new THREE.CylinderGeometry(.075, .045, .06, 20, 1, true).rotateX(PI / 2), bowlM, .004); cb.material.side = THREE.DoubleSide; cb.position.set(1.42, 1.5, .79);
-    const milk = new THREE.Mesh(new THREE.CircleGeometry(.068, 20), col('#fbfaf6', '#c8c4bc')); milk.position.set(1.42, 1.5, .81); scene.add(milk);
-    for (let i = 0; i < 9; i++) { const ring = M(new THREE.TorusGeometry(.009, .004, 5, 10), col(['#f0a030', '#e04a3a', '#5ab040'][i % 3], '#5a3010', null, .3), .002); ring.position.set(1.42 + (R() - .5) * .09, 1.5 + (R() - .5) * .09, .815); }
+    const bowlM = col('#f8f4ec', '#9a948a', null, .4); const cb = M(new THREE.CylinderGeometry(.075, .045, .06, 20, 1, true).rotateX(PI / 2), bowlM, .004); cb.material.side = THREE.DoubleSide; cb.position.set(1.6, 1.74, .79);
+    const milk = new THREE.Mesh(new THREE.CircleGeometry(.068, 20), col('#fbfaf6', '#c8c4bc')); milk.position.set(1.6, 1.74, .81); scene.add(milk);
+    for (let i = 0; i < 9; i++) { const ring = M(new THREE.TorusGeometry(.009, .004, 5, 10), col(['#f0a030', '#e04a3a', '#5ab040'][i % 3], '#5a3010', null, .3), .002); ring.position.set(1.6 + (R() - .5) * .09, 1.74 + (R() - .5) * .09, .815); }
     const box = new THREE.Mesh(new RoundedBoxGeometry(.2, .07, .28, 2, .006), cel417('#ffffff', '#8a8a8a', null, .3, texCanvas(128, 180, (c, w, h) => { c.fillStyle = '#f0b020'; c.fillRect(0, 0, w, h); c.fillStyle = '#e04a20'; c.fillRect(0, 0, w, 40);
       c.fillStyle = '#fff'; c.font = 'bold 22px sans-serif'; c.fillText('ZOOM-O', 14, 28); c.fillStyle = '#f08020'; c.beginPath(); c.arc(64, 110, 34, 0, 7); c.fill(); c.fillStyle = '#1a1a1a'; for (const k of [-1, 1]) { c.beginPath(); c.arc(64 + k * 12, 102, 5, 0, 7); c.fill(); } c.fillRect(46, 120, 36, 4); for (let i = 0; i < 4; i++) c.fillRect(34 + i * 18, 80, 4, 14); })));
     box.position.set(1.95, 1.62, .9); scene.add(box); box.add(new THREE.Mesh(box.geometry, inkMat(.004)));
@@ -95,8 +95,8 @@ function buildChildhoodFlat() {
       for (const [a, b] of [[-.18, -.18], [.18, -.18], [-.18, .18], [.18, .18]]) { const l = new THREE.Mesh(new THREE.BoxGeometry(.035, .035, .45), wood); l.position.set(a, b, .225); g.add(l); l.add(new THREE.Mesh(l.geometry, inkMat(.003))); }
       const seat = new THREE.Mesh(new THREE.BoxGeometry(.42, .42, .04), wood); seat.position.z = .47; g.add(seat); seat.add(new THREE.Mesh(seat.geometry, inkMat(.003)));
       const back = new THREE.Mesh(new THREE.BoxGeometry(.04, .42, .45), wood); back.position.set(-.2, 0, .72); g.add(back); back.add(new THREE.Mesh(back.geometry, inkMat(.003))); return g; };
-    chair(1.0, 1.5, 0); chair(2.5, 1.5, PI);
-    const booster = new THREE.Mesh(new RoundedBoxGeometry(.34, .34, .14, 3, .05), col('#3a8ad0', '#10284a', null, .4)); booster.position.set(1.0, 1.5, .56); scene.add(booster); booster.add(new THREE.Mesh(booster.geometry, inkMat(.003)));
+    chair(1.6, 2.12, -PI / 2); chair(2.5, 1.5, PI);
+    const booster = new THREE.Mesh(new RoundedBoxGeometry(.34, .34, .14, 3, .05), col('#3a8ad0', '#10284a', null, .4)); booster.position.set(1.6, 2.12, .56); scene.add(booster); booster.add(new THREE.Mesh(booster.geometry, inkMat(.003)));
     const stool = new THREE.Group(); stool.position.set(2.75, 3.55, 0); scene.add(stool); const st2 = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, .04, 20).rotateX(PI / 2), col('#e04a3a', '#5a1010', null, .4)); st2.position.z = .42; stool.add(st2); st2.add(new THREE.Mesh(st2.geometry, inkMat(.003)));
     for (let i = 0; i < 3; i++) { const a = i / 3 * PI * 2, l = new THREE.Mesh(new THREE.CylinderGeometry(.015, .015, .42, 8).rotateX(PI / 2), metal); l.position.set(.1 * Math.cos(a), .1 * Math.sin(a), .21); stool.add(l); }
     // tear-off day calendar beside the mirror: the pad, a big date number, torn sheets fall (live)
@@ -159,7 +159,7 @@ function buildChildhoodFlat() {
   return {
     root: api.root, show(v) { api.root.visible = v; }, env, live,
     mode(m) { S.mode = m; }, door(k) { S.door = k; }, wardrobe(k, s) { S.ward = k; S.slide = s; }, calendar(n) { S.cal = n; }, tail(k) { S.tail = k; },
-    anchors: { kid: V3(1.22, 1.5, 0), table: V3(1.75, 1.5, .76), bowl: V3(1.42, 1.5, .8), mirrorSpot: V3(2.75, 3.75, 0), mirror: V3(2.75, 4.18, 1.48), door: V3(3.95, 4.2, 0),
+    anchors: { kid: V3(1.6, 2.1, 0), table: V3(1.75, 1.5, .76), bowl: V3(1.6, 1.74, .8), mirrorSpot: V3(2.75, 3.75, 0), mirror: V3(2.75, 4.18, 1.48), door: V3(3.95, 4.2, 0),
       landing: V3(3.95, 5.0, 0), shelf: V3(3.05, 4.03, .47), wardrobe: V3(4.7, 2.2, 0), window: V3(1.4, 4.1, 1.45), calendar: V3(2.2, 4.17, 1.62), stool: V3(2.75, 3.55, .44) },
     cams: { wide: [V3(2.8, .25, 1.4), V3(2.0, 3.0, .95), 24], mirror: [V3(2.6, 2.6, 1.55), V3(2.75, 4.2, 1.5), 45], table: [V3(1.75, .2, .95), V3(1.6, 1.6, .85), 35] },
   };

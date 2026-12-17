@@ -18,6 +18,7 @@
 // API: const GH = buildGrandpaHouse(); GH.root; GH.show(v); GH.env(); GH.live(t); GH.shoji(open 0..1); GH.night(k 0..1); GH.marks(n 0..14);
 //   GH.tv(on 0/1); GH.bonsaiTurn(k 0..1); GH.drawer(open 0..1); GH.anchors; GH.cams.
 function buildGrandpaHouse() {
+  const tableM0 = () => SK.mat(SK.rep(SK.T.wood('#6a4428', 6307, 4), 1, 1), '#24140a', { rim: .35 });
   const PI = Math.PI, R = rng(6301), S = { shoji: 0, night: 0, marks: 14, tv: 0, turn: 0, drawer: .5 };
   const api = SK.build('grandpa_house', root => {
     const { T, rep, mat, col, B, sign } = SK;
@@ -42,7 +43,8 @@ function buildGrandpaHouse() {
     const scroll = texCanvas(128, 384, (c, w, h) => { c.fillStyle = '#f0e8d4'; c.fillRect(0, 0, w, h); c.fillStyle = '#5a7a6a'; c.fillRect(0, 0, w, 20); c.fillRect(0, h - 24, w, 24); c.strokeStyle = '#1a1612'; c.lineCap = 'round'; const r = rng(6306);
       for (let i = 0; i < 4; i++) { c.lineWidth = 8 + r() * 6; c.beginPath(); c.moveTo(40 + r() * 40, 60 + i * 70); c.quadraticCurveTo(64 + (r() - .5) * 60, 90 + i * 70, 60 + (r() - .5) * 40, 110 + i * 70); c.stroke(); } });
     sign(.32, .95, scroll, V3(4.3, 2.89, 1.35), V3(0, -1, 0));
-    const bonsai = new THREE.Group(); bonsai.position.set(4.3, 2.65, .34); scene.add(bonsai);
+    const bonsai = new THREE.Group(); bonsai.position.set(3.62, .42, .5); scene.add(bonsai);
+    B(.36, .3, .5, tableM0(), [3.62, .42, .25]);
     const potM = col('#3a4a5a', '#101820', null, .6), barkM = col('#5a4030', '#20140a', null, .2), leafM = col('#4a8a3a', '#163a10', '#2e6024', .3);
     const pot2 = M(new RoundedBoxGeometry(.4, .26, .1, 3, .02), potM, .004); pot2.position.z = .05; bonsai.add(pot2);
     const trunk = M(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(0, 0, .1), V3(.05, 0, .2), V3(-.04, .02, .3), V3(.06, -.01, .42)]), 20, .025, 8), barkM, .004); bonsai.add(trunk);
@@ -84,7 +86,8 @@ function buildGrandpaHouse() {
     const step = M(geo(...ellipGeo(.4, .25, .1, 16, 8)), col('#8a8a84', '#3a3a36', null, .2), .004); step.position.set(2.4, Y + 1.15, .1);
     const moss = mat(rep(T.carpet('#5a8a3a', 6310), 3, 3), '#1e3a10'); B(12, 6, .04, moss, [2.4, Y + 3.9, -.02]);
     for (let i = 0; i < 6; i++) { const s = M(geo(...ellipGeo(.25, .2, .05, 12, 6)), col('#9a9890', '#44423c', null, .2), .003); s.position.set(2.4 + Math.sin(i * 1.3) * .5, Y + 1.6 + i * .5, .02); }
-    const stand = (x, y, hh, s) => { B(.35, .35, hh, mat(rep(T.wood('#6a4a30', 6311, 2), 1, 1), '#24140a'), [x, y, hh / 2]); const g = bonsai.clone(true); g.position.set(x, y, hh); g.scale.setScalar(s); scene.add(g); return g; };
+    const stand = (x, y, hh, s) => { B(.35, .35, hh, mat(rep(T.wood('#6a4a30', 6311, 2), 1, 1), '#24140a'), [x, y, hh / 2]); const g = bonsai.clone(true); g.rotation.set(0, 0, 0); g.position.set(x, y, hh); g.scale.setScalar(s); scene.add(g); return g; };
+    const alcove = bonsai.clone(true); alcove.position.set(4.3, 2.65, .34); scene.add(alcove);
     const gb = [stand(.9, Y + 1.7, .5, .9), stand(1.6, Y + 2.2, .8, 1.1), stand(3.4, Y + 1.8, .65, 1.0), stand(4.1, Y + 2.4, .45, .8)];
     const lantern = new THREE.Group(); lantern.position.set(3.0, Y + 2.9, 0); scene.add(lantern); const stM = col('#9a968c', '#42403a', null, .2);
     for (const [g2, z] of [[new THREE.CylinderGeometry(.08, .1, .5, 8), .25], [new THREE.BoxGeometry(.32, .32, .25), .62], [new THREE.ConeGeometry(.3, .2, 4), .85], [new THREE.SphereGeometry(.05, 8, 6), .98]]) { const m = M(g2.rotateX(PI / 2), stM, .004); m.position.z = z; lantern.add(m); }
@@ -128,7 +131,7 @@ function buildGrandpaHouse() {
   return {
     root: api.root, show(v) { api.root.visible = v; }, env, live,
     shoji(k) { S.shoji = k; }, night(k) { S.night = k; }, marks(n) { S.marks = n; }, tv(on) { S.tv = on; }, bonsaiTurn(k) { S.turn = k; }, drawer(k) { S.drawer = k; },
-    anchors: { table: V3(2.3, 1.7, .36), drawer: V3(1.95, 1.7, .33), doorframe: V3(.12, .8, 0), tv: V3(4.25, .62, .65), bonsai: V3(4.3, 2.65, .34), step: V3(2.4, 4.0, .35), shoji: V3(2.4, 3.8, 0), garden: V3(2.4, 5.2, 0) },
+    anchors: { table: V3(2.3, 1.7, .36), drawer: V3(1.95, 1.7, .33), doorframe: V3(.12, .8, 0), tv: V3(4.25, .62, .65), bonsai: V3(3.62, .42, .5), step: V3(2.4, 4.0, .35), shoji: V3(2.4, 3.8, 0), garden: V3(2.4, 5.2, 0) },
     cams: { wide: [V3(2.4, .3, 1.5), V3(2.4, 3.6, 1.0), 24], door: [V3(2.4, 2.4, 1.1), V3(2.4, 4.2, .9), 30], table: [V3(1.2, 1.0, 1.0), V3(2.2, 1.8, .45), 32], frame: [V3(1.4, .9, 1.2), V3(.1, .8, 1.1), 34], tv: [V3(2.6, 1.6, 1.0), V3(4.2, .7, .7), 30] },
   };
 }
