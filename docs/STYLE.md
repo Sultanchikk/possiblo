@@ -23,6 +23,9 @@ Approved 2026-12-08, drawn by `engine3/scenes/lib/kirito2d_hoodie.js` (body) and
 The user rejected: "too simple", muscles, a bulky body, a thick neck, the earlier rage face.
 
 ## Other characters
+- **Girls and women (user, 2026-12-17: "максимально женственными, причёски хорошие, волосы живые"):** every female role is built as feminine as possible (narrower shoulders, a waist, softer hips, slim limbs, graceful hands, a pretty face with lashes and a soft lip), with a real, beautiful hairstyle that reads against dark skin (own hair value + anime sheen), and ALIVE hair: ponytails, bangs and locks are spring chains with lag and overshoot from the pose history. Example: `proto/web3d/characters/yuna.js`.
+- **Every 3D outfit is alive (user, 2026-12-17):** garments follow the motion with lag, flare and folds (`src/animation/Garment417.js`, `src/animation/Robe417.js`).
+
 Same stick-figure rig with other clothes and faces (`people.js`, passers-by in `study_bluehour.js`). A film's characters are listed in `film/<slug>/shots/BIBLE.md`. They must read at a glance by silhouette and one colour accent.
 
 ## Shot standard (measured on the reference)
