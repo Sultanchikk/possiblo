@@ -44,7 +44,8 @@ function monkFace417(mesh, S, st) {
       if (eyes === 'open' && S.age > .5) F.stroke([[cx - R * 1.2, ey + R * .55], [cx + R * 1.2, ey + R * .55]], .006, .006, 1, .0052); }   // heavy old lids
     // brows
     const by = .066 + (eyes === 'wide' ? .022 : 0), bi = cx - sd * .026, bo = cx + sd * .034;
-    if (S.brow === 'bushy') for (let k = 0; k < 5; k++) { const u = lerp(bi, bo, k / 4), v = by + .004 * Math.sin(k / 4 * Math.PI) - .004 * (k / 4); F.stroke([[u - sd * .006, v - .004], [u + sd * .008, v + .009 + .003 * (k % 2)]], .011, .003, CR, .0046 + k * .00002); }
+    if (S.brow === 'none') { /* 3D brows built by the role (Brother Stone) */ }
+    else if (S.brow === 'bushy') for (let k = 0; k < 5; k++) { const u = lerp(bi, bo, k / 4), v = by + .004 * Math.sin(k / 4 * Math.PI) - .004 * (k / 4); F.stroke([[u - sd * .006, v - .004], [u + sd * .008, v + .009 + .003 * (k % 2)]], .011, .003, CR, .0046 + k * .00002); }
     else if (S.brow === 'thick') sausage417(F, quad([bi, by], [(bi + bo) / 2, by + .006], [bo, by - .002], 9), .014, CR, .0046);
     else if (S.brow === 'arched') F.stroke(quad([bi, by - .002], [(bi + bo) / 2 - sd * .004, by + .014], [bo, by - .004], 10), .009, .004, CR, .0046);
     else F.stroke(quad([bi, by], [(bi + bo) / 2, by + .005], [bo, by - .001], 10), .008, .004, CR, .0046);
@@ -97,7 +98,7 @@ function monkJoints417(a, t, noLift = false) {   // noLift: the hop's z offset i
   return J;
 }
 function monkExtra417(id, seed = 0, opt = {}) {
-  const S = monkStyle417(seed);
+  const S = { ...monkStyle417(seed), ...(opt.style || {}) };   // opt.style: named monks override the seeded design (c08: Tofu, Stone, Pip)
   const a = tkActor((o, mk) => {
     const skin = cel417('#17161d', '#0b0c14', null, 1), legM = cel417('#22242b', '#0e0f13', null, .3);
     const HX = R_HEAD * S.hx, HY = R_HEAD * S.hy, HZ = R_HEAD * S.hz;
