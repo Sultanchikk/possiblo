@@ -39,6 +39,7 @@ function buildTempleHall() {
     const { rep, B } = SK;
     const NC = m => { m.traverse(o => { o.userData.noCollide = true; }); return m; };
     const add = (m, ...k) => { for (const o of k) m.add(o); return m; };
+    const dbl = m0 => { const m = m0.clone(); m.onBeforeCompile = m0.onBeforeCompile; m.customProgramCacheKey = m0.customProgramCacheKey; m.side = THREE.DoubleSide; return m; };   // Material.clone drops the cel shader
     // ---------------------------------------------------------------- painted textures
     const grain = (c, x0, y0, w, h, n, col, r, horiz = true) => { for (let i = 0; i < n; i++) { c.strokeStyle = col(r()); c.lineWidth = .6 + r() * 1.6; c.beginPath();
       if (horiz) { const y = y0 + r() * h; c.moveTo(x0, y); c.bezierCurveTo(x0 + w * .33, y + (r() - .5) * 6, x0 + w * .66, y + (r() - .5) * 6, x0 + w, y + (r() - .5) * 4); }
@@ -178,7 +179,7 @@ function buildTempleHall() {
     B(FW, .22, .3, beamWood, [(FX0 + FX1) / 2, 0, 7.1]).userData.noCollide = true;
     // gable ends: dark boards above the end walls
     for (const sx of [FX0, FX1]) { const sh = new THREE.Shape([new THREE.Vector2(-FY - .6, 0), new THREE.Vector2(FY + .6, 0), new THREE.Vector2(0, 7.2 - WZ + .1)]);
-      const ge = new THREE.Mesh(new THREE.ShapeGeometry(sh), roofM); ge.rotation.set(PI / 2, sx < 0 ? PI / 2 : -PI / 2, 0); ge.position.set(sx, 0, WZ - .02); ge.castShadow = true; ge.userData.noCollide = true; ge.material = roofM.clone(); ge.material.side = THREE.DoubleSide; scene.add(ge); }
+      const ge = new THREE.Mesh(new THREE.ShapeGeometry(sh), roofM); ge.rotation.set(PI / 2, sx < 0 ? PI / 2 : -PI / 2, 0); ge.position.set(sx, 0, WZ - .02); ge.castShadow = true; ge.userData.noCollide = true; ge.material = dbl(roofM); scene.add(ge); }
     // ---------------------------------------------------------------- outside the -Y windows: a sun-washed backdrop (bright haze, pine tops)
     const outT = texCanvas(1024, 256, (c, w, h) => { const r = rng(4133), gg = c.createLinearGradient(0, 0, 0, h); gg.addColorStop(0, '#fff3d6'); gg.addColorStop(.6, '#ffe2a8'); gg.addColorStop(1, '#e6c48a'); c.fillStyle = gg; c.fillRect(0, 0, w, h);
       for (let k = 0; k < 2; k++) { c.fillStyle = k ? 'rgba(150,140,110,.55)' : 'rgba(190,180,150,.45)'; for (let x = -20; x < w; x += 22 + r() * 30) { const tH = h * (.35 + r() * .35) + k * 30, tx = x + r() * 10; c.beginPath(); c.moveTo(tx - 16, h); for (let q = 0; q < 6; q++) { const yy = h - tH * q / 6; c.lineTo(tx - 16 * (1 - q / 6) - 6, yy); c.lineTo(tx - 8 * (1 - q / 6), yy - 6); } c.lineTo(tx, h - tH); for (let q = 6; q >= 0; q--) { const yy = h - tH * q / 6; c.lineTo(tx + 8 * (1 - q / 6), yy - 6); c.lineTo(tx + 16 * (1 - q / 6) + 6, yy); } c.closePath(); c.fill(); } } });
@@ -194,7 +195,7 @@ function buildTempleHall() {
     for (let k = 0; k < 5; k++) { const cu = B(.56, .56, .09, k % 2 ? cloth : clothWarm, [-5.4 + (R() - .5) * .04, 3.85, .05 + k * .095], .005); cu.rotation.z = (R() - .5) * .12; }
     B(1.6, .36, .06, wood, [-2.2, 4.05, .38]); for (const dx of [-.7, .7]) B(.06, .3, .35, wood, [-2.2 + dx, 4.05, .18]);
     B(.55, .3, .07, cloth, [-2.5, 4.05, .445]); B(.5, .28, .05, cloth, [-2.48, 4.04, .5]);
-    { const bk = M(new THREE.CylinderGeometry(.16, .13, .28, 20, 1, true).rotateX(PI / 2), wood, .005); bk.position.set(-1.6, 4.0, .14); bk.material = wood.clone(); bk.material.side = THREE.DoubleSide;
+    { const bk = M(new THREE.CylinderGeometry(.16, .13, .28, 20, 1, true).rotateX(PI / 2), wood, .005); bk.position.set(-1.6, 4.0, .14); bk.material = dbl(wood);
       B(.33, .02, .02, black, [-1.6, 4.0, .27], .002); const ld = M(new THREE.CylinderGeometry(.008, .008, .45, 6).rotateX(PI / 2), wood, .003); ld.position.set(-1.55, 4.0, .33); ld.rotation.y = .7; }
     { const br = M(new THREE.CylinderGeometry(.012, .012, 1.3, 6).rotateX(PI / 2), C('#c8b070', '#5a4a28'), .003); br.position.set(-6.2, -2.72, .68); br.rotation.x = .16;
       const head = M(new THREE.ConeGeometry(.12, .35, 12).rotateX(-PI / 2), C('#a88a4a', '#4a3a1c'), .004); head.position.set(-6.2, -2.62, .12); }
@@ -224,7 +225,7 @@ function buildTempleHall() {
       const fc = new THREE.Mesh(new THREE.SphereGeometry(.007, 8, 6), flatM('#fff6d8', 2)); fc.position.set(x, y, 1.007); fc.layers.enable(2); scene.add(fc);
       const L = new THREE.PointLight(0xffb060, 1.4, 3.2, 1.6); L.position.set(x - .05, y, 1.06); scene.add(L); S.flames.push([fl, L, y * 13]); }
     // central censer on the altar: bronze pot on three legs, sand, three sticks
-    const censer = (x, y, z, s = 1) => { const pot = M(new THREE.SphereGeometry(.12 * s, 18, 10, 0, 2 * PI, PI * .35, PI * .65).rotateX(PI / 2), brass, .004); pot.position.set(x, y, z + .14 * s); pot.material = brass.clone(); pot.material.side = THREE.DoubleSide;
+    const censer = (x, y, z, s = 1) => { const pot = M(new THREE.SphereGeometry(.12 * s, 18, 10, 0, 2 * PI, PI * .35, PI * .65).rotateX(PI / 2), brass, .004); pot.position.set(x, y, z + .14 * s); pot.material = dbl(brass);
       const sand = new THREE.Mesh(new THREE.CircleGeometry(.105 * s, 18), C('#9a9080', '#4a4440')); sand.position.set(x, y, z + .2 * s); scene.add(sand);
       for (let k = 0; k < 3; k++) { const a = k * 2.1; B(.025 * s, .025 * s, .1 * s, brass, [x + Math.cos(a) * .08 * s, y + Math.sin(a) * .08 * s, z + .05 * s], .002); }
       const tops = []; for (let k = 0; k < 3; k++) { const sx = x + (k - 1) * .03 * s, tz = z + .2 * s + .16; const st = M(new THREE.CylinderGeometry(.003, .003, .17, 5).rotateX(PI / 2), C('#7a4a2a', '#3a2010'), 0, false); st.position.set(sx, y, z + .2 * s + .08);
@@ -235,10 +236,10 @@ function buildTempleHall() {
     // two tall floor censers flanking the altar (in the shafts' warm air)
     for (const y of [-2.2, 2.2]) { B(.06, .06, .5, brass, [3.05, y, .25], .003); S.smokeSrc.push([censer(3.05, y, .5, 1.4)[1], 1.2]); }
     // offerings: fruit bowl, cups, a small bell on a cushion
-    { const ped = M(new THREE.CylinderGeometry(.035, .05, .06, 14).rotateX(PI / 2), lacquer, .003); ped.position.set(4.35, -.5, .5); const bowl = M(new THREE.SphereGeometry(.09, 16, 8, 0, 2 * PI, PI / 2, PI / 2).rotateX(PI / 2), lacquer, .003); bowl.position.set(4.35, -.5, .6); bowl.scale.z = .45; bowl.material = lacquer.clone(); bowl.material.side = THREE.DoubleSide;
+    { const ped = M(new THREE.CylinderGeometry(.035, .05, .06, 14).rotateX(PI / 2), lacquer, .003); ped.position.set(4.35, -.5, .5); const bowl = M(new THREE.SphereGeometry(.09, 16, 8, 0, 2 * PI, PI / 2, PI / 2).rotateX(PI / 2), lacquer, .003); bowl.position.set(4.35, -.5, .6); bowl.scale.z = .45; bowl.material = dbl(lacquer);
       for (let k = 0; k < 5; k++) { const f = M(new THREE.SphereGeometry(.04, 12, 8), C('#e88a2a', '#7a3a10', '#b8601a', .3), .003); f.position.set(4.35 + (k < 4 ? Math.cos(k * 1.57 + .4) * .042 : 0), -.5 + (k < 4 ? Math.sin(k * 1.57 + .4) * .042 : 0), k < 4 ? .6 : .655); f.scale.z = .85; }
       for (const y of [.35, .5, .65]) { const cp = M(new THREE.CylinderGeometry(.025, .018, .04, 12).rotateX(PI / 2), C('#e8e2d4', '#7a7468'), .002); cp.position.set(4.3, y, .49); }
-      B(.16, .16, .05, C('#7a2a24', '#2a0c0a'), [4.3, 1.45, .495], .003); const bl = M(new THREE.SphereGeometry(.07, 16, 8, 0, 2 * PI, PI / 2, PI / 2).rotateX(PI / 2), brass, .003); bl.position.set(4.3, 1.45, .59); bl.material = brass.clone(); bl.material.side = THREE.DoubleSide; }
+      B(.16, .16, .05, C('#7a2a24', '#2a0c0a'), [4.3, 1.45, .495], .003); const bl = M(new THREE.SphereGeometry(.07, 16, 8, 0, 2 * PI, PI / 2, PI / 2).rotateX(PI / 2), brass, .003); bl.position.set(4.3, 1.45, .59); bl.material = dbl(brass); }
     // hanging banners (abstract strokes) and brass lamps
     for (const y of [-1.35, 1.35]) { const bn = SK.sign(.42, 2.1, strokesT(168, 840, '#efe2c4', '#2a1a12', 4134 + (y > 0 ? 1 : 0)), V3(5.66, y, 2.1), V3(-1, 0, 0)); bn.userData.noCollide = true;
       B(.04, .5, .04, black, [5.64, y, 3.17], .003); B(.04, .48, .03, black, [5.64, y, 1.04], .003); }
@@ -246,7 +247,7 @@ function buildTempleHall() {
     for (const [x, y] of [[4.6, -.6], [4.6, .6], [2.4, -2.0], [2.4, 2.0], [-2.4, -2.0], [-2.4, 2.0], [-4.8, 0]]) { const lg = new THREE.Group(); lg.position.set(x, y, 4.07);
       const ch = M(new THREE.CylinderGeometry(.006, .006, 1.3, 5).rotateX(PI / 2), black, 0, false); ch.position.z = -.65; lg.add(ch);
       const cap = M(new THREE.ConeGeometry(.12, .08, 12).rotateX(PI / 2), brass, .003); cap.position.z = -1.33; lg.add(cap);
-      const body = M(new THREE.CylinderGeometry(.09, .1, .2, 12, 1, true).rotateX(PI / 2), brass, .003); body.position.z = -1.47; body.material = brass.clone(); body.material.side = THREE.DoubleSide; lg.add(body);
+      const body = M(new THREE.CylinderGeometry(.09, .1, .2, 12, 1, true).rotateX(PI / 2), brass, .003); body.position.z = -1.47; body.material = dbl(brass); lg.add(body);
       const gl2 = new THREE.Mesh(new THREE.CylinderGeometry(.07, .08, .16, 12).rotateX(PI / 2), flatM('#ffc070', .9)); gl2.position.z = -1.47; lg.add(gl2);
       scene.add(lg); S.lamps.push(lg); }
     // ---------------------------------------------------------------- the incense clock on its low table (3.6, -0.7)
