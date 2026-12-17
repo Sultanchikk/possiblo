@@ -258,7 +258,7 @@ for at in (40.9, 41.3, 41.7): place(sfx, L('house/fs272015_Crumpling_Paper.ogg',
 for at in (42.3, 42.75, 43.2): place(sfx, bandnoise(.3, 800, 6000)[:, None].repeat(2, 1) * env(tt(.3), .05, .1)[:, None], at, .12, align=False)   # s028 the broom on gravel
 place(sfx, L('whoosh/fs812689_Sound_Design_Elements_Whoosh_SFX_052.ogg', 'lowpass=f=5000'), 43.15, .3, dur=.5)   # the leaves blow across
 
-mix = voice * 1.0 + sfx * .8 + bed * .55 + music * .8
+mix = voice * 1.0 + sfx * .4 + bed * .55 + music * .15   # docs/AUDIO.md (user 2026-12-17): music barely audible, SFX 6 dB down
 mix /= max(1.0, np.abs(mix).max() / .95)
 
 if __name__ == '__main__':
