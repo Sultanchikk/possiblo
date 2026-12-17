@@ -14,7 +14,7 @@ Story (user's outline, 2026-12-17, voice call + chat; v2 after critic round 1):
 - He cannot focus: every image of her earns a slap. Grandpa, once a monk, sends him to the Temple of a Thousand Steps and its vow.
 - Yuna returns his lost takeaway bag: the receipt leads her to the ramen shop, the chef to grandpa's house, grandpa to the temple, which happens to be her own grandfather's. She takes the cable car and opens the temple door before he arrives. She pretends not to know him.
 - Temple cast: Abbot Sora (Yuna's grandfather, grandpa's oldest friend, writes in a scroll), Grandma Mori (the cook, Yuna's grandmother, a matchmaker), Brother Tofu (round gossip, four minutes per rumour), Brother Stone (twenty years of silence, reacts only with eyebrows), Pip (nine-year-old novice, brutally honest), the temple cat (always where it is awkward).
-- Misunderstandings and cringe, a real moment on a rope bridge, then she says she will leave; 110 quiet days. Father arrives alone; grandpa's secret: grandma climbed the thousand steps after him. The abbot's scroll is a list of what Kirito did for her.
+- Misunderstandings and cringe, a real moment on a rope bridge, then she says she will leave; 110 quiet days. Grandpa's secret: grandma climbed the thousand steps after him (the father's visit was cut, user 2026-12-17). The abbot's scroll is a list of what Kirito did for her.
 - Climax = the cold-open image: he meditates, she hugs him goodbye; the slap hand rises and goes back to his lap; he runs after her: "Where are you going? Sorry I ran. Hi."
 
 Visual anchors: the slap hand (chunk 1, every chunk, chunk 12: it goes back to his lap); her hand left in the air (chunk 4, chunk 12 when he takes it); the abbot's scroll (chunk 7, every misunderstanding, chunk 11); the face under grandpa's thumb on the map (chunk 6, chunk 11: it is young grandma); the thousand steps (chunk 6, chunk 11, chunk 12 they walk down).
@@ -319,18 +319,10 @@ NARRATOR: Your slaps go down. That is the worst part.
 DIALOGUE (Kirito): Yuna, I... no. Yuna, you are... no.
 ACTION (1 s): the door behind him slides open. Only Pip, holding a cup of tea. SFX: a door slide.
 DIALOGUE (Pip): Did the pumpkin say yes?
-ACTION (2 s): the gate. At the top of the thousand steps, the father, sixty now, gold chains, shiny shirt, gasping, hair wave flattened by sweat. Behind him, the cable car glides past, empty. SFX: wheezing, a cable hum, a crow laughing.
-NARRATOR: The day before the end of the season, your father climbs the thousand steps.
-NARRATOR: It takes him four hours. Nobody is waiting for him at the top.
-NARRATOR: Nobody told him about the cable car. Nobody tells him anything anymore.
-ACTION (2 s): the two sit on the steps at sunset, purple fading to gold. The father turns a gold chain in his fingers. No mirror, no comb. SFX: wind, a distant bell.
-DIALOGUE (Father): Five girlfriends. Not one of them calls.
-DIALOGUE (Father): Your grandpa had one. She climbed these steps for him.
 ACTION (2 s): flashback, sepia, VHS lines: fifty years ago, young grandpa meditates in this same hall. The door opens: a young woman with a picnic basket, panting from the climb. It is the face from the map. Young grandpa's ears go red; his hand rises to his cheek. SFX: tape whirr, a soft bell.
 NARRATOR: Fifty years ago your grandfather ran up this mountain from a girl.
 NARRATOR: She followed him. One thousand steps. With lunch.
 NARRATOR: The face under his thumb on the map was hers.
-DIALOGUE (Father): I taught you nonsense, son. One is enough.
 ACTION (2 s): that night. The abbot calls Kirito in and unrolls his scroll across the floor, metres long. In neat brush strokes: "Day 33: carried her water. Day 36: fixed her sandal. Day 38: mopped the floor so she would not slip. Day 90: did not let go." SFX: paper unrolling, a long soft hiss.
 NARRATOR: Brother Tofu had told him about the bridge in four minutes.
 NARRATOR: It is not a list of your crimes. It is a list of everything you did for her.
@@ -352,7 +344,7 @@ NARRATOR: Your hand goes up. Out of habit.
 NARRATOR: And for the first time in two hundred and three days, it goes back to your lap.
 ACTION (2 s): she lets go, picks up her bag and walks out toward the steps without looking back. He sits for one heartbeat, then stands up so fast his cushion flies. Speed lines. SFX: footsteps on wood, a cushion whump.
 NARRATOR: For the first time in your life, you run toward a girl.
-ACTION (2 s): the top of the thousand steps, morning sun. She is ten steps down. He skids to a stop at the top, out of breath. Every resident peeks from behind the gate: Tofu, Stone, Pip, Grandma Mori, the abbot with his scroll, the father, the cat. SFX: skidding sandals, wind.
+ACTION (2 s): the top of the thousand steps, morning sun. She is ten steps down. He skids to a stop at the top, out of breath. Every resident peeks from behind the gate: Tofu, Stone, Pip, Grandma Mori, the abbot with his scroll, the cat. SFX: skidding sandals, wind.
 DIALOGUE (Kirito): Where are you going?
 ACTION (1 s): she stops and turns. Her blank receptionist face is gone. SFX: a soft chime.
 DIALOGUE (Kirito): Sorry I ran. Hi.

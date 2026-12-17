@@ -43,7 +43,7 @@ The film's look = the channel's 3D cel world + flat anime reaction stickers draw
 - **Childhood flat (chunk 2):** warm yellow lamp; cooler after the father leaves.
 - **Grandpa's bonsai house (chunks 2, 6, 12):** soft green morning, paper screens, wind chimes.
 - **Temple (chunks 1, 7–12):** dawn gold and incense haze in the hall, cool mountain mist outside, warm lanterns at night. Something always moves: incense smoke, mist, leaves, the cat's tail.
-- **Sad beats:** `purple_grade` (desaturated purple, the genre's sad grade): the shelter `c10_s060`, the 110 quiet days `c11_s001`, the father on the steps `c11_s009` (fading to gold at `c11_s015`).
+- **Sad beats:** `purple_grade` (desaturated purple, the genre's sad grade): the shelter `c10_s060`, the 110 quiet days `c11_s001`.
 - **Flashbacks:** `sepia` + VHS lines (`c11_s018`, the final dissolve `c12_s028`).
 
 ## 2. Visual anchors (plant → payoff; keep the same framing and sound)
@@ -53,7 +53,7 @@ The film's look = the channel's 3D cel world + flat anime reaction stickers draw
 4. **The cold-open frame** (`c01_s001`, `c01_s012`, `c01_s017`) is repeated shot for shot in `c12_s001`–`c12_s006`: copy set, size, camera, lens and light; only her packed bag is new.
 5. **The abbot's scroll.** A long paper scroll and a brush; he writes after every misunderstanding (`c07_s013`, `c09_s035`, `c09_s040`, `c09_s060`) → `c11_s025` it unrolls across the floor: the list of what Kirito did for her.
 6. **The face under grandpa's thumb** on the hand-drawn map (`c06_s011`) = young grandma, who opens the door in the sepia flashback (`c11_s018`) with a picnic basket.
-7. **The thousand steps.** Stone stairs, white numbers carved on every tenth step (`c06_s016`); `c07_s001` step 1,000; the cable car passes the stairs (`c07_s022`, `c11_s009` empty); the father climbs (`c11_s009`); the walk down (`c12_s028`) dissolves into the sepia photo of young grandpa and grandma on the same steps (the photo first seen in `c06_s008`, grandpa alone).
+7. **The thousand steps.** Stone stairs, white numbers carved on every tenth step (`c06_s016`); `c07_s001` step 1,000; the cable car passes the stairs (`c07_s022`, `c11_s009` empty); the walk down (`c12_s028`) dissolves into the sepia photo of young grandpa and grandma on the same steps (the photo first seen in `c06_s008`, grandpa alone).
 8. **The comb.** The father's comb (`c02_s001`) is left behind (`c02_s014`), sits untouched in a drawer (`c02_s021`) and match-cuts into the scrubbing brush (`c02_s024`).
 9. **The takeaway bag** with the ramen shop logo and a stapled receipt: drops at her feet (`c04_s016`, `c04_s018`), she returns it at the temple door (`c07_s008`), the receipt leads her (`c07_s018`).
 10. **One bowl.** Grandma Mori's single udon bowl (`c08_s010`) → at the end she sets one bowl and two pairs of chopsticks (`c12_s019`). Forty bowls on the shelf behind her, always.

@@ -390,8 +390,7 @@
   prelap: 0.0
   shot: Wide from below on the steps (her position), static
   src: 'The top of the thousand steps, morning sun. Kirito skids to a stop at the top, out of breath. Ten steps below, Yuna. Behind him, every
-    resident peeks from behind the gate: Tofu, Stone, Pip, Grandma Mori, the abbot with his scroll, the father, the cat. He calls the line down
-    to her.'
+    resident peeks from behind the gate: Tofu, Stone, Pip, Grandma Mori, the abbot with his scroll, the cat. He calls the line down to her.'
   fx_note: crowd_payoff.
   sfx_note: 'skidding sandals, wind, his panting. Dialogue: Kirito: Where are you going?'
   transition: 'reverse: over his shoulder onto her.'
@@ -435,10 +434,6 @@
     - peek_gate
     - write_scroll
     face: normal, level, dash
-  - who: father
-    do:
-    - peek_gate
-    face: normal, raised, o
   - who: temple_cat
     do:
     - peek_gate
@@ -919,8 +914,8 @@
   dur: 2.52
   prelap: 0.0
   shot: Extreme wide down the thousand steps, crane up
-  src: Wide, warm sunrise. The two of them walk down the thousand steps hand in hand, small in the frame. At the top by the gate the father watches,
-    hands in his pockets. The camera begins to crane up.
+  src: Wide, warm sunrise. The two of them walk down the thousand steps hand in hand, small in the frame. At the top by the gate the residents
+    wave. The camera begins to crane up.
   fx_note: mist.
   sfx_note: 'wind, a slow bell. Voice-over: Your father said one is not enough.'
   transition: crane continues into the dissolve.
@@ -942,10 +937,6 @@
     - hold_hands
     face: happy, level, smile
     outfit: temple_plain
-  - who: father
-    do:
-    - stand
-    face: normal, sad, smile
   fx:
   - mist
   text: null
@@ -965,29 +956,32 @@
   lines:
   - He found out too late.
   dur: 1.5
-  shot: Close-up on the father at the gate
-  src: He watches them go, smiles, and tucks the dull chain inside his shirt. His hair wave lifts in the wind.
+  shot: Medium, the father alone in his red sports car at night, static
+  src: 'Far away in the city, the father sits alone in his red sports car at a red light, rain on the windscreen. He checks his phone: no messages.
+    He lowers it; the hair wave droops.'
   fx_note: none
   sfx_note: 'wind. Voice-over: He found out too late.'
-  transition: 'crane: back to the wide.'
-  set: temple_gate
-  size: close
+  transition: 'match_cut: the red traffic light becomes the warm sunrise over the steps as the crane continues.'
+  set: city_crossing
+  size: medium
   camera: static
-  light: 'steps_morning: clear morning sun low screen left over the mist sea, gold rim on everyone at the gate, the stone steps warm grey with
-    long blue shadows, pines dark green, mist sea white below; contact shadows on the stone'
+  light: 'city night rain: red traffic light on his face, blue street light, phone glow from below'
   cast:
   - who: father
     do:
-    - stand
-    - turn_chain
-    face: normal, sad, smile
+    - sit
+    - phone
+    face: normal, sad, dash
+    outfit: father_sixty
   fx: []
   text: null
   sfx:
-  - wind
+  - rain
+  - phone_none
   music: finale_warm
   dur_plan: 2.5
   t0: 51.48
+  note: Replaces the father at the gate (his temple visit was cut, user 2026-12-17). Same red car as c02_s014.
   audio:
   - file: n12.mp3
     start: 32.555

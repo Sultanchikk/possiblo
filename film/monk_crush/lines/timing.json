@@ -3053,9 +3053,9 @@
   "text": "She keeps her word.",
   "file": "n11.mp3",
   "start": 0.0,
-  "end": 1.215,
+  "end": 1.245,
   "start_raw": 0.0,
-  "end_raw": 1.215
+  "end_raw": 1.245
  },
  {
   "chunk": 11,
@@ -3063,10 +3063,10 @@
   "speaker": "narrator",
   "text": "For a hundred and ten days, she only says good morning.",
   "file": "n11.mp3",
-  "start": 1.215,
-  "end": 4.52,
+  "start": 1.245,
+  "end": 4.54,
   "start_raw": 1.25,
-  "end_raw": 4.37
+  "end_raw": 4.54
  },
  {
   "chunk": 11,
@@ -3074,10 +3074,10 @@
   "speaker": "narrator",
   "text": "Your slaps go down.",
   "file": "n11.mp3",
-  "start": 4.52,
-  "end": 5.975,
-  "start_raw": 4.52,
-  "end_raw": 5.975
+  "start": 4.54,
+  "end": 5.959,
+  "start_raw": 4.54,
+  "end_raw": 5.94
  },
  {
   "chunk": 11,
@@ -3085,10 +3085,10 @@
   "speaker": "narrator",
   "text": "That is the worst part.",
   "file": "n11.mp3",
-  "start": 5.975,
-  "end": 7.815,
-  "start_raw": 6.14,
-  "end_raw": 7.815
+  "start": 5.959,
+  "end": 7.775,
+  "start_raw": 6.09,
+  "end_raw": 7.53
  },
  {
   "chunk": 11,
@@ -3127,214 +3127,93 @@
   "chunk": 11,
   "line": 10,
   "speaker": "narrator",
-  "text": "The day before the end of the season, your father climbs the thousand steps.",
-  "file": "n11.mp3",
-  "start": 7.815,
-  "end": 11.78,
-  "start_raw": 7.815,
-  "end_raw": 11.78
- },
- {
-  "chunk": 11,
-  "line": 11,
-  "speaker": "narrator",
-  "text": "It takes him four hours.",
-  "file": "n11.mp3",
-  "start": 11.78,
-  "end": 13.6,
-  "start_raw": 11.87,
-  "end_raw": 13.6
- },
- {
-  "chunk": 11,
-  "line": 11,
-  "speaker": "narrator",
-  "text": "Nobody is waiting for him at the top.",
-  "file": "n11.mp3",
-  "start": 13.6,
-  "end": 15.49,
-  "start_raw": 13.73,
-  "end_raw": 15.49
- },
- {
-  "chunk": 11,
-  "line": 12,
-  "speaker": "narrator",
-  "text": "Nobody told him about the cable car.",
-  "file": "n11.mp3",
-  "start": 15.49,
-  "end": 17.255,
-  "start_raw": 15.51,
-  "end_raw": 17.3
- },
- {
-  "chunk": 11,
-  "line": 12,
-  "speaker": "narrator",
-  "text": "Nobody tells him anything anymore.",
-  "file": "n11.mp3",
-  "start": 17.255,
-  "end": 19.425,
-  "start_raw": 17.5,
-  "end_raw": 19.425
- },
- {
-  "chunk": 11,
-  "line": 14,
-  "speaker": "father",
-  "text": "Five girlfriends.",
-  "file": "father_06.mp3",
-  "start": 0.0,
-  "end": 1.491,
-  "start_raw": 0.0,
-  "end_raw": 1.44
- },
- {
-  "chunk": 11,
-  "line": 14,
-  "speaker": "father",
-  "text": "Not one of them calls.",
-  "file": "father_06.mp3",
-  "start": 1.491,
-  "end": 3.28,
-  "start_raw": 1.68,
-  "end_raw": 3.36
- },
- {
-  "chunk": 11,
-  "line": 15,
-  "speaker": "father",
-  "text": "Your grandpa had one.",
-  "file": "father_07.mp3",
-  "start": 0.0,
-  "end": 1.464,
-  "start_raw": 0.0,
-  "end_raw": 1.6
- },
- {
-  "chunk": 11,
-  "line": 15,
-  "speaker": "father",
-  "text": "She climbed these steps for him.",
-  "file": "father_07.mp3",
-  "start": 1.464,
-  "end": 3.36,
-  "start_raw": 1.68,
-  "end_raw": 3.36
- },
- {
-  "chunk": 11,
-  "line": 17,
-  "speaker": "narrator",
   "text": "Fifty years ago your grandfather ran up this mountain from a girl.",
   "file": "n11.mp3",
-  "start": 19.425,
-  "end": 23.01,
-  "start_raw": 19.425,
-  "end_raw": 23.05
+  "start": 7.775,
+  "end": 11.305,
+  "start_raw": 7.775,
+  "end_raw": 11.45
  },
  {
   "chunk": 11,
-  "line": 18,
+  "line": 11,
   "speaker": "narrator",
   "text": "She followed him.",
   "file": "n11.mp3",
-  "start": 23.01,
-  "end": 23.925,
-  "start_raw": 23.17,
-  "end_raw": 23.925
+  "start": 11.305,
+  "end": 12.255,
+  "start_raw": 11.57,
+  "end_raw": 12.44
  },
  {
   "chunk": 11,
-  "line": 18,
+  "line": 11,
   "speaker": "narrator",
   "text": "One thousand steps.",
   "file": "n11.mp3",
-  "start": 23.925,
-  "end": 25.59,
-  "start_raw": 24.08,
-  "end_raw": 25.59
+  "start": 12.255,
+  "end": 13.95,
+  "start_raw": 12.6,
+  "end_raw": 14.06
  },
  {
   "chunk": 11,
-  "line": 18,
+  "line": 11,
   "speaker": "narrator",
   "text": "With lunch.",
   "file": "n11.mp3",
-  "start": 25.59,
-  "end": 26.44,
-  "start_raw": 25.7,
-  "end_raw": 26.34
+  "start": 13.95,
+  "end": 14.915,
+  "start_raw": 14.22,
+  "end_raw": 14.915
  },
  {
   "chunk": 11,
-  "line": 19,
+  "line": 12,
   "speaker": "narrator",
   "text": "The face under his thumb on the map was hers.",
   "file": "n11.mp3",
-  "start": 26.44,
-  "end": 29.15,
-  "start_raw": 26.5,
-  "end_raw": 29.06
+  "start": 14.915,
+  "end": 17.67,
+  "start_raw": 15.01,
+  "end_raw": 17.67
  },
  {
   "chunk": 11,
-  "line": 20,
-  "speaker": "father",
-  "text": "I taught you nonsense, son.",
-  "file": "father_08.mp3",
-  "start": 0.0,
-  "end": 1.939,
-  "start_raw": 0.0,
-  "end_raw": 1.76
- },
- {
-  "chunk": 11,
-  "line": 20,
-  "speaker": "father",
-  "text": "One is enough.",
-  "file": "father_08.mp3",
-  "start": 1.939,
-  "end": 3.36,
-  "start_raw": 2.16,
-  "end_raw": 3.36
- },
- {
-  "chunk": 11,
-  "line": 22,
+  "line": 14,
   "speaker": "narrator",
   "text": "Brother Tofu had told him about the bridge in four minutes.",
   "file": "n11.mp3",
-  "start": 29.15,
-  "end": 32.29,
-  "start_raw": 29.22,
-  "end_raw": 32.29
+  "start": 17.67,
+  "end": 20.98,
+  "start_raw": 17.83,
+  "end_raw": 20.98
  },
  {
   "chunk": 11,
-  "line": 23,
+  "line": 15,
   "speaker": "narrator",
   "text": "It is not a list of your crimes.",
   "file": "n11.mp3",
-  "start": 32.29,
-  "end": 34.029,
-  "start_raw": 32.34,
-  "end_raw": 34.1
+  "start": 20.98,
+  "end": 22.85,
+  "start_raw": 20.99,
+  "end_raw": 22.95
  },
  {
   "chunk": 11,
-  "line": 23,
+  "line": 15,
   "speaker": "narrator",
   "text": "It is a list of everything you did for her.",
   "file": "n11.mp3",
-  "start": 34.029,
-  "end": 36.275,
-  "start_raw": 34.14,
-  "end_raw": 36.275
+  "start": 22.85,
+  "end": 25.235,
+  "start_raw": 22.99,
+  "end_raw": 25.235
  },
  {
   "chunk": 11,
-  "line": 24,
+  "line": 16,
   "speaker": "abbot_sora",
   "text": "A rascal does not blush like that.",
   "file": "abbot_sora_03.mp3",
@@ -3345,36 +3224,36 @@
  },
  {
   "chunk": 11,
-  "line": 25,
+  "line": 17,
   "speaker": "narrator",
   "text": "Darwin called blushing the most peculiar and the most human of all expressions.",
   "file": "n11.mp3",
-  "start": 36.275,
-  "end": 40.995,
-  "start_raw": 36.31,
-  "end_raw": 41.02
+  "start": 25.235,
+  "end": 29.96,
+  "start_raw": 25.42,
+  "end_raw": 30.0
  },
  {
   "chunk": 11,
-  "line": 27,
+  "line": 19,
   "speaker": "narrator",
   "text": "You have done it four thousand eight hundred times.",
   "file": "n11.mp3",
-  "start": 40.995,
-  "end": 43.845,
-  "start_raw": 41.1,
-  "end_raw": 43.91
+  "start": 29.96,
+  "end": 32.885,
+  "start_raw": 30.08,
+  "end_raw": 32.93
  },
  {
   "chunk": 11,
-  "line": 28,
+  "line": 20,
   "speaker": "narrator",
   "text": "The abbot has decided that is a recommendation.",
   "file": "n11.mp3",
-  "start": 43.845,
-  "end": 46.63,
-  "start_raw": 43.99,
-  "end_raw": 46.71
+  "start": 32.885,
+  "end": 35.65,
+  "start_raw": 33.01,
+  "end_raw": 35.73
  },
  {
   "chunk": 12,
