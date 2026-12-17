@@ -42,6 +42,7 @@ function kiritoRobe417(expression, opt = {}) {
       const fx = d.clone().multiplyScalar(.55).addScaledVector(ap(J.Y, 1, 0, 0), .45).normalize(), fz = side.clone().multiplyScalar(-sd).lerp(up, .35).normalize();
       const fy = fz.clone().cross(fx).normalize(); place(o['ft' + s], J['an' + s], new THREE.Matrix4().makeBasis(fx, fy, fx.clone().cross(fy).normalize()));
     }
+    for (const s of ['L', 'R']) o['ft' + s].visible = legsFn(t) !== 'cross';   // seated: the feet stay under the robe
     robe.update(J, t, pose);
     return J;
   }

@@ -36,6 +36,7 @@
 //#include src/animation/Robe417.js
 //#include characters/kirito_robe417.js
 //#include characters/yuna.js
+//#include sets/tartarus/kit.js
 //#include sets/temple_hall.js
 //#include sets/thousand_steps.js
 //#include lib/tartarusFight417.js
@@ -98,7 +99,7 @@ const SH = [
   { id: 's004', t0: 4.3, set: 'hall', cam: (u, t) => { const k = ss(sat((t - 4.3) / 3.77)); return [V3(lerp(.95, .7, k), lerp(.28, .2, k), 1.06), V3(.17, .07, 1.03), 50]; }, dof: () => ({ focus: .7, aperture: .05 }) },
   { id: 's006', t0: 8.07, set: 'hall', cam: (u, t) => { const k = ss(sat((t - 8.07) / 2)); return [V3(lerp(2.5, 2.2, k), .25, .9), V3(0, .08, .78), 55]; }, dof: () => ({ focus: 'face', aperture: .07 }) },
   { id: 's007', t0: 10.07, set: 'hall', cam: (u, t) => [V3(1.9, .15, 1.0), V3(0, .02, .93), 70], dof: () => ({ focus: 'face', aperture: .07 }) },
-  { id: 's009', t0: 12.36, set: 'hall', cam: (u, t) => [V3(-.7, -2.5, 1.05), V3(-1.4, .3, .65), 32], dof: () => null },
+  { id: 's009', t0: 12.36, set: 'hall', cam: (u, t) => [V3(2.3 - .06 * u, -2.25, 1.3), V3(-2.6, 1.0, .7), 24], dof: () => null },
   { id: 's010', t0: 13.86, set: 'hall', cam: (u, t) => [V3(-.28, .25, .5), V3(-.55, .55, 0), 45], dof: () => ({ focus: .55, aperture: .05 }) },
   { id: 's011', t0: 15.36, set: 'hall', cam: (u, t) => { const a = HALL.anchors.clock; return [a.clone().add(V3(-.6, -.45, .12)), a.clone().add(V3(0, 0, .02)), 60]; },
     dof: (t) => ({ focus: lerp(.76, 1.6, ss(sat((t - 16.0) / .5))), aperture: .06 }) },
@@ -121,6 +122,7 @@ window.renderFrame = t => {
   const S = shotAt(t), tp = poseT(t);
   const set = S.set === 'rewind' ? (t < R1 ? 'hall' : t < R2 ? 'steps' : 'plate') : S.set;
   HALL.show(set === 'hall'); STEPS.show(set === 'steps'); if (set !== 'plate') { (set === 'steps' ? STEPS : HALL).env(); (set === 'steps' ? STEPS : HALL).live(tp); }
+  if (set === 'hall') { HALL.incenseClock && HALL.incenseClock(tp, 15.52); HALL.chalkTally && HALL.chalkTally(14.25, 14.6); }
   KR.robe.show(set === 'hall'); kirVisible(KR.ch, set === 'hall'); KR.ch.o.chest.visible = false;
   for (const s of ['L', 'R']) { KR.ch.o['sleeve' + s].visible = false; KR.ch.o['crop' + s].visible = false; }
   const J = KR.draw(tp);
