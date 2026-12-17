@@ -151,7 +151,7 @@ void KP;
 POSE_LIFE = (who, p, t) => { if (who !== 'K') return p; if (t < 1.0 || win(t, 39.2, 40.75)) return { ...p, shrug: (p.shrug || 0) + .08 * Math.sin(t * 9), lean: p.lean + .03 * Math.sin(t * 9) };   // panting
   if (win(t, 17.5, 19.7)) return { ...p, hr: .006 * Math.sin(t * 37) }; return p; };   // trembling
 const KFACE = t => {
-  const sp = KL.paramsAt(t), gz = kiritoSaccade417(t);
+  const sp = KL.paramsAt(REALT), gz = kiritoSaccade417(t);
   let state = 'serious', open = 1, look = { brow: [.08, 0, .004] }, gaze = gz.gaze * .4, gazeY = gz.gazeY * .4, mouth = null;
   if (t < 1.0 || win(t, T_BACK, 40.75)) { state = 'sad'; look = { brow: [.068, -.022, .004], mouth: 'o', mw: .016, mh: .014 + .01 * Math.abs(Math.sin(t * 9)) }; }   // gasping
   if (win(t, 3.5, 4.4)) { open = 0; look = { brow: [.085, -.01, .004], mouth: 'curve', mw: .03, mc: .014 }; }   // eyes shut, bliss
@@ -201,7 +201,7 @@ const KJt = KR.pose(T_TOUCH), WR = KJt.wrR.clone(); KR.robe.reset && KR.robe.res
   KEYS.AB.push([31.65, ag({ x: bx, y: by, yaw: PI * .8, hp: .05, LH: ear, cL: .8, puL: .4, poleL: [-.2, .9, -.6] }), 'snap'], [T_STEPS, ag({ x: bx, y: by, yaw: PI * .8, hp: .05, LH: ear, cL: .8, puL: .4, poleL: [-.2, .9, -.6] })]);
   const ax = TG.anchors.abbot.x, ay = TG.anchors.abbot.y;   // s027-s028: writing in the yard, facing the gate
   KEYS.AB.push([T_STEPS + .02, ag({ x: ax, y: ay, yaw: PI * .9 }), 'snap'], [DUR, ag({ x: ax, y: ay, yaw: PI * .9 })]); }
-tkPose(AB, 24.3); const ABH = abbotHead(AB), ABF = ABH.clone().add(V3(-.09, .03, -.01));   // the glasses' bridge while she reaches
+tkPose(AB, 24.3); const ABH = abbotHead(AB), ABF = ABH.clone().add(V3(-(R_HEAD * .74 + .035), .03, -.005));   // the bridge of the glasses: on the face surface, not inside the head   // the glasses' bridge while she reaches
 // ---------------------------------------------------------------- Yuna keys (needs the abbot's head)
 const yawA = Math.atan2(ABH.y + .6, ABH.x + .05);
 KEYS.YT = [[0, yBroom()], [4.4, yBroom()], [6.2, yBroom()],
@@ -223,7 +223,7 @@ KEYS.YT = [[0, yBroom()], [4.4, yBroom()], [6.2, yBroom()],
 { const sx = 3.4, sy = -2.4; KEYS.YT.push([40.8, yBroom({ x: sx, y: sy, yaw: PI / 2, lean: .25, hp: .3 }), 'snap']);
   for (let i = 0; i < 5; i++) { const s = i % 2 ? 1 : -1; KEYS.YT.push([41.6 + i * .45, yBroom({ x: sx, y: sy, yaw: PI / 2, lean: .3, hp: .32, twist: s * .25, RHb: [.2, -.1 + s * .1, .9], LHb: [.24, s * .12, .62] }), 'io']); } }
 const yFace = t => {
-  const open = openOf(YL.stateAt(t)); let f = 'normal, level, dash', gaze = [0, 0], blush = 0;
+  const open = openOf(YL.stateAt(REALT)); let f = 'normal, level, dash', gaze = [0, 0], blush = 0;
   if (win(t, 9.5, 13.46)) f = open ? 'normal, level, talk' : 'normal, level, smile';
   if (win(t, 13.46, 17.33)) { f = 'normal, level, dash'; gaze = [0, -.5]; }
   if (win(t, 20.0, 23.48)) { f = 'normal, level, dash'; gaze = [.4, -.2]; }
@@ -298,11 +298,16 @@ TS.cableCar(0, { show: false });
 let U600 = 0; { let best = 1e9; for (let i = 0; i <= 400; i++) { const u = i / 400, c = TS.cableCar(u, { show: false }); const d = Math.hypot(c.pos.x - SP600.pos.x, c.pos.y - SP600.pos.y); if (d < best) { best = d; U600 = u; } } }
 const carU = t => U600 - .004 + (t - T_STEPS) * .0016;
 let CARNOW = null;
+// the carved "600" on that step's riser (c07_s022 anchor 7), and a warm key for the profile bow (s007 read against the dark door)
+{ const h0 = SP600.heading, dn = V3(-Math.cos(h0), -Math.sin(h0), 0), pl = new THREE.Mesh(new THREE.PlaneGeometry(1.1, .17), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false,
+    map: texCanvas(256, 64, (c, W, H) => { c.font = '900 50px "DejaVu Sans", Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = 'rgba(40,36,30,.5)'; c.fillText('600', W / 2 + 3, H / 2 + 4); c.fillStyle = '#f6f3ea'; c.fillText('600', W / 2, H / 2); }) }));
+  pl.position.copy(SP600.pos).addScaledVector(dn, (SP600.run || .4) / 2 + .01).add(V3(0, 0, -(SP600.rise || .2) / 2)); pl.up.set(0, 0, 1); pl.lookAt(pl.position.clone().add(dn)); pl.userData.noCollide = true; TS.group.add(pl); }
+const KEYL = new THREE.PointLight(0xffd8a8, 0, 5, 1.2); scene.add(KEYL);
 tkInk2(scene);
 // ---------------------------------------------------------------- shots
 const yHead = a => yunaHead(a);
 const SH = [
-  { id: 's001', t0: 0, set: 'gate', cam: () => TG.cams.stairUp },
+  { id: 's001', t0: 0, set: 'gate', cam: () => [V3(-3.6, -1.35, -.45), V3(-.65, .1, 1.9), 28] },
   { id: 's002', t0: 1.4, set: 'gate', cam: () => [V3(-2.5, -.75, .02), V3(-.95, .1, .12), 35], dof: { focus: V3(-.7, .05, .05), aperture: .05 } },
   { id: 's003', t0: 2.9, set: 'gate', cam: u => { const hd = kHead(); return [V3(.6, -.75, 1.62), hd.clone().add(V3(0, 0, -.06)), lerp(52, 60, eio(u / 1.5))]; }, dof: { focus: 'kirito', aperture: .06 } },
   { id: 's004', t0: 4.4, set: 'gate', cam: u => { const hd = yHead(YT); return [V3(-.8, .12, 1.56), hd.clone().add(V3(0, 0, -.06)), 42]; }, dof: { focus: 'yuna', aperture: .07 }, hideK: true },
@@ -322,7 +327,7 @@ const SH = [
   { id: 's020', t0: 29.38, set: 'ramen', cam: () => [V3(2.85, 2.65, 1.55), V3(4.2, 1.45, 1.22), 30], dof: { focus: 'napkin', aperture: .02 } },
   { id: 's021a', t0: 30.88, set: 'grandpa', cam: u => [V3(lerp(3.4, 3.15, eio(u / 1.2)), lerp(6.9, 6.2, eio(u / 1.2)), 1.45), V3(2.4, 3.55, 1.05), 35], dof: { focus: 'gp', aperture: .02 } },
   { id: 's021b', t0: T_PHONE, set: 'gate', cam: () => { const hd = abbotHead(AB), f = V3(Math.cos(PI * .8), Math.sin(PI * .8), 0); return [hd.clone().addScaledVector(f, .6).add(V3(-f.y * .7, f.x * .7, .02)), hd.clone().add(V3(-f.y * .12, f.x * .12, -.05)), 45]; }, dof: { focus: 'abbot', aperture: .025 } },
-  { id: 's022', t0: T_STEPS, set: 'steps', cam: () => { const c = CARNOW, sp = SP600.pos; return [sp.clone().add(V3(-26, -55, 24)), c.pos.clone().lerp(sp, .55), 26]; } },
+  { id: 's022', t0: T_STEPS, set: 'steps', cam: () => { const c = CARNOW, sp = SP600.pos; return [sp.clone().add(V3(-11, -24, 10)), sp.clone().add(V3(0, 0, 1)).lerp(c.pos, .45), 30]; } },
   { id: 's023', t0: 34.71, set: 'steps', cam: (u, t) => { const hd = yHead(YC), c = CARNOW; const n = c.window.clone().sub(c.seat).setZ(0).normalize(), f = c.sign.clone().sub(c.seat).setZ(0).normalize(); return [hd.clone().addScaledVector(f, .7).addScaledVector(n, .28).add(V3(0, 0, -.02)), hd.clone().add(V3(0, 0, -.04)), 40]; }, dof: { focus: 'yc', aperture: .05 } },
   { id: 's024', t0: 36.21, set: 'steps', cam: () => { const sp = SP600.pos; return [sp.clone().add(V3(-120, -170, 40)), sp.clone().add(V3(40, 25, 30)), 30]; } },
   { id: 's025', t0: T_BACK, set: 'steps', cam: () => { const sg = CARNOW.sign, hd = yHead(YC), jb = JUICE.position.clone(); const f = sg.clone().sub(CARNOW.seat).setZ(0).normalize(); const n = CARNOW.window.clone().sub(CARNOW.seat).setZ(0).normalize(); return [jb.clone().addScaledVector(f, -.3).addScaledVector(n, .08).add(V3(0, 0, .1)), jb.clone().lerp(sg, .45), 24]; }, dof: { focus: 'sign', aperture: .02 } },
@@ -330,6 +335,14 @@ const SH = [
   { id: 's027', t0: 40.71, set: 'gate', cam: () => { const sp = abbotScrollPoint(AB), n = AB.o.sheet.getWorldDirection(V3()); return [sp.clone().addScaledVector(n, -.48).add(V3(0, 0, .03)), sp, 45]; }, dof: { focus: 'scroll', aperture: .05 } },
   { id: 's028', t0: 42.21, set: 'gate', cam: (u) => [V3(13.5, -1.5, 3.2), V3(.5, -.6, 1.3), lerp(28, 27, u / 1.5)] },
 ];
+// RETIME to the tightened narration (lead 2026-12-17: cut on the voice): [new start, shot, old start, speed]. The scene's keys, events and
+// cameras are written on the old shot clock (yml t0s); each shot plays an old window at `speed` so every cut lands on its sentence.
+let REALT = 0;
+const WARP = [[0, 's001', .4, 1], [.9, 's002', 1.75, 1], [1.61, 's003', 2.9, .84], [3.4, 's004', 4.4, 1], [4.5, 's005', 5.8, 1], [5.3, 's006', 6.6, 1], [6.0, 's007', 8.0, .577],
+  [8.6, 's008', 9.5, .815], [13.46, 's010', 13.46, 1], [15.21, 's011', 15.21, 1], [17.33, 's012', 17.33, 1], [19.7, 's013', 19.7, 1], [21.98, 's015', 21.98, 1], [22.86, 's016', 23.55, 1],
+  [23.69, 's017', 25.1, 1], [24.9, 's018', 26.9, 1], [25.88, 's019', 27.88, .877], [27.59, 's020', 29.38, .79], [29.48, 's021a', 30.88, .5], [31.9, 's021b', 32.1, .86],
+  [33.3, 's022', 33.31, 1], [34.27, 's023', 34.71, 1], [35.0, 's024', 36.21, 1], [35.71, 's025', 37.71, 1], [37.21, 's026', 39.21, .893], [38.89, 's027', 40.71, .735], [40.93, 's028', 42.21, .54]];
+const warpAt = tr => { let e = WARP[0]; for (const x of WARP) if (tr >= x[0] - 1e-6) e = x; return { id: e[1], o0: e[2], old: e[2] + (tr - e[0]) * e[3] }; };
 const shotAt = t => { let s = SH[0]; for (const x of SH) if (t >= x.t0 - 1e-6) s = x; return s; };
 // ---------------------------------------------------------------- 2D: the green cartoon cloud, the paper flap, leaves wipe
 function greenCloud(x, y, s, age) { if (age < 0) return; const k = eo(age / .25), r = 34 * PXS * s * k, rise = age * 70 * PXS * s; g.save(); g.globalAlpha = sat(1.6 - age * .9);
@@ -346,9 +359,10 @@ function leavesWipe(u) { if (u <= 0) return; const r = rng(7340); g.save(); for 
   g.save(); g.translate(x, y); g.rotate(u * 9 + i); g.fillStyle = ['#d8462a', '#e86a2a', '#b8302a', '#f0a040'][i % 4]; g.beginPath(); for (let k = 0; k < 5; k++) { const a = k * PI * 2 / 5 - PI / 2; g.lineTo(Math.cos(a) * s, Math.sin(a) * s); g.lineTo(Math.cos(a + PI / 5) * s * .45, Math.sin(a + PI / 5) * s * .45); } g.closePath(); g.fill(); g.strokeStyle = 'rgba(60,20,10,.6)'; g.lineWidth = 1.5 * PXS; g.stroke(); g.restore(); }
   g.restore(); }
 // ---------------------------------------------------------------- frame
-window.renderFrame = t => {
+window.renderFrame = tReal => {
+  REALT = tReal; const WE = warpAt(tReal), t = WE.old;   // the story clock (all keys) runs on the shot's old window; voices stay on the real clock
   cache.clear();
-  const S = shotAt(t), u = t - S.t0, steps = S.set === 'steps';
+  const S = SH.find(x => x.id === WE.id), u = t - WE.o0, steps = S.set === 'steps';
   const flash = S.set === 'ramen' || S.set === 'grandpa';
   TG.show(!steps && !flash); TS.show(steps); RS.show(S.set === 'ramen'); GH.show(S.set === 'grandpa');
   if (steps) { TS.env(); TS.live(t); } else if (S.set === 'ramen') { RS.env(); RS.postcard(0); RS.wipe(0); RS.live(t); } else if (S.set === 'grandpa') { GH.env(); GH.shoji(1); GH.night(0); GH.tv(0); GH.live(t); } else { TG.env(); TG.door(doorU(t), 0); }
@@ -370,7 +384,7 @@ window.renderFrame = t => {
   if (S.set === 'ramen') { placeEK(CF, FLA.CF[0], FLA.CF[1], FLA.CF[2]); poseChar(CF, t); } if (S.set === 'grandpa') { placeEK(GP, FLA.GP[0], FLA.GP[1], FLA.GP[2]); poseChar(GP, t); }
   PLAQ.visible = S.set === 'ramen'; RCPT.visible = S.id === 's019'; if (RCPT.visible) { RCPT.position.copy(YC.o.glR.getWorldPosition(V3())).add(V3(-.03, 0, .1)); RCPT.rotation.set(PI / 2, 0, -PI / 2); }
   NAPK.visible = S.id === 's020'; if (NAPK.visible) { NAPK.position.copy(CF.o.glL.getWorldPosition(V3())).add(V3(0, 0, .03)); NAPK.rotation.set(-.9, 0, FLA.CF[2] + PI / 2); }
-  AB.eyes = win(t, 22.3, 22.6) ? 'calm' : 'calm'; AB.glint = win(t, 22.35, 22.75) ? sat(1 - Math.abs(t - 22.55) / .2) : 0; AB.mouth = openOf(AL.stateAt(t)) ? 'talk' : win(t, 25.9, 27) || win(t, 24.1, 24.6) ? 'smile' : null; AB.open = openOf(AL.stateAt(t));
+  AB.eyes = win(t, 22.3, 22.6) ? 'calm' : 'calm'; AB.glint = win(t, 22.35, 22.75) ? sat(1 - Math.abs(t - 22.55) / .2) : 0; AB.mouth = openOf(AL.stateAt(REALT)) ? 'talk' : win(t, 25.9, 27) || win(t, 24.1, 24.6) ? 'smile' : null; AB.open = openOf(AL.stateAt(REALT));
   AB.writing = win(t, 20.5, 21.4) || win(t, 24.6, 26.7) ? 0 : 1; AB.ink = .3 + .5 * sat((t - 18) / 25); AB.scroll = !win(t, T_PHONE - .5, T_STEPS); AB.gaze = win(t, 25.0, 26.7) ? [.2, -.6] : [0, .3];
   tkPose(AB, t); tkShow(AB, !steps && !flash);
   // props
@@ -385,6 +399,7 @@ window.renderFrame = t => {
   JUICE.visible = (steps && S.id !== 's024') || win(t, T_BACK, 40.71); if (JUICE.visible) { const hd = steps ? YC.o.glL.getWorldPosition(V3()) : YT.o.glL.getWorldPosition(V3()); JUICE.position.copy(hd).add(V3(0, 0, .03)); JUICE.rotation.set(0, 0, steps ? HOME.YC[1] : PI);
     const sq = S.id === 's025' ? 1 - .35 * sat((t - 38.3) / .5) : 1; JUICE.userData.box.scale.set(1, sq, 1); }
   PHONE.visible = S.id === 's021b' || (S.id === 's021a' && t > 31.95); if (S.id === 's021a' && PHONE.visible) { PHONE.position.copy(GP.o.glR.getWorldPosition(V3())).add(V3(0, 0, .04)); PHONE.rotation.set(0, 0, PI / 2); } else if (PHONE.visible) { PHONE.position.copy(AB.o.glL.getWorldPosition(V3())).lerp(abbotHead(AB), .25); PHONE.rotation.set(0, 0, PI * .8 + PI / 2); }
+  KEYL.intensity = S.id === 's007' ? 3.5 : 0; if (S.id === 's007') KEYL.position.copy(kHead()).add(V3(-.2, -1.3, .3));
   // camera
   let [p, q, lens] = S.cam(u, t);
   if (S.id === 's011' && t > T_FALL && t < T_FALL + .3) p = p.clone().add(V3(0, 0, .01 * Math.sin(t * 90)));
@@ -413,5 +428,24 @@ window.renderFrame = t => {
   if (S.id === 's026') { tagAt(); if (kFront) { const sp = S2(khw(-.16, .1, .03)); ST.sweatDrop(sp[0] + 14 * kR, sp[1], .9 * kR, t - 39.21, 40 * PXS * kR); } }
   if (S.id === 's028') { tagAt(); leavesWipe((t - 43.1) / .6); }
 };
-window.renderFrame(0); window.DUR = DUR; ST.ready.then(() => { window.READY = true; });
+// ---------------------------------------------------------------- motion QA (rule 5): set globalThis.QA417 = true; every 1/6 s it renders the frame and logs
+// QA lines: BODY_THROUGH (a wrist, elbow or forearm point inside another actor's head sphere or torso capsule), SET_THROUGH (a wrist or head
+// inside a set collider), and the solver's residual penetrations (SceneCollision.report).
+function qa417() {
+  const segPt = (p, a, b) => { const ab = b.clone().sub(a), k = clamp(p.clone().sub(a).dot(ab) / Math.max(1e-9, ab.lengthSq()), 0, 1); return a.clone().addScaledVector(ab, k); };
+  const ev = [];
+  for (let f = 0; f <= Math.floor(DUR * 6); f++) { const tr = f / 6; window.renderFrame(tr); const t = warpAt(tr).old;
+    const A = [];
+    if (KR.ch.o.head.visible !== false && KR.ch.o.head.parent && KR.ch.o.head.parent.visible !== false) A.push({ id: 'K', W: KR.pose(t), sc: 1 });
+    for (const [id, a, sc] of [['YT', YT, .95], ['YC', YC, .95], ['AB', AB, .74]]) if (a.root.visible && a.W) A.push({ id, W: a.W, sc });
+    for (const a of A) for (const b of A) { if (a === b) continue;
+      for (const sd of ['L', 'R']) { const pts = [a.W['wr' + sd], a.W['el' + sd], a.W['el' + sd].clone().lerp(a.W['wr' + sd], .5)];
+        for (const p of pts) { const ph = R_HEAD * b.sc * 1.02 - p.distanceTo(b.W.hc), pt = .15 * b.sc - p.distanceTo(segPt(p, b.W.hip, b.W.neck));
+          if (ph > .02) ev.push([tr, a.id + sd, 'BODY_THROUGH', b.id + '.head', ph.toFixed(3)]); if (pt > .03) ev.push([tr, a.id + sd, 'BODY_THROUGH', b.id + '.torso', pt.toFixed(3)]); } } }
+    try { for (const x of SceneCollision.report({ allowCollisionPairs: [] })) ev.push([tr, x.a + '.' + x.part, 'SOLVER', x.b + '.' + x.bpart, (+x.pen).toFixed(3)]); } catch (e) { }
+    try { const boxes = SceneCollision.boxes ? SceneCollision.boxes() : []; for (const a of A) for (const k of ['wrL', 'wrR', 'hc']) { const p = a.W[k]; if (boxes.some(bx => bx.isBox3 && bx.clone().expandByScalar(-.04).containsPoint(p))) ev.push([tr, a.id + '.' + k, 'SET_THROUGH', '', '']); } } catch (e) { } }
+  console.log('QA417 events', ev.length); const byShot = {}; for (const e of ev) { const id = warpAt(e[0]).id + ' ' + e[2] + ' ' + e[1] + '>' + e[3]; (byShot[id] = byShot[id] || []).push(e[0]); }
+  for (const k in byShot) console.log('QA417', k, 'frames', byShot[k].length, 't', byShot[k][0].toFixed(2) + '-' + byShot[k][byShot[k].length - 1].toFixed(2));
+}
+window.renderFrame(0); window.DUR = DUR; ST.ready.then(() => { if (globalThis.QA417) setTimeout(() => { qa417(); window.READY = true; }, 10); else window.READY = true; });
 }
