@@ -55,13 +55,17 @@ NARRATOR: You are five. You nod. There is cake.
 ACTION (2 s): the father kneels in front of little Kirito and winks, slow and smooth, with a sparkle. Little Kirito tries it: both eyes squeeze shut, his whole face crumples. SFX: a sparkle "ting", a squeak.
 DIALOGUE (Father): Lesson two. The wink.
 NARRATOR: You practise for a week. You can only do both eyes at once.
-NARRATOR: By the time you are ten, there is no cake.
-ACTION (2 s): same flat, cooler light. In a time-lapse the cakes on the table are replaced by bills, the coat hooks empty one by one. The father, older, talks on two phones at once. Little Kirito, ten, eats alone. SFX: a clock ticking fast, phones buzzing.
-NARRATOR: Every one of them left. Every one of them had been told she was the only one.
-NARRATOR: You learn one lesson from your father.
-NARRATOR: The opposite of everything he says.
-ACTION (2 s): match cut on the spoon: ten-year-old Kirito's spoon becomes nineteen-year-old Kirito's scrubbing brush. He stands at a sink in a ramen shop, white apron over the purple hoodie, paper cap, scrubbing a mountain of bowls. Steam everywhere. SFX: water, clinking bowls.
-NARRATOR: Nine years later, you have one rule of your own.
+ACTION (2 s): the hallway at night. The father in sunglasses, a suitcase in one hand, a comb in the other. A red sports car honks outside. He ruffles little Kirito's hair. SFX: a zipper, a car horn.
+DIALOGUE (Father): That's it, son. I'm off.
+DIALOGUE (Father): From now on, I live for myself.
+NARRATOR: He leaves you a comb and your grandfather's phone number.
+ACTION (2 s): little Kirito at the window in his tiny purple hoodie, palm pressed to the glass, watching the red tail lights shrink into the rain. SFX: an engine fading, rain on glass.
+DIALOGUE (Little Kirito): Dad, I'll be just like you.
+NARRATOR: Your grandfather raises you after that.
+ACTION (2 s): time-lapse in grandpa's bonsai house: little Kirito grows taller at the same low table, the comb sits untouched in a drawer, the bonsai grows a little. SFX: a clock ticking fast, wind chimes.
+NARRATOR: You keep that promise for fourteen years. Exactly backwards.
+ACTION (2 s): match cut on the comb: it becomes nineteen-year-old Kirito's scrubbing brush. He stands at a sink in a ramen shop, white apron over the purple hoodie, paper cap, scrubbing a mountain of bowls. Steam everywhere. SFX: water, clinking bowls.
+NARRATOR: Your father has many girlfriends. You have one rule.
 NARRATOR: Not many. Not one. None.
 
 ## Chunk 3 — Forty-seven escapes (1:35–2:25)
