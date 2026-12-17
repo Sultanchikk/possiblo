@@ -50,11 +50,11 @@ function compose417dof(w,h){
   // a 24-tap golden-angle gather; a tap counts only if its own CoC covers the distance (no sharp-on-blur halos); the in-focus pixel stays crisp.
   const dofPass=new ShaderPass({
     uniforms:{tDiffuse:{value:null},depthMap:{value:normals.depthTexture},px:{value:new THREE.Vector2(1/w,1/h)},
-      focus:{value:2},aperture:{value:0},maxBlur:{value:14},near:{value:.1},far:{value:100},res:{value:h}},
+      focus:{value:2},aperture:{value:0},maxBlur:{value:14},backOnly:{value:1},near:{value:.1},far:{value:100},res:{value:h}},
     vertexShader:`varying vec2 vUv; void main(){ vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-    fragmentShader:`varying vec2 vUv; uniform sampler2D tDiffuse,depthMap; uniform vec2 px; uniform float focus,aperture,maxBlur,near,far,res;
+    fragmentShader:`varying vec2 vUv; uniform sampler2D tDiffuse,depthMap; uniform vec2 px; uniform float focus,aperture,maxBlur,backOnly,near,far,res;
     float lin(vec2 uv){ float d=texture2D(depthMap,uv).x; float z=d*2.-1.; return 2.*near*far/(far+near-z*(far-near)); }
-    float coc(float z){ return clamp(aperture*abs(1./focus-1./z)*res,0.,maxBlur); }
+    float coc(float z){ float d=1./focus-1./z; if(backOnly>.5) d=max(d,0.); return clamp(aperture*abs(d)*res,0.,maxBlur); }   // user 2026-12-17: blur only BEHIND the focus plane (never the face or anything in front)
     void main(){
       vec3 c0=texture2D(tDiffuse,vUv).rgb; float z0=lin(vUv), r0=coc(z0);
       if(aperture<=0.||r0<.6){ gl_FragColor=vec4(c0,1.); return; }
@@ -71,7 +71,7 @@ function compose417dof(w,h){
   fx.addPass(new OutputPass());
   const black=flatM('#000000'), backdrop=hex('#000000');
   return (t,speed,dof)=>{
-    dofPass.uniforms.aperture.value=dof?dof.aperture:0; if(dof){dofPass.uniforms.focus.value=dof.focus; dofPass.uniforms.maxBlur.value=(dof.max??14)*h/720;} dofPass.uniforms.near.value=cam.near; dofPass.uniforms.far.value=cam.far;
+    dofPass.uniforms.aperture.value=dof?dof.aperture:0; if(dof){dofPass.uniforms.focus.value=dof.focus; dofPass.uniforms.backOnly.value=dof.front?0:1; dofPass.uniforms.maxBlur.value=(dof.max??14)*h/720;} dofPass.uniforms.near.value=cam.near; dofPass.uniforms.far.value=cam.far;
     const bg=scene.background, fog=scene.fog, hidden=[], darkened=[];
     scene.background=null;scene.fog=null;gl.setClearColor(0,0);
     // Include actor depth as a transparent-black occluder for architecture edges.
