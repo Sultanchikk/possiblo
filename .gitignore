@@ -13,3 +13,6 @@ proto/web3d/out/
 # renders and previews stay out of git
 *.mp4
 _previews/
+
+# Bandai Namco Research Motion Dataset clips: CC BY-NC 4.0 (non-commercial), test only, never in a film (user 2026-12-17)
+proto/web3d/scenes/data/mocap_bn_*.js

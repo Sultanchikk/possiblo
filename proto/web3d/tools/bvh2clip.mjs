@@ -25,16 +25,20 @@ const mul = (a, b) => { const r = new Array(9).fill(0); for (let r0 = 0; r0 < 3;
 const rot = (ax, deg) => { const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
   return ax === 'X' ? [1, 0, 0, 0, c, -s, 0, s, c] : ax === 'Y' ? [c, 0, s, 0, 1, 0, -s, 0, c] : [c, -s, 0, s, c, 0, 0, 0, 1]; };
 const app = (m, v) => [m[0] * v[0] + m[1] * v[1] + m[2] * v[2], m[3] * v[0] + m[4] * v[1] + m[5] * v[2], m[6] * v[0] + m[7] * v[1] + m[8] * v[2]];
+// other skeletons' joint names -> the CMU names used below (Bandai Namco Research Motion Dataset: UpperLeg_L, Chest, ...)
+const ALIAS = { UpperLeg_L: 'LeftUpLeg', LowerLeg_L: 'LeftLeg', Foot_L: 'LeftFoot', Toes_L: 'LeftToeBase', UpperLeg_R: 'RightUpLeg', LowerLeg_R: 'RightLeg', Foot_R: 'RightFoot', Toes_R: 'RightToeBase',
+  UpperArm_L: 'LeftArm', LowerArm_L: 'LeftForeArm', Hand_L: 'LeftHand', UpperArm_R: 'RightArm', LowerArm_R: 'RightForeArm', Hand_R: 'RightHand', Chest: 'Spine1', Neck: 'Neck1' };
+const BN = joints.some(j => j.name === 'UpperLeg_L');   // aliases only for that skeleton (CMU has its own Neck and Neck1)
 const raw = [];
 for (let f = 0; f < nF; f++) {
   const vals = tok.slice(i + f * nCh, i + (f + 1) * nCh).map(Number); let k = 0; const W = {};
   for (const j of joints) {
     let R = [1, 0, 0, 0, 1, 0, 0, 0, 1], P = [...j.off];
     for (const c of j.ch) { const v = vals[k++]; if (c.endsWith('position')) P['XYZ'.indexOf(c[0])] = v; else R = mul(R, rot(c[0], v)); }
-    if (j.parent) { const pw = W[j.parent.name]; const o = app(pw.R, j.off); W[j.name] = { R: mul(pw.R, R), P: [pw.P[0] + o[0], pw.P[1] + o[1], pw.P[2] + o[2]] }; }
+    if (j.parent) { const pw = W[j.parent.name]; const o = app(pw.R, P); /* P = OFFSET, or the position channels when the joint has them */ W[j.name] = { R: mul(pw.R, R), P: [pw.P[0] + o[0], pw.P[1] + o[1], pw.P[2] + o[2]] }; }
     else W[j.name] = { R, P };
   }
-  const o = {}; for (const n in W) o[n] = [W[n].P[2], W[n].P[0], W[n].P[1]];   // BVH (x, y up, z fwd) -> film (x fwd, y left, z up)
+  const o = {}; for (const n in W) o[(BN ? ALIAS[n] : null) ?? n] = [W[n].P[2], W[n].P[0], W[n].P[1]];   // BVH (x, y up, z fwd) -> film (x fwd, y left, z up)
   raw.push(o);
 }
 // ---- resample to 30 fps, cut
@@ -45,7 +49,10 @@ let F = []; for (let t = t0; t <= t1 + 1e-9; t += 1 / fps) { const x = t / dt, a
 const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 const leg = F.reduce((s, o) => s + (d(o.LeftUpLeg, o.LeftLeg) + d(o.LeftLeg, o.LeftFoot) + d(o.RightUpLeg, o.RightLeg) + d(o.RightLeg, o.RightFoot)) / 2, 0) / F.length;
 const S = .8 / leg;
-const face0 = (() => { const o = F[0], l = o.LeftUpLeg, r = o.RightUpLeg, y = [l[0] - r[0], l[1] - r[1]]; return Math.atan2(-y[0], y[1]); })();   // forward = left-axis rotated -90 deg
+// facing: the travel direction when the take travels (a start pose can be turned), else the hip line of frame 0
+const travel = [F.at(-1).Hips[0] - F[0].Hips[0], F.at(-1).Hips[1] - F[0].Hips[1]], moving = Math.hypot(...travel) * S > 1 && !opt.loop;
+const faceHip = (() => { const o = F[0], l = o.LeftUpLeg, r = o.RightUpLeg, y = [l[0] - r[0], l[1] - r[1]]; return Math.atan2(-y[0], y[1]); })();   // forward = left-axis rotated -90 deg
+const face0 = moving ? Math.atan2(travel[1], travel[0]) : faceHip;
 const c = Math.cos(-face0), s = Math.sin(-face0), h0 = F[0].Hips;
 let floor = Infinity; for (const o of F) floor = Math.min(floor, o.LeftFoot[2], o.RightFoot[2], o.LeftToeBase[2], o.RightToeBase[2]);
 const tr = p => { const x = (p[0] - h0[0]) * S, y = (p[1] - h0[1]) * S; return [x * c - y * s, x * s + y * c, (p[2] - floor) * S]; };
