@@ -15,6 +15,13 @@ function monkKirito417(home) {   // Kirito's main model on the shared rig (tkAct
     return J; }; }, { id: 'K', home });
   K.face = 'idle'; K.seat = false; return K;
 }
+function monkKiritoRobe417(home) {   // Kirito in his c01 novice robe (characters/kirito_robe417.js, include it and src/animation/Robe417.js); K.pose(t) -> world J
+  const K = { id: 'K', face: 'idle', seat: false, root: new THREE.Group(), scale: 1 };
+  HOME.K = [home[0].clone(), home[1]]; K.root.position.copy(home[0]);
+  K.KR = kiritoRobe417(() => K.face, { legs: () => K.seat ? 'cross' : 'stand' });
+  K.pose = t => { HOME.K[0].copy(K.root.position); const J = K.KR.draw(t); K.W = J; K.J = J; return J; };
+  return K;
+}
 function monkStage417(w, h) {   // the study stage + the hall417 light rig; returns the grade (compose417)
   K_BLIND = false; K_BAND = false; CALM = 1;
   scene.background = hex('#1d1a18'); scene.fog = new THREE.Fog(hex('#1d1a18'), 14, 30);
@@ -43,7 +50,7 @@ function castStudyMonk417(cfg) {
   const grade = monkStage417(w, h); globalThis.STUDY_GRADE = grade;
   const H = cfg.height || 1.75, sep = Math.max(.75, .45 + H * .32);
   const yawFor = t => t < 1 ? -Math.PI / 2 : t < 2 ? -Math.PI / 2 + .8 : t < 3 ? 0 : t < 4 ? Math.PI / 2 : -Math.PI / 2;
-  const K = monkKirito417([V3(-sep, 0, 0), -Math.PI / 2]);
+  const K = cfg.robeKirito ? monkKiritoRobe417([V3(-sep, 0, 0), -Math.PI / 2]) : monkKirito417([V3(-sep, 0, 0), -Math.PI / 2]);
   const C = cfg.make([V3(sep, 0, 0), -Math.PI / 2]);
   const stand = tkAt(0), walkStart = 7.0;
   const keysFor = (a, extra) => {
@@ -69,7 +76,7 @@ function castStudyMonk417(cfg) {
     const st = t < 5 ? 'neutral' : t < 6 ? 'intent' : t < 7 ? 'recoil' : 'neutral';
     K.face = t >= 5 && t < 6 ? 'angry' : t >= 6 && t < 7 ? 'surprised' : 'idle';
     cfg.face && cfg.face(C, st, t);
-    const KW = tkPose(K, t), CW = tkPose(C, t);
+    const KW = K.pose ? K.pose(t) : tkPose(K, t), CW = tkPose(C, t);
     if (t < 4) look(V3(0, -2.4 - H * 1.25, H * .6), V3(0, 0, H * .5), 32);
     else if (t < 7) { const hc = cfg.head ? cfg.head(C, CW) : CW.hc; const side = t < 5 ? .55 : t < 6 ? .25 : -.35;
       const k = C.scale || 1; look(hc.clone().add(ap(CW.Mh, 1.3 * k, side * k, .03 * k)), hc.clone().add(V3(0, 0, -.06 * k)), 40); }

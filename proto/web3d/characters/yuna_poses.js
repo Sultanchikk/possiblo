@@ -77,9 +77,10 @@ function yunaHug(a, KJ, e = {}) {
   const T = yuLocal(a, Tw), fl = yuLocal(a, KJ.hc.clone().add(fw)).sub(yuLocal(a, KJ.hc)); kp.yaw = Math.atan2(fl.y, fl.x) - .12; kp.hyw = .05;
   yuPlaceHead(a, kp, T);
   // wrists cross on his chest: her left hand to his right chest, her right hand to his left chest (left arm on top)
-  // her right arm over his left shoulder, the forearm across his upper chest; her left arm around his left side, the hand on his left chest
-  yuWorldHand(a, kp, 'R', KJ.neck.clone().addScaledVector(fw, .15).addScaledVector(left, -.03).addScaledVector(up, -.12));
-  yuWorldHand(a, kp, 'L', KJ.neck.clone().addScaledVector(fw, .15).addScaledVector(left, .12).addScaledVector(up, -.2));
+    // the forearms cross in an X on his chest: the right one runs down from his left shoulder to his sternum, the left one comes up from
+  // outside his left arm and lies over it, the hand on his left chest
+  yuWorldHand(a, kp, 'R', KJ.neck.clone().addScaledVector(fw, .15).addScaledVector(left, .0).addScaledVector(up, -.2));
+  yuWorldHand(a, kp, 'L', KJ.neck.clone().addScaledVector(fw, .18).addScaledVector(left, .1).addScaledVector(up, -.07));
   kp.poleR = [-.2, -.3, 1]; kp.poleL = [0, .7, -.4]; kp.cL = .35; kp.cR = .35; kp.prL = -1.1; kp.prR = -1.1; kp.wfL = 0; kp.wfR = 0;
   delete kp._hip; return kp;
 }

@@ -30,7 +30,7 @@ function monkStyle417(seed) {
     brow: age > .7 ? 'bushy' : pick(['thin', 'thick', 'thin', 'arched']), eyeR: .016 + r() * .008, eyeX: .058 + r() * .016, nose: pick(['none', 'tick', 'bulb', 'tick']),
     mouthW: .022 + r() * .016, mouth0: pick(['line', 'smile', 'line', 'frown']), glasses: r() < .34 ? pick(['round', 'oval']) : null, frame: pick(['#c9a54a', '#b8bcc4']),
     mole: r() < .3 ? [(r() - .5) * .14, -.03 - r() * .06] : null, lines: age > .45 ? 1 + Math.floor((age - .45) * 6) : 0,
-    slump: age > .6 ? (age - .6) * .9 : 0, robe: ['#8f939b', '#979790', '#8a8f99', '#9a958c', '#868b93', '#93968f'][Math.floor(r() * 6)], robeSeed: 500 + seed };
+    slump: age > .6 ? (age - .6) * .9 : 0, robe: ['#a4a7ad', '#7f848d', '#9d978c', '#8b9098', '#b0aca2', '#767a82', '#969b92', '#8a847a'][seed % 8], robeSeed: 500 + seed };   // robe: a distinct grey per seed (warm / cool, light / dark) so the rows separate
 }
 const MONK_FACE = () => [flatM('#f6f1ea'), flatM('#0a080c'), flatM('#e8e1d4'), flatM('#3a2d2a'), flatM('#5a4a52')];   // 0 white, 1 ink, 2 cream lines, 3 mouth inside, 4 muted (nose, mole)
 function monkFace417(mesh, S, st) {
@@ -125,7 +125,7 @@ function monkExtra417(id, seed = 0, opt = {}) {
       o['ft' + s] = mk.oval(.105, .045, .04, skin, .85, null, [.046, 0, -.03]);
     }
     const before = new Set(scene.children);
-    o.robe = robe417({ o }, { base: S.robe, shade: '#474b55', mid: '#6b6f79', trim: '#2f3239', inner: '#d4d0c4', rope: '#3d4048', beads: null, seed: S.robeSeed, length: .95 });
+    o.robe = robe417({ o }, { base: S.robe, shade: '#474b55', mid: '#6b6f79', trim: '#1c1e23', inner: '#d4d0c4', rope: '#26282e', beads: null, seed: S.robeSeed, length: .95 });
     o.robeG = new THREE.Group(); for (const c of scene.children.slice()) if (!before.has(c)) o.robeG.add(c); scene.add(o.robeG);   // the robe lifts as one piece in the hop
     return (J, t) => {
       const Jm = monkJoints417(a, t); Object.assign(J, Jm);
@@ -138,7 +138,17 @@ function monkExtra417(id, seed = 0, opt = {}) {
         segPlace(o['tg' + s], J['hj' + s], J['kn' + s]); segPlace(o['sh' + s], J['kn' + s], J['an' + s]);
         place(o['ft' + s], J['an' + s].clone().add(V3(0, 0, -.022)), tkFeetBasis(J)); o['ft' + s].visible = !a.seated;
       }
-      const dz = monkHop417(a.hops, t).dz; o.robe.update(dz ? monkJoints417(a, t, true) : J, t, f => monkJoints417(a, f, true)); o.robeG.position.z = dz;
+      const { dz, air } = monkHop417(a.hops, t);
+      if (air > .02) {   // airborne: the skirt falls from the seated drape toward a standing hang (solved on a body lifted to standing height, blended by air)
+        const UP = .55, up = J2 => { const W = {}; for (const k in J2) W[k] = J2[k] && J2[k].isVector3 && k !== 'fdir' ? J2[k].clone().add(V3(0, 0, UP)) : J2[k]; return W; };
+        o.robe.update(up(monkJoints417(a, t, true)), t, f => up(monkJoints417(a, f, true)));
+        const P0 = o.robe.parts.skirt.geometry.attributes.position, B = Float32Array.from(P0.array);
+        o.robe.update(monkJoints417(a, t, true), t, f => monkJoints417(a, f, true));
+        const A = P0.array, w = ss(air) * .85;
+        for (let i = 0; i < A.length; i += 3) { A[i] = lerp(A[i], B[i], w); A[i + 1] = lerp(A[i + 1], B[i + 1], w); A[i + 2] = Math.max(lerp(A[i + 2], B[i + 2] - UP, w), .006 - dz); }
+        P0.needsUpdate = true; o.robe.parts.skirt.geometry.computeVertexNormals(); o.robe.parts.skirt.geometry.computeBoundingSphere();
+      } else o.robe.update(dz ? monkJoints417(a, t, true) : J, t, f => monkJoints417(a, f, true));
+      o.robeG.position.z = dz;
       return J;
     };
   }, { id, home: opt.home, keys: opt.keys, scale: opt.scale ?? S.scale });
