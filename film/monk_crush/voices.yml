@@ -1,0 +1,16 @@
+# ElevenLabs voices for this film (2026-12-17).
+# narrator and kirito: the user's choices from the previous film (2026-12-16); the rest cast by Claude from the shared library.
+defaults:
+  model_id: eleven_v4                   # the newest model in the account (GET /v1/models, 2026-12-17)
+  voice_settings: {stability: 0.5}
+speakers:
+  narrator: {voice_id: cBTYF7NiJbR8Bvmdeuse}      # Mike - Animation, Explainers & Gaming (user's choice 2026-12-16)
+  kirito: {voice_id: smcnzJiVTsKPqRjwHBaY}        # Smrtymcfly - Casual, Relaxed (user's choice 2026-12-16)
+  yuna: {voice_id: o9B86nZP8mMLaT5FBEzP}          # Kathie - Sassy & Playful: deadpan, teasing, warm underneath
+  father: {voice_id: fNZkPhLHNXqE8oMjamg6}        # Yelsin - Enthusiastic, Driven and Suave: the peacock; tired at sixty
+  grandpa: {voice_id: RcEmXcISaHUgHOU4uNTz}       # Hansi - Kind Swedish grandpa: warm, sly
+  abbot_sora: {voice_id: lL4hpA5hxNF3ovpnRQT5}    # Barry - Gentle English Male, mindful: calm, dry
+  grandma_mori: {voice_id: KFcKSkKkWqMVhCbLkuvh}  # Kassandra - Strange and Tricky: the matchmaker
+  pip: {voice_id: XjGYkUkzth8BPs29fmcV}           # Teddy Twinkle - Cute Cartoon: nine-year-old, blunt
+  haru: {voice_id: loY1uopAz31XyhAEhNSa}          # Valf - Young, Playful & Sarcastic
+  ben: {voice_id: UI9arZeSp7bIUhGbx36K}           # Don Kim - Calm Boy: big, gentle
