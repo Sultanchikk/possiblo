@@ -294,6 +294,52 @@ function buildThousandSteps() {
   T.show = v => { api.root.visible = v; };
   T.env = () => { scene.background = hex('#c3cde0'); scene.fog = new THREE.FogExp2(hex('#c3cde0'), .00042); };
   T.crows = tLift => { S.tCrows = tLift; };
+  // ---------------------------------------------------------------- the red cable car (c07, c11; NOT in c01): built on the first call, inside the group
+  // cable straight up the north flank beside the stair, from the valley station in the mist to the summit station by the courtyard's north wall;
+  // T.cableCar(u, o) u 0..1 along the line (eased by the caller), o.show; returns { car (Group: cabin interior + seats, origin = cabin floor
+  // centre, +X = uphill), seat (world point on the uphill bench), window (world point of the downhill window), sign (world point of the sign) }.
+  let CAR = null;
+  T.cableCar = (u, o = {}) => { if (!CAR) CAR = buildCar(); CAR.root.visible = o.show !== false; const A = CAR.A, B = CAR.B, p = A.clone().lerp(B, clamp(u, 0, 1));
+    CAR.hang.position.copy(p); const sway = .03 * Math.sin((o.t || 0) * 1.3); CAR.hang.rotation.set(sway, 0, CAR.yaw);
+    CAR.hang.updateMatrixWorld(true); return { car: CAR.cabin, seat: CAR.seat.getWorldPosition(V3()), window: CAR.win.getWorldPosition(V3()), sign: CAR.sign.getWorldPosition(V3()), pos: p }; };
+  function buildCar() { const C = SK.col, root = new THREE.Group(); api.root.add(root);
+    const A = V3(-330, 48, 62), Bt = V3(-30, 34, ZT + 8), dir = Bt.clone().sub(A), yaw = Math.atan2(dir.y, dir.x), red = C('#d8322a', '#6a0e0a', '#a8201a', .5), steel = C('#a8acb4', '#3a3e46', '#6a6e78', .4), dark = C('#2a2c34', '#0c0d12');
+    const add = (m, par = root) => { par.add(m); m.traverse(x => { x.userData.noCollide = true; }); return m; };
+    // cables (two), pylons every ~60 m, the stations
+    for (const dy of [-.9, .9]) { const cb = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, dir.length(), 6), steel); cb.position.copy(A.clone().lerp(Bt, .5)).add(V3(-Math.sin(yaw) * dy, Math.cos(yaw) * dy, 0)); cb.quaternion.setFromUnitVectors(V3(0, 1, 0), dir.clone().normalize()); add(cb); }
+    for (let k = 1; k < 6; k++) { const q = A.clone().lerp(Bt, k / 6), gz = height(q.x, q.y), hh = q.z - gz + 1.5; if (hh < 2) continue; const py = M(new THREE.BoxGeometry(.8, .8, hh), steel, .02); py.position.set(q.x, q.y, gz + hh / 2); add(py);
+      const arm = M(new THREE.BoxGeometry(.5, 3.2, .4), steel, .01); arm.position.set(q.x, q.y, q.z + .3); arm.rotation.z = yaw; add(arm); }
+    for (const [q, sz] of [[A, 1], [Bt, 1]]) { const st = M(new RoundedBoxGeometry(8, 6, 5, 2, .2), C('#e8e2d4', '#7a766c'), .02); st.position.copy(q).add(V3(0, 0, -2)); st.rotation.z = yaw; add(st); const rf = M(new THREE.BoxGeometry(9, 7, .5), red, .02); rf.position.copy(q).add(V3(0, 0, .8)); rf.rotation.z = yaw; add(rf); void sz; }
+    // the car: hanger + carriage on the cable, the red cabin with big windows, two benches inside, the enamel sign, a window frame toward the stair
+    const hang = new THREE.Group(); add(hang); const carriage = M(new RoundedBoxGeometry(1.4, .5, .4, 2, .08), dark, .01); carriage.position.set(0, 0, .1); hang.add(carriage);
+    for (const dx of [-.5, .5]) { const wh = M(new THREE.CylinderGeometry(.16, .16, .12, 14), steel, .006); wh.position.set(dx, 0, .2); hang.add(wh); }
+    const arm = M(new THREE.CylinderGeometry(.06, .06, 2.0, 8).rotateX(PI / 2), steel, .006); arm.position.set(0, 0, -1.0); hang.add(arm);
+    const cabin = new THREE.Group(); cabin.position.set(0, 0, -4.2); hang.add(cabin);
+    const shell = (x, y, z, sx, sy, sz) => { const m = M(new RoundedBoxGeometry(sx, sy, sz, 2, .06), red, .01); m.position.set(x, y, z); cabin.add(m); return m; };
+    shell(0, 0, .1, 2.4, 1.7, .2); shell(0, 0, 2.15, 2.6, 1.9, .3); for (const sx of [-1.15, 1.15]) for (const sy of [-.8, .8]) shell(sx, sy, 1.1, .12, .12, 1.9);   // floor, roof, corner posts
+    for (const sy of [-.82, .82]) shell(0, sy, .5, 2.3, .06, .8); for (const sx of [-1.17, 1.17]) shell(sx, 0, .5, .06, 1.6, .8);   // lower walls
+    const glass = new THREE.MeshBasicMaterial({ color: hex('#cfe4f0'), transparent: true, opacity: .25, depthWrite: false, side: THREE.DoubleSide });
+    for (const sy of [-.82, .82]) { const g0 = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.0), glass); g0.position.set(0, sy, 1.42); g0.rotation.x = PI / 2; cabin.add(g0); }
+    for (const sx of [-1.17, 1.17]) { const g0 = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.0), glass); g0.position.set(sx, 0, 1.42); g0.rotation.set(PI / 2, PI / 2, 0); cabin.add(g0); }
+    for (const sy of [-.84, .84]) shell(0, sy, 1.42, .06, .05, 1.0);   // mullions
+    const cream = C('#f2ead8', '#8a8070', '#c8bea8', .3), chrome = C('#d8dce2', '#5a5e66', '#a8acb4', .7);
+    for (const sy of [-.86, .86]) { const st = M(new THREE.BoxGeometry(2.42, .03, .1), cream, .004); st.position.set(0, sy, .93); cabin.add(st); const st2 = st.clone(); st2.position.z = 1.94; cabin.add(st2); }
+    for (const sx of [-1.21, 1.21]) { const st = M(new THREE.BoxGeometry(.03, 1.62, .1), cream, .004); st.position.set(sx, 0, .93); cabin.add(st); }
+    const cap = M(new THREE.CylinderGeometry(.5, .75, .28, 16), red, .008); cap.rotation.x = PI / 2; cap.position.set(0, 0, 2.42); cabin.add(cap);
+    const lamp = M(new THREE.SphereGeometry(.07, 10, 8), new THREE.MeshBasicMaterial({ color: hex('#ffd890') })); lamp.position.set(0, 0, 1.98); cabin.add(lamp);
+    const door = M(new THREE.BoxGeometry(.7, .02, 1.75), C('#c42a22', '#5a0c08'), .004); door.position.set(.2, -.85, 1.02); cabin.add(door);
+    const handle = M(new THREE.CylinderGeometry(.015, .015, .3, 6), chrome, .002); handle.position.set(.48, -.88, 1.05); cabin.add(handle);
+    const rail = M(new THREE.CylinderGeometry(.018, .018, 2.1, 6).rotateZ(PI / 2), chrome, .002); rail.position.set(0, .55, 1.95); cabin.add(rail);
+    for (let k = 0; k < 4; k++) { const strap = M(new THREE.TorusGeometry(.05, .01, 5, 10), cream, .001); strap.position.set(-.75 + k * .5, .55, 1.84); strap.rotation.x = PI / 2; cabin.add(strap); }
+    const mat0 = M(new THREE.BoxGeometry(2.2, 1.5, .02), C('#3a3a40', '#15151a'), .002); mat0.position.set(0, 0, .21); cabin.add(mat0);
+    for (const sx of [-1.15, 1.15]) for (const sy of [-.8, .8]) for (const sz of [.25, 2.0]) { const rv = M(new THREE.SphereGeometry(.025, 6, 4), chrome, 0); rv.position.set(sx * 1.02, sy * 1.04, sz); cabin.add(rv); }
+    for (const sx of [-.8, .8]) { const bench = M(new RoundedBoxGeometry(.45, 1.5, .12, 2, .03), C('#6a4a2e', '#2a1a0e'), .006); bench.position.set(sx, 0, .52); cabin.add(bench); const bk = M(new RoundedBoxGeometry(.08, 1.5, .5, 2, .03), C('#6a4a2e', '#2a1a0e'), .006); bk.position.set(sx + Math.sign(sx) * .22, 0, .8); cabin.add(bk); }
+    const seat = new THREE.Object3D(); seat.position.set(.8, .1, .58); cabin.add(seat); const win = new THREE.Object3D(); win.position.set(0, .82, 1.4); cabin.add(win);
+    const signT = texCanvas(256, 96, (c, w, h) => { c.fillStyle = '#1e3a6a'; c.fillRect(0, 0, w, h); c.strokeStyle = '#f4f0e4'; c.lineWidth = 6; c.strokeRect(6, 6, w - 12, h - 12); c.fillStyle = '#f4f0e4'; c.font = '700 30px "DejaVu Sans", Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('SUMMIT \u00b7 9 MIN', w / 2, h / 2 + 2); });
+    const sign = new THREE.Mesh(new THREE.PlaneGeometry(.6, .22), new THREE.MeshBasicMaterial({ map: signT })); sign.position.set(-1.1, 0, 1.75); sign.rotation.set(PI / 2, PI / 2, 0); cabin.add(sign);
+    const num = new THREE.Mesh(new THREE.PlaneGeometry(.5, .3), new THREE.MeshBasicMaterial({ map: texCanvas(128, 76, (c, w, h) => { c.fillStyle = '#f4f0e4'; c.fillRect(0, 0, w, h); c.fillStyle = '#d8322a'; c.font = '900 52px "DejaVu Sans", Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('7', w / 2, h / 2 + 3); }) }));
+    num.position.set(0, -.86, 1.95); num.rotation.x = -PI / 2; num.rotation.set(PI / 2, 0, PI); cabin.add(num);
+    return { root, hang, cabin, seat, win, sign, A, B: Bt, yaw }; }
   T.live = t => {
     S.mist.forEach(({ sp, base, ph, sp0 }) => { sp.position.set(base.x + t * sp0 * .8 + 6 * Math.sin(t * .05 + ph), base.y + 4 * Math.cos(t * .04 + ph), base.z + 1.5 * Math.sin(t * .1 + ph)); });
     S.waterfall.material.map.offset.y = -t * .9; const gk = Math.max(0, Math.sin(t * 2.3) * Math.sin(t * 5.1)); S.glint.scale.setScalar(6 + 26 * gk * gk); S.glint.material.opacity = .4 + .6 * gk;
