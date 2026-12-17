@@ -90,6 +90,7 @@ const hsh = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x 
 const openOf = (L, t) => ({ CLOSED: 0, HALF_OPEN: .5, OPEN_WIDE: 1, EMOTION_ALT: 1 })[L.stateAt(t)] || 0;
 // ---------------------------------------------------------------- sets
 const RS = buildRamenShop(), CF = buildCafeGroupdate(), BS = buildBusStop(), CH = buildClassroomHall(), SL = buildStreetLamp(), CC = buildCityCrossing();
+const BS_AD = [], BS_ADL = []; BS.root.traverse(m => { const im = m.material && m.material.map && m.material.map.image; if (m.isMesh && m.material.isMeshBasicMaterial && im && im.width === 512 && im.height === 860) BS_AD.push(m); if (m.isPointLight && Math.abs(m.distance - 3.2) < 1e-3) BS_ADL.push(m); });
 const RS_SPR = []; RS.root.traverse(m => { if (m.isSprite) RS_SPR.push(m); });
 const SETS = { rs: RS, cf: CF, bs: BS, ch: CH, sl: SL, cc: CC };
 const showSet = (s, v) => { if (s.show) s.show(v); else s.root.visible = v; };
@@ -292,11 +293,11 @@ const KS = SITK(1, { lean: .02, hp: .06 });
 const KSEAT = V3(SEAT.kirito[0].x, SEAT.kirito[0].y, 0);
 CF.menuAt(V3(.3, -1.08, 1.12), V3(0, 1, .12).normalize()); const MENU_HOLD = { L: CF.menu.localToWorld(V3(.115, 0, -.02)), R: CF.menu.localToWorld(V3(-.115, 0, -.02)) };
 const ITEM_UP = Array.from({ length: 9 }, (_, i) => CF.menuItem(i));
-CF.menuOnTable(); const ITEM_TAB = CF.menuItem(8);
+CF.menuOnTable(); const ITEM_TABS = Array.from({ length: 9 }, (_, i) => CF.menuItem(i)), ITEM_TAB = ITEM_TABS[8];
 const shR = V3(.15, -.72, 1.05), fingerW = (p, back = .14) => p.clone().addScaledVector(p.clone().sub(shR).normalize(), -back);
 KEYS.KH.push([24.58, { ...KS, wL: wt(KSEAT, MENU_HOLD.L), wR: wt(KSEAT, MENU_HOLD.R), cL: .8, cR: .8 }], [26.69, { ...KS, wL: wt(KSEAT, MENU_HOLD.L), wR: wt(KSEAT, MENU_HOLD.R), cL: .8, cR: .8 }]);
-for (let i = 0; i < 9; i++) KEYS.KH.push([26.8 + i * .17 * (i < 4 ? 1 : 1.15), { ...KS, hp: .14, wL: wt(KSEAT, MENU_HOLD.L), wR: wt(KSEAT, fingerW(ITEM_UP[i].clone().add(V3(0, .012, 0)))), cL: .8, cR: .9, ixR: 1 }, i ? 'out' : 'io']);
-KEYS.KH.push([28.46, { ...KS, hp: .14, wL: wt(KSEAT, MENU_HOLD.L), wR: wt(KSEAT, fingerW(ITEM_UP[8].clone().add(V3(0, .012, 0)))), cL: .8, cR: .9, ixR: 1 }],
+for (let i = 0; i < 9; i++) KEYS.KH.push([26.8 + i * .17 * (i < 4 ? 1 : 1.15), { ...KS, hp: .2, wR: wt(KSEAT, fingerW(ITEM_TABS[i].clone().add(V3(0, 0, .012)))), cL: .4, cR: .9, ixR: 1 }, i ? 'out' : 'io']);
+KEYS.KH.push([28.46, { ...KS, hp: .2, wR: wt(KSEAT, fingerW(ITEM_TAB.clone().add(V3(0, 0, .012)))), cL: .4, cR: .9, ixR: 1 }],
   [28.47, { ...KS, hp: .2, wR: wt(KSEAT, fingerW(ITEM_TAB.clone().add(V3(0, .0, .012)))), cR: .9, ixR: 1 }], [31.74, { ...KS, hp: .22, wR: wt(KSEAT, fingerW(ITEM_TAB.clone().add(V3(0, .0, .012)))), cR: .9, ixR: 1 }]);
 // bus stop panel: home yaw PI (sprint direction -X); waiting turned to the road (rel +PI/2); the tap, flinch, spin on the heel, anime sprint
 KEYS.KH.push([31.75, KT(PI / 2, { hp: .05, LH: [.08, .2, .75], RH: [.08, -.2, .75] })], [T_TAP + .02, KT(PI / 2, { hp: .05 })], [T_TAP + .06, KT(PI / 2, { shrug: .7, hz: .95, hp: -.15, LH: [.2, .25, 1.1], RH: [.2, -.25, 1.1] }), 'snap'],
@@ -404,23 +405,23 @@ function camAt(id, t, u) {
   const kh = K => K.head(), hd = a => a.o.head.getWorldPosition(V3());
   switch (id) {
     case 's001a': return [V3(3.55, .55, 1.5), V3(.9, 2.15, 1.2), 24, { focus: 3.0, aperture: .02 }];
-    case 's001b': return [V3(1.0, 1.72, 1.62), V3(1.58, 2.66, 1.52), 30, { focus: 1.1, aperture: .05 }];
-    case 's003': { const k = kh(KA); return [V3(1.35, 1.95, 1.6), k.clone().add(V3(-.05, 0, -.14)), 45, { focus: 1.0, aperture: .07 }]; }
+    case 's001b': return [V3(1.4, .9, 1.6), V3(1.5, 2.6, 1.5), 35, { focus: 1.8, aperture: .03 }];
+    case 's003': { const k = kh(KA); return [V3(1.55, 1.5, 1.6), k.clone().add(V3(-.1, 0, -.16)), 40, { focus: 1.4, aperture: .05 }]; }
     case 's004': { const b = benHead(BE), A = [V3(1.45, 2.5, b.z - .25), b.clone().add(V3(.1, -.05, -.22))]; BE.o.phone.g.updateWorldMatrix(true, false); const ph = BE.o.phone.g.getWorldPosition(V3()), Q = BE.o.phone.g.getWorldQuaternion(new THREE.Quaternion());
       const Z = V3(0, 0, 1).applyQuaternion(Q), X = V3(1, 0, 0).applyQuaternion(Q), k = ss(sat((t - 6.5) / .35)); return [A[0].clone().lerp(ph.clone().addScaledVector(Z, .36), k), A[1].clone().lerp(ph, k), lerp(40, 35, k), { focus: lerp(1.5, .3, k), aperture: .06 }, k > 0 ? V3(0, 0, 1).lerp(X, k).normalize() : null]; }
     case 's005': { const k = ss(sat((t - 9.0) / 1.9)); return [V3(2.66, 2.32, 1.55).lerp(V3(4.0, .25, 1.75), k), V3(2.78, 3.37, 1.5).lerp(V3(1.7, 2.6, 1.05), k), lerp(30, 22, k), { focus: lerp(.95, 3.0, k), aperture: .03 }]; }
     case 's006': { const k = ss(sat(u / 2.3)); return [V3(.65, 1.6, 1.05 + 1.25 * k), V3(1.1, 3.08, .95 + 1.0 * k), 28, { focus: 1.6, aperture: .03 }]; }
-    case 's007': { const k = kh(KA); return [V3(k.x - .78, k.y - .5, k.z + .04), k.clone().add(V3(-.2, 0, -.12)), 38, { focus: .9, aperture: .07 }]; }
+    case 's007': { const k = kh(KA); return [V3(k.x - 1.1, k.y - .75, k.z - .05), k.clone().add(V3(-.18, 0, -.14)), 35, { focus: 1.3, aperture: .05 }]; }
     case 's008': return [V3(1.6, 2.35, 1.45), V3(.05, 1.6, 1.38), 32, { focus: 1.7, aperture: .04 }];
-    case 's009': return [V3(2.55, 2.25, 1.8), V3(1.1, 2.9, 1.72), 30, { focus: 1.5, aperture: .05 }];
+    case 's009': return [V3(2.25, 2.3, 1.65), V3(1.1, 2.85, 1.72), 30, { focus: 1.05, aperture: .04 }];
     case 's010': { const c = CF.cams.s010; return [c[0], c[1], c[2], { focus: c[3], aperture: .02 }]; }
     case 's011a': { const c = CF.cams.s011; return [c[0], c[1], c[2], { focus: .6, aperture: .12 }]; }
     case 's011b': return [V3(-2.45, -2.35, 1.42), V3(-2.55, -4.3, 1.35), 30, { focus: 1.95, aperture: .03 }];
     case 's012': return [V3(-1.6, -2.0, 1.55), V3(1.6, -1.4, 1.0), 26, { focus: 3.4, aperture: .025 }];
     case 's013': return [V3(2.4, -2.6, 1.45), V3(-.6, -1.1, 1.2), 26, { focus: 2.5, aperture: .03 }];
-    case 's014': return [V3(.75, -.5, 1.45), V3(.3, -1.08, 1.12), 65, { focus: .8, aperture: .04 }];
+    case 's014': return [V3(.32, -1.17, 1.34), V3(.3, -1.2, .77), 30, { focus: .52, aperture: .03 }, V3(0, -1, 0)];
     case 's015': { const c = CF.cams.s015; return [c[0], c[1], c[2], { focus: c[3], aperture: .03 }]; }
-    case 's015b': return [V3(1.9, -.3, 1.95), V3(.1, -2.6, .95), 28, { focus: 2.6, aperture: .03 }];
+    case 's015b': return [V3(2.2, -.3, 2.15), V3(.1, -2.6, .95), 28, { focus: 2.6, aperture: .03 }];
     case 'p1': { const c = BS.cams.s016; return [c[0].clone().add(V3(.9, 1.2, 0)), c[1].clone().add(V3(.7, 0, 0)), 26, { focus: 5, aperture: .015 }]; }
     case 'p2': { const c = CH.cams.s016; return [c[0], c[1], c[2], { focus: c[3], aperture: .015 }]; }
     case 'p3': { const c = SL.cams.s016; return [V3(-.6, -4.4, 1.5), V3(-.6, 1.2, 1.3), 30, { focus: 5, aperture: .015 }]; }
@@ -430,7 +431,7 @@ function camAt(id, t, u) {
     case 's020': return [V3(2.0, 3.35, 1.5), V3(3.05, 4.2, 1.45), 32, { focus: 1.3, aperture: .04 }];
     case 's022': { const a = [V3(2.0, 3.35, 1.5), V3(3.05, 4.2, 1.45), 32, 1.3], b = BS.cams.s022, k = eo(u / .4); return [a[0].clone().lerp(b[0], k).add(V3(.04 * u, 0, 0)), a[1].clone().lerp(b[1], k), lerp(a[2], b[2], k), { focus: lerp(a[3], b[3], k), aperture: .05 }]; }
     case 's023': { const c = BS.cams.s023; return [c[0], c[1], c[2], { focus: c[3], aperture: .03 }]; }
-    case 's024': return [V3(4.2, 4.05, 1.4), V3(3.1, 3.75, 1.45), 30, { focus: 1.15, aperture: .03 }];
+    case 's024': return [V3(4.45, 3.85, 1.45), V3(3.25, 3.85, 1.4), 30, { focus: 1.4, aperture: .03 }];
     case 's025a': { const k = ss(sat(u / 1.1)); return [V3(.5, -32, 6).lerp(V3(0, -26, 25), k), V3(0, -5, 4).lerp(V3(0, -4, 0), k), 28]; }
     case 's025b': return [V3(6.62 + .05 * u, -12.15, .95 - .05 * u), V3(6.64, -10.3, .62), 35, { focus: 1.85, aperture: .04 }];
     case 's025c': { const y = hd(YU), k = eo(u / 1.6); return [V3(y.x - 2.0 - .4 * k, lerp(-13.5, -9.4, k), lerp(8.5, 1.55, k)), V3(y.x + .6, y.y, lerp(.6, 1.15, k)), 30, { focus: lerp(9, 2.3, k), aperture: .02 }]; }
@@ -501,11 +502,12 @@ function drawShot(id, t) {
   // set states
   CF.timeOfDay(id === 's013' ? ss(sat(u / 2.0)) : t >= 26.7 ? 1 : 0); CF.clock(id === 's013' ? 16.5 + 2 * ss(sat(u / 2.0)) : t >= 26.7 ? 18.5 : 16.5 + (t - 19) / 3600 * 60);
   CF.door(id === 's010' ? eo((t - 19.18) / .2) * (1 - eo((t - 20.2) / .35)) * .9 : 0); CF.water(t >= 28.47); CF.drinks(id === 's013' ? [0, 1, 2, 3, 4].map(i => .5 + .5 * Math.sin(t * 9 + i * 1.7)) : t >= 26.7 ? [.2, .1, .4, 0, .3] : [1, 1, .9, 1, .8]);
-  if (id === 's013' || id === 's014') CF.menuAt(V3(.3, -1.08, 1.12), V3(0, 1, .12).normalize()); else CF.menuOnTable();
+  if (id === 's013') CF.menuAt(V3(.3, -1.08, 1.12), V3(0, 1, .12).normalize()); else CF.menuOnTable();
   BS.tally(id === 's020' ? (t < 38.15 ? 46 * eo((t - 37.76) / .38) : 46 + sat((t - 38.17) / .17)) : t >= 38.3 ? 47 : 46, { number: t >= 38.36, underline: id === 's024' ? sat((t - 44.3) / .3) : t > 44.6 ? 1 : 0, talks: true });
   CC.signal(Math.max(1, 9 - Math.floor(t - 45)), true); CC.bag(t, 46.5);
   DOOR.rotation.z = doorAng(t);
   set.env(); (set.live || set.update)(t);
+  { const dim = id === 's017' || id === 's024'; BS_AD.forEach(m => { if (dim) { m.material.color.set('#7a6a72').multiplyScalar(.55); m.layers.disable(2); } else m.layers.enable(2); }); if (dim) BS_ADL.forEach(l => l.intensity *= .25); }
   if (id === 's009' || id === 's003' || id === 's001b') RS_SPR.forEach(sp => sp.material.opacity *= .2);
   if (setKey === 'cc') { const cp = camAt(id, t, u)[0]; CC.rainAt(cp.clone()); }
   block(id, t);
