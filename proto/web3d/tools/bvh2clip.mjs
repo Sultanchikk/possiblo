@@ -1,5 +1,6 @@
-// tools/bvh2clip.mjs: a CMU BVH take (assets3d/mocap_cmu, free for any use) -> a retarget-ready clip for the 417 rig.
-//   node tools/bvh2clip.mjs <file.bvh> <name> [--from s] [--to s] [--loop min_s] [--out scenes/data/mocap_<name>.js]
+// tools/bvh2clip.mjs: a mocap take (CMU BVH in assets3d/mocap_cmu, free for any use; or a GLB animation library such as Quaternius UAL, CC0)
+// -> a retarget-ready clip for the 417 rig.
+//   node tools/bvh2clip.mjs <file.bvh|file.glb> <name> [--anim glb_animation] [--from s] [--to s] [--loop min_s] [--out scenes/data/mocap_<name>.js]
 // Output: `MOCAP417.<name> = { fps: 30, frames: [{ J: {joint: [x, y, z]...}, h: {L, R} }...], adv }` in the film's Z-up, +X-forward frame,
 // scaled so the performer's leg (hip->knee->ankle) equals Kirito's (DIM.th + DIM.sh = .8), floor at z 0, start at x 0, facing +X.
 // h = foot height above the floor (contact cue). --loop finds the most similar pose pair at least min_s apart (pose relative to the
@@ -7,6 +8,38 @@
 import fs from 'node:fs';
 const [, , file, name, ...rest] = process.argv;
 const opt = {}; for (let i = 0; i < rest.length; i += 2) opt[rest[i].replace(/^--/, '')] = rest[i + 1];
+// ---- glTF/GLB (Quaternius Universal Animation Library, CC0): sample one animation (--anim name) at 120 Hz, world joint positions
+async function readGLB(file, animName) {
+  const THREE = await import(new URL('../../../engine3/node_modules/three/build/three.module.js', import.meta.url));
+  const b = fs.readFileSync(file), jl = b.readUInt32LE(12), G = JSON.parse(b.slice(20, 20 + jl).toString()), bin = b.slice(20 + jl + 8);
+  const acc = k => { const a = G.accessors[k], v = G.bufferViews[a.bufferView], n = { SCALAR: 1, VEC3: 3, VEC4: 4 }[a.type], off = (v.byteOffset || 0) + (a.byteOffset || 0);
+    return new Float32Array(bin.buffer.slice(bin.byteOffset + off, bin.byteOffset + off + a.count * n * 4)); };
+  const A = G.animations.find(a => a.name === animName); if (!A) throw new Error('no animation ' + animName + '; have: ' + G.animations.map(a => a.name).join(', '));
+  const parent = {}; G.nodes.forEach((nd, k) => (nd.children || []).forEach(c => parent[c] = k));
+  const tracks = {}; let dur = 0;
+  for (const ch of A.channels) { const s = A.samplers[ch.sampler], tin = acc(s.input), tout = acc(s.output); dur = Math.max(dur, tin[tin.length - 1]);
+    (tracks[ch.target.node] ||= {})[ch.target.path] = { tin, tout, step: s.interpolation === 'STEP' }; }
+  const sampleT = (tr, t, n) => { const { tin, tout } = tr; let k = 0; while (k < tin.length - 2 && tin[k + 1] <= t) k++;
+    const u = tr.step ? 0 : Math.max(0, Math.min(1, (t - tin[k]) / ((tin[k + 1] ?? tin[k]) - tin[k] || 1)));
+    if (n === 4) return new THREE.Quaternion(...tout.slice(k * 4, k * 4 + 4)).slerp(new THREE.Quaternion(...(tout.length > (k + 1) * 4 ? tout.slice(k * 4 + 4, k * 4 + 8) : tout.slice(k * 4, k * 4 + 4))), u);
+    const a = tout.slice(k * 3, k * 3 + 3), c = tout.length > (k + 1) * 3 ? tout.slice(k * 3 + 3, k * 3 + 6) : a; return new THREE.Vector3(...a).lerp(new THREE.Vector3(...c), u); };
+  const dtG = 1 / 120, out = [];
+  for (let t = 0; t <= dur + 1e-9; t += dtG) {
+    const W = {}; const world = k => { if (W[k]) return W[k]; const nd = G.nodes[k], tr = tracks[k] || {};
+      const T = tr.translation ? sampleT(tr.translation, t, 3) : new THREE.Vector3(...(nd.translation || [0, 0, 0]));
+      const R = tr.rotation ? sampleT(tr.rotation, t, 4) : new THREE.Quaternion(...(nd.rotation || [0, 0, 0, 1]));
+      const S = tr.scale ? sampleT(tr.scale, t, 3) : new THREE.Vector3(...(nd.scale || [1, 1, 1]));
+      const m = new THREE.Matrix4().compose(T, R, S); if (parent[k] !== undefined) m.premultiply(world(parent[k])); return W[k] = m; };
+    const o = {}; G.nodes.forEach((nd, k) => { if (!nd.name) return; const p = new THREE.Vector3().setFromMatrixPosition(world(k)); o[UAL[nd.name] ?? nd.name] = [p.z, p.x, p.y]; });   // glTF (x, y up, z fwd) -> film
+    o.Neck1 = o.Neck1 ?? o.Neck; out.push(o);
+  }
+  return { raw: out, nF: out.length, dt: dtG };
+}
+// Unreal-style names (UAL) -> the CMU names used below
+const UAL = { pelvis: 'Hips', spine_01: 'Spine', spine_03: 'Spine1', neck_01: 'Neck', thigh_l: 'LeftUpLeg', calf_l: 'LeftLeg', foot_l: 'LeftFoot', ball_l: 'LeftToeBase',
+  thigh_r: 'RightUpLeg', calf_r: 'RightLeg', foot_r: 'RightFoot', ball_r: 'RightToeBase', upperarm_l: 'LeftArm', lowerarm_l: 'LeftForeArm', hand_l: 'LeftHand',
+  upperarm_r: 'RightArm', lowerarm_r: 'RightForeArm', hand_r: 'RightHand' };
+function readBVH(file) {
 const src = fs.readFileSync(file, 'utf8');
 // ---- parse the hierarchy
 const tok = src.split(/\s+/).filter(Boolean); let i = 0; const joints = []; const stack = [];
@@ -41,6 +74,9 @@ for (let f = 0; f < nF; f++) {
   const o = {}; for (const n in W) o[(BN ? ALIAS[n] : null) ?? n] = [W[n].P[2], W[n].P[0], W[n].P[1]];   // BVH (x, y up, z fwd) -> film (x fwd, y left, z up)
   raw.push(o);
 }
+return { raw, nF, dt };
+}
+const { raw, nF, dt } = file.endsWith('.glb') ? await readGLB(file, opt.anim) : readBVH(file);
 // ---- resample to 30 fps, cut
 const fps = 30, t0 = +(opt.from ?? 0), t1 = Math.min(+(opt.to ?? 1e9), (nF - 1) * dt);
 const lerp3 = (a, b, u) => a.map((x, k) => x + (b[k] - x) * u);
@@ -50,11 +86,12 @@ const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 const leg = F.reduce((s, o) => s + (d(o.LeftUpLeg, o.LeftLeg) + d(o.LeftLeg, o.LeftFoot) + d(o.RightUpLeg, o.RightLeg) + d(o.RightLeg, o.RightFoot)) / 2, 0) / F.length;
 const S = .8 / leg;
 // facing: the travel direction when the take travels (a start pose can be turned), else the hip line of frame 0
-const travel = [F.at(-1).Hips[0] - F[0].Hips[0], F.at(-1).Hips[1] - F[0].Hips[1]], moving = Math.hypot(...travel) * S > 1 && !opt.loop;
+const travel = [F.at(-1).Hips[0] - F[0].Hips[0], F.at(-1).Hips[1] - F[0].Hips[1]], moving = Math.hypot(...travel) * S > 1 && !opt.loop && opt.face !== 'hip';   // --face hip: a take that travels backwards (a knockback)
 const faceHip = (() => { const o = F[0], l = o.LeftUpLeg, r = o.RightUpLeg, y = [l[0] - r[0], l[1] - r[1]]; return Math.atan2(-y[0], y[1]); })();   // forward = left-axis rotated -90 deg
 const face0 = moving ? Math.atan2(travel[1], travel[0]) : faceHip;
 const c = Math.cos(-face0), s = Math.sin(-face0), h0 = F[0].Hips;
 let floor = Infinity; for (const o of F) floor = Math.min(floor, o.LeftFoot[2], o.RightFoot[2], o.LeftToeBase[2], o.RightToeBase[2]);
+if (file.endsWith('.glb')) floor = 0;   // glTF characters stand on y = 0: keep airborne loops (a jump's hang) in the air
 const tr = p => { const x = (p[0] - h0[0]) * S, y = (p[1] - h0[1]) * S; return [x * c - y * s, x * s + y * c, (p[2] - floor) * S]; };
 F = F.map(o => { const q = {}; for (const n in o) if (!n.endsWith('_end')) q[n] = tr(o[n]).map(v => +v.toFixed(4)); return q; });
 // ---- optional seamless loop: the most similar hips-relative pose pair at least `loop` seconds apart

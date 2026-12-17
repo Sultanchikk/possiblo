@@ -31,6 +31,11 @@ const SHOTS = globalThis.MOCAP_SHOTS || [   // a scene may set MOCAP_SHOTS befor
 const SHOT = t => SHOTS.find(s => t < s.t1 - 1e-6) || SHOTS[SHOTS.length - 1];
 // clip sample at local time u (linear between 30 fps frames; a looped clip repeats with its root advance)
 const V = a => V3(a[0], a[1], a[2]);
+// a shot may chain clips (seq: ['start', 'loop', 'exit']): each one continues from where the previous one left the hips
+function sampleSeq(seq, u) { let off = V3();
+  for (let i = 0; i < seq.length; i++) { const C = MOCAP417[seq[i]], d = (C.frames.length - 1) / C.fps;
+    if (u <= d || i === seq.length - 1) { const r = sample(seq[i], u); for (const j in r.J) r.J[j].add(off); return r; }
+    const e = C.frames[C.frames.length - 1].J.Hips; off.add(V3(e[0], e[1], 0)); u -= d; } }
 function sample(name, u, loop) {
   const C = MOCAP417[name], n = C.frames.length, x = u * C.fps;
   let k = Math.floor(x), f = x - k, cyc = 0;
@@ -43,7 +48,7 @@ function sample(name, u, loop) {
 const basis = (x, y, z) => new THREE.Matrix4().makeBasis(x, y, z);
 const frameFrom = (left, up) => { const y = left.clone().normalize(), z = up.clone().addScaledVector(y, -up.dot(y)).normalize(), x = y.clone().cross(z); return basis(x, y, z); };
 function retarget(t) {
-  const S = SHOT(t), u = t - S.t0, { J: m, h: fh } = sample(S.clip, u, S.loop), R = Rz(S.yaw);
+  const S = SHOT(t), u = t - S.t0, { J: m, h: fh } = S.seq ? sampleSeq(S.seq, u) : sample(S.clip, u, S.loop), R = Rz(S.yaw);
   const W = v => v.clone().applyMatrix4(R).add(S.at);
   const base = rig('K', t), J = { ...base, p: { ...base.p } };
   const iMc0 = base.Mc.clone().invert(), iMp0 = base.Mp.clone().invert();
@@ -76,7 +81,8 @@ function camera(t, J) {
   const S = SHOT(t), u = t - S.t0;
   if (S.cam === 'walk') return [V3(J.hip.x + 2.2, -2.6, .7), V3(J.hip.x + .2, 0, 1.0), 32];
   if (S.cam === 'run') return [V3(J.hip.x + 3.2 - .6 * u, -1.2, .5), V3(J.hip.x, 0, 1.0), 30];   // he runs at the lens and gains on it
-  return [V3(S.at.x + 2.3, -2.1, .75), V3(S.at.x + .2, 0, 1.05), 31];
+  if (S.cam === 'track') return [V3(J.hip.x + 2.4, -2.7, .8), V3(J.hip.x, 0, .8), 30];   // follows a body that travels (a knockback)
+  return [V3(S.at.x + 2.8, -2.6, .78), V3(S.at.x + .25, 0, 1.0), 30];
 }
 window.renderFrame = t => {
   cache.clear(); air(t);
