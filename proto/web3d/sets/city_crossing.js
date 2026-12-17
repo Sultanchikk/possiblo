@@ -21,6 +21,11 @@
 //   first building east of the crossing (x 9.5..), facing -Y. Striped awning (c04_s022): south side of road X, x 34..40 (on the building face y -9.5, Kirito stands under it at anchors.awning). Kerb puddle + takeaway bag spot: anchors.bagSpot.
 // API: const CC = buildCityCrossing(); CC.group; CC.show(v); CC.env(); CC.live(t); CC.signal(n, walk) (countdown number or -1, walk bool);
 //   CC.bag(t, t0) (plastic bag tumbles from t0); CC.rainAt(v) (centre of the rain box, follow the camera); CC.anchors; CC.cams.
+// the MOON RAMEN logo (anchor 9: the takeaway bag in c04, c07; the shop sign is the lead's ramen_shop): a red disc, a cream crescent moon, steam
+function moonRamenLogo417(c, w, h) { c.fillStyle = '#b8302a'; c.beginPath(); c.arc(w / 2, h * .42, w * .21, 0, 7); c.fill(); c.fillStyle = '#f6e6b8'; c.beginPath(); c.arc(w / 2 - w * .03, h * .42, w * .14, 0, 7); c.fill();
+  c.fillStyle = '#b8302a'; c.beginPath(); c.arc(w / 2 + w * .035, h * .4, w * .12, 0, 7); c.fill(); c.strokeStyle = '#f6e6b8'; c.lineWidth = w * .018; c.lineCap = 'round';
+  for (let k = 0; k < 3; k++) { c.beginPath(); c.moveTo(w / 2 + w * (.02 + k * .05), h * .34); c.bezierCurveTo(w / 2 + w * (.0 + k * .05), h * .3, w / 2 + w * (.05 + k * .05), h * .27, w / 2 + w * (.03 + k * .05), h * .23); c.stroke(); }
+  c.fillStyle = '#2a2a2a'; c.font = `900 ${Math.round(w * .1)}px "DejaVu Sans", Arial`; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText('MOON RAMEN', w / 2, h * .82); }
 function buildCityCrossing() {
   const PI = Math.PI, R = rng(4040), S = { bagT0: 1e9, rainC: V3(0, -6, 0) };
   const api = SK.build('city_crossing', root => {
@@ -184,8 +189,7 @@ function buildCityCrossing() {
         car.root.traverse(m => { if (!m.isMesh || !m.material || !m.material.isMeshStandardMaterial) return; const cc = m.material.color.clone(); m.material = cel417('#' + cc.getHexString(), '#' + cc.clone().multiplyScalar(.35).getHexString(), '#' + cc.clone().multiplyScalar(.65).getHexString(), .2); m.castShadow = true; });
         scene.add(car.root); NC(car.root); S.cars.push(car); } }
     // ---------------------------------------------------------------- props: takeaway bag (c04 anchor 9), the plastic bag tumbleweed
-    { const bagT = texCanvas(256, 256, (c, w, h) => { c.fillStyle = '#f4f2ec'; c.fillRect(0, 0, w, h); c.fillStyle = '#b8302a'; c.beginPath(); c.arc(w / 2, h * .45, 52, 0, 7); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 6; for (let k = 0; k < 3; k++) { c.beginPath(); c.moveTo(w / 2 - 30, h * .35 + k * 14); c.quadraticCurveTo(w / 2, h * .35 + k * 14 + 18, w / 2 + 30, h * .35 + k * 14); c.stroke(); }
-        c.fillStyle = '#2a2a2a'; c.font = '900 26px "DejaVu Sans", Arial'; c.textAlign = 'center'; c.fillText('NOODLE BAR', w / 2, h * .82); SK.noise(c, w, h, 1500, .05, rng(4050)); });
+    { const bagT = texCanvas(256, 256, (c, w, h) => { c.fillStyle = '#f4f2ec'; c.fillRect(0, 0, w, h); moonRamenLogo417(c, w, h); SK.noise(c, w, h, 1500, .05, rng(4050)); });
       const tb = new THREE.Group(); const body = RB(.32, .2, .34, mat(bagT, '#8a8880', { mid: '#c8c6be' }), [0, 0, .17], .004, .02); tb.add(body);
       for (const d of [-.07, .07]) { const hnd = M(new THREE.TorusGeometry(.06, .008, 6, 14, PI), white, .002); hnd.rotation.x = PI / 2; hnd.position.set(d, 0, .34); hnd.rotation.y = 0; tb.add(hnd); }
       const rc = new THREE.Mesh(new THREE.PlaneGeometry(.07, .16), new THREE.MeshBasicMaterial({ map: texCanvas(64, 160, (c, w, h) => { c.fillStyle = '#fbfaf4'; c.fillRect(0, 0, w, h); c.fillStyle = '#555'; for (let y = 14; y < h - 10; y += 10) c.fillRect(8, y, 20 + ((y * 7) % 30), 3); }) }));
