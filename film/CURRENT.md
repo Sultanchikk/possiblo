@@ -21,6 +21,7 @@ This file is the only place that names the film being made now. `CLAUDE.md` and 
 1. Next session = build and animation (lead). First the cast (STUDIO417: every role a full original build + paired cast study with Kirito): **Yuna first, show the user** (her design is new), then grandpa, abbot_sora, grandma_mori, brother_tofu, brother_stone, pip, father, little_kirito; the anime sticker kit; sets `temple_hall`, `temple_courtyard`, `thousand_steps`. Then animate c01 (Opus high) from `shots/c01.yml`.
 2. Animation needs anime FX as 2D stickers over the 3D scene (sweat drop, anger vein, black-and-white crack, soul out of the mouth, bump with birds, twinkle star, pink sparkles, steam from the ears) and pill/nickname tags over heads; build them once in `proto/web3d/`.
 3. Kirito is a black stickman: the blush must read as glowing red cheek patches.
+4. **Kirito's model (user 2026-12-17):** the main model is `actor417('K')` (`proto/web3d/characters/protagonist417.js`, the Rush 417 hero) with the approved face and bolt, moved by the 417 motion stack (`docs/STYLE.md`, Kirito). This film's costumes (hoodie, novice robe, sleep robe, soaked robe) are outfits on that body. `kiritoSlim417` is shelved.
 
 ## Next films (pre-production; production sessions ignore these)
 | Title | Folder | Genre | State |
