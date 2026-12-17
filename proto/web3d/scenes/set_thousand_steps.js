@@ -12,7 +12,7 @@ anime.ink2 = true;
 cam.far = 9000; cam.near = .3; cam.updateProjectionMatrix();
 const fin = compose417(wS, hS);
 const TS = buildThousandSteps();
-TS.env(); TS.crows(5.2);
+TS.env(); TS.crows(5.2); globalThis.CARV = null;
 { const sp = TS.stepPoint(985), pm = cel417('#6a6e78', '#2a2c34', '#4a4e58'), g0 = new THREE.Group(); g0.position.copy(sp.pos); g0.rotation.z = sp.heading;
   const b = M(new THREE.CylinderGeometry(.16, .2, 1.2, 12).rotateX(Math.PI / 2), pm, .006); b.position.z = .6; g0.add(b); const h0 = M(new THREE.SphereGeometry(.14, 14, 10), pm, .006); h0.position.z = 1.45; g0.add(h0); scene.add(g0); }
 tkInk2(scene);
@@ -20,6 +20,8 @@ const VIEWS = [TS.cams.hallScreens, TS.cams.overBell, TS.cams.overGate, TS.crane
 window.renderFrame = t => {
   const cm = VIEWS[Math.min(Math.floor(t), VIEWS.length - 1)], lt = 5 + (t % 1);
   TS.live(lt); tkInk2Tick(lt); TS.env(); cam.far = 9000; cam.near = .3;
+  if (t >= 10) { const c = TS.cableCar(.55, { t: lt }), sp = TS.stepPoint(600).pos; const vv = t < 11 ? [sp.clone().add(V3(-25, -60, 30)), c.pos.clone().lerp(sp, .5), 28] : t < 12 ? [c.window.clone().add(V3(0, 6, 1)), c.window, 35] : [c.seat.clone().add(V3(.25, -.55, .75)), c.sign.clone().add(V3(0, 0, -.6)), 26]; look(vv[0], vv[1], vv[2]); fin(lt, 0); return; }
+  if (TS.cableCar && globalThis.CARV !== false) TS.cableCar(0, { show: false });
   look(cm[0], cm[1], cm[2]); fin(lt, 0);
 };
-window.DUR = VIEWS.length; window.READY = true;
+window.DUR = 13; window.READY = true;
