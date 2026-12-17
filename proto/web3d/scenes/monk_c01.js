@@ -84,12 +84,14 @@ POSE_LIFE = (who, p, t) => { if (who !== 'K') return p; let a = 0, f = 23;
   if (win(t, 9.0, 11.6)) a = .004 + .004 * eo((t - 9.0) / 2.4); else if (win(t, T_SLAP + .3, 12.95)) { a = .012 * Math.exp(-(t - T_SLAP - .3) * 3); f = 31; } else if (t > T_STOP) a = .0015;
   if (!a) return p; const q = { ...p, RH: p.RH.slice() }; q.RH[1] += a * Math.sin(t * f * 2 * Math.PI); q.RH[2] += a * .6 * Math.sin(t * f * 1.7 * 2 * Math.PI + 1); return q; };
 const KFACE = t => {   // face417 state on the chunk clock
-  const open = t >= 26.42 && t < 27.3 ? 1 : 0, sp = KL.paramsAt(t), lvl = { brow: [.08, 0, .004] }, frown = { brow: [.08, .03, -.002] };
+  const tw = [[5.38, .5], [6.66, .58], [7.05, .7]].reduce((a, [t0, k]) => t >= t0 && t < t0 + .1 ? k : a, 0);
+  const open = t >= 26.42 && t < 27.3 ? 1 : tw, sp = KL.paramsAt(t), lvl = { brow: [.08, 0, .004] }, frown = { brow: [.08, .03, -.002] };
   let look = lvl, state = 'serious';
   if (win(t, 8.6, T_SLAP + .3)) look = frown;
   if (win(t, 18.3, 19.7)) { state = 'surprised'; look = { brow: [.098, -.012, .01], mouth: 'o', mw: .016, mh: .024 }; }
-  if (open) { state = 'surprised'; look = { brow: [.1, -.015, .012], mouth: 'o', mw: .011, mh: .014 }; }
-  return { state, open, look, mouth: sp && t > 19.6 && t < 22 ? sp : null, ...(open ? kiritoSaccade417(t) : {}) };
+  if (tw) look = { brow: [.08, .045, -.006] };
+  if (open >= 1) { state = 'surprised'; look = { brow: [.1, -.015, .012], mouth: 'o', mw: .011, mh: .014 }; }
+  return { state, open, look, mouth: sp && t > 19.6 && t < 22 ? sp : null, ...(open >= 1 ? kiritoSaccade417(t) : {}) };
 };
 const KR = kiritoRobe417(KFACE, { legs: () => 'cross' });
 // ---------------------------------------------------------------- Yuna (helper 1's build), kneeling behind his left shoulder
@@ -140,8 +142,8 @@ const SH = [
   { id: 's010', t0: 13.86, set: 'hall', cam: (u, t) => [V3(-.28, .25, .5), V3(-.55, .55, 0), 45], dof: () => ({ focus: .55, aperture: .05 }) },
   { id: 's011', t0: 15.36, set: 'hall', cam: (u, t) => { const a = HALL.anchors.clock; return [a.clone().add(V3(-.6, -.45, .12)), a.clone().add(V3(0, 0, .02)), 60]; },
     dof: (t) => ({ focus: lerp(.76, 1.6, ss(sat((t - 16.0) / .5))), aperture: .06 }) },
-  { id: 's012', t0: 16.86, set: 'hall', cam: (u, t) => { const k = ss(sat((t - 19.16) / .5)); return [V3(2.9, .25, 1.0), V3(0, .17, lerp(.98, 3.95, k)).lerp(V3(-.3, 0, 4.0), k * 0), lerp(85, 60, k)]; },
-    dof: (t) => t < 19.16 ? { focus: 'face', aperture: .1 } : null },
+  { id: 's012', t0: 16.86, set: 'hall', cam: (u, t) => { const k = ss(sat((t - 18.75) / .45)); return [V3(2.9, .25, 1.0), V3(0, .17, lerp(.98, 3.95, k)).lerp(V3(-.3, 0, 4.0), k * 0), lerp(85, 60, k)]; },
+    dof: (t) => t < 18.75 ? { focus: 'face', aperture: .1 } : null },
   { id: 's014', t0: 19.66, set: 'hall', cam: (u, t) => [V3(2.9, .25, 1.0), V3(0, .17, .98), 85], dof: () => ({ focus: 'face', aperture: .1 }) },
   { id: 's015', t0: 22.02, set: 'steps', cam: (u, t) => STEPS.crane ? STEPS.crane(sat((t - 22.02) / 2.56)) : [V3(60, 380, 40), V3(20, 400, 20), 30], dof: () => null },
   { id: 's016', t0: 24.58, set: 'hall', cam: (u, t) => [V3(2.45, .75, 1.05), yunaHead(YU).add(V3(0, -.12, -.02)), 135], dof: (t) => ({ focus: lerp(cam.position.distanceTo(head()) - .18, cam.position.distanceTo(yunaHead(YU)) - .1, ss(sat((t - 24.75) / .45))), aperture: .14 }) },
@@ -197,17 +199,17 @@ window.renderFrame = t => {
     // the thought bubble on "girl" (6 frames) and a breath of pink sparkles
     if (win(t, 7.6, 7.82)) { ST.pinkSparkles(t - 7.6, 1); ST.thoughtBubble(w * .72, h * .3, 1.1, t - 7.6, { from: [w * .5, h * .55] }); }
     // the handprint blooms on his right cheek at the slap and fades by the end of s009
-    if (win(t, T_SLAP, 13.86)) { const hp = S2(hw(.105, -.05, .012)); ST.handprint(hp[0], hp[1], .9 * sc, t - T_SLAP, -.3, { life: 2.0 }); }
+    if (win(t, T_SLAP, 13.86)) { const hp = S2(hw(-.105, -.05, .012)); ST.handprint(hp[0], hp[1], .9 * sc, t - T_SLAP, -.3, { life: 2.0 }); }
     // the soul: out of the open mouth on "again", up to the rafters (the camera tilts with it), hugs the beam; zips back at s014
     const mouthW = hw(0, -.1, .02), beam = HALL.anchors.beamTally || V3(-.3, 0, 4.0);
-    if (win(t, 18.3, 19.9)) { const path = []; for (let i = 0; i <= 8; i++) { const u = i / 8, pw = mouthW.clone().lerp(beam.clone().add(V3(.25, .15, -.15)), u); pw.x += .12 * Math.sin(u * Math.PI * 2); path.push(S2(pw).slice(0, 2)); }
-      if (t < 19.66) ST.soulOut(path, sc * .9, t - 18.3, true, { dur: 1.1, arms: t > 19.4 }); else ST.soulOut(path.slice().reverse(), sc * .9, t - 19.66, true, { dur: .22 }); }
+    if (win(t, 18.3, 19.9)) { const path = []; for (let i = 0; i <= 8; i++) { const u = i / 8, pw = mouthW.clone().lerp(beam.clone().add(V3(.25, .62, -.12)), u); pw.x += .12 * Math.sin(u * Math.PI * 2); path.push(S2(pw).slice(0, 2)); }
+      if (t < 19.66) ST.soulOut(path, sc * .9, t - 18.3, true, { dur: .8, arms: t > 19.1 }); else ST.soulOut(path.slice().reverse(), sc * .9, t - 19.66, true, { dur: .22 }); }
     // the odometer 4,812 beside the beam tally (Kirito purple), rolls up while the camera arrives
-    if (win(t, 19.2, 19.66)) { const op = S2(beam.clone().add(V3(.1, -.35, .25))); ST.odometer(op[0], op[1], 4812, sat((t - 19.2) / .35), .8); }
+    if (win(t, 19.1, 19.66)) { const op = S2(beam.clone().add(V3(.1, -.35, .25))); ST.odometer(op[0], op[1], 4812, sat((t - 19.1) / .35), .8); }
   }
   // ---- action editing: speed lines on the strike, a 3-frame impact frame on contact (s007)
   if (S.id === 's007' && win(t, T_SLAP - .07, T_SLAP)) ST.speedLines(w * .42, h * .45, t - T_SLAP + .07, 1, 'radial');
-  if (S.id === 's007' && win(t, T_SLAP, T_SLAP + .1)) { const hp = S2(KR.ch.o.head.localToWorld(proj(.105, -.05, .01).clone())); FX.impactFrame(hp[0], hp[1], true, Math.floor(t * 15)); }
+  if (S.id === 's007' && win(t, T_SLAP, T_SLAP + .1)) { const hp = S2(KR.ch.o.head.localToWorld(proj(-.105, -.05, .01).clone())); FX.impactFrame(hp[0], hp[1], true, Math.floor(t * 15)); }
   // ---- the cold-open freeze: the colours drain to a pink duotone and hold
   if (t >= T_FREEZE && t < T_REW + .12) { ST.freezeDuotone(sat((t - T_FREEZE) / .1)); const hd = KR.ch.o.head, c1 = S2(hd.localToWorld(proj(.105, -.055, .01).clone())), c2 = S2(hd.localToWorld(proj(-.105, -.055, .01).clone())), top = S2(hd.getWorldPosition(V3()).add(V3(0, 0, R_HEAD))), hc0 = S2(hd.getWorldPosition(V3())); ST.blushGlow(c1, c2, 26 * Math.hypot(top[0] - hc0[0], top[1] - hc0[1]) / 100, 1.2); }
   // ---- the rewind (channel device 2): VHS lines over every plate; the cassette slides up and stops on the label

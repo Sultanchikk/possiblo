@@ -168,7 +168,7 @@ place(sfx, L('generated/t01_chalk_write.mp3'), 14.25, .5, dur=.6, fout=.1)      
 place(sfx, tick(1200, .05), 14.75, .4, align=False)                                       # the chalk tap
 place(sfx, ting(2093), 15.52, .55, align=False)                                           # s011 the ninth ball drops
 place(sfx, ghost(), 18.32, .4, align=False, pan=-.1)                                      # s012 the soul leaves
-for i in range(9): place(sfx, tick(2800, .04), 19.2 + .05 * i, .25, align=False)         # odometer 4,812
+for i in range(9): place(sfx, tick(2800, .04), 19.1 + .05 * i, .25, align=False)         # odometer 4,812
 place(sfx, zip_(.3), 19.68, .45, align=False)                                             # s014 the soul zips back
 for at in (20.0, 21.0): place(sfx, hb, at, .5, dur=.6)
 place(sfx, L('ui/fs879801_Celesta_Chime_Descending.ogg', 'highpass=f=1200'), 24.62, .25, dur=1.0)   # s016 wind chime
