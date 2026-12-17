@@ -13,13 +13,14 @@
 // - Signature gesture: the cake held up with both hands at chest height; a little finger wave.
 // - Walk rhythm: 0.45 s steps, hips swaying.
 // Alive hair: every lock is a dynamic tube (HairLock) whose curve bends with the spring lag of her head (EK.lagOf, pure in t).
-// Contract: girlfriend417(who, seed 0..4) -> EK person; ch.faceAt(t); ch.cake (true: a cake in both hands).
+// Contract: girlfriend417(who, seed 0..5; 5 = young_grandma, monk_crush c11) -> EK person; ch.faceAt(t); ch.cake (true: a cake in both hands).
 const GF_STYLE = [
   { name: 'bob', s: .97, hair: '#6a3a24', dress: '#e85a7a', skirt: [.17, .3, .42], locks: [[0, .17, .16, .05], [0, -.17, .16, .05], [-.1, .12, .15, .05], [-.1, -.12, .15, .05]], top: 'bob' },
   { name: 'waves', s: .99, hair: '#2a1a40', dress: '#3a8ad8', skirt: [.17, .32, .5], locks: [[-.05, .16, .45, .06], [-.05, -.16, .45, .06], [-.15, .07, .5, .07], [-.15, -.07, .5, .07], [-.18, 0, .5, .07]], top: 'long' },
   { name: 'buns', s: .93, hair: '#e0a040', dress: '#f0c030', skirt: [.17, .28, .4], locks: [[.02, .16, .12, .03], [.02, -.16, .12, .03]], buns: true, top: 'cap' },
   { name: 'ponytail', s: 1.0, hair: '#8a1a2a', dress: '#2aa878', skirt: [.17, .3, .46], locks: [[-.17, 0, .42, .07, 1]], high: true, top: 'cap' },
   { name: 'braid', s: .96, hair: '#d8d0e8', dress: '#8a4ad0', skirt: [.17, .3, .48], locks: [[.0, .17, .4, .055, 2]], top: 'side' },
+  { name: 'young_grandma', s: .94, hair: '#1e1418', dress: '#7a9ab8', skirt: [.17, .3, .55], locks: [[-.17, 0, .36, .065, 1], [.02, .165, .2, .035], [.02, -.165, .2, .035]], top: 'cap' },   // monk_crush c11: the girl from the map (fifty years earlier): a low ponytail, two cheek locks, a long cotton dress
 ];
 function girlfriend417(who, seed = 0) {
   const C = EK.C, S0 = GF_STYLE[seed % GF_STYLE.length];

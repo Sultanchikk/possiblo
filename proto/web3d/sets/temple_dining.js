@@ -137,3 +137,52 @@ function buildTempleCorridor() {
   return { root: api.root, show(v) { api.root.visible = v; }, env() { scene.background = hex('#cfe4d0'); scene.fog = new THREE.Fog(hex('#cfe4d0'), 12, 30); }, live(t) {},
     anchors: { door: i => V3(.65 + i * 1.45, 1.75, 0), yunaRoom: V3(6.8, 2.6, 0) }, cams: { long: [V3(.4, .5, 1.5), V3(11, 1.3, 1.0), 26] } };
 }
+// temple_abbot_room (c11): the abbot's small night room. Clutter list: tatami floor (6 mats with black binding), plaster walls with a dark
+//   wainscot, an alcove (tokonoma) with a hanging scroll of abstract strokes and a small vase with one branch, a low writing desk with an
+//   inkstone, a brush stand, a water dropper, the red seal on a little dish, a stack of scrolls; a paper floor lamp (andon) whose colour the
+//   scene can tint (the blush turns it pink); two flat cushions; an open sliding door on +X onto the dark corridor (lantern far away); a
+//   moon window with a pine silhouette. Live: the lamp flame flickers.
+// Plan: room x 0..3.6, y 0..3.6; the abbot kneels at (1.2, 1.8) facing +X; Kirito kneels at (2.3, 1.8) facing -X; the door at x 3.6,
+//   y 1.3..2.3 (the scroll unrolls out of it along +X into the corridor floor that continues to x 9).
+function buildAbbotRoom() {
+  const PI = Math.PI, S = { tint: 0 };
+  const api = SK.build('temple_abbot_room', root => {
+    const { T, rep, mat, col, B, sign } = SK;
+    const X = 3.6, Y = 3.6, H = 2.5;
+    const matT = texCanvas(256, 512, (c, w, h) => { const r = rng(8301); c.fillStyle = '#c8b47a'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 3) { c.fillStyle = `rgba(90,70,30,${.06 + r() * .08})`; c.fillRect(0, y, w, 1.5); } c.fillStyle = '#1e1e1a'; c.fillRect(0, 0, 10, h); c.fillRect(w - 10, 0, 10, h); });
+    for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) B(1.8, 1.2, .04, mat(matT, '#6a5a30'), [.9 + i * 1.8, .6 + j * 1.2, .02], .003);
+    B(6, 1.0, .04, mat(rep(T.wood('#5a3a20', 8302, 6), 4, 1), '#1e1006', { rim: .5 }), [X + 3, 1.8, .02]);   // the corridor floor beyond the door
+    const plaster = mat(rep(T.plaster('#d8ccb0', 8303), 2, 1), '#6a5a40', { mid: '#a89878' }), post = mat(rep(T.wood('#3a2414', 8304, 2), 1, 2), '#100804', { rim: .3 });
+    B(.1, Y, H, plaster, [-.05, Y / 2, H / 2]); B(X, .1, H, plaster, [X / 2, -.05, H / 2]); B(X, .1, H, plaster, [X / 2, Y + .05, H / 2]);
+    B(.1, 1.3, H, plaster, [X + .05, .65, H / 2]); B(.1, 1.3, H, plaster, [X + .05, Y - .65, H / 2]); B(.1, 1.0, .5, plaster, [X + .05, 1.8, H - .25]);
+    for (const [x, y] of [[0, 0], [0, Y], [X, 0], [X, Y], [X, 1.3], [X, 2.3]]) B(.12, .12, H, post, [x, y, H / 2], .004);
+    B(X, Y, .05, mat(rep(T.wood('#3a2614', 8305, 6), 2, 2), '#120a04'), [X / 2, Y / 2, H + .025]);
+    for (const wall of [[X / 2, .02, 0], [X / 2, Y - .02, PI]]) B(X, .02, .5, post, [wall[0], wall[1], .25], .003);
+    // the alcove on -X with a hanging scroll and a vase with one branch
+    B(.5, 1.4, .1, mat(rep(T.wood('#6a4428', 8306, 2), 1, 1), '#24140a'), [.3, 1.8, .05]);
+    const hang = texCanvas(128, 384, (c, w, h) => { c.fillStyle = '#efe4c8'; c.fillRect(0, 0, w, h); c.fillStyle = '#6a4a30'; c.fillRect(0, 0, w, 16); c.fillRect(0, h - 16, w, 16); c.strokeStyle = '#1a1210'; c.lineWidth = 8; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(64, 50); c.quadraticCurveTo(80, 150, 54, 240); c.stroke(); c.beginPath(); c.moveTo(40, 120); c.lineTo(90, 130); c.stroke(); c.beginPath(); c.arc(64, 300, 24, 0, 6); c.stroke(); });
+    sign(.4, 1.2, hang, V3(.02, 1.8, 1.35), V3(1, 0, 0));
+    const vase = M(new THREE.CylinderGeometry(.05, .07, .22, 14).rotateX(PI / 2), col('#3a5a6a', '#0a1a24', null, .8), .003); vase.position.set(.3, 2.3, .21);
+    const br = M(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(.3, 2.3, .3), V3(.32, 2.28, .55), V3(.42, 2.2, .72)]), 10, .006, 5), col('#3a2414', '#100804'), .002);
+    // the low desk, inkstone, brushes, seal, scrolls
+    B(.5, .9, .04, mat(rep(T.wood('#6a3a1e', 8307, 2), 1, 1), '#200c04', { rim: .5 }), [.75, 1.8, .3], .004); for (const [x, y] of [[.55, 1.4], [.95, 1.4], [.55, 2.2], [.95, 2.2]]) B(.04, .04, .28, post, [x, y, .14], .002);
+    B(.12, .2, .03, col('#1a1a1e', '#050506'), [.75, 2.05, .335], .002);
+    for (let i = 0; i < 3; i++) { const bb = M(new THREE.CylinderGeometry(.006, .006, .22, 6), col('#c8a060', '#5a3a14'), .001); bb.position.set(.62 + i * .03, 1.45, .45); }
+    const seal = M(new THREE.CylinderGeometry(.03, .03, .05, 12).rotateX(PI / 2), col('#b02020', '#400808'), .002); seal.position.set(.9, 2.1, .345);
+    for (let i = 0; i < 4; i++) { const sc = M(new THREE.CylinderGeometry(.03, .03, .35, 10).rotateZ(PI / 2), col('#efe4c8', '#8a7a5a'), .002); sc.position.set(.3, .5 + i * .07, .05 + (i % 2) * .05); }
+    for (const [x, c2] of [[1.2, '#5a3a5a'], [2.3, '#3a4a6a']]) { const cu = M(new RoundedBoxGeometry(.5, .5, .06, 3, .025), col(c2, '#100a14', null, .3), .003); cu.position.set(x, 1.8, .05); }
+    // the paper floor lamp (andon): its paper and light can be tinted pink
+    const lampM = new THREE.MeshBasicMaterial({ color: 0xffe2b0 }); const lamp = new THREE.Mesh(new THREE.BoxGeometry(.22, .22, .5), lampM); lamp.position.set(1.75, 2.95, .3); scene.add(lamp); lamp.layers.enable(2);
+    for (const [dx, dy] of [[-.11, -.11], [.11, -.11], [-.11, .11], [.11, .11]]) B(.02, .02, .56, post, [1.75 + dx, 2.95 + dy, .28], .002);
+    const lampL = new THREE.PointLight(0xffc888, 5, 5, 1.4); lampL.position.set(1.75, 2.95, .45); lampL.castShadow = true; scene.add(lampL);
+    const moonT = texCanvas(256, 256, (c, w, h) => { c.fillStyle = '#0e1630'; c.fillRect(0, 0, w, h); c.fillStyle = '#f4ecc8'; c.beginPath(); c.arc(170, 80, 30, 0, 7); c.fill(); c.strokeStyle = '#05070e'; c.lineWidth = 9; c.beginPath(); c.moveTo(20, 230); c.quadraticCurveTo(90, 150, 200, 140); c.stroke(); for (let i = 0; i < 6; i++) { c.fillStyle = '#05070e'; c.beginPath(); c.ellipse(60 + i * 26, 175 - i * 6, 22, 8, -.3, 0, 7); c.fill(); } });
+    const moon = new THREE.Mesh(new THREE.CircleGeometry(.4, 32), new THREE.MeshBasicMaterial({ map: moonT })); moon.position.set(1.8, Y - .01, 1.45); moon.rotation.set(PI / 2, PI, 0); scene.add(moon);
+    const far = new THREE.PointLight(0xffc070, 1.2, 6, 1.6); far.position.set(7.5, 1.8, 1.6); scene.add(far);
+    scene.add(new THREE.HemisphereLight(0x8a90b0, 0x2a1a10, .35));
+    return { lampM, lampL };
+  });
+  return { root: api.root, show(v) { api.root.visible = v; }, env() { scene.background = hex('#06070c'); scene.fog = new THREE.Fog(hex('#06070c'), 7, 16); },
+    live(t) { const k = S.tint, f = 1 + .06 * Math.sin(t * 13) + .04 * Math.sin(t * 7.3); api.lampM.color.setRGB(1, lerp(.89, .55, k), lerp(.69, .72, k)); api.lampL.color.setRGB(1, lerp(.78, .45, k), lerp(.53, .62, k)); api.lampL.intensity = 5 * f * (1 + .4 * k); },
+    tint(k) { S.tint = k; }, anchors: { abbot: V3(1.2, 1.8, 0), kirito: V3(2.3, 1.8, 0), door: V3(3.6, 1.8, 0), lamp: V3(1.75, 2.95, .3), desk: V3(.75, 1.8, .32) } };
+}
