@@ -50,3 +50,4 @@
 - Master at **LUFS -14** (`loudnorm I=-14:TP=-1.5`): the reference channel measures -14.1 LUFS with LRA 2.4.
 - **No silent holes:** a music or ambience bed runs under everything. Every narrator line must still be at least 12 dB above the background (`tools/voicecheck.py`).
 - **Background music barely audible (user 2026-12-17: "уменьши фоновую музыку, чтобы еле слышно"):** the score sits about 16 dB under its old level (monk_crush mixes: `music * .15` in the final sum); SFX and ambience stay as they are.
+- **Sound effects quieter (user 2026-12-17: "звуки уменьши громкость"):** SFX sit 6 dB under their old level (monk_crush mixes: `sfx * .4` in the final sum).
