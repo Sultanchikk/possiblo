@@ -86,9 +86,10 @@ function yunaJoints(a, t) {
 
 // ---------------------------------------------------------------- the face (her own design, not Kirito's dots)
 function yunaFaceMats() {
-  const blush = new THREE.MeshBasicMaterial({ color: hex('#ff9cbc'), transparent: true, opacity: .45, depthWrite: false }), blush2 = blush.clone();
-  return [flatM('#f8f3ec'), flatM('#07060a'), flatM('#ece3d6'), flatM('#3a2016'), flatM('#9a6128'), flatM('#3d0f1d'), flatM('#ff9ab4'), blush, flatM('#4a3c48'), blush2];
-  // 0 sclera, 1 ink (pupil, lash line), 2 cream (brows, mouth line, closed eyes, lash flicks), 3 iris brown, 4 iris amber, 5 mouth inside, 6 tongue / blush lines, 7 blush wash, 8 nose tick
+  // the blush adds warm pink light (additive), so over dark skin it reads as a pink glow at any strength, never a grey-mauve film
+  const blush = new THREE.MeshBasicMaterial({ color: hex('#ff5a86'), transparent: true, opacity: .45, depthWrite: false, blending: THREE.AdditiveBlending }), blush2 = blush.clone();
+  return [flatM('#f8f3ec'), flatM('#07060a'), flatM('#ece3d6'), flatM('#3a2016'), flatM('#9a6128'), flatM('#3d0f1d'), flatM('#ff9ab4'), blush, flatM('#4a3c48'), blush2, flatM('#b85674'), flatM('#e6a2b4')];
+  // 0 sclera, 1 ink (pupil, lash line), 2 cream (brows, mouth line, closed eyes, lash flicks), 3 iris brown, 4 iris amber, 5 mouth inside, 6 tongue / blush lines, 7 blush wash, 8 nose tick, 9 blush halo, 10 lip rose, 11 lip highlight
 }
 function yunaFace(mesh, words, live = {}, t = 0) {
   const [e = 'normal', b = 'level', m = 'dash'] = (words || 'normal, level, dash').split(',').map(s => s.trim());
@@ -141,24 +142,27 @@ function yunaFace(mesh, words, live = {}, t = 0) {
   F.stroke([[.006, -.038], [-.001, -.052], [-.006, -.053]], .005, .004, 8, .0044);
   // blush: a pink wash over the cheeks and the bridge of the nose, plus fine lines
   const bl = clamp(live.blush || 0, 0, 1);
-  if (bl > .02) { mesh.material[7].opacity = .42 * bl; mesh.material[9].opacity = .3 * bl;
+  if (bl > .02) { mesh.material[7].opacity = .55 * Math.sqrt(bl); mesh.material[9].opacity = .3 * Math.sqrt(bl);
     for (const sd of [-1, 1]) { F.fan(ell(sd * .068, -.046, .04, .021, 24), 9, .0035); F.fan(ell(sd * .068, -.046, .027, .014, 22), 7, .0036); }
     F.fan(ell(0, -.045, .036, .012, 18), 9, .00355);
     if (bl > .3) for (const sd of [-1, 1]) for (let k = 0; k < 3; k++) { const u = sd * (.054 + k * .013); F.stroke([[u - .004, -.052], [u + .004, -.039]], .004, .003, 6, .0041); } }
   // mouth
   const my = -.09, open = clamp(live.open || 0, 0, 1);
+  // a girl's mouth: a soft rose lower lip under every closed mouth line, with a tiny highlight
+  const lowerLip = (w, cy, bend = 0) => { F.fan(quad([-w, cy - .002], [0, cy - .017 + bend], [w, cy - .002], 14).concat(quad([w * .8, cy - .003], [0, cy - .006 + bend * .5], [-w * .8, cy - .003], 10)), 10, .0041);
+    F.fan(ell(w * .25, cy - .01 + bend * .6, w * .2, .0022, 10), 11, .00415); };
   const lips = (w, h, tongue) => { F.fan(ell(0, my - h * .25, w + .0045, h + .0045, 24), CR, .0042); F.fan(ell(0, my - h * .25, w, h, 24), 5, .0047); if (tongue) F.fan(ell(0, my - h * .9, w * .62, h * .4, 16).map(([u, v]) => [u, Math.max(v, my - h * 1.2)]), 6, .0051); };
   if (m === 'talk' || (open > .12 && m !== 'o' && m !== 'zigzag')) {
-    if (open < .12) sausage417(F, [[-.017, my], [.017, my]], .0085, CR, .0044);
+    if (open < .12) { lowerLip(.014, my, 0); sausage417(F, [[-.017, my], [.017, my]], .0075, CR, .0044); }
     else lips(.019 - .004 * open, .004 + .02 * open, open > .5);
   } else if (m === 'o') lips(.011, .015, false);
   else if (m === 'grin') { F.fan(quad([-.031, my + .006], [0, my - .036], [.031, my + .006], 16).concat([[.026, my + .009], [-.026, my + .009]]), CR, .0042);
     F.fan(quad([-.025, my + .004], [0, my - .028], [.025, my + .004], 16), 5, .0047); F.fan(ell(0, my - .016, .012, .006, 14), 6, .0051); }
-  else if (m === 'smile') { sausage417(F, quad([-.029, my + .009], [0, my - .012], [.029, my + .009], 14), .0085, CR, .0044); }
-  else if (m === 'smirk') sausage417(F, quad([-.021, my - .002], [.006, my - .009], [.03, my + .013], 14), .0085, CR, .0044);
+  else if (m === 'smile') { lowerLip(.017, my - .004, -.002); sausage417(F, quad([-.029, my + .009], [0, my - .012], [.029, my + .009], 14), .0075, CR, .0044); }
+  else if (m === 'smirk') { lowerLip(.015, my - .002, 0); sausage417(F, quad([-.021, my - .002], [.006, my - .009], [.03, my + .013], 14), .0075, CR, .0044); }
   else if (m === 'zigzag') sausage417(F, Array.from({ length: 7 }, (_, i) => [-.03 + i * .01, my + (i % 2 ? .007 : -.005)]), .0085, CR, .0044);
-  else if (m === 'pout') sausage417(F, quad([-.012, my - .004], [0, my + .006], [.012, my - .004], 10), .0085, CR, .0044);
-  else sausage417(F, [[-.016, my], [.016, my]], .0085, CR, .0044);
+  else if (m === 'pout') { lowerLip(.011, my - .002, -.002); sausage417(F, quad([-.012, my - .004], [0, my + .006], [.012, my - .004], 10), .0075, CR, .0044); }
+  else { lowerLip(.014, my, 0); sausage417(F, quad([-.016, my + .001], [0, my - .0015], [.016, my + .001], 8), .0075, CR, .0044); }
   setGeo(mesh, F.vs, F.fs, F.mi);
 }
 
@@ -202,7 +206,7 @@ function CollisionConstraintSolverLite(p, a, b) { const ab = b.clone().sub(a), t
 function yuna417(id = 'YU', opt = {}) {
   const a = tkActor((o, mk) => {
     const skin = cel417('#17161d', '#0b0c14', null, 1);
-    const hair = cel417('#121629', '#04050b', '#0a0c18', .9);
+    const hair = cel417('#3d4290', '#16183f', '#272b66', 1.2), ringM = flatM('#b4d2ff');   // indigo hair: its own value against the dark face; a crisp light-blue sheen
     const TT = tkFabric('#2e3344', 731, { stains: 6, fade: 14, seams: [256] });
     const top = cel417('#323849', '#121521', '#22273a', .6, TT), topD = cel417('#262b3a', '#0c0f18', '#1a1e2b', .5, TT);
     const AT = texCanvas(512, 512, (c, w, h) => {   // apron canvas: weave, chalk dust, the double pocket, a bound hem (UV: u across, v down)
@@ -228,14 +232,14 @@ function yuna417(id = 'YU', opt = {}) {
     o.head = mk.oval(YU.HX, YU.HY, YU.HZ, skin, 1, (x, y, z) => { const k = Math.max(0, -z / YU.HZ); return [x + .012 * k * k, y * (1 - .26 * k * k), z * (1 + .03 * k)]; }, [0, 0, 0], 40, 24);
     o.face = new THREE.Mesh(new THREE.BufferGeometry(), yunaFaceMats()); o.head.add(o.face); o.face.scale.set(YU.HX / R_HEAD * 1.03, YU.HY / R_HEAD * 1.04, YU.HZ / R_HEAD * 1.02);
     // ---- hair: a cap over the skull (the face and the nape cut away below a hairline), side-swept bangs from a parting on her left
-    const HC = [YU.HX * 1.07, YU.HY * 1.08, YU.HZ * 1.08];
+    const HC = [YU.HX * 1.12, YU.HY * 1.13, YU.HZ * 1.14];   // real volume over the skull
     o.hair = mk.oval(HC[0], HC[1], HC[2], hair, .9, (x, y, z) => {
       const nx = x / HC[0], ny = y / HC[1], nz = z / HC[2];
       const face = nx > .05 && nz < .66 - .2 * ny * ny - .12 * Math.max(0, ny);   // the hairline: higher on her right (the parting is on her left)
       const low = nz < lerp(-.52, -.06, clamp((nx + 1) / 1.05, 0, 1));
       if (face || low) { const k = .86; return [x * k, y * k, z * k]; }
       const back = Math.max(0, -nx), crown = Math.max(0, nz);
-      return [x * (1 + .05 * back * crown), y, z * (1 + .03 * crown)];
+      return [x * (1 + .08 * back * crown), y * (1 + .03 * crown * (1 - Math.abs(nx))), z];
     }, [0, 0, .004], 56, 36);
     o.head.add(o.hair); o.hair.position.set(-.004, 0, .004);
     const lock = (f0, e0, f1, e1, r, bulge = .012, bend = 0) => {   // a tapered lock along the head surface: azimuth f (0 = front, + = her left), elevation e
@@ -250,41 +254,51 @@ function yuna417(id = 'YU', opt = {}) {
       for (let i = 0; i < n - 1; i++) for (let k = 0; k < SEG; k++) { const a0 = i * SEG + k, a1 = i * SEG + (k + 1) % SEG; fs.push([a0, a0 + SEG, a1 + SEG, a1]); }
       const c0 = vs.length; vs.push(pts[0].clone()); for (let k = 0; k < SEG; k++) fs.push([c0, (k + 1) % SEG, k]);
       const m = mk.geom(geo(vs, fs), hair, .55); o.head.add(m); return m; };
-    o.bangs = [lock(.45, 1.15, -1.0, .3, .046, .012, .12), lock(.36, 1.1, -.66, .48, .05, .012, .1), lock(.26, 1.02, -.36, .6, .044, .01, .06),
-      lock(.5, 1.08, .8, .4, .04, .01, -.05), lock(.62, 1.0, 1.02, .26, .036, .008, -.04), lock(-.25, 1.05, -1.2, .12, .04, .01, .06), lock(.12, 1.18, -.12, .66, .034, .01, .03)];
-    // a cool sheen: three short strokes on the crown
-    const sheenM = cel417('#3b4058', '#1c1f2e', null, .2);
-    o.sheen = [-.55, 0, .55].map((f, i) => { const pts = []; for (let k = 0; k <= 6; k++) { const ff = f + (k / 6 - .5) * .32, el = .95 - .04 * Math.abs(i - 1);
-      pts.push(V3(HC[0] * 1.012 * Math.cos(el) * Math.cos(ff + Math.PI), HC[1] * 1.012 * Math.cos(el) * Math.sin(ff + Math.PI), HC[2] * 1.012 * Math.sin(el) + .004)); }
-      const m = mk.geom(geo(...tubeGeo(pts, .005, 6, u => Math.sin(Math.PI * (.08 + .84 * u)))), sheenM, 0); o.head.add(m); return m; });
+    // fuller side-swept bangs: separate pointed locks, in a group that sways after the head (o.bangG, see poseVisual)
+    o.bangG = new THREE.Group(); o.head.add(o.bangG); o.bangG.position.set(0, 0, YU.HZ * .95); const bangIn = new THREE.Group(); o.bangG.add(bangIn); bangIn.position.set(0, 0, -YU.HZ * .95);
+    o.bangs = [lock(.45, 1.15, -1.0, .3, .058, .016, .12), lock(.38, 1.12, -.72, .44, .062, .016, .1), lock(.28, 1.06, -.44, .56, .058, .014, .07), lock(.16, 1.12, -.2, .62, .05, .014, .04),
+      lock(.5, 1.08, .82, .38, .052, .014, -.05), lock(.62, 1.02, 1.06, .22, .046, .012, -.04), lock(-.25, 1.05, -1.25, .1, .052, .014, .06), lock(.3, 1.2, .3, .6, .044, .012, .0), lock(-.5, 1.0, -1.45, .02, .044, .012, .05)];
+    for (const m of o.bangs) bangIn.add(m);
+    // the angel ring: a crisp light-blue sheen band across the crown, broken into arcs (anime hair shine)
+    { const arcs = [[-2.3, -1.55], [-1.42, -.62], [-.5, .35], [.47, 1.3], [1.42, 2.25]]; o.ring = [];
+      for (const [f0, f1] of arcs) { const vs = [], fs = [], N = 14;
+        for (let i = 0; i <= N; i++) { const u = i / N, f = lerp(f0, f1, u), el = .74 + .08 * Math.cos(f) - .02 * Math.sin(u * Math.PI), w = .011 * Math.sin(Math.PI * (.06 + .88 * u)) ** .6 + .002;
+          for (const d of [-1, 1]) { const e2 = el + d * w / YU.HZ, s2 = 1.016; vs.push(V3(HC[0] * s2 * Math.cos(e2) * Math.cos(f) - .004, HC[1] * s2 * Math.cos(e2) * Math.sin(f), HC[2] * s2 * Math.sin(e2) + .008)); } }
+        for (let i = 0; i < N; i++) fs.push([2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1]);
+        const m = new THREE.Mesh(geo(vs, fs), ringM); m.material.side = THREE.DoubleSide; o.head.add(m); o.ring.push(m); } }
     // ---- the live strands: ponytail (7 segments), two side locks, the apron bow tails
-    o.tail = yuTube(mk, hair, 40, 14, (u, an) => { const r = u < .05 ? lerp(.022, .034, u / .05) : .034 + .036 * Math.sin(Math.min(1, (u - .05) / .25) * Math.PI / 2) * (1 - u) ** .3 - .01 * u;
-      const tip = Math.max(0, 1 - u) ** .6, lobe = 1 + .22 * ss((u - .45) / .4) * Math.cos(3 * an + 1.2 * u), rr = Math.max(.0015, r * tip * lobe); return [rr, rr * .86]; }, .75);
-    o.sideL = yuTube(mk, hair, 12, 10, u => { const r = Math.max(.002, .026 * (1 - u) ** .7); return [r * .42, r]; }, .55);
-    o.sideR = yuTube(mk, hair, 12, 10, u => { const r = Math.max(.002, .026 * (1 - u) ** .7); return [r * .42, r]; }, .55);
+    o.tail = yuTube(mk, hair, 44, 16, (u, an) => { const r = u < .04 ? lerp(.026, .04, u / .04) : .04 + .05 * Math.sin(Math.min(1, (u - .04) / .3) * Math.PI / 2) * (1 - u) ** .25 - .01 * u;
+      const tip = Math.max(0, 1 - u) ** .55, lobe = 1 + .2 * ss((u - .3) / .5) * Math.cos(5 * an + 2 * u), rr = Math.max(.0015, r * tip * lobe); return [rr, rr * .88]; }, .75);
+    o.tlocks = [0, 1, 2].map(() => yuTube(mk, hair, 26, 10, u => { const r = Math.max(.0012, (.022 + .012 * Math.sin(Math.min(1, u / .3) * Math.PI / 2)) * (1 - u) ** .7); return [r, r * .8]; }, .6));
+    o.sideL = yuTube(mk, hair, 14, 10, u => { const r = Math.max(.002, .036 * (1 - u) ** .75); return [r * .4, r]; }, .55);
+    o.sideR = yuTube(mk, hair, 14, 10, u => { const r = Math.max(.002, .036 * (1 - u) ** .75); return [r * .4, r]; }, .55);
     o.tieL = yuTube(mk, apron, 8, 8, u => [.017 * (1 - u * .25), .005], .45);
     o.tieR = yuTube(mk, apron, 8, 8, u => [.017 * (1 - u * .25), .005], .45);
     // the yellow scrunchie: a puffy ruffled ring at the ponytail root
-    { const G = new THREE.TorusGeometry(.028, .015, 12, 40), P0 = G.attributes.position;
-      for (let i = 0; i < P0.count; i++) { const v = V3(P0.getX(i), P0.getY(i), P0.getZ(i)), ang = Math.atan2(v.y, v.x), c = V3(Math.cos(ang) * .028, Math.sin(ang) * .028, 0), d = v.clone().sub(c), k = 1 + .28 * Math.sin(ang * 11) ** 2;
+    { const G = new THREE.TorusGeometry(.036, .019, 12, 44), P0 = G.attributes.position;
+      for (let i = 0; i < P0.count; i++) { const v = V3(P0.getX(i), P0.getY(i), P0.getZ(i)), ang = Math.atan2(v.y, v.x), c = V3(Math.cos(ang) * .036, Math.sin(ang) * .036, 0), d = v.clone().sub(c), k = 1 + .28 * Math.sin(ang * 11) ** 2;
         P0.setXYZ(i, c.x + d.x * k, c.y + d.y * k, d.z * k * 1.15); }
       G.computeVertexNormals(); o.tie = mk.geom(G, tie, .55); }
     // ---- neck, torso (fitted top), round neckline
-    o.neck = mk.cap(.17, .04, .036, skin);
-    o.chest = mk.rbox(.19, .265, .5, .075, top, 1, (x, y, z) => { const u = (z + .25) / .5, w = .78 + .22 * u ** 1.2 + .05 * Math.exp(-(((u - .62) / .12) ** 2)) * Math.max(0, x / .095); return [x * (.9 + .12 * u) + .008 * Math.max(0, x / .095) * Math.exp(-(((u - .63) / .14) ** 2)), y * w, z]; });
-    o.collar = mk.torus(.06, .011, topD, .45); o.chest.add(o.collar); o.collar.position.set(.006, 0, .25); o.collar.scale.set(1.2, 1.25, 1);
+    o.neck = mk.cap(.17, .034, .031, skin);
+    // a feminine torso: a defined waist (u ~ .18), a soft modest bust line (u ~ .68), narrow shoulders
+    o.chest = mk.rbox(.18, .235, .5, .07, top, 1, (x, y, z) => { const u = (z + .25) / .5, fr = Math.max(0, x / .09), bell = q => Math.exp(-(q * q));
+      const w = .8 + .16 * ss((u - .18) / .5) - .1 * bell((u - .18) / .14) + .05 * bell((u - .68) / .12) - .08 * ss((u - .88) / .12);
+      return [x * (.86 + .1 * ss((u - .2) / .5) - .06 * bell((u - .18) / .14)) + .016 * fr * bell((u - .68) / .1), y * w, z]; });
+    o.collar = mk.torus(.055, .009, topD, .45); o.chest.add(o.collar); o.collar.position.set(.006, 0, .25); o.collar.scale.set(1.2, 1.25, 1);
     // apron bib: a curved canvas plate with a stitched patch pocket; neck strap; back straps crossing in an X
-    o.bib = mk.rbox(.014, .18, .24, .006, apron, .7, (x, y, z) => [x - y * y * .8, y * (1 - .1 * (z + .12) / .24), z]); o.chest.add(o.bib); o.bib.position.set(.103, 0, .02);
+    o.bib = mk.rbox(.014, .16, .24, .006, apron, .7, (x, y, z) => [x - y * y * .9 + .012 * Math.exp(-(((z - .05) / .06) ** 2)), y * (1 - .12 * (z + .12) / .24), z]); o.chest.add(o.bib); o.bib.position.set(.097, 0, .03);
     tkDecal(o.bib, texCanvas(256, 200, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = 'rgba(120,122,128,.85)'; c.fillRect(46, 70, 164, 110);
       c.strokeStyle = 'rgba(30,30,34,.7)'; c.lineWidth = 4; c.setLineDash([8, 6]); c.strokeRect(50, 74, 156, 102); c.strokeRect(10, 10, w - 20, h - 20); c.setLineDash([]);
       c.fillStyle = 'rgba(0,0,0,.3)'; c.fillRect(46, 70, 164, 6); c.fillStyle = '#f5f1e6'; c.save(); c.translate(178, 62); c.rotate(-.25); c.fillRect(-4, -26, 9, 34); c.restore(); }), .145, .113, [.0085, 0, 0]);   // a chalk stick in the pocket
-    for (const sd of [-1, 1]) { const st = mk.cap(.17, .007, .007, apronD, .3); o.chest.add(st); st.position.set(.105, sd * .085, .13); st.quaternion.setFromUnitVectors(ZUP, V3(-.55, -sd * .28, .78).normalize()); }
+    for (const sd of [-1, 1]) { const st = mk.cap(.17, .007, .007, apronD, .3); o.chest.add(st); st.position.set(.1, sd * .075, .14); st.quaternion.setFromUnitVectors(ZUP, V3(-.55, -sd * .28, .78).normalize()); }
     for (const sd of [-1, 1]) { const st = mk.rbox(.008, .028, .44, .003, apronD, .3); o.chest.add(st); st.position.set(-.1, 0, .0); st.rotation.x = sd * .5; }
     // pelvis (trousers), apron waistband and the bow at the back
-    o.pelvis = mk.oval(.105, .13, .1, pants, .8);
-    o.band = mk.torus(.115, .011, apronD, .4); o.pelvis.add(o.band); o.band.position.z = .06; o.band.scale.set(1, 1.16, 1.4);
-    o.bow = []; for (const sd of [-1, 1]) { const l = mk.torus(.03, .009, apron, .4); o.pelvis.add(l); l.position.set(-.13, sd * .03, .06); l.rotation.set(Math.PI / 2, sd * .5, 0, 'YXZ'); l.scale.set(1, .55, 1); o.bow.push(l); }
-    o.knot = mk.oval(.016, .014, .012, apronD, .4); o.pelvis.add(o.knot); o.knot.position.set(-.135, 0, .06);
+    o.pelvis = mk.oval(.112, .148, .11, pants, .8, (x, y, z) => [x * (1 + .06 * Math.max(0, -x / .112)), y * (1 - .1 * Math.max(0, z / .11)), z]);   // soft round hips, wider than the waist
+    // the apron waistband ties AT the waist (narrowest point of the top), the bow at the back
+    o.band = mk.torus(.1, .01, apronD, .4); o.chest.add(o.band); o.band.position.z = -.16; o.band.scale.set(.86, 1.02, 1.3);
+    o.bow = []; for (const sd of [-1, 1]) { const l = mk.torus(.032, .009, apron, .4); o.chest.add(l); l.position.set(-.098, sd * .032, -.16); l.rotation.set(Math.PI / 2, sd * .5, 0, 'YXZ'); l.scale.set(1, .55, 1); o.bow.push(l); }
+    o.knot = mk.oval(.016, .014, .012, apronD, .4); o.chest.add(o.knot); o.knot.position.set(-.1, 0, -.16);
     // apron skirt: a live drape (see poseVisual), outside + inside faces, a bound hem
     const COLS = 17, ROWS = 11;
     { const G = new THREE.BufferGeometry(), pos = new THREE.BufferAttribute(new Float32Array(COLS * ROWS * 3), 3).setUsage(THREE.DynamicDrawUsage), uv = [], idx = [];
@@ -297,18 +311,21 @@ function yuna417(id = 'YU', opt = {}) {
     // arms: rolled sleeves above the elbow, bare forearms; small hands
     for (const s of ['L', 'R']) {
       o['shp' + s] = mk.oval(.046, .046, .044, top, .7);
-      o['ua' + s] = mk.cap(.22, .05, .046, top);
-      o['roll' + s] = mk.torus(.048, .017, topD, .45); o['roll2' + s] = mk.torus(.046, .01, top, .3);
-      o['ub' + s] = mk.cap(.06, .036, .034, skin); o['fa' + s] = mk.cap(.28, .033, .026, skin);
-      buildHand(o, s, skin, skin, (l, a1, b1, m) => mk.cap(l * 1.02, a1 * .86, b1 * .86, m), (a1, b1, c1, m, ol, sq, off) => mk.oval(a1 * .9, b1 * .86, c1 * .92, m, .78, sq, off)); o['gcf' + s].visible = false;
-      o['tg' + s] = mk.cap(.4, .068, .058, pants); o['sh' + s] = mk.cap(.37, .05, .046, pants);
+      o['ua' + s] = mk.cap(.22, .045, .04, top);
+      o['roll' + s] = mk.torus(.042, .015, topD, .45); o['roll2' + s] = mk.torus(.04, .009, top, .3);
+      o['ub' + s] = mk.cap(.06, .031, .029, skin); o['fa' + s] = mk.cap(.28, .028, .021, skin);
+      // graceful hands: long slender fingers, a narrow palm
+      buildHand(o, s, skin, skin, (l, a1, b1, m) => mk.cap(l * 1.12, a1 * .74, b1 * .7, m), (a1, b1, c1, m, ol, sq, off) => mk.oval(a1 * .88, b1 * .78, c1 * .8, m, .78, sq, off)); o['gcf' + s].visible = false;
+      o['tg' + s] = mk.cap(.4, .066, .05, pants); o['sh' + s] = mk.cap(.37, .046, .038, pants);
       o['cuf' + s] = mk.torus(.05, .011, pantsD, .35);
       o['ft' + s] = mk.oval(.112, .042, .038, sock, .85, (x, y, z) => [x, y * (1 - .28 * Math.max(0, x / .112)), z < 0 ? z * .75 : z * (.9 - .45 * Math.max(0, x / .112))], [.048, 0, -.03]);
-      o['toe' + s] = mk.rbox(.03, .004, .022, .002, cel417('#b9b2a5', '#6a655c', null, 0), 0); o['ft' + s].add(o['toe' + s]); o['toe' + s].position.set(.13, -.006, -.02);   // the split-toe seam
+      const sdF = s === 'L' ? 1 : -1;   // split-toe sock: a separate big toe on the inner side, a dark groove between
+      o['bt' + s] = mk.oval(.03, .016, .02, sock, .5); o['ft' + s].add(o['bt' + s]); o['bt' + s].position.set(.142, -sdF * .016, -.03);
+      o['toe' + s] = mk.rbox(.05, .006, .03, .002, cel417('#4a463f', '#1e1c18', null, 0), 0); o['ft' + s].add(o['toe' + s]); o['toe' + s].position.set(.13, -sdF * .001, -.026);
       o['sole' + s] = mk.oval(.1, .034, .008, sole, .3); o['ft' + s].add(o['sole' + s]); o['sole' + s].position.set(.05, 0, -.057);
     }
     // ---------------------------------------------------------------- per frame
-    const TAIL_REST = [[-.62, 0, .78], [-.9, 0, -.1], [-.45, 0, -.89], [-.12, 0, -.99], [.04, 0, -1], [.08, 0, -1], [.06, 0, -1], [.03, 0, -1], [0, 0, -1]].map(v => V3(...v).normalize());
+    const TAIL_REST = [[-.5, 0, .86], [-.92, 0, .05], [-.55, 0, -.83], [-.08, 0, -1], [.16, 0, -.99], [.12, 0, -.99], [-.05, 0, -1], [-.14, 0, -.99], [-.06, 0, -1]].map(v => V3(...v).normalize());
     const TAIL_G = [0, .15, .38, .55, .66, .72, .76, .8, .82], TAIL_SEG = .1;
     const DT = 1 / 60, WIN = 60;
     const sim = (H, spec) => {   // spec: anchor(J) V3, frame(J) Matrix4, rest [V3], seg, k0, k1, c, g [], cols(J) colliders
@@ -322,7 +339,9 @@ function yuna417(id = 'YU', opt = {}) {
           v[i].addScaledVector(tgt.sub(x[i]), k * DT);
           const vp = v[i - 1], dmp = Math.exp(-spec.c * DT); v[i].sub(vp).multiplyScalar(dmp).add(vp).multiplyScalar(Math.exp(-.8 * DT));   // damp the motion relative to the parent (no streaming), a little air drag
           let xn = x[i].clone().addScaledVector(v[i], DT);
-          xn = x[i - 1].clone().addScaledVector(d0(xn.sub(x[i - 1])), spec.seg);
+          let dd = d0(xn.sub(x[i - 1])); const lim = spec.lim ?? .61, cd = dd.dot(dir);   // swing limit: at most ~35 deg off the rest direction
+          if (cd < Math.cos(lim)) { const pp = d0(dd.clone().addScaledVector(dir, -cd)); dd = dir.clone().multiplyScalar(Math.cos(lim)).addScaledVector(pp, Math.sin(lim)); }
+          xn = x[i - 1].clone().addScaledVector(dd, spec.seg);
           for (const c of cols) yuOut(xn, c);
           if (xn.z < .01) xn.z = .01;
           v[i].copy(xn).sub(x[i]).divideScalar(DT); x[i] = xn; } }
@@ -332,7 +351,10 @@ function yuna417(id = 'YU', opt = {}) {
       { k: 's', c: J.shL, r: .075 }, { k: 's', c: J.shR, r: .075 }];
     const hpt = (J, x, y, z) => J.hc.clone().add(ap(J.Mh, x, y, z));
     return (J, t) => {
-      if (a.kneel) Object.assign(J, yunaKneelJ(a, t));
+      if (!J._yu) { J._yu = 1;   // once per frame object: a re-dress by the collision solver keeps its fixes
+        if (a.kneel) Object.assign(J, yunaKneelJ(a, t));   // feminine shoulders: 2.2 cm narrower on each side; the arm is re-solved to the same wrist (no hand slides)
+        for (const [s, sd] of [['L', 1], ['R', -1]]) { const sh = J['sh' + s].clone().add(ap(J.Mc, 0, -sd * .022, -.004)), wr = J['wr' + s], pole = J['el' + s].clone().sub(J['sh' + s].clone().lerp(wr, .5));
+          const [el, w2] = ik(sh, wr, DIM.ua, DIM.fa, pole.lengthSq() > 1e-8 ? pole.normalize() : ap(J.Mc, -.3, sd * .5, -.8)); J['sh' + s] = sh; J['el' + s] = el; J['wr' + s] = w2; } }
       a._t = t;
       const lv = a.live || {};
       // history (local space), oldest first, the current frame last
@@ -344,13 +366,20 @@ function yuna417(id = 'YU', opt = {}) {
       place(o.chest, J.hip.clone().add(ap(J.Mc, 0, 0, .245)), J.Mc);
       place(o.pelvis, J.hip, J.Mp);
       // ponytail: anchored high on the back of the head
-      const TA = [-.14, 0, .15];
-      const tailPts = sim(H, { anchor: Jh => hpt(Jh, ...TA), frame: Jh => Jh.Mh, rest: TAIL_REST, seg: TAIL_SEG, k0: 230, k1: 70, c: 9, g: TAIL_G, cols: Jh => headCols(Jh, .03) });
+      const TA = [-.1, 0, .2];   // high on the crown: the scrunchie shows above the head from the front
+      const tailPts = sim(H, { anchor: Jh => hpt(Jh, ...TA), frame: Jh => Jh.Mh, rest: TAIL_REST, seg: TAIL_SEG, k0: 300, k1: 120, c: 16, g: TAIL_G, cols: Jh => headCols(Jh, .05) });
       o.tail.update(tailPts);
+      o.tlocks.forEach((tb, k) => { const sy = [-1, 1, 0][k], sx = [0, 0, -1][k];   // three looser locks fanned around the main tail, each with its own lag
+        const rest = TAIL_REST.slice(0, 8).map((v, i) => V3(v.x + sx * .16 * Math.sin(i / 7 * Math.PI), sy * .2 * Math.sin(i / 7 * Math.PI) + sy * .05, v.z).normalize());
+        tb.update(sim(H, { anchor: Jh => hpt(Jh, TA[0] - .01, sy * .012, TA[2] - .004), frame: Jh => Jh.Mh, rest, seg: .092, k0: 260 - 30 * k, k1: 95, c: 14, g: TAIL_G, cols: Jh => headCols(Jh, .05) })); });
+      // bangs sway after the head: a short virtual lock (forehead -> tip) lagged by the same spring; the bang group rotates about the crown
+      { const bt = sim(H, { anchor: Jh => hpt(Jh, .1, 0, .17), frame: Jh => Jh.Mh, rest: [V3(.55, 0, -.83)], seg: .12, k0: 240, k1: 240, c: 13, g: [0], cols: () => [], lim: .3 })[1];
+        const dv = bt.clone().sub(J.hc).applyMatrix4(J.Mh.clone().transpose()).sub(V3(.1, 0, .17).addScaledVector(V3(.55, 0, -.83), .12));
+        o.bangG.rotation.set(clamp(dv.y / .1, -.22, .22), clamp(-dv.x / .1, -.18, .18), 0); }
       o.tie.position.copy(tailPts[0].clone().lerp(tailPts[1], .12)); o.tie.quaternion.setFromUnitVectors(ZUP, d0(tailPts[1].clone().sub(tailPts[0])));
       for (const [s, sd] of [['L', 1], ['R', -1]]) {
-        const pts = sim(H, { anchor: Jh => hpt(Jh, .075, sd * .165, .08), frame: Jh => Jh.Mh, rest: [V3(.2, sd * .12, -1).normalize(), V3(.12, sd * .02, -1).normalize(), V3(.1, -sd * .08, -1).normalize(), V3(.12, -sd * .2, -1).normalize()],
-          seg: .05, k0: 320, k1: 150, c: 13, g: [0, .1, .2, .3], cols: Jh => [{ k: 's', c: Jh.hc, r: R_HEAD * .9 }, { k: 's', c: Jh['sh' + s], r: .075 }] });
+        const pts = sim(H, { anchor: Jh => hpt(Jh, .07, sd * .17, .09), frame: Jh => Jh.Mh, rest: [V3(.22, sd * .14, -1).normalize(), V3(.14, sd * .03, -1).normalize(), V3(.1, -sd * .06, -1).normalize(), V3(.14, -sd * .2, -1).normalize()],
+          seg: .068, k0: 300, k1: 140, c: 14, lim: .4, g: [0, .1, .2, .3], cols: Jh => [{ k: 's', c: Jh.hc, r: R_HEAD * .9 }, { k: 's', c: Jh['sh' + s], r: .05 }] });
         o['side' + s].update(pts);
         const tp = sim(H, { anchor: Jh => Jh.hip.clone().add(ap(Jh.Mp, -.135, sd * .03, .05)), frame: Jh => Jh.Mp, rest: [V3(-.3, sd * .35, -1).normalize(), V3(-.1, sd * .1, -1).normalize(), V3(0, 0, -1)],
           seg: .06, k0: 160, k1: 90, c: 8, g: [.3, .5, .7], cols: Jh => [{ k: 's', c: Jh.hip, r: .14 }, { k: 'c', a: Jh['hj' + s], b: Jh['kn' + s], r: .075 }] });
@@ -381,13 +410,13 @@ function yuna417(id = 'YU', opt = {}) {
       lag.clampLength(0, .09);
       const Mp = J.Mp, hip = J.hip, kneeMid = J.knL.clone().add(J.knR).multiplyScalar(.5), hjMid = J.hjL.clone().add(J.hjR).multiplyScalar(.5);
       const cols = [{ k: 'c', a: J.hjL, b: J.knL, r: .086 }, { k: 'c', a: J.hjR, b: J.knR, r: .086 }, { k: 's', c: J.knL, r: .07 }, { k: 's', c: J.knR, r: .07 },
-        { k: 'e', a: hjMid, b: kneeMid, side: ap(Mp, 0, 1, 0), ry: DIM.hipW + .085, rz: .082 }, { k: 's', c: hip.clone().add(ap(Mp, 0, 0, -.01)), r: .128 },
+        { k: 'e', a: hjMid, b: kneeMid, side: ap(Mp, 0, 1, 0), ry: DIM.hipW + .085, rz: .082 }, { k: 's', c: hip.clone().add(ap(Mp, 0, .045, -.01)), r: .125 }, { k: 's', c: hip.clone().add(ap(Mp, 0, -.045, -.01)), r: .125 },
         { k: 'c', a: J.knL, b: J.anL, r: .058 }, { k: 'c', a: J.knR, b: J.anR, r: .058 }];
-      const C = o.skirtCols, Rw = o.skirtRows, segL = .05, P0 = o.skirtG.attributes.position, grid = [];
+      const C = o.skirtCols, Rw = o.skirtRows, segL = .054, P0 = o.skirtG.attributes.position, grid = [];
       const down = V3(0, 0, -1);
       for (let c = 0; c < C; c++) { const an = lerp(-1.5, 1.5, c / (C - 1)), ca = Math.cos(an), sa = Math.sin(an);
-        let p = hip.clone().add(ap(Mp, .115 * ca, .135 * sa, .055)); const col = [p.clone()];
-        const out = ap(Mp, ca, sa * .9, 0).normalize();
+        let p = hip.clone().add(ap(J.Mc, .086 * ca, .1 * sa, .085)); const col = [p.clone()];   // the waistband ring (narrow waist), the skirt flares over the hips
+        const out = ap(Mp, ca, sa * 1.05, 0).normalize();
         for (let r = 1; r < Rw; r++) { const q = r / (Rw - 1);
           const fl = (.2 + .12 * q) * (1 - .55 * ss((Math.abs(an) - .9) / .6)), floor = p.z < .02;
           const dir = floor ? out.clone().multiplyScalar(.3).add(V3(0, 0, -1)).normalize() : down.clone().addScaledVector(out, fl).addScaledVector(lag, 5 * q).normalize();
@@ -410,6 +439,6 @@ function yuna417(id = 'YU', opt = {}) {
     };
   }, { id, home: opt.home, keys: opt.keys, scale: opt.scale ?? .95 });
   a.face = 'normal, level, smile'; a.live = {}; a.kneel = null;
-  if (!opt.keys) KEYS[id] = [[0, tkAt(0, { hz: .905, LH: [.14, .05, .76], RH: [.15, -.04, .78], cL: .45, cR: .5, poleL: [-.4, .8, -.3], poleR: [-.4, -.8, -.3] })]];
+  if (!opt.keys) KEYS[id] = [[0, tkAt(0, { hz: .9, hy: .022, roll: -.045, hr: .04, LF: [.1, .095], RF: [-.02, -.085], LH: [.14, .05, .76], RH: [.15, -.04, .78], cL: .45, cR: .5, poleL: [-.4, .8, -.3], poleR: [-.4, -.8, -.3] })]];   // feminine rest: weight on one hip
   return a;
 }
