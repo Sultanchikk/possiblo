@@ -36,6 +36,7 @@
 //#include src/animation/Robe417.js
 //#include characters/kirito_robe417.js
 //#include characters/yuna.js
+//#include characters/yuna_poses.js
 //#include sets/tartarus/kit.js
 //#include sets/temple_hall.js
 //#include sets/thousand_steps.js
@@ -90,7 +91,34 @@ const KFACE = t => {   // face417 state on the chunk clock
 };
 const KR = kiritoRobe417(KFACE, { legs: () => 'cross' });
 // ---------------------------------------------------------------- Yuna (helper 1's build), kneeling behind his left shoulder
-const YU = yuna417('YU', { home: [V3(-1.15, .5, 0), 0] });
+const YU = yuna417('YU', { home: [V3(-1.15, .3, 0), 0] });
+const YL = new AnimeLipSyncController(SYNC, 'yuna', { director: AS });
+const KJ0 = KR.pose(16.0), KJh = KR.pose(26.3), leftOf = J => { const l = J.shL.clone().sub(J.shR); l.z = 0; return l.normalize(); };
+const EAR = KJ0.hc.clone().addScaledVector(leftOf(KJ0), R_HEAD * .98).add(V3(-.01, 0, -.01));
+if (typeof yunaChalkStub === 'function') yunaChalkStub(YU);
+const tally = (HALL.anchors && HALL.anchors.floorTally) ? HALL.anchors.floorTally.clone() : V3(-.55, .55, 0); tally.z = 0;
+const YS = yunaSeiza(), YT = yunaTilt(YS, 5), YC = yunaChinFists(), YW = yunaWhisper(YU, EAR, KJ0.hc), YH = yunaHug(YU, { shL: KJh.shL, shR: KJh.shR, neck: KJh.neck, hc: KJh.hc, hip: KJh.hip });
+const YCH0 = yunaChalk(YU, tally, V3(1, .25, 0), 0), YCH1 = yunaChalk(YU, tally, V3(1, .25, 0), 1);
+const preW = Object.assign(yuDeep(YW), { lean: .3, hp: -.05, wR: [0, 0, 0, 0], wL: [0, 0, 0, 0], LH: YS.LH, RH: YS.RH });
+const YWb = Object.assign(yuDeep(YW), { lean: .45, hp: .02, wR: [0, 0, 0, 0], LH: YS.LH, RH: YS.RH });   // s014: eases back an inch, eyebrow up
+YU.kneel = [[0, YS], [2.35, YS], [2.6, YT, 'back'], [7.3, YT], [7.75, YC, 'back'], [13.55, YC], [13.95, YCH0, 'out'], [14.25, YCH0], [14.6, YCH1, 'io'],
+  [14.72, Object.assign(yuDeep(YCH1), { wR: [YCH1.wR[0], YCH1.wR[1], YCH1.wR[2] + .03, 1] }), 'out'], [14.8, YCH1, 'snap'], [15.4, YS, 'out'],
+  ...yunaKneelWalkSafe(15.6, YS, preW), [16.75, YW, 'back'], [19.0, YW], [19.75, YWb, 'out'], [22.0, YWb],
+  ...yunaKneelWalkSafe(22.2, Object.assign(yuDeep(YWb), { wR: [0, 0, 0, 0] }), YS), [24.3, YC, 'back'], [25.4, yunaTilt(YC, 6), 'back'], [26.08, yunaTilt(YC, 6)],
+  [26.36, YH, 'snap'], [26.5, Object.assign(yuDeep(YH), { lean: YH.lean + .02 })], [T_FREEZE, Object.assign(yuDeep(YH), { lean: YH.lean + .025 })], [DUR, Object.assign(yuDeep(YH), { lean: YH.lean + .025 })]];
+function yunaKneelWalkSafe(t0, A, B) { try { return yunaKneeWalk(t0, A, B, 2, .3); } catch (e) { return [[t0 + .6, B, 'out']]; } }
+const yunaFace = t => {   // shot-table faces; live: blink, gaze, lip-sync, blush on the hug
+  const st = YL.stateAt(t), open = st === 'OPEN_WIDE' || st === 'EMOTION_ALT' ? 1 : st === 'HALF_OPEN' ? .5 : 0;
+  let f = 'happy, raised, smile', gaze = [0, 0], blush = 0, brow = {};
+  if (t >= 7.6 && t < 12.36) { f = 'normal, raised, smirk'; gaze = [.3, .35]; }
+  else if (t >= 12.36 && t < 13.9) f = 'happy, level, smile';
+  else if (t >= 13.9 && t < 15.6) { f = 'normal, level, smirk'; gaze = [-.3, -.8]; }
+  else if (t >= 16.6 && t < 19.66) { f = 'normal, level, smirk'; gaze = [.6, -.2]; }
+  else if (t >= 19.66 && t < 22.1) { f = 'normal, raised, smirk'; gaze = [.5, 0]; }
+  else if (t >= 26.3) { f = 'closed, level, smile'; blush = .6; }
+  const blink = [1.9, 6.2, 10.8, 15.1, 23.5, 25.0].some(b => t > b && t < b + .1) ? 1 : 0;
+  return { f, live: { blink, gaze, open, blush, ...brow } };
+};
 // ---------------------------------------------------------------- shots: camera per cut (pos, target, lens, dof)
 const head = () => KR.ch.o.head.getWorldPosition(V3());
 const SH = [
@@ -107,7 +135,7 @@ const SH = [
     dof: (t) => t < 19.16 ? { focus: 'face', aperture: .1 } : null },
   { id: 's014', t0: 19.66, set: 'hall', cam: (u, t) => [V3(2.9, .25, 1.0), V3(0, .17, .98), 85], dof: () => ({ focus: 'face', aperture: .1 }) },
   { id: 's015', t0: 22.02, set: 'steps', cam: (u, t) => STEPS.crane ? STEPS.crane(sat((t - 22.02) / 2.56)) : [V3(60, 380, 40), V3(20, 400, 20), 30], dof: () => null },
-  { id: 's016', t0: 24.58, set: 'hall', cam: (u, t) => [V3(2.45, .7, 1.05), V3(-1.1, .55, 1.1), 135], dof: (t) => ({ focus: lerp(2.45, 3.6, ss(sat((t - 24.75) / .45))), aperture: .14 }) },
+  { id: 's016', t0: 24.58, set: 'hall', cam: (u, t) => [V3(2.45, .75, 1.05), yunaHead(YU).add(V3(0, -.12, -.02)), 135], dof: (t) => ({ focus: lerp(cam.position.distanceTo(head()) - .18, cam.position.distanceTo(yunaHead(YU)) - .1, ss(sat((t - 24.75) / .45))), aperture: .14 }) },
   { id: 's017', t0: 26.08, set: 'hall', cam: (u, t) => [V3(2.9, .25, 1.0), V3(0, .17, .98), 85], dof: () => ({ focus: 'face', aperture: .1 }) },
   { id: 's019', t0: 27.28, set: 'rewind', cam: (u, t) => [V3(2.9, .25, 1.0), V3(0, .17, .98), 85], dof: () => null },
 ];
@@ -126,6 +154,11 @@ window.renderFrame = t => {
   KR.robe.show(set === 'hall'); kirVisible(KR.ch, set === 'hall'); KR.ch.o.chest.visible = false;
   for (const s of ['L', 'R']) { KR.ch.o['sleeve' + s].visible = false; KR.ch.o['crop' + s].visible = false; }
   const J = KR.draw(tp);
+  tkShow(YU, set === 'hall'); { const yf = yunaFace(tp); YU.face = yf.f; YU.live = yf.live; }
+  SceneCollision.beat = win(tp, 26.2, DUR) ? { allowCollisionPairs: [['YU.handL', 'K.torso'], ['YU.handR', 'K.torso'], ['YU.forearmL', 'K.torso'], ['YU.forearmR', 'K.torso'], ['YU.forearmL', 'K.head'], ['YU.forearmR', 'K.head'], ['YU.handL', 'K.head'], ['YU.handR', 'K.head']], grapple: [['YU', 'K']] }
+    : win(tp, 16.6, 22.1) ? { grapple: [['YU', 'K']], allowCollisionPairs: [['YU.handR', 'YU.head'], ['YU.forearmR', 'YU.head']] } : {};
+  const YWJ = tkPose(YU, tp);
+  if (YU.o.chalk) YU.o.chalk.visible = win(tp, 13.95, 14.9); if (YU.o.chalk && YU.o.chalk.visible && typeof yunaChalkPose === 'function') yunaChalkPose(YU);
   let [p, q, lens] = S.id === 's019' ? (t < R1 ? SH[SH.length - 2].cam(0, tp) : STEPS.crane ? STEPS.crane(1 - sat((t - R1) / (R2 - R1))) : [V3(60, 380, 40), V3(20, 400, 20), 30]) : S.cam(t - S.t0, t);
   if (S.id === 's007' && t > T_SLAP) { const a = t - T_SLAP, k = Math.exp(-a * 9) * (a < .1 ? 1 : .6); p = p.clone().add(V3(0, Math.sin(a * 97) * .012 * k, Math.sin(a * 71 + 1) * .008 * k)); }
   if (S.id === 's007' && t > T_SLAP - .001 && t < T_SLAP + .1) lens += 4;   // punch-in during the hit-stop
