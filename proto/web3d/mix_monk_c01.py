@@ -172,7 +172,7 @@ vhs = L('ui/fs626663_VHS_Rewind_Tape_Stop_Power_Off.wav.ogg')
 place(sfx, vhs, T_REW, .7, dur=2.4, fin=.01, fout=.2, align=False)                        # s019 the rewind
 place(sfx, L('ui/fs574865_VHS_tape_clicks_rewind_play_mechanical_05.flac.ogg'), 29.72, .8, dur=.5)   # the cassette clunk
 
-mix = voice * 1.0 + sfx * .8 + bed * .5 + music * .9
+mix = voice * 1.0 + sfx * .4 + bed * .5 + music * .15   # user 2026-12-17: background music barely audible; sound effects 6 dB down
 mix /= max(1.0, np.abs(mix).max() / .95)
 
 if __name__ == '__main__':

@@ -81,6 +81,11 @@ Every hit, catch or clash in a fight gets all of these, in one pass, before the 
 - **Camera.** A shake that decays exponentially from the contact (about 0.3 s); nothing shakes before it.
 - **Sound.** Every contact gets its own peak-aligned hit plus a tight punch layer (`t01_hit_sweet`); skids, scrapes and breaks are their own cues.
 
+### 4c. Framing and camera (user 2026-12-17, relayed by the monk_crush c07 helper; applies to every chunk)
+- **Few close-ups.** A close-up only for a real film moment (a face in the light, a key line, a reveal); every other shot is medium or wide.
+- **The camera moves and changes angle:** arcs, slides and crane moves (a per-shot MOVE table in the scene); push-ins are rare (one or two per chunk). This replaces the old "Static camera" row above for the 3D engine.
+- **Blur only behind the subject,** never on the face or in front of it: `compose417dof` is back-only by default (`dof.front = true` re-enables front blur for a deliberate foreground pass). Focus on the front of the nearest face in frame.
+
 ## 5. Our fact device
 Inner views (what happens inside a character): `docs/INNER_VIEW.md` (chosen: sense view as the signature + control room for explanations). Facts: the sticker fact (`docs/FACT_DEVICE.md`, variant A, chosen 2026-12-11). The whole channel set: `docs/SIGNATURES.md`.
 
