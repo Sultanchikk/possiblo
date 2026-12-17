@@ -314,7 +314,7 @@ place(sfx, L('water/fs836009_Bloop_Delay.ogg'), 103.08, .45, dur=.4)            
 # the effects and the beds duck under the voice (docs/AUDIO.md: the voice is on top; ~-10 dB while anyone speaks, a fast attack and a slow release)
 act = np.clip(movavg(np.abs(voice).max(1), int(.02 * SR)) * 6, 0, 1); act = np.maximum(act, movavg(act, int(.35 * SR)))
 sfx *= (1 - .68 * act)[:, None]; bed *= (1 - .7 * act)[:, None]
-mix = voice * 1.0 + sfx * .4 + bed * .5 + music * .15   # user rule (2026-12-17): music barely audible, SFX 6 dB down
+mix = voice * 1.25 + sfx * 0.2 + bed * 0.35 + music * .15   # user 2026-12-17: music barely audible; sound effects 12 dB under the first mixes; voices louder
 mix /= max(1.0, np.abs(mix).max() / .95)
 
 if __name__ == '__main__':

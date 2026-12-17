@@ -162,7 +162,7 @@ for i in range(16): place(sfx, tick(2800, .04), 41.4 + i * .13, .2, align=False)
 place(sfx, L('impact/Dull_thud.ogg', 'lowpass=f=1500'), T_SEAL + .12, .5, dur=.3)   # the seal
 place(sfx, L('whoosh/fs812666_Sound_Design_Elements_Whoosh_SFX_031.ogg'), T_ROLL, .35, dur=.5)   # rolled up in one move
 
-mix = voice * 1.0 + sfx * .4 + bed * .5 + music * .15   # user 2026-12-17: background music barely audible; sound effects 6 dB down
+mix = voice * 1.25 + sfx * 0.2 + bed * 0.35 + music * .15   # user 2026-12-17: music barely audible; sound effects 12 dB under the first mixes; voices louder
 mix /= max(1.0, np.abs(mix).max() / .95)
 
 if __name__ == '__main__':

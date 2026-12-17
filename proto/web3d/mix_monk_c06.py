@@ -181,7 +181,7 @@ place(sfx, swish(.9, 2500, 9000), 37.85, .22, align=False); place(sfx, tick(3000
 for at, f in ((38.2, 460), (38.55, 500)): place(sfx, caw(.28, f), at, .08, align=False, pan=-.4)       # crows far below
 place(sfx, L('nature/fs434024_Bird_Robin_Isolated.ogg', 'highpass=f=1500'), 40.3, .4, dur=1.0, fout=.3)   # one bird call
 
-mix = voice * 1.0 + sfx * .4 + bed * .5 + music * .15   # user rule (2026-12-17): music barely audible, SFX 6 dB down
+mix = voice * 1.25 + sfx * 0.2 + bed * 0.35 + music * .15   # user 2026-12-17: music barely audible; sound effects 12 dB under the first mixes; voices louder
 mix /= max(1.0, np.abs(mix).max() / .95)
 
 if __name__ == '__main__':

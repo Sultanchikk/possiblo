@@ -153,7 +153,7 @@ place(sfx, squeak(.22, 1800), 46.2, .4, align=False)                            
 place(sfx, L('whoosh/fs812666_Sound_Design_Elements_Whoosh_SFX_031.ogg'), 47.2, .4, dur=.5)             # snap out
 place(sfx, pluck(196, .6), 48.15, .6, align=False)                                                       # the chef's shrug
 
-mix = voice * 1.0 + sfx * .425 + bed * .5 + music * .15   # user 2026-12-17: background music barely audible; sound effects 6 dB down
+mix = voice * 1.25 + sfx * 0.212 + bed * 0.35 + music * .15   # user 2026-12-17: music barely audible; sound effects 12 dB under the first mixes; voices louder
 mix /= max(1.0, np.abs(mix).max() / .95)
 
 if __name__ == '__main__':

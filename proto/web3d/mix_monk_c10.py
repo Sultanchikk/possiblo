@@ -266,7 +266,7 @@ place(sfx, G('beads_click'), 99.6, .5, dur=.8)                                  
 loop(sfx, L('water/fs792924_Bottle_Drip.ogg', 'volume=0.6'), 101.9, DUR, .12, fin=.3, fout=.5)    # u drips from the eaves
 place(sfx, meow(), 118.5, .55, align=False)                                                        # Zz the cat
 
-mix = voice * 1.0 + sfx * .4 + bed * .55 + music * .15   # docs/AUDIO.md (user 2026-12-17): music barely audible, SFX 6 dB down
+mix = voice * 1.25 + sfx * 0.2 + bed * 0.385 + music * .15   # user 2026-12-17: music barely audible; sound effects 12 dB under the first mixes; voices louder
 mix /= max(1.0, np.abs(mix).max() / .95)
 
 if __name__ == '__main__':

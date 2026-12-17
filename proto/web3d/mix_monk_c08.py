@@ -168,7 +168,7 @@ place(sfx, L('ui/fs571513_Soft-Notifications_-_Bell_-_Ding-Dong.mp3.ogg'), T_CLI
 for i in range(10): place(sfx, L('body/fs565716_Footsteps_Walking_On_Wooden_Floor_Medium_Pace.wav.ogg', 'highpass=f=400'), 58.8 + i * .2, .25, dur=.12)
 for i in range(3): place(sfx, L('house/fs272015_Crumpling_Paper.ogg', 'highpass=f=1500'), 59.3 + i * .5, .2, dur=.2)   # the shoji slide open
 
-mix = voice * 1.0 + sfx * .4 + bed * .5 + music * .15   # user 2026-12-17: background music barely audible; sound effects 6 dB down
+mix = voice * 1.25 + sfx * 0.2 + bed * 0.35 + music * .15   # user 2026-12-17: music barely audible; sound effects 12 dB under the first mixes; voices louder
 mix /= max(1.0, np.abs(mix).max() / .95)
 
 if __name__ == '__main__':

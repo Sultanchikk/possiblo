@@ -204,7 +204,7 @@ place(sfx, L('whoosh/fs812689_Sound_Design_Elements_Whoosh_SFX_052.ogg', 'lowpas
 place(sfx, L('impact/Dull_thud.ogg', 'lowpass=f=500'), T_CLOSE, .35, dur=.3)
 place(sfx, ting(2093, 2.0), T_END, .45, align=False); place(sfx, ting(3136, 1.6), T_END + .12, .3, align=False)   # the end card sting
 
-mix = voice * 1.0 + sfx * .4 + bed * .5 + music * .15   # user 2026-12-17: background music barely audible; sound effects 6 dB down
+mix = voice * 1.25 + sfx * 0.2 + bed * 0.35 + music * .15   # user 2026-12-17: music barely audible; sound effects 12 dB under the first mixes; voices louder
 mix /= max(1.0, np.abs(mix).max() / .95)
 
 if __name__ == '__main__':
