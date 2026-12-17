@@ -15,9 +15,7 @@ function monkKirito417(home) {   // Kirito's main model on the shared rig (tkAct
     return J; }; }, { id: 'K', home });
   K.face = 'idle'; K.seat = false; return K;
 }
-function castStudyMonk417(cfg) {
-  const w = globalThis.testFilm ? 960 : 1280, h = w * 9 / 16;
-  gl.setSize(w, h, false); cv.width = w; cv.height = h;
+function monkStage417(w, h) {   // the study stage + the hall417 light rig; returns the grade (compose417)
   K_BLIND = false; K_BAND = false; CALM = 1;
   scene.background = hex('#1d1a18'); scene.fog = new THREE.Fog(hex('#1d1a18'), 14, 30);
   const planks = texCanvas(1024, 1024, (c, W, H) => { const r = rng(4171); c.fillStyle = '#e0d8cc'; c.fillRect(0, 0, W, H);
@@ -37,7 +35,12 @@ function castStudyMonk417(cfg) {
   const key = new THREE.DirectionalLight(0xfff3e6, 1.64); key.position.set(-4, -6, 8); key.target.position.set(0, 0, 1); key.castShadow = true;
   Object.assign(key.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: .5, far: 30 }); key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0004; scene.add(key, key.target);
   const rim = new THREE.DirectionalLight(0xb8d0ff, .9); rim.position.set(5, 6, 4); scene.add(rim);
-  const grade = compose417(w, h); globalThis.STUDY_GRADE = grade;
+  return compose417(w, h);
+}
+function castStudyMonk417(cfg) {
+  const w = globalThis.testFilm ? 960 : 1280, h = w * 9 / 16;
+  gl.setSize(w, h, false); cv.width = w; cv.height = h;
+  const grade = monkStage417(w, h); globalThis.STUDY_GRADE = grade;
   const H = cfg.height || 1.75, sep = Math.max(.75, .45 + H * .32);
   const yawFor = t => t < 1 ? -Math.PI / 2 : t < 2 ? -Math.PI / 2 + .8 : t < 3 ? 0 : t < 4 ? Math.PI / 2 : -Math.PI / 2;
   const K = monkKirito417([V3(-sep, 0, 0), -Math.PI / 2]);

@@ -103,6 +103,8 @@ faces:
 characters:      # drawn and rigged
   # web3d cast for monk_crush (branch claude/monk-c01-cast): 417-contract builds on tkActor, paired studies scenes/cast_<id>.js on lib/castStudyMonk417.js (Kirito = actor417 main model)
   - yuna           # yuna417(id, {home}) characters/yuna.js: 0.95, high ponytail with a yellow scrunchie (live spring chain), side-swept bangs, big brown-amber eyes, one-brow raise, blush wash; temple_plain: slate top with rolled sleeves, grey work apron (live drape skirt, bib pocket with chalk, X back straps, bow with live tails), charcoal trousers, cream split-toe socks; a.kneel = pose keys (characters/yuna_poses.js: seiza, chin on fists, whisper, hug from behind, chalk hand, head tilt, knee-walk)
+  - monk_extra     # monkExtra417(id, seed, {home}) characters/monk_extra.js: seeded temple monks (height, skull round/egg/flat/long, ears, brows thin/thick/arched/bushy, age lines, nose, mole, glasses), the live Robe417 robe (grey per seed, dark sash); a.eyes shut|open|wide, a.mouth, a.gaze, a.seated (cross-legged), a.hops = [t0] (30 cm cartoon hop, arms fly up, robe lifts with the body); study scenes/cast_monks.js
+  - pigeon         # pigeon417({perch, exit, t0, dur}) characters/pigeon417.js: grey pigeon, iridescent neck, wing bars, folded wings, 6.5 Hz flap, take-off path out of a window (pure in t); featherFall417({from, to, t0, dur}) a feather that sways down and lands flat
   # web3d, tartarus c03 (branch c03-tartarus): 417-contract builds, paired studies scenes/cast_<id>.js
   - kirito_office_torn  # characters/kirito_office_torn.js: actor417 K + bolt, torn shirt, office shoes, handcuffs with chain modes (wrists/anchor/snapped)
   - scan_drone          # characters/scan_drone.js: lens-pod drone, red scan fan + line
