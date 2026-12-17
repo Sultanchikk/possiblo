@@ -16,7 +16,8 @@
 //   handprint(x, y, s, age, angle, o{life}), speedLines(cx, cy, age, k, mode 'radial'|'h'|'v'|angle, o{col, r0, n}),
 //   impactFrame(cx, cy, invert, seed), odometer(x, y, value, progress, s, o{align}), freezeDuotone(k, o{hi, sh}), rewind(age, k, o{osd}),
 //   rewindPlate(name 'city_fog'|'flat_lamp', age, o{glintAt, k}), cassette(age, k, o{label}) -> {clunk}, chalkWrite(text, x, y, size, progress, o),
-//   markerText(text, x, y, size, o), brush(pts, w0, w1, col, seed, dry), CLUNK (cassette stop time, s).
+//   markerText(text, x, y, size, o), brush(pts, w0, w1, col, seed, dry), CLUNK (cassette stop time, s),
+//   steamEars(pL, pR, s, age, k), heartEyes(pL, pR, s, age), dustGhost(x, y, height px, age, blow 0..1, o{wind, seed}), faceDrop(x, y, s, k), phoneBanner(x, y, s, age, from, text, life).
 function stickers417(w, h) {
   const PX = w / 1280, PI = Math.PI, TAU = PI * 2;
   const cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, mix = (a, b, u) => a + (b - a) * u;
@@ -349,5 +350,44 @@ function stickers417(w, h) {
     markerText(lab, 0, ly + 4 * PX, fsz, { seed: 14, lh: 1.2, slant: .06 }); g.restore();
     g.fillStyle = 'rgba(255,190,120,.08)'; rrect(-cw / 2, -chh / 2, cw, chh, 16 * PX); g.fill();   // flat warm key
     g.restore(); return { clunk: CLUNK }; }
-  return { ready, PX, pop, brush, blushGlow, sweatDrop, pillTag, soulOut, thoughtBubble, pinkSparkles, handprint, speedLines, impactFrame, odometer, freezeDuotone, rewind, rewindPlate, cassette, chalkWrite, markerText, strokeText, star, CLUNK };
+  // ---------------------------------------------------------------- steam_ears: two white steam jets from the sides of the head (kettle whistle), puffs on twos
+  function steamEars(pL, pR, s = 1, age = 0, k = 1) {
+    if (age < 0 || k <= 0) return; const r = R(61 + twos(age));
+    for (const [p, sd] of [[pL, -1], [pR, 1]]) { if (!p) continue; const [x, y] = p;
+      for (let i = 0; i < 7; i++) { const u = ((age * 2.2 + i / 7) % 1), d = (20 + u * 120) * PX * s, rr = (10 + u * 30) * PX * s * (.8 + .4 * r()), px = x + sd * d, py = y - u * 40 * PX * s + (r() - .5) * 8 * PX;
+        g.save(); g.globalAlpha = k * (1 - u) * .95; g.fillStyle = '#ffffff'; g.strokeStyle = 'rgba(150,170,200,.9)'; g.lineWidth = 2.5 * PX * s; g.beginPath(); g.arc(px, py, rr, 0, TAU); g.fill(); g.stroke(); g.restore(); }
+      brush([[x, y], [x + sd * 30 * PX * s, y - 4 * PX * s], [x + sd * 60 * PX * s, y - 10 * PX * s]], 14 * PX * s * k, 2 * PX, 'rgba(255,255,255,.95)', 7 + twos(age), false); } }
+  // ---------------------------------------------------------------- heart_eyes: pink hearts over the pupils (6 frames), a little throb
+  function heartEyes(pL, pR, s = 1, age = 0) {
+    const kk = pop(age, .2); if (!kk) return; const sz = 26 * PX * s * kk * (1 + .12 * Math.sin(age * 40));
+    for (const p of [pL, pR]) { if (!p) continue; const [x, y] = p; g.save(); g.translate(x, y); g.shadowColor = 'rgba(255,80,140,.9)'; g.shadowBlur = 14 * PX;
+      g.fillStyle = '#ff4f8b'; g.strokeStyle = INK; g.lineWidth = 3 * PX * s; g.beginPath(); g.moveTo(0, sz * .9); g.bezierCurveTo(-sz * 1.4, -sz * .1, -sz * .6, -sz * 1.2, 0, -sz * .45); g.bezierCurveTo(sz * .6, -sz * 1.2, sz * 1.4, -sz * .1, 0, sz * .9); g.fill(); g.shadowBlur = 0; g.stroke();
+      g.fillStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.ellipse(-sz * .38, -sz * .42, sz * .16, sz * .1, -.6, 0, TAU); g.fill(); g.restore(); } }
+  // ---------------------------------------------------------------- dust_ghost: a dust cloud in his shape hangs where he stood, then blows apart (blow 0..1)
+  function dustGhost(x, y, hgt, age = 0, blow = 0, o = {}) {
+    if (age < 0) return; const u = hgt / 10, r = R(o.seed ?? 33), wind = o.wind ?? 1;
+    const pts = []; const addBlob = (cx, cy, rad, n) => { for (let i = 0; i < n; i++) { const a = r() * TAU, d = Math.sqrt(r()) * rad; pts.push([cx + Math.cos(a) * d, cy + Math.sin(a) * d, (.3 + r() * .35) * u]); } };
+    addBlob(x, y - 9.1 * u, .8 * u, 14); addBlob(x, y - 6.4 * u, .9 * u, 12); addBlob(x, y - 4.6 * u, .8 * u, 10);   // head, chest, hips: a figure, not a cloud
+    for (const sd of [-1, 1]) { for (let k = 0; k < 6; k++) pts.push([x + sd * (.45 + k * .08) * u, y - (3.9 - k * .75) * u, .42 * u]); for (let k = 0; k < 5; k++) pts.push([x + sd * (1.0 + k * .4) * u, y - (7.2 - k * .55) * u, .38 * u]); }
+    g.save(); pts.forEach(([px, py, rr], i) => { const j = R(i * 7 + 3)(), b = clI(blow), dx = b * (60 + j * 160) * PX * wind, dy = -b * (10 + j * 50) * PX, a = (1 - b) * Math.min(1, age * 8) * .78;
+      if (a <= 0) return; g.globalAlpha = a; g.fillStyle = j < .5 ? '#c8bfae' : '#ddd4c2'; g.strokeStyle = 'rgba(90,80,70,.7)'; g.lineWidth = 2 * PX; g.beginPath(); g.arc(px + dx, py + dy, rr * (1 + b * .8), 0, TAU); g.fill(); g.stroke(); }); g.restore(); }
+  const clI = v => v < 0 ? 0 : v > 1 ? 1 : v;
+  // ---------------------------------------------------------------- face_drop: a falling raindrop holding a tiny reflection of her smiling face (c04_s022)
+  function faceDrop(x, y, s = 1, k = 1) {
+    if (k <= 0) return; const sz = 22 * PX * s; g.save(); g.translate(x, y); g.globalAlpha = k;
+    g.beginPath(); g.moveTo(0, -sz * 1.5); g.bezierCurveTo(sz * .5, -sz * .6, sz, 0, sz * .9, sz * .45); g.bezierCurveTo(sz * .75, sz * 1.05, -sz * .75, sz * 1.05, -sz * .9, sz * .45); g.bezierCurveTo(-sz, 0, -sz * .5, -sz * .6, 0, -sz * 1.5); g.closePath();
+    const f = g.createRadialGradient(0, sz * .2, 1, 0, sz * .2, sz); f.addColorStop(0, 'rgba(255,240,230,.95)'); f.addColorStop(1, 'rgba(170,200,230,.85)'); g.fillStyle = f; g.fill(); g.lineWidth = 2.4 * PX * s; g.strokeStyle = 'rgba(40,60,90,.85)'; g.stroke();
+    g.save(); g.clip(); const u = sz / 30; g.translate(0, sz * .35);   // her face, tiny: dark oval, indigo hair + ponytail, yellow tie, happy closed eyes, smile
+    g.fillStyle = '#2d3070'; g.beginPath(); g.ellipse(-2 * u, -11 * u, 18 * u, 14 * u, 0, 0, TAU); g.fill(); g.beginPath(); g.ellipse(14 * u, -22 * u, 6 * u, 10 * u, .6, 0, TAU); g.fill();
+    g.fillStyle = '#ffd23a'; g.beginPath(); g.arc(9 * u, -21 * u, 3.5 * u, 0, TAU); g.fill(); g.fillStyle = '#17161d'; g.beginPath(); g.ellipse(0, 0, 13 * u, 14 * u, 0, 0, TAU); g.fill();
+    g.strokeStyle = '#fff'; g.lineWidth = 1.6 * u; for (const sx of [-1, 1]) { g.beginPath(); g.arc(sx * 5 * u, -1 * u, 2.6 * u, PI * 1.1, PI * 1.9); g.stroke(); } g.beginPath(); g.arc(0, 4 * u, 4 * u, .25, PI - .25); g.stroke();
+    g.fillStyle = 'rgba(255,120,160,.8)'; for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(sx * 8 * u, 3 * u, 2.6 * u, 1.5 * u, 0, 0, TAU); g.fill(); } g.restore();
+    g.fillStyle = 'rgba(255,255,255,.95)'; g.beginPath(); g.ellipse(-sz * .38, -sz * .2, sz * .13, sz * .28, .3, 0, TAU); g.fill(); g.restore(); }
+  // ---------------------------------------------------------------- phone_banner: a chat notification popping beside her phone (c04_s001)
+  function phoneBanner(x, y, s = 1, age = 0, from = 'MINA', text = 'where are you going', life = Infinity) {
+    const k = pop(age, life); if (!k) return; const ww = 300 * PX * s * k, hh = 66 * PX * s * k; g.save(); g.translate(x, y);
+    g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 12 * PX; rrect(-ww / 2, -hh / 2, ww, hh, 16 * PX * s); g.fillStyle = 'rgba(250,250,252,.97)'; g.fill(); g.shadowBlur = 0; g.lineWidth = 3 * PX * s; g.strokeStyle = INK; g.stroke();
+    g.fillStyle = '#9aa2b4'; g.beginPath(); g.arc(-ww / 2 + 30 * PX * s, 0, 18 * PX * s * k, 0, TAU); g.fill();
+    g.fillStyle = '#1e2230'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.font = `700 ${17 * PX * s * k}px ${MONO}`; g.fillText(from, -ww / 2 + 58 * PX * s, -12 * PX * s * k); g.font = `400 ${18 * PX * s * k}px ${MONO}`; g.fillText(text, -ww / 2 + 58 * PX * s, 13 * PX * s * k); g.restore(); }
+  return { ready, PX, pop, brush, blushGlow, sweatDrop, pillTag, soulOut, thoughtBubble, pinkSparkles, handprint, speedLines, impactFrame, odometer, freezeDuotone, rewind, rewindPlate, cassette, chalkWrite, markerText, strokeText, star, CLUNK, steamEars, heartEyes, dustGhost, faceDrop, phoneBanner };
 }

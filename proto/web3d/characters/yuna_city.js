@@ -7,9 +7,9 @@
 // Garment construction: a hip-length yellow vinyl raincoat (shiny: long gloss streaks, stitched yoke and side seams, a front placket with four
 //   toggle buttons and cord loops, two flap pockets, the hood bunched at the back of the neck with a drawstring, full sleeves with a turned-back
 //   cuff), its skirt is her live drape (yuna417's skirt solver: it flares and lags when she walks) with a darker lining; slim dark-indigo jeans;
-//   yellow rubber rain boots to mid-calf (a darker toe cap, a grip sole, a pull tab); a small round wristwatch on her left wrist; her phone.
+//   yellow rubber rain boots to mid-calf (a darker toe cap, a grip sole, a pull tab); a small round wristwatch on her right wrist (it shows beside the phone); her phone.
 // Plan (docs/MODULE_RULES.md): a) materials swapped on her existing meshes, new meshes parented to her parts or placed each frame from her joints
-//   (boot shaft = shin segment from the ankle up .2 m, cuff at the wrist, watch at wrL toward the elbow .035 m, phone from the right hand frame);
+//   (boot shaft = shin segment from the ankle up .2 m, cuff at the wrist, watch at wrR toward the elbow .035 m, phone from the right hand frame);
 //   b) only her clothes: no rig, face or hair change; c) every extra follows her joints of the same frame: no sliding, no lag artifacts.
 function yunaCity417(a, opt = {}) {
   const o = a.o, M2 = (g2, m, w = .6) => { const x = M(g2, m, anime.outline * w); a.root.add(x); return x; };
@@ -59,14 +59,14 @@ function yunaCity417(a, opt = {}) {
     const hA = ((8 + mins / 60) % 12) / 12 * 2 * Math.PI, mA = (mins % 60) / 60 * 2 * Math.PI; c.lineCap = 'round'; c.lineWidth = 7; c.beginPath(); c.moveTo(64, 64); c.lineTo(64 + Math.sin(hA) * 30, 64 - Math.cos(hA) * 30); c.stroke();
     c.lineWidth = 4; c.beginPath(); c.moveTo(64, 64); c.lineTo(64 + Math.sin(mA) * 50, 64 - Math.cos(mA) * 50); c.stroke(); c.fillStyle = '#d23a2a'; c.beginPath(); c.arc(64, 64, 5, 0, 7); c.fill(); watchTex.needsUpdate = true; };
   paintWatch(59);
-  o.watchBand = M2(new THREE.TorusGeometry(.029, .006, 8, 24), cel417('#7a4a2a', '#2a160a'), .3);
-  o.watchCase = M2(new THREE.CylinderGeometry(.016, .016, .007, 24).rotateX(Math.PI / 2), cel417('#d8dce4', '#6a6e78', '#a8acb4', 1), .3);
-  o.watchFace = new THREE.Mesh(new THREE.CircleGeometry(.0135, 24), new THREE.MeshBasicMaterial({ map: watchTex })); a.root.add(o.watchFace);
+  o.watchBand = M2(new THREE.TorusGeometry(.04, .007, 8, 24), cel417('#7a4a2a', '#2a160a'), .3);
+  o.watchCase = M2(new THREE.CylinderGeometry(.021, .021, .008, 24).rotateX(Math.PI / 2), cel417('#d8dce4', '#6a6e78', '#a8acb4', 1), .3);
+  o.watchFace = new THREE.Mesh(new THREE.CircleGeometry(.018, 24), new THREE.MeshBasicMaterial({ map: watchTex })); a.root.add(o.watchFace);
   const phC = document.createElement('canvas'); phC.width = 256; phC.height = 512; const phG = phC.getContext('2d'), phTex = new THREE.CanvasTexture(phC); phTex.colorSpace = THREE.SRGBColorSpace;
   let phKey = null; const paintPhone = (typed, bubble) => { const k = typed + '|' + bubble; if (k === phKey) return; phKey = k; const c = phG, w = 256, h = 512;
     c.fillStyle = '#f2f4f8'; c.fillRect(0, 0, w, h); c.fillStyle = '#dfe4ee'; c.fillRect(0, 0, w, 64); c.fillStyle = '#2a2e3a'; c.font = '700 22px "DejaVu Sans", Arial'; c.textAlign = 'center'; c.fillText('MINA', w / 2, 42);
     c.fillStyle = '#9aa2b4'; c.beginPath(); c.arc(30, 32, 16, 0, 7); c.fill();
-    if (bubble) { c.fillStyle = '#e2e5ec'; c.beginPath(); c.roundRect ? c.roundRect(16, 250, 200, 60, 18) : c.rect(16, 250, 200, 60); c.fill(); c.fillStyle = '#1e2230'; c.font = '600 21px "DejaVu Sans", Arial'; c.textAlign = 'left'; c.fillText('where are you going', 28, 288); }
+    if (bubble) { c.fillStyle = '#e2e5ec'; c.beginPath(); c.roundRect ? c.roundRect(10, 150, 236, 110, 22) : c.rect(10, 150, 236, 110); c.fill(); c.fillStyle = '#1e2230'; c.font = '700 30px "DejaVu Sans", Arial'; c.textAlign = 'left'; c.fillText('where are', 26, 196); c.fillText('you going', 26, 236); }
     c.fillStyle = '#ffffff'; c.fillRect(0, h - 80, w, 80); c.strokeStyle = '#c8ccd6'; c.lineWidth = 2; c.strokeRect(12, h - 66, w - 70, 44); c.fillStyle = '#1e2230'; c.font = '500 20px "DejaVu Sans", Arial'; c.textAlign = 'left'; c.fillText(typed + (typed.length ? '|' : ''), 22, h - 37);
     c.fillStyle = '#3a7aff'; c.beginPath(); c.arc(w - 30, h - 44, 18, 0, 7); c.fill(); phTex.needsUpdate = true; };
   paintPhone('', true);
@@ -86,12 +86,12 @@ function yunaCity417(a, opt = {}) {
     { const top = J.hip.clone().add(ap(J.Mc, -.005, 0, .085)), prev = yunaJoints(a, t - .08), lagv = prev ? prev.hip.clone().sub(J.hip) : V3(), M4 = J.Mp.clone();
       o.coatBack.position.copy(top); o.coatBack.quaternion.setFromRotationMatrix(M4); o.coatBack.rotateY(clamp(-lagv.x * 3, -.25, .25) - .06); o.coatBack.rotateX(clamp(lagv.y * 3, -.2, .2));
       o.coatVent.position.copy(top.clone().add(ap(J.Mp, -.17, 0, -.38))); o.coatVent.quaternion.setFromRotationMatrix(M4); }
-    { const el = J.elL, wr = J.wrL, d = d0(wr.clone().sub(el)), p = wr.clone().addScaledVector(d, -.05), up = d0(ap(J.Mc, 0, 0, 1).clone().addScaledVector(d, -ap(J.Mc, 0, 0, 1).dot(d))), out = d0(d.clone().cross(up));
-      const back = d0(up.clone().multiplyScalar(.3).addScaledVector(out, .95));   // the watch face on the back of the wrist
-      o.watchBand.position.copy(p); o.watchBand.quaternion.setFromUnitVectors(ZUP, d); o.watchCase.position.copy(p.clone().addScaledVector(back, .027)); o.watchCase.quaternion.setFromUnitVectors(ZUP, back);
-      o.watchFace.position.copy(p.clone().addScaledVector(back, .0312)); o.watchFace.quaternion.setFromUnitVectors(ZUP, back); paintWatch(c.watchMin); }
+    { const el = J.elR, wr = J.wrR, d = d0(wr.clone().sub(el)), p = wr.clone().addScaledVector(d, -.095), up = d0(ap(J.Mc, 0, 0, 1).clone().addScaledVector(d, -ap(J.Mc, 0, 0, 1).dot(d))), out = d0(d.clone().cross(up));
+      const toEye = d0(J.hc.clone().sub(p)), back = d0(toEye.addScaledVector(d, -toEye.dot(d)).lerp(d0(up.clone().multiplyScalar(.3).addScaledVector(out, -.95)), .35));   // on the back of the right wrist, turned toward her eyes (she reads it)
+      o.watchBand.position.copy(p); o.watchBand.quaternion.setFromUnitVectors(ZUP, d); o.watchCase.position.copy(p.clone().addScaledVector(back, .04)); o.watchCase.quaternion.setFromUnitVectors(ZUP, back);
+      o.watchFace.position.copy(p.clone().addScaledVector(back, .0445)); o.watchFace.quaternion.setFromUnitVectors(ZUP, back); paintWatch(c.watchMin); }
     o.phone.visible = !!c.phone; if (c.phone) { const el = J.elR, wr = J.wrR, d = d0(wr.clone().sub(el)), hc = J.hc, toFace = d0(hc.clone().sub(wr)), side = d0(d.clone().cross(toFace)), n = d0(toFace.clone().addScaledVector(d, -toFace.dot(d) * .6));
-      const up = d0(d.clone().addScaledVector(n, -d.dot(n))), xx = d0(up.clone().cross(n)); o.phone.position.copy(wr.clone().addScaledVector(d, .06).addScaledVector(n, .012)); o.phone.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xx, up, n)); void side;
+      const up = d0(d.clone().addScaledVector(n, -d.dot(n))), xx = d0(up.clone().cross(n)); o.phone.position.copy(wr.clone().addScaledVector(d, .1).addScaledVector(n, .02)); o.phone.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xx, up, n)); void side;
       paintPhone(c.typed || '', c.bubble !== false); }
     o.notes.visible = !!c.notes; if (c.notes) { const p = J.shL.clone().lerp(J.hip, .62).add(ap(J.Mc, .02, .1, 0)); o.notes.position.copy(p); const M3 = J.Mc.clone(); o.notes.quaternion.setFromRotationMatrix(M3); o.notes.rotateX(Math.PI / 2); o.notes.rotateY(-.15); }
     return R; };
