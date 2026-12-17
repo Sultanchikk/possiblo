@@ -10,7 +10,7 @@
 //   (extruded feather shapes) on a shoulder hinge; tail = 9 fanned feathers; legs and 4 toes each.
 // material response: soft matte feathers, a sheen on the neck, glossy eye and beak.
 // signature gesture: the take-off: crouch, a big first down-stroke, climb, then fast flaps.
-// Contract: const pg = pigeon417({ perch, exit, t0, dur, seed }) -> { root, update(t), pos(t) }; perch/exit world V3, t0 take-off time,
+// Contract: const pg = pigeon417({ perch, exit, t0, dur, seed, peck })   (peck: pecks/s at the ground while it stands; t0 = Infinity never flies) -> { root, update(t), pos(t) }; perch/exit world V3, t0 take-off time,
 //   dur flight time to the exit (it keeps going past it). Deterministic in t. featherFall417({ from, to, t0, dur, seed }) -> { root, update(t) }.
 // Plan (MODULE_RULES §2): a) flap angle = 1.05 sin(2 pi 6.5 t') with a fold on the up-stroke; path = cubic Bezier perch -> lift -> exit,
 //   arc length eased (slow start, accelerate); heading and pitch from the path tangent; perched: a head bob every ~1.4 s (stepped, on ones);
@@ -83,6 +83,9 @@ function pigeon417(spec = {}) {
     const crouch = s > 0 && s < .2 ? Math.sin(s / .2 * Math.PI / 2) : 0;
     body.position.z = .075 - .025 * crouch; neck.rotation.y = -.35 * crouch + (fly ? .35 : 0);
     if (s > -.15 && s < .05) { hd.rotation.x = 0; hd.position.z = .085; }   // the startle: head up, still
+    if (spec.peck && !fly && s < 0) {   // ground pecking (spec.peck = pecks per second): neck dips fast (3 frames), holds 2, comes back eased; body tips forward
+      const P1 = 1 / spec.peck, q = ((Math.max(0, t) + (spec.seed || 0) * .13) % P1) / P1, dip = q < .1 ? Math.sin(q / .1 * Math.PI / 2) : q < .17 ? 1 : q < .4 ? 1 - ss((q - .17) / .23) : 0;
+      neck.rotation.y = .95 * dip; body.rotation.y = .35 * dip; hd.rotation.set(0, .2 * dip, 0); }
     for (const l of legs) { l.visible = true; l.rotation.y = fly ? 1.2 : 0; l.scale.setScalar(fly ? .8 : 1); }
     // wings: folded on the back when perched; in flight a 6.5 Hz flap with a fold on the up-stroke
     const fl = fly ? Math.sin(2 * Math.PI * 6.5 * (t - t0 - .2) + Math.PI / 2) : 0, first = s > .12 && s < .3 ? Math.sin((s - .12) / .18 * Math.PI) : 0;
