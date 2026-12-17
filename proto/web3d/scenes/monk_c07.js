@@ -309,19 +309,19 @@ const yHead = a => yunaHead(a);
 const SH = [
   { id: 's001', t0: 0, set: 'gate', cam: () => [V3(-3.6, -1.35, -.45), V3(-.65, .1, 1.9), 28] },
   { id: 's002', t0: 1.4, set: 'gate', cam: () => [V3(-2.5, -.75, .02), V3(-.95, .1, .12), 35], dof: { focus: V3(-.7, .05, .05), aperture: .05 } },
-  { id: 's003', t0: 2.9, set: 'gate', cam: u => { const hd = kHead(); return [V3(.6, -.75, 1.62), hd.clone().add(V3(0, 0, -.06)), lerp(52, 60, eio(u / 1.5))]; }, dof: { focus: 'kirito', aperture: .06 } },
-  { id: 's004', t0: 4.4, set: 'gate', cam: u => { const hd = yHead(YT); return [V3(-.8, .12, 1.56), hd.clone().add(V3(0, 0, -.06)), 42]; }, dof: { focus: 'yuna', aperture: .07 }, hideK: true },
-  { id: 's005', t0: 5.8, set: 'gate', cam: () => [V3(-2.35, 1.45, 1.55), V3(-.55, -.45, 1.2), 35] },
+  { id: 's003', t0: 2.9, set: 'gate', cam: u => { const hd = kHead(); return [V3(.6, -.75, 1.62), hd.clone().add(V3(0, 0, -.06)), 52]; /* static: no push into the face (user 2026-12-17) */ }, dof: { focus: 'kirito', aperture: .06 } },
+  { id: 's004', t0: 4.4, set: 'gate', cam: u => { const hd = yHead(YT); return [V3(-1.75, .45, 1.5), hd.clone().add(V3(0, 0, -.3)), 35]; }, dof: { focus: 'yuna', aperture: .05 }, hideK: true },   // medium: her, the doorway, the yard
+  { id: 's005', t0: 5.8, set: 'gate', cam: () => [V3(-3.1, 1.6, 1.45), V3(-.6, -.4, 1.1), 30] },
   { id: 's006', t0: 6.5, set: 'gate', cam: () => [V3(-14, -3, -3), V3(0, 0, 6), 24] },
   { id: 's007', t0: 8.0, set: 'gate', cam: () => [V3(-.8, -1.95, 1.15), V3(-.66, .2, 1.22), 30] },
-  { id: 's008', t0: 9.5, set: 'gate', cam: () => [V3(-2.6, .2, 1.5), V3(-.55, -.3, 1.28), 32], dof: { focus: 'yuna', aperture: .03 } },
+  { id: 's008', t0: 9.5, set: 'gate', cam: () => [V3(-3.0, .35, 1.5), V3(-.55, -.32, 1.2), 30], dof: { focus: 'yuna', aperture: .03 } },
   { id: 's010', t0: 13.46, set: 'gate', cam: () => { const b = BAG.position.clone().add(V3(0, 0, .15)), d = HK[0].clone().sub(b).setZ(0).normalize(); return [b.clone().addScaledVector(d, .55).add(V3(0, 0, .1)), b, 45]; }, dof: { focus: 'bag', aperture: .05 } },
   { id: 's011', t0: 15.21, set: 'gate', cam: (u, t) => { const hd = yHead(YT), up = eio((t - 16.25) / .4), tg = hd.clone().add(V3(0, 0, -.25)).lerp(CROWP.clone().add(V3(0, 0, -.3)), up); return [V3(-9.5, -1.2, 1.2), tg, lerp(75, 55, up)]; } },
-  { id: 's012', t0: 17.33, set: 'gate', cam: () => { const hd = kHead(); return [hd.clone().add(V3(.62, -.68, .02)), hd.clone().add(V3(0, 0, .02)), 45]; }, dof: { focus: 'kirito', aperture: .06 } },
-  { id: 's013', t0: 19.7, set: 'gate', cam: () => [V3(-.95, -.25, 1.5), V3(.3, -.6, 1.1), 32], dof: { focus: 'abbot', aperture: .03 } },
+  { id: 's012', t0: 17.33, set: 'gate', cam: () => { const hd = kHead(); return [hd.clone().add(V3(1.1, -1.0, -.1)), hd.clone().add(V3(0, 0, -.25)), 35]; /* medium close: chest up, the door behind */ }, dof: { focus: 'kirito', aperture: .06 } },
+  { id: 's013', t0: 19.7, set: 'gate', cam: () => [V3(-3.3, -.35, 1.6), V3(.5, -.55, 1.05), 28], dof: { focus: 'abbot', aperture: .025 } },   // wide: the gate, the three of them, the yard
   { id: 's015', t0: 21.98, set: 'gate', cam: () => { const hd = abbotHead(AB); return [hd.clone().add(V3(-.92, .1, .03)), hd.clone().add(V3(0, 0, -.05)), 55]; }, dof: { focus: 'abbot', aperture: .07 } },
-  { id: 's016', t0: 23.48, set: 'gate', cam: () => [V3(-.2, .8, 1.35), V3(.2, -.5, 1.25), 30], dof: { focus: 'abbot', aperture: .03 } },
-  { id: 's017', t0: 24.98, set: 'gate', cam: () => [WR.clone().add(V3(-.4, -.6, .4)), WR.clone().add(V3(.04, -.02, .03)), 38], dof: { focus: WR, aperture: .03 } },
+  { id: 's016', t0: 23.48, set: 'gate', cam: () => [V3(.0, 1.45, 1.45), V3(.2, -.55, 1.15), 28], dof: { focus: 'abbot', aperture: .03 } },
+  { id: 's017', t0: 24.98, set: 'gate', cam: () => [WR.clone().add(V3(-1.45, -.25, .55)), WR.clone().add(V3(.25, -.12, .2)), 32], /* medium: the old man at his wrist, both faces */ dof: { focus: WR, aperture: .03 } },
   { id: 's018', t0: 26.48, set: 'gate', cam: u => { const rc = BAG.userData.receipt.getWorldPosition(V3()), n = BAG.userData.receipt.getWorldDirection(V3()); return [rc.clone().addScaledVector(n, lerp(.42, .2, eio(u / 1.4))), rc, 40]; } },
   { id: 's019', t0: T_FB, set: 'ramen', cam: u => [V3(lerp(2.75, 2.95, eio(u / 1.5)), 1.05, 1.5), V3(4.6, 1.35, 1.62), 38], dof: { focus: 'yc', aperture: .025 } },
   { id: 's020', t0: 29.38, set: 'ramen', cam: () => [V3(2.85, 2.65, 1.55), V3(4.2, 1.45, 1.22), 30], dof: { focus: 'napkin', aperture: .02 } },
@@ -342,7 +342,16 @@ const WARP = [[0, 's001', .4, 1], [.9, 's002', 1.75, 1], [1.61, 's003', 2.9, .84
   [8.6, 's008', 9.5, .815], [13.46, 's010', 13.46, 1], [15.21, 's011', 15.21, 1], [17.33, 's012', 17.33, 1], [19.7, 's013', 19.7, 1], [21.98, 's015', 21.98, 1], [22.86, 's016', 23.55, 1],
   [23.69, 's017', 25.1, 1], [24.9, 's018', 26.9, 1], [25.88, 's019', 27.88, .877], [27.59, 's020', 29.38, .79], [29.48, 's021a', 30.88, .5], [31.9, 's021b', 32.1, .86],
   [33.3, 's022', 33.31, 1], [34.27, 's023', 34.71, 1], [35.0, 's024', 36.21, 1], [35.71, 's025', 37.71, 1], [37.21, 's026', 39.21, .893], [38.89, 's027', 40.71, .735], [40.93, 's028', 42.21, .54]];
-const warpAt = tr => { let e = WARP[0]; for (const x of WARP) if (tr >= x[0] - 1e-6) e = x; return { id: e[1], o0: e[2], old: e[2] + (tr - e[0]) * e[3] }; };
+const warpAt = tr => { let i = 0; for (let k = 0; k < WARP.length; k++) if (tr >= WARP[k][0] - 1e-6) i = k; const e = WARP[i], n1 = i + 1 < WARP.length ? WARP[i + 1][0] : DUR;
+  return { id: e[1], o0: e[2], old: e[2] + (tr - e[0]) * e[3], frac: clamp((tr - e[0]) / (n1 - e[0]), 0, 1) }; };
+// camera life (user 2026-12-17: "the camera moves, changes angle; few push-ins"): per shot an arc round the target (rad), a side slide (m),
+// a crane (m), eased over the shot; the push-ins stay only on s018 (the receipt) and s021a (grandpa)
+const MOVE = { s001: { crane: .5, arc: -.08 }, s004: { slide: .25 }, s005: { arc: .18 }, s006: { slide: 1.5, crane: .6 }, s007: { slide: .35 }, s008: { arc: .28 }, s010: { arc: .3 },
+  s012: { arc: -.12 }, s013: { slide: .6, crane: .2 }, s015: { arc: .1 }, s016: { arc: .22 }, s017: { arc: -.2 }, s019: { slide: .3 }, s020: { arc: .2 }, s022: { slide: 3, crane: 1 },
+  s024: { arc: .05 }, s026: { arc: .2, slide: .2 }, s027: { arc: .25 }, s028: { crane: 1.2, slide: 1.0 } };
+function moveCam(id, p, q, k) { const m = MOVE[id]; if (!m) return p; const e = eio(k) - .5, d = p.clone().sub(q), out = q.clone();
+  if (m.arc) d.applyAxisAngle(V3(0, 0, 1), m.arc * e); out.add(d); const side = V3(-d.y, d.x, 0).normalize();
+  if (m.slide) out.addScaledVector(side, m.slide * e); if (m.crane) out.z += m.crane * e; return out; }
 const shotAt = t => { let s = SH[0]; for (const x of SH) if (t >= x.t0 - 1e-6) s = x; return s; };
 // ---------------------------------------------------------------- 2D: the green cartoon cloud, the paper flap, leaves wipe
 function greenCloud(x, y, s, age) { if (age < 0) return; const k = eo(age / .25), r = 34 * PXS * s * k, rise = age * 70 * PXS * s; g.save(); g.globalAlpha = sat(1.6 - age * .9);
@@ -404,11 +413,17 @@ window.renderFrame = tReal => {
   let [p, q, lens] = S.cam(u, t);
   if (S.id === 's011' && t > T_FALL && t < T_FALL + .3) p = p.clone().add(V3(0, 0, .01 * Math.sin(t * 90)));
   if (S.id === 's005' && win(t, T_SHUT, T_SHUT + .15)) { const k = Math.exp(-(t - T_SHUT) * 20); p = p.clone().add(V3(.01 * k * Math.sin(t * 120), 0, .008 * k)); }
+  p = moveCam(S.id, p, q, WE.frac);
   if (globalThis.CAMO && globalThis.CAMO(S)) [p, q, lens] = globalThis.CAMO(S);
   if (globalThis.DBGT && Math.abs(t - globalThis.DBGT) < .02) console.log('DBG', S.id, 'abL', AB.o.glL ? AB.o.glL.getWorldPosition(V3()).toArray().map(v => v.toFixed(2)).join(',') : 'none', 'abH', abbotHead(AB).toArray().map(v => v.toFixed(2)).join(','), 'ph', PHONE.visible, 'sign', CARNOW ? CARNOW.sign.toArray().map(v => v.toFixed(2)).join(',') : '-', 'ycL', YC.o.glL.getWorldPosition(V3()).toArray().map(v => v.toFixed(2)).join(','), 'jv', JUICE.visible, 'abR', AB.o.glR.getWorldPosition(V3()).toArray().map(v => v.toFixed(2)).join(','), 'WR', WR.toArray().map(v => v.toFixed(2)).join(','), 'kwr', KR.ch.o.glR.getWorldPosition(V3()).toArray().map(v => v.toFixed(2)).join(','), 'cam', p.toArray().map(v => v.toFixed(2)).join(','), 'q', q.toArray().map(v => v.toFixed(2)).join(','), 'juice', JUICE.position.toArray().map(v => v.toFixed(2)).join(','), 'seat', car ? car.seat.toArray().map(v => v.toFixed(2)).join(',') : '-', 'yc', yHead(YC).toArray().map(v => v.toFixed(2)).join(','));
   cam.near = steps && (S.id === 's022' || S.id === 's024') ? .5 : .03; cam.far = steps ? 9000 : 600; look(p, q, lens);
   let dof = S.dof ? { ...S.dof } : null;
-  if (dof && dof.focus) { const f = dof.focus, tgt = f.isVector3 ? f : { kirito: kHead(), yuna: yHead(YT), yc: yHead(YC), abbot: abbotHead(AB), bag: BAG.position, napkin: NAPK.position, gp: GP.o.head ? GP.o.head.getWorldPosition(V3()) : V3(2.4, 3.45, 1.2), scroll: abbotScrollPoint(AB), sign: CARNOW ? CARNOW.sign : V3() }[f]; dof.focus = cam.position.distanceTo(tgt); }
+  if (dof && dof.focus) { const f = dof.focus, tgt = f.isVector3 ? f : { kirito: kHead(), yuna: yHead(YT), yc: yHead(YC), abbot: abbotHead(AB), bag: BAG.position, napkin: NAPK.position, gp: GP.o.head ? GP.o.head.getWorldPosition(V3()) : V3(2.4, 3.45, 1.2), scroll: abbotScrollPoint(AB), sign: CARNOW ? CARNOW.sign : V3() }[f]; dof.focus = cam.position.distanceTo(tgt);
+    // user 2026-12-17: no blur in front, only behind: focus on the NEAREST face in frame (its front surface), so nothing between the lens and
+    // the subjects goes soft; the composer's circle of confusion then only grows behind them (compose417dof is symmetric: see docs/requests)
+    const heads = [KR.ch.o.head.visible !== false && kVis ? kHead() : null, YT.root.visible ? yHead(YT) : null, YC.root.visible ? yHead(YC) : null, AB.root.visible ? abbotHead(AB) : null].filter(Boolean);
+    for (const hd0 of heads) { const pr = hd0.clone().project(cam); if (pr.z < 1 && Math.abs(pr.x) < 1.05 && Math.abs(pr.y) < 1.05) dof.focus = Math.min(dof.focus, cam.position.distanceTo(hd0)); }
+    dof.focus = Math.max(.15, dof.focus - R_HEAD * .9); }
   grade(t, 0, dof);
   // ---------------------------------------------------------------- 2D layer
   const kh = KR.ch.o.head, kc = kh.getWorldPosition(V3()), khw = (a2, b2, l = .01) => kh.localToWorld(proj(a2, b2, l).clone());
