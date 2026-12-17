@@ -14,11 +14,11 @@ This file is the only place that names the film being made now. `CLAUDE.md` and 
 | Path | What | Status |
 |---|---|---|
 | `film/monk_crush/script.md` | the script: 12 chunks, 1,470 spoken words, about 11:55; the user's story (voice call + chat 2026-12-17): father "one is not enough", the crossing and "Where are you going?", grandpa's temple and vow, Yuna takes the cable car, anime misunderstandings, the bridge, the abbot's scroll, "Sorry I ran. Hi." | v2 2026-12-17: lint 0/0; 3 facts verified (Wegner 1987, Dutton & Aron 1974, Darwin 1872); critic rounds 1/1 (all fixes applied); awaiting the user's read |
-| `film/monk_crush/tts.md` | TTS sheets | not started |
+| `film/monk_crush/tts.md`, `voices.yml`, `lines/` | TTS sheets; ElevenLabs `eleven_v4`, 56 units, 7,730 characters; narrator and Kirito = the user's voices from the previous film, the other 8 cast by Claude | voiced 2026-12-17 (user: "озвучивай"): 252 sentences; narrator tightened (`tighten_narration.py`, −51 s); whisper check: every text matches (misses are digits/spelling only); narrator 192 wpm while speaking; preview `auditions/monk_voice_preview.mp3` (8:35) sent, not yet listened to by the user |
 | `film/monk_crush/shots/` | shot tables and BIBLE.md | not started |
 
 ## Next steps
-1. The user reads the script (v2). Then TTS sheets → voices (`voices.yml`: narrator, Kirito, Yuna, Father, Grandpa, Abbot Sora, Grandma Mori, Pip, Haru, Ben) → shot bible and tables.
+1. The user listens to the voice preview and approves the new voices. Then shot bible and tables (`shot_table.py skeleton` → `BIBLE.md` → designers → `lint` → `timing`; no `merge`).
 2. Animation needs anime FX as 2D stickers over the 3D scene (sweat drop, anger vein, black-and-white crack, soul out of the mouth, bump with birds, twinkle star, pink sparkles, steam from the ears) and pill/nickname tags over heads; build them once in `proto/web3d/`.
 3. Kirito is a black stickman: the blush must read as glowing red cheek patches.
 
