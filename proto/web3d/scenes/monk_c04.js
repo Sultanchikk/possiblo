@@ -44,6 +44,9 @@
 //#include characters/protagonist417.js
 //#include characters/tartarus417_kit.js
 //#include characters/earthkit417.js
+//#include src/animation/Robe417.js
+//#include src/animation/Hoodie417.js
+//#include characters/kirito_outfits417.js
 //#include characters/commuter.js
 //#include characters/yuna.js
 //#include characters/yuna_city.js
@@ -84,7 +87,7 @@ const KFACE = t => {
   const blink = [3.1, 8.4, 12.2, 20.9, 31.0, 38.2].some(b => t > b && t < b + .1);
   return { state, open: blink ? 0 : 1, look, gaze, gazeY };
 };
-const K = kirito417('K', 'hoodie', KFACE);
+const KO = kiritoOutfit417('K', KFACE, { outfit: 'hoodie' }), K = KO.ch; K.root = KO.root;   // lead 2026-12-17: Kirito's live hoodie (Hoodie417) on actor417
 HOME.K = [V3(0, -7.6, 0), PI];
 // keys are written in ABSOLUTE home-frame coordinates (hip x, y; hands; feet). The rig wants the hip in the body-yaw frame and the hands
 // relative to the hip in that frame (core/engine.js rig): absKeys converts, so the spin and the sprint (body yaw pi) stay where they are written.
@@ -242,9 +245,9 @@ window.renderFrame = t => {
   YA.city.phone = t < T_HIT + .1; YA.city.notes = t < T_HIT || t >= T_SPIN + .02; YA.city.watchMin = t < 3.55 ? 59 : 60; YA.city.typed = t < 4.9 ? '' : 'on my w'.slice(0, Math.floor((t - 4.9) / .12)); YA.city.bubble = t > .7;
   { const yf = yFace(tp); YA.face = yf.f; YA.live = yf.live; }
   SceneCollision.beat = win(tp, T_HIT - .2, 6.8) ? { grapple: [['YA', 'K']], allowCollisionPairs: [['YA.torso', 'K.torso']] } : win(tp, 22.0, T_SPIN + .3) ? { grapple: [['YA', 'K']] } : {};
-  const KJ = poseChar(K, tp); const YW = tkPose(YA, tp);
+  const KJ = KO.draw(tp); const YW = tkPose(YA, tp);
   tkShow(YA, !(S.id === 's020' || S.id === 's022' || S.id === 's008' || S.id === 's015' || S.id === 's010' || S.id === 's011'));
-  K.root ? K.root.visible = true : 0; kirVisible(K, !(S.id === 's002' || S.id === 's003' || S.id === 's004' || S.id === 's018' || S.id === 's019' || S.id === 's021' || (t > T_GONE && t < 33.88)));
+  KO.show(!(S.id === 's002' || S.id === 's003' || S.id === 's004' || S.id === 's018' || S.id === 's019' || S.id === 's021' || (t > T_GONE && t < 33.88)));
   // the takeaway bag: in his right hand until the spin, then on the ground at her feet; she picks it up in s021
   { const bagFloor = V3(.42, -7.95, .002); let at = null;
     if (tp < T_GATHER) { const hw = kHandW(); at = hw.clone().add(V3(0, 0, -.38)); }
