@@ -174,9 +174,11 @@ function makeKiritoInk(T){
  if(is(24,25,26)){for(let s of [-1,1]){
  const grad=c.createRadialGradient(35*s,44,0,35*s,44,32);grad.addColorStop(0,'#f74c805e');grad.addColorStop(1,'#df356100');dot(35*s,44,33,18,grad)
  for(let j=0;j<7;j++)path('M'+s*(13+j*5)+' 49l8 -13','#e75e90',.85)}}
+ const brow={}
  for(let s of [-1,1]){
  c.save();c.scale(s,1)
  let [a,b,u,l,y,r]=row.slice(s===1&&row.length>6?6:0)
+ brow[s]={a,b,u}
  let wide=is(16,17,18,19,29,30), glow=is(12,15,40), i=wide?12:16,o=wide?78:81,m=(i+o)/2,mid=(a+b)/2
  const white='#fffaff', dark='#0c0712'
  if(!l||blink>.94){
@@ -213,6 +215,15 @@ function makeKiritoInk(T){
  if(id===39){let t=mid+9;path('M51 '+t+'q-2 16 1 30t-2 20l7 -6q-1 -13 0 -24t4 -20Z','#9dd8f9');dot(54,t,10,4,'#e4f6ff')}
  c.restore()
  }
+ // Brows joined to the eyes (user 2026-12-17: "соединённые брови ... с глазом"): each brow grows out of its eye's outer corner and
+ // arcs up and inward over the eye, a tapered light stroke. Its slope follows the lid row (inner a, outer b), so angry rows slope down
+ // to the nose and sad rows slope up; blinks leave it in place.
+ for(let s of [-1,1]){const {a,b,u}=brow[s],i=16,o=81,m=(i+o)/2,mid=(a+b)/2,lift=12+u*1.15
+  const P0=[o+3,b-1],P1=[o-1,Math.max(-84,b-lift*1.25)],P2=[m+4,Math.max(-84,mid-lift*1.1)],P3=[i+4,Math.max(-84,a-lift*.85)]
+  const bz=(t,k)=>(1-t)**3*P0[k]+3*(1-t)**2*t*P1[k]+3*(1-t)*t*t*P2[k]+t**3*P3[k],N=28,up=[],dn=[]
+  for(let j=0;j<=N;j++){const t=j/N,x=bz(t,0),y=bz(t,1),th=.6+4.4*Math.sin(pi*Math.min(1,t*1.15))**.8*(1-.35*t);up.push([s*x,y-th]);dn.push([s*x,y+th*.25])}
+  c.beginPath();up.forEach(([x,y],j)=>j?c.lineTo(x,y):c.moveTo(x,y));dn.reverse().forEach(([x,y])=>c.lineTo(x,y));c.closePath()
+  c.fillStyle=c.strokeStyle='#efe4f8';c.lineJoin='round';c.lineWidth=.8;c.fill();c.stroke()}
  // Mouth position follows the eye midpoint and local vertical axis.
  const mouthY={5:55,6:55,7:52,8:53,12:60,13:55,18:56,19:53,22:58,27:56,29:56,30:54,34:45,36:55,38:50}
  c.save();c.translate(0,mouthY[id]??56)
@@ -227,9 +238,9 @@ function makeKiritoInk(T){
  for(let j=0;j<=48;j++){
   const t=j/24-1
   const y=bend*(.5-t*t)-lift*t+tension*Math.sin(2*pi*t)
-  if(j)c.lineTo(half*t,y);else c.moveTo(half*t,y)
+  if(j)c.lineTo(half*1.2*t,y);else c.moveTo(half*1.2*t,y)
  }
- c.strokeStyle='#b6a5c6';c.lineWidth=1.45;c.stroke()
+ c.strokeStyle='#efe4f8';c.lineWidth=2.8;c.stroke()   // was #b6a5c6, 1.45, half x1: too faint on the black head (user 2026-12-17)
  c.restore()
  if(is(23,25,27,28,30))path('M-68 -44q-13 24 0 20q6 -2 0 -20','#ddedff',1.5)
  if(is(10,12))for(let j=0;j<4;j++){c.save();c.translate(49,-35);c.rotate(j*pi/2-.3);path('M3 17Q2 2 17 3','#ff617b',3);c.restore()}
