@@ -66,6 +66,8 @@ function buildThousandSteps() {
     const plasterT = SK.T.plaster('#e8e0cc', 1003), woodT = SK.T.wood('#6a3a22', 1004, 4);
     const tileT = texCanvas(256, 256, (c, w, h) => { c.fillStyle = '#6a7486'; c.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 16) { const gg = c.createLinearGradient(x, 0, x + 16, 0); gg.addColorStop(0, 'rgba(255,255,255,.14)'); gg.addColorStop(.5, 'rgba(0,0,0,0)'); gg.addColorStop(1, 'rgba(0,0,0,.35)'); c.fillStyle = gg; c.fillRect(x, 0, 16, h); }
       for (let y = 0; y < h; y += 32) { c.fillStyle = 'rgba(0,0,0,.3)'; c.fillRect(0, y, w, 3); } });
+    const rockGeoBasin = () => { const G = new THREE.IcosahedronGeometry(1, 2), P = G.attributes.position, r = rng(1030); for (let i = 0; i < P.count; i++) { const v = V3(P.getX(i), P.getY(i), P.getZ(i)), k = 1 + .12 * Math.sin(v.x * 5 + v.y * 3) + (r() - .5) * .06; P.setXYZ(i, v.x * .9 * k, v.y * .8 * k, v.z * .45 * k); } G.computeVertexNormals(); return G; };
+    const strokesT2 = () => texCanvas(280, 160, (c, w, h) => { const r = rng(1031); c.fillStyle = '#e8dcc0'; c.fillRect(0, 0, w, h); c.strokeStyle = '#2a1a10'; c.lineCap = 'round'; for (let k = 0; k < 9; k++) { c.lineWidth = 3 + r() * 6; c.beginPath(); const x = 20 + (k % 5) * 52, y = 20 + Math.floor(k / 5) * 70; c.moveTo(x, y); c.quadraticCurveTo(x + 20, y + 20, x + 6, y + 50); c.stroke(); } c.fillStyle = '#b83a2a'; c.beginPath(); c.arc(w - 30, h - 30, 12, 0, 7); c.fill(); });
     // ---------------------------------------------------------------- materials
     const stone = Mt(rep(stoneT, 1, 1), '#7a7c8c', { mid: '#a4a4ac' }), gravel = Mt(rep(gravelT, 6, 4), '#6a6a78', { mid: '#a09a94' });
     const plaster = Mt(plasterT, '#7a7a86', { mid: '#b0aaa0' }), wood = Mt(rep(woodT, 1, 1), '#3a2a2a', { mid: '#5a3a30' }), lacq = C('#8a2a1e', '#2e0c0a', '#5a1a14');
@@ -105,23 +107,40 @@ function buildThousandSteps() {
       for (let n = 100; n < 1000; n += 100) { const sp = stepPoint(n); for (const s of [-1, 1]) { const off = V3(-Math.sin(sp.heading) * s * 2.5, Math.cos(sp.heading) * s * 2.5, 0), b = sp.pos.clone().add(off);
           B(.5, .5, .25, stone, [b.x, b.y, b.z + .12]); B(.18, .18, .8, stone, [b.x, b.y, b.z + .6]); B(.48, .48, .32, stone, [b.x, b.y, b.z + 1.15]); const cap = M(new THREE.ConeGeometry(.45, .3, 4).rotateX(PI / 2), stone, .006); cap.position.set(b.x, b.y, b.z + 1.46); cap.rotation.z = sp.heading + PI / 4; } } }
     // ---------------------------------------------------------------- pines: instanced trunks + three-cone crowns, along the stair and over the slopes
-    { const crownGeo = (() => { const parts = [[1.6, 2.6, 2.2], [1.25, 2.3, 3.6], [.85, 2.0, 4.9], [.45, 1.6, 6.0]].map(([r, hh, z]) => new THREE.ConeGeometry(r, hh, 8).rotateX(PI / 2).translate(0, 0, z));
-        const pos = [], nor = [], idx = []; let base = 0; for (const p of parts) { const gi = p.index ? p : p; const P = gi.attributes.position, Nn = gi.attributes.normal; for (let i = 0; i < P.count; i++) { pos.push(P.getX(i), P.getY(i), P.getZ(i)); nor.push(Nn.getX(i), Nn.getY(i), Nn.getZ(i)); }
-          for (let i = 0; i < gi.index.count; i++) idx.push(gi.index.getX(i) + base); base += P.count; }
-        const g2 = new THREE.BufferGeometry(); g2.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g2.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g2.setIndex(idx); return g2; })();
-      const trunkGeo = new THREE.CylinderGeometry(.18, .26, 3.6, 7).rotateX(PI / 2).translate(0, 0, 1.6);
+    // mountain pines: crooked trunks with flat cloud-like needle pads (three seeded variants, jittered low-poly pads read as painted clumps)
+    const merge = list => { const pos = [], nor = []; for (const g0 of list) { const gi = g0.index ? g0.toNonIndexed() : g0; gi.computeVertexNormals(); const P = gi.attributes.position, Nn = gi.attributes.normal; for (let i = 0; i < P.count; i++) { pos.push(P.getX(i), P.getY(i), P.getZ(i)); nor.push(Nn.getX(i), Nn.getY(i), Nn.getZ(i)); } }
+      const g2 = new THREE.BufferGeometry(); g2.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g2.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); return g2; };
+    const pineVariant = seed => { const r = rng(seed), lean = (r() - .5) * .8, bend = (r() - .5) * 1.2, H = 6.5 + r() * 2.5, spine = []; for (let i = 0; i <= 6; i++) { const u = i / 6; spine.push(V3(lean * u * u * 1.5 + Math.sin(u * 3 + seed) * .25 * bend, Math.cos(u * 2.4 + seed) * .25 * bend, u * H)); }
+      const trunk = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(spine), 12, .2, 6, false); const P0 = trunk.attributes.position; for (let i = 0; i < P0.count; i++) { const z = P0.getZ(i), k = 1.35 - .6 * z / H; const c = spine[Math.min(6, Math.round(z / H * 6))]; P0.setXYZ(i, c.x + (P0.getX(i) - c.x) * k, c.y + (P0.getY(i) - c.y) * k, z); }
+      const pads = []; const nP = 6 + Math.floor(r() * 3);
+      for (let k = 0; k < nP; k++) { const u = .35 + .65 * k / (nP - 1), c = new THREE.CatmullRomCurve3(spine).getPoint(Math.min(1, u)), a = r() * 7, out = (1 - u) * 1.1 + .25, sx = .6 + (1 - u) * .9 + r() * .3;
+        const pd = new THREE.IcosahedronGeometry(1, 1), P = pd.attributes.position; for (let i = 0; i < P.count; i++) { const j = .8 + .4 * Math.abs(Math.sin(P.getX(i) * 7.1 + P.getY(i) * 5.3 + seed + k)); P.setXYZ(i, P.getX(i) * sx * j, P.getY(i) * sx * .85 * j, P.getZ(i) * (.32 + .1 * j) * (k === nP - 1 ? 1.6 : 1)); }
+        pd.rotateZ(a).translate(c.x + Math.cos(a) * out, c.y + Math.sin(a) * out, c.z + .2); pads.push(pd); }
+      return { crown: merge(pads), trunk: merge([trunk]) }; };
+    const PV = [pineVariant(11), pineVariant(23), pineVariant(37)];
+    {
       const spots = [];
-      for (let n = 6; n < 1000; n += 1) { if (R() > .55) continue; const sp = stepPoint(n), s = R() < .5 ? -1 : 1, d = 4.2 + R() * 9, x = sp.pos.x - Math.sin(sp.heading) * s * d, y = sp.pos.y + Math.cos(sp.heading) * s * d; spots.push([x, y, .7 + R() * .7]); }
+      for (let n = 6; n < 1000; n += 1) { if (R() > .55) continue; const sp = stepPoint(n), s = R() < .5 ? -1 : 1, d = 5.2 + R() * 9, x = sp.pos.x - Math.sin(sp.heading) * s * d, y = sp.pos.y + Math.cos(sp.heading) * s * d; spots.push([x, y, .7 + R() * .7]); }
       for (let i = 0; i < 5200; i++) { const x = lerp(-430, 130, R()), y = lerp(-250, 250, R()), h0 = height(x, y); if (h0 < 35 || inYard(x, y)) continue; let dmin = 1e9; for (let k = 0; k < PS.length; k += 4) dmin = Math.min(dmin, Math.hypot(x - PS[k][0], y - PS[k][1])); if (dmin < 4.2) continue; spots.push([x, y, .8 + R() * .9]); }
       for (const [x, y, k] of [[-34, -26, 1.4], [-34, 27, 1.3], [44, -24, 1.5], [44, 22, 1.2], [-20, -31, 1.1], [30, 31, 1.3]]) spots.push([x, y, k]);
-      const N = spots.length, cr = new THREE.InstancedMesh(crownGeo, pineM, N), crH = new THREE.InstancedMesh(crownGeo, inkMat(.05), N), tr = new THREE.InstancedMesh(trunkGeo, trunkM, N), m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
-      S.pines = spots.map(([x, y, k], i) => { const z = height(x, y) - .3; q.setFromEuler(new THREE.Euler((R() - .5) * .08, (R() - .5) * .08, R() * 7)); m4.compose(V3(x, y, z), q, V3(k * (.85 + R() * .3), k * (.85 + R() * .3), k)); cr.setMatrixAt(i, m4); crH.setMatrixAt(i, m4); tr.setMatrixAt(i, m4); return { x, y, z, k }; });
-      cr.castShadow = tr.castShadow = true; cr.receiveShadow = true; scene.add(cr, crH, tr); S.pineMesh = cr;
+      const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(); S.pines = [];
+      PV.forEach((pv, vi) => { const mine = spots.filter((_, i) => i % 3 === vi), N = mine.length, cr = new THREE.InstancedMesh(pv.crown, pineM, N), crH = new THREE.InstancedMesh(pv.crown, inkMat(.05), N), tr = new THREE.InstancedMesh(pv.trunk, trunkM, N), trH = new THREE.InstancedMesh(pv.trunk, inkMat(.03), N);
+        mine.forEach(([x, y, k], i) => { const z = height(x, y) - .3; q.setFromEuler(new THREE.Euler((R() - .5) * .08, (R() - .5) * .08, R() * 7)); m4.compose(V3(x, y, z), q, V3(k * (.85 + R() * .3), k * (.85 + R() * .3), k)); cr.setMatrixAt(i, m4); crH.setMatrixAt(i, m4); tr.setMatrixAt(i, m4); trH.setMatrixAt(i, m4); S.pines.push({ x, y, z, k }); });
+        cr.castShadow = tr.castShadow = true; cr.receiveShadow = tr.receiveShadow = true; scene.add(cr, crH, tr, trH); });
       // rocks
-      const rockGeo = new THREE.IcosahedronGeometry(1, 0), rk = new THREE.InstancedMesh(rockGeo, rockM, 260), rkH = new THREE.InstancedMesh(rockGeo, inkMat(.04), 260);
-      for (let i = 0; i < 260; i++) { const n = 5 + Math.floor(R() * 990), sp = stepPoint(n), s = R() < .5 ? -1 : 1, d = 2.6 + R() * 14, x = sp.pos.x - Math.sin(sp.heading) * s * d, y = sp.pos.y + Math.cos(sp.heading) * s * d, k = .4 + R() * 1.6;
-        m4.compose(V3(x, y, height(x, y) - k * .3), new THREE.Quaternion().setFromEuler(new THREE.Euler(R() * 3, R() * 3, R() * 3)), V3(k * 1.3, k, k * .7)); rk.setMatrixAt(i, m4); rkH.setMatrixAt(i, m4); }
-      rk.castShadow = true; rk.receiveShadow = true; scene.add(rk, rkH); }
+      const rockGeoV = seed => { const G = new THREE.IcosahedronGeometry(1, 2), P = G.attributes.position, r = rng(seed), bumps = Array.from({ length: 9 }, () => [V3(r() - .5, r() - .5, r() - .5).normalize(), (r() - .3) * .35]);
+        for (let i = 0; i < P.count; i++) { const v = V3(P.getX(i), P.getY(i), P.getZ(i)).normalize(); let k = 1; for (const [d, a] of bumps) k += a * Math.max(0, v.dot(d)) ** 3; k *= v.z > .2 ? 1 - (v.z - .2) * .35 : 1; P.setXYZ(i, v.x * k, v.y * k, v.z * k); } G.computeVertexNormals(); return G; };
+      const rkS = Array.from({ length: 3 }, (_, vi) => { const G = rockGeoV(70 + vi), rk = new THREE.InstancedMesh(G, rockM, 90), rkH = new THREE.InstancedMesh(G, inkMat(.04), 90); rk.castShadow = rk.receiveShadow = true; scene.add(rk, rkH); return [rk, rkH]; });
+      for (let i = 0; i < 270; i++) { const n = 5 + Math.floor(R() * 990), sp = stepPoint(n), s2 = R() < .5 ? -1 : 1, d = 2.9 + R() * 14, x = sp.pos.x - Math.sin(sp.heading) * s2 * d, y = sp.pos.y + Math.cos(sp.heading) * s2 * d, k = .4 + R() * 1.6;
+        m4.compose(V3(x, y, height(x, y) - k * .25), new THREE.Quaternion().setFromEuler(new THREE.Euler((R() - .5) * .4, (R() - .5) * .4, R() * 7)), V3(k * 1.3, k, k * .75)); const [rk, rkH] = rkS[i % 3]; rk.setMatrixAt(Math.floor(i / 3), m4); rkH.setMatrixAt(Math.floor(i / 3), m4); }
+      // moss tufts in the step joints and at the curbs; short stone posts on every tenth step
+      const tuftG = new THREE.IcosahedronGeometry(1, 0), tf = new THREE.InstancedMesh(tuftG, C('#5a8a4a', '#1e3a22', '#3a6236'), 900);
+      for (let i = 0; i < 900; i++) { const n = 2 + Math.floor(R() * 996), sp = stepPoint(n), s2 = R() < .5 ? -1 : 1, d = 1.3 + R() * .5, x = sp.pos.x - Math.sin(sp.heading) * s2 * d, y = sp.pos.y + Math.cos(sp.heading) * s2 * d, k = .08 + R() * .12;
+        m4.compose(V3(x, y, sp.pos.z + .01), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, R() * 7)), V3(k * 1.6, k * 1.2, k * .6)); tf.setMatrixAt(i, m4); } tf.receiveShadow = true; scene.add(tf);
+      const postG = new THREE.CylinderGeometry(.14, .17, .9, 8).rotateX(PI / 2), pst = new THREE.InstancedMesh(postG, stone, 200), pstH = new THREE.InstancedMesh(postG, inkMat(.012), 200);
+      for (let i = 0; i < 100; i++) { const sp = stepPoint((i + 1) * 10); for (const s2 of [-1, 1]) { const d = 1.95, x = sp.pos.x - Math.sin(sp.heading) * s2 * d, y = sp.pos.y + Math.cos(sp.heading) * s2 * d; m4.compose(V3(x, y, sp.pos.z + .45), q.setFromEuler(new THREE.Euler(0, 0, sp.heading)), V3(1, 1, 1)); pst.setMatrixAt(i * 2 + (s2 > 0 ? 1 : 0), m4); pstH.setMatrixAt(i * 2 + (s2 > 0 ? 1 : 0), m4); } }
+      pst.castShadow = true; scene.add(pst, pstH);
+    }
     // ---------------------------------------------------------------- the temple on the peak
     const yard = B(80, 58, 3, gravel, [3, 0, ZT - 1.5], 0); NC(yard);
     for (const [x, y, w, d] of [[3, -29.4, 81, .8], [3, 29.4, 81, .8], [43.4, 0, .8, 59.6]]) NC(B(w, d, 1.4, plaster, [x, y, ZT + .7], .01));
@@ -143,6 +162,7 @@ function buildThousandSteps() {
       const edge = []; for (let i = 0; i < 4; i++) edge.push(r0[i], r0m[i]); edge.push(r0[0]);
       const tube = M(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(edge.map(p => V3(...p)), true, 'catmullrom', .2), 80, .14, 6, true), gold, .01); grp.add(tube);
       const ridge = M(new THREE.TubeGeometry(new THREE.LineCurve3(V3(r2[0][0], 0, r2[0][2] + .15), V3(r2[1][0], 0, r2[1][2] + .15)), 4, .2, 6), gold, .01); grp.add(ridge);
+      for (const e of [r2[0], r2[1]]) { const fin = M(new THREE.ConeGeometry(.35, 1.4, 6).rotateX(PI / 2), gold, .01); fin.position.set(e[0], 0, e[2] + .7); fin.rotation.y = Math.sign(e[0]) * .5; grp.add(fin); }
       scene.add(grp); NC(grp); S.goldEdges.push(tube, ridge); return grp; };
     const hall = (x0, x1, y0, y1, hW, roofH, openFront) => { const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, w = x1 - x0, d = y1 - y0;
       NC(B(w + 1.2, d + 1.2, .9, stone, [cx, cy, ZT + .45], .01));
@@ -227,6 +247,30 @@ function buildThousandSteps() {
         const wl = new THREE.Mesh(wingG, wingM), wr = new THREE.Mesh(wingG, wingM); wr.scale.y = -1; grp.add(wl, wr); grp.scale.setScalar(1.6);
         const perch = V3(x, y, height(x, y) + 6.4 + (i % 3)); grp.position.copy(perch); scene.add(grp); NC(grp);
         return { grp, wl, wr, perch, dir: V3(Math.cos(i * 1.9) * .7 - .4, Math.sin(i * 1.9) * .7, .45).normalize(), ph: i * .37 }; }); }
+    // ---------------------------------------------------------------- detail pass (lead note 2026-12-17): gate carvings, yard clutter, eave lanterns
+    { const gx = -38, carveT = texCanvas(1024, 128, (c, w, h) => { const r = rng(1020); c.fillStyle = '#7a2218'; c.fillRect(0, 0, w, h); c.strokeStyle = '#e8b84a'; c.lineWidth = 5;
+        for (let x = 30; x < w; x += 90) { c.beginPath(); for (let k = 0; k < 3; k++) c.arc(x + k * 4, h / 2, 34 - k * 10, PI * .2, PI * 1.9); c.stroke(); c.beginPath(); c.moveTo(x + 34, h / 2); c.bezierCurveTo(x + 50, 10, x + 70, h - 10, x + 88, h / 2); c.stroke(); }
+        c.fillStyle = '#e8b84a'; c.fillRect(0, 6, w, 5); c.fillRect(0, h - 11, w, 5); SK.noise(c, w, h, 4000, .1, r); });
+      const cb = SK.sign(15, .9, carveT, V3(gx - .81, 0, ZT + 8.4), V3(-1, 0, 0)); NC(cb);
+      const plq = SK.sign(2.6, 1.1, texCanvas(512, 220, (c, w, h) => { const r = rng(1021); c.fillStyle = '#1e140e'; c.fillRect(0, 0, w, h); c.strokeStyle = '#e8c060'; c.lineWidth = 10; c.strokeRect(10, 10, w - 20, h - 20); c.lineCap = 'round';
+        c.lineWidth = 14; c.beginPath(); c.arc(w * .5, h * .5, 62, .6, .6 + PI * 1.8); c.stroke(); c.lineWidth = 9; c.beginPath(); c.moveTo(70, h * .7); c.bezierCurveTo(150, h * .2, 360, h * .9, 450, h * .3); c.stroke(); void r; }), V3(gx - .82, 0, ZT + 7.0), V3(-1, 0, 0)); NC(plq);
+      for (const s2 of [-1, 1]) { const lg = new THREE.Group(); lg.position.set(gx - 1.2, s2 * 5.2, ZT + 8.7); const body = M(new THREE.SphereGeometry(.55, 18, 12), C('#f0e0b8', '#8a7a5a', '#c8b48c'), .01); body.scale.z = 1.3; body.position.z = -1.4; lg.add(body);
+        for (const dz of [-.7, -2.1]) { const rim = M(new THREE.CylinderGeometry(.24, .24, .12, 12).rotateX(PI / 2), C('#1e1a18', '#080606'), .006); rim.position.z = dz; lg.add(rim); } scene.add(lg); NC(lg); } }
+    // stone water basin with bamboo ladles, a stone with raked gravel rings, laundry line, firewood, brooms, a notice board, bonsai pots
+    { const bx = -30, by = -7; const bs = M(rockGeoBasin(), stone, .01); bs.position.set(bx, by, ZT + .45); NC(bs); const wt = new THREE.Mesh(new THREE.CircleGeometry(.5, 20), C('#5a7a90', '#1a2a3a')); wt.position.set(bx, by, ZT + .86); NC(wt); scene.add(wt);
+      for (let k = 0; k < 3; k++) { const ld = M(new THREE.CylinderGeometry(.025, .025, 1.2, 6).rotateX(PI / 2), C('#c8b46a', '#5a4a24'), .004); ld.position.set(bx + .2 - k * .2, by + .62, ZT + 1.0); ld.rotation.x = PI / 2 - .2; NC(ld); const cp = M(new THREE.CylinderGeometry(.07, .07, .12, 10).rotateX(PI / 2), C('#c8b46a', '#5a4a24'), .004); cp.position.set(bx + .2 - k * .2, by + 1.2, ZT + 1.1); NC(cp); } }
+    for (const [x, y, k] of [[-10, 14, 1.6], [26, -16, 1.3]]) { const rk = M(rockGeoBasin(), rockM, .012); rk.scale.set(k, k * .8, k * .9); rk.position.set(x, y, ZT + .3); NC(rk);
+      for (let i = 1; i <= 4; i++) { const ring = new THREE.Mesh(new THREE.RingGeometry(k * .9 + i * .5, k * .9 + i * .5 + .12, 40), C('#a8a090', '#5a5650')); ring.position.set(x, y, ZT + .012); NC(ring); scene.add(ring); } }
+    { for (const y of [20, 27]) NC(B(.15, .15, 2.4, wood, [32, y, ZT + 1.2], .006)); const ln = M(new THREE.CylinderGeometry(.012, .012, 7, 4).rotateX(PI / 2).rotateX(PI / 2), C('#d8d0c0', '#6a6458'), 0, false); ln.position.set(32, 23.5, ZT + 2.3); NC(ln);
+      for (let k = 0; k < 4; k++) { const cl = M(new THREE.BoxGeometry(.04, .8, 1.0), C(k % 2 ? '#f2eee4' : '#9aa0a8', '#6a6a70', '#c0bcb4'), .006); cl.position.set(32, 21 + k * 1.3, ZT + 1.8); cl.rotation.x = (k - 1.5) * .04; NC(cl); } }
+    { for (let k = 0; k < 18; k++) { const lg = M(new THREE.CylinderGeometry(.09, .09, 1.1, 8).rotateZ(PI / 2), C('#8a5a3a', '#3a2216', '#6a4228'), .005); lg.position.set(-13 + (k % 6) * .02, -16.2 + (k % 6) * .2, ZT + .1 + Math.floor(k / 6) * .17); lg.rotation.z = PI / 2 + (R() - .5) * .1; NC(lg); }
+      for (let k = 0; k < 2; k++) { const st = M(new THREE.CylinderGeometry(.025, .025, 1.6, 6).rotateX(PI / 2), C('#c8b46a', '#5a4a24'), .004); st.position.set(-36.9, -10 - k * .5, ZT + .8); st.rotation.y = -.2; NC(st); const hd = M(new THREE.ConeGeometry(.22, .5, 10).rotateX(-PI / 2), C('#a88a4a', '#4a3a1c'), .004); hd.position.set(-36.7, -10 - k * .5, ZT + .2); NC(hd); }
+      NC(B(.12, 1.6, 1.0, wood, [-8, -27.6, ZT + 1.6], .006)); for (const d of [-.7, .7]) NC(B(.1, .1, 2.2, wood, [-8, -27.6 + d, ZT + 1.1], .004)); const nt = SK.sign(1.4, .8, strokesT2(), V3(-7.93, -27.6, ZT + 1.6), V3(1, 0, 0)); NC(nt);
+      for (const [x, y] of [[16, -6], [16, 6], [-24, 9]]) { const pot = M(new THREE.CylinderGeometry(.35, .28, .4, 14).rotateX(PI / 2), C('#5a6a7a', '#1e2630', '#3a4654'), .006); pot.position.set(x, y, ZT + .2); NC(pot);
+        const bt = M(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(x, y, ZT + .35), V3(x + .2, y, ZT + .7), V3(x - .2, y + .1, ZT + 1.0)]), 8, .05, 5), trunkM, .004); NC(bt); for (const [dx, dz] of [[.35, .85], [-.4, 1.05]]) { const pd = M(new THREE.IcosahedronGeometry(.35, 1), pineM, .008); pd.scale.z = .45; pd.position.set(x + dx, y, ZT + dz); NC(pd); } } }
+    // paper lanterns under the main hall eaves
+    for (const y of [-6, -2.5, 2.5, 6]) { const lg = new THREE.Group(); lg.position.set(19.2, y, ZT + 6.6); const body = M(new THREE.SphereGeometry(.32, 16, 12), C('#f4e4c0', '#9a8462', '#d4bc94'), .006); body.scale.z = 1.3; body.position.z = -.8; lg.add(body);
+      for (const dz of [-.4, -1.2]) { const rim = M(new THREE.CylinderGeometry(.14, .14, .08, 10).rotateX(PI / 2), C('#1e1a18', '#080606'), .004); rim.position.z = dz; lg.add(rim); } scene.add(lg); NC(lg); }
     // ---------------------------------------------------------------- lights: low warm sun (long shadows), cool sky fill from the valleys, warm bounce
     const sun = new THREE.DirectionalLight(0xffc878, 3.4); sun.position.copy(V3(-150, 0, 120).addScaledVector(SUNDIR, 500)); sun.target.position.set(-150, 0, 120); scene.add(sun.target);
     sun.castShadow = true; Object.assign(sun.shadow.camera, { left: -260, right: 260, top: 150, bottom: -150, near: 100, far: 1100 }); sun.shadow.camera.updateProjectionMatrix(); sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -.0006; sun.shadow.normalBias = .4; scene.add(sun);
