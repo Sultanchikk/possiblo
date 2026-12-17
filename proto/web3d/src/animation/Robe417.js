@@ -51,6 +51,9 @@ function robe417(ch, opt = {}) {
   const beltG = robeGrid417(40, 10), belt = mk(beltG, rope, .7);
   const ends = [0, 1].map(() => { const g = robeGrid417(10, 8); return { g, m: mk(g, rope, .6) }; });
   const knot = M(geo(...ellipGeo(.028, .03, .024, 16, 10)), rope, ol * .6);
+  // ink creases (like the 417 shirt's fold lines): thin dark ribbons drawn on the fabric, tapered at both ends
+  const creaseM = new THREE.MeshBasicMaterial({ color: opt.creaseInk || 0x2a2e38, transparent: true, opacity: .8, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, side: THREE.DoubleSide });
+  const creases = Array.from({ length: 16 }, () => { const g = robeGrid417(12, 2, false), m = new THREE.Mesh(g, creaseM); m.frustumCulled = false; scene.add(m); return { g, m }; });
   const nb = opt.beads === null ? 0 : 15, beads = [];
   for (let i = 0; i < nb; i++) beads.push(M(geo(...ellipGeo(i === 0 ? .014 : .0105, i === 0 ? .014 : .0105, i === 0 ? .014 : .0105, 12, 8)), wood, ol * .45));
   const tassel = nb ? M(geo(...capsuleGeo(.035, .006, .002)), rope, ol * .4) : null;
@@ -137,6 +140,21 @@ function robe417(ch, opt = {}) {
       ends.forEach(({ g }, e) => robeSet417(g, put => { let p = kp.clone().addScaledVector(Y, (e ? -.01 : .012)); for (let i = 0; i <= 10; i++) { const u = i / 10;
         const c = p.clone().addScaledVector(down, (e ? .24 : .3) * u).addScaledVector(endLag, u * u * 1.2).addScaledVector(X, .02 * u + .01 * Math.sin(t * 2 + e)); pushOut(c, .006);
         for (let k = 0; k < 8; k++) { const b = 2 * Math.PI * k / 8, r = i === 10 ? .016 : .009; put(i * 8 + k, c.clone().addScaledVector(X, Math.cos(b) * r).addScaledVector(Y, Math.sin(b) * r)); } } }));
+      // ---- creases: torso (armpit diagonals, belt gathers, chest drag when the arm rises) and skirt (radial folds off the knees)
+      const tp = torsoG.attributes.position, sp = skirtG.attributes.position, gv = (P, i) => V3(P.getX(i), P.getY(i), P.getZ(i));
+      const ink = (c, pts, wd) => robeSet417(c.g, put => { const n = pts.length - 1; for (let i = 0; i <= 12; i++) { const f = i / 12 * n, k = Math.min(n - 1, Math.floor(f)), p = pts[k].clone().lerp(pts[k + 1], f - k);
+        const nx = pts[Math.min(n, k + 1)].clone().sub(pts[k]).normalize(), out = p.clone().sub(H); out.z *= .3; out.normalize(); const sd = nx.clone().cross(out).normalize(), ww = wd * Math.sin(Math.PI * (.08 + .84 * i / 12)) ** .6;
+        put(i * 2, p.clone().addScaledVector(sd, -ww / 2).addScaledVector(out, .003)); put(i * 2 + 1, p.clone().addScaledVector(sd, ww / 2).addScaledVector(out, .003)); } });
+      const tor = (q, a) => tPt(q, a, .002);
+      const lift = s => cl((J['el' + s].z - J['sh' + s].z + .2) * 2.5, 0, 1);
+      let ci = 0;
+      for (const sd of [1, -1]) { const s = sd > 0 ? 'L' : 'R', k = lift(s);
+        ink(creases[ci++], [tor(.8, sd * 1.4), tor(.62, sd * (1.0 + .15 * k)), tor(.45 - .1 * k, sd * .7)], .006 + .004 * k);       // armpit drag
+        ink(creases[ci++], [tor(.74, sd * 1.55), tor(.55, sd * 1.35), tor(.38, sd * 1.2)], .005);                                     // side seam fold
+        ink(creases[ci++], [tor(.2, sd * .35), tor(.1, sd * .3), tor(.02, sd * .28)], .005);                                          // belt gathers
+        ink(creases[ci++], [tor(.22, sd * 2.4), tor(.1, sd * 2.5), tor(.02, sd * 2.55)], .005); }
+      for (let m = 0; m < 8; m++) { const k = Math.round((m + .5) / 8 * NA + (m % 2 ? 2 : -1)) % NA, j0 = Math.round(NS * (.22 + .08 * (m % 3))), j1 = Math.round(NS * (.82 - .05 * (m % 2)));
+        const pts = []; for (let j = j0; j <= j1; j += 2) pts.push(gv(sp, j * NA + (k + Math.round((j - j0) * .15 * (m % 2 ? 1 : -1)) + NA) % NA)); ink(creases[ci++], pts, .006); }
       // ---- prayer beads on one wrist: a loose loop that hangs and swings
       if (nb) { const s = opt.beads || 'R', wr = J['wr' + s], el = J['el' + s], fa = wr.clone().sub(el).normalize();
         const c = wr.clone().addScaledVector(fa, -.035), bl = robeLag417(t, f => history(f)['wr' + s], 200, 10, 1, .05).multiplyScalar(.6);
@@ -146,6 +164,6 @@ function robe417(ch, opt = {}) {
           b.position.addScaledVector(down, sag * .6); });
         tassel.position.copy(beads[0].position); tassel.quaternion.setFromUnitVectors(V3(0, 0, 1), down.clone().addScaledVector(bl, 4).normalize().negate()); }
     },
-    show(v) { for (const m of [torso, skirt, skirtIn, band, innerBand, backBand, belt, knot, ...beads, ...ends.map(e => e.m), ...sleeves.flatMap(x => [x.m, x.mi])]) m.visible = v; if (tassel) tassel.visible = v; },
+    show(v) { for (const c of creases) c.m.visible = v; for (const m of [torso, skirt, skirtIn, band, innerBand, backBand, belt, knot, ...beads, ...ends.map(e => e.m), ...sleeves.flatMap(x => [x.m, x.mi])]) m.visible = v; if (tassel) tassel.visible = v; },
   };
 }
