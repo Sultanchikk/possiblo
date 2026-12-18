@@ -11,5 +11,5 @@ await build({entryPoints:[join(here,'boot.js')],bundle:true,outfile:join(here,'o
  alias:{'@scene':join(here,'scenes',name+'.js')},logLevel:'warning',sourcemap:'inline'})
 writeFileSync(join(here,'out',name+'.html'),`<!doctype html><meta charset=utf-8><title>${name}</title>
 <style>body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style>
-<canvas id=view width=1280 height=720></canvas><script src="${name}.js"></script>`)
+<canvas id=view width=1920 height=1080></canvas><script src="${name}.js"></script>`)
 console.log('built',name)

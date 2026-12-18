@@ -9,7 +9,7 @@ const opt=k=>{const i=args.indexOf(k);return i<0?null:args[i+1]}
 execFileSync(process.execPath,[path.join(here,'build.mjs'),name],{stdio:'inherit'})
 const exe=['/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'].find(f=>fs.existsSync(f))
 async function page(browser){
- const p=await browser.newPage({viewport:{width:1280,height:720}})
+ const p=await browser.newPage({viewport:{width:1920,height:1080}})
  p.on('pageerror',e=>{console.error('PAGE ERROR',e.message);process.exitCode=1})
  p.on('console',m=>{const t=m.text();if(m.type()==='error'||/^(QA|WARN|KEY_|CAM_|SOLID|PASS|FAIL)/.test(t))console.log(t)})
  await p.goto('file://'+path.join(here,'out',name+'.html'),{waitUntil:'load',timeout:600000})
