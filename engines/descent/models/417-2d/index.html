@@ -1,0 +1,50 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Possiblo • №417 / 2D</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#131425;color:#f6f6ff;font:15px system-ui,sans-serif}main{width:min(94%,1120px);margin:auto}header,.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}header{padding:20px 0;font-weight:750;letter-spacing:.1em}small,output{color:#bab6fd;font-variant-numeric:tabular-nums}section{display:grid;grid-template-columns:1.5fr 1fr;gap:22px}canvas{width:100%;height:min(78vh,800px);background:radial-gradient(#f3f4ff,#c9cdea);border-radius:16px;touch-action:none;cursor:grab}aside{align-self:center}h1{font-size:38px;letter-spacing:-.04em;margin:0}p{color:#c3c5de;line-height:1.5}button,select{border:1px solid #494a69;background:#252540;border-radius:9px;color:white;cursor:pointer;font:inherit;padding:10px 13px}button:hover,button:focus,select:hover{background:#3b3c61}#save{background:#c5c2ff;color:#151633;font-weight:700}input{width:100%;accent-color:#bdb8ff;margin:12px 0 22px}label{display:block}#views{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 24px}#views button{font-size:14px}footer{margin:21px 0;color:#bdbed8} @media(max-width:740px){section{display:block}canvas{height:49vh}h1,p{display:none}aside{margin-top:14px}header{padding:12px 0}input{margin:8px 0 14px}#views{margin-bottom:12px}}
+</style>
+<main><header><span>POSSIBLO　/　417</span><small>DESCENT　 •　 CANVAS 2D</small></header>
+<section><canvas id="view" width="1200" height="1450" aria-label="Белый стикмен номер 417"></canvas>
+<aside><h1>Герой №417</h1><p>Потяните рисунок в сторону или по вертикали, чтобы сменить ракурс.</p>
+<label>Поворот <output id="a"></output><input id="yaw" type=range min="-180" max="180" value="0" step="1"></label>
+<label>Взгляд сверху / снизу <output id="b"></output><input id="elev" type=range min="-65" max="65" value="0" step="1"></label>
+<div id="views"></div>
+<div class="row"><select id="pose" aria-label="Поза"><option value="idle">Стойка</option><option value="stride">Шаг</option><option value="fall">Полёт</option></select><button id="play">Пауза</button><button id="save">PNG ↓</button></div>
+<footer>Экспорт текущей позы на прозрачном фоне</footer>
+</aside></section></main>
+<script src="hero417.js"></script>
+<script>
+const $=id=>document.getElementById(id),v=$('view'),ctx=v.getContext('2d')
+let yaw=0,elevation=0,time=0,playing=true,last=0
+const wrap=x=>((x+540)%360+360)%360-180
+function state(){return {yaw,elevation,phase:time*.86,pose:$('pose').value,breath:Math.sin(time*2.8),blink:Math.max(0,1-Math.abs(time%4-3.2)*13)}}
+function draw(){
+ const w=v.width,h=v.height
+ ctx.resetTransform();ctx.clearRect(0,0,w,h)
+ const scale=Math.min(w/420,h/545)
+ ctx.translate(w/2,h/2+scale*21);ctx.scale(scale,scale)
+ Hero417.draw(ctx,state())
+ $('a').value=Math.round(yaw)+'°';$('b').value=Math.round(elevation)+'°'
+ $('yaw').value=yaw;$('elev').value=elevation
+}
+new ResizeObserver(()=>{v.width=Math.round(v.clientWidth*2);v.height=Math.round(v.clientHeight*2);draw()}).observe(v)
+function play(p){playing=p;$('play').textContent=p?'Пауза':'Вращать'}
+function set(a,b){play(false);yaw=wrap(a);elevation=Math.max(-65,Math.min(65,b));draw()}
+$('yaw').oninput=e=>set(+e.target.value,elevation)
+$('elev').oninput=e=>set(yaw,+e.target.value)
+$('play').onclick=()=>play(!playing)
+$('pose').onchange=()=>{time=.29;draw()}
+for(let [name,x,y] of [['Анфас',0,0],['¾',45,0],['Профиль',90,0],['Спина',180,0],['Сверху',-34,57],['Снизу',28,-48]]){
+ const btn=document.createElement('button');btn.textContent=name;btn.onclick=()=>set(x,y);$('views').append(btn)
+}
+v.onpointerdown=e=>{play(false);v.setPointerCapture(e.pointerId)}
+v.onpointermove=e=>{if(v.hasPointerCapture(e.pointerId))set(yaw+e.movementX*.8,elevation-e.movementY*.42)}
+$('save').onclick=()=>{
+ const canvas=document.createElement('canvas');canvas.width=1600;canvas.height=2048
+ const c=canvas.getContext('2d');c.translate(800,1108);c.scale(3.85,3.85);Hero417.draw(c,state())
+ const a=document.createElement('a');a.download='417_'+Math.round(yaw)+'_'+Math.round(elevation)+'.png';a.href=canvas.toDataURL();a.click()
+}
+function tick(t){let dt=last?Math.min(.08,(t-last)/1000):0;last=t;if(playing){time+=dt;yaw=wrap(yaw+dt*33);draw()}requestAnimationFrame(tick)}
+requestAnimationFrame(tick)
+</script></html>

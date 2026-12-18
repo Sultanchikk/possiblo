@@ -1,0 +1,11 @@
+{
+  "name": "@possiblo/hero417-2d",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "sheet": "node export.cjs",
+    "video": "bash video.sh",
+    "test": "node test.cjs"
+  },
+  "devDependencies": { "@napi-rs/canvas": "0.1.100" }
+}
