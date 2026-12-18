@@ -15,16 +15,18 @@ export function createHero(parent,o={}){
  const slim=o.body==='slim'
  Object.assign(BUILD,slim?{limb:.66,torso:.8,thigh:.68,neck:.55,cloth:.82}:{limb:.9,torso:.94,thigh:.92,neck:.72,cloth:1},o.build||{})
  const SH=slim?.19:HERO.shoulder,HIP=slim?.088:HERO.hip
- if(o.hoodie){o={shirt:'#7b54c9',shirtShade:'#2e1f5c',longSleeves:true,hood:'#6f49bd',...o}}
+ // skyline: the 2D hero's outfit (studio2d/kirito.mjs): black long-sleeve top, grey jeans with a belt, black boots, curl on the head
+ if(o.skyline){o={tone:'black',shirt:'#2c2a3c',shirtShade:'#0f0e1a',longSleeves:true,longPants:true,pants:'#8b889e',pantsShade:'#44415a',curl:true,belt:true,boots:true,...o}}
+ if(o.hoodie){o={shirt:'#7b54c9',shirtShade:'#2e1f5c',longSleeves:true,hood:'#6f49bd',longPants:true,pants:'#34497e',pantsShade:'#151d3a',...o}}
  const face=o.face||'K'
  const M=o.mats||{}
  const black=o.tone==='black'
  const skin=M.skin||(black?cel({lit:'#3a3850',shade:'#121120'}):cel({lit:'#f4f3fc',shade:'#8f88c9'})),shirt=M.shirt||cel({lit:o.shirt||'#c9cfdc',shade:o.shirtShade||'#5b5d86'}),pants=M.pants||cel({lit:o.pants||'#7c7a95',shade:o.pantsShade||'#3a3858'})
- const limbSkin=M.limb||skin,shoeW=black?cel({lit:'#f4f3fc',shade:'#8f88c9'}):null,armMat=M.arm||(o.longSleeves?shirt:limbSkin),legMat=M.leg||(o.longPants?pants:limbSkin),handSkin=M.hand||skin,shoeMat=M.shoe||shoeW||skin
+ const limbSkin=M.limb||skin,shoeW=o.boots?cel({lit:'#3a3850',shade:'#0d0c17'}):black?cel({lit:'#f4f3fc',shade:'#8f88c9'}):null,armMat=M.arm||(o.longSleeves?shirt:limbSkin),legMat=M.leg||(o.longPants?pants:limbSkin),handSkin=M.hand||skin,shoeMat=M.shoe||shoeW||skin
  const rib=cel({lit:'#5f3fa8',shade:'#241848'}),pocket=cel({lit:'#6a46b6',shade:'#271a50'})
  const body=new T.Group();parent.add(body);body.name='hero'
  const spine=new T.Group();body.add(spine)
- dress(spine,shirt,pants,M.neck||skin)
+ dress(spine,shirt,pants,M.neck||skin,{number:o.number??!o.skyline})
  // hips/shorts top under the shirt hem
  const hips=new T.Mesh(new T.SphereGeometry(1,24,16),pants);hips.scale.set(.19*BUILD.torso,.12,.15*(slim?.85:1));hips.position.y=-.06;body.add(hips)
  const headG=new T.Group();headG.position.y=HERO.headY;spine.add(headG)
@@ -46,16 +48,27 @@ export function createHero(parent,o={}){
  const limbs=[]
  for(const d of [-1,1]){
   const foot=new T.Group();body.add(foot)
-  limbs.push({d,leg:stride(body,pants,legMat,d),arm:sleeves(body,shirt,pants,armMat,d,{long:!!o.longSleeves,rib:o.hoodie?rib:null}),foot,shoeBuilt:shoe(foot,shoeMat,d),hand:smallHand(body,handSkin,d)})
+  limbs.push({d,leg:stride(body,pants,legMat,d,{long:!!o.longPants}),arm:sleeves(body,shirt,pants,armMat,d,{long:!!o.longSleeves,rib:o.hoodie?rib:null}),foot,shoeBuilt:shoe(foot,shoeMat,d),hand:smallHand(body,handSkin,d)})
  }
  if(o.hoodie){ // ribbed waistband over the hem and a kangaroo pocket on the belly
   form(spine,rib,[[0,-.075,0,.226,.172],[0,-.06,0,.231,.176],[0,-.02,0,.229,.174],[0,-.006,0,.222,.168]],undefined,36,BUILD.torso)
   const pg=new T.CylinderGeometry(1,1.04,.15,28,1,true,-.78,1.56),pk=new T.Mesh(pg,pocket);pk.material.side=T.DoubleSide
   pk.scale.set(.212*BUILD.torso,1,.165*BUILD.torso);pk.position.set(0,.085,.0);spine.add(pk)}
+ if(o.curl){ // the curl on top of the head: a smooth spiral lock (head units, scaled with the head)
+  const c=new T.CatmullRomCurve3([[-.2,.9],[-.21,1.13],[-.12,1.29],[.06,1.34],[.18,1.24],[.15,1.11],[.04,1.08],[.01,1.17],[.07,1.2]].map(([x,y])=>new T.Vector3(x,y,-.05)),false,'centripetal')
+  const g=new T.TubeGeometry(c,48,.05,10,false),P=g.attributes.position,n=48,R=10+1
+  for(let i=0;i<=n;i++){const k=1-.55*(i/n)**1.5,ctr=c.getPointAt(i/n);for(let j=0;j<R;j++){const id=i*R+j,v3=new T.Vector3().fromBufferAttribute(P,id).sub(ctr).multiplyScalar(k).add(ctr);P.setXYZ(id,v3.x,v3.y,v3.z)}}
+  g.computeVertexNormals();deco.add(new T.Mesh(g,skin))}
+ if(o.belt){ // belt with a buckle at the trouser top
+  const bm=cel({lit:'#6c687e',shade:'#2a2738'}),bk=cel({lit:'#b9b6c8',shade:'#56536a'})
+  const bt=new T.Mesh(new T.CylinderGeometry(1,1,.045,40,1,true),bm);bt.material.side=T.DoubleSide;bt.scale.set(.198*BUILD.torso,1,.158*(slim?.85:1));bt.position.y=-.035;body.add(bt)
+  const bu=new T.Mesh(new T.BoxGeometry(.05,.04,.012),bk);bu.position.set(0,-.035,.158*(slim?.85:1)+.004);body.add(bu)}
  if(o.extras)o.extras({body,spine,headG});{
  }
  finish(body,{inkScale:1})
- if(slim)body.traverse(m=>{if(m.material?.uniforms?.muscle)m.material.uniforms.muscle.value=.15})
+ // clothes over limbs carry no muscle pen lines
+ body.traverse(m=>{const df=m.material?.defines;if(df&&((df.LEG&&o.longPants)||(df.ARM&&o.longSleeves)))m.material.uniforms.muscle.value=0})
+ if(slim)body.traverse(m=>{const df=m.material?.defines;if(m.material?.uniforms?.muscle&&!((df?.LEG&&o.longPants)||(df?.ARM&&o.longSleeves)))m.material.uniforms.muscle.value=.15})
  const F=portrait.uniforms
  // body-local helpers
  const inv=new T.Matrix4(),toLocal=p=>p.clone().applyMatrix4(inv),toWorld=p=>p.clone().applyMatrix4(body.matrixWorld)

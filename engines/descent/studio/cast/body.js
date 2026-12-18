@@ -42,7 +42,7 @@ export function surface(parent,mat,count,n=18,guide=v(1,0,0)){
 export function form(parent,mat,rows,guide,n=24,k=1){
  surface(parent,mat,rows.length,n,guide)(rows.map(([x,y,z,w,h])=>[v(x,y,z),w*k,(h??w)*k]))
 }
-export function dress(g,cloth,trim,skin){
+export function dress(g,cloth,trim,skin,o={}){
  // Shirt, narrow collar and drop shoulder. The hem falls over the waistband.
  form(g,cloth,[
  [0,-.039,0,.218,.163],[0,-.032,0,.222,.169],[0,-.018,0,.219,.169],
@@ -62,6 +62,7 @@ export function dress(g,cloth,trim,skin){
  tube(g,[[d*.194,.02,.017],[d*.177,.039,.061],[d*.142,.068,.091]],.0025,'#686b87')
  tube(g,[[d*.196,.454,.071],[d*.169,.426,.094],[d*.15,.421,.105]],.002,'#767690')
  }
+ if(o.number===false)return
  const map=texture(256,128,c=>{c.font='bold 84px sans-serif';c.fillStyle='#41405d';c.fillText('417',52,95)})
  mesh(g,new T.PlaneGeometry(.17,.085),new T.MeshBasicMaterial({map,alphaTest:.3}),0,.403,.157)
 }
@@ -100,22 +101,26 @@ export function sleeves(g,cloth,trim,skin,d,o={}){
  if(!o.long)seam([[point(.445),.088*K.cloth],[point(.457),.089*K.cloth]]);else seam([[point(.47),.001],[point(.48),.001]])
  }
 }
-export function stride(g,cloth,skin,d){
- const K={...BUILD}
+export function stride(g,cloth,skin,d,o={}){
+ // o.long: long trousers (the leg wears the cloth): looser leg, shorts taper into it, no shorts hem
+ const K={...BUILD},L=o.long?1.17:1
  const profile=[
  [.3,.094,.10,.003,.007],[.52,.09,.095,.002,.006],[.655,.082,.087,0,.005],[.8,.07,.074,-.003,.004],
  [.904,.062,.066,-.004,0],[.965,.061,.067,0,.004],[1.01,.063,.068,0,.005],[1.082,.057,.059,.002,.002],
  [1.17,.057,.061,.004,-.004],[1.29,.064,.073,.005,-.011],[1.38,.063,.071,.005,-.012],
  [1.52,.055,.062,.002,-.01],[1.69,.043,.048,-.002,-.004],[1.84,.037,.041,-.002,0],
  [1.925,.041,.042,0,0],[2,.038,.04,0,0],[2.04,.04,.039,0,0]]
+ // long trousers: one continuous leg from the hip, no separate shorts tube
+ if(o.long)profile.unshift([.04,.094,.10,0,0],[.12,.094,.10,0,0],[.21,.094,.10,0,0])
  const update=surface(g,panel(skin,'LEG'),profile.length,24),shorts=surface(g,cloth,8,24)
  const hem=surface(g,panel(skin,'BORDER'),2,24)
  return (a,b,c)=>{
  const calf=c.clone().sub(b).normalize(),forward=v(0,0,1)
  forward.addScaledVector(calf,-calf.z).normalize()
- update(profile.map(([t,w,h,x,z])=>{const k=mix(K.thigh,K.limb,sat01((t-.3)/.9));return [bend(a,b,c,t).addScaledVector(forward,z*k).add(v(x*d,0,0)),w*k,h*k]}))
- shorts([[.052,.066],[.128,.089],[.24,.099],[.39,.099],[.53,.096],[.6,.102],[.623,.103],[.64,.1]].map(([t,r])=>[bend(a,b,c,t),r*K.cloth,r*1.18*K.cloth]))
- hem([[bend(a,b,c,.581),.102*K.cloth,.121*K.cloth],[bend(a,b,c,.599),.103*K.cloth,.122*K.cloth]])
+ update(profile.map(([t,w,h,x,z])=>{const k=mix(K.thigh,K.limb,sat01((t-.3)/.9));if(o.long&&t<1.95){const u=sat01((t-.3)/1.55),r=(.104-.024*u+.012*sat01((.3-t)/.26))*k*L/1.17,ww=Math.max(w*k,r),hh=Math.max(h*k,r*1.06);return [bend(a,b,c,t).addScaledVector(forward,z*k*.5),ww,hh]}
+  return [bend(a,b,c,t).addScaledVector(forward,z*k).add(v(x*d,0,0)),w*k,h*k]}))
+ shorts((o.long?[[.1,.001],[.11,.001],[.12,.001],[.13,.001],[.14,.001],[.15,.001],[.16,.001],[.17,.001]]:[[.052,.066],[.128,.089],[.24,.099],[.39,.099],[.53,.096],[.6,.102],[.623,.103],[.64,.1]]).map(([t,r])=>[bend(a,b,c,t),r*K.cloth,r*1.18*K.cloth]))
+ if(!o.long)hem([[bend(a,b,c,.581),.102*K.cloth,.121*K.cloth],[bend(a,b,c,.599),.103*K.cloth,.122*K.cloth]]);else hem([[bend(a,b,c,.58),.001,.001],[bend(a,b,c,.59),.001,.001]])
  }
 }
 export function shoe(g,skin,d){

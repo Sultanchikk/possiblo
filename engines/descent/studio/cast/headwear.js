@@ -63,8 +63,16 @@ export function hood(spine,col='#6c4bb5',up=false){
  const geo=new T.SphereGeometry(1,40,24,Math.PI,Math.PI,0,Math.PI*.62),m=new T.Mesh(geo,mat);m.material.side=T.DoubleSide
  if(up){m.scale.set(.31,.36,.32);m.position.set(0,.93,-.02);m.rotation.x=-.25}else{m.scale.set(.25,.2,.2);m.position.set(0,.6,-.09);m.rotation.x=-1.1}
  g.add(m)
- // drawstrings
- for(const d of [-1,1]){const s=new T.Mesh(new T.CylinderGeometry(.008,.008,.2,6),cel({lit:'#f0ecf6',shade:'#8e86b8'}));s.position.set(d*.06,.5,.15);s.rotation.x=.15;g.add(s)}
+ // drawstrings: out of a metal eyelet at the neckline, they drape over the chest and hang with a slight
+ // outward splay, ending in a capped tip (smooth spline, not straight sticks)
+ const cord=cel({lit:'#f0ecf6',shade:'#8e86b8'}),tip=cel({lit:'#d9d4e6',shade:'#6d6690'}),eye=cel({lit:'#b8b2cc',shade:'#3a3352'})
+ for(const d of [-1,1]){
+  const pts=[[.052,.618,.112],[.056,.6,.138],[.062,.565,.152],[.068,.5,.16],[.075,.43,.162],[.082,.36,.16],[.088,.31,.157]].map(([x,y,z])=>new T.Vector3(d*x+(d<0?.004:0),y,z))
+  const c=new T.CatmullRomCurve3(pts,false,'centripetal'),s=new T.Mesh(new T.TubeGeometry(c,24,.0085,8,false),cord);g.add(s)
+  const e=new T.Mesh(new T.TorusGeometry(.014,.005,6,16),eye);e.position.copy(pts[0]).add(new T.Vector3(0,-.004,.006));e.rotation.x=-.5;g.add(e)
+  const end=pts[pts.length-1],dir=c.getTangent(1),a=new T.Mesh(new T.CylinderGeometry(.011,.01,.032,8),tip)
+  a.position.copy(end).addScaledVector(dir,.012);a.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir.clone().negate());g.add(a)
+ }
  return g
 }
 // Long scarf: wraps the neck, two tails flow behind (swing(t,wind)).
