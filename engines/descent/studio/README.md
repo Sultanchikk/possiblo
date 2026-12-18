@@ -5,6 +5,7 @@ All animation (chunks, scenes, tests) is built here.
 The studio is a layer over the Descent engine (`engines/descent/`, three.js 0.187): toon cel shading with ink outlines, a post chain, a collision world, a camera rig, a walking gait, FX and furnished sets. Every scene is a pure function of time `t`, so frames render in parallel.
 
 ## Production
+For new interaction shots read the Studio 2 section of DIRECTING.md, run the dynamics tests, and inspect scenes/pressure.js for a working lab, cloth and breakable panel.
 Read DIRECTING.md first. Start new work with node studio/new.mjs scene_id. Run --qa and --review, inspect the full shots, then keep a reviewed reference before --video. Use --draft for diagnostic legacy videos only.
 
 ## Setup and render

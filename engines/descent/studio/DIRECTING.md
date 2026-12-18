@@ -24,3 +24,15 @@ The coverage scene is a complete example. The lance scene demonstrates how to au
 ## Quality controls
 
 Production checks shot coverage, scene QA, 1920×1080 minimum at 16:9, low contrast and flat frames. Three captures per shot compare local contrast, edges and a coarse luminance map with the selected reference. A changed edit or an unreviewed scene stops final export. --review writes candidates only. Compare images on the same render backend. Different GPUs can require a deliberate review. The tests in director/test.mjs include bad framing, an intervening post, a fast crossing between endpoints, a missing contact, a low-resolution render, lost edges and a missing audit. These are measurable safeguards. Visual storytelling, nuanced lighting and all unregistered surfaces remain a review responsibility.
+
+## Studio 2 • physical interaction
+
+Read dynamics/test.mjs for executable examples. For a new actor start with humanoid(scale), match its nodes and links to the bind pose, and bake once for all frames. Units are metres, seconds, kg and N·s, with Y up. Sample clip.at(integerFrame) and drive each bone toward its child in parent-local space. Keep twist, bend limits and the prop sockets specific to the actor. Use motion(nodes,kind,t,scale) for in-place walk, run, jump, reach, punch, brace or fall targets. Translate the targets along the root path, add pole targets and pin planted feet or the hand while gripping. Set drive low where the impact takes control. Avoid pinning through a solid.
+
+Use Box3 in world space for static obstacles. The dynamics solver sweeps registered spheres against expanded boxes and separates nonadjacent nodes. Add proxies along long limbs and fingers. It does not infer them from a mesh. The clip is a positional simulation, with no angular inertia tensor or automatic skinning. Call clip.audit() and append failures to the scene audit before export. Try moving the stance, then adjusting the approach, then changing the grip. Reject impossible poses rather than relaxing the tolerance. Use the existing World for oriented and moving set geometry. Check between cuts as well as within them.
+
+The pressure scene is a runnable lab example. lab(scene,{bays,frames}) builds lit cabinets, pipework, shadows and a pinned wind-driven cloth. Feed its boxes into camera planning. breakable takes a contact time, surface, material (glass, wood, plaster, metal), incoming mass and velocity. Its art-directed energy thresholds generate fragments, a brief light and material-dependent dust. It uses a flat floor and does not compute secondary collisions with furniture. Only trigger this effect at a verified contact. smear samples the actual travelled path. Use it for quick motion and release the silhouette after contact.
+
+    node studio/render.cjs pressure --qa
+    node studio/render.cjs pressure --review
+    node studio/render.cjs pressure --stills out 0.88 1 1.0333 1.4
