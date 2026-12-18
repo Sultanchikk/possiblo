@@ -1,7 +1,7 @@
 # Lip-sync track for the 2D rig: one mouth shape per frame (30 fps), from a voice clip.
 # Shapes (hard swaps, like the reference): mm (closed) · eh (small open, teeth) · ah (wide open) · o (round) · oo (small round)
 # Level picks how open; spectral centroid picks spread (eh) vs round (o/oo). A shape is held at least 2 frames.
-# usage: python3 tools/lips.py film/lines/kirito_03.mp3 engine3/scenes/data/lips_kirito_03.json
+# usage: python3 tools/lips.py film/lines/kirito_03.mp3 engines/descent/studio/scenes/data/lips_kirito_03.json
 import sys, json, subprocess, numpy as np
 SR, FPS = 16000, 30
 src, out = sys.argv[1], sys.argv[2]

@@ -1,6 +1,6 @@
 # Our fact device: **A, sticker fact** (user, 2026-12-11; part of the channel set in `docs/SIGNATURES.md`; mock-ups in `look_test/57_fishka_fakty.png`)
 
-The reference explains facts with white chalk lines and labels drawn over the scene (`engine3/EDIT_STYLE.md`). The user wants **our own** device (2026-12-09). Four candidates, mocked up on the boxing frames (numbers in the mock-ups are placeholders, not checked facts):
+The reference explains facts with white chalk lines and labels drawn over the scene. The user wants **our own** device (2026-12-09). Four candidates, mocked up on the fight-test frames (numbers in the mock-ups are placeholders, not checked facts):
 
 | | Name | How it works | Why it is ours |
 |---|---|---|---|

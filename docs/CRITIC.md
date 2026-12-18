@@ -1,6 +1,6 @@
 # Frame critic: a fresh pair of eyes before the user sees anything (user, 2026-12-10)
 
-The motion QA (`proto/boxing/qa_box.mjs`) catches what can be measured. The user also catches things that only look wrong to a human ("рука за головой", "голова повернулась крипово", "бьёт сам себя"). Before every video goes to the user, a **separate agent that has not seen the code or the plan** looks at the frames and answers one question: *would a living person, or a good cartoon character, do this?*
+The studio QA (`node studio/render.cjs <scene> --qa`) and the motion checks in `docs/MOTION_RULES.md` §2 catch what can be measured. The user also catches things that only look wrong to a human ("рука за головой", "голова повернулась крипово", "бьёт сам себя"). Before every video goes to the user, a **separate agent that has not seen the code or the plan** looks at the frames and answers one question: *would a living person, or a good cartoon character, do this?*
 
 ## How to run it
 1. Render full-size stills: every key, every snap frame, the frame after every snap, and one frame every 0.5 s (`render.mjs --stills <dir> t1 t2 …`).

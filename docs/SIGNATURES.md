@@ -1,6 +1,6 @@
 # Channel signatures: the devices in every film (user, 2026-12-11)
 
-Every Possiblo film uses **all** of the channel devices below, so the channel is recognisable from any frame. A film may add **one** special device of its own when the topic asks for it (the sonar in the boxing film, the touch count in the absorb film). The special device is a bonus, never a replacement for the channel set.
+Every Possiblo film uses **all** of the channel devices below, so the channel is recognisable from any frame. A film may add **one** special device of its own when the topic asks for it (the sonar in the blindfold fight film, the touch count in the absorb film). The special device is a bonus, never a replacement for the channel set.
 
 ## Channel devices (always)
 | # | Device | How | Where in the film |
@@ -17,8 +17,8 @@ Every Possiblo film uses **all** of the channel devices below, so the channel is
 ## A film's special device (sometimes)
 - Only when the topic gives a natural one (a sense, a power, a count). Write it in the film's `shots/BIBLE.md` as "Special device", with its growth curve over the film.
 - Ask the user before the first build of a new special device.
-- Past and current: sonar (`film/blindfold_boxing/`), touch count (`film/absorb_touch/`).
+- Past and current: sonar (the blindfold fight film), touch count (`film/absorb_touch/`).
 
 ## Rules
-- The shot designer places the channel devices in the shot tables (`fx:` names: `title_stamp`, `rewind`, `sticker_fact`, `odometer`, `control_room`, `blueprint`, `thermal`, `paper_flap`, `end_card`, plus the action set). The lint lists them as NEW until the engine has them; build them once in `proto/web3d/` and reuse them in every film.
+- The shot designer places the channel devices in the shot tables (`fx:` names: `title_stamp`, `rewind`, `sticker_fact`, `odometer`, `control_room`, `blueprint`, `thermal`, `paper_flap`, `end_card`, plus the action set). The lint lists them as NEW until the engine has them; build them once in the studio (`engines/descent/studio/fx/`) and reuse them in every film.
 - Never two inner views in a row; always cut back to the real world for the payoff.

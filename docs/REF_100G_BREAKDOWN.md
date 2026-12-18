@@ -65,7 +65,7 @@ This is technique to learn, not a look to copy: the white hero is the reference 
 - Gravity burst: a sphere of energy, speed lines, everyone thrown at once; a portal ring with a lavender glow edge.
 - Energy ball: a white core with a star flare and a light trail.
 
-## 7. What this means for our engine (`proto/web3d/`)
+## 7. What this means for our engine (`engines/descent/studio/`)
 Checked against our rules; these are the gaps or the things to keep:
 1. Outline weight hierarchy: hero > other characters > set.
 2. Rim light coloured by the scene on every character.

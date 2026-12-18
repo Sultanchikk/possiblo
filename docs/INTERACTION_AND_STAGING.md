@@ -8,9 +8,9 @@ a glass handle or a chair seat is, so every contact is a guess and every shot is
 Fix: the scene states **intent**, and the engine computes the coordinates from the geometry:
 `grab(K.handR, guard.neck)`, `kick(K.footR, ball)`, `sit(K, chair)`, `shot('OTS', from: K, on: guard)`.
 
-What already exists and is reused: `BodyContacts.js` (hand and foot world targets, root pulled into reach), `InteractionTrack.js`
-(reach / lift / grip curves), `CK.hold` and `ch.held` (tool held in the hand, `lib/Kirito.js`), the finger curls `CURL`,
-`CollisionConstraintSolver.js` (nothing passes through anything), `AnimeCameraRig.ts` (8 shot types), `SceneSequencer.ts`.
+What already exists and is reused (studio, `engines/descent/studio/`): `world.js` (collision world: nothing passes through anything,
+`checkPath` / `detour`, `clampCamera`, `world.allow` for declared contact), `camera.js` (shot rig), `cast/poses.js` and `cast/gait.js`
+(poses, walks, strikes), `cast/hero.js` (the hero's `pose(P, world)` clears limbs from solids).
 
 ## 1. Sockets: every prop and every body has named contact points
 - A **socket** is a marker on an object: position, normal (the side you touch from), axis (the handle direction), size (radius or width).
@@ -64,9 +64,9 @@ The engine computes the camera from the characters' real positions:
 - conversations as shot / reverse shot on one side of the 180° line;
 - the master wide of a location comes back at least once.
 
-## 6. Build order (one module per task, `docs/MODULE_RULES.md`)
+## 6. Build order (one module per task)
 1. Sockets + `grab` / `release` with three-mesh-bvh, test scene: Kirito grabs a glass and a guard grabs Kirito by the neck; contact QA.
 2. `kick`, `sit`, `lean`, `push`, `hand over`, `punch` on the same sockets.
-3. Shot builder (on top of `AnimeCameraRig.ts`).
+3. Shot builder (on top of `camera.js`).
 4. Shot list lint in `shot_table.py`.
 5. Then re-stage one chunk with all of it and compare with the reference side by side.

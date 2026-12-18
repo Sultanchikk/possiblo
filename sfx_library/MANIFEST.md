@@ -5,7 +5,7 @@ All files are CC0 or public domain (Wikimedia Commons). Each file's licence and 
 - `_rejected/` holds files that must not be used, for example real-tragedy recordings.
 
 Rules from the script:
-- The voice is always on top, and effects duck under it. The mix script is `engine3/post/hook_audio.py`.
+- The voice is always on top, and effects duck under it. Mixing rules: `docs/AUDIO.md`.
 - A big hit follows anticipation → impact → aftermath. Before the hit the sound drops to a single heartbeat, the hit is loud, then the rain or room tone returns.
 - Underwater sounds are the dry sound with a 600 Hz low-pass, plus bubbles and the hum of the deep (`water/` + synth).
 

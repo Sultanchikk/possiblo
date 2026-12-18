@@ -1,15 +1,13 @@
-engine3/out/
-engine3/node_modules/
 __pycache__/
 *.f32
-engine3/node_modules
 .DS_Store
 film/*/animatic/
 refs_web/
 *.key
 .env
-proto/web3d/out/
 
 # renders and previews stay out of git
 *.mp4
 _previews/
+_trash/**/node_modules
+_trash/**/out/

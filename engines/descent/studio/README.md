@@ -1,6 +1,6 @@
 # Possiblo studio on the Descent engine (main engine since 2026-12-18)
 
-All new animation (chunks, scenes, tests) is built here. `proto/web3d/` is the previous engine: keep it for reference, build nothing new on it.
+All animation (chunks, scenes, tests) is built here.
 
 The studio is a layer over the Descent engine (`engines/descent/`, three.js 0.187): toon cel shading with ink outlines, a post chain, a collision world, a camera rig, a walking gait, FX and furnished sets. Every scene is a pure function of time `t`, so frames render in parallel.
 

@@ -1,13 +1,13 @@
 # Shared assets: registry and contracts
 
-**Rule 1, the same API.** Every shared asset has a fixed function signature, listed below. The owner builds exactly this signature. Anyone who needs the asset before it exists makes a stub with the SAME signature in `engine3/scenes/lib/stubs/<asset>.js`: rough shapes are fine (capsules, boxes, the right size and colour). Shots always import through the stub path while it is a placeholder:
+**Rule 1, the same API.** Every shared asset has a fixed function signature, listed below. The owner builds exactly this signature. Anyone who needs the asset before it exists makes a stub with the SAME signature in `engines/descent/studio/cast/stubs/<asset>.js`: rough shapes are fine (capsules, boxes, the right size and colour). Shots always import through the stub path while it is a placeholder:
 ```js
-import { kiritoKid } from '/scenes/lib/stubs/kirito_kid.js';   // PLACEHOLDER: switch to /scenes/lib/kirito_kid.js
+import { kiritoKid } from '../cast/stubs/kirito_kid.js';   // PLACEHOLDER: switch to ../cast/kirito_kid.js
 ```
 
 **Rule 2, the swap.** When an asset's status below becomes **ready in main**:
 1. `git pull origin main`;
-2. `grep -rn "PLACEHOLDER" engine3/scenes` and change those imports to the real path;
+2. `grep -rn "PLACEHOLDER" engines/descent/studio/scenes` and change those imports to the real path;
 3. render 1–2 test frames per affected shot and check them (size, ground contact, hands);
 4. re-render the affected shots and replace them in `deliver/cN/shots/`;
 5. note it in `deliver/cN/STATUS.md`.

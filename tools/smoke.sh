@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
-# Render frame 0 of hook shot 1 and compare with the known-good frame (proves engine + software GL + fonts work here).
+# Smoke test of the animation engine (engines/descent/studio): build the template scene, render one still, check it is not blank.
 set -e
-[ -f "$(dirname "$0")/../env.sh" ] && source "$(dirname "$0")/../env.sh"   # offline bundle paths
-cd "$(dirname "$0")/../engine3"
-rm -rf out/_smoke && node run.mjs hook_s01 out/_smoke --frames 0:0 | tail -2
-python3 - <<'PY'
-import cv2, numpy as np
-a = cv2.imread('out/_smoke/f_00000.png').astype(float); b = cv2.imread('../tools/smoke_ref_s01_f0.png').astype(float)
-d = np.abs(a - b).mean(); print(f'mean difference vs reference frame: {d:.2f} (0-255)')
-print('SMOKE OK' if d < 6 else 'SMOKE DIFFERS: open out/_smoke/f_00000.png and tools/smoke_ref_s01_f0.png and compare')
-PY
+cd "$(dirname "$0")/../engines/descent"
+[ -d node_modules ] || { echo "node_modules missing: run bash setup.sh"; exit 1; }
+out=$(mktemp -d)
+node studio/render.cjs _template --stills "$out" 0.5 "$@"
+python3 - "$out/_template_0.50.png" <<'P'
+import sys, cv2
+im = cv2.imread(sys.argv[1]); assert im is not None, "no frame rendered"
+sd = float(im.std()); print(f"frame {im.shape[1]}x{im.shape[0]}, std {sd:.1f}")
+sys.exit(0 if sd > 5 else 1)
+P
+echo "smoke OK"

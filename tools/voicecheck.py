@@ -1,5 +1,5 @@
 # Narrator vs background per voice line. Needs the voice stem written by the mix script (out/<name>_vox.f32, mono 44.1k) and the final mix wav.
-# usage (from engine3/): python3 ../tools/voicecheck.py out/hook_vox.f32 out/hook_full.wav    -> every line should be >= 12 dB
+# usage: python3 tools/voicecheck.py <voice_stem.f32> <full_mix.wav>    -> every line should be >= 12 dB
 # Measured only where the voice sounds (lead decision 2026-12-11): a hit placed in a pause between words or lines is an
 # editing device, not masking. Lines are still words joined across pauses under 0.6 s.
 import sys, subprocess, numpy as np

@@ -1,6 +1,6 @@
-# c02 shot plan (scenes/tartarus_c02.js): one row per cut
+# c02 shot plan (`engines/descent/studio/scenes/tartarus_c02.js`): one row per cut
 
-Times are the voice clock (`proto/web3d/scenes/data/sync_tartarus_c02.js`). Set coordinates: `proto/web3d/sets/tartarus/*.js` (Z up, metres).
+Times are the voice clock (`film/tartarus/lines/timing.json`). Set coordinates are in metres, Z up (the studio is Y up).
 | shot | in-out (s) | the viewer learns | gaze / key pose | camera (lens motive) | out / match |
 |---|---|---|---|---|---|
 | s001 | 0.00-4.07 | his enemy is the alarm clock; first look at him on Earth | arm only: slap, miss, grope, stab snooze; face asleep | VHS rewind 1:54 -> 6:00; static close on the nightstand, hard tilt up to top-down on the face | blanket hits the lens (body wipe) |

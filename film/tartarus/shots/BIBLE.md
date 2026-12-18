@@ -1,8 +1,8 @@
 # Shot bible: "What If You Escaped the Most Dangerous Prison in the Galaxy?"
 
-Every shot designer uses these names so the whole film fits together. A name not listed here or in `engine3/library.yml` is allowed only when nothing listed fits; write it in snake_case, and the lint will list it as NEW.
+Every shot designer uses these names so the whole film fits together. A name not listed here is allowed only when nothing listed fits; write it in snake_case, and the lint will list it as NEW.
 Source of truth: `film/tartarus/source/breakdown.md` (441 beats). Shot id = beat: `cNN_sMMM` is beat `N.M` (e.g. `c09_s014` = beat 9.14).
-Engine: `proto/web3d/` (3D cel). Craft and cast rules: `proto/web3d/STUDIO417.md`; every role on screen, even for one shot, is a full original character build (`characters/<id>.js` + `scenes/cast_<id>.js`).
+Engine: `engines/descent/studio/` (read its `README.md`). Every role on screen, even for one shot, is a full original character build on the studio rig (`cast/<id>.js`, checked on a cast sheet scene `scenes/cast_<id>.js`).
 
 ## 0. Pace rule (user, 2026-12-16): action plays under the voice
 - The breakdown has 58 wordless beats (`kind: action`, 203 s). **Wordless beats are rare and 2 s or less.** Fold each one under the neighbouring narration or dialogue shot (the action runs while the voice talks), or cut it to ≤ 2 s. Keep at most about one pure wordless beat per chunk.
@@ -99,7 +99,7 @@ Engine: `proto/web3d/` (3D cel). Craft and cast rules: `proto/web3d/STUDIO417.md
 The breakdown uses it in almost every shot: a **thin white line drawing** (no fill, slight glow, 1–2 px ink, drawn on stroke by stroke and fading in about 1 s) of what is not there: a comparison (a normal human beside the Warden, Grunt or the Broker), a path (throws, falls, closing doors), a memory (Kael's past, Part 2 shots, the Part 4 moment), a weight (the passenger at 2 G, 20 copies at 20 G), a friend who is gone (Nox on the bench `c11_s012`; Kael, Lyra, Nox in the picnic `c11_s021`). It is approved by being in the user's breakdown. **Growth curve:** Parts 1–4 it shows what crushes him (scale, weight); Parts 5–9 what he outgrows (the skinny Part 4 silhouette, the human skeleton, his old photo); Part 11 only memories and friends, and the last ghosts dissolve in sunlight. Max one ghost per shot; never on Kirito's face.
 
 ## 4. Sets (`set:`)
-Each set lists its light presets as `set_name:light`. Build each set once in `proto/web3d/sets/<name>.js` with all its areas.
+Each set lists its light presets as `set_name:light`. Build each set once in `engines/descent/studio/sets/<name>.js` with all its areas, every solid registered in the `World`.
 
 ### Tartarus (Parts 1, 3–9)
 | name | what | light |

@@ -5,7 +5,7 @@
   python3 shot_table.py timing table_dir lines/timing.json [--gap 0.2]   real durations from the voice, reference pace
   python3 shot_table.py merge table_dir [--target 6]   join short narrator shots (after timing; then timing again)
                                                        NOT for films from a shot-by-shot breakdown (user 2026-12-15): it folds designed shots
-  python3 shot_table.py lint script.md table_dir [--library engine3/library.yml] [--only 1,2,3]
+  python3 shot_table.py lint script.md table_dir [--library path/to/library.yml] [--only 1,2,3]
 
 The skeleton has one entry per spoken sentence, dialogue line, ACTION, SILENT SCENE and HOLD, with its estimated duration.
 It also carries `src` (the script text the shot must show) for whoever designs the shots.
@@ -17,7 +17,8 @@ Lint checks:
 - every spoken sentence of the script appears exactly once, in order;
 - required fields are present, and every person in frame has a `do`;
 - size and camera names are valid;
-- verbs, faces, sets, characters and fx missing from the library are reported as NEW (a build list), not as errors;
+- verbs, faces, sets, characters and fx missing from the library are reported as NEW (a build list), not as errors
+  (without a library file, given by --library or a library.yml above the script, the library checks are skipped);
 - chunk durations stay close to the script estimate.
 """
 import re, sys, os, glob, json
@@ -64,11 +65,14 @@ def skeleton(script, outdir):
         print(p, len(shots), 'shots')
 
 def lint(script, tdir, libpath, only=None):
-    lib = yaml.safe_load(open(libpath, encoding='utf-8'))
-    VERBS = set(lib['verbs']); SETS = set(lib['sets']); CHARS = set(lib['characters']); FX = set(lib['fx'])
-    FACES = set(sum(lib['faces'].values(), [])); SIZES = set(lib['sizes']); CAMS = set(lib['cameras'])
+    lib = yaml.safe_load(open(libpath, encoding='utf-8')) if libpath and os.path.exists(libpath) else None
+    if lib is None: print('no library file: size, camera and NEW asset checks skipped')
+    lib = lib or {}
+    VERBS = set(lib.get('verbs') or []); SETS = set(lib.get('sets') or []); CHARS = set(lib.get('characters') or []); FX = set(lib.get('fx') or [])
+    FACES = set(sum((lib.get('faces') or {}).values(), [])); SIZES = set(lib.get('sizes') or []); CAMS = set(lib.get('cameras') or [])
     errs, new = [], {}
-    def NEW(kind, name, where): new.setdefault((kind, name), []).append(where)
+    def NEW(kind, name, where):
+        if lib: new.setdefault((kind, name), []).append(where)
     script_beats = dict(beats(script)); total = 0.0
     for num, items in script_beats.items():
         if only and num not in only: continue
@@ -87,9 +91,9 @@ def lint(script, tdir, libpath, only=None):
             w = f"{s.get('id')}"
             for k in ('id', 'dur', 'set', 'size', 'camera', 'light'):
                 if s.get(k) in (None, ''): errs.append(f'{w}: {k} is empty')
-            if s.get('size') and s['size'] not in SIZES: errs.append(f"{w}: size '{s['size']}' not in {sorted(SIZES)}")
+            if SIZES and s.get('size') and s['size'] not in SIZES: errs.append(f"{w}: size '{s['size']}' not in {sorted(SIZES)}")
             for c in re.split(r'\s*(?:->|→|\+)\s*', str(s.get('camera') or '')):
-                if c and c not in CAMS: errs.append(f"{w}: camera '{c}' not in {sorted(CAMS)}")
+                if CAMS and c and c not in CAMS: errs.append(f"{w}: camera '{c}' not in {sorted(CAMS)}")
             if s.get('set') and s['set'] not in SETS: NEW('set', s['set'], w)
             if not s.get('cast') and s.get('size') != 'insert' and s.get('kind') != 'card': pass
             for c in s.get('cast') or []:
@@ -199,8 +203,8 @@ if __name__ == '__main__':
     elif len(a) >= 3 and a[0] == 'lint':
         lp = a[a.index('--library') + 1] if '--library' in a else None
         d = os.path.dirname(os.path.abspath(a[1]))
-        while lp is None and d != '/':                     # find engine3/library.yml above the script
-            if os.path.exists(os.path.join(d, 'engine3', 'library.yml')): lp = os.path.join(d, 'engine3', 'library.yml')
+        while lp is None and d != '/':                     # find library.yml above the script (optional)
+            if os.path.exists(os.path.join(d, 'library.yml')): lp = os.path.join(d, 'library.yml')
             d = os.path.dirname(d)
         only = set(int(x) for x in a[a.index('--only') + 1].split(',')) if '--only' in a else None
         sys.exit(lint(a[1], a[2], lp, only))

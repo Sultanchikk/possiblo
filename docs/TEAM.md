@@ -17,25 +17,23 @@ Every session and helper runs on **Opus**; no Sonnet, Haiku or other models, for
 ## Who may write where
 | Path | Owner |
 |---|---|
-| `engine3/scenes/lib/<new asset>.js` | the build session that creates it |
-| `engine3/scenes/cNN_*.js`, `engine3/post/cNN_*.py` | chunk NN |
-| `proto/web3d/scenes/cNN.js` (one scene file per chunk), new scene files of a build session | that session |
-| `proto/web3d/core/engine.js`, `proto/web3d/render3d.mjs`, `engine3/core/`, existing shared `lib/` files, `docs/`, `CLAUDE.md`, `film/CURRENT.md` | lead only; others write requests to `docs/requests/<branch>.md` |
-| `engine3/library.yml` | everyone adds their own new items; lead resolves conflicts |
+| `engines/descent/studio/cast/`, `sets/`, `fx/`: a new asset file | the build session that creates it |
+| `engines/descent/studio/scenes/cNN.js` (one scene file per chunk), new scene files of a build session; `film/<slug>/post/` files of chunk NN | that session |
+| `engines/descent/studio/core.js`, `world.js`, `camera.js`, `qa.js`, `render.cjs`, existing shared studio modules, `docs/`, `CLAUDE.md`, `film/CURRENT.md` | lead only; others send requests to the lead in their report |
 
 Never change Kirito's look. Match sizes and scale to `film/<slug>/shots/BIBLE.md`.
 
 ## Always to the reference level, without being asked (user, 2026-12-11)
 "Пусть они автоматически доводят всё до эталона, чтобы я им не говорил, не напоминал."
-- "Done" means **at the reference level** (`CLAUDE.md` quality bar: `proto/boxing/`, `look_test/59`; sets: `docs/MOTION_RULES.md` §7; motion: §2c), not "a first pass".
+- "Done" means **at the reference level** (`CLAUDE.md` quality bar: the studio demo `engines/descent/studio/scenes/demo_warehouse.js`; sets: `docs/MOTION_RULES.md` §7; motion: §2c), not "a first pass".
 - After every build, run your own critic (`docs/CRITIC.md`) on full-size stills, list the weak spots, **fix them yourself**, and repeat until the critic finds nothing you could still fix. Do not ask the user for permission to polish and do not wait for a reminder; report only what truly needs the user's decision.
-- Each weak spot you leave must be named in your report with the reason it is left (e.g. needs a core change: then file it in `docs/requests/<branch>.md`).
+- Each weak spot you leave must be named in your report with the reason it is left (e.g. needs a core change: then put it in your report to the lead as a request).
 - **Never stop after a report** (user, 2026-12-11: «отчёт дали, дальше пошли»). A report is not the end of a turn's work: after reporting, go straight to the next item on your list (next weak spot, next chunk, next request). Stop only when the list is empty and the critic finds nothing fixable, and then ask the lead for the next task.
 - The lead checks every delivery against the reference before merging and sends it back with the weak spots if it falls short.
 
 ## Getting better every chunk
-Read and extend `proto/web3d/LESSONS.md`: every user note becomes a lesson; general fixes go to the lead as requests (`docs/requests/<branch>.md`); the lead merges them into `proto/web3d/core/engine.js` and runs `bash proto/web3d/check_core.sh` before committing (a changed look of old scenes is shown to the user first).
+Every user note becomes a lesson in `docs/MOTION_RULES.md`; general fixes go to the lead as requests in the report; the lead merges them into the shared studio modules and re-renders the demo stills (`demo_warehouse.js`) before committing (a changed look of old scenes is shown to the user first).
 
 ## Delivering
-- Show test frames and tests as links (`tools/share.sh`); renders and `engine3/out/` never go into git.
+- Show test frames and tests as links (`tools/share.sh`); renders and `engines/descent/studio/out/` never go into git.
 - Commit and push after every finished item, message `<branch>: <what>`.

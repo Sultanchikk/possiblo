@@ -1,6 +1,6 @@
 # Sound
 
-**Model:** `engine3/post/hook_audio.py`. Copy it for each chunk.
+**Model:** one mix script per chunk (ffmpeg: voice on top, effects ducked, master at −14 LUFS).
 
 ## Rules
 - **The voice is on top.**
@@ -43,7 +43,7 @@
   - Kirito age 10 is `kirito_kid_*` (script Kirito lines 1–15, chunks 2–4); the adult is `kirito_*`.
   - Narration per chunk: c2 `n2`, c3 `n3`+`n4`, c4 `n5`+`n6`, c5 `n7`, c6 `n8`, c7 `n9`, c8 `n10_ending`.
 - Files are in `film/Trench_TTS/`.
-- Narration is `n1_hook.mp3`, etc. Find each line with `silencedetect` and place lines by shot (see the placements in `hook_audio.py`).
+- Narration is `n1_hook.mp3`, etc. Find each line with `silencedetect` and place lines by shot.
 - Dialogue clips are cut by time ranges. Lip-sync envelopes come from the same ranges (`lips.js`).
 
 ## Master level (updated)

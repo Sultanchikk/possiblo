@@ -24,7 +24,7 @@ The level is not reached by talent on the day. It is reached by doing **every st
 | `scripts/script_lint.py` | the numeric checks; a script with lint errors is not finished |
 | `scripts/retime.py` | rewrites the chunk header times from the estimate after every edit |
 | `scripts/tts_sheets.py` | builds the ai33 TTS sheets from the script; lint them with `--tts` |
-| `scripts/shot_table.py` | `skeleton`: one YAML per chunk with every line and beat; `lint`: coverage, fields, and the NEW build list against `engine3/library.yml`. A shot bible (`BIBLE.md` next to the tables) fixes the set, character and verb names before shot designers start, one agent per 2–3 chunks |
+| `scripts/shot_table.py` | `skeleton`: one YAML per chunk with every line and beat; `lint`: coverage, fields, and the NEW build list against a library file (`--library`; skipped when there is none). A shot bible (`BIBLE.md` next to the tables) fixes the set, character and verb names before shot designers start, one agent per 2–3 chunks |
 
 If a topic fits two genres, pick the one the **ending** belongs to: rescue/sacrifice → science_power, revenge/mastery → action_saga, a warm social lesson → social_comedy. Hybrids are fine: take the structure from one genre and the devices from both.
 
