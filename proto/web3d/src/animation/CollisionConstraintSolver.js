@@ -11,6 +11,12 @@
 //  c) floor: an.z >= floorZ + DIM.ank*s with the knee re-solved; props and rooms: Box3 (push out along the axis of least depth) and
 //     half-spaces {n, d} (n.p >= d); the camera is pushed out of both.
 //  d) inter-character separation: two torso capsules never overlap; the roots move apart half each in XY (not in a grapple pair).
+//  f) body vs set, every frame (user 2026-12-18: "a walk must never pass through a lamp post or a wall"): the head sphere, the torso
+//     capsule (sampled at hip, mid, neck) and the pelvis sphere are tested against every live Box3/OBB whose top is above hip + 3 cm
+//     (lower props are seats and steps, the feet handle them); the push is lateral only: in the box's local frame the smaller of the
+//     x/y depths, d = depth + r + margin, rotated to world with z = 0; the deepest push moves root.position, 2 passes, then J is
+//     re-dressed. Pure function of the frame, so the in-betweens between two clean keys are covered too. Pushes > 5 cm are kept in
+//     this.bodyPush and listed by report() as b: 'SET' (the keys walk into a prop: re-plan the path, the solver only saves the frame).
 //  e) only joints of J change (el/wr/kn/an) and root.position; the actor is re-dressed with its own poseVisual(J, ts): bone bindings,
 //     rig hierarchy and the pose solver's signatures stay as they are. Pure function of the frame (seekable, render_par safe).
 // Overrides per beat (strictCollisions = true by default):
@@ -65,7 +71,7 @@ class CollisionConstraintSolver {
   // ---------------------------------------------------------------- world bounds
   pushOutWorld(p, r, opts) {
     const q = p.clone(); if (opts.disableWallClamp) return q; const mg = this.o.margin;
-    for (const b of this.boxes()) { const e = b.clone().expandByScalar(r); if (!e.containsPoint(q)) continue;
+    for (const b of this.boxes()) { if (opts.camera && b.bodyOnly) continue; const e = b.clone().expandByScalar(r); if (!e.containsPoint(q)) continue;   // bodyOnly: small prop groups never move an authored camera
       if (b.obb) { const l = q.clone().applyMatrix4(b.obb.inv), sc = V3().setFromMatrixScale(b.obb.M), rl = r / Math.max(1e-6, Math.min(sc.x, sc.y, sc.z)), le = b.obb.lb.clone().expandByScalar(rl); if (!le.containsPoint(l)) continue;
         const c = [[l.x - le.min.x, V3(-1, 0, 0)], [le.max.x - l.x, V3(1, 0, 0)], [l.y - le.min.y, V3(0, -1, 0)], [le.max.y - l.y, V3(0, 1, 0)], [le.max.z - l.z, V3(0, 0, 1)], [l.z - le.min.z, V3(0, 0, -1)]].sort((u, v) => u[0] - v[0])[0];
         l.addScaledVector(c[1], c[0] + mg / Math.min(sc.x, sc.y, sc.z)); q.copy(l.applyMatrix4(b.obb.M)); continue; }
@@ -74,7 +80,18 @@ class CollisionConstraintSolver {
     for (const pl of this.planes) { const d = pl.n.dot(q) - pl.d - r; if (d < 0) q.addScaledVector(pl.n, -d + mg); }
     return q;
   }
-  clampCamera(c, opts = {}) { const q = this.pushOutWorld(c.position, this.o.camPad, opts); if (q.distanceToSquared(c.position) > 1e-10) { c.position.copy(q); c.updateMatrixWorld(true); } }
+  // lateral (XY) push that takes a sphere (p, r) out of a Box3 or its OBB; null if it does not touch
+  static lateralPush(b, p, r) {
+    if (b.obb) { const M = b.obb.M, sc = V3().setFromMatrixScale(M), l = p.clone().applyMatrix4(b.obb.inv), lb = b.obb.lb;
+      const rx = r / Math.max(1e-6, sc.x), ry = r / Math.max(1e-6, sc.y);
+      if (l.x < lb.min.x - rx || l.x > lb.max.x + rx || l.y < lb.min.y - ry || l.y > lb.max.y + ry || l.z < lb.min.z || l.z > lb.max.z) return null;   // centre above the top or under the bottom: a lean or a shelf, not a walk-through
+      const c = [[(l.x - lb.min.x + rx) * sc.x, V3(-1, 0, 0)], [(lb.max.x + rx - l.x) * sc.x, V3(1, 0, 0)], [(l.y - lb.min.y + ry) * sc.y, V3(0, -1, 0)], [(lb.max.y + ry - l.y) * sc.y, V3(0, 1, 0)]].sort((u, v) => u[0] - v[0])[0];
+      const w = c[1].transformDirection(M); w.z = 0; if (w.lengthSq() < 1e-6) return null; return w.normalize().multiplyScalar(c[0]); }
+    if (p.x < b.min.x - r || p.x > b.max.x + r || p.y < b.min.y - r || p.y > b.max.y + r || p.z < b.min.z || p.z > b.max.z) return null;
+    const c = [[p.x - b.min.x + r, V3(-1, 0, 0)], [b.max.x + r - p.x, V3(1, 0, 0)], [p.y - b.min.y + r, V3(0, -1, 0)], [b.max.y + r - p.y, V3(0, 1, 0)]].sort((u, v) => u[0] - v[0])[0];
+    return c[1].multiplyScalar(c[0]);
+  }
+  clampCamera(c, opts = {}) { const q = this.pushOutWorld(c.position, this.o.camPad, Object.assign({}, opts, { camera: true })); if (q.distanceToSquared(c.position) > 1e-10) { c.position.copy(q); c.updateMatrixWorld(true); } }
   // ---------------------------------------------------------------- solve
   solve(actors, opts = {}, tsOf = (a) => a._ts ?? 0) {
     const live = actors.filter(a => a.root.visible && a.W && a.J && a.poseVisual && !a.noCollide);
@@ -85,6 +102,18 @@ class CollisionConstraintSolver {
       const n = ct.pA.clone().sub(ct.pB); n.z = 0; if (n.lengthSq() < 1e-9) n.set(1, 0, 0); n.normalize();
       const dsh = (ct.pen + this.o.margin) / 2; A.root.position.addScaledVector(n, dsh); B.root.position.addScaledVector(n, -dsh);
       for (const X of [A, B]) this._rebuild(X, tsOf(X));
+    }
+    // f) body vs set (lateral root push), before the limbs so hands and feet are solved from the corrected root
+    this.bodyPush = [];
+    if (!opts.disableWallClamp) for (const a of live) for (let pass = 0; pass < 2; pass++) {
+      const P = this.proxies(a); if (!P) break; const s = a.scale || 1, hipZ = a.W.hip.z, mg = this.o.margin;
+      const pts = [['head', P.head.c, P.head.r], ['torso', P.torso.a.clone().lerp(P.torso.b, .5), P.torso.r], ['torso', P.torso.b, P.torso.r * .8], ['pelvis', P.pelvis.c, P.pelvis.r]];
+      let best = null;
+      for (const b of this.boxes()) { if (b.max.z <= hipZ + .03) continue;
+        for (const [part, p, r] of pts) { const d = CollisionConstraintSolver.lateralPush(b, p, r + mg); if (d && (!best || d.lengthSq() > best.d.lengthSq())) best = { d, part }; } }
+      if (!best) break;
+      a.root.position.add(best.d); this._rebuild(a, tsOf(a));
+      if (best.d.length() > .05 * s) this.bodyPush.push({ a: a.id, part: best.part, b: 'SET', bpart: 'box', pen: best.d.length() });
     }
     for (let it = 0; it < this.o.iterations; it++) { let moved = false;
       for (const a of live) { if (this._solveActor(a, live, opts)) { this._rebuild(a, tsOf(a)); moved = true; } }
@@ -133,5 +162,5 @@ class CollisionConstraintSolver {
       for (const b of live) { const Q = b === a ? P : this.proxies(b); if (!Q) continue;
         for (const ex of ['handL', 'handR', 'forearmL', 'forearmR', 'kneeL', 'kneeR']) for (const bp of b === a ? ['head'] : ['head', 'torso', 'pelvis']) {
           if (this.allowed(a.id, ex, b.id, bp, opts)) continue; const c = CollisionConstraintSolver.contact(P[ex], Q[bp]); if (c.pen > .02) out.push({ a: a.id, part: ex, b: b.id, bpart: bp, pen: c.pen }); } } }
-    return out; }
+    return out.concat(this.bodyPush || []); }
 }

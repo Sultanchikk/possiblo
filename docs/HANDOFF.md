@@ -2,7 +2,9 @@
 
 The project changed direction. This note says where things stand and what comes next. Read it after `CLAUDE.md`.
 
-> **2026-12-10, current: animation is made on the 3D cel engine `proto/web3d/`** (read `proto/web3d/README.md` and the skill `skills/possiblo-animation-engine/SKILL.md`). The 2.5D Canvas direction below is history: keep it for context, do not build new chunks on it.
+> **2026-12-18, current: animation is made on the Descent studio `engines/descent/studio/`** (user: "сделай этот движок основным"; read its `README.md`; hero = black stickman `createHero({tone:'black'})`, `body:'slim'` for the thin build; demo `scenes/demo_warehouse.js`). `proto/web3d/` below is the previous engine, reference only.
+>
+> **2026-12-10 (previous): animation was made on the 3D cel engine `proto/web3d/`** (read `proto/web3d/README.md` and the skill `skills/possiblo-animation-engine/SKILL.md`). The 2.5D Canvas direction below is history: keep it for context, do not build new chunks on it.
 
 ## 1. Style direction: 2.5D (decided with the user)
 The film moves from full 3D toon to **2.5D**, like the reference channel:

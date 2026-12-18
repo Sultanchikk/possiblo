@@ -53,7 +53,8 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/ja
 const srv = http.createServer((req, res) => {
   const u = decodeURIComponent(req.url.split('?')[0]);
   if (u === '/__scene.html') { res.writeHead(200, { 'Content-Type': 'text/html' }); res.end(page0); return; }
-  const f = u.startsWith('/three/') ? path.join(NM, 'three', u.slice(7)) : path.join(here, u);
+  let f = u.startsWith('/three/') ? path.join(NM, 'three', u.slice(7)) : path.join(here, u);
+  if (u.startsWith('/scenes/lib/') && !fs.existsSync(f)) f = path.join(here, '../../engine3', u);   // the approved 2D rigs (engine3/scenes/lib, ES modules) for Card2D
   fs.readFile(f, (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); res.end(d); });
 }).listen(0);
 const port = srv.address().port;

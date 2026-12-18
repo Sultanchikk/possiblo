@@ -1,0 +1,42 @@
+# Possiblo studio on the Descent engine (main engine since 2026-12-18)
+
+All new animation (chunks, scenes, tests) is built here. `proto/web3d/` is the previous engine: keep it for reference, build nothing new on it.
+
+The studio is a layer over the Descent engine (`engines/descent/`, three.js 0.187): toon cel shading with ink outlines, a post chain, a collision world, a camera rig, a walking gait, FX and furnished sets. Every scene is a pure function of time `t`, so frames render in parallel.
+
+## Setup and render
+```bash
+cd engines/descent && npm ci            # once
+node studio/render.cjs <scene> --stills <dir> 0 1.5 4     # stills at seconds
+node studio/render.cjs <scene> --video out.mp4 [--from s --to s --workers N]
+node studio/render.cjs <scene> --qa      # collision/camera QA JSON; exit 1 on fail
+```
+- Cloud: software GL (swiftshader), about 0.3–1 s per frame; `--workers` defaults to the CPU count.
+- Mac: add `--gpu`.
+- Builds go to `studio/out/` (git-ignored). Renders stay out of git.
+
+## A scene
+`studio/scenes/<name>.js` exports `build(canvas)` → `{duration, fps, draw(t)}`, optionally `QA()`. Start from `_template.js`; the full example is `demo_warehouse.js` (set, hero walk with detour, FX, five shots, gold hero landing, QA).
+
+| Module | What |
+|---|---|
+| `core.js` | `studio(canvas,{fov,shadows})` → `{renderer,scene,cam,set(post),frame(t)}`. Post: `focus, aperture, ink, glow, vignette, grain, flash, zoomBlur, lift, gain`. Helpers `v, smooth, smoother, rng, noise1` |
+| `world.js` | collision world: `addBox`, `addCylinder`, `addMesh`; `pushOut`, `pushRoot`, `trace`, `clampCamera`, `checkPath`, `detour`, `allow/disallow` (declared contact), `audit` |
+| `camera.js` | `rig(S,world,shots,{impacts,avoid})`: shots `{name,t0,t1,pos,aim,lens(mm),roll,drift,ease,focus,aperture}`; keys are Catmull-Rom or `(u,t)` functions; impact shake |
+| `qa.js` | `sweep(...)` → `BODY_IN_SOLID`, `BODY_IN_BODY`, `FLOOR`, `CAM` |
+| `cast/hero.js` | `createHero(parent,{tone:'black', body:'slim'|default, face:'D', …})` → `pose(P,world)`; the pose clears limbs from solids (root push, knee/elbow swing, sole lift) |
+| `cast/poses.js`, `cast/gait.js` | `stand`, `aimHead`, `blendPose`; `pathThrough`, `travel`, `walk` (planted feet), `strikes` |
+| `cast/goldhero.js`, `cast/sculpt.js` | golden superhero: real 3D sculpted head with ink strokes on it, cape |
+| `cast/toon.js` | `cel` material, faces, `LIGHT` (key, scene rim), `finish` (ink hulls), `lightFrame` |
+| `sets/rooms.js` | `room(scene,world,{type:'apartment'|'warehouse',seed,time})` → furnished set with every solid registered, `anchors`, `walkable`, `update(t)` (needs `shadows:true`) |
+| `fx/toonfx.js` | `smokePuffs`, `smokeColumn`, `fire`, `dustBurst`, `motes`, `sparks`, `lightShaft` |
+
+## The hero
+Black stickman (user, 2026-12-18): `createHero(scene,{tone:'black'})`, sphere head with the original Descent face (white lines), bolt mark, 417 T-shirt, shorts, white shoes. `body:'slim'` is the thin build. Do not change his look without asking.
+
+## Rules (no clipping, ever)
+- Register every wall, floor and prop in the `World` (sets do it themselves).
+- Walk paths go through `world.checkPath` / `detour`; never key a body into a solid.
+- The camera goes through `clampCamera` (the rig does it): it swings around the subject or pulls in, never sits inside a wall or a body.
+- Contact on purpose (a grab, a hit, a wall-break) is declared with `world.allow`.
+- Run `--qa` before every render. Render nothing with `BODY_IN_SOLID`, `BODY_IN_BODY` or `FLOOR`.

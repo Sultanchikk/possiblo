@@ -1,9 +1,13 @@
 ---
 name: "possiblo-animation-engine"
-description: "Animate a Possiblo film chunk, scene or test with the 3D cel engine proto/web3d (three.js: 3D sets and characters, cel shading, ink outlines, reflections, light shafts): build the scene file, render stills and video, QA, sound, share. Use for any new animation chunk, scene, test or fix."
+description: "Animate a Possiblo film chunk, scene or test with the Descent studio engine engines/descent/studio (three.js: toon cel, ink, collision world, camera rig, gait, sets, dust/smoke/fire FX): build the scene file, render stills and video, QA, sound, share. Use for any new animation chunk, scene, test or fix."
 ---
 
-# Possiblo animation = the 3D cel engine `proto/web3d/` (user decision 2026-12-10)
+# Possiblo animation = the Descent studio `engines/descent/studio/` (user decision 2026-12-18)
+
+**Read `engines/descent/studio/README.md` first and build every new scene there.** The sections below describe the previous engine `proto/web3d/` (2026-12-10 to 2026-12-18): keep their workflow rules (shot tables, motion rules, QA, critic, sound), not their file paths.
+
+## Previous engine notes (`proto/web3d/`)
 
 Every chunk, scene and test is animated on **`proto/web3d/`**. Do not use `engine3`, `proto/boxing` or the old Canvas2D engines for new work (`proto/boxing/` stays the quality reference; the old Engine 8 notes are in `OLD_engine8_canvas.md`, history only). Speak Russian to the user, keep code and docs in English.
 
