@@ -85,7 +85,7 @@ export function createHero(parent,o={}){
    body.updateMatrixWorld(true)
    // 1. body root: torso/head/pelvis proxies are pushed out of solids sideways
    if(world){
-    const pr=[['head',v(0,HERO.headY,0),HERO.headR*.95,spine],['chest',v(0,.36,0),.2,spine],['pelvis',v(0,-.02,0),.17,body]]
+    const pr=[['head',v(0,headG.position.y,0),HERO.headR*.95,spine],['chest',v(0,.36,0),.2,spine],['pelvis',v(0,-.02,0),.17,body]]
      .map(([name,p,r,g])=>({name,p:p.applyMatrix4(g.matrixWorld),r}))
     const s=world.pushRoot(body.position,pr)
     if(s.lengthSq()>1e-8){body.position.add(s);body.updateMatrixWorld(true);notes.push('ROOT_PUSH '+(s.length()*100).toFixed(1)+' cm')}
@@ -127,14 +127,14 @@ export function createHero(parent,o={}){
       if(!found)notes.push('ELBOW'+side+'_BLOCKED')}}
     L.arm(shoulder,elbow,palm)
     L.hand(palm,H.curl??.3,H.angle??d*.08,H.turn||0)
-    out.proxies.push({name:'hand'+side,p:handW,r:.04},{name:'foot'+side,p:toWorld(ankle),r:.05},{name:'knee'+side,p:toWorld(knee),r:.06},{name:'elbow'+side,p:toWorld(elbow),r:.045})
+    out.proxies.push({name:'hand'+side,p:toWorld(palm),r:.04,miss:toWorld(palm).distanceTo(H.p)},{name:'foot'+side,p:toWorld(ankle),r:.05},{name:'knee'+side,p:toWorld(knee),r:.06},{name:'elbow'+side,p:toWorld(elbow),r:.045})
    }
    const fc=P.face||{}
    for(const k of ['blink','angry','shock','sad','smile','squint','talk'])F[k].value=fc[k]||0
    F.look.value.set(...(fc.look||[0,0]))
    if(custom)custom.face(fc,P.t||0)
    body.updateMatrixWorld(true)
-   out.proxies.push({name:'head',p:v(0,HERO.headY,0).applyMatrix4(spine.matrixWorld),r:HERO.headR*.95},{name:'chest',p:v(0,.36,0).applyMatrix4(spine.matrixWorld),r:.19},{name:'pelvis',p:v(0,-.02,0).applyMatrix4(body.matrixWorld),r:.16})
+   out.proxies.push({name:'head',p:v(0,headG.position.y,0).applyMatrix4(spine.matrixWorld),r:HERO.headR*.95},{name:'chest',p:v(0,.36,0).applyMatrix4(spine.matrixWorld),r:.19},{name:'pelvis',p:v(0,-.02,0).applyMatrix4(body.matrixWorld),r:.16})
    out.notes=notes;last=out;return out
   },
   last:()=>last,

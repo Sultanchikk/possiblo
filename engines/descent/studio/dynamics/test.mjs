@@ -20,3 +20,18 @@ assert.ok(reach(.35).audit().pass)
 const flag=cloth(4,6,.1,(t,i)=>new V(i*.1,1,0),{frames:48,wind:()=>new V(0,0,6)})
 assert.ok(flag.at(40)['2:5'].z>.05&&flag.at(40)['2:0'].z===0)
 console.log('PASS swept wall, hand/head, impulse, floor, IK rejection, cloth and seek',clip.audit().errors.slice(0,1))
+import {validateActor,selectStance,support} from './contacts.mjs'
+import quality from '../director/quality.cjs'
+import {Mesh,BoxGeometry} from 'three'
+const block=new Mesh(new BoxGeometry(2,1,1))
+block.position.set(1,0,0)
+assert.equal(support(block,new V(1,0,0)).x,2)
+const testPose=(x,miss=0)=>({proxies:[{name:'hand',p:new V(x,0,0),r:.04,miss},{name:'head',p:new V(),r:.22}]})
+const crossed=validateActor(2,f=>testPose(f===0?-1:1),{pairs:[['hand','head']]})
+assert.throws(()=>quality.check(crossed),/QA failed/)
+const retry=z=>validateActor(12,f=>testPose(.6,f===10?z:0))
+assert.throws(()=>selectStance([.035,.021],retry),/No reachable stance/)
+assert.equal(selectStance([.035,0],retry).stance,0)
+const gap=validateActor(1,()=>({...testPose(.6),contacts:[{id:'glass',gap:.02,touch:true}]}))
+assert.throws(()=>quality.check(gap),/SURFACE/)
+console.log('PASS actor surface, cross-frame sweep, stance correction and export rejection')

@@ -36,3 +36,16 @@ The pressure scene is a runnable lab example. lab(scene,{bays,frames}) builds li
     node studio/render.cjs pressure --qa
     node studio/render.cjs pressure --review
     node studio/render.cjs pressure --stills out 0.88 1 1.0333 1.4
+
+## Pose-to-surface workflow
+
+Start with scenes/strike.js for a rigged actor in the lab. Use the strike scene as a reference for the order of operations. It maps the simulated chest displacement to a procedural rig, measures the posed hand geometry against the glass plane, and checks the complete recovery before choosing a stance. The glass remains visible on frame 48. The timing of the fracture and impulse is authored. It does not infer arbitrary materials or contact times.
+
+1. Build the room, rig and fixed-step clip once. Define contact frames and candidate positions in order of preference. Keep the stance fixed across cuts.
+2. Solve the pose, then read solved proxies. The hand proxy position is the reached wrist. Its miss field is the distance from the requested target in metres. Use support(hand, normal) on the actual mesh for the extreme knuckle, then check both signed gap and finite panel bounds.
+3. Use selectStance with validateActor over the entire clip. Register explicit self-collision pairs and required touch gaps. Emit the first failing frames for each rejected candidate. A missed reach, crossed pair or failed clip audit must appear in the scene QA. Never change the tolerances to rescue a bad pose.
+4. Inspect the contact and both adjacent frames in the actual camera. The example uses explicit proxy sweeps and vertex checks, not a general triangle collision solver. Check new props, forearms, fingers and cloth separately.
+
+    node studio/render.cjs strike --review
+    node studio/render.cjs strike --stills out 0.78333 0.8 0.81667
+    node studio/render.cjs strike --video contact.mp4 --from 0.75 --to 0.90 --workers 1
