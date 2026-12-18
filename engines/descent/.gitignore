@@ -1,0 +1,10 @@
+node_modules/
+output/
+studio.js
+rig.cjs
+wind.wav
+Descent-Final.html
+Descent-Final.mp4
+offline*.jpg
+orbit*.jpg
+__pycache__/

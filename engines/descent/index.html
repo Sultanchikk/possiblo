@@ -1,0 +1,23 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Possiblo • Descent Final</title>
+<style>body{margin:0;background:#10101b;color:#ebebfa;font:14px system-ui}main{margin:5vh auto;width:min(95%,1280px)}header{display:flex;justify-content:space-between;margin:18px 0;letter-spacing:.15em}button{border:1px solid #565574;background:#212136;color:white;border-radius:5px;padding:9px 14px;margin:14px 6px 0 0;cursor:pointer}button:hover,button:focus-visible{background:#45456d;border-color:#b5bcff}output{color:#bbc0f1;font-variant-numeric:tabular-nums}input{accent-color:#b4afff}#transport{display:flex;align-items:center;gap:6px;flex-wrap:wrap}#transport button{margin:0}#transport{margin-top:16px}</style>
+<main><header><b>POSSIBLO / DESCENT • FINAL</b> 60 FPS</header><div id=studio></div><div id=transport><button id=prev>−1 кадр</button><button id=next>+1 кадр</button><output id=readout>000 / 683</output></div><div id=cuts></div>
+ <p><label><input type=checkbox id=model> Осмотр модели</label>　<label>Орбита <input type=range min=-15 max=15 step=.5 value=0 id=orbit></label>
+ <label id=zoomBox hidden>Масштаб <input type=range min=1 max=2.4 step=.1 value=1 id=zoom></label>
+ <button onclick="zoom.value=1;orbit.value=0;orbit.dispatchEvent(new Event('input'))">Сброс</button></p>
+ <small>Останови сцену и включи осмотр модели. Орбита в сцене ±15°, на нейтральном фоне ±180°.</small></main><script src="studio.js"></script><script>
+const videoCanvas=()=>document.querySelector('#studio canvas')
+function stepBy(n){
+ const c=videoCanvas();if(!c)return
+ window.halt?.();seek(Math.min(683,Math.max(0,+c.dataset.frame+n)))
+}
+document.querySelector('#prev').onclick=()=>stepBy(-1)
+document.querySelector('#next').onclick=()=>stepBy(1)
+const showFrame=()=>{
+ const c=videoCanvas();if(!c||!c.dataset.frame)return
+ const f=+c.dataset.frame
+ document.querySelector('#readout').value=String(f).padStart(3,'0')+' / 683   •   '+(f/60).toFixed(3)+' с'
+}
+new MutationObserver(showFrame).observe(document.querySelector('#studio'),{attributes:true,attributeFilter:['data-frame'],subtree:true})
+model.oninput=()=>{orbit.max=model.checked?180:15;orbit.min=-orbit.max;orbit.value=0;zoomBox.hidden=!model.checked;zoom.value=1}
+;['Разгон','Удар 1','Удар 2','Стекло','Замах','Бросок','Полёт','Падение','На земле','Подъём','Взгляд'].forEach((name,i)=>{let b=document.createElement('button');b.innerText=name;b.onclick=()=>{window.halt?.();seek(2*[0,27,63,91,137,159,184,204,235,262,314][i])};cuts.append(b)})
+</script>
