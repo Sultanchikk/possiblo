@@ -2,7 +2,7 @@
 // wide line mouth, lightning-bolt mark), slimmer build and longer legs than the Descent hero.
 // Pose-driven: hero.pose(P) places the body from world-space targets, solving IK and collisions.
 import * as T from 'three'
-import {BUILD,dress,sleeves,stride,shoe,smallHand} from './body.js'
+import {BUILD,dress,sleeves,stride,shoe,smallHand,form} from './body.js'
 import {cel,finish} from './toon.js'
 import {joint} from '../../motion.mjs'
 import {hair,headband,plaster,collar,hood,scarf,beanie} from './headwear.js'
@@ -15,11 +15,13 @@ export function createHero(parent,o={}){
  const slim=o.body==='slim'
  Object.assign(BUILD,slim?{limb:.66,torso:.8,thigh:.68,neck:.55,cloth:.82}:{limb:.9,torso:.94,thigh:.92,neck:.72,cloth:1},o.build||{})
  const SH=slim?.19:HERO.shoulder,HIP=slim?.088:HERO.hip
- const face=o.face||'D'
+ if(o.hoodie){o={shirt:'#7b54c9',shirtShade:'#2e1f5c',longSleeves:true,hood:'#6f49bd',...o}}
+ const face=o.face||'K'
  const M=o.mats||{}
  const black=o.tone==='black'
  const skin=M.skin||(black?cel({lit:'#3a3850',shade:'#121120'}):cel({lit:'#f4f3fc',shade:'#8f88c9'})),shirt=M.shirt||cel({lit:o.shirt||'#c9cfdc',shade:o.shirtShade||'#5b5d86'}),pants=M.pants||cel({lit:o.pants||'#7c7a95',shade:o.pantsShade||'#3a3858'})
  const limbSkin=M.limb||skin,shoeW=black?cel({lit:'#f4f3fc',shade:'#8f88c9'}):null,armMat=M.arm||(o.longSleeves?shirt:limbSkin),legMat=M.leg||(o.longPants?pants:limbSkin),handSkin=M.hand||skin,shoeMat=M.shoe||shoeW||skin
+ const rib=cel({lit:'#5f3fa8',shade:'#241848'}),pocket=cel({lit:'#6a46b6',shade:'#271a50'})
  const body=new T.Group();parent.add(body);body.name='hero'
  const spine=new T.Group();body.add(spine)
  dress(spine,shirt,pants,M.neck||skin)
@@ -44,8 +46,12 @@ export function createHero(parent,o={}){
  const limbs=[]
  for(const d of [-1,1]){
   const foot=new T.Group();body.add(foot)
-  limbs.push({d,leg:stride(body,pants,legMat,d),arm:sleeves(body,shirt,pants,armMat,d),foot,shoeBuilt:shoe(foot,shoeMat,d),hand:smallHand(body,handSkin,d)})
+  limbs.push({d,leg:stride(body,pants,legMat,d),arm:sleeves(body,shirt,pants,armMat,d,{long:!!o.longSleeves,rib:o.hoodie?rib:null}),foot,shoeBuilt:shoe(foot,shoeMat,d),hand:smallHand(body,handSkin,d)})
  }
+ if(o.hoodie){ // ribbed waistband over the hem and a kangaroo pocket on the belly
+  form(spine,rib,[[0,-.075,0,.226,.172],[0,-.06,0,.231,.176],[0,-.02,0,.229,.174],[0,-.006,0,.222,.168]],undefined,36,BUILD.torso)
+  const pg=new T.CylinderGeometry(1,1.04,.15,28,1,true,-.78,1.56),pk=new T.Mesh(pg,pocket);pk.material.side=T.DoubleSide
+  pk.scale.set(.212*BUILD.torso,1,.165*BUILD.torso);pk.position.set(0,.085,.0);spine.add(pk)}
  if(o.extras)o.extras({body,spine,headG});{
  }
  finish(body,{inkScale:1})

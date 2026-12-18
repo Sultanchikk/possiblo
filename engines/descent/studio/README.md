@@ -32,7 +32,9 @@ node studio/render.cjs <scene> --qa      # collision/camera QA JSON; exit 1 on f
 | `fx/toonfx.js` | `smokePuffs`, `smokeColumn`, `fire`, `dustBurst`, `motes`, `sparks`, `lightShaft` |
 
 ## The hero
-Black stickman (user, 2026-12-18): `createHero(scene,{tone:'black'})`, sphere head with the original Descent face (white lines), bolt mark, 417 T-shirt, shorts, white shoes. `body:'slim'` is the thin build. Do not change his look without asking.
+Black stickman (user, 2026-12-18): `createHero(scene,{tone:'black',hoodie:true})`: sphere head with face K (light-blue eyes with a bolt highlight, bean brows, the original Descent mouth; a blink is a plain white lid line), bolt mark, purple hoodie (hood, drawstrings, kangaroo pocket, ribbed waistband and cuffs), shorts, white shoes. Without `hoodie` he wears the 417 T-shirt. `body:'slim'` is the thin build. Do not change his look without asking.
+
+Face styles (`cast/toon.js`, option `face`): K (default), D (the original Descent face), E–J (alternatives, see `scenes/face_styles.js`). Face uniforms: `blink, smile, sad, squint` (serious), `angry, shock, talk, look`. Expression test: `scenes/face_clip.js`.
 
 ## Rules (no clipping, ever)
 - Register every wall, floor and prop in the `World` (sets do it themselves).

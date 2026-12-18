@@ -76,26 +76,28 @@ function panel(mat,part){
  const copy=mat.clone();copy.defines={...copy.defines,[part]:1}
  return copy
 }
-export function sleeves(g,cloth,trim,skin,d){
- const K={...BUILD}
+export function sleeves(g,cloth,trim,skin,d,o={}){
+ // o.long: long sleeve (the arm wears the cloth): looser arm, no short-sleeve hem, ribbed cuff at the wrist (o.rib)
+ const K={...BUILD},L=o.long?1.13:1
  const profile=[
  [.14,.065,.063,0],[.4,.067,.069,0],[.56,.066,.073,.006],[.68,.061,.069,.005],
  [.81,.054,.058,.002],[.92,.048,.051,0],[1,.049,.052,-.003],[1.075,.047,.05,0],
  [1.19,.056,.057,.002],[1.31,.058,.058,.005],[1.44,.053,.051,.006],[1.64,.043,.042,.004],
  [1.83,.035,.034,0],[1.93,.036,.033,0],[2,.033,.03,0]]
  const update=surface(g,panel(skin,'ARM'),profile.length,24)
- const sleeve=surface(g,panel(cloth,'SLEEVE'),8,24),seam=surface(g,trim,2)
+ const sleeve=surface(g,panel(cloth,'SLEEVE'),8,24),seam=surface(g,o.long?cloth:trim,2),cuff=o.long?surface(g,o.rib||cloth,3,24):null
  return (a,b,c)=>{
  const point=t=>bend(a,b,c,t)
  let flex=c.clone().sub(a).normalize()
  const forward=v(0,0,1);forward.addScaledVector(flex,-flex.z).normalize()
- update(profile.map(([t,w,h,z])=>[point(t).addScaledVector(forward,z),w*K.limb,h*K.limb]))
+ update(profile.map(([t,w,h,z])=>{const l=o.long&&t<1.8?L:1;return [point(t).addScaledVector(forward,z),w*K.limb*l,h*K.limb*l]}))
+ if(cuff)cuff([[point(1.74),.047*K.limb*L],[point(1.8),.049*K.limb*L],[point(1.86),.043*K.limb*L]])
  const axis=b.clone().sub(a).normalize()
  const cap=a.clone().addScaledVector(axis,-.042)
  cap.x-=d*.009
  sleeve([[cap,.042,.047],[point(-.071),.062,.068],[point(-.033),.073,.079],
- [point(.053),.08,.084],[point(.22),.081,.089],[point(.38),.082,.088],[point(.47),.088,.088],[point(.49),.087,.084]].map(([p,w,h])=>[p,w*K.cloth,h*K.cloth]))
- seam([[point(.445),.088*K.cloth],[point(.457),.089*K.cloth]])
+ [point(.053),.08,.084],[point(.22),.081,.089],...(o.long?[[point(.38),.075,.08],[point(.47),.068,.072],[point(.49),.066,.07]]:[[point(.38),.082,.088],[point(.47),.088,.088],[point(.49),.087,.084]])].map(([p,w,h])=>[p,w*K.cloth,h*K.cloth]))
+ if(!o.long)seam([[point(.445),.088*K.cloth],[point(.457),.089*K.cloth]]);else seam([[point(.47),.001],[point(.48),.001]])
  }
 }
 export function stride(g,cloth,skin,d){
