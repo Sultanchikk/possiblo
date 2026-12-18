@@ -3,7 +3,7 @@
 Where the engine and the pipeline stand. Read it after `CLAUDE.md` and `film/CURRENT.md`.
 
 ## 1. Engine: the Descent studio
-All animation is made on **`engines/descent/studio/`** (user 2026-12-18: "сделай этот движок основным"). Read its `README.md`. Older engines and their notes were moved to `_trash/2026-12-18/` (out of use; never build on them).
+All animation is made on **`engines/descent/studio/`** (user 2026-12-18: "сделай этот движок основным"). Read its `README.md`. Older engines and their notes were removed from the branch on 2026-12-18; they stay in git history (commit 04663b1, folder `_trash/2026-12-18/`). Never build on them.
 
 What the studio has (2026-12-18):
 - **Look:** toon cel shading in two tones from a world key light, a scene-coloured rim, ink outlines of constant pixel width, depth ink, thin-lens depth of field, glow, vignette, grain, flash frames.

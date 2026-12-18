@@ -9,5 +9,3 @@ refs_web/
 # renders and previews stay out of git
 *.mp4
 _previews/
-_trash/**/node_modules
-_trash/**/out/
