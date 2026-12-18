@@ -4,6 +4,9 @@ All animation (chunks, scenes, tests) is built here.
 
 The studio is a layer over the Descent engine (`engines/descent/`, three.js 0.187): toon cel shading with ink outlines, a post chain, a collision world, a camera rig, a walking gait, FX and furnished sets. Every scene is a pure function of time `t`, so frames render in parallel.
 
+## Production
+Read DIRECTING.md first. Start new work with node studio/new.mjs scene_id. Run --qa and --review, inspect the full shots, then keep a reviewed reference before --video. Use --draft for diagnostic legacy videos only.
+
 ## Setup and render
 ```bash
 cd engines/descent && npm ci            # once
@@ -11,12 +14,12 @@ node studio/render.cjs <scene> --stills <dir> 0 1.5 4     # stills at seconds
 node studio/render.cjs <scene> --video out.mp4 [--from s --to s --workers N]
 node studio/render.cjs <scene> --qa      # collision/camera QA JSON; exit 1 on fail
 ```
-- Cloud: software GL (swiftshader), about 0.3–1 s per frame; `--workers` defaults to the CPU count.
+- Cloud: software GL (swiftshader), about 0.3–1 s per frame; `--workers` defaults to up to three workers.
 - Mac: add `--gpu`.
 - Builds go to `studio/out/` (git-ignored). Renders stay out of git.
 
 ## A scene
-`studio/scenes/<name>.js` exports `build(canvas)` → `{duration, fps, draw(t)}`, optionally `QA()`. Start from `_template.js`; the full example is `demo_warehouse.js` (set, hero walk with detour, FX, five shots, gold hero landing, QA).
+`studio/scenes/<name>.js` exports `build(canvas)` → `{duration, fps, draw(t)}`, optionally `QA()`. Use `_template.js` only for smoke tests; the full example is `demo_warehouse.js` (set, hero walk with detour, FX, five shots, gold hero landing, QA).
 
 | Module | What |
 |---|---|

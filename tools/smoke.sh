@@ -6,9 +6,18 @@ cd "$(dirname "$0")/../engines/descent"
 out=$(mktemp -d)
 node studio/render.cjs _template --stills "$out" 0.5 "$@"
 python3 - "$out/_template_0.50.png" <<'P'
-import sys, cv2
-im = cv2.imread(sys.argv[1]); assert im is not None, "no frame rendered"
-sd = float(im.std()); print(f"frame {im.shape[1]}x{im.shape[0]}, std {sd:.1f}")
+import sys, subprocess, statistics
+try:
+ import cv2
+except ImportError:
+ pixels=subprocess.check_output(['ffmpeg','-v','error','-i',sys.argv[1],'-f','rawvideo','-pix_fmt','rgb24','-'])
+ assert len(pixels)==1920*1080*3
+ sd=statistics.pstdev(pixels)
+else:
+ im=cv2.imread(sys.argv[1])
+ assert im is not None and im.shape[:2]==(1080,1920)
+ sd=float(im.std())
+print(f'frame 1920x1080, std {sd:.1f}')
 sys.exit(0 if sd > 5 else 1)
 P
 echo "smoke OK"

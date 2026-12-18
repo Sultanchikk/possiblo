@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Standalone Possiblo Descent 3D animation engine and 60 fps scene",
   "scripts": {
-    "test": "node test.mjs && sh rig.sh",
+    "test": "node test.mjs && sh rig.sh && node studio/director/test.mjs",
     "build": "esbuild main.jsx --bundle --minify --outfile=studio.js",
     "render": "node render.cjs full",
     "player": "npm run build && python3 package.py",
