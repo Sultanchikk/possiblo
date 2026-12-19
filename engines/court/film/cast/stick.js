@@ -194,9 +194,9 @@ C.cast.Actor=class{
   if(S.halfCape)S.halfCape(g,{sN,sF,shoulder,hN,hF,dir,h,t,p,tw:h*.085*(S.shoulders||1)*(1-.55*u)*1.05+h*.035})
   // coat back panel (behind near leg)
   const coat=S.coat
-  if(coat){const hem=-legL*(1-coat.len)*1+(p.float?fl:0),fw=h*.06+abs(p.legN[0]-p.legF[0])*.4+p.flare*h*.05
-   const back=[[sF[0]-dir*h*.01,sF[1]+h*.04],[hF[0]-dir*h*.035,hipY],[hF[0]-dir*(fw+h*.02)-dir*p.flare*h*.06,min(hem,0)+sin(t*7)*p.flare*4],[hN[0]+dir*fw*.2,min(hem,0)+h*.01]]
-   poly(g,back,hex(coat.lining||coat.col))}
+  if(coat){const hem=min(-legL*(1-coat.len)+(p.float?fl:0),-2)+h*.004,fw=h*.05+abs(p.legN[0]-p.legF[0])*.4+(p.flare||0)*h*.05
+   const back=[[sF[0]-dir*h*.01,sF[1]+h*.04],[hF[0]-dir*h*.035,hipY],[hF[0]-dir*(fw+h*.01)-dir*(p.flare||0)*h*.06,hem+sin(t*7)*(p.flare||0)*4],[hN[0]+dir*fw*.6,hem]]
+   poly(g,back,shadeOf(hex(coat.lining||coat.col)))}
   // near leg
   limb(g,hN,kN,fN,lw*1.08,pants,lw*.18);shoe(g,fN,dir,h*.045,shoeC,sole)
   // torso
@@ -222,45 +222,55 @@ C.cast.Actor=class{
    g.rect(C.mix(top[0],tr[0],.3)-h*.022,shoulder[1]+h*.11,h*.045,h*.03).fill(hex(a.pocket||0x1d3a3c)).stroke({width:1.5,color:0xdfe8e2})
    g.moveTo(top[0],top[1]).lineTo(neckTop[0]-dir*h*.01,neckTop[1]+h*.01).stroke({width:2.5,color:hex(a.col)})}
   const sway=C.noise(t*1.3+sd)*h*.012+sin(t*2.1+sd)*h*.004+(p.flare||0)*h*.03
-  if(coat){const hem=-legL*(1-coat.len)+(p.float?fl:0),fw=h*.05+p.flare*h*.03+sway*.6
-   const front=[[shoulder[0]-dir*tw*.8,shoulder[1]-h*.01],[shoulder[0]+dir*tw*.62,shoulder[1]-h*.015],[hN[0]+dir*waist*.8,hipY],[kN[0]*.5+hN[0]*.5+dir*fw,min(hem,-2)],[hF[0]-dir*(fw*.3),min(hem,-2)+h*.006],[hF[0]-dir*waist*.8,hipY]]
-   front[3][0]+=sway;front[4][0]+=sway*1.4;front[4][1]+=abs(sway)*.3
-   // tailored silhouette: rounded sloping shoulders, waist taken in, skirt flaring to a wavy hem
-   {const sy=shoulder[1],wy=hipY-h*.07,L=-dir,Rr=dir,cx=shoulder[0]
-    const sL=[cx+L*tw*.78,sy+h*.012],sR=[cx+Rr*tw*.62,sy+h*.008],nL=[neckTop[0]+L*h*.028,sy-h*.012],nR=[neckTop[0]+Rr*h*.022,sy-h*.014]
-    const wL=[hF[0]+L*waist*.55,wy],wR=[hN[0]+Rr*waist*.55,wy]
-    const eL=[front[4][0]+L*h*.02,front[4][1]],eR=[front[3][0]+Rr*h*.01,front[3][1]]
-    const col=hex(coat.col)
-    const path=q=>{q.moveTo(nL[0],nL[1]).quadraticCurveTo(cx+L*tw*.7,sy-h*.012,sL[0],sL[1])
-     .quadraticCurveTo(sL[0]+L*h*.004,C.mix(sL[1],wL[1],.5),wL[0],wL[1]).quadraticCurveTo(wL[0]+L*h*.01,C.mix(wL[1],eL[1],.45),eL[0],eL[1])
-     const n=5;for(let i=1;i<=n;i++){const q2=i/n,x=C.mix(eL[0],eR[0],q2),y=C.mix(eL[1],eR[1],q2);q.quadraticCurveTo(C.mix(eL[0],eR[0],q2-.5/n),y+h*(.008+.006*sin(t*3+i+sd)),x,y)}
-     q.quadraticCurveTo(wR[0]+Rr*h*.012,C.mix(wR[1],eR[1],.45),wR[0],wR[1]).quadraticCurveTo(sR[0]+Rr*h*.006,C.mix(sR[1],wR[1],.5),sR[0],sR[1])
+  if(coat){
+   // open long coat: fitted bodice, two front skirts parting below the waist button (legs show in the vent),
+   // notched lapels, lining only on the inner facings, two clean drape folds, a hem that swings
+   const hem=min(-legL*(1-coat.len)+(p.float?fl:0),-2),fw=h*.045+(p.flare||0)*h*.04
+   const sy=shoulder[1],wy=hipY-h*.06,L=-dir,Rr=dir,cx=shoulder[0],col=hex(coat.col),lin=hex(coat.lining||coat.col),k=1-u*.55
+   const sL=[cx+L*tw*.78,sy+h*.012],sR=[cx+Rr*tw*.62,sy+h*.008],nL=[neckTop[0]+L*h*.026,sy-h*.012],nR=[neckTop[0]+Rr*h*.02,sy-h*.014]
+   const wL=[hF[0]+L*waist*.5,wy],wR=[hN[0]+Rr*waist*.5,wy]
+   const btn=[C.mix(C.mix(wL[0],wR[0],.56),wR[0]-Rr*h*.01,u*.6),wy+h*.004]
+   const hL=[hF[0]+L*(fw+h*.03)+sway*.7,hem],hR=[hN[0]+Rr*(fw+h*.02)+sway,hem+h*.004]
+   const open=h*.045+abs(p.legN[0]-p.legF[0])*.45+(p.flare||0)*h*.05
+   const iL=[btn[0]+L*open*.55+sway*.9,hem+h*.008],iR=[btn[0]+Rr*open*.45+sway*1.1,hem+h*.01]
+   const hemTo=(q,a,b2,n,ph)=>{for(let i=1;i<=n;i++){const f=i/n,x=C.mix(a[0],b2[0],f),y=C.mix(a[1],b2[1],f)
+     const notch=coat.torn&&(i===2||i===n-1)?h*.018:0
+     if(notch){const m=C.mix(a[0],b2[0],f-.5/n);q.lineTo(m-h*.006,y);q.lineTo(m,y-notch);q.lineTo(m+h*.006,y);q.lineTo(x,y)}
+     else q.quadraticCurveTo(C.mix(a[0],b2[0],f-.5/n),y+h*(.006+.004*sin(t*3+i+ph+sd)),x,y)}}
+   const farPath=q=>{q.moveTo(nL[0],nL[1]).quadraticCurveTo(cx+L*tw*.7,sy-h*.012,sL[0],sL[1])
+     .quadraticCurveTo(sL[0]+L*h*.004,C.mix(sL[1],wL[1],.5),wL[0],wL[1])
+     .quadraticCurveTo(wL[0]+L*h*.006,C.mix(wL[1],hL[1],.4),hL[0],hL[1]);hemTo(q,hL,iL,3,0)
+     q.quadraticCurveTo(C.mix(iL[0],btn[0],.5)+L*h*.004,C.mix(iL[1],btn[1],.5),btn[0],btn[1])
+     .lineTo(wR[0],wR[1]).quadraticCurveTo(sR[0]+Rr*h*.006,C.mix(sR[1],wR[1],.5),sR[0],sR[1])
      .quadraticCurveTo(cx+Rr*tw*.55,sy-h*.012,nR[0],nR[1]).closePath()}
-    path(g);g.fill(col);path(g);g.stroke({width:3,color:INK,join:'round'})
-    front[2]=wR;front[5]=wL;front[3]=eR;front[4]=eL
-    // lapels: a V opening from the collar to the waist button, the lining edge shows on the swinging side
-    const vb=[C.mix(wL[0],wR[0],.62),wy-h*.01]
-    g.moveTo(nL[0]+Rr*h*.004,nL[1]+h*.01).lineTo(cx+Rr*tw*.08,sy+h*.07).lineTo(vb[0],vb[1]).stroke({width:2.5,color:INK,join:'round'})
-    g.moveTo(nR[0],nR[1]+h*.01).lineTo(cx+Rr*tw*.32,sy+h*.06).lineTo(vb[0],vb[1]).stroke({width:2.5,color:INK,join:'round'})
-    g.poly([nL[0]+Rr*h*.006,nL[1]+h*.012,nR[0]-Rr*h*.002,nR[1]+h*.012,vb[0],vb[1]-h*.02]).fill(hex(S.shirt))
-    g.circle(vb[0],vb[1]+h*.012,h*.006).fill(0x0a0a0d)}
-   // cloth folds: drape lines from the waist that follow the legs and the sway, a pull fold under the arm
-   const fc=0x000000
-   for(let i=0;i<3;i++){const q=(i+1)/4,x0=C.mix(front[5][0],front[2][0],q),x1=C.mix(front[4][0],front[3][0],q)+sway*(1-q)
-    g.moveTo(x0,hipY+h*.02).quadraticCurveTo(C.mix(x0,x1,.5)+dir*h*.012*(i-1),C.mix(hipY,front[3][1],.55),x1,front[3][1]-h*.01).stroke({width:2,color:fc,alpha:.35,cap:'round'})}
-   g.moveTo(shoulder[0]-dir*tw*.2,shoulder[1]+h*.06).quadraticCurveTo(shoulder[0]+dir*tw*.05,shoulder[1]+h*.1,shoulder[0]+dir*tw*.25,shoulder[1]+h*.07).stroke({width:2,color:fc,alpha:.3,cap:'round'})
-   // lapel, buttons, lining glimpse
-   g.moveTo(shoulder[0]+dir*tw*.1,shoulder[1]).lineTo(hN[0]+dir*waist*.3,hipY-h*.02).stroke({width:2.5,color:INK})
-   g.moveTo(front[3][0],front[3][1]).lineTo(front[3][0]-dir*h*.02,front[3][1]-h*.12).stroke({width:h*.012,color:hex(coat.lining||coat.col)})
-   if(coat.torn){for(let i=0;i<4;i++){const x=C.mix(front[4][0],front[3][0],(i+.5)/4),y=min(hem,-2);g.poly([x-h*.012,y,x,y-h*.02-C.rand(i)*h*.02,x+h*.012,y]).fill(0x0b0b10)}
-    g.moveTo(sN[0]-dir*h*.01,sN[1]+h*.02).lineTo(sN[0]+dir*h*.01,sN[1]+h*.05).stroke({width:2,color:0x5a1a2a})}
-   if(coat.collar){poly(g,[[neckTop[0]-dir*h*.03,neckTop[1]-h*.02],[neckTop[0]+dir*h*.02,neckTop[1]-h*.005],[shoulder[0]+dir*tw*.2,shoulder[1]+h*.03],[shoulder[0]-dir*tw*.5,shoulder[1]+h*.01]],hex(coat.col))}}
+   const nearPath=q=>{q.moveTo(btn[0],btn[1]).quadraticCurveTo(C.mix(iR[0],btn[0],.5)+Rr*h*.002,C.mix(iR[1],btn[1],.5),iR[0],iR[1]);hemTo(q,iR,hR,3,2)
+     q.quadraticCurveTo(wR[0]+Rr*h*.008,C.mix(wR[1],hR[1],.4),wR[0],wR[1]).closePath()}
+   farPath(g);g.fill(col);farPath(g);g.stroke({width:3,color:INK,join:'round'})
+   // lining on the far front's inner facing (seen through the vent)
+   g.moveTo(btn[0]+L*h*.004,btn[1]+h*.02).quadraticCurveTo(C.mix(iL[0],btn[0],.5)+L*h*.002,C.mix(iL[1],btn[1],.5),iL[0]-L*h*.005,iL[1]-h*.012).stroke({width:h*.01,color:lin,cap:'round'})
+   nearPath(g);g.fill(col);nearPath(g);g.stroke({width:3,color:INK,join:'round'})
+   // drape: one fold per front from the waist, bending with the sway; one pull at the waist
+   g.moveTo(C.mix(wL[0],btn[0],.45),wy+h*.03).quadraticCurveTo(C.mix(hL[0],iL[0],.5)+sway*.3,C.mix(wy,hem,.5),C.mix(hL[0],iL[0],.42)+sway*.6,hem-h*.012).stroke({width:2,color:0x000000,alpha:.28,cap:'round'})
+   g.moveTo(C.mix(btn[0],wR[0],.55),wy+h*.03).quadraticCurveTo(C.mix(iR[0],hR[0],.5)+sway*.4,C.mix(wy,hem,.5),C.mix(iR[0],hR[0],.55)+sway*.8,hem-h*.012).stroke({width:2,color:0x000000,alpha:.28,cap:'round'})
+   g.moveTo(wL[0]+Rr*h*.012,wy-h*.004).quadraticCurveTo(C.mix(wL[0],btn[0],.5),wy+h*.012,btn[0]+L*h*.01,wy).stroke({width:2,color:0x000000,alpha:.22,cap:'round'})
+   // shirt V and notched lapels
+   const vt=[btn[0],btn[1]-h*.045],nl=[nL[0]+Rr*h*.006,nL[1]+h*.006],nr=[nR[0]+L*h*.004,nR[1]+h*.006]
+   g.poly([nl[0],nl[1],nr[0],nr[1],vt[0],vt[1]]).fill(hex(S.shirt))
+   const lapL=[[nl[0],nl[1]],[cx+L*tw*.36*k,sy+h*.045],[cx+L*tw*.24*k,sy+h*.06],[vt[0],vt[1]],[vt[0]+L*h*.01,vt[1]-h*.03]]
+   const lapR=[[nr[0],nr[1]],[cx+Rr*tw*.34*k,sy+h*.04],[cx+Rr*tw*.24*k,sy+h*.055],[vt[0],vt[1]],[vt[0]+Rr*h*.008,vt[1]-h*.03]]
+   for(const lp of (u>.75?[lapR]:[lapL,lapR])){g.poly(lp.flat()).fill(col).stroke({width:2.5,color:INK,join:'round'})
+    g.moveTo(lp[0][0],lp[0][1]+h*.004).lineTo(lp[4][0],lp[4][1]).stroke({width:1.5,color:0x000000,alpha:.25})}
+   g.circle(btn[0],btn[1]+h*.002,h*.0065).fill(coat.button?hex(coat.button):0x0a0a0d).stroke({width:1.5,color:INK})}
   if(S.sash){const a=[shoulder[0]+dir*tw*.45,shoulder[1]+h*.005],b=[hF[0]-dir*waist*.4,hipY-h*.01]
-   g.moveTo(a[0],a[1]).lineTo(b[0],b[1]).stroke({width:h*.03+4,color:INK,cap:'butt'});g.moveTo(a[0],a[1]).lineTo(b[0],b[1]).stroke({width:h*.03,color:hex(S.sash),cap:'butt'})
-   const m=[C.mix(a[0],b[0],.28),C.mix(a[1],b[1],.28)];g.circle(m[0],m[1],h*.014).fill(0xb9bec6).stroke({width:2,color:INK})}
+   g.moveTo(a[0],a[1]).lineTo(b[0],b[1]).stroke({width:h*.022+4,color:INK,cap:'butt'});g.moveTo(a[0],a[1]).lineTo(b[0],b[1]).stroke({width:h*.022,color:hex(S.sash),cap:'butt'})
+   const m=[C.mix(a[0],b[0],.28),C.mix(a[1],b[1],.28)];g.circle(m[0],m[1],h*.011).fill(0xb9bec6).stroke({width:2,color:INK})}
   if(S.torsoExtra)S.torsoExtra(g,{shoulder,hN,hF,neckTop,dir,h,tw,waist,t,p})
   // neck + head
   seg(g,neckTop,[shoulder[0],shoulder[1]+h*.01],lw*.9,skin)
+  if(S.coat&&S.coat.collar){const c0=hex(S.coat.col),b0=shoulder[1]+h*.01
+   const fl2=(x0,x1,top,side)=>g.poly([x0,b0+h*.012,x0+side*h*.004,top,x1,top-h*.004,x1+side*h*.012,b0+h*.03]).fill(c0).stroke({width:2.5,color:INK,join:'round'})
+   fl2(neckTop[0]-dir*h*.012,neckTop[0]-dir*h*.05*(1-u*.4),neckTop[1]-h*.012,-dir)
+   if(u<.8)fl2(neckTop[0]+dir*h*.012,neckTop[0]+dir*h*.045*(1-u*.5),neckTop[1]-h*.006,dir)}
   if(S.collar)S.collar(g,{neckTop,shoulder,dir,h})
   const turn=sin(u*PI*.5),hs2=S.hairSpec
   if(S.hood&&S.hood.up){g.circle(hc[0]-dir*r*(.1+.12*turn),hc[1]-r*.04,r*1.2).fill(hex(S.hood.col)).stroke({width:3,color:INK})}
@@ -281,7 +291,7 @@ C.cast.Actor=class{
    {const yB=hl+turn*.34,xs=[],n=6
     for(let i=0;i<=n;i++){const q=i/n,x=-1.15+2.3*q;const back=(dir>0?1-q:q);xs.push([x,hl+back*(yB-hl)-.08*Math.exp(-(((x*r-fx)/(r*.5))**2))])}
     gf.moveTo(hc[0]-r*1.3,hc[1]-r*1.3).lineTo(hc[0]+r*1.3,hc[1]-r*1.3).lineTo(hc[0]+xs[n][0]*r+r*.15,hc[1]+xs[n][1]*r)
-    for(let i=n;i>0;i--){const [x1,y1]=xs[i],[x0,y0]=xs[i-1];gf.quadraticCurveTo(hc[0]+(x0+x1)/2*r,hc[1]+((y0+y1)/2+.11)*r,hc[0]+x0*r,hc[1]+y0*r)}
+    for(let i=n;i>0;i--){const [x1,y1]=xs[i],[x0,y0]=xs[i-1];gf.quadraticCurveTo(hc[0]+(x0+x1)/2*r,hc[1]+((y0+y1)/2+(hs2.scallop??.11))*r,hc[0]+x0*r,hc[1]+y0*r)}
     gf.lineTo(hc[0]-r*1.3,hc[1]+xs[0][1]*r).closePath().fill(hex(hs2.col))}
    if(hs2.strands)for(let i=0;i<3;i++)gf.moveTo(hc[0]-dir*r*(.7-i*.3)+fx*.3,hc[1]-r*(.95-i*.03)).quadraticCurveTo(hc[0]-dir*r*(.6-i*.3),hc[1]-r*.75,hc[0]-dir*r*(.75-i*.25)+fx*.2,hc[1]+r*(hl-.05)).stroke({width:r*.035,color:hex(hs2.sheen)})
    if(hs2.beard){const bx=hc[0]+sin(p.yaw*PI/2)*r*.77,bc=hex(hs2.beard)
