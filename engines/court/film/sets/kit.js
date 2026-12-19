@@ -45,13 +45,14 @@ K.lin=(c,x0,y0,x1,y1,...stops)=>{const g=c.createLinearGradient(x0,y0,x1,y1);sto
 K.rad=(c,x,y,r,...stops)=>{const g=c.createRadialGradient(x,y,0,x,y,r);stops.forEach((s,i)=>Array.isArray(s)?g.addColorStop(s[0],F(s[1])):g.addColorStop(i/(stops.length-1),F(s)));return g}
 K.haze=(c,x,y,r,col,a=1,sy=1)=>{c.save();c.translate(x,y);c.scale(1,sy);const g=c.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,K.css(col,a));g.addColorStop(.4,K.css(col,a*.35));g.addColorStop(1,K.css(col,0));c.fillStyle=g;c.fillRect(-r,-r,2*r,2*r);c.restore()}
 // lit windows grid on a facade
-K.windows=(c,x,y,w,h,cols,rows,{gx=.35,gy=.4,lit=.45,seed=1,warm='#ffc98d',cold='#9fb4d8',dark='#1b2232',frame=null}={})=>{
+K.windows=(c,x,y,w,h,cols,rows,{gx=.35,gy=.4,lit=.45,seed=1,warm='#ffc98d',cold='#9fb4d8',dark='#1b2232',frame=null,reveal=true}={})=>{
  const r=K.rng(seed),cw=w/cols,ch=h/rows
  for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){const v=r(),X=x+i*cw+cw*gx/2,Y=y+j*ch+ch*gy/2,W=cw*(1-gx),H=ch*(1-gy)
   if(frame)K.box(c,X-1.5,Y-1.5,W+3,H+3,frame)
   if(v<lit){const k=r(),col=k<.75?warm:cold;c.fillStyle=K.lin(c,0,Y,0,Y+H,col,K.css(K.mixc(col,'#4a3a40',.45)));c.fillRect(X,Y,W,H)
    if(r()<.5)K.box(c,X+W*.15,Y,W*.12,H,'rgba(40,30,40,.35)')}
-  else{K.box(c,X,Y,W,H,dark);K.box(c,X,Y,W,H*.18,'rgba(140,160,200,.12)')}}}
+  else{K.box(c,X,Y,W,H,dark);K.box(c,X,Y,W,H*.18,'rgba(140,160,200,.12)')}
+  if(reveal&&W>5)K.reveal(c,X,Y,W,H,{lit:v<lit})}}
 // stickman figure (crowd extra) in the Court look: black head with warm rim, coloured clothes, black limbs.
 // pose: idle | cheer | point | phone | clap | sign | duck | arms. Height ~ 200 units, feet at (0,0).
 K.stick=(c,pose,{shirt='#5a6680',pants='#2a2c38',rim='#ffc993',cold='#9fc0ff',sign=null,lean=0}={})=>{
@@ -111,3 +112,64 @@ K.SHIRTS=['#4d5b78','#7a4b5a','#3f6170','#6b5f4a','#5a4a72','#2f3a4a','#86604a',
 K.crowdTex=(pose,ci,signFn)=>{const key=pose+ci+(signFn?'s':'');if(cache[key])return cache[key]
  return cache[key]=K.tex(150,360,(c)=>{c.translate(75,350);c.scale(1.12,1.12);K.stick(c,pose,{shirt:K.SHIRTS[ci%K.SHIRTS.length],pants:['#262833','#2c2530','#1f2a30'][ci%3],sign:signFn})},1)}
 K.FEET=350/360})()
+
+// ---------- VOLUME helpers (user rule 2026-12-19: every object has volume; never for characters/crowd figures)
+// Convention: the camera looks slightly down, key light from above, warm rim on the right edge (like the cast).
+// A box shows its front face (cel bands: light top, base, darker foot), its top plane skewed back-right, a darker
+// side face on the left, ink outline, a warm rim line on the right edge and ambient occlusion where it meets the floor.
+;(function(){const C=Court,K=C.lib.kit,{PI,min,max,abs}=Math
+const INK='#100b12',RIMC='#ffc993'
+const mixs=(a,b,u)=>K.css(K.mixc(a,b,u))
+K.INK=INK
+// recessed window: reveal shadow (top + left inner bands), lit sill ledge with a drop shadow, glass sheen
+K.reveal=(c,X,Y,W,H,{lit=false,depth=null,sill=true}={})=>{const d=depth??max(2,min(W,H)*.12)
+ c.fillStyle=K.lin(c,0,Y,0,Y+d*1.6,'rgba(6,6,12,.62)','rgba(6,6,12,0)');c.fillRect(X,Y,W,d*1.6)
+ c.fillStyle=K.lin(c,X,0,X+d*1.2,0,'rgba(6,6,12,.5)','rgba(6,6,12,0)');c.fillRect(X,Y,d*1.2,H)
+ c.fillStyle=lit?'rgba(255,236,200,.18)':'rgba(170,190,230,.10)';c.fillRect(X+W-d*.5,Y,d*.5,H)
+ if(sill){const sh=max(1.5,d*.55);c.fillStyle='rgba(0,0,0,.4)';c.fillRect(X-d*.3,Y+H+sh,W+d*.6,sh*.9)
+  c.fillStyle='rgba(150,150,165,.55)';c.fillRect(X-d*.5,Y+H,W+d,sh);c.fillStyle='rgba(255,220,180,.35)';c.fillRect(X-d*.5,Y+H,W+d,max(1,sh*.3))}}
+// contact shadow / ambient occlusion under an object standing on y
+K.ao=(c,x,y,w,a=.55,h=null)=>{c.save();c.translate(x,y);c.scale(1,(h??w*.12)/w);const g=c.createRadialGradient(0,0,0,0,0,w*.6);g.addColorStop(0,`rgba(0,0,0,${a})`);g.addColorStop(.6,`rgba(0,0,0,${a*.45})`);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(-w*.6,-w*.6,w*1.2,w*1.2);c.restore()}
+// box with volume. x,y = top-left of the FRONT face, w,h its size; dz = depth of the top/side planes in px.
+// opts: col, top (true), side ('left'|'right'|null), ink (px, 0 = none), rim (true), ao (true), r (corner bevel px), shade (0..1 band strength)
+K.vbox=(c,x,y,w,h,col,{dz=null,top=true,side='left',ink=null,rim=true,ao=true,shade=1,bevel=null}={})=>{
+ col=K.css(C.hex(col));const D=dz??min(w,h)*.18,sx=D*.55,sy=-D*.5,lw=ink??max(1,min(w,h)*.02),b=bevel??max(1,min(w,h)*.04)
+ if(ao)K.ao(c,x+w/2+sx*.3,y+h,w*1.25,.5)
+ const path=()=>{c.beginPath();c.moveTo(x,y);if(top){c.lineTo(x+sx,y+sy);c.lineTo(x+w+sx,y+sy)}c.lineTo(x+w+(top||side==='right'?sx:0),y+h+(side==='right'?sy:0));c.lineTo(x+w,y+h);c.lineTo(x,y+h);if(side==='left'){c.lineTo(x+sx*0,y+h)}c.closePath()}
+ if(lw){c.save();c.lineJoin='round';c.strokeStyle=INK;c.lineWidth=lw*2;c.beginPath();c.moveTo(x,y+h);c.lineTo(x,y);if(top){c.lineTo(x+sx,y+sy);c.lineTo(x+w+sx,y+sy);c.lineTo(x+w+sx,y+h+sy)}c.lineTo(x+w,y+h);c.closePath();c.stroke();c.restore()}
+ // right side plane (seen because the top recedes to the right)
+ if(top){c.beginPath();c.moveTo(x+w,y);c.lineTo(x+w+sx,y+sy);c.lineTo(x+w+sx,y+h+sy);c.lineTo(x+w,y+h);c.closePath();c.fillStyle=K.lin(c,0,y,0,y+h,mixs(col,'#07080e',.25*shade),mixs(col,'#07080e',.5*shade));c.fill()
+  c.beginPath();c.moveTo(x,y);c.lineTo(x+sx,y+sy);c.lineTo(x+w+sx,y+sy);c.lineTo(x+w,y);c.closePath();c.fillStyle=K.lin(c,0,y+sy,0,y,mixs(col,'#9fb4e0',.3*shade),mixs(col,'#ffffff',.12*shade));c.fill()}
+ c.fillStyle=K.lin(c,0,y,0,y+h,[0,mixs(col,'#ffffff',.1*shade)],[.12,col],[.7,mixs(col,'#07080e',.12*shade)],[1,mixs(col,'#07080e',.32*shade)]);c.fillRect(x,y,w,h)
+ // bevel highlight along the top edge, darker foot, rim on the right
+ c.fillStyle='rgba(255,255,255,.22)';c.fillRect(x,y,w,b)
+ if(rim){c.fillStyle=K.css(RIMC,.55);c.fillRect(x+w+(top?sx:0)-b,y+(top?sy:0),b,h)}
+ if(side==='left'){c.fillStyle=K.lin(c,x,0,x+min(w*.25,D),0,'rgba(0,0,0,.28)','rgba(0,0,0,0)');c.fillRect(x,y,min(w*.25,D),h)}}
+// vertical cylinder (posts, bins, poles, pipes): shading across, elliptic top cap, rim on the right
+K.vcyl=(c,x,y,w,h,col,{cap=true,ink=null,ao=true,capCol=null,rim=true}={})=>{col=K.css(C.hex(col));const lw=ink??max(.8,w*.05),e=w*.16
+ if(ao)K.ao(c,x+w/2,y+h,w*1.5,.55)
+ if(lw){c.strokeStyle=INK;c.lineWidth=lw*2;c.beginPath();c.roundRect(x,y-(cap?e:0),w,h+(cap?e:0),min(w/2,e));c.stroke()}
+ c.fillStyle=K.lin(c,x,0,x+w,0,[0,mixs(col,'#07080e',.55)],[.22,mixs(col,'#07080e',.15)],[.55,col],[.78,mixs(col,'#ffffff',.25)],[.88,mixs(col,'#07080e',.1)],[1,mixs(col,'#07080e',.45)]);c.fillRect(x,y,w,h)
+ c.fillStyle=K.lin(c,0,y+h-min(h*.25,w),0,y+h,'rgba(0,0,0,0)','rgba(0,0,0,.35)');c.fillRect(x,y+h-min(h*.25,w),w,min(h*.25,w))
+ if(rim){c.fillStyle=K.css(RIMC,.5);c.fillRect(x+w*.9,y,max(.8,w*.07),h)}
+ if(cap){c.beginPath();c.ellipse(x+w/2,y,w/2,e,0,0,PI*2);c.fillStyle=capCol||mixs(col,'#9fb4e0',.25);c.fill();c.lineWidth=max(.6,lw*.6);c.strokeStyle=INK;c.stroke()}}
+// round tube along a polyline (rails, handrails, pipes, fire escape bars): ink, body, highlight on top
+K.vtube=(c,pts,w,col,{ink=true,hi=.45}={})=>{const L=(lw,s,dy=0)=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]+dy):c.moveTo(p[0],p[1]+dy));c.lineWidth=lw;c.strokeStyle=s;c.stroke()}
+ c.save();c.lineCap='round';c.lineJoin='round';if(ink)L(w+max(1.2,w*.35),INK);L(w,K.css(C.hex(col)));L(w*.45,mixs(C.hex(col),'#07080e',.35),w*.22);L(max(.6,w*.25),`rgba(255,255,255,${hi})`,-w*.22);c.restore()}
+// horizontal ledge / cornice / kerb: lit top strip, face, shadow cast below
+K.ledge=(c,x0,x1,y,h,col,{top=null,cast=null}={})=>{col=K.css(C.hex(col));const t=top??max(2,h*.45),cs=cast??h*1.4
+ c.fillStyle=K.lin(c,0,y+h,0,y+h+cs,'rgba(0,0,0,.45)','rgba(0,0,0,0)');c.fillRect(x0,y+h,x1-x0,cs)
+ c.fillStyle=K.lin(c,0,y,0,y+h,col,mixs(col,'#07080e',.35));c.fillRect(x0,y,x1-x0,h)
+ c.fillStyle=mixs(col,'#cfd8f0',.3);c.fillRect(x0,y-t,x1-x0,t);c.fillStyle='rgba(255,220,180,.35)';c.fillRect(x0,y-t,x1-x0,max(1,t*.25))
+ c.fillStyle=K.INK;c.fillRect(x0,y+h-max(1,h*.08),x1-x0,max(1,h*.08))}
+// pilaster: a flat vertical column standing out of a wall (lit right edge, shadow to the left)
+K.pilaster=(c,x,y,w,h,col)=>{col=K.css(C.hex(col));c.fillStyle='rgba(0,0,0,.3)';c.fillRect(x-w*.35,y,w*.35,h)
+ c.fillStyle=K.lin(c,x,0,x+w,0,mixs(col,'#07080e',.2),col,mixs(col,'#ffffff',.15));c.fillRect(x,y,w,h);c.fillStyle=K.css(RIMC,.3);c.fillRect(x+w-max(1,w*.1),y,max(1,w*.1),h)}
+// door / opening recess: frame, inner jamb shadow, threshold step
+K.recess=(c,x,y,w,h,{d=null,frame='#2a2c34'}={})=>{const D=d??w*.08;c.fillStyle=frame;c.fillRect(x-D*.6,y-D*.6,w+D*1.2,h+D*.6)
+ c.fillStyle='rgba(0,0,0,.45)';c.fillRect(x,y,w,D);c.fillRect(x,y,D*.8,h);c.fillStyle='rgba(255,220,180,.2)';c.fillRect(x+w-D*.4,y,D*.4,h)
+ c.fillStyle='#4a4a52';c.fillRect(x-D,y+h,w+D*2,D*.7);c.fillStyle='rgba(255,220,180,.3)';c.fillRect(x-D,y+h,w+D*2,max(1,D*.15))}
+// soft volume overlay for something already drawn flat in a rect: 'cyl' (across) or 'box' (top light, foot dark)
+K.volumize=(c,x,y,w,h,kind='box',a=1)=>{if(kind==='cyl'){c.fillStyle=K.lin(c,x,0,x+w,0,`rgba(0,0,0,${.5*a})`,`rgba(0,0,0,${.05*a})`,`rgba(255,255,255,${.16*a})`,`rgba(0,0,0,${.4*a})`)}
+ else c.fillStyle=K.lin(c,0,y,0,y+h,`rgba(255,255,255,${.14*a})`,'rgba(0,0,0,0)',`rgba(0,0,0,${.35*a})`);c.fillRect(x,y,w,h)}
+})()

@@ -1,5 +1,5 @@
 // Contact-sheet scene for the laundromat_pell set (helper c1). One framing per second.
-Court.scene({duration:6,fps:24,includes:['sets/kit.js','sets/laundromat_pell.js'],
+Court.scene({duration:6,fps:24,includes:['sets/kit.js','props/cars.js','sets/laundromat_pell.js'],
  build(ctx){this.set=Court.sets.laundromat_pell(ctx.stage,{})},
  draw(t,{stage}){const F=[
   {x:0,y:-420,zoom:.62},      // 0 wide

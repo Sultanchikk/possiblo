@@ -49,7 +49,9 @@ const draw={
    const x=e.x+cos(ang)*v*k,y=e.y+sin(ang)*v*k+600*k*k,tl=.035+R(sd+2)*.03
    const x0=e.x+cos(ang)*v*max(0,k-tl*1.8),y0=e.y+sin(ang)*v*max(0,k-tl*1.8)+600*max(0,k-tl*1.8)**2,a=max(0,1-k/(L*(.5+R(sd+3)*.5)))
    if(a<=0)continue
-   add.moveTo(x0,y0).lineTo(x,y).stroke({width:(6+R(sd+4)*4)*s,color:0xffb45a,alpha:a,cap:'round'})
+   // sparks never go below the floor (e.floor, default ground y=0): they skid along it
+   const fy=e.floor??0
+   add.moveTo(x0,Math.min(y0,fy)).lineTo(x,Math.min(y,fy)).stroke({width:(6+R(sd+4)*4)*s,color:0xffb45a,alpha:a,cap:'round'})
    add.moveTo(x0,y0).lineTo(x,y).stroke({width:(1.5+R(sd+4))*s,color:0xfff3c8,alpha:a,cap:'round'})}},
  debris(g,add,e,k){const n=12,s=e.size,gy=e.floor??e.y
   for(let i=0;i<n;i++){const sd=e.seed*7+i,ang=-PI/2+(R(sd)-.5)*2.2+(e.dir||0)*.5,v=(300+R(sd+1)*500)*s

@@ -69,7 +69,7 @@ Do not invent idle bounces, guards, steps and jabs: take them from real people. 
 | **Hold after impact** | both bodies freeze in the contact pose 0.8–1.2 s while debris flies | after every big hit |
 | **Plank flight** | the thrown body flies rigid, almost horizontal; the camera follows it; background blurred with speed streaks | knock-backs, throws |
 | **Crowd payoff** | things thrown from the stands, camera flashes, arms up, slow push on the wide shot | after the finishing blow |
-| **Static camera** | each shot one framing with a slight drift; no shaky cam except the 0.3 s after impact | always |
+| **Camera moves with the fight** (user, 2026-12-19, replaces "static camera") | anime fight grammar: two-shot medium at close range, push-in on the caster, follow or whip pan with the power, impact bump and decaying shake, cut on action; handheld drift always; see `engines/court/film/DIRECTING.md` | every fight beat |
 
 ### 4b. Fight contacts: crisp, always (user, 2026-12-16: "драки это очень важно")
 Every hit, catch or clash in a fight gets all of these, in one pass, before the user sees it:

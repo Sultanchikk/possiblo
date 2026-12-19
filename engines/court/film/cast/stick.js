@@ -29,6 +29,7 @@ const P=C.cast.poses={
  fold:{lean:14,armN:[40,50],armF:[34,56],handN:'open',handF:'open',head:16,face:'calm'},
  hands_pockets:{armN:[-6,20],armF:[-12,22],handN:'hidden',handF:'hidden'},
  slump:{lean:-30,crouch:.62,armN:[20,10],armF:[-10,10],legN:[80,-90],legF:[70,-100],head:-24,face:'pain'},
+ thrown:{lean:-70,legN:[-25,-20],legF:[20,-35],armN:[150,-20],armF:[120,-30],head:-20,face:'pain',float:1}, // flying backwards through the air (body near horizontal, limbs trailing)
  kneel:{lean:6,crouch:.45,legN:[90,-90],legF:[-12,-118],armN:[30,30],armF:[0,10],face:'pain'},
 }
 C.cast.pose=(name,extra)=>Object.assign({},STAND,P[name]||{},extra||{})
@@ -78,6 +79,7 @@ function hand(g,p,ang,dir,s,kind,col){
  g.moveTo(t0[0],t0[1]).lineTo(t1[0],t1[1]).stroke({width:s*.14,color:col,cap:'round'})
 }
 
+function shadeOf2(c){const r=(c>>16&255)*.78,gg=(c>>8&255)*.78,b=(c&255)*.84;return (r<<16)|(gg<<8)|b}
 function shoe(g,p,dir,s,col,sole){
  const toe=p[0]+dir*s*1.25,heel=p[0]-dir*s*.45
  g.moveTo(heel,p[1]).lineTo(heel,p[1]-s*.5).quadraticCurveTo(p[0],p[1]-s*.75,toe-dir*s*.2,p[1]-s*.42).quadraticCurveTo(toe+dir*s*.08,p[1]-s*.2,toe,p[1]).closePath().fill(col).stroke({width:3,color:INK,join:'round'})
@@ -138,8 +140,20 @@ function face(g,c,r,yaw,f,blink,talk,lookY){
 
 // ---- the actor
 // spec: {h, skin: limb colour, shirt, sleeve, pants, shoe, sole, hair:fn(g,c,r,dir,u), coat:{len,col,lining,torn}, sash, halfCape, apron, hood, extra:fn}
+// C.cast.photo: a picture of a real cast member for screens, newspapers, posters, phones and photos in a scene.
+// It renders the actual rig (same costume, hair, face, mood) into a texture, so in-world pictures always match the character.
+// make: layer=>Actor (e.g. l=>C.cast.vale(l,'coat')); head: where the head centre sits in the picture (0..1); scale: rig scale.
+C.cast.photo=(make,{w=600,h=500,pose='stand',extra={},scale=2,head=[.5,.38],t=0,res=1.25}={})=>{
+ const box=new PIXI.Container(),holder=new PIXI.Container();box.addChild(holder)
+ const a=make(holder).set(0,0,C.cast.pose(pose,Object.assign({autoBlink:false},extra)));a.draw(t)
+ const hc=a.joints.hc;holder.scale.set(scale);holder.position.set(w*head[0]-hc[0]*scale,h*head[1]-hc[1]*scale)
+ const m=new PIXI.Graphics().rect(0,0,w,h).fill(0xffffff);box.addChild(m);holder.mask=m
+ const rt=PIXI.RenderTexture.create({width:w,height:h,resolution:res})
+ C.app.renderer.render({container:box,target:rt,clear:true})
+ return {texture:rt,actor:a}}
 C.cast.Actor=class{
  constructor(layer,spec){this.spec=spec;this.root=new PIXI.Container();layer.addChild(this.root)
+  {let p=layer;while(p&&p.depth==null)p=p.parent;if(p)p._cast=true} // post: no bloom on character layers (flat cel look)
   this.g=new PIXI.Graphics();this.gf=new PIXI.Graphics();this.gm=new PIXI.Graphics();this.g2=new PIXI.Graphics()
   this.root.addChild(this.g,this.gf,this.gm,this.g2);this.gf.mask=this.gm
   this.x=0;this.y=0;this.pose=C.cast.pose('stand');this.scale=1}
@@ -154,16 +168,22 @@ C.cast.Actor=class{
   p.look=(p.look||0)+C.noise(t*.7+sd)*.35
   p.lean=(p.lean||0)+C.noise(t*.45+sd*3)*1.2
   for(const q of [g,gf,gm,this.g2])q.clear();this.root.position.set(this.x,this.y)
+  // camera pitch is DRAWN, never warped (user rule 2026-12-19): p.pitch>0 the camera looks up at the actor
+  // (legs nearer and longer, smaller head, features ride up so the chin shows), p.pitch<0 it looks down
+  // (bigger head, more crown, shorter legs, the shadow opens up); p.pitch<=-.92 switches to the top-view drawing.
+  // Animate pitch over a shot for a camera that rises or sinks: each frame is redrawn at its own angle.
+  const pc=C.clamp(p.pitch||0,-1,1),lo=max(0,pc),hi=max(0,-pc)
+  if(pc<=-.92&&!p.lying)return this.drawTop(t,p)
   const dir=p.yaw<0?-1:1,u=abs(p.yaw),cr=p.crouch
   const breath=sin(t*2*PI/3.6)*h*.004,fl=p.float?sin(t*2*PI/2.4)*h*.012-h*.0:0
   // vertical layout
-  const legL=h*.47*(S.legs||1),thigh=legL*.52,shin=legL*.48
+  const legL=h*.47*(S.legs||1)*(1+.28*lo-.3*hi),thigh=legL*.52,shin=legL*.48
   const hipY=-legL*(1-cr*.55)+p.bob+fl
   const lean=p.lean*R
-  const torso=h*.33*(S.torso||1)
+  const torso=h*.33*(S.torso||1)*(1-.1*lo-.04*hi)
   const shoulder=[hipY*0+sin(lean)*torso*dir,hipY-cos(lean)*torso+breath]
   const neckTop=[shoulder[0]+sin(lean)*h*.035*dir,shoulder[1]-h*.035]
-  const r=h*.1*(S.headScale||1)
+  const r=h*.1*(S.headScale||1)*(1-.2*lo+.25*hi)
   const headTilt=(p.head||0)*R
   const hc=[neckTop[0]+sin(lean+headTilt*.6)*r*dir,neckTop[1]-r*cos(headTilt*.3)*.95]
   const sw=h*.085*(S.shoulders||1)*(1-.55*u),hw=h*.05*(S.hips||1)*(1-.5*u)
@@ -180,15 +200,15 @@ C.cast.Actor=class{
   const [eN,wN,aN]=armPts(sN,p.armN),[eF,wF,aF]=armPts(sF,p.armF)
   const shadeOf=c=>{const r=(c>>16&255)*.78,gg=(c>>8&255)*.78,b=(c&255)*.84;return (r<<16)|(gg<<8)|b}
   const sleeve=hex(S.sleeve??S.shirt),pants=hex(S.pants),skin=hex(S.skin||0x16131c),shoeC=hex(S.shoe||0x1a1820),sole=hex(S.sole||0x3a3640)
-  const hs=h*.05
+  const hs=h*.05,fs=h*.045*(1+.3*lo-.25*hi)
   // ground shadow
-  if(!p.float||p.float<1)g.ellipse((fN[0]+fF[0])/2,0,h*.16,h*.018).fill({color:0x000000,alpha:.35})
+  if(!p.float||p.float<1)g.ellipse((fN[0]+fF[0])/2,0,h*.16,h*.018*(1+2.5*hi)).fill({color:0x000000,alpha:.35})
   else g.ellipse(hN[0],-fl+h*.05,h*.12,h*.012).fill({color:0x000000,alpha:.18})
   // cape behind everything
   if(S.cape)S.cape(g,{sN,sF,hN,hF,dir,h,t,p,shoulder})
   // far limbs (shaded)
   const legCol=S.coat&&S.coat.len>.6?shadeOf(pants):shadeOf(pants)
-  limb(g,hF,kF,fF,lw*1.08,legCol);shoe(g,fF,dir,h*.045,shadeOf(shoeC),sole)
+  limb(g,hF,kF,fF,lw*1.08,legCol);shoe(g,fF,dir,fs,shadeOf(shoeC),sole)
   limb(g,sF,eF,wF,lw*.9*(S.coat?1.45:1),shadeOf(sleeve));hand(g,wF,aF,dir,hs,p.handF,shadeOf(skin))
   // the half cape hangs from the far shoulder, over the far arm
   if(S.halfCape)S.halfCape(g,{sN,sF,shoulder,hN,hF,dir,h,t,p,tw:h*.085*(S.shoulders||1)*(1-.55*u)*1.05+h*.035})
@@ -198,7 +218,7 @@ C.cast.Actor=class{
    const back=[[sF[0]-dir*h*.01,sF[1]+h*.04],[hF[0]-dir*h*.035,hipY],[hF[0]-dir*(fw+h*.01)-dir*(p.flare||0)*h*.06,hem+sin(t*7)*(p.flare||0)*4],[hN[0]+dir*fw*.6,hem]]
    poly(g,back,shadeOf(hex(coat.lining||coat.col)))}
   // near leg
-  limb(g,hN,kN,fN,lw*1.08,pants,lw*.18);shoe(g,fN,dir,h*.045,shoeC,sole)
+  limb(g,hN,kN,fN,lw*1.08,pants,lw*.18);shoe(g,fN,dir,fs,shoeC,sole)
   // torso
   const tw=sw*1.05+h*.035,waist=hw+h*.03
   const tors=[[shoulder[0]-dir*tw*.75,shoulder[1]-h*.005],[shoulder[0]+dir*tw*.55,shoulder[1]-h*.01],[hipY===0?0:hN[0]+dir*waist*.55,hN[1]+h*.01],[hF[0]-dir*waist*.6,hF[1]+h*.01]]
@@ -218,7 +238,7 @@ C.cast.Actor=class{
    tors[3]=[eL[0],eL[1]-h*.01];tors[2]=[eR[0],eR[1]-h*.01]}
   if(S.belt)g.moveTo(tors[3][0],tors[3][1]-h*.012).lineTo(tors[2][0],tors[2][1]-h*.012).stroke({width:h*.016,color:hex(S.belt)})
   if(S.apron){const a=S.apron;const top=[C.mix(tors[0][0],tors[1][0],.35),shoulder[1]+h*.08],tr=[C.mix(tors[0][0],tors[1][0],.95),shoulder[1]+h*.08]
-   poly(g,[top,tr,[hN[0]+dir*waist*.7,hipY+legL*.34],[hF[0]+dir*waist*.0,hipY+legL*.36]],hex(a.col))
+   {const ap=[top,tr,[hN[0]+dir*waist*.7,hipY+legL*.34],[hF[0]+dir*waist*.0,hipY+legL*.36]];poly(g,ap,hex(a.col))}
    g.rect(C.mix(top[0],tr[0],.3)-h*.022,shoulder[1]+h*.11,h*.045,h*.03).fill(hex(a.pocket||0x1d3a3c)).stroke({width:1.5,color:0xdfe8e2})
    g.moveTo(top[0],top[1]).lineTo(neckTop[0]-dir*h*.01,neckTop[1]+h*.01).stroke({width:2.5,color:hex(a.col)})}
   const sway=C.noise(t*1.3+sd)*h*.012+sin(t*2.1+sd)*h*.004+(p.flare||0)*h*.03
@@ -286,7 +306,7 @@ C.cast.Actor=class{
   g.circle(hc[0],hc[1],r).fill(INK)
   // everything on the face is clipped to the head circle
   gm.circle(hc[0],hc[1],r).fill(0xffffff)
-  if(hs2){const hl=hs2.line??-.42,fx=sin(p.yaw*PI/2)*r*.77
+  if(hs2){const hl=(hs2.line??-.42)-.22*lo+.3*hi,fx=sin(p.yaw*PI/2)*r*.77
    // hair cap above a hairline that follows the face; the far side drops toward the ear in profile
    {const yB=hl+turn*.34,xs=[],n=6
     for(let i=0;i<=n;i++){const q=i/n,x=-1.15+2.3*q;const back=(dir>0?1-q:q);xs.push([x,hl+back*(yB-hl)-.08*Math.exp(-(((x*r-fx)/(r*.5))**2))])}
@@ -300,7 +320,7 @@ C.cast.Actor=class{
     gf.moveTo(bx-dir*r*.2*(1-turn*.4),hc[1]+r*.38).quadraticCurveTo(bx,hc[1]+r*.33,bx+dir*r*.18*(1-turn*.4),hc[1]+r*.38).stroke({width:r*.07,color:bc,cap:'round'})}
    if(hs2.scar){const ex=hc[0]+dir*(27*sin(p.yaw*PI/2-.42*dir))*r/35/dir;gf.moveTo(ex-dir*r*.02,hc[1]-r*.42).lineTo(ex+dir*r*.04,hc[1]-r*.22).stroke({width:r*.06,color:INK})}}
   if(S.hairIn)S.hairIn(gf,hc,r,dir,u,t,p,turn)
-  face(gf,hc,r,p.yaw,p.face,p.blink,p.talk,p.look||0)
+  face(gf,hc,r,p.yaw,p.face,p.blink,p.talk,(p.look||0)-2.2*lo+2.2*hi)
   if(hs2&&hs2.scar){const ex=hc[0]+dir*(27*sin(p.yaw*PI/2-.42*dir))*r/35/dir;gf.moveTo(ex-dir*r*.01,hc[1]-r*.44).lineTo(ex+dir*r*.05,hc[1]-r*.24).stroke({width:r*.07,color:INK})}
   // things over the head outline: hats, curl, the hood's front edge, the loose lock
   g=this.g2
@@ -318,5 +338,53 @@ C.cast.Actor=class{
   this.joints={hc,r,wN,wF,eN,fN,fF,hN,shoulder}
   return this
  }
+ // straight top view: what a camera overhead sees of the same STANDING person. Facing is the yaw side (dir);
+ // nearest to the lens is the head (big disc, hair crown), then the shoulders (wide across, shallow in depth),
+ // the arms by their pose, the coat/cape fanning out below, and the shoe toes peeking out in front.
+ // A LYING actor seen from above is just the side drawing laid on the ground: draw it with pitch 0 and rotate.
+ // Cel light as on the side rig: warm rim on the key side (upper left), ink outline.
+ drawTop(t,p){const S=this.spec,h=S.h*this.scale,g=this.g,g2=this.g2,dir=p.yaw<0?-1:1,RIM=0xffc993
+  const sw=h*.1*(S.shoulders||1),dp=h*.055,hd=h*.085*(S.headScale||1),lw=h*.04*(S.limb||1)*(S.coat?1.3:1)
+  const sleeve=hex(S.sleeve??S.shirt),body=hex(S.coat?S.coat.col:S.shirt),skin=hex(S.skin||0x16131c)
+  const P=(x,y)=>[x*dir,y] // x = facing, y = across the shoulders (near side +)
+  const rim=(x,y,rx,ry,w)=>g2.ellipse(x-rx*.12,y-ry*.12,rx,ry).stroke({width:w,color:RIM,alpha:.9})
+  const breath=sin(t*2*PI/3.6)*h*.002
+  g.ellipse(...P(h*.03,h*.03),h*.17,h*.15).fill({color:0x000000,alpha:.32})
+  // shoes: toes in front of the shoulders, apart by the stance
+  const st=h*.02*(1+abs(((p.legN||[0])[0])-((p.legF||[0])[0]))/40)
+  for(const [k,sg] of [[p.legN,1],[p.legF,-1]]){const f=P(h*.05+sin(((k||[0])[0])*R)*h*.12,sg*(h*.035+st))
+   g.ellipse(f[0],f[1],h*.055,h*.024).fill(INK).ellipse(f[0]+dir*h*.01,f[1],h*.042,h*.016).fill(hex(S.shoe||0x2a2830))}
+  // cape (Alden's half cape over the far shoulder) / long coat skirt seen from above
+  if(S.cape||S.halfCape){const col=hex(S.capeCol||0xefe8da),sg=S.halfCape?-1:0,sway=sin(t*1.7)*h*.008
+   const pts=[P(h*.01,sg*sw*.2-sw*.95),P(-h*.07,-sw*1.2+sway),P(-h*.13,-sw*.4+sway),P(-h*.12,sw*(S.halfCape?.2:.9)),P(-h*.02,sw*(S.halfCape?.25:.95))]
+   g.moveTo(...pts[0]);for(let i=1;i<pts.length;i++){const m=[(pts[i-1][0]+pts[i][0])/2,(pts[i-1][1]+pts[i][1])/2];g.quadraticCurveTo(m[0]-dir*h*.01,m[1],pts[i][0],pts[i][1])}
+   g.closePath().fill(col).stroke({width:3,color:INK,join:'round'})
+   for(const f of [.35,.7])g.moveTo(...P(-h*.03,-sw*(1-f*1.2))).lineTo(...P(-h*.11,-sw*(1.1-f*1.3)+sway)).stroke({width:2,color:0x000000,alpha:.22})}
+  if(S.coat){const col=hex(S.coat.col);g.ellipse(...P(-h*.01,0),dp*1.35,sw*1.08).fill(shadeOf2(col)).stroke({width:3,color:INK})}
+  // arms: from the shoulder points, extension by the arm's swing angle (forward reach reads long, a hanging arm short)
+  for(const [a,sg,near] of [[p.armF,-1,0],[p.armN,1,1]]){const a0=((a||[0,0])[0])*R,a1=a0+((a||[0,0])[1]||0)*R
+   const sh=P(0,sg*sw*.82),el=P(sin(a0)*h*.17,sg*(sw*.9+abs(cos(a0))*h*.02)),wr=P(sin(a0)*h*.17+sin(a1)*h*.15,sg*(sw*.92+abs(cos(a1))*h*.025))
+   const c=near?sleeve:shadeOf2(sleeve)
+   g.moveTo(...sh).lineTo(...el).lineTo(...wr).stroke({width:lw+5,color:INK,cap:'round',join:'round'})
+   g.moveTo(...sh).lineTo(...el).lineTo(...wr).stroke({width:lw,color:c,cap:'round',join:'round'})
+   if(sg<0)g.moveTo(sh[0],sh[1]-lw*.3).lineTo(el[0],el[1]-lw*.3).stroke({width:2,color:RIM,alpha:.7})
+   g.circle(wr[0],wr[1],h*.024).fill(INK).circle(wr[0],wr[1],h*.018).fill(skin)}
+  // shoulders + chest: wide across, shallow, a little lift with the breath
+  g.ellipse(...P(0,0),dp+breath,sw).fill(body).stroke({width:3,color:INK})
+  if(S.apron)g.moveTo(...P(dp*.7,-sw*.45)).quadraticCurveTo(...P(dp*1.05,0),...P(dp*.7,sw*.45)).stroke({width:h*.014,color:hex(S.apron.col)})
+  if(S.sash)g.moveTo(...P(dp*.4,sw*.75)).lineTo(...P(-dp*.4,-sw*.75)).stroke({width:h*.02,color:hex(S.sash)})
+  rim(...P(0,0),dp,sw,3)
+  // head: the closest thing to the lens; crown of hair or a lit crown on a bare black head, nose/brow toward the facing
+  const hc=P(h*.008,0)
+  g2.circle(hc[0],hc[1],hd+3).fill(INK)
+  if(S.hood&&S.hood.up)g2.circle(...P(-hd*.15,0),hd*1.18).fill(hex(S.hood.col)).stroke({width:3,color:INK})
+  if(S.hairSpec){const hs=S.hairSpec;g2.circle(...P(-hd*.08,0),hd*(.96+(hs.vol??.08)*.6)).fill(hex(hs.col)).stroke({width:2.5,color:hex(hs.edge??INK)})
+   g2.ellipse(...P(hd*.62,0),hd*.3,hd*.62).fill(INK) // forehead/face edge beyond the hairline
+   for(let i=-1;i<=1;i++)g2.moveTo(...P(-hd*.6,i*hd*.25)).quadraticCurveTo(...P(0,i*hd*.4),...P(hd*.4,i*hd*.32)).stroke({width:2,color:0x000000,alpha:.25})}
+  else g2.circle(hc[0],hc[1],hd).fill(INK)
+  g2.circle(hc[0]-hd*.18,hc[1]-hd*.18,hd*.97).stroke({width:3,color:RIM,alpha:.85})
+  g2.ellipse(...P(hd*1.02,0),hd*.12,hd*.2).fill(INK) // nose tip tells the facing
+  this.joints={hc,r:hd,wN:hc,wF:hc,eN:hc,fN:hc,fF:hc,hN:hc,shoulder:hc}
+  return this}
 }
 })()
