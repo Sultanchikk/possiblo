@@ -1,5 +1,5 @@
 // Contact-sheet scene for the plaza_night set (helper c1). One framing per second of time.
-Court.scene({duration:8,fps:24,includes:['sets/kit.js','fx/rain.js','sets/plaza_night.js'],
+Court.scene({duration:8,fps:24,includes:['cast/stick.js','cast/villain_body.js','sets/kit.js','fx/rain.js','props/cars.js','sets/plaza_night.js'],
  build(ctx){this.set=Court.sets.plaza_night(ctx.stage,{})},
  draw(t,{stage,C}){const F=[
   {x:0,y:-1350,zoom:.36},          // 0 wide: whole plaza

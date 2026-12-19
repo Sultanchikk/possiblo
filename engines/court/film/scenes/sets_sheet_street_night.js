@@ -1,5 +1,5 @@
 // Contact-sheet scene for the street_night set (helper c1). One framing per second.
-Court.scene({duration:6,fps:24,includes:['sets/kit.js','fx/rain.js','sets/street_night.js'],
+Court.scene({duration:6,fps:24,includes:['sets/kit.js','fx/rain.js','props/cars.js','sets/street_night.js'],
  build(ctx){this.set=Court.sets.street_night(ctx.stage,{})},
  draw(t,{stage}){const F=[
   {x:0,y:-500,zoom:.55},     // 0 wide

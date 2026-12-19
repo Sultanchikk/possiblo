@@ -1,4 +1,5 @@
 // Set: laundromat_pell (villain_body c01 s031-s035, c12). Pell Street laundromat at night, Court 2D look. Helper c1.
+// Requires props/cars.js (Court.lib.cars) in the scene includes, after sets/kit.js (cars passing outside).
 // Court.sets.laundromat_pell(stage, opts) -> {update(t), ground:0, anchors, layers, state}
 // Interior shell: ceiling 3.2 m (local y = -768*d on every layer). Depths: outside street + far hero tower (.12/.3,
 // seen through the storefront window), back wall with stacked dryers, posters, cat clock, vending machine (.5),
@@ -44,10 +45,8 @@ C.sets.laundromat_pell=(stage,opts={})=>{
  const outGlow=[];for(let x=-1700;x<1800;x+=420){outGlow.push(K.glow(L.out,x,-240,90,0xffb45a,.6))}
  // passing cars outside (depth .3) with headlight beams; anchors for the headlight sweep inside
  L.street=stage.layer('laund_street',.3);const cars=[]
- for(let i=0;i<2;i++){const c=new PIXI.Container();L.street.addChild(c);const g=new PIXI.Graphics();c.addChild(g)
-  const col=[0x3a4a5a,0x5a3a40][i];g.roundRect(-150,-70,300,52,16).fill(col);g.roundRect(-90,-110,170,48,16).fill(col);g.rect(-80,-104,70,36).fill(0x1a2232);g.rect(-4,-104,70,36).fill(0x1a2232)
-  g.circle(-95,-18,24).fill(0x0d0d12);g.circle(95,-18,24).fill(0x0d0d12);g.rect(140,-58,12,14).fill(0xfff0d0);g.rect(-152,-58,10,12).fill(0xff3030)
-  const hl=K.glow(c,240,-50,260,0xeef4ff,.6,70),tl=K.glow(c,-160,-52,50,0xff3030,.6);cars.push({c,hl,tl,i})}
+ if(!C.lib.cars)throw Error('laundromat_pell needs props/cars.js in the scene includes')
+ for(let i=0;i<2;i++){const car=C.lib.cars.make(L.street,{type:['sedan','hatch'][i],col:[0x3a4a5a,0x5a3a40][i],seed:40+i,dir:i?-1:1,lights:1,driver:true});cars.push({c:car.container,car,i})}
  // ===== BACK WALL (depth .5): storefront window (cut out), door, stacked dryers, posters, cat clock, vending machine
  const BD=.5,BPX=240*BD;L.wall=stage.layer('laund_wall',BD)
  const WIN={x0:-1050,x1:-150,y0:-345,y1:-40}
@@ -64,8 +63,8 @@ C.sets.laundromat_pell=(stage,opts={})=>{
   K.box(c,-96,-2.2*BPX,152,2.2*BPX-6,'rgba(120,150,200,.18)')
   // stacked dryers (left of window and right of door): drums are live sprites
   for(const [x0,x1] of [[-2550,-1150],[160,2550]]){for(let x=x0;x<x1-90;x+=104){for(let r=0;r<2;r++){const y=-r*112-12
-    K.rrect(c,x,y-108,100,108,6,'#d8d6d0');K.box(c,x,y-108,100,22,'#b8b6b0');K.box(c,x+8,y-102,34,10,'#3a3c44');K.oval(c,x+80,y-97,5,5,r?'#ff6a4a':'#7ad07a')
-    K.oval(c,x+50,y-48,37,37,'#9a9a98');K.oval(c,x+50,y-48,33,33,'#2a2c34');K.box(c,x+98,y-108,2,108,'rgba(0,0,0,.25)')}}
+    K.vbox(c,x,y-108,98,108,'#d8d6d0',{dz:0,top:false,ao:false,ink:1.2});K.box(c,x,y-108,98,22,'#b8b6b0');K.box(c,x,y-87,98,2,'rgba(0,0,0,.25)');K.box(c,x+8,y-102,34,10,'#3a3c44');K.oval(c,x+80,y-97,5,5,r?'#ff6a4a':'#7ad07a')
+    c.fillStyle=K.rad(c,x+44,y-56,42,'#f2f2ee','#a8a8a6','#6a6a6c');c.beginPath();c.arc(x+50,y-48,38,0,PI*2);c.fill();c.strokeStyle=K.INK;c.lineWidth=1.5;c.stroke();K.oval(c,x+50,y-48,33,33,'#14161c');K.oval(c,x+52,y-46,29,29,'#2a2c34')}}
    K.box(c,x0,-12,x1-x0,12,'#4a4c54');K.rrect(c,(x0+x1)/2-170,-262,340,40,6,'#2a2c34');c.fillStyle='#ffdca0';c.font='bold 26px sans-serif';c.textAlign='center';c.fillText(x0<0?'DRYERS · 25¢ / 8 MIN':'DRYERS · NO DYE PLEASE',(x0+x1)/2,-234);c.textAlign='left'}
   // posters + notice board + cat clock body
   const posters=[[-2450,-372,90,110,'#c8483a','LOST\nCAT'],[-1250,-372,80,100,'#3a6aa0','FOLD\n$1/lb'],[300,-372,100,80,'#e0c060','OPEN\n24H'],[2250,-372,90,110,'#5a7a5a','TOWER\nORDERS\nIN BACK']]
@@ -105,27 +104,30 @@ C.sets.laundromat_pell=(stage,opts={})=>{
   ceiling(c,MD,-2800,2800,-2200)
   // washer island: front-loaders on a plinth, soap shelf on top
   for(const [x0,x1] of [[-2500,-1000],[700,2300]]){K.box(c,x0-10,-16,x1-x0+20,16,'#3a3c44')
-   for(let x=x0;x<x1-120;x+=MPX*.7){K.rrect(c,x,-.95*MPX,MPX*.68,.95*MPX-16,8,'#ecebe6');K.box(c,x,-.95*MPX,MPX*.68,30,'#cfcdc6');K.box(c,x+12,-.95*MPX+8,50,12,'#3a3c44');K.oval(c,x+MPX*.68-22,-.95*MPX+14,7,7,'#7ad07a')
-    K.oval(c,x+MPX*.34,-.48*MPX,58,58,'#a8a8a6');K.oval(c,x+MPX*.34,-.48*MPX,52,52,'#2a2c34');K.box(c,x+MPX*.68-3,-.95*MPX,3,.95*MPX-16,'rgba(0,0,0,.25)')}
+   for(let x=x0;x<x1-120;x+=MPX*.7){K.vbox(c,x,-.95*MPX,MPX*.68-6,.95*MPX-16,'#ecebe6',{dz:30,ao:false,ink:2});K.box(c,x,-.95*MPX,MPX*.68-6,30,'#cfcdc6');K.box(c,x,-.95*MPX+30,MPX*.68-6,2,'rgba(0,0,0,.25)');K.box(c,x+12,-.95*MPX+8,50,12,'#3a3c44');K.oval(c,x+MPX*.68-28,-.95*MPX+14,7,7,'#7ad07a')
+    const dx=x+MPX*.34,dy=-.48*MPX;K.oval(c,dx+6,dy+8,62,62,'rgba(0,0,0,.25)');c.fillStyle=K.rad(c,dx-14,dy-16,66,'#ffffff','#b8b8b6','#6a6a6c');c.beginPath();c.arc(dx,dy,60,0,PI*2);c.fill();c.strokeStyle=K.INK;c.lineWidth=2;c.stroke()
+    K.oval(c,dx,dy,52,52,'#101218');K.oval(c,dx+3,dy+3,47,47,'#2a2c34');K.box(c,dx+58,dy-14,10,28,'#8a8a88')}
    K.box(c,x0,-.95*MPX-60,x1-x0,10,'#5a4a3a')
    for(let x=x0+30;x<x1-40;x+=90){K.rrect(c,x,-.95*MPX-50-(x%3)*8,36,50+(x%3)*8,6,['#3a8ad0','#e0a040','#d04a6a','#5ab07a'][(x/90|0)&3])}}
   // steam press (right, near the counter end)
-  const px=1650;K.rrect(c,px-140,-1.0*MPX,300,20,8,'#9aa0aa');K.box(c,px-120,-1.0*MPX+20,260,1.0*MPX-20,'#5a606c');K.poly(c,[[px-140,-1.25*MPX],[px+160,-1.25*MPX],[px+170,-1.12*MPX],[px-150,-1.12*MPX]],'#c8ccd4');K.line(c,[[px+150,-1.25*MPX],[px+230,-1.45*MPX]],10,'#3a3c44')
+  const px=1650;K.vbox(c,px-120,-1.0*MPX+20,260,1.0*MPX-20,'#5a606c',{dz:40});K.vbox(c,px-140,-1.0*MPX,300,20,'#9aa0aa',{dz:44,ao:false});K.poly(c,[[px-140,-1.25*MPX],[px+160,-1.25*MPX],[px+170,-1.12*MPX],[px-150,-1.12*MPX]],'#c8ccd4');K.line(c,[[px+150,-1.25*MPX],[px+230,-1.45*MPX]],10,'#3a3c44')
   // corner TV bracket
-  K.box(c,1100-6,CEIL(MD),12,140,'#2a2c34')
+  K.vcyl(c,1100-7,CEIL(MD),14,140,'#2a2c34',{cap:false,ao:false})
   // floor
   c.fillStyle=K.lin(c,0,0,0,700,'#6e675a','#4e483e');c.fillRect(-2800,0,5600,700)
   for(let x=-2800;x<2800;x+=MPX*.33)for(let y=0;y<700;y+=MPX*.16)if(((x/(MPX*.33)|0)+(y/(MPX*.16)|0))%2)K.box(c,x,y,MPX*.33,MPX*.16,'rgba(255,255,255,.07)')
   // laundry baskets + mop bucket
-  for(const [x,col] of [[-800,'#3a8ad0'],[-650,'#e07a3a'],[2450,'#5ab07a']]){K.poly(c,[[x-60,-90],[x+60,-90],[x+50,0],[x-50,0]],col);for(let k=0;k<5;k++)K.box(c,x-44+k*20,-78,8,64,'rgba(0,0,0,.25)');K.oval(c,x,-96,58,14,'#f0e8d8')}
-  K.poly(c,[[-1600+40,-60],[-1600+120,-60],[-1600+110,0],[-1600+50,0]],'#e0c040');K.line(c,[[-1600+80,-60],[-1600+60,-320]],6,'#8a6a40')
+  for(const [x,col] of [[-800,'#3a8ad0'],[-650,'#e07a3a'],[2450,'#5ab07a']]){K.ao(c,x,0,150,.55);K.poly(c,[[x-62,-92],[x+62,-92],[x+52,0],[x-52,0]],'#100b12');K.poly(c,[[x-60,-90],[x+60,-90],[x+50,0],[x-50,0]],col);c.fillStyle=K.lin(c,x-60,0,x+60,0,'rgba(0,0,0,.45)','rgba(0,0,0,0)','rgba(255,255,255,.18)','rgba(0,0,0,.35)');K.poly(c,[[x-60,-90],[x+60,-90],[x+50,0],[x-50,0]],c.fillStyle)
+   for(let k=0;k<5;k++)K.box(c,x-44+k*20,-78,8,64,'rgba(0,0,0,.3)');K.oval(c,x,-94,62,16,'#100b12');K.oval(c,x,-96,58,14,'#f0e8d8');K.oval(c,x,-94,48,9,'#3a3630');K.oval(c,x-10,-96,22,5,'rgba(255,255,255,.25)')}
+  K.vcyl(c,-1600+44,-60,72,60,'#e0c040');K.line(c,[[-1600+80,-60],[-1600+60,-320]],6,'#8a6a40')
  },{res:.75})
  for(const [x0,x1] of [[-2500,-1000],[700,2300]])for(let x=x0;x<x1-120;x+=MPX*.7){const s=K.sprite(L.mid,drumTex[(x|0)&3],x+MPX*.34,-.48*MPX,.5,.5);s.width=s.height=100;drums.push({s,sp:C.rand(x)<.6?1.2+C.rand(x+1)*1.5:0,seed:x})
   const gl=new PIXI.Graphics();gl.ellipse(x+MPX*.34-16,-.48*MPX-20,22,12).fill({color:0xffffff,alpha:.22});L.mid.addChild(gl)}
  const pressSteam=K.steam(L.mid,1650,-1.25*MPX,{n:10,w:200,rise:420,life:3,size:140,alpha:.3,seed:5,drift:50})
  // corner TV (anchors.tv): gala of heroes in capes on a stage
  const tv=new PIXI.Container();tv.position.set(1100,CEIL(MD)+220);L.mid.addChild(tv)
- const TW=230,TH=132;const tvb=new PIXI.Graphics();tvb.roundRect(-TW/2-12,-TH/2-12,TW+24,TH+24,8).fill(0x16171c);tv.addChild(tvb)
+ const TW=230,TH=132;const tvb=new PIXI.Graphics();tvb.poly([TW/2+12,-TH/2-12,TW/2+30,-TH/2-24,TW/2+30,TH/2-4,TW/2+12,TH/2+12]).fill(0x0c0c10);tvb.poly([-TW/2-12,-TH/2-12,-TW/2+6,-TH/2-24,TW/2+30,-TH/2-24,TW/2+12,-TH/2-12]).fill(0x2a2c34)
+ tvb.roundRect(-TW/2-12,-TH/2-12,TW+24,TH+24,8).fill(0x1c1d24).stroke({width:3,color:0x100b12});tvb.rect(-TW/2-12,-TH/2-12,TW+24,3).fill({color:0xffffff,alpha:.2});tvb.rect(TW/2+9,-TH/2-10,3,TH+20).fill({color:0xffc993,alpha:.45});tv.addChild(tvb)
  const scrn=new PIXI.Container();tv.addChild(scrn);const mask=new PIXI.Graphics().rect(-TW/2,-TH/2,TW,TH).fill(0xffffff);tv.addChild(mask);scrn.mask=mask
  const gala=new PIXI.Graphics();scrn.addChild(gala);const tvImg=new PIXI.Sprite(o.tvTex||PIXI.Texture.EMPTY);tvImg.anchor.set(.5);tvImg.width=TW;tvImg.height=TH;tvImg.visible=!!o.tvTex;scrn.addChild(tvImg)
  const tvGlow=K.glow(L.mid,1100,CEIL(MD)+260,420,0x9fc0ff,.25,260)
@@ -141,7 +143,9 @@ C.sets.laundromat_pell=(stage,opts={})=>{
  // ===== CAPE RACK (depth .93, anchors.rack): rolling rack with tower capes (ivory, silver trim), TOWER ORDER tags
  L.rack=stage.layer('laund_rack',.93);const RPX=240*.93,rack=new PIXI.Container();rack.position.set(1250,0);L.rack.addChild(rack);rack.visible=o.rack
  const rg=new PIXI.Graphics();rack.addChild(rg)
- rg.rect(-700,-1.75*RPX,1400,12).fill(0x9aa0aa);for(const s of [-1,1]){rg.rect(s*690-6,-1.75*RPX,12,1.75*RPX-30).fill(0x8a909c);rg.rect(s*690-60,-36,120,10).fill(0x6a707c);for(const k of [-1,1])rg.circle(s*690+k*50,-16,16).fill(0x1a1a1e)}
+ rg.rect(-702,-1.75*RPX-2,1404,16).fill(0x100b12);rg.rect(-700,-1.75*RPX,1400,12).fill(0x9aa0aa);rg.rect(-700,-1.75*RPX+1,1400,3).fill({color:0xffffff,alpha:.55});rg.rect(-700,-1.75*RPX+8,1400,4).fill({color:0x000000,alpha:.3})
+ for(const s of [-1,1]){rg.ellipse(s*690,-6,90,12).fill({color:0x000000,alpha:.4});rg.rect(s*690-8,-1.75*RPX,16,1.75*RPX-30).fill(0x100b12);rg.rect(s*690-6,-1.75*RPX,12,1.75*RPX-30).fill(0x8a909c);rg.rect(s*690-6,-1.75*RPX,3,1.75*RPX-30).fill({color:0x000000,alpha:.3});rg.rect(s*690+1,-1.75*RPX,3,1.75*RPX-30).fill({color:0xffffff,alpha:.4})
+  rg.rect(s*690-62,-38,124,14).fill(0x100b12);rg.rect(s*690-60,-36,120,10).fill(0x6a707c);rg.rect(s*690-60,-36,120,3).fill({color:0xffffff,alpha:.3});for(const k of [-1,1]){rg.circle(s*690+k*50,-16,17).fill(0x100b12);rg.circle(s*690+k*50,-16,14).fill(0x2a2a30);rg.circle(s*690+k*50,-16,6).fill(0x6a6a72)}}
  const capes=[];for(let i=0;i<14;i++){const x=-640+i*98,c=new PIXI.Container();c.position.set(x,-1.75*RPX+6);c.scale.y=.9+.1*C.rand(i*5);rack.addChild(c);const g=new PIXI.Graphics();c.addChild(g)
   g.moveTo(-6,-8).quadraticCurveTo(0,-22,6,-8).stroke({width:3,color:0xb9bec6})
   g.poly([-44,4,44,4,54,1.0*RPX,0,1.05*RPX,-54,1.0*RPX]).fill(0xefe8da);g.poly([-44,4,-36,4,-46,1.0*RPX,-54,1.0*RPX]).fill(0xd8d0c0)
@@ -149,6 +153,7 @@ C.sets.laundromat_pell=(stage,opts={})=>{
   g.poly([-50,4,50,4,40,-6,-40,-6]).fill({color:0x000000,alpha:.08})
   // plastic sleeve sheen + tag
   for(const fx of [-24,-4,18])g.moveTo(fx,14).quadraticCurveTo(fx+6,.5*RPX,fx-2+(i%3)*3,.98*RPX).stroke({width:2,color:0xc8c0b0,alpha:.8})
+  g.poly([6,8,44,4,54,1.0*RPX,26,1.03*RPX,14,.5*RPX]).fill({color:0x6a6050,alpha:.16});g.poly([-20,8,-8,8,-14,1.0*RPX,-30,1.02*RPX]).fill({color:0x6a6050,alpha:.12});g.moveTo(48,6).lineTo(56,1.0*RPX).stroke({width:3,color:0xffc993,alpha:.4})
   g.poly([-44,4,44,4,30,26,-30,26]).fill(0xb9bec6);g.poly([10,10,22,10,14,.9*RPX,4,.9*RPX]).fill({color:0xffffff,alpha:.18})
   const tag=new PIXI.Graphics();tag.rect(-14,0,28,40).fill(0xf6f2e4).stroke({width:1,color:0x8a8070});tag.rect(-10,6,20,4).fill(0x3f6b4a);tag.rect(-10,14,20,2).fill(0x6a6050);tag.rect(-10,20,14,2).fill(0x6a6050);tag.position.set(30,30);c.addChild(tag)
   capes.push({c,tag,seed:i*1.7})}
@@ -165,24 +170,25 @@ C.sets.laundromat_pell=(stage,opts={})=>{
  // ===== COUNTER (depth 1.04, anchors.counter): folding counter in front of the actor
  L.counter=stage.layer('laund_counter',1.04);const counter=new PIXI.Container();L.counter.addChild(counter);counter.visible=o.counter
  K.paint(counter,-620,-360,1240,460,(c)=>{const top=-.95*240*1.04
-  K.box(c,-560,top+24,1120,-top-24,'#5a4636');for(let x=-560;x<560;x+=186.6){K.box(c,x+8,top+40,174,-top-60,'#6a5442');K.box(c,x+80,top+60,30,8,'#b0a080')}
-  K.rrect(c,-600,top,1200,30,6,'#d8d0c0');K.box(c,-600,top+26,1200,6,'rgba(0,0,0,.3)');K.box(c,-600,top,1200,4,'rgba(255,255,255,.5)')
+  K.vbox(c,-560,top+24,1120,-top-24,'#5a4636',{dz:0,top:false,ao:true,ink:2.5});for(let x=-560;x<560;x+=186.6){K.box(c,x+8,top+40,174,-top-60,'#3a2c22');K.box(c,x+12,top+44,168,-top-68,'#6a5442');K.volumize(c,x+12,top+44,168,-top-68,'box',.8);K.box(c,x+12,top+44,168,3,'rgba(255,230,190,.3)');K.vbox(c,x+78,top+58,34,10,'#b0a080',{dz:4,ao:false,ink:1})}
+  c.beginPath();c.moveTo(-600,top);c.lineTo(-580,top-34);c.lineTo(620,top-34);c.lineTo(600,top);c.closePath();c.fillStyle=K.lin(c,0,top-34,0,top,'#cfc8ba','#ebe4d6');c.fill();c.strokeStyle=K.INK;c.lineWidth=3;c.stroke()
+  K.vbox(c,-600,top,1200,30,'#d8d0c0',{dz:0,top:false,ao:false,ink:2.5});K.box(c,-600,top+30,1200,10,'rgba(0,0,0,.35)')
   // stacks of folded capes and a bell
-  for(const [x,n] of [[-470,5],[-340,3],[430,4]]){for(let k=0;k<n;k++){K.rrect(c,x-60,top-14-k*16,120,15,4,'#efe8da');K.box(c,x-60,top-3-k*16,120,3,'#b9bec6')}}
-  K.oval(c,260,top-4,26,10,'#b0a070');K.oval(c,260,top-20,18,18,'#d0c080')
+  for(const [x,n] of [[-470,5],[-340,3],[430,4]]){K.ao(c,x+10,top-8,160,.4);for(let k=0;k<n;k++){const y=top-26-k*16;c.beginPath();c.moveTo(x-60,y);c.lineTo(x-52,y-8);c.lineTo(x+70,y-8);c.lineTo(x+60,y);c.closePath();c.fillStyle='#f8f2e6';c.fill();K.rrect(c,x-60,y,120,15,4,'#efe8da');K.box(c,x-60,y+11,120,3,'#b9bec6');K.box(c,x+56,y,4,15,'rgba(255,201,147,.5)')}}
+  K.ao(c,260,top-16,70,.5);K.oval(c,260,top-16,28,10,'#8a7a50');c.fillStyle=K.rad(c,254,top-36,22,'#fff2c0','#d0c080','#8a7a40');c.beginPath();c.arc(260,top-30,18,PI,0);c.lineTo(278,top-18);c.lineTo(242,top-18);c.fill();K.oval(c,260,top-50,4,4,'#6a5a30')
  },{res:1})
  // ===== FOREGROUND EDGE (depth 1.4): hanging sign top-left, basket bottom-right
  L.fg=stage.layer('laund_fg',1.4)
- K.paint(L.fg,-2400,-1300,4800,1700,(c)=>{K.line(c,[[-1500,-1300],[-1500,-1000]],5,'#1a1816');K.rrect(c,-1700,-1000,400,120,10,'#1c1a18');c.fillStyle='rgba(255,220,160,.5)';c.font='bold 54px sans-serif';c.fillText('WASH · DRY',-1670,-925)
-  K.poly(c,[[1500,60],[1900,60],[1860,400],[1540,400]],'#24222a');for(let k=0;k<6;k++)K.box(c,1540+k*60,90,18,280,'rgba(0,0,0,.4)')},{res:.4,blur:6})
+ K.paint(L.fg,-2400,-1300,4800,1700,(c)=>{K.line(c,[[-1500,-1300],[-1500,-1000]],5,'#1a1816');K.vbox(c,-1700,-1000,400,120,'#1c1a18',{dz:30,ao:false});c.fillStyle='rgba(255,220,160,.5)';c.font='bold 54px sans-serif';c.fillText('WASH · DRY',-1670,-925)
+  K.poly(c,[[1500,60],[1900,60],[1860,400],[1540,400]],'#24222a');for(let k=0;k<6;k++)K.box(c,1540+k*60,90,18,280,'rgba(0,0,0,.4)');K.volumize(c,1500,60,400,340,'cyl');K.oval(c,1700,60,200,30,'#3a3842');K.oval(c,1700,62,180,20,'#121116')},{res:.4,blur:6})
  const dofs=[[L.out,0,3],[L.wall,0,3.5],[L.mid,0,3],[L.rack,0,1.5]].map(([l,b,p])=>K.dof(l,b,p))
  const anchors={rack:{container:rack,layer:L.rack,capes},counter:{container:counter,layer:L.counter,topY:-.95*240*1.04},
   tv:{container:tv,layer:L.mid,w:TW,h:TH,setTex(t){tvImg.texture=t;tvImg.visible=!!t}},window:{layer:L.wall,...WIN},fan,layers:L,
   framings:{wide:{x:0,y:-420,zoom:.62},medium:{x:-100,y:-330,zoom:1.05},close:{x:-100,y:-460,zoom:2.4}}}
  return{ground:0,anchors,layers:L,state,update(t){
   // cars outside: one every ~7 s each, alternating direction, headlight sweep inside on the wall
-  let sw=0;cars.forEach((k,i)=>{const per=7.5,ph=((t+i*3.6)/per)%1,dir=i?-1:1,x=dir*C.mix(-1500,1500,ph);k.c.position.set(x,-10+i*30);k.c.scale.x=dir
-   k.hl.alpha=.6;const near=1-abs(ph-.5)*2;sw=max(sw,near*near)})
+  let sw=0;cars.forEach((k,i)=>{const per=7.5,ph=((t+i*3.6)/per)%1,dir=i?-1:1,x=dir*C.mix(-1500,1500,ph);k.c.position.set(x,-10+i*30)
+   k.car.update(t,{speed:3000/per/72,dist:ph*3000/72,lights:1});const near=1-abs(ph-.5)*2;sw=max(sw,near*near)})
   sweep.alpha=.22*sw;sweep.x=C.mix(-1600,1600,((t+0)/7.5)%1)
   // rain runs on the glass
   runs.clear();for(let i=0;i<40;i++){const per=1.5+C.rand(i)*2.5,ph=((t/per)+C.rand(i*3))%1,x=WIN.x0+10+C.rand(i*7)*(WIN.x1-WIN.x0-20),y0=WIN.y0+C.rand(i*5)*80,len=(WIN.y1-WIN.y0)*.8
@@ -198,7 +204,12 @@ C.sets.laundromat_pell=(stage,opts={})=>{
   for(const d of drums){d.s.rotation=t*d.sp+d.seed;d.s.y+=0}
   pressSteam.update(t)
   // fan
-  blades.clear();const a0=t*5.2;for(let k=0;k<4;k++){const a=a0+k*PI/2,x=cos(a)*150,y=sin(a)*16;blades.moveTo(0,0).lineTo(x,y).stroke({width:16+10*abs(sin(a)),color:0x4a3e32})}
+  blades.clear();const a0=t*5.2,bl=[0,1,2,3].map(k=>a0+k*PI/2).sort((p,q)=>sin(p)-sin(q))
+  // blades as thin boards seen from below-side: back ones first, top face (lit) + edge thickness, ink outline
+  for(const a of bl){const x=cos(a)*150,y=sin(a)*16,w=7+6*abs(sin(a)),nx=-sin(a)*w*.15,top=sin(a)>0?0x6a5a48:0x5a4c3c
+   blades.poly([12*cos(a)-nx,12*sin(a)*.1-w,x-nx,y-w,x+nx,y+w*.4,12*cos(a)+nx,w*.4]).fill(top).stroke({width:2,color:0x100b12})
+   blades.poly([12*cos(a),w*.4,x,y+w*.4,x,y+w*.4+5,12*cos(a),w*.4+5]).fill(0x2e2620)}
+  blades.ellipse(0,0,30,14).fill(0x3a342e).stroke({width:2,color:0x100b12});blades.ellipse(-6,-4,16,6).fill({color:0xffffff,alpha:.18})
   // tubes: hum flicker + the bad one
   tubes.forEach((tb,i)=>{let f=.94+.06*C.noise(t*20+i);if(tb.bad){const n=C.noise(t*7.3),blink=(n>.35||((t*13)%1<.18&&n>0))?.15:1;f=C.mix(1,blink,state.flicker)}tb.g.alpha=f;tb.gl.alpha=.5*f})
   // capes sway (rack velocity could feed this; idle sway by default)

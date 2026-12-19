@@ -1,5 +1,5 @@
 // Contact-sheet scene for the alley_bakery set (helper c1). One framing per second.
-Court.scene({duration:6,fps:24,includes:['sets/kit.js','fx/rain.js','sets/alley_bakery.js'],
+Court.scene({duration:6,fps:24,includes:['sets/kit.js','fx/rain.js','props/cars.js','sets/alley_bakery.js'],
  build(ctx){this.set=Court.sets.alley_bakery(ctx.stage,{})},
  draw(t,{stage,C}){const F=[
   {x:200,y:-420,zoom:.6},    // 0 wide
