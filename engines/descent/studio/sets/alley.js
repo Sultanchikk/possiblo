@@ -84,12 +84,25 @@ export function alley(scene,world,opts={}){
  const lampL=new T.SpotLight(SODIUM,40,14,.95,.7,1.6);lampL.position.copy(BD).add(v(.4,3.2,.8));lampL.target.position.set(.3,0,-7);lampL.castShadow=true;lampL.shadow.mapSize.set(1024,1024);lampL.shadow.bias=-.0006;root.add(lampL,lampL.target);lights.push(lampL)
  K.box([.4,.1,.3],steel,BD.clone().add(v(.2,3.25,.8)),{cast:false});K.mesh(new T.SphereGeometry(.12,10,6,0,6.283,0,Math.PI/2),emit(SODIUM,1.7),BD.clone().add(v(.25,3.2,.8)),{rot:[Math.PI,0,0],cast:false})
  // fire escape on the left wall
+ // fire escape: grated landings on brackets, railings (top rail, mid rail, balusters), a stair between the landings
+ // with treads and stringers, a drop ladder below the first landing, a window behind each landing
  const feM=toon({color:'#1d2028',rim:.35,rimColor:'#ffcf96'})
- for(const y of[3.6,6.4]){K.box([.9,.06,3],feM,v(-HW+.45,y,-10),{id:'fe.'+y,kind:'prop'});K.box([.04,.9,3],feM,v(-HW+.88,y+.45,-10),{cast:false})
-  for(let z=-11.4;z<=-8.6;z+=.35)K.box([.02,.9,.02],feM,v(-HW+.88,y+.45,z),{cast:false})}
- const ladder=new T.Group();ladder.position.set(-HW+.6,3.6,-11.2);ladder.rotation.x=-.05;root.add(ladder)
- for(const x of[-.2,.2]){const m=new T.Mesh(new T.BoxGeometry(.03,2.8,.03),feM);m.position.set(x,1.4,0);ladder.add(m)}
- for(let y=.1;y<2.8;y+=.3){const m=new T.Mesh(new T.BoxGeometry(.4,.02,.02),feM);m.position.set(0,y,0);ladder.add(m)}
+ const grT=paint(256,256,o.seed+50,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='#1d2028';for(let x=0;x<w;x+=16)g.fillRect(x,0,5,h);for(let y=0;y<h;y+=32)g.fillRect(0,y,w,4)},{repeat:true});grT.repeat.set(2,6)
+ const grM=new T.MeshToonMaterial({map:grT,transparent:true,alphaTest:.5,side:T.DoubleSide})
+ const FX0=-HW,LZ0=-11.5,LZ1=-8.5,LW=.95
+ for(const y of[3.6,6.4]){const g=K.mesh(new T.PlaneGeometry(LW,LZ1-LZ0),grM,v(FX0+LW/2,y,(LZ0+LZ1)/2),{rot:[-Math.PI/2,0,0]});world.addBox('fe.'+y,v(FX0+LW/2,y-.03,(LZ0+LZ1)/2),v(LW,.06,LZ1-LZ0),{kind:'prop'})
+  K.box([.05,.06,LZ1-LZ0],feM,v(FX0+LW,y,(LZ0+LZ1)/2),{cast:false});K.box([LW,.06,.05],feM,v(FX0+LW/2,y,LZ0),{cast:false});K.box([LW,.06,.05],feM,v(FX0+LW/2,y,LZ1),{cast:false})
+  for(const z of[LZ0+.2,LZ1-.2]){const b=K.box([.04,.04,.6],feM,v(FX0+.3,y-.25,z),{cast:false});b.rotation.z=.75}   // brackets into the wall
+  for(const yy of[.5,1.0])K.box([.04,.04,LZ1-LZ0],feM,v(FX0+LW,y+yy,(LZ0+LZ1)/2),{cast:false})
+  for(let z=LZ0;z<=LZ1+.01;z+=.12)K.box([.018,1.0,.018],feM,v(FX0+LW,y+.5,z),{cast:false})
+  for(const z of[LZ0,LZ1])for(let x=FX0+.12;x<FX0+LW;x+=.12)K.box([.018,1.0,.018],feM,v(x,y+.5,z),{cast:false})
+  K.mesh(new T.PlaneGeometry(1.1,1.5),new T.MeshBasicMaterial({color:y<5?'#ffbf6e':'#1a2030',toneMapped:false}),v(FX0+.005,y+1.1,(LZ0+LZ1)/2),{rot:[0,Math.PI/2,0],cast:false})}
+ {const a=v(FX0+LW/2,3.6,LZ1-.15),b=v(FX0+LW/2,6.4,LZ0+.15),n=14   // the stair from the lower to the upper landing
+  for(const dx of[-.38,.38]){const m=K.mesh(new T.BoxGeometry(.04,.14,a.distanceTo(b)),feM,a.clone().lerp(b,.5).add(v(dx,0,0)));m.lookAt(b.clone().add(v(dx,0,0)))}
+  for(let k=1;k<n;k++){const p=a.clone().lerp(b,k/n);K.box([.74,.03,.2],feM,p,{cast:false})}}
+ const ladder=new T.Group();ladder.position.set(FX0+.6,1.0,LZ0+.35);root.add(ladder)
+ for(const x of[-.2,.2]){const m=new T.Mesh(new T.BoxGeometry(.035,2.6,.035),feM);m.position.set(x,1.3,0);ladder.add(m)}
+ for(let y=.1;y<2.6;y+=.3){const m=new T.Mesh(new T.CylinderGeometry(.012,.012,.4,6),feM);m.rotation.z=Math.PI/2;m.position.set(0,y,0);ladder.add(m)}
  // pipes with a drip, a gutter
  const pipeM=toon({map:TEX.metal(o.seed+9,'#5a4a3e',{rust:true,edge:false})})
  K.cyl(.06,.06,H,pipeM,v(HW-.1,H/2,-3.2),{seg:10});K.cyl(.05,.05,H,pipeM,v(-HW+.1,H/2,-13),{seg:10})

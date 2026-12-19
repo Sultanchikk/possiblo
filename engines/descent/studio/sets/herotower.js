@@ -9,7 +9,8 @@ import {v,rng,noise1,smooth} from '../core.js'
 import {kit} from './kit.js'
 import {toon,paint,TEX,blotch,edge} from './toon.js'
 import {facade} from './plaza.js'
-import {crowdLOD} from '../cast/extras.js'
+import {crowdLOD,createExtra} from '../cast/extras.js'
+import {cel} from '../cast/toon.js'
 import {building} from './buildings.js'
 import {drone,pigeons} from './props.js'
 const emit=(c,i=1)=>new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),toneMapped:false})
@@ -29,8 +30,18 @@ export function herotower(scene,world,opts={}){
  const ent=K.mesh(new T.PlaneGeometry(10,6),new T.MeshBasicMaterial({color:'#bcd2e8',transparent:true,opacity:.55}),v(0,TOP+3,-15.95),{cast:false})
  for(let x=-5;x<=5;x+=2.5)K.box([.12,6,.12],silver,v(x,TOP+3,-15.9),{cast:false});K.box([10.4,.25,.25],silver,v(0,TOP+6.1,-15.9),{cast:false})
  world.addBox('entrance',v(0,TOP+3,-15.9),v(10,6,.2),{kind:'glass',blocksCamera:false})
+ // colonnade along the podium front: fluted columns with bases and capitals, an entablature with the name cut in
+ for(let x=-16;x<=16;x+=4){if(Math.abs(x)<5.5)continue;K.cyl(.45,.5,9,ivory,v(x,TOP+4.7,-15.2),{id:'col'+x,kind:'prop',seg:16})
+  K.box([1.3,.35,1.3],ivory,v(x,TOP+.17,-15.2),{cast:false});K.box([1.3,.4,1.3],ivory,v(x,TOP+9.3,-15.2),{cast:false})
+  for(let f=0;f<12;f++){const a=f/12*6.283;K.box([.05,8.6,.05],toon({color:'#d9d2c2'}),v(x+Math.cos(a)*.47,TOP+4.7,-15.2+Math.sin(a)*.47),{cast:false})}}
+ K.box([36,1.2,1.6],ivory,v(0,TOP+10.1,-15.5),{cast:false})
+ K.mesh(new T.PlaneGeometry(14,.8),toon({map:paint(1024,64,o.seed+7,(g,w,h)=>{g.fillStyle='#e9e2d4';g.fillRect(0,0,w,h);g.fillStyle='#8a8478';g.font='bold 46px serif';g.textAlign='center';g.fillText('T H E    T O W E R',w/2,48)},{repeat:false})}),v(0,TOP+10.1,-14.69),{cast:false})
  const shaft=new T.Mesh(new T.CylinderGeometry(5,12,150,8),ivory);shaft.position.set(0,TOP+12+75,-23);shaft.castShadow=true;root.add(shaft)
  for(let k=0;k<30;k++){const m=new T.Mesh(new T.CylinderGeometry(12-7*(k/30)+.05,12-7*(k/30)+.05,.4,8,1,true),toon({color:'#d9d2c4'}));m.position.set(0,TOP+14+k*5,-23);root.add(m)}
+ for(let k=0;k<8;k++){const a=k/8*6.283+Math.PI/8,b0=v(Math.cos(a)*11.4,TOP+12,-23+Math.sin(a)*11.4),b1=v(Math.cos(a)*4.8,TOP+160,-23+Math.sin(a)*4.8)   // ribs
+  const rb=new T.Mesh(new T.BoxGeometry(.9,b0.distanceTo(b1),.9),ivory);rb.position.copy(b0).lerp(b1,.5);rb.lookAt(b1);rb.rotateX(Math.PI/2);rb.castShadow=true;root.add(rb)}
+ const slitM=new T.MeshBasicMaterial({color:new T.Color('#fff0d0').multiplyScalar(1.1),toneMapped:false})
+ for(let k=0;k<8;k++)for(let j=0;j<26;j++){const a=k/8*6.283,h=TOP+16+j*5.4,r=12-7*((h-TOP-12)/150)+.08,m=new T.Mesh(new T.PlaneGeometry(1.6,1.2),slitM);m.position.set(Math.cos(a)*r,h,-23+Math.sin(a)*r);m.lookAt(Math.cos(a)*r*2,h,-23+Math.sin(a)*r*2);if((k*7+j*3)%5<2)root.add(m)}
  const crest=new T.Mesh(new T.TorusGeometry(7,.6,10,32),silver);crest.position.set(0,TOP+150,-23);crest.rotation.x=Math.PI/2;root.add(crest)
  const spire=new T.Mesh(new T.ConeGeometry(5,30,8),ivory);spire.position.set(0,TOP+177,-23);root.add(spire)
  const orb=new T.Mesh(new T.SphereGeometry(1.6,20,14),silver);orb.position.set(0,TOP+194,-23);root.add(orb)
@@ -45,10 +56,19 @@ export function herotower(scene,world,opts={}){
  const F=v(-11,0,12)
  K.cyl(4,4.2,.55,stone,F.clone().setY(.27),{id:'fountain',kind:'prop',seg:32});const water=K.mesh(new T.CircleGeometry(3.7,32),toon({color:'#7aa6d0',rim:.5,rimColor:'#ffffff'}),F.clone().setY(.5),{rot:[-Math.PI/2,0,0],cast:false})
  K.cyl(.4,.6,2.4,stone,F.clone().setY(1.2),{seg:12});const jet=K.mesh(new T.CylinderGeometry(.06,.2,1.6,10,1,true),toon({color:'#bcd8ff',transparent:true,opacity:.75}),F.clone().setY(3.2),{cast:false})
- const SP=v(10,0,10);K.box([2,2,2],ivory,SP.clone().setY(1),{id:'plinth',kind:'prop'})
- const stM=toon({color:'#9aa0a8',rim:.4});const st=new T.Group();st.position.copy(SP).setY(2);root.add(st)
- for(const[g,p,s]of[[new T.CapsuleGeometry(.3,1.1,4,10),[0,1.1,0]],[new T.SphereGeometry(.28,14,10),[0,2.15,0]],[new T.CapsuleGeometry(.12,.8,3,8),[.45,1.9,0],[0,0,-2.4]],[new T.CapsuleGeometry(.12,.8,3,8),[-.4,1.2,0],[0,0,.2]],[new T.CapsuleGeometry(.14,.9,3,8),[.15,.45,0]],[new T.CapsuleGeometry(.14,.9,3,8),[-.15,.45,0]]]){const m=new T.Mesh(g,stM);m.position.set(...p);if(s)m.rotation.set(...s);m.castShadow=true;st.add(m)}
- const capeG=new T.PlaneGeometry(1,1.8,8,12);capeG.translate(0,-.9,0);const cape=new T.Mesh(capeG,toon({color:'#7a2a2a',side:T.DoubleSide}));cape.position.set(0,1.75,-.3);st.add(cape);const capeBase=capeG.attributes.position.array.slice()
+ const SP=v(10,0,10);K.box([2,2,2],ivory,SP.clone().setY(1.05),{id:'plinth',kind:'prop'})
+ // the statue: a real sculpted figure (an extras body in stone, 3 m tall), heroic pose (fist raised), a cloth cape on its
+ // shoulders; plinth with a base moulding, a cornice and a bronze plaque
+ K.box([2.3,.25,2.3],ivory,SP.clone().setY(.12),{cast:false});K.box([2.2,.18,2.2],ivory,SP.clone().setY(2.06),{cast:false})
+ K.mesh(new T.PlaneGeometry(1,.5),toon({map:paint(256,128,o.seed+6,(g,w,h)=>{g.fillStyle='#7a5a2a';g.fillRect(0,0,w,h);g.strokeStyle='#c9a25a';g.lineWidth=6;g.strokeRect(6,6,w-12,h-12);g.fillStyle='#e9d29a';g.font='bold 26px serif';g.textAlign='center';g.fillText('TO THOSE',w/2,56);g.fillText('WHO PROTECT US',w/2,92)},{repeat:false}),rim:.5}),SP.clone().add(v(0,1.1,1.005)),{cast:false})
+ const statue=createExtra(root,{preset:9,seed:77,height:3.0});const stoneCel=cel({lit:'#c2c6cc',shade:'#5e626e'})
+ statue.H.root.traverse(m=>{if(m.isMesh&&m.material&&m.material.uniforms&&m.material.uniforms.lit)m.material=stoneCel;else if(m.isMesh&&m.material&&m.material.isMeshBasicMaterial)m.material=new T.MeshBasicMaterial({color:'#4a4e58'})})
+ for(const k in statue.props)if(statue.props[k]&&statue.props[k].visible!==undefined)statue.props[k].visible=false
+ const stPose=t=>statue.act('cheer',2.15,{x:SP.x,z:SP.z,yaw:0,floor:2.15,k:.6},null)
+ stPose(0)
+ const headP=statue.H.last().proxies.find(p=>p.name==='head').p
+ const st=new T.Group();st.position.copy(headP).add(v(0,-.55,-.28));root.add(st)
+ const capeG=new T.PlaneGeometry(1.4,2.4,10,14);capeG.translate(0,-1.2,0);const cape=new T.Mesh(capeG,toon({color:'#7a2a2a',side:T.DoubleSide}));cape.position.set(0,0,0);st.add(cape);const capeBase=capeG.attributes.position.array.slice()
  for(const x of[-20,20])K.box([3,.45,.7],toon({map:TEX.wood(o.seed+3,'#6a4a30')}),v(x,.3,18),{id:'bench'+x,kind:'furniture'})
  const guide=new T.Group();guide.position.set(4,0,16);root.add(guide);K.cyl(.02,.02,2.6,silver,v(4,1.3,16),{seg:6})
  const gf=new T.Mesh(new T.PlaneGeometry(.6,.4,6,2),toon({color:'#e2462a',side:T.DoubleSide}));gf.geometry.translate(.3,0,0);gf.position.set(4,2.45,16);root.add(gf);const gfBase=gf.geometry.attributes.position.array.slice()
@@ -68,7 +88,7 @@ export function herotower(scene,world,opts={}){
  let scatter=0;const M=new T.Matrix4(),Q=new T.Quaternion()
  function update(t,cam){
   for(const b of banners){const p=b.m.geometry.attributes.position,s=b.base;for(let i=0;i<p.count;i++){const y=s[i*3+1],k=-y/b.h;p.setZ(i,(Math.sin(t*2.4+y*.9+b.ph)*.25+.08*Math.sin(t*5+y*3))*k)}p.needsUpdate=true}
-  {const p=cape.geometry.attributes.position;for(let i=0;i<p.count;i++){const y=capeBase[i*3+1],x=capeBase[i*3],k=-y/1.8;p.setZ(i,-(.35+.2*Math.sin(t*3+y*2+x))*k*k);p.setX(i,x+.1*Math.sin(t*2.5+y*1.5)*k)}p.needsUpdate=true}
+  {const p=cape.geometry.attributes.position;for(let i=0;i<p.count;i++){const y=capeBase[i*3+1],x=capeBase[i*3],k=-y/2.4;p.setZ(i,-(.35+.2*Math.sin(t*3+y*2+x))*k*k);p.setX(i,x+.1*Math.sin(t*2.5+y*1.5)*k)}p.needsUpdate=true}
   {const p=gf.geometry.attributes.position;for(let i=0;i<p.count;i++){const x=gfBase[i*3];p.setZ(i,Math.sin(t*6-x*8)*.06*x/.6)}p.needsUpdate=true}
   for(const b of blds)b.update(t)
   jet.scale.y=1+.08*noise1(t*3,2)

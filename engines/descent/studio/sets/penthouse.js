@@ -66,10 +66,27 @@ export function penthouse(scene,world,opts={}){
   K.mesh(new T.CylinderGeometry(.12,.16,.3,16,1,true),emit('#ffe2c0',.9),BED.clone().add(v(s,.72,-.9)),{cast:false})}
  const CH=v(2.4,0,-.6)
  K.box([.75,.42,.7],toon({color:'#5a4a40'}),CH.clone().add(v(0,.21,0)),{id:'chair',kind:'furniture'});K.box([.75,.6,.12],toon({color:'#5a4a40'}),CH.clone().add(v(0,.72,-.3)))
- const coat=new T.Group();coat.position.copy(CH).add(v(0,.45,.0));root.add(coat)
- const coatM=toon({color:'#2b2b33',rim:.4,rimColor:'#ffd9b0'}),lin=toon({color:'#5a1a2a',side:T.DoubleSide})
- const c1=new T.Mesh(new T.BoxGeometry(.8,.08,.7),coatM);coat.add(c1);const c2=new T.Mesh(new T.BoxGeometry(.7,.6,.06),coatM);c2.position.set(0,.3,-.33);coat.add(c2)
- const c3=new T.Mesh(new T.PlaneGeometry(.5,.55),lin);c3.position.set(.05,-.25,.36);coat.add(c3);const c4=new T.Mesh(new T.BoxGeometry(.6,.5,.05),coatM);c4.position.set(-.05,-.22,.38);c4.rotation.x=.15;coat.add(c4)
+ // Vale's long coat thrown over the chair: one cloth sheet draped over the back rest, the seat and down the front,
+ // charcoal outside, wine satin lining inside (two-sided), sleeves hanging, the collar standing, a pocket with the note's corner
+ const coat=new T.Group();coat.position.copy(CH);root.add(coat)
+ const coatM=toon({color:'#2b2b33',rim:.45,rimColor:'#ffd9b0'}),lin=toon({color:'#6a1e30',rim:.6,rimColor:'#ffb0c0',side:T.BackSide})
+ const drape=(u,w)=>{   // u: 0 = hem at the back (floor), 1 = hem at the front; w: -1..1 across. returns local point over the chair
+  const L=2.1,s=u*L,x=w*.42*(1+.12*Math.sin(u*9+w*2))
+  if(s<.55)return v(x,.12+s*1.25,-.36-.05*Math.sin(s*6))                            // hanging down behind the back rest
+  if(s<.85){const k=(s-.55)/.3;return v(x,.82+.08*Math.sin(Math.PI*k),-.36+.36*k)} // over the top of the back rest
+  if(s<1.15){const k=(s-.85)/.3;return v(x,.82-.36*k,-.02+.02*k)}                 // down the inside of the back rest
+  if(s<1.6){const k=(s-1.15)/.45;return v(x,.47+.015*Math.sin(k*12+w*5),.0+.36*k)} // across the seat, soft folds
+  const k=(s-1.6)/.5;return v(x*(1+.15*k),.47-.42*k*k-.0*k,.36+.06*k+.03*Math.sin(w*7))}   // falling off the front edge
+ const U=40,Wn=12,pos=[],idx=[],uv=[]
+ for(let j=0;j<=U;j++)for(let i=0;i<=Wn;i++){const p=drape(j/U,i/Wn*2-1);pos.push(p.x,p.y,p.z);uv.push(i/Wn,j/U)}
+ for(let j=0;j<U;j++)for(let i=0;i<Wn;i++){const a=j*(Wn+1)+i,b=a+1,c=a+Wn+1,d=c+1;idx.push(a,c,b,b,c,d)}
+ const cg=new T.BufferGeometry();cg.setAttribute('position',new T.Float32BufferAttribute(pos,3));cg.setAttribute('uv',new T.Float32BufferAttribute(uv,2));cg.setIndex(idx);cg.computeVertexNormals()
+ for(const m of[coatM,lin]){const x=new T.Mesh(cg,m);x.castShadow=true;x.receiveShadow=true;coat.add(x)}
+ for(const sgn of[-1,1]){const c=new T.CatmullRomCurve3([v(sgn*.4,.84,-.3),v(sgn*.5,.6,-.42),v(sgn*.52,.3,-.44),v(sgn*.5,.12,-.4)]);const sl=new T.Mesh(new T.TubeGeometry(c,16,.065,10,false),coatM);sl.castShadow=true;coat.add(sl)
+  const cuff=new T.Mesh(new T.TorusGeometry(.065,.012,6,14),coatM);cuff.position.copy(c.getPoint(1));cuff.rotation.x=Math.PI/2;coat.add(cuff)}
+ const collar=new T.Mesh(new T.CylinderGeometry(.2,.22,.12,16,1,true,Math.PI*.2,Math.PI*1.6),coatM);collar.material.side=T.DoubleSide;collar.position.set(0,.93,-.32);collar.rotation.x=-.3;coat.add(collar)
+ const pocket=new T.Mesh(new T.BoxGeometry(.22,.04,.012),coatM);pocket.position.set(.18,.42,.66);pocket.rotation.x=-1.2;coat.add(pocket)
+ const corner=new T.Mesh(new T.PlaneGeometry(.06,.04),toon({color:'#e9e2cf',side:T.DoubleSide}));corner.position.set(.2,.45,.64);corner.rotation.set(-1.1,.2,.3);coat.add(corner)
  K.mesh(new T.PlaneGeometry(3.2,2.4),toon({map:TEX.rug(o.seed+12,'#3a2a3a','#b9a27a','#1d2433')}),v(-.6,.01,.8),{rot:[-Math.PI/2,0,0],cast:false})
  K.box([3,.5,.45],toon({map:TEX.wood(o.seed+13,'#2a2020')}),v(-1.5,.25,-Z+.3),{id:'cabinet',kind:'furniture'})
  K.mesh(new T.PlaneGeometry(1.4,1),toon({map:TEX.poster(o.seed+14,1)}),v(-X+.02,1.8,.4),{rot:[0,Math.PI/2,0],cast:false})
@@ -105,7 +122,7 @@ export function penthouse(scene,world,opts={}){
   strip.material.color.set('#ffd9a8').multiplyScalar(1.5*(1+.02*noise1(t*9,3)))
  }
  return {root,lights,sheet,coat,mirror,
-  anchors:{bed:BED.clone(),bedSit:BED.clone().add(v(0,.5,.4)),bedSide:BED.clone().add(v(1.3,0,.6)),glass:v(0,1.6,Z-.6),chair:CH.clone(),coatPocket:CH.clone().add(v(.1,.3,.4)),bathDoor:v(X,0,-1.75),mirror:MP.clone(),mirrorStand:MP.clone().setY(0).add(v(0,0,1.05))},
+  anchors:{bed:BED.clone(),bedSit:BED.clone().add(v(0,.5,.4)),bedSide:BED.clone().add(v(1.3,0,.6)),glass:v(0,1.6,Z-.6),chair:CH.clone(),coatPocket:CH.clone().add(v(.18,.42,.66)),bathDoor:v(X,0,-1.75),mirror:MP.clone(),mirrorStand:MP.clone().setY(0).add(v(0,0,1.05))},
   walkable:{min:v(-3.5,0,-.2),max:v(7.6,0,2.8)},
   set(p){if(p.float!=null)floatK=p.float},update}
 }
