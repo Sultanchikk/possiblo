@@ -18,29 +18,24 @@ import * as VB from '../fx/vbfx.js'
 import {sweep} from '../qa.js'
 
 // ---- edit: shots (chunk time) ----
-const SHOTS=[['s001',0,1.05,'wide','Cold open: the ice fist hits the shell, the skid'],['s002',1.05,3.96,'wide','Live drone wide: 50,000 watching'],
- ['s003',3.96,4.31,'medium','Two fingers flick, cars rise'],['s003b',4.31,4.66,'wide','Lightning cuts the cars'],['s004',4.66,6.16,'wide','Halves crash past, Vale lowers his hand'],
- ['s005',6.16,6.51,'medium','Speed insert: Alden dives with the fire fist'],['s005b',6.51,6.86,'medium','Fire punch on the shell, thrown back'],
- ['s006',6.86,11.15,'wide','Plank flight through the fountain, Alden and his powers'],['s007',11.15,12.55,'wide','Alden lands on the wall, tears the screen'],
- ['s008',12.55,14.05,'wide','The screen overhead, over the crowd'],['s009',14.05,15.55,'close','The screen with your face, hurled'],
- ['s010',15.55,16.6,'wide','Reverse low: the screen spins at us'],['s011',16.6,18.1,'wide','The crowd behind him'],['s012',18.1,19.6,'close','Reaction: jaw sets, one finger'],
- ['s013',19.6,21.0,'wide','Freeze: one finger under twenty tonnes'],['s014',21.0,22.5,'wide','Bullet-time arc, odometer 20 t'],['s015',22.5,24.0,'insert','The fingertip, cracks, ring of drops'],
- ['s016',24.0,25.5,'medium','Pull out, chalk arrows to one point, freeze releases'],['s017',25.5,26.2,'insert','Knees tremble, paving cracks'],
- ['s018',26.2,27.89,'medium','Knees give with each heartbeat'],['s019',27.89,29.86,'medium','Chalk stopwatch 3:00'],['s020',29.86,31.56,'close','The hand shakes, the shell stutters'],
- ['s021',31.56,36.55,'wide','The crowd cheers Alden: his public image'],['s022',36.55,37.95,'medium','Whip-pan up to Alden smiling for the drones'],
- ['s023',37.95,40.12,'medium','Drone POV locks on Vale'],['s024',40.12,41.52,'insert','Street screen: most dangerous man alive'],['s025',41.52,43.02,'wide','Every screen shows his face'],
- ['s026',43.02,44.52,'close','He breathes through his teeth'],['s027',44.52,46.02,'insert','His eyes: the cracked screen reflected'],['s028',46.02,47.86,'close','He looks at his own hand'],
- ['s029',47.86,49.71,'close','Goodnight, Dorian.'],['s030',49.71,51.1,'wide','VHS rewind']]
-const DUR=51.1,FPS=30
-const FREEZE0=19.6,FREEZE1=24.75,HOLD=FREEZE1-FREEZE0
-// story clock
-const STOPS=[[.15,.1],[6.6,.1]]   // hit-stops: the world holds for 3 frames, then catches up over 0.6 s
-function story(t){
- if(t<FREEZE0){let s=t;for(const [a,d] of STOPS){if(t>=a&&t<a+d)s-=t-a;else if(t>=a+d)s-=d*(1-smoother(t,a+d,a+d+.6))}return s}
+import {SHOTS as ALL} from './data/vb_c01_shots.js'
+const SHOTS=ALL.slice(0,ALL.findIndex(x=>x[0]==='s031')).map(([n,a,b,type,reason])=>[n,a,b,type||'wide',reason||n])
+const TS=n=>SHOTS.find(x=>x[0]===n)[1],TE=n=>SHOTS.find(x=>x[0]===n)[2],inS=(t,n)=>t>=TS(n)&&t<TE(n)
+const DUR=TE('s030'),FPS=30
+const FREEZE0=19.6,FREEZE1=24.75,HOLD=FREEZE1-FREEZE0   // story-time freeze (old clock)
+const OFF=TS('s007')-11.15,EF0=FREEZE0+OFF,EF1=FREEZE1+OFF   // edit times of the freeze
+// the fight (s001-s006, user 2026-12-19: slower, every power seen close): edit time -> story time keys, with holds on the hits
+const WARP=[[0,-2.6],[TS('s001b'),-1.3],[TS('s001c'),-.75],[TS('s001d'),0],[TS('s001d')+.3,.15],[TS('s001d')+.45,.15],[TS('s001e'),.35],[TS('s002'),1.05],[TS('s003'),3.6],[TS('s003b'),4.05],[TS('s003c'),4.4],[TS('s003d'),4.44],[TS('s004'),4.66],[TS('s005'),5.9],[TS('s005b'),6.16],[TS('s005c'),6.5],[TS('s005d'),6.57],[TS('s005d')+.24,6.6],[TS('s005d')+.39,6.6],[TS('s005e'),6.85],[TS('s006'),7.15],[TS('s007'),11.15]]
+function warp(t){for(let i=0;i<WARP.length-1;i++){const [a,x]=WARP[i],[b,y]=WARP[i+1];if(t<b)return x+(y-x)*sat((t-a)/(b-a))}return 11.15}
+const editOf=st=>{for(let i=0;i<WARP.length-1;i++){const [a,x]=WARP[i],[b,y]=WARP[i+1];if(st>=x&&st<=y&&y>x)return a+(b-a)*(st-x)/(y-x)}return 0}
+const EDIT_ICE=editOf(.15),EDIT_PUNCH=editOf(6.6),EDIT_LAND=editOf(8),EDIT_CRASH=editOf(5.05)
+function storyOld(t){
+ if(t<FREEZE0)return t
  if(t<FREEZE1)return FREEZE0+(t-FREEZE0)*.004
  if(t<49.71)return t-HOLD
  const k=smoother(t,49.71,51.1);return mix(49.71-HOLD,.4,k)}
-const frozen=t=>t>=FREEZE0&&t<FREEZE1
+function story(t){return t<TS('s007')?warp(t):storyOld(t-OFF)}
+const frozen=t=>t>=EF0&&t<EF1
 
 // ---- geography (plaza metres) ----
 const X=-3.5,SKID0=-19,SKID1=-10.5,LAND=8,CATCH=15.5
@@ -49,7 +44,7 @@ const ease=(t,a,b)=>smoother(t,a,b)
 
 export function build(canvas){
  const S=studio(canvas,{fov:40,samples:4,shadows:true,near:.08,far:900}),world=new World()
- const BIG=[{t:.15,p:v(X,1.55,SKID0-.75),size:1.7,seed:1,light:1200},{t:6.6,p:v(X,1.5,SKID1-.78),size:1.9,seed:2,light:1500},{t:8.0,p:v(X,.4,LAND),size:1.1,seed:3,light:500},{t:FREEZE0,p:v(X,2.55,CATCH),size:.9,seed:4,light:700}]
+ const BIG=[{t:EDIT_ICE,p:v(X,1.55,SKID0-.75),size:1.7,seed:1,light:1200},{t:EDIT_PUNCH,p:v(X,1.5,SKID1-.78),size:1.9,seed:2,light:1500},{t:EDIT_LAND,p:v(X,.4,LAND),size:1.1,seed:3,light:500},{t:EF0,p:v(X,2.55,CATCH),size:.9,seed:4,light:700}]
  S.renderer.localClippingEnabled=true
  S.scene.background=new T.Color('#070a14')
  const SET=plaza(S.scene,world,{seed:808,camera:S.cam})
@@ -67,9 +62,9 @@ export function build(canvas){
  const dustLand=FX.dustBurst(S.scene,{origin:v(X,0,LAND),radius:1.8,count:40,seed:12,color:'#6d7488'})
  const dustFeet=FX.dustBurst(S.scene,{origin:v(X,0,CATCH),radius:.9,count:26,seed:13,color:'#6d7488'})
  const carSparks=FX.sparks(S.scene,{origin:v(-8,.2,-20),count:70,dir:v(0,1,.5),cone:.9,speed:6,seed:15})
- const fistFire=FX.fire(S.scene,{origin:v(),size:.35,seed:21}),handFire=FX.fire(S.scene,{origin:v(),size:.22,seed:22})
+ const fistFire=FX.fire(S.scene,{origin:v(),size:.55,seed:21}),handFire=FX.fire(S.scene,{origin:v(),size:.22,seed:22})
  const frost=FX.smokePuffs(S.scene,{origin:v(X,1.4,-18),count:22,duration:1.6,spread:1.4,rise:.3,seed:23,colors:['#eef8ff','#bcd6ea','#8aa4c4'],heat:0})
- const handIce=VB.iceFist(S.scene,{seed:44})
+ const handIce=VB.iceFist(S.scene,{seed:44}),frostHand=FX.smokePuffs(S.scene,{origin:v(),count:22,duration:2.6,spread:.5,rise:.05,scale:.35,seed:24,colors:['#f2fbff','#c4def0','#8fb0d0'],heat:0})
  // car halves: each liftable car is rebuilt as two halves cut at its middle (boxes spanning the cut are split)
  const halves=SET.cars.map((c,ci)=>{const hs=[-1,1].map(s=>{const g=new T.Group();S.scene.add(g)
    c.root.traverse(m=>{if(!m.isMesh||m===c.root)return;const geo=m.geometry,p=m.position.clone(),P=geo.parameters||{}
@@ -104,7 +99,10 @@ export function build(canvas){
   let x=X,z=SKID0,yaw=Math.PI,dip=0,lean=0,face={}
   let P
   const R=(P,lx,ly,lz)=>v(lx,ly,lz).applyAxisAngle(v(0,1,0),P.yaw).add(P.root)
-  if(st<1.05){ // brace, hit at .15, skid back to SKID1 on the heels
+  if(st<-.75){ // waits, looks up; arms come up as the ice fist forms
+   P=stand(x,z,yaw,st,{face:{shock:ease(st,-1.25,-.95)*.7,strain:ease(st,-1.0,-.8)}});const k=ease(st,-1.2,-.8)
+   P.handL.p=R(P,mix(-.31,-.1,k),mix(-.27,.42,k),mix(.03,.32,k));P.handR.p=R(P,mix(.31,.12,k),mix(-.27,.48,k),mix(.03,.3,k));P.handL.curl=P.handR.curl=mix(.3,.9,k);P.handL.angle=-1.2*k;P.handR.angle=1.2*k;dip=.12*k}
+  else if(st<1.05){ // brace, hit at .15, skid back to SKID1 on the heels
    const k=1-(1-sat((st-.15)/.85))**2.4;z=mix(SKID0,SKID1,st<.15?0:k)
    P=stand(x,z,yaw,st,{face:{strain:1,squint:.4}});dip=.24;lean=.18
    P.handL.p=R(P,-.1,.42,.32);P.handR.p=R(P,.12,.48,.3);P.handL.curl=P.handR.curl=.9;P.handL.angle=-1.2;P.handR.angle=1.2
@@ -148,8 +146,10 @@ export function build(canvas){
  function aldenPose(st){
   const look=v(X,1.6,st<10?mix(SKID1,CATCH,ease(st,6.8,9)):CATCH)
   let P
-  if(st<6.16){const k=ease(st,0,.25);P=floatPose(ALDEN0,-2.9,st,{smile:.7});const R=(lx,ly,lz)=>v(lx,ly,lz).applyAxisAngle(v(0,1,0),P.yaw).add(P.root)
-   const cast=st<.6?1:ease(st,4.2,4.35)*(1-ease(st,4.7,5.2));P.handR.p=R(.22,mix(-.25,.45,cast),mix(.05,.55,cast));P.handR.curl=.1;P.handR.angle=1.6*cast}
+  if(st<6.16){P=floatPose(ALDEN0,Math.atan2(X-ALDEN0.x,SKID0-ALDEN0.z),st,{smile:st<-1?.2:.7,cold:st<-1?.8:0});const R=(lx,ly,lz)=>v(lx,ly,lz).applyAxisAngle(v(0,1,0),P.yaw).add(P.root)
+   const cast=st<.6?ease(st,-2.6,-2.0):ease(st,4.2,4.35)*(1-ease(st,4.7,5.2));const fire=ease(st,5.9,6.05),dV=v(X,1.6,SKID0).sub(P.root).normalize(),side=v(dV.z,0,-dV.x).normalize()
+   const dV2=v(dV.x,dV.y*.3,dV.z).normalize(),reach=P.root.clone().add(v(0,.52,0)).addScaledVector(side,-.14).addScaledVector(dV2,.8),rest=R(.27,-.25,.05),fist=R(.24,.3,.38)
+   P.handR.p=rest.clone().lerp(reach,cast).lerp(fist,fire);P.handR.curl=fire?1:.05;P.handR.angle=1.6*cast}
   else if(st<6.75){ // dive with the fire fist
    const k=ease(st,6.16,6.6),p=ALDEN0.clone().lerp(v(X+.1,1.0,SKID1-1.25),k);P=floatPose(p,Math.atan2(X-p.x,SKID1-p.z),st,{angry:.3});P.lean=.5*k
    const R=(lx,ly,lz)=>v(lx,ly,lz).applyAxisAngle(v(0,1,0),P.yaw).add(P.root);P.handR.p=R(.18,.42,.55);P.handR.curl=1}
@@ -177,14 +177,27 @@ export function build(canvas){
  const head=()=>vale.head.getWorldPosition(v()),aHead=()=>alden.head.getWorldPosition(v())
  const sh=(n,o)=>{const s=SHOTS.find(x=>x[0]===n);return {name:n,t0:s[1],t1:s[2],drift:.02,...o}}
  const V=(st)=>{const P=valePose(st,st);return P.root.clone()}
+ const iceAt=st=>{const hp=alden.last().proxies?.find(p=>p.name==='handR')?.p||ALDEN0.clone(),d=v(X,1.5,SKID0).sub(hp).normalize(),d2=v(d.x,d.y*.3,d.z).normalize(),palm=hp.clone().addScaledVector(d2,1.4)
+  if(st<-.75)return {p:palm,d,grow:ease(st,-2.6,-1.5)};const tgt=v(X,1.5,SKID0-1.6);if(st<0){const k=ease(st,-.75,0);return {p:palm.clone().lerp(tgt,k*k),d,grow:1}}return {p:tgt.clone().add(v(0,0,.7*sat(st/.15))),d,grow:1}}
+ const vHand=()=>vale.last().proxies?.find(p=>p.name==='handR')?.p||v(X,1.4,SKID1),aHand=()=>alden.last().proxies?.find(p=>p.name==='handR')?.p||ALDEN0.clone()
+ const toV=()=>v(X,1.6,SKID0).sub(ALDEN0).normalize(),toH=()=>{const d=toV();d.y=0;return d.normalize()},sideH=()=>{const d=toH();return v(d.z,0,-d.x)}
  const shots=[
-  sh('s001',{lens:24,pos:u=>v(X-4.6,.6,mix(SKID0,SKID1,1-(1-u)**2)+1.2),aim:u=>v(X,1.1,mix(SKID0,SKID1,1-(1-u)**2)-1.2),ease:'lin',focus:v(X,1,-15),aperture:.004}),
+  sh('s001',{lens:32,pos:u=>aHead().addScaledVector(sideH(),5.0-.8*u).addScaledVector(toH(),2.2).add(v(0,-.8,0)),aim:()=>aHead().lerp(iceAt(story(0)).p,.5),ease:'inout',aperture:.006,clamp:false,roll:.04}),
+  sh('s001b',{lens:50,pos:u=>head().add(v(.45,-.15,-1.15+.1*u)),aim:()=>head().add(v(0,.05,0)),aperture:.012,minDist:.5}),
+  sh('s001c',{lens:28,pos:u=>{const c=iceAt(story(TS('s001c')+u*(TE('s001c')-TS('s001c'))));return c.p.clone().addScaledVector(c.d,-3.4).add(v(.6,.6,0))},aim:()=>v(X,1.4,SKID0),ease:'lin',aperture:.004,clamp:false}),
+  sh('s001d',{lens:35,pos:u=>v(X+2.4,1.1,SKID0-.9+.15*u),aim:v(X,1.55,SKID0-.5),roll:-.12,aperture:.008,focus:v(X,1.6,SKID0)}),
+  sh('s003',{lens:35,pos:u=>v(X-1.3,1.2,SKID1-1.9+.2*u),aim:()=>v(X-.3,1.35,SKID1-.3),ease:'lin',aperture:.01,clamp:false}),
+  sh('s003c',{lens:40,pos:u=>aHead().addScaledVector(toH(),2.6-.3*u).addScaledVector(sideH(),-.9).add(v(0,-.25,0)),aim:()=>aHand().clone().lerp(aHead(),.5),aperture:.01,clamp:false}),
+  sh('s005',{lens:35,pos:u=>aHead().addScaledVector(toH(),3.0-.4*u).addScaledVector(sideH(),1.0).add(v(0,-.3,0)),aim:()=>aHand().clone().lerp(aHead(),.55),aperture:.01,clamp:false}),
+  sh('s005c',{lens:50,pos:u=>head().add(v(-.4,-.1,-1.1+.08*u)),aim:()=>head().add(v(0,.06,0)),aperture:.012,minDist:.5}),
+  sh('s005e',{lens:28,pos:v(X-8,1.5,SKID1+2.5),aim:u=>v(X,1.8,mix(SKID1+.5,SKID1+4,u)),ease:'lin',aperture:.004}),
+  sh('s001e',{lens:24,pos:u=>v(X-4.6,.6,mix(SKID0,SKID1,1-(1-u)**2)+1.2),aim:u=>v(X,1.1,mix(SKID0,SKID1,1-(1-u)**2)-1.2),ease:'lin',focus:v(X,1,-15),aperture:.004}),
   sh('s002',{lens:18,pos:[[0,v(X+9,6,4)],[1,v(X+14,15,16)]],aim:[[0,v(X-1,3,-14)],[1,v(X-2,6,-22)]],focus:v(X,1,SKID1),aperture:.002}),
-  sh('s003',{lens:35,pos:v(X+1.6,.9,SKID1+2.4),aim:v(X-3,2.6,SKID1-12),focus:v(X,1.6,SKID1),aperture:.02,drift:.01}),
-  sh('s003b',{lens:24,pos:v(X+3,1.4,SKID1+3),aim:[[0,v(-9,4,-26)],[1,v(2,11,-25)]],ease:'in',focus:v(-6,8,-26),aperture:.004}),
+  sh('s003b',{lens:35,pos:v(X+1.6,.9,SKID1+2.4),aim:v(X-3,2.6,SKID1-12),focus:v(X,1.6,SKID1),aperture:.02,drift:.01}),
+  sh('s003d',{lens:24,pos:v(X+3,1.4,SKID1+3),aim:[[0,v(-9,4,-26)],[1,v(2,11,-25)]],ease:'in',focus:v(-6,8,-26),aperture:.004}),
   sh('s004',{lens:20,pos:v(X-5,1.2,SKID1+2),aim:v(X+1,2.4,SKID1-7),focus:v(X,1.4,SKID1),aperture:.006}),
-  sh('s005',{lens:50,pos:u=>{const a=aldenPose(mix(6.16,6.5,u)).root;return a.clone().add(v(1.2,.4,3.2))},aim:u=>aldenPose(mix(6.16,6.5,u)).root.clone().add(v(0,.3,0)),ease:'lin',aperture:.03,clamp:false}),
-  sh('s005b',{lens:35,pos:v(X-5.2,1.4,SKID1-.6),aim:v(X,1.4,SKID1-.6),focus:v(X,1.4,SKID1-.6),aperture:.02}),
+  sh('s005b',{lens:50,pos:u=>{const a=aldenPose(mix(6.16,6.5,u)).root;return a.clone().add(v(1.2,.4,3.2))},aim:u=>aldenPose(mix(6.16,6.5,u)).root.clone().add(v(0,.3,0)),ease:'lin',aperture:.03,clamp:false}),
+  sh('s005d',{lens:35,pos:v(X-5.2,1.4,SKID1-.6),aim:v(X,1.4,SKID1-.6),focus:v(X,1.4,SKID1-.6),aperture:.02}),
   sh('s006',{lens:28,pos:[[0,v(X-8,1.6,-4)],[.45,v(X-9,1.8,4)],[1,v(X-10,3.5,8)]],aim:[[0,v(X,1.5,-4)],[.4,v(X,1.4,8)],[.65,v(X,1.6,12)],[1,v(4,14,-12)]],focus:v(X,1.5,0),aperture:.008}),
   sh('s007',{lens:28,pos:[[0,v(17,15,-27)],[1,v(16.5,16.5,-28)]],aim:[[0,v(12.5,18.5,-35)],[1,v(10,20,-35)]],focus:v(11,20,-35),aperture:.002,clamp:false}),
   sh('s008',{lens:24,pos:[[0,v(-2,2.2,20.5)],[1,v(-1.5,2.6,17.5)]],aim:[[0,v(0,22,-26)],[1,v(0,26,-26)]],focus:v(0,26,-26),aperture:.003}),
@@ -211,13 +224,13 @@ export function build(canvas){
   sh('s029',{lens:50,pos:u=>aHead().add(v(-.4,-.1,1.1-.15*u)),aim:()=>aHead(),ease:'lin',aperture:.05,minDist:.5,clamp:false}),
   sh('s030',{lens:24,pos:v(X+9,4,CATCH-14),aim:v(X,6,-10),focus:v(0,8,-10),aperture:.002}),
  ]
- const impacts=[{t:.15,amp:.25},{t:5.05,amp:.15},{t:6.6,amp:.3},{t:8.0,amp:.2},{t:FREEZE0,amp:.12},{t:FREEZE1+1.6,amp:.05}]
+ const impacts=[{t:EDIT_ICE,amp:.25},{t:EDIT_CRASH,amp:.15},{t:EDIT_PUNCH,amp:.3},{t:EDIT_LAND,amp:.2},{t:EF0,amp:.12},{t:EF1+1.6,amp:.05}]
  const cam=rig(S,world,shots,{impacts,avoid:()=>[...vale.last().proxies,...alden.last().proxies]})
 
  // ---------------- animate one moment ----------------
  const tmp=v()
  function animate(t){
-  const st=story(t),sd=frozen(t)?FREEZE0+(t-FREEZE0)*.02:st   // frozen: background life drifts a hair
+  const st=story(t),sd=frozen(t)?FREEZE0+(t-EF0)*.02:st   // frozen: background life drifts a hair
   // screen
   const ss=screenState(st);scr.brightness=st>FREEZE0-.5?.45:st>12.6?.75:1;scr.root.position.copy(ss.p);scr.root.rotation.set(ss.rx,ss.ry,0);scr.torn(ss.torn);scr.crack(ss.crack,.5,.5)
   // cars: rise 3.96-4.45 toward Alden, cut at 4.45-4.55, halves tumble and crash by 5.05
@@ -232,14 +245,15 @@ export function build(canvas){
   // Vale and Alden
   const VP=valePose(st,t),AP=aldenPose(st)
   aimHead(VP,st<10?aHead():st<19?(st>16.8&&st<17.5?v(X,1.6,CATCH+6):scr.root.position.clone()):TIP.clone().add(v(0,.5,0)),.85)
-  if(t>=46.02&&t<47.86)aimHead(VP,TIP.clone().add(v(0,-.15,0)),1)   // s028: looks at his own hand
+  if(inS(t,'s028'))aimHead(VP,TIP.clone().add(v(0,-.15,0)),1)   // s028: looks at his own hand
   vale.pose(VP,world);alden.pose(AP,world)
   // shell: on through the fight; ripples from the hits; flickers when tired (s020)
   const center=vale.spine.getWorldPosition(tmp).clone().add(v(0,.25,0)),hits=[{p:center.clone().add(v(0,.3,-.7)),t:.15},{p:center.clone().add(v(0,.35,-.7)),t:6.6},{p:TIP.clone(),t:FREEZE0}]
-  const on=st<1.4||(st>6.45&&st<8.4)||(st>FREEZE0-.05)?1:0,flick=(t>30.4&&t<30.47)?1:0
-  shellV.update(sd,center,1.25,hits.filter(h=>Math.abs(st-h.t)<.7),on*(t>=22.5&&t<24?0:st>FREEZE0+.6?.25:1),flick)
+  const on=st<1.4||(st>6.45&&st<8.4)||(st>FREEZE0-.05)?1:0,flick=(t>TS('s020')+.54&&t<TS('s020')+.61)?1:0
+  shellV.update(sd,center,1.25,hits.filter(h=>Math.abs(st-h.t)<.7),on*(inS(t,'s015')?0:st>FREEZE0+.6?.25:1),flick)
   // ice fist: 1 m from him at frame 0, contact .15, shatters
-  ice.set(v(X,1.5,SKID0-1.6+.7*sat(st/.15)),v(0,0,1),st<.8?1.5:0,st,sat((st-.15)/.45),1)
+  {const c=iceAt(st);ice.set(c.p,c.d,st<.8?(st<-.75?.3+.45*c.grow:mix(.75,1.5,ease(st,-.75,-.3))):0,st,sat((st-.15)/.45),c.grow)}
+  {const hp=iceAt(st).p,on=st>-2.6&&st<-.6;frostHand.root.visible=on;frostHand.root.position.copy(hp);frostHand.update(st+2.6,S.cam)}
   iceShards.update(st,v(X,1.4,SKID0-.9));frost.update(st,S.cam)
   frost.root.position.set(0,0,0)
   // skid: trenches, heel sparks, dust
@@ -249,24 +263,25 @@ export function build(canvas){
   deb[0].update(st,v(X,.2,SKID0+.4),.15);deb[1].update(st,v(-6,.4,-14),5.05);deb[2].update(st,v(X,.05,CATCH),FREEZE0+1.6)
   carSparks.update(st-5.0)
   // lightning: three arcs from Alden's raised hand to each car
-  bolts.update(st,[0,1,2].map(i=>({t0:4.45+i*.05,seed:100+i,from:alden.root.position.clone().add(v(.3,1.2,.3)),to:SET.cars[i].home.clone().add(v(2*(i-1),6+1.5*i,4))})))
+  const crawl=st>4.39&&st<4.445?[0,1,2].map(i=>{const f=Math.floor(t*15),hp=aHand(),R=k=>Math.sin(f*12.9898+i*78.233+k)*.5;return {t0:st-.01,seed:500+f*3+i,from:hp.clone().add(v(R(1)*.15,R(2)*.15+.05,R(3)*.15)),to:hp.clone().add(v(R(4)*.6,R(5)*.6+.2,R(6)*.6)),thin:.2}}):[]
+  bolts.update(st,[...crawl,...[0,1,2].map(i=>({t0:4.45+i*.05,seed:100+i,from:alden.root.position.clone().add(v(.3,1.2,.3)),to:SET.cars[i].home.clone().add(v(2*(i-1),6+1.5*i,4))}))])
   // fire on the diving fist; fire and ice curl around his hands later
-  const fistOn=st>6.0&&st<6.95;fistFire.root.visible=fistOn;if(fistOn){alden.root.updateMatrixWorld(true);const hp=alden.last().proxies.find(p=>p.name==='handR').p;fistFire.root.position.copy(hp).sub(v(0,.2,0));fistFire.update(st,S.cam)}
+  const fistOn=st>5.92&&st<6.95;fistFire.root.visible=fistOn;if(fistOn){alden.root.updateMatrixWorld(true);const hp=alden.last().proxies.find(p=>p.name==='handR').p;fistFire.root.position.copy(hp).sub(v(0,.08,0));fistFire.update(st,S.cam)}
   const handsOn=st>8.6&&!(st>11.2&&st<15.6);handFire.root.visible=handsOn
   if(handsOn){const hl=alden.last().proxies.find(p=>p.name==='handL').p,hr=alden.last().proxies.find(p=>p.name==='handR').p;handFire.root.position.copy(hl).sub(v(0,.18,0));handFire.update(sd,S.cam)
    handIce.set(hr.clone().add(v(0,.08,0)),v(0,1,0),.18*(1+.15*Math.sin(sd*3)),sd,0,1)}else handIce.set(v(),v(0,1,0),0,0)
   // the water sheet hangs behind him at the fountain (slow motion)
   const ws=st>7.15&&st<8.6?Math.min(1,(st-7.15)*4)*(1-sat((st-8.2)/.4)):0;sheet.update(sd,v(X,.6,-7.2),v(X,.6,-1),ws,1.6)
   // sparks on contact, shock rings
-  IMP.update(t,BIG.filter(h=>!(t>=22.5&&t<24.75&&h.t===FREEZE0)).map(h=>h.t===FREEZE0&&frozen(t)?{...h,t:Math.min(t,FREEZE0+5/FPS)}:h))
-  contactSparks[0].update(t-.15);contactSparks[1].update(t-6.6)
+  IMP.update(t,BIG.filter(h=>!(t>=TS('s015')&&t<EF1&&h.t===EF0)).map(h=>h.t===EF0&&frozen(t)?{...h,t:Math.min(t,EF0+5/FPS)}:h))
+  contactSparks[0].update(t-EDIT_ICE);contactSparks[1].update(t-EDIT_PUNCH)
   // fire splashing round the shell on the fire punch: tongues spread over the bubble surface for 0.5 s
-  fireSplash.forEach((F,i)=>{const u=t-6.6,on=u>0&&u<.55;F.root.visible=on;if(!on)return;const a=(i-2)*.55,r=1.2*Math.min(1,u*5)
+  fireSplash.forEach((F,i)=>{const u=t-EDIT_PUNCH,on=u>0&&u<.55;F.root.visible=on;if(!on)return;const a=(i-2)*.55,r=1.2*Math.min(1,u*5)
    F.root.position.set(X+Math.sin(a)*r*.75,1.1+Math.cos(a*1.3)*r*.5,SKID1-.8+(1-Math.cos(a))*.4);F.update(u*3,S.cam)})
-  sparksHit.update(st,[{p:TIP.clone().add(v(0,.05,0)),t:FREEZE0-.01,size:(t>=22.5&&t<24.75)?0:frozen(t)?.55:.6,life:frozen(t)?99:.3}].map(h=>frozen(t)&&h.t===FREEZE0-.01?{...h,t:st-.05}:h))
+  sparksHit.update(st,[{p:TIP.clone().add(v(0,.05,0)),t:FREEZE0-.01,size:(t>=TS('s015')&&t<EF1)?0:frozen(t)?.55:.6,life:frozen(t)?99:.3}].map(h=>frozen(t)&&h.t===FREEZE0-.01?{...h,t:st-.05}:h))
   rings.update(st,[{p:v(X,1.5,SKID0-.7),t:.15,n:v(0,0,1),size:3},{p:v(X,.05,SKID1),t:1.0,size:3.5},{p:v(X,1.5,SKID1-.7),t:6.6,n:v(0,0,1),size:3.2},{p:v(X,.05,LAND),t:8,size:4},{p:TIP.clone(),t:FREEZE0,size:2.5,life:.5},{p:v(X,.05,CATCH),t:FREEZE0+1.6,size:3}])
   // hanging drops around the finger (freeze), released later
-  const rk=st>=FREEZE0-.3?(frozen(t)?1:1-sat((t-FREEZE1)/.5)):0;ring.update(sd,TIP.clone().add(v(0,.02,0)),rk,.3,1)
+  const rk=st>=FREEZE0-.3?(frozen(t)?1:1-sat((t-EF1)/.5)):0;ring.update(sd,TIP.clone().add(v(0,.02,0)),rk,.3,1)
   // the set
   SET.set({crowd:st<FREEZE0?1:frozen(t)?0:.7});SET.update(sd,S.cam)
   return {st,VP,AP}
@@ -277,8 +292,8 @@ export function build(canvas){
   H.clear();const c=H.ctx,W=H.W,Hh=H.H
   const inShot=n=>{const s=SHOTS.find(x=>x[0]===n);return t>=s[1]&&t<s[2]},u=n=>{const s=SHOTS.find(x=>x[0]===n);return sat((t-s[1])/(s[2]-s[1]))}
   if(inShot('s002')){VB.liveOverlay(c,W,Hh,t);VB.odometer(c,1260,620,'50,000',smooth(u('s002'),.05,.55),104)}
-  if(inShot('s005'))VB.speedLines(c,W,Hh,t,1,{angle:.05,count:60})
-  if(inShot('s003b')||inShot('s009')&&u('s009')>.75||inShot('s010'))VB.speedLines(c,W,Hh,t,.7,{angle:inShot('s010')?.0:-.4,count:40})
+  if(inShot('s005b'))VB.speedLines(c,W,Hh,t,1,{angle:.05,count:60})
+  if(inShot('s003d')||inShot('s009')&&u('s009')>.75||inShot('s010'))VB.speedLines(c,W,Hh,t,.7,{angle:inShot('s010')?.0:-.4,count:40})
   if(inShot('s006')&&u('s006')>.62)VB.odometer(c,1340,300,'+38',smooth(u('s006'),.66,.86),110)
   if(inShot('s013')){VB.speedLines(c,W,Hh,t,.9,{radial:true,cx:W*.5,cy:Hh*.55,r0:.36,count:70,seed:5})}
   if(inShot('s014'))VB.odometer(c,1380,260,'20 t',smooth(u('s014'),.1,.6),110)
@@ -290,8 +305,8 @@ export function build(canvas){
   if(inShot('s023')){VB.scope(c,W,Hh,t,1);VB.liveOverlay(c,W,Hh,t,'DORIAN VALE')}
   if(inShot('s029'))VB.card(c,W,Hh,'NINE DAYS EARLIER',smooth(u('s029'),.72,.85))
   if(inShot('s030'))VB.vhs(c,W,Hh,t,1)
-  for(const h of BIG)if(!(h.t===FREEZE0&&t>FREEZE0+.3))VB.impactHud(c,W,Hh,S.cam,h.p,t,h.t,FPS,h.seed)
-  if(t>=.15&&t<.15+3/FPS){const k=Math.floor((t-.15)*FPS);if(k<2)VB.impactLines(c,W,Hh,W*.48,Hh*.48,7)}
+  for(const h of BIG)if(!(h.t===EF0&&t>EF0+.3))VB.impactHud(c,W,Hh,S.cam,h.p,t,h.t,FPS,h.seed)
+  if(t>=EDIT_ICE&&t<EDIT_ICE+3/FPS){const k=Math.floor((t-EDIT_ICE)*FPS);if(k<2)VB.impactLines(c,W,Hh,W*.48,Hh*.48,7)}
   H.commit()
  }
 
@@ -302,11 +317,11 @@ export function build(canvas){
   // post: impact frames (1 line-negative 2 frames + 60% white), sketch frame on the fire punch, flash on the catch
   const fr=(t0)=>Math.floor((t-t0)*FPS)
   let flash=0,gain=1
-  if(t>=.15&&fr(.15)<2)flash=1;else if(fr(.15)===2)gain=1.6
-  if(fr(6.6)===0||fr(6.6)===1)flash=2
-  if(fr(FREEZE0)===0)flash=1
+  if(t>=EDIT_ICE&&fr(EDIT_ICE)<2)flash=1;else if(fr(EDIT_ICE)===2)gain=1.6
+  if(fr(EDIT_PUNCH)===0||fr(EDIT_PUNCH)===1)flash=2
+  if(fr(EF0)===0)flash=1
   // VHS rewind: cold, washed
-  const vhs=t>=49.71
+  const vhs=t>=TS('s030')
   // faces are never blurred (user 2026-12-19): focus sits on the nearest face in view, the aperture is capped so the
   // background still softens a little behind the actors but every actor in frame stays sharp
   let fd=c.focus,near=1e9

@@ -14,7 +14,7 @@ const pulse=(t,a,b)=>t>=a&&t<b
 // A car-sized fist of faceted crystals. set(pos, dir, scale, t, burst 0..1): burst breaks it into flying shards.
 export function iceFist(scene,o={}){
  const R=rng(o.seed??21),g=new T.Group();scene.add(g)
- const mat=cel({lit:'#bfeeff',shade:'#3f7fae'}),core=cel({lit:'#effcff',shade:'#7fb8da'})
+ const mat=cel({lit:'#9fdcff',shade:'#2a5f96'}),core=cel({lit:'#e6f8ff',shade:'#6aa6d6'})
  const parts=[]
  for(let i=0;i<22;i++){const geo=new T.OctahedronGeometry(1,0);geo.scale(.22+.18*R(),.22+.18*R(),.6+.7*R())
   const m=new T.Mesh(geo,i<4?core:mat);const d=v(R()-.5,R()-.5,R()*.8+.2).normalize()
@@ -57,17 +57,17 @@ export function lightning(scene,o={}){
  const g=new T.Group();scene.add(g)
  const coreM=new T.MeshBasicMaterial({color:new T.Color('#ffffff').multiplyScalar(2.2)}),glowM=new T.MeshBasicMaterial({color:new T.Color('#b49cff').multiplyScalar(1.6),transparent:true,opacity:.45,blending:T.AdditiveBlending,depthWrite:false})
  const cache=new Map()
- function bolt(from,to,seed){const R=rng(seed),pts=[from.clone()],n=14,d=to.clone().sub(from),L=d.length(),side=v().crossVectors(d,v(0,1,0)).normalize(),up=v().crossVectors(side,d).normalize()
+ function bolt(from,to,seed,thin=1){const R=rng(seed),pts=[from.clone()],n=14,d=to.clone().sub(from),L=d.length(),side=v().crossVectors(d,v(0,1,0)).normalize(),up=v().crossVectors(side,d).normalize()
   for(let i=1;i<n;i++){const u=i/n,j=L*.07*Math.sin(Math.PI*u);pts.push(from.clone().addScaledVector(d,u).addScaledVector(side,(R()-.5)*2*j).addScaledVector(up,(R()-.5)*2*j))}
   pts.push(to.clone());const out=[pts]
   for(let b=0;b<3;b++){const k=2+Math.floor(R()*(n-5)),p0=pts[k],bd=d.clone().normalize().add(side.clone().multiplyScalar((R()-.5)*1.6)).add(up.clone().multiplyScalar((R()-.5)*1.2)).normalize(),bl=L*(.12+.15*R()),bp=[p0.clone()]
    for(let i=1;i<=5;i++)bp.push(p0.clone().addScaledVector(bd,bl*i/5).addScaledVector(side,(R()-.5)*bl*.25));out.push(bp)}
   const grp=new T.Group()
-  out.forEach((p,i)=>{const c=new T.CatmullRomCurve3(p,false,'chordal',0);grp.add(new T.Mesh(new T.TubeGeometry(c,p.length*3,i?.03:.06,5,false),coreM));const gm=new T.Mesh(new T.TubeGeometry(c,p.length*3,i?.12:.25,6,false),glowM);gm.userData.noInk=true;grp.add(gm)})
+  out.forEach((p,i)=>{const c=new T.CatmullRomCurve3(p,false,'chordal',0);grp.add(new T.Mesh(new T.TubeGeometry(c,p.length*3,(i?.03:.06)*thin,5,false),coreM));const gm=new T.Mesh(new T.TubeGeometry(c,p.length*3,(i?.12:.25)*thin*(thin<1?.5:1),6,false),glowM);gm.userData.noInk=true;grp.add(gm)})
   grp.traverse(m=>m.userData.noInk=true);return grp}
  return {root:g,update(t,strikes){for(const c of g.children)c.visible=false
   for(const s of strikes){const f=(t-s.t0)*30;if(f<0||f>=3)continue
-   const key=s.seed+'|'+(f>=1.5?1:0);let b=cache.get(key);if(!b){b=bolt(s.from,s.to,s.seed+(f>=1.5?7:0));cache.set(key,b);g.add(b)}b.visible=true}}}
+   const key=s.seed+'|'+(f>=1.5?1:0);let b=cache.get(key);if(!b){b=bolt(s.from,s.to,s.seed+(f>=1.5?7:0),s.thin??1);cache.set(key,b);g.add(b)}b.visible=true}}}
 }
 
 // ---------------------------------------------------------------- gravity shell
