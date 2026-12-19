@@ -17,5 +17,5 @@
   1. In s032 the reaching arm is close to straight for a few frames at the end of the slide.
   2. The press steam puffs in front of the TV in s035 read as cotton balls.
   3. The cape is white and blooms a little in s031.
-  4. The 2D Kirito is not used (the lead is asking the user).
+  4. (Resolved: the user decided Kirito is the 3D hero in every shot.)
   5. The traffic and the cat are generic.
