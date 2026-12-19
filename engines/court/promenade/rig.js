@@ -80,7 +80,7 @@ function actor({id=0,x,y,scale=1,yaw=0,phase=0,pose=0,mood=-1,blink=false,talk=0
  if(kick&&d===1){knee=[dir*53,-32];foot=[dir*72,25]}
  if(kick&&d===-1)foot=[-dir*17,122]
  if(!walk&&!sit&&!kick){foot[0]+=yaw*d*(tom?20:6);knee[0]+=yaw*d*(tom?9:4)}
- let w=16+z*(1-u)*2
+ let w=(tom?16:14.5)+z*(1-u)*2
  at(...foot,walk?fly*.21*dir:sit?.18*dir:0,dir,1)
  let toe=d*dir*4*(1-u)+u*21
  path(K,15,0,7,[toe,7])
@@ -97,7 +97,7 @@ function actor({id=0,x,y,scale=1,yaw=0,phase=0,pose=0,mood=-1,blink=false,talk=0
  else if(up){el=[d*57,-149];hand=[d*74,-190];angle=PI;spread=1}
  else if(sit||kick||pass||tom){el=[a[0]+yaw*(sit?0:9),a[1]+61];hand=[el[0]+yaw*(sit?44:36)+d*(1-u)*6+d*u*9,el[1]+(sit?31:pass?10:36)+d*9+24*(1-u)];angle=-yaw*.85;spread=sit||pass||kick?1:0}
  else{el[0]-=yaw*8;hand=[el[0]-yaw*20,el[1]+60];angle=yaw*.35; hand[0]+=d*4*(1-u)}
- if(pose===0)near-=d*.18*(1-u);let w=16+near*1.8
+ if(pose===0)near-=d*.18*(1-u);let w=(tom?16:15)+near*1.8
  return {near,draw(){
  segment(a,el,hand,w,shirt,near>.11?2.6:1.2,light&&near<0)
  at(...hand,angle);path(tom?'#ae875d':'#ed8066',2,-w*.47,-2,[w*.47,-2]);end()
@@ -109,7 +109,7 @@ function actor({id=0,x,y,scale=1,yaw=0,phase=0,pose=0,mood=-1,blink=false,talk=0
  leg(first);leg(-first)
  for(let a of arms)if(a.near<=.11)a.draw()
  let w=24-u*5
- if(!tom)oval(lean-yaw*10,sy-9,29-u*6,30,tint||'#cd3a32')
+ if(!tom)oval(lean-yaw*10,sy-9,26-u*6,24,tint||'#cd3a32')
  function body(col,dx){
  path(col,0,-w+dx,7,[lean-w+dx,sy+8],[lean-w+dx,sy-17,lean+w+dx,sy-17,lean+w+dx,sy+8],[w+dx,7],[-w+dx,7])}
  if(light)body(rim,2.4);body(shirt,0)
@@ -123,8 +123,8 @@ function actor({id=0,x,y,scale=1,yaw=0,phase=0,pose=0,mood=-1,blink=false,talk=0
  }
  for(let a of arms)if(a.near>.11)a.draw()
  let hx=lean+5*yaw+sway*.3,hy=sy-52+sin(phase*2)*Number(walk)
- path(K,16,lean,sy-2,[hx,hy+22])
- at(hx,hy);head(tom,yaw,mood<0?(tom?2:0):mood,blink,talk,pitch+(walk?.03*sin(phase):0));end()
+ path(K,tom?16:14,lean,sy-2,[hx,hy+22])
+ at(hx,hy,0,tom?1:.91);head(tom,yaw,mood<0?(tom?2:0):mood,blink,talk,pitch+(walk?.03*sin(phase):0));end()
  end()
 }
 actor.head=head;return actor

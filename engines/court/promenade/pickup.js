@@ -2,7 +2,7 @@
 function pickupPose(f){
  const ease=(a,b)=>{let u=Math.min(1,Math.max(0,(f-a)/(b-a)));return u*u*(3-2*u)}
  const bend=ease(31,86)-ease(129,177),reach=ease(43,84),lift=ease(115,177),close=ease(90,108)
- const hip=[247-30*bend,203+51*bend],angle=.035+1.04*bend
+ const hip=[247-30*bend,198+56*bend],angle=.035+1.04*bend
  const S=[hip[0]+98*Math.sin(angle),hip[1]-98*Math.cos(angle)]
  const ball=[353-25*lift-7*ease(115,138),289-157*lift-8*(ease(126,166)-ease(166,186))+1.2*lift*Math.sin(f*.13)]
  // Rotate the grip and seams together, with a small settling motion.
@@ -93,32 +93,32 @@ function Pickup(canvas,make){
  path('#ffdda580',2,410,263,[556,367])
  dot(204,318,88,5,'#28183466')
  for(let d of [-1,1]){
- let foot=[244+25*d,310+(d<0?2:-2)]
- let dx=foot[0]-hip[0]-5*d,dy=foot[1]-4-hip[1],dist=Math.hypot(dx,dy),bendK=Math.sqrt(Math.max(0,54*54-dist*dist*.25))
+ let foot=[244+18*d,310+(d<0?2:-2)]
+ let dx=foot[0]-hip[0]-5*d,dy=foot[1]-4-hip[1],dist=Math.hypot(dx,dy),bendK=Math.sqrt(Math.max(0,55*55-dist*dist*.25))
  let knee=[hip[0]+5*d+dx*.5+dy*bendK/dist,hip[1]+dy*.5-dx*bendK/dist]
  dot(foot[0]+7,foot[1]+7,23,3,'#170f24a6')
  path(ink,14,...foot,[foot[0]+16,foot[1]])
  path('#b29aaa',1.3,foot[0]-4,foot[1]+6,[foot[0]+19,foot[1]+6])
- limb([hip[0]+5*d,hip[1]],knee,[foot[0],foot[1]-4],d===1?'#292239':'#413958',14,d===1)
+ limb([hip[0]+5*d,hip[1]],knee,[foot[0],foot[1]-4],d===1?'#292239':'#413958',12.5,d===1)
  }
  function arm(v){
  let {a,e,h,d}=v,ang=Math.atan2(h[1]-e[1],h[0]-e[0])
  let cuff=[h[0]-9*cos(ang),h[1]-9*sin(ang)]
  path(ink,11,...cuff,h)
- limb(a,e,cuff,d===1?'#a02b38':'#e64537',15,d===1)
+ limb(a,e,cuff,d===1?'#a02b38':'#e64537',13.8,d===1)
  save(...cuff,ang);path('#8d2031',4,2,-6,[2,6]);path('#ff9566',1,4,-6,[4,6]);pop()
  }
  arm(hands[0])
- save(...hip,angle)
- dot(-8,-108,25,26,'#ac2933')
+ save(...hip,angle,.84,1)
+ dot(-10,-108,21,21,'#ac2933')
  path(gradient(-21,0,22,0,'#a62439','#e64039','#f45938'),0,-22,6,[-20,-91],[-19,-119,17,-117,20,-97],[23,6],[-22,6])
  path(rim,1.7,19,-96,[23,5]);path('#a92534',2,-20,1,[20,1])
  path('#ab2435',1.6,-10,-12,[-10,-31],[11,-42],[17,-13],[-10,-12])
  for(let i of [8,13])path('#ffdfc8',1.9,i,-97,[i-15*bend,-74+4*bend])
  pop()
  const head=[S[0]+4+27*bend,S[1]-45+17*bend]
- path(ink,15,...S,head)
- save(...head,0,.89)
+ path(ink,13,...S,head)
+ save(...head,0,.79)
  rig.head(false,.46+.54*look-.54*ease(177,204),f<33?0:f<159?1:2,[19,77,152,199].some(v=>Math.abs(f-v)<=1),0,.12+.67*look-.47*lift-.3*portrait)
  pop()
  dot(B[0]-7-lift*24,318,32+lift*15,3.9,'rgba(24,12,33,'+(.64-.48*lift)+')')
