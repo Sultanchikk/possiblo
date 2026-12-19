@@ -1,0 +1,339 @@
+- id: c09_s001
+  kind: action
+  lines: []
+  src: 'night, rooftops. Kirito runs; Wren chases. Every time he turns, her blue echo of him is already there, cutting off the turn. SFX: wind,
+    a crystal shimmer, boots on tin roofs.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s002
+  kind: narrator
+  lines:
+  - Gravity leaves marks.
+  dur: 1.6
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s003
+  kind: narrator
+  lines:
+  - The rain hangs a little crooked where you have been.
+  dur: 4.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s004
+  kind: narrator
+  lines:
+  - Wren reads the crooked rain like footprints.
+  dur: 3.3
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s005
+  kind: action
+  lines: []
+  src: 'she corners him on a water tower, then raises both hands, empty. No suit armour. SFX: wind, a water tower creaking.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s006
+  kind: dialogue
+  lines:
+  - 'Wren: He shot through me. You didn''t.'
+  dur: 2.9
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s007
+  kind: action
+  lines: []
+  src: 'inside the dam, Wren lays a thick folder on Edgar''s tea table, next to the note. SFX: a heavy thump of paper.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s008
+  kind: narrator
+  lines:
+  - Vale had proof of the crimes.
+  dur: 2.9
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s009
+  kind: narrator
+  lines:
+  - Wren has the names.
+  dur: 2.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s010
+  kind: narrator
+  lines:
+  - Forty-one people with powers.
+  dur: 2.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s011
+  kind: narrator
+  lines:
+  - Alden "rescued" every one of them.
+  dur: 2.9
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s012
+  kind: narrator
+  lines:
+  - None has been seen since.
+  dur: 2.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s013
+  kind: action
+  lines: []
+  src: 'insert, the folder open on one photo: a smiling hero with light around his hands. "LUMEN". SFX: a page turning.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s014
+  kind: dialogue
+  lines:
+  - 'Wren: Lumen trained me. He went missing two years ago.'
+  dur: 4.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s015
+  kind: action
+  lines: []
+  src: 'the evidence board. Wren pins her list next to Vale''s ledger, then the note. The red strings now meet in one face: Alden. SFX: pins pressed
+    into cork.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s016
+  kind: narrator
+  lines:
+  - Files can be faked.
+  dur: 2.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s017
+  kind: narrator
+  lines:
+  - Everyone will say so.
+  dur: 2.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s018
+  kind: dialogue
+  lines:
+  - 'Wren: Powers can''t. On Sunday he speaks live. Every screen.'
+  dur: 4.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s019
+  kind: narrator
+  lines:
+  - The plan is simple.
+  dur: 2.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s020
+  kind: narrator
+  lines:
+  - Make him use what he stole, in front of everyone.
+  dur: 4.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s021
+  kind: narrator
+  lines:
+  - Stolen powers do not lie.
+  dur: 2.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s022
+  kind: narrator
+  lines:
+  - They look exactly like their owners.
+  dur: 2.9
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s023
+  kind: action
+  lines: []
+  src: 'Edgar puts down the teapot and looks at the ceiling. Dust trickles down from it. The turrets turn toward the door. SFX: a far rumble,
+    servo whirs.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c09_s024
+  kind: dialogue
+  lines:
+  - 'Edgar: Miss Wren. You were followed.'
+  dur: 2.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null

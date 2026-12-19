@@ -1,0 +1,527 @@
+- id: c03_s001
+  kind: action
+  lines: []
+  src: 'Flicker, a wiry hero in yellow, blurs. Forty fists hit Kirito''s face in one second, a fan of yellow afterimages. Every fist stops a finger''s
+    width from his skin on a ripple of air. SFX: a machine-gun rattle of impacts.'
+  dur: 1.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s002
+  kind: narrator
+  lines:
+  - Flicker.
+  dur: 0.8
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s003
+  kind: narrator
+  lines:
+  - Forty punches a second.
+  dur: 2.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s004
+  kind: narrator
+  lines:
+  - None of them touch you.
+  dur: 2.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s005
+  kind: action
+  lines: []
+  src: 'extreme close-up, the ripples. A thin bubble of bent air around Vale''s whole body shimmers where each fist lands. White chalk outline:
+    "GRAVITY SHELL". SFX: a wobbling hum.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s006
+  kind: narrator
+  lines:
+  - Something around your body is bending every fist away.
+  dur: 4.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s007
+  kind: narrator
+  lines:
+  - And every fist it stops, it takes something from you.
+  dur: 4.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s008
+  kind: narrator
+  lines:
+  - You do not know that yet.
+  dur: 2.9
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s009
+  kind: narrator
+  lines:
+  - Your knees do.
+  dur: 1.6
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s010
+  kind: action
+  lines: []
+  src: 'Kirito, in panic, swats the air. A city bus on the street below flips onto its side and slides across three lanes in sparks. SFX: a crunch
+    of metal, a long screech.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s011
+  kind: narrator
+  lines:
+  - You wave your hand.
+  dur: 2.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s012
+  kind: narrator
+  lines:
+  - A bus rolls over.
+  dur: 2.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s013
+  kind: narrator
+  lines:
+  - An empty city bus weighs up to fifteen tonnes.
+  dur: 4.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s014
+  kind: narrator
+  lines:
+  - You moved it with the back of your hand.
+  dur: 4.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s015
+  kind: action
+  lines: []
+  src: 'Kirito runs and jumps a railing; he goes up and up, light as paper, thirty floors, passing a window cleaner''s shocked face. SFX: a rising
+    whoosh.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s016
+  kind: narrator
+  lines:
+  - Running is the only thing you know how to do in this body.
+  dur: 5.8
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s017
+  kind: narrator
+  lines:
+  - You jump over a railing.
+  dur: 2.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s018
+  kind: narrator
+  lines:
+  - You land on the thirtieth floor.
+  dur: 2.9
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s019
+  kind: action
+  lines: []
+  src: 'Tether, a broad hero in grey with steel cables coiled on both arms, fires; cables snap around Kirito''s ankle and yank him off the roof.
+    Top-down shot, he drops toward the street. SFX: a cable whip, wind roar.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s020
+  kind: narrator
+  lines:
+  - Tether's cables have never broken.
+  dur: 2.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s021
+  kind: narrator
+  lines:
+  - From thirty floors you hit at about a hundred and sixty kilometres an hour.
+  dur: 6.2
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s022
+  kind: action
+  lines: []
+  src: 'impact frame, black-and-white silhouette, radial lines. He hits the asphalt and the crater rings out across the road in cracks. SFX: a
+    boom, car alarms.'
+  dur: 1.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s023
+  kind: narrator
+  lines:
+  - Yours stops on the asphalt without a scratch.
+  dur: 3.7
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s024
+  kind: action
+  lines: []
+  src: 'Brand, a tall hero wreathed in flame, walks out of the smoke and throws a wall of fire. Kirito''s shell bends the fire round him like
+    water around a stone. His knees shake. SFX: a roaring flame, a heartbeat getting louder.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s025
+  kind: narrator
+  lines:
+  - Brand.
+  dur: 0.8
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s026
+  kind: narrator
+  lines:
+  - Steel melts at about fourteen hundred degrees.
+  dur: 3.3
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s027
+  kind: narrator
+  lines:
+  - Brand runs hotter.
+  dur: 1.6
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s028
+  kind: narrator
+  lines:
+  - The shell stops it.
+  dur: 2.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s029
+  kind: narrator
+  lines:
+  - Your legs start to shake.
+  dur: 2.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s030
+  kind: action
+  lines: []
+  src: 'POV vignette: the edges of the frame grey out and pulse. The shell around him flickers like a dying bulb. SFX: a muffled heartbeat, ringing
+    ears.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s031
+  kind: narrator
+  lines:
+  - Nobody told you this body runs on your strength.
+  dur: 4.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s032
+  kind: narrator
+  lines:
+  - You have been spending it for three minutes straight.
+  dur: 4.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s033
+  kind: action
+  lines: []
+  src: 'Kirito falls to his knees in a fountain. Tether''s cables wrap him from shoulders to boots. Two black cuffs click shut on his wrists,
+    blue lights blinking. SFX: two heavy clicks.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s034
+  kind: narrator
+  lines:
+  - The cuffs are made for one man.
+  dur: 3.3
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s035
+  kind: narrator
+  lines:
+  - They fit.
+  dur: 1.2
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s036
+  kind: narrator
+  lines:
+  - Forty minutes ago you wanted coffee.
+  dur: 2.9
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c03_s037
+  kind: action
+  lines: []
+  src: 'the giant screen: "VALE CAPTURED" in silver. A cheer goes up across the square. SFX: a roaring crowd.'
+  dur: 1.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null

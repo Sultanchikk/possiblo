@@ -1,0 +1,721 @@
+- id: c12_s001
+  kind: action
+  lines: []
+  src: 'Kirito sets the screen down gently on its back, away from the crowd. He opens his hand. Between his fingers, a black dot the size of a
+    coin appears. Light bends around it. SFX: a deep low hum, rising.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s002
+  kind: narrator
+  lines:
+  - Vale had one power.
+  dur: 2.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s003
+  kind: narrator
+  lines:
+  - He trained it for thirty years.
+  dur: 2.9
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s004
+  kind: narrator
+  lines:
+  - You stop spreading it.
+  dur: 2.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s005
+  kind: narrator
+  lines:
+  - You put it all in one point.
+  dur: 3.3
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s006
+  kind: action
+  lines: []
+  src: 'blueprint overlay: a white outline of a sugar cube next to the black dot, chalk "≈ 1 000 000 000 t". SFX: a chalk scratch.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s007
+  kind: narrator
+  lines:
+  - A sugar cube of neutron star weighs about a billion tonnes on Earth.
+  dur: 5.8
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s008
+  kind: narrator
+  lines:
+  - Your point is smaller than a sugar cube.
+  dur: 3.7
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s009
+  kind: action
+  lines: []
+  src: 'Alden throws everything: fire, ice, lightning, wind. Every stream bends and spirals into the black dot like water into a drain. SFX: a
+    howling vortex.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s010
+  kind: narrator
+  lines:
+  - Fire.
+  dur: 0.8
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s011
+  kind: narrator
+  lines:
+  - Ice.
+  dur: 0.8
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s012
+  kind: narrator
+  lines:
+  - Lightning.
+  dur: 0.8
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s013
+  kind: narrator
+  lines:
+  - The dot eats them one by one.
+  dur: 3.3
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s014
+  kind: narrator
+  lines:
+  - He has one power left that it has not eaten.
+  dur: 4.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s015
+  kind: narrator
+  lines:
+  - His strongest.
+  dur: 1.2
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s016
+  kind: narrator
+  lines:
+  - He uses it.
+  dur: 1.6
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s017
+  kind: action
+  lines: []
+  src: 'Alden''s hands blaze with a pure white light on live TV. The light looks exactly like Lumen''s in Wren''s photo. The crowd gasps. SFX:
+    a pure ringing tone.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s018
+  kind: action
+  lines: []
+  src: 'in the crowd, faces lit white. A woman points. Wren, at a news van, plugs in her folder; the giant screens show Lumen''s photo, the same
+    light. SFX: murmurs rising, a cable click.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s019
+  kind: dialogue
+  lines:
+  - 'Woman in the crowd: That''s Lumen''s light.'
+  dur: 1.6
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s020
+  kind: narrator
+  lines:
+  - Lumen went missing two years ago.
+  dur: 2.9
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s021
+  kind: narrator
+  lines:
+  - Alden "rescued" him.
+  dur: 1.6
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s022
+  kind: action
+  lines: []
+  src: 'the screens flip through Wren''s list: forty-one faces, forty-one powers, each one flaring in Alden''s hands as it appears. SFX: forty-one
+    quick chimes.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s023
+  kind: narrator
+  lines:
+  - Forty-one faces.
+  dur: 1.2
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s024
+  kind: narrator
+  lines:
+  - Forty-one powers.
+  dur: 1.2
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s025
+  kind: narrator
+  lines:
+  - One pair of hands.
+  dur: 2.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s026
+  kind: action
+  lines: []
+  src: 'Kirito walks up to Alden through the bending light and pins the rain-stained note to his silver collar. SFX: footsteps, a click.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s027
+  kind: narrator
+  lines:
+  - The note reaches the man it names.
+  dur: 3.3
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s028
+  kind: narrator
+  lines:
+  - The rain has washed the ink thin.
+  dur: 3.3
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s029
+  kind: narrator
+  lines:
+  - Everyone can still read the name.
+  dur: 2.9
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s030
+  kind: dialogue
+  lines:
+  - 'Kirito: Goodnight, Cyrus.'
+  dur: 1.2
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s031
+  kind: action
+  lines: []
+  src: 'Kirito sets the black dot on the pavement at Alden''s feet. It pulls his boots flat to the stone. SFX: a deep thrum.'
+  dur: 1.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s032
+  kind: action
+  lines: []
+  src: 'it pulls his cape down like lead; the silver collar bends. SFX: metal creaking.'
+  dur: 1.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s033
+  kind: action
+  lines: []
+  src: 'impact frame. It pulls Alden himself flat to the pavement; the stone cracks outward in rings. He is out cold. SFX: one heavy thud.'
+  dur: 1.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s034
+  kind: narrator
+  lines:
+  - You do not kill him.
+  dur: 2.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s035
+  kind: narrator
+  lines:
+  - You let the city watch.
+  dur: 2.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s036
+  kind: narrator
+  lines:
+  - Edgar would call killing him wasteful.
+  dur: 2.9
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s037
+  kind: action
+  lines: []
+  src: 'Edgar''s ice cracks from the inside before Wren reaches him. He steps out and dusts off his sleeve. The crowd stays silent, then slowly
+    starts to clap. SFX: ice breaking, applause building.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s038
+  kind: narrator
+  lines:
+  - Thirty-one years with Dorian Vale.
+  dur: 2.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s039
+  kind: narrator
+  lines:
+  - Edgar picked things up.
+  dur: 2.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s040
+  kind: narrator
+  lines:
+  - Your body is in the ground.
+  dur: 2.9
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s041
+  kind: narrator
+  lines:
+  - You cannot go back to it.
+  dur: 2.9
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s042
+  kind: narrator
+  lines:
+  - You go to the laundromat anyway.
+  dur: 2.9
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s043
+  kind: action
+  lines: []
+  src: 'night, the street outside the laundromat. Kirito, in Vale''s face, watches his mother and Nia through the window, folding capes together.
+    He does not go in. SFX: dryers thumping, rain.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s044
+  kind: narrator
+  lines:
+  - Nia has started folding capes.
+  dur: 2.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s045
+  kind: narrator
+  lines:
+  - The silver trim goes inside.
+  dur: 2.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s046
+  kind: action
+  lines: []
+  src: 'the dam, morning. Edgar sets down a tea tray. He drops in one sugar cube without asking and stirs. SFX: a soft clink, a spoon.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s047
+  kind: narrator
+  lines:
+  - Edgar puts sugar in your tea without asking.
+  dur: 3.7
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s048
+  kind: narrator
+  lines:
+  - Subscribe.
+  dur: 0.8
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s049
+  kind: narrator
+  lines:
+  - We will not ask twice either.
+  dur: 2.9
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s050
+  kind: action
+  lines: []
+  src: 'Kirito, in Vale''s face, turns from the window and looks straight into the lens. SFX: the rain stops.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c12_s051
+  kind: narrator
+  lines:
+  - If you woke up in a villain's face, how long would it take to prove who you are?
+  dur: 7.8
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null

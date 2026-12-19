@@ -1,0 +1,459 @@
+- id: c08_s001
+  kind: action
+  lines: []
+  src: 'a cemetery in grey rain, wide. Black umbrellas around a small coffin. Kirito stands far off under a tree, the hood hiding Vale''s face.
+    SFX: rain on umbrellas.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s002
+  kind: narrator
+  lines:
+  - Eleven people come to your funeral.
+  dur: 2.9
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s003
+  kind: narrator
+  lines:
+  - Nine of them are from the laundromat.
+  dur: 3.3
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s004
+  kind: action
+  lines: []
+  src: 'close, Kirito''s mother under an umbrella. His sister Nia, eleven, lays a drawing on the coffin: a boy in an apron folding a cape. SFX:
+    rain, a sniff.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s005
+  kind: narrator
+  lines:
+  - Your mother.
+  dur: 1.2
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s006
+  kind: narrator
+  lines:
+  - Your sister, Nia, with a drawing.
+  dur: 2.9
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s007
+  kind: narrator
+  lines:
+  - You cannot tell them.
+  dur: 2.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s008
+  kind: narrator
+  lines:
+  - They would see a murderer's face.
+  dur: 2.9
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s009
+  kind: action
+  lines: []
+  src: 'across the graves, a man stops lighting a cigarette. The flame on his fingertip is far too big. Brand. SFX: a lighter flick, a whump of
+    flame.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s010
+  kind: narrator
+  lines:
+  - Brand came to make sure.
+  dur: 2.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s011
+  kind: action
+  lines: []
+  src: 'Brand throws fire across the cemetery. Kirito flicks a finger; the fire curves away from the mourners into a stone angel. SFX: a roar,
+    stone cracking.'
+  dur: 1.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s012
+  kind: narrator
+  lines:
+  - Every move now has one rule.
+  dur: 2.9
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s013
+  kind: narrator
+  lines:
+  - Do not touch the family.
+  dur: 2.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s014
+  kind: action
+  lines: []
+  src: 'Kirito lifts the rain itself over the mourners like a glass roof; the drops slide off the invisible dome while fire splashes against it.
+    His mother looks up at the dry air. SFX: rain hissing on the dome.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s015
+  kind: narrator
+  lines:
+  - You hold the rain over your mother like a roof.
+  dur: 4.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s016
+  kind: action
+  lines: []
+  src: 'a woman in a blue hero suit lands between the graves. Behind her, a ghost of Kirito''s last ten steps replays in glowing blue. SFX: a
+    crystal shimmer.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s017
+  kind: narrator
+  lines:
+  - Wren.
+  dur: 0.8
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s018
+  kind: narrator
+  lines:
+  - She has hunted Vale for six years.
+  dur: 3.3
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s019
+  kind: narrator
+  lines:
+  - She can replay the last minute of any place.
+  dur: 4.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s020
+  kind: narrator
+  lines:
+  - If you lie to her, the place tells her the truth.
+  dur: 5.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s021
+  kind: action
+  lines: []
+  src: 'Kirito floats a headstone up as a wall; her blue echo has already shown her the gap and she slides under it. SFX: a stone grinding, a
+    skid on wet grass.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s022
+  kind: action
+  lines: []
+  src: 'he lifts the rain into a sheet of water between them; she runs straight through it. Her kick stops on the shell, and for one frame she
+    stands upside down on the air. SFX: a splash, a dull thud.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s023
+  kind: narrator
+  lines:
+  - She fights you.
+  dur: 1.6
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s024
+  kind: narrator
+  lines:
+  - You only block.
+  dur: 1.6
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s025
+  kind: action
+  lines: []
+  src: 'high on a church roof, Alden in ivory and silver raises one hand. A white beam charges between his fingers. Wren is standing in the line
+    of fire. SFX: a rising whine.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s026
+  kind: narrator
+  lines:
+  - Alden is on the church roof.
+  dur: 2.9
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s027
+  kind: narrator
+  lines:
+  - Wren is between you and his shot.
+  dur: 3.3
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s028
+  kind: narrator
+  lines:
+  - He fires anyway.
+  dur: 1.6
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s029
+  kind: action
+  lines: []
+  src: 'Kirito yanks Wren sideways with gravity. The beam passes through the spot where she stood and carves a burning trench across the cemetery.
+    SFX: a sizzling roar.'
+  dur: 1.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s030
+  kind: action
+  lines: []
+  src: 'smoke and steam. When it clears, the place under the tree is empty. Wren stares at the trench, then up at the church roof. SFX: steam
+    hissing, rain.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s031
+  kind: narrator
+  lines:
+  - The hero aimed through her.
+  dur: 2.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c08_s032
+  kind: narrator
+  lines:
+  - Wren looks at the trench for a long time.
+  dur: 4.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null

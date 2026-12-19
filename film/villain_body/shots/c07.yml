@@ -1,0 +1,426 @@
+- id: c07_s001
+  kind: action
+  lines: []
+  src: 'a huge training hall inside the dam turbine room. Edgar places one coin on the floor in front of Kirito. Behind the coin, an old car.
+    SFX: a coin ringing on concrete.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s002
+  kind: dialogue
+  lines:
+  - 'Edgar: Lift the coin. Only the coin.'
+  dur: 2.9
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s003
+  kind: action
+  lines: []
+  src: 'Kirito strains. The coin lifts. So do the car, the benches, Edgar''s tea and Edgar. SFX: creaking metal, a teacup clinking.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s004
+  kind: narrator
+  lines:
+  - You lift the coin.
+  dur: 2.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s005
+  kind: narrator
+  lines:
+  - And the car.
+  dur: 1.6
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s006
+  kind: narrator
+  lines:
+  - And Edgar.
+  dur: 1.2
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s007
+  kind: dialogue
+  lines:
+  - 'Edgar: Again.'
+  dur: 0.8
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s008
+  kind: narrator
+  lines:
+  - Edgar says it eleven times that night.
+  dur: 3.3
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s009
+  kind: narrator
+  lines:
+  - He never says good.
+  dur: 2.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s010
+  kind: action
+  lines: []
+  src: 'Kirito drops to his knees, grey in the face. Everything crashes down, except Edgar, who lands neatly on his feet with the tea. SFX: crashes,
+    one polite sip.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s011
+  kind: narrator
+  lines:
+  - In an all-out sprint, your fastest muscle fuel runs low in under ten seconds.
+  dur: 6.2
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s012
+  kind: narrator
+  lines:
+  - Gravity drinks from the same tank.
+  dur: 2.9
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s013
+  kind: dialogue
+  lines:
+  - 'Edgar: He spent it on everything. Not the whole sky. One point.'
+  dur: 5.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s014
+  kind: dialogue
+  lines:
+  - 'Edgar: Spread over a room, it costs everything. In one point, almost nothing.'
+  dur: 5.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s015
+  kind: action
+  lines: []
+  src: 'night after night montage: the coin rises alone; tally marks on the concrete wall grow from one to five; Kirito''s hands steadier. SFX:
+    a coin ringing, chalk scratching.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s016
+  kind: narrator
+  lines:
+  - Night three, the coin lifts alone.
+  dur: 2.9
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s017
+  kind: action
+  lines: []
+  src: 'Kirito makes the training hall as light as the Moon. He and Edgar bounce in slow arcs, Edgar''s tie floating. Chalk on the wall: "1/6
+    g". SFX: slow, padded footsteps.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s018
+  kind: narrator
+  lines:
+  - Night four, he makes the hall weigh like the Moon.
+  dur: 4.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s019
+  kind: narrator
+  lines:
+  - One sixth of your weight.
+  dur: 2.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s020
+  kind: narrator
+  lines:
+  - Edgar does not approve of bouncing.
+  dur: 2.9
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s021
+  kind: action
+  lines: []
+  src: 'night five. Kirito presses the old car flat into a steel cube the size of a fridge, with one finger, and stays standing. SFX: a long metal
+    crunch.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s022
+  kind: narrator
+  lines:
+  - Night five, a car becomes a cube, and you stay on your feet.
+  dur: 5.8
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s023
+  kind: narrator
+  lines:
+  - Edgar says nothing.
+  dur: 1.6
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s024
+  kind: narrator
+  lines:
+  - From Edgar, that is applause.
+  dur: 2.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s025
+  kind: narrator
+  lines:
+  - If you have stayed with us this far, subscribe.
+  dur: 4.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s026
+  kind: narrator
+  lines:
+  - It is the lightest thing in this film.
+  dur: 3.7
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s027
+  kind: action
+  lines: []
+  src: 'Kirito lifts a pen with gravity and taps a tiny floating subscribe button in the air; it does not crush. Edgar nods once. SFX: a soft
+    click.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s028
+  kind: dialogue
+  lines:
+  - 'Edgar: Saturday is your funeral. Don''t go.'
+  dur: 2.9
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s029
+  kind: action
+  lines: []
+  src: 'Kirito pulls up the hood of a black coat and walks out into the rain. SFX: rain, a heavy door closing.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c07_s030
+  kind: narrator
+  lines:
+  - You go.
+  dur: 1.2
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null

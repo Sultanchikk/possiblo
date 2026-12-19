@@ -1,0 +1,369 @@
+- id: c10_s001
+  kind: action
+  lines: []
+  src: 'impact frame. The dam door blows inward. Smoke, sparks. Three silhouettes in the hole: speed, cables, fire. SFX: an explosion, alarms.'
+  dur: 1.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c10_s002
+  kind: narrator
+  lines:
+  - Flicker, Tether and Brand.
+  dur: 2.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c10_s003
+  kind: narrator
+  lines:
+  - They all know the truth.
+  dur: 2.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c10_s004
+  kind: narrator
+  lines:
+  - They serve Alden anyway.
+  dur: 2.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c10_s005
+  kind: narrator
+  lines:
+  - Alden pays in powers.
+  dur: 2.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c10_s006
+  kind: action
+  lines: []
+  src: 'Flicker blurs down the hall. Kirito makes the hall five times heavier. Flicker''s yellow streak slows to a crawl, every step like wading
+    through cement. Chalk on the floor: "x5". SFX: a deep groan, slowed footsteps.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c10_s007
+  kind: narrator
+  lines:
+  - Flicker's speed is all in his legs.
+  dur: 3.3
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c10_s008
+  kind: narrator
+  lines:
+  - In a hall five times heavier, his legs weigh five times more.
+  dur: 5.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c10_s009
+  kind: action
+  lines: []
+  src: 'Flicker sinks to his knees, then flat on the floor, pressed like a leaf in a book. SFX: a thud.'
+  dur: 1.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c10_s010
+  kind: action
+  lines: []
+  src: 'Tether fires his cables. They wrap Kirito. Kirito makes himself fall up, fast. The cables yank Tether off his feet and slam him into the
+    ceiling. SFX: cable twang, a crash.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c10_s011
+  kind: narrator
+  lines:
+  - Tether's cables never break.
+  dur: 2.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c10_s012
+  kind: narrator
+  lines:
+  - That is the problem with them.
+  dur: 2.9
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c10_s013
+  kind: narrator
+  lines:
+  - Whatever you hold on to, you go where it goes.
+  dur: 4.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c10_s014
+  kind: action
+  lines: []
+  src: 'Brand fills the turbine room with fire. Kirito presses the air itself down; it pours to the floor like water and the flames choke for
+    lack of air. SFX: a whoosh, then fire sputtering.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c10_s015
+  kind: narrator
+  lines:
+  - Fire needs air.
+  dur: 1.6
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c10_s016
+  kind: narrator
+  lines:
+  - You put the air on the floor.
+  dur: 3.3
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c10_s017
+  kind: action
+  lines: []
+  src: 'Brand''s flames go out with a pop. He stands, smoking, holding his empty hands. SFX: a small pop, a fizzle.'
+  dur: 1.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c10_s018
+  kind: narrator
+  lines:
+  - He has never seen his own hands empty before.
+  dur: 4.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c10_s019
+  kind: action
+  lines: []
+  src: 'wide, the hall in ruins: three hunters down, Wren with Flicker pinned, Kirito breathing hard but standing. SFX: dripping water, alarms.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c10_s020
+  kind: narrator
+  lines:
+  - Three heroes in four minutes.
+  dur: 2.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c10_s021
+  kind: narrator
+  lines:
+  - You are still standing.
+  dur: 2.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c10_s022
+  kind: action
+  lines: []
+  src: 'insert, the back corridor: an ivory-and-silver streak, and Edgar''s empty teacup still spinning on its tray. SFX: a whoosh, a cup rattling
+    to rest.'
+  dur: 1.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c10_s023
+  kind: action
+  lines: []
+  src: 'every screen in the base switches on at once: Alden, live, in front of a crying crowd, his hand on Edgar''s shoulder. Edgar''s hands are
+    bound in ice. SFX: a news jingle.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c10_s024
+  kind: narrator
+  lines:
+  - Then you notice what is missing from the room.
+  dur: 4.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c10_s025
+  kind: narrator
+  lines:
+  - Edgar.
+  dur: 0.8
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c10_s026
+  kind: dialogue
+  lines:
+  - 'Alden: Vale took a hostage. Sunday. The plaza. Come alone.'
+  dur: 4.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null

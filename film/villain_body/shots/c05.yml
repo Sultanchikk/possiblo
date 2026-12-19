@@ -1,0 +1,482 @@
+- id: c05_s001
+  kind: action
+  lines: []
+  src: 'Flicker is back. The yellow fan of fists. Kirito''s head sags; the shell flickers. SFX: impacts, a heartbeat slowing.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s002
+  kind: narrator
+  lines:
+  - You have maybe one minute of strength left.
+  dur: 3.7
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s003
+  kind: narrator
+  lines:
+  - The shell will spend it for you.
+  dur: 3.3
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s004
+  kind: action
+  lines: []
+  src: 'inner view, blueprint style: a white outline of the shell around Vale''s body, a thin line running from it to Kirito''s heart like a drain
+    pipe. SFX: a soft drip.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s005
+  kind: narrator
+  lines:
+  - So you do the one thing Dorian Vale never did.
+  dur: 4.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s006
+  kind: narrator
+  lines:
+  - You turn it off.
+  dur: 2.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s007
+  kind: narrator
+  lines:
+  - Vale kept it on for thirty years.
+  dur: 3.3
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s008
+  kind: narrator
+  lines:
+  - He never had to choose.
+  dur: 2.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s009
+  kind: action
+  lines: []
+  src: 'impact frame. Flicker''s fist lands on bare skin for the first time. Kirito''s head snaps sideways. SFX: a real punch, wet and loud.'
+  dur: 1.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s010
+  kind: narrator
+  lines:
+  - It hurts.
+  dur: 1.2
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s011
+  kind: narrator
+  lines:
+  - It costs nothing.
+  dur: 1.6
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s012
+  kind: action
+  lines: []
+  src: 'Flicker stares at his own fist, confused. Kirito lifts his head slowly and smiles with a split lip. SFX: a cough.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s013
+  kind: narrator
+  lines:
+  - You keep every drop of strength you have left.
+  dur: 4.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s014
+  kind: narrator
+  lines:
+  - And you spend it on one second.
+  dur: 3.3
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s015
+  kind: action
+  lines: []
+  src: 'Kirito opens his hand. The floor of the cell weighs nothing. Flicker, Brand, chairs, a water glass and a lamp rise off the floor and fall
+    upward. SFX: a deep sub-bass drop.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s016
+  kind: narrator
+  lines:
+  - The cuffs hold the hands.
+  dur: 2.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s017
+  kind: narrator
+  lines:
+  - Not the gravity.
+  dur: 1.6
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s018
+  kind: narrator
+  lines:
+  - For one second, down is the ceiling.
+  dur: 3.3
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s019
+  kind: action
+  lines: []
+  src: 'wide, the whole room upside down: everyone lands on the ceiling in a crash of lamps. The cables holding Kirito go slack; the cuffs crack
+    against the ceiling and split. SFX: a crash, glass, two cracks.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s020
+  kind: narrator
+  lines:
+  - Everything that is not bolted down goes with it.
+  dur: 4.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s021
+  kind: action
+  lines: []
+  src: 'tracking shot down a corridor turned on its side. Kirito runs along the wall; guards tumble past him like dice. Tether''s cable whips
+    after him and misses. SFX: alarms, a cable crack.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s022
+  kind: narrator
+  lines:
+  - The tower has ninety floors of guards.
+  dur: 3.3
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s023
+  kind: narrator
+  lines:
+  - You do not have strength for ninety floors.
+  dur: 3.7
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s024
+  kind: action
+  lines: []
+  src: 'he crashes through a window on the eighty-ninth floor. The city falls away under him at night. SFX: shattering glass, roaring wind.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s025
+  kind: narrator
+  lines:
+  - So you take the short way down.
+  dur: 3.3
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s026
+  kind: narrator
+  lines:
+  - Eighty-nine floors.
+  dur: 1.2
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s027
+  kind: narrator
+  lines:
+  - About three hundred metres of air.
+  dur: 2.9
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s028
+  kind: action
+  lines: []
+  src: 'the river rushes up. At the last second he bends his fall into a turn that flattens his cheeks and skims the water. Chalk on the frame:
+    "8 G". SFX: a jet-like roar, spray.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s029
+  kind: narrator
+  lines:
+  - You pull out of the fall at eight G.
+  dur: 4.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s030
+  kind: narrator
+  lines:
+  - Most people black out between four and six.
+  dur: 3.7
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s031
+  kind: narrator
+  lines:
+  - That was the last drop.
+  dur: 2.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s032
+  kind: narrator
+  lines:
+  - It went on the last ten metres.
+  dur: 3.3
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s033
+  kind: action
+  lines: []
+  src: 'wide, the river at night. A dark figure crawls onto the bank and collapses face down. In the distance, a huge old dam glows in the moonlight.
+    SFX: water dripping, crickets.'
+  dur: 2.0
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+- id: c05_s034
+  kind: narrator
+  lines:
+  - The note said the dam.
+  dur: 2.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
