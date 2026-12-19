@@ -11,3 +11,15 @@ c01_s009: {whoosh_rising_huge: 1.15}
 c01_s013: {cut_to_silence: 0.0, heartbeat_single: 0.05, +glass_crack_small: 0.02}
 c01_s020: {shell_stutter: 0.54, glass_crack_small: 0.56}
 c01_s030: {tape_whirr: 0.0, tape_stop_clunk: 1.25}
+# c01 part 2 (helper c1), synced to scenes/vb_c01b.js (seconds from the shot start)
+c01_s033: {footsteps_wet: 0.1}
+c01_s034: {rack_wheels_squeak: 0.33, odometer_tick: 0.35}
+c01_s036: {footsteps_wet: 0.0}
+c01_s038: {electric_crackle_low: 0.2}
+c01_s042: {glass_bottle_rattle: 0.26}
+c01_s043: {phone_unlock: 0.15}
+c01_s044: {gravity_hum_deep: 0.0, glass_bottles_rattle: 0.08}
+c01_s045: {whisper_close: 0.0}
+c01_s046: {splash_big: 0.03, footsteps_running_wet: 0.2, car_horn: 1.1}
+c01_s047: {odometer_tick: 0.2}
+c01_s048: {engine_fading: 0.0}
