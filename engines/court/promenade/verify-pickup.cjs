@@ -5,7 +5,12 @@ for(let f=0;f<240;f++){
  const {hands,ball,close}=pose(f)
  if(f<=115)assert.deepEqual(ball,[353,289])
  if(ball[1]<289)assert.equal(close,1)
- for(const {d,h,a,e,r} of hands){
+ for(const {d,h,a,e,r,digits} of hands){
+ if(f>=108)for(const {tip,curl} of digits){
+ assert.equal(curl,1)
+ const x=h[0]-d*tip[0]-ball[0],y=h[1]+tip[1]-ball[1]
+ assert(Math.hypot(x,y)<30,'Fingertip outside ball at '+f)
+ }
  reach=Math.max(reach,r)
  for(let p of [h,a])assert(Math.abs(Math.hypot(p[0]-e[0],p[1]-e[1])-57)<1e-6)
  if(f>=94)error=Math.max(error,Math.abs(h[0]-ball[0]-29*d),Math.abs(h[1]-ball[1]+2))

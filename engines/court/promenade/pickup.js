@@ -1,7 +1,7 @@
 // 24 fps. Coordinates in half-resolution pixels. The ball owns both grip anchors.
 function pickupPose(f){
  const ease=(a,b)=>{let u=Math.min(1,Math.max(0,(f-a)/(b-a)));return u*u*(3-2*u)}
- const bend=ease(31,86)-ease(129,177),reach=ease(43,84),lift=ease(115,177),close=ease(90,103)
+ const bend=ease(31,86)-ease(129,177),reach=ease(43,84),lift=ease(115,177),close=ease(90,108)
  const hip=[247-30*bend,203+51*bend],angle=.035+1.04*bend
  const S=[hip[0]+98*Math.sin(angle),hip[1]-98*Math.cos(angle)]
  const ball=[353-25*lift-7*ease(115,138),289-157*lift-8*(ease(126,166)-ease(166,186))+1.2*lift*Math.sin(f*.13)]
@@ -14,7 +14,15 @@ function pickupPose(f){
  h[1]-=(d===1?20:5)*(ease(46,62)-ease(69,82))
  const dx=h[0]-a[0],dy=h[1]-a[1],r=Math.hypot(dx,dy),k=Math.sqrt(Math.max(0,57*57-r*r/4))
  const e=[a[0]+dx*.5-dy*k/r,a[1]+dy*.5+dx*k/r]
- return {d,a,h,e,r,touch}
+ // Lead with the index finger. The thumb settles last.
+ const digits=[0,1,2,3,4].map(j=>{
+ const start=(d===1?90:93)+j*1.5
+ const curl=ease(start,start+9)+.8*(1-reach)
+ const row=j*4.05-5.3
+ const tip=j===4?[9+curl*3,-16+curl*5]:[10+[3,5,4,1][j]+3*curl,row*(1.7-.47*curl)+4*curl]
+ return {curl,tip,row}
+ })
+ return {d,a,h,e,r,touch,digits}
  })
  return {hip,angle,S,ball,hands,bend,close,lift,reach,ease}
 }
@@ -43,18 +51,26 @@ function Pickup(canvas,make){
  path('#ffda86',1.4,2,-29,[23,-27,28,-7]);pop()
  }
  function fingers(hand,q){
- const {d,h,touch}=hand,fold=q.close+.8*(1-q.reach)
+ const {d,h,touch,digits}=hand
  save(...h,(1-q.reach)*(-d*1.28),-d,1)
  const tone=d===1?'#261624':'#130f1b'
+ // Cast short shadows only on the visible surface of the ball.
+ if(touch>0){
+ c.save()
+ c.beginPath();c.arc((h[0]-q.ball[0])*d,q.ball[1]-h[1],30,0,2*PI);c.clip()
+ c.globalAlpha=.34*touch
+ for(const {tip,row} of digits.slice(0,4))path('#491125',4.7,2,row+1,[tip[0]*.65,row+2],[tip[0]-.5,tip[1]+1.5])
+ dot(1,1,9,10,'#491125');c.restore()
+ }
  dot(1,0,7.4,9,tone)
  for(let j=0;j<4;j++){
- let row=j*4.05-5.3,tip=(10+[3,5,4,1][j])+3*fold
- let yy=row*(1.7-.47*fold)+4*fold
+ const {row,curl:fold,tip:[tip,yy]}=digits[j]
  path('#110d17',3.7,3,row*.85,[tip*.64,row*1.16+fold*1.3],[tip,yy])
  path(d===1?'#30202a':'#211622',2.55,3,row*.85,[tip*.64,row*1.16+fold*1.3],[tip,yy])
  path('#f7a87e77',.46,6,row-.8,[tip*.67,row*1.16+fold*1.3-1],[tip,yy-1])
  }
- path(tone,4.5,-1,-4,[3,-12],[9+fold*3,-16+fold*5])
+ const fold=digits[4].curl
+ path(tone,4.5,-1,-4,[3,-12],digits[4].tip)
  path('#ebaa8277',.68,-2,-6,[3,-14],[9+fold*3,-18+fold*5])
  pop()
  }

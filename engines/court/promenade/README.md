@@ -17,8 +17,8 @@ Pass frame numbers to render.cjs for stills. All background elements and sound a
 ## Pickup
 
 Open pickup.html or run node pack.cjs to build a standalone Court-Pickup.html.
-Frames 75–94 approach the ball. Fingers close by 103. Frame 116 starts the lift.
-The two palm anchors use ball-local offsets. The pose test checks both bone lengths, hand offsets and lift timing. It does not simulate fingertip contact forces.
+Frames 75–94 approach the ball. Fingers close by 108. Frame 116 starts the lift.
+The two palm anchors use ball-local offsets. The pose test checks both bone lengths, hand offsets, projected fingertip positions and lift timing. It does not simulate fingertip contact forces.
 
 ```sh
 node verify-pickup.cjs
