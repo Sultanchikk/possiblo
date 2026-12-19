@@ -35,11 +35,11 @@ export function rain(scene,o={}){
   L.mat=new T.MeshBasicMaterial({color:col,transparent:true,opacity:L.op,depthWrite:false,side:T.DoubleSide,fog:true})
   L.mesh=new T.Mesh(g,L.mat);L.mesh.frustumCulled=false;L.mesh.renderOrder=3;root.add(L.mesh)}
  // ---- drops (hanging, lifted puddle water, drips): cel spheres with a bright rim ----
- const dropMat=toon({color:'#c3d8f6',emissive:'#30496e',rim:.8,rimColor:'#ffffff'})
+ const dropMat=toon({color:'#8fb0dc',emissive:'#1c3050',rim:.8,rimColor:'#e8f2ff'})
  const sphere=new T.SphereGeometry(1,10,8)
  const puddles=o.puddles||[],LIFT=[]
  for(const[pi,pd]of puddles.entries()){const n=Math.max(6,Math.round(pd.r*pd.r*70*(o.liftDensity??1)))
-  for(let i=0;i<n;i++){const a=R()*6.283,rr=pd.r*Math.sqrt(R());LIFT.push({x:pd.p.x+Math.cos(a)*rr,z:pd.p.z+Math.sin(a)*rr,y0:(pd.p.y??floorY)+.01,h:.06+1.35*R()**1.6,s:.012+.03*R(),ph:R()*40,delay:R()*.35,pi})}}
+  for(let i=0;i<n;i++){const a=R()*6.283,rr=pd.r*Math.sqrt(R());LIFT.push({x:pd.p.x+Math.cos(a)*rr,z:pd.p.z+Math.sin(a)*rr,y0:(pd.p.y??floorY)+.01,h:.06+1.35*R()**1.6,s:.008+.008*R(),ph:R()*40,delay:R()*.35,pi,keep:R()})}}
  const liftI=new T.InstancedMesh(sphere,dropMat,Math.max(1,LIFT.length));liftI.frustumCulled=false;liftI.castShadow=false;root.add(liftI)
  const edges=o.edges||[],DRIP=[]
  for(const e of edges){const L=e.a.distanceTo(e.b),n=Math.max(1,Math.round(L*(e.rate??2.5)))
@@ -59,7 +59,7 @@ export function rain(scene,o={}){
  crownI.frustumCulled=ringI.frustumCulled=false;root.add(crownI,ringI)
  const SPL=[];for(let i=0;i<NS;i++)SPL.push({per:.35+.4*R(),ph:R()*3})
  // ---- state set by the scene each frame ----
- let H=null,liftK=0
+ let H=null,liftK=0,liftFrac=1,liftPrev=0
  const M=new T.Matrix4(),Q=new T.Quaternion(),S=new T.Vector3(),P=new T.Vector3(),Z=new T.Vector3(),I4=new T.Quaternion()
  const vd=new T.Vector3(),side=new T.Vector3(),ax=new T.Vector3(),tmp=new T.Vector3(),rp=new T.Vector3()
  const size=area.getSize(new T.Vector3())
@@ -105,10 +105,11 @@ export function rain(scene,o={}){
   hangI.instanceMatrix.needsUpdate=true
   // lifted puddle water
   LIFT.forEach((q,i)=>{const k=smoother(liftK,q.delay*.6,q.delay*.6+.65)
-   if(k<=.001){liftI.setMatrixAt(i,M.compose(P.set(q.x,q.y0,q.z),I4,Z.set(0,0,0)));return}
-   const y=q.y0+q.h*k+.03*Math.sin(t*1.7+q.ph)*k,sx=q.s*(1+.25*Math.sin(t*2.3+q.ph))
+   if(k<=.001||q.keep>liftFrac){liftI.setMatrixAt(i,M.compose(P.set(q.x,q.y0,q.z),I4,Z.set(0,0,0)));return}
+   const k2=smoother(liftPrev,q.delay*.6,q.delay*.6+.65),vel=Math.abs(k-k2)*q.h*30   // m/s: motion stretch
+   const y=q.y0+q.h*k+.03*Math.sin(t*1.7+q.ph)*k,sx=q.s*(1+.15*Math.sin(t*2.3+q.ph))
    P.set(q.x+.02*noise1(t*.8+q.ph,1)*k,y,q.z+.02*noise1(t*.8+q.ph,2)*k);Q.setFromAxisAngle(tmp.set(.3,1,.2).normalize(),t*.9+q.ph)
-   liftI.setMatrixAt(i,M.compose(P,Q,S.set(sx,q.s*(1.15-.2*k),sx)))})
+   liftI.setMatrixAt(i,M.compose(P,I4,S.set(sx,q.s*(1.45+Math.min(3,vel*.6)),sx)))})
   liftI.instanceMatrix.needsUpdate=true
   // drips: swell 55 % of the period, fall under gravity, splash on the floor
   let si=0
@@ -134,6 +135,6 @@ export function rain(scene,o={}){
   const rr=.03+.16*smooth(u,0,1);ringI.setMatrixAt(i,M.compose(P.set(x,y+.006,z),I4,S.set(rr,1,rr)))}
  return {root,update,
   hang(tFreeze,center,radius=.3,k=1){H=k>0?{t:tFreeze,c:center.clone(),r:radius,k}:null},
-  lift(k){liftK=Math.max(0,Math.min(1,k))},
-  set(p){if(p.lift!=null)liftK=p.lift;if(p.wind)wind.copy(p.wind)}}
+  lift(k,kPrev){liftK=Math.max(0,Math.min(1,k));liftPrev=kPrev??liftK},
+  set(p){if(p.lift!=null){liftK=p.lift;liftPrev=p.liftPrev??p.lift}if(p.liftFrac!=null)liftFrac=p.liftFrac;if(p.wind)wind.copy(p.wind)}}
 }

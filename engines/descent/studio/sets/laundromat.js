@@ -22,7 +22,15 @@ const capeTex=seed=>paint(256,512,seed,(g,w,h,r)=>{g.fillStyle='#eef0f4';g.fillR
 const tagTex=seed=>paint(128,64,seed,(g,w,h)=>{g.fillStyle='#f6eed8';g.fillRect(0,0,w,h);g.fillStyle='#1d1f2a';g.font='bold 18px sans-serif';g.textAlign='center';g.fillText('TOWER',w/2,26);g.fillText('ORDER',w/2,48);edge(g,w,h,3,.6)},{repeat:false})
 const posterTex=(seed,txt,a,b)=>paint(256,360,seed,(g,w,h,r)=>{g.fillStyle=a;g.fillRect(0,0,w,h);g.fillStyle=b;g.beginPath();g.arc(w/2,h*.4,w*.28,0,7);g.fill();g.fillStyle='#f4ecd8';g.font='bold 30px sans-serif';g.textAlign='center';g.fillText(txt,w/2,h*.85);blotch(g,w,h,r,5,'#fff',.08,20,80);edge(g,w,h,4,.5)},{repeat:false})
 const tileTex=seed=>TEX.tiles(seed,'#c9c2ad',{n:8,checker:true,groutColor:'#5a5448'})
-function galaFrame(g,w,h,t){   // the corner TV: heroes waving on a red carpet (original silhouettes, no real channel)
+function towerAd(g,w,h,t){   // hero tower ad (the tower's own ivory, silver and laurel green; bible §1)
+ const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#1a2338');gr.addColorStop(1,'#3a4a66');g.fillStyle=gr;g.fillRect(0,0,w,h)
+ const x=w*.3;g.fillStyle='#efe8da';g.beginPath();g.moveTo(x-w*.06,h);g.lineTo(x-w*.025,h*.18);g.lineTo(x,h*.05);g.lineTo(x+w*.025,h*.18);g.lineTo(x+w*.06,h);g.fill()
+ g.fillStyle='#b9bec6';g.beginPath();g.arc(x,h*.2,w*.022,0,7);g.fill()
+ for(let i=0;i<3;i++){g.fillStyle='#3f6b4a';g.fillRect(x-w*.05+i*w*.035,h*(.35+.05*Math.sin(t*3+i)),w*.022,h*.32)}
+ const k=.6+.4*Math.sin(t*2);g.fillStyle=`rgba(255,248,230,${.15*k})`;g.beginPath();g.arc(x,h*.12,w*.12,0,7);g.fill()
+ g.fillStyle='#efe8da';g.font=`bold ${h*.11|0}px serif`;g.fillText('THE TOWER',w*.48,h*.42);g.font=`${h*.07|0}px serif`;g.fillText('always watching',w*.48,h*.56);g.fillText('over you',w*.48,h*.66)
+ g.fillStyle='#3f6b4a';g.fillRect(w*.48,h*.74,w*.42,h*.015)}
+function galaFrame(g,w,h,t){if(t%8>4.5)return towerAd(g,w,h,t)   // the corner TV: heroes waving on a red carpet (original silhouettes, no real channel)
  const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#2b2140');gr.addColorStop(1,'#7a3242');g.fillStyle=gr;g.fillRect(0,0,w,h)
  for(let i=0;i<14;i++){const f=Math.sin(t*7+i*3.1)>.6;g.fillStyle=f?'#fff8e0':'#6a5a7a';g.beginPath();g.arc((i*53)%w,h*.18+((i*31)%40),f?5:2,0,7);g.fill()}   // camera flashes
  g.fillStyle='#a3202c';g.fillRect(0,h*.78,w,h*.22)

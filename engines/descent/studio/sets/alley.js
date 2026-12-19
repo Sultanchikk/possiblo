@@ -155,6 +155,6 @@ export function alley(scene,world,opts={}){
  return {root,lights,lid,puddles,rain:R2,
   anchors:{dumpster:DP.clone(),valeSeat:DP.clone().add(v(-.95,0,.2)),grate:GR.clone(),bakeryDoor:BD.clone(),mouth:v(0,0,Z0-.4),kerb:v(-1,0,S0-.5),streetWalk0:v(-11,0,S0-1.2),cat:cat.position.clone(),corner:v(1.6,0,-14)},
   walkable:{min:v(-HW+.3,0,Z1+.5),max:v(HW-.3,0,Z0)},
-  set(p){if(p.lid!=null)lidK=p.lid;if(p.lift!=null)R2.lift(p.lift);if(p.tyres!=null)tyreK=p.tyres;if(p.tail!=null)tailK=p.tail;if(p.cat!=null)catLook=p.cat},
+  set(p){if(p.lid!=null)lidK=p.lid;if(p.lift!=null)R2.lift(p.lift,p.liftPrev);if(p.tyres!=null)tyreK=p.tyres;if(p.tail!=null)tailK=p.tail;if(p.cat!=null)catLook=p.cat},
   update}
 }

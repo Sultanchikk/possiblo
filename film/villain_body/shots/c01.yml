@@ -1364,7 +1364,7 @@
   sfx:
   - dryer_thump
   - tube_light_buzz
-  music: laundromat_quiet
+  music: piano_low
   bg:
   - dryer_drums_turning
   - steam_from_press
@@ -1398,7 +1398,7 @@
   - dryer_thump
   - tube_light_buzz
   - rain_on_window
-  music: laundromat_quiet
+  music: piano_low
   bg:
   - dryer_drums_turning
   - steam_from_press
@@ -1434,7 +1434,7 @@
   sfx:
   - dryer_thump
   - rain_on_window
-  music: laundromat_quiet
+  music: piano_low
   bg:
   - dryer_drums_turning
   - tv_corner_playing
@@ -1469,7 +1469,7 @@
   sfx:
   - rack_wheels_squeak
   - odometer_tick
-  music: laundromat_quiet
+  music: piano_low
   bg:
   - capes_swaying_on_rack
   - dryer_drums_turning
@@ -1507,7 +1507,7 @@
   sfx:
   - tv_applause_tinny
   - dryer_thump
-  music: laundromat_quiet
+  music: piano_low
   bg:
   - tv_corner_playing
   - tube_light_flicker
@@ -1547,7 +1547,7 @@
   - rain_medium
   - sirens_far
   - footsteps_wet
-  music: alley_tension
+  music: tension_low
   bg:
   - rain_3_depths
   - steam_from_grate
@@ -1582,7 +1582,7 @@
   - rain_medium
   - footsteps_wet
   - sign_buzz
-  music: alley_tension
+  music: tension_low
   bg:
   - bakery_sign_flicker
   - cat_on_bin
@@ -1622,7 +1622,7 @@
   sfx:
   - electric_crackle_low
   - rain_medium
-  music: alley_tension
+  music: tension_low
   bg:
   - rain_3_depths
   - steam_from_grate
@@ -1661,7 +1661,7 @@
   sfx:
   - rain_medium
   - pipe_drip
-  music: alley_tension
+  music: tension_low
   bg:
   - rain_3_depths
   - bakery_sign_flicker
@@ -1699,7 +1699,7 @@
   text: null
   sfx:
   - electric_crackle_low
-  music: alley_tension
+  music: tension_low
   bg:
   - bokeh_alley_lights
   - rain_3_depths
@@ -1734,7 +1734,7 @@
   text: null
   sfx:
   - rain_medium
-  music: alley_tension
+  music: tension_low
   bg:
   - bokeh_alley_lights
   - rain_3_depths
@@ -1766,7 +1766,7 @@
   sfx:
   - glass_bottle_rattle
   - gravity_hum_low
-  music: alley_tension
+  music: tension_low
   bg:
   - puddle_ripples
   - rain_3_depths
@@ -1811,7 +1811,7 @@
   sfx:
   - rain_medium
   - phone_unlock
-  music: alley_tension
+  music: tension_low
   bg:
   - rain_3_depths
   - bakery_sign_flicker
@@ -1864,7 +1864,7 @@
   sfx:
   - gravity_hum_deep
   - glass_bottles_rattle
-  music: alley_tension
+  music: tension_low
   bg:
   - dumpster_lid_floating
   - hanging_drops_slow_spin
@@ -1897,7 +1897,7 @@
   sfx:
   - gravity_hum_deep
   - whisper_close
-  music: alley_tension
+  music: tension_low
   bg:
   - hanging_drops_slow_spin
   - bokeh_alley_lights
@@ -1944,7 +1944,7 @@
   - splash_big
   - car_horn
   - footsteps_running_wet
-  music: alley_tension
+  music: tension_low
   bg:
   - rain_3_depths
   - headlights_street
@@ -1979,7 +1979,7 @@
   - cars_passing_wet
   - odometer_tick
   - rain_medium
-  music: alley_tension
+  music: tension_low
   bg:
   - cars_passing
   - rain_3_depths
@@ -2018,7 +2018,7 @@
   sfx:
   - engine_fading
   - rain_medium
-  music: alley_tension
+  music: tension_low
   bg:
   - tail_lights_vanishing
   - rain_3_depths
@@ -2051,7 +2051,7 @@
   - rain_medium
   - pipe_drip
   - sign_buzz
-  music: alley_tension_end
+  music: dread_drone_rising
   bg:
   - rain_3_depths
   - bakery_sign_flicker
