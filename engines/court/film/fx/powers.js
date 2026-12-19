@@ -23,6 +23,7 @@
 // Props have volume (top planes in perspective, thickness, shading, rim light, cast shadows); characters stay flat.
 //   hangDrops      raindrops fall, brake and hang still in rings around a point (the raised finger)
 //   dustRing       flat ring of cel dust pushed outward along the ground
+//   soulSmoke      grey light leaking from both eyes like thin smoke, fading (strength fn)
 //   blackDot       tiny matt black dot with a thin violet rim, specks and light spiralling into it, lens warp
 //   rain           streaks at three depths, ground splashes, edge drips; bends around moving bodies (`bend`)
 //   screenCracks   cracks spreading from a point across a rectangle, white glints on the crack lines
@@ -124,8 +125,8 @@ C.fx.powers=(layer,opts={})=>{
    for(const e of list){const k=t-e.t0,L=e.life??life[e.kind];if(e.warp){e.warp.f.enabled=false;e.warp.f.scale.x=e.warp.f.scale.y=0}
     if(k<0||k>L)continue;draw[e.kind](e,k,t)}},
  }
- for(const n of ['shell','iceFist','lightning','fire','wind','stoneLift','shellRipple','lift','hangDrops','dustRing','blackDot','rain','screenCracks'])api[n]=o=>api.add(n,o)
- const life={shell:1e9,iceFist:4,lightning:1.2,fire:3,wind:3,stoneLift:4,shellRipple:.8,lift:6,hangDrops:6,dustRing:1.6,blackDot:6,rain:1e9,screenCracks:5}
+ for(const n of ['soulSmoke','shell','iceFist','lightning','fire','wind','stoneLift','shellRipple','lift','hangDrops','dustRing','blackDot','rain','screenCracks'])api[n]=o=>api.add(n,o)
+ const life={soulSmoke:1e9,shell:1e9,iceFist:4,lightning:1.2,fire:3,wind:3,stoneLift:4,shellRipple:.8,lift:6,hangDrops:6,dustRing:1.6,blackDot:6,rain:1e9,screenCracks:5}
 
  // little shared bits
  const sparks=(cx,cy,k,seed,s,cols,dir=-PI/2,spread=PI*1.7,n=18,fl=1e9)=>{
@@ -414,6 +415,18 @@ C.fx.powers=(layer,opts={})=>{
    const dst=front<0?bk:fr;dst.push([bx,by-r1*.55+roll,r1]);if(th>.8)dst.push([bx+(R(sd+7)-.5)*14*s,by-r1*1.25+roll,r2])}
   cloud(back,bk,[0x6f6458,0x9a8c78,0xc9b89a],3);cloud(g,fr,[0x6f6458,0x9a8c78,0xc9b89a],3)
   back.ellipse(e.x,e.y,R0*.92,R0*.92*fl).fill({color:0x000000,alpha:.12*die}) // dust shadow under the wall
+ },
+ // ---- 5f. Grey soul smoke (c01 s038/s040/s045): grey light leaking from the eyes like smoke and fading.
+ //   o: {t0, at:(t)=>[[x,y],[x,y]] (both eyes), size, life, strength:(t)=>0..1}
+ soulSmoke(e,k,t){
+  const str=e.strength?e.strength(t):1;if(str<=.01)return;const eyes=e.at(t),s=e.size
+  for(const [ex,ey] of eyes){
+   add.circle(ex,ey,10*s).fill({color:0xd9dde6,alpha:.35*str});g.circle(ex,ey,3.2*s).fill({color:0xeef0f5,alpha:.9*str})
+   // thin wisps: soft grey ribbons that curl up off the eye and thin out (no puffs, so they never read as bubbles)
+   for(let i=0;i<3;i++){const sd=e.seed*29+i+ex*.01,per=1.1+R(sd)*.5,ag=(k+R(sd+1)*per)%per,q=ag/per,len=(30+R(sd+2)*30)*s*(.4+q*.8)
+    const pts=[];for(let j=0;j<=8;j++){const v=j/8,yy=ey+3*s-v*len-q*18*s,xx=ex+(i-1)*4*s+Math.sin(v*4+k*3+sd)*7*s*v+v*10*s*(i-1)
+     pts.push([xx,yy])}
+    for(let j=0;j<8;j++){const a=(1-j/8)*(1-q)*.55*str;g.moveTo(pts[j][0],pts[j][1]).lineTo(pts[j+1][0],pts[j+1][1]).stroke({width:(5-j*.45)*s,color:0xc3c7cf,alpha:a,cap:'round'})}}}
  },
  // ---- 5e. The black dot. o: {t0, at|x,y, size (1 = 11 px radius), life}
  blackDot(e,k,t){
