@@ -19,8 +19,28 @@ Court.scene({duration:32.38,fps:24,includes:['lib/shotcam.js','lib/post.js','set
   const fxL=stage.layer('c01b_fx_l',1);fxL._cast=true;laund._layers.push(fxL)
   this.kL=C.cast.kirito(actL.l,'apron');this.kS=C.cast.kirito(actS.l,'walk_home');this.kA=C.cast.kirito(actA.l,'walk_home')
   this.vale=C.cast.vale(actA.l,'coat')
-  // sitting on the asphalt: the coat skirt falls to the ground round him (hem at floor level), not at standing height
-  this.vale.spec=Object.assign({},this.vale.spec,{coat:Object.assign({},this.vale.spec.coat,{len:.8})})
+  // ---- Vale sitting on the asphalt, measured, not guessed:
+  //  * legs: the shin angle is solved from the rig's own bone lengths so the soles and the bottom of the hips both rest
+  //    exactly on the ground (y = 0), whatever the thigh angle;
+  //  * arms: two-bone IK from the rig's exact shoulder points; the palm (not the wrist) lands on the knee top / the ground;
+  //  * coat: the rig's coat is built for a standing body (its skirt hangs from standing hip height), so for sitting the
+  //    rig coat is switched off and the coat is drawn here from the real joints: fronts on the torso, the skirt lying
+  //    over the thighs and falling from the knee, the back of the skirt pooled flat on the ground behind him.
+  {const V=this.vale,S0=V.spec,R=Math.PI/180
+   this.valeCoat=S0.coat;V.spec=Object.assign({},S0,{coat:null})
+   const h=S0.h,legL=h*.47*(S0.legs||1),thigh=legL*.52,shin=legL*.48,lw=h*.034*(S0.limb||1),legHalf=(lw*1.08+4)/2,hs=h*.05
+   const L1=h*.17,L2=h*.155
+   this.sit={h,legL,thigh,shin,lw,legHalf,hs,L1,L2}
+   // shin angle so that foot.y - hip.y = legHalf (the hip limb's bottom edge sits on the ground with the soles)
+   this.sitLeg=a=>{const c=C.clamp((legHalf-Math.cos(a*R)*thigh)/shin,-1,1),sh=Math.acos(c)/R;return [a,sh-a]}
+   this.ik=(sx,sy,dir,tx,ty)=>{const dx=(tx-sx)*dir,dy=ty-sy,d=Math.min(Math.hypot(dx,dy),(L1+L2)*.995),base=Math.atan2(dx,dy)/R
+    const al=Math.acos(C.clamp((L1*L1+d*d-L2*L2)/(2*L1*d),-1,1))/R,be=Math.acos(C.clamp((L2*L2+d*d-L1*L1)/(2*L2*d),-1,1))/R
+    return [base+al,-(al+be)]}
+   // exact rig shoulder points (cast/stick.js: tw0 = sw*1.05 + h*.035, sN = shoulder + dir*tw0*.5, sF = shoulder - dir*tw0*.66)
+   this.shoulders=(a)=>{const p=a.pose,u=Math.abs(p.yaw),dir=p.yaw<0?-1:1,sw=h*.085*(S0.shoulders||1)*(1-.55*u),tw0=sw*1.05+h*.035,sh=a.joints.shoulder
+    return {dir,tw0,sN:[sh[0]+dir*tw0*.5,sh[1]+h*.012],sF:[sh[0]-dir*tw0*.66,sh[1]+h*.006]}}
+   this.coatBack=new PIXI.Graphics();V.root.addChildAt(this.coatBack,0)
+   this.coatFront=new PIXI.Graphics();V.root.addChildAt(this.coatFront,V.root.children.indexOf(V.g2))}
   // ---- props with volume: the tower cape on the counter (ivory, silver trim, real folds), the glass bottle in the alley
   this.capeG=new PIXI.Graphics();laund.anchors.counter.container.addChild(this.capeG) // on the counter top (counter layer coordinates)
   this.bottleG=new PIXI.Graphics();fxA.addChild(this.bottleG)
@@ -88,7 +108,7 @@ Court.scene({duration:32.38,fps:24,includes:['lib/shotcam.js','lib/post.js','set
   post.dof=t=>{const s=this.shotAt(t),z=stage.cam.zoom;return {focus:1,amount:z>2?.9:z>1.2?.45:.12}}
  },
  draw(t,{stage,C}){
-  const T=t+this.T0,E=C.ease,P=(name,o)=>name==='sit'?C.cast.pose('stand',Object.assign({lean:-16,crouch:0,legN:[125,-73],legF:[132,-82],armN:[14,24],armF:[-8,30],head:-20,face:'pain'},o)):C.cast.pose(name,o),n=C.noise,sh=this.shotAt(t),u=C.clamp((t-sh.t0)/(sh.t1-sh.t0))
+  const T=t+this.T0,E=C.ease,P=(name,o)=>name==='sit'?C.cast.pose('stand',Object.assign({lean:-16,crouch:0,legN:this.sitLeg(122),legF:this.sitLeg(132),armN:[14,24],armF:[-8,30],head:-20,face:'pain',sit:1},o)):C.cast.pose(name,o),n=C.noise,sh=this.shotAt(t),u=C.clamp((t-sh.t0)/(sh.t1-sh.t0))
   for(const [s,key] of [[this.laund,'L'],[this.street,'S'],[this.alley,'A']])for(const l of s._layers)l.visible=sh.set===key
   const K=this.kL,KS=this.kS,KA=this.kA,V=this.vale
   // ================= laundromat (s031-s035)
@@ -141,6 +161,16 @@ Court.scene({duration:32.38,fps:24,includes:['lib/shotcam.js','lib/post.js','set
     const r=E.snap(C.clamp((T-90.05)/.12));vp=P('sit',{yaw:.45,face:'angry',head:-4,lean:C.mix(-16,10,r),armN:[C.mix(20,100,r),C.mix(10,-10,r)],handN:'fist',talk:T>91.41&&T<93.2?Math.abs(n(T*14)):0})}
    if(T>=93.27)vp=P('sit',{yaw:.45,face:'pain',head:-30,armN:[60,70],armF:[40,80],handN:'point',handF:'open'})
    V.root.visible=T<96.17;V.set(vx,0,vp).draw(t)
+   const placeArms=(grab)=>{const sd=this.sit,R=Math.PI/180,{dir,sN,sF}=this.shoulders(V),j=V.joints,hN=j.hN,hF=[hN[0]-dir*sd.h*.05*(1-.5*Math.abs(V.pose.yaw)),hN[1]]
+     const a=V.pose.legN[0],kN=[hN[0]+Math.sin(a*R)*sd.thigh*dir,hN[1]+Math.cos(a*R)*sd.thigh]
+     // the palm centre sits .45 hs along the forearm from the wrist; solve twice so the palm (radius .52 hs) rests on the surface
+     const solve=(s0,px,py)=>{let tx=px,ty=py,ang;for(let k=0;k<3;k++){ang=this.ik(s0[0],s0[1],dir,tx,ty);const f=(ang[0]+ang[1])*R;tx=px-Math.sin(f)*dir*sd.hs*.45;ty=py-Math.cos(f)*sd.hs*.45}return ang}
+     const out={}
+     if(!grab)out.armN=solve(sN,kN[0]-dir*sd.hs*.3,kN[1]-sd.legHalf-sd.hs*.52)
+     out.armF=solve(sF,hF[0]-dir*sd.h*.11,-sd.hs*.52)
+     return out}
+   const grab=T>=90.12&&T<93.27
+   if(T<96.17){V.set(vx,0,Object.assign({},vp,placeArms(grab),grab?{}:{handN:'open'},{handF:'open'})).draw(t);vp=V.pose}
    // Kirito
    let kx=600,kp
    if(T<78.24){const q=C.clamp((T-76.74)/1.5);kx=C.mix(1350,900,q);kp=P('hands_pockets',Object.assign({yaw:-.55,face:'neutral'},C.cast.walk(T*1.7,.7),{armN:[-6,20],armF:[-12,22]}))
@@ -171,6 +201,30 @@ Court.scene({duration:32.38,fps:24,includes:['lib/shotcam.js','lib/post.js','set
     V.set(vx,0,Object.assign({},vp,{armN:ik(qv,mv[0],mv[1]),handN:'fist'})).draw(t)}
    // the grab: Vale's hand on Kirito's wrist (snap the hand to the wrist while it holds)
    this.av=[{x:V.x+V.joints.hc[0],y:V.y+V.joints.hc[1],r:V.joints.r+28},{x:KA.x+KA.joints.hc[0],y:KA.y+KA.joints.hc[1],r:KA.joints.r+28}]
+   // Vale's coat for the sitting body, from the real joints (local actor coordinates)
+   {const cb=this.coatBack,cf=this.coatFront,sd=this.sit,R=Math.PI/180,INK=0x100b12,CO=this.valeCoat.col,LI=this.valeCoat.lining;cb.clear();cf.clear()
+    if(V.root.visible){const {dir,tw0}=this.shoulders(V),j=V.joints,sh=j.shoulder,hN=j.hN,u=Math.abs(V.pose.yaw),hF=[hN[0]-dir*sd.h*.05*(1-.5*u),hN[1]]
+     const a=V.pose.legN[0],kN=[hN[0]+Math.sin(a*R)*sd.thigh*dir,hN[1]+Math.cos(a*R)*sd.thigh],H=sd.h,half=sd.legHalf
+     const F=(x)=>x*dir
+     // back of the skirt, pooled flat on the asphalt behind the hips (behind the legs and body)
+     const bk=[[hF[0]+F(-H*.03),hF[1]-H*.06],[hF[0]+F(-H*.15),-H*.025],[hF[0]+F(-H*.2),-1],[hN[0]+F(H*.08),-1],[hN[0]+F(H*.02),hN[1]-H*.04]]
+     cb.poly(bk.flat()).fill(CO).stroke({width:3,color:INK,join:'round'})
+     cb.moveTo(hF[0]+F(-H*.2),-1).lineTo(hN[0]+F(H*.08),-1).stroke({width:5,color:LI})
+     // torso fronts: shoulders to the hips, open over the shirt, lapels, wine lining on the open edge
+     const tw=tw0,shB=[sh[0]+F(-tw*.8),sh[1]+H*.012],shF=[sh[0]+F(tw*.64),sh[1]+H*.008],wB=[hF[0]+F(-H*.035),hF[1]-H*.035],wF=[hN[0]+F(H*.055),hN[1]-H*.035]
+     const neck=[sh[0]+F(tw*.05),sh[1]-H*.01]
+     cf.poly([shB,shF,wF,wB].flat()).fill(CO).stroke({width:3,color:INK,join:'round'})
+     const vb=[C.mix(wB[0],wF[0],.6),C.mix(wB[1],wF[1],.6)-H*.05]
+     cf.poly([[neck[0]+F(-H*.02),neck[1]+H*.02],[neck[0]+F(H*.035),neck[1]+H*.02],vb].flat()).fill(0x111116)
+     cf.moveTo(neck[0]+F(-H*.02),neck[1]+H*.02).lineTo(vb[0],vb[1]).stroke({width:2.5,color:INK})
+     cf.moveTo(neck[0]+F(H*.035),neck[1]+H*.02).lineTo(vb[0],vb[1]).lineTo(wF[0],wF[1]).stroke({width:4,color:LI})
+     cf.poly([[neck[0]+F(-H*.03),neck[1]+H*.012],[neck[0]+F(H*.03),neck[1]+H*.008],[sh[0]+F(tw*.25),sh[1]+H*.035],[sh[0]+F(-tw*.45),sh[1]+H*.02]].flat()).fill(CO).stroke({width:2.5,color:INK})
+     // front skirt: lies over the near thigh to the knee and falls from the knee to the ground
+     const nrm=[Math.cos(a*R)*dir,-Math.sin(a*R)],up=(p,d)=>[p[0]-nrm[0]*d*dir,p[1]+nrm[1]*d]
+     const sk=[wB,wF,up(kN,half+3),[kN[0]+F(H*.01),kN[1]-half],[kN[0]+F(-H*.02),-1],[hN[0]+F(H*.02),-1],[hF[0]+F(-H*.03),hF[1]-H*.02]]
+     cf.poly(sk.flat()).fill(CO).stroke({width:3,color:INK,join:'round'})
+     cf.moveTo(kN[0]+F(-H*.02),-1).lineTo(hN[0]+F(H*.02),-1).stroke({width:4,color:LI})
+     for(let i=1;i<3;i++){const q=i/3;cf.moveTo(C.mix(wF[0],kN[0],q),C.mix(wF[1],kN[1],q)).quadraticCurveTo(C.mix(wF[0],kN[0],q)+F(-H*.01),C.mix(wF[1],0,.6),C.mix(hN[0],kN[0],q)+F(-H*.02),-3).stroke({width:2,color:0x000000,alpha:.35})}}}
    // light: phone screen on Kirito's face (s043), cold water light on both faces (s044-s045)
    this.glow.clear()
    const hk=[KA.x+KA.joints.hc[0],KA.y+KA.joints.hc[1]],hv=[V.x+V.joints.hc[0],V.y+V.joints.hc[1]]

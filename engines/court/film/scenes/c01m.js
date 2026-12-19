@@ -73,7 +73,7 @@ Court.scene({duration:23.24,fps:24,includes:['lib/shotcam.js','lib/post.js','set
    S('s019',43.1,1.98,u=>({x:-60,y:-560,zoom:C.mix(.8,.86,E.sine(u)),rot:0})),
    S('s020',45.08,1.7,u=>({x:this.tip[0]-40,y:this.tip[1]+70,zoom:2.9,rot:.03})),
    S('s021',46.78,4.98,u=>({x:C.mix(-2600,2600,E.inOut(u)),y:-1150,zoom:.62,rot:0})),
-   S('s022',51.76,1.4,u=>{const [x,y]=head(A);const q=E.inOut(C.clamp(u/.45));return {x:C.mix(250,x+60,q),y:C.mix(-700,y+90,q),zoom:C.mix(.9,1.9,q),rot:0}}),
+   S('s022',51.76,1.4,u=>{const [x,y]=head(A);const q=E.inOut(C.clamp(u/.5));return {x:C.mix(60,x+60,q),y:C.mix(-1000,y+90,q),zoom:C.mix(1.1,1.9,q),rot:0}}),
    S('s023',53.16,2.18,u=>({x:0,y:-330,zoom:C.mix(1.05,1.7,E.inOut(u)),rot:.02})),
    S('s024',55.34,1.4,u=>({x:0,y:-330,zoom:1,rot:0})),
    S('s025',56.74,1.5,u=>({x:C.mix(-3300,1900,E.inOut(u)),y:-420,zoom:.75,rot:0})),
@@ -84,7 +84,7 @@ Court.scene({duration:23.24,fps:24,includes:['lib/shotcam.js','lib/post.js','set
    S('s030',64.94,1.4,u=>({x:-60,y:-560,zoom:.8,rot:0})),
   ]
   this.shotAt=t=>this.shots.find(s=>t>=s.t0&&t<s.t1)||this.shots[this.shots.length-1]
-  this.tip=[60,-640]
+  this.tip=[60,-640];this.scrTop=-1900
   this.rig=C.shot.rig(stage,t=>{const s=this.shotAt(t);return s.cam(C.clamp((t-s.t0)/(s.t1-s.t0)))},{drift:.8})
   for(const s of this.shots)this.rig.cut(s.t0)
   this.rig.hit(45.6-T0,.35).hit(51.76-T0,.3)
@@ -104,14 +104,14 @@ Court.scene({duration:23.24,fps:24,includes:['lib/shotcam.js','lib/post.js','set
   const vp=P('finger_up',{armN:[172,2],yaw:.25,face:T>=61.24&&T<63.08?'shock':'strain',crouch:.08+Math.abs(n(T*9))*.025,head:-14-look*18,look:-look*.8,
    talk:0,legN:[22+tr*.5,-16],legF:[-18,-6]})
   V.set(tr*.6,0,vp).draw(T)
-  const j=V.joints;this.tip=[V.x+j.wN[0]+2,V.y+j.wN[1]-30]
+  const j=V.joints;this.tip=[V.x+j.wN[0]+2,V.y+j.wN[1]-30];this.scrTop=this.tip[1]-this.scrH-60 // Alden floats above the screen's top edge
   // the screen rests on the fingertip by its bottom edge, tilted, trembling with the arm
   const rot=-.09+n(T*2)*.01+tr*.002,sc=this.scr.container,hw=this.scrH/2
   sc.rotation=rot;sc.position.set(this.tip[0]+Math.sin(rot)*hw-40,this.tip[1]-Math.cos(rot)*hw)
   this.scr.setCrack(T<45.6?.62:C.mix(.62,.86,E.snap(C.clamp((T-45.6)/.12))),-120,140);this.scr.update(T)
   // ---------- Alden: floats high in s022; close in s029 (smile on "Goodnight,", flat on "Dorian.")
   const flat=T>=64.0
-  A.set(C.mix(-420,-400,n(T*.4)),C.mix(-760,-780,n(T*.5+3)),P('float',{yaw:.55,face:T>=63.08?(flat?'cold':'smile'):'smile',armN:[50,40],armF:[40,50],handN:'open',handF:'open',cape:.3,
+  A.set(C.mix(260,300,n(T*.4)),C.mix(this.scrTop-420,this.scrTop-440,n(T*.5+3)),P('float',{yaw:.55,face:T>=63.08?(flat?'cold':'smile'):'smile',armN:[62,30],armF:[-48,50],handN:'open',handF:'open',cape:.3,
    talk:T>=63.18&&T<64.85?Math.abs(n(T*15)):0,lean:flat?4:0})).draw(T)
   A.root.visible=(sh.id==='s022'||sh.id==='s029')
   // ---------- set state
@@ -127,7 +127,7 @@ Court.scene({duration:23.24,fps:24,includes:['lib/shotcam.js','lib/post.js','set
    this.chalkTxt.visible=q>.6;this.chalkTxt.text=T>44.3?'2:59':'3:00';this.chalkTxt.position.set(cx,cy+r+70);this.chalkTxt.scale.set(T>44.3&&T<44.45?1.12:1)}
   // drone POV (end of s022, all of s023): live frame + round scope + lower third
   const pov=(sh.id==='s022'&&u>.72)||sh.id==='s023'
-  this.live.container.visible=pov;if(pov)this.live.update(T)
+  this.live.container.visible=pov;if(pov)this.live.update(T-T0)
   this.scope.clear();this.lower.visible=sh.id==='s023'&&T>53.6
   if(pov){const R=470;this.scope.rect(0,0,W,H).fill({color:0x000000,alpha:.55}).circle(W/2,H/2,R).cut()
    this.scope.circle(W/2,H/2,R).stroke({width:4,color:0xffffff,alpha:.8});for(let i=0;i<4;i++){const a=i*Math.PI/2;this.scope.moveTo(W/2+Math.cos(a)*(R-40),H/2+Math.sin(a)*(R-40)).lineTo(W/2+Math.cos(a)*(R+30),H/2+Math.sin(a)*(R+30)).stroke({width:4,color:0xffffff,alpha:.8})}
