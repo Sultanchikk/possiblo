@@ -9,3 +9,6 @@ refs_web/
 # renders and previews stay out of git
 *.mp4
 _previews/
+
+# dependencies never go into git
+node_modules/
