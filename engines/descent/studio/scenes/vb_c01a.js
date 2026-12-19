@@ -44,7 +44,7 @@ const ease=(t,a,b)=>smoother(t,a,b)
 
 export function build(canvas){
  const S=studio(canvas,{fov:40,samples:4,shadows:true,near:.08,far:900}),world=new World()
- const BIG=[{t:EDIT_ICE,p:v(X,1.55,SKID0-.75),size:1.7,seed:1,light:1200},{t:EDIT_PUNCH,p:v(X,1.5,SKID1-.78),size:1.9,seed:2,light:1500},{t:EDIT_LAND,p:v(X,.4,LAND),size:1.1,seed:3,light:500},{t:EF0,p:v(X,2.55,CATCH),size:.9,seed:4,light:700}]
+ const BIG=[{t:EDIT_ICE,p:v(X,1.55,SKID0-.75),size:1.7,seed:1,light:1200},{t:EDIT_PUNCH,p:v(X,1.5,SKID1-.78),size:1.9,seed:2,light:1500},{t:EDIT_LAND,p:v(X,.4,LAND),size:.75,seed:3,light:350},{t:EF0,p:v(X,2.55,CATCH),size:.9,seed:4,light:700}]
  S.renderer.localClippingEnabled=true
  S.scene.background=new T.Color('#070a14')
  const SET=plaza(S.scene,world,{seed:808,camera:S.cam})
@@ -52,6 +52,15 @@ export function build(canvas){
  LIGHT.keyDir.value.set(-.45,.75,.5).normalize();LIGHT.rimDir.value.set(.6,.35,-.7).normalize();LIGHT.rimColor.value.set('#9fc0ff');LIGHT.keyColor.value.set('#ffd9a8')
  // FX
  const ice=VB.iceFist(S.scene),bolts=VB.lightning(S.scene),shellV=VB.shell(S.scene),sparksHit=VB.hitSparks(S.scene),rings=VB.shockRings(S.scene)
+ // level-2 FX (user 2026-12-19, reference video): craters with glowing seams, grit storms, cel smoke clouds, trails, focus ticks
+ const craters={land:VB.crater(S.scene,{seed:3}),crash:VB.crater(S.scene,{seed:5}),feet:VB.crater(S.scene,{seed:7}),ice:VB.crater(S.scene,{seed:9})}
+ const grits={ice:VB.grit(S.scene,{seed:1,count:180,color:'#bfe8ff',speed:9,dir:v(0,.4,-1),cone:.9,size:.05}),iceStone:VB.grit(S.scene,{seed:2,count:120,speed:6,dir:v(0,1,0),cone:.8}),
+  skid:[0,1,2].map(i=>VB.grit(S.scene,{seed:10+i,count:70,speed:4,dir:v(0,1,-.6),cone:.6,size:.035})),crash:VB.grit(S.scene,{seed:20,count:220,speed:9,dir:v(0,1,0),cone:.9,size:.07}),
+  punch:VB.grit(S.scene,{seed:21,count:160,speed:8,dir:v(0,.5,-1),cone:1,size:.04,color:'#ffb070'}),land:VB.grit(S.scene,{seed:22,count:260,speed:8,dir:v(0,1,0),cone:.9,size:.07}),feet:VB.grit(S.scene,{seed:23,count:90,speed:3,dir:v(0,1,0),cone:.9,size:.04})}
+ const smokeCol=['#f6dfba','#c9a8c9','#6c5a88']
+ const clouds={crash:FX.smokePuffs(S.scene,{origin:v(-6,.4,-14),count:46,duration:3.4,spread:1.9,rise:1.1,scale:2.4,seed:31,colors:smokeCol,heat:0}),land:FX.smokePuffs(S.scene,{origin:v(X,.3,LAND),count:50,duration:3.4,spread:2.0,rise:1.0,scale:2.5,seed:32,colors:smokeCol,heat:0}),
+  ice:FX.smokePuffs(S.scene,{origin:v(X,1.4,SKID0-.6),count:30,duration:2.4,spread:2,rise:.4,scale:1.6,seed:33,colors:['#f4fbff','#bcd6ee','#7d96bc'],heat:0}),punch:FX.smokePuffs(S.scene,{origin:v(X,1.5,SKID1-.7),count:30,duration:2.2,spread:1.8,rise:.7,scale:1.6,seed:34,colors:smokeCol,heat:0})}
+ const trails={ice:VB.trail(S.scene,{color:'#dff4ff',width:1.4,bright:1.3}),dive:VB.trail(S.scene,{color:'#ffb050',width:.9,bright:1.5,additive:true}),plank:VB.trail(S.scene,{color:'#f0f4ff',width:.8})}
  const IMP=VB.impacts(S.scene),fireSplash=[0,1,2,3,4].map(i=>FX.fire(S.scene,{origin:v(),size:.3,seed:60+i})),contactSparks=[FX.sparks(S.scene,{origin:v(X,1.55,SKID0-.75),count:60,dir:v(0,.3,-1),cone:1.1,speed:7,seed:71,color:'#dff6ff'}),FX.sparks(S.scene,{origin:v(X,1.5,SKID1-.78),count:80,dir:v(0,.3,-1),cone:1.1,speed:8,seed:72})]
  const trench=VB.trenches(S.scene),ring=VB.drops(S.scene,{count:110}),sheet=VB.waterSheet(S.scene),H=VB.hud(S)
  const deb=[VB.debris(S.scene,{seed:3,count:16,size:.2,speed:5,dir:v(0,1,1),t0:.15}),VB.debris(S.scene,{seed:4,count:22,size:.35,speed:7,dir:v(0,1,0),colors:['#3a3f4c','#5d3a36','#2b2f3a'],t0:5.0}),
@@ -198,7 +207,7 @@ export function build(canvas){
   sh('s004',{lens:20,pos:v(X-5,1.2,SKID1+2),aim:v(X+1,2.4,SKID1-7),focus:v(X,1.4,SKID1),aperture:.006}),
   sh('s005b',{lens:50,pos:u=>{const a=aldenPose(mix(6.16,6.5,u)).root;return a.clone().add(v(1.2,.4,3.2))},aim:u=>aldenPose(mix(6.16,6.5,u)).root.clone().add(v(0,.3,0)),ease:'lin',aperture:.03,clamp:false}),
   sh('s005d',{lens:35,pos:v(X-5.2,1.4,SKID1-.6),aim:v(X,1.4,SKID1-.6),focus:v(X,1.4,SKID1-.6),aperture:.02}),
-  sh('s006',{lens:28,pos:[[0,v(X-8,1.6,-4)],[.45,v(X-9,1.8,4)],[1,v(X-10,3.5,8)]],aim:[[0,v(X,1.5,-4)],[.4,v(X,1.4,8)],[.65,v(X,1.6,12)],[1,v(4,14,-12)]],focus:v(X,1.5,0),aperture:.008}),
+  sh('s006',{lens:28,pos:u=>{const r=valePose(story(TS('s006')+Math.min(u,.62)*(TE('s006')-TS('s006'))),0).root;return r.clone().add(v(-7.5,.5,-1.5+2*u))},aim:u=>{const r=valePose(story(TS('s006')+Math.min(u,.62)*(TE('s006')-TS('s006'))),0).root.clone().add(v(0,.2,0));return u<.62?r:r.lerp(aHead(),smooth(u,.62,1))},ease:'lin',aperture:.006}),
   sh('s007',{lens:28,pos:[[0,v(17,15,-27)],[1,v(16.5,16.5,-28)]],aim:[[0,v(12.5,18.5,-35)],[1,v(10,20,-35)]],focus:v(11,20,-35),aperture:.002,clamp:false}),
   sh('s008',{lens:24,pos:[[0,v(-2,2.2,20.5)],[1,v(-1.5,2.6,17.5)]],aim:[[0,v(0,22,-26)],[1,v(0,26,-26)]],focus:v(0,26,-26),aperture:.003}),
   sh('s009',{lens:32,pos:[[0,v(1.5,22.2,-21)],[1,v(1,22.6,-22.5)]],aim:v(0,29,-27),focus:v(0,28,-27),aperture:.004,clamp:false}),
@@ -278,6 +287,13 @@ export function build(canvas){
   // fire splashing round the shell on the fire punch: tongues spread over the bubble surface for 0.5 s
   fireSplash.forEach((F,i)=>{const u=t-EDIT_PUNCH,on=u>0&&u<.55;F.root.visible=on;if(!on)return;const a=(i-2)*.55,r=1.2*Math.min(1,u*5)
    F.root.position.set(X+Math.sin(a)*r*.75,1.1+Math.cos(a*1.3)*r*.5,SKID1-.8+(1-Math.cos(a))*.4);F.update(u*3,S.cam)})
+  {const tr=(f,a,b,n=14)=>{const out=[];for(let k=0;k<n;k++){const s2=st-k*.03;if(s2<a)break;out.push(f(s2))}return st>a&&st<b?out:null}
+   trails.ice.update(tr(s2=>iceAt(s2).p,-.75,.15),S.cam,1.4);trails.dive.update(tr(s2=>aldenPose(s2).root.clone().add(v(0,.3,0)),6.16,6.62),S.cam,.9);trails.plank.update(tr(s2=>valePose(s2,s2).root.clone(),6.8,8.0),S.cam,.8)}
+  craters.ice.update(st,v(X,0,SKID0),.15,.7);craters.crash.update(st,v(-6,0,-14),5.05,1.3);craters.land.update(st,v(X,0,LAND),8.0,1.6);craters.feet.update(st,v(X,0,CATCH),FREEZE0+.02,.8)
+  grits.ice.update(st,v(X,1.55,SKID0-.75),.15);grits.iceStone.update(st,v(X,.1,SKID0),.17);grits.skid.forEach((g,i)=>g.update(st,v(X,.05,mix(SKID0,SKID1,.2+.25*i)),.3+.2*i))
+  grits.crash.update(st,v(-6,.3,-14),5.05);grits.punch.update(st,v(X,1.5,SKID1-.78),6.6);grits.land.update(st,v(X,.2,LAND),8.0);grits.feet.update(st,v(X,.05,CATCH),FREEZE0+1.6)
+  clouds.crash.update(st-5.05,S.cam);clouds.land.update(st-8.0,S.cam);clouds.ice.update(st-.15,S.cam);clouds.punch.update(st-6.6,S.cam)
+  for(const [k,t0] of [['crash',5.05],['land',8.0],['ice',.15],['punch',6.6]])clouds[k].root.visible=st>=t0&&st<t0+3.6
   sparksHit.update(st,[{p:TIP.clone().add(v(0,.05,0)),t:FREEZE0-.01,size:(t>=TS('s015')&&t<EF1)?0:frozen(t)?.55:.6,life:frozen(t)?99:.3}].map(h=>frozen(t)&&h.t===FREEZE0-.01?{...h,t:st-.05}:h))
   rings.update(st,[{p:v(X,1.5,SKID0-.7),t:.15,n:v(0,0,1),size:3},{p:v(X,.05,SKID1),t:1.0,size:3.5},{p:v(X,1.5,SKID1-.7),t:6.6,n:v(0,0,1),size:3.2},{p:v(X,.05,LAND),t:8,size:4},{p:TIP.clone(),t:FREEZE0,size:2.5,life:.5},{p:v(X,.05,CATCH),t:FREEZE0+1.6,size:3}])
   // hanging drops around the finger (freeze), released later
@@ -307,6 +323,8 @@ export function build(canvas){
   if(inShot('s030'))VB.vhs(c,W,Hh,t,1)
   for(const h of BIG)if(!(h.t===EF0&&t>EF0+.3))VB.impactHud(c,W,Hh,S.cam,h.p,t,h.t,FPS,h.seed)
   if(t>=EDIT_ICE&&t<EDIT_ICE+3/FPS){const k=Math.floor((t-EDIT_ICE)*FPS);if(k<2)VB.impactLines(c,W,Hh,W*.48,Hh*.48,7)}
+  for(const h of BIG){const f=(t-h.t)*FPS;if(f<0||f>12||(h.t===EF0&&!frozen(t)&&f>12))continue;const [cx,cy,fr2]=VB.toScreen(S.cam,h.p,W,Hh);if(fr2)VB.focusTicks(c,W,Hh,cx,cy,1-f/12,h.seed,.65)}
+  if(frozen(t)&&inShot('s013')){const [cx,cy,fr2]=VB.toScreen(S.cam,TIP,W,Hh);if(fr2)VB.focusTicks(c,W,Hh,cx,cy,.8,9,.5)}
   H.commit()
  }
 

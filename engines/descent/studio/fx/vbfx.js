@@ -251,3 +251,63 @@ export function impactHud(ctx,W,H,cam,p,t,t0,fps=30,seed=1){const f=(t-t0)*fps;i
  const R=rng(seed+Math.floor(f/2)*7),k=1-f/8;ctx.save()
  for(let i=0;i<90;i++){const a=R()*Math.PI*2,r0=H*(.16+.12*R()+.06*f/8),r1=r0+H*(.25+.6*R())*k,w=1+5*R()*k;ctx.strokeStyle=i%4?`rgba(255,255,255,${.85*k})`:`rgba(255,180,80,${.8*k})`;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0);ctx.lineTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1);ctx.stroke()}
  ctx.restore()}
+
+// ================================================================ FX level 2 (user 2026-12-19: "не упрощай", reference-level hits)
+// crater: the ground breaks under a heavy hit or landing. Paving plates (two rings of wedges) tilt up around the
+// contact, hot seams glow between them, radial cracks run out, a raised rim. update(t, origin, t0, k=size).
+export function crater(scene,o={}){
+ const R=rng(o.seed??61),g=new T.Group();scene.add(g)
+ const slab=cel({lit:o.color||'#454c60',shade:'#1a1e2a'}),seamM=new T.MeshBasicMaterial({color:new T.Color('#ffb060').multiplyScalar(1.6)}),crackM=new T.MeshBasicMaterial({color:'#0a0c14'})
+ const plates=[]
+ // each slab hangs on a pivot at its inner edge, so it tips up like broken paving pushed out of the ground
+ for(const [r0,r1,n] of [[.05,.55,6],[.55,1.15,10],[1.15,1.75,14]]){for(let i=0;i<n;i++){const a0=(i+R()*.15)/n*Math.PI*2,a1=(i+1-R()*.15)/n*Math.PI*2,am=(a0+a1)/2,sh=new T.Shape()
+   const pts=[[r0,a0],[r1,a0+(R()-.5)*.08],[r1,a1+(R()-.5)*.08],[r0,a1]].map(([r,a])=>[Math.cos(a)*r-Math.cos(am)*r0,Math.sin(a)*r-Math.sin(am)*r0])
+   pts.forEach(([x,y],k)=>k?sh.lineTo(x,y):sh.moveTo(x,y));const geo=new T.ExtrudeGeometry(sh,{depth:.1,bevelEnabled:false});geo.rotateX(-Math.PI/2)
+   const pv=new T.Group();pv.position.set(Math.cos(am)*r0,-.02,-Math.sin(am)*r0);g.add(pv);const m=new T.Mesh(geo,slab);pv.add(m)
+   const edge=new T.Mesh(new T.BoxGeometry(.04,.02,(r1-r0)*.9),seamM);edge.userData.noInk=true;edge.position.set(Math.cos(am)*(r1-r0)/2,.11,-Math.sin(am)*(r1-r0)/2);edge.rotation.y=am+Math.PI/2;edge.rotateY(Math.PI/2);pv.add(edge)
+   plates.push({m:pv,am,r0,r1,tilt:(.18+.32*R())*(r0>.1?1:.4),lift:.02+.06*R(),spin:(R()-.5)*.3})}}
+ const seams=[];for(let i=0;i<22;i++){const a=R()*Math.PI*2,l=.6+R()*1.2,m=new T.Mesh(new T.PlaneGeometry(.05,l),seamM);m.rotation.x=-Math.PI/2;m.rotation.z=a;m.position.set(Math.cos(a)*l/2,.015,-Math.sin(a)*l/2);m.userData.noInk=true;g.add(m);seams.push(m)}
+ const cracks=[];for(let i=0;i<16;i++){const a=R()*Math.PI*2,l=1.8+R()*2.6,m=new T.Mesh(new T.PlaneGeometry(.035,l),crackM);m.rotation.x=-Math.PI/2;m.rotation.z=a+(R()-.5)*.3;m.userData.noInk=true;g.add(m);cracks.push({m,a,l})}
+ finish(g)
+ return {root:g,update(t,origin,t0,k=1){const u=t-t0;g.visible=u>=0;if(!g.visible)return;g.position.copy(origin);g.position.y=(origin.y||0)+.002;g.scale.setScalar(k)
+  const e=1-Math.exp(-u*14)
+  for(const p of plates){const tilt=p.tilt*e*(1+.15*Math.exp(-u*3)*Math.sin(u*22))
+   const ax=v(-Math.sin(p.am),0,-Math.cos(p.am));p.m.quaternion.setFromAxisAngle(ax,tilt);p.m.position.y=-.02+p.lift*e}
+  const glow=Math.max(0,1-u/2.5);seamM.color.setRGB(1.6*glow+.1,.69*1.6*glow+.05,.38*1.6*glow+.03);for(const s of seams)s.visible=glow>.05
+  for(const c of cracks){const l=c.l*Math.min(1,u*6);c.m.scale.y=Math.max(.01,l/c.l);c.m.position.set(Math.cos(c.a)*l/2,.012,-Math.sin(c.a)*l/2)}}}
+}
+// grit: many small chunks and gravel bits with motion stretch, thrown from a point; instanced, bounces once.
+export function grit(scene,o={}){
+ const n=o.count??160,R=rng(o.seed??71),geo=new T.TetrahedronGeometry(1,0)
+ const m=new T.InstancedMesh(geo,cel({lit:o.color||'#7c849c',shade:'#232838'}),n);m.frustumCulled=false;scene.add(m);finish(m)
+ const P=[...Array(n)].map(()=>{const d=(o.dir||v(0,1,0)).clone().normalize().add(v(R()-.5,R()-.5,R()-.5).multiplyScalar(2*(o.cone??1))).normalize();return {v:d.multiplyScalar((o.speed??7)*(.3+R())),s:(o.size??.05)*(.4+R()*1.2),spin:v(R(),R(),R()).multiplyScalar(20),off:v(R()-.5,R()*.3,R()-.5).multiplyScalar(o.spread??.3)}})
+ const M=new T.Matrix4(),q=new T.Quaternion(),sc=v(),p=v(),floor=o.floorY??0
+ return {root:m,update(t,origin,t0){const u=t-t0;m.visible=u>=0&&u<(o.life??2.2);if(!m.visible)return
+  P.forEach((a,i)=>{let y=origin.y+a.off.y+a.v.y*u-4.9*u*u,k=u;const vy=a.v.y-9.8*u
+   if(y<floor){const tb=(a.v.y+Math.sqrt(a.v.y*a.v.y+19.6*(origin.y+a.off.y-floor)))/9.8,d=u-tb;k=tb+d*.3*Math.exp(-d*3);y=floor+Math.max(0,1.5*d-4.9*d*d)}
+   p.set(origin.x+a.off.x+a.v.x*k,Math.max(floor+a.s*.3,y),origin.z+a.off.z+a.v.z*k)
+   const sp=Math.hypot(a.v.x,vy,a.v.z),str=y>floor+.05?1+Math.min(3,sp*.12):1
+   q.setFromEuler(new T.Euler(a.spin.x*Math.min(u,.8),a.spin.y*Math.min(u,.8),a.spin.z*Math.min(u,.8)));sc.set(a.s,a.s*str,a.s);M.compose(p,q,sc);m.setMatrixAt(i,M)})
+  m.instanceMatrix.needsUpdate=true}}
+}
+// trail: a camera-facing ribbon through recent positions of a moving thing (fist, diving body, flying body).
+// update(points newest-first, cam); colour fades along the tail.
+export function trail(scene,o={}){
+ const N=o.points??16,geo=new T.BufferGeometry(),P=new Float32Array(N*2*3),A=new Float32Array(N*2),idx=[]
+ for(let i=0;i<N-1;i++){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}
+ geo.setAttribute('position',new T.BufferAttribute(P,3));geo.setAttribute('alpha',new T.BufferAttribute(A,1));geo.setIndex(idx)
+ const mat=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,blending:o.additive?T.AdditiveBlending:T.NormalBlending,uniforms:{c:{value:new T.Color(o.color||'#e8f4ff').multiplyScalar(o.bright??1)}},
+  vertexShader:`attribute float alpha;varying float vA;void main(){vA=alpha;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`uniform vec3 c;varying float vA;void main(){gl_FragColor=vec4(c,vA);}`})
+ const m=new T.Mesh(geo,mat);m.frustumCulled=false;m.userData.noInk=true;m.renderOrder=6;scene.add(m)
+ return {root:m,update(pts,cam,w=o.width??.5,alpha=1){m.visible=pts&&pts.length>1&&alpha>0;if(!m.visible)return;const n=Math.min(N,pts.length),cp=cam.position
+  for(let i=0;i<N;i++){const k=Math.min(i,n-1),a=pts[Math.max(0,k-1)],b=pts[Math.min(n-1,k+1)],p=pts[k],tg=b.clone().sub(a),view=cp.clone().sub(p),side=v().crossVectors(tg,view).normalize().multiplyScalar(w*(1-k/n)*.5)
+   P.set(p.clone().add(side).toArray(),i*6);P.set(p.clone().sub(side).toArray(),i*6+3);const al=alpha*(1-k/(n-1))**1.4;A[i*2]=A[i*2+1]=al}
+  geo.attributes.position.needsUpdate=true;geo.attributes.alpha.needsUpdate=true}}
+}
+// focus ticks (reference look): short white wedges pointing at the subject around a ring, plus a dark tunnel vignette.
+export function focusTicks(ctx,W,H,cx,cy,k,seed=3,tunnel=.6){if(k<=0)return;const R=rng(seed);ctx.save()
+ const g=ctx.createRadialGradient(cx,cy,H*.25,cx,cy,H*.95);g.addColorStop(0,'rgba(10,6,14,0)');g.addColorStop(1,`rgba(20,8,14,${tunnel*k})`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H)
+ for(let i=0;i<26;i++){const a=i/26*Math.PI*2+R()*.12,r0=H*(.36+.06*R()),r1=r0+H*(.05+.05*R()),w=.012+.01*R()
+  ctx.fillStyle=`rgba(255,255,255,${.95*k})`;ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0);ctx.lineTo(cx+Math.cos(a+w)*r1,cy+Math.sin(a+w)*r1);ctx.lineTo(cx+Math.cos(a-w)*r1,cy+Math.sin(a-w)*r1);ctx.fill()}
+ ctx.restore()}
