@@ -56,7 +56,7 @@ Court.scene({duration:20,fps:24,includes:['cast/stick.js','cast/villain_body.js'
   pw.lightning({t0:3.2,at:hand(Al),tx:150,ty:0,dur:.75,lead:.35,seed:7,size:1,life:2.2})
   this.fx.debris({t0:3.6,x:150,y:-6,size:.7,dir:1,seed:9,floor:0}).smoke({t0:3.7,x:150,y:-10,size:.9,seed:3,wind:.3,life:1.9})
   // C: fire punch (t0 5.6): the fist burns from the wind-up, Alden flies in, stops on the shell at 7.0
-  pw.fire({t0:5.6,at:hand(Al),size:1.1,seed:2,life:2.6})
+  pw.fire({t0:5.6,at:hand(Al),size:1.25,floor:0,seed:2,life:2.6})
   pw.shellRipple({t0:7.0,at:shellC,rx:215,ry:290,hit:()=>hand(Al)(),seed:3})
   this.fx.flash({t0:7.0,x:420-200,y:-330,size:.9,seed:5}).sparks({t0:7.0,x:420-210,y:-330,size:1,dir:-1.4,spread:1.6,seed:6}).ring({t0:7.0,x:420,y:0,size:.8,seed:3})
   // D: wind (t0 8.2) and pavement slabs lifting in front of Alden

@@ -19,7 +19,8 @@
 //   stoneLift      pavement slabs pried out of the ground, rising with wobble, dust and grit falling off, holes left behind
 //   shell          the gravity shell's faint lens edge (always-on look), with a tired stutter (`flicker`)
 //   shellRipple    gravity shell: bubble edge + concentric refraction rings from the hit point (+ DisplacementFilter)
-//   lift           an object (stone, slab, bin or your own draw fn) rising with slow spin, dust falling off it
+//   lift           an object (faceted stone, 3D slab, cylinder bin, or your own draw fn) rising with slow spin, cast shadow, dust falling off
+// Props have volume (top planes in perspective, thickness, shading, rim light, cast shadows); characters stay flat.
 //   hangDrops      raindrops fall, brake and hang still in rings around a point (the raised finger)
 //   dustRing       flat ring of cel dust pushed outward along the ground
 //   blackDot       tiny matt black dot with a thin violet rim, specks and light spiralling into it, lens warp
@@ -59,6 +60,30 @@ function crystal(g,pts,cols=ICE,w=3){
 function glint(g,x,y,s,a=1,col=0xffffff){
  g.poly([x,y-s,x+s*.18,y-s*.18,x+s,y,x+s*.18,y+s*.18,x,y+s,x-s*.18,y+s*.18,x-s,y,x-s*.18,y-s*.18]).fill({color:col,alpha:a})
 }
+// ---- volume for props (user rule: everything but the characters has volume; stickmen stay flat)
+// slab3d: a paving slab seen a little from above: lit top face in perspective, front edge with thickness, dark side
+// face, a broken underside with soil and pebbles, a rim light on the top's back edge. P(lx,ly) maps local -> world
+// (local: x right, y down; the front top edge is y = 0). cols: [top, top shade, front, side]
+const PAVE=[0xa29d97,0x8a8580,0x6c6762,0x4d4945]
+function slab3d(g,P,w,d,th,seed,cols=PAVE,soil=true){
+ const ox=d*.38,dy=d*.42,F=(x,y)=>P(x,y)
+ const top=[F(-w/2,0),F(w/2,0),F(w/2+ox,-dy),F(-w/2+ox,-dy)],front=[F(-w/2,0),F(w/2,0),F(w/2,th),F(-w/2,th)],side=[F(w/2,0),F(w/2+ox,-dy),F(w/2+ox,-dy+th),F(w/2,th)]
+ if(soil){const sp=[F(-w/2,th)];for(let i=1;i<8;i++){const q=i/8;sp.push(F(-w/2+w*q+(R(seed+i)-.5)*8,th+(6+R(seed+i*3)*12)))}sp.push(F(w/2,th),F(w/2+ox,-dy+th))
+  g.poly(sp.flat()).fill(0x3e3024).stroke({width:2.5,color:INK,join:'round'})
+  for(let i=0;i<4;i++){const [px,py]=F(-w/2+w*(.15+R(seed+i*7)*.7),th+5+R(seed+i*5)*6);g.circle(px,py,2.5+R(seed+i)*2.5).fill(0x7d7468).stroke({width:1.2,color:INK})}}
+ g.poly(side.flat()).fill(cols[3]).stroke({width:3,color:INK,join:'round'})
+ g.poly(front.flat()).fill(cols[2]).stroke({width:3,color:INK,join:'round'})
+ g.poly(top.flat()).fill(cols[0]).stroke({width:3,color:INK,join:'round'})
+ // top shading: a cooler band toward the front edge and one stain; strata on the broken front; rim light on the back edge
+ g.poly([...F(-w/2,0),...F(w/2,0),...F(w/2+ox*.3,-dy*.3),...F(-w/2+ox*.3,-dy*.3)]).fill({color:cols[1],alpha:.9})
+ const st=F(-w*.15+ox*.5,-dy*.55);g.ellipse(st[0],st[1],w*.12,dy*.18).fill({color:0x000000,alpha:.1})
+ for(let i=1;i<3;i++){const a=F(-w/2+4,th*i/3),b=F(w/2-4,th*i/3+(R(seed+i)-.5)*4);g.moveTo(a[0],a[1]).lineTo(b[0],b[1]).stroke({width:1.4,color:INK,alpha:.45})}
+ const r0=F(-w/2+ox,-dy),r1=F(w/2+ox,-dy);g.moveTo(r0[0],r0[1]).lineTo(r1[0],r1[1]).stroke({width:3,color:0xdfe6f2,alpha:.75,cap:'round'})
+ const c0=F(-w/2,0),c1=F(-w/2+ox,-dy);g.moveTo(c0[0],c0[1]).lineTo(c1[0],c1[1]).stroke({width:2,color:0xdfe6f2,alpha:.5,cap:'round'})
+}
+const STONE=[0x5a524a,0x8a8074,0xbcb09f]
+// cast shadow on the floor under a lifted thing: shrinks and fades with height
+function castShadow(g,x,fl,w,h){const k=C.clamp(1-h/700);if(k<=0)return;g.ellipse(x,fl,w*(.55+.45*k),w*.14*(.6+.4*k)).fill({color:0x000000,alpha:.38*k})}
 // jagged polyline by midpoint displacement (seeded)
 function bolt(x1,y1,x2,y2,seed,amp,depth){
  let pts=[[x1,y1],[x2,y2]]
@@ -198,7 +223,10 @@ C.fx.powers=(layer,opts={})=>{
   // trail direction: opposite to the motion, bent upward; when still, straight up (or e.dir)
   const still=e.dir??-PI/2,mv=sp>60?atan2(-vy,-vx):still,wm=C.clamp(sp/900),up=e.up??.35
   const base=atan2(sin(mv)*wm+sin(still)*(1-wm)+(-1)*up*wm*.6,cos(mv)*wm+cos(still)*(1-wm))
-  const tongues=[]
+  const tongues=[],backT=[]
+  const bb=atan2(sin(base)+sin(still)*1.5,cos(base)+cos(still)*1.5) // the back layer rises more than it trails, so it never sweeps over the caster's head
+  for(let i=0;i<7;i++){const sd=e.seed*71+i,a=bb+(R(sd)-.5)*.9+C.noise(fs*.6+sd)*.25
+   backT.push({a,len:(115+R(sd+1)*110)*s*(1+wm*.8)*(.8+.3*R(sd+fs*5))*grow,w:(38+R(sd+2)*24)*s*grow,bx:x+(R(sd+3)-.5)*60*s,by:y+(R(sd+4)-.5)*50*s,sd})}
   for(let i=0;i<9;i++){const sd=e.seed*19+i,a=base+(R(sd)-.5)*1.1+C.noise(fs*.7+sd)*.25
    const len=(90+R(sd+1)*110)*s*(1+wm*.8)*(.75+.35*R(sd+fs*3))*grow,w=(26+R(sd+2)*20)*s*grow
    const bx=x+(R(sd+3)-.5)*40*s,by=y+(R(sd+4)-.5)*40*s
@@ -207,12 +235,17 @@ C.fx.powers=(layer,opts={})=>{
    for(let j=0;j<=n;j++){const q=j/n,wig=sin(q*3.2+fs*1.7+sd)*w*.45*q,cx=bx+ux*len*lf*q+nx*wig,cy=by+uy*len*lf*q+ny*wig,hw=w*wf*(1-q)**.75*(q<.2?.75+q*1.25:1)
     L2.push(cx+nx*hw,cy+ny*hw);R2.unshift(cx-nx*hw,cy-ny*hw)}
    return L2.concat(R2)}
-  for(const tg of tongues)g.poly(shape(tg,1,1)).fill(INK).stroke({width:7,color:INK,join:'round'})
+  // heat glow on the ground under the flame (e.floor), brighter the closer the fire is
+  if(e.floor!=null){const hgt=e.floor-y,a=C.clamp(1-hgt/700)*grow;if(a>0){for(let i=0;i<4;i++)add.ellipse(x,e.floor,(90+i*55)*s,(14+i*9)*s).fill({color:0xff8a2a,alpha:.1*a});back.ellipse(x,e.floor,70*s,10*s).fill({color:0xffb45a,alpha:.25*a})}}
+  // back layer: big dark tongues, then the front layer with the hot core; one shared ink silhouette
+  for(const tg of backT.concat(tongues))g.poly(shape(tg,1,1)).fill(INK).stroke({width:7,color:INK,join:'round'})
+  for(const tg of backT)g.poly(shape(tg,1,1)).fill(0x6e160e)
+  for(const tg of backT)g.poly(shape(tg,.72,.75)).fill(0xc8401a)
   for(const tg of tongues)g.poly(shape(tg,1,1)).fill(0x8a1e12)
   for(const tg of tongues)g.poly(shape(tg,.8,.8)).fill(0xff7a1e)
   for(const tg of tongues)g.poly(shape(tg,.48,.5)).fill(0xffd24a)
-  g.circle(x,y,30*s*grow).fill(0xffd24a);g.circle(x,y,16*s*grow).fill(0xfff4c8)
-  for(let i=0;i<5;i++)add.circle(x,y,(26+i*16)*s*grow).fill({color:0xff8a2a,alpha:.09});add.circle(x,y,22*s*grow).fill({color:0xffe9b0,alpha:.35})
+  g.circle(x,y,36*s*grow).fill(0xff9a2e);g.circle(x,y,28*s*grow).fill(0xffd24a);g.circle(x,y,15*s*grow).fill(0xfff4c8)
+  for(let i=0;i<6;i++)add.circle(x,y,(30+i*22)*s*grow).fill({color:0xff8a2a,alpha:.08});add.circle(x,y,22*s*grow).fill({color:0xffe9b0,alpha:.35})
   // embers: born at the flame, drifting up and back, some blink out
   if(e.embers!==false)for(let i=0;i<16;i++){const sd=e.seed*23+i,per=.7+R(sd)*.6,ag=(k+R(sd+1)*per)%per,born=k-ag
    if(born<0||born>L-.3)continue;const [px,py]=pos(e,e.t0+born),q=ag/per
@@ -260,21 +293,21 @@ C.fx.powers=(layer,opts={})=>{
  // ---- 4b. Stone slabs lifting from the pavement. o: {t0, x,y (ground line), n, spread, size, rise, dur, seed,
  //   col (top), side (front face)}; holes and cracks stay in the ground
  stoneLift(e,k,t){
-  const s=e.size,n=e.n??5,sp=(e.spread??520)*s,top=e.col??0x8e8a86,side=e.side??0x5f5b58,D=e.dur??1.6
+  const s=e.size,n=e.n??5,sp=(e.spread??520)*s,top=e.col??PAVE[0],side=e.side??PAVE[2],D=e.dur??1.6
   for(let i=0;i<n;i++){const sd=e.seed*37+i,cx=e.x+(i-(n-1)/2)*sp/n*1.6+(R(sd)-.5)*40*s,w=(90+R(sd+1)*70)*s,th=(22+R(sd+2)*14)*s,dp=12*s
    const t0=i*.09+R(sd+3)*.12,q=C.clamp((k-t0)/D),u=ease.inOut(q)
    // the hole the slab came from, with crack lines
-   if(k>t0){back.poly([cx-w/2,e.y,cx+w/2,e.y,cx+w/2-dp,e.y-dp*.0+dp,cx-w/2+dp,e.y+dp]).fill(0x0c0b0e).stroke({width:2,color:INK})
+   if(k>t0){
+   const hd=w*.55*.42,ho=w*.55*.38 // the hole: the slab's footprint in perspective, with a soil far wall and a dark floor
+   back.poly([cx-w/2,e.y,cx+w/2,e.y,cx+w/2+ho,e.y-hd,cx-w/2+ho,e.y-hd]).fill(0x0c0b0e).stroke({width:2.5,color:INK})
+   back.poly([cx-w/2+ho,e.y-hd,cx+w/2+ho,e.y-hd,cx+w/2+ho*.8,e.y-hd+th*.8,cx-w/2+ho*.8,e.y-hd+th*.8]).fill(0x4a3a2c)
     for(let j=0;j<3;j++){const a=R(sd+j)*PI,x1=cx+(j-1)*w*.45;back.moveTo(x1,e.y+2).lineTo(x1+cos(a)*30*s,e.y+6+abs(sin(a))*10*s).stroke({width:2,color:INK})}}
    const rise=(e.rise??(260+R(sd+4)*200))*s*u,wob=sin(k*2.4+sd)*.05*u+(R(sd+5)-.5)*.35*u,bob=sin(k*3+sd)*6*s*u
    const ox=cx,oy=e.y-rise+bob-th/2
    const P=(lx,ly)=>{const [rx,ry]=rot(lx,ly,wob);return [ox+rx,oy+ry]}
-   const faceT=[P(-w/2,-th/2),P(w/2,-th/2),P(w/2-dp,-th/2-dp),P(-w/2+dp,-th/2-dp)],front=[P(-w/2,-th/2),P(w/2,-th/2),P(w/2,th/2),P(-w/2,th/2)]
    if(k<t0)continue
-   g.poly(front.flat()).fill(side).stroke({width:3,color:INK,join:'round'});g.poly(faceT.flat()).fill(top).stroke({width:3,color:INK,join:'round'})
-   // strata and chips on the broken front, a soil underside
-   const s1=P(-w/2+6,0),s2=P(w/2-6,2);g.moveTo(s1[0],s1[1]).lineTo(s2[0],s2[1]).stroke({width:1.6,color:INK,alpha:.6})
-   const b=[P(-w/2,th/2),P(-w*.2,th/2+8*s),P(w*.25,th/2+5*s),P(w/2,th/2)];g.poly(b.flat()).fill(0x4a3a2c).stroke({width:2,color:INK})
+   castShadow(back,cx,e.y,w*.6,rise)
+   slab3d(g,(lx,ly)=>P(lx,ly-th/2),w,w*.55,th,sd,[top,PAVE[1],side,PAVE[3]])
    // dust: a burst when it tears free, then grit trickling off the underside and falling to the ground
    if(k-t0<1.4){const kk=k-t0,cs=[];for(let j=0;j<7;j++){const sj=sd*3+j,q2=ease.out(min(1,kk/.5)),die=1-ease.in(min(1,kk/1.4))
      cs.push([cx+(R(sj)-.5)*w*1.4*q2,e.y-10*s-R(sj+1)*40*s*q2,(16+R(sj+2)*16)*s*(.5+q2*.6)*die])}
@@ -320,19 +353,30 @@ C.fx.powers=(layer,opts={})=>{
   const s=e.size,D=e.dur??2.2,u=ease.inOut(C.clamp(k/D)),rise=(e.rise??220)*s*u,fl=e.floor??e.y
   const wob=sin(k*1.7+e.seed)*.06*u,an=(e.spin??.25)*k*u+wob,x=e.x+sin(k*1.1+e.seed)*8*s*u,y=e.y-rise+sin(k*2.2+e.seed)*5*s*u
   // shadow on the floor shrinks as it rises
-  back.ellipse(e.x,fl,(60+20*(1-u))*s,10*s).fill({color:0,alpha:.35*(1-u*.6)})
+  castShadow(back,x,fl,(e.obj==='slab'?120:80)*s,rise)
   const kind=e.obj||'stone'
   if(e.draw)e.draw(g,x,y,an,k)
-  else if(kind==='bin'){const P=(lx,ly)=>{const [a,b]=rot(lx*s,ly*s,an);return [x+a,y+b]}
-   g.poly([...P(-38,-120),...P(38,-120),...P(32,0),...P(-32,0)]).fill(0x3d5a4a).stroke({width:3,color:INK,join:'round'})
-   for(let i=0;i<4;i++){const a=P(-35+i*.0,-100+i*28),b=P(35,-100+i*28);g.moveTo(a[0],a[1]).lineTo(b[0],b[1]).stroke({width:2,color:0x2a3d33})}
-   const hl=[P(-30,-112),P(-24,-8)];g.moveTo(hl[0][0],hl[0][1]).lineTo(hl[1][0],hl[1][1]).stroke({width:5,color:0x5f8a72,cap:'round'})
-   g.poly([...P(-44,-120),...P(44,-120),...P(40,-134),...P(-40,-134)]).fill(0x2f4a3c).stroke({width:3,color:INK,join:'round'})
-   const h1=P(-10,-140),h2=P(10,-140);g.moveTo(h1[0],h1[1]).lineTo(h2[0],h2[1]).stroke({width:5,color:INK,cap:'round'})}
-  else{const n=kind==='slab'?4:7,pts=[];for(let j=0;j<n;j++){const aa=an+j*TAU/n+(kind==='slab'?PI/4:R(e.seed+j)*.4),rr=(kind==='slab'?70:34+R(e.seed+j+3)*14)*s*(kind==='slab'&&j%2?.45:1)
-    pts.push(x+cos(aa)*rr,y-30*s+sin(aa)*rr)}
-   g.poly(pts).fill(kind==='slab'?0x8e8a86:0x7d7468).stroke({width:3,color:INK,join:'round'})
-   g.poly(pts.map((v,j)=>j%2?(v-(y-30*s))*.55+(y-30*s)-6*s:(v-x)*.55+x-6*s)).fill({color:0xffffff,alpha:.13})}
+  else if(kind==='bin'){ // a street bin as a cylinder: shaded side bands, elliptical lid top, ribs that curve round, wheels
+   const P=(lx,ly)=>{const [a,b]=rot(lx*s,ly*s,an);return [x+a,y+b]},E=7
+   const body=[...P(-38,-120),...P(38,-120),...P(32,0),...P(-32,0)]
+   g.poly(body).fill(0x3d5a4a).stroke({width:3,color:INK,join:'round'})
+   g.poly([...P(-38,-120),...P(-22,-120),...P(-19,0),...P(-32,0)]).fill(0x5d8a70)
+   g.poly([...P(20,-120),...P(38,-120),...P(32,0),...P(17,0)]).fill(0x2a3f34)
+   g.poly(body).stroke({width:3,color:INK,join:'round'})
+   for(let i=0;i<4;i++){const yy=-96+i*26,a=P(-36+i*.9,yy),m=P(0,yy+E),b=P(36-i*.9,yy);g.moveTo(a[0],a[1]).quadraticCurveTo(m[0],m[1],b[0],b[1]).stroke({width:2.2,color:0x1f2f27})}
+   const bb=P(-32,0),bm=P(0,E*1.4),be=P(32,0);g.moveTo(bb[0],bb[1]).quadraticCurveTo(bm[0],bm[1],be[0],be[1]).stroke({width:3,color:INK})
+   for(const wx of [-22,22]){const [wx2,wy2]=P(wx,4);g.circle(wx2,wy2,8*s).fill(0x1a1a1f).stroke({width:2,color:INK});g.circle(wx2,wy2,3*s).fill(0x6a6a72)}
+   const lc=P(0,-126);g.ellipse(lc[0],lc[1],46*s,11*s).fill(0x2f4a3c).stroke({width:3,color:INK})
+   g.ellipse(lc[0]-6*s,lc[1]-2*s,32*s,6*s).fill(0x4f7a62)
+   const l0=P(-46,-126),l1=P(46,-126),lm=P(0,-114);g.moveTo(l0[0],l0[1]).quadraticCurveTo(lm[0],lm[1],l1[0],l1[1]).stroke({width:5,color:0x24392e})
+   const h1=P(-10,-134),h2=P(10,-134);g.moveTo(h1[0],h1[1]).lineTo(h2[0],h2[1]).stroke({width:6,color:INK,cap:'round'})
+   const rl0=P(-37,-116),rl1=P(-31,-6);g.moveTo(rl0[0],rl0[1]).lineTo(rl1[0],rl1[1]).stroke({width:3,color:0xdfe6f2,alpha:.6,cap:'round'})}
+  else if(kind==='slab'){const w=150*s,P=(lx,ly)=>{const [a,b]=rot(lx,ly,an);return [x+a,y-40*s+b]};slab3d(g,P,w,w*.55,26*s,e.seed)}
+  else{ // a broken chunk of stone: cut facets lit from the upper left, a rim light, a dark soil side
+   const pts=[];for(let j=0;j<8;j++){const aa=an+j*TAU/8+R(e.seed+j)*.35,rr=(36+R(e.seed+j+3)*16)*s;pts.push(x+cos(aa)*rr,y-36*s+sin(aa)*rr*.85)}
+   crystal(g,pts,STONE,3)
+   g.moveTo(pts[8],pts[9]).lineTo(pts[10],pts[11]).lineTo(pts[12],pts[13]).stroke({width:3,color:0xdfe6f2,alpha:.55,cap:'round',join:'round'})
+   g.moveTo(pts[0],pts[1]).lineTo(pts[2],pts[3]).stroke({width:5,color:0x3e3024,cap:'round'})}
   // dust falling off the underside: grit lines and small cel puffs that drop to the floor
   for(let j=0;j<10;j++){const sj=e.seed*13+j,per=.6+R(sj)*.5,ag=(k+R(sj+1)*per)%per,born=k-ag;if(born<.1||born>D+.8)continue
    const px=x+(R(sj+2)-.5)*60*s,py=y+2*s+.5*1400*ag*ag;if(py>fl)continue
@@ -360,11 +404,16 @@ C.fx.powers=(layer,opts={})=>{
  // ---- 5d. Dust ring pushed outward along the ground. o: {t0, x,y, size, flat, life}
  dustRing(e,k,t){
   const s=e.size,L=e.life??life.dustRing,q=ease.out(C.clamp(k/(L*.75))),die=1-ease.in(C.clamp(k/L)),fl=e.flat??.22,cs=[]
-  const fr=[],bk=[]
-  for(let i=0;i<84;i++){const sd=e.seed*47+i,a=i/84*TAU+R(sd)*.08,rad=(50+q*(440+R(sd+1)*50))*s*(.95+R(sd+5)*.1)
-   const c=[e.x+cos(a)*rad,e.y+sin(a)*rad*fl-12*s-R(sd+2)*22*s*q,(22+R(sd+3)*14)*s*(.6+q*.4)*die];(sin(a)<0?bk:fr).push(c)}
+  // a rolling cloud wall: overlapping puffs (spacing < radius) in two rows; thick and tall at the front, thin at the back.
+  // Each half is one cloud() call, so the puffs merge under one ink silhouette instead of reading as beads.
+  if(die<.12)return
+  const fr=[],bk=[],N=200,R0=(50+q*470)*s
+  for(let i=0;i<N;i++){const sd=e.seed*47+i,a=i/N*TAU+R(sd)*.03,front=sin(a),th=.62+.38*C.clamp(front*.5+.5)
+   const roll=C.noise(k*1.5+i*.37)*6*s,rad=R0*(.97+R(sd+5)*.06),bx=e.x+cos(a)*rad,by=e.y+sin(a)*rad*fl
+   const r1=(26+R(sd+3)*12)*s*th*(.55+q*.5)*die,r2=r1*(.62+R(sd+6)*.2)
+   const dst=front<0?bk:fr;dst.push([bx,by-r1*.55+roll,r1]);if(th>.8)dst.push([bx+(R(sd+7)-.5)*14*s,by-r1*1.25+roll,r2])}
   cloud(back,bk,[0x6f6458,0x9a8c78,0xc9b89a],3);cloud(g,fr,[0x6f6458,0x9a8c78,0xc9b89a],3)
-  back.ellipse(e.x,e.y,(60+q*480)*s,(60+q*480)*s*fl).stroke({width:3,color:0xc9b89a,alpha:.5*die})
+  back.ellipse(e.x,e.y,R0*.92,R0*.92*fl).fill({color:0x000000,alpha:.12*die}) // dust shadow under the wall
  },
  // ---- 5e. The black dot. o: {t0, at|x,y, size (1 = 11 px radius), life}
  blackDot(e,k,t){
