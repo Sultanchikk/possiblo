@@ -26,14 +26,15 @@ C.fx.anime=(stage,opts={})=>{
   hitStop(t,stops){let off=0;for(const [th,hold] of stops){if(t<=th)break;off+=min(t-th,hold)}return t-off},
   bump(t,t0,amp=.08,dur=.35){const k=t-t0;if(k<0||k>dur)return 0;return k<.05?amp*E.out(k/.05):amp*(1-E.out((k-.05)/(dur-.05)))},
   shake(t,t0,amp=20,dur=.3){const k=t-t0;if(k<0||k>dur)return 0;return amp*(1-k/dur)},
-  update(t){g.clear();add.clear();let fil=[],bx=0,by=0,mat=null
+  update(t){g.clear();add.clear();let bx=0,by=0,mat=null
    for(const e of list){const k=t-e.t0,D=e.dur??(e.kind==='impact'?(e.frames||2)/24:.4);if(k<0||k>=D)continue
     const r=draw[e.kind](e,k,D,t);if(!r)continue
     if(r.blur){bx=max(bx,r.blur[0]);by=max(by,r.blur[1])}
     if(r.mat)mat=r.mat}
-   if(bx||by){blur.strengthX=bx;blur.strengthY=by;fil.push(blur)}
-   if(mat){cm.reset();mat(cm);fil.push(cm)}
-   stage.root.filters=fil.length?fil:null},
+   // own filters are appended once to whatever the root already has (e.g. the lib/post.js chain) and toggled
+   const r=stage.root;if(!(r.filters||[]).includes(blur))r.filters=[...(r.filters||[]),blur,cm]
+   blur.enabled=!!(bx||by);blur.strengthX=bx;blur.strengthY=by
+   cm.enabled=!!mat;if(mat){cm.reset();mat(cm)}},
  }
  // radial lines between an inner ellipse (clear zone round the subject) and the frame edge
  function radial(cx,cy,n,inner,len,seed,a,w0,col){
@@ -60,7 +61,7 @@ C.fx.anime=(stage,opts={})=>{
    for(let i=0;i<22;i++){const sd=e.seed*13+fr*7+i,an=i/22*TAU+R(sd)*.2,L=600+R(sd+1)*900,w=30+R(sd+2)*50
     g.poly([x,y,x+cos(an-.02)*L-sin(an)*w,y+sin(an-.02)*L+cos(an)*w,x+cos(an)*L*1.1,y+sin(an)*L*1.1]).fill({color:col,alpha:.9})}
    g.circle(x,y,120+fr*40).fill({color:mode==='bw'?0xffffff:INK,alpha:.95})
-   return {mat:m=>{if(mode==='invert'){m.desaturate();m.contrast(1.6,true);m.negative(true)}else{m.desaturate();m.contrast(2.2,true);m.brightness(1.15,true)}}}},
+   return {mat:m=>{if(mode==='invert'){m.desaturate();m.contrast(1.6,true);m.negative(true)}else{m.desaturate();m.contrast(1.5,true);m.brightness(1.3,true)}}}},
   whip(e,k,D){const u=sin(PI*C.clamp(k/D)),amt=(e.amount??60)*u,vert=abs(sin(e.dir??0))>.7;return {blur:vert?[2,amt]:[amt,2]}},
   flash(e,k,D){const a=(e.alpha??.7)*(1-E.out(k/D));add.rect(0,0,W,H).fill({color:e.color??0xffffff,alpha:a});return null},
   vignette(e,k,D){const a=(e.alpha??.55)*C.clamp(k/.3)*(1-C.clamp((k-D+.3)/.3))

@@ -12,11 +12,11 @@
 //  S7  7.6- 8.8  consequence medium
 // Times in the shot list and overlays are stage time t; actors and effects run on scene time ts = hitStop(t), so the
 // world freezes for a few frames at each contact while the camera bump, shake and impact frames keep running.
-Court.scene({duration:23,fps:24,includes:['sets/kit.js','fx/rain.js','sets/plaza_night.js','cast/stick.js','cast/villain_body.js','fx/particles.js','fx/powers.js','fx/anime.js'],
+Court.scene({duration:23,fps:24,includes:['lib/shotcam.js','lib/post.js','sets/kit.js','fx/rain.js','props/cars.js','sets/plaza_night.js','cast/stick.js','cast/villain_body.js','fx/particles.js','fx/powers.js','fx/anime.js'],
  build({stage,C}){
   const set=this.set=C.sets.plaza_night(stage,{rain:true});set.state.dof=true
-  const L=set.layers,fxb=stage.layer('vb_fxb',1),act=stage.layer('vb_act',1),fxl=stage.layer('vb_fx',1)
-  this.alden=C.cast.alden(act);this.vale=C.cast.vale(act,'coat_torn')
+  const L=set.layers,fxb=stage.layer('vb_fxb',1),act=stage.layer('vb_act',1),fxl=stage.layer('vb_fx',1);fxl._cast=true // no post bloom on the effects: ice and coats must not white out (the effects carry their own glow)
+  act._cast=true;this.alden=C.cast.alden(act);this.vale=C.cast.vale(act,'coat_torn')
   this.fx=C.fx.make(fxl)
   const pw=this.pw=C.fx.powers(fxl,{refract:[L.tower,L.stands,L.stage,L.back].filter(Boolean),under:fxb})
   const an=this.an=C.fx.anime(stage)
@@ -35,7 +35,7 @@ Court.scene({duration:23,fps:24,includes:['sets/kit.js','fx/rain.js','sets/plaza
   pw.shellRipple({t0:hit,at:shellC,rx:215,ry:290,hx:470-205,hy:-330,seed:1,life:.9})
   this.fx.flash({t0:hit,x:470-210,y:-330,size:1,seed:2}).ring({t0:hit,x:470,y:0,size:1.2,seed:2})
   // ---- S6: skid (Vale 470 -> 760)
-  this.fx.dust({t0:hit+.05,x:470,y:0,size:1.2,dir:1,seed:5}).sparks({t0:hit+.1,x:520,y:-4,size:.8,dir:.3,spread:1.2,seed:7}).dust({t0:hit+.6,x:700,y:0,size:1.3,dir:1,seed:8}).debris({t0:hit+.15,x:560,y:-6,size:.7,dir:1,seed:3,floor:0})
+  this.fx.dust({t0:hit+.05,x:470,y:0,size:.75,dir:1,seed:5}).sparks({t0:hit+.1,x:520,y:-4,size:.8,dir:.3,spread:1.2,seed:7}).dust({t0:hit+.6,x:700,y:0,size:.8,dir:1,seed:8}).debris({t0:hit+.15,x:560,y:-6,size:.7,dir:1,seed:3,floor:0})
   // ---- S8: four fire blows (stage times); fire on Alden's fist through the exchange
   this.blows=[9.3,9.72,10.12,10.9]
   pw.fire({t0:st(8.75),at:hand(A),size:1.05,floor:0,seed:2,life:st(11.5)-st(8.75)})
@@ -58,7 +58,7 @@ Court.scene({duration:23,fps:24,includes:['sets/kit.js','fx/rain.js','sets/plaza
   // ---- anime overlays (stage time)
   an.focus({t0:2.7,dur:.85,mode:'hold',inner:420,alpha:.35,n:60})
   an.focus({t0:4.75,dur:.45,mode:'in',x:1100,y:500,inner:300})
-  an.speed({t0:5.2,dur:.55,dir:0,alpha:.75});an.whip({t0:5.2,dur:.3,dir:0,amount:40})
+  an.speed({t0:5.2,dur:.55,dir:0,alpha:.75})
   an.impact({t0:5.75,frames:2,mode:'bw',x:960,y:540});an.flash({t0:5.83,dur:.25,alpha:.5})
   an.focus({t0:5.83,dur:.5,mode:'out'})
   an.speed({t0:8.8,dur:.45,dir:0,alpha:.6})
@@ -75,16 +75,26 @@ Court.scene({duration:23,fps:24,includes:['sets/kit.js','fx/rain.js','sets/plaza
    [2.6,3.6,(t,u,h)=>{const [x,y]=h(V);return {x:x-20,y:y+20,zoom:C.mix(3.1,3.35,E.sine(u)),rot:0}}],
    [3.6,5.2,(t,u,h)=>{const [x,y]=h(A);return {x:x+130,y:y+90,zoom:C.mix(1.9,2.4,E.inOut(u)),rot:C.mix(-.02,-.06,u)}}],
    [5.2,5.75,(t,u,h)=>({x:C.mix(-280,330,E.in(u)),y:-340,zoom:1.45,rot:0})],
-   [5.75,6.6,(t,u,h)=>({x:330,y:-330,zoom:2.1+an.bump(t,5.83,.25,.4),rot:.03})],
-   [6.6,7.6,(t,u,h)=>({x:V.x-40,y:-110,zoom:2.2,rot:0})],
+   [5.75,6.6,(t,u,h)=>({x:330,y:-330,zoom:2.1,rot:.03})],
+   [6.6,7.6,(t,u,h)=>({x:V.x-60,y:-170,zoom:1.9,rot:.04})],
    [7.6,8.8,(t,u,h)=>({x:300,y:-360,zoom:C.mix(1.0,1.08,E.sine(u)),rot:0})],
-   [8.8,11.6,(t,u,h)=>{let b=0;for(const tb of this.blows)b+=an.bump(t,tb,tb===10.9?.16:.07,.3);return {x:(A.x+V.x)/2+40,y:-360,zoom:1.55+b,rot:-.025}}],
+   [8.8,11.6,(t,u,h)=>{const f=C.shot.frame([A,V],{size:'medium',pad:1.15});return {x:f.x+40,y:f.y,zoom:Math.min(1.7,f.zoom),rot:-.025}}],
    [11.6,13.4,(t,u,h)=>({x:250,y:-250,zoom:C.mix(.95,1.05,u),rot:-.07})],
    [13.4,14.2,(t,u,h)=>{const [x,y]=h(V);return {x:x+10,y:y+30,zoom:C.mix(3.3,3.6,E.sine(u)),rot:0}}],
    [14.2,18.6,(t,u,h)=>({x:780,y:C.mix(-290,-330,E.inOut(u)),zoom:C.mix(1.3,1.5,E.inOut(u)),rot:.06})],
    [18.6,20.0,(t,u,h)=>{const [x,y]=h(A);return {x:x+40,y:y+80,zoom:C.mix(2.4,2.7,E.sine(u)),rot:0}}],
    [20.0,23.0,(t,u,h)=>({x:C.mix(700,380,E.inOut(u)),y:C.mix(-480,-560,E.inOut(u)),zoom:C.mix(1.25,.7,E.inOut(u)),rot:0})],
   ]
+  // operator camera (lib/shotcam.js): a damped spring toward each shot's framing, hard cuts between shots, impact kicks
+  const head=a=>[a.x+a.joints.hc[0],a.y+a.joints.hc[1]]
+  this.rig=C.shot.rig(stage,t=>{const sh=this.shots.find(s=>t>=s[0]&&t<s[1])||this.shots[this.shots.length-1];return sh[2](t,C.clamp((t-sh[0])/(sh[1]-sh[0])),head)})
+  for(const sh of this.shots)this.rig.cut(sh[0])
+  for(const [tb,k] of [[5.75,1.5],[9.3,.45],[9.72,.45],[10.12,.45],[10.9,1.1],[12.15,.6],[15.0,.4]])this.rig.hit(tb,k)
+  // finishing pass (lib/post.js): bloom, grade, grain; chromatic kick + shockwave on hits; motion blur on the whip follow
+  const post=this.post=C.post(stage,{grain:.05,vignette:.35})
+  post.kick(5.75,1.4,[960,540]).kick(9.3,.5,[960,500]).kick(9.72,.5,[960,500]).kick(10.12,.5,[960,500]).kick(10.9,1,[960,500]).kick(12.15,.6,[1300,300])
+  post.speed(5.2,5.75,[1,0]).speed(8.8,9.2,[1,0])
+  post.dof=t=>({focus:1,amount:this.stage_zoom>1.7?.45:.15})
  },
  draw(t,{stage,C}){
   const A=this.alden,V=this.vale,P=C.cast.pose,an=this.an,E=C.ease,ts=an.hitStop(t,this.stops),n=C.noise,hs=x=>an.hitStop(x,this.stops)
@@ -118,13 +128,9 @@ Court.scene({duration:23,fps:24,includes:['sets/kit.js','fx/rain.js','sets/plaza
   const ic=C.clamp((t-3.8)/1.2)*(t<5.3?1:0),fi=(t>8.8&&t<11.5)?1:0
   if(ic||fi){const hx=A.x+A.joints.hc[0],hy=A.y+A.joints.hc[1],col=ic?0x9fe6ff:0xff9a3a
    for(let i=0;i<4;i++)this.glow.circle(hx+30,hy+10,60+i*30).fill({color:col,alpha:.07*(ic||fi)})}
-  // ---------- camera by shot
-  const head=a=>[a.x+a.joints.hc[0],a.y+a.joints.hc[1]]
-  const sh=this.shots.find(s=>t>=s[0]&&t<s[1])||this.shots[this.shots.length-1]
-  const c=sh[2](t,C.clamp((t-sh[0])/(sh[1]-sh[0])),head)
-  let shake=0;for(const [tb,a] of [[5.75,34],[9.3,12],[9.72,12],[10.12,12],[10.9,26],[12.15,16],[15.0,10]])shake+=an.shake(t,tb,a,.3)
-  Object.assign(stage.cam,{x:c.x,y:c.y,zoom:c.zoom,rot:c.rot,shake})
+  // ---------- camera: the rig follows the shot plan (cuts, spring moves, handheld drift, impact kicks)
+  this.rig.update(t);this.stage_zoom=stage.cam.zoom
   // ---------- world
   this.set.state.lightning=C.clamp(1-Math.abs(t-12.15)/.25)
-  this.set.update(ts);this.fx.update(ts);this.pw.update(ts);an.update(t)
+  this.set.update(ts);this.fx.update(ts);this.pw.update(ts);an.update(t);this.post.update(t)
  }})
