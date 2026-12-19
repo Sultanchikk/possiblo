@@ -207,3 +207,47 @@ export function card(ctx,W,H,text,k){if(k<=0)return;ctx.save();ctx.globalAlpha=s
 export function impactLines(ctx,W,H,cx,cy,seed){const R=rng(seed);ctx.save();ctx.fillStyle='rgba(8,8,16,.9)';for(let i=0;i<60;i++){const a=R()*Math.PI*2,w=.004+.012*R(),r0=H*(.12+.2*R());ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0);ctx.lineTo(cx+Math.cos(a-w)*W*1.5,cy+Math.sin(a-w)*W*1.5);ctx.lineTo(cx+Math.cos(a+w)*W*1.5,cy+Math.sin(a+w)*W*1.5);ctx.fill()}ctx.restore()}
 // project a world point to HUD pixels
 export function toScreen(cam,p,W,H){const q=p.clone().project(cam);return [(q.x+1)/2*W,(1-q.y)/2*H,q.z<1]}
+
+// ---------------------------------------------------------------- epic impact (user 2026-12-19: "нужен эффект удара прям эпичного")
+// A layered anime impact at a contact point, all pure functions of t:
+//  frame 0-1: white core flash + a point light that lights the set; frames 1-8: layered spike bursts (hot orange outer,
+//  white inner, ink edges) redrawn every 2 frames (hand-drawn boil), long thin kira rays, a jagged shock wave ring and a
+//  thin outer ring; then the bursts shrink and break into flecks. Screen-space radial lines come from impactHud().
+const burstTex=(()=>{const cache=new Map();return(variant,kind)=>{const key=kind+variant;if(cache.has(key))return cache.get(key)
+ const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d'),R=rng(97+variant*13+(kind==='rays'?500:0));g.translate(256,256)
+ if(kind==='burst'){
+  const layers=[['#0b0a1c',1.0,1.16],['#ff7a1e',.98,1.0],['#ffd65a',.8,.84],['#ffffff',.62,.64]]
+  const spikes=[...Array(15)].map((_,i)=>({a:i/15*Math.PI*2+(R()-.5)*.3,L:.55+.45*R(),W:.07+.05*R()}))
+  for(const [col,k,w] of layers){g.fillStyle=col;g.beginPath()
+   spikes.forEach((s,i)=>{const L=s.L*240*k,W=s.W*w,a0=s.a-W,a1=s.a+W,r0=70*k
+    if(!i)g.moveTo(Math.cos(a0)*r0,Math.sin(a0)*r0);else g.lineTo(Math.cos(a0)*r0,Math.sin(a0)*r0)
+    g.lineTo(Math.cos(s.a)*L,Math.sin(s.a)*L);g.lineTo(Math.cos(a1)*r0,Math.sin(a1)*r0)})
+   g.closePath();g.fill()}
+  const gr=g.createRadialGradient(0,0,0,0,0,90);gr.addColorStop(0,'#fff');gr.addColorStop(.6,'#fff8e0');gr.addColorStop(1,'rgba(255,240,200,0)');g.fillStyle=gr;g.beginPath();g.arc(0,0,90,0,7);g.fill()}
+ else if(kind==='rays'){for(let i=0;i<40;i++){const a=R()*Math.PI*2,r0=40+R()*60,r1=180+R()*76,w=.004+.01*R();g.fillStyle=i%5?'rgba(255,255,255,.95)':'rgba(255,190,90,.95)';g.beginPath();g.moveTo(Math.cos(a-w)*r0,Math.sin(a-w)*r0);g.lineTo(Math.cos(a)*r1,Math.sin(a)*r1);g.lineTo(Math.cos(a+w)*r0,Math.sin(a+w)*r0);g.fill()}}
+ else if(kind==='wave'){g.lineJoin='round';const J=[...Array(97)].map(()=>R());for(const [col,lw] of [['rgba(11,10,28,.8)',11],['#ffffff',6]]){g.strokeStyle=col;g.lineWidth=lw;g.beginPath();for(let i=0;i<=96;i++){const a=i/96*Math.PI*2,r=228+(J[i%96]-.5)*7;i?g.lineTo(Math.cos(a)*r,Math.sin(a)*r):g.moveTo(Math.cos(a)*r,Math.sin(a)*r)}g.closePath();g.stroke()}}
+ else if(kind==='glow'){const gr=g.createRadialGradient(0,0,0,0,0,256);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.25,'rgba(255,230,180,.7)');gr.addColorStop(1,'rgba(255,160,80,0)');g.fillStyle=gr;g.fillRect(-256,-256,512,512)}
+ const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;cache.set(key,tex);return tex}})()
+export function impacts(scene,o={}){
+ const mk=(blend=T.NormalBlending)=>{const s=new T.Sprite(new T.SpriteMaterial({transparent:true,depthTest:false,depthWrite:false,blending:blend}));s.renderOrder=30;s.visible=false;scene.add(s);return s}
+ const N=o.max??4,pool=[...Array(N)].map(()=>({glow:mk(T.AdditiveBlending),rays:mk(),wave:mk(),burst:mk(),burst2:mk(),light:(()=>{const l=new T.PointLight('#ffe2b0',0,40,1.6);scene.add(l);return l})()}))
+ return {update(t,list,fps=30){
+  pool.forEach(p=>{for(const k of ['glow','rays','wave','burst','burst2'])p[k].visible=false;p.light.intensity=0})
+  list.slice(0,N).forEach((h,i)=>{const P=pool[i],f=(t-h.t)*fps,S=h.size??1.6;if(f<0||f>16)return
+   const boil=Math.floor(f/2),u=f/16
+   // core glow + light: frames 0-3
+   if(f<5){P.glow.visible=true;P.glow.material.map=burstTex(0,'glow');P.glow.position.copy(h.p);P.glow.scale.setScalar(S*(f<1?3.2:2.6-f*.4));P.glow.material.opacity=1-f/5}
+   P.light.position.copy(h.p);P.light.intensity=f<6?(h.light??900)*(1-f/6):0
+   // spike bursts, boiling every 2 frames
+   if(f<11){for(const [k,sc,ph] of [['burst',1,0],['burst2',.7,1]]){const s=P[k];s.visible=true;s.material.map=burstTex((boil+ph+h.seed)%4,'burst');s.position.copy(h.p)
+     const grow=f<2?mix(.5,1.15,f/2):mix(1.15,.55,(f-2)/9);s.scale.setScalar(S*sc*2*grow);s.material.rotation=(h.seed*.7+boil*.35+ph*.6);s.material.opacity=f<8?1:1-(f-8)/3}}
+   // kira rays: long, thin, frames 1-9
+   if(f>=1&&f<10){P.rays.visible=true;P.rays.material.map=burstTex(boil%3,'rays');P.rays.position.copy(h.p);P.rays.scale.setScalar(S*mix(2.6,4.2,u*1.6));P.rays.material.opacity=1-Math.max(0,f-6)/4}
+   // jagged shock wave: expands frames 1-16
+   if(f>=1){P.wave.visible=true;P.wave.material.map=burstTex(boil%2,'wave');P.wave.position.copy(h.p);const e=1-(1-u)**2.5;P.wave.scale.setScalar(S*mix(.8,5,e));P.wave.material.opacity=(1-u)**1.5*.85}})}}
+}
+// screen-space impact lines around the projected contact: dense radial streaks + speed ring, for frames 0-8
+export function impactHud(ctx,W,H,cam,p,t,t0,fps=30,seed=1){const f=(t-t0)*fps;if(f<0||f>8)return;const [cx,cy,front]=toScreen(cam,p,W,H);if(!front)return
+ const R=rng(seed+Math.floor(f/2)*7),k=1-f/8;ctx.save()
+ for(let i=0;i<90;i++){const a=R()*Math.PI*2,r0=H*(.16+.12*R()+.06*f/8),r1=r0+H*(.25+.6*R())*k,w=1+5*R()*k;ctx.strokeStyle=i%4?`rgba(255,255,255,${.85*k})`:`rgba(255,180,80,${.8*k})`;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0);ctx.lineTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1);ctx.stroke()}
+ ctx.restore()}

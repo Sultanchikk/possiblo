@@ -34,8 +34,9 @@ const SHOTS=[['s001',0,1.05,'wide','Cold open: the ice fist hits the shell, the 
 const DUR=51.1,FPS=30
 const FREEZE0=19.6,FREEZE1=24.75,HOLD=FREEZE1-FREEZE0
 // story clock
+const STOPS=[[.15,.1],[6.6,.1]]   // hit-stops: the world holds for 3 frames, then catches up over 0.6 s
 function story(t){
- if(t<FREEZE0)return t
+ if(t<FREEZE0){let s=t;for(const [a,d] of STOPS){if(t>=a&&t<a+d)s-=t-a;else if(t>=a+d)s-=d*(1-smoother(t,a+d,a+d+.6))}return s}
  if(t<FREEZE1)return FREEZE0+(t-FREEZE0)*.004
  if(t<49.71)return t-HOLD
  const k=smoother(t,49.71,51.1);return mix(49.71-HOLD,.4,k)}
@@ -48,6 +49,7 @@ const ease=(t,a,b)=>smoother(t,a,b)
 
 export function build(canvas){
  const S=studio(canvas,{fov:40,samples:4,shadows:true,near:.08,far:900}),world=new World()
+ const BIG=[{t:.15,p:v(X,1.55,SKID0-.75),size:1.7,seed:1,light:1200},{t:6.6,p:v(X,1.5,SKID1-.78),size:1.9,seed:2,light:1500},{t:8.0,p:v(X,.4,LAND),size:1.1,seed:3,light:500},{t:FREEZE0,p:v(X,2.55,CATCH),size:.9,seed:4,light:700}]
  S.renderer.localClippingEnabled=true
  S.scene.background=new T.Color('#070a14')
  const SET=plaza(S.scene,world,{seed:808,camera:S.cam})
@@ -55,6 +57,7 @@ export function build(canvas){
  LIGHT.keyDir.value.set(-.45,.75,.5).normalize();LIGHT.rimDir.value.set(.6,.35,-.7).normalize();LIGHT.rimColor.value.set('#9fc0ff');LIGHT.keyColor.value.set('#ffd9a8')
  // FX
  const ice=VB.iceFist(S.scene),bolts=VB.lightning(S.scene),shellV=VB.shell(S.scene),sparksHit=VB.hitSparks(S.scene),rings=VB.shockRings(S.scene)
+ const IMP=VB.impacts(S.scene),fireSplash=[0,1,2,3,4].map(i=>FX.fire(S.scene,{origin:v(),size:.3,seed:60+i})),contactSparks=[FX.sparks(S.scene,{origin:v(X,1.55,SKID0-.75),count:60,dir:v(0,.3,-1),cone:1.1,speed:7,seed:71,color:'#dff6ff'}),FX.sparks(S.scene,{origin:v(X,1.5,SKID1-.78),count:80,dir:v(0,.3,-1),cone:1.1,speed:8,seed:72})]
  const trench=VB.trenches(S.scene),ring=VB.drops(S.scene,{count:110}),sheet=VB.waterSheet(S.scene),H=VB.hud(S)
  const deb=[VB.debris(S.scene,{seed:3,count:16,size:.2,speed:5,dir:v(0,1,1),t0:.15}),VB.debris(S.scene,{seed:4,count:22,size:.35,speed:7,dir:v(0,1,0),colors:['#3a3f4c','#5d3a36','#2b2f3a'],t0:5.0}),
   VB.debris(S.scene,{seed:5,count:12,size:.12,speed:3,dir:v(0,1,0),t0:FREEZE1+1})]
@@ -255,7 +258,12 @@ export function build(canvas){
   // the water sheet hangs behind him at the fountain (slow motion)
   const ws=st>7.15&&st<8.6?Math.min(1,(st-7.15)*4)*(1-sat((st-8.2)/.4)):0;sheet.update(sd,v(X,.6,-7.2),v(X,.6,-1),ws,1.6)
   // sparks on contact, shock rings
-  sparksHit.update(st,[{p:v(X,1.55,SKID0-.75),t:.15,size:2.6,life:.25},{p:v(X,1.5,SKID1-.75),t:6.6,size:2.6,life:.25},{p:TIP.clone().add(v(0,.05,0)),t:FREEZE0-.01,size:(t>=22.5&&t<24.75)?0:frozen(t)?.55:.6,life:frozen(t)?99:.3}].map(h=>frozen(t)&&h.t===FREEZE0-.01?{...h,t:st-.05}:h))
+  IMP.update(t,BIG.filter(h=>!(t>=22.5&&t<24.75&&h.t===FREEZE0)).map(h=>h.t===FREEZE0&&frozen(t)?{...h,t:Math.min(t,FREEZE0+5/FPS)}:h))
+  contactSparks[0].update(t-.15);contactSparks[1].update(t-6.6)
+  // fire splashing round the shell on the fire punch: tongues spread over the bubble surface for 0.5 s
+  fireSplash.forEach((F,i)=>{const u=t-6.6,on=u>0&&u<.55;F.root.visible=on;if(!on)return;const a=(i-2)*.55,r=1.2*Math.min(1,u*5)
+   F.root.position.set(X+Math.sin(a)*r*.75,1.1+Math.cos(a*1.3)*r*.5,SKID1-.8+(1-Math.cos(a))*.4);F.update(u*3,S.cam)})
+  sparksHit.update(st,[{p:TIP.clone().add(v(0,.05,0)),t:FREEZE0-.01,size:(t>=22.5&&t<24.75)?0:frozen(t)?.55:.6,life:frozen(t)?99:.3}].map(h=>frozen(t)&&h.t===FREEZE0-.01?{...h,t:st-.05}:h))
   rings.update(st,[{p:v(X,1.5,SKID0-.7),t:.15,n:v(0,0,1),size:3},{p:v(X,.05,SKID1),t:1.0,size:3.5},{p:v(X,1.5,SKID1-.7),t:6.6,n:v(0,0,1),size:3.2},{p:v(X,.05,LAND),t:8,size:4},{p:TIP.clone(),t:FREEZE0,size:2.5,life:.5},{p:v(X,.05,CATCH),t:FREEZE0+1.6,size:3}])
   // hanging drops around the finger (freeze), released later
   const rk=st>=FREEZE0-.3?(frozen(t)?1:1-sat((t-FREEZE1)/.5)):0;ring.update(sd,TIP.clone().add(v(0,.02,0)),rk,.3,1)
@@ -282,6 +290,7 @@ export function build(canvas){
   if(inShot('s023')){VB.scope(c,W,Hh,t,1);VB.liveOverlay(c,W,Hh,t,'DORIAN VALE')}
   if(inShot('s029'))VB.card(c,W,Hh,'NINE DAYS EARLIER',smooth(u('s029'),.72,.85))
   if(inShot('s030'))VB.vhs(c,W,Hh,t,1)
+  for(const h of BIG)if(!(h.t===FREEZE0&&t>FREEZE0+.3))VB.impactHud(c,W,Hh,S.cam,h.p,t,h.t,FPS,h.seed)
   if(t>=.15&&t<.15+3/FPS){const k=Math.floor((t-.15)*FPS);if(k<2)VB.impactLines(c,W,Hh,W*.48,Hh*.48,7)}
   H.commit()
  }
