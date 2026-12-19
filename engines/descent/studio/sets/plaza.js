@@ -13,6 +13,7 @@ import {kit} from './kit.js'
 import {toon,paint,speckle,blotch,scratches,edge} from './toon.js'
 import * as FX from '../fx/toonfx.js'
 import {createExtra,crowdLOD,EXTRA_PRESETS} from '../cast/extras.js'
+import {vehicle} from './vehicles.js'
 
 export const PZ={X0:-36,X1:30,Z0:-26,Z1:22,TOWER_Z:-36,STREET:[-34,-26],STAND_Z:22,SCREEN:{w:20,h:11,y:20,x:0},FOUNTAIN:v(0,0,-4)}
 const SODIUM='#ffb45a',COLD='#e8f0ff'
@@ -315,32 +316,22 @@ export function plaza(scene,world,opts={}){
  for(const p of[v(-24,0,-12),v(24,0,-22),v(12,0,18)])K.cyl(.32,.3,1,toon({color:'#2a3a3a'}),p.clone().setY(.5),{id:'bin'+p.x,kind:'prop',seg:12})
  // ---- parked cars (3 liftable) ----
  const carCols=['#2b3f6b','#7a2c2c','#c9b99a','#1c1e24','#a85a2a','#3d4a5a','#5c2f4a']
- function mkCar(id,pos,yaw,color,liftable){const g=new T.Group();g.position.copy(pos);g.rotation.y=yaw;root.add(g)
-  const bm=toon({color,rim:.35,rimColor:'#ffd2a0'}),glass=toon({color:'#101622',rim:.5,rimColor:'#9fc4ff'})
-  const add=(geo,m,p)=>{const x=new T.Mesh(geo,m);x.position.copy(p);x.castShadow=x.receiveShadow=true;g.add(x);return x}
-  add(new T.BoxGeometry(4.4,.75,1.85),bm,v(0,.62,0));add(new T.BoxGeometry(2.4,.62,1.7),glass,v(-.2,1.3,0));add(new T.BoxGeometry(2.2,.08,1.64),bm,v(-.2,1.64,0))
-  for(const x of[-1.4,1.35])for(const z of[-.86,.86])add(new T.CylinderGeometry(.34,.34,.26,14),blackM,v(x,.34,z)).rotation.x=Math.PI/2
-  for(const z of[-.62,.62]){add(new T.BoxGeometry(.06,.14,.34),emit('#fff2d0',1.4),v(2.21,.72,z));add(new T.BoxGeometry(.06,.12,.32),emit('#ff2a1a',1.3),v(-2.21,.74,z))}
-  add(new T.BoxGeometry(.5,.06,1.86),darkM,v(2.15,.4,0));add(new T.BoxGeometry(.5,.06,1.86),darkM,v(-2.15,.4,0))
-  g.updateWorldMatrix(true,true)
-  const solid=world.addBox(id,pos.clone().setY(.85),v(4.5,1.7,1.9),{kind:'prop',dynamic:liftable,quat:new T.Quaternion().setFromAxisAngle(v(0,1,0),yaw)})
-  const api={id,root:g,home:pos.clone(),homeYaw:yaw,solid,
-   sync(){g.updateWorldMatrix(true,true);const c=v(0,.85,0).applyMatrix4(g.matrixWorld);world.solids.splice(world.solids.indexOf(api.solid),1)
-    api.solid=world.addBox(id,c,v(4.5,1.7,1.9),{kind:'prop',dynamic:true,quat:g.getWorldQuaternion(new T.Quaternion())})}}
+ function mkCar(id,pos,yaw,color,liftable,kind='sedan'){const car=vehicle(root,kind,{color,seed:o.seed+id.length*7+pos.x|0,lights:.15}),g=car.root;g.position.copy(pos);g.rotation.y=yaw
+  g.updateWorldMatrix(true,true);const sz=car.size.clone().add(v(.2,0,.2)),cy=sz.y/2
+  const solid=world.addBox(id,pos.clone().setY(cy),sz,{kind:'prop',dynamic:liftable,quat:new T.Quaternion().setFromAxisAngle(v(0,1,0),yaw)})
+  const api={id,root:g,car,home:pos.clone(),homeYaw:yaw,solid,
+   sync(){g.updateWorldMatrix(true,true);const c=v(0,cy,0).applyMatrix4(g.matrixWorld);world.solids.splice(world.solids.indexOf(api.solid),1)
+    api.solid=world.addBox(id,c,sz,{kind:'prop',dynamic:true,quat:g.getWorldQuaternion(new T.Quaternion())})}}
   return api}
- const cars=[-16,-10,-4].map((x,i)=>mkCar('car.lift'+i,v(x,0,-27.6),0,carCols[i],true))
- const parked=[[6,-27.6,0],[12.5,-27.6,0],[-24,-27.6,0],[24,-32.4,Math.PI],[0,-32.4,Math.PI],[-15,-32.4,Math.PI]].map(([x,z,y],i)=>mkCar('car.park'+i,v(x,0,z),y,carCols[3+i%4],false))
+ const cars=[-16,-10,-4].map((x,i)=>mkCar('car.lift'+i,v(x,0,-27.6),0,carCols[i],true,['sedan','hatch','suv'][i]))
+ const parked=[[6,-27.6,0],[12.5,-27.6,0],[-24,-27.6,0],[24,-32.4,Math.PI],[0,-32.4,Math.PI],[-15,-32.4,Math.PI]].map(([x,z,y],i)=>mkCar('car.park'+i,v(x,0,z),y,carCols[3+i%4],false,['taxi','sedan','van','hatch','suv','sedan'][i]))
  // ---- news van with a turning dish and a monitor rack ----
- const van=new T.Group();van.position.set(15,0,-20.5);van.rotation.y=.12;root.add(van)
- const vanM=toon({map:paint(512,256,o.seed+60,(g,w,h)=>{g.fillStyle='#d9dce2';g.fillRect(0,0,w,h);g.fillStyle='#1d2a52';g.fillRect(0,h*.55,w,h*.2);g.fillStyle='#c8141e';g.fillRect(0,h*.75,w,h*.06)
-  g.fillStyle='#1d2a52';g.font='900 52px sans-serif';g.fillText('CITYWATCH 24',30,h*.42);edge(g,w,h,5,.5)}),rim:.3,rimColor:'#ffd2a0'})
+ const vanCar=vehicle(root,'news_van',{color:'#d9dce2',livery:'CITYWATCH 24',seed:o.seed+61,lights:.2}),van=vanCar.root;van.position.set(15,0,-20.5);van.rotation.y=.12
  const vadd=(geo,m,p)=>{const x=new T.Mesh(geo,m);x.position.copy(p);x.castShadow=x.receiveShadow=true;van.add(x);return x}
- vadd(new T.BoxGeometry(4.6,2.5,2.2),vanM,v(-.6,1.6,0));vadd(new T.BoxGeometry(1.6,1.8,2.1),toon({color:'#d9dce2',rim:.3}),v(2.5,1.25,0));vadd(new T.BoxGeometry(.05,.8,1.8),toon({color:'#101622',rim:.5}),v(3.31,1.6,0))
- for(const x of[-2.2,2.4])for(const z of[-1.05,1.05])vadd(new T.CylinderGeometry(.4,.4,.3,14),blackM,v(x,.4,z)).rotation.x=Math.PI/2
- vadd(new T.CylinderGeometry(.08,.08,2.2,8),steelM,v(-1.6,4,0))
- const dish=new T.Group();dish.position.set(-1.6,5.2,0);van.add(dish)
+ vadd(new T.CylinderGeometry(.08,.08,1.4,8),steelM,v(-1.6,2.9,0))
+ const dish=new T.Group();dish.position.set(-1.6,3.7,0);van.add(dish)
  const dm=new T.Mesh(new T.SphereGeometry(.8,18,8,0,6.283,0,1.1),toon({color:'#e3e6ec',side:T.DoubleSide,rim:.3}));dm.rotation.x=-Math.PI/2-.5;dm.castShadow=true;dish.add(dm)
- const vanBeacon=new T.Mesh(new T.SphereGeometry(.12,8,6),emit('#ff3020',1.6));vanBeacon.position.set(2.5,2.25,0);van.add(vanBeacon)
+ const vanBeacon=new T.Mesh(new T.SphereGeometry(.12,8,6),emit('#ff3020',1.6));vanBeacon.position.set(1.6,2.42,0);van.add(vanBeacon)
  van.updateWorldMatrix(true,true);world.addBox('van',v(15,1.5,-20.5),v(6.4,3,2.4),{kind:'prop',quat:van.quaternion})
  // monitor rack beside the van (two monitors with his face)
  const monC=document.createElement('canvas');monC.width=320;monC.height=180;drawFace(monC.getContext('2d'),320,180,'wanted',rng(3))

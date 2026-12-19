@@ -12,6 +12,7 @@ import {kit} from './kit.js'
 import {toon,paint,TEX,blotch,speckle,edge} from './toon.js'
 import {facade,drawFace} from './plaza.js'
 import {crowdLOD} from '../cast/extras.js'
+import {vehicle} from './vehicles.js'
 import * as FX from '../fx/toonfx.js'
 const emit=(c,i=1)=>new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),toneMapped:false})
 const awning=(seed,a,b)=>paint(256,128,seed,(g,w,h)=>{for(let x=0;x<w;x+=32){g.fillStyle=(x/32)%2?a:b;g.fillRect(x,0,32,h)}edge(g,w,h,4,.5)})
@@ -21,17 +22,6 @@ const shopRow=(seed,names)=>paint(2048,512,seed,(g,w,h,r)=>{g.fillStyle='#4a4540
   g.fillStyle=r()<.7?'#d9e4f0':'#ffcf8a';g.fillRect(x+16,h*.3,cw-32,h*.66);g.fillStyle='rgba(30,40,60,.35)';g.fillRect(x+16,h*.3,cw-32,h*.66)
   for(let k=0;k<4;k++){g.fillStyle='#2a2a33';g.beginPath();g.ellipse(x+40+r()*(cw-80),h*.7,12,16,0,0,7);g.fill();g.fillRect(x+30+r()*(cw-60),h*.75,24,h*.2)}
   g.fillStyle='#1a1a20';g.fillRect(x+cw/2-3,h*.3,6,h*.66)})},{repeat:false})
-function vehicle(root,kind,col,R){const g=new T.Group();root.add(g)
- const bm=toon({color:col,rim:.35,rimColor:'#ffffff'}),gl=toon({color:'#2a3446',rim:.5,rimColor:'#cfe4ff'}),dk=toon({color:'#111318'})
- const add=(geo,m,p)=>{const x=new T.Mesh(geo,m);x.position.copy(p);x.castShadow=true;g.add(x);return x}
- if(kind==='bus'){add(new T.BoxGeometry(11.5,2.6,2.5),bm,v(0,1.75,0));for(let i=0;i<8;i++)for(const s of[-1,1])add(new T.BoxGeometry(1.1,.9,.02),gl,v(-4.6+i*1.3,2.25,s*1.26))
-  for(let i=0;i<7;i++)for(const s of[-1,1])add(new T.BoxGeometry(.45,.5,.45),toon({color:'#2a4a7a'}),v(-4.2+i*1.3,1.55,s*.7))     // seats seen through the windows
-  add(new T.BoxGeometry(.05,1.3,2.2),gl,v(5.76,2.1,0));for(const x of[-3.8,3.6])for(const z of[-1.15,1.15])add(new T.CylinderGeometry(.5,.5,.35,14),dk,v(x,.5,z)).rotation.x=Math.PI/2
-  add(new T.BoxGeometry(.06,.3,2),emit('#ffb020',1.4),v(5.77,3.0,0))}
- else{const L=kind==='van'?4.8:4.3,Hh=kind==='van'?1.9:1.45;add(new T.BoxGeometry(L,.75,1.8),bm,v(0,.62,0));add(new T.BoxGeometry(L*(kind==='van'?.8:.55),Hh-.7,1.66),kind==='van'?bm:gl,v(kind==='van'?-.3:-.2,.62+Hh/2,0))
-  for(const x of[-L*.33,L*.32])for(const z of[-.86,.86])add(new T.CylinderGeometry(.34,.34,.26,14),dk,v(x,.34,z)).rotation.x=Math.PI/2
-  for(const z of[-.62,.62]){add(new T.BoxGeometry(.06,.14,.3),emit('#fff2d0',1.4),v(L/2+.01,.72,z));add(new T.BoxGeometry(.06,.12,.3),emit('#ff2a1a',1.3),v(-L/2-.01,.74,z))}}
- return g}
 export function downtown(scene,world,opts={}){
  const o={seed:303,...opts},R=rng(o.seed*17+1)
  const root=new T.Group();root.name='downtown';scene.add(root)
@@ -79,7 +69,7 @@ export function downtown(scene,world,opts={}){
  // bus stop shelter + parked city bus at the stop
  K.box([3.6,.06,1.4],toon({color:'#2a2c34'}),v(-9,2.5,-13.4),{cast:false});for(const x of[-10.7,-7.3])K.box([.08,2.5,.08],toon({color:'#2a2c34'}),v(x,1.25,-14),{id:'stop'+x,kind:'prop'})
  K.box([3.4,1.6,.04],new T.MeshBasicMaterial({color:'#a8c8e8',transparent:true,opacity:.25,depthWrite:false}),v(-9,1.4,-14.05),{cast:false});K.box([2.6,.08,.4],toon({color:'#5a5a62'}),v(-9,.55,-13.8),{id:'bench',kind:'furniture'})
- const bus=vehicle(root,'bus','#c9a23a',R);bus.position.set(-11,0,-8.4);world.addBox('bus.parked',v(-11,1.6,-8.4),v(11.6,3.2,2.6),{kind:'prop'})
+ const bus=vehicle(root,'bus',{color:'#c9a23a',seed:o.seed+5}).root;bus.position.set(-11,0,-8.4);world.addBox('bus.parked',v(-11,1.6,-8.4),v(11.6,3.2,2.6),{kind:'prop'})
  for(const x of[-20,8,26])K.cyl(.32,.3,.9,toon({color:'#2a3a3a'}),v(x,.6,-11.2),{id:'bin'+x,kind:'prop',seg:12})
  K.box([1.6,2,1],toon({color:'#2f4a3a',rim:.3}),v(14,1.15,-13.6),{id:'newsstand',kind:'prop'})
  for(let x=-30;x<=30;x+=4){if(Math.abs(x-2)<2||Math.abs(x+9)<3)continue;K.cyl(.1,.12,.8,toon({color:'#3a3a40'}),v(x,.55,-10.8),{id:'bollard'+x,kind:'prop',seg:8})}
@@ -93,8 +83,8 @@ export function downtown(scene,world,opts={}){
  const flagM=toon({map:paint(256,160,o.seed+64,(g,w,h)=>{g.fillStyle='#1d2a52';g.fillRect(0,0,w,h);g.fillStyle='#efe2c4';g.fillRect(0,h*.55,w,h*.18);g.fillStyle='#b5332a';g.beginPath();g.arc(w*.2,h*.3,18,0,7);g.fill()},{repeat:false}),side:T.DoubleSide})
  const flags=[];for(const x of[-40,-15,10,35]){K.box([.05,.05,2.2],poleM,v(x,9,14.9),{cast:false});const geo=new T.PlaneGeometry(1.8,1.1,10,5);geo.translate(.9,0,0);const m=K.mesh(geo,flagM,v(x,8.4,13.8),{rot:[0,Math.PI/2,0]});flags.push({m,base:geo.attributes.position.array.slice(),ph:R()*6})}
  // traffic: cars, vans and buses in four lanes, both ways
- const traffic=[];for(let i=0;i<14;i++){const kind=i%7===3?'bus':i%4===1?'van':'car',lane=i%4,col=['#7a2c2c','#c9b99a','#2b3f6b','#1c1e24','#a85a2a','#3d4a5a','#efe9dc','#5c2f4a'][i%8]
-  traffic.push({g:vehicle(root,kind,col,R),lane,dir:lane<2?1:-1,z:[-7.5,-5.2,5.2,7.5][lane],sp:9+R()*5,ph:R()*240})}
+ const traffic=[];for(let i=0;i<14;i++){const kind=i%7===3?'bus':['sedan','hatch','suv','taxi','van','sedan'][i%6],lane=i%4,col=['#7a2c2c','#c9b99a','#2b3f6b','#1c1e24','#a85a2a','#3d4a5a','#efe9dc','#5c2f4a'][i%8]
+  traffic.push({g:vehicle(root,kind,{color:kind==='taxi'?undefined:col,seed:o.seed+100+i,lights:.4}).root,lane,dir:lane<2?1:-1,z:[-7.5,-5.2,5.2,7.5][lane],sp:9+R()*5,ph:R()*240})}
  // pedestrians: instanced people walking both ways along the far pavement (and a few on the near one, away from the cart)
  const walkers=[];for(let i=0;i<70;i++){const far=i<52;walkers.push({p:v(0,.15,far?12.5+R()*2.6:-14.5+R()*.8),dir:v(1,0,0),side:v(0,0,1),sp:(R()<.5?1:-1)*(1+R()*.5),x0:R()*240,far})}
  const lod=crowdLOD(root,walkers,{seed:o.seed+70})

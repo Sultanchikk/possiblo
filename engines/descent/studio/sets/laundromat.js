@@ -12,6 +12,7 @@ import {kit} from './kit.js'
 import {toon,paint,TEX,blotch,speckle,edge,scratches} from './toon.js'
 import * as FX from '../fx/toonfx.js'
 import {rain} from '../fx/rain.js'
+import {vehicle} from './vehicles.js'
 
 export const LM={X:5,Z:3.5,H:3.2}
 const emit=(c,i=1)=>new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),toneMapped:false})
@@ -82,10 +83,8 @@ export function laundromat(scene,world,opts={}){
   for(let i=0;i<14;i++){const x=r()*w,bh=h*(.2+.25*r());g.fillStyle='#0c0f1c';g.fillRect(x,h-bh,60+r()*80,bh)}})
  K.mesh(new T.PlaneGeometry(40,18),new T.MeshBasicMaterial({map:skyT,fog:false}),v(0,10,17),{cast:false,rot:[0,Math.PI,0]})
  const car=new T.Group();root.add(car)
- const cm=toon({color:'#2b3f6b',rim:.4,rimColor:'#ffd2a0'})
- for(const[s,p]of[[[4.2,.7,1.8],[0,.6,0]],[[2.3,.6,1.6],[-.2,1.2,0]]]){const m=new T.Mesh(new T.BoxGeometry(...s),cm);m.position.set(...p);car.add(m)}
+ vehicle(car,'sedan',{color:'#2b3f6b',seed:o.seed+30,lights:1})
  const hl=new T.SpotLight('#fff2d0',0,30,.5,.6,1.4);hl.position.set(2.2,.7,0);hl.target.position.set(8,0,-3);car.add(hl,hl.target);lights.push(hl)
- for(const z of[-.6,.6]){const m=new T.Mesh(new T.BoxGeometry(.06,.14,.3),emit('#fff2d0',1.6));m.position.set(2.12,.72,z);car.add(m)}
  const outRain=rain(root,{area:new T.Box3(v(-14,0,Z+.25),v(14,8,14)),density:.6,seed:o.seed+7,splashes:120})
  // ---- dryers (back wall, two rows) with turning drums and tumbling clothes ----
  const steel=toon({color:'#d7d9dd',rim:.25,rimColor:'#ffffff'}),dark=toon({color:'#22252e'}),chrome=toon({color:'#9ea3ae',rim:.5,rimColor:'#ffffff'})

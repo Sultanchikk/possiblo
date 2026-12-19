@@ -12,6 +12,7 @@ import {kit} from './kit.js'
 import {toon,paint,TEX,blotch,speckle,edge,scratches} from './toon.js'
 import * as FX from '../fx/toonfx.js'
 import {rain} from '../fx/rain.js'
+import {vehicle} from './vehicles.js'
 
 export const AL={HW:2.2,Z0:3.2,Z1:-16,H:9,STREET:[5.6,13.5]}
 const SODIUM='#ffb45a'
@@ -112,8 +113,7 @@ export function alley(scene,world,opts={}){
  const tyreM=new T.MeshBasicMaterial({color:'#050507',transparent:true,opacity:0,depthWrite:false})
  const tyres=[-.45,.45].map(dx=>{const c=new T.CatmullRomCurve3([v(.2+dx,.012,-6),v(.4+dx,.012,-10),v(1.2+dx,.012,-13.2),v(4+dx,.012,-14.2)]);const g=new T.TubeGeometry(c,40,.11,3,false);g.scale(1,.05,1);const m=new T.Mesh(g,tyreM);root.add(m);return m})
  const tail=new T.Group();root.add(tail)
- const tailCar=new T.Mesh(new T.BoxGeometry(1.9,1.5,4.6),toon({color:'#16181e',rim:.4,rimColor:'#ff6a4a'}));tailCar.position.y=.9;tail.add(tailCar)
- for(const x of[-.75,.75]){const m=new T.Mesh(new T.BoxGeometry(.3,.12,.04),emit('#ff2a1a',2.2));m.position.set(x,1.0,2.31);tail.add(m)}
+ const tailCar=vehicle(tail,'sedan',{color:'#16181e',seed:o.seed+12,lights:1});tailCar.root.rotation.y=Math.PI/2
  const tailL=new T.PointLight('#ff2a1a',0,8,2);tailL.position.set(0,1,2.8);tail.add(tailL);lights.push(tailL)
  // ---- street: sodium lamps, traffic light, passing cars ----
  const poleM=toon({color:'#22262f',rim:.3,rimColor:'#ffcf96'})
@@ -125,9 +125,7 @@ export function alley(scene,world,opts={}){
  K.box([.3,.85,.25],dark,v(HW+1.2,4.3,S0-.5),{cast:false})
  const tl=['#ff3020','#ffb020','#30ff80'].map((c,i)=>K.mesh(new T.CircleGeometry(.08,12),emit(c,1.6),v(HW+1.2,4.55-i*.25,S0-.37),{cast:false}))
  const traffic=[0,1,2].map(i=>{const g=new T.Group();root.add(g)
-  const cm=toon({color:['#7a2c2c','#c9b99a','#2b3f6b'][i],rim:.4,rimColor:'#ffd2a0'})
-  for(const[s,p]of[[[4.2,.7,1.8],[0,.6,0]],[[2.3,.6,1.6],[-.2,1.2,0]]]){const m=new T.Mesh(new T.BoxGeometry(...s),cm);m.position.set(...p);m.castShadow=true;g.add(m)}
-  for(const z of[-.6,.6]){const h=new T.Mesh(new T.BoxGeometry(.06,.14,.3),emit('#fff2d0',1.8));h.position.set(2.12,.72,z);g.add(h);const r=new T.Mesh(new T.BoxGeometry(.06,.12,.3),emit('#ff2a1a',1.4));r.position.set(-2.12,.74,z);g.add(r)}
+  vehicle(g,['hatch','taxi','van'][i],{color:['#7a2c2c',undefined,'#2b3f6b'][i],seed:o.seed+20+i,lights:1})
   const hl=new T.SpotLight('#fff2d0',0,26,.45,.6,1.4);hl.position.set(2.3,.7,0);hl.target.position.set(10,0,0);g.add(hl,hl.target);lights.push(hl)
   return {g,hl,dir:i===1?-1:1,lane:i===1?S0+2.2:S1-2.2,per:6+i*1.7,ph:i*2.3}})
  const hemi=new T.HemisphereLight('#3a4a66','#1d2433',.6);root.add(hemi);lights.push(hemi)
