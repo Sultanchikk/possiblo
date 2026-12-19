@@ -65,8 +65,8 @@ function palm(x,y,angle,spread,size){
  path(K,3.8,u*3.5,4,[u*(3.6+spread),8],[u*(3.6+spread*1.5),10+spread*(8-abs(u)*2)])}
  path(K,4.3,-5,1,[-9-spread*2,6],[-8-spread*5,9]);end()
 }
-function actor({id=0,x,y,scale=1,yaw=0,phase=0,pose=0,mood=-1,blink=false,talk=0,light=true,pitch=0}){
- const tom=id===1,shirt=tom?'#795538':'#d94539',pants=tom?'#62606b':'#34364b'
+function actor({id=0,x,y,scale=1,yaw=0,phase=0,pose=0,mood=-1,blink=false,talk=0,light=true,tint=null,pitch=0}){
+ const tom=id===1,shirt=tint||(tom?'#795538':'#d94539'),pants=tom?'#62606b':'#34364b'
  const u=abs(yaw),dir=yaw<0?-1:1,walk=pose===1,sit=pose===2,kick=pose===3,up=pose===4,pass=pose===5
  const cycle=(phase/(2*PI)%1+1)%1, stride=walk?(cycle<.5?1-4*cycle:-1+4*(cycle-.5)):0, sway=walk?sin(phase)*3.4:0,bob=walk?4*cos(phase*2):0
  const lean=(sit?14:kick?-10:pass?8:tom?6:0)*yaw+sway
@@ -109,7 +109,7 @@ function actor({id=0,x,y,scale=1,yaw=0,phase=0,pose=0,mood=-1,blink=false,talk=0
  leg(first);leg(-first)
  for(let a of arms)if(a.near<=.11)a.draw()
  let w=24-u*5
- if(!tom)oval(lean-yaw*10,sy-9,29-u*6,30,'#cd3a32')
+ if(!tom)oval(lean-yaw*10,sy-9,29-u*6,30,tint||'#cd3a32')
  function body(col,dx){
  path(col,0,-w+dx,7,[lean-w+dx,sy+8],[lean-w+dx,sy-17,lean+w+dx,sy-17,lean+w+dx,sy+8],[w+dx,7],[-w+dx,7])}
  if(light)body(rim,2.4);body(shirt,0)

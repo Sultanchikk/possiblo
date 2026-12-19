@@ -1,0 +1,21 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Court · Прогулка</title>
+<style>body{background:#14111b;color:#ffe8ce;margin:4vh auto;max-width:1280px;font:16px system-ui}canvas{width:100%;display:block}nav,header{display:flex;align-items:center;gap:12px;padding:14px;flex-wrap:wrap}button{background:#ffd1a1;color:#281c2a;border:none;border-radius:9px;padding:12px;font:inherit}input{flex:1;accent-color:#ffb984}small{margin-left:auto}</style>
+<header><b>COURT　/　ПРОГУЛКА</b><small>16 с　·　24 кадра/с</small></header><canvas id="scene" width="1280" height="720"></canvas>
+<nav><button id="play">Старт</button><input id="slider" aria-label="Кадр" type="range" min="0" max="383" value="0"><output id="info"></output><button id="audioToggle">Звук включён</button></nav>
+<script src="rig.js"></script><script src="street.js"></script><script src="sound.js"></script>
+<script>
+const el=id=>document.getElementById(id),paint=Promenade(el('scene'),(width,height)=>Object.assign(document.createElement('canvas'),{width,height}))
+let f=-1,ctx,src,gain,playing=false,start,muted=false
+function set(n){if(n===f)return;f=n;paint(f);el('slider').value=f;el('info').textContent=(f/24).toFixed(2)+' с'}
+function stop(){playing=false;if(src)src.stop();src=null;el('play').textContent='Старт'}
+function play(){if(playing)return stop()
+ctx??=new AudioContext();ctx.resume();gain=ctx.createGain();gain.gain.value=muted?0:1;gain.connect(ctx.destination)
+const buf=ctx.createBuffer(1,384000,24000);buf.copyToChannel(parkAudio(),0)
+src=ctx.createBufferSource();src.buffer=buf;src.loop=true;src.connect(gain);src.start(0,f/24)
+start=ctx.currentTime-f/24;playing=true;el('play').textContent='Пауза'}
+function tick(){if(playing)set(Math.floor((ctx.currentTime-start)*24)%384);requestAnimationFrame(tick)}
+el('play').onclick=el('scene').onclick=play
+el('slider').oninput=e=>{stop();set(+e.target.value)}
+el('audioToggle').onclick=()=>{muted=!muted;if(gain)gain.gain.value=muted?0:1;el('audioToggle').textContent=muted?'Без звука':'Звук включён'}
+set(0);tick()
+</script></html>
