@@ -86,7 +86,7 @@ C.sets.laundromat_pell=(stage,opts={})=>{
  const win=new PIXI.Graphics();L.wall.addChild(win)
  for(let x=WIN.x0;x<=WIN.x1;x+=(WIN.x1-WIN.x0)/3)win.rect(x-5,WIN.y0,10,WIN.y1-WIN.y0).fill(0x2a2c34)
  win.rect(WIN.x0,WIN.y0+70,WIN.x1-WIN.x0,7).fill(0x2a2c34)
- const letters=new PIXI.Text({text:'YRDNUAL .TS LLEP',style:{fontFamily:'sans-serif',fontWeight:'900',fontSize:44,fill:0xffe2b0}});letters.alpha=.55;letters.anchor.set(.5);letters.position.set((WIN.x0+WIN.x1)/2,WIN.y0+38);L.wall.addChild(letters)
+ const letters=new PIXI.Text({text:'PELL ST. LAUNDRY',style:{fontFamily:'sans-serif',fontWeight:'900',fontSize:44,fill:0xffe2b0}});letters.alpha=.55;letters.anchor.set(.5);letters.scale.x=-1;letters.position.set((WIN.x0+WIN.x1)/2,WIN.y0+38);L.wall.addChild(letters)
  const fog=K.paint(L.wall,WIN.x0,WIN.y0,WIN.x1-WIN.x0,WIN.y1-WIN.y0,(c)=>{c.fillStyle=K.lin(c,0,WIN.y1-120,0,WIN.y1,'rgba(200,215,235,0)','rgba(200,215,235,.35)');c.fillRect(WIN.x0,WIN.y1-120,WIN.x1-WIN.x0,120)},{res:.5,blur:4})
  const runs=new PIXI.Graphics();L.wall.addChild(runs)
  const coldIn=K.glow(L.wall,(WIN.x0+WIN.x1)/2,-60,800,COLDW,.18,220)
