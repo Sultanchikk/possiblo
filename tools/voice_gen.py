@@ -102,11 +102,17 @@ def main():
         print(f'wrote {vpath}: fill in a voice_id for each speaker, then run again');
         if not dry: sys.exit(1)
     V = yaml.safe_load(open(vpath)); D = V.get('defaults', {}); S = V.get('speakers', {})
+    TAGS = V.get('tags') or {}; NTAGS = V.get('narrator_tags') or {}
     cpath = f'{ldir}/cache.json'; cache = json.load(open(cpath)) if os.path.exists(cpath) else {}
     todo, chars = [], 0
     for u in us:
         cfg = {**D, **(S.get(u['speaker']) or {})}
-        body = {'text': u['text'], 'model_id': cfg.get('model_id', 'eleven_multilingual_v2'),
+        txt = u['text']
+        if u['id'] in TAGS: txt = f"{TAGS[u['id']]} {txt}"          # audio tag per dialogue line (voices.yml `tags`)
+        if u['kind'] == 'narrator':
+            for sent, tag in NTAGS.items():                              # audio tag before a narrator sentence (`narrator_tags`)
+                if sent in txt: txt = txt.replace(sent, f'{tag} {sent}', 1)
+        body = {'text': txt, 'model_id': cfg.get('model_id', 'eleven_multilingual_v2'),
                 'voice_settings': {**cfg.get('voice_settings', {}), **({'speed': cfg['speed']} if 'speed' in cfg else {})}}
         if u['kind'] == 'dialogue' and cfg.get('model_id', '').startswith(('eleven_multilingual', 'eleven_turbo', 'eleven_flash')):   # context stitching: older models only
             body['previous_text'], body['next_text'] = u['prev'], u['next']
@@ -115,7 +121,7 @@ def main():
         if only:                                   # --only re-voices the named units even if cached (a bad take)
             if u['id'] not in only and u['speaker'] not in only: continue
         elif cache.get(u['id']) == h and os.path.exists(f"{ldir}/{u['id']}.mp3"): continue
-        todo.append(u); chars += len(u['text'])
+        todo.append(u); chars += len(body['text'])
     missing = sorted(set(u['speaker'] for u in todo if not u['vid']))
     print(f"{len(us)} units; {len(todo)} to voice; {chars} characters" + (f"; no voice_id yet for: {', '.join(missing)}" if missing else ''))
     if dry:

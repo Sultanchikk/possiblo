@@ -1,0 +1,52 @@
+# ElevenLabs voices for villain_body (2026-12-19).
+# narrator and kirito: the user's channel choice (same as tartarus). The rest: Claude's first casting
+# from voices already auditioned on tartarus; no new auditions yet (they cost credits). Change any line freely.
+defaults:
+  model_id: eleven_v4                   # newest model on 2026-12-16; re-check GET /v1/models before voicing
+  voice_settings: {stability: 0.5}
+speakers:
+  narrator: {voice_id: cBTYF7NiJbR8Bvmdeuse}           # Mike - Animation, Explainers & Gaming (user's choice)
+  kirito: {voice_id: smcnzJiVTsKPqRjwHBaY}             # Smrtymcfly - Casual, Relaxed: YOU; keeps his own voice inside Vale's body
+  vale: {voice_id: WzVKtqQpTUUQ2JNx8YxI}               # Silas - Weathered Villain: one dying line, low and amused
+  alden: {voice_id: CVP7d0EDsPO8YR2fweYp}              # Victor Hale: calm, controlled, warm on the surface; never shouts
+  edgar: {voice_id: htZQqY7WtacRNV7s62Iy}              # Daniel - Gruff Old British: the butler, dry, caring underneath
+  wren: {voice_id: W3C2vBPukr5b5jvoXhPK}               # Kira - Bold & Cinematic: terse heroine with a list
+  brand: {voice_id: 2vubyVoGjNJ5HPga4SkV}              # Chris - Tough, Sarcastic and Brash: the fire hero
+  woman_in_the_crowd: {voice_id: ZswvODxwIaNVszyBPqBF} # Irene: one line from the crowd
+# Audio tags (user 2026-12-19): calm and dry only; no whisper, no quiet voice, no big emotions.
+tags:
+  alden_01: '[calm]'
+  alden_02: '[calm]'
+  alden_03: '[calm]'
+  alden_04: '[calm]'
+  alden_05: '[calm]'
+  kirito_01: '[nervous]'
+  kirito_02: '[confused]'
+  kirito_03: '[nervous]'
+  kirito_04: '[deadpan]'
+  kirito_05: '[polite]'
+  vale_01: '[tired]'
+  brand_01: '[sarcastic]'
+  edgar_01: '[deadpan]'
+  edgar_02: '[deadpan]'
+  edgar_03: '[deadpan]'
+  edgar_04: '[deadpan]'
+  edgar_05: '[deadpan]'
+  edgar_06: '[deadpan]'
+  edgar_07: '[deadpan]'
+  edgar_08: '[deadpan]'
+  edgar_09: '[deadpan]'
+  edgar_10: '[deadpan]'
+  edgar_11: '[deadpan]'
+  wren_01: '[matter-of-fact]'
+  wren_02: '[matter-of-fact]'
+  wren_03: '[matter-of-fact]'
+  woman_in_the_crowd_01: '[surprised]'
+narrator_tags:
+  'This is not that.': '[deadpan]'
+  'Not one hero has ever learned your name.': '[deadpan]'
+  'He never says good.': '[deadpan]'
+  'That is the problem with them.': '[deadpan]'
+  'He has never seen his own hands empty before.': '[deadpan]'
+  'Edgar would call killing him wasteful.': '[deadpan]'
+  'Subscribe. We will not ask twice either.': '[deadpan]'

@@ -1,0 +1,670 @@
+- id: c05_s001
+  kind: action
+  lines: []
+  src: 'Flicker is back. The yellow fan of fists. Kirito''s head sags; the shell flickers. SFX: impacts, a heartbeat slowing.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 0.0
+- id: c05_s002
+  kind: narrator
+  lines:
+  - You have maybe one minute of strength left.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.7
+  t0: 1.4
+  audio:
+  - file: n05.mp3
+    start: 0.0
+    end: 2.42
+    at: -1.4
+- id: c05_s003
+  kind: narrator
+  lines:
+  - The shell will spend it for you.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.3
+  t0: 2.9
+  audio:
+  - file: n05.mp3
+    start: 2.42
+    end: 3.955
+    at: -0.48
+- id: c05_s004
+  kind: action
+  lines: []
+  src: 'inner view, blueprint style: a white outline of the shell around Vale''s body, a thin line running from it to Kirito''s heart like a drain
+    pipe. SFX: a soft drip.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 4.4
+- id: c05_s005
+  kind: narrator
+  lines:
+  - So you do the one thing Dorian Vale never did.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 4.5
+  t0: 5.8
+  audio:
+  - file: n05.mp3
+    start: 3.955
+    end: 6.97
+    at: -1.84
+- id: c05_s006
+  kind: narrator
+  lines:
+  - You turn it off.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.1
+  t0: 7.3
+  audio:
+  - file: n05.mp3
+    start: 6.97
+    end: 7.97
+    at: -0.33
+- id: c05_s007
+  kind: narrator
+  lines:
+  - Vale kept it on for thirty years.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.3
+  t0: 8.8
+  audio:
+  - file: n05.mp3
+    start: 7.97
+    end: 9.935
+    at: -0.83
+- id: c05_s008
+  kind: narrator
+  lines:
+  - He never had to choose.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 10.3
+  audio:
+  - file: n05.mp3
+    start: 9.935
+    end: 11.295
+    at: -0.37
+- id: c05_s009
+  kind: action
+  lines: []
+  src: 'impact frame. Flicker''s fist lands on bare skin for the first time. Kirito''s head snaps sideways. SFX: a real punch, wet and loud.'
+  dur: 0.7
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.0
+  t0: 11.8
+- id: c05_s010
+  kind: narrator
+  lines:
+  - It hurts.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.2
+  t0: 12.5
+  audio:
+  - file: n05.mp3
+    start: 11.295
+    end: 12.09
+    at: -1.21
+- id: c05_s011
+  kind: narrator
+  lines:
+  - It costs nothing.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.6
+  t0: 14.0
+  audio:
+  - file: n05.mp3
+    start: 12.09
+    end: 13.41
+    at: -1.91
+- id: c05_s012
+  kind: action
+  lines: []
+  src: 'Flicker stares at his own fist, confused. Kirito lifts his head slowly and smiles with a split lip. SFX: a cough.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 15.5
+- id: c05_s013
+  kind: narrator
+  lines:
+  - You keep every drop of strength you have left.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 4.1
+  t0: 16.9
+  audio:
+  - file: n05.mp3
+    start: 13.41
+    end: 15.925
+    at: -2.0
+- id: c05_s014
+  kind: narrator
+  lines:
+  - And you spend it on one second.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.3
+  t0: 18.4
+  audio:
+  - file: n05.mp3
+    start: 15.925
+    end: 17.99
+    at: -0.98
+- id: c05_s015
+  kind: action
+  lines: []
+  src: 'Kirito opens his hand. The floor of the cell weighs nothing. Flicker, Brand, chairs, a water glass and a lamp rise off the floor and fall
+    upward. SFX: a deep sub-bass drop.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 19.9
+- id: c05_s016
+  kind: narrator
+  lines:
+  - The cuffs hold the hands.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 21.3
+  audio:
+  - file: n05.mp3
+    start: 17.99
+    end: 19.225
+    at: -1.82
+- id: c05_s017
+  kind: narrator
+  lines:
+  - Not the gravity.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.6
+  t0: 22.8
+  audio:
+  - file: n05.mp3
+    start: 19.225
+    end: 20.205
+    at: -2.0
+- id: c05_s018
+  kind: narrator
+  lines:
+  - For one second, down is the ceiling.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.3
+  t0: 24.3
+  audio:
+  - file: n05.mp3
+    start: 20.205
+    end: 22.81
+    at: -2.0
+- id: c05_s019
+  kind: action
+  lines: []
+  src: 'wide, the whole room upside down: everyone lands on the ceiling in a crash of lamps. The cables holding Kirito go slack; the cuffs crack
+    against the ceiling and split. SFX: a crash, glass, two cracks.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 25.8
+- id: c05_s020
+  kind: narrator
+  lines:
+  - Everything that is not bolted down goes with it.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 4.1
+  t0: 27.2
+  audio:
+  - file: n05.mp3
+    start: 22.81
+    end: 25.33
+    at: -2.0
+- id: c05_s021
+  kind: action
+  lines: []
+  src: 'tracking shot down a corridor turned on its side. Kirito runs along the wall; guards tumble past him like dice. Tether''s cable whips
+    after him and misses. SFX: alarms, a cable crack.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 28.7
+- id: c05_s022
+  kind: narrator
+  lines:
+  - The tower has ninety floors of guards.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.3
+  t0: 30.1
+  audio:
+  - file: n05.mp3
+    start: 25.33
+    end: 27.615
+    at: -2.0
+- id: c05_s023
+  kind: narrator
+  lines:
+  - You do not have strength for ninety floors.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.7
+  t0: 31.6
+  audio:
+  - file: n05.mp3
+    start: 27.615
+    end: 29.845
+    at: -1.21
+- id: c05_s024
+  kind: action
+  lines: []
+  src: 'he crashes through a window on the eighty-ninth floor. The city falls away under him at night. SFX: shattering glass, roaring wind.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 33.1
+- id: c05_s025
+  kind: narrator
+  lines:
+  - So you take the short way down.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.3
+  t0: 34.5
+  audio:
+  - file: n05.mp3
+    start: 29.845
+    end: 31.265
+    at: -1.88
+- id: c05_s026
+  kind: narrator
+  lines:
+  - Eighty-nine floors.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.2
+  t0: 36.0
+  audio:
+  - file: n05.mp3
+    start: 31.265
+    end: 32.46
+    at: -1.96
+- id: c05_s027
+  kind: narrator
+  lines:
+  - About three hundred metres of air.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 37.5
+  audio:
+  - file: n05.mp3
+    start: 32.46
+    end: 34.335
+    at: -2.0
+- id: c05_s028
+  kind: action
+  lines: []
+  src: 'the river rushes up. At the last second he bends his fall into a turn that flattens his cheeks and skims the water. Chalk on the frame:
+    "8 G". SFX: a jet-like roar, spray.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 39.0
+- id: c05_s029
+  kind: narrator
+  lines:
+  - You pull out of the fall at eight G.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 4.1
+  t0: 40.4
+  audio:
+  - file: n05.mp3
+    start: 34.335
+    end: 36.36
+    at: -2.0
+- id: c05_s030
+  kind: narrator
+  lines:
+  - Most people black out between four and six.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.7
+  t0: 41.9
+  audio:
+  - file: n05.mp3
+    start: 36.36
+    end: 38.635
+    at: -1.48
+- id: c05_s031
+  kind: narrator
+  lines:
+  - That was the last drop.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 43.4
+  audio:
+  - file: n05.mp3
+    start: 38.635
+    end: 40.08
+    at: -0.7
+- id: c05_s032
+  kind: narrator
+  lines:
+  - It went on the last ten metres.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.3
+  t0: 44.9
+  audio:
+  - file: n05.mp3
+    start: 40.08
+    end: 41.915
+    at: -0.76
+- id: c05_s033
+  kind: action
+  lines: []
+  src: 'wide, the river at night. A dark figure crawls onto the bank and collapses face down. In the distance, a huge old dam glows in the moonlight.
+    SFX: water dripping, crickets.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 46.4
+- id: c05_s034
+  kind: narrator
+  lines:
+  - The note said the dam.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 47.8
+  audio:
+  - file: n05.mp3
+    start: 41.915
+    end: 43.62
+    at: -1.82

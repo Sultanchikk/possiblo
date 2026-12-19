@@ -1,0 +1,725 @@
+- id: c04_s001
+  kind: action
+  lines: []
+  src: 'a white cell under the tower, no corners, no shadows. Kirito in a grey cell smock hangs in cables from the ceiling, cuffs blinking. A
+    wall of lamps blazes. SFX: a high electric hum.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 0.0
+- id: c04_s002
+  kind: narrator
+  lines:
+  - They cannot hurt you.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.1
+  t0: 1.4
+  audio:
+  - file: n04.mp3
+    start: 0.0
+    end: 1.36
+    at: -1.4
+- id: c04_s003
+  kind: narrator
+  lines:
+  - So they do not try.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 2.9
+  audio:
+  - file: n04.mp3
+    start: 1.36
+    end: 2.86
+    at: -1.54
+- id: c04_s004
+  kind: narrator
+  lines:
+  - They make you tired.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.1
+  t0: 4.4
+  audio:
+  - file: n04.mp3
+    start: 2.86
+    end: 4.075
+    at: -1.54
+- id: c04_s005
+  kind: narrator
+  lines:
+  - A tired man talks.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.1
+  t0: 5.9
+  audio:
+  - file: n04.mp3
+    start: 4.075
+    end: 5.595
+    at: -1.83
+- id: c04_s006
+  kind: narrator
+  lines:
+  - A tired villain makes mistakes.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 7.4
+  audio:
+  - file: n04.mp3
+    start: 5.595
+    end: 7.74
+    at: -1.81
+- id: c04_s007
+  kind: action
+  lines: []
+  src: 'Flicker blurs. A yellow fan of fists on the shell, steady as rain. A wall counter ticks: "HITS: 400 / MIN". SFX: a steady drum of impacts.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 8.9
+- id: c04_s008
+  kind: narrator
+  lines:
+  - Flicker hits you four hundred times a minute.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.7
+  t0: 10.3
+  audio:
+  - file: n04.mp3
+    start: 7.74
+    end: 10.15
+    at: -2.0
+- id: c04_s009
+  kind: narrator
+  lines:
+  - The shell stops every one, and pays for it with you.
+  dur: 2.16
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 5.0
+  t0: 11.8
+  audio:
+  - file: n04.mp3
+    start: 10.15
+    end: 13.405
+    at: -1.09
+- id: c04_s010
+  kind: narrator
+  lines:
+  - Every hit is a drop out of a bucket nobody can see.
+  dur: 3.12
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 5.4
+  t0: 13.96
+  audio:
+  - file: n04.mp3
+    start: 13.405
+    end: 16.52
+    at: 0.0
+- id: c04_s011
+  kind: action
+  lines: []
+  src: 'the lamps. Kirito''s eyes squeezed shut; the light comes through his eyelids red. A digital clock on the wall: "HOUR 51". SFX: a ticking
+    clock.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 17.08
+- id: c04_s012
+  kind: narrator
+  lines:
+  - The lamps never go off.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 18.48
+  audio:
+  - file: n04.mp3
+    start: 16.52
+    end: 18.105
+    at: -1.4
+- id: c04_s013
+  kind: narrator
+  lines:
+  - After seventeen hours awake, people test like they have been drinking.
+  dur: 2.39
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 5.0
+  t0: 19.98
+  audio:
+  - file: n04.mp3
+    start: 18.105
+    end: 21.815
+    at: -1.32
+- id: c04_s014
+  kind: narrator
+  lines:
+  - You are at hour fifty-one.
+  dur: 2.05
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 22.37
+  audio:
+  - file: n04.mp3
+    start: 21.815
+    end: 23.66
+    at: 0.0
+- id: c04_s015
+  kind: action
+  lines: []
+  src: 'Brand leans against the wall and the air shimmers with heat; sweat drips off Kirito''s chin and hisses on the white floor. SFX: a sizzle.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 24.42
+- id: c04_s016
+  kind: dialogue
+  lines:
+  - 'Brand: Where are the files, Vale?'
+  dur: 2.23
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 25.82
+  audio:
+  - file: brand_01.mp3
+    start: 0.055
+    end: 2.08
+    at: 0.0
+- id: c04_s017
+  kind: dialogue
+  lines:
+  - 'Kirito: I fold your capes. The silver trim goes inside.'
+  dur: 4.06
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 4.1
+  t0: 28.05
+  audio:
+  - file: kirito_04.mp3
+    start: 0.02
+    end: 1.671
+    at: 0.0
+  - file: kirito_04.mp3
+    start: 1.671
+    end: 3.68
+    at: 1.85
+- id: c04_s018
+  kind: narrator
+  lines:
+  - It is the only true thing anyone has said in this room.
+  dur: 3.1
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 5.4
+  t0: 32.11
+  audio:
+  - file: n04.mp3
+    start: 23.66
+    end: 26.76
+    at: 0.0
+- id: c04_s019
+  kind: action
+  lines: []
+  src: 'the door hisses open. Ivory and silver. Alden walks in, kind smile, and the three hunters straighten like schoolboys. SFX: a door hiss,
+    boots snapping together.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 35.21
+- id: c04_s020
+  kind: narrator
+  lines:
+  - Then Magister Alden comes in person.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 36.61
+  audio:
+  - file: n04.mp3
+    start: 26.76
+    end: 29.02
+    at: -1.4
+- id: c04_s021
+  kind: narrator
+  lines:
+  - The hunters stop talking when he walks in.
+  dur: 1.53
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.7
+  t0: 38.11
+  audio:
+  - file: n04.mp3
+    start: 29.02
+    end: 31.19
+    at: -0.64
+- id: c04_s022
+  kind: narrator
+  lines:
+  - Everyone does.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.2
+  t0: 39.64
+  audio:
+  - file: n04.mp3
+    start: 31.19
+    end: 32.22
+    at: 0.0
+- id: c04_s023
+  kind: action
+  lines: []
+  src: 'he lifts two fingers. The hunters leave. Insert: the red light on the ceiling camera goes dark. SFX: a click, the hum stops.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 41.14
+- id: c04_s024
+  kind: narrator
+  lines:
+  - He sends everyone out.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.1
+  t0: 42.54
+  audio:
+  - file: n04.mp3
+    start: 32.22
+    end: 33.56
+    at: -1.87
+- id: c04_s025
+  kind: narrator
+  lines:
+  - He turns off the camera.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 44.04
+  audio:
+  - file: n04.mp3
+    start: 33.56
+    end: 34.855
+    at: -2.0
+- id: c04_s026
+  kind: action
+  lines: []
+  src: 'extreme close-up, Alden leans in until his lips are next to Kirito''s ear. His eyes are not kind any more. SFX: silence, one drop of sweat
+    falling.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 45.54
+- id: c04_s027
+  kind: dialogue
+  lines:
+  - 'Alden: Goodnight, Dorian.'
+  dur: 1.86
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.2
+  t0: 46.94
+  audio:
+  - file: alden_02.mp3
+    start: 0.02
+    end: 1.68
+    at: 0.0
+- id: c04_s028
+  kind: action
+  lines: []
+  src: 'flash insert, the alley, the grey light in the dying man''s eyes, "He said goodnight." Hard cut back to the cell. SFX: the rain from chunk
+    1, then cut.'
+  dur: 0.7
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.0
+  t0: 48.8
+- id: c04_s029
+  kind: narrator
+  lines:
+  - Those are the dying man's words.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 49.5
+  audio:
+  - file: n04.mp3
+    start: 34.855
+    end: 37.01
+    at: -0.7
+- id: c04_s030
+  kind: action
+  lines: []
+  src: 'Alden presses his palm to Kirito''s forehead. Grey light pours from it into Kirito''s eyes, and slides off like water off glass. Alden
+    frowns. SFX: a crackle, then nothing.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 51.0
+- id: c04_s031
+  kind: narrator
+  lines:
+  - He does it again.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.1
+  t0: 52.4
+  audio:
+  - file: n04.mp3
+    start: 37.01
+    end: 37.94
+    at: -1.45
+- id: c04_s032
+  kind: narrator
+  lines:
+  - It does not work.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.1
+  t0: 53.9
+  audio:
+  - file: n04.mp3
+    start: 37.94
+    end: 38.885
+    at: -2.0
+- id: c04_s033
+  kind: narrator
+  lines:
+  - There is no Dorian left in there to erase.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 4.1
+  t0: 55.4
+  audio:
+  - file: n04.mp3
+    start: 38.885
+    end: 41.39
+    at: -2.0
+- id: c04_s034
+  kind: dialogue
+  lines:
+  - 'Alden: Find me the files. Then we finish this.'
+  dur: 4.06
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.7
+  t0: 56.9
+  audio:
+  - file: alden_03.mp3
+    start: 0.02
+    end: 1.746
+    at: 0.0
+  - file: alden_03.mp3
+    start: 1.746
+    end: 3.68
+    at: 1.93
+- id: c04_s035
+  kind: narrator
+  lines:
+  - The note was not a madman's.
+  dur: 1.84
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 60.96
+  audio:
+  - file: n04.mp3
+    start: 41.39
+    end: 43.235
+    at: 0.0
+- id: c04_s036
+  kind: narrator
+  lines:
+  - And the man who wrote it is standing next to his killer.
+  dur: 3.27
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 5.4
+  t0: 62.8
+  audio:
+  - file: n04.mp3
+    start: 43.235
+    end: 46.3
+    at: 0.01

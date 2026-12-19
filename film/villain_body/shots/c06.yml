@@ -1,0 +1,644 @@
+- id: c06_s001
+  kind: action
+  lines: []
+  src: 'the dam wall, two hundred metres of grey concrete. A door hidden in a spillway. Kirito, soaked, presses his palm to the wet concrete.
+    A blue scan line runs across his hand. SFX: a scan beep.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 0.0
+- id: c06_s002
+  kind: narrator
+  lines:
+  - There is no door in the dam.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.3
+  t0: 1.4
+  audio:
+  - file: n06.mp3
+    start: 0.0
+    end: 1.755
+    at: -1.4
+- id: c06_s003
+  kind: narrator
+  lines:
+  - Then there is.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.6
+  t0: 2.9
+  audio:
+  - file: n06.mp3
+    start: 1.755
+    end: 2.74
+    at: -1.15
+- id: c06_s004
+  kind: action
+  lines: []
+  src: 'the door slides open. Six turrets unfold from the ceiling and aim at him; their red dots settle on his chest, then switch off one by one.
+    SFX: servo whirs, six clicks.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 4.4
+- id: c06_s005
+  kind: narrator
+  lines:
+  - Six turrets aim at you and decide you are their owner.
+  dur: 1.53
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 5.0
+  t0: 5.8
+  audio:
+  - file: n06.mp3
+    start: 2.74
+    end: 6.065
+    at: -2.0
+- id: c06_s006
+  kind: action
+  lines: []
+  src: 'a long dark hall inside the dam, river water roaring behind glass. An old man in a perfect black suit stands at the end with a tea tray.
+    SFX: the deep rumble of water.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 7.33
+- id: c06_s007
+  kind: dialogue
+  lines:
+  - 'Edgar: You''re late, sir. Tea.'
+  dur: 2.79
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.1
+  t0: 8.73
+  audio:
+  - file: edgar_01.mp3
+    start: 0.005
+    end: 1.469
+    at: 0.0
+  - file: edgar_01.mp3
+    start: 1.469
+    end: 2.4
+    at: 1.66
+- id: c06_s008
+  kind: action
+  lines: []
+  src: 'close-up, Kirito takes the cup with both hands, shaking. SFX: a cup rattling on the saucer.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 11.52
+- id: c06_s009
+  kind: dialogue
+  lines:
+  - 'Kirito: Thank you. Is there sugar?'
+  dur: 2.47
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 12.92
+  audio:
+  - file: kirito_05.mp3
+    start: 0.02
+    end: 0.946
+    at: 0.0
+  - file: kirito_05.mp3
+    start: 0.946
+    end: 2.09
+    at: 1.13
+- id: c06_s010
+  kind: action
+  lines: []
+  src: 'Edgar freezes. The tray tilts. A sugar cube rolls to the edge and stops. SFX: one soft clink.'
+  dur: 1.05
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.5
+  t0: 15.39
+- id: c06_s011
+  kind: narrator
+  lines:
+  - Edgar has served Dorian Vale for thirty-one years.
+  dur: 2.21
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.7
+  t0: 16.44
+  audio:
+  - file: n06.mp3
+    start: 6.065
+    end: 9.125
+    at: -1.05
+- id: c06_s012
+  kind: dialogue
+  lines:
+  - 'Edgar: He never took sugar. Who are you?'
+  dur: 3.25
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.3
+  t0: 18.65
+  audio:
+  - file: edgar_02.mp3
+    start: 0.035
+    end: 1.736
+    at: 0.0
+  - file: edgar_02.mp3
+    start: 1.736
+    end: 2.88
+    at: 1.9
+- id: c06_s013
+  kind: action
+  lines: []
+  src: 'close-up, the surface of the tea. In the ripples, the alley flickers: the grey light, the hand on his wrist, the note. SFX: rain, faint,
+    from inside the cup.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 21.9
+- id: c06_s014
+  kind: narrator
+  lines:
+  - You tell him everything.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.1
+  t0: 23.3
+  audio:
+  - file: n06.mp3
+    start: 9.125
+    end: 10.755
+    at: -1.41
+- id: c06_s015
+  kind: narrator
+  lines:
+  - It takes one cup.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.1
+  t0: 24.8
+  audio:
+  - file: n06.mp3
+    start: 10.755
+    end: 11.975
+    at: -1.28
+- id: c06_s016
+  kind: action
+  lines: []
+  src: 'Edgar sits down slowly on the stairs, an old man for the first time. SFX: a long breath out.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 26.3
+- id: c06_s017
+  kind: dialogue
+  lines:
+  - 'Edgar: I carried him home at two. He woke at seven.'
+  dur: 3.8
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 4.5
+  t0: 27.7
+  audio:
+  - file: edgar_03.mp3
+    start: 0.035
+    end: 2.029
+    at: 0.0
+  - file: edgar_03.mp3
+    start: 2.029
+    end: 3.44
+    at: 2.19
+- id: c06_s018
+  kind: dialogue
+  lines:
+  - 'Edgar: It wasn''t him who woke.'
+  dur: 2.23
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 31.5
+  audio:
+  - file: edgar_04.mp3
+    start: 0.14
+    end: 2.17
+    at: 0.0
+- id: c06_s019
+  kind: narrator
+  lines:
+  - For thirty-one years he has made the tea and asked no questions.
+  dur: 3.8
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 5.4
+  t0: 33.73
+  audio:
+  - file: n06.mp3
+    start: 11.975
+    end: 15.77
+    at: 0.01
+- id: c06_s020
+  kind: action
+  lines: []
+  src: 'Edgar flicks a teaspoon and a wall-sized board lights up: photos, red strings, maps. He flicks again and footage plays: Alden''s own people
+    planting a "villain" bomb under a bridge, then the bridge blowing on the evening news. SFX: projector clicks, a muffled boom.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 37.53
+- id: c06_s021
+  kind: narrator
+  lines:
+  - Behind him is everything Vale had on Alden.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.7
+  t0: 38.93
+  audio:
+  - file: n06.mp3
+    start: 15.77
+    end: 18.455
+    at: -1.4
+- id: c06_s022
+  kind: narrator
+  lines:
+  - Nineteen "villain attacks".
+  dur: 1.67
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.6
+  t0: 40.43
+  audio:
+  - file: n06.mp3
+    start: 18.455
+    end: 20.335
+    at: -0.21
+- id: c06_s023
+  kind: narrator
+  lines:
+  - Alden's people planted every one.
+  dur: 2.16
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 42.1
+  audio:
+  - file: n06.mp3
+    start: 20.335
+    end: 22.495
+    at: -0.0
+- id: c06_s024
+  kind: narrator
+  lines:
+  - Every rescue on the news was staged.
+  dur: 2.24
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.3
+  t0: 44.26
+  audio:
+  - file: n06.mp3
+    start: 22.495
+    end: 24.74
+    at: -0.0
+- id: c06_s025
+  kind: action
+  lines: []
+  src: 'insert, a ledger: names, powers and prices. "LUMEN · LIGHT · MISSING 2 YEARS". SFX: pages turning.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 46.5
+- id: c06_s026
+  kind: narrator
+  lines:
+  - People with powers whom Alden "rescued".
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 47.9
+  audio:
+  - file: n06.mp3
+    start: 24.74
+    end: 27.38
+    at: -1.4
+- id: c06_s027
+  kind: narrator
+  lines:
+  - Every one of them sold.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 49.4
+  audio:
+  - file: n06.mp3
+    start: 27.38
+    end: 28.91
+    at: -0.26
+- id: c06_s028
+  kind: narrator
+  lines:
+  - The strongest powers he kept for himself.
+  dur: 2.09
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.3
+  t0: 50.9
+  audio:
+  - file: n06.mp3
+    start: 28.91
+    end: 31.23
+    at: -0.23
+- id: c06_s029
+  kind: action
+  lines: []
+  src: 'a small TV on Edgar''s tray table: a news anchor, and Kirito''s own old face in a photo, smiling, apron on. Caption: "PELL STREET MAN,
+    22, FOUND DEAD IN HIS BED. FUNERAL SATURDAY". SFX: a TV jingle.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 52.99
+- id: c06_s030
+  kind: narrator
+  lines:
+  - On the news, a laundry worker has died in his sleep.
+  dur: 1.59
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 5.0
+  t0: 54.39
+  audio:
+  - file: n06.mp3
+    start: 31.23
+    end: 34.22
+    at: -1.4
+- id: c06_s031
+  kind: narrator
+  lines:
+  - You know him.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.6
+  t0: 55.98
+  audio:
+  - file: n06.mp3
+    start: 34.22
+    end: 34.955
+    at: 0.0
+- id: c06_s032
+  kind: narrator
+  lines:
+  - You were him.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.6
+  t0: 57.48
+  audio:
+  - file: n06.mp3
+    start: 34.955
+    end: 36.07
+    at: -0.76

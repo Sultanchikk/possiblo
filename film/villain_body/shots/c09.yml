@@ -1,0 +1,497 @@
+- id: c09_s001
+  kind: action
+  lines: []
+  src: 'night, rooftops. Kirito runs; Wren chases. Every time he turns, her blue echo of him is already there, cutting off the turn. SFX: wind,
+    a crystal shimmer, boots on tin roofs.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 0.0
+- id: c09_s002
+  kind: narrator
+  lines:
+  - Gravity leaves marks.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.6
+  t0: 1.4
+  audio:
+  - file: n09.mp3
+    start: 0.0
+    end: 1.725
+    at: -1.4
+- id: c09_s003
+  kind: narrator
+  lines:
+  - The rain hangs a little crooked where you have been.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 4.5
+  t0: 2.9
+  audio:
+  - file: n09.mp3
+    start: 1.725
+    end: 4.175
+    at: -1.17
+- id: c09_s004
+  kind: narrator
+  lines:
+  - Wren reads the crooked rain like footprints.
+  dur: 2.44
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.3
+  t0: 4.4
+  audio:
+  - file: n09.mp3
+    start: 4.175
+    end: 6.645
+    at: -0.23
+- id: c09_s005
+  kind: action
+  lines: []
+  src: 'she corners him on a water tower, then raises both hands, empty. No suit armour. SFX: wind, a water tower creaking.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 6.84
+- id: c09_s006
+  kind: dialogue
+  lines:
+  - 'Wren: He shot through me. You didn''t.'
+  dur: 2.85
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 8.24
+  audio:
+  - file: wren_01.mp3
+    start: 0.035
+    end: 1.354
+    at: 0.0
+  - file: wren_01.mp3
+    start: 1.354
+    end: 2.48
+    at: 1.52
+- id: c09_s007
+  kind: action
+  lines: []
+  src: 'inside the dam, Wren lays a thick folder on Edgar''s tea table, next to the note. SFX: a heavy thump of paper.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 11.09
+- id: c09_s008
+  kind: narrator
+  lines:
+  - Vale had proof of the crimes.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 12.49
+  audio:
+  - file: n09.mp3
+    start: 6.645
+    end: 8.48
+    at: -1.4
+- id: c09_s009
+  kind: narrator
+  lines:
+  - Wren has the names.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.1
+  t0: 13.99
+  audio:
+  - file: n09.mp3
+    start: 8.48
+    end: 9.91
+    at: -1.07
+- id: c09_s010
+  kind: narrator
+  lines:
+  - Forty-one people with powers.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.1
+  t0: 15.49
+  audio:
+  - file: n09.mp3
+    start: 9.91
+    end: 11.965
+    at: -1.14
+- id: c09_s011
+  kind: narrator
+  lines:
+  - Alden "rescued" every one of them.
+  dur: 1.84
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 16.99
+  audio:
+  - file: n09.mp3
+    start: 11.965
+    end: 14.39
+    at: -0.58
+- id: c09_s012
+  kind: narrator
+  lines:
+  - None has been seen since.
+  dur: 1.9
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 18.83
+  audio:
+  - file: n09.mp3
+    start: 14.39
+    end: 16.085
+    at: 0.0
+- id: c09_s013
+  kind: action
+  lines: []
+  src: 'insert, the folder open on one photo: a smiling hero with light around his hands. "LUMEN". SFX: a page turning.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 20.73
+- id: c09_s014
+  kind: dialogue
+  lines:
+  - 'Wren: Lumen trained me. He went missing two years ago.'
+  dur: 3.7
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 4.1
+  t0: 22.13
+  audio:
+  - file: wren_02.mp3
+    start: 0.01
+    end: 1.391
+    at: 0.0
+  - file: wren_02.mp3
+    start: 1.391
+    end: 3.315
+    at: 1.58
+- id: c09_s015
+  kind: action
+  lines: []
+  src: 'the evidence board. Wren pins her list next to Vale''s ledger, then the note. The red strings now meet in one face: Alden. SFX: pins pressed
+    into cork.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 25.83
+- id: c09_s016
+  kind: narrator
+  lines:
+  - Files can be faked.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.1
+  t0: 27.23
+  audio:
+  - file: n09.mp3
+    start: 16.085
+    end: 17.27
+    at: -1.4
+- id: c09_s017
+  kind: narrator
+  lines:
+  - Everyone will say so.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.1
+  t0: 28.73
+  audio:
+  - file: n09.mp3
+    start: 17.27
+    end: 18.59
+    at: -1.71
+- id: c09_s018
+  kind: dialogue
+  lines:
+  - 'Wren: Powers can''t. On Sunday he speaks live. Every screen.'
+  dur: 5.14
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 4.1
+  t0: 30.23
+  audio:
+  - file: wren_03.mp3
+    start: 0.02
+    end: 1.164
+    at: 0.0
+  - file: wren_03.mp3
+    start: 1.164
+    end: 3.242
+    at: 1.34
+  - file: wren_03.mp3
+    start: 3.242
+    end: 4.56
+    at: 3.62
+- id: c09_s019
+  kind: narrator
+  lines:
+  - The plan is simple.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.1
+  t0: 35.37
+  audio:
+  - file: n09.mp3
+    start: 18.59
+    end: 19.585
+    at: 0.0
+- id: c09_s020
+  kind: narrator
+  lines:
+  - Make him use what he stole, in front of everyone.
+  dur: 2.37
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 4.5
+  t0: 36.87
+  audio:
+  - file: n09.mp3
+    start: 19.585
+    end: 22.46
+    at: -0.5
+- id: c09_s021
+  kind: narrator
+  lines:
+  - Stolen powers do not lie.
+  dur: 1.91
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 39.24
+  audio:
+  - file: n09.mp3
+    start: 22.46
+    end: 24.37
+    at: 0.0
+- id: c09_s022
+  kind: narrator
+  lines:
+  - They look exactly like their owners.
+  dur: 2.2
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 41.15
+  audio:
+  - file: n09.mp3
+    start: 24.37
+    end: 26.37
+    at: 0.0
+- id: c09_s023
+  kind: action
+  lines: []
+  src: 'Edgar puts down the teapot and looks at the ceiling. Dust trickles down from it. The turrets turn toward the door. SFX: a far rumble,
+    servo whirs.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 43.35
+- id: c09_s024
+  kind: dialogue
+  lines:
+  - 'Edgar: Miss Wren. You were followed.'
+  dur: 3.19
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 44.75
+  audio:
+  - file: edgar_10.mp3
+    start: 0.095
+    end: 1.489
+    at: 0.0
+  - file: edgar_10.mp3
+    start: 1.489
+    end: 2.88
+    at: 1.59

@@ -1,0 +1,1008 @@
+- id: c12_s001
+  kind: action
+  lines: []
+  src: 'Kirito sets the screen down gently on its back, away from the crowd. He opens his hand. Between his fingers, a black dot the size of a
+    coin appears. Light bends around it. SFX: a deep low hum, rising.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 0.0
+- id: c12_s002
+  kind: narrator
+  lines:
+  - Vale had one power.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.1
+  t0: 1.4
+  audio:
+  - file: n12.mp3
+    start: 0.0
+    end: 1.6
+    at: -1.4
+- id: c12_s003
+  kind: narrator
+  lines:
+  - He trained it for thirty years.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 2.9
+  audio:
+  - file: n12.mp3
+    start: 1.6
+    end: 3.465
+    at: -1.3
+- id: c12_s004
+  kind: narrator
+  lines:
+  - You stop spreading it.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.1
+  t0: 4.4
+  audio:
+  - file: n12.mp3
+    start: 3.465
+    end: 4.905
+    at: -0.94
+- id: c12_s005
+  kind: narrator
+  lines:
+  - You put it all in one point.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.3
+  t0: 5.9
+  audio:
+  - file: n12.mp3
+    start: 4.905
+    end: 6.72
+    at: -1.0
+- id: c12_s006
+  kind: action
+  lines: []
+  src: 'blueprint overlay: a white outline of a sugar cube next to the black dot, chalk "≈ 1 000 000 000 t". SFX: a chalk scratch.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 7.4
+- id: c12_s007
+  kind: narrator
+  lines:
+  - A sugar cube of neutron star weighs about a billion tonnes on Earth.
+  dur: 1.84
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 5.8
+  t0: 8.8
+  audio:
+  - file: n12.mp3
+    start: 6.72
+    end: 10.56
+    at: -2.0
+- id: c12_s008
+  kind: narrator
+  lines:
+  - Your point is smaller than a sugar cube.
+  dur: 2.57
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.7
+  t0: 10.64
+  audio:
+  - file: n12.mp3
+    start: 10.56
+    end: 13.135
+    at: 0.0
+- id: c12_s009
+  kind: action
+  lines: []
+  src: 'Alden throws everything: fire, ice, lightning, wind. Every stream bends and spirals into the black dot like water into a drain. SFX: a
+    howling vortex.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 13.21
+- id: c12_s010
+  kind: narrator
+  lines:
+  - Fire.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 0.8
+  t0: 14.61
+  audio:
+  - file: n12.mp3
+    start: 13.135
+    end: 13.73
+    at: -1.39
+- id: c12_s011
+  kind: narrator
+  lines:
+  - Ice.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 0.8
+  t0: 16.11
+  audio:
+  - file: n12.mp3
+    start: 13.73
+    end: 14.295
+    at: -2.0
+- id: c12_s012
+  kind: narrator
+  lines:
+  - Lightning.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 0.8
+  t0: 17.61
+  audio:
+  - file: n12.mp3
+    start: 14.295
+    end: 15.035
+    at: -2.0
+- id: c12_s013
+  kind: narrator
+  lines:
+  - The dot eats them one by one.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.3
+  t0: 19.11
+  audio:
+  - file: n12.mp3
+    start: 15.035
+    end: 16.945
+    at: -2.0
+- id: c12_s014
+  kind: narrator
+  lines:
+  - He has one power left that it has not eaten.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 4.5
+  t0: 20.61
+  audio:
+  - file: n12.mp3
+    start: 16.945
+    end: 19.345
+    at: -1.59
+- id: c12_s015
+  kind: narrator
+  lines:
+  - His strongest.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.2
+  t0: 22.11
+  audio:
+  - file: n12.mp3
+    start: 19.345
+    end: 20.365
+    at: -0.69
+- id: c12_s016
+  kind: narrator
+  lines:
+  - He uses it.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.6
+  t0: 23.61
+  audio:
+  - file: n12.mp3
+    start: 20.365
+    end: 21.26
+    at: -1.17
+- id: c12_s017
+  kind: action
+  lines: []
+  src: 'Alden''s hands blaze with a pure white light on live TV. The light looks exactly like Lumen''s in Wren''s photo. The crowd gasps. SFX:
+    a pure ringing tone.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 25.11
+- id: c12_s018
+  kind: action
+  lines: []
+  src: 'in the crowd, faces lit white. A woman points. Wren, at a news van, plugs in her folder; the giant screens show Lumen''s photo, the same
+    light. SFX: murmurs rising, a cable click.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 26.51
+- id: c12_s019
+  kind: dialogue
+  lines:
+  - 'Woman in the crowd: That''s Lumen''s light.'
+  dur: 1.77
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.6
+  t0: 27.91
+  audio:
+  - file: woman_in_the_crowd_01.mp3
+    start: 0.03
+    end: 1.6
+    at: 0.0
+- id: c12_s020
+  kind: narrator
+  lines:
+  - Lumen went missing two years ago.
+  dur: 1.86
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 29.68
+  audio:
+  - file: n12.mp3
+    start: 21.26
+    end: 23.125
+    at: 0.0
+- id: c12_s021
+  kind: narrator
+  lines:
+  - Alden "rescued" him.
+  dur: 1.73
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.6
+  t0: 31.54
+  audio:
+  - file: n12.mp3
+    start: 23.125
+    end: 24.85
+    at: 0.0
+- id: c12_s022
+  kind: action
+  lines: []
+  src: 'the screens flip through Wren''s list: forty-one faces, forty-one powers, each one flaring in Alden''s hands as it appears. SFX: forty-one
+    quick chimes.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 33.27
+- id: c12_s023
+  kind: narrator
+  lines:
+  - Forty-one faces.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.2
+  t0: 34.67
+  audio:
+  - file: n12.mp3
+    start: 24.85
+    end: 26.132
+    at: -1.4
+- id: c12_s024
+  kind: narrator
+  lines:
+  - Forty-one powers.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.2
+  t0: 36.17
+  audio:
+  - file: n12.mp3
+    start: 26.132
+    end: 27.43
+    at: -1.62
+- id: c12_s025
+  kind: narrator
+  lines:
+  - One pair of hands.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.1
+  t0: 37.67
+  audio:
+  - file: n12.mp3
+    start: 27.43
+    end: 28.82
+    at: -1.82
+- id: c12_s026
+  kind: action
+  lines: []
+  src: 'Kirito walks up to Alden through the bending light and pins the rain-stained note to his silver collar. SFX: footsteps, a click.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 39.17
+- id: c12_s027
+  kind: narrator
+  lines:
+  - The note reaches the man it names.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.3
+  t0: 40.57
+  audio:
+  - file: n12.mp3
+    start: 28.82
+    end: 30.715
+    at: -2.0
+- id: c12_s028
+  kind: narrator
+  lines:
+  - The rain has washed the ink thin.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.3
+  t0: 42.07
+  audio:
+  - file: n12.mp3
+    start: 30.715
+    end: 32.53
+    at: -1.6
+- id: c12_s029
+  kind: narrator
+  lines:
+  - Everyone can still read the name.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 43.57
+  audio:
+  - file: n12.mp3
+    start: 32.53
+    end: 34.295
+    at: -1.29
+- id: c12_s030
+  kind: dialogue
+  lines:
+  - 'Kirito: Goodnight, Cyrus.'
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.2
+  t0: 45.07
+  audio:
+  - file: kirito_06.mp3
+    start: 0.0
+    end: 1.2
+    at: 0.0
+- id: c12_s031
+  kind: action
+  lines: []
+  src: 'Kirito sets the black dot on the pavement at Alden''s feet. It pulls his boots flat to the stone. SFX: a deep thrum.'
+  dur: 0.7
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.0
+  t0: 46.57
+- id: c12_s032
+  kind: action
+  lines: []
+  src: 'it pulls his cape down like lead; the silver collar bends. SFX: metal creaking.'
+  dur: 0.7
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.0
+  t0: 47.27
+- id: c12_s033
+  kind: action
+  lines: []
+  src: 'impact frame. It pulls Alden himself flat to the pavement; the stone cracks outward in rings. He is out cold. SFX: one heavy thud.'
+  dur: 0.7
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.0
+  t0: 47.97
+- id: c12_s034
+  kind: narrator
+  lines:
+  - You do not kill him.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 48.67
+  audio:
+  - file: n12.mp3
+    start: 34.295
+    end: 35.53
+    at: -2.0
+- id: c12_s035
+  kind: narrator
+  lines:
+  - You let the city watch.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 50.17
+  audio:
+  - file: n12.mp3
+    start: 35.53
+    end: 37.0
+    at: -2.0
+- id: c12_s036
+  kind: narrator
+  lines:
+  - Edgar would call killing him wasteful.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 51.67
+  audio:
+  - file: n12.mp3
+    start: 37.0
+    end: 39.265
+    at: -2.0
+- id: c12_s037
+  kind: action
+  lines: []
+  src: 'Edgar''s ice cracks from the inside before Wren reaches him. He steps out and dusts off his sleeve. The crowd stays silent, then slowly
+    starts to clap. SFX: ice breaking, applause building.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 53.17
+- id: c12_s038
+  kind: narrator
+  lines:
+  - Thirty-one years with Dorian Vale.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 54.57
+  audio:
+  - file: n12.mp3
+    start: 39.265
+    end: 41.445
+    at: -2.0
+- id: c12_s039
+  kind: narrator
+  lines:
+  - Edgar picked things up.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.1
+  t0: 56.07
+  audio:
+  - file: n12.mp3
+    start: 41.445
+    end: 42.61
+    at: -1.32
+- id: c12_s040
+  kind: narrator
+  lines:
+  - Your body is in the ground.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 57.57
+  audio:
+  - file: n12.mp3
+    start: 42.61
+    end: 43.98
+    at: -1.66
+- id: c12_s041
+  kind: narrator
+  lines:
+  - You cannot go back to it.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 59.07
+  audio:
+  - file: n12.mp3
+    start: 43.98
+    end: 45.42
+    at: -1.79
+- id: c12_s042
+  kind: narrator
+  lines:
+  - You go to the laundromat anyway.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 60.57
+  audio:
+  - file: n12.mp3
+    start: 45.42
+    end: 47.015
+    at: -1.84
+- id: c12_s043
+  kind: action
+  lines: []
+  src: 'night, the street outside the laundromat. Kirito, in Vale''s face, watches his mother and Nia through the window, folding capes together.
+    He does not go in. SFX: dryers thumping, rain.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 62.07
+- id: c12_s044
+  kind: narrator
+  lines:
+  - Nia has started folding capes.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 63.47
+  audio:
+  - file: n12.mp3
+    start: 47.015
+    end: 48.83
+    at: -2.0
+- id: c12_s045
+  kind: narrator
+  lines:
+  - The silver trim goes inside.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 64.97
+  audio:
+  - file: n12.mp3
+    start: 48.83
+    end: 50.675
+    at: -1.69
+- id: c12_s046
+  kind: action
+  lines: []
+  src: 'the dam, morning. Edgar sets down a tea tray. He drops in one sugar cube without asking and stirs. SFX: a soft clink, a spoon.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 66.47
+- id: c12_s047
+  kind: narrator
+  lines:
+  - Edgar puts sugar in your tea without asking.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.7
+  t0: 67.87
+  audio:
+  - file: n12.mp3
+    start: 50.675
+    end: 52.975
+    at: -2.0
+- id: c12_s048
+  kind: narrator
+  lines:
+  - Subscribe.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 0.8
+  t0: 69.37
+  audio:
+  - file: n12.mp3
+    start: 52.975
+    end: 53.78
+    at: -1.2
+- id: c12_s049
+  kind: narrator
+  lines:
+  - We will not ask twice either.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 70.87
+  audio:
+  - file: n12.mp3
+    start: 53.78
+    end: 55.55
+    at: -1.89
+- id: c12_s050
+  kind: action
+  lines: []
+  src: 'Kirito, in Vale''s face, turns from the window and looks straight into the lens. SFX: the rain stops.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 72.37
+- id: c12_s051
+  kind: narrator
+  lines:
+  - If you woke up in a villain's face, how long would it take to prove who you are?
+  dur: 2.45
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 7.8
+  t0: 73.77
+  audio:
+  - file: n12.mp3
+    start: 55.55
+    end: 59.8
+    at: -2.0

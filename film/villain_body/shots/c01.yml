@@ -1,0 +1,974 @@
+- id: c01_s001
+  kind: action
+  lines: []
+  src: 'night plaza in the rain, cold open, no build-up. An ice fist the size of a car slams into a tall man in a long torn dark coat. He skids
+    across the plaza on his boots, carving two trenches in the stone. SFX: a crack of ice, stone grinding.'
+  dur: 1.05
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.5
+  t0: 0.0
+- id: c01_s002
+  kind: narrator
+  lines:
+  - Fifty thousand people are watching a man get beaten on live TV.
+  dur: 2.91
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 5.4
+  t0: 1.05
+  audio:
+  - file: n01.mp3
+    start: 0.0
+    end: 3.96
+    at: -1.05
+- id: c01_s003
+  kind: action
+  lines: []
+  src: 'the man in the torn coat flicks two fingers. Three parked cars lift off the street and fly. A man in ivory and silver floating above the
+    plaza cuts them apart with lightning; the halves tumble past the camera. SFX: a deep hum, thunder, metal crashing.'
+  dur: 0.7
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.0
+  t0: 3.96
+- id: c01_s004
+  kind: narrator
+  lines:
+  - The one in the torn coat throws cars.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.7
+  t0: 4.66
+  audio:
+  - file: n01.mp3
+    start: 3.96
+    end: 6.04
+    at: -0.7
+- id: c01_s005
+  kind: action
+  lines: []
+  src: 'the man in ivory and silver blurs down. A fire punch hits a rippling bubble of air around the tall man and throws him through a fountain;
+    the water hangs in the air behind him in a sheet. SFX: a roar of flame, a splash cut to silence.'
+  dur: 0.7
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.0
+  t0: 6.16
+- id: c01_s006
+  kind: narrator
+  lines:
+  - The one in ivory and silver has fire, ice, lightning, and thirty-eight more powers.
+  dur: 4.29
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 6.2
+  t0: 6.86
+  audio:
+  - file: n01.mp3
+    start: 6.04
+    end: 11.155
+    at: -0.82
+- id: c01_s007
+  kind: action
+  lines: []
+  src: 'the man in ivory and silver lands on the wall of a tower block. The giant LED screen on it is playing the news: the tall man''s own face,
+    red banner "WANTED". Wind and stone tear the screen off its steel frame; he swings it overhead and hurls it. SFX: steel shrieking off its
+    bolts, sparks, wind roar.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 11.15
+- id: c01_s008
+  kind: narrator
+  lines:
+  - Then he picks up the biggest thing on the plaza.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 4.5
+  t0: 12.55
+  audio:
+  - file: n01.mp3
+    start: 11.155
+    end: 13.545
+    at: -1.4
+- id: c01_s009
+  kind: narrator
+  lines:
+  - The screen showing your face.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 14.05
+  audio:
+  - file: n01.mp3
+    start: 13.545
+    end: 15.245
+    at: -0.51
+- id: c01_s010
+  kind: action
+  lines: []
+  src: 'reverse angle, low. The screen, still playing, spins through the rain straight at the tall man. Behind him, a packed stand of screaming
+    people. SFX: a whoosh rising, screams.'
+  dur: 1.05
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.5
+  t0: 15.55
+- id: c01_s011
+  kind: narrator
+  lines:
+  - Behind you is the crowd.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 16.6
+  audio:
+  - file: n01.mp3
+    start: 15.245
+    end: 16.445
+    at: -1.36
+- id: c01_s012
+  kind: narrator
+  lines:
+  - You cannot dodge.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.6
+  t0: 18.1
+  audio:
+  - file: n01.mp3
+    start: 16.445
+    end: 17.625
+    at: -1.66
+- id: c01_s013
+  kind: action
+  lines: []
+  src: 'freeze frame. The twenty-tonne screen stopped on the tip of one finger. Cracks run out from the fingertip across the giant face on the
+    screen, his own face. Raindrops hang around the finger, bent into a ring. Above, the man in ivory and silver floats with fire and ice curling
+    around his hands. SFX: everything cut to silence, one heartbeat.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 19.6
+- id: c01_s014
+  kind: narrator
+  lines:
+  - Twenty tonnes of steel and glass.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 21.0
+  audio:
+  - file: n01.mp3
+    start: 17.625
+    end: 20.005
+    at: -2.0
+- id: c01_s015
+  kind: narrator
+  lines:
+  - One finger.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.2
+  t0: 22.5
+  audio:
+  - file: n01.mp3
+    start: 20.005
+    end: 20.93
+    at: -1.12
+- id: c01_s016
+  kind: narrator
+  lines:
+  - All of it rests on one point, the tip of that finger.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 5.4
+  t0: 24.0
+  audio:
+  - file: n01.mp3
+    start: 20.93
+    end: 23.965
+    at: -1.7
+- id: c01_s017
+  kind: action
+  lines: []
+  src: 'insert, his knees under the torn coat, trembling. SFX: a creak of steel, glass ticking.'
+  dur: 0.7
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.0
+  t0: 25.5
+- id: c01_s018
+  kind: narrator
+  lines:
+  - Every second of it is paid for out of his legs.
+  dur: 1.69
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 5.0
+  t0: 26.2
+  audio:
+  - file: n01.mp3
+    start: 23.965
+    end: 26.51
+    at: -0.86
+- id: c01_s019
+  kind: narrator
+  lines:
+  - Full power lasts three minutes.
+  dur: 1.97
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 27.89
+  audio:
+  - file: n01.mp3
+    start: 26.51
+    end: 28.485
+    at: -0.0
+- id: c01_s020
+  kind: narrator
+  lines:
+  - Then this body quits.
+  dur: 1.7
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.1
+  t0: 29.86
+  audio:
+  - file: n01.mp3
+    start: 28.485
+    end: 30.185
+    at: 0.0
+- id: c01_s021
+  kind: narrator
+  lines:
+  - The man who threw it is Magister Cyrus Alden, the greatest hero this city has ever had.
+  dur: 4.99
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 7.4
+  t0: 31.56
+  audio:
+  - file: n01.mp3
+    start: 30.185
+    end: 35.17
+    at: 0.0
+- id: c01_s022
+  kind: action
+  lines: []
+  src: 'whip-pan up the cracked screen to Alden floating above, smiling for the cameras. Drones with red recording lights circle him. SFX: drone
+    whine.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 36.55
+- id: c01_s023
+  kind: narrator
+  lines:
+  - The man holding it is Dorian Vale, the most wanted man in the city.
+  dur: 2.17
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 6.2
+  t0: 37.95
+  audio:
+  - file: n01.mp3
+    start: 35.17
+    end: 38.745
+    at: -1.41
+- id: c01_s024
+  kind: action
+  lines: []
+  src: 'insert, a giant street screen over the plaza: the tall man''s handsome face, a red banner "DORIAN VALE · MOST DANGEROUS MAN ALIVE". SFX:
+    a news jingle, distorted.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 40.12
+- id: c01_s025
+  kind: narrator
+  lines:
+  - Every screen calls him a monster.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 41.52
+  audio:
+  - file: n01.mp3
+    start: 38.745
+    end: 40.815
+    at: -1.4
+- id: c01_s026
+  kind: narrator
+  lines:
+  - They are wrong about one thing.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 43.02
+  audio:
+  - file: n01.mp3
+    start: 40.815
+    end: 42.35
+    at: -0.83
+- id: c01_s027
+  kind: narrator
+  lines:
+  - Dorian Vale died nine days ago.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 44.52
+  audio:
+  - file: n01.mp3
+    start: 42.35
+    end: 44.565
+    at: -0.8
+- id: c01_s028
+  kind: narrator
+  lines:
+  - You are only wearing him.
+  dur: 1.84
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 46.02
+  audio:
+  - file: n01.mp3
+    start: 44.565
+    end: 46.285
+    at: -0.08
+- id: c01_s029
+  kind: dialogue
+  lines:
+  - 'Alden: Goodnight, Dorian.'
+  dur: 1.85
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: NINE DAYS EARLIER
+  sfx: []
+  music: null
+  dur_plan: 1.2
+  t0: 47.86
+  audio:
+  - file: alden_01.mp3
+    start: 0.105
+    end: 1.76
+    at: 0.0
+- id: c01_s030
+  kind: action
+  lines: []
+  src: 'VHS rewind with scan lines: the screen flies back onto its building, the cars fly back to their parking spaces, the rain falls up, the
+    night turns to an earlier night. SFX: tape whirr.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 49.71
+- id: c01_s031
+  kind: action
+  lines: []
+  src: 'match cut on the white cracks of the screen to the white folds of a real cape, silver trim, folded by thin hands in a steamy laundromat
+    at one in the morning. Kirito, in his own thin body, apron over the black top. A rack of hero capes behind him, each with a tag "TOWER ORDER".
+    SFX: dryers thumping, a buzzing tube light.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 51.11
+- id: c01_s032
+  kind: narrator
+  lines:
+  - Nine days earlier, you are twenty-two, and you fold capes.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 4.5
+  t0: 52.51
+  audio:
+  - file: n01.mp3
+    start: 46.285
+    end: 49.38
+    at: -2.0
+- id: c01_s033
+  kind: narrator
+  lines:
+  - Your laundromat cleans for the hero tower.
+  dur: 1.62
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.3
+  t0: 54.01
+  audio:
+  - file: n01.mp3
+    start: 49.38
+    end: 51.405
+    at: -0.4
+- id: c01_s034
+  kind: narrator
+  lines:
+  - Three hundred and twelve capes a week.
+  dur: 1.99
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.3
+  t0: 55.63
+  audio:
+  - file: n01.mp3
+    start: 51.405
+    end: 53.395
+    at: 0.0
+- id: c01_s035
+  kind: narrator
+  lines:
+  - Not one hero has ever learned your name.
+  dur: 2.49
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.7
+  t0: 57.62
+  audio:
+  - file: n01.mp3
+    start: 53.395
+    end: 55.88
+    at: 0.0
+- id: c01_s036
+  kind: action
+  lines: []
+  src: 'wide, the empty night street, rain. Kirito walks home with earbuds in, hood up, and turns into an alley behind a bakery. Steam from a
+    grate, a flickering sign. SFX: rain, distant sirens.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 60.11
+- id: c01_s037
+  kind: narrator
+  lines:
+  - You take the short way home, through the alley.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 4.1
+  t0: 61.51
+  audio:
+  - file: n01.mp3
+    start: 55.88
+    end: 57.79
+    at: -1.4
+- id: c01_s038
+  kind: action
+  lines: []
+  src: 'slow dolly in. A man sits against a dumpster in the rain: handsome, a long dark coat, a split lip. Grey light leaks from his eyes like
+    smoke and fades. SFX: a low electric crackle.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 63.01
+- id: c01_s039
+  kind: narrator
+  lines:
+  - A man in a coat worth more than your building is sitting in a puddle.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 6.6
+  t0: 64.41
+  audio:
+  - file: n01.mp3
+    start: 57.79
+    end: 60.92
+    at: -2.0
+- id: c01_s040
+  kind: narrator
+  lines:
+  - Grey light is leaking out of his eyes.
+  dur: 1.67
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.7
+  t0: 65.91
+  audio:
+  - file: n01.mp3
+    start: 60.92
+    end: 62.965
+    at: -0.37
+- id: c01_s041
+  kind: narrator
+  lines:
+  - You have seen drunk men before.
+  dur: 1.67
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 67.58
+  audio:
+  - file: n01.mp3
+    start: 62.965
+    end: 64.635
+    at: 0.0
+- id: c01_s042
+  kind: narrator
+  lines:
+  - This is not that.
+  dur: 1.66
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.1
+  t0: 69.25
+  audio:
+  - file: n01.mp3
+    start: 64.635
+    end: 66.095
+    at: 0.0
+- id: c01_s043
+  kind: dialogue
+  lines:
+  - 'Kirito: Hey. Hey. I''m calling an ambulance.'
+  dur: 3.86
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 70.91
+  audio:
+  - file: kirito_01.mp3
+    start: 0.1
+    end: 0.777
+    at: 0.0
+  - file: kirito_01.mp3
+    start: 0.777
+    end: 1.29
+    at: 0.88
+  - file: kirito_01.mp3
+    start: 1.29
+    end: 3.36
+    at: 1.59
+- id: c01_s044
+  kind: action
+  lines: []
+  src: 'the man grabs Kirito''s wrist. Every puddle in the alley lifts into hanging drops; the dumpster lid floats up an inch. Their faces lit
+    by the hovering water. SFX: a deep hum, glass bottles rattling.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 74.77
+- id: c01_s045
+  kind: dialogue
+  lines:
+  - 'Vale: He said goodnight.'
+  dur: 1.86
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.6
+  t0: 76.17
+  audio:
+  - file: vale_01.mp3
+    start: 0.175
+    end: 1.84
+    at: 0.0
+- id: c01_s046
+  kind: action
+  lines: []
+  src: 'the drops fall all at once. Splash. Kirito runs to the street with the phone up, waving at headlights. Behind him, unseen, the man scribbles
+    on a scrap of paper with a shaking hand. SFX: a big splash, a car horn.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 78.03
+- id: c01_s047
+  kind: narrator
+  lines:
+  - The ambulance takes four minutes.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 79.43
+  audio:
+  - file: n01.mp3
+    start: 66.095
+    end: 67.75
+    at: -1.4
+- id: c01_s048
+  kind: action
+  lines: []
+  src: 'Kirito comes back into the alley. Only the puddle and two black tyre marks. Red tail lights vanish around the corner. SFX: an engine fading.'
+  dur: 1.05
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.5
+  t0: 80.93
+- id: c01_s049
+  kind: narrator
+  lines:
+  - When you come back, the alley is empty.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.7
+  t0: 81.98
+  audio:
+  - file: n01.mp3
+    start: 67.75
+    end: 69.73
+    at: -2.0

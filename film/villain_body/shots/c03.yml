@@ -1,0 +1,736 @@
+- id: c03_s001
+  kind: action
+  lines: []
+  src: 'Flicker, a wiry hero in yellow, blurs. Forty fists hit Kirito''s face in one second, a fan of yellow afterimages. Every fist stops a finger''s
+    width from his skin on a ripple of air. SFX: a machine-gun rattle of impacts.'
+  dur: 0.7
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.0
+  t0: 0.0
+- id: c03_s002
+  kind: narrator
+  lines:
+  - Flicker.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 0.8
+  t0: 0.7
+  audio:
+  - file: n03.mp3
+    start: 0.0
+    end: 0.67
+    at: -0.7
+- id: c03_s003
+  kind: narrator
+  lines:
+  - Forty punches a second.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.1
+  t0: 2.2
+  audio:
+  - file: n03.mp3
+    start: 0.67
+    end: 2.19
+    at: -1.53
+- id: c03_s004
+  kind: narrator
+  lines:
+  - None of them touch you.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 3.7
+  audio:
+  - file: n03.mp3
+    start: 2.19
+    end: 3.485
+    at: -1.51
+- id: c03_s005
+  kind: action
+  lines: []
+  src: 'extreme close-up, the ripples. A thin bubble of bent air around Vale''s whole body shimmers where each fist lands. White chalk outline:
+    "GRAVITY SHELL". SFX: a wobbling hum.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 5.2
+- id: c03_s006
+  kind: narrator
+  lines:
+  - Something around your body is bending every fist away.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 4.1
+  t0: 6.6
+  audio:
+  - file: n03.mp3
+    start: 3.485
+    end: 6.42
+    at: -2.0
+- id: c03_s007
+  kind: narrator
+  lines:
+  - And every fist it stops, it takes something from you.
+  dur: 2.38
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 4.5
+  t0: 8.1
+  audio:
+  - file: n03.mp3
+    start: 6.42
+    end: 9.365
+    at: -0.56
+- id: c03_s008
+  kind: narrator
+  lines:
+  - You do not know that yet.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 10.48
+  audio:
+  - file: n03.mp3
+    start: 9.365
+    end: 10.555
+    at: 0.0
+- id: c03_s009
+  kind: narrator
+  lines:
+  - Your knees do.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.6
+  t0: 11.98
+  audio:
+  - file: n03.mp3
+    start: 10.555
+    end: 11.405
+    at: -0.31
+- id: c03_s010
+  kind: action
+  lines: []
+  src: 'Kirito, in panic, swats the air. A city bus on the street below flips onto its side and slides across three lanes in sparks. SFX: a crunch
+    of metal, a long screech.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 13.48
+- id: c03_s011
+  kind: narrator
+  lines:
+  - You wave your hand.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.1
+  t0: 14.88
+  audio:
+  - file: n03.mp3
+    start: 11.405
+    end: 12.41
+    at: -2.0
+- id: c03_s012
+  kind: narrator
+  lines:
+  - A bus rolls over.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.1
+  t0: 16.38
+  audio:
+  - file: n03.mp3
+    start: 12.41
+    end: 13.655
+    at: -2.0
+- id: c03_s013
+  kind: narrator
+  lines:
+  - An empty city bus weighs up to fifteen tonnes.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 4.1
+  t0: 17.88
+  audio:
+  - file: n03.mp3
+    start: 13.655
+    end: 16.54
+    at: -2.0
+- id: c03_s014
+  kind: narrator
+  lines:
+  - You moved it with the back of your hand.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 4.1
+  t0: 19.38
+  audio:
+  - file: n03.mp3
+    start: 16.54
+    end: 18.635
+    at: -0.61
+- id: c03_s015
+  kind: action
+  lines: []
+  src: 'Kirito runs and jumps a railing; he goes up and up, light as paper, thirty floors, passing a window cleaner''s shocked face. SFX: a rising
+    whoosh.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 20.88
+- id: c03_s016
+  kind: narrator
+  lines:
+  - Running is the only thing you know how to do in this body.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 5.8
+  t0: 22.28
+  audio:
+  - file: n03.mp3
+    start: 18.635
+    end: 21.44
+    at: -1.42
+- id: c03_s017
+  kind: narrator
+  lines:
+  - You jump over a railing.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 23.78
+  audio:
+  - file: n03.mp3
+    start: 21.44
+    end: 22.74
+    at: -0.11
+- id: c03_s018
+  kind: narrator
+  lines:
+  - You land on the thirtieth floor.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 25.28
+  audio:
+  - file: n03.mp3
+    start: 22.74
+    end: 24.46
+    at: -0.32
+- id: c03_s019
+  kind: action
+  lines: []
+  src: 'Tether, a broad hero in grey with steel cables coiled on both arms, fires; cables snap around Kirito''s ankle and yank him off the roof.
+    Top-down shot, he drops toward the street. SFX: a cable whip, wind roar.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 26.78
+- id: c03_s020
+  kind: narrator
+  lines:
+  - Tether's cables have never broken.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 28.18
+  audio:
+  - file: n03.mp3
+    start: 24.46
+    end: 26.335
+    at: -1.49
+- id: c03_s021
+  kind: narrator
+  lines:
+  - From thirty floors you hit at about a hundred and sixty kilometres an hour.
+  dur: 2.61
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 6.2
+  t0: 29.68
+  audio:
+  - file: n03.mp3
+    start: 26.335
+    end: 30.065
+    at: -1.12
+- id: c03_s022
+  kind: action
+  lines: []
+  src: 'impact frame, black-and-white silhouette, radial lines. He hits the asphalt and the crater rings out across the road in cracks. SFX: a
+    boom, car alarms.'
+  dur: 0.7
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.0
+  t0: 32.29
+- id: c03_s023
+  kind: narrator
+  lines:
+  - Yours stops on the asphalt without a scratch.
+  dur: 1.91
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.7
+  t0: 32.99
+  audio:
+  - file: n03.mp3
+    start: 30.065
+    end: 32.675
+    at: -0.7
+- id: c03_s024
+  kind: action
+  lines: []
+  src: 'Brand, a tall hero wreathed in flame, walks out of the smoke and throws a wall of fire. Kirito''s shell bends the fire round him like
+    water around a stone. His knees shake. SFX: a roaring flame, a heartbeat getting louder.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 34.9
+- id: c03_s025
+  kind: narrator
+  lines:
+  - Brand.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 0.8
+  t0: 36.3
+  audio:
+  - file: n03.mp3
+    start: 32.675
+    end: 33.295
+    at: -1.4
+- id: c03_s026
+  kind: narrator
+  lines:
+  - Steel melts at about fourteen hundred degrees.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.3
+  t0: 37.8
+  audio:
+  - file: n03.mp3
+    start: 33.295
+    end: 35.85
+    at: -2.0
+- id: c03_s027
+  kind: narrator
+  lines:
+  - Brand runs hotter.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.6
+  t0: 39.3
+  audio:
+  - file: n03.mp3
+    start: 35.85
+    end: 37.015
+    at: -0.95
+- id: c03_s028
+  kind: narrator
+  lines:
+  - The shell stops it.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.1
+  t0: 40.8
+  audio:
+  - file: n03.mp3
+    start: 37.015
+    end: 38.255
+    at: -1.28
+- id: c03_s029
+  kind: narrator
+  lines:
+  - Your legs start to shake.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 42.3
+  audio:
+  - file: n03.mp3
+    start: 38.255
+    end: 39.595
+    at: -1.54
+- id: c03_s030
+  kind: action
+  lines: []
+  src: 'POV vignette: the edges of the frame grey out and pulse. The shell around him flickers like a dying bulb. SFX: a muffled heartbeat, ringing
+    ears.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 43.8
+- id: c03_s031
+  kind: narrator
+  lines:
+  - Nobody told you this body runs on your strength.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 4.1
+  t0: 45.2
+  audio:
+  - file: n03.mp3
+    start: 39.595
+    end: 42.215
+    at: -2.0
+- id: c03_s032
+  kind: narrator
+  lines:
+  - You have been spending it for three minutes straight.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 4.1
+  t0: 46.7
+  audio:
+  - file: n03.mp3
+    start: 42.215
+    end: 44.545
+    at: -0.88
+- id: c03_s033
+  kind: action
+  lines: []
+  src: 'Kirito falls to his knees in a fountain. Tether''s cables wrap him from shoulders to boots. Two black cuffs click shut on his wrists,
+    blue lights blinking. SFX: two heavy clicks.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 48.2
+- id: c03_s034
+  kind: narrator
+  lines:
+  - The cuffs are made for one man.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.3
+  t0: 49.6
+  audio:
+  - file: n03.mp3
+    start: 44.545
+    end: 46.31
+    at: -1.45
+- id: c03_s035
+  kind: narrator
+  lines:
+  - They fit.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.2
+  t0: 51.1
+  audio:
+  - file: n03.mp3
+    start: 46.31
+    end: 46.925
+    at: -1.18
+- id: c03_s036
+  kind: narrator
+  lines:
+  - Forty minutes ago you wanted coffee.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 52.6
+  audio:
+  - file: n03.mp3
+    start: 46.925
+    end: 48.96
+    at: -2.0
+- id: c03_s037
+  kind: action
+  lines: []
+  src: 'the giant screen: "VALE CAPTURED" in silver. A cheer goes up across the square. SFX: a roaring crowd.'
+  dur: 0.7
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.0
+  t0: 54.1

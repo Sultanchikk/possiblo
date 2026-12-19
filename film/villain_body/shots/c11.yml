@@ -1,0 +1,692 @@
+- id: c11_s001
+  kind: action
+  lines: []
+  src: 'Sunday, the plaza, wide. Fifty thousand people, drones, every screen in the city live. Edgar frozen in a block of ice to a lamppost by
+    the stage. SFX: a huge crowd, drone whine.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 0.0
+- id: c11_s002
+  kind: narrator
+  lines:
+  - Sunday.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 0.8
+  t0: 1.4
+  audio:
+  - file: n11.mp3
+    start: 0.0
+    end: 0.695
+    at: -1.4
+- id: c11_s003
+  kind: narrator
+  lines:
+  - Fifty thousand people.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.6
+  t0: 2.9
+  audio:
+  - file: n11.mp3
+    start: 0.695
+    end: 2.315
+    at: -2.0
+- id: c11_s004
+  kind: narrator
+  lines:
+  - Every screen in the city.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 4.4
+  audio:
+  - file: n11.mp3
+    start: 2.315
+    end: 3.855
+    at: -1.88
+- id: c11_s005
+  kind: action
+  lines: []
+  src: 'Kirito walks into the plaza in Vale''s long coat. The crowd opens around him in a ring of fear. SFX: the crowd hushing, single footsteps.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 5.9
+- id: c11_s006
+  kind: narrator
+  lines:
+  - You walk in alone, the way he asked.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.7
+  t0: 7.3
+  audio:
+  - file: n11.mp3
+    start: 3.855
+    end: 5.785
+    at: -2.0
+- id: c11_s007
+  kind: narrator
+  lines:
+  - Wren is somewhere in the crowd.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 8.8
+  audio:
+  - file: n11.mp3
+    start: 5.785
+    end: 7.325
+    at: -1.57
+- id: c11_s008
+  kind: narrator
+  lines:
+  - Edgar is on the lamppost.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.5
+  t0: 10.3
+  audio:
+  - file: n11.mp3
+    start: 7.325
+    end: 8.895
+    at: -1.53
+- id: c11_s009
+  kind: action
+  lines: []
+  src: 'Alden smiles for the drones and opens both hands. Ice from one, fire from the other, wind curling round his legs. SFX: a crackle of ice
+    and a roar of fire.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 11.8
+- id: c11_s010
+  kind: narrator
+  lines:
+  - Alden has never fought anyone fairly.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 13.2
+  audio:
+  - file: n11.mp3
+    start: 8.895
+    end: 11.295
+    at: -2.0
+- id: c11_s011
+  kind: narrator
+  lines:
+  - Today he has forty-one powers to do it with.
+  dur: 1.86
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 4.1
+  t0: 14.7
+  audio:
+  - file: n11.mp3
+    start: 11.295
+    end: 14.25
+    at: -1.1
+- id: c11_s012
+  kind: action
+  lines: []
+  src: 'insert, a ledger photo flashes, a young woman with frost on her hands, and the ice comes. SFX: a camera-shutter flash, a crack of ice.'
+  dur: 0.7
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.0
+  t0: 16.56
+- id: c11_s013
+  kind: action
+  lines: []
+  src: 'impact frame. A fist of ice hits Kirito through the shell and throws him across the plaza into a fountain. SFX: a crack, a splash.'
+  dur: 0.7
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.0
+  t0: 17.26
+- id: c11_s014
+  kind: action
+  lines: []
+  src: 'lightning, wind, a wave of stone from the pavement. Kirito blocks one, then the next hits him. He is dragged through a café front in a
+    storm of chairs. SFX: thunder, splintering wood.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 17.96
+- id: c11_s015
+  kind: narrator
+  lines:
+  - Every power Alden owns is shallow.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 19.36
+  audio:
+  - file: n11.mp3
+    start: 14.25
+    end: 16.58
+    at: -2.0
+- id: c11_s016
+  kind: narrator
+  lines:
+  - But he owns forty-one.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.1
+  t0: 20.86
+  audio:
+  - file: n11.mp3
+    start: 16.58
+    end: 17.98
+    at: -1.17
+- id: c11_s017
+  kind: narrator
+  lines:
+  - You block one.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.6
+  t0: 22.36
+  audio:
+  - file: n11.mp3
+    start: 17.98
+    end: 18.775
+    at: -1.27
+- id: c11_s018
+  kind: narrator
+  lines:
+  - Three more get through.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.1
+  t0: 23.86
+  audio:
+  - file: n11.mp3
+    start: 18.775
+    end: 20.15
+    at: -1.98
+- id: c11_s019
+  kind: narrator
+  lines:
+  - Your shell is not a wall any more.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.7
+  t0: 25.36
+  audio:
+  - file: n11.mp3
+    start: 20.15
+    end: 22.175
+    at: -2.0
+- id: c11_s020
+  kind: narrator
+  lines:
+  - It is a sieve.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.1
+  t0: 26.86
+  audio:
+  - file: n11.mp3
+    start: 22.175
+    end: 23.27
+    at: -1.47
+- id: c11_s021
+  kind: action
+  lines: []
+  src: 'Kirito on his back in the rubble, coat torn, the shell flickering like a dying bulb. Alden walks over the rubble, smiling for the drones.
+    SFX: a slowing heartbeat.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 28.36
+- id: c11_s022
+  kind: narrator
+  lines:
+  - You woke up in this body nine days ago.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 4.1
+  t0: 29.76
+  audio:
+  - file: n11.mp3
+    start: 23.27
+    end: 25.625
+    at: -2.0
+- id: c11_s023
+  kind: narrator
+  lines:
+  - He has had a lifetime of practice at hurting people.
+  dur: 1.66
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 4.5
+  t0: 31.26
+  audio:
+  - file: n11.mp3
+    start: 25.625
+    end: 28.435
+    at: -1.14
+- id: c11_s024
+  kind: action
+  lines: []
+  src: 'Alden tears the giant screen with Vale''s face off the tower block and hurls it. Kirito is standing in front of the crowd''s stand. Screaming.
+    SFX: steel shrieking, sparks, screams.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 32.92
+- id: c11_s025
+  kind: narrator
+  lines:
+  - He throws your own face at you, with the crowd behind you, and lets the drones watch.
+  dur: 3.26
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 7.4
+  t0: 34.32
+  audio:
+  - file: n11.mp3
+    start: 28.435
+    end: 33.095
+    at: -1.4
+- id: c11_s026
+  kind: action
+  lines: []
+  src: 'Kirito does not dodge. Twenty tonnes of steel and glass stop on one finger; cracks run across the giant face. Raindrops hang around it
+    in a ring. It is the frame from the start. SFX: silence, one heartbeat.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 37.58
+- id: c11_s027
+  kind: narrator
+  lines:
+  - Twenty tonnes.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.2
+  t0: 38.98
+  audio:
+  - file: n11.mp3
+    start: 33.095
+    end: 34.22
+    at: -1.4
+- id: c11_s028
+  kind: narrator
+  lines:
+  - One finger.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.2
+  t0: 40.48
+  audio:
+  - file: n11.mp3
+    start: 34.22
+    end: 35.215
+    at: -1.77
+- id: c11_s029
+  kind: dialogue
+  lines:
+  - 'Alden: Goodnight, Dorian.'
+  dur: 1.78
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 1.2
+  t0: 41.98
+  audio:
+  - file: alden_05.mp3
+    start: 0.1
+    end: 1.68
+    at: 0.0
+- id: c11_s030
+  kind: action
+  lines: []
+  src: 'in the crowd, Wren slams her palm on the pavement. A giant blue ghost replays the last minute: Alden aiming the screen at the stand full
+    of people. Every screen in the city shows it. SFX: a crystal boom, gasps.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 43.76
+- id: c11_s031
+  kind: narrator
+  lines:
+  - The plaza remembers the last minute.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 45.16
+  audio:
+  - file: n11.mp3
+    start: 35.215
+    end: 37.13
+    at: -1.4
+- id: c11_s032
+  kind: narrator
+  lines:
+  - Now so does everyone.
+  dur: 1.5
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.1
+  t0: 46.66
+  audio:
+  - file: n11.mp3
+    start: 37.13
+    end: 38.825
+    at: -0.98
+- id: c11_s033
+  kind: narrator
+  lines:
+  - And you have nothing left for Alden.
+  dur: 1.51
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 3.3
+  t0: 48.16
+  audio:
+  - file: n11.mp3
+    start: 38.825
+    end: 40.92
+    at: -0.79
+- id: c11_s034
+  kind: action
+  lines: []
+  src: 'close-up, Kirito''s knees shaking, the grey vignette closing in. In the grey he hears Edgar''s voice and sees the coin from the training
+    hall. SFX: a coin ringing.'
+  dur: 1.4
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.0
+  t0: 49.67
+- id: c11_s035
+  kind: dialogue
+  lines:
+  - 'Edgar: Not the whole sky. One point.'
+  dur: 3.38
+  set: null
+  size: null
+  camera: null
+  light: null
+  cast: []
+  fx: []
+  text: null
+  sfx: []
+  music: null
+  dur_plan: 2.9
+  t0: 51.07
+  audio:
+  - file: edgar_11.mp3
+    start: 0.14
+    end: 2.306
+    at: 0.0
+  - file: edgar_11.mp3
+    start: 2.306
+    end: 3.12
+    at: 2.37
