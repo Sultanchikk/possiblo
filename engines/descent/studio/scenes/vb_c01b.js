@@ -52,9 +52,12 @@ export function build(canvas){
  // ---------------- props ----------------
  const capeM=L.capeMat
  const cape=new T.Group();S.scene.add(cape)                       // the cape being folded (s031-s033)
- const halfA=new T.Mesh(new T.BoxGeometry(.5,.012,.22),capeM);halfA.position.set(0,.006,0);cape.add(halfA)
+ // cloth halves: subdivided sheets with soft wrinkles and a rolled edge (not boxes)
+ const clothGeo=(seed)=>{const g=new T.PlaneGeometry(.5,.22,20,10).rotateX(-Math.PI/2),P=g.attributes.position
+  for(let i=0;i<P.count;i++){const x=P.getX(i),z=P.getZ(i);P.setY(i,.004*Math.sin(x*38+seed)+.003*Math.sin(z*55+x*9+seed)+.006*Math.exp(-Math.pow((z+.11)/.02,2)))}g.computeVertexNormals();return g}
+ const halfA=new T.Mesh(clothGeo(1),capeM);halfA.position.set(0,.006,0);cape.add(halfA)
  const flapPivot=new T.Group();flapPivot.position.set(0,.012,.11);cape.add(flapPivot)
- const flap=new T.Mesh(new T.BoxGeometry(.5,.012,.22),capeM);flap.position.set(0,0,.11);flapPivot.add(flap)
+ const flap=new T.Mesh(clothGeo(4),capeM);flap.position.set(0,0,.11);flapPivot.add(flap)
  const trim=new T.Mesh(new T.BoxGeometry(.5,.014,.02),cel({lit:'#c9ced6',shade:'#6c7280'}));trim.position.set(0,0,.21);flap.add(trim)
  for(const m of[halfA,flap])m.castShadow=true
  const PH=propPhone(S.scene),phone=PH.root;const phL=new T.PointLight('#cfe4ff',0,2.2,2);phone.add(phL)
