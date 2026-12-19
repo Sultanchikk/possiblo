@@ -5,11 +5,14 @@ function pickupPose(f){
  const hip=[247-30*bend,203+51*bend],angle=.035+1.04*bend
  const S=[hip[0]+98*Math.sin(angle),hip[1]-98*Math.cos(angle)]
  const ball=[353-25*lift-7*ease(115,138),289-157*lift-8*(ease(126,166)-ease(166,186))+1.2*lift*Math.sin(f*.13)]
+ // Rotate the grip and seams together, with a small settling motion.
+ const roll=-.32*ease(116,161)+.12*ease(161,183)-.04*ease(183,196)
+ const C=Math.cos(roll),D=Math.sin(roll)
  const hands=[1,-1].map(d=>{
  const touch=ease(d===1?75:78,d===1?91:94)
  const a=[S[0]+d*9,S[1]-d*4]
  const gap=(1-touch)*19
- const target=[ball[0]+d*(29+gap),ball[1]-2-(1-touch)*32]
+ const target=[ball[0]+d*(29+gap)*C+2*D,ball[1]+d*29*D-2*C-(1-touch)*32]
  const h=[(a[0]+15+22*reach)*(1-reach)+target[0]*reach,(a[1]+106-21*reach)*(1-reach)+target[1]*reach]
  h[1]-=(d===1?20:5)*(ease(46,62)-ease(69,82))
  const dx=h[0]-a[0],dy=h[1]-a[1],r=Math.hypot(dx,dy),k=Math.sqrt(Math.max(0,57*57-r*r/4))
@@ -24,7 +27,7 @@ function pickupPose(f){
  })
  return {d,a,h,e,r,touch,digits}
  })
- return {hip,angle,S,ball,hands,bend,close,lift,reach,ease}
+ return {roll,hip,angle,S,ball,hands,bend,close,lift,reach,ease}
 }
 function Pickup(canvas,make){
  const c=canvas.getContext('2d'),rig=CourtRig(c),bg=make(1280,720),sky=Promenade(bg,make,true)
@@ -39,8 +42,8 @@ function Pickup(canvas,make){
  path(ink,w+2,...a,e,h);path(k,w,...a,e,h)
  path('#411a342f',w*.24,a[0]-w*.3,a[1],[e[0]-w*.3,e[1]],[h[0]-w*.3,h[1]])
  }
- function ball(x,y){
- save(x,y,-.22)
+ function ball(x,y,roll){
+ save(x,y,-.22+roll)
  const g=c.createRadialGradient(13,-17,2,0,0,32)
  ;['#ffbb5e','#f98137','#db4a24','#932533'].forEach((v,i)=>g.addColorStop(i/3,v))
  dot(0,0,30,30,g);dot(0,0,30,30,'#582432',1)
@@ -52,12 +55,13 @@ function Pickup(canvas,make){
  }
  function fingers(hand,q){
  const {d,h,touch,digits}=hand
- save(...h,(1-q.reach)*(-d*1.28),-d,1)
+ save(...h,q.roll+(1-q.reach)*(-d*1.28),-d,1)
  const tone=d===1?'#261624':'#130f1b'
  // Cast short shadows only on the visible surface of the ball.
  if(touch>0){
  c.save()
- c.beginPath();c.arc((h[0]-q.ball[0])*d,q.ball[1]-h[1],30,0,2*PI);c.clip()
+ const dx=h[0]-q.ball[0],dy=h[1]-q.ball[1],C=Math.cos(q.roll),D=Math.sin(q.roll)
+ c.beginPath();c.arc(d*(dx*C+dy*D),dx*D-dy*C,30,0,2*PI);c.clip()
  c.globalAlpha=.34*touch
  for(const {tip,row} of digits.slice(0,4))path('#491125',4.7,2,row+1,[tip[0]*.65,row+2],[tip[0]-.5,tip[1]+1.5])
  dot(1,1,9,10,'#491125');c.restore()
@@ -118,7 +122,7 @@ function Pickup(canvas,make){
  rig.head(false,.46+.54*look-.54*ease(177,204),f<33?0:f<159?1:2,[19,77,152,199].some(v=>Math.abs(f-v)<=1),0,.12+.67*look-.47*lift-.3*portrait)
  pop()
  dot(B[0]-7-lift*24,318,32+lift*15,3.9,'rgba(24,12,33,'+(.64-.48*lift)+')')
- ball(...B);fingers(hands[0],q);arm(hands[1]);fingers(hands[1],q)
+ ball(...B,q.roll);fingers(hands[0],q);arm(hands[1]);fingers(hands[1],q)
  c.restore()
  let vign=c.createRadialGradient(650,337,252,650,337,748);vign.addColorStop(0,'#32112b00');vign.addColorStop(1,'#240d3559');c.fillStyle=vign;c.fillRect(0,0,1280,720)
  c.fillStyle='#120e18';for(let y of [0,693])c.fillRect(0,y,1280,27)
