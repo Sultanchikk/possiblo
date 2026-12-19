@@ -1,7 +1,7 @@
 // Plaza set (original design, film villain_body sets 8 / c01, c11, c12): a city plaza at night in the rain.
 // A tower block with a giant LED news screen (20 x 11 m, steel frame bolted to the wall; the screen is a separate
 // object the scene can tear off, move, and crack), a fountain with jets, sodium lampposts, a concert stage, two
-// crowd stands with moving placeholder figures (umbrellas, raised phones), café fronts with tables and chairs,
+// crowd stands with real 3D extras in the near rows and an instanced LOD crowd behind (cast/extras.js), café fronts with tables and chairs,
 // a news van with a turning dish and monitors, parked cars (3 liftable), city flags, steam vents, news drones,
 // a second street screen on the side building, a far skyline in two layers, clouds with distant lightning, rain.
 // Every solid is registered in the World. Static parts are built once; live parts move in update(t, cam).
@@ -12,6 +12,7 @@ import {v,rng,noise1,smooth} from '../core.js'
 import {kit} from './kit.js'
 import {toon,paint,speckle,blotch,scratches,edge} from './toon.js'
 import * as FX from '../fx/toonfx.js'
+import {createExtra,crowdLOD,EXTRA_PRESETS} from '../cast/extras.js'
 
 export const PZ={X0:-36,X1:30,Z0:-26,Z1:22,TOWER_Z:-36,STREET:[-34,-26],STAND_Z:22,SCREEN:{w:20,h:11,y:20,x:0},FOUNTAIN:v(0,0,-4)}
 const SODIUM='#ffb45a',COLD='#e8f0ff'
@@ -243,35 +244,26 @@ export function plaza(scene,world,opts={}){
  world.addBox('crowd.left',v(-29.5,.9,1),v(1.2,1.8,22.5),{kind:'prop',blocksCamera:false})
  K.box([.06,.06,23],railM,v(-28.6,1.05,1));world.addBox('barrier.left',v(-28.6,.55,1),v(.1,1.1,23),{kind:'prop'})
  for(let k=0;k<=10;k++)K.cyl(.03,.03,1.1,railM,v(-28.6,.55,-10.5+k*2.3),{seg:6})
- // crowd placeholder figures (instanced): body, head, raised arm with phone, umbrella
- const people=[...stands.flatMap(s=>s.seats),...standSeats],NP=people.length
- const coats=['#2a3346','#3d2b2b','#4a4036','#273a44','#5a3a2a','#3b3f52','#6b5a40','#24262e','#51445a','#704030','#33465a','#5e5a52']
- const skins=['#c99a78','#8a5a3c','#e2b896','#5e3c28','#b07a58','#f0caa8']
- const bodyG=new T.CapsuleGeometry(.2,.55,3,8),headG=new T.SphereGeometry(.13,10,8),armG=new T.CapsuleGeometry(.055,.5,2,6),umbG=new T.ConeGeometry(.55,.22,10,1,true)
- const bodyI=new T.InstancedMesh(bodyG,toon({color:'#fff',rim:.35,rimColor:'#ffcf96'}),NP),headI=new T.InstancedMesh(headG,toon({color:'#fff',rim:.3,rimColor:'#ffcf96'}),NP)
- const armI=new T.InstancedMesh(armG,toon({color:'#fff',rim:.3,rimColor:'#ffcf96'}),NP),phoneI=new T.InstancedMesh(new T.BoxGeometry(.07,.12,.02),emit('#dfe9ff',2.2),NP)
- const umbI=new T.InstancedMesh(umbG,toon({color:'#fff',side:T.DoubleSide,rim:.2}),NP)
- const P=people.map((p,i)=>({...p,coat:coats[(R()*coats.length)|0],skin:skins[(R()*skins.length)|0],h:.88+R()*.2,ph:R()*100,arm:R(),phone:R()<.35,umb:R()<.18,sway:.5+R(),cheer:R()}))
- const col=new T.Color()
- P.forEach((q,i)=>{bodyI.setColorAt(i,col.set(q.coat));headI.setColorAt(i,col.set(q.skin));armI.setColorAt(i,col.set(q.coat));umbI.setColorAt(i,col.set(['#1b1d26','#7a2a2a','#2a3a5a','#c9a23a','#3a3a40'][i%5]))})
- for(const m of[bodyI,headI,armI,umbI]){m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;root.add(m)}
- phoneI.frustumCulled=false;root.add(phoneI)
- const M=new T.Matrix4(),Q=new T.Quaternion(),E=new T.Euler(),S1=v(1,1,1),S0=v(0,0,0),tp=v()
- let crowdEnergy=1   // scene can raise it for a big beat (0 calm .. 2 frantic)
+ // crowd: the rows nearest the action are real 3D extras (cast/extras.js), every other seat is the instanced LOD.
+ // o.nearExtras (default 30) caps the real ones; set({crowd: energy, crowdAct: 'duck'|'cover_head'|'scream'|...}) for big beats.
+ const people=[...stands.flatMap(s=>s.seats),...standSeats]
+ const nearCap=o.nearExtras??30,nearPick=people.map((q,i)=>({q,i,d:q.tier===0?Math.abs(q.p.x):q.tier===1?Math.abs(q.p.x)+3:q.tier===-1?Math.abs(q.p.z-4)+2.5:99}))
+  .filter(a=>a.d<99&&(a.q.tier!==-1||true)).sort((a,b)=>a.d-b.d).slice(0,nearCap)
+ const nearSet=new Set(nearPick.map(a=>a.i))
+ const far=people.filter((_,i)=>!nearSet.has(i))
+ const lod=crowdLOD(root,far,{seed:o.seed+5})
+ const ACTS=['cheer','film_phone','point','idle','cheer','film_phone','idle','cheer']
+ const near=nearPick.map((a,j)=>{const x=createExtra(root,{preset:(j*5+3)%EXTRA_PRESETS.length,seed:o.seed+j*13});return {x,q:a.q,act:ACTS[(j*3+1)%ACTS.length],ph:R()*6}})
+ const M=new T.Matrix4()
+ let crowdEnergy=1,crowdAct=null
+ const BIG={duck:['duck','cover_head','shield_child','scream'],cover_head:['cover_head','duck','scream'],scream:['scream','cover_head','point']}
  function crowd(t){
-  for(let i=0;i<NP;i++){const q=P[i],yaw=Math.atan2(q.dir.x,q.dir.z),e=crowdEnergy
-   const bob=Math.max(0,Math.sin(t*(2.2+q.sway)+q.ph))*.06*e*q.cheer,lean=noise1(t*.4+q.ph,1)*.12
-   tp.copy(q.p);tp.y+=.48*q.h+bob;E.set(lean*.4,yaw+noise1(t*.3+q.ph,2)*.35,lean*.5);Q.setFromEuler(E);M.compose(tp,Q,S1.set(q.h,q.h,q.h));bodyI.setMatrixAt(i,M)
-   tp.copy(q.p);tp.y+=1.02*q.h+bob;tp.addScaledVector(q.side,lean*.12);E.set(noise1(t*.5+q.ph,3)*.2,yaw+noise1(t*.6+q.ph,4)*.6,0);Q.setFromEuler(E);M.compose(tp,Q,S1);headI.setMatrixAt(i,M)
-   // arm: raised (phone / cheer) part of the time
-   const up=q.phone?1:smooth(Math.sin(t*(.7+q.arm*.6)+q.ph*3)*e,.2,.8)
-   if(up>.02){const sd=q.arm<.5?-1:1;tp.copy(q.p).addScaledVector(q.side,sd*.24*q.h);tp.y+=(.72+.45*up)*q.h+bob;tp.addScaledVector(q.dir,.05)
-    E.set(0,yaw,sd*(.25-.15*up)+(q.phone?0:wave(t*6+q.ph,.25*up)));Q.setFromEuler(E);M.compose(tp,Q,S1.set(1,up,1));armI.setMatrixAt(i,M)
-    if(q.phone){tp.y+=.32*q.h;tp.addScaledVector(q.dir,.04);M.compose(tp,Q,S1.set(1,1,1));phoneI.setMatrixAt(i,M)}else phoneI.setMatrixAt(i,M.compose(tp,Q,S0))}
-   else{armI.setMatrixAt(i,M.compose(tp,Q,S0));phoneI.setMatrixAt(i,M.compose(tp,Q,S0))}
-   if(q.umb){tp.copy(q.p);tp.y+=1.55*q.h+bob;E.set(noise1(t*.5+q.ph,5)*.12,0,noise1(t*.45+q.ph,6)*.12);Q.setFromEuler(E);M.compose(tp,Q,S1.set(1,1,1));umbI.setMatrixAt(i,M)}
-   else umbI.setMatrixAt(i,M.compose(tp,Q,S0))}
-  for(const m of[bodyI,headI,armI,phoneI,umbI])m.instanceMatrix.needsUpdate=true
+  lod.update(t,crowdEnergy)
+  for(const [j,n] of near.entries()){const yaw=Math.atan2(n.q.dir.x,n.q.dir.z)
+   const name=crowdAct?(BIG[crowdAct]||[crowdAct])[j%(BIG[crowdAct]||[crowdAct]).length]:n.act
+   const cyc=smooth(Math.sin(t*.45+n.ph),-.2,.4)*Math.min(1,crowdEnergy)
+   const k=crowdAct?1:(name==='idle'?0:name==='film_phone'?1:cyc)
+   n.x.act(name,t,{x:n.q.p.x,z:n.q.p.z,yaw,floor:n.q.p.y,k,target:name==='point'?PZ.FOUNTAIN.clone().setY(2):null},null)}
  }
  // ---- fountain ----
  const F=PZ.FOUNTAIN
@@ -447,6 +439,7 @@ export function plaza(scene,world,opts={}){
  }
  return {root,lights,anchors,screen,screen2,cars,parked,drones,
   walkable:{min:v(-28,0,-25),max:v(18,0,20)},
-  set(p){if(p.crowd!=null)crowdEnergy=p.crowd},
+  set(p){if(p.crowd!=null)crowdEnergy=p.crowd;if(p.crowdAct!==undefined)crowdAct=p.crowdAct},
+  extras:near.map(n=>n.x),
   update}
 }
