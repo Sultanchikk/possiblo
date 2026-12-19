@@ -1,0 +1,5 @@
+const fs=require('node:fs')
+const source=fs.readFileSync('court.js','utf8')
+const html=fs.readFileSync('viewer.html','utf8').replace('/*SOURCE*/',()=>source)
+if(process.argv.includes('--check'))require('node:assert/strict').equal(html,fs.readFileSync('Court-v3.html','utf8'))
+else fs.writeFileSync('Court-v3.html',html)

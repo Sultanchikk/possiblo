@@ -1,0 +1,18 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Площадка · 2D</title>
+<style>*{box-sizing:border-box}body{margin:auto;background:#110f1a;color:#f8f3eb;font:15px system-ui;max-width:1280px}header,footer{padding:17px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}b{letter-spacing:2px}em{color:#9befdf;font-style:normal;font-variant-numeric:tabular-nums}canvas{width:100%;display:block}button,select{cursor:pointer;color:inherit;border:1px solid #444154;border-radius:10px;background:#242033;padding:11px;font:inherit}button:hover{border-color:white}#go{background:#94e6d8;color:#111126;min-width:105px}input{accent-color:#91e4d8;width:100%;margin:0 0 10px}nav{display:flex;flex-wrap:wrap;gap:7px;padding:0 17px}nav button{font-size:13px}output{padding:14px 17px;color:#bfbacb;display:block;font-size:13px}</style>
+<header><b>ПЛОЩАДКА</b><em id="info"></em></header><canvas id="scene" width="1280" height="720"></canvas>
+<footer><input id="bar" aria-label="Кадр" type="range" min="0" max="301" value="0"><button id="go">Старт</button><button id="prev">−1</button><button id="next">+1</button><select id="rate" aria-label="Скорость"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option><option value=".125">0.125×</option></select></footer>
+<nav id="marks"></nav><output id="statusText"></output>
+<script>
+/*SOURCE*/const $=id=>document.getElementById(id),view=Court($('scene'),(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h}))
+let frame=0,play=false,base=0,at=0
+const set=n=>{frame=Math.max(0,Math.min(301,Math.floor(n)));let r=view(frame);$('bar').value=frame;$('info').textContent='F '+String(frame).padStart(3,'0')+'   /   '+(frame/24).toFixed(2)+' с';$('statusText').textContent=r.length?'Захват · обе ладони на мяче':'24 кадра/с · Пробел — пауза, стрелки — по кадру'}
+function stop(){play=false;$('go').textContent='Старт'}
+function seek(n){stop();set(n)}
+function toggle(){if(play)return stop();if(frame===301)set(0);at=performance.now();base=frame;play=true;$('go').textContent='Пауза'}
+function tick(now){if(play){const f=base+Math.max(0,now-at)*.024*Number($('rate').value);if(Math.floor(f)!==frame)set(f);if(f>=302)stop()}requestAnimationFrame(tick)}
+$('go').onclick=$('scene').onclick=toggle;$('next').onclick=()=>seek(frame+1);$('prev').onclick=()=>seek(frame-1);$('bar').oninput=e=>seek(+e.target.value);$('rate').onchange=()=>{at=performance.now();base=frame}
+for(const [n,label] of [[0,'Площадка'],[67,'Отскок'],[76,'Захват'],[132,'Бросок'],[159,'Перехват'],[205,'Реакция'],[239,'Скамейка']]){const b=document.createElement('button');b.textContent=label;b.onclick=()=>seek(n);$('marks').append(b)}
+onkeydown=e=>{if(['Space','ArrowRight','ArrowLeft'].includes(e.code)){e.preventDefault();if(e.code==='Space')toggle();else seek(frame+(e.code==='ArrowRight'?1:-1))}}
+set(0);requestAnimationFrame(tick)
+</script></html>
