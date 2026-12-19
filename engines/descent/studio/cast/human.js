@@ -290,7 +290,7 @@ function beard(g,skullGeo,mat,lift=.0035){
 }
 
 // ---------------------------------------------------------------- hands with per-finger curl
-function hand(g,skin,d,scale=1){
+export function hand(g,skin,d,scale=1){
  const h=new T.Group();h.scale.setScalar(scale);g.add(h)
  surface(h,skin,7,20)([[0,.028,0,.034,.031],[0,.004,0,.035,.028],[0,-.018,.001,.042,.028],[-d*.003,-.038,0,.052,.029],[0,-.066,0,.052,.024],[0,-.083,0,.048,.021],[0,-.09,0,.04,.017]].map(([x,y,z,w,hh])=>[v(x,y,z),w,hh]))
  const fingers=Array.from({length:4},()=>surface(h,skin,8,12)),thumb=surface(h,skin,7,12)
@@ -318,7 +318,7 @@ function hand(g,skin,d,scale=1){
 // each a grid of rings x columns; the outside uses `shell`, the inside `lining`.
 // Every ring hangs to gravity from the waist; at each angle the cloth is pushed out by anything of the legs above
 // that ring (the support of the leg discs), so it drapes over a raised knee and stays out below it (A-line).
-function skirt(body,spine,shell,lining,o){
+export function skirt(body,spine,shell,lining,o){
  const RINGS=18,COLS=26,panels=[]
  for(const side of [-1,1]){
   const n=RINGS*(COLS+1),geo=new T.BufferGeometry(),pos=new T.BufferAttribute(new Float32Array(n*3),3),ch=new T.BufferAttribute(new Float32Array(n*3),3),idx=[]
@@ -328,7 +328,8 @@ function skirt(body,spine,shell,lining,o){
   const out=new T.Mesh(geo,shell),inn=new T.Mesh(geo,lining);out.frustumCulled=inn.frustumCulled=false;inn.userData.noInk=true
   body.add(out,inn);panels.push({side,geo,pos,out,inn})
  }
- const tor=BUILD.torso,W0=.226*tor,D0=.172*tor
+ // o.scale: the character's root scale (extras are scaled people); o.torso/o.thigh: its own build (BUILD is global)
+ const sc=o.scale??1,tor=o.torso??BUILD.torso,thi=o.thigh??BUILD.thigh,W0=.226*tor*sc,D0=.172*tor*sc
  const inv=new T.Matrix4(),tmp=v(),up=v(0,1,0)
  return (proxies,t,P)=>{
   body.updateMatrixWorld(true);inv.copy(body.matrixWorld).invert()
@@ -336,13 +337,13 @@ function skirt(body,spine,shell,lining,o){
   // leg samples (world): hip -> knee -> ankle, both legs, with radii
   const legs=[]
   for(const s of ['L','R']){const hip=v(s==='L'?-.1:.1,-.02,0).applyMatrix4(body.matrixWorld),knee=W('knee'+s),ank=W('foot'+s)
-   for(let k=0;k<=12;k++){const u=k/12,p=u<.5?hip.clone().lerp(knee,u*2):knee.clone().lerp(ank,u*2-1);legs.push({p,r:mix(.118,.075,Math.min(1,u*1.6))*BUILD.thigh*1.02,s})}}
+   for(let k=0;k<=12;k++){const u=k/12,p=u<.5?hip.clone().lerp(knee,u*2):knee.clone().lerp(ank,u*2-1);legs.push({p,r:mix(.118,.075,Math.min(1,u*1.6))*thi*1.02*sc,s})}}
   const top=v(0,.035,0).applyMatrix4(spine.matrixWorld)
   const fwd=v(0,0,1).applyQuaternion(spine.getWorldQuaternion(new T.Quaternion()));fwd.y=0;fwd.normalize()
   const rgt=v().crossVectors(up,fwd).normalize() // +x of the body in world (horizontal)
   const kneeL=W('kneeL'),kneeR=W('kneeR'),stride=Math.min(.6,Math.abs(kneeL.clone().sub(kneeR).dot(fwd)))
   let kf=0;for(const n of ['kneeL','kneeR'])kf=Math.max(kf,W(n).clone().sub(top).dot(fwd))
-  const L=o.length,floorY=P.floor??0,swing=P.coat?.swing||v(),flutter=P.coat?.flutter||0
+  const L=o.length*sc,floorY=P.floor??0,swing=P.coat?.swing||v(),flutter=P.coat?.flutter||0
   // per-angle radius accumulated down the rings
   for(const pn of panels){
    const s=pn.side,acc=new Float32Array(COLS+1)
@@ -353,9 +354,9 @@ function skirt(body,spine,shell,lining,o){
     // the ring outline: convex hull (in the body's horizontal frame) of the flared waist ellipse and every leg disc
     // above this ring that is on this panel's side of the front split
     const pts=[]
-    for(let k=0;k<32;k++){const a=k/32*Math.PI*2,fl=u*o.flare+(Math.cos(a)>0?0:u*o.flare*.4);pts.push([Math.cos(a)*(D0+fl),Math.sin(a)*(W0+fl)])}
-    for(const q of legs){if(q.p.y<c.y-q.r*.6)continue;const d=tmp.copy(q.p).sub(c);const f=d.dot(fwd),g=d.dot(rgt);if(Math.atan2(g*s,f)<th0-.08&&Math.hypot(f,g)>.12)continue
-     const rr=q.r+.022;for(let k=0;k<10;k++){const a=k/10*Math.PI*2;pts.push([f+Math.cos(a)*rr,g+Math.sin(a)*rr])}}
+    for(let k=0;k<32;k++){const a=k/32*Math.PI*2,fl=(u*o.flare+(Math.cos(a)>0?0:u*o.flare*.4))*sc;pts.push([Math.cos(a)*(D0+fl),Math.sin(a)*(W0+fl)])}
+    for(const q of legs){if(q.p.y<c.y-q.r*.6)continue;const d=tmp.copy(q.p).sub(c);const f=d.dot(fwd),g=d.dot(rgt);if(Math.atan2(g*s,f)<th0-.08&&Math.hypot(f,g)>.12*sc)continue
+     const rr=q.r+.022*sc;for(let k=0;k<10;k++){const a=k/10*Math.PI*2;pts.push([f+Math.cos(a)*rr,g+Math.sin(a)*rr])}}
     const hull=convexHull(pts)
     for(let i=0;i<=COLS;i++){const a=th0+(th1-th0)*i/COLS,dir=fwd.clone().multiplyScalar(Math.cos(a)).addScaledVector(rgt,s*Math.sin(a))
      let r=rayHull(hull,Math.cos(a),s*Math.sin(a))
