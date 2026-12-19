@@ -10,7 +10,7 @@
 import * as T from 'three'
 import {v,rng,noise1,smooth} from '../core.js'
 import {kit} from './kit.js'
-import {toon,paint,speckle,blotch,scratches,edge} from './toon.js'
+import {toon,paint,TEX,speckle,blotch,scratches,edge} from './toon.js'
 import * as FX from '../fx/toonfx.js'
 import {createExtra,crowdLOD,EXTRA_PRESETS} from '../cast/extras.js'
 import {vehicle} from './vehicles.js'
@@ -226,20 +226,47 @@ export function plaza(scene,world,opts={}){
  // ---- crowd stands ----
  const standM=toon({color:'#2d3446',rim:.15,rimColor:'#9fb4e0'}),railM=toon({color:'#8b93a6',rim:.3})
  const stands=[]  // {seats:[{p, face}]}
+ // grandstands: concrete risers and treads, folding seats in rows, aisles with half steps and handrails every 10 m,
+ // scaffold frames at the open ends, an LED ribbon fascia with scrolling text along the front, exit signs at the aisles
+ const seatM=toon({color:'#3a4a6a',rim:.3,rimColor:'#cfe4ff'}),riserM=toon({map:TEX.concrete(o.seed+90,'#5a6070',1)}),treadM=toon({color:'#4a5060',rim:.1}),scafM=toon({color:'#8a8e96',rim:.4})
+ const ribbons=[]
  const mkStand=(id,origin,dir,width,tiers,depth,rise)=>{   // dir: unit vector the crowd FACES (toward the plaza)
-  const back=dir.clone().negate(),side=v(-dir.z,0,dir.x),seats=[]
+  const back=dir.clone().negate(),side=v(-dir.z,0,dir.x),seats=[],alongX=Math.abs(dir.z)>.5,yaw=Math.atan2(dir.x,dir.z)
+  const aisles=[];for(let a=-width/2+5;a<width/2-2;a+=10)aisles.push(a)
+  const isAisle=s=>aisles.some(a=>Math.abs(s-a)<.7)
+  const seatPos=[]
   for(let i=0;i<tiers;i++){const c=origin.clone().addScaledVector(back,depth*(i+.5)),hgt=rise*(i+1)
-   const size=Math.abs(dir.z)>.5?v(width,hgt,depth):v(depth,hgt,width)
-   K.box([size.x,size.y,size.z],standM,c.clone().setY(hgt/2),{id:`${id}.tier${i}`,kind:'prop'})
-   for(let k=0;k<width/.62-1;k++){const s=-width/2+.5+k*.62+(R()-.5)*.12;if(R()<.06)continue
-    seats.push({p:c.clone().addScaledVector(side,s).addScaledVector(back,(R()-.5)*.25).setY(hgt),dir,side,tier:i})}}
-  // front barrier fence
+   const size=alongX?v(width,hgt,depth):v(depth,hgt,width)
+   K.box([size.x,size.y,size.z],riserM,c.clone().setY(hgt/2),{id:`${id}.tier${i}`,kind:'prop'})
+   const nose=c.clone().addScaledVector(dir,depth/2-.03).setY(hgt-.03);K.box(alongX?[width,.06,.08]:[.08,.06,width],treadM,nose,{cast:false})   // tread nosing
+   for(const a of aisles){const ap=c.clone().addScaledVector(side,a);K.box(alongX?[1.2,.06,depth*.5]:[depth*.5,.06,1.2],treadM,ap.clone().addScaledVector(dir,depth*.25).setY(hgt-rise/2+.03),{cast:false})   // half step
+    const hr=ap.clone().setY(hgt+.95);K.cyl(.025,.025,.95,scafM,hr.clone().setY(hgt+.47),{seg:6})}
+   for(let k=0;k<width/.62-1;k++){const s=-width/2+.5+k*.62+(R()-.5)*.06;if(isAisle(s))continue
+    seatPos.push({p:c.clone().addScaledVector(side,s).addScaledVector(back,depth*.3).setY(hgt)})
+    if(R()<.06)continue
+    seats.push({p:c.clone().addScaledVector(side,s).addScaledVector(dir,depth*.05).addScaledVector(back,(R()-.5)*.15).setY(hgt),dir,side,tier:i})}}
+  // handrail line along each aisle
+  for(const a of aisles){const a0=origin.clone().addScaledVector(side,a).setY(rise+.95),a1=origin.clone().addScaledVector(side,a).addScaledVector(back,depth*tiers).setY(rise*tiers+.95)
+   const m=K.mesh(new T.CylinderGeometry(.03,.03,a0.distanceTo(a1),8),scafM,a0.clone().lerp(a1,.5));m.lookAt(a1);m.rotateX(Math.PI/2)
+   const ex=K.mesh(new T.BoxGeometry(.5,.22,.06),new T.MeshBasicMaterial({map:paint(128,56,o.seed+91,(g,w,h)=>{g.fillStyle='#b5332a';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.font='bold 34px sans-serif';g.textAlign='center';g.fillText('EXIT',w/2,40)},{repeat:false}),toneMapped:false}),a1.clone().add(v(0,1.4,0)),{cast:false});ex.rotation.y=yaw}
+  // folding seats (instanced): seat pan + back
+  const nS=seatPos.length,pan=new T.InstancedMesh(new T.BoxGeometry(.44,.05,.4),seatM,nS),sb=new T.InstancedMesh(new T.BoxGeometry(.44,.42,.05),seatM,nS),Ms=new T.Matrix4(),Qs=new T.Quaternion().setFromAxisAngle(v(0,1,0),yaw)
+  seatPos.forEach((q,i)=>{Ms.compose(q.p.clone().setY(q.p.y+.42),Qs,v(1,1,1));pan.setMatrixAt(i,Ms);Ms.compose(q.p.clone().addScaledVector(back,.2).setY(q.p.y+.66),Qs,v(1,1,1));sb.setMatrixAt(i,Ms)})
+  for(const m of[pan,sb]){m.castShadow=m.receiveShadow=true;root.add(m)}
+  // scaffold at the open ends: posts, ledgers and diagonals
+  for(const e of[-1,1]){const endP=origin.clone().addScaledVector(side,e*(width/2+.15))
+   for(let i=0;i<=tiers;i+=2){const p=endP.clone().addScaledVector(back,depth*i),h=rise*Math.max(1,i)+1.1;K.cyl(.05,.05,h,scafM,p.clone().setY(h/2),{seg:8})}
+   for(let i=0;i<tiers;i+=2){const a=endP.clone().addScaledVector(back,depth*i).setY(.2),b=endP.clone().addScaledVector(back,depth*(i+2)).setY(rise*(i+2));const m=K.mesh(new T.CylinderGeometry(.035,.035,a.distanceTo(b),6),scafM,a.clone().lerp(b,.5));m.lookAt(b);m.rotateX(Math.PI/2)}}
+  // front barrier fence + LED ribbon fascia with scrolling text
   const fz=origin.clone().addScaledVector(dir,1.2)
   for(let k=0;k<=width/2.2;k++){const p=fz.clone().addScaledVector(side,-width/2+k*2.2);K.cyl(.03,.03,1.1,railM,p.clone().setY(.55),{seg:6})}
-  const rail=K.box(Math.abs(dir.z)>.5?[width,.06,.06]:[.06,.06,width],railM,fz.clone().setY(1.08))
-  world.addBox(id+'.barrier',fz.clone().setY(.55),Math.abs(dir.z)>.5?v(width,1.1,.1):v(.1,1.1,width),{kind:'prop'})
+  K.box(alongX?[width,.06,.06]:[.06,.06,width],railM,fz.clone().setY(1.08))
+  world.addBox(id+'.barrier',fz.clone().setY(.55),alongX?v(width,1.1,.1):v(.1,1.1,width),{kind:'prop'})
+  const rt=paint(2048,64,o.seed+92,(g,w,h)=>{g.fillStyle='#05060a';g.fillRect(0,0,w,h);g.fillStyle='#ff4a3a';g.font='bold 44px sans-serif';for(let x=0;x<w;x+=1024){g.fillText('CITYWATCH 24 · LIVE FROM THE PLAZA · ',x+10,48)}g.fillStyle='rgba(0,0,0,.35)';for(let x=0;x<w;x+=4)g.fillRect(x,0,1,h)})
+  rt.wrapS=T.RepeatWrapping;rt.repeat.set(width/20,1)
+  const rib=K.mesh(new T.PlaneGeometry(width,.32),new T.MeshBasicMaterial({map:rt,toneMapped:false}),origin.clone().addScaledVector(dir,.02).setY(rise*.55),{cast:false});rib.rotation.y=yaw;ribbons.push(rt)
   // crowd volume over each tier (the camera stays out of the people)
-  for(let i=0;i<tiers;i++){const c=origin.clone().addScaledVector(back,depth*(i+.5));world.addBox(`${id}.crowd${i}`,c.clone().setY(rise*(i+1)+.85),Math.abs(dir.z)>.5?v(width,1.7,depth):v(depth,1.7,width),{kind:'prop',blocksCamera:false})}
+  for(let i=0;i<tiers;i++){const c=origin.clone().addScaledVector(back,depth*(i+.5));world.addBox(`${id}.crowd${i}`,c.clone().setY(rise*(i+1)+.85),alongX?v(width,1.7,depth):v(depth,1.7,width),{kind:'prop',blocksCamera:false})}
   stands.push({id,seats});return seats}
  mkStand('standF',v(0,0,PZ.STAND_Z),v(0,0,-1),60,12,1.3,.5)
  mkStand('standR',v(19,0,4),v(-1,0,0),20,7,1.3,.45)
@@ -297,15 +324,50 @@ export function plaza(scene,world,opts={}){
   pools.push(K.mesh(new T.PlaneGeometry(12,12),poolM,p.clone().add(v(.7,.015,0)),{rot:[-Math.PI/2,0,0],cast:false}))})
  const lampLights=[];for(const i of[0,2,4,6,9,10,12,13]){const p=lampPos[i];const L=new T.PointLight(SODIUM,70,22,2);L.position.copy(p).add(v(.7,6.8,0));root.add(L);lights.push(L);lampLights.push(L)}
  const FLICK=3  // one lamp buzzes and flickers
- // ---- stage (left, in front of the tower) ----
- K.box([14,1.2,7],toon({color:'#20242e'}),v(-15,.6,-20.5),{id:'stage',kind:'prop'})
- K.box([14,.06,7],toon({color:'#2b2f3a'}),v(-15,1.23,-20.5),{cast:false})
- const trussM=toon({color:'#6a7080',rim:.3})
- for(const x of[-21.8,-8.2])for(const z of[-23.8,-17.2])K.box([.35,7,.35],trussM,v(x,4.7,z),{id:`truss${x}${z}`,kind:'prop'})
- K.box([14,.35,.35],trussM,v(-15,8.2,-23.8));K.box([14,.35,.35],trussM,v(-15,8.2,-17.2));K.box([.35,.35,7],trussM,v(-21.8,8.2,-20.5));K.box([.35,.35,7],trussM,v(-8.2,8.2,-20.5))
- const parM=[];for(let i=0;i<6;i++){parM.push(K.mesh(new T.CylinderGeometry(.18,.24,.4,10),emit('#ffffff',1),v(-20+i*2,7.8,-17.2),{cast:false}))}
- for(const x of[-21,-9])K.box([1.4,2.4,1.2],blackM,v(x,2.4,-18),{id:'speaker'+x,kind:'prop'})
+ // ---- stage (left, in front of the tower): deck with a pleated skirt, front stairs, square lattice truss, moving heads on
+ // yokes, par cans, speaker stacks with grilles, monitor wedges, an LED backdrop, cable runs ----
+ const SG=v(-15,0,-20.5)
+ K.box([14,1.2,7],toon({color:'#20242e'}),SG.clone().setY(.6),{id:'stage',kind:'prop'})
+ K.box([14.1,.08,7.1],toon({map:TEX.planks(o.seed+93,'#3a3430',{n:12})}),SG.clone().setY(1.24),{cast:false})
+ const skirtT=paint(512,64,o.seed+94,(g,w,h)=>{g.fillStyle='#0c0c10';g.fillRect(0,0,w,h);for(let x=0;x<w;x+=12){const gr=g.createLinearGradient(x,0,x+12,0);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,'rgba(255,255,255,.08)');gr.addColorStop(1,'rgba(0,0,0,.2)');g.fillStyle=gr;g.fillRect(x,0,12,h)}})
+ skirtT.wrapS=T.RepeatWrapping;skirtT.repeat.set(6,1);K.mesh(new T.PlaneGeometry(14,1.2),toon({map:skirtT}),SG.clone().add(v(0,.6,3.52)),{cast:false})
+ for(let i=0;i<5;i++)K.box([2.4,.24*(i+1),.35],toon({color:'#2a2c34'}),SG.clone().add(v(4.5,.12*(i+1),3.5+.35*(5-i)-.17)),{id:'stage.step'+i,kind:'prop'})
+ // square truss: four chords and lattice diagonals per segment (instanced tubes)
+ const trussM=toon({color:'#b5b8c2',rim:.5,rimColor:'#ffffff'}),tubes=[]
+ const chord=(a,b,r)=>tubes.push({a,b,r})
+ const truss=(a,b,s=.4)=>{const d=b.clone().sub(a),L=d.length(),dn=d.clone().normalize(),u=Math.abs(dn.y)>.9?v(1,0,0):v(0,1,0),e1=u.clone().cross(dn).normalize().multiplyScalar(s/2),e2=dn.clone().cross(e1).normalize().multiplyScalar(s/2)
+  const C=[e1.clone().add(e2),e1.clone().sub(e2),e1.clone().negate().sub(e2),e1.clone().negate().add(e2)]
+  for(const c of C)chord(a.clone().add(c),b.clone().add(c),.03)
+  const n=Math.max(1,Math.round(L/.5));for(let k=0;k<n;k++){const p0=a.clone().addScaledVector(d,k/n),p1=a.clone().addScaledVector(d,(k+1)/n);for(let j=0;j<4;j++)chord(p0.clone().add(C[j]),p1.clone().add(C[(j+1)%4]),.012)}}
+ const tops=[[-21.8,-23.8],[-8.2,-23.8],[-8.2,-17.2],[-21.8,-17.2]].map(([x,z])=>v(x,8.2,z))
+ for(const[x,z]of[[-21.8,-23.8],[-8.2,-23.8],[-21.8,-17.2],[-8.2,-17.2]]){truss(v(x,1.25,z),v(x,8.2,z));world.addBox(`truss${x}${z}`,v(x,4.7,z),v(.45,7,.45),{kind:'prop'})}
+ for(let i=0;i<4;i++)truss(tops[i],tops[(i+1)%4])
+ const tg=new T.CylinderGeometry(1,1,1,6),tI=new T.InstancedMesh(tg,trussM,tubes.length),Mt=new T.Matrix4(),Qt=new T.Quaternion()
+ tubes.forEach((q,i)=>{const d=q.b.clone().sub(q.a),L=d.length();Qt.setFromUnitVectors(v(0,1,0),d.normalize());Mt.compose(q.a.clone().lerp(q.b,.5),Qt,v(q.r,L,q.r));tI.setMatrixAt(i,Mt)});tI.castShadow=true;root.add(tI)
+ // moving heads (yoke + head) and par cans along the front truss; beams in the rain
+ const heads=[],parM=[]
+ for(let i=0;i<5;i++){const p=v(-20.4+i*2.7,7.75,-17.2),yk=new T.Group();yk.position.copy(p);root.add(yk)
+  const base=new T.Mesh(new T.BoxGeometry(.4,.14,.3),toon({color:'#1a1a20'}));base.position.y=.25;yk.add(base)
+  for(const s of[-1,1]){const arm=new T.Mesh(new T.BoxGeometry(.06,.36,.14),toon({color:'#1a1a20'}));arm.position.set(s*.2,.02,0);yk.add(arm)}
+  const hd=new T.Group();hd.position.y=-.08;yk.add(hd);const can=new T.Mesh(new T.CylinderGeometry(.14,.17,.36,14),toon({color:'#202026',rim:.4}));can.rotation.x=Math.PI/2;hd.add(can)
+  const lens=new T.Mesh(new T.CircleGeometry(.12,14),emit('#e8f0ff',1.8));lens.position.z=.19;hd.add(lens)
+  const beam=new T.Mesh(new T.ConeGeometry(1.4,14,16,1,true),new T.MeshBasicMaterial({color:'#c8d8ff',transparent:true,opacity:.032,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide}));beam.geometry.translate(0,-7,0);beam.rotation.x=-Math.PI/2;beam.position.z=.2;hd.add(beam)
+  heads.push({yk,hd,i})}
+ for(let i=0;i<6;i++){const g=new T.Group();g.position.set(-20+i*2,7.8,-23.8);root.add(g);const c=new T.Mesh(new T.CylinderGeometry(.14,.16,.36,12),toon({color:'#1a1a20'}));c.rotation.x=Math.PI/2+.5;g.add(c)
+  const l=new T.Mesh(new T.CircleGeometry(.12,12),emit('#ffffff',1));l.position.set(0,-.08,.17);l.rotation.x=.5;g.add(l);parM.push(l)}
+ // speaker stacks with grilles, monitor wedges
+ const grilleT=paint(128,256,o.seed+95,(g,w,h)=>{g.fillStyle='#141418';g.fillRect(0,0,w,h);for(let y=4;y<h;y+=6)for(let x=4;x<w;x+=6){g.fillStyle='#2a2a32';g.fillRect(x,y,3,3)}g.strokeStyle='#3a3a42';g.lineWidth=4;g.strokeRect(2,2,w-4,h-4)},{repeat:false})
+ for(const x of[-21,-9])for(let k=0;k<3;k++){const b=K.box([1.4,.8,1.2],toon({color:'#16161a'}),v(x,1.65+k*.82,-18),{id:`speaker${x}_${k}`,kind:'prop'});K.mesh(new T.PlaneGeometry(1.3,.72),toon({map:grilleT}),v(x,1.65+k*.82,-17.39),{cast:false})}
+ for(const x of[-17,-13]){const w=K.box([.8,.4,.5],toon({color:'#16161a'}),v(x,1.45,-17.6),{});w.rotation.x=-.5}
  K.box([.7,1.2,.5],toon({color:'#3a3f4c'}),v(-15,1.8,-18.5),{id:'podium',kind:'prop'})
+ K.mesh(new T.CylinderGeometry(.012,.012,1.1,6),toon({color:'#1a1a20'}),v(-15,2.9,-18.4),{rot:[.3,0,0]})
+ // LED backdrop at the back of the stage (animated pattern) and cable runs on the paving
+ const bdC=document.createElement('canvas');bdC.width=512;bdC.height=256;const bdT=new T.CanvasTexture(bdC);bdT.colorSpace=T.SRGBColorSpace
+ const backdrop=K.mesh(new T.PlaneGeometry(12,5.5),new T.MeshBasicMaterial({map:bdT,toneMapped:false}),v(-15,4.1,-23.7),{cast:false})
+ for(const[a,b]of[[v(-21,.03,-17),v(-24,.03,-10)],[v(-9,.03,-17),v(-6,.03,-12)]]){const c=new T.CatmullRomCurve3([a,a.clone().lerp(b,.5).add(v(.6,0,.4)),b]);K.mesh(new T.TubeGeometry(c,16,.03,6,false),toon({color:'#0c0c10'}),v(),{cast:false})}
+ const stageLive=t=>{for(const h of heads){h.yk.rotation.y=.5*Math.sin(t*.6+h.i);h.hd.rotation.x=-.9+.35*Math.sin(t*.8+h.i*1.3)}
+  const g=bdC.getContext('2d');g.fillStyle='#0a0c18';g.fillRect(0,0,512,256);for(let i=0;i<9;i++){g.strokeStyle=`rgba(${120+i*10},${140+i*8},255,.5)`;g.lineWidth=6;g.beginPath();for(let x=0;x<=512;x+=16)g.lineTo(x,128+60*Math.sin(x*.02+t*1.5+i*.7));g.stroke()}
+  g.fillStyle='rgba(0,0,0,.4)';for(let x=0;x<512;x+=4)g.fillRect(x,0,1,256);bdT.needsUpdate=true}
  // ---- street furniture: bollards, flags, vents, bins, bus shelter ----
  for(let x=-30;x<=30;x+=3){if(Math.abs(x)<1)continue;K.cyl(.12,.14,.9,poleM,v(x,.45,-25.5),{id:'bollard'+x,kind:'prop',seg:8})}
  const flags=[],flagM=toon({map:flagTex(o.seed+50),side:T.DoubleSide,rim:.2})
@@ -385,7 +447,7 @@ export function plaza(scene,world,opts={}){
   for(const j of jets){const k=1+j.amp*noise1(t*3+(j.i||0),7);j.m.scale.set(j.arc?k:1,j.arc?1+.5*(k-1):k,j.arc?k:1)}
   fLight.intensity=60*(1+.08*noise1(t*4,9))
   // crowd, stage pars chase
-  crowd(t);parM.forEach((m,i)=>{const on=.4+.6*Math.max(0,Math.sin(t*2.4-i*.9));m.material.color.setRGB(1.6*on,1.45*on,1.2*on)})
+  crowd(t);parM.forEach((m,i)=>{const on=.4+.6*Math.max(0,Math.sin(t*2.4-i*.9));m.material.color.setRGB(1.6*on,1.45*on,1.2*on)});stageLive(t);for(const r of ribbons)r.offset.x=(t*.04)%1
   // flags
   for(const f of flags){const p=f.m.geometry.attributes.position,b=f.base
    for(let i=0;i<p.count;i++){const x=b[i*3],y=b[i*3+1],k=x/3;p.setZ(i,(Math.sin(x*1.6-t*5.2+f.ph)*.28+Math.sin(x*3.1-t*7.3+y*2)*.08)*k);p.setY(i,y-k*k*.25)}
