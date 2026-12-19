@@ -44,3 +44,6 @@ Both references (`ref/`, `ref2/`, same author) keep the characters simple, but *
 - **Explain inside the shot:** a chalk ruler or arrow drawn on, one short label.
 - **Sound:** the world cuts to silence; one heartbeat; the voice; at the snap a whoosh and the world roars back.
 - **Example:** `look_test/36_hero_moment_one_inch.mp4`: the glove is built like a real glove (knuckle pad, thumb along the top, palm seam, hook-and-loop cuff, wrist tape with 21 tally marks).
+
+## Kirito in his own body: 2D in ordinary shots (user, 2026-12-19, from the next film on)
+Where Kirito appears as the channel's stickman (his own body), ordinary shots use the 2D Kirito (`engines/descent/studio/scenes/lance/hero417.js` + `hero.mjs` + `rig.mjs`, the user's Skyline design); close-ups, hands and hard action use the 3D hero `createHero(scene,{skyline:true})`. Before a film relies on it, give the 2D Kirito the costume layers (apron, hood) and arm poses the script needs. The film in production at the time of this note stays 3D everywhere.

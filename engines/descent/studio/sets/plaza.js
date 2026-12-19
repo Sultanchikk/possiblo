@@ -84,11 +84,13 @@ function drawFace(g,w,h,kind,r){
 function drawCracks(g,w,h,u,vv,k,seed){
  g.clearRect(0,0,w,h);if(k<=0)return;const r=rng(seed),x0=u*w,y0=(1-vv)*h,n=14
  g.lineCap='round';g.lineJoin='round'
- const branch=(x,y,a,len,lw,depth)=>{g.lineWidth=lw;g.strokeStyle=rgba('#f4f8ff',.92);g.beginPath();g.moveTo(x,y)
-  let L=0;while(L<len){a+=(r()-.5)*.5;const st=10+r()*16;x+=Math.cos(a)*st;y+=Math.sin(a)*st;L+=st;g.lineTo(x,y)
-   if(depth<2&&r()<.08)branch(x,y,a+(r()<.5?-1:1)*(.5+r()*.6),len*.35*(1-L/len),lw*.6,depth+1)}
+ // the crack paths are the same for every k (the random stream never depends on k); k only says how far they have run,
+ // so the cracks grow continuously and a frame never depends on the frame seeked before it
+ const branch=(x,y,a,len,lw,depth,reach)=>{g.lineWidth=lw;g.strokeStyle=rgba('#f4f8ff',.92);g.beginPath();g.moveTo(x,y)
+  let L=0;while(L<len){a+=(r()-.5)*.5;const st=10+r()*16;x+=Math.cos(a)*st;y+=Math.sin(a)*st;L+=st;if(L<=reach)g.lineTo(x,y)
+   if(depth<2&&r()<.08)branch(x,y,a+(r()<.5?-1:1)*(.5+r()*.6),len*.35*(1-L/len),lw*.6,depth+1,reach-L)}
   g.stroke()}
- for(let i=0;i<n;i++)branch(x0,y0,i/n*6.283+r()*.4,Math.max(w,h)*.75*k*(.45+.55*r()),5,0)
+ for(let i=0;i<n;i++){const len=Math.max(w,h)*.75*(.45+.55*r());branch(x0,y0,i/n*6.283+r()*.4,len,5,0,len*k)}
  g.fillStyle=rgba('#f4f8ff',.85);g.beginPath();g.arc(x0,y0,8+18*k,0,7);g.fill()
  for(let ring=1;ring<=3;ring++){if(k<ring*.2)continue;g.strokeStyle=rgba('#e8f0ff',.6);g.lineWidth=2.5;g.beginPath()
   for(let i=0;i<=n;i++){const a=i/n*6.283,rr=(30+ring*45)*(.8+.4*r());i?g.lineTo(x0+Math.cos(a)*rr,y0+Math.sin(a)*rr):g.moveTo(x0+Math.cos(a)*rr,y0+Math.sin(a)*rr)}g.stroke()}
@@ -167,7 +169,7 @@ export function plaza(scene,world,opts={}){
   const api={root:g,face,light,solid,w:SW,h:SH,home:g.position.clone(),
    setFace(k){if(k===kind)return;kind=k;if(typeof k==='function')k(fg,fc.width,fc.height);else drawFace(fg,fc.width,fc.height,k,rng(o.seed+9));faceT.needsUpdate=true},
    // cracks spreading from the face point (u,v in 0..1, v up), k = 0..1
-   crack(k,u=.5,vv=.12){const key=`${(k*40|0)}|${u.toFixed(3)}|${vv.toFixed(3)}`;if(key===crackKey)return;crackKey=key;drawCracks(cg,cc.width,cc.height,u,vv,Math.round(k*40)/40,o.seed+77);crackT.needsUpdate=true},
+   crack(k,u=.5,vv=.12){const key=`${Math.round(k*40)}|${u.toFixed(3)}|${vv.toFixed(3)}`;if(key===crackKey)return;crackKey=key;drawCracks(cg,cc.width,cc.height,u,vv,Math.round(k*40)/40,o.seed+77);crackT.needsUpdate=true},
    torn(k){tornK=k},
    // re-register the collider after the scene moved/rotated root
    sync(){g.updateWorldMatrix(true,true);const box=new T.Mesh(new T.BoxGeometry(SW+.8,SH+.8,.9));box.position.set(0,0,.1);g.add(box);box.updateWorldMatrix(true,false)
