@@ -34,6 +34,7 @@ node studio/render.cjs <scene> --qa      # collision/camera QA JSON; exit 1 on f
 | `cast/goldhero.js`, `cast/sculpt.js` | golden superhero: real 3D sculpted head with ink strokes on it, cape |
 | `cast/toon.js` | `cel` material, faces, `LIGHT` (key, scene rim), `finish` (ink hulls), `lightFrame` |
 | `sets/rooms.js` | `room(scene,world,{type:'apartment'|'warehouse',seed,time})` → furnished set with every solid registered, `anchors`, `walkable`, `update(t)` (needs `shadows:true`) |
+| `sets/plaza.js` | `plaza(scene,world,{seed,camera})` → night rain plaza (villain_body): tower block with the giant LED screen as a separate object (`screen.root` to tear off and move, `setFace('wanted'\|'most_dangerous'\|'news'\|fn)`, `crack(k,u,v)`, `torn(k)` cables, `sync()` collider), second street screen `screen2`, fountain with jets, sodium lampposts, stage, two stands + standing row of moving placeholder crowd (`set({crowd})` energy), café fronts with tables and chairs, news van (turning dish, monitors), 3 liftable `cars` (+ `sync()`) and parked cars, flags, steam vents, news `drones`, two skyline layers, clouds with distant lightning, rain around the camera and puddle ripples; `anchors` (valeCatch, aldenFloat, aldenWall, skid0/1, …), `update(t,cam)`. Test: `scenes/vb_plaza_test.js` |
 | `fx/toonfx.js` | `smokePuffs`, `smokeColumn`, `fire`, `dustBurst`, `motes`, `sparks`, `lightShaft` |
 
 ## The hero

@@ -4,15 +4,57 @@
   src: 'night plaza in the rain, cold open, no build-up. An ice fist the size of a car slams into a tall man in a long torn dark coat. He skids
     across the plaza on his boots, carving two trenches in the stone. SFX: a crack of ice, stone grinding.'
   dur: 1.05
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: plaza_night
+  size: wide
+  camera: track
+  lens: 24
+  light: 'sodium lampposts #ffb45a warm key camera-left, cold #e8f0ff spill from the LED screen and tower camera-right, slate fill #3a4a66, rain
+    backlit; frost-white flash from the ice fist'
+  cast:
+  - who: vale
+    costume: coat_torn
+    do:
+    - brace_block
+    - skid_back
+    face: strain
+  - who: alden
+    costume: ceremonial
+    do:
+    - float
+    - cast_ice_fist
+    face: public_smile
+  fx:
+  - ice
+  - frost_mist
+  - shell_ripple
+  - hit_spark
+  - hit_stop
+  - impact_frame
+  - shock_ring
+  - cam_shake
+  - skid_trench
+  - sparks
+  - dust_puff
+  - debris
+  - rain
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - ice_crack_huge
+  - stone_grind_long
+  - rain_heavy
+  - crowd_roar_far
+  music: cold_open_hit
+  bg: &id001
+  - rain_3_depths
+  - crowd_stands_moving
+  - news_drones_red_lights
+  - flags_wind
+  - steam_vents
+  - news_van_dish_turning
+  note: 'No build-up: frame 0 is the ice fist (car-sized, faceted pale cyan) already 1 m from Vale. Contact at 0.15 s: hit-stop 3 frames, impact
+    frame (inverted + radial lines, then 60 % white), shell ripple rings on his crossed forearms (fist stops on the bubble, never touches the
+    coat). Knockback: skid back 9 m on his heels with ease-out, two trenches carved in the paving, sparks and pebbles from the boot heels, dust
+    curling along the grooves. Alden small, floating high in the background, arm out. Camera tracks sideways with the skid, low (0.6 m).'
   dur_plan: 1.5
   t0: 0.0
 - id: c01_s002
@@ -20,15 +62,50 @@
   lines:
   - Fifty thousand people are watching a man get beaten on live TV.
   dur: 2.91
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: plaza_night
+  size: extreme_wide
+  camera: crane
+  lens: 18
+  light: 'sodium lampposts #ffb45a warm key camera-left, cold #e8f0ff spill from the LED screen and tower camera-right, slate fill #3a4a66, rain
+    backlit'
+  cast:
+  - who: vale
+    costume: coat_torn
+    do:
+    - skid_stop
+    - rise_from_crouch
+    face: strain
+  - who: alden
+    costume: ceremonial
+    do:
+    - float
+    - hover_idle
+    face: public_smile
+  - who: crowd_plaza
+    do:
+    - cheer
+    - point
+    - film_phone
+    - duck
+    - cover_mouth
+    face: mixed
+  fx:
+  - live_overlay
+  - odometer
+  - rain
+  - dust_ring
+  - skid_trench
+  text: LIVE · CITYWATCH 24 (overlay); odometer 50,000 over the stands
+  sfx:
+  - crowd_roar_wide
+  - rain_heavy
+  - drone_whine_far
+  - odometer_tick
+  music: cold_open_hit
+  bg: *id001
+  note: 'Crane up and back from behind a drone (drone in the foreground, red light, frame corners of the live overlay): the whole plaza, layered
+    stands packed to the top rows, the tower block with the giant screen on the right, the stage, the fountain, the two trenches leading to Vale
+    getting up. Odometer 50,000 rolls up in Kirito purple next to the stands on "Fifty thousand".'
   dur_plan: 5.4
   t0: 1.05
   audio:
@@ -41,32 +118,112 @@
   lines: []
   src: 'the man in the torn coat flicks two fingers. Three parked cars lift off the street and fly. A man in ivory and silver floating above the
     plaza cuts them apart with lightning; the halves tumble past the camera. SFX: a deep hum, thunder, metal crashing.'
-  dur: 0.7
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  dur: 0.35
+  set: plaza_night
+  size: medium
+  camera: static
+  lens: 35
+  light: 'sodium lampposts #ffb45a warm key camera-left, cold #e8f0ff spill from the LED screen and tower camera-right, slate fill #3a4a66, rain
+    backlit'
+  cast:
+  - who: vale
+    costume: coat_torn
+    do:
+    - flick_two_fingers
+    - gravity_lift
+    face: focus
+  fx:
+  - lift
+  - dust_falling_off
+  - lens_warp_soft
+  - rain
   text: null
-  sfx: []
-  music: null
-  dur_plan: 1.0
+  sfx:
+  - gravity_hum_deep
+  - car_suspension_creak
+  music: cold_open_hit
+  bg:
+  - rain_3_depths
+  - crowd_stands_moving
+  - flags_wind
+  note: 'Low 3/4 on Vale, his raised hand in the foreground: two fingers flick up (2-frame snap). Behind him three parked cars rise with a slow
+    spin and wobble, water and grit pouring off them, rain beading around them. 0.5 s.'
+  dur_plan: 0.5
   t0: 3.96
+- id: c01_s003b
+  part: 2
+  kind: action
+  lines: []
+  src: (part 2 of the cars beat) the cars fly; lightning cuts them apart; the halves tumble past the camera.
+  dur: 0.35
+  set: plaza_night
+  size: wide
+  camera: pan
+  lens: 24
+  light: 'sodium lampposts #ffb45a warm key camera-left, cold #e8f0ff spill from the LED screen and tower camera-right, slate fill #3a4a66, rain
+    backlit; white-violet lightning flash'
+  cast:
+  - who: alden
+    costume: ceremonial
+    do:
+    - float
+    - cast_lightning
+    face: public_smile
+  fx:
+  - lightning
+  - sparks
+  - speed_lines
+  - swoosh
+  - debris
+  - cam_shake
+  - rain
+  sfx:
+  - thunder_crack
+  - metal_shear
+  - whoosh_heavy
+  music: cold_open_hit
+  bg:
+  - rain_3_depths
+  - crowd_stands_moving
+  - news_drones_red_lights
+  note: 'Whip from the flying cars up to Alden: three branching white-violet arcs (2-3 frames each) slice the cars in halves with molten-orange
+    cut edges and a spark shower; afterglow on the wet paving.'
+  dur_plan: 0.5
+  t0: 4.31
 - id: c01_s004
   kind: narrator
   lines:
   - The one in the torn coat throws cars.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: plaza_night
+  size: wide
+  camera: static
+  lens: 20
+  light: 'sodium lampposts #ffb45a warm key camera-left, cold #e8f0ff spill from the LED screen and tower camera-right, slate fill #3a4a66, rain
+    backlit'
+  cast:
+  - who: vale
+    costume: coat_torn
+    do:
+    - lower_hand
+    - stand_braced
+    face: strain
+  fx:
+  - slowmo
+  - debris
+  - sparks
+  - speed_lines
+  - dust_puff
+  - rain
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - metal_crash
+  - glass_scatter
+  - car_alarm
+  music: cold_open_hit
+  bg: *id001
+  note: 'Slow motion then snap to speed: a car half tumbles past the lens (left to right, foreground), the other halves smash into the paving
+    and skid, sparks; Vale small in the middle lowering his hand, coat flaring in the wind of the passing metal.'
   dur_plan: 3.7
   t0: 4.66
   audio:
@@ -79,32 +236,130 @@
   lines: []
   src: 'the man in ivory and silver blurs down. A fire punch hits a rippling bubble of air around the tall man and throws him through a fountain;
     the water hangs in the air behind him in a sheet. SFX: a roar of flame, a splash cut to silence.'
-  dur: 0.7
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  dur: 0.35
+  set: plaza_night
+  size: medium
+  camera: track
+  lens: 50
+  light: 'sodium lampposts #ffb45a warm key camera-left, cold #e8f0ff spill from the LED screen and tower camera-right, slate fill #3a4a66, rain
+    backlit; orange fire core on Alden''s fist'
+  cast:
+  - who: alden
+    costume: ceremonial
+    do:
+    - dive
+    - fire_punch_windup
+    face: cold_focus
+  fx:
+  - speed_insert
+  - flight_trail
+  - fire
+  - embers
+  - speed_lines
+  - smear
   text: null
-  sfx: []
-  music: null
-  dur_plan: 1.0
+  sfx:
+  - flame_roar
+  - whoosh_dive
+  music: cold_open_hit
+  bg:
+  - rain_streaks_horizontal
+  - blurred_plaza_lights
+  - embers_trailing
+  note: 'Speed insert 0.5 s: Alden dives at the lens over a blurred, darkened plaza with horizontal wind streaks, his right fist wreathed in hard-edged
+    cel fire (orange, yellow core, dark red tips).'
+  dur_plan: 0.5
   t0: 6.16
+- id: c01_s005b
+  part: 2
+  kind: action
+  lines: []
+  src: (part 2) the fire punch lands on the gravity shell; Vale is thrown backwards.
+  dur: 0.35
+  set: plaza_night
+  size: medium
+  camera: static
+  lens: 35
+  light: 'sodium lampposts #ffb45a warm key camera-left, cold #e8f0ff spill from the LED screen and tower camera-right, slate fill #3a4a66, rain
+    backlit; white-orange flash at the contact'
+  cast:
+  - who: alden
+    costume: ceremonial
+    do:
+    - fire_punch
+    face: cold_focus
+  - who: vale
+    costume: coat_torn
+    do:
+    - brace_block
+    - thrown_back
+    face: pain
+  fx:
+  - shell_ripple
+  - concentric_hit_rings
+  - hit_spark
+  - hit_stop
+  - sketch_frame
+  - shock_ring
+  - cam_shake
+  - fire
+  - embers
+  sfx:
+  - punch_fire_impact
+  - shell_wobble_hum
+  music: cold_open_hit
+  bg:
+  - rain_3_depths
+  - crowd_stands_moving
+  - steam_vents
+  note: 'Profile two-shot on the action axis (Alden left, Vale right): the fist stops on the bubble 3 cm from the coat, ripple rings, hit-stop
+    3 frames, sketch overlay frame (1 frame) then release: Vale thrown back in a rigid plank, flames splashing round the shell.'
+  dur_plan: 0.5
+  t0: 6.51
 - id: c01_s006
   kind: narrator
   lines:
   - The one in ivory and silver has fire, ice, lightning, and thirty-eight more powers.
   dur: 4.29
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: plaza_night
+  size: wide
+  camera: track
+  lens: 28
+  light: 'sodium lampposts #ffb45a warm key camera-left, cold #e8f0ff spill from the LED screen and tower camera-right, slate fill #3a4a66, rain
+    backlit; fountain lights from below (warm)'
+  cast:
+  - who: vale
+    costume: coat_torn
+    do:
+    - plank_flight
+    - land_roll
+    face: pain
+  - who: alden
+    costume: ceremonial
+    do:
+    - float
+    - elements_curl_hands
+    face: public_smile
+  fx:
+  - water_sheet_hang
+  - water_splash
+  - slowmo
+  - dust_ring
+  - odometer
+  - fire
+  - ice
+  - lightning
+  - rain
+  text: odometer +38 beside Alden
+  sfx:
+  - splash_big_cut_silence
+  - fountain_running
+  - crowd_gasp
+  music: cold_open_hit
+  bg: *id001
+  note: 'Vale flies through the fountain basin; the water he tears through hangs behind him in a curved sheet (slow motion, drops glinting), then
+    snaps back to speed as he lands and rolls on the far side (dust ring, water spray). Rack to Alden floating above: fire, ice and lightning
+    curl around his gloved hands on "fire, ice, lightning"; the odometer rolls "+38" next to him on "thirty-eight more".'
   dur_plan: 6.2
   t0: 6.86
   audio:
@@ -119,15 +374,44 @@
     red banner "WANTED". Wind and stone tear the screen off its steel frame; he swings it overhead and hurls it. SFX: steel shrieking off its
     bolts, sparks, wind roar.'
   dur: 1.4
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: plaza_night
+  size: wide
+  camera: tilt
+  lens: 20
+  light: 'sodium lampposts #ffb45a warm key camera-left, cold #e8f0ff spill from the LED screen and tower camera-right, slate fill #3a4a66, rain
+    backlit; the screen still playing (cold white), sparks orange'
+  cast:
+  - who: alden
+    costume: ceremonial
+    do:
+    - land_on_wall
+    - tear_screen
+    face: cold_focus
+  fx:
+  - wind_streaks
+  - stone_lift
+  - sparks
+  - glass_dust
+  - cables_whip
+  - debris
+  - dust_puff
+  - sparkle_glint
+  - rain
+  text: 'on the LED screen (diegetic): news frame, Vale''s face, red banner WANTED'
+  sfx:
+  - steel_shriek_bolts
+  - sparks_crackle
+  - wind_roar
+  - stone_grind
+  music: cold_open_hit
+  bg:
+  - rain_3_depths
+  - crowd_stands_moving
+  - news_drones_red_lights
+  - flags_wind
+  note: 'Low wide up the tower block: Alden lands feet-first on the wall beside the giant screen (body at 90 degrees, coat hanging straight down,
+    monument posture). Wind streaks and slabs of facade stone pry the screen frame off its bolts one row at a time: each bolt shrieks with a spark,
+    cables whip loose, glass dust falls. The picture keeps playing: Vale''s face, red WANTED banner.'
   dur_plan: 2.0
   t0: 11.15
 - id: c01_s008
@@ -135,15 +419,39 @@
   lines:
   - Then he picks up the biggest thing on the plaza.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: plaza_night
+  size: wide
+  camera: push_in
+  lens: 24
+  light: 'sodium lampposts #ffb45a warm key camera-left, cold #e8f0ff spill from the LED screen and tower camera-right, slate fill #3a4a66, rain
+    backlit'
+  cast:
+  - who: alden
+    costume: ceremonial
+    do:
+    - lift_overhead
+    - float
+    face: public_smile
+  - who: crowd_plaza
+    do:
+    - look_up
+    - point
+    - film_phone
+    face: shock
+  fx:
+  - wind_streaks
+  - debris
+  - rain_bending
+  - sparks
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - wind_roar
+  - steel_groan
+  - crowd_rising_scream
+  music: cold_open_hit
+  bg: *id001
+  note: 'Over the crowd''s heads (foreground silhouettes with raised phones): Alden floats up from the wall with the 20 x 11 m screen held overhead
+    on a cushion of wind, tiny under it. Rain bends around the screen edges.'
   dur_plan: 4.5
   t0: 12.55
   audio:
@@ -156,15 +464,32 @@
   lines:
   - The screen showing your face.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: plaza_night
+  size: close
+  camera: static
+  lens: 40
+  light: same as the fight, warm sodium key left, cold LED spill from the screen face above lighting Vale from the top, hot white rim on the fingertip
+  cast:
+  - who: alden
+    costume: ceremonial
+    do:
+    - throw_overhead
+    face: cold_focus
+  fx:
+  - swoosh
+  - speed_lines
+  - smear
+  - rain
+  text: 'on the LED screen (diegetic): Vale''s face, red banner WANTED'
+  sfx:
+  - whoosh_rising_huge
+  music: cold_open_hit
+  bg:
+  - rain_3_depths
+  - news_drones_red_lights
+  - tower_windows_flicker
+  note: 'The screen face fills the frame: Vale''s handsome face on the news, red WANTED banner, scan of the LED pixels visible. On "your face"
+    it tips and is hurled (2-frame throw, swoosh arc along its edge, speed lines).'
   dur_plan: 2.5
   t0: 14.05
   audio:
@@ -178,15 +503,35 @@
   src: 'reverse angle, low. The screen, still playing, spins through the rain straight at the tall man. Behind him, a packed stand of screaming
     people. SFX: a whoosh rising, screams.'
   dur: 1.05
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: plaza_night
+  size: wide
+  camera: static
+  lens: 18
+  light: 'sodium lampposts #ffb45a warm key camera-left, cold #e8f0ff spill from the LED screen and tower camera-right, slate fill #3a4a66, rain
+    backlit'
+  cast:
+  - who: vale
+    costume: coat_torn
+    do:
+    - look_up
+    - stand_braced
+    face: shock
+  fx:
+  - slowmo
+  - speed_lines
+  - rain_bending
+  - flight_trail
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - whoosh_rising
+  - screams_crowd
+  music: cold_open_hit
+  bg:
+  - rain_3_depths
+  - crowd_stands_moving
+  - flags_wind
+  note: 'Reverse angle, low behind Vale''s shoulder (camera 0.5 m high): the screen, still playing, spins edge-over-edge through the rain straight
+    at us, growing; raindrops streak sideways in its wake.'
   dur_plan: 1.5
   t0: 15.55
 - id: c01_s011
@@ -194,15 +539,37 @@
   lines:
   - Behind you is the crowd.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: plaza_night
+  size: wide
+  camera: push_in
+  lens: 22
+  light: 'sodium lampposts #ffb45a warm key camera-left, cold #e8f0ff spill from the LED screen and tower camera-right, slate fill #3a4a66, rain
+    backlit'
+  cast:
+  - who: vale
+    costume: coat_torn
+    do:
+    - glance_back
+    - stand_braced
+    face: shock
+  - who: crowd_plaza
+    do:
+    - scream
+    - duck
+    - cover_head
+    - shield_child
+    face: terror
+  fx:
+  - rain
+  - flight_trail
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - screams_crowd
+  - whoosh_rising
+  music: cold_open_hit
+  bg: *id001
+  note: 'From the screen''s side: Vale in the middle ground, and right behind him the packed lower stand: people ducking, a parent covering a
+    child, phones dropping. The screen''s shadow sweeps over all of them.'
   dur_plan: 2.5
   t0: 16.6
   audio:
@@ -215,15 +582,34 @@
   lines:
   - You cannot dodge.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: plaza_night
+  size: close
+  camera: push_in
+  lens: 50
+  light: 'sodium lampposts #ffb45a warm key camera-left, cold #e8f0ff spill from the LED screen and tower camera-right, slate fill #3a4a66, rain
+    backlit'
+  cast:
+  - who: vale
+    costume: coat_torn
+    do:
+    - set_jaw
+    - raise_one_finger
+    face: shock_to_focus
+  fx:
+  - bokeh
+  - rain
+  - sweat_drop
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - heartbeat_single
+  - whoosh_rising
+  music: cold_open_hit
+  bg:
+  - bokeh_city_lights
+  - rain_3_depths
+  - drone_red_light_bokeh
+  note: 'Reaction close over bokeh: eyes snap from the crowd to the screen (eye dart 0.15 s ahead), brows drop, jaw sets. His right hand comes
+    up into frame, one finger raised. Loose lock of hair swings.'
   dur_plan: 1.6
   t0: 18.1
   audio:
@@ -238,15 +624,51 @@
     screen, his own face. Raindrops hang around the finger, bent into a ring. Above, the man in ivory and silver floats with fire and ice curling
     around his hands. SFX: everything cut to silence, one heartbeat.'
   dur: 1.4
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
+  set: plaza_night
+  size: wide
+  camera: static
+  lens: 20
+  light: 'same as the fight, frozen: warm sodium key left, cold LED spill from the screen face above lighting Vale from the top, hot white rim
+    on the fingertip'
+  cast:
+  - who: vale
+    costume: coat_torn
+    do:
+    - one_finger_catch
+    face: strain
+  - who: alden
+    costume: ceremonial
+    do:
+    - float
+    - elements_curl_hands
+    face: public_smile
+  - who: crowd_plaza
+    do:
+    - freeze_duck
+    - freeze_scream
+    face: terror
+  fx:
+  - freeze_frame
+  - screen_cracks
+  - hanging_drops
+  - shell_ripple
+  - radial_burst
+  - hit_spark
+  - fire
+  - ice
+  text: 'on the screen (diegetic): Vale''s face, WANTED, cracks spreading from the fingertip'
+  sfx:
+  - cut_to_silence
+  - heartbeat_single
   music: null
+  bg:
+  - drifting_particles_frozen
+  - rain_hanging
+  - crowd_frozen
+  note: 'COLD-OPEN FREEZE (channel signature 1; no title). Low wide: the 20-tonne screen stopped flat on the tip of one raised finger, Vale tiny
+    under it, boots in the trenches. The contact sits exactly on the fingertip with a hit spark held. White cracks run out from the fingertip
+    across the giant face on the screen (his own face). Raindrops hang around the finger, bent into a ring. A radial speed-line burst behind him.
+    Above, Alden floats with fire and ice curling around his hands. Everything frozen; particles drift a hair. One heartbeat.'
   dur_plan: 2.0
   t0: 19.6
 - id: c01_s014
@@ -254,15 +676,34 @@
   lines:
   - Twenty tonnes of steel and glass.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: plaza_night
+  size: wide
+  camera: track
+  lens: 24
+  light: 'same as the fight, frozen: warm sodium key left, cold LED spill from the screen face above lighting Vale from the top, hot white rim
+    on the fingertip'
+  cast:
+  - who: vale
+    costume: coat_torn
+    do:
+    - one_finger_catch
+    face: strain
+  fx:
+  - freeze_frame
+  - odometer
+  - hanging_drops
+  - screen_cracks
+  text: odometer 20 t beside the screen
+  sfx:
+  - silence_room_tone
+  - odometer_tick
+  music: tension_drone
+  bg:
+  - rain_hanging
+  - drifting_particles_frozen
+  - crowd_frozen
+  note: 'Still frozen: the camera slides round Vale and the screen (bullet-time arc, 25 degrees), revealing the steel frame, torn bolts, dangling
+    cables. Odometer "20 t" rolls up next to the screen edge on "Twenty tonnes".'
   dur_plan: 2.9
   t0: 21.0
   audio:
@@ -275,15 +716,35 @@
   lines:
   - One finger.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: plaza_night
+  size: extreme_close
+  camera: push_in
+  lens: 45
+  light: 'same as the fight, frozen: warm sodium key left, cold LED spill from the screen face above lighting Vale from the top, hot white rim
+    on the fingertip'
+  cast:
+  - who: vale
+    costume: coat_torn
+    do:
+    - one_finger_catch
+    face: none
+  fx:
+  - screen_cracks
+  - hanging_drops
+  - sparkle_glint
+  - shell_ripple
+  - bokeh
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - glass_tick
+  - silence_room_tone
+  music: tension_drone
+  bg:
+  - rain_hanging
+  - screen_pixels_flicker
+  - bokeh_city_lights
+  note: 'Insert, 0.4 m from the fingertip: the long finger touching the glass, a faint bubble ripple between skin and glass, cracks radiating,
+    the ring of hanging drops around the finger with glints. The fingertip stays on the surface (declared contact).'
   dur_plan: 1.2
   t0: 22.5
   audio:
@@ -296,15 +757,37 @@
   lines:
   - All of it rests on one point, the tip of that finger.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: plaza_night
+  size: medium
+  camera: pull_out
+  lens: 35
+  light: 'same as the fight, frozen: warm sodium key left, cold LED spill from the screen face above lighting Vale from the top, hot white rim
+    on the fingertip'
+  cast:
+  - who: vale
+    costume: coat_torn
+    do:
+    - one_finger_catch
+    - tremble
+    face: strain
+  fx:
+  - chalk_arrows
+  - screen_cracks
+  - hanging_drops
+  - rain
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - steel_creak
+  - glass_tick
+  - rain_resumes
+  music: tension_drone
+  bg:
+  - rain_3_depths
+  - crowd_stands_moving
+  - news_drones_red_lights
+  note: 'Pull out from fingertip up the arm to his strained face and the whole screen. White chalk arrows (blueprint style) from every corner
+    of the screen converge on one dot at the fingertip on "one point". The freeze releases during the move: rain falls again, the screen bobs
+    a centimetre, cracks crawl a little further.'
   dur_plan: 5.4
   t0: 24.0
   audio:
@@ -317,15 +800,35 @@
   lines: []
   src: 'insert, his knees under the torn coat, trembling. SFX: a creak of steel, glass ticking.'
   dur: 0.7
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: plaza_night
+  size: insert
+  camera: static
+  lens: 40
+  light: 'sodium lampposts #ffb45a warm key camera-left, cold #e8f0ff spill from the LED screen and tower camera-right, slate fill #3a4a66, rain
+    backlit'
+  cast:
+  - who: vale
+    costume: coat_torn
+    do:
+    - knees_tremble
+    face: none
+  fx:
+  - crack_under_feet
+  - dust_puff
+  - rain
+  - water_splash
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - steel_creak
+  - glass_tick
+  - stone_crunch
+  music: tension_drone
+  bg:
+  - rain_splashes_ground
+  - puddle_ripples
+  - crowd_legs_far
+  note: 'Insert: his knees under the torn coat hem, trembling; the boots sink 1 cm, the paving cracks out from the soles with small chunks and
+    dust; rain splashes on the scuffed silver boot toe.'
   dur_plan: 1.0
   t0: 25.5
 - id: c01_s018
@@ -333,15 +836,35 @@
   lines:
   - Every second of it is paid for out of his legs.
   dur: 1.69
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: plaza_night
+  size: medium
+  camera: push_in
+  lens: 35
+  light: 'sodium lampposts #ffb45a warm key camera-left, cold #e8f0ff spill from the LED screen and tower camera-right, slate fill #3a4a66, rain
+    backlit'
+  cast:
+  - who: vale
+    costume: coat_torn
+    do:
+    - one_finger_catch
+    - knees_buckle_small
+    face: strain
+  fx:
+  - crack_under_feet
+  - sweat_drop
+  - shell_ripple
+  - rain
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - steel_creak
+  - breath_strained
+  music: tension_drone
+  bg:
+  - rain_3_depths
+  - crowd_stands_moving
+  - steam_vents
+  note: 'Side medium: arm straight up, legs bent, knees give 2 cm with each heartbeat and push back; coat hem shivers; one sweat drop flies off
+    the temple. The crack ring under the boots widens.'
   dur_plan: 5.0
   t0: 26.2
   audio:
@@ -354,15 +877,32 @@
   lines:
   - Full power lasts three minutes.
   dur: 1.97
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: plaza_night
+  size: medium
+  camera: static
+  lens: 35
+  light: 'sodium lampposts #ffb45a warm key camera-left, cold #e8f0ff spill from the LED screen and tower camera-right, slate fill #3a4a66, rain
+    backlit'
+  cast:
+  - who: vale
+    costume: coat_torn
+    do:
+    - one_finger_catch
+    - tremble
+    face: strain
+  fx:
+  - chalk_timer
+  - odometer
+  - rain
+  text: chalk stopwatch 3:00 ticking down beside him
+  sfx:
+  - clock_tick_heavy
+  music: tension_drone
+  bg:
+  - rain_3_depths
+  - crowd_stands_moving
+  - news_drones_red_lights
+  note: A white chalk stopwatch draws itself beside him, "3:00" ticks to 2:59; the odometer roll on the digits.
   dur_plan: 2.5
   t0: 27.89
   audio:
@@ -375,15 +915,34 @@
   lines:
   - Then this body quits.
   dur: 1.7
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: plaza_night
+  size: close
+  camera: static
+  lens: 50
+  light: 'sodium lampposts #ffb45a warm key camera-left, cold #e8f0ff spill from the LED screen and tower camera-right, slate fill #3a4a66, rain
+    backlit'
+  cast:
+  - who: vale
+    costume: coat_torn
+    do:
+    - arm_shake
+    face: strain
+  fx:
+  - shell_flicker
+  - screen_cracks
+  - bokeh
+  - rain
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - shell_stutter
+  - glass_crack_small
+  music: tension_drone
+  bg:
+  - bokeh_city_lights
+  - rain_3_depths
+  - screen_pixels_flicker
+  note: Close on the raised hand and forearm shaking; the bubble around the hand stutters off for one frame and back; a new crack jumps across
+    the glass.
   dur_plan: 2.1
   t0: 29.86
   audio:
@@ -396,15 +955,35 @@
   lines:
   - The man who threw it is Magister Cyrus Alden, the greatest hero this city has ever had.
   dur: 4.99
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: plaza_night
+  size: wide
+  camera: pan
+  lens: 28
+  light: 'sodium lampposts #ffb45a warm key camera-left, cold #e8f0ff spill from the LED screen and tower camera-right, slate fill #3a4a66, rain
+    backlit; ivory spill from the side screens showing Alden'
+  cast:
+  - who: crowd_plaza
+    do:
+    - cheer
+    - wave_alden_sign
+    - child_on_shoulders
+    - film_phone
+    face: adoring
+  fx:
+  - rain
+  - camera_flashes
+  text: 'side screens (diegetic): Alden portrait, OUR MAGISTER; fan signs'
+  sfx:
+  - crowd_chant_far
+  - rain_heavy
+  music: tension_drone
+  bg:
+  - side_screens_playing
+  - flags_wind
+  - news_drones_red_lights
+  note: 'Pan along the upper stand: people cheering Alden even now, ivory-and-silver fan signs with laurel leaves (his own banners: the only place
+    his colours appear), a child on a parent''s shoulders; the side screens on the buildings show his portrait smiling. He is introduced by his
+    public image before we see him live.'
   dur_plan: 7.4
   t0: 31.56
   audio:
@@ -418,15 +997,41 @@
   src: 'whip-pan up the cracked screen to Alden floating above, smiling for the cameras. Drones with red recording lights circle him. SFX: drone
     whine.'
   dur: 1.4
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: plaza_night
+  size: medium
+  camera: pan
+  lens: 35
+  light: 'sodium lampposts #ffb45a warm key camera-left, cold #e8f0ff spill from the LED screen and tower camera-right, slate fill #3a4a66, rain
+    backlit; fire and ice glow on Alden''s face from his own hands'
+  cast:
+  - who: alden
+    costume: ceremonial
+    do:
+    - float
+    - smile_for_cameras
+    - elements_curl_hands
+    face: public_smile
+  fx:
+  - whip_pan
+  - zoom_blur
+  - fire
+  - ice
+  - frost_mist
+  - embers
+  - sparkle_glint
+  - live_overlay
+  text: LIVE · CITYWATCH 24 (drone overlay)
+  sfx:
+  - whoosh_whip_pan
+  - drone_whine
+  - flame_crackle_soft
+  music: tension_drone
+  bg:
+  - news_drones_red_lights
+  - rain_3_depths
+  - clouds_lightning_far
+  note: Whip-pan up the cracked screen face to Alden floating above, feet together, coat hanging still, smiling for the cameras; three news drones
+    with red recording lights circle him; the silver collar ring glints. Ends on a drone POV with the live overlay.
   dur_plan: 2.0
   t0: 36.55
 - id: c01_s023
@@ -434,15 +1039,34 @@
   lines:
   - The man holding it is Dorian Vale, the most wanted man in the city.
   dur: 2.17
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: plaza_night
+  size: medium
+  camera: push_in
+  lens: 45
+  light: 'sodium lampposts #ffb45a warm key camera-left, cold #e8f0ff spill from the LED screen and tower camera-right, slate fill #3a4a66, rain
+    backlit'
+  cast:
+  - who: vale
+    costume: coat_torn
+    do:
+    - one_finger_catch
+    - tremble
+    face: strain
+  fx:
+  - live_overlay
+  - scope_pov
+  - rain
+  text: 'drone POV: LIVE · CITYWATCH 24, red dot, lower third DORIAN VALE'
+  sfx:
+  - drone_whine
+  - lens_zoom_whirr
+  music: tension_drone
+  bg:
+  - rain_3_depths
+  - crowd_stands_moving
+  - steam_vents
+  note: 'Drone camera POV locks onto Vale under the screen: round scope frame, red recording dot, lower third "DORIAN VALE" (original channel
+    graphics).'
   dur_plan: 6.2
   t0: 37.95
   audio:
@@ -456,15 +1080,27 @@
   src: 'insert, a giant street screen over the plaza: the tall man''s handsome face, a red banner "DORIAN VALE · MOST DANGEROUS MAN ALIVE". SFX:
     a news jingle, distorted.'
   dur: 1.4
-  set: null
-  size: null
-  camera: null
-  light: null
+  set: plaza_night
+  size: insert
+  camera: static
+  lens: 50
+  light: 'sodium lampposts #ffb45a warm key camera-left, cold #e8f0ff spill from the LED screen and tower camera-right, slate fill #3a4a66, rain
+    backlit'
   cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  fx:
+  - screen_glitch
+  - rain
+  text: 'giant street screen (diegetic): DORIAN VALE · MOST DANGEROUS MAN ALIVE'
+  sfx:
+  - news_jingle_distorted
+  - rain_on_metal
+  music: tension_drone
+  bg:
+  - screen_playing
+  - rain_3_depths
+  - flags_wind
+  note: 'Insert: the giant street screen on the opposite building (a second screen of the plaza set, not the torn one): his handsome face in a
+    news frame, red banner "DORIAN VALE · MOST DANGEROUS MAN ALIVE", rain streaking past, a glitch band rolling down.'
   dur_plan: 2.0
   t0: 40.12
 - id: c01_s025
@@ -472,15 +1108,33 @@
   lines:
   - Every screen calls him a monster.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: plaza_night
+  size: wide
+  camera: pan
+  lens: 28
+  light: 'sodium lampposts #ffb45a warm key camera-left, cold #e8f0ff spill from the LED screen and tower camera-right, slate fill #3a4a66, rain
+    backlit'
+  cast:
+  - who: crowd_plaza
+    do:
+    - film_phone
+    - point
+    - shout
+    face: angry
+  fx:
+  - rain
+  - screen_glitch
+  text: 'screens (diegetic): café TV WANTED, news van monitor MONSTER, phones with his face'
+  sfx:
+  - news_jingle_distorted
+  - crowd_boo
+  music: tension_drone
+  bg:
+  - screens_playing
+  - news_van_dish_turning
+  - crowd_stands_moving
+  note: 'Pan across every screen in the plaza: the café TV behind its window, the monitors on the news van, a wall of raised phones; every one
+    shows his face.'
   dur_plan: 2.9
   t0: 41.52
   audio:
@@ -493,15 +1147,33 @@
   lines:
   - They are wrong about one thing.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: plaza_night
+  size: close
+  camera: push_in
+  lens: 50
+  light: 'sodium lampposts #ffb45a warm key camera-left, cold #e8f0ff spill from the LED screen and tower camera-right, slate fill #3a4a66, rain
+    backlit'
+  cast:
+  - who: vale
+    costume: coat_torn
+    do:
+    - one_finger_catch
+    - breathe_hard
+    face: strain
+  fx:
+  - bokeh
+  - rain
+  - sweat_drop
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - heartbeat_slow
+  - rain_heavy
+  music: tension_drone
+  bg:
+  - bokeh_city_lights
+  - rain_3_depths
+  - drone_red_light_bokeh
+  note: Slow push in on his face under the screen's glow; he breathes through his teeth.
   dur_plan: 2.9
   t0: 43.02
   audio:
@@ -514,15 +1186,31 @@
   lines:
   - Dorian Vale died nine days ago.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: plaza_night
+  size: extreme_close
+  camera: static
+  lens: 60
+  light: 'sodium lampposts #ffb45a warm key camera-left, cold #e8f0ff spill from the LED screen and tower camera-right, slate fill #3a4a66, rain
+    backlit'
+  cast:
+  - who: vale
+    costume: coat_torn
+    do:
+    - eyes_dart
+    face: strain
+  fx:
+  - eye_reflection
+  - rain
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - heartbeat_slow
+  - low_drone
+  music: tension_drone
+  bg:
+  - bokeh_city_lights
+  - rain_3_depths
+  - screen_light_flicker
+  note: 'Extreme close on his grey-green eyes: in the wet iris the reflection of the cracked screen and his own face on it.'
   dur_plan: 2.9
   t0: 44.52
   audio:
@@ -535,15 +1223,30 @@
   lines:
   - You are only wearing him.
   dur: 1.84
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: plaza_night
+  size: close
+  camera: static
+  lens: 45
+  light: 'sodium lampposts #ffb45a warm key camera-left, cold #e8f0ff spill from the LED screen and tower camera-right, slate fill #3a4a66, rain
+    backlit'
+  cast:
+  - who: vale
+    costume: coat_torn
+    do:
+    - look_at_own_hand
+    face: confusion
+  fx:
+  - bokeh
+  - rain
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - low_drone
+  music: tension_drone
+  bg:
+  - bokeh_city_lights
+  - rain_3_depths
+  - crowd_stands_moving
+  note: His eyes slide from the screen to his own raised hand, as if it belonged to someone else (Kirito's soul looking at Vale's hand).
   dur_plan: 2.5
   t0: 46.02
   audio:
@@ -556,15 +1259,38 @@
   lines:
   - 'Alden: Goodnight, Dorian.'
   dur: 1.85
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: plaza_night
+  size: close
+  camera: push_in
+  lens: 50
+  light: 'sodium lampposts #ffb45a warm key camera-left, cold #e8f0ff spill from the LED screen and tower camera-right, slate fill #3a4a66, rain
+    backlit; fire-orange and ice-cyan on his face from his hands'
+  cast:
+  - who: alden
+    costume: ceremonial
+    do:
+    - float
+    - talk_soft
+    - elements_flare
+    face: public_smile_to_flat
+  fx:
+  - fire
+  - ice
+  - frost_mist
+  - embers
+  - bokeh
   text: NINE DAYS EARLIER
-  sfx: []
-  music: null
+  sfx:
+  - flame_flare
+  - ice_crackle
+  - drone_whine
+  music: tension_drone
+  bg:
+  - news_drones_red_lights
+  - bokeh_city_lights
+  - rain_3_depths
+  note: 'Close on Alden: the public smile while he says "Goodnight,", then on "Dorian." the smile drops flat for a beat, eyes narrow; fire and
+    ice flare in both hands.'
   dur_plan: 1.2
   t0: 47.86
   audio:
@@ -578,15 +1304,38 @@
   src: 'VHS rewind with scan lines: the screen flies back onto its building, the cars fly back to their parking spaces, the rain falls up, the
     night turns to an earlier night. SFX: tape whirr.'
   dur: 1.4
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: plaza_night
+  size: wide
+  camera: static
+  lens: 20
+  light: 'sodium lampposts #ffb45a warm key camera-left, cold #e8f0ff spill from the LED screen and tower camera-right, slate fill #3a4a66, rain
+    backlit, turning to an earlier night'
+  cast:
+  - who: vale
+    costume: coat_torn
+    do:
+    - rewind_motion
+    face: strain
+  - who: alden
+    costume: ceremonial
+    do:
+    - rewind_motion
+    face: public_smile
+  fx:
+  - rewind
+  - scan_lines
+  text: 'card: NINE DAYS EARLIER'
+  sfx:
+  - tape_whirr
+  - tape_stop_clunk
+  music: rewind
+  bg:
+  - rain_falling_up
+  - cars_flying_back
+  - crowd_rewinding
+  note: 'TIME-JUMP REWIND (channel signature 2): VHS scan lines and tracking noise; everything runs backwards fast: the screen flies back onto
+    its frame, the cars drop back into their parking spaces, the trenches fill in, the rain falls up, the plaza empties, the sky turns to an earlier
+    night. Tape stop; card "NINE DAYS EARLIER" in white type.'
   dur_plan: 2.0
   t0: 49.71
 - id: c01_s031
@@ -596,15 +1345,32 @@
     at one in the morning. Kirito, in his own thin body, apron over the black top. A rack of hero capes behind him, each with a tag "TOWER ORDER".
     SFX: dryers thumping, a buzzing tube light.'
   dur: 1.4
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: laundromat_pell
+  size: insert
+  camera: static
+  lens: 45
+  light: warm buzzing tube light overhead (one tube flickers), cold blue street light through the rainy window behind, steam catching the light
+  cast:
+  - who: kirito
+    costume: apron
+    do:
+    - fold_cape
+    face: tired
+  fx:
+  - match_cut
+  - steam
+  - motes
+  text: 'tags on the rack: TOWER ORDER'
+  sfx:
+  - dryer_thump
+  - tube_light_buzz
+  music: laundromat_quiet
+  bg:
+  - dryer_drums_turning
+  - steam_from_press
+  - tube_light_flicker
+  note: 'MATCH CUT on the white cracks of the screen to the white folds of a real cape with silver trim (a tower cape: the only place silver appears
+    here), folded by Kirito''s thin black hands on the counter at 1 a.m. Behind, the rack of hero capes with "TOWER ORDER" tags.'
   dur_plan: 2.0
   t0: 51.11
 - id: c01_s032
@@ -612,15 +1378,32 @@
   lines:
   - Nine days earlier, you are twenty-two, and you fold capes.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: laundromat_pell
+  size: medium
+  camera: push_in
+  lens: 35
+  light: warm buzzing tube light overhead (one tube flickers), cold blue street light through the rainy window behind, steam catching the light
+  cast:
+  - who: kirito
+    costume: apron
+    do:
+    - fold_cape
+    - stack_cape
+    face: tired
+  fx:
+  - steam
+  - motes
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - dryer_thump
+  - tube_light_buzz
+  - rain_on_window
+  music: laundromat_quiet
+  bg:
+  - dryer_drums_turning
+  - steam_from_press
+  - car_passing_headlights
+  note: Kirito (own body, apron over the black top) folds and stacks capes at the counter; dryers tumble behind him.
   dur_plan: 4.5
   t0: 52.51
   audio:
@@ -633,15 +1416,30 @@
   lines:
   - Your laundromat cleans for the hero tower.
   dur: 1.62
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: laundromat_pell
+  size: wide
+  camera: static
+  lens: 22
+  light: warm buzzing tube light overhead (one tube flickers), cold blue street light through the rainy window behind, steam catching the light
+  cast:
+  - who: kirito
+    costume: apron
+    do:
+    - hang_cape_on_rack
+    face: neutral
+  fx:
+  - steam
+  - rain
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - dryer_thump
+  - rain_on_window
+  music: laundromat_quiet
+  bg:
+  - dryer_drums_turning
+  - tv_corner_playing
+  - rain_on_window
+  note: Wide of the laundromat; through the rainy window, far away over the rooftops, the ivory hero tower spire glows (its own colours).
   dur_plan: 3.3
   t0: 54.01
   audio:
@@ -654,15 +1452,29 @@
   lines:
   - Three hundred and twelve capes a week.
   dur: 1.99
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: laundromat_pell
+  size: medium
+  camera: pan
+  lens: 28
+  light: warm buzzing tube light overhead (one tube flickers), cold blue street light through the rainy window behind, steam catching the light
+  cast:
+  - who: kirito
+    costume: apron
+    do:
+    - push_rack
+    face: neutral
+  fx:
+  - odometer
+  text: odometer 312 over the rack; tags TOWER ORDER
+  sfx:
+  - rack_wheels_squeak
+  - odometer_tick
+  music: laundromat_quiet
+  bg:
+  - capes_swaying_on_rack
+  - dryer_drums_turning
+  - ceiling_fan
+  note: Pan along the long rack of capes as Kirito pushes it; the odometer rolls up to 312 above the rack on "Three hundred and twelve".
   dur_plan: 3.3
   t0: 55.63
   audio:
@@ -675,15 +1487,33 @@
   lines:
   - Not one hero has ever learned your name.
   dur: 2.49
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: laundromat_pell
+  size: close
+  camera: push_in
+  lens: 45
+  light: warm buzzing tube light overhead (one tube flickers), cold blue street light through the rainy window behind, steam catching the light;
+    TV flicker on his face
+  cast:
+  - who: kirito
+    costume: apron
+    do:
+    - watch_tv
+    - small_smile
+    face: wistful
+  fx:
+  - bokeh
+  - steam
+  text: 'TV (diegetic): heroes waving at a gala'
+  sfx:
+  - tv_applause_tinny
+  - dryer_thump
+  music: laundromat_quiet
+  bg:
+  - tv_corner_playing
+  - tube_light_flicker
+  - steam_from_press
+  note: 'Close on Kirito watching the corner TV: heroes in capes he cleaned wave at a gala. His apron pocket reads "PELL ST. LAUNDRY"; no name.
+    A small tired smile.'
   dur_plan: 3.7
   t0: 57.62
   audio:
@@ -697,15 +1527,33 @@
   src: 'wide, the empty night street, rain. Kirito walks home with earbuds in, hood up, and turns into an alley behind a bakery. Steam from a
     grate, a flickering sign. SFX: rain, distant sirens.'
   dur: 1.4
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: street_night
+  size: wide
+  camera: static
+  lens: 24
+  light: 'sodium street lamps #ffb45a in a row, wet asphalt reflections, cold blue shop-window spill, rain backlit'
+  cast:
+  - who: kirito
+    costume: walk_home
+    do:
+    - walk_hands_in_pockets
+    - turn_into_alley
+    face: tired
+  fx:
+  - rain
+  - steam
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - rain_medium
+  - sirens_far
+  - footsteps_wet
+  music: alley_tension
+  bg:
+  - rain_3_depths
+  - steam_from_grate
+  - car_crossing_far
+  note: 'Wide, empty night street in the rain. Kirito walks home, earbuds in (white cables swinging), and turns into the alley behind the bakery:
+    steam from a grate, a flickering bakery sign. Hood up, as the script says (user, 2026-12-19; bible 2.2 walk_home).'
   dur_plan: 2.0
   t0: 60.11
 - id: c01_s037
@@ -713,15 +1561,33 @@
   lines:
   - You take the short way home, through the alley.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: alley_bakery
+  size: medium
+  camera: track
+  lens: 28
+  light: one sodium lamp over the bakery door, flickering pink-warm bakery sign, cold slate fill from the street mouth, wet brick reflections
+  cast:
+  - who: kirito
+    costume: walk_home
+    do:
+    - walk
+    - step_over_puddle
+    face: neutral
+  fx:
+  - rain
+  - steam
+  - water_splash
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - rain_medium
+  - footsteps_wet
+  - sign_buzz
+  music: alley_tension
+  bg:
+  - bakery_sign_flicker
+  - cat_on_bin
+  - pipe_drip
+  note: Track behind Kirito into the alley; puddles, fire escape, bin bags; a cat on a bin turns its head.
   dur_plan: 4.1
   t0: 61.51
   audio:
@@ -735,15 +1601,34 @@
   src: 'slow dolly in. A man sits against a dumpster in the rain: handsome, a long dark coat, a split lip. Grey light leaks from his eyes like
     smoke and fades. SFX: a low electric crackle.'
   dur: 1.4
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: alley_bakery
+  size: medium
+  camera: push_in
+  lens: 35
+  light: one sodium lamp over the bakery door, flickering pink-warm bakery sign, cold slate fill from the street mouth, wet brick reflections;
+    grey light from his eyes
+  cast:
+  - who: vale
+    costume: coat
+    do:
+    - sit_slumped
+    - breathe_weak
+    face: pain
+  fx:
+  - grey_soul_smoke
+  - rain
+  - steam
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - electric_crackle_low
+  - rain_medium
+  music: alley_tension
+  bg:
+  - rain_3_depths
+  - steam_from_grate
+  - bakery_sign_flicker
+  note: 'Slow dolly in: a man sits against the dumpster in a puddle: handsome, the long dark coat (whole, wet), a split lip line. Grey light leaks
+    from his eyes like smoke and fades.'
   dur_plan: 2.0
   t0: 63.01
 - id: c01_s039
@@ -751,15 +1636,38 @@
   lines:
   - A man in a coat worth more than your building is sitting in a puddle.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: alley_bakery
+  size: medium
+  camera: static
+  lens: 32
+  light: one sodium lamp over the bakery door, flickering pink-warm bakery sign, cold slate fill from the street mouth, wet brick reflections
+  cast:
+  - who: kirito
+    costume: walk_home
+    do:
+    - stop
+    - pull_earbud
+    face: unsure
+  - who: vale
+    costume: coat
+    do:
+    - sit_slumped
+    - breathe_weak
+    face: pain
+  fx:
+  - rain
+  - steam
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - rain_medium
+  - pipe_drip
+  music: alley_tension
+  bg:
+  - rain_3_depths
+  - bakery_sign_flicker
+  - cat_on_bin
+  note: 'Two-shot from the side (heads apart): Kirito stops, pulls out an earbud; the man in the puddle, the wine lining of the coat soaking in
+    the water.'
   dur_plan: 6.6
   t0: 64.41
   audio:
@@ -772,15 +1680,31 @@
   lines:
   - Grey light is leaking out of his eyes.
   dur: 1.67
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: alley_bakery
+  size: close
+  camera: push_in
+  lens: 50
+  light: one sodium lamp over the bakery door, flickering pink-warm bakery sign, cold slate fill from the street mouth, wet brick reflections;
+    grey light from his eyes
+  cast:
+  - who: vale
+    costume: coat
+    do:
+    - head_loll
+    face: pain
+  fx:
+  - grey_soul_smoke
+  - rain
+  - bokeh
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - electric_crackle_low
+  music: alley_tension
+  bg:
+  - bokeh_alley_lights
+  - rain_3_depths
+  - steam_from_grate
+  note: 'Close on his face: grey smoke-light drifts out of his eyes and fades.'
   dur_plan: 3.7
   t0: 65.91
   audio:
@@ -793,15 +1717,29 @@
   lines:
   - You have seen drunk men before.
   dur: 1.67
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: alley_bakery
+  size: close
+  camera: static
+  lens: 45
+  light: one sodium lamp over the bakery door, flickering pink-warm bakery sign, cold slate fill from the street mouth, wet brick reflections
+  cast:
+  - who: kirito
+    costume: walk_home
+    do:
+    - hesitate
+    face: unsure
+  fx:
+  - rain
+  - bokeh
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - rain_medium
+  music: alley_tension
+  bg:
+  - bokeh_alley_lights
+  - rain_3_depths
+  - bakery_sign_flicker
+  note: 'Reaction close: Kirito hesitates, half-turned to go.'
   dur_plan: 2.9
   t0: 67.58
   audio:
@@ -814,15 +1752,26 @@
   lines:
   - This is not that.
   dur: 1.66
-  set: null
-  size: null
-  camera: null
-  light: null
+  set: alley_bakery
+  size: insert
+  camera: static
+  lens: 45
+  light: one sodium lamp over the bakery door, flickering pink-warm bakery sign, cold slate fill from the street mouth, wet brick reflections
   cast: []
-  fx: []
+  fx:
+  - lift
+  - hanging_drops
+  - rain
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - glass_bottle_rattle
+  - gravity_hum_low
+  music: alley_tension
+  bg:
+  - puddle_ripples
+  - rain_3_depths
+  - steam_from_grate
+  note: 'Insert: a glass bottle beside the man lifts a centimetre and wobbles; beads of water rise off the puddle surface. Not drunk.'
   dur_plan: 2.1
   t0: 69.25
   audio:
@@ -835,15 +1784,39 @@
   lines:
   - 'Kirito: Hey. Hey. I''m calling an ambulance.'
   dur: 3.86
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: alley_bakery
+  size: medium
+  camera: static
+  lens: 35
+  light: one sodium lamp over the bakery door, flickering pink-warm bakery sign, cold slate fill from the street mouth, wet brick reflections;
+    phone screen light on his face
+  cast:
+  - who: kirito
+    costume: walk_home
+    do:
+    - crouch
+    - phone_out
+    - talk
+    face: worried
+  - who: vale
+    costume: coat
+    do:
+    - sit_slumped
+    - eyes_open
+    face: pain
+  fx:
+  - rain
+  - steam
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - rain_medium
+  - phone_unlock
+  music: alley_tension
+  bg:
+  - rain_3_depths
+  - bakery_sign_flicker
+  - pipe_drip
+  note: 'Kirito crouches beside him, phone out, screen light on his face: "Hey. Hey. I''m calling an ambulance."'
   dur_plan: 2.9
   t0: 70.91
   audio:
@@ -865,15 +1838,39 @@
   src: 'the man grabs Kirito''s wrist. Every puddle in the alley lifts into hanging drops; the dumpster lid floats up an inch. Their faces lit
     by the hovering water. SFX: a deep hum, glass bottles rattling.'
   dur: 1.4
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: alley_bakery
+  size: medium
+  camera: push_in
+  lens: 35
+  light: 'light from the hovering water: cool reflections on both faces; sodium lamp above'
+  cast:
+  - who: vale
+    costume: coat
+    do:
+    - grab_wrist
+    face: urgent
+  - who: kirito
+    costume: walk_home
+    do:
+    - flinch
+    - held_by_wrist
+    face: shock
+  fx:
+  - hanging_drops
+  - lift
+  - water_rise
+  - rain
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - gravity_hum_deep
+  - glass_bottles_rattle
+  music: alley_tension
+  bg:
+  - dumpster_lid_floating
+  - hanging_drops_slow_spin
+  - bakery_sign_flicker
+  note: The man grabs Kirito's wrist (declared contact, his hand on top, in light). Every puddle in the alley lifts into hanging drops; the dumpster
+    lid floats up an inch; their faces lit by the hovering water.
   dur_plan: 2.0
   t0: 74.77
 - id: c01_s045
@@ -881,15 +1878,31 @@
   lines:
   - 'Vale: He said goodnight.'
   dur: 1.86
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: alley_bakery
+  size: close
+  camera: static
+  lens: 50
+  light: reflections of the hanging drops on his face; sodium above
+  cast:
+  - who: vale
+    costume: coat
+    do:
+    - whisper
+    face: urgent
+  fx:
+  - hanging_drops
+  - grey_soul_smoke
+  - bokeh
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - gravity_hum_deep
+  - whisper_close
+  music: alley_tension
+  bg:
+  - hanging_drops_slow_spin
+  - bokeh_alley_lights
+  - steam_from_grate
+  note: 'Close: he whispers "He said goodnight." through the hanging drops; grey light in his eyes. Plant of the "goodnight" anchor.'
   dur_plan: 1.6
   t0: 76.17
   audio:
@@ -903,15 +1916,41 @@
   src: 'the drops fall all at once. Splash. Kirito runs to the street with the phone up, waving at headlights. Behind him, unseen, the man scribbles
     on a scrap of paper with a shaking hand. SFX: a big splash, a car horn.'
   dur: 1.4
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: alley_bakery
+  size: wide
+  camera: static
+  lens: 24
+  light: one sodium lamp over the bakery door, flickering pink-warm bakery sign, cold slate fill from the street mouth, wet brick reflections;
+    headlights sweeping the alley mouth
+  cast:
+  - who: kirito
+    costume: walk_home
+    do:
+    - run
+    - phone_up
+    - wave_arms
+    face: panic
+  - who: vale
+    costume: coat
+    do:
+    - write_note
+    face: pain
+  fx:
+  - water_splash
+  - rain
+  - headlight_sweep
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - splash_big
+  - car_horn
+  - footsteps_running_wet
+  music: alley_tension
+  bg:
+  - rain_3_depths
+  - headlights_street
+  - steam_from_grate
+  note: 'The drops fall all at once: splash. Kirito runs toward the camera to the street, phone up, waving at headlights. Behind him, small and
+    unseen by him, the man scribbles on a scrap of paper with a shaking hand.'
   dur_plan: 2.0
   t0: 78.03
 - id: c01_s047
@@ -919,15 +1958,33 @@
   lines:
   - The ambulance takes four minutes.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
+  set: street_night
+  size: medium
+  camera: static
+  lens: 35
+  light: 'sodium street lamps #ffb45a in a row, wet asphalt reflections, cold blue shop-window spill, rain backlit; headlight sweeps'
+  cast:
+  - who: kirito
+    costume: walk_home
+    do:
+    - wave_arms
+    - check_phone
+    face: worried
+  fx:
+  - odometer
+  - rain
+  - headlight_sweep
+  text: odometer 4 MIN (on the phone call timer)
+  sfx:
+  - cars_passing_wet
+  - odometer_tick
+  - rain_medium
+  music: alley_tension
+  bg:
+  - cars_passing
+  - rain_3_depths
+  - traffic_light_changing
+  note: 'At the kerb: Kirito waves, cars hiss past; the call timer on his phone rolls to 4:00 (odometer) on "four minutes".'
   dur_plan: 2.5
   t0: 79.43
   audio:
@@ -940,15 +1997,33 @@
   lines: []
   src: 'Kirito comes back into the alley. Only the puddle and two black tyre marks. Red tail lights vanish around the corner. SFX: an engine fading.'
   dur: 1.05
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: alley_bakery
+  size: wide
+  camera: static
+  lens: 24
+  light: one sodium lamp over the bakery door, flickering pink-warm bakery sign, cold slate fill from the street mouth, wet brick reflections;
+    red tail lights at the far end
+  cast:
+  - who: kirito
+    costume: walk_home
+    do:
+    - walk_back
+    - stop
+    face: shock
+  fx:
+  - tail_lights
+  - rain
+  - steam
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - engine_fading
+  - rain_medium
+  music: alley_tension
+  bg:
+  - tail_lights_vanishing
+  - rain_3_depths
+  - steam_from_grate
+  note: 'Kirito comes back into the alley: only the puddle and two black tyre marks; red tail lights vanish around the far corner.'
   dur_plan: 1.5
   t0: 80.93
 - id: c01_s049
@@ -956,15 +2031,33 @@
   lines:
   - When you come back, the alley is empty.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
+  set: alley_bakery
+  size: wide
+  camera: push_in
+  lens: 28
+  light: one sodium lamp over the bakery door, flickering pink-warm bakery sign, cold slate fill from the street mouth, wet brick reflections
+  cast:
+  - who: kirito
+    costume: walk_home
+    do:
+    - stand_still
+    - look_around
+    face: lost
+  fx:
+  - rain
+  - steam
   text: null
-  sfx: []
-  music: null
+  sfx:
+  - rain_medium
+  - pipe_drip
+  - sign_buzz
+  music: alley_tension_end
+  bg:
+  - rain_3_depths
+  - bakery_sign_flicker
+  - cat_on_bin
+  note: 'Hold: the empty alley, the dumpster lid settled, the puddle still rippling; Kirito small at the alley mouth. End of chunk on a quiet
+    image.'
   dur_plan: 3.7
   t0: 81.98
   audio:
