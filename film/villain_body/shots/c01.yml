@@ -43,7 +43,7 @@
   - stone_grind_long
   - rain_heavy
   - crowd_roar_far
-  music: cold_open_hit
+  music: fight_drums_start
   bg: &id001
   - rain_3_depths
   - crowd_stands_moving
@@ -101,7 +101,7 @@
   - rain_heavy
   - drone_whine_far
   - odometer_tick
-  music: cold_open_hit
+  music: fight_drums_start
   bg: *id001
   note: 'Crane up and back from behind a drone (drone in the foreground, red light, frame corners of the live overlay): the whole plaza, layered
     stands packed to the top rows, the tower block with the giant screen on the right, the stage, the fountain, the two trenches leading to Vale
@@ -141,7 +141,7 @@
   sfx:
   - gravity_hum_deep
   - car_suspension_creak
-  music: cold_open_hit
+  music: fight_drums_start
   bg:
   - rain_3_depths
   - crowd_stands_moving
@@ -181,7 +181,7 @@
   - thunder_crack
   - metal_shear
   - whoosh_heavy
-  music: cold_open_hit
+  music: fight_drums_start
   bg:
   - rain_3_depths
   - crowd_stands_moving
@@ -220,7 +220,7 @@
   - metal_crash
   - glass_scatter
   - car_alarm
-  music: cold_open_hit
+  music: fight_drums_start
   bg: *id001
   note: 'Slow motion then snap to speed: a car half tumbles past the lens (left to right, foreground), the other halves smash into the paving
     and skid, sparks; Vale small in the middle lowering his hand, coat flaring in the wind of the passing metal.'
@@ -261,7 +261,7 @@
   sfx:
   - flame_roar
   - whoosh_dive
-  music: cold_open_hit
+  music: fight_drums_start
   bg:
   - rain_streaks_horizontal
   - blurred_plaza_lights
@@ -307,7 +307,7 @@
   sfx:
   - punch_fire_impact
   - shell_wobble_hum
-  music: cold_open_hit
+  music: fight_drums_start
   bg:
   - rain_3_depths
   - crowd_stands_moving
@@ -355,7 +355,7 @@
   - splash_big_cut_silence
   - fountain_running
   - crowd_gasp
-  music: cold_open_hit
+  music: fight_drums_start
   bg: *id001
   note: 'Vale flies through the fountain basin; the water he tears through hangs behind him in a curved sheet (slow motion, drops glinting), then
     snaps back to speed as he lands and rolls on the far side (dust ring, water spray). Rack to Alden floating above: fire, ice and lightning
@@ -403,7 +403,7 @@
   - sparks_crackle
   - wind_roar
   - stone_grind
-  music: cold_open_hit
+  music: fight_drums_start
   bg:
   - rain_3_depths
   - crowd_stands_moving
@@ -448,7 +448,7 @@
   - wind_roar
   - steel_groan
   - crowd_rising_scream
-  music: cold_open_hit
+  music: fight_drums_start
   bg: *id001
   note: 'Over the crowd''s heads (foreground silhouettes with raised phones): Alden floats up from the wall with the 20 x 11 m screen held overhead
     on a cushion of wind, tiny under it. Rain bends around the screen edges.'
@@ -483,7 +483,7 @@
   text: 'on the LED screen (diegetic): Vale''s face, red banner WANTED'
   sfx:
   - whoosh_rising_huge
-  music: cold_open_hit
+  music: fight_drums_start
   bg:
   - rain_3_depths
   - news_drones_red_lights
@@ -525,7 +525,7 @@
   sfx:
   - whoosh_rising
   - screams_crowd
-  music: cold_open_hit
+  music: fight_drums_start
   bg:
   - rain_3_depths
   - crowd_stands_moving
@@ -566,7 +566,7 @@
   sfx:
   - screams_crowd
   - whoosh_rising
-  music: cold_open_hit
+  music: fight_drums_start
   bg: *id001
   note: 'From the screen''s side: Vale in the middle ground, and right behind him the packed lower stand: people ducking, a parent covering a
     child, phones dropping. The screen''s shadow sweeps over all of them.'
@@ -603,7 +603,7 @@
   sfx:
   - heartbeat_single
   - whoosh_rising
-  music: cold_open_hit
+  music: fight_drums_start
   bg:
   - bokeh_city_lights
   - rain_3_depths
@@ -697,7 +697,7 @@
   sfx:
   - silence_room_tone
   - odometer_tick
-  music: tension_drone
+  music: dread_drone_rising
   bg:
   - rain_hanging
   - drifting_particles_frozen
@@ -738,7 +738,7 @@
   sfx:
   - glass_tick
   - silence_room_tone
-  music: tension_drone
+  music: dread_drone_rising
   bg:
   - rain_hanging
   - screen_pixels_flicker
@@ -780,7 +780,7 @@
   - steel_creak
   - glass_tick
   - rain_resumes
-  music: tension_drone
+  music: dread_drone_rising
   bg:
   - rain_3_depths
   - crowd_stands_moving
@@ -822,7 +822,7 @@
   - steel_creak
   - glass_tick
   - stone_crunch
-  music: tension_drone
+  music: dread_drone_rising
   bg:
   - rain_splashes_ground
   - puddle_ripples
@@ -858,7 +858,7 @@
   sfx:
   - steel_creak
   - breath_strained
-  music: tension_drone
+  music: dread_drone_rising
   bg:
   - rain_3_depths
   - crowd_stands_moving
@@ -897,7 +897,7 @@
   text: chalk stopwatch 3:00 ticking down beside him
   sfx:
   - clock_tick_heavy
-  music: tension_drone
+  music: dread_drone_rising
   bg:
   - rain_3_depths
   - crowd_stands_moving
@@ -936,7 +936,7 @@
   sfx:
   - shell_stutter
   - glass_crack_small
-  music: tension_drone
+  music: dread_drone_rising
   bg:
   - bokeh_city_lights
   - rain_3_depths
@@ -976,7 +976,7 @@
   sfx:
   - crowd_chant_far
   - rain_heavy
-  music: tension_drone
+  music: dread_drone_rising
   bg:
   - side_screens_playing
   - flags_wind
@@ -1025,7 +1025,7 @@
   - whoosh_whip_pan
   - drone_whine
   - flame_crackle_soft
-  music: tension_drone
+  music: dread_drone_rising
   bg:
   - news_drones_red_lights
   - rain_3_depths
@@ -1060,7 +1060,7 @@
   sfx:
   - drone_whine
   - lens_zoom_whirr
-  music: tension_drone
+  music: dread_drone_rising
   bg:
   - rain_3_depths
   - crowd_stands_moving
@@ -1094,7 +1094,7 @@
   sfx:
   - news_jingle_distorted
   - rain_on_metal
-  music: tension_drone
+  music: dread_drone_rising
   bg:
   - screen_playing
   - rain_3_depths
@@ -1128,7 +1128,7 @@
   sfx:
   - news_jingle_distorted
   - crowd_boo
-  music: tension_drone
+  music: dread_drone_rising
   bg:
   - screens_playing
   - news_van_dish_turning
@@ -1168,7 +1168,7 @@
   sfx:
   - heartbeat_slow
   - rain_heavy
-  music: tension_drone
+  music: dread_drone_rising
   bg:
   - bokeh_city_lights
   - rain_3_depths
@@ -1205,7 +1205,7 @@
   sfx:
   - heartbeat_slow
   - low_drone
-  music: tension_drone
+  music: dread_drone_rising
   bg:
   - bokeh_city_lights
   - rain_3_depths
@@ -1241,7 +1241,7 @@
   text: null
   sfx:
   - low_drone
-  music: tension_drone
+  music: dread_drone_rising
   bg:
   - bokeh_city_lights
   - rain_3_depths
@@ -1284,7 +1284,7 @@
   - flame_flare
   - ice_crackle
   - drone_whine
-  music: tension_drone
+  music: dread_drone_rising
   bg:
   - news_drones_red_lights
   - bokeh_city_lights
@@ -1328,7 +1328,7 @@
   sfx:
   - tape_whirr
   - tape_stop_clunk
-  music: rewind
+  music: null
   bg:
   - rain_falling_up
   - cars_flying_back
