@@ -30,6 +30,7 @@ node studio/render.cjs <scene> --qa      # collision/camera QA JSON; exit 1 on f
 | `qa.js` | `sweep(...)` → `BODY_IN_SOLID`, `BODY_IN_BODY`, `FLOOR`, `CAM` |
 | `cast/hero.js` | `createHero(parent,{tone:'black', body:'slim'|default, face:'D', …})` → `pose(P,world)`; the pose clears limbs from solids (root push, knee/elbow swing, sole lift) |
 | `cast/poses.js`, `cast/gait.js` | `stand`, `aimHead`, `blendPose`; `pathThrough`, `travel`, `walk` (planted feet), `strikes` |
+| `cast/human.js` | realistic human cast on the hero rig: `createVale(parent,{torn})` (Dorian Vale's body, 1.93 m, long coat, wine lining) and `createAlden(parent)` (1.88 m, ivory coat, sash, half cape). Own head shape with live expressions (`face`: shock, smile, sad, angry, squint, talk, pain, strain, confused, calm, cold, frown, split, look), hair shells, a coat skirt that drapes over the posed legs every frame (front split, back vent, floor pooling), hands with per-finger curl (`curl:[thumb,index,middle,ring,little]`, `spin`). Extra pose fields: `coat:{swing,flutter}`. Sheet: `scenes/vb_sheet.js` |
 | `cast/goldhero.js`, `cast/sculpt.js` | golden superhero: real 3D sculpted head with ink strokes on it, cape |
 | `cast/toon.js` | `cel` material, faces, `LIGHT` (key, scene rim), `finish` (ink hulls), `lightFrame` |
 | `sets/rooms.js` | `room(scene,world,{type:'apartment'|'warehouse',seed,time})` → furnished set with every solid registered, `anchors`, `walkable`, `update(t)` (needs `shadows:true`) |
