@@ -12,8 +12,8 @@ What the studio needs before c01 can be animated, compared with what `engines/de
 
 ## Characters (each a full 3D build, bible §2)
 - `vale`: costume `coat_torn` (cold open) and `coat` (alley, whole, wet). Hero detail: the hand and the long index finger (s015 insert at 0.4 m).
-- `alden`: costume `ceremonial`. Float pose (feet together, coat hanging still), wall-landing pose (s007, body at 90°).
-- `kirito`: own body, costumes `apron` (laundromat) and `walk_home` (earbuds). **Open:** the 2D Kirito file is not on this branch (bible §2.2); the script's "hood up" in s036 needs a hood the bible does not give him.
+- `alden`: costume `ceremonial` with the ivory half cape (user, 2026-12-19; bible §2.3). Float pose (feet together, coat hanging still), wall-landing pose (s007, body at 90°).
+- `kirito`: own body, costumes `apron` (laundromat) and `walk_home` (earbuds). 2D Kirito: `studio/scenes/lance/hero417.js` + `hero.mjs` + `rig.mjs` (user, 2026-12-19). `walk_home` = black hooded top, hood up (user: follow the script).
 - `crowd_plaza`: ≥ 12 distinct 3D extras for the near rows; far rows as the set's placeholder figures.
 
 ## Props

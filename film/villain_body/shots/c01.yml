@@ -1363,7 +1363,7 @@
   - steam_from_grate
   - car_crossing_far
   note: 'Wide, empty night street in the rain. Kirito walks home, earbuds in (white cables swinging), and turns into the alley behind the bakery:
-    steam from a grate, a flickering bakery sign. OPEN: the script says "hood up" but bible 2.2 gives him no hood: decide hood or no hood (lead/user).'
+    steam from a grate, a flickering bakery sign. Hood up, as the script says (user, 2026-12-19; bible 2.2 walk_home).'
 - id: c01_s037
   kind: narrator
   lines:
