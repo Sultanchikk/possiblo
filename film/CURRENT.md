@@ -30,12 +30,7 @@ State (2026-12-16): script, voices (narrator runs on, `tools/tighten_narration.p
 ## Next films (pre-production; production sessions ignore these)
 | Title | Folder | Genre | State |
 |---|---|---|---|
-| What If You Were the Strongest but Pretended to Be the Weakest? | `film/hidden_strength/` | action_saga | pre-production: script and voices (started 2026-12-10) |
+| What If You Woke Up in the Body of the World's Most Dangerous Villain? | `film/villain_body/` | action_saga | script done 2026-12-19 (`script.md`, lint clean, 1 critic round), production bible `shots/BIBLE.md`; next: user approves Vale and Alden designs, then TTS sheets and voices |
 
 ## Past films
-| Title | Where | State |
-|---|---|---|
-| What If Everyone Had a Visible Loyalty Meter? | `film/loyalty_meter/` | paused |
-| What If You Could Absorb Any Material You Touch? | `film/absorb_touch/` | finished 2026-12-11: all 13 chunks rendered, full film assembled |
-| What If You Boxed Blindfolded for 5 Years? | `film/blindfold_boxing/` | closed (user 2026-12-11: a past film) |
-| What If You Trained at the Bottom of the Mariana Trench for 10 Years? | `film/Mariana_Trench_script.md`, `film/Trench_TTS/`, `film/lines/`, `film/renders/`, `tasks/c2–c8.md`, `deliver/` | dropped (the studio moved to the 2D+3D style); the cloud team's work is in git branch `archive/mariana` |
+Removed from the branch on 2026-12-19 at the user's request (loyalty_meter, absorb_touch, blindfold_boxing, hidden_strength); their files stay in git history. Mariana Trench: branch `archive/mariana`.

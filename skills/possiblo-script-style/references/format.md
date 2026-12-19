@@ -1,6 +1,6 @@
 # Script format (the lint and the animation pipeline read it, so keep it exact)
 
-The house example is `film/blindfold_boxing/script.md` in the possiblo_cloud repo: a full film that passes the lint. Every film lives in its own folder `film/<slug>/` (`script.md`, `tts.md`, `shots/`), created by `tools/new_film.py`. That tool also updates `film/CURRENT.md`, the only file that names the current film.
+The house example is `film/villain_body/script.md`: a full film script that passes the lint. Every film lives in its own folder `film/<slug>/` (`script.md`, `tts.md`, `shots/`), created by `tools/new_film.py`. That tool also updates `film/CURRENT.md`, the only file that names the current film.
 
 ## Header (top of the file)
 ```

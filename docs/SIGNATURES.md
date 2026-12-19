@@ -17,7 +17,7 @@ Every Possiblo film uses **all** of the channel devices below, so the channel is
 ## A film's special device (sometimes)
 - Only when the topic gives a natural one (a sense, a power, a count). Write it in the film's `shots/BIBLE.md` as "Special device", with its growth curve over the film.
 - Ask the user before the first build of a new special device.
-- Past and current: sonar (the blindfold fight film), touch count (`film/absorb_touch/`).
+- Past and current: sonar (the blindfold fight film), touch count (an earlier film).
 
 ## Rules
 - The shot designer places the channel devices in the shot tables (`fx:` names: `title_stamp`, `rewind`, `sticker_fact`, `odometer`, `control_room`, `blueprint`, `thermal`, `paper_flap`, `end_card`, plus the action set). The lint lists them as NEW until the engine has them; build them once in the studio (`engines/descent/studio/fx/`) and reuse them in every film.
