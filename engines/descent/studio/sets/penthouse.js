@@ -12,6 +12,7 @@ import {v,rng,noise1,smooth} from '../core.js'
 import {kit} from './kit.js'
 import {toon,paint,TEX,blotch,speckle,edge} from './toon.js'
 import {facade} from './plaza.js'
+import {building} from './buildings.js'
 const emit=(c,i=1)=>new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),toneMapped:false})
 const marble=seed=>paint(1024,1024,seed,(g,w,h,r)=>{g.fillStyle='#e9e6e0';g.fillRect(0,0,w,h);blotch(g,w,h,r,20,'#c9c2b8',.25,40,180)
  for(let i=0;i<26;i++){g.strokeStyle=`rgba(120,110,100,${.15+.25*r()})`;g.lineWidth=.6+r()*2;g.beginPath();let x=r()*w,y=r()*h,a=r()*6;g.moveTo(x,y);for(let k=0;k<30;k++){a+=(r()-.5)*.5;x+=Math.cos(a)*14;y+=Math.sin(a)*14;g.lineTo(x,y)}g.stroke()}
@@ -44,10 +45,10 @@ export function penthouse(scene,world,opts={}){
  const sky=K.mesh(new T.PlaneGeometry(900,320),new T.MeshBasicMaterial({map:dawnSky(o.seed+4),fog:false}),v(0,40,420),{rot:[0,Math.PI,0],cast:false})
  const clouds=[0,1].map(i=>{const t=cloudTex(o.seed+5+i);t.wrapS=T.RepeatWrapping;const m=K.mesh(new T.PlaneGeometry(800,120),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,fog:false}),v(0,60+i*40,380-i*30),{rot:[0,Math.PI,0],cast:false});return {m,t,sp:.004+.003*i}})
  const glow=facade(o.seed+6,'#000','glow',.12)
- const city=(n,r0,r1,h0,h1,col,haze,seed)=>{const rr=rng(seed);for(let i=0;i<n;i++){const x=(rr()-.5)*r1*2.2,z=r0+rr()*(r1-r0),w=8+rr()*22,h=h0+rr()*(h1-h0),y=-190+h/2
-  const m=new T.Mesh(new T.BoxGeometry(w,h,w),new T.MeshToonMaterial({color:new T.Color(col).lerp(new T.Color('#e8c8c0'),haze)}));m.position.set(x,y,z);root.add(m)
-  const wn=new T.Mesh(new T.PlaneGeometry(w*.9,h*.95),new T.MeshBasicMaterial({map:glow,transparent:true,opacity:.35*(1-haze),blending:T.AdditiveBlending,depthWrite:false}));wn.position.set(x,y,z-w/2-.05);wn.rotation.y=Math.PI;root.add(wn)}}
- city(14,40,110,120,210,'#3a3f52',.15,o.seed+7);city(40,120,260,80,190,'#4a4e66',.45,o.seed+8);city(60,260,400,60,160,'#6a6a86',.75,o.seed+9)
+ // the city 190 m below: real buildings in far mode (dawn: windows mostly dark, some lit), three depths
+ const blds=[],city=(n,r0,r1,h0,h1,seed)=>{const rr=rng(seed);for(let i=0;i<n;i++){const x=(rr()-.5)*r1*2.2,z=r0+rr()*(r1-r0),w=10+rr()*22,d=10+rr()*20,h=h0+rr()*(h1-h0)
+  blds.push(building(root,null,{min:v(x-w/2,-190,z-d/2),max:v(x+w/2,-190+h,z+d/2),faces:['-z',x>0?'-x':'+x'],seed:seed+i,style:['glass','concrete','stone','brick'][i%4],mode:'far',night:false,lit:.12,crown:rr()<.25}))}}
+ city(14,40,110,120,210,o.seed+7);city(36,120,260,80,190,o.seed+8);city(50,260,400,60,160,o.seed+9)
  K.mesh(new T.PlaneGeometry(1000,500),new T.MeshBasicMaterial({color:'#8a8aa6',transparent:true,opacity:.35,depthWrite:false}),v(0,-150,220),{rot:[-Math.PI/2,0,0],cast:false})
  // traffic streams far below: two lines of light dots moving
  const NT=160,tr=new T.InstancedMesh(new T.SphereGeometry(.6,6,4),emit('#fff2d0',1.8),NT),tr2=new T.InstancedMesh(new T.SphereGeometry(.6,6,4),emit('#ff4a3a',1.6),NT);for(const m of[tr,tr2]){m.frustumCulled=false;root.add(m)}
@@ -99,6 +100,7 @@ export function penthouse(scene,world,opts={}){
   const M=new T.Matrix4()
   for(let i=0;i<NT;i++){const lane=i%2,u=((t*.02*(1+(i%7)*.1)+i/NT)%1),x=-300+600*(lane?1-u:u);M.makeTranslation(x,-188,90+(i%5)*20+lane*6);(lane?tr2:tr).setMatrixAt(i,M)}
   tr.instanceMatrix.needsUpdate=tr2.instanceMatrix.needsUpdate=true
+  for(const b of blds)b.update(t)
   heli.position.set(-120+t*6,-20+3*Math.sin(t*.5),160);rot.rotation.y=t*25;hl.visible=Math.sin(t*4)>0
   strip.material.color.set('#ffd9a8').multiplyScalar(1.5*(1+.02*noise1(t*9,3)))
  }

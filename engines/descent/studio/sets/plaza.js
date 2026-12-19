@@ -14,6 +14,7 @@ import {toon,paint,speckle,blotch,scratches,edge} from './toon.js'
 import * as FX from '../fx/toonfx.js'
 import {createExtra,crowdLOD,EXTRA_PRESETS} from '../cast/extras.js'
 import {vehicle} from './vehicles.js'
+import {building} from './buildings.js'
 
 export const PZ={X0:-36,X1:30,Z0:-26,Z1:22,TOWER_Z:-36,STREET:[-34,-26],STAND_Z:22,SCREEN:{w:20,h:11,y:20,x:0},FOUNTAIN:v(0,0,-4)}
 const SODIUM='#ffb45a',COLD='#e8f0ff'
@@ -133,12 +134,13 @@ export function plaza(scene,world,opts={}){
  const TZ=PZ.TOWER_Z,towerMap=facade(o.seed+3,'#2c3448','map',.2),towerGlow=facade(o.seed+3,'#2c3448','glow',.2)
  for(const t of[towerMap,towerGlow])t.repeat.set(1,1)
  const towerM=toon({map:towerMap,emissiveMap:towerGlow,emissive:'#ffffff',emissiveIntensity:.6})
- K.arch('tower','wall',v(-24,0,TZ-24),v(24,74,TZ),towerM,12,24,{blocksCamera:true})
+ const blds=[]
+ blds.push(building(root,world,{id:'tower',min:v(-24,0,TZ-24),max:v(24,74,TZ),faces:['+z','-x','+x'],seed:o.seed+3,style:'concrete',base:5.2,floorH:3.4,night:true,lit:.22}))
  // screen recess (the scar left when the screen is torn off) + cable conduits + mounting brackets
  const {w:SW,h:SH,y:SY,x:SX}=PZ.SCREEN
- K.box([SW+1.2,SH+1.2,.12],toon({color:'#151821'}),v(SX,SY,TZ+.06),{cast:false})
- for(let i=0;i<6;i++)K.box([.18,SH,.16],toon({color:'#2a2f3c'}),v(SX-SW/2+2+i*3.2,SY,TZ+.14),{cast:false})
- const brackets=[];for(const bx of[-SW/2+1,-SW/4,0,SW/4,SW/2-1])for(const by of[SY-SH/2+.8,SY+SH/2-.8])brackets.push(K.box([.6,.6,.5],steelM,v(SX+bx,by,TZ+.25),{cast:false}))
+ K.box([SW+1.2,SH+1.2,.36],toon({color:'#151821'}),v(SX,SY,TZ+.18),{cast:false})
+ for(let i=0;i<6;i++)K.box([.18,SH,.16],toon({color:'#2a2f3c'}),v(SX-SW/2+2+i*3.2,SY,TZ+.42),{cast:false})
+ const brackets=[];for(const bx of[-SW/2+1,-SW/4,0,SW/4,SW/2-1])for(const by of[SY-SH/2+.8,SY+SH/2-.8])brackets.push(K.box([.6,.6,.5],steelM,v(SX+bx,by,TZ+.5),{cast:false}))
  // ground floor lobby band + canopy
  K.box([40,4.2,.2],emit('#c9d6ee',.38),v(0,2.4,TZ+.12),{cast:false});for(let x=-19;x<=19;x+=2)K.box([.12,4.2,.1],darkM,v(x,2.4,TZ+.26),{cast:false})
  K.box([42,.35,3],steelM,v(0,4.8,TZ+1.5),{id:'tower.canopy',kind:'prop'})
@@ -184,10 +186,10 @@ export function plaza(scene,world,opts={}){
  // ---- side building (right) with the second street screen; side building (left) with cafés ----
  const sideMap=facade(o.seed+4,'#262d40','map',.17),sideGlow=facade(o.seed+4,'#262d40','glow',.17)
  const sideM=toon({map:sideMap,emissiveMap:sideGlow,emissive:'#ffffff',emissiveIntensity:.5})
- K.arch('bldg.right','wall',v(30,0,-50),v(54,46,12),sideM,12,24)
- K.arch('bldg.left','wall',v(-62,0,-40),v(-36,30,20),sideM,12,24)
- K.arch('bldg.backL','wall',v(-62,0,-70),v(-26,52,-40),sideM,12,24)
- K.arch('bldg.backR','wall',v(26,0,-72),v(60,60,-50),sideM,12,24)
+ blds.push(building(root,world,{id:'bldg.right',min:v(30,0,-50),max:v(54,46,12),faces:['-x','+z'],seed:o.seed+4,style:'stone',base:4.6,night:true}))
+ blds.push(building(root,world,{id:'bldg.left',min:v(-62,0,-40),max:v(-36,30,20),faces:['+x','+z'],seed:o.seed+5,style:'brick',base:5,night:true}))
+ blds.push(building(root,world,{id:'bldg.backL',min:v(-62,0,-70),max:v(-26,52,-40),faces:['+z','+x'],seed:o.seed+6,style:'glass',night:true}))
+ blds.push(building(root,world,{id:'bldg.backR',min:v(26,0,-72),max:v(60,60,-50),faces:['+z','-x'],seed:o.seed+7,style:'concrete',night:true}))
  const screen2=(()=>{const c=document.createElement('canvas');c.width=1280;c.height=720;const t2=new T.CanvasTexture(c);t2.colorSpace=T.SRGBColorSpace
   const m=new T.MeshBasicMaterial({map:t2,toneMapped:false,color:new T.Color(1.1,1.1,1.1)})
   const g=new T.Group();g.position.set(29.4,15,-14);g.rotation.y=-Math.PI/2;root.add(g)
@@ -348,17 +350,12 @@ export function plaza(scene,world,opts={}){
   const cam=new T.Mesh(new T.SphereGeometry(.08,10,8),blackM);cam.position.set(0,-.12,.15);g.add(cam)
   return {root:g,red,i,r:7+i*3.5,h:14+i*3,sp:.18+.05*i,ph:i*2.1}})
  // ---- far city: two skyline layers (hazier with distance), sky dome, clouds with distant lightning ----
- const farLayer=(n,r0,r1,h0,h1,haze,seed)=>{const rr=rng(seed);const grp=new T.Group();root.add(grp)
-  const gm=facade(seed,'#000','glow',.22);gm.repeat.set(2,3)
-  for(let i=0;i<n;i++){const a=-Math.PI*.95+rr()*Math.PI*1.9,dist=r0+rr()*(r1-r0),w=8+rr()*18,h=h0+rr()*(h1-h0)
+ // far city: two rings of real buildings in far mode (massing, setbacks, crowns, lit window rows, roof beacons)
+ const farLayer=(n,r0,r1,h0,h1,seed)=>{const rr=rng(seed)
+  for(let i=0;i<n;i++){const a=-Math.PI*.95+rr()*Math.PI*1.9,dist=r0+rr()*(r1-r0),w=10+rr()*18,d=10+rr()*16,h=h0+rr()*(h1-h0)
    const x=Math.sin(a)*dist,z=-Math.cos(a)*dist+(-10);if(z>25&&Math.abs(x)<40)continue
-   const m=new T.Mesh(new T.BoxGeometry(w,h,w),new T.MeshBasicMaterial({color:new T.Color('#141a2a').lerp(new T.Color('#2a3550'),haze),map:gm,fog:false}))
-   m.material.map=null;m.position.set(x,h/2,z);grp.add(m)
-   const win=new T.Mesh(new T.PlaneGeometry(w*.9,h*.92),new T.MeshBasicMaterial({map:gm,transparent:true,opacity:.75-.35*haze,blending:T.AdditiveBlending,depthWrite:false,fog:false}))
-   win.position.set(x,h/2,z);win.lookAt(0,h/2,0);win.translateZ(w/2+.05);grp.add(win)
-   if(rr()<.3){const bl=new T.Mesh(new T.SphereGeometry(.4,6,4),emit('#ff3020',1.4));bl.position.set(x,h+.6,z);grp.add(bl);live.push(t=>{bl.visible=Math.sin(t*3+i)>.2})}}
-  return grp}
- farLayer(40,95,140,25,70,.25,o.seed+70);farLayer(60,170,260,30,110,.7,o.seed+71)
+   blds.push(building(root,null,{min:v(x-w/2,0,z-d/2),max:v(x+w/2,h,z+d/2),faces:[x>0?'-x':'+x',z>0?'-z':'+z'],seed:seed+i,style:['concrete','glass','stone','brick'][i%4],mode:'far',night:true,crown:rr()<.3}))}}
+ farLayer(36,95,140,25,70,o.seed+70);farLayer(50,170,260,30,110,o.seed+71)
  const skyT=paint(1024,512,o.seed+90,(g,w,h,r)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#05070f');gr.addColorStop(.6,'#151c30');gr.addColorStop(1,'#3a3a52');g.fillStyle=gr;g.fillRect(0,0,w,h)
   for(let i=0;i<40;i++){g.fillStyle=rgba('#2b3248',.5);const x=r()*w,y=h*(.15+.5*r());for(let k=0;k<6;k++){g.beginPath();g.ellipse(x+k*30,y+(r()-.5)*14,50+r()*40,14+r()*10,0,0,7);g.fill()}}
   const gl=g.createLinearGradient(0,h*.7,0,h);gl.addColorStop(0,rgba('#ff9d4a',0));gl.addColorStop(1,rgba('#ff9d4a',.18));g.fillStyle=gl;g.fillRect(0,0,w,h)})  // sodium glow on the clouds
@@ -407,6 +404,7 @@ export function plaza(scene,world,opts={}){
   // distant lightning: rare double flash
   const lt=(t+3.7)%9.5,flash=lt<.08||(lt>.16&&lt<.22)?1:0;boltM.opacity=flash*.9;skyM.color.setScalar(1+flash*.6)
   for(const f of live)f(t)
+  for(const b of blds)b.update(t)
   // rain around the camera
   const c=cam?cp.copy(cam.position):cp.set(0,6,0),pos=rainGeo.attributes.position.array
   for(let i=0;i<NR;i++){const[a,b,d,sp]=RP[i],fy=fall*sp

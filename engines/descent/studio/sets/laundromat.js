@@ -13,6 +13,7 @@ import {toon,paint,TEX,blotch,speckle,edge,scratches} from './toon.js'
 import * as FX from '../fx/toonfx.js'
 import {rain} from '../fx/rain.js'
 import {vehicle} from './vehicles.js'
+import {building} from './buildings.js'
 
 export const LM={X:5,Z:3.5,H:3.2}
 const emit=(c,i=1)=>new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),toneMapped:false})
@@ -74,7 +75,7 @@ export function laundromat(scene,world,opts={}){
   for(let i=0;i<5;i++){const x=20+i*200;g.fillStyle=i%2?'#ffbf6e':'#2c3448';g.fillRect(x,h*.55,170,h*.4);g.fillStyle='#0b0d14';g.fillRect(x,h*.53,170,10)
    g.fillStyle=['#a33a2a','#2f4a6e','#6b5a40','#33465a','#7a2a2a'][i];g.fillRect(x,h*.44,170,h*.09)}
   for(let y=30;y<h*.4;y+=70)for(let x=30;x<w;x+=90){g.fillStyle=r()<.3?'#ffbf6e':'#141a2a';g.fillRect(x,y,50,42)}})
- K.mesh(new T.PlaneGeometry(26,13),new T.MeshBasicMaterial({map:shopT}),v(0,6.5,16),{cast:false,rot:[0,Math.PI,0]})
+ const outside=[building(root,null,{min:v(-16,0,16),max:v(16,14,24),faces:['-z'],seed:o.seed+90,style:'brick',shops:true,night:true})]
  const skyT=paint(1024,512,o.seed+6,(g,w,h,r)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#070a16');gr.addColorStop(1,'#2a2f48');g.fillStyle=gr;g.fillRect(0,0,w,h)
   // the hero tower: ivory spire, silver crest (its own colours; bible §1)
   g.fillStyle='#d9d2c2';g.beginPath();g.moveTo(w*.62,h);g.lineTo(w*.64,h*.12);g.lineTo(w*.655,h*.04);g.lineTo(w*.67,h*.12);g.lineTo(w*.69,h);g.fill()
@@ -183,6 +184,7 @@ export function laundromat(scene,world,opts={}){
   rack.position.set(RX+rackX,0,RZ);rack.updateWorldMatrix(true,true);rackSolid.c.set(RX+rackX,1,RZ)
   for(const c of capes){const p=c.m.geometry.attributes.position,b=c.base,sw=.04+.05*Math.min(1,Math.abs(rackSpeed))
    for(let i=0;i<p.count;i++){const y=b[i*3+1],k=Math.min(1,-y/1.2);p.setZ(i,(Math.sin(t*2.1+c.ph+y*2)*sw-rackSpeed*.12)*k*k)}p.needsUpdate=true}
+  for(const b of outside)b.update(t)
   if(cam){pressSteam.update(t,cam);motes.update(t,cam);outRain.update(t,cam)}
  }
  let rackSpeed=0

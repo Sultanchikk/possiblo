@@ -10,6 +10,7 @@ import {kit} from './kit.js'
 import {toon,paint,TEX,blotch,edge} from './toon.js'
 import {facade} from './plaza.js'
 import {crowdLOD} from '../cast/extras.js'
+import {building} from './buildings.js'
 const emit=(c,i=1)=>new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),toneMapped:false})
 const IVORY='#efe8da',SILVER='#b9bec6',LAUREL='#3f6b4a'
 export const HT={STEPS:12,RISE:.18,RUN:.52,W:24}
@@ -51,7 +52,7 @@ export function herotower(scene,world,opts={}){
  const guide=new T.Group();guide.position.set(4,0,16);root.add(guide);K.cyl(.02,.02,2.6,silver,v(4,1.3,16),{seg:6})
  const gf=new T.Mesh(new T.PlaneGeometry(.6,.4,6,2),toon({color:'#e2462a',side:T.DoubleSide}));gf.geometry.translate(.3,0,0);gf.position.set(4,2.45,16);root.add(gf);const gfBase=gf.geometry.attributes.position.array.slice()
  // neighbours and the city behind; sky
- for(let i=0;i<6;i++){const s=i<3?-1:1,x=s*(34+(i%3)*22),h=30+R()*40;K.arch('nb'+i,'wall',v(x-10,0,-40+(i%3)*10),v(x+10,h,-12+(i%3)*10),toon({map:facade(o.seed+10+i,'#8a8a96','map',.08)}),12,24)}
+ const blds=[];for(let i=0;i<6;i++){const s=i<3?-1:1,x=s*(34+(i%3)*22),h=30+R()*40;blds.push(building(root,world,{id:'nb'+i,min:v(x-10,0,-40+(i%3)*10),max:v(x+10,h,-12+(i%3)*10),faces:[s<0?'+x':'-x','+z'],seed:o.seed+10+i,style:['stone','glass','concrete'][i%3],shops:true,night:false}))}
  K.mesh(new T.PlaneGeometry(900,400),new T.MeshBasicMaterial({map:paint(512,256,o.seed+4,(g,w,h,r)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#9aa6b6');gr.addColorStop(1,'#e2e6ec');g.fillStyle=gr;g.fillRect(0,0,w,h);blotch(g,w,h,r,30,'#ffffff',.3,30,140)
   for(let i=0;i<40;i++){g.fillStyle='rgba(120,130,150,.6)';const x=r()*w,bh=h*(.08+.15*r());g.fillRect(x,h-bh,14+r()*30,bh)}}),fog:false}),v(0,150,-300),{cast:false})
  // tourists on the forecourt and the steps (instanced), drones, pigeons
@@ -69,6 +70,7 @@ export function herotower(scene,world,opts={}){
   for(const b of banners){const p=b.m.geometry.attributes.position,s=b.base;for(let i=0;i<p.count;i++){const y=s[i*3+1],k=-y/b.h;p.setZ(i,(Math.sin(t*2.4+y*.9+b.ph)*.25+.08*Math.sin(t*5+y*3))*k)}p.needsUpdate=true}
   {const p=cape.geometry.attributes.position;for(let i=0;i<p.count;i++){const y=capeBase[i*3+1],x=capeBase[i*3],k=-y/1.8;p.setZ(i,-(.35+.2*Math.sin(t*3+y*2+x))*k*k);p.setX(i,x+.1*Math.sin(t*2.5+y*1.5)*k)}p.needsUpdate=true}
   {const p=gf.geometry.attributes.position;for(let i=0;i<p.count;i++){const x=gfBase[i*3];p.setZ(i,Math.sin(t*6-x*8)*.06*x/.6)}p.needsUpdate=true}
+  for(const b of blds)b.update(t)
   jet.scale.y=1+.08*noise1(t*3,2)
   lod.update(t,.3)
   for(const d of drones){const a=t*.3+d.i*3;d.g.position.set(Math.cos(a)*14,TOP+14+d.i*4+Math.sin(t*.8)*.5,-8+Math.sin(a)*8);d.g.rotation.y=-a;d.r.visible=Math.sin(t*5+d.i)>0}

@@ -13,6 +13,7 @@ import {toon,paint,TEX,blotch,speckle,edge} from './toon.js'
 import {facade,drawFace} from './plaza.js'
 import {crowdLOD} from '../cast/extras.js'
 import {vehicle} from './vehicles.js'
+import {building} from './buildings.js'
 import * as FX from '../fx/toonfx.js'
 const emit=(c,i=1)=>new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),toneMapped:false})
 const awning=(seed,a,b)=>paint(256,128,seed,(g,w,h)=>{for(let x=0;x<w;x+=32){g.fillStyle=(x/32)%2?a:b;g.fillRect(x,0,32,h)}edge(g,w,h,4,.5)})
@@ -33,15 +34,14 @@ export function downtown(scene,world,opts={}){
  for(const z of[-5,-3,-1,1,3,5])K.box([.6,.006,1.4],lineM,v(-14,.004,z*1.6),{cast:false})   // a zebra crossing
  // buildings: near side (behind the camera's pavement) and far side, each a run of fronts with shops
  const fm=(i)=>toon({map:facade(o.seed+10+i,['#8a7a6a','#6a7080','#9a8a76','#5a6070'][i%4],'map',.14)})
- for(let i=0;i<8;i++){const x=-100+i*25,hh=26+R()*30
-  K.arch('bldg.far'+i,'wall',v(x,0,16),v(x+24.6,hh,30),fm(i),12,24);K.arch('bldg.near'+i,'wall',v(x,0,-30),v(x+24.6,hh*.9,-16),fm(i+3),12,24)}
- const names=[['BAKERY','FLOWERS','BANK','SHOES'],['PHONES','CAFE 12','BOOKS','PHARMACY'],['DINER','TAILOR','KEYS','MARKET']]
- for(let i=0;i<6;i++){const x=-75+i*25;K.mesh(new T.PlaneGeometry(24,6),new T.MeshBasicMaterial({map:shopRow(o.seed+40+i,names[i%3])}),v(x+12.3,3,15.98),{rot:[0,Math.PI,0],cast:false})
-  K.mesh(new T.PlaneGeometry(24,6),new T.MeshBasicMaterial({map:shopRow(o.seed+50+i,names[(i+1)%3])}),v(x+12.3,3,-15.98),{cast:false})}
+ // buildings both sides: real facades with shops at street level (day)
+ const blds=[];for(let i=0;i<8;i++){const x=-100+i*25,hh=26+R()*30
+  blds.push(building(root,world,{id:'bldg.far'+i,min:v(x,0,16),max:v(x+24.6,hh,30),faces:['-z'],seed:o.seed+10+i,style:['stone','brick','concrete','glass'][i%4],shops:true,night:false}))
+  blds.push(building(root,world,{id:'bldg.near'+i,min:v(x,0,-30),max:v(x+24.6,hh*.9,-16),faces:['+z'],seed:o.seed+30+i,style:['brick','concrete','stone','brick'][i%4],shops:true,night:false}))}
  // the giant LED screen on the building opposite
  const sc=document.createElement('canvas');sc.width=1600;sc.height=880;const st=new T.CanvasTexture(sc);st.colorSpace=T.SRGBColorSpace
  const scM=new T.MeshBasicMaterial({map:st,toneMapped:false,color:new T.Color(1.1,1.1,1.1)})
- const screen=new T.Group();screen.position.set(4,17,15.7);screen.rotation.y=Math.PI;root.add(screen)
+ const screen=new T.Group();screen.position.set(4,17,15.3);screen.rotation.y=Math.PI;root.add(screen)
  const sf=new T.Mesh(new T.PlaneGeometry(16,8.8),scM);sf.position.z=.25;screen.add(sf);const sfr=new T.Mesh(new T.BoxGeometry(16.6,9.4,.4),toon({color:'#2a2c34'}));screen.add(sfr)
  let face=null;const setFace=k=>{if(k===face)return;face=k;if(typeof k==='function')k(sc.getContext('2d'),1600,880);else drawFace(sc.getContext('2d'),1600,880,k,rng(o.seed+9));st.needsUpdate=true}
  setFace({banner:'DORIAN VALE SIGHTED DOWNTOWN · DO NOT APPROACH'})
@@ -105,6 +105,7 @@ export function downtown(scene,world,opts={}){
   for(const f of flags){const p=f.m.geometry.attributes.position,b=f.base;for(let i=0;i<p.count;i++){const x=b[i*3],k=x/1.8;p.setZ(i,(Math.sin(x*2-t*4+f.ph)*.18)*k)}p.needsUpdate=true}
   const cyc=(t%10)/10;tls.forEach((L,j)=>L.forEach((m,i)=>m.visible=j?((i===2&&cyc<.45)||(i===1&&cyc>=.45&&cyc<.55)||(i===0&&cyc>=.55)):((i===0&&cyc<.45)||(i===1&&cyc>=.45&&cyc<.55)||(i===2&&cyc>=.55))))
   for(const[i,c]of trees.entries())c.rotation.z=.03*Math.sin(t*.9+i)
+  for(const b of blds)b.update(t)
   scM.color.setScalar(1.1*(1+.04*noise1(t*5,8)))
   if(cam)steam.update(t,cam)
  }

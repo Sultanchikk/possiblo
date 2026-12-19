@@ -13,6 +13,7 @@ import {toon,paint,TEX,blotch,speckle,edge,scratches} from './toon.js'
 import * as FX from '../fx/toonfx.js'
 import {rain} from '../fx/rain.js'
 import {vehicle} from './vehicles.js'
+import {building} from './buildings.js'
 
 export const AL={HW:2.2,Z0:3.2,Z1:-16,H:9,STREET:[5.6,13.5]}
 const SODIUM='#ffb45a'
@@ -50,13 +51,10 @@ export function alley(scene,world,opts={}){
  K.arch('wall.R','wall',v(HW,0,Z1+3),v(HW+.4,H,Z0),brick2,4,4)
  K.arch('wall.end','wall',v(-HW-.4,0,Z1-4.4),v(14,H,Z1-4),brickM,4,4)
  K.arch('wall.cornerR','wall',v(HW,0,Z1+2.6),v(14,H,Z1+3),brick2,4,4)
- K.arch('bldg.streetL','wall',v(-30,0,-2),v(-HW-.4,14,Z0),brickM,4,4)
- K.arch('bldg.streetR','wall',v(HW+.4,0,-2),v(30,14,Z0),brick2,4,4)
- const shops=K.mesh(new T.PlaneGeometry(56,14),new T.MeshBasicMaterial({map:shopsTex(o.seed+5)}),v(0,7,S1+5.5),{cast:false,rot:[0,Math.PI,0]})
+ const blds=[building(root,world,{id:'bldg.streetL',min:v(-30,0,-2),max:v(-HW-.4,14,Z0),faces:['+z'],seed:o.seed+40,style:'brick',shops:true,night:true})
+,building(root,world,{id:'bldg.streetR',min:v(HW+.4,0,-2),max:v(30,14,Z0),faces:['+z'],seed:o.seed+41,style:'stone',shops:true,night:true})]
+ blds.push(building(root,null,{min:v(-30,0,S1+5.6),max:v(30,16,S1+12),faces:['-z'],seed:o.seed+42,style:'concrete',shops:true,night:true}))
  world.addBox('bldg.opposite',v(0,7,S1+6.2),v(60,14,1),{kind:'wall'})
- // lit windows on the street facades facing the street (+z)
- for(let i=0;i<22;i++){const x=(i<11?-28+i*2.3:HW+1.6+(i-11)*2.4),y=4+((i*7)%3)*3.2;if(Math.abs(x)<HW+1)continue
-  K.mesh(new T.PlaneGeometry(1.1,1.4),R()<.4?emit('#ffbf6e',.9):toon({color:'#141a2a'}),v(x,y,Z0+.01),{cast:false})}
  // ---- alley clutter ----
  // dumpster (body + liftable lid) against the right wall
  const DP=v(HW-.75,0,-8)
@@ -148,6 +146,7 @@ export function alley(scene,world,opts={}){
   // traffic both ways
   for(const c of traffic){const u=((t+c.ph)%c.per)/c.per,x=-34+68*u;c.g.position.set(c.dir*x,0,c.lane);c.g.rotation.y=c.dir>0?0:Math.PI;c.hl.intensity=120}
   const cyc=(t%9)/9;tl.forEach((m,i)=>m.visible=(i===0&&cyc<.45)||(i===1&&cyc>=.45&&cyc<.55)||(i===2&&cyc>=.55))
+  for(const b of blds)b.update(t)
   if(cam)R2.update(t,cam)
  }
  return {root,lights,lid,puddles,rain:R2,
