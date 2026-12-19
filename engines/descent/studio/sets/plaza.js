@@ -35,7 +35,7 @@ const asphalt=seed=>paint(1024,1024,seed,(g,w,h,r)=>{g.fillStyle='#1a1e28';g.fil
  g.fillStyle=rgba('#e9e3cf',.75);for(let x=0;x<w;x+=160)g.fillRect(x,h*.5-5,90,10)   // dashed centre line
  g.fillStyle=rgba('#e9e3cf',.55);g.fillRect(0,h*.06,w,6);g.fillRect(0,h*.94,w,6)})
 // tower / building facade: window grid. mode 'map' (lit by the scene) or 'glow' (emissive map: lit windows only)
-const facade=(seed,base,mode,lit=.3)=>paint(512,1024,seed,(g,w,h,r)=>{
+export const facade=(seed,base,mode,lit=.3)=>paint(512,1024,seed,(g,w,h,r)=>{
  g.fillStyle=mode==='glow'?'#000':base;g.fillRect(0,0,w,h)
  const cols=4,rows=10,cw=w/cols,rh=h/rows
  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const x=i*cw+22,y=j*rh+22,ww=cw-44,hh=rh-46,on=r()<lit,cool=r()<.3
@@ -46,7 +46,7 @@ const facade=(seed,base,mode,lit=.3)=>paint(512,1024,seed,(g,w,h,r)=>{
  if(mode!=='glow'){blotch(g,w,h,r,18,'#0a0c14',.18,20,90);for(let i=0;i<14;i++){const x=r()*w,gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,rgba('#05060c',0));gr.addColorStop(1,rgba('#05060c',.25));g.fillStyle=gr;g.fillRect(x,r()*h*.5,3,h)}}
 },{})
 // LED screen faces (original news graphics; no real channel). kind: 'wanted' | 'most_dangerous' | 'news'
-function drawFace(g,w,h,kind,r){
+export function drawFace(g,w,h,kind,r){
  const bg=g.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#0d1838');bg.addColorStop(1,'#1d2f5c');g.fillStyle=bg;g.fillRect(0,0,w,h)
  for(let i=0;i<9;i++){g.strokeStyle=rgba('#5d7fc8',.12);g.lineWidth=2;g.beginPath();g.arc(w*.72,h*.42,60+i*55,0,7);g.stroke()}
  if(kind!=='news'){
@@ -71,7 +71,7 @@ function drawFace(g,w,h,kind,r){
   g.fillStyle='#fff6ea';g.textBaseline='middle';g.textAlign='left'
   if(kind==='wanted'){g.font=`900 ${h*.12|0}px sans-serif`;g.fillText('WANTED',w*.04,by+h*.077)
    g.font=`700 ${h*.045|0}px sans-serif`;g.fillText('DORIAN VALE  ·  DO NOT APPROACH',w*.42,by+h*.077)}
-  else{g.font=`900 ${h*.065|0}px sans-serif`;g.fillText('DORIAN VALE · MOST DANGEROUS MAN ALIVE',w*.04,by+h*.077)}
+  else{const txt=typeof kind==='object'?kind.banner:'DORIAN VALE · MOST DANGEROUS MAN ALIVE';g.font=`900 ${h*(txt.length>40?.055:.065)|0}px sans-serif`;g.fillText(txt,w*.04,by+h*.077)}
   g.fillStyle='#0a0f22';g.fillRect(0,h*.91,w,h*.09);g.fillStyle='#d8e2ff';g.font=`600 ${h*.04|0}px sans-serif`
   g.fillText('BREAKING  ·  PLAZA STAND-OFF ENTERS SECOND HOUR  ·  RESIDENTS TOLD TO STAY INDOORS  ·  ',w*.02,h*.955)
  }else{g.fillStyle='#d8e2ff';g.font=`800 ${h*.1|0}px sans-serif`;g.textAlign='center';g.fillText('CITYWATCH 24',w/2,h*.45);g.font=`500 ${h*.05|0}px sans-serif`;g.fillText('NIGHT DESK · LIVE',w/2,h*.6)}
