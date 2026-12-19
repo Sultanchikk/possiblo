@@ -14,6 +14,7 @@ import {facade,drawFace} from './plaza.js'
 import {crowdLOD} from '../cast/extras.js'
 import {vehicle} from './vehicles.js'
 import {building} from './buildings.js'
+import {tree,pigeons} from './props.js'
 import * as FX from '../fx/toonfx.js'
 const emit=(c,i=1)=>new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),toneMapped:false})
 const awning=(seed,a,b)=>paint(256,128,seed,(g,w,h)=>{for(let x=0;x<w;x+=32){g.fillStyle=(x/32)%2?a:b;g.fillRect(x,0,32,h)}edge(g,w,h,4,.5)})
@@ -73,8 +74,7 @@ export function downtown(scene,world,opts={}){
  for(const x of[-20,8,26])K.cyl(.32,.3,.9,toon({color:'#2a3a3a'}),v(x,.6,-11.2),{id:'bin'+x,kind:'prop',seg:12})
  K.box([1.6,2,1],toon({color:'#2f4a3a',rim:.3}),v(14,1.15,-13.6),{id:'newsstand',kind:'prop'})
  for(let x=-30;x<=30;x+=4){if(Math.abs(x-2)<2||Math.abs(x+9)<3)continue;K.cyl(.1,.12,.8,toon({color:'#3a3a40'}),v(x,.55,-10.8),{id:'bollard'+x,kind:'prop',seg:8})}
- const leafM=toon({color:'#6a7a4a'}),trunkM=toon({color:'#4a3a2a'}),trees=[]
- for(const x of[-24,-4,18,36]){K.cyl(.12,.16,3.2,trunkM,v(x,1.75,-11.8),{id:'tree'+x,kind:'prop',seg:8});const c=K.mesh(new T.SphereGeometry(1.6,12,10),leafM,v(x,4.3,-11.8));trees.push(c)}
+ const trees=[-24,-4,18,36].map((x,i)=>{world.addCylinder('tree'+x,v(x,1.75,-11.8),.18,3.2,{kind:'prop'});const tr=tree(root,{seed:i+3,height:6.2});tr.root.position.set(x,.15,-11.8);return tr})
  const poleM=toon({color:'#2a2c34',rim:.3})
  for(const x of[-30,-10,10,30])for(const z of[-11,11]){K.cyl(.09,.12,7,poleM,v(x,3.65,z),{id:`lamp${x}_${z}`,kind:'prop',seg:8});K.box([.9,.06,.06],poleM,v(x,7.1,z-Math.sign(z)*.4),{cast:false})}
  const tls=[];for(const[x,z]of[[-16,-11],[-12,11]]){K.cyl(.08,.08,4,poleM,v(x,2.15,z),{id:`tl${x}`,kind:'prop',seg:8});K.box([.3,.85,.25],poleM,v(x,4.4,z),{cast:false})
@@ -89,8 +89,7 @@ export function downtown(scene,world,opts={}){
  const walkers=[];for(let i=0;i<70;i++){const far=i<52;walkers.push({p:v(0,.15,far?12.5+R()*2.6:-14.5+R()*.8),dir:v(1,0,0),side:v(0,0,1),sp:(R()<.5?1:-1)*(1+R()*.5),x0:R()*240,far})}
  const lod=crowdLOD(root,walkers,{seed:o.seed+70})
  // pigeons: hop on the pavement, sometimes take off in a loop
- const NB=24,birds=new T.InstancedMesh(new T.SphereGeometry(.08,8,6).scale(1,.8,1.4),toon({color:'#7a7a86',rim:.5,rimColor:'#ffffff'}),NB);birds.frustumCulled=false;root.add(birds)
- const B=Array.from({length:NB},()=>({x:-6+R()*14,z:-14.5+R()*3,ph:R()*20}))
+ const pg=pigeons(root,{count:24,seed:o.seed+8,spots:[v(-2,.15,-13.5),v(6,.15,-14),v(-12,.15,-12.8)]})
  const sun=new T.DirectionalLight('#eef2f8',1.1);sun.position.set(-20,40,-25);sun.target.position.set(0,0,0);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048)
  Object.assign(sun.shadow.camera,{left:-35,right:35,top:35,bottom:-35,near:1,far:120});sun.shadow.bias=-.0004;root.add(sun,sun.target);lights.push(sun)
  const hemi=new T.HemisphereLight('#b8c2cf','#cbb89a',.75);root.add(hemi);lights.push(hemi)
@@ -99,12 +98,10 @@ export function downtown(scene,world,opts={}){
   for(const c of traffic){const x=((c.ph+t*c.sp)%240)-120;c.g.position.set(c.dir*x,0,c.z);c.g.rotation.y=c.dir>0?0:Math.PI}
   for(const w of walkers){const x=((w.x0+t*w.sp)%240+240)%240-120;w.p.x=w.far?x:(x>0?x+6:x-14);w.dir.set(Math.sign(w.sp),0,0)}
   lod.update(t,.25)
-  B.forEach((b,i)=>{const ph=(t+b.ph)%12,fly=smooth(ph,9,9.5)*(1-smooth(ph,11.4,12)),hop=Math.abs(Math.sin(t*6+i))*.04
-   M.compose(v(b.x+fly*3*Math.sin((ph-9)*2),.2+hop+fly*(4+2*Math.sin(i)),b.z+fly*2*Math.cos((ph-9)*2)),Q.setFromAxisAngle(v(0,1,0),b.ph+t*.3*(1+fly*5)),v(1,1,1));birds.setMatrixAt(i,M)})
-  birds.instanceMatrix.needsUpdate=true
+  pg.update(t)
   for(const f of flags){const p=f.m.geometry.attributes.position,b=f.base;for(let i=0;i<p.count;i++){const x=b[i*3],k=x/1.8;p.setZ(i,(Math.sin(x*2-t*4+f.ph)*.18)*k)}p.needsUpdate=true}
   const cyc=(t%10)/10;tls.forEach((L,j)=>L.forEach((m,i)=>m.visible=j?((i===2&&cyc<.45)||(i===1&&cyc>=.45&&cyc<.55)||(i===0&&cyc>=.55)):((i===0&&cyc<.45)||(i===1&&cyc>=.45&&cyc<.55)||(i===2&&cyc>=.55))))
-  for(const[i,c]of trees.entries())c.rotation.z=.03*Math.sin(t*.9+i)
+  for(const tr of trees)tr.update(t)
   for(const b of blds)b.update(t)
   scM.color.setScalar(1.1*(1+.04*noise1(t*5,8)))
   if(cam)steam.update(t,cam)

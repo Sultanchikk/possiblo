@@ -11,6 +11,7 @@ import {toon,paint,TEX,blotch,edge} from './toon.js'
 import {facade} from './plaza.js'
 import {crowdLOD} from '../cast/extras.js'
 import {building} from './buildings.js'
+import {drone,pigeons} from './props.js'
 const emit=(c,i=1)=>new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),toneMapped:false})
 const IVORY='#efe8da',SILVER='#b9bec6',LAUREL='#3f6b4a'
 export const HT={STEPS:12,RISE:.18,RUN:.52,W:24}
@@ -59,9 +60,8 @@ export function herotower(scene,world,opts={}){
  const seats=[];for(let i=0;i<60;i++){const onSteps=i<22,z=onSteps?-(R()*STEPS*RUN):2+R()*22,x=(R()-.5)*(onSteps?W-2:50),y=onSteps?Math.ceil(-z/RUN)*RISE:0,yaw=R()*6.28
   if(Math.abs(x-F.x)<5&&Math.abs(z-F.z)<5)continue;if(Math.abs(x-SP.x)<2&&Math.abs(z-SP.z)<2)continue;seats.push({p:v(x,Math.min(TOP,y),z),dir:v(Math.sin(yaw),0,Math.cos(yaw)),side:v(Math.cos(yaw),0,-Math.sin(yaw))})}
  const lod=crowdLOD(root,seats,{seed:o.seed+5})
- const drones=[0,1].map(i=>{const g=new T.Group();root.add(g);const b=new T.Mesh(new T.BoxGeometry(.5,.16,.5),toon({color:'#e9e6e0',rim:.4}));g.add(b);const r=new T.Mesh(new T.SphereGeometry(.05,6,4),emit('#ff2010',2));r.position.set(0,-.06,.27);g.add(r);return {g,r,i}})
- const NB=30,birds=new T.InstancedMesh(new T.SphereGeometry(.09,8,6).scale(1,.8,1.4),toon({color:'#8a8a96',rim:.5,rimColor:'#ffffff'}),NB);birds.frustumCulled=false;root.add(birds)
- const B=Array.from({length:NB},(_,i)=>{const k=(R()*STEPS)|0;return {x:(R()-.5)*W*.8,z:-(k+.5)*RUN,y:(k+1)*RISE,ph:R()*20}})
+ const drones=[0,1].map(i=>({...drone(root,{seed:i+5,body:'#e9e6e0'}),i}))
+ const pg=pigeons(root,{count:30,seed:o.seed+9,spots:[v(-6,RISE*4,-2.3),v(5,RISE*7,-3.9),v(0,0,4),v(-14,0,8)]})
  const sun=new T.DirectionalLight('#f2f4f8',1.15);sun.position.set(25,50,30);sun.target.position.set(0,0,-6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048)
  Object.assign(sun.shadow.camera,{left:-35,right:35,top:35,bottom:-35,near:1,far:150});sun.shadow.bias=-.0004;root.add(sun,sun.target);lights.push(sun)
  const hemi=new T.HemisphereLight('#c8d2e0','#cbb89a',.8);root.add(hemi);lights.push(hemi)
@@ -73,10 +73,8 @@ export function herotower(scene,world,opts={}){
   for(const b of blds)b.update(t)
   jet.scale.y=1+.08*noise1(t*3,2)
   lod.update(t,.3)
-  for(const d of drones){const a=t*.3+d.i*3;d.g.position.set(Math.cos(a)*14,TOP+14+d.i*4+Math.sin(t*.8)*.5,-8+Math.sin(a)*8);d.g.rotation.y=-a;d.r.visible=Math.sin(t*5+d.i)>0}
-  B.forEach((b,i)=>{const fl=smooth(scatter,b.ph/40,b.ph/40+.2),hop=Math.abs(Math.sin(t*5+i))*.04
-   M.compose(v(b.x+fl*(6*Math.sin(i)+3*Math.sin(t*3+i)),b.y+.08+hop+fl*(3+4*Math.abs(Math.sin(i*1.7))+t*0),b.z+fl*(4*Math.cos(i))),Q.setFromAxisAngle(v(0,1,0),b.ph+t*(.2+fl*4)),v(1,1,1));birds.setMatrixAt(i,M)})
-  birds.instanceMatrix.needsUpdate=true
+  for(const d of drones){const a=t*.3+d.i*3;d.root.position.set(Math.cos(a)*14,TOP+14+d.i*4+Math.sin(t*.8)*.5,-8+Math.sin(a)*8);d.root.rotation.y=-a;d.update(t+d.i)}
+  pg.update(t,{scatter})
  }
  const floorAt=(x,z)=>z>=0?0:z<=ZT?TOP:Math.min(TOP,Math.ceil(-z/RUN)*RISE)
  return {root,lights,floorAt,

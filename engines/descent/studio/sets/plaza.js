@@ -15,6 +15,7 @@ import * as FX from '../fx/toonfx.js'
 import {createExtra,crowdLOD,EXTRA_PRESETS} from '../cast/extras.js'
 import {vehicle} from './vehicles.js'
 import {building} from './buildings.js'
+import {drone} from './props.js'
 
 export const PZ={X0:-36,X1:30,Z0:-26,Z1:22,TOWER_Z:-36,STREET:[-34,-26],STAND_Z:22,SCREEN:{w:20,h:11,y:20,x:0},FOUNTAIN:v(0,0,-4)}
 const SODIUM='#ffb45a',COLD='#e8f0ff'
@@ -342,13 +343,7 @@ export function plaza(scene,world,opts={}){
  const monitors=[0,1].map(i=>K.mesh(new T.PlaneGeometry(.7,.42),new T.MeshBasicMaterial({map:monT,toneMapped:false}),v(10.8+i*.8,1.35,-17.88),{cast:false}))
  for(let i=0;i<2;i++)K.box([.76,.48,.12],blackM,v(10.8+i*.8,1.35,-17.96))
  // ---- news drones (orbiting, red recording lights) ----
- const drones=[0,1,2].map(i=>{const g=new T.Group();root.add(g)
-  const dm=toon({color:'#2a2d36',rim:.4,rimColor:'#9fc4ff'});const b=new T.Mesh(new T.BoxGeometry(.5,.16,.5),dm);b.castShadow=true;g.add(b)
-  for(const a of[.785,2.356,3.927,5.498]){const arm=new T.Mesh(new T.BoxGeometry(.5,.04,.05),dm);arm.position.set(Math.cos(a)*.3,0,Math.sin(a)*.3);arm.rotation.y=-a;g.add(arm)
-   const rot=new T.Mesh(new T.CylinderGeometry(.18,.18,.01,12),new T.MeshBasicMaterial({color:'#9aa4b8',transparent:true,opacity:.35}));rot.position.set(Math.cos(a)*.55,.06,Math.sin(a)*.55);g.add(rot)}
-  const red=new T.Mesh(new T.SphereGeometry(.05,8,6),emit('#ff2010',2.4));red.position.set(0,-.05,.27);g.add(red)
-  const cam=new T.Mesh(new T.SphereGeometry(.08,10,8),blackM);cam.position.set(0,-.12,.15);g.add(cam)
-  return {root:g,red,i,r:7+i*3.5,h:14+i*3,sp:.18+.05*i,ph:i*2.1}})
+ const drones=[0,1,2].map(i=>{const D=drone(root,{seed:i});D.root.scale.setScalar(1.3);return {...D,i,r:7+i*3.5,h:14+i*3,sp:.18+.05*i,ph:i*2.1}})
  // ---- far city: two skyline layers (hazier with distance), sky dome, clouds with distant lightning ----
  // far city: two rings of real buildings in far mode (massing, setbacks, crowns, lit window rows, roof beacons)
  const farLayer=(n,r0,r1,h0,h1,seed)=>{const rr=rng(seed)
@@ -398,7 +393,7 @@ export function plaza(scene,world,opts={}){
   // news van dish + beacon; drones
   dish.rotation.y=Math.sin(t*.35)*1.2;vanBeacon.visible=Math.sin(t*5)>0
   for(const d of drones){const a=t*d.sp+d.ph;d.root.position.set(SX+Math.cos(a)*d.r,d.h+Math.sin(t*.7+d.i)*.6,-14+Math.sin(a)*d.r*.6);d.root.rotation.set(Math.sin(t*1.3+d.i)*.06,-a+Math.PI,Math.cos(t*1.1+d.i)*.06)
-   d.red.visible=(t*1.2+d.i*.3)%1<.6}
+   d.update(t+d.i*.3)}
   // café windows: TV flicker; monitors
   cafeWin[1].material.color.setScalar(1+.06*noise1(t*8,12))
   // distant lightning: rare double flash

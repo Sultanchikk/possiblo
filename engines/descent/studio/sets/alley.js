@@ -14,6 +14,7 @@ import * as FX from '../fx/toonfx.js'
 import {rain} from '../fx/rain.js'
 import {vehicle} from './vehicles.js'
 import {building} from './buildings.js'
+import {cat as catProp,binBag} from './props.js'
 
 export const AL={HW:2.2,Z0:3.2,Z1:-16,H:9,STREET:[5.6,13.5]}
 const SODIUM='#ffb45a'
@@ -97,16 +98,9 @@ export function alley(scene,world,opts={}){
  const binM=toon({color:'#2b3640',rim:.25})
  K.cyl(.3,.27,.95,binM,v(-HW+.4,.48,-11.8),{id:'bin.a',kind:'prop',seg:14});K.cyl(.32,.32,.06,binM,v(-HW+.4,.97,-11.8),{seg:14})
  K.cyl(.3,.27,.95,binM,v(HW-.4,.48,-11.2),{id:'bin.b',kind:'prop',seg:14})
- const bagM=toon({color:'#101218',rim:.5,rimColor:'#9fb4d8'})
- for(const[x,z,s]of[[HW-.55,-6.4,.42],[HW-.45,-5.9,.35],[HW-.8,-6.1,.3],[-HW+.5,-3,.38],[-HW+.45,-2.5,.3]]){const m=K.mesh(new T.SphereGeometry(s,12,10),bagM,v(x,s*.8,z));m.scale.y=.8;world.addCylinder('bag'+x+z,v(x,s*.4,z),s,s*1.6,{kind:'prop',mesh:m})}
+ for(const[x,z,sz,k]of[[HW-.55,-6.4,.42,0],[HW-.45,-5.9,.35,1],[HW-.8,-6.1,.3,2],[-HW+.5,-3,.38,3],[-HW+.45,-2.5,.3,4]]){const b=binBag(root,{seed:o.seed+k,size:sz});b.position.set(x,0,z);world.addCylinder('bag'+x+z,v(x,sz*.65,z),sz*.9,sz*1.3,{kind:'prop'})}
  for(const[x,z]of[[HW-.45,-12.6],[HW-.45,-13.3]])K.box([.6,.45,.5],toon({map:TEX.wood(o.seed+10,'#6a4a30')}),v(x,.23,z),{id:'crate'+z,kind:'prop'})
- const cat=new T.Group();cat.position.set(-HW+.4,1.0,-11.8);root.add(cat)
- const catM=toon({color:'#16161c',rim:.6,rimColor:'#ffcf96'})
- const cb=new T.Mesh(new T.SphereGeometry(.13,12,10),catM);cb.scale.set(1,.8,1.5);cb.position.y=.1;cat.add(cb)
- const ch=new T.Group();ch.position.set(0,.22,.16);cat.add(ch)
- const chm=new T.Mesh(new T.SphereGeometry(.08,12,10),catM);ch.add(chm)
- for(const s of[-1,1]){const e=new T.Mesh(new T.ConeGeometry(.03,.06,4),catM);e.position.set(s*.045,.07,0);ch.add(e);const ey=new T.Mesh(new T.SphereGeometry(.012,6,4),emit('#e8d060',1.5));ey.position.set(s*.03,.01,.07);ch.add(ey)}
- const ctail=new T.Mesh(new T.CylinderGeometry(.015,.02,.3,6),catM);ctail.geometry.translate(0,.15,0);ctail.position.set(0,.1,-.2);cat.add(ctail)
+ const cat=catProp(root,{seed:3});cat.root.position.set(-HW+.4,1.0,-11.8);cat.root.rotation.y=Math.PI*.6
  // tyre marks (two black arcs to the far corner) and the tail lights of the leaving car
  const tyreM=new T.MeshBasicMaterial({color:'#050507',transparent:true,opacity:0,depthWrite:false})
  const tyres=[-.45,.45].map(dx=>{const c=new T.CatmullRomCurve3([v(.2+dx,.012,-6),v(.4+dx,.012,-10),v(1.2+dx,.012,-13.2),v(4+dx,.012,-14.2)]);const g=new T.TubeGeometry(c,40,.11,3,false);g.scale(1,.05,1);const m=new T.Mesh(g,tyreM);root.add(m);return m})
@@ -136,7 +130,7 @@ export function alley(scene,world,opts={}){
   const f=noise1(t*7,2)>-.25?1:.2+.3*Math.abs(noise1(t*23,3));signM.color.setScalar(f);signL.intensity=6*f
   if(cam)steam.update(t,cam)
   // cat: breathes, tail swishes, turns its head toward the walker (catLook 0..1)
-  cb.scale.y=.8+.02*Math.sin(t*3);ctail.rotation.x=-.6+.3*Math.sin(t*1.7);ctail.rotation.z=.4*Math.sin(t*1.1);ch.rotation.y=catLook*.9+.2*Math.sin(t*.6)
+  cat.update(t,{look:catLook})
   // dumpster lid lift (gravity hum) with a wobble; world solid follows
   const a=lidK*.03+lidK*.01*Math.sin(t*9);lid.position.y=DP.y+1.24+lidK*.035;lid.rotation.z=a;lidSolid.c.set(DP.x,1.27+lidK*.035,DP.z)
   tyreM.opacity=.85*tyreK
@@ -150,7 +144,7 @@ export function alley(scene,world,opts={}){
   if(cam)R2.update(t,cam)
  }
  return {root,lights,lid,puddles,rain:R2,
-  anchors:{dumpster:DP.clone(),valeSeat:DP.clone().add(v(-.95,0,.2)),grate:GR.clone(),bakeryDoor:BD.clone(),mouth:v(0,0,Z0-.4),kerb:v(-1,0,S0-.5),streetWalk0:v(-11,0,S0-1.2),cat:cat.position.clone(),corner:v(1.6,0,-14)},
+  anchors:{dumpster:DP.clone(),valeSeat:DP.clone().add(v(-.95,0,.2)),grate:GR.clone(),bakeryDoor:BD.clone(),mouth:v(0,0,Z0-.4),kerb:v(-1,0,S0-.5),streetWalk0:v(-11,0,S0-1.2),cat:cat.root.position.clone(),corner:v(1.6,0,-14)},
   walkable:{min:v(-HW+.3,0,Z1+.5),max:v(HW-.3,0,Z0)},
   set(p){if(p.lid!=null)lidK=p.lid;if(p.lift!=null)R2.lift(p.lift,p.liftPrev);if(p.tyres!=null)tyreK=p.tyres;if(p.tail!=null)tailK=p.tail;if(p.cat!=null)catLook=p.cat},
   update}

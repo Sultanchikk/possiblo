@@ -13,6 +13,7 @@ import {kit} from './kit.js'
 import {toon,paint,TEX,blotch,speckle,edge} from './toon.js'
 import {facade} from './plaza.js'
 import {building} from './buildings.js'
+import {helicopter} from './props.js'
 const emit=(c,i=1)=>new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),toneMapped:false})
 const marble=seed=>paint(1024,1024,seed,(g,w,h,r)=>{g.fillStyle='#e9e6e0';g.fillRect(0,0,w,h);blotch(g,w,h,r,20,'#c9c2b8',.25,40,180)
  for(let i=0;i<26;i++){g.strokeStyle=`rgba(120,110,100,${.15+.25*r()})`;g.lineWidth=.6+r()*2;g.beginPath();let x=r()*w,y=r()*h,a=r()*6;g.moveTo(x,y);for(let k=0;k<30;k++){a+=(r()-.5)*.5;x+=Math.cos(a)*14;y+=Math.sin(a)*14;g.lineTo(x,y)}g.stroke()}
@@ -52,8 +53,7 @@ export function penthouse(scene,world,opts={}){
  K.mesh(new T.PlaneGeometry(1000,500),new T.MeshBasicMaterial({color:'#8a8aa6',transparent:true,opacity:.35,depthWrite:false}),v(0,-150,220),{rot:[-Math.PI/2,0,0],cast:false})
  // traffic streams far below: two lines of light dots moving
  const NT=160,tr=new T.InstancedMesh(new T.SphereGeometry(.6,6,4),emit('#fff2d0',1.8),NT),tr2=new T.InstancedMesh(new T.SphereGeometry(.6,6,4),emit('#ff4a3a',1.6),NT);for(const m of[tr,tr2]){m.frustumCulled=false;root.add(m)}
- const heli=new T.Group();root.add(heli);const hb=new T.Mesh(new T.CapsuleGeometry(1.2,3,4,8),toon({color:'#2a2e3a'}));hb.rotation.z=Math.PI/2;heli.add(hb);const rot=new T.Mesh(new T.BoxGeometry(9,.1,.4),toon({color:'#1a1a20'}));rot.position.y=1.4;heli.add(rot)
- const hl=new T.Mesh(new T.SphereGeometry(.4,6,4),emit('#ff3020',2));hl.position.set(-2,-.6,0);heli.add(hl)
+ const heli=helicopter(root,{color:'#2a3a5a'});heli.root.scale.setScalar(1.4)
  // bedroom furniture: bed + silk sheet grid, pillows, side tables, chair with the coat, rug, cabinet, art, floor lamp
  const BED=v(-.8,0,-1.4)
  K.box([2.2,.32,2.3],toon({color:'#2a2a32'}),BED.clone().add(v(0,.16,0)),{id:'bed',kind:'furniture'})
@@ -101,7 +101,7 @@ export function penthouse(scene,world,opts={}){
   for(let i=0;i<NT;i++){const lane=i%2,u=((t*.02*(1+(i%7)*.1)+i/NT)%1),x=-300+600*(lane?1-u:u);M.makeTranslation(x,-188,90+(i%5)*20+lane*6);(lane?tr2:tr).setMatrixAt(i,M)}
   tr.instanceMatrix.needsUpdate=tr2.instanceMatrix.needsUpdate=true
   for(const b of blds)b.update(t)
-  heli.position.set(-120+t*6,-20+3*Math.sin(t*.5),160);rot.rotation.y=t*25;hl.visible=Math.sin(t*4)>0
+  heli.root.position.set(-120+t*6,-20+3*Math.sin(t*.5),160);heli.root.rotation.y=Math.PI;heli.update(t)
   strip.material.color.set('#ffd9a8').multiplyScalar(1.5*(1+.02*noise1(t*9,3)))
  }
  return {root,lights,sheet,coat,mirror,
