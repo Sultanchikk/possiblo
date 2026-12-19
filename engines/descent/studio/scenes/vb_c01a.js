@@ -307,7 +307,12 @@ export function build(canvas){
   if(fr(FREEZE0)===0)flash=1
   // VHS rewind: cold, washed
   const vhs=t>=49.71
-  S.set({focus:c.focus,aperture:c.aperture,ink:.9,inkFar:160,glow:.5,glowCut:.78,vignette:.38,grain:vhs?.06:.016,flash,
+  // faces are never blurred (user 2026-12-19): focus sits on the nearest face in view, the aperture is capped so the
+  // background still softens a little behind the actors but every actor in frame stays sharp
+  let fd=c.focus,near=1e9
+  for(const h of [head(),aHead()]){const q=h.clone().project(S.cam);if(q.z<1&&Math.abs(q.x)<1.1&&Math.abs(q.y)<1.1){const d=S.cam.position.distanceTo(h);if(d<near){near=d;fd=d}}}
+  const ap=Math.min(c.aperture,near<6?.012:.006)
+  S.set({focus:fd,aperture:ap,ink:.9,inkFar:160,glow:.5,glowCut:.78,vignette:.38,grain:vhs?.06:.016,flash,
    lift:vhs?new T.Color(.05,.04,.08):new T.Color(.01,.012,.022),gain:new T.Color(gain,gain,gain*(vhs?1.1:1))})
   lightFrame(S.cam,S.H);hudDraw(t,st)
   S.frame(t)
