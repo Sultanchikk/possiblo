@@ -241,7 +241,14 @@ export function build(canvas){
   if(t>=11.9&&t<29.82)for(const s of eyeSmoke)s.update(t,S.cam)
   for(const s of eyeSmoke)s.root.visible=t>=11.9&&t<23.66
   lightFrame(S.cam,S.H);overlay(t)
-  S.set({focus:c.focus,aperture:c.aperture,ink:.9,inkFar:70,glow:.4,glowCut:.8,vignette:.38,grain:.016,lift:new T.Color(.01,.011,.02)})
+  // faces are never blurred (user 2026-12-19): focus on the nearest visible face in frame and cap the aperture
+  // (<= .012 under 6 m, <= .006 beyond) so only the background softens; a face pressed against the lens at the frame
+  // edge (foreground occluder) is skipped. Inserts with no face in frame keep their designed depth of field.
+  let fd=c.focus,ap=c.aperture,near=1e9
+  for(const [R,h] of [[kA,()=>kHead(kA)],[kW,()=>kHead(kW)],[vale,vHead]]){if(!R.root.visible)continue;const p=h(),q=p.clone().project(S.cam)
+   if(!(q.z<1&&Math.abs(q.x)<1.05&&Math.abs(q.y)<1.05))continue;const d=S.cam.position.distanceTo(p);if(d<.7&&Math.abs(q.x)>.45)continue;if(d<near){near=d;fd=d}}
+  if(near<1e9)ap=Math.min(ap,near<6?.012:.006)
+  S.set({focus:fd,aperture:ap,ink:.9,inkFar:70,glow:.4,glowCut:.8,vignette:.38,grain:.016,lift:new T.Color(.01,.011,.02)})
   S.frame(t)}
  function qa(){
   const a=sweep({duration:ALLEY_T-1/30,fps:30,pose:poseAll,world:wL,cams:t=>camL.apply(t),characters:[{name:'kirito',h:kA}]})

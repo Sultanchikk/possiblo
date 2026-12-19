@@ -11,7 +11,7 @@
 //    head, hair cap, raised arm with phone, umbrella), each with its own colours and idle motion.
 import * as T from 'three'
 import {createHero,HERO} from './hero.js'
-import {humanHead,hairShell} from './human.js'
+import {humanHead,hairShell,hand,skirt} from './human.js'
 import {cel,finish} from './toon.js'
 import {stand,aimHead,frame} from './poses.js'
 const v=(x=0,y=0,z=0)=>new T.Vector3(x,y,z)
@@ -48,8 +48,9 @@ function hairFor(g,h,R){
   case 'crop':shell(.072,.03,-.04,(x,y,z)=>.004+.006*sm(.03,.1,y));break
   case 'side':shell(.066,.026,-.05,(x,y,z)=>.005+.016*sm(.02,.1,y)*sm(-.04,.08,z)+.006*sm(0,.06,-x));break
   case 'bald_ring':shell(.2,.01,-.05,(x,y,z)=>.004*sm(.05,-.02,y));break
-  case 'bob':{shell(.062,.0,-.09,(x,y,z)=>.008+.016*sm(-.02,.1,y));add(new T.SphereGeometry(1,20,14,0,6.283,0,1.9),v(0,-.005,-.008),v(.104,.11,.112));break}
-  case 'long':{shell(.06,-.01,-.1,(x,y,z)=>.008+.014*sm(-.02,.1,y));const m=add(new T.CylinderGeometry(.085,.06,.24,18,1,true,Math.PI*.55,Math.PI*.9),v(0,-.1,-.01));m.material.side=T.DoubleSide;break}
+  case 'bob':{shell(.082,.0,-.09,(x,y,z)=>.008+.016*sm(-.02,.1,y));add(new T.SphereGeometry(1,24,8,0,6.283,0,1.15),v(0,-.005,-.008),v(.104,.11,.112))   // crown down to the fringe line
+   {const m=add(new T.SphereGeometry(1,24,8,Math.PI/2+.95,2*Math.PI-1.9,1.15,.75),v(0,-.005,-.008),v(.104,.11,.112));m.material.side=T.DoubleSide};break}   // sides and back to the jaw, open over the face
+  case 'long':{shell(.078,-.01,-.1,(x,y,z)=>.008+.014*sm(-.02,.1,y));const m=add(new T.CylinderGeometry(.085,.06,.24,18,1,true,Math.PI*.55,Math.PI*.9),v(0,-.1,-.01));m.material.side=T.DoubleSide;break}
   case 'ponytail':{shell(.064,.02,-.05,(x,y,z)=>.005+.01*sm(.02,.1,y));const tail=new T.Mesh(new T.CapsuleGeometry(.026,.13,4,8),mat);tail.position.set(0,-.02,-.115);tail.rotation.x=.5;g.add(tail);g.userData.tail=tail;break}
   case 'bun':{shell(.064,.02,-.05,(x,y,z)=>.005+.008*sm(.02,.1,y));add(new T.SphereGeometry(.04,14,10),v(0,.07,-.085));break}
   case 'puff':{add(new T.SphereGeometry(1,20,14),v(0,.04,-.012),v(.11,.1,.112));break}
@@ -80,7 +81,7 @@ export function createExtra(parent,o={}){
  const [skinL,skinS]=typeof pre.skin==='number'?SKINS[pre.skin]:pre.skin
  const coat=cel({lit:pre.coat,shade:shade(pre.coat)}),pants=cel({lit:pre.pants,shade:shade(pre.pants,.38)}),skin=cel({lit:skinL,shade:skinS}),boots=cel({lit:'#34323a',shade:'#0b0a0e'})
  const isHood=pre.outfit==='hoodie'||pre.outfit==='raincoat'
- let head=null
+ let head=null,skirtU=null
  const H=createHero(parent,{build:BUILDS[pre.build]||BUILDS.average,headY:.765,longSleeves:true,longPants:true,boots:true,number:false,
   hood:isHood?pre.coat:undefined,hoodUp:pre.outfit==='raincoat'&&o.hoodUp,
   mats:{skin:coat,shirt:coat,pants,neck:skin,limb:skin,hand:skin,shoe:boots,arm:coat,leg:pants},
@@ -90,12 +91,17 @@ export function createExtra(parent,o={}){
     head:{width:.074+.008*R()+(pre.build==='heavy'?.006:0),jawW:.06+.01*R()+(pre.sex==='m'?.005:-.004),jawY:-.07,chinW:.028+.008*R(),nose:.015+.006*R(),noseLen:.032+.01*R(),cheek:.001+.002*R()},
     hair:g=>{hairFor(g,pre.hair,R);return null}});return {face:(fc,t)=>head.face(fc,t)}},
   extras:({spine,body})=>{
-   if(pre.outfit==='coat'||pre.outfit==='raincoat'){ // a hem that flares over the hips (short enough not to meet the knees)
-    const m=new T.Mesh(new T.CylinderGeometry(.2,.25,.3,20,1,true),coat);m.material.side=T.DoubleSide;m.position.y=-.14;m.scale.z=.82;body.add(m)}
+   if(pre.outfit==='coat'||pre.outfit==='raincoat'){ // a real coat skirt: two cloth panels draped from the waist over the moving legs (human.js skirt)
+    const b=BUILDS[pre.build]||BUILDS.average,lining=cel({lit:shade(pre.coat,.55),shade:shade(pre.coat,.2)})
+    skirtU=skirt(body,spine,coat,lining,{length:pre.outfit==='coat'?.62:.5,flare:pre.outfit==='coat'?.08:.1,overlap:.3,open:.04,vent:.03,ventAt:.5,scale:s,torso:b.torso,thigh:b.thigh})}
    if(pre.outfit==='apron'){const a=cel({lit:'#e9e6de',shade:'#8a8794'}),m=new T.Mesh(new T.CylinderGeometry(.19,.23,.8,18,1,true,-1.05,2.1),a);m.material.side=T.DoubleSide;m.position.y=.08;spine.add(m)}
    if(pre.outfit==='jacket'){const z=new T.Mesh(new T.BoxGeometry(.012,.5,.01),cel({lit:'#c9ccd6',shade:'#55586a'}));z.position.set(0,.28,.19*(BUILDS[pre.build]||BUILDS.average).torso);spine.add(z)}
   }})
  H.root.scale.setScalar(s)
+ // real hands with per-finger curl (human.js) in place of the stock mitts; curl may be [thumb,index,middle,ring,little]
+ H.root.traverse(m=>{if(m.name==='brace'||m.name==='other-hand')m.visible=false})
+ const hands=[];{const n0=H.root.children.length;for(const d of [-1,1])hands.push(hand(H.root,skin,d,1));H.root.children.slice(n0).forEach(c=>finish(c))}
+ const inv=new T.Matrix4()
  const props=propsFor(H,pre.props||[],pre.coat==='#c9a23a'?'#2a3a5a':['#1b1d26','#7a2a2a','#2a3a5a','#c9a23a'][(R()*4)|0],R)
  for(const k in props)if(k!=='rec'){parent.add(props[k]);finish(props[k])}
  const ph=R()*10,sp=.8+.5*R()
@@ -110,9 +116,10 @@ export function createExtra(parent,o={}){
   const bob=Math.max(0,Math.sin(tt*5))
   const L=(a,b)=>a+(b-a)*k   // blend amount from idle (k is eased by the caller)
   switch(name){
-   case 'cheer':{P.root.y+=L(0,.06*bob);P.handL.p=Rf(-.32,L(-.3,.62+.08*bob),.05);P.handR.p=Rf(.32,L(-.3,.6+.08*Math.max(0,Math.sin(tt*5+1))),.05)
+   case 'cheer':{P.root.y+=L(0,.06*bob);P.handL.p=Rf(-.3,L(-.3,.98+.06*bob),.08);P.handR.p=Rf(.3,L(-.3,.96+.06*Math.max(0,Math.sin(tt*5+1))),.08)   // fists up over the head
     P.handL.curl=P.handR.curl=.95;P.face={...P.face,smile:.9*k,talk:.5*k*bob};P.headPitch=-.15*k;break}
-   case 'point':{P.handR.p=Rf(L(.25,.18),L(-.3,.42),L(.06,.5));P.handR.curl=.55;P.handR.angle=.3;P.face={...P.face,shock:.5*k,talk:.4*k*Math.abs(Math.sin(tt*9))};P.headYaw=0;break}
+   case 'point':{P.handR.p=Rf(L(.25,.2),L(-.3,.64),L(.06,.56));P.handR.curl=[.95,0,.92,.95,.97];P.handR.angle=L(.1,.15);P.handR.turn=L(0,-1.75);   // arm out at shoulder height, index finger forward and a little up
+   P.face={...P.face,shock:.5*k,talk:.4*k*Math.abs(Math.sin(tt*9))};P.headYaw=0;break}
    case 'film_phone':{P.handR.p=Rf(L(.25,.12),L(-.3,.38),L(.06,.32));P.handL.p=Rf(L(-.25,-.04),L(-.3,.36),L(.06,.32));P.handR.curl=P.handL.curl=.85;P.headYaw=0;P.headPitch=-.05;P.face={...P.face,squint:.3*k};break}
    case 'duck':{P.root.y-=L(0,.42);P.bend=L(.03,.55);P.footL.p=W(-.18,HERO.sole,.15);P.footR.p=W(.19,HERO.sole,-.12)
     P.handL.p=Rf(L(-.25,-.1),L(-.3,.5),L(.06,.2));P.handR.p=Rf(L(.25,.1),L(-.3,.5),L(.06,.2));P.headPitch=.5*k;P.face={...P.face,shock:.8*k,squint:.6*k};break}
@@ -126,6 +133,9 @@ export function createExtra(parent,o={}){
   // map back to world
   P.root=P.root.clone().multiplyScalar(s);for(const q of['footL','footR','handL','handR'])P[q]={...P[q],p:P[q].p.clone().multiplyScalar(s)}
   P.t=t;const r=H.pose(P,world)
+  inv.copy(H.root.matrixWorld).invert()
+  for(const [i,sd] of [[0,'L'],[1,'R']]){const pr=r.proxies.find(p=>p.name==='hand'+sd),h=P['hand'+sd];hands[i](pr.p.clone().applyMatrix4(inv),h.curl??.4,h.angle??(i?.08:-.08),h.turn||0,h.spin||0)}
+  if(skirtU)skirtU(r.proxies,t,{...P,floor:o2.floor||0})
   // props follow the hands
   const hp=n=>r.proxies.find(p=>p.name===n).p
   if(props.phone){const show=name==='film_phone'||(name==='idle'&&!!o2.phoneIdle);props.phone.visible=show;if(show){props.phone.position.copy(hp('handR')).add(v(0,.05*s,0));props.phone.rotation.set(0,yaw,0);props.rec.visible=Math.sin(t*6)>0}}
