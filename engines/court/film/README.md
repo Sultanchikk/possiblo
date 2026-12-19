@@ -24,6 +24,7 @@ fight/hero animations when `.riv` files exist. Renders headless in Chromium (sof
 | `cast/` | stickman rig and every character | `Court.cast.<id>(stage, layer, opts) → actor` |
 | `sets/<name>.js` | one set per file | `Court.sets.<name>(stage, opts) → {update(t), ground, anchors}`; creates its own layers with `stage.layer()`; `update(t)` animates its living background (time in seconds, deterministic: same t, same picture) |
 | `fx/<name>.js` | effects | `Court.fx.<name>(layer, opts) → {update(t)}` |
+| `fx/powers.js` | powers and elements (villain_body): ice fist, lightning, fire, wind, stone slabs, gravity shell + ripple (DisplacementFilter), lift, hanging drops, dust ring, black dot, rain with bending, screen cracks | `Court.fx.powers(layer,{refract,under})` → `.iceFist({...})…`, `update(t)`; test `scenes/vb_powers_test.js` |
 | `scenes/<name>.js` | one scene or chunk | `Court.scene({duration, fps, includes:[files], build(ctx), draw(t, ctx)})` |
 
 Rules: deterministic by time (never `Math.random()`, use `C.rand(seed)` / `C.noise(t)`); no linear motion between
