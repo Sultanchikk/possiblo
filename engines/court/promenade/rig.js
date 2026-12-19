@@ -27,7 +27,7 @@ function head(tom,yaw,mood,blink,talk,pitch){
  if(tom){
  for(const d of [-1,1]){
  at(0,0,0,d,1)
- let edge=31+d*u*11
+ if(d>0)c.globalAlpha*=clamp(1-u*3.4);let edge=31+d*u*10
  path('#aa9e97',0,edge,-19,[edge-3,-8],[edge-7,-9,edge-10,-2],[min(34,edge+2),1],[35,-10,29,-22])
  end()}
  let k=u*9
@@ -37,20 +37,20 @@ function head(tom,yaw,mood,blink,talk,pitch){
  path('#513e31',3,-33,-18,[-19,-12,19,-12,32+k,-12])
  }
  c.beginPath();c.arc(0,0,34.8,0,PI*2);c.clip()
- const side=clamp((u-.45)/.48),cx=22*u,fy=(tom?6:1)+(mood===1?5:0)-side*(tom?6:2)
+ const side=clamp((u-.52)/.36),turn=sin(u*PI*.5),cx=26.1*turn,fy=(tom?5:0)+(mood===1?2:0)-turn*(tom?5:3)
  for(let d of [-1,1]){
- let ex=cx+d*10.7*(1-.32*u*u)+(d<0?7.5:5)*side
- let sq=(1-.12*u)*(d>0?1-side:1)
+ let ex=d<0?mix(-10.5,20.7,turn):10.5+23*turn
+ let sq=d<0?1-.09*u:(1-.52*turn)*(1-side)
  if(sq<.04)continue
  at(ex,fy+d*u,0,sq,1)
- if(tom||mood===5){let slope=mood===5?2.3:1.1;path(W,2.8,-5,-11-d*slope,[5,-11+d*slope])}
+ if(tom||mood===5||mood===1){let slope=mood===5?2.3:mood===1?-.8:1.1;path(W,2.8,-5,-11-d*slope,[5,-11+d*slope])}
  if(blink)path(W,2.65,-4,0,[4,0])
  else if(mood===2){path(W,3.2,-4.8,1,[0,-6,4.6,1])}
  else if(mood===1)oval(0,0,3.4,3.7,W)
  else if(mood>=3){oval(0,0,5,5.8,W);oval(.3,0,2.45,3.25,K)}
  else{oval(0,.7,4.5,3.4,W);path(W,3,-6,-1.9,[6,-1.9])}
  end()}
- at(cx-1.5*side,fy+(tom?14:16),.05,1-.28*u,1)
+ at(cx,fy+(tom?14:16),-.18*turn,1-.39*turn,1-.14*turn)
  if(mood===4) {oval(0,0,5,5.4,W);oval(0,0,2.6,2.9,K)}
  else if(mood===5)path(W,2.6,-7,1,[-2,-4,1,5,7,1])
  else {let w=[9,6,6,7][mood],h=[6,1.6,5,8][mood]
@@ -127,5 +127,5 @@ function actor({id=0,x,y,scale=1,yaw=0,phase=0,pose=0,mood=-1,blink=false,talk=0
  at(hx,hy);head(tom,yaw,mood<0?(tom?2:0):mood,blink,talk,pitch+(walk?.03*sin(phase):0));end()
  end()
 }
-return actor
+actor.head=head;return actor
 }

@@ -1,5 +1,5 @@
 // 16 seconds, 24 fps. World units match the rig. Camera follows the walkers.
-function Promenade(canvas,make){
+function Promenade(canvas,make,backgroundOnly=false){
  const c=canvas.getContext('2d'),actor=CourtRig(c),{PI,sin,cos,abs}=Math
  const wrap=(x,w)=>(x%w+w)%w
  function rect(x,y,w,h,k){c.fillStyle=k;c.fillRect(x,y,w,h)}
@@ -54,6 +54,7 @@ function Promenade(canvas,make){
  }
  }
  }
+ if(backgroundOnly)return skyline
  const buffer=make(1280,720),b=buffer.getContext('2d')
  return frame=>{
  const t=frame/24,cam=t*123,close=t>=5&&t<8||t>=11&&t<14

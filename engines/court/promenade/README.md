@@ -13,3 +13,15 @@ node sound.js | ffmpeg -framerate 24 -i frames/%d.jpg -f f32le -ar 24000 -ac 1 -
 ```
 
 Pass frame numbers to render.cjs for stills. All background elements and sound are generated locally.
+
+## Pickup
+
+Open pickup.html or run node pack.cjs to build a standalone Court-Pickup.html.
+Frames 75–94 approach the ball. Fingers close by 103. Frame 116 starts the lift.
+The two palm anchors use ball-local offsets. The pose test checks both bone lengths, hand offsets and lift timing. It does not simulate fingertip contact forces.
+
+```sh
+node verify-pickup.cjs
+node render-pickup.cjs
+node sound.js --pickup | ffmpeg -framerate 24 -i pickframes/%d.jpg -f f32le -ar 24000 -ac 1 -i pipe:0 -t 10 -c:v libx264 -crf 14 -pix_fmt yuv420p -c:a aac -movflags faststart Court-Pickup.mp4
+```
