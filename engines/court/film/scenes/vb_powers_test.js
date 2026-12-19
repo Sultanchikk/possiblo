@@ -40,6 +40,7 @@ Court.scene({duration:23,fps:24,includes:['lib/shotcam.js','lib/post.js','sets/k
   this.blows=[9.3,9.72,10.12,10.9]
   pw.fire({t0:st(8.75),at:hand(A),size:1.05,floor:0,seed:2,life:st(11.5)-st(8.75)})
   for(const [i,b] of this.blows.entries()){const tb=st(b)
+   pw.smear({t0:tb-.085,at:hand(A),dir:0,len:170,arc:-14,w:34,col:0xefe8da,life:.085})
    pw.shellRipple({t0:tb,at:shellC,rx:215,ry:290,hit:()=>hand(A)(),seed:3+i,life:.6})
    this.fx.flash({t0:tb,x:760-205+10,y:fistY,size:i===3?1.1:.6,seed:5+i}).sparks({t0:tb,x:760-205+10,y:fistY,size:.8,dir:-1.3,spread:1.4,seed:6+i})}
   // ---- S9: lightning on the shell top

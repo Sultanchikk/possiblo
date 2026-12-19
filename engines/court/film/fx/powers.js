@@ -23,6 +23,7 @@
 // Props have volume (top planes in perspective, thickness, shading, rim light, cast shadows); characters stay flat.
 //   hangDrops      raindrops fall, brake and hang still in rings around a point (the raised finger)
 //   dustRing       flat ring of cel dust pushed outward along the ground
+//   smear          a 2-frame cel smear of a fast strike along the fist's path
 //   soulSmoke      grey light leaking from both eyes like thin smoke, fading (strength fn)
 //   blackDot       tiny matt black dot with a thin violet rim, specks and light spiralling into it, lens warp
 //   rain           streaks at three depths, ground splashes, edge drips; bends around moving bodies (`bend`)
@@ -125,8 +126,8 @@ C.fx.powers=(layer,opts={})=>{
    for(const e of list){const k=t-e.t0,L=e.life??life[e.kind];if(e.warp){e.warp.f.enabled=false;e.warp.f.scale.x=e.warp.f.scale.y=0}
     if(k<0||k>L)continue;draw[e.kind](e,k,t)}},
  }
- for(const n of ['soulSmoke','shell','iceFist','lightning','fire','wind','stoneLift','shellRipple','lift','hangDrops','dustRing','blackDot','rain','screenCracks'])api[n]=o=>api.add(n,o)
- const life={soulSmoke:1e9,shell:1e9,iceFist:4,lightning:1.2,fire:3,wind:3,stoneLift:4,shellRipple:.8,lift:6,hangDrops:6,dustRing:1.6,blackDot:6,rain:1e9,screenCracks:5}
+ for(const n of ['smear','soulSmoke','shell','iceFist','lightning','fire','wind','stoneLift','shellRipple','lift','hangDrops','dustRing','blackDot','rain','screenCracks'])api[n]=o=>api.add(n,o)
+ const life={smear:.12,soulSmoke:1e9,shell:1e9,iceFist:4,lightning:1.2,fire:3,wind:3,stoneLift:4,shellRipple:.8,lift:6,hangDrops:6,dustRing:1.6,blackDot:6,rain:1e9,screenCracks:5}
 
  // little shared bits
  const sparks=(cx,cy,k,seed,s,cols,dir=-PI/2,spread=PI*1.7,n=18,fl=1e9)=>{
@@ -140,7 +141,8 @@ C.fx.powers=(layer,opts={})=>{
    const a=R(sd)*TAU,x=cx+cos(a)*spread*s*(.2+.5*q)*(.4+R(sd+1)*.6)+C.noise(k*.9+sd)*18*s+wind*k*80*s
    const y=cy+sin(a)*spread*.22*s*q-rise*k*s*(.4+R(sd+2)*.6)
    cs.push([x,y,(16+R(sd+3)*18)*s*(.6+q*.5+k*.12)*die])}
-  cloud(g,cs,[0x7f9db3,0xaac6d6,0xd5e7ef],3)}
+  // frost mist is a cold haze, not a solid cloud: soft translucent ellipses, flattened and stretched, no ink edge
+  for(const [x,y,r] of cs){if(r<2)continue;g.ellipse(x,y,r*1.6,r*.8).fill({color:0xcfe4ef,alpha:.22});g.ellipse(x-r*.2,y-r*.15,r*1.1,r*.5).fill({color:0xeef7fb,alpha:.25})}}
 
  const draw={
  // ---- 1. Ice fist. o: {t0, at|x,y (the glove), tx,ty (contact point on the target surface), size (1 = 380 px tall,
@@ -415,6 +417,17 @@ C.fx.powers=(layer,opts={})=>{
    const dst=front<0?bk:fr;dst.push([bx,by-r1*.55+roll,r1]);if(th>.8)dst.push([bx+(R(sd+7)-.5)*14*s,by-r1*1.25+roll,r2])}
   cloud(back,bk,[0x6f6458,0x9a8c78,0xc9b89a],3);cloud(g,fr,[0x6f6458,0x9a8c78,0xc9b89a],3)
   back.ellipse(e.x,e.y,R0*.92,R0*.92*fl).fill({color:0x000000,alpha:.12*die}) // dust shadow under the wall
+ },
+ // ---- Smear (DIRECTING: smears on the fastest frames). o: {t0, at|x,y (the fist now), dir (motion angle), len, arc} or
+ //   path:(t)=>[x,y] (the fist's choreographed path) with lag (s back), w (px), col (sleeve colour), life (default 2 frames)}: a tapered cel shape along the
+ //   fist's recent path in the limb colour with the ink edge, plus three white speed ticks
+ smear(e,k,t){
+  const n=8,w=e.w??26,pts=[];if(e.path)for(let i=0;i<=n;i++)pts.push(e.path(t-(e.lag??.09)*i/n))
+  else{const [hx,hy]=pos(e,t),d=e.dir??PI,len=e.len??160;for(let i=0;i<=n;i++){const q=i/n;pts.push([hx-cos(d)*len*q,hy-sin(d)*len*q+Math.sin(q*PI)*(e.arc??18)])}}
+  const L=[],Rr=[];for(let i=0;i<=n;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(n,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=hypot(dx,dy)||1,hw=w*(1-i/n)**.8*.5
+   L.push(pts[i][0]-dy/l*hw,pts[i][1]+dx/l*hw);Rr.unshift(pts[i][0]+dy/l*hw,pts[i][1]-dx/l*hw)}
+  g.poly(L.concat(Rr)).fill(e.col??0xefe8da).stroke({width:3,color:INK,join:'round'})
+  for(let j=0;j<3;j++){const a=pts[2+j],b=pts[n-1-j];g.moveTo(a[0],a[1]-w*.6+j*w*.6).lineTo(b[0],b[1]-w*.6+j*w*.6).stroke({width:3,color:0xffffff,alpha:.8,cap:'round'})}
  },
  // ---- 5f. Grey soul smoke (c01 s038/s040/s045): grey light leaking from the eyes like smoke and fading.
  //   o: {t0, at:(t)=>[[x,y],[x,y]] (both eyes), size, life, strength:(t)=>0..1}

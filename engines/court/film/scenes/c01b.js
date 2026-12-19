@@ -19,6 +19,8 @@ Court.scene({duration:32.38,fps:24,includes:['lib/shotcam.js','lib/post.js','set
   const fxL=stage.layer('c01b_fx_l',1);fxL._cast=true;laund._layers.push(fxL)
   this.kL=C.cast.kirito(actL.l,'apron');this.kS=C.cast.kirito(actS.l,'walk_home');this.kA=C.cast.kirito(actA.l,'walk_home')
   this.vale=C.cast.vale(actA.l,'coat')
+  // sitting on the asphalt: the coat skirt falls to the ground round him (hem at floor level), not at standing height
+  this.vale.spec=Object.assign({},this.vale.spec,{coat:Object.assign({},this.vale.spec.coat,{len:.8})})
   // ---- props with volume: the tower cape on the counter (ivory, silver trim, real folds), the glass bottle in the alley
   this.capeG=new PIXI.Graphics();laund.anchors.counter.container.addChild(this.capeG) // on the counter top (counter layer coordinates)
   this.bottleG=new PIXI.Graphics();fxA.addChild(this.bottleG)
@@ -30,7 +32,13 @@ Court.scene({duration:32.38,fps:24,includes:['lib/shotcam.js','lib/post.js','set
   this.pwO.screenCracks({t0:-.6,x:0,y:0,w:C.W,h:C.H,px:C.W*.55,py:C.H*.48,size:1.3,dur:.4,seed:7,life:.95})
   const an=this.an=C.fx.anime(stage)
   const V=this.vale
-  const eyes=()=>{const j=V.joints,r=j.r,d=V.pose.yaw<0?-1:1;return [[V.x+j.hc[0]+d*r*.05-r*.33,V.y+j.hc[1]+r*.02],[V.x+j.hc[0]+d*r*.05+r*.33,V.y+j.hc[1]+r*.02]]}
+  // exact eye centres: the same construction as face() in cast/stick.js (35-unit head, each eye 0.42 rad off the face
+  // centre on a sphere, eye line fy from the turn and the look; the look includes the rig's own noise drift)
+  this.eyesOf=(a,t)=>{const j=a.joints,r=j.r,k=r/35,yaw=a.pose.yaw,u=Math.abs(yaw),A0=yaw*Math.PI/2,turn=Math.sin(u*Math.PI*.5)
+   const look=(a.pose.look||0)+C.noise(t*.7+a.seed)*.35,fy=-turn*2+look*3,out=[]
+   for(const d of [-1,1]){const th=A0+d*.42;if(Math.cos(th)<.22)continue;out.push([a.x+j.hc[0]+27*Math.sin(th)*k,a.y+j.hc[1]+fy*k])}
+   return out}
+  const eyes=t=>this.eyesOf(V,t)
   // grey soul light: s038-s040 strong, fading; again in s045
   pw.soulSmoke({t0:0,at:eyes,size:1,seed:3,life:40,strength:t=>{const a=t+T0;return a<78.24?0:a<84.5?C.clamp((a-78.3)/.3)*(a<82.8?1:C.clamp(1-(a-82.8)/1.2)):(a>91.41&&a<93.27?.8:0)}})
   // s044-s046: puddle water rises and hangs round the two of them, then falls at once
@@ -60,7 +68,7 @@ Court.scene({duration:32.38,fps:24,includes:['lib/shotcam.js','lib/post.js','set
    S('s039',79.64,1.5,'A',(u)=>{const f=C.shot.frame([V,KA],{pad:1.2});return {x:f.x,y:f.y,zoom:Math.min(1.3,f.zoom),rot:0}}),
    S('s040',81.14,1.68,'A',(u)=>{const [x,y]=head(V);return {x:x,y:y+10,zoom:C.mix(3,3.5,E.inOut(u)),rot:0}}),
    S('s041',82.82,1.67,'A',(u)=>{const [x,y]=head(KA);return {x:x-30,y:y+30,zoom:2.8,rot:0}}),
-   S('s042',84.49,1.66,'A',(u)=>({x:395,y:-40,zoom:C.mix(3.6,3.8,u),rot:0})),                              // insert: the bottle lifts
+   S('s042',84.49,1.66,'A',(u)=>({x:120,y:-40,zoom:C.mix(3.6,3.8,u),rot:0})),                              // insert: the bottle lifts
    S('s043',86.15,3.86,'A',(u)=>{const f=C.shot.frame([V,KA],{pad:1.12,size:'medium'});return {x:f.x,y:f.y,zoom:C.mix(1.6,1.75,E.sine(u)),rot:0}}),
    S('s044',90.01,1.4,'A',(u)=>{const f=C.shot.frame([V,KA],{pad:1.1,size:'medium'});return {x:f.x,y:f.y-30,zoom:C.mix(1.4,2.0,E.out(u)),rot:-.02}}),
    S('s045',91.41,1.86,'A',(u)=>{const [x,y]=head(V);return {x:x+25,y:y+20,zoom:C.mix(3.3,3.5,u),rot:0}}),
@@ -80,7 +88,7 @@ Court.scene({duration:32.38,fps:24,includes:['lib/shotcam.js','lib/post.js','set
   post.dof=t=>{const s=this.shotAt(t),z=stage.cam.zoom;return {focus:1,amount:z>2?.9:z>1.2?.45:.12}}
  },
  draw(t,{stage,C}){
-  const T=t+this.T0,E=C.ease,P=C.cast.pose,n=C.noise,sh=this.shotAt(t),u=C.clamp((t-sh.t0)/(sh.t1-sh.t0))
+  const T=t+this.T0,E=C.ease,P=(name,o)=>name==='sit'?C.cast.pose('stand',Object.assign({lean:-16,crouch:0,legN:[125,-73],legF:[132,-82],armN:[14,24],armF:[-8,30],head:-20,face:'pain'},o)):C.cast.pose(name,o),n=C.noise,sh=this.shotAt(t),u=C.clamp((t-sh.t0)/(sh.t1-sh.t0))
   for(const [s,key] of [[this.laund,'L'],[this.street,'S'],[this.alley,'A']])for(const l of s._layers)l.visible=sh.set===key
   const K=this.kL,KS=this.kS,KA=this.kA,V=this.vale
   // ================= laundromat (s031-s035)
@@ -127,11 +135,11 @@ Court.scene({duration:32.38,fps:24,includes:['lib/shotcam.js','lib/post.js','set
    const st=this.alley.state
    // Vale: slumped against the dumpster (s038-s045), writing on a scrap (s046); gone in s048-s049
    const vx=250
-   let vp=P('slump',{yaw:.45,face:'pain',head:-28,blink:T<89?.0:0})
-   if(T>=86.15&&T<90.01)vp=P('slump',{yaw:.45,face:'pain',head:-14,look:.2})
+   let vp=P('sit',{yaw:.45,face:'pain',head:-28,blink:T<89?.0:0})
+   if(T>=86.15&&T<90.01)vp=P('sit',{yaw:.45,face:'pain',head:-14,look:.2})
    if(T>=90.01&&T<93.27){ // grabs Kirito's wrist (declared contact): the near arm reaches up and right
-    const r=E.snap(C.clamp((T-90.05)/.12));vp=P('slump',{yaw:.45,face:'angry',head:-4,armN:[C.mix(20,108,r),C.mix(10,-30,r)],handN:'fist',talk:T>91.41&&T<93.2?Math.abs(n(T*14)):0})}
-   if(T>=93.27)vp=P('slump',{yaw:.45,face:'pain',head:-30,armN:[60,70],armF:[40,80],handN:'point',handF:'open'})
+    const r=E.snap(C.clamp((T-90.05)/.12));vp=P('sit',{yaw:.45,face:'angry',head:-4,lean:C.mix(-16,10,r),armN:[C.mix(20,100,r),C.mix(10,-10,r)],handN:'fist',talk:T>91.41&&T<93.2?Math.abs(n(T*14)):0})}
+   if(T>=93.27)vp=P('sit',{yaw:.45,face:'pain',head:-30,armN:[60,70],armF:[40,80],handN:'point',handF:'open'})
    V.root.visible=T<96.17;V.set(vx,0,vp).draw(t)
    // Kirito
    let kx=600,kp
@@ -139,13 +147,28 @@ Court.scene({duration:32.38,fps:24,includes:['lib/shotcam.js','lib/post.js','set
     if(q>.45&&q<.75)kp.legN=[45,-70]} // a long step over the puddle
    else if(T<82.82){kx=640;kp=P('stand',{yaw:-.55,face:T<81.14?'shock':'neutral',armN:T>=79.8?[C.key(T,[[79.8,20],[80.2,150,'out']]),80]:[8,10],handN:'open'})}
    else if(T<84.49){kx=640;kp=P('stand',{yaw:C.key(T,[[82.82,-.55],[83.5,.3,'inOut'],[84.2,-.3,'inOut']]),face:'shock',lean:-4})}
-   else if(T<90.01){kx=C.key(T,[[86.15,640],[86.6,540,'out']]);kp=P('kneel',{yaw:-.55,armN:[40,110],handN:'phone',armF:[10,30],face:'worried',
+   else if(T<90.01){kx=C.key(T,[[86.15,700],[86.6,620,'out']]);kp=P('kneel',{yaw:-.55,armN:[40,110],handN:'phone',armF:[10,30],face:'worried',
      talk:(T>86.25&&T<86.93)||(T>87.03&&T<87.44)||(T>87.74&&T<89.51)?Math.abs(n(T*16)):0})}
-   else if(T<93.27){kx=540;kp=P('kneel',{yaw:-.55,armN:[60,60],handN:'phone',armF:[10,30],face:'shock',lean:-10})}
-   else if(T<94.67){const q=C.clamp((T-93.3)/1.3);kx=C.mix(560,1250,E.in(q));kp=P('stand',Object.assign({yaw:.55,face:'shock'},C.cast.walk(T*2.6,1,1),{armN:[160,10],handN:'phone'}))}
+   else if(T<93.27){kx=C.key(T,[[90.01,620],[90.25,540,'snap']]);kp=P('kneel',{yaw:-.55,lean:C.key(T,[[90.01,6],[90.25,26,'snap']]),armN:[C.key(T,[[90.01,60],[90.2,84,'snap']]),C.key(T,[[90.01,60],[90.2,14,'snap']])],handN:'phone',armF:[10,30],face:'shock',lean:-10})}
+   else if(T<94.67){const q=C.clamp((T-93.3)/1.3);kx=C.mix(680,1250,E.in(q));kp=P('stand',Object.assign({yaw:.55,face:'shock'},C.cast.walk(T*2.6,1,1),{armN:[160,10],handN:'phone'}))}
    else if(T<97.22){const q=C.clamp((T-96.17)/1.05);kx=C.mix(1300,1080,E.out(q));kp=P('stand',Object.assign({yaw:-.55,face:'shock'},q<.8?C.cast.walk(T*1.6,.6):{}))}
    else{kx=1080;kp=P('stand',{yaw:C.key(T,[[97.22,-.55],[98,.5],[98.6,-.4]]),face:'sad'})}
    KA.set(kx,0,kp).draw(t)
+   // the grab (s044-s045, declared contact): both near arms are solved with two-bone IK (rig lengths: upper .17 h,
+   // forearm .155 h) to one meeting point between the two shoulders, so Vale's hand closes exactly on Kirito's wrist
+   if(T>=90.12&&T<93.27){const R=Math.PI/180
+    const shoulderOf=(a,pose)=>{const h=a.spec.h*a.scale,dir=pose.yaw<0?-1:1;a.set(a.x,a.y,Object.assign({},pose,{armN:[90,0]})).draw(t)
+     return {s:[a.x+a.joints.eN[0]-h*.17*dir,a.y+a.joints.eN[1]],L1:h*.17,L2:h*.155,dir}}
+    const ik=(q,tx,ty)=>{const dx=(tx-q.s[0])*q.dir,dy=ty-q.s[1],d=Math.min(Math.hypot(dx,dy),(q.L1+q.L2)*.995),base=Math.atan2(dx,dy)/R
+     const al=Math.acos(C.clamp((q.L1*q.L1+d*d-q.L2*q.L2)/(2*q.L1*d),-1,1))/R,be=Math.acos(C.clamp((q.L2*q.L2+d*d-q.L1*q.L1)/(2*q.L2*d),-1,1))/R
+     return q.dir>0?[base+al,-(al+be)]:[base-al,al+be]}
+    const qv=shoulderOf(V,vp),qk=shoulderOf(KA,kp)
+    // meeting point: on the line between the shoulders, a little below it, where both arms reach (Vale's 85 %)
+    const vx2=qk.s[0]-qv.s[0],vy2=qk.s[1]-qv.s[1],D=Math.hypot(vx2,vy2),reachV=(qv.L1+qv.L2)*.85
+    const reach=E.snap(C.clamp((T-90.12)/.1)),m=[qv.s[0]+vx2/D*reachV,qv.s[1]+vy2/D*reachV+30]
+    const mv=[C.mix(qv.s[0]+qv.dir*50,m[0],reach),C.mix(qv.s[1]+110,m[1],reach)]
+    KA.set(KA.x,KA.y,Object.assign({},kp,{armN:ik(qk,m[0]+qk.dir*-4,m[1]),handN:'phone'})).draw(t)
+    V.set(vx,0,Object.assign({},vp,{armN:ik(qv,mv[0],mv[1]),handN:'fist'})).draw(t)}
    // the grab: Vale's hand on Kirito's wrist (snap the hand to the wrist while it holds)
    this.av=[{x:V.x+V.joints.hc[0],y:V.y+V.joints.hc[1],r:V.joints.r+28},{x:KA.x+KA.joints.hc[0],y:KA.y+KA.joints.hc[1],r:KA.joints.r+28}]
    // light: phone screen on Kirito's face (s043), cold water light on both faces (s044-s045)
@@ -155,7 +178,7 @@ Court.scene({duration:32.38,fps:24,includes:['lib/shotcam.js','lib/post.js','set
    if(T>=90.01&&T<93.27)for(const h of [hk,hv])for(let i=0;i<4;i++)this.glow.circle(h[0],h[1],30+i*20).fill({color:0x9fd4ff,alpha:.06})
    // the glass bottle beside him (lifts a centimetre and wobbles in s042; hangs in s044)
    const bg=this.bottleG;bg.clear()
-   if(T<96.17){const lift=T>=84.6&&T<93.27?E.out(C.clamp((T-84.6)/.4))*14+(T>90.01?10:0):0,wob=lift?Math.sin(T*17)*.05:0,bx=400,by=-lift
+   if(T<96.17){const lift=T>=84.6&&T<93.27?E.out(C.clamp((T-84.6)/.4))*14+(T>90.01?10:0):0,wob=lift?Math.sin(T*17)*.05:0,bx=110,by=-lift
     const P2=(x,y)=>{const c=Math.cos(wob),s=Math.sin(wob);return [bx+x*c-y*s,by+x*s+y*c]}
     const body=[[-13,0],[13,0],[14,-52],[6,-66],[5,-88],[-5,-88],[-6,-66],[-14,-52]].map(([x,y])=>P2(x,y)).flat()
     if(lift)bg.ellipse(bx,0,16-lift*.3,4).fill({color:0,alpha:.35})
@@ -164,7 +187,7 @@ Court.scene({duration:32.38,fps:24,includes:['lib/shotcam.js','lib/post.js','set
     bg.poly([P2(6,-4),P2(11,-4),P2(12,-50),P2(7,-52)].flat()).fill({color:0x123322,alpha:.6})        // shadow side
     bg.poly([P2(-5,-88),P2(5,-88),P2(5,-94),P2(-5,-94)].flat()).fill(0x7d7468).stroke({width:2,color:0x100b12})
     // beads of water rising off the puddle (s042)
-    if(T>=84.6&&T<86.15)for(let i=0;i<9;i++){const q=((T-84.6)*.5+C.rand(i))%1,x=330+C.rand(i+3)*160,y=-q*36-2;bg.circle(x,y,3+C.rand(i+5)*2).fill(0xbcd2ea).stroke({width:1.2,color:0x100b12})}}
+    if(T>=84.6&&T<86.15)for(let i=0;i<9;i++){const q=((T-84.6)*.5+C.rand(i))%1,x=10+C.rand(i+3)*90,y=-q*36-2;bg.circle(x,y,3+C.rand(i+5)*2).fill(0xbcd2ea).stroke({width:1.2,color:0x100b12})}}
    // set state: sign flicker, the lid floats in s044, drops hang, tyre marks and tail lights in s048
    st.lidLift=T>=90.1&&T<93.27?E.out(C.clamp((T-90.1)/.4))*26:0
    const hang=T>=90.05&&T<93.27?E.out(C.clamp((T-90.05)/.5)):0;st.hang=hang;if(this.alley.anchors.rain)this.alley.anchors.rain.setHang(hang)
