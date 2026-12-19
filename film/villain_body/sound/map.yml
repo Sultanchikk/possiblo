@@ -4,14 +4,14 @@ rain_heavy: {L: [{f: rain/fs768870}], g: -20, bed: true}
 rain_on_metal: {L: [{f: rain/fs344721}], g: -24, bed: true}
 rain_resumes: {L: [{f: rain/fs592483, len: 2.0}], g: -18, at: 0.2}
 fountain_running: {L: [{f: water/fs493077}], g: -26, bed: true}
-crowd_roar_far: {L: [{f: crowd/fs480802, lp: 1600}], g: -24, bed: true}
-crowd_roar_wide: {L: [{f: crowd/fs480802, lp: 2400}], g: -20, bed: true}
-crowd_chant_far: {L: [{f: crowd/fs480802, lp: 900}], g: -26, bed: true}
+crowd_roar_far: {L: [{f: crowd/fs649156, lp: 1400}], g: -25, bed: true}
+crowd_roar_wide: {L: [{f: crowd/fs649156, lp: 3000}], g: -20, bed: true}
+crowd_chant_far: {L: [{f: crowd/fs649156, lp: 2000}], g: -22, bed: true}
 crowd_gasp: {L: [{f: crowd/fs826716, len: 1.0}], g: -14}
 crowd_boo: {L: [{f: crowd/fs480802, len: 1.5, lp: 700}], g: -18}
 crowd_rising_scream: {L: [{f: crowd/fs613579, len: 1.5}, {f: crowd/fs480802, len: 1.5}], g: -14}
 screams_crowd: {L: [{f: crowd/fs613579, len: 1.2}], g: -14}
-ice_crack_huge: {L: [{f: water/fs666549, len: 0.8}, {syn: crunch, p: {dur: 0.5}}, {syn: boom, p: {f0: 90, f1: 40, dur: 0.6}}], g: -4, at: 0.15}
+ice_crack_huge: {L: [{f: glass/fs719973, len: 0.9}, {f: impact/fs755054, len: 1.2}, {f: impact/fs856174, len: 1.5, g: -6}], g: -2, at: 0.15}
 ice_crackle: {L: [{f: fire/Bones_breaking, len: 1.2, hp: 1500}], g: -16}
 stone_grind_long: {L: [{syn: grind, p: {dur: 0.9, f0: 300, lo: 300, hi: 3000}}, {f: impact/fs435837, len: 0.9}], g: -8, at: 0.15}
 stone_grind: {L: [{syn: grind, p: {dur: 0.7, f0: 260, lo: 300, hi: 2500}}], g: -10}
@@ -21,9 +21,9 @@ shell_wobble_hum: {L: [{syn: hum, p: {f0: 70, dur: 1.0, tremolo: 0.8}}], g: -12}
 shell_stutter: {L: [{syn: hum, p: {f0: 70, dur: 0.3, tremolo: 0.95}}, {syn: tick, p: {pitch: 0.6}}], g: -10}
 car_alarm: {L: [{syn: siren, p: {dur: 1.5, far: false}, hp: 600}], g: -22}
 car_suspension_creak: {L: [{f: metal/Door_handle, len: 0.6}], g: -12}
-thunder_crack: {L: [{f: thunder/fs840628, len: 1.2}], g: -6}
+thunder_crack: {L: [{f: electric/fs675761, len: 0.8}, {f: thunder/fs840628, len: 1.2, g: -3}], g: -4}
 metal_shear: {L: [{f: metal/fs351366, len: 0.5}, {syn: metal_ring, p: {f0: 520, dur: 0.6}}], g: -8}
-metal_crash: {L: [{f: metal/fs332058, len: 1.2}], g: -4}
+metal_crash: {L: [{f: metal/fs332058, len: 1.2}, {f: impact/fs755054, len: 1.0, g: -6}], g: -3}
 sparks_crackle: {L: [{f: electric/fs87976, len: 0.8}], g: -16}
 whoosh_dive: {L: [{f: whoosh/fs812666, len: 0.6}], g: -6, at: 0}
 whoosh_heavy: {L: [{f: whoosh/fs812685, len: 0.8}], g: -6}
@@ -33,7 +33,7 @@ whoosh_whip_pan: {L: [{syn: whoosh, p: {dur: 0.3, lo: 600, hi: 5000}}], g: -8, a
 flame_roar: {L: [{f: fire/fs483323, len: 0.9}, {syn: whoosh, p: {dur: 0.4, lo: 200, hi: 2000}}], g: -6}
 flame_flare: {L: [{f: fire/fs734665, len: 0.6}], g: -10}
 flame_crackle_soft: {L: [{f: fire/fs554855}], g: -24, bed: true}
-punch_fire_impact: {L: [{f: impact/fs495788, len: 0.5}, {syn: boom, p: {f0: 110, f1: 40, dur: 0.8}}, {f: fire/fs483323, len: 0.6}], g: -2, at: 0.1}
+punch_fire_impact: {L: [{f: impact/fs755054, len: 1.2}, {f: impact/fs749465, len: 1.6, g: -4}, {f: fire/fs483323, len: 0.6, g: -6}, {f: impact/fs856174, len: 1.6, g: -6}], g: -1, at: 0.09}
 splash_big_cut_silence: {L: [{f: water/Monplaisir, len: 0.9}], g: -6, at: 0.3}
 steel_shriek_bolts: {L: [{f: metal/fs351367, len: 1.2, rep: [3, 0.35]}, {syn: metal_ring, p: {f0: 900, dur: 1.0, glide: -0.3}}], g: -8}
 steel_creak: {L: [{f: metal/Door_handle, len: 1.0, rate: 0.6}], g: -12}
@@ -44,7 +44,7 @@ glass_tick: {L: [{syn: tick, p: {pitch: 1.7}}], g: -12, rep: [3, 0.3]}
 glass_scatter: {L: [{f: glass/fs554566, len: 0.8}], g: -10}
 heartbeat_single: {L: [{f: heartbeat/fs232481, len: 0.7}], g: -4, at: 0.2}
 heartbeat_slow: {L: [{f: heartbeat/fs232481}], g: -12, bed: true}
-cut_to_silence: {L: [{syn: boom, p: {f0: 60, f1: 30, dur: 0.4}}], g: -14, at: 0}
+cut_to_silence: {L: [{f: impact/fs856174, len: 2.5}, {f: impact/fs755054, len: 1.0, g: -8}], g: -6, at: 0}
 silence_room_tone: {L: [{syn: hiss, p: {dur: 2.0, lo: 300, hi: 2000, a: 0.005}}], g: -40, bed: true}
 breath_strained: {L: [{syn: whisper, p: {dur: 1.2, voiced: 0.2}}], g: -16}
 clock_tick_heavy: {L: [{syn: tick, p: {pitch: 0.6, magic: 0.0}}], g: -6, rep: [2, 0.5]}

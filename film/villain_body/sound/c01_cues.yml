@@ -1,0 +1,13 @@
+# Exact sound cue times for c01 part 1 (seconds from the shot start), synced to scenes/vb_c01a.js (lead).
+c01_s001: {ice_crack_huge: 0.15, stone_grind_long: 0.2, +whoosh_heavy: 0.0}
+c01_s003: {gravity_hum_deep: 0.0, car_suspension_creak: 0.1}
+c01_s003b: {thunder_crack: 0.14, metal_shear: 0.18, whoosh_heavy: 0.0}
+c01_s004: {metal_crash: 0.39, glass_scatter: 0.45, car_alarm: 0.8, +sparks_crackle: 0.4}
+c01_s005: {flame_roar: 0.0, whoosh_dive: 0.0}
+c01_s005b: {punch_fire_impact: 0.09, shell_wobble_hum: 0.12}
+c01_s006: {splash_big_cut_silence: 0.3, crowd_gasp: 0.6, +stone_crunch: 1.14}
+c01_s007: {steel_shriek_bolts: 0.45, sparks_crackle: 0.5, wind_roar: 0.0, stone_grind: 0.4}
+c01_s009: {whoosh_rising_huge: 1.15}
+c01_s013: {cut_to_silence: 0.0, heartbeat_single: 0.05, +glass_crack_small: 0.02}
+c01_s020: {shell_stutter: 0.54, glass_crack_small: 0.56}
+c01_s030: {tape_whirr: 0.0, tape_stop_clunk: 1.25}
