@@ -1,34 +1,45 @@
+# c02 "The face" shot table (designed 2026-12-19 by helper c1; timing kept from the voices). Build list: shots/c02_build.md.
 - id: c02_s001
   kind: action
   lines: []
   src: 'Kirito''s tiny bedroom at night. He reaches for a cup on the shelf; the cup slides across the shelf into his hand on its own. He stares
     at it. SFX: a ceramic scrape, a clock ticking.'
   dur: 1.4
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 2.0
   t0: 0.0
+  set: kirito_bedroom
+  size: medium
+  camera: static
+  lens: 35
+  light: 'night: one warm desk lamp #ffb45a low left, cold blue street light through the window #8fa6d8 from the right, the cup lit by the lamp'
+  cast:
+  - who: kirito
+    costume: home
+    do:
+    - reach_shelf
+    - freeze_stare
+    face: shock
+  fx:
+  - lift
+  - dust_falling_off
+  - lens_warp_soft
+  text: null
+  sfx:
+  - ceramic_scrape
+  - clock_tick
+  music: piano_low
+  bg:
+  - clock_hand
+  - curtain_draft
+  - neighbour_window_light
+  note: Tiny bedroom (bed, shelf, posters, laundry pile, window to a brick wall). Kirito (his own thin body) reaches for the cup; 10 cm before
+    his fingers the cup slides along the shelf into his hand by itself (slow, a little wobble, dust ring on the shelf). He freezes, stares at
+    the cup.
 - id: c02_s002
   kind: narrator
   lines:
   - That night your cup slides into your hand before you touch it.
   dur: 2.16
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 5.4
   t0: 1.4
   audio:
@@ -36,20 +47,34 @@
     start: 0.0
     end: 3.555
     at: -1.4
+  set: kirito_bedroom
+  size: insert
+  camera: push_in
+  lens: 45
+  light: 'night: one warm desk lamp #ffb45a low left, cold blue street light through the window #8fa6d8 from the right, the cup lit by the lamp'
+  cast:
+  - who: kirito
+    costume: home
+    do:
+    - hold_cup
+    - hand_tremble
+    face: none
+  fx:
+  - bokeh
+  text: null
+  sfx:
+  - clock_tick
+  music: piano_low
+  bg:
+  - clock_hand
+  - curtain_draft
+  - phone_screen_glow
+  note: 'Insert: the cup in his black hand, a ring of tea still trembling; slow push.'
 - id: c02_s003
   kind: narrator
   lines:
   - You decide you are tired.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 2.5
   t0: 3.56
   audio:
@@ -57,20 +82,34 @@
     start: 3.555
     end: 4.86
     at: -0.0
+  set: kirito_bedroom
+  size: medium
+  camera: static
+  lens: 32
+  light: 'night: one warm desk lamp #ffb45a low left, cold blue street light through the window #8fa6d8 from the right, the cup lit by the lamp'
+  cast:
+  - who: kirito
+    costume: home
+    do:
+    - put_cup_down
+    - rub_eyes
+    face: tired
+  fx: []
+  text: null
+  sfx:
+  - cup_set_down
+  - sigh
+  music: piano_low
+  bg:
+  - clock_hand
+  - curtain_draft
+  - neighbour_window_light
+  note: He puts the cup down carefully, far from the edge, rubs his eyes.
 - id: c02_s004
   kind: narrator
   lines:
   - You go to sleep.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 2.1
   t0: 5.06
   audio:
@@ -78,37 +117,71 @@
     start: 4.86
     end: 5.795
     at: -0.2
+  set: kirito_bedroom
+  size: wide
+  camera: static
+  lens: 24
+  light: 'night: one warm desk lamp #ffb45a low left, cold blue street light through the window #8fa6d8 from the right, the cup lit by the lamp;
+    the lamp clicks off at 0.9 s, only the blue window light remains'
+  cast:
+  - who: kirito
+    costume: home
+    do:
+    - lie_down
+    - lamp_off
+    face: tired
+  fx: []
+  text: null
+  sfx:
+  - lamp_click
+  - bed_creak
+  music: piano_low
+  bg:
+  - clock_hand
+  - curtain_draft
+  - neighbour_window_light_off
+  note: 'Wide of the tiny room: he lies down, clicks the lamp off; the neighbour window across the brick wall goes dark too.'
 - id: c02_s005
   kind: action
   lines: []
   src: 'match cut, eyes opening. Silk sheets, a glass wall, a city sixty floors below at dawn. The sheets float an inch off the bed and drop when
     he sits up. SFX: a soft whump, a far-off helicopter.'
   dur: 1.4
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 2.0
   t0: 6.56
+  set: vale_penthouse
+  size: extreme_close
+  camera: pull_out
+  lens: 50
+  light: 'dawn: low pink-gold sun #ffc89a through the glass wall from camera-left, cool steel-blue fill #b8c2cf from the city below, white sheets
+    bouncing light'
+  cast:
+  - who: vale
+    costume: sleep_shirt
+    do:
+    - eyes_open
+    - sit_up
+    face: shock
+  fx:
+  - match_cut
+  - lift
+  - motes
+  text: null
+  sfx:
+  - soft_whump
+  - helicopter_far
+  music: piano_low
+  bg:
+  - city_traffic_streams
+  - helicopter_far
+  - clouds_drifting
+  note: 'MATCH CUT on closed eyes (Kirito''s in the dark) to eyes opening: Vale''s grey-green eyes. Pull out: silk sheets floating 2-3 cm off
+    the bed settle with a soft whump as he sits up; glass wall, the city 60 floors below at dawn.'
 - id: c02_s006
   kind: narrator
   lines:
   - You wake up sixty floors above the city.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 3.7
   t0: 7.96
   audio:
@@ -116,36 +189,72 @@
     start: 5.795
     end: 8.08
     at: -2.0
+  set: vale_penthouse
+  size: extreme_wide
+  camera: crane
+  lens: 20
+  light: 'dawn: low pink-gold sun #ffc89a through the glass wall from camera-left, cool steel-blue fill #b8c2cf from the city below, white sheets
+    bouncing light'
+  cast:
+  - who: vale
+    costume: sleep_shirt
+    do:
+    - sit_on_bed
+    - look_around
+    face: confusion
+  fx:
+  - odometer
+  text: odometer 60 FLOORS
+  sfx:
+  - wind_glass
+  - odometer_tick
+  music: piano_low
+  bg:
+  - city_traffic_streams
+  - helicopter_far
+  - clouds_drifting
+  note: 'Crane back through the glass wall: the bedroom box hanging over the dawn city; odometer "60" rolls up the side of the tower on "sixty
+    floors".'
 - id: c02_s007
   kind: action
   lines: []
   src: 'bathroom mirror. A tall handsome stranger looks back; Kirito touches his own new jaw, and the stranger does too. SFX: a sharp breath.'
   dur: 1.4
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 2.0
   t0: 9.46
+  set: vale_penthouse_bath
+  size: medium
+  camera: static
+  lens: 35
+  light: 'marble bathroom: soft cool overhead panel #e8f0ff, warm vanity strip under the mirror #ffd9a8, reflections on marble'
+  cast:
+  - who: vale
+    costume: sleep_shirt
+    do:
+    - touch_jaw
+    - lean_to_mirror
+    face: shock
+  - who: vale_reflection
+    do:
+    - mirror_copy
+    face: shock
+  fx:
+  - mirror_reflection
+  text: null
+  sfx:
+  - sharp_breath
+  music: tension_low
+  bg:
+  - steam_on_mirror_edges
+  - city_through_window
+  - tap_drip
+  note: 'Over his shoulder into the big mirror: the tall handsome stranger. Kirito touches his new jaw; the reflection does the same (real mirror:
+    second camera or a flipped double; the hands meet the glass plane).'
 - id: c02_s008
   kind: narrator
   lines:
   - The man in the mirror has the face from the alley.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 5.0
   t0: 10.86
   audio:
@@ -153,20 +262,33 @@
     start: 8.08
     end: 10.505
     at: -2.0
+  set: vale_penthouse_bath
+  size: close
+  camera: push_in
+  lens: 50
+  light: 'marble bathroom: soft cool overhead panel #e8f0ff, warm vanity strip under the mirror #ffd9a8, reflections on marble'
+  cast:
+  - who: vale_reflection
+    do:
+    - mirror_copy
+    - touch_jaw
+    face: shock
+  fx:
+  - memory_flash:alley
+  text: null
+  sfx:
+  - electric_crackle_low
+  music: tension_low
+  bg:
+  - steam_on_mirror_edges
+  - city_through_window
+  - tap_drip
+  note: Push on the reflection's face; a 6-frame flash of the alley face (grey light, rain) laid over it, matching.
 - id: c02_s009
   kind: narrator
   lines:
   - So do you.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 1.6
   t0: 12.36
   audio:
@@ -174,20 +296,32 @@
     start: 10.505
     end: 11.295
     at: -1.07
+  set: vale_penthouse_bath
+  size: close
+  camera: static
+  lens: 50
+  light: 'marble bathroom: soft cool overhead panel #e8f0ff, warm vanity strip under the mirror #ffd9a8, reflections on marble'
+  cast:
+  - who: vale
+    costume: sleep_shirt
+    do:
+    - stare
+    face: shock
+  fx: []
+  text: null
+  sfx:
+  - tap_drip
+  music: tension_low
+  bg:
+  - steam_on_mirror_edges
+  - city_through_window
+  - tap_drip
+  note: 'Reverse: his real face, same expression as the reflection. Hold.'
 - id: c02_s010
   kind: narrator
   lines:
   - You are a head taller.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 2.5
   t0: 13.86
   audio:
@@ -195,20 +329,35 @@
     start: 11.295
     end: 12.815
     at: -1.79
+  set: vale_penthouse_bath
+  size: medium
+  camera: tilt
+  lens: 28
+  light: 'marble bathroom: soft cool overhead panel #e8f0ff, warm vanity strip under the mirror #ffd9a8, reflections on marble'
+  cast:
+  - who: vale
+    costume: sleep_shirt
+    do:
+    - stand_tall
+    - duck_doorframe
+    face: confusion
+  fx:
+  - chalk_arrows
+  text: 'chalk: a head-height line "YOU" and one higher "NOW"'
+  sfx:
+  - knock_head_soft
+  music: comedy_pizzicato
+  bg:
+  - steam_on_mirror_edges
+  - city_through_window
+  - tap_drip
+  note: He turns and bumps the top of the door frame with his forehead (he is not used to being 1.93 m); white chalk marks his old height a head
+    lower.
 - id: c02_s011
   kind: narrator
   lines:
   - Your hands are not yours.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 2.5
   t0: 15.36
   audio:
@@ -216,20 +365,34 @@
     start: 12.815
     end: 14.27
     at: -1.77
+  set: vale_penthouse_bath
+  size: insert
+  camera: static
+  lens: 45
+  light: 'marble bathroom: soft cool overhead panel #e8f0ff, warm vanity strip under the mirror #ffd9a8, reflections on marble'
+  cast:
+  - who: vale
+    costume: sleep_shirt
+    do:
+    - look_at_hands
+    - flex_fingers
+    face: none
+  fx:
+  - bokeh
+  text: null
+  sfx:
+  - knuckle_crack
+  music: comedy_pizzicato
+  bg:
+  - steam_on_mirror_edges
+  - city_through_window
+  - tap_drip
+  note: 'Insert: his big long-fingered hands turning over in front of the mirror.'
 - id: c02_s012
   kind: narrator
   lines:
   - They are nicer.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 1.6
   t0: 16.86
   audio:
@@ -237,37 +400,65 @@
     start: 14.27
     end: 15.25
     at: -1.81
+  set: vale_penthouse_bath
+  size: close
+  camera: static
+  lens: 45
+  light: 'marble bathroom: soft cool overhead panel #e8f0ff, warm vanity strip under the mirror #ffd9a8, reflections on marble'
+  cast:
+  - who: vale
+    costume: sleep_shirt
+    do:
+    - look_at_hands
+    - small_smile
+    face: polite_confusion
+  fx: []
+  text: null
+  sfx: []
+  music: comedy_pizzicato
+  bg:
+  - steam_on_mirror_edges
+  - city_through_window
+  - tap_drip
+  note: A small involuntary smile at the nice hands (comedy beat).
 - id: c02_s013
   kind: action
   lines: []
   src: 'insert, his hand in the pocket of the long dark coat thrown on a chair. A folded scrap of paper, rain-stained, written in a hurry. SFX:
     a paper rustle.'
   dur: 1.4
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: CYRUS ALDEN KILLED ME. EVERYTHING ON HIM IS IN MY BASE UNDER THE DAM. ONLY THIS HAND OPENS IT NOW. — D.V.
-  sfx: []
-  music: null
   dur_plan: 2.0
   t0: 18.36
+  set: vale_penthouse
+  size: insert
+  camera: static
+  lens: 45
+  light: 'dawn: low pink-gold sun #ffc89a through the glass wall from camera-left, cool steel-blue fill #b8c2cf from the city below, white sheets
+    bouncing light'
+  cast:
+  - who: vale
+    costume: sleep_shirt
+    do:
+    - hand_in_pocket
+    - pull_note
+    face: none
+  fx:
+  - paper_unfold
+  text: 'the note (card): "CYRUS ALDEN KILLED ME. EVERYTHING ON HIM IS IN MY BASE UNDER THE DAM. ONLY THIS HAND OPENS IT NOW. — D.V."'
+  sfx:
+  - paper_rustle
+  music: tension_low
+  bg:
+  - city_traffic_streams
+  - coat_lining_glint
+  - clouds_drifting
+  note: 'Insert: his hand slides into the pocket of the long dark coat thrown on a chair (wine lining visible) and pulls out a folded rain-stained
+    scrap; it unfolds to the camera. The CARD text is the handwriting on the note itself, legible for 1.5 s.'
 - id: c02_s014
   kind: narrator
   lines:
   - The note says the city's greatest hero is a murderer.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 4.5
   t0: 19.76
   audio:
@@ -275,20 +466,34 @@
     start: 15.25
     end: 18.35
     at: -2.0
+  set: vale_penthouse
+  size: close
+  camera: push_in
+  lens: 50
+  light: 'dawn: low pink-gold sun #ffc89a through the glass wall from camera-left, cool steel-blue fill #b8c2cf from the city below, white sheets
+    bouncing light'
+  cast:
+  - who: vale
+    costume: sleep_shirt
+    do:
+    - read_note
+    face: confusion
+  fx:
+  - bokeh
+  text: the note in the foreground, ALDEN underlined
+  sfx:
+  - paper_rustle
+  music: tension_low
+  bg:
+  - city_traffic_streams
+  - helicopter_far
+  - clouds_drifting
+  note: Over the note to his face reading it; the word ALDEN in the foreground in focus, then rack to his face.
 - id: c02_s015
   kind: narrator
   lines:
   - You laugh.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 1.2
   t0: 21.26
   audio:
@@ -296,20 +501,34 @@
     start: 18.35
     end: 19.19
     at: -0.4
+  set: vale_penthouse
+  size: medium
+  camera: static
+  lens: 35
+  light: 'dawn: low pink-gold sun #ffc89a through the glass wall from camera-left, cool steel-blue fill #b8c2cf from the city below, white sheets
+    bouncing light'
+  cast:
+  - who: vale
+    costume: sleep_shirt
+    do:
+    - laugh
+    - shake_head
+    face: polite_smile
+  fx: []
+  text: null
+  sfx:
+  - short_laugh
+  music: comedy_pizzicato
+  bg:
+  - city_traffic_streams
+  - helicopter_far
+  - clouds_drifting
+  note: He laughs once, shakes his head.
 - id: c02_s016
   kind: narrator
   lines:
   - It is the note of a madman.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 3.3
   t0: 22.76
   audio:
@@ -317,37 +536,72 @@
     start: 19.19
     end: 20.915
     at: -1.06
+  set: vale_penthouse
+  size: medium
+  camera: static
+  lens: 35
+  light: 'dawn: low pink-gold sun #ffc89a through the glass wall from camera-left, cool steel-blue fill #b8c2cf from the city below, white sheets
+    bouncing light'
+  cast:
+  - who: vale
+    costume: coat
+    do:
+    - toss_note
+    - put_on_coat
+    face: polite_smile
+  fx: []
+  text: null
+  sfx:
+  - coat_swish
+  music: comedy_pizzicato
+  bg:
+  - city_traffic_streams
+  - helicopter_far
+  - clouds_drifting
+  note: Tosses the note on the bed, swings the long coat on (wine lining flares); the note lands face up.
 - id: c02_s017
   kind: action
   lines: []
   src: 'street level, morning crowd. Kirito, in Vale''s long dark coat, walks to a coffee cart. Heads turn one by one along the pavement like
     dominoes. SFX: footsteps, chatter dying away.'
   dur: 1.4
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 2.0
   t0: 24.26
+  set: downtown_street
+  size: wide
+  camera: track
+  lens: 28
+  light: 'overcast morning: steel sky key #b8c2cf from above, warm stone #cbb89a bounce, glass reflections, the coffee cart steam backlit'
+  cast:
+  - who: vale
+    costume: coat
+    do:
+    - walk_to_cart
+    face: neutral
+  - who: crowd_street
+    do:
+    - walk
+    - turn_head
+    - stop_stare
+    face: mixed
+  fx:
+  - head_turn_dominoes
+  text: null
+  sfx:
+  - footsteps_pavement
+  - chatter_dying
+  music: tension_low
+  bg:
+  - cars_buses_both_ways
+  - pigeons
+  - traffic_lights
+  - flags_on_poles
+  note: Track with him along the pavement to the coffee cart; heads turn one by one behind him like dominoes (12+ extras, each a different preset).
 - id: c02_s018
   kind: narrator
   lines:
   - You go out for coffee.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 2.5
   t0: 25.66
   audio:
@@ -355,37 +609,80 @@
     start: 20.915
     end: 22.005
     at: -2.0
+  set: downtown_street
+  size: medium
+  camera: static
+  lens: 35
+  light: 'overcast morning: steel sky key #b8c2cf from above, warm stone #cbb89a bounce, glass reflections, the coffee cart steam backlit'
+  cast:
+  - who: vale
+    costume: coat
+    do:
+    - stop_at_cart
+    - smile_polite
+    face: polite_smile
+  - who: coffee_seller
+    do:
+    - pour_coffee
+    face: neutral
+  fx:
+  - steam
+  text: null
+  sfx:
+  - coffee_pour
+  - street_ambience
+  music: tension_low
+  bg:
+  - cart_steam
+  - cars_buses_both_ways
+  - screen_news_loop
+  note: 'At the cart: the round coffee seller (60s, apron, cap) pours without looking up.'
 - id: c02_s019
   kind: action
   lines: []
   src: 'the coffee seller sees his face and drops the cup. Phones rise around him, twenty of them, all recording. SFX: a cup smashing, camera
     clicks.'
   dur: 1.4
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 2.0
   t0: 27.16
+  set: downtown_street
+  size: medium
+  camera: push_in
+  lens: 40
+  light: 'overcast morning: steel sky key #b8c2cf from above, warm stone #cbb89a bounce, glass reflections, the coffee cart steam backlit'
+  cast:
+  - who: coffee_seller
+    do:
+    - look_up
+    - drop_cup
+    face: shock
+  - who: vale
+    costume: coat
+    do:
+    - flinch
+    face: shock
+  - who: crowd_street
+    do:
+    - film_phone
+    face: shock
+  fx:
+  - water_splash
+  - smear
+  text: null
+  sfx:
+  - cup_smash
+  - camera_clicks
+  music: tension_rise
+  bg:
+  - phones_rising
+  - cars_buses_both_ways
+  - cart_steam
+  note: The seller looks up, sees the face, drops the cup (it smashes, coffee splash); around them phones rise one after another.
 - id: c02_s020
   kind: narrator
   lines:
   - Twenty phones come up at once.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 2.9
   t0: 28.56
   audio:
@@ -393,37 +690,76 @@
     start: 22.005
     end: 23.83
     at: -2.0
+  set: downtown_street
+  size: wide
+  camera: pull_out
+  lens: 24
+  light: 'overcast morning: steel sky key #b8c2cf from above, warm stone #cbb89a bounce, glass reflections, the coffee cart steam backlit'
+  cast:
+  - who: vale
+    costume: coat
+    do:
+    - raise_hands_slightly
+    - look_around
+    face: polite_confusion
+  - who: crowd_street
+    do:
+    - film_phone
+    - back_away
+    face: shock
+  fx:
+  - odometer
+  - phone_labels:VILLAIN
+  - live_overlay
+  text: odometer 20 PHONES; one phone close-up gets the pop label "VILLAIN" (bible 3.8)
+  sfx:
+  - camera_clicks
+  - odometer_tick
+  - label_pop
+  music: tension_rise
+  bg:
+  - phones_recording
+  - cars_buses_both_ways
+  - screen_news_loop
+  note: 'Pull out: a ring of twenty raised phones around him; cut-in 0.5 s to one phone screen: his face with a pop label "VILLAIN" and speed-line
+    burst.'
 - id: c02_s021
   kind: action
   lines: []
   src: 'whip-pan up to a giant screen on the building opposite: his new face, red banner "DORIAN VALE SIGHTED DOWNTOWN · DO NOT APPROACH". SFX:
     a news jingle.'
   dur: 1.4
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 2.0
   t0: 30.06
+  set: downtown_street
+  size: wide
+  camera: tilt
+  lens: 24
+  light: 'overcast morning: steel sky key #b8c2cf from above, warm stone #cbb89a bounce, glass reflections, the coffee cart steam backlit'
+  cast:
+  - who: vale
+    costume: coat
+    do:
+    - look_up
+    face: shock
+  fx:
+  - whip_pan
+  - zoom_blur
+  text: 'giant screen (diegetic): his face, red banner DORIAN VALE SIGHTED DOWNTOWN · DO NOT APPROACH'
+  sfx:
+  - news_jingle
+  - whoosh_whip_pan
+  music: tension_rise
+  bg:
+  - screen_playing
+  - pigeons_take_off
+  - cars_buses_both_ways
+  note: Whip-pan up the building opposite to the giant LED screen showing his new face (live street feed), red banner.
 - id: c02_s022
   kind: narrator
   lines:
   - The biggest screen on the street is showing your face.
   dur: 1.5
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 4.5
   t0: 31.46
   audio:
@@ -431,20 +767,33 @@
     start: 23.83
     end: 26.58
     at: -2.0
+  set: downtown_street
+  size: medium
+  camera: static
+  lens: 35
+  light: 'overcast morning: steel sky key #b8c2cf from above, warm stone #cbb89a bounce, glass reflections, the coffee cart steam backlit; the
+    screen spill on his face'
+  cast:
+  - who: vale
+    costume: coat
+    do:
+    - stare_up
+    face: shock
+  fx: []
+  text: 'screen behind him: his face'
+  sfx:
+  - news_jingle
+  music: tension_low
+  bg:
+  - screen_playing
+  - crowd_filming
+  - cars_buses_both_ways
+  note: Him staring up, the giant face behind him matching his expression a beat late (live feed).
 - id: c02_s023
   kind: narrator
   lines:
   - Wanted for nineteen attacks on the city.
   dur: 1.66
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 3.3
   t0: 32.96
   audio:
@@ -452,20 +801,30 @@
     start: 26.58
     end: 28.985
     at: -0.75
+  set: downtown_street
+  size: insert
+  camera: static
+  lens: 50
+  light: 'overcast morning: steel sky key #b8c2cf from above, warm stone #cbb89a bounce, glass reflections, the coffee cart steam backlit'
+  cast: []
+  fx:
+  - odometer
+  - screen_glitch
+  text: 'screen ticker: 19 ATTACKS ON THE CITY; odometer 19'
+  sfx:
+  - odometer_tick
+  - news_jingle
+  music: tension_low
+  bg:
+  - screen_playing
+  - rain_free_sky
+  - pigeons
+  note: Insert on the screen ticker; odometer 19 rolls up beside it.
 - id: c02_s024
   kind: narrator
   lines:
   - The last one flooded a subway station.
   dur: 2.41
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 3.3
   t0: 34.62
   audio:
@@ -473,20 +832,29 @@
     start: 28.985
     end: 31.2
     at: -0.0
+  set: downtown_street
+  size: insert
+  camera: static
+  lens: 45
+  light: 'overcast morning: steel sky key #b8c2cf from above, warm stone #cbb89a bounce, glass reflections, the coffee cart steam backlit'
+  cast: []
+  fx:
+  - screen_glitch
+  text: 'screen archive clip: a flooded subway entrance, caption SUBWAY FLOOD · BLAMED ON VALE'
+  sfx:
+  - water_rush_tv
+  - news_jingle
+  music: tension_low
+  bg:
+  - screen_playing
+  - pigeons
+  - cars_buses_both_ways
+  note: 'The screen cuts to archive footage: water pouring down subway stairs (cel water), caption.'
 - id: c02_s025
   kind: dialogue
   lines:
   - 'Kirito: That''s not... I fold laundry.'
   dur: 3.11
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 2.5
   t0: 37.03
   audio:
@@ -498,20 +866,33 @@
     start: 1.217
     end: 2.8
     at: 1.32
+  set: downtown_street
+  size: close
+  camera: static
+  lens: 45
+  light: 'overcast morning: steel sky key #b8c2cf from above, warm stone #cbb89a bounce, glass reflections, the coffee cart steam backlit'
+  cast:
+  - who: vale
+    costume: coat
+    do:
+    - talk
+    - hands_open
+    face: polite_confusion
+  fx:
+  - bokeh
+  text: null
+  sfx: []
+  music: comedy_pizzicato
+  bg:
+  - crowd_filming
+  - cars_buses_both_ways
+  - screen_playing
+  note: 'Kirito-in-Vale, hands open, to the phones: "That''s not... I fold laundry." Polite, panicked.'
 - id: c02_s026
   kind: narrator
   lines:
   - There is one sensible thing to do.
   dur: 1.87
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 3.3
   t0: 40.14
   audio:
@@ -519,20 +900,33 @@
     start: 31.2
     end: 33.075
     at: -0.0
+  set: downtown_street
+  size: medium
+  camera: static
+  lens: 35
+  light: 'overcast morning: steel sky key #b8c2cf from above, warm stone #cbb89a bounce, glass reflections, the coffee cart steam backlit'
+  cast:
+  - who: vale
+    costume: coat
+    do:
+    - look_down_street
+    - decide
+    face: calm
+  fx: []
+  text: null
+  sfx:
+  - street_ambience
+  music: tension_low
+  bg:
+  - crowd_filming
+  - cars_buses_both_ways
+  - traffic_lights
+  note: He looks down the avenue; at its end the hero tower spire rises over the roofs.
 - id: c02_s027
   kind: narrator
   lines:
   - You walk to the hero tower to explain.
   dur: 2.23
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 3.7
   t0: 42.01
   audio:
@@ -540,20 +934,37 @@
     start: 33.075
     end: 35.3
     at: 0.0
+  set: downtown_street
+  size: wide
+  camera: track
+  lens: 28
+  light: 'overcast morning: steel sky key #b8c2cf from above, warm stone #cbb89a bounce, glass reflections, the coffee cart steam backlit'
+  cast:
+  - who: vale
+    costume: coat
+    do:
+    - walk_purposeful
+    face: calm
+  - who: crowd_street
+    do:
+    - part_way
+    - film_phone
+    face: shock
+  fx: []
+  text: null
+  sfx:
+  - footsteps_pavement
+  music: tension_low
+  bg:
+  - cars_buses_both_ways
+  - pigeons
+  - flags_on_poles
+  note: He walks toward the tower; the crowd parts in front of him, phones following.
 - id: c02_s028
   kind: narrator
   lines:
   - Heroes are supposed to listen.
   dur: 1.62
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 2.5
   t0: 44.24
   audio:
@@ -561,20 +972,34 @@
     start: 35.3
     end: 36.925
     at: -0.01
+  set: hero_tower_ext
+  size: extreme_wide
+  camera: tilt
+  lens: 20
+  light: 'overcast late morning: soft top key #dfe6ef, ivory tower glowing #efe8da, laurel-green banners as the only saturated colour, cool fill'
+  cast:
+  - who: crowd_tourists
+    do:
+    - walk
+    - photo
+    face: mixed
+  fx: []
+  text: null
+  sfx:
+  - fountain_running
+  - tourist_chatter
+  music: tension_low
+  bg:
+  - laurel_banners_wind
+  - tourists
+  - fountain
+  - drones
+  note: Tilt up the ivory spire with the silver crest and laurel-green banners (Alden's colours, allowed here).
 - id: c02_s029
   kind: narrator
   lines:
   - That is what the capes are for.
   dur: 1.6
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 3.3
   t0: 45.86
   audio:
@@ -582,37 +1007,65 @@
     start: 36.925
     end: 38.325
     at: 0.0
+  set: hero_tower_ext
+  size: insert
+  camera: static
+  lens: 45
+  light: 'overcast late morning: soft top key #dfe6ef, ivory tower glowing #efe8da, laurel-green banners as the only saturated colour, cool fill'
+  cast: []
+  fx: []
+  text: null
+  sfx:
+  - flag_flap
+  music: tension_low
+  bg:
+  - laurel_banners_wind
+  - cape_on_statue
+  - pigeons
+  note: 'Insert: a hero statue at the stairs with a real cape snapping in the wind (the capes he cleans).'
 - id: c02_s030
   kind: action
   lines: []
   src: 'wide, the hero tower: an ivory spire with a silver crest and laurel-green banners, stairs full of tourists. Kirito climbs the stairs with
     his hands raised. Tourists scatter. SFX: screams, a pigeon flock taking off.'
   dur: 1.4
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 2.0
   t0: 47.46
+  set: hero_tower_ext
+  size: wide
+  camera: static
+  lens: 24
+  light: 'overcast late morning: soft top key #dfe6ef, ivory tower glowing #efe8da, laurel-green banners as the only saturated colour, cool fill'
+  cast:
+  - who: vale
+    costume: coat
+    do:
+    - climb_stairs
+    - hands_raised
+    face: polite_confusion
+  - who: crowd_tourists
+    do:
+    - scream
+    - scatter
+    - drop_map
+    face: terror
+  fx:
+  - dust_puff
+  text: null
+  sfx:
+  - screams_crowd
+  - pigeon_flock
+  music: tension_rise
+  bg:
+  - pigeons_take_off
+  - laurel_banners_wind
+  - fountain
+  note: 'Wide on the stairs full of tourists: he climbs with his hands raised; tourists scatter, pigeons explode off the steps.'
 - id: c02_s031
   kind: dialogue
   lines:
   - 'Kirito: I''m not him. Please. I''m not him.'
   dur: 4.11
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 3.3
   t0: 48.86
   audio:
@@ -628,20 +1081,38 @@
     start: 2.501
     end: 3.68
     at: 2.73
+  set: hero_tower_ext
+  size: medium
+  camera: push_in
+  lens: 35
+  light: 'overcast late morning: soft top key #dfe6ef, ivory tower glowing #efe8da, laurel-green banners as the only saturated colour, cool fill'
+  cast:
+  - who: vale
+    costume: coat
+    do:
+    - hands_raised
+    - talk
+    face: polite_confusion
+  - who: tower_guard
+    do:
+    - raise_baton
+    - advance
+    face: angry
+  fx: []
+  text: null
+  sfx:
+  - crowd_murmur
+  music: tension_rise
+  bg:
+  - guards_running
+  - laurel_banners_wind
+  - tourists_fleeing
+  note: '"I''m not him. Please. I''m not him." Hands up, polite; at the top of the stairs ivory-armoured guards advance.'
 - id: c02_s032
   kind: narrator
   lines:
   - Every villain says that.
   dur: 1.58
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 2.1
   t0: 52.97
   audio:
@@ -649,19 +1120,68 @@
     start: 38.325
     end: 39.71
     at: -0.0
+  set: hero_tower_ext
+  size: close
+  camera: static
+  lens: 50
+  light: 'overcast late morning: soft top key #dfe6ef, ivory tower glowing #efe8da, laurel-green banners as the only saturated colour, cool fill'
+  cast:
+  - who: vale
+    costume: coat
+    do:
+    - hands_raised
+    face: worried
+  fx:
+  - bokeh
+  text: null
+  sfx:
+  - wind_gust
+  music: tension_rise
+  bg:
+  - laurel_banners_wind
+  - guards_running
+  - pigeons
+  note: 'Close on him, hands still up; a gust tugs his coat. Narrator: "Every villain says that."'
 - id: c02_s033
   kind: action
   lines: []
   src: 'a streak of yellow light lands on the step in front of him. The stone cracks in a star. SFX: a sonic crack.'
   dur: 0.7
-  set: null
-  size: null
-  camera: null
-  light: null
-  cast: []
-  fx: []
-  text: null
-  sfx: []
-  music: null
   dur_plan: 1.0
   t0: 54.55
+  set: hero_tower_ext
+  size: medium
+  camera: static
+  lens: 28
+  light: 'overcast late morning: soft top key #dfe6ef, ivory tower glowing #efe8da, laurel-green banners as the only saturated colour, cool fill;
+    lime flash'
+  cast:
+  - who: flicker
+    do:
+    - land_from_streak
+    face: smirk
+  - who: vale
+    costume: coat
+    do:
+    - flinch_back
+    face: shock
+  fx:
+  - speed_lines
+  - flight_trail:lime
+  - shock_ring
+  - crater_cracks
+  - debris
+  - dust_ring
+  - cam_shake
+  - impact_frame
+  text: null
+  sfx:
+  - sonic_crack
+  - stone_crack
+  music: tension_rise
+  bg:
+  - dust_settling
+  - laurel_banners_wind
+  - pigeons
+  note: 'A streak of lime-yellow light lands on the step in front of him: the stone cracks in a star, dust ring, a sonic crack ring; Flicker crouched
+    in the crater (end of chunk, cut on the landing).'
