@@ -14,14 +14,11 @@ import {toon,paint,TEX,blotch,speckle,edge} from './toon.js'
 import {facade} from './plaza.js'
 import {building} from './buildings.js'
 import {helicopter} from './props.js'
+import {sky} from './sky.js'
 const emit=(c,i=1)=>new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),toneMapped:false})
 const marble=seed=>paint(1024,1024,seed,(g,w,h,r)=>{g.fillStyle='#e9e6e0';g.fillRect(0,0,w,h);blotch(g,w,h,r,20,'#c9c2b8',.25,40,180)
  for(let i=0;i<26;i++){g.strokeStyle=`rgba(120,110,100,${.15+.25*r()})`;g.lineWidth=.6+r()*2;g.beginPath();let x=r()*w,y=r()*h,a=r()*6;g.moveTo(x,y);for(let k=0;k<30;k++){a+=(r()-.5)*.5;x+=Math.cos(a)*14;y+=Math.sin(a)*14;g.lineTo(x,y)}g.stroke()}
  g.strokeStyle='rgba(90,85,80,.5)';g.lineWidth=2;for(let x=0;x<=w;x+=256)g.strokeRect(x,0,256,512),g.strokeRect(x,512,256,512)})
-const dawnSky=seed=>paint(1024,512,seed,(g,w,h,r)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#5a6a90');gr.addColorStop(.55,'#d9a5a0');gr.addColorStop(.8,'#ffc89a');gr.addColorStop(1,'#ffe2c0');g.fillStyle=gr;g.fillRect(0,0,w,h)
- const sun=g.createRadialGradient(w*.25,h*.82,0,w*.25,h*.82,120);sun.addColorStop(0,'rgba(255,245,220,1)');sun.addColorStop(1,'rgba(255,220,180,0)');g.fillStyle=sun;g.fillRect(0,0,w,h)},{repeat:false})
-const cloudTex=seed=>paint(1024,256,seed,(g,w,h,r)=>{g.clearRect(0,0,w,h);for(let i=0;i<9;i++){const x=r()*w,y=h*(.3+.4*r());for(let k=0;k<6;k++){g.fillStyle=`rgba(${240-k*6},${200-k*8},${200-k*6},.85)`;g.beginPath();g.ellipse(x+k*34,y+(r()-.5)*16,46+r()*30,16+r()*8,0,0,7);g.fill()}
- g.fillStyle='rgba(120,110,150,.4)';g.fillRect(x,y+10,200,8)}},{repeat:true})
 export function penthouse(scene,world,opts={}){
  const o={seed:60,mirror:true,...opts},R=rng(o.seed*31+9),X=4.5,Z=3.5,H=3.4,BX=8
  const root=new T.Group();root.name='penthouse';scene.add(root)
@@ -43,16 +40,18 @@ export function penthouse(scene,world,opts={}){
  K.box([2*X+2,.05,1.6],toon({color:'#3a3c44'}),v(0,-.02,Z+.9),{cast:false})
  for(let x=-X-1;x<=X+1;x+=.12)K.box([.02,1.05,.02],mul,v(x,.52,Z+1.65),{cast:false});K.box([2*X+2,.05,.06],mul,v(0,1.06,Z+1.65),{cast:false})
  // the city at dawn below: near towers (lit tops), two skylines, river haze, sky, clouds, helicopter, traffic streams
- const sky=K.mesh(new T.PlaneGeometry(900,320),new T.MeshBasicMaterial({map:dawnSky(o.seed+4),fog:false}),v(0,40,420),{rot:[0,Math.PI,0],cast:false})
- const clouds=[0,1].map(i=>{const t=cloudTex(o.seed+5+i);t.wrapS=T.RepeatWrapping;const m=K.mesh(new T.PlaneGeometry(800,120),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,fog:false}),v(0,60+i*40,380-i*30),{rot:[0,Math.PI,0],cast:false});return {m,t,sp:.004+.003*i}})
+ const SKY=sky(root,{preset:'dawn',seed:o.seed+4,rMin:160,rMax:330,sunDir:[-.45,.1,1],groundY:-190.04})   // dawn dome with the low sun, 3D cloud banks lit from below
  const glow=facade(o.seed+6,'#000','glow',.12)
  // the city 190 m below: real buildings in far mode (dawn: windows mostly dark, some lit), three depths
+ const HAZE=[.6,.66,.72],HZC=['#3c3c52','#56536c','#77708a'].map(c=>new T.Color(c))   // backlit at dawn: near layers dark, deeper ones lift toward the sky
  const blds=[],city=(n,r0,r1,h0,h1,seed)=>{const rr=rng(seed);for(let i=0;i<n;i++){const x=(rr()-.5)*r1*2.2,z=r0+rr()*(r1-r0),w=10+rr()*22,d=10+rr()*20,h=h0+rr()*(h1-h0)
-  blds.push(building(root,null,{min:v(x-w/2,-190,z-d/2),max:v(x+w/2,-190+h,z+d/2),faces:['-z',x>0?'-x':'+x'],seed:seed+i,style:['glass','concrete','stone','brick'][i%4],mode:'far',night:false,lit:.12,crown:rr()<.25}))}}
+  blds.push(building(root,null,{min:v(x-w/2,-190,z-d/2),max:v(x+w/2,-190+h,z+d/2),faces:['-z',x>0?'-x':'+x'],seed:seed+i,style:['glass','concrete','stone','brick'][i%4],mode:'far',night:false,lit:.12,crown:rr()<.25}))
+  // aerial perspective: the deeper the layer, the more the dawn haze (cool violet, darker than the sky) eats the walls
+  const L=seed-o.seed-7;blds.at(-1).root.traverse(m=>{if(m.material&&m.material.color)m.material.color.lerp(HZC[L],HAZE[L])})}}
  city(14,40,110,120,210,o.seed+7);city(36,120,260,80,190,o.seed+8);city(50,260,400,60,160,o.seed+9)
  K.mesh(new T.PlaneGeometry(1000,500),new T.MeshBasicMaterial({color:'#8a8aa6',transparent:true,opacity:.35,depthWrite:false}),v(0,-150,220),{rot:[-Math.PI/2,0,0],cast:false})
  // traffic streams far below: two lines of light dots moving
- const NT=160,tr=new T.InstancedMesh(new T.SphereGeometry(.6,6,4),emit('#fff2d0',1.8),NT),tr2=new T.InstancedMesh(new T.SphereGeometry(.6,6,4),emit('#ff4a3a',1.6),NT);for(const m of[tr,tr2]){m.frustumCulled=false;root.add(m)}
+ const NT=160,tr=new T.InstancedMesh(new T.SphereGeometry(.6,6,4),emit('#fff2d0',1.8),NT/2),tr2=new T.InstancedMesh(new T.SphereGeometry(.6,6,4),emit('#ff4a3a',1.6),NT/2);for(const m of[tr,tr2]){m.frustumCulled=false;root.add(m)}
  const heli=helicopter(root,{color:'#2a3a5a'});heli.root.scale.setScalar(1.4)
  // bedroom furniture: bed + silk sheet grid, pillows, side tables, chair with the coat, rug, cabinet, art, floor lamp
  const BED=v(-.8,0,-1.4)
@@ -69,7 +68,7 @@ export function penthouse(scene,world,opts={}){
  // Vale's long coat thrown over the chair: one cloth sheet draped over the back rest, the seat and down the front,
  // charcoal outside, wine satin lining inside (two-sided), sleeves hanging, the collar standing, a pocket with the note's corner
  const coat=new T.Group();coat.position.copy(CH);root.add(coat)
- const coatM=toon({color:'#2b2b33',rim:.45,rimColor:'#ffd9b0'}),lin=toon({color:'#6a1e30',rim:.6,rimColor:'#ffb0c0',side:T.BackSide})
+ const coatM=toon({color:'#2b2b33',rim:.45,rimColor:'#ffd9b0'}),lin=toon({color:'#4a1522',rim:.12,rimColor:'#ff9fb0',side:T.BackSide})
  const drape=(u,w)=>{   // u: 0 = hem at the back (floor), 1 = hem at the front; w: -1..1 across. returns local point over the chair
   const L=2.1,s=u*L,x=w*.42*(1+.12*Math.sin(u*9+w*2))
   if(s<.55)return v(x,.12+s*1.25,-.36-.05*Math.sin(s*6))                            // hanging down behind the back rest
@@ -109,13 +108,13 @@ export function penthouse(scene,world,opts={}){
  const hemi=new T.HemisphereLight('#b8c2cf','#5a4a40',.6);root.add(hemi);lights.push(hemi)
  let floatK=0
  function update(t,cam){
-  for(const c of clouds)c.t.offset.x=t*c.sp
+  SKY.update(t,cam)
   const p=sheet.geometry.attributes.position
   for(let i=0;i<p.count;i++){const x=sbase[i*3],z=sbase[i*3+2],edge=Math.min(1,Math.max(Math.abs(x)/1.12,Math.abs(z)/.85))
    p.setY(i,sbase[i*3+1]+floatK*(.025+.01*Math.sin(t*2+x*3+z*2))-(1-floatK)*.03*edge*edge+.004*Math.sin(t*.8+x*2))}
   p.needsUpdate=true;sheet.geometry.computeVertexNormals()
   const M=new T.Matrix4()
-  for(let i=0;i<NT;i++){const lane=i%2,u=((t*.02*(1+(i%7)*.1)+i/NT)%1),x=-300+600*(lane?1-u:u);M.makeTranslation(x,-188,90+(i%5)*20+lane*6);(lane?tr2:tr).setMatrixAt(i,M)}
+  for(let i=0;i<NT;i++){const lane=i%2,u=((t*.02*(1+(i%7)*.1)+i/NT)%1),x=-300+600*(lane?1-u:u);M.makeTranslation(x,-188,90+(i%5)*20+lane*6);(lane?tr2:tr).setMatrixAt(i>>1,M)}   // each lane fills its own mesh (unset instances would sit at the origin)
   tr.instanceMatrix.needsUpdate=tr2.instanceMatrix.needsUpdate=true
   for(const b of blds)b.update(t)
   heli.root.position.set(-120+t*6,-20+3*Math.sin(t*.5),160);heli.root.rotation.y=Math.PI;heli.update(t)

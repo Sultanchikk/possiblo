@@ -13,6 +13,7 @@ import {kit} from './kit.js'
 import {toon,paint,TEX,blotch,speckle,edge,scratches} from './toon.js'
 import * as FX from '../fx/toonfx.js'
 import {rain} from '../fx/rain.js'
+import {sky} from './sky.js'
 import {vehicle} from './vehicles.js'
 import {building} from './buildings.js'
 
@@ -73,18 +74,17 @@ export function laundromat(scene,world,opts={}){
  // ---- outside: wet street, opposite shop fronts, rooftops, the hero tower far away, a passing car ----
  const out=new T.Group();root.add(out)
  K.arch('street','floor',v(-14,-.3,Z+.3),v(14,0,18),toon({map:TEX.concrete(o.seed+4,'#22283a',2)}),6,6,{cast:false})
- const shopT=paint(1024,512,o.seed+5,(g,w,h,r)=>{g.fillStyle='#1b2030';g.fillRect(0,0,w,h)
-  for(let i=0;i<5;i++){const x=20+i*200;g.fillStyle=i%2?'#ffbf6e':'#2c3448';g.fillRect(x,h*.55,170,h*.4);g.fillStyle='#0b0d14';g.fillRect(x,h*.53,170,10)
-   g.fillStyle=['#a33a2a','#2f4a6e','#6b5a40','#33465a','#7a2a2a'][i];g.fillRect(x,h*.44,170,h*.09)}
-  for(let y=30;y<h*.4;y+=70)for(let x=30;x<w;x+=90){g.fillStyle=r()<.3?'#ffbf6e':'#141a2a';g.fillRect(x,y,50,42)}})
  const outside=[building(root,null,{min:v(-16,0,16),max:v(16,14,24),faces:['-z'],seed:o.seed+90,style:'brick',shops:true,night:true})]
- const skyT=paint(1024,512,o.seed+6,(g,w,h,r)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#070a16');gr.addColorStop(1,'#2a2f48');g.fillStyle=gr;g.fillRect(0,0,w,h)
-  // the hero tower: ivory spire, silver crest (its own colours; bible §1)
-  g.fillStyle='#d9d2c2';g.beginPath();g.moveTo(w*.62,h);g.lineTo(w*.64,h*.12);g.lineTo(w*.655,h*.04);g.lineTo(w*.67,h*.12);g.lineTo(w*.69,h);g.fill()
-  g.fillStyle='#b9bec6';g.beginPath();g.arc(w*.655,h*.15,12,0,7);g.fill()
-  for(let y=h*.2;y<h;y+=18){g.fillStyle='rgba(255,240,210,.5)';g.fillRect(w*.645,y,w*.02,3)}
-  for(let i=0;i<14;i++){const x=r()*w,bh=h*(.2+.25*r());g.fillStyle='#0c0f1c';g.fillRect(x,h-bh,60+r()*80,bh)}})
- K.mesh(new T.PlaneGeometry(40,18),new T.MeshBasicMaterial({map:skyT,fog:false}),v(0,10,17),{cast:false,rot:[0,Math.PI,0]})
+ // the city behind the street: a far ring of real buildings, the hero tower (ivory shaft, setbacks, spire, silver crest, lit slits), a 3D night sky
+ for(let i=0;i<16;i++){const x=-70+i*9+(i%3)*2,z=48+(i%4)*14,w=7+(i*37%5),h=18+(i*53%30)
+  outside.push(building(root,null,{min:v(x-w/2,0,z),max:v(x+w/2,h,z+8),faces:['-z'],seed:o.seed+120+i,style:['concrete','glass','stone','brick'][i%4],mode:'far',night:true,crown:i%3===0}))}
+ const ivory=new T.MeshBasicMaterial({color:'#8d8a84'}),slitM=new T.MeshBasicMaterial({color:new T.Color('#ffe6b8').multiplyScalar(1.1)})
+ const twr=new T.Group();twr.position.set(26,0,110);root.add(twr)
+ ;[[14,60,0],[11,30,60],[8,22,90],[5,14,112]].forEach(([w,h,y])=>{const m=new T.Mesh(new T.BoxGeometry(w,h,w),ivory);m.position.y=y+h/2;twr.add(m)
+  for(let k=0;k<4;k++){const sl=new T.Mesh(new T.BoxGeometry(.6,h*.8,.2),slitM),ang=k*Math.PI/2;sl.position.set(Math.sin(ang)*(w/2+.05),y+h/2,Math.cos(ang)*(w/2+.05));sl.rotation.y=ang;twr.add(sl)}})
+ const spire=new T.Mesh(new T.ConeGeometry(2.2,26,8),ivory);spire.position.y=139;twr.add(spire)
+ const crest=new T.Mesh(new T.TorusGeometry(2.6,.45,8,24),new T.MeshBasicMaterial({color:'#9aa0aa'}));crest.position.y=128;twr.add(crest)
+ const SKY=sky(root,{preset:'night_storm',seed:o.seed+6,rMin:120,rMax:300})
  const car=new T.Group();root.add(car)
  vehicle(car,'sedan',{color:'#2b3f6b',seed:o.seed+30,lights:1})
  const hl=new T.SpotLight('#fff2d0',0,30,.5,.6,1.4);hl.position.set(2.2,.7,0);hl.target.position.set(8,0,-3);car.add(hl,hl.target);lights.push(hl)
@@ -210,6 +210,7 @@ export function laundromat(scene,world,opts={}){
   for(const c of capes){const p=c.m.geometry.attributes.position,b=c.base,sw=.04+.05*Math.min(1,Math.abs(rackSpeed))
    for(let i=0;i<p.count;i++){const y=b[i*3+1],k=Math.min(1,-y/1.2);p.setZ(i,(Math.sin(t*2.1+c.ph+y*2)*sw-rackSpeed*.12)*k*k)}p.needsUpdate=true}
   for(const b of outside)b.update(t)
+  SKY.update(t,cam)
   if(cam){pressSteam.update(t,cam);motes.update(t,cam);outRain.update(t,cam)}
  }
  let rackSpeed=0

@@ -54,7 +54,7 @@ export function building(parent,world,o={}){
  const parts={reveal:[],pane:[],frameV:[],frameH:[],sill:[],ledge:[],pil:[]},paneCol=[],winRec=[]
  const placeAt=(F,uOff,y,out)=>{const p=v();if(F.n.z){p.set(F.c+F.u.x*uOff,y,F.at)}else{p.set(F.at,y,F.c+F.u.z*uOff)};return p}
  const yawOf=F=>Math.atan2(F.n.x,F.n.z)
- const y0=o.base??(shops?4.5:0),floors=Math.max(1,Math.floor((size.y-y0)/fH))
+ const y0=mn.y+(o.base??(shops?4.5:0)),floors=Math.max(1,Math.floor((mx.y-y0)/fH))   // y0 is absolute: the facade starts at the block's own foot
  for(const fk of faces){const F=FACE[fk],nb=Math.max(1,Math.floor(F.len/bayW)),bw=F.len/nb,yaw=yawOf(F)
   for(let f=0;f<floors;f++)for(let b=0;b<nb;b++){const u=-F.len/2+(b+.5)*bw,y=y0+f*fH+fH*.5+.1,p=placeAt(F,u,y),ww=bw*(far?.46:.58),wh=fH*(far?.48:.56)
    const on=R()<lit,warm=R()<.72,blind=R()
@@ -93,7 +93,7 @@ export function building(parent,world,o={}){
    for(const[k,dx]of[[0,-w.ww/2],[1,0],[2,w.ww/2]]){P.copy(w.p).addScaledVector(w.n,.03);P.addScaledVector(v(1,0,0).applyQuaternion(Q),dx);M.compose(P,Q,S.set(.07,w.wh,.06));fv.setMatrixAt(i*3+k,M)}
    for(const[k,dy]of[[0,-w.wh/2],[1,w.wh/2]]){P.copy(w.p).addScaledVector(w.n,.03);P.y+=dy;M.compose(P,Q,S.set(w.ww,.07,.06));fh.setMatrixAt(i*2+k,M)}}})
  function colours(t){winRec.forEach((w,i)=>{let on=w.on;if(w.flick)on=Math.sin(t*.4+w.ph)>0?!on:on
-  col.set(on?(w.warm?'#ffd9a0':'#bcd8ff'):(night?'#1a2030':far?'#2e3a50':'#5a6a80'));if(on&&far&&!night)col.multiplyScalar(.75);if(on)col.multiplyScalar(night?1.05:.8);pane.setColorAt(i,col)})
+  col.set(on?(w.warm?'#ffd9a0':'#bcd8ff'):(night?'#1a2030':far?'#6f7a8c':'#5a6a80'));if(on&&far&&!night)col.multiplyScalar(.75);if(on)col.multiplyScalar(night?1.05:.8);pane.setColorAt(i,col)})
   pane.instanceColor.needsUpdate=true}
  colours(0)
  const boxes=(list,m)=>{if(!list.length)return;const im=mk(new T.BoxGeometry(1,1,1),m,list.length);list.forEach((b,i)=>{Q.setFromAxisAngle(v(0,1,0),b.yaw);M.compose(b.p,Q,b.s);im.setMatrixAt(i,M)})}

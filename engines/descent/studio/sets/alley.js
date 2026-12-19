@@ -15,6 +15,7 @@ import {rain} from '../fx/rain.js'
 import {vehicle} from './vehicles.js'
 import {building} from './buildings.js'
 import {cat as catProp,binBag} from './props.js'
+import {sky} from './sky.js'
 
 export const AL={HW:2.2,Z0:3.2,Z1:-16,H:9,STREET:[5.6,13.5]}
 const SODIUM='#ffb45a'
@@ -56,6 +57,7 @@ export function alley(scene,world,opts={}){
 ,building(root,world,{id:'bldg.streetR',min:v(HW+.4,0,-2),max:v(30,14,Z0),faces:['+z'],seed:o.seed+41,style:'stone',shops:true,night:true})]
  blds.push(building(root,null,{min:v(-30,0,S1+5.6),max:v(30,16,S1+12),faces:['-z'],seed:o.seed+42,style:'concrete',shops:true,night:true}))
  world.addBox('bldg.opposite',v(0,7,S1+6.2),v(60,14,1),{kind:'wall'})
+ const SKY=sky(root,{preset:'night_storm',seed:o.seed+60,rMin:110,rMax:290})   // 3D cloud deck over the roofs, city glow, far lightning
  // ---- alley clutter ----
  // dumpster (body + liftable lid) against the right wall
  const DP=v(HW-.75,0,-8)
@@ -154,6 +156,7 @@ export function alley(scene,world,opts={}){
   for(const c of traffic){const u=((t+c.ph)%c.per)/c.per,x=-34+68*u;c.g.position.set(c.dir*x,0,c.lane);c.g.rotation.y=c.dir>0?0:Math.PI;c.hl.intensity=120}
   const cyc=(t%9)/9;tl.forEach((m,i)=>m.visible=(i===0&&cyc<.45)||(i===1&&cyc>=.45&&cyc<.55)||(i===2&&cyc>=.55))
   for(const b of blds)b.update(t)
+  SKY.update(t,cam)
   if(cam)R2.update(t,cam)
  }
  return {root,lights,lid,puddles,rain:R2,

@@ -16,6 +16,7 @@ import {vehicle} from './vehicles.js'
 import {building} from './buildings.js'
 import {tree,pigeons} from './props.js'
 import * as FX from '../fx/toonfx.js'
+import {sky} from './sky.js'
 const emit=(c,i=1)=>new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),toneMapped:false})
 const awning=(seed,a,b)=>paint(256,128,seed,(g,w,h)=>{for(let x=0;x<w;x+=32){g.fillStyle=(x/32)%2?a:b;g.fillRect(x,0,32,h)}edge(g,w,h,4,.5)})
 const shopRow=(seed,names)=>paint(2048,512,seed,(g,w,h,r)=>{g.fillStyle='#4a4540';g.fillRect(0,0,w,h);const n=names.length,cw=w/n
@@ -52,9 +53,7 @@ export function downtown(scene,world,opts={}){
  const iv=new T.MeshToonMaterial({color:'#e9e2d4'}),sil=new T.MeshToonMaterial({color:'#c9ced6'})
  const sh=new T.Mesh(new T.CylinderGeometry(6,16,170,8),iv);sh.position.y=85;tw.add(sh);const tip=new T.Mesh(new T.ConeGeometry(6,40,8),iv);tip.position.y=190;tw.add(tip)
  const crest=new T.Mesh(new T.TorusGeometry(8,1,8,24),sil);crest.position.y=160;crest.rotation.x=Math.PI/2;tw.add(crest)
- K.mesh(new T.PlaneGeometry(900,300),new T.MeshBasicMaterial({map:paint(512,256,o.seed+60,(g,w,h,r)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#9aa6b6');gr.addColorStop(1,'#d2d8e0');g.fillStyle=gr;g.fillRect(0,0,w,h);blotch(g,w,h,r,30,'#ffffff',.25,30,120);blotch(g,w,h,r,20,'#7a8494',.15,40,160)}),fog:false}),v(-420,120,0),{rot:[0,Math.PI/2,0],cast:false})
- K.mesh(new T.PlaneGeometry(900,300),new T.MeshBasicMaterial({color:'#b8c2cf',fog:false}),v(420,120,0),{rot:[0,-Math.PI/2,0],cast:false})
- K.mesh(new T.PlaneGeometry(900,300),new T.MeshBasicMaterial({color:'#b8c2cf',fog:false}),v(0,200,0),{rot:[Math.PI/2,0,0],cast:false})
+ const SKY=sky(root,{preset:'day_overcast',seed:o.seed+60,rMin:130,rMax:300,sunDir:[.4,.75,.5]})   // 3D cloud deck over the avenue
  // near pavement clutter: coffee cart, bus stop, bins, newsstand, bollards, trees, lamps, traffic lights
  const CART=v(2,.15,-12.6),cart=new T.Group();cart.position.copy(CART);root.add(cart)
  const cartM=toon({color:'#5a7a8a',rim:.3}),steel=toon({color:'#b5b8c2',rim:.4,rimColor:'#ffffff'})
@@ -103,6 +102,7 @@ export function downtown(scene,world,opts={}){
   const cyc=(t%10)/10;tls.forEach((L,j)=>L.forEach((m,i)=>m.visible=j?((i===2&&cyc<.45)||(i===1&&cyc>=.45&&cyc<.55)||(i===0&&cyc>=.55)):((i===0&&cyc<.45)||(i===1&&cyc>=.45&&cyc<.55)||(i===2&&cyc>=.55))))
   for(const tr of trees)tr.update(t)
   for(const b of blds)b.update(t)
+  SKY.update(t,cam)
   scM.color.setScalar(1.1*(1+.04*noise1(t*5,8)))
   if(cam)steam.update(t,cam)
  }

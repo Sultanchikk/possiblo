@@ -16,6 +16,7 @@ import {createExtra,crowdLOD,EXTRA_PRESETS} from '../cast/extras.js'
 import {vehicle} from './vehicles.js'
 import {building} from './buildings.js'
 import {drone} from './props.js'
+import {sky} from './sky.js'
 
 export const PZ={X0:-36,X1:30,Z0:-26,Z1:22,TOWER_Z:-36,STREET:[-34,-26],STAND_Z:22,SCREEN:{w:20,h:11,y:20,x:0},FOUNTAIN:v(0,0,-4)}
 const SODIUM='#ffb45a',COLD='#e8f0ff'
@@ -413,14 +414,7 @@ export function plaza(scene,world,opts={}){
    const x=Math.sin(a)*dist,z=-Math.cos(a)*dist+(-10);if(z>25&&Math.abs(x)<40)continue
    blds.push(building(root,null,{min:v(x-w/2,0,z-d/2),max:v(x+w/2,h,z+d/2),faces:[x>0?'-x':'+x',z>0?'-z':'+z'],seed:seed+i,style:['concrete','glass','stone','brick'][i%4],mode:'far',night:true,crown:rr()<.3}))}}
  farLayer(36,95,140,25,70,o.seed+70);farLayer(50,170,260,30,110,o.seed+71)
- const skyT=paint(1024,512,o.seed+90,(g,w,h,r)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#05070f');gr.addColorStop(.6,'#151c30');gr.addColorStop(1,'#3a3a52');g.fillStyle=gr;g.fillRect(0,0,w,h)
-  for(let i=0;i<40;i++){g.fillStyle=rgba('#2b3248',.5);const x=r()*w,y=h*(.15+.5*r());for(let k=0;k<6;k++){g.beginPath();g.ellipse(x+k*30,y+(r()-.5)*14,50+r()*40,14+r()*10,0,0,7);g.fill()}}
-  const gl=g.createLinearGradient(0,h*.7,0,h);gl.addColorStop(0,rgba('#ff9d4a',0));gl.addColorStop(1,rgba('#ff9d4a',.18));g.fillStyle=gl;g.fillRect(0,0,w,h)})  // sodium glow on the clouds
- const skyM=new T.MeshBasicMaterial({map:skyT,side:T.BackSide,fog:false,depthWrite:false})
- const sky=new T.Mesh(new T.SphereGeometry(380,32,16,0,6.283,0,Math.PI/2),skyM);root.add(sky)
- const boltT=paint(256,512,o.seed+91,(g,w,h,r)=>{g.strokeStyle='#e8e0ff';g.lineWidth=4;g.beginPath();let x=w/2,y=0;g.moveTo(x,y);while(y<h){x+=(r()-.5)*50;y+=20+r()*30;g.lineTo(x,y)}g.stroke()},{repeat:false})
- const boltM=new T.MeshBasicMaterial({map:boltT,transparent:true,blending:T.AdditiveBlending,depthWrite:false,fog:false,opacity:0})
- const bolt=new T.Mesh(new T.PlaneGeometry(30,60),boltM);bolt.position.set(-120,90,-300);bolt.lookAt(0,40,0);root.add(bolt)
+ const SKY=sky(root,{preset:'night_storm',seed:o.seed+90,sunDir:[-.25,.8,-.55]})   // real 3D cloud deck, city glow, branched lightning
  // ---- lights: cold key from the tower side (shadows), sodium points, slate ambience ----
  const key=new T.DirectionalLight(COLD,.55);key.position.set(-20,60,-70);key.target.position.set(0,0,0);key.castShadow=true
  key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-50,right:50,top:50,bottom:-50,near:10,far:200});key.shadow.bias=-.0004;key.shadow.normalBias=.03
@@ -459,7 +453,7 @@ export function plaza(scene,world,opts={}){
   // café windows: TV flicker; monitors
   cafeWin[1].material.color.setScalar(1+.06*noise1(t*8,12))
   // distant lightning: rare double flash
-  const lt=(t+3.7)%9.5,flash=lt<.08||(lt>.16&&lt<.22)?1:0;boltM.opacity=flash*.9;skyM.color.setScalar(1+flash*.6)
+  SKY.update(t,cam)
   for(const f of live)f(t)
   for(const b of blds)b.update(t)
   // rain around the camera
