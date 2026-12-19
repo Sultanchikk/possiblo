@@ -12,6 +12,10 @@ import {kit} from './kit.js'
 import {toon,paint,TEX,blotch,speckle,edge,scratches} from './toon.js'
 import * as FX from '../fx/toonfx.js'
 import {rain} from '../fx/rain.js'
+import {vehicle} from './vehicles.js'
+import {building} from './buildings.js'
+import {cat as catProp,binBag} from './props.js'
+import {sky} from './sky.js'
 
 export const AL={HW:2.2,Z0:3.2,Z1:-16,H:9,STREET:[5.6,13.5]}
 const SODIUM='#ffb45a'
@@ -49,13 +53,11 @@ export function alley(scene,world,opts={}){
  K.arch('wall.R','wall',v(HW,0,Z1+3),v(HW+.4,H,Z0),brick2,4,4)
  K.arch('wall.end','wall',v(-HW-.4,0,Z1-4.4),v(14,H,Z1-4),brickM,4,4)
  K.arch('wall.cornerR','wall',v(HW,0,Z1+2.6),v(14,H,Z1+3),brick2,4,4)
- K.arch('bldg.streetL','wall',v(-30,0,-2),v(-HW-.4,14,Z0),brickM,4,4)
- K.arch('bldg.streetR','wall',v(HW+.4,0,-2),v(30,14,Z0),brick2,4,4)
- const shops=K.mesh(new T.PlaneGeometry(56,14),new T.MeshBasicMaterial({map:shopsTex(o.seed+5)}),v(0,7,S1+5.5),{cast:false,rot:[0,Math.PI,0]})
+ const blds=[building(root,world,{id:'bldg.streetL',min:v(-30,0,-2),max:v(-HW-.4,14,Z0),faces:['+z'],seed:o.seed+40,style:'brick',shops:true,night:true})
+,building(root,world,{id:'bldg.streetR',min:v(HW+.4,0,-2),max:v(30,14,Z0),faces:['+z'],seed:o.seed+41,style:'stone',shops:true,night:true})]
+ blds.push(building(root,null,{min:v(-30,0,S1+5.6),max:v(30,16,S1+12),faces:['-z'],seed:o.seed+42,style:'concrete',shops:true,night:true}))
  world.addBox('bldg.opposite',v(0,7,S1+6.2),v(60,14,1),{kind:'wall'})
- // lit windows on the street facades facing the street (+z)
- for(let i=0;i<22;i++){const x=(i<11?-28+i*2.3:HW+1.6+(i-11)*2.4),y=4+((i*7)%3)*3.2;if(Math.abs(x)<HW+1)continue
-  K.mesh(new T.PlaneGeometry(1.1,1.4),R()<.4?emit('#ffbf6e',.9):toon({color:'#141a2a'}),v(x,y,Z0+.01),{cast:false})}
+ const SKY=sky(root,{preset:'night_storm',seed:o.seed+60,rMin:110,rMax:290})   // 3D cloud deck over the roofs, city glow, far lightning
  // ---- alley clutter ----
  // dumpster (body + liftable lid) against the right wall
  const DP=v(HW-.75,0,-8)
@@ -84,12 +86,25 @@ export function alley(scene,world,opts={}){
  const lampL=new T.SpotLight(SODIUM,40,14,.95,.7,1.6);lampL.position.copy(BD).add(v(.4,3.2,.8));lampL.target.position.set(.3,0,-7);lampL.castShadow=true;lampL.shadow.mapSize.set(1024,1024);lampL.shadow.bias=-.0006;root.add(lampL,lampL.target);lights.push(lampL)
  K.box([.4,.1,.3],steel,BD.clone().add(v(.2,3.25,.8)),{cast:false});K.mesh(new T.SphereGeometry(.12,10,6,0,6.283,0,Math.PI/2),emit(SODIUM,1.7),BD.clone().add(v(.25,3.2,.8)),{rot:[Math.PI,0,0],cast:false})
  // fire escape on the left wall
+ // fire escape: grated landings on brackets, railings (top rail, mid rail, balusters), a stair between the landings
+ // with treads and stringers, a drop ladder below the first landing, a window behind each landing
  const feM=toon({color:'#1d2028',rim:.35,rimColor:'#ffcf96'})
- for(const y of[3.6,6.4]){K.box([.9,.06,3],feM,v(-HW+.45,y,-10),{id:'fe.'+y,kind:'prop'});K.box([.04,.9,3],feM,v(-HW+.88,y+.45,-10),{cast:false})
-  for(let z=-11.4;z<=-8.6;z+=.35)K.box([.02,.9,.02],feM,v(-HW+.88,y+.45,z),{cast:false})}
- const ladder=new T.Group();ladder.position.set(-HW+.6,3.6,-11.2);ladder.rotation.x=-.05;root.add(ladder)
- for(const x of[-.2,.2]){const m=new T.Mesh(new T.BoxGeometry(.03,2.8,.03),feM);m.position.set(x,1.4,0);ladder.add(m)}
- for(let y=.1;y<2.8;y+=.3){const m=new T.Mesh(new T.BoxGeometry(.4,.02,.02),feM);m.position.set(0,y,0);ladder.add(m)}
+ const grT=paint(256,256,o.seed+50,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='#1d2028';for(let x=0;x<w;x+=16)g.fillRect(x,0,5,h);for(let y=0;y<h;y+=32)g.fillRect(0,y,w,4)},{repeat:true});grT.repeat.set(2,6)
+ const grM=new T.MeshToonMaterial({map:grT,transparent:true,alphaTest:.5,side:T.DoubleSide})
+ const FX0=-HW,LZ0=-11.5,LZ1=-8.5,LW=.95
+ for(const y of[3.6,6.4]){const g=K.mesh(new T.PlaneGeometry(LW,LZ1-LZ0),grM,v(FX0+LW/2,y,(LZ0+LZ1)/2),{rot:[-Math.PI/2,0,0]});world.addBox('fe.'+y,v(FX0+LW/2,y-.03,(LZ0+LZ1)/2),v(LW,.06,LZ1-LZ0),{kind:'prop'})
+  K.box([.05,.06,LZ1-LZ0],feM,v(FX0+LW,y,(LZ0+LZ1)/2),{cast:false});K.box([LW,.06,.05],feM,v(FX0+LW/2,y,LZ0),{cast:false});K.box([LW,.06,.05],feM,v(FX0+LW/2,y,LZ1),{cast:false})
+  for(const z of[LZ0+.2,LZ1-.2]){const b=K.box([.04,.04,.6],feM,v(FX0+.3,y-.25,z),{cast:false});b.rotation.z=.75}   // brackets into the wall
+  for(const yy of[.5,1.0])K.box([.04,.04,LZ1-LZ0],feM,v(FX0+LW,y+yy,(LZ0+LZ1)/2),{cast:false})
+  for(let z=LZ0;z<=LZ1+.01;z+=.12)K.box([.018,1.0,.018],feM,v(FX0+LW,y+.5,z),{cast:false})
+  for(const z of[LZ0,LZ1])for(let x=FX0+.12;x<FX0+LW;x+=.12)K.box([.018,1.0,.018],feM,v(x,y+.5,z),{cast:false})
+  K.mesh(new T.PlaneGeometry(1.1,1.5),new T.MeshBasicMaterial({color:y<5?'#ffbf6e':'#1a2030',toneMapped:false}),v(FX0+.005,y+1.1,(LZ0+LZ1)/2),{rot:[0,Math.PI/2,0],cast:false})}
+ {const a=v(FX0+LW/2,3.6,LZ1-.15),b=v(FX0+LW/2,6.4,LZ0+.15),n=14   // the stair from the lower to the upper landing
+  for(const dx of[-.38,.38]){const m=K.mesh(new T.BoxGeometry(.04,.14,a.distanceTo(b)),feM,a.clone().lerp(b,.5).add(v(dx,0,0)));m.lookAt(b.clone().add(v(dx,0,0)))}
+  for(let k=1;k<n;k++){const p=a.clone().lerp(b,k/n);K.box([.74,.03,.2],feM,p,{cast:false})}}
+ const ladder=new T.Group();ladder.position.set(FX0+.6,1.0,LZ0+.35);root.add(ladder)
+ for(const x of[-.2,.2]){const m=new T.Mesh(new T.BoxGeometry(.035,2.6,.035),feM);m.position.set(x,1.3,0);ladder.add(m)}
+ for(let y=.1;y<2.6;y+=.3){const m=new T.Mesh(new T.CylinderGeometry(.012,.012,.4,6),feM);m.rotation.z=Math.PI/2;m.position.set(0,y,0);ladder.add(m)}
  // pipes with a drip, a gutter
  const pipeM=toon({map:TEX.metal(o.seed+9,'#5a4a3e',{rust:true,edge:false})})
  K.cyl(.06,.06,H,pipeM,v(HW-.1,H/2,-3.2),{seg:10});K.cyl(.05,.05,H,pipeM,v(-HW+.1,H/2,-13),{seg:10})
@@ -98,22 +113,14 @@ export function alley(scene,world,opts={}){
  const binM=toon({color:'#2b3640',rim:.25})
  K.cyl(.3,.27,.95,binM,v(-HW+.4,.48,-11.8),{id:'bin.a',kind:'prop',seg:14});K.cyl(.32,.32,.06,binM,v(-HW+.4,.97,-11.8),{seg:14})
  K.cyl(.3,.27,.95,binM,v(HW-.4,.48,-11.2),{id:'bin.b',kind:'prop',seg:14})
- const bagM=toon({color:'#101218',rim:.5,rimColor:'#9fb4d8'})
- for(const[x,z,s]of[[HW-.55,-6.4,.42],[HW-.45,-5.9,.35],[HW-.8,-6.1,.3],[-HW+.5,-3,.38],[-HW+.45,-2.5,.3]]){const m=K.mesh(new T.SphereGeometry(s,12,10),bagM,v(x,s*.8,z));m.scale.y=.8;world.addCylinder('bag'+x+z,v(x,s*.4,z),s,s*1.6,{kind:'prop',mesh:m})}
+ for(const[x,z,sz,k]of[[HW-.55,-6.4,.42,0],[HW-.45,-5.9,.35,1],[HW-.8,-6.1,.3,2],[-HW+.5,-3,.38,3],[-HW+.45,-2.5,.3,4]]){const b=binBag(root,{seed:o.seed+k,size:sz});b.position.set(x,0,z);world.addCylinder('bag'+x+z,v(x,sz*.65,z),sz*.9,sz*1.3,{kind:'prop'})}
  for(const[x,z]of[[HW-.45,-12.6],[HW-.45,-13.3]])K.box([.6,.45,.5],toon({map:TEX.wood(o.seed+10,'#6a4a30')}),v(x,.23,z),{id:'crate'+z,kind:'prop'})
- const cat=new T.Group();cat.position.set(-HW+.4,1.0,-11.8);root.add(cat)
- const catM=toon({color:'#16161c',rim:.6,rimColor:'#ffcf96'})
- const cb=new T.Mesh(new T.SphereGeometry(.13,12,10),catM);cb.scale.set(1,.8,1.5);cb.position.y=.1;cat.add(cb)
- const ch=new T.Group();ch.position.set(0,.22,.16);cat.add(ch)
- const chm=new T.Mesh(new T.SphereGeometry(.08,12,10),catM);ch.add(chm)
- for(const s of[-1,1]){const e=new T.Mesh(new T.ConeGeometry(.03,.06,4),catM);e.position.set(s*.045,.07,0);ch.add(e);const ey=new T.Mesh(new T.SphereGeometry(.012,6,4),emit('#e8d060',1.5));ey.position.set(s*.03,.01,.07);ch.add(ey)}
- const ctail=new T.Mesh(new T.CylinderGeometry(.015,.02,.3,6),catM);ctail.geometry.translate(0,.15,0);ctail.position.set(0,.1,-.2);cat.add(ctail)
+ const cat=catProp(root,{seed:3});cat.root.position.set(-HW+.4,1.0,-11.8);cat.root.rotation.y=Math.PI*.6
  // tyre marks (two black arcs to the far corner) and the tail lights of the leaving car
  const tyreM=new T.MeshBasicMaterial({color:'#050507',transparent:true,opacity:0,depthWrite:false})
  const tyres=[-.45,.45].map(dx=>{const c=new T.CatmullRomCurve3([v(.2+dx,.012,-6),v(.4+dx,.012,-10),v(1.2+dx,.012,-13.2),v(4+dx,.012,-14.2)]);const g=new T.TubeGeometry(c,40,.11,3,false);g.scale(1,.05,1);const m=new T.Mesh(g,tyreM);root.add(m);return m})
  const tail=new T.Group();root.add(tail)
- const tailCar=new T.Mesh(new T.BoxGeometry(1.9,1.5,4.6),toon({color:'#16181e',rim:.4,rimColor:'#ff6a4a'}));tailCar.position.y=.9;tail.add(tailCar)
- for(const x of[-.75,.75]){const m=new T.Mesh(new T.BoxGeometry(.3,.12,.04),emit('#ff2a1a',2.2));m.position.set(x,1.0,2.31);tail.add(m)}
+ const tailCar=vehicle(tail,'sedan',{color:'#16181e',seed:o.seed+12,lights:1});tailCar.root.rotation.y=Math.PI/2
  const tailL=new T.PointLight('#ff2a1a',0,8,2);tailL.position.set(0,1,2.8);tail.add(tailL);lights.push(tailL)
  // ---- street: sodium lamps, traffic light, passing cars ----
  const poleM=toon({color:'#22262f',rim:.3,rimColor:'#ffcf96'})
@@ -125,9 +132,7 @@ export function alley(scene,world,opts={}){
  K.box([.3,.85,.25],dark,v(HW+1.2,4.3,S0-.5),{cast:false})
  const tl=['#ff3020','#ffb020','#30ff80'].map((c,i)=>K.mesh(new T.CircleGeometry(.08,12),emit(c,1.6),v(HW+1.2,4.55-i*.25,S0-.37),{cast:false}))
  const traffic=[0,1,2].map(i=>{const g=new T.Group();root.add(g)
-  const cm=toon({color:['#7a2c2c','#c9b99a','#2b3f6b'][i],rim:.4,rimColor:'#ffd2a0'})
-  for(const[s,p]of[[[4.2,.7,1.8],[0,.6,0]],[[2.3,.6,1.6],[-.2,1.2,0]]]){const m=new T.Mesh(new T.BoxGeometry(...s),cm);m.position.set(...p);m.castShadow=true;g.add(m)}
-  for(const z of[-.6,.6]){const h=new T.Mesh(new T.BoxGeometry(.06,.14,.3),emit('#fff2d0',1.8));h.position.set(2.12,.72,z);g.add(h);const r=new T.Mesh(new T.BoxGeometry(.06,.12,.3),emit('#ff2a1a',1.4));r.position.set(-2.12,.74,z);g.add(r)}
+  vehicle(g,['hatch','taxi','van'][i],{color:['#7a2c2c',undefined,'#2b3f6b'][i],seed:o.seed+20+i,lights:1})
   const hl=new T.SpotLight('#fff2d0',0,26,.45,.6,1.4);hl.position.set(2.3,.7,0);hl.target.position.set(10,0,0);g.add(hl,hl.target);lights.push(hl)
   return {g,hl,dir:i===1?-1:1,lane:i===1?S0+2.2:S1-2.2,per:6+i*1.7,ph:i*2.3}})
  const hemi=new T.HemisphereLight('#3a4a66','#1d2433',.6);root.add(hemi);lights.push(hemi)
@@ -140,7 +145,7 @@ export function alley(scene,world,opts={}){
   const f=noise1(t*7,2)>-.25?1:.2+.3*Math.abs(noise1(t*23,3));signM.color.setScalar(f);signL.intensity=6*f
   if(cam)steam.update(t,cam)
   // cat: breathes, tail swishes, turns its head toward the walker (catLook 0..1)
-  cb.scale.y=.8+.02*Math.sin(t*3);ctail.rotation.x=-.6+.3*Math.sin(t*1.7);ctail.rotation.z=.4*Math.sin(t*1.1);ch.rotation.y=catLook*.9+.2*Math.sin(t*.6)
+  cat.update(t,{look:catLook})
   // dumpster lid lift (gravity hum) with a wobble; world solid follows
   const a=lidK*.03+lidK*.01*Math.sin(t*9);lid.position.y=DP.y+1.24+lidK*.035;lid.rotation.z=a;lidSolid.c.set(DP.x,1.27+lidK*.035,DP.z)
   tyreM.opacity=.85*tyreK
@@ -150,10 +155,12 @@ export function alley(scene,world,opts={}){
   // traffic both ways
   for(const c of traffic){const u=((t+c.ph)%c.per)/c.per,x=-34+68*u;c.g.position.set(c.dir*x,0,c.lane);c.g.rotation.y=c.dir>0?0:Math.PI;c.hl.intensity=120}
   const cyc=(t%9)/9;tl.forEach((m,i)=>m.visible=(i===0&&cyc<.45)||(i===1&&cyc>=.45&&cyc<.55)||(i===2&&cyc>=.55))
+  for(const b of blds)b.update(t)
+  SKY.update(t,cam)
   if(cam)R2.update(t,cam)
  }
  return {root,lights,lid,puddles,rain:R2,
-  anchors:{dumpster:DP.clone(),valeSeat:DP.clone().add(v(-.95,0,.2)),grate:GR.clone(),bakeryDoor:BD.clone(),mouth:v(0,0,Z0-.4),kerb:v(-1,0,S0-.5),streetWalk0:v(-11,0,S0-1.2),cat:cat.position.clone(),corner:v(1.6,0,-14)},
+  anchors:{dumpster:DP.clone(),valeSeat:DP.clone().add(v(-.95,0,.2)),grate:GR.clone(),bakeryDoor:BD.clone(),mouth:v(0,0,Z0-.4),kerb:v(-1,0,S0-.5),streetWalk0:v(-11,0,S0-1.2),cat:cat.root.position.clone(),corner:v(1.6,0,-14)},
   walkable:{min:v(-HW+.3,0,Z1+.5),max:v(HW-.3,0,Z0)},
   set(p){if(p.lid!=null)lidK=p.lid;if(p.lift!=null)R2.lift(p.lift,p.liftPrev);if(p.tyres!=null)tyreK=p.tyres;if(p.tail!=null)tailK=p.tail;if(p.cat!=null)catLook=p.cat},
   update}

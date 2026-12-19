@@ -17,6 +17,7 @@ import {laundromat} from '../sets/laundromat.js'
 import {alley,AL} from '../sets/alley.js'
 import * as FX from '../fx/toonfx.js'
 import {sweep} from '../qa.js'
+import {phone as propPhone,bottle as propBottle,note as propNote} from '../sets/props.js'
 
 const T0=51.11
 // shot boundaries (local time) from film/villain_body/shots/c01.yml
@@ -51,19 +52,17 @@ export function build(canvas){
  // ---------------- props ----------------
  const capeM=L.capeMat
  const cape=new T.Group();S.scene.add(cape)                       // the cape being folded (s031-s033)
- const halfA=new T.Mesh(new T.BoxGeometry(.5,.012,.22),capeM);halfA.position.set(0,.006,0);cape.add(halfA)
+ // cloth halves: subdivided sheets with soft wrinkles and a rolled edge (not boxes)
+ const clothGeo=(seed)=>{const g=new T.PlaneGeometry(.5,.22,20,10).rotateX(-Math.PI/2),P=g.attributes.position
+  for(let i=0;i<P.count;i++){const x=P.getX(i),z=P.getZ(i);P.setY(i,.004*Math.sin(x*38+seed)+.003*Math.sin(z*55+x*9+seed)+.006*Math.exp(-Math.pow((z+.11)/.02,2)))}g.computeVertexNormals();return g}
+ const halfA=new T.Mesh(clothGeo(1),capeM);halfA.position.set(0,.006,0);cape.add(halfA)
  const flapPivot=new T.Group();flapPivot.position.set(0,.012,.11);cape.add(flapPivot)
- const flap=new T.Mesh(new T.BoxGeometry(.5,.012,.22),capeM);flap.position.set(0,0,.11);flapPivot.add(flap)
+ const flap=new T.Mesh(clothGeo(4),capeM);flap.position.set(0,0,.11);flapPivot.add(flap)
  const trim=new T.Mesh(new T.BoxGeometry(.5,.014,.02),cel({lit:'#c9ced6',shade:'#6c7280'}));trim.position.set(0,0,.21);flap.add(trim)
  for(const m of[halfA,flap])m.castShadow=true
- const phone=new T.Group();S.scene.add(phone)
- const phB=new T.Mesh(new T.BoxGeometry(.075,.15,.012),cel({lit:'#2a2a33',shade:'#0b0b10'}));phone.add(phB)
- const phS=new T.Mesh(new T.PlaneGeometry(.066,.135),new T.MeshBasicMaterial({color:new T.Color('#cfe4ff').multiplyScalar(1.4),toneMapped:false}));phS.position.z=.007;phone.add(phS)
- const phL=new T.PointLight('#cfe4ff',0,2.2,2);phone.add(phL)
- const bottle=new T.Group();bottle.position.set(-.05,0,-8.7);S.scene.add(bottle)
- const bm=new T.MeshToonMaterial({color:'#3f7a5a',transparent:true,opacity:.75})
- const bb=new T.Mesh(new T.CylinderGeometry(.04,.045,.2,12),bm);bb.position.y=.1;bottle.add(bb);const bn=new T.Mesh(new T.CylinderGeometry(.015,.035,.09,10),bm);bn.position.y=.245;bottle.add(bn)
- const note=new T.Mesh(new T.PlaneGeometry(.1,.07),new T.MeshBasicMaterial({color:'#e9e2cf',side:T.DoubleSide}));S.scene.add(note)
+ const PH=propPhone(S.scene),phone=PH.root;const phL=new T.PointLight('#cfe4ff',0,2.2,2);phone.add(phL)
+ const bottle=propBottle(S.scene,{color:'#3f7a5a'});bottle.position.set(-.05,0,-8.7)
+ const NOTE=propNote(S.scene,{open:1}),note=NOTE.root
  // ---------------- Kirito: a head shorter than Vale (1.75 m to the top of the curl; Vale 1.93 m) ----------------
  // The rig is scaled uniformly (root.scale); every Kirito pose is authored in "k-space" (world / KS) and mapped
  // back by KS, so planted feet stay planted and limb reach matches the smaller body.
@@ -220,14 +219,14 @@ export function build(canvas){
    vale.pose(valePose(t),wA)
    kW.pose(kirAlley(t),wA)
    const ph=t>19.95&&t<26.92;phone.visible=ph||(t>28.32&&t<29.82);phL.intensity=phone.visible?.8:0
-   if(phone.visible){const h=kW.last().proxies.find(p=>p.name==='handR');phone.position.copy(h.p).add(v(0,.06,0));phone.lookAt(S.cam.position)}
+   if(phone.visible){const h=kW.last().proxies.find(p=>p.name==='handR');phone.position.copy(h.p).add(v(0,.06,0));phone.lookAt(S.cam.position);PH.setScreen(t<26.92?t-19.95:t-28.32+220)}
    // bottle lifts a centimetre and wobbles (s042), falls back with the drops (s046)
    const bl=smooth(t,18.4,18.9)*(1-smooth(t,26.92,27.05))+smooth(t,23.7,24.2)*(1-smooth(t,26.92,27.0))*1.5
    bottle.position.y=.012*bl+.004*bl*Math.sin(t*9);bottle.rotation.z=.08*bl*Math.sin(t*5.3);bottle.visible=t<29.82
    const liftAt=u=>smoother(u,23.68,24.4)*(1-smooth(u,26.92,27.05))+.08*smooth(u,18.3,18.9)*(1-smooth(u,23.6,23.7)),lift=liftAt(t)
    A.rain.set({liftFrac:(t>=25.06&&t<26.92)?.3:(t>=23.66&&t<25.06)?.7:1})
    A.set({lid:smoother(t,23.7,24.2)*(1-smooth(t,26.92,27.02)),lift,liftPrev:liftAt(t-1/30),tyres:smooth(t,29.82,29.9),tail:t>29.82?smoother(t,29.85,30.85):-1,cat:smooth(t,10.6,11.2)})
-   note.visible=t>27&&t<29.82;if(note.visible){const h=vale.last().proxies.find(p=>p.name==='handL');note.position.copy(h.p).add(v(0,.03,0));note.rotation.set(-Math.PI/2,0,.3)}
+   note.visible=t>27&&t<29.82;if(note.visible){const h=vale.last().proxies.find(p=>p.name==='handL');note.position.copy(h.p).add(v(0,.03,0));note.rotation.set(-Math.PI/2,0,.3);NOTE.unfold(1)}
    const eg=t>=11.9&&t<29.82?(t<19.8?1:.6):0;eyeGlow.intensity=1.2*eg*(1+.2*Math.sin(t*6));eyeGlow.position.copy(EYE).add(v(-.25,0,0))
   }
  }

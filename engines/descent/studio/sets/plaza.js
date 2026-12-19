@@ -10,9 +10,13 @@
 import * as T from 'three'
 import {v,rng,noise1,smooth} from '../core.js'
 import {kit} from './kit.js'
-import {toon,paint,speckle,blotch,scratches,edge} from './toon.js'
+import {toon,paint,TEX,speckle,blotch,scratches,edge} from './toon.js'
 import * as FX from '../fx/toonfx.js'
 import {createExtra,crowdLOD,EXTRA_PRESETS} from '../cast/extras.js'
+import {vehicle} from './vehicles.js'
+import {building} from './buildings.js'
+import {drone} from './props.js'
+import {sky} from './sky.js'
 
 export const PZ={X0:-36,X1:30,Z0:-26,Z1:22,TOWER_Z:-36,STREET:[-34,-26],STAND_Z:22,SCREEN:{w:20,h:11,y:20,x:0},FOUNTAIN:v(0,0,-4)}
 const SODIUM='#ffb45a',COLD='#e8f0ff'
@@ -132,12 +136,13 @@ export function plaza(scene,world,opts={}){
  const TZ=PZ.TOWER_Z,towerMap=facade(o.seed+3,'#2c3448','map',.2),towerGlow=facade(o.seed+3,'#2c3448','glow',.2)
  for(const t of[towerMap,towerGlow])t.repeat.set(1,1)
  const towerM=toon({map:towerMap,emissiveMap:towerGlow,emissive:'#ffffff',emissiveIntensity:.6})
- K.arch('tower','wall',v(-24,0,TZ-24),v(24,74,TZ),towerM,12,24,{blocksCamera:true})
+ const blds=[]
+ blds.push(building(root,world,{id:'tower',min:v(-24,0,TZ-24),max:v(24,74,TZ),faces:['+z','-x','+x'],seed:o.seed+3,style:'concrete',base:5.2,floorH:3.4,night:true,lit:.22}))
  // screen recess (the scar left when the screen is torn off) + cable conduits + mounting brackets
  const {w:SW,h:SH,y:SY,x:SX}=PZ.SCREEN
- K.box([SW+1.2,SH+1.2,.12],toon({color:'#151821'}),v(SX,SY,TZ+.06),{cast:false})
- for(let i=0;i<6;i++)K.box([.18,SH,.16],toon({color:'#2a2f3c'}),v(SX-SW/2+2+i*3.2,SY,TZ+.14),{cast:false})
- const brackets=[];for(const bx of[-SW/2+1,-SW/4,0,SW/4,SW/2-1])for(const by of[SY-SH/2+.8,SY+SH/2-.8])brackets.push(K.box([.6,.6,.5],steelM,v(SX+bx,by,TZ+.25),{cast:false}))
+ K.box([SW+1.2,SH+1.2,.36],toon({color:'#151821'}),v(SX,SY,TZ+.18),{cast:false})
+ for(let i=0;i<6;i++)K.box([.18,SH,.16],toon({color:'#2a2f3c'}),v(SX-SW/2+2+i*3.2,SY,TZ+.42),{cast:false})
+ const brackets=[];for(const bx of[-SW/2+1,-SW/4,0,SW/4,SW/2-1])for(const by of[SY-SH/2+.8,SY+SH/2-.8])brackets.push(K.box([.6,.6,.5],steelM,v(SX+bx,by,TZ+.5),{cast:false}))
  // ground floor lobby band + canopy
  K.box([40,4.2,.2],emit('#c9d6ee',.38),v(0,2.4,TZ+.12),{cast:false});for(let x=-19;x<=19;x+=2)K.box([.12,4.2,.1],darkM,v(x,2.4,TZ+.26),{cast:false})
  K.box([42,.35,3],steelM,v(0,4.8,TZ+1.5),{id:'tower.canopy',kind:'prop'})
@@ -183,10 +188,10 @@ export function plaza(scene,world,opts={}){
  // ---- side building (right) with the second street screen; side building (left) with cafés ----
  const sideMap=facade(o.seed+4,'#262d40','map',.17),sideGlow=facade(o.seed+4,'#262d40','glow',.17)
  const sideM=toon({map:sideMap,emissiveMap:sideGlow,emissive:'#ffffff',emissiveIntensity:.5})
- K.arch('bldg.right','wall',v(30,0,-50),v(54,46,12),sideM,12,24)
- K.arch('bldg.left','wall',v(-62,0,-40),v(-36,30,20),sideM,12,24)
- K.arch('bldg.backL','wall',v(-62,0,-70),v(-26,52,-40),sideM,12,24)
- K.arch('bldg.backR','wall',v(26,0,-72),v(60,60,-50),sideM,12,24)
+ blds.push(building(root,world,{id:'bldg.right',min:v(30,0,-50),max:v(54,46,12),faces:['-x','+z'],seed:o.seed+4,style:'stone',base:4.6,night:true}))
+ blds.push(building(root,world,{id:'bldg.left',min:v(-62,0,-40),max:v(-36,30,20),faces:['+x','+z'],seed:o.seed+5,style:'brick',base:5,night:true}))
+ blds.push(building(root,world,{id:'bldg.backL',min:v(-62,0,-70),max:v(-26,52,-40),faces:['+z','+x'],seed:o.seed+6,style:'glass',night:true}))
+ blds.push(building(root,world,{id:'bldg.backR',min:v(26,0,-72),max:v(60,60,-50),faces:['+z','-x'],seed:o.seed+7,style:'concrete',night:true}))
  const screen2=(()=>{const c=document.createElement('canvas');c.width=1280;c.height=720;const t2=new T.CanvasTexture(c);t2.colorSpace=T.SRGBColorSpace
   const m=new T.MeshBasicMaterial({map:t2,toneMapped:false,color:new T.Color(1.1,1.1,1.1)})
   const g=new T.Group();g.position.set(29.4,15,-14);g.rotation.y=-Math.PI/2;root.add(g)
@@ -222,20 +227,47 @@ export function plaza(scene,world,opts={}){
  // ---- crowd stands ----
  const standM=toon({color:'#2d3446',rim:.15,rimColor:'#9fb4e0'}),railM=toon({color:'#8b93a6',rim:.3})
  const stands=[]  // {seats:[{p, face}]}
+ // grandstands: concrete risers and treads, folding seats in rows, aisles with half steps and handrails every 10 m,
+ // scaffold frames at the open ends, an LED ribbon fascia with scrolling text along the front, exit signs at the aisles
+ const seatM=toon({color:'#3a4a6a',rim:.3,rimColor:'#cfe4ff'}),riserM=toon({map:TEX.concrete(o.seed+90,'#5a6070',1)}),treadM=toon({color:'#4a5060',rim:.1}),scafM=toon({color:'#8a8e96',rim:.4})
+ const ribbons=[]
  const mkStand=(id,origin,dir,width,tiers,depth,rise)=>{   // dir: unit vector the crowd FACES (toward the plaza)
-  const back=dir.clone().negate(),side=v(-dir.z,0,dir.x),seats=[]
+  const back=dir.clone().negate(),side=v(-dir.z,0,dir.x),seats=[],alongX=Math.abs(dir.z)>.5,yaw=Math.atan2(dir.x,dir.z)
+  const aisles=[];for(let a=-width/2+5;a<width/2-2;a+=10)aisles.push(a)
+  const isAisle=s=>aisles.some(a=>Math.abs(s-a)<.7)
+  const seatPos=[]
   for(let i=0;i<tiers;i++){const c=origin.clone().addScaledVector(back,depth*(i+.5)),hgt=rise*(i+1)
-   const size=Math.abs(dir.z)>.5?v(width,hgt,depth):v(depth,hgt,width)
-   K.box([size.x,size.y,size.z],standM,c.clone().setY(hgt/2),{id:`${id}.tier${i}`,kind:'prop'})
-   for(let k=0;k<width/.62-1;k++){const s=-width/2+.5+k*.62+(R()-.5)*.12;if(R()<.06)continue
-    seats.push({p:c.clone().addScaledVector(side,s).addScaledVector(back,(R()-.5)*.25).setY(hgt),dir,side,tier:i})}}
-  // front barrier fence
+   const size=alongX?v(width,hgt,depth):v(depth,hgt,width)
+   K.box([size.x,size.y,size.z],riserM,c.clone().setY(hgt/2),{id:`${id}.tier${i}`,kind:'prop'})
+   const nose=c.clone().addScaledVector(dir,depth/2-.03).setY(hgt-.03);K.box(alongX?[width,.06,.08]:[.08,.06,width],treadM,nose,{cast:false})   // tread nosing
+   for(const a of aisles){const ap=c.clone().addScaledVector(side,a);K.box(alongX?[1.2,.06,depth*.5]:[depth*.5,.06,1.2],treadM,ap.clone().addScaledVector(dir,depth*.25).setY(hgt-rise/2+.03),{cast:false})   // half step
+    const hr=ap.clone().setY(hgt+.95);K.cyl(.025,.025,.95,scafM,hr.clone().setY(hgt+.47),{seg:6})}
+   for(let k=0;k<width/.62-1;k++){const s=-width/2+.5+k*.62+(R()-.5)*.06;if(isAisle(s))continue
+    seatPos.push({p:c.clone().addScaledVector(side,s).addScaledVector(back,depth*.3).setY(hgt)})
+    if(R()<.06)continue
+    seats.push({p:c.clone().addScaledVector(side,s).addScaledVector(dir,depth*.05).addScaledVector(back,(R()-.5)*.15).setY(hgt),dir,side,tier:i})}}
+  // handrail line along each aisle
+  for(const a of aisles){const a0=origin.clone().addScaledVector(side,a).setY(rise+.95),a1=origin.clone().addScaledVector(side,a).addScaledVector(back,depth*tiers).setY(rise*tiers+.95)
+   const m=K.mesh(new T.CylinderGeometry(.03,.03,a0.distanceTo(a1),8),scafM,a0.clone().lerp(a1,.5));m.lookAt(a1);m.rotateX(Math.PI/2)
+   const ex=K.mesh(new T.BoxGeometry(.5,.22,.06),new T.MeshBasicMaterial({map:paint(128,56,o.seed+91,(g,w,h)=>{g.fillStyle='#b5332a';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.font='bold 34px sans-serif';g.textAlign='center';g.fillText('EXIT',w/2,40)},{repeat:false}),toneMapped:false}),a1.clone().add(v(0,1.4,0)),{cast:false});ex.rotation.y=yaw}
+  // folding seats (instanced): seat pan + back
+  const nS=seatPos.length,pan=new T.InstancedMesh(new T.BoxGeometry(.44,.05,.4),seatM,nS),sb=new T.InstancedMesh(new T.BoxGeometry(.44,.42,.05),seatM,nS),Ms=new T.Matrix4(),Qs=new T.Quaternion().setFromAxisAngle(v(0,1,0),yaw)
+  seatPos.forEach((q,i)=>{Ms.compose(q.p.clone().setY(q.p.y+.42),Qs,v(1,1,1));pan.setMatrixAt(i,Ms);Ms.compose(q.p.clone().addScaledVector(back,.2).setY(q.p.y+.66),Qs,v(1,1,1));sb.setMatrixAt(i,Ms)})
+  for(const m of[pan,sb]){m.castShadow=m.receiveShadow=true;root.add(m)}
+  // scaffold at the open ends: posts, ledgers and diagonals
+  for(const e of[-1,1]){const endP=origin.clone().addScaledVector(side,e*(width/2+.15))
+   for(let i=0;i<=tiers;i+=2){const p=endP.clone().addScaledVector(back,depth*i),h=rise*Math.max(1,i)+1.1;K.cyl(.05,.05,h,scafM,p.clone().setY(h/2),{seg:8})}
+   for(let i=0;i<tiers;i+=2){const a=endP.clone().addScaledVector(back,depth*i).setY(.2),b=endP.clone().addScaledVector(back,depth*(i+2)).setY(rise*(i+2));const m=K.mesh(new T.CylinderGeometry(.035,.035,a.distanceTo(b),6),scafM,a.clone().lerp(b,.5));m.lookAt(b);m.rotateX(Math.PI/2)}}
+  // front barrier fence + LED ribbon fascia with scrolling text
   const fz=origin.clone().addScaledVector(dir,1.2)
   for(let k=0;k<=width/2.2;k++){const p=fz.clone().addScaledVector(side,-width/2+k*2.2);K.cyl(.03,.03,1.1,railM,p.clone().setY(.55),{seg:6})}
-  const rail=K.box(Math.abs(dir.z)>.5?[width,.06,.06]:[.06,.06,width],railM,fz.clone().setY(1.08))
-  world.addBox(id+'.barrier',fz.clone().setY(.55),Math.abs(dir.z)>.5?v(width,1.1,.1):v(.1,1.1,width),{kind:'prop'})
+  K.box(alongX?[width,.06,.06]:[.06,.06,width],railM,fz.clone().setY(1.08))
+  world.addBox(id+'.barrier',fz.clone().setY(.55),alongX?v(width,1.1,.1):v(.1,1.1,width),{kind:'prop'})
+  const rt=paint(2048,64,o.seed+92,(g,w,h)=>{g.fillStyle='#05060a';g.fillRect(0,0,w,h);g.fillStyle='#ff4a3a';g.font='bold 44px sans-serif';for(let x=0;x<w;x+=1024){g.fillText('CITYWATCH 24 · LIVE FROM THE PLAZA · ',x+10,48)}g.fillStyle='rgba(0,0,0,.35)';for(let x=0;x<w;x+=4)g.fillRect(x,0,1,h)})
+  rt.wrapS=T.RepeatWrapping;rt.repeat.set(width/20,1)
+  const rib=K.mesh(new T.PlaneGeometry(width,.32),new T.MeshBasicMaterial({map:rt,toneMapped:false}),origin.clone().addScaledVector(dir,.02).setY(rise*.55),{cast:false});rib.rotation.y=yaw;ribbons.push(rt)
   // crowd volume over each tier (the camera stays out of the people)
-  for(let i=0;i<tiers;i++){const c=origin.clone().addScaledVector(back,depth*(i+.5));world.addBox(`${id}.crowd${i}`,c.clone().setY(rise*(i+1)+.85),Math.abs(dir.z)>.5?v(width,1.7,depth):v(depth,1.7,width),{kind:'prop',blocksCamera:false})}
+  for(let i=0;i<tiers;i++){const c=origin.clone().addScaledVector(back,depth*(i+.5));world.addBox(`${id}.crowd${i}`,c.clone().setY(rise*(i+1)+.85),alongX?v(width,1.7,depth):v(depth,1.7,width),{kind:'prop',blocksCamera:false})}
   stands.push({id,seats});return seats}
  mkStand('standF',v(0,0,PZ.STAND_Z),v(0,0,-1),60,12,1.3,.5)
  mkStand('standR',v(19,0,4),v(-1,0,0),20,7,1.3,.45)
@@ -293,15 +325,50 @@ export function plaza(scene,world,opts={}){
   pools.push(K.mesh(new T.PlaneGeometry(12,12),poolM,p.clone().add(v(.7,.015,0)),{rot:[-Math.PI/2,0,0],cast:false}))})
  const lampLights=[];for(const i of[0,2,4,6,9,10,12,13]){const p=lampPos[i];const L=new T.PointLight(SODIUM,70,22,2);L.position.copy(p).add(v(.7,6.8,0));root.add(L);lights.push(L);lampLights.push(L)}
  const FLICK=3  // one lamp buzzes and flickers
- // ---- stage (left, in front of the tower) ----
- K.box([14,1.2,7],toon({color:'#20242e'}),v(-15,.6,-20.5),{id:'stage',kind:'prop'})
- K.box([14,.06,7],toon({color:'#2b2f3a'}),v(-15,1.23,-20.5),{cast:false})
- const trussM=toon({color:'#6a7080',rim:.3})
- for(const x of[-21.8,-8.2])for(const z of[-23.8,-17.2])K.box([.35,7,.35],trussM,v(x,4.7,z),{id:`truss${x}${z}`,kind:'prop'})
- K.box([14,.35,.35],trussM,v(-15,8.2,-23.8));K.box([14,.35,.35],trussM,v(-15,8.2,-17.2));K.box([.35,.35,7],trussM,v(-21.8,8.2,-20.5));K.box([.35,.35,7],trussM,v(-8.2,8.2,-20.5))
- const parM=[];for(let i=0;i<6;i++){parM.push(K.mesh(new T.CylinderGeometry(.18,.24,.4,10),emit('#ffffff',1),v(-20+i*2,7.8,-17.2),{cast:false}))}
- for(const x of[-21,-9])K.box([1.4,2.4,1.2],blackM,v(x,2.4,-18),{id:'speaker'+x,kind:'prop'})
+ // ---- stage (left, in front of the tower): deck with a pleated skirt, front stairs, square lattice truss, moving heads on
+ // yokes, par cans, speaker stacks with grilles, monitor wedges, an LED backdrop, cable runs ----
+ const SG=v(-15,0,-20.5)
+ K.box([14,1.2,7],toon({color:'#20242e'}),SG.clone().setY(.6),{id:'stage',kind:'prop'})
+ K.box([14.1,.08,7.1],toon({map:TEX.planks(o.seed+93,'#3a3430',{n:12})}),SG.clone().setY(1.24),{cast:false})
+ const skirtT=paint(512,64,o.seed+94,(g,w,h)=>{g.fillStyle='#0c0c10';g.fillRect(0,0,w,h);for(let x=0;x<w;x+=12){const gr=g.createLinearGradient(x,0,x+12,0);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,'rgba(255,255,255,.08)');gr.addColorStop(1,'rgba(0,0,0,.2)');g.fillStyle=gr;g.fillRect(x,0,12,h)}})
+ skirtT.wrapS=T.RepeatWrapping;skirtT.repeat.set(6,1);K.mesh(new T.PlaneGeometry(14,1.2),toon({map:skirtT}),SG.clone().add(v(0,.6,3.52)),{cast:false})
+ for(let i=0;i<5;i++)K.box([2.4,.24*(i+1),.35],toon({color:'#2a2c34'}),SG.clone().add(v(4.5,.12*(i+1),3.5+.35*(5-i)-.17)),{id:'stage.step'+i,kind:'prop'})
+ // square truss: four chords and lattice diagonals per segment (instanced tubes)
+ const trussM=toon({color:'#b5b8c2',rim:.5,rimColor:'#ffffff'}),tubes=[]
+ const chord=(a,b,r)=>tubes.push({a,b,r})
+ const truss=(a,b,s=.4)=>{const d=b.clone().sub(a),L=d.length(),dn=d.clone().normalize(),u=Math.abs(dn.y)>.9?v(1,0,0):v(0,1,0),e1=u.clone().cross(dn).normalize().multiplyScalar(s/2),e2=dn.clone().cross(e1).normalize().multiplyScalar(s/2)
+  const C=[e1.clone().add(e2),e1.clone().sub(e2),e1.clone().negate().sub(e2),e1.clone().negate().add(e2)]
+  for(const c of C)chord(a.clone().add(c),b.clone().add(c),.03)
+  const n=Math.max(1,Math.round(L/.5));for(let k=0;k<n;k++){const p0=a.clone().addScaledVector(d,k/n),p1=a.clone().addScaledVector(d,(k+1)/n);for(let j=0;j<4;j++)chord(p0.clone().add(C[j]),p1.clone().add(C[(j+1)%4]),.012)}}
+ const tops=[[-21.8,-23.8],[-8.2,-23.8],[-8.2,-17.2],[-21.8,-17.2]].map(([x,z])=>v(x,8.2,z))
+ for(const[x,z]of[[-21.8,-23.8],[-8.2,-23.8],[-21.8,-17.2],[-8.2,-17.2]]){truss(v(x,1.25,z),v(x,8.2,z));world.addBox(`truss${x}${z}`,v(x,4.7,z),v(.45,7,.45),{kind:'prop'})}
+ for(let i=0;i<4;i++)truss(tops[i],tops[(i+1)%4])
+ const tg=new T.CylinderGeometry(1,1,1,6),tI=new T.InstancedMesh(tg,trussM,tubes.length),Mt=new T.Matrix4(),Qt=new T.Quaternion()
+ tubes.forEach((q,i)=>{const d=q.b.clone().sub(q.a),L=d.length();Qt.setFromUnitVectors(v(0,1,0),d.normalize());Mt.compose(q.a.clone().lerp(q.b,.5),Qt,v(q.r,L,q.r));tI.setMatrixAt(i,Mt)});tI.castShadow=true;root.add(tI)
+ // moving heads (yoke + head) and par cans along the front truss; beams in the rain
+ const heads=[],parM=[]
+ for(let i=0;i<5;i++){const p=v(-20.4+i*2.7,7.75,-17.2),yk=new T.Group();yk.position.copy(p);root.add(yk)
+  const base=new T.Mesh(new T.BoxGeometry(.4,.14,.3),toon({color:'#1a1a20'}));base.position.y=.25;yk.add(base)
+  for(const s of[-1,1]){const arm=new T.Mesh(new T.BoxGeometry(.06,.36,.14),toon({color:'#1a1a20'}));arm.position.set(s*.2,.02,0);yk.add(arm)}
+  const hd=new T.Group();hd.position.y=-.08;yk.add(hd);const can=new T.Mesh(new T.CylinderGeometry(.14,.17,.36,14),toon({color:'#202026',rim:.4}));can.rotation.x=Math.PI/2;hd.add(can)
+  const lens=new T.Mesh(new T.CircleGeometry(.12,14),emit('#e8f0ff',1.8));lens.position.z=.19;hd.add(lens)
+  const beam=new T.Mesh(new T.ConeGeometry(1.4,14,16,1,true),new T.MeshBasicMaterial({color:'#c8d8ff',transparent:true,opacity:.032,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide}));beam.geometry.translate(0,-7,0);beam.rotation.x=-Math.PI/2;beam.position.z=.2;hd.add(beam)
+  heads.push({yk,hd,i})}
+ for(let i=0;i<6;i++){const g=new T.Group();g.position.set(-20+i*2,7.8,-23.8);root.add(g);const c=new T.Mesh(new T.CylinderGeometry(.14,.16,.36,12),toon({color:'#1a1a20'}));c.rotation.x=Math.PI/2+.5;g.add(c)
+  const l=new T.Mesh(new T.CircleGeometry(.12,12),emit('#ffffff',1));l.position.set(0,-.08,.17);l.rotation.x=.5;g.add(l);parM.push(l)}
+ // speaker stacks with grilles, monitor wedges
+ const grilleT=paint(128,256,o.seed+95,(g,w,h)=>{g.fillStyle='#141418';g.fillRect(0,0,w,h);for(let y=4;y<h;y+=6)for(let x=4;x<w;x+=6){g.fillStyle='#2a2a32';g.fillRect(x,y,3,3)}g.strokeStyle='#3a3a42';g.lineWidth=4;g.strokeRect(2,2,w-4,h-4)},{repeat:false})
+ for(const x of[-21,-9])for(let k=0;k<3;k++){const b=K.box([1.4,.8,1.2],toon({color:'#16161a'}),v(x,1.65+k*.82,-18),{id:`speaker${x}_${k}`,kind:'prop'});K.mesh(new T.PlaneGeometry(1.3,.72),toon({map:grilleT}),v(x,1.65+k*.82,-17.39),{cast:false})}
+ for(const x of[-17,-13]){const w=K.box([.8,.4,.5],toon({color:'#16161a'}),v(x,1.45,-17.6),{});w.rotation.x=-.5}
  K.box([.7,1.2,.5],toon({color:'#3a3f4c'}),v(-15,1.8,-18.5),{id:'podium',kind:'prop'})
+ K.mesh(new T.CylinderGeometry(.012,.012,1.1,6),toon({color:'#1a1a20'}),v(-15,2.9,-18.4),{rot:[.3,0,0]})
+ // LED backdrop at the back of the stage (animated pattern) and cable runs on the paving
+ const bdC=document.createElement('canvas');bdC.width=512;bdC.height=256;const bdT=new T.CanvasTexture(bdC);bdT.colorSpace=T.SRGBColorSpace
+ const backdrop=K.mesh(new T.PlaneGeometry(12,5.5),new T.MeshBasicMaterial({map:bdT,toneMapped:false}),v(-15,4.1,-23.7),{cast:false})
+ for(const[a,b]of[[v(-21,.03,-17),v(-24,.03,-10)],[v(-9,.03,-17),v(-6,.03,-12)]]){const c=new T.CatmullRomCurve3([a,a.clone().lerp(b,.5).add(v(.6,0,.4)),b]);K.mesh(new T.TubeGeometry(c,16,.03,6,false),toon({color:'#0c0c10'}),v(),{cast:false})}
+ const stageLive=t=>{for(const h of heads){h.yk.rotation.y=.5*Math.sin(t*.6+h.i);h.hd.rotation.x=-.9+.35*Math.sin(t*.8+h.i*1.3)}
+  const g=bdC.getContext('2d');g.fillStyle='#0a0c18';g.fillRect(0,0,512,256);for(let i=0;i<9;i++){g.strokeStyle=`rgba(${120+i*10},${140+i*8},255,.5)`;g.lineWidth=6;g.beginPath();for(let x=0;x<=512;x+=16)g.lineTo(x,128+60*Math.sin(x*.02+t*1.5+i*.7));g.stroke()}
+  g.fillStyle='rgba(0,0,0,.4)';for(let x=0;x<512;x+=4)g.fillRect(x,0,1,256);bdT.needsUpdate=true}
  // ---- street furniture: bollards, flags, vents, bins, bus shelter ----
  for(let x=-30;x<=30;x+=3){if(Math.abs(x)<1)continue;K.cyl(.12,.14,.9,poleM,v(x,.45,-25.5),{id:'bollard'+x,kind:'prop',seg:8})}
  const flags=[],flagM=toon({map:flagTex(o.seed+50),side:T.DoubleSide,rim:.2})
@@ -315,32 +382,22 @@ export function plaza(scene,world,opts={}){
  for(const p of[v(-24,0,-12),v(24,0,-22),v(12,0,18)])K.cyl(.32,.3,1,toon({color:'#2a3a3a'}),p.clone().setY(.5),{id:'bin'+p.x,kind:'prop',seg:12})
  // ---- parked cars (3 liftable) ----
  const carCols=['#2b3f6b','#7a2c2c','#c9b99a','#1c1e24','#a85a2a','#3d4a5a','#5c2f4a']
- function mkCar(id,pos,yaw,color,liftable){const g=new T.Group();g.position.copy(pos);g.rotation.y=yaw;root.add(g)
-  const bm=toon({color,rim:.35,rimColor:'#ffd2a0'}),glass=toon({color:'#101622',rim:.5,rimColor:'#9fc4ff'})
-  const add=(geo,m,p)=>{const x=new T.Mesh(geo,m);x.position.copy(p);x.castShadow=x.receiveShadow=true;g.add(x);return x}
-  add(new T.BoxGeometry(4.4,.75,1.85),bm,v(0,.62,0));add(new T.BoxGeometry(2.4,.62,1.7),glass,v(-.2,1.3,0));add(new T.BoxGeometry(2.2,.08,1.64),bm,v(-.2,1.64,0))
-  for(const x of[-1.4,1.35])for(const z of[-.86,.86])add(new T.CylinderGeometry(.34,.34,.26,14),blackM,v(x,.34,z)).rotation.x=Math.PI/2
-  for(const z of[-.62,.62]){add(new T.BoxGeometry(.06,.14,.34),emit('#fff2d0',1.4),v(2.21,.72,z));add(new T.BoxGeometry(.06,.12,.32),emit('#ff2a1a',1.3),v(-2.21,.74,z))}
-  add(new T.BoxGeometry(.5,.06,1.86),darkM,v(2.15,.4,0));add(new T.BoxGeometry(.5,.06,1.86),darkM,v(-2.15,.4,0))
-  g.updateWorldMatrix(true,true)
-  const solid=world.addBox(id,pos.clone().setY(.85),v(4.5,1.7,1.9),{kind:'prop',dynamic:liftable,quat:new T.Quaternion().setFromAxisAngle(v(0,1,0),yaw)})
-  const api={id,root:g,home:pos.clone(),homeYaw:yaw,solid,
-   sync(){g.updateWorldMatrix(true,true);const c=v(0,.85,0).applyMatrix4(g.matrixWorld);world.solids.splice(world.solids.indexOf(api.solid),1)
-    api.solid=world.addBox(id,c,v(4.5,1.7,1.9),{kind:'prop',dynamic:true,quat:g.getWorldQuaternion(new T.Quaternion())})}}
+ function mkCar(id,pos,yaw,color,liftable,kind='sedan'){const car=vehicle(root,kind,{color,seed:o.seed+id.length*7+pos.x|0,lights:.15}),g=car.root;g.position.copy(pos);g.rotation.y=yaw
+  g.updateWorldMatrix(true,true);const sz=car.size.clone().add(v(.2,0,.2)),cy=sz.y/2
+  const solid=world.addBox(id,pos.clone().setY(cy),sz,{kind:'prop',dynamic:liftable,quat:new T.Quaternion().setFromAxisAngle(v(0,1,0),yaw)})
+  const api={id,root:g,car,home:pos.clone(),homeYaw:yaw,solid,
+   sync(){g.updateWorldMatrix(true,true);const c=v(0,cy,0).applyMatrix4(g.matrixWorld);world.solids.splice(world.solids.indexOf(api.solid),1)
+    api.solid=world.addBox(id,c,sz,{kind:'prop',dynamic:true,quat:g.getWorldQuaternion(new T.Quaternion())})}}
   return api}
- const cars=[-16,-10,-4].map((x,i)=>mkCar('car.lift'+i,v(x,0,-27.6),0,carCols[i],true))
- const parked=[[6,-27.6,0],[12.5,-27.6,0],[-24,-27.6,0],[24,-32.4,Math.PI],[0,-32.4,Math.PI],[-15,-32.4,Math.PI]].map(([x,z,y],i)=>mkCar('car.park'+i,v(x,0,z),y,carCols[3+i%4],false))
+ const cars=[-16,-10,-4].map((x,i)=>mkCar('car.lift'+i,v(x,0,-27.6),0,carCols[i],true,['sedan','hatch','suv'][i]))
+ const parked=[[6,-27.6,0],[12.5,-27.6,0],[-24,-27.6,0],[24,-32.4,Math.PI],[0,-32.4,Math.PI],[-15,-32.4,Math.PI]].map(([x,z,y],i)=>mkCar('car.park'+i,v(x,0,z),y,carCols[3+i%4],false,['taxi','sedan','van','hatch','suv','sedan'][i]))
  // ---- news van with a turning dish and a monitor rack ----
- const van=new T.Group();van.position.set(15,0,-20.5);van.rotation.y=.12;root.add(van)
- const vanM=toon({map:paint(512,256,o.seed+60,(g,w,h)=>{g.fillStyle='#d9dce2';g.fillRect(0,0,w,h);g.fillStyle='#1d2a52';g.fillRect(0,h*.55,w,h*.2);g.fillStyle='#c8141e';g.fillRect(0,h*.75,w,h*.06)
-  g.fillStyle='#1d2a52';g.font='900 52px sans-serif';g.fillText('CITYWATCH 24',30,h*.42);edge(g,w,h,5,.5)}),rim:.3,rimColor:'#ffd2a0'})
+ const vanCar=vehicle(root,'news_van',{color:'#d9dce2',livery:'CITYWATCH 24',seed:o.seed+61,lights:.2}),van=vanCar.root;van.position.set(15,0,-20.5);van.rotation.y=.12
  const vadd=(geo,m,p)=>{const x=new T.Mesh(geo,m);x.position.copy(p);x.castShadow=x.receiveShadow=true;van.add(x);return x}
- vadd(new T.BoxGeometry(4.6,2.5,2.2),vanM,v(-.6,1.6,0));vadd(new T.BoxGeometry(1.6,1.8,2.1),toon({color:'#d9dce2',rim:.3}),v(2.5,1.25,0));vadd(new T.BoxGeometry(.05,.8,1.8),toon({color:'#101622',rim:.5}),v(3.31,1.6,0))
- for(const x of[-2.2,2.4])for(const z of[-1.05,1.05])vadd(new T.CylinderGeometry(.4,.4,.3,14),blackM,v(x,.4,z)).rotation.x=Math.PI/2
- vadd(new T.CylinderGeometry(.08,.08,2.2,8),steelM,v(-1.6,4,0))
- const dish=new T.Group();dish.position.set(-1.6,5.2,0);van.add(dish)
+ vadd(new T.CylinderGeometry(.08,.08,1.4,8),steelM,v(-1.6,2.9,0))
+ const dish=new T.Group();dish.position.set(-1.6,3.7,0);van.add(dish)
  const dm=new T.Mesh(new T.SphereGeometry(.8,18,8,0,6.283,0,1.1),toon({color:'#e3e6ec',side:T.DoubleSide,rim:.3}));dm.rotation.x=-Math.PI/2-.5;dm.castShadow=true;dish.add(dm)
- const vanBeacon=new T.Mesh(new T.SphereGeometry(.12,8,6),emit('#ff3020',1.6));vanBeacon.position.set(2.5,2.25,0);van.add(vanBeacon)
+ const vanBeacon=new T.Mesh(new T.SphereGeometry(.12,8,6),emit('#ff3020',1.6));vanBeacon.position.set(1.6,2.42,0);van.add(vanBeacon)
  van.updateWorldMatrix(true,true);world.addBox('van',v(15,1.5,-20.5),v(6.4,3,2.4),{kind:'prop',quat:van.quaternion})
  // monitor rack beside the van (two monitors with his face)
  const monC=document.createElement('canvas');monC.width=320;monC.height=180;drawFace(monC.getContext('2d'),320,180,'wanted',rng(3))
@@ -349,33 +406,15 @@ export function plaza(scene,world,opts={}){
  const monitors=[0,1].map(i=>K.mesh(new T.PlaneGeometry(.7,.42),new T.MeshBasicMaterial({map:monT,toneMapped:false}),v(10.8+i*.8,1.35,-17.88),{cast:false}))
  for(let i=0;i<2;i++)K.box([.76,.48,.12],blackM,v(10.8+i*.8,1.35,-17.96))
  // ---- news drones (orbiting, red recording lights) ----
- const drones=[0,1,2].map(i=>{const g=new T.Group();root.add(g)
-  const dm=toon({color:'#2a2d36',rim:.4,rimColor:'#9fc4ff'});const b=new T.Mesh(new T.BoxGeometry(.5,.16,.5),dm);b.castShadow=true;g.add(b)
-  for(const a of[.785,2.356,3.927,5.498]){const arm=new T.Mesh(new T.BoxGeometry(.5,.04,.05),dm);arm.position.set(Math.cos(a)*.3,0,Math.sin(a)*.3);arm.rotation.y=-a;g.add(arm)
-   const rot=new T.Mesh(new T.CylinderGeometry(.18,.18,.01,12),new T.MeshBasicMaterial({color:'#9aa4b8',transparent:true,opacity:.35}));rot.position.set(Math.cos(a)*.55,.06,Math.sin(a)*.55);g.add(rot)}
-  const red=new T.Mesh(new T.SphereGeometry(.05,8,6),emit('#ff2010',2.4));red.position.set(0,-.05,.27);g.add(red)
-  const cam=new T.Mesh(new T.SphereGeometry(.08,10,8),blackM);cam.position.set(0,-.12,.15);g.add(cam)
-  return {root:g,red,i,r:7+i*3.5,h:14+i*3,sp:.18+.05*i,ph:i*2.1}})
+ const drones=[0,1,2].map(i=>{const D=drone(root,{seed:i});D.root.scale.setScalar(1.3);return {...D,i,r:7+i*3.5,h:14+i*3,sp:.18+.05*i,ph:i*2.1}})
  // ---- far city: two skyline layers (hazier with distance), sky dome, clouds with distant lightning ----
- const farLayer=(n,r0,r1,h0,h1,haze,seed)=>{const rr=rng(seed);const grp=new T.Group();root.add(grp)
-  const gm=facade(seed,'#000','glow',.22);gm.repeat.set(2,3)
-  for(let i=0;i<n;i++){const a=-Math.PI*.95+rr()*Math.PI*1.9,dist=r0+rr()*(r1-r0),w=8+rr()*18,h=h0+rr()*(h1-h0)
+ // far city: two rings of real buildings in far mode (massing, setbacks, crowns, lit window rows, roof beacons)
+ const farLayer=(n,r0,r1,h0,h1,seed)=>{const rr=rng(seed)
+  for(let i=0;i<n;i++){const a=-Math.PI*.95+rr()*Math.PI*1.9,dist=r0+rr()*(r1-r0),w=10+rr()*18,d=10+rr()*16,h=h0+rr()*(h1-h0)
    const x=Math.sin(a)*dist,z=-Math.cos(a)*dist+(-10);if(z>25&&Math.abs(x)<40)continue
-   const m=new T.Mesh(new T.BoxGeometry(w,h,w),new T.MeshBasicMaterial({color:new T.Color('#141a2a').lerp(new T.Color('#2a3550'),haze),map:gm,fog:false}))
-   m.material.map=null;m.position.set(x,h/2,z);grp.add(m)
-   const win=new T.Mesh(new T.PlaneGeometry(w*.9,h*.92),new T.MeshBasicMaterial({map:gm,transparent:true,opacity:.75-.35*haze,blending:T.AdditiveBlending,depthWrite:false,fog:false}))
-   win.position.set(x,h/2,z);win.lookAt(0,h/2,0);win.translateZ(w/2+.05);grp.add(win)
-   if(rr()<.3){const bl=new T.Mesh(new T.SphereGeometry(.4,6,4),emit('#ff3020',1.4));bl.position.set(x,h+.6,z);grp.add(bl);live.push(t=>{bl.visible=Math.sin(t*3+i)>.2})}}
-  return grp}
- farLayer(40,95,140,25,70,.25,o.seed+70);farLayer(60,170,260,30,110,.7,o.seed+71)
- const skyT=paint(1024,512,o.seed+90,(g,w,h,r)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#05070f');gr.addColorStop(.6,'#151c30');gr.addColorStop(1,'#3a3a52');g.fillStyle=gr;g.fillRect(0,0,w,h)
-  for(let i=0;i<40;i++){g.fillStyle=rgba('#2b3248',.5);const x=r()*w,y=h*(.15+.5*r());for(let k=0;k<6;k++){g.beginPath();g.ellipse(x+k*30,y+(r()-.5)*14,50+r()*40,14+r()*10,0,0,7);g.fill()}}
-  const gl=g.createLinearGradient(0,h*.7,0,h);gl.addColorStop(0,rgba('#ff9d4a',0));gl.addColorStop(1,rgba('#ff9d4a',.18));g.fillStyle=gl;g.fillRect(0,0,w,h)})  // sodium glow on the clouds
- const skyM=new T.MeshBasicMaterial({map:skyT,side:T.BackSide,fog:false,depthWrite:false})
- const sky=new T.Mesh(new T.SphereGeometry(380,32,16,0,6.283,0,Math.PI/2),skyM);root.add(sky)
- const boltT=paint(256,512,o.seed+91,(g,w,h,r)=>{g.strokeStyle='#e8e0ff';g.lineWidth=4;g.beginPath();let x=w/2,y=0;g.moveTo(x,y);while(y<h){x+=(r()-.5)*50;y+=20+r()*30;g.lineTo(x,y)}g.stroke()},{repeat:false})
- const boltM=new T.MeshBasicMaterial({map:boltT,transparent:true,blending:T.AdditiveBlending,depthWrite:false,fog:false,opacity:0})
- const bolt=new T.Mesh(new T.PlaneGeometry(30,60),boltM);bolt.position.set(-120,90,-300);bolt.lookAt(0,40,0);root.add(bolt)
+   blds.push(building(root,null,{min:v(x-w/2,0,z-d/2),max:v(x+w/2,h,z+d/2),faces:[x>0?'-x':'+x',z>0?'-z':'+z'],seed:seed+i,style:['concrete','glass','stone','brick'][i%4],mode:'far',night:true,crown:rr()<.3}))}}
+ farLayer(36,95,140,25,70,o.seed+70);farLayer(50,170,260,30,110,o.seed+71)
+ const SKY=sky(root,{preset:'night_storm',seed:o.seed+90,sunDir:[-.25,.8,-.55]})   // real 3D cloud deck, city glow, branched lightning
  // ---- lights: cold key from the tower side (shadows), sodium points, slate ambience ----
  const key=new T.DirectionalLight(COLD,.55);key.position.set(-20,60,-70);key.target.position.set(0,0,0);key.castShadow=true
  key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-50,right:50,top:50,bottom:-50,near:10,far:200});key.shadow.bias=-.0004;key.shadow.normalBias=.03
@@ -402,7 +441,7 @@ export function plaza(scene,world,opts={}){
   for(const j of jets){const k=1+j.amp*noise1(t*3+(j.i||0),7);j.m.scale.set(j.arc?k:1,j.arc?1+.5*(k-1):k,j.arc?k:1)}
   fLight.intensity=60*(1+.08*noise1(t*4,9))
   // crowd, stage pars chase
-  crowd(t);parM.forEach((m,i)=>{const on=.4+.6*Math.max(0,Math.sin(t*2.4-i*.9));m.material.color.setRGB(1.6*on,1.45*on,1.2*on)})
+  crowd(t);parM.forEach((m,i)=>{const on=.4+.6*Math.max(0,Math.sin(t*2.4-i*.9));m.material.color.setRGB(1.6*on,1.45*on,1.2*on)});stageLive(t);for(const r of ribbons)r.offset.x=(t*.04)%1
   // flags
   for(const f of flags){const p=f.m.geometry.attributes.position,b=f.base
    for(let i=0;i<p.count;i++){const x=b[i*3],y=b[i*3+1],k=x/3;p.setZ(i,(Math.sin(x*1.6-t*5.2+f.ph)*.28+Math.sin(x*3.1-t*7.3+y*2)*.08)*k);p.setY(i,y-k*k*.25)}
@@ -410,12 +449,13 @@ export function plaza(scene,world,opts={}){
   // news van dish + beacon; drones
   dish.rotation.y=Math.sin(t*.35)*1.2;vanBeacon.visible=Math.sin(t*5)>0
   for(const d of drones){const a=t*d.sp+d.ph;d.root.position.set(SX+Math.cos(a)*d.r,d.h+Math.sin(t*.7+d.i)*.6,-14+Math.sin(a)*d.r*.6);d.root.rotation.set(Math.sin(t*1.3+d.i)*.06,-a+Math.PI,Math.cos(t*1.1+d.i)*.06)
-   d.red.visible=(t*1.2+d.i*.3)%1<.6}
+   d.update(t+d.i*.3)}
   // café windows: TV flicker; monitors
   cafeWin[1].material.color.setScalar(1+.06*noise1(t*8,12))
   // distant lightning: rare double flash
-  const lt=(t+3.7)%9.5,flash=lt<.08||(lt>.16&&lt<.22)?1:0;boltM.opacity=flash*.9;skyM.color.setScalar(1+flash*.6)
+  SKY.update(t,cam)
   for(const f of live)f(t)
+  for(const b of blds)b.update(t)
   // rain around the camera
   const c=cam?cp.copy(cam.position):cp.set(0,6,0),pos=rainGeo.attributes.position.array
   for(let i=0;i<NR;i++){const[a,b,d,sp]=RP[i],fy=fall*sp

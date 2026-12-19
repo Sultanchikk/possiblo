@@ -7,11 +7,15 @@
 // laundromat(scene, world, {seed, camera}) -> {root, anchors, walkable, rack, capeStack, tv, lights, set({rack}), update(t, cam)}
 // Y up, metres. Room x in [-5, 5], z in [-3.5, 3.5] (window wall at z = +3.5), ceiling 3.2.
 import * as T from 'three'
+import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import {v,rng,noise1,smooth,smoother} from '../core.js'
 import {kit} from './kit.js'
 import {toon,paint,TEX,blotch,speckle,edge,scratches} from './toon.js'
 import * as FX from '../fx/toonfx.js'
 import {rain} from '../fx/rain.js'
+import {sky} from './sky.js'
+import {vehicle} from './vehicles.js'
+import {building} from './buildings.js'
 
 export const LM={X:5,Z:3.5,H:3.2}
 const emit=(c,i=1)=>new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),toneMapped:false})
@@ -21,6 +25,7 @@ const capeTex=seed=>paint(256,512,seed,(g,w,h,r)=>{g.fillStyle='#eef0f4';g.fillR
  g.fillStyle='#b9bec6';g.fillRect(0,0,w,10);g.fillRect(0,h-12,w,12);g.fillRect(0,0,8,h);g.fillRect(w-8,0,8,h)},{repeat:false})
 const tagTex=seed=>paint(128,64,seed,(g,w,h)=>{g.fillStyle='#f6eed8';g.fillRect(0,0,w,h);g.fillStyle='#1d1f2a';g.font='bold 18px sans-serif';g.textAlign='center';g.fillText('TOWER',w/2,26);g.fillText('ORDER',w/2,48);edge(g,w,h,3,.6)},{repeat:false})
 const posterTex=(seed,txt,a,b)=>paint(256,360,seed,(g,w,h,r)=>{g.fillStyle=a;g.fillRect(0,0,w,h);g.fillStyle=b;g.beginPath();g.arc(w/2,h*.4,w*.28,0,7);g.fill();g.fillStyle='#f4ecd8';g.font='bold 30px sans-serif';g.textAlign='center';g.fillText(txt,w/2,h*.85);blotch(g,w,h,r,5,'#fff',.08,20,80);edge(g,w,h,4,.5)},{repeat:false})
+const digits=txt=>paint(128,52,txt.length*7,(g,w,h)=>{g.fillStyle='#0a1210';g.fillRect(0,0,w,h);g.fillStyle='#7dffb0';g.font='bold 36px monospace';g.textAlign='center';g.fillText(txt,w/2,38)},{repeat:false})
 const tileTex=seed=>TEX.tiles(seed,'#c9c2ad',{n:8,checker:true,groutColor:'#5a5448'})
 function towerAd(g,w,h,t){   // hero tower ad (the tower's own ivory, silver and laurel green; bible §1)
  const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#1a2338');gr.addColorStop(1,'#3a4a66');g.fillStyle=gr;g.fillRect(0,0,w,h)
@@ -69,40 +74,59 @@ export function laundromat(scene,world,opts={}){
  // ---- outside: wet street, opposite shop fronts, rooftops, the hero tower far away, a passing car ----
  const out=new T.Group();root.add(out)
  K.arch('street','floor',v(-14,-.3,Z+.3),v(14,0,18),toon({map:TEX.concrete(o.seed+4,'#22283a',2)}),6,6,{cast:false})
- const shopT=paint(1024,512,o.seed+5,(g,w,h,r)=>{g.fillStyle='#1b2030';g.fillRect(0,0,w,h)
-  for(let i=0;i<5;i++){const x=20+i*200;g.fillStyle=i%2?'#ffbf6e':'#2c3448';g.fillRect(x,h*.55,170,h*.4);g.fillStyle='#0b0d14';g.fillRect(x,h*.53,170,10)
-   g.fillStyle=['#a33a2a','#2f4a6e','#6b5a40','#33465a','#7a2a2a'][i];g.fillRect(x,h*.44,170,h*.09)}
-  for(let y=30;y<h*.4;y+=70)for(let x=30;x<w;x+=90){g.fillStyle=r()<.3?'#ffbf6e':'#141a2a';g.fillRect(x,y,50,42)}})
- K.mesh(new T.PlaneGeometry(26,13),new T.MeshBasicMaterial({map:shopT}),v(0,6.5,16),{cast:false,rot:[0,Math.PI,0]})
- const skyT=paint(1024,512,o.seed+6,(g,w,h,r)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#070a16');gr.addColorStop(1,'#2a2f48');g.fillStyle=gr;g.fillRect(0,0,w,h)
-  // the hero tower: ivory spire, silver crest (its own colours; bible §1)
-  g.fillStyle='#d9d2c2';g.beginPath();g.moveTo(w*.62,h);g.lineTo(w*.64,h*.12);g.lineTo(w*.655,h*.04);g.lineTo(w*.67,h*.12);g.lineTo(w*.69,h);g.fill()
-  g.fillStyle='#b9bec6';g.beginPath();g.arc(w*.655,h*.15,12,0,7);g.fill()
-  for(let y=h*.2;y<h;y+=18){g.fillStyle='rgba(255,240,210,.5)';g.fillRect(w*.645,y,w*.02,3)}
-  for(let i=0;i<14;i++){const x=r()*w,bh=h*(.2+.25*r());g.fillStyle='#0c0f1c';g.fillRect(x,h-bh,60+r()*80,bh)}})
- K.mesh(new T.PlaneGeometry(40,18),new T.MeshBasicMaterial({map:skyT,fog:false}),v(0,10,17),{cast:false,rot:[0,Math.PI,0]})
+ const outside=[building(root,null,{min:v(-16,0,16),max:v(16,14,24),faces:['-z'],seed:o.seed+90,style:'brick',shops:true,night:true})]
+ // the city behind the street: a far ring of real buildings, the hero tower (ivory shaft, setbacks, spire, silver crest, lit slits), a 3D night sky
+ for(let i=0;i<16;i++){const x=-70+i*9+(i%3)*2,z=48+(i%4)*14,w=7+(i*37%5),h=18+(i*53%30)
+  outside.push(building(root,null,{min:v(x-w/2,0,z),max:v(x+w/2,h,z+8),faces:['-z'],seed:o.seed+120+i,style:['concrete','glass','stone','brick'][i%4],mode:'far',night:true,crown:i%3===0}))}
+ const ivory=new T.MeshBasicMaterial({color:'#8d8a84'}),slitM=new T.MeshBasicMaterial({color:new T.Color('#ffe6b8').multiplyScalar(1.1)})
+ const twr=new T.Group();twr.position.set(26,0,110);root.add(twr)
+ ;[[14,60,0],[11,30,60],[8,22,90],[5,14,112]].forEach(([w,h,y])=>{const m=new T.Mesh(new T.BoxGeometry(w,h,w),ivory);m.position.y=y+h/2;twr.add(m)
+  for(let k=0;k<4;k++){const sl=new T.Mesh(new T.BoxGeometry(.6,h*.8,.2),slitM),ang=k*Math.PI/2;sl.position.set(Math.sin(ang)*(w/2+.05),y+h/2,Math.cos(ang)*(w/2+.05));sl.rotation.y=ang;twr.add(sl)}})
+ const spire=new T.Mesh(new T.ConeGeometry(2.2,26,8),ivory);spire.position.y=139;twr.add(spire)
+ const crest=new T.Mesh(new T.TorusGeometry(2.6,.45,8,24),new T.MeshBasicMaterial({color:'#9aa0aa'}));crest.position.y=128;twr.add(crest)
+ const SKY=sky(root,{preset:'night_storm',seed:o.seed+6,rMin:120,rMax:300})
  const car=new T.Group();root.add(car)
- const cm=toon({color:'#2b3f6b',rim:.4,rimColor:'#ffd2a0'})
- for(const[s,p]of[[[4.2,.7,1.8],[0,.6,0]],[[2.3,.6,1.6],[-.2,1.2,0]]]){const m=new T.Mesh(new T.BoxGeometry(...s),cm);m.position.set(...p);car.add(m)}
+ vehicle(car,'sedan',{color:'#2b3f6b',seed:o.seed+30,lights:1})
  const hl=new T.SpotLight('#fff2d0',0,30,.5,.6,1.4);hl.position.set(2.2,.7,0);hl.target.position.set(8,0,-3);car.add(hl,hl.target);lights.push(hl)
- for(const z of[-.6,.6]){const m=new T.Mesh(new T.BoxGeometry(.06,.14,.3),emit('#fff2d0',1.6));m.position.set(2.12,.72,z);car.add(m)}
  const outRain=rain(root,{area:new T.Box3(v(-14,0,Z+.25),v(14,8,14)),density:.6,seed:o.seed+7,splashes:120})
  // ---- dryers (back wall, two rows) with turning drums and tumbling clothes ----
  const steel=toon({color:'#d7d9dd',rim:.25,rimColor:'#ffffff'}),dark=toon({color:'#22252e'}),chrome=toon({color:'#9ea3ae',rim:.5,rimColor:'#ffffff'})
  const glassDoor=new T.MeshBasicMaterial({color:'#8fb0d8',transparent:true,opacity:.22,depthWrite:false})
  const drums=[],clothCols=['#c45a3a','#efe8da','#2f4a6e','#c9a23a','#6b5a7a','#3d6b6b','#e6dcc6']
+ // machines: rounded enamel cabinet, a sloped control fascia (knobs with pointers, a digit display, push buttons,
+ // a coin slot), a porthole door (chrome ring, domed glass, hinge, handle), the drum inside (perforated steel) with
+ // clothes tumbling (crumpled cloth clumps), a kick plate and feet; washers get a detergent drawer
+ const perf=paint(256,256,o.seed+40,(g,w,h)=>{g.fillStyle='#8a8e98';g.fillRect(0,0,w,h);g.fillStyle='#3a3c44';for(let y=6;y<h;y+=12)for(let x=(y/12%2)*6+6;x<w;x+=12){g.beginPath();g.arc(x,y,2.4,0,7);g.fill()}},{repeat:true})
+ const drumM=toon({map:perf,side:T.DoubleSide}),knobM=toon({color:'#d9d9dc',rim:.5,rimColor:'#ffffff'}),btnM=toon({color:'#4a4e58',rim:.3}),gasket=toon({color:'#1a1a1e'})
  const mkMachine=(id,p,yaw,w,h,d,dryer,running)=>{const g=new T.Group();g.position.copy(p);g.rotation.y=yaw;root.add(g)
-  const body=new T.Mesh(new T.BoxGeometry(w,h,d),steel);body.position.y=h/2;body.castShadow=body.receiveShadow=true;g.add(body)
-  const panel=new T.Mesh(new T.BoxGeometry(w*.96,.14,.03),dark);panel.position.set(0,h-.1,d/2+.01);g.add(panel)
-  const led=new T.Mesh(new T.PlaneGeometry(.12,.05),emit(running?'#7dffb0':'#ff6a4a',1.3));led.position.set(w*.3,h-.1,d/2+.03);g.add(led)
-  const r=Math.min(w,h)*.32,cy=dryer?h*.5:h*.46
-  const ring=new T.Mesh(new T.TorusGeometry(r,.035,8,28),chrome);ring.position.set(0,cy,d/2+.02);g.add(ring)
-  const hole=new T.Mesh(new T.CircleGeometry(r,28),dark);hole.position.set(0,cy,d/2+.005);g.add(hole)
-  const drum=new T.Group();drum.position.set(0,cy,d/2-.05);g.add(drum)
-  if(running)for(let i=0;i<5;i++){const m=new T.Mesh(new T.SphereGeometry(r*(.22+.14*R()),10,8),toon({color:clothCols[(R()*clothCols.length)|0]}));const a=i/5*6.283;m.position.set(Math.cos(a)*r*.55,Math.sin(a)*r*.55,0);m.scale.z=.5;drum.add(m)}
-  const gd=new T.Mesh(new T.CircleGeometry(r*.95,28),glassDoor);gd.position.set(0,cy,d/2+.04);g.add(gd)
+  const add=(geo,m,x,y,z,rx=0,ry=0,rz=0)=>{const q=new T.Mesh(geo,m);q.position.set(x,y,z);q.rotation.set(rx,ry,rz);q.castShadow=q.receiveShadow=true;g.add(q);return q}
+  const body=add(new RoundedBoxGeometry(w,h-.06,d,4,.035),steel,0,h/2+.03,0)
+  for(const sx of[-1,1])for(const sz of[-1,1])add(new T.CylinderGeometry(.025,.03,.06,8),gasket,sx*(w/2-.06),.03,sz*(d/2-.06))
+  add(new T.BoxGeometry(w-.04,.08,.02),gasket,0,.1,d/2+.002)                                                    // kick plate
+  // control fascia (sloped), knobs, display, buttons, coin slot
+  const fz=d/2-.02,fy=h-.11,fas=add(new T.BoxGeometry(w*.96,.16,.1),toon({color:'#c9ccd2',rim:.3}),0,fy,fz,-.35)
+  for(const kx of[-w*.32,-w*.12]){const k=add(new T.CylinderGeometry(.035,.038,.035,18),knobM,kx,fy+.005,fz+.06,Math.PI/2-.35);add(new T.BoxGeometry(.006,.026,.004),gasket,kx,fy+.02,fz+.08,-.35)}
+  const disp=add(new T.PlaneGeometry(.11,.045),new T.MeshBasicMaterial({map:digits(running?(dryer?'0:38':'1:12'):'- - -'),toneMapped:false}),w*.12,fy+.01,fz+.06,-.35)
+  for(let b=0;b<3;b++)add(new T.CylinderGeometry(.011,.011,.012,10),btnM,w*.25+b*.03,fy-.01,fz+.06,Math.PI/2-.35)
+  add(new T.BoxGeometry(.05,.012,.01),gasket,w*.38,fy+.02,fz+.062,-.35)
+  const led=add(new T.SphereGeometry(.008,8,6),emit(running?'#7dffb0':'#ff6a4a',1.6),w*.38,fy-.03,fz+.06)
+  if(!dryer)add(new T.BoxGeometry(w*.3,.05,.02),toon({color:'#b9bcc4',rim:.3}),-w*.25,h-.24,d/2+.012)       // detergent drawer
+  // porthole door: gasket, drum, clothes, chrome ring, domed glass, hinge, handle
+  const r=Math.min(w,h)*.31,cy=dryer?h*.48:h*.44,cz=d/2
+  add(new T.TorusGeometry(r*.96,.03,10,32),gasket,0,cy,cz+.005)
+  const drumIn=add(new T.CylinderGeometry(r*.92,r*.92,d*.6,24,1,true),drumM,0,cy,cz-d*.32,Math.PI/2)
+  add(new T.CircleGeometry(r*.92,24),toon({color:'#3a3c44'}),0,cy,cz-d*.6)
+  const drum=new T.Group();drum.position.set(0,cy,cz-.12);g.add(drum)
+  if(running)for(let i=0;i<6;i++){const cl=new T.Mesh(new T.IcosahedronGeometry(r*(.2+.12*R()),1),toon({color:clothCols[(R()*clothCols.length)|0],rim:.2}));const a=i/6*6.283
+   const P=cl.geometry.attributes.position;for(let k=0;k<P.count;k++){const f=.75+.5*R();P.setXYZ(k,P.getX(k)*f,P.getY(k)*(.6+.4*R()),P.getZ(k)*f)}cl.geometry.computeVertexNormals()
+   cl.position.set(Math.cos(a)*r*.5,Math.sin(a)*r*.5,(R()-.5)*.1);drum.add(cl)}
+  const door=new T.Group();door.position.set(-r*1.05,cy,cz+.035);g.add(door)
+  const dr=new T.Mesh(new T.TorusGeometry(r,.045,12,36),chrome);dr.position.x=r*1.05;door.add(dr)
+  const dg=new T.Mesh(new T.SphereGeometry(r*.98,28,10,0,Math.PI*2,0,.55),glassDoor);dg.rotation.x=Math.PI/2;dg.position.set(r*1.05,0,-.04);dg.scale.z=.45;door.add(dg)
+  const hl=new T.Mesh(new T.BoxGeometry(.03,.12,.04),chrome);hl.position.set(r*2.02,0,.02);door.add(hl)
+  for(const hy of[-.08,.08]){const hi=new T.Mesh(new T.CylinderGeometry(.015,.015,.05,8),chrome);hi.position.set(-.01,hy,0);door.add(hi)}
   g.updateWorldMatrix(true,true);body.updateWorldMatrix(true,false);world.addMesh(body,{id,kind:'furniture'})
-  if(running)drums.push({drum,sp:(dryer?2.2:3.4)*(R()<.5?1:-1),ph:R()*6,thump:R()})
+  if(running)drums.push({drum,sp:(dryer?2.2:3.4)*(R()<.5?1:-1),ph:R()*6,thump:R(),body})
   return g}
  for(let i=0;i<6;i++)for(let row=0;row<2;row++)mkMachine(`dryer.${i}${row}`,v(-4.2+i*.86,row*.92,-Z+.38),0,.82,.9,.72,true,(i+row)%3!==1)
  for(let i=0;i<5;i++)mkMachine(`washer.${i}`,v(-X+.42,0,-2.2+i*.78),Math.PI/2,.74,.95,.78,false,i%2===0)
@@ -111,7 +135,8 @@ export function laundromat(scene,world,opts={}){
  K.box([3,.06,1.1],counterM,v(2.2,.95,-.3),{id:'counter.top',kind:'furniture'})
  K.box([2.9,.9,1],toon({color:'#4a5a5c'}),v(2.2,.46,-.3),{id:'counter.base',kind:'furniture'})
  const capeStack=new T.Group();capeStack.position.set(3.2,.98,-.3);root.add(capeStack)
- for(let i=0;i<6;i++){const m=new T.Mesh(new T.BoxGeometry(.5,.035,.42),capeM);m.position.y=i*.036+.018;m.rotation.y=(R()-.5)*.08;m.castShadow=true;capeStack.add(m)}
+ for(let i=0;i<6;i++){const m=new T.Mesh(new RoundedBoxGeometry(.5,.034,.42,3,.014),capeM);m.position.y=i*.036+.018;m.rotation.y=(R()-.5)*.08;m.castShadow=true;capeStack.add(m)
+  const tr=new T.Mesh(new T.BoxGeometry(.5,.006,.012),toon({color:'#c9ced6',rim:.5}));tr.position.set(0,i*.036+.018,.21);tr.rotation.y=m.rotation.y;capeStack.add(tr)}
  for(const[x,z]of[[4.3,1.4],[-3.6,1.9]]){K.cyl(.32,.27,.42,toon({color:'#2f6ea0'}),v(x,.21,z),{id:'basket'+x,kind:'furniture',seg:16});K.cyl(.28,.28,.1,toon({color:'#e6dcc6'}),v(x,.4,z),{seg:14})}
  // ---- the cape rack on wheels (TOWER ORDER tags); the scene pushes it with set({rack}) ----
  const rack=new T.Group();root.add(rack);const RX=-2.4,RZ=1.5
@@ -133,7 +158,7 @@ export function laundromat(scene,world,opts={}){
  // ---- steam press, TV, vending machine, chairs, posters, cat clock, notice board ----
  K.box([1.2,.9,.7],toon({color:'#5e6a70'}),v(4.2,.45,-2.4),{id:'press',kind:'furniture'})
  const pressLid=K.box([1.1,.12,.6],steel,v(4.2,1.05,-2.4),{cast:true})
- const pressSteam=FX.smokeColumn(root,{origin:v(4.2,1.1,-2.4),height:1.5,rate:6,width:.18,scale:.7,life:2.2,wind:v(.05,0,.15),seed:o.seed+11,colors:['#f2f4f8','#c4cad6','#8a93a6'],heat:0})
+ const pressSteam=FX.smokeColumn(root,{origin:v(4.2,1.12,-2.4),height:1.1,rate:8,width:.08,scale:.4,life:1.8,wind:v(.05,0,.15),seed:o.seed+11,colors:['#f2f4f8','#c4cad6','#8a93a6'],heat:0})
  const tvC=document.createElement('canvas');tvC.width=480;tvC.height=270;const tvT=new T.CanvasTexture(tvC);tvT.colorSpace=T.SRGBColorSpace
  const tv=new T.Group();tv.position.set(4.55,2.45,-2.9);tv.rotation.y=-Math.PI/4;root.add(tv)
  const tvBox=new T.Mesh(new T.BoxGeometry(.95,.58,.12),dark);tvBox.castShadow=true;tv.add(tvBox)
@@ -169,7 +194,7 @@ export function laundromat(scene,world,opts={}){
  const streetL=new T.SpotLight('#9fb8e8',10,14,.9,.9,1.5);streetL.position.set(-1,2.2,Z+3);streetL.target.position.set(-1,0,0);root.add(streetL,streetL.target);lights.push(streetL)
  const motes=FX.motes(root,{box:[v(-4.5,.3,-3),v(4.5,3,3)],count:120,seed:o.seed+12,color:'#fff4dc'})
  function update(t,cam=o.camera){
-  for(const d of drums){d.drum.rotation.z=t*d.sp+d.ph;d.drum.position.y+=0}
+  for(const d of drums){d.drum.rotation.z=t*d.sp+d.ph;d.body.position.x=.0015*Math.sin(t*31+d.ph)}
   // the flickering tube: bursts
   const fb=noise1(t*11,3)>-.1?1:.15+.3*Math.abs(noise1(t*31,4)),k=1-Math.max(0,noise1(t*.8,9))*(1-fb)
   flick.material.color.setScalar(1.6*k);flickL.intensity=9*k
@@ -184,6 +209,8 @@ export function laundromat(scene,world,opts={}){
   rack.position.set(RX+rackX,0,RZ);rack.updateWorldMatrix(true,true);rackSolid.c.set(RX+rackX,1,RZ)
   for(const c of capes){const p=c.m.geometry.attributes.position,b=c.base,sw=.04+.05*Math.min(1,Math.abs(rackSpeed))
    for(let i=0;i<p.count;i++){const y=b[i*3+1],k=Math.min(1,-y/1.2);p.setZ(i,(Math.sin(t*2.1+c.ph+y*2)*sw-rackSpeed*.12)*k*k)}p.needsUpdate=true}
+  for(const b of outside)b.update(t)
+  SKY.update(t,cam)
   if(cam){pressSteam.update(t,cam);motes.update(t,cam);outRain.update(t,cam)}
  }
  let rackSpeed=0
